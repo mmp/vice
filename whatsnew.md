@@ -1,4 +1,4 @@
-- Scenario updates: BIL (Ryan C), ZAB (Ketan K)
+- Scenario updates: BIL (Ryan C), ZAB (Ketan K), F11 (Jud Lopez and Michael Knight)
 - Major rewrite of speech-to-text processing as well as opt-in transmission recording
 - Center can now be asked to hold arrivals
 - Flight model

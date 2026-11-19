@@ -1,5 +1,15 @@
 {
   "control_positions": {
+    "1X": {
+      "callsign": "MCO_X_APP",
+      "frequency": 120225,
+      "radio_name": "Orlando Approach"
+    },
+    "1P": {
+      "callsign": "MCO_P_APP",
+      "frequency": 128450,
+      "radio_name": "Orlando Approach"
+    },
     "1A": {
       "callsign": "MCO_A_APP",
       "frequency": 126025,
@@ -147,7 +157,9 @@
           "VALKA": "1A",
           "YOJIX": "1D",
           "VIZTA": "1N",
-          "KNEED": "1D"
+          "KNEED": "1D",
+          "T492": "1D",
+          "T492_O": "1D"
         },
         "departure_assignments": {
           "KMCO/CITR": "1A",
@@ -174,7 +186,7 @@
         "default_consolidation": {
           "1A": ["1K"],
           "1B": ["1L"],
-          "1D": ["1A", "1N"],
+          "1D": ["1A", "1N", "1P", "1X"],
           "1E": ["1B", "1D", "1R", "1W"],
           "1M": ["1G"],
           "1N": ["1V"],
@@ -220,7 +232,9 @@
           "VALKA": "1A",
           "YOJIX": "1D",
           "VIZTA": "1N",
-          "KNEED": "1D"
+          "KNEED": "1D",
+          "T492": "1D",
+          "T492_O": "1D"
         },
         "departure_assignments": {
           "KMCO/CITR": "1A",
@@ -247,7 +261,7 @@
         "default_consolidation": {
           "1A": ["1K"],
           "1B": ["1L"],
-          "1D": ["1A", "1N"],
+          "1D": ["1A", "1N", "1P", "1X"],
           "1E": ["1B", "1D", "1R", "1W"],
           "1M": ["1G"],
           "1N": ["1V"],
@@ -293,7 +307,9 @@
           "VALKA": "1A",
           "YOJIX": "1D",
           "VIZTA": "1N",
-          "KNEED": "1D"
+          "KNEED": "1D",
+          "T492": "1D",
+          "T492_O": "1D"
         },
         "departure_assignments": {
           "KMCO/CITR": "1A",
@@ -320,7 +336,7 @@
         "default_consolidation": {
           "1A": ["1K"],
           "1B": ["1L"],
-          "1D": ["1A", "1N"],
+          "1D": ["1A", "1N", "1P", "1X"],
           "1E": ["1B", "1D", "1R", "1W"],
           "1M": ["1G"],
           "1N": ["1V"],
@@ -366,7 +382,9 @@
           "VALKA": "1A",
           "YOJIX": "1D",
           "VIZTA": "1N",
-          "KNEED": "1D"
+          "KNEED": "1D",
+          "T492": "1D",
+          "T492_O": "1D"
         },
         "departure_assignments": {
           "KMCO/CITR": "1A",
@@ -393,7 +411,7 @@
         "default_consolidation": {
           "1A": ["1K"],
           "1B": ["1L"],
-          "1D": ["1A", "1N"],
+          "1D": ["1A", "1N", "1P", "1X"],
           "1E": ["1B", "1D", "1R", "1W"],
           "1M": ["1G"],
           "1N": ["1V"],
@@ -408,7 +426,6 @@
           "BITHO7.MCO": "1B",
           "BITHO7.MLB": "1B",
           "GRNCH5.MCON": "1L",
-          "GTOUT1": "1B",
           "JAFAR3.MCO": "1L",
           "JAFAR3.SAT": "1L",
           "JOKRS4.MCO": "1L",
@@ -434,12 +451,15 @@
           "T210S": "1V",
           "T210N": "1D",
           "SNFLD3.ISM": "1B",
+          "SNFLD3.MCO": "1B",
           "GUANO": "1V",
           "GTOUT": "1V",
           "VALKA": "1A",
           "YOJIX": "1D",
           "VIZTA": "1N",
-          "KNEED": "1D"
+          "KNEED": "1D",
+          "T492": "1D",
+          "T492_O": "1D"
         },
         "departure_assignments": {
           "KMCO/CITR": "1A",
@@ -466,7 +486,7 @@
         "default_consolidation": {
           "1A": ["1K"],
           "1B": ["1L"],
-          "1D": ["1A", "1N"],
+          "1D": ["1A", "1N", "1P", "1X"],
           "1E": ["1B", "1D", "1R", "1W"],
           "1M": ["1G"],
           "1N": ["1V"],
@@ -481,7 +501,6 @@
           "BITHO7.MCO": "1B",
           "BITHO7.MLB": "1B",
           "GRNCH5.MCON": "1L",
-          "GTOUT1": "1B",
           "JAFAR3.MCO": "1L",
           "JAFAR3.SAT": "1L",
           "JOKRS4.MCO": "1L",
@@ -507,12 +526,15 @@
           "T210S": "1V",
           "T210N": "1D",
           "SNFLD3.ISM": "1B",
+          "SNFLD3.MCO": "1B",
           "GUANO": "1V",
           "GTOUT": "1V",
           "VALKA": "1A",
           "YOJIX": "1D",
           "VIZTA": "1N",
-          "KNEED": "1D"
+          "KNEED": "1D",
+          "T492": "1D",
+          "T492_O": "1D"
         },
         "departure_assignments": {
           "KMCO/CITR": "1A",
@@ -539,7 +561,7 @@
         "default_consolidation": {
           "1A": ["1K"],
           "1B": ["1L"],
-          "1D": ["1A", "1N"],
+          "1D": ["1A", "1N", "1P", "1X"],
           "1E": ["1B", "1D", "1R", "1W"],
           "1M": ["1G"],
           "1N": ["1V"],
@@ -554,7 +576,6 @@
           "BITHO7.MCO": "1B",
           "BITHO7.MLB": "1B",
           "GRNCH5.MCON": "1L",
-          "GTOUT1": "1B",
           "JAFAR3.MCO": "1L",
           "JAFAR3.SAT": "1L",
           "JOKRS4.MCO": "1L",
@@ -580,12 +601,15 @@
           "T210S": "1V",
           "T210N": "1D",
           "SNFLD3.ISM": "1B",
+          "SNFLD3.MCO": "1B",
           "GUANO": "1V",
           "GTOUT": "1V",
           "VALKA": "1A",
           "YOJIX": "1D",
           "VIZTA": "1N",
-          "KNEED": "1D"
+          "KNEED": "1D",
+          "T492": "1D",
+          "T492_O": "1D"
         },
         "departure_assignments": {
           "KMCO/CITR": "1A",
@@ -612,7 +636,7 @@
         "default_consolidation": {
           "1A": ["1K"],
           "1B": ["1L"],
-          "1D": ["1A", "1N"],
+          "1D": ["1A", "1N", "1P", "1X"],
           "1E": ["1B", "1D", "1R", "1W"],
           "1M": ["1G"],
           "1N": ["1V"],
@@ -627,7 +651,6 @@
           "BITHO7.MCO": "1B",
           "BITHO7.MLB": "1B",
           "GRNCH5.MCON": "1L",
-          "GTOUT1": "1B",
           "JAFAR3.MCO": "1L",
           "JAFAR3.SAT": "1L",
           "JOKRS4.MCO": "1L",
@@ -653,12 +676,15 @@
           "T210S": "1V",
           "T210N": "1D",
           "SNFLD3.ISM": "1B",
+          "SNFLD3.MCO": "1B",
           "GUANO": "1V",
           "GTOUT": "1V",
           "VALKA": "1A",
           "YOJIX": "1D",
           "VIZTA": "1N",
-          "KNEED": "1D"
+          "KNEED": "1D",
+          "T492": "1D",
+          "T492_O": "1D"
         },
         "departure_assignments": {
           "KMCO/CITR": "1A",
@@ -702,7 +728,8 @@
         "inbound_assignments": {
           "ORL/ISM/SFB.SATSE": "1D",
           "T210S": "1D",
-          "T210N": "1D"
+          "T210N": "1D",
+          "T492_O": "1D"
         }
       },
       "FCS": {

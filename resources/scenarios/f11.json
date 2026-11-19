@@ -1,7 +1,7 @@
 {
   "tracon": "F11",
   "name": "Central Florida TRACON",
-  "default_scenario": "CO1 MCO/S ORL/E SFB/E",
+  "default_scenario": "Combined: CO1 MCO/S ORL/E SFB/E",
   "fixes": {
     "WORMS.CITR": "N29.00.45.600,W81.22.48.600",
     "KIZER.CITR": "N28.55.26.000,W81.22.17.800",
@@ -490,9 +490,9 @@
             "waypoints": "KMCO-35R/h090 WORMS"
           },
           "KIZER.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-35R/h090 KIZER"
           },
           "VIZTA.CITR": {
@@ -506,27 +506,27 @@
             "waypoints": "KMCO-35R/h270 KNEED"
           },
           "RDSOX.CITR": {
+            "aircraft": "prop",
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-35R/h270 RDSOX"
           },
           "DEARY.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-35R/h270 DEARY"
           },
           "DEARY.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-35R/h160 DEARY"
           },
           "KIZER.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-35R/h160 KIZER"
           },
           "JIPOD,ZALEN,BORRD,VALKA,DDANY": {
@@ -559,15 +559,10 @@
             "sid": "OSPRY1",
             "is_rnav": true
           },
-          "JFRYS": {
+          "RDSOX,JFRYS": {
+            "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 7000,
             "sid": "RDSOX1",
-            "is_rnav": true
-          },
-          "RDSOX": {
-            "cleared_altitude": 7000,
-            "sid": "RDSOX1",
-            "aircraft": "jet",
             "is_rnav": true
           }
         },
@@ -578,9 +573,9 @@
             "waypoints": "KMCO-35L/h090 WORMS"
           },
           "KIZER.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-35L/h090 KIZER"
           },
           "VIZTA.CITR": {
@@ -594,27 +589,27 @@
             "waypoints": "KMCO-35L/h270 KNEED"
           },
           "RDSOX.CITR": {
+            "aircraft": "prop",
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-35L/h270 RDSOX"
           },
           "DEARY.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-35L/h270 DEARY"
           },
           "DEARY.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "CITR",
-            "aircraft": "jet",
             "waypoints": "KMCO-35L/h160 DEARY"
           },
           "KIZER.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-35L/h160 KIZER"
           },
           "JIPOD,ZALEN,BORRD,VALKA,DDANY": {
@@ -647,15 +642,10 @@
             "sid": "OSPRY1",
             "is_rnav": true
           },
-          "JFRYS": {
+          "RDSOX,JFRYS": {
+            "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 7000,
             "sid": "RDSOX1",
-            "is_rnav": true
-          },
-          "RDSOX": {
-            "cleared_altitude": 7000,
-            "sid": "RDSOX1",
-            "aircraft": "jet",
             "is_rnav": true
           }
         },
@@ -666,9 +656,9 @@
             "waypoints": "KMCO-36R/h270 WORMS"
           },
           "KIZER.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-36R/h270 KIZER"
           },
           "VIZTA.CITR": {
@@ -682,27 +672,27 @@
             "waypoints": "KMCO-36R/h270 KNEED"
           },
           "RDSOX.CITR": {
+            "aircraft": "prop",
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-36R/h270 RDSOX"
           },
           "DEARY.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-36R/h270 DEARY"
           },
           "DEARY.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-36R/h150 DEARY"
           },
           "KIZER.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-36R/h150 KIZER"
           },
           "JIPOD,ZALEN,BORRD,VALKA,DDANY": {
@@ -735,15 +725,10 @@
             "sid": "OSPRY1",
             "is_rnav": true
           },
-          "JFRYS": {
+          "RDSOX,JFRYS": {
+            "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 7000,
             "sid": "RDSOX1",
-            "is_rnav": true
-          },
-          "RDSOX": {
-            "cleared_altitude": 7000,
-            "sid": "RDSOX1",
-            "aircraft": "jet",
             "is_rnav": true
           }
         },
@@ -754,9 +739,9 @@
             "waypoints": "KMCO-36L/h270 WORMS"
           },
           "KIZER.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-36L/h270 KIZER"
           },
           "VIZTA.CITR": {
@@ -770,27 +755,27 @@
             "waypoints": "KMCO-36L/h270 KNEED"
           },
           "RDSOX.CITR": {
+            "aircraft": "prop",
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-36L/h270 RDSOX"
           },
           "DEARY.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-36L/h270 DEARY"
           },
           "DEARY.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-36L/h150 DEARY"
           },
           "KIZER.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-36L/h150 KIZER"
           },
           "JIPOD,ZALEN,BORRD,VALKA,DDANY": {
@@ -823,15 +808,10 @@
             "sid": "OSPRY1",
             "is_rnav": true
           },
-          "JFRYS": {
+          "RDSOX,JFRYS": {
+            "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 7000,
             "sid": "RDSOX1",
-            "is_rnav": true
-          },
-          "RDSOX": {
-            "cleared_altitude": 7000,
-            "sid": "RDSOX1",
-            "aircraft": "jet",
             "is_rnav": true
           }
         },
@@ -842,9 +822,9 @@
             "waypoints": "KMCO-18R/h270 WORMS"
           },
           "KIZER.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-18R/h270 KIZER"
           },
           "VIZTA.CITR": {
@@ -858,27 +838,27 @@
             "waypoints": "KMCO-18R/h270 KNEED"
           },
           "RDSOX.CITR": {
+            "aircraft": "prop",
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-18R/h270 RDSOX"
           },
           "DEARY.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-18R/h270 DEARY"
           },
           "DEARY.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-18R/h040 DEARY"
           },
           "KIZER.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-18R/h010 KIZER"
           },
           "JIPOD,ZALEN,BORRD,VALKA,DDANY": {
@@ -908,22 +888,18 @@
           },
           "OSPRY": {
             "cleared_altitude": 7000,
-            "sid": "OSPRY1"
+            "sid": "OSPRY1",
+            "is_rnav": true
           },
           "REMIS,CIGAR": {
             "cleared_altitude": 7000,
             "sid": "OSPRY1",
             "is_rnav": true
           },
-          "JFRYS": {
+          "RDSOX,JFRYS": {
+            "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 7000,
             "sid": "RDSOX1",
-            "is_rnav": true
-          },
-          "RDSOX": {
-            "cleared_altitude": 7000,
-            "sid": "RDSOX1",
-            "aircraft": "jet",
             "is_rnav": true
           }
         },
@@ -934,9 +910,9 @@
             "waypoints": "KMCO-18L/h270 WORMS"
           },
           "KIZER.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-18L/h270 KIZER"
           },
           "VIZTA.CITR": {
@@ -950,27 +926,27 @@
             "waypoints": "KMCO-18L/h270 KNEED"
           },
           "RDSOX.CITR": {
+            "aircraft": "prop",
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-18L/h270 RDSOX"
           },
           "DEARY.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-18L/h270 DEARY"
           },
           "DEARY.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-18L/h040 DEARY"
           },
           "KIZER.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-18L/h010 KIZER"
           },
           "JIPOD,ZALEN,BORRD,VALKA,DDANY": {
@@ -1003,15 +979,10 @@
             "sid": "OSPRY1",
             "is_rnav": true
           },
-          "JFRYS": {
+          "RDSOX,JFRYS": {
+            "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 7000,
             "sid": "RDSOX1",
-            "is_rnav": true
-          },
-          "RDSOX": {
-            "cleared_altitude": 7000,
-            "sid": "RDSOX1",
-            "aircraft": "jet",
             "is_rnav": true
           }
         },
@@ -1022,9 +993,9 @@
             "waypoints": "KMCO-17R/h090 WORMS"
           },
           "KIZER.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-17R/h090 KIZER"
           },
           "VIZTA.CITR": {
@@ -1038,27 +1009,27 @@
             "waypoints": "KMCO-17R/h090 KNEED"
           },
           "RDSOX.CITR": {
+            "aircraft": "prop",
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-17R/h090 RDSOX"
           },
           "DEARY.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-17R/h090 DEARY"
           },
           "DEARY.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-17R/h040 DEARY"
           },
           "KIZER.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-17R/h040 KIZER"
           },
           "JIPOD,ZALEN,BORRD,VALKA,DDANY": {
@@ -1091,15 +1062,10 @@
             "sid": "OSPRY1",
             "is_rnav": true
           },
-          "JFRYS": {
+          "RDSOX,JFRYS": {
+            "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 7000,
             "sid": "RDSOX1",
-            "is_rnav": true
-          },
-          "RDSOX": {
-            "cleared_altitude": 7000,
-            "sid": "RDSOX1",
-            "aircraft": "jet",
             "is_rnav": true
           }
         },
@@ -1110,9 +1076,9 @@
             "waypoints": "KMCO-17L/h090 WORMS"
           },
           "KIZER.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-17L/h090 KIZER"
           },
           "VIZTA.CITR": {
@@ -1126,27 +1092,27 @@
             "waypoints": "KMCO-17L/h090 KNEED"
           },
           "RDSOX.CITR": {
+            "aircraft": "prop",
             "cleared_altitude": 2000,
             "sid": "CITR1",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-17L/h090 RDSOX"
           },
           "DEARY.CITR": {
+            "aircraft": ["prop", "turboprop"],
             "cleared_altitude": 2000,
             "sid": "CITR",
-            "aircraft": ["prop", "turboprop"],
             "waypoints": "KMCO-17L/h090 DEARY"
           },
           "DEARY.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-17L/h040 DEARY"
           },
           "KIZER.ORLA": {
+            "aircraft": "jet",
             "cleared_altitude": 7000,
             "sid": "ORLA6",
-            "aircraft": "jet",
             "waypoints": "KMCO-17L/h040 KIZER"
           },
           "JIPOD,ZALEN,BORRD,VALKA,DDANY": {
@@ -1179,15 +1145,10 @@
             "sid": "OSPRY1",
             "is_rnav": true
           },
-          "JFRYS": {
+          "RDSOX,JFRYS": {
+            "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 7000,
             "sid": "RDSOX1",
-            "is_rnav": true
-          },
-          "RDSOX": {
-            "cleared_altitude": 7000,
-            "sid": "RDSOX1",
-            "aircraft": "jet",
             "is_rnav": true
           }
         }
@@ -8979,7 +8940,7 @@
         "33": {
           "WORMS,DEARY,JFRYS,RDSOX,OSPRY,LAL,VIZTA,KNEED,GUURR,KIZER,GUANO,OMN,OCF,GNV,DDANY,GERCK,MZULO,LENDS,FSHUN,ROGAN": {
             "cleared_altitude": 2000,
-            "waypoints": "KISM-15/h150"
+            "waypoints": "KISM-15/h330"
           }
         }
       },
@@ -14442,7 +14403,7 @@
           "initial_controller": "11E",
           "initial_speed": 110,
           "flight_strip_route": "MLB KORL",
-          "waypoints": "N028.20.10.851,W080.56.24.805 N028.20.10.851,W080.56.24.805/h277/ho1D KORL",
+          "waypoints": "N028.28.02.089,W080.56.03.217 N028.25.48.090,W081.04.30.867/h275/ho1D KORL",
           "airports": ["KORL"],
           "airlines": {
             "KORL": [
@@ -26021,7 +25982,7 @@
           "initial_controller": "1N",
           "is_rnav": true,
           "initial_speed": 250,
-          "waypoints": "THANO/a7000-9000 RAGNR/a7000- LOKII/a5000 MUNKZ/a5000/s210 N028.52.28.867,W081.19.45.095/d3000 N028.57.20.629,W081.43.09.147 N028.57.20.629,W081.43.09.147 N028.57.20.629,W081.43.09.147 ACMOF/a1800 ZIRIL/a1100 KLEE-13/a100/delete",
+          "waypoints": "THANO/a7000-9000 RAGNR/a7000- LOKII/a5000 MUNKZ/a5000/s210/spspLG N028.52.28.867,W081.19.45.095/d3000 N028.57.20.629,W081.43.09.147 N028.57.20.629,W081.43.09.147 N028.57.20.629,W081.43.09.147 ACMOF/a1800 ZIRIL/a1100 KLEE-13/a100/delete",
           "airports": ["KLEE"],
           "airlines": {
             "KLEE": [
@@ -26115,7 +26076,7 @@
           "initial_controller": "1N",
           "is_rnav": true,
           "initial_speed": 250,
-          "waypoints": "THANO/a7000-9000 RAGNR/a7000- LOKII/a5000 MUNKZ/a5000/s210 N028.53.32.786,W081.25.30.917/d3000 UDUZI UGMAH/a2000 KSFB-9L/a100/delete",
+          "waypoints": "THANO/a7000-9000 RAGNR/a7000- LOKII/a5000/spspFI MUNKZ/a5000/s210 N028.53.32.786,W081.25.30.917/d3000 UDUZI UGMAH/a2000 KSFB-9L/a100/delete",
           "airports": ["KSFB"],
           "airlines": {
             "KSFB": [
@@ -27381,7 +27342,7 @@
           "initial_speed": 280,
           "initial_controller": "1B",
           "expect_approach": "I7L",
-          "waypoints": "FORYU/a13000+/s280 NICCK/a12000-14000 BGBBY/a10000+/s250 GTOUT/a9000-11000 TUGLE/ho1M BANYA/a7000/s210 HERVI/a4000 FONIK/a3000 SEEDO/a2500 COCAS/a1500 KMCO-17L/a90/delete",
+          "waypoints": "FORYU/a13000+/s280 NICCK/a12000-14000/spspIE BGBBY/a10000+/s250 GTOUT/a9000-11000 TUGLE/ho1M BANYA/a7000/s210 HERVI/a4000 FONIK/a3000 SEEDO/a2500 COCAS/a1500 KMCO-17L/a90/delete",
           "airports": ["KMCO"],
           "airlines": {
             "KMCO": [
@@ -27736,9 +27697,10 @@
           "initial_altitude": 19000,
           "initial_controller": "1B",
           "initial_speed": 280,
-          "waypoints": "CHEFS/a19000-21000/s280 MOOTS/a15000+ MUNGI HIJON/ho1M PARRX/a9000-11000/s250 HAANZ/a8000-9000/s220 WONMR/a6000/s210 PTMAN/s200 FONIK/a3000 SEEDO/a2500 COCAS/a1500 KMCO-17R/a90/delete",
+          "waypoints": "CHEFS/a19000-21000/s280 MOOTS/a15000+/spspIE MUNGI HIJON/ho1M PARRX/a9000-11000/s250 HAANZ/a8000-9000/s220 WONMR/a6000/s210 PTMAN/s200 FONIK/a3000 SEEDO/a2500 COCAS/a1500 KMCO-17R/a90/delete",
           "is_rnav": true,
           "expect_approach": "I7L",
+          "scratchpad": "IE",
           "airports": ["KMCO"],
           "airlines": {
             "KMCO": [
@@ -27835,7 +27797,8 @@
           "initial_controller": "1L",
           "initial_speed": 280,
           "expect_approach": "I8R",
-          "waypoints": "BULKS/a19000-20000/s280 PRICY/a13000-16000/s250 BOCCE JUMBA TAYYE/a10000-12000 ARHIP/ho1M GIRAF/a8000+/s220 DVOLA/a6000/s210 LYENS/s200 FBIAN/a3000 HAMMY/a3000 TUFFE/a2200 KMCO-18R/a94/delete",
+          "scratchpad": "IR",
+          "waypoints": "BULKS/a19000-20000/s280 PRICY/a13000-16000/s250/spspIR BOCCE JUMBA TAYYE/a10000-12000 ARHIP/ho1M GIRAF/a8000+/s220 DVOLA/a6000/s210 LYENS/s200 FBIAN/a3000 HAMMY/a3000 TUFFE/a2200 KMCO-18R/a94/delete",
           "is_rnav": true,
           "airports": ["KMCO"],
           "airlines": {
@@ -28012,7 +27975,8 @@
           "is_rnav": true,
           "initial_speed": 290,
           "expect_approach": "I8R",
-          "waypoints": "GRTNG/a17000/s290/ho1L GRNCH BUGGZ/a11000-16000/s280 BLAYK/ho1M BUNIE/a7000/s230 YAGGO/a6000/s210 NAVAL/a4000 ONNER/a3000 HAMMY/a3000 TUFFE/a2200 KMCO-18R/a94/delete",
+          "scratchpad": "IR",
+          "waypoints": "GRTNG/a17000/s290/ho1L GRNCH/spspIR BUGGZ/a11000-16000/s280 BLAYK/ho1M BUNIE/a7000/s230 YAGGO/a6000/s210 NAVAL/a4000 ONNER/a3000 HAMMY/a3000 TUFFE/a2200 KMCO-18R/a94/delete",
           "airports": ["KMCO"],
           "airlines": {
             "KMCO": [
@@ -29875,10 +29839,260 @@
           }
         }
       ]
+    },
+    "T492": {
+      "arrivals": [
+        {
+          "initial_altitude": 5000,
+          "initial_controller": "31M",
+          "is_rnav": true,
+          "initial_speed": 110,
+          "flight_strip_route": "./ PMPNO T492 DEARY",
+          "waypoints": "PMPNO/ho T492 DEARY",
+          "airports": ["KCOI", "KMLB", "KTIX", "X59"],
+          "airlines": {
+            "KMLB": [
+              {
+                "airport": "KTPA",
+                "icao": "TCF"
+              },
+              {
+                "airport": "KPIE",
+                "icao": "TCF"
+              },
+              {
+                "airport": "KTPA",
+                "icao": "SFY"
+              },
+              {
+                "airport": "KSRQ",
+                "icao": "BPX"
+              },
+              {
+                "airport": "KPIE",
+                "icao": "BPX"
+              },
+              {
+                "airport": "KSRQ",
+                "icao": "TCF"
+              },
+              {
+                "airport": "KVDF",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KPIE",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KSPG",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KTPF",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KSRQ",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KCLW",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              }
+            ],
+            "X59": [
+              {
+                "airport": "KVDF",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KPIE",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KSPG",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KTPF",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KSRQ",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KCLW",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              }
+            ],
+            "KCOI": [
+              {
+                "airport": "KVDF",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KPIE",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KSPG",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KTPF",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KSRQ",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KCLW",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              }
+            ],
+            "KTIX": [
+              {
+                "airport": "KVDF",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KPIE",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KSPG",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KTPF",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KSRQ",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "airport": "KCLW",
+                "icao": "N",
+                "fleet": "GAsinglepiston"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T492_O": {
+      "overflights": [
+        {
+          "airlines": [
+            {
+              "departure_airport": "KTPA",
+              "arrival_airport": "KVRB",
+              "icao": "TCF"
+            },
+            {
+              "departure_airport": "KPIE",
+              "arrival_airport": "KFPR",
+              "icao": "TCF"
+            },
+            {
+              "departure_airport": "KTPA",
+              "arrival_airport": "KSUA",
+              "icao": "SFY"
+            },
+            {
+              "departure_airport": "KSRQ",
+              "arrival_airport": "KVRB",
+              "icao": "BPX"
+            },
+            {
+              "departure_airport": "KPIE",
+              "arrival_airport": "KFPR",
+              "icao": "BPX"
+            },
+            {
+              "departure_airport": "KSRQ",
+              "arrival_airport": "KSUA",
+              "icao": "TCF"
+            },
+            {
+              "departure_airport": "KVDF",
+              "arrival_airport": "KVRB",
+              "icao": "N",
+              "fleet": "GAsinglepiston"
+            },
+            {
+              "departure_airport": "KPIE",
+              "arrival_airport": "KFPR",
+              "icao": "N",
+              "fleet": "GAsinglepiston"
+            },
+            {
+              "departure_airport": "KSPG",
+              "arrival_airport": "KSUA",
+              "icao": "N",
+              "fleet": "GAsinglepiston"
+            },
+            {
+              "departure_airport": "KTPF",
+              "arrival_airport": "KVRB",
+              "icao": "N",
+              "fleet": "GAsinglepiston"
+            },
+            {
+              "departure_airport": "KSRQ",
+              "arrival_airport": "KFPR",
+              "icao": "N",
+              "fleet": "GAsinglepiston"
+            },
+            {
+              "departure_airport": "KCLW",
+              "arrival_airport": "KSUA",
+              "icao": "N",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "initial_altitude": 5000,
+          "initial_controller": "31M",
+          "assigned_altitude": 5000,
+          "cruise_altitude": 5000,
+          "initial_speed": 110,
+          "is_rnav": true,
+          "description": "T492 eastbound overflights",
+          "waypoints": "PMPNO/ho T492 DEARY"
+        }
+      ]
     }
   },
   "scenarios": {
-    "CO1 MCO/S ORL/E SFB/E": {
+    "Combined: CO1 MCO/S ORL/E SFB/E": {
+      "description": "F11 Config 1: \n\nOrlando International (MCO) is south. \n\nOrlando Executive (ORL) is east. \n\nOrlando Sanford (SFB) is east. \n\nRest of the satellites follow suit with the others. Leesburg (LEE) is south, landing and departing runway 13. Kissimmee (ISM) is south, landing and departing 15. Melbourne International (MLB) is east.",
       "arrival_runways": [
         {
           "airport": "KMCO",
@@ -30111,6 +30325,15 @@
           "X59": 0,
           "KCOI": 1,
           "KTIX": 2
+        },
+        "T492": {
+          "KMLB": 1,
+          "X59": 1,
+          "KCOI": 1,
+          "KTIX": 1
+        },
+        "T492_O": {
+          "overflights": 3
         },
         "VIZTA": {
           "KORL": 2,
@@ -30324,7 +30547,8 @@
         "direction": "120-140"
       }
     },
-    "CO2 MCO/S ORL/W SFB/W": {
+    "Combined: CO2 MCO/S ORL/W SFB/W": {
+      "description": "F11 Config 2: \n\nOrlando International (MCO) is south. \n\nOrlando Executive (ORL) is west. \n\nOrlando Sanford (SFB) is west. \n\nRest of the satellites follow suit with the others. Leesburg (LEE) is south, landing and departing runway 13. Kissimmee (ISM) is south, landing and departing 15. Melbourne International (MLB) is west.",
       "arrival_runways": [
         {
           "airport": "KMCO",
@@ -30558,6 +30782,15 @@
           "KCOI": 1,
           "KTIX": 2
         },
+        "T492": {
+          "KMLB": 1,
+          "X59": 1,
+          "KCOI": 1,
+          "KTIX": 1
+        },
+        "T492_O": {
+          "overflights": 3
+        },
         "VIZTA": {
           "KORL": 2,
           "KSFB": 4,
@@ -30770,7 +31003,8 @@
         "direction": "190-250"
       }
     },
-    "CO3 MCO/S ORL/E SFB/W": {
+    "Combined: CO3 MCO/S ORL/E SFB/W": {
+      "description": "F11 Config 3: \n\nOrlando International (MCO) is south. \n\nOrlando Executive (ORL) is east. \n\nOrlando Sanford (SFB) is west. \n\nRest of the satellites follow suit with the others. Leesburg (LEE) is south, landing and departing runway 13. Kissimmee (ISM) is south, landing and departing 15. Melbourne International (MLB) is east.",
       "arrival_runways": [
         {
           "airport": "KMCO",
@@ -31003,6 +31237,15 @@
           "X59": 0,
           "KCOI": 1,
           "KTIX": 2
+        },
+        "T492": {
+          "KMLB": 1,
+          "X59": 1,
+          "KCOI": 1,
+          "KTIX": 1
+        },
+        "T492_O": {
+          "overflights": 3
         },
         "VIZTA": {
           "KORL": 2,
@@ -31217,7 +31460,8 @@
         "speed": "0-5"
       }
     },
-    "CO4 MCO/S ORL/W SFB/E": {
+    "Combined: CO4 MCO/S ORL/W SFB/E": {
+      "description": "F11 Config 4: \n\nOrlando International (MCO) is south. \n\nOrlando Executive (ORL) is west. \n\nOrlando Sanford (SFB) is east. \n\nRest of the satellites follow suit with the others. Leesburg (LEE) is south, landing and departing runway 13. Kissimmee (ISM) is south, landing and departing 15. Melbourne International (MLB) is east.",
       "arrival_runways": [
         {
           "airport": "KMCO",
@@ -31451,6 +31695,15 @@
           "KCOI": 1,
           "KTIX": 2
         },
+        "T492": {
+          "KMLB": 1,
+          "X59": 1,
+          "KCOI": 1,
+          "KTIX": 1
+        },
+        "T492_O": {
+          "overflights": 3
+        },
         "VIZTA": {
           "KORL": 2,
           "KSFB": 4,
@@ -31644,7 +31897,7 @@
           "airport": "X59",
           "rate": 1,
           "runway": "10",
-          "category": "INTRA"
+          "category": "ALL"
         },
         {
           "airport": "X23",
@@ -31663,7 +31916,8 @@
         "direction": "180-240"
       }
     },
-    "CO5 MCO/N ORL/E SFB/E": {
+    "Combined: CO5 MCO/N ORL/E SFB/E": {
+      "description": "F11 Config 5: \n\nOrlando International (MCO) is north. \n\nOrlando Executive (ORL) is east. \n\nOrlando Sanford (SFB) is east. \n\nRest of the satellites follow suit with the others. Leesburg (LEE) is north, landing and departing runway 31. Kissimmee (ISM) is north, landing and departing 33. Melbourne International (MLB) is east.",
       "arrival_runways": [
         {
           "airport": "KMCO",
@@ -31765,7 +32019,7 @@
         "GRNCH5.MCON": {
           "KMCO": 13
         },
-        "GTOUT1": {
+        "SNFLD3.MCO": {
           "KMCO": 15
         },
         "JAFAR3.MCO": {
@@ -31896,6 +32150,15 @@
           "X59": 0,
           "KCOI": 1,
           "KTIX": 2
+        },
+        "T492": {
+          "KMLB": 1,
+          "X59": 1,
+          "KCOI": 1,
+          "KTIX": 1
+        },
+        "T492_O": {
+          "overflights": 3
         },
         "VIZTA": {
           "KORL": 2,
@@ -32103,7 +32366,8 @@
         "direction": "340-100"
       }
     },
-    "CO6 MCO/N ORL/W SFB/W": {
+    "Combined: CO6 MCO/N ORL/W SFB/W": {
+      "description": "F11 Config 6: \n\nOrlando International (MCO) is north. \n\nOrlando Executive (ORL) is west. \n\nOrlando Sanford (SFB) is west. \n\nRest of the satellites follow suit with the others. Leesburg (LEE) is north, landing and departing runway 31. Kissimmee (ISM) is north, landing and departing 33. Melbourne International (MLB) is west.",
       "arrival_runways": [
         {
           "airport": "KMCO",
@@ -32205,7 +32469,7 @@
         "GRNCH5.MCON": {
           "KMCO": 13
         },
-        "GTOUT1": {
+        "SNFLD3.MCO": {
           "KMCO": 15
         },
         "JAFAR3.MCO": {
@@ -32336,6 +32600,15 @@
           "X59": 0,
           "KCOI": 1,
           "KTIX": 2
+        },
+        "T492": {
+          "KMLB": 1,
+          "X59": 1,
+          "KCOI": 1,
+          "KTIX": 1
+        },
+        "T492_O": {
+          "overflights": 3
         },
         "VIZTA": {
           "KORL": 2,
@@ -32543,7 +32816,8 @@
         "direction": "340-100"
       }
     },
-    "CO7 MCO/N ORL/E SFB/W": {
+    "Combined: CO7 MCO/N ORL/E SFB/W": {
+      "description": "F11 Config 7: \n\nOrlando International (MCO) is north. \n\nOrlando Executive (ORL) is east. \n\nOrlando Sanford (SFB) is west. \n\nRest of the satellites follow suit with the others. Leesburg (LEE) is north, landing and departing runway 31. Kissimmee (ISM) is north, landing and departing 33. Melbourne International (MLB) is east.",
       "arrival_runways": [
         {
           "airport": "KMCO",
@@ -32645,7 +32919,7 @@
         "GRNCH5.MCON": {
           "KMCO": 13
         },
-        "GTOUT1": {
+        "SNFLD3.MCO": {
           "KMCO": 15
         },
         "JAFAR3.MCO": {
@@ -32776,6 +33050,15 @@
           "X59": 0,
           "KCOI": 1,
           "KTIX": 2
+        },
+        "T492": {
+          "KMLB": 1,
+          "X59": 1,
+          "KCOI": 1,
+          "KTIX": 1
+        },
+        "T492_O": {
+          "overflights": 3
         },
         "VIZTA": {
           "KORL": 2,
@@ -32983,308 +33266,8 @@
         "direction": "340-100"
       }
     },
-    "Satellite Disney South/East": {
-      "arrival_runways": [
-        {
-          "airport": "KORL",
-          "runway": "7"
-        },
-        {
-          "airport": "KISM",
-          "runway": "15"
-        },
-        {
-          "airport": "KSFB",
-          "runway": "9L"
-        },
-        {
-          "airport": "KSFB",
-          "runway": "9R"
-        },
-        {
-          "airport": "KLEE",
-          "runway": "13"
-        },
-        {
-          "airport": "KTIX",
-          "runway": "18"
-        },
-        {
-          "airport": "KCOI",
-          "runway": "11"
-        },
-        {
-          "airport": "KMLB",
-          "runway": "27L"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "17R"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "18R"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "17L"
-        }
-      ],
-      "inbound_rates": {
-        "ORL/ISM/SFB.SATSE": { "KORL": 5, "KISM": 2, "KSFB": 9 },
-        "T210S": {
-          "overflights": 2
-        },
-        "T210N": {
-          "overflights": 3
-        },
-        "PRICY5.SATDSE": {
-          "KORL": 1,
-          "KSFB": 2,
-          "KISM": 1,
-          "KMLB": 1,
-          "KLEE": 1
-        },
-        "DOWNN.MINEE6.SATDSEJ": {
-          "KORL": 1,
-          "KISM": 1,
-          "KTIX": 2,
-          "KCOI": 1,
-          "KLEE": 0,
-          "KSFB": 2
-        },
-        "TTHOR3.SATDSE": {
-          "KORL": 3,
-          "KSFB": 7,
-          "KLEE": 2
-        },
-        "MCODEP.FNLS": {
-          "KMCO": 20
-        },
-        "MCOARR.SATS": {
-          "KMCO": 20
-        }
-      },
-      "configuration": "SDS",
-      "departure_runways": [
-        {
-          "airport": "KISM",
-          "rate": 5,
-          "runway": "15"
-        }
-      ]
-    },
-    "Final Combined South": {
-      "arrival_runways": [
-        {
-          "airport": "KMCO",
-          "runway": "17R"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "17L"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "18R"
-        },
-        {
-          "airport": "KORL",
-          "runway": "7"
-        },
-        {
-          "airport": "KSFB",
-          "runway": "9L"
-        }
-      ],
-      "inbound_rates": {
-        "GRNCH5.FNLS": {
-          "KMCO": 17
-        },
-        "PRICY5.FNLS": {
-          "KMCO": 10
-        },
-        "GTOUT1.FNLS": {
-          "KMCO": 15
-        },
-        "MUNGI1.FNLS": {
-          "KMCO": 12
-        },
-        "ORL/SFB.FNLS": {
-          "KORL": 20
-        },
-        "MCODEP.FNLS": {
-          "KMCO": 20
-        },
-        "ORL/SFB.SATDSE": {
-          "KORL": 5,
-          "KSFB": 5
-        }
-      },
-      "vfr_rate_scale": 1.2,
-      "configuration": "FCS",
-      "wind": {
-        "direction": "094-173"
-      }
-    },
-    "Final Combined North": {
-      "arrival_runways": [
-        {
-          "airport": "KMCO",
-          "runway": "36L"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "35L"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "35R"
-        },
-        {
-          "airport": "KORL",
-          "runway": "7"
-        },
-        {
-          "airport": "KISM",
-          "runway": "6"
-        }
-      ],
-      "inbound_rates": {
-        "GRNCH5.FNLN": {
-          "KMCO": 17
-        },
-        "MUNGI1.FNLN": {
-          "KMCO": 12
-        },
-        "SNFLD3.FNLN": {
-          "KMCO": 15
-        },
-        "PRICY5.FNLN": {
-          "KMCO": 10
-        },
-        "ORL/SFB.FNLS": {
-          "KORL": 17
-        },
-        "ISM6.FNLN": {
-          "KISM": 5
-        },
-        "MCODEP.FNLN": {
-          "KMCO": 25
-        }
-      },
-      "vfr_rate_scale": 1.2,
-      "configuration": "FCN",
-      "wind": {
-        "direction": "275-094"
-      }
-    },
-    "Final Three Runways Combined South": {
-      "arrival_runways": [
-        {
-          "airport": "KMCO",
-          "runway": "17R"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "17L"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "18R"
-        },
-        {
-          "airport": "KORL",
-          "runway": "7"
-        },
-        {
-          "airport": "KSFB",
-          "runway": "9L"
-        }
-      ],
-      "inbound_rates": {
-        "GRNCH5.FNLS3": {
-          "KMCO": 25
-        },
-        "PRICY5.FNLS": {
-          "KMCO": 15
-        },
-        "GTOUT1.FNLS3": {
-          "KMCO": 25
-        },
-        "MUNGI1.FNLS": {
-          "KMCO": 15
-        },
-        "ORL/SFB.FNLS": {
-          "KORL": 20
-        },
-        "MCODEP.FNLS": {
-          "KMCO": 20
-        },
-        "ORL/SFB.SATDSE": {
-          "KORL": 5,
-          "KSFB": 5
-        }
-      },
-      "vfr_rate_scale": 1.2,
-      "configuration": "FCS",
-      "wind": {
-        "direction": "094-173"
-      }
-    },
-    "Final Three Runways Combined North": {
-      "arrival_runways": [
-        {
-          "airport": "KMCO",
-          "runway": "36L"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "35L"
-        },
-        {
-          "airport": "KMCO",
-          "runway": "35R"
-        },
-        {
-          "airport": "KORL",
-          "runway": "7"
-        },
-        {
-          "airport": "KISM",
-          "runway": "6"
-        }
-      ],
-      "inbound_rates": {
-        "GRNCH5.FNLN": {
-          "KMCO": 17
-        },
-        "MUNGI1.FNLN3": {
-          "KMCO": 25
-        },
-        "SNFLD3.FNLN": {
-          "KMCO": 15
-        },
-        "PRICY5.FNLN3": {
-          "KMCO": 25
-        },
-        "ORL/SFB.FNLS": {
-          "KORL": 17
-        },
-        "ISM6.FNLN": {
-          "KISM": 5
-        },
-        "MCODEP.FNLN": {
-          "KMCO": 25
-        }
-      },
-      "vfr_rate_scale": 1.2,
-      "configuration": "FCN",
-      "wind": {
-        "direction": "275-094"
-      }
-    },
-    "CO8 MCO/N ORL/W SFB/E": {
+    "Combined: CO8 MCO/N ORL/W SFB/E": {
+      "description": "F11 Config 8: \n\nOrlando International (MCO) is north. \n\nOrlando Executive (ORL) is west. \n\nOrlando Sanford (SFB) is east. \n\nRest of the satellites follow suit with the others. Leesburg (LEE) is north, landing and departing runway 31. Kissimmee (ISM) is north, landing and departing 33. Melbourne International (MLB) is east.",
       "arrival_runways": [
         {
           "airport": "KMCO",
@@ -33386,7 +33369,7 @@
         "GRNCH5.MCON": {
           "KMCO": 13
         },
-        "GTOUT1": {
+        "SNFLD3.MCO": {
           "KMCO": 15
         },
         "JAFAR3.MCO": {
@@ -33517,6 +33500,15 @@
           "X59": 0,
           "KCOI": 1,
           "KTIX": 2
+        },
+        "T492": {
+          "KMLB": 1,
+          "X59": 1,
+          "KCOI": 1,
+          "KTIX": 1
+        },
+        "T492_O": {
+          "overflights": 3
         },
         "VIZTA": {
           "KORL": 2,
@@ -33717,6 +33709,315 @@
       ],
       "wind": {
         "direction": "280-030"
+      }
+    },
+    "SRD: CO1 MCO/S ORL/E SFB/E": {
+      "description": "SRD Config 5: MCO/N ORL/E SFB/E: \n\nOrlando International (MCO) is south, landing 17L, 17R and 18R. \n\nOrlando Executive (ORL) is east, landing runway 7. \n\nOrlando Sanford (SFB) is east, landing runways 9L and 9R. \n\nKissimmee (ISM) is south, landing and departing 15. Leesburg (LEE) is south, landing runway 13.",
+      "arrival_runways": [
+        {
+          "airport": "KORL",
+          "runway": "7"
+        },
+        {
+          "airport": "KISM",
+          "runway": "15"
+        },
+        {
+          "airport": "KSFB",
+          "runway": "9L"
+        },
+        {
+          "airport": "KSFB",
+          "runway": "9R"
+        },
+        {
+          "airport": "KLEE",
+          "runway": "13"
+        },
+        {
+          "airport": "KTIX",
+          "runway": "18"
+        },
+        {
+          "airport": "KCOI",
+          "runway": "11"
+        },
+        {
+          "airport": "KMLB",
+          "runway": "27L"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "17R"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "18R"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "17L"
+        }
+      ],
+      "inbound_rates": {
+        "ORL/ISM/SFB.SATSE": { "KORL": 5, "KISM": 2, "KSFB": 9 },
+        "T210S": {
+          "overflights": 2
+        },
+        "T210N": {
+          "overflights": 3
+        },
+        "PRICY5.SATDSE": {
+          "KORL": 1,
+          "KSFB": 2,
+          "KISM": 1,
+          "KMLB": 1,
+          "KLEE": 1
+        },
+        "DOWNN.MINEE6.SATDSEJ": {
+          "KORL": 1,
+          "KISM": 1,
+          "KTIX": 2,
+          "KCOI": 1,
+          "KLEE": 0,
+          "KSFB": 2
+        },
+        "TTHOR3.SATDSE": {
+          "KORL": 3,
+          "KSFB": 7,
+          "KLEE": 2
+        },
+        "MCODEP.FNLS": {
+          "KMCO": 20
+        },
+        "MCOARR.SATS": {
+          "KMCO": 20
+        },
+        "T492_O": {
+          "overflights": 3
+        }
+      },
+      "configuration": "SDS",
+      "departure_runways": [
+        {
+          "airport": "KISM",
+          "rate": 5,
+          "runway": "15"
+        }
+      ]
+    },
+    "Final Combined South": {
+      "description": "Final Combined South: \n\nAll MCO finals are combined, working arrivals to runways 17L, 17R and 18R..",
+      "arrival_runways": [
+        {
+          "airport": "KMCO",
+          "runway": "17R"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "17L"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "18R"
+        },
+        {
+          "airport": "KORL",
+          "runway": "7"
+        },
+        {
+          "airport": "KSFB",
+          "runway": "9L"
+        }
+      ],
+      "inbound_rates": {
+        "GRNCH5.FNLS": {
+          "KMCO": 17
+        },
+        "PRICY5.FNLS": {
+          "KMCO": 10
+        },
+        "GTOUT1.FNLS": {
+          "KMCO": 15
+        },
+        "MUNGI1.FNLS": {
+          "KMCO": 12
+        },
+        "ORL/SFB.FNLS": {
+          "KORL": 20
+        },
+        "MCODEP.FNLS": {
+          "KMCO": 20
+        },
+        "ORL/SFB.SATDSE": {
+          "KORL": 5,
+          "KSFB": 5
+        }
+      },
+      "vfr_rate_scale": 1.2,
+      "configuration": "FCS",
+      "wind": {
+        "direction": "094-173"
+      }
+    },
+    "Final Combined North": {
+      "description": "Final Combined North: \n\nAll MCO finals are combined, working arrivals to runways 36L, 35L and 35R. \n\nOrlando Executive (ORL) is east, landing runway 7. \n\nKissimmee (ISM) is landing runway 6.",
+      "arrival_runways": [
+        {
+          "airport": "KMCO",
+          "runway": "36L"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "35L"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "35R"
+        },
+        {
+          "airport": "KORL",
+          "runway": "7"
+        },
+        {
+          "airport": "KISM",
+          "runway": "6"
+        }
+      ],
+      "inbound_rates": {
+        "GRNCH5.FNLN": {
+          "KMCO": 17
+        },
+        "MUNGI1.FNLN": {
+          "KMCO": 12
+        },
+        "SNFLD3.FNLN": {
+          "KMCO": 15
+        },
+        "PRICY5.FNLN": {
+          "KMCO": 10
+        },
+        "ORL/SFB.FNLS": {
+          "KORL": 17
+        },
+        "ISM6.FNLN": {
+          "KISM": 5
+        },
+        "MCODEP.FNLN": {
+          "KMCO": 25
+        }
+      },
+      "vfr_rate_scale": 1.2,
+      "configuration": "FCN",
+      "wind": {
+        "direction": "275-094"
+      }
+    },
+    "Final Three Runways Combined South": {
+      "description": "Final Three Runways Combined South: \n\nAll MCO finals are combined with higher arrival rates, working a full three-runway push to 17L, 17R and 18R.",
+      "arrival_runways": [
+        {
+          "airport": "KMCO",
+          "runway": "17R"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "17L"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "18R"
+        },
+        {
+          "airport": "KORL",
+          "runway": "7"
+        },
+        {
+          "airport": "KSFB",
+          "runway": "9L"
+        }
+      ],
+      "inbound_rates": {
+        "GRNCH5.FNLS3": {
+          "KMCO": 25
+        },
+        "PRICY5.FNLS": {
+          "KMCO": 15
+        },
+        "GTOUT1.FNLS3": {
+          "KMCO": 25
+        },
+        "MUNGI1.FNLS": {
+          "KMCO": 15
+        },
+        "ORL/SFB.FNLS": {
+          "KORL": 20
+        },
+        "MCODEP.FNLS": {
+          "KMCO": 20
+        },
+        "ORL/SFB.SATDSE": {
+          "KORL": 5,
+          "KSFB": 5
+        }
+      },
+      "vfr_rate_scale": 1.2,
+      "configuration": "FCS",
+      "wind": {
+        "direction": "094-173"
+      }
+    },
+    "Final Three Runways Combined North": {
+      "description": "Final Three Runways Combined North: \n\nAll MCO finals are combined with higher arrival rates, working a full three-runway push to 36L, 35L and 35R.",
+      "arrival_runways": [
+        {
+          "airport": "KMCO",
+          "runway": "36L"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "35L"
+        },
+        {
+          "airport": "KMCO",
+          "runway": "35R"
+        },
+        {
+          "airport": "KORL",
+          "runway": "7"
+        },
+        {
+          "airport": "KISM",
+          "runway": "6"
+        }
+      ],
+      "inbound_rates": {
+        "GRNCH5.FNLN": {
+          "KMCO": 17
+        },
+        "MUNGI1.FNLN3": {
+          "KMCO": 25
+        },
+        "SNFLD3.FNLN": {
+          "KMCO": 15
+        },
+        "PRICY5.FNLN3": {
+          "KMCO": 25
+        },
+        "ORL/SFB.FNLS": {
+          "KORL": 17
+        },
+        "ISM6.FNLN": {
+          "KISM": 5
+        },
+        "MCODEP.FNLN": {
+          "KMCO": 25
+        }
+      },
+      "vfr_rate_scale": 1.2,
+      "configuration": "FCN",
+      "wind": {
+        "direction": "275-094"
       }
     }
   }
