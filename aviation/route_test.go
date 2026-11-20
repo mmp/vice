@@ -1471,6 +1471,15 @@ func TestRouteAltitudeFloor(t *testing.T) {
 			"KSFO": {Id: "KSFO", STARs: map[string]STAR{
 				"SERFR4": {Common: WaypointArray{{Fix: "SERFR"}, atOrAbove("NRRLI", 20000), atOrAbove("FOLET", 8000)}},
 			}},
+			"KCLT": {Id: "KCLT", STARs: map[string]STAR{
+				"BANKR8": {
+					Transitions: map[string]WaypointArray{
+						"PONZE": {{Fix: "PONZE"}, atOrAbove("TRAKS", 27000), atOrAbove("CRDET", 17000),
+							atOrAbove("BANKR", 13000), {Fix: "DEBBT"}},
+					},
+					Common: WaypointArray{atOrAbove("BANKR", 13000), {Fix: "DEBBT"}},
+				},
+			}},
 			// The CIFP covers no procedures outside the US.
 			"EGLL": {Id: "EGLL"},
 			// JFK's STARs are open routes with no crossing restrictions.
@@ -1493,11 +1502,21 @@ func TestRouteAltitudeFloor(t *testing.T) {
 		{"FINZZ2 MISEN RNDRZ4", "KSNA", "KLAS", 24000},
 		// An airway between the entry fix and the STAR doesn't hide it.
 		{"FINZZ3 MISEN J146 RNDRZ4", "KSNA", "KLAS", 24000},
-		// Naming no transition of the STAR, every way of flying it is at or
-		// above the lowest transition's floor.
+		// Meeting the STAR nowhere, every way of flying it is at or above the
+		// lowest transition's floor.
 		{"FINZZ3 NNAVY BLAZN RNDRZ4", "KSNA", "KLAS", 19000},
 		// Only the SID has anything to say.
 		{"FINZZ3 NNAVY BLAZN LAS", "KSNA", "KLAS", 10000},
+		// Leaving the SID partway along a transition, the flight meets only
+		// the restrictions up to there.
+		{"FINZZ3 ZOOMM BLAZN", "KSNA", "KJFK", 16000},
+		{"FINZZ3 FINZZ BLAZN", "KSNA", "KJFK", 10000},
+		// Joining the STAR partway along a transition, the flight meets only
+		// the restrictions from there on; joining at the common route, only
+		// the common route's.
+		{"PONZE BANKR8", "KGSP", "KCLT", 27000},
+		{"CRDET BANKR BANKR8", "KCAE", "KCLT", 17000},
+		{"SOTHH BANKR BANKR8", "KGSP", "KCLT", 13000},
 		// A SID with only at-or-below restrictions is no floor at all.
 		{"HAWWC3 IKAYE", "KSNA", "KSFO", 0},
 		// With no transitions, the common route is the only way to fly the

@@ -6,6 +6,7 @@ package aviation
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 
@@ -217,30 +218,41 @@ func (wa WaypointArray) AltitudeFloor() int {
 	return int(floor)
 }
 
-// transitionFloor returns the AltitudeFloor of the transition a route joins a
-// procedure at. The fields are the route's tokens working outward from the
-// procedure's own name; the first of them naming a transition is the one
-// flown, since an airway or a fix off the procedure may sit between. Naming
-// none, the route may fly any of the transitions or the common route alone,
-// so every way of flying the procedure is at or above the lowest of their
-// floors.
-func transitionFloor(transitions map[string]WaypointArray, common WaypointArray, fields []string) int {
+// transitionFloor returns the AltitudeFloor of the part of a SID or STAR that
+// a filed route flies. fields holds the words of the filed route text, such as
+// fix names, airway names and DCT, in order of distance from the procedure's
+// name. The route joins or leaves the procedure at the farthest fix in the
+// first unbroken run of words that name fixes on the procedure. flown returns
+// the part of one of the procedure's routes that the flight flies, given the
+// index of that fix. If no word names a fix on the procedure, the flight may
+// fly any transition or the common route alone, so the floor is the lowest of
+// their floors.
+func transitionFloor(transitions map[string]WaypointArray, common WaypointArray, fields []string,
+	flown func(wps WaypointArray, i int) WaypointArray) int {
+	routes := slices.Collect(maps.Values(transitions))
+	if len(common) > 0 {
+		routes = append(routes, common)
+	}
+	meet := ""
 	for _, f := range fields {
-		if wps, ok := transitions[f]; ok {
-			return wps.AltitudeFloor()
+		if slices.ContainsFunc(routes, func(wps WaypointArray) bool { return wps.containsFix(f) }) {
+			meet = f
+		} else if meet != "" {
+			break
 		}
 	}
 	floor := -1
-	lower := func(wps WaypointArray) {
+	for _, wps := range routes {
+		if meet != "" {
+			i := slices.IndexFunc(wps, func(wp Waypoint) bool { return wp.Fix == meet })
+			if i == -1 {
+				continue
+			}
+			wps = flown(wps, i)
+		}
 		if f := wps.AltitudeFloor(); floor == -1 || f < floor {
 			floor = f
 		}
-	}
-	for _, wps := range transitions {
-		lower(wps)
-	}
-	if len(common) > 0 {
-		lower(common)
 	}
 	return max(floor, 0)
 }
@@ -265,17 +277,17 @@ func routeSID(db Database, fields []string, icao ICAOAirportCode) (SID, int, boo
 	return SID{}, 0, false
 }
 
-// RouteAltitudeFloor returns the lowest altitude a flight filing the route can
-// cruise at: the highest "at or above" restriction its SID and its STAR
-// publish. It is 0 when the route names neither, as one out of an airport the
-// CIFP doesn't cover can't, and when the procedures it does name publish no
-// such restriction, as the open-route STARs into JFK don't.
+// RouteAltitudeFloor returns the lowest altitude that a flight filing the
+// route can cruise at. This is the highest "at or above" restriction on the
+// parts of the route's SID and STAR that the flight flies. It is 0 if the
+// route names no SID or STAR, or if those procedures have no such restriction.
 func RouteAltitudeFloor(db Database, route string, departureAirport, arrivalAirport ICAOAirportCode) int {
 	fields := strings.Fields(route)
 	floor := 0
 
 	if sid, i, ok := routeSID(db, fields, departureAirport); ok {
-		floor = max(floor, transitionFloor(sid.EnrouteTransitions, sid.Common, fields[i+1:]))
+		floor = max(floor, transitionFloor(sid.EnrouteTransitions, sid.Common, fields[i+1:],
+			func(wps WaypointArray, i int) WaypointArray { return wps[:i+1] }))
 	}
 
 	end := len(fields)
@@ -286,7 +298,8 @@ func RouteAltitudeFloor(db Database, route string, departureAirport, arrivalAirp
 		before := slices.Clone(fields[:end-1])
 		slices.Reverse(before)
 		s := db.AirportSTARs(arrivalAirport)[star]
-		floor = max(floor, transitionFloor(s.Transitions, s.Common, before))
+		floor = max(floor, transitionFloor(s.Transitions, s.Common, before,
+			func(wps WaypointArray, i int) WaypointArray { return wps[i:] }))
 	}
 
 	return floor
