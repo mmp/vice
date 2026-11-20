@@ -4382,27 +4382,9 @@
     "BUUDD3": {
       "arrivals": [
         {
-          "waypoints": "BUUDD/a12000/ho WEIZZ",
-          "runway_waypoints": {
-            "KSUS": {
-              "8L": "WEIZZ STL FTZ/t149",
-              "8R": "WEIZZ STL FTZ/t149",
-              "26L": "WEIZZ EERRR DSETH CSX/t215",
-              "26R": "WEIZZ EERRR DSETH CSX/t215"
-            },
-            "KCPS": {
-              "12R": "WEIZZ JULYA PAMMM/t186",
-              "30L": "WEIZZ JULYA PAMMM SUGAR/t233",
-              "30R": "WEIZZ JULYA PAMMM SUGAR/t233"
-            },
-            "KBLV": {
-              "14L": "WEIZZ JULYA PAMMM TOY/t231",
-              "14R": "WEIZZ JULYA PAMMM TOY/t231",
-              "32L": "WEIZZ JULYA PAMMM DUTMY/t228",
-              "32R": "WEIZZ JULYA PAMMM DUTMY/t228"
-            }
-          },
           "star": "BUUDD3",
+          "spawn": "BUUDD",
+          "waypoint_actions": { "BUUDD": "ho" },
           "initial_controller": "C59",
           "initial_altitude": 12000,
           "initial_speed": 280,
@@ -4446,33 +4428,9 @@
     "DELMA4": {
       "arrivals": [
         {
-          "waypoints": "DELMA/a13000/ho MMRSN",
-          "runway_waypoints": {
-            "KSUS": {
-              "8L": "MMRSN DERDF/t349",
-              "8R": "MMRSN DERDF/t349",
-              "26L": "MMRSN EMKAA/t349",
-              "26R": "MMRSN EMKAA/t349"
-            },
-            "KCPS": {
-              "12R": "MMRSN FOSKU/t080",
-              "30L": "MMRSN ESSAR HOLLT/t033",
-              "30R": "MMRSN ESSAR HOLLT/t033"
-            },
-            "KBLV": {
-              "14L": "MMRSN ESSAR/t084",
-              "14R": "MMRSN ESSAR/t084",
-              "32L": "MMRSN ESSAR/t084",
-              "32R": "MMRSN ESSAR/t084"
-            },
-            "KALN": {
-              "11": "MMRSN CSX/t039",
-              "17": "MMRSN CSX/t039",
-              "29": "MMRSN CSX/t039",
-              "35": "MMRSN CSX/t039"
-            }
-          },
           "star": "DELMA4",
+          "spawn": "DELMA",
+          "waypoint_actions": { "DELMA": "ho" },
           "initial_controller": "C52",
           "initial_altitude": 13000,
           "initial_speed": 280,
@@ -4526,16 +4484,9 @@
     "DIRTT2": {
       "arrivals": [
         {
-          "waypoints": "DIRTT/a13000/ho SEDDN BERGY",
-          "runway_waypoints": {
-            "KSUS": {
-              "8L": "BERGY FTZ/t149",
-              "8R": "BERGY FTZ/t149",
-              "26L": "BERGY DWEES EMKAA/t349",
-              "26R": "BERGY DWEES EMKAA/t349"
-            }
-          },
           "star": "DIRTT2",
+          "spawn": "DIRTT",
+          "waypoint_actions": { "DIRTT": "ho" },
           "initial_controller": "C52",
           "initial_altitude": 13000,
           "initial_speed": 280,
@@ -4559,16 +4510,9 @@
     "JHAUN1": {
       "arrivals": [
         {
-          "waypoints": "JHAUN/a12000/ho ESSAR",
-          "runway_waypoints": {
-            "KSUS": {
-              "8L": "ESSAR DERDF/t346",
-              "8R": "ESSAR DERDF/t346",
-              "26L": "ESSAR PATEY EMKAA/t346",
-              "26R": "ESSAR PATEY EMKAA/t346"
-            }
-          },
           "star": "JHAUN1",
+          "spawn": "JHAUN",
+          "waypoint_actions": { "JHAUN": "ho" },
           "initial_controller": "C54",
           "initial_altitude": 12000,
           "initial_speed": 280,
@@ -4592,16 +4536,9 @@
     "SLVER1": {
       "arrivals": [
         {
-          "waypoints": "SLVER/a12000/ho GLASS",
-          "runway_waypoints": {
-            "KSUS": {
-              "8L": "GLASS DERDF/t346",
-              "8R": "GLASS DERDF/t346",
-              "26L": "GLASS EMKAA/flyover/t346",
-              "26R": "GLASS EMKAA/flyover/t346"
-            }
-          },
           "star": "SLVER1",
+          "spawn": "SLVER",
+          "waypoint_actions": { "SLVER": "ho" },
           "initial_controller": "C54",
           "initial_altitude": 12000,
           "initial_speed": 280,
@@ -4625,21 +4562,9 @@
     "DIXEE3": {
       "arrivals": [
         {
-          "waypoints": "DIXEE/a13000/ho EVVNS",
-          "runway_waypoints": {
-            "KCPS": {
-              "12R": "EVVNS FOSKU/t082",
-              "30L": "EVVNS ESSAR HOLLT/t030",
-              "30R": "EVVNS ESSAR HOLLT/t030"
-            },
-            "KBLV": {
-              "14L": "EVVNS ESSAR/t084",
-              "14R": "EVVNS ESSAR/t084",
-              "32L": "EVVNS ESSAR/t084",
-              "32R": "EVVNS ESSAR/t084"
-            }
-          },
           "star": "DIXEE3",
+          "spawn": "DIXEE",
+          "waypoint_actions": { "DIXEE": "ho" },
           "initial_controller": "C52",
           "initial_altitude": 13000,
           "initial_speed": 250,
@@ -4673,25 +4598,9 @@
     "FARMR3": {
       "arrivals": [
         {
-          "waypoints": "FARMR/a13000/ho FASHE",
-          "runway_waypoints": {
-            "KCPS": {
-              "12R": "FASHE PAMMM/t185",
-              "30L": "FASHE PAMMM/t185",
-              "30R": "FASHE PAMMM/t185"
-            },
-            "KBLV": {
-              "14L": "FASHE PAMMM TOY/t232",
-              "14R": "FASHE PAMMM TOY/t232",
-              "32L": "FASHE PAMMM DUTMY/t232",
-              "32R": "FASHE PAMMM DUTMY/t232"
-            },
-            "KALN": {
-              "11": "FASHE PERCY/t191",
-              "29": "FASHE BKAAY/t210"
-            }
-          },
           "star": "FARMR3",
+          "spawn": "FARMR",
+          "waypoint_actions": { "FARMR": "ho" },
           "initial_controller": "C50",
           "initial_altitude": 13000,
           "initial_speed": 250,
