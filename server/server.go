@@ -117,7 +117,8 @@ import (
 // 106: CommonState.ATISAirports
 // 107: arrivals and overflights wait at their spawn points for separation from their flow's last launch: added Sim.InboundLaunches and Sim.ReadyInbounds
 // 108: radar images come from the GetPrecip RPC instead of signed GCS URLs
-const ViceSerializeVersion = 108
+// 109: Added Group and Index to HeldArrival
+const ViceSerializeVersion = 109
 
 const ViceServerAddress = "vice.pharr.org"
 const ViceServerPort = 8000 - 90 + ViceRPCVersion

@@ -303,14 +303,8 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 		alt := util.Select(actions.ExceptAltitude != 0, actions.ExceptAltitude, ac.CruiseAltitude)
 		s.recordVirtualAltitudeEntry(sfp, ac.ControllerFrequency, alt, true)
 	}
-	if actions.DescendViaSTAR && ac.Nav.DescendViaSTARAtPassedFix(exceptAlt) {
-		if actions.ExceptAltitude != 0 {
-			s.recordVirtualAltitudeEntry(sfp, ac.ControllerFrequency, actions.ExceptAltitude, false)
-		} else if alt, ok := ac.Nav.LowestProcedureAltitude(); ok {
-			// Without an exception, the aircraft descends to the bottom of
-			// the procedure ahead.
-			s.recordVirtualAltitudeEntry(sfp, ac.ControllerFrequency, int(alt), false)
-		}
+	if actions.DescendViaSTAR {
+		s.issueDescendVia(ac, sfp, exceptAlt)
 	}
 
 	if actions.ClearApproach {
@@ -411,6 +405,21 @@ func (s *Sim) recordVirtualAltitudeEntry(sfp *FlightPlan, issuer ControlPosition
 		return
 	}
 	sfp.assignAltitude(alt)
+}
+
+// issueDescendVia has the virtual controller that works the aircraft clear
+// it to descend via its STAR, except maintain exceptAlt if it is not nil.
+// It records exceptAlt in the flight plan, or otherwise the lowest altitude
+// of the procedure ahead.
+func (s *Sim) issueDescendVia(ac *Aircraft, sfp *FlightPlan, exceptAlt *float32) {
+	if !ac.Nav.DescendViaSTARAtPassedFix(exceptAlt) {
+		return
+	}
+	if exceptAlt != nil {
+		s.recordVirtualAltitudeEntry(sfp, ac.ControllerFrequency, int(*exceptAlt), false)
+	} else if alt, ok := ac.Nav.LowestProcedureAltitude(); ok {
+		s.recordVirtualAltitudeEntry(sfp, ac.ControllerFrequency, int(alt), false)
+	}
 }
 
 // Step advances the simulation by the given elapsed time duration.

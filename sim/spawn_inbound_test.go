@@ -579,7 +579,8 @@ func TestSetInboundERAMAltitudes(t *testing.T) {
 
 // holdTestSim returns a sim whose TEST flow has one arrival, flying route
 // worked by ZNY, a virtual controller, unless initial gives the controller
-// it starts with. N90 is the human position.
+// it starts with. N90 is the human position. Every fix on the route is on
+// the arrival's STAR.
 func holdTestSim(t *testing.T, route string, initial ControlPosition) *Sim {
 	t.Helper()
 	b, _ := json.Marshal(route)
@@ -589,6 +590,7 @@ func holdTestSim(t *testing.T, route string, initial ControlPosition) *Sim {
 	}
 	for i := range wps {
 		wps[i].Location, _ = db.DB.LookupWaypoint(wps[i].Fix)
+		wps[i].SetOnSTAR(true)
 	}
 
 	s := NewTestSim(testLogger())
@@ -762,9 +764,10 @@ func TestHoldingStackAltitudes(t *testing.T) {
 }
 
 // Held arrivals enter the hold and fly it until released; then the bottom
-// one leaves first and continues along its route.
+// one leaves first and continues along its route. It meets the altitude
+// restriction after the holding fix.
 func TestHeldArrivalsLeaveBottomFirst(t *testing.T) {
-	s := holdTestSim(t, "HAYED RACKI PENNS SWEET", "")
+	s := holdTestSim(t, "HAYED RACKI PENNS/a8000 SWEET", "")
 	s.State.LaunchConfig.ArrivalHolds = map[string]bool{"RACKI": true}
 	pRACKI, _ := db.DB.LookupWaypoint("RACKI")
 
@@ -813,5 +816,45 @@ func TestHeldArrivalsLeaveBottomFirst(t *testing.T) {
 	}
 	if dal1.Nav.Waypoints[0].Fix != "PENNS" {
 		t.Errorf("DAL1 is flying to %s, not PENNS", dal1.Nav.Waypoints[0].Fix)
+	}
+	stepUntil("DAL1 passed PENNS", func() bool { return dal1.Nav.Waypoints[0].Fix == "SWEET" })
+	if alt := dal1.Altitude(); math.Abs(alt-8000) > 100 {
+		t.Errorf("DAL1 crossed PENNS at %.0f, not 8,000", alt)
+	}
+}
+
+// A released arrival gets back the altitude clearance from its scenario
+// definition, capped at its holding altitude.
+func TestReleasedArrivalAltitudes(t *testing.T) {
+	for _, tc := range []struct {
+		assigned, cleared       float32 // from the scenario definition
+		wantAssigned, wantFloor float32
+	}{
+		{},
+		{cleared: 9000, wantFloor: 9000},
+		{cleared: 11500, wantFloor: 11000},
+		{assigned: 10000, wantAssigned: 10000},
+		{assigned: 13000, wantAssigned: 11000},
+	} {
+		s := holdTestSim(t, "HAYED RACKI PENNS SWEET", "")
+		arr := &s.State.InboundFlows["TEST"].Arrivals[0]
+		arr.AssignedAltitude, arr.ClearedAltitude = tc.assigned, tc.cleared
+		s.State.LaunchConfig.ArrivalHolds = map[string]bool{"RACKI": true}
+		dal1 := spawnHoldTestArrival(t, s, "DAL1", 12000)
+		spawnHoldTestArrival(t, s, "DAL2", 12000)
+
+		s.State.LaunchConfig.ArrivalHolds["RACKI"] = false
+		s.updateHoldingStacks()
+		if dal1.Nav.HoldingAt("RACKI") {
+			t.Fatalf("%+v: DAL1 not released", tc)
+		}
+		var floor float32
+		if c := dal1.Nav.Altitude.Cleared; c != nil && c.IsFloor {
+			floor = c.Altitude
+		}
+		if alt := assignedAltitudeOf(dal1); alt != tc.wantAssigned || floor != tc.wantFloor {
+			t.Errorf("%+v: released assigned %.0f with floor %.0f, expected %.0f and %.0f",
+				tc, alt, floor, tc.wantAssigned, tc.wantFloor)
+		}
 	}
 }
