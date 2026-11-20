@@ -442,15 +442,16 @@ func (nav *Nav) targetHeading(callsign string, wxs wx.Sample, simTime Time) stee
 		}
 
 		st.heading = math.TrueToMagnetic(trueHdg, fs.MagneticVariation)
+	}
 
-		// A turn direction is for the turn onto the leg. Once the aircraft
-		// is on course it corrects the closest way; otherwise a correction
-		// to the other side, as for a wind shift, would be flown as a 360.
-		if st.turn != av.TurnClosest && math.HeadingDifference(fs.Heading, st.heading) < 1 {
-			closest := av.TurnClosest
-			nav.Heading.Turn = &closest
-			st.turn = closest
-		}
+	// A turn direction is for the turn onto the heading or leg. Once the
+	// aircraft is on it, it corrects the closest way; otherwise a
+	// correction to the other side, as for a wind shift, would be flown as
+	// a 360.
+	if st.turn != av.TurnClosest && math.HeadingDifference(fs.Heading, st.heading) < 1 {
+		closest := av.TurnClosest
+		nav.Heading.Turn = &closest
+		st.turn = closest
 	}
 	return st
 }

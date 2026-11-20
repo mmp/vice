@@ -1638,6 +1638,52 @@ func TestLocalizerRecoveryTurnsTowardTheCourse(t *testing.T) {
 	}
 }
 
+// TestJoinFromHeadingKeepsTurnDirection verifies that an aircraft told to
+// turn a given way to a heading and join the localizer from it turns the
+// way it was told, even when the turn is 180 degrees, and then joins.
+func TestJoinFromHeadingKeepsTurnDirection(t *testing.T) {
+	apg := LookupApproachGeometry(t, "KJFK", "I4R")
+	courseMag := math.TrueToMagnetic(apg.RunwayHeading, apg.MagneticVariation)
+	// Right of the localizer and flying away from it, so that the right
+	// turn to the intercept heading is the one toward the localizer.
+	pos := apg.ThresholdOffset(18, -4)
+	interceptHdg := math.MagneticHeading(math.Round(float32(math.OffsetHeading(courseMag, -30))))
+
+	for _, tc := range []struct {
+		name string
+		join func(*FlightTest)
+	}{
+		{name: "Intercept", join: func(f *FlightTest) { assertNotUnable(t, f.InterceptApproach()) }},
+		{name: "Cleared", join: func(f *FlightTest) { f.ClearedApproach("I4R") }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := NewArrivalFlight(t, ArrivalConfig{
+				Waypoints:        pos.DMSString() + " ROSLY/a3000",
+				DepartureAirport: "KMCO",
+				ArrivalAirport:   "KJFK",
+				AircraftType:     "A320",
+				InitialAltitude:  3000,
+				InitialSpeed:     210,
+				InitialHeading:   float32(math.OppositeHeading(interceptHdg)),
+			})
+			f.ExpectApproach("I4R")
+			f.AssignHeading(int(interceptHdg), av.TurnRight)
+			tc.join(f)
+
+			fs := &f.nav.FlightState
+			f.StepUntil("rolled out on the intercept heading", func() bool {
+				if fs.BankAngle < 0 {
+					t.Fatalf("turned left at heading %.0f", fs.Heading)
+				}
+				return fs.BankAngle == 0 && math.HeadingDifference(fs.Heading, interceptHdg) < 1
+			})
+			f.StepUntil("established on the localizer", func() bool {
+				return f.nav.Approach.InterceptState == OnApproachCourse
+			})
+		})
+	}
+}
+
 // TestLocalizerNotClosingRequestsVectors verifies that an aircraft that has
 // turned to join but rolls out parallel to the localizer, too far off to
 // capture, tells the controller rather than flying alongside it forever.

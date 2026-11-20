@@ -359,8 +359,10 @@ func (nav *Nav) selectInterceptCourse(wxs wx.Sample) (InterceptCourse, bool) {
 }
 
 func (nav *Nav) ApproachHeading(callsign string, wxs wx.Sample, simTime Time) (heading math.MagneticHeading, turn av.TurnDirection) {
-	// Baseline
 	heading, turn = *nav.Heading.Assigned, av.TurnClosest
+	if nav.Heading.Turn != nil {
+		turn = *nav.Heading.Turn
+	}
 
 	ap := nav.Approach.Assigned
 	fs := &nav.FlightState

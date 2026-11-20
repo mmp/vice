@@ -7,6 +7,7 @@
   - Aircraft on a downwind can be cleared for a visual approach
   - An altitude after establishment cancels an approach clearance
   - Pilots read back that a vector cancels their approach clearance
+  - Aircraft vectored to intercept turn the direction they were told
 - Scenarios
   - Real-world jet departures no longer fly prop departure routes
   - Real-world flights within a TRACON no longer use unrelated gates
