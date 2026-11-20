@@ -861,6 +861,7 @@ func TestCIFPRoutesRoundTrip(t *testing.T) {
 			for tr, wps := range star.Transitions {
 				check(string(icao)+" "+name+" "+tr, wps)
 			}
+			check(string(icao)+" "+name, star.Common)
 			for rwy, wps := range star.RunwayWaypoints {
 				check(string(icao)+" "+name+" runway "+rwy, wps)
 			}
@@ -890,8 +891,49 @@ func TestParseARINC424FlyOverEndOfRoute(t *testing.T) {
 	if got, want := star.Transitions["BYP"].Encode(), "BYP FINGR/flyover/h230"; got != want {
 		t.Errorf("expected BYP transition %q, got %q", want, got)
 	}
-	if got, want := star.Transitions["ALL"].Encode(), "FINGR/h230"; got != want {
+	if got, want := star.Common.Encode(), "FINGR/h230"; got != want {
 		t.Errorf("expected the common route %q, got %q", want, got)
+	}
+}
+
+// A STAR's records say which part of it they code by their route type; the
+// common route's transition identifier only names the runways it serves.
+// KSMF FEVTA1's common route is left blank, since it has runway transitions,
+// and it has no enroute transitions to carry it. KRNO RYANN2 has nothing but
+// a common route, named for the runway 17 parallels.
+func TestParseARINC424STARCommonRoute(t *testing.T) {
+	lines := []string{
+		"SUSAP KSMFK2EFEVTA15      010FEVTAK2EA0E       IF                                             18000                        196092605",
+		"SUSAP KSMFK2EFEVTA15      020ISYOHK2PC0E       TF                                                                          196102605",
+		"SUSAP KSMFK2EFEVTA15      030ELKOEK2PC0EB      TF                                   04000                                  196112605",
+		"SUSAP KSMFK2EFEVTA16RW17B 010ELKOEK2PC0E       IF                                   04000     18000                        196122605",
+		"SUSAP KSMFK2EFEVTA16RW17B 020ELKOEK2PC0EE      FM BAM K2      230624993400    D                                            196132605",
+		"SUSAP KSMFK2EFEVTA16RW35B 010ELKOEK2PC0E       IF                                   04000     18000                        196142605",
+		"SUSAP KSMFK2EFEVTA16RW35B 020ELKOEK2PC0EE      FM BAM K2      230624993400    D                                            196152605",
+		"SUSAP KRNOK2ERYANN22RW17B 010MVA  K2D 0V       IF                                             18000                        038002211",
+		"SUSAP KRNOK2ERYANN22RW17B 020YERINK2EA0E       TF                                                                          038012211",
+		"SUSAP KRNOK2ERYANN22RW17B 030RYANNK2EA0E       TF                                                                          038022211",
+		"SUSAP KRNOK2ERYANN22RW17B 040FMG  K2D 0VE      TF                                                                          038032211",
+	}
+	result := ParseARINC424(strings.NewReader(strings.Join(lines, "\r\n") + "\r\n"))
+
+	fevta1 := result.Airports["KSMF"].STARs["FEVTA1"]
+	if got, want := fevta1.Common.Encode(), "FEVTA ISYOH ELKOE/a4000/flyover"; got != want {
+		t.Errorf("FEVTA1: expected the common route %q, got %q", want, got)
+	}
+	if got, want := fevta1.RunwayWaypoints["17B"].Encode(), "ELKOE/a4000/t340"; got != want {
+		t.Errorf("FEVTA1: expected the 17B runway transition %q, got %q", want, got)
+	}
+	if len(fevta1.Transitions) != 0 {
+		t.Errorf("FEVTA1: expected no enroute transitions, got %v", fevta1.Transitions)
+	}
+
+	ryann2 := result.Airports["KRNO"].STARs["RYANN2"]
+	if got, want := ryann2.Common.Encode(), "MVA YERIN RYANN FMG"; got != want {
+		t.Errorf("RYANN2: expected the common route %q, got %q", want, got)
+	}
+	if len(ryann2.RunwayWaypoints) != 0 {
+		t.Errorf("RYANN2: expected no runway transitions, got %v", ryann2.RunwayWaypoints)
 	}
 }
 

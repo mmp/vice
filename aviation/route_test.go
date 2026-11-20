@@ -1464,6 +1464,13 @@ func TestRouteAltitudeFloor(t *testing.T) {
 					},
 				},
 			}},
+			// A SID and a STAR with nothing but a common route.
+			"KABQ": {Id: "KABQ", SIDs: map[string]SID{
+				"ATOMK3": {Common: WaypointArray{atOrAbove("TKILA", 11500), {Fix: "FIREY"}, {Fix: "ATOMK"}}},
+			}},
+			"KSFO": {Id: "KSFO", STARs: map[string]STAR{
+				"SERFR4": {Common: WaypointArray{{Fix: "SERFR"}, atOrAbove("NRRLI", 20000), atOrAbove("FOLET", 8000)}},
+			}},
 			// The CIFP covers no procedures outside the US.
 			"EGLL": {Id: "EGLL"},
 			// JFK's STARs are open routes with no crossing restrictions.
@@ -1493,6 +1500,10 @@ func TestRouteAltitudeFloor(t *testing.T) {
 		{"FINZZ3 NNAVY BLAZN LAS", "KSNA", "KLAS", 10000},
 		// A SID with only at-or-below restrictions is no floor at all.
 		{"HAWWC3 IKAYE", "KSNA", "KSFO", 0},
+		// With no transitions, the common route is the only way to fly the
+		// procedure.
+		{"ATOMK3 ATOMK", "KABQ", "KLAS", 11500},
+		{"ALLRY TUSKY SERFR SERFR4", "EGLL", "KSFO", 20000},
 		// No CIFP procedures at the origin, and an open-route STAR.
 		{"ALLRY TUSKY ENE PARCH4", "EGLL", "KJFK", 0},
 		// A route naming no procedure at all.

@@ -1154,46 +1154,53 @@ func parseTransitions(recs []ssaRecord, navaids map[string]Navaid, log func(r ss
 	return transitions
 }
 
+// The route types of a STAR's common route and of its runway transitions
+// (ARINC 424 5.7); the others are enroute transitions.
+const (
+	starCommonRouteTypes = "258M"
+	starRunwayRouteTypes = "369S"
+)
+
+// parseSTAR assembles a STAR from its records. Their route type says which
+// part of the STAR they code. The common route's transition identifier is
+// no guide: it is blank when the STAR has runway transitions and otherwise
+// names the runways the common route serves, ALL or RW28B, say (ARINC 424
+// 5.11, notes 2 and 3).
 func parseSTAR(recs []ssaRecord, navaids map[string]Navaid) *av.STAR {
 	transitions := parseTransitions(recs, navaids,
 		func(r ssaRecord) bool { return false },                                          // log
 		func(r ssaRecord) bool { return r.continuation != '0' && r.continuation != '1' }, // skip continuation records
 		func(r ssaRecord, transitions map[string]av.WaypointArray) bool { return false }) // terminate
 
-	// The common route may be named ALL rather than left blank.
-	baseName := ""
-	base, hasBase := transitions[""]
-	if !hasBase {
-		baseName = "ALL"
-		base, hasBase = transitions["ALL"]
+	// A STAR's parts don't share transition identifiers, so the identifier
+	// gives the route type.
+	routeTypes := make(map[string]byte)
+	for _, rec := range recs {
+		routeTypes[rec.transition] = rec.routeType
 	}
 
 	star := av.MakeSTAR()
 	for t, wps := range transitions {
-		if len(t) > 3 && t[:2] == "RW" && t[2] >= '0' && t[2] <= '9' {
-			// it's a runway
-			rwy := t[2:]
-			if rwy[0] == '0' {
-				rwy = rwy[1:]
-			}
+		if strings.IndexByte(starCommonRouteTypes, routeTypes[t]) != -1 {
+			star.Common = wps
+		}
+	}
+	for t, wps := range transitions {
+		switch rt := routeTypes[t]; {
+		case strings.IndexByte(starCommonRouteTypes, rt) != -1:
+		case strings.IndexByte(starRunwayRouteTypes, rt) != -1:
+			rwy := strings.TrimPrefix(strings.TrimPrefix(t, "RW"), "0")
 			if _, ok := star.RunwayWaypoints[rwy]; ok {
 				panic(rwy + " runway already seen?")
 			}
 			star.RunwayWaypoints[rwy] = wps
-		} else if t == "" {
-			// common waypoints; skip...
-		} else {
-			if !hasBase || t == baseName {
-				// There's no common segment, which is fine, or this is it.
-				star.Transitions[t] = wps
-			} else {
-				sp := spliceTransition(wps, base)
-				if sp == nil {
-					//fmt.Printf("%s/%s [%s] [%s]: mismatching fixes for %s transition\n",
-					//recs[0].icao, recs[0].id, WaypointArray(wps).Encode(), WaypointArray(base).Encode(), t)
-				} else {
-					star.Transitions[t] = sp
-				}
+		case len(star.Common) == 0:
+			star.Transitions[t] = wps
+		default:
+			// A transition that doesn't end on the common route has no way
+			// onto it.
+			if sp := spliceTransition(wps, star.Common); sp != nil {
+				star.Transitions[t] = sp
 			}
 		}
 	}

@@ -15,7 +15,7 @@ func TestHistoricalArrivalValidation(t *testing.T) {
 	t.Cleanup(func() { testDB = old })
 	loc := testLocator{"FIRST": {-93, 45}, "SECOND": {-93.1, 45}, "THIRD": {-93.2, 45}, "FOURTH": {-93.3, 45}, "FAR": {-80, 25}}
 	wps := WaypointArray{{Fix: "FIRST"}, {Fix: "SECOND"}, {Fix: "THIRD"}, {Fix: "FOURTH"}}
-	testDB = testDatabase{Airports: map[ICAOAirportCode]testAirport{"KTST": {Id: "KTST", STARs: map[string]STAR{"CURRENT1": {Transitions: map[string]WaypointArray{"ALL": wps}}}}}, Fixes: map[string]bool{"FIRST": true, "SECOND": true, "THIRD": true, "FOURTH": true, "FAR": true}}
+	testDB = testDatabase{Airports: map[ICAOAirportCode]testAirport{"KTST": {Id: "KTST", STARs: map[string]STAR{"CURRENT1": {Common: wps}}}}, Fixes: map[string]bool{"FIRST": true, "SECOND": true, "THIRD": true, "FOURTH": true, "FAR": true}}
 	airports := map[ICAOAirportCode]*Airport{"KTST": {}}
 	controls := map[ControlPosition]*Controller{"1T": {}}
 	for _, tc := range []struct {

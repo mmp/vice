@@ -311,7 +311,9 @@ func (t *ttsTab) build(airports []av.ICAOAirportCode) {
 				name: t.word(name, speech.GetSIDTelephony(name)), fixes: t.routeWords(routes)})
 		}
 		for name, star := range util.SortedMap(ap.STARs) {
-			routes := append(transitionRoutes(star.Transitions), transitionRoutes(star.RunwayWaypoints)...)
+			routes := transitionRoutes(star.Transitions)
+			routes = append(routes, star.Common)
+			routes = append(routes, transitionRoutes(star.RunwayWaypoints)...)
 			procedures = append(procedures, procedure{kind: "STAR",
 				name: t.word(name, speech.GetSTARTelephony(name)), fixes: t.routeWords(routes)})
 		}

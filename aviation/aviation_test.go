@@ -410,7 +410,7 @@ func TestFollowedSTAR(t *testing.T) {
 		for _, f := range fixes {
 			wps = append(wps, Waypoint{Fix: f})
 		}
-		return STAR{Transitions: map[string]WaypointArray{"ALL": wps}}
+		return STAR{Common: wps}
 	}
 
 	// Two STARs that come in from different directions and merge for the last
@@ -418,7 +418,7 @@ func TestFollowedSTAR(t *testing.T) {
 	// transition off the end of it.
 	mipp4 := star("MIPP", "LIZZI", "BEUTY", "APPLE", "PROUD")
 	mipp4.RunwayWaypoints = map[string]WaypointArray{
-		"13": star("PROUD", "KRANN", "CRADL", "ETHYN").Transitions["ALL"],
+		"13": star("PROUD", "KRANN", "CRADL", "ETHYN").Common,
 	}
 
 	oldDB := testDB
@@ -555,7 +555,7 @@ func TestArrivalAirports(t *testing.T) {
 		loc[f] = p
 		dbFixes[f] = true
 	}
-	mipp4 := STAR{Transitions: map[string]WaypointArray{"ALL": wps}}
+	mipp4 := STAR{Common: wps}
 
 	oldDB := testDB
 	// MIPP4 serves two of the three airports; the CIFP records it once under
@@ -687,7 +687,7 @@ func TestArrivalSTARWaypoints(t *testing.T) {
 	oldDB := testDB
 	testDB = testDatabase{
 		Airports: map[ICAOAirportCode]testAirport{
-			"KTST": {Id: "KTST", STARs: map[string]STAR{"MIPP4": {Transitions: map[string]WaypointArray{"ALL": star}}}},
+			"KTST": {Id: "KTST", STARs: map[string]STAR{"MIPP4": {Common: star}}},
 		},
 		Fixes: dbFixes,
 	}
@@ -734,6 +734,50 @@ func TestArrivalSTARWaypoints(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// An arrival that spawns where an enroute transition joins the common route
+// takes the transition's record for the fix, which has the restrictions for
+// arriving there: KSMF SUUTR4's NURAY transition reaches SUUTR at 280 knots,
+// which the common route's record for SUUTR leaves out. An arrival that
+// spawns on the common route of a STAR with no transitions flies it from
+// there.
+func TestSTARWaypointsFrom(t *testing.T) {
+	route := func(s string) WaypointArray {
+		wps, err := parseWaypoints(s)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return wps
+	}
+	suutr4 := STAR{
+		Transitions:     map[string]WaypointArray{"NURAY": route("NURAY SUUTR/a24000-26000/s280 FOOLZ SLUIC")},
+		Common:          route("SUUTR/a24000-26000 FOOLZ SLUIC"),
+		RunwayWaypoints: map[string]WaypointArray{"17B": route("SLUIC BAM")},
+	}
+	fevta1 := STAR{
+		Common:          route("FEVTA ISYOH ELKOE/a4000"),
+		RunwayWaypoints: map[string]WaypointArray{"17B": route("ELKOE/a4000/h340")},
+	}
+
+	for _, tc := range []struct {
+		star STAR
+		fix  string
+		want string
+	}{
+		{suutr4, "SUUTR", "SUUTR/a24000-26000/s280 FOOLZ SLUIC"},
+		{suutr4, "FOOLZ", "FOOLZ SLUIC"},
+		{fevta1, "FEVTA", "FEVTA ISYOH ELKOE/a4000"},
+		{fevta1, "ISYOH", "ISYOH ELKOE/a4000"},
+	} {
+		var e util.ErrorLogger
+		if got := starWaypointsFrom(tc.star, tc.fix, &e).Encode(); got != tc.want {
+			t.Errorf("from %s: got %q, want %q", tc.fix, got, tc.want)
+		}
+		if e.HaveErrors() {
+			t.Errorf("from %s: %s", tc.fix, e.String())
+		}
 	}
 }
 
@@ -852,10 +896,10 @@ func TestChartedSTARRoute(t *testing.T) {
 	// MIPP4 is charted with runway transitions; WEMAR1 has none, so an
 	// arrival flying it gives no "runway_waypoints" either.
 	mipp4 := STAR{
-		Transitions:     map[string]WaypointArray{"ALL": route("MIPP LIZZI BEUTY/a9000 APPLE PROUD")},
+		Common:          route("MIPP LIZZI BEUTY/a9000 APPLE PROUD"),
 		RunwayWaypoints: map[string]WaypointArray{"13": route("PROUD KRANN ETHYN"), "31": route("PROUD SNEDE")},
 	}
-	wemar1 := STAR{Transitions: map[string]WaypointArray{"ALL": route("WEMAR TOOLE GARDY")}}
+	wemar1 := STAR{Common: route("WEMAR TOOLE GARDY")}
 	testDB.Airports = map[ICAOAirportCode]testAirport{
 		"KTST": {Id: "KTST", STARs: map[string]STAR{"MIPP4": mipp4, "WEMAR1": wemar1},
 			Runways: []Runway{{Id: "13"}, {Id: "31"}}},
@@ -1032,7 +1076,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 	}
 
 	mipp4 := STAR{
-		Transitions:     map[string]WaypointArray{"ALL": route("MIPP LIZZI BEUTY APPLE PROUD")},
+		Common:          route("MIPP LIZZI BEUTY APPLE PROUD"),
 		RunwayWaypoints: map[string]WaypointArray{"13": route("PROUD KRANN ETHYN"), "31": route("PROUD SNEDE")},
 	}
 	testDB.Airports = map[ICAOAirportCode]testAirport{
@@ -1369,7 +1413,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 	t.Run("the arrival joins the STAR on a DME arc", func(t *testing.T) {
 		old := testDB.Airports["KTST"].STARs["MIPP4"]
 		testDB.Airports["KTST"].STARs["MIPP4"] = STAR{
-			Transitions:     map[string]WaypointArray{"ALL": route("MIPP/larc80XYZ LIZZI BEUTY APPLE PROUD")},
+			Common:          route("MIPP/larc80XYZ LIZZI BEUTY APPLE PROUD"),
 			RunwayWaypoints: mipp4.RunwayWaypoints,
 		}
 		t.Cleanup(func() { testDB.Airports["KTST"].STARs["MIPP4"] = old })
@@ -1394,7 +1438,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 	t.Run("a spawn offset keeps the fix's restrictions", func(t *testing.T) {
 		old := testDB.Airports["KTST"].STARs["MIPP4"]
 		testDB.Airports["KTST"].STARs["MIPP4"] = STAR{
-			Transitions:     map[string]WaypointArray{"ALL": route("MIPP/a11000+/s250 LIZZI BEUTY APPLE PROUD")},
+			Common:          route("MIPP/a11000+/s250 LIZZI BEUTY APPLE PROUD"),
 			RunwayWaypoints: mipp4.RunwayWaypoints,
 		}
 		t.Cleanup(func() { testDB.Airports["KTST"].STARs["MIPP4"] = old })
@@ -1428,7 +1472,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 	// database would give every other arrival on the STAR the same ones.
 	t.Run("the STAR in the database is untouched", func(t *testing.T) {
 		star := testDB.Airports["KTST"].STARs["MIPP4"]
-		for _, wps := range []WaypointArray{star.Transitions["ALL"], star.RunwayWaypoints["13"],
+		for _, wps := range []WaypointArray{star.Common, star.RunwayWaypoints["13"],
 			star.RunwayWaypoints["31"]} {
 			for _, wp := range wps {
 				if len(wp.ActionGroups()) > 0 {

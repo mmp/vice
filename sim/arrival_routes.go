@@ -306,15 +306,15 @@ func matchArrivalRoute(candidates []candidateArrival, aircraftType, route string
 		return matching[0], nil
 	}
 
-	// Several arrivals fly the STAR; walking the CIFP transition the route
-	// enters through says which of them the flight reaches, the one joined
-	// soonest after the entry fix winning: that is the gate, while a later
-	// join is a feeder it would only pass on the way in.
+	// Several arrivals fly the STAR; walking the CIFP transition or common
+	// route the route enters through says which of them the flight reaches,
+	// the one joined soonest after the entry fix winning: that is the gate,
+	// while a later join is a feeder it would only pass on the way in.
 	cifp := db.DB.Airports[airport].STARs[star]
 	if entry != "" {
 		best, bestJoin := -1, 0
-		for _, name := range util.SortedMapKeys(cifp.Transitions) {
-			wps := cifp.Transitions[name]
+		routesIn := append(slices.Collect(util.SortedMapValues(cifp.Transitions)), cifp.Common)
+		for _, wps := range routesIn {
 			entryIndex := slices.IndexFunc(wps, func(wp av.Waypoint) bool { return wp.Fix == entry })
 			if entryIndex == -1 {
 				continue

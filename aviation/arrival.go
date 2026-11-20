@@ -185,6 +185,7 @@ func (ar *Arrival) followedSTAR(db Database) (best string, bestRun, namedRun int
 			for _, wps := range star.Transitions {
 				score(wps)
 			}
+			score(star.Common)
 			for _, wps := range star.RunwayWaypoints {
 				score(wps)
 			}
@@ -224,14 +225,14 @@ func sharedRun(fixes []string, wps WaypointArray) int {
 	return best
 }
 
-// onServedSTAR reports whether the fix is on a transition or runway
-// transition of one of the STARs the arrival serves.
+// onServedSTAR reports whether the fix is on a transition, the common route,
+// or a runway transition of one of the STARs the arrival serves.
 func (ar *Arrival) onServedSTAR(db Database, fix string) bool {
 	hasFix := func(_ string, wps WaypointArray) bool { return wps.containsFix(fix) }
 	for _, name := range ar.ServedSTARs() {
 		for _, icao := range ar.Airports {
-			if star, ok := db.AirportSTARs(icao)[name]; ok &&
-				(util.MapContains(star.Transitions, hasFix) || util.MapContains(star.RunwayWaypoints, hasFix)) {
+			if star, ok := db.AirportSTARs(icao)[name]; ok && (util.MapContains(star.Transitions, hasFix) ||
+				star.Common.containsFix(fix) || util.MapContains(star.RunwayWaypoints, hasFix)) {
 				return true
 			}
 		}
@@ -290,21 +291,24 @@ func (ar *Arrival) approachRoute(icao ICAOAirportCode, appr *Approach) WaypointA
 }
 
 // starWaypointsFrom returns a copy of the first of the STAR's routes that
-// passes over fix, starting there. The transitions in come first; an arrival
-// may also start on one of the runway transitions off the end, as a scenario's
+// passes over fix, starting there. The transitions in come first, ahead of
+// the common route, since where a transition joins it the transition's record
+// for the fix carries the restrictions for arriving there. An arrival may
+// also start on one of the runway transitions off the end, as a scenario's
 // finals do.
 func starWaypointsFrom(star STAR, fix string, e *util.ErrorLogger) WaypointArray {
-	for _, routes := range []map[string]WaypointArray{star.Transitions, star.RunwayWaypoints} {
-		for wps := range util.SortedMapValues(routes) {
-			idx := slices.IndexFunc(wps, func(w Waypoint) bool { return w.Fix == fix })
-			if idx == -1 {
-				continue
-			}
-			if idx == len(wps)-1 {
-				e.ErrorString("Only have one waypoint on STAR: %q. 2 or more are necessary for navigation", fix)
-			}
-			return wps[idx:].Clone()
+	routes := slices.Collect(util.SortedMapValues(star.Transitions))
+	routes = append(routes, star.Common)
+	routes = append(routes, slices.Collect(util.SortedMapValues(star.RunwayWaypoints))...)
+	for _, wps := range routes {
+		idx := slices.IndexFunc(wps, func(w Waypoint) bool { return w.Fix == fix })
+		if idx == -1 {
+			continue
 		}
+		if idx == len(wps)-1 {
+			e.ErrorString("Only have one waypoint on STAR: %q. 2 or more are necessary for navigation", fix)
+		}
+		return wps[idx:].Clone()
 	}
 	return nil
 }

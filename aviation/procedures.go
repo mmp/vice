@@ -15,8 +15,17 @@ import (
 ///////////////////////////////////////////////////////////////////////////
 // STAR
 
+// STAR is a standard terminal arrival route as coded in the FAA CIFP.
 type STAR struct {
-	Transitions     map[string]WaypointArray
+	// Transitions is keyed by enroute transition name, each with the
+	// common route spliced onto its end.
+	Transitions map[string]WaypointArray
+	// Common is the route every enroute and runway transition shares. A
+	// flight that joins the STAR at its start without a transition flies
+	// it alone.
+	Common WaypointArray
+	// RunwayWaypoints is keyed by runway, each starting where the common
+	// route ends.
 	RunwayWaypoints map[string]WaypointArray
 }
 
@@ -212,19 +221,26 @@ func (wa WaypointArray) AltitudeFloor() int {
 // procedure at. The fields are the route's tokens working outward from the
 // procedure's own name; the first of them naming a transition is the one
 // flown, since an airway or a fix off the procedure may sit between. Naming
-// none, every way of flying the procedure is at or above the lowest
-// transition's floor.
-func transitionFloor(transitions map[string]WaypointArray, fields []string) int {
+// none, the route may fly any of the transitions or the common route alone,
+// so every way of flying the procedure is at or above the lowest of their
+// floors.
+func transitionFloor(transitions map[string]WaypointArray, common WaypointArray, fields []string) int {
 	for _, f := range fields {
 		if wps, ok := transitions[f]; ok {
 			return wps.AltitudeFloor()
 		}
 	}
 	floor := -1
-	for _, wps := range transitions {
+	lower := func(wps WaypointArray) {
 		if f := wps.AltitudeFloor(); floor == -1 || f < floor {
 			floor = f
 		}
+	}
+	for _, wps := range transitions {
+		lower(wps)
+	}
+	if len(common) > 0 {
+		lower(common)
 	}
 	return max(floor, 0)
 }
@@ -259,7 +275,7 @@ func RouteAltitudeFloor(db Database, route string, departureAirport, arrivalAirp
 	floor := 0
 
 	if sid, i, ok := routeSID(db, fields, departureAirport); ok {
-		floor = max(floor, transitionFloor(sid.EnrouteTransitions, fields[i+1:]))
+		floor = max(floor, transitionFloor(sid.EnrouteTransitions, sid.Common, fields[i+1:]))
 	}
 
 	end := len(fields)
@@ -269,7 +285,8 @@ func RouteAltitudeFloor(db Database, route string, departureAirport, arrivalAirp
 	if star, _ := RouteSTAR(db, route, arrivalAirport); star != "" && end > 0 {
 		before := slices.Clone(fields[:end-1])
 		slices.Reverse(before)
-		floor = max(floor, transitionFloor(db.AirportSTARs(arrivalAirport)[star].Transitions, before))
+		s := db.AirportSTARs(arrivalAirport)[star]
+		floor = max(floor, transitionFloor(s.Transitions, s.Common, before))
 	}
 
 	return floor
@@ -288,6 +305,7 @@ func (s STAR) Check(db Database, e *util.ErrorLogger) {
 	for _, wps := range s.Transitions {
 		check(wps)
 	}
+	check(s.Common)
 	for _, wps := range s.RunwayWaypoints {
 		check(wps)
 	}
@@ -313,11 +331,14 @@ type CIFPRoute struct {
 	Waypoints WaypointArray
 }
 
-// Routes returns the STAR's transitions and runway routes.
+// Routes returns the STAR's transitions, common route, and runway routes.
 func (s STAR) Routes(name string) []CIFPRoute {
 	var routes []CIFPRoute
 	for tr, wps := range util.SortedMap(s.Transitions) {
 		routes = append(routes, CIFPRoute{Name: name + "." + tr, Route: wps.Encode(), Waypoints: wps})
+	}
+	if len(s.Common) > 0 {
+		routes = append(routes, CIFPRoute{Name: name, Route: s.Common.Encode(), Waypoints: s.Common})
 	}
 	for rwy, wps := range util.SortedMap(s.RunwayWaypoints) {
 		routes = append(routes, CIFPRoute{Name: name + ".RWY" + rwy, Route: wps.Encode(), Waypoints: wps})
