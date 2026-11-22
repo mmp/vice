@@ -113,8 +113,8 @@ func TestRacetrackEntryManeuvers(t *testing.T) {
 				flyTrackForTime(270, 70),
 				turnToTrack(50, av.TurnLeft),
 				flyTrackUntilIntercept(50, av.TurnRight, fix, 90),
-				turnToTrack(90, av.TurnRight),
-				flyTowardFix(fix),
+				turnToTrack(90, av.TurnClosest),
+				flyInboundToFix(fix, 90),
 			},
 		},
 		{
@@ -128,8 +128,8 @@ func TestRacetrackEntryManeuvers(t *testing.T) {
 				flyTrackForTime(240, 70),
 				turnToTrack(60, av.TurnRight),
 				flyTrackUntilIntercept(60, av.TurnRight, fix, 90),
-				turnToTrack(90, av.TurnRight),
-				flyTowardFix(fix),
+				turnToTrack(90, av.TurnClosest),
+				flyInboundToFix(fix, 90),
 			},
 		},
 		{
@@ -143,8 +143,8 @@ func TestRacetrackEntryManeuvers(t *testing.T) {
 				flyTrackForTime(270, 70),
 				turnToTrack(130, av.TurnRight),
 				flyTrackUntilIntercept(130, av.TurnLeft, fix, 90),
-				turnToTrack(90, av.TurnLeft),
-				flyTowardFix(fix),
+				turnToTrack(90, av.TurnClosest),
+				flyInboundToFix(fix, 90),
 			},
 		},
 		{
@@ -158,8 +158,8 @@ func TestRacetrackEntryManeuvers(t *testing.T) {
 				flyTrackForTime(300, 70),
 				turnToTrack(120, av.TurnLeft),
 				flyTrackUntilIntercept(120, av.TurnLeft, fix, 90),
-				turnToTrack(90, av.TurnLeft),
-				flyTowardFix(fix),
+				turnToTrack(90, av.TurnClosest),
+				flyInboundToFix(fix, 90),
 			},
 		},
 	} {
@@ -205,6 +205,35 @@ func TestManeuverCompleteUntilRadial(t *testing.T) {
 	at(135)
 	if !mc.Done(nav, Time{}, wx.Sample{}, 0) {
 		t.Fatal("expected radial completion after crossing the radial")
+	}
+}
+
+func TestManeuverCompleteUntilAbeam(t *testing.T) {
+	const nmPerLongitude = 45
+	fix := math.Point2LL{-74, 40}
+	nav := &Nav{FlightState: FlightState{NmPerLongitude: nmPerLongitude, GS: 200}}
+	at := func(bearing math.TrueHeading, nm float32) {
+		nav.FlightState.Position = math.Offset2LL(fix, bearing, nm, nmPerLongitude)
+	}
+	// With no magnetic variation, the 090 inbound course arrives from the west.
+	mc := ManeuverComplete{Type: UntilAbeam, Fix: fix, InterceptCourse: 90}
+
+	for _, tc := range []struct {
+		name    string
+		bearing math.TrueHeading
+		nm      float32
+		done    bool
+	}{
+		{"short of the fix on course", 270, 2, false},
+		{"short of the fix and off course", 240, 1, false},
+		{"at the fix", 270, 0.05, true},
+		{"abeam the fix", 180, 0.3, true},
+		{"past the fix", 60, 0.5, true},
+	} {
+		at(tc.bearing, tc.nm)
+		if got := mc.Done(nav, Time{}, wx.Sample{}, 0); got != tc.done {
+			t.Errorf("%s: Done = %v, want %v", tc.name, got, tc.done)
+		}
 	}
 }
 
@@ -387,6 +416,100 @@ func TestRacetrackPTCreatesManeuvers(t *testing.T) {
 	})
 
 	f.Run()
+}
+
+// TestHoldInLieuEntriesJoinApproach flies the hold-in-lieu of procedure
+// turn at WUPOS on the KVNC RNAV 5 (inbound 050, right turns, 4 nm legs)
+// from arrivals all around the fix. Each entry must end established
+// inbound and go on to the FAF without turning a full circle beyond the
+// entry: a teardrop once forced a 354-degree turn onto the course, a
+// parallel entry orbited WUPOS when it rolled out abeam the fix, and both
+// flew an extra lap after the entry.
+func TestHoldInLieuEntriesJoinApproach(t *testing.T) {
+	wupos, ok := db.DB.LookupWaypoint("WUPOS")
+	if !ok {
+		t.Fatal("WUPOS not in database")
+	}
+	kvnc := db.DB.Airports["KVNC"].Location
+	nmPerLong := math.NMPerLongitudeAt(kvnc)
+	beyondKVNC := math.Offset2LL(kvnc, 45, 2, nmPerLong)
+
+	for _, tc := range []struct {
+		name  string
+		from  math.Point2LL // start position
+		entry av.HoldEntry
+	}{
+		{"from the north", math.Offset2LL(wupos, 0, 8, nmPerLong), av.HoldEntryTeardrop},
+		{"from the north-northeast", math.Offset2LL(wupos, 25, 8, nmPerLong), av.HoldEntryTeardrop},
+		// The reported case started 2 nm northeast of KVNC, on the final
+		// course and so on the line between the teardrop and parallel
+		// sectors; these start half a mile to either side of it.
+		{"from beyond KVNC, northwest of the course", math.Offset2LL(beyondKVNC, 315, 0.5, nmPerLong), av.HoldEntryTeardrop},
+		{"from beyond KVNC, southeast of the course", math.Offset2LL(beyondKVNC, 135, 0.5, nmPerLong), av.HoldEntryParallel},
+		{"from the east-northeast", math.Offset2LL(wupos, 70, 8, nmPerLong), av.HoldEntryParallel},
+		{"from the east", math.Offset2LL(wupos, 100, 8, nmPerLong), av.HoldEntryParallel},
+		{"from the southeast", math.Offset2LL(wupos, 140, 8, nmPerLong), av.HoldEntryParallel},
+		{"from the south", math.Offset2LL(wupos, 180, 8, nmPerLong), av.HoldEntryDirect},
+		{"from the outbound side", math.Offset2LL(wupos, 225, 8, nmPerLong), av.HoldEntryDirect},
+		{"from the west", math.Offset2LL(wupos, 270, 8, nmPerLong), av.HoldEntryDirect},
+		{"from the northwest", math.Offset2LL(wupos, 315, 8, nmPerLong), av.HoldEntryDirect},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := NewArrivalFlight(t, ArrivalConfig{
+				Waypoints:        tc.from.DMSString(),
+				DepartureAirport: "KMCO",
+				ArrivalAirport:   "KVNC",
+				AircraftType:     "E55P",
+				InitialAltitude:  4000,
+				InitialSpeed:     210,
+				AssignedAltitude: 4000,
+			})
+			fs := &f.nav.FlightState
+			fs.Heading = math.TrueToMagnetic(math.Heading2LL(tc.from, wupos, nmPerLong), fs.MagneticVariation)
+
+			f.ExpectApproach("R5")
+			f.DirectFix("WUPOS")
+			f.ClearedApproach("R5")
+
+			m := f.nav.Heading.Maneuvers
+			var entry av.HoldEntry
+			switch {
+			case len(m) == 4:
+				entry = av.HoldEntryDirect
+			case len(m) == 7 && math.HeadingDifference(m[1].Track, 231) < 2:
+				entry = av.HoldEntryParallel
+			case len(m) == 7 && math.HeadingDifference(m[1].Track, 201) < 2:
+				entry = av.HoldEntryTeardrop
+			default:
+				t.Fatalf("unexpected procedure turn maneuvers: %v", m)
+			}
+			if entry != tc.entry {
+				t.Fatalf("flew a %s entry, want %s", entry, tc.entry)
+			}
+
+			// Total the turning after the aircraft reaches WUPOS, until it
+			// passes WURIK. The entries here take 220 to 420 degrees; one
+			// more circle, a forced turn the long way or an extra lap,
+			// adds 360.
+			initial := len(m)
+			var turned float32
+			for range 1500 {
+				hdg := fs.Heading
+				f.Step(1)
+				if len(f.nav.Heading.Maneuvers) < initial {
+					turned += math.HeadingDifference(hdg, fs.Heading)
+				}
+				if !slices.ContainsFunc(f.nav.Waypoints, func(wp av.Waypoint) bool { return wp.Fix == "WURIK" }) {
+					if turned > 480 {
+						t.Errorf("turned %.0f degrees between WUPOS and WURIK", turned)
+					}
+					return
+				}
+			}
+			t.Fatalf("did not pass WURIK; %d maneuvers left, %.0f degrees turned past WUPOS",
+				len(f.nav.Heading.Maneuvers), turned)
+		})
+	}
 }
 
 // TestPTWaypointFlyover verifies that waypoints with procedure turns are

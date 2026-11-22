@@ -32,6 +32,7 @@ const (
 	UntilAltitude                                           // done at or above (AtOrAbove) or at or below Until.Altitude
 	UntilDME                                                // done at or beyond (AtOrAbove) or within Until.DMEDistance from Until.DMEFix
 	UntilRadial                                             // done when crossing the Until.Radial radial of Fix
+	UntilAbeam                                              // done when abeam Fix along the inbound Until.InterceptCourse
 )
 
 // ManeuverComplete encapsulates the completion condition for a lateral
@@ -43,7 +44,7 @@ type ManeuverComplete struct {
 	Heading  math.MagneticHeading // target heading (UntilHeading)
 	Seconds  float32              // duration in seconds (UntilTime)
 	Dist     float32              // distance in nm (UntilDist)
-	Fix      math.Point2LL        // target fix (UntilFix, UntilIntercept, UntilRadial)
+	Fix      math.Point2LL        // target fix (UntilFix, UntilIntercept, UntilRadial, UntilAbeam)
 	Altitude int                  // target altitude (UntilAltitude)
 
 	// UntilAltitude, UntilDME: done at or above the altitude / at or beyond
@@ -57,7 +58,8 @@ type ManeuverComplete struct {
 	RadialVariation float32
 	RadialFix       string
 
-	// UntilIntercept: inbound course to intercept and turn direction for the intercept turn.
+	// UntilIntercept: inbound course to intercept and turn direction for the
+	// intercept turn. UntilAbeam: the course inbound to Fix.
 	InterceptCourse   math.MagneticHeading
 	InterceptTurn     av.TurnDirection
 	InterceptFix      string // name of Fix, for Summary
@@ -130,6 +132,11 @@ func (mc *ManeuverComplete) Done(nav *Nav, simTime Time, wxs wx.Sample, targetHd
 		crossed := math.Sign(math.SignedPointLineDistance(p, f, f1)) !=
 			math.Sign(math.SignedPointLineDistance(math.LL2NM(mc.StartPos, nmPerLongitude), f, f1))
 		return crossed && math.Dot(math.Sub2f(p, f), dir) > 0
+	case UntilAbeam:
+		fs := &nav.FlightState
+		dir := math.HeadingVector(math.MagneticToTrue(mc.InterceptCourse, fs.MagneticVariation))
+		v := math.Sub2f(math.LL2NM(fs.Position, fs.NmPerLongitude), math.LL2NM(mc.Fix, fs.NmPerLongitude))
+		return nav.ETA(mc.Fix) < 2 || math.Dot(v, dir) >= 0
 	default:
 		panic(fmt.Sprintf("unhandled ManeuverCompleteType: %d", mc.Type))
 	}
@@ -205,6 +212,8 @@ func (m *LateralManeuver) String() string {
 		until = fmt.Sprintf("until DME %.1f%s", m.Until.DMEDistance, util.Select(m.Until.AtOrAbove, "+", "-"))
 	case UntilRadial:
 		until = fmt.Sprintf("until crossing the %s %03d radial", m.Until.RadialFix, int(m.Until.Radial))
+	case UntilAbeam:
+		until = "until abeam fix"
 	}
 
 	if until != "" {
@@ -298,6 +307,15 @@ func flyTowardFix(fix math.Point2LL) LateralManeuver {
 	return LateralManeuver{
 		FlyToward: fix,
 		Until:     ManeuverComplete{Type: UntilFix, Fix: fix},
+	}
+}
+
+// flyInboundToFix flies toward fix once established on its inbound course,
+// until the aircraft reaches the fix or passes abeam it.
+func flyInboundToFix(fix math.Point2LL, inbound math.MagneticHeading) LateralManeuver {
+	return LateralManeuver{
+		FlyToward: fix,
+		Until:     ManeuverComplete{Type: UntilAbeam, Fix: fix, InterceptCourse: inbound},
 	}
 }
 
@@ -513,14 +531,21 @@ func makeRacetrackManeuver(nav *Nav, wp []av.Waypoint, exitAlt *float32) []Later
 			return outboundTrackLeg(nav, pt, track, 1)
 		})
 
+	if entry != av.HoldEntryDirect {
+		// The parallel and teardrop entries end established inbound, which
+		// completes the course reversal (AIM 5-4-9).
+		last := &maneuvers[len(maneuvers)-1]
+		last.AssignAltitude = exitAlt
+		last.ResumeFix = wp[1].Fix
+		return maneuvers
+	}
+
 	turnOutbound := turnToHeading(outboundHdg, ptTurn)
 	turnOutbound.AssignAltitude = exitAlt
-	maneuvers = append(maneuvers,
+	return append(maneuvers,
 		turnOutbound,
 		outboundLeg(nav, pt, outboundHdg, 1),
 		turnToHeading(inboundHdg, ptTurn))
-
-	return maneuvers
 }
 
 func racetrackEntryManeuvers(entry av.HoldEntry, fix math.Point2LL, inbound math.MagneticHeading,
@@ -531,6 +556,9 @@ func racetrackEntryManeuvers(entry av.HoldEntry, fix math.Point2LL, inbound math
 		flyTowardFix(fix),
 	}
 
+	// The intercept leg can join the inbound course from either side when
+	// turnToInterceptIfHeadingMisses retargets it, so the turn onto the
+	// course is the shorter one rather than the hold's direction.
 	switch entry {
 	case av.HoldEntryDirect:
 		return maneuvers
@@ -542,8 +570,8 @@ func racetrackEntryManeuvers(entry av.HoldEntry, fix math.Point2LL, inbound math
 			entryLeg(outbound),
 			turnToTrack(intercept, oppositeTurnDirection(turn)),
 			flyTrackUntilIntercept(intercept, turn, fix, inbound),
-			turnToTrack(inbound, turn),
-			flyTowardFix(fix))
+			turnToTrack(inbound, av.TurnClosest),
+			flyInboundToFix(fix, inbound))
 
 	case av.HoldEntryTeardrop:
 		teardrop := math.OffsetHeading(inbound, util.Select(turn == av.TurnRight, 150, -150))
@@ -553,8 +581,8 @@ func racetrackEntryManeuvers(entry av.HoldEntry, fix math.Point2LL, inbound math
 			entryLeg(teardrop),
 			turnToTrack(base, turn),
 			flyTrackUntilIntercept(base, turn, fix, inbound),
-			turnToTrack(inbound, turn),
-			flyTowardFix(fix))
+			turnToTrack(inbound, av.TurnClosest),
+			flyInboundToFix(fix, inbound))
 
 	default:
 		panic(fmt.Sprintf("unhandled hold entry type: %d", entry))
