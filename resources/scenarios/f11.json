@@ -26226,12 +26226,12 @@
       "arrivals": [
         {
           "star": "SNFLD3",
-          "initial_altitude": 17000,
+          "initial_altitude": 24000,
           "initial_controller": "C58",
           "expect_approach": "I5R",
           "is_rnav": true,
           "initial_speed": 290,
-          "waypoints": "FORYU/a13000+/ho NICCK SNFLD GTOUT/a12000-16000/s280 TUGLE HIGGZ/a10000-12000/s250 VOSSS/a8000+/s230 SUNDE/a6000 CUBAL/a5000/s210",
+          "spawn": "NOOMN",
           "airports": ["KMCO"],
           "airlines": {
             "KMCO": [
