@@ -28,6 +28,12 @@ type outcome struct {
 	transcript string
 	command    string // The decoder's output, "CALLSIGN COMMANDS", or "" if it found no command
 	ms         int64  // How long the model took on this computer, or 0 for the client
+	// canRetry is set if the model has a second way to transcribe, and
+	// retried if the first transcript was inconclusive, so that the
+	// second was used. usedRetry says that the transcript and command are
+	// those of the second attempt, and discarded holds the other attempt.
+	canRetry, retried, usedRetry bool
+	discarded                    stt.Attempt
 }
 
 // decodedReport is a transmission and what each model made of it.
@@ -45,12 +51,25 @@ func decodeReports(reports []*report, models []string, cache *transcriptCache) (
 	var decoded []*decodedReport
 	for _, r := range reports {
 		d := &decodedReport{report: r}
-		add := func(model, text string, ms int64) error {
-			o := outcome{model: model, transcript: text, ms: ms}
-			// vice does not decode a transcript in which whisper heard nothing.
-			if text != "" && text != "[BLANK_AUDIO]" {
+		add := func(model string, t transcript) error {
+			o := outcome{model: model, transcript: t.Text, ms: t.Ms}
+			switch {
+			case t.Retry != nil:
+				rd, err := decoder.DecodeWithRetry(r.STTAircraft, t.Text, r.ControllerRadioName,
+					func() (string, error) { return *t.Retry, nil })
+				if err != nil {
+					return fmt.Errorf("%s: %w", r.id, err)
+				}
+				o.transcript, o.command = rd.Transcript, rd.Decoded
+				o.canRetry, o.retried, o.usedRetry, o.discarded = true, rd.Retried, rd.UsedRetry, rd.Discarded
+				if rd.Retried {
+					o.ms += t.RetryMs
+				}
+			case t.Text != "" && t.Text != "[BLANK_AUDIO]":
+				// vice does not decode a transcript in which whisper heard
+				// nothing.
 				var err error
-				if o.command, err = decoder.DecodeTranscript(r.STTAircraft, text, r.ControllerRadioName); err != nil {
+				if o.command, err = decoder.DecodeTranscript(r.STTAircraft, t.Text, r.ControllerRadioName); err != nil {
 					return fmt.Errorf("%s: %w", r.id, err)
 				}
 			}
@@ -58,12 +77,12 @@ func decodeReports(reports []*report, models []string, cache *transcriptCache) (
 			return nil
 		}
 
-		if err := add(clientModel, r.Transcript, 0); err != nil {
+		if err := add(clientModel, transcript{Text: r.Transcript}); err != nil {
 			return nil, err
 		}
 		for _, m := range models {
 			if t, ok := cache.lookup(r, m); ok {
-				if err := add(m, t.Text, t.Ms); err != nil {
+				if err := add(m, t); err != nil {
 					return nil, err
 				}
 			}
@@ -128,11 +147,12 @@ func showCommand(command string) string {
 
 // modelStats counts how one model did.
 type modelStats struct {
-	n, commands                 int
-	withConsensus, agree        int
-	labeled, correct            int
-	labeledCallsign, callsignOK int
-	ms                          []int64
+	n, commands                  int
+	withConsensus, agree         int
+	labeled, correct             int
+	labeledCallsign, callsignOK  int
+	canRetry, retried, usedRetry int
+	ms                           []int64
 }
 
 func printMetrics(decoded []*decodedReport, models []string, labels *labels) {
@@ -156,6 +176,15 @@ func printMetrics(decoded []*decodedReport, models []string, labels *labels) {
 			s.n++
 			if o.command != "" {
 				s.commands++
+			}
+			if o.canRetry {
+				s.canRetry++
+			}
+			if o.retried {
+				s.retried++
+			}
+			if o.usedRetry {
+				s.usedRetry++
 			}
 			if d.hasConsensus {
 				s.withConsensus++
@@ -194,14 +223,14 @@ func printMetrics(decoded []*decodedReport, models []string, labels *labels) {
 	}
 	fmt.Println()
 
-	fmt.Printf("%-40s %6s %8s %10s %8s %9s %7s %7s\n", "model", "n", "command", "consensus", "correct", "callsign",
-		"p50 ms", "p90 ms")
+	fmt.Printf("%-40s %6s %8s %10s %8s %9s %8s %8s %7s %7s\n", "model", "n", "command", "consensus", "correct", "callsign",
+		"retried", "used", "p50 ms", "p90 ms")
 	for _, m := range append([]string{clientModel}, models...) {
 		s := stats[m]
 		slices.Sort(s.ms)
-		fmt.Printf("%-40s %6d %8s %10s %8s %9s %7s %7s\n", m, s.n, percent(s.commands, s.n),
+		fmt.Printf("%-40s %6d %8s %10s %8s %9s %8s %8s %7s %7s\n", m, s.n, percent(s.commands, s.n),
 			percent(s.agree, s.withConsensus), percent(s.correct, s.labeled), percent(s.callsignOK, s.labeledCallsign),
-			percentile(s.ms, 0.5), percentile(s.ms, 0.9))
+			percent(s.retried, s.canRetry), percent(s.usedRetry, s.canRetry), percentile(s.ms, 0.5), percentile(s.ms, 0.9))
 	}
 
 	fmt.Print(`
@@ -210,7 +239,9 @@ command:   transmissions in which the decoder found a command
 consensus: transmissions with a consensus in which the model gave it
 correct:   labeled transmissions in which the model gave the labeled command
 callsign:  labeled transmissions with a command in which the model gave its callsign
-p50, p90:  transcription times on this computer
+retried:   transmissions that the model transcribed again because the first result was inconclusive
+used:      transmissions in which the result of the second transcript stands
+p50, p90:  transcription times on this computer, with the second transcript where there was one
 `)
 }
 
@@ -242,6 +273,10 @@ func printReports(decoded []*decodedReport, labels *labels) {
 				name += " " + modelName(d.WhisperModel)
 			}
 			fmt.Printf("  %-48s %q -> %s\n", name, o.transcript, showCommand(o.command))
+			if o.retried {
+				which := map[bool]string{false: "second attempt, discarded", true: "retried; first attempt"}[o.usedRetry]
+				fmt.Printf("  %-48s %q -> %s\n", "    "+which, o.discarded.Transcript, showCommand(o.discarded.Decoded))
+			}
 		}
 	}
 	fmt.Println()

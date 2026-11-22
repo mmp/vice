@@ -19,6 +19,12 @@
 // transmission is its label: -label plays each unlabeled transmission and
 // asks for it. The cache and the labels identify a transmission by its path
 // in the reports directory, so give the same directory each time.
+//
+// A Parakeet model gets a second attempt at a transmission whose first
+// transcript the decoder finds inconclusive: it transcribes the audio
+// again with silence added, as stt.DecodeWithRetry and
+// ParakeetModel.TranscribePadded describe. The table and -list say when
+// that happened.
 package main
 
 import (
@@ -206,11 +212,20 @@ func expandHome(path string) string {
 // recognizer is a loaded speech recognition model.
 type recognizer interface {
 	transcribe(r *report, samples []int16) (string, error)
+	// retranscribe transcribes a transmission in the model's second way,
+	// for a transmission whose first transcript was inconclusive. ok is
+	// false if the model has no second way.
+	retranscribe(samples []int16) (text string, ok bool, err error)
 	close()
 }
 
+// isParakeet reports whether a model file holds a Parakeet model.
+func isParakeet(path string) bool {
+	return strings.Contains(filepath.Base(path), "parakeet")
+}
+
 func loadRecognizer(path string) (recognizer, error) {
-	if strings.Contains(filepath.Base(path), "parakeet") {
+	if isParakeet(path) {
 		m, err := whisper.LoadParakeetModel(path)
 		if err != nil {
 			return nil, err
@@ -242,6 +257,10 @@ func (w *whisperRecognizer) transcribe(r *report, samples []int16) (string, erro
 	return text, err
 }
 
+func (w *whisperRecognizer) retranscribe([]int16) (string, bool, error) {
+	return "", false, nil
+}
+
 func (w *whisperRecognizer) close() {
 	w.model.Close()
 }
@@ -251,11 +270,20 @@ type parakeetRecognizer struct {
 }
 
 func (p parakeetRecognizer) transcribe(_ *report, samples []int16) (string, error) {
+	return p.model.Transcribe(toFloat(samples))
+}
+
+func (p parakeetRecognizer) retranscribe(samples []int16) (string, bool, error) {
+	text, err := p.model.TranscribePadded(toFloat(samples))
+	return text, true, err
+}
+
+func toFloat(samples []int16) []float32 {
 	audio := make([]float32, len(samples))
 	for i, s := range samples {
 		audio[i] = float32(s) / 32768
 	}
-	return p.model.Transcribe(audio)
+	return audio
 }
 
 func (p parakeetRecognizer) close() {
@@ -269,6 +297,12 @@ type transcript struct {
 	Model  string `json:"model"`
 	Text   string `json:"text"`
 	Ms     int64  `json:"ms"` // How long the model took on this computer
+	// Retry is the text from the model's second way to transcribe, or nil
+	// if it has none. vice would make it only for an inconclusive first
+	// transcript. The cache holds it for every transmission, so that a
+	// change to the decoder needs no new transcripts.
+	Retry   *string `json:"retry,omitempty"`
+	RetryMs int64   `json:"retry_ms,omitempty"`
 }
 
 type transcriptKey struct {
@@ -323,9 +357,11 @@ func (c *transcriptCache) transcribeMissing(reports []*report, modelPaths []stri
 
 	for _, path := range modelPaths {
 		name := modelName(path)
+		// A Parakeet transcript that was cached without its second text
+		// lacks only that.
 		missing := util.FilterSlice(reports, func(r *report) bool {
-			_, ok := c.lookup(r, name)
-			return !ok
+			t, ok := c.lookup(r, name)
+			return !ok || isParakeet(path) && t.Retry == nil
 		})
 		if len(missing) == 0 {
 			continue
@@ -343,14 +379,24 @@ func (c *transcriptCache) transcribeMissing(reports []*report, modelPaths []stri
 				rec.close()
 				return err
 			}
+			t, ok := c.lookup(r, name)
+			if !ok {
+				tStart := time.Now()
+				text, err := rec.transcribe(r, samples)
+				if err != nil {
+					// Not cached, so that the next run tries again.
+					fmt.Fprintf(os.Stderr, "%s: %s: %v\n", r.id, name, err)
+					continue
+				}
+				t = transcript{Report: r.id, Model: name, Text: text, Ms: time.Since(tStart).Milliseconds()}
+			}
 			tStart := time.Now()
-			text, err := rec.transcribe(r, samples)
-			if err != nil {
-				// Not cached, so that the next run tries again.
+			if text, ok, err := rec.retranscribe(samples); err != nil {
 				fmt.Fprintf(os.Stderr, "%s: %s: %v\n", r.id, name, err)
 				continue
+			} else if ok {
+				t.Retry, t.RetryMs = &text, time.Since(tStart).Milliseconds()
 			}
-			t := transcript{Report: r.id, Model: name, Text: text, Ms: time.Since(tStart).Milliseconds()}
 			if err := enc.Encode(t); err != nil {
 				rec.close()
 				return err

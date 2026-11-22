@@ -15,6 +15,7 @@
 package stt
 
 import (
+	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -70,6 +71,69 @@ func (t *Transcriber) DecodeTranscript(aircraft map[string]Aircraft, transcript 
 		t.lg.Infof("local STT: %q -> %q (time=%s)", transcript, out, time.Since(start))
 	}
 	return out, nil
+}
+
+// Inconclusive reports whether the decoder's output for a transmission
+// leaves it unanswered: the output is empty, or it asks for the
+// transmission or a part of it to be said again.
+func Inconclusive(decoded string) bool {
+	_, commands, _ := strings.Cut(decoded, " ")
+	return commands == "" || commands == "AGAIN" || strings.Contains(commands, "SAYAGAIN/")
+}
+
+// Attempt is one transcript of a transmission and the decoder's output for
+// it.
+type Attempt struct {
+	Transcript string
+	Decoded    string
+}
+
+// RetryDecode is what DecodeWithRetry made of a transmission.
+type RetryDecode struct {
+	Attempt           // The attempt that stands
+	Retried   bool    // Whether the transmission was transcribed a second time
+	UsedRetry bool    // Whether the attempt that stands is the second one
+	Discarded Attempt // The attempt that does not stand, if there were two
+}
+
+// DecodeWithRetry decodes a transcript as DecodeTranscript does. If the
+// output is inconclusive, it calls retranscribe for a second transcript
+// of the same transmission, made in another way, and decodes that one too.
+// The second attempt stands if its output is conclusive, or if it gave
+// some output and the first gave none.
+//
+// A recognizer can fail on a transmission in a way that does not repeat
+// when its input changes a little, and an inconclusive output is the sign
+// that it may have. The second transcript costs time, so it is not made
+// for a transmission that was understood.
+func (t *Transcriber) DecodeWithRetry(aircraft map[string]Aircraft, transcript string, controllerRadioName string,
+	retranscribe func() (string, error)) (RetryDecode, error) {
+	first := Attempt{Transcript: transcript}
+	var err error
+	if first.Decoded, err = t.DecodeTranscript(aircraft, transcript, controllerRadioName); err != nil || !Inconclusive(first.Decoded) {
+		return RetryDecode{Attempt: first}, err
+	}
+
+	var second Attempt
+	if second.Transcript, err = retranscribe(); err != nil {
+		return RetryDecode{Attempt: first}, fmt.Errorf("second transcript: %w", err)
+	}
+	if second.Decoded, err = t.DecodeTranscript(aircraft, second.Transcript, controllerRadioName); err != nil {
+		return RetryDecode{Attempt: first}, err
+	}
+
+	d := RetryDecode{Attempt: first, Retried: true, Discarded: second}
+	if !Inconclusive(second.Decoded) || first.Decoded == "" && second.Decoded != "" {
+		d.Attempt, d.UsedRetry, d.Discarded = second, true, first
+	}
+	stands := map[bool]string{false: "first", true: "second"}[d.UsedRetry]
+	logLocalStt("retry: first transcript %q -> %q is inconclusive; second transcript %q -> %q; the %s stands",
+		first.Transcript, first.Decoded, second.Transcript, second.Decoded, stands)
+	if t.lg != nil {
+		t.lg.Infof("local STT retry: first %q -> %q, second %q -> %q, the %s stands",
+			first.Transcript, first.Decoded, second.Transcript, second.Decoded, stands)
+	}
+	return d, nil
 }
 
 // DecodeCommandsForCallsign parses commands from a transcript for a known

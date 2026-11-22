@@ -220,6 +220,43 @@ func TestMisheardPhraseology(t *testing.T) {
 	}
 }
 
+func TestDecodeWithRetry(t *testing.T) {
+	aircraft := map[string]Aircraft{
+		"JetBlue 40 95": {Callsign: "JBU4095", State: "arrival", Altitude: 9000},
+	}
+	const command = "JetBlue forty ninety five descend and maintain four thousand"
+	for _, tt := range []struct {
+		name          string
+		first, second string
+		decoded       string
+		retried, used bool
+	}{
+		{"conclusive first transcript", command, "", "JBU4095 D40", false, false},
+		{"empty first transcript", "", command, "JBU4095 D40", true, true},
+		{"first transcript asks again", "JetBlue forty ninety five", command, "JBU4095 D40", true, true},
+		{"second transcript is no better", "JetBlue forty ninety five", "yeah", "JBU4095 AGAIN", true, false},
+		{"both transcripts ask again", "JetBlue forty ninety five", "JetBlue forty ninety five uh", "JBU4095 AGAIN", true, false},
+		{"nothing, then the callsign", "", "JetBlue forty ninety five", "JBU4095 AGAIN", true, true},
+		{"nothing twice", "", "yeah", "", true, false},
+	} {
+		called := false
+		d, err := NewTranscriber(nil).DecodeWithRetry(aircraft, tt.first, "", func() (string, error) {
+			called = true
+			return tt.second, nil
+		})
+		if err != nil {
+			t.Fatalf("%s: %v", tt.name, err)
+		}
+		if d.Decoded != tt.decoded || d.Retried != tt.retried || d.UsedRetry != tt.used || called != tt.retried {
+			t.Errorf("%s: got %q retried %v used %v (second transcript asked for: %v), want %q retried %v used %v",
+				tt.name, d.Decoded, d.Retried, d.UsedRetry, called, tt.decoded, tt.retried, tt.used)
+		}
+		if want := map[bool]string{false: tt.first, true: tt.second}[tt.used]; d.Transcript != want {
+			t.Errorf("%s: transcript %q stands, want %q", tt.name, d.Transcript, want)
+		}
+	}
+}
+
 // TestPlausibility checks the instructions that are rejected, or asked
 // about, because the aircraft cannot do them.
 func TestPlausibility(t *testing.T) {
