@@ -45,6 +45,12 @@ const (
 // for each span of up to maxSpan words, the name that sounds most like
 // it.
 func (d *decoding) readName(pos int, names []name) []match {
+	return d.readNameAbove(pos, names, nameFloor, true)
+}
+
+// readNameAbove is readName with the least similarity at which words are
+// taken to be a name, and whether a word can be the start of a name.
+func (d *decoding) readNameAbove(pos int, names []name, floor float32, cuts bool) []match {
 	var ms []match
 	for span := 1; span <= maxSpan && pos+span <= len(d.tokens); span++ {
 		var best name
@@ -65,16 +71,16 @@ func (d *decoding) readName(pos int, names []name) []match {
 			if q *= n.prior; q > bestQuality {
 				best, bestQuality = n, q
 			}
-			if span == 1 && len(d.tokens[pos].text) > 1 {
+			if cuts && span == 1 && len(d.tokens[pos].text) > 1 {
 				if q := truncationSimilarity(d.tokens[pos].sounds, n.spoken) * n.prior; q > cutQuality {
 					cut, cutQuality = n, q
 				}
 			}
 		}
-		if bestQuality < nameFloor {
+		if bestQuality < floor {
 			best, bestQuality = cut, cutQuality
 		}
-		if bestQuality >= nameFloor {
+		if bestQuality >= floor {
 			ms = append(ms, match{end: pos + span, evidence: best.spoken.weight * gain(bestQuality), values: []any{best.id}})
 		}
 	}
@@ -230,6 +236,16 @@ func (d *decoding) readFixAs(pos int, expected bool) []match {
 	return ms
 }
 
+// sureNameFloor is the least similarity at which words are a name where
+// little else says that a name was said.
+const sureNameFloor = 0.8
+
+// readSureFix reads the words at pos as a fix whose whole name was heard
+// well.
+func (d *decoding) readSureFix(pos int) []match {
+	return d.readNameAbove(pos, d.fixNames(), sureNameFloor, false)
+}
+
 // expectedNameMargin is how much closer a word must be to one name than
 // to every other for it to be taken as that name where one is expected.
 const expectedNameMargin = 0.1
@@ -358,6 +374,42 @@ func (d *decoding) readUnknownName(pos int) []match {
 	var ms []match
 	for end := pos; end < len(d.tokens) && end < pos+maxNameWords; end++ {
 		if tok := d.tokens[end]; d.phraseology.vocabulary[tok.text] && !isStopword(tok.text) {
+			break
+		}
+		ms = append(ms, match{end: end + 1, values: []any{""}})
+	}
+	return ms
+}
+
+// maxMisheardWords is the most words that a word or two of the
+// phraseology that were not understood are written as.
+const maxMisheardWords = 3
+
+// readMisheardWords reads one to maxMisheardWords words that are no part
+// of the phraseology and no number, as words of the phraseology that were
+// not understood. They earn no evidence: the words around them say what
+// they were.
+func (d *decoding) readMisheardWords(pos int) []match {
+	var ms []match
+	plain := false
+	for end := pos; end < len(d.tokens) && end < pos+maxMisheardWords; end++ {
+		if !d.isPlainWord(end) && !isStopword(d.tokens[end].text) {
+			break
+		}
+		if plain = plain || d.isPlainWord(end); plain {
+			ms = append(ms, match{end: end + 1, values: []any{""}})
+		}
+	}
+	return ms
+}
+
+// readMisheardRadar reads one to maxMisheardWords words that are not
+// numbers as what was made of "radar" before "contact". They earn no
+// evidence.
+func (d *decoding) readMisheardRadar(pos int) []match {
+	var ms []match
+	for end := pos; end < len(d.tokens) && end < pos+maxMisheardWords; end++ {
+		if tok := d.tokens[end]; tok.numeral || len(d.atomsAt(end)) > 0 && !isStopword(tok.text) || tok.text == "contact" {
 			break
 		}
 		ms = append(ms, match{end: end + 1, values: []any{""}})

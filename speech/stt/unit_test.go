@@ -98,6 +98,13 @@ func TestReadNumbers(t *testing.T) {
 		{"one ah nine zero", "190"},
 		// The second number replaces the first.
 		{"two seven zero correction two niner zero", "290"},
+		// "Hundred" stands for the digits that follow it.
+		{"two hundred ten", "210"},
+		{"two hundred seventy five", "275"},
+		{"one hundred seven zero", "170"},
+		// A letter and two small words are not number words.
+		{"i two zero zero", ""},
+		{"at in two nine zero", ""},
 		{"heading", ""},
 	} {
 		if got := longestNumber(tt.transcript); got != tt.expected {
@@ -163,6 +170,52 @@ func TestQuantities(t *testing.T) {
 		ac.Fixes = map[string]string{"rosly": "ROSLY"}
 		if got := decodeFor(ac, tt.words); got != tt.expected {
 			t.Errorf("%q: got %q, want %q", tt.words, got, tt.expected)
+		}
+	}
+}
+
+// TestMisheardPhraseology checks the readings of words of the phraseology
+// that the recognizer wrote as other words.
+func TestMisheardPhraseology(t *testing.T) {
+	approaches := map[string]string{"ILS Runway 22": "I22", "RNAV Runway 22": "R22"}
+	departure := Aircraft{Altitude: 3000, State: "departure"}
+	cruise := Aircraft{Altitude: 30000, State: "overflight"}
+	arrival := Aircraft{Altitude: 6000, State: "arrival", CandidateApproaches: approaches}
+	expecting := arrival
+	expecting.AssignedApproach = "RNAV Runway 22"
+	for _, tt := range []struct {
+		name     string
+		ac       Aircraft
+		words    string
+		expected string
+	}{
+		{"radar contact before an instruction", departure,
+			"tampa departure rail of contact climber maintain one two thousand", "C120"},
+		{"radar contact alone", departure, "tampa departure red eye contact", ""},
+		{"contact and one word before an instruction", departure,
+			"radio contact climb and maintain one two thousand", "C120"},
+		{"radar contact is no turn", departure, "right on contact climb and maintain one two thousand", "C120"},
+		{"a handoff, then a speed", arrival,
+			"contact tower one one eight point three maintain one seven zero knots", "TO/118300 S170"},
+		{"a facility and its frequency", cruise, "oakland center one two seven point nine five", "FC"},
+		{"flight level in the flight levels", cruise, "maintain vital two four zero", "A240"},
+		{"a speed in the flight levels", cruise, "maintain two four zero knots", "S240"},
+		{"three digits below the flight levels", arrival, "maintain vital two four zero", "S240"},
+		{"flight level two niner zero as 2900", Aircraft{Altitude: 24000}, "climb and maintain flight level 2900", "C290"},
+		{"flight level, not understood, as 2900", Aircraft{Altitude: 24000}, "climb and maintain federal 2900", "C290"},
+		{"one two thousand as 1200", departure, "climb and maintain 1200", "C120"},
+		{"heading as I think", arrival, "turn left i think two zero zero", "L200"},
+		{"heading as on", arrival, "turn left on 330", "L330"},
+		{"heading as at in", arrival, "turn right at in two nine zero", "R290"},
+		{"hundred and tens", arrival, "reduce speed to two hundred ten", "S210"},
+		{"approach not understood, one expected", expecting, "cleared dials approach", "CR22"},
+		{"approach not understood, none expected", arrival, "cleared dials approach", "SAYAGAIN/APPROACH"},
+		{"another kind of approach than the one expected", expecting, "cleared ils approach", "CI22"},
+		{"kind of approach not understood", arrival, "expect the islands two two approach", "EI22"},
+		{"kind of approach not heard", arrival, "expect two two approach", "EI22"},
+	} {
+		if got := decodeFor(tt.ac, tt.words); got != tt.expected {
+			t.Errorf("%s: %q: got %q, want %q", tt.name, tt.words, got, tt.expected)
 		}
 	}
 }

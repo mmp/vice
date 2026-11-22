@@ -176,6 +176,15 @@ func (d *decoding) readTrafficAltitude(pos, oclock, miles int, evidence float32)
 				found(m.end, ev+m.evidence, strconv.Itoa(m.values[0].(int)))
 			}
 		}
+		// "Flight level", not understood: the traffic of an aircraft in the
+		// flight levels is in them too.
+		if d.aircraft.Altitude >= lowestFlightLevel*100 {
+			for _, garbled := range d.readMisheardWords(p) {
+				for _, m := range d.phraseology.slots["repaired_flight_level"].matches(d, garbled.end) {
+					found(m.end, ev+m.evidence, strconv.Itoa(m.values[0].(int)))
+				}
+			}
+		}
 		switch tok := d.tokens[p]; {
 		case isStopword(tok.text):
 		case trafficWords[tok.text] || strings.HasSuffix(tok.text, "bound"):

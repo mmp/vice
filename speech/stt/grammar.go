@@ -425,6 +425,9 @@ func (o *optionalGroup) matches(d *decoding, pos int) []match {
 type slot struct {
 	name string
 	read func(d *decoding, pos int) []match
+	// filler marks a slot for words that were not understood. They give
+	// no value for "correction" to replace.
+	filler bool
 }
 
 func (s *slot) captures() int  { return 1 }
@@ -433,6 +436,9 @@ func (s *slot) optional() bool { return false }
 func (s *slot) matches(d *decoding, pos int) []match {
 	return d.memoized(s, pos, func() []match {
 		ms := s.read(d, pos)
+		if s.filler {
+			return bestPerEnd(ms)
+		}
 		// A value, "correction", and another value of the same kind is the
 		// second value.
 		for _, m := range slices.Clone(ms) {
@@ -538,6 +544,11 @@ func newGrammar() *grammar {
 // slot registers a slot under a name.
 func (g *grammar) slot(name string, read func(d *decoding, pos int) []match) {
 	g.slots[name] = &slot{name: name, read: read}
+}
+
+// filler registers a slot for words that were not understood.
+func (g *grammar) filler(name string, read func(d *decoding, pos int) []match) {
+	g.slots[name] = &slot{name: name, read: read, filler: true}
 }
 
 // define adds a production to the nonterminal with the given name. Its

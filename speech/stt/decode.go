@@ -84,6 +84,9 @@ type rule struct {
 	// verbless marks a rule for a value said without the verb that
 	// assigns it: "four thousand".
 	verbless bool
+	// last marks a rule for an instruction that no other instruction
+	// follows.
+	last bool
 }
 
 // segment is a reading of tokens [start, end) as a rule.
@@ -112,9 +115,11 @@ type interpretation struct {
 // replaces it, as a heading does. A misheard speed or a stray number
 // does not.
 func (d *decoding) interpret(rules []*rule, start int) interpretation {
+	// closed is the bit of used that says no instruction can follow.
+	const closed = 1 << 15
 	type state struct {
 		pos  int
-		used uint16 // bit set of categories
+		used uint16 // bit set of categories, and closed
 		// altitude is the altitude assigned so far, in hundreds of feet,
 		// if it was said in full, or 0.
 		altitude int
@@ -142,6 +147,9 @@ func (d *decoding) interpret(rules []*rule, start int) interpretation {
 			if assigns && r.category != categoryHeading && r.category != categoryAltitude && st.used&bit != 0 {
 				continue
 			}
+			if r.kind == kindCommand && st.used&closed != 0 {
+				continue
+			}
 			for _, m := range r.matches(d, st.pos) {
 				alt := 0
 				if assigns && r.category == categoryAltitude {
@@ -166,6 +174,9 @@ func (d *decoding) interpret(rules []*rule, start int) interpretation {
 					if r.category == categoryAltitude {
 						next.altitude = alt
 					}
+				}
+				if r.last {
+					next.used |= closed
 				}
 				cost := float32(instructionCost)
 				if r.kind != kindCommand || r.incomplete {
@@ -284,6 +295,11 @@ func (d *decoding) commands(in interpretation) (cmds []string, kinds map[ruleKin
 				!d.unexplained(s.end, in.segments[i+1].start) {
 				continue
 			}
+			// Nor is one whose first word starts the next instruction too:
+			// the controller started the instruction over.
+			if s.rule.incomplete && i+1 < len(in.segments) && d.text(s.start) == d.text(in.segments[i+1].start) {
+				continue
+			}
 			// One word at the end of the transmission is too little to
 			// ask about.
 			if s.rule.incomplete && s.end-s.start == 1 && !d.unexplained(s.end, len(d.tokens)) {
@@ -294,12 +310,18 @@ func (d *decoding) commands(in interpretation) (cmds []string, kinds map[ruleKin
 			// with a verb that was not heard exactly: if the verb accounts
 			// for everything said before the altitude, the altitude is the
 			// part in doubt. If words before it are unexplained, the verb
-			// was among words that were garbled, and the altitude stands.
+			// was among words that were garbled, and the altitude stands
+			// if it was said in full. Bare digits after a verb that is in
+			// doubt are no altitude at all.
 			for j, c := range s.commands {
 				if alt, ok := strings.CutPrefix(c, contradictedMarker); ok {
-					s.commands[j] = "SAYAGAIN/ALTITUDE"
-					if d.unexplained(max(prevEnd, d.start), s.start) {
+					switch {
+					case !d.unexplained(max(prevEnd, d.start), s.start):
+						s.commands[j] = "SAYAGAIN/ALTITUDE"
+					case d.saysThousands(s.start, s.end):
 						s.commands[j] = "A" + alt
+					default:
+						s.commands[j] = ""
 					}
 				}
 			}

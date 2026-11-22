@@ -1,0 +1,741 @@
+{
+  "msg": "STT command",
+  "transcript": "United eighteen twenty four Kinneck Los Angeles Center one two four point two.",
+  "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
+  "callsign": "UAL1824",
+  "command": "FC",
+  "reason": "\"contact\" lost before a facility and a frequency",
+  "stt_aircraft": {
+    "Allegiant 31 65": {
+      "Callsign": "AAY3165",
+      "LastAddressed": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "BOULDER CITY": "BLD",
+        "Carlos": "KRLOZ",
+        "Dicksa": "DICSA",
+        "Harry Reid": "KLAS",
+        "Larry": "LARRE",
+        "Preeno": "PRINO",
+        "Reelin": "RELIN",
+        "Shand": "SHAND",
+        "Tattoo": "TATUU",
+        "Wolf": "WOLPH"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Y Runway 26L": "Y6L",
+        "ILS Z Runway 26L": "Z6L",
+        "RNAV Runway 26L": "R6L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway two six left": "26L",
+        "visual one left": "1L",
+        "visual runway one left": "1L",
+        "visual runway two six left": "26L",
+        "visual two six left": "26L"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Cedar": "CEDAX",
+          "Codno": "CODNO",
+          "Crudy": "KRUDY",
+          "Nodiy": "NODIY",
+          "Roamin": "ROAMN",
+          "Shanq": "SHANQ",
+          "Trey": "TRREY",
+          "wopma": "WOPMA"
+        },
+        "R6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        },
+        "Y6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Hogog": "HOGOG",
+          "Huxar": "HUXAR",
+          "Kodse": "KODSE",
+          "Reelin": "RELIN"
+        },
+        "Z6L": {
+          "BOULDER CITY": "BLD",
+          "Dicksa": "DICSA",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        }
+      },
+      "AssignedApproach": "ILS Z Runway 26L",
+      "STAR": "CHOWW4",
+      "Route": [
+        "WOLPH",
+        "TATUU",
+        "KRLOZ",
+        "PRINO",
+        "KLAS"
+      ],
+      "Altitude": 15280,
+      "Heading": 223,
+      "Speed": 302,
+      "State": "arrival",
+      "ControllerFrequency": "1K",
+      "TrackingController": "1K",
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "American seven 79": {
+      "Callsign": "AAL779",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Arrow": "AIRRO",
+        "Gadget": "GIDGT",
+        "Harry Reid": "KLAS",
+        "Hayden": "HAIDN",
+        "Kybad": "KYBAD",
+        "Nickel": "NICLE",
+        "Tucker": "TUKRR"
+      },
+      "SID": "GIDGT4",
+      "Route": [
+        "KYBAD",
+        "HAIDN",
+        "AIRRO",
+        "GIDGT",
+        "NICLE",
+        "TUKRR",
+        "DVC",
+        "KPHL"
+      ],
+      "Altitude": 4965,
+      "Heading": 74,
+      "Speed": 231,
+      "State": "departure",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M"
+    },
+    "Amflight 13 67": {
+      "Callsign": "AMF1367",
+      "AircraftType": "E120",
+      "Fixes": {
+        "BOULDER CITY": "BLD",
+        "Dicksa": "DICSA",
+        "Harry Reid": "KLAS",
+        "Haylin": "HAYLN",
+        "Huxley": "HUXLY",
+        "Larry": "LARRE",
+        "Preeno": "PRINO",
+        "Reelin": "RELIN",
+        "Rockstar": "RKSTR",
+        "Shand": "SHAND"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Y Runway 26L": "Y6L",
+        "ILS Z Runway 26L": "Z6L",
+        "RNAV Runway 26L": "R6L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway two six left": "26L",
+        "visual one left": "1L",
+        "visual runway one left": "1L",
+        "visual runway two six left": "26L",
+        "visual two six left": "26L"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Cedar": "CEDAX",
+          "Codno": "CODNO",
+          "Crudy": "KRUDY",
+          "Nodiy": "NODIY",
+          "Roamin": "ROAMN",
+          "Shanq": "SHANQ",
+          "Trey": "TRREY",
+          "wopma": "WOPMA"
+        },
+        "R6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        },
+        "Y6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Hogog": "HOGOG",
+          "Huxar": "HUXAR",
+          "Kodse": "KODSE",
+          "Reelin": "RELIN"
+        },
+        "Z6L": {
+          "BOULDER CITY": "BLD",
+          "Dicksa": "DICSA",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        }
+      },
+      "AssignedApproach": "ILS Z Runway 26L",
+      "STAR": "RKSTR4",
+      "Route": [
+        "RKSTR",
+        "HUXLY",
+        "HAYLN",
+        "PRINO",
+        "KLAS"
+      ],
+      "Altitude": 15083,
+      "Heading": 287,
+      "Speed": 304,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "Frontier Flight 45 51": {
+      "Callsign": "FFT4551",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "BOULDER CITY": "BLD",
+        "Dicksa": "DICSA",
+        "Harry Reid": "KLAS",
+        "Haylin": "HAYLN",
+        "Larry": "LARRE",
+        "Preeno": "PRINO",
+        "Reelin": "RELIN",
+        "Shand": "SHAND"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Y Runway 26L": "Y6L",
+        "ILS Z Runway 26L": "Z6L",
+        "RNAV Runway 26L": "R6L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway two six left": "26L",
+        "visual one left": "1L",
+        "visual runway one left": "1L",
+        "visual runway two six left": "26L",
+        "visual two six left": "26L"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Cedar": "CEDAX",
+          "Codno": "CODNO",
+          "Crudy": "KRUDY",
+          "Nodiy": "NODIY",
+          "Roamin": "ROAMN",
+          "Shanq": "SHANQ",
+          "Trey": "TRREY",
+          "wopma": "WOPMA"
+        },
+        "R6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        },
+        "Y6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Hogog": "HOGOG",
+          "Huxar": "HUXAR",
+          "Kodse": "KODSE",
+          "Reelin": "RELIN"
+        },
+        "Z6L": {
+          "BOULDER CITY": "BLD",
+          "Dicksa": "DICSA",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        }
+      },
+      "AssignedApproach": "ILS Z Runway 26L",
+      "STAR": "RKSTR4",
+      "Route": [
+        "HAYLN",
+        "PRINO",
+        "KLAS"
+      ],
+      "Altitude": 11497,
+      "Heading": 296,
+      "Speed": 296,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "Southwest 31 88": {
+      "Callsign": "SWA3188",
+      "AircraftType": "B737",
+      "Fixes": {
+        "BOULDER CITY": "BLD",
+        "Dicksa": "DICSA",
+        "Harry Reid": "KLAS",
+        "Haylin": "HAYLN",
+        "Huxley": "HUXLY",
+        "Larry": "LARRE",
+        "Preeno": "PRINO",
+        "Reelin": "RELIN",
+        "Rockstar": "RKSTR",
+        "Shand": "SHAND"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Y Runway 26L": "Y6L",
+        "ILS Z Runway 26L": "Z6L",
+        "RNAV Runway 26L": "R6L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway two six left": "26L",
+        "visual one left": "1L",
+        "visual runway one left": "1L",
+        "visual runway two six left": "26L",
+        "visual two six left": "26L"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Cedar": "CEDAX",
+          "Codno": "CODNO",
+          "Crudy": "KRUDY",
+          "Nodiy": "NODIY",
+          "Roamin": "ROAMN",
+          "Shanq": "SHANQ",
+          "Trey": "TRREY",
+          "wopma": "WOPMA"
+        },
+        "R6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        },
+        "Y6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Hogog": "HOGOG",
+          "Huxar": "HUXAR",
+          "Kodse": "KODSE",
+          "Reelin": "RELIN"
+        },
+        "Z6L": {
+          "BOULDER CITY": "BLD",
+          "Dicksa": "DICSA",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        }
+      },
+      "AssignedApproach": "ILS Z Runway 26L",
+      "STAR": "RKSTR4",
+      "Route": [
+        "RKSTR",
+        "HUXLY",
+        "HAYLN",
+        "PRINO",
+        "KLAS"
+      ],
+      "Altitude": 15343,
+      "Heading": 287,
+      "Speed": 302,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "Southwest 37 41": {
+      "Callsign": "SWA3741",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Arrow": "AIRRO",
+        "Gadget": "GIDGT",
+        "Harry Reid": "KLAS",
+        "Hayden": "HAIDN",
+        "Kybad": "KYBAD",
+        "Nickel": "NICLE",
+        "Tucker": "TUKRR"
+      },
+      "SID": "GIDGT4",
+      "Route": [
+        "KYBAD",
+        "HAIDN",
+        "AIRRO",
+        "GIDGT",
+        "NICLE",
+        "TUKRR",
+        "PGA",
+        "TAHIB",
+        "KBNA"
+      ],
+      "Altitude": 7948,
+      "Heading": 74,
+      "Speed": 278,
+      "State": "departure",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M"
+    },
+    "United 16 31": {
+      "Callsign": "UAL1631",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "BOULDER CITY": "BLD",
+        "Carlos": "KRLOZ",
+        "Dicksa": "DICSA",
+        "Harry Reid": "KLAS",
+        "Larry": "LARRE",
+        "Preeno": "PRINO",
+        "Reelin": "RELIN",
+        "Shand": "SHAND",
+        "Tattoo": "TATUU",
+        "Wolf": "WOLPH"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Y Runway 26L": "Y6L",
+        "ILS Z Runway 26L": "Z6L",
+        "RNAV Runway 26L": "R6L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway two six left": "26L",
+        "visual one left": "1L",
+        "visual runway one left": "1L",
+        "visual runway two six left": "26L",
+        "visual two six left": "26L"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Cedar": "CEDAX",
+          "Codno": "CODNO",
+          "Crudy": "KRUDY",
+          "Nodiy": "NODIY",
+          "Roamin": "ROAMN",
+          "Shanq": "SHANQ",
+          "Trey": "TRREY",
+          "wopma": "WOPMA"
+        },
+        "R6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        },
+        "Y6L": {
+          "Bishop": "BISHP",
+          "Burbon": "BERBN",
+          "Hogog": "HOGOG",
+          "Huxar": "HUXAR",
+          "Kodse": "KODSE",
+          "Reelin": "RELIN"
+        },
+        "Z6L": {
+          "BOULDER CITY": "BLD",
+          "Dicksa": "DICSA",
+          "Larry": "LARRE",
+          "Preeno": "PRINO",
+          "Reelin": "RELIN",
+          "Shand": "SHAND"
+        }
+      },
+      "AssignedApproach": "ILS Z Runway 26L",
+      "STAR": "CHOWW4",
+      "Route": [
+        "WOLPH",
+        "TATUU",
+        "KRLOZ",
+        "PRINO",
+        "KLAS"
+      ],
+      "Altitude": 12347,
+      "Heading": 222,
+      "Speed": 290,
+      "State": "arrival",
+      "ControllerFrequency": "1K",
+      "TrackingController": "1K",
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "United 18 24": {
+      "Callsign": "UAL1824",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Arrow": "AIRRO",
+        "Gadget": "GIDGT",
+        "Harry Reid": "KLAS",
+        "Nickel": "NICLE",
+        "Tucker": "TUKRR"
+      },
+      "SID": "GIDGT4",
+      "Route": [
+        "AIRRO",
+        "GIDGT",
+        "NICLE",
+        "TUKRR",
+        "BUMMP",
+        "KDEN"
+      ],
+      "Altitude": 12369,
+      "Heading": 75,
+      "Speed": 303,
+      "State": "departure",
+      "ControllerFrequency": "1M",
+      "TrackingController": "C07"
+    },
+    "embraer legacy five hundred six mike mike": {
+      "Callsign": "N786MM/T",
+      "AircraftType": "E550",
+      "Fixes": {
+        "Harry Reid": "KLAS",
+        "Hayden": "HAIDN",
+        "Horsey": "HOCEE",
+        "Knits": "NIITZ",
+        "Old Blue": "OLBLU"
+      },
+      "SID": "NIITZ4",
+      "Route": [
+        "HAIDN",
+        "OLBLU",
+        "NIITZ",
+        "HOCEE",
+        "TBC",
+        "ACH",
+        "KDFW"
+      ],
+      "Altitude": 7755,
+      "Heading": 75,
+      "Speed": 278,
+      "State": "departure",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M",
+      "AddressingForm": 1
+    },
+    "legacy five hundred six mike mike": {
+      "Callsign": "N786MM/T",
+      "AircraftType": "E550",
+      "Fixes": {
+        "Harry Reid": "KLAS",
+        "Hayden": "HAIDN",
+        "Horsey": "HOCEE",
+        "Knits": "NIITZ",
+        "Old Blue": "OLBLU"
+      },
+      "SID": "NIITZ4",
+      "Route": [
+        "HAIDN",
+        "OLBLU",
+        "NIITZ",
+        "HOCEE",
+        "TBC",
+        "ACH",
+        "KDFW"
+      ],
+      "Altitude": 7755,
+      "Heading": 75,
+      "Speed": 278,
+      "State": "departure",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M",
+      "AddressingForm": 1
+    },
+    "november four five six kilo golf": {
+      "Callsign": "N456KG",
+      "AircraftType": "S22T",
+      "Fixes": {
+        "Bicker": "BIKKR",
+        "Cage": "CAGEE",
+        "Deadpool": "DEDPL",
+        "Grimes": "GRYMZ",
+        "Henderson Executive": "KHND",
+        "Jamia": "JAMIA",
+        "Jefar": "JFFAR",
+        "Joker": "JOHKR",
+        "Keno": "KENNO",
+        "Oyoda": "OYODA",
+        "Zigler": "ZIGLR"
+      },
+      "SID": "OYODA2",
+      "Route": [
+        "JAMIA",
+        "ZIGLR",
+        "OYODA",
+        "JFFAR",
+        "JOHKR",
+        "GRYMZ",
+        "DEDPL",
+        "BIKKR",
+        "CAGEE",
+        "KENNO",
+        "KDVO"
+      ],
+      "Altitude": 5494,
+      "Heading": 154,
+      "Speed": 138,
+      "State": "departure",
+      "ControllerFrequency": "1Y",
+      "TrackingController": "1Y"
+    },
+    "november seven eight six mike mike": {
+      "Callsign": "N786MM",
+      "AircraftType": "E550",
+      "Fixes": {
+        "Harry Reid": "KLAS",
+        "Hayden": "HAIDN",
+        "Horsey": "HOCEE",
+        "Knits": "NIITZ",
+        "Old Blue": "OLBLU"
+      },
+      "SID": "NIITZ4",
+      "Route": [
+        "HAIDN",
+        "OLBLU",
+        "NIITZ",
+        "HOCEE",
+        "TBC",
+        "ACH",
+        "KDFW"
+      ],
+      "Altitude": 7755,
+      "Heading": 75,
+      "Speed": 278,
+      "State": "departure",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M"
+    },
+    "november six three zero one x-ray": {
+      "Callsign": "N6301X",
+      "AircraftType": "C340",
+      "Fixes": {
+        "Agnet": "AGNUT",
+        "BOULDER CITY": "BLD",
+        "Cixog": "CIXOG",
+        "Garden": "KGRDN",
+        "Henderson Executive": "KHND",
+        "Put": "PUTTT"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) B Runway 35L": "RB",
+        "RNAV Visual Runway 35L": "V35L",
+        "VOR Runway 35L": "VC"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual runway three five left": "35L",
+        "visual three five left": "35L"
+      },
+      "ApproachFixes": {
+        "RB": {
+          "Hakid": "HAKID",
+          "Itfel": "ITFEL",
+          "Jerar": "JERAR",
+          "Jexix": "JEXIX",
+          "Kaytu": "KAYTU",
+          "Skebr": "SKEBR"
+        },
+        "V35L": {
+          "Balmer": "BALMR",
+          "Cakca": "CAKCA",
+          "Garden": "KGRDN",
+          "Hakid": "HAKID",
+          "Ilial": "ILIAL",
+          "Longo": "LONGO",
+          "Nintendo": "NTNDO",
+          "Pigow": "PIGOW"
+        },
+        "VC": {
+          "Agnet": "AGNUT",
+          "BOULDER CITY": "BLD",
+          "Cixog": "CIXOG"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 35L",
+      "STAR": "BOEGY2",
+      "Route": [
+        "PUTTT",
+        "KGRDN",
+        "KHND"
+      ],
+      "Altitude": 8317,
+      "Heading": 231,
+      "Speed": 166,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L"
+    },
+    "november two six seven zero zero": {
+      "Callsign": "N26700",
+      "Fixes": {
+        "": "0L9",
+        "Boulder City Municipal": "KBVU"
+      },
+      "Altitude": 4225,
+      "Heading": 35,
+      "Speed": 95,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1F"
+    }
+  }
+}

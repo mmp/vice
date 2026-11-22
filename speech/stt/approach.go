@@ -255,6 +255,25 @@ func (d *decoding) kindEvidence(a approach, pos, span int) (evidence float32, ok
 	return weight * gain(q), true
 }
 
+// namesOtherKind reports whether any of the words [start, end) sound like
+// the kind of an approach that the aircraft can be given, other than the
+// kind of a.
+func (d *decoding) namesOtherKind(a approach, start, end int) bool {
+	for _, o := range d.approaches() {
+		if o.kind.text == a.kind.text {
+			continue
+		}
+		for pos := start; pos < end; pos++ {
+			for span := 1; span <= maxKindWords && pos+span <= end; span++ {
+				if _, ok := d.kindEvidence(o, pos, span); ok {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
 // runwayLead is a reading of the words between the kind of an approach
 // and its runway number.
 type runwayLead struct {
@@ -462,6 +481,9 @@ func (d *decoding) readApproachFrom(pos int, named bool) []match {
 						// Runway and side, after words where the kind belongs.
 					case l.garbled && l.runway && quality == 1 && !named:
 						// The same, with "runway" in place of a side.
+					case quality > 0 && d.text(end) == "approach" && !named && (l.garbled || quality == 1):
+						// The runway, then "approach": the kind was not
+						// understood, or not heard at all.
 					case !l.garbled && quality == 1 && onAssignedRunway && !named && !commonHomophoneOnly(d, l.pos, r.end):
 						// The runway alone, for the approach that is expected.
 					case quality == 1:

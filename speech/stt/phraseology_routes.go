@@ -228,6 +228,23 @@ func (p *phraseology) defineApproachRules() {
 	p.command("cleared [for] [the] {visual_runway} [approach] [{lahso}]", func(c captured) string {
 		return withLAHSO(c, clearance(c, "VA"+c.str(0)), 1)
 	}).in(categoryApproachClearance)
+	// The name of the approach, not understood, between "cleared" and
+	// "approach": the approach that the aircraft expects, unless the words
+	// sound like another kind of approach.
+	p.command("cleared|clear [for] [the] {misheard_words} approach", func(c captured) string {
+		if a, ok := c.d.assignedApproach(); ok && !c.d.namesOtherKind(a, c.start+1, c.end-1) {
+			return "C" + a.id
+		}
+		return ""
+	}).in(categoryApproachClearance)
+	// The same for an aircraft that expects no approach: which approach
+	// is not known.
+	p.command("cleared|clear [for] [the] {misheard_words} approach", func(c captured) string {
+		if c.d.assignedApproachID() != "" {
+			return ""
+		}
+		return "SAYAGAIN/APPROACH"
+	}).in(categoryApproachClearance).scaled(incompleteScale).incomplete = true
 	p.command("cancel [approach] clearance", func(captured) string { return "CAC" })
 	p.remark(kindCommand, "standby [for] [the] approach")
 
@@ -240,9 +257,11 @@ func (p *phraseology) defineApproachRules() {
 		return "E" + c.str(0)
 	}).in(categoryApproachExpect).scaled(impliedScale)
 
-	p.orSayAgain(p.command("at {fix} cleared|clear [for] [the] {approach} [approach]", func(c captured) string {
-		return "A" + c.str(0) + "/C" + c.str(1)
-	}).in(categoryApproachClearance), "APPROACH")
+	atFix := func(c captured) string { return "A" + c.str(0) + "/C" + c.str(1) }
+	p.orSayAgain(p.command("at {fix} cleared|clear [for] [the] {approach} [approach]", atFix).in(categoryApproachClearance), "APPROACH")
+	// "At" is heard as "and", which is said for many other reasons: the
+	// fix has to be heard well.
+	p.command("and {sure_fix} cleared|clear [for] [the] {approach} [approach]", atFix).in(categoryApproachClearance)
 	p.command("at {fix} [cleared] [clear] straight [in] [for] [the] {approach} [approach]", func(c captured) string {
 		return "A" + c.str(0) + "/CSI" + c.str(1)
 	}).in(categoryApproachClearance)
@@ -286,6 +305,14 @@ const (
 
 func (p *phraseology) defineRadioRules() {
 	p.remark(kindInformational, "radar contact")
+	// After the controller's own position, "contact" is the end of "radar
+	// contact", whatever was made of "radar".
+	p.remark(kindInformational, "{misheard_radar} contact").production.build = func(c captured) any {
+		if prev := c.d.text(c.start - 1); c.start <= c.d.start || prev != "departure" && prev != "approach" && prev != "center" {
+			return nil
+		}
+		return ""
+	}
 	// The altimeter setting of an airport: "Kennedy altimeter three zero
 	// one four".
 	p.remark(kindInformational, "[{facility_word}] altimeter {altimeter}")
@@ -295,6 +322,8 @@ func (p *phraseology) defineRadioRules() {
 	// The ATIS letter and the altimeter setting, with the words between
 	// them lost.
 	p.remark(kindInformational, "{letter} {altimeter_setting}")
+	// The altimeter setting, with "altimeter" not understood.
+	p.remark(kindInformational, "{misheard_words} {altimeter_setting}")
 
 	tower := func(i int) func(c captured) string {
 		return func(c captured) string {
@@ -314,7 +343,13 @@ func (p *phraseology) defineRadioRules() {
 	handoff := func(captured) string { return "FC" }
 	p.command("contact approach|departure|center", handoff).in(categoryContact)
 	p.command("contact {facility_frequency}", handoff).in(categoryContact)
-	p.command("contact {facility_word}", handoff).in(categoryContact)
+	// A facility and its frequency, with "contact" lost.
+	p.command("[{facility_word}] [{facility_word}] approach|departure|center [on] {frequency}", handoff).in(categoryContact)
+	// "Contact" and one word names no facility that the decoder knows. It
+	// is a handoff only at the end of a transmission, where the pilot
+	// changes frequency: before another instruction, "contact" is the end
+	// of "radar contact".
+	p.command("contact {facility_word}", handoff).in(categoryContact).last = true
 	p.remark(kindCommand, "frequency change approved")
 
 	p.command("squawk [code] {squawk}", func(c captured) string { return "SQ" + c.str(0) })

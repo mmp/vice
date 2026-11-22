@@ -131,6 +131,9 @@ func (d *decoding) atomsAt(pos int) []numberAtom {
 				if span == 2 && isNumberWord(d.tokens[pos+1].text) {
 					break
 				}
+				// Two small words are themselves, and not one number word
+				// that was misheard.
+				small := span == 2 && isFunctionWord(tok.text) && isFunctionWord(d.tokens[pos+1].text)
 				var best numberWord
 				var bestQuality float32
 				bestListed := false
@@ -139,7 +142,7 @@ func (d *decoding) atomsAt(pos int) []numberAtom {
 					listed := confusionQuality(d.spanText(pos, pos+span), w.text) > 0
 					// A word of the phraseology is that word, and not a
 					// number that was misheard, unless the two sound the same.
-					if span == 1 && d.phraseology.vocabulary[tok.text] && q < homophoneQuality && !listed {
+					if (small || span == 1 && d.phraseology.vocabulary[tok.text]) && q < homophoneQuality && !listed {
 						continue
 					}
 					// A known hearing of the recognizer outranks a resemblance.
@@ -226,6 +229,14 @@ type numberReading struct {
 	// unitEvidence is the evidence for the last digit alone when the last
 	// group is a tens word and a digit ("seventy six"), and 0 otherwise.
 	unitEvidence float32
+	// open is how many of the last digits are zeros that "hundred" stands
+	// for and that the next words replace: "two hundred ten" is 210.
+	open int
+	// hundred is set if the number was said with "hundred".
+	hundred bool
+	// guessedFirst is set if the first word only resembles a number word,
+	// and guessed if every word does.
+	guessedFirst, guessed bool
 }
 
 func (r numberReading) value() int {
@@ -246,16 +257,20 @@ func (d *decoding) readNumbers(pos int) []numberReading {
 		return rs
 	}
 	var rs []numberReading
-	var extend func(r numberReading, skipped bool)
-	extend = func(r numberReading, skipped bool) {
-		if r.atoms > 0 {
+	// extend adds the readings that continue r. skipped says that a word
+	// that was not understood was passed over, and pending that it was
+	// the last word: a number does not end with one.
+	var extend func(r numberReading, skipped, pending bool)
+	extend = func(r numberReading, skipped, pending bool) {
+		if r.atoms > 0 && !pending {
 			rs = append(rs, r)
 		}
 		if len(r.digits) >= maxDigits {
 			return
 		}
 		for _, a := range d.atomsAt(r.end) {
-			next := numberReading{end: a.end, evidence: r.evidence + a.evidence, last: a.kind, atoms: r.atoms + 1}
+			next := numberReading{end: a.end, evidence: r.evidence + a.evidence, last: a.kind, atoms: r.atoms + 1,
+				hundred: r.hundred, guessedFirst: r.guessedFirst || r.atoms == 0 && a.guessed, guessed: (r.guessed || r.atoms == 0) && a.guessed}
 			switch {
 			case a.kind == atomThousand:
 				continue
@@ -265,8 +280,21 @@ func (d *decoding) readNumbers(pos int) []numberReading {
 					continue
 				}
 				next.digits = r.digits + "00"
-				next.groups = []string{next.digits}
-				next.groupEvidence = []float32{next.evidence}
+				next.open, next.hundred = 2, true
+			case r.open == 2 && len(a.digits) == 2:
+				// "two hundred ten" is 210.
+				next.digits = r.digits[:1] + a.digits
+			case r.open == 2 && len(a.digits) == 1:
+				// "two hundred five" is 205, unless another digit follows.
+				next.digits = r.digits[:2] + a.digits
+				next.open = 1
+			case r.open == 1 && len(a.digits) == 1:
+				// "one hundred seven zero" is 170.
+				next.digits = r.digits[:1] + r.digits[2:] + a.digits
+			case a.kind == atomDigit && r.last == atomTens && r.atoms > 0 && a.digits != "0" && r.hundred:
+				// "two hundred seventy five" is 275.
+				next.digits = r.digits[:len(r.digits)-1] + a.digits
+				next.last = atomNumeral
 			case a.kind == atomDigit && r.last == atomTens && r.atoms > 0 && a.digits != "0":
 				// "seventy three" is 73.
 				next.digits = r.digits[:len(r.digits)-1] + a.digits
@@ -280,7 +308,11 @@ func (d *decoding) readNumbers(pos int) []numberReading {
 				next.groups = append(slices.Clone(r.groups), a.digits)
 				next.groupEvidence = append(slices.Clone(r.groupEvidence), a.evidence)
 			}
-			extend(next, skipped)
+			// A number said with "hundred" is one number.
+			if next.hundred {
+				next.groups, next.groupEvidence = []string{next.digits}, []float32{next.evidence}
+			}
+			extend(next, skipped, false)
 		}
 		// A word between the digits that is not a number word: a hesitation
 		// costs nothing, and one unintelligible word is tolerated at a cost
@@ -290,14 +322,14 @@ func (d *decoding) readNumbers(pos int) []numberReading {
 			next := r
 			next.end++
 			if isStopword(tok.text) {
-				extend(next, skipped)
+				extend(next, skipped, false)
 			} else if !skipped && d.isPlainWord(r.end) && !commonHomophoneOnly(d, pos, r.end) {
 				next.evidence -= gapCost * tok.sounds.weight()
-				extend(next, true)
+				extend(next, true, true)
 			}
 		}
 	}
-	extend(numberReading{end: pos}, false)
+	extend(numberReading{end: pos}, false, false)
 
 	// "Two seven zero, correction, two niner zero" is the second number.
 	for _, r := range slices.Clone(rs) {

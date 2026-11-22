@@ -1,0 +1,157 @@
+{
+  "msg": "STT command",
+  "transcript": "Southwest 466, Oakland Center, climb maintain, flight level 2900.",
+  "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
+  "callsign": "SWA466",
+  "command": "C290",
+  "reason": "flight level two niner zero, written as 2900",
+  "stt_aircraft": {
+    "Air France 98 zero niner heavy": {
+      "Callsign": "AFR9809",
+      "AircraftType": "B77W",
+      "Fixes": {
+        "MUSTANG": "FMG",
+        "Orca": "ORRCA",
+        "San Francisco": "KSFO"
+      },
+      "SID": "SNTNA2",
+      "Route": [
+        "ORRCA",
+        "FMG",
+        "LKT",
+        "GTF",
+        "LFPG"
+      ],
+      "Altitude": 13349,
+      "Heading": 36,
+      "Speed": 372,
+      "AssignedAltitude": 31000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "Alaska 28": {
+      "Callsign": "ASA28",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Marcus": "MACUS",
+        "McCord": "MCORD",
+        "Mo-gy": "MOGEE",
+        "San Francisco": "KSFO"
+      },
+      "SID": "TRUKN2",
+      "Route": [
+        "MOGEE",
+        "MACUS",
+        "MCORD",
+        "LCU",
+        "BOJOL",
+        "KUOCA",
+        "TST",
+        "ANW",
+        "ONL",
+        "KATES",
+        "DBQ",
+        "DAFLU",
+        "STENT",
+        "MAGIO",
+        "LVZ",
+        "KJFK"
+      ],
+      "Altitude": 16689,
+      "Heading": 35,
+      "Speed": 394,
+      "AssignedAltitude": 35000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "Frontier Flight five 17": {
+      "Callsign": "FFT517",
+      "LastAddressed": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "Jessica": "JSICA",
+        "San Francisco": "KSFO",
+        "Sir-ah": "SYRAH"
+      },
+      "SID": "TRUKN2",
+      "Route": [
+        "SYRAH",
+        "JSICA",
+        "LUDOH",
+        "BUMMP",
+        "KDEN"
+      ],
+      "Altitude": 13405,
+      "Heading": 64,
+      "Speed": 371,
+      "AssignedAltitude": 35000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "JetBlue three 94": {
+      "Callsign": "JBU394",
+      "AircraftType": "A321",
+      "Fixes": {
+        "BATTLE MOUNTAIN": "BAM",
+        "Betbe": "BETBE",
+        "San Francisco": "KSFO",
+        "Zorun": "ZORUN",
+        "gali": "GALLI"
+      },
+      "SID": "TRUKN2",
+      "Route": [
+        "BETBE",
+        "ZORUN",
+        "GALLI",
+        "BAM",
+        "LCU",
+        "OCS",
+        "KATES",
+        "DBQ",
+        "DAFLU",
+        "LVZ",
+        "KJFK"
+      ],
+      "Altitude": 18445,
+      "Heading": 39,
+      "Speed": 412,
+      "AssignedAltitude": 35000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "Southwest four 66": {
+      "Callsign": "SWA466",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Danger": "DNGER",
+        "Marcus": "MACUS",
+        "McCord": "MCORD",
+        "Sacramento": "KSMF",
+        "Slown": "SLOWN"
+      },
+      "SID": "SCTWN4",
+      "Route": [
+        "DNGER",
+        "MACUS",
+        "MCORD",
+        "SLOWN",
+        "FASTE",
+        "BVL",
+        "TCH",
+        "KAMPR",
+        "KDEN"
+      ],
+      "Altitude": 12873,
+      "Heading": 77,
+      "Speed": 369,
+      "AssignedAltitude": 41000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  }
+}

@@ -16,6 +16,7 @@ import (
 // phraseology. Each line is a word followed by its ARPAbet phonemes.
 const pronunciations = `
 zero       Z IY R OW
+oh         OW
 one        W AH N
 two        T UW
 three      TH R IY
@@ -97,6 +98,8 @@ tacan      T AE K AE N
 climb      K L AY M
 climbing   K L AY M IH NG
 climbed    K L AY M D
+climber    K L AY M AX R
+climate    K L AY M AX T
 descend    D IH S EH N D
 descending D IH S EH N D IH NG
 descent    D IH S EH N T
@@ -299,6 +302,8 @@ con         = climb             0.85
 secured     = cleared           0.85
 clicked     = cleared           0.85
 effect      = expect            0.85
+spec        = expect            0.85
+spect       = expect            0.85
 isle        = ils               0.85
 rls         = ils               0.85
 terminals   = turbulence        0.85
@@ -313,6 +318,7 @@ twelve      = until             0.85
 i dead      = ident             0.95
 zero        = zulu              0.80
 explained   = expedite          0.85
+same        = say mach          0.85
 will        = level             0.85
 to recall   = direct            0.85
 to park     = depart            0.85

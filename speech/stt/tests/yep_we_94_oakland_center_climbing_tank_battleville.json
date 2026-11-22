@@ -1,0 +1,44 @@
+{
+  "msg": "STT command",
+  "transcript": "Yep, we 94 Oakland Center Climbing Tank Battleville 2900 Brown.",
+  "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
+  "callsign": "JBU394",
+  "command": "C290",
+  "reason": "flight level two niner zero, garbled and written as 2900",
+  "stt_aircraft": {
+    "JetBlue three 94": {
+      "Callsign": "JBU394",
+      "AircraftType": "A321",
+      "Fixes": {
+        "BATTLE MOUNTAIN": "BAM",
+        "Betbe": "BETBE",
+        "Orca": "ORRCA",
+        "San Francisco": "KSFO",
+        "Zorun": "ZORUN",
+        "gali": "GALLI"
+      },
+      "SID": "TRUKN2",
+      "Route": [
+        "ORRCA",
+        "BETBE",
+        "ZORUN",
+        "GALLI",
+        "BAM",
+        "LCU",
+        "OCS",
+        "KATES",
+        "DBQ",
+        "DAFLU",
+        "LVZ",
+        "KJFK"
+      ],
+      "Altitude": 10428,
+      "Heading": 23,
+      "Speed": 325,
+      "AssignedAltitude": 35000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  }
+}

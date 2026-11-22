@@ -1,0 +1,104 @@
+{
+  "msg": "STT command",
+  "transcript": "Southwest 857 uh Oakland Center is in a maintain battle 240.",
+  "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
+  "callsign": "SWA857",
+  "command": "D240",
+  "reason": "flight level, garbled, with the verb lost: the aircraft is in the flight levels",
+  "stt_aircraft": {
+    "Southwest eight 57": {
+      "Callsign": "SWA857",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Carv": "CARVV",
+        "Pozur": "POZUR",
+        "Sacramento": "KSMF",
+        "Slammer": "SLMMR",
+        "Tenco": "TENCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "RNAV Y Runway 17L": "RY7L",
+        "RNAV Y Runway 17R": "RY7R",
+        "RNAV Z Runway 17L": "RZ7L",
+        "RNAV Z Runway 17R": "RZ7R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Dirby": "DIRBE",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "I7R": {
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RY7L": {
+          "Dirby": "DIRBE",
+          "Jamim": "JAMIM",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "RY7R": {
+          "Amune": "AMUNE",
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RZ7L": {
+          "Juluk": "JULUK",
+          "Mukvy": "MUKVY",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Uwfur": "UWFUR",
+          "Uzizy": "UZIZY",
+          "Wenud": "WENUD",
+          "Woski": "WOSKI",
+          "Zimam": "ZIMAM",
+          "fikan": "FIKAN"
+        },
+        "RZ7R": {
+          "Jokuv": "JOKUV",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Waxis": "WAXIX",
+          "Zimam": "ZIMAM",
+          "Zolov": "ZOLOV",
+          "fikan": "FIKAN",
+          "wipeb": "WIPEB"
+        }
+      },
+      "STAR": "SLMMR5",
+      "Route": [
+        "CARVV",
+        "SLMMR",
+        "POZUR",
+        "TENCO",
+        "KSMF"
+      ],
+      "Altitude": 33309,
+      "Heading": 287,
+      "Speed": 437,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  }
+}

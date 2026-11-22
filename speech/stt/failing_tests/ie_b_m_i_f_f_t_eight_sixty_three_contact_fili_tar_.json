@@ -17,6 +17,7 @@
   "whisper_model": "ggml-small.en-jlvatc-q5_0.bin",
   "callsign": "PDT5863",
   "command": "TO",
+  "reason": "the callsign matched only while the letter I was read as the digit zero",
   "stt_aircraft": {
     "Blue Streak 56 21": {
       "Callsign": "JIA5621",

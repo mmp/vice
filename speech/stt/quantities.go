@@ -26,6 +26,11 @@ func interpretHeading(r numberReading) (quantity, bool) {
 	s, v := r.digits, r.value()
 	valid := func(h int) bool { return h >= 1 && h <= 360 }
 
+	// One or two digits are a heading with digits missing. That is too
+	// much to assume of words that only sound like digits.
+	if len(s) < 3 && r.guessed {
+		return quantity{}, false
+	}
 	switch {
 	case len(s) == 3 && valid(v):
 		// Controllers assign headings in multiples of five.
@@ -58,6 +63,11 @@ func interpretHeading(r numberReading) (quantity, bool) {
 			if quality > best.quality {
 				best = quantity{h, quality}
 			}
+		}
+		if r.guessedFirst {
+			// The first digit is a word that only sounds like one, and
+			// the other three are the heading: "on three three zero".
+			consider(s[1:], qualityExact)
 		}
 		consider(s[:3], qualityExact)
 		for i := 0; i+1 < len(s); i++ {
@@ -262,6 +272,9 @@ func (d *decoding) readVagueFinalMiles(pos int) []match {
 const (
 	lowestAltitude  = 10
 	highestAltitude = 600
+	// lowestFlightLevel is the lowest altitude that is given as a flight
+	// level.
+	lowestFlightLevel = 180
 )
 
 // readAltitude reads the words at pos as an altitude. Altitudes below
@@ -432,11 +445,39 @@ func (d *decoding) interpretBareAltitude(r numberReading, pos int, flightLevels 
 
 // interpretFlightLevel reads the digits after "flight level".
 func interpretFlightLevel(r numberReading) (quantity, bool) {
-	switch v := r.value(); {
-	case len(r.digits) == 3 && v >= lowestAltitude && v <= highestAltitude:
+	s, v := r.digits, r.value()
+	switch {
+	case len(s) == 3 && v >= lowestAltitude && v <= highestAltitude:
 		return quantity{v, qualityExact}, true
-	case len(r.digits) == 2 && v >= 10 && v <= 60:
+	case len(s) == 2 && v >= 10 && v <= 60:
 		return quantity{v * 10, qualityRestored}, true
+	case len(s) == 4:
+		// One digit too many: "two niner zero" heard as "two nine oh zero".
+		// Prefer the removal that leaves a level in whole thousands of
+		// feet.
+		var best quantity
+		consider := func(digits string, quality float32) {
+			level, _ := strconv.Atoi(digits)
+			if level < lowestAltitude || level > highestAltitude {
+				return
+			}
+			if level%10 != 0 {
+				quality *= qualityRounded
+			}
+			if quality > best.quality {
+				best = quantity{level, quality}
+			}
+		}
+		if s[0] == '0' {
+			consider(s[1:], qualityExact)
+		}
+		for i := 0; i+1 < len(s); i++ {
+			if s[i] == s[i+1] {
+				consider(s[:i]+s[i+1:], qualityStutter)
+			}
+		}
+		consider(s[:3], qualityDroppedLast)
+		return best, best.quality > 0
 	}
 	return quantity{}, false
 }

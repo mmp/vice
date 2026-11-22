@@ -1,0 +1,36 @@
+{
+  "msg": "STT command",
+  "transcript": "Alaska 9639 Oakland Center Climb maintained federal 2900",
+  "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
+  "callsign": "ASA9639",
+  "command": "C290",
+  "reason": "flight level two niner zero, garbled and written as 2900",
+  "stt_aircraft": {
+    "Alaska 96 39": {
+      "Callsign": "ASA9639",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Inslo": "INSLO",
+        "Raley": "RALEY",
+        "San Francisco": "KSFO",
+        "Tipree": "TIPRE"
+      },
+      "SID": "TRUKN2",
+      "Route": [
+        "TIPRE",
+        "RALEY",
+        "INSLO",
+        "DTA",
+        "KAMPR",
+        "KDEN"
+      ],
+      "Altitude": 12103,
+      "Heading": 45,
+      "Speed": 335,
+      "AssignedAltitude": 39000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  }
+}

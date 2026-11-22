@@ -8,6 +8,7 @@ import (
 	"cmp"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/mmp/vice/sim"
 )
@@ -187,6 +188,14 @@ func (d *decoding) matchCallsigns(addressees []addressee) []callsignMatch {
 				if start > 0 && len(r.chars) < 2 {
 					continue
 				}
+				// A first word that only resembles a number is not part of
+				// the identifier if the words after it are the whole
+				// identifier of an aircraft.
+				if r.guessed && slices.ContainsFunc(d.readIdents(start+1), func(o identReading) bool {
+					return o.end == r.end && slices.ContainsFunc(addressees, func(a addressee) bool { return a.ident == o.chars })
+				}) {
+					continue
+				}
 				if q := identQualityAlone(r, a.ident, uniqueTail); q > 0 && !r.altered {
 					ms = append(ms, d.finishCallsign(callsignMatch{addressee: a, start: start, end: r.end,
 						evidence: r.evidence*q - startCost, ident: q}))
@@ -311,7 +320,10 @@ func (d *decoding) finishCallsign(m callsignMatch) callsignMatch {
 			m.end = pos + 1
 			break
 		}
-		if tok.numeral || len(d.atomsAt(pos)) > 0 {
+		// The word before the weight class was not understood. A word of
+		// the phraseology starts the instructions: "fly heavy" is "fly
+		// heading".
+		if tok.numeral || len(d.atomsAt(pos)) > 0 || d.phraseology.vocabulary[tok.text] {
 			break
 		}
 	}
@@ -541,6 +553,9 @@ func (d *decoding) readIdents(pos int) []identReading {
 		if letter, end, evidence, ok := d.letterAt(s.end); ok {
 			extend(state{identReading{chars: s.chars + letter, end: end, evidence: s.evidence + evidence,
 				altered: s.altered || isNumberWord(d.text(s.end)), guessed: s.guessed}, atomNumeral, s.skipped})
+		} else if letters, evidence, ok := d.letterPairAt(s.end); ok {
+			extend(state{identReading{chars: s.chars + letters, end: s.end + 1, evidence: s.evidence + evidence,
+				altered: s.altered, guessed: s.guessed}, atomNumeral, s.skipped})
 		}
 		// "sixteen and twelve".
 		if s.chars != "" && d.text(s.end) == "and" && len(d.atomsAt(s.end+1)) > 0 {
@@ -610,6 +625,39 @@ var alphabet = func() []vocabWord {
 // spelledLetterQuality is the least similarity at which a word is taken
 // for a word of the spelling alphabet.
 const spelledLetterQuality = 0.75
+
+// alphabetPairs are the pairs of words of the spelling alphabet as they
+// sound when said together.
+var alphabetPairs = sync.OnceValue(func() []vocabWord {
+	var pairs []vocabWord
+	for _, a := range alphabet {
+		for _, b := range alphabet {
+			pairs = append(pairs, makeVocabWord(a.text+" "+b.text))
+		}
+	}
+	return pairs
+})
+
+// letterPairAt reads the word at pos as two words of the spelling
+// alphabet that the recognizer wrote as one: "kilomike".
+func (d *decoding) letterPairAt(pos int) (letters string, evidence float32, ok bool) {
+	if !d.isPlainWord(pos) {
+		return "", 0, false
+	}
+	heard := d.tokens[pos].sounds
+	var best vocabWord
+	var bestQuality float32
+	for _, pair := range alphabetPairs() {
+		if q := soundSimilarity(heard, pair.sounds); q > bestQuality {
+			best, bestQuality = pair, q
+		}
+	}
+	if bestQuality < spelledLetterQuality {
+		return "", 0, false
+	}
+	first, second, _ := strings.Cut(best.text, " ")
+	return strings.ToUpper(first[:1] + second[:1]), best.weight * gain(bestQuality), true
+}
 
 // letterAt reads the words at pos as one letter: a word of the spelling
 // alphabet, or a letter said by name.

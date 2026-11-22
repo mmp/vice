@@ -273,6 +273,11 @@ func substitutionCost(a, b phoneme) float32 {
 	if (a == phTH && b == phT) || (a == phT && b == phTH) || (a == phDH && b == phD) || (a == phD && b == phDH) {
 		cost = 0.2
 	}
+	// The letter G is written for both of these sounds, so a spelling says
+	// little about which was heard.
+	if (a == phG && b == phJH) || (a == phJH && b == phG) {
+		cost = 0.3
+	}
 	return min(cost, costConsonantMax)
 }
 

@@ -134,6 +134,21 @@ func (p *phraseology) defineSlots() {
 	number("speed", func(d *decoding, r numberReading) (quantity, bool) { return d.interpretSpeed(r) })
 	number("mach", func(_ *decoding, r numberReading) (quantity, bool) { return interpretMach(r) })
 	number("flight_level", func(_ *decoding, r numberReading) (quantity, bool) { return interpretFlightLevel(r) })
+	// A flight level where "flight level" was not understood: the digits
+	// have to be those of one. The first takes three digits as they were
+	// heard, and the second also takes four that a repair makes three.
+	number("full_flight_level", func(_ *decoding, r numberReading) (quantity, bool) {
+		if in, ok := interpretFlightLevel(r); ok && len(r.digits) == 3 && in.value >= lowestFlightLevel {
+			return in, true
+		}
+		return quantity{}, false
+	})
+	number("repaired_flight_level", func(_ *decoding, r numberReading) (quantity, bool) {
+		if in, ok := interpretFlightLevel(r); ok && len(r.digits) >= 3 && in.value >= lowestFlightLevel {
+			return in, true
+		}
+		return quantity{}, false
+	})
 	ranged("clock", 1, 12)
 	ranged("miles", 1, 99)
 	ranged("final_miles", lowestFinalMiles, highestFinalMiles)
@@ -155,7 +170,10 @@ func (p *phraseology) defineSlots() {
 	p.slot("unknown_name", (*decoding).readUnknownName)
 	p.slot("fix", (*decoding).readFix)
 	p.slot("expected_fix", (*decoding).readExpectedFix)
+	p.slot("sure_fix", (*decoding).readSureFix)
 	p.slot("unknown_word", (*decoding).readUnknownWord)
+	p.filler("misheard_words", (*decoding).readMisheardWords)
+	p.filler("misheard_radar", (*decoding).readMisheardRadar)
 	p.slot("approach", (*decoding).readApproach)
 	p.slot("named_approach", (*decoding).readNamedApproach)
 	p.slot("visual_runway", (*decoding).readVisualRunway)
@@ -180,6 +198,16 @@ func (p *phraseology) defineSlots() {
 		p.define(name, "flight level {flight_level}", level)
 		p.define(name, "fl {flight_level}", level)
 	}
+	// "Flight level", not understood, before three digits that would
+	// otherwise be a speed. An aircraft in the flight levels is given
+	// another one, and what comes before the digits of a speed is "speed",
+	// which is understood.
+	p.define("altitude", "{misheard_words} {full_flight_level}", func(c captured) any {
+		if c.d.aircraft.Altitude < lowestFlightLevel*100 {
+			return nil
+		}
+		return c.int(1)
+	})
 	p.define("altitude", "{low_altitude} [feet]", level)
 	p.define("altitude_fl", "{any_altitude} [feet]", level)
 
@@ -219,6 +247,12 @@ func descendTo(c captured, alt int) string {
 // climbTo returns the command for a climb to an altitude; see descendTo.
 func climbTo(c captured, alt int) string {
 	if alt*100 < c.d.aircraft.Altitude-altitudeTolerance {
+		// The recognizer writes "one two thousand" as 1200. For a climb
+		// from above 1,200 feet it can only be that.
+		if said := alt * 10; alt >= 10 && alt <= highestThousands && c.said(strconv.Itoa(alt*100)) &&
+			said*100 >= c.d.aircraft.Altitude-altitudeTolerance {
+			return fmt.Sprintf("C%d", said)
+		}
 		if !c.said("climb", "climbing", "climbed") {
 			return fmt.Sprintf("%s%d", contradictedMarker, alt)
 		}
@@ -238,6 +272,21 @@ func (p *phraseology) defineAltitudeRules() {
 	p.orSayAgain(p.command("climb|climbing|climbed [and] maintain {altitude_fl}", climb).in(categoryAltitude).then(),
 		"ALTITUDE")
 	p.command("climb|climbing|climbed [and] [to] {altitude_fl}", climb).in(categoryAltitude).then()
+	// "Flight level", not understood, before digits that are a flight
+	// level only after a repair. The verb says which way the aircraft
+	// goes, and the level must lie that way.
+	p.command("descend|descending|descended [and] [maintain] {misheard_words} {repaired_flight_level}", func(c captured) string {
+		if level := c.int(1); level*100 <= c.d.aircraft.Altitude+altitudeTolerance {
+			return fmt.Sprintf("D%d", level)
+		}
+		return ""
+	}).in(categoryAltitude).then()
+	p.command("climb|climbing|climbed [and] [maintain] {misheard_words} {repaired_flight_level}", func(c captured) string {
+		if level := c.int(1); level*100 >= c.d.aircraft.Altitude-altitudeTolerance {
+			return fmt.Sprintf("C%d", level)
+		}
+		return ""
+	}).in(categoryAltitude).then()
 
 	// A number before "knots" is a speed.
 	maintain := func(c captured) string {
@@ -423,7 +472,12 @@ func (p *phraseology) defineSpeedRules() {
 	finalMiles := func(c captured) any { return fmt.Sprintf("/U%d", c.int(0)) }
 	p.define("until", "until|till|til|unto|to [the|a] {final_miles} mile|miles final", finalMiles)
 	p.define("until", "until|till|til|unto [the|a] {vague_final_miles} mile|miles final", finalMiles)
+	// A distance with no "mile final" after it is one only if it was heard
+	// as a number: a word that sounds like one may be a fix.
 	p.define("until", "until|till|til|unto [the|a] {final_miles}", func(c captured) any {
+		if !isNumberWord(c.d.text(c.end - 1)) {
+			return nil
+		}
 		return fmt.Sprintf("/U%d", c.int(0))
 	})
 	p.define("until", "to {fix}", func(c captured) any { return "/U" + c.str(0) })

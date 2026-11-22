@@ -1,0 +1,365 @@
+{
+  "msg": "STT command",
+  "transcript": "Record twenty five sixteen, my temper departure. Rail of contact, climber maintained one two thousand.",
+  "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
+  "callsign": "AAL2516",
+  "command": "C120",
+  "reason": "radar contact, garbled, must not be a handoff",
+  "stt_aircraft": {
+    "American 25 16": {
+      "Callsign": "AAL2516",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Dean": "DEANR",
+        "Ended": "ENDED",
+        "Jawja": "JAWJA",
+        "Lacen": "LACEN",
+        "Mices": "MICES",
+        "Patoy": "PATOY",
+        "Tampa": "KTPA"
+      },
+      "SID": "ENDED2",
+      "Route": [
+        "ENDED",
+        "LACEN",
+        "PATOY",
+        "DEANR",
+        "MICES",
+        "JAWJA",
+        "DEFUN",
+        "KDFW"
+      ],
+      "Altitude": 2009,
+      "Heading": 3,
+      "Speed": 215,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    },
+    "B E thirty-six two tango brahvo": {
+      "Callsign": "N352TB/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "Camjo": "CAMJO",
+        "Ended": "ENDED",
+        "Gainesville": "KGNV",
+        "Sarasota": "KSRQ",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "SID": "TIDES1",
+      "Route": [
+        "ENDED",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "KGNV"
+      ],
+      "Altitude": 2910,
+      "Heading": 354,
+      "Speed": 117,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "J88",
+      "AddressingForm": 1
+    },
+    "JetShare seven 15": {
+      "Callsign": "JRE715",
+      "AircraftType": "C25B",
+      "Fixes": {
+        "Clearwater": "KPIE",
+        "Ended": "ENDED",
+        "Jamiz": "JAMIZ",
+        "Lacen": "LACEN",
+        "brutes": "BRUTS"
+      },
+      "SID": "ENDED2",
+      "Route": [
+        "ENDED",
+        "LACEN",
+        "BRUTS",
+        "JAMIZ",
+        "JOHNN",
+        "KEKM"
+      ],
+      "Altitude": 8932,
+      "Heading": 349,
+      "Speed": 292,
+      "State": "departure",
+      "ControllerFrequency": "1P",
+      "TrackingController": "J88"
+    },
+    "Southwest two 55": {
+      "Callsign": "SWA255",
+      "LastAddressed": true,
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Bass": "CBASS",
+        "Buggo": "BUGGO",
+        "Felom": "FELOM",
+        "Lagoo": "LAGOO",
+        "Matty": "MAATY",
+        "Rooker": "ROOKR",
+        "ST PETERSBURG": "PIE",
+        "Selman": "SELMN",
+        "Tampa": "KTPA",
+        "Tooth": "TOOTH",
+        "Tyner": "TYNER",
+        "blout": "BLOUT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "RNAV Y Runway 1L": "RY1L",
+        "RNAV Y Runway 1R": "RY1R",
+        "RNAV Z Runway 1L": "RZ1L",
+        "RNAV Z Runway 1R": "RZ1R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Lagoo": "LAGOO",
+          "ST PETERSBURG": "PIE",
+          "Selman": "SELMN",
+          "Tyner": "TYNER"
+        },
+        "RY1L": {
+          "Fitpa": "FITPA",
+          "ST PETERSBURG": "PIE",
+          "Tyner": "TYNER",
+          "Zerur": "ZERUR",
+          "snork": "SNORK"
+        },
+        "RY1R": {
+          "Anaze": "ANAZE",
+          "LAKELAND": "LAL",
+          "Muwty": "MUWTY",
+          "Zelto": "ZELTO"
+        },
+        "RZ1L": {
+          "Borst": "BORST",
+          "Dicky": "DICKY",
+          "Esue": "ESSUE",
+          "Joiner": "JOYNR",
+          "Orast": "ORAST",
+          "Poser": "POZER",
+          "Selman": "SELMN",
+          "Selst": "CELST",
+          "Sister": "SISTR",
+          "Spars": "SPARZ",
+          "Stacy": "STACI",
+          "Tooth": "TOOTH",
+          "Vestrum": "VSTRM",
+          "Zervo": "ZERVO",
+          "grace": "GRAXE"
+        },
+        "RZ1R": {
+          "Anaze": "ANAZE",
+          "Borst": "BORST",
+          "Dajbo": "DAJBO",
+          "Dale": "DAAIL",
+          "Dried": "DREID",
+          "Filter": "FILTR",
+          "Hickey": "HICAY",
+          "Ingram": "INGRM",
+          "Izy": "IZZZY",
+          "Payton": "PEYTN",
+          "Pimal": "PJMAL",
+          "Tooth": "TOOTH",
+          "Zelto": "ZELTO",
+          "Zervo": "ZERVO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 1L",
+      "STAR": "MAATY6",
+      "Route": [
+        "MAATY",
+        "ROOKR",
+        "BLOUT",
+        "CBASS",
+        "TOOTH",
+        "BUGGO",
+        "FELOM",
+        "KTPA"
+      ],
+      "Altitude": 11584,
+      "Heading": 157,
+      "Speed": 304,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "United six 83": {
+      "Callsign": "UAL683",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Borst": "BORST",
+        "Guzda": "GUZDA",
+        "Jetstream": "JSTRM",
+        "Lagoo": "LAGOO",
+        "Lisa F": "LISAF",
+        "Lizard": "LZARD",
+        "ST PETERSBURG": "PIE",
+        "Selman": "SELMN",
+        "Tampa": "KTPA",
+        "Tyner": "TYNER"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "RNAV Y Runway 1L": "RY1L",
+        "RNAV Y Runway 1R": "RY1R",
+        "RNAV Z Runway 1L": "RZ1L",
+        "RNAV Z Runway 1R": "RZ1R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Lagoo": "LAGOO",
+          "ST PETERSBURG": "PIE",
+          "Selman": "SELMN",
+          "Tyner": "TYNER"
+        },
+        "RY1L": {
+          "Fitpa": "FITPA",
+          "ST PETERSBURG": "PIE",
+          "Tyner": "TYNER",
+          "Zerur": "ZERUR",
+          "snork": "SNORK"
+        },
+        "RY1R": {
+          "Anaze": "ANAZE",
+          "LAKELAND": "LAL",
+          "Muwty": "MUWTY",
+          "Zelto": "ZELTO"
+        },
+        "RZ1L": {
+          "Borst": "BORST",
+          "Dicky": "DICKY",
+          "Esue": "ESSUE",
+          "Joiner": "JOYNR",
+          "Orast": "ORAST",
+          "Poser": "POZER",
+          "Selman": "SELMN",
+          "Selst": "CELST",
+          "Sister": "SISTR",
+          "Spars": "SPARZ",
+          "Stacy": "STACI",
+          "Tooth": "TOOTH",
+          "Vestrum": "VSTRM",
+          "Zervo": "ZERVO",
+          "grace": "GRAXE"
+        },
+        "RZ1R": {
+          "Anaze": "ANAZE",
+          "Borst": "BORST",
+          "Dajbo": "DAJBO",
+          "Dale": "DAAIL",
+          "Dried": "DREID",
+          "Filter": "FILTR",
+          "Hickey": "HICAY",
+          "Ingram": "INGRM",
+          "Izy": "IZZZY",
+          "Payton": "PEYTN",
+          "Pimal": "PJMAL",
+          "Tooth": "TOOTH",
+          "Zelto": "ZELTO",
+          "Zervo": "ZERVO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 1L",
+      "STAR": "DADES2",
+      "Route": [
+        "LZARD",
+        "LISAF",
+        "GUZDA",
+        "BORST",
+        "JSTRM",
+        "KTPA"
+      ],
+      "Altitude": 10485,
+      "Heading": 225,
+      "Speed": 298,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "bonanza two tango brahvo": {
+      "Callsign": "N352TB/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "Camjo": "CAMJO",
+        "Ended": "ENDED",
+        "Gainesville": "KGNV",
+        "Sarasota": "KSRQ",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "SID": "TIDES1",
+      "Route": [
+        "ENDED",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "KGNV"
+      ],
+      "Altitude": 2910,
+      "Heading": 354,
+      "Speed": 117,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "J88",
+      "AddressingForm": 1
+    },
+    "november three five two tango brahvo": {
+      "Callsign": "N352TB",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "Camjo": "CAMJO",
+        "Ended": "ENDED",
+        "Gainesville": "KGNV",
+        "Sarasota": "KSRQ",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "SID": "TIDES1",
+      "Route": [
+        "ENDED",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "KGNV"
+      ],
+      "Altitude": 2910,
+      "Heading": 354,
+      "Speed": 117,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "J88"
+    }
+  }
+}

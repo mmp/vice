@@ -1,0 +1,71 @@
+{
+  "msg": "STT command",
+  "transcript": "Spirit Wing 1758 New York Departure Radar Contact Left Heading 270 Climate Maintain 1000",
+  "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
+  "callsign": "NKS1758",
+  "command": "L270 C100",
+  "reason": "one zero thousand, written as 1000",
+  "stt_aircraft": {
+    "Delta 24 73": {
+      "Callsign": "DAL2473",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Coate": "COATE",
+        "D Graf": "DGRAF",
+        "LaGuardia": "KLGA",
+        "Lake": "LAAYK",
+        "Matcaf": "MTCAF",
+        "Rebel": "REBBL",
+        "Yost": "YYOST"
+      },
+      "SID": "LGA7",
+      "Route": [
+        "COATE",
+        "LAAYK",
+        "YYOST",
+        "DGRAF",
+        "MTCAF",
+        "REBBL",
+        "REXXY",
+        "HERBA",
+        "KMSP"
+      ],
+      "Altitude": 7414,
+      "Heading": 310,
+      "Speed": 272,
+      "AssignedHeading": 310,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "5T"
+    },
+    "Spirit Wings 17 58": {
+      "Callsign": "NKS1758",
+      "AircraftType": "A320",
+      "Fixes": {
+        "COYLE": "CYN",
+        "LaGuardia": "KLGA",
+        "Smelly": "SMELI",
+        "Vills": "VILLS",
+        "White": "WHITE",
+        "Yvay": "OYVAY"
+      },
+      "SID": "LGA7",
+      "Route": [
+        "WHITE",
+        "CYN",
+        "VILLS",
+        "OYVAY",
+        "SMELI",
+        "TRPOD",
+        "CRPLR",
+        "KFLL"
+      ],
+      "Altitude": 2774,
+      "Heading": 340,
+      "Speed": 225,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L"
+    }
+  }
+}

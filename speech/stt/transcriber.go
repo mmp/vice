@@ -116,6 +116,7 @@ func readInstructions(tokens []token, start int, ac *Aircraft) instructions {
 	p := thePhraseology()
 	d := newDecoding(p, tokens, ac)
 	d.start = start
+	d.splitCrossings()
 	in := d.interpret(p.rules, start)
 	cmds, kinds := d.commands(in)
 	for _, s := range in.segments {
@@ -127,6 +128,29 @@ func readInstructions(tokens []token, start int, ac *Aircraft) instructions {
 		understood = understood || kind != kindThen && kind != kindDisregard && kind != kindCorrection
 	}
 	return instructions{commands: compose(cmds, ac), kinds: kinds, evidence: in.evidence, understood: understood}
+}
+
+// splitCrossings rewrites each word after the callsign that the
+// recognizer made of "cross" and the name of one of the aircraft's fixes
+// ("crossroads" for "cross Rhodes") as the two words.
+func (d *decoding) splitCrossings() {
+	const cross = "cross"
+	isFix := func(tok token) bool {
+		return slices.ContainsFunc(d.fixNames(), func(n name) bool {
+			return soundSimilarity(tok.sounds, n.spoken.sounds)*n.prior >= sureNameFloor
+		})
+	}
+	tokens := make([]token, 0, len(d.tokens))
+	for i, tok := range d.tokens {
+		rest, ok := strings.CutPrefix(tok.text, cross)
+		fix := token{text: rest, sounds: pronounce(rest)}
+		if i < d.start || !ok || len(rest) < 3 || d.phraseology.vocabulary[tok.text] || !isFix(fix) {
+			tokens = append(tokens, tok)
+			continue
+		}
+		tokens = append(tokens, token{text: cross, sounds: pronounce(cross)}, fix)
+	}
+	d.tokens = tokens
 }
 
 // lastAddressed returns the aircraft the controller most recently
