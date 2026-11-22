@@ -13,6 +13,7 @@ import (
 	"net"
 	"net/rpc"
 	"os"
+	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -21,6 +22,7 @@ import (
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/nav"
+	"github.com/mmp/vice/navtrace"
 	"github.com/mmp/vice/scenario"
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/util"
@@ -42,6 +44,7 @@ var (
 	wxFacilities     = flag.String("wxfacilities", "", "write the weather pipeline's airport and facility list as JSON to `file` and exit")
 	sttReportDir     = flag.String("sttreports", "", "save the voice transmissions that clients report, with their audio, in `directory`")
 	sttReportMaxGB   = flag.Float64("sttreports-max-gb", 50, "stop saving voice transmissions when their directory holds this many `gigabytes`")
+	navTraceUploadGB = flag.Float64("navtrace-uploads-max-gb", 10, "stop saving the nav traces that clients upload when they hold this many `gigabytes`")
 )
 
 // writeWXFacilities writes the list that wxingest and wxpackage use to decide
@@ -121,6 +124,12 @@ func run(lg *log.Logger) error {
 		IsLocal:           false,
 		STTReportDir:      *sttReportDir,
 		STTReportMaxBytes: int64(*sttReportMaxGB * (1 << 30)),
+	}
+	uploads, err := navtrace.NewUploadStore(filepath.Join(lg.LogDir, "navtraces"), int64(*navTraceUploadGB*(1<<30)), lg)
+	if err != nil {
+		lg.Errorf("Not saving uploaded nav traces: %v", err)
+	} else {
+		config.NavTraceUploads = uploads
 	}
 
 	if *smoketest > 0 {

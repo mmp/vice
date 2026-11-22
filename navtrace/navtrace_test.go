@@ -6,6 +6,8 @@ package navtrace
 
 import (
 	"encoding/json"
+	"io"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"strings"
@@ -13,6 +15,7 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/wx"
@@ -183,31 +186,136 @@ func TestSessionClose(t *testing.T) {
 	}
 }
 
-func TestSessionDirectories(t *testing.T) {
+func TestSessionDirName(t *testing.T) {
 	start := time.Date(2026, 10, 6, 2, 30, 5, 0, time.UTC)
 	if got, want := SessionDirName(start, "N90", "KJFK Depart 4L / Land 4L/R"), "2026-10-06T02-30-05Z_N90_KJFK-Depart-4L-Land-4L-R"; got != want {
 		t.Errorf("SessionDirName = %q, want %q", got, want)
 	}
+}
 
-	root := filepath.Join(t.TempDir(), "navtraces")
-	if err := PruneSessions(root, 2); err != nil {
-		t.Errorf("pruning a missing root: %v", err)
+// An upload session uploads the traces of aircraft that a human commanded,
+// when they leave the sim or are handed off, and nothing else; an
+// UploadStore saves what it uploads.
+func TestUploadSession(t *testing.T) {
+	var uploads [][]byte
+	s := NewUploadSession("PHL", "test", "", func(trace []byte) { uploads = append(uploads, trace) })
+	now := time.Date(2026, 10, 6, 2, 30, 0, 0, time.UTC)
+	begin := func(callsign string, human bool) *Writer {
+		w := s.Begin(Aircraft{Callsign: callsign, Rules: av.FlightRulesIFR, Flight: av.FlightTypeDeparture, Time: now})
+		w.Start(&nav.Nav{})
+		w.SetOrigin("1N", human)
+		w.Command("ExpediteClimb")
+		w.ClearOrigin()
+		w.Update(nav.UpdateRecord{Time: nav.NewTime(now.Add(time.Second))})
+		return w
 	}
-	for _, d := range []string{"2026-10-06T02_A_x", "2026-10-07T02_B_x", "2026-10-05T02_C_x"} {
-		if _, err := NewSession(filepath.Join(root, d), "", "", ""); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if err := PruneSessions(root, 2); err != nil {
+
+	virtual := begin("AAL1", false)
+	if err := virtual.End("deleted at waypoint", now.Add(time.Minute)); err != nil {
 		t.Fatal(err)
 	}
-	entries, _ := os.ReadDir(root)
-	var names []string
-	for _, e := range entries {
-		names = append(names, e.Name())
+	if len(uploads) != 0 {
+		t.Fatalf("uploaded a trace without human commands")
 	}
-	if want := []string{"2026-10-06T02_A_x", "2026-10-07T02_B_x"}; strings.Join(names, " ") != strings.Join(want, " ") {
-		t.Errorf("kept %v, want %v", names, want)
+
+	handedOff := begin("AAL2", true)
+	if err := handedOff.HandOff("N56", now.Add(2*time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	handedOff.Update(nav.UpdateRecord{Time: nav.NewTime(now.Add(3 * time.Second))})
+	if err := handedOff.End("deleted at waypoint", now.Add(time.Minute)); err != nil {
+		t.Fatal(err)
+	}
+	if len(uploads) != 1 {
+		t.Fatalf("%d uploads after a handoff and the end, want 1", len(uploads))
+	}
+
+	// The store saves traces until they reach its limit, counting the ones
+	// that it finds when it is created.
+	root := t.TempDir()
+	n := int64(len(uploads[0]))
+	store, err := NewUploadStore(root, 2*n, discardLogger())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for range 3 {
+		store.Save(uploads[0])
+	}
+	if store, err = NewUploadStore(root, 3*n, discardLogger()); err != nil {
+		t.Fatal(err)
+	}
+	store.Save(uploads[0])
+	store.Save(uploads[0])
+	paths, _ := filepath.Glob(filepath.Join(root, uploadDirPrefix+"*", "*"))
+	if len(paths) != 3 {
+		t.Fatalf("saved %v; want three files", paths)
+	}
+	for _, p := range paths {
+		if base := filepath.Base(p); !strings.HasPrefix(base, "PHL_20") || !strings.Contains(base, "_AAL2") ||
+			!strings.HasSuffix(base, HumanExt) {
+			t.Errorf("uploaded trace saved as %s", p)
+		}
+	}
+	tr, err := Load(paths[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if end := tr.End(); end == nil || end.Reason != "handed off to N56" || len(tr.Records) != 3 {
+		t.Errorf("records: %+v", tr.Records)
+	}
+}
+
+func discardLogger() *log.Logger {
+	return &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
+}
+
+// A Session that writes files keeps recording after a handoff.
+func TestFileSessionHandOff(t *testing.T) {
+	s, err := NewSession(t.TempDir(), "PHL", "test", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Date(2026, 10, 6, 2, 30, 0, 0, time.UTC)
+	w := s.Begin(Aircraft{Callsign: "AAL2", Rules: av.FlightRulesIFR, Flight: av.FlightTypeDeparture, Time: now})
+	w.Start(&nav.Nav{})
+	if err := w.HandOff("N56", now); err != nil {
+		t.Fatal(err)
+	}
+	w.Update(nav.UpdateRecord{Time: nav.NewTime(now.Add(time.Second))})
+	if err := w.End("landed", now.Add(time.Minute)); err != nil {
+		t.Fatal(err)
+	}
+	tr, err := Load(w.Path())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if end := tr.End(); end == nil || end.Reason != "landed" || len(tr.Records) != 2 {
+		t.Errorf("records: %+v", tr.Records)
+	}
+}
+
+func TestSaveUploadRefuses(t *testing.T) {
+	var uploads [][]byte
+	s := NewUploadSession("PHL", "test", "", func(trace []byte) { uploads = append(uploads, trace) })
+	now := time.Date(2026, 10, 6, 2, 30, 0, 0, time.UTC)
+	w := s.Begin(Aircraft{Callsign: "AAL3", Rules: av.FlightRulesIFR, Flight: av.FlightTypeArrival, Time: now})
+	w.Start(&nav.Nav{})
+	w.SetOrigin("1N", true)
+	w.Command("ExpediteDescent")
+	if err := w.End("landed", now.Add(time.Minute)); err != nil || len(uploads) != 1 {
+		t.Fatalf("%d uploads, %v", len(uploads), err)
+	}
+	trace := uploads[0]
+
+	dir := t.TempDir()
+	if _, err := saveUpload(dir, trace[:len(trace)-20]); err == nil {
+		t.Error("saved a truncated trace")
+	}
+	if _, err := saveUpload(dir, []byte("not a trace")); err == nil {
+		t.Error("saved something that isn't gzipped")
+	}
+	if entries, _ := os.ReadDir(dir); len(entries) != 0 {
+		t.Errorf("files left after refusals: %v", entries)
 	}
 }
 

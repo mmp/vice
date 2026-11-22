@@ -56,8 +56,8 @@ type Config struct {
 
 	AskedDiscordOptIn      bool
 	InhibitDiscordActivity bool
-	AskedSTTReportsOptIn   bool
-	InhibitSTTReports      bool
+	AskedDataSharingOptIn  bool
+	InhibitDataSharing     bool
 	NotifiedTargetGenMode  bool
 	DisableTextToSpeech    bool
 	TTSPlaybackSpeed       float32

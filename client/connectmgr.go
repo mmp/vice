@@ -37,26 +37,35 @@ type ConnectionManager struct {
 	RemoteServer  *Server
 	serverAddress string
 
+	// navTraces holds the traces that the local sim finished and that
+	// Update has yet to look at; navTraceUploads holds the ones that Update
+	// passed on for uploadNavTraces to send.
+	navTraces       chan []byte
+	navTraceUploads chan navTraceUpload
+
 	client              *ControlClient
 	connectionStartTime time.Time
 	ttsEnabled          func() bool // Evaluated per command so the user's setting can change at runtime
-	sttReportsEnabled   func() bool // Evaluated per transmission, like ttsEnabled
+	reportsEnabled      func() bool // Evaluated per report, like ttsEnabled
 
 	onNewClient func(*ControlClient)
 	onError     func(error)
 }
 
-func MakeServerManager(serverAddress string, ttsEnabled, sttReportsEnabled func() bool, lg *log.Logger,
+func MakeServerManager(serverAddress string, ttsEnabled, reportsEnabled func() bool, lg *log.Logger,
 	onNewClient func(*ControlClient), onError func(error)) (*ConnectionManager, util.ErrorLogger) {
 	cm := &ConnectionManager{
 		serverAddress:           serverAddress,
 		lastRemoteServerAttempt: time.Now(),
 		remoteSimServerChan:     TryConnectRemoteServer(serverAddress, lg),
 		ttsEnabled:              ttsEnabled,
-		sttReportsEnabled:       sttReportsEnabled,
+		reportsEnabled:          reportsEnabled,
+		navTraces:               make(chan []byte, maxQueuedNavTraces),
+		navTraceUploads:         make(chan navTraceUpload, maxQueuedNavTraces),
 		onNewClient:             onNewClient,
 		onError:                 onError,
 	}
+	go uploadNavTraces(cm.navTraceUploads, lg)
 	errorLogger := cm.launchLocalServer(serverAddress, lg)
 	return cm, errorLogger
 }
@@ -68,21 +77,25 @@ func MakeServerManager(serverAddress string, ttsEnabled, sttReportsEnabled func(
 func MakeLocalServerManager(ttsEnabled func() bool, lg *log.Logger,
 	onNewClient func(*ControlClient), onError func(error)) (*ConnectionManager, util.ErrorLogger) {
 	cm := &ConnectionManager{
-		localOnly:         true,
-		ttsEnabled:        ttsEnabled,
-		sttReportsEnabled: func() bool { return false },
-		onNewClient:       onNewClient,
-		onError:           onError,
+		localOnly:      true,
+		ttsEnabled:     ttsEnabled,
+		reportsEnabled: func() bool { return false },
+		onNewClient:    onNewClient,
+		onError:        onError,
 	}
 	errorLogger := cm.launchLocalServer("", lg)
 	return cm, errorLogger
 }
 
 func (cm *ConnectionManager) launchLocalServer(serverAddress string, lg *log.Logger) util.ErrorLogger {
-	rpcPort, errorLogger := server.LaunchServerAsync(server.LaunchConfig{
+	config := server.LaunchConfig{
 		ServerAddress: serverAddress,
 		IsLocal:       true,
-	}, lg)
+	}
+	if !cm.localOnly {
+		config.UploadNavTrace = cm.queueNavTrace
+	}
+	rpcPort, errorLogger := server.LaunchServerAsync(config, lg)
 
 	if !errorLogger.HaveErrors() {
 		client, err := getClient(net.JoinHostPort("localhost", strconv.Itoa(rpcPort)), lg)
@@ -117,6 +130,61 @@ func (cm *ConnectionManager) dropRemoteServer() {
 	}
 }
 
+// maxQueuedNavTraces bounds how many finished traces wait in each of
+// ConnectionManager's queues.
+const maxQueuedNavTraces = 32
+
+// navTraceUpload is a trace and the connection to send it on.
+type navTraceUpload struct {
+	remote *RPCClient
+	trace  []byte
+}
+
+// queueNavTrace queues the trace of an aircraft that the user commanded in
+// the local sim for Update to send. The local server's sim calls it from its
+// own goroutine. If the queue is full, the trace is dropped.
+func (cm *ConnectionManager) queueNavTrace(trace []byte) {
+	select {
+	case cm.navTraces <- trace:
+	default:
+	}
+}
+
+// sendNavTraces passes the queued traces to uploadNavTraces if the user
+// allows reports and vice is connected to the remote server, and drops them
+// otherwise.
+func (cm *ConnectionManager) sendNavTraces() {
+	for {
+		select {
+		case trace := <-cm.navTraces:
+			if cm.RemoteServer == nil || !cm.reportsEnabled() {
+				continue
+			}
+			select {
+			case cm.navTraceUploads <- navTraceUpload{remote: cm.RemoteServer.RPCClient, trace: trace}:
+			default:
+			}
+		default:
+			return
+		}
+	}
+}
+
+// uploadNavTraces sends traces to the remote server one at a time, waiting a
+// second after each reply, so that uploads take little of the network. It
+// runs on its own goroutine because net/rpc writes a request to the socket
+// before Go returns, which on a slow connection would stall the GUI.
+func uploadNavTraces(uploads <-chan navTraceUpload, lg *log.Logger) {
+	defer lg.CatchAndReportCrash()
+
+	for u := range uploads {
+		if err := u.remote.CallWithTimeout(server.ReportNavTraceRPC, &server.NavTraceUpload{Trace: u.trace}, nil); err != nil {
+			lg.Infof("Uploading nav trace: %v", err)
+		}
+		time.Sleep(time.Second)
+	}
+}
+
 func (cm *ConnectionManager) LoadLocalSim(s *sim.Sim, initials string, lg *log.Logger) (*ControlClient, error) {
 	if cm.LocalServer == nil {
 		cm.LocalServer = <-cm.localServerChan
@@ -128,7 +196,7 @@ func (cm *ConnectionManager) LoadLocalSim(s *sim.Sim, initials string, lg *log.L
 		return nil, err
 	}
 
-	cm.client = NewControlClient(*result.SimState, result.ControllerToken, cm.ttsEnabled, cm.sttReportsEnabled,
+	cm.client = NewControlClient(*result.SimState, result.ControllerToken, cm.ttsEnabled, cm.reportsEnabled,
 		initials, cm.LocalServer.RPCClient, lg)
 	cm.connectionStartTime = time.Now()
 
@@ -165,7 +233,7 @@ func (cm *ConnectionManager) handleSuccessfulConnection(result server.NewSimResu
 		cm.client.Disconnect()
 	}
 
-	cm.client = NewControlClient(*result.SimState, result.ControllerToken, cm.ttsEnabled, cm.sttReportsEnabled,
+	cm.client = NewControlClient(*result.SimState, result.ControllerToken, cm.ttsEnabled, cm.reportsEnabled,
 		initials, srv.RPCClient, lg)
 
 	cm.connectionStartTime = time.Now()
@@ -299,6 +367,8 @@ func (cm *ConnectionManager) Update(p audio.Engine, lg *log.Logger) {
 		cm.lastRemoteServerAttempt = time.Now()
 		cm.remoteSimServerChan = TryConnectRemoteServer(cm.serverAddress, lg)
 	}
+
+	cm.sendNavTraces()
 
 	if cm.client != nil {
 		client := cm.client

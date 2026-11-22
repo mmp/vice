@@ -33,7 +33,7 @@ type ControlClient struct {
 	// Speech/TTS management
 	transmissions         *TransmissionManager
 	ttsEnabled            func() bool
-	sttReportsEnabled     func() bool
+	reportsEnabled        func() bool
 	sttActive             bool
 	LastTranscription     string
 	LastCommand           string
@@ -237,7 +237,7 @@ func (p *pendingCall) InvokeCallback(c *ControlClient) {
 	}
 }
 
-func NewControlClient(ss server.SimState, controllerToken string, ttsEnabled, sttReportsEnabled func() bool,
+func NewControlClient(ss server.SimState, controllerToken string, ttsEnabled, reportsEnabled func() bool,
 	initials string, client *RPCClient, lg *log.Logger) *ControlClient {
 	cc := &ControlClient{
 		controllerToken:   controllerToken,
@@ -247,7 +247,7 @@ func NewControlClient(ss server.SimState, controllerToken string, ttsEnabled, st
 		State:             SimState{ss},
 		transmissions:     NewTransmissionManager(lg),
 		ttsEnabled:        ttsEnabled,
-		sttReportsEnabled: sttReportsEnabled,
+		reportsEnabled:    reportsEnabled,
 		sttTranscriber:    stt.NewTranscriber(lg),
 	}
 

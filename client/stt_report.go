@@ -22,7 +22,7 @@ func (c *ControlClient) reportSTT(r *server.STTLogArgs, audio []float32) {
 	c.mu.Lock()
 	remote := c.remoteServer
 	c.mu.Unlock()
-	if remote == nil || !c.sttReportsEnabled() {
+	if remote == nil || !c.reportsEnabled() {
 		return
 	}
 

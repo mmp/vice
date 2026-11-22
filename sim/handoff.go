@@ -239,6 +239,15 @@ func (s *Sim) contactController(tcw TCW, ac *Aircraft, toTCP TCP, delayReduction
 		fp.StripOwner = toTCP
 	}
 
+	// A departure or overflight is done with the human controllers once
+	// one sends it to a virtual controller; an arrival's trace runs until
+	// it lands.
+	if ac.trace != nil && ac.TypeOfFlight != av.FlightTypeArrival && s.isVirtualController(toTCP) {
+		if err := ac.trace.HandOff(string(toTCP), s.State.SimTime.Time()); err != nil {
+			s.lg.Errorf("%s: trace: %v", ac.ADSBCallsign, err)
+		}
+	}
+
 	// Cancel any in-progress frequency switch and take away the
 	// current controller's ability to issue control commands.
 	s.cancelFutureFrequencyChange(ac.ADSBCallsign)

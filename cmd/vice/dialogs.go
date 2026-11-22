@@ -67,8 +67,8 @@ func uiShowDiscordOptInDialog(p platform.Platform, config *Config) {
 	uiShowModalDialog(gui.NewModalDialog(&DiscordOptInModalClient{config: config}, p), true)
 }
 
-func uiShowSTTReportsOptInDialog(p platform.Platform, config *Config) {
-	uiShowModalDialog(gui.NewModalDialog(&STTReportsOptInModalClient{config: config}, p), true)
+func uiShowDataSharingOptInDialog(p platform.Platform, config *Config) {
+	uiShowModalDialog(gui.NewModalDialog(&DataSharingOptInModalClient{config: config}, p), true)
 }
 
 func uiShowTargetGenCommandModeDialog(p platform.Platform, config *Config) {
@@ -387,50 +387,56 @@ func (d *DiscordOptInModalClient) Draw() int {
 	return -1
 }
 
-type STTReportsOptInModalClient struct {
+type DataSharingOptInModalClient struct {
 	config *Config
 }
 
-func (s *STTReportsOptInModalClient) Title() string {
-	return "Voice Recordings for Speech Recognition"
+func (s *DataSharingOptInModalClient) Title() string {
+	return "Data Sharing to Improve vice"
 }
 
-func (s *STTReportsOptInModalClient) Opening() {}
+func (s *DataSharingOptInModalClient) Opening() {}
 
-func (s *STTReportsOptInModalClient) Buttons() []gui.DialogButton {
+func (s *DataSharingOptInModalClient) Buttons() []gui.DialogButton {
 	return []gui.DialogButton{
 		{
 			Text: "Ok",
 			Action: func() bool {
-				s.config.AskedSTTReportsOptIn = true
+				s.config.AskedDataSharingOptIn = true
 				return true
 			},
 		},
 	}
 }
 
-func (s *STTReportsOptInModalClient) Draw() int {
+func (s *DataSharingOptInModalClient) Draw() int {
 	style := imgui.CurrentStyle()
 	spc := style.ItemSpacing()
 	spc.Y -= 4
 	imgui.PushStyleVarVec2(imgui.StyleVarItemSpacing, spc)
 
-	imgui.Text("By default, when you give instructions by voice, vice sends a recording of")
-	imgui.Text("each transmission to the vice server, with its transcript, the commands that")
-	imgui.Text("vice decoded from it, and information about the aircraft in your sim. The")
-	imgui.Text("vice developers use them to test and improve speech recognition.")
+	imgui.Text("By default, vice sends information about vice sessions to the vice server.")
+	imgui.Text("The vice developers use this to test and improve vice.")
+	imgui.Text("")
+	imgui.Text("When you give instructions by voice, vice sends a recording of each")
+	imgui.Text("transmission, its transcript, and information about the aircraft in your sim.")
+	imgui.Text("")
+	imgui.Text("It also sends a record of each aircraft's flight path and the instructions that")
+	imgui.Text("were issued to it.")
+	imgui.Text("")
+	imgui.Text("Neither one contains information about you other than your voice.")
 	imgui.Text("")
 	imgui.Text("If you do not want vice to do this, you can disable this feature using the")
 	imgui.Text("checkbox below. You can also change this setting any time in the future in")
-	imgui.Text("the Speech to Text section of the settings window " + gui.Icons.Cog + " via the menu bar.")
+	imgui.Text("the settings window " + gui.Icons.Cog + " via the menu bar.")
 
 	imgui.PopStyleVar()
 
 	imgui.Text("")
 
-	send := !s.config.InhibitSTTReports
-	imgui.Checkbox("Send voice recordings to improve speech recognition", &send)
-	s.config.InhibitSTTReports = !send
+	send := !s.config.InhibitDataSharing
+	imgui.Checkbox("Send voice recordings and flight records to the vice server", &send)
+	s.config.InhibitDataSharing = !send
 
 	return -1
 }

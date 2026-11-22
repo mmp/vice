@@ -9,6 +9,7 @@ import (
 	"io"
 	"path/filepath"
 	"slices"
+	"sync"
 	"testing"
 	"time"
 
@@ -286,32 +287,7 @@ func TestSessionRecordsTraces(t *testing.T) {
 	}
 
 	lg, sm := makeTestSimManager(t)
-	req := makeTestSimRequest(t, sm, "PHL", "KPHL Depart 27L Land 27R/35")
-	var result NewSimResult
-	if err := sm.NewSim(&req, &result); err != nil {
-		t.Fatal(err)
-	}
-	ss := sm.sessionsByName[req.NewSimName]
-
-	// Let the aircraft fly a few ticks, then give one a heading.
-	time.Sleep(2500 * time.Millisecond)
-	var callsign av.ADSBCallsign
-	ss.withSim(func() {
-		for cs, ac := range util.SortedMap(ss.sim.Aircraft) {
-			if ac.IsAirborne() {
-				callsign = cs
-				break
-			}
-		}
-		if callsign == "" {
-			t.Fatal("no airborne aircraft")
-		}
-		if res := ss.sim.RunScriptedControlCommands("1N", callsign, "H270"); res.Error != nil {
-			t.Fatalf("%s: %v", callsign, res.Error)
-		}
-	})
-	time.Sleep(1500 * time.Millisecond)
-	ss.withSim(ss.sim.Destroy)
+	callsign := runSimWithHeadingCommand(t, sm)
 
 	paths, err := filepath.Glob(filepath.Join(lg.LogDir, "navtraces", "*", "*_"+string(callsign)+navtrace.HumanExt))
 	if err != nil || len(paths) != 1 {
@@ -342,5 +318,83 @@ func TestSessionRecordsTraces(t *testing.T) {
 	}
 	if end := tr.End(); end == nil || end.Reason != "session ended" {
 		t.Errorf("end: %+v", end)
+	}
+}
+
+// runSimWithHeadingCommand runs a PHL sim for a few seconds, gives one of its
+// airborne aircraft a heading from a human controller, destroys the sim, and
+// returns the aircraft's callsign.
+func runSimWithHeadingCommand(t *testing.T, sm *SimManager) av.ADSBCallsign {
+	t.Helper()
+
+	req := makeTestSimRequest(t, sm, "PHL", "KPHL Depart 27L Land 27R/35")
+	var result NewSimResult
+	if err := sm.NewSim(&req, &result); err != nil {
+		t.Fatal(err)
+	}
+	ss := sm.sessionsByName[req.NewSimName]
+
+	// Let the aircraft fly a few ticks, then give one a heading.
+	time.Sleep(2500 * time.Millisecond)
+	var callsign av.ADSBCallsign
+	ss.withSim(func() {
+		for cs, ac := range util.SortedMap(ss.sim.Aircraft) {
+			if ac.IsAirborne() {
+				callsign = cs
+				break
+			}
+		}
+		if callsign == "" {
+			t.Fatal("no airborne aircraft")
+		}
+		if res := ss.sim.RunScriptedControlCommands("1N", callsign, "H270"); res.Error != nil {
+			t.Fatalf("%s: %v", callsign, res.Error)
+		}
+	})
+	time.Sleep(1500 * time.Millisecond)
+	ss.withSim(ss.sim.Destroy)
+	return callsign
+}
+
+// A local server writes no trace files; it uploads the traces of the
+// aircraft that a human commanded, and the public server saves them.
+func TestLocalSessionUploadsTraces(t *testing.T) {
+	if testing.Short() {
+		t.Skip("starts a sim")
+	}
+
+	lg, sm := makeTestSimManager(t)
+	var mu sync.Mutex
+	var uploads [][]byte
+	sm.local = true
+	sm.uploadNavTrace = func(trace []byte) {
+		mu.Lock()
+		uploads = append(uploads, trace)
+		mu.Unlock()
+	}
+	callsign := runSimWithHeadingCommand(t, sm)
+
+	if files, _ := filepath.Glob(filepath.Join(lg.LogDir, "navtraces", "*", "*")); len(files) > 0 {
+		t.Errorf("a local server wrote trace files: %v", files)
+	}
+
+	mu.Lock()
+	defer mu.Unlock()
+	if len(uploads) != 1 {
+		t.Fatalf("%d traces uploaded, want 1", len(uploads))
+	}
+
+	root := filepath.Join(t.TempDir(), "navtraces")
+	store, err := navtrace.NewUploadStore(root, 1<<20, lg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	store.Save(uploads[0])
+	paths, _ := filepath.Glob(filepath.Join(root, "*", "*_"+string(callsign)+navtrace.HumanExt))
+	if len(paths) != 1 {
+		t.Fatalf("saved %v", paths)
+	}
+	if tr, err := navtrace.Load(paths[0]); err != nil || tr.Header.Callsign != string(callsign) {
+		t.Errorf("saved trace: %v", err)
 	}
 }

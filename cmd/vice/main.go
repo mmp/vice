@@ -14,6 +14,7 @@ import (
 	"fmt"
 	"net"
 	"os"
+	"path/filepath"
 	"runtime"
 	"runtime/debug"
 	"strconv"
@@ -581,6 +582,11 @@ func runGUI(config *Config, configErr error, lg *log.Logger) error {
 	// the server.
 	uploadDone := lg.UploadAndDeleteCrashStderrFiles()
 
+	// Local sims used to write nav traces here; they upload them now.
+	if err := os.RemoveAll(filepath.Join(lg.LogDir, "navtraces")); err != nil {
+		lg.Errorf("removing old nav traces: %v", err)
+	}
+
 	go func() {
 		t := time.Tick(15 * time.Second)
 		for {
@@ -622,7 +628,7 @@ func runGUI(config *Config, configErr error, lg *log.Logger) error {
 		nav.InitNavLog(*navLog, *navLogCategories, *navLogCallsign)
 		mgr, errorLogger = client.MakeServerManager(*serverAddress,
 			func() bool { return !config.DisableTextToSpeech && plat.AudioPlaybackError() == nil },
-			func() bool { return !config.InhibitSTTReports }, lg,
+			func() bool { return !config.InhibitDataSharing }, lg,
 			func(c *client.ControlClient) { // updated client
 				if c != nil {
 					// Determine if this is a STARS or ERAM scenario

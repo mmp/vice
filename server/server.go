@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/navtrace"
 	"github.com/mmp/vice/scenario"
 	"github.com/mmp/vice/util"
 )
@@ -146,6 +147,15 @@ type LaunchConfig struct {
 	// STTReportDir is empty.
 	STTReportDir      string
 	STTReportMaxBytes int64
+
+	// NavTraceUploads saves the nav traces that clients upload; the server
+	// only drops them if it is nil.
+	NavTraceUploads *navtrace.UploadStore
+
+	// UploadNavTrace, for a local server, uploads the trace of an aircraft
+	// that the user commanded (see navtrace.NewUploadSession). A local
+	// server without it records no traces.
+	UploadNavTrace func(trace []byte)
 }
 
 func LaunchServer(config LaunchConfig, lg *log.Logger) {

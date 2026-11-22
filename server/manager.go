@@ -43,9 +43,11 @@ type SimManager struct {
 	sessionsByToken map[string]*simSession
 
 	// Helpers and such
-	wxProvider *wx.Provider
-	sttReports *sttReportStore // nil unless the server saves STT reports
-	lg         *log.Logger
+	wxProvider      *wx.Provider
+	sttReports      *sttReportStore       // nil unless the server saves STT reports
+	navTraceUploads *navtrace.UploadStore // nil unless the server saves uploaded nav traces
+	uploadNavTrace  func(trace []byte)    // see LaunchConfig.UploadNavTrace
+	lg              *log.Logger
 
 	// mu guards the session tables and every session's connections. It is
 	// only held briefly: a session's mu (its sim's lock) is held for as long
@@ -68,6 +70,8 @@ func NewSimManager(config LaunchConfig, tables *scenario.Tables, lg *log.Logger)
 		startTime:       time.Now(),
 		local:           config.IsLocal,
 		wxProvider:      wx.MakeProvider(config.ServerAddress, lg),
+		navTraceUploads: config.NavTraceUploads,
+		uploadNavTrace:  config.UploadNavTrace,
 		lg:              lg,
 	}
 	sm.scenarios.Store(tables)
@@ -396,26 +400,25 @@ func (sm *SimManager) Add(session *simSession, result *NewSimResult, initialTCP 
 	return nil
 }
 
-// localTraceSessions is how many sessions' traces a local server keeps.
-const localTraceSessions = 5
-
 // startTraces has the session's sim record its aircraft's flights (see
-// package navtrace) under the server's log directory, if it has one. The
-// caller holds the session's mu.
+// package navtrace). A local server uploads the traces of the aircraft that
+// the user commanded, if it has a way to; the public server writes every
+// trace under its log directory, if it has one. The caller holds the
+// session's mu.
 func (sm *SimManager) startTraces(session *simSession) {
+	s := session.sim
+	facility, scenario := s.Facility(), s.State.ScenarioName
+	if sm.local {
+		if sm.uploadNavTrace != nil {
+			s.SetTraces(navtrace.NewUploadSession(facility, scenario, util.VCSRevision(), sm.uploadNavTrace))
+		}
+		return
+	}
+
 	if sm.lg.LogDir == "" {
 		return
 	}
-	root := filepath.Join(sm.lg.LogDir, "navtraces")
-	if sm.local {
-		if err := navtrace.PruneSessions(root, localTraceSessions-1); err != nil {
-			sm.lg.Errorf("%s: %v", root, err)
-		}
-	}
-
-	s := session.sim
-	facility, scenario := s.Facility(), s.State.ScenarioName
-	dir := filepath.Join(root, navtrace.SessionDirName(time.Now(), facility, scenario))
+	dir := filepath.Join(sm.lg.LogDir, "navtraces", navtrace.SessionDirName(time.Now(), facility, scenario))
 	traces, err := navtrace.NewSession(dir, facility, scenario, util.VCSRevision())
 	if err != nil {
 		sm.lg.Errorf("unable to record traces: %v", err)
@@ -1088,6 +1091,28 @@ func (sm *SimManager) ReportSTTLog(args *STTLogArgs, _ *struct{}) error {
 		sm.sttReports.Save(args)
 	}
 
+	return nil
+}
+
+///////////////////////////////////////////////////////////////////////////
+// Nav trace uploads
+
+// NavTraceUpload is the trace that a client's local sim recorded of an
+// aircraft that the user commanded.
+type NavTraceUpload struct {
+	Trace []byte // Gzipped, as a navtrace.Writer writes it
+}
+
+const ReportNavTraceRPC = "SimManager.ReportNavTrace"
+
+// ReportNavTrace saves a nav trace that a client uploaded, if the server
+// saves uploaded traces.
+func (sm *SimManager) ReportNavTrace(u *NavTraceUpload, _ *struct{}) error {
+	defer sm.lg.CatchAndReportCrash()
+
+	if sm.navTraceUploads != nil {
+		sm.navTraceUploads.Save(u.Trace)
+	}
 	return nil
 }
 

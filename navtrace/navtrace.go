@@ -8,13 +8,17 @@
 // later code and compared with how it went. A trace is a gzipped file of JSON
 // records, one per line: the header, then the commands, lookups, and ticks in
 // the order they happened, and the end. The sim writes one trace per aircraft
-// through a Session; nav's tests read them with Load. A trace's file is named
-// by facility, the UTC time its recording began, and callsign, so that traces
-// from any number of sessions can be kept together.
+// through a Session; nav's tests read them with Load. A Session either writes
+// each trace to a file or, in a local sim, hands each trace of an aircraft
+// that a human controller commanded to a function that uploads it; the server
+// saves uploaded traces in an UploadStore. A trace's file is named by facility,
+// the UTC time its recording began, and callsign, so that traces from any
+// number of sessions can be kept together.
 package navtrace
 
 import (
 	"bufio"
+	"bytes"
 	"compress/gzip"
 	"encoding/json"
 	"errors"
@@ -163,36 +167,12 @@ func fileNameComponent(s string) string {
 	return strings.Trim(reFileNameUnsafe.ReplaceAllString(s, "-"), "-")
 }
 
-// PruneSessions removes all but the newest keep session directories under
-// root, going by their names, which start with when they began. A root that
-// doesn't exist has nothing to prune.
-func PruneSessions(root string, keep int) error {
-	entries, err := os.ReadDir(root)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil
-	} else if err != nil {
-		return err
-	}
-	var dirs []string
-	for _, e := range entries {
-		if e.IsDir() {
-			dirs = append(dirs, e.Name())
-		}
-	}
-	slices.Sort(dirs)
-	for _, d := range dirs[:max(0, len(dirs)-keep)] {
-		if err := os.RemoveAll(filepath.Join(root, d)); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// Session writes the traces of one sim's aircraft into a directory, one
-// file per aircraft. Its methods may be called concurrently, though the
-// Writers it returns may not.
+// Session records the traces of one sim's aircraft: either into a
+// directory, one file per aircraft, or in memory for upload. Its methods may
+// be called concurrently, though the Writers it returns may not.
 type Session struct {
 	dir                          string
+	upload                       func(trace []byte) // set instead of dir
 	facility, scenario, revision string
 
 	mu   sync.Mutex
@@ -215,7 +195,22 @@ func NewSession(dir, facility, scenario, revision string) (*Session, error) {
 	}, nil
 }
 
-// Dir returns the directory the session writes traces into.
+// NewUploadSession returns a Session that keeps each trace in memory and,
+// when it ends, passes the gzipped trace to upload if a human controller
+// commanded the aircraft. The function is called from the goroutine that
+// ends the trace and may keep the slice.
+func NewUploadSession(facility, scenario, revision string, upload func(trace []byte)) *Session {
+	return &Session{
+		upload:   upload,
+		facility: facility,
+		scenario: scenario,
+		revision: revision,
+		open:     make(map[*Writer]struct{}),
+	}
+}
+
+// Dir returns the directory the session writes traces into, or "" if it
+// uploads them.
 func (s *Session) Dir() string { return s.dir }
 
 // Aircraft describes a flight for its trace's header; Time is the sim time
@@ -272,19 +267,20 @@ func (s *Session) Close(t time.Time) error {
 	return err
 }
 
-// create creates the file for a trace of the callsign whose recording begins
-// at the given time, and returns it with its path. Two traces of one callsign
-// can't begin in the same second in one sim, but a numbered name keeps a
-// recycled callsign's from colliding if they do.
-func (s *Session) create(callsign string, begun time.Time) (*os.File, string, error) {
-	base := fileNameComponent(s.facility) + "_" + begun.UTC().Format("2006-01-02T15-04-05Z") + "_" +
+// createTraceFile creates the file in dir for a trace of the callsign at
+// the facility whose recording began at the given time, and returns it with
+// its path. Two traces of one callsign can't begin in the same second in one
+// sim, but a numbered name keeps a recycled callsign's, or another sim's,
+// from colliding if they do.
+func createTraceFile(dir, facility, callsign string, begun time.Time, ext string) (*os.File, string, error) {
+	base := fileNameComponent(facility) + "_" + begun.UTC().Format("2006-01-02T15-04-05Z") + "_" +
 		fileNameComponent(callsign)
 	for n := 1; ; n++ {
 		name := base
 		if n > 1 {
 			name = fmt.Sprintf("%s-%d", base, n)
 		}
-		path := filepath.Join(s.dir, name+Ext)
+		path := filepath.Join(dir, name+ext)
 		f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
 		if errors.Is(err, fs.ErrExist) {
 			continue
@@ -304,15 +300,17 @@ func (s *Session) forget(w *Writer) {
 const ticksPerFlush = 30
 
 // Writer records one aircraft's flight; it is the nav.Recorder its Nav
-// reports to. Its file is created when the Nav first reports and finished by
-// End. Write errors don't disturb the sim: the first one stops the Writer
-// writing anything more and is returned by End.
+// reports to. Its file or buffer is created when the Nav first reports and
+// finished by End. Write errors don't disturb the sim: the first one stops
+// the Writer writing anything more and is returned by End.
 type Writer struct {
 	s      *Session
 	header Header
 	path   string
-	f      *os.File
-	enc    *encoder
+	f      *os.File      // when the session writes files
+	buf    *bytes.Buffer // when the session uploads
+	enc    *encoder      // nil before Start and after End
+	ended  bool
 	err    error
 
 	now         time.Time // the sim time of the latest tick, or when the aircraft entered the sim
@@ -326,17 +324,25 @@ type Writer struct {
 // Start begins the trace with the Nav as it is now. The Nav calls it before
 // the first command, lookup, or update it reports.
 func (w *Writer) Start(n *nav.Nav) {
+	if w.ended {
+		return
+	}
 	var err error
 	if w.header.Nav, err = json.Marshal(n); err != nil {
 		w.err = fmt.Errorf("encoding nav: %w", err)
 		return
 	}
 	w.header.Recorded = time.Now().UTC()
-	if w.f, w.path, err = w.s.create(w.header.Callsign, w.header.Recorded); err != nil {
-		w.err = err
-		return
+	if w.s.upload != nil {
+		w.buf = &bytes.Buffer{}
+		w.enc = newEncoder(w.buf)
+	} else {
+		if w.f, w.path, err = createTraceFile(w.s.dir, w.s.facility, w.header.Callsign, w.header.Recorded, Ext); err != nil {
+			w.err = err
+			return
+		}
+		w.enc = newEncoder(w.f)
 	}
-	w.enc = newEncoder(w.f)
 	w.write(Record{Header: &w.header})
 	w.flush()
 }
@@ -436,12 +442,24 @@ func equalInts(a, b *int) bool {
 	return (a == nil && b == nil) || (a != nil && b != nil && *a == *b)
 }
 
+// HandOff records that a human controller handed the aircraft to a virtual
+// one at time t. A Session that uploads traces ends the trace there, since
+// the part of the flight that a human controlled is over; one that writes
+// files keeps recording until the aircraft leaves the sim.
+func (w *Writer) HandOff(to string, t time.Time) error {
+	if w.s.upload == nil {
+		return nil
+	}
+	return w.End("handed off to "+to, t)
+}
+
 // End finishes the trace, recording why the aircraft left the sim at time
 // t, and returns the first error the Writer met. A Writer whose Nav never
-// reported writes nothing.
+// reported writes nothing, and nothing is recorded after End.
 func (w *Writer) End(reason string, t time.Time) error {
 	w.s.forget(w)
-	if w.f == nil {
+	w.ended = true
+	if w.enc == nil {
 		return w.err
 	}
 
@@ -454,6 +472,16 @@ func (w *Writer) End(reason string, t time.Time) error {
 	if err := w.enc.close(); w.err == nil {
 		w.err = err
 	}
+	w.enc = nil
+
+	if w.buf != nil {
+		if w.err == nil && end.human() {
+			w.s.upload(w.buf.Bytes())
+		}
+		w.buf = nil
+		return w.err
+	}
+
 	if err := w.f.Close(); w.err == nil {
 		w.err = err
 	}
@@ -472,7 +500,8 @@ func (w *Writer) End(reason string, t time.Time) error {
 	return nil
 }
 
-// Path returns where the trace was written, once Start has been called.
+// Path returns where the trace was written, once Start has been called, or
+// "" if the session uploads traces.
 func (w *Writer) Path() string { return w.path }
 
 func (e *End) human() bool {
@@ -485,7 +514,7 @@ func (e *End) human() bool {
 }
 
 func (w *Writer) write(r Record) {
-	if w.err != nil || w.f == nil {
+	if w.err != nil || w.enc == nil {
 		return
 	}
 	if err := w.enc.encode(r); err != nil {
@@ -539,107 +568,4 @@ func (w *Writer) fail(err error) {
 	if w.err == nil {
 		w.err = err
 	}
-}
-
-///////////////////////////////////////////////////////////////////////////
-// Reading
-
-// Trace is a trace read back from its file.
-type Trace struct {
-	Path    string
-	Header  Header
-	Records []Record // what follows the header, in order
-}
-
-// Load reads the trace at path. A trace whose Writer never finished it, as
-// when the process recording it exited, ends partway through a record; Load
-// returns the records before it.
-func Load(path string) (*Trace, error) {
-	f, err := os.Open(path)
-	if err != nil {
-		return nil, err
-	}
-	defer f.Close()
-
-	gz, err := gzip.NewReader(bufio.NewReader(f))
-	if err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
-	}
-	dec := json.NewDecoder(gz)
-
-	t := &Trace{Path: path}
-	var first Record
-	if err := dec.Decode(&first); err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
-	}
-	if first.Header == nil {
-		return nil, fmt.Errorf("%s: doesn't start with a header", path)
-	}
-	t.Header = *first.Header
-	if t.Header.Version != FormatVersion {
-		return nil, fmt.Errorf("%s: trace format version %d; this reads version %d", path,
-			t.Header.Version, FormatVersion)
-	}
-
-	for {
-		var r Record
-		err := dec.Decode(&r)
-		if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
-			return t, nil
-		} else if err != nil {
-			return nil, fmt.Errorf("%s: %w", path, err)
-		}
-		t.Records = append(t.Records, r)
-	}
-}
-
-// Save writes the trace to path, replacing any file there. It writes a
-// temporary file first so that a reader never sees a partly written trace.
-func (t *Trace) Save(path string) error {
-	f, err := os.CreateTemp(filepath.Dir(path), filepath.Base(path)+".*.tmp")
-	if err != nil {
-		return err
-	}
-	enc := newEncoder(f)
-	err = enc.encode(Record{Header: &t.Header})
-	for _, r := range t.Records {
-		if err == nil {
-			err = enc.encode(r)
-		}
-	}
-	if e := enc.close(); err == nil {
-		err = e
-	}
-	if e := f.Close(); err == nil {
-		err = e
-	}
-	if err == nil {
-		err = os.Rename(f.Name(), path)
-	}
-	if err != nil {
-		os.Remove(f.Name())
-	}
-	return err
-}
-
-// End returns the trace's end record, or nil if the trace was never finished.
-func (t *Trace) End() *End {
-	if n := len(t.Records); n > 0 && t.Records[n-1].End != nil {
-		return t.Records[n-1].End
-	}
-	return nil
-}
-
-// HumanControlled reports whether a human controller gave the aircraft any
-// command.
-func (t *Trace) HumanControlled() bool {
-	if e := t.End(); e != nil {
-		return e.human()
-	}
-	for _, r := range t.Records {
-		if r.Command != nil && r.Command.Human {
-			return true
-		}
-	}
-	return false
 }

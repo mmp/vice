@@ -17,6 +17,7 @@ import (
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
+	"github.com/mmp/vice/navtrace"
 	"github.com/mmp/vice/util"
 )
 
@@ -698,5 +699,43 @@ func TestContactConsolidatedPosition(t *testing.T) {
 		if ac.ControllerFrequency != freq || len(s.FutureFrequencyChanges) > 0 {
 			t.Errorf("%s: aircraft left %s's frequency", command, freq)
 		}
+	}
+}
+
+// When a human controller sends a departure or an overflight to a virtual
+// controller, a local sim uploads its trace then; an arrival's trace runs
+// until the aircraft leaves the sim. A handoff to a position that a human
+// may staff, as another center sector in an ARTCC scenario, isn't the end.
+func TestContactVirtualControllerEndsUploadedTrace(t *testing.T) {
+	for _, c := range []struct {
+		flight av.TypeOfFlight
+		to     TCP
+		ends   bool
+	}{
+		{av.FlightTypeDeparture, "N56", true},
+		{av.FlightTypeOverflight, "N56", true},
+		{av.FlightTypeArrival, "N56", false},
+		{av.FlightTypeDeparture, "126.0", false},
+	} {
+		t.Run(c.flight.String()+" to "+string(c.to), func(t *testing.T) {
+			s := makeCorrectionSim()
+			s.ScenarioDefaultConsolidation = PositionConsolidation{"125.0": {"126.0"}}
+			s.ControlPositions = map[TCP]*av.Controller{"125.0": {}, "126.0": {}, "N56": {}}
+			uploads := 0
+			s.SetTraces(navtrace.NewUploadSession("TEST", "test", "", func([]byte) { uploads++ }))
+
+			ac := s.Aircraft["UAL123"]
+			ac.TypeOfFlight = c.flight
+			runCorrectionCommand(t, s, E2ETCW(), ac.ADSBCallsign, "H270")
+			s.contactController(E2ETCW(), ac, c.to, 0)
+			if want := util.Select(c.ends, 1, 0); uploads != want {
+				t.Errorf("%d uploads after the contact, want %d", uploads, want)
+			}
+
+			s.deleteAircraft(ac, DeleteLanded)
+			if uploads != 1 {
+				t.Errorf("%d uploads after the aircraft left the sim, want 1", uploads)
+			}
+		})
 	}
 }

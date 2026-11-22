@@ -143,8 +143,8 @@ func uiInit(r renderer.Renderer, p platform.Platform, config *Config, lg *log.Lo
 	if !config.AskedDiscordOptIn {
 		uiShowDiscordOptInDialog(p, config)
 	}
-	if !config.AskedSTTReportsOptIn {
-		uiShowSTTReportsOptInDialog(p, config)
+	if !config.AskedDataSharingOptIn {
+		uiShowDataSharingOptInDialog(p, config)
 	}
 	if !config.NotifiedTargetGenMode {
 		uiShowTargetGenCommandModeDialog(p, config)
@@ -915,6 +915,10 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 	imgui.Checkbox("Update Discord activity status", &update)
 	config.InhibitDiscordActivity = !update
 
+	send := !config.InhibitDataSharing
+	imgui.Checkbox("Send voice recordings and flight records to the vice server", &send)
+	config.InhibitDataSharing = !send
+
 	imgui.Checkbox("Do not show scenario briefs at the start of scenarios", &config.NoBriefAtScenarioStart)
 
 	if imgui.Checkbox("Enable tower initiated go-arounds due to separation", &config.EnableTowerGoArounds) {
@@ -1057,10 +1061,6 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 			}
 			imgui.EndCombo()
 		}
-
-		send := !config.InhibitSTTReports
-		imgui.Checkbox("Send voice recordings to improve speech recognition", &send)
-		config.InhibitSTTReports = !send
 
 		// Test PTT button
 		if ui.testPTTActive {
