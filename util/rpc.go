@@ -223,6 +223,11 @@ func (c *LoggingClientCodec) ReadResponseHeader(r *rpc.Response) error {
 	return err
 }
 
+// CompressedConn compresses what it writes to its connection and
+// decompresses what it reads. Close closes just the connection: the flate
+// reader and writer are not safe to close while another goroutine uses them,
+// as net/rpc's reader goroutine always does, and a peer reading a closed
+// connection needs no end-of-stream block.
 type CompressedConn struct {
 	net.Conn
 	r io.ReadCloser
@@ -252,12 +257,6 @@ func (c *CompressedConn) Write(b []byte) (int, error) {
 	// Write only buffers into the compressor, so a failing connection usually
 	// surfaces on Flush() instead.
 	return n, c.w.Flush()
-}
-
-func (c *CompressedConn) Close() error {
-	c.r.Close()
-	c.w.Close()
-	return c.Conn.Close()
 }
 
 // TimeoutConn drops a connection whose peer has stopped keeping up. Every read

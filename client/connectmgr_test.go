@@ -43,12 +43,11 @@ func TestNavTraceUploads(t *testing.T) {
 		t.Fatal(err)
 	}
 	go rs.ServeCodec(util.MakeMessagepackServerCodec(cc, lg))
-	// The test leaves the connection open: closing it while the server
-	// writes its last reply races in util.CompressedConn.Close.
 	remote, err := makeRPCClient(clientConn, "test", lg)
 	if err != nil {
 		t.Fatal(err)
 	}
+	defer remote.Close()
 
 	allow := true
 	cm := &ConnectionManager{
