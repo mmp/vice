@@ -50,6 +50,7 @@ rsrc_windows_*.syso
 scenario-test-*.txt
 /scraperoutes
 slog
+/sttreports/
 util/manifest.json
 vice-logs/
 /vice.slog
