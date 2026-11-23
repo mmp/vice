@@ -1,5 +1,5 @@
 - New scenario: ZTL consolidated (Asian Evxn)
-- Scenario updates: BIL (Ryan C), ZAB, NCT (Ketan K), F11 (Jud Lopez and Michael Knight)
+- Scenario updates: BIL (Ryan C), ZAB, NCT, P50 (Ketan K), F11 (Jud Lopez and Michael Knight)
 - Major rewrite of speech-to-text processing as well as opt-in transmission recording
 - Center can now be asked to hold arrivals
 - Flight model

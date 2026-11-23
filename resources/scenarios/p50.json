@@ -32,7 +32,13 @@
         },
         "RB2L": {
           "cifp_id": "RBNV",
-          "runway": "22L"
+          "runway": "22L",
+          "full_name": "RNAV Bravo Circle Runway 22L"
+        },
+        "RB4R": {
+          "cifp_id": "RBNV",
+          "runway": "4R",
+          "full_name": "RNAV Bravo Circle Runway 4R"
         }
       },
       "departure_routes": {
@@ -187,11 +193,13 @@
       "approaches": {
         "RNVB5L": {
           "cifp_id": "RBNV",
-          "runway": "25L"
+          "runway": "25L",
+          "full_name": "RNAV Bravo Circle Runway 25L"
         },
         "RNVB7R": {
           "cifp_id": "RBNV",
-          "runway": "7R"
+          "runway": "7R",
+          "full_name": "RNAV Bravo Circle Runway 7R"
         },
         "R7R": {
           "cifp_id": "R7R"
@@ -215,46 +223,55 @@
           "RRSTA": {
             "cleared_altitude": 5000,
             "sid": "MAYSA7",
+            "aircraft": ["jet", "turboprop"],
             "waypoints": "KDVT-7R/h320 ZEPER MAYSA RRSTA/flyover"
           },
           "BLH,HRRBR,WLVRN": {
             "cleared_altitude": 5000,
             "sid": "IZZZO8",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 320
           },
           "MOHAK": {
             "cleared_altitude": 5000,
             "sid": "JUDTH7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 320
           },
           "BNYRD,TUS": {
             "cleared_altitude": 5000,
             "sid": "BNYRD6",
+            "aircraft": ["jet", "turboprop"],
             "waypoints": "KDVT-7R/h320 BNYRD TFD TUS"
           },
           "PHASE": {
             "cleared_altitude": 5000,
             "sid": "KATMN6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 320
           },
           "MAXXO": {
             "cleared_altitude": 5000,
             "sid": "FTHLS6",
+            "aircraft": ["jet", "turboprop"],
             "waypoints": "KDVT-7R/h320 BROAK FTHLS JNIPR"
           },
           "ABQ,SJN": {
             "cleared_altitude": 5000,
             "sid": "LALUZ6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 320
           },
           "YOOPR,JARPA": {
             "cleared_altitude": 5000,
             "sid": "YOTES6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 320
           },
           "CARTL,GCN,RIMMM": {
             "cleared_altitude": 5000,
             "sid": "SNOBL6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 320
           }
         }
@@ -1422,7 +1439,8 @@
       "vfr": { "random_routes": { "rate": 20 } },
       "approaches": {
         "R21": {
-          "cifp_id": "R21"
+          "cifp_id": "R21",
+          "full_name": "RNAV Runway 21"
         },
         "RY3": {
           "cifp_id": "RY3"
@@ -1432,27 +1450,33 @@
         },
         "RE3": {
           "cifp_id": "RENV",
-          "runway": "3"
+          "runway": "3",
+          "full_name": "RNAV Echo Circle Runway 3"
         },
         "RE21": {
           "cifp_id": "RENV",
-          "runway": "21"
+          "runway": "21",
+          "full_name": "RNAV Echo Circle Runway 21"
         },
         "RD21": {
           "cifp_id": "RDNV",
-          "runway": "21"
+          "runway": "21",
+          "full_name": "RNAV Delta Circle Runway 21"
         },
         "RD3": {
           "cifp_id": "RDNV",
-          "runway": "3"
+          "runway": "3",
+          "full_name": "RNAV Delta Circle Runway 3"
         },
         "VORA21": {
           "cifp_id": "VADM",
-          "runway": "21"
+          "runway": "21",
+          "full_name": "VOR Alpha Circle Runway 21"
         },
         "VORA3": {
           "cifp_id": "VADM",
-          "runway": "3"
+          "runway": "3",
+          "full_name": "VOR Alpha Circle Runway 3"
         }
       },
       "departure_routes": {
@@ -1469,46 +1493,55 @@
           "RRSTA": {
             "cleared_altitude": 5000,
             "sid": "MAYSA7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "BLH,HRRBR,WLVRN": {
             "cleared_altitude": 5000,
             "sid": "IZZZO8",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "MOHAK": {
             "cleared_altitude": 5000,
             "sid": "JUDTH7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "BNYRD,TUS": {
             "cleared_altitude": 5000,
             "sid": "BNYRD6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "PHASE": {
             "cleared_altitude": 5000,
             "sid": "KATMN6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "MAXXO": {
             "cleared_altitude": 5000,
             "sid": "FTHLS6",
-            "waypoints": "KSDL-21/h335 BROAK FTHLS JNIPR"
+            "aircraft": ["jet", "turboprop"],
+            "initial_heading": 335
           },
           "ABQ,SJN": {
             "cleared_altitude": 5000,
             "sid": "LALUZ6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "YOOPR,JARPA": {
             "cleared_altitude": 5000,
             "sid": "YOTES6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "CARTL,GCN,RIMMM": {
             "cleared_altitude": 5000,
             "sid": "SNOBL6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           }
         },
@@ -1525,46 +1558,55 @@
           "RRSTA": {
             "cleared_altitude": 5000,
             "sid": "MAYSA7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "BLH,HRRBR,WLVRN": {
             "cleared_altitude": 5000,
             "sid": "IZZZO8",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "MOHAK": {
             "cleared_altitude": 5000,
             "sid": "JUDTH7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "BNYRD,TUS": {
             "cleared_altitude": 5000,
             "sid": "BNYRD6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "PHASE": {
             "cleared_altitude": 5000,
             "sid": "KATMN6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "MAXXO": {
             "cleared_altitude": 5000,
             "sid": "FTHLS6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "ABQ,SJN": {
             "cleared_altitude": 5000,
             "sid": "LALUZ6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "YOOPR,JARPA": {
             "cleared_altitude": 5000,
             "sid": "YOTES6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           },
           "CARTL,GCN,RIMMM": {
             "cleared_altitude": 5000,
             "sid": "SNOBL6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 335
           }
         }
@@ -1890,46 +1932,55 @@
           "RRSTA": {
             "cleared_altitude": 5000,
             "sid": "MAYSA7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "BLH,HRRBR,WLVRN": {
             "cleared_altitude": 5000,
             "sid": "IZZZO8",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "MOHAK": {
             "cleared_altitude": 5000,
             "sid": "JUDTH7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "BNYRD,TUS": {
             "cleared_altitude": 5000,
             "sid": "BNYRD6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "PHASE": {
             "cleared_altitude": 5000,
             "sid": "KATMN6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "MAXXO": {
             "cleared_altitude": 5000,
             "sid": "FTHLS6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "SJN": {
             "cleared_altitude": 5000,
             "sid": "LALUZ6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "JARPA": {
             "cleared_altitude": 5000,
             "sid": "YOTES6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "CARTL,GCN,RIMMM": {
             "cleared_altitude": 5000,
             "sid": "SNOBL6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           }
         },
@@ -1941,46 +1992,55 @@
           "RRSTA": {
             "cleared_altitude": 5000,
             "sid": "MAYSA7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "BLH,HRRBR,WLVRN": {
             "cleared_altitude": 5000,
             "sid": "IZZZO8",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "MOHAK": {
             "cleared_altitude": 5000,
             "sid": "JUDTH7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "BNYRD,TUS": {
             "cleared_altitude": 5000,
             "sid": "BNYRD6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "PHASE": {
             "cleared_altitude": 5000,
             "sid": "KATMN6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "MAXXO": {
             "cleared_altitude": 5000,
             "sid": "FTHLS6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "SJN": {
             "cleared_altitude": 5000,
             "sid": "LALUZ6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "JARPA": {
             "cleared_altitude": 5000,
             "sid": "YOTES6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           },
           "CARTL,GCN,RIMMM": {
             "cleared_altitude": 5000,
             "sid": "SNOBL6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 120
           }
         },
@@ -1992,46 +2052,55 @@
           "RRSTA": {
             "cleared_altitude": 5000,
             "sid": "MAYSA7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 124
           },
           "BLH,HRRBR,WLVRN": {
             "cleared_altitude": 5000,
             "sid": "IZZZO8",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 124
           },
           "MOHAK": {
             "cleared_altitude": 5000,
             "sid": "JUDTH7",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 124
           },
           "BNYRD,TUS": {
             "cleared_altitude": 5000,
             "sid": "BNYRD6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 124
           },
           "PHASE": {
             "cleared_altitude": 5000,
             "sid": "KATMN6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 124
           },
           "MAXXO": {
             "cleared_altitude": 5000,
             "sid": "FTHLS6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 124
           },
           "SJN": {
             "cleared_altitude": 5000,
             "sid": "LALUZ6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 124
           },
           "JARPA": {
             "cleared_altitude": 5000,
             "sid": "YOTES6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 124
           },
           "CARTL,GCN,RIMMM": {
             "cleared_altitude": 5000,
             "sid": "SNOBL6",
+            "aircraft": ["jet", "turboprop"],
             "initial_heading": 124
           }
         }
