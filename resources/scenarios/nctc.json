@@ -4327,7 +4327,7 @@
     "EMZOH4.W": {
       "arrivals": [
         {
-          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M SKIZM/a15000-19000/ho MYRIB/a9000-10000/s240 MYHIP MYNEE/a7000/s200 MYSHN/a6200+",
+          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M N036.56.47.203,W121.03.02.675/ho SKIZM/a15000-19000 MYRIB/a9000-10000/s240 MYHIP MYNEE/a7000/s200 MYSHN/a6200+",
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 28000,
@@ -4370,7 +4370,7 @@
         },
         {
           "spawn": "EMZOH",
-          "waypoint_actions": { "MYJAW": "ho1M", "SKIZM": "ho" },
+          "waypoint_actions": { "MYJAW": "ho1M", "MYJAW@0.5": "ho" },
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 28000,
@@ -4409,7 +4409,7 @@
     "EMZOH4.OAKE": {
       "arrivals": [
         {
-          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M SKIZM/a15000-19000/ho EMAAA/a11000-14000 WNDML/a9000/s240 FOOTO/a7000-8000 KEENR/a7000 LOHGN/a6000/s200 WHYEE/a5000+ HIRMO/a4000/s210/h261",
+          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M N036.56.47.203,W121.03.02.675/ho SKIZM/a15000-19000 EMAAA/a11000-14000 WNDML/a9000/s240 FOOTO/a7000-8000 KEENR/a7000 LOHGN/a6000/s200 WHYEE/a5000+ HIRMO/a4000/s210/h261",
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 31000,
@@ -4452,7 +4452,7 @@
         },
         {
           "spawn": "EMZOH",
-          "waypoint_actions": { "MYJAW": "ho1M", "SKIZM": "ho1T", "MYRIB": "ho3G" },
+          "waypoint_actions": { "MYJAW": "ho1M", "SKIZM": "ho1T", "SKIZM@0.5": "ho3G" },
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 28000,
@@ -4491,7 +4491,7 @@
     "EMZOH4.E": {
       "arrivals": [
         {
-          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M SKIZM/a15000-19000/ho EMAAA/a11000-14000 WNDML/a9000/s240 FOOTO/a7000-8000 KEENR/a7000 LOHGN/a6000/s200 WHYEE/a5000+ HIRMO/a4000/s210/h261",
+          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M N036.56.47.203,W121.03.02.675/ho SKIZM/a15000-19000 EMAAA/a11000-14000 WNDML/a9000/s240 FOOTO/a7000-8000 KEENR/a7000 LOHGN/a6000/s200 WHYEE/a5000+ HIRMO/a4000/s210/h261",
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 31000,
@@ -4534,7 +4534,7 @@
         },
         {
           "spawn": "EMZOH",
-          "waypoint_actions": { "MYJAW": "ho1M", "SKIZM": "ho1T", "MYRIB": "ho4D" },
+          "waypoint_actions": { "MYJAW": "ho1M", "SKIZM": "ho1T", "SKIZM@0.5": "ho4D" },
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 28000,
@@ -5341,7 +5341,7 @@
     "PXN6": {
       "arrivals": [
         {
-          "waypoints": "PXN/d16000 N036.47.35.635,W120.52.05.610/d8000 KARNN BORED/a8000 BUSHY SUNOL",
+          "waypoints": "PXN/d16000 N036.47.35.635,W120.52.05.610/d8000 N036.56.50.389,W121.02.42.982/ho KARNN BORED/a8000 BUSHY SUNOL",
           "star": "PXN6",
           "initial_controller": "1M",
           "initial_altitude": 18000,
