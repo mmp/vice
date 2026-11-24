@@ -6,9 +6,12 @@ package main
 
 import (
 	"bufio"
+	"compress/gzip"
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
+	"io/fs"
 	"math/rand/v2"
 	"os"
 	"path/filepath"
@@ -115,12 +118,16 @@ func main() {
 		return
 	}
 
-	// Ingest from file if provided
+	// Ingest from the files and directories given
 	if len(flag.Args()) > 0 {
-		entries, err := loadEntriesFromFile(flag.Args()[0])
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error loading file: %v\n", err)
-			os.Exit(1)
+		var entries []LogEntry
+		for _, path := range flag.Args() {
+			e, err := loadEntries(path)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "Error loading %s: %v\n", path, err)
+				os.Exit(1)
+			}
+			entries = append(entries, e...)
 		}
 		added := persisted.Ingest(entries)
 		fmt.Printf("Ingested %d new entries (%d already seen)\n", added, len(entries)-added)
@@ -134,7 +141,7 @@ func main() {
 	}
 
 	if len(persisted.Queue) == 0 {
-		fmt.Println("No entries to review. Use: sttreview <logfile>")
+		fmt.Println("No entries to review. Use: sttreview <log file or directory>...")
 		return
 	}
 
@@ -293,7 +300,38 @@ func expandPath(path string) string {
 	return path
 }
 
-// loadEntriesFromFile parses a slog file and extracts STT command entries.
+// loadEntries returns the STT command entries in a file or, for a
+// directory, in the files below it that hold them: the STT reports (*.json)
+// and the slog files, rotated or not, as in a mirror of the archive bucket.
+func loadEntries(path string) ([]LogEntry, error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return nil, err
+	}
+	if !info.IsDir() {
+		return loadEntriesFromFile(path)
+	}
+
+	var entries []LogEntry
+	err = filepath.WalkDir(path, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		if name := d.Name(); !strings.HasSuffix(name, ".json") && !strings.HasPrefix(name, "slog") {
+			return nil
+		}
+		e, err := loadEntriesFromFile(p)
+		if err != nil {
+			return fmt.Errorf("%s: %w", p, err)
+		}
+		entries = append(entries, e...)
+		return nil
+	})
+	return entries, err
+}
+
+// loadEntriesFromFile parses a slog file, gzipped if its name ends in .gz,
+// or an STT report, and extracts STT command entries.
 func loadEntriesFromFile(path string) ([]LogEntry, error) {
 	file, err := os.Open(path)
 	if err != nil {
@@ -301,8 +339,18 @@ func loadEntriesFromFile(path string) ([]LogEntry, error) {
 	}
 	defer file.Close()
 
+	var r io.Reader = file
+	if strings.HasSuffix(path, ".gz") {
+		gz, err := gzip.NewReader(file)
+		if err != nil {
+			return nil, err
+		}
+		defer gz.Close()
+		r = gz
+	}
+
 	var entries []LogEntry
-	scanner := bufio.NewScanner(file)
+	scanner := bufio.NewScanner(r)
 	// Increase buffer size for large JSON objects
 	buf := make([]byte, 0, 1024*1024)
 	scanner.Buffer(buf, 10*1024*1024)
