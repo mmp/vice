@@ -265,6 +265,13 @@ func (p *phraseology) defineApproachRules() {
 	// "At" is heard as "and", which is said for many other reasons: the
 	// fix has to be heard well.
 	p.command("and {sure_fix} cleared|clear [for] [the] {approach} [approach]", atFix).in(categoryApproachClearance)
+	// "Cleared approach" with no approach named, perhaps with its runway:
+	// the approach that the aircraft expects.
+	atFixAssigned := func(c captured) string { return "A" + c.str(0) + "/C" }
+	p.command("at {fix} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixAssigned).
+		in(categoryApproachClearance)
+	p.command("and {sure_fix} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixAssigned).
+		in(categoryApproachClearance)
 	p.command("at {fix} [cleared] [clear] straight [in] [for] [the] {approach} [approach]", func(c captured) string {
 		return "A" + c.str(0) + "/CSI" + c.str(1)
 	}).in(categoryApproachClearance)

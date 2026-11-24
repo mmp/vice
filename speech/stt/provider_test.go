@@ -1499,6 +1499,36 @@ func TestNavigationCommands(t *testing.T) {
 			expected: "DAL8499 AFERGI/CRIV",
 		},
 		{
+			name:       "at fix cleared approach runway with no approach name",
+			transcript: "American 2041 at Lyndi cleared approach runway two seven",
+			aircraft: map[string]Aircraft{
+				"American 2041": {
+					Callsign:            "AAL2041",
+					Altitude:            4000,
+					State:               "arrival",
+					AssignedApproach:    "ILS Runway 27",
+					Fixes:               map[string]string{"Lyndi": "LYNDI"},
+					CandidateApproaches: map[string]string{"ILS Runway 27": "I27", "RNAV Runway 27": "R27"},
+				},
+			},
+			expected: "AAL2041 ALYNDI/C",
+		},
+		{
+			name:       "at fix cleared approach with no approach name",
+			transcript: "American 2041 at Lyndi cleared approach",
+			aircraft: map[string]Aircraft{
+				"American 2041": {
+					Callsign:            "AAL2041",
+					Altitude:            4000,
+					State:               "arrival",
+					AssignedApproach:    "ILS Runway 27",
+					Fixes:               map[string]string{"Lyndi": "LYNDI"},
+					CandidateApproaches: map[string]string{"ILS Runway 27": "I27", "RNAV Runway 27": "R27"},
+				},
+			},
+			expected: "AAL2041 ALYNDI/C",
+		},
+		{
 			name:       "at fix cleared straight in approach",
 			transcript: "Delta 8499 at Fergi cleared straight in River Visual runway one niner approach",
 			aircraft: map[string]Aircraft{
