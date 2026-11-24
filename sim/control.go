@@ -73,18 +73,21 @@ func (s *Sim) dispatchAircraftCommand(tcw TCW, callsign av.ADSBCallsign, check f
 // TCW controls the position whose frequency the aircraft is tuned to.
 func (s *Sim) dispatchControlledAircraftCommand(tcw TCW, callsign av.ADSBCallsign,
 	cmd func(tcw TCW, ac *Aircraft) speech.CommandIntent) (speech.CommandIntent, error) {
-	return s.dispatchAircraftCommand(tcw, callsign,
-		func(tcw TCW, ac *Aircraft) error {
-			if !s.TCWCanCommandAircraft(tcw, ac) {
-				return av.ErrOtherControllerHasTrack
-			}
-			return nil
-		},
+	return s.dispatchAircraftCommand(tcw, callsign, s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			ac.LastInstructionTime = s.State.SimTime
 			ac.LastInstructionFrequency = ac.ControllerFrequency
 			return cmd(tcw, ac)
 		})
+}
+
+// checkCanCommand returns an error unless the TCW can talk to the pilot:
+// a pilot who has left the controller's frequency does not hear them.
+func (s *Sim) checkCanCommand(tcw TCW, ac *Aircraft) error {
+	if !s.TCWCanCommandAircraft(tcw, ac) {
+		return av.ErrOtherControllerHasTrack
+	}
+	return nil
 }
 
 // Note that ac may be nil, but flight plan will not be!

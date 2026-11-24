@@ -691,6 +691,32 @@ func TestRunControlCommandsStaysOnFrequency(t *testing.T) {
 	}
 }
 
+// TestAdvisoriesNeedPilotOnFrequency checks that a pilot who has been sent
+// to another controller does not answer a wake turbulence or traffic
+// advisory from the one they left.
+func TestAdvisoriesNeedPilotOnFrequency(t *testing.T) {
+	for _, cmd := range []string{"CWT", "TRAFFIC/12/5/40", "TRAFFIC/INSIGHT", "VISSEP", "APPROVED"} {
+		t.Run(cmd, func(t *testing.T) {
+			s := NewTestSim(log.New(true, "error", t.TempDir()))
+			delete(s.PrivilegedTCWs, E2ETCW())
+			ac := MakeTestAircraft("AAL123", "22L")
+			ac.Nav.Perf = db.DB.AircraftPerformance["A320"]
+			s.Aircraft[ac.ADSBCallsign] = ac
+
+			// A frequency change takes the pilot off the frequency at once.
+			ac.ControllerFrequency = ""
+
+			res := s.RunAircraftControlCommands(E2ETCW(), ac.ADSBCallsign, cmd, 0, 0, "")
+			if res.Error != av.ErrOtherControllerHasTrack {
+				t.Errorf("%s: error = %v, want %v", cmd, res.Error, av.ErrOtherControllerHasTrack)
+			}
+			if res.ReadbackSpokenText != "" {
+				t.Errorf("%s: off-frequency pilot read back %q", cmd, res.ReadbackSpokenText)
+			}
+		})
+	}
+}
+
 // TestExecutionOrder checks that an altitude given after an approach
 // clearance in the same transmission runs before the clearance.
 func TestExecutionOrder(t *testing.T) {

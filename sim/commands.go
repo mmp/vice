@@ -360,7 +360,7 @@ func (s *Sim) ATISCommand(tcw TCW, callsign av.ADSBCallsign, letter string) (spe
 // TrafficAdvisory handles controller-issued traffic advisories.
 func (s *Sim) TrafficAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles, trafficAlt int, altUnknown bool) (speech.CommandIntent, error) {
 	return s.dispatchAircraftCommand(tcw, callsign,
-		func(tcw TCW, ac *Aircraft) error { return nil },
+		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			// A fresh traffic call supersedes any earlier unresolved advisory or volunteered
 			// separation offer.
@@ -376,7 +376,7 @@ func (s *Sim) TrafficAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles, 
 // acknowledges it.
 func (s *Sim) TrafficHasYouInSight(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchAircraftCommand(tcw, callsign,
-		func(tcw TCW, ac *Aircraft) error { return nil },
+		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			s.cancelFutureTrafficCheck(ac.ADSBCallsign)
 			ac.clearOfferedToMaintainSeparation()
@@ -582,7 +582,7 @@ func (s *Sim) airportIsVMC(icao av.ICAOAirportCode) bool {
 // The aircraft should have recently reported traffic in sight.
 func (s *Sim) MaintainVisualSeparation(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchAircraftCommand(tcw, callsign,
-		func(tcw TCW, ac *Aircraft) error { return nil },
+		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			if sighting := ac.RecentSighting(); sighting != nil {
 				ac.clearOfferedToMaintainSeparation()
@@ -597,7 +597,7 @@ func (s *Sim) MaintainVisualSeparation(tcw TCW, callsign av.ADSBCallsign) (speec
 // CautionWakeTurbulence handles "caution wake turbulence" advisories.
 func (s *Sim) CautionWakeTurbulence(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchAircraftCommand(tcw, callsign,
-		nil,
+		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			return speech.CautionWakeTurbulenceIntent{}
 		})
@@ -607,7 +607,7 @@ func (s *Sim) CautionWakeTurbulence(tcw TCW, callsign av.ADSBCallsign) (speech.C
 // to maintain visual separation from traffic called by the controller.
 func (s *Sim) ApproveVisualSeparation(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchAircraftCommand(tcw, callsign,
-		func(tcw TCW, ac *Aircraft) error { return nil },
+		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			for i := len(ac.SeenTraffic) - 1; i >= 0; i-- {
 				sighting := &ac.SeenTraffic[i]
