@@ -42,9 +42,6 @@ var (
 	navLogCallsign   = flag.String("navlog-callsign", "", "filter navigation logs to only show this `callsign`")
 	smoketest        = flag.Duration("smoketest", 0, "load the scenarios, run a sim with an RPC client attached for this long, and exit; for CI under -race")
 	wxFacilities     = flag.String("wxfacilities", "", "write the weather pipeline's airport and facility list as JSON to `file` and exit")
-	sttReportDir     = flag.String("sttreports", "", "save the voice transmissions that clients report, with their audio, in `directory`")
-	sttReportMaxGB   = flag.Float64("sttreports-max-gb", 50, "stop saving voice transmissions when their directory holds this many `gigabytes`")
-	navTraceUploadGB = flag.Float64("navtrace-uploads-max-gb", 10, "stop saving the nav traces that clients upload when they hold this many `gigabytes`")
 )
 
 // writeWXFacilities writes the list that wxingest and wxpackage use to decide
@@ -119,18 +116,21 @@ func run(lg *log.Logger) error {
 	nav.InitNavLog(*navLogEnabled, *navLogCategories, *navLogCallsign)
 
 	config := server.LaunchConfig{
-		Port:              *serverPort,
-		ServerAddress:     *serverAddress,
-		IsLocal:           false,
-		STTReportDir:      *sttReportDir,
-		STTReportMaxBytes: int64(*sttReportMaxGB * (1 << 30)),
+		Port:          *serverPort,
+		ServerAddress: *serverAddress,
+		IsLocal:       false,
 	}
-	uploads, err := navtrace.NewUploadStore(filepath.Join(lg.LogDir, "navtraces"), int64(*navTraceUploadGB*(1<<30)), lg)
-	if err != nil {
-		lg.Errorf("Not saving uploaded nav traces: %v", err)
-	} else {
-		config.NavTraceUploads = uploads
+	// A server with archive credentials copies the files it finishes writing
+	// to the archive bucket.
+	if creds := os.Getenv("VICE_ARCHIVE_CREDENTIALS"); creds != "" {
+		a, err := newArchive(creds, lg)
+		if err != nil {
+			return err
+		}
+		a.start()
+		config.Archive = a.Keep
 	}
+	config.NavTraceUploads = navtrace.NewUploadStore(filepath.Join(lg.LogDir, "navtraces"), config.Archive, lg)
 
 	if *smoketest > 0 {
 		return runSmoketest(config, *smoketest, lg)

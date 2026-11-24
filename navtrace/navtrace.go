@@ -172,6 +172,7 @@ func fileNameComponent(s string) string {
 // be called concurrently, though the Writers it returns may not.
 type Session struct {
 	dir                          string
+	finished                     func(path string)  // may be nil
 	upload                       func(trace []byte) // set instead of dir
 	facility, scenario, revision string
 
@@ -181,13 +182,15 @@ type Session struct {
 
 // NewSession creates dir and returns a Session that writes traces into it,
 // recording the facility and scenario the sim runs and the code revision in
-// each trace's header.
-func NewSession(dir, facility, scenario, revision string) (*Session, error) {
+// each trace's header. If finished is not nil, the Session passes it the path
+// of each trace that it finishes writing.
+func NewSession(dir, facility, scenario, revision string, finished func(path string)) (*Session, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
 	}
 	return &Session{
 		dir:      dir,
+		finished: finished,
 		facility: facility,
 		scenario: scenario,
 		revision: revision,
@@ -496,6 +499,9 @@ func (w *Writer) End(reason string, t time.Time) error {
 			return err
 		}
 		w.path = human
+	}
+	if w.s.finished != nil {
+		w.s.finished(w.path)
 	}
 	return nil
 }

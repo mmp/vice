@@ -3,11 +3,11 @@
 // SPDX: GPL-3.0-only
 
 // cmd/sttmodels compares speech recognition models on the voice
-// transmissions that vice users reported, which viceserver saves with
-// -sttreports as a JSON file and a WAV file for each transmission. It runs
-// each model on each transmission, decodes each transcript with speech/stt
-// and the aircraft context in the report, and prints how often each model
-// gives the correct command.
+// transmissions that vice users reported, which viceserver archives in the
+// vice-archive bucket's stt folder as a JSON file and a WAV file for each
+// transmission. It runs each model on each transmission, decodes each
+// transcript with speech/stt and the aircraft context in the report, and
+// prints how often each model gives the correct command.
 //
 // Usage:
 //

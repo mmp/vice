@@ -47,6 +47,7 @@ type SimManager struct {
 	sttReports      *sttReportStore       // nil unless the server saves STT reports
 	navTraceUploads *navtrace.UploadStore // nil unless the server saves uploaded nav traces
 	uploadNavTrace  func(trace []byte)    // see LaunchConfig.UploadNavTrace
+	archive         func(path string)     // see LaunchConfig.Archive
 	lg              *log.Logger
 
 	// mu guards the session tables and every session's connections. It is
@@ -72,12 +73,13 @@ func NewSimManager(config LaunchConfig, tables *scenario.Tables, lg *log.Logger)
 		wxProvider:      wx.MakeProvider(config.ServerAddress, lg),
 		navTraceUploads: config.NavTraceUploads,
 		uploadNavTrace:  config.UploadNavTrace,
+		archive:         config.Archive,
 		lg:              lg,
 	}
 	sm.scenarios.Store(tables)
 
-	if config.STTReportDir != "" {
-		s, err := newSTTReportStore(config.STTReportDir, config.STTReportMaxBytes, lg)
+	if config.Archive != nil {
+		s, err := newSTTReportStore(filepath.Join(lg.LogDir, STTReportDir), config.Archive, lg)
 		if err != nil {
 			lg.Errorf("Not saving STT reports: %v", err)
 		} else {
@@ -410,7 +412,7 @@ func (sm *SimManager) startTraces(session *simSession) {
 	facility, scenario := s.Facility(), s.State.ScenarioName
 	if sm.local {
 		if sm.uploadNavTrace != nil {
-			s.SetTraces(navtrace.NewUploadSession(facility, scenario, util.VCSRevision(), sm.uploadNavTrace))
+			s.SetTraces(navtrace.NewUploadSession(facility, scenario, log.VCSRevision(), sm.uploadNavTrace))
 		}
 		return
 	}
@@ -419,7 +421,7 @@ func (sm *SimManager) startTraces(session *simSession) {
 		return
 	}
 	dir := filepath.Join(sm.lg.LogDir, "navtraces", navtrace.SessionDirName(time.Now(), facility, scenario))
-	traces, err := navtrace.NewSession(dir, facility, scenario, util.VCSRevision())
+	traces, err := navtrace.NewSession(dir, facility, scenario, log.VCSRevision(), sm.archive)
 	if err != nil {
 		sm.lg.Errorf("unable to record traces: %v", err)
 		return
@@ -1052,6 +1054,7 @@ func (sm *SimManager) ReportWhisperBenchmark(report *WhisperBenchmarkReport, _ *
 // transcribe and decode it again, and its audio.
 type STTLogArgs struct {
 	SessionID             string // Random ID that each run of vice picks, to group its reports
+	Revision              string // log.VCSRevision of the vice that transcribed and decoded the transmission
 	Callsign              string
 	Commands              string
 	WhisperDuration       time.Duration
@@ -1076,6 +1079,7 @@ func (sm *SimManager) ReportSTTLog(args *STTLogArgs, _ *struct{}) error {
 
 	sm.lg.Info("STT command",
 		slog.String("session", args.SessionID),
+		slog.String("client_revision", args.Revision),
 		slog.String("transcript", args.WhisperTranscript),
 		slog.String("whisper_prompt", args.WhisperPrompt),
 		slog.Float64("whisper_duration_ms", float64(args.WhisperDuration.Microseconds())/1000.0),

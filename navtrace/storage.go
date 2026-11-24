@@ -14,7 +14,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"sync"
 	"time"
 
 	"github.com/mmp/vice/log"
@@ -174,55 +173,26 @@ func (t *Trace) HumanControlled() bool {
 
 // UploadStore saves the traces that local sims upload to a server. Each UTC
 // day's traces go in their own directory under root, beside the directories
-// of the server's own sessions. The store stops saving traces when they
-// reach maxBytes in total.
+// of the server's own sessions.
 type UploadStore struct {
 	root     string
-	maxBytes int64
+	finished func(path string) // may be nil
 	lg       *log.Logger
-
-	mu    sync.Mutex
-	bytes int64 // Size of the uploaded traces under root
-	full  bool  // Whether the store is full, so that it says so only once
 }
 
 const uploadDirPrefix = "uploads-"
 
-// NewUploadStore returns an UploadStore that saves traces under root until
-// they hold maxBytes, counting the ones already there.
-func NewUploadStore(root string, maxBytes int64, lg *log.Logger) (*UploadStore, error) {
-	paths, err := filepath.Glob(filepath.Join(root, uploadDirPrefix+"*", "*"))
-	if err != nil {
-		return nil, err
-	}
-	s := &UploadStore{root: root, maxBytes: maxBytes, lg: lg}
-	for _, p := range paths {
-		info, err := os.Stat(p)
-		if err != nil {
-			return nil, err
-		}
-		s.bytes += info.Size()
-	}
-
-	lg.Infof("Saving uploaded nav traces in %s, which holds %d MB of its %d MB limit", root, s.bytes>>20, maxBytes>>20)
-	return s, nil
+// NewUploadStore returns an UploadStore that saves traces under root. If
+// finished is not nil, the store passes it the path of each trace that it
+// saves, and finished may remove the trace.
+func NewUploadStore(root string, finished func(path string), lg *log.Logger) *UploadStore {
+	lg.Infof("Saving uploaded nav traces in %s", root)
+	return &UploadStore{root: root, finished: finished, lg: lg}
 }
 
-// Save saves an uploaded trace, unless the store is full or the trace is not
-// one that an upload Session sends. It logs any problem.
+// Save saves an uploaded trace, unless it is not one that an upload Session
+// sends. It logs any problem.
 func (s *UploadStore) Save(trace []byte) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
-	n := int64(len(trace))
-	if s.bytes+n > s.maxBytes {
-		if !s.full {
-			s.lg.Warnf("Nav trace upload: not saving traces, since %s holds %d MB", s.root, s.bytes>>20)
-			s.full = true
-		}
-		return
-	}
-
 	dir := filepath.Join(s.root, uploadDirPrefix+time.Now().UTC().Format("2006-01-02"))
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		s.lg.Warnf("Nav trace upload: %v", err)
@@ -233,6 +203,8 @@ func (s *UploadStore) Save(trace []byte) {
 		s.lg.Warnf("Nav trace upload: %v", err)
 		return
 	}
-	s.bytes += n
 	s.lg.Infof("Saved uploaded nav trace %s", path)
+	if s.finished != nil {
+		s.finished(path)
+	}
 }

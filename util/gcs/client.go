@@ -5,8 +5,10 @@
 package gcs
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -19,7 +21,8 @@ import (
 	"golang.org/x/oauth2/google"
 )
 
-// Client is a read-only client for a Google Cloud Storage bucket.
+// Client is a client for a Google Cloud Storage bucket. It reads objects,
+// and it creates them if its credentials allow writing.
 type Client struct {
 	httpClient *http.Client
 	bucket     string
@@ -31,6 +34,7 @@ type Config struct {
 	Context     context.Context // Optional: defaults to context.Background()
 	Credentials []byte          // Optional: service account JSON; if nil, creates unauthenticated client
 	Timeout     time.Duration   // Optional: HTTP client timeout; defaults to 30 seconds
+	Write       bool            // Optional: request permission to create objects as well as read them
 }
 
 // MakeClient creates a GCS client with the given bucket and configuration.
@@ -68,10 +72,11 @@ func MakeClient(bucket string, config Config) (*Client, error) {
 	}
 
 	// Create authenticated client
-	jwtConfig, err := google.JWTConfigFromJSON(
-		config.Credentials,
-		"https://www.googleapis.com/auth/devstorage.read_only",
-	)
+	scope := "https://www.googleapis.com/auth/devstorage.read_only"
+	if config.Write {
+		scope = "https://www.googleapis.com/auth/devstorage.read_write"
+	}
+	jwtConfig, err := google.JWTConfigFromJSON(config.Credentials, scope)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create JWT config: %w", err)
 	}
@@ -188,4 +193,42 @@ func (g *Client) GetReader(objectName string) (io.ReadCloser, error) {
 	}
 
 	return resp.Body, nil
+}
+
+// ErrExists is the error that Create returns when the bucket already has an
+// object with the name.
+var ErrExists = errors.New("object already exists")
+
+// Create uploads content as a new object. It never replaces an object: if
+// the bucket already has one with the name, it returns ErrExists.
+func (g *Client) Create(objectName string, content []byte) error {
+	if objectName == "" {
+		return fmt.Errorf("object name cannot be empty")
+	}
+
+	// A generation of 0 matches only an object that does not exist.
+	apiURL := fmt.Sprintf("https://storage.googleapis.com/upload/storage/v1/b/%s/o?uploadType=media&ifGenerationMatch=0&name=%s",
+		g.bucket, url.QueryEscape(objectName))
+
+	req, err := http.NewRequestWithContext(g.ctx, "POST", apiURL, bytes.NewReader(content))
+	if err != nil {
+		return fmt.Errorf("failed to create request: %w", err)
+	}
+	req.Header.Set("Content-Type", "application/octet-stream")
+
+	resp, err := g.httpClient.Do(req)
+	if err != nil {
+		return fmt.Errorf("failed to make request: %w", err)
+	}
+	defer resp.Body.Close()
+
+	switch resp.StatusCode {
+	case http.StatusOK:
+		return nil
+	case http.StatusPreconditionFailed:
+		return fmt.Errorf("%s: %w", objectName, ErrExists)
+	default:
+		msg, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
+		return fmt.Errorf("failed to upload %s to bucket %s: status %d: %s", objectName, g.bucket, resp.StatusCode, msg)
+	}
 }

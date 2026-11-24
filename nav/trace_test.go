@@ -408,7 +408,7 @@ func (l recordedLookups) OppositeRunway(airport av.ICAOAirportCode, runway strin
 // with the replay's ticks then replays cleanly.
 func TestReplayRecordedFlight(t *testing.T) {
 	dir := t.TempDir()
-	session, err := navtrace.NewSession(dir, "N90", "test", "")
+	session, err := navtrace.NewSession(dir, "N90", "test", "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}

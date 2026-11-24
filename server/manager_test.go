@@ -385,10 +385,7 @@ func TestLocalSessionUploadsTraces(t *testing.T) {
 	}
 
 	root := filepath.Join(t.TempDir(), "navtraces")
-	store, err := navtrace.NewUploadStore(root, 1<<20, lg)
-	if err != nil {
-		t.Fatal(err)
-	}
+	store := navtrace.NewUploadStore(root, nil, lg)
 	store.Save(uploads[0])
 	paths, _ := filepath.Glob(filepath.Join(root, "*", "*_"+string(callsign)+navtrace.HumanExt))
 	if len(paths) != 1 {

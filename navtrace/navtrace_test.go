@@ -10,6 +10,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -23,7 +24,7 @@ import (
 
 func TestWriteAndLoad(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "traces")
-	s, err := NewSession(dir, "N90", "KJFK Depart 4L Land 4L/R", "abc123")
+	s, err := NewSession(dir, "N90", "KJFK Depart 4L Land 4L/R", "abc123", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -139,7 +140,7 @@ func TestWriteAndLoad(t *testing.T) {
 // the same second gets its own file.
 func TestSessionClose(t *testing.T) {
 	dir := t.TempDir()
-	s, err := NewSession(dir, "PHL", "test", "")
+	s, err := NewSession(dir, "PHL", "test", "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -230,22 +231,12 @@ func TestUploadSession(t *testing.T) {
 		t.Fatalf("%d uploads after a handoff and the end, want 1", len(uploads))
 	}
 
-	// The store saves traces until they reach its limit, counting the ones
-	// that it finds when it is created.
+	// The store saves each trace it is given in its own file.
 	root := t.TempDir()
-	n := int64(len(uploads[0]))
-	store, err := NewUploadStore(root, 2*n, discardLogger())
-	if err != nil {
-		t.Fatal(err)
-	}
+	store := NewUploadStore(root, nil, discardLogger())
 	for range 3 {
 		store.Save(uploads[0])
 	}
-	if store, err = NewUploadStore(root, 3*n, discardLogger()); err != nil {
-		t.Fatal(err)
-	}
-	store.Save(uploads[0])
-	store.Save(uploads[0])
 	paths, _ := filepath.Glob(filepath.Join(root, uploadDirPrefix+"*", "*"))
 	if len(paths) != 3 {
 		t.Fatalf("saved %v; want three files", paths)
@@ -271,7 +262,7 @@ func discardLogger() *log.Logger {
 
 // A Session that writes files keeps recording after a handoff.
 func TestFileSessionHandOff(t *testing.T) {
-	s, err := NewSession(t.TempDir(), "PHL", "test", "")
+	s, err := NewSession(t.TempDir(), "PHL", "test", "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -291,6 +282,66 @@ func TestFileSessionHandOff(t *testing.T) {
 	}
 	if end := tr.End(); end == nil || end.Reason != "landed" || len(tr.Records) != 2 {
 		t.Errorf("records: %+v", tr.Records)
+	}
+}
+
+// A Session passes each trace's final path to finished, after the trace of a
+// human-controlled aircraft gets its HumanExt name.
+func TestSessionFinished(t *testing.T) {
+	var finished []string
+	s, err := NewSession(t.TempDir(), "PHL", "test", "", func(path string) { finished = append(finished, path) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Date(2026, 10, 6, 2, 30, 0, 0, time.UTC)
+	virtual := s.Begin(Aircraft{Callsign: "AAL1", Rules: av.FlightRulesIFR, Flight: av.FlightTypeDeparture, Time: now})
+	virtual.Start(&nav.Nav{})
+	human := s.Begin(Aircraft{Callsign: "AAL2", Rules: av.FlightRulesIFR, Flight: av.FlightTypeDeparture, Time: now})
+	human.Start(&nav.Nav{})
+	human.SetOrigin("1N", true)
+	human.Command("ExpediteClimb")
+	human.ClearOrigin()
+	if len(finished) != 0 {
+		t.Fatalf("finished %v before any trace ended", finished)
+	}
+
+	for _, w := range []*Writer{virtual, human} {
+		if err := w.End("landed", now.Add(time.Minute)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if !slices.Equal(finished, []string{virtual.Path(), human.Path()}) || !strings.HasSuffix(human.Path(), HumanExt) {
+		t.Fatalf("finished %v, want %s and %s", finished, virtual.Path(), human.Path())
+	}
+	for _, p := range finished {
+		if _, err := Load(p); err != nil {
+			t.Error(err)
+		}
+	}
+}
+
+// An UploadStore passes each trace it saves to finished.
+func TestUploadStoreFinished(t *testing.T) {
+	var uploads [][]byte
+	s := NewUploadSession("PHL", "test", "", func(trace []byte) { uploads = append(uploads, trace) })
+	now := time.Date(2026, 10, 6, 2, 30, 0, 0, time.UTC)
+	w := s.Begin(Aircraft{Callsign: "AAL3", Rules: av.FlightRulesIFR, Flight: av.FlightTypeArrival, Time: now})
+	w.Start(&nav.Nav{})
+	w.SetOrigin("1N", true)
+	w.Command("ExpediteDescent")
+	if err := w.End("landed", now.Add(time.Minute)); err != nil || len(uploads) != 1 {
+		t.Fatalf("%d uploads, %v", len(uploads), err)
+	}
+
+	var finished []string
+	store := NewUploadStore(t.TempDir(), func(path string) { finished = append(finished, path) }, discardLogger())
+	store.Save(uploads[0])
+	store.Save(uploads[0][:len(uploads[0])-20])
+	if len(finished) != 1 {
+		t.Fatalf("finished %v; want the one complete trace", finished)
+	}
+	if _, err := Load(finished[0]); err != nil {
+		t.Error(err)
 	}
 }
 
@@ -321,7 +372,7 @@ func TestSaveUploadRefuses(t *testing.T) {
 
 func TestSave(t *testing.T) {
 	dir := t.TempDir()
-	s, err := NewSession(dir, "PHL", "test", "")
+	s, err := NewSession(dir, "PHL", "test", "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}

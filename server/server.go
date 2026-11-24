@@ -142,12 +142,6 @@ type LaunchConfig struct {
 	ServerAddress string // address to use for remote TTS provider
 	IsLocal       bool
 
-	// Where to save the voice transmissions that clients report, and how
-	// many bytes of them to keep. The server only logs them if
-	// STTReportDir is empty.
-	STTReportDir      string
-	STTReportMaxBytes int64
-
 	// NavTraceUploads saves the nav traces that clients upload; the server
 	// only drops them if it is nil.
 	NavTraceUploads *navtrace.UploadStore
@@ -156,6 +150,12 @@ type LaunchConfig struct {
 	// that the user commanded (see navtrace.NewUploadSession). A local
 	// server without it records no traces.
 	UploadNavTrace func(trace []byte)
+
+	// Archive, if set, takes the path of each nav trace and STT report file
+	// that the server finishes writing, to keep the file elsewhere. It may
+	// remove the file. A server saves STT reports only if it has an Archive;
+	// otherwise it only logs them.
+	Archive func(path string)
 }
 
 func LaunchServer(config LaunchConfig, lg *log.Logger) {

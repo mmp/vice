@@ -133,6 +133,11 @@ func New(server bool, level string, dir string) *Logger {
 	}
 
 	h := newHandler(w, &slog.HandlerOptions{Level: lvl})
+	if server {
+		// One log file can hold the records of more than one build, since
+		// the log continues across server restarts.
+		h.json = h.json.WithAttrs([]slog.Attr{slog.String("revision", VCSRevision())})
+	}
 	l := &Logger{
 		Logger:           slog.New(h),
 		LogFile:          w.Filename,
@@ -182,6 +187,29 @@ func New(server bool, level string, dir string) *Logger {
 	}
 
 	return l
+}
+
+// VCSRevision returns the version control revision the running binary was
+// built from, with "+modified" appended if the source had local changes, or
+// "" if the binary doesn't record one, as when it was built with go run.
+func VCSRevision() string {
+	bi, ok := debug.ReadBuildInfo()
+	if !ok {
+		return ""
+	}
+	revision, modified := "", false
+	for _, setting := range bi.Settings {
+		switch setting.Key {
+		case "vcs.revision":
+			revision = setting.Value
+		case "vcs.modified":
+			modified = setting.Value == "true"
+		}
+	}
+	if revision != "" && modified {
+		revision += "+modified"
+	}
+	return revision
 }
 
 // Debug wraps slog.Debug to add call stack information (and similarly for

@@ -9,6 +9,7 @@ import (
 	"encoding/binary"
 	"math"
 
+	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/server"
 )
 
@@ -27,6 +28,7 @@ func (c *ControlClient) reportSTT(r *server.STTLogArgs, audio []float32) {
 	}
 
 	r.SessionID = sttSessionID
+	r.Revision = log.VCSRevision()
 	r.WAV = encodeWAV(audio)
 	remote.Go(server.ReportSTTLogRPC, r, nil, nil)
 }
