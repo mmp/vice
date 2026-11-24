@@ -15,4 +15,6 @@
   - Real-world departures use exits named for their destination airport
 - STARS
   - Multi-track selection is supported when DWELL is off
+- ERAM
+  - Pending handoffs blink in the data block again
 

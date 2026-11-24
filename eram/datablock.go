@@ -566,7 +566,7 @@ func (ep *Scope) getDatablock(ctx *scope.Context, trk sim.Track, dbType Databloc
 			if len(controller) == 2 {
 				controller = "-" + controller
 			}
-			dbWriteText(db.fieldE[:], util.Select(ep.dbAlternate, fmt.Sprintf("H%v", controller), gsText), color, false)
+			dbWriteText(db.fieldE[:], "H"+controller, color, true)
 		} else if ctx.InterpolatedSimTime.Before(state.OSectorEndTime) {
 			var controller string
 			if ctrl := ctx.GetResolvedController(trk.FlightPlan.TrackingController); ctrl != nil {

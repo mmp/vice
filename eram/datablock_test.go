@@ -108,8 +108,8 @@ func TestLine4AircraftData(t *testing.T) {
 	}
 }
 
-// In Field E, only the 7600 and 7700 special code texts blink; handoff
-// text time-shares with the ground speed without blinking.
+// Of the special code texts in Field E, only 7600 and 7700 blink. The
+// handoff text blinks and replaces the ground speed for the whole handoff.
 func TestFieldEBlinking(t *testing.T) {
 	h := makeTrackTestHarness()
 	h.ctx.Client.State.Controllers = map[sim.ControlPosition]*av.Controller{"2B": {Position: "2B"}}
@@ -145,11 +145,11 @@ func TestFieldEBlinking(t *testing.T) {
 	trk.Squawk = 0o2301
 	h.ep.lastRadarUpdate = sim.Time{}
 	trk.FlightPlan.HandoffController = "2B"
-	for alternate, want := range map[bool]string{true: "H-2B", false: " 420"} {
+	for _, alternate := range []bool{true, false} {
 		h.ep.dbAlternate = alternate
 		h.ep.dbLastAlternateTime = h.start
-		if text, blink := fieldE(); text != want || blink {
-			t.Errorf("handoff: got %q blinking %v, want %q steady", text, blink, want)
+		if text, blink := fieldE(); text != "H-2B" || !blink {
+			t.Errorf("handoff: got %q blinking %v, want \"H-2B\" blinking", text, blink)
 		}
 	}
 }
