@@ -225,6 +225,9 @@ func (p *phraseology) defineApproachRules() {
 	p.command("cleared [for] [the] {approach} [approach]", cleared).in(categoryApproachClearance)
 	p.command("clear to|for [the] {approach} [approach]", cleared).in(categoryApproachClearance)
 	p.command("expect cleared [approach] [for] [the] {approach} [approach]", cleared).in(categoryApproachClearance)
+	straightIn := func(c captured) string { return "CSI" + c.str(0) }
+	p.command("cleared|clear [for] [the] straight [in] [approach] [for] [the] {approach} [approach]", straightIn).in(categoryApproachClearance)
+	p.command("cleared|clear [for] [the] {approach} [approach] straight in", straightIn).in(categoryApproachClearance)
 	p.command("cleared [for] [the] {visual_runway} [approach] [{lahso}]", func(c captured) string {
 		return withLAHSO(c, clearance(c, "VA"+c.str(0)), 1)
 	}).in(categoryApproachClearance)

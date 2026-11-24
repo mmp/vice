@@ -1514,6 +1514,61 @@ func TestNavigationCommands(t *testing.T) {
 			expected: "DAL8499 AFERGI/CSIRIV",
 		},
 		{
+			name:       "cleared straight in approach",
+			transcript: "Blue Streak 68 80 cleared straight in ILS runway two four approach",
+			aircraft: map[string]Aircraft{
+				"Blue Streak 6880": {
+					Callsign:            "JIA6880",
+					Altitude:            3000,
+					State:               "arrival",
+					AssignedApproach:    "ILS Runway 24",
+					CandidateApproaches: map[string]string{"ILS Runway 24": "I24", "RNAV Runway 24": "R24"},
+				},
+			},
+			expected: "JIA6880 CSII24",
+		},
+		{
+			name:       "intercept localizer cleared straight in approach",
+			transcript: "Blue Streak 68 80 intercept the localizer cleared straight in ILS two four",
+			aircraft: map[string]Aircraft{
+				"Blue Streak 6880": {
+					Callsign:            "JIA6880",
+					Altitude:            3000,
+					State:               "arrival",
+					AssignedApproach:    "ILS Runway 24",
+					CandidateApproaches: map[string]string{"ILS Runway 24": "I24", "RNAV Runway 24": "R24"},
+				},
+			},
+			expected: "JIA6880 CSII24",
+		},
+		{
+			name:       "cleared approach straight in",
+			transcript: "Blue Streak 68 80 cleared ILS two four approach straight in",
+			aircraft: map[string]Aircraft{
+				"Blue Streak 6880": {
+					Callsign:            "JIA6880",
+					Altitude:            3000,
+					State:               "arrival",
+					AssignedApproach:    "ILS Runway 24",
+					CandidateApproaches: map[string]string{"ILS Runway 24": "I24", "RNAV Runway 24": "R24"},
+				},
+			},
+			expected: "JIA6880 CSII24",
+		},
+		{
+			name:       "cleared straight in approach with none assigned",
+			transcript: "Blue Streak 68 80 cleared straight in RNAV runway two four approach",
+			aircraft: map[string]Aircraft{
+				"Blue Streak 6880": {
+					Callsign:            "JIA6880",
+					Altitude:            3000,
+					State:               "arrival",
+					CandidateApproaches: map[string]string{"ILS Runway 24": "I24", "RNAV Runway 24": "R24"},
+				},
+			},
+			expected: "JIA6880 CSIR24",
+		},
+		{
 			name:       "at fix intercept localizer",
 			transcript: "Delta 8499 at Fergi intercept the localizer",
 			aircraft: map[string]Aircraft{

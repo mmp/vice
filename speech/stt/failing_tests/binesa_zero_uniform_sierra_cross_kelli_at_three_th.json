@@ -1,0 +1,1173 @@
+{
+  "time": "2026-11-10T01:54:30.699394707Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "callstack": [
+    "manager.go:1057:/server.(*SimManager).ReportSTTLog",
+    "value.go:586:reflect.Value.call",
+    "value.go:369:reflect.Value.Call",
+    "server.go:383:net/rpc.(*service).call",
+    "asm_amd64.s:1771:runtime.goexit"
+  ],
+  "transcript": "binesa zero uniform sierra cross kelli at three thousand five miles south of kelli cleared straight in approach vining airport",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, golf, information, Ricky, Little, Chapp, two eight left, three four, three zero, two eight right, two seven, runway, Approach, Visual, (GPS), r-nav, I L S, B E thirty-six zero eight pahpah, bonanza zero eight pahpah, november seven niner zero eight pahpah, H-A four twenty Honda-jet zero alpha brahvo, Honda-jet zero alpha brahvo, november five two zero alpha brahvo, B E thirty-six zero uniform sierra, bonanza zero uniform sierra, november four eight zero uniform sierra, B E thirty-six zero niner charlie, bonanza zero niner charlie, november four three zero niner charlie, piper cheyenne six four six, cheyenne one six four six, november three six four six, piper seneca one romeo yankee, seneca one romeo yankee, november three six one romeo yankee, grumman yankee five lima tango, november two three five lima tango, Envoy 23 52, American two 27, Mizel, Woody, Chapel, Hamer, Rusty, Arel, Ruddy, chain, Adcock, Be-jeo, Kelly, FORT SMITH, Mikey, Olsin, Gray, , , , , Mays",
+  "whisper_duration_ms": 1893.987,
+  "audio_duration_ms": 9800,
+  "processor": "GPU: Intel(R) Iris(R) Xe Graphics (3875MB)",
+  "whisper_model": "ggml-base.en-jlvatc-q5_0.bin",
+  "callsign": "N480US/T",
+  "command": "CKELLY/A30 SAYAGAIN/APPROACH",
+  "stt_aircraft": {
+    "American two 27": {
+      "Callsign": "AAL227",
+      "AircraftType": "A321",
+      "Fixes": {
+        "": "4Y3",
+        "Mays": "MAYES"
+      },
+      "Route": [
+        "MAYES",
+        "LIT",
+        "KLIT"
+      ],
+      "Altitude": 3929,
+      "Heading": 205,
+      "Speed": 214,
+      "AssignedHeading": 180,
+      "State": "departure",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    },
+    "B E thirty-six zero eight pahpah": {
+      "Callsign": "N7908P/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "": "4V4",
+        "Kelly": "KELLY",
+        "Mikey": "MIKEE",
+        "OKC Will Rogers World": "KOKC",
+        "Ruddy": "RUDDY"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) Runway 34": "R34"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "R34": {
+          "Kelly": "KELLY",
+          "Mikey": "MIKEE",
+          "Mizel": "MIZEL",
+          "Ruddy": "RUDDY"
+        }
+      },
+      "AssignedApproach": "RNAV (GPS) Runway 34",
+      "Route": [
+        "MIKEE",
+        "KELLY",
+        "RUDDY"
+      ],
+      "Altitude": 3000,
+      "Heading": 91,
+      "Speed": 121,
+      "AssignedSpeed": 120,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1
+    },
+    "B E thirty-six zero niner charlie": {
+      "Callsign": "N4309C/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "": "4Y3"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30": "I30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual runway three zero": "30",
+        "visual three zero": "30"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Hamer": "HAMMR",
+          "Olsin": "OLSIN",
+          "chain": "CHAIN"
+        }
+      },
+      "Altitude": 9000,
+      "Heading": 48,
+      "Speed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1
+    },
+    "B E thirty-six zero uniform sierra": {
+      "Callsign": "N480US/T",
+      "LastAddressed": true,
+      "AircraftType": "BE36",
+      "Fixes": {
+        "": "4V4",
+        "Kelly": "KELLY",
+        "Ruddy": "RUDDY"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) Runway 34": "R34"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "R34": {
+          "Kelly": "KELLY",
+          "Mikey": "MIKEE",
+          "Mizel": "MIZEL",
+          "Ruddy": "RUDDY"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 34",
+      "Route": [
+        "KELLY",
+        "RUDDY"
+      ],
+      "Altitude": 3171,
+      "Heading": 100,
+      "Speed": 159,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1
+    },
+    "Envoy 23 52": {
+      "Callsign": "ENY2352",
+      "AircraftType": "E170",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8L": {
+          "Chapp": "CHAPP",
+          "Little": "LITTL",
+          "Oneta": "ONETA",
+          "Ricky": "RICKY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "KAAC"
+      ],
+      "Altitude": 6001,
+      "Heading": 190,
+      "Speed": 269,
+      "AssignedHeading": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "H-A four twenty Honda-jet zero alpha brahvo": {
+      "Callsign": "N520AB/T",
+      "AircraftType": "HDJT",
+      "Fixes": {
+        "Arel": "ARREL",
+        "Be-jeo": "BEJEO",
+        "Chapel": "CHAPL",
+        "Jeske": "KJKE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Arel": "ARREL",
+          "Be-jeo": "BEJEO",
+          "Chapel": "CHAPL"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "Route": [
+        "KJKE",
+        "KJKE"
+      ],
+      "Altitude": 3000,
+      "Heading": 180,
+      "Speed": 170,
+      "AssignedHeading": 180,
+      "AssignedSpeed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "Honda-jet zero alpha brahvo": {
+      "Callsign": "N520AB/T",
+      "AircraftType": "HDJT",
+      "Fixes": {
+        "Arel": "ARREL",
+        "Be-jeo": "BEJEO",
+        "Chapel": "CHAPL",
+        "Jeske": "KJKE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Arel": "ARREL",
+          "Be-jeo": "BEJEO",
+          "Chapel": "CHAPL"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "Route": [
+        "KJKE",
+        "KJKE"
+      ],
+      "Altitude": 3000,
+      "Heading": 180,
+      "Speed": 170,
+      "AssignedHeading": 180,
+      "AssignedSpeed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "bonanza zero eight pahpah": {
+      "Callsign": "N7908P/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "": "4V4",
+        "Kelly": "KELLY",
+        "Mikey": "MIKEE",
+        "OKC Will Rogers World": "KOKC",
+        "Ruddy": "RUDDY"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) Runway 34": "R34"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "R34": {
+          "Kelly": "KELLY",
+          "Mikey": "MIKEE",
+          "Mizel": "MIZEL",
+          "Ruddy": "RUDDY"
+        }
+      },
+      "AssignedApproach": "RNAV (GPS) Runway 34",
+      "Route": [
+        "MIKEE",
+        "KELLY",
+        "RUDDY"
+      ],
+      "Altitude": 3000,
+      "Heading": 91,
+      "Speed": 121,
+      "AssignedSpeed": 120,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1
+    },
+    "bonanza zero niner charlie": {
+      "Callsign": "N4309C/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "": "4Y3"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30": "I30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual runway three zero": "30",
+        "visual three zero": "30"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Hamer": "HAMMR",
+          "Olsin": "OLSIN",
+          "chain": "CHAIN"
+        }
+      },
+      "Altitude": 9000,
+      "Heading": 48,
+      "Speed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1
+    },
+    "bonanza zero uniform sierra": {
+      "Callsign": "N480US/T",
+      "LastAddressed": true,
+      "AircraftType": "BE36",
+      "Fixes": {
+        "": "4V4",
+        "Kelly": "KELLY",
+        "Ruddy": "RUDDY"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) Runway 34": "R34"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "R34": {
+          "Kelly": "KELLY",
+          "Mikey": "MIKEE",
+          "Mizel": "MIZEL",
+          "Ruddy": "RUDDY"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 34",
+      "Route": [
+        "KELLY",
+        "RUDDY"
+      ],
+      "Altitude": 3171,
+      "Heading": 100,
+      "Speed": 159,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1
+    },
+    "cheyenne one six four six": {
+      "Callsign": "N3646/T",
+      "AircraftType": "PAY1",
+      "Fixes": {
+        "": "4V4",
+        "FORT SMITH": "FSM",
+        "Mays": "MAYES"
+      },
+      "Route": [
+        "MAYES",
+        "FSM",
+        "KCLT"
+      ],
+      "Altitude": 12000,
+      "Heading": 60,
+      "Speed": 194,
+      "AssignedHeading": 60,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E01",
+      "AddressingForm": 1
+    },
+    "grumman yankee five lima tango": {
+      "Callsign": "N235LT/T",
+      "AircraftType": "AA1",
+      "Fixes": {
+        "": "4Y3",
+        "Hamer": "HAMMR",
+        "Olsin": "OLSIN",
+        "chain": "CHAIN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30": "I30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual runway three zero": "30",
+        "visual three zero": "30"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Hamer": "HAMMR",
+          "Olsin": "OLSIN",
+          "chain": "CHAIN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "Altitude": 6000,
+      "Heading": 100,
+      "Speed": 117,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "november five two zero alpha brahvo": {
+      "Callsign": "N520AB",
+      "AircraftType": "HDJT",
+      "Fixes": {
+        "Arel": "ARREL",
+        "Be-jeo": "BEJEO",
+        "Chapel": "CHAPL",
+        "Jeske": "KJKE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Arel": "ARREL",
+          "Be-jeo": "BEJEO",
+          "Chapel": "CHAPL"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "Route": [
+        "KJKE",
+        "KJKE"
+      ],
+      "Altitude": 3000,
+      "Heading": 180,
+      "Speed": 170,
+      "AssignedHeading": 180,
+      "AssignedSpeed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "november four eight zero uniform sierra": {
+      "Callsign": "N480US",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "": "4V4",
+        "Kelly": "KELLY",
+        "Ruddy": "RUDDY"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) Runway 34": "R34"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "R34": {
+          "Kelly": "KELLY",
+          "Mikey": "MIKEE",
+          "Mizel": "MIZEL",
+          "Ruddy": "RUDDY"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 34",
+      "Route": [
+        "KELLY",
+        "RUDDY"
+      ],
+      "Altitude": 3171,
+      "Heading": 100,
+      "Speed": 159,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J"
+    },
+    "november four three zero niner charlie": {
+      "Callsign": "N4309C",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "": "4Y3"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30": "I30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual runway three zero": "30",
+        "visual three zero": "30"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Hamer": "HAMMR",
+          "Olsin": "OLSIN",
+          "chain": "CHAIN"
+        }
+      },
+      "Altitude": 9000,
+      "Heading": 48,
+      "Speed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J"
+    },
+    "november seven niner zero eight pahpah": {
+      "Callsign": "N7908P",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "": "4V4",
+        "Kelly": "KELLY",
+        "Mikey": "MIKEE",
+        "OKC Will Rogers World": "KOKC",
+        "Ruddy": "RUDDY"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) Runway 34": "R34"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "R34": {
+          "Kelly": "KELLY",
+          "Mikey": "MIKEE",
+          "Mizel": "MIZEL",
+          "Ruddy": "RUDDY"
+        }
+      },
+      "AssignedApproach": "RNAV (GPS) Runway 34",
+      "Route": [
+        "MIKEE",
+        "KELLY",
+        "RUDDY"
+      ],
+      "Altitude": 3000,
+      "Heading": 91,
+      "Speed": 121,
+      "AssignedSpeed": 120,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J"
+    },
+    "november three six four six": {
+      "Callsign": "N3646",
+      "AircraftType": "PAY1",
+      "Fixes": {
+        "": "4V4",
+        "FORT SMITH": "FSM",
+        "Mays": "MAYES"
+      },
+      "Route": [
+        "MAYES",
+        "FSM",
+        "KCLT"
+      ],
+      "Altitude": 12000,
+      "Heading": 60,
+      "Speed": 194,
+      "AssignedHeading": 60,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E01"
+    },
+    "november three six one romeo yankee": {
+      "Callsign": "N361RY",
+      "AircraftType": "PA34",
+      "Fixes": {
+        "": "4V4"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) Runway 34": "R34"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "R34": {
+          "Kelly": "KELLY",
+          "Mikey": "MIKEE",
+          "Mizel": "MIZEL",
+          "Ruddy": "RUDDY"
+        }
+      },
+      "AssignedApproach": "RNAV (GPS) Runway 34",
+      "Altitude": 1489,
+      "Heading": 340,
+      "Speed": 113,
+      "State": "cleared approach",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J"
+    },
+    "november two three five lima tango": {
+      "Callsign": "N235LT",
+      "AircraftType": "AA1",
+      "Fixes": {
+        "": "4Y3",
+        "Hamer": "HAMMR",
+        "Olsin": "OLSIN",
+        "chain": "CHAIN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30": "I30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual runway three zero": "30",
+        "visual three zero": "30"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Hamer": "HAMMR",
+          "Olsin": "OLSIN",
+          "chain": "CHAIN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "Altitude": 6000,
+      "Heading": 100,
+      "Speed": 117,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    },
+    "piper cheyenne six four six": {
+      "Callsign": "N3646/T",
+      "AircraftType": "PAY1",
+      "Fixes": {
+        "": "4V4",
+        "FORT SMITH": "FSM",
+        "Mays": "MAYES"
+      },
+      "Route": [
+        "MAYES",
+        "FSM",
+        "KCLT"
+      ],
+      "Altitude": 12000,
+      "Heading": 60,
+      "Speed": 194,
+      "AssignedHeading": 60,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E01",
+      "AddressingForm": 1
+    },
+    "piper seneca one romeo yankee": {
+      "Callsign": "N361RY/T",
+      "AircraftType": "PA34",
+      "Fixes": {
+        "": "4V4"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) Runway 34": "R34"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "R34": {
+          "Kelly": "KELLY",
+          "Mikey": "MIKEE",
+          "Mizel": "MIZEL",
+          "Ruddy": "RUDDY"
+        }
+      },
+      "AssignedApproach": "RNAV (GPS) Runway 34",
+      "Altitude": 1489,
+      "Heading": 340,
+      "Speed": 113,
+      "State": "cleared approach",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1
+    },
+    "seneca one romeo yankee": {
+      "Callsign": "N361RY/T",
+      "AircraftType": "PA34",
+      "Fixes": {
+        "": "4V4"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) Runway 34": "R34"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "R34": {
+          "Kelly": "KELLY",
+          "Mikey": "MIKEE",
+          "Mizel": "MIZEL",
+          "Ruddy": "RUDDY"
+        }
+      },
+      "AssignedApproach": "RNAV (GPS) Runway 34",
+      "Altitude": 1489,
+      "Heading": 340,
+      "Speed": 113,
+      "State": "cleared approach",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"binesa zero uniform sierra cross kelli at three thousand five miles south of kelli cleared straight in approach vining airport\"",
+    "[local-stt] normalized words: [binesa 0 uniform sierra cross kelli at 3 thousand 5 miles south of kelli cleared straight in approach vining airport]",
+    "[local-stt] tokens: 19",
+    "[local-stt]   token[0]: Text=\"binesa\" Type=0 Value=-1",
+    "[local-stt]   token[1]: Text=\"0\" Type=1 Value=0",
+    "[local-stt]   token[2]: Text=\"uniform\" Type=0 Value=-1",
+    "[local-stt]   token[3]: Text=\"sierra\" Type=0 Value=-1",
+    "[local-stt]   token[4]: Text=\"cross\" Type=0 Value=-1",
+    "[local-stt]   token[5]: Text=\"kelli\" Type=0 Value=-1",
+    "[local-stt]   token[6]: Text=\"at\" Type=0 Value=-1",
+    "[local-stt]   token[7]: Text=\"30\" Type=2 Value=30",
+    "[local-stt]   token[8]: Text=\"5\" Type=1 Value=5",
+    "[local-stt]   token[9]: Text=\"miles\" Type=0 Value=-1",
+    "[local-stt]   token[10]: Text=\"south\" Type=0 Value=-1",
+    "[local-stt]   token[11]: Text=\"of\" Type=0 Value=-1",
+    "[local-stt]   token[12]: Text=\"kelli\" Type=0 Value=-1",
+    "[local-stt]   token[13]: Text=\"cleared\" Type=0 Value=-1",
+    "[local-stt]   token[14]: Text=\"straight\" Type=0 Value=-1",
+    "[local-stt]   token[15]: Text=\"in\" Type=0 Value=-1",
+    "[local-stt]   token[16]: Text=\"approach\" Type=0 Value=-1",
+    "[local-stt]   token[17]: Text=\"vining\" Type=0 Value=-1",
+    "[local-stt]   token[18]: Text=\"airport\" Type=0 Value=-1",
+    "[local-stt] MatchCallsign: 19 tokens, 22 aircraft",
+    "[local-stt] matchCallsignWithPatterns: 19 tokens, 22 aircraft",
+    "[local-stt]   pattern \"exact_phrase\": no results",
+    "[local-stt]   pattern \"ga_suffix\": 3 results",
+    "[local-stt]     result 0: \"B E thirty-six zero uniform sierra\" (airline=0.950, flight=0.950, skip=1)",
+    "[local-stt]     result 1: \"bonanza zero uniform sierra\" (airline=0.950, flight=0.950, skip=1)",
+    "[local-stt]     result 2: \"november four eight zero uniform sierra\" (airline=0.950, flight=0.950, skip=1)",
+    "[local-stt]     pattern \"ga_suffix\": selected \"november four eight zero uniform sierra\" (airline=0.95, flight=0.95, skip=1)",
+    "[local-stt]   pattern \"airline_flight\": 5 results",
+    "[local-stt]     result 0: \"november four eight zero uniform sierra\" (airline=0.528, flight=0.850, skip=0)",
+    "[local-stt]     result 1: \"B E thirty-six zero uniform sierra\" (airline=0.750, flight=0.850, skip=0)",
+    "[local-stt]     result 2: \"bonanza zero uniform sierra\" (airline=0.679, flight=0.850, skip=0)",
+    "[local-stt]     result 3: \"november four eight zero uniform sierra\" (airline=0.607, flight=0.850, skip=2)",
+    "[local-stt]     result 4: \"bonanza zero uniform sierra\" (airline=0.429, flight=0.850, skip=2)",
+    "[local-stt]     pattern \"airline_flight\": selected \"B E thirty-six zero uniform sierra\" (airline=0.75, flight=0.85, skip=0)",
+    "[local-stt]   pattern \"airline_only\": 5 results",
+    "[local-stt]     result 0: \"Envoy 23 52\" (airline=0.456, flight=0.000, skip=0)",
+    "[local-stt]     result 1: \"American two 27\" (airline=0.514, flight=0.000, skip=0)",
+    "[local-stt]     result 2: \"Envoy 23 52\" (airline=0.562, flight=0.000, skip=2)",
+    "[local-stt]     result 3: \"Envoy 23 52\" (airline=0.456, flight=0.000, skip=3)",
+    "[local-stt]     result 4: \"American two 27\" (airline=0.597, flight=0.000, skip=3)",
+    "[local-stt]     pattern \"airline_only\": selected \"American two 27\" (airline=0.60, flight=0.00, skip=3)",
+    "[local-stt]     pattern \"airline_only\": scoring rejected \"American two 27\"",
+    "[local-stt]   pattern \"ga_november\": no results",
+    "[local-stt]   pattern \"fused_phrase\": no results",
+    "[local-stt]   pattern \"flight_only\": no results",
+    "[local-stt]   best callsign candidate: \"N480US/T\" (conf=0.92, consumed=4, addressingForm=1, spokenKey=\"B E thirty-six zero uniform sierra\"; 2 candidates)",
+    "[local-stt] ParseCommands: 15 tokens",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   matched command: \"CKELLY/A30\" [cross_fix_altitude] (pos=0, conf=0.98, consumed=4, isThen=false)",
+    "[local-stt]   no match at token[0]=\"cross\", skipping",
+    "[local-stt]   no match at token[4]=\"5\", skipping",
+    "[local-stt]   no match at token[1]=\"kelli\", skipping",
+    "[local-stt]   no match at token[5]=\"miles\", skipping",
+    "[local-stt]   found 'at {altitude}' pattern at position 2, triggering then",
+    "[local-stt]   no match at token[6]=\"south\", skipping",
+    "[local-stt]   no match at token[4]=\"5\", skipping",
+    "[local-stt]   no match at token[7]=\"of\", skipping",
+    "[local-stt]   no match at token[5]=\"miles\", skipping",
+    "[local-stt]   no match at token[8]=\"kelli\", skipping",
+    "[local-stt]   no match at token[6]=\"south\", skipping",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"in\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"in\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   matched command: \"CR34\" [cleared_approach] (pos=9, conf=0.94, consumed=6, isThen=false)",
+    "[local-stt]   no match at token[9]=\"cleared\", skipping",
+    "[local-stt]   no match at token[7]=\"of\", skipping",
+    "[local-stt]   no match at token[10]=\"straight\", skipping",
+    "[local-stt]   no match at token[8]=\"kelli\", skipping",
+    "[local-stt]   no match at token[11]=\"in\", skipping",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"in\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"in\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   matched command: \"CR34\" [cleared_approach] (pos=9, conf=0.94, consumed=6, isThen=true)",
+    "[local-stt]   no match at token[9]=\"cleared\", skipping",
+    "[local-stt]   no match at token[12]=\"approach\", skipping",
+    "[local-stt]   no match at token[10]=\"straight\", skipping",
+    "[local-stt]   no match at token[13]=\"vining\", skipping",
+    "[local-stt]   no match at token[11]=\"in\", skipping",
+    "[local-stt]   no match at token[14]=\"airport\", skipping",
+    "[local-stt]   no match at token[12]=\"approach\", skipping",
+    "[local-stt]   no match at token[13]=\"vining\", skipping",
+    "[local-stt]   no match at token[14]=\"airport\", skipping",
+    "[local-stt]   beam final[0]: score=5.538 pos=15 commands=[CKELLY/A30 CR34]",
+    "[local-stt]   beam final[1]: score=0.928 pos=15 commands=[CR34]",
+    "[local-stt]   beam final[2]: score=0.005 pos=15 commands=[CKELLY/A30]",
+    "[local-stt]   beam final[3]: score=-4.605 pos=15 commands=[]",
+    "[local-stt] ParseCommands: result=[CKELLY/A30 CR34] (avgConf=0.96)",
+    "[local-stt] ParseCommands: 15 tokens",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   matched command: \"CKELLY/A30\" [cross_fix_altitude] (pos=0, conf=0.98, consumed=4, isThen=false)",
+    "[local-stt]   no match at token[0]=\"cross\", skipping",
+    "[local-stt]   no match at token[4]=\"5\", skipping",
+    "[local-stt]   no match at token[1]=\"kelli\", skipping",
+    "[local-stt]   no match at token[5]=\"miles\", skipping",
+    "[local-stt]   found 'at {altitude}' pattern at position 2, triggering then",
+    "[local-stt]   no match at token[6]=\"south\", skipping",
+    "[local-stt]   no match at token[4]=\"5\", skipping",
+    "[local-stt]   no match at token[7]=\"of\", skipping",
+    "[local-stt]   no match at token[5]=\"miles\", skipping",
+    "[local-stt]   no match at token[8]=\"kelli\", skipping",
+    "[local-stt]   no match at token[6]=\"south\", skipping",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"in\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"in\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   matched command: \"CR34\" [cleared_approach] (pos=9, conf=0.94, consumed=6, isThen=false)",
+    "[local-stt]   no match at token[9]=\"cleared\", skipping",
+    "[local-stt]   no match at token[7]=\"of\", skipping",
+    "[local-stt]   no match at token[10]=\"straight\", skipping",
+    "[local-stt]   no match at token[8]=\"kelli\", skipping",
+    "[local-stt]   no match at token[11]=\"in\", skipping",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"in\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"in\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   matched command: \"CR34\" [cleared_approach] (pos=9, conf=0.94, consumed=6, isThen=true)",
+    "[local-stt]   no match at token[9]=\"cleared\", skipping",
+    "[local-stt]   no match at token[12]=\"approach\", skipping",
+    "[local-stt]   no match at token[10]=\"straight\", skipping",
+    "[local-stt]   no match at token[13]=\"vining\", skipping",
+    "[local-stt]   no match at token[11]=\"in\", skipping",
+    "[local-stt]   no match at token[14]=\"airport\", skipping",
+    "[local-stt]   no match at token[12]=\"approach\", skipping",
+    "[local-stt]   no match at token[13]=\"vining\", skipping",
+    "[local-stt]   no match at token[14]=\"airport\", skipping",
+    "[local-stt]   beam final[0]: score=5.538 pos=15 commands=[CKELLY/A30 CR34]",
+    "[local-stt]   beam final[1]: score=0.928 pos=15 commands=[CR34]",
+    "[local-stt]   beam final[2]: score=0.005 pos=15 commands=[CKELLY/A30]",
+    "[local-stt]   beam final[3]: score=-4.605 pos=15 commands=[]",
+    "[local-stt] ParseCommands: result=[CKELLY/A30 CR34] (avgConf=0.96)",
+    "[local-stt] callsign match: Callsign=\"N480US/T\" SpokenKey=\"B E thirty-six zero uniform sierra\" Conf=0.92 Consumed=4",
+    "[local-stt] aircraft context: State=\"arrival\" Altitude=3171 Fixes=3 Approaches=1 VisualApproaches=3 AssignedApproach=\"Visual Approach Runway 34\" LAHSORunways=[]",
+    "[local-stt]   fix: \"\" -\u003e \"4V4\"",
+    "[local-stt]   fix: \"Kelly\" -\u003e \"KELLY\"",
+    "[local-stt]   fix: \"Ruddy\" -\u003e \"RUDDY\"",
+    "[local-stt]   approach: \"RNAV (GPS) Runway 34\" -\u003e \"R34\"",
+    "[local-stt]   visual approach: \"visual runway three four\" -\u003e \"34\"",
+    "[local-stt]   visual approach: \"visual approach runway three four\" -\u003e \"34\"",
+    "[local-stt]   visual approach: \"visual three four\" -\u003e \"34\"",
+    "[local-stt] command tokens after disregard: 15",
+    "[local-stt]   token[0]: Text=\"cross\" Type=0 Value=-1",
+    "[local-stt]   token[1]: Text=\"kelli\" Type=0 Value=-1",
+    "[local-stt]   token[2]: Text=\"at\" Type=0 Value=-1",
+    "[local-stt]   token[3]: Text=\"30\" Type=2 Value=30",
+    "[local-stt]   token[4]: Text=\"5\" Type=1 Value=5",
+    "[local-stt]   token[5]: Text=\"miles\" Type=0 Value=-1",
+    "[local-stt]   token[6]: Text=\"south\" Type=0 Value=-1",
+    "[local-stt]   token[7]: Text=\"of\" Type=0 Value=-1",
+    "[local-stt]   token[8]: Text=\"kelli\" Type=0 Value=-1",
+    "[local-stt]   token[9]: Text=\"cleared\" Type=0 Value=-1",
+    "[local-stt]   token[10]: Text=\"straight\" Type=0 Value=-1",
+    "[local-stt]   token[11]: Text=\"in\" Type=0 Value=-1",
+    "[local-stt]   token[12]: Text=\"approach\" Type=0 Value=-1",
+    "[local-stt]   token[13]: Text=\"vining\" Type=0 Value=-1",
+    "[local-stt]   token[14]: Text=\"airport\" Type=0 Value=-1",
+    "[local-stt] ParseCommands: 15 tokens",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"kelli\" against 3 fixes",
+    "[local-stt]   extractFix: matched \"kelli\" -\u003e \"KELLY\" (fuzzy 0.92)",
+    "[local-stt]   matched command: \"CKELLY/A30\" [cross_fix_altitude] (pos=0, conf=0.98, consumed=4, isThen=false)",
+    "[local-stt]   no match at token[0]=\"cross\", skipping",
+    "[local-stt]   no match at token[4]=\"5\", skipping",
+    "[local-stt]   no match at token[1]=\"kelli\", skipping",
+    "[local-stt]   no match at token[5]=\"miles\", skipping",
+    "[local-stt]   found 'at {altitude}' pattern at position 2, triggering then",
+    "[local-stt]   no match at token[6]=\"south\", skipping",
+    "[local-stt]   no match at token[4]=\"5\", skipping",
+    "[local-stt]   no match at token[7]=\"of\", skipping",
+    "[local-stt]   no match at token[5]=\"miles\", skipping",
+    "[local-stt]   no match at token[8]=\"kelli\", skipping",
+    "[local-stt]   no match at token[6]=\"south\", skipping",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"in\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"in\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   matched command: \"CR34\" [cleared_approach] (pos=9, conf=0.94, consumed=6, isThen=false)",
+    "[local-stt]   no match at token[9]=\"cleared\", skipping",
+    "[local-stt]   no match at token[7]=\"of\", skipping",
+    "[local-stt]   no match at token[10]=\"straight\", skipping",
+    "[local-stt]   no match at token[8]=\"kelli\", skipping",
+    "[local-stt]   no match at token[11]=\"in\", skipping",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"in\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"in\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   extractApproach: single candidate with 'approach' keyword -\u003e \"R34\"",
+    "[local-stt]   matched command: \"CR34\" [cleared_approach] (pos=9, conf=0.94, consumed=6, isThen=true)",
+    "[local-stt]   no match at token[9]=\"cleared\", skipping",
+    "[local-stt]   no match at token[12]=\"approach\", skipping",
+    "[local-stt]   no match at token[10]=\"straight\", skipping",
+    "[local-stt]   no match at token[13]=\"vining\", skipping",
+    "[local-stt]   no match at token[11]=\"in\", skipping",
+    "[local-stt]   no match at token[14]=\"airport\", skipping",
+    "[local-stt]   no match at token[12]=\"approach\", skipping",
+    "[local-stt]   no match at token[13]=\"vining\", skipping",
+    "[local-stt]   no match at token[14]=\"airport\", skipping",
+    "[local-stt]   beam final[0]: score=5.538 pos=15 commands=[CKELLY/A30 CR34]",
+    "[local-stt]   beam final[1]: score=0.928 pos=15 commands=[CR34]",
+    "[local-stt]   beam final[2]: score=0.005 pos=15 commands=[CKELLY/A30]",
+    "[local-stt]   beam final[3]: score=-4.605 pos=15 commands=[]",
+    "[local-stt] ParseCommands: result=[CKELLY/A30 CR34] (avgConf=0.96)",
+    "[local-stt] parsed commands: [CKELLY/A30 CR34] (conf=0.96, kinds=1)",
+    "[local-stt] validated commands: [CKELLY/A30 CR34] (conf=1.00)",
+    "[local-stt] === DecodeTranscript END: \"N480US/T CKELLY/A30 CR34\" (conf=0.88, time=31.0278ms) ==="
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "time": "2026-11-14T05:17:55.266664116Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "callstack": [
+    "manager.go:1057:/server.(*SimManager).ReportSTTLog",
+    "value.go:586:reflect.Value.call",
+    "value.go:369:reflect.Value.Call",
+    "server.go:383:net/rpc.(*service).call",
+    "asm_amd64.s:1771:runtime.goexit"
+  ],
+  "transcript": "Stata Six Zero Nine Five miles from Mera turn right heading one six zero maintain two thousand and to establish one localizer cleared straight to nine west turn right one nine right approach",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, zulu, tango, information, Rays three, Matty six, Bullfrog three, Dormer three, Bay-po two, Lizard, Zaplin, Uflix, Jetstream, cobox, Zadsa, Darbs, one niner right, one niner left, one four, runway, r-nav, I L S, WestJet one 10, Southwest 89 zero one, Southwest six zero niner, Southwest two 98, Spirit Wings 77 18, Spirit Wings 52 55, embraer phenom one hundred six pahpah hotel, phenom one hundred six pahpah hotel, november four five six pahpah hotel, Frontier Flight 95 zero three, SARASOTA, Camjo, Jambob, spring, Fadi, Fruit, Wilon, Lisa F, Mera, Pomse, Pistol, Frugal, Ecake, Guzda, ST PETERSBURG, Bucks, Dormer, Pasoy, Baypo, Tampa International Airport, sykes, Sarasota Bradenton International Airport, Finki",
+  "whisper_duration_ms": 465.507,
+  "audio_duration_ms": 8648,
+  "processor": "GPU: NVIDIA GeForce RTX 3080 (10267MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "SWA609",
+  "command": "R160 A20 CSII9R",
+  "stt_aircraft": {
+    "Frontier Flight 95 zero three": {
+      "Callsign": "FFT9503",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Baypo": "BAYPO",
+        "Camjo": "CAMJO",
+        "Ecake": "ECAKE",
+        "Finki": "FINKI",
+        "Tampa": "KTPA",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "SID": "BAYPO2",
+      "Route": [
+        "FINKI",
+        "BAYPO",
+        "ECAKE",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "HEPAR",
+        "TEEEM",
+        "BLAAN",
+        "BWAGS",
+        "EFFAY",
+        "WNGUD",
+        "POLYY",
+        "RAANE",
+        "OGRAE",
+        "PEETT",
+        "BBDOL",
+        "KPHL"
+      ],
+      "Altitude": 7832,
+      "Heading": 19,
+      "Speed": 298,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Southwest 89 zero one": {
+      "Callsign": "SWA8901",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Guzda": "GUZDA",
+        "Lisa F": "LISAF",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "BLFRG3",
+      "Route": [
+        "GUZDA",
+        "LISAF",
+        "KTPA"
+      ],
+      "Altitude": 7382,
+      "Heading": 5,
+      "Speed": 295,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest six zero niner": {
+      "Callsign": "SWA609",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Fadi": "FADDI",
+        "Jambob": "JMBOB",
+        "Mera": "MERRA",
+        "ST PETERSBURG": "PIE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "KTPA"
+      ],
+      "Altitude": 3796,
+      "Heading": 90,
+      "Speed": 237,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 90,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest two 98": {
+      "Callsign": "SWA298",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "STAR": "MAATY6",
+      "Route": [
+        "KTPA"
+      ],
+      "Altitude": 8584,
+      "Heading": 144,
+      "Speed": 287,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Spirit Wings 52 55": {
+      "Callsign": "NKS5255",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Dormer": "DORMR",
+        "Fruit": "FROOT",
+        "Pistol": "PSTOL",
+        "Tampa": "KTPA",
+        "sykes": "SYKES"
+      },
+      "SID": "DORMR3",
+      "Route": [
+        "SYKES",
+        "DORMR",
+        "PSTOL",
+        "FROOT",
+        "ROZZI",
+        "NAITE",
+        "REDFN",
+        "FATSO",
+        "HRV",
+        "PEBBY",
+        "AEX",
+        "PNUTS",
+        "KDFW"
+      ],
+      "Altitude": 5959,
+      "Heading": 246,
+      "Speed": 268,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Spirit Wings 77 18": {
+      "Callsign": "NKS7718",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "BLFRG3",
+      "Route": [
+        "KTPA"
+      ],
+      "Altitude": 3000,
+      "Heading": 239,
+      "Speed": 212,
+      "AssignedAltitude": 4000,
+      "AssignedHeading": 220,
+      "State": "cleared approach",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "WestJet one 10": {
+      "Callsign": "WJA110",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Baypo": "BAYPO",
+        "Camjo": "CAMJO",
+        "Ecake": "ECAKE",
+        "Tampa": "KTPA",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "SID": "BAYPO2",
+      "Route": [
+        "BAYPO",
+        "ECAKE",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "HEPAR",
+        "TEEEM",
+        "BLAAN",
+        "EMCET",
+        "RYCKI",
+        "LUNDD",
+        "ILLSA",
+        "EWESS",
+        "RICCS",
+        "OXMAN",
+        "CYYZ"
+      ],
+      "Altitude": 12000,
+      "Heading": 3,
+      "Speed": 361,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "J30"
+    },
+    "embraer phenom one hundred six pahpah hotel": {
+      "Callsign": "N456PH/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Frugal": "FRUGL",
+        "Pasoy": "PASOE",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "PASOE",
+        "FRUGL",
+        "KSRQ"
+      ],
+      "Altitude": 5790,
+      "Heading": 142,
+      "Speed": 276,
+      "State": "cleared approach",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "november four five six pahpah hotel": {
+      "Callsign": "N456PH",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Frugal": "FRUGL",
+        "Pasoy": "PASOE",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "PASOE",
+        "FRUGL",
+        "KSRQ"
+      ],
+      "Altitude": 5790,
+      "Heading": 142,
+      "Speed": 276,
+      "State": "cleared approach",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "phenom one hundred six pahpah hotel": {
+      "Callsign": "N456PH/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Frugal": "FRUGL",
+        "Pasoy": "PASOE",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "PASOE",
+        "FRUGL",
+        "KSRQ"
+      ],
+      "Altitude": 5790,
+      "Heading": 142,
+      "Speed": 276,
+      "State": "cleared approach",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Stata Six Zero Nine Five miles from Mera turn right heading one six zero maintain two thousand and to establish one localizer cleared straight to nine west turn right one nine right approach\"",
+    "[local-stt] normalized words: [stata 6 0 9 5 miles from mera turn right heading 1 6 0 maintain 2 thousand and to establish 1 localizer cleared straight to 9 west turn right 1 9 right approach]",
+    "[local-stt] tokens: 27",
+    "[local-stt]   token[0]: Text=\"stata\" Type=0 Value=-1",
+    "[local-stt]   token[1]: Text=\"609\" Type=1 Value=609",
+    "[local-stt]   token[2]: Text=\"5\" Type=1 Value=5",
+    "[local-stt]   token[3]: Text=\"miles\" Type=0 Value=-1",
+    "[local-stt]   token[4]: Text=\"from\" Type=0 Value=-1",
+    "[local-stt]   token[5]: Text=\"mera\" Type=0 Value=-1",
+    "[local-stt]   token[6]: Text=\"turn\" Type=0 Value=-1",
+    "[local-stt]   token[7]: Text=\"right\" Type=0 Value=-1",
+    "[local-stt]   token[8]: Text=\"heading\" Type=0 Value=-1",
+    "[local-stt]   token[9]: Text=\"160\" Type=1 Value=160",
+    "[local-stt]   token[10]: Text=\"maintain\" Type=0 Value=-1",
+    "[local-stt]   token[11]: Text=\"20\" Type=2 Value=20",
+    "[local-stt]   token[12]: Text=\"and\" Type=0 Value=-1",
+    "[local-stt]   token[13]: Text=\"to\" Type=0 Value=-1",
+    "[local-stt]   token[14]: Text=\"establish\" Type=0 Value=-1",
+    "[local-stt]   token[15]: Text=\"1\" Type=1 Value=1",
+    "[local-stt]   token[16]: Text=\"localizer\" Type=0 Value=-1",
+    "[local-stt]   token[17]: Text=\"cleared\" Type=0 Value=-1",
+    "[local-stt]   token[18]: Text=\"straight\" Type=0 Value=-1",
+    "[local-stt]   token[19]: Text=\"to\" Type=0 Value=-1",
+    "[local-stt]   token[20]: Text=\"9\" Type=1 Value=9",
+    "[local-stt]   token[21]: Text=\"west\" Type=0 Value=-1",
+    "[local-stt]   token[22]: Text=\"turn\" Type=0 Value=-1",
+    "[local-stt]   token[23]: Text=\"right\" Type=0 Value=-1",
+    "[local-stt]   token[24]: Text=\"19\" Type=1 Value=19",
+    "[local-stt]   token[25]: Text=\"right\" Type=0 Value=-1",
+    "[local-stt]   token[26]: Text=\"approach\" Type=0 Value=-1",
+    "[local-stt] MatchCallsign: 27 tokens, 10 aircraft",
+    "[local-stt] matchCallsignWithPatterns: 27 tokens, 10 aircraft",
+    "[local-stt]   pattern \"exact_phrase\": no results",
+    "[local-stt]   pattern \"ga_suffix\": no results",
+    "[local-stt]   pattern \"airline_flight\": 1 results",
+    "[local-stt]     result 0: \"Southwest six zero niner\" (airline=0.587, flight=0.942, skip=0)",
+    "[local-stt]     pattern \"airline_flight\": selected \"Southwest six zero niner\" (airline=0.59, flight=0.94, skip=0)",
+    "[local-stt]   pattern \"airline_only\": 10 results",
+    "[local-stt]     result 0: \"Southwest six zero niner\" (airline=0.587, flight=0.000, skip=0)",
+    "[local-stt]     result 1: \"Southwest 89 zero one\" (airline=0.587, flight=0.000, skip=0)",
+    "[local-stt]     result 2: \"Southwest two 98\" (airline=0.587, flight=0.000, skip=0)",
+    "[local-stt]     result 3: \"WestJet one 10\" (airline=0.562, flight=0.000, skip=0)",
+    "[local-stt]     result 4: \"Frontier Flight 95 zero three\" (airline=0.442, flight=0.000, skip=0)",
+    "[local-stt]     pattern \"airline_only\": selected \"Southwest two 98\" (airline=0.59, flight=0.00, skip=0)",
+    "[local-stt]     pattern \"airline_only\": scoring rejected \"Southwest two 98\"",
+    "[local-stt]   pattern \"ga_november\": no results",
+    "[local-stt]   pattern \"fused_phrase\": no results",
+    "[local-stt]   pattern \"flight_only\": 2 results",
+    "[local-stt]     result 0: \"Southwest six zero niner\" (airline=0.500, flight=0.650, skip=0)",
+    "[local-stt]     result 1: \"Southwest six zero niner\" (airline=0.500, flight=0.650, skip=1)",
+    "[local-stt]     pattern \"flight_only\": selected \"Southwest six zero niner\" (airline=0.50, flight=0.65, skip=0)",
+    "[local-stt]   best callsign candidate: \"SWA609\" (conf=0.91, consumed=3, addressingForm=0, spokenKey=\"Southwest six zero niner\"; 1 candidates)",
+    "[local-stt] callsign match: Callsign=\"SWA609\" SpokenKey=\"Southwest six zero niner\" Conf=0.91 Consumed=3",
+    "[local-stt] aircraft context: State=\"arrival\" Altitude=3796 Fixes=5 Approaches=4 VisualApproaches=6 AssignedApproach=\"ILS Runway 19R\" LAHSORunways=[10 28 10 28]",
+    "[local-stt]   fix: \"Fadi\" -\u003e \"FADDI\"",
+    "[local-stt]   fix: \"Jambob\" -\u003e \"JMBOB\"",
+    "[local-stt]   fix: \"Tampa\" -\u003e \"KTPA\"",
+    "[local-stt]   fix: \"ST PETERSBURG\" -\u003e \"PIE\"",
+    "[local-stt]   fix: \"Mera\" -\u003e \"MERRA\"",
+    "[local-stt]   approach: \"RNAV Runway 19L\" -\u003e \"R9L\"",
+    "[local-stt]   approach: \"ILS Runway 19L\" -\u003e \"I9L\"",
+    "[local-stt]   approach: \"ILS Runway 19R\" -\u003e \"I9R\"",
+    "[local-stt]   approach: \"RNAV Runway 19R\" -\u003e \"R9R\"",
+    "[local-stt]   visual approach: \"visual approach runway one niner right\" -\u003e \"19R\"",
+    "[local-stt]   visual approach: \"visual one niner right\" -\u003e \"19R\"",
+    "[local-stt]   visual approach: \"visual runway one niner left\" -\u003e \"19L\"",
+    "[local-stt]   visual approach: \"visual approach runway one niner left\" -\u003e \"19L\"",
+    "[local-stt]   visual approach: \"visual one niner left\" -\u003e \"19L\"",
+    "[local-stt]   visual approach: \"visual runway one niner right\" -\u003e \"19R\"",
+    "[local-stt] command tokens after disregard: 24",
+    "[local-stt]   token[0]: Text=\"miles\" Type=0 Value=-1",
+    "[local-stt]   token[1]: Text=\"from\" Type=0 Value=-1",
+    "[local-stt]   token[2]: Text=\"mera\" Type=0 Value=-1",
+    "[local-stt]   token[3]: Text=\"turn\" Type=0 Value=-1",
+    "[local-stt]   token[4]: Text=\"right\" Type=0 Value=-1",
+    "[local-stt]   token[5]: Text=\"heading\" Type=0 Value=-1",
+    "[local-stt]   token[6]: Text=\"160\" Type=1 Value=160",
+    "[local-stt]   token[7]: Text=\"maintain\" Type=0 Value=-1",
+    "[local-stt]   token[8]: Text=\"20\" Type=2 Value=20",
+    "[local-stt]   token[9]: Text=\"and\" Type=0 Value=-1",
+    "[local-stt]   token[10]: Text=\"to\" Type=0 Value=-1",
+    "[local-stt]   token[11]: Text=\"establish\" Type=0 Value=-1",
+    "[local-stt]   token[12]: Text=\"1\" Type=1 Value=1",
+    "[local-stt]   token[13]: Text=\"localizer\" Type=0 Value=-1",
+    "[local-stt]   token[14]: Text=\"cleared\" Type=0 Value=-1",
+    "[local-stt]   token[15]: Text=\"straight\" Type=0 Value=-1",
+    "[local-stt]   token[16]: Text=\"to\" Type=0 Value=-1",
+    "[local-stt]   token[17]: Text=\"9\" Type=1 Value=9",
+    "[local-stt]   token[18]: Text=\"west\" Type=0 Value=-1",
+    "[local-stt]   token[19]: Text=\"turn\" Type=0 Value=-1",
+    "[local-stt]   token[20]: Text=\"right\" Type=0 Value=-1",
+    "[local-stt]   token[21]: Text=\"19\" Type=1 Value=19",
+    "[local-stt]   token[22]: Text=\"right\" Type=0 Value=-1",
+    "[local-stt]   token[23]: Text=\"approach\" Type=0 Value=-1",
+    "[local-stt] ParseCommands: 24 tokens",
+    "[local-stt]   no match at token[0]=\"miles\", skipping",
+    "[local-stt]   matched command: \"\" [acknowledgment] (pos=1, conf=0.85, consumed=1, isThen=false)",
+    "[local-stt]   no match at token[1]=\"from\", skipping",
+    "[local-stt]   no match at token[2]=\"mera\", skipping",
+    "[local-stt]   no match at token[2]=\"mera\", skipping",
+    "[local-stt]   matched command: \"R160\" [turn_right_heading] (pos=3, conf=1.00, consumed=4, isThen=false)",
+    "[local-stt]   no match at token[3]=\"turn\", skipping",
+    "[local-stt]   matched command: \"R160\" [turn_right_heading] (pos=3, conf=1.00, consumed=4, isThen=false)",
+    "[local-stt]   no match at token[3]=\"turn\", skipping",
+    "[local-stt]   matched command: \"A20\" [maintain_altitude] (pos=7, conf=1.00, consumed=2, isThen=false)",
+    "[local-stt]   no match at token[7]=\"maintain\", skipping",
+    "[local-stt]   matched command: \"A20\" [maintain_altitude] (pos=7, conf=1.00, consumed=2, isThen=false)",
+    "[local-stt]   no match at token[7]=\"maintain\", skipping",
+    "[local-stt]   matched command: \"R160\" [turn_right_heading] (pos=4, conf=1.00, consumed=3, isThen=false)",
+    "[local-stt]   no match at token[4]=\"right\", skipping",
+    "[local-stt]   matched command: \"R160\" [turn_right_heading] (pos=4, conf=1.00, consumed=3, isThen=false)",
+    "[local-stt]   no match at token[4]=\"right\", skipping",
+    "[local-stt]   skipping filler word: \"and\"",
+    "[local-stt]   skipping filler word: \"and\"",
+    "[local-stt]   matched command: \"A20\" [standalone_altitude] (pos=8, conf=1.00, consumed=1, isThen=false)",
+    "[local-stt]   no match at token[8]=\"20\", skipping",
+    "[local-stt]   matched command: \"A20\" [maintain_altitude] (pos=7, conf=1.00, consumed=2, isThen=false)",
+    "[local-stt]   no match at token[7]=\"maintain\", skipping",
+    "[local-stt]   skipping filler word: \"to\"",
+    "[local-stt]   skipping filler word: \"to\"",
+    "[local-stt]   skipping filler word: \"and\"",
+    "[local-stt]   skipping filler word: \"and\"",
+    "[local-stt]   no match at token[11]=\"establish\", skipping",
+    "[local-stt]   no match at token[11]=\"establish\", skipping",
+    "[local-stt]   skipping filler word: \"to\"",
+    "[local-stt]   skipping filler word: \"to\"",
+    "[local-stt]   no match at token[12]=\"1\", skipping",
+    "[local-stt]   no match at token[12]=\"1\", skipping",
+    "[local-stt]   no match at token[11]=\"establish\", skipping",
+    "[local-stt]   no match at token[11]=\"establish\", skipping",
+    "[local-stt]   matched command: \"I\" [standalone_localizer] (pos=13, conf=1.00, consumed=1, isThen=false)",
+    "[local-stt]   no match at token[13]=\"localizer\", skipping",
+    "[local-stt]   matched command: \"I\" [standalone_localizer] (pos=13, conf=1.00, consumed=1, isThen=false)",
+    "[local-stt]   no match at token[13]=\"localizer\", skipping",
+    "[local-stt]   no match at token[12]=\"1\", skipping",
+    "[local-stt]   no match at token[12]=\"1\", skipping",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 5 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"9\" against 5 fixes",
+    "[local-stt]   extractFix: no match found for \"9\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"west\" against 5 fixes",
+    "[local-stt]   extractFix: no match found for \"west\"",
+    "[local-stt]   matchGarbledApproach: digits=\"9\" dir=- variant=\"\" -\u003e \"I9R\" (score=4.3)",
+    "[local-stt]   extractApproach: runway match, low score (0.49), using assigned approach \"I9R\"",
+    "[local-stt]   extractApproach: runway match with type disambiguation \"one niner right\" -\u003e \"I9R\" (score=0.49)",
+    "[local-stt]   matched command: \"CI9R\" [cleared_approach] (pos=14, conf=0.94, consumed=5, isThen=false)",
+    "[local-stt]   matched command: \"CSII9R\" [cleared_straight_in] (pos=14, conf=0.90, consumed=9, isThen=false)",
+    "[local-stt]   no match at token[14]=\"cleared\", skipping",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 5 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"9\" against 5 fixes",
+    "[local-stt]   extractFix: no match found for \"9\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"west\" against 5 fixes",
+    "[local-stt]   extractFix: no match found for \"west\"",
+    "[local-stt]   matchGarbledApproach: digits=\"9\" dir=- variant=\"\" -\u003e \"I9R\" (score=4.3)",
+    "[local-stt]   extractApproach: runway match, low score (0.49), using assigned approach \"I9R\"",
+    "[local-stt]   extractApproach: runway match with type disambiguation \"one niner right\" -\u003e \"I9R\" (score=0.49)",
+    "[local-stt]   matched command: \"CI9R\" [cleared_approach] (pos=14, conf=0.94, consumed=5, isThen=false)",
+    "[local-stt]   matched command: \"CSII9R\" [cleared_straight_in] (pos=14, conf=0.90, consumed=9, isThen=false)",
+    "[local-stt]   no match at token[14]=\"cleared\", skipping",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 5 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"9\" against 5 fixes",
+    "[local-stt]   extractFix: no match found for \"9\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"west\" against 5 fixes",
+    "[local-stt]   extractFix: no match found for \"west\"",
+    "[local-stt]   matchGarbledApproach: digits=\"9\" dir=- variant=\"\" -\u003e \"I9R\" (score=4.3)",
+    "[local-stt]   extractApproach: runway match, low score (0.49), using assigned approach \"I9R\"",
+    "[local-stt]   extractApproach: runway match with type disambiguation \"one niner right\" -\u003e \"I9R\" (score=0.49)",
+    "[local-stt]   matched command: \"CI9R\" [cleared_approach] (pos=14, conf=0.94, consumed=5, isThen=false)",
+    "[local-stt]   matched command: \"CSII9R\" [cleared_straight_in] (pos=14, conf=0.90, consumed=9, isThen=false)",
+    "[local-stt]   no match at token[14]=\"cleared\", skipping",
+    "[local-stt]   matched command: \"I\" [standalone_localizer] (pos=13, conf=1.00, consumed=1, isThen=false)",
+    "[local-stt]   no match at token[13]=\"localizer\", skipping",
+    "[local-stt]   no match at token[23]=\"approach\", skipping",
+    "[local-stt]   matched command: \"T20R\" [turn_degrees] (pos=19, conf=0.89, consumed=5, isThen=false)",
+    "[local-stt]   matched command: \"R190\" [turn_right_only] (pos=19, conf=1.00, consumed=3, isThen=false)",
+    "[local-stt]   no match at token[19]=\"turn\", skipping",
+    "[local-stt]   no match at token[23]=\"approach\", skipping",
+    "[local-stt]   no match at token[23]=\"approach\", skipping",
+    "[local-stt]   no match at token[22]=\"right\", skipping",
+    "[local-stt]   no match at token[23]=\"approach\", skipping",
+    "[local-stt]   beam final[0]: score=9.713 pos=24 commands=[R160 A20 I CI9R T20R]",
+    "[local-stt]   beam final[1]: score=9.010 pos=24 commands=[R160 A20 I CI9R R190]",
+    "[local-stt]   beam final[2]: score=8.477 pos=24 commands=[R160 A20 I CSII9R]",
+    "[local-stt]   beam final[3]: score=5.739 pos=24 commands=[R160 A20 I CSII9R]",
+    "[local-stt] ParseCommands: result=[R160 A20 I CI9R T20R] (avgConf=0.97)",
+    "[local-stt] parsed commands: [R160 A20 I CI9R T20R] (conf=0.97, kinds=10001)",
+    "[local-stt] validated commands: [R160 A20 CI9R T20R] (conf=0.80)",
+    "[local-stt] === DecodeTranscript END: \"SWA609 R160 A20 CI9R T20R\" (conf=0.70, time=16.6276ms) ==="
+  ]
+}

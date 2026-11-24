@@ -1,0 +1,1045 @@
+{
+  "time": "2026-11-10T23:52:47.176386002Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "callstack": [
+    "manager.go:1057:/server.(*SimManager).ReportSTTLog",
+    "value.go:586:reflect.Value.call",
+    "value.go:369:reflect.Value.Call",
+    "server.go:383:net/rpc.(*service).call",
+    "asm_amd64.s:1771:runtime.goexit"
+  ],
+  "transcript": "Beset Jet Fifty Three Twenty One cleared straight in runway one three",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, yankee, romeo, quebec, kilo, information, Rays three, Matty six, Lubber four, Bullfrog three, Bay-po two, Lizard, Zaplin, Uflix, cobox, Zadsa, wipso, Zepum, Darbs, Detse, Donhu, one eight, two seven, one three, one niner right, one niner left, one four, runway, r-nav, I L S, Southwest 87 60, Southwest six 97, Southwest 58 82, Reach two zero eight, piper cherokee four tango zulu, cherokee four tango zulu, november niner four four tango zulu, citation five pahpah hotel, november eight seven five pahpah hotel, embraer phenom one hundred six zulu zulu, phenom one hundred six zulu zulu, november five six six zulu zulu, H-A four twenty Honda-jet one juliet x-ray, Honda-jet one juliet x-ray, november three zero one juliet x-ray, Frontier Flight one 77, ExecJet 53 21, Delta 59 41, Bucks, Ozime, SARASOTA, Jambob, Lisa F, Frugal, spring, Fadi, Guzda, Ignac, Pasoy, slop, Wilon, Mera, Jetstream, Azbog, Rooker, jivga, Ecake, Raise, Deside, Pabi, Ruthie, Zebon, ST PETERSBURG, Matty, Fovta, Baypo, scurf, Brooksville–Tampa Bay Regional Airport, Sarasota Bradenton International Airport, St. Petersburg Clearwater International Airport, Tampa International Airport, Venice Municipal Airport, Finki",
+  "whisper_duration_ms": 231.992,
+  "audio_duration_ms": 3144,
+  "processor": "GPU: NVIDIA GeForce RTX 5060 Laptop GPU (7899MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "EJA5321",
+  "command": "CSIR13",
+  "stt_aircraft": {
+    "Delta 59 41": {
+      "Callsign": "DAL5941",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Baypo": "BAYPO",
+        "Camjo": "CAMJO",
+        "Ecake": "ECAKE",
+        "Finki": "FINKI",
+        "Tampa": "KTPA",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "SID": "BAYPO2",
+      "Route": [
+        "FINKI",
+        "BAYPO",
+        "ECAKE",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "HEPAR",
+        "TEEEM",
+        "RIELE",
+        "PANDY",
+        "RAYVO",
+        "SESUE",
+        "BUMMA",
+        "YURCK",
+        "JOHAR",
+        "TINKK",
+        "DFENC",
+        "SAWED",
+        "RADDS",
+        "SIE",
+        "KJFK"
+      ],
+      "Altitude": 4290,
+      "Heading": 280,
+      "Speed": 220,
+      "AssignedHeading": 280,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "ExecJet 53 21": {
+      "Callsign": "EJA5321",
+      "LastAddressed": true,
+      "AircraftType": "GLEX",
+      "Fixes": {
+        "Fovta": "FOVTA",
+        "Venice Municipal": "KVNC",
+        "jivga": "JIVGA"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 13": "R13"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one three": "13",
+        "visual one three": "13",
+        "visual runway one three": "13"
+      },
+      "ApproachFixes": {
+        "R13": {
+          "Fovta": "FOVTA",
+          "jivga": "JIVGA"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 13",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "FOVTA",
+        "JIVGA",
+        "KVNC"
+      ],
+      "Altitude": 4876,
+      "Heading": 150,
+      "Speed": 273,
+      "AssignedAltitude": 5000,
+      "State": "cleared approach",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "Frontier Flight one 77": {
+      "Callsign": "FFT177",
+      "AircraftType": "WI9R",
+      "Fixes": {
+        "Fadi": "FADDI",
+        "Jambob": "JMBOB",
+        "Matty": "MAATY",
+        "Mera": "MERRA",
+        "Rooker": "ROOKR",
+        "ST PETERSBURG": "PIE",
+        "Tampa": "KTPA",
+        "slop": "SCLOP"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "STAR": "MAATY6",
+      "Route": [
+        "MAATY",
+        "ROOKR",
+        "SCLOP",
+        "KTPA"
+      ],
+      "Altitude": 6276,
+      "Heading": 90,
+      "Speed": 291,
+      "AssignedAltitude": 5000,
+      "AssignedHeading": 90,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "H-A four twenty Honda-jet one juliet x-ray": {
+      "Callsign": "N301JX/T",
+      "AircraftType": "HDJT",
+      "Fixes": {
+        "Clearwater": "KPIE",
+        "ST PETERSBURG": "PIE",
+        "Venice Municipal": "KVNC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "RNAV Runway 18": "R18"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual one eight": "18",
+        "visual runway one eight": "18"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Capok": "CAPOK",
+          "Darbs": "DARBS",
+          "ST PETERSBURG": "PIE",
+          "Zepum": "ZEPUM",
+          "wipso": "WIPSO"
+        },
+        "R18": {
+          "Detse": "DETSE",
+          "Donhu": "DONHU",
+          "ST PETERSBURG": "PIE",
+          "Sound": "SAUND",
+          "Wigus": "WIGUS"
+        }
+      },
+      "Route": [
+        "PIE",
+        "KPIE"
+      ],
+      "Altitude": 2000,
+      "Heading": 140,
+      "Speed": 263,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "Honda-jet one juliet x-ray": {
+      "Callsign": "N301JX/T",
+      "AircraftType": "HDJT",
+      "Fixes": {
+        "Clearwater": "KPIE",
+        "ST PETERSBURG": "PIE",
+        "Venice Municipal": "KVNC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "RNAV Runway 18": "R18"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual one eight": "18",
+        "visual runway one eight": "18"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Capok": "CAPOK",
+          "Darbs": "DARBS",
+          "ST PETERSBURG": "PIE",
+          "Zepum": "ZEPUM",
+          "wipso": "WIPSO"
+        },
+        "R18": {
+          "Detse": "DETSE",
+          "Donhu": "DONHU",
+          "ST PETERSBURG": "PIE",
+          "Sound": "SAUND",
+          "Wigus": "WIGUS"
+        }
+      },
+      "Route": [
+        "PIE",
+        "KPIE"
+      ],
+      "Altitude": 2000,
+      "Heading": 140,
+      "Speed": 263,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "Reach two zero eight": {
+      "Callsign": "RCH208",
+      "AircraftType": "C130",
+      "Fixes": {
+        "MacDill Air Force Base": "KMCF",
+        "scurf": "SCURF"
+      },
+      "Route": [
+        "SCURF",
+        "KHST"
+      ],
+      "Altitude": 2445,
+      "Heading": 98,
+      "Speed": 257,
+      "AssignedAltitude": 10000,
+      "AssignedHeading": 80,
+      "State": "departure",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M"
+    },
+    "Southwest 58 82": {
+      "Callsign": "SWA5882",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Deside": "DSIDE",
+        "Guzda": "GUZDA",
+        "Jetstream": "JSTRM",
+        "Lisa F": "LISAF",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "BLFRG3",
+      "Route": [
+        "DSIDE",
+        "JSTRM",
+        "GUZDA",
+        "LISAF",
+        "KTPA"
+      ],
+      "Altitude": 5543,
+      "Heading": 10,
+      "Speed": 274,
+      "AssignedAltitude": 5000,
+      "AssignedHeading": 10,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest 87 60": {
+      "Callsign": "SWA8760",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Raise": "RAYZZ",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "STAR": "RAYZZ3",
+      "Route": [
+        "RAYZZ",
+        "KTPA"
+      ],
+      "Altitude": 13109,
+      "Heading": 87,
+      "Speed": 323,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest six 97": {
+      "Callsign": "SWA697",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Fadi": "FADDI",
+        "Jambob": "JMBOB",
+        "Mera": "MERRA",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "MERRA",
+        "FADDI",
+        "JMBOB",
+        "KTPA"
+      ],
+      "Altitude": 3000,
+      "Heading": 165,
+      "Speed": 266,
+      "AssignedAltitude": 5000,
+      "State": "cleared approach",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "cherokee four tango zulu": {
+      "Callsign": "N944TZ/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Azbog": "AZBOG",
+        "Brooksville–Tampa Bay": "KBKV",
+        "Ignac": "IGNAQ",
+        "Kissimmee Gateway": "KISM",
+        "Pabi": "PABBI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "R27": {
+          "Azbog": "AZBOG",
+          "Ignac": "IGNAQ",
+          "Ozime": "OZIME",
+          "Pabi": "PABBI"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 27",
+      "Route": [
+        "PABBI",
+        "AZBOG",
+        "IGNAQ",
+        "KBKV"
+      ],
+      "Altitude": 6000,
+      "Heading": 340,
+      "Speed": 118,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "3",
+        "21"
+      ]
+    },
+    "citation five pahpah hotel": {
+      "Callsign": "N875PH/T",
+      "AircraftType": "C550",
+      "Fixes": {
+        "Frugal": "FRUGL",
+        "Kissimmee Gateway": "KISM",
+        "Pasoy": "PASOE",
+        "Ruthie": "RUTAE",
+        "SARASOTA": "SRQ",
+        "ST PETERSBURG": "PIE",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "STAR": "LUBBR4",
+      "Route": [
+        "RUTAE",
+        "KSRQ"
+      ],
+      "Altitude": 2600,
+      "Heading": 150,
+      "Speed": 264,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 150,
+      "State": "cleared approach",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "embraer phenom one hundred six zulu zulu": {
+      "Callsign": "N566ZZ/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Daytona": "KDAB",
+        "Daytona Beach": "KDAB",
+        "Sarasota": "KSRQ",
+        "Zebon": "ZEBON"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "STAR": "LUBBR4",
+      "Route": [
+        "ZEBON",
+        "KSRQ"
+      ],
+      "Altitude": 12000,
+      "Heading": 180,
+      "Speed": 305,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "november eight seven five pahpah hotel": {
+      "Callsign": "N875PH",
+      "AircraftType": "C550",
+      "Fixes": {
+        "Frugal": "FRUGL",
+        "Kissimmee Gateway": "KISM",
+        "Pasoy": "PASOE",
+        "Ruthie": "RUTAE",
+        "SARASOTA": "SRQ",
+        "ST PETERSBURG": "PIE",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "STAR": "LUBBR4",
+      "Route": [
+        "RUTAE",
+        "KSRQ"
+      ],
+      "Altitude": 2600,
+      "Heading": 150,
+      "Speed": 264,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 150,
+      "State": "cleared approach",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "november five six six zulu zulu": {
+      "Callsign": "N566ZZ",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Daytona": "KDAB",
+        "Daytona Beach": "KDAB",
+        "Sarasota": "KSRQ",
+        "Zebon": "ZEBON"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "STAR": "LUBBR4",
+      "Route": [
+        "ZEBON",
+        "KSRQ"
+      ],
+      "Altitude": 12000,
+      "Heading": 180,
+      "Speed": 305,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "november niner four four tango zulu": {
+      "Callsign": "N944TZ",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Azbog": "AZBOG",
+        "Brooksville–Tampa Bay": "KBKV",
+        "Ignac": "IGNAQ",
+        "Kissimmee Gateway": "KISM",
+        "Pabi": "PABBI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "R27": {
+          "Azbog": "AZBOG",
+          "Ignac": "IGNAQ",
+          "Ozime": "OZIME",
+          "Pabi": "PABBI"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 27",
+      "Route": [
+        "PABBI",
+        "AZBOG",
+        "IGNAQ",
+        "KBKV"
+      ],
+      "Altitude": 6000,
+      "Heading": 340,
+      "Speed": 118,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "3",
+        "21"
+      ]
+    },
+    "november three zero one juliet x-ray": {
+      "Callsign": "N301JX",
+      "AircraftType": "HDJT",
+      "Fixes": {
+        "Clearwater": "KPIE",
+        "ST PETERSBURG": "PIE",
+        "Venice Municipal": "KVNC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "RNAV Runway 18": "R18"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual one eight": "18",
+        "visual runway one eight": "18"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Capok": "CAPOK",
+          "Darbs": "DARBS",
+          "ST PETERSBURG": "PIE",
+          "Zepum": "ZEPUM",
+          "wipso": "WIPSO"
+        },
+        "R18": {
+          "Detse": "DETSE",
+          "Donhu": "DONHU",
+          "ST PETERSBURG": "PIE",
+          "Sound": "SAUND",
+          "Wigus": "WIGUS"
+        }
+      },
+      "Route": [
+        "PIE",
+        "KPIE"
+      ],
+      "Altitude": 2000,
+      "Heading": 140,
+      "Speed": 263,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "phenom one hundred six zulu zulu": {
+      "Callsign": "N566ZZ/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Daytona": "KDAB",
+        "Daytona Beach": "KDAB",
+        "Sarasota": "KSRQ",
+        "Zebon": "ZEBON"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "STAR": "LUBBR4",
+      "Route": [
+        "ZEBON",
+        "KSRQ"
+      ],
+      "Altitude": 12000,
+      "Heading": 180,
+      "Speed": 305,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "piper cherokee four tango zulu": {
+      "Callsign": "N944TZ/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Azbog": "AZBOG",
+        "Brooksville–Tampa Bay": "KBKV",
+        "Ignac": "IGNAQ",
+        "Kissimmee Gateway": "KISM",
+        "Pabi": "PABBI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "R27": {
+          "Azbog": "AZBOG",
+          "Ignac": "IGNAQ",
+          "Ozime": "OZIME",
+          "Pabi": "PABBI"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 27",
+      "Route": [
+        "PABBI",
+        "AZBOG",
+        "IGNAQ",
+        "KBKV"
+      ],
+      "Altitude": 6000,
+      "Heading": 340,
+      "Speed": 118,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "3",
+        "21"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Beset Jet Fifty Three Twenty One cleared straight in runway one three\"",
+    "[local-stt] normalized words: [beset jet 53 21 cleared straight in runway 1 3]",
+    "[local-stt] tokens: 9",
+    "[local-stt]   token[0]: Text=\"beset\" Type=0 Value=-1",
+    "[local-stt]   token[1]: Text=\"jet\" Type=0 Value=-1",
+    "[local-stt]   token[2]: Text=\"53\" Type=1 Value=53",
+    "[local-stt]   token[3]: Text=\"21\" Type=1 Value=21",
+    "[local-stt]   token[4]: Text=\"cleared\" Type=0 Value=-1",
+    "[local-stt]   token[5]: Text=\"straight\" Type=0 Value=-1",
+    "[local-stt]   token[6]: Text=\"in\" Type=0 Value=-1",
+    "[local-stt]   token[7]: Text=\"runway\" Type=0 Value=-1",
+    "[local-stt]   token[8]: Text=\"13\" Type=1 Value=13",
+    "[local-stt] MatchCallsign: 9 tokens, 18 aircraft",
+    "[local-stt] matchCallsignWithPatterns: 9 tokens, 18 aircraft",
+    "[local-stt]   pattern \"exact_phrase\": no results",
+    "[local-stt]   pattern \"ga_suffix\": no results",
+    "[local-stt]   pattern \"airline_flight\": 6 results",
+    "[local-stt]     result 0: \"Southwest 58 82\" (airline=0.533, flight=0.700, skip=0)",
+    "[local-stt]     result 1: \"Delta 59 41\" (airline=0.600, flight=0.700, skip=0)",
+    "[local-stt]     result 2: \"ExecJet 53 21\" (airline=0.676, flight=1.000, skip=0)",
+    "[local-stt]     result 3: \"Delta 59 41\" (airline=0.689, flight=0.700, skip=1)",
+    "[local-stt]     result 4: \"ExecJet 53 21\" (airline=0.492, flight=1.000, skip=1)",
+    "[local-stt]     pattern \"airline_flight\": selected \"ExecJet 53 21\" (airline=0.68, flight=1.00, skip=0)",
+    "[local-stt]   pattern \"airline_only\": 13 results",
+    "[local-stt]     result 0: \"Delta 59 41\" (airline=0.600, flight=0.000, skip=0)",
+    "[local-stt]     result 1: \"ExecJet 53 21\" (airline=0.676, flight=0.000, skip=0)",
+    "[local-stt]     result 2: \"Reach two zero eight\" (airline=0.467, flight=0.000, skip=0)",
+    "[local-stt]     result 3: \"Southwest 87 60\" (airline=0.533, flight=0.000, skip=0)",
+    "[local-stt]     result 4: \"Southwest six 97\" (airline=0.533, flight=0.000, skip=0)",
+    "[local-stt]     pattern \"airline_only\": selected \"Delta 59 41\" (airline=0.69, flight=0.00, skip=1)",
+    "[local-stt]     pattern \"airline_only\": scoring rejected \"Delta 59 41\"",
+    "[local-stt]   pattern \"ga_november\": no results",
+    "[local-stt]   pattern \"fused_phrase\": no results",
+    "[local-stt]   pattern \"flight_only\": 2 results",
+    "[local-stt]     result 0: \"ExecJet 53 21\" (airline=0.500, flight=1.000, skip=1)",
+    "[local-stt]     result 1: \"ExecJet 53 21\" (airline=0.500, flight=1.000, skip=2)",
+    "[local-stt]     pattern \"flight_only\": selected \"ExecJet 53 21\" (airline=0.50, flight=1.00, skip=1)",
+    "[local-stt]   best callsign candidate: \"EJA5321\" (conf=0.94, consumed=4, addressingForm=0, spokenKey=\"ExecJet 53 21\"; 1 candidates)",
+    "[local-stt] callsign match: Callsign=\"EJA5321\" SpokenKey=\"ExecJet 53 21\" Conf=0.94 Consumed=4",
+    "[local-stt] aircraft context: State=\"cleared approach\" Altitude=4876 Fixes=3 Approaches=1 VisualApproaches=3 AssignedApproach=\"RNAV Runway 13\" LAHSORunways=[5 23]",
+    "[local-stt]   fix: \"Venice Municipal\" -\u003e \"KVNC\"",
+    "[local-stt]   fix: \"Fovta\" -\u003e \"FOVTA\"",
+    "[local-stt]   fix: \"jivga\" -\u003e \"JIVGA\"",
+    "[local-stt]   approach: \"RNAV Runway 13\" -\u003e \"R13\"",
+    "[local-stt]   visual approach: \"visual runway one three\" -\u003e \"13\"",
+    "[local-stt]   visual approach: \"visual approach runway one three\" -\u003e \"13\"",
+    "[local-stt]   visual approach: \"visual one three\" -\u003e \"13\"",
+    "[local-stt] command tokens after disregard: 5",
+    "[local-stt]   token[0]: Text=\"cleared\" Type=0 Value=-1",
+    "[local-stt]   token[1]: Text=\"straight\" Type=0 Value=-1",
+    "[local-stt]   token[2]: Text=\"in\" Type=0 Value=-1",
+    "[local-stt]   token[3]: Text=\"runway\" Type=0 Value=-1",
+    "[local-stt]   token[4]: Text=\"13\" Type=1 Value=13",
+    "[local-stt] ParseCommands: 5 tokens",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"straight\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"straight\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"in\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"in\"",
+    "[local-stt]   extractFix: trying to match tokens[0]=\"runway\" against 3 fixes",
+    "[local-stt]   extractFix: no match found for \"runway\"",
+    "[local-stt]   extractApproach: unique runway match \"one three\" -\u003e \"R13\"",
+    "[local-stt]   extractApproach: unique runway match \"one three\" -\u003e \"R13\"",
+    "[local-stt]   matched command: \"CR13\" [cleared_approach] (pos=0, conf=0.97, consumed=5, isThen=false)",
+    "[local-stt]   no match at token[0]=\"cleared\", skipping",
+    "[local-stt]   no match at token[1]=\"straight\", skipping",
+    "[local-stt]   no match at token[2]=\"in\", skipping",
+    "[local-stt]   no match at token[3]=\"runway\", skipping",
+    "[local-stt]   no match at token[4]=\"13\", skipping",
+    "[local-stt]   beam final[0]: score=2.827 pos=5 commands=[CR13]",
+    "[local-stt]   beam final[1]: score=-2.303 pos=5 commands=[]",
+    "[local-stt] ParseCommands: result=[CR13] (avgConf=0.97)",
+    "[local-stt] parsed commands: [CR13] (conf=0.97, kinds=1)",
+    "[local-stt] validated commands: [CR13] (conf=1.00)",
+    "[local-stt] === DecodeTranscript END: \"EJA5321 CR13\" (conf=0.91, time=3.6088ms) ==="
+  ]
+}
