@@ -29,8 +29,7 @@ import (
 var updateTraces = flag.Bool("update", false,
 	"rewrite the recorded flight of each trace whose replay differs, making the replay the reference")
 
-// tracesDir holds the traces TestTraces replays.
-const tracesDir = "testtraces"
+var tracesDir = flag.String("traces", "testtraces", "`directory` of the traces that TestTraces replays")
 
 // How far the replay may stray from the recording before the aircraft
 // counts as flying differently.
@@ -41,17 +40,17 @@ const (
 	headingTolerance  = 2    // degrees
 )
 
-// TestTraces replays each trace under tracesDir with the current code and
+// TestTraces replays each trace in -traces with the current code and
 // fails for each flight that differs from the recording: the Nav the trace
 // starts with is given the recorded commands, lookups, and weather, tick by
 // tick, and where it ends up is compared with where the recording had it.
 func TestTraces(t *testing.T) {
-	paths, err := filepath.Glob(filepath.Join(tracesDir, "*"+navtrace.Ext))
+	paths, err := filepath.Glob(filepath.Join(*tracesDir, "*"+navtrace.Ext))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(paths) == 0 {
-		t.Skipf("no traces in %s", tracesDir)
+		t.Skipf("no traces in %s", *tracesDir)
 	}
 
 	for _, path := range paths {
