@@ -20,21 +20,21 @@ import (
 // Overflight
 
 type Overflight struct {
-	Waypoints           WaypointArray           `json:"waypoints"`
-	InitialAltitudes    util.SingleOrArray[int] `json:"initial_altitude"`
-	CruiseAltitudes     util.SingleOrArray[int] `json:"cruise_altitude"`
-	AssignedAltitude    float32                 `json:"assigned_altitude"`
-	InitialSpeed        Airspeed                `json:"initial_speed"`
-	AssignedSpeed       Airspeed                `json:"assigned_speed"`
-	SpeedRestriction    SpeedRestriction        `json:"speed_restriction"`
-	InitialController   ControlPosition         `json:"initial_controller"`
-	Scratchpad          string                  `json:"scratchpad"`
-	SecondaryScratchpad string                  `json:"secondary_scratchpad"`
-	Description         string                  `json:"description"`
-	IsRNAV              bool                    `json:"is_rnav"`
-	Airlines            []OverflightAirline     `json:"airlines"`
-	TypeOfFlightString  string                  `json:"flight_type"`
-	TypeOfFlight        TypeOfFlight            // set via TypeOfFlightString
+	Waypoints           WaypointArray               `json:"waypoints"`
+	InitialAltitudes    util.SingleOrArray[int]     `json:"initial_altitude"`
+	CruiseAltitudes     util.SingleOrArray[int]     `json:"cruise_altitude"`
+	AssignedAltitudes   util.SingleOrArray[float32] `json:"assigned_altitude"`
+	InitialSpeed        Airspeed                    `json:"initial_speed"`
+	AssignedSpeed       Airspeed                    `json:"assigned_speed"`
+	SpeedRestriction    SpeedRestriction            `json:"speed_restriction"`
+	InitialController   ControlPosition             `json:"initial_controller"`
+	Scratchpad          string                      `json:"scratchpad"`
+	SecondaryScratchpad string                      `json:"secondary_scratchpad"`
+	Description         string                      `json:"description"`
+	IsRNAV              bool                        `json:"is_rnav"`
+	Airlines            []OverflightAirline         `json:"airlines"`
+	TypeOfFlightString  string                      `json:"flight_type"`
+	TypeOfFlight        TypeOfFlight                // set via TypeOfFlightString
 
 	// ERAM gives the data block entries the flight arrives with; ERAM
 	// facilities only.
@@ -45,6 +45,12 @@ type OverflightAirline struct {
 	AirlineSpecifier
 	DepartureAirport ICAOAirportCode `json:"departure_airport"`
 	ArrivalAirport   ICAOAirportCode `json:"arrival_airport"`
+}
+
+// AssignedAltitudeAt returns the altitude assigned to an overflight that
+// spawns at its i'th initial altitude, or 0 if it has none.
+func (of *Overflight) AssignedAltitudeAt(i int) float32 {
+	return spawnAssignedAltitude(of.AssignedAltitudes, i)
 }
 
 func (of *Overflight) Finalize(db Database, nmPerLongitude float32, magneticVariation float32,
@@ -93,6 +99,7 @@ func (of *Overflight) Finalize(db Database, nmPerLongitude float32, magneticVari
 	if len(of.InitialAltitudes) == 0 {
 		e.ErrorString(`must specify at least one "initial_altitude"`)
 	}
+	checkAssignedAltitudes(of.AssignedAltitudes, of.InitialAltitudes, e)
 
 	if of.InitialSpeed.IsZero() {
 		e.ErrorString(`must specify "initial_speed"`)
@@ -125,7 +132,7 @@ func (of *Overflight) Finalize(db Database, nmPerLongitude float32, magneticVari
 	}
 
 	if of.ERAM != nil {
-		of.ERAM.CheckInbound(of.AssignedAltitude, of.Scratchpad, of.SecondaryScratchpad, e)
+		of.ERAM.CheckInbound(len(of.AssignedAltitudes) > 0, of.Scratchpad, of.SecondaryScratchpad, e)
 	}
 
 	switch of.TypeOfFlightString {

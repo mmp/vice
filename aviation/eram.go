@@ -41,11 +41,11 @@ func (ee ERAMEntries) InterimTypeIndicator() byte {
 // CheckInbound validates the entries of an arrival or overflight, which also
 // specifies an assigned altitude and scratchpads that the data block would
 // show in the same places as the entries.
-func (ee *ERAMEntries) CheckInbound(assignedAltitude float32, scratchpad, secondaryScratchpad string,
+func (ee *ERAMEntries) CheckInbound(hasAssignedAltitude bool, scratchpad, secondaryScratchpad string,
 	e *util.ErrorLogger) {
 	ee.Check(e)
 
-	if ee.AssignedAltitude != 0 && assignedAltitude != 0 {
+	if ee.AssignedAltitude != 0 && hasAssignedAltitude {
 		e.ErrorString(`"assigned_altitude" is already shown as the assigned altitude; ` +
 			`it must not also be given under "eram"`)
 	}

@@ -628,10 +628,8 @@ func spawnHoldTestArrival(t *testing.T, s *Sim, callsign av.ADSBCallsign, alt in
 }
 
 func assignedAltitudeOf(ac *Aircraft) float32 {
-	if alt := ac.Nav.Altitude.Assigned; alt != nil {
-		return *alt
-	}
-	return 0
+	alt, _ := ac.Nav.AssignedAltitude()
+	return alt
 }
 
 // An arrival is held at the first fix in the database past its spawn
@@ -838,7 +836,10 @@ func TestReleasedArrivalAltitudes(t *testing.T) {
 	} {
 		s := holdTestSim(t, "HAYED RACKI PENNS SWEET", "")
 		arr := &s.State.InboundFlows["TEST"].Arrivals[0]
-		arr.AssignedAltitude, arr.ClearedAltitude = tc.assigned, tc.cleared
+		if tc.assigned > 0 {
+			arr.AssignedAltitudes = []float32{tc.assigned}
+		}
+		arr.ClearedAltitude = tc.cleared
 		s.State.LaunchConfig.ArrivalHolds = map[string]bool{"RACKI": true}
 		dal1 := spawnHoldTestArrival(t, s, "DAL1", 12000)
 		spawnHoldTestArrival(t, s, "DAL2", 12000)
@@ -855,6 +856,48 @@ func TestReleasedArrivalAltitudes(t *testing.T) {
 		if alt := assignedAltitudeOf(dal1); alt != tc.wantAssigned || floor != tc.wantFloor {
 			t.Errorf("%+v: released assigned %.0f with floor %.0f, expected %.0f and %.0f",
 				tc, alt, floor, tc.wantAssigned, tc.wantFloor)
+		}
+	}
+}
+
+// An inbound flight with an assigned altitude for each initial altitude is
+// assigned the one that goes with the altitude it spawns at; a single
+// assigned altitude goes with all of them.
+func TestSpawnAssignedAltitudes(t *testing.T) {
+	s := holdTestSim(t, "HAYED RACKI PENNS SWEET", "")
+	initial := []int{10000, 12000, 14000}
+	for _, tc := range []struct {
+		assigned []float32
+		want     map[float32]float32 // spawn altitude -> assigned altitude
+	}{
+		{assigned: []float32{8000, 9000, 11000}, want: map[float32]float32{10000: 8000, 12000: 9000, 14000: 11000}},
+		{assigned: []float32{7000}, want: map[float32]float32{10000: 7000, 12000: 7000, 14000: 7000}},
+		{want: map[float32]float32{10000: 0, 12000: 0, 14000: 0}},
+	} {
+		arr := s.State.InboundFlows["TEST"].Arrivals[0]
+		arr.InitialAltitudes, arr.AssignedAltitudes, arr.InitialSpeed = initial, tc.assigned, av.MakeIAS(250)
+		of := av.Overflight{Waypoints: arr.Waypoints, InitialAltitudes: initial, AssignedAltitudes: tc.assigned,
+			InitialSpeed: av.MakeIAS(250)}
+
+		spawned := make(map[float32]bool)
+		for range 50 {
+			for _, n := range []*nav.Nav{
+				nav.MakeArrivalNav("DAL1", &arr, "KATL", "KEWR", 35000, db.DB.AircraftPerformance["B738"],
+					nav.BriefPilotDelays, false, s.State.NmPerLongitude, s.State.MagneticVariation, s.wxModel,
+					s.State.SimTime.NavTime(), s.Rand, s.lg),
+				nav.MakeOverflightNav("DAL2", &of, "KATL", "KBOS", 35000, db.DB.AircraftPerformance["B738"],
+					nav.BriefPilotDelays, false, s.State.NmPerLongitude, s.State.MagneticVariation, s.wxModel,
+					s.State.SimTime.NavTime(), s.Rand, s.lg),
+			} {
+				spawn := n.FlightState.Altitude
+				spawned[spawn] = true
+				if got, _ := n.AssignedAltitude(); got != tc.want[spawn] {
+					t.Errorf("%v: spawned at %.0f and assigned %.0f, expected %.0f", tc.assigned, spawn, got, tc.want[spawn])
+				}
+			}
+		}
+		if len(spawned) != len(initial) {
+			t.Errorf("%v: spawned at only %v", tc.assigned, spawned)
 		}
 	}
 }

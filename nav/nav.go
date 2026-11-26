@@ -199,17 +199,17 @@ func MakeArrivalNav(callsign av.ADSBCallsign, arr *av.Arrival, depAirport, arrAi
 			sr := arr.SpeedRestriction
 			nav.Speed.Restriction = &sr
 		}
-		if arr.AssignedAltitude > 0 {
+		i := nav.startAirborne(arr.InitialAltitudes, arr.InitialSpeed, model, simTime)
+		nav.FinalAltitude = max(nav.FinalAltitude, nav.FlightState.Altitude)
+
+		if alt := arr.AssignedAltitudeAt(i); alt > 0 {
 			// Descend to the assigned altitude but then hold that until
 			// either DVS or further descents are given.
-			nav.setAssignedAltitude(arr.AssignedAltitude)
+			nav.setAssignedAltitude(alt)
 		}
 		if arr.ClearedAltitude > 0 {
 			nav.Altitude.Cleared = &ClearedAltitude{Altitude: arr.ClearedAltitude, IsFloor: true}
 		}
-
-		alt := nav.startAirborne(arr.InitialAltitudes, arr.InitialSpeed, model, simTime)
-		nav.FinalAltitude = max(nav.FinalAltitude, alt)
 		return nav
 	}
 	return nil
@@ -243,31 +243,31 @@ func MakeOverflightNav(callsign av.ADSBCallsign, of *av.Overflight, depAirport, 
 			sr := of.SpeedRestriction
 			nav.Speed.Restriction = &sr
 		}
-		if of.AssignedAltitude > 0 {
-			nav.setAssignedAltitude(of.AssignedAltitude)
+		i := nav.startAirborne(of.InitialAltitudes, of.InitialSpeed, model, simTime)
+		if alt := of.AssignedAltitudeAt(i); alt > 0 {
+			nav.setAssignedAltitude(alt)
 		}
 		if !of.AssignedSpeed.IsZero() {
 			sr := av.MakeAtAirspeedRestriction(of.AssignedSpeed)
 			nav.Speed.Assigned = &sr
 		}
-
-		nav.startAirborne(of.InitialAltitudes, of.InitialSpeed, model, simTime)
 		return nav
 	}
 	return nil
 }
 
 // startAirborne puts an aircraft that spawns in flight at one of its initial
-// altitudes, flying its initial speed, and returns that altitude.
-func (nav *Nav) startAirborne(initialAltitudes []int, initialSpeed av.Airspeed, model *wx.Model, simTime Time) float32 {
-	alt := float32(rand.SampleSlice(nav.Rand, initialAltitudes))
+// altitudes, flying its initial speed, and returns that altitude's index.
+func (nav *Nav) startAirborne(initialAltitudes []int, initialSpeed av.Airspeed, model *wx.Model, simTime Time) int {
+	i := nav.Rand.Intn(len(initialAltitudes))
+	alt := float32(initialAltitudes[i])
 	nav.FlightState.Altitude = alt
 	wxs := model.Lookup(nav.FlightState.Position, alt, simTime.Time())
 	nav.FlightState.IAS = min(initialSpeed.IAS(alt), nav.maxIAS(wxs.Temperature()))
 	// This won't be quite right but it's better than leaving GS to be 0 for
 	// the first nav update tick, which leads to various Inf and NaN cases.
 	nav.FlightState.GS = nav.FlightState.IAS
-	return alt
+	return i
 }
 
 // makeNav seeds the aircraft's random number generator from r, so that a

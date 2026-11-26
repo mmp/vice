@@ -87,8 +87,8 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 	nasFp.RNAV = s.State.FacilityAdaptation.Datablocks.DisplayRNAVSymbol && arr.IsRNAV
 
 	if db.DB.IsARTCC(s.State.Facility) {
-		nasFp.setInboundERAMAltitudes(arr.Waypoints, arr.AssignedAltitude, arr.ClearedAltitude,
-			ac.Nav.FlightState.Altitude)
+		assigned, _ := ac.Nav.AssignedAltitude()
+		nasFp.setInboundERAMAltitudes(arr.Waypoints, assigned, arr.ClearedAltitude, ac.Nav.FlightState.Altitude)
 		nasFp.applyERAMEntries(arr.ERAM)
 	}
 
@@ -318,7 +318,8 @@ func (s *Sim) finalizeOverflight(ac *Aircraft, of *av.Overflight, group string) 
 	nasFp.RNAV = s.State.FacilityAdaptation.Datablocks.DisplayRNAVSymbol && of.IsRNAV
 	nasFp.TypeOfFlight = of.TypeOfFlight
 	if db.DB.IsARTCC(s.State.Facility) {
-		nasFp.setInboundERAMAltitudes(of.Waypoints, of.AssignedAltitude, 0, ac.Nav.FlightState.Altitude)
+		assigned, _ := ac.Nav.AssignedAltitude()
+		nasFp.setInboundERAMAltitudes(of.Waypoints, assigned, 0, ac.Nav.FlightState.Altitude)
 		nasFp.applyERAMEntries(of.ERAM)
 	}
 
@@ -449,7 +450,10 @@ type HeldArrival struct {
 	Group    string
 	Index    int // into State.InboundFlows[Group].Arrivals
 	Altitude float32
-	Released bool // it has been cleared out of the hold
+	// SpawnAssigned is the altitude the arrival was assigned when it
+	// spawned, or 0 if it had none.
+	SpawnAssigned float32
+	Released      bool // it has been cleared out of the hold
 }
 
 // hasRoom reports whether the stack can take another arrival with its top
@@ -577,9 +581,11 @@ func (s *Sim) joinHoldingStack(ac *Aircraft, group string, index int) {
 	for j := range hs.Aircraft {
 		s.lowerHeldArrival(&hs.Aircraft[j], top-1000*float32(n-j))
 	}
+	spawnAssigned, _ := ac.Nav.AssignedAltitude()
 	ac.Nav.HoldAtFix(string(ac.ADSBCallsign), fix, &hs.Hold)
 	s.assignHoldingAltitude(ac, top)
-	hs.Aircraft = append(hs.Aircraft, HeldArrival{Callsign: ac.ADSBCallsign, Group: group, Index: index, Altitude: top})
+	hs.Aircraft = append(hs.Aircraft, HeldArrival{Callsign: ac.ADSBCallsign, Group: group, Index: index,
+		Altitude: top, SpawnAssigned: spawnAssigned})
 
 	if s.HoldingStacks == nil {
 		s.HoldingStacks = make(map[string]*HoldingStack)
@@ -664,15 +670,14 @@ func (s *Sim) releaseHeldArrival(fix string, hs *HoldingStack) {
 // resumeArrivalAltitudes gives a released arrival back the altitude
 // clearance from its scenario definition, capped at its holding altitude.
 func (s *Sim) resumeArrivalAltitudes(ac *Aircraft, h *HeldArrival) {
-	arr := &s.State.InboundFlows[h.Group].Arrivals[h.Index]
-	if arr.AssignedAltitude > 0 {
-		alt := min(arr.AssignedAltitude, h.Altitude)
+	if h.SpawnAssigned > 0 {
+		alt := min(h.SpawnAssigned, h.Altitude)
 		ac.Nav.AssignAltitudeNow(alt, false)
 		s.recordVirtualAltitudeEntry(ac.FlightPlan, ac.ControllerFrequency, int(alt), false)
 		return
 	}
 	var exceptAlt *float32
-	if arr.ClearedAltitude > 0 {
+	if arr := &s.State.InboundFlows[h.Group].Arrivals[h.Index]; arr.ClearedAltitude > 0 {
 		alt := min(arr.ClearedAltitude, h.Altitude)
 		exceptAlt = &alt
 	}

@@ -2249,3 +2249,23 @@ func (tl testLocator) GAFleetNames() []string {
 }
 
 func (tl testLocator) InClassBOrC(p math.Point2LL, alt int) bool { return false }
+
+func TestCheckAssignedAltitudes(t *testing.T) {
+	initial := []int{10000, 12000, 14000}
+	for _, tc := range []struct {
+		assigned []float32
+		ok       bool
+	}{
+		{ok: true},
+		{assigned: []float32{8000}, ok: true},
+		{assigned: []float32{8000, 9000, 11000}, ok: true},
+		{assigned: []float32{8000, 9000}},
+		{assigned: []float32{8000, 9000, 11000, 12000}},
+	} {
+		e := &util.ErrorLogger{}
+		checkAssignedAltitudes(tc.assigned, initial, e)
+		if e.HaveErrors() == tc.ok {
+			t.Errorf("%v: errors %q, expected ok %v", tc.assigned, e.String(), tc.ok)
+		}
+	}
+}

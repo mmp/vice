@@ -66,15 +66,15 @@ func TestERAMEntriesCheckInbound(t *testing.T) {
 	for _, tc := range []struct {
 		name                string
 		entries             ERAMEntries
-		assignedAltitude    float32
+		hasAssignedAltitude bool
 		scratchpad          string
 		secondaryScratchpad string
 		expect              string
 	}{
 		{name: "no conflict", entries: ERAMEntries{InterimAltitude: 17000},
-			assignedAltitude: 35000, scratchpad: "JFK"},
+			hasAssignedAltitude: true, scratchpad: "JFK"},
 		{name: "two assigned altitudes", entries: ERAMEntries{AssignedAltitude: 17000},
-			assignedAltitude: 35000, expect: `must not also be given under "eram"`},
+			hasAssignedAltitude: true, expect: `must not also be given under "eram"`},
 		{name: "heading over a scratchpad", entries: ERAMEntries{Heading: 310},
 			scratchpad: "JFK", expect: "same data block field"},
 		{name: "speed over a secondary scratchpad", entries: ERAMEntries{Speed: MakeIAS(280)},
@@ -84,7 +84,7 @@ func TestERAMEntriesCheckInbound(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			e := &util.ErrorLogger{}
-			tc.entries.CheckInbound(tc.assignedAltitude, tc.scratchpad, tc.secondaryScratchpad, e)
+			tc.entries.CheckInbound(tc.hasAssignedAltitude, tc.scratchpad, tc.secondaryScratchpad, e)
 
 			if tc.expect == "" {
 				if e.HaveErrors() {

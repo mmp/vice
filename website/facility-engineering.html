@@ -5427,10 +5427,13 @@
                   </tr>
                   <tr>
                     <td>"assigned_altitude"</td>
-                    <td>Number</td>
+                    <td>Number or array of numbers</td>
                     <td>(<i>Optional</i>) If specified, the aircraft will be descending to the given altitude which it will
                       then maintain until given further directions. If the aircraft should be descending via a STAR that includes
-                      altitude restrictions, leave this unspecified.</td>
+                      altitude restrictions, leave this unspecified.
+                      An array gives one assigned altitude for each "initial_altitude", in the same order: an aircraft
+                      that spawns at the second initial altitude is assigned the second altitude.
+                      A single altitude applies to every aircraft, whichever initial altitude it spawns at.</td>
                   </tr>
                   <tr>
                     <td>"cleared_altitude"</td>
@@ -5731,8 +5734,11 @@
                   </tr>
                   <tr>
                     <td>"assigned_altitude"</td>
-                    <td>Number</td>
-                    <td>(<i>Optional</i>) If specified, gives a controller-assigned altitude for the aircraft.</td>
+                    <td>Number or array of numbers</td>
+                    <td>(<i>Optional</i>) If specified, gives a controller-assigned altitude for the aircraft.
+                      An array gives one assigned altitude for each "initial_altitude", in the same order: an aircraft
+                      that spawns at the second initial altitude is assigned the second altitude.
+                      A single altitude applies to every aircraft, whichever initial altitude it spawns at.</td>
                   </tr>
                   <tr>
                     <td>"assigned_speed"</td>

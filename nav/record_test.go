@@ -18,7 +18,7 @@ import (
 // queryMethods are the exported methods of Nav that aren't commands: they
 // read the Nav, or they are the update itself, which records separately.
 var queryMethods = []string{
-	"ApproachHeading", "AssignedHeading", "AssignedWaypoints", "Check", "ContactMessage",
+	"ApproachHeading", "AssignedAltitude", "AssignedHeading", "AssignedWaypoints", "Check", "ContactMessage",
 	"DepartureHeading", "DepartureMessage", "DistanceToEndOfApproach", "ETA", "HoldingAt",
 	"InterceptedButNotCleared", "IsAirborne", "LowestProcedureAltitude", "Mach", "OnApproach",
 	"ResolveApproach", "SayAltitude", "SayHeading", "SayIndicatedSpeed",

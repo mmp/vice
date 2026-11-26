@@ -452,6 +452,29 @@ func checkSpeed(e *util.ErrorLogger, what string, speed Airspeed) {
 	}
 }
 
+// checkAssignedAltitudes reports an "assigned_altitude" that does not pair
+// up with "initial_altitude": it gives either one altitude for all spawns or
+// one for each initial altitude.
+func checkAssignedAltitudes(assigned []float32, initial []int, e *util.ErrorLogger) {
+	if len(assigned) > 1 && len(assigned) != len(initial) {
+		e.ErrorString(`"assigned_altitude" gives %d altitudes but "initial_altitude" gives %d`,
+			len(assigned), len(initial))
+	}
+}
+
+// spawnAssignedAltitude returns the altitude assigned to a flight that
+// spawns at the i'th of its initial altitudes, or 0 if it has none.
+func spawnAssignedAltitude(assigned []float32, i int) float32 {
+	switch len(assigned) {
+	case 0:
+		return 0
+	case 1:
+		return assigned[0]
+	default:
+		return assigned[i]
+	}
+}
+
 func checkSpeedRange(e *util.ErrorLogger, sr SpeedRestriction) {
 	if sr.IsMach {
 		checkSpeed(e, "speed restriction", sr.Speed())

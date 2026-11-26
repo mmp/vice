@@ -524,16 +524,17 @@ func (sg *Group) rewriteControllers(e *util.ErrorLogger) {
 // checkArrivalSpawnAltitude flags an arrival whose initial altitude is
 // too high to meet its first "at or below" restriction given the distance
 // to that waypoint. Assumes 2500 fpm descent at 250 kts ground speed. If
-// multiple spawn altitudes are configured, each is checked.
+// multiple spawn altitudes are configured, each is checked, except those
+// that come with an assigned altitude.
 func checkArrivalSpawnAltitude(arr av.Arrival, e *util.ErrorLogger) {
-	if arr.AssignedAltitude > 0 {
-		return
-	}
 	if len(arr.Waypoints) == 0 {
 		return
 	}
 
-	for _, alt := range arr.InitialAltitudes {
+	for i, alt := range arr.InitialAltitudes {
+		if arr.AssignedAltitudeAt(i) > 0 {
+			continue
+		}
 		spawnAlt := float32(alt)
 		dist := float32(0)
 

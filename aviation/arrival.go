@@ -91,19 +91,17 @@ type Arrival struct {
 	// aircraft flies Waypoints.
 	FlightStripDisplayRoute string `json:"flight_strip_route"`
 
-	// InitialController is the position tracking the aircraft when it
-	// spawns, or NoInitialController.
-	InitialController   ControlPosition         `json:"initial_controller"`
-	InitialAltitudes    util.SingleOrArray[int] `json:"initial_altitude"`
-	AssignedAltitude    float32                 `json:"assigned_altitude"`
-	ClearedAltitude     float32                 `json:"cleared_altitude"`
-	InitialSpeed        Airspeed                `json:"initial_speed"`
-	SpeedRestriction    SpeedRestriction        `json:"speed_restriction"`
-	Scratchpad          string                  `json:"scratchpad"`
-	SecondaryScratchpad string                  `json:"secondary_scratchpad"`
-	Description         string                  `json:"description"`
-	CoordinationFix     string                  `json:"coordination_fix"`
-	IsRNAV              bool                    `json:"is_rnav"`
+	InitialController   ControlPosition             `json:"initial_controller"`
+	InitialAltitudes    util.SingleOrArray[int]     `json:"initial_altitude"`
+	AssignedAltitudes   util.SingleOrArray[float32] `json:"assigned_altitude"`
+	ClearedAltitude     float32                     `json:"cleared_altitude"`
+	InitialSpeed        Airspeed                    `json:"initial_speed"`
+	SpeedRestriction    SpeedRestriction            `json:"speed_restriction"`
+	Scratchpad          string                      `json:"scratchpad"`
+	SecondaryScratchpad string                      `json:"secondary_scratchpad"`
+	Description         string                      `json:"description"`
+	CoordinationFix     string                      `json:"coordination_fix"`
+	IsRNAV              bool                        `json:"is_rnav"`
 
 	// ERAM gives the data block entries the flight arrives with; ERAM
 	// facilities only.
@@ -124,6 +122,12 @@ type Arrival struct {
 	// Airport -> arrival airlines. Optional: without it the scenario can't
 	// generate its own arrivals here, but published traffic still can.
 	Airlines map[ICAOAirportCode][]ArrivalAirline `json:"airlines"`
+}
+
+// AssignedAltitudeAt returns the altitude assigned to an arrival that spawns
+// at its i'th initial altitude, or 0 if it has none.
+func (ar *Arrival) AssignedAltitudeAt(i int) float32 {
+	return spawnAssignedAltitude(ar.AssignedAltitudes, i)
 }
 
 // ServedSTARs returns the STARs whose traffic the arrival takes, in the order
@@ -946,6 +950,8 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		}
 	}
 
+	checkAssignedAltitudes(ar.AssignedAltitudes, ar.InitialAltitudes, e)
+
 	if ar.InitialSpeed.IsZero() {
 		e.ErrorString(`must specify "initial_speed"`)
 	} else {
@@ -970,7 +976,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 	}
 
 	if ar.ERAM != nil {
-		ar.ERAM.CheckInbound(ar.AssignedAltitude, ar.Scratchpad, ar.SecondaryScratchpad, e)
+		ar.ERAM.CheckInbound(len(ar.AssignedAltitudes) > 0, ar.Scratchpad, ar.SecondaryScratchpad, e)
 	}
 }
 

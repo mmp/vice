@@ -12,6 +12,8 @@
   - Real-world jet departures no longer fly prop departure routes
   - Real-world flights within a TRACON no longer use unrelated gates
   - Real-world departures use exits named for their destination airport
+- Facility engineering
+  - Arrivals and overflights can give an `"assigned_altitude"` per `"initial_altitude"`
 - STARS
   - Multi-track selection is supported when DWELL is off
 - ERAM

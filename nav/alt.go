@@ -373,6 +373,15 @@ func (nav *Nav) activatePendingAltitude(simTime Time) {
 	}
 }
 
+// AssignedAltitude returns the aircraft's current altitude assignment, if
+// any, regardless of whether the pilot has yet started following it.
+func (nav *Nav) AssignedAltitude() (float32, bool) {
+	if a := nav.Altitude.Assigned; a != nil {
+		return *a, true
+	}
+	return 0, false
+}
+
 // activeAssignedAltitude returns the assigned altitude the aircraft is
 // flying: while an assignment waits for the pilot to act on it, the earlier
 // one it replaces, if any.
