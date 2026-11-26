@@ -351,10 +351,6 @@ if %DO_CHECK%==1 (
 REM Build vice
 echo === Building vice ===
 
-REM Set version
-git describe --tags --abbrev=8 --dirty --always --long > resources\version.txt
-for /f "delims=" %%v in (resources\version.txt) do echo Version: %%v
-
 REM Determine build tags
 set BUILD_TAGS=static
 if %DO_RELEASE%==1 set BUILD_TAGS=!BUILD_TAGS!,release

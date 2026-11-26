@@ -386,10 +386,6 @@ run_checks() {
 build_vice() {
     echo "=== Building vice ==="
 
-    # Set version
-    git describe --tags --abbrev=8 --dirty --always --long > resources/version.txt
-    echo "Version: $(cat resources/version.txt)"
-
     # Determine build tags
     BUILD_TAGS=""
     if [ "$OS_TYPE" = "macos" ]; then
