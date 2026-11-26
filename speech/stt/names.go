@@ -13,6 +13,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/speech"
+	"github.com/mmp/vice/util"
 )
 
 // This file reads names: fixes, airports, procedures and the other
@@ -177,13 +178,13 @@ func (d *decoding) readSpelling(pos int) (letters string, end int, evidence floa
 
 // readFix reads the words at pos as a fix where other things can be said
 // as well.
-func (d *decoding) readFix(pos int) []match { return d.readFixAs(pos, false) }
+func (d *decoding) readFix(pos int) []match { return d.readFixAs(pos, d.fixNames(), false) }
 
-// readFixAs reads the words at pos as a fix: its name, its identifier
-// spelled in the alphabet, or the name followed by the spelling. A number
-// word is a name that was misheard only where a fix is expected.
-func (d *decoding) readFixAs(pos int, expected bool) []match {
-	names := d.fixNames()
+// readFixAs reads the words at pos as one of the fixes in names: its name,
+// its identifier spelled in the alphabet, or the name followed by the
+// spelling. A number word is a name that was misheard only where a fix is
+// expected.
+func (d *decoding) readFixAs(pos int, names []name, expected bool) []match {
 	if len(names) == 0 {
 		return nil
 	}
@@ -257,12 +258,13 @@ const expectedNameMargin = 0.1
 // fix that the controller named earlier in the transmission stands out
 // by that: "two miles from Vocus, [...] until Voci".
 func (d *decoding) readExpectedFix(pos int) []match {
-	if ms := d.readFixAs(pos, true); len(ms) > 0 || !d.isPlainWord(pos) {
+	names := d.directFixNames()
+	if ms := d.readFixAs(pos, names, true); len(ms) > 0 || !d.isPlainWord(pos) {
 		return ms
 	}
 	var best name
 	var bestQuality, nextQuality float32
-	for _, n := range d.fixNames() {
+	for _, n := range names {
 		q := d.soundsLike(pos, 1, n.spoken) * n.prior
 		switch {
 		case n.id == best.id:
@@ -280,6 +282,13 @@ func (d *decoding) readExpectedFix(pos int) []match {
 		return nil
 	}
 	return []match{{end: pos + 1, evidence: best.spoken.weight * gain(bestQuality), values: []any{best.id}}}
+}
+
+// directFixNames returns the fixes the aircraft can be sent direct to: all
+// of its fixes but the airport it departed, which is among them only so
+// that the controller can call its position.
+func (d *decoding) directFixNames() []name {
+	return util.FilterSlice(d.fixNames(), func(n name) bool { return n.id != d.aircraft.DepartureAirport })
 }
 
 // namedBefore reports whether the name was said, exactly, after the

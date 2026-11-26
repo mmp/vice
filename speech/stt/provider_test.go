@@ -4104,6 +4104,43 @@ func TestProceedDirectDistantFixes(t *testing.T) {
 	}
 }
 
+// TestDirectNeverDepartureAirport checks that an aircraft is not sent
+// direct to the airport it departed. (2026-11-24/002204.939-3524: "proceed
+// direct thank you" decoded as direct Tampa and replaced AAL478's route.)
+func TestDirectNeverDepartureAirport(t *testing.T) {
+	aircraft := map[string]Aircraft{
+		"American four seventy eight": {
+			Callsign: "AAL478", Altitude: 3595, State: "departure", SID: "DORMR3",
+			DepartureAirport: "KTPA",
+			Fixes: map[string]string{
+				"Tampa":  "KTPA",
+				"sykes":  "SYKES",
+				"Dormer": "DORMR",
+				"Pistol": "PSTOL",
+				"Fruit":  "FROOT",
+			},
+		},
+	}
+
+	provider := NewTranscriber(nil)
+	for _, tt := range []struct {
+		transcript string
+		expected   string
+	}{
+		{"American four seventy eight climb maintain one two thousand proceed direct thank you", "AAL478 C120 SAYAGAIN/FIX"},
+		{"American four seventy eight cleared direct tampa", "AAL478 SAYAGAIN/FIX"},
+		{"American four seventy eight proceed direct fruit", "AAL478 DFROOT"},
+		{"American four seventy eight tampa twelve o'clock five miles", "AAL478 AP/12/5"},
+	} {
+		result, err := provider.DecodeTranscript(aircraft, tt.transcript, "")
+		if err != nil {
+			t.Errorf("%q: unexpected error: %v", tt.transcript, err)
+		} else if result != tt.expected {
+			t.Errorf("%q: got %q, want %q", tt.transcript, result, tt.expected)
+		}
+	}
+}
+
 func TestJoinCommands(t *testing.T) {
 	ac := func() map[string]Aircraft {
 		return map[string]Aircraft{

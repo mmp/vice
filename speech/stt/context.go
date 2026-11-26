@@ -28,6 +28,7 @@ type Aircraft struct {
 	ReportingPoints           map[string]string            `json:",omitempty"` // spoken name -> identifier, for the expected charted visual's reporting points ahead
 	AssignedApproach          string                       `json:",omitempty"`
 	ExpectedDirectFix         string                       `json:",omitempty"` // Fix the controller said to "expect direct" (if any)
+	DepartureAirport          string                       `json:",omitempty"` // Airport the aircraft departed, unless it is also the destination; never a direct target
 	SID                       string                       `json:",omitempty"`
 	STAR                      string                       `json:",omitempty"`
 	Route                     []string                     `json:",omitempty"` // Ordered route waypoint fix names (full route, no truncation)
@@ -85,6 +86,9 @@ func (t *Transcriber) BuildAircraftContext(
 			ControllerFrequency: string(trk.ControllerFrequency),
 			Route:               trk.RouteFixes,
 			ExpectedDirectFix:   trk.ExpectedDirectFix,
+		}
+		if trk.DepartureAirport != trk.ArrivalAirport {
+			sttAc.DepartureAirport = string(trk.DepartureAirport)
 		}
 
 		// Add tracking controller, aircraft type, and assigned altitude from
