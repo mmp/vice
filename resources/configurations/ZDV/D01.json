@@ -526,7 +526,7 @@
       },
       "SNY": {}
     },
-    "video_map_file": "videomaps/ZDV-stars.mappack",
+    "video_map_file": "videomaps/ZDV-D01.mappack",
     "controllers": {
       "1I": {
         "video_maps": [
@@ -1056,6 +1056,50 @@
         "default_maps": ["DR BASE", "DEN PUB MVA FUS3 B - ALT"],
         "center": "KDEN"
       },
+      "1J": {
+        "video_maps": [
+          "ARRIVAL BASE",
+          "DEN PUB MVA FUS3 B - ALT",
+          "D01 CLASS B/E Airspace",
+          "DR BASE",
+          "EOVM",
+          "D01 LANDMARK VFR",
+          "SR LN",
+          "SR LS",
+          "SR LNE",
+          "SR LSW",
+          "SR LNS",
+          "D01 DVX LANDMARK",
+          "SAT STARS",
+          "SAT STARS NAMES",
+          "JET ROUTES",
+          "STADIUMS",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SR LE",
+          "SR LW",
+          "SR LSE",
+          "SR LNW",
+          "SR LEW",
+          "SAT SIDS",
+          "SAT STAR COMBO",
+          "AIRWAYS",
+          "COUNTY MAP",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "default_maps": ["ARRIVAL BASE", "DEN PUB MVA FUS3 B - ALT"],
+        "center": "KDEN"
+      },
       "1D": {
         "video_maps": [
           "ARRIVAL BASE",
@@ -1174,46 +1218,36 @@
     },
     "areas": {
       "1": {
-        "video_maps": [
-          "ARSPC__CYS AIRSPACE",
-          "CLS D__CYS CLASS DELTA",
-          "MVA__MVA",
-          "RWYS__CYS RUNWAYS",
-          "RWYS__CYS RUNWAYS",
-          "ILS27__CYS ILS RWY 27",
-          "RNAV27__CYS RNAV RWY 27",
-          "RNAV27__CYS RNAV RWY 27",
-          "RNAV31__CYS RNAV RWY 31",
-          "AWYS__VICTOR AIRWAYS",
-          "RNAV9__CYS RNAV RWY 09"
-        ],
         "center": "KDEN",
         "system_altimeter": "KDEN"
       },
       "5": {
+        "default_maps": ["GJT BASE DATA", "GJT MVA FUS3"],
         "video_maps": [
-          "GJT AIRWAYS",
-          "GJT BASE",
-          "GJT GPS 29",
-          "GJT GPS Y 11",
-          "GJT ILS 11",
-          "GJT MVA",
-          "GJT NOKXI1",
-          "GJT RHONE2",
-          "GJT RNP Z",
-          "GJT SATS",
-          "GJT VFR"
+          "GJT COMBO",
+          "GJT BASE DATA",
+          "GJT RNAV 29",
+          "GJT RNAV Y 11",
+          "GJT ILS 11 APPROACH",
+          "GJT MVA FUS3",
+          "GJT 5NM RAD",
+          "GJT 4NM ARCS",
+          "GJT LDA 29",
+          "GJT RPN Z",
+          "GJT ODU",
+          "GJT EOVM"
         ],
-        "center": "+390226.280-1082440.120",
-        "range": 50,
+        "center": "KGJT",
+        "range": 60,
         "system_altimeter": "KGJT"
       },
       "6": {
+        "video_map_file": "videomaps/ZDV-CYS.mappack",
+        "default_maps": ["ARSPC__CYS AIRSPACE", "MVA__MVA"],
         "video_maps": [
           "ARSPC__CYS AIRSPACE",
           "CLS D__CYS CLASS DELTA",
           "MVA__MVA",
-          "RWYS__CYS RUNWAYS",
           "RWYS__CYS RUNWAYS",
           "ILS27__CYS ILS RWY 27",
           "RNAV27__CYS RNAV RWY 27",
@@ -1223,7 +1257,7 @@
           "RNAV9__CYS RNAV RWY 09"
         ],
         "center": "KCYS",
-        "range": 40,
+        "range": 50,
         "system_altimeter": "KCYS"
       },
       "2": {

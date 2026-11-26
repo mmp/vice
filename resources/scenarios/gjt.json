@@ -578,7 +578,6 @@
         }
       },
       "configuration": "GJT",
-      "default_maps": ["GJT BASE"],
       "departure_runways": [
         {
           "airport": "KGJT",
@@ -618,7 +617,6 @@
         }
       },
       "configuration": "GJT",
-      "default_maps": ["GJT BASE"],
       "departure_runways": [
         {
           "airport": "KGJT",

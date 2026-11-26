@@ -305,7 +305,6 @@
         }
       },
       "configuration": "STD",
-      "default_maps": ["ARSPC__CYS AIRSPACE"],
       "departure_runways": [
         {
           "airport": "KCYS",
@@ -351,7 +350,6 @@
         }
       },
       "configuration": "STD",
-      "default_maps": ["ARSPC__CYS AIRSPACE"],
       "departure_runways": [
         {
           "airport": "KCYS",
