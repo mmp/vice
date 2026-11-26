@@ -1,0 +1,374 @@
+// cmd/sttreview/triage_test.go
+// Copyright(c) vice contributors, licensed under the GNU Public License, Version 3.
+// SPDX: GPL-3.0-only
+
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+
+	viceserver "github.com/mmp/vice/server"
+	"github.com/mmp/vice/speech/stt"
+)
+
+var start = time.Date(2026, 11, 24, 15, 4, 5, 0, time.UTC)
+
+// testReport returns a report of a transmission to AAL123 or UAL456 that
+// vice decoded as decoded, at the given seconds after start.
+func testReport(id, session string, seconds int, transcript, decoded string) *report {
+	callsign, command, _ := bytes.Cut([]byte(decoded), []byte(" "))
+	return &report{
+		ID: id,
+		STTReport: viceserver.STTReport{TestFile: stt.TestFile{
+			Time:       start.Add(time.Duration(seconds) * time.Second).Format(time.RFC3339Nano),
+			Msg:        "STT command",
+			SessionID:  session,
+			Transcript: transcript,
+			Callsign:   string(callsign),
+			Command:    string(command),
+			STTAircraft: map[string]stt.Aircraft{
+				"American 123": {Callsign: "AAL123", Altitude: 11000, State: "arrival"},
+				"United 456":   {Callsign: "UAL456", Altitude: 9000, State: "arrival"},
+			},
+		}},
+	}
+}
+
+// decodedReport returns a report of a transmission that vice decoded as
+// the current decoder does.
+func decodedReport(t *testing.T, id string, seconds int, transcript string) *report {
+	r := testReport(id, "s", seconds, transcript, "")
+	out, err := stt.NewTranscriber(nil).DecodeTranscript(r.BuildAircraftMap(), transcript, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	r.Callsign, r.Command, _ = strings.Cut(out, " ")
+	return r
+}
+
+func TestTriage(t *testing.T) {
+	reports := []*report{
+		// Understood, and the models agree.
+		decodedReport(t, "d/1", 0, "united four fifty six descend and maintain five thousand"),
+		// Cut off, and said again 10 seconds later.
+		decodedReport(t, "d/2", 100, "american one twenty three descend and"),
+		decodedReport(t, "d/3", 110, "american one twenty three descend and maintain five thousand"),
+		// The models' transcripts agree on a command that vice missed.
+		decodedReport(t, "d/4", 200, "american one twenty three heading"),
+		// Reviewed already.
+		decodedReport(t, "d/5", 300, "american one twenty three heading"),
+	}
+	cache, err := loadTranscriptCache(filepath.Join(t.TempDir(), "transcripts.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	add := func(report, model, text string) {
+		if err := cache.add(transcript{Report: report, Model: model, Text: text}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, m := range []string{"a", "b", "c"} {
+		add("d/1", m, "united four fifty six descend and maintain five thousand")
+		add("d/4", m, "american one twenty three fly heading two seven zero")
+	}
+
+	reviewed := map[string]bool{"d/5": true}
+	items := rank(decodeAll(reports, reviewed, cache, []string{"a", "b", "c"}, nil), reviewed,
+		map[string]proposal{"d/4": {Answer: "AAL123 H270", Reason: "heading", Category: "standard"}})
+
+	byID := make(map[string]*item)
+	for i, it := range items {
+		t.Logf("%s: %q -> %q, score %d, %q", it.report.ID, it.report.Transcript, it.current, it.score, it.signals)
+		byID[it.report.ID] = it
+		if i > 0 && !it.sample && items[i-1].score < it.score {
+			t.Errorf("%s with score %d comes after a score of %d", it.report.ID, it.score, items[i-1].score)
+		}
+	}
+	// d/2 and d/4 are flagged. d/1 has no signal and d/3 has no later
+	// repeat, so they come after as random samples. d/5 is reviewed.
+	if len(items) != 4 || items[0].sample || items[1].sample || !items[2].sample || !items[3].sample ||
+		byID["d/2"] == nil || byID["d/4"] == nil || byID["d/1"] == nil || byID["d/3"] == nil {
+		t.Fatalf("listed %d transmissions, want d/2 and d/4, then the samples d/1 and d/3", len(items))
+	}
+	if it := byID["d/2"]; it.repeat == nil || it.repeat.report.ID != "d/3" || it.suggestion() != "AAL123 D50" {
+		t.Errorf("d/2: repeat %v, suggestion %q", it.repeatView(), it.suggestion())
+	}
+	if it := byID["d/4"]; !it.hasConsensus || it.consensus != "AAL123 H270" || it.suggestion() != "AAL123 H270" ||
+		it.proposal == nil {
+		t.Errorf("d/4: consensus %q, suggestion %q", it.consensus, it.suggestion())
+	}
+}
+
+func TestSave(t *testing.T) {
+	r := testReport("2026-11-24/150405.000-1", "s", 0, "american one twenty three descend and maintain five thousand",
+		"AAL123 D50")
+	it := decodeItem(newDecoder(nil), r, false, nil, nil)
+	if it.current != "AAL123 D50" {
+		t.Fatalf("decoded %q", it.current)
+	}
+	other := decodeItem(newDecoder(nil), testReport("2026-11-24/150410.000-2", "s", 5,
+		"american one twenty three descend and maintain five thousand", "AAL123 D50"), false, nil, nil)
+
+	it.sample = true
+	dir := t.TempDir()
+	labelsDir := filepath.Join(dir, "labels")
+	dismissedPath := filepath.Join(dir, "dismissed.json")
+	s := newServer([]*item{it, other}, labelsDir, filepath.Join(dir, "flagged"), dismissedPath, make(map[string]string))
+	h := s.handler()
+	post := func(url string, a answer) *httptest.ResponseRecorder {
+		b, _ := json.Marshal(a)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, url, bytes.NewReader(b)))
+		return w
+	}
+
+	if w := post("/api/save", answer{ID: r.ID, Answer: "DAL1 D50"}); w.Code != http.StatusBadRequest {
+		t.Errorf("saved an answer for an aircraft not in the context: %d", w.Code)
+	}
+	w := post("/api/save", answer{ID: r.ID, Answer: "AAL123  D40", Note: "minor deviation: said five thousand"})
+	var res saved
+	if err := json.Unmarshal(w.Body.Bytes(), &res); err != nil || w.Code != http.StatusOK {
+		t.Fatalf("save: %d %s", w.Code, w.Body)
+	}
+	if res.Passes || res.Path != reportFilePath(labelsDir, r.ID) {
+		t.Errorf("an answer the decoder does not give went to %s, passes %v", res.Path, res.Passes)
+	}
+	labels, err := readReportFiles(labelsDir, func(l label) string { return l.Report })
+	if err != nil {
+		t.Fatal(err)
+	}
+	if l := labels[r.ID]; len(labels) != 1 || l.Callsign != "AAL123" || l.Command != "D40" || l.Note == "" ||
+		!l.Sample {
+		t.Errorf("saved %+v", labels)
+	}
+
+	if w := post("/api/dismiss", answer{ID: other.report.ID}); w.Code != http.StatusOK {
+		t.Fatalf("dismiss: %d %s", w.Code, w.Body)
+	}
+	b, err := os.ReadFile(dismissedPath)
+	if err != nil || !bytes.Contains(b, []byte(other.report.ID)) {
+		t.Errorf("dismissed file %s, %v", b, err)
+	}
+	if len(s.items) != 0 {
+		t.Errorf("%d transmissions left after saving one and dismissing the other", len(s.items))
+	}
+
+	// Undo takes back the dismissal, then the save, and puts both
+	// transmissions back in order.
+	for range 2 {
+		if w := post("/api/undo", answer{}); w.Code != http.StatusOK {
+			t.Fatalf("undo: %d %s", w.Code, w.Body)
+		}
+	}
+	if len(s.items) != 2 || s.items[0] != it || s.items[1] != other {
+		t.Errorf("after undo the list is %v", s.items)
+	}
+	if _, err := os.Stat(res.Path); !os.IsNotExist(err) {
+		t.Errorf("undo left the label %s", res.Path)
+	}
+	if b, err := os.ReadFile(dismissedPath); err != nil || bytes.Contains(b, []byte(other.report.ID)) {
+		t.Errorf("undo left the dismissal: %s, %v", b, err)
+	}
+	if w := post("/api/undo", answer{}); w.Code != http.StatusBadRequest {
+		t.Errorf("undo with nothing to undo: %d", w.Code)
+	}
+}
+
+// A model is not run on a transmission that vice transcribed with it: vice's
+// transcript stands in for the model's.
+func TestViceTranscriptStandsInForItsModel(t *testing.T) {
+	cache, err := loadTranscriptCache(filepath.Join(t.TempDir(), "transcripts.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := decodedReport(t, "d/1", 0, "american one twenty three descend and maintain five thousand")
+	r.WhisperModel = "ggml-medium.bin"
+
+	if needsTranscript(cache, r, "models/ggml-medium.bin") || !needsTranscript(cache, r, "models/ggml-large.bin") {
+		t.Error("needsTranscript should skip only the model that vice used")
+	}
+	it := decodeItem(newDecoder(nil), r, true, cache, []string{"ggml-medium", "ggml-large"})
+	if len(it.models) != 1 || it.models[0].Model != "ggml-medium" || it.models[0].Transcript != r.Transcript ||
+		it.models[0].Decoded != it.current {
+		t.Errorf("model decodes %+v", it.models)
+	}
+
+	p := filepath.Join(t.TempDir(), "ggml-parakeet.bin")
+	if err := cache.add(transcript{Report: "d/1", Model: "ggml-parakeet", Text: "american"}); err != nil {
+		t.Fatal(err)
+	}
+	if !needsTranscript(cache, r, p) {
+		t.Error("a Parakeet transcript without its second text is not complete")
+	}
+}
+
+// A transmission that vice transcribed with a model outside the list, such
+// as whisper small, still gets the transcripts of both of the fast models
+// before the rule that stops early can skip one: one agreeing model of three
+// does not settle it, and two do.
+func TestFastModelsAlwaysCompared(t *testing.T) {
+	cache, err := loadTranscriptCache(filepath.Join(t.TempDir(), "transcripts.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := decodedReport(t, "d/1", 0, "american one twenty three descend and maintain five thousand")
+	r.WhisperModel = "ggml-small.bin"
+	models := []string{"ggml-parakeet", "ggml-medium", "ggml-large"}
+	decoder := newDecoder(nil)
+
+	retry := ""
+	if err := cache.add(transcript{Report: "d/1", Model: "ggml-parakeet", Text: r.Transcript, Retry: &retry}); err != nil {
+		t.Fatal(err)
+	}
+	if !needsTranscript(cache, r, "models/ggml-medium.bin") ||
+		decodeItem(decoder, r, true, cache, models).settled(models[:1], len(models)) {
+		t.Fatal("medium is skipped after only Parakeet agrees")
+	}
+
+	if err := cache.add(transcript{Report: "d/1", Model: "ggml-medium", Text: r.Transcript}); err != nil {
+		t.Fatal(err)
+	}
+	if !decodeItem(decoder, r, true, cache, models).settled(models[:2], len(models)) {
+		t.Error("large-v3 is still needed after Parakeet and medium agree with the current decode")
+	}
+
+	// Transcripts from a later model do not settle an earlier one: with
+	// medium and large-v3 cached, Parakeet still runs.
+	other := decodedReport(t, "d/2", 0, r.Transcript)
+	for _, m := range []string{"ggml-medium", "ggml-large"} {
+		if err := cache.add(transcript{Report: "d/2", Model: m, Text: r.Transcript}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if decodeItem(decoder, other, true, cache, models).settled(models[:0], len(models)) {
+		t.Error("Parakeet is skipped because later models agree")
+	}
+}
+
+// Every sampleEvery-th transmission in the list is a random one, until the
+// flagged ones run out.
+func TestInterleave(t *testing.T) {
+	var flagged, others []*item
+	for range 10 {
+		flagged = append(flagged, &item{})
+		others = append(others, &item{sample: true})
+	}
+	list := interleave(flagged, others)
+	var got []bool
+	for _, it := range list {
+		got = append(got, it.sample)
+	}
+	f, s := false, true
+	want := []bool{f, f, f, f, s, f, f, f, f, s, f, f, s, s, s, s, s, s, s, s}
+	if !slices.Equal(got, want) {
+		t.Errorf("samples at %v, want %v", got, want)
+	}
+}
+
+// A flag needs a note, takes the transmission out of the list, and can be
+// undone.
+func TestFlag(t *testing.T) {
+	r := testReport("2026-11-22/021356.331-1913", "s", 0, "american one twenty three expect rnav runway one", "AAL123")
+	it := decodeItem(newDecoder(nil), r, false, nil, nil)
+	dir := t.TempDir()
+	flaggedDir := filepath.Join(dir, "flagged")
+	s := newServer([]*item{it}, filepath.Join(dir, "labels"), flaggedDir, filepath.Join(dir, "dismissed.json"),
+		make(map[string]string))
+	h := s.handler()
+	post := func(url string, a answer) *httptest.ResponseRecorder {
+		b, _ := json.Marshal(a)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, url, bytes.NewReader(b)))
+		return w
+	}
+
+	if w := post("/api/flag", answer{ID: r.ID}); w.Code != http.StatusBadRequest {
+		t.Errorf("flagged with no note: %d", w.Code)
+	}
+	if w := post("/api/flag", answer{ID: r.ID, Note: "RNAV runway 1 is not in the context"}); w.Code != http.StatusOK {
+		t.Fatalf("flag: %d %s", w.Code, w.Body)
+	}
+	flags, err := readReportFiles(flaggedDir, func(f investigation) string { return f.Report })
+	if err != nil || len(flags) != 1 || flags[r.ID].Note == "" || len(s.items) != 0 {
+		t.Fatalf("flags %v, %v; %d left in the list", flags, err, len(s.items))
+	}
+
+	if w := post("/api/undo", answer{}); w.Code != http.StatusOK || len(s.items) != 1 {
+		t.Fatalf("undo: %d, %d in the list", w.Code, len(s.items))
+	}
+	if flags, err := readReportFiles(flaggedDir, func(f investigation) string { return f.Report }); err != nil ||
+		len(flags) != 0 {
+		t.Errorf("undo left flags %v, %v", flags, err)
+	}
+}
+
+// The decode cache gives the same outputs on a second run without decoding,
+// and a different fingerprint, from a change to the decoder, empties it.
+func TestDecodeCache(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "decodes.json")
+	r := decodedReport(t, "d/1", 0, "american one twenty three descend and maintain five thousand")
+
+	cache, err := loadDecodeCache(path, "one")
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := decodeItem(newDecoder(cache), r, false, nil, nil)
+	if err := cache.save(); err != nil {
+		t.Fatal(err)
+	}
+
+	cache, err = loadDecodeCache(path, "one")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if a, ok := cache.lookup("d/1\x00"+viceModel, r.Transcript); !ok || a.Decoded != first.current {
+		t.Errorf("cached %+v, %v; decoded %q", a, ok, first.current)
+	}
+	// A cached output stands in for the decoder's.
+	cache.store("d/1\x00"+viceModel, r.Transcript, stt.Attempt{Transcript: r.Transcript, Decoded: "AAL123 H090"})
+	if it := decodeItem(newDecoder(cache), r, false, nil, nil); it.current != "AAL123 H090" {
+		t.Errorf("decoded %q, not the cached output", it.current)
+	}
+
+	if cache, err = loadDecodeCache(path, "two"); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := cache.lookup("d/1\x00"+viceModel, r.Transcript); ok {
+		t.Error("a cache for another fingerprint was used")
+	}
+}
+
+// Speakers, as their computers stand in for them, take turns: each one's
+// best transmission comes before any speaker's second.
+func TestTakeTurns(t *testing.T) {
+	var items []*item
+	add := func(id, processor string, score int) {
+		r := &report{ID: id}
+		r.Processor = processor
+		items = append(items, &item{report: r, score: score})
+	}
+	add("a1", "GPU A", 9)
+	add("a2", "GPU A", 8)
+	add("a3", "GPU A", 7)
+	add("b1", "GPU B", 5)
+	add("b2", "GPU B", 1)
+	add("c1", "GPU C", 6)
+
+	list := takeTurns(items, func(a, b *item) int { return b.score - a.score })
+	var got []string
+	for _, it := range list {
+		got = append(got, it.report.ID)
+	}
+	if want := []string{"a1", "c1", "b1", "a2", "b2", "a3"}; !slices.Equal(got, want) {
+		t.Errorf("order %v, want %v", got, want)
+	}
+}

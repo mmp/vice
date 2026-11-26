@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STT Review</title>
+<style>
+:root {
+  --bg: #fafafa; --fg: #1a1a1a; --muted: #666; --line: #ddd; --panel: #fff;
+  --sel: #e3edff; --accent: #2457c5; --warn: #a15c00; --ok: #1d7a3a; --bad: #b3261e;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161616; --fg: #e8e8e8; --muted: #9a9a9a; --line: #333; --panel: #1f1f1f;
+          --sel: #24324d; --accent: #8fb0ff; --warn: #e0a040; --ok: #6fcf8a; --bad: #f08080; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); display: flex; height: 100vh; }
+#list { width: 34%; min-width: 260px; overflow-y: auto; border-right: 1px solid var(--line); }
+#list header { position: sticky; top: 0; background: var(--bg); padding: 8px 12px; border-bottom: 1px solid var(--line);
+               color: var(--muted); }
+.row { padding: 6px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.row.sel { background: var(--sel); }
+.row .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .m { color: var(--muted); font-size: 12px; }
+#detail { flex: 1; overflow-y: auto; padding: 16px 20px; }
+h2 { font-size: 16px; margin: 0 0 4px; }
+.sec { margin: 14px 0; }
+.label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+code, .mono { font-family: ui-monospace, Menlo, monospace; }
+table { border-collapse: collapse; width: 100%; }
+td, th { text-align: left; padding: 3px 8px 3px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: normal; font-size: 12px; }
+.signal { color: var(--warn); }
+.cat { display: inline-block; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); font-size: 12px; }
+input[type=text] { width: 100%; font: 15px ui-monospace, Menlo, monospace; padding: 6px 8px; background: var(--panel);
+                   color: var(--fg); border: 1px solid var(--line); border-radius: 4px; }
+#note { font-family: system-ui, sans-serif; font-size: 14px; }
+button { font: inherit; padding: 5px 10px; margin-right: 6px; border: 1px solid var(--line); border-radius: 4px;
+         background: var(--panel); color: var(--fg); cursor: pointer; }
+button.primary { border-color: var(--accent); color: var(--accent); }
+#status { margin-left: 8px; }
+#status.ok { color: var(--ok); } #status.bad { color: var(--bad); }
+.keys { color: var(--muted); font-size: 12px; margin-top: 8px; }
+details summary { cursor: pointer; color: var(--muted); }
+audio { width: 100%; }
+</style>
+</head>
+<body>
+<div id="list"><header id="count">Loading</header><div id="rows"></div></div>
+<div id="detail"></div>
+<script>
+let items = [], sel = 0, cur = null;
+
+async function load() {
+  items = await (await fetch('/api/items')).json();
+  renderList();
+  if (items.length) select(Math.min(sel, items.length - 1)); else document.getElementById('detail').textContent = 'Nothing left to review.';
+}
+
+function renderList() {
+  document.getElementById('count').textContent = items.length + ' to review';
+  const rows = document.getElementById('rows');
+  rows.innerHTML = '';
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'row' + (i === sel ? ' sel' : '');
+    d.innerHTML = '<div class="t"></div><div class="m mono"></div>';
+    d.querySelector('.t').textContent = it.transcript;
+    d.querySelector('.m').textContent = (it.sample ? 'random sample' : 'score ' + it.score) + (it.proposed ? ', proposed' : '') + ' · ' + (it.current || 'silence');
+    d.onclick = () => select(i);
+    rows.appendChild(d);
+  });
+}
+
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function out(s) { return s ? '<code>' + esc(s) + '</code>' : '<i>silence</i>'; }
+
+async function select(i) {
+  sel = i;
+  document.querySelectorAll('.row').forEach((r, j) => r.classList.toggle('sel', j === i));
+  document.querySelectorAll('.row')[i]?.scrollIntoView({block: 'nearest'});
+  const id = items[i].id;
+  cur = await (await fetch('/api/item?id=' + encodeURIComponent(id))).json();
+  const p = cur.proposal;
+  let h = '<h2>' + esc(cur.transcript) + '</h2><div class="m mono">' + esc(cur.id) + ' · ' + esc(cur.model) + '</div>';
+  h += '<div class="sec"><audio id="audio" controls autoplay src="/audio?id=' + encodeURIComponent(id) + '"></audio></div>';
+  h += '<div class="sec"><table><tr><th>vice at the time</th><td>' + out(cur.vice) + '</td></tr>' +
+       '<tr><th>current decoder</th><td>' + out(cur.current) + '</td></tr></table></div>';
+  if (cur.sample) h += '<div class="sec"><span class="cat">random sample</span> Nothing flagged this transmission. It is here so that the labels include a random sample, and to catch what the triage misses.</div>';
+  if (cur.signals?.length) h += '<div class="sec"><div class="label">Signals</div>' + cur.signals.map(s => '<div class="signal">' + esc(s) + '</div>').join('') + '</div>';
+  if (cur.models?.length) {
+    h += '<div class="sec"><div class="label">Models</div><table><tr><th>model</th><th>transcript</th><th>decode</th></tr>';
+    for (const m of cur.models) h += '<tr><td class="mono">' + esc(m.model.replace(/^ggml-/, '')) + '</td><td>' + esc(m.transcript) + '</td><td>' + out(m.decoded) + '</td></tr>';
+    h += '</table></div>';
+  }
+  if (cur.repeat) h += '<div class="sec"><div class="label">Repeat, ' + cur.repeat.seconds.toFixed(0) + ' s later</div>' + esc(cur.repeat.transcript) + ' → ' + out(cur.repeat.decoded) + '</div>';
+  if (p) h += '<div class="sec"><div class="label">Proposal</div><span class="cat">' + esc(p.category) + '</span> ' + out(p.answer) + '<div>' + esc(p.reason) + '</div></div>';
+  h += '<div class="sec"><div class="label">Answer: callsign and commands, empty for silence</div>' +
+       '<input type="text" id="answer" spellcheck="false"><div style="height:6px"></div>' +
+       '<input type="text" id="note" placeholder="Note for the label (phraseology category, reason)">' +
+       '<div id="selected" class="sec"></div>' +
+       '<div style="margin-top:8px"><button class="primary" onclick="save()">Save label</button>' +
+       '<button onclick="useCurrent()">Use current</button><button onclick="flag()">Flag for investigation</button><button onclick="dismiss()">Dismiss</button><button onclick="undo()">Undo</button><span id="status"></span></div>' +
+       '<div class="keys">j/k or arrows: next/previous · space: play/pause · r: replay · a: edit answer · c: use current · f: flag for investigation, with the note saying what · d: dismiss · u: undo the last save, flag, or dismissal · Enter in a field: save · Esc: leave field</div></div>';
+  h += '<div class="sec"><div class="label">Aircraft in context</div><table><tr><th>callsign</th><th>name</th><th>type</th><th>state</th><th>alt</th></tr>';
+  for (const a of cur.aircraft || []) {
+    h += '<tr><td class="mono">' + (a.addressed ? '▸ ' : '') + esc(a.callsign) + '</td><td>' + esc(a.name) + '</td><td>' + esc(a.type) + '</td><td>' + esc(a.state) + '</td><td>' + (a.altitude || '') + '</td></tr>';
+    if (a.fixes.length || a.approaches.length) h += '<tr><td></td><td colspan="4"><details><summary>fixes and approaches</summary>' + spokenIDs(a.fixes) + (a.approaches.length ? '<br>' + spokenIDs(a.approaches) : '') + '</details></td></tr>';
+  }
+  h += '</table></div>';
+  document.getElementById('detail').innerHTML = h;
+  document.getElementById('answer').value = cur.suggestion;
+  document.getElementById('answer').addEventListener('input', showSelected);
+  showSelected();
+  // A proposal's reason becomes the note only if the proposal has a
+  // phraseology category; the others only say where the proposal came from.
+  document.getElementById('note').value = p && p.category ? p.category + ': ' + p.reason : '';
+}
+
+// spokenIDs lists fixes or approaches as the controller says them, with
+// their identifiers.
+function spokenIDs(list) {
+  return list.map(f => esc(f.spoken) + ' <span class="mono">(' + esc(f.id) + ')</span>').join(', ');
+}
+
+function bareCallsign(s) { return (s || '').trim().split(/\s+/)[0].replace(/\/T$/, ''); }
+
+// showSelected shows the aircraft that the answer names, else the one that
+// the current decode names, else the one the controller last spoke to.
+function showSelected() {
+  const div = document.getElementById('selected');
+  const acs = cur.aircraft || [];
+  const named = cs => acs.find(a => cs && bareCallsign(a.callsign) === cs);
+  const a = named(bareCallsign(document.getElementById('answer').value)) || named(bareCallsign(cur.current)) ||
+            acs.find(a => a.addressed);
+  if (!a) { div.innerHTML = ''; return; }
+  const row = (k, v) => v ? '<tr><th>' + k + '</th><td>' + v + '</td></tr>' : '';
+  div.innerHTML = '<div class="label">Selected aircraft</div><table>' +
+    row('aircraft', '<span class="mono">' + esc(a.callsign) + '</span> · ' + esc(a.name) + ' · ' + esc(a.type)) +
+    row('state', esc(a.state)) +
+    row('altitude', a.altitude ? a.altitude + ' ft' : '') + row('heading', a.heading ? String(a.heading).padStart(3, '0') : '') +
+    row('assigned', [a.assignedAltitude ? a.assignedAltitude + ' ft' : '', a.assignedHeading ? 'heading ' + String(a.assignedHeading).padStart(3, '0') : '', esc(a.assignedApproach)].filter(Boolean).join(' · ')) +
+    row('SID / STAR', [esc(a.sid), esc(a.star)].filter(Boolean).join(' · ')) +
+    row('fixes', spokenIDs(a.fixes)) + row('approaches', spokenIDs(a.approaches)) + '</table>';
+}
+
+function status(msg, ok) { const s = document.getElementById('status'); s.textContent = msg; s.className = ok ? 'ok' : 'bad'; }
+
+async function post(url, body) {
+  const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+async function save() {
+  try {
+    const r = await post('/api/save', {id: cur.id, answer: document.getElementById('answer').value, note: document.getElementById('note').value});
+    advance((r.passes ? 'Labeled; vice\'s transcript decodes to it: ' : 'Labeled; vice\'s transcript does not decode to it yet: ') + r.path);
+  } catch (e) { status(e.message, false); }
+}
+
+async function flag() {
+  try {
+    const r = await post('/api/flag', {id: cur.id, note: document.getElementById('note').value});
+    advance('Flagged for investigation: ' + r.path);
+  } catch (e) { status(e.message, false); }
+}
+
+async function dismiss() {
+  try { await post('/api/dismiss', {id: cur.id}); advance('Dismissed'); } catch (e) { status(e.message, false); }
+}
+
+async function advance(msg) {
+  items.splice(sel, 1);
+  renderList();
+  if (items.length) { await select(Math.min(sel, items.length - 1)); status(msg, true); }
+  else document.getElementById('detail').textContent = msg + '. Nothing left to review.';
+}
+
+async function undo() {
+  try {
+    const r = await post('/api/undo', {});
+    items = await (await fetch('/api/items')).json();
+    sel = Math.max(0, items.findIndex(it => it.id === r.id));
+    renderList();
+    await select(sel);
+    status('Restored; its label, flag, or dismissal is gone', true);
+  } catch (e) { status(e.message, false); }
+}
+
+function useCurrent() { document.getElementById('answer').value = cur.current; document.getElementById('answer').focus(); }
+
+document.addEventListener('keydown', e => {
+  const inField = e.target.tagName === 'INPUT';
+  if (inField) {
+    if (e.key === 'Enter') { e.preventDefault(); save(); }
+    else if (e.key === 'Escape') e.target.blur();
+    return;
+  }
+  const audio = document.getElementById('audio');
+  switch (e.key) {
+    case 'j': case 'ArrowDown': if (sel + 1 < items.length) select(sel + 1); break;
+    case 'k': case 'ArrowUp': if (sel > 0) select(sel - 1); break;
+    case ' ': e.preventDefault(); if (audio) audio.paused ? audio.play() : audio.pause(); break;
+    case 'r': if (audio) { audio.currentTime = 0; audio.play(); } break;
+    case 'a': e.preventDefault(); document.getElementById('answer')?.focus(); break;
+    case 'c': useCurrent(); e.preventDefault(); break;
+    case 'd': dismiss(); break;
+    case 'f': flag(); break;
+    case 'u': undo(); break;
+    default: return;
+  }
+});
+
+load();
+</script>
+</body>
+</html>

@@ -30,7 +30,6 @@ const maxSTTReportWAVBytes = 44 + 60*16000*2
 // that read those entries also read reports.
 type STTReport struct {
 	stt.TestFile
-	SessionID             string  `json:"session_id"`
 	Revision              string  `json:"revision"` // of the vice that transcribed and decoded the transmission
 	WhisperRealtimeFactor float64 `json:"whisper_realtime_factor"`
 	ControllerRadioName   string  `json:"controller_radio_name"`
@@ -84,8 +83,8 @@ func (s *sttReportStore) Save(args *STTLogArgs) {
 			Command:           args.Commands,
 			STTAircraft:       args.AircraftContext,
 			Logs:              args.STTDebugLogs,
+			SessionID:         args.SessionID,
 		},
-		SessionID:             args.SessionID,
 		Revision:              args.Revision,
 		WhisperRealtimeFactor: args.WhisperRealtimeFactor,
 		ControllerRadioName:   args.ControllerRadioName,

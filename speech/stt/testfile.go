@@ -16,14 +16,15 @@ import (
 )
 
 // TestFile is the on-disk record for one STT transmission: the shape of
-// the "STT command" entries in the vice slog, of the corpus files in
-// speech/stt/tests/ and speech/stt/failing_tests/, and of the entries in cmd/sttreview's
-// review queue. Callsign and Command hold the expected decoder output
-// (both empty means the expected output is silence).
+// the transmissions that vice users report (server.STTReport) and of the
+// corpus files in speech/stt/tests/ and speech/stt/failing_tests/.
+// Callsign and Command hold the expected decoder output (both empty means
+// the expected output is silence).
 type TestFile struct {
 	Time              string              `json:"time,omitempty"`
 	Level             string              `json:"level,omitempty"`
 	Msg               string              `json:"msg"`
+	SessionID         string              `json:"session_id,omitempty"`
 	Callstack         []string            `json:"callstack,omitempty"`
 	Transcript        string              `json:"transcript"`
 	WhisperPrompt     string              `json:"whisper_prompt,omitempty"`
@@ -34,8 +35,7 @@ type TestFile struct {
 	WhisperModel      string              `json:"whisper_model,omitempty"`
 	Callsign          string              `json:"callsign"`
 	Command           string              `json:"command"`
-	Suggested         string              `json:"suggested,omitempty"` // reviewer-prefill correction, if any
-	Reason            string              `json:"reason,omitempty"`    // why the entry is a suspect / the suggestion (review note)
+	Reason            string              `json:"reason,omitempty"` // the reviewer's note on the expected output
 	STTAircraft       map[string]Aircraft `json:"stt_aircraft"`
 	Logs              []string            `json:"logs,omitempty"`
 }

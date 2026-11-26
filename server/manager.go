@@ -1077,19 +1077,13 @@ const ReportSTTLogRPC = "SimManager.ReportSTTLog"
 func (sm *SimManager) ReportSTTLog(args *STTLogArgs, _ *struct{}) error {
 	defer sm.lg.CatchAndReportCrash()
 
+	// The report has the rest: the aircraft context, the decoder's log, and
+	// the audio.
 	sm.lg.Info("STT command",
-		slog.String("session", args.SessionID),
-		slog.String("client_revision", args.Revision),
-		slog.String("transcript", args.WhisperTranscript),
-		slog.String("whisper_prompt", args.WhisperPrompt),
-		slog.Float64("whisper_duration_ms", float64(args.WhisperDuration.Microseconds())/1000.0),
-		slog.Float64("audio_duration_ms", float64(args.AudioDuration.Microseconds())/1000.0),
-		slog.String("processor", args.WhisperProcessor),
-		slog.String("whisper_model", args.WhisperModel),
+		slog.String("session_id", args.SessionID),
 		slog.String("callsign", args.Callsign),
 		slog.String("command", args.Commands),
-		slog.Any("stt_aircraft", args.AircraftContext),
-		slog.Any("logs", args.STTDebugLogs))
+		slog.String("transcript", args.WhisperTranscript))
 
 	if sm.sttReports != nil {
 		sm.sttReports.Save(args)

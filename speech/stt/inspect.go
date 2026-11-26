@@ -11,7 +11,7 @@ import (
 )
 
 // This file gives the tools that examine transcripts (cmd/sttsim,
-// cmd/stteval) a view of how the decoder reads them.
+// cmd/sttreview) a view of how the decoder reads them.
 
 // WordKind says how the decoder reads a word of a transcript.
 type WordKind int
