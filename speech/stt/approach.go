@@ -393,7 +393,10 @@ func (d *decoding) kindAfter(a approach, pos int) (end int, evidence float32, ok
 }
 
 // readApproach reads the words at pos as one of the aircraft's
-// approaches.
+// approaches. Its value is the approach's identifier, or "" for the
+// approach the aircraft expects when only its kind was said and other
+// approaches are of that kind: the words do not name one of them, so the
+// command leaves the approach to the expected one.
 func (d *decoding) readApproach(pos int) []match { return d.readApproachFrom(pos, false) }
 
 // readNamedApproach reads the words at pos as an approach whose kind is
@@ -406,6 +409,7 @@ func (d *decoding) readApproachFrom(pos int, named bool) []match {
 	type reading struct {
 		approach approach
 		evidence float32
+		byKind   bool // the expected approach, of a kind that others share
 	}
 	best := make(map[int]reading) // by end position
 	// rank orders approaches that the words support equally: the one that
@@ -419,13 +423,13 @@ func (d *decoding) readApproachFrom(pos int, named bool) []match {
 		}
 		return 2
 	}
-	consider := func(a approach, end int, evidence float32) {
+	consider := func(a approach, end int, evidence float32, byKind bool) {
 		if hasAssigned && a.id == assigned.id {
 			evidence += expectedApproachBonus
 		}
 		cur, ok := best[end]
 		if !ok || evidence > cur.evidence || evidence == cur.evidence && rank(a) < rank(cur.approach) {
-			best[end] = reading{a, evidence}
+			best[end] = reading{a, evidence, byKind}
 		}
 	}
 
@@ -496,13 +500,13 @@ func (d *decoding) readApproachFrom(pos int, named bool) []match {
 					default:
 						continue
 					}
-					consider(a, end, evidence)
+					consider(a, end, evidence, false)
 				}
 				// The kind and the side of the expected approach, with no
 				// number: "I L S runway (something) right".
 				if span > 0 && isAssigned && l.pos > p {
 					if side, ev, ok := d.sideAt(l.pos); ok && side == a.side {
-						consider(a, l.pos+1, kindEv+l.evidence+ev)
+						consider(a, l.pos+1, kindEv+l.evidence+ev, false)
 					}
 				}
 			}
@@ -510,15 +514,19 @@ func (d *decoding) readApproachFrom(pos int, named bool) []match {
 			// The kind alone names the approach that is expected, and one
 			// that is the only approach of its kind, when no runway is said
 			// after it.
-			if span > 0 && !runwayFollows && (isAssigned || a.runway == "" || d.onlyOfKind(a)) {
-				consider(a, p, kindEv)
+			if unique := a.runway == "" || d.onlyOfKind(a); span > 0 && !runwayFollows && (isAssigned || unique) {
+				consider(a, p, kindEv, !unique)
 			}
 		}
 	}
 
 	var ms []match
 	for end, r := range best {
-		ms = append(ms, match{end: end, evidence: r.evidence, values: []any{r.approach.id}})
+		id := r.approach.id
+		if r.byKind {
+			id = ""
+		}
+		ms = append(ms, match{end: end, evidence: r.evidence, values: []any{id}})
 	}
 	return ms
 }

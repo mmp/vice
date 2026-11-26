@@ -21,7 +21,7 @@ var queryMethods = []string{
 	"ApproachHeading", "AssignedAltitude", "AssignedHeading", "AssignedWaypoints", "Check", "ContactMessage",
 	"DepartureHeading", "DepartureMessage", "DistanceToEndOfApproach", "ETA", "HoldingAt",
 	"InterceptedButNotCleared", "IsAirborne", "LowestProcedureAltitude", "Mach", "OnApproach",
-	"ResolveApproach", "SayAltitude", "SayHeading", "SayIndicatedSpeed",
+	"ResolveApproach", "RouteFeedsApproach", "SayAltitude", "SayHeading", "SayIndicatedSpeed",
 	"SayMach", "SaySpeed", "SetLookups", "SetRecorder", "Summary", "TAS", "TakeSnapshot",
 	"TargetAltitude", "TargetSpeed", "Update", "UpdateWithWeather",
 }

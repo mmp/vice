@@ -298,9 +298,14 @@ func (s *Sim) AfterFixAltitude(tcw TCW, callsign av.ADSBCallsign, fix string, al
 func (s *Sim) AtFixCleared(tcw TCW, callsign av.ADSBCallsign, fix, approach string, straightIn bool) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			approach, unable := s.resolveClearedApproach(ac, approach, fix)
+			if unable != nil {
+				return unable
+			}
 			if unable := s.refuseChartedVisualClearance(ac, approach); unable != nil {
 				return unable
 			}
+			ac.expectApproachFedByRoute(approach, fix, s.State.Airports[ac.ArrivalAirport])
 			return ac.AtFixCleared(fix, approach, straightIn)
 		})
 }

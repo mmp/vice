@@ -259,6 +259,31 @@ func approachRouteThrough(ap *av.Approach, fix string) (av.WaypointArray, int) {
 	return best, bestIdx
 }
 
+// RouteFeedsApproach reports whether the aircraft's route leads onto the
+// approach: at fix if it is given, and otherwise at any of the approach's
+// fixes. runwayWaypoints is the arrival's route to the approach's runway,
+// which ExpectApproach adds to the route where the two meet. An aircraft on
+// a heading is off its route.
+func (nav *Nav) RouteFeedsApproach(ap *av.Approach, runwayWaypoints av.WaypointArray, fix string) bool {
+	if _, onHeading := nav.AssignedHeading(); onHeading {
+		return false
+	}
+	route := nav.AssignedWaypoints()
+	onRoute := func(wp av.Waypoint) bool {
+		return slices.ContainsFunc(route, func(r av.Waypoint) bool { return r.Fix == wp.Fix })
+	}
+	if i := slices.IndexFunc(runwayWaypoints, onRoute); i != -1 {
+		route = slices.Concat(route, runwayWaypoints[i:])
+	}
+	return slices.ContainsFunc(route, func(wp av.Waypoint) bool {
+		if fix != "" && wp.Fix != fix {
+			return false
+		}
+		r, _ := approachRouteThrough(ap, wp.Fix)
+		return r != nil
+	})
+}
+
 // spliceApproachRoute returns the route that follows navwps up to navwps[idx],
 // where it joins apwps, which starts at that same fix, and then continues to
 // the arrival airport. The approach's waypoint takes over at the shared fix

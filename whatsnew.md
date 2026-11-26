@@ -8,6 +8,9 @@
   - Aircraft on a downwind can be cleared for a visual approach
   - Altitude assignment on an approach cancels clearance
   - Pilots read back when a vector cancels their approach clearance
+  - Added support for "cleared approach" w/o "expect" if the route joins it
+  - Added support for "At (fix), cleared approach runway (runway)" is understood
+  - `CVA` alone clears a visual to the expected runway
 - Scenarios
   - Real-world jet departures no longer fly prop departure routes
   - Real-world flights within a TRACON no longer use unrelated gates

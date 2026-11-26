@@ -323,6 +323,10 @@ func (s *Sim) ClearedApproach(tcw TCW, callsign av.ADSBCallsign, approach string
 	delayReduction time.Duration) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			approach, unable := s.resolveClearedApproach(ac, approach, "")
+			if unable != nil {
+				return unable
+			}
 			var following *nav.FollowTraffic
 			if id, visual := strings.CutPrefix(approach, "_VIS"); visual {
 				rwy, _, _ := strings.Cut(id, "/LAHSO")
@@ -354,6 +358,8 @@ func (s *Sim) ClearedApproach(tcw TCW, callsign av.ADSBCallsign, approach string
 				}
 			} else if unable := s.refuseChartedVisualClearance(ac, approach); unable != nil {
 				return unable
+			} else {
+				ac.expectApproachFedByRoute(approach, "", s.State.Airports[ac.ArrivalAirport])
 			}
 
 			if straightIn {
@@ -362,6 +368,72 @@ func (s *Sim) ClearedApproach(tcw TCW, callsign av.ADSBCallsign, approach string
 				return ac.ClearedApproach(approach, s.State.SimTime, delayReduction, following)
 			}
 		})
+}
+
+// resolveClearedApproach returns the approach that a clearance is for, as
+// ClearedApproach and AtFixCleared take it, filling in what the controller
+// left out. A visual approach with no runway named (_VIS) is to the runway
+// of the expected approach. A clearance with no approach named, which may
+// name its runway (RWY and the runway), leaves the approach to the pilot
+// (7110.65 4-8-1a). The pilot flies the approach they expect if it is to
+// that runway, and otherwise refuses. A pilot who expects none takes the
+// one that choosePilotsApproach finds. An expected visual approach is
+// named, so that what it requires of the pilot applies.
+func (s *Sim) resolveClearedApproach(ac *Aircraft, approach, fix string) (string, speech.CommandIntent) {
+	id, _, _ := strings.Cut(approach, "/LAHSO")
+	lahso := approach[len(id):]
+	assigned := ac.Nav.Approach.Assigned
+	if id == "_VIS" {
+		if assigned == nil {
+			return "", speech.MakeUnableIntent("unable. Which runway is the visual approach for?")
+		}
+		return "_VIS" + assigned.Runway + lahso, nil
+	}
+
+	runway, runwayNamed := strings.CutPrefix(id, "RWY")
+	if id != "" && !runwayNamed {
+		return approach, nil
+	}
+	if assigned != nil {
+		if runwayNamed && assigned.Runway != runway {
+			return "", speech.MakeUnableIntent("unable. We were told to expect the {appr} approach.", assigned.FullName)
+		}
+		if strings.HasPrefix(ac.Nav.Approach.AssignedId, "_VIS") {
+			return ac.Nav.Approach.AssignedId + lahso, nil
+		}
+		return lahso, nil
+	}
+	return s.choosePilotsApproach(ac, runway, fix) + lahso, nil
+}
+
+// choosePilotsApproach returns the instrument approach that a pilot who
+// expects none flies when cleared for "the approach": the first, in order
+// of identifier, that the aircraft's route leads onto, through fix if it
+// is given. It is to runway, or if runway is "", to a runway in use for
+// arrivals. It returns "" if there is none.
+func (s *Sim) choosePilotsApproach(ac *Aircraft, runway, fix string) string {
+	ap := s.State.Airports[ac.ArrivalAirport]
+	if ap == nil {
+		return ""
+	}
+	inUse := util.FilterSlice(s.State.ArrivalRunways, func(ar ArrivalRunway) bool { return ar.Airport == ac.ArrivalAirport })
+	toRunway := func(r string) bool {
+		if runway != "" {
+			return r == runway
+		}
+		return len(inUse) == 0 ||
+			slices.ContainsFunc(inUse, func(ar ArrivalRunway) bool { return ar.Runway.Base() == r })
+	}
+	for _, id := range slices.Sorted(maps.Keys(ap.Approaches)) {
+		appr := ap.Approaches[id]
+		if appr.Type == av.VisualApproach || appr.Type == av.ChartedVisualApproach || !toRunway(appr.Runway) {
+			continue
+		}
+		if ac.Nav.RouteFeedsApproach(appr, ac.STARRunwayWaypoints[appr.Runway], fix) {
+			return id
+		}
+	}
+	return ""
 }
 
 // refuseChartedVisualClearance returns the pilot's refusal of a clearance for

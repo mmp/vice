@@ -1052,8 +1052,9 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   <tr>
                     <td><code>E<var>approach</var></code></td>
                     <td>Tells the aircraft to expect the specified
-                    approach. This command must be used before an aircraft
-                    is cleared for an approach and it also adds the approach
+                    approach. An aircraft must be told to expect an approach
+                    before it is cleared for it, unless its route leads onto
+                    the approach. This command also adds the approach
                     fixes to the end of the aircraft's route.</td>
                     <td><code>EI2L</code></td>
                   </tr>
@@ -1066,24 +1067,38 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   <tr>
                     <td><code>C<var>approach</var></code></td>
                     <td>Clears the aircraft for the specified
-                    approach. The aircraft must have been told to expect the approach before it is cleared for it.
+                    approach. The aircraft must have been told to expect the approach before it is cleared for it,
+                    unless it was told to expect no approach and its route leads onto this one.
                     For a visual approach, the pilot must have reported seeing the airport, an aircraft to follow, or a landmark (for a charted visual approach).</td>
                     <td><code>CI2L</code></td>
                   </tr>
                   <tr>
                     <td><code>C</code></td>
-                    <td>Clears the aircraft for the approach that was previously assigned.</td>
+                    <td>Clears the aircraft for the approach that was previously assigned.
+                    If no approach was assigned, the pilot chooses an instrument approach that the
+                    route leads onto, to a runway in use for arrivals.</td>
                     <td><code>C</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>CRWY<var>runway</var></code></td>
+                    <td>Clears the aircraft for an approach to the given runway, of the pilot's choice:
+                    the previously-assigned approach if it is to that runway, or if no approach was assigned,
+                    an instrument approach to the runway that the route leads onto.</td>
+                    <td><code>CRWY25L</code></td>
                   </tr>
                   <tr>
                     <td><code>A<var>fix</var>/C</code>[<var>approach</var>]</td>
                     <td>Clears the aircraft for the approach when
                     it passes the given fix. The approach identifier is optional;
-                    if not specified, uses the previously-assigned approach.
+                    if not specified, uses the previously-assigned approach,
+                    or if there is none, the pilot's choice of an approach
+                    through the fix, as for <code>C</code>.
+                    The approach can also be <code>RWY</code> and a runway, as for
+                    <code>CRWY</code><var>runway</var>.
                     The fix must be on the aircraft's route, or, for an aircraft
                     on a heading to intercept the approach, on the approach
                     course after the point where the aircraft will join it.</td>
-                    <td><code>AROSLY/C</code></td>
+                    <td><code>AROSLY/C</code>, <code>ACRCUS/CRWY25L</code></td>
                   </tr>
                   <tr>
                     <td><code>A<var>fix</var>/I</code></td>
@@ -1118,7 +1133,8 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>CSI<var>approach</var></code></td>
                     <td>Clears the aircraft "straight in" for the specified approach.
                       (This command is only useful for approaches that include procedure turns.)
-                      The aircraft must have been told to expect the approach before it is cleared for it.</td>
+                      The approach can be left out or given as <code>RWY</code> and a runway, as for <code>C</code>,
+                      and the same rules apply to an approach the aircraft was not told to expect.</td>
                     <td><code>CSII6</code></td>
                   </tr>
                   <tr>
@@ -1155,9 +1171,10 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>RP/3/3</code>, <code>RP/BRIDGE</code>, <code>RP/3/3/BRIDGE</code></td>
                   </tr>
                   <tr>
-                    <td><code>CVA<var>runway</var></code></td>
+                    <td><code>CVA</code>[<var>runway</var>]</td>
                     <td>Clears the aircraft for a visual approach to the
-                    specified runway. Requires the pilot to have the
+                    specified runway, or to the runway of the approach it
+                    was told to expect if the runway is left out. Requires the pilot to have the
                     field in sight (via AP command or spontaneous
                     report) or preceding traffic in sight (via traffic
                     advisory). The aircraft will fly a straight-in
@@ -1631,7 +1648,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 </tr>
                 <tr><td>Cleared Approach</td>
                   <td>
-                    <i>Cleared (approach)</i> /  <i>Cleared straight in (approach)</i> /  <i>At (fix) cleared (approach)</i> /  <i>At (fix) cleared straight in (approach)</i>. Note: a speed assignment after an approach clearance is interpreted as until 5 DME.
+                    <i>Cleared (approach)</i> /  <i>Cleared straight in (approach)</i> /  <i>At (fix) cleared (approach)</i> /  <i>At (fix) cleared straight in (approach)</i> /  <i>Cleared approach</i> /  <i>Cleared approach runway (runway)</i> /  <i>At (fix) cleared approach</i> /  <i>At (fix) cleared approach runway (runway)</i>. Note: a speed assignment after an approach clearance is interpreted as until 5 DME.
                   </td>
                 </tr>
                 <tr><td>Intercept Localizer / Approach Course</td>

@@ -693,6 +693,24 @@ func (ac *Aircraft) ExpectApproach(id string, ap *av.Airport) speech.CommandInte
 	return intent
 }
 
+// expectApproachFedByRoute has an aircraft that was told to expect no
+// approach expect the instrument approach that a clearance names if its
+// route leads onto it, at fix if fix is given. Where an arrival connects
+// to an approach, the clearance alone tells the pilot what to fly (7110.65
+// 4-8-1a4). A visual approach needs more of the pilot than a route.
+func (ac *Aircraft) expectApproachFedByRoute(approach, fix string, ap *av.Airport) {
+	if ac.Nav.Approach.Assigned != nil || ap == nil {
+		return
+	}
+	ea, unable := ac.Nav.ResolveApproach(ap, approach)
+	if unable != nil || ea.Approach.Type == av.VisualApproach || ea.Approach.Type == av.ChartedVisualApproach {
+		return
+	}
+	if ac.Nav.RouteFeedsApproach(ea.Approach, ac.STARRunwayWaypoints[ea.Approach.Runway], fix) {
+		ac.ExpectApproach(approach, ap)
+	}
+}
+
 func (ac *Aircraft) AtFixCleared(fix, approach string, straightIn bool) speech.CommandIntent {
 	return ac.Nav.AtFixCleared(fix, approach, straightIn)
 }

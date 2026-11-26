@@ -15,7 +15,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 4060 (7956MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "ASA79",
-  "command": "CI4R",
+  "command": "C",
   "stt_aircraft": {
     "Alaska 79": {
       "Callsign": "ASA79",

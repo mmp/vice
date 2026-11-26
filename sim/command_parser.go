@@ -630,13 +630,20 @@ func assignedAltitude(command string) (int, error) {
 }
 
 // parseApproachClearance parses a command that clears the aircraft for an
-// approach: CVA and a runway for a visual; CSI and the approach, or the
-// expected one, for a straight-in; or C and the approach, the expected one
-// if it is left out. It returns the approach as ClearedApproach takes it.
+// approach: CVA and a runway for a visual, the runway of the expected
+// approach if it is left out; CSI and the approach, or the expected one,
+// for a straight-in; or C and the approach, the expected one if it is left
+// out. In place of the approach, RWY and a runway leaves the approach to the
+// pilot. Each may end with /LAHSO and a runway. It returns the approach as
+// ClearedApproach takes it.
 func (s *Sim) parseApproachClearance(command string) (approach string, straightIn bool, ok bool) {
 	rest, isC := strings.CutPrefix(command, "C")
 	if !isC || isAltitudeAssignment(command) {
 		return "", false, false
+	}
+	var lahso string
+	if i := strings.Index(rest, "/LAHSO"); i >= 0 {
+		rest, lahso = rest[:i], rest[i:]
 	}
 	// The other commands that start with C. An approach id never has a "/",
 	// so a crossing restriction at a fix whose name starts with SI, VA, or
@@ -644,14 +651,14 @@ func (s *Sim) parseApproachClearance(command string) (approach string, straightI
 	if rest == "AC" || rest == "WT" || rest == "VS" || strings.Contains(rest, "/") {
 		return "", false, false
 	}
-	if id, ok := strings.CutPrefix(rest, "VA"); ok && id != "" {
-		return "_VIS" + id, true, true
+	if id, ok := strings.CutPrefix(rest, "VA"); ok {
+		return "_VIS" + id + lahso, true, true
 	}
 	if spec, ok := strings.CutPrefix(rest, "DME"); ok && spec != "" {
 		return "", false, false
 	}
 	if appr, ok := strings.CutPrefix(rest, "SI"); ok && (appr == "" || !util.IsAllNumbers(appr)) {
-		return appr, true, true
+		return appr + lahso, true, true
 	}
 	// CT is a contact command for an existing controller, otherwise the
 	// clearance for an approach whose id starts with T.
@@ -660,7 +667,7 @@ func (s *Sim) parseApproachClearance(command string) (approach string, straightI
 			return "", false, false
 		}
 	}
-	return rest, false, true
+	return rest + lahso, false, true
 }
 
 // runOneControlCommand executes a single control command for an aircraft.

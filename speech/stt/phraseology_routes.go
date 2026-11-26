@@ -5,7 +5,9 @@
 package stt
 
 import (
+	"cmp"
 	"fmt"
+	"strings"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
@@ -202,7 +204,8 @@ func (p *phraseology) defineApproachRules() {
 		return cmd
 	}
 
-	expect := func(c captured) string { return withLAHSO(c, "E"+c.str(0), 1) }
+	// An expect of the expected approach restates it; see readApproach.
+	expect := func(c captured) string { return withLAHSO(c, "E"+cmp.Or(c.str(0), c.d.assignedApproachID()), 1) }
 	p.orSayAgain(p.command("expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]", expect).in(categoryApproachExpect),
 		"APPROACH")
 	p.command("vector|vectors [for] [to] [the] {approach} [approach] [{lahso}]", expect).in(categoryApproachExpect)
@@ -236,7 +239,7 @@ func (p *phraseology) defineApproachRules() {
 	// sound like another kind of approach.
 	p.command("cleared|clear [for] [the] {misheard_words} approach", func(c captured) string {
 		if a, ok := c.d.assignedApproach(); ok && !c.d.namesOtherKind(a, c.start+1, c.end-1) {
-			return "C" + a.id
+			return "C"
 		}
 		return ""
 	}).in(categoryApproachClearance)
@@ -254,8 +257,8 @@ func (p *phraseology) defineApproachRules() {
 	// An approach named with no verb: the clearance for the approach the
 	// aircraft expects, and otherwise the approach to expect.
 	p.command("{named_approach} [approach]", func(c captured) string {
-		if c.d.assignedApproachID() == c.str(0) {
-			return "C" + c.str(0)
+		if id := c.str(0); id == "" || id == c.d.assignedApproachID() {
+			return "C" + id
 		}
 		return "E" + c.str(0)
 	}).in(categoryApproachExpect).scaled(impliedScale)
@@ -266,12 +269,31 @@ func (p *phraseology) defineApproachRules() {
 	// fix has to be heard well.
 	p.command("and {sure_fix} cleared|clear [for] [the] {approach} [approach]", atFix).in(categoryApproachClearance)
 	// "Cleared approach" with no approach named, perhaps with its runway:
-	// the approach that the aircraft expects.
-	atFixAssigned := func(c captured) string { return "A" + c.str(0) + "/C" }
-	p.command("at {fix} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixAssigned).
+	// the approach is the pilot's choice.
+	choice := func(c captured, i int) string {
+		if !c.has(i) {
+			return ""
+		}
+		for _, side := range []string{"left", "right", "center"} {
+			if c.said(side) {
+				return fmt.Sprintf("RWY%d%s", c.int(i), strings.ToUpper(side[:1]))
+			}
+		}
+		return fmt.Sprintf("RWY%d", c.int(i))
+	}
+	atFixChoice := func(c captured) string { return "A" + c.str(0) + "/C" + choice(c, 1) }
+	p.command("at {fix} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixChoice).
 		in(categoryApproachClearance)
-	p.command("and {sure_fix} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixAssigned).
+	p.command("and {sure_fix} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixChoice).
 		in(categoryApproachClearance)
+	// Without the fix, a word between "cleared" and "approach" is an
+	// approach name that was not understood.
+	p.command("cleared|clear approach [runway {runway_number} [left|right|center]]", func(c captured) string {
+		if c.d.text(c.start+1) != "approach" {
+			return ""
+		}
+		return "C" + choice(c, 0)
+	}).in(categoryApproachClearance)
 	p.command("at {fix} [cleared] [clear] straight [in] [for] [the] {approach} [approach]", func(c captured) string {
 		return "A" + c.str(0) + "/CSI" + c.str(1)
 	}).in(categoryApproachClearance)

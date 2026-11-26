@@ -1515,7 +1515,7 @@ func TestNavigationCommands(t *testing.T) {
 					CandidateApproaches: map[string]string{"ILS Runway 27": "I27", "RNAV Runway 27": "R27"},
 				},
 			},
-			expected: "AAL2041 ALYNDI/C",
+			expected: "AAL2041 ALYNDI/CRWY27",
 		},
 		{
 			name:       "at fix cleared approach with no approach name",
@@ -1531,6 +1531,66 @@ func TestNavigationCommands(t *testing.T) {
 				},
 			},
 			expected: "AAL2041 ALYNDI/C",
+		},
+		{
+			name:       "cleared approach with no approach named or expected",
+			transcript: "American 2041 cleared approach",
+			aircraft: map[string]Aircraft{
+				"American 2041": {
+					Callsign:            "AAL2041",
+					Altitude:            9000,
+					State:               "arrival",
+					AssignedApproach:    "",
+					Fixes:               map[string]string{"Lyndi": "LYNDI"},
+					CandidateApproaches: map[string]string{"ILS Runway 27L": "I7L", "RNAV Runway 27L": "R7L", "ILS Runway 9": "I9"},
+				},
+			},
+			expected: "AAL2041 C",
+		},
+		{
+			name:       "cleared approach runway with no approach named",
+			transcript: "American 2041 cleared approach runway two seven left",
+			aircraft: map[string]Aircraft{
+				"American 2041": {
+					Callsign:            "AAL2041",
+					Altitude:            9000,
+					State:               "arrival",
+					AssignedApproach:    "ILS Runway 9",
+					Fixes:               map[string]string{"Lyndi": "LYNDI"},
+					CandidateApproaches: map[string]string{"ILS Runway 27L": "I7L", "RNAV Runway 27L": "R7L", "ILS Runway 9": "I9"},
+				},
+			},
+			expected: "AAL2041 CRWY27L",
+		},
+		{
+			name:       "at fix cleared approach runway with no approach expected",
+			transcript: "American 2041 at Lyndi cleared approach runway niner",
+			aircraft: map[string]Aircraft{
+				"American 2041": {
+					Callsign:            "AAL2041",
+					Altitude:            9000,
+					State:               "arrival",
+					AssignedApproach:    "",
+					Fixes:               map[string]string{"Lyndi": "LYNDI"},
+					CandidateApproaches: map[string]string{"ILS Runway 27L": "I7L", "RNAV Runway 27L": "R7L", "ILS Runway 9": "I9"},
+				},
+			},
+			expected: "AAL2041 ALYNDI/CRWY9",
+		},
+		{
+			name:       "descend via the arrival cleared approach",
+			transcript: "American 2041 descend via the Anjll four arrival cleared approach",
+			aircraft: map[string]Aircraft{
+				"American 2041": {
+					Callsign:            "AAL2041",
+					Altitude:            9000,
+					State:               "arrival",
+					AssignedApproach:    "",
+					Fixes:               map[string]string{"Lyndi": "LYNDI"},
+					CandidateApproaches: map[string]string{"ILS Runway 27L": "I7L", "RNAV Runway 27L": "R7L", "ILS Runway 9": "I9"},
+				},
+			},
+			expected: "AAL2041 DVS C",
 		},
 		{
 			name:       "at fix cleared straight in approach",

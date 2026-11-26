@@ -557,8 +557,9 @@ func isDirect(cmd string) bool {
 // isApproachClearance reports whether cmd clears the aircraft for an
 // approach.
 func isApproachClearance(cmd string) bool {
-	return len(cmd) > 1 && cmd[0] == 'C' && cmd != "CAC" && cmd != "CWT" && cmd != "CVS" && !isDigits(cmd[1:]) &&
-		!strings.Contains(cmd, "/")
+	cmd, _, _ = strings.Cut(cmd, "/LAHSO")
+	return cmd == "C" || len(cmd) > 1 && cmd[0] == 'C' && cmd != "CAC" && cmd != "CWT" && cmd != "CVS" &&
+		!isDigits(cmd[1:]) && !strings.Contains(cmd, "/")
 }
 
 // compose applies the rules that relate the commands of a transmission

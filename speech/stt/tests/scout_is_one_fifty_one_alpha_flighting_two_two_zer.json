@@ -3,7 +3,7 @@
   "transcript": "Scout is one fifty one alpha flighting two two zero, clear dials approach.",
   "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
   "callsign": "SKW151A",
-  "command": "H220 CI4R",
+  "command": "H220 C",
   "reason": "ILS, not understood, between cleared and approach: the approach that is expected",
   "stt_aircraft": {
     "Delta 28 28": {

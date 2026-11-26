@@ -3,7 +3,7 @@
   "transcript": "Alaska 713 flighting 220 cleared out this approach.",
   "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
   "callsign": "ASA713",
-  "command": "H220 CI4R",
+  "command": "H220 C",
   "reason": "ILS, not understood, between cleared and approach: the approach that is expected",
   "stt_aircraft": {
     "Alaska seven 13": {

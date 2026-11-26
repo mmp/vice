@@ -208,7 +208,7 @@ func TestMisheardPhraseology(t *testing.T) {
 		{"heading as on", arrival, "turn left on 330", "L330"},
 		{"heading as at in", arrival, "turn right at in two nine zero", "R290"},
 		{"hundred and tens", arrival, "reduce speed to two hundred ten", "S210"},
-		{"approach not understood, one expected", expecting, "cleared dials approach", "CR22"},
+		{"approach not understood, one expected", expecting, "cleared dials approach", "C"},
 		{"approach not understood, none expected", arrival, "cleared dials approach", "SAYAGAIN/APPROACH"},
 		{"another kind of approach than the one expected", expecting, "cleared ils approach", "CI22"},
 		{"kind of approach not understood", arrival, "expect the islands two two approach", "EI22"},
@@ -216,6 +216,27 @@ func TestMisheardPhraseology(t *testing.T) {
 	} {
 		if got := decodeFor(tt.ac, tt.words); got != tt.expected {
 			t.Errorf("%s: %q: got %q, want %q", tt.name, tt.words, got, tt.expected)
+		}
+	}
+}
+
+// TestApproachKindAlone checks that an approach named by its kind alone is
+// the expected one when other approaches share the kind, and that the
+// command then leaves the approach to the expected one.
+func TestApproachKindAlone(t *testing.T) {
+	approaches := map[string]string{"ILS Runway 24R": "I4R", "ILS Runway 25L": "I5L", "RNAV Y Runway 24R": "RY4R"}
+	expecting := Aircraft{Altitude: 6000, State: "arrival", CandidateApproaches: approaches,
+		AssignedApproach: "ILS Runway 24R", Fixes: map[string]string{"circus": "CRCUS"}}
+	for _, tt := range []struct{ words, expected string }{
+		{"cleared ils approach", "C"},
+		{"cleared straight in ils approach", "CSI"},
+		{"at circus cleared ils approach", "ACRCUS/C"},
+		{"expect the ils approach", "EI4R"},
+		{"cleared rnav approach", "CRY4R"},
+		{"cleared ils runway two five left approach", "CI5L"},
+	} {
+		if got := decodeFor(expecting, tt.words); got != tt.expected {
+			t.Errorf("%q: got %q, want %q", tt.words, got, tt.expected)
 		}
 	}
 }
@@ -489,6 +510,20 @@ func TestComposeRepeatedCommands(t *testing.T) {
 		if got := compose(slices.Clone(tt.input), &Aircraft{}); !slices.Equal(got, tt.expected) {
 			t.Errorf("%v: got %v, want %v", tt.input, got, tt.expected)
 		}
+	}
+}
+
+// TestComposeClearanceIncludesIntercept checks that an intercept said with
+// an approach clearance, in each of the clearance's forms, is dropped.
+func TestComposeClearanceIncludesIntercept(t *testing.T) {
+	for _, clearance := range []string{"C", "CI22L", "CRWY22L", "CI22L/LAHSO4R", "CVA22L/LAHSO4R"} {
+		if got := compose([]string{clearance, "I"}, &Aircraft{}); !slices.Equal(got, []string{clearance}) {
+			t.Errorf("%s I: got %v, want [%s]", clearance, got, clearance)
+		}
+	}
+	// A crossing restriction is not a clearance.
+	if got := compose([]string{"CROSLY/A50", "I"}, &Aircraft{}); !slices.Equal(got, []string{"CROSLY/A50", "I"}) {
+		t.Errorf("CROSLY/A50 I: got %v", got)
 	}
 }
 

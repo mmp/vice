@@ -207,6 +207,11 @@ func TestParseControlCommand(t *testing.T) {
 		{"CSI", approachClearance, cleared},
 		{"CSII22L", approachClearance, cleared},
 		{"CVA22L", approachClearance, unable},
+		{"CVA", approachClearance, unable},
+		{"CRWY22L", approachClearance, cleared},
+		{"AROSLY/CRWY22L", plainCommand, approach},
+		{"CI22L/LAHSO4R", approachClearance, cleared},
+		{"CVA22L/LAHSO4R", approachClearance, unable},
 		{"AROSLY/C", plainCommand, approach},
 		{"AROSLY/CI22L", plainCommand, approach},
 		{"AROSLY/CSII22L", plainCommand, approach},
@@ -324,5 +329,112 @@ func TestParseSTTTestCommands(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// TestClearanceLeftToExpectedApproach checks the clearances that leave the
+// approach or its runway to the one the aircraft expects.
+func TestClearanceLeftToExpectedApproach(t *testing.T) {
+	run := func(s *Sim, callsign av.ADSBCallsign, command string) *Aircraft {
+		s.RunControlCommands(E2ETCW(), callsign, command, 0, 0, "", false)
+		return s.Aircraft[callsign]
+	}
+
+	for command, cleared := range map[string]bool{"CRWY22L": true, "CSIRWY22L": true, "CRWY4R": false, "AROSLY/CRWY4R": false} {
+		s, callsign := newCommandTestSim(t)
+		if ac := run(s, callsign, command); ac.Nav.Approach.EffectivelyCleared() != cleared {
+			t.Errorf("%s: cleared %v for the expected ILS 22L, want %v", command, !cleared, cleared)
+		}
+	}
+
+	t.Run("CVA with no expected approach", func(t *testing.T) {
+		s, callsign := newCommandTestSim(t)
+		ac := s.Aircraft[callsign]
+		ac.Nav.Approach = nav.Approach{}
+		ac.FieldInSight = true
+		if run(s, callsign, "CVA"); ac.Nav.Approach.Cleared {
+			t.Errorf("CVA with no runway to take was not refused")
+		}
+	})
+
+	// CVA is the visual to the expected approach's runway, and C for an
+	// expected visual is the clearance for that visual.
+	for _, fieldInSight := range []bool{false, true} {
+		readback := func(expect, command string) string {
+			s, callsign := newCommandTestSim(t)
+			s.Aircraft[callsign].FieldInSight = fieldInSight
+			if expect != "" {
+				run(s, callsign, expect)
+			}
+			return s.RunControlCommands(E2ETCW(), callsign, command, 0, 0, "", false).ReadbackSpokenText
+		}
+		if cva, want := readback("", "CVA"), readback("", "CVA22L"); cva != want {
+			t.Errorf("field in sight %v: CVA reads back %q, CVA22L %q", fieldInSight, cva, want)
+		}
+		if c, want := readback("EVA22L", "C"), readback("EVA22L", "CVA22L"); c != want {
+			t.Errorf("field in sight %v: C reads back %q, CVA22L %q", fieldInSight, c, want)
+		}
+	}
+}
+
+// TestClearanceHoldShort checks that a clearance with a hold-short runway
+// passes the runway on to the pilot.
+func TestClearanceHoldShort(t *testing.T) {
+	for _, command := range []string{"CI22L/LAHSO4R", "C/LAHSO4R", "CRWY22L/LAHSO4R"} {
+		s, callsign := newCommandTestSim(t)
+		approach, straightIn, ok := s.parseApproachClearance(command)
+		if !ok {
+			t.Fatalf("%s is not a clearance", command)
+		}
+		intent, err := s.ClearedApproach(E2ETCW(), callsign, approach, straightIn, 0)
+		if err != nil {
+			t.Fatalf("%s: %v", command, err)
+		}
+		if ci, ok := intent.(speech.ClearedApproachIntent); !ok || ci.LAHSORunway != "4R" {
+			t.Errorf("%s: got %#v, want a clearance holding short of 4R", command, intent)
+		}
+	}
+}
+
+// TestClearanceWithoutExpect checks that an aircraft told to expect no
+// approach takes a clearance for one that its route leads onto, and only
+// that.
+func TestClearanceWithoutExpect(t *testing.T) {
+	tests := []struct {
+		name     string
+		command  string
+		heading  bool
+		accepted bool
+	}{
+		{"route leads onto the approach", "CI22L", false, true},
+		{"straight in", "CSII22L", false, true},
+		{"at a fix of the approach", "AROSLY/CI22L", false, true},
+		{"at a fix off the approach", "AWAVEY/CI22L", false, false},
+		{"on a heading", "CI22L", true, false},
+		{"no approach named", "C", false, true},
+		{"no approach named, on a heading", "C", true, false},
+		{"runway named", "CRWY22L", false, true},
+		{"runway with no approach the route leads onto", "CRWY4R", false, false},
+		{"at a fix with no approach named", "AROSLY/C", false, true},
+		{"at a fix with the runway named", "AROSLY/CRWY22L", false, true},
+		{"at a fix off the approach with no approach named", "AWAVEY/C", false, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			s, callsign := newCommandTestSim(t)
+			ac := s.Aircraft[callsign]
+			ac.Nav.Approach = nav.Approach{}
+			if tt.heading {
+				hdg := math.MagneticHeading(270)
+				ac.Nav.Heading = nav.Heading{Assigned: &hdg}
+			}
+			s.RunControlCommands(E2ETCW(), callsign, tt.command, 0, 0, "", false)
+			if accepted := ac.Nav.Approach.EffectivelyCleared(); accepted != tt.accepted {
+				t.Errorf("%s: cleared %v, want %v", tt.command, accepted, tt.accepted)
+			}
+			if !tt.accepted && ac.Nav.Approach.Assigned != nil {
+				t.Errorf("%s: refused clearance left the aircraft expecting %s", tt.command, ac.Nav.Approach.AssignedId)
+			}
+		})
 	}
 }
