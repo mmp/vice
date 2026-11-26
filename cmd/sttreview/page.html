@@ -102,7 +102,7 @@ async function select(i) {
        '<div id="selected" class="sec"></div>' +
        '<div style="margin-top:8px"><button class="primary" onclick="save()">Save label</button>' +
        '<button onclick="useCurrent()">Use current</button><button onclick="flag()">Flag for investigation</button><button onclick="dismiss()">Dismiss</button><button onclick="undo()">Undo</button><span id="status"></span></div>' +
-       '<div class="keys">j/k or arrows: next/previous · space: play/pause · r: replay · a: edit answer · c: use current · f: flag for investigation, with the note saying what · d: dismiss · u: undo the last save, flag, or dismissal · Enter in a field: save · Esc: leave field</div></div>';
+       '<div class="keys">j/k or arrows: next/previous · space: play/pause · r: replay · a: edit answer · c: use current · f: flag for investigation, with the note saying what · d: dismiss · u: undo the last save, flag, or dismissal · Enter in the answer: save · Esc: leave field</div></div>';
   h += '<div class="sec"><div class="label">Aircraft in context</div><table><tr><th>callsign</th><th>name</th><th>type</th><th>state</th><th>alt</th></tr>';
   for (const a of cur.aircraft || []) {
     h += '<tr><td class="mono">' + (a.addressed ? '▸ ' : '') + esc(a.callsign) + '</td><td>' + esc(a.name) + '</td><td>' + esc(a.type) + '</td><td>' + esc(a.state) + '</td><td>' + (a.altitude || '') + '</td></tr>';
@@ -194,7 +194,7 @@ function useCurrent() { document.getElementById('answer').value = cur.current; d
 document.addEventListener('keydown', e => {
   const inField = e.target.tagName === 'INPUT';
   if (inField) {
-    if (e.key === 'Enter') { e.preventDefault(); save(); }
+    if (e.key === 'Enter') { e.preventDefault(); if (e.target.id === 'answer') save(); }
     else if (e.key === 'Escape') e.target.blur();
     return;
   }
