@@ -33,22 +33,10 @@
         "Y1R": {
           "cifp_id": "RY1R"
         },
-        "V1L": {
-          "cifp_id": "RY1L"
-        },
-        "V1R": {
-          "cifp_id": "RY1R"
-        },
         "Y27": {
           "cifp_id": "RY27"
         },
-        "V27": {
-          "cifp_id": "RY27"
-        },
         "Y9": {
-          "cifp_id": "RY9"
-        },
-        "V9": {
           "cifp_id": "RY9"
         },
         "Z9L": {
@@ -1314,7 +1302,7 @@
           "cifp_id": "R36"
         },
         "R4": {
-          "cifp_id": "I36"
+          "cifp_id": "R4"
         }
       },
       "departure_routes": {

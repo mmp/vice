@@ -8112,7 +8112,7 @@
         },
         "R33": {
           "runway": "33",
-          "type": "ILS",
+          "type": "RNAV",
           "waypoints": [
             "ZAPID/iaf/a2600/nopt LETIC/if/iaf/nopt180/hilpt/a2600 JALGA/a1900/faf",
             "NEXIE/iaf/a2600/nopt LETIC/if/iaf/nopt180/hilpt/a2600 JALGA/a1900/faf"
@@ -11023,7 +11023,7 @@
           "cifp_id": "R13"
         },
         "R3": {
-          "cifp_id": "I31"
+          "cifp_id": "R3"
         },
         "R31": {
           "cifp_id": "R31"

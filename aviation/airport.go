@@ -208,6 +208,17 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 		e.Pop()
 	}
 
+	// Controllers name an approach by its full name, so speech recognition
+	// can tell two approaches apart only if their full names differ.
+	approachesByName := make(map[string]string)
+	for name, appr := range util.SortedMap(ap.Approaches) {
+		if other, ok := approachesByName[appr.FullName]; ok {
+			e.ErrorString("approaches %q and %q have the same full name %q", other, name, appr.FullName)
+		} else {
+			approachesByName[appr.FullName] = name
+		}
+	}
+
 	if ap.DepartureController != "" {
 		if _, ok := controlPositions[ap.DepartureController]; !ok {
 			e.ErrorString("departure_controller %q unknown", ap.DepartureController)

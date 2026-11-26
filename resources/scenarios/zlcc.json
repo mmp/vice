@@ -40,18 +40,6 @@
         },
         "RZ7": {
           "cifp_id": "RZ17"
-        },
-        "34L": {
-          "cifp_id": "I34L"
-        },
-        "34R": {
-          "cifp_id": "I34R"
-        },
-        "16L": {
-          "cifp_id": "I16L"
-        },
-        "16R": {
-          "cifp_id": "I16R"
         }
       },
       "tower_list": 1,

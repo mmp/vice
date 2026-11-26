@@ -848,11 +848,13 @@
         },
         "RNVB7": {
           "cifp_id": "RBNV",
-          "runway": "27"
+          "runway": "27",
+          "full_name": "RNAV Bravo Circle Runway 27"
         },
         "RNVB9": {
           "cifp_id": "RBNV",
-          "runway": "9"
+          "runway": "9",
+          "full_name": "RNAV Bravo Circle Runway 9"
         }
       }
     },
