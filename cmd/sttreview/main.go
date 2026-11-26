@@ -55,7 +55,12 @@ var (
 	cacheFlag     = flag.String("cache", "~/.sttreview/transcripts.jsonl", "`file` of the models' transcripts")
 	decodesFlag   = flag.String("decodes", "~/.sttreview/decodes.json", "`file` of the decoder's outputs, which hold while speech/stt is unchanged")
 	noTranscribe  = flag.Bool("no-transcribe", false, "use only the cached transcripts")
-	score         = flag.Bool("score", false, "report how often each model's transcript decodes to the tests' answers, and exit")
+	score         = flag.Bool("score", false, "report how often each model's transcript decodes to the labels, and exit")
+	selectFlag    = flag.Bool("select", false, "choose the transcript tests in -tests by what they cover (see selectTests), and exit")
+	reselect      = flag.Bool("reselect", false, "with -select, keep only the pinned tests and pick among all candidates")
+	apply         = flag.Bool("apply", false, "with -select, change -tests to match the selection")
+	k             = flag.Int("k", 2, "with -select, pick tests until each feature is in this many `tests`")
+	testsFlag     = flag.String("tests", "speech/stt/tests", "`directory` of the transcript tests")
 	proposalsFlag = flag.String("proposals", "~/.sttreview/proposals.json", "`file` of proposed answers")
 	dismissedFlag = flag.String("dismissed", "~/.sttreview/dismissed.json", "`file` of the dismissed transmissions")
 	labelsFlag    = flag.String("labels", "speech/stt/labels", "`directory` of the reviewers' labels")
@@ -117,6 +122,10 @@ func run(mirror string) error {
 	stt.DisableStdoutTrace()
 	whisper.SetLogCallback(nil)
 
+	if *selectFlag {
+		return selectTests(reports, labels, *testsFlag)
+	}
+
 	if *score {
 		labeled := util.FilterSlice(reports, func(r *report) bool {
 			_, ok := labels[r.ID]
@@ -134,7 +143,7 @@ func run(mirror string) error {
 	unreviewed := util.FilterSlice(reports, func(r *report) bool { return !reviewed[r.ID] })
 	fmt.Printf("%d transmissions: %d labeled, %d flagged, %d dismissed, %d not reviewed\n",
 		len(reports), len(labels), len(flags), len(dismissed), len(unreviewed))
-	fingerprint, err := decoderFingerprint("speech/stt")
+	fingerprint, err := decoderFingerprint()
 	if err != nil {
 		return fmt.Errorf("run sttreview from the root of the repository: %w", err)
 	}

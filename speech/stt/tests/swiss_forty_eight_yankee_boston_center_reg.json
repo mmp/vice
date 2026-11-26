@@ -1,0 +1,120 @@
+{
+  "time": "2026-11-21T05:25:18.881098275Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "PXV4YZ6EDCTPI7RPHQBT24LGE7",
+  "transcript": "Swiss Forty Eight Yankee Boston Center Reg...",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, lima, information, Air Portugal one 60, Swiss 48 yankee, JetBlue 57 72, Speedbird 20 heavy, Cop cod, Libby, Parch, Flape, Boston Logan International Airport, Trait, Deepo, Lonely, PROVIDENCE, NANTUCKET, Whale, Fernz, Plym.",
+  "whisper_duration_ms": 198.894,
+  "audio_duration_ms": 2120,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "Air Portugal one 60": {
+      "Callsign": "TAP160",
+      "LastAddressed": true,
+      "AircraftType": "A319",
+      "Fixes": {
+        "Cop cod": "CPCOD",
+        "Deepo": "DEEPO",
+        "Flape": "FLAPE",
+        "Libby": "LIBBE",
+        "NANTUCKET": "ACK"
+      },
+      "Route": [
+        "ACK",
+        "DEEPO",
+        "FLAPE",
+        "LIBBE",
+        "CPCOD",
+        "KYSKY",
+        "RIFLE",
+        "CREEL",
+        "MYRCA",
+        "RBV",
+        "KIAD"
+      ],
+      "Altitude": 34000,
+      "Heading": 270,
+      "Speed": 413,
+      "AssignedAltitude": 34000,
+      "State": "overflight",
+      "ControllerFrequency": "17",
+      "TrackingController": "17"
+    },
+    "JetBlue 57 72": {
+      "Callsign": "JBU5772",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Fernz": "FERNZ",
+        "Lonely": "LONEY"
+      },
+      "Route": [
+        "FERNZ",
+        "LONEY",
+        "KBOS"
+      ],
+      "Altitude": 28000,
+      "Heading": 337,
+      "Speed": 455,
+      "AssignedAltitude": 28000,
+      "State": "overflight",
+      "ControllerFrequency": "17",
+      "TrackingController": "17"
+    },
+    "Speedbird 20 heavy": {
+      "Callsign": "BAW20",
+      "AircraftType": "B789",
+      "Fixes": {
+        "PROVIDENCE": "PVD",
+        "Parch": "PARCH",
+        "Plym": "PLYMM",
+        "Trait": "TRAIT"
+      },
+      "Route": [
+        "PLYMM",
+        "PVD",
+        "TRAIT",
+        "PARCH",
+        "KJFK"
+      ],
+      "Altitude": 36000,
+      "Heading": 270,
+      "Speed": 420,
+      "AssignedAltitude": 36000,
+      "State": "overflight",
+      "ControllerFrequency": "17",
+      "TrackingController": "17"
+    },
+    "Swiss 48 yankee": {
+      "Callsign": "SWR48Y",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Whale": "WHALE"
+      },
+      "Route": [
+        "WHALE",
+        "LSZH"
+      ],
+      "Altitude": 31000,
+      "Heading": 84,
+      "Speed": 504,
+      "AssignedAltitude": 31000,
+      "State": "overflight",
+      "ControllerFrequency": "17",
+      "TrackingController": "17"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Swiss Forty Eight Yankee Boston Center Reg...\"",
+    "[local-stt] tokens: [swiss forty eight yankee boston center reg]",
+    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
+    "[local-stt] callsign SWR48Y [0,4): evidence 10.00 (name 1.00, ident 1.00), instructions 2.70 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=2.1431ms) ==="
+  ],
+  "report": "2026-11-21/052518.881-1729"
+}

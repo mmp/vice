@@ -1,0 +1,76 @@
+{
+  "time": "2026-11-24T23:56:55.920549224Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ROX2I5JLUSEB2GDNOA5FODE6LD",
+  "transcript": "you know in five heavy academy projects back back to the isle sorry two eight right approach reduce speed two two five zero then descend maintain seven thousand",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, romeo, information, two eight right, runway, r-nav, I L S, United five, Rusty, Adcock, Gray, TULSA, Barts, .",
+  "whisper_duration_ms": 930.716,
+  "audio_duration_ms": 7496,
+  "processor": "CPU: windows/amd64 (16 cores)",
+  "whisper_model": "ggml-base.en-jlvatc-q5_0.bin",
+  "callsign": "UAL5",
+  "command": "EI8R S250 TD70",
+  "stt_aircraft": {
+    "United five": {
+      "Callsign": "UAL5",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Barts": "BARTS",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "BARTS",
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 10000,
+      "Heading": 160,
+      "Speed": 235,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"you know in five heavy academy projects back back to the isle sorry two eight right approach reduce speed two two five zero then descend maintain seven thousand\"",
+    "[local-stt] tokens: [you know in five heavy academy projects back back to the isle sorry two eight right approach reduce speed two two five zero then descend maintain seven thousand]",
+    "[local-stt]   [8,17) \"vector|vectors [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI8R] (evidence 5.52)",
+    "[local-stt]   [17,23) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S250] (evidence 12.55)",
+    "[local-stt]   [23,24) \"then|than\" -\u003e [] (evidence 2.05)",
+    "[local-stt]   [24,28) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [TD70] (evidence 14.55)",
+    "[local-stt] callsign UAL5 [0,5): evidence 1.87 (name 0.67, ident 0.67), instructions 27.67 [EI8R S250 TD70]",
+    "[local-stt] === DecodeTranscript END: \"UAL5 EI8R S250 TD70\" (time=30.7553ms) ==="
+  ],
+  "report": "2026-11-24/235655.920-1"
+}

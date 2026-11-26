@@ -1,0 +1,156 @@
+{
+  "time": "2026-11-24T02:11:13.030768322Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "UB7WMA742NKG622J2KQ2OSKEHI",
+  "transcript": "JetBlue Forty Six climb maintain, actually scratch that descend and maintain five thousand",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, hotel, information, Sardi one, Kennedy five, MADISON, Pepper, CALVERTON, BRIDGEPORT, two, runway, I L S, Avelo three hundred, JetBlue 14 63, Delta four 40 heavy, Sardi, Copy, Dumper, Dunee, Blue, Sheryl, Doggers, plume, speedy, Tweed New Haven Airport, Ship.",
+  "whisper_duration_ms": 153.331,
+  "audio_duration_ms": 6472,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "JBU1463",
+  "command": "D50",
+  "stt_aircraft": {
+    "Avelo three hundred": {
+      "Callsign": "VXP300",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Copy": "KOPPY",
+        "Dunee": "DUNEE",
+        "New Haven": "KHVN",
+        "Sardi": "SARDI",
+        "Sheryl": "SHERL",
+        "Tweed": "KHVN",
+        "plume": "PLUME"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 2": "I2"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two": "2",
+        "visual runway two": "2",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "I2": {
+          "BRIDGEPORT": "BDR",
+          "CALVERTON": "CCC",
+          "MADISON": "MAD",
+          "Pepper": "PEPER",
+          "Salt": "SALLT"
+        }
+      },
+      "STAR": "SARDI1",
+      "Route": [
+        "PLUME",
+        "SHERL",
+        "DUNEE",
+        "KOPPY",
+        "SARDI",
+        "CCC",
+        "KHVN"
+      ],
+      "Altitude": 10000,
+      "Heading": 316,
+      "Speed": 288,
+      "AssignedAltitude": 21000,
+      "AssignedHeading": 180,
+      "State": "arrival",
+      "ControllerFrequency": "66",
+      "TrackingController": "66"
+    },
+    "Delta four 40 heavy": {
+      "Callsign": "DAL440",
+      "AircraftType": "A333",
+      "Fixes": {
+        "Blue": "BLUUU",
+        "Doggers": "DOGRS",
+        "Dumper": "DUMPR",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Ship": "SHIPP",
+        "speedy": "SPDEY"
+      },
+      "SID": "JFK5",
+      "Route": [
+        "SHIPP",
+        "SPDEY",
+        "DOGRS",
+        "BLUUU",
+        "DUMPR",
+        "ISLES",
+        "JENYY",
+        "JOBOC",
+        "DGAA"
+      ],
+      "Altitude": 5000,
+      "Heading": 330,
+      "Speed": 283,
+      "AssignedAltitude": 35000,
+      "AssignedHeading": 330,
+      "State": "departure",
+      "ControllerFrequency": "66",
+      "TrackingController": "66"
+    },
+    "JetBlue 14 63": {
+      "Callsign": "JBU1463",
+      "LastAddressed": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "Blue": "BLUUU",
+        "Doggers": "DOGRS",
+        "Dumper": "DUMPR",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Ship": "SHIPP",
+        "speedy": "SPDEY"
+      },
+      "SID": "JFK5",
+      "Route": [
+        "SHIPP",
+        "SPDEY",
+        "DOGRS",
+        "BLUUU",
+        "DUMPR",
+        "ICCEY",
+        "OHRYN",
+        "GMENN",
+        "BEHHR",
+        "ROLLE",
+        "ATUGI",
+        "ITCHE",
+        "JNFOX",
+        "SAVON",
+        "GRAMN",
+        "SEBIS",
+        "RABAL",
+        "LUCTI",
+        "SINGL",
+        "MNDEZ",
+        "TNCC"
+      ],
+      "Altitude": 11935,
+      "Heading": 343,
+      "Speed": 340,
+      "AssignedAltitude": 35000,
+      "AssignedHeading": 120,
+      "State": "departure",
+      "ControllerFrequency": "66",
+      "TrackingController": "66"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"JetBlue Forty Six climb maintain, actually scratch that descend and maintain five thousand\"",
+    "[local-stt] tokens: [jetblue forty six climb maintain actually scratch that descend and maintain five thousand]",
+    "[local-stt]   [3,5) \"climb|climbing|climbed [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 3.38)",
+    "[local-stt]   [8,13) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 15.40)",
+    "[local-stt] callsign JBU1463 [0,3): evidence 7.79 (name 1.00, ident 0.64), instructions 15.78 [D50]",
+    "[local-stt]   [3,5) \"climb|climbing|climbed [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 3.38)",
+    "[local-stt]   [8,13) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 15.40)",
+    "[local-stt] callsign JBU1463 [0,2): evidence 5.49 (name 1.00, ident 0.48), instructions 15.78 [D50]",
+    "[local-stt] === DecodeTranscript END: \"JBU1463 D50\" (time=11.9821ms) ==="
+  ],
+  "report": "2026-11-24/021113.030-3937"
+}

@@ -28,7 +28,6 @@
 package main
 
 import (
-	"bufio"
 	"cmp"
 	"errors"
 	"flag"
@@ -36,16 +35,17 @@ import (
 	"io"
 	"io/fs"
 	"maps"
-	"math/bits"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
 	"runtime"
 	"slices"
-	"strconv"
 	"strings"
 	"sync"
+
+	"github.com/mmp/vice/cmd/internal/coverselect"
+	"github.com/mmp/vice/util"
 )
 
 const traceExt = ".jsonl.gz"
@@ -132,7 +132,7 @@ func run(mirror string) error {
 		return fmt.Errorf("building nav for coverage: %w", err)
 	}
 
-	cov := &coverage{ids: make(map[string]int)}
+	cov := coverselect.NewFeatures()
 	if err := replayAll(cands, bin, filepath.Join(root, "nav"), tmp, cov); err != nil {
 		return err
 	}
@@ -143,8 +143,17 @@ func run(mirror string) error {
 			kept = append(kept, i)
 		}
 	}
-	picks := pick(cands, kept, cov.n)
-	report(cands, kept, picks, pinned, cov.n)
+	features := util.MapSlice(cands, func(c candidate) []int { return c.features })
+	eligible := util.MapSlice(cands, func(c candidate) bool { return c.replays })
+	// Among traces with as many needed features, prefer one in the corpus,
+	// so that the corpus changes less, and then the smaller one.
+	picks := coverselect.Pick(features, eligible, kept, cov.Len(), *k, func(a, b int) bool {
+		if cands[a].corpus != cands[b].corpus {
+			return cands[a].corpus
+		}
+		return cmp.Or(cmp.Compare(cands[a].size, cands[b].size), strings.Compare(cands[a].path, cands[b].path)) < 0
+	})
+	report(cands, features, kept, picks, pinned, cov.Len())
 
 	if *apply {
 		return applySelection(cands, kept, picks, corpusDir, synced)
@@ -215,29 +224,9 @@ func findCandidates(corpusDir, mirror string, synced map[string]bool) ([]candida
 	return cands, err
 }
 
-// coverage numbers the features that the traces cover: a statement block of
-// nav and the power of two of how many times it ran.
-type coverage struct {
-	mu  sync.Mutex
-	ids map[string]int
-	n   int
-}
-
-func (c *coverage) id(feature string) int {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	id, ok := c.ids[feature]
-	if !ok {
-		id = c.n
-		c.ids[feature] = id
-		c.n++
-	}
-	return id
-}
-
 // replayAll replays each candidate in the nav test binary bin, one process
 // per trace, and records whether it replays exactly and what it covers.
-func replayAll(cands []candidate, bin, navDir, tmp string, cov *coverage) error {
+func replayAll(cands []candidate, bin, navDir, tmp string, cov *coverselect.Features) error {
 	work := make(chan int)
 	errs := make(chan error, len(cands))
 	var wg sync.WaitGroup
@@ -262,7 +251,7 @@ func replayAll(cands []candidate, bin, navDir, tmp string, cov *coverage) error 
 	return <-errs
 }
 
-func replay(c *candidate, bin, navDir, profile string, cov *coverage) error {
+func replay(c *candidate, bin, navDir, profile string, cov *coverselect.Features) error {
 	name := strings.TrimSuffix(c.name(), traceExt)
 	cmd := exec.Command(bin, "-test.run", "^TestTraces$/^"+regexp.QuoteMeta(name)+"$",
 		"-test.coverprofile", profile, "-traces", filepath.Dir(c.path))
@@ -276,25 +265,8 @@ func replay(c *candidate, bin, navDir, profile string, cov *coverage) error {
 	}
 	c.replays = true
 
-	f, err := os.Open(profile)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	sc := bufio.NewScanner(f)
-	for sc.Scan() {
-		// A line is "file:start,end statements count", after a "mode:" line.
-		fields := strings.Fields(sc.Text())
-		if len(fields) != 3 || fields[2] == "0" {
-			continue
-		}
-		n, err := strconv.ParseUint(fields[2], 10, 64)
-		if err != nil {
-			return fmt.Errorf("%s: %w", profile, err)
-		}
-		c.features = append(c.features, cov.id(fields[0]+"#"+strconv.Itoa(bits.Len64(n))))
-	}
-	if err := sc.Err(); err != nil {
+	var err error
+	if c.features, err = cov.ReadProfile(profile); err != nil {
 		return err
 	}
 	if len(c.features) == 0 {
@@ -303,55 +275,7 @@ func replay(c *candidate, bin, navDir, profile string, cov *coverage) error {
 	return nil
 }
 
-// pick returns the indices of the picks, in the order picked. Among traces
-// with the same number of features that are still needed, it prefers one in
-// the corpus, so that the corpus changes less, and then the smaller one.
-func pick(cands []candidate, kept []int, n int) []int {
-	have := make([]int, n) // how many kept or picked traces have each feature
-	taken := make([]bool, len(cands))
-	for _, i := range kept {
-		taken[i] = true
-		for _, f := range cands[i].features {
-			have[f]++
-		}
-	}
-
-	var picks []int
-	for {
-		best, bestGain := -1, 0
-		for i, c := range cands {
-			if taken[i] || !c.replays {
-				continue
-			}
-			gain := 0
-			for _, f := range c.features {
-				if have[f] < *k {
-					gain++
-				}
-			}
-			if gain > 0 && (best < 0 || gain > bestGain || gain == bestGain && better(c, cands[best])) {
-				best, bestGain = i, gain
-			}
-		}
-		if best < 0 {
-			return picks
-		}
-		taken[best] = true
-		picks = append(picks, best)
-		for _, f := range cands[best].features {
-			have[f]++
-		}
-	}
-}
-
-func better(a, b candidate) bool {
-	if a.corpus != b.corpus {
-		return a.corpus
-	}
-	return cmp.Or(cmp.Compare(a.size, b.size), strings.Compare(a.path, b.path)) < 0
-}
-
-func report(cands []candidate, kept, picks []int, pinned map[string]bool, n int) {
+func report(cands []candidate, features [][]int, kept, picks []int, pinned map[string]bool, n int) {
 	var corpus, mirror, mirrorReplays int
 	for _, c := range cands {
 		switch {
@@ -370,34 +294,26 @@ func report(cands []candidate, kept, picks []int, pinned map[string]bool, n int)
 	fmt.Printf("%d traces in nav/testtraces, %d of them pinned; %d new in the mirror, of which %d replay exactly\n",
 		corpus, len(pinned), mirror, mirrorReplays)
 
-	// How many traces have each feature: all of the candidates, and those
-	// that the selection keeps or picks.
-	all, selected := make([]int, n), make([]int, n)
-	for _, c := range cands {
-		for _, f := range c.features {
-			all[f]++
-		}
-	}
+	selected := slices.Concat(kept, picks)
 	var size int64
 	var fromCorpus int
-	for _, i := range slices.Concat(kept, picks) {
+	for _, i := range selected {
 		size += cands[i].size
 		if cands[i].corpus {
 			fromCorpus++
 		}
-		for _, f := range cands[i].features {
-			selected[f]++
-		}
 	}
-	atLeast := func(have []int, m int) int {
-		return len(slices.DeleteFunc(slices.Clone(have), func(h int) bool { return h < m }))
+	all := make([]int, len(cands))
+	for i := range all {
+		all[i] = i
 	}
 
-	fmt.Printf("The candidates have %d features; %d of them are in at least %d candidates\n", n, atLeast(all, *k), *k)
+	fmt.Printf("The candidates have %d features; %d of them are in at least %d candidates\n", n,
+		coverselect.AtLeast(features, all, n, *k), *k)
 	fmt.Printf("Kept %d traces and picked %d, %d of them new; the selection is %d traces, %.1f MB\n",
 		len(kept), len(picks), len(kept)+len(picks)-fromCorpus, len(kept)+len(picks), float64(size)/(1<<20))
 	fmt.Printf("The selection has %d features, %d of them in at least %d traces\n",
-		atLeast(selected, 1), atLeast(selected, *k), *k)
+		coverselect.AtLeast(features, selected, n, 1), coverselect.AtLeast(features, selected, n, *k), *k)
 	if *reselect {
 		fmt.Printf("It drops %d traces from nav/testtraces\n", corpus-fromCorpus)
 	}

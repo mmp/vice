@@ -38,6 +38,11 @@ type TestFile struct {
 	Reason            string              `json:"reason,omitempty"` // the reviewer's note on the expected output
 	STTAircraft       map[string]Aircraft `json:"stt_aircraft"`
 	Logs              []string            `json:"logs,omitempty"`
+
+	// Report names the reported transmission that a test came from, by its
+	// path below the archive's stt folder without the extension, so that
+	// its audio and label can be found.
+	Report string `json:"report,omitempty"`
 }
 
 // LoadTestFile reads and parses one test-file JSON.

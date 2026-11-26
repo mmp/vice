@@ -1,0 +1,592 @@
+{
+  "time": "2026-11-20T17:30:01.027244639Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "7HT2DCZTNNVA3U5N5RNRPONJ2N",
+  "transcript": "United Sixty Eight Fifty One maintain mach point eight zero",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, quebec, golf, information, Seever four, Riffle three, golfs, Atrec, Inwood, Drake, Rivet, Zing, Penny, Bossy, one seven left, one seven center, runway, I L S, United 68 54, United six, United 14 26, citation zero eight two, citation ten zero eight two, citation X zero eight two, november one five zero eight two, Frontier Flight 79 87, Fedex 42 66 heavy, Envoy 39 81, Cathay five 99 heavy, American 82, American 75 86, American 66, American 63, American 52 40, Yeah but, Nuss, Aces, Them, Bridge, Fakey, switch, Seever, Litter, TULSA, Neck, riffle, Just, Sailor, RICH MOUNTAIN, Axe, Rolls, Leather, Dimple, Chimley, Dallas Fort Worth International Airport, TEXARKANA, BELCHER, ARDMORE, BONHAM, Marmac, Please, Few, Proud, Dwine, RANGER.",
+  "whisper_duration_ms": 259.443,
+  "audio_duration_ms": 4168,
+  "processor": "GPU: NVIDIA GeForce RTX 3080 (10267MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "UAL6854",
+  "command": "M80",
+  "stt_aircraft": {
+    "American 52 40": {
+      "Callsign": "AAL5240",
+      "AircraftType": "B738",
+      "Fixes": {
+        "George Bush Intercontinental": "KIAH",
+        "RANGER": "FUZ"
+      },
+      "Route": [
+        "FUZ",
+        "KIAH"
+      ],
+      "Altitude": 30000,
+      "Heading": 194,
+      "Speed": 427,
+      "AssignedAltitude": 30000,
+      "State": "overflight",
+      "ControllerFrequency": "50",
+      "TrackingController": "50"
+    },
+    "American 63": {
+      "Callsign": "AAL63",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Aces": "AACES",
+        "Dimple": "DIMPL",
+        "Dwine": "DWINE",
+        "Fakey": "FAKEY",
+        "riffle": "RIFFL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual one seven left": "17L",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Atrec": "ATREC",
+          "Hangs": "HANGS",
+          "golfs": "GOLFS"
+        }
+      },
+      "STAR": "RIFFL3",
+      "Route": [
+        "DWINE",
+        "DIMPL",
+        "RIFFL",
+        "FAKEY",
+        "AACES",
+        "KOKC"
+      ],
+      "Altitude": 24800,
+      "Heading": 274,
+      "Speed": 426,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "50",
+      "TrackingController": "50"
+    },
+    "American 66": {
+      "Callsign": "AAL66",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Leather": "LETHR",
+        "Neck": "NECKK",
+        "Proud": "PROWD",
+        "Sailor": "SAYLR",
+        "Seever": "SEEVR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "PROWD",
+        "LETHR",
+        "NECKK",
+        "SAYLR",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 29246,
+      "Heading": 245,
+      "Speed": 462,
+      "AssignedAltitude": 34000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "American 75 86": {
+      "Callsign": "AAL7586",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Few": "FEWWW",
+        "Leather": "LETHR",
+        "Neck": "NECKK",
+        "Proud": "PROWD",
+        "Sailor": "SAYLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "FEWWW",
+        "PROWD",
+        "LETHR",
+        "NECKK",
+        "SAYLR",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 34000,
+      "Heading": 244,
+      "Speed": 495,
+      "AssignedAltitude": 34000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "American 82": {
+      "Callsign": "AAL82",
+      "LastAddressed": true,
+      "AircraftType": "A321",
+      "Fixes": {
+        "Chimley": "CHMLI",
+        "Just": "JUSST",
+        "Please": "PLEZE",
+        "Them": "THEMM",
+        "switch": "SWTCH"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "PLEZE",
+        "CHMLI",
+        "JUSST",
+        "SWTCH",
+        "THEMM",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 31459,
+      "Heading": 215,
+      "Speed": 466,
+      "AssignedAltitude": 34000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "Cathay five 99 heavy": {
+      "Callsign": "CPA599",
+      "AircraftType": "A333",
+      "Fixes": {
+        "Marmac": "MRMAC",
+        "Rolls": "ROLLS"
+      },
+      "Route": [
+        "MRMAC",
+        "ROLLS",
+        "PANC"
+      ],
+      "Altitude": 34000,
+      "Heading": 329,
+      "Speed": 481,
+      "AssignedAltitude": 34000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    },
+    "Envoy 39 81": {
+      "Callsign": "ENY3981",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Axe": "AXXEE",
+        "BONHAM": "BYP",
+        "TULSA": "TUL"
+      },
+      "Route": [
+        "BYP",
+        "AXXEE",
+        "TUL",
+        "BUM",
+        "KORD"
+      ],
+      "Altitude": 35000,
+      "Heading": 47,
+      "Speed": 466,
+      "AssignedAltitude": 35000,
+      "State": "overflight",
+      "ControllerFrequency": "50",
+      "TrackingController": "50"
+    },
+    "Fedex 42 66 heavy": {
+      "Callsign": "FDX4266",
+      "AircraftType": "A306",
+      "Fixes": {
+        "ARDMORE": "ADM",
+        "Litter": "LITTR",
+        "RICH MOUNTAIN": "PGO"
+      },
+      "Route": [
+        "ADM",
+        "PGO",
+        "LITTR",
+        "KMEM"
+      ],
+      "Altitude": 35000,
+      "Heading": 91,
+      "Speed": 471,
+      "AssignedAltitude": 35000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    },
+    "Frontier Flight 79 87": {
+      "Callsign": "FFT7987",
+      "AircraftType": "A321",
+      "Fixes": {
+        "BELCHER": "EIC"
+      },
+      "Route": [
+        "EIC",
+        "KMIA"
+      ],
+      "Altitude": 33000,
+      "Heading": 128,
+      "Speed": 438,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    },
+    "United 14 26": {
+      "Callsign": "UAL1426",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Marmac": "MRMAC",
+        "Rolls": "ROLLS"
+      },
+      "Route": [
+        "MRMAC",
+        "ROLLS",
+        "PANC"
+      ],
+      "Altitude": 30000,
+      "Heading": 326,
+      "Speed": 452,
+      "AssignedAltitude": 30000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    },
+    "United 68 54": {
+      "Callsign": "UAL6854",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Chimley": "CHMLI",
+        "Just": "JUSST",
+        "Seever": "SEEVR",
+        "Them": "THEMM",
+        "switch": "SWTCH"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "CHMLI",
+        "JUSST",
+        "SWTCH",
+        "THEMM",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 30535,
+      "Heading": 267,
+      "Speed": 463,
+      "AssignedAltitude": 34000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "United six": {
+      "Callsign": "UAL6",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Bridge": "BRDJE",
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Nuss": "NUSSS",
+        "Sailor": "SAYLR",
+        "Seever": "SEEVR",
+        "Yeah but": "YAHBT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "SAYLR",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 24511,
+      "Heading": 244,
+      "Speed": 426,
+      "AssignedAltitude": 34000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "citation X zero eight two": {
+      "Callsign": "N15082/T",
+      "AircraftType": "C750",
+      "Fixes": {
+        "TEXARKANA": "TXK"
+      },
+      "Route": [
+        "TXK",
+        "ELD",
+        "MHZ",
+        "MERDN",
+        "KMCO"
+      ],
+      "Altitude": 32000,
+      "Heading": 97,
+      "Speed": 464,
+      "AssignedAltitude": 32000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48",
+      "AddressingForm": 1
+    },
+    "citation ten zero eight two": {
+      "Callsign": "N15082/T",
+      "AircraftType": "C750",
+      "Fixes": {
+        "TEXARKANA": "TXK"
+      },
+      "Route": [
+        "TXK",
+        "ELD",
+        "MHZ",
+        "MERDN",
+        "KMCO"
+      ],
+      "Altitude": 32000,
+      "Heading": 97,
+      "Speed": 464,
+      "AssignedAltitude": 32000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48",
+      "AddressingForm": 1
+    },
+    "citation zero eight two": {
+      "Callsign": "N15082/T",
+      "AircraftType": "C750",
+      "Fixes": {
+        "TEXARKANA": "TXK"
+      },
+      "Route": [
+        "TXK",
+        "ELD",
+        "MHZ",
+        "MERDN",
+        "KMCO"
+      ],
+      "Altitude": 32000,
+      "Heading": 97,
+      "Speed": 464,
+      "AssignedAltitude": 32000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48",
+      "AddressingForm": 1
+    },
+    "november one five zero eight two": {
+      "Callsign": "N15082",
+      "AircraftType": "C750",
+      "Fixes": {
+        "TEXARKANA": "TXK"
+      },
+      "Route": [
+        "TXK",
+        "ELD",
+        "MHZ",
+        "MERDN",
+        "KMCO"
+      ],
+      "Altitude": 32000,
+      "Heading": 97,
+      "Speed": 464,
+      "AssignedAltitude": 32000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"United Sixty Eight Fifty One maintain mach point eight zero\"",
+    "[local-stt] tokens: [united sixty eight fifty one maintain mach point eight zero]",
+    "[local-stt]   [5,10) \"[maintain] {mach_value}\" -\u003e [M80] (evidence 12.40)",
+    "[local-stt] callsign UAL6854 [0,5): evidence 12.18 (name 1.00, ident 0.80), instructions 10.40 [M80]",
+    "[local-stt]   [5,10) \"[maintain] {mach_value}\" -\u003e [M80] (evidence 12.40)",
+    "[local-stt] callsign UAL6854 [0,4): evidence 10.74 (name 1.00, ident 0.80), instructions 10.40 [M80]",
+    "[local-stt]   [5,10) \"[maintain] {mach_value}\" -\u003e [M80] (evidence 12.40)",
+    "[local-stt] callsign UAL6854 [0,3): evidence 7.16 (name 1.00, ident 0.60), instructions 10.40 [M80]",
+    "[local-stt] === DecodeTranscript END: \"UAL6854 M80\" (time=12.1816ms) ==="
+  ],
+  "report": "2026-11-20/173001.027-232"
+}

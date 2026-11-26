@@ -1,0 +1,667 @@
+{
+  "time": "2026-11-20T21:09:17.44148081Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "WQ23ITOPLN7U2ML7VYE6RDS3NJ",
+  "transcript": "November four one four golf delta temper departure radar contact climb and maintain one two  questions climb maintain one zero thousand",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, india, delta, charlie, information, Lubber four, Bullfrog three, Bangs two, Tides one, Ended two, Hickey, Dale, Izy, Payton, Dried, Pimal, Filter, Anaze, Dajbo, Ingram, Muwty, LAKELAND, snork, Fitpa, Vestrum, Tooth, Poser, Spars, Orast, Dicky, Zervo, Joiner, grace, Esue, Stacy, Sister, Borst, Faxed, Sabe, one right, three six, three two, one left, runway, zulu, yankee, r-nav, I L S, citation two kilo mike, citation six fifty two kilo mike, november niner two two kilo mike, king air three fifty five sierra hotel, super king air five sierra hotel, november eight six five sierra hotel, chancellor four golf delta, cessna four fourteen four golf delta, november four one four golf delta, turbo stationair seven brahvo charlie, cessna T two oh six seven brahvo charlie, november two niner seven brahvo charlie, JetShare seven zero three, Delta 15 87, Copa three 93, Ronxy, Selman, Lagoo, brutes, stones, Lifie, Mommy, Ringy, ST PETERSBURG, Jockey, Cruz, woody, SARASOTA, Bolts, Amory, Jetstream, breaker, bring, Murdo, Kidle, Deside, Hyron, Lacen, Sarasota Bradenton International Airport, St. Petersburg Clearwater International Airport, Ended, Tampa International Airport.",
+  "whisper_duration_ms": 236.209,
+  "audio_duration_ms": 11080,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "N414GD",
+  "command": "C100",
+  "stt_aircraft": {
+    "Copa three 93": {
+      "Callsign": "CMP393",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Cruz": "CRUUZ",
+        "Deside": "DSIDE",
+        "Jetstream": "JSTRM",
+        "Lagoo": "LAGOO",
+        "ST PETERSBURG": "PIE",
+        "Selman": "SELMN",
+        "Tampa": "KTPA",
+        "Tyner": "TYNER"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "RNAV Y Runway 1L": "RY1L",
+        "RNAV Y Runway 1R": "RY1R",
+        "RNAV Z Runway 1L": "RZ1L",
+        "RNAV Z Runway 1R": "RZ1R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Lagoo": "LAGOO",
+          "ST PETERSBURG": "PIE",
+          "Selman": "SELMN",
+          "Tyner": "TYNER"
+        },
+        "RY1L": {
+          "Fitpa": "FITPA",
+          "ST PETERSBURG": "PIE",
+          "Tyner": "TYNER",
+          "Zerur": "ZERUR",
+          "snork": "SNORK"
+        },
+        "RY1R": {
+          "Anaze": "ANAZE",
+          "LAKELAND": "LAL",
+          "Muwty": "MUWTY",
+          "Zelto": "ZELTO"
+        },
+        "RZ1L": {
+          "Borst": "BORST",
+          "Dicky": "DICKY",
+          "Esue": "ESSUE",
+          "Joiner": "JOYNR",
+          "Orast": "ORAST",
+          "Poser": "POZER",
+          "Selman": "SELMN",
+          "Selst": "CELST",
+          "Sister": "SISTR",
+          "Spars": "SPARZ",
+          "Stacy": "STACI",
+          "Tooth": "TOOTH",
+          "Vestrum": "VSTRM",
+          "Zervo": "ZERVO",
+          "grace": "GRAXE"
+        },
+        "RZ1R": {
+          "Anaze": "ANAZE",
+          "Borst": "BORST",
+          "Dajbo": "DAJBO",
+          "Dale": "DAAIL",
+          "Dried": "DREID",
+          "Filter": "FILTR",
+          "Hickey": "HICAY",
+          "Ingram": "INGRM",
+          "Izy": "IZZZY",
+          "Payton": "PEYTN",
+          "Pimal": "PJMAL",
+          "Tooth": "TOOTH",
+          "Zelto": "ZELTO",
+          "Zervo": "ZERVO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 1L",
+      "STAR": "BLFRG3",
+      "Route": [
+        "DSIDE",
+        "JSTRM",
+        "CRUUZ",
+        "KTPA"
+      ],
+      "Altitude": 10626,
+      "Heading": 326,
+      "Speed": 297,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Delta 15 87": {
+      "Callsign": "DAL1587",
+      "LastAddressed": true,
+      "AircraftType": "B752",
+      "Fixes": {
+        "Amory": "AMORY",
+        "Ended": "ENDED",
+        "Jockey": "JOKKY",
+        "Lacen": "LACEN",
+        "Tampa": "KTPA"
+      },
+      "SID": "ENDED2",
+      "Route": [
+        "ENDED",
+        "LACEN",
+        "AMORY",
+        "JOKKY",
+        "DAWWN",
+        "KATL"
+      ],
+      "Altitude": 2227,
+      "Heading": 3,
+      "Speed": 218,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "J88"
+    },
+    "JetShare seven zero three": {
+      "Callsign": "JRE703",
+      "AircraftType": "CL35",
+      "Fixes": {
+        "Bolts": "BOLTS",
+        "Clearwater": "KPIE",
+        "Kidle": "KIDLE",
+        "Ronxy": "RONXI",
+        "SARASOTA": "SRQ",
+        "ST PETERSBURG": "PIE",
+        "stones": "SONES"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36": "I36",
+        "RNAV Runway 36": "R36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six": "36",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I36": {
+          "Ronxy": "RONXI",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE",
+          "stones": "SONES"
+        },
+        "R36": {
+          "Ronxy": "RONXI",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE",
+          "Sawga": "SAWGA",
+          "stones": "SONES"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36",
+      "STAR": "BANGZ2",
+      "Route": [
+        "KIDLE",
+        "BOLTS",
+        "KPIE"
+      ],
+      "Altitude": 10391,
+      "Heading": 145,
+      "Speed": 299,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "cessna T two oh six seven brahvo charlie": {
+      "Callsign": "N297BC/T",
+      "AircraftType": "T206",
+      "Fixes": {
+        "Murdo": "MURDO",
+        "Ringy": "RINGY",
+        "SARASOTA": "SRQ",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 32": "I32",
+        "RNAV Runway 32": "R32"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three two": "32",
+        "visual runway three two": "32",
+        "visual three two": "32"
+      },
+      "ApproachFixes": {
+        "I32": {
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ"
+        },
+        "R32": {
+          "Faxed": "FAXID",
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ",
+          "Sabe": "SABEE",
+          "Zaldi": "ZALDI"
+        }
+      },
+      "AssignedApproach": "ILS Runway 32",
+      "STAR": "LUBBR4",
+      "Route": [
+        "MURDO",
+        "KSRQ"
+      ],
+      "Altitude": 3452,
+      "Heading": 199,
+      "Speed": 159,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "cessna four fourteen four golf delta": {
+      "Callsign": "N414GD/T",
+      "AircraftType": "C414",
+      "Fixes": {
+        "Clearwater Air Park": "KCLW",
+        "Lacen": "LACEN"
+      },
+      "Route": [
+        "LACEN",
+        "KPDK"
+      ],
+      "Altitude": 1266,
+      "Heading": 270,
+      "Speed": 148,
+      "State": "departure",
+      "ControllerFrequency": "1P",
+      "TrackingController": "1P",
+      "AddressingForm": 1
+    },
+    "chancellor four golf delta": {
+      "Callsign": "N414GD/T",
+      "AircraftType": "C414",
+      "Fixes": {
+        "Clearwater Air Park": "KCLW",
+        "Lacen": "LACEN"
+      },
+      "Route": [
+        "LACEN",
+        "KPDK"
+      ],
+      "Altitude": 1266,
+      "Heading": 270,
+      "Speed": 148,
+      "State": "departure",
+      "ControllerFrequency": "1P",
+      "TrackingController": "1P",
+      "AddressingForm": 1
+    },
+    "citation six fifty two kilo mike": {
+      "Callsign": "N922KM/T",
+      "AircraftType": "C650",
+      "Fixes": {
+        "Lifie": "LYFIE",
+        "Murdo": "MURDO",
+        "Ringy": "RINGY",
+        "SARASOTA": "SRQ",
+        "Sarasota": "KSRQ",
+        "breaker": "BREKR",
+        "woody": "WUDDY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 32": "I32",
+        "RNAV Runway 32": "R32"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three two": "32",
+        "visual runway three two": "32",
+        "visual three two": "32"
+      },
+      "ApproachFixes": {
+        "I32": {
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ"
+        },
+        "R32": {
+          "Faxed": "FAXID",
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ",
+          "Sabe": "SABEE",
+          "Zaldi": "ZALDI"
+        }
+      },
+      "AssignedApproach": "ILS Runway 32",
+      "STAR": "LUBBR4",
+      "Route": [
+        "BREKR",
+        "WUDDY",
+        "LYFIE",
+        "MURDO",
+        "KSRQ"
+      ],
+      "Altitude": 12000,
+      "Heading": 178,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "citation two kilo mike": {
+      "Callsign": "N922KM/T",
+      "AircraftType": "C650",
+      "Fixes": {
+        "Lifie": "LYFIE",
+        "Murdo": "MURDO",
+        "Ringy": "RINGY",
+        "SARASOTA": "SRQ",
+        "Sarasota": "KSRQ",
+        "breaker": "BREKR",
+        "woody": "WUDDY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 32": "I32",
+        "RNAV Runway 32": "R32"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three two": "32",
+        "visual runway three two": "32",
+        "visual three two": "32"
+      },
+      "ApproachFixes": {
+        "I32": {
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ"
+        },
+        "R32": {
+          "Faxed": "FAXID",
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ",
+          "Sabe": "SABEE",
+          "Zaldi": "ZALDI"
+        }
+      },
+      "AssignedApproach": "ILS Runway 32",
+      "STAR": "LUBBR4",
+      "Route": [
+        "BREKR",
+        "WUDDY",
+        "LYFIE",
+        "MURDO",
+        "KSRQ"
+      ],
+      "Altitude": 12000,
+      "Heading": 178,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "king air three fifty five sierra hotel": {
+      "Callsign": "N865SH/T",
+      "AircraftType": "B350",
+      "Fixes": {
+        "Ended": "ENDED",
+        "Hyron": "HYRON",
+        "Mommy": "MOMIE",
+        "Sarasota": "KSRQ",
+        "bring": "BRUNG",
+        "brutes": "BRUTS"
+      },
+      "SID": "TIDES1",
+      "Route": [
+        "HYRON",
+        "BRUNG",
+        "ENDED",
+        "MOMIE",
+        "BRUTS",
+        "JAMIZ",
+        "JOHNN",
+        "KTYS"
+      ],
+      "Altitude": 6568,
+      "Heading": 7,
+      "Speed": 273,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "C25",
+      "AddressingForm": 1
+    },
+    "november eight six five sierra hotel": {
+      "Callsign": "N865SH",
+      "AircraftType": "B350",
+      "Fixes": {
+        "Ended": "ENDED",
+        "Hyron": "HYRON",
+        "Mommy": "MOMIE",
+        "Sarasota": "KSRQ",
+        "bring": "BRUNG",
+        "brutes": "BRUTS"
+      },
+      "SID": "TIDES1",
+      "Route": [
+        "HYRON",
+        "BRUNG",
+        "ENDED",
+        "MOMIE",
+        "BRUTS",
+        "JAMIZ",
+        "JOHNN",
+        "KTYS"
+      ],
+      "Altitude": 6568,
+      "Heading": 7,
+      "Speed": 273,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "C25"
+    },
+    "november four one four golf delta": {
+      "Callsign": "N414GD",
+      "AircraftType": "C414",
+      "Fixes": {
+        "Clearwater Air Park": "KCLW",
+        "Lacen": "LACEN"
+      },
+      "Route": [
+        "LACEN",
+        "KPDK"
+      ],
+      "Altitude": 1266,
+      "Heading": 270,
+      "Speed": 148,
+      "State": "departure",
+      "ControllerFrequency": "1P",
+      "TrackingController": "1P"
+    },
+    "november niner two two kilo mike": {
+      "Callsign": "N922KM",
+      "AircraftType": "C650",
+      "Fixes": {
+        "Lifie": "LYFIE",
+        "Murdo": "MURDO",
+        "Ringy": "RINGY",
+        "SARASOTA": "SRQ",
+        "Sarasota": "KSRQ",
+        "breaker": "BREKR",
+        "woody": "WUDDY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 32": "I32",
+        "RNAV Runway 32": "R32"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three two": "32",
+        "visual runway three two": "32",
+        "visual three two": "32"
+      },
+      "ApproachFixes": {
+        "I32": {
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ"
+        },
+        "R32": {
+          "Faxed": "FAXID",
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ",
+          "Sabe": "SABEE",
+          "Zaldi": "ZALDI"
+        }
+      },
+      "AssignedApproach": "ILS Runway 32",
+      "STAR": "LUBBR4",
+      "Route": [
+        "BREKR",
+        "WUDDY",
+        "LYFIE",
+        "MURDO",
+        "KSRQ"
+      ],
+      "Altitude": 12000,
+      "Heading": 178,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "november two niner seven brahvo charlie": {
+      "Callsign": "N297BC",
+      "AircraftType": "T206",
+      "Fixes": {
+        "Murdo": "MURDO",
+        "Ringy": "RINGY",
+        "SARASOTA": "SRQ",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 32": "I32",
+        "RNAV Runway 32": "R32"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three two": "32",
+        "visual runway three two": "32",
+        "visual three two": "32"
+      },
+      "ApproachFixes": {
+        "I32": {
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ"
+        },
+        "R32": {
+          "Faxed": "FAXID",
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ",
+          "Sabe": "SABEE",
+          "Zaldi": "ZALDI"
+        }
+      },
+      "AssignedApproach": "ILS Runway 32",
+      "STAR": "LUBBR4",
+      "Route": [
+        "MURDO",
+        "KSRQ"
+      ],
+      "Altitude": 3452,
+      "Heading": 199,
+      "Speed": 159,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "super king air five sierra hotel": {
+      "Callsign": "N865SH/T",
+      "AircraftType": "B350",
+      "Fixes": {
+        "Ended": "ENDED",
+        "Hyron": "HYRON",
+        "Mommy": "MOMIE",
+        "Sarasota": "KSRQ",
+        "bring": "BRUNG",
+        "brutes": "BRUTS"
+      },
+      "SID": "TIDES1",
+      "Route": [
+        "HYRON",
+        "BRUNG",
+        "ENDED",
+        "MOMIE",
+        "BRUTS",
+        "JAMIZ",
+        "JOHNN",
+        "KTYS"
+      ],
+      "Altitude": 6568,
+      "Heading": 7,
+      "Speed": 273,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "C25",
+      "AddressingForm": 1
+    },
+    "turbo stationair seven brahvo charlie": {
+      "Callsign": "N297BC/T",
+      "AircraftType": "T206",
+      "Fixes": {
+        "Murdo": "MURDO",
+        "Ringy": "RINGY",
+        "SARASOTA": "SRQ",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 32": "I32",
+        "RNAV Runway 32": "R32"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three two": "32",
+        "visual runway three two": "32",
+        "visual three two": "32"
+      },
+      "ApproachFixes": {
+        "I32": {
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ"
+        },
+        "R32": {
+          "Faxed": "FAXID",
+          "Ringy": "RINGY",
+          "SARASOTA": "SRQ",
+          "Sabe": "SABEE",
+          "Zaldi": "ZALDI"
+        }
+      },
+      "AssignedApproach": "ILS Runway 32",
+      "STAR": "LUBBR4",
+      "Route": [
+        "MURDO",
+        "KSRQ"
+      ],
+      "Altitude": 3452,
+      "Heading": 199,
+      "Speed": 159,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November four one four golf delta temper departure radar contact climb and maintain one two  questions climb maintain one zero thousand\"",
+    "[local-stt] tokens: [november four one four golf delta temper departure radar contact climb and maintain one two questions climb maintain one zero thousand]",
+    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [8,10) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [10,13) \"climb|climbing|climbed [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 4.32)",
+    "[local-stt]   [16,21) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C100] (evidence 14.85)",
+    "[local-stt] callsign N414GD [0,6): evidence 16.65 (name 1.00, ident 1.00), instructions 26.92 [C100]",
+    "[local-stt] === DecodeTranscript END: \"N414GD C100\" (time=10.2679ms) ==="
+  ],
+  "report": "2026-11-20/210917.441-740"
+}

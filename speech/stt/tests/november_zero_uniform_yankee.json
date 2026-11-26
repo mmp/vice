@@ -1,0 +1,1130 @@
+{
+  "time": "2026-11-21T01:54:14.771516243Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ELYUI3PFLW3CELCGJRE7Q3RRJF",
+  "transcript": "november zero uniform yankee",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, india, foxtrot, alpha, information, Rays three, Matty six, Dades two, Bullfrog three, Bangs two, Tides one, Bay-po two, Zaplin, Uflix, cobox, Zadsa, Detse, Donhu, two eight, one niner right, one niner left, one eight, one four, runway, r-nav, I L S, Southwest five 87, Southwest 24 zero one, Southwest two 14, SkyWest 55 10, embraer legacy seven lima whiskey, legacy six hundred seven lima whiskey, november niner four seven lima whiskey, mustang three romeo tango, citation mustang three romeo tango, november four one three romeo tango, citation zero uniform yankee, november four zero uniform yankee, mustang two romeo mike, citation mustang two romeo mike, november two four two romeo mike, Frontier Flight niner 88, Delta 42 76 heavy, American eight zero three, American 69, American one 35, wipso, Retme, SARASOTA, Zepum, Jambob, Venue, bring, Cuvna, Darbs, Fadi, spring, entah, Hyron, Ecade, Bolts, Mera, Wilon, Jackball, Jetstream, Hidos, Pomse, Tides, Matty, Frugal, Gilda, Kidle, ST PETERSBURG, Ecake, Lisa F, Lizard, Deside, Raise, Bucks, Fins, Ahoy, Pasoy, Conde, Bangs, slop, Baypo, Guzda, Dades, Thong, Sarasota Bradenton International Airport, Lakeland Linder International Airport, St. Petersburg Clearwater International Airport, Finki, Tampa International Airport.",
+  "whisper_duration_ms": 258.884,
+  "audio_duration_ms": 3272,
+  "processor": "GPU: NVIDIA GeForce RTX 3080 (10267MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "N40UY",
+  "command": "AGAIN",
+  "stt_aircraft": {
+    "American 69": {
+      "Callsign": "AAL69",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Finki": "FINKI",
+        "Tampa": "KTPA"
+      },
+      "SID": "BAYPO2",
+      "Route": [
+        "FINKI",
+        "KCLT"
+      ],
+      "Altitude": 11242,
+      "Heading": 13,
+      "Speed": 356,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "American eight zero three": {
+      "Callsign": "AAL803",
+      "LastAddressed": true,
+      "AircraftType": "A321",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Guzda": "GUZDA",
+        "Lisa F": "LISAF",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "BLFRG3",
+      "Route": [
+        "GUZDA",
+        "LISAF",
+        "KTPA"
+      ],
+      "Altitude": 5362,
+      "Heading": 4,
+      "Speed": 262,
+      "AssignedAltitude": 3000,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "American one 35": {
+      "Callsign": "AAL135",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Dades": "DADES",
+        "Jackball": "JKBAL",
+        "Lizard": "LZARD",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "DADES2",
+      "Route": [
+        "DADES",
+        "LZARD",
+        "JKBAL",
+        "KTPA"
+      ],
+      "Altitude": 9055,
+      "Heading": 186,
+      "Speed": 286,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Delta 42 76 heavy": {
+      "Callsign": "DAL4276",
+      "AircraftType": "A333",
+      "Fixes": {
+        "Baypo": "BAYPO",
+        "Camjo": "CAMJO",
+        "Ecake": "ECAKE",
+        "Finki": "FINKI",
+        "Tampa": "KTPA",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "SID": "BAYPO2",
+      "Route": [
+        "FINKI",
+        "BAYPO",
+        "ECAKE",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "HEPAR",
+        "TEEEM",
+        "RIELE",
+        "PANDY",
+        "RAYVO",
+        "SESUE",
+        "BUMMA",
+        "YURCK",
+        "JOHAR",
+        "TINKK",
+        "DFENC",
+        "SAWED",
+        "RADDS",
+        "SIE",
+        "KJFK"
+      ],
+      "Altitude": 4444,
+      "Heading": 226,
+      "Speed": 223,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Frontier Flight niner 88": {
+      "Callsign": "FFT988",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Fadi": "FADDI",
+        "Jambob": "JMBOB",
+        "Mera": "MERRA",
+        "ST PETERSBURG": "PIE",
+        "Tampa": "KTPA",
+        "slop": "SCLOP"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "STAR": "MAATY6",
+      "Route": [
+        "SCLOP",
+        "KTPA"
+      ],
+      "Altitude": 7984,
+      "Heading": 95,
+      "Speed": 290,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "SkyWest 55 10": {
+      "Callsign": "SKW5510",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Ended": "ENDED",
+        "Fins": "PHINS",
+        "Hyron": "HYRON",
+        "Mommy": "MOMIE",
+        "Sarasota": "KSRQ",
+        "Thong": "THONG",
+        "Tides": "TIDES",
+        "bring": "BRUNG",
+        "brutes": "BRUTS"
+      },
+      "SID": "TIDES1",
+      "Route": [
+        "THONG",
+        "PHINS",
+        "TIDES",
+        "HYRON",
+        "BRUNG",
+        "ENDED",
+        "MOMIE",
+        "BRUTS",
+        "JAMIZ",
+        "JOHNN",
+        "THRSR",
+        "WESSN",
+        "JAGIR",
+        "KBNA"
+      ],
+      "Altitude": 7915,
+      "Heading": 266,
+      "Speed": 270,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "Southwest 24 zero one": {
+      "Callsign": "SWA2401",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Fadi": "FADDI",
+        "Hidos": "HIDOS",
+        "Jambob": "JMBOB",
+        "Mera": "MERRA",
+        "Raise": "RAYZZ",
+        "ST PETERSBURG": "PIE",
+        "Tampa": "KTPA",
+        "Venue": "VENNU",
+        "entah": "ENTAH"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "RAYZZ",
+        "HIDOS",
+        "ENTAH",
+        "VENNU",
+        "KTPA"
+      ],
+      "Altitude": 11438,
+      "Heading": 90,
+      "Speed": 319,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest five 87": {
+      "Callsign": "SWA587",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Deside": "DSIDE",
+        "Guzda": "GUZDA",
+        "Jetstream": "JSTRM",
+        "Lisa F": "LISAF",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "BLFRG3",
+      "Route": [
+        "DSIDE",
+        "JSTRM",
+        "GUZDA",
+        "LISAF",
+        "KTPA"
+      ],
+      "Altitude": 11000,
+      "Heading": 331,
+      "Speed": 299,
+      "AssignedHeading": 331,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest two 14": {
+      "Callsign": "SWA214",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jambob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "DADES2",
+      "Route": [
+        "BUCCS",
+        "POMSE",
+        "KTPA"
+      ],
+      "Altitude": 3000,
+      "Heading": 189,
+      "Speed": 219,
+      "State": "cleared approach",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "citation mustang three romeo tango": {
+      "Callsign": "N413RT/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Frugal": "FRUGL",
+        "Pasoy": "PASOE",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "PASOE",
+        "FRUGL",
+        "KSRQ"
+      ],
+      "Altitude": 5201,
+      "Heading": 139,
+      "Speed": 274,
+      "AssignedAltitude": 4000,
+      "State": "cleared approach",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "citation mustang two romeo mike": {
+      "Callsign": "N242RM/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Bangs": "BANGZ",
+        "Bolts": "BOLTS",
+        "Capok": "CAPOK",
+        "Clearwater": "KPIE",
+        "Darbs": "DARBS",
+        "Kidle": "KIDLE",
+        "Ocala International Airport - Jim Taylor": "KOCF",
+        "ST PETERSBURG": "PIE",
+        "Zepum": "ZEPUM",
+        "wipso": "WIPSO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "RNAV Runway 18": "R18"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual one eight": "18",
+        "visual runway one eight": "18"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Capok": "CAPOK",
+          "Darbs": "DARBS",
+          "ST PETERSBURG": "PIE",
+          "Zepum": "ZEPUM",
+          "wipso": "WIPSO"
+        },
+        "R18": {
+          "Detse": "DETSE",
+          "Donhu": "DONHU",
+          "ST PETERSBURG": "PIE",
+          "Sound": "SAUND",
+          "Wigus": "WIGUS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 18",
+      "STAR": "BANGZ2",
+      "Route": [
+        "BANGZ",
+        "KIDLE",
+        "BOLTS",
+        "KPIE"
+      ],
+      "Altitude": 12404,
+      "Heading": 133,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "citation zero uniform yankee": {
+      "Callsign": "N40UY/T",
+      "AircraftType": "C550",
+      "Fixes": {
+        "Conde": "KONDE",
+        "Cuvna": "CUVNA",
+        "Ecade": "ECADE",
+        "Gilda": "GILDE",
+        "Lakeland Linder": "KLAL"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Conde": "KONDE",
+          "Cuvna": "CUVNA",
+          "Ecade": "ECADE",
+          "Gilda": "GILDE",
+          "Retme": "RETME"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 28",
+      "STAR": "MAATY6",
+      "Route": [
+        "KONDE",
+        "GILDE",
+        "ECADE",
+        "CUVNA",
+        "KLAL"
+      ],
+      "Altitude": 5000,
+      "Heading": 111,
+      "Speed": 282,
+      "AssignedAltitude": 5000,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "embraer legacy seven lima whiskey": {
+      "Callsign": "N947LW/T",
+      "AircraftType": "E545",
+      "Fixes": {
+        "Lakeland Linder": "KLAL",
+        "Matty": "MAATY"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Conde": "KONDE",
+          "Cuvna": "CUVNA",
+          "Ecade": "ECADE",
+          "Gilda": "GILDE",
+          "Retme": "RETME"
+        }
+      },
+      "STAR": "MAATY6",
+      "Route": [
+        "MAATY",
+        "KLAL"
+      ],
+      "Altitude": 12866,
+      "Heading": 160,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "legacy six hundred seven lima whiskey": {
+      "Callsign": "N947LW/T",
+      "AircraftType": "E545",
+      "Fixes": {
+        "Lakeland Linder": "KLAL",
+        "Matty": "MAATY"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Conde": "KONDE",
+          "Cuvna": "CUVNA",
+          "Ecade": "ECADE",
+          "Gilda": "GILDE",
+          "Retme": "RETME"
+        }
+      },
+      "STAR": "MAATY6",
+      "Route": [
+        "MAATY",
+        "KLAL"
+      ],
+      "Altitude": 12866,
+      "Heading": 160,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "mustang three romeo tango": {
+      "Callsign": "N413RT/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Frugal": "FRUGL",
+        "Pasoy": "PASOE",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "PASOE",
+        "FRUGL",
+        "KSRQ"
+      ],
+      "Altitude": 5201,
+      "Heading": 139,
+      "Speed": 274,
+      "AssignedAltitude": 4000,
+      "State": "cleared approach",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "mustang two romeo mike": {
+      "Callsign": "N242RM/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Bangs": "BANGZ",
+        "Bolts": "BOLTS",
+        "Capok": "CAPOK",
+        "Clearwater": "KPIE",
+        "Darbs": "DARBS",
+        "Kidle": "KIDLE",
+        "Ocala International Airport - Jim Taylor": "KOCF",
+        "ST PETERSBURG": "PIE",
+        "Zepum": "ZEPUM",
+        "wipso": "WIPSO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "RNAV Runway 18": "R18"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual one eight": "18",
+        "visual runway one eight": "18"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Capok": "CAPOK",
+          "Darbs": "DARBS",
+          "ST PETERSBURG": "PIE",
+          "Zepum": "ZEPUM",
+          "wipso": "WIPSO"
+        },
+        "R18": {
+          "Detse": "DETSE",
+          "Donhu": "DONHU",
+          "ST PETERSBURG": "PIE",
+          "Sound": "SAUND",
+          "Wigus": "WIGUS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 18",
+      "STAR": "BANGZ2",
+      "Route": [
+        "BANGZ",
+        "KIDLE",
+        "BOLTS",
+        "KPIE"
+      ],
+      "Altitude": 12404,
+      "Heading": 133,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "november four one three romeo tango": {
+      "Callsign": "N413RT",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Frugal": "FRUGL",
+        "Pasoy": "PASOE",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "PASOE",
+        "FRUGL",
+        "KSRQ"
+      ],
+      "Altitude": 5201,
+      "Heading": 139,
+      "Speed": 274,
+      "AssignedAltitude": 4000,
+      "State": "cleared approach",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "november four zero uniform yankee": {
+      "Callsign": "N40UY",
+      "AircraftType": "C550",
+      "Fixes": {
+        "Conde": "KONDE",
+        "Cuvna": "CUVNA",
+        "Ecade": "ECADE",
+        "Gilda": "GILDE",
+        "Lakeland Linder": "KLAL"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Conde": "KONDE",
+          "Cuvna": "CUVNA",
+          "Ecade": "ECADE",
+          "Gilda": "GILDE",
+          "Retme": "RETME"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 28",
+      "STAR": "MAATY6",
+      "Route": [
+        "KONDE",
+        "GILDE",
+        "ECADE",
+        "CUVNA",
+        "KLAL"
+      ],
+      "Altitude": 5000,
+      "Heading": 111,
+      "Speed": 282,
+      "AssignedAltitude": 5000,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "november niner four seven lima whiskey": {
+      "Callsign": "N947LW",
+      "AircraftType": "E545",
+      "Fixes": {
+        "Lakeland Linder": "KLAL",
+        "Matty": "MAATY"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Conde": "KONDE",
+          "Cuvna": "CUVNA",
+          "Ecade": "ECADE",
+          "Gilda": "GILDE",
+          "Retme": "RETME"
+        }
+      },
+      "STAR": "MAATY6",
+      "Route": [
+        "MAATY",
+        "KLAL"
+      ],
+      "Altitude": 12866,
+      "Heading": 160,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "november two four two romeo mike": {
+      "Callsign": "N242RM",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Bangs": "BANGZ",
+        "Bolts": "BOLTS",
+        "Capok": "CAPOK",
+        "Clearwater": "KPIE",
+        "Darbs": "DARBS",
+        "Kidle": "KIDLE",
+        "Ocala International Airport - Jim Taylor": "KOCF",
+        "ST PETERSBURG": "PIE",
+        "Zepum": "ZEPUM",
+        "wipso": "WIPSO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "RNAV Runway 18": "R18"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual one eight": "18",
+        "visual runway one eight": "18"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Capok": "CAPOK",
+          "Darbs": "DARBS",
+          "ST PETERSBURG": "PIE",
+          "Zepum": "ZEPUM",
+          "wipso": "WIPSO"
+        },
+        "R18": {
+          "Detse": "DETSE",
+          "Donhu": "DONHU",
+          "ST PETERSBURG": "PIE",
+          "Sound": "SAUND",
+          "Wigus": "WIGUS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 18",
+      "STAR": "BANGZ2",
+      "Route": [
+        "BANGZ",
+        "KIDLE",
+        "BOLTS",
+        "KPIE"
+      ],
+      "Altitude": 12404,
+      "Heading": 133,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november zero uniform yankee\"",
+    "[local-stt] tokens: [november zero uniform yankee]",
+    "[local-stt] callsign N40UY [0,4): evidence 14.16 (name 1.00, ident 0.85), instructions 0.00 []",
+    "[local-stt] callsign N40UY [0,3): evidence 9.65 (name 1.00, ident 0.60), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"N40UY AGAIN\" (time=1.0495ms) ==="
+  ],
+  "report": "2026-11-21/015414.771-1528"
+}

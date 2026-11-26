@@ -1,0 +1,151 @@
+{
+  "time": "2026-11-23T06:47:20.20177828Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "C76WAOUEB5DQISFOTESW3UMW7K",
+  "transcript": "Niner tango foxtrot to sudden maintain four thousandth",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, tango, alpha, information, Hider one, Jagal, Todre, Zemos, Serun, Gypsy, Hamek, Sezuw, Ball, Totek, Hanler, Gesrt, Jonzen, Ramin, Suns, squeeze, Madog, G Four, Cadre, AJ, three zero left, two six, two five left, runway, r-nav, I L S, Approach, Visual, SkyWest 64 98, november four niner tango foxtrot, Budme, Fixar, Zerlo, Lemo, Chavo, Phoenix Sky Harbor International Airport, Mesa Gateway Airport.",
+  "whisper_duration_ms": 814.43,
+  "audio_duration_ms": 3400,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12324MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "N49TF",
+  "command": "A40",
+  "stt_aircraft": {
+    "SkyWest 64 98": {
+      "Callsign": "SKW6498",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Budme": "BUDME",
+        "Chavo": "CHAVO",
+        "Conte": "KONTE",
+        "Fixar": "FIXAR",
+        "Gypsy": "GIPSE",
+        "Hamek": "HAMEK",
+        "Lemo": "LEMOE",
+        "Phoenix": "KPHX",
+        "Scade": "SCADE",
+        "Sky Harbor": "KPHX",
+        "Zerlo": "ZERLO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 25L",
+      "STAR": "HYDRR1",
+      "Route": [
+        "CHAVO",
+        "LEMOE",
+        "KPHX"
+      ],
+      "Altitude": 11532,
+      "Heading": 74,
+      "Speed": 309,
+      "State": "arrival",
+      "ControllerFrequency": "1Q",
+      "TrackingController": "1F"
+    },
+    "november four niner tango foxtrot": {
+      "Callsign": "N49TF",
+      "LastAddressed": true,
+      "Fixes": {
+        "Mesa Gateway": "KIWA",
+        "Phoenix Goodyear": "KGYR"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 30L": "R3L",
+        "RNAV Visual Runway 30L": "V3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero left": "30L",
+        "visual runway three zero left": "30L",
+        "visual three zero left": "30L"
+      },
+      "ApproachFixes": {
+        "R3L": {
+          "Akyiv": "AKYIV",
+          "Ball": "BBALL",
+          "Opuye": "OPUYE",
+          "Sezuw": "SEZUW",
+          "Totek": "TOTEC"
+        },
+        "V3L": {
+          "AJ": "AEJAY",
+          "Cadre": "KADRE",
+          "Emmy": "EMMEE",
+          "G Four": "GFOUR",
+          "Gesrt": "GESRT",
+          "Hanler": "HANLR",
+          "Jonzen": "JONZN",
+          "Madog": "MADOG",
+          "Ramin": "RAMIN",
+          "Suns": "SUNSS",
+          "squeeze": "SQUEZ"
+        }
+      },
+      "Route": [
+        "KIWA",
+        "KIWA"
+      ],
+      "Altitude": 5092,
+      "Heading": 71,
+      "Speed": 124,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Niner tango foxtrot to sudden maintain four thousandth\"",
+    "[local-stt] tokens: [niner tango foxtrot to sudden maintain four thousandth]",
+    "[local-stt]   [5,8) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 8.22)",
+    "[local-stt] callsign N49TF [0,3): evidence 8.12 (name 0.00, ident 0.70), instructions 6.22 [A40]",
+    "[local-stt] === DecodeTranscript END: \"N49TF A40\" (time=7.5776ms) ==="
+  ],
+  "report": "2026-11-23/064720.201-2237"
+}

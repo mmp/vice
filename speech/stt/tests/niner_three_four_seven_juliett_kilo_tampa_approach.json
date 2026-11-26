@@ -1,0 +1,221 @@
+{
+  "time": "2026-11-22T20:22:12.41221497Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "Niner Three Four Seven Juliett kilo Tampa approach expect a visual approach runway two eight Lakeland altimeters three zero zero five",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, papa, hotel, information, Lubber four, SARASOTA, Pasoy, ST PETERSBURG, Retme, Conde, Gilda, two eight, one four, runway, r-nav, I L S, november seven one seven pahpah sierra, vans R-V ten seven juliet kilo, R-V ten seven juliet kilo, november three four seven juliet kilo, Zebon, Luber, LAKELAND, Sarasota Bradenton International Airport, Lakeland Linder International Airport.",
+  "whisper_duration_ms": 287.124,
+  "audio_duration_ms": 5320,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "N347JK",
+  "command": "EVA28",
+  "stt_aircraft": {
+    "R-V ten seven juliet kilo": {
+      "Callsign": "N347JK/T",
+      "AircraftType": "RV10",
+      "Fixes": {
+        "Conde": "KONDE",
+        "Cuvna": "CUVNA",
+        "Ecade": "ECADE",
+        "Gilda": "GILDE",
+        "LAKELAND": "LAL",
+        "Lakeland Linder": "KLAL",
+        "Punta Gorda": "KPGD",
+        "Retme": "RETME"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Conde": "KONDE",
+          "Cuvna": "CUVNA",
+          "Ecade": "ECADE",
+          "Gilda": "GILDE",
+          "Retme": "RETME"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 28",
+      "Route": [
+        "LAL",
+        "KLAL"
+      ],
+      "Altitude": 4000,
+      "Heading": 315,
+      "Speed": 117,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "november seven one seven pahpah sierra": {
+      "Callsign": "N717PS",
+      "AircraftType": "PC12",
+      "Fixes": {
+        "Luber": "LUBBR",
+        "Sarasota": "KSRQ",
+        "Zebon": "ZEBON"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "STAR": "LUBBR4",
+      "Route": [
+        "LUBBR",
+        "ZEBON",
+        "KSRQ"
+      ],
+      "Altitude": 12000,
+      "Heading": 184,
+      "Speed": 299,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "november three four seven juliet kilo": {
+      "Callsign": "N347JK",
+      "LastAddressed": true,
+      "AircraftType": "RV10",
+      "Fixes": {
+        "Conde": "KONDE",
+        "Cuvna": "CUVNA",
+        "Ecade": "ECADE",
+        "Gilda": "GILDE",
+        "LAKELAND": "LAL",
+        "Lakeland Linder": "KLAL",
+        "Punta Gorda": "KPGD",
+        "Retme": "RETME"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Conde": "KONDE",
+          "Cuvna": "CUVNA",
+          "Ecade": "ECADE",
+          "Gilda": "GILDE",
+          "Retme": "RETME"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 28",
+      "Route": [
+        "LAL",
+        "KLAL"
+      ],
+      "Altitude": 4000,
+      "Heading": 315,
+      "Speed": 117,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "vans R-V ten seven juliet kilo": {
+      "Callsign": "N347JK/T",
+      "AircraftType": "RV10",
+      "Fixes": {
+        "Conde": "KONDE",
+        "Cuvna": "CUVNA",
+        "Ecade": "ECADE",
+        "Gilda": "GILDE",
+        "LAKELAND": "LAL",
+        "Lakeland Linder": "KLAL",
+        "Punta Gorda": "KPGD",
+        "Retme": "RETME"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Conde": "KONDE",
+          "Cuvna": "CUVNA",
+          "Ecade": "ECADE",
+          "Gilda": "GILDE",
+          "Retme": "RETME"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 28",
+      "Route": [
+        "LAL",
+        "KLAL"
+      ],
+      "Altitude": 4000,
+      "Heading": 315,
+      "Speed": 117,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Niner Three Four Seven Juliett kilo Tampa approach expect a visual approach runway two eight Lakeland altimeters three zero zero five\"",
+    "[local-stt] tokens: [niner three four seven juliett kilo tampa approach expect a visual approach runway two eight lakeland altimeters three zero zero five]",
+    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [8,15) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA28] (evidence 14.05)",
+    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 11.86)",
+    "[local-stt] callsign N347JK [0,6): evidence 12.49 (name 0.00, ident 0.75), instructions 25.01 [EVA28]",
+    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [8,15) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA28] (evidence 14.05)",
+    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 11.86)",
+    "[local-stt] callsign N347JK [0,5): evidence 9.37 (name 0.00, ident 0.67), instructions 25.01 [EVA28]",
+    "[local-stt] === DecodeTranscript END: \"N347JK EVA28\" (time=16.3978ms) ==="
+  ],
+  "report": "2026-11-22/202212.412-1943"
+}

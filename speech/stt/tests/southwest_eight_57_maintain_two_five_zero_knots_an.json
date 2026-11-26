@@ -1,0 +1,115 @@
+{
+  "time": "2026-11-20T22:12:48.793736699Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "FOIWPO565G4VAYRU3ONBXMVPUE",
+  "transcript": "Southwest eight 57 maintain two five zero knots and over to Oakland Center on one two seven point nine five good day",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, romeo, information, Slammer five, wipeb, Waxis, Jokuv, Fapin, Verona, Dirby, Mukvy, Wenud, Tudor, Woski, Zimam, Tenco, Uzizy, Juluk, fikan, Ovomay, one seven right, one seven left, runway, zulu, yankee, r-nav, I L S, Southwest eight 57, Carv, Sacramento International Airport.",
+  "whisper_duration_ms": 783.659,
+  "audio_duration_ms": 10696,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "SWA857",
+  "command": "S250 FC",
+  "stt_aircraft": {
+    "Southwest eight 57": {
+      "Callsign": "SWA857",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Carv": "CARVV",
+        "Sacramento": "KSMF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "RNAV Y Runway 17L": "RY7L",
+        "RNAV Y Runway 17R": "RY7R",
+        "RNAV Z Runway 17L": "RZ7L",
+        "RNAV Z Runway 17R": "RZ7R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Dirby": "DIRBE",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "I7R": {
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RY7L": {
+          "Dirby": "DIRBE",
+          "Jamim": "JAMIM",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "RY7R": {
+          "Amune": "AMUNE",
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RZ7L": {
+          "Juluk": "JULUK",
+          "Mukvy": "MUKVY",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Uwfur": "UWFUR",
+          "Uzizy": "UZIZY",
+          "Wenud": "WENUD",
+          "Woski": "WOSKI",
+          "Zimam": "ZIMAM",
+          "fikan": "FIKAN"
+        },
+        "RZ7R": {
+          "Jokuv": "JOKUV",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Waxis": "WAXIX",
+          "Zimam": "ZIMAM",
+          "Zolov": "ZOLOV",
+          "fikan": "FIKAN",
+          "wipeb": "WIPEB"
+        }
+      },
+      "STAR": "SLMMR5",
+      "Route": [
+        "CARVV",
+        "KSMF"
+      ],
+      "Altitude": 24000,
+      "Heading": 349,
+      "Speed": 443,
+      "AssignedAltitude": 30000,
+      "AssignedSpeed": "M68",
+      "State": "arrival",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest eight 57 maintain two five zero knots and over to Oakland Center on one two seven point nine five good day\"",
+    "[local-stt] tokens: [southwest eight 57 maintain two five zero knots and over to oakland center on one two seven point nine five good day]",
+    "[local-stt]   [3,19) \"maintain [speed] {speed_steps}\" -\u003e [S250/UWENUD/270/U9] (evidence 14.11)",
+    "[local-stt]   [20,22) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.05)",
+    "[local-stt] callsign SWA857 [0,3): evidence 10.75 (name 1.00, ident 1.00), instructions 14.16 [S250/UWENUD/270/U9]",
+    "[local-stt] === DecodeTranscript END: \"SWA857 S250/UWENUD/270/U9\" (time=23.1878ms) ==="
+  ],
+  "report": "2026-11-20/221248.793-879"
+}

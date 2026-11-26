@@ -1,0 +1,124 @@
+{
+  "time": "2026-11-24T00:25:07.649479889Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "57BRP7SXDOUAROJWVUIBR77V7T",
+  "transcript": "Delta Thirty Eight, Tampa departure, radar contact climb maintain one two thousand stay altitude",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, Gandy eight, Dormer three, Bay-po two, Southwest six 17, Delta 55 30, Delta 38, spring, Frogz, Wilon, Fruit, Sabe, Ecake, Pistol, Murdo, Baypo, Dormer, Pairs, Finki, sykes.",
+  "whisper_duration_ms": 399.885,
+  "audio_duration_ms": 4936,
+  "processor": "GPU: NVIDIA GeForce RTX 3070 (8232MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "DAL38",
+  "command": "C120 SA",
+  "stt_aircraft": {
+    "Delta 38": {
+      "Callsign": "DAL38",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Dormer": "DORMR",
+        "Fruit": "FROOT",
+        "Pistol": "PSTOL",
+        "Tampa": "KTPA",
+        "sykes": "SYKES"
+      },
+      "SID": "DORMR3",
+      "Route": [
+        "SYKES",
+        "DORMR",
+        "PSTOL",
+        "FROOT",
+        "ROZZI",
+        "NAITE",
+        "REDFN",
+        "FATSO",
+        "HRV",
+        "KMSY"
+      ],
+      "Altitude": 1117,
+      "Heading": 203,
+      "Speed": 176,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Delta 55 30": {
+      "Callsign": "DAL5530",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Baypo": "BAYPO",
+        "Camjo": "CAMJO",
+        "Ecake": "ECAKE",
+        "Finki": "FINKI",
+        "Tampa": "KTPA",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "SID": "BAYPO2",
+      "Route": [
+        "FINKI",
+        "BAYPO",
+        "ECAKE",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "HEPAR",
+        "TEEEM",
+        "BLAAN",
+        "BWAGS",
+        "EFFAY",
+        "WNGUD",
+        "POLYY",
+        "RAANE",
+        "OGRAE",
+        "PEETT",
+        "BBDOL",
+        "KPHL"
+      ],
+      "Altitude": 5557,
+      "Heading": 287,
+      "Speed": 244,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Southwest six 17": {
+      "Callsign": "SWA617",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Frogz": "FROGZ",
+        "Murdo": "MURDO",
+        "Pairs": "PAIRS",
+        "Sabe": "SABEE",
+        "Tampa": "KTPA"
+      },
+      "SID": "GANDY8",
+      "Route": [
+        "PAIRS",
+        "MURDO",
+        "SABEE",
+        "FROGZ",
+        "KMIA"
+      ],
+      "Altitude": 9145,
+      "Heading": 166,
+      "Speed": 285,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Delta Thirty Eight, Tampa departure, radar contact climb maintain one two thousand stay altitude\"",
+    "[local-stt] tokens: [delta thirty eight tampa departure radar contact climb maintain one two thousand stay altitude]",
+    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [5,7) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [7,12) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 13.40)",
+    "[local-stt]   [12,14) \"say altitude\" -\u003e [SA] (evidence 2.01)",
+    "[local-stt] callsign DAL38 [0,3): evidence 6.90 (name 1.00, ident 1.00), instructions 22.16 [C120 SA]",
+    "[local-stt] === DecodeTranscript END: \"DAL38 C120 SA\" (time=9.3363ms) ==="
+  ],
+  "report": "2026-11-24/002507.649-3571"
+}

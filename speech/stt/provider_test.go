@@ -5,9 +5,13 @@
 package stt
 
 import (
+	"flag"
+	"fmt"
 	"maps"
 	"os"
 	"path/filepath"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -5055,11 +5059,21 @@ func TestFlightNumberOnlyFallback(t *testing.T) {
 	}
 }
 
-// TestSTTFromJSONFiles runs all JSON test files from the tests/ directory.
+var (
+	jsonTestsDir = flag.String("tests", "tests", "`directory` of the JSON tests that TestSTTFromJSONFiles runs")
+	printRules   = flag.Bool("rules", false,
+		"print the phraseology rules that each JSON test's decode matched, for cmd/sttreview -select; run one test at a time")
+)
+
+// matchedRule finds the rule template in a decoder log line that reports a
+// match (see readInstructions).
+var matchedRule = regexp.MustCompile(`^\[local-stt\]\s+\[\d+,\d+\) (".*") -> `)
+
+// TestSTTFromJSONFiles runs all JSON test files from the -tests directory.
 // Each file contains a transcript, the full aircraft context, and the expected
 // command output. This allows regression testing with real-world scenarios.
 func TestSTTFromJSONFiles(t *testing.T) {
-	testsDir := "tests"
+	testsDir := *jsonTestsDir
 
 	// Check if tests directory exists
 	if _, err := os.Stat(testsDir); os.IsNotExist(err) {
@@ -5093,7 +5107,19 @@ func TestSTTFromJSONFiles(t *testing.T) {
 			aircraft := testFile.BuildAircraftMap()
 
 			// Run the transcript through STT
+			if *printRules {
+				StartCapture()
+			}
 			result, err := provider.DecodeTranscript(aircraft, testFile.Transcript, "")
+			if *printRules {
+				for _, line := range StopCapture() {
+					if m := matchedRule.FindStringSubmatch(line); m != nil {
+						if rule, err := strconv.Unquote(m[1]); err == nil {
+							fmt.Println("rule:", rule)
+						}
+					}
+				}
+			}
 			if err != nil {
 				t.Errorf("DecodeTranscript error: %v", err)
 				return

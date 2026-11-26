@@ -1,0 +1,239 @@
+{
+  "time": "2026-11-22T20:44:06.414841553Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "november one two two sierra radar service terminated squawk VFR frequency change approved",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, papa, information, Outlaw one, Kohls one, Holland one, Terks, Outla, Omree, Huxol, Gutly, Dults, Gump, HARCUM, Simon, NORFOLK, two three, runway, zulu, yankee, r-nav, I L S, Approach, Visual, Southwest 25 68, november eight one five eight romeo, november four six eight five kebeck, november one five three tango sierra, november one two two seven, Moxy four zero one, howdy, Bisel, Lufsy, Zjaay, Jehall, Drone, Chesapeake Regional Airport, school, Kalda, Norfolk International Airport.",
+  "whisper_duration_ms": 224.283,
+  "audio_duration_ms": 4552,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "N1227",
+  "command": "RST",
+  "stt_aircraft": {
+    "Moxy four zero one": {
+      "Callsign": "MXY401",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Drone": "DRONE",
+        "Norfolk": "KORF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Terks": "TERKS"
+        }
+      },
+      "STAR": "KOHLS1",
+      "Route": [
+        "DRONE",
+        "KORF"
+      ],
+      "Altitude": 11572,
+      "Heading": 50,
+      "Speed": 357,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "Southwest 25 68": {
+      "Callsign": "SWA2568",
+      "LastAddressed": true,
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Jehall": "JHALL",
+        "Lufsy": "LUFSY",
+        "Norfolk": "KORF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Terks": "TERKS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23",
+      "STAR": "OUTLA1",
+      "Route": [
+        "JHALL",
+        "LUFSY",
+        "KORF"
+      ],
+      "Altitude": 8040,
+      "Heading": 115,
+      "Speed": 316,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "november eight one five eight romeo": {
+      "Callsign": "N8158R",
+      "Fixes": {
+        "Franklin": "KFKN",
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "Route": [
+        "KSBY"
+      ],
+      "Altitude": 7500,
+      "Heading": 18,
+      "Speed": 119,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november four six eight five kebeck": {
+      "Callsign": "N4685Q",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Tangier Island": "KTGI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 23": "R23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "R23": {
+          "Fubsy": "FUBSY",
+          "NORFOLK": "ORF",
+          "Simon": "ZIMON"
+        }
+      },
+      "Route": [
+        "KCPK"
+      ],
+      "Altitude": 6500,
+      "Heading": 221,
+      "Speed": 189,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november one five three tango sierra": {
+      "Callsign": "N153TS",
+      "AircraftType": "DA42",
+      "Fixes": {
+        "Actup": "ACTUP",
+        "Bisel": "BYSEL",
+        "Kalda": "KALDA",
+        "Norfolk": "KORF",
+        "SEA ISLE": "SIE",
+        "Zjaay": "ZJAAY",
+        "howdy": "HOWYU",
+        "school": "SCHOL"
+      },
+      "SID": "HOLND1",
+      "Route": [
+        "SCHOL",
+        "KALDA",
+        "ZJAAY",
+        "BYSEL",
+        "HOWYU",
+        "ACTUP",
+        "SIE",
+        "KFRG"
+      ],
+      "Altitude": 9000,
+      "Heading": 63,
+      "Speed": 200,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "november one two two seven": {
+      "Callsign": "N1227",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Kalda": "KALDA",
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "Route": [
+        "KALDA",
+        "KSBY"
+      ],
+      "Altitude": 5500,
+      "Heading": 29,
+      "Speed": 123,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november one two two sierra radar service terminated squawk VFR frequency change approved\"",
+    "[local-stt] tokens: [november one two two sierra radar service terminated squawk vfr frequency change approved]",
+    "[local-stt]   [5,8) \"radar services terminated\" -\u003e [RST] (evidence 9.87)",
+    "[local-stt]   [8,10) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
+    "[local-stt]   [10,13) \"frequency change approved\" -\u003e [] (evidence 12.15)",
+    "[local-stt] callsign N1227 [0,5): evidence 10.75 (name 1.00, ident 0.80), instructions 23.22 [RST]",
+    "[local-stt]   [5,8) \"radar services terminated\" -\u003e [RST] (evidence 9.87)",
+    "[local-stt]   [8,10) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
+    "[local-stt]   [10,13) \"frequency change approved\" -\u003e [] (evidence 12.15)",
+    "[local-stt] callsign N1227 [0,4): evidence 8.43 (name 1.00, ident 0.80), instructions 23.22 [RST]",
+    "[local-stt]   [5,8) \"radar services terminated\" -\u003e [RST] (evidence 9.87)",
+    "[local-stt]   [8,10) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
+    "[local-stt]   [10,13) \"frequency change approved\" -\u003e [] (evidence 12.15)",
+    "[local-stt] callsign N1227 [0,3): evidence 6.92 (name 1.00, ident 0.60), instructions 23.22 [RST]",
+    "[local-stt] === DecodeTranscript END: \"N1227 RST\" (time=12.6113ms) ==="
+  ],
+  "report": "2026-11-22/204406.414-1989"
+}

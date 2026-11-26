@@ -1,0 +1,220 @@
+# Tests that cmd/sttreview -select -reselect always keeps, because they are
+# in speech/stt/tests for a reason, such as a ruling on how a phrase is read.
+# One file name per line; a comment says why. These were the tests that had a
+# reviewer's reason when the list was made, with the start of that reason.
+air_canada_eight_thirty_descend_altitude_four_thou.json  # disregard
+air_canada_eight_twenty_three_expect_the_honor_of_.json  # [proposed fix] 'Zulu runway ... two seven approach' is unambiguous: RZ7 is the only zulu approach an
+air_canada_fifty_spec_rnav_zulu_runway_two_seven_a.json  # spec is expect
+air_canada_one_sixteen_at_new_york_approach_expect.json  # "New York Approach" is a position ID, not the fix KEWR ("Newark"); "expect" must not be absorbed int
+air_force_i_need_zero_nine_open_center_climb_maint.json  # flight level two niner zero, garbled
+air_shuttle_forty_thirty_four_rejoin_the_lakes_fiv.json  # rejoin the named departure
+alaska_14_zero_six_turn_left_i_think_two_five_zero.json  # "I think" is heading
+alaska_713_flighting_220_cleared_out_this_approach.json  # ILS, not understood, between cleared and approach: the approach that is expected
+alaska_71_descend_maintain_descend_via_the_star.json  # self-corrected
+alaska_9639_oakland_center_climb_maintained_federa.json  # flight level two niner zero, garbled and written as 2900
+alaska_five_29_sayae_air_correction_sayae_heading.json  # correction inside a question
+alaska_one_thirty_one_proceed_direct_vaida.json  # Alaska for Southwest; number exact
+alfa_six_eight_nine_foxtrot_foxtrot_expect_i_l_s_o.json  # [proposed fix] "alfa ... eight nine foxtrot foxtrot" is Air France 89FF (the double foxtrot is decis
+allegiant_eight_99_mark_point_six_one.json  # mach heard as mark
+america_nine_eighty_seven_uh_miami_departure_were_.json  # radar contact, garbled, must not be a handoff
+american_17_57_traffic_twelve_oclock_five_miles_no.json  # aircraft type in a traffic call
+american_19_65_kadek_philly_approach_on_one_two_fi.json  # contact heard as KADEK; the repeat confirms
+american_19_65_philly_approach_altimeter_three_zer.json  # correction inside speed
+american_458_oakland_center_center_maintained_flat.json  # the flight level of the traffic, garbled
+american_58_89_rivet_cleared_ils_one_seven_left.json  # @fix tokenization
+american_75_31_cleared_ila_cleared_visual_runway_t.json  # self-corrected approach type
+american_81_center_on_one_two_five_point_four.json  # "contact" lost before center and a frequency; the repeat confirms
+american_airlines_one_eight_one_contact_one_two_ze.json  # contact a frequency with no facility; correction of the frequency
+american_five_fifty_eight_card_take_lone_star_appr.json  # "contact" lost before a facility and a frequency
+american_five_ninety_right_heading_one_one_zero_cl.json  # [proposed fix] The output drops the spoken 'cleared nine'; with assigned approach ILS Runway 9 that 
+american_forty_six_fifty_three_specter_localizer_t.json  # Specter is expect the
+american_four_14_turn_left_i_think_one_five_zero_i.json  # "I think" is heading
+american_nine_three_thirty_six_go_around_flight_he.json  # go around
+american_one_fifty_eight_salt_lake_center_climb_ma.json  # flight level, garbled
+american_one_twenty_seven_lindy_cleared_local_corr.json  # correction inside an at-fix clearance
+american_seven_58_once_established_on_the_localize.json  # once established is not an intercept instruction
+american_seventy_two_transit_twelve_oclock_four_mi.json  # aircraft type in a traffic call
+american_ten_descend_and_maintain_three_thousand_w.json  # one ten heard as ten
+american_twelve_crushing_american_fourteen_fifty_t.json  # "at in" is heading, not eighteen
+american_twenty_two_ninety_five_salt_lake_approach.json  # "contact" lost before a facility and a frequency; the repeat confirms
+american_two_eight_contact_tower.json  # callsign of an aircraft that is not on frequency
+american_two_two_descend_five_level_three_zero_zer.json  # "five level" is flight level
+amflight_nine_ninety_boston_approach_fly_heading_o.json  # altimeter of another airport
+ashfrans_eighty_nine_foxtrot_foxtrot_expect_ah_les.json  # [proposed fix] 'expect ah less one t' is garbled 'expect ILS one two'; the aircraft's assigned appro
+avelo_three_22_ten_miles_from_sorry_cross_sorry_at.json  # a fix named SORRY is not an apology
+avianca_eight_seven_five_cross_gamvy_at_or_above_f.json  # at or above
+avianka_one_ninety_four_youre_seven_miles_from_tin.json  # one hundred seven zero is 170
+blue_freq_seventy_four_nine_one_cleared_very_visua.json  # [proposed fix] "cleared very visual only one non approach" is clearly "cleared River Visual runway o
+blue_streak_35_58_lowest_practical_speed_cleared_v.json  # self-corrected approach type
+blue_streak_40_47_lewisville_arrival_good_day_alti.json  # expect runway without an approach type
+blue_streak_96_74_direct_sikdu.json  # Blue Streak for Brickyard; number exact; later transmission confirms
+brickyard_47_49_new_york_approach_laguardia_altime.json  # correction of an altimeter setting
+brickyard_56_17_negative_that_was_not_for_you_main.json  # that was not for you
+brickyard_56_42_to_parc_cameron_heading_zero_four_.json  # depart heard as "to Parc"
+brickyard_69_42_maintain_visual_separation_follow_.json  # follow the traffic
+brickyard_90_70_continue_right_turn_heading_three_.json  # aircraft type in a traffic call
+brickyard_forty_five_forty_two_you_are_one_two_mil.json  # one hundred eighty is 180
+brickyard_forty_four_zero_three_new_york_approach_.json  # the runway and approach, with ILS not heard
+chronos_nine_fifty_nine_boston_approach_expect_vec.json  # correction inside expect
+code_for_four_nineteen_miami_approach_expect_the_e.json  # the flight number that was heard exactly, not a longer one with a guessed digit
+commander_two_five_whiskey_reduce_to_final_approac.json  # type and the last three characters is the type form
+contact_five_fifteen_twenty_nine_heading_one_ah_ze.json  # [proposed fix] "heading one ah zero eight zero" is a false start corrected to the complete three-dig
+convoy_83_better_contact_clementine_four_thousand.json  # radar contact, garbled, must not be a handoff
+correction_sky_bridge_nine_seven_three_uniform_tur.json  # transmission opens with correction
+delta_11_52_philadelphia_departure_unit_contact_cl.json  # radar contact, garbled, must not be a handoff
+delta_1792_temper_departure_redocanta_climber_main.json  # climb and, heard as climber
+delta_eighty_six_eighty_two_no_speed_restoration.json  # no speed restriction, garbled
+delta_forty_two_seventy_six_tampa_department_right.json  # radar contact, garbled, is not a turn
+delta_four_thirty_three_turn_right_heading_one_nin.json  # a clear approach clearance with the runway cut short
+delta_fourteen_zero_four_descend_and_maintain_four.json  # correction of an altitude
+delta_nine_eight_contact_our_prex.json  # [proposed fix] 'contact our prex' is a garble of 'contact approach' - a handoff (FC), not tower; DAL
+delta_niner_two_sixty_five_kilo_tower.json  # Kilo Tower = contact tower
+delta_seven_eight_right_ten_degrees_cleared_ils_ru.json  # right ten degrees
+delta_six_eight_eight_heavy_speed_two_zero_zero_kn.json  # six eighteen heard as six eight eight
+delta_six_eighty_seven_same_number.json  # say mach, heard as same
+delta_thirty_three_nine_two_descend_five_thousand_.json  # correction of an altitude
+delta_three_seventy_six_expedite_flight_level_one_.json  # expedite to a flight level; flight level is not a heading
+delta_two_fifty_five_expect_idols_to_one_left.json  # [proposed fix] "expect idols to one left" is clearly "expect ILS two one left" (I1L is in the approa
+dynasty_eighty_seven_heavy_cleared_ils_runway_two_.json  # until-established-on-the-localizer clause must not leave 'localizer' dangling to be misread as an ap
+dynasty_eighty_seven_heavy_till_established_on_a_lo.json  # as above with "clear" for "cleared" and "on a localizer"
+dynasty_eighty_seven_heavy_till_established_on_the_l.json  # "till" for "until": the until-established clause must still be absorbed, and an ILS clearance must n
+empire_seven_five_two_four_cleared_ils_cleared_vis.json  # self-corrected approach type
+endeavor_5461_speed_two.json  # speed value missing
+endeavor_68_39_turn_left_direct_ajax.json  # turn left direct
+endovor_46_60_turn_ten_degrees_rate_descend_and_ma.json  # ten degrees right, garbled
+envoy_3638_turn_left_on_330_intercept_the_localize.json  # heading, heard as on, is not a digit of the heading
+envoy_39_44_squawk_vfr_frequency_change_approved.json  # squawk VFR and frequency change approved need no command
+envoy_sixteen_ninety_six_ten_with_departure_out_of.json  # radar contact, garbled, must not be a handoff
+eps_5900_heavy_spec_ils_runway_25_left_approach_an.json  # at, heard as and, before a fix and cleared
+execjet_65_15_do_not_exceed_two_two_zero_knots_cor.json  # correction from a limit to a speed
+execjet_66_24_verify_information_echo.json  # verify information
+execjet_92_10_the_seven_maintains_seven_thousand_c.json  # [proposed fix] SAYAGAIN/APPROACH is invented (no approach mentioned); after the in-transmission corr
+execjet_twenty_three_twenty_expect_the_ils_runway_.json  # no ILS and no runway 10R
+executia_sixty_nine_eighty_seven_at_homely_cleared.json  # disregard
+fedex_645_maintained_210_knox_crossfist_at_7000_cl.json  # cross and the fix, written as one word
+fedex_69_85_traffic_three_oclock_three_miles_a_sou.json  # E190 at four thousand
+fedex_eight_three_eight_best_forward_speed.json  # best forward speed
+fedex_one_sixty_three_cleared_localizer_two_seven_.json  # correction restarts the clearance
+fedex_six_fifty_eight_heavy_cleared_visual_approac.json  # runway nine r
+fedex_two_66_heavy_traffic_twelve_oclock_four_mile.json  # aircraft type in a traffic call
+fedex_two_zero_three_route_of_contact_climb_mainta.json  # correction to climb via
+frontier_flight_nine_six_nine_five_denver_approach.json  # radar contact alone needs no action
+frontier_fly_oh_disregard_spirit_actually_spirit_w.json  # disregard / actually restart
+frontier_nine_six_nine_five_rejoin_the_next_four_d.json  # rejoin the named arrival
+frontier_one_a_four_rider_in_three_six_zero.json  # [proposed fix] 'rider in three six zero' garbles 'turn right heading three six zero' (heading value 
+frontier_twenty_six_thirty_two_leaving_my_airspace.json  # frequency change approved
+giant_35_98_heavy_speed_your_discretion.json  # speed your discretion
+giant_forty_nine_correction_giant_four_ninety_one_.json  # correction of the callsign
+hibbex_twenty_four_heavy_contact_open_center_one_t.json  # the facility of a handoff, corrected
+horizon_sixty_four_thirty_seven_turn_right_direct_.json  # turn right direct
+horizon_twenty_four_thirty_one_inspector_localizer.json  # "Inspector" is expect
+i_dont_know_fractions_for_victor_pappas_so_covers_.json  # at, heard as and, before a fix and cleared
+jet_blue_twelve_forty_seven_youre_right_on_contact.json  # radar contact, garbled, is not a turn
+jet_blue_two_ninety_nine_turn_left_i_think_two_zer.json  # "I think" is heading
+jet_jet_four_twenty_nine_expect_vectors_across_the.json  # vectors across the final approach course is informational
+jet_share_seven_zero_three_tamper_approach_expect_.json  # ILS, not understood, before the runway and approach
+jetblue_83_52_turn_ten_degrees_right_descend_and_m.json  # correction replaces an unfinished instruction
+jetblue_forty_forty_one_thirty_nine_speed_one_eigh.json  # [proposed fix] "one eighty or greater" is a speed floor (S180+); current dropped the + regressing fr
+jetblue_four_two_cross_bunker_at_five_thousand_cle.json  # correction of the approach type
+jetblue_four_two_speed_two_five_zero_knots_or_grea.json  # [proposed fix] "two five zero knots or greater" is a speed floor; current output dropped the '+' tha
+jetblue_two_31_atlanta_center_hello_cross_wilum_fl.json  # say Mach number heard as same
+jetstar_fifty_five_thirty_three_resume_my_navigati.json  # resume own navigation, garbled
+lindbergh_64__correction_four_nine_victor_foxtrot_.json  # correction to a different callsign
+lufthansa_eighty_nine_foxtrot_foxtrot_respect_i_l_.json  # [proposed fix] "Lufthansa eighty nine foxtrot foxtrot" garbles AFR89FF (exact digit/letter match) an
+metro_one_one_three_zero_direct_oceanside_vor.json  # fix named with VOR
+mexican_one__mexican__fuck_it_moxi_one_seventy_thr.json  # restart without the word correction
+miss_six_zero_four_victor_xray_turn_right_heading_.json  # full registration with "November" garbled is the full form
+moxy_five_84_descend_maintain_three_thousand_then_.json  # then with a speed
+moxy_five_eighty_four_maintain_disregard_contact_l.json  # disregard inside a transmission
+moxy_two_92_descend_maintain_eight_thousand.json  # descend to an altitude above the aircraft
+negative_southwest_twenty_six_seventy_three_expect.json  # transmission opens with negative
+negative_that_was_for_lan_peru_26_90.json  # negative that was for another aircraft, no instruction
+nexa_one_delta_sixteen_fifty_six_contact_with_towe.json  # two callsigns back to back: the last complete callsign wins
+no_execjet_65_43_that_was_not_for_you_execjet_45_1.json  # that was not for you, then another callsign
+northwoods_seven_sixteen_tamper_approach.json  # position identification alone needs no action
+november_eight_seven_seven_kilo_bravo_maintain_cor.json  # two corrections, last callsign wins
+november_five_four_three_four_fresno_approach_say_.json  # say again
+november_five_three_seven_x_ray_x_ray_youre_five_m.json  # a fix after until, not ten miles
+november_four_bravo_romeo_descend_and_maintain_one.json  # no runway 30L
+november_four_seven_zero_romeo_charlie_radar_servi.json  # squawk VFR and frequency change approved need no command
+november_ninth_of_bravo_victor_tamp_for_departure_.json  # radar contact, garbled, must not be a handoff
+november_one_six_four_charlie_uniform_low_altitude.json  # low altitude alert with an altimeter setting
+november_seven_november_delta_descend_and_maintain.json  # named airport position
+november_seven_six_tango_turn_right_heading.json  # heading value missing
+november_six_four_bravo_echo_maintain_best_forward.json  # a speed until five DME with best forward speed
+november_six_golf_mike_turn_right_heading_three_on.json  # correction of a heading
+november_two_five_five_echo_mike_expect_is36_appro.json  # ILS, not understood, before the runway and approach
+november_two_four_three_victor_alpha_say_vfr_reque.json  # say request
+november_two_yankee_charlie_expect_vectors_across_.json  # vectors across the localizer is informational
+number_two_its_six_kilo_number_two_six_quebec_kilo.json  # maintain, said again, starts the instruction over
+oh_breakout_forty_five_seventy_eight_turn_left_on_.json  # heading, heard as on, is not a digit of the heading
+pac_valley_13_88_maintain_maximum_forward_air_spee.json  # maximum forward air speed
+phenom_nine_r_victor_sierra_turn_right_heading_one.json  # type and the last three characters is the type form
+pilates_2_zulatango_fly_heading_280_decenta_mainta.json  # zulu tango, written as one word
+record_twenty_five_sixteen_my_temper_departure_rai.json  # radar contact, garbled, must not be a handoff
+red_devon_forty_nine_seventy_seven_turn_left_and_t.json  # heading, heard as and, is not a digit of the heading
+salswiss_twenty_one_fifteen_expect_i_s_one_two.json  # [proposed fix] 'expect i s one two' is clearly expect ILS runway 12 (I12 in context); SAYAGAIN is wr
+scales_eight_three_four_ten_turn_five_degrees_righ.json  # correction of a turn
+scars_fifty_four_ninety_radar_contact_climb_mainta.json  # correction to climb via
+scott_was_4997_spec_dismary_25_left_approach_at_ci.json  # spec is expect
+scour_6169_traffic_one_oclock_and_seven_miles_sout.json  # the flight level of the traffic, garbled
+scout_is_one_fifty_one_alpha_flighting_two_two_zer.json  # ILS, not understood, between cleared and approach: the approach that is expected
+scouts_53341_fly_heading_250_clear_down_this_appro.json  # the approach was not understood and none is expected
+skywest_39_56_norcal_approach_expect_visual_approa.json  # runway 28L is not available
+skywest_eight_twenty_november_at_eddie_join_the_two.json  # join the final approach course is an intercept, not a clearance
+skywest_fly_heading_three_sorry_fly_heading_two_ze.json  # "sorry" restarts the instruction
+skywest_forty_three_eighty_eight_proceed_direct_li.json  # fix spelled out
+skywest_four_zero_three_yankee_expedite_descend_to.json  # "to seven thousand" must not make 270; the repeat confirms
+skywest_niner_forty_three_echo_descend_via_the_arr.json  # except heard as accept
+skywest_six_twenty_nine_whiskey_traffic_westbound_.json  # traffic call in an unusual order
+skywest_six_twenty_three_tango_radar_contact_climb.json  # except heard as accept
+snoop_68_cleared_direct_peepa_whiskey_echo_climb_m.json  # fix spelled out
+southwest_11_80_climb_maintain_wind_zero_thousand.json  # "wind zero" is one zero
+southwest_28_74_maintain_one_eight_zero_knots_unti.json  # until advised
+southwest_36_37_climb_and_maintain_one_five_thousa.json  # correction of an altitude
+southwest_38_67_contact_tower_disregarded.json  # disregard
+southwest_466_oakland_center_climb_maintain_flight.json  # flight level two niner zero, written as 2900
+southwest_69_11_two_miles_from_noley_maintain_four.json  # for now
+southwest_78_correction_southwest_68_54_turn_right.json  # correction then disregard
+southwest_857_uh_oakland_center_is_in_a_maintain_b.json  # flight level, garbled, with the verb lost: the aircraft is in the flight levels
+southwest_88_85_contact_la_center.json  # callsign of an aircraft that is not on frequency
+southwest_98_15_radar_contact_climb_maintain_climb.json  # repeated verb
+southwest_997_oakland_center_decenter_maintain_vit.json  # flight level, garbled
+southwest_eight_triple_nine_same_traffic_for_you_c.json  # eight triple nine
+southwest_forty_nine_ninety_four_expect_the_rnav_th.json  # a filler word between the type and the variant must not lose the variant: spoken Zulu selects Z3L, n
+southwest_forty_nine_ninety_four_expect_the_rnav_zu.json  # a garbled variant word must still select Z3L, not the alphabetically first Y3L
+southwest_forty_nine_ninety_four_expect_the_rnav_zulu.json  # guard for the clean phrasing of the Zulu/Yankee cases above
+southwest_forty_seven_seventy_five_verify_you_have.json  # verify you have the airport in sight
+southwest_four_three_zero_nine_do_you_have_the_fie.json  # do you have the field in sight
+southwest_nine_hundred_expedite_up_to_flight_level.json  # expedite to a flight level; flight level is not a heading
+southwest_seventy_seven_thirty_nine_oakland_center.json  # flight level, garbled, with the verb lost: the aircraft is in the flight levels
+southwest_seventy_seven_thirty_nine_traffic_twelve.json  # the flight level of the traffic, garbled
+southwest_sixteen_eighty_five_descend_and_maintain.json  # when able
+southwest_thirty_nine_twenty_two_turn_left_i_think.json  # "I think" is heading
+southwest_three_seventy_six_phoenix_departure_bett.json  # radar contact is not a handoff
+southwest_twenty_nine_forty_four_contact_la_seven_.json  # [proposed fix] "contact LA" is a handoff to LA Center for a departure at 10,300 ft, so FC, not conta
+southwest_um_857_maintain_250_knots_and_over_to_oa.json  # a facility and its frequency is a handoff
+speedbird_one_85_heavy_newark_approach_limas_curre.json  # "Lima's current"
+spirit_wing_1758_new_york_departure_radar_contact_.json  # one zero thousand, written as 1000
+spirit_wings_17_57_direct_benji_join_the_localizer.json  # direct to a fix, then join the localizer
+spirit_wings_19_25_at_four_thousand_maintain_two_o.json  # at an altitude, then a speed
+spirit_wings_eighteen_hundred_fly_heavy_one_nine_z.json  # "heavy" after "fly" is heading, not the weight class
+spirit_wings_nineteen_eighty_eight_new_york_approa.json  # ILS, not understood, before the runway and approach
+triple_one_six_turn_left_heading_one_eighty.json  # one sixteen heard as triple one six
+turkish_four_juliett_delta_heavy_turn_left_on_the_.json  # on the = heading
+u_p_s_seven_descend_and_maintain_ah_descend_and_ma.json  # repeated verb
+uh_avalo_three_twenty_four_climate_maintained_one_.json  # climb, heard as climate
+united_eighteen_twenty_four_kinneck_los_angeles_ce.json  # "contact" lost before a facility and a frequency
+united_eighty_six_sixteen_contact_tower.json  # callsign of an aircraft that is not on frequency
+united_five_reduce_speed_to_one_niner_zero_then_in.json  # "instead of" is descend and
+united_nineteen_seventynine_temper_departure_red_o.json  # radar contact, garbled, must not be a handoff
+united_seventy_austin_approach_climb_via_the_sit_e.json  # except maintain
+united_sorry_southwest_eight_13_contact_tampa_pro.json  # "sorry" restart
+united_twenty_two_seventy_seven_town_for_approach_.json  # "town for approach" is the facility name
+united_two_descend_and_maintain_seven_thousand_tur.json  # vectors for the ILS, the assigned approach
+ups_15_turn_left_heading_two_two_zero_intercept_th.json  # localizer named with its runway
+ups_seventy_three_seventy_three_flighting_zero_fou.json  # UPS for United; number exact; later transmission confirms
+via_six_seventy_five_contact_boston_center_one_thr.json  # have a great flight is not a field report
+yep_we_94_oakland_center_climbing_tank_battleville.json  # flight level two niner zero, garbled and written as 2900
+you_know_six_twenty_three_cartach_new_york_departu.json  # "contact" lost before a facility and a frequency
+zagit_nineteen_eighty_six_climbing_maintain_one_si.json  # [proposed fix] Spoken digits 1986 exactly match ExecJet 1986 (Zagit garbles ExecJet); decoder picked

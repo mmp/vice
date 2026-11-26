@@ -150,27 +150,36 @@ func (c *decodeCache) save() error {
 	return os.Rename(tmp, c.path)
 }
 
-// decoderFingerprint returns a hash of the decoder's source: the Go files of
-// the package in dir, other than its tests.
-func decoderFingerprint(dir string) (string, error) {
-	paths, err := filepath.Glob(filepath.Join(dir, "*.go"))
-	if err != nil {
-		return "", err
-	}
-	if len(paths) == 0 {
-		return "", errors.New(dir + ": no Go files")
-	}
+// decoderSources are the files, relative to the root of the repository,
+// that the decoder's outputs depend on: its package, the speech package
+// that gives the spoken names of procedures, and the pronunciations of
+// those names. Other code and data can change an output too, such as the
+// aircraft performance database for speed limits, but they rarely do.
+var decoderSources = []string{"speech/stt/*.go", "speech/*.go", "resources/saysid.json", "resources/saystar.json"}
+
+// decoderFingerprint returns a hash of the decoder's sources, other than
+// tests.
+func decoderFingerprint() (string, error) {
 	h := sha256.New()
-	for _, p := range paths {
-		if strings.HasSuffix(p, "_test.go") {
-			continue
-		}
-		b, err := os.ReadFile(p)
+	for _, pattern := range decoderSources {
+		paths, err := filepath.Glob(pattern)
 		if err != nil {
 			return "", err
 		}
-		h.Write([]byte(filepath.Base(p) + "\x00"))
-		h.Write(b)
+		if len(paths) == 0 {
+			return "", errors.New(pattern + ": no files")
+		}
+		for _, p := range paths {
+			if strings.HasSuffix(p, "_test.go") {
+				continue
+			}
+			b, err := os.ReadFile(p)
+			if err != nil {
+				return "", err
+			}
+			h.Write([]byte(p + "\x00"))
+			h.Write(b)
+		}
 	}
 	return hex.EncodeToString(h.Sum(nil)), nil
 }

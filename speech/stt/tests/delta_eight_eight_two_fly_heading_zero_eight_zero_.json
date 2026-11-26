@@ -1,0 +1,274 @@
+{
+  "time": "2026-11-20T21:20:04.613528419Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "NPPXDIRFAQ3BKG737HBVCTGS55",
+  "transcript": "Delta Eight Eight Two fly heading zero eight zero to join the localizer",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, whiskey, information, Vicu, Ritee, Langs, Oncet, Wabus, Glute, Snopo, Zurus, Rozwl, Ebbed, Kerry, form, Goals, five, runway, zulu, yankee, r-nav, I L S, Southwest eight 95, Brickyard 39 45, JetBlue 89, Delta 18 82, Zobso, BUFFALO, Beanie, DUNKIRK, Plaza, Buffalo Niagara International Airport.",
+  "whisper_duration_ms": 143.169,
+  "audio_duration_ms": 6088,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "DAL1882",
+  "command": "H080 I",
+  "stt_aircraft": {
+    "Brickyard 39 45": {
+      "Callsign": "RPA3945",
+      "AircraftType": "E75S",
+      "Fixes": {
+        "Beanie": "BENEE",
+        "Buffalo Niagara": "KBUF",
+        "Plaza": "PLAZZ",
+        "Zobso": "ZOBSO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I5",
+        "RNAV Y Runway 5": "Y5",
+        "RNAV Z Runway 5": "Z5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I5": {
+          "Plaza": "PLAZZ",
+          "Zobso": "ZOBSO"
+        },
+        "Y5": {
+          "Hirin": "HIRIN",
+          "Laneck": "LANEC",
+          "Langs": "LANGS",
+          "Ritee": "RITEE",
+          "Vicu": "VICCU",
+          "Wabus": "WABUS"
+        },
+        "Z5": {
+          "Ebbed": "EBBED",
+          "Glute": "GLUTE",
+          "Goals": "GOALS",
+          "Jaxon": "JAXYN",
+          "Kerry": "LKERI",
+          "Oncet": "ONCET",
+          "Rozwl": "ROZWL",
+          "Snopo": "SNOPO",
+          "Wabus": "WABUS",
+          "Zurus": "ZURUS",
+          "form": "FORMN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "Route": [
+        "BENEE",
+        "KBUF"
+      ],
+      "Altitude": 8026,
+      "Heading": 300,
+      "Speed": 275,
+      "AssignedHeading": 300,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Delta 18 82": {
+      "Callsign": "DAL1882",
+      "LastAddressed": true,
+      "AircraftType": "B752",
+      "Fixes": {
+        "Buffalo Niagara": "KBUF",
+        "Plaza": "PLAZZ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I5",
+        "RNAV Y Runway 5": "Y5",
+        "RNAV Z Runway 5": "Z5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I5": {
+          "Plaza": "PLAZZ",
+          "Zobso": "ZOBSO"
+        },
+        "Y5": {
+          "Hirin": "HIRIN",
+          "Laneck": "LANEC",
+          "Langs": "LANGS",
+          "Ritee": "RITEE",
+          "Vicu": "VICCU",
+          "Wabus": "WABUS"
+        },
+        "Z5": {
+          "Ebbed": "EBBED",
+          "Glute": "GLUTE",
+          "Goals": "GOALS",
+          "Jaxon": "JAXYN",
+          "Kerry": "LKERI",
+          "Oncet": "ONCET",
+          "Rozwl": "ROZWL",
+          "Snopo": "SNOPO",
+          "Wabus": "WABUS",
+          "Zurus": "ZURUS",
+          "form": "FORMN"
+        }
+      },
+      "Route": [
+        "PLAZZ",
+        "KBUF"
+      ],
+      "Altitude": 5219,
+      "Heading": 69,
+      "Speed": 280,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "JetBlue 89": {
+      "Callsign": "JBU89",
+      "AircraftType": "A321",
+      "Fixes": {
+        "BUFFALO": "BUF",
+        "Buffalo Niagara": "KBUF",
+        "DUNKIRK": "DKK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I5",
+        "RNAV Y Runway 5": "Y5",
+        "RNAV Z Runway 5": "Z5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I5": {
+          "Plaza": "PLAZZ",
+          "Zobso": "ZOBSO"
+        },
+        "Y5": {
+          "Hirin": "HIRIN",
+          "Laneck": "LANEC",
+          "Langs": "LANGS",
+          "Ritee": "RITEE",
+          "Vicu": "VICCU",
+          "Wabus": "WABUS"
+        },
+        "Z5": {
+          "Ebbed": "EBBED",
+          "Glute": "GLUTE",
+          "Goals": "GOALS",
+          "Jaxon": "JAXYN",
+          "Kerry": "LKERI",
+          "Oncet": "ONCET",
+          "Rozwl": "ROZWL",
+          "Snopo": "SNOPO",
+          "Wabus": "WABUS",
+          "Zurus": "ZURUS",
+          "form": "FORMN"
+        }
+      },
+      "Route": [
+        "DKK",
+        "BUF",
+        "KBUF"
+      ],
+      "Altitude": 7746,
+      "Heading": 60,
+      "Speed": 294,
+      "AssignedHeading": 60,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Southwest eight 95": {
+      "Callsign": "SWA895",
+      "AircraftType": "B737",
+      "Fixes": {
+        "BUFFALO": "BUF",
+        "Buffalo Niagara": "KBUF",
+        "Plaza": "PLAZZ",
+        "Zobso": "ZOBSO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I5",
+        "RNAV Y Runway 5": "Y5",
+        "RNAV Z Runway 5": "Z5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I5": {
+          "Plaza": "PLAZZ",
+          "Zobso": "ZOBSO"
+        },
+        "Y5": {
+          "Hirin": "HIRIN",
+          "Laneck": "LANEC",
+          "Langs": "LANGS",
+          "Ritee": "RITEE",
+          "Vicu": "VICCU",
+          "Wabus": "WABUS"
+        },
+        "Z5": {
+          "Ebbed": "EBBED",
+          "Glute": "GLUTE",
+          "Goals": "GOALS",
+          "Jaxon": "JAXYN",
+          "Kerry": "LKERI",
+          "Oncet": "ONCET",
+          "Rozwl": "ROZWL",
+          "Snopo": "SNOPO",
+          "Wabus": "WABUS",
+          "Zurus": "ZURUS",
+          "form": "FORMN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "Route": [
+        "BUF",
+        "KBUF"
+      ],
+      "Altitude": 14570,
+      "Heading": 346,
+      "Speed": 349,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Delta Eight Eight Two fly heading zero eight zero to join the localizer\"",
+    "[local-stt] tokens: [delta eight eight two fly heading zero eight zero to join the localizer]",
+    "[local-stt]   [4,13) \"[fly] heading {heading} {to_join}\" -\u003e [H080 I] (evidence 20.90)",
+    "[local-stt] callsign DAL1882 [0,4): evidence 5.73 (name 1.00, ident 0.85), instructions 18.90 [H080 I]",
+    "[local-stt]   [4,13) \"[fly] heading {heading} {to_join}\" -\u003e [H080 I] (evidence 20.90)",
+    "[local-stt] callsign DAL1882 [0,3): evidence 4.18 (name 1.00, ident 0.60), instructions 18.90 [H080 I]",
+    "[local-stt] === DecodeTranscript END: \"DAL1882 H080 I\" (time=10.4999ms) ==="
+  ],
+  "report": "2026-11-20/212004.613-792"
+}

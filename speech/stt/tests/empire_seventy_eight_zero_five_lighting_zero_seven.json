@@ -1,0 +1,457 @@
+{
+  "time": "2026-11-23T07:01:31.483194144Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "C76WAOUEB5DQISFOTESW3UMW7K",
+  "transcript": "Empire Seventy Eight Zero Five Lighting Zero Seven Zero Five",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, uniform, bravo, information, Ping one, Hider one, Hooty one, Blythe five, Jagal, Todre, Zemos, Serun, Hamek, Budme, Sezuw, Ball, Totek, two six, two five left, three zero left, runway, I L S, Approach, Visual, r-nav, cessna skylane two kebeck kebeck, cessna one eighty-two two kebeck kebeck, skylane two kebeck kebeck, november four two kebeck kebeck, Envoy 37 57, Empire 78 zero five, Allegiant six 98, American 20 32, American one 86, Hanler, Gesrt, Jonzen, Ramin, Suns, squeeze, Aleys, Madog, Fixar, Amber, G Four, Zerlo, Lemo, Arlin, Cadre, Gypsy, Chavo, Paint, Tylik, Finap, Agla, Hydrar, AJ, Gila, Puker, , Mesa Gateway Airport, Phoenix Sky Harbor International Airport.",
+  "whisper_duration_ms": 797.202,
+  "audio_duration_ms": 3528,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12324MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "callsign": "CFS7805",
+  "command": "H070",
+  "stt_aircraft": {
+    "Allegiant six 98": {
+      "Callsign": "AAY698",
+      "LastAddressed": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "AJ": "AEJAY",
+        "Cadre": "KADRE",
+        "Emmy": "EMMEE",
+        "G Four": "GFOUR",
+        "Gesrt": "GESRT",
+        "Hanler": "HANLR",
+        "Jonzen": "JONZN",
+        "Madog": "MADOG",
+        "Mesa Gateway": "KIWA",
+        "Ramin": "RAMIN",
+        "Suns": "SUNSS",
+        "Tylik": "TYLIK",
+        "squeeze": "SQUEZ"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 30L": "R3L",
+        "RNAV Visual Runway 30L": "V3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero left": "30L",
+        "visual runway three zero left": "30L",
+        "visual three zero left": "30L"
+      },
+      "ApproachFixes": {
+        "R3L": {
+          "Akyiv": "AKYIV",
+          "Ball": "BBALL",
+          "Opuye": "OPUYE",
+          "Sezuw": "SEZUW",
+          "Totek": "TOTEC"
+        },
+        "V3L": {
+          "AJ": "AEJAY",
+          "Cadre": "KADRE",
+          "Emmy": "EMMEE",
+          "G Four": "GFOUR",
+          "Gesrt": "GESRT",
+          "Hanler": "HANLR",
+          "Jonzen": "JONZN",
+          "Madog": "MADOG",
+          "Ramin": "RAMIN",
+          "Suns": "SUNSS",
+          "squeeze": "SQUEZ"
+        }
+      },
+      "AssignedApproach": "RNAV Visual Runway 30L",
+      "STAR": "HUUTY1",
+      "Route": [
+        "AEJAY",
+        "TYLIK",
+        "KIWA"
+      ],
+      "Altitude": 7073,
+      "Heading": 202,
+      "Speed": 250,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "American 20 32": {
+      "Callsign": "AAL2032",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Agla": "AGGLA",
+        "Chavo": "CHAVO",
+        "Gila": "GEELA",
+        "Lemo": "LEMOE",
+        "Phoenix": "KPHX",
+        "Sky Harbor": "KPHX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "STAR": "HYDRR1",
+      "Route": [
+        "GEELA",
+        "AGGLA",
+        "CHAVO",
+        "LEMOE",
+        "KPHX"
+      ],
+      "Altitude": 17741,
+      "Heading": 78,
+      "Speed": 368,
+      "State": "arrival",
+      "ControllerFrequency": "1Q",
+      "TrackingController": "1Q"
+    },
+    "American one 86": {
+      "Callsign": "AAL186",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Budme": "BUDME",
+        "Conte": "KONTE",
+        "Finap": "FINAP",
+        "Fixar": "FIXAR",
+        "Gypsy": "GIPSE",
+        "Hamek": "HAMEK",
+        "Phoenix": "KPHX",
+        "Puker": "PUKRE",
+        "Scade": "SCADE",
+        "Sky Harbor": "KPHX",
+        "Zerlo": "ZERLO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 25L",
+      "STAR": "PINNG1",
+      "Route": [
+        "PUKRE",
+        "FINAP",
+        "GIPSE",
+        "KPHX"
+      ],
+      "Altitude": 10323,
+      "Heading": 326,
+      "Speed": 278,
+      "State": "arrival",
+      "ControllerFrequency": "1Q",
+      "TrackingController": "1F"
+    },
+    "Empire 78 zero five": {
+      "Callsign": "CFS7805",
+      "AircraftType": "C208",
+      "Fixes": {
+        "Aleys": "ALEYS",
+        "Amber": "AMBRR",
+        "Arlin": "ARLIN",
+        "Hydrar": "HYDRR",
+        "Paint": "PAYNT",
+        "Phoenix": "KPHX",
+        "Sky Harbor": "KPHX",
+        "Tukee": "TUKEE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "STAR": "BLH5",
+      "Route": [
+        "HYDRR",
+        "PAYNT",
+        "ARLIN",
+        "AMBRR",
+        "ALEYS",
+        "TUKEE",
+        "KPHX"
+      ],
+      "Altitude": 11000,
+      "Heading": 100,
+      "Speed": 157,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1Q"
+    },
+    "Envoy 37 57": {
+      "Callsign": "ENY3757",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Agla": "AGGLA",
+        "Budme": "BUDME",
+        "Chavo": "CHAVO",
+        "Conte": "KONTE",
+        "Fixar": "FIXAR",
+        "Gypsy": "GIPSE",
+        "Hamek": "HAMEK",
+        "Lemo": "LEMOE",
+        "Phoenix": "KPHX",
+        "Scade": "SCADE",
+        "Sky Harbor": "KPHX",
+        "Zerlo": "ZERLO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 25L",
+      "STAR": "HYDRR1",
+      "Route": [
+        "AGGLA",
+        "CHAVO",
+        "LEMOE",
+        "KPHX"
+      ],
+      "Altitude": 13239,
+      "Heading": 74,
+      "Speed": 318,
+      "State": "arrival",
+      "ControllerFrequency": "1Q",
+      "TrackingController": "1Q"
+    },
+    "cessna one eighty-two two kebeck kebeck": {
+      "Callsign": "N42QQ/T",
+      "AircraftType": "C182",
+      "Fixes": {
+        "": "P08",
+        "Scottsdale": "KSDL"
+      },
+      "Altitude": 3527,
+      "Heading": 122,
+      "Speed": 147,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "cessna skylane two kebeck kebeck": {
+      "Callsign": "N42QQ/T",
+      "AircraftType": "C182",
+      "Fixes": {
+        "": "P08",
+        "Scottsdale": "KSDL"
+      },
+      "Altitude": 3527,
+      "Heading": 122,
+      "Speed": 147,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "november four two kebeck kebeck": {
+      "Callsign": "N42QQ",
+      "AircraftType": "C182",
+      "Fixes": {
+        "": "P08",
+        "Scottsdale": "KSDL"
+      },
+      "Altitude": 3527,
+      "Heading": 122,
+      "Speed": 147,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "skylane two kebeck kebeck": {
+      "Callsign": "N42QQ/T",
+      "AircraftType": "C182",
+      "Fixes": {
+        "": "P08",
+        "Scottsdale": "KSDL"
+      },
+      "Altitude": 3527,
+      "Heading": 122,
+      "Speed": 147,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Empire Seventy Eight Zero Five Lighting Zero Seven Zero Five\"",
+    "[local-stt] tokens: [empire seventy eight zero five lighting zero seven zero five]",
+    "[local-stt]   [5,10) \"heading {heading}\" -\u003e [H070] (evidence 2.22)",
+    "[local-stt] callsign CFS7805 [0,5): evidence 13.40 (name 1.00, ident 1.00), instructions 0.22 [H070]",
+    "[local-stt] callsign CFS7805 [0,6): evidence 12.60 (name 1.00, ident 1.00), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"CFS7805 H070\" (time=7.9301ms) ==="
+  ],
+  "report": "2026-11-23/070131.483-2282"
+}

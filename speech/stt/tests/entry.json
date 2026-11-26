@@ -1,439 +1,243 @@
 {
-  "time": "2026-11-02T03:28:53.656236458Z",
+  "time": "2026-11-20T00:17:41.949426532Z",
   "level": "INFO",
   "msg": "STT command",
-  "callstack": [
-    "manager.go:1072:/server.(*SimManager).ReportSTTLog",
-    "value.go:586:reflect.Value.call",
-    "value.go:369:reflect.Value.Call",
-    "server.go:383:net/rpc.(*service).call",
-    "asm_amd64.s:1771:runtime.goexit"
-  ],
-  "transcript": ",",
-  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, quebec, information, Legos four, Gicep, THERMAL, Zee Jay, Kanec, Dunby, Cogid, Uriji, Zasog, wagav, Tanner, Alipe, Give, Palsy, Zavan, Pass-if, Gates, Vivof, Carca, Icuga, two four, runway, zulu, yankee, r-nav, I L S, X-O-jet niner 82, Flexjet 77, Envoy 84 80, ExecJet 67 50, ExecJet 45 12, Sidru, Zanig, Wunub, recco, homely, S-con, Genta, JULIAN, OCEANSIDE, McClellan-Palomar Airport",
-  "whisper_duration_ms": 913.99,
-  "audio_duration_ms": 456,
-  "processor": "GPU: AMD Radeon(TM) Graphics (8016MB)",
-  "whisper_model": "ggml-base.en-jlvatc-q5_0.bin",
+  "session_id": "3M2J77IJC2U7A7EE2R6TRG33CZ",
+  "transcript": "",
+  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, kilo, echo, information, Pat's four, Bojid four, Wikav, B-dawk, Jimms, Jepug, Kusle, Albeck, Menge, Martin, Enzew, three five, two seven right, runway, r-nav, I L S, United 20 38, november seven three three charlie, cessna one seventy-two zero echo november, skyhawk zero echo november, november five three zero echo november, Delta 21 53, Awisa, spiry, Pats, Bunts, Pike, Esso, Wilmington Airport, Tragg, Philadelphia International Airport.",
+  "whisper_duration_ms": 68.197,
+  "audio_duration_ms": 3528,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "",
   "command": "",
   "stt_aircraft": {
-    "Envoy 84 80": {
-      "Callsign": "ENY8480",
-      "AircraftType": "E75L",
+    "Delta 21 53": {
+      "Callsign": "DAL2153",
+      "AircraftType": "B739",
       "Fixes": {
-        "Genta": "GENTA",
-        "McClellan-Palomar": "KCRQ",
-        "S-con": "ESCON",
-        "Sidru": "CIDRU",
-        "Wunub": "WUNUB",
-        "Zanig": "ZANIG",
-        "recco": "RECCO"
+        "Esso": "ESSSO",
+        "Pats": "PAATS",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL"
       },
       "CandidateApproaches": {
-        "ILS Runway 24": "I4",
-        "RNAV Y Runway 24": "RY4",
-        "RNAV Z Runway 24": "RZ4"
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
       },
       "CandidateVisualApproaches": {
-        "visual approach runway two four": "24",
-        "visual runway two four": "24",
-        "visual two four": "24"
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
       },
       "ApproachFixes": {
-        "I4": {
-          "Genta": "GENTA",
-          "JULIAN": "JLI",
-          "OCEANSIDE": "OCN",
-          "S-con": "ESCON",
-          "Sidru": "CIDRU",
-          "Wunub": "WUNUB",
-          "Zanig": "ZANIG",
-          "homely": "HOMLY",
-          "recco": "RECCO"
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
         },
-        "RY4": {
-          "Dunby": "DUNBY",
-          "Gicep": "GICEP",
-          "Gugec": "GUGEC",
-          "JULIAN": "JLI",
-          "Jabal": "JABAL",
-          "Kanec": "KANEC",
-          "OCEANSIDE": "OCN",
-          "THERMAL": "TRM",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Zasog": "ZASOG",
-          "Zee Jay": "ZZJAY",
-          "Zuxax": "ZUXAX"
-        },
-        "RZ4": {
-          "Alipe": "ALIPE",
-          "Carca": "CARCA",
-          "Cogid": "COGID",
-          "Gates": "GAETS",
-          "Give": "EGIVE",
-          "Icuga": "ICUGA",
-          "JULIAN": "JLI",
-          "Jubim": "JUBIM",
-          "Palsy": "PALCI",
-          "Pass-if": "PACIF",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Vivof": "VIVOF",
-          "Zasog": "ZASOG",
-          "Zavan": "ZAVAN",
-          "wagav": "WAGAV"
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jimms": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 24",
+      "STAR": "PAATS4",
       "Route": [
-        "GENTA",
-        "RECCO",
-        "ZANIG",
-        "ESCON",
-        "WUNUB",
-        "CIDRU",
-        "KCRQ"
+        "ESSSO",
+        "PAATS",
+        "KPHL"
       ],
-      "Altitude": 7500,
-      "Heading": 212,
-      "Speed": 163,
-      "AssignedAltitude": 7500,
-      "AssignedSpeed": 150,
+      "Altitude": 10000,
+      "Heading": 12,
+      "Speed": 306,
       "State": "arrival",
-      "ControllerFrequency": "5M",
-      "TrackingController": "5M"
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
     },
-    "ExecJet 45 12": {
-      "Callsign": "EJA4512",
-      "AircraftType": "C750",
+    "United 20 38": {
+      "Callsign": "UAL2038",
+      "AircraftType": "B39M",
       "Fixes": {
-        "McClellan-Palomar": "KCRQ",
-        "OCEANSIDE": "OCN",
-        "S-con": "ESCON",
-        "Sidru": "CIDRU",
-        "Wunub": "WUNUB",
-        "homely": "HOMLY"
+        "Bunts": "BUNTS",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL"
       },
       "CandidateApproaches": {
-        "ILS Runway 24": "I4",
-        "RNAV Y Runway 24": "RY4",
-        "RNAV Z Runway 24": "RZ4"
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
       },
       "CandidateVisualApproaches": {
-        "visual approach runway two four": "24",
-        "visual runway two four": "24",
-        "visual two four": "24"
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
       },
       "ApproachFixes": {
-        "I4": {
-          "Genta": "GENTA",
-          "JULIAN": "JLI",
-          "OCEANSIDE": "OCN",
-          "S-con": "ESCON",
-          "Sidru": "CIDRU",
-          "Wunub": "WUNUB",
-          "Zanig": "ZANIG",
-          "homely": "HOMLY",
-          "recco": "RECCO"
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
         },
-        "RY4": {
-          "Dunby": "DUNBY",
-          "Gicep": "GICEP",
-          "Gugec": "GUGEC",
-          "JULIAN": "JLI",
-          "Jabal": "JABAL",
-          "Kanec": "KANEC",
-          "OCEANSIDE": "OCN",
-          "THERMAL": "TRM",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Zasog": "ZASOG",
-          "Zee Jay": "ZZJAY",
-          "Zuxax": "ZUXAX"
-        },
-        "RZ4": {
-          "Alipe": "ALIPE",
-          "Carca": "CARCA",
-          "Cogid": "COGID",
-          "Gates": "GAETS",
-          "Give": "EGIVE",
-          "Icuga": "ICUGA",
-          "JULIAN": "JLI",
-          "Jubim": "JUBIM",
-          "Palsy": "PALCI",
-          "Pass-if": "PACIF",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Vivof": "VIVOF",
-          "Zasog": "ZASOG",
-          "Zavan": "ZAVAN",
-          "wagav": "WAGAV"
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jimms": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 24",
-      "STAR": "LEGOZ4",
+      "STAR": "BOJID4",
       "Route": [
-        "OCN",
-        "HOMLY",
-        "ESCON",
-        "WUNUB",
-        "CIDRU",
-        "KCRQ"
+        "BUNTS",
+        "KPHL"
       ],
-      "Altitude": 6000,
-      "Heading": 101,
-      "Speed": 276,
-      "AssignedAltitude": 6000,
+      "Altitude": 8000,
+      "Heading": 110,
+      "Speed": 309,
       "State": "arrival",
-      "ControllerFrequency": "5D",
-      "TrackingController": "5D"
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
     },
-    "ExecJet 67 50": {
-      "Callsign": "EJA6750",
-      "AircraftType": "H25B",
+    "cessna one seventy-two zero echo november": {
+      "Callsign": "N530EN/T",
+      "AircraftType": "C172",
       "Fixes": {
-        "McClellan-Palomar": "KCRQ"
+        "Awisa": "AWISA",
+        "Bunts": "BUNTS",
+        "Monmouth Executive": "KBLM",
+        "Ocean County": "KMJX",
+        "Pike": "PIKKE",
+        "Reading Regional Airport (Carl A Spaatz Field)": "KRDG",
+        "Tragg": "TRAGG",
+        "YARDLEY": "ARD",
+        "spiry": "SPERY"
       },
-      "CandidateApproaches": {
-        "ILS Runway 24": "I4",
-        "RNAV Y Runway 24": "RY4",
-        "RNAV Z Runway 24": "RZ4"
-      },
-      "CandidateVisualApproaches": {
-        "visual approach runway two four": "24",
-        "visual runway two four": "24",
-        "visual two four": "24"
-      },
-      "ApproachFixes": {
-        "I4": {
-          "Genta": "GENTA",
-          "JULIAN": "JLI",
-          "OCEANSIDE": "OCN",
-          "S-con": "ESCON",
-          "Sidru": "CIDRU",
-          "Wunub": "WUNUB",
-          "Zanig": "ZANIG",
-          "homely": "HOMLY",
-          "recco": "RECCO"
-        },
-        "RY4": {
-          "Dunby": "DUNBY",
-          "Gicep": "GICEP",
-          "Gugec": "GUGEC",
-          "JULIAN": "JLI",
-          "Jabal": "JABAL",
-          "Kanec": "KANEC",
-          "OCEANSIDE": "OCN",
-          "THERMAL": "TRM",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Zasog": "ZASOG",
-          "Zee Jay": "ZZJAY",
-          "Zuxax": "ZUXAX"
-        },
-        "RZ4": {
-          "Alipe": "ALIPE",
-          "Carca": "CARCA",
-          "Cogid": "COGID",
-          "Gates": "GAETS",
-          "Give": "EGIVE",
-          "Icuga": "ICUGA",
-          "JULIAN": "JLI",
-          "Jubim": "JUBIM",
-          "Palsy": "PALCI",
-          "Pass-if": "PACIF",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Vivof": "VIVOF",
-          "Zasog": "ZASOG",
-          "Zavan": "ZAVAN",
-          "wagav": "WAGAV"
-        }
-      },
-      "AssignedApproach": "ILS Runway 24",
       "Route": [
-        "KCRQ"
+        "TRAGG",
+        "PIKKE",
+        "BUNTS",
+        "SPERY",
+        "AWISA",
+        "ARD",
+        "KBLM",
+        "KMJX"
       ],
-      "Altitude": 2127,
-      "Heading": 245,
-      "Speed": 141,
-      "State": "cleared approach",
-      "ControllerFrequency": "5M",
-      "TrackingController": "5M"
+      "Altitude": 3000,
+      "Heading": 111,
+      "Speed": 140,
+      "State": "overflight",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "AddressingForm": 1
     },
-    "Flexjet 77": {
-      "Callsign": "LXJ77",
+    "november five three zero echo november": {
+      "Callsign": "N530EN",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Awisa": "AWISA",
+        "Bunts": "BUNTS",
+        "Monmouth Executive": "KBLM",
+        "Ocean County": "KMJX",
+        "Pike": "PIKKE",
+        "Reading Regional Airport (Carl A Spaatz Field)": "KRDG",
+        "Tragg": "TRAGG",
+        "YARDLEY": "ARD",
+        "spiry": "SPERY"
+      },
+      "Route": [
+        "TRAGG",
+        "PIKKE",
+        "BUNTS",
+        "SPERY",
+        "AWISA",
+        "ARD",
+        "KBLM",
+        "KMJX"
+      ],
+      "Altitude": 3000,
+      "Heading": 111,
+      "Speed": 140,
+      "State": "overflight",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "november seven three three charlie": {
+      "Callsign": "N733C",
       "LastAddressed": true,
-      "AircraftType": "LJ40",
       "Fixes": {
-        "McClellan-Palomar": "KCRQ",
-        "S-con": "ESCON",
-        "Sidru": "CIDRU",
-        "Wunub": "WUNUB"
+        "Lancaster": "KLNS",
+        "Wilmington": "KILG"
       },
-      "CandidateApproaches": {
-        "ILS Runway 24": "I4",
-        "RNAV Y Runway 24": "RY4",
-        "RNAV Z Runway 24": "RZ4"
-      },
-      "CandidateVisualApproaches": {
-        "visual approach runway two four": "24",
-        "visual runway two four": "24",
-        "visual two four": "24"
-      },
-      "ApproachFixes": {
-        "I4": {
-          "Genta": "GENTA",
-          "JULIAN": "JLI",
-          "OCEANSIDE": "OCN",
-          "S-con": "ESCON",
-          "Sidru": "CIDRU",
-          "Wunub": "WUNUB",
-          "Zanig": "ZANIG",
-          "homely": "HOMLY",
-          "recco": "RECCO"
-        },
-        "RY4": {
-          "Dunby": "DUNBY",
-          "Gicep": "GICEP",
-          "Gugec": "GUGEC",
-          "JULIAN": "JLI",
-          "Jabal": "JABAL",
-          "Kanec": "KANEC",
-          "OCEANSIDE": "OCN",
-          "THERMAL": "TRM",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Zasog": "ZASOG",
-          "Zee Jay": "ZZJAY",
-          "Zuxax": "ZUXAX"
-        },
-        "RZ4": {
-          "Alipe": "ALIPE",
-          "Carca": "CARCA",
-          "Cogid": "COGID",
-          "Gates": "GAETS",
-          "Give": "EGIVE",
-          "Icuga": "ICUGA",
-          "JULIAN": "JLI",
-          "Jubim": "JUBIM",
-          "Palsy": "PALCI",
-          "Pass-if": "PACIF",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Vivof": "VIVOF",
-          "Zasog": "ZASOG",
-          "Zavan": "ZAVAN",
-          "wagav": "WAGAV"
-        }
-      },
-      "AssignedApproach": "ILS Runway 24",
-      "STAR": "LEGOZ4",
-      "Route": [
-        "ESCON",
-        "WUNUB",
-        "CIDRU",
-        "KCRQ"
-      ],
-      "Altitude": 4000,
-      "Heading": 248,
-      "Speed": 241,
-      "State": "cleared approach",
-      "ControllerFrequency": "5D",
-      "TrackingController": "5D"
+      "Altitude": 5403,
+      "Heading": 158,
+      "Speed": 110,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1N"
     },
-    "X-O-jet niner 82": {
-      "Callsign": "XOJ982",
-      "AircraftType": "C750",
+    "skyhawk zero echo november": {
+      "Callsign": "N530EN/T",
+      "AircraftType": "C172",
       "Fixes": {
-        "McClellan-Palomar": "KCRQ",
-        "OCEANSIDE": "OCN",
-        "S-con": "ESCON",
-        "Sidru": "CIDRU",
-        "Wunub": "WUNUB",
-        "homely": "HOMLY"
+        "Awisa": "AWISA",
+        "Bunts": "BUNTS",
+        "Monmouth Executive": "KBLM",
+        "Ocean County": "KMJX",
+        "Pike": "PIKKE",
+        "Reading Regional Airport (Carl A Spaatz Field)": "KRDG",
+        "Tragg": "TRAGG",
+        "YARDLEY": "ARD",
+        "spiry": "SPERY"
       },
-      "CandidateApproaches": {
-        "ILS Runway 24": "I4",
-        "RNAV Y Runway 24": "RY4",
-        "RNAV Z Runway 24": "RZ4"
-      },
-      "CandidateVisualApproaches": {
-        "visual approach runway two four": "24",
-        "visual runway two four": "24",
-        "visual two four": "24"
-      },
-      "ApproachFixes": {
-        "I4": {
-          "Genta": "GENTA",
-          "JULIAN": "JLI",
-          "OCEANSIDE": "OCN",
-          "S-con": "ESCON",
-          "Sidru": "CIDRU",
-          "Wunub": "WUNUB",
-          "Zanig": "ZANIG",
-          "homely": "HOMLY",
-          "recco": "RECCO"
-        },
-        "RY4": {
-          "Dunby": "DUNBY",
-          "Gicep": "GICEP",
-          "Gugec": "GUGEC",
-          "JULIAN": "JLI",
-          "Jabal": "JABAL",
-          "Kanec": "KANEC",
-          "OCEANSIDE": "OCN",
-          "THERMAL": "TRM",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Zasog": "ZASOG",
-          "Zee Jay": "ZZJAY",
-          "Zuxax": "ZUXAX"
-        },
-        "RZ4": {
-          "Alipe": "ALIPE",
-          "Carca": "CARCA",
-          "Cogid": "COGID",
-          "Gates": "GAETS",
-          "Give": "EGIVE",
-          "Icuga": "ICUGA",
-          "JULIAN": "JLI",
-          "Jubim": "JUBIM",
-          "Palsy": "PALCI",
-          "Pass-if": "PACIF",
-          "Tanner": "TANNR",
-          "Uriji": "URIJI",
-          "Vivof": "VIVOF",
-          "Zasog": "ZASOG",
-          "Zavan": "ZAVAN",
-          "wagav": "WAGAV"
-        }
-      },
-      "AssignedApproach": "ILS Runway 24",
-      "STAR": "LEGOZ4",
       "Route": [
-        "OCN",
-        "HOMLY",
-        "ESCON",
-        "WUNUB",
-        "CIDRU",
-        "KCRQ"
+        "TRAGG",
+        "PIKKE",
+        "BUNTS",
+        "SPERY",
+        "AWISA",
+        "ARD",
+        "KBLM",
+        "KMJX"
       ],
-      "Altitude": 8393,
-      "Heading": 90,
-      "Speed": 290,
-      "AssignedAltitude": 6000,
-      "State": "arrival",
-      "ControllerFrequency": "5D",
-      "TrackingController": "5D"
+      "Altitude": 3000,
+      "Heading": 111,
+      "Speed": 140,
+      "State": "overflight",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \",\"",
-    "[local-stt] normalized words: []",
-    "[local-stt] no words after normalization, returning \"\""
-  ]
+  "report": "2026-11-20/001741.949-12"
 }
