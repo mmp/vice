@@ -750,6 +750,8 @@ func typeNameToGenerator(typeName string) matchGenerator {
 		return &fpSpecMatchGenerator{Style: "FP_BEACON"}
 	case "FP_SP1":
 		return &fpSpecMatchGenerator{Style: "FP_SP1"}
+	case "FP_IMPLIED_SP1":
+		return &fpSpecMatchGenerator{Style: "FP_IMPLIED_SP1"}
 	case "FP_TRI_SP1":
 		return &fpSpecMatchGenerator{Style: "FP_TRI_SP1"}
 	case "FP_PLUS_SP2":

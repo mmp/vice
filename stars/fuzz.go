@@ -734,7 +734,7 @@ func (g *fpSpecMatchGenerator) Generate(r *rand.Rand, ctx *GeneratorContext) Gen
 	case "FP_BEACON":
 		opts := []string{"+", "/", "/1", "/2", "/3", "/4", fmt.Sprintf("%04o", r.Intn(4096))}
 		return GeneratorResult{Text: opts[r.Intn(len(opts))]}
-	case "FP_SP1":
+	case "FP_SP1", "FP_IMPLIED_SP1":
 		return GeneratorResult{Text: randomScratchpad(r)}
 	case "FP_TRI_SP1":
 		return GeneratorResult{Text: STARSTriangleCharacter + randomScratchpad(r)}

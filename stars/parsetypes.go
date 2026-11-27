@@ -86,6 +86,7 @@ var typeParsers = []typeParser{
 	&fpACIDParser{},
 	&fpBeaconParser{},
 	&fpSP1Parser{},
+	&fpSP1Parser{implied: true},
 	&fpTriSP1Parser{},
 	&fpPlusSP2Parser{},
 	&fpAltAParser{},
@@ -418,17 +419,29 @@ func (h *tcp1Parser) Parse(sp *Scope, ctx *scope.Context, input *CommandInput, t
 func (h *tcp1Parser) GoType() reflect.Type { return reflect.TypeFor[string]() }
 func (h *tcp1Parser) ConsumesClick() bool  { return false }
 
-// tcp2Parser parses two-character controller position IDs.
-// TCP2 is always 2 characters: digit 1-9 followed by letter A-Z
+// tcp2Parser parses two-character controller position IDs: a digit
+// followed by a letter A-Z, or any two characters that are the position
+// of a controller in this facility.
 type tcp2Parser struct{}
 
 func (h *tcp2Parser) Identifier() string { return "TCP2" }
 
 func (h *tcp2Parser) Parse(sp *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
-	if len(text) < 2 || !isNum(text[0]) || !isAlpha(text[1]) {
+	if len(text) < 2 {
 		return nil, text, false, nil
 	}
-	return text[:2], text[2:], true, nil
+	if id := text[:2]; (isNum(id[0]) && isAlpha(id[1])) || isLocalTCP(ctx, id) {
+		return id, text[2:], true, nil
+	}
+	return nil, text, false, nil
+}
+
+// isLocalTCP reports whether id is the position of a controller in this
+// facility.
+func isLocalTCP(ctx *scope.Context, id string) bool {
+	return util.MapContains(ctx.Client.State.Controllers, func(_ sim.ControlPosition, ctrl *av.Controller) bool {
+		return ctrl.FacilityIdentifier == "" && ctrl.Position == id
+	})
 }
 
 func (h *tcp2Parser) GoType() reflect.Type { return reflect.TypeFor[string]() }
@@ -1268,9 +1281,14 @@ func (h *fpBeaconParser) Parse(sp *Scope, ctx *scope.Context, input *CommandInpu
 func (h *fpBeaconParser) GoType() reflect.Type { return fpSpecType }
 func (h *fpBeaconParser) ConsumesClick() bool  { return false }
 
-type fpSP1Parser struct{}
+// fpSP1Parser parses scratchpad #1 text. The implied entry (text then
+// SLEW, 5.6.3) has stricter rules than the multifunction and initiate
+// control entries; see checkScratchpad.
+type fpSP1Parser struct {
+	implied bool
+}
 
-func (h *fpSP1Parser) Identifier() string { return "FP_SP1" }
+func (h *fpSP1Parser) Identifier() string { return util.Select(h.implied, "FP_IMPLIED_SP1", "FP_SP1") }
 
 func (h *fpSP1Parser) Parse(sp *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
 	field, remaining := util.CutAtSpace(text)
@@ -1278,8 +1296,7 @@ func (h *fpSP1Parser) Parse(sp *Scope, ctx *scope.Context, input *CommandInput, 
 		return nil, text, false, nil
 	}
 
-	// Validate scratchpad
-	if err := checkScratchpad(ctx, field, false, false); err != nil {
+	if err := checkScratchpad(ctx, field, false, h.implied); err != nil {
 		if err == ErrCommandFormat {
 			return nil, text, false, nil
 		}
@@ -1307,16 +1324,10 @@ func checkScratchpad(ctx *scope.Context, contents string, isSecondary, isImplied
 		return ErrCommandFormat
 	}
 
-	if !isSecondary && isImplied {
+	if !isSecondary && isImplied && lc == 2 && isLocalTCP(ctx, contents) {
 		// For the implied version (i.e., not [multifunc]Y), it also can't
 		// match one of the TCPs
-		if lc == 2 {
-			for _, ctrl := range ctx.Client.State.Controllers {
-				if ctrl.FacilityIdentifier == "" && ctrl.Position == contents {
-					return ErrCommandFormat
-				}
-			}
-		}
+		return ErrCommandFormat
 	}
 
 	return nil

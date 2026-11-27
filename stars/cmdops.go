@@ -806,8 +806,8 @@ func registerOpsCommands() {
 		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
 		return nil
 	}
-	registerCommand(CommandModeNone, "[FP_SP1|FP_ALT_P|FP_PLUS_SP2|FP_PLUS_ALT_A|FP_PLUS2_ALT_R][SLEW]", modifyFPSlew)
-	registerCommand(CommandModeNone, "[FP_SP1|FP_ALT_P|FP_PLUS_SP2|FP_PLUS_ALT_A|FP_PLUS2_ALT_R] [FP_ACTYPE_EQ][SLEW]", modifyFPSlew)
+	registerCommand(CommandModeNone, "[FP_IMPLIED_SP1|FP_ALT_P|FP_PLUS_SP2|FP_PLUS_ALT_A|FP_PLUS2_ALT_R][SLEW]", modifyFPSlew)
+	registerCommand(CommandModeNone, "[FP_IMPLIED_SP1|FP_ALT_P|FP_PLUS_SP2|FP_PLUS_ALT_A|FP_PLUS2_ALT_R] [FP_ACTYPE_EQ][SLEW]", modifyFPSlew)
 
 	// 5.6.6 Inhibit blinking data block at former local owner's TCW/TDW (implied)
 
