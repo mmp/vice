@@ -126,6 +126,8 @@ var imguiKeyNames = map[imgui.Key]string{
 	imgui.KeyF23:            "F23",
 	imgui.KeyF24:            "F24",
 	imgui.KeyNone:           "None",
+	imgui.KeyMouseX1:        "Mouse Button 4",
+	imgui.KeyMouseX2:        "Mouse Button 5",
 }
 
 func GetImGuiKeyName(key imgui.Key) string {

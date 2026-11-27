@@ -1016,12 +1016,19 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 		imgui.TextColored(imgui.Vec4{0, 1, 1, 1}, keyName)
 
 		if ui.pttCapture {
-			imgui.TextColored(imgui.Vec4{1, 1, 0, 1}, "Press any key for Push-to-Talk...")
+			imgui.TextColored(imgui.Vec4{1, 1, 0, 1}, "Press any key or side mouse button for Push-to-Talk...")
 			if kb := p.GetKeyboard(); kb != nil {
 				for key := range kb.Pressed {
 					config.UserPTTKey = key
 					ui.pttCapture = false
 					break
+				}
+			}
+			// The left, right, and middle buttons are reserved for the scopes.
+			for _, b := range []imgui.Key{imgui.KeyMouseX1, imgui.KeyMouseX2} {
+				if imgui.IsKeyPressedBool(b) {
+					config.UserPTTKey = b
+					ui.pttCapture = false
 				}
 			}
 		} else {
@@ -1217,7 +1224,8 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 // instruction normally instead of entering garble mode.
 const pttSpeechGraceWindow = 750 * time.Millisecond
 
-// uiHandlePTTKey handles push-to-talk key input for STT recording.
+// uiHandlePTTKey handles push-to-talk key or mouse button input for STT
+// recording.
 func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, config *Config, lg *log.Logger) {
 	pttKey := config.UserPTTKey
 	if pttKey == imgui.KeyNone {

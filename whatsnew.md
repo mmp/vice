@@ -1,6 +1,7 @@
 - New scenario: ZTL consolidated (Asian Evxn)
 - Scenario updates: BIL (Ryan C), ZAB, NCT, P50 (Ketan K), F11 (Jud Lopez and Michael Knight), D01 (Mike Fries)
 - Major rewrite of speech-to-text processing as well as opt-in transmission recording
+- Push-to-talk can be bound to a side mouse button
 - Center can now be asked to hold arrivals
 - Flight model
   - CWT separation is enforced when spawning arrivals and overflights
