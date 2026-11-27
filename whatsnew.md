@@ -16,4 +16,6 @@
   - Multi-track selection is supported when DWELL is off
 - ERAM
   - Pending handoffs blink in the data block again
+- Facility engineering
+  - Added is "is_star" to arrivals; false allows keeping hand-written route "waypoints" even if they match a STAR
 

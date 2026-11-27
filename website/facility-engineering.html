@@ -5517,6 +5517,13 @@
                     <td>(<i>Optional</i>) If true, aircraft on this arrival will have the RNAV flag set in their flight plan.</td>
                   </tr>
                   <tr>
+                    <td>"is_star"</td>
+                    <td>Boolean</td>
+                    <td>(<i>Optional</i>) If false, <i>vice</i> does not compare hand-written "waypoints" with the
+                      CIFP's record of the "star". The default is true.
+                      See <a href="#fe-arrival-manual-waypoints">below</a>.</td>
+                  </tr>
+                  <tr>
                     <td>"scratchpad"</td>
                     <td>String</td>
                     <td>(<i>Optional</i>) If provided, the aircraft's scratchpad is set to this value.</td>
@@ -5647,7 +5654,11 @@
               <p>The CIFP also says which airports each STAR serves: one that serves several of them is recorded once under
                 each, so <code>-routes</code> lists it for every one of them.  That is where an arrival that leaves out
                 "airports" takes them from, narrowed to the airports the scenario group has.</p>
-              <p>Alternatively, the waypoints may be specified manually using one required and one optional member.</p>
+              <p id="fe-arrival-manual-waypoints">Alternatively, the waypoints may be specified manually using
+                "waypoints" and "runway_waypoints". By default, if these specify the route of a charted STAR,
+                <i>vice</i> reports an error and gives a "spawn" and "waypoint_actions" to use instead.
+                If the arrival must keep its hand-written route (e.g., because it's a TEC route or other arrival
+                flow that isn't actually a STAR), set "is_star" to false.</p>
                 <table class="table">
                   <thead>
                     <tr>

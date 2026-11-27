@@ -77,6 +77,8 @@ type Arrival struct {
 	CruiseAltitudes     util.SingleOrArray[int]                      `json:"cruise_altitude"`
 	STAR                string                                       `json:"star"`
 
+	IsSTAR *bool `json:"is_star"`
+
 	// WaypointActions amends the fixes of a route taken from the CIFP.
 	WaypointActions map[string]string `json:"waypoint_actions"`
 
@@ -639,6 +641,10 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 
 	historicalManual := ar.HistoricalProcedure && len(ar.Waypoints) > 0
 
+	if ar.IsSTAR == nil {
+		ar.IsSTAR = new(true)
+	}
+
 	if ar.FlightStripDisplayRoute != "" {
 		r := strings.TrimPrefix(strings.TrimPrefix(ar.FlightStripDisplayRoute, "/."), "./")
 		for word := range strings.FieldsSeq(r) {
@@ -835,7 +841,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 			e.Pop()
 		}
 
-		if !historicalManual {
+		if !historicalManual && *ar.IsSTAR {
 			ar.checkChartedSTARRoute(db, nmPerLongitude, magneticVariation, e)
 		}
 	}

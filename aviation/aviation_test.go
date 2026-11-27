@@ -1082,6 +1082,31 @@ func TestChartedSTARRoute(t *testing.T) {
 			}
 		})
 	}
+
+	// "is_star" defaults to true, which checks hand-written waypoints against
+	// the CIFP's STAR; false allows them to match it.
+	for _, tc := range []struct {
+		name   string
+		isSTAR *bool
+		want   bool // whether the charted route is reported
+	}{
+		{name: "unset", want: true},
+		{name: "true", isSTAR: new(true), want: true},
+		{name: "false", isSTAR: new(false)},
+	} {
+		var e util.ErrorLogger
+		ar := Arrival{STAR: "WEMAR1", IsSTAR: tc.isSTAR, Waypoints: route("WEMAR TOOLE/ho GARDY"),
+			Airports: []ICAOAirportCode{"KTST"}, InitialController: "1T",
+			InitialAltitudes: []int{10000}, InitialSpeed: MakeIAS(250)}
+		ar.Finalize(loc, 45, 0, map[ICAOAirportCode]*Airport{"KTST": {}},
+			map[ControlPosition]*Controller{"1T": {Position: "1T"}}, func(string) bool { return true }, &e)
+		if reported := strings.Contains(e.String(), "as the CIFP charts it"); reported != tc.want {
+			t.Errorf("is_star %s: charted route reported %v, want %v: %s", tc.name, reported, tc.want, e.String())
+		}
+		if ar.IsSTAR == nil {
+			t.Errorf("is_star %s: still nil after Finalize", tc.name)
+		}
+	}
 }
 
 // TestArrivalWaypointActions covers "waypoint_actions" on an arrival that
