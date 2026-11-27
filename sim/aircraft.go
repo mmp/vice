@@ -723,11 +723,11 @@ func (ac *Aircraft) CancelApproachClearance() speech.CommandIntent {
 }
 
 func (ac *Aircraft) ClimbViaSID(exceptAlt *float32, simTime Time, delayReduction time.Duration) speech.CommandIntent {
-	return ac.Nav.ClimbViaSID(exceptAlt, simTime.NavTime(), delayReduction)
+	return ac.Nav.ClimbViaSID(ac.SID, exceptAlt, simTime.NavTime(), delayReduction)
 }
 
 func (ac *Aircraft) DescendViaSTAR(exceptAlt *float32, simTime Time, delayReduction time.Duration) speech.CommandIntent {
-	return ac.Nav.DescendViaSTAR(exceptAlt, simTime.NavTime(), delayReduction)
+	return ac.Nav.DescendViaSTAR(ac.STAR, exceptAlt, simTime.NavTime(), delayReduction)
 }
 
 func (ac *Aircraft) ResumeOwnNavigation() speech.CommandIntent {

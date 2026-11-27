@@ -904,22 +904,22 @@ func (f *FlightTest) GoodRateDescent() {
 
 func (f *FlightTest) DescendViaSTAR() {
 	f.t.Helper()
-	f.nav.DescendViaSTAR(nil, f.simTime, 0)
+	f.nav.DescendViaSTAR("", nil, f.simTime, 0)
 }
 
 func (f *FlightTest) DescendViaSTARExcept(alt float32) {
 	f.t.Helper()
-	f.nav.DescendViaSTAR(&alt, f.simTime, 0)
+	f.nav.DescendViaSTAR("", &alt, f.simTime, 0)
 }
 
 func (f *FlightTest) ClimbViaSID() {
 	f.t.Helper()
-	f.nav.ClimbViaSID(nil, f.simTime, 0)
+	f.nav.ClimbViaSID("", nil, f.simTime, 0)
 }
 
 func (f *FlightTest) ClimbViaSIDExcept(alt float32) {
 	f.t.Helper()
-	f.nav.ClimbViaSID(&alt, f.simTime, 0)
+	f.nav.ClimbViaSID("", &alt, f.simTime, 0)
 }
 
 func (f *FlightTest) AfterFixSpeed(fix string, spd float32) {

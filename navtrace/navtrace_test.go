@@ -57,7 +57,7 @@ func TestWriteAndLoad(t *testing.T) {
 		})
 	}
 	w.SetOrigin("4N", false)
-	w.Command("DescendViaSTAR", (*float32)(nil), nav.NewTime(start.Add(3*time.Second)), time.Duration(0))
+	w.Command("DescendViaSTAR", "LENDY8", (*float32)(nil), nav.NewTime(start.Add(3*time.Second)), time.Duration(0))
 	if err := w.End("landed", start.Add(4*time.Second)); err != nil {
 		t.Fatal(err)
 	}

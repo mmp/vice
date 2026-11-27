@@ -257,62 +257,66 @@ func TestProcedureExceptReadback(t *testing.T) {
 			name: "climbing back with speed",
 			intents: []CommandIntent{ProcedureIntent{Type: ProcedureDescendViaSTAR, ExceptAltitude: &alt, CurrentAltitude: &current},
 				SpeedIntent{Speed: av.MakeIAS(250), Type: SpeedAssign}},
-			want:     []string{"descend via the star, except maintain 10,000 and 250 knots", "okay, but we're", "at 8,000 currently"},
+			want:     []string{"descending via the arrival, except maintain 10,000 and 250 knots", "okay, but we're", "at 8,000 currently"},
 			unwanted: "up at",
 		},
 		{
 			name: "descending back with speed",
 			intents: []CommandIntent{ProcedureIntent{Type: ProcedureClimbViaSID, ExceptAltitude: &current, CurrentAltitude: &alt},
 				SpeedIntent{Speed: av.MakeIAS(250), Type: SpeedAssign}},
-			want:     []string{"climb via the sid, except maintain 8,000 and 250 knots", "okay, but we're", "at 10,000 currently"},
+			want:     []string{"climbing via the departure, except maintain 8,000 and 250 knots", "okay, but we're", "at 10,000 currently"},
 			unwanted: "down at",
 		},
 		{
 			name:    "altitude",
 			intents: []CommandIntent{ProcedureIntent{Type: ProcedureClimbViaSID, ExceptAltitude: &alt}},
-			want:    []string{"climb via the sid, except maintain 10,000"},
+			want:    []string{"climbing via the departure, except maintain 10,000"},
 		},
 		{
 			name: "speed",
 			intents: []CommandIntent{ProcedureIntent{Type: ProcedureDescendViaSTAR},
 				SpeedIntent{Speed: av.MakeIAS(250), Type: SpeedReduce}},
-			want: []string{"descend via the star, except maintain 250 knots"},
+			want: []string{"descending via the arrival, except maintain 250 knots"},
 		},
 		{
 			name: "altitude and speed or greater",
 			intents: []CommandIntent{ProcedureIntent{Type: ProcedureClimbViaSID, ExceptAltitude: &alt},
 				SpeedIntent{Speed: av.MakeIAS(250), Type: SpeedAtOrAbove}},
-			want: []string{"climb via the sid, except maintain 10,000 and 250 knots or greater"},
+			want: []string{"climbing via the departure, except maintain 10,000 and 250 knots or greater"},
 		},
 		{
 			name: "mach",
 			intents: []CommandIntent{ProcedureIntent{Type: ProcedureDescendViaSTAR},
 				SpeedIntent{Speed: av.MakeMach(0.78), Type: SpeedAssign}},
-			want: []string{"descend via the star, except maintain mach .78"},
+			want: []string{"descending via the arrival, except maintain mach .78"},
 		},
 		{
 			name: "mach or greater",
 			intents: []CommandIntent{ProcedureIntent{Type: ProcedureDescendViaSTAR},
 				SpeedIntent{Speed: av.MakeMach(0.78), Type: SpeedAtOrAbove}},
-			want: []string{"descend via the star, except maintain mach .78 or greater"},
+			want: []string{"descending via the arrival, except maintain mach .78 or greater"},
+		},
+		{
+			name:    "named STAR",
+			intents: []CommandIntent{ProcedureIntent{Type: ProcedureDescendViaSTAR, Name: "SERFR4", ExceptAltitude: &alt}},
+			want:    []string{"descend via the serfr4", "except maintain 10,000"},
+		},
+		{
+			name:    "named SID",
+			intents: []CommandIntent{ProcedureIntent{Type: ProcedureClimbViaSID, Name: "PORTE4", ExceptAltitude: &alt}},
+			want:    []string{"climb via the porte4", "except maintain 10,000"},
 		},
 		{
 			name: "speed after a fix stays separate",
 			intents: []CommandIntent{ProcedureIntent{Type: ProcedureDescendViaSTAR},
 				SpeedIntent{Speed: av.MakeIAS(250), Type: SpeedAssign, AfterFix: "ROSLY"}},
-			want:     []string{"descend via the star"},
+			want:     []string{"descending via the arrival"},
 			unwanted: "except",
 		},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			for seed := uint64(1); seed <= 5; seed++ {
-				r := rand.Make()
-				r.Seed(seed)
-				rd, err := RenderIntents(test.intents, r).Render(r)
-				if err != nil {
-					t.Fatalf("seed %d: %v", seed, err)
-				}
-				readback := strings.ToLower(rd.Written)
+				readback := renderIntentsForTest(t, test.intents, seed)
 				for _, w := range test.want {
 					if !strings.Contains(readback, w) {
 						t.Fatalf("readback %q does not contain %q", readback, w)
@@ -326,17 +330,17 @@ func TestProcedureExceptReadback(t *testing.T) {
 	}
 }
 
-// TestClimbViaSIDSpoken verifies that the readback shows "SID" in capitals
-// but says it as a word, since the speech synthesizer spells out short words
-// in capitals.
-func TestClimbViaSIDSpoken(t *testing.T) {
+// TestSIDSpoken verifies that a transmission shows "SID" in capitals but
+// says it as a word, since the speech synthesizer spells out short words in
+// capitals.
+func TestSIDSpoken(t *testing.T) {
 	r := rand.Make()
-	rd, err := RenderIntents([]CommandIntent{ProcedureIntent{Type: ProcedureClimbViaSID}}, r).Render(r)
+	rd, err := RenderIntents([]CommandIntent{MakeUnableIntent("unable. we're not on a SID")}, r).Render(r)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if rd.Written != "climb via the SID" || rd.Spoken != "climb via the sid." {
-		t.Errorf("written %q spoken %q, want \"climb via the SID\" and \"climb via the sid.\"", rd.Written, rd.Spoken)
+	if !strings.HasSuffix(rd.Written, "not on a SID") || !strings.HasSuffix(rd.Spoken, "not on a sid.") {
+		t.Errorf("written %q spoken %q, want \"not on a SID\" and \"not on a sid.\"", rd.Written, rd.Spoken)
 	}
 }
 

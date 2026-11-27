@@ -511,9 +511,9 @@ func (nav *Nav) restrictedSpeed(sr *av.SpeedRestriction, natural float32) float3
 // non-nil. Otherwise the aircraft climbs to its cruise altitude: the
 // scenario's cleared altitude for a departure is an earlier controller's
 // "except maintain", and cruise is the only top altitude it gives a SID.
-func (nav *Nav) ClimbViaSID(exceptAlt *float32, simTime Time, delayReduction time.Duration) speech.CommandIntent {
-	defer nav.record("ClimbViaSID", exceptAlt, simTime, delayReduction)()
-	intent := speech.ProcedureIntent{Type: speech.ProcedureClimbViaSID, ExceptAltitude: exceptAlt}
+func (nav *Nav) ClimbViaSID(sid string, exceptAlt *float32, simTime Time, delayReduction time.Duration) speech.CommandIntent {
+	defer nav.record("ClimbViaSID", sid, exceptAlt, simTime, delayReduction)()
+	intent := speech.ProcedureIntent{Type: speech.ProcedureClimbViaSID, Name: sid, ExceptAltitude: exceptAlt}
 	if exceptAlt != nil {
 		if *exceptAlt > nav.Perf.Ceiling {
 			return speech.MakeUnableIntent("unable. That altitude is above our ceiling.")
@@ -536,9 +536,9 @@ func (nav *Nav) ClimbViaSID(exceptAlt *float32, simTime Time, delayReduction tim
 // DescendViaSTAR is "descend via STAR", with "except maintain exceptAlt" if
 // it is non-nil; otherwise the aircraft descends to the STAR's last
 // restriction.
-func (nav *Nav) DescendViaSTAR(exceptAlt *float32, simTime Time, delayReduction time.Duration) speech.CommandIntent {
-	defer nav.record("DescendViaSTAR", exceptAlt, simTime, delayReduction)()
-	intent := speech.ProcedureIntent{Type: speech.ProcedureDescendViaSTAR, ExceptAltitude: exceptAlt}
+func (nav *Nav) DescendViaSTAR(star string, exceptAlt *float32, simTime Time, delayReduction time.Duration) speech.CommandIntent {
+	defer nav.record("DescendViaSTAR", star, exceptAlt, simTime, delayReduction)()
+	intent := speech.ProcedureIntent{Type: speech.ProcedureDescendViaSTAR, Name: star, ExceptAltitude: exceptAlt}
 	if exceptAlt != nil {
 		if *exceptAlt > nav.Perf.Ceiling {
 			return speech.MakeUnableIntent("unable. That altitude is above our ceiling.")

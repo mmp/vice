@@ -25,10 +25,15 @@
 // With -apply, selecttraces copies the picks into nav/testtraces, removes
 // the traces that -reselect did not keep or pick, and adds the new
 // candidates to synced.txt so that later runs do not replay them again.
+//
+// Servers and clients that run earlier releases keep recording traces, so
+// selecttraces patches each trace from the mirror to the commands that nav
+// takes now before it replays it. A pick goes into nav/testtraces patched.
 package main
 
 import (
 	"cmp"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -45,6 +50,7 @@ import (
 	"sync"
 
 	"github.com/mmp/vice/cmd/internal/coverselect"
+	"github.com/mmp/vice/navtrace"
 	"github.com/mmp/vice/util"
 )
 
@@ -122,6 +128,10 @@ func run(mirror string) error {
 		return err
 	}
 	defer os.RemoveAll(tmp)
+
+	if err := patchMirrorTraces(cands, filepath.Join(tmp, "patched")); err != nil {
+		return err
+	}
 
 	bin := filepath.Join(tmp, "nav.test")
 	build := exec.Command("go", "test", "-c", "-cover", "-covermode=count", "-coverpkg=github.com/mmp/vice/nav",
@@ -222,6 +232,52 @@ func findCandidates(corpusDir, mirror string, synced map[string]bool) ([]candida
 		return add(path, false)
 	})
 	return cands, err
+}
+
+// patchMirrorTraces replaces each candidate from the mirror with a patched
+// copy in dir. A trace that does not load stays as it is, and its replay
+// fails.
+func patchMirrorTraces(cands []candidate, dir string) error {
+	if err := os.Mkdir(dir, 0o755); err != nil {
+		return err
+	}
+	for i := range cands {
+		c := &cands[i]
+		if c.corpus {
+			continue
+		}
+		t, err := navtrace.Load(c.path)
+		if err != nil {
+			continue
+		}
+		patchTrace(t)
+		path := filepath.Join(dir, c.name())
+		if err := t.Save(path); err != nil {
+			return err
+		}
+		info, err := os.Stat(path)
+		if err != nil {
+			return err
+		}
+		c.path, c.size = path, info.Size()
+	}
+	return nil
+}
+
+// patchTrace changes the trace's commands to the arguments that nav's
+// methods take now.
+func patchTrace(t *navtrace.Trace) {
+	for _, r := range t.Records {
+		c := r.Command
+		if c == nil {
+			continue
+		}
+		// ClimbViaSID and DescendViaSTAR take the procedure's name first
+		// since the readback names it. The name does not change the flight.
+		if (c.Name == "ClimbViaSID" || c.Name == "DescendViaSTAR") && len(c.Args) == 3 {
+			c.Args = slices.Insert(c.Args, 0, json.RawMessage(`""`))
+		}
+	}
 }
 
 // replayAll replays each candidate in the nav test binary bin, one process

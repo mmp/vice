@@ -796,6 +796,7 @@ const (
 // altitude and speed the instruction excepted from the procedure, if any.
 type ProcedureIntent struct {
 	Type            ProcedureType
+	Name            string // The SID or STAR, if the aircraft's route names one.
 	ExceptAltitude  *float32
 	ExceptSpeed     *SpeedIntent
 	CurrentAltitude *float32 // Flags an accepted exception that reverses the procedure's altitude direction.
@@ -804,9 +805,17 @@ type ProcedureIntent struct {
 func (p ProcedureIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	switch p.Type {
 	case ProcedureClimbViaSID:
-		rt.Add("climb via the SID")
+		if p.Name != "" {
+			rt.Add("climb via the {sid} [departure|]", p.Name)
+		} else {
+			rt.Add("climbing via the departure")
+		}
 	case ProcedureDescendViaSTAR:
-		rt.Add("descend via the STAR")
+		if p.Name != "" {
+			rt.Add("descend via the {star} [arrival|]", p.Name)
+		} else {
+			rt.Add("descending via the arrival")
+		}
 	}
 
 	switch {

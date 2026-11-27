@@ -6,6 +6,7 @@ package sim
 
 import (
 	"slices"
+	"strings"
 	"testing"
 
 	av "github.com/mmp/vice/aviation"
@@ -14,6 +15,7 @@ import (
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/rand"
+	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 )
 
@@ -571,5 +573,46 @@ func TestScriptedCommandsLeaveRollbackHistoryAlone(t *testing.T) {
 	}
 	if hdg, ok := s.Aircraft["AAL222"].Nav.AssignedHeading(); !ok || hdg != 40 {
 		t.Errorf("rollback undid the scripted command: heading = %v (ok=%v), want 40", hdg, ok)
+	}
+}
+
+// TestProcedureReadsBackName checks that the readback of a climb via or a
+// descend via names the aircraft's SID or STAR, and says "the departure" or
+// "the arrival" for a route that names none.
+func TestProcedureReadsBackName(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		onSID bool
+		want  string
+	}{
+		{name: "SERFR4", want: "descend via the SERFR4"},
+		{name: "", want: "descending via the arrival"},
+		{name: "PORTE4", onSID: true, want: "climb via the PORTE4"},
+		{name: "", onSID: true, want: "climbing via the departure"},
+	} {
+		ac := MakeTestAircraft("UAL1299", "28L")
+		ac.Nav.FinalAltitude = 35000
+		wp := av.Waypoint{Fix: "EPICK"}
+		var intent speech.CommandIntent
+		if tc.onSID {
+			ac.SID = tc.name
+			wp.SetOnSID(true)
+			ac.Nav.Waypoints = []av.Waypoint{wp}
+			intent = ac.ClimbViaSID(nil, Time{}, 0)
+		} else {
+			ac.STAR = tc.name
+			wp.SetOnSTAR(true)
+			ac.Nav.Waypoints = []av.Waypoint{wp}
+			intent = ac.DescendViaSTAR(nil, Time{}, 0)
+		}
+
+		r := rand.Make()
+		rd, err := speech.RenderIntents([]speech.CommandIntent{intent}, r).Render(r)
+		if err != nil {
+			t.Fatalf("%q: %v", tc.name, err)
+		}
+		if !strings.HasPrefix(rd.Written, tc.want) {
+			t.Errorf("%q: readback %q does not start with %q", tc.name, rd.Written, tc.want)
+		}
 	}
 }
