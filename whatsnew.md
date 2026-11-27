@@ -6,22 +6,16 @@
 - Flight model
   - CWT separation is enforced when spawning arrivals and overflights
   - Improved visual approach intercepts when feeder legs are present
-  - Aircraft on a downwind can be cleared for a visual approach
-  - Altitude assignment on an approach cancels clearance
-  - Pilots read back when a vector cancels their approach clearance
+  - Aircraft downwinds can be cleared for a visual approach
+  - Altitude assignments cancel approach clearances
   - Added support for "cleared approach" w/o "expect" if the route joins it
   - Added support for "At (fix), cleared approach runway (runway)" is understood
   - `CVA` alone clears a visual to the expected runway
-- Scenarios
-  - Real-world jet departures no longer fly prop departure routes
-  - Real-world flights within a TRACON no longer use unrelated gates
-  - Real-world departures use exits named for their destination airport
-- Facility engineering
-  - Arrivals and overflights can give an `"assigned_altitude"` per `"initial_altitude"`
+  - Fixed various bugs with route-selection for real-world traffic
 - STARS
   - Multi-track selection is supported when DWELL is off
 - ERAM
   - Pending handoffs blink in the data block again
 - Facility engineering
+  - Arrivals and overflights can give an `"assigned_altitude"` per `"initial_altitude"`
   - Added is "is_star" to arrivals; false allows keeping hand-written route "waypoints" even if they match a STAR
-
