@@ -5,12 +5,14 @@
 package sim
 
 import (
+	"cmp"
 	"slices"
 	"strings"
 	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
@@ -113,6 +115,7 @@ type PendingTransmissionType int
 const (
 	PendingTransmissionDeparture                        PendingTransmissionType = iota // Departure checking in
 	PendingTransmissionArrival                                                         // Arrival/handoff checking in
+	PendingTransmissionPositionCheckIn                                                 // Unidentified arrival checking in with its position
 	PendingTransmissionTrafficInSight                                                  // "Traffic in sight" call
 	PendingTransmissionFlightFollowingReq                                              // Abbreviated "VFR request"
 	PendingTransmissionFlightFollowingFull                                             // Full flight following request as the first call
@@ -170,7 +173,8 @@ func (s *Sim) hasPendingCheckIn(callsign av.ADSBCallsign) bool {
 	for _, pcs := range s.PendingContacts {
 		for _, pc := range pcs {
 			if pc.ADSBCallsign == callsign &&
-				(pc.Type == PendingTransmissionArrival || pc.Type == PendingTransmissionDeparture) &&
+				(pc.Type == PendingTransmissionArrival || pc.Type == PendingTransmissionDeparture ||
+					pc.Type == PendingTransmissionPositionCheckIn) &&
 				s.contactApplies(pc) {
 				return true
 			}
@@ -208,7 +212,7 @@ func (s *Sim) contactApplies(pc PendingContact) bool {
 	}
 
 	switch pc.Type {
-	case PendingTransmissionDeparture, PendingTransmissionArrival:
+	case PendingTransmissionDeparture, PendingTransmissionArrival, PendingTransmissionPositionCheckIn:
 		// Checking in is moot once the controller has given the pilot an
 		// instruction.
 		return !ac.instructedSince(pc)
@@ -346,7 +350,8 @@ func (s *Sim) setControllerFrequency(ac *Aircraft, pos ControlPosition) {
 // during an already-established exchange.
 func (t PendingTransmissionType) isInitialCheckIn() bool {
 	return t == PendingTransmissionDeparture || t == PendingTransmissionArrival ||
-		t == PendingTransmissionFlightFollowingReq || t == PendingTransmissionFlightFollowingFull
+		t == PendingTransmissionPositionCheckIn || t == PendingTransmissionFlightFollowingReq ||
+		t == PendingTransmissionFlightFollowingFull
 }
 
 // nextContact returns the pending contact the controller working the given
@@ -429,7 +434,7 @@ func (s *Sim) TakePilotTransmission(tcw TCW, pt PilotTransmission) bool {
 			s.runEmergencyStage(ac)
 		}
 
-	case PendingTransmissionArrival:
+	case PendingTransmissionArrival, PendingTransmissionPositionCheckIn:
 		if pc.ATIS != "" {
 			ac.ReportedATIS = pc.ATIS
 		}
@@ -507,14 +512,33 @@ func (s *Sim) enqueueControllerContact(ac *Aircraft, tcp TCP, fromPos ControlPos
 	})
 }
 
+// callForRadarIdentification has the pilot of an aircraft whose flight plan
+// no controller tracks call tcp, who takes the flight plan. The track
+// associates with it once the controller has the aircraft squawk its code.
+// A virtual controller assigns the code as soon as the pilot calls.
+func (s *Sim) callForRadarIdentification(ac *Aircraft, fp *FlightPlan, tcp TCP) {
+	fp.TrackingController = tcp
+	fp.OwningTCW = s.tcwForPosition(tcp)
+	if s.isVirtualController(tcp) {
+		s.setControllerFrequency(ac, tcp)
+		s.enqueueTransponderChange(ac.ADSBCallsign, fp.AssignedSquawk, ac.Mode, 0)
+		return
+	}
+	s.giveFlightStrip(fp, tcp)
+	s.enqueueControllerContact(ac, TCP(s.State.ResolveController(tcp)), ac.ControllerFrequency, 0)
+}
+
 // checkInTransmissionType returns what the pilot says on calling a new
 // controller. A VFR whose flight following request hasn't been taken up yet
-// makes the same request again.
+// makes the same request again, and a pilot not yet radar identified gives
+// their position again.
 func (ac *Aircraft) checkInTransmissionType() PendingTransmissionType {
 	switch {
 	case ac.RequestedFlightFollowing && !ac.IsAssociated():
 		return util.Select(ac.WaitingForGoAhead, PendingTransmissionFlightFollowingReq,
 			PendingTransmissionFlightFollowingFull)
+	case !ac.IsAssociated() && ac.Squawk == av.NoAssignedCodeSquawk:
+		return PendingTransmissionPositionCheckIn
 	case ac.IsDeparture():
 		return PendingTransmissionDeparture
 	default:
@@ -718,6 +742,13 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 			rt.Add("[we have information {ch}|information {ch}|we have {ch}]", pc.ATIS)
 		}
 
+	case PendingTransmissionPositionCheckIn:
+		rt = s.routePositionReport(ac)
+		rt.Type = speech.RadioTransmissionContact
+		if pc.ATIS != "" {
+			rt.Add("[we have information {ch}|information {ch}|we have {ch}]", pc.ATIS)
+		}
+
 	case PendingTransmissionTrafficInSight:
 		rt = speech.MakeContactTransmission("[we've got the traffic|we have the traffic in sight|traffic in sight now]")
 
@@ -800,6 +831,32 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 	}
 
 	return rt
+}
+
+// routePositionReport is the pilot's report of the aircraft's position from
+// the nearest fix of its route, ahead of the aircraft or just passed, and
+// its altitude.
+func (s *Sim) routePositionReport(ac *Aircraft) *speech.RadioTransmission {
+	var rt speech.RadioTransmission
+
+	fixes := util.FilterSlice(append([]av.Waypoint{ac.Nav.PassedWaypoint}, ac.Nav.Waypoints...),
+		func(wp av.Waypoint) bool {
+			_, ok := db.DB.LookupWaypoint(wp.Fix)
+			return ok
+		})
+	if len(fixes) > 0 {
+		dist := func(wp av.Waypoint) float32 { return math.NMDistance2LL(ac.Position(), wp.Location) }
+		nearest := slices.MinFunc(fixes, func(a, b av.Waypoint) int { return cmp.Compare(dist(a), dist(b)) })
+		rt.Add(relativePosition(ac.Position(), nearest.Location, s.State.NmPerLongitude)+" {fix}", nearest.Fix)
+	}
+
+	cur := ac.Altitude()
+	if target, _, _ := ac.Nav.TargetAltitude(); math.Abs(target-cur) > 200 {
+		rt.Add("[leaving|out of] {alt} for {alt}", cur, target)
+	} else {
+		rt.Add("at {alt}", cur)
+	}
+	return &rt
 }
 
 // contactPrefix returns how a pilot starts a call to ctrl: the controller's

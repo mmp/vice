@@ -864,7 +864,9 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 			e.ErrorString("inbound flow not found")
 		} else {
 			for _, ar := range flow.Arrivals {
-				addController(sim.TCP(ar.InitialController))
+				if ar.InitialController != av.NoInitialController {
+					addController(sim.TCP(ar.InitialController))
+				}
 				addControllersFromWaypoints(ar.Waypoints)
 				for _, rwys := range ar.RunwayWaypoints {
 					for _, rwyWps := range rwys {

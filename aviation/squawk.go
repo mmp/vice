@@ -21,6 +21,10 @@ import (
 
 type Squawk int
 
+// NoAssignedCodeSquawk is the code an IFR flight squawks before a controller
+// assigns it one. The code pools never hand it out.
+const NoAssignedCodeSquawk Squawk = 0o2000
+
 func (sq Squawk) String() string { return fmt.Sprintf("%04o", sq) }
 
 // IsDiscrete returns true if the code is a discrete beacon code; the
@@ -123,7 +127,7 @@ func removeInvalidCodes(codes *util.IntRangeSet) {
 	// Remove various reserved squawk codes, per 7110.66G
 	// https://www.faa.gov/documentLibrary/media/Order/FAA_Order_JO_7110.66G_NBCAP.pdf.
 	takeBlock(0o1200)
-	_ = codes.Take(0o2000)
+	_ = codes.Take(int(NoAssignedCodeSquawk))
 	takeRange(0o4400, 0o4433)
 	takeRange(0o4434, 0o4437)
 	takeRange(0o4440, 0o4452)
@@ -424,6 +428,7 @@ func MakeLocalSquawkCodePool(spec LocalSquawkCodePoolSpecifier) *LocalSquawkCode
 					_ = rs.Take(sq)
 				}
 			}
+			_ = rs.Take(int(NoAssignedCodeSquawk))
 
 			p.Pools[name] = LocalPool{
 				Initial:   rs.Clone(),
@@ -525,13 +530,15 @@ func (p *LocalSquawkCodePool) InInitialPool(code Squawk) bool {
 	return false
 }
 
+// Return gives a code back to the pool it was drawn from. A code that no
+// pool hands out, such as one between a pool's ranges, is not taken back.
 func (p *LocalSquawkCodePool) Return(sq Squawk) error {
 	for _, pool := range p.Pools {
-		if pool.Available.InRange(int(sq)) {
+		if pool.Initial.IsAvailable(int(sq)) {
 			return pool.Available.Return(int(sq))
 		}
 	}
-	return fmt.Errorf("returned code %s not in any pool's range", sq)
+	return fmt.Errorf("returned code %s not in any pool", sq)
 }
 
 ///////////////////////////////////////////////////////////////////////////

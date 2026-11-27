@@ -190,8 +190,8 @@ func (sg *Group) resolveControllerRefs() {
 
 	for _, flow := range sg.InboundFlows {
 		for i := range flow.Arrivals {
-			if flow.Arrivals[i].InitialController != "" {
-				flow.Arrivals[i].InitialController = resolve(flow.Arrivals[i].InitialController)
+			if ic := flow.Arrivals[i].InitialController; ic != "" && ic != av.NoInitialController {
+				flow.Arrivals[i].InitialController = resolve(ic)
 			}
 			resolveWaypoints(flow.Arrivals[i].Waypoints)
 			for _, rwyWps := range flow.Arrivals[i].RunwayWaypoints {

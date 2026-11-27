@@ -75,9 +75,12 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 	}
 	nasFp.EntryFix = ""
 	nasFp.ExitFix = db.AirportDisplayId(ac.ArrivalAirport)
-	nasFp.TrackingController = arr.InitialController
-	nasFp.OwningTCW = s.tcwForPosition(arr.InitialController)
-	ac.ControllerFrequency = arr.InitialController
+	unidentified := arr.InitialController == av.NoInitialController
+	if !unidentified {
+		nasFp.TrackingController = arr.InitialController
+		nasFp.OwningTCW = s.tcwForPosition(arr.InitialController)
+		ac.ControllerFrequency = arr.InitialController
+	}
 	nasFp.InboundHandoffController = s.InboundAssignments[group]
 	nasFp.Scratchpad = arr.Scratchpad
 	nasFp.SecondaryScratchpad = arr.SecondaryScratchpad
@@ -108,6 +111,10 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 
 	if err := s.ERAMComputer.AssignSquawk(ac, &nasFp, s.Rand); err != nil {
 		return err
+	}
+	if unidentified {
+		// The flight plan keeps its code for the controller to assign.
+		ac.Squawk = av.NoAssignedCodeSquawk
 	}
 	// An arrival that enters already owned by a human gets its strip now;
 	// others get theirs when a virtual controller hands them off.

@@ -184,6 +184,39 @@ func TestSquawkCodePoolBasics(t *testing.T) {
 	}
 }
 
+// TestSquawkCodePoolsWithhold2000 verifies that neither pool hands out
+// NoAssignedCodeSquawk, even from a range that covers it, or takes it back.
+func TestSquawkCodePoolsWithhold2000(t *testing.T) {
+	r := rand.Make()
+
+	enroute := MakeEnrouteSquawkCodePool(nil)
+	n := enroute.NumAvailable()
+	_ = enroute.Return(NoAssignedCodeSquawk)
+	if enroute.NumAvailable() != n {
+		t.Error("enroute pool took back 2000")
+	}
+
+	local := MakeLocalSquawkCodePool(LocalSquawkCodePoolSpecifier{
+		Pools: map[string]PoolSpecifier{
+			"ifr": {Ranges: []string{"1777-2001"}},
+			"vfr": {Ranges: []string{"0201-0277"}},
+		},
+	})
+	_ = local.Return(NoAssignedCodeSquawk)
+	for range 2 { // 1777 and 2001
+		sq, _, err := local.Get("ifr", FlightRulesIFR, r)
+		if err != nil {
+			t.Fatalf("Get: %v", err)
+		}
+		if sq == NoAssignedCodeSquawk {
+			t.Fatal("local pool handed out 2000")
+		}
+	}
+	if _, _, err := local.Get("ifr", FlightRulesIFR, r); err != ErrNoMoreAvailableSquawkCodes {
+		t.Errorf("expected the ifr pool to be empty, got %v", err)
+	}
+}
+
 func TestSquawkCodePoolRandoms(t *testing.T) {
 	p := MakeEnrouteSquawkCodePool(nil)
 	assigned := make(map[Squawk]any)

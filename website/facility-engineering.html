@@ -5496,7 +5496,12 @@
                   <tr>
                     <td>"initial_controller"</td>
                     <td>String</td>
-                    <td>The callsign of the controller who is initially tracking the aircraft.</td>
+                    <td>The callsign of the controller who is initially tracking the aircraft.
+                      If it is <code>"none"</code>, no controller tracks the aircraft and it squawks 2000. Its flight
+                      plan is created but is not associated with its track. At its <code>/ho</code> fix, the pilot
+                      calls the handoff controller and reports the aircraft's altitude and its position from a fix
+                      of its route. The controller then radar identifies the aircraft and assigns it the flight
+                      plan's beacon code, and the track associates with the flight plan.</td>
                   </tr>
                   <tr>
                     <td>"initial_speed"</td>

@@ -13,6 +13,7 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
@@ -206,6 +207,67 @@ func TestTransferCommsBeforeAssociation(t *testing.T) {
 	ac.AssociateFlightPlan(s.STARSComputer.takeFlightPlanByACID(ACID(ac.ADSBCallsign)))
 	if pc := sayNextContact(s, []TCP{dep}); pc == nil {
 		t.Error("expected the check-in once the track associated")
+	}
+}
+
+// TestUnidentifiedArrivalCallsAtHandoff verifies that an arrival spawned
+// with no controller calls the handoff controller at its /ho with its
+// position from the nearest fix of its route, before its track associates,
+// and that the track associates once the pilot squawks the flight plan's
+// code.
+func TestUnidentifiedArrivalCallsAtHandoff(t *testing.T) {
+	s := newHandoffTestSim()
+	s.STARSComputer = makeSTARSComputer("TEST")
+	s.ScenarioDefaultConsolidation = PositionConsolidation{"125.0": nil}
+	s.ControlPositions = map[TCP]*av.Controller{"125.0": {}}
+
+	fix, ok := db.DB.LookupWaypoint("JFK")
+	if !ok {
+		t.Fatal("JFK not in the database")
+	}
+	nmPerLongitude := math.NMPerLongitudeAt(fix)
+	s.State.NmPerLongitude = nmPerLongitude
+
+	ac := MakeTestAircraft("AAL123", "13L")
+	ac.ControllerFrequency = ""
+	ac.Squawk = av.NoAssignedCodeSquawk
+	ac.Mode = av.TransponderModeAltitude
+	ac.Nav.FlightState.Position = math.Offset2LL(fix, 270, 5, nmPerLongitude)
+	ac.Nav.FlightState.NmPerLongitude = nmPerLongitude
+	ac.Nav.FlightState.Altitude = 8000
+	ac.Nav.Waypoints = av.WaypointArray{{Fix: "JFK", Location: fix}}
+	s.Aircraft[ac.ADSBCallsign] = ac
+
+	if _, err := s.STARSComputer.CreateFlightPlan(FlightPlan{
+		ACID:                     ACID(ac.ADSBCallsign),
+		TypeOfFlight:             av.FlightTypeArrival,
+		InboundHandoffController: "125.0",
+		AssignedSquawk:           0o4321,
+	}); err != nil {
+		t.Fatalf("CreateFlightPlan: %v", err)
+	}
+
+	s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HumanHandoff: true}})
+
+	fp := s.STARSComputer.lookupFlightPlanByACID(ACID(ac.ADSBCallsign))
+	if fp.TrackingController != "125.0" {
+		t.Errorf("expected 125.0 to take the flight plan, got %q", fp.TrackingController)
+	}
+
+	s.State.SimTime = s.State.SimTime.Add(15 * time.Second)
+	s.processFutureFrequencyChanges()
+	pt := s.NextPilotTransmission(E2ETCW())
+	if pt == nil {
+		t.Fatal("expected the pilot to call before the track associated")
+	}
+	if !strings.Contains(pt.Written, "5 miles West of Kennedy") || !strings.Contains(pt.Written, "8,000") {
+		t.Errorf("expected the position and altitude in %q", pt.Written)
+	}
+
+	ac.Squawk = fp.AssignedSquawk
+	s.STARSComputer.Update(s)
+	if !ac.IsAssociated() {
+		t.Error("track did not associate after squawking the flight plan's code")
 	}
 }
 

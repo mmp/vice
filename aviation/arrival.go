@@ -49,7 +49,7 @@ func (f InboundFlow) HasHumanHandoff() bool {
 func (f InboundFlow) InitialControllers() []ControlPosition {
 	c := make(map[ControlPosition]struct{})
 	for _, ar := range f.Arrivals {
-		if ar.InitialController != "" {
+		if ar.InitialController != "" && ar.InitialController != NoInitialController {
 			c[ar.InitialController] = struct{}{}
 		}
 	}
@@ -60,6 +60,13 @@ func (f InboundFlow) InitialControllers() []ControlPosition {
 	}
 	return slices.Collect(maps.Keys(c))
 }
+
+// NoInitialController is the "initial_controller" of an arrival that spawns
+// with no controller. Its flight plan waits unassociated while it squawks
+// NoAssignedCodeSquawk. At its handoff, the pilot calls the controller with
+// its position, and the controller radar identifies it and assigns the
+// flight plan's code.
+const NoInitialController ControlPosition = "none"
 
 type Arrival struct {
 	// Set by scenario finalization; only relaxes current-chart comparisons for explicit routes.
@@ -82,6 +89,8 @@ type Arrival struct {
 	// aircraft flies Waypoints.
 	FlightStripDisplayRoute string `json:"flight_strip_route"`
 
+	// InitialController is the position tracking the aircraft when it
+	// spawns, or NoInitialController.
 	InitialController   ControlPosition         `json:"initial_controller"`
 	InitialAltitudes    util.SingleOrArray[int] `json:"initial_altitude"`
 	AssignedAltitude    float32                 `json:"assigned_altitude"`
@@ -943,7 +952,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 
 	if ar.InitialController == "" {
 		e.ErrorString(`"initial_controller" missing`)
-	} else if _, ok := controlPositions[ar.InitialController]; !ok {
+	} else if _, ok := controlPositions[ar.InitialController]; !ok && ar.InitialController != NoInitialController {
 		e.ErrorString(`controller %q not found for "initial_controller"`, ar.InitialController)
 	}
 

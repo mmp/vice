@@ -266,6 +266,8 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 		}
 		if sfp == nil {
 			s.lg.Errorf("%s: no flight plan for the /ho at %s", ac.ADSBCallsign, fix)
+		} else if sfp.TrackingController == "" {
+			s.callForRadarIdentification(ac, sfp, sfp.InboundHandoffController)
 		} else if s.isVirtualController(sfp.TrackingController) {
 			// A human may already have the track from an earlier named handoff.
 			s.handoffTrack(sfp, sfp.InboundHandoffController)
@@ -281,6 +283,8 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 		if sfp == nil {
 			s.lg.Errorf("%s: no flight plan for the /ho%s at %s", ac.ADSBCallsign,
 				actions.HandoffController, fix)
+		} else if sfp.TrackingController == "" {
+			s.callForRadarIdentification(ac, sfp, TCP(actions.HandoffController))
 		} else if s.isVirtualController(sfp.TrackingController) {
 			s.handoffTrack(sfp, TCP(actions.HandoffController))
 		}
