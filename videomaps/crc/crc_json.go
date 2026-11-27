@@ -68,6 +68,9 @@ type artccVideoMap struct {
 	ShortName               string `json:"shortName"`
 	StarsBrightnessCategory string `json:"starsBrightnessCategory"`
 	StarsID                 int    `json:"starsId"` // 0 == null in source == no DCB id
+	// TDMOnly maps appear only in CRC's top-down mode, which real scopes do
+	// not have. Most of them are airport diagrams.
+	TDMOnly bool `json:"tdmOnly"`
 }
 
 // geoJSON is the top-level structure of a CRC video-map .geojson.

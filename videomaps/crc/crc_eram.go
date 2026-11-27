@@ -14,6 +14,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/videomaps"
 	"golang.org/x/sync/errgroup"
 )
@@ -24,6 +25,13 @@ func (c *converter) convertERAM(a *artcc) error {
 		return nil
 	}
 	c.reportf("found %d geomaps in eramConfiguration", len(geoMaps))
+
+	tdmOnly := make(map[string]string)
+	for _, vm := range a.VideoMaps {
+		if vm.TDMOnly {
+			tdmOnly[vm.ID] = vm.Name
+		}
+	}
 
 	lib := &videomaps.Library{
 		ERAMMapGroups: make(map[string]videomaps.ERAMMapGroup, len(geoMaps)),
@@ -50,7 +58,14 @@ func (c *converter) convertERAM(a *artcc) error {
 
 		// Single pass per source: decode each feature once, then dispatch
 		// to every matching filter bucket.
-		sources, err := c.loadERAMSources(geoMap.VideoMapIds)
+		ids := util.FilterSlice(geoMap.VideoMapIds, func(id string) bool {
+			name, ok := tdmOnly[id]
+			if ok {
+				c.reportf("ERAM geomap %q: skipped TDM-only video map %q", geoMap.Name, name)
+			}
+			return !ok
+		})
+		sources, err := c.loadERAMSources(ids)
 		if err != nil {
 			return err
 		}
