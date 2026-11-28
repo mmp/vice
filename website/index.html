@@ -1903,7 +1903,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <p>Your browser may warn about the installer being from an unknown publisher and when you run the installer, Windows will put up a window informing you that it has protected your PC and prevented the installer from running. Click "More Info" and then "Run anyway" to proceed with installation.</p>
               </div><!--//callout-block-->
             </div><!--//content-->
-            <a href="https://github.com/mmp/vice/releases/download/v0.15.3/Vice-v0.15.3-installer.msi" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.3 for Windows</a>
+            <a href="https://github.com/mmp/vice/releases/download/v0.15.4/Vice-v0.15.4-installer.msi" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.4 for Windows</a>
           </section><!--//section-->
           
           <section class="docs-section" id="install-mac">
@@ -1912,7 +1912,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
             <p>On a Mac, download the <i>zip</i> file below; it contains a universal binary that runs
               on both Intel and Apple CPUs. Note that MacOS Ventura or a more recent version of OSX is required.
               After opening the <i>zip</i> file, drag <i>Vice.app</i> to your <i>Applications</i> folder to install it.</p>
-            <a href="https://github.com/mmp/vice/releases/download/v0.15.3/Vice-v0.15.3-osx.zip" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.3 for Mac</a>
+            <a href="https://github.com/mmp/vice/releases/download/v0.15.4/Vice-v0.15.4-osx.zip" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.4 for Mac</a>
           </section><!--//section-->
 
           <section class="docs-section" id="install-linux">
@@ -1940,6 +1940,44 @@ how it simulates aircraft or the STARS interface.
 
           <section class="docs-section" id="releases">
             <h2 class="section-heading">Release History</h2>
+
+            <h3 id="release-0.15.4" data-nav-title="0.15.4">0.15.4 (28 Nov 2026)</h3>
+            <ul>
+              <li>New scenario: ZTL consolidated (Asian Evxn)</li>
+              <li>Scenario updates: BIL (Ryan C), ZAB, NCT, P50 (Ketan K), F11 (Jud Lopez and Michael Knight), D01, C90 (Mike Fries)</li>
+              <li>Major rewrite of speech-to-text processing as well as opt-in transmission recording</li>
+              <li>Push-to-talk can be bound to a side mouse button</li>
+              <li>Center can now be asked to hold arrivals</li>
+              <li>Flight model
+                <ul>
+                  <li>CWT separation is enforced when spawning arrivals and overflights</li>
+                  <li>Improved visual approach intercepts when feeder legs are present</li>
+                  <li>Aircraft downwinds can be cleared for a visual approach</li>
+                  <li>Altitude assignments cancel approach clearances</li>
+                  <li>Added support for &quot;cleared approach&quot; w/o &quot;expect&quot; if the route joins it</li>
+                  <li>Added support for &quot;At (fix), cleared approach runway (runway)&quot; is understood</li>
+                  <li><code>CVA</code> alone clears a visual to the expected runway</li>
+                  <li>Fixed various bugs with route-selection for real-world traffic</li>
+                </ul>
+              </li>
+              <li>STARS
+                <ul>
+                  <li>Multi-track selection is supported when DWELL is off</li>
+                </ul>
+              </li>
+              <li>ERAM
+                <ul>
+                  <li>Pending handoffs blink in the data block again</li>
+                </ul>
+              </li>
+              <li>Facility engineering
+                <ul>
+                  <li>Arrivals and overflights can give an <code>&quot;assigned_altitude&quot;</code> per <code>&quot;initial_altitude&quot;</code></li>
+                  <li>Added is &quot;is_star&quot; to arrivals; false allows keeping hand-written route &quot;waypoints&quot; even if they match a STAR</li>
+                </ul>
+              </li>
+            </ul>
+
 
             <h3 id="release-0.15.3" data-nav-title="0.15.3">0.15.3 (3 Nov 2026)</h3>
             <ul>

@@ -48,6 +48,30 @@
   </branding>
 
   <releases>
+    <release version="0.15.4" date="2026-11-28">
+      <url type="details">https://pharr.org/vice/#release-0.15.4</url>
+      <description>
+        <ul>
+          <li>New scenario: ZTL consolidated (Asian Evxn)</li>
+          <li>Scenario updates: BIL (Ryan C), ZAB, NCT, P50 (Ketan K), F11 (Jud Lopez and Michael Knight), D01, C90 (Mike Fries)</li>
+          <li>Major rewrite of speech-to-text processing as well as opt-in transmission recording</li>
+          <li>Push-to-talk can be bound to a side mouse button</li>
+          <li>Center can now be asked to hold arrivals</li>
+          <li>Flight model: CWT separation is enforced when spawning arrivals and overflights</li>
+          <li>Flight model: Improved visual approach intercepts when feeder legs are present</li>
+          <li>Flight model: Aircraft downwinds can be cleared for a visual approach</li>
+          <li>Flight model: Altitude assignments cancel approach clearances</li>
+          <li>Flight model: Added support for &quot;cleared approach&quot; w/o &quot;expect&quot; if the route joins it</li>
+          <li>Flight model: Added support for &quot;At (fix), cleared approach runway (runway)&quot; is understood</li>
+          <li>Flight model: CVA alone clears a visual to the expected runway</li>
+          <li>Flight model: Fixed various bugs with route-selection for real-world traffic</li>
+          <li>STARS: Multi-track selection is supported when DWELL is off</li>
+          <li>ERAM: Pending handoffs blink in the data block again</li>
+          <li>Facility engineering: Arrivals and overflights can give an &quot;assigned_altitude&quot; per &quot;initial_altitude&quot;</li>
+          <li>Facility engineering: Added is &quot;is_star&quot; to arrivals; false allows keeping hand-written route &quot;waypoints&quot; even if they match a STAR</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.15.3" date="2026-11-03">
       <url type="details">https://pharr.org/vice/#release-0.15.3</url>
       <description>
