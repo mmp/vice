@@ -404,6 +404,8 @@ func (p *phraseology) defineAdvisoryRules() {
 	p.command("traffic landing [the] parallel [runway] [at] [your] {traffic}", func(c captured) string { return c.str(0) }).in(categoryTraffic)
 	p.command("traffic {traffic_in_sight}", func(captured) string { return "TRAFFIC/INSIGHT" }).in(categoryTraffic)
 	p.remark(kindCommand, "traffic [at|to] [your] [{clock} [o'clock]] no factor")
+	// "You'll be climbing above that traffic, it'll be no factor."
+	p.remark(kindCommand, "[that] [traffic] [will] [be] no factor")
 	p.command("[do] have [the] traffic [in sight]", func(captured) string { return "TRAFFIC" }).in(categoryTraffic)
 	p.command("report [the] traffic in sight", func(captured) string { return "TRAFFIC" }).in(categoryTraffic)
 	p.command("report [the] traffic [and] [the] field|airport in sight", func(captured) string { return "TRAFFIC AP" }).in(categoryTraffic)

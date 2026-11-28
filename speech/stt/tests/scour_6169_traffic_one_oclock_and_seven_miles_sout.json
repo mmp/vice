@@ -3,7 +3,7 @@
   "transcript": "Scour 6169 traffic one o'clock and seven miles southbound a 8020 at Battle of 3301.",
   "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
   "callsign": "SKW6169",
-  "command": "TRAFFIC/1/17/330",
+  "command": "TRAFFIC/1/7/330",
   "reason": "the flight level of the traffic, garbled",
   "stt_aircraft": {
     "SkyWest 61 69": {

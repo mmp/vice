@@ -6,6 +6,7 @@ package stt
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -83,6 +84,10 @@ func (d *decoding) readTraffic(pos int) []match {
 func (d *decoding) readTrafficDistance(pos, oclock int, evidence float32) []match {
 	var ms []match
 	for p := pos; p < len(d.tokens) && p <= pos+trafficLookahead; p++ {
+		// "Eleven o'clock and seven miles": "and seven" is not seventeen.
+		if d.text(p) == "and" {
+			continue
+		}
 		for _, miles := range d.readNumbers(p) {
 			if v := miles.value(); v < 1 || v > 50 {
 				continue
@@ -126,6 +131,16 @@ func (d *decoding) readTrafficAltitude(pos, oclock, miles int, evidence float32)
 	// found adds a reading that ends with the altitude, and with what is
 	// said about the traffic after it.
 	found := func(end int, evidence float32, alt string) {
+		// "Four thousand three hundred, correction, four thousand two
+		// hundred."
+		if d.text(end) == "correction" {
+			for _, m := range d.readThousands(end+1, true) {
+				if v := m.values[0].(int); v <= highestAltitude {
+					end, evidence, alt = m.end, evidence+m.evidence, strconv.Itoa(v)
+					break
+				}
+			}
+		}
 		end, more := d.readTrafficTail(end)
 		ms = append(ms, match{end: end, evidence: evidence + more, values: command(alt)})
 	}
@@ -169,6 +184,11 @@ func (d *decoding) readTrafficAltitude(pos, oclock, miles int, evidence float32)
 			case len(r.digits) >= 3 && v >= 500 && v <= 60000 && v%100 == 0 && r.digits[0] != '0':
 				// Feet, as a numeral or as "five hundred".
 				found(r.end, ev+r.evidence, strconv.Itoa(v/100))
+			case len(r.digits) <= 2 && v >= 5 && d.text(r.end) == "hundred" && (r.end == p+1 ||
+				slices.ContainsFunc(d.atomsAt(p), func(a numberAtom) bool { return a.kind == atomTens })):
+				// "Thirteen hundred" or "twenty five hundred", but not "eight
+				// three hundred", which names a type.
+				found(r.end+1, ev+r.evidence+d.tokens[r.end].sounds.weight(), strconv.Itoa(v))
 			}
 		}
 		if d.text(p) == "flight" || d.text(p) == "fl" {
@@ -211,6 +231,15 @@ func (d *decoding) readTrafficTail(pos int) (end int, evidence float32) {
 		if trafficMotion[tok.text] {
 			evidence += tok.sounds.weight()
 			end++
+			// "Descending to three thousand": where the traffic is going.
+			next := end
+			if d.text(next) == "to" || d.text(next) == "through" {
+				next++
+			}
+			for _, m := range d.readThousands(next, true) {
+				end, evidence = m.end, evidence+m.evidence
+				break
+			}
 			continue
 		}
 		// An altitude that is climbing or descending is the traffic's.

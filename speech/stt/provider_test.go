@@ -3360,6 +3360,46 @@ func TestTrafficAdvisorySTTPatterns(t *testing.T) {
 		expected   string
 	}{
 		{
+			name:       "and before the distance",
+			transcript: "American 123 traffic eleven o'clock and seven miles a vfr three thousand eight hundred",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/11/7/38",
+		},
+		{
+			name:       "where the traffic is descending to",
+			transcript: "American 123 traffic twelve o'clock six miles a seven three seven at four thousand two hundred descending to three thousand",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/12/6/42",
+		},
+		{
+			name:       "altitude in hundreds",
+			transcript: "American 123 traffic twelve o'clock seven miles southbound thirteen hundred feet",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/12/7/13",
+		},
+		{
+			name:       "the number of a type before hundreds",
+			transcript: "American 123 traffic twelve o'clock four miles northbound heavy eight three hundred one thousand eight hundred",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/12/4/18",
+		},
+		{
+			name:       "traffic no factor",
+			transcript: "American 123 you'll be climbing above that traffic there'll be no factor",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "",
+		},
+		{
 			name:       "landing the parallel before position",
 			transcript: "American 123 traffic landing the parallel your ten o'clock two miles a seven thirty seven three thousand",
 			aircraft: map[string]Aircraft{
