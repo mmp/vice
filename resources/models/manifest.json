@@ -1,15 +1,7 @@
 {
-  "ggml-base.en-jlvatc-q5_0.bin": {
-    "hash": "5125f0232e2ad85e9101173a69691d10884899d881b636af7376a34aaf36b702",
-    "size": 55308851
-  },
-  "ggml-medium.en-jlvatc-q5_0.bin": {
-    "hash": "c009de99eca9a979340e33a288528a491d5ecb79d007879685b1483957779367",
-    "size": 539225533
-  },
-  "ggml-small.en-jlvatc-q5_0.bin": {
-    "hash": "b861692c042876ce3134e607292d8f90bed2bc1eb5a1e74500576e8ca89d85f1",
-    "size": 175222905
+  "ggml-rasr-parakeet-v1-q8_0.bin": {
+    "hash": "b17d773c9ca712e4b1f56f46e57ac9430eb0b841436a9d2f13622a81382be530",
+    "size": 668757119
   },
   "kokoro-multi-lang-v1_0.zip": {
     "hash": "7b707d8cbac62846e829f32fae31ba02eeedeabfa0ab387a553daaf064a35b73",

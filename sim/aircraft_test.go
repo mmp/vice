@@ -221,8 +221,8 @@ func TestGetSTTFixes_SkipsInternalAndShortFixes(t *testing.T) {
 
 // An airport is worth naming only when the aircraft is near it: a Teterboro
 // departure is never sent direct to Orlando, and carrying it costs a slot in
-// the fix vocabulary and in the whisper prompt. The same rule applies to both
-// airports whatever the type of flight.
+// the fix vocabulary. The same rule applies to both airports whatever the
+// type of flight.
 func TestGetSTTFixes_AirportsOnlyWhenNear(t *testing.T) {
 	jfk, ok := db.DB.LookupICAOAirport("KJFK")
 	if !ok {

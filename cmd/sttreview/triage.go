@@ -198,7 +198,7 @@ func decodeItem(d decoder, r *report, withModels bool,
 	cache *transcriptCache, models []string) *item {
 	it := &item{report: r, aircraft: r.BuildAircraftMap()}
 	it.time, _ = time.Parse(time.RFC3339Nano, r.Time)
-	it.current = d.decode(r, it.aircraft, viceModel, r.Transcript, nil).Decoded
+	it.current = d.decode(r, it.aircraft, viceModel, r.Transcript, r.RetryTranscript).Decoded
 	if withModels {
 		it.decodeModels(d, cache, models)
 	}

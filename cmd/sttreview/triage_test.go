@@ -191,66 +191,66 @@ func TestViceTranscriptStandsInForItsModel(t *testing.T) {
 		t.Fatal(err)
 	}
 	r := decodedReport(t, "d/1", 0, "american one twenty three descend and maintain five thousand")
-	r.WhisperModel = "ggml-medium.bin"
+	r.WhisperModel = "ggml-rasr-parakeet-v1.bin"
 
-	if needsTranscript(cache, r, "models/ggml-medium.bin") || !needsTranscript(cache, r, "models/ggml-large.bin") {
+	if needsTranscript(cache, r, "models/ggml-rasr-parakeet-v1.bin") || !needsTranscript(cache, r, "models/ggml-parakeet-tdt-0.6b-v3.bin") {
 		t.Error("needsTranscript should skip only the model that vice used")
 	}
-	it := decodeItem(newDecoder(nil), r, true, cache, []string{"ggml-medium", "ggml-large"})
-	if len(it.models) != 1 || it.models[0].Model != "ggml-medium" || it.models[0].Transcript != r.Transcript ||
+	it := decodeItem(newDecoder(nil), r, true, cache, []string{"ggml-rasr-parakeet-v1", "ggml-parakeet-tdt-0.6b-v3"})
+	if len(it.models) != 1 || it.models[0].Model != "ggml-rasr-parakeet-v1" || it.models[0].Transcript != r.Transcript ||
 		it.models[0].Decoded != it.current {
 		t.Errorf("model decodes %+v", it.models)
 	}
 
-	p := filepath.Join(t.TempDir(), "ggml-parakeet.bin")
-	if err := cache.add(transcript{Report: "d/1", Model: "ggml-parakeet", Text: "american"}); err != nil {
+	p := filepath.Join(t.TempDir(), "ggml-parakeet-tdt-0.6b-v2.bin")
+	if err := cache.add(transcript{Report: "d/1", Model: "ggml-parakeet-tdt-0.6b-v2", Text: "american"}); err != nil {
 		t.Fatal(err)
 	}
 	if !needsTranscript(cache, r, p) {
-		t.Error("a Parakeet transcript without its second text is not complete")
+		t.Error("a transcript without its second text is not complete")
 	}
 }
 
 // A transmission that vice transcribed with a model outside the list, such
-// as whisper small, still gets the transcripts of both of the fast models
+// as whisper medium, still gets the transcripts of the first two models
 // before the rule that stops early can skip one: one agreeing model of three
 // does not settle it, and two do.
-func TestFastModelsAlwaysCompared(t *testing.T) {
+func TestFirstModelsAlwaysCompared(t *testing.T) {
 	cache, err := loadTranscriptCache(filepath.Join(t.TempDir(), "transcripts.jsonl"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	r := decodedReport(t, "d/1", 0, "american one twenty three descend and maintain five thousand")
-	r.WhisperModel = "ggml-small.bin"
-	models := []string{"ggml-parakeet", "ggml-medium", "ggml-large"}
+	r.WhisperModel = "ggml-medium.en-jlvatc-q5_0.bin"
+	models := []string{"ggml-parakeet-tdt-0.6b-v2", "ggml-rasr-parakeet-v1", "ggml-parakeet-tdt-0.6b-v3"}
 	decoder := newDecoder(nil)
 
 	retry := ""
-	if err := cache.add(transcript{Report: "d/1", Model: "ggml-parakeet", Text: r.Transcript, Retry: &retry}); err != nil {
+	if err := cache.add(transcript{Report: "d/1", Model: "ggml-parakeet-tdt-0.6b-v2", Text: r.Transcript, Retry: &retry}); err != nil {
 		t.Fatal(err)
 	}
-	if !needsTranscript(cache, r, "models/ggml-medium.bin") ||
+	if !needsTranscript(cache, r, "models/ggml-rasr-parakeet-v1.bin") ||
 		decodeItem(decoder, r, true, cache, models).settled(models[:1], len(models)) {
-		t.Fatal("medium is skipped after only Parakeet agrees")
+		t.Fatal("rasr is skipped after only v2 agrees")
 	}
 
-	if err := cache.add(transcript{Report: "d/1", Model: "ggml-medium", Text: r.Transcript}); err != nil {
+	if err := cache.add(transcript{Report: "d/1", Model: "ggml-rasr-parakeet-v1", Text: r.Transcript}); err != nil {
 		t.Fatal(err)
 	}
 	if !decodeItem(decoder, r, true, cache, models).settled(models[:2], len(models)) {
-		t.Error("large-v3 is still needed after Parakeet and medium agree with the current decode")
+		t.Error("v3 is still needed after v2 and rasr agree with the current decode")
 	}
 
 	// Transcripts from a later model do not settle an earlier one: with
-	// medium and large-v3 cached, Parakeet still runs.
+	// rasr and v3 cached, v2 still runs.
 	other := decodedReport(t, "d/2", 0, r.Transcript)
-	for _, m := range []string{"ggml-medium", "ggml-large"} {
+	for _, m := range []string{"ggml-rasr-parakeet-v1", "ggml-parakeet-tdt-0.6b-v3"} {
 		if err := cache.add(transcript{Report: "d/2", Model: m, Text: r.Transcript}); err != nil {
 			t.Fatal(err)
 		}
 	}
 	if decodeItem(decoder, other, true, cache, models).settled(models[:0], len(models)) {
-		t.Error("Parakeet is skipped because later models agree")
+		t.Error("v2 is skipped because later models agree")
 	}
 }
 

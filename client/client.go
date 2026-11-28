@@ -37,7 +37,7 @@ type ControlClient struct {
 	sttActive             bool
 	LastTranscription     string
 	LastCommand           string
-	LastWhisperDurationMs int64 // Last whisper transcription time in milliseconds
+	LastWhisperDurationMs int64 // Time from PTT release until the last transmission was decoded, in milliseconds
 
 	// Events accumulated since the last DrainEvents call. Includes events
 	// from server state updates and events posted by client-side code (RPC

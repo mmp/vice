@@ -1066,9 +1066,9 @@ func GetTrailing3Spoken(callsign string) string {
 }
 
 // GetCallsignSpoken returns the spoken telephony string for a callsign, formatted as it would be
-// pronounced. It is the speech-to-text spelling: it feeds the whisper initial prompt and keys the
-// command parser's aircraft context, so it uses the plain telephony name rather than
-// the pronunciation files' voice-synthesis respellings.
+// pronounced. It is the speech-to-text spelling: it keys the command parser's aircraft context,
+// so it uses the plain telephony name rather than the pronunciation files' voice-synthesis
+// respellings.
 // Example: "JBU520" → "jetblue five 20", "BAW22J" → "speedbird 22 juliet"
 func GetCallsignSpoken(callsign string, cwtCategory string) string {
 	prefix, fnum := av.SplitCallsign(callsign)
@@ -1197,17 +1197,17 @@ func GetSTARTelephony(star string) string {
 // GetApproachTelephony returns the spoken form of an approach name.
 // For example, "RNAV X Runway 22L" becomes "r-nav x-ray runway two two left".
 func GetApproachTelephony(approach string) string {
-	types, runway := ApproachTelephonyComponents(approach)
+	types, runway := approachTelephonyComponents(approach)
 	if runway != "" {
 		types = append(types, "runway", runway)
 	}
 	return strings.Join(types, " ")
 }
 
-// ApproachTelephonyComponents returns the spoken units of an approach name separately: the
+// approachTelephonyComponents returns the spoken units of an approach name separately: the
 // type-related words (e.g., "I L S", "r-nav", "x-ray") and the spoken runway (e.g., "two two
 // left"; empty if the name doesn't include one).
-func ApproachTelephonyComponents(approach string) (types []string, runway string) {
+func approachTelephonyComponents(approach string) (types []string, runway string) {
 	var rwy []string
 	lastRunway := false
 
@@ -1468,17 +1468,6 @@ var spokenLetters = map[string]string{
 	"J": "Juliet", "K": "Kilo", "L": "Lima", "M": "mike", "N": "November",
 	"O": "Oscar", "P": "Pahpah", "Q": "Kebeck", "R": "Romeo", "S": "Sierra",
 	"T": "tango", "U": "uniform", "V": "victor", "W": "whiskey", "X": "x-ray",
-	"Y": "yankee", "Z": "zulu",
-}
-
-// NATOPhonetic maps uppercase letters to their standard NATO phonetic alphabet words.
-var NATOPhonetic = map[string]string{
-	"A": "alpha", "B": "bravo", "C": "charlie", "D": "delta",
-	"E": "echo", "F": "foxtrot", "G": "golf", "H": "hotel",
-	"I": "india", "J": "juliet", "K": "kilo", "L": "lima",
-	"M": "mike", "N": "november", "O": "oscar", "P": "papa",
-	"Q": "quebec", "R": "romeo", "S": "sierra", "T": "tango",
-	"U": "uniform", "V": "victor", "W": "whiskey", "X": "x-ray",
 	"Y": "yankee", "Z": "zulu",
 }
 

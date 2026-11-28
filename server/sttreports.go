@@ -30,9 +30,8 @@ const maxSTTReportWAVBytes = 44 + 60*16000*2
 // that read those entries also read reports.
 type STTReport struct {
 	stt.TestFile
-	Revision              string  `json:"revision"` // of the vice that transcribed and decoded the transmission
-	WhisperRealtimeFactor float64 `json:"whisper_realtime_factor"`
-	ControllerRadioName   string  `json:"controller_radio_name"`
+	Revision            string `json:"revision"` // of the vice that transcribed and decoded the transmission
+	ControllerRadioName string `json:"controller_radio_name"`
 }
 
 // sttReportStore saves reported voice transmissions for testing and training
@@ -74,7 +73,7 @@ func (s *sttReportStore) Save(args *STTLogArgs) {
 			Level:             "INFO",
 			Msg:               "STT command",
 			Transcript:        args.WhisperTranscript,
-			WhisperPrompt:     args.WhisperPrompt,
+			RetryTranscript:   args.RetryTranscript,
 			WhisperDurationMs: float64(args.WhisperDuration.Microseconds()) / 1000,
 			AudioDurationMs:   float64(args.AudioDuration.Microseconds()) / 1000,
 			Processor:         args.WhisperProcessor,
@@ -85,9 +84,8 @@ func (s *sttReportStore) Save(args *STTLogArgs) {
 			Logs:              args.STTDebugLogs,
 			SessionID:         args.SessionID,
 		},
-		Revision:              args.Revision,
-		WhisperRealtimeFactor: args.WhisperRealtimeFactor,
-		ControllerRadioName:   args.ControllerRadioName,
+		Revision:            args.Revision,
+		ControllerRadioName: args.ControllerRadioName,
 	}
 	j, err := json.MarshalIndent(report, "", "  ")
 	if err != nil {

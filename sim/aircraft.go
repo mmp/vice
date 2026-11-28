@@ -318,7 +318,7 @@ func (ac *Aircraft) GetSTTFixes(isERAM bool) []string {
 	// names (e.g. "Kennedy 12 o'clock 12 miles" for the AP command), but
 	// only the ones the aircraft is near: an airport 100nm behind or ahead
 	// is never named, and carrying it only costs a slot in the fix
-	// vocabulary and in the whisper prompt.
+	// vocabulary.
 	for _, id := range []av.ICAOAirportCode{ac.ArrivalAirport, ac.DepartureAirport} {
 		if id == "" {
 			continue

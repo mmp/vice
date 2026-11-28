@@ -31,10 +31,11 @@ func newDecoder(cache *decodeCache) decoder {
 }
 
 // decode returns the decoder's output for a transcript of a transmission,
-// which source made: vice or a model. retry is a Parakeet model's second
-// transcript, which stands, as vice would use it, if the first one is
-// inconclusive; it is nil for the others. vice does not decode a transcript
-// in which the recognizer heard nothing.
+// which source made: vice or a model. retry is the second transcript of the
+// transmission, which stands, as vice would use it, if the first one is
+// inconclusive; it is nil if there is none. With no second transcript, vice
+// does not decode a transcript in which the recognizer heard nothing, which
+// whisper wrote as [BLANK_AUDIO].
 func (d decoder) decode(r *report, aircraft map[string]stt.Aircraft, source, text string, retry *string) stt.Attempt {
 	key, input := r.ID+"\x00"+source, text
 	if retry != nil {

@@ -383,13 +383,13 @@ func initPlatformAndRenderer(config *Config, lg *log.Logger) (platform.Platform,
 	return platform.Join(win, snd), render
 }
 
-// startBackgroundModelLoading kicks off background loading of whisper
-// (speech-to-text) and TTS models, and starts a goroutine to check for
-// whisper CPU compatibility errors.
+// startBackgroundModelLoading kicks off background loading of the
+// speech-to-text and TTS models, and starts a goroutine to check for
+// speech-to-text CPU compatibility errors.
 //
 // uploadDone, when non-nil, gates the cgo model loads on a prior
 // run's crash-stderr upload completing. A recurring init-time crash
-// inside whisper would otherwise kill the next run before the report
+// inside whisper.cpp would otherwise kill the next run before the report
 // is shipped, leaving it stranded forever.
 func startBackgroundModelLoading(config *Config, plat platform.Platform, lg *log.Logger,
 	uploadDone <-chan struct{}) {
@@ -399,17 +399,7 @@ func startBackgroundModelLoading(config *Config, plat platform.Platform, lg *log
 		whisper.DisableGPU()
 	}
 
-	// Start loading the whisper model in the background so it's ready
-	// when the user first presses PTT. Use cached model if same device and benchmark index.
-	client.PreloadWhisperModel(lg, uploadDone, config.WhisperModelName, config.WhisperDeviceID,
-		config.WhisperBenchmarkIndex, config.WhisperRealtimeFactor,
-		func(modelName, deviceID string, benchmarkIndex int, realtimeFactor float64, gpuDisabled bool) {
-			config.WhisperModelName = modelName
-			config.WhisperDeviceID = deviceID
-			config.WhisperBenchmarkIndex = benchmarkIndex
-			config.WhisperRealtimeFactor = realtimeFactor
-			config.WhisperGPUDisabled = gpuDisabled
-		})
+	client.PreloadSTTModel(lg, uploadDone, func() { config.WhisperGPUDisabled = true })
 
 	// Start loading the TTS model in the background so it's ready
 	// when pilot readbacks or contacts are needed. With no audio device
@@ -423,9 +413,9 @@ func startBackgroundModelLoading(config *Config, plat platform.Platform, lg *log
 		tts.PreloadTTSModel(lg, uploadDone, audio.SampleRate)
 	}
 
-	// Check for whisper model errors asynchronously and show dialog if CPU not supported.
+	// Check for speech recognition model errors asynchronously and show dialog if CPU not supported.
 	go func() {
-		if err := client.WhisperModelError(); err != nil {
+		if err := client.STTModelError(); err != nil {
 			if errors.Is(err, client.ErrWindowsARM) {
 				ShowErrorDialog(plat, lg, "Speech-to-text is unavailable on this computer.\n\n"+
 					"You appear to be running vice on a Windows ARM device (e.g., Snapdragon) "+
@@ -666,7 +656,7 @@ func runGUI(config *Config, configErr error, lg *log.Logger) error {
 
 				case server.ErrServerDisconnected:
 					ShowErrorDialog(plat, lg, "Lost connection to the vice server.")
-					uiShowConnectOrBenchmarkDialog(mgr, false, config, plat, lg)
+					uiShowConnectDialog(mgr, false, config, plat, lg)
 
 				default:
 					lg.Errorf("Server connection error: %v", err)
@@ -708,9 +698,9 @@ func runGUI(config *Config, configErr error, lg *log.Logger) error {
 	}
 	warnUnreadOverlayFiles(plat, lg)
 
-	// Kick off whisper + TTS preload now that the connection manager
+	// Kick off STT + TTS preload now that the connection manager
 	// exists. Its goroutines wait on uploadDone before doing any cgo
-	// work, so a recurring init-time crash in whisper can't kill us
+	// work, so a recurring init-time crash in whisper.cpp can't kill us
 	// before the prior run's crash report reaches the server.
 	startBackgroundModelLoading(config, plat, lg, uploadDone)
 
@@ -729,7 +719,7 @@ func runGUI(config *Config, configErr error, lg *log.Logger) error {
 	}
 
 	if !mgr.Connected() && !*starsRandoms {
-		uiShowConnectOrBenchmarkDialog(mgr, false, config, plat, lg)
+		uiShowConnectDialog(mgr, false, config, plat, lg)
 	}
 
 	///////////////////////////////////////////////////////////////////////////
@@ -767,9 +757,6 @@ func runGUI(config *Config, configErr error, lg *log.Logger) error {
 		if controlClient != nil {
 			frameEvents = controlClient.DrainEvents()
 		}
-
-		// Report whisper benchmark to server (only sends once, when benchmark done and server available)
-		client.ReportWhisperBenchmark(mgr.RemoteServer, lg)
 
 		// Check for TTS load error (only shows dialog once)
 		if !ttsErrorShown {

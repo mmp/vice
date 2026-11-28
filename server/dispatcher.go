@@ -565,7 +565,7 @@ type AircraftCommandsArgs struct {
 	EnableTTS         bool          // Whether to synthesize readback audio
 	WhisperDuration   time.Duration // Time from PTT release until the transcript was decoded (zero for keyboard input)
 	AudioDuration     time.Duration // Duration of the recorded audio (zero for keyboard input)
-	WhisperTranscript string        // Raw whisper transcript (empty for keyboard input)
+	WhisperTranscript string        // The speech recognizer's transcript (empty for keyboard input)
 }
 
 // If an RPC call returns an error, then the result argument is not returned(!?).

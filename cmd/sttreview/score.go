@@ -71,7 +71,7 @@ func printScoreTable(labeled []*report, labels map[string]label, models []string
 	for _, r := range labeled {
 		l := labels[r.ID]
 		aircraft := r.BuildAircraftMap()
-		viceDecode := d.decode(r, aircraft, viceModel, r.Transcript, nil).Decoded
+		viceDecode := d.decode(r, aircraft, viceModel, r.Transcript, r.RetryTranscript).Decoded
 		count(viceModel, viceDecode, r.Transcript, l, aircraft)
 		for _, m := range models {
 			if m == modelName(r.WhisperModel) {

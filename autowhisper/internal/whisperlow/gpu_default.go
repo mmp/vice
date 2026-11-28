@@ -16,7 +16,7 @@ import (
 )
 
 func init() {
-	// On macOS, Metal is always used for GPU acceleration (handled by whisper.cpp internally).
+	// On macOS, Metal is always used for GPU acceleration (handled by the library internally).
 	// Set gpuEnabled so the reporting code knows GPU is being used.
 	if runtime.GOOS == "darwin" {
 		gpuEnabled = true

@@ -12,7 +12,7 @@ import (
 )
 
 const SampleRate = 44100
-const InputSampleRate = 16000 // Whisper's native sample rate
+const InputSampleRate = 16000 // The speech recognizer's sample rate
 
 var (
 	ErrCurrentlyPlayingSpeech = errors.New("Speech is currently playing")

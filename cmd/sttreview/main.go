@@ -51,7 +51,7 @@ import (
 
 var (
 	addr          = flag.String("addr", "127.0.0.1:8765", "`address` to serve the review page on")
-	modelsFlag    = flag.String("models", "resources/models/ggml-parakeet-tdt-0.6b-v3-q8_0.bin,resources/models/ggml-medium.en-jlvatc-q5_0.bin,resources/models/ggml-large-v3.bin", "comma-separated model `files` whose transcripts are compared, fastest first; Parakeet models have \"parakeet\" in their names")
+	modelsFlag    = flag.String("models", "resources/models/ggml-rasr-parakeet-v1-q8_0.bin", "comma-separated Parakeet model `files` whose transcripts are compared")
 	cacheFlag     = flag.String("cache", "~/.sttreview/transcripts.jsonl", "`file` of the models' transcripts")
 	decodesFlag   = flag.String("decodes", "~/.sttreview/decodes.json", "`file` of the decoder's outputs, which hold while speech/stt is unchanged")
 	noTranscribe  = flag.Bool("no-transcribe", false, "use only the cached transcripts")

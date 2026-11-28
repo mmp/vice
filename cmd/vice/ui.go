@@ -212,7 +212,7 @@ func uiDraw(mgr *client.ConnectionManager, config *Config, p platform.Platform, 
 		}
 
 		if imgui.Button(gui.Icons.Redo) {
-			uiShowConnectOrBenchmarkDialog(mgr, true, config, p, lg)
+			uiShowConnectDialog(mgr, true, config, p, lg)
 		}
 		if imgui.IsItemHovered() {
 			imgui.SetTooltip("Start new simulation")
@@ -1132,52 +1132,8 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 			imgui.TextColored(imgui.Vec4{1, 0, 0, 1}, "Recording...")
 		}
 
-		// Whisper model selection dropdown
-		imgui.Text("Model:")
-		imgui.SameLine()
-		modelName := client.GetWhisperModelName()
-		var displayName string
-		if modelName != "" {
-			// Format display name (remove ggml- prefix and .bin suffix for readability)
-			displayName = strings.TrimPrefix(modelName, "ggml-")
-			displayName = strings.TrimSuffix(displayName, ".bin")
-		} else if !client.IsWhisperBenchmarkDone() {
-			displayName = client.GetWhisperBenchmarkStatus()
-		} else {
-			displayName = "(no model)"
-		}
-		if imgui.BeginComboV("##whispermodel", displayName, 0) {
-			// Auto option runs benchmark
-			if imgui.SelectableBoolV("Auto (Benchmark)", false, 0, imgui.Vec2{}) {
-				client.ForceWhisperRebenchmark(lg, func(modelName, deviceID string, benchmarkIndex int, realtimeFactor float64, gpuDisabled bool) {
-					config.WhisperModelName = modelName
-					config.WhisperDeviceID = deviceID
-					config.WhisperBenchmarkIndex = benchmarkIndex
-					config.WhisperRealtimeFactor = realtimeFactor
-					config.WhisperGPUDisabled = gpuDisabled
-				})
-				benchClient := &rebenchmarkModalClient{config: config, lg: lg}
-				uiShowModalDialog(gui.NewModalDialog(benchClient, p), false)
-			}
-			imgui.Separator()
-			// Individual model options
-			for _, model := range client.GetWhisperModelTiers() {
-				modelDisplay := strings.TrimPrefix(model, "ggml-")
-				modelDisplay = strings.TrimSuffix(modelDisplay, ".bin")
-				isSelected := model == modelName
-				if imgui.SelectableBoolV(modelDisplay, isSelected, 0, imgui.Vec2{}) {
-					if model != modelName {
-						client.SelectWhisperModel(lg, model, func(modelName, deviceID string, benchmarkIndex int, realtimeFactor float64, gpuDisabled bool) {
-							config.WhisperModelName = modelName
-							config.WhisperDeviceID = deviceID
-							config.WhisperBenchmarkIndex = benchmarkIndex
-							config.WhisperRealtimeFactor = realtimeFactor
-							config.WhisperGPUDisabled = gpuDisabled
-						})
-					}
-				}
-			}
-			imgui.EndCombo()
+		if client.IsSTTModelLoading() {
+			imgui.Text("Loading the speech recognition model...")
 		}
 
 		if p.IsAudioRecording() && !ui.testPTTActive {

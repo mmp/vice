@@ -7,7 +7,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 	"sync"
 	"time"
@@ -65,27 +64,22 @@ func transcribeMissing(cache *transcriptCache, items []*item, modelPaths []strin
 	return nil
 }
 
-// parakeetCopies is how many copies of a Parakeet model transcribe at once.
-// On an M4 Pro, four copies transcribed 300 transmissions in 9.1 s against
-// 15.4 s for one. A second copy of a whisper model gained less than 10%,
-// since one copy already keeps the GPU busy.
-const parakeetCopies = 4
+// modelCopies is how many copies of a model transcribe at once. On an M4
+// Pro, four copies transcribed 300 transmissions in 9.1 s against 15.4 s for
+// one.
+const modelCopies = 4
 
 // transcribeAll runs the model in the file at path on the transmissions and
 // adds the transcripts to the cache. A transmission that the model fails on
 // is not cached, so that the next run tries it again.
 func transcribeAll(cache *transcriptCache, reports []*report, path string) error {
-	copies := 1
-	if isParakeet(path) {
-		copies = parakeetCopies
-	}
 	var recs []recognizer
 	defer func() {
 		for _, rec := range recs {
 			rec.close()
 		}
 	}()
-	for range copies {
+	for range modelCopies {
 		rec, err := loadRecognizer(path)
 		if err != nil {
 			return err
@@ -122,7 +116,7 @@ func transcribeAll(cache *transcriptCache, reports []*report, path string) error
 				mu.Unlock()
 				if !ok {
 					tStart := time.Now()
-					text, err := rec.transcribe(r, samples)
+					text, err := rec.transcribe(samples)
 					if err != nil {
 						fmt.Fprintf(os.Stderr, "%s: %s: %v\n", r.ID, name, err)
 						continue
@@ -130,12 +124,12 @@ func transcribeAll(cache *transcriptCache, reports []*report, path string) error
 					t = transcript{Report: r.ID, Model: name, Text: text, Ms: time.Since(tStart).Milliseconds()}
 				}
 				tStart := time.Now()
-				if text, ok, err := rec.retranscribe(samples); err != nil {
+				text, err := rec.retranscribe(samples)
+				if err != nil {
 					fmt.Fprintf(os.Stderr, "%s: %s: %v\n", r.ID, name, err)
 					continue
-				} else if ok {
-					t.Retry, t.RetryMs = &text, time.Since(tStart).Milliseconds()
 				}
+				t.Retry, t.RetryMs = &text, time.Since(tStart).Milliseconds()
 
 				mu.Lock()
 				if err := cache.add(t); err != nil && firstErr == nil {
@@ -160,84 +154,35 @@ func transcribeAll(cache *transcriptCache, reports []*report, path string) error
 }
 
 // needsTranscript reports whether the model in the file at path has yet to
-// transcribe the transmission. A Parakeet transcript that was cached without
-// its second text lacks only that.
+// transcribe the transmission. A transcript that was cached without its
+// second text lacks only that.
 func needsTranscript(cache *transcriptCache, r *report, path string) bool {
 	name := modelName(path)
 	if modelName(r.WhisperModel) == name {
 		return false
 	}
 	t, ok := cache.lookup(r.ID, name)
-	return !ok || isParakeet(path) && t.Retry == nil
+	return !ok || t.Retry == nil
 }
 
-// recognizer is a loaded speech recognition model.
-type recognizer interface {
-	transcribe(r *report, samples []int16) (string, error)
-	// retranscribe transcribes a transmission in the model's second way,
-	// for a transmission whose first transcript was inconclusive. ok is
-	// false if the model has no second way.
-	retranscribe(samples []int16) (text string, ok bool, err error)
-	close()
-}
-
-// isParakeet reports whether a model file holds a Parakeet model.
-func isParakeet(path string) bool {
-	return strings.Contains(filepath.Base(path), "parakeet")
-}
-
-func loadRecognizer(path string) (recognizer, error) {
-	if isParakeet(path) {
-		m, err := whisper.LoadParakeetModel(path)
-		if err != nil {
-			return nil, err
-		}
-		return parakeetRecognizer{model: m}, nil
-	}
-	m, err := whisper.LoadModelFromFile(path)
-	if err != nil {
-		return nil, err
-	}
-	return &whisperRecognizer{model: m}, nil
-}
-
-type whisperRecognizer struct {
-	model *whisper.Model
-	mu    sync.Mutex
-}
-
-// transcribe runs whisper as vice ran it for the transmission: with the
-// same prompt and the same decoding.
-func (w *whisperRecognizer) transcribe(r *report, samples []int16) (string, error) {
-	t := whisper.NewTranscriber(w.model, &w.mu, whisper.Options{
-		Language:       "en",
-		InitialPrompt:  r.WhisperPrompt,
-		RealtimeFactor: r.WhisperRealtimeFactor,
-	})
-	t.AddSamples(samples)
-	text, _, err := t.Stop()
-	return text, err
-}
-
-func (w *whisperRecognizer) retranscribe([]int16) (string, bool, error) {
-	return "", false, nil
-}
-
-func (w *whisperRecognizer) close() {
-	w.model.Close()
-}
-
-type parakeetRecognizer struct {
+// recognizer is a loaded Parakeet model.
+type recognizer struct {
 	model *whisper.ParakeetModel
 }
 
-func (p parakeetRecognizer) transcribe(_ *report, samples []int16) (string, error) {
-	return p.model.Transcribe(toFloat(samples))
+func loadRecognizer(path string) (recognizer, error) {
+	m, err := whisper.LoadParakeetModel(path)
+	return recognizer{model: m}, err
 }
 
-func (p parakeetRecognizer) retranscribe(samples []int16) (string, bool, error) {
-	text, err := p.model.TranscribePadded(toFloat(samples))
-	return text, true, err
+func (r recognizer) transcribe(samples []int16) (string, error) {
+	return r.model.Transcribe(toFloat(samples))
+}
+
+// retranscribe makes the second transcript that vice makes of a
+// transmission whose first one was inconclusive.
+func (r recognizer) retranscribe(samples []int16) (string, error) {
+	return r.model.TranscribePadded(toFloat(samples))
 }
 
 func toFloat(samples []int16) []float32 {
@@ -248,6 +193,6 @@ func toFloat(samples []int16) []float32 {
 	return audio
 }
 
-func (p parakeetRecognizer) close() {
-	p.model.Close()
+func (r recognizer) close() {
+	r.model.Close()
 }

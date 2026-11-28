@@ -1019,55 +1019,26 @@ func (sm *SimManager) ReportCrash(report *log.CrashReport, _ *struct{}) error {
 }
 
 ///////////////////////////////////////////////////////////////////////////
-// Whisper Benchmark Reporting
-
-// WhisperBenchmarkResult contains benchmark results for a single model.
-type WhisperBenchmarkResult struct {
-	ModelName string
-	LatencyMs int64
-	Status    string // "selected", "acceptable", "too_slow", "failed", "skipped"
-}
-
-// WhisperBenchmarkReport contains the full benchmark results from a client.
-type WhisperBenchmarkReport struct {
-	DeviceName    string // GPU/device description from whisper.ProcessorDescription()
-	SelectedModel string
-	Results       []WhisperBenchmarkResult
-}
-
-const ReportWhisperBenchmarkRPC = "SimManager.ReportWhisperBenchmark"
-
-// ReportWhisperBenchmark receives whisper benchmark results from clients and logs them.
-func (sm *SimManager) ReportWhisperBenchmark(report *WhisperBenchmarkReport, _ *struct{}) error {
-	defer sm.lg.CatchAndReportCrash()
-
-	sm.lg.Info("Received whisper benchmark report", slog.Any("report", *report))
-
-	return nil
-}
-
-///////////////////////////////////////////////////////////////////////////
 // STT Log Reporting
 
 // STTLogArgs is what a client reports about a voice transmission when the
-// user allows it: the whisper result that vice acted on, what vice needs to
-// transcribe and decode it again, and its audio.
+// user allows it: the speech recognizer's result that vice acted on, what
+// vice needs to transcribe and decode it again, and its audio.
 type STTLogArgs struct {
-	SessionID             string // Random ID that each run of vice picks, to group its reports
-	Revision              string // log.VCSRevision of the vice that transcribed and decoded the transmission
-	Callsign              string
-	Commands              string
-	WhisperDuration       time.Duration
-	AudioDuration         time.Duration
-	WhisperTranscript     string
-	WhisperPrompt         string
-	WhisperProcessor      string
-	WhisperModel          string
-	WhisperRealtimeFactor float64 // Benchmark result that chose whisper's decoding (autowhisper.Options)
-	ControllerRadioName   string
-	AircraftContext       map[string]stt.Aircraft
-	STTDebugLogs          []string
-	WAV                   []byte // The audio, as a 16 kHz mono 16-bit WAV file
+	SessionID           string // Random ID that each run of vice picks, to group its reports
+	Revision            string // log.VCSRevision of the vice that transcribed and decoded the transmission
+	Callsign            string
+	Commands            string
+	WhisperDuration     time.Duration
+	AudioDuration       time.Duration
+	WhisperTranscript   string
+	RetryTranscript     *string // stt.TestFile.RetryTranscript
+	WhisperProcessor    string
+	WhisperModel        string
+	ControllerRadioName string
+	AircraftContext     map[string]stt.Aircraft
+	STTDebugLogs        []string
+	WAV                 []byte // The audio, as a 16 kHz mono 16-bit WAV file
 }
 
 const ReportSTTLogRPC = "SimManager.ReportSTTLog"

@@ -43,17 +43,18 @@ func TestSTTReportStore(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	retry := "american one twenty three descend and maintain five thousand"
 	args := &STTLogArgs{
-		SessionID:             "session",
-		Revision:              "0ee10edbd",
-		Callsign:              "AAL123",
-		Commands:              "D50",
-		WhisperTranscript:     "american one twenty three descend and maintain five thousand",
-		WhisperModel:          "ggml-small.en-jlvatc-q5_0.bin",
-		ControllerRadioName:   "New York Approach",
-		WhisperRealtimeFactor: 0.04,
-		AircraftContext:       map[string]stt.Aircraft{"American 123": {Callsign: "AAL123"}},
-		WAV:                   testWAV(16000),
+		SessionID:           "session",
+		Revision:            "0ee10edbd",
+		Callsign:            "AAL123",
+		Commands:            "D50",
+		WhisperTranscript:   "american one twenty three descend and maintain",
+		RetryTranscript:     &retry,
+		WhisperModel:        "ggml-rasr-parakeet-v1-q8_0.bin",
+		ControllerRadioName: "New York Approach",
+		AircraftContext:     map[string]stt.Aircraft{"American 123": {Callsign: "AAL123"}},
+		WAV:                 testWAV(16000),
 	}
 	s.Save(args)
 
@@ -74,7 +75,8 @@ func TestSTTReportStore(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if tf.Msg != "STT command" || tf.Transcript != args.WhisperTranscript || tf.Callsign != "AAL123" ||
+	if tf.Msg != "STT command" || tf.Transcript != args.WhisperTranscript || tf.RetryTranscript == nil ||
+		*tf.RetryTranscript != retry || tf.Callsign != "AAL123" ||
 		tf.Command != "D50" || tf.STTAircraft["American 123"].Callsign != "AAL123" {
 		t.Errorf("saved STT command fields %+v do not match the report", tf)
 	}
@@ -87,7 +89,7 @@ func TestSTTReportStore(t *testing.T) {
 	if err := json.Unmarshal(b, &r); err != nil {
 		t.Fatal(err)
 	}
-	if r.SessionID != "session" || r.Revision != "0ee10edbd" || r.ControllerRadioName != "New York Approach" || r.WhisperRealtimeFactor != 0.04 {
+	if r.SessionID != "session" || r.Revision != "0ee10edbd" || r.ControllerRadioName != "New York Approach" {
 		t.Errorf("saved report %+v does not match the report", r)
 	}
 

@@ -91,12 +91,9 @@ type Config struct {
 	UserPTTKey         imgui.Key
 	SelectedMicrophone string
 
-	// Cached whisper model selection from benchmarking
-	WhisperModelName      string  // Selected model filename (e.g., "ggml-small.en.bin")
-	WhisperDeviceID       string  // Device identifier used for benchmarking
-	WhisperBenchmarkIndex int     // Benchmark generation; rebenchmark if code's value is higher
-	WhisperRealtimeFactor float64 // Ratio of transcription time to audio duration (for quality tuning)
-	WhisperGPUDisabled    bool    // Sticky: GPU init failed on a prior run; stay on CPU
+	// WhisperGPUDisabled is set once speech recognition in whisper.cpp
+	// failed on the GPU, so that later runs stay on the CPU.
+	WhisperGPUDisabled bool
 }
 
 // savedSim is the contents of the saved sim file, which is zstd-compressed

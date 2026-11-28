@@ -7,12 +7,9 @@ package client
 import (
 	"errors"
 	"fmt"
-	"maps"
 	"runtime"
-	"slices"
 	"strings"
 	"sync"
-	"sync/atomic"
 	"time"
 
 	whisper "github.com/mmp/vice/autowhisper"
@@ -21,7 +18,6 @@ import (
 	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/sim"
-	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/speech/stt"
 	"github.com/mmp/vice/util"
 	"golang.org/x/sys/cpu"
@@ -350,34 +346,19 @@ func (tm *TransmissionManager) IsPlaying() bool {
 }
 
 ///////////////////////////////////////////////////////////////////////////
-// Whisper integration
+// Speech recognition model
 
-var whisperModel *whisper.Model
-var whisperModelNameAtomic atomic.Value // stores string, for lock-free reads from UI
-var whisperModelErr error
-var whisperModelMu sync.Mutex
-var whisperModelDone chan struct{}
-var whisperModelStarted bool
-var whisperModelStartMu sync.Mutex
-var whisperRealtimeFactor float64 // ratio of transcription time to audio duration from benchmark
+// sttModelFile is the speech recognition model in resources/models: a q8_0
+// ggml conversion of twangodev/rasr-parakeet-v1, a fine-tune of NVIDIA's
+// Parakeet TDT 0.6B v3 for air traffic control speech.
+const sttModelFile = "ggml-rasr-parakeet-v1-q8_0.bin"
 
-// Benchmark status for UI display
-var whisperBenchmarkStatus string
-var whisperBenchmarkStatusMu sync.Mutex
-var whisperIsBenchmarking bool // true only when actually running benchmarks, not just loading cached model
-
-// WhisperBenchmarkIndex is the current benchmark generation. If the stored
-// index in config is less than this, re-benchmarking is triggered. Increment
-// this when benchmark criteria change (e.g., models, thresholds).
-const WhisperBenchmarkIndex = 4
-
-// Callback to save model selection to config
-var whisperSaveCallback func(modelName, deviceID string, benchmarkIndex int, realtimeFactor float64, gpuDisabled bool)
-
-// Benchmark report data to be sent to server
-var whisperBenchmarkReport *server.WhisperBenchmarkReport
-var whisperBenchmarkReportMu sync.Mutex
-var whisperBenchmarkReported bool
+var (
+	sttModel     *whisper.ParakeetModel // set before sttModelDone closes, if the load succeeds
+	sttModelErr  error                  // set before sttModelDone closes
+	sttModelDone = make(chan struct{})
+	sttModelOnce sync.Once
+)
 
 // ErrCPUNotSupported is returned when the CPU doesn't support the required
 // instruction sets for speech-to-text. The shipped binary is built with
@@ -385,15 +366,15 @@ var whisperBenchmarkReported bool
 var ErrCPUNotSupported = errors.New("CPU does not support required instructions for speech-to-text")
 
 // ErrWindowsARM is returned when running on Windows ARM hardware via x86
-// emulation. The whisper library uses AVX/AVX2 instructions that cannot
+// emulation. The speech recognition library uses AVX/AVX2 instructions that cannot
 // be emulated on ARM.
 var ErrWindowsARM = errors.New("Windows on ARM is not supported for speech-to-text")
 
 // checkCPUSupport verifies that the CPU supports the instruction sets
-// required by the whisper library.
+// required by the speech recognition library.
 func checkCPUSupport() error {
 	// Detect x86 binaries running on Windows ARM via emulation. The
-	// whisper library uses AVX/AVX2 SIMD instructions that Windows'
+	// speech recognition library uses AVX/AVX2 SIMD instructions that Windows'
 	// x86-on-ARM emulation cannot handle, causing crashes.
 	if isWindowsARM() {
 		return ErrWindowsARM
@@ -415,97 +396,11 @@ func checkCPUSupport() error {
 	return ErrCPUNotSupported
 }
 
-// GetWhisperModelName returns the name of the currently loaded whisper model.
-// Uses atomic load to avoid blocking the UI thread during whisper inference.
-func GetWhisperModelName() string {
-	if v := whisperModelNameAtomic.Load(); v != nil {
-		return v.(string)
-	}
-	return ""
-}
-
-// GetWhisperModelTiers returns the list of available whisper models, from smallest to largest.
-func GetWhisperModelTiers() []string {
-	return whisperModelTiers
-}
-
-// SelectWhisperModel directly selects a whisper model without benchmarking.
-// This is used when the user manually chooses a model from the settings dropdown.
-func SelectWhisperModel(lg *log.Logger, modelName string,
-	saveCallback func(modelName, deviceID string, benchmarkIndex int, realtimeFactor float64, gpuDisabled bool)) {
-	whisperModelStartMu.Lock()
-	// Close existing model if any
-	whisperModelMu.Lock()
-	if whisperModel != nil {
-		whisperModel.Close()
-		whisperModel = nil
-	}
-	whisperModelNameAtomic.Store("")
-	whisperModelErr = nil
-	whisperRealtimeFactor = 0
-	whisperModelMu.Unlock()
-
-	// Reset state
-	whisperModelStarted = true
-	whisperModelDone = make(chan struct{})
-	whisperSaveCallback = saveCallback
-	whisperModelStartMu.Unlock()
-
-	go func() {
-		defer close(whisperModelDone)
-
-		deviceID := whisper.ProcessorDescription()
-		// Use 0 for realtime factor since we're not benchmarking
-		if err := loadModelDirect(modelName, deviceID, 0, lg); err != nil {
-			whisperModelErr = fmt.Errorf("failed to select whisper model %s: %w", modelName, err)
-		}
-	}()
-}
-
-// IsWhisperBenchmarkDone returns true if the whisper model loading/benchmarking has completed.
-func IsWhisperBenchmarkDone() bool {
-	whisperModelStartMu.Lock()
-	done := whisperModelDone
-	whisperModelStartMu.Unlock()
-	if done == nil {
-		return false
-	}
-	select {
-	case <-done:
-		return true
-	default:
-		return false
-	}
-}
-
-// IsWhisperBenchmarking returns true if we're currently running actual benchmarks
-// (as opposed to just loading a cached model). This is used to determine whether
-// to show the benchmark progress dialog.
-func IsWhisperBenchmarking() bool {
-	whisperBenchmarkStatusMu.Lock()
-	defer whisperBenchmarkStatusMu.Unlock()
-	return whisperIsBenchmarking
-}
-
-// GetWhisperBenchmarkStatus returns the current benchmark status message for UI display.
-func GetWhisperBenchmarkStatus() string {
-	whisperBenchmarkStatusMu.Lock()
-	defer whisperBenchmarkStatusMu.Unlock()
-	return whisperBenchmarkStatus
-}
-
-func setWhisperBenchmarkStatus(lg *log.Logger, status string) {
-	whisperBenchmarkStatusMu.Lock()
-	whisperBenchmarkStatus = status
-	whisperBenchmarkStatusMu.Unlock()
-	lg.Infof("whisper-benchmark: %s", status)
-}
-
-// installWhisperLogForwarder routes whisper.cpp library log messages
+// installSTTLogForwarder routes whisper.cpp library log messages
 // through lg so they end up in vice.slog. The library logs from worker
 // threads; the callback is safe to call concurrently.
-func installWhisperLogForwarder(lg *log.Logger) {
-	whisperLogForwarderOnce.Do(func() {
+func installSTTLogForwarder(lg *log.Logger) {
+	sttLogForwarderOnce.Do(func() {
 		whisper.SetLogCallback(func(level int, text string) {
 			text = strings.TrimRight(text, "\n")
 			if text == "" {
@@ -525,749 +420,97 @@ func installWhisperLogForwarder(lg *log.Logger) {
 	})
 }
 
-var whisperLogForwarderOnce sync.Once
+var sttLogForwarderOnce sync.Once
 
-// ReportWhisperBenchmark sends the benchmark results to the remote server if available.
-// This should be called once the connection manager has established a connection to the
-// remote server. Returns true if the report was sent, false if no report available or
-// already reported.
-func ReportWhisperBenchmark(remoteServer *Server, lg *log.Logger) bool {
-	if remoteServer == nil {
-		return false
-	}
-
-	whisperBenchmarkReportMu.Lock()
-	defer whisperBenchmarkReportMu.Unlock()
-
-	if whisperBenchmarkReport == nil || whisperBenchmarkReported {
-		return false
-	}
-
-	// Send the report asynchronously - we don't need to wait for the response
-	go func() {
-		var reply struct{}
-		err := remoteServer.CallWithTimeout(server.ReportWhisperBenchmarkRPC, whisperBenchmarkReport, &reply)
-		if err != nil {
-			lg.Warnf("Failed to report whisper benchmark: %v", err)
-		} else {
-			lg.Info("Whisper benchmark report sent to server")
-		}
-	}()
-
-	whisperBenchmarkReported = true
-	return true
-}
-
-// ForceWhisperRebenchmark closes the current model and triggers a fresh benchmark.
-// This should be called when the user wants to re-run the benchmark.
-func ForceWhisperRebenchmark(lg *log.Logger, saveCallback func(modelName, deviceID string, benchmarkIndex int, realtimeFactor float64, gpuDisabled bool)) {
-	whisperModelStartMu.Lock()
-	// Close existing model if any
-	whisperModelMu.Lock()
-	if whisperModel != nil {
-		whisperModel.Close()
-		whisperModel = nil
-	}
-	whisperModelNameAtomic.Store("")
-	whisperModelErr = nil
-	whisperRealtimeFactor = 0
-	whisperModelMu.Unlock()
-
-	// Reset state for new benchmark
-	whisperModelStarted = false
-	whisperModelDone = nil
-	whisperModelStartMu.Unlock()
-
-	// Set benchmarking flag early to avoid race with UI check
-	whisperBenchmarkStatusMu.Lock()
-	whisperIsBenchmarking = true
-	whisperBenchmarkStatusMu.Unlock()
-
-	// Start fresh benchmark (pass 0 for cachedBenchmarkIndex to force rebenchmark).
-	// No upload gating needed here: this is user-triggered after vice is running.
-	PreloadWhisperModel(lg, nil, "", "", 0, 0, saveCallback)
-}
-
-// benchmarkModel loads a model, runs warmup passes, then benchmarks it with
-// 1 second of silence. Returns the minimum latency from multiple passes.
-// Multiple passes are needed because GPU performance can vary significantly
-// due to power states, thermal throttling, and system load.
+// PreloadSTTModel loads the speech recognition model in the background so
+// that it is ready when the user first presses PTT. If the model fails to
+// load or run on the GPU, it disables the GPU, calls gpuFailed so that the
+// caller can keep later runs off the GPU, and loads it on the CPU.
 //
-// The model is closed before returning so that benchmarking a series of them
-// never holds two in memory at once; the selected one is loaded again once
-// the series is done.
-func benchmarkModel(lg *log.Logger, modelName string) (int64, error) {
-	setWhisperBenchmarkStatus(lg, fmt.Sprintf("Loading %s...", modelName))
+// uploadDone, when non-nil, must be closed before the model is loaded: a
+// recurring crash in the library would otherwise kill the next run before
+// the prior run's crash report is uploaded.
+func PreloadSTTModel(lg *log.Logger, uploadDone <-chan struct{}, gpuFailed func()) {
+	sttModelOnce.Do(func() {
+		// Route the library's logs into vice.slog so that, if the C++ load
+		// throws or fails, the breadcrumbs leading up to it are preserved.
+		installSTTLogForwarder(lg)
 
-	model, err := whisper.LoadModelFromFile(util.GetResourcePath("models/" + modelName))
-	if err != nil {
-		lg.Warnf("whisper-benchmark: failed to load %s: %v", modelName, err)
-		return 0, err
-	}
-	defer func() {
-		if err := model.Close(); err != nil {
-			lg.Warnf("whisper-benchmark: failed to free %s: %v", modelName, err)
-		}
-	}()
+		go func() {
+			defer close(sttModelDone)
+			defer lg.CatchAndReportCrash()
 
-	var benchMu sync.Mutex
-	samples := make([]int16, audio.InputSampleRate) // 1 second of silence
-
-	// runPass runs a single transcription pass and returns its latency.
-	// A non-nil error means whisper.cpp threw inside the cgo call (typically
-	// a Vulkan allocation failure on a memory-starved GPU); callers should
-	// treat this as a benchmark failure so runBenchmark falls back to CPU.
-	runPass := func() (int64, error) {
-		start := time.Now()
-		t := whisper.NewTranscriber(model, &benchMu, whisper.Options{Language: "en"})
-		t.AddSamples(samples)
-		if _, _, err := t.Stop(); err != nil {
-			return 0, err
-		}
-		return time.Since(start).Milliseconds(), nil
-	}
-
-	// Warmup passes to trigger shader compilation, memory allocation,
-	// and bring GPU up to full power state.
-	setWhisperBenchmarkStatus(lg, fmt.Sprintf("Warming up %s...", modelName))
-	for i := range 2 {
-		if _, err := runPass(); err != nil {
-			lg.Warnf("whisper-benchmark: %s warmup pass %d failed: %v", modelName, i+1, err)
-			return 0, err
-		}
-	}
-
-	// Benchmark passes - take the minimum (best case) latency.
-	// The minimum represents true performance without interference from
-	// transient system issues like background processes or thermal throttling.
-	const numPasses = 3
-	setWhisperBenchmarkStatus(lg, fmt.Sprintf("Benchmarking %s...", modelName))
-	var minLatency int64 = -1
-	for i := range numPasses {
-		lat, err := runPass()
-		if err != nil {
-			lg.Warnf("whisper-benchmark: %s pass %d failed: %v", modelName, i+1, err)
-			return 0, err
-		}
-		lg.Infof("whisper-benchmark: %s pass %d: %dms", modelName, i+1, lat)
-		if minLatency < 0 || lat < minLatency {
-			minLatency = lat
-		}
-	}
-
-	setWhisperBenchmarkStatus(lg, fmt.Sprintf("%s: %dms (best of %d)", modelName, minLatency, numPasses))
-	return minLatency, nil
-}
-
-// Model size tiers for progressive benchmarking (smallest to largest)
-var whisperModelTiers = []string{
-	"ggml-base.en-jlvatc-q5_0.bin",
-	"ggml-small.en-jlvatc-q5_0.bin",
-	"ggml-medium.en-jlvatc-q5_0.bin",
-}
-
-// PreloadWhisperModel loads the whisper model in the background so it's
-// ready when PTT is first pressed. This avoids blocking the UI.
-//
-// If cachedModelName and cachedDeviceID match the current device and the
-// cachedBenchmarkIndex matches the current WhisperBenchmarkIndex, the cached
-// model is loaded directly without benchmarking. Otherwise, a full benchmark
-// is performed.
-//
-// The saveCallback is called when a model is selected (after benchmarking)
-// to allow saving the selection to config.
-//
-// If uploadDone is non-nil, the background goroutine blocks on it
-// before doing any cgo work. This gates the model load on a prior
-// run's crash-stderr file finishing upload: a recurring init-time
-// crash inside whisper would otherwise kill us before the report is
-// shipped, stranding it forever.
-func PreloadWhisperModel(lg *log.Logger, uploadDone <-chan struct{},
-	cachedModelName, cachedDeviceID string, cachedBenchmarkIndex int,
-	cachedRealtimeFactor float64, saveCallback func(modelName, deviceID string, benchmarkIndex int, realtimeFactor float64, gpuDisabled bool)) {
-	whisperModelStartMu.Lock()
-	if whisperModelStarted {
-		whisperModelStartMu.Unlock()
-		return
-	}
-	whisperModelStarted = true
-	whisperModelDone = make(chan struct{})
-	whisperSaveCallback = saveCallback
-	whisperModelStartMu.Unlock()
-
-	// Route whisper.cpp library logs into vice.slog so that, if the C++
-	// load throws or fails, the breadcrumbs leading up to it are
-	// preserved.
-	installWhisperLogForwarder(lg)
-
-	go func() {
-		defer close(whisperModelDone)
-		defer lg.CatchAndReportCrash()
-
-		// Clear the benchmarking flag on every exit path: the early returns
-		// below never set it, but ForceWhisperRebenchmark sets it before
-		// starting us, and leaving it stranded true permanently hangs the
-		// benchmark progress dialogs.
-		defer func() {
-			whisperBenchmarkStatusMu.Lock()
-			whisperIsBenchmarking = false
-			whisperBenchmarkStatusMu.Unlock()
-		}()
-
-		if uploadDone != nil {
-			// Only show the wait status if we'd actually block; a
-			// closed channel receives instantly so the common
-			// "nothing to upload" case stays silent.
-			select {
-			case <-uploadDone:
-			default:
-				setWhisperBenchmarkStatus(lg, "Uploading crash report from prior run...")
+			if uploadDone != nil {
 				<-uploadDone
 			}
-		}
-
-		setWhisperBenchmarkStatus(lg, "Checking CPU compatibility...")
-
-		// Check CPU compatibility before attempting to load.
-		if err := checkCPUSupport(); err != nil {
-			whisperModelErr = err
-			lg.Warnf("Speech-to-text unavailable: %v", whisperModelErr)
-			setWhisperBenchmarkStatus(lg, "CPU not supported")
-			return
-		}
-
-		currentDeviceID := whisper.ProcessorDescription()
-
-		// If no GPU available (Windows/Linux without Vulkan), just use smallest model.
-		// On macOS, Metal is always available and handled by whisper.cpp internally.
-		if runtime.GOOS != "darwin" && !whisper.GPUEnabled() {
-			modelName := whisperModelTiers[0]
-			setWhisperBenchmarkStatus(lg, "No GPU available, using "+modelName)
-			lg.Infof("No GPU available, using whisper model %s", modelName)
-			if err := loadModelDirect(modelName, currentDeviceID, 0, lg); err != nil {
-				whisperModelErr = fmt.Errorf("failed to load fallback whisper model %s: %w", modelName, err)
-				setWhisperBenchmarkStatus(lg, "Failed to load model")
-			}
-			return
-		}
-
-		// Check if we can use the cached model
-		if cachedModelName != "" && cachedDeviceID == currentDeviceID && cachedBenchmarkIndex >= WhisperBenchmarkIndex {
-			setWhisperBenchmarkStatus(lg, fmt.Sprintf("Using cached model: %s", cachedModelName))
-			lg.Infof("Using cached whisper model: %s (device: %s)", cachedModelName, currentDeviceID)
-			if err := loadModelDirect(cachedModelName, currentDeviceID, cachedRealtimeFactor, lg); err == nil {
+			if err := checkCPUSupport(); err != nil {
+				sttModelErr = err
+				lg.Warnf("Speech-to-text unavailable: %v", err)
 				return
-			} else {
-				lg.Infof("whisper-benchmark: cached model %q failed to load (%v) - re-benchmarking",
-					cachedModelName, err)
 			}
-		} else if cachedModelName != "" {
-			if cachedDeviceID != currentDeviceID {
-				lg.Infof("whisper-benchmark: device changed: was %q, now %q - re-benchmarking",
-					cachedDeviceID, currentDeviceID)
-			} else if cachedBenchmarkIndex < WhisperBenchmarkIndex {
-				lg.Infof("whisper-benchmark: criteria changed (index %d -> %d) - re-benchmarking",
-					cachedBenchmarkIndex, WhisperBenchmarkIndex)
+
+			sttModel, sttModelErr = loadSTTModel(lg)
+			if sttModelErr != nil && whisper.GPUEnabled() {
+				// A failed GPU init can leave the Vulkan backend
+				// half-initialized, so the GPU is not tried again.
+				lg.Warnf("Speech recognition failed on the GPU (%v); using the CPU", sttModelErr)
+				whisper.DisableGPU()
+				gpuFailed()
+				sttModel, sttModelErr = loadSTTModel(lg)
 			}
-		}
-
-		// GPU is available - benchmark models progressively
-		whisperBenchmarkStatusMu.Lock()
-		whisperIsBenchmarking = true
-		whisperBenchmarkStatusMu.Unlock()
-
-		runBenchmark(lg, currentDeviceID)
-	}()
+			if sttModelErr != nil {
+				lg.Errorf("Speech-to-text unavailable: %v", sttModelErr)
+			}
+		}()
+	})
 }
 
-// loadModelDirect loads a model without benchmarking (used for cached or no-GPU case).
-func loadModelDirect(modelName, deviceID string, cachedRealtimeFactor float64, lg *log.Logger) error {
-	modelPath := "models/" + modelName
-	if !util.ResourceExists(modelPath) {
-		err := fmt.Errorf("whisper model %q not found", modelName)
-		lg.Warnf("%v", err)
-		return err
+// loadSTTModel loads the speech recognition model and runs it once: some
+// GPUs fail only when the model first runs on them.
+func loadSTTModel(lg *log.Logger) (*whisper.ParakeetModel, error) {
+	path := "models/" + sttModelFile
+	if !util.ResourceExists(path) {
+		return nil, fmt.Errorf("speech recognition model %q not found", sttModelFile)
 	}
-	whisperModelMu.Lock()
-	var err error
-	whisperModel, err = whisper.LoadModelFromFile(util.GetResourcePath(modelPath))
+	m, err := whisper.LoadParakeetModel(util.GetResourcePath(path))
 	if err != nil {
-		lg.Errorf("Failed to load whisper model: %v", err)
-		whisperModelMu.Unlock()
-		setWhisperBenchmarkStatus(lg, "Failed to load model")
-		return err
+		return nil, err
 	}
-	whisperModelNameAtomic.Store(modelName)
-	whisperModelErr = nil
-	whisperRealtimeFactor = cachedRealtimeFactor
-	whisperModelMu.Unlock()
-
-	// Warmup pass. If whisper.cpp throws in the GPU backend (e.g. Vulkan
-	// allocation failure on a memory-starved IGP), the safe wrapper turns
-	// the throw into an error here rather than crashing the process. Treat
-	// it like a benchmark failure: drop the model, disable the GPU, and
-	// return an error so the caller can decide whether to retry or fail.
-	setWhisperBenchmarkStatus(lg, fmt.Sprintf("Warming up %s...", modelName))
-	warmupT := whisper.NewTranscriber(whisperModel, &whisperModelMu, whisper.Options{Language: "en"})
-	warmupT.AddSamples(make([]int16, audio.InputSampleRate)) // 1 second
-	if _, _, err := warmupT.Stop(); err != nil {
-		lg.Warnf("Whisper warmup failed for %s: %v - disabling GPU", modelName, err)
-		whisperModelMu.Lock()
-		if whisperModel != nil {
-			if err := whisperModel.Close(); err != nil {
-				lg.Warnf("Whisper: failed to free %s: %v", modelName, err)
-			}
-			whisperModel = nil
+	start := time.Now()
+	if _, err := m.Transcribe(make([]float32, audio.InputSampleRate)); err != nil {
+		if cerr := m.Close(); cerr != nil {
+			lg.Warnf("Speech recognition: failed to free %s: %v", sttModelFile, cerr)
 		}
-		whisperModelNameAtomic.Store("")
-		whisperRealtimeFactor = 0
-		whisperModelMu.Unlock()
-		if whisper.GPUEnabled() {
-			whisper.DisableGPU()
-		}
-		setWhisperBenchmarkStatus(lg, "Failed to warm up model")
-		return fmt.Errorf("warm up whisper model %s: %w", modelName, err)
+		return nil, fmt.Errorf("warm up %s: %w", sttModelFile, err)
 	}
-
-	setWhisperBenchmarkStatus(lg, fmt.Sprintf("Selected: %s", modelName))
-	lg.Infof("Whisper model loaded: %s (realtimeFactor=%.3f)", modelName, cachedRealtimeFactor)
-
-	// Save to config if callback provided
-	if whisperSaveCallback != nil {
-		whisperSaveCallback(modelName, deviceID, WhisperBenchmarkIndex, cachedRealtimeFactor, !whisper.GPUEnabled())
-	}
-	return nil
+	lg.Infof("Speech recognition model %s loaded on %s; a second of silence took %s", sttModelFile,
+		whisper.ProcessorDescription(), time.Since(start))
+	return m, nil
 }
 
-// runBenchmark performs the full progressive benchmark to select the best model
-func runBenchmark(lg *log.Logger, deviceID string) {
-	setWhisperBenchmarkStatus(lg, "Starting benchmark (GPU available)")
-	lg.Info("Starting whisper model benchmark")
-
-	// Relaxed thresholds to favor larger models (better accuracy).
-	// With Whisper's fixed encoder time (~60-80% of total), a 1s benchmark with
-	// 450ms threshold gives ~1.2x safety factor for real 3s commands.
-	// Real 3s command: ~450 * 1.2 = ~540ms, acceptable for most use cases.
-	const (
-		continueThresholdMs = 300 // <300ms: fast enough, try larger model
-		acceptThresholdMs   = 450 // Must process 1s of speech in <450ms to be usable
-	)
-
-	var selectedName string
-	var selectedLatency int64
-
-	// Track all results for final summary
-	type benchResult struct {
-		name    string
-		latency int64
-		status  string
-	}
-	var allResults []benchResult
-
-	// Progressively benchmark models from smallest to largest
-	gpuFailed := false
-	for _, modelName := range whisperModelTiers {
-		latencyMs, err := benchmarkModel(lg, modelName)
-		if err != nil {
-			// A failed GPU init can leave whisper.cpp's Vulkan backend in a
-			// half-initialized state: the next init then crashes inside C with
-			// PC=0x0. Disable GPU and stop iterating; we'll retry the smallest
-			// model below in CPU mode.
-			lg.Warnf("whisper-benchmark: %s failed (%v) - disabling GPU and falling back to CPU", modelName, err)
-			whisper.DisableGPU()
-			gpuFailed = true
-			break
-		}
-		allResults = append(allResults, benchResult{modelName, latencyMs, ""})
-
-		if latencyMs > acceptThresholdMs {
-			// Too slow - can't use this model
-			if selectedName != "" {
-				// We have a faster model from a previous iteration; use it
-				lg.Infof("Whisper: %s too slow (%dms), using previous selection", modelName, latencyMs)
-			} else {
-				// Even the smallest model is too slow; use it anyway as a
-				// fallback so that STT is available (albeit with higher latency).
-				lg.Warnf("Whisper: even smallest model is slow (%dms), using as fallback", latencyMs)
-				selectedName = modelName
-				selectedLatency = latencyMs
-			}
-			break
-		}
-
-		// This model is acceptable - update selection
-		selectedName = modelName
-		selectedLatency = latencyMs
-
-		if latencyMs > continueThresholdMs {
-			// Acceptable but not fast (300-450ms) - stop here
-			lg.Infof("whisper-benchmark: %s acceptable (%dms), stopping", modelName, latencyMs)
-			break
-		}
-
-		// Fast enough (<300ms) - continue to try larger model
-		lg.Infof("whisper-benchmark: %s fast (%dms), trying larger", modelName, latencyMs)
-	}
-
-	// Check if we found any usable model
-	if selectedName == "" {
-		if gpuFailed {
-			// GPU init failed; try the smallest model on CPU so STT is at
-			// least available (albeit slow). loadModelDirect uses the
-			// already-disabled gpuEnabled flag and will save the cache with
-			// gpuDisabled=true so the next launch skips the GPU entirely.
-			modelName := whisperModelTiers[0]
-			setWhisperBenchmarkStatus(lg, "GPU failed; falling back to "+modelName+" on CPU")
-			lg.Infof("whisper-benchmark: GPU init failed; loading %s on CPU", modelName)
-			if err := loadModelDirect(modelName, deviceID, 0, lg); err == nil {
-				return
-			} else {
-				lg.Warnf("whisper-benchmark: CPU fallback failed for %s: %v", modelName, err)
-			}
-		}
-		whisperModelErr = errors.New("all whisper models failed to load")
-		lg.Error("No whisper model could be loaded")
-		setWhisperBenchmarkStatus(lg, "No model available")
-		return
-	}
-
-	// Calculate realtime factor: ratio of transcription time to audio duration
-	// Used to enable quality features (beam search) on fast hardware
-	realtimeFactor := float64(selectedLatency) / 1000.0 // latency for 1s audio
-
-	// Build report for server and log a summary.
-	lg.Info("whisper-benchmark: === Results Summary ===")
-	var reportResults []server.WhisperBenchmarkResult
-	for i := range allResults {
-		r := &allResults[i]
-		if r.latency <= continueThresholdMs {
-			r.status = "FAST"
-		} else if r.latency <= acceptThresholdMs {
-			r.status = "OK"
-		} else {
-			r.status = "SLOW"
-		}
-		marker := ""
-		status := r.status
-		if r.name == selectedName {
-			marker = " <-- SELECTED"
-			status = "selected"
-		}
-		lg.Infof("whisper-benchmark:   %s: %dms [%s]%s", r.name, r.latency, r.status, marker)
-		reportResults = append(reportResults, server.WhisperBenchmarkResult{
-			ModelName: r.name,
-			LatencyMs: r.latency,
-			Status:    status,
-		})
-	}
-	lg.Infof("whisper-benchmark: realtime factor: %.3f (%.1fx realtime)", realtimeFactor, 1.0/realtimeFactor)
-
-	// Store benchmark report for later sending to server
-	whisperBenchmarkReportMu.Lock()
-	whisperBenchmarkReport = &server.WhisperBenchmarkReport{
-		DeviceName:    deviceID,
-		SelectedModel: selectedName,
-		Results:       reportResults,
-	}
-	whisperBenchmarkReported = false // Allow reporting this new benchmark
-	whisperBenchmarkReportMu.Unlock()
-
-	lg.Infof("Whisper model selected: %s (%dms, realtimeFactor=%.3f)", selectedName, selectedLatency, realtimeFactor)
-
-	if err := loadModelDirect(selectedName, deviceID, realtimeFactor, lg); err != nil {
-		whisperModelErr = err
-		lg.Errorf("Failed to load selected whisper model %s: %v", selectedName, err)
-	}
+// STTModelError waits for the speech recognition model to finish loading
+// and returns the error that kept it from loading, if any.
+func STTModelError() error {
+	<-sttModelDone
+	return sttModelErr
 }
 
-// WhisperModelError waits for the whisper model to finish loading and returns
-// any error that occurred. Returns nil if the model loaded successfully.
-// This can be used to check if STT is available and show an error dialog if not.
-func WhisperModelError() error {
-	<-whisperModelDone
-	return whisperModelErr
-}
-
-// GetWhisperModelError returns the model loading error without blocking.
-// Returns nil if benchmarking is still in progress or if no error occurred.
-func GetWhisperModelError() error {
-	if !IsWhisperBenchmarkDone() {
-		return nil
+// IsSTTModelLoading reports whether the speech recognition model is still
+// loading. It does not block.
+func IsSTTModelLoading() bool {
+	select {
+	case <-sttModelDone:
+		return false
+	default:
+		return true
 	}
-	return whisperModelErr
 }
 
 // IsSTTAvailable returns true if speech-to-text is available or still
-// loading. Returns false only once benchmarking has completed with an
-// error (e.g. unsupported CPU). Non-blocking; safe to call from the UI.
+// loading. It returns false only once the load has failed (e.g., on an
+// unsupported CPU). It does not block, so it is safe to call from the UI.
 func IsSTTAvailable() bool {
-	return GetWhisperModelError() == nil
-}
-
-// whisperPromptTokenLimit is whisper.cpp's cap on the initial prompt: with no rolling context it
-// keeps the last max_prompt_ctx-1 = n_text_ctx/2-1 = 223 tokens and silently drops the start.
-// (whisper.cpp/src/whisper.cpp:6919 and 7117-7120.)
-const whisperPromptTokenLimit = 223
-
-func makeWhisperPrompt(state SimState) string {
-	// Since whisper truncates an over-long initial prompt by dropping tokens from its start, we'll
-	// first assemble the prompt in decreasing order of importance and then reverse it before
-	// returning it so that the most important items then sit at the end, where they survive
-	// truncation.
-	//
-	// Fix names outrank callsign telephony: they are invented words that whisper has no chance of
-	// spelling without being primed, whereas a garbled airline name is still within reach of the
-	// callsign matcher's phonetic scoring.
-	var promptParts []string
-
-	// Include the aircraft on the user's frequency—the ones the user may be talking to—matching
-	// the set that BuildAircraftContext gives the command parser. (Not the tracks the user owns: a
-	// handed-off aircraft stays on the user's frequency until its comms are transferred, and
-	// conversely.)
-	onFrequencyTracks := maps.Collect(util.FilterSeq2(maps.All(state.Tracks),
-		func(_ av.ADSBCallsign, trk *sim.Track) bool {
-			return state.UserControlsPosition(trk.ControllerFrequency)
-		}))
-
-	// Deduplicate fixes across aircraft and approaches; each addFix call appends the fix's
-	// telephony to the prompt only if the fix hasn't been added already.
-	seenFixes := make(map[string]struct{})
-	addFix := func(fix string) {
-		if _, ok := seenFixes[fix]; !ok {
-			seenFixes[fix] = struct{}{}
-			promptParts = append(promptParts, speech.GetFixTelephony(fix))
-		}
-	}
-
-	// approachEntryFixes returns the fixes from the approach's entry legs: everything up to but
-	// not including the FAF.
-	approachEntryFixes := func(appr *av.Approach) []string {
-		var fixes []string
-		for _, wps := range appr.Waypoints {
-			for _, wp := range wps {
-				if wp.FAF() {
-					break
-				}
-				if av.IsNamedFix(wp.Fix) {
-					fixes = append(fixes, wp.Fix)
-				}
-			}
-		}
-		return fixes
-	}
-
-	// Take the arrival airport plus up to this many route fixes from each aircraft's candidate
-	// fixes; the rest of them may be poorly transcribed but can still be handled by fuzzy
-	// matching in the command parser.
-	const maxRouteFixesPerAircraft = 5
-
-	// Collect each aircraft's fixes before emitting any of them so that they can be emitted rank
-	// by rank across aircraft: if the prompt is then truncated, each aircraft loses its farthest
-	// fixes rather than one aircraft losing all of them.
-	var routeFixes [][]string
-	for _, trk := range util.SortedMap(onFrequencyTracks) {
-		// A locally-arriving aircraft's arrival airport is always included; beyond it, take the
-		// first (nearest) route fixes up to the limit. Other airports are skipped: the departure
-		// airport is behind the aircraft and a non-local destination is far away, so neither
-		// will be spoken.
-		_, localArrival := state.Airports[trk.ArrivalAirport]
-		var fixes []string
-		nRouteFixes := 0
-		for _, fix := range trk.Fixes {
-			if fix == string(trk.ArrivalAirport) || fix == string(trk.DepartureAirport) {
-				if localArrival && fix == string(trk.ArrivalAirport) {
-					fixes = append(fixes, fix)
-				}
-			} else if nRouteFixes < maxRouteFixesPerAircraft {
-				fixes = append(fixes, fix)
-				nRouteFixes++
-			}
-		}
-
-		// For an assigned approach, always include its entry leg fixes,
-		// without counting them against the cap.
-		if trk.Approach != "" {
-			if ap, ok := state.Airports[trk.ArrivalAirport]; ok {
-				for _, appr := range ap.Approaches {
-					if appr.FullName == trk.Approach {
-						fixes = append(fixes, approachEntryFixes(appr)...)
-						break
-					}
-				}
-			}
-		}
-
-		routeFixes = append(routeFixes, fixes)
-	}
-
-	maxFixes := util.ReduceMax(slices.Values(routeFixes), 0, func(fixes []string) int { return len(fixes) })
-	for rank := range maxFixes {
-		for _, fixes := range routeFixes {
-			if rank < len(fixes) {
-				addFix(fixes[rank])
-			}
-		}
-	}
-
-	// The names of the reporting points ahead of aircraft expecting a charted visual approach, in
-	// case the controller calls one; like fix names, whisper is unlikely to spell them unprimed.
-	seenReportingPoints := make(map[string]struct{})
-	for _, trk := range util.SortedMap(onFrequencyTracks) {
-		for _, rp := range trk.ReportingPoints {
-			for _, name := range rp.Names {
-				if _, ok := seenReportingPoints[name]; !ok {
-					seenReportingPoints[name] = struct{}{}
-					promptParts = append(promptParts, name)
-				}
-			}
-		}
-	}
-
-	for _, trk := range util.SortedMap(onFrequencyTracks) {
-		callsign := string(trk.ADSBCallsign)
-		tele := speech.GetCallsignSpoken(callsign, trk.CWTCategory)
-		promptParts = append(promptParts, tele)
-
-		// For GA callsigns (N-prefix), also add type+trailing3 variants
-		if strings.HasPrefix(callsign, "N") && trk.FlightPlan != nil && trk.FlightPlan.AircraftType != "" {
-			typePronunciations := speech.GetACTypePronunciations(trk.FlightPlan.AircraftType)
-			if len(typePronunciations) > 0 {
-				trailing3 := speech.GetTrailing3Spoken(callsign)
-				if trailing3 != "" {
-					// Only use pronunciations without numbers to avoid callsign confusion
-					for _, typeSpoken := range typePronunciations {
-						if !strings.ContainsAny(typeSpoken, "0123456789") {
-							promptParts = append(promptParts, typeSpoken+" "+trailing3)
-						}
-					}
-				}
-			}
-		}
-	}
-
-	// Next, the approaches. Their names repeat both the approach type and the runway (e.g.,
-	// "I L S runway two two left", "r-nav x-ray runway two two left"), so rather than including
-	// each full name, collect their spoken components and include each of those just once.
-	seenApprComponent := make(map[string]struct{})
-	var apprTypes, apprRunways []string
-	addApproachComponents := func(name string) {
-		types, runway := speech.ApproachTelephonyComponents(name)
-		for _, ty := range types {
-			if _, ok := seenApprComponent[ty]; !ok {
-				seenApprComponent[ty] = struct{}{}
-				apprTypes = append(apprTypes, ty)
-			}
-		}
-		if runway != "" {
-			if _, ok := seenApprComponent[runway]; !ok {
-				seenApprComponent[runway] = struct{}{}
-				apprRunways = append(apprRunways, runway)
-			}
-		}
-	}
-
-	assignedApproaches := make(map[string]struct{})
-	for _, trk := range util.SortedMap(onFrequencyTracks) {
-		if trk.Approach != "" {
-			assignedApproaches[trk.Approach] = struct{}{}
-		}
-	}
-	for _, appr := range util.SortedMapKeys(assignedApproaches) {
-		addApproachComponents(appr)
-	}
-
-	// Collect active approaches and their entry leg fixes, though only for airports that
-	// on-frequency aircraft are arriving at; the approach vocabulary is useless otherwise.
-	arrivalAirports := make(map[av.ICAOAirportCode]struct{})
-	for _, trk := range onFrequencyTracks {
-		arrivalAirports[trk.ArrivalAirport] = struct{}{}
-	}
-	activeApproaches := make(map[string]struct{})
-	var apprFixes []string
-	for _, ar := range state.ArrivalRunways {
-		if _, ok := arrivalAirports[ar.Airport]; !ok {
-			continue
-		}
-		if ap, ok := state.Airports[ar.Airport]; ok {
-			for _, appr := range ap.Approaches {
-				if appr.Runway == ar.Runway.Base() {
-					activeApproaches[appr.FullName] = struct{}{}
-					apprFixes = append(apprFixes, approachEntryFixes(appr)...)
-				}
-			}
-		}
-	}
-	for _, appr := range util.SortedMapKeys(activeApproaches) {
-		if _, assigned := assignedApproaches[appr]; !assigned {
-			addApproachComponents(appr)
-		}
-	}
-	promptParts = append(promptParts, apprTypes...)
-	if len(apprRunways) > 0 {
-		promptParts = append(promptParts, "runway")
-		promptParts = append(promptParts, apprRunways...)
-	}
-	for _, fix := range apprFixes {
-		addFix(fix)
-	}
-
-	// Include SIDs and STARs only when an on-frequency aircraft is flying them.
-	activeSIDs := make(map[string]struct{})
-	activeSTARs := make(map[string]struct{})
-	for _, trk := range onFrequencyTracks {
-		if trk.SID != "" {
-			activeSIDs[trk.SID] = struct{}{}
-		}
-		if trk.STAR != "" {
-			activeSTARs[trk.STAR] = struct{}{}
-		}
-	}
-	for _, sid := range util.SortedMapKeys(activeSIDs) {
-		promptParts = append(promptParts, speech.GetSIDTelephony(sid))
-	}
-	for _, star := range util.SortedMapKeys(activeSTARs) {
-		promptParts = append(promptParts, speech.GetSTARTelephony(star))
-	}
-
-	// Add ATIS letters, but only for the airports that on-frequency aircraft are landing at.
-	atisLetters := make(map[string]struct{})
-	for _, trk := range onFrequencyTracks {
-		if nato, ok := speech.NATOPhonetic[state.ATISLetter[trk.ArrivalAirport]]; ok {
-			atisLetters[nato] = struct{}{}
-		}
-	}
-	if len(atisLetters) > 0 {
-		promptParts = append(promptParts, "information")
-		promptParts = append(promptParts, util.SortedMapKeys(atisLetters)...)
-	}
-
-	// Common command phrases are the least important: the models we use are trained on ATC speech,
-	// so these mostly serve as a gentle bias and are the first to go if the prompt is over the
-	// token limit.
-	promptParts = append(promptParts,
-		// "niner" leads: whisper renders it as words that sound nothing like a digit
-		// ("minor", "manner"), which the decoder cannot recover without priming.
-		"niner",
-		"climb and maintain", "descend and maintain", "maintain", "direct", "cleared direct",
-		"turn left", "turn right", "fly heading", "proceed direct", "expect the",
-		"reduce speed to", "maintain maximum forward speed", "contact tower",
-		"expect", "vectors", "squawk", "ident", "altimeter", "radar contact",
-		"reduce to final approach speed", "miles from", "established", "cleared",
-		"until established", "on the localizer", "flight level",
-		"cleared straight-in", "climb via", "descend via", "arrival",
-		"expedite climb", "expedite descent", "good rate",
-		"hold", "as published", "radial inbound", "minute legs", "left turns", "right turns",
-		"expect further clearance", "mach", "say mach", "maintain mach",
-		"field in sight", "airport in sight", "visual approach",
-		"the field is at your", "the airport is at your",
-		"caution wake turbulence", "maintain visual separation", "landing the parallel",
-	)
-
-	slices.Reverse(promptParts)
-	// Whisper reads the prompt as the text just before the transmission. Without the period,
-	// it sometimes continues the last item with a number ("Score" then "six"), and the
-	// transcript turns into a loop of digits.
-	return strings.Join(promptParts, ", ") + "."
+	return IsSTTModelLoading() || sttModelErr == nil
 }
 
 // postSTTEvent posts an STTCommandEvent to the event stream.
@@ -1290,49 +533,22 @@ func (c *ControlClient) GetAndClearPTTReleaseTime() time.Time {
 	return t
 }
 
-// streamingSTT holds state for a transcription session.
+// streamingSTT collects the audio of a transmission while PTT is held.
 type streamingSTT struct {
-	transcriber    *whisper.Transcriber
-	state          SimState // Snapshot of state at start of streaming
-	prompt         string   // Initial prompt given to whisper, logged with the transcript
-	realtimeFactor float64  // Benchmark result that chose whisper's decoding, reported with the transcript
+	mu      sync.Mutex
+	samples []float32 // 16 kHz mono
 }
 
 // StartStreamingSTT begins a transcription session.
 // Audio samples can be fed via FeedAudioToStreaming.
 // Call StopStreamingSTT to end the session and process the result.
 func (c *ControlClient) StartStreamingSTT(lg *log.Logger) error {
-	// Wait for initial model load to complete
-	<-whisperModelDone
-	if whisperModelErr != nil {
-		return fmt.Errorf("whisper model load: %w", whisperModelErr)
+	if err := STTModelError(); err != nil {
+		return fmt.Errorf("speech recognition model load: %w", err)
 	}
-
-	// Snapshot state for prompt construction
-	state := c.State
-
-	prompt := makeWhisperPrompt(state)
-	lg.Debugf("whisper initial prompt: %s", prompt)
-	// Rough token estimate: whisper BPE tokens average ~4 characters.
-	if estTokens := len(prompt) / 4; estTokens > whisperPromptTokenLimit {
-		lg.Warnf("whisper initial prompt is an estimated %d tokens, over the %d limit; whisper will drop its lower-priority start",
-			estTokens, whisperPromptTokenLimit)
-	}
-
-	rtf := whisperRealtimeFactor
-	st := whisper.NewTranscriber(whisperModel, &whisperModelMu, whisper.Options{
-		Language:       "en",
-		InitialPrompt:  prompt,
-		RealtimeFactor: rtf,
-	})
 
 	c.mu.Lock()
-	c.streamingSTT = &streamingSTT{
-		transcriber:    st,
-		state:          state,
-		prompt:         prompt,
-		realtimeFactor: rtf,
-	}
+	c.streamingSTT = &streamingSTT{}
 	// Hold speech playback during recording/processing
 	c.sttActive = true
 	c.transmissions.Hold()
@@ -1372,21 +588,10 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 	go func() {
 		defer lg.CatchAndReportCrash()
 
-		// Get final transcription from whisper
-		finalText, audioDuration, audio, sttErr := sttSession.transcriber.StopWithAudio()
-		whisperDuration := time.Since(pttReleaseTime)
-
-		if sttErr != nil {
-			lg.Warnf("Whisper transcription failed in %v: %v", whisperDuration, sttErr)
-		} else {
-			lg.Infof("Whisper transcription completed in %v: %q", whisperDuration, finalText)
-		}
-
-		c.mu.Lock()
-		c.LastWhisperDurationMs = whisperDuration.Milliseconds()
-		c.LastTranscription = finalText
-
-		c.mu.Unlock()
+		sttSession.mu.Lock()
+		samples := sttSession.samples
+		sttSession.mu.Unlock()
+		audioDuration := time.Duration(len(samples)) * time.Second / audio.InputSampleRate
 
 		// Build aircraft context before decoding
 		aircraftCtx := c.sttTranscriber.BuildAircraftContext(&c.State.UserState, c.State.UserTCW)
@@ -1399,45 +604,47 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 		}
 
 		// If the user allows reports, every transmission is reported,
-		// including those in which whisper heard nothing. The deferred
-		// call sends the report with the command that vice decoded.
+		// including those in which the recognizer heard nothing. The
+		// deferred call sends the report with the command that vice decoded.
 		report := &server.STTLogArgs{
-			WhisperDuration:       whisperDuration,
-			AudioDuration:         audioDuration,
-			WhisperTranscript:     finalText,
-			WhisperPrompt:         sttSession.prompt,
-			WhisperProcessor:      whisper.ProcessorDescription(),
-			WhisperModel:          GetWhisperModelName(),
-			WhisperRealtimeFactor: sttSession.realtimeFactor,
-			ControllerRadioName:   controllerRadioName,
-			AircraftContext:       aircraftCtx,
+			AudioDuration:       audioDuration,
+			WhisperProcessor:    whisper.ProcessorDescription(),
+			WhisperModel:        sttModelFile,
+			ControllerRadioName: controllerRadioName,
+			AircraftContext:     aircraftCtx,
 		}
-		defer c.reportSTT(report, audio)
+		defer c.reportSTT(report, samples)
 
-		if finalText == "" || finalText == "[BLANK_AUDIO]" {
+		firstText, err := sttModel.Transcribe(samples)
+		report.WhisperTranscript = firstText
+		if err != nil {
+			lg.Warnf("Transcription failed in %v: %v", time.Since(pttReleaseTime), err)
 			c.transmissions.Unhold()
-			if audioDuration >= 2*time.Second {
-				c.transmissions.HoldForRetransmit()
-			}
 			c.postSTTEvent("", "", "")
 			return
 		}
+		lg.Infof("Transcription completed in %v: %q", time.Since(pttReleaseTime), firstText)
 
-		// Start capturing debug logs
 		stt.StartCapture()
-
-		// Decode transcript locally using current state
-		decoded, err := c.sttTranscriber.DecodeTranscript(aircraftCtx, finalText, controllerRadioName)
-
-		// Stop capturing and get debug logs
+		rd, err := c.sttTranscriber.DecodeWithRetry(aircraftCtx, firstText, controllerRadioName, func() (string, error) {
+			text, err := sttModel.TranscribePadded(samples)
+			report.RetryTranscript = &text
+			return text, err
+		})
 		report.STTDebugLogs = stt.StopCapture()
+		finalText, decoded := rd.Transcript, rd.Decoded
+
+		c.mu.Lock()
+		c.LastWhisperDurationMs = time.Since(pttReleaseTime).Milliseconds()
+		c.LastTranscription = finalText
+		c.mu.Unlock()
 
 		totalDuration := time.Since(pttReleaseTime)
 		report.WhisperDuration = totalDuration
 		timingStr := fmt.Sprintf("%.0fms", float64(totalDuration.Microseconds())/1000)
 
 		if err != nil {
-			lg.Infof("STT decode error: %v", err)
+			lg.Infof("STT error: %v", err)
 			report.Commands = "Error: " + err.Error()
 			c.transmissions.Unhold()
 			c.postSTTEvent(finalText, "Error: "+err.Error(), timingStr)
@@ -1494,13 +701,17 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 	}()
 }
 
-// FeedAudioToStreaming sends audio samples to the streaming transcriber.
+// FeedAudioToStreaming adds audio samples to the transmission being recorded.
 func (c *ControlClient) FeedAudioToStreaming(samples []int16) {
 	c.mu.Lock()
 	sttSession := c.streamingSTT
 	c.mu.Unlock()
 
-	if sttSession != nil && sttSession.transcriber != nil {
-		sttSession.transcriber.AddSamples(samples)
+	if sttSession != nil {
+		sttSession.mu.Lock()
+		for _, v := range samples {
+			sttSession.samples = append(sttSession.samples, float32(v)/32768)
+		}
+		sttSession.mu.Unlock()
 	}
 }

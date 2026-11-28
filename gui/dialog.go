@@ -152,8 +152,8 @@ func (m *ModalDialog) Draw() {
 
 // RunDialogEventLoop runs a blocking event loop that renders the given dialog
 // each frame until done() returns true. All pre-main-loop modal dialogs
-// (fatal errors, resource warnings, whisper benchmark, etc.) use this to
-// avoid duplicating the imgui frame/render boilerplate.
+// (fatal errors, resource warnings, etc.) use this to avoid duplicating the
+// imgui frame/render boilerplate.
 func RunDialogEventLoop(p platform.Platform, font *Font, d *ModalDialog, done func() bool) {
 	for !done() {
 		DrawDialogFrame(p, font, d)

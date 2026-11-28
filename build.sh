@@ -171,7 +171,7 @@ sync_models() {
         fi
     fi
 
-    # Download individual files (whisper models)
+    # Download individual files (the speech recognition model)
     if [ -n "$individual_files" ]; then
         while IFS= read -r model; do
             [ -z "$model" ] && continue

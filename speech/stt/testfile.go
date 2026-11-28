@@ -21,13 +21,16 @@ import (
 // Callsign and Command hold the expected decoder output (both empty means
 // the expected output is silence).
 type TestFile struct {
-	Time              string              `json:"time,omitempty"`
-	Level             string              `json:"level,omitempty"`
-	Msg               string              `json:"msg"`
-	SessionID         string              `json:"session_id,omitempty"`
-	Callstack         []string            `json:"callstack,omitempty"`
-	Transcript        string              `json:"transcript"`
-	WhisperPrompt     string              `json:"whisper_prompt,omitempty"`
+	Time       string   `json:"time,omitempty"`
+	Level      string   `json:"level,omitempty"`
+	Msg        string   `json:"msg"`
+	SessionID  string   `json:"session_id,omitempty"`
+	Callstack  []string `json:"callstack,omitempty"`
+	Transcript string   `json:"transcript"`
+	// RetryTranscript is the recognizer's second transcript of the
+	// transmission, which vice made because the decode of the first was
+	// inconclusive (see DecodeWithRetry). It is nil if there was none.
+	RetryTranscript   *string             `json:"retry_transcript,omitempty"`
 	WhisperDurationMs float64             `json:"whisper_duration_ms,omitempty"`
 	Duration          int64               `json:"duration,omitempty"`
 	AudioDurationMs   float64             `json:"audio_duration_ms,omitempty"`
