@@ -28,6 +28,7 @@ func (c *ControlClient) reportSTT(r *server.STTLogArgs, audio []float32) {
 	}
 
 	r.SessionID = sttSessionID
+	r.ReporterID = c.reporterID
 	r.Revision = log.VCSRevision()
 	r.WAV = encodeWAV(audio)
 	remote.Go(server.ReportSTTLogRPC, r, nil, nil)

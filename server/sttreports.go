@@ -31,6 +31,7 @@ const maxSTTReportWAVBytes = 44 + 60*16000*2
 type STTReport struct {
 	stt.TestFile
 	Revision            string `json:"revision"` // of the vice that transcribed and decoded the transmission
+	ReporterID          string `json:"reporter_id,omitempty"`
 	ControllerRadioName string `json:"controller_radio_name"`
 }
 
@@ -85,6 +86,7 @@ func (s *sttReportStore) Save(args *STTLogArgs) {
 			SessionID:       args.SessionID,
 		},
 		Revision:            args.Revision,
+		ReporterID:          args.ReporterID,
 		ControllerRadioName: args.ControllerRadioName,
 	}
 	j, err := json.MarshalIndent(report, "", "  ")

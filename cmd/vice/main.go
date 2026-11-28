@@ -618,7 +618,7 @@ func runGUI(config *Config, configErr error, lg *log.Logger) error {
 		nav.InitNavLog(*navLog, *navLogCategories, *navLogCallsign)
 		mgr, errorLogger = client.MakeServerManager(*serverAddress,
 			func() bool { return !config.DisableTextToSpeech && plat.AudioPlaybackError() == nil },
-			func() bool { return !config.InhibitDataSharing }, lg,
+			func() bool { return !config.InhibitDataSharing }, config.STTReporterID, lg,
 			func(c *client.ControlClient) { // updated client
 				if c != nil {
 					// Determine if this is a STARS or ERAM scenario

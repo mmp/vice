@@ -88,7 +88,8 @@ async function select(i) {
   const id = items[i].id;
   cur = await (await fetch('/api/item?id=' + encodeURIComponent(id))).json();
   const p = cur.proposal;
-  let h = '<h2>' + esc(cur.transcript) + '</h2><div class="m mono">' + esc(cur.id) + ' · ' + esc(cur.model) + '</div>';
+  const reporter = cur.reporterID ? 'reporter ' + cur.reporterID : cur.sessionID ? 'session ' + cur.sessionID : 'no reporter';
+  let h = '<h2>' + esc(cur.transcript) + '</h2><div class="m mono">' + esc(cur.id) + ' · ' + esc(cur.model) + ' · ' + esc(reporter) + '</div>';
   h += '<div class="sec"><audio id="audio" controls autoplay src="/audio?id=' + encodeURIComponent(id) + '"></audio></div>';
   h += '<div class="sec"><table><tr><th>vice at the time</th><td>' + pick(cur.vice) + '</td></tr>' +
        '<tr><th>current decoder, vice\'s transcript (' + esc(modelLabel(cur.model)) + ')</th><td>' + pick(cur.current) + '</td></tr>';
@@ -104,8 +105,8 @@ async function select(i) {
        '<input type="text" id="note" placeholder="Note for the label (phraseology category, reason)">' +
        '<div id="selected" class="sec"></div>' +
        '<div style="margin-top:8px"><button class="primary" onclick="save()">Save label</button>' +
-       '<button onclick="useCurrent()">Use current</button><button onclick="flag()">Flag for investigation</button><button onclick="dismiss()">Dismiss</button><button onclick="undo()">Undo</button><span id="status"></span></div>' +
-       '<div class="keys">click a decode: use it as the answer · j/k or arrows: next/previous · space: play/pause · r: replay · a: edit answer · c: use current · f: flag for investigation, with the note saying what · d: dismiss · u: undo the last save, flag, or dismissal · Enter in the answer: save · Esc: leave field</div></div>';
+       '<button onclick="useCurrent()">Use current</button><button onclick="flag()">Flag for investigation</button><button onclick="dismiss()">Dismiss</button><button onclick="ignore()">Ignore reporter</button><button onclick="undo()">Undo</button><span id="status"></span></div>' +
+       '<div class="keys">click a decode: use it as the answer · j/k or arrows: next/previous · space: play/pause · r: replay · a: edit answer · c: use current · f: flag for investigation, with the note saying what · d: dismiss · i: ignore the reporter, or the session if the report has no reporter · u: undo the last save, flag, dismissal, or ignore · Enter in the answer: save · Esc: leave field</div></div>';
   h += '<div class="sec"><div class="label">Aircraft in context</div><table><tr><th>callsign</th><th>name</th><th>type</th><th>state</th><th>alt</th></tr>';
   for (const a of cur.aircraft || []) {
     h += '<tr><td class="mono">' + (a.addressed ? '▸ ' : '') + esc(a.callsign) + '</td><td>' + esc(a.name) + '</td><td>' + esc(a.type) + '</td><td>' + esc(a.state) + '</td><td>' + (a.altitude || '') + '</td></tr>';
@@ -174,6 +175,17 @@ async function dismiss() {
   try { await post('/api/dismiss', {id: cur.id}); advance('Dismissed'); } catch (e) { status(e.message, false); }
 }
 
+async function ignore() {
+  try {
+    const r = await post('/api/ignore', {id: cur.id});
+    items = await (await fetch('/api/items')).json();
+    renderList();
+    const msg = 'Ignored ' + (cur.reporterID ? 'the reporter' : 'the session') + ': ' + r.removed + ' transmissions left the list';
+    if (items.length) { await select(Math.min(sel, items.length - 1)); status(msg, true); }
+    else document.getElementById('detail').textContent = msg + '. Nothing left to review.';
+  } catch (e) { status(e.message, false); }
+}
+
 async function advance(msg) {
   items.splice(sel, 1);
   renderList();
@@ -188,7 +200,7 @@ async function undo() {
     sel = Math.max(0, items.findIndex(it => it.id === r.id));
     renderList();
     await select(sel);
-    status('Restored; its label, flag, or dismissal is gone', true);
+    status('Restored; its label, flag, dismissal, or ignore is gone', true);
   } catch (e) { status(e.message, false); }
 }
 
@@ -219,6 +231,7 @@ document.addEventListener('keydown', e => {
     case 'c': useCurrent(); e.preventDefault(); break;
     case 'd': dismiss(); break;
     case 'f': flag(); break;
+    case 'i': ignore(); break;
     case 'u': undo(); break;
     default: return;
   }

@@ -46,6 +46,7 @@ func TestSTTReportStore(t *testing.T) {
 	retry := "american one twenty three descend and maintain five thousand"
 	args := &STTLogArgs{
 		SessionID:           "session",
+		ReporterID:          "reporter",
 		Revision:            "0ee10edbd",
 		Callsign:            "AAL123",
 		Commands:            "D50",
@@ -89,7 +90,7 @@ func TestSTTReportStore(t *testing.T) {
 	if err := json.Unmarshal(b, &r); err != nil {
 		t.Fatal(err)
 	}
-	if r.SessionID != "session" || r.Revision != "0ee10edbd" || r.ControllerRadioName != "New York Approach" {
+	if r.SessionID != "session" || r.ReporterID != "reporter" || r.Revision != "0ee10edbd" || r.ControllerRadioName != "New York Approach" {
 		t.Errorf("saved report %+v does not match the report", r)
 	}
 

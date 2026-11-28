@@ -18,6 +18,7 @@ import (
 
 	viceserver "github.com/mmp/vice/server"
 	"github.com/mmp/vice/speech/stt"
+	"github.com/mmp/vice/util"
 )
 
 var start = time.Date(2026, 11, 24, 15, 4, 5, 0, time.UTC)
@@ -122,7 +123,8 @@ func TestSave(t *testing.T) {
 	dir := t.TempDir()
 	labelsDir := filepath.Join(dir, "labels")
 	dismissedPath := filepath.Join(dir, "dismissed.json")
-	s := newServer([]*item{it, other}, labelsDir, filepath.Join(dir, "flagged"), dismissedPath, make(map[string]string))
+	s := newServer([]*item{it, other}, labelsDir, filepath.Join(dir, "flagged"), dismissedPath, make(map[string]string),
+		filepath.Join(dir, "ignored.json"), make(map[string]string))
 	h := s.handler()
 	post := func(url string, a answer) *httptest.ResponseRecorder {
 		b, _ := json.Marshal(a)
@@ -282,7 +284,7 @@ func TestFlag(t *testing.T) {
 	dir := t.TempDir()
 	flaggedDir := filepath.Join(dir, "flagged")
 	s := newServer([]*item{it}, filepath.Join(dir, "labels"), flaggedDir, filepath.Join(dir, "dismissed.json"),
-		make(map[string]string))
+		make(map[string]string), filepath.Join(dir, "ignored.json"), make(map[string]string))
 	h := s.handler()
 	post := func(url string, a answer) *httptest.ResponseRecorder {
 		b, _ := json.Marshal(a)
@@ -308,6 +310,66 @@ func TestFlag(t *testing.T) {
 	if flags, err := readReportFiles(flaggedDir, func(f investigation) string { return f.Report }); err != nil ||
 		len(flags) != 0 {
 		t.Errorf("undo left flags %v, %v", flags, err)
+	}
+}
+
+// An ignore takes out all of the reporter's transmissions, by the reporter
+// ID or else the session ID, and an undo puts them back where they were.
+func TestIgnore(t *testing.T) {
+	transcript := "american one twenty three descend and maintain five thousand"
+	var items []*item
+	add := func(id, session, reporter string) {
+		r := testReport(id, session, len(items), transcript, "AAL123 D50")
+		r.ReporterID = reporter
+		items = append(items, &item{report: r})
+	}
+	add("d/1", "s1", "alice")
+	add("d/2", "s2", "")
+	add("d/3", "s3", "alice")
+	add("d/4", "s2", "")
+	add("d/5", "s4", "bob")
+	dir := t.TempDir()
+	ignoredPath := filepath.Join(dir, "ignored.json")
+	s := newServer(slices.Clone(items), filepath.Join(dir, "labels"), filepath.Join(dir, "flagged"),
+		filepath.Join(dir, "dismissed.json"), make(map[string]string), ignoredPath, make(map[string]string))
+	h := s.handler()
+	post := func(url string, a answer) *httptest.ResponseRecorder {
+		b, _ := json.Marshal(a)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, url, bytes.NewReader(b)))
+		return w
+	}
+	left := func() []string {
+		return util.MapSlice(s.items, func(it *item) string { return it.report.ID })
+	}
+
+	if w := post("/api/ignore", answer{ID: "d/3"}); w.Code != http.StatusOK {
+		t.Fatalf("ignore: %d %s", w.Code, w.Body)
+	}
+	if w := post("/api/ignore", answer{ID: "d/4"}); w.Code != http.StatusOK {
+		t.Fatalf("ignore: %d %s", w.Code, w.Body)
+	}
+	if got := left(); !slices.Equal(got, []string{"d/5"}) {
+		t.Errorf("left %v, want d/5", got)
+	}
+	ignored := make(map[string]string)
+	if err := readJSON(ignoredPath, &ignored); err != nil || len(ignored) != 2 || ignored["alice"] == "" ||
+		ignored["s2"] == "" {
+		t.Errorf("ignored file %v, %v", ignored, err)
+	}
+
+	if w := post("/api/undo", answer{}); w.Code != http.StatusOK {
+		t.Fatalf("undo: %d %s", w.Code, w.Body)
+	}
+	if w := post("/api/undo", answer{}); w.Code != http.StatusOK {
+		t.Fatalf("undo: %d %s", w.Code, w.Body)
+	}
+	if got := left(); !slices.Equal(got, []string{"d/1", "d/2", "d/3", "d/4", "d/5"}) {
+		t.Errorf("undo left %v, want the original order", got)
+	}
+	ignored = make(map[string]string)
+	if err := readJSON(ignoredPath, &ignored); err != nil || len(ignored) != 0 {
+		t.Errorf("undo left the ignored file %v, %v", ignored, err)
 	}
 }
 
@@ -347,8 +409,8 @@ func TestDecodeCache(t *testing.T) {
 	}
 }
 
-// Speakers, as their computers stand in for them, take turns: each one's
-// best transmission comes before any speaker's second.
+// Speakers, as their reporter IDs or computers name them, take turns: each
+// one's best transmission comes before any speaker's second.
 func TestTakeTurns(t *testing.T) {
 	var items []*item
 	add := func(id, processor string, score int) {
@@ -362,13 +424,16 @@ func TestTakeTurns(t *testing.T) {
 	add("b1", "GPU B", 5)
 	add("b2", "GPU B", 1)
 	add("c1", "GPU C", 6)
+	// A reporter ID names the speaker, even on another speaker's computer.
+	add("d1", "GPU A", 4)
+	items[len(items)-1].report.ReporterID = "d"
 
 	list := takeTurns(items, func(a, b *item) int { return b.score - a.score })
 	var got []string
 	for _, it := range list {
 		got = append(got, it.report.ID)
 	}
-	if want := []string{"a1", "c1", "b1", "a2", "b2", "a3"}; !slices.Equal(got, want) {
+	if want := []string{"a1", "c1", "b1", "d1", "a2", "b2", "a3"}; !slices.Equal(got, want) {
 		t.Errorf("order %v, want %v", got, want)
 	}
 }

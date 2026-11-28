@@ -47,12 +47,13 @@ type ConnectionManager struct {
 	connectionStartTime time.Time
 	ttsEnabled          func() bool // Evaluated per command so the user's setting can change at runtime
 	reportsEnabled      func() bool // Evaluated per report, like ttsEnabled
+	reporterID          string      // server.STTLogArgs.ReporterID
 
 	onNewClient func(*ControlClient)
 	onError     func(error)
 }
 
-func MakeServerManager(serverAddress string, ttsEnabled, reportsEnabled func() bool, lg *log.Logger,
+func MakeServerManager(serverAddress string, ttsEnabled, reportsEnabled func() bool, reporterID string, lg *log.Logger,
 	onNewClient func(*ControlClient), onError func(error)) (*ConnectionManager, util.ErrorLogger) {
 	cm := &ConnectionManager{
 		serverAddress:           serverAddress,
@@ -60,6 +61,7 @@ func MakeServerManager(serverAddress string, ttsEnabled, reportsEnabled func() b
 		remoteSimServerChan:     TryConnectRemoteServer(serverAddress, lg),
 		ttsEnabled:              ttsEnabled,
 		reportsEnabled:          reportsEnabled,
+		reporterID:              reporterID,
 		navTraces:               make(chan []byte, maxQueuedNavTraces),
 		navTraceUploads:         make(chan navTraceUpload, maxQueuedNavTraces),
 		onNewClient:             onNewClient,
@@ -197,7 +199,7 @@ func (cm *ConnectionManager) LoadLocalSim(s *sim.Sim, initials string, lg *log.L
 	}
 
 	cm.client = NewControlClient(*result.SimState, result.ControllerToken, cm.ttsEnabled, cm.reportsEnabled,
-		initials, cm.LocalServer.RPCClient, lg)
+		cm.reporterID, initials, cm.LocalServer.RPCClient, lg)
 	cm.connectionStartTime = time.Now()
 
 	// STT reports go to the remote server.
@@ -234,7 +236,7 @@ func (cm *ConnectionManager) handleSuccessfulConnection(result server.NewSimResu
 	}
 
 	cm.client = NewControlClient(*result.SimState, result.ControllerToken, cm.ttsEnabled, cm.reportsEnabled,
-		initials, srv.RPCClient, lg)
+		cm.reporterID, initials, srv.RPCClient, lg)
 
 	cm.connectionStartTime = time.Now()
 

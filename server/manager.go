@@ -1026,6 +1026,7 @@ func (sm *SimManager) ReportCrash(report *log.CrashReport, _ *struct{}) error {
 // vice needs to transcribe and decode it again, and its audio.
 type STTLogArgs struct {
 	SessionID           string // Random ID that each run of vice picks, to group its reports
+	ReporterID          string // Random ID that each vice configuration keeps, to group its reports across runs
 	Revision            string // log.VCSRevision of the vice that transcribed and decoded the transmission
 	Callsign            string
 	Commands            string

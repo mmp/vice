@@ -12,7 +12,13 @@
 // for, which applies to any speech recognition model (see label).
 //
 // A transmission is reviewed once it has a label or the reviewer dismisses
-// it. Before it ranks the transmissions that are not reviewed, sttreview
+// it. The reviewer can also ignore a reporter, for example one whose
+// phraseology is consistently nonstandard. Then the transmissions from that
+// reporter that are not reviewed leave the list to review, now and in later
+// runs. A report from before vice sent a reporter ID names only its session,
+// so for such a report, sttreview ignores the session instead.
+//
+// Before it ranks the transmissions that are not reviewed, sttreview
 // transcribes their audio with other speech recognition models, unless the
 // transcripts are cached already or cannot change the ranking (see
 // transcribeMissing). The signals that rank a transmission are a later
@@ -63,6 +69,7 @@ var (
 	testsFlag     = flag.String("tests", "speech/stt/tests", "`directory` of the transcript tests")
 	proposalsFlag = flag.String("proposals", "~/.sttreview/proposals.json", "`file` of proposed answers")
 	dismissedFlag = flag.String("dismissed", "~/.sttreview/dismissed.json", "`file` of the dismissed transmissions")
+	ignoredFlag   = flag.String("ignored", "~/.sttreview/ignored.json", "`file` of the reporter and session IDs whose transmissions are not reviewed")
 	labelsFlag    = flag.String("labels", "speech/stt/labels", "`directory` of the reviewers' labels")
 	flaggedFlag   = flag.String("flagged", "speech/stt/flagged", "`directory` of the transmissions flagged for investigation")
 	exportFlag    = flag.String("export", "", "write the transmissions to review as JSON lines to `file` and exit")
@@ -95,6 +102,10 @@ func run(mirror string) error {
 	}
 	dismissed := make(map[string]string)
 	if err := readJSON(expandHome(*dismissedFlag), &dismissed); err != nil {
+		return err
+	}
+	ignored := make(map[string]string)
+	if err := readJSON(expandHome(*ignoredFlag), &ignored); err != nil {
 		return err
 	}
 	labels, err := readReportFiles(*labelsFlag, func(l label) string { return l.Report })
@@ -140,9 +151,10 @@ func run(mirror string) error {
 		return nil
 	}
 
-	unreviewed := util.FilterSlice(reports, func(r *report) bool { return !reviewed[r.ID] })
-	fmt.Printf("%d transmissions: %d labeled, %d flagged, %d dismissed, %d not reviewed\n",
-		len(reports), len(labels), len(flags), len(dismissed), len(unreviewed))
+	queue := util.FilterSlice(reports, func(r *report) bool { return reviewed[r.ID] || ignored[r.reporter()] == "" })
+	unreviewed := util.FilterSlice(queue, func(r *report) bool { return !reviewed[r.ID] })
+	fmt.Printf("%d transmissions: %d labeled, %d flagged, %d dismissed, %d ignored, %d not reviewed\n",
+		len(reports), len(labels), len(flags), len(dismissed), len(reports)-len(queue), len(unreviewed))
 	fingerprint, err := decoderFingerprint()
 	if err != nil {
 		return fmt.Errorf("run sttreview from the root of the repository: %w", err)
@@ -151,8 +163,8 @@ func run(mirror string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("Decoding %d transmissions\n", len(reports))
-	decoded := decodeAll(reports, reviewed, cache, models, decodes)
+	fmt.Printf("Decoding %d transmissions\n", len(queue))
+	decoded := decodeAll(queue, reviewed, cache, models, decodes)
 	if !*noTranscribe {
 		toReview := util.FilterSlice(decoded, func(it *item) bool { return !reviewed[it.report.ID] })
 		if err := transcribeMissing(cache, toReview, modelPaths, true, decodes); err != nil {
@@ -175,7 +187,8 @@ func run(mirror string) error {
 		return fmt.Errorf("%w (another program is serving on %s; -addr picks another address)", err, *addr)
 	}
 	fmt.Printf("Review at http://%s/\n", ln.Addr())
-	s := newServer(items, *labelsFlag, *flaggedFlag, expandHome(*dismissedFlag), dismissed)
+	s := newServer(items, *labelsFlag, *flaggedFlag, expandHome(*dismissedFlag), dismissed,
+		expandHome(*ignoredFlag), ignored)
 	return http.Serve(ln, s.handler())
 }
 

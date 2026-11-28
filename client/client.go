@@ -34,6 +34,7 @@ type ControlClient struct {
 	transmissions     *TransmissionManager
 	ttsEnabled        func() bool
 	reportsEnabled    func() bool
+	reporterID        string // server.STTLogArgs.ReporterID
 	sttActive         bool
 	LastTranscription string
 	LastCommand       string
@@ -238,7 +239,7 @@ func (p *pendingCall) InvokeCallback(c *ControlClient) {
 }
 
 func NewControlClient(ss server.SimState, controllerToken string, ttsEnabled, reportsEnabled func() bool,
-	initials string, client *RPCClient, lg *log.Logger) *ControlClient {
+	reporterID, initials string, client *RPCClient, lg *log.Logger) *ControlClient {
 	cc := &ControlClient{
 		controllerToken:   controllerToken,
 		client:            client,
@@ -248,6 +249,7 @@ func NewControlClient(ss server.SimState, controllerToken string, ttsEnabled, re
 		transmissions:     NewTransmissionManager(lg),
 		ttsEnabled:        ttsEnabled,
 		reportsEnabled:    reportsEnabled,
+		reporterID:        reporterID,
 		sttTranscriber:    stt.NewTranscriber(lg),
 	}
 

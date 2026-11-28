@@ -144,13 +144,11 @@ func rank(items []*item, reviewed map[string]bool, proposals map[string]proposal
 
 // takeTurns orders the transmissions so that the speakers take turns, for
 // variety in the voices: each speaker's first transmission by cmp, then
-// each one's second, and so on. A report does not identify the speaker, so
-// the computer that vice ran on, which the processor string names, stands
-// in for the speaker.
+// each one's second, and so on (see report.speaker).
 func takeTurns(items []*item, cmp func(a, b *item) int) []*item {
 	bySpeaker := make(map[string][]*item)
 	for _, it := range items {
-		bySpeaker[it.report.Processor] = append(bySpeaker[it.report.Processor], it)
+		bySpeaker[it.report.speaker()] = append(bySpeaker[it.report.speaker()], it)
 	}
 	var speakers [][]*item
 	for _, its := range bySpeaker {

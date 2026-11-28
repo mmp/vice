@@ -28,23 +28,36 @@ type server struct {
 	labelsDir     string
 	flaggedDir    string
 	dismissedPath string
+	ignoredPath   string
 
 	mu        sync.Mutex
 	items     []*item // the transmissions left to review, in order
 	dismissed map[string]string
-	done      []review // what the reviewer did, most recent last, for undo
+	ignored   map[string]string // the time at which each reporter (see report.reporter) was ignored
+	done      []review          // what the reviewer did, most recent last, for undo
 }
 
-// review is a transmission that the reviewer saved as a test or dismissed.
+// review is what the reviewer did to a transmission: saved a label, flagged
+// it, dismissed it, or ignored its reporter.
 type review struct {
-	item  *item
-	index int    // where the item was in the list
-	path  string // the label's or flag's file, or "" if the transmission was dismissed
+	item     *item
+	path     string // the label's or flag's file, or ""
+	reporter string // the ignored reporter, or ""
+	// removed holds the transmissions that left the list, in the order
+	// they left it: the item alone, or all of the ignored reporter's.
+	removed []removal
 }
 
-func newServer(items []*item, labelsDir, flaggedDir, dismissedPath string, dismissed map[string]string) *server {
+// removal is a transmission that left the list and where it was.
+type removal struct {
+	item  *item
+	index int
+}
+
+func newServer(items []*item, labelsDir, flaggedDir, dismissedPath string, dismissed map[string]string,
+	ignoredPath string, ignored map[string]string) *server {
 	return &server{items: items, labelsDir: labelsDir, flaggedDir: flaggedDir, dismissedPath: dismissedPath,
-		dismissed: dismissed}
+		dismissed: dismissed, ignoredPath: ignoredPath, ignored: ignored}
 }
 
 func (s *server) handler() http.Handler {
@@ -59,6 +72,7 @@ func (s *server) handler() http.Handler {
 	mux.HandleFunc("POST /api/save", s.save)
 	mux.HandleFunc("POST /api/dismiss", s.dismiss)
 	mux.HandleFunc("POST /api/flag", s.flag)
+	mux.HandleFunc("POST /api/ignore", s.ignore)
 	mux.HandleFunc("POST /api/undo", s.undo)
 	return mux
 }
@@ -88,6 +102,8 @@ func (s *server) serveItems(w http.ResponseWriter, r *http.Request) {
 type itemView struct {
 	ID         string         `json:"id"`
 	Time       string         `json:"time"`
+	ReporterID string         `json:"reporterID"`
+	SessionID  string         `json:"sessionID"`
 	Transcript string         `json:"transcript"`
 	Model      string         `json:"model"`   // the recognizer that vice used
 	Vice       string         `json:"vice"`    // vice's decode at the time
@@ -150,6 +166,8 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 	v := itemView{
 		ID:         it.report.ID,
 		Time:       it.report.Time,
+		ReporterID: it.report.ReporterID,
+		SessionID:  it.report.SessionID,
 		Transcript: it.report.Transcript,
 		Model:      it.report.Model,
 		Vice:       it.report.Expected(),
@@ -232,7 +250,7 @@ func (s *server) save(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	s.remove(it, result.Path)
+	s.remove(review{item: it, path: result.Path}, func(x *item) bool { return x == it })
 	writeJSON(w, result)
 }
 
@@ -257,7 +275,7 @@ func (s *server) flag(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	s.remove(it, path)
+	s.remove(review{item: it, path: path}, func(x *item) bool { return x == it })
 	writeJSON(w, saved{Path: path})
 }
 
@@ -275,19 +293,52 @@ func (s *server) dismiss(w http.ResponseWriter, r *http.Request) {
 
 	s.mu.Lock()
 	s.dismissed[a.ID] = time.Now().UTC().Format(time.RFC3339)
-	err := s.writeDismissed()
+	err := writeIDTimes(s.dismissedPath, s.dismissed)
 	s.mu.Unlock()
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	s.remove(it, "")
+	s.remove(review{item: it}, func(x *item) bool { return x == it })
 	writeJSON(w, struct{}{})
 }
 
-// undo takes back the most recent save, flag, or dismissal: it removes the
-// label, the flag, or the dismissal and puts the transmission back in the
-// list.
+// ignore ignores the reporter of a transmission: it records the reporter
+// and takes all of the reporter's transmissions out of the list.
+func (s *server) ignore(w http.ResponseWriter, r *http.Request) {
+	var a answer
+	if err := json.NewDecoder(r.Body).Decode(&a); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	it := s.find(a.ID)
+	if it == nil {
+		http.Error(w, "no such transmission", http.StatusNotFound)
+		return
+	}
+	reporter := it.report.reporter()
+	if reporter == "" {
+		http.Error(w, "the report has neither a reporter ID nor a session ID", http.StatusBadRequest)
+		return
+	}
+
+	s.mu.Lock()
+	s.ignored[reporter] = time.Now().UTC().Format(time.RFC3339)
+	err := writeIDTimes(s.ignoredPath, s.ignored)
+	s.mu.Unlock()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	n := s.remove(review{item: it, reporter: reporter}, func(x *item) bool { return x.report.reporter() == reporter })
+	writeJSON(w, struct {
+		Removed int `json:"removed"`
+	}{n})
+}
+
+// undo takes back the most recent save, flag, dismissal, or ignore: it
+// removes the label, the flag, the dismissal, or the ignored reporter and
+// puts the transmissions back in the list.
 func (s *server) undo(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -297,34 +348,40 @@ func (s *server) undo(w http.ResponseWriter, r *http.Request) {
 	}
 	d := s.done[len(s.done)-1]
 	var err error
-	if d.path != "" {
+	switch {
+	case d.path != "":
 		err = os.Remove(d.path)
-	} else {
+	case d.reporter != "":
+		delete(s.ignored, d.reporter)
+		err = writeIDTimes(s.ignoredPath, s.ignored)
+	default:
 		delete(s.dismissed, d.item.report.ID)
-		err = s.writeDismissed()
+		err = writeIDTimes(s.dismissedPath, s.dismissed)
 	}
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 	s.done = s.done[:len(s.done)-1]
-	s.items = slices.Insert(s.items, min(d.index, len(s.items)), d.item)
+	for _, rm := range slices.Backward(d.removed) {
+		s.items = slices.Insert(s.items, min(rm.index, len(s.items)), rm.item)
+	}
 	writeJSON(w, struct {
 		ID string `json:"id"`
 	}{d.item.report.ID})
 }
 
-// writeDismissed writes the dismissed transmissions to their file. The
-// caller holds s.mu.
-func (s *server) writeDismissed() error {
-	b, err := json.MarshalIndent(s.dismissed, "", "  ")
+// writeIDTimes writes a file of report or reporter IDs and the times at
+// which the reviewer dismissed or ignored them.
+func writeIDTimes(path string, ids map[string]string) error {
+	b, err := json.MarshalIndent(ids, "", "  ")
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Dir(s.dismissedPath), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
 	}
-	return os.WriteFile(s.dismissedPath, b, 0o644)
+	return os.WriteFile(path, b, 0o644)
 }
 
 func (s *server) find(id string) *item {
@@ -336,15 +393,23 @@ func (s *server) find(id string) *item {
 	return nil
 }
 
-// remove takes a reviewed transmission out of the list and remembers it for
-// undo. path is its label's or flag's file, or "" if it was dismissed.
-func (s *server) remove(it *item, path string) {
+// remove takes the transmissions that match out of the list and records
+// the review with them for undo. It returns how many it took out.
+func (s *server) remove(r review, match func(*item) bool) int {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if i := slices.Index(s.items, it); i >= 0 {
-		s.items = slices.Delete(s.items, i, i+1)
-		s.done = append(s.done, review{item: it, index: i, path: path})
+	for i := 0; i < len(s.items); {
+		if match(s.items[i]) {
+			r.removed = append(r.removed, removal{item: s.items[i], index: i})
+			s.items = slices.Delete(s.items, i, i+1)
+		} else {
+			i++
+		}
 	}
+	if len(r.removed) > 0 {
+		s.done = append(s.done, r)
+	}
+	return len(r.removed)
 }
 
 // inContext reports whether a callsign, with or without its /T suffix, is

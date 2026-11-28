@@ -6,6 +6,7 @@ package main
 
 import (
 	"bufio"
+	"cmp"
 	"encoding/binary"
 	"encoding/json"
 	"errors"
@@ -60,6 +61,20 @@ func loadReports(dir string) ([]*report, error) {
 		err = fmt.Errorf("%s: no transmissions with audio", dir)
 	}
 	return reports, err
+}
+
+// reporter returns the ID that groups the report with the others from the
+// same reporter: its reporter ID or, in a report from before vice sent one,
+// its session ID. It returns "" if the report has neither.
+func (r *report) reporter() string {
+	return cmp.Or(r.ReporterID, r.SessionID)
+}
+
+// speaker returns the ID that groups the report with the others from the
+// same speaker: its reporter ID or, in a report from before vice sent one,
+// the processor string, which names the computer that vice ran on.
+func (r *report) speaker() string {
+	return cmp.Or(r.ReporterID, r.Processor)
 }
 
 // readSamples returns the samples of a 16 kHz mono 16-bit WAV file that
