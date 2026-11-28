@@ -332,7 +332,8 @@ func TestDepartureTracksCenterlineToFourHundred(t *testing.T) {
 		},
 	}
 	exit := math.Offset2LL(r.Threshold, math.NormalizeHeading(math.Heading2LL(r.Threshold, rend.Threshold)+
-		45), 15, nmPerLongitude)
+		45), 15)
+
 	wps := []av.Waypoint{{Fix: runway, Location: r.Threshold}, mid, {Fix: "EXITF", Location: exit}}
 
 	perf, ok := db.DB.AircraftPerformance[acType]
@@ -436,7 +437,8 @@ func makeCenterlineDeparture(t *testing.T, groups []av.WaypointActionGroup) cent
 		},
 	}, groups...)
 	exit := math.Offset2LL(r.Threshold, math.NormalizeHeading(math.Heading2LL(r.Threshold, rend.Threshold)+
-		45), 15, nmPerLongitude)
+		45), 15)
+
 	wps := []av.Waypoint{{Fix: runway, Location: r.Threshold}, mid, {Fix: "EXITF", Location: exit}}
 
 	perf, ok := db.DB.AircraftPerformance[acType]
@@ -1253,7 +1255,7 @@ func TestUnreachableLastFixIsMissedNotCircled(t *testing.T) {
 	fs := &f.nav.FlightState
 	fs.Heading = 360
 	bearing := math.MagneticToTrue(math.OffsetHeading(fs.Heading, 45), fs.MagneticVariation)
-	f.nav.Waypoints = []av.Waypoint{{Fix: "CLOSE", Location: math.Offset2LL(fs.Position, bearing, 1.5, fs.NmPerLongitude)}}
+	f.nav.Waypoints = []av.Waypoint{{Fix: "CLOSE", Location: math.Offset2LL(fs.Position, bearing, 1.5)}}
 
 	var turned float32
 	for range 300 {

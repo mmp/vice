@@ -35,10 +35,10 @@ func TestAdjustRouteForShelves(t *testing.T) {
 	// stretch of the route from west to east nm.
 	shelf := func(west, east float32, floor int) *db.AirspaceGrid {
 		corners := []math.Point2LL{
-			math.Offset2LL(along(west), 0, 3, testNmPerLongitude),
-			math.Offset2LL(along(east), 0, 3, testNmPerLongitude),
-			math.Offset2LL(along(east), 180, 3, testNmPerLongitude),
-			math.Offset2LL(along(west), 180, 3, testNmPerLongitude),
+			math.Offset2LL(along(west), 0, 3),
+			math.Offset2LL(along(east), 0, 3),
+			math.Offset2LL(along(east), 180, 3),
+			math.Offset2LL(along(west), 180, 3),
 		}
 		bounds := math.Extent2DFromPoints(util.MapSlice(corners, func(p math.Point2LL) [2]float32 { return p }))
 		return db.MakeAirspaceGrid([]*av.AirspaceVolume{{
@@ -168,7 +168,7 @@ func TestAdjustRouteForShelves(t *testing.T) {
 // testAlong returns the point nm east of the origin along the equator, where
 // the routes in the VFR route tests run.
 func testAlong(nm float32) math.Point2LL {
-	return math.Offset2LL(math.Point2LL{0, 0}, 90, nm, testNmPerLongitude)
+	return math.Offset2LL(math.Point2LL{0, 0}, 90, nm)
 }
 
 // testRoute returns a route like the ones sim builds: waypoints every 10nm,

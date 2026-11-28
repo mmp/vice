@@ -95,30 +95,28 @@ type patternBuilder struct {
 	depHdg, leftHdg math.TrueHeading
 	elevation       int
 	ceiling         int
-	nmPerLongitude  float32
 }
 
 // newPatternBuilder makes a builder for the pattern at a runway. ceiling is
 // the highest altitude the pattern may use, which at a field under a Class B
 // or C shelf or other airspace squeezes its upper legs down rather than
 // putting them in the airspace.
-func newPatternBuilder(rwy av.Runway, elevation, ceiling int, nmPerLongitude,
+func newPatternBuilder(rwy av.Runway, elevation, ceiling int,
 	magneticVariation float32) patternBuilder {
 	depHdg := math.MagneticToTrue(rwy.Heading, magneticVariation)
 	return patternBuilder{
-		threshold:      rwy.Threshold,
-		depHdg:         depHdg,
-		leftHdg:        math.NormalizeHeading(depHdg - 90),
-		elevation:      elevation,
-		ceiling:        ceiling,
-		nmPerLongitude: nmPerLongitude,
+		threshold: rwy.Threshold,
+		depHdg:    depHdg,
+		leftHdg:   math.NormalizeHeading(depHdg - 90),
+		elevation: elevation,
+		ceiling:   ceiling,
 	}
 }
 
 func (b patternBuilder) waypoint(name string, along, lateral, deltaAlt float32, speed int16, phase uint8) av.Waypoint {
-	p := math.Offset2LL(b.threshold, b.depHdg, along, b.nmPerLongitude)
+	p := math.Offset2LL(b.threshold, b.depHdg, along)
 	if lateral != 0 {
-		p = math.Offset2LL(p, b.leftHdg, lateral, b.nmPerLongitude)
+		p = math.Offset2LL(p, b.leftHdg, lateral)
 	}
 	alt := min(float32(b.elevation)+deltaAlt, float32(b.ceiling))
 	wp := av.Waypoint{
@@ -178,9 +176,9 @@ func patternDimensions(scale float32) (offset, final float32) {
 // The distances are in nautical miles, so the pattern has a realistic size
 // regardless of runway length, and are multiplied by scale (see
 // patternScale). Standard left traffic.
-func generatePatternLap(rwy, opp av.Runway, elevation, ceiling int, scale, nmPerLongitude,
+func generatePatternLap(rwy, opp av.Runway, elevation, ceiling int, scale,
 	magneticVariation float32) []av.Waypoint {
-	b := newPatternBuilder(rwy, elevation, ceiling, nmPerLongitude, magneticVariation)
+	b := newPatternBuilder(rwy, elevation, ceiling, magneticVariation)
 	rwyLen := math.NMDistance2LL(rwy.Threshold, opp.Threshold)
 	offset, final := patternDimensions(scale)
 	// The crosswind turn starts past the departure end of the runway.
@@ -299,7 +297,7 @@ func (s *Sim) spawnPatternAircraft() {
 		ac.TouchAndGosRemaining = touchAndGos - 1 // first lap is in progress, remaining are after
 
 		wps := generatePatternLap(rwy, opp, faaAP.Elevation, patternCeiling,
-			patternScale(db.DB.AircraftPerformance[ac.AircraftType]), s.State.NmPerLongitude, s.State.MagneticVariation)
+			patternScale(db.DB.AircraftPerformance[ac.AircraftType]), s.State.MagneticVariation)
 
 		err := ac.InitializeVFRDeparture(ap, wps, s.PilotDelays, false, s.State.NmPerLongitude,
 			s.State.MagneticVariation, s.wxModel, now, s.Rand, s.lg)
@@ -470,7 +468,7 @@ func (s *Sim) resetPatternLap(ac *Aircraft) {
 	// happens when _pat_threshold is the only waypoint remaining after the
 	// touch-and-go; flying the new lap from the runway drops it.
 	ac.Nav.FlyFromRunway(generatePatternLap(rwy, opp, faaAP.Elevation, ceiling, patternScale(ac.Nav.Perf),
-		s.State.NmPerLongitude, s.State.MagneticVariation))
+		s.State.MagneticVariation))
 
 	// Reset FirstSeen so that when the aircraft climbs back out of the
 	// surface tracking filter, it goes through the tentative track stage
@@ -549,13 +547,13 @@ func (s *Sim) enterPattern(ac *Aircraft, airport av.ICAOAirportCode) {
 	hdgToRwy := math.Heading2LL(ac.Position(), rwy.Threshold)
 	if math.HeadingDifference(hdgToRwy, math.MagneticToTrue(rwy.Heading, s.State.MagneticVariation)) <= 60 && s.finalClear(airport) {
 		ac.Nav.FlyRoute(generateStraightInWaypoints(rwy, faaAP.Elevation, ceiling,
-			s.State.NmPerLongitude, s.State.MagneticVariation))
+			s.State.MagneticVariation))
 		s.lg.Info("VFR arrival straight-in",
 			slog.String("callsign", string(ac.ADSBCallsign)),
 			slog.String("airport", string(airport)))
 	} else {
 		ac.Nav.FlyRoute(generatePatternEntryWaypoints(rwy, opp, faaAP.Elevation, ceiling, patternScale(ac.Nav.Perf),
-			s.State.NmPerLongitude, s.State.MagneticVariation))
+			s.State.MagneticVariation))
 		s.lg.Info("VFR arrival 45-to-downwind",
 			slog.String("callsign", string(ac.ADSBCallsign)),
 			slog.String("airport", string(airport)))
@@ -747,12 +745,12 @@ func (s *Sim) generateOrbitWaypoints(airport av.ICAOAirportCode) []av.Waypoint {
 
 	lateralDist := s.Rand.Float32Range(vfrOrbitOffset-vfrOrbitScatter, vfrOrbitOffset+vfrOrbitScatter)
 	alongDist := s.Rand.Float32Range(-vfrOrbitScatter, vfrOrbitScatter)
-	center := math.Offset2LL(rwy.Threshold, rightHdg, lateralDist, s.State.NmPerLongitude)
-	center = math.Offset2LL(center, depHdg, alongDist, s.State.NmPerLongitude)
+	center := math.Offset2LL(rwy.Threshold, rightHdg, lateralDist)
+	center = math.Offset2LL(center, depHdg, alongDist)
 
 	wps := make([]av.Waypoint, 4)
 	for i, hdg := range []math.TrueHeading{0, 90, 180, 270} {
-		p := math.Offset2LL(center, hdg, vfrOrbitRadius, s.State.NmPerLongitude)
+		p := math.Offset2LL(center, hdg, vfrOrbitRadius)
 		wp := av.Waypoint{
 			Fix:      fmt.Sprintf("_orbit_%d", i+1),
 			Location: p,
@@ -776,8 +774,8 @@ func (s *Sim) generateOrbitWaypoints(airport av.ICAOAirportCode) []av.Waypoint {
 // same dimensions as generatePatternLap, likewise multiplied by scale. The
 // last waypoint has the Delete flag set.
 func generatePatternEntryWaypoints(rwy, opp av.Runway, elevation, ceiling int,
-	scale, nmPerLongitude, magneticVariation float32) []av.Waypoint {
-	b := newPatternBuilder(rwy, elevation, ceiling, nmPerLongitude, magneticVariation)
+	scale, magneticVariation float32) []av.Waypoint {
+	b := newPatternBuilder(rwy, elevation, ceiling, magneticVariation)
 	rwyLen := math.NMDistance2LL(rwy.Threshold, opp.Threshold)
 	offset, final := patternDimensions(scale)
 	// The 45-degree leg starts 1.5 turn radii out from downwind. A longer
@@ -803,8 +801,8 @@ func generatePatternEntryWaypoints(rwy, opp av.Runway, elevation, ceiling int,
 // a lineup point 2nm out at 300' AGL, the threshold, and a runway end point.
 // The last waypoint has the Delete flag set.
 func generateStraightInWaypoints(rwy av.Runway, elevation, ceiling int,
-	nmPerLongitude, magneticVariation float32) []av.Waypoint {
-	b := newPatternBuilder(rwy, elevation, ceiling, nmPerLongitude, magneticVariation)
+	magneticVariation float32) []av.Waypoint {
+	b := newPatternBuilder(rwy, elevation, ceiling, magneticVariation)
 
 	wps := make([]av.Waypoint, 0, 3)
 	wps = append(wps, b.waypoint("_pat_lineup", -2, 0, 300, 70, av.VFRPhaseStraightIn))

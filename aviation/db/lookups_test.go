@@ -54,7 +54,7 @@ func TestFRDRoundTrip(t *testing.T) {
 			t.Fatalf("%s doesn't locate", fix)
 		}
 		for _, hdg := range []float32{0, 45, 179, 270, 359.8} {
-			p := math.Offset2LL(loc, math.TrueHeading(hdg), 23.3, math.NMPerLongitudeAt(loc))
+			p := math.Offset2LL(loc, math.TrueHeading(hdg), 23.3)
 			frd, ok := FormatFRD(fix, loc, p)
 			if !ok {
 				t.Errorf("%s: no FRD for %v", fix, p)

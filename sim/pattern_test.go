@@ -214,10 +214,10 @@ func flyPatternEntry(t *testing.T, aircraftType string, scale float32) patternEn
 		t.Fatalf("unknown aircraft type %q", aircraftType)
 	}
 
-	wps := generatePatternEntryWaypoints(rwy, opp, ap.Elevation, ap.Elevation+3000, scale, nmPerLongitude,
+	wps := generatePatternEntryWaypoints(rwy, opp, ap.Elevation, ap.Elevation+3000, scale,
 		magneticVariation)
 	rightHdg := math.OffsetHeading(math.MagneticToTrue(rwy.Heading, magneticVariation), 90)
-	start := math.Offset2LL(rwy.Threshold, rightHdg, vfrOrbitOffset, nmPerLongitude)
+	start := math.Offset2LL(rwy.Threshold, rightHdg, vfrOrbitOffset)
 	speed := max(patternSpeed, perf.MinimumSpeed())
 	altitude := float32(ap.Elevation + 1500)
 	n := nav.Nav{

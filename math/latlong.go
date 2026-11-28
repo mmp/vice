@@ -407,15 +407,15 @@ func LL2NM(p Point2LL, nmPerLongitude float32) [2]float32 {
 	return [2]float32{p[0] * nmPerLongitude, p[1] * NMPerLatitude}
 }
 
-// Offset2LL returns the point at distance dist along the vector with true
-// heading hdg from the given point. It assumes a (locally) flat earth.
-func Offset2LL(pll Point2LL, hdg TrueHeading, dist float32, nmPerLongitude float32) Point2LL {
-	p := LL2NM(pll, nmPerLongitude)
-	h := Radians(hdg)
-	v := [2]float32{Sin(h), Cos(h)}
-	v = Scale2f(v, float32(dist))
-	p = Add2f(p, v)
-	return NM2LL(p, nmPerLongitude)
+// Offset2LL returns the point at distance dist nm along true heading hdg
+// from the given point. The change in latitude doesn't depend on the
+// longitude scale, so longitude is scaled at the mean latitude of the two
+// points, as Heading2LL scales it: Heading2LL from the point to the result
+// gives hdg back.
+func Offset2LL(pll Point2LL, hdg TrueHeading, dist float32) Point2LL {
+	v := Scale2f(HeadingVector(hdg), dist)
+	lat := pll[1] + v[1]/NMPerLatitude
+	return Point2LL{pll[0] + v[0]/NMPerLongitudeAt(Point2LL{0, (pll[1] + lat) / 2}), lat}
 }
 
 // Store Point2LLs as strings is JSON, for compactness/friendliness...

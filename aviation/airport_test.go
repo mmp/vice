@@ -1038,15 +1038,14 @@ func TestTrafficRouteSTARs(t *testing.T) {
 // testFinal returns an approach to runway 35 whose final approach course
 // flies the given true course through the threshold.
 func testFinal(typ ApproachType, thr35, thr17 math.Point2LL, course math.TrueHeading) *Approach {
-	nmPerLongitude := math.NMPerLongitudeAt(thr35)
 	back := math.OppositeHeading(course)
-	faf := Waypoint{Fix: "FAF", Location: math.Offset2LL(thr35, back, 5, nmPerLongitude)}
+	faf := Waypoint{Fix: "FAF", Location: math.Offset2LL(thr35, back, 5)}
 	faf.SetFAF(true)
 	return &Approach{Type: typ, Runway: "35", Threshold: thr35, OppositeThreshold: thr17,
 		Waypoints: []WaypointArray{{
-			{Fix: "IF", Location: math.Offset2LL(thr35, back, 10, nmPerLongitude)},
+			{Fix: "IF", Location: math.Offset2LL(thr35, back, 10)},
 			faf,
-			{Fix: "MAP", Location: math.Offset2LL(thr35, back, 0.5, nmPerLongitude)},
+			{Fix: "MAP", Location: math.Offset2LL(thr35, back, 0.5)},
 		}}}
 }
 
@@ -1056,7 +1055,7 @@ func testFinal(typ ApproachType, thr35, thr17 math.Point2LL, course math.TrueHea
 func TestFinalApproachCourseLine(t *testing.T) {
 	thr35 := math.Point2LL{-111.96, 40.77}
 	nmPerLongitude := math.NMPerLongitudeAt(thr35)
-	thr17 := math.Offset2LL(thr35, 0, 1.5, nmPerLongitude)
+	thr17 := math.Offset2LL(thr35, 0, 1.5)
 
 	for _, tc := range []struct {
 		name   string
@@ -1082,7 +1081,7 @@ func TestFinalApproachCourseLine(t *testing.T) {
 	// An RNAV final that turns at the FAF follows the leg into the FAF as far
 	// as the FAF.
 	turning := testFinal(RNAVApproach, thr35, thr17, 0)
-	turning.Waypoints[0][0].Location = math.Offset2LL(turning.Waypoints[0][1].Location, 150, 5, nmPerLongitude)
+	turning.Waypoints[0][0].Location = math.Offset2LL(turning.Waypoints[0][1].Location, 150, 5)
 	if line := turning.FinalApproachCourseLine(nmPerLongitude, -11); line[1] != turning.Waypoints[0][1].Location {
 		t.Errorf("turning at the FAF: course line ends at %v, expected the FAF", line[1])
 	}
@@ -1110,9 +1109,8 @@ func TestFinalApproachCourseLine(t *testing.T) {
 // leg, whatever their order and however the legs line up with the runway.
 func TestFAFSegment(t *testing.T) {
 	thr35 := math.Point2LL{-111.96, 40.77}
-	nmPerLongitude := math.NMPerLongitudeAt(thr35)
 	at := func(fix string, hdg math.TrueHeading, dist float32) Waypoint {
-		return Waypoint{Fix: fix, Location: math.Offset2LL(thr35, hdg, dist, nmPerLongitude)}
+		return Waypoint{Fix: fix, Location: math.Offset2LL(thr35, hdg, dist)}
 	}
 	faf := at("FAF", 180, 5)
 	faf.SetFAF(true)
@@ -1128,7 +1126,7 @@ func TestFAFSegment(t *testing.T) {
 
 	for name, routes := range map[string][]WaypointArray{"procedure turn feeder": feeder, "RF leg": curved} {
 		ap := &Approach{Type: RNAVApproach, Runway: "35", Threshold: thr35,
-			OppositeThreshold: math.Offset2LL(thr35, 0, 1.5, nmPerLongitude), Waypoints: routes}
+			OppositeThreshold: math.Offset2LL(thr35, 0, 1.5), Waypoints: routes}
 		wps, i := ap.FAFSegment(-11)
 		if wps[0].Fix != "IF" || wps[i].Fix != "FAF" {
 			t.Errorf("%s: got the route from %s with %s as its FAF, expected the one from IF", name, wps[0].Fix, wps[i].Fix)
@@ -1142,13 +1140,13 @@ func TestFAFSegment(t *testing.T) {
 func TestCheckCourseAlignment(t *testing.T) {
 	thr35 := math.Point2LL{-111.96, 40.77}
 	nmPerLongitude := math.NMPerLongitudeAt(thr35)
-	thr17 := math.Offset2LL(thr35, 0, 1.5, nmPerLongitude)
+	thr17 := math.Offset2LL(thr35, 0, 1.5)
 	final := func(typ ApproachType, course math.TrueHeading) *Approach {
 		back := math.OppositeHeading(course)
-		faf := Waypoint{Fix: "FAF", Location: math.Offset2LL(thr35, back, 5, nmPerLongitude)}
+		faf := Waypoint{Fix: "FAF", Location: math.Offset2LL(thr35, back, 5)}
 		faf.SetFAF(true)
 		return &Approach{Type: typ, Runway: "35", Threshold: thr35, OppositeThreshold: thr17,
-			Waypoints: []WaypointArray{{{Fix: "IF", Location: math.Offset2LL(thr35, back, 10, nmPerLongitude)}, faf}}}
+			Waypoints: []WaypointArray{{{Fix: "IF", Location: math.Offset2LL(thr35, back, 10)}, faf}}}
 	}
 
 	for _, tc := range []struct {

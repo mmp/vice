@@ -463,7 +463,8 @@ func (ac *Aircraft) calledReportingPoint(id string, oclock, miles int) *av.Repor
 	target := ac.Position()
 	if oclock > 0 {
 		target = math.Offset2LL(target, math.MagneticToTrue(ac.oclockBearing(oclock), ac.MagneticVariation()),
-			float32(miles), ac.NmPerLongitude())
+			float32(miles))
+
 	} else if ahead := util.FilterSlice(points, ac.reportingPointAhead); len(ahead) > 0 {
 		points = ahead
 	}

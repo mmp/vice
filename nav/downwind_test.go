@@ -26,14 +26,13 @@ func downwindFlight(t *testing.T, abeam, lateral, hdgOffset, alt float32) *Fligh
 	if !ok {
 		t.Fatal("KSFO 28L not found")
 	}
-	nmPerLong := math.NMPerLongitudeAt(rwy.Threshold)
 	magVar, err := db.DB.MagneticGrid.Lookup(rwy.Threshold)
 	if err != nil {
 		t.Fatal(err)
 	}
 	landing := float32(math.MagneticToTrue(rwy.Heading, magVar))
-	p := math.Offset2LL(rwy.Threshold, math.TrueHeading(math.NormalizeHeading(landing+180)), abeam, nmPerLong)
-	p = math.Offset2LL(p, math.TrueHeading(math.NormalizeHeading(landing+90)), lateral, nmPerLong)
+	p := math.Offset2LL(rwy.Threshold, math.TrueHeading(math.NormalizeHeading(landing+180)), abeam)
+	p = math.Offset2LL(p, math.TrueHeading(math.NormalizeHeading(landing+90)), lateral)
 	hdg := math.TrueToMagnetic(math.TrueHeading(math.NormalizeHeading(landing+180+hdgOffset)), magVar)
 	f := NewArrivalFlight(t, ArrivalConfig{
 		Waypoints:        p.DMSString(),
@@ -202,7 +201,6 @@ func TestVisualClearanceFromAnywhereLands(t *testing.T) {
 		if !ok {
 			t.Fatalf("%s %s not found", tc.airport, tc.runway)
 		}
-		nmPerLong := math.NMPerLongitudeAt(rwy.Threshold)
 		magVar, err := db.DB.MagneticGrid.Lookup(rwy.Threshold)
 		if err != nil {
 			t.Fatal(err)
@@ -215,7 +213,7 @@ func TestVisualClearanceFromAnywhereLands(t *testing.T) {
 				for hdg := float32(0); hdg < 360; hdg += 45 {
 					name := fmt.Sprintf("%s %s (charted %v) %.1f nm out at %.0f degrees, heading %.0f off the runway",
 						tc.airport, tc.runway, tc.charted, dist, bearing, hdg)
-					p := math.Offset2LL(rwy.Threshold, math.TrueHeading(math.NormalizeHeading(landing+180+bearing)), dist, nmPerLong)
+					p := math.Offset2LL(rwy.Threshold, math.TrueHeading(math.NormalizeHeading(landing+180+bearing)), dist)
 					alt := elev + max(1500, 900+(dist-3)*ftPerNMOnGlideslope) + 300
 					f := NewArrivalFlight(t, ArrivalConfig{
 						Waypoints:        p.DMSString(),
@@ -330,7 +328,6 @@ func TestVisualCrossingFinalCloseInLinesUp(t *testing.T) {
 		name := fmt.Sprintf("%s %s, %.1f nm out heading %.0f off the runway", tc.airport, tc.runway, tc.dist, tc.hdg)
 		rwy, _ := av.LookupRunway(db.Lookups{}, tc.airport, tc.runway)
 		opp, _ := av.LookupOppositeRunway(db.Lookups{}, tc.airport, tc.runway)
-		nmPerLong := math.NMPerLongitudeAt(rwy.Threshold)
 		magVar, err := db.DB.MagneticGrid.Lookup(rwy.Threshold)
 		if err != nil {
 			t.Fatal(err)
@@ -339,7 +336,7 @@ func TestVisualCrossingFinalCloseInLinesUp(t *testing.T) {
 		elev := float32(rwy.Elevation)
 		alt := elev + max(1500, 900+(tc.dist-3)*ftPerNMOnGlideslope) + 300
 		f := NewArrivalFlight(t, ArrivalConfig{
-			Waypoints:        math.Offset2LL(rwy.Threshold, math.OppositeHeading(landing), tc.dist, nmPerLong).DMSString(),
+			Waypoints:        math.Offset2LL(rwy.Threshold, math.OppositeHeading(landing), tc.dist).DMSString(),
 			DepartureAirport: "KMCO",
 			ArrivalAirport:   tc.airport,
 			AircraftType:     "A320",
@@ -375,9 +372,9 @@ func TestVisualCapturedOnFinalWithoutFAF(t *testing.T) {
 		t.Fatal(err)
 	}
 	landing := math.Heading2LL(rwy.Threshold, opp.Threshold)
-	onFinal := math.Offset2LL(rwy.Threshold, math.OppositeHeading(landing), 6, nmPerLong)
+	onFinal := math.Offset2LL(rwy.Threshold, math.OppositeHeading(landing), 6)
 	f := NewArrivalFlight(t, ArrivalConfig{
-		Waypoints:        math.Offset2LL(onFinal, math.OffsetHeading(landing, -90), 1.5, nmPerLong).DMSString(),
+		Waypoints:        math.Offset2LL(onFinal, math.OffsetHeading(landing, -90), 1.5).DMSString(),
 		DepartureAirport: "KJFK",
 		ArrivalAirport:   "KFOK",
 		AircraftType:     "A320",

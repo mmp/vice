@@ -1099,12 +1099,12 @@ func LookupApproachGeometry(t testing.TB, airport av.ICAOAirportCode, approachID
 // right of outbound, negative = left of outbound.
 func (g ApproachGeometry) ThresholdOffset(distNM, lateralNM float32) math.Point2LL {
 	outbound := math.OppositeHeading(g.RunwayHeading)
-	onCourse := math.Offset2LL(g.Threshold, outbound, distNM, g.NmPerLongitude)
+	onCourse := math.Offset2LL(g.Threshold, outbound, distNM)
 	if lateralNM == 0 {
 		return onCourse
 	}
 	perpRight := math.OffsetHeading(outbound, 90)
-	return math.Offset2LL(onCourse, perpRight, lateralNM, g.NmPerLongitude)
+	return math.Offset2LL(onCourse, perpRight, lateralNM)
 }
 
 // FAFOffset returns a position at distNM along the outbound course from
@@ -1112,10 +1112,10 @@ func (g ApproachGeometry) ThresholdOffset(distNM, lateralNM float32) math.Point2
 // outbound, negative = left of outbound.
 func (g ApproachGeometry) FAFOffset(distNM, lateralNM float32) math.Point2LL {
 	outbound := math.OppositeHeading(g.RunwayHeading)
-	onCourse := math.Offset2LL(g.FAFLocation, outbound, distNM, g.NmPerLongitude)
+	onCourse := math.Offset2LL(g.FAFLocation, outbound, distNM)
 	if lateralNM == 0 {
 		return onCourse
 	}
 	perpRight := math.OffsetHeading(outbound, 90)
-	return math.Offset2LL(onCourse, perpRight, lateralNM, g.NmPerLongitude)
+	return math.Offset2LL(onCourse, perpRight, lateralNM)
 }

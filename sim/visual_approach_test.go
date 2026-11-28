@@ -37,14 +37,14 @@ type VisualScenario struct {
 // given runway: a 25nm extended-final waypoint back along the runway
 // reciprocal, then the threshold. The runway must already be registered via
 // setupTestRunway.
-func testApproachWaypoints(airport av.ICAOAirportCode, runway string, airportLoc math.Point2LL, nmPerLong float32) []av.WaypointArray {
+func testApproachWaypoints(airport av.ICAOAirportCode, runway string, airportLoc math.Point2LL) []av.WaypointArray {
 	rwy, ok := av.LookupRunway(db.Lookups{}, airport, runway)
 	if !ok {
 		return []av.WaypointArray{{{Fix: "RW" + runway, Location: airportLoc}}}
 	}
 	rwyTrue := math.MagneticToTrue(rwy.Heading, 0)
 	reciprocal := math.TrueHeading(math.NormalizeHeading(float32(rwyTrue) + 180))
-	extendedFinal := math.Offset2LL(airportLoc, reciprocal, 25, nmPerLong)
+	extendedFinal := math.Offset2LL(airportLoc, reciprocal, 25)
 	return []av.WaypointArray{{
 		{Fix: "FAF" + runway, Location: extendedFinal},
 		{Fix: "RW" + runway, Location: airportLoc},
@@ -99,8 +99,8 @@ func NewVisualScenario(t *testing.T, airportLoc math.Point2LL, runway string, ac
 	sim.State.Airports["KJFK"] = &av.Airport{
 		Location: airportLoc,
 		Approaches: map[string]*av.Approach{
-			"V" + runway: {Type: av.ChartedVisualApproach, Runway: runway, Waypoints: testApproachWaypoints("KJFK", runway, airportLoc, 52)},
-			"I" + runway: {Type: av.ILSApproach, Runway: runway, Waypoints: testApproachWaypoints("KJFK", runway, airportLoc, 52)},
+			"V" + runway: {Type: av.ChartedVisualApproach, Runway: runway, Waypoints: testApproachWaypoints("KJFK", runway, airportLoc)},
+			"I" + runway: {Type: av.ILSApproach, Runway: runway, Waypoints: testApproachWaypoints("KJFK", runway, airportLoc)},
 		},
 	}
 	sim.Aircraft[callsign] = ac
@@ -275,7 +275,7 @@ func makeVisualTestSim(airportLoc math.Point2LL, runway string) *Sim {
 	s.State.Airports["KJFK"] = &av.Airport{
 		Location: airportLoc,
 		Approaches: map[string]*av.Approach{
-			"V13L": {Type: av.ChartedVisualApproach, Runway: runway, Waypoints: testApproachWaypoints("KJFK", runway, airportLoc, 52)},
+			"V13L": {Type: av.ChartedVisualApproach, Runway: runway, Waypoints: testApproachWaypoints("KJFK", runway, airportLoc)},
 		},
 	}
 	return s
@@ -582,14 +582,13 @@ func visualApproachTo(rwy av.Runway, references ...*av.Approach) *av.Approach {
 	for _, ref := range references {
 		routes = append(routes, ref.Waypoints...)
 	}
-	nmPerLong := math.NMPerLongitudeAt(rwy.Threshold)
 	return &av.Approach{
 		Id:                "_VIS" + rwy.Id,
 		Type:              av.VisualApproach,
 		Runway:            rwy.Id,
 		FullName:          "Visual Approach Runway " + rwy.Id,
 		Threshold:         rwy.Threshold,
-		OppositeThreshold: math.Offset2LL(rwy.Threshold, math.TrueHeading(rwy.Heading), 1, nmPerLong),
+		OppositeThreshold: math.Offset2LL(rwy.Threshold, math.TrueHeading(rwy.Heading), 1),
 		Waypoints:         routes,
 	}
 }
@@ -1729,7 +1728,7 @@ func TestFutureFieldCheckRetriesWhenFieldNotVisible(t *testing.T) {
 func addTrafficAtBearing(sim *Sim, ac *Aircraft, callsign av.ADSBCallsign, bearing math.TrueHeading,
 	rangeNM, dAlt float32) *Aircraft {
 	traffic := makeVisualTestAircraft(
-		math.Offset2LL(ac.Position(), bearing, rangeNM, ac.NmPerLongitude()), 180)
+		math.Offset2LL(ac.Position(), bearing, rangeNM), 180)
 	traffic.ADSBCallsign = callsign
 	traffic.Nav.FlightState.Altitude = ac.Altitude() + dAlt
 	sim.Aircraft[callsign] = traffic
@@ -1814,7 +1813,7 @@ func TestTrafficAdvisoryMatchesLongRangeCall(t *testing.T) {
 	// did nothing wrong.
 	traffic := addTrafficAtBearing(sim, ac, "DAL456", 195, 10, 0)
 
-	callPos := math.Offset2LL(ac.Position(), 180, 10, ac.NmPerLongitude())
+	callPos := math.Offset2LL(ac.Position(), 180, 10)
 	if off := math.NMDistance2LL(callPos, traffic.Position()); off < 2.5 {
 		t.Fatalf("test no longer exercises a long-range bearing error: %.2f NM off", off)
 	}
@@ -1867,7 +1866,7 @@ func TestSeenTrafficSurvivesWhileVisible(t *testing.T) {
 	}
 
 	// Now put it behind the aircraft.
-	traffic.Nav.FlightState.Position = math.Offset2LL(ac.Position(), 0, 2, ac.NmPerLongitude())
+	traffic.Nav.FlightState.Position = math.Offset2LL(ac.Position(), 0, 2)
 	ac.refreshSeenTraffic(sim.State.SimTime, sim.Aircraft)
 	if len(ac.SeenTraffic) != 0 {
 		t.Error("expected a stale sighting to drop once the traffic is behind")

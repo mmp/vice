@@ -196,9 +196,9 @@ func runOutboundCase(t *testing.T, c outboundCase) outboundMetrics {
 	nmPerLong := math.NMPerLongitudeAt(base)
 	const inTrue = 20
 	outTrue := math.NormalizeHeading(float32(inTrue) + c.turnDeg)
-	pB := math.Offset2LL(base, math.TrueHeading(350), 40, nmPerLong)
-	pA := math.Offset2LL(pB, math.TrueHeading(inTrue+180), c.legNM, nmPerLong)
-	pC := math.Offset2LL(pB, math.TrueHeading(outTrue), c.legNM, nmPerLong)
+	pB := math.Offset2LL(base, math.TrueHeading(350), 40)
+	pA := math.Offset2LL(pB, math.TrueHeading(inTrue+180), c.legNM)
+	pC := math.Offset2LL(pB, math.TrueHeading(outTrue), c.legNM)
 
 	f := NewArrivalFlight(t, ArrivalConfig{
 		Waypoints:        pA.DMSString() + " " + pB.DMSString() + " " + pC.DMSString(),
@@ -767,9 +767,9 @@ func TestCourseInterceptSweep(t *testing.T) {
 func benchOutboundState(b *testing.B) (*FlightTest, math.Point2LL, math.MagneticHeading) {
 	base := db.DB.Airports["KJFK"].Location
 	nmPerLong := math.NMPerLongitudeAt(base)
-	pB := math.Offset2LL(base, math.TrueHeading(350), 40, nmPerLong)
-	pA := math.Offset2LL(pB, math.TrueHeading(200), 16, nmPerLong)
-	pC := math.Offset2LL(pB, math.TrueHeading(110), 16, nmPerLong)
+	pB := math.Offset2LL(base, math.TrueHeading(350), 40)
+	pA := math.Offset2LL(pB, math.TrueHeading(200), 16)
+	pC := math.Offset2LL(pB, math.TrueHeading(110), 16)
 
 	f := NewArrivalFlight(b, ArrivalConfig{
 		Waypoints:        pA.DMSString() + " " + pB.DMSString() + " " + pC.DMSString(),

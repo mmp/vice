@@ -25,7 +25,7 @@ var reportingPointTestPosition = math.Point2LL{0, -8.0 / 60}
 // fromTestPosition returns the point nm miles from reportingPointTestPosition on the
 // given bearing.
 func fromTestPosition(bearing, nm float32) math.Point2LL {
-	return math.Offset2LL(reportingPointTestPosition, math.TrueHeading(bearing), nm, 52)
+	return math.Offset2LL(reportingPointTestPosition, math.TrueHeading(bearing), nm)
 }
 
 func testReportingPoint(id string, loc math.Point2LL, names ...string) *av.ReportingPoint {

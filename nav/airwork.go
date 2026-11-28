@@ -181,7 +181,7 @@ func (aw *Airwork) fly(nav *Nav, wxs wx.Sample) bool {
 		*pr = AirworkProgress{Started: true, Heading: fs.Heading, Altitude: fs.Altitude, IAS: fs.IAS}
 		if seg.Kind == AirworkCircle {
 			side := math.MagneticToTrue(fs.Heading, fs.MagneticVariation) + math.TrueHeading(90*math.Sign(seg.Turn))
-			pr.Center = math.Offset2LL(fs.Position, side, seg.Radius, fs.NmPerLongitude)
+			pr.Center = math.Offset2LL(fs.Position, side, seg.Radius)
 			pr.Bearing = math.Heading2LL(pr.Center, fs.Position)
 		}
 	}

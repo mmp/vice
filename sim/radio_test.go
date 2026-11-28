@@ -232,7 +232,7 @@ func TestUnidentifiedArrivalCallsAtHandoff(t *testing.T) {
 	ac.ControllerFrequency = ""
 	ac.Squawk = av.NoAssignedCodeSquawk
 	ac.Mode = av.TransponderModeAltitude
-	ac.Nav.FlightState.Position = math.Offset2LL(fix, 270, 5, nmPerLongitude)
+	ac.Nav.FlightState.Position = math.Offset2LL(fix, 270, 5)
 	ac.Nav.FlightState.NmPerLongitude = nmPerLongitude
 	ac.Nav.FlightState.Altitude = 8000
 	ac.Nav.Waypoints = av.WaypointArray{{Fix: "JFK", Location: fix}}

@@ -230,7 +230,7 @@ func (ap *Approach) atpaCourse(length, nmPerLongitude, magneticVariation float32
 		}
 		anchor := pts[len(pts)-1].Location
 		up := max(length-math.NMDistance2LL(anchor, ap.Threshold), 1)
-		pts = append(pts, CRDARoutePoint{Location: math.Offset2LL(anchor, back, up, nmPerLongitude)})
+		pts = append(pts, CRDARoutePoint{Location: math.Offset2LL(anchor, back, up)})
 		slices.Reverse(pts)
 	} else {
 		start := max(slices.IndexFunc(wps, func(wp Waypoint) bool { return wp.FAF() }), 0)

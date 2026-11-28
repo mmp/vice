@@ -688,7 +688,7 @@ func TestNotTimeYetDoesNotClimbToRestrictionBehind(t *testing.T) {
 	})
 	behind := av.MakeAtAltitudeRestriction(2000)
 	f.nav.Altitude.Restriction = &behind
-	f.nav.FlightState.Position = math.Offset2LL(f.nav.Waypoints[0].Location, 0, 5, f.nav.FlightState.NmPerLongitude)
+	f.nav.FlightState.Position = math.Offset2LL(f.nav.Waypoints[0].Location, 0, 5)
 
 	if alt, _, _ := f.nav.TargetAltitude(); alt > 1910 {
 		t.Errorf("TargetAltitude = %.0f, want no climb above 1910", alt)
@@ -716,11 +716,10 @@ func TestVFRStraightInStaysAboveField(t *testing.T) {
 		t.Fatal("unknown runway KJFK/22L")
 	}
 	elev := float32(db.DB.Airports["KJFK"].Elevation)
-	nmPerLong := f.nav.FlightState.NmPerLongitude
 	magVar := f.nav.FlightState.MagneticVariation
 	rwyTrue := math.MagneticToTrue(rwy.Heading, magVar)
 	along := func(dist float32) math.Point2LL {
-		return math.Offset2LL(rwy.Threshold, rwyTrue, dist, nmPerLong)
+		return math.Offset2LL(rwy.Threshold, rwyTrue, dist)
 	}
 	waypoint := func(fix string, dist, agl, speed float32) av.Waypoint {
 		wp := av.Waypoint{Fix: fix, Location: along(dist), VFRPhase: av.VFRPhaseStraightIn}
@@ -1919,11 +1918,10 @@ func TestClearedVisualDescentEndsAtAssignedAltitude(t *testing.T) {
 	if !ok {
 		t.Fatal("unknown runway KBHM/6")
 	}
-	nmPerLong := math.NMPerLongitudeAt(rwy.Threshold)
 	outbound := math.OppositeHeading(math.MagneticToTrue(rwy.Heading, 0))
 	at := func(dist float32) math.Point2LL {
-		p := math.Offset2LL(rwy.Threshold, outbound, dist, nmPerLong)
-		return math.Offset2LL(p, math.OffsetHeading(outbound, 90), 4, nmPerLong)
+		p := math.Offset2LL(rwy.Threshold, outbound, dist)
+		return math.Offset2LL(p, math.OffsetHeading(outbound, 90), 4)
 	}
 
 	f := NewArrivalFlight(t, ArrivalConfig{
@@ -1959,11 +1957,10 @@ func TestClearedVisualProfileReleasesAssignedAltitude(t *testing.T) {
 	if !ok {
 		t.Fatal("unknown runway KBHM/6")
 	}
-	nmPerLong := math.NMPerLongitudeAt(rwy.Threshold)
 	outbound := math.OppositeHeading(math.MagneticToTrue(rwy.Heading, 0))
 	at := func(dist float32) math.Point2LL {
-		p := math.Offset2LL(rwy.Threshold, outbound, dist, nmPerLong)
-		return math.Offset2LL(p, math.OffsetHeading(outbound, 90), 4, nmPerLong)
+		p := math.Offset2LL(rwy.Threshold, outbound, dist)
+		return math.Offset2LL(p, math.OffsetHeading(outbound, 90), 4)
 	}
 
 	assigned := float32(rwy.Elevation) + 1650
@@ -2082,10 +2079,9 @@ func setupChartedVisual(f *FlightTest) chartedVisual {
 		f.t.Fatal("unknown runway KJFK/22L")
 	}
 
-	nmPerLong := f.nav.FlightState.NmPerLongitude
 	inbound := math.MagneticToTrue(rwy.Heading, f.nav.FlightState.MagneticVariation)
 	at := func(nm float32) math.Point2LL {
-		return math.Offset2LL(rwy.Threshold, math.NormalizeHeading(inbound+180), nm, nmPerLong)
+		return math.Offset2LL(rwy.Threshold, math.NormalizeHeading(inbound+180), nm)
 	}
 
 	crossing := av.Waypoint{Fix: "MILLO", Location: at(9)}
@@ -2164,8 +2160,7 @@ func TestChartedVisualDescendsFromAssignedAltitude(t *testing.T) {
 	// converging at 45°, so the aircraft joins 8 nm out — past MILLO. That
 	// leaves 22 nm of track miles to lose 5000 ft, below a 3 degree path, so
 	// the aircraft holds 5000 until it meets the path.
-	nmPerLong := f.nav.FlightState.NmPerLongitude
-	f.nav.FlightState.Position = math.Offset2LL(cv.at(18), math.NormalizeHeading(cv.inbound+90), 10, nmPerLong)
+	f.nav.FlightState.Position = math.Offset2LL(cv.at(18), math.NormalizeHeading(cv.inbound+90), 10)
 	intercept := math.TrueToMagnetic(math.NormalizeHeading(cv.inbound-45), f.nav.FlightState.MagneticVariation)
 	f.nav.FlightState.Heading = intercept
 	f.nav.Heading = Heading{Assigned: &intercept}
@@ -2434,7 +2429,7 @@ func TestVFRHeldUnderShelf(t *testing.T) {
 
 			origin := f.nav.FlightState.Position
 			waypoint := func(fix string, dist float32, ar av.AltitudeRestriction) av.Waypoint {
-				wp := av.Waypoint{Fix: fix, Location: math.Offset2LL(origin, 90, dist, f.nav.FlightState.NmPerLongitude)}
+				wp := av.Waypoint{Fix: fix, Location: math.Offset2LL(origin, 90, dist)}
 				wp.SetAltitudeRestriction(ar)
 				return wp
 			}

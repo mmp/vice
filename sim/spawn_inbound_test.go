@@ -708,7 +708,7 @@ func TestHoldingStack(t *testing.T) {
 	if !held[1].Nav.HoldingAt("RACKI") {
 		t.Error("released the next arrival with the one before it still at the fix")
 	}
-	held[0].Nav.FlightState.Position = math.Offset2LL(fix, 90, minArrivalTrailNM+1, s.State.NmPerLongitude)
+	held[0].Nav.FlightState.Position = math.Offset2LL(fix, 90, minArrivalTrailNM+1)
 	s.updateHoldingStacks()
 	if held[1].Nav.HoldingAt("RACKI") || !held[2].Nav.HoldingAt("RACKI") {
 		t.Error("didn't release the next arrival once the one before it was clear of the fix")

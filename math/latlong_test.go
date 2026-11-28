@@ -178,3 +178,24 @@ func TestNMDistanceToSegment2LL(t *testing.T) {
 		}
 	}
 }
+
+// TestOffset2LL checks that Offset2LL and Heading2LL agree, that offsetting
+// back along the opposite heading returns to the start, and that the
+// distance is close to the great-circle distance.
+func TestOffset2LL(t *testing.T) {
+	for _, lat := range []float32{0, 21.3, 40.6, 61.2} {
+		p := Point2LL{-100, lat}
+		for hdg := TrueHeading(0); hdg < 360; hdg += 15 {
+			q := Offset2LL(p, hdg, 30)
+			if h := Heading2LL(p, q); HeadingDifference(h, hdg) > 1e-3 {
+				t.Errorf("lat %.1f heading %.0f: Heading2LL gives %.4f", lat, hdg, h)
+			}
+			if back := Offset2LL(q, OppositeHeading(hdg), 30); Abs(back[0]-p[0]) > 1e-5 || Abs(back[1]-p[1]) > 1e-5 {
+				t.Errorf("lat %.1f heading %.0f: offsetting back gives %v, want %v", lat, hdg, back, p)
+			}
+			if d := NMDistance2LL(p, q); Abs(d-30) > 0.05 {
+				t.Errorf("lat %.1f heading %.0f: %.3fnm from the start, want 30", lat, hdg, d)
+			}
+		}
+	}
+}

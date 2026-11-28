@@ -179,7 +179,7 @@ func TestTerrainUnderMVAs(t *testing.T) {
 				}
 				m := entries[i]
 				if slices.ContainsFunc(around, func(hdg math.TrueHeading) bool {
-					return !m.Inside(math.Offset2LL(p, hdg, reach, nmPerLongitude))
+					return !m.Inside(math.Offset2LL(p, hdg, reach))
 				}) {
 					continue
 				}

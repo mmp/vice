@@ -1080,7 +1080,8 @@ func parseRALocation(sp *Scope, ctx *scope.Context, text string) (math.Point2LL,
 		}
 
 		p = math.Offset2LL(p, math.MagneticToTrue(math.MagneticHeading(bearing), ctx.MagneticVariation),
-			float32(dist), ctx.NmPerLongitude)
+			float32(dist))
+
 	}
 
 	// TODO: ILL GEO LOC if lat/long or fix-offset location is "not on the system plane"(?)

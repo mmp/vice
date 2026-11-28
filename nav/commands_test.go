@@ -698,13 +698,12 @@ func setupClearedVisual(t *testing.T, runway string) *FlightTest {
 		t.Fatalf("unknown runway KJFK/%s", runway)
 	}
 
-	nmPerLong := f.nav.FlightState.NmPerLongitude
 	magVar := f.nav.FlightState.MagneticVariation
 	rwyTrue := math.MagneticToTrue(rwy.Heading, magVar)
 	reciprocal := math.TrueHeading(math.NormalizeHeading(float32(rwyTrue) + 180))
 
 	offset := func(dist float32) math.Point2LL {
-		return math.Offset2LL(rwy.Threshold, reciprocal, dist, nmPerLong)
+		return math.Offset2LL(rwy.Threshold, reciprocal, dist)
 	}
 
 	f.nav.FlightState.Position = offset(12)

@@ -17,7 +17,7 @@ import (
 func atpaTestAirport(t *testing.T, approaches map[string]*Approach) (*Airport, math.Point2LL, float32) {
 	thr35 := math.Point2LL{-111.96, 40.77}
 	nmPerLongitude := math.NMPerLongitudeAt(thr35)
-	thr17 := math.Offset2LL(thr35, 0, 1.5, nmPerLongitude)
+	thr17 := math.Offset2LL(thr35, 0, 1.5)
 
 	oldDB := testDB
 	testDB = testDatabase{Airports: map[ICAOAirportCode]testAirport{
@@ -31,11 +31,10 @@ func atpaTestAirport(t *testing.T, approaches map[string]*Approach) (*Airport, m
 // atpaTestFinal is testFinal's approach with the threshold waypoint that
 // InitializeWaypoints adds, and a turn onto the runway if turn is set.
 func atpaTestFinal(typ ApproachType, thr35 math.Point2LL, course math.TrueHeading, turn bool) *Approach {
-	nmPerLongitude := math.NMPerLongitudeAt(thr35)
-	thr17 := math.Offset2LL(thr35, 0, 1.5, nmPerLongitude)
+	thr17 := math.Offset2LL(thr35, 0, 1.5)
 	ap := testFinal(typ, thr35, thr17, course)
 	if turn {
-		ap.Waypoints[0] = append(ap.Waypoints[0], Waypoint{Fix: "_35_LOC_TURN", Location: math.Offset2LL(thr35, 0, -1, nmPerLongitude)})
+		ap.Waypoints[0] = append(ap.Waypoints[0], Waypoint{Fix: "_35_LOC_TURN", Location: math.Offset2LL(thr35, 0, -1)})
 	}
 	ap.Waypoints[0] = append(ap.Waypoints[0], Waypoint{Fix: "_35_THRESHOLD", Location: thr35})
 	return ap
@@ -111,16 +110,16 @@ func TestATPAVolumesOffsetLocalizer(t *testing.T) {
 	// centerline, and its length counts the mile from the turn to the
 	// threshold.
 	lda, rnav := ap.ATPAVolumes["X35"], ap.ATPAVolumes["35"]
-	turn := math.Offset2LL(thr35, 0, -1, nmPerLongitude)
-	onLocalizer := math.Offset2LL(turn, 160, 5, nmPerLongitude)
-	onCenterline := math.Offset2LL(thr35, 180, 6, nmPerLongitude)
+	turn := math.Offset2LL(thr35, 0, -1)
+	onLocalizer := math.Offset2LL(turn, 160, 5)
+	onCenterline := math.Offset2LL(thr35, 180, 6)
 	if !lda.Inside(onLocalizer, 2000, 340, nmPerLongitude) || rnav.Inside(onLocalizer, 2000, 340, nmPerLongitude) {
 		t.Errorf("a point on the localizer should be in the LDA's volume only")
 	}
 	if lda.Inside(onCenterline, 2000, 0, nmPerLongitude) || !rnav.Inside(onCenterline, 2000, 0, nmPerLongitude) {
 		t.Errorf("a point on the centerline should be in the RNAV's volume only")
 	}
-	if !lda.Inside(math.Offset2LL(thr35, 180, 0.5, nmPerLongitude), 500, 0, nmPerLongitude) {
+	if !lda.Inside(math.Offset2LL(thr35, 180, 0.5), 500, 0, nmPerLongitude) {
 		t.Errorf("short final after the turn should be in the LDA's volume")
 	}
 	if math.Abs(lda.Path.Length-defaultATPALength) > 0.01 {
@@ -150,16 +149,16 @@ func TestATPAVolumesNearlyAlignedLocalizer(t *testing.T) {
 // extended back along the course into the FAF.
 func TestATPAVolumesCurvedFinal(t *testing.T) {
 	ap, thr35, nmPerLongitude := atpaTestAirport(t, nil)
-	turn := math.Offset2LL(thr35, 180, 1, nmPerLongitude) // 1nm final
-	faf := Waypoint{Fix: "FAF", Location: math.Offset2LL(turn, 315, 4, nmPerLongitude)}
+	turn := math.Offset2LL(thr35, 180, 1) // 1nm final
+	faf := Waypoint{Fix: "FAF", Location: math.Offset2LL(turn, 315, 4)}
 	faf.SetFAF(true)
-	iaf := Waypoint{Fix: "IAF", Location: math.Offset2LL(faf.Location, 45, 5, nmPerLongitude)}
+	iaf := Waypoint{Fix: "IAF", Location: math.Offset2LL(faf.Location, 45, 5)}
 	iaf.SetIAF(true)
 	ap.Approaches = map[string]*Approach{
-		"R35": {Type: RNAVApproach, Runway: "35", Threshold: thr35, OppositeThreshold: math.Offset2LL(thr35, 0, 1.5, nmPerLongitude),
+		"R35": {Type: RNAVApproach, Runway: "35", Threshold: thr35, OppositeThreshold: math.Offset2LL(thr35, 0, 1.5),
 			Waypoints: []WaypointArray{{
 				iaf,
-				{Fix: "IF", Location: math.Offset2LL(faf.Location, 315, 5, nmPerLongitude)},
+				{Fix: "IF", Location: math.Offset2LL(faf.Location, 315, 5)},
 				faf,
 				{Fix: "TURN", Location: turn},
 				{Fix: "_35_THRESHOLD", Location: thr35},
@@ -180,10 +179,10 @@ func TestATPAVolumesCurvedFinal(t *testing.T) {
 
 	// The path runs from the IF to the threshold, 10nm, and then 5nm more
 	// along the course into the FAF. The IAF's leg is off that course.
-	beyondIF := math.Offset2LL(faf.Location, 315, 8, nmPerLongitude)
-	towardIAF := math.Offset2LL(faf.Location, 45, 3, nmPerLongitude)
-	onFinal := math.Offset2LL(turn, 315, 2, nmPerLongitude)
-	centerline := math.Offset2LL(thr35, 180, 3, nmPerLongitude)
+	beyondIF := math.Offset2LL(faf.Location, 315, 8)
+	towardIAF := math.Offset2LL(faf.Location, 45, 3)
+	onFinal := math.Offset2LL(turn, 315, 2)
+	centerline := math.Offset2LL(thr35, 180, 3)
 	for _, tc := range []struct {
 		name   string
 		p      math.Point2LL
@@ -191,7 +190,7 @@ func TestATPAVolumesCurvedFinal(t *testing.T) {
 		inside bool
 	}{
 		{"on the final", onFinal, 135, true},
-		{"on the short final", math.Offset2LL(thr35, 180, 0.5, nmPerLongitude), 0, true},
+		{"on the short final", math.Offset2LL(thr35, 180, 0.5), 0, true},
 		{"beyond the IF on the course", beyondIF, 135, true},
 		{"toward the IAF", towardIAF, 225, false},
 		{"on the extended centerline", centerline, 0, false},
@@ -222,8 +221,8 @@ func TestATPARunwaySettings(t *testing.T) {
 	if !ap.ATPARunways["35"].ReducedSeparation {
 		t.Errorf("runway 35 lost its reduced separation authorization")
 	}
-	left := math.Offset2LL(math.Offset2LL(thr35, 180, 5, nmPerLongitude), 270, 0.8, nmPerLongitude)
-	right := math.Offset2LL(math.Offset2LL(thr35, 180, 5, nmPerLongitude), 90, 0.8, nmPerLongitude)
+	left := math.Offset2LL(math.Offset2LL(thr35, 180, 5), 270, 0.8)
+	right := math.Offset2LL(math.Offset2LL(thr35, 180, 5), 90, 0.8)
 	if !vol.Inside(left, 2000, 0, nmPerLongitude) || vol.Inside(right, 2000, 0, nmPerLongitude) {
 		t.Errorf("the volume should be wider to the left than the right")
 	}
@@ -252,8 +251,8 @@ func TestATPARunwaySettings(t *testing.T) {
 func TestFitCourseLength(t *testing.T) {
 	thr := math.Point2LL{-111.96, 40.77}
 	nmPerLongitude := math.NMPerLongitudeAt(thr)
-	far := math.Offset2LL(thr, 180, 20, nmPerLongitude)
-	mid := math.Offset2LL(thr, 180, 5, nmPerLongitude)
+	far := math.Offset2LL(thr, 180, 20)
+	mid := math.Offset2LL(thr, 180, 5)
 
 	cut := fitCourseLength([]CRDARoutePoint{{Location: far}, {Location: mid}, {Location: thr}}, 15, nmPerLongitude)
 	if math.Abs(cut.Length-15) > 0.01 || len(cut.Segments) != 2 {

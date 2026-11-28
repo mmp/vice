@@ -221,7 +221,7 @@ func TestAirworkSession(t *testing.T) {
 			wp.SetAltitudeRestriction(av.MakeRangeAltitudeRestriction(airworkArea.AltRange[0], airworkArea.AltRange[1]))
 			e := wp.InitExtra()
 			e.AirworkRadius, e.AirworkMinutes, e.AirworkTerrain = 6, 20, 500
-			next := math.Offset2LL(airworkArea.Center, 90, 15, nav.FlightState.NmPerLongitude)
+			next := math.Offset2LL(airworkArea.Center, 90, 15)
 			nav.Waypoints = []av.Waypoint{wp, {Fix: "_next", Location: next}}
 			nav.Airwork = StartAirwork(wp)
 

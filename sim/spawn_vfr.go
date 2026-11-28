@@ -438,7 +438,7 @@ func (s *Sim) createUncontrolledVFRDeparture(depart, arrive av.ICAOAirportCode, 
 	wps := make([]av.Waypoint, 0, 20)
 
 	wps = append(wps, av.Waypoint{Fix: "_dep_start", Location: rwy.Start})
-	opp := math.Offset2LL(rwy.Start, math.MagneticToTrue(rwy.Heading, s.State.MagneticVariation), 1 /* nm */, s.State.NmPerLongitude)
+	opp := math.Offset2LL(rwy.Start, math.MagneticToTrue(rwy.Heading, s.State.MagneticVariation), 1)
 	wps = append(wps, av.Waypoint{Fix: "_opp", Location: opp})
 
 	rg := av.MakeRouteGenerator(rwy.Start, opp, s.State.NmPerLongitude)
@@ -792,10 +792,10 @@ func (s *Sim) vfrArrivalAirspace(ap db.Airport) []*av.AirspaceVolume {
 	if !ok {
 		return nil
 	}
-	nmPerLongitude, magneticVariation := s.State.NmPerLongitude, s.State.MagneticVariation
+	magneticVariation := s.State.MagneticVariation
 
 	rightHdg := math.MagneticToTrue(rwy.Heading, magneticVariation) + 90
-	orbit := math.Offset2LL(rwy.Threshold, rightHdg, vfrOrbitOffset, nmPerLongitude)
+	orbit := math.Offset2LL(rwy.Threshold, rightHdg, vfrOrbitOffset)
 	orbitRadius := float32(vfrOrbitRadius + vfrOrbitScatter*math.Sqrt2)
 	vols := s.vfrAirspace.Near(orbit, orbitRadius)
 	include := func(more []*av.AirspaceVolume) {
@@ -807,8 +807,8 @@ func (s *Sim) vfrArrivalAirspace(ap db.Airport) []*av.AirspaceVolume {
 	}
 
 	entries := [][]av.Waypoint{
-		generatePatternEntryWaypoints(rwy, opp, ap.Elevation, maxVFRAltitude, 1, nmPerLongitude, magneticVariation),
-		generateStraightInWaypoints(rwy, ap.Elevation, maxVFRAltitude, nmPerLongitude, magneticVariation),
+		generatePatternEntryWaypoints(rwy, opp, ap.Elevation, maxVFRAltitude, 1, magneticVariation),
+		generateStraightInWaypoints(rwy, ap.Elevation, maxVFRAltitude, magneticVariation),
 	}
 	for _, wps := range entries {
 		// An arrival can leave any point of its scattered orbit for the
@@ -827,7 +827,7 @@ func (s *Sim) vfrArrivalAirspace(ap db.Airport) []*av.AirspaceVolume {
 		}
 	}
 	for _, wps := range append(entries,
-		generatePatternLap(rwy, opp, ap.Elevation, maxVFRAltitude, 1, nmPerLongitude, magneticVariation)) {
+		generatePatternLap(rwy, opp, ap.Elevation, maxVFRAltitude, 1, magneticVariation)) {
 		for i := 1; i < len(wps); i++ {
 			include(s.vfrAirspace.Crossed(wps[i-1].Location, wps[i].Location))
 		}

@@ -69,24 +69,23 @@ func LocateFRD(s string, locate func(string) (math.Point2LL, bool)) (math.Point2
 		return math.Point2LL{}, false
 	}
 	hdg := math.MagneticToTrue(math.MagneticHeading(radial), variation)
-	return math.Offset2LL(loc, hdg, float32(dist), math.NMPerLongitudeAt(loc)), true
+	return math.Offset2LL(loc, hdg, float32(dist)), true
 }
 
 // FormatFRD returns p as a fix-radial-distance from fix, which is at loc, in
-// the form LocateFRD takes. The distance is measured in the projection
-// LocateFRD offsets the fix in, so that the FRD names p to within the whole
-// degree and nm it gives.
+// the form LocateFRD takes. The radial and distance are measured as
+// Offset2LL offsets the fix, with longitude scaled at the mean latitude, so
+// that the FRD names p to within the whole degree and nm it gives.
 func FormatFRD(fix string, loc, p math.Point2LL) (string, bool) {
 	variation, ok := radialVariation(fix, loc)
 	if !ok {
 		return "", false
 	}
-	nmPerLongitude := math.NMPerLongitudeAt(loc)
 	radial := int(math.Round(float32(math.TrueToMagnetic(math.Heading2LL(loc, p), variation))))
 	if radial == 0 {
 		radial = 360
 	}
-	dist := int(math.Round(math.NMDistance2LLFast(loc, p, nmPerLongitude)))
+	dist := int(math.Round(math.NMDistance2LLFast(loc, p, math.NMPerLongitudeAt(math.Mid2LL(loc, p)))))
 	if dist > 999 {
 		return "", false
 	}

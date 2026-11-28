@@ -44,12 +44,11 @@ func TestManeuverCompleteUntilAltitude(t *testing.T) {
 }
 
 func TestManeuverCompleteUntilDME(t *testing.T) {
-	const nmPerLongitude = 45
 	dmeFix := math.Point2LL{-74, 40}
-	at := func(nm float32) math.Point2LL { return math.Offset2LL(dmeFix, 90, nm, nmPerLongitude) }
+	at := func(nm float32) math.Point2LL { return math.Offset2LL(dmeFix, 90, nm) }
 
-	// The test's offsets are a little short of DMEDistance's slant range at
-	// the true nm per degree of longitude, so the cases keep clear of 4nm.
+	// DMEDistance is the slant range, a little more than the offset at
+	// 3,000 ft, so the cases keep clear of 4nm.
 	for _, tc := range []struct {
 		name         string
 		atOrAbove    bool
@@ -179,7 +178,7 @@ func TestManeuverCompleteUntilRadial(t *testing.T) {
 
 	// With no magnetic variation the 090 radial runs due east from the fix.
 	at := func(bearing math.TrueHeading) {
-		nav.FlightState.Position = math.Offset2LL(fix, bearing, 3, nmPerLongitude)
+		nav.FlightState.Position = math.Offset2LL(fix, bearing, 3)
 	}
 	mc := ManeuverComplete{Type: UntilRadial, Fix: fix, Radial: 90}
 
@@ -213,7 +212,7 @@ func TestManeuverCompleteUntilAbeam(t *testing.T) {
 	fix := math.Point2LL{-74, 40}
 	nav := &Nav{FlightState: FlightState{NmPerLongitude: nmPerLongitude, GS: 200}}
 	at := func(bearing math.TrueHeading, nm float32) {
-		nav.FlightState.Position = math.Offset2LL(fix, bearing, nm, nmPerLongitude)
+		nav.FlightState.Position = math.Offset2LL(fix, bearing, nm)
 	}
 	// With no magnetic variation, the 090 inbound course arrives from the west.
 	mc := ManeuverComplete{Type: UntilAbeam, Fix: fix, InterceptCourse: 90}
@@ -296,7 +295,7 @@ func makePTFlight(t *testing.T, routeStr string, alt, speed float32) *FlightTest
 	if len(wps) > 1 {
 		inboundTrue := math.Heading2LL(wps[0].Location, wps[1].Location)
 		outboundTrue := math.OppositeHeading(inboundTrue)
-		startPos = math.Offset2LL(wps[0].Location, outboundTrue, 5, nmPerLong)
+		startPos = math.Offset2LL(wps[0].Location, outboundTrue, 5)
 		hdg = math.TrueToMagnetic(inboundTrue, magVar)
 	}
 
@@ -401,7 +400,7 @@ func TestStandard45TurnsOutboundOnManeuveringSide(t *testing.T) {
 		t.Run(fmt.Sprintf("from %03.0f", from), func(t *testing.T) {
 			f := makePTFlight(t, "FORMU/pt45/pta2000/flyover ZIVUX WENGA", 3000, 180)
 			fs := &f.nav.FlightState
-			fs.Position = math.Offset2LL(formu, from, 6, fs.NmPerLongitude)
+			fs.Position = math.Offset2LL(formu, from, 6)
 			fs.Heading = math.TrueToMagnetic(math.OppositeHeading(from), fs.MagneticVariation)
 			f.nav.flyProcedureTurnIfNecessary()
 
@@ -427,7 +426,7 @@ func TestStandard45ShortTurnJoinsOutboundCourse(t *testing.T) {
 		t.Run(fmt.Sprintf("from %03.0f", from), func(t *testing.T) {
 			f := makePTFlight(t, "FORMU/pt45/pta2000/flyover ZIVUX WENGA", 3000, 180)
 			fs := &f.nav.FlightState
-			fs.Position = math.Offset2LL(formu, from, 6, fs.NmPerLongitude)
+			fs.Position = math.Offset2LL(formu, from, 6)
 			fs.Heading = math.TrueToMagnetic(math.OppositeHeading(from), fs.MagneticVariation)
 			f.nav.flyProcedureTurnIfNecessary()
 
@@ -483,28 +482,27 @@ func TestHoldInLieuEntriesJoinApproach(t *testing.T) {
 		t.Fatal("WUPOS not in database")
 	}
 	kvnc := db.DB.Airports["KVNC"].Location
-	nmPerLong := math.NMPerLongitudeAt(kvnc)
-	beyondKVNC := math.Offset2LL(kvnc, 45, 2, nmPerLong)
+	beyondKVNC := math.Offset2LL(kvnc, 45, 2)
 
 	for _, tc := range []struct {
 		name  string
 		from  math.Point2LL // start position
 		entry av.HoldEntry
 	}{
-		{"from the north", math.Offset2LL(wupos, 0, 8, nmPerLong), av.HoldEntryTeardrop},
-		{"from the north-northeast", math.Offset2LL(wupos, 25, 8, nmPerLong), av.HoldEntryTeardrop},
+		{"from the north", math.Offset2LL(wupos, 0, 8), av.HoldEntryTeardrop},
+		{"from the north-northeast", math.Offset2LL(wupos, 25, 8), av.HoldEntryTeardrop},
 		// The reported case started 2 nm northeast of KVNC, on the final
 		// course and so on the line between the teardrop and parallel
 		// sectors; these start half a mile to either side of it.
-		{"from beyond KVNC, northwest of the course", math.Offset2LL(beyondKVNC, 315, 0.5, nmPerLong), av.HoldEntryTeardrop},
-		{"from beyond KVNC, southeast of the course", math.Offset2LL(beyondKVNC, 135, 0.5, nmPerLong), av.HoldEntryParallel},
-		{"from the east-northeast", math.Offset2LL(wupos, 70, 8, nmPerLong), av.HoldEntryParallel},
-		{"from the east", math.Offset2LL(wupos, 100, 8, nmPerLong), av.HoldEntryParallel},
-		{"from the southeast", math.Offset2LL(wupos, 140, 8, nmPerLong), av.HoldEntryParallel},
-		{"from the south", math.Offset2LL(wupos, 180, 8, nmPerLong), av.HoldEntryDirect},
-		{"from the outbound side", math.Offset2LL(wupos, 225, 8, nmPerLong), av.HoldEntryDirect},
-		{"from the west", math.Offset2LL(wupos, 270, 8, nmPerLong), av.HoldEntryDirect},
-		{"from the northwest", math.Offset2LL(wupos, 315, 8, nmPerLong), av.HoldEntryDirect},
+		{"from beyond KVNC, northwest of the course", math.Offset2LL(beyondKVNC, 315, 0.5), av.HoldEntryTeardrop},
+		{"from beyond KVNC, southeast of the course", math.Offset2LL(beyondKVNC, 135, 0.5), av.HoldEntryParallel},
+		{"from the east-northeast", math.Offset2LL(wupos, 70, 8), av.HoldEntryParallel},
+		{"from the east", math.Offset2LL(wupos, 100, 8), av.HoldEntryParallel},
+		{"from the southeast", math.Offset2LL(wupos, 140, 8), av.HoldEntryParallel},
+		{"from the south", math.Offset2LL(wupos, 180, 8), av.HoldEntryDirect},
+		{"from the outbound side", math.Offset2LL(wupos, 225, 8), av.HoldEntryDirect},
+		{"from the west", math.Offset2LL(wupos, 270, 8), av.HoldEntryDirect},
+		{"from the northwest", math.Offset2LL(wupos, 315, 8), av.HoldEntryDirect},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			f := NewArrivalFlight(t, ArrivalConfig{
@@ -611,7 +609,7 @@ func TestProcedureTurnDescendsToExitAltitude(t *testing.T) {
 		t.Run(fmt.Sprintf("from %03.0f", from), func(t *testing.T) {
 			f := makePTFlight(t, "FORMU/pt45/pta2000/flyover ZIVUX WENGA", 3000, 180)
 			fs := &f.nav.FlightState
-			fs.Position = math.Offset2LL(formu, from, 6, fs.NmPerLongitude)
+			fs.Position = math.Offset2LL(formu, from, 6)
 			fs.Heading = math.TrueToMagnetic(math.OppositeHeading(from), fs.MagneticVariation)
 			fly(t, f)
 		})

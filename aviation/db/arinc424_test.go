@@ -1099,9 +1099,8 @@ func TestParseARINC424ClassAirspace(t *testing.T) {
 	}
 
 	center := parseLatLong([]byte("N32244000"), []byte("W099405500"))
-	nmPerLongitude := math.NMPerLongitudeAt(center)
 	inside := func(vols []av.AirspaceVolume, hdg math.TrueHeading, dist float32, alt int) bool {
-		p := math.Offset2LL(center, hdg, dist, nmPerLongitude)
+		p := math.Offset2LL(center, hdg, dist)
 		return slices.ContainsFunc(vols, func(v av.AirspaceVolume) bool { return v.Inside(p, alt) })
 	}
 	for _, tc := range []struct {
@@ -1133,7 +1132,7 @@ func TestParseARINC424ClassAirspace(t *testing.T) {
 		dist   float32
 		inside bool
 	}{{5.3, true}, {5.5, false}} {
-		p := math.Offset2LL(mfdCenter, 45, tc.dist, math.NMPerLongitudeAt(mfdCenter))
+		p := math.Offset2LL(mfdCenter, 45, tc.dist)
 		if got := mfd[0].Inside(p, 2000); got != tc.inside {
 			t.Errorf("Mansfield %.1fnm: expected inside %v", tc.dist, tc.inside)
 		}
@@ -1182,13 +1181,12 @@ func TestParseARINC424SpecialUseAirspace(t *testing.T) {
 	// R-5402's southern boundary is the arc, 7nm from its origin; its
 	// northern is the line of latitude through its two corners.
 	origin := parseLatLong([]byte("N47403100"), []byte("W098392200"))
-	nmPerLongitude := math.NMPerLongitudeAt(origin)
 	for _, tc := range []struct {
 		hdg    math.TrueHeading
 		dist   float32
 		inside bool
 	}{{180, 6.8, true}, {180, 7.2, false}, {0, 4.0, true}, {0, 4.6, false}} {
-		p := math.Offset2LL(origin, tc.hdg, tc.dist, nmPerLongitude)
+		p := math.Offset2LL(origin, tc.hdg, tc.dist)
 		if got := v.Covers(p); got != tc.inside {
 			t.Errorf("R-5402 %.0f/%.1fnm: expected inside %v", tc.hdg, tc.dist, tc.inside)
 		}

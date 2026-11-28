@@ -645,9 +645,8 @@ func setRunwayStarts(airports map[av.ICAOAirportCode]Airport, displaced map[av.I
 			if opp == -1 {
 				continue
 			}
-			nmPerLongitude := math.NMPerLongitudeAt(rwy.Threshold)
 			back := math.Heading2LL(ap.Runways[opp].Threshold, rwy.Threshold)
-			ap.Runways[i].Start = math.Offset2LL(rwy.Threshold, back, d, nmPerLongitude)
+			ap.Runways[i].Start = math.Offset2LL(rwy.Threshold, back, d)
 		}
 	}
 }
@@ -2019,7 +2018,6 @@ func parseAirspaceBoundary(recs [][]byte) []math.Point2LL {
 
 		origin := parseLatLong(rec[51:60], rec[60:70])
 		radius := float32(parseInt(rec[70:74])) / 10
-		nmPerLongitude := math.NMPerLongitudeAt(origin)
 		from, sweep := float32(0), float32(360)
 		if via != 'C' {
 			from = float32(math.Heading2LL(origin, position(rec)))
@@ -2038,7 +2036,7 @@ func parseAirspaceBoundary(recs [][]byte) []math.Point2LL {
 		start := util.Select(via == 'C', 0, 1)
 		for j := start; j < n; j++ {
 			hdg := math.TrueHeading(math.NormalizeHeading(from + sweep*float32(j)/float32(n)))
-			vertices = append(vertices, math.Offset2LL(origin, hdg, radius, nmPerLongitude))
+			vertices = append(vertices, math.Offset2LL(origin, hdg, radius))
 		}
 	}
 	return vertices

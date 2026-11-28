@@ -3250,15 +3250,14 @@ func TestBackCourseApproachFromVectors(t *testing.T) {
 func TestInterceptCloseToFAF(t *testing.T) {
 	secil, _ := db.DB.LookupWaypoint("SECIL")
 	heftl, _ := db.DB.LookupWaypoint("HEFTL")
-	nmPerLong := math.NMPerLongitudeAt(heftl)
 	magVar, err := db.DB.MagneticGrid.Lookup(heftl)
 	if err != nil {
 		t.Fatal(err)
 	}
 	course := math.Heading2LL(secil, heftl)
 
-	pos := math.Offset2LL(heftl, math.OppositeHeading(course), 3, nmPerLong)
-	pos = math.Offset2LL(pos, math.OffsetHeading(course, -90), 0.5, nmPerLong)
+	pos := math.Offset2LL(heftl, math.OppositeHeading(course), 3)
+	pos = math.Offset2LL(pos, math.OffsetHeading(course, -90), 0.5)
 	f := NewArrivalFlight(t, ArrivalConfig{
 		Waypoints:        pos.DMSString() + " SECIL HEFTL",
 		DepartureAirport: "KLAX",
@@ -3290,15 +3289,14 @@ func TestInterceptCloseToFAF(t *testing.T) {
 func TestRNAVFinalOffsetFromRunway(t *testing.T) {
 	secil, _ := db.DB.LookupWaypoint("SECIL")
 	kuhio, _ := db.DB.LookupWaypoint("KUHIO")
-	nmPerLong := math.NMPerLongitudeAt(kuhio)
 	magVar, err := db.DB.MagneticGrid.Lookup(kuhio)
 	if err != nil {
 		t.Fatal(err)
 	}
 	course := math.Heading2LL(secil, kuhio)
 
-	pos := math.Offset2LL(kuhio, math.OppositeHeading(course), 12, nmPerLong)
-	pos = math.Offset2LL(pos, math.OffsetHeading(course, 90), 0.5, nmPerLong)
+	pos := math.Offset2LL(kuhio, math.OppositeHeading(course), 12)
+	pos = math.Offset2LL(pos, math.OffsetHeading(course, 90), 0.5)
 	f := NewArrivalFlight(t, ArrivalConfig{
 		Waypoints:        pos.DMSString() + " SECIL KUHIO",
 		DepartureAirport: "KLAX",
@@ -3340,8 +3338,8 @@ func TestLDACoursePassingWideOfThreshold(t *testing.T) {
 	// left of the localizer.
 	for _, hdg := range []float32{315, 330} {
 		t.Run(fmt.Sprintf("heading %.0f", hdg), func(t *testing.T) {
-			pos := math.Offset2LL(heftl, math.OppositeHeading(course), 7, nmPerLong)
-			pos = math.Offset2LL(pos, math.OffsetHeading(course, -90), 0.6, nmPerLong)
+			pos := math.Offset2LL(heftl, math.OppositeHeading(course), 7)
+			pos = math.Offset2LL(pos, math.OffsetHeading(course, -90), 0.6)
 			f := NewArrivalFlight(t, ArrivalConfig{
 				Waypoints:        pos.DMSString() + " SECIL HEFTL",
 				DepartureAirport: "KLAX",

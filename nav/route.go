@@ -495,7 +495,7 @@ func (nav *Nav) missedUnreachableFix(wp av.Waypoint, wxs wx.Sample) bool {
 	r := TurnRadius(nav.Perf, nav.TAS(wxs.Temperature()))
 	side := float32(util.Select(math.HeadingSignedTurn(fs.Heading, bearing) > 0, 90, -90))
 	toCenter := math.OffsetHeading(math.MagneticToTrue(fs.Heading, fs.MagneticVariation), side)
-	center := math.Offset2LL(fs.Position, toCenter, r, fs.NmPerLongitude)
+	center := math.Offset2LL(fs.Position, toCenter, r)
 	// Within a couple of seconds of the circle, the turn passes close
 	// enough to the fix to reach it.
 	return math.NMDistance2LL(center, wp.Location) < r-2*fs.GS/3600

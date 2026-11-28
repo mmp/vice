@@ -161,7 +161,7 @@ func (sg *Group) Finalize(e *util.ErrorLogger, catalogs map[string]map[string]*C
 				// The heading is a true heading, which is how the scenarios'
 				// relative fixes are laid out; the group's magnetic variation
 				// isn't known until further down in any case.
-				sg.Fixes[fix] = math.Offset2LL(pll, math.TrueHeading(hdg), float32(dist), sg.NmPerLongitude)
+				sg.Fixes[fix] = math.Offset2LL(pll, math.TrueHeading(hdg), float32(dist))
 			}
 		} else if pos, ok := sg.Locate(location); ok {
 			// It's something simple. Check this after FIX@HDG/DIST,

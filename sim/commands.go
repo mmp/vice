@@ -640,9 +640,8 @@ const (
 // matchTrafficCall returns the aircraft the controller's traffic call most likely refers
 // to, or nil if nothing plausibly matches.
 func (s *Sim) matchTrafficCall(ac *Aircraft, oclock, miles, callAlt int, altUnknown bool) *Aircraft {
-	nmPerLong := ac.NmPerLongitude()
 	callBearing := math.MagneticToTrue(ac.oclockBearing(oclock), ac.MagneticVariation())
-	callPos := math.Offset2LL(ac.Position(), callBearing, float32(miles), nmPerLong)
+	callPos := math.Offset2LL(ac.Position(), callBearing, float32(miles))
 	maxCrossTrack := max(trafficCallMinCrossTrackNM, trafficCallCrossTrackFraction*float32(miles))
 
 	var best *Aircraft

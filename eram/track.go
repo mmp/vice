@@ -690,7 +690,7 @@ func (ep *Scope) drawPTLs(ctx *scope.Context, tracks []sim.Track, transforms sco
 		if heading == -1 {
 			continue // dont draw PTLs for tracks that don't have a calculated heading
 		}
-		ptlEnd := math.Offset2LL(pos, heading, dist, ctx.NmPerLongitude)
+		ptlEnd := math.Offset2LL(pos, heading, dist)
 		p0 := transforms.WindowFromLatLongP(pos)
 		p1 := transforms.WindowFromLatLongP(ptlEnd)
 		color := ep.trackDatablockColor(ctx, trk)
