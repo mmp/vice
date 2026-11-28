@@ -591,39 +591,52 @@ func TestPTWaypointFlyover(t *testing.T) {
 	}
 }
 
-// TestProcedureTurnDescendsToExitAltitude verifies that a procedure turn
-// with ExitAltitude descends the aircraft during the inbound leg.
+// After crossing the fix outbound, an aircraft descends to the procedure
+// turn's completion altitude (AIM 5-4-9a2). It is level there when the turn
+// is complete, from any direction, and stays there with nothing lower on the
+// route.
 func TestProcedureTurnDescendsToExitAltitude(t *testing.T) {
-	// Use /pta2000 to set exit altitude to 2000.
-	f := makePTFlight(t, "FORMU/pt45/pta2000/flyover ZIVUX WENGA", 3000, 180)
-
-	wxs := f.weather(f.nav.FlightState.Altitude)
-	f.nav.UpdateWithWeather(f.callsign, wxs, nil, f.rules, f.simTime, false)
-	f.simTime = f.simTime.Add(time.Second)
-
-	f.nav.flyProcedureTurnIfNecessary()
-
-	if len(f.nav.Heading.Maneuvers) != 7 {
-		t.Fatalf("expected 7 maneuvers, got %d", len(f.nav.Heading.Maneuvers))
+	formu, _ := db.DB.LookupWaypoint("FORMU")
+	fly := func(t *testing.T, f *FlightTest) {
+		f.nav.flyProcedureTurnIfNecessary()
+		f.StepUntil("procedure turn complete", func() bool { return len(f.nav.Heading.Maneuvers) == 0 })
+		f.AssertAltitudeNear(2000, 25)
+		f.Step(300)
+		f.AssertAltitudeNear(2000, 25)
 	}
-
-	// The last maneuver should have AssignAltitude set to 2000.
-	lastManeuver := f.nav.Heading.Maneuvers[6]
-	if lastManeuver.AssignAltitude == nil {
-		t.Errorf("last maneuver should have AssignAltitude set")
-	} else if *lastManeuver.AssignAltitude != 2000 {
-		t.Errorf("expected exit altitude 2000, got %.0f", *lastManeuver.AssignAltitude)
-	}
-
-	// Run the simulation and verify altitude near 2000 after PT completes.
-	f.AfterTicks(1200, func(f *FlightTest) {
-		if len(f.nav.Heading.Maneuvers) == 0 {
-			// PT completed; altitude should be near 2000.
-			f.AssertAltitudeNear(2000, 500)
-		}
+	t.Run("down the inbound course", func(t *testing.T) {
+		fly(t, makePTFlight(t, "FORMU/pt45/pta2000/flyover ZIVUX WENGA", 3000, 180))
 	})
+	for from := math.TrueHeading(0); from < 360; from += 30 {
+		t.Run(fmt.Sprintf("from %03.0f", from), func(t *testing.T) {
+			f := makePTFlight(t, "FORMU/pt45/pta2000/flyover ZIVUX WENGA", 3000, 180)
+			fs := &f.nav.FlightState
+			fs.Position = math.Offset2LL(formu, from, 6, fs.NmPerLongitude)
+			fs.Heading = math.TrueToMagnetic(math.OppositeHeading(from), fs.MagneticVariation)
+			fly(t, f)
+		})
+	}
+}
 
-	f.Run()
+// The completion altitude applies even where the procedure turn fix's own
+// restriction, for the entry, is higher.
+func TestProcedureTurnDescendsBelowFixAltitude(t *testing.T) {
+	f := makePTFlight(t, "FORMU/a3000+/pt45/pta2000/flyover ZIVUX/a1600+/faf WENGA", 3000, 180)
+	f.nav.flyProcedureTurnIfNecessary()
+	f.StepUntil("procedure turn complete", func() bool { return len(f.nav.Heading.Maneuvers) == 0 })
+	f.AssertAltitudeNear(2000, 25)
+}
+
+// An altitude the controller assigns during a procedure turn stands: the
+// completion altitude is a restriction, which an assigned altitude
+// overrides.
+func TestProcedureTurnKeepsControllerAltitude(t *testing.T) {
+	f := makePTFlight(t, "FORMU/pt45/pta2000/flyover ZIVUX WENGA", 3000, 180)
+	f.nav.flyProcedureTurnIfNecessary()
+	f.StepUntil("past the fix", func() bool { return len(f.nav.Heading.Maneuvers) < 7 })
+	f.AssignAltitude(2500)
+	f.StepUntil("procedure turn complete", func() bool { return len(f.nav.Heading.Maneuvers) == 0 })
+	f.AssertAltitudeNear(2500, 25)
 }
 
 // Tests for the /@d trigger: a heading or track flown for a distance.

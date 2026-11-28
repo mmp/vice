@@ -32,6 +32,7 @@
 package main
 
 import (
+	"bytes"
 	"cmp"
 	"encoding/json"
 	"errors"
@@ -265,8 +266,14 @@ func patchMirrorTraces(cands []candidate, dir string) error {
 }
 
 // patchTrace changes the trace's commands to the arguments that nav's
-// methods take now.
+// methods take now, and its header's Nav to the fields that nav has now.
 func patchTrace(t *navtrace.Trace) {
+	// A procedure turn's maneuvers applied its completion altitude as an
+	// assigned altitude, with AssignAltitude and ClearAltitudeOnFinal,
+	// until nav applied it as a restriction.
+	if bytes.Contains(t.Header.Nav, []byte(`"ClearAltitudeOnFinal"`)) {
+		t.Header.Nav = deleteKeys(t.Header.Nav, "AssignAltitude", "ClearAltitudeOnFinal")
+	}
 	for _, r := range t.Records {
 		c := r.Command
 		if c == nil {
@@ -278,6 +285,39 @@ func patchTrace(t *navtrace.Trace) {
 			c.Args = slices.Insert(c.Args, 0, json.RawMessage(`""`))
 		}
 	}
+}
+
+// deleteKeys returns the JSON with the given keys removed from every object
+// in it, or the JSON unchanged if it does not decode.
+func deleteKeys(b json.RawMessage, keys ...string) json.RawMessage {
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.UseNumber()
+	var v any
+	if err := dec.Decode(&v); err != nil {
+		return b
+	}
+	var walk func(v any)
+	walk = func(v any) {
+		switch v := v.(type) {
+		case map[string]any:
+			for _, k := range keys {
+				delete(v, k)
+			}
+			for _, e := range v {
+				walk(e)
+			}
+		case []any:
+			for _, e := range v {
+				walk(e)
+			}
+		}
+	}
+	walk(v)
+	out, err := json.Marshal(v)
+	if err != nil {
+		return b
+	}
+	return out
 }
 
 // replayAll replays each candidate in the nav test binary bin, one process

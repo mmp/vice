@@ -6,6 +6,7 @@ package nav
 
 import (
 	"fmt"
+	"slices"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
@@ -156,18 +157,20 @@ func (mc *ManeuverComplete) reached(current, target float32) bool {
 // sequence of LateralManeuvers forms a procedure turn, hold circuit, or
 // ordered heading-leg instruction.
 type LateralManeuver struct {
-	Heading              math.MagneticHeading // heading to fly
-	Track                math.MagneticHeading // if non-zero, wind-corrected heading via headingForTrack
-	TrackFrom            math.Point2LL        // if non-zero, Track is this point's radial; the aircraft joins and follows it
-	TrackVariation       float32              // the variation TrackFrom's radial is referenced to
-	TrackFromFix         string               // name of TrackFrom, for Summary
-	FlyToward            math.Point2LL        // if non-zero, heading = bearing to this point each tick
-	Turn                 av.TurnDirection
-	Until                ManeuverComplete
-	AssignAltitude       *float32 // if non-nil, set nav.Altitude when this maneuver becomes active
-	ClearAltitudeOnFinal bool
-	Waypoint             av.Waypoint
-	Actions              av.WaypointActions
+	Heading        math.MagneticHeading // heading to fly
+	Track          math.MagneticHeading // if non-zero, wind-corrected heading via headingForTrack
+	TrackFrom      math.Point2LL        // if non-zero, Track is this point's radial; the aircraft joins and follows it
+	TrackVariation float32              // the variation TrackFrom's radial is referenced to
+	TrackFromFix   string               // name of TrackFrom, for Summary
+	FlyToward      math.Point2LL        // if non-zero, heading = bearing to this point each tick
+	Turn           av.TurnDirection
+	Until          ManeuverComplete
+	// ProcedureTurnAltitude, if non-zero, is the completion altitude of
+	// the procedure turn this maneuver is part of; the maneuver begins as
+	// the aircraft crosses the procedure turn fix outbound.
+	ProcedureTurnAltitude float32
+	Waypoint              av.Waypoint
+	Actions               av.WaypointActions
 	// ResumeFix, if set, names the route fix the maneuver joins the leg to:
 	// when it completes, the route is taken up from there. Until then the
 	// route is left as it is, in case the join is cancelled.
@@ -422,15 +425,12 @@ func (nav *Nav) flyManeuvers(maneuvers *[]LateralManeuver, wxs wx.Sample, simTim
 			nav.resumeRouteAt(m.ResumeFix, m.Until.InterceptCourse)
 		}
 		if len(*maneuvers) == 0 {
-			if m.ClearAltitudeOnFinal {
-				nav.Altitude = Altitude{}
-			}
 			return maneuverResult{heading: heading, turn: m.Turn, completed: true}
 		}
 		// Recompute heading for the new maneuver
 		m = &(*maneuvers)[0]
-		if m.AssignAltitude != nil {
-			nav.setAssignedAltitude(*m.AssignAltitude)
+		if m.ProcedureTurnAltitude != 0 {
+			nav.crossProcedureTurnFixOutbound(m.ProcedureTurnAltitude)
 		}
 		if event := waypointActionEvent(m.Waypoint, m.Actions); event != nil {
 			nav.PendingWaypointActionEvents = append(nav.PendingWaypointActionEvents, *event)
@@ -467,27 +467,40 @@ func (nav *Nav) flyProcedureTurnIfNecessary() {
 	nav.Waypoints = wp
 	nav.DeferredNavHeading = nil
 
-	var exitAlt *float32
-	if pt.ExitAltitude != 0 {
-		alt := float32(pt.ExitAltitude)
-		exitAlt = &alt
-	}
-
 	var maneuvers []LateralManeuver
 	switch pt.Type {
 	case av.PTRacetrack:
-		maneuvers = makeRacetrackManeuver(nav, wp, exitAlt)
+		maneuvers = makeRacetrackManeuver(nav, wp)
 	case av.PTStandard45:
-		maneuvers = makeStandard45Maneuver(nav, wp, exitAlt)
+		maneuvers = makeStandard45Maneuver(nav, wp)
 	default:
 		panic("Unhandled procedure turn type")
 	}
 
-	maneuvers[len(maneuvers)-1].ClearAltitudeOnFinal = true
+	// The first maneuver flies to the fix, so the second begins as the
+	// aircraft crosses it outbound.
+	maneuvers[1].ProcedureTurnAltitude = float32(pt.ExitAltitude)
 	nav.Heading = Heading{Maneuvers: maneuvers}
 }
 
-func makeStandard45Maneuver(nav *Nav, wp []av.Waypoint, exitAlt *float32) []LateralManeuver {
+// crossProcedureTurnFixOutbound applies a procedure turn's completion
+// altitude as the aircraft crosses the procedure turn fix outbound, when
+// the descent to it may begin (AIM 5-4-9a2). The fix stays first on the
+// route, to be crossed again inbound, and the altitude becomes its
+// restriction for that crossing, as the CIFP codes it on the fix's second
+// instance. The restriction is also carried as one is past any fix, so
+// the aircraft descends to the altitude during the turn.
+func (nav *Nav) crossProcedureTurnFixOutbound(alt float32) {
+	if len(nav.Waypoints) == 0 || nav.Waypoints[0].ProcedureTurn() == nil {
+		return
+	}
+	nav.Waypoints = slices.Clone(nav.Waypoints)
+	fix := &nav.Waypoints[0]
+	fix.SetAltitudeRestriction(av.MakeAtAltitudeRestriction(alt))
+	nav.carryRestrictions(*fix)
+}
+
+func makeStandard45Maneuver(nav *Nav, wp []av.Waypoint) []LateralManeuver {
 	pt := wp[0].ProcedureTurn()
 	fixLoc := wp[0].Location
 	nmPerLong := nav.FlightState.NmPerLongitude
@@ -516,9 +529,6 @@ func makeStandard45Maneuver(nav *Nav, wp []av.Waypoint, exitAlt *float32) []Late
 		outbound.TrackFrom, outbound.TrackFromFix, outbound.TrackVariation = fixLoc, wp[0].Fix, magVar
 	}
 
-	intercept := flyHeadingUntilIntercept(reverseHdg, av.TurnClosest, fixLoc, inboundHdg)
-	intercept.AssignAltitude = exitAlt
-
 	return []LateralManeuver{
 		flyTowardFix(fixLoc),
 		turnToHeading(outboundHdg, outboundTurn),
@@ -526,11 +536,11 @@ func makeStandard45Maneuver(nav *Nav, wp []av.Waypoint, exitAlt *float32) []Late
 		turnToHeading(awayHdg, av.TurnClosest),
 		outboundLeg(nav, pt, awayHdg, 1),
 		turnToHeading(reverseHdg, turn),
-		intercept,
+		flyHeadingUntilIntercept(reverseHdg, av.TurnClosest, fixLoc, inboundHdg),
 	}
 }
 
-func makeRacetrackManeuver(nav *Nav, wp []av.Waypoint, exitAlt *float32) []LateralManeuver {
+func makeRacetrackManeuver(nav *Nav, wp []av.Waypoint) []LateralManeuver {
 	pt := wp[0].ProcedureTurn()
 	fixLoc := wp[0].Location
 	nmPerLong := nav.FlightState.NmPerLongitude
@@ -551,16 +561,12 @@ func makeRacetrackManeuver(nav *Nav, wp []av.Waypoint, exitAlt *float32) []Later
 	if entry != av.HoldEntryDirect {
 		// The parallel and teardrop entries end established inbound, which
 		// completes the course reversal (AIM 5-4-9).
-		last := &maneuvers[len(maneuvers)-1]
-		last.AssignAltitude = exitAlt
-		last.ResumeFix = wp[1].Fix
+		maneuvers[len(maneuvers)-1].ResumeFix = wp[1].Fix
 		return maneuvers
 	}
 
-	turnOutbound := turnToHeading(outboundHdg, ptTurn)
-	turnOutbound.AssignAltitude = exitAlt
 	return append(maneuvers,
-		turnOutbound,
+		turnToHeading(outboundHdg, ptTurn),
 		outboundLeg(nav, pt, outboundHdg, 1),
 		turnToHeading(inboundHdg, ptTurn))
 }

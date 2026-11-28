@@ -49,3 +49,18 @@ func TestPatchTrace(t *testing.T) {
 		}
 	}
 }
+
+// TestPatchTraceProcedureTurnAltitude checks that the fields a procedure
+// turn's maneuvers no longer have are removed from the header's Nav, and
+// that the rest of it stays as it was.
+func TestPatchTraceProcedureTurnAltitude(t *testing.T) {
+	tr := &navtrace.Trace{Header: navtrace.Header{Nav: json.RawMessage(
+		`{"Heading":{"Maneuvers":[{"Heading":328.5,"AssignAltitude":null,"ClearAltitudeOnFinal":false},` +
+			`{"Heading":103,"AssignAltitude":2000,"ClearAltitudeOnFinal":true}]},"Altitude":{"Assigned":3000}}`)}}
+	patchTrace(tr)
+
+	want := `{"Altitude":{"Assigned":3000},"Heading":{"Maneuvers":[{"Heading":328.5},{"Heading":103}]}}`
+	if got := string(tr.Header.Nav); got != want {
+		t.Errorf("patched Nav is %s, want %s", got, want)
+	}
+}
