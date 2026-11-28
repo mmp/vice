@@ -188,6 +188,7 @@ func (d *decoding) matchCallsigns(addressees []addressee) []callsignMatch {
 				if start > 0 && len(r.chars) < 2 {
 					continue
 				}
+
 				// A first word that only resembles a number is not part of
 				// the identifier if the words after it are the whole
 				// identifier of an aircraft.
@@ -251,8 +252,9 @@ func (d *decoding) matchCallsigns(addressees []addressee) []callsignMatch {
 							q *= teenTensQuality
 						}
 						// One character is not the identifier shortened if
-						// more of a number follows it.
-						if len(r.chars) == 1 && d.identContinues(r.end) {
+						// more of a number follows it, unless it is the whole
+						// identifier: "Powergrid four, seventeen miles from".
+						if len(r.chars) == 1 && r.chars != a.ident && d.identContinues(r.end) {
 							q = 0
 						}
 						if q > 0 {
@@ -272,6 +274,15 @@ func (d *decoding) matchCallsigns(addressees []addressee) []callsignMatch {
 			}
 		}
 	}
+
+	// A name heard in part with its number heard exactly beats another name
+	// heard in full with a number that only resembles its own: "American
+	// eight sixteen heavy" is AmeriJet 816, not American 1671.
+	ms = slices.DeleteFunc(ms, func(m callsignMatch) bool {
+		return m.ident < 1 && slices.ContainsFunc(ms, func(o callsignMatch) bool {
+			return !sameAircraft(*o.addressee, *m.addressee) && o.end == m.end && o.ident == 1 && o.name > 0
+		})
+	})
 
 	slices.SortStableFunc(ms, func(a, b callsignMatch) int {
 		return cmp.Or(

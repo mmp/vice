@@ -391,6 +391,15 @@ func (p *phraseology) defineProcedureRules() {
 		}
 	}
 	p.define("except", "except maintain {altitude_fl}", altitude)
+	// "Except" lost: "climb via the SID, maintain flight level one niner
+	// zero". "Climb and maintain" after the procedure is an instruction of
+	// its own.
+	p.define("except", "maintain {altitude_fl}", func(c captured) any {
+		if prev := c.d.text(c.start - 1); prev == "and" || prev == "climb" || prev == "descend" {
+			return nil
+		}
+		return altitude(c)
+	})
 	p.define("except", "except {speed_limit}", speed)
 	p.define("except", "except maintain {altitude_fl} [and] {speed_limit}", both(0, 1))
 	p.define("except", "except {speed_limit} [and] [maintain] {altitude_fl}", both(1, 0))
@@ -429,7 +438,8 @@ func (p *phraseology) defineProcedureRules() {
 	})
 
 	p.command("climb|climbing via [the] {sid} [departure] [{except}]", climbVia).in(categoryAltitude)
-	p.command("climb|climbing via [the] sid [{except}]", via0(climbVia)).in(categoryAltitude)
+	// The recognizer writes "SID" as "six".
+	p.command("climb|climbing via [the] sid|six [{except}]", via0(climbVia)).in(categoryAltitude)
 	p.command("descend|descending via [the] {star} [arrival] [{except}]", descendVia).in(categoryAltitude)
 	p.command("descend|descending via [the] star|stars|arrival [{except}]", via0(descendVia)).in(categoryAltitude)
 	// "Via the (STAR) arrival" says enough even when "descend" is lost.

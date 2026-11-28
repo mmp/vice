@@ -1359,6 +1359,92 @@ func TestVisualHeardRulesOutOtherApproaches(t *testing.T) {
 	}
 }
 
+// Forms that the speech recognizer writes, and instructions around them.
+func TestRecognizerForms(t *testing.T) {
+	arrival := map[string]Aircraft{
+		"Southwest 510": {
+			Callsign:            "SWA510",
+			State:               "arrival",
+			CandidateApproaches: map[string]string{"ILS Runway 30": "I30", "RNAV Y Runway 30": "RY30"},
+			CandidateVisualApproaches: map[string]string{
+				"visual approach runway two five left":  "25L",
+				"visual approach runway one zero left":  "10L",
+				"visual approach runway one zero right": "10R",
+			},
+		},
+	}
+	tests := []struct {
+		name       string
+		transcript string
+		aircraft   map[string]Aircraft
+		expected   string
+	}{
+		{
+			name:       "rwy for runway",
+			transcript: "Southwest 510 expect ILS rwy three zero",
+			aircraft:   arrival,
+			expected:   "SWA510 EI30",
+		},
+		{
+			name:       "hesitation before a visual runway",
+			transcript: "Southwest 510 expect a visual approach ah two five left",
+			aircraft:   arrival,
+			expected:   "SWA510 EVA25L",
+		},
+		{
+			name:       "cleared visual with a runway that does not single one out",
+			transcript: "Southwest 510 cleared visual approach runway one zero",
+			aircraft:   arrival,
+			expected:   "SWA510 SAYAGAIN/APPROACH",
+		},
+		{
+			name:       "correction of a restarted approach clearance",
+			transcript: "Southwest 510 maintain three thousand until established cleared ILS correction cleared RNAV Yankee runway three zero approach",
+			aircraft:   arrival,
+			expected:   "SWA510 A30 CRY30",
+		},
+		{
+			name:       "climb via the SID with except lost",
+			transcript: "United 52 climb via SID maintain flight level one niner zero",
+			aircraft:   map[string]Aircraft{"United 52": {Callsign: "UAL52", State: "departure", Altitude: 4000}},
+			expected:   "UAL52 CVS/A190",
+		},
+		{
+			name:       "SID written as six",
+			transcript: "United 52 climb via six",
+			aircraft:   map[string]Aircraft{"United 52": {Callsign: "UAL52", State: "departure", Altitude: 4000}},
+			expected:   "UAL52 CVS",
+		},
+		{
+			name:       "one-character identifier before a distance",
+			transcript: "Powergrid four seventeen miles from the marker turn left heading one three zero",
+			aircraft:   map[string]Aircraft{"Powergrid four": {Callsign: "PWR4", State: "arrival", Heading: 200}},
+			expected:   "PWR4 L130",
+		},
+		{
+			name:       "exact number and part of the name beat the name and part of the number",
+			transcript: "American eight sixteen heavy turn right heading zero nine zero",
+			aircraft: map[string]Aircraft{
+				"AmeriJet eight 16 heavy": {Callsign: "AJT816", State: "arrival", AircraftType: "B763"},
+				"American 16 71":          {Callsign: "AAL1671", State: "arrival", AircraftType: "B738"},
+			},
+			expected: "AJT816 R090",
+		},
+	}
+	provider := NewTranscriber(nil)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result, err := provider.DecodeTranscript(tt.aircraft, tt.transcript, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if result != tt.expected {
+				t.Errorf("got %q, want %q", result, tt.expected)
+			}
+		})
+	}
+}
+
 func TestVFRCommands(t *testing.T) {
 	tests := []struct {
 		name       string

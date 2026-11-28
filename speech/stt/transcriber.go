@@ -475,6 +475,9 @@ func tokenize(transcript string) []token {
 		field = strings.Map(unaccent, field)
 		words := splitField(strings.ToLower(field))
 		for _, w := range words {
+			if w == "rwy" {
+				w = "runway"
+			}
 			tokens = append(tokens, token{text: w, sounds: pronounce(w), numeral: isDigits(w),
 				initialism: len(words) == 1 && isInitialism(field)})
 		}

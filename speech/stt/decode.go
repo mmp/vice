@@ -152,7 +152,11 @@ func (d *decoding) interpret(rules []*rule, start int) interpretation {
 			}
 			for _, m := range r.matches(d, st.pos) {
 				alt := 0
-				if assigns && r.category == categoryAltitude {
+				// Climbing or descending via the procedure assigns no
+				// altitude, so an altitude may come with it: "climb via the
+				// SID, climb and maintain one five thousand".
+				via := assigns && r.category == categoryAltitude && (m.values[0] == "CVS" || m.values[0] == "DVS")
+				if assigns && r.category == categoryAltitude && !via {
 					if d.saysThousands(st.pos, m.end) {
 						alt = assignedAltitude(m.values[0].(string))
 					}
@@ -169,6 +173,7 @@ func (d *decoding) interpret(rules []*rule, start int) interpretation {
 				switch {
 				case r.kind == kindCorrection:
 					next.used, next.altitude = 0, 0
+				case via:
 				case assigns:
 					next.used |= bit
 					if r.category == categoryAltitude {
@@ -247,6 +252,14 @@ func (d *decoding) unexplained(from, to int) bool {
 	return slices.ContainsFunc(d.tokens[from:to], func(t token) bool { return !isStopword(t.text) })
 }
 
+// restartedBefore reports whether the words from from to to, which were
+// not understood, start with the word at next: an instruction that the
+// controller began, corrected, and said again from its start.
+func (d *decoding) restartedBefore(from, to, next int) bool {
+	i := slices.IndexFunc(d.tokens[from:to], func(t token) bool { return !isStopword(t.text) })
+	return i >= 0 && d.text(from+i) == d.text(next)
+}
+
 // commands assembles the interpretation's commands in the order they were
 // spoken, after applying the words that act on other instructions:
 // "then", "disregard" and "correction".
@@ -281,8 +294,13 @@ func (d *decoding) commands(in interpretation) (cmds []string, kinds map[ruleKin
 			// "Correction" takes back the instruction just before it, and
 			// what follows replaces the earlier instruction of its kind;
 			// see below. With nothing after it, there is nothing to put in
-			// place of what was said, and it stands.
-			if len(kept) > 0 && kept[len(kept)-1].rule.kind == kindCommand && i+1 < len(in.segments) {
+			// place of what was said, and it stands. Words just before it
+			// that were not understood and that start as the instruction
+			// after it does are what it takes back: "maintain three
+			// thousand until established, cleared I L S, correction,
+			// cleared localizer".
+			if len(kept) > 0 && kept[len(kept)-1].rule.kind == kindCommand && i+1 < len(in.segments) &&
+				!d.restartedBefore(prevEnd, s.start, in.segments[i+1].start) {
 				kept = kept[:len(kept)-1]
 			}
 			kept = append(kept, s)

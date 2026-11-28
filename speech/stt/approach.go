@@ -424,14 +424,6 @@ func (d *decoding) readApproachFrom(pos int, named bool) []match {
 		return 2
 	}
 	consider := func(a approach, end int, evidence float32, byKind bool) {
-		// Words that include "visual" name a visual approach. The word
-		// before pos counts too: no template has "visual" before an
-		// approach, so there it is a word that the grammar passed over.
-		if !strings.Contains(a.kind.text, "visual") && slices.ContainsFunc(d.tokens[max(pos-1, d.start):end], func(t token) bool {
-			return t.text == "visual"
-		}) {
-			return
-		}
 		if hasAssigned && a.id == assigned.id {
 			evidence += expectedApproachBonus
 		}
@@ -539,6 +531,21 @@ func (d *decoding) readApproachFrom(pos int, named bool) []match {
 	return ms
 }
 
+// contradictsVisual reports whether the instruction said "visual" but the
+// approach that it was read as, by its identifier or the expected one for
+// "", is not a visual approach. The grammar may pass over the word, so the
+// reading as a whole is what counts.
+func (c captured) contradictsVisual(id string) bool {
+	if !c.said("visual") {
+		return false
+	}
+	if id == "" {
+		id = c.d.assignedApproachID()
+	}
+	i := slices.IndexFunc(c.d.approaches(), func(a approach) bool { return a.id == id })
+	return i < 0 || !strings.Contains(c.d.approaches()[i].kind.text, "visual")
+}
+
 var visualWord = makeVocabWord("visual")
 
 // readVisualRunway reads "visual approach runway two two left" as the
@@ -564,6 +571,10 @@ func (d *decoding) readVisualRunway(pos int) []match {
 		kindEv := visualWord.weight * gain(q)
 		p := pos + 1
 		if d.text(p) == "approach" {
+			p++
+		}
+		// "Visual approach, ah, two five left."
+		for hesitations[d.text(p)] {
 			p++
 		}
 		leads := map[int]float32{p: 0}

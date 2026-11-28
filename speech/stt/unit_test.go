@@ -456,6 +456,8 @@ func TestSecondAltitude(t *testing.T) {
 		words, expected string
 	}{
 		{departure, "climb and maintain one five thousand climb and maintain one five thousand", "C150"},
+		// Climbing via the SID assigns no altitude, so one may come with it.
+		{departure, "climb via the SID climb and maintain one five thousand", "CVS C150"},
 		{arrival, "descend and maintain five thousand maintain five thousand until established cleared ils runway two six",
 			"D50 CI26"},
 		{arrival, "descend and maintain five thousand ah let's make it descend and maintain three thousand", "D30"},

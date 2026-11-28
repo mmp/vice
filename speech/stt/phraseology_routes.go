@@ -205,7 +205,12 @@ func (p *phraseology) defineApproachRules() {
 	}
 
 	// An expect of the expected approach restates it; see readApproach.
-	expect := func(c captured) string { return withLAHSO(c, "E"+cmp.Or(c.str(0), c.d.assignedApproachID()), 1) }
+	expect := func(c captured) string {
+		if c.contradictsVisual(c.str(0)) {
+			return ""
+		}
+		return withLAHSO(c, "E"+cmp.Or(c.str(0), c.d.assignedApproachID()), 1)
+	}
 	p.orSayAgain(p.command("expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]", expect).in(categoryApproachExpect),
 		"APPROACH")
 	p.command("vector|vectors [for] [to] [the] {approach} [approach] [{lahso}]", expect).in(categoryApproachExpect)
@@ -223,17 +228,32 @@ func (p *phraseology) defineApproachRules() {
 		}
 		return "C" + id
 	}
-	cleared := func(c captured) string { return clearance(c, c.str(0)) }
+	cleared := func(c captured) string {
+		if c.contradictsVisual(c.str(0)) {
+			return ""
+		}
+		return clearance(c, c.str(0))
+	}
 	p.orSayAgain(p.command("cleared approach [for] [the] {approach} [approach]", cleared).in(categoryApproachClearance), "APPROACH")
 	p.command("cleared [for] [the] {approach} [approach]", cleared).in(categoryApproachClearance)
 	p.command("clear to|for [the] {approach} [approach]", cleared).in(categoryApproachClearance)
 	p.command("expect cleared [approach] [for] [the] {approach} [approach]", cleared).in(categoryApproachClearance)
-	straightIn := func(c captured) string { return "CSI" + c.str(0) }
+	straightIn := func(c captured) string {
+		if c.contradictsVisual(c.str(0)) {
+			return ""
+		}
+		return "CSI" + c.str(0)
+	}
 	p.command("cleared|clear [for] [the] straight [in] [approach] [for] [the] {approach} [approach]", straightIn).in(categoryApproachClearance)
 	p.command("cleared|clear [for] [the] {approach} [approach] straight in", straightIn).in(categoryApproachClearance)
 	p.command("cleared [for] [the] {visual_runway} [approach] [{lahso}]", func(c captured) string {
 		return withLAHSO(c, clearance(c, "VA"+c.str(0)), 1)
 	}).in(categoryApproachClearance)
+	// A visual approach whose runway was not understood, or did not single
+	// one out.
+	p.command("cleared|clear [for] [the] visual [approach]", func(captured) string {
+		return "SAYAGAIN/APPROACH"
+	}).in(categoryApproachClearance).scaled(incompleteScale).incomplete = true
 	// The name of the approach, not understood, between "cleared" and
 	// "approach": the approach that the aircraft expects, unless the words
 	// sound like another kind of approach.
@@ -257,13 +277,21 @@ func (p *phraseology) defineApproachRules() {
 	// An approach named with no verb: the clearance for the approach the
 	// aircraft expects, and otherwise the approach to expect.
 	p.command("{named_approach} [approach]", func(c captured) string {
+		if c.contradictsVisual(c.str(0)) {
+			return ""
+		}
 		if id := c.str(0); id == "" || id == c.d.assignedApproachID() {
 			return "C" + id
 		}
 		return "E" + c.str(0)
 	}).in(categoryApproachExpect).scaled(impliedScale)
 
-	atFix := func(c captured) string { return "A" + c.str(0) + "/C" + c.str(1) }
+	atFix := func(c captured) string {
+		if c.contradictsVisual(c.str(1)) {
+			return ""
+		}
+		return "A" + c.str(0) + "/C" + c.str(1)
+	}
 	p.orSayAgain(p.command("at {fix} cleared|clear [for] [the] {approach} [approach]", atFix).in(categoryApproachClearance), "APPROACH")
 	// "At" is heard as "and", which is said for many other reasons: the
 	// fix has to be heard well.
@@ -295,11 +323,12 @@ func (p *phraseology) defineApproachRules() {
 		return "C" + choice(c, 0)
 	}).in(categoryApproachClearance)
 	p.command("at {fix} [cleared] [clear] straight [in] [for] [the] {approach} [approach]", func(c captured) string {
+		if c.contradictsVisual(c.str(1)) {
+			return ""
+		}
 		return "A" + c.str(0) + "/CSI" + c.str(1)
 	}).in(categoryApproachClearance)
-	p.command("at {fix} {approach} [approach]", func(c captured) string {
-		return "A" + c.str(0) + "/C" + c.str(1)
-	}).in(categoryApproachClearance)
+	p.command("at {fix} {approach} [approach]", atFix).in(categoryApproachClearance)
 
 	// Intercepting the final approach course.
 	p.define("final_course", "[the] [runway] [{runway_number} [left|right|center]] localizer", func(captured) any { return "" })
