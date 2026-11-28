@@ -680,12 +680,7 @@ func (AirportSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) {
 			name = sm[1]
 		}
 
-		// Strip suffixes that likely wouldn't be said verbally.
-		for _, extra := range []string{"Airport", "Air Field", "Field", "Strip", "Airstrip", "International", "Regional"} {
-			name = strings.TrimSuffix(name, " "+extra)
-		}
-
-		return name, nil
+		return sayableAirportName(name), nil
 	} else {
 		return string(icao), nil
 	}
@@ -1143,6 +1138,18 @@ func GetFixTelephony(fix string) string {
 	return util.StopShouting(fix)
 }
 
+// sayableAirportName returns the part of an airport's name that is said
+// on the radio. What follows "Airport" is a dedication or an alternate
+// name ("Reid-Hillview Airport of Santa Clara County"), and some suffixes
+// aren't said.
+func sayableAirportName(name string) string {
+	name, _, _ = strings.Cut(name, " Airport")
+	for _, extra := range []string{"Air Field", "Field", "Strip", "Airstrip", "International", "Regional"} {
+		name = strings.TrimSuffix(name, " "+extra)
+	}
+	return name
+}
+
 // GetAirportTelephonyVariants returns all spoken name variants for an airport.
 // This is used by STT for matching spoken airport names to ICAO codes.
 // Returns all variants from sayairport.json if available, otherwise returns
@@ -1155,12 +1162,7 @@ func GetAirportTelephonyVariants(icao string) []string {
 
 	// Fall back to database name
 	if ap, ok := db.DB.Airports[av.ICAOAirportCode(icao)]; ok && ap.Name != "" {
-		// Strip common suffixes that wouldn't typically be said
-		name := ap.Name
-		for _, extra := range []string{"Airport", "Air Field", "Field", "Strip", "Airstrip", "International", "Regional"} {
-			name = strings.TrimSuffix(name, " "+extra)
-		}
-		if name != "" {
+		if name := sayableAirportName(ap.Name); name != "" {
 			return []string{name}
 		}
 	}
