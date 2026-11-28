@@ -325,14 +325,14 @@ def wait_for_approval():
     print()
     print("Make any manual edits now.")
     print("=" * 60)
-    response = input("Ready to commit, tag, and push? [y/N] ")
+    response = input("Ready to commit, publish, and tag? [y/N] ")
     if response.lower() != 'y':
         print("Aborted.")
         sys.exit(0)
 
 
-def commit_and_tag(tag):
-    """Commit changes, apply tag."""
+def commit(tag):
+    """Commit the release changes on master."""
     version = tag[1:]
     # Print and clear whatsnew.md
     with open("whatsnew.md") as f:
@@ -346,16 +346,28 @@ def commit_and_tag(tag):
         "linux/io.github.mmp.Vice.metainfo.xml website/index.html "
         "website/facility-engineering.html whatsnew.md")
     run(f'git commit -m "Release {version}"')
-    run(f'git tag {tag}')
-    print(f"  Committed and tagged {tag}")
+    print(f"  Committed Release {version}")
 
 
-def push_repo(tag):
-    """Push repo and tag to GitHub."""
-    print("Pushing to GitHub...")
-    run("git push origin master")
+def publish_and_tag(tag):
+    """Publish master to the public repository and tag the published release commit.
+
+    The tag goes on public/master rather than on master: the CI release build
+    runs only for tags pushed to the public repository, and master's commits
+    hold private files."""
+    version = tag[1:]
+    print("Publishing to GitHub...")
+    # git publish pushes master to origin after it pushes to public.
+    run("git publish")
+    run("git fetch public")
+    subject = run("git log -1 --format=%s public/master")
+    if subject != f"Release {version}":
+        print(f"Error: public/master is '{subject}', not 'Release {version}'. Tag the release manually.")
+        sys.exit(1)
+    run(f"git tag {tag} public/master")
+    run(f"git push public {tag}")
     run(f"git push origin {tag}")
-    print("  Pushed master and tag")
+    print(f"  Published master and pushed {tag}")
 
 
 def push_website():
@@ -494,9 +506,10 @@ def main():
     # Pause for review
     wait_for_approval()
 
-    # Commit, tag, push
-    commit_and_tag(tag)
-    push_repo(tag)
+    # The website links to the release's binaries, so it goes up only after
+    # the tag that builds them.
+    commit(tag)
+    publish_and_tag(tag)
     push_website()
 
     # Monitor CI
