@@ -357,8 +357,8 @@ def publish_and_tag(tag):
     hold private files."""
     version = tag[1:]
     print("Publishing to GitHub...")
-    # git publish pushes master to origin after it pushes to public.
-    run("git publish")
+    # git push-public pushes master to origin after it pushes to public.
+    run("git push-public")
     run("git fetch public")
     subject = run("git log -1 --format=%s public/master")
     if subject != f"Release {version}":
