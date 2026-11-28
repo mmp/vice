@@ -129,6 +129,8 @@ func run(lg *log.Logger) error {
 		}
 		a.start()
 		config.Archive = a.Keep
+	} else {
+		lg.Warnf("VICE_ARCHIVE_CREDENTIALS is not set: nav traces, STT reports, and logs will not be archived")
 	}
 	config.NavTraceUploads = navtrace.NewUploadStore(filepath.Join(lg.LogDir, "navtraces"), config.Archive, lg)
 
