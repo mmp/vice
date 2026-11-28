@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	whisper "github.com/mmp/vice/autowhisper"
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/parakeet"
 	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/sim"
@@ -354,8 +354,8 @@ func (tm *TransmissionManager) IsPlaying() bool {
 const sttModelFile = "ggml-rasr-parakeet-v1-q8_0.bin"
 
 var (
-	sttModel     *whisper.ParakeetModel // set before sttModelDone closes, if the load succeeds
-	sttModelErr  error                  // set before sttModelDone closes
+	sttModel     *parakeet.Model // set before sttModelDone closes, if the load succeeds
+	sttModelErr  error           // set before sttModelDone closes
 	sttModelDone = make(chan struct{})
 	sttModelOnce sync.Once
 )
@@ -401,17 +401,17 @@ func checkCPUSupport() error {
 // threads; the callback is safe to call concurrently.
 func installSTTLogForwarder(lg *log.Logger) {
 	sttLogForwarderOnce.Do(func() {
-		whisper.SetLogCallback(func(level int, text string) {
+		parakeet.SetLogCallback(func(level int, text string) {
 			text = strings.TrimRight(text, "\n")
 			if text == "" {
 				return
 			}
 			switch level {
-			case whisper.LogLevelError:
+			case parakeet.LogLevelError:
 				lg.Errorf("whisper.cpp: %s", text)
-			case whisper.LogLevelWarn:
+			case parakeet.LogLevelWarn:
 				lg.Warnf("whisper.cpp: %s", text)
-			case whisper.LogLevelInfo, whisper.LogLevelCont:
+			case parakeet.LogLevelInfo, parakeet.LogLevelCont:
 				lg.Infof("whisper.cpp: %s", text)
 			default:
 				lg.Debugf("whisper.cpp: %s", text)
@@ -450,11 +450,11 @@ func PreloadSTTModel(lg *log.Logger, uploadDone <-chan struct{}, gpuFailed func(
 			}
 
 			sttModel, sttModelErr = loadSTTModel(lg)
-			if sttModelErr != nil && whisper.GPUEnabled() {
+			if sttModelErr != nil && parakeet.GPUEnabled() {
 				// A failed GPU init can leave the Vulkan backend
 				// half-initialized, so the GPU is not tried again.
 				lg.Warnf("Speech recognition failed on the GPU (%v); using the CPU", sttModelErr)
-				whisper.DisableGPU()
+				parakeet.DisableGPU()
 				gpuFailed()
 				sttModel, sttModelErr = loadSTTModel(lg)
 			}
@@ -467,12 +467,12 @@ func PreloadSTTModel(lg *log.Logger, uploadDone <-chan struct{}, gpuFailed func(
 
 // loadSTTModel loads the speech recognition model and runs it once: some
 // GPUs fail only when the model first runs on them.
-func loadSTTModel(lg *log.Logger) (*whisper.ParakeetModel, error) {
+func loadSTTModel(lg *log.Logger) (*parakeet.Model, error) {
 	path := "models/" + sttModelFile
 	if !util.ResourceExists(path) {
 		return nil, fmt.Errorf("speech recognition model %q not found", sttModelFile)
 	}
-	m, err := whisper.LoadParakeetModel(util.GetResourcePath(path))
+	m, err := parakeet.LoadModel(util.GetResourcePath(path))
 	if err != nil {
 		return nil, err
 	}
@@ -484,7 +484,7 @@ func loadSTTModel(lg *log.Logger) (*whisper.ParakeetModel, error) {
 		return nil, fmt.Errorf("warm up %s: %w", sttModelFile, err)
 	}
 	lg.Infof("Speech recognition model %s loaded on %s; a second of silence took %s", sttModelFile,
-		whisper.ProcessorDescription(), time.Since(start))
+		parakeet.ProcessorDescription(), time.Since(start))
 	return m, nil
 }
 
@@ -608,15 +608,15 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 		// deferred call sends the report with the command that vice decoded.
 		report := &server.STTLogArgs{
 			AudioDuration:       audioDuration,
-			WhisperProcessor:    whisper.ProcessorDescription(),
-			WhisperModel:        sttModelFile,
+			Processor:           parakeet.ProcessorDescription(),
+			Model:               sttModelFile,
 			ControllerRadioName: controllerRadioName,
 			AircraftContext:     aircraftCtx,
 		}
 		defer c.reportSTT(report, samples)
 
 		firstText, err := sttModel.Transcribe(samples)
-		report.WhisperTranscript = firstText
+		report.Transcript = firstText
 		if err != nil {
 			lg.Warnf("Transcription failed in %v: %v", time.Since(pttReleaseTime), err)
 			c.transmissions.Unhold()
@@ -635,12 +635,12 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 		finalText, decoded := rd.Transcript, rd.Decoded
 
 		c.mu.Lock()
-		c.LastWhisperDurationMs = time.Since(pttReleaseTime).Milliseconds()
+		c.LastSTTDurationMs = time.Since(pttReleaseTime).Milliseconds()
 		c.LastTranscription = finalText
 		c.mu.Unlock()
 
 		totalDuration := time.Since(pttReleaseTime)
-		report.WhisperDuration = totalDuration
+		report.STTDuration = totalDuration
 		timingStr := fmt.Sprintf("%.0fms", float64(totalDuration.Microseconds())/1000)
 
 		if err != nil {
@@ -686,11 +686,11 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 
 			// Execute the command via RPC (TTS readback will arrive via WebSocket)
 			c.RunAircraftCommands(AircraftCommandRequest{
-				Callsign:          av.ADSBCallsign(callsign),
-				Commands:          command,
-				WhisperDuration:   totalDuration,
-				AudioDuration:     audioDuration,
-				WhisperTranscript: finalText,
+				Callsign:      av.ADSBCallsign(callsign),
+				Commands:      command,
+				STTDuration:   totalDuration,
+				AudioDuration: audioDuration,
+				STTTranscript: finalText,
 			}, func(err error, remainingInput string) {
 				c.transmissions.Unhold()
 				if err != nil {

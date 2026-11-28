@@ -1,10 +1,10 @@
-// autowhisper/internal/whisperlow/gpu_vulkan.go
+// parakeet/internal/cparakeet/gpu_vulkan.go
 // Copyright(c) vice contributors, licensed under the GNU Public License, Version 3.
 // SPDX: GPL-3.0-only
 
 //go:build vulkan
 
-package whisperlow
+package cparakeet
 
 /*
 #include <ggml-vulkan.h>

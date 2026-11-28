@@ -1,37 +1,37 @@
-// autowhisper/parakeet.go
+// parakeet/parakeet.go
 // Copyright(c) vice contributors, licensed under the GNU Public License, Version 3.
 // SPDX: GPL-3.0-only
 
-package autowhisper
+package parakeet
 
 import (
 	"fmt"
 	"runtime"
 	"sync"
 
-	"github.com/mmp/vice/autowhisper/internal/whisperlow"
+	"github.com/mmp/vice/parakeet/internal/cparakeet"
 )
 
-// ParakeetModel is a loaded NVIDIA Parakeet speech recognition model. It
+// Model is a loaded NVIDIA Parakeet speech recognition model. It
 // takes no prompt.
-type ParakeetModel struct {
+type Model struct {
 	mu  sync.Mutex
-	ctx *whisperlow.ParakeetContext
+	ctx *cparakeet.Context
 }
 
-// LoadParakeetModel loads a ggml Parakeet model from a file, on the GPU
+// LoadModel loads a ggml Parakeet model from a file, on the GPU
 // unless DisableGPU was called or there is none.
-func LoadParakeetModel(path string) (*ParakeetModel, error) {
-	ctx, err := whisperlow.NewParakeetContext(path)
+func LoadModel(path string) (*Model, error) {
+	ctx, err := cparakeet.NewContext(path)
 	if err != nil {
 		return nil, err
 	}
-	return &ParakeetModel{ctx: ctx}, nil
+	return &Model{ctx: ctx}, nil
 }
 
 // Transcribe returns the text of 16 kHz mono samples, using a thread per
 // CPU.
-func (m *ParakeetModel) Transcribe(audio []float32) (string, error) {
+func (m *Model) Transcribe(audio []float32) (string, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return m.ctx.Transcribe(audio, runtime.NumCPU())
@@ -48,14 +48,14 @@ const paddedSilence = 300 * 16000 / 1000
 // transmissions, for the worse as often as for the better, so this is for
 // a second attempt at a transmission whose first transcript was not
 // understood.
-func (m *ParakeetModel) TranscribePadded(audio []float32) (string, error) {
+func (m *Model) TranscribePadded(audio []float32) (string, error) {
 	padded := make([]float32, paddedSilence+len(audio)+paddedSilence)
 	copy(padded[paddedSilence:], audio)
 	return m.Transcribe(padded)
 }
 
 // Close frees the model.
-func (m *ParakeetModel) Close() error {
+func (m *Model) Close() error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return m.ctx.Close()
@@ -65,18 +65,18 @@ func (m *ParakeetModel) Close() error {
 // callback. Passing nil silences the library. The callback may be invoked
 // from any thread.
 func SetLogCallback(cb func(level int, text string)) {
-	whisperlow.SetLogCallback(cb)
+	cparakeet.SetLogCallback(cb)
 }
 
 // Log level constants matching ggml_log_level. Use these to dispatch
 // inside the callback passed to SetLogCallback.
 const (
-	LogLevelNone  = whisperlow.GGMLLogLevelNone
-	LogLevelDebug = whisperlow.GGMLLogLevelDebug
-	LogLevelInfo  = whisperlow.GGMLLogLevelInfo
-	LogLevelWarn  = whisperlow.GGMLLogLevelWarn
-	LogLevelError = whisperlow.GGMLLogLevelError
-	LogLevelCont  = whisperlow.GGMLLogLevelCont
+	LogLevelNone  = cparakeet.GGMLLogLevelNone
+	LogLevelDebug = cparakeet.GGMLLogLevelDebug
+	LogLevelInfo  = cparakeet.GGMLLogLevelInfo
+	LogLevelWarn  = cparakeet.GGMLLogLevelWarn
+	LogLevelError = cparakeet.GGMLLogLevelError
+	LogLevelCont  = cparakeet.GGMLLogLevelCont
 )
 
 // GPUEnabled returns true if GPU acceleration is being used for inference.
@@ -84,14 +84,14 @@ const (
 // On macOS, Metal is always used (handled by the library internally).
 // On Linux or Windows without Vulkan, this returns false (CPU-only).
 func GPUEnabled() bool {
-	return whisperlow.GPUEnabled()
+	return cparakeet.GPUEnabled()
 }
 
 // DisableGPU forces subsequent model loads to use CPU only. Callers should
 // invoke this after observing a GPU-init failure to avoid follow-on crashes
 // from the Vulkan backend leaving global state in a bad way.
 func DisableGPU() {
-	whisperlow.DisableGPU()
+	cparakeet.DisableGPU()
 }
 
 // GPUDiscrete returns true if a discrete GPU is being used for inference.
@@ -99,19 +99,19 @@ func DisableGPU() {
 // AMD Radeon, Intel Arc) and integrated GPUs (Intel UHD/Iris, AMD APU graphics).
 // On other platforms (macOS), this returns false.
 func GPUDiscrete() bool {
-	return whisperlow.GPUDiscrete()
+	return cparakeet.GPUDiscrete()
 }
 
 // GPUDeviceInfo re-exports the GPU device information type.
-type GPUDeviceInfo = whisperlow.GPUDeviceInfo
+type GPUDeviceInfo = cparakeet.GPUDeviceInfo
 
 // GPUInfo re-exports the GPU information type.
-type GPUInfo = whisperlow.GPUInfo
+type GPUInfo = cparakeet.GPUInfo
 
 // GetGPUInfo returns detailed information about GPU acceleration status and devices.
 // This includes all available GPU devices, their memory, and which device is selected.
 func GetGPUInfo() GPUInfo {
-	return whisperlow.GetGPUInfo()
+	return cparakeet.GetGPUInfo()
 }
 
 // Cached processor description to avoid expensive system_profiler calls on every voice command

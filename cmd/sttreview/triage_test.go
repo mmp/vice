@@ -191,7 +191,7 @@ func TestViceTranscriptStandsInForItsModel(t *testing.T) {
 		t.Fatal(err)
 	}
 	r := decodedReport(t, "d/1", 0, "american one twenty three descend and maintain five thousand")
-	r.WhisperModel = "ggml-rasr-parakeet-v1.bin"
+	r.Model = "ggml-rasr-parakeet-v1.bin"
 
 	if needsTranscript(cache, r, "models/ggml-rasr-parakeet-v1.bin") || !needsTranscript(cache, r, "models/ggml-parakeet-tdt-0.6b-v3.bin") {
 		t.Error("needsTranscript should skip only the model that vice used")
@@ -221,7 +221,7 @@ func TestFirstModelsAlwaysCompared(t *testing.T) {
 		t.Fatal(err)
 	}
 	r := decodedReport(t, "d/1", 0, "american one twenty three descend and maintain five thousand")
-	r.WhisperModel = "ggml-medium.en-jlvatc-q5_0.bin"
+	r.Model = "ggml-medium.en-jlvatc-q5_0.bin"
 	models := []string{"ggml-parakeet-tdt-0.6b-v2", "ggml-rasr-parakeet-v1", "ggml-parakeet-tdt-0.6b-v3"}
 	decoder := newDecoder(nil)
 

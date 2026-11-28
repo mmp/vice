@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	whisper "github.com/mmp/vice/autowhisper"
+	"github.com/mmp/vice/parakeet"
 	"github.com/mmp/vice/util"
 )
 
@@ -36,7 +36,7 @@ func transcribeMissing(cache *transcriptCache, items []*item, modelPaths []strin
 		var missing []*item
 		for _, it := range items {
 			switch {
-			case modelName(it.report.WhisperModel) == name:
+			case modelName(it.report.Model) == name:
 				own++
 			case !needsTranscript(cache, it.report, path):
 				cached++
@@ -158,7 +158,7 @@ func transcribeAll(cache *transcriptCache, reports []*report, path string) error
 // second text lacks only that.
 func needsTranscript(cache *transcriptCache, r *report, path string) bool {
 	name := modelName(path)
-	if modelName(r.WhisperModel) == name {
+	if modelName(r.Model) == name {
 		return false
 	}
 	t, ok := cache.lookup(r.ID, name)
@@ -167,11 +167,11 @@ func needsTranscript(cache *transcriptCache, r *report, path string) bool {
 
 // recognizer is a loaded Parakeet model.
 type recognizer struct {
-	model *whisper.ParakeetModel
+	model *parakeet.Model
 }
 
 func loadRecognizer(path string) (recognizer, error) {
-	m, err := whisper.LoadParakeetModel(path)
+	m, err := parakeet.LoadModel(path)
 	return recognizer{model: m}, err
 }
 

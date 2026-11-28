@@ -1140,7 +1140,7 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 			imgui.TextColored(imgui.Vec4{1, 0, 0, 1}, "Recording...")
 		} else if !p.IsAudioRecording() {
 			if transcription := c.GetLastTranscription(); transcription != "" {
-				durationMs := c.GetLastWhisperDurationMs()
+				durationMs := c.GetLastSTTDurationMs()
 				imgui.Text(fmt.Sprintf("Last transcription (%dms):", durationMs))
 				imgui.TextWrapped(transcription)
 			}

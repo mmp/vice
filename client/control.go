@@ -25,9 +25,9 @@ type AircraftCommandRequest struct {
 	ClickedTrack bool
 
 	// STT-related fields (zero values for keyboard input)
-	WhisperDuration   time.Duration
-	AudioDuration     time.Duration
-	WhisperTranscript string
+	STTDuration   time.Duration
+	AudioDuration time.Duration
+	STTTranscript string
 }
 
 func (c *ControlClient) LaunchAircraft(flight sim.LaunchFlight, callback func(error)) {
@@ -469,19 +469,19 @@ func (c *ControlClient) RunAircraftCommands(req AircraftCommandRequest,
 	rpcStart := time.Now()
 	var result server.AircraftCommandsResult
 	c.addCall(makeRPCCall(c.client.Go(server.RunAircraftCommandsRPC, &server.AircraftCommandsArgs{
-		ControllerToken:   c.controllerToken,
-		Callsign:          req.Callsign,
-		Commands:          req.Commands,
-		Multiple:          req.Multiple,
-		ClickedTrack:      req.ClickedTrack,
-		EnableTTS:         enableTTS,
-		WhisperDuration:   req.WhisperDuration,
-		AudioDuration:     req.AudioDuration,
-		WhisperTranscript: req.WhisperTranscript,
+		ControllerToken: c.controllerToken,
+		Callsign:        req.Callsign,
+		Commands:        req.Commands,
+		Multiple:        req.Multiple,
+		ClickedTrack:    req.ClickedTrack,
+		EnableTTS:       enableTTS,
+		STTDuration:     req.STTDuration,
+		AudioDuration:   req.AudioDuration,
+		STTTranscript:   req.STTTranscript,
 	}, &result, nil),
 		func(err error) {
 			rpcDuration := time.Since(rpcStart)
-			if req.WhisperDuration > 0 {
+			if req.STTDuration > 0 {
 				c.lg.Infof("RPC round-trip: %v", rpcDuration)
 			}
 

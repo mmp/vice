@@ -1029,12 +1029,12 @@ type STTLogArgs struct {
 	Revision            string // log.VCSRevision of the vice that transcribed and decoded the transmission
 	Callsign            string
 	Commands            string
-	WhisperDuration     time.Duration
+	STTDuration         time.Duration
 	AudioDuration       time.Duration
-	WhisperTranscript   string
+	Transcript          string
 	RetryTranscript     *string // stt.TestFile.RetryTranscript
-	WhisperProcessor    string
-	WhisperModel        string
+	Processor           string
+	Model               string
 	ControllerRadioName string
 	AircraftContext     map[string]stt.Aircraft
 	STTDebugLogs        []string
@@ -1054,7 +1054,7 @@ func (sm *SimManager) ReportSTTLog(args *STTLogArgs, _ *struct{}) error {
 		slog.String("session_id", args.SessionID),
 		slog.String("callsign", args.Callsign),
 		slog.String("command", args.Commands),
-		slog.String("transcript", args.WhisperTranscript))
+		slog.String("transcript", args.Transcript))
 
 	if sm.sttReports != nil {
 		sm.sttReports.Save(args)

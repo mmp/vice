@@ -30,17 +30,17 @@ type TestFile struct {
 	// RetryTranscript is the recognizer's second transcript of the
 	// transmission, which vice made because the decode of the first was
 	// inconclusive (see DecodeWithRetry). It is nil if there was none.
-	RetryTranscript   *string             `json:"retry_transcript,omitempty"`
-	WhisperDurationMs float64             `json:"whisper_duration_ms,omitempty"`
-	Duration          int64               `json:"duration,omitempty"`
-	AudioDurationMs   float64             `json:"audio_duration_ms,omitempty"`
-	Processor         string              `json:"processor,omitempty"`
-	WhisperModel      string              `json:"whisper_model,omitempty"`
-	Callsign          string              `json:"callsign"`
-	Command           string              `json:"command"`
-	Reason            string              `json:"reason,omitempty"` // the reviewer's note on the expected output
-	STTAircraft       map[string]Aircraft `json:"stt_aircraft"`
-	Logs              []string            `json:"logs,omitempty"`
+	RetryTranscript *string             `json:"retry_transcript,omitempty"`
+	STTDurationMs   float64             `json:"whisper_duration_ms,omitempty"`
+	Duration        int64               `json:"duration,omitempty"`
+	AudioDurationMs float64             `json:"audio_duration_ms,omitempty"`
+	Processor       string              `json:"processor,omitempty"`
+	Model           string              `json:"whisper_model,omitempty"`
+	Callsign        string              `json:"callsign"`
+	Command         string              `json:"command"`
+	Reason          string              `json:"reason,omitempty"` // the reviewer's note on the expected output
+	STTAircraft     map[string]Aircraft `json:"stt_aircraft"`
+	Logs            []string            `json:"logs,omitempty"`
 
 	// Report names the reported transmission that a test came from, by its
 	// path below the archive's stt folder without the extension, so that

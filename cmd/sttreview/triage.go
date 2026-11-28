@@ -211,7 +211,7 @@ func (it *item) decodeModels(d decoder, cache *transcriptCache, models []string)
 	r := it.report
 	it.models = nil
 	for _, m := range models {
-		if m == modelName(r.WhisperModel) {
+		if m == modelName(r.Model) {
 			// See transcribeMissing.
 			it.models = append(it.models, modelDecode{Model: m, Transcript: r.Transcript, Decoded: it.current})
 			continue

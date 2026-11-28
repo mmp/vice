@@ -43,8 +43,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	whisper "github.com/mmp/vice/autowhisper"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/parakeet"
 	"github.com/mmp/vice/speech/stt"
 	"github.com/mmp/vice/util"
 )
@@ -120,7 +120,7 @@ func run(mirror string) error {
 	models := util.MapSlice(modelPaths, modelName)
 	db.InitDB()
 	stt.DisableStdoutTrace()
-	whisper.SetLogCallback(nil)
+	parakeet.SetLogCallback(nil)
 
 	if *selectFlag {
 		return selectTests(reports, labels, *testsFlag)

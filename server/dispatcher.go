@@ -557,15 +557,15 @@ func (sd *dispatcher) FlightPlanDirect(da *FlightPlanDirectArgs, result *FlightP
 }
 
 type AircraftCommandsArgs struct {
-	ControllerToken   string
-	Callsign          av.ADSBCallsign
-	Commands          string
-	Multiple          bool
-	ClickedTrack      bool
-	EnableTTS         bool          // Whether to synthesize readback audio
-	WhisperDuration   time.Duration // Time from PTT release until the transcript was decoded (zero for keyboard input)
-	AudioDuration     time.Duration // Duration of the recorded audio (zero for keyboard input)
-	WhisperTranscript string        // The speech recognizer's transcript (empty for keyboard input)
+	ControllerToken string
+	Callsign        av.ADSBCallsign
+	Commands        string
+	Multiple        bool
+	ClickedTrack    bool
+	EnableTTS       bool          // Whether to synthesize readback audio
+	STTDuration     time.Duration // Time from PTT release until the transcript was decoded (zero for keyboard input)
+	AudioDuration   time.Duration // Duration of the recorded audio (zero for keyboard input)
+	STTTranscript   string        // The speech recognizer's transcript (empty for keyboard input)
 }
 
 // If an RPC call returns an error, then the result argument is not returned(!?).
@@ -617,7 +617,7 @@ func (sd *dispatcher) RunAircraftCommands(cmds *AircraftCommandsArgs, result *Ai
 		}
 
 		execResult := c.sim.RunAircraftControlCommands(c.tcw, cmds.Callsign, cmds.Commands, cmds.AudioDuration,
-			cmds.WhisperDuration, cmds.WhisperTranscript)
+			cmds.STTDuration, cmds.STTTranscript)
 		result.RemainingInput = execResult.RemainingInput
 		if execResult.Error != nil {
 			result.ErrorMessage = execResult.Error.Error()

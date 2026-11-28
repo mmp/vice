@@ -22,13 +22,13 @@ import (
 	"time"
 
 	"github.com/goforj/godump"
-	whisper "github.com/mmp/vice/autowhisper"
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/client"
 	"github.com/mmp/vice/gui"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/nav"
+	"github.com/mmp/vice/parakeet"
 	"github.com/mmp/vice/platform"
 	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/platform/glfw"
@@ -396,7 +396,7 @@ func startBackgroundModelLoading(config *Config, plat platform.Platform, lg *log
 	// If a prior run hit a GPU-init failure, stay on CPU to avoid the
 	// follow-on crash from whisper.cpp's Vulkan backend.
 	if config.WhisperGPUDisabled {
-		whisper.DisableGPU()
+		parakeet.DisableGPU()
 	}
 
 	client.PreloadSTTModel(lg, uploadDone, func() { config.WhisperGPUDisabled = true })

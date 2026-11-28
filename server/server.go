@@ -119,7 +119,8 @@ import (
 // 107: arrivals and overflights wait at their spawn points for separation from their flow's last launch: added Sim.InboundLaunches and Sim.ReadyInbounds
 // 108: radar images come from the GetPrecip RPC instead of signed GCS URLs
 // 109: Added Group and Index to HeldArrival
-const ViceSerializeVersion = 109
+// 110: speech recognition is rasr-parakeet-v1: renamed the Whisper fields of STTLogArgs and AircraftCommandsArgs, added STTLogArgs.RetryTranscript, removed ReportWhisperBenchmark
+const ViceSerializeVersion = 110
 
 const ViceServerAddress = "vice.pharr.org"
 const ViceServerPort = 8000 - 90 + ViceRPCVersion

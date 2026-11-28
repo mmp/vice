@@ -49,9 +49,9 @@ func TestSTTReportStore(t *testing.T) {
 		Revision:            "0ee10edbd",
 		Callsign:            "AAL123",
 		Commands:            "D50",
-		WhisperTranscript:   "american one twenty three descend and maintain",
+		Transcript:          "american one twenty three descend and maintain",
 		RetryTranscript:     &retry,
-		WhisperModel:        "ggml-rasr-parakeet-v1-q8_0.bin",
+		Model:               "ggml-rasr-parakeet-v1-q8_0.bin",
 		ControllerRadioName: "New York Approach",
 		AircraftContext:     map[string]stt.Aircraft{"American 123": {Callsign: "AAL123"}},
 		WAV:                 testWAV(16000),
@@ -75,7 +75,7 @@ func TestSTTReportStore(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if tf.Msg != "STT command" || tf.Transcript != args.WhisperTranscript || tf.RetryTranscript == nil ||
+	if tf.Msg != "STT command" || tf.Transcript != args.Transcript || tf.RetryTranscript == nil ||
 		*tf.RetryTranscript != retry || tf.Callsign != "AAL123" ||
 		tf.Command != "D50" || tf.STTAircraft["American 123"].Callsign != "AAL123" {
 		t.Errorf("saved STT command fields %+v do not match the report", tf)

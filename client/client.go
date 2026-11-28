@@ -31,13 +31,13 @@ type ControlClient struct {
 	remoteServer    *RPCClient // Remote server for STT reports
 
 	// Speech/TTS management
-	transmissions         *TransmissionManager
-	ttsEnabled            func() bool
-	reportsEnabled        func() bool
-	sttActive             bool
-	LastTranscription     string
-	LastCommand           string
-	LastWhisperDurationMs int64 // Time from PTT release until the last transmission was decoded, in milliseconds
+	transmissions     *TransmissionManager
+	ttsEnabled        func() bool
+	reportsEnabled    func() bool
+	sttActive         bool
+	LastTranscription string
+	LastCommand       string
+	LastSTTDurationMs int64 // Time from PTT release until the last transmission was decoded, in milliseconds
 
 	// Events accumulated since the last DrainEvents call. Includes events
 	// from server state updates and events posted by client-side code (RPC
@@ -695,10 +695,10 @@ func (c *ControlClient) GetLastCommand() string {
 	return c.LastCommand
 }
 
-func (c *ControlClient) GetLastWhisperDurationMs() int64 {
+func (c *ControlClient) GetLastSTTDurationMs() int64 {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.LastWhisperDurationMs
+	return c.LastSTTDurationMs
 }
 
 ///////////////////////////////////////////////////////////////////////////

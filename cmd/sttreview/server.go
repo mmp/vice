@@ -148,7 +148,7 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 		ID:         it.report.ID,
 		Time:       it.report.Time,
 		Transcript: it.report.Transcript,
-		Model:      it.report.WhisperModel,
+		Model:      it.report.Model,
 		Vice:       it.report.Expected(),
 		Current:    it.current,
 		Suggestion: it.suggestion(),

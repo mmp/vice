@@ -1,8 +1,8 @@
-// autowhisper/internal/whisperlow/parakeet.go
+// parakeet/internal/cparakeet/parakeet.go
 // Copyright(c) vice contributors, licensed under the GNU Public License, Version 3.
 // SPDX: GPL-3.0-only
 
-package whisperlow
+package cparakeet
 
 /*
 #cgo CFLAGS: -I${SRCDIR}/../../../whisper.cpp/include -I${SRCDIR}/../../../whisper.cpp/ggml/include
@@ -174,14 +174,14 @@ func callParakeetLog(level C.int, text *C.char) {
 // names and file paths.
 const errBufSize = 1024
 
-// ParakeetContext is a loaded Parakeet model. It is not safe for concurrent use.
-type ParakeetContext struct {
+// Context is a loaded Parakeet model. It is not safe for concurrent use.
+type Context struct {
 	ctx *C.struct_parakeet_context
 }
 
-// NewParakeetContext loads a ggml Parakeet model on the GPU if GPUEnabled
+// NewContext loads a ggml Parakeet model on the GPU if GPUEnabled
 // and on the CPU otherwise.
-func NewParakeetContext(path string) (*ParakeetContext, error) {
+func NewContext(path string) (*Context, error) {
 	p := C.CString(path)
 	defer C.free(unsafe.Pointer(p))
 	var errBuf [errBufSize]C.char
@@ -189,13 +189,13 @@ func NewParakeetContext(path string) (*ParakeetContext, error) {
 	if ctx == nil {
 		return nil, errors.New(path + ": " + C.GoString(&errBuf[0]))
 	}
-	return &ParakeetContext{ctx: ctx}, nil
+	return &Context{ctx: ctx}, nil
 }
 
 // Close frees the model. If the library throws a C++ exception while doing
 // so, the model is leaked and the exception's message is returned as the
 // error.
-func (c *ParakeetContext) Close() error {
+func (c *Context) Close() error {
 	var errBuf [errBufSize]C.char
 	ctx := c.ctx
 	c.ctx = nil
@@ -206,7 +206,7 @@ func (c *ParakeetContext) Close() error {
 }
 
 // Transcribe returns the text of 16 kHz mono samples.
-func (c *ParakeetContext) Transcribe(samples []float32, threads int) (string, error) {
+func (c *Context) Transcribe(samples []float32, threads int) (string, error) {
 	if len(samples) == 0 {
 		return "", nil
 	}
