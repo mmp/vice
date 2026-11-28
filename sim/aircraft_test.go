@@ -616,3 +616,13 @@ func TestProcedureReadsBackName(t *testing.T) {
 		}
 	}
 }
+
+// A departure told to go direct to the airport it left asks for the fix
+// again: the fix was misheard.
+func TestDirectFixToDepartureAirportAsksAgain(t *testing.T) {
+	ac := &Aircraft{TypeOfFlight: av.FlightTypeDeparture, DepartureAirport: "KTPA", ArrivalAirport: "KDFW"}
+	intent := ac.DirectFix("ktpa", av.TurnClosest, Time{}, 0)
+	if intent != (speech.SayAgainIntent{CommandType: speech.SayAgainFix}) {
+		t.Errorf("got %#v, want a request to say the fix again", intent)
+	}
+}

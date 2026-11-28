@@ -603,7 +603,13 @@ func (ac *Aircraft) ExpectDirect(fix string) speech.CommandIntent {
 }
 
 func (ac *Aircraft) DirectFix(fix string, turn av.TurnDirection, simTime Time, delayReduction time.Duration) speech.CommandIntent {
-	return ac.Nav.DirectFix(strings.ToUpper(fix), turn, simTime.NavTime(), delayReduction)
+	fix = strings.ToUpper(fix)
+	// A departure is not sent back to the airport it just left, so the fix
+	// was misheard. (One that returns there is an arrival by then.)
+	if ac.IsDeparture() && fix == string(ac.DepartureAirport) && ac.DepartureAirport != ac.ArrivalAirport {
+		return speech.SayAgainIntent{CommandType: speech.SayAgainFix}
+	}
+	return ac.Nav.DirectFix(fix, turn, simTime.NavTime(), delayReduction)
 }
 
 func (ac *Aircraft) InterceptRadial(fix string, radial int, outbound bool, simTime Time,
