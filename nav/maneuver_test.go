@@ -390,6 +390,32 @@ func TestStandard45ProcedureTurnCompletes(t *testing.T) {
 	f.Run()
 }
 
+// An aircraft that crosses the fix of a 45 degree procedure turn heading
+// more than 90 degrees from outbound turns outbound toward the maneuvering
+// side, whichever way the shorter turn would go. FORMU's procedure turn has
+// right turns, so the maneuvering side is left of the outbound course.
+func TestStandard45TurnsOutboundOnManeuveringSide(t *testing.T) {
+	formu, _ := db.DB.LookupWaypoint("FORMU")
+	zivux, _ := db.DB.LookupWaypoint("ZIVUX")
+	for _, from := range []math.TrueHeading{0, 30, 240, 270, 300, 330} {
+		t.Run(fmt.Sprintf("from %03.0f", from), func(t *testing.T) {
+			f := makePTFlight(t, "FORMU/pt45/pta2000/flyover ZIVUX WENGA", 3000, 180)
+			fs := &f.nav.FlightState
+			fs.Position = math.Offset2LL(formu, from, 6, fs.NmPerLongitude)
+			fs.Heading = math.TrueToMagnetic(math.OppositeHeading(from), fs.MagneticVariation)
+			f.nav.flyProcedureTurnIfNecessary()
+
+			outbound := math.Heading2LL(zivux, formu, fs.NmPerLongitude)
+			p0 := math.LL2NM(formu, fs.NmPerLongitude)
+			p1 := math.Add2f(p0, math.HeadingVector(outbound))
+			f.StepUntil("on the outbound leg", func() bool { return len(f.nav.Heading.Maneuvers) == 5 })
+			if d := math.SignedPointLineDistance(math.LL2NM(fs.Position, fs.NmPerLongitude), p0, p1); d > 0 {
+				t.Errorf("outbound leg starts %.2fnm right of the outbound course, on the non-maneuvering side", d)
+			}
+		})
+	}
+}
+
 // TestRacetrackPTCreatesManeuvers verifies that a racetrack procedure
 // turn (HILPT) creates a maneuver sequence and completes
 // (regression test for 0c45e6bc).

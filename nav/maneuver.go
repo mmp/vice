@@ -499,12 +499,19 @@ func makeStandard45Maneuver(nav *Nav, wp []av.Waypoint, exitAlt *float32) []Late
 	reverseHdg := math.OppositeHeading(awayHdg)
 	turn := av.TurnDirection(util.Select(pt.RightTurns, av.TurnRight, av.TurnLeft))
 
+	// The turn outbound goes toward the maneuvering side, the side of the
+	// outbound course the procedure turn is flown on (AIM 5-4-9a1), which
+	// is the procedure turn's own turn direction. An aircraft already
+	// heading within 90 degrees of outbound makes the short turn instead.
+	acFixHdg := math.TrueToMagnetic(math.Heading2LL(nav.FlightState.Position, fixLoc, nmPerLong), magVar)
+	outboundTurn := util.Select(math.HeadingDifference(acFixHdg, outboundHdg) > 90, turn, av.TurnClosest)
+
 	intercept := flyHeadingUntilIntercept(reverseHdg, av.TurnClosest, fixLoc, inboundHdg)
 	intercept.AssignAltitude = exitAlt
 
 	return []LateralManeuver{
 		flyTowardFix(fixLoc),
-		turnToHeading(outboundHdg, av.TurnClosest),
+		turnToHeading(outboundHdg, outboundTurn),
 		outboundLeg(nav, pt, outboundHdg, 1.2),
 		turnToHeading(awayHdg, av.TurnClosest),
 		outboundLeg(nav, pt, awayHdg, 1),
