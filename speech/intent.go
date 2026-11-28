@@ -1074,7 +1074,10 @@ func (s SayAgainIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	case SayAgainSquawk:
 		rt.Add("[say again on that squawk|what was that squawk again|sorry, you got blocked on the squawk|missed the squawk code, say again]")
 	case SayAgainFix:
-		rt.Add("[say again on that fix|what fix was that again|sorry, you got blocked on the fix|missed the fix, say again]")
+		// The decoder asks for a fix again when what was said is none of
+		// the fixes on the aircraft's route, so the pilot may say so.
+		rt.Add("[say again on that fix|what fix was that again|sorry, you got blocked on the fix|missed the fix, say again|" +
+			"say again the fix, we don't have that one on our route|that fix isn't on our route, say again]")
 	case SayAgainAirway:
 		rt.Add("[say again on that airway|what airway was that again|sorry, you got blocked on the airway|missed the airway, say again]")
 	}
