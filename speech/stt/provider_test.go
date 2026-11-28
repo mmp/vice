@@ -1334,6 +1334,31 @@ func TestHandoffCommands(t *testing.T) {
 	}
 }
 
+// Once "visual" is heard, the words name a visual approach and no other:
+// here the expected ILS is ruled out, and both visual runways fit "one
+// zero", so the pilot asks for the approach again.
+func TestVisualHeardRulesOutOtherApproaches(t *testing.T) {
+	aircraft := map[string]Aircraft{
+		"Southwest 818": {
+			Callsign:            "SWA818",
+			State:               "arrival",
+			AssignedApproach:    "ILS Y Runway 10R",
+			CandidateApproaches: map[string]string{"ILS Y Runway 10R": "I0R", "RNAV Y Runway 10L": "RY0L"},
+			CandidateVisualApproaches: map[string]string{
+				"visual approach runway one zero left":  "10L",
+				"visual approach runway one zero right": "10R",
+			},
+		},
+	}
+	result, err := NewTranscriber(nil).DecodeTranscript(aircraft, "Southwest 818 expect the visual approach runway one zero", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "SWA818 SAYAGAIN/APPROACH"; result != want {
+		t.Errorf("got %q, want %q", result, want)
+	}
+}
+
 func TestVFRCommands(t *testing.T) {
 	tests := []struct {
 		name       string

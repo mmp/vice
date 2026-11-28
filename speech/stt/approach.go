@@ -424,6 +424,14 @@ func (d *decoding) readApproachFrom(pos int, named bool) []match {
 		return 2
 	}
 	consider := func(a approach, end int, evidence float32, byKind bool) {
+		// Words that include "visual" name a visual approach. The word
+		// before pos counts too: no template has "visual" before an
+		// approach, so there it is a word that the grammar passed over.
+		if !strings.Contains(a.kind.text, "visual") && slices.ContainsFunc(d.tokens[max(pos-1, d.start):end], func(t token) bool {
+			return t.text == "visual"
+		}) {
+			return
+		}
 		if hasAssigned && a.id == assigned.id {
 			evidence += expectedApproachBonus
 		}
