@@ -1276,6 +1276,22 @@ func TestHandoffCommands(t *testing.T) {
 			},
 			expected: "DAL500 FC",
 		},
+		{
+			name:       "facility and sign-off",
+			transcript: "Delta 500 Boston Center good day",
+			aircraft: map[string]Aircraft{
+				"Delta 500": {Callsign: "DAL500", State: "overflight"},
+			},
+			expected: "DAL500 FC",
+		},
+		{
+			name:       "facility and greeting",
+			transcript: "Delta 500 Boston Center good evening",
+			aircraft: map[string]Aircraft{
+				"Delta 500": {Callsign: "DAL500", State: "overflight"},
+			},
+			expected: "",
+		},
 	}
 
 	provider := NewTranscriber(nil)
