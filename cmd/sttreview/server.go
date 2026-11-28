@@ -94,7 +94,7 @@ type itemView struct {
 	Current    string         `json:"current"` // the current decoder's
 	Suggestion string         `json:"suggestion"`
 	Signals    []string       `json:"signals"`
-	Models     []modelDecode  `json:"models"`
+	Models     []modelDecode  `json:"models"` // the other models' transcripts and decodes
 	Repeat     *repeatView    `json:"repeat,omitempty"`
 	Proposal   *proposal      `json:"proposal,omitempty"`
 	Sample     bool           `json:"sample"`
@@ -144,6 +144,9 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "no such transmission", http.StatusNotFound)
 		return
 	}
+	others := slices.DeleteFunc(slices.Clone(it.models), func(m modelDecode) bool {
+		return m.Model == modelName(it.report.Model)
+	})
 	v := itemView{
 		ID:         it.report.ID,
 		Time:       it.report.Time,
@@ -153,7 +156,7 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 		Current:    it.current,
 		Suggestion: it.suggestion(),
 		Signals:    it.signals,
-		Models:     it.models,
+		Models:     others,
 		Repeat:     it.repeatView(),
 		Proposal:   it.proposal,
 		Sample:     it.sample,

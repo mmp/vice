@@ -75,6 +75,7 @@ function renderList() {
   });
 }
 
+function modelLabel(m) { return String(m ?? '').replace(/^ggml-/, '').replace(/\.bin$/, ''); }
 function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function out(s) { return s ? '<code>' + esc(s) + '</code>' : '<i>silence</i>'; }
 // pick shows a decode that a click copies to the answer.
@@ -90,14 +91,12 @@ async function select(i) {
   let h = '<h2>' + esc(cur.transcript) + '</h2><div class="m mono">' + esc(cur.id) + ' · ' + esc(cur.model) + '</div>';
   h += '<div class="sec"><audio id="audio" controls autoplay src="/audio?id=' + encodeURIComponent(id) + '"></audio></div>';
   h += '<div class="sec"><table><tr><th>vice at the time</th><td>' + pick(cur.vice) + '</td></tr>' +
-       '<tr><th>current decoder</th><td>' + pick(cur.current) + '</td></tr></table></div>';
+       '<tr><th>current decoder, vice\'s transcript (' + esc(modelLabel(cur.model)) + ')</th><td>' + pick(cur.current) + '</td></tr>';
+  for (const m of cur.models ?? [])
+    h += '<tr><th>current decoder, ' + esc(modelLabel(m.model)) + '</th><td>' + esc(m.transcript) + ' → ' + pick(m.decoded) + '</td></tr>';
+  h += '</table></div>';
   if (cur.sample) h += '<div class="sec"><span class="cat">random sample</span> Nothing flagged this transmission. It is here so that the labels include a random sample, and to catch what the triage misses.</div>';
   if (cur.signals?.length) h += '<div class="sec"><div class="label">Signals</div>' + cur.signals.map(s => '<div class="signal">' + esc(s) + '</div>').join('') + '</div>';
-  if (cur.models?.length) {
-    h += '<div class="sec"><div class="label">Models</div><table><tr><th>model</th><th>transcript</th><th>decode</th></tr>';
-    for (const m of cur.models) h += '<tr><td class="mono">' + esc(m.model.replace(/^ggml-/, '')) + '</td><td>' + esc(m.transcript) + '</td><td>' + pick(m.decoded) + '</td></tr>';
-    h += '</table></div>';
-  }
   if (cur.repeat) h += '<div class="sec"><div class="label">Repeat, ' + cur.repeat.seconds.toFixed(0) + ' s later</div>' + esc(cur.repeat.transcript) + ' → ' + out(cur.repeat.decoded) + '</div>';
   if (p) h += '<div class="sec"><div class="label">Proposal</div><span class="cat">' + esc(p.category) + '</span> ' + out(p.answer) + '<div>' + esc(p.reason) + '</div></div>';
   h += '<div class="sec"><div class="label">Answer: callsign and commands, empty for silence</div>' +
