@@ -41,6 +41,7 @@ type Aircraft struct {
 	State                     string                       `json:",omitempty"` // "departure", "arrival", "cleared approach", "overflight", "vfr flight following"
 	ControllerFrequency       string                       `json:",omitempty"` // Current controller position the aircraft is tuned to
 	TrackingController        string                       `json:",omitempty"` // Controller tracking this aircraft (from flight plan)
+	TrackedByUser             bool                         `json:",omitempty"` // The user's TCW has the track, so it has not been handed off
 	AddressingForm            sim.CallsignAddressingForm   `json:",omitempty"` // How this aircraft was addressed (based on which key matched)
 	LAHSORunways              []string                     `json:",omitempty"` // Runways that intersect the approach runway (for LAHSO matching)
 }
@@ -95,6 +96,7 @@ func (t *Transcriber) BuildAircraftContext(
 		// the flight plan.
 		if trk.FlightPlan != nil {
 			sttAc.TrackingController = string(trk.FlightPlan.TrackingController)
+			sttAc.TrackedByUser = state.TCWControlsPosition(userTCW, trk.FlightPlan.TrackingController)
 			sttAc.AircraftType = trk.FlightPlan.AircraftType
 			sttAc.AssignedAltitude = trk.FlightPlan.AssignedAltitude
 		}

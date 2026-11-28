@@ -398,6 +398,14 @@ func assemble(c callsignMatch, r instructions, correction bool) string {
 	callsign := c.addressee.aircraft.Callsign
 	cmds := r.commands
 
+	// A pilot is sent to another controller only once that controller has
+	// the track. An aircraft cleared for the approach whose track the user
+	// keeps goes to the tower, which the simulator handles.
+	handoffAllowed := !c.addressee.aircraft.TrackedByUser || c.addressee.aircraft.State == stateClearedApproach
+	if !handoffAllowed {
+		cmds = slices.DeleteFunc(slices.Clone(cmds), func(cmd string) bool { return cmd == "FC" })
+	}
+
 	// Asking only for a fix again commits to an aircraft as much as
 	// answering for it does; see below.
 	if !c.certain() && !slices.ContainsFunc(cmds, func(cmd string) bool { return cmd != "SAYAGAIN/FIX" }) {
@@ -420,7 +428,7 @@ func assemble(c callsignMatch, r instructions, correction bool) string {
 	case r.understood && !r.kinds[kindCommand]:
 		// Nothing was asked of the pilot.
 		switch {
-		case r.kinds[kindPositionID] && r.kinds[kindSignOff]:
+		case r.kinds[kindPositionID] && r.kinds[kindSignOff] && handoffAllowed:
 			// The controller named a facility and signed off: a handoff.
 			if correction {
 				return callsign + " " + correctionCommand + " FC"

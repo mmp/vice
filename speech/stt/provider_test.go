@@ -1277,12 +1277,36 @@ func TestHandoffCommands(t *testing.T) {
 			expected: "DAL500 FC",
 		},
 		{
+			name:       "frequency change before the handoff",
+			transcript: "Delta 500 contact Los Angeles Center one three two point four",
+			aircraft: map[string]Aircraft{
+				"Delta 500": {Callsign: "DAL500", State: "overflight", TrackedByUser: true},
+			},
+			expected: "",
+		},
+		{
+			name:       "cleared for the approach and not handed off",
+			transcript: "American 222 contact approach",
+			aircraft: map[string]Aircraft{
+				"American 222": {Callsign: "AAL222", State: "cleared approach", TrackedByUser: true},
+			},
+			expected: "AAL222 FC",
+		},
+		{
 			name:       "facility and sign-off",
 			transcript: "Delta 500 Boston Center good day",
 			aircraft: map[string]Aircraft{
 				"Delta 500": {Callsign: "DAL500", State: "overflight"},
 			},
 			expected: "DAL500 FC",
+		},
+		{
+			name:       "facility and sign-off before the handoff",
+			transcript: "Delta 500 Boston Center good day",
+			aircraft: map[string]Aircraft{
+				"Delta 500": {Callsign: "DAL500", State: "overflight", TrackedByUser: true},
+			},
+			expected: "",
 		},
 		{
 			name:       "facility and greeting",
