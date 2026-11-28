@@ -484,6 +484,7 @@ func (p *phraseology) defineDiscourseRules() {
 	// A greeting, which a controller gives when first answering an
 	// aircraft, not when sending it away.
 	p.remark(kindAcknowledgment, "good morning|afternoon|evening")
+	p.remark(kindAcknowledgment, "welcome [back|aboard]")
 	p.remark(kindSignOff, "have [a] good|nice|great day|night|evening|one|1")
 	p.remark(kindSignOff, "good day|night")
 	// The controller's own position: "New York departure".

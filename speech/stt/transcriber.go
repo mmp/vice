@@ -60,17 +60,23 @@ const (
 // controllerRadioName is the user's controller radio name; it is not
 // used.
 func (t *Transcriber) DecodeTranscript(aircraft map[string]Aircraft, transcript string, controllerRadioName string) (string, error) {
+	out, _ := t.decode(aircraft, transcript)
+	return out, nil
+}
+
+// decode is DecodeTranscript; settled is as for decodeTransmission.
+func (t *Transcriber) decode(aircraft map[string]Aircraft, transcript string) (out string, settled bool) {
 	start := time.Now()
 	logLocalStt("=== DecodeTranscript START ===")
 	logLocalStt("input transcript: %q", transcript)
 
-	out := decodeTransmission(aircraft, tokenize(transcript))
+	out, settled = decodeTransmission(aircraft, tokenize(transcript))
 
 	logLocalStt("=== DecodeTranscript END: %q (time=%s) ===", out, time.Since(start))
 	if t.lg != nil {
 		t.lg.Infof("local STT: %q -> %q (time=%s)", transcript, out, time.Since(start))
 	}
-	return out, nil
+	return out, settled
 }
 
 // Inconclusive reports whether the decoder's output for a transmission
@@ -100,7 +106,8 @@ type RetryDecode struct {
 // output is inconclusive, it calls retranscribe for a second transcript
 // of the same transmission, made in another way, and decodes that one too.
 // The second attempt stands if its output is conclusive, or if it gave
-// some output and the first gave none.
+// some output and the first gave none. Silence for words that were
+// understood and ask nothing of the pilot is conclusive.
 //
 // A recognizer can fail on a transmission in a way that does not repeat
 // when its input changes a little, and an inconclusive output is the sign
@@ -108,22 +115,22 @@ type RetryDecode struct {
 // for a transmission that was understood.
 func (t *Transcriber) DecodeWithRetry(aircraft map[string]Aircraft, transcript string, controllerRadioName string,
 	retranscribe func() (string, error)) (RetryDecode, error) {
+	conclusive := func(out string, settled bool) bool { return !Inconclusive(out) || out == "" && settled }
 	first := Attempt{Transcript: transcript}
-	var err error
-	if first.Decoded, err = t.DecodeTranscript(aircraft, transcript, controllerRadioName); err != nil || !Inconclusive(first.Decoded) {
-		return RetryDecode{Attempt: first}, err
+	var settled bool
+	if first.Decoded, settled = t.decode(aircraft, transcript); conclusive(first.Decoded, settled) {
+		return RetryDecode{Attempt: first}, nil
 	}
 
-	var second Attempt
+	second := Attempt{}
+	var err error
 	if second.Transcript, err = retranscribe(); err != nil {
 		return RetryDecode{Attempt: first}, fmt.Errorf("second transcript: %w", err)
 	}
-	if second.Decoded, err = t.DecodeTranscript(aircraft, second.Transcript, controllerRadioName); err != nil {
-		return RetryDecode{Attempt: first}, err
-	}
+	second.Decoded, settled = t.decode(aircraft, second.Transcript)
 
 	d := RetryDecode{Attempt: first, Retried: true, Discarded: second}
-	if !Inconclusive(second.Decoded) || first.Decoded == "" && second.Decoded != "" {
+	if conclusive(second.Decoded, settled) || first.Decoded == "" && second.Decoded != "" {
 		d.Attempt, d.UsedRetry, d.Discarded = second, true, first
 	}
 	stands := map[bool]string{false: "first", true: "second"}[d.UsedRetry]
@@ -172,6 +179,9 @@ type instructions struct {
 	// understood is true if any of the words were read as part of the
 	// phraseology, whether or not they gave the pilot something to do.
 	understood bool
+	// explained is true if every word after the first that was read as
+	// part of the phraseology was read so too, or says nothing.
+	explained bool
 }
 
 // readInstructions decodes the tokens from start as instructions to an
@@ -191,7 +201,18 @@ func readInstructions(tokens []token, start int, ac *Aircraft) instructions {
 	for kind := range kinds {
 		understood = understood || kind != kindThen && kind != kindDisregard && kind != kindCorrection
 	}
-	return instructions{commands: compose(cmds, ac), kinds: kinds, evidence: in.evidence, understood: understood}
+	// Words before the first that was understood may be a facility's
+	// name, garbled: "four center, welcome" for "Fort Worth Center".
+	explained := len(in.segments) > 0
+	for i, s := range in.segments {
+		next := len(d.tokens)
+		if i+1 < len(in.segments) {
+			next = in.segments[i+1].start
+		}
+		explained = explained && !d.unexplained(s.end, next)
+	}
+	return instructions{commands: compose(cmds, ac), kinds: kinds, evidence: in.evidence, understood: understood,
+		explained: explained}
 }
 
 // splitCrossings rewrites each word after the callsign that the
@@ -227,7 +248,10 @@ func lastAddressed(addressees []addressee) *addressee {
 }
 
 // decodeTransmission decodes the tokens of one transmission.
-func decodeTransmission(aircraft map[string]Aircraft, tokens []token) string {
+// The second result, settled, is true when the output is silence because
+// the words were understood and ask nothing of the pilot ("Boston Center,
+// good evening"), rather than because they were not understood.
+func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out string, settled bool) {
 	// "Break, break" separates messages to different aircraft. Only one
 	// response is possible; decode the message the controller ended with.
 	for i := len(tokens) - 2; i >= 0; i-- {
@@ -238,7 +262,7 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) string {
 	}
 	logLocalStt("tokens: %v", tokenTexts(tokens))
 	if len(tokens) == 0 || len(aircraft) == 0 {
-		return ""
+		return "", false
 	}
 
 	addressees := makeAddressees(aircraft)
@@ -269,7 +293,7 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) string {
 		// "That was not for you" retracts the previous transmission.
 		tokens = tokens[i+3:]
 		if lead(tokens) < 0 {
-			return rollback(nil)
+			return rollback(nil), true
 		}
 		correction = true
 	}
@@ -288,20 +312,25 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) string {
 			d := newDecoding(thePhraseology(), rest[j:], nil)
 			ms := d.matchCallsigns(addressees)
 			if len(ms) == 0 {
-				return rollback(nil)
+				return rollback(nil), true
 			}
 			m := ms[0]
 			r := readInstructions(rest[j:], m.end, &m.addressee.aircraft)
 			if len(r.commands) == 0 {
-				return rollback(m.addressee)
+				return rollback(m.addressee), true
 			}
-			return m.addressee.aircraft.Callsign + " " + correctionCommand + " " + strings.Join(r.commands, " ")
+			return m.addressee.aircraft.Callsign + " " + correctionCommand + " " + strings.Join(r.commands, " "), true
 		}
 		unaddressed = true
 		tokens = rest
 	}
 	if lead(tokens) < 0 {
-		return ""
+		return "", false
+	}
+	// answer is the response for a callsign and what was made of the
+	// words after it.
+	answer := func(c callsignMatch, r instructions, correction bool) (string, bool) {
+		return assemble(c, r, correction), r.understood && r.explained && len(r.commands) == 0
 	}
 
 	// The callsign comes first, and it alone decides which aircraft is
@@ -311,13 +340,13 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) string {
 	d := newDecoding(thePhraseology(), tokens, nil)
 	if i := lead(tokens); (correction || unaddressed) && last != nil && thePhraseology().vocabulary[tokens[i].text] {
 		c := callsignMatch{addressee: last, name: 1, ident: 1}
-		return assemble(c, readInstructions(tokens, 0, &last.aircraft), true)
+		return answer(c, readInstructions(tokens, 0, &last.aircraft), true)
 	}
 	// restart decodes the transmission from the callsign after a
 	// "correction" in rest, if there is one: the controller started over.
 	// immediate says that rest follows a callsign, so that a "correction"
 	// at its start corrects that callsign.
-	restart := func(rest []token, immediate bool) (string, bool) {
+	restart := func(rest []token, immediate bool) (out string, settled, ok bool) {
 		for i, tok := range rest {
 			if tok.text != "correction" || i+1 >= len(rest) {
 				continue
@@ -325,20 +354,21 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) string {
 			sub := newDecoding(thePhraseology(), rest[i+1:], nil)
 			if ms := sub.matchCallsigns(addressees); len(ms) > 0 && ms[0].start == 0 &&
 				(ms[0].certain() || immediate && i == 0 && ms[0].ident == 1) {
-				return decodeTransmission(aircraft, rest[i+1:]), true
+				out, settled := decodeTransmission(aircraft, rest[i+1:])
+				return out, settled, true
 			}
 		}
-		return "", false
+		return "", false, false
 	}
 
 	candidates := d.matchCallsigns(addressees)
 	if len(candidates) == 0 {
 		if (correction || unaddressed) && last != nil {
 			c := callsignMatch{addressee: last, name: 1, ident: 1}
-			return assemble(c, readInstructions(tokens, 0, &last.aircraft), true)
+			return answer(c, readInstructions(tokens, 0, &last.aircraft), true)
 		}
-		out, _ := restart(tokens, false)
-		return out
+		out, settled, _ := restart(tokens, false)
+		return out, settled
 	}
 
 	// The same callsign can be read as ending at different words, when
@@ -366,20 +396,20 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) string {
 	// After the callsign, "correction" and another callsign starts the
 	// transmission over, and "not for you" withdraws it from this aircraft.
 	rest := tokens[best.end:]
-	if out, ok := restart(rest, true); ok {
-		return out
+	if out, settled, ok := restart(rest, true); ok {
+		return out, settled
 	}
 	if i := indexPhrase(rest, 4, "not", "for", "you"); i >= 0 {
 		rest = rest[i+3:]
 		sub := newDecoding(thePhraseology(), rest, nil)
 		ms := sub.matchCallsigns(addressees)
 		if len(ms) == 0 {
-			return best.addressee.aircraft.Callsign + " " + rollbackCommand
+			return best.addressee.aircraft.Callsign + " " + rollbackCommand, true
 		}
-		return assemble(ms[0], readInstructions(rest, ms[0].end, &ms[0].addressee.aircraft), true)
+		return answer(ms[0], readInstructions(rest, ms[0].end, &ms[0].addressee.aircraft), true)
 	}
 
-	return assemble(best, bestInstructions, correction)
+	return answer(best, bestInstructions, correction)
 }
 
 // indexPhrase returns the index at which the words appear in order in
