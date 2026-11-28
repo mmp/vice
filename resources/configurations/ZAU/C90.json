@@ -1,87 +1,87 @@
 {
   "control_positions": {
     "1Z": {
-      "callsign": "CHI_Z_APP",
+      "callsign": "Z Final",
       "frequency": 119000,
       "radio_name": "Chicago Approach"
     },
     "1W": {
-      "callsign": "CHI_W_APP",
+      "callsign": "W Final",
       "frequency": 133625,
       "radio_name": "Chicago Approach"
     },
     "1F": {
-      "callsign": "CHI_F_APP",
+      "callsign": "F Final",
       "frequency": 124350,
       "radio_name": "Chicago Approach"
     },
     "1H": {
-      "callsign": "CHI_H_APP",
+      "callsign": "H Final",
       "frequency": 132175,
       "radio_name": "Chicago Approach"
     },
     "1X": {
-      "callsign": "CHI_X_APP",
+      "callsign": "PLANO Feeder",
       "frequency": 135075,
       "radio_name": "Chicago Approach"
     },
     "1J": {
-      "callsign": "CHI_J_APP",
+      "callsign": "KUBBS Feeder",
       "frequency": 125700,
       "radio_name": "Chicago Approach"
     },
     "1E": {
-      "callsign": "CHI_E_APP",
+      "callsign": "Kokomo Feeder",
       "frequency": 118925,
       "radio_name": "Chicago Approach"
     },
     "1Y": {
-      "callsign": "CHI_Y_APP",
+      "callsign": "FARMM Feeder",
       "frequency": 135025,
       "radio_name": "Chicago Approach"
     },
     "1S": {
-      "callsign": "CHI_S_APP",
+      "callsign": "Sector 1",
       "frequency": 128200,
       "radio_name": "Chicago Approach"
     },
     "1P": {
-      "callsign": "CHI_P_APP",
+      "callsign": "Sector 2",
       "frequency": 119350,
       "radio_name": "Chicago Approach"
     },
     "1L": {
-      "callsign": "CHI_L_APP",
+      "callsign": "Sector 3",
       "frequency": 133500,
       "radio_name": "Chicago Approach"
     },
     "1U": {
-      "callsign": "CHI_U_APP",
+      "callsign": "Sector 4",
       "frequency": 133900,
       "radio_name": "Chicago Approach"
     },
     "1B": {
-      "callsign": "CHI_B_DEP",
+      "callsign": "East Departure",
       "frequency": 128575,
       "radio_name": "Chicago Departure"
     },
     "1M": {
-      "callsign": "CHI_M_DEP",
+      "callsign": "South Departure",
       "frequency": 126625,
       "radio_name": "Chicago Departure"
     },
     "1G": {
-      "callsign": "CHI_G_DEP",
+      "callsign": "West Departure",
       "frequency": 135275,
       "radio_name": "Chicago Departure"
     },
     "1D": {
-      "callsign": "CHI_D_DEP",
+      "callsign": "North Departure",
       "frequency": 134400,
       "radio_name": "Chicago Departure"
     },
     "1A": {
-      "callsign": "CHI_A_APP",
+      "callsign": "North Satellite",
       "frequency": 120550,
       "radio_name": "Chicago Approach"
     },
@@ -91,7 +91,7 @@
       "radio_name": "O'Hare Tower"
     },
     "1R": {
-      "callsign": "MDW_TWR",
+      "callsign": "Midway Tower",
       "frequency": 135200,
       "radio_name": "Midway Tower"
     },
@@ -122,11 +122,251 @@
     }
   },
   "facility_adaptations": {
+    "listed_positions": {
+      "1T": "",
+      "1R": "",
+      "16": "",
+      "17": "",
+      "18": "",
+      "19": "",
+      "C81": "",
+      "C77": "",
+      "C44": "",
+      "C62": "",
+      "C26": "",
+      "C35": "",
+      "C51": "",
+      "C57": "",
+      "C74": "",
+      "C32": "",
+      "C50": "",
+      "11E": "",
+      "21N": ""
+    },
+    "stars_macros": [
+      {
+        "input": "RN[SLEW]",
+        "commands": ["[MULTI FUNC]Y+RNV"],
+        "description": "Implied RNAV"
+      },
+      {
+        "input": "RZ[SLEW]",
+        "commands": ["[MULTI FUNC]Y+RNZ"],
+        "description": "Implied RNAV Z"
+      },
+      {
+        "input": "VO[SLEW]",
+        "commands": ["[MULTI FUNC]Y+VOR"],
+        "description": "Implied VOR"
+      },
+      {
+        "input": "RV[SLEW]",
+        "commands": ["[MULTI FUNC]Y+RVA"],
+        "description": "Implied Request Visual Approach"
+      },
+      {
+        "input": "RY[SLEW]",
+        "commands": ["[MULTI FUNC]Y+RNY"],
+        "description": "Implied RNAV Y"
+      },
+      {
+        "input": "RP[SLEW]",
+        "commands": ["[MULTI FUNC]Y+RNP"],
+        "description": "Implied RNP"
+      },
+      {
+        "input": "PR[SLEW]",
+        "commands": ["[MULTI FUNC]Y+PRM"],
+        "description": "Implied PRM"
+      },
+      {
+        "input": "VS[SLEW]",
+        "commands": ["[MULTI FUNC]Y+VS"],
+        "description": "Implied Visual Approach Following"
+      },
+      {
+        "input": "RX[SLEW]",
+        "commands": ["[MULTI FUNC]Y+RNX"],
+        "description": "Implied RNAV X"
+      },
+      {
+        "input": "VA[SLEW]",
+        "commands": ["[MULTI FUNC]Y+VA"],
+        "description": "Implied Visual Approach"
+      },
+      {
+        "input": "IL[SLEW]",
+        "commands": ["[MULTI FUNC]Y+ILS"],
+        "description": "Implied ILS"
+      }
+    ],
+    "airports": {
+      "ORD": {},
+      "MDW": {},
+      "PWK": {},
+      "DPA": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "22X": "ORD 22",
+        "KO1": "ORD 22",
+        "KO2": "ORD 22",
+        "KO3": "ORD 4",
+        "KO4": "ORD 4",
+        "KO5": "ORD 4",
+        "KO6": "ORD East",
+        "KO7": "ORD East",
+        "KO8": "ORD East",
+        "KOA": "ORD West",
+        "KOC": "ORD West",
+        "KOD": "ORD West",
+        "KOE": "ORD West",
+        "KOR": "ORD 22",
+        "4XX": "ORD 4",
+        "4RX": "ORD 4",
+        "16X": "ORD East",
+        "22L": "ORD West",
+        "31R": "ORD West"
+      },
+      "fix_pair_reassignment": [
+        {
+          "fp_fix_pair": ["FYT", "ORD"],
+          "ac_type": "HEAVY",
+          "derived_fix_pair": ["FYW", "ORD"]
+        },
+        {
+          "fp_fix_pair": ["WYN", "ORD"],
+          "ac_type": "HEAVY",
+          "derived_fix_pair": ["WYW", "ORD"]
+        }
+      ],
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["FYT", "ORD"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOC,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1F"
+            }
+          },
+          {
+            "fix_pair": ["FYW", "ORD"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOC,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1W"
+            }
+          },
+          {
+            "fix_pair": ["WYW", "ORD"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOC,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1W"
+            }
+          },
+          {
+            "fix_pair": ["WYN", "ORD"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOC,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1F"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["ORD", "ACI"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "BAC"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "CMS"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "DEN"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "EAR"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "EBA"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1B"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "DUF"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1B"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "MOB"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1B"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "PMP"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1D"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "RAY"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1D"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "MYK"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "NOO"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "OLI"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "SIM"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "PEK"],
+            "tcp": {
+              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
     "configurations": {
       "13L": {
         "inbound_assignments": {
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U"
+          "FISSK/PANGG": "1U"
         },
         "departure_assignments": {
           "KMDW": "1U"
@@ -146,28 +386,25 @@
           "WYNDE3_W": "1Z"
         },
         "departure_assignments": {
-          "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G"
+          "KORD": "1Z"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KOR": {
         "inbound_assignments": {
           "BENKY6": "1X",
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FYTTE7": "1Y",
           "MADII7": "1Y",
           "TRTLL6": "1X",
@@ -176,31 +413,27 @@
         },
         "departure_assignments": {
           "KMDW": "1S",
-          "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G"
+          "KORD": "1Z"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KO1": {
         "inbound_assignments": {
           "BENKY6": "1X",
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FIYER": "1A",
           "FYTTE7": "1Y",
-          "GSH9": "1U",
           "KRENA": "1A",
           "LUCIT3": "1U",
           "MADII7": "1Y",
@@ -217,28 +450,26 @@
           "KLOT": "1P",
           "KMDW": "1S",
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
-          "KPWK": "1D"
+          "KPWK": "1D",
+          "KDKB": "1S"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KO2": {
         "inbound_assignments": {
           "BENKY6": "1X",
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FIYER": "1A",
           "FYTTE7": "1Y",
           "KRENA": "1A",
@@ -251,21 +482,18 @@
         "departure_assignments": {
           "KMDW": "1S",
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
           "KPWK": "1D"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "4XX": {
@@ -278,28 +506,25 @@
           "WYNDE3_E": "1J"
         },
         "departure_assignments": {
-          "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G"
+          "KORD": "1Z"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KO3": {
         "inbound_assignments": {
           "BENKY6": "1Z",
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FYTTE7": "1Y",
           "ERNNY8": "1Y",
           "TRTLL6": "1Z",
@@ -308,31 +533,27 @@
         },
         "departure_assignments": {
           "KMDW": "1S",
-          "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G"
+          "KORD": "1Z"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KO4": {
         "inbound_assignments": {
           "BENKY6": "1Z",
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FIYER": "1A",
           "FYTTE7": "1Y",
-          "GSH9": "1U",
           "KRENA": "1A",
           "LUCIT3": "1U",
           "MADII7": "1Y",
@@ -349,28 +570,26 @@
           "KLOT": "1P",
           "KMDW": "1S",
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
-          "KPWK": "1A"
+          "KPWK": "1A",
+          "KDKB": "1S"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KO5": {
         "inbound_assignments": {
           "BENKY6": "1Z",
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FIYER": "1A",
           "FYTTE7": "1Y",
           "KRENA": "1A",
@@ -383,21 +602,18 @@
         "departure_assignments": {
           "KMDW": "1S",
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
           "KPWK": "1A"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KO6": {
@@ -412,21 +628,18 @@
           "WYNDE3_E": "1J"
         },
         "departure_assignments": {
-          "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G"
+          "KORD": "1Z"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "4RX": {
@@ -435,7 +648,7 @@
           "ENDEE8": "1P",
           "ERNNY8": "1J",
           "ESSPO5": "1E",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FYTTE7": "1Y",
           "SHAIN2": "1Z",
           "TRTLL6": "1X",
@@ -444,21 +657,18 @@
         },
         "departure_assignments": {
           "KMDW": "1S",
-          "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G"
+          "KORD": "1Z"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KO7": {
@@ -466,10 +676,9 @@
           "BENKY6": "1X",
           "ENDEE8": "1P",
           "ERNNY8": "1J",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FIYER": "1A",
           "FYTTE7": "1Y",
-          "GSH9": "1U",
           "KRENA": "1A",
           "LUCIT3": "1U",
           "MOTIF": "1P",
@@ -477,6 +686,7 @@
           "TRTLL6": "1X",
           "VEECK5": "1E",
           "WATSN4": "1Z",
+          "PRADY": "1Z",
           "WYNDE3_E": "1J"
         },
         "departure_assignments": {
@@ -486,21 +696,19 @@
           "KLOT": "1P",
           "KMDW": "1S",
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
-          "KPWK": "1D"
+          "KPWK": "1D",
+          "KDKB": "1S"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KO8": {
@@ -508,10 +716,9 @@
           "BENKY6": "1X",
           "ENDEE8": "1P",
           "ERNNY8": "1Y",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FIYER": "1A",
           "FYTTE7": "1Y",
-          "GSH9": "1U",
           "KRENA": "1A",
           "LUCIT3": "1U",
           "MOTIF": "1P",
@@ -528,21 +735,19 @@
           "KLOT": "1P",
           "KMDW": "1S",
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
-          "KPWK": "1D"
+          "KPWK": "1D",
+          "KDKB": "1S"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "16X": {
@@ -560,21 +765,18 @@
         },
         "departure_assignments": {
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
           "KPWK": "1D"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KO9": {
@@ -594,30 +796,29 @@
           "TRTLL6": "1X",
           "VEECK5": "1E",
           "WATSN4": "1Z",
+          "PRADY": "1Z",
           "WYNDE3_W": "1J"
         },
         "departure_assignments": {
-          "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G"
+          "KORD": "1Z"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KOB": {
         "inbound_assignments": {
           "FINALW_WN": "1Z",
           "WATSN4": "1Z",
+          "PRADY": "1Z",
           "BENKY6_FINALWZ": "1Z"
         },
         "default_consolidation": {
@@ -626,23 +827,25 @@
       },
       "KOC": {
         "inbound_assignments": {
-          "BENKY6_FINALWW": "1Z",
-          "FINALW_WN": "1Z",
-          "FYTTE7_FINALNW": "1Z",
-          "VEECK5_FINALWW": "1Z",
+          "BENKY6_FINALWW": "1W",
+          "FINALC_WYNDE": "1F",
+          "FINALC_FYTTE": "1W",
+          "VEECK5_FINALWW": "1W",
+          "PRADY": "1Z",
           "WATSN4": "1Z"
         },
         "default_consolidation": {
-          "1Z": []
+          "1Z": ["1W", "1F"]
         }
       },
       "22L": {
         "inbound_assignments": {
           "BENKY6": "1X",
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FYTTE7": "1Y",
           "MADII7": "1Y",
+          "PRADY": "1Z",
           "TRTLL6": "1X",
           "VEECK5": "1E",
           "WATSN4": "1Z",
@@ -650,31 +853,27 @@
         },
         "departure_assignments": {
           "KMDW": "1S",
-          "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G"
+          "KORD": "1Z"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "31R": {
         "inbound_assignments": {
           "BENKY6": "1X",
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FIYER": "1A",
           "FYTTE7": "1Y",
-          "GSH9": "1U",
           "KRENA": "1A",
           "LUCIT3": "1U",
           "MADII7": "1Y",
@@ -682,6 +881,7 @@
           "PLANO": "1L",
           "TRTLL6": "1X",
           "VEECK5": "1E",
+          "PRADY": "1Z",
           "WATSN4": "1Z",
           "WYNDE3_W": "1J"
         },
@@ -692,28 +892,26 @@
           "KLOT": "1P",
           "KMDW": "1S",
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
-          "KPWK": "1D"
+          "KPWK": "1D",
+          "KDKB": "1S"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KOD": {
         "inbound_assignments": {
           "BENKY6": "1X",
           "ENDEE8": "1P",
-          "FISSK7/PANGG7": "1U",
+          "FISSK/PANGG": "1U",
           "FIYER": "1A",
           "FYTTE7": "1Y",
           "KRENA": "1A",
@@ -722,26 +920,24 @@
           "TRTLL6": "1X",
           "VEECK5": "1E",
           "WATSN4": "1Z",
+          "PRADY": "1Z",
           "WYNDE3_W": "1J"
         },
         "departure_assignments": {
           "KMDW": "1S",
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
           "KPWK": "1D"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KOE": {
@@ -754,26 +950,24 @@
           "PLANO": "1L",
           "TRTLL6": "1X",
           "VEECK5": "1E",
+          "PRADY": "1Z",
           "WATSN4": "1Z",
           "WYNDE3_W": "1J"
         },
         "departure_assignments": {
           "KORD": "1Z",
-          "KORD/ORD8.E": "1B",
-          "KORD/ORD8.N": "1D",
-          "KORD/ORD8.S": "1M",
-          "KORD/ORD8.W": "1G",
           "KPWK": "1D"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       },
       "KOF": {
@@ -789,7 +983,8 @@
         "inbound_assignments": {
           "BENKY6_FINALWW": "1W",
           "VEECK5_FINALWW": "1W",
-          "FINALW_WS": "1W"
+          "FINALW_WS": "1W",
+          "FYTTE_FINALWW": "1W"
         },
         "default_consolidation": {
           "1W": []
@@ -807,21 +1002,23 @@
           "KDPA": "1L",
           "KGYY": "1U",
           "KLOT": "1P",
-          "KPWK": "1D"
+          "KPWK": "1D",
+          "KDKB": "1S"
         },
         "default_consolidation": {
-          "1B": ["1D", "1M", "1S"],
+          "1B": ["1D", "1M", "1S", "1A"],
           "1Y": ["1J"],
-          "1X": ["1E", "1Y"],
-          "1S": ["1A", "1P", "1U"],
+          "1X": ["1E"],
+          "1S": ["1P", "1U"],
           "1P": ["1L"],
           "1M": ["1G"],
-          "1W": ["1H"],
-          "1Z": ["1B", "1F", "1W", "1X"]
+          "1F": ["1Y"],
+          "1W": ["1H", "1X"],
+          "1Z": ["1B", "1F", "1W"]
         }
       }
     },
-    "center": "N41.58.34.897,W87.54.27.062",
+    "center": "41.953248, -87.917847",
     "filters": {
       "inhibit_ca": [
         {
@@ -840,18 +1037,42 @@
       ]
     },
     "radar_sites": {
-      "KORD": {
+      "DPA": {
+        "char": "D",
+        "position": "41.890805, -88.244611",
+        "elevation": 835,
+        "primary_range": 60,
+        "secondary_range": 120,
+        "slope_angle": 0.175
+      },
+      "MK9": {
+        "char": "M",
+        "position": "42.942343, -87.918592",
+        "elevation": 800,
+        "primary_range": 60,
+        "secondary_range": 120,
+        "slope_angle": 0.175
+      },
+      "ORN": {
+        "char": "N",
+        "position": "42.008455, -87.907255",
+        "elevation": 723,
+        "primary_range": 60,
+        "secondary_range": 120,
+        "slope_angle": 0.175
+      },
+      "ORD": {
         "char": "O",
-        "position": "KORD",
+        "position": "41.953248, -87.917847",
         "elevation": 750,
         "primary_range": 60,
         "secondary_range": 120,
         "slope_angle": 0.175
       },
-      "KMDW": {
-        "char": "M",
-        "position": "KMDW",
-        "elevation": 750,
+      "QXM": {
+        "char": "Q",
+        "position": "41.621503, -87.769476",
+        "elevation": 745,
         "primary_range": 60,
         "secondary_range": 120,
         "slope_angle": 0.175
@@ -883,6 +1104,51 @@
       "MNOSO": "MNO",
       "ARLYN": "AYN"
     },
+    "tcp_assignment_classes": {
+      "HEAVY": [
+        "A30B",
+        "A35K",
+        "A124",
+        "A306",
+        "A310",
+        "A332",
+        "A333",
+        "A338",
+        "A339",
+        "A343",
+        "A345",
+        "A346",
+        "A359",
+        "B74S",
+        "B77L",
+        "B77W",
+        "B78X",
+        "B741",
+        "B742",
+        "B743",
+        "B744",
+        "B748",
+        "B762",
+        "B763",
+        "B764",
+        "B772",
+        "B773",
+        "B788",
+        "B789",
+        "C5",
+        "C17",
+        "CONC",
+        "DC10",
+        "DC87",
+        "IL62",
+        "IL76",
+        "IL96",
+        "L101",
+        "MD11",
+        "R135",
+        "K35R"
+      ]
+    },
     "significant_points": {
       "ACITO": {},
       "ARLYN": {},
@@ -907,12 +1173,35 @@
       "PMPKN": {},
       "RAYNR": {},
       "SCOTO": {},
-      "SIMMN": {}
+      "SIMMN": {},
+      "WYNDE": {},
+      "FYTTE": {},
+      "FYW": {
+        "description": "FYTTE Arrivals for 28C/10C",
+        "location": "FYTTE"
+      },
+      "WYW": {
+        "description": "WYNDE Arrivals for 28C/10C",
+        "location": "WYNDE"
+      }
     },
     "video_map_file": "videomaps/ZAU-C90.mappack",
     "airspace_awareness": [
       {
-        "fixes": ["ALL"],
+        "fixes": ["PMPKN", "RAYNR"],
+        "altitude_range": [14000, 60000],
+        "receiving_controller": "C62"
+      },
+      {
+        "fixes": ["MYKIE", "NOONY", "OLINN", "PEKUE"],
+        "receiving_controller": "C77"
+      },
+      {
+        "fixes": ["ACITO", "BACEN", "CMSKY", "DENNT", "EARND"],
+        "receiving_controller": "C44"
+      },
+      {
+        "fixes": ["MOBLE", "EBAKE", "DUFEE", "LEWKE"],
         "receiving_controller": "C81"
       }
     ],

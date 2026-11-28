@@ -1,5 +1,15 @@
 {
   "control_positions": {
+    "58": {
+      "callsign": "ZAU 58 Lincoln",
+      "frequency": 119225,
+      "radio_name": "Chicago Center"
+    },
+    "57": {
+      "callsign": "ZAU 57 DNV",
+      "frequency": 135750,
+      "radio_name": "Chicago Center"
+    },
     "25": {
       "callsign": "ZAU 25 PMM",
       "frequency": 126125,
@@ -8,6 +18,11 @@
     "26": {
       "callsign": "ZAU 26 KUBBS",
       "frequency": 133200,
+      "radio_name": "Chicago Center"
+    },
+    "32": {
+      "callsign": "ZAU 32 Kokomo",
+      "frequency": 120975,
       "radio_name": "Chicago Center"
     },
     "35": {
@@ -28,6 +43,11 @@
     "46": {
       "callsign": "ZAU 46 BVT",
       "frequency": 121275,
+      "radio_name": "Chicago Center"
+    },
+    "50": {
+      "callsign": "ZAU 50 Streator",
+      "frequency": 123750,
       "radio_name": "Chicago Center"
     },
     "51": {
@@ -107,6 +127,120 @@
     }
   },
   "facility_adaptations": {
+    "arts_coordination": {
+      "ORT": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "MADII7",
+            "fixes": [],
+            "default_fix": "FYTTE"
+          },
+          {
+            "type": "star",
+            "id": "FYTTE7",
+            "fixes": [],
+            "default_fix": "FYTTE"
+          },
+          {
+            "type": "star",
+            "id": "WYNDE3",
+            "fixes": [],
+            "default_fix": "WYNDE"
+          },
+          {
+            "type": "string",
+            "id": "ACITO",
+            "fixes": [],
+            "default_fix": "ACITO"
+          },
+          {
+            "type": "string",
+            "id": "BACEN",
+            "fixes": [],
+            "default_fix": "BACEN"
+          },
+          {
+            "type": "string",
+            "id": "CMSKY",
+            "fixes": [],
+            "default_fix": "CMSKY"
+          },
+          {
+            "type": "string",
+            "id": "DENNT",
+            "fixes": [],
+            "default_fix": "DENNT"
+          },
+          {
+            "type": "string",
+            "id": "EARND",
+            "fixes": [],
+            "default_fix": "EARND"
+          },
+          {
+            "type": "string",
+            "id": "MOBLE",
+            "fixes": [],
+            "default_fix": "MOBLE"
+          },
+          {
+            "type": "string",
+            "id": "PEKUE",
+            "fixes": [],
+            "default_fix": "PEKUE"
+          },
+          {
+            "type": "string",
+            "id": "DUFEE",
+            "fixes": [],
+            "default_fix": "DUFEE"
+          },
+          {
+            "type": "string",
+            "id": "EBAKE",
+            "fixes": [],
+            "default_fix": "EBAKE"
+          },
+          {
+            "type": "string",
+            "id": "PMPKN",
+            "fixes": [],
+            "default_fix": "PMPKN"
+          },
+          {
+            "type": "string",
+            "id": "RAYNR",
+            "fixes": [],
+            "default_fix": "RAYNR"
+          },
+          {
+            "type": "string",
+            "id": "MYKIE",
+            "fixes": [],
+            "default_fix": "MYKIE"
+          },
+          {
+            "type": "string",
+            "id": "NOONY",
+            "fixes": [],
+            "default_fix": "NOONY"
+          },
+          {
+            "type": "string",
+            "id": "OLINN",
+            "fixes": [],
+            "default_fix": "OLINN"
+          },
+          {
+            "type": "string",
+            "id": "SIMMN",
+            "fixes": [],
+            "default_fix": "SIMMN"
+          }
+        ]
+      }
+    },
     "coordination_fixes": {
       "NEWRK": [
         {

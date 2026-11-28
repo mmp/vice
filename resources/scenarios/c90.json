@@ -2,6 +2,448 @@
   "tracon": "C90",
   "airports": {
     "KORD": {
+      "atpa": {
+        "28C": {
+          "filtered_scratchpads": ["VA,VS,RVA"],
+          "excluded_scratchpads": ["28L", "28R", "27L", "27C", "27R"],
+          "reduced_separation": true,
+          "ceiling": 9000,
+          "length": 40,
+          "max_heading_deviation": 30,
+          "left_width": 2500,
+          "right_width": 2500
+        },
+        "27C": {
+          "filtered_scratchpads": ["VA,VS,RVA"],
+          "excluded_scratchpads": ["28L", "28R", "27L", "28C", "27R"],
+          "reduced_separation": true,
+          "ceiling": 9000,
+          "length": 40,
+          "max_heading_deviation": 30,
+          "left_width": 2500,
+          "right_width": 2500
+        },
+        "27R": {
+          "filtered_scratchpads": ["VA,VS,RVA"],
+          "excluded_scratchpads": ["28L", "28R", "27L", "28C", "27C"],
+          "reduced_separation": true,
+          "ceiling": 9000,
+          "length": 40,
+          "max_heading_deviation": 30,
+          "left_width": 2500,
+          "right_width": 2500
+        },
+        "10R": {
+          "filtered_scratchpads": ["VA,VS,RVA"],
+          "excluded_scratchpads": ["10L", "10C", "9L", "9C", "9R"],
+          "reduced_separation": true,
+          "ceiling": 9000,
+          "length": 40,
+          "max_heading_deviation": 30,
+          "left_width": 2500,
+          "right_width": 2500
+        },
+        "10C": {
+          "filtered_scratchpads": ["VA,VS,RVA"],
+          "excluded_scratchpads": ["10L", "10R", "9L", "9C", "9R"],
+          "reduced_separation": true,
+          "ceiling": 9000,
+          "length": 40,
+          "max_heading_deviation": 30,
+          "left_width": 2500,
+          "right_width": 2500
+        },
+        "9L": {
+          "filtered_scratchpads": ["VA,VS,RVA"],
+          "excluded_scratchpads": ["10L", "10R", "10C", "9C", "9R"],
+          "reduced_separation": true,
+          "ceiling": 9000,
+          "length": 40,
+          "max_heading_deviation": 30,
+          "left_width": 2500,
+          "right_width": 2500
+        },
+        "9C": {
+          "filtered_scratchpads": ["VA,VS,RVA"],
+          "excluded_scratchpads": ["10L", "10R", "10C", "9L", "9R"],
+          "reduced_separation": true,
+          "ceiling": 9000,
+          "length": 40,
+          "max_heading_deviation": 30,
+          "left_width": 2500,
+          "right_width": 2500
+        }
+      },
+      "traffic_routes": {
+        "arrivals": {
+          "KMCO": [
+            {
+              "route": "FATHE4 VIYAP Q69 GURGE Q93 HEVAN Q118 BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "FATHE4 VIYAP Q69 GURGE Q93 HEVAN Q118 BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KATL": [
+            {
+              "route": "VARNM2 GLAZR Q118 HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "VARNM2 GLAZR Q118 HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KTPA": [
+            {
+              "route": "ENDED2 LACEN BRUTS Q118 HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "ENDED2 LACEN BRUTS Q118 HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KMIA": [
+            {
+              "route": "HURCN4 KPASA Q118 HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "HURCN4 KPASA Q118 HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KRSW": [
+            {
+              "route": "CSHEL8 JAMIZ Q118 HEVAN Q118 BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "CSHEL8 JAMIZ Q118 HEVAN Q118 BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KTYS": [
+            {
+              "route": "VOSTK Q118 HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "VOSTK Q118 HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KBNA": [
+            {
+              "route": "OLSIE IIU HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "OLSIE IIU HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KEWR": [
+            {
+              "route": "NEWEL J60 DANNR RAV Q62 WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "NEWEL J60 DANNR RAV Q62 WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KRDU": [
+            {
+              "route": "LACEN BRUTS JAMIZ HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "LACEN BRUTS JAMIZ HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KSAN": [
+            {
+              "route": "ZZOOO4 GBN J18 SLN J96 IRK SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "ZZOOO4 MTBAL EED J236 TBC J64 COCAN KD45S FOD MYRRS FYTTE7",
+              "aircraft": "jet"
+            }
+          ],
+          "KDLH": [
+            {
+              "route": "WISCN FGHRN MADII7",
+              "aircraft": "jet"
+            },
+            {
+              "route": "WISCN FGHRN ERNNY8",
+              "aircraft": "jet"
+            }
+          ],
+          "KCMX": [
+            {
+              "route": "FGHRN MADII7",
+              "aircraft": "jet"
+            },
+            {
+              "route": "FGHRN ERNNY8",
+              "aircraft": "jet"
+            }
+          ],
+          "KJST": [
+            {
+              "route": "QUARM Q62 WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "QUARM Q62 WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KCKB": [
+            {
+              "route": "AIR SPOOL PSKUR Q62 WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "AIR SPOOL PSKUR Q62 WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KMGW": [
+            {
+              "route": "AIR SPOOL PSKUR Q62 WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "AIR SPOOL PSKUR Q62 WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KCHO": [
+            {
+              "route": "EKN GEFFS J149 FWA WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "EKN GEFFS J149 FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KSHD": [
+            {
+              "route": "EKN GEFFS J149 ROD WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "EKN GEFFS J149 FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KORF": [
+            {
+              "route": "KELLE MOL GEFFS J149 ROD WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "KELLE MOL GEFFS J149 FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KMDT": [
+            {
+              "route": "MCMAN Q62 WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "MCMAN Q62 WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KROA": [
+            {
+              "route": "SCUTA GEFFS J149 ROD WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "SCUTA GEFFS J149 FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KDAY": [
+            {
+              "route": "FWA WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KRIC": [
+            {
+              "route": "READE MOL GEFFS J149 ROD WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "READE MOL GEFFS J149 FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KUNV": [
+            {
+              "route": "QUARM Q62 WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "QUARM Q62 WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KCRW": [
+            {
+              "route": "HNN ROD WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "HNN ROD FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KCMH": [
+            {
+              "route": "PKACZ TARRY FWA WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "PKACZ TARRY FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KFWA": [
+            {
+              "route": "FWA WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KPIT": [
+            {
+              "route": "BVS WEEVR Q62 WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "BVS WEEVR Q62 WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KCVG": [
+            {
+              "route": "PLASH FWA WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "PLASH FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KBWI": [
+            {
+              "route": "RAMAY Q72 HACKS J149 ROD WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "RAMAY Q72 HACKS J149 FWA ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KCLE": [
+            {
+              "route": "DAIFE WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "DAIFE WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KABQ": [
+            {
+              "route": "FLAVA GCK J96 IRK BENKY6",
+              "aircraft": "jet"
+            },
+            {
+              "route": "FLAVA GCK J96 IRK SHAIN2",
+              "aircraft": "jet"
+            }
+          ],
+          "LTFM": [
+            {
+              "route": "ODAXY WYNDE3",
+              "aircraft": "jet"
+            }
+          ],
+          "KABE": [
+            {
+              "route": "RAV Q62 WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "RAV Q62 WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KDCA": [
+            {
+              "route": "BUNZZ3 RAMAY Q72 HACKS J149 FWA ESSPO5",
+              "aircraft": "jet"
+            },
+            {
+              "route": "BUNZZ3 RAMAY Q72 HACKS J149 ROD WATSN4",
+              "aircraft": "jet"
+            }
+          ],
+          "KIAD": [
+            {
+              "route": "BUNZZ3 RAMAY Q72 HACKS J149 FWA ESSPO5",
+              "aircraft": "jet"
+            },
+            {
+              "route": "BUNZZ3 RAMAY Q72 HACKS J149 ROD WATSN4",
+              "aircraft": "jet"
+            }
+          ],
+          "CYWG": [
+            {
+              "route": "OMLOT TUKAD DLH FGHRN ERNNY8",
+              "aircraft": "jet"
+            },
+            {
+              "route": "OMLOT TUKAD DLH FGHRN MADII7",
+              "aircraft": "jet"
+            }
+          ],
+          "KSBN": [
+            {
+              "route": "PRADY ERNNY8",
+              "aircraft": "jet"
+            },
+            {
+              "route": "PRADY",
+              "aircraft": "jet"
+            }
+          ]
+        }
+      },
       "approaches": {
         "I9L": {
           "cifp_id": "I9L"
@@ -53,119 +495,154 @@
         "10L": {
           "ACITO,BACEN,CMSKY,DENNT,EARND": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.S",
-            "waypoints": "KORD-28R/h180"
+
+            "waypoints": "KORD-28R/h093/@GCO-D2.0+/h180/@a2000+/tc/h180"
           },
           "MOBLE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.E",
-            "waypoints": "KORD-28R/h110"
+
+            "waypoints": "KORD-28R/h093/@GCO-D2.0+/h110/@a2000+/tc/h110"
           },
           "PEKUE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.W",
-            "waypoints": "KORD-28R/h220"
+
+            "waypoints": "KORD-28R/h093/@GCO-D2.0+/h220/@a2000+/tc/h220"
           }
         },
         "9R": {
           "DUFEE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.E",
+
             "waypoints": "KORD-27L/h090"
           },
           "EBAKE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.E",
+
             "waypoints": "KORD-27L/h070"
           },
           "PMPKN,RAYNR": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.N",
+
             "waypoints": "KORD-27L/h360"
           },
           "MYKIE,NOONY,OLINN,SIMMN": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.W",
+
             "waypoints": "KORD-27L/h320"
           }
         },
         "9C": {
           "DUFEE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.E",
+
             "waypoints": "KORD-27C/h090"
           },
           "EBAKE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.E",
+
             "waypoints": "KORD-27C/h070"
           },
           "PMPKN,RAYNR": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.N",
+
             "waypoints": "KORD-27C/h360"
           },
           "MYKIE,NOONY,OLINN,SIMMN": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.W",
+
             "waypoints": "KORD-27C/h320"
           }
         },
         "22L": {
-          "ACITO,BACEN,CMSKY,DENNT,EARND": {
+          "EARND": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.S",
-            "waypoints": "KORD-4R/h180"
+
+            "waypoints": "KORD-4R/h225/@d0.7/h160/@a2500+/tc/h160"
+          },
+          "ACITO": {
+            "cleared_altitude": 5000,
+
+            "waypoints": "KORD-4R/h220/@d0.7/h200/@a2500+/tc/h200"
+          },
+          "BACEN,CMSKY,DENNT": {
+            "cleared_altitude": 5000,
+
+            "waypoints": "KORD-4R/h225/@d0.7/h180/@a2500+/tc/h180"
           },
           "MYKIE,NOONY,OLINN,SIMMN,PEKUE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.W",
-            "waypoints": "KORD-4R/h250"
+
+            "waypoints": "KORD-4R/h225/@d0.7/h250/@a2500+/tc/h250"
           },
           "PMPKN,RAYNR": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.N",
+
             "waypoints": "KORD-4R/h360"
           },
           "EBAKE,DUFEE,MOBLE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.E",
+
             "waypoints": "KORD-4R/h140"
           }
         },
         "4L": {
           "MYKIE,NOONY,OLINN,SIMMN,PEKUE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.W",
+
             "waypoints": "KORD-22R/h270"
           },
           "PMPKN,RAYNR": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.N",
+
             "waypoints": "KORD-22R/h360"
           },
           "EBAKE,DUFEE,MOBLE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.E",
+
             "waypoints": "KORD-22R/h040"
           }
         },
         "28R": {
-          "MYKIE,NOONY,OLINN,SIMMN,PEKUE": {
+          "ACITO,BACEN,CMSKY,DENNT,EARND": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.W",
-            "waypoints": "KORD-10L/h270"
+            "aircraft": "heavy",
+            "waypoints": "KORD-10L/h273/@d2.0/h220/@a3000+/h220/tc"
+          },
+          "MYKIE": {
+            "cleared_altitude": 5000,
+
+            "waypoints": "KORD-10L/h273/@d2.0/h290/@a3000+/h290/tc"
+          },
+          "NOONY,OLINN,SIMMN": {
+            "cleared_altitude": 5000,
+
+            "waypoints": "KORD-10L/h270/@a3000+/h270/tc"
+          },
+          "PEKUE": {
+            "cleared_altitude": 5000,
+
+            "waypoints": "KORD-10L/h273/@d2.0/h250/@a3000+/h250/tc"
+          },
+          "MOBLE,DUFEE,EBAKE": {
+            "cleared_altitude": 5000,
+
+            "waypoints": "KORD-10L/h273/@d2/h360/@d1.5/h040/tc"
+          },
+          "PMPKN,RAYNR": {
+            "cleared_altitude": 5000,
+
+            "waypoints": "KORD-10L/h273/@d2/h360/@a3000+/h360/tc"
           }
         },
         "27L": {
           "PMPKN,RAYNR": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.N",
+
             "waypoints": "KORD-9R/h360"
           },
           "EBAKE,DUFEE": {
             "cleared_altitude": 5000,
-            "sid": "ORD8.E",
+
             "waypoints": "KORD-9R/h040"
           }
         }
@@ -2095,7 +2572,7 @@
           ],
           "destination": "KMHT",
           "exit": "EBAKE",
-          "waypoints": "EBAKE WISMO POSTS PADDE SVM DKK PONCT ROZZE3"
+          "waypoints": "EBAKE WISMO POSTS PADDE SVM DKK PONCT ROZZE2"
         },
         {
           "airlines": [
@@ -3864,69 +4341,69 @@
       "departure_routes": {
         "4R": {
           "PETTY,LEWKE": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-22L/h100"
           },
           "ACITO,BACEN,CMSKY,DENNT,EARND": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-22L/h130"
           },
           "PMPKN,RAYNR,PEKUE,SIMMN": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-22L/h250"
           }
         },
         "13L": {
           "PETTY,LEWKE": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-31R/h090"
           },
           "ACITO,BACEN,CMSKY,DENNT,EARND": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-31R/h170"
           },
           "PMPKN,RAYNR,PEKUE,SIMMN": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-31R/h200"
           }
         },
         "22L": {
           "PETTY,LEWKE": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-4R/h140"
           },
           "ACITO,BACEN,CMSKY,DENNT,EARND": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-4R/h180"
           },
           "PMPKN,RAYNR,PEKUE,SIMMN": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-4R/h250"
           }
         },
         "31R": {
           "PETTY,LEWKE": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-13L/h100"
           },
           "ACITO,BACEN,CMSKY,DENNT,EARND": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-13L/h220"
           },
           "PMPKN,RAYNR,PEKUE,SIMMN": {
-            "cleared_altitude": 3000,
-            "sid": "MIDWA7",
+            "assigned_altitude": 3000,
+            "sid": "MIDWA8",
             "waypoints": "KMDW-13L/h250"
           }
         }
@@ -4559,6 +5036,118 @@
       "vfr": {
         "random_routes": {
           "rate": 15
+        }
+      }
+    },
+    "KDKB": {
+      "approaches": {
+        "I2": {
+          "cifp_id": "I2"
+        },
+        "L2": {
+          "cifp_id": "L2"
+        },
+        "R2": {
+          "cifp_id": "R2"
+        },
+        "R20": {
+          "cifp_id": "R20"
+        },
+        "R27": {
+          "cifp_id": "R27"
+        },
+        "R9": {
+          "cifp_id": "R9"
+        }
+      },
+      "departure_routes": {
+        "2": {
+          "ACITO,BACEN,CMSKY,DENNT,EARND,OREOS": {
+            "cleared_altitude": 3000,
+            "waypoints": "KDKB-20"
+          },
+          "LEWKE": {
+            "cleared_altitude": 3000,
+            "waypoints": "KDKB-20 LEWKE GIJ"
+          },
+          "BRTMN": {
+            "cleared_altitude": 3000,
+            "waypoints": "KDKB-20 RAYNR BRTMN"
+          },
+          "NEATO": {
+            "cleared_altitude": 3000,
+            "waypoints": "KDKB-20 PMPKN NEATO"
+          }
+        },
+        "20": {
+          "ACITO,BACEN,CMSKY,DENNT,EARND,OREOS": {
+            "cleared_altitude": 3000,
+            "waypoints": "KDKB-2"
+          },
+          "LEWKE": {
+            "cleared_altitude": 3000,
+            "waypoints": "KDKB-2 LEWKE GIJ"
+          },
+          "BRTMN": {
+            "cleared_altitude": 3000,
+            "waypoints": "KDKB-2 RAYNR BRTMN"
+          },
+          "NEATO": {
+            "cleared_altitude": 3000,
+            "waypoints": "KDKB-2 PMPKN NEATO"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            }
+          ],
+          "altitude": 36000,
+          "destination": "KGRB",
+          "exit": "NEATO",
+          "waypoints": "NEATO DLLAN RONIC GRB"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            }
+          ],
+          "altitude": 29000,
+          "destination": "KIND",
+          "exit": "EARND",
+          "waypoints": "EARND ELANR JAKKS2"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            }
+          ],
+          "altitude": 36000,
+          "destination": "KHFJ",
+          "exit": "ACITO",
+          "waypoints": "ACITO ARLYN STL"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            }
+          ],
+          "altitude": 36000,
+          "destination": "KFMY",
+          "exit": "CMSKY",
+          "waypoints": "CMSKY CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE2"
+        }
+      ],
+      "hold_for_release": true,
+      "vfr": {
+        "random_routes": {
+          "rate": 3
         }
       }
     },
@@ -6754,28 +7343,28 @@
               }
             ]
           },
-          "initial_altitude": 20000,
-          "initial_controller": "C81",
+          "initial_altitude": 27000,
+          "initial_controller": "C51",
           "initial_speed": 280,
           "star": "BENKY6",
           "runway_waypoints": {
             "KORD": {
-              "9L": "AHSTN PETAH JORJO MONKZ TONIE/h093",
-              "10L": "AHSTN PETAH JORJO MONKZ TONIE/h093",
-              "9C": "AHSTN PETAH JORJO MONKZ TONIE/h093",
-              "10C": "AHSTN PETAH JORJO MONKZ TONIE/h093",
-              "10R": "AHSTN PETAH JORJO MONKZ TONIE/h093",
-              "9R": "AHSTN PETAH JORJO MONKZ TONIE/h093",
-              "27L": "AHSTN PETAH JORJO MONKZ TONIE/h093",
-              "27C": "AHSTN PETAH JORJO MONKZ TONIE/h093",
-              "27R": "AHSTN PETAH KURKK VULCN HIMGO/h093",
-              "28L": "AHSTN PETAH JORJO MONKZ RREGY/h095",
-              "28C": "AHSTN PETAH JORJO MONKZ TONIE/h093",
-              "28R": "AHSTN PETAH JORJO MONKZ TONIE/h093"
+              "9L": "PETAH JORJO MONKZ TONIE/h093",
+              "10L": "PETAH JORJO MONKZ TONIE/h093",
+              "9C": "PETAH JORJO MONKZ TONIE/h093",
+              "10C": "PETAH JORJO MONKZ TONIE/h093",
+              "10R": "PETAH JORJO MONKZ TONIE/h093",
+              "9R": "PETAH JORJO MONKZ TONIE/h093",
+              "27L": "PETAH JORJO MONKZ TONIE/h093",
+              "27C": "PETAH JORJO MONKZ TONIE/h093",
+              "27R": "PETAH KURKK VULCN HIMGO/h093",
+              "28L": "PETAH JORJO MONKZ RREGY/h095",
+              "28C": "PETAH JORJO MONKZ TONIE/h093",
+              "28R": "PETAH JORJO MONKZ TONIE/h093"
             }
           },
           "speed_restriction": 250,
-          "waypoints": "BYLAW/a20000/ho BENKY/a12000 NEWRK AHSTN"
+          "waypoints": "RYELY/a27000/d24000 BFORD/dvs BYLAW/a20000-23000/ho BENKY/a12000 NEWRK PETAH"
         }
       ]
     },
@@ -6811,28 +7400,27 @@
               }
             ]
           },
-          "initial_altitude": 27000,
-          "initial_controller": "C81",
+          "initial_altitude": [27000, 26000, 25000, 24000],
+          "initial_controller": "C51",
           "initial_speed": 280,
           "star": "TRTLL6",
           "runway_waypoints": {
             "KORD": {
-              "9L": "HIHRY RINNO JORJO MONKZ TONIE/h093",
-              "10L": "HIHRY RINNO JORJO MONKZ TONIE/h093",
-              "9C": "HIHRY RINNO JORJO MONKZ TONIE/h093",
-              "10C": "HIHRY RINNO JORJO MONKZ TONIE/h093",
-              "10R": "HIHRY RINNO JORJO MONKZ TONIE/h093",
-              "9R": "HIHRY RINNO JORJO MONKZ TONIE/h093",
-              "27L": "HIHRY RINNO JORJO MONKZ TONIE/h093",
-              "27C": "HIHRY RINNO JORJO MONKZ TONIE/h093",
-              "27R": "HIHRY RINNO KURKK VULCN HIMGO/h093",
-              "28L": "HIHRY RINNO JORJO MONKZ RREGY/h095",
-              "28C": "HIHRY RINNO JORJO MONKZ TONIE/h093",
-              "28R": "HIHRY RINNO JORJO MONKZ TONIE/h093"
+              "9L": "RINNO JORJO MONKZ TONIE/h093",
+              "10L": "RINNO JORJO MONKZ TONIE/h093",
+              "9C": "RINNO JORJO MONKZ TONIE/h093",
+              "10C": "RINNO JORJO MONKZ TONIE/h093",
+              "10R": "RINNO JORJO MONKZ TONIE/h093",
+              "9R": "RINNO JORJO MONKZ TONIE/h093",
+              "27L": "RINNO JORJO MONKZ TONIE/h093",
+              "27C": "RINNO JORJO MONKZ TONIE/h093",
+              "27R": "RINNO KURKK VULCN HIMGO/h093",
+              "28L": "RINNO JORJO MONKZ RREGY/h095",
+              "28C": "RINNO JORJO MONKZ TONIE/h093",
+              "28R": "RINNO JORJO MONKZ TONIE/h093"
             }
           },
-          "speed_restriction": 250,
-          "waypoints": "MAROC/a24000-27000 TRICH/a14000/ho TRTLL/a11000 HIHRY"
+          "waypoints": "MAROC/a24000-27000 TRICH/a14000-15000/ho TRTLL/a11000 HIHRY RINNO"
         }
       ]
     },
@@ -6890,17 +7478,15 @@
               }
             ]
           },
-          "assigned_altitude": 7000,
-          "cruise_altitude": 35000,
           "expect_approach": "I8C",
-          "initial_altitude": 9000,
+          "initial_altitude": 12000,
           "initial_controller": "1X",
           "initial_speed": 250,
-          "speed_restriction": 210,
           "star": "BENKY6",
-          "star_feeds": ["BENKY6", "ERNNY8", "ESSPO5", "FYTTE7", "MADII7", "TRTLL6", "WYNDE3"],
+          "star_feeds": ["BENKY6", "TRTLL6"],
           "scratchpad": "28C",
-          "waypoints": "AHSTN PETAH/ho JORJO MONKZ TONIE/h093"
+          "spawn": "BENKY",
+          "waypoint_actions": { "NEWRK": "ho", "NEWRK@.5": "d7000" }
         }
       ]
     },
@@ -6968,7 +7554,7 @@
           "star": "BENKY6",
           "star_feeds": ["BENKY6", "ERNNY8", "ESSPO5", "FYTTE7", "MADII7", "TRTLL6", "WYNDE3"],
           "scratchpad": "27C",
-          "waypoints": "AHSTN PETAH/ho JORJO MONKZ TONIE/h093"
+          "waypoints": "PETAH/ho JORJO MONKZ TONIE/h093"
         }
       ]
     },
@@ -7021,7 +7607,7 @@
             ]
           },
           "initial_altitude": 10000,
-          "initial_controller": "C81",
+          "initial_controller": "C51",
           "initial_speed": 250,
           "star": "ENDEE8",
           "runway_waypoints": {
@@ -7081,7 +7667,7 @@
             ]
           },
           "initial_altitude": 10000,
-          "initial_controller": "C81",
+          "initial_controller": "C51",
           "initial_speed": 250,
           "star": "ENDEE8",
           "runway_waypoints": {
@@ -7141,7 +7727,7 @@
             ]
           },
           "initial_altitude": 10000,
-          "initial_controller": "C81",
+          "initial_controller": "C51",
           "initial_speed": 250,
           "star": "ENDEE8",
           "runway_waypoints": {
@@ -7201,7 +7787,7 @@
             ]
           },
           "initial_altitude": 10000,
-          "initial_controller": "C81",
+          "initial_controller": "C51",
           "initial_speed": 250,
           "star": "ENDEE8",
           "runway_waypoints": {
@@ -7261,7 +7847,7 @@
             ]
           },
           "initial_altitude": 23000,
-          "initial_controller": "C81",
+          "initial_controller": "C51",
           "initial_speed": 250,
           "star": "ENDEE8",
           "runway_waypoints": {
@@ -7365,22 +7951,21 @@
           "star": "MADII7",
           "runway_waypoints": {
             "KORD": {
-              "9L": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "9C": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "9R": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "10L": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "10C": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "10R": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "27L": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "27C": "MADII SOOLU JORJO MONKZ TONIE/h093",
-              "27R": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "28L": "MADII SOOLU JORJO MONKZ RREGY/h095",
-              "28C": "MADII SOOLU JORJO MONKZ TONIE/h093",
-              "28R": "MADII SOOLU JORJO MONKZ TONIE/h093"
+              "9L": "SOOLU KURKK VULCN HIMGO/h093",
+              "9C": "SOOLU KURKK VULCN HIMGO/h093",
+              "9R": "SOOLU KURKK VULCN HIMGO/h093",
+              "10L": "SOOLU KURKK VULCN HIMGO/h093",
+              "10C": "SOOLU KURKK VULCN HIMGO/h093",
+              "10R": "SOOLU KURKK VULCN HIMGO/h093",
+              "27L": "SOOLU KURKK VULCN HIMGO/h093",
+              "27C": "SOOLU JORJO MONKZ TONIE/h093",
+              "27R": "SOOLU KURKK VULCN HIMGO/h093",
+              "28L": "SOOLU JORJO MONKZ RREGY/h095",
+              "28C": "SOOLU JORJO MONKZ TONIE/h093",
+              "28R": "SOOLU JORJO MONKZ TONIE/h093"
             }
           },
-          "speed_restriction": null,
-          "waypoints": " CHDRR/a14000 ZANDI HOPSS/ho HUNKA/a10000 MADII"
+          "waypoints": " CHDRR/a14000 ZANDI HOPSS/ho HUNKA/a10000 MADII SOOLU"
         }
       ]
     },
@@ -7474,22 +8059,22 @@
           "star": "ERNNY8",
           "runway_waypoints": {
             "KORD": {
-              "9L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "9C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "9R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "10L": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "10C": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "10R": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "27L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "27C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "27R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273"
+              "9L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "9C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "9R": "TUBEZ VULCN KURKK BAMBB/h273",
+              "10L": "TUBEZ MONKZ JORJO POSSM/h270",
+              "10C": "TUBEZ MONKZ JORJO POSSM/h270",
+              "10R": "TUBEZ MONKZ JORJO POSSM/h270",
+              "27L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "27C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "27R": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28R": "TUBEZ VULCN KURKK BAMBB/h273"
             }
           },
           "speed_restriction": 250,
-          "waypoints": "CHDRR/a14000 LYNNI PHRLY SWIIS/a10000/ho1J ERNNY"
+          "waypoints": "CHDRR/a14000 LYNNI PHRLY SWIIS/a10000/ho1J TUBEZ"
         }
       ]
     },
@@ -7699,7 +8284,7 @@
           "initial_controller": "1J",
           "initial_speed": 250,
           "speed_restriction": 250,
-          "star_feeds": ["BENKY6", "ERNNY8", "ESSPO5", "FYTTE7", "MADII7", "TRTLL6", "VEECK5", "WYNDE3"],
+          "star_feeds": ["WYNDE3"],
           "scratchpad": "27C",
           "waypoints": "PAITN WYNDE/ho FIYER ERNNY PAPPI/h120"
         }
@@ -7709,6 +8294,7 @@
       "arrivals": [
         {
           "airports": ["KORD"],
+          "aircraft": "heavy",
           "airlines": {
             "KORD": [
               {
@@ -7904,22 +8490,229 @@
               }
             ]
           },
-          "assigned_altitude": 6000,
+          "assigned_altitude": 9000,
           "cruise_altitude": 32000,
           "expect_approach": "I8C",
-          "initial_altitude": 11000,
+          "initial_altitude": 17000,
           "initial_controller": "1J",
-          "initial_speed": 250,
-          "speed_restriction": 250,
-          "star_feeds": ["BENKY6", "ERNNY8", "ESSPO5", "FYTTE7", "MADII7", "TRTLL6", "VEECK5", "WYNDE3"],
+          "initial_speed": 280,
+          "star_feeds": ["WYNDE3"],
           "scratchpad": "28C",
-          "waypoints": "WYNDE FIYER/h170/ho"
+          "waypoints": "PAITN WYNDE/ho FIYER/h170/s250/@d2.0/d6000/h170/tc"
         }
       ]
     },
-    "FINALW_NF": {
+    "FINALC_WYNDE": {
       "arrivals": [
         {
+          "airports": ["KORD"],
+          "aircraft": "heavy",
+          "airlines": {
+            "KORD": [
+              {
+                "airport": "CYHZ",
+                "fleet": "short",
+                "icao": "ACA"
+              },
+              {
+                "airport": "CYHZ",
+                "icao": "SKW"
+              },
+              {
+                "airport": "CYOW",
+                "icao": "JIA"
+              },
+              {
+                "airport": "CYOW",
+                "icao": "JIA"
+              },
+              {
+                "airport": "CYOW",
+                "icao": "RPA"
+              },
+              {
+                "airport": "CYOW",
+                "icao": "UAL"
+              },
+              {
+                "airport": "CYUL",
+                "fleet": "short",
+                "icao": "AAL"
+              },
+              {
+                "airport": "CYUL",
+                "fleet": "short",
+                "icao": "ACA"
+              },
+              {
+                "airport": "CYUL",
+                "icao": "ENY"
+              },
+              {
+                "airport": "CYUL",
+                "icao": "JZA"
+              },
+              {
+                "airport": "CYUL",
+                "icao": "RPA"
+              },
+              {
+                "airport": "CYUL",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "CYYZ",
+                "fleet": "short",
+                "icao": "AAL"
+              },
+              {
+                "airport": "CYYZ",
+                "fleet": "short",
+                "icao": "ACA"
+              },
+              {
+                "airport": "CYYZ",
+                "icao": "ENY"
+              },
+              {
+                "airport": "CYYZ",
+                "icao": "JZA"
+              },
+              {
+                "airport": "CYYZ",
+                "icao": "RPA"
+              },
+              {
+                "airport": "CYYZ",
+                "icao": "SKW"
+              },
+              {
+                "airport": "CYYZ",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "EGLL",
+                "icao": "AAL"
+              },
+              {
+                "airport": "EGLL",
+                "fleet": "long",
+                "icao": "BAW"
+              },
+              {
+                "airport": "EGLL",
+                "fleet": "long",
+                "icao": "UAL"
+              },
+              {
+                "airport": "EHAM",
+                "fleet": "long",
+                "icao": "AAL"
+              },
+              {
+                "airport": "EHAM",
+                "fleet": "long",
+                "icao": "KLM"
+              },
+              {
+                "airport": "EHAM",
+                "icao": "UAL"
+              },
+              {
+                "airport": "EIDW",
+                "icao": "AAL"
+              },
+              {
+                "airport": "EIDW",
+                "fleet": "long",
+                "icao": "EIN"
+              },
+              {
+                "airport": "EIDW",
+                "fleet": "long",
+                "icao": "UAL"
+              },
+              {
+                "airport": "KATW",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KMKE",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KSAW",
+                "icao": "AWI"
+              },
+              {
+                "airport": "LFPG",
+                "fleet": "long",
+                "icao": "AAL"
+              },
+              {
+                "airport": "LFPG",
+                "fleet": "long",
+                "icao": "AFR"
+              },
+              {
+                "airport": "LFPG",
+                "icao": "UAL"
+              },
+              {
+                "airport": "LGAV",
+                "icao": "AAL"
+              },
+              {
+                "airport": "LGAV",
+                "fleet": "long",
+                "icao": "UAL"
+              },
+              {
+                "airport": "LIRF",
+                "icao": "AAL"
+              },
+              {
+                "airport": "LIRF",
+                "fleet": "long",
+                "icao": "AZA"
+              },
+              {
+                "airport": "LIRF",
+                "icao": "ETH"
+              },
+              {
+                "airport": "LIRF",
+                "icao": "UAL"
+              },
+              {
+                "airport": "OMDB",
+                "icao": "UAE"
+              },
+              {
+                "airport": "OMDB",
+                "fleet": "long",
+                "icao": "UAL"
+              },
+              {
+                "airport": "OTBD",
+                "fleet": "long",
+                "icao": "QTR"
+              }
+            ]
+          },
+          "expect_approach": "I8C",
+          "initial_altitude": 17000,
+          "initial_controller": "1J",
+          "initial_speed": 280,
+          "star": "WYNDE3",
+          "scratchpad": "28C",
+          "spawn": "PAITN",
+          "waypoint_actions": { "WYNDE": "ho", "FIYER": "a9000/h170/d6000/tc" }
+        },
+        {
+          "aircraft": "nonheavy",
           "airports": ["KORD"],
           "airlines": {
             "KORD": [
@@ -8116,21 +8909,278 @@
               }
             ]
           },
-          "assigned_altitude": 7000,
-          "cruise_altitude": 32000,
           "expect_approach": "I7R",
-          "initial_altitude": 11000,
+          "initial_altitude": 17000,
           "initial_controller": "1J",
-          "initial_speed": 250,
-          "speed_restriction": 250,
-          "star_feeds": ["BENKY6", "ERNNY8", "ESSPO5", "FYTTE7", "MADII7", "TRTLL6", "VEECK5", "WYNDE3"],
+          "initial_speed": 280,
+          "star": "WYNDE3",
           "scratchpad": "27R",
-          "waypoints": "WYNDE FIYER/a9000/ho ERNNY PAPPI/h160"
+          "spawn": "PAITN",
+          "waypoint_actions": { "WYNDE": "ho", "FIYER": "a9000/s250", "FIYER@.6": "h180/d6000/tc" }
         }
       ]
     },
-    "FISSK7/PANGG7": {
+    "FINALW_NF": {
       "arrivals": [
+        {
+          "aircraft": "nonheavy",
+          "airports": ["KORD"],
+          "airlines": {
+            "KORD": [
+              {
+                "airport": "CYHZ",
+                "fleet": "short",
+                "icao": "ACA"
+              },
+              {
+                "airport": "CYHZ",
+                "icao": "SKW"
+              },
+              {
+                "airport": "CYOW",
+                "icao": "JIA"
+              },
+              {
+                "airport": "CYOW",
+                "icao": "JIA"
+              },
+              {
+                "airport": "CYOW",
+                "icao": "RPA"
+              },
+              {
+                "airport": "CYOW",
+                "icao": "UAL"
+              },
+              {
+                "airport": "CYUL",
+                "fleet": "short",
+                "icao": "AAL"
+              },
+              {
+                "airport": "CYUL",
+                "fleet": "short",
+                "icao": "ACA"
+              },
+              {
+                "airport": "CYUL",
+                "icao": "ENY"
+              },
+              {
+                "airport": "CYUL",
+                "icao": "JZA"
+              },
+              {
+                "airport": "CYUL",
+                "icao": "RPA"
+              },
+              {
+                "airport": "CYUL",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "CYYZ",
+                "fleet": "short",
+                "icao": "AAL"
+              },
+              {
+                "airport": "CYYZ",
+                "fleet": "short",
+                "icao": "ACA"
+              },
+              {
+                "airport": "CYYZ",
+                "icao": "ENY"
+              },
+              {
+                "airport": "CYYZ",
+                "icao": "JZA"
+              },
+              {
+                "airport": "CYYZ",
+                "icao": "RPA"
+              },
+              {
+                "airport": "CYYZ",
+                "icao": "SKW"
+              },
+              {
+                "airport": "CYYZ",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "EGLL",
+                "icao": "AAL"
+              },
+              {
+                "airport": "EGLL",
+                "fleet": "long",
+                "icao": "BAW"
+              },
+              {
+                "airport": "EGLL",
+                "fleet": "long",
+                "icao": "UAL"
+              },
+              {
+                "airport": "EHAM",
+                "fleet": "long",
+                "icao": "AAL"
+              },
+              {
+                "airport": "EHAM",
+                "fleet": "long",
+                "icao": "KLM"
+              },
+              {
+                "airport": "EHAM",
+                "icao": "UAL"
+              },
+              {
+                "airport": "EIDW",
+                "icao": "AAL"
+              },
+              {
+                "airport": "EIDW",
+                "fleet": "long",
+                "icao": "EIN"
+              },
+              {
+                "airport": "EIDW",
+                "fleet": "long",
+                "icao": "UAL"
+              },
+              {
+                "airport": "KATW",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KMKE",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KSAW",
+                "icao": "AWI"
+              },
+              {
+                "airport": "LFPG",
+                "fleet": "long",
+                "icao": "AAL"
+              },
+              {
+                "airport": "LFPG",
+                "fleet": "long",
+                "icao": "AFR"
+              },
+              {
+                "airport": "LFPG",
+                "icao": "UAL"
+              },
+              {
+                "airport": "LGAV",
+                "icao": "AAL"
+              },
+              {
+                "airport": "LGAV",
+                "fleet": "long",
+                "icao": "UAL"
+              },
+              {
+                "airport": "LIRF",
+                "icao": "AAL"
+              },
+              {
+                "airport": "LIRF",
+                "fleet": "long",
+                "icao": "AZA"
+              },
+              {
+                "airport": "LIRF",
+                "icao": "ETH"
+              },
+              {
+                "airport": "LIRF",
+                "icao": "UAL"
+              },
+              {
+                "airport": "OMDB",
+                "icao": "UAE"
+              },
+              {
+                "airport": "OMDB",
+                "fleet": "long",
+                "icao": "UAL"
+              },
+              {
+                "airport": "OTBD",
+                "fleet": "long",
+                "icao": "QTR"
+              }
+            ]
+          },
+          "expect_approach": "I7R",
+          "initial_altitude": 17000,
+          "initial_controller": "1J",
+          "initial_speed": 280,
+          "star_feeds": ["WYNDE3"],
+          "scratchpad": "27R",
+          "waypoints": "PAITN WYNDE FIYER/a9000/ho ERNNY/h180/s250/d6000/tc"
+        }
+      ]
+    },
+    "FISSK/PANGG": {
+      "arrivals": [
+        {
+          "airports": ["KGYY"],
+          "airlines": {
+            "KGYY": [
+              {
+                "airport": "KSTL",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KAUS",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KDFW",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KLAX",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KDEN",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KPHX",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KHOU",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KIAH",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KDAL",
+                "icao": "EJA"
+              }
+            ]
+          },
+          "initial_altitude": 23000,
+          "initial_controller": "21N",
+          "initial_speed": 250,
+          "flight_strip_route": "PANGG",
+          "star": "PANGG7",
+          "waypoints": "BAGEL PANGG MEGGZ/a11000 AWSUM/a10000/d4000/ho IROCK CGT"
+        },
         {
           "airports": ["KMDW"],
           "airlines": {
@@ -8181,16 +9231,8 @@
           "initial_controller": "21N",
           "initial_speed": 250,
           "star": "FISSK7",
-          "runway_waypoints": {
-            "KMDW": {
-              "4R": "HALIE/a6000 OLCYK/a4000+/h278",
-              "13L": "HALIE/a6000 TINLY/a4000+/h279",
-              "22L": "HALIE/a6000 GERMN/a4000+ LNANE BOCAH TACTT/a3000/h274",
-              "31R": "HALIE/a6000 ELLJO/a6000 HILLS/a5000/s240/h295"
-            }
-          },
-          "speed_restriction": 250,
-          "waypoints": "GOTNE/a18000- FISSK VEECK OZZEY AZUMO/ho HALIE/a6000"
+          "spawn": "GOTNE",
+          "waypoint_actions": { "VEECK@.3": "ho" }
         },
         {
           "airports": ["KMDW"],
@@ -8230,20 +9272,12 @@
               }
             ]
           },
-          "initial_altitude": 13000,
+          "initial_altitude": 23000,
           "initial_controller": "21N",
           "initial_speed": 250,
           "star": "PANGG7",
-          "runway_waypoints": {
-            "KMDW": {
-              "4R": "HALIE/a6000 OLCYK/a4000+/h278",
-              "13L": "HALIE/a6000 TINLY/a4000+/h279",
-              "22L": "HALIE/a6000 GERMN/a4000+ LNANE BOCAH TACTT/a3000/h274",
-              "31R": "HALIE/a6000 ELLJO/a6000 HILLS/a5000/s240/h295"
-            }
-          },
-          "speed_restriction": 250,
-          "waypoints": "BAGEL PANGG AWSUM/a10000 IROCK/ho HALIE/a6000"
+          "spawn": "BAGEL",
+          "waypoint_actions": { "AWSUM": "ho" }
         }
       ]
     },
@@ -8815,34 +9849,34 @@
               }
             ]
           },
-          "initial_altitude": 21000,
-          "initial_controller": "C81",
+          "initial_altitude": 24000,
+          "initial_controller": "C74",
           "initial_speed": 280,
           "star": "FYTTE7",
           "runway_waypoints": {
             "KORD": {
-              "9L": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "9C": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "9R": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "10L": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "10C": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "10R": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "27L": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "27C": "MADII SOOLU JORJO MONKZ TONIE/h093",
-              "27R": "MADII SOOLU KURKK VULCN HIMGO/h093",
-              "28L": "MADII SOOLU JORJO MONKZ RREGY/h095",
-              "28C": "MADII SOOLU JORJO MONKZ TONIE/h093",
-              "28R": "MADII SOOLU JORJO MONKZ TONIE/h093"
+              "9L": "SOOLU KURKK VULCN HIMGO/h093",
+              "9C": "SOOLU KURKK VULCN HIMGO/h093",
+              "9R": "SOOLU KURKK VULCN HIMGO/h093",
+              "10L": "SOOLU KURKK VULCN HIMGO/h093",
+              "10C": "SOOLU KURKK VULCN HIMGO/h093",
+              "10R": "SOOLU KURKK VULCN HIMGO/h093",
+              "27L": "SOOLU KURKK VULCN HIMGO/h093",
+              "27C": "SOOLU JORJO MONKZ TONIE/h093",
+              "27R": "SOOLU KURKK VULCN HIMGO/h093",
+              "28L": "SOOLU JORJO MONKZ RREGY/h095",
+              "28C": "SOOLU JORJO MONKZ TONIE/h093",
+              "28R": "SOOLU JORJO MONKZ TONIE/h093"
             }
           },
-          "speed_restriction": 250,
-          "waypoints": "BHAWK/a21000-26000 STNLE/a17000-21000 CUUPP/ho CHMPN CLSBY/a13000/s270 FYTTE/a11000/s250 MOTRR COGSS MADII"
+          "waypoints": "BHAWK/a24000 STNLE/a17000-21000/s280 CUUPP/ho CHMPN CLSBY/a13000-15000/s270 FYTTE/a11000/s250 MOTRR COGSS MADII SOOLU"
         }
       ]
     },
-    "FYTTE7_FINALNW": {
+    "FINALC_FYTTE": {
       "arrivals": [
         {
+          "aircraft": "nonheavy",
           "airports": ["KORD"],
           "airlines": {
             "KORD": [
@@ -8898,17 +9932,224 @@
               }
             ]
           },
-          "assigned_altitude": 7000,
-          "cruise_altitude": 36000,
           "expect_approach": "I7R",
           "initial_altitude": 11000,
           "initial_controller": "1Y",
-          "initial_speed": 250,
-          "speed_restriction": 220,
+          "initial_speed": 280,
           "star": "FYTTE7",
-          "star_feeds": ["BENKY6", "ERNNY8", "ESSPO5", "FYTTE7", "JVL1", "MADII7", "TRTLL6", "VEECK5", "WYNDE3"],
+          "star_feeds": ["MADII7", "FYTTE7"],
           "scratchpad": "27R",
-          "waypoints": "SOOLU KURKK/ho VULCN HIMGO/h093"
+          "spawn": "FYTTE",
+          "waypoint_actions": { "MADII": "ho/s250", "MADII@.5": "d7000/tc" }
+        },
+        {
+          "aircraft": "heavy",
+          "airports": ["KORD"],
+          "airlines": {
+            "KORD": [
+              {
+                "airport": "KBIL",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KFAR",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KLNK",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KMSP",
+                "fleet": "short",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KMSP",
+                "fleet": "short",
+                "icao": "DAL"
+              },
+              {
+                "airport": "KMSP",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "KSEA",
+                "icao": "ASA"
+              },
+              {
+                "airport": "KSEA",
+                "fleet": "short",
+                "icao": "DAL"
+              },
+              {
+                "airport": "KSEA",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "KSLC",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KSLC",
+                "fleet": "short",
+                "icao": "DAL"
+              }
+            ]
+          },
+          "expect_approach": "I8C",
+          "initial_altitude": 11000,
+          "initial_controller": "1Y",
+          "initial_speed": 280,
+          "star": "FYTTE7",
+          "star_feeds": ["MADII7", "FYTTE7"],
+          "scratchpad": "28C",
+          "spawn": "FYTTE",
+          "waypoint_actions": { "MOTRR": "ho1X", "MADII": "ho/s250/d8000" }
+        }
+      ]
+    },
+    "FYTTE_FINALWW": {
+      "arrivals": [
+        {
+          "aircraft": "heavy",
+          "airports": ["KORD"],
+          "airlines": {
+            "KORD": [
+              {
+                "airport": "KBIL",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KFAR",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KLNK",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KMSP",
+                "fleet": "short",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KMSP",
+                "fleet": "short",
+                "icao": "DAL"
+              },
+              {
+                "airport": "KMSP",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "KSEA",
+                "icao": "ASA"
+              },
+              {
+                "airport": "KSEA",
+                "fleet": "short",
+                "icao": "DAL"
+              },
+              {
+                "airport": "KSEA",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "KSLC",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KSLC",
+                "fleet": "short",
+                "icao": "DAL"
+              }
+            ]
+          },
+          "expect_approach": "I8C",
+          "initial_altitude": 11000,
+          "initial_controller": "1Y",
+          "initial_speed": 280,
+          "star": "FYTTE7",
+          "star_feeds": ["MADII7", "FYTTE7"],
+          "scratchpad": "28C",
+          "spawn": "FYTTE",
+          "waypoint_actions": { "MOTRR": "ho1X", "MADII": "ho/s250/d8000", "SOOLU": "tc" }
+        }
+      ]
+    },
+    "FYTTE7_FINALNW": {
+      "arrivals": [
+        {
+          "aircraft": "nonheavy",
+          "airports": ["KORD"],
+          "airlines": {
+            "KORD": [
+              {
+                "airport": "KBIL",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KFAR",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KLNK",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KMSP",
+                "fleet": "short",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KMSP",
+                "fleet": "short",
+                "icao": "DAL"
+              },
+              {
+                "airport": "KMSP",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "KSEA",
+                "icao": "ASA"
+              },
+              {
+                "airport": "KSEA",
+                "fleet": "short",
+                "icao": "DAL"
+              },
+              {
+                "airport": "KSEA",
+                "fleet": "short",
+                "icao": "UAL"
+              },
+              {
+                "airport": "KSLC",
+                "icao": "AWI"
+              },
+              {
+                "airport": "KSLC",
+                "fleet": "short",
+                "icao": "DAL"
+              }
+            ]
+          },
+          "expect_approach": "I7R",
+          "initial_altitude": 11000,
+          "initial_controller": "1Y",
+          "initial_speed": 280,
+          "star": "FYTTE7",
+          "star_feeds": ["MADII7", "FYTTE7"],
+          "scratchpad": "27R",
+          "spawn": "FYTTE",
+          "waypoint_actions": { "MADII": "ho/s250", "MADII@.5": "d7000/tc" }
         }
       ]
     },
@@ -9045,22 +10286,22 @@
           "star": "ESSPO5",
           "runway_waypoints": {
             "KORD": {
-              "9L": "LAACY IZARD CABIJ VULCN KURKK BAMBB/h273",
-              "9C": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "9R": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "10L": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "10C": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "10R": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "27L": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "27C": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "27R": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "28L": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "28C": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270",
-              "28R": "LAACY IZARD CABIJ MONKZ JORJO POSSM/h270"
+              "9L": "CABIJ VULCN KURKK BAMBB/h273",
+              "9C": "CABIJ MONKZ JORJO POSSM/h270",
+              "9R": "CABIJ MONKZ JORJO POSSM/h270",
+              "10L": "CABIJ MONKZ JORJO POSSM/h270",
+              "10C": "CABIJ MONKZ JORJO POSSM/h270",
+              "10R": "CABIJ MONKZ JORJO POSSM/h270",
+              "27L": "CABIJ MONKZ JORJO POSSM/h270",
+              "27C": "CABIJ MONKZ JORJO POSSM/h270",
+              "27R": "CABIJ MONKZ JORJO POSSM/h270",
+              "28L": "CABIJ MONKZ JORJO POSSM/h270",
+              "28C": "CABIJ MONKZ JORJO POSSM/h270",
+              "28R": "CABIJ MONKZ JORJO POSSM/h270"
             }
           },
           "speed_restriction": null,
-          "waypoints": "MKITA/ho ESSPO/a12000 LAACY"
+          "waypoints": "MKITA/ho ESSPO/a12000 LAACY IZARD CABIJ"
         }
       ]
     },
@@ -9472,11 +10713,31 @@
             ]
           },
           "initial_altitude": 27000,
-          "initial_controller": "C81",
+          "initial_controller": "C35",
           "initial_speed": 280,
           "star": "SHAIN2",
           "speed_restriction": 250,
           "waypoints": "MAROC/a27000 KELTS/a20000 FNBAR/a17000-20000 TRIDE/a15000/ho1Z SHAIN/a12000 RAGSS JUMPN NUNWS/h072 "
+        }
+      ]
+    },
+    "PRADY": {
+      "arrivals": [
+        {
+          "airports": ["KORD"],
+          "airlines": {
+            "KORD": [
+              {
+                "airport": "KSBN",
+                "icao": "SKW"
+              }
+            ]
+          },
+          "initial_altitude": 800,
+          "assigned_altitude": 8000,
+          "initial_controller": "21N",
+          "initial_speed": 160,
+          "waypoints": "KSBN PRADY/h270/ho"
         }
       ]
     },
@@ -10132,27 +11393,26 @@
             ]
           },
           "initial_altitude": 13000,
-          "initial_controller": "C81",
+          "initial_controller": "C32",
           "initial_speed": 280,
           "star": "VEECK5",
           "runway_waypoints": {
             "KORD": {
-              "9L": "CLUSO KAYTO PINKK VULCN KURKK BAMBB/h270",
-              "9C": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "9R": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "10L": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "10C": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "10R": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "27L": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "27C": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "27R": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "28L": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "28C": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270",
-              "28R": "CLUSO KAYTO PINKK MONKZ JORJO POSSM/h270"
+              "9L": "PINKK VULCN KURKK BAMBB/h270",
+              "9C": "PINKK MONKZ JORJO POSSM/h270",
+              "9R": "PINKK MONKZ JORJO POSSM/h270",
+              "10L": "PINKK MONKZ JORJO POSSM/h270",
+              "10C": "PINKK MONKZ JORJO POSSM/h270",
+              "10R": "PINKK MONKZ JORJO POSSM/h270",
+              "27L": "PINKK MONKZ JORJO POSSM/h270",
+              "27C": "PINKK MONKZ JORJO POSSM/h270",
+              "27R": "PINKK MONKZ JORJO POSSM/h270",
+              "28L": "PINKK MONKZ JORJO POSSM/h270",
+              "28C": "PINKK MONKZ JORJO POSSM/h270",
+              "28R": "PINKK MONKZ JORJO POSSM/h270"
             }
           },
-          "speed_restriction": 250,
-          "waypoints": "VEECK/ho BOONE/a11000 HANNI CLUSO"
+          "waypoints": "VEECK/ho BOONE/a11000/s250 HANNI CLUSO KAYTO PINKK"
         }
       ]
     },
@@ -10212,16 +11472,14 @@
               }
             ]
           },
-          "assigned_altitude": 8000,
           "cruise_altitude": 35000,
           "expect_approach": "I8C",
           "initial_altitude": 11000,
           "initial_controller": "1E",
           "initial_speed": 250,
-          "speed_restriction": 210,
           "star": "VEECK5",
           "scratchpad": "28C",
-          "waypoints": "BOONE HANNI/ho CLUSO KAYTO PINKK MONKZ JORJO"
+          "waypoints": "VEECK BOONE/a11000/d8000/ho HANNI CLUSO KAYTO/h020"
         }
       ]
     },
@@ -10600,11 +11858,10 @@
               }
             ]
           },
-          "initial_altitude": 16000,
-          "initial_controller": "C81",
+          "initial_altitude": 26000,
+          "initial_controller": "C35",
           "initial_speed": 280,
           "star": "WATSN4",
-          "speed_restriction": 250,
           "waypoints": "DAIFE WATSN/ho HAUPO MKITA PRISE HULLS/a12000 STYLE DWEEB CENAK/h270"
         }
       ]
@@ -11349,22 +12606,21 @@
           "star": "WYNDE3",
           "runway_waypoints": {
             "KORD": {
-              "9L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "9C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "9R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "10L": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "10C": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "10R": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "27L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "27C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "27R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273"
+              "9L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "9C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "9R": "TUBEZ VULCN KURKK BAMBB/h273",
+              "10L": "TUBEZ MONKZ JORJO POSSM/h270",
+              "10C": "TUBEZ MONKZ JORJO POSSM/h270",
+              "10R": "TUBEZ MONKZ JORJO POSSM/h270",
+              "27L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "27C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "27R": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28R": "TUBEZ VULCN KURKK BAMBB/h273"
             }
           },
-          "speed_restriction": 250,
-          "waypoints": "RHIVR/a20000 PAITN/ho WYNDE FIYER/a9000 ERNNY"
+          "waypoints": "RHIVR/a20000 PAITN/ho WYNDE FIYER/a9000 ERNNY PAPPI TUBEZ"
         }
       ]
     },
@@ -12108,22 +13364,21 @@
           "star": "WYNDE3",
           "runway_waypoints": {
             "KORD": {
-              "9L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "9C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "9R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "10L": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "10C": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "10R": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "27L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "27C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "27R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273"
+              "9L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "9C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "9R": "TUBEZ VULCN KURKK BAMBB/h273",
+              "10L": "TUBEZ MONKZ JORJO POSSM/h270",
+              "10C": "TUBEZ MONKZ JORJO POSSM/h270",
+              "10R": "TUBEZ MONKZ JORJO POSSM/h270",
+              "27L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "27C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "27R": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28R": "TUBEZ VULCN KURKK BAMBB/h273"
             }
           },
-          "speed_restriction": null,
-          "waypoints": "RHIVR/a20000 PAITN/ho WYNDE FIYER/a11000 ERNNY"
+          "waypoints": "RHIVR/a20000 PAITN/ho WYNDE FIYER/a11000 ERNNY PAPPI TUBEZ"
         }
       ]
     },
@@ -12870,22 +14125,22 @@
           "star": "WYNDE3",
           "runway_waypoints": {
             "KORD": {
-              "9L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "9C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "9R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "10L": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "10C": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "10R": "ERNNY PAPPI TUBEZ MONKZ JORJO POSSM/h270",
-              "27L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "27C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "27R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28L": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28C": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273",
-              "28R": "ERNNY PAPPI TUBEZ VULCN KURKK BAMBB/h273"
+              "9L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "9C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "9R": "TUBEZ VULCN KURKK BAMBB/h273",
+              "10L": "TUBEZ MONKZ JORJO POSSM/h270",
+              "10C": "TUBEZ MONKZ JORJO POSSM/h270",
+              "10R": "TUBEZ MONKZ JORJO POSSM/h270",
+              "27L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "27C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "27R": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28L": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28C": "TUBEZ VULCN KURKK BAMBB/h273",
+              "28R": "TUBEZ VULCN KURKK BAMBB/h273"
             }
           },
           "speed_restriction": null,
-          "waypoints": "RHIVR/a20000 PAITN WYNDE FIYER/a11000/ho ERNNY"
+          "waypoints": "RHIVR/a20000 PAITN WYNDE FIYER/a11000/ho ERNNY PAPPI TUBEZ"
         }
       ]
     },
@@ -13086,7 +14341,7 @@
             ]
           },
           "initial_altitude": 4000,
-          "initial_controller": "C81",
+          "initial_controller": "C26",
           "initial_speed": 250,
           "flight_strip_route": "FIYER",
           "runway_waypoints": {
@@ -13295,26 +14550,21 @@
               }
             ]
           },
-          "initial_altitude": 5000,
-          "initial_controller": "C81",
-          "initial_speed": 250,
+          "initial_altitude": 21000,
+          "initial_controller": "C74",
+          "initial_speed": 280,
           "flight_strip_route": "KRENA",
-          "runway_waypoints": {
-            "KPWK": {
-              "16": "KRENA/h114"
-            }
-          },
           "speed_restriction": 250,
-          "waypoints": "JIBOR BRIBE MYTCH JVL/ho BULLZ TEDDY KRENA"
+          "waypoints": "JIBOR/d13000 BRIBE MYTCH JVL/ho BULLZ TEDDY KRENA"
         }
       ]
     },
     "PLANO": {
       "arrivals": [
         {
-          "airports": ["KARR", "KDPA", "KGYY", "KLOT", "KPWK"],
+          "airports": ["KDPA", "KARR", "KDKB"],
           "airlines": {
-            "KPWK": [
+            "KDKB": [
               {
                 "airport": "KSTL",
                 "icao": "EJA"
@@ -13391,423 +14641,6 @@
               }
             ],
             "KARR": [
-              {
-                "airport": "KSTL",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KAUS",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDFW",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KLAX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDEN",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KPHX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KHOU",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KIAH",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDAL",
-                "icao": "EJA"
-              }
-            ],
-            "KGYY": [
-              {
-                "airport": "KSTL",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KAUS",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDFW",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KLAX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDEN",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KPHX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KHOU",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KIAH",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDAL",
-                "icao": "EJA"
-              }
-            ],
-            "KLOT": [
-              {
-                "airport": "KSTL",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KAUS",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDFW",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KLAX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDEN",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KPHX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KHOU",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KIAH",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDAL",
-                "icao": "EJA"
-              }
-            ]
-          },
-          "initial_altitude": 6000,
-          "initial_controller": "C81",
-          "initial_speed": 250,
-          "flight_strip_route": "KRENA",
-          "runway_waypoints": {
-            "KPWK": {
-              "16": "DPA/h360"
-            },
-            "KDPA": {
-              "10": "DPA/h039",
-              "33": "DPA/h039",
-              "2L": "DPA/h039",
-              "2R": "DPA/h039",
-              "20L": "DPA/h039"
-            },
-            "KARR": {
-              "9": "DPA/h039",
-              "15": "DPA/h039",
-              "27": "DPA/h039",
-              "33": "DPA/h039"
-            }
-          },
-          "speed_restriction": 250,
-          "waypoints": "N041.15.44.343,W089.22.56.202/ho PLANO DPA"
-        }
-      ]
-    },
-    "MOTIF": {
-      "arrivals": [
-        {
-          "airports": ["KARR", "KDPA", "KGYY", "KLOT", "KPWK"],
-          "airlines": {
-            "KPWK": [
-              {
-                "airport": "KSTL",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KAUS",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDFW",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KLAX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDEN",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KPHX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KHOU",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KIAH",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDAL",
-                "icao": "EJA"
-              }
-            ],
-            "KDPA": [
-              {
-                "airport": "KSTL",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KAUS",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDFW",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KLAX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDEN",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KPHX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KHOU",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KIAH",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDAL",
-                "icao": "EJA"
-              }
-            ],
-            "KARR": [
-              {
-                "airport": "KSTL",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KAUS",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDFW",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KLAX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDEN",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KPHX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KHOU",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KIAH",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDAL",
-                "icao": "EJA"
-              }
-            ],
-            "KGYY": [
-              {
-                "airport": "KSTL",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KAUS",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDFW",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KLAX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDEN",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KPHX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KHOU",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KIAH",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDAL",
-                "icao": "EJA"
-              }
-            ],
-            "KLOT": [
-              {
-                "airport": "KSTL",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KAUS",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDFW",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KLAX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDEN",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KPHX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KHOU",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KIAH",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDAL",
-                "icao": "EJA"
-              }
-            ]
-          },
-          "initial_altitude": 5000,
-          "initial_controller": "C81",
-          "initial_speed": 250,
-          "flight_strip_route": "MOTIF",
-          "runway_waypoints": {
-            "KLOT": {
-              "2": "JOT/h027",
-              "9": "JOT/h027",
-              "20": "JOT/h027",
-              "27": "JOT/h027"
-            }
-          },
-          "speed_restriction": 250,
-          "waypoints": "N040.59.40.911,W088.40.32.235/ho MOTIF JOT"
-        },
-        {
-          "airports": ["KGYY"],
-          "airlines": {
-            "KGYY": [
-              {
-                "airport": "KSTL",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KAUS",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDFW",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KLAX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDEN",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KPHX",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KHOU",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KIAH",
-                "icao": "EJA"
-              },
-              {
-                "airport": "KDAL",
-                "icao": "EJA"
-              }
-            ]
-          },
-          "initial_altitude": 5000,
-          "initial_controller": "C81",
-          "initial_speed": 250,
-          "flight_strip_route": "MOTIF",
-          "runway_waypoints": {
-            "KLOT": {
-              "2": "JOT/h027",
-              "9": "JOT/h027",
-              "20": "JOT/h027",
-              "27": "JOT/h027"
-            }
-          },
-          "speed_restriction": 250,
-          "waypoints": "N040.59.40.911,W088.40.32.235/ho MOTIF JOT"
-        }
-      ]
-    },
-    "GSH9": {
-      "arrivals": [
-        {
-          "airports": ["KGYY"],
-          "airlines": {
-            "KGYY": [
               {
                 "airport": "KSTL",
                 "icao": "EJA"
@@ -13847,12 +14680,110 @@
             ]
           },
           "initial_altitude": 11000,
-          "initial_controller": "21N",
+          "initial_controller": "C50",
           "initial_speed": 250,
-          "flight_strip_route": "/. PANGG7",
-          "star": "PANGG7",
-          "speed_restriction": 250,
-          "waypoints": "FWA BAGEL GSH MEGGZ AWSUM IROCK/ho HALIE/a6000 CGT"
+          "flight_strip_route": "KRENA",
+          "waypoints": "N041.15.44.343,W089.22.56.202/ho PLANO/a5000"
+        },
+        {
+          "airports": ["KPWK"],
+          "airlines": {
+            "KPWK": [
+              {
+                "airport": "KSTL",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KAUS",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KDFW",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KLAX",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KDEN",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KPHX",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KHOU",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KIAH",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KDAL",
+                "icao": "EJA"
+              }
+            ]
+          },
+          "initial_altitude": 11000,
+          "initial_controller": "C50",
+          "initial_speed": 250,
+          "flight_strip_route": "KRENA",
+          "waypoints": "N041.15.44.343,W089.22.56.202/ho PLANO/a6000 DPA"
+        }
+      ]
+    },
+    "MOTIF": {
+      "arrivals": [
+        {
+          "airports": ["KLOT"],
+          "airlines": {
+            "KLOT": [
+              {
+                "airport": "KSTL",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KAUS",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KDFW",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KLAX",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KDEN",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KPHX",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KHOU",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KIAH",
+                "icao": "EJA"
+              },
+              {
+                "airport": "KDAL",
+                "icao": "EJA"
+              }
+            ]
+          },
+          "initial_altitude": 13000,
+          "initial_controller": "C50",
+          "initial_speed": 270,
+          "flight_strip_route": "MOTIF",
+          "waypoints": "N040.59.40.911,W088.40.32.235/ho/d6000 MOTIF JOT"
         }
       ]
     },
@@ -13901,7 +14832,7 @@
             ]
           },
           "initial_altitude": 11000,
-          "initial_controller": "C81",
+          "initial_controller": "C57",
           "initial_speed": 250,
           "star": "LUCIT3",
           "speed_restriction": 250,
@@ -14064,6 +14995,116 @@
   "default_scenario": "KORD West",
   "name": "KORD",
   "scenarios": {
+    "KORD West DEP 28R/22L": {
+      "airspace": {
+        "1Z": ["CHI_APPW"],
+        "1B": ["CHI_APPW"],
+        "1F": ["CHI_APPW"],
+        "1W": ["CHI_APPW"],
+        "1H": ["CHI_APPW"],
+        "1D": ["CHI_APPW"],
+        "1A": ["CHI_APPW"],
+        "1M": ["CHI_APPW"],
+        "1G": ["CHI_APPW"],
+        "1X": ["CHI_APPW"],
+        "1E": ["CHI_APPW"],
+        "1J": ["CHI_APPW"],
+        "1Y": ["CHI_APPW"],
+        "1S": ["CHI_APPW"],
+        "1U": ["CHI_APPW"],
+        "1P": ["CHI_APPW"],
+        "1L": ["CHI_APPW"]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KORD",
+          "runway": "28C"
+        },
+        {
+          "airport": "KORD",
+          "runway": "27C"
+        },
+        {
+          "airport": "KORD",
+          "runway": "27R"
+        }
+      ],
+      "inbound_rates": {
+        "BENKY6": {
+          "KORD": 10
+        },
+        "FYTTE7": {
+          "KORD": 10
+        },
+        "PRADY": {
+          "KORD": 1
+        },
+        "WATSN4": {
+          "KORD": 10
+        },
+        "WYNDE3_W": {
+          "KORD": 10
+        },
+        "TRTLL6": {
+          "KORD": 10
+        },
+        "VEECK5": {
+          "KORD": 10
+        },
+        "MADII7": {
+          "KORD": 5
+        }
+      },
+      "configuration": "KOA",
+      "default_maps": ["C90 MAIN"],
+      "departure_runways": [
+        {
+          "airport": "KORD",
+          "rate": 3,
+          "runway": "28R",
+          "category": "South"
+        },
+        {
+          "airport": "KORD",
+          "rate": 10,
+          "runway": "28R",
+          "category": "North"
+        },
+        {
+          "airport": "KORD",
+          "rate": 10,
+          "runway": "28R",
+          "category": "Northeast"
+        },
+        {
+          "airport": "KORD",
+          "rate": 10,
+          "runway": "28R",
+          "category": "West"
+        },
+        {
+          "airport": "KORD",
+          "rate": 8,
+          "runway": "22L",
+          "category": "Southwest"
+        },
+        {
+          "airport": "KORD",
+          "rate": 23,
+          "runway": "22L",
+          "category": "South"
+        },
+        {
+          "airport": "KORD",
+          "rate": 10,
+          "runway": "28R",
+          "category": "East"
+        }
+      ],
+      "wind": {
+        "direction": "235-295"
+      }
+    },
     "KORD West": {
       "airspace": {
         "1Z": ["CHI_APPW"],
@@ -14104,6 +15145,9 @@
         },
         "FYTTE7": {
           "KORD": 10
+        },
+        "PRADY": {
+          "KORD": 1
         },
         "WATSN4": {
           "KORD": 10
@@ -14219,7 +15263,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         },
         "TRTLL6": {
@@ -14339,7 +15383,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         },
         "FIYER": {
@@ -14488,6 +15532,10 @@
           "runway": "20L"
         },
         {
+          "airport": "KDKB",
+          "runway": "20"
+        },
+        {
           "airport": "KGYY",
           "runway": "30"
         }
@@ -14508,8 +15556,9 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
-          "KMDW": 10
+        "FISSK/PANGG": {
+          "KMDW": 10,
+          "KGYY": 1
         },
         "FIYER": {
           "KPWK": 3,
@@ -14524,9 +15573,8 @@
         "PLANO": {
           "KPWK": 3,
           "KDPA": 3,
-          "KGYY": 3,
           "KARR": 3,
-          "KLOT": 3
+          "KDKB": 3
         },
         "MOTIF": {
           "KLOT": 3
@@ -14538,9 +15586,6 @@
           "KORD": 10
         },
         "LUCIT3": {
-          "KGYY": 3
-        },
-        "GSH9": {
           "KGYY": 3
         },
         "MADII7": {
@@ -14590,6 +15635,11 @@
           "airport": "KMDW",
           "rate": 35,
           "runway": "31R"
+        },
+        {
+          "airport": "KDKB",
+          "rate": 2,
+          "runway": "20"
         },
         {
           "airport": "KPWK",
@@ -14722,6 +15772,10 @@
           "runway": "20L"
         },
         {
+          "airport": "KDKB",
+          "runway": "20"
+        },
+        {
           "airport": "KGYY",
           "runway": "12"
         }
@@ -14742,8 +15796,9 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
-          "KMDW": 10
+        "FISSK/PANGG": {
+          "KMDW": 10,
+          "KGYY": 1
         },
         "FIYER": {
           "KPWK": 3,
@@ -14762,15 +15817,10 @@
         "PLANO": {
           "KPWK": 3,
           "KDPA": 3,
-          "KGYY": 3,
           "KARR": 3,
-          "KLOT": 3
+          "KDKB": 3
         },
         "MOTIF": {
-          "KPWK": 3,
-          "KDPA": 3,
-          "KGYY": 3,
-          "KARR": 3,
           "KLOT": 3
         },
         "TRTLL6": {
@@ -14780,9 +15830,6 @@
           "KORD": 10
         },
         "LUCIT3": {
-          "KGYY": 3
-        },
-        "GSH9": {
           "KGYY": 3
         },
         "MADII7": {
@@ -14832,6 +15879,11 @@
           "airport": "KMDW",
           "rate": 35,
           "runway": "22L"
+        },
+        {
+          "airport": "KDKB",
+          "rate": 2,
+          "runway": "20"
         },
         {
           "airport": "KPWK",
@@ -15114,7 +16166,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         },
         "TRTLL6": {
@@ -15297,7 +16349,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         },
         "SHAIN2": {
@@ -15394,7 +16446,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         },
         "FIYER": {
@@ -15501,6 +16553,10 @@
           "runway": "20L"
         },
         {
+          "airport": "KDKB",
+          "runway": "2"
+        },
+        {
           "airport": "KGYY",
           "runway": "30"
         }
@@ -15521,8 +16577,9 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
-          "KMDW": 10
+        "FISSK/PANGG": {
+          "KMDW": 10,
+          "KGYY": 1
         },
         "FIYER": {
           "KPWK": 3,
@@ -15537,17 +16594,13 @@
         "PLANO": {
           "KPWK": 3,
           "KDPA": 3,
-          "KGYY": 3,
           "KARR": 3,
-          "KLOT": 3
+          "KDKB": 3
         },
         "MOTIF": {
           "KLOT": 3
         },
         "LUCIT3": {
-          "KGYY": 3
-        },
-        "GSH9": {
           "KGYY": 3
         },
         "SHAIN2": {
@@ -15588,6 +16641,11 @@
           "airport": "KMDW",
           "rate": 10,
           "runway": "4R"
+        },
+        {
+          "airport": "KDKB",
+          "rate": 3,
+          "runway": "2"
         },
         {
           "airport": "KPWK",
@@ -15770,7 +16828,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         },
         "TRTLL6": {
@@ -15880,7 +16938,7 @@
         "VEECK5": {
           "KORD": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         },
         "ENDEE8": {
@@ -16001,6 +17059,10 @@
           "runway": "2L"
         },
         {
+          "airport": "KDKB",
+          "runway": "20"
+        },
+        {
           "airport": "KGYY",
           "runway": "12"
         }
@@ -16018,8 +17080,9 @@
         "VEECK5": {
           "KORD": 10
         },
-        "FISSK7/PANGG7": {
-          "KMDW": 10
+        "FISSK/PANGG": {
+          "KMDW": 10,
+          "KGYY": 1
         },
         "ENDEE8": {
           "KMDW": 10
@@ -16041,21 +17104,13 @@
         "PLANO": {
           "KPWK": 3,
           "KDPA": 3,
-          "KGYY": 3,
           "KARR": 3,
-          "KLOT": 3
+          "KDKB": 3
         },
         "MOTIF": {
-          "KPWK": 3,
-          "KDPA": 3,
-          "KGYY": 3,
-          "KARR": 3,
           "KLOT": 3
         },
         "LUCIT3": {
-          "KGYY": 3
-        },
-        "GSH9": {
           "KGYY": 3
         },
         "ERNNY8": {
@@ -16093,6 +17148,11 @@
           "airport": "KMDW",
           "rate": 35,
           "runway": "31R"
+        },
+        {
+          "airport": "KDKB",
+          "rate": 2,
+          "runway": "20"
         },
         {
           "airport": "KPWK",
@@ -16350,7 +17410,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         },
         "TRTLL6": {
@@ -16463,7 +17523,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         },
         "TRTLL6": {
@@ -16573,8 +17633,12 @@
           "runway": "12"
         },
         {
+          "airport": "KDKB",
+          "runway": "2"
+        },
+        {
           "airport": "KDPA",
-          "runway": "20L"
+          "runway": "2L"
         }
       ],
       "inbound_rates": {
@@ -16593,8 +17657,9 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
-          "KMDW": 10
+        "FISSK/PANGG": {
+          "KMDW": 10,
+          "KGYY": 1
         },
         "FIYER": {
           "KPWK": 3,
@@ -16609,9 +17674,8 @@
         "PLANO": {
           "KPWK": 3,
           "KDPA": 3,
-          "KGYY": 3,
           "KARR": 3,
-          "KLOT": 3
+          "KDKB": 3
         },
         "MOTIF": {
           "KLOT": 3
@@ -16623,9 +17687,6 @@
           "KORD": 10
         },
         "LUCIT3": {
-          "KGYY": 3
-        },
-        "GSH9": {
           "KGYY": 3
         }
       },
@@ -16672,6 +17733,11 @@
           "airport": "KMDW",
           "rate": 35,
           "runway": "4R"
+        },
+        {
+          "airport": "KDKB",
+          "rate": 2,
+          "runway": "2"
         },
         {
           "airport": "KPWK",
@@ -16804,6 +17870,10 @@
           "runway": "2L"
         },
         {
+          "airport": "KDKB",
+          "runway": "2"
+        },
+        {
           "airport": "KGYY",
           "runway": "12"
         }
@@ -16821,8 +17891,9 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
-          "KMDW": 10
+        "FISSK/PANGG": {
+          "KMDW": 10,
+          "KGYY": 1
         },
         "FIYER": {
           "KPWK": 3,
@@ -16837,9 +17908,8 @@
         "PLANO": {
           "KPWK": 3,
           "KDPA": 3,
-          "KGYY": 3,
           "KARR": 3,
-          "KLOT": 3
+          "KDKB": 3
         },
         "MOTIF": {
           "KLOT": 3
@@ -16851,9 +17921,6 @@
           "KORD": 10
         },
         "LUCIT3": {
-          "KGYY": 3
-        },
-        "GSH9": {
           "KGYY": 3
         },
         "SHAIN2": {
@@ -16909,6 +17976,11 @@
           "rate": 2,
           "runway": "16",
           "category": "East"
+        },
+        {
+          "airport": "KDKB",
+          "rate": 2,
+          "runway": "2"
         },
         {
           "airport": "KPWK",
@@ -17133,7 +18205,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         }
       },
@@ -17167,7 +18239,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         }
       },
@@ -17201,7 +18273,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         }
       },
@@ -17235,7 +18307,7 @@
         "ENDEE8": {
           "KMDW": 10
         },
-        "FISSK7/PANGG7": {
+        "FISSK/PANGG": {
           "KMDW": 10
         }
       },
@@ -17349,16 +18421,19 @@
         "WATSN4": {
           "KORD": 15
         },
-        "FINALW_WN": {
-          "KORD": 15
-        },
         "BENKY6_FINALWW": {
           "KORD": 15
         },
         "VEECK5_FINALWW": {
           "KORD": 15
         },
-        "FYTTE7_FINALNW": {
+        "PRADY": {
+          "KORD": 1
+        },
+        "FINALC_WYNDE": {
+          "KORD": 15
+        },
+        "FINALC_FYTTE": {
           "KORD": 15
         }
       },
@@ -17379,6 +18454,9 @@
         }
       ],
       "inbound_rates": {
+        "FYTTE_FINALWW": {
+          "KORD": 3
+        },
         "BENKY6_FINALWW": {
           "KORD": 20
         },
@@ -17433,6 +18511,10 @@
           "runway": "2L"
         },
         {
+          "airport": "KDKB",
+          "runway": "2"
+        },
+        {
           "airport": "KGYY",
           "runway": "12"
         }
@@ -17451,9 +18533,8 @@
         "PLANO": {
           "KPWK": 3,
           "KDPA": 3,
-          "KGYY": 3,
           "KARR": 3,
-          "KLOT": 3
+          "KDKB": 3
         },
         "MOTIF": {
           "KLOT": 3
@@ -17462,6 +18543,11 @@
       "configuration": "SAT",
       "default_maps": ["C90 MAIN"],
       "departure_runways": [
+        {
+          "airport": "KDKB",
+          "rate": 2,
+          "runway": "2"
+        },
         {
           "airport": "KPWK",
           "rate": 2,
