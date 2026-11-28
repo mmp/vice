@@ -109,6 +109,10 @@ func TestHRRRIssuedOnEachRegionsSchedule(t *testing.T) {
 		{"HNL", t0.Add(3 * time.Hour), false},
 		{"OGG", t0.Add(9 * time.Hour), false},
 		{"ZHN", t0.Add(18 * time.Hour), true},
+		// RRFS, after the NAM, every three hours
+		{"HNL", namRetirement.Add(3 * time.Hour), true},
+		{"OGG", namRetirement.Add(9 * time.Hour), true},
+		{"ZHN", namRetirement.Add(4 * time.Hour), false},
 	} {
 		if got := hrrrIssued(tc.facility, tc.t); got != tc.want {
 			t.Errorf("%s at %s: got %v, want %v", tc.facility, tc.t, got, tc.want)
@@ -134,20 +138,18 @@ func TestCloudLogEntry(t *testing.T) {
 	}
 }
 
-func TestCheckNAMRetirement(t *testing.T) {
-	before := namRetirement.Add(-6 * time.Hour) // Hawaii's previous grid
-	after := namRetirement
+func TestHawaiiGRIB2URL(t *testing.T) {
 	for _, tc := range []struct {
-		t          time.Time
-		facilities []string
-		wantErr    bool
+		t    time.Time
+		want string
 	}{
-		{before, []string{"P31", "HNL", "ZHN"}, false},
-		{after, []string{"P31", "A11"}, false},
-		{after, []string{"P31", "ZHN"}, true},
+		// The NAM Hawaii nest's last grid
+		{namRetirement.Add(-6 * time.Hour), "https://noaa-nam-pds.s3.amazonaws.com/nam.20261103/nam.t06z.hawaiinest.hiresf00.tm00.grib2"},
+		// RRFS's first
+		{namRetirement, "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261103/12/rrfs.t12z.prslev.2p5km.f000.hi.grib2"},
 	} {
-		if err := checkNAMRetirement(tc.t, tc.facilities); (err != nil) != tc.wantErr {
-			t.Errorf("%s %v: got error %v, want error %v", tc.t, tc.facilities, err, tc.wantErr)
+		if got := hawaiiGRIB2URL(tc.t); got != tc.want {
+			t.Errorf("%s: got %s, want %s", tc.t, got, tc.want)
 		}
 	}
 }

@@ -46,33 +46,31 @@ func artccAtmosDownsampleRate(radius float32) int {
 }
 
 // hrrrIssued reports whether a grid covering the facility is issued at t.
+// RRFS issues Hawaii's every three hours, twice as often as the NAM nest did.
 func hrrrIssued(facility string, t time.Time) bool {
-	return t.Truncate(wx.AtmosInterval(facility)).Equal(t)
+	interval := wx.AtmosInterval(facility)
+	if wx.FacilityRegion(facility) == "hawaii" && !t.Before(namRetirement) {
+		interval = 3 * time.Hour
+	}
+	return t.Truncate(interval).Equal(t)
 }
 
-// namRetirement is when RRFS replaces the NAM, whose Hawaii nest is the
-// source of Hawaii's atmospheric data, so the 0600Z cycle before it is the
-// nest's last. It comes from NWS Service Change Notice 26-47, whose date has
-// moved more than once and can still slip for a Critical Weather Day.
-//
-// TODO: ingest Hawaii from RRFS from namRetirement on. Its grids are
-// rrfs.tCCz.prslev.2p5km.fFFF.hi.grib2 on NOMADS (rrfs/prod/), with the same
-// grid and packing as the NAM nest; fillLevels covers its having a 70 mb
-// level rather than 75 mb.
+// namRetirement is when RRFS replaced the NAM (NWS Service Change Notice
+// 26-47). Hawaii's atmospheric data comes from the NAM's Hawaii nest before
+// it, the nest's last cycle being 0600Z, and from RRFS's Hawaii domain from
+// it on.
 var namRetirement = time.Date(2026, time.November, 3, 12, 0, 0, 0, time.UTC)
 
-// checkNAMRetirement returns an error if any of the facilities is in Hawaii
-// and t is at or after the NAM's retirement, since there is no source for
-// its atmospheric data then.
-func checkNAMRetirement(t time.Time, facilities []string) error {
+// hawaiiGRIB2URL returns the URL of the analysis for Hawaii at t, the NAM
+// Hawaii nest's or RRFS's, both of which are on AWS.
+func hawaiiGRIB2URL(t time.Time) string {
+	date := t.Format("20060102")
 	if t.Before(namRetirement) {
-		return nil
+		return fmt.Sprintf("https://noaa-nam-pds.s3.amazonaws.com/nam.%s/nam.t%02dz.hawaiinest.hiresf00.tm00.grib2",
+			date, t.Hour())
 	}
-	if i := slices.IndexFunc(facilities, func(f string) bool { return wx.FacilityRegion(f) == "hawaii" }); i != -1 {
-		return fmt.Errorf("%s at %s: no atmospheric data source for Hawaii after the NAM's retirement",
-			facilities[i], t.Format(time.RFC3339))
-	}
-	return nil
+	return fmt.Sprintf("https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.%s/%02d/rrfs.t%02dz.prslev.2p5km.f000.hi.grib2",
+		date, t.Hour(), t.Hour())
 }
 
 func getAvailableMETARTimes(sb StorageBackend) ([]time.Time, error) {
@@ -213,10 +211,6 @@ func ingestHRRR(sb StorageBackend) error {
 
 			missing := util.FilterSlice(facilitiesMissingAtmos(t, intervals, existing[t]),
 				func(facility string) bool { return hrrrIssued(facility, t) })
-			if err := checkNAMRetirement(t, missing); err != nil {
-				return err
-			}
-
 			if len(missing) > 0 {
 				LogInfo("Time %s: missing atmos for %s", t, strings.Join(missing, ", "))
 
@@ -537,12 +531,11 @@ func downloadHRRRForTime(t time.Time, region string, tfr *util.TempFileRegistry,
 
 // openGRIB2 opens the GRIB2 file with the analysis for the region at t,
 // returning its path along with a reader for it. The HRRR grids come from
-// hrrrsb, while the NAM Hawaii nest's come from AWS.
+// hrrrsb, while Hawaii's come from AWS.
 func openGRIB2(t time.Time, region string, hrrrsb StorageBackend) (string, io.ReadCloser, error) {
 	switch region {
 	case "hawaii":
-		url := fmt.Sprintf("https://noaa-nam-pds.s3.amazonaws.com/nam.%d%02d%02d/nam.t%02dz.hawaiinest.hiresf00.tm00.grib2",
-			t.Year(), t.Month(), t.Day(), t.Hour())
+		url := hawaiiGRIB2URL(t)
 		resp, err := (&http.Client{Timeout: 5 * time.Minute}).Get(url)
 		if err != nil {
 			return "", nil, err
@@ -565,8 +558,11 @@ func openGRIB2(t time.Time, region string, hrrrsb StorageBackend) (string, io.Re
 
 // atmosParameters returns the GRIB2 parameters that the region's
 // atmospheric data comes from. The NAM Hawaii nest only has DPT at 7 of the
-// levels vice uses, so its dewpoints are derived from the specific humidity,
-// SPFH, which it has at all of them.
+// levels vice uses, so Hawaii's dewpoints are derived from the specific
+// humidity, SPFH, which it has at all of them. RRFS has DPT at all of them,
+// but its dewpoints are derived the same way: its DPT is floored at -81 C and
+// differs from SPFH's by up to 10 C in the upper troposphere, which would
+// otherwise be a discontinuity in Hawaii's data at the NAM's retirement.
 func atmosParameters(region string) []string {
 	if region == "hawaii" {
 		return []string{"UGRD", "VGRD", "TMP", "HGT", "SPFH"}
@@ -1111,10 +1107,6 @@ func ingestHRRRSingleTime(sb StorageBackend, hrrrsb *TrackingBackend, fac wx.Fac
 			byRegion[region] = append(byRegion[region], facility)
 		}
 	}
-	if err := checkNAMRetirement(t, byRegion["hawaii"]); err != nil {
-		return err
-	}
-
 	LogInfo("Facilities by region: conus=%d, alaska=%d, hawaii=%d",
 		len(byRegion["conus"]), len(byRegion["alaska"]), len(byRegion["hawaii"]))
 

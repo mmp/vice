@@ -25,7 +25,8 @@ var atmosExcludedARTCCs = []string{
 // FacilityRegion returns the region the facility is in, "conus", "alaska",
 // or "hawaii", which determines where its radar images and atmospheric data
 // come from. There is no HRRR for Hawaii; its atmospheric data comes from the
-// NAM's Hawaii nest.
+// NAM's Hawaii nest until the NAM's retirement on November 3, 2026, and from
+// RRFS's Hawaii domain after.
 func FacilityRegion(facility string) string {
 	switch facility {
 	case "A11", "FAI", "ZAN":
@@ -37,9 +38,10 @@ func FacilityRegion(facility string) string {
 	}
 }
 
-// AtmosInterval returns how often the facility has atmospheric data. The
-// CONUS HRRR is issued hourly, the Alaska HRRR every three hours (00Z, 03Z,
-// ...), and the NAM Hawaii nest every six (00Z, 06Z, 12Z, 18Z).
+// AtmosInterval returns the longest that the facility's atmospheric data
+// grids are apart. The CONUS HRRR is issued hourly, the Alaska HRRR every
+// three hours (00Z, 03Z, ...), and the NAM Hawaii nest every six (00Z, 06Z,
+// 12Z, 18Z); RRFS, which replaced the NAM, issues Hawaii's every three.
 func AtmosInterval(facility string) time.Duration {
 	switch FacilityRegion(facility) {
 	case "alaska":
