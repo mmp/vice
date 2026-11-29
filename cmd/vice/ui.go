@@ -539,6 +539,7 @@ var secondaryAcCommands = [][3]string{
 	{"*CVS/A_alt*", `"Climb via the SID, except maintain _alt_."`, "*CVS/A100*"},
 	{"*DVS*", `"Descend via the STAR"`, "*DVS*"},
 	{"*DVS/A_alt*", `"Descend via the STAR, except maintain _alt_."`, "*DVS/A120*"},
+	{"*DVS/R_rwy*/*DVS/L_dir*", `"Descend via the STAR, runway _rwy_ transition" or "landing _dir_" (N/S/E/W).`, "*DVS/R22L*, *DVS/LS*"},
 	{"*VISSEP*", `"Maintain visual separation".`, "*VISSEP*"},
 	{"*RON*", `"Resume own navigation" (VFR)`, "*RON*"},
 	{"*POC*", `"Proceed on course"`, "*POC*"},

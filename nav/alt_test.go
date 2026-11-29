@@ -13,6 +13,7 @@ import (
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/speech"
+	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
 )
 
@@ -955,6 +956,34 @@ func TestDescendViaSTAR(t *testing.T) {
 	f.Run()
 }
 
+// TestDescendViaSTARRunwayTransition verifies that "descend via the
+// arrival, runway 22L transition" splices the transition into the route at
+// the fix it shares with it, and that one with no fix ahead is refused.
+func TestDescendViaSTARRunwayTransition(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/a10000/star DETGY/a7000/star HAUPT/a6000/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  11000,
+		InitialSpeed:     250,
+		AssignedAltitude: 11000,
+	})
+	magVar, _ := db.DB.MagneticGrid.Lookup(f.nav.FlightState.Position)
+	transition := parseRoute(t, "HAUPT/a6000/star LEFER/a5000/star ROSLY/a4000/star", magVar)
+
+	intent := f.nav.DescendViaSTAR("", nil, &RunwayTransition{Runway: "22L", Waypoints: transition}, f.simTime, 0)
+	assertNotUnable(t, intent)
+	fixes := util.MapSlice(f.nav.AssignedWaypoints(), func(wp av.Waypoint) string { return wp.Fix })
+	if i := slices.Index(fixes, "HAUPT"); i < 0 || i+2 >= len(fixes) || fixes[i+1] != "LEFER" || fixes[i+2] != "ROSLY" {
+		t.Errorf("route %v does not continue HAUPT LEFER ROSLY", fixes)
+	}
+
+	elsewhere := parseRoute(t, "CAMRN/star ZALPO/star", magVar)
+	intent = f.nav.DescendViaSTAR("", nil, &RunwayTransition{Runway: "4R", Waypoints: elsewhere}, f.simTime, 0)
+	AssertUnable(t, intent)
+}
+
 // TestDescendViaSTARAtPassedFix verifies that a /dvs route action at the
 // fix before the STAR starts the descent right away, with no deferred
 // return to the route.
@@ -1061,7 +1090,7 @@ func TestDescendViaSTARExceptMaintain(t *testing.T) {
 			InitialSpeed:     250,
 		})
 		alt := float32(8000)
-		if _, unable := f.nav.DescendViaSTAR("", &alt, f.simTime, 0).(speech.UnableIntent); unable {
+		if _, unable := f.nav.DescendViaSTAR("", &alt, nil, f.simTime, 0).(speech.UnableIntent); unable {
 			t.Fatal("expected descend via except maintain above the aircraft to be accepted")
 		}
 		f.AtFix("DETGY", func(f *FlightTest) { f.AssertAltitudeNear(8000, 50) })

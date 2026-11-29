@@ -452,13 +452,49 @@ func (p *phraseology) defineProcedureRules() {
 	p.command("climb|climbing via [the] {sid} [departure] [{except}]", climbVia).in(categoryAltitude)
 	// The recognizer writes "SID" as "six".
 	p.command("climb|climbing via [the] sid|six [{except}]", via0(climbVia)).in(categoryAltitude)
-	p.command("descend|descending via [the] {star} [arrival] [{except}]", descendVia).in(categoryAltitude)
-	p.command("descend|descending via [the] star|stars|arrival [{except}]", via0(descendVia)).in(categoryAltitude)
+	// The STAR's runway transition, by runway or by the direction of
+	// landing: "R22L", "LS".
+	p.define("star_transition", "[{airport}] landing north|south|east|west [flow]", func(c captured) any {
+		for _, dir := range []string{"north", "south", "east", "west"} {
+			if c.said(dir) {
+				return "L" + strings.ToUpper(dir[:1])
+			}
+		}
+		return nil
+	})
+	p.define("star_transition", "runway {runway_number} [left|right|center] transition", func(c captured) any {
+		var rwy strings.Builder
+		rwy.WriteString("R" + strconv.Itoa(c.int(0)))
+		for _, side := range []string{"left", "right", "center"} {
+			if c.said(side) {
+				rwy.WriteString(strings.ToUpper(side[:1]))
+			}
+		}
+		return rwy.String()
+	})
+	// withTransition adapts a descend via command to a template whose
+	// second value is the runway transition, if one was said. The
+	// transition goes with DVS, ahead of an excepted speed.
+	withTransition := func(build func(c captured) string) func(c captured) string {
+		return func(c captured) string {
+			transition := c.values[1]
+			c.values = append([]any{c.values[0]}, c.values[2:]...)
+			cmd := build(c)
+			if transition == nil || !strings.HasPrefix(cmd, "DVS") {
+				return cmd
+			}
+			dvs, rest, _ := strings.Cut(cmd, " ")
+			return strings.TrimSpace(dvs + "/" + transition.(string) + " " + rest)
+		}
+	}
+
+	p.command("descend|descending via [the] {star} [arrival] [{star_transition}] [{except}]", withTransition(descendVia)).in(categoryAltitude)
+	p.command("descend|descending via [the] star|stars|arrival [{star_transition}] [{except}]", via0(withTransition(descendVia))).in(categoryAltitude)
 	// "Via the (STAR) arrival" says enough even when "descend" is lost.
-	p.command("via [the] {star} arrival [{except}]", descendVia).in(categoryAltitude)
+	p.command("via [the] {star} arrival [{star_transition}] [{except}]", withTransition(descendVia)).in(categoryAltitude)
 	// The name of the procedure, not understood. An altitude after it can
 	// only be the one to maintain.
-	p.command("descend|descending via [the] {unknown_name} arrival [{except}]", descendVia).in(categoryAltitude)
+	p.command("descend|descending via [the] {unknown_name} arrival [{star_transition}] [{except}]", withTransition(descendVia)).in(categoryAltitude)
 	p.command("climb|climbing via [the] {unknown_name} [departure] {thousands}", func(c captured) string {
 		c.values[1] = exception{altitude: fmt.Sprintf("/A%d", c.int(1))}
 		return climbVia(c)

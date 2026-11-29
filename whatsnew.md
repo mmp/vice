@@ -14,6 +14,7 @@
   - "Do you have it in sight?" and "follow that traffic"
   - "Advise when you have the field in sight"
   - "Cleared to (fix), hold west, as published" and holds with mile legs
+  - "Descend via the (STAR), landing south" (`DVS/LS`, `DVS/R22L`)
   - "Last aircraft, say callsign again" (`CALLSIGN`)
 - Pilots act faster on traffic alerts that say "immediately"
 - Speeds given "until" a fix or mile final now end there

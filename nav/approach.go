@@ -186,40 +186,21 @@ func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypo
 			// just in case patch the runway waypoints in there and hope it
 			// works out.
 			nav.Waypoints = append(waypoints[1:].Clone(), nav.FlightState.ArrivalAirport)
-		} else {
-			// Try to splice the runway-specific waypoints in with the
-			// aircraft's current waypoints. This overwrites the deferred
-			// route if a controller instruction is pending; arguably we'd
-			// like to defer the route change itself but don't have a way to
-			// do that that preserves the current assigned heading, etc.
-			navwps := nav.AssignedWaypoints()
-			found := false
-			for i, wp := range waypoints {
-				idx := slices.IndexFunc(navwps, func(w av.Waypoint) bool { return w.Fix == wp.Fix })
-				if idx == -1 {
-					continue
-				}
-				nav.setAssignedWaypoints(nav.spliceApproachRoute(navwps, idx, waypoints[i:]))
-				found = true
-				break
-			}
+		} else if !nav.joinRunwayTransition(waypoints) && !nav.hasDeferredRoute() {
+			// Most likely they were told to expect one runway, then
+			// given a different one, but after they passed the common
+			// set of waypoints on the arrival.  We'll replace the
+			// waypoints but leave them on their current heading; then
+			// it's over to the controller to either vector them or
+			// send them direct somewhere reasonable... A pending direct
+			// is newer than these waypoints, though, so when there is
+			// one it is kept instead.
+			nav.Waypoints = append(waypoints.Clone(), nav.FlightState.ArrivalAirport)
 
-			if !found && !nav.hasDeferredRoute() {
-				// Most likely they were told to expect one runway, then
-				// given a different one, but after they passed the common
-				// set of waypoints on the arrival.  We'll replace the
-				// waypoints but leave them on their current heading; then
-				// it's over to the controller to either vector them or
-				// send them direct somewhere reasonable... A pending direct
-				// is newer than these waypoints, though, so when there is
-				// one it is kept instead.
-				nav.Waypoints = append(waypoints.Clone(), nav.FlightState.ArrivalAirport)
-
-				if _, ok := nav.AssignedHeading(); !ok {
-					hdg := nav.FlightState.Heading
-					nav.Heading = Heading{Assigned: &hdg}
-					nav.DeferredNavHeading = nil
-				}
+			if _, ok := nav.AssignedHeading(); !ok {
+				hdg := nav.FlightState.Heading
+				nav.Heading = Heading{Assigned: &hdg}
+				nav.DeferredNavHeading = nil
 			}
 		}
 	}
@@ -229,6 +210,25 @@ func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypo
 		ApproachName: ap.FullName,
 		LAHSORunway:  lahsoRunway,
 	}
+}
+
+// joinRunwayTransition splices a STAR's runway transition, waypoints, into
+// the route at the first of its fixes that the route has, and reports
+// whether it has one. This overwrites the deferred route if a controller
+// instruction is pending; arguably we'd like to defer the route change
+// itself but don't have a way to do that that preserves the current
+// assigned heading, etc.
+func (nav *Nav) joinRunwayTransition(waypoints av.WaypointArray) bool {
+	navwps := nav.AssignedWaypoints()
+	for i, wp := range waypoints {
+		idx := slices.IndexFunc(navwps, func(w av.Waypoint) bool { return w.Fix == wp.Fix })
+		if idx == -1 {
+			continue
+		}
+		nav.setAssignedWaypoints(nav.spliceApproachRoute(navwps, idx, waypoints[i:]))
+		return true
+	}
+	return false
 }
 
 // approachRouteThrough returns the approach transition route that includes fix

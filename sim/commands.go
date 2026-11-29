@@ -6,11 +6,14 @@ package sim
 
 import (
 	"log/slog"
+	"maps"
+	"slices"
 	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
@@ -367,12 +370,58 @@ func (s *Sim) ClimbViaSID(tcw TCW, callsign av.ADSBCallsign, exceptAlt *float32,
 
 // DescendViaSTAR is "descend via STAR", with "except maintain exceptAlt" if
 // it is non-nil.
-func (s *Sim) DescendViaSTAR(tcw TCW, callsign av.ADSBCallsign, exceptAlt *float32,
+// DescendViaSTAR has the aircraft descend via its STAR, except to
+// maintain exceptAlt if it is non-nil. A runway, or the direction of
+// landing, names the STAR's runway transition to fly.
+func (s *Sim) DescendViaSTAR(tcw TCW, callsign av.ADSBCallsign, exceptAlt *float32, runway, landing string,
 	delayReduction time.Duration) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			return ac.DescendViaSTAR(exceptAlt, s.State.SimTime, delayReduction)
+			transition, unable := s.starRunwayTransition(ac, runway, landing)
+			if unable != nil {
+				return unable
+			}
+			return ac.DescendViaSTAR(exceptAlt, transition, s.State.SimTime, delayReduction)
 		})
+}
+
+// starRunwayTransition returns the runway transition of ac's STAR that a
+// descend via clearance names by runway or by the direction of landing, or
+// nil if it names neither. A STAR without runway transitions has none to
+// fly, and the pilot only reads back what was said. For a direction, an
+// arrival runway in use comes first, and then the transitions in runway
+// order.
+func (s *Sim) starRunwayTransition(ac *Aircraft, runway, landing string) (*nav.RunwayTransition, speech.CommandIntent) {
+	if runway == "" && landing == "" {
+		return nil, nil
+	}
+	t := &nav.RunwayTransition{Runway: runway, Landing: landing}
+	if len(ac.STARRunwayWaypoints) == 0 {
+		return t, nil
+	}
+	if landing != "" {
+		heading := map[string]math.MagneticHeading{"north": 360, "south": 180, "east": 90, "west": 270}[landing]
+		faces := func(rwy string) bool {
+			r, ok := av.LookupRunway(db.Lookups{}, ac.ArrivalAirport, rwy)
+			return ok && math.HeadingDifference(r.Heading, heading) <= 45
+		}
+		inUse := func(rwy string) bool {
+			return slices.ContainsFunc(s.State.ArrivalRunways, func(ar ArrivalRunway) bool {
+				return ar.Airport == ac.ArrivalAirport && av.RunwayID(rwy).SameRunway(ar.Runway)
+			})
+		}
+		candidates := slices.Sorted(util.FilterSeq(maps.Keys(ac.STARRunwayWaypoints), faces))
+		if len(candidates) == 0 {
+			return nil, speech.MakeUnableIntent("unable. Our arrival has no transition landing " + landing)
+		}
+		runway = candidates[max(slices.IndexFunc(candidates, inUse), 0)]
+	}
+	wps, ok := ac.STARRunwayWaypoints[runway]
+	if !ok {
+		return nil, speech.MakeUnableIntent("unable. Our arrival has no runway {rwy} transition", runway)
+	}
+	t.Runway, t.Waypoints = runway, wps
+	return t, nil
 }
 
 func (s *Sim) ContactTower(tcw TCW, callsign av.ADSBCallsign, freq av.Frequency) (speech.CommandIntent, error) {

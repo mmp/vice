@@ -904,12 +904,12 @@ func (f *FlightTest) GoodRateDescent() {
 
 func (f *FlightTest) DescendViaSTAR() {
 	f.t.Helper()
-	f.nav.DescendViaSTAR("", nil, f.simTime, 0)
+	f.nav.DescendViaSTAR("", nil, nil, f.simTime, 0)
 }
 
 func (f *FlightTest) DescendViaSTARExcept(alt float32) {
 	f.t.Helper()
-	f.nav.DescendViaSTAR("", &alt, f.simTime, 0)
+	f.nav.DescendViaSTAR("", &alt, nil, f.simTime, 0)
 }
 
 func (f *FlightTest) ClimbViaSID() {

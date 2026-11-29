@@ -856,6 +856,8 @@ type ProcedureIntent struct {
 	ExceptAltitude  *float32
 	ExceptSpeed     *SpeedIntent
 	CurrentAltitude *float32 // Flags an accepted exception that reverses the procedure's altitude direction.
+	Runway          string   // The STAR's runway transition, if one was named.
+	Landing         string   // The direction of landing, if it named the runway transition.
 }
 
 func (p ProcedureIntent) Render(rt *RadioTransmission, r *rand.Rand) {
@@ -871,6 +873,11 @@ func (p ProcedureIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 			rt.Add("descend via the {star} [arrival|]", p.Name)
 		} else {
 			rt.Add("descending via the arrival")
+		}
+		if p.Landing != "" {
+			rt.Add("landing " + p.Landing)
+		} else if p.Runway != "" {
+			rt.Add("runway {rwy} transition", p.Runway)
 		}
 	}
 

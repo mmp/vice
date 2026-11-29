@@ -870,6 +870,15 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>DVS/A120</code></td>
                   </tr>
                   <tr>
+                    <td><code>DVS/R<var>rwy</var></code>, <code>DVS/L<var>dir</var></code></td>
+                    <td>"Descend via the STAR, runway (rwy) transition" or "descend via the STAR, landing (direction)":
+                    the aircraft flies the STAR's transition to that runway. <var>dir</var> is <code>N</code>, <code>S</code>,
+                    <code>E</code>, or <code>W</code>, and names the transition of an arrival runway in use that faces
+                    that way, or else the first such transition in runway order. A STAR without runway transitions
+                    flies as with <code>DVS</code>. Either may follow <code>/A<var>alt</var></code>.</td>
+                    <td><code>DVS/R22L</code>, <code>DVS/LS</code>, <code>DVS/A120/LS</code></td>
+                  </tr>
+                  <tr>
                     <td><code>SA</code></td>
                     <td>Directs the aircraft to say its current altitude.</td>
                     <td><code>SA</code></td>
@@ -1500,6 +1509,13 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <tr><td>Climb/Descend Via, Except Maintain</td>
                   <td>
                     <i>Climb via the (SID), except maintain (altitude)</i> /  <i>Climb via SID, except maintain (speed) knots</i> /  <i>Descend via the (STAR), except maintain (altitude) and (speed) knots</i> /  <i>Descend via the (STAR), except maintain (speed) or greater</i> /  <i>Descend via the arrival, except do not exceed (speed)</i> /  <i>Climb via the (SID), except maintain mach (mach)</i>
+                  </td>
+                </tr>
+                <tr><td>Descend Via, Runway Transition</td>
+                  <td>
+                    <i>Descend via the (STAR), runway (runway) transition</i> / <i>Descend via the (STAR), (airport) landing south</i>.
+                    The aircraft flies the STAR's transition to that runway, or to a runway in use that faces the direction of landing.
+                    An <i>except maintain</i> clause may follow.
                   </td>
                 </tr>
                 <tr><td>Resume SID/STAR</td>

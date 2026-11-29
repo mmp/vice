@@ -775,7 +775,7 @@ func TestViaClearancePreservesJoin(t *testing.T) {
 					if sid {
 						assertNotUnable(t, f.nav.ClimbViaSID("", nil, f.simTime, 0))
 					} else {
-						assertNotUnable(t, f.nav.DescendViaSTAR("", nil, f.simTime, 0))
+						assertNotUnable(t, f.nav.DescendViaSTAR("", nil, nil, f.simTime, 0))
 					}
 					if f.nav.pendingJoin() == nil {
 						t.Fatal("via clearance cancelled the join")

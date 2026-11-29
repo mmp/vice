@@ -666,6 +666,19 @@ func compose(cmds []string, ac *Aircraft) []string {
 		}
 	}
 
+	// "Descend via the EAGUL five arrival, landing south": the runway
+	// transition is that of the STAR descended via, and is moot without it.
+	for i, cmd := range cmds {
+		transition, ok := strings.CutPrefix(cmd, starTransitionMarker)
+		if !ok {
+			continue
+		}
+		cmds[i] = ""
+		if j := slices.IndexFunc(cmds, func(cmd string) bool { return cmd == "DVS" || strings.HasPrefix(cmd, "DVS/") }); j >= 0 {
+			cmds[j] += "/" + transition
+		}
+	}
+
 	// "Follow that traffic" asks whether the pilot has it, unless a visual
 	// approach clearance follows: that clearance follows the traffic in
 	// sight.

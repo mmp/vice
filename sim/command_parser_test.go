@@ -269,6 +269,10 @@ func TestParseControlCommand(t *testing.T) {
 		{"UP", plainCommand, none},
 		{"ROGER", plainCommand, "speech.RogerIntent"},
 		{"CALLSIGN", plainCommand, "speech.SayCallsignIntent"},
+		// The test aircraft is not on a STAR.
+		{"DVS/R22L", plainCommand, unable},
+		{"DVS/LS", plainCommand, unable},
+		{"DVS/A100/R22L", plainCommand, unable},
 		{"AGAIN", plainCommand, none},
 		{"SAYAGAIN/HEADING", sayAgainRequest, "speech.SayAgainIntent"},
 		{"X", plainCommand, none},
@@ -323,6 +327,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"REPESTX", "SAYAPPX",
 		"H120/D", "H120/DA", "L120/D", "R120/RD",
 		"S-0", "S+101", "S+250", "S-", "S-X", "TS+", "SPUBX",
+		"DVS/LX", "DVS/R", "DVS/R22L/LS", "DVS/A100/A120", "DVS/X",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {
 			t.Errorf("%q: got error %v, want %v", command, err, ErrInvalidCommandSyntax)
@@ -615,5 +620,44 @@ func TestImmediateInstructions(t *testing.T) {
 	if immediate := delay("IMMEDIATE L180"); immediate < r.Min-immediateDelayReduction || immediate > r.Max-immediateDelayReduction {
 		t.Errorf("immediate turn started after %s, want %s to %s", immediate,
 			r.Min-immediateDelayReduction, r.Max-immediateDelayReduction)
+	}
+}
+
+// TestSTARRunwayTransition checks which runway transition of a STAR a
+// descend via clearance names by the direction of landing: one for an
+// arrival runway in use, and otherwise the first in runway order.
+func TestSTARRunwayTransition(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	wps := av.WaypointArray{{Fix: "ROSLY"}}
+	ac.STARRunwayWaypoints = map[string]av.WaypointArray{"22L": wps, "22R": wps, "4R": wps}
+
+	pick := func(runway, landing string) string {
+		tr, unable := s.starRunwayTransition(ac, runway, landing)
+		if unable != nil {
+			return "unable"
+		}
+		return tr.Runway
+	}
+	if got := pick("", "south"); got != "22L" {
+		t.Errorf("landing south: got %s, want 22L", got)
+	}
+	s.State.ArrivalRunways = []ArrivalRunway{{Airport: "KJFK", Runway: "22R"}}
+	if got := pick("", "south"); got != "22R" {
+		t.Errorf("landing south with 22R in use: got %s, want 22R", got)
+	}
+	if got := pick("", "north"); got != "4R" {
+		t.Errorf("landing north: got %s, want 4R", got)
+	}
+	if got := pick("", "west"); got != "unable" {
+		t.Errorf("landing west: got %s, want unable", got)
+	}
+	if got := pick("31L", ""); got != "unable" {
+		t.Errorf("runway 31L: got %s, want unable", got)
+	}
+
+	ac.STARRunwayWaypoints = nil
+	if got := pick("", "west"); got != "" {
+		t.Errorf("a STAR without runway transitions: got %q, want no runway", got)
 	}
 }

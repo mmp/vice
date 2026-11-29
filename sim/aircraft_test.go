@@ -603,7 +603,7 @@ func TestProcedureReadsBackName(t *testing.T) {
 			ac.STAR = tc.name
 			wp.SetOnSTAR(true)
 			ac.Nav.Waypoints = []av.Waypoint{wp}
-			intent = ac.DescendViaSTAR(nil, Time{}, 0)
+			intent = ac.DescendViaSTAR(nil, nil, Time{}, 0)
 		}
 
 		r := rand.Make()

@@ -676,6 +676,34 @@ func parseViaExceptAltitude(arg string) (*float32, error) {
 	return &feet, nil
 }
 
+// parseDescendVia parses the arguments of DVS, each at most once: A and the
+// "except maintain" altitude in hundreds of feet, R and the runway of the
+// STAR's runway transition, or L and the direction of landing that names
+// it: N, S, E, or W.
+func parseDescendVia(args string) (alt *float32, runway, landing string, err error) {
+	for arg := range strings.SplitSeq(args, "/") {
+		switch {
+		case strings.HasPrefix(arg, "A") && alt == nil:
+			if alt, err = parseViaExceptAltitude(arg); err != nil {
+				return nil, "", "", err
+			}
+		case strings.HasPrefix(arg, "R") && len(arg) > 1 && runway == "" && landing == "":
+			runway = arg[1:]
+		case len(arg) == 2 && arg[0] == 'L' && runway == "" && landing == "":
+			var ok bool
+			if landing, ok = landingDirections[arg[1]]; !ok {
+				return nil, "", "", ErrInvalidCommandSyntax
+			}
+		default:
+			return nil, "", "", ErrInvalidCommandSyntax
+		}
+	}
+	return alt, runway, landing, nil
+}
+
+// landingDirections names the directions of landing of DVS/L.
+var landingDirections = map[byte]string{'N': "north", 'S': "south", 'E': "east", 'W': "west"}
+
 // parseTrafficAltitude parses the altitude of a traffic call: hundreds of
 // feet MSL, hundreds of feet above or below the aircraft called with a
 // sign first ("+10", "-5"), or "UNK".
@@ -912,13 +940,13 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 
 	case 'D':
 		if command == "DVS" {
-			return s.DescendViaSTAR(tcw, callsign, nil, delayReduction)
-		} else if arg, ok := strings.CutPrefix(command, "DVS/"); ok {
-			alt, err := parseViaExceptAltitude(arg)
+			return s.DescendViaSTAR(tcw, callsign, nil, "", "", delayReduction)
+		} else if args, ok := strings.CutPrefix(command, "DVS/"); ok {
+			alt, runway, landing, err := parseDescendVia(args)
 			if err != nil {
 				return nil, err
 			}
-			return s.DescendViaSTAR(tcw, callsign, alt, delayReduction)
+			return s.DescendViaSTAR(tcw, callsign, alt, runway, landing, delayReduction)
 		} else if components := strings.Split(command, "/"); len(components) > 1 && len(components[1]) > 1 {
 			fix := components[0][1:]
 

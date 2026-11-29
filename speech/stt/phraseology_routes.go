@@ -395,6 +395,9 @@ const (
 	whenAbleMarker = "WHENABLE"
 	followMarker   = "FOLLOW"
 	holdMarker     = "HOLDHERE"
+	// starTransitionMarker leads the runway transition of a STAR, by
+	// runway (R22L) or by the direction of landing (LS).
+	starTransitionMarker = "STARTRANSITION/"
 	// rogerCommand has the pilot acknowledge information that asks nothing
 	// of them; next to an instruction, the readback acknowledges it.
 	rogerCommand = "ROGER"
@@ -498,8 +501,10 @@ func (p *phraseology) defineAdvisoryRules() {
 	p.command("traffic no longer observed", noMore).in(categoryTraffic)
 	p.command("{clock} o'clock traffic no longer observed", noMore).in(categoryTraffic)
 	p.command("[that] traffic is no longer observed", noMore).in(categoryTraffic)
-	// The direction the airport is landing, with its name.
-	p.remark(kindInformational, "[{airport}] landing north|south|east|west [flow]")
+	// The direction the airport is landing, with its name, and a STAR's
+	// runway transition. After "descend via", they name the transition to
+	// fly (7110.65 4-5-7); see compose for one said apart from it.
+	p.command("{star_transition}", func(c captured) string { return starTransitionMarker + c.str(0) })
 	// "Higher" and "lower" are plain words that the recognizer writes as
 	// such; anything else is more likely the name of an approach.
 	p.command("expect higher|lower [altitude] [in] [{miles} mile|miles] [{minutes} minute|minutes]",

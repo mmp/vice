@@ -536,9 +536,26 @@ func (nav *Nav) ClimbViaSID(sid string, exceptAlt *float32, simTime Time, delayR
 // DescendViaSTAR is "descend via STAR", with "except maintain exceptAlt" if
 // it is non-nil; otherwise the aircraft descends to the STAR's last
 // restriction.
-func (nav *Nav) DescendViaSTAR(star string, exceptAlt *float32, simTime Time, delayReduction time.Duration) speech.CommandIntent {
-	defer nav.record("DescendViaSTAR", star, exceptAlt, simTime, delayReduction)()
+// RunwayTransition is the runway transition of a STAR that a descend via
+// clearance names, by its runway or by the direction of landing: "descend
+// via the EAGUL five arrival, landing south" (7110.65 4-5-7).
+type RunwayTransition struct {
+	Runway string
+	// Landing is the direction of landing that the clearance named
+	// instead of the runway: "north", "south", "east", or "west".
+	Landing string
+	// Waypoints is the transition, or nil if the STAR has no runway
+	// transitions.
+	Waypoints av.WaypointArray
+}
+
+func (nav *Nav) DescendViaSTAR(star string, exceptAlt *float32, transition *RunwayTransition, simTime Time,
+	delayReduction time.Duration) speech.CommandIntent {
+	defer nav.record("DescendViaSTAR", star, exceptAlt, transition, simTime, delayReduction)()
 	intent := speech.ProcedureIntent{Type: speech.ProcedureDescendViaSTAR, Name: star, ExceptAltitude: exceptAlt}
+	if transition != nil {
+		intent.Runway, intent.Landing = transition.Runway, transition.Landing
+	}
 	if exceptAlt != nil {
 		if *exceptAlt > nav.Perf.Ceiling {
 			return speech.MakeUnableIntent("unable. That altitude is above our ceiling.")
@@ -550,6 +567,9 @@ func (nav *Nav) DescendViaSTAR(star string, exceptAlt *float32, simTime Time, de
 		if *exceptAlt-alt >= 1000 {
 			intent.CurrentAltitude = &alt
 		}
+	}
+	if transition != nil && len(transition.Waypoints) > 0 && !nav.joinRunwayTransition(transition.Waypoints) {
+		return speech.MakeUnableIntent("unable. That transition isn't ahead of us")
 	}
 	if !nav.DescendViaSTARAtPassedFix(exceptAlt) {
 		return speech.MakeUnableIntent("unable. We're not on a STAR")
