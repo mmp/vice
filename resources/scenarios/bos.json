@@ -332,7 +332,7 @@
         },
         "VA4R": {
           "full_name": "Visual Approach Runway 4R",
-          "runway": "4L",
+          "runway": "4R",
           "type": "ChartedVisual",
           "waypoints": ["GOSHI/a6000 WINNI/a4000 NABBO/a3000 MILTT/a1700 N042.21.20.552,W071.00.34.552/a100"]
         },

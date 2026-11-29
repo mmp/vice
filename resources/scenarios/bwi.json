@@ -128,8 +128,8 @@
           "cifp_id": "I1",
           "full_name": "Runway 1"
         },
-        "S": {
-          "full_name": "Runway 19",
+        "RIV": {
+          "full_name": "River Visual Runway 19",
           "runway": "19",
           "type": "Visual",
           "waypoints": [

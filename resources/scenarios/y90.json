@@ -231,9 +231,9 @@
         "R2": {
           "cifp_id": "R2"
         },
-        "RV20": {
-          "full_name": "CT River Visual Runway 20",
-          "type": "ChartedVisual",
+        "V20": {
+          "full_name": "Visual Runway 20",
+          "type": "Visual",
           "waypoints": ["CRV/a1500"],
           "runway": "20"
         }
