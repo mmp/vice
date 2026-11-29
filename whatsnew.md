@@ -13,6 +13,7 @@
   - "Traffic no longer observed" (`TRAFFIC/NOMORE`)
   - "Do you have it in sight?" and "follow that traffic"
   - "Advise when you have the field in sight"
+  - "Cleared to (fix), hold west, as published" and holds with mile legs
 - Speeds given "until" a fix or mile final now end there
 - "Resume the STAR" now works after a direct to one of its fixes
 - Fixed a crash when joining some visual approaches

@@ -120,19 +120,27 @@ func (p *phraseology) defineRouteRules() {
 		return fmt.Sprintf("D%s/H%03d", c.str(0), c.int(1))
 	})
 
-	p.command("hold [north|south|east|west|northeast|northwest|southeast|southwest] [of] [at] {fix} [as] [published]",
-		func(c captured) string { return "H" + c.str(0) })
-	p.command("hold [north|south|east|west|northeast|northwest|southeast|southwest] [of] [at] {fix} [on] [the] {heading} radial|bearing [inbound] [{minutes} minute [legs|leg]] [{turns}]",
-		func(c captured) string {
-			cmd := fmt.Sprintf("H%s/R%d", c.str(0), c.int(1))
-			if c.has(2) {
-				cmd += fmt.Sprintf("/%dM", c.int(2))
-			}
-			if c.has(3) {
-				return cmd + "/" + c.str(3)
-			}
-			return cmd + "/R"
-		})
+	// Holding instructions (7110.65 4-6-4): the radial, the leg length in
+	// minutes or miles, and the turns, which are right unless said.
+	p.define("hold_leg", "{minutes} minute|minutes [legs|leg]", func(c captured) any { return fmt.Sprintf("/%dM", c.int(0)) })
+	p.define("hold_leg", "{miles} mile|miles [legs|leg]", func(c captured) any { return fmt.Sprintf("/%dNM", c.int(0)) })
+	p.define("hold_spec", "[on] [the] {heading} radial|bearing [inbound] [{hold_leg}] [{turns}]", func(c captured) any {
+		spec := fmt.Sprintf("/R%d", c.int(0))
+		if c.has(1) {
+			spec += c.str(1)
+		}
+		if c.has(2) {
+			return spec + "/" + c.str(2)
+		}
+		return spec + "/R"
+	})
+	const holdDirection = "hold [north|south|east|west|northeast|northwest|southeast|southwest]"
+	p.command(holdDirection+" [of] [at] {fix} [as] [published]", func(c captured) string { return "H" + c.str(0) })
+	p.command(holdDirection+" [of] [at] {fix} {hold_spec}", func(c captured) string { return "H" + c.str(0) + c.str(1) })
+	// "Cleared to (fix), hold west, as published" (7110.65 4-6-1): the
+	// hold is at the clearance limit; see compose.
+	p.command(holdDirection+" [as] published", func(captured) string { return holdMarker })
+	p.command(holdDirection+" {hold_spec}", func(c captured) string { return holdMarker + c.str(0) })
 
 	// Intercepting a radial (7110.65 2-5-2): a radial or bearing is
 	// measured from the fix and a course to it, and inbound is the default.
@@ -386,6 +394,7 @@ const (
 	approvedMarker = "APPROVED"
 	whenAbleMarker = "WHENABLE"
 	followMarker   = "FOLLOW"
+	holdMarker     = "HOLDHERE"
 	// rogerCommand has the pilot acknowledge information that asks nothing
 	// of them; next to an instruction, the readback acknowledges it.
 	rogerCommand = "ROGER"
