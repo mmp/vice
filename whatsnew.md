@@ -16,6 +16,8 @@
   - "Cleared to (fix), hold west, as published" and holds with mile legs
   - "Descend via the (STAR), landing south" (`DVS/LS`, `DVS/R22L`)
   - "Last aircraft, say callsign again" (`CALLSIGN`)
+  - "Descend via the (STAR), except after (fix) maintain (altitude)"
+  - "Maintain (altitude) until (fix), then descend and maintain (altitude)"
 - Pilots act faster on traffic alerts that say "immediately"
 - Speeds given "until" a fix or mile final now end there
 - "Resume the STAR" now works after a direct to one of its fixes

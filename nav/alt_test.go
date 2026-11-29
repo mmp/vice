@@ -956,6 +956,26 @@ func TestDescendViaSTAR(t *testing.T) {
 	f.Run()
 }
 
+// TestDescendViaSTARExceptAfterFix verifies "descend via the arrival,
+// except after SAJUL maintain one zero thousand" (7110.65 4-5-7): the
+// aircraft meets the STAR's restrictions to SAJUL and holds 10,000 after
+// it, below which the STAR would take it.
+func TestDescendViaSTARExceptAfterFix(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/a10000+/star DETGY/a7000/star HAUPT/a6000/star LEFER/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  13000,
+		InitialSpeed:     250,
+		AssignedAltitude: 13000,
+	})
+	f.DescendViaSTAR()
+	f.AfterFixAltitude("SAJUL", 10000)
+	f.AtFix("HAUPT", func(f *FlightTest) { f.AssertAltitudeNear(10000, 100) })
+	f.Run()
+}
+
 // TestDescendViaSTARRunwayTransition verifies that "descend via the
 // arrival, runway 22L transition" splices the transition into the route at
 // the fix it shares with it, and that one with no fix ahead is refused.

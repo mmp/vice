@@ -5839,3 +5839,26 @@ func TestAlertImmediately(t *testing.T) {
 		}
 	}
 }
+
+// TestAtFixInstructions covers instructions that take effect at a fix: an
+// altitude after a fix in a via clearance or after "maintain ... until"
+// (7110.65 4-5-7).
+func TestAtFixInstructions(t *testing.T) {
+	fixes := map[string]string{"Geeno": "GEENO", "Baret": "BARET", "Lakeview": "LKV"}
+	arrival := map[string]Aircraft{"American 100": {Callsign: "AAL100", State: "arrival", Altitude: 17000, Fixes: fixes, STAR: "EAGUL5"}}
+	departure := map[string]Aircraft{"American 100": {Callsign: "AAL100", State: "departure", Altitude: 4000, Fixes: fixes, SID: "SKORR5"}}
+	tests := []struct {
+		aircraft             map[string]Aircraft
+		transcript, expected string
+	}{
+		{arrival, "descend via the EAGUL five arrival except after Geeno maintain one zero thousand", "AAL100 DVS AGEENO/D100"},
+		{departure, "climb via SID except after Baret maintain flight level one niner zero", "AAL100 CVS ABARET/C190"},
+		{arrival, "maintain one seven thousand until Lakeview then descend and maintain one one thousand", "AAL100 A170 ALKV/D110"},
+	}
+	provider := NewTranscriber(nil)
+	for _, tt := range tests {
+		if got, _ := provider.DecodeTranscript(tt.aircraft, "American 100 "+tt.transcript, ""); got != tt.expected {
+			t.Errorf("%q: got %q, want %q", tt.transcript, got, tt.expected)
+		}
+	}
+}

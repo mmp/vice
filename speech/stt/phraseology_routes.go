@@ -206,14 +206,28 @@ func (p *phraseology) defineRouteRules() {
 	p.command("after|at {fix} descend [and] maintain {altitude_fl}", func(c captured) string {
 		return fmt.Sprintf("A%s/D%d", c.str(0), c.int(1))
 	})
-	// An altitude said in thousands needs no verb here either: the
-	// aircraft's altitude says which way it goes.
-	p.command("after|at {fix} {thousands}", func(c captured) string {
+	// An altitude said in thousands needs no verb here either, nor one to
+	// maintain after a fix, as in "descend via the arrival, except after
+	// GEENO maintain one zero thousand" (7110.65 4-5-7): the aircraft's
+	// altitude says which way it goes.
+	afterFixAltitude := func(c captured) string {
 		if c.int(1)*100 > c.d.aircraft.Altitude {
 			return fmt.Sprintf("A%s/C%d", c.str(0), c.int(1))
 		}
 		return fmt.Sprintf("A%s/D%d", c.str(0), c.int(1))
-	})
+	}
+	p.command("after|at {fix} {thousands}", afterFixAltitude)
+	p.command("[except] after {fix} maintain {altitude_fl}", afterFixAltitude)
+	// "Maintain six thousand until LAKEVIEW, then descend and maintain four
+	// thousand" (7110.65 4-5-7).
+	p.command("maintain [at] {altitude} until|till {fix} [then] climb|descend [and] [maintain] {altitude_fl}",
+		func(c captured) string {
+			letter := "D"
+			if c.said("climb") {
+				letter = "C"
+			}
+			return fmt.Sprintf("A%d A%s/%s%d", c.int(0), c.str(1), letter, c.int(2))
+		}).in(categoryAltitude)
 }
 
 // impliedScale is the fraction of the evidence for an approach name that
