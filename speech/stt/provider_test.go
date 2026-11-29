@@ -4696,6 +4696,10 @@ func TestInquiriesAndInformation(t *testing.T) {
 		{"traffic no factor", "American 870 traffic no factor", "AAL870 TRAFFIC/NOMORE"},
 		{"traffic no factor before an instruction", "American 870 traffic no factor descend and maintain four thousand", "AAL870 TRAFFIC/NOMORE D40"},
 		{"traffic no longer observed", "American 870 traffic no longer observed", "AAL870 TRAFFIC/NOMORE"},
+		// A value to say again does not get the "then" of the instruction
+		// it stands for: a descent from 11,000 to 12,000 fails its check.
+		{"say again after then", "American 870 reduce speed to two one zero then descend and maintain one two thousand",
+			"AAL870 S210 SAYAGAIN/ALTITUDE"},
 		{"garbled no factor", "American 870 you'll be climbing above that traffic there'll be no vector", ""},
 		{"clock traffic no longer observed", "American 870 two o'clock traffic no longer observed", "AAL870 TRAFFIC/NOMORE"},
 		{"in sight follow-up", "American 870 do you have it in sight", "AAL870 TRAFFIC"},

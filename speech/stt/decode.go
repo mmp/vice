@@ -345,7 +345,8 @@ func (d *decoding) commands(in interpretation) (cmds []string, kinds map[ruleKin
 			}
 			if then && s.rule.sequenced {
 				for j, c := range s.commands {
-					if !strings.HasPrefix(c, "T") {
+					// A value to say again is not done after anything.
+					if !strings.HasPrefix(c, "T") && !strings.HasPrefix(c, "SAYAGAIN/") {
 						s.commands[j] = "T" + c
 					}
 				}
