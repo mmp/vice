@@ -613,6 +613,16 @@ func compose(cmds []string, ac *Aircraft) []string {
 		}
 	}
 
+	// A heading, "when able", and a direct-to: the pilot flies the heading
+	// until they can go direct.
+	for i := 0; i+2 < len(cmds); i++ {
+		if isAbsoluteHeading(cmds[i]) && cmds[i+1] == whenAbleMarker && isDirect(cmds[i+2]) && cmds[i+2] != "SAYAGAIN/FIX" {
+			cmds[i] += "/" + cmds[i+2]
+			cmds[i+1], cmds[i+2] = "", ""
+		}
+	}
+	cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == whenAbleMarker })
+
 	// A second heading restates the first: the controller corrected it.
 	if last := lastIndexFunc(cmds, isAbsoluteHeading); last >= 0 {
 		for i := range cmds[:last] {

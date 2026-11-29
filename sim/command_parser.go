@@ -459,6 +459,32 @@ func parseHeading(spec string) (hdg int, toJoin bool, err error) {
 	return
 }
 
+// parseWhenAbleDirect parses the argument of an H, L, or R command for a
+// heading to fly until the pilot is able to proceed direct to a fix: the
+// heading and a D, LD, or RD direct, as in "120/RDWAVEY".
+func parseWhenAbleDirect(spec string) (hdg int, fix string, turn av.TurnDirection, ok bool) {
+	h, direct, found := strings.Cut(spec, "/")
+	if !found {
+		return 0, "", av.TurnClosest, false
+	}
+	hdg, err := parseNumber(h)
+	if err != nil {
+		return 0, "", av.TurnClosest, false
+	}
+	turn = av.TurnClosest
+	if rest, ok := strings.CutPrefix(direct, "LD"); ok {
+		fix, turn = rest, av.TurnLeft
+	} else if rest, ok := strings.CutPrefix(direct, "RD"); ok {
+		fix, turn = rest, av.TurnRight
+	} else if rest, ok := strings.CutPrefix(direct, "D"); ok {
+		fix = rest
+	}
+	if len(fix) < 2 || strings.ContainsAny(fix, "/+-") {
+		return 0, "", av.TurnClosest, false
+	}
+	return hdg, fix, turn, true
+}
+
 // parseVFRAltitude parses the altitude of a VFR/A command: hundreds of feet,
 // followed by "-" for "at or below". It returns the altitude in feet.
 func parseVFRAltitude(spec string) (alt int, atOrBelow bool, err error) {
@@ -936,6 +962,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 				Present:        true,
 				DelayReduction: delayReduction,
 			})
+		} else if hdg, fix, turn, ok := parseWhenAbleDirect(command[1:]); ok {
+			return s.DirectFixWhenAble(tcw, callsign, hdg, av.TurnClosest, fix, turn, delayReduction)
 		} else if hdg, toJoin, err := parseHeading(command[1:]); err == nil {
 			// Fly heading xxx
 			return s.AssignHeading(&HeadingArgs{
@@ -973,7 +1001,9 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 		return s.JoinAirway(tcw, callsign, command[1:], delayReduction)
 
 	case 'L':
-		if len(command) >= 5 && command[1] == 'D' {
+		if hdg, fix, turn, ok := parseWhenAbleDirect(command[1:]); ok {
+			return s.DirectFixWhenAble(tcw, callsign, hdg, av.TurnLeft, fix, turn, delayReduction)
+		} else if len(command) >= 5 && command[1] == 'D' {
 			return s.DirectFix(tcw, callsign, command[2:], av.TurnLeft, delayReduction)
 		} else if l := len(command); l > 2 && command[l-1] == 'D' {
 			deg, err := parseNumber(command[1 : l-1])
@@ -1026,6 +1056,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.ReportEstablished(tcw, callsign)
 		} else if command == "ROGER" {
 			return s.Acknowledge(tcw, callsign)
+		} else if hdg, fix, turn, ok := parseWhenAbleDirect(command[1:]); ok {
+			return s.DirectFixWhenAble(tcw, callsign, hdg, av.TurnRight, fix, turn, delayReduction)
 		} else if command == "RP" {
 			return s.ReportingPointAdvisory(tcw, callsign, "", 0, 0)
 		} else if remainder, ok := strings.CutPrefix(command, "RP/"); ok {

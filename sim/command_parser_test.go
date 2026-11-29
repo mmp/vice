@@ -103,6 +103,7 @@ func TestParseControlCommand(t *testing.T) {
 		traffic   = "speech.TrafficAdvisoryIntent"
 		transpond = "speech.TransponderIntent"
 		unable    = "speech.UnableIntent"
+		whenAble  = "speech.WhenAbleDirectIntent"
 	)
 	tests := []struct {
 		command string
@@ -142,6 +143,9 @@ func TestParseControlCommand(t *testing.T) {
 		{"ERSTAR/ROSLY", plainCommand, unable},
 		{"ERSID/ROSLY", plainCommand, unable},
 		{"POC", plainCommand, navigate},
+		{"H120/DWAVEY", plainCommand, whenAble},
+		{"L120/RDROSLY", plainCommand, whenAble},
+		{"R120/LDROSLY", plainCommand, whenAble},
 
 		// Altitudes
 		{"C170", altitudeAssignment, altitude},
@@ -308,6 +312,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"VFR/", "VFR/AX", "VFR/A45+", "VFR/A0", "VFR/A-45", "VFRX", "POCX", "P",
 		"UPX", "U", "ROGERX",
 		"REPESTX", "SAYAPPX",
+		"H120/D", "H120/DA", "L120/D", "R120/RD",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {
 			t.Errorf("%q: got error %v, want %v", command, err, ErrInvalidCommandSyntax)
@@ -461,12 +466,14 @@ func TestClearanceWithoutExpect(t *testing.T) {
 // whose readback differs from that of the commands they run.
 func TestInstructionReadbacks(t *testing.T) {
 	for command, want := range map[string][]string{
-		"VFR":         {"vfr"},
-		"VFR/A45":     {"vfr at", "five hundred"},
-		"VFR/A45-":    {"vfr at or below", "five hundred"},
-		"POC":         {"on course"},
-		"ROGER":       {"roger"},
-		"EXPDIRROSLY": {"direct ros"},
+		"H120/DWAVEY":  {"heading", ", when able, direct wavey"},
+		"L120/RDROSLY": {"left", ", when able, turn right direct"},
+		"VFR":          {"vfr"},
+		"VFR/A45":      {"vfr at", "five hundred"},
+		"VFR/A45-":     {"vfr at or below", "five hundred"},
+		"POC":          {"on course"},
+		"ROGER":        {"roger"},
+		"EXPDIRROSLY":  {"direct ros"},
 	} {
 		s, callsign := newCommandTestSim(t)
 		res := s.RunControlCommands(E2ETCW(), callsign, command, 0, 0, "", false)

@@ -5,7 +5,6 @@
 package nav
 
 import (
-	"fmt"
 	"slices"
 	"time"
 
@@ -152,7 +151,7 @@ func (nav *Nav) AssignHeading(hdg math.MagneticHeading, turn av.TurnDirection, s
 	return speech.HeadingIntent{
 		Heading:         hdg,
 		Type:            speech.HeadingAssign,
-		Turn:            headingTurn(turn),
+		Turn:            speech.HeadingTurnFor(turn),
 		CancelHold:      cancelHold,
 		CancelsApproach: cancelsApproach,
 	}
@@ -173,20 +172,6 @@ func (nav *Nav) TurnDegrees(deg int, turn av.TurnDirection, simTime Time, delayR
 		Degrees:         deg,
 		CancelHold:      cancelHold,
 		CancelsApproach: cancelsApproach,
-	}
-}
-
-// headingTurn returns the readback's form of a heading's turn direction.
-func headingTurn(turn av.TurnDirection) speech.HeadingTurn {
-	switch turn {
-	case av.TurnClosest:
-		return speech.HeadingTurnClosest
-	case av.TurnRight:
-		return speech.HeadingTurnToRight
-	case av.TurnLeft:
-		return speech.HeadingTurnToLeft
-	default:
-		panic(fmt.Sprintf("%d: unhandled turn type", turn))
 	}
 }
 

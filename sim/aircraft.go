@@ -609,12 +609,43 @@ func (ac *Aircraft) ExpectDirect(fix string) speech.CommandIntent {
 
 func (ac *Aircraft) DirectFix(fix string, turn av.TurnDirection, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	fix = strings.ToUpper(fix)
-	// A departure is not sent back to the airport it just left, so the fix
-	// was misheard. (One that returns there is an arrival by then.)
-	if ac.IsDeparture() && fix == string(ac.DepartureAirport) && ac.DepartureAirport != ac.ArrivalAirport {
+	if ac.isDepartureAirport(fix) {
 		return speech.SayAgainIntent{CommandType: speech.SayAgainFix}
 	}
 	return ac.Nav.DirectFix(fix, turn, simTime.NavTime(), delayReduction)
+}
+
+// isDepartureAirport reports whether fix is the airport a departure just
+// left. A departure is not sent back to it, so the fix was misheard. (One
+// that returns there is an arrival by then.)
+func (ac *Aircraft) isDepartureAirport(fix string) bool {
+	return ac.IsDeparture() && fix == string(ac.DepartureAirport) && ac.DepartureAirport != ac.ArrivalAirport
+}
+
+// DirectFixWhenAble handles "fly heading hdg, when able proceed direct
+// fix". The pilot goes direct as soon as the instruction takes effect, so
+// only the readback has the heading.
+func (ac *Aircraft) DirectFixWhenAble(hdg int, hdgTurn av.TurnDirection, fix string, turn av.TurnDirection,
+	simTime Time, delayReduction time.Duration) speech.CommandIntent {
+	fix = strings.ToUpper(fix)
+	if ac.isDepartureAirport(fix) {
+		return speech.SayAgainIntent{CommandType: speech.SayAgainFix}
+	}
+	if hdg <= 0 || hdg > 360 {
+		return speech.MakeUnableIntent("unable. {hdg} isn't a valid heading", hdg)
+	}
+	direct := ac.Nav.DirectFix(fix, turn, simTime.NavTime(), delayReduction)
+	if _, unable := direct.(speech.Refusal); unable {
+		return direct
+	}
+	return speech.WhenAbleDirectIntent{
+		Heading: speech.HeadingIntent{
+			Heading: math.MagneticHeading(hdg),
+			Type:    speech.HeadingAssign,
+			Turn:    speech.HeadingTurnFor(hdgTurn),
+		},
+		Direct: direct,
+	}
 }
 
 func (ac *Aircraft) InterceptRadial(fix string, radial int, outbound bool, simTime Time,

@@ -89,6 +89,9 @@ func (p *phraseology) defineRouteRules() {
 	p.command("expect [to] rejoin|resume [the] {star} [arrival] [at {fix}]", expectResume("ERSTAR", 1))
 	p.command("expect [to] rejoin|resume [the] {sid} [departure] [at {fix}]", expectResume("ERSID", 1))
 
+	// A heading to fly until the pilot can go direct to a fix (7110.65
+	// 5-6-2e); see compose.
+	p.command("when able", func(captured) string { return whenAbleMarker })
 	p.command("proceed|proceeding on course", func(captured) string { return "POC" }).in(categoryRoute)
 
 	// Crossing restrictions. An altitude can be exact, a floor or a
@@ -381,6 +384,7 @@ const (
 	expediteMarker = "EXPEDITE"
 	untilFixMarker = "UNTILFIX/"
 	approvedMarker = "APPROVED"
+	whenAbleMarker = "WHENABLE"
 	// rogerCommand has the pilot acknowledge information that asks nothing
 	// of them; next to an instruction, the readback acknowledges it.
 	rogerCommand = "ROGER"

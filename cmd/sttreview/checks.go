@@ -26,7 +26,7 @@ var keywordChecks = []struct {
 	{"maintain", anyOf(catIn("altitude", "speed", "crossing", "heading"), literal("VISSEP", "VFR"))},
 	{"squawk", squawkOK},
 	{"ident", squawkOK},
-	{"direct", catIn("navigation", "cleared_approach", "expect_approach", "depart_heading")},
+	{"direct", anyOf(catIn("navigation", "cleared_approach", "expect_approach", "depart_heading"), whenAbleDirect)},
 	{"contact", contactOK},
 	{"tower", contactOK},
 	{"cleared", catIn("cleared_approach", "navigation", "altitude")},
@@ -62,6 +62,16 @@ func anyOf(preds ...func([]string) bool) func([]string) bool {
 func contactOK(cmds []string) bool {
 	return slices.ContainsFunc(cmds, func(c string) bool {
 		return c == "TO" || strings.HasPrefix(c, "TO/") || c == "FC" || c == "MF"
+	})
+}
+
+// whenAbleDirect reports whether a command is a heading to fly until the
+// pilot can go direct (L120/RDWAVEY), which is a direct-to as well.
+func whenAbleDirect(cmds []string) bool {
+	return slices.ContainsFunc(cmds, func(c string) bool {
+		_, direct, ok := strings.Cut(c, "/")
+		return ok && strings.ContainsRune("HLR", rune(c[0])) &&
+			(strings.HasPrefix(direct, "D") || strings.HasPrefix(direct, "LD") || strings.HasPrefix(direct, "RD"))
 	})
 }
 

@@ -159,7 +159,7 @@ func (nav *Nav) AssignHeadingToJoin(hdg math.MagneticHeading, turn av.TurnDirect
 	return speech.HeadingIntent{
 		Heading:    hdg,
 		Type:       speech.HeadingAssign,
-		Turn:       headingTurn(turn),
+		Turn:       speech.HeadingTurnFor(turn),
 		CancelHold: cancelHold,
 		Join:       &joinIntent,
 	}

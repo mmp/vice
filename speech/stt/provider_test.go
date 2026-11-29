@@ -4465,7 +4465,8 @@ func TestDirectNeverDepartureAirport(t *testing.T) {
 }
 
 // TestInquiriesAndInformation covers questions that the pilot answers and
-// information that asks nothing of them.
+// information that asks nothing of them, and headings flown until the pilot
+// can go direct.
 func TestInquiriesAndInformation(t *testing.T) {
 	ac := map[string]Aircraft{
 		"American 870": {
@@ -4493,6 +4494,10 @@ func TestInquiriesAndInformation(t *testing.T) {
 		{"you up", "American 870 you up", "AAL870 UP"},
 		{"are you there", "American 870 are you there", "AAL870 UP"},
 		{"words between are not the question", "American 870 are you doing there", "AAL870 AGAIN"},
+		{"heading when able direct", "Delta 123 turn left heading one five zero when able proceed direct beads", "DAL123 L150/DBEADS"},
+		{"when able turn direct", "Delta 123 turn right heading three zero zero when able turn left direct wavey", "DAL123 R300/LDWAVEY"},
+		{"fly heading when able direct", "Delta 123 fly heading two seven zero when able direct skorr", "DAL123 H270/DSKORR"},
+		{"when able without a heading", "Delta 123 when able proceed direct beads", "DAL123 DBEADS"},
 		{"landing direction", "American 870 descend via the camrn four arrival kennedy landing south kennedy altimeter three zero zero six",
 			"AAL870 DVS"},
 		{"landing direction alone", "American 870 landing north", ""},

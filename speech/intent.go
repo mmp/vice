@@ -5,6 +5,7 @@
 package speech
 
 import (
+	"fmt"
 	"reflect"
 	"slices"
 	"strings"
@@ -477,6 +478,20 @@ const (
 	HeadingTurnToRight
 )
 
+// HeadingTurnFor returns the readback's form of a heading's turn direction.
+func HeadingTurnFor(turn av.TurnDirection) HeadingTurn {
+	switch turn {
+	case av.TurnClosest:
+		return HeadingTurnClosest
+	case av.TurnRight:
+		return HeadingTurnToRight
+	case av.TurnLeft:
+		return HeadingTurnToLeft
+	default:
+		panic(fmt.Sprintf("%d: unhandled turn type", turn))
+	}
+}
+
 // HeadingIntent represents heading assignment commands
 type HeadingIntent struct {
 	Heading         math.MagneticHeading
@@ -581,6 +596,19 @@ func (r ReportAltitudeIntent) Render(rt *RadioTransmission, rnd *rand.Rand) {
 	} else {
 		rt.Add("maintaining {alt}", r.Current)
 	}
+}
+
+// WhenAbleDirectIntent is the readback of a heading to fly until the
+// pilot is able to proceed direct to a fix.
+type WhenAbleDirectIntent struct {
+	Heading HeadingIntent
+	Direct  CommandIntent
+}
+
+func (w WhenAbleDirectIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	w.Heading.Render(rt, r)
+	rt.Add("when able")
+	w.Direct.Render(rt, r)
 }
 
 ///////////////////////////////////////////////////////////////////////////

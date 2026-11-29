@@ -488,6 +488,7 @@ var secondaryAcCommands = [][3]string{
 	{"*J_airway*", `"Join _airway_": fly the assigned heading until intercepting the route's stretch of the airway.`, "*JV1*, *JJ80*"},
 	{"*RSID*/*RSTAR*", `"Resume the SID/STAR": fly the assigned heading until intercepting the procedure.`, "*RSTAR*"},
 	{"*ERSID*/*ERSTAR*[/_fix]", `"Expect to resume the SID/STAR [at _fix_]."`, "*ERSTAR/CAMRN*"},
+	{"*L_hdg*/D_fix", `"Turn left heading _hdg_, when able proceed direct _fix_." Also *H* and *R*, and *LD*/*RD* for the direct.`, "*L120/DWAVEY*"},
 	{"*H_hdg*/J", `"Heading _hdg_ to join": a new heading for a join already given. Also *L_hdg*/J* and *R_hdg*/J*.`, "*H120/J*"},
 	{"*H_fix*", `"Hold at _fix_ (published hold)".`, "*HJIMEE*"},
 	{"*H_fix*/[opts]",

@@ -643,6 +643,13 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>RDHAYES</code></td>
                   </tr>
                   <tr>
+                    <td><code>H<var>heading</var>/D<var>fix</var></code>, <code>L<var>heading</var>/D<var>fix</var></code>, <code>R<var>heading</var>/D<var>fix</var></code></td>
+                    <td>"Fly heading <i>heading</i>, when able, proceed direct <i>fix</i>."
+                    The direct can also be <code>LD<var>fix</var></code> or <code>RD<var>fix</var></code> to force the turn.
+                    The aircraft goes direct to the fix, and its readback includes the heading.</td>
+                    <td><code>L120/DWAVEY</code>, <code>H090/RDHAYES</code></td>
+                  </tr>
+                  <tr>
                     <td><code>D<var>fix</var>/H<var>heading</var></code></td>
                     <td>Directs the aircraft to depart the specified fix at the given heading.
                     (The specified fix must be in the aircraft's flight plan.)</td>
@@ -1489,6 +1496,12 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   <td>
                     <i>Turn left heading (heading)</i> /  <i>Turn right heading (heading)</i> / 
                     <i>Fly heading (heading)</i>
+                  </td>
+                </tr>
+                <tr><td>Heading, When Able Direct</td>
+                  <td>
+                    <i>Turn left heading (heading), when able proceed direct (fix)</i> /
+                    <i>Fly heading (heading), when able turn right direct (fix)</i>
                   </td>
                 </tr>
                 <tr><td>Present Heading</td>
