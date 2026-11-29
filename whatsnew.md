@@ -3,5 +3,6 @@
   - `VFR/A` replaces `A` for "altitude your discretion"
   - "Proceed on course" (`POC`)
   - "Are you with me?" (`UP`)
+  - "Say approach request" (`SAYAPP`) and "report established" (`REPEST`)
   - "Expect to resume the STAR at (fix)" (`ERSTAR/CAMRN`)
 - "Resume the STAR" now works after a direct to one of its fixes

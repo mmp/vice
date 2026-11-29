@@ -4501,6 +4501,9 @@ func TestInquiriesAndInformation(t *testing.T) {
 		{"expect higher", "American 870 expect higher in five miles", "AAL870 ROGER"},
 		{"expect lower", "American 870 expect lower in two minutes", "AAL870 ROGER"},
 		{"expect lower after an instruction", "American 870 descend and maintain one zero thousand expect lower in one zero miles", "AAL870 D100"},
+		{"say approach request", "American 870 say approach request", "AAL870 SAYAPP"},
+		{"report established", "American 870 report established", "AAL870 REPEST"},
+		{"report established on the localizer", "American 870 report established on the localizer", "AAL870 REPEST"},
 	}
 
 	provider := NewTranscriber(nil)

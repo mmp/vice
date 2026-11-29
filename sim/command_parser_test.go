@@ -7,6 +7,7 @@ package sim
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
@@ -18,6 +19,7 @@ import (
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/speech"
+	"github.com/mmp/vice/wx"
 )
 
 // newCommandTestSim returns a sim with one arrival, AAL123, that is on the
@@ -226,6 +228,8 @@ func TestParseControlCommand(t *testing.T) {
 		{"AROSLY/I", plainCommand, approach},
 		{"I", plainCommand, approach},
 		{"CAC", plainCommand, unable},
+		{"SAYAPP", plainCommand, unable},
+		{"REPEST", plainCommand, unable},
 
 		// Frequency changes
 		{"FC", frequencyChange, contact},
@@ -303,6 +307,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"ERSTAR/",
 		"VFR/", "VFR/AX", "VFR/A45+", "VFR/A0", "VFR/A-45", "VFRX", "POCX", "P",
 		"UPX", "U", "ROGERX",
+		"REPESTX", "SAYAPPX",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {
 			t.Errorf("%q: got error %v, want %v", command, err, ErrInvalidCommandSyntax)
@@ -494,5 +499,78 @@ func TestAnswerRadioCheck(t *testing.T) {
 	res = s.RunControlCommands(E2ETCW(), callsign, "UP", 0, 0, "", false)
 	if got := strings.ToLower(res.ReadbackSpokenText); res.Error != nil || got != "american one 23." {
 		t.Errorf("answered %q (%v), want just the callsign", got, res.Error)
+	}
+}
+
+// TestReportEstablished checks that a pilot told to report established says
+// so once they are, and that one not cleared for an approach says so.
+func TestReportEstablished(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	res := s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
+	if got := strings.ToLower(res.ReadbackSpokenText); !strings.Contains(got, "not cleared") {
+		t.Errorf("read back %q, want that the aircraft is not cleared for an approach", got)
+	}
+
+	ac.Nav.Approach.Cleared = true
+	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
+	if !ac.ReportEstablished {
+		t.Fatal("not waiting to report established")
+	}
+	s.checkReportEstablished(ac)
+	if len(s.PendingContacts) != 0 && len(s.PendingContacts[TCP(ac.ControllerFrequency)]) != 0 {
+		t.Error("reported established before the aircraft was")
+	}
+
+	ac.Nav.Approach.InterceptState = nav.OnApproachCourse
+	s.checkReportEstablished(ac)
+	s.State.SimTime = s.State.SimTime.Add(time.Second)
+	pt := s.NextPilotTransmission(E2ETCW())
+	if pt == nil || !strings.Contains(strings.ToLower(pt.Written), "established") {
+		t.Fatalf("next call %+v, want the report of being established", pt)
+	}
+	if ac.ReportEstablished {
+		t.Error("still waiting to report established after the report")
+	}
+}
+
+// TestSayApproachRequest checks that a pilot asks for an approach to a runway
+// in use, the same one each time, mostly an ILS or a visual, and a visual only
+// when the weather allows one.
+func TestSayApproachRequest(t *testing.T) {
+	s, _ := newCommandTestSim(t)
+	ap := s.State.Airports["KJFK"]
+	maps.Copy(ap.Approaches, map[string]*av.Approach{
+		"R22L": {Type: av.RNAVApproach, Runway: "22L", FullName: "RNAV Runway 22L"},
+		"V22L": {Type: av.VORApproach, Runway: "22L", FullName: "VOR Runway 22L"},
+		"I4R":  {Type: av.ILSApproach, Runway: "4R", FullName: "ILS Runway 4R"},
+	})
+	s.State.ArrivalRunways = []ArrivalRunway{{Airport: "KJFK", Runway: "22L"}}
+
+	requests := func() map[string]int {
+		counts := make(map[string]int)
+		for i := range 300 {
+			ac := MakeTestAircraft(av.ADSBCallsign(fmt.Sprintf("AAL%d", i)), "22L")
+			if r := s.requestedApproach(ac); r != s.requestedApproach(ac) {
+				t.Fatalf("%s asked for %q, then for something else", ac.ADSBCallsign, r)
+			} else {
+				counts[r]++
+			}
+		}
+		return counts
+	}
+
+	counts := requests()
+	if counts["ILS Runway 4R"] > 0 || counts[""] > 0 {
+		t.Errorf("requests %v include an approach to a runway not in use", counts)
+	}
+	preferred := counts["ILS Runway 22L"] + counts["Visual Approach Runway 22L"]
+	if preferred < 2*counts["RNAV Runway 22L"] || counts["RNAV Runway 22L"] < counts["VOR Runway 22L"] {
+		t.Errorf("requests %v, want mostly the ILS or the visual, then the RNAV", counts)
+	}
+
+	s.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC004"}
+	if counts := requests(); counts["Visual Approach Runway 22L"] > 0 {
+		t.Errorf("requests %v include a visual in IMC", counts)
 	}
 }

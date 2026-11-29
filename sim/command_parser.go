@@ -1022,6 +1022,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.ResumeSTAR(tcw, callsign, delayReduction)
 		} else if command == "RST" {
 			return s.RadarServicesTerminated(tcw, callsign, delayReduction)
+		} else if command == "REPEST" {
+			return s.ReportEstablished(tcw, callsign)
 		} else if command == "ROGER" {
 			return s.Acknowledge(tcw, callsign)
 		} else if command == "RP" {
@@ -1106,6 +1108,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.SayHeading(tcw, callsign)
 		} else if command == "SA" {
 			return s.SayAltitude(tcw, callsign)
+		} else if command == "SAYAPP" {
+			return s.SayApproachRequest(tcw, callsign)
 		} else if what, ok := strings.CutPrefix(command, "SAYAGAIN/"); ok {
 			return sayAgainIntent(what)
 		} else if speedStr, untilStr, ok := strings.Cut(command[1:], "/U"); ok {

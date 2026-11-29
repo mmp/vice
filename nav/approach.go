@@ -719,12 +719,12 @@ func (nav *Nav) checkEarlyApproachRequest(currentWp *av.Waypoint) {
 	}
 }
 
-// establishedOnApproach reports whether the aircraft, cleared for an
+// EstablishedOnApproach reports whether the aircraft, cleared for an
 // approach, is established on it, so that the approach's altitudes replace
 // the one it was assigned: it has passed one of the approach's fixes or is
 // on its course, and is not on a vector. A visual approach is flown on the
 // pilot's own navigation from the clearance.
-func (nav *Nav) establishedOnApproach() bool {
+func (nav *Nav) EstablishedOnApproach() bool {
 	if !nav.Approach.Cleared {
 		return false
 	}

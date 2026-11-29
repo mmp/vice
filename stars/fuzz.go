@@ -1195,6 +1195,8 @@ func generateOneAircraftCommand(r *rand.Rand, ctx *GeneratorContext) string {
 		{2, func(r *rand.Rand, ctx *GeneratorContext) string { return "VFR/A" }}, // discretion
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "UP" }},
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "ROGER" }},
+		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "SAYAPP" }},
+		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "REPEST" }},
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "ERSTAR" }},
 	}
 

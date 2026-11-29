@@ -29,6 +29,8 @@ var categoryRules = []categoryRule{
 	{match: func(cmd string) bool { return cmd == "CWT" }, category: "wake"},
 	{match: func(cmd string) bool { return cmd == "AP" || strings.HasPrefix(cmd, "AP/") }, category: "advisory"},
 	{match: func(cmd string) bool { return cmd == "RP" || strings.HasPrefix(cmd, "RP/") }, category: "reporting_point"},
+	// SAYAPP would read as an S-speed.
+	{match: func(cmd string) bool { return cmd == "SAYAPP" }, category: ""},
 	{match: func(cmd string) bool { return strings.HasPrefix(cmd, "VFR/A") && cmd != "VFR/A" }, category: "altitude"},
 	{match: func(cmd string) bool { return cmd == "POC" }, category: "navigation"},
 	// Joining an airway (JV1) or resuming a SID or STAR from a heading

@@ -289,6 +289,8 @@ func (p *phraseology) defineApproachRules() {
 		return "SAYAGAIN/APPROACH"
 	}).in(categoryApproachClearance).scaled(incompleteScale).incomplete = true
 	p.command("cancel [approach] clearance", func(captured) string { return "CAC" })
+	p.command("say [your] approach request|preference", func(captured) string { return "SAYAPP" })
+	p.command("report established [on] [the] [localizer|final] [approach] [course]", func(captured) string { return "REPEST" })
 	p.remark(kindCommand, "standby [for] [the] approach")
 
 	// An approach named with no verb: the clearance for the approach the

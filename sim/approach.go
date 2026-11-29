@@ -6,6 +6,7 @@ package sim
 
 import (
 	"cmp"
+	"hash/fnv"
 	"maps"
 	"slices"
 	"strings"
@@ -14,6 +15,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
+	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 )
@@ -466,6 +468,111 @@ func (s *Sim) refuseChartedVisualClearance(ac *Aircraft, approach string) speech
 		return speech.MakeUnableIntent("unable, {rp} not in sight", rp.Name())
 	}
 	return speech.MakeUnableIntent("unable, we don't have the field in sight")
+}
+
+// SayApproachRequest has an IFR arrival say which approach it would like.
+func (s *Sim) SayApproachRequest(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			if ac.FlightRules != av.FlightRulesIFR {
+				return speech.MakeUnableIntent("unable. We're VFR")
+			}
+			if !ac.IsArrival() {
+				return notLandingHere
+			}
+			return speech.ApproachRequestIntent{Approach: s.requestedApproach(ac)}
+		})
+}
+
+// requestedApproach returns the full name of the approach a pilot asks
+// for: one to a runway in use for arrivals, or a visual approach to one if
+// the weather allows it. Pilots mostly ask for an ILS or a visual, less
+// often for an RNAV, and rarely for anything else. A pilot asked again
+// asks for the same approach. It returns "" if there is none.
+func (s *Sim) requestedApproach(ac *Aircraft) string {
+	ap := s.State.Airports[ac.ArrivalAirport]
+	if ap == nil {
+		return ""
+	}
+	weight := func(t av.ApproachType) int {
+		switch t {
+		case av.ILSApproach, av.VisualApproach, av.ChartedVisualApproach:
+			return 6
+		case av.RNAVApproach:
+			return 3
+		default:
+			return 1
+		}
+	}
+	type option struct {
+		name   string
+		weight int
+	}
+	var options []option
+	vmc := s.airportIsVMC(ac.ArrivalAirport)
+	runways := make(map[string]bool)
+	for _, ar := range s.State.ArrivalRunways {
+		if rwy := ar.Runway.Base(); ar.Airport == ac.ArrivalAirport && !runways[rwy] {
+			runways[rwy] = true
+			if vmc {
+				options = append(options, option{"Visual Approach Runway " + rwy, weight(av.VisualApproach)})
+			}
+		}
+	}
+	for _, id := range slices.Sorted(maps.Keys(ap.Approaches)) {
+		appr := ap.Approaches[id]
+		if runways[appr.Runway] && (vmc || appr.Type != av.ChartedVisualApproach) {
+			options = append(options, option{appr.FullName, weight(appr.Type)})
+		}
+	}
+	slices.SortStableFunc(options, func(a, b option) int { return strings.Compare(a.name, b.name) })
+
+	h := fnv.New64a()
+	h.Write([]byte(ac.ADSBCallsign))
+	o, _ := rand.SampleWeighted(rand.New(h.Sum64()), options, func(o option) int { return o.weight })
+	return o.name
+}
+
+// ReportEstablished asks the pilot of an aircraft cleared for an approach
+// to report established on it. One that already is reports so at once.
+func (s *Sim) ReportEstablished(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			if !ac.Nav.Approach.EffectivelyCleared() {
+				return speech.MakeUnableIntent("we're not cleared for an approach")
+			}
+			if ac.Nav.EstablishedOnApproach() {
+				return ac.establishedReport()
+			}
+			ac.ReportEstablished = true
+			return speech.EstablishedIntent{}
+		})
+}
+
+// establishedReport is a pilot's report that they are established on the
+// approach they are cleared for.
+func (ac *Aircraft) establishedReport() speech.EstablishedIntent {
+	e := speech.EstablishedIntent{Established: true}
+	if appr := ac.Nav.Approach.Assigned; appr != nil {
+		e.Localizer = appr.Type.HasLocalizer()
+		e.Final = appr.Type != av.VisualApproach && appr.Type != av.ChartedVisualApproach
+	}
+	return e
+}
+
+// checkReportEstablished has a pilot who was asked to report established
+// call the controller once they are. A cancelled clearance cancels the
+// request.
+func (s *Sim) checkReportEstablished(ac *Aircraft) {
+	if !ac.ReportEstablished {
+		return
+	}
+	if !ac.Nav.Approach.EffectivelyCleared() {
+		ac.ReportEstablished = false
+	} else if ac.Nav.EstablishedOnApproach() {
+		ac.ReportEstablished = false
+		s.enqueuePilotTransmission(ac.ADSBCallsign, TCP(ac.ControllerFrequency), PendingTransmissionEstablished)
+	}
 }
 
 func (s *Sim) InterceptApproach(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {

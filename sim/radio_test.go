@@ -995,9 +995,10 @@ func TestPublishingPilotTransmissionsLeavesSimRandAlone(t *testing.T) {
 		PendingTransmissionRequestTowerSwitch:               func(ac *Aircraft) { ac.Nav.Approach.Cleared = true },
 		PendingTransmissionReportingPointInSight:            sighted,
 		PendingTransmissionSpontaneousReportingPointInSight: sighted,
+		PendingTransmissionEstablished:                      func(ac *Aircraft) { ac.Nav.Approach.Cleared = true },
 	}
 
-	for ty := PendingTransmissionDeparture; ty <= PendingTransmissionSpontaneousReportingPointInSight; ty++ {
+	for ty := PendingTransmissionDeparture; ty <= PendingTransmissionEstablished; ty++ {
 		s := NewTestSim(testLogger())
 		ac := MakeTestAircraft("AAL123", "22L")
 		ac.DepartureAirport = "KJFK"

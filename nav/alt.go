@@ -64,7 +64,7 @@ const vfrDescentRate = 500
 // the altitude it is already flying is only restated and changes nothing.
 func (nav *Nav) AssignAltitude(alt float32, afterSpeed bool, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("AssignAltitude", alt, afterSpeed, simTime, delayReduction)()
-	return nav.assignAltitude(alt, afterSpeed, nav.establishedOnApproach(), simTime, delayReduction)
+	return nav.assignAltitude(alt, afterSpeed, nav.EstablishedOnApproach(), simTime, delayReduction)
 }
 
 // AssignAltitudeBeforeClearance assigns an altitude given in the same
@@ -319,7 +319,7 @@ func (nav *Nav) MaintainVFR(alt float32, atOrBelow bool, simTime Time, delayRedu
 		nav.clearFixAltitudes()
 		nav.Altitude = Altitude{Cleared: &ClearedAltitude{Altitude: alt}}
 	default:
-		nav.assignAltitude(alt, false, nav.establishedOnApproach(), simTime, delayReduction)
+		nav.assignAltitude(alt, false, nav.EstablishedOnApproach(), simTime, delayReduction)
 	}
 	return speech.VFRIntent{Altitude: alt, AtOrBelow: atOrBelow}
 }
@@ -390,7 +390,7 @@ func (nav *Nav) activatePendingAltitude(simTime Time) {
 	// An altitude given with the clearance of an approach the aircraft is
 	// established on gives way to the approach's altitudes, as one given
 	// before it did when the aircraft became established.
-	if nav.establishedOnApproach() {
+	if nav.EstablishedOnApproach() {
 		nav.clearAltitudeForApproach()
 	}
 }

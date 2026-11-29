@@ -171,6 +171,11 @@ type Aircraft struct {
 	// field is in sight. Set to zero after the check (requested or given up) to prevent retries.
 	VisualApproachRequestDistance float32
 
+	// ReportEstablished is set when the controller asked the pilot to report
+	// established on the approach they are cleared for; the pilot reports
+	// once they are.
+	ReportEstablished bool
+
 	TouchAndGosRemaining int // >0 means pattern aircraft; decremented each lap
 
 	// HoldingSince is when a VFR arrival started orbiting to wait for a slot

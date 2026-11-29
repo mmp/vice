@@ -523,6 +523,8 @@ var secondaryAcCommands = [][3]string{
 	{"*A_fix*/C_alt", `"After _fix_, climb and maintain _alt_."`, "*AROSLY/C50*"},
 	{"*A_fix*/D_alt", `"After _fix_, descend and maintain _alt_."`, "*AROSLY/D30*"},
 	{"*CAC*", `"Cancel approach clearance".`, "*CAC*"},
+	{"*SAYAPP*", `"Say approach request."`, "*SAYAPP*"},
+	{"*REPEST*", `"Report established": the pilot calls once established on the approach.`, "*REPEST*"},
 	{"*CSI_appr", `"Cleared straight-in _appr_ approach."`, "*CSII6*"},
 	{"*I*", `"Intercept the localizer."`, "*I*"},
 	{"*CVA_rwy*", `"Cleared visual approach runway _rwy_." Requires field in sight, visual request, or traffic in sight.`, "*CVA13L*"},

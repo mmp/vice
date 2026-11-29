@@ -1139,6 +1139,20 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>CAC</code></td>
                   </tr>
                   <tr>
+                    <td><code>SAYAPP</code></td>
+                    <td>"Say approach request." An IFR arrival names the approach it would like. It picks one of the
+                    approaches to a runway in use for arrivals, or a visual approach if the weather allows one.
+                    Most pilots ask for an ILS or a visual approach, fewer for an RNAV approach, and few for the others.</td>
+                    <td><code>SAYAPP</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>REPEST</code></td>
+                    <td>"Report established." An aircraft that is cleared for an approach calls
+                    "established" when it is established on the approach, or at once if it already is.
+                    An aircraft that is not cleared for an approach says so.</td>
+                    <td><code>REPEST</code></td>
+                  </tr>
+                  <tr>
                     <td><code>CSI<var>approach</var></code></td>
                     <td>Clears the aircraft "straight in" for the specified approach.
                       (This command is only useful for approaches that include procedure turns.)
@@ -1719,6 +1733,16 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <tr><td>Cancel Approach</td>
                   <td>
                     <i>Cancel approach clearance</i>
+                  </td>
+                </tr>
+                <tr><td>Say Approach Request</td>
+                  <td>
+                    <i>Say approach request</i>
+                  </td>
+                </tr>
+                <tr><td>Report Established</td>
+                  <td>
+                    <i>Report established</i> / <i>Report established on the localizer</i>
                   </td>
                 </tr>
                 <tr><td>Cleared Visual Approach</td>

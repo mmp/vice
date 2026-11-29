@@ -1076,6 +1076,47 @@ func (RogerIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	rt.Add("roger")
 }
 
+// ApproachRequestIntent is a pilot's answer to "say approach request":
+// the full name of the approach they would like, or "" if they have no
+// preference.
+type ApproachRequestIntent struct {
+	Approach string
+}
+
+func (a ApproachRequestIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	if a.Approach == "" {
+		rt.Add("[no preference|whatever you've got]")
+		return
+	}
+	suffix := " approach"
+	if strings.Contains(strings.ToLower(a.Approach), "approach") {
+		suffix = ""
+	}
+	rt.Add("[we'd like the|requesting the|we'll take the] {appr}"+suffix, a.Approach)
+}
+
+// EstablishedIntent is a pilot's response to "report established", or
+// their report once they are: Localizer says whether the approach has
+// one, and Final whether it has a final approach course to name.
+type EstablishedIntent struct {
+	Established bool
+	Localizer   bool
+	Final       bool
+}
+
+func (e EstablishedIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	switch {
+	case !e.Established:
+		rt.Add("[wilco|will report established|we'll report established]")
+	case e.Localizer:
+		rt.Add("[established|established on the localizer]")
+	case e.Final:
+		rt.Add("[established|established on the final approach course]")
+	default:
+		rt.Add("established")
+	}
+}
+
 // CautionWakeTurbulenceIntent represents a pilot's acknowledgment of a wake turbulence advisory.
 type CautionWakeTurbulenceIntent struct{}
 

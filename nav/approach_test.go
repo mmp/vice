@@ -3425,7 +3425,7 @@ func TestApproachEstablishment(t *testing.T) {
 	t.Run("ArrivalFixDoesNotEstablish", func(t *testing.T) {
 		f := cleared(t, 9000)
 		nextFix(f, "HAUPT")
-		if f.nav.establishedOnApproach() {
+		if f.nav.EstablishedOnApproach() {
 			t.Error("passing HIRBO, a fix of the arrival, established the aircraft")
 		}
 		if a := f.nav.Altitude.Assigned; a == nil || *a != 9000 {
@@ -3434,7 +3434,7 @@ func TestApproachEstablishment(t *testing.T) {
 		f.AssertAltitudeNear(9000, 1)
 
 		nextFix(f, "LEFER")
-		if !f.nav.establishedOnApproach() {
+		if !f.nav.EstablishedOnApproach() {
 			t.Error("passing HAUPT did not establish the aircraft")
 		}
 		if f.nav.Altitude.Assigned != nil {
@@ -3451,7 +3451,7 @@ func TestApproachEstablishment(t *testing.T) {
 			t.Error("expected the clearance to stand")
 		}
 		f.StepUntil("down to 8000", func() bool { return f.nav.FlightState.Altitude <= 8000 })
-		if f.nav.establishedOnApproach() {
+		if f.nav.EstablishedOnApproach() {
 			t.Fatal("the aircraft was established before it got down to 8000")
 		}
 		f.Step(5)
@@ -3550,7 +3550,7 @@ func TestVisualApproachEstablishedAtClearance(t *testing.T) {
 		f := visual(t, 6000)
 		f.nav.AssignAltitude(4000, false, f.simTime, 5*time.Second)
 		clearVisual(f)
-		if !f.nav.establishedOnApproach() {
+		if !f.nav.EstablishedOnApproach() {
 			t.Fatal("a visual should be established at its clearance")
 		}
 		if f.nav.Altitude.ActivateAt.IsZero() {
@@ -3636,7 +3636,7 @@ func TestApproachClearanceExits(t *testing.T) {
 			t.Error("a cancel should leave the aircraft past the approach's fixes")
 		}
 		f.ClearedApproach("I22L")
-		if !f.nav.establishedOnApproach() {
+		if !f.nav.EstablishedOnApproach() {
 			t.Error("cleared again on the approach's route, the aircraft should be established")
 		}
 		if f.nav.Approach.PassedFAF {

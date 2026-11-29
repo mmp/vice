@@ -131,6 +131,7 @@ const (
 	PendingTransmissionRequestTowerSwitch                                              // Pilot is close in on the approach without being sent to tower
 	PendingTransmissionReportingPointInSight                                           // Delayed reporting point "in sight" after "looking"
 	PendingTransmissionSpontaneousReportingPointInSight                                // Unprompted reporting point "in sight"
+	PendingTransmissionEstablished                                                     // "Established" on the approach, as the controller asked
 )
 
 // FutureFrequencyChange represents a pilot switching to a new frequency.
@@ -257,6 +258,9 @@ func (s *Sim) contactApplies(pc PendingContact) bool {
 
 	case PendingTransmissionReportingPointInSight:
 		return ac.SightedReportingPoint != nil
+
+	case PendingTransmissionEstablished:
+		return ac.Nav.Approach.Cleared
 
 	case PendingTransmissionSpontaneousReportingPointInSight:
 		return ac.SightedReportingPoint != nil && !ac.Nav.Approach.EffectivelyCleared()
@@ -863,6 +867,10 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 		t := *pc.PrebuiltTransmission
 		t.Type = speech.RadioTransmissionUnexpected // Mark as urgent for display
 		rt = &t
+
+	case PendingTransmissionEstablished:
+		rt = &speech.RadioTransmission{Type: speech.RadioTransmissionContact}
+		ac.establishedReport().Render(rt, r)
 
 	case PendingTransmissionRequestVisual:
 		runway := ""

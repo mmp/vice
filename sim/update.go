@@ -724,6 +724,7 @@ func (s *Sim) updateState() {
 			// currently visible.
 			s.checkSpontaneousVisualRequest(ac)
 			s.checkSpontaneousReportingPoint(ac)
+			s.checkReportEstablished(ac)
 		}
 
 		s.possiblyRequestFlightFollowing()
