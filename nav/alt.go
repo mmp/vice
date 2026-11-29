@@ -288,9 +288,11 @@ func (nav *Nav) setRate(rate RateQualifier, throughAlt *float32, direction speec
 	}
 }
 
+// AltitudeOurDiscretion lifts the controller's limits on the altitude of a
+// VFR aircraft: an assigned altitude or a ceiling below its cruise.
 func (nav *Nav) AltitudeOurDiscretion() speech.CommandIntent {
 	defer nav.record("AltitudeOurDiscretion")()
-	if nav.Altitude.Assigned == nil {
+	if c := nav.Altitude.Cleared; nav.Altitude.Assigned == nil && (c == nil || c.Altitude >= nav.FinalAltitude) {
 		return speech.MakeUnableIntent("unable. You never assigned us an altitude...")
 	}
 
@@ -300,6 +302,26 @@ func (nav *Nav) AltitudeOurDiscretion() speech.CommandIntent {
 	}
 
 	return speech.NavigationIntent{Type: speech.NavAltitudeDiscretion}
+}
+
+// MaintainVFR has a VFR aircraft maintain VFR, at alt if it is non-zero:
+// exactly, or if atOrBelow, anywhere up to it. A ceiling is kept as the
+// cleared altitude, so the pilot climbs no higher than it or their cruise
+// altitude and descends to it if they are above it.
+func (nav *Nav) MaintainVFR(alt float32, atOrBelow bool, simTime Time, delayReduction time.Duration) speech.CommandIntent {
+	defer nav.record("MaintainVFR", alt, atOrBelow, simTime, delayReduction)()
+	if alt > nav.Perf.Ceiling {
+		return speech.MakeUnableIntent("unable. That altitude is above our ceiling.")
+	}
+	switch {
+	case alt == 0:
+	case atOrBelow:
+		nav.clearFixAltitudes()
+		nav.Altitude = Altitude{Cleared: &ClearedAltitude{Altitude: alt}}
+	default:
+		nav.assignAltitude(alt, false, nav.establishedOnApproach(), simTime, delayReduction)
+	}
+	return speech.VFRIntent{Altitude: alt, AtOrBelow: atOrBelow}
 }
 
 // climbToCruise sends the aircraft up to the given cruise altitude. A

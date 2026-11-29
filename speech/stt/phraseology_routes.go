@@ -89,6 +89,8 @@ func (p *phraseology) defineRouteRules() {
 	p.command("expect [to] rejoin|resume [the] {star} [arrival] [at {fix}]", expectResume("ERSTAR", 1))
 	p.command("expect [to] rejoin|resume [the] {sid} [departure] [at {fix}]", expectResume("ERSID", 1))
 
+	p.command("proceed|proceeding on course", func(captured) string { return "POC" }).in(categoryRoute)
+
 	// Crossing restrictions. An altitude can be exact, a floor or a
 	// ceiling, and a speed can come with it in either order.
 	p.define("crossing_altitude", "[at] [and] [maintain] {altitude}", func(c captured) any { return fmt.Sprintf("A%d", c.int(0)) })

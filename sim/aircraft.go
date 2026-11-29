@@ -776,6 +776,19 @@ func (ac *Aircraft) AltitudeOurDiscretion() speech.CommandIntent {
 	}
 }
 
+// MaintainVFR has a VFR aircraft maintain VFR, at alt feet if it is
+// non-zero, or at or below it if atOrBelow.
+func (ac *Aircraft) MaintainVFR(alt int, atOrBelow bool, simTime Time, delayReduction time.Duration) speech.CommandIntent {
+	if ac.FlightRules == av.FlightRulesIFR {
+		return speech.MakeUnableIntent("unable. We're IFR")
+	}
+	return ac.Nav.MaintainVFR(float32(alt), atOrBelow, simTime.NavTime(), delayReduction)
+}
+
+func (ac *Aircraft) ProceedOnCourse() speech.CommandIntent {
+	return ac.Nav.ProceedOnCourse()
+}
+
 func (ac *Aircraft) ContactTower(lg *log.Logger, freq av.Frequency) (speech.CommandIntent, bool) {
 	if ac.GotContactTower {
 		// No response; they're not on our frequency any more.

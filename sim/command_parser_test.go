@@ -138,6 +138,7 @@ func TestParseControlCommand(t *testing.T) {
 		{"ERSTAR", plainCommand, unable},
 		{"ERSTAR/ROSLY", plainCommand, unable},
 		{"ERSID/ROSLY", plainCommand, unable},
+		{"POC", plainCommand, navigate},
 
 		// Altitudes
 		{"C170", altitudeAssignment, altitude},
@@ -146,7 +147,10 @@ func TestParseControlCommand(t *testing.T) {
 		{"TC170", plainCommand, altitude},
 		{"TD20", plainCommand, altitude},
 		{"TA120", plainCommand, altitude},
-		{"A", plainCommand, unable},
+		{"VFR", plainCommand, "speech.VFRIntent"},
+		{"VFR/A45", plainCommand, "speech.VFRIntent"},
+		{"VFR/A45-", plainCommand, "speech.VFRIntent"},
+		{"VFR/A", plainCommand, unable},
 		{"ED", plainCommand, unable},
 		{"ED50", plainCommand, unable},
 		{"EC", plainCommand, unable},
@@ -294,6 +298,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"H-5", "H+20", "L-5", "R-5D", "T-5L", "TC-50", "DROSLY/H-180", "CCAMRN/A-10+",
 		"CDME10/A-30+", "S180--5", "M-7", "TRAFFIC/1/5/-30",
 		"ERSTAR/",
+		"VFR/", "VFR/AX", "VFR/A45+", "VFR/A0", "VFR/A-45", "VFRX", "POCX", "P",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {
 			t.Errorf("%q: got error %v, want %v", command, err, ErrInvalidCommandSyntax)
@@ -447,11 +452,15 @@ func TestClearanceWithoutExpect(t *testing.T) {
 // whose readback differs from that of the commands they run.
 func TestInstructionReadbacks(t *testing.T) {
 	for command, want := range map[string][]string{
+		"VFR":         {"vfr"},
+		"VFR/A45":     {"vfr at", "five hundred"},
+		"VFR/A45-":    {"vfr at or below", "five hundred"},
+		"POC":         {"on course"},
 		"EXPDIRROSLY": {"direct ros"},
 	} {
 		s, callsign := newCommandTestSim(t)
 		res := s.RunControlCommands(E2ETCW(), callsign, command, 0, 0, "", false)
-		got := strings.ToLower(res.ReadbackSpokenText)
+		got := strings.ReplaceAll(strings.ToLower(res.ReadbackSpokenText), "5 hundred", "five hundred")
 		for _, w := range want {
 			if res.Error != nil || !strings.Contains(got, w) {
 				t.Errorf("%s: read back %q (%v), want it to include %q", command, got, res.Error, w)

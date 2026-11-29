@@ -1508,6 +1508,78 @@ func TestVFRCommands(t *testing.T) {
 			},
 			expected: "N123AB RST",
 		},
+		{
+			name:       "maintain VFR",
+			transcript: "Cessna 345 maintain VFR",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following", Altitude: 3500},
+			},
+			expected: "N345 VFR",
+		},
+		{
+			name:       "maintain VFR at altitude",
+			transcript: "Cessna 345 maintain VFR at four thousand five hundred",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following", Altitude: 3500},
+			},
+			expected: "N345 VFR/A45",
+		},
+		{
+			name:       "VFR at altitude",
+			transcript: "Cessna 345 VFR at four thousand five hundred",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following", Altitude: 3500},
+			},
+			expected: "N345 VFR/A45",
+		},
+		{
+			name:       "maintain VFR at or below",
+			transcript: "Cessna 345 maintain VFR at or below four thousand five hundred",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following", Altitude: 3500},
+			},
+			expected: "N345 VFR/A45-",
+		},
+		{
+			name:       "VFR altitude your discretion",
+			transcript: "Cessna 345 VFR altitude your discretion",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following", Altitude: 3500},
+			},
+			expected: "N345 VFR/A",
+		},
+		{
+			name:       "maintain VFR altitude your discretion",
+			transcript: "Cessna 345 maintain VFR altitude your discretion",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following", Altitude: 3500},
+			},
+			expected: "N345 VFR/A",
+		},
+		{
+			name:       "proceed on course",
+			transcript: "Cessna 345 radar contact proceed on course",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following", Altitude: 3500},
+			},
+			expected: "N345 POC",
+		},
+		{
+			name:       "proceed on course maintain VFR",
+			transcript: "Cessna 345 proceed on course maintain VFR",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following", Altitude: 3500},
+			},
+			expected: "N345 POC VFR",
+		},
+		{
+			name:       "traffic that is VFR is no instruction",
+			transcript: "Cessna 345 traffic eleven o'clock seven miles a VFR three thousand eight hundred",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following", Altitude: 3500},
+			},
+			expected: "N345 TRAFFIC/11/7/38",
+		},
 	}
 
 	provider := NewTranscriber(nil)

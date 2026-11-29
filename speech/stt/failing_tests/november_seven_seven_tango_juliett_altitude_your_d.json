@@ -16,7 +16,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 4070 Laptop GPU (7948MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "N777TJ",
-  "command": "A",
+  "command": "VFR/A",
   "reason": "maintain VFR is not a speed",
   "stt_aircraft": {
     "B E thirty-six eight two one": {

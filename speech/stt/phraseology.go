@@ -367,12 +367,23 @@ func (p *phraseology) defineAltitudeRules() {
 	p.command("good rate [down|up] [to] {altitude}", rateTo("GR", toAltitude))
 
 	p.command("say altitude", func(captured) string { return "SA" })
-	p.command("altitude [at] [your] discretion", func(c captured) string {
-		if c.d.aircraft.State != stateVFR {
+
+	// VFR aircraft.
+	p.command("[maintain] [vfr] altitude [at] [your] discretion", func(c captured) string {
+		if c.d.aircraft.State != stateVFR && !c.said("vfr") {
 			return ""
 		}
-		return "A"
+		return "VFR/A"
 	})
+	p.command("maintain vfr", func(captured) string { return "VFR" })
+	// An altitude after "VFR" with neither "maintain" nor "at" is that of
+	// VFR traffic: "traffic ... a VFR, three thousand eight hundred".
+	vfrAt := func(c captured) string { return fmt.Sprintf("VFR/A%d", c.int(0)) }
+	p.command("maintain vfr [at] {altitude}", vfrAt).in(categoryAltitude)
+	p.command("vfr at {altitude}", vfrAt).in(categoryAltitude)
+	p.command("[maintain] vfr at or below {altitude}", func(c captured) string {
+		return fmt.Sprintf("VFR/A%d-", c.int(0))
+	}).in(categoryAltitude)
 
 	p.defineProcedureRules()
 }

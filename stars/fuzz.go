@@ -1092,7 +1092,6 @@ func generateOneAircraftCommand(r *rand.Rand, ctx *GeneratorContext) string {
 
 	cmdTypes := []weightedCmd{
 		// Altitude
-		{2, func(r *rand.Rand, ctx *GeneratorContext) string { return "A" }}, // discretion
 		{6, func(r *rand.Rand, ctx *GeneratorContext) string { return fmt.Sprintf("A%d", r.IntRange(20, 410)) }},
 		{6, func(r *rand.Rand, ctx *GeneratorContext) string { return fmt.Sprintf("C%d", r.IntRange(20, 410)) }},
 		{6, func(r *rand.Rand, ctx *GeneratorContext) string { return fmt.Sprintf("D%d", r.IntRange(20, 410)) }},
@@ -1190,6 +1189,10 @@ func generateOneAircraftCommand(r *rand.Rand, ctx *GeneratorContext) string {
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "SH" }},
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "SA" }},
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "GA" }},
+		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "POC" }},
+		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "VFR" }},
+		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return fmt.Sprintf("VFR/A%d-", r.IntRange(20, 100)) }},
+		{2, func(r *rand.Rand, ctx *GeneratorContext) string { return "VFR/A" }}, // discretion
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "ERSTAR" }},
 	}
 

@@ -1216,9 +1216,28 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 </thead>
                 <tbody>
                   <tr>
-                    <td><code>A</code></td>
-                    <td>"Altitude your discretion, maintain VFR".</td>
-                    <td><code>A</code></td>
+                    <td><code>VFR</code></td>
+                    <td>"Maintain VFR". The aircraft continues as it was.</td>
+                    <td><code>VFR</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>VFR/A<var>alt</var></code>[<code>-</code>]</td>
+                    <td>"Maintain VFR at <i>alt</i>", which assigns the altitude, given in hundreds of feet.
+                    With <code>-</code>, "maintain VFR at or below <i>alt</i>": the aircraft descends to the altitude
+                    if it is above it and climbs no higher than it.</td>
+                    <td><code>VFR/A45</code>, <code>VFR/A45-</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>VFR/A</code></td>
+                    <td>"VFR, altitude your discretion". This removes an altitude given with <code>VFR/A<var>alt</var></code>
+                    or another altitude command.</td>
+                    <td><code>VFR/A</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>POC</code></td>
+                    <td>"Proceed on course". An aircraft on a heading goes back to its route, as for <code>RON</code>.
+                    An aircraft that is already on its route continues along it.</td>
+                    <td><code>POC</code></td>
                   </tr>
                   <tr>
                     <td><code>RON</code></td>
@@ -1354,8 +1373,8 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
               <tbody>
                 <tr><td>Assign Altitude</td>
                   <td>
-                    <i>Maintain (altitude)</i> /  <i>Descend and maintain (altitude)</i> /  <i>Climb and maintain (altitude)</i> / 
-                    <i>Altitude your discretion</i> (for VFRs).
+                    <i>Maintain (altitude)</i> /  <i>Descend and maintain (altitude)</i> /  <i>Climb and maintain (altitude)</i>.
+                    For VFR aircraft, see <a href="#spoken-vfr">below</a>.
                   </td>
                 </tr>
                 <tr><td>Altitude at Fix</td>
@@ -1750,6 +1769,21 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <tr><td>Resume Own Navigation</td>
                   <td>
                     <i>Resume own navigation</i>
+                  </td>
+                </tr>
+                <tr><td>Maintain VFR</td>
+                  <td>
+                    <i>Maintain VFR</i> / <i>Maintain VFR at (altitude)</i> / <i>Maintain VFR at or below (altitude)</i>
+                  </td>
+                </tr>
+                <tr><td>Altitude Discretion</td>
+                  <td>
+                    <i>Altitude your discretion</i> / <i>VFR altitude your discretion</i>
+                  </td>
+                </tr>
+                <tr><td>Proceed on Course</td>
+                  <td>
+                    <i>Proceed on course</i>
                   </td>
                 </tr>
                 <tr><td>Radar Services Terminated</td>

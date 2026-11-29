@@ -296,6 +296,27 @@ func TestExpectToResume(t *testing.T) {
 	}
 }
 
+// Proceeding on course takes an aircraft on a heading back to its route and
+// leaves one on its route alone.
+func TestProceedOnCourse(t *testing.T) {
+	f, headingTo, _ := joinFlight(t, "QQS QQB QQC QQD", false)
+	f.AfterTicks(1, func(f *FlightTest) {
+		route := slices.Clone(f.nav.Waypoints)
+		assertNotUnable(t, f.nav.ProceedOnCourse())
+		if !slices.EqualFunc(route, f.nav.Waypoints, func(a, b av.Waypoint) bool { return a.Fix == b.Fix }) {
+			t.Errorf("route changed from %v to %v", route, f.nav.Waypoints)
+		}
+		f.AssignHeading(int(headingTo(5, 5)), av.TurnClosest)
+	})
+	f.AfterTicks(30, func(f *FlightTest) {
+		assertNotUnable(t, f.nav.ProceedOnCourse())
+		if _, ok := f.nav.AssignedHeading(); ok {
+			t.Error("still on a heading after proceeding on course")
+		}
+	})
+	f.Run()
+}
+
 // A departure's SID is joined the same way; a route with none of it has
 // nothing to resume.
 func TestResumeSID(t *testing.T) {

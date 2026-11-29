@@ -690,6 +690,11 @@ func compose(cmds []string, ac *Aircraft) []string {
 	if len(cmds) > 1 {
 		cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == approvedMarker })
 	}
+	// "Maintain VFR" says nothing next to an instruction that tells the
+	// pilot how to.
+	if slices.ContainsFunc(cmds, func(cmd string) bool { return strings.HasPrefix(cmd, "VFR/") }) {
+		cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == "VFR" })
+	}
 
 	// A command said twice, whether restated by the controller or repeated
 	// by the recognizer, is carried out once.

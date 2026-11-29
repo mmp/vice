@@ -293,7 +293,24 @@ func (nav *Nav) ResumeOwnNavigation() speech.CommandIntent {
 		// This is a weird response but keeping the original behavior
 		return speech.MakeUnableIntent("unable. I don't think you ever put us on a heading...")
 	}
+	nav.rejoinRoute()
+	return speech.NavigationIntent{Type: speech.NavResumeOwnNav}
+}
 
+// ProceedOnCourse has the aircraft continue along its route. One that is
+// flying a heading, or about to, rejoins the route as it does to resume own
+// navigation; one that is already on its route carries on.
+func (nav *Nav) ProceedOnCourse() speech.CommandIntent {
+	defer nav.record("ProceedOnCourse")()
+	if _, ok := nav.AssignedHeading(); ok {
+		nav.rejoinRoute()
+	}
+	return speech.NavigationIntent{Type: speech.NavProceedOnCourse}
+}
+
+// rejoinRoute takes the aircraft off its heading and sends it to the end
+// of the route segment it is closest to.
+func (nav *Nav) rejoinRoute() {
 	nav.Heading = Heading{}
 	nav.Waypoints = nav.AssignedWaypoints() // just take any deferred ones immediately.
 	nav.DeferredNavHeading = nil
@@ -320,7 +337,6 @@ func (nav *Nav) ResumeOwnNavigation() speech.CommandIntent {
 		}
 		nav.Waypoints = nav.Waypoints[startIdx:]
 	}
-	return speech.NavigationIntent{Type: speech.NavResumeOwnNav}
 }
 
 // GoAroundWithProcedure initiates a go-around with a defined procedure.

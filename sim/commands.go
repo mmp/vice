@@ -643,6 +643,23 @@ func (s *Sim) AltitudeOurDiscretion(tcw TCW, callsign av.ADSBCallsign) (speech.C
 		})
 }
 
+// MaintainVFR has a VFR aircraft maintain VFR, at alt feet if it is non-zero,
+// or at or below it if atOrBelow.
+func (s *Sim) MaintainVFR(tcw TCW, callsign av.ADSBCallsign, alt int, atOrBelow bool,
+	delayReduction time.Duration) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.MaintainVFR(alt, atOrBelow, s.State.SimTime, delayReduction)
+		})
+}
+
+func (s *Sim) ProceedOnCourse(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.ProceedOnCourse()
+		})
+}
+
 func (s *Sim) RadarServicesTerminated(tcw TCW, callsign av.ADSBCallsign, delayReduction time.Duration) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {

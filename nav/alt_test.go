@@ -2407,3 +2407,31 @@ func TestVFRHeldUnderShelf(t *testing.T) {
 		})
 	}
 }
+
+// "Maintain VFR at or below" brings a VFR aircraft above the altitude down
+// to it; "altitude your discretion" then lets it go back to its cruise.
+func TestMaintainVFRAtOrBelow(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL DETGY HAUPT",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "C172",
+		InitialAltitude:  5500,
+		InitialSpeed:     110,
+	})
+	f.rules = av.FlightRulesVFR
+
+	assertUnable(t, f.nav.AltitudeOurDiscretion(), "never assigned")
+	intent := f.nav.MaintainVFR(4500, true, f.simTime, 0)
+	if v, ok := intent.(speech.VFRIntent); !ok || v.Altitude != 4500 || !v.AtOrBelow {
+		t.Fatalf("got %+v, want a readback of maintaining VFR at or below 4,500", intent)
+	}
+	f.StepUntil("descended to 4,500", func() bool { return f.nav.FlightState.Altitude < 4550 })
+	f.Step(60)
+	f.AssertAltitudeNear(4500, 50)
+
+	assertNotUnable(t, f.nav.AltitudeOurDiscretion())
+	if alt, _, _ := f.nav.TargetAltitude(); alt != 5500 {
+		t.Errorf("target altitude %.0f after altitude our discretion, want the cruise altitude, 5500", alt)
+	}
+}

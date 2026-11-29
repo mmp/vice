@@ -310,7 +310,7 @@ func TestPlausibility(t *testing.T) {
 		{"descend via except above", Aircraft{State: "arrival", Altitude: 12000},
 			"descend via the star except maintain one five thousand", "SAYAGAIN/ALTITUDE"},
 		{"altitude discretion for an arrival", Aircraft{State: "arrival"}, "altitude your discretion", "AGAIN"},
-		{"altitude discretion for VFR", Aircraft{State: "vfr flight following"}, "altitude your discretion", "A"},
+		{"altitude discretion for VFR", Aircraft{State: "vfr flight following"}, "altitude your discretion", "VFR/A"},
 		{"heading survives a bad descent", Aircraft{Altitude: 10000, State: "arrival"},
 			"turn left heading two seven zero descend and maintain one five thousand", "L270 SAYAGAIN/ALTITUDE"},
 		{"speed limit", Aircraft{State: "arrival", AircraftType: "B738"}, "do not exceed two five zero knots", "S250-"},

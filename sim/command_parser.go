@@ -452,6 +452,17 @@ func parseHeading(spec string) (hdg int, toJoin bool, err error) {
 	return
 }
 
+// parseVFRAltitude parses the altitude of a VFR/A command: hundreds of feet,
+// followed by "-" for "at or below". It returns the altitude in feet.
+func parseVFRAltitude(spec string) (alt int, atOrBelow bool, err error) {
+	spec, atOrBelow = strings.CutSuffix(spec, "-")
+	alt, err = parseNumber(spec)
+	if err != nil || alt < 1 || alt > 600 {
+		return 0, false, ErrInvalidCommandSyntax
+	}
+	return 100 * alt, atOrBelow, nil
+}
+
 // parseInterceptRadial parses the argument of an intercept-radial command,
 // "FIX/radial" or "FIX/radialO", and returns the fix, the radial, and whether
 // it is to be flown outbound. Inbound is the default.
@@ -689,9 +700,7 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 
 	switch command[0] {
 	case 'A':
-		if command == "A" {
-			return s.AltitudeOurDiscretion(tcw, callsign)
-		} else if command == "APPROVED" {
+		if command == "APPROVED" {
 			return s.ApproveVisualSeparation(tcw, callsign)
 		} else if command == "AGAIN" {
 			// AGAIN is handled specially in RunControlCommands for TTS synthesis
@@ -991,6 +1000,12 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 		}
 		return s.AssignSpeed(tcw, callsign, sr, false)
 
+	case 'P':
+		if command == "POC" {
+			return s.ProceedOnCourse(tcw, callsign)
+		}
+		return nil, ErrInvalidCommandSyntax
+
 	case 'R':
 		if command == "RON" {
 			return s.ResumeOwnNavigation(tcw, callsign)
@@ -1201,6 +1216,16 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 	case 'V':
 		if command == "VISSEP" {
 			return s.MaintainVisualSeparation(tcw, callsign)
+		} else if command == "VFR" {
+			return s.MaintainVFR(tcw, callsign, 0, false, delayReduction)
+		} else if command == "VFR/A" {
+			return s.AltitudeOurDiscretion(tcw, callsign)
+		} else if spec, ok := strings.CutPrefix(command, "VFR/A"); ok {
+			alt, atOrBelow, err := parseVFRAltitude(spec)
+			if err != nil {
+				return nil, err
+			}
+			return s.MaintainVFR(tcw, callsign, alt, atOrBelow, delayReduction)
 		}
 		return nil, ErrInvalidCommandSyntax
 

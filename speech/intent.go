@@ -603,6 +603,7 @@ const (
 	NavResumeSTAR
 	NavResumeOwnNav
 	NavAltitudeDiscretion
+	NavProceedOnCourse
 	NavExpectDirect
 	NavExpectResumeSID
 	NavExpectResumeSTAR
@@ -669,7 +670,9 @@ func (n NavigationIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	case NavResumeOwnNav:
 		rt.Add("[own navigation|resuming own navigation]")
 	case NavAltitudeDiscretion:
-		rt.Add("[altitude our discretion|altitude our discretion, maintain VFR]")
+		rt.Add("[altitude our discretion|VFR altitude our discretion|altitude our discretion, maintain VFR]")
+	case NavProceedOnCourse:
+		rt.Add("[on course|proceed on course|proceeding on course]")
 	case NavExpectDirect:
 		rt.Add("[expect direct|we'll expect direct|expecting direct] {fix}", n.Fix)
 	case NavExpectResumeSID:
@@ -1045,6 +1048,24 @@ type VisualSeparationIntent struct{}
 
 func (v VisualSeparationIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	rt.Add("[will maintain visual separation|we'll maintain visual separation|maintaining visual separation|visual separation]")
+}
+
+// VFRIntent is the readback of an instruction to maintain VFR, at an
+// altitude if Altitude is non-zero.
+type VFRIntent struct {
+	Altitude  float32
+	AtOrBelow bool
+}
+
+func (v VFRIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	switch {
+	case v.Altitude == 0:
+		rt.Add("[maintain VFR|maintaining VFR]")
+	case v.AtOrBelow:
+		rt.Add("[VFR at or below|maintain VFR at or below] {alt}", v.Altitude)
+	default:
+		rt.Add("[VFR at|maintain VFR at] {alt}", v.Altitude)
+	}
 }
 
 // CautionWakeTurbulenceIntent represents a pilot's acknowledgment of a wake turbulence advisory.

@@ -23,7 +23,7 @@ var keywordChecks = []struct {
 	{"climb", catIn("altitude", "crossing")},
 	{"speed", catIn("speed", "crossing")},
 	{"knots", catIn("speed", "crossing")},
-	{"maintain", anyOf(catIn("altitude", "speed", "crossing", "heading"), literal("VISSEP"))},
+	{"maintain", anyOf(catIn("altitude", "speed", "crossing", "heading"), literal("VISSEP", "VFR"))},
 	{"squawk", squawkOK},
 	{"ident", squawkOK},
 	{"direct", catIn("navigation", "cleared_approach", "expect_approach", "depart_heading")},
