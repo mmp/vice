@@ -2712,12 +2712,6 @@
         "I0R": {
           "cifp_id": "I20R"
         },
-        "VR": {
-          "full_name": "Visual Runway 20R",
-          "runway": "20R",
-          "type": "ChartedVisual",
-          "waypoints": ["SAGER/a4000+ SNAKE/a3400+ HUKEM/a2800+ LEMON/a2200+ DYERS/a1040"]
-        },
         "D0R": {
           "cifp_id": "X20R",
           "full_name": "LDA Runway 20R"
@@ -2731,12 +2725,6 @@
         "L2L": {
           "cifp_id": "B2L",
           "full_name": "Localizer Back Course Runway 2L"
-        },
-        "V2L": {
-          "full_name": "Visual Runway 2L",
-          "runway": "2L",
-          "type": "ChartedVisual",
-          "waypoints": ["MINOE/a3000 NEWPO/a1600 WUNAD/a560"]
         }
       },
       "departure_controller": "T4Y",

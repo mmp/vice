@@ -529,42 +529,6 @@
         },
         "I26": {
           "cifp_id": "I26"
-        },
-        "V7L": {
-          "full_name": "Visual Runway 7L",
-          "runway": "7L",
-          "type": "ChartedVisual",
-          "waypoints": ["FOWLE/a4000+/if ZINGA/faf/a2600 PURCH/a1620+"]
-        },
-        "V7R": {
-          "full_name": "Visual Runway 7R ",
-          "runway": "7R",
-          "type": "ChartedVisual",
-          "waypoints": ["TESLE/if/a7000+ FALGO/a6000+ CAGOR/a5000+ BALTE/a4000+ TOTIE/a3000/faf ALOGE/a1840+"]
-        },
-        "V08": {
-          "full_name": "Visual Runway 8",
-          "runway": "8",
-          "type": "ChartedVisual",
-          "waypoints": ["SARTE/a6000+ HIKID/a6000+ ILIKE/a5000+/if JAMIL/a4000+ WAZUP/faf/a3000+"]
-        },
-        "V5L": {
-          "full_name": "Visual Runway 25L",
-          "runway": "25L",
-          "type": "ChartedVisual",
-          "waypoints": ["BUDME/a5000+ HAMEK/a4000+/if GIPSE/a4000+ SCADE/faf/a3000+ KONTE/a2040+"]
-        },
-        "V5R": {
-          "full_name": "Visual Runway 25R",
-          "runway": "25R",
-          "type": "ChartedVisual",
-          "waypoints": ["UVIYO/a7000+/iaf TEYYI/a5000+/if ZAMEX/a4000+ UXCUN/a3000+/faf YASCU/a1860+"]
-        },
-        "V26": {
-          "full_name": "Visual Runway 26",
-          "runway": "26",
-          "type": "ChartedVisual",
-          "waypoints": ["CERUN/iaf/a7000+ ZEMOS/a6000+ TODRE/if/a5000+ JAGAL/a4000+ PRUNN/a3000+/faf DELSE/a1740+"]
         }
       },
       "departure_routes": {
@@ -2950,7 +2914,7 @@
           "initial_speed": 270,
           "aircraft": "jet",
           "scratchpad": "08",
-          "expect_approach": "V08",
+          "expect_approach": "VIS8",
           "airports": ["KPHX"],
           "airlines": {
             "KPHX": [
@@ -3039,7 +3003,7 @@
           "initial_speed": 250,
           "aircraft": "jet",
           "scratchpad": "26",
-          "expect_approach": "V26",
+          "expect_approach": "VIS26",
           "airports": ["KPHX"],
           "airlines": {
             "KPHX": [
@@ -3883,7 +3847,7 @@
           "initial_speed": 250,
           "aircraft": "jet",
           "scratchpad": "08",
-          "expect_approach": "V08",
+          "expect_approach": "VIS8",
           "airports": ["KPHX"],
           "airlines": {
             "KPHX": [
@@ -3969,7 +3933,7 @@
           "initial_speed": 250,
           "aircraft": "jet",
           "scratchpad": "26",
-          "expect_approach": "V26",
+          "expect_approach": "VIS26",
           "airports": ["KPHX"],
           "airlines": {
             "KPHX": [
@@ -4606,7 +4570,7 @@
           "initial_speed": 265,
           "aircraft": "jet",
           "scratchpad": "R",
-          "expect_approach": "V7R",
+          "expect_approach": "VIS7R",
           "airports": ["KPHX"],
           "airlines": {
             "KPHX": [
@@ -4671,7 +4635,7 @@
           "initial_speed": 250,
           "aircraft": "jet",
           "scratchpad": "L",
-          "expect_approach": "V5L",
+          "expect_approach": "VIS25L",
           "airports": ["KPHX"],
           "airlines": {
             "KPHX": [
@@ -5074,7 +5038,7 @@
           "initial_speed": 250,
           "aircraft": "jet",
           "scratchpad": "R",
-          "expect_approach": "V7R",
+          "expect_approach": "VIS7R",
           "airports": ["KPHX"],
           "airlines": {
             "KPHX": [
@@ -5157,7 +5121,7 @@
           "initial_speed": 250,
           "aircraft": "jet",
           "scratchpad": "L",
-          "expect_approach": "V5L",
+          "expect_approach": "VIS25L",
           "airports": ["KPHX"],
           "airlines": {
             "KPHX": [

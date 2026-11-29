@@ -1580,12 +1580,6 @@
         "L2L": {
           "cifp_id": "B2L",
           "full_name": "Localizer Back Course Runway 2L"
-        },
-        "V2L": {
-          "full_name": "Visual Runway 2L",
-          "runway": "2L",
-          "type": "ChartedVisual",
-          "waypoints": ["MINOE/a3000 NEWPO/a1600 WUNAD/a560"]
         }
       },
       "departure_controller": "T4Y",

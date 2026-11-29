@@ -39,11 +39,6 @@
         },
         "R27": {
           "cifp_id": "R27"
-        },
-        "V9T": {
-          "runway": "9",
-          "type": "Visual",
-          "waypoints": ["FONER/a2500/faf OPHAW/a1360"]
         }
       },
       "departure_routes": {

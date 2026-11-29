@@ -11,16 +11,6 @@
         },
         "R36": {
           "cifp_id": "R36"
-        },
-        "V18": {
-          "runway": "18",
-          "type": "Visual",
-          "waypoints": ["PEDEE/faf/a2000"]
-        },
-        "V36": {
-          "runway": "36",
-          "type": "Visual",
-          "waypoints": ["CHACA/faf/a2000"]
         }
       },
       "departure_routes": {
@@ -215,18 +205,6 @@
         },
         "R5": {
           "cifp_id": "R5"
-        },
-        "V5": {
-          "runway": "5",
-          "full_name": "Visual Approach Runway 5",
-          "type": "Visual",
-          "waypoints": ["ZULSY/faf/a2000"]
-        },
-        "V23": {
-          "runway": "23",
-          "full_name": "Visual Approach Runway 23",
-          "type": "Visual",
-          "waypoints": ["FIPEG/faf/a2000"]
         }
       },
       "departure_routes": {
