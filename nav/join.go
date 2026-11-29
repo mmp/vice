@@ -80,23 +80,39 @@ func (nav *Nav) JoinAirway(airway string, simTime Time, delayReduction time.Dura
 }
 
 // ResumeSID has the aircraft fly its assigned heading until it intercepts
-// its SID, then continue along it.
+// its SID, then continue along it; see resumeProcedure.
 func (nav *Nav) ResumeSID(sid string, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("ResumeSID", sid, simTime, delayReduction)()
 	if sid == "" {
 		return speech.MakeUnableIntent("unable. we're not on a SID")
 	}
-	return nav.joinFromAssignedHeading(RouteJoin{Kind: JoinSID, Name: sid}, simTime, delayReduction)
+	return nav.resumeProcedure(RouteJoin{Kind: JoinSID, Name: sid}, simTime, delayReduction)
 }
 
 // ResumeSTAR has the aircraft fly its assigned heading until it intercepts
-// its STAR, then continue along it.
+// its STAR, then continue along it; see resumeProcedure.
 func (nav *Nav) ResumeSTAR(star string, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("ResumeSTAR", star, simTime, delayReduction)()
 	if star == "" {
 		return speech.MakeUnableIntent("unable. we're not on a STAR")
 	}
-	return nav.joinFromAssignedHeading(RouteJoin{Kind: JoinSTAR, Name: star}, simTime, delayReduction)
+	return nav.resumeProcedure(RouteJoin{Kind: JoinSTAR, Name: star}, simTime, delayReduction)
+}
+
+// resumeProcedure makes the join to a SID or STAR from the aircraft's
+// assigned heading. An aircraft that has no heading to fly, as one just
+// sent direct to a fix of the procedure, is on its route already: it
+// resumes the procedure if its route ahead follows it (7110.65 5-6-2e).
+func (nav *Nav) resumeProcedure(join RouteJoin, simTime Time, delayReduction time.Duration) speech.CommandIntent {
+	if _, ok := nav.AssignedHeading(); ok {
+		return nav.joinFromAssignedHeading(join, simTime, delayReduction)
+	}
+	onLeg := procedureLeg(util.Select(join.Kind == JoinSID, av.Waypoint.OnSID, av.Waypoint.OnSTAR))
+	if len(joinableStretches(nav.AssignedWaypoints(), onLeg)) == 0 {
+		target, args := join.phrase()
+		return speech.MakeUnableIntent("unable. "+target+" isn't in our route", args...)
+	}
+	return join.intent()
 }
 
 // InterceptRadial has the aircraft fly its assigned heading, or its present

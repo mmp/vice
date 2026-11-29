@@ -74,7 +74,20 @@ func (p *phraseology) defineRouteRules() {
 	p.command("cleared direct [to] {unknown_word}", sayAgainFix).scaled(incompleteScale).incomplete = true
 
 	p.command("expect [to] [go] direct [to] {fix}", direct("EXPDIR"))
-	p.command("expect [to] rejoin|resume [the] arrival [at] {fix}", direct("EXPDIR"))
+	// "Expect to resume" the procedure after a vector (7110.65 5-6-2d).
+	// fix is the index of the value that holds the fix, if one was said.
+	expectResume := func(cmd string, fix int) func(c captured) string {
+		return func(c captured) string {
+			if c.has(fix) {
+				return cmd + "/" + c.str(fix)
+			}
+			return cmd
+		}
+	}
+	p.command("expect [to] rejoin|resume [the] arrival|star [at {fix}]", expectResume("ERSTAR", 0))
+	p.command("expect [to] rejoin|resume [the] sid [at {fix}]", expectResume("ERSID", 0))
+	p.command("expect [to] rejoin|resume [the] {star} [arrival] [at {fix}]", expectResume("ERSTAR", 1))
+	p.command("expect [to] rejoin|resume [the] {sid} [departure] [at {fix}]", expectResume("ERSID", 1))
 
 	// Crossing restrictions. An altitude can be exact, a floor or a
 	// ceiling, and a speed can come with it in either order.
@@ -141,10 +154,12 @@ func (p *phraseology) defineRouteRules() {
 	// vector (5-6-2).
 	p.orSayAgain(p.command("join|intercept [the] {airway} [airway]", func(c captured) string { return "J" + c.str(0) }).in(categoryRoute),
 		"AIRWAY")
-	p.command("resume|rejoin|join|intercept [the] {sid} [departure]", func(captured) string { return "RSID" }).in(categoryRoute)
-	p.command("resume|rejoin|join|intercept [the] {star} [arrival]", func(captured) string { return "RSTAR" }).in(categoryRoute)
-	p.command("resume|rejoin|join [the] sid", func(captured) string { return "RSID" }).in(categoryRoute)
-	p.command("resume|rejoin|join [the] star|arrival", func(captured) string { return "RSTAR" }).in(categoryRoute)
+	// Resuming the procedure goes with the heading or the direct-to that
+	// gets the aircraft back to it, so it is in no category.
+	p.command("resume|rejoin|join|intercept [the] {sid} [departure]", func(captured) string { return "RSID" })
+	p.command("resume|rejoin|join|intercept [the] {star} [arrival]", func(captured) string { return "RSTAR" })
+	p.command("resume|rejoin|join [the] sid", func(captured) string { return "RSID" })
+	p.command("resume|rejoin|join [the] star|arrival", func(captured) string { return "RSTAR" })
 	p.command("resume own navigation", func(captured) string { return "RON" }).in(categoryRoute)
 
 	// "Vectors to" something says why the vector is given (7110.65 5-6-2).

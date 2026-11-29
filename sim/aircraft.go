@@ -630,6 +630,12 @@ func (ac *Aircraft) ResumeSTAR(simTime Time, delayReduction time.Duration) speec
 	return ac.Nav.ResumeSTAR(ac.STAR, simTime.NavTime(), delayReduction)
 }
 
+// ExpectToResume tells the pilot to expect to resume their SID, if sid is
+// set, or else their STAR, at fix if it is given.
+func (ac *Aircraft) ExpectToResume(sid bool, fix string) speech.CommandIntent {
+	return ac.Nav.ExpectToResume(util.Select(sid, ac.SID, ac.STAR), sid, strings.ToUpper(fix))
+}
+
 func (ac *Aircraft) AssignHeadingToJoin(heading int, turn av.TurnDirection, simTime Time,
 	delayReduction time.Duration) speech.CommandIntent {
 	return ac.Nav.AssignHeadingToJoin(math.MagneticHeading(heading), turn, simTime.NavTime(), delayReduction)

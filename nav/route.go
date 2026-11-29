@@ -184,7 +184,29 @@ func (nav *Nav) ExpectDirect(fix string) speech.CommandIntent {
 		return speech.MakeUnableIntent("unable. {fix} isn't a valid fix", fix)
 	}
 	nav.ExpectedDirectFix = fix
-	return nil
+	return speech.NavigationIntent{Type: speech.NavExpectDirect, Fix: fix}
+}
+
+// ExpectToResume tells the pilot that they will be cleared to resume a
+// procedure, at fix if it is given (7110.65 5-6-2d). sid says whether the
+// procedure is the aircraft's SID rather than its STAR. A direct to the fix
+// that comes later finds the pilot ready for it, as after ExpectDirect.
+func (nav *Nav) ExpectToResume(procedure string, sid bool, fix string) speech.CommandIntent {
+	defer nav.record("ExpectToResume", procedure, sid, fix)()
+	if procedure == "" {
+		return speech.MakeUnableIntent(util.Select(sid, "unable. we're not on a SID", "unable. we're not on a STAR"))
+	}
+	if fix != "" {
+		if !nav.knowsFix(fix) {
+			return speech.MakeUnableIntent("unable. {fix} isn't a valid fix", fix)
+		}
+		nav.ExpectedDirectFix = fix
+	}
+	return speech.NavigationIntent{
+		Type:      util.Select(sid, speech.NavExpectResumeSID, speech.NavExpectResumeSTAR),
+		Procedure: procedure,
+		Fix:       fix,
+	}
 }
 
 func (nav *Nav) DirectFix(fix string, turn av.TurnDirection, simTime Time, delayReduction time.Duration) speech.CommandIntent {

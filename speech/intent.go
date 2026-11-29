@@ -603,6 +603,9 @@ const (
 	NavResumeSTAR
 	NavResumeOwnNav
 	NavAltitudeDiscretion
+	NavExpectDirect
+	NavExpectResumeSID
+	NavExpectResumeSTAR
 )
 
 // NavigationIntent represents navigation commands (direct, hold, depart fix, etc.)
@@ -614,7 +617,7 @@ type NavigationIntent struct {
 	Radial           math.MagneticHeading          // for NavInterceptRadial
 	Outbound         bool                          // for NavInterceptRadial
 	Airway           string                        // for NavJoinAirway
-	Procedure        string                        // SID or STAR name, for NavResumeSID and NavResumeSTAR
+	Procedure        string                        // SID or STAR name, for NavResumeSID, NavResumeSTAR, and NavExpectResume*
 	Turn             av.TurnDirection              // for NavDirectFix / NavDirectFixFromHold
 	HoldDirection    string                        // "left" or "right" for holds
 	HoldLegLength    string                        // e.g., "2 mile" or "1 minute"
@@ -667,6 +670,22 @@ func (n NavigationIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 		rt.Add("[own navigation|resuming own navigation]")
 	case NavAltitudeDiscretion:
 		rt.Add("[altitude our discretion|altitude our discretion, maintain VFR]")
+	case NavExpectDirect:
+		rt.Add("[expect direct|we'll expect direct|expecting direct] {fix}", n.Fix)
+	case NavExpectResumeSID:
+		n.renderExpectResume(rt, "{sid}")
+	case NavExpectResumeSTAR:
+		n.renderExpectResume(rt, "{star}")
+	}
+}
+
+// renderExpectResume reads back an instruction to expect to resume the
+// procedure, which proc formats, at n.Fix if it is given.
+func (n NavigationIntent) renderExpectResume(rt *RadioTransmission, proc string) {
+	if n.Fix != "" {
+		rt.Add("[expect to resume|we'll expect to resume] the "+proc+" at {fix}", n.Procedure, n.Fix)
+	} else {
+		rt.Add("[expect to resume|we'll expect to resume] the "+proc, n.Procedure)
 	}
 }
 

@@ -134,7 +134,10 @@ func TestParseControlCommand(t *testing.T) {
 		{"HROSLY", plainCommand, unable},
 		{"HROSLY/L/5NM/R090", plainCommand, navigate},
 		{"HROSLY/R270/2M", plainCommand, navigate},
-		{"EXPDIRROSLY", plainCommand, none},
+		{"EXPDIRROSLY", plainCommand, navigate},
+		{"ERSTAR", plainCommand, unable},
+		{"ERSTAR/ROSLY", plainCommand, unable},
+		{"ERSID/ROSLY", plainCommand, unable},
 
 		// Altitudes
 		{"C170", altitudeAssignment, altitude},
@@ -290,6 +293,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"RP/", "RP/3/3/", "RP/1/2/3/4", "SAYAGAIN/BOGUS",
 		"H-5", "H+20", "L-5", "R-5D", "T-5L", "TC-50", "DROSLY/H-180", "CCAMRN/A-10+",
 		"CDME10/A-30+", "S180--5", "M-7", "TRAFFIC/1/5/-30",
+		"ERSTAR/",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {
 			t.Errorf("%q: got error %v, want %v", command, err, ErrInvalidCommandSyntax)
@@ -436,5 +440,22 @@ func TestClearanceWithoutExpect(t *testing.T) {
 				t.Errorf("%s: refused clearance left the aircraft expecting %s", tt.command, ac.Nav.Approach.AssignedId)
 			}
 		})
+	}
+}
+
+// TestInstructionReadbacks checks what the pilot says back to instructions
+// whose readback differs from that of the commands they run.
+func TestInstructionReadbacks(t *testing.T) {
+	for command, want := range map[string][]string{
+		"EXPDIRROSLY": {"direct ros"},
+	} {
+		s, callsign := newCommandTestSim(t)
+		res := s.RunControlCommands(E2ETCW(), callsign, command, 0, 0, "", false)
+		got := strings.ToLower(res.ReadbackSpokenText)
+		for _, w := range want {
+			if res.Error != nil || !strings.Contains(got, w) {
+				t.Errorf("%s: read back %q (%v), want it to include %q", command, got, res.Error, w)
+			}
+		}
 	}
 }

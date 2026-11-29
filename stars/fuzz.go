@@ -1190,6 +1190,7 @@ func generateOneAircraftCommand(r *rand.Rand, ctx *GeneratorContext) string {
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "SH" }},
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "SA" }},
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "GA" }},
+		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "ERSTAR" }},
 	}
 
 	ct, _ := rand.SampleWeighted(r, cmdTypes, func(w weightedCmd) int { return w.weight })

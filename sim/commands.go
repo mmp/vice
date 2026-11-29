@@ -236,6 +236,15 @@ func (s *Sim) ResumeSTAR(tcw TCW, callsign av.ADSBCallsign, delayReduction time.
 		})
 }
 
+// ExpectToResume tells the pilot to expect to resume their SID, if sid is
+// set, or else their STAR, at fix if it is given.
+func (s *Sim) ExpectToResume(tcw TCW, callsign av.ADSBCallsign, sid bool, fix string) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.ExpectToResume(sid, fix)
+		})
+}
+
 func (s *Sim) HoldAtFix(tcw TCW, callsign av.ADSBCallsign, fix string, hold *av.Hold) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {

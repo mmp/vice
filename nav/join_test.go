@@ -248,6 +248,54 @@ func TestResumeSTAR(t *testing.T) {
 	checkJoinsCourse(t, f, "QQC", heading, course)
 }
 
+// Sent direct to a fix of its STAR while on a vector and told to resume the
+// STAR, the aircraft is already on its way back to it: it keeps the direct.
+// One whose route has none of a STAR has nothing to resume.
+func TestResumeSTARAfterDirect(t *testing.T) {
+	for _, onSTAR := range []bool{true, false} {
+		t.Run(fmt.Sprintf("onSTAR=%v", onSTAR), func(t *testing.T) {
+			testResumeSTARAfterDirect(t, onSTAR)
+		})
+	}
+}
+
+func testResumeSTARAfterDirect(t *testing.T, onSTAR bool) {
+	f, headingTo, _ := joinFlight(t, "QQS QQB QQC QQD", onSTAR)
+	f.AfterTicks(30, func(f *FlightTest) {
+		f.AssignHeading(int(headingTo(5, 5)), av.TurnClosest)
+		f.nav.DirectFix("QQC", av.TurnClosest, f.simTime, 0)
+		intent := f.nav.ResumeSTAR("CAMRN4", f.simTime, 0)
+		if !onSTAR {
+			assertUnable(t, intent, "isn't in our route")
+			return
+		}
+		if ni, ok := intent.(speech.NavigationIntent); !ok || ni.Type != speech.NavResumeSTAR {
+			t.Errorf("got %+v, want a readback of resuming the CAMRN4", intent)
+		}
+		if dh := f.nav.DeferredNavHeading; dh == nil || dh.Heading.Assigned != nil || len(dh.Waypoints) == 0 ||
+			dh.Waypoints[0].Fix != "QQC" {
+			t.Errorf("pending %+v, want the direct to QQC", dh)
+		}
+	})
+	f.Run()
+}
+
+// Told to expect to resume its STAR at a fix, the pilot is ready for the
+// direct to it; a fix the pilot doesn't know and a STAR it isn't on are
+// unable.
+func TestExpectToResume(t *testing.T) {
+	f, _, _ := joinFlight(t, "QQS QQB QQC QQD", true)
+	assertUnable(t, f.nav.ExpectToResume("", false, "QQC"), "not on a STAR")
+	assertUnable(t, f.nav.ExpectToResume("CAMRN4", false, "NOTAFIX"), "isn't a valid fix")
+	intent := f.nav.ExpectToResume("CAMRN4", false, "QQC")
+	if ni, ok := intent.(speech.NavigationIntent); !ok || ni.Type != speech.NavExpectResumeSTAR || ni.Fix != "QQC" {
+		t.Errorf("got %+v, want a readback of expecting to resume the CAMRN4 at QQC", intent)
+	}
+	if f.nav.ExpectedDirectFix != "QQC" {
+		t.Errorf("expected direct fix %q, want QQC", f.nav.ExpectedDirectFix)
+	}
+}
+
 // A departure's SID is joined the same way; a route with none of it has
 // nothing to resume.
 func TestResumeSID(t *testing.T) {

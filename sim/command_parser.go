@@ -861,6 +861,11 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.ExpectApproach(tcw, callsign, "_VIS"+id)
 		} else if fix, ok := strings.CutPrefix(command, "EXPDIR"); ok && len(fix) > 0 {
 			return s.ExpectDirect(tcw, callsign, fix)
+		} else if proc, fix, slash := strings.Cut(command, "/"); proc == "ERSID" || proc == "ERSTAR" {
+			if slash && fix == "" {
+				return nil, ErrInvalidCommandSyntax
+			}
+			return s.ExpectToResume(tcw, callsign, proc == "ERSID", fix)
 		} else if len(command) > 1 {
 			return s.ExpectApproach(tcw, callsign, command[1:])
 		} else if command == "E" {

@@ -683,8 +683,17 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td>Directs an aircraft that has been assigned a heading to resume its SID or STAR: it flies the
                     heading until it intercepts the procedure and then continues along it. Like a vector followed by a
                     direct-to, this doesn't restore a climb via or descend via clearance; issue <code>CVS</code> or
-                    <code>DVS</code> again as needed.</td>
-                    <td><code>RSTAR</code></td>
+                    <code>DVS</code> again as needed.
+                    An aircraft that is not on a heading, such as one just sent direct to a fix of the procedure, is
+                    already on its way back. It reads back the instruction and continues along its route, if the route
+                    follows the procedure.</td>
+                    <td><code>RSTAR</code>, <code>DCAMRN RSTAR</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>ERSID</code>[<code>/</code><var>fix</var>], <code>ERSTAR</code>[<code>/</code><var>fix</var>]</td>
+                    <td>"Expect to resume the SID/STAR", at the fix if one is given. A direct to that fix later
+                    takes effect sooner, because the pilot is ready for it.</td>
+                    <td><code>ERSTAR/CAMRN</code>, <code>ERSID</code></td>
                   </tr>
                   <tr>
                     <td><code>H<var>heading</var>/J</code>, <code>L<var>heading</var>/J</code>, <code>R<var>heading</var>/J</code></td>
@@ -1409,8 +1418,15 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <tr><td>Resume SID/STAR</td>
                   <td>
                     <i>Resume the (SID) departure</i> / <i>Rejoin the (STAR) arrival</i> / <i>Join the SID</i> /
-                    <i>Intercept the arrival</i> / <i>Fly heading (heading), resume the (STAR)</i>.
-                    For an aircraft on a heading; it flies the heading until it intercepts the procedure.
+                    <i>Intercept the arrival</i> / <i>Fly heading (heading), resume the (STAR)</i> /
+                    <i>Proceed direct (fix), resume the arrival</i>.
+                    An aircraft on a heading flies the heading until it intercepts the procedure.
+                  </td>
+                </tr>
+                <tr><td>Expect to Resume SID/STAR</td>
+                  <td>
+                    <i>Expect to resume the arrival at (fix)</i> / <i>Expect to rejoin the (STAR) at (fix)</i> /
+                    <i>Expect to resume the SID</i>
                   </td>
                 </tr>
               </tbody>
@@ -1617,8 +1633,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 </tr>
                 <tr><td>Expect Direct (STT only)</td>
                   <td>
-                    <i>Expect direct (fix)</i> / <i>Expect to rejoin the arrival at (fix)</i> /
-                    <i>Expect to resume the arrival at (fix)</i>
+                    <i>Expect direct (fix)</i>
                   </td>
                 </tr>
                 <tr><td>Depart Fix</td>
