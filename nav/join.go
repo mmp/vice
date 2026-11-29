@@ -426,11 +426,14 @@ func (nav *Nav) radialJoinManeuvers(join RouteJoin, hdg math.MagneticHeading, tu
 	intercept.Until.InterceptTurn = av.TurnClosest
 	intercept.Until.InterceptFix, intercept.Until.InterceptOutbound = fix, outbound
 	if outbound {
-		// There is nothing to go direct to once established, so hold the
-		// radial as a ground track.
+		// There is nothing to go direct to once established, so follow the
+		// radial outbound.
 		return []LateralManeuver{intercept, {
-			Track: course,
-			Until: ManeuverComplete{Type: UntilControllerIntervention},
+			Track:          radial,
+			TrackFrom:      wps[0].Location,
+			TrackVariation: variation,
+			TrackFromFix:   fix,
+			Until:          ManeuverComplete{Type: UntilControllerIntervention},
 		}}, nil, nil
 	}
 	if source == waypointSourceRoute {
