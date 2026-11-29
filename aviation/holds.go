@@ -117,7 +117,7 @@ func (arc *DMEArc) Initialize(loc Locator, startLoc, endLoc math.Point2LL, nmPer
 
 	// Heading from the center of the arc to the start fix (true), then
 	// convert to magnetic; perpendicular depending on the arc's direction.
-	hfix := math.Heading2LL(arc.Center, startLoc, nmPerLongitude)
+	hfix := math.Heading2LL(arc.Center, startLoc)
 	arc.InitialHeading = math.TrueToMagnetic(
 		math.OffsetHeading(hfix, float32(util.Select(arc.Direction.IsClockwise(), 90, -90))),
 		magneticVariation)

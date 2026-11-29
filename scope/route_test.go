@@ -575,7 +575,7 @@ func TestWalkCIFPRoutes(t *testing.T) {
 					continue
 				}
 				wps = withRunwayInFront(icao, rwy, r, opp, ap.Elevation,
-					math.NMPerLongitudeAt(ap.Location), magneticVariation[string(icao)], wps)
+					magneticVariation[string(icao)], wps)
 				walk(string(icao)+" "+sidName+" RWY"+rwy, wps,
 					RouteDrawContext{Departure: true, FieldElevation: ap.Elevation, ClearedAltitude: 5000})
 			}
@@ -596,9 +596,9 @@ func TestWalkCIFPRoutes(t *testing.T) {
 // ExitRoute.initialize does: the threshold, then the midpoint, from which the
 // aircraft tracks the centerline until 400' above the field and only then
 // flies the transition's legs from the departure end.
-func withRunwayInFront(icao av.ICAOAirportCode, rwy string, r, opp av.Runway, elevation int, nmPerLongitude,
+func withRunwayInFront(icao av.ICAOAirportCode, rwy string, r, opp av.Runway, elevation int,
 	magneticVariation float32, wps av.WaypointArray) av.WaypointArray {
-	course := math.TrueToMagnetic(math.Heading2LL(r.Threshold, opp.Threshold, nmPerLongitude), magneticVariation)
+	course := math.TrueToMagnetic(math.Heading2LL(r.Threshold, opp.Threshold), magneticVariation)
 	groups := []av.WaypointActionGroup{
 		{
 			Actions: av.WaypointActions{Heading: av.WaypointHeadingAction{

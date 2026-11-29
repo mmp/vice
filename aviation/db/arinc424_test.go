@@ -362,13 +362,12 @@ func TestParseARINC424RunwayStart(t *testing.T) {
 	if r17.Start != r17.Threshold {
 		t.Errorf("17: start %v, want its threshold %v", r17.Start, r17.Threshold)
 	}
-	nmPerLongitude := math.NMPerLongitudeAt(r35.Threshold)
 	if d := math.NMDistance2LL(r35.Start, r35.Threshold); gomath.Abs(float64(d-324*math.FeetToNauticalMiles)) > 0.001 {
 		t.Errorf("35: start is %.4f nm from the threshold, want %.4f", d, 324*math.FeetToNauticalMiles)
 	}
 	// The start is behind the threshold on the runway's line.
-	along := math.Heading2LL(r35.Threshold, r17.Threshold, nmPerLongitude)
-	back := math.Heading2LL(r35.Threshold, r35.Start, nmPerLongitude)
+	along := math.Heading2LL(r35.Threshold, r17.Threshold)
+	back := math.Heading2LL(r35.Threshold, r35.Start)
 	if math.HeadingDifference(along, back) < 179 {
 		t.Errorf("35: start is %.1f true from the threshold; the runway runs %.1f", back, along)
 	}

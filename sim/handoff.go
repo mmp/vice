@@ -692,7 +692,7 @@ func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) 
 		if distance+legDistance >= requiredDistance {
 			// The endpoint is somewhere along this leg
 			remainingDistance := requiredDistance - distance
-			bearing := math.Heading2LL(currentPos, wp, nmPerLongitude)
+			bearing := math.Heading2LL(currentPos, wp)
 
 			// Create a new waypoint at the calculated position
 			location := math.Point2LL{

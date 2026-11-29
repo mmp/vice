@@ -540,7 +540,7 @@ func TestRunOneControlCommandJoin(t *testing.T) {
 	pos := math.NM2LL(math.Add2f(math.Lerp2f(0.5, white, dixie), math.Scale2f([2]float32{-leg[1], leg[0]}, 10)), nmPerLong)
 	headingTo := func(t float32) int {
 		target := math.NM2LL(math.Lerp2f(t, white, dixie), nmPerLong)
-		return int(math.TrueToMagnetic(math.Heading2LL(pos, target, nmPerLong), magneticVariation))
+		return int(math.TrueToMagnetic(math.Heading2LL(pos, target), magneticVariation))
 	}
 
 	newSim := func(sid, star string, onSTAR bool) (*Sim, av.ADSBCallsign) {

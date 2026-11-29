@@ -34,12 +34,11 @@ func skorrWaveyCourse(t *testing.T) math.MagneticHeading {
 	}
 
 	kjfk := db.DB.Airports["KJFK"]
-	nmPerLongitude := math.NMPerLongitudeAt(kjfk.Location)
 	magneticVariation, err := db.DB.MagneticGrid.Lookup(kjfk.Location)
 	if err != nil {
 		t.Fatalf("magnetic grid lookup failed: %v", err)
 	}
-	return math.TrueToMagnetic(math.Heading2LL(skorr, wavey, nmPerLongitude), magneticVariation)
+	return math.TrueToMagnetic(math.Heading2LL(skorr, wavey), magneticVariation)
 }
 
 // newSkorrWaveyFlight sets up a KJFK arrival at 10,000 feet starting at
@@ -318,7 +317,7 @@ func TestDepartureTracksCenterlineToFourHundred(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	course := math.TrueToMagnetic(math.Heading2LL(r.Threshold, rend.Threshold, nmPerLongitude), magneticVariation)
+	course := math.TrueToMagnetic(math.Heading2LL(r.Threshold, rend.Threshold), magneticVariation)
 
 	// The waypoints ExitRoute.initialize gives a departure: the threshold,
 	// the runway's midpoint holding the centerline to 400' above the field,
@@ -332,8 +331,8 @@ func TestDepartureTracksCenterlineToFourHundred(t *testing.T) {
 				Altitude: ap.Elevation + 400, AtOrAbove: true},
 		},
 	}
-	exit := math.Offset2LL(r.Threshold, math.NormalizeHeading(math.Heading2LL(r.Threshold, rend.Threshold,
-		nmPerLongitude)+45), 15, nmPerLongitude)
+	exit := math.Offset2LL(r.Threshold, math.NormalizeHeading(math.Heading2LL(r.Threshold, rend.Threshold)+
+		45), 15, nmPerLongitude)
 	wps := []av.Waypoint{{Fix: runway, Location: r.Threshold}, mid, {Fix: "EXITF", Location: exit}}
 
 	perf, ok := db.DB.AircraftPerformance[acType]
@@ -425,7 +424,7 @@ func makeCenterlineDeparture(t *testing.T, groups []av.WaypointActionGroup) cent
 	if err != nil {
 		t.Fatal(err)
 	}
-	course := math.TrueToMagnetic(math.Heading2LL(r.Threshold, rend.Threshold, nmPerLongitude), magneticVariation)
+	course := math.TrueToMagnetic(math.Heading2LL(r.Threshold, rend.Threshold), magneticVariation)
 
 	mid := av.Waypoint{Fix: runway + "-mid", Location: math.Lerp2f(0.5, r.Threshold, rend.Threshold)}
 	mid.InitExtra().ActionGroups = append([]av.WaypointActionGroup{
@@ -436,8 +435,8 @@ func makeCenterlineDeparture(t *testing.T, groups []av.WaypointActionGroup) cent
 				Altitude: ap.Elevation + 400, AtOrAbove: true},
 		},
 	}, groups...)
-	exit := math.Offset2LL(r.Threshold, math.NormalizeHeading(math.Heading2LL(r.Threshold, rend.Threshold,
-		nmPerLongitude)+45), 15, nmPerLongitude)
+	exit := math.Offset2LL(r.Threshold, math.NormalizeHeading(math.Heading2LL(r.Threshold, rend.Threshold)+
+		45), 15, nmPerLongitude)
 	wps := []av.Waypoint{{Fix: runway, Location: r.Threshold}, mid, {Fix: "EXITF", Location: exit}}
 
 	perf, ok := db.DB.AircraftPerformance[acType]
@@ -777,8 +776,8 @@ func TestInterceptRadialOutboundResumeOwnNavigation(t *testing.T) {
 		}
 	})
 	f.AfterTicks(1200, func(f *FlightTest) {
-		bearing := math.TrueToMagnetic(math.Heading2LL(f.nav.FlightState.Position, f.nav.Waypoints[0].Location,
-			f.nav.FlightState.NmPerLongitude), f.nav.FlightState.MagneticVariation)
+		bearing := math.TrueToMagnetic(math.Heading2LL(f.nav.FlightState.Position, f.nav.Waypoints[0].Location),
+			f.nav.FlightState.MagneticVariation)
 		f.AssertHeadingNear(float32(bearing), 10)
 	})
 	f.Run()
@@ -1023,7 +1022,7 @@ func everyTick(f *FlightTest, n int, check func(f *FlightTest)) {
 // crosswind. prev is updated to the current position.
 func groundTrack(f *FlightTest, prev *math.Point2LL) math.MagneticHeading {
 	fs := f.nav.FlightState
-	track := math.TrueToMagnetic(math.Heading2LL(*prev, fs.Position, fs.NmPerLongitude), fs.MagneticVariation)
+	track := math.TrueToMagnetic(math.Heading2LL(*prev, fs.Position), fs.MagneticVariation)
 	*prev = fs.Position
 	return track
 }

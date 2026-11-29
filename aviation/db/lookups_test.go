@@ -24,7 +24,7 @@ func TestLocateFRD(t *testing.T) {
 	if d := math.NMDistance2LL(jfk, p); math.Abs(d-20) > 0.2 {
 		t.Errorf("JFK090020 is %.2fnm from JFK", d)
 	}
-	if hdg := math.Heading2LL(jfk, p, math.NMPerLongitudeAt(jfk)); math.Abs(float32(hdg)-78) > 0.5 {
+	if hdg := math.Heading2LL(jfk, p); math.Abs(float32(hdg)-78) > 0.5 {
 		t.Errorf("JFK090020 is %.1f true from JFK, want 078", hdg)
 	}
 

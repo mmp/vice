@@ -259,7 +259,7 @@ func (nav *Nav) visualApproachRouteFollowingTraffic(runway string, trafficPositi
 
 	nmPerLong := nav.FlightState.NmPerLongitude
 	magVar := nav.FlightState.MagneticVariation
-	bearingToTraffic := math.Heading2LL(nav.FlightState.Position, trafficPosition, nmPerLong)
+	bearingToTraffic := math.Heading2LL(nav.FlightState.Position, trafficPosition)
 	if math.HeadingDifference(bearingToTraffic, math.MagneticToTrue(nav.FlightState.Heading, magVar)) > 90 {
 		return nil
 	}
@@ -378,7 +378,7 @@ func (nav *Nav) visualRouteAt(course InterceptCourse, p math.Point2LL) []av.Wayp
 	join := nav.visualJoinAt(route, p)
 	r := nav.currentTurnRadius()
 	for range 8 {
-		if math.HeadingDifference(math.Heading2LL(nav.FlightState.Position, join.location, nav.FlightState.NmPerLongitude),
+		if math.HeadingDifference(math.Heading2LL(nav.FlightState.Position, join.location),
 			math.MagneticToTrue(nav.FlightState.Heading, nav.FlightState.MagneticVariation)) < 90 && nav.canTurnTo(join.location, r) {
 			break
 		}
@@ -457,7 +457,7 @@ func (nav *Nav) selectVisualApproachRoute(followTraffic *math.Point2LL, referenc
 		if bestRef == nil || best.distanceToThreshold <= 0.5 {
 			return nil
 		}
-		bearingToJoin := math.Heading2LL(pos, *followTraffic, nmPerLong)
+		bearingToJoin := math.Heading2LL(pos, *followTraffic)
 		if math.HeadingDifference(bearingToJoin, math.MagneticToTrue(joinHeading, magVar)) > 120 {
 			return nil
 		}
@@ -487,7 +487,7 @@ func (nav *Nav) selectVisualApproachRoute(followTraffic *math.Point2LL, referenc
 	thresholdDir := math.Normalize2f(math.Sub2f(math.LL2NM(threshold, nmPerLong), math.LL2NM(pos, nmPerLong)))
 	if math.Dot(headingDir, thresholdDir) >= 0 {
 		if finalPoint, ok := visualRoutePointAtDistance(proj.route, 3, nmPerLong); ok {
-			if math.HeadingDifference(math.Heading2LL(pos, finalPoint.location, nmPerLong), tHdg) > 90 ||
+			if math.HeadingDifference(math.Heading2LL(pos, finalPoint.location), tHdg) > 90 ||
 				!nav.canFlyToJoin(finalPoint) {
 				// Already inside the 3 nm final, the point is behind the
 				// aircraft, and so is any chance of landing from here.
@@ -498,7 +498,7 @@ func (nav *Nav) selectVisualApproachRoute(followTraffic *math.Point2LL, referenc
 			}
 			return &finalPoint
 		}
-	} else if math.HeadingDifference(math.Heading2LL(pos, proj.location, nmPerLong), tHdg) > 90 {
+	} else if math.HeadingDifference(math.Heading2LL(pos, proj.location), tHdg) > 90 {
 		return nav.visualJoinByPattern(routes, tHdg)
 	}
 	// Nor does the pilot fly out along a reference that carries them more
@@ -521,7 +521,7 @@ func (nav *Nav) canFlyToJoin(join visualApproachJoinPoint) bool {
 	dist := math.NMDistance2LL(fs.Position, join.location)
 	in := math.MagneticToTrue(fs.Heading, fs.MagneticVariation)
 	if dist > r {
-		in = math.Heading2LL(fs.Position, join.location, fs.NmPerLongitude)
+		in = math.Heading2LL(fs.Position, join.location)
 	}
 	return nav.canTurnTo(join.location, r) && nav.linesUpAt(join, in, dist)
 }
@@ -537,7 +537,7 @@ func (nav *Nav) linesUpAt(join visualApproachJoinPoint, in math.TrueHeading, roo
 		return true
 	}
 	r := nav.currentTurnRadius()
-	out := math.Heading2LL(join.location, join.route[join.segment+1].Location, nav.FlightState.NmPerLongitude)
+	out := math.Heading2LL(join.location, join.route[join.segment+1].Location)
 	if turn := math.HeadingDifference(in, out); turn <= maxFlyByAngle {
 		return room >= r*math.Tan(math.Radians(turn/2))
 	}
@@ -567,7 +567,7 @@ func (nav *Nav) visualJoinByPattern(routes []av.WaypointArray, hdg math.TrueHead
 	if line[0] == line[1] {
 		return nil
 	}
-	downwind := math.OppositeHeading(math.Heading2LL(line[0], line[1], nmPerLong))
+	downwind := math.OppositeHeading(math.Heading2LL(line[0], line[1]))
 	out := math.HeadingVector(downwind)
 	left := [2]float32{-out[1], out[0]}
 	r := nav.currentTurnRadius()
@@ -648,8 +648,8 @@ func (nav *Nav) visualJoinBehind(routes []av.WaypointArray, from math.Point2LL, 
 	if line[0] == line[1] {
 		return nil
 	}
-	landing := math.Heading2LL(line[0], line[1], nmPerLong)
-	runwayAhead := math.HeadingDifference(hdg, math.Heading2LL(from, ap.Threshold, nmPerLong)) < 90
+	landing := math.Heading2LL(line[0], line[1])
+	runwayAhead := math.HeadingDifference(hdg, math.Heading2LL(from, ap.Threshold)) < 90
 	if runwayAhead && math.HeadingDifference(hdg, landing) < downwindAngle {
 		return nil
 	}
@@ -903,14 +903,14 @@ func (nav *Nav) chartedVisualRouteFromHere(wxs wx.Sample) av.WaypointArray {
 
 	// remaining is the flying along the chart from route[i] to the runway.
 	qualifies := func(route av.WaypointArray, i int, remaining float32) bool {
-		bearing := math.Heading2LL(fs.Position, route[i].Location, nmPerLong)
+		bearing := math.Heading2LL(fs.Position, route[i].Location)
 		if math.HeadingDifference(bearing, hdg) > 90 || !nav.canTurnTo(route[i].Location, r) {
 			return false
 		}
 		if i+1 == len(route) {
 			return math.HeadingDifference(bearing, landing) <= chartedJoinMaxLandingOff
 		}
-		out := math.Heading2LL(route[i].Location, route[i+1].Location, nmPerLong)
+		out := math.Heading2LL(route[i].Location, route[i+1].Location)
 		return math.HeadingDifference(bearing, out) <= 90 || remaining >= 2*r+nav.minimumFinal()
 	}
 
@@ -932,7 +932,7 @@ func (nav *Nav) chartedVisualRouteFromHere(wxs wx.Sample) av.WaypointArray {
 				continue
 			}
 			dist := math.NMDistance2LL(fs.Position, wp.Location) + remaining
-			offNose := math.HeadingDifference(math.Heading2LL(fs.Position, wp.Location, nmPerLong), hdg)
+			offNose := math.HeadingDifference(math.Heading2LL(fs.Position, wp.Location), hdg)
 			routeJoins[ri] = append(routeJoins[ri], join{route: route[i:], dist: dist, offNose: offNose})
 			shortest = min(shortest, dist)
 		}

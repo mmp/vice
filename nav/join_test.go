@@ -70,12 +70,12 @@ func joinFlight(t *testing.T, route string, onSTAR bool) (*FlightTest, func(x, y
 	})
 	fs := &f.nav.FlightState
 	headingTo := func(x, y float32) math.MagneticHeading {
-		return math.TrueToMagnetic(math.Heading2LL(fs.Position, at(x, y), fs.NmPerLongitude), fs.MagneticVariation)
+		return math.TrueToMagnetic(math.Heading2LL(fs.Position, at(x, y)), fs.MagneticVariation)
 	}
 	// Rounded, as checkJoinsCourse compares it with the maneuver's summary
 	// of it; the line it then measures offsets from is a fraction of a
 	// degree off, which is nothing over the distances involved.
-	course := math.TrueToMagnetic(math.Heading2LL(at(0, 0), at(10, 0), fs.NmPerLongitude), fs.MagneticVariation)
+	course := math.TrueToMagnetic(math.Heading2LL(at(0, 0), at(10, 0)), fs.MagneticVariation)
 	return f, headingTo, math.MagneticHeading(math.Round(float32(course)))
 }
 
@@ -621,7 +621,7 @@ func TestInterceptRadialDropsCrossingOffTheRadial(t *testing.T) {
 	skorr, _ := db.DB.LookupWaypoint("SKORR")
 	wavey, _ := db.DB.LookupWaypoint("WAVEY")
 	fs := &f.nav.FlightState
-	inbound := math.TrueToMagnetic(math.Heading2LL(wavey, skorr, fs.NmPerLongitude), fs.MagneticVariation)
+	inbound := math.TrueToMagnetic(math.Heading2LL(wavey, skorr), fs.MagneticVariation)
 	dir, err := math.ParseCardinalOrdinalDirection(math.ShortCompass(inbound))
 	if err != nil {
 		t.Fatal(err)

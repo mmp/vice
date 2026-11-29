@@ -296,7 +296,7 @@ func makeArrivalTrajectory(points []struct {
 	fix string
 	alt float32
 }, fieldElev float32) *Trajectory {
-	t := &Trajectory{FlightType: av.FlightTypeArrival, fieldElev: fieldElev, nmPerLong: 47}
+	t := &Trajectory{FlightType: av.FlightTypeArrival, fieldElev: fieldElev}
 	// Space the waypoints 10 nm apart along a line so cumDist is monotonic.
 	for i, p := range points {
 		wp := av.Waypoint{Fix: p.fix, Location: math.Point2LL{-71 - float32(i)*0.2, 42}}
@@ -352,7 +352,6 @@ func TestDeriveCoordinationFix(t *testing.T) {
 		cumDist:    []float32{0},
 		cruiseAlt:  11000,
 		fieldElev:  100,
-		nmPerLong:  47,
 	}
 	res = DeriveCoordinationFix(coord, zoneTraj, Attrs{Engine: "jet"}, av.FlightTypeArrival, "GDM BOS")
 	t.Logf("north arrival (zone) rule=%s fix=%s", res.Rule, res.Fix)

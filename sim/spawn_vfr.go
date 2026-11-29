@@ -448,9 +448,9 @@ func (s *Sim) createUncontrolledVFRDeparture(depart, arrive av.ICAOAirportCode, 
 	// Fly a downwind if needed
 	var hdg math.TrueHeading
 	if len(routeWps) > 0 {
-		hdg = math.Heading2LL(opp, routeWps[0].Location, s.State.NmPerLongitude)
+		hdg = math.Heading2LL(opp, routeWps[0].Location)
 	} else {
-		hdg = math.Heading2LL(opp, mid, s.State.NmPerLongitude)
+		hdg = math.Heading2LL(opp, mid)
 	}
 	turn := math.HeadingSignedTurn(math.MagneticToTrue(rwy.Heading, s.State.MagneticVariation), hdg)
 	if turn < -120 || turn > 120 {
@@ -477,13 +477,12 @@ func (s *Sim) createUncontrolledVFRDeparture(depart, arrive av.ICAOAirportCode, 
 		planned := []av.Waypoint{{Location: depap.Location}, {Location: mid}, {Location: arrap.Location}}
 		limits.Floor = slices.Max(s.vfrFloors(sampleRoute(planned), depap, arrap))
 	}
-	ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, limits, s.State.NmPerLongitude,
-		s.State.MagneticVariation, s.Rand)
+	ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, limits, s.State.MagneticVariation, s.Rand)
 	cloudTop := s.vfrCloudTop(depart, arrive)
 	if ac.CruiseAltitude > cloudTop {
 		surface := max(depap.Elevation, arrap.Elevation)
 		ac.CruiseAltitude = vfrCruiseUnder(cloudTop, surface,
-			cruiseCourse(depart, arrive, s.State.NmPerLongitude, s.State.MagneticVariation))
+			cruiseCourse(depart, arrive, s.State.MagneticVariation))
 		if ac.CruiseAltitude < max(limits.Floor, surface+vfrPatternAltitude) {
 			return nil, ErrVFRInClouds
 		}

@@ -646,7 +646,7 @@ func setRunwayStarts(airports map[av.ICAOAirportCode]Airport, displaced map[av.I
 				continue
 			}
 			nmPerLongitude := math.NMPerLongitudeAt(rwy.Threshold)
-			back := math.Heading2LL(ap.Runways[opp].Threshold, rwy.Threshold, nmPerLongitude)
+			back := math.Heading2LL(ap.Runways[opp].Threshold, rwy.Threshold)
 			ap.Runways[i].Start = math.Offset2LL(rwy.Threshold, back, d, nmPerLongitude)
 		}
 	}
@@ -1647,7 +1647,6 @@ func markTBarNoPT(transitions map[string]av.WaypointArray, recs []ssaRecord, fix
 	if !ok {
 		return
 	}
-	nmPerLongitude := math.NMPerLatitude * math.Cos(math.Radians(centralLoc[1]))
 
 	// Check that each flanking IAF is roughly ±90° from the inbound course.
 	for _, t := range flankingTransitions {
@@ -1656,7 +1655,7 @@ func markTBarNoPT(transitions map[string]av.WaypointArray, recs []ssaRecord, fix
 		if !ok {
 			return
 		}
-		bearing := math.Heading2LL(centralLoc, flankLoc, nmPerLongitude)
+		bearing := math.Heading2LL(centralLoc, flankLoc)
 		diff := math.HeadingDifference(float32(bearing), inboundCourse)
 		if diff < 80 || diff > 100 {
 			return
@@ -2023,8 +2022,8 @@ func parseAirspaceBoundary(recs [][]byte) []math.Point2LL {
 		nmPerLongitude := math.NMPerLongitudeAt(origin)
 		from, sweep := float32(0), float32(360)
 		if via != 'C' {
-			from = float32(math.Heading2LL(origin, position(rec), nmPerLongitude))
-			to := float32(math.Heading2LL(origin, position(recs[(i+1)%len(recs)]), nmPerLongitude))
+			from = float32(math.Heading2LL(origin, position(rec)))
+			to := float32(math.Heading2LL(origin, position(recs[(i+1)%len(recs)])))
 			if via == 'R' {
 				sweep = math.NormalizeHeading(to - from)
 			} else {

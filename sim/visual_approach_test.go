@@ -541,8 +541,7 @@ func TestVisualRequestBearingFilter(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			nmPerLong := float32(52)
-			bearing := math.TrueToMagnetic(math.Heading2LL(acPos, airportLoc, nmPerLong), 0)
+			bearing := math.TrueToMagnetic(math.Heading2LL(acPos, airportLoc), 0)
 			diff := math.HeadingDifference(tt.heading, bearing)
 			pastFilter := diff <= 120
 
@@ -1223,7 +1222,7 @@ func TestVisualApproachFollowingTrafficTurnsBase(t *testing.T) {
 		ThresholdCrossingHeight: 50,
 	})
 
-	nmPerLong := float32(52)
+	nmPerLong := float32(60)                           // at latitude 0
 	acPos := math.Point2LL{3.0 / nmPerLong, -8.0 / 60} // east of final, south of the threshold
 	trafficPos := math.Point2LL{0, -5.0 / 60}          // traffic already established on final
 
@@ -1270,7 +1269,7 @@ func TestVisualApproachFollowingTrafficTurnsBase(t *testing.T) {
 		t.Errorf("follow-traffic waypoint should be on centerline, x=%.2f", joinNM[0])
 	}
 
-	bearingToJoin := math.Heading2LL(acPos, wps[0].Location, nmPerLong)
+	bearingToJoin := math.Heading2LL(acPos, wps[0].Location)
 	if math.HeadingDifference(bearingToJoin, math.TrueHeading(315)) > 1 {
 		t.Errorf("follow-traffic route should turn base toward traffic; bearing %.1f", bearingToJoin)
 	}
@@ -1392,7 +1391,7 @@ func TestVisualApproachFollowingTrafficCopiesRemainingTrafficRoute(t *testing.T)
 		ThresholdCrossingHeight: 50,
 	})
 
-	nmPerLong := float32(52)
+	nmPerLong := float32(60) // at latitude 0
 	trafficPos := math.NM2LL([2]float32{0, -4}, nmPerLong)
 	final3NM := av.Waypoint{Fix: "_36_3NM_FINAL", Location: math.NM2LL([2]float32{0, -3}, nmPerLong)}
 	threshold := av.Waypoint{Fix: "RW36", Location: airportLoc}
@@ -1426,7 +1425,7 @@ func TestVisualApproachFollowingTrafficRejectsNearThresholdLeader(t *testing.T) 
 		ThresholdCrossingHeight: 50,
 	})
 
-	nmPerLong := float32(52)
+	nmPerLong := float32(60) // at latitude 0
 	trafficPos := math.NM2LL([2]float32{0, -0.4}, nmPerLong)
 	threshold := av.Waypoint{Fix: "RW36", Location: airportLoc}
 

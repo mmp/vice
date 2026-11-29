@@ -335,7 +335,7 @@ func TestVisualCrossingFinalCloseInLinesUp(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		landing := math.Heading2LL(rwy.Threshold, opp.Threshold, nmPerLong)
+		landing := math.Heading2LL(rwy.Threshold, opp.Threshold)
 		elev := float32(rwy.Elevation)
 		alt := elev + max(1500, 900+(tc.dist-3)*ftPerNMOnGlideslope) + 300
 		f := NewArrivalFlight(t, ArrivalConfig{
@@ -374,7 +374,7 @@ func TestVisualCapturedOnFinalWithoutFAF(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	landing := math.Heading2LL(rwy.Threshold, opp.Threshold, nmPerLong)
+	landing := math.Heading2LL(rwy.Threshold, opp.Threshold)
 	onFinal := math.Offset2LL(rwy.Threshold, math.OppositeHeading(landing), 6, nmPerLong)
 	f := NewArrivalFlight(t, ArrivalConfig{
 		Waypoints:        math.Offset2LL(onFinal, math.OffsetHeading(landing, -90), 1.5, nmPerLong).DMSString(),

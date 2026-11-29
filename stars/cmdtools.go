@@ -1079,11 +1079,11 @@ func registerToolsCommands() {
 					if sig, ok := sp.significantPoints[sigpt]; !ok {
 						return CommandStatus{}, ErrCommandFormat
 					} else {
-						return sp.displaySignificantPointInfo(pos, sig.Location.Point2LL, ctx.NmPerLongitude, ctx.MagneticVariation, ctx.InterpolatedSimTime), nil
+						return sp.displaySignificantPointInfo(pos, sig.Location.Point2LL, ctx.MagneticVariation, ctx.InterpolatedSimTime), nil
 					}
 				},
 				"*F [POS]", func(sp *Scope, pos2 math.Point2LL) CommandStatus {
-					return sp.displaySignificantPointInfo(pos, pos2, ctx.NmPerLongitude, ctx.MagneticVariation, ctx.InterpolatedSimTime)
+					return sp.displaySignificantPointInfo(pos, pos2, ctx.MagneticVariation, ctx.InterpolatedSimTime)
 				},
 			),
 		}

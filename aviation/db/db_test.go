@@ -146,7 +146,7 @@ func TestRunwayThresholdsMatchHeadings(t *testing.T) {
 			if !ok {
 				continue
 			}
-			brg := math.Heading2LL(rwy.Threshold, opp.Threshold, math.NMPerLongitudeAt(rwy.Threshold))
+			brg := math.Heading2LL(rwy.Threshold, opp.Threshold)
 			if d := math.HeadingDifference(float32(brg), float32(rwy.Heading)); d > 45 {
 				t.Errorf("%s: runway %s has heading %.0f but its threshold bears %.0f toward runway %s's; "+
 					"off by %.0f degrees, so the thresholds are probably at the wrong ends",

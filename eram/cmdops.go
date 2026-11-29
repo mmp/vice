@@ -507,11 +507,12 @@ func handleAltitudeLimitsFilter(ep *Scope, limits [2]int) error {
 
 // formatRangeBearing computes distance/bearing and returns (detail string for secondary output).
 // fromLabel is the third line (e.g. "FROM 1ST TB ENTRY" for LA, "FROM TB TO FIX KLAX" for LB).
-func formatRangeBearing(from, to math.Point2LL, nmPerLon, magVar float32, trueBrg bool, speed float32, fromLabel string) []string {
+func formatRangeBearing(from, to math.Point2LL, magVar float32, trueBrg bool, speed float32,
+	fromLabel string) []string {
 	dist := math.NMDistance2LL(from, to)
 
 	brgLabel := util.Select(trueBrg, "TRUE", "MAG")
-	trueBearing := math.Heading2LL(from, to, nmPerLon)
+	trueBearing := math.Heading2LL(from, to)
 	brg := util.Select(trueBrg, float32(trueBearing), float32(math.TrueToMagnetic(trueBearing, magVar)))
 
 	var lines []string
@@ -530,7 +531,7 @@ func formatRangeBearing(from, to math.Point2LL, nmPerLon, magVar float32, trueBr
 func handleLALocLoc(ep *Scope, ctx *scope.Context, from math.Point2LL, to math.Point2LL, opts laOptions) CommandStatus {
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "RANGE/BEARING"},
-		responseArea: formatRangeBearing(from, to, ctx.NmPerLongitude, ctx.MagneticVariation,
+		responseArea: formatRangeBearing(from, to, ctx.MagneticVariation,
 			opts.True, float32(opts.Speed), "FROM 1ST TB ENTRY"),
 	}
 }
@@ -539,7 +540,7 @@ func handleLATrkLoc(ep *Scope, ctx *scope.Context, trk *sim.Track, to math.Point
 	rt := ep.TrackState[trk.ADSBCallsign].Track
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "RANGE/BEARING"},
-		responseArea: formatRangeBearing(rt.Location, to, ctx.NmPerLongitude, ctx.MagneticVariation,
+		responseArea: formatRangeBearing(rt.Location, to, ctx.MagneticVariation,
 			opts.True, util.Select(opts.Speed > 0, float32(opts.Speed), rt.Groundspeed), "FROM 1ST TB ENTRY"),
 	}
 }
@@ -554,7 +555,7 @@ func handleLBFixLoc(ep *Scope, ctx *scope.Context, fix string, from math.Point2L
 	}
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "RANGE/BEARING/FIX"},
-		responseArea: formatRangeBearing(from, fixPos, ctx.NmPerLongitude, ctx.MagneticVariation,
+		responseArea: formatRangeBearing(from, fixPos, ctx.MagneticVariation,
 			false, 0, "FROM TB TO FIX "+fix),
 	}, nil
 }
@@ -567,7 +568,7 @@ func handleLBFixTrk(ep *Scope, ctx *scope.Context, fix string, trk *sim.Track) (
 	rt := ep.TrackState[trk.ADSBCallsign].Track
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "RANGE/BEARING/FIX"},
-		responseArea: formatRangeBearing(rt.Location, fixPos, ctx.NmPerLongitude, ctx.MagneticVariation,
+		responseArea: formatRangeBearing(rt.Location, fixPos, ctx.MagneticVariation,
 			false, rt.Groundspeed, "FROM TB TO FIX "+fix),
 	}, nil
 }
@@ -580,7 +581,7 @@ func handleLBFixSpeedTrk(ep *Scope, ctx *scope.Context, fix string, speed int, t
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "RANGE/BEARING/FIX"},
 		responseArea: formatRangeBearing(ep.TrackState[trk.ADSBCallsign].Track.Location, fixPos,
-			ctx.NmPerLongitude, ctx.MagneticVariation, false, float32(speed), "FROM TB TO FIX "+fix),
+			ctx.MagneticVariation, false, float32(speed), "FROM TB TO FIX "+fix),
 	}, nil
 }
 

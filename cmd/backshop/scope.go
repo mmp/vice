@@ -588,7 +588,7 @@ func (s *scopeView) drawTools(a *app, cb *renderer.CommandBuffer) {
 		ld.AddLine(pw0, pw1, toolColor)
 
 		nm := math.NMDistance2LL(p0, p1)
-		hdg := math.TrueToMagnetic(math.Heading2LL(p0, p1, a.cc.State.NmPerLongitude),
+		hdg := math.TrueToMagnetic(math.Heading2LL(p0, p1),
 			a.cc.State.MagneticVariation)
 		mid := [2]float32{(pw0[0] + pw1[0]) / 2, (pw0[1] + pw1[1]) / 2}
 		td.AddText(fmt.Sprintf("%.2f nm / %03.0f", nm, float32(hdg)), [2]float32{mid[0] + 6, mid[1] + 16}, style)

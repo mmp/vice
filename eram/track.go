@@ -76,11 +76,11 @@ func (ts *TrackState) HaveHeading() bool {
 	return !ts.PreviousTrack.Location.IsZero()
 }
 
-func (ts *TrackState) TrackHeading(nmPerLongitude float32) math.TrueHeading {
+func (ts *TrackState) TrackHeading() math.TrueHeading {
 	if !ts.HaveHeading() {
 		return -1
 	}
-	return math.Heading2LL(ts.PreviousTrack.Location, ts.Track.Location, nmPerLongitude)
+	return math.Heading2LL(ts.PreviousTrack.Location, ts.Track.Location)
 }
 
 func (ep *Scope) trackStateForACID(ctx *scope.Context, acid sim.ACID) (*TrackState, bool) {
@@ -686,7 +686,7 @@ func (ep *Scope) drawPTLs(ctx *scope.Context, tracks []sim.Track, transforms sco
 		speed := state.Track.Groundspeed
 		dist := speed / 60 * float32(ep.VelocityTime)
 		pos := state.Track.Location
-		heading := state.TrackHeading(ctx.NmPerLongitude)
+		heading := state.TrackHeading()
 		if heading == -1 {
 			continue // dont draw PTLs for tracks that don't have a calculated heading
 		}

@@ -240,7 +240,7 @@ func (sp *Scope) drawRBLs(ctx *scope.Context, transforms scope.Transformations, 
 
 	drawRBL := func(p0 math.Point2LL, p1 math.Point2LL, idx int, gs float32) {
 		// Format the range-bearing line text for the two positions.
-		hdg := float32(math.TrueToMagnetic(math.Heading2LL(p0, p1, ctx.NmPerLongitude), ctx.MagneticVariation))
+		hdg := float32(math.TrueToMagnetic(math.Heading2LL(p0, p1), ctx.MagneticVariation))
 		dist := math.NMDistance2LL(p0, p1)
 		text := fmt.Sprintf(" %03d/%.2f", int(hdg+.5), dist) // leading space for alignment
 		if gs != 0 {
@@ -460,7 +460,7 @@ func (sp *Scope) drawPTLs(ctx *scope.Context, transforms scope.Transformations, 
 		dist := float32(state.track.Groundspeed) / 60 * ps.PTLLength
 
 		// h is a vector in nm coordinates with length l=dist
-		hdg := float32(state.TrackHeading(ctx.NmPerLongitude))
+		hdg := float32(state.TrackHeading())
 		h := math.SinCos(math.Radians(hdg))
 		h = math.Scale2f(h, dist)
 		end := math.Add2f(math.LL2NM(state.track.Location, ctx.NmPerLongitude), h)
@@ -553,13 +553,13 @@ func (sp *Scope) drawRingsAndCones(ctx *scope.Context, transforms scope.Transfor
 			if drawATPACone {
 				// The cone is oriented to point toward the leading aircraft.
 				if sfront, ok := sp.TrackState[state.ATPALeadAircraftCallsign]; ok {
-					coneHeading = float32(math.TrueToMagnetic(math.Heading2LL(state.track.Location, sfront.track.Location,
-						ctx.NmPerLongitude), ctx.MagneticVariation))
+					coneHeading = float32(math.TrueToMagnetic(math.Heading2LL(state.track.Location, sfront.track.Location),
+						ctx.MagneticVariation))
 				}
 				coneColor = ps.Brightness.ATPA.ScaleRGB(sp.Colors.JRingCone)
 			} else {
 				// The cone is oriented along the aircraft's heading.
-				coneHeading = float32(math.TrueToMagnetic(state.TrackHeading(ctx.NmPerLongitude), ctx.MagneticVariation))
+				coneHeading = float32(math.TrueToMagnetic(state.TrackHeading(), ctx.MagneticVariation))
 				coneColor = ps.Brightness.TPA.ScaleRGB(sp.Colors.JRingCone)
 			}
 			rot := math.Rotator2f(coneHeading)
@@ -722,7 +722,7 @@ func (rbl RangeBearingLine) GetPoints(ctx *scope.Context, sp *Scope) (math.Point
 	return getLoc(0), getLoc(1)
 }
 
-func (sp *Scope) displaySignificantPointInfo(p0, p1 math.Point2LL, nmPerLongitude, magneticVariation float32, now sim.Time) CommandStatus {
+func (sp *Scope) displaySignificantPointInfo(p0, p1 math.Point2LL, magneticVariation float32, now sim.Time) CommandStatus {
 	// Find the closest significant point to p1.
 	minDist := float32(1000000)
 	var closest *sim.SignificantPoint
@@ -748,7 +748,7 @@ func (sp *Scope) displaySignificantPointInfo(p0, p1 math.Point2LL, nmPerLongitud
 		d := math.NMDistance2LL(p0, sig.Location.Point2LL)
 		str := ""
 		if d > 1 { // no bearing range if within 1nm
-			hdg := float32(math.TrueToMagnetic(math.Heading2LL(p0, sig.Location.Point2LL, nmPerLongitude), magneticVariation))
+			hdg := float32(math.TrueToMagnetic(math.Heading2LL(p0, sig.Location.Point2LL), magneticVariation))
 			str = fmt.Sprintf("%03d/%.2f ", int(hdg), d)
 			for len(str) < 9 {
 				str += " "

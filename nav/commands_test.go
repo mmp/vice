@@ -189,7 +189,7 @@ func TestTurnDirectionIsForTheTurnOntoTheLeg(t *testing.T) {
 			fs := &f.nav.FlightState
 			detgy := f.nav.Waypoints[0].Location
 			bearing := func() math.MagneticHeading {
-				return math.TrueToMagnetic(math.Heading2LL(fs.Position, detgy, fs.NmPerLongitude), fs.MagneticVariation)
+				return math.TrueToMagnetic(math.Heading2LL(fs.Position, detgy), fs.MagneticVariation)
 			}
 
 			// With DETGY 90 degrees to the right, the left turn onto the
@@ -304,7 +304,7 @@ func TestCrossDistanceFromFixAtDirectionUnable(t *testing.T) {
 	fixLoc := f.nav.Waypoints[1].Location   // DETGY
 	priorLoc := f.nav.Waypoints[0].Location // SAJUL
 	approachHeading := math.TrueToMagnetic(
-		math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude),
+		math.Heading2LL(fixLoc, priorLoc),
 		f.nav.FlightState.MagneticVariation,
 	)
 	oppositeDir := math.ShortCompass(math.OppositeHeading(approachHeading))
@@ -334,7 +334,7 @@ func TestCrossDistanceFromFixAtDistanceUnable(t *testing.T) {
 	fixLoc := f.nav.Waypoints[1].Location
 	priorLoc := f.nav.Waypoints[0].Location
 	approachHeading := math.TrueToMagnetic(
-		math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude),
+		math.Heading2LL(fixLoc, priorLoc),
 		f.nav.FlightState.MagneticVariation,
 	)
 	approachDir := math.ShortCompass(approachHeading)
@@ -381,7 +381,7 @@ func TestCrossDistanceFromFixAtInsertsWaypoint(t *testing.T) {
 	fixLoc := f.nav.Waypoints[1].Location
 	priorLoc := f.nav.Waypoints[0].Location
 	approachHeading := math.TrueToMagnetic(
-		math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude),
+		math.Heading2LL(fixLoc, priorLoc),
 		f.nav.FlightState.MagneticVariation,
 	)
 	approachDir := math.ShortCompass(approachHeading)
@@ -435,7 +435,7 @@ func TestCrossDistanceFromFixAtUsesDeferredWaypoints(t *testing.T) {
 	fixLoc := deferred[0].Location
 	priorLoc := f.nav.FlightState.Position
 	approachHeading := math.TrueToMagnetic(
-		math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude),
+		math.Heading2LL(fixLoc, priorLoc),
 		f.nav.FlightState.MagneticVariation,
 	)
 	dir, err := math.ParseCardinalOrdinalDirection(math.ShortCompass(approachHeading))
@@ -485,7 +485,7 @@ func TestCrossDistanceFromFixAtIgnoresEmptyDeferredRoute(t *testing.T) {
 	fixLoc := f.nav.Waypoints[1].Location
 	priorLoc := f.nav.Waypoints[0].Location
 	approachHeading := math.TrueToMagnetic(
-		math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude),
+		math.Heading2LL(fixLoc, priorLoc),
 		f.nav.FlightState.MagneticVariation,
 	)
 	dir, err := math.ParseCardinalOrdinalDirection(math.ShortCompass(approachHeading))
@@ -523,7 +523,7 @@ func TestCrossDistanceFromFixAtReplacement(t *testing.T) {
 	fixLoc := f.nav.Waypoints[1].Location
 	priorLoc := f.nav.Waypoints[0].Location
 	approachHeading := math.TrueToMagnetic(
-		math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude),
+		math.Heading2LL(fixLoc, priorLoc),
 		f.nav.FlightState.MagneticVariation,
 	)
 	dir, _ := math.ParseCardinalOrdinalDirection(math.ShortCompass(approachHeading))
@@ -606,7 +606,7 @@ func TestCrossDistanceFromFixAtRejectsOrthogonalDirection(t *testing.T) {
 	fixLoc := f.nav.Waypoints[1].Location
 	priorLoc := f.nav.Waypoints[0].Location
 	approachHeading := math.TrueToMagnetic(
-		math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude),
+		math.Heading2LL(fixLoc, priorLoc),
 		f.nav.FlightState.MagneticVariation,
 	)
 	orthogonalDir := math.ShortCompass(math.OffsetHeading(approachHeading, 90))
@@ -637,7 +637,7 @@ func TestCrossDistanceFromFixAtUsesUnderscoreNamedPriorWaypoint(t *testing.T) {
 	fixLoc := f.nav.Waypoints[1].Location
 	priorLoc := f.nav.Waypoints[0].Location
 	approachHeading := math.TrueToMagnetic(
-		math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude),
+		math.Heading2LL(fixLoc, priorLoc),
 		f.nav.FlightState.MagneticVariation,
 	)
 	dir, err := math.ParseCardinalOrdinalDirection(math.ShortCompass(approachHeading))

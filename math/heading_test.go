@@ -282,52 +282,59 @@ func TestParseCardinalOrdinalDirection(t *testing.T) {
 
 func TestHeading2LL(t *testing.T) {
 	tests := []struct {
-		name           string
-		from           Point2LL
-		to             Point2LL
-		nmPerLongitude float32
-		expected       TrueHeading
-		tolerance      float32
+		name      string
+		from      Point2LL
+		to        Point2LL
+		expected  TrueHeading
+		tolerance float32
 	}{
 		{
-			name:           "north",
-			from:           Point2LL{-73, 40},
-			to:             Point2LL{-73, 41},
-			nmPerLongitude: 50,
-			expected:       0,
-			tolerance:      0.1,
+			name:      "north",
+			from:      Point2LL{-73, 40},
+			to:        Point2LL{-73, 41},
+			expected:  0,
+			tolerance: 0.1,
 		},
 		{
-			name:           "east",
-			from:           Point2LL{-73, 40},
-			to:             Point2LL{-72, 40},
-			nmPerLongitude: 50,
-			expected:       90,
-			tolerance:      0.1,
+			name:      "east",
+			from:      Point2LL{-73, 40},
+			to:        Point2LL{-72, 40},
+			expected:  90,
+			tolerance: 0.1,
 		},
 		{
-			name:           "south",
-			from:           Point2LL{-73, 41},
-			to:             Point2LL{-73, 40},
-			nmPerLongitude: 50,
-			expected:       180,
-			tolerance:      0.1,
+			name:      "south",
+			from:      Point2LL{-73, 41},
+			to:        Point2LL{-73, 40},
+			expected:  180,
+			tolerance: 0.1,
 		},
 		{
-			name:           "west",
-			from:           Point2LL{-72, 40},
-			to:             Point2LL{-73, 40},
-			nmPerLongitude: 50,
-			expected:       270,
-			tolerance:      0.1,
+			name:      "west",
+			from:      Point2LL{-72, 40},
+			to:        Point2LL{-73, 40},
+			expected:  270,
+			tolerance: 0.1,
+		},
+		{
+			// One degree of longitude at 60N is 30nm, half a degree of
+			// latitude: atan(30/30) = 45.
+			name:      "northeast at 60N",
+			from:      Point2LL{10, 59.75},
+			to:        Point2LL{11, 60.25},
+			expected:  45,
+			tolerance: 0.1,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			result := Heading2LL(tt.from, tt.to, tt.nmPerLongitude)
+			result := Heading2LL(tt.from, tt.to)
 			if Abs(float32(result)-float32(tt.expected)) > tt.tolerance {
 				t.Errorf("Heading2LL() = %f, expected %f", result, tt.expected)
+			}
+			if back := Heading2LL(tt.to, tt.from); HeadingDifference(back, OppositeHeading(result)) > 1e-3 {
+				t.Errorf("Heading2LL() reversed = %f, expected %f", back, OppositeHeading(result))
 			}
 		})
 	}

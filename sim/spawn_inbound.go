@@ -521,7 +521,7 @@ func (s *Sim) arrivalHold(arr *av.Arrival, i int, alt float32) av.Hold {
 		return holds[0]
 	}
 
-	course := math.Heading2LL(arr.Waypoints[i-1].Location, arr.Waypoints[i].Location, s.State.NmPerLongitude)
+	course := math.Heading2LL(arr.Waypoints[i-1].Location, arr.Waypoints[i].Location)
 	return av.Hold{
 		Fix:           fix,
 		InboundCourse: math.TrueToMagnetic(course, s.State.MagneticVariation),

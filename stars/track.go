@@ -194,11 +194,11 @@ func (ts *TrackState) HeadingVector(nmPerLongitude, magneticVariation float32) m
 	return math.NM2LL(v, nmPerLongitude)
 }
 
-func (ts *TrackState) TrackHeading(nmPerLongitude float32) math.TrueHeading {
+func (ts *TrackState) TrackHeading() math.TrueHeading {
 	if !ts.HaveHeading() {
 		return 0
 	}
-	return math.Heading2LL(ts.previousTrack.Location, ts.track.Location, nmPerLongitude)
+	return math.Heading2LL(ts.previousTrack.Location, ts.track.Location)
 }
 
 // radarTrack returns the most recent radar sample of the aircraft with the
@@ -785,7 +785,7 @@ func (sp *Scope) getGhostTracks(ctx *scope.Context) []*av.GhostTrack {
 
 			force := state.Ghost.State == GhostStateForced || ps.CRDA.ForceAllGhosts
 			heading := util.Select(state.HaveHeading(),
-				float32(math.TrueToMagnetic(state.TrackHeading(nmPerLongitude), ctx.MagneticVariation)),
+				float32(math.TrueToMagnetic(state.TrackHeading(), ctx.MagneticVariation)),
 				float32(state.track.Heading))
 
 			g := src.TryMakeGhost(state.track, heading, trk.FlightPlan.Scratchpad, force, offset,
@@ -876,7 +876,7 @@ func (sp *Scope) drawTrack(trk sim.Track, state *TrackState, ctx *scope.Context,
 			primary, secondary, dist := site.CheckVisibility(pos, int(state.track.TrueAltitude))
 
 			// Orient the box toward the radar
-			h := float32(math.TrueToMagnetic(math.Heading2LL(site.Position.Point2LL, pos, ctx.NmPerLongitude), ctx.MagneticVariation))
+			h := float32(math.TrueToMagnetic(math.Heading2LL(site.Position.Point2LL, pos), ctx.MagneticVariation))
 			rot := math.Rotator2f(h)
 
 			// blue box: x +/-9 pixels, y +/-3 pixels
@@ -915,7 +915,7 @@ func (sp *Scope) drawTrack(trk sim.Track, state *TrackState, ctx *scope.Context,
 			// heading with; this makes things look better when we first see a track or when
 			// restarting a simulation...
 			heading := util.Select(state.HaveHeading(),
-				float32(math.TrueToMagnetic(state.TrackHeading(ctx.NmPerLongitude), ctx.MagneticVariation)), float32(state.track.Heading))
+				float32(math.TrueToMagnetic(state.TrackHeading(), ctx.MagneticVariation)), float32(state.track.Heading))
 
 			rot := math.Rotator2f(heading)
 
@@ -1327,7 +1327,7 @@ func (sp *Scope) updateInTrailDistance(ctx *scope.Context) {
 
 				state := sp.TrackState[trk.ADSBCallsign]
 				return vol.Inside(state.track.Location, state.track.TransponderAltitude,
-					state.TrackHeading(nmPerLongitude), nmPerLongitude)
+					state.TrackHeading(), nmPerLongitude)
 			})
 
 			// Sort by distance to threshold (there will be some redundant lookups of TrackState
@@ -1493,7 +1493,7 @@ func (sp *Scope) diverging(ctx *scope.Context, a, b *sim.Track) bool {
 	}
 
 	// Intersection behind both; make sure headings are at least 15 degrees apart.
-	return math.HeadingDifference(sa.TrackHeading(nmPerLongitude), sb.TrackHeading(nmPerLongitude)) >= 15
+	return math.HeadingDifference(sa.TrackHeading(), sb.TrackHeading()) >= 15
 }
 
 func (sp *Scope) drawLeaderLines(ctx *scope.Context, dbs map[av.ADSBCallsign]datablock, transforms scope.Transformations,

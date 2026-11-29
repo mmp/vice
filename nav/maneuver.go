@@ -234,7 +234,7 @@ func (m *LateralManeuver) targetHeading(nav *Nav, wxs wx.Sample) math.MagneticHe
 	}
 	if !target.IsZero() {
 		hdg := math.TrueToMagnetic(
-			math.Heading2LL(nav.FlightState.Position, target, nav.FlightState.NmPerLongitude),
+			math.Heading2LL(nav.FlightState.Position, target),
 			nav.FlightState.MagneticVariation)
 		return nav.headingForTrack(hdg, wxs)
 	} else if m.Track != 0 {
@@ -452,10 +452,9 @@ func (nav *Nav) flyProcedureTurnIfNecessary() {
 
 	pt := wp[0].ProcedureTurn()
 	if pt.Entry180NoPT {
-		inboundHeading := math.Heading2LL(wp[0].Location, wp[1].Location, nav.FlightState.NmPerLongitude)
+		inboundHeading := math.Heading2LL(wp[0].Location, wp[1].Location)
 
-		acFixHeading := math.Heading2LL(nav.FlightState.Position, wp[0].Location,
-			nav.FlightState.NmPerLongitude)
+		acFixHeading := math.Heading2LL(nav.FlightState.Position, wp[0].Location)
 
 		if math.HeadingDifference(acFixHeading, inboundHeading) < 90 {
 			return
@@ -503,10 +502,9 @@ func (nav *Nav) crossProcedureTurnFixOutbound(alt float32) {
 func makeStandard45Maneuver(nav *Nav, wp []av.Waypoint) []LateralManeuver {
 	pt := wp[0].ProcedureTurn()
 	fixLoc := wp[0].Location
-	nmPerLong := nav.FlightState.NmPerLongitude
 	magVar := nav.FlightState.MagneticVariation
 
-	inboundHdg := math.TrueToMagnetic(math.Heading2LL(wp[0].Location, wp[1].Location, nmPerLong), magVar)
+	inboundHdg := math.TrueToMagnetic(math.Heading2LL(wp[0].Location, wp[1].Location), magVar)
 	outboundHdg := math.OppositeHeading(inboundHdg)
 	awayHdg := math.OffsetHeading(outboundHdg, util.Select(pt.RightTurns, -45, 45))
 	reverseHdg := math.OppositeHeading(awayHdg)
@@ -516,7 +514,7 @@ func makeStandard45Maneuver(nav *Nav, wp []av.Waypoint) []LateralManeuver {
 	// outbound course the procedure turn is flown on (AIM 5-4-9a1), which
 	// is the procedure turn's own turn direction. An aircraft already
 	// heading within 90 degrees of outbound makes the short turn instead.
-	acFixHdg := math.TrueToMagnetic(math.Heading2LL(nav.FlightState.Position, fixLoc, nmPerLong), magVar)
+	acFixHdg := math.TrueToMagnetic(math.Heading2LL(nav.FlightState.Position, fixLoc), magVar)
 	outboundTurn := util.Select(math.HeadingDifference(acFixHdg, outboundHdg) > 90, turn, av.TurnClosest)
 
 	// After the short turn the aircraft may be on the non-maneuvering side,
@@ -543,13 +541,12 @@ func makeStandard45Maneuver(nav *Nav, wp []av.Waypoint) []LateralManeuver {
 func makeRacetrackManeuver(nav *Nav, wp []av.Waypoint) []LateralManeuver {
 	pt := wp[0].ProcedureTurn()
 	fixLoc := wp[0].Location
-	nmPerLong := nav.FlightState.NmPerLongitude
 	magVar := nav.FlightState.MagneticVariation
 
-	inboundHdg := math.TrueToMagnetic(math.Heading2LL(wp[0].Location, wp[1].Location, nmPerLong), magVar)
+	inboundHdg := math.TrueToMagnetic(math.Heading2LL(wp[0].Location, wp[1].Location), magVar)
 	outboundHdg := math.OppositeHeading(inboundHdg)
 
-	acFixHdg := math.TrueToMagnetic(math.Heading2LL(nav.FlightState.Position, fixLoc, nmPerLong), magVar)
+	acFixHdg := math.TrueToMagnetic(math.Heading2LL(nav.FlightState.Position, fixLoc), magVar)
 
 	ptTurn := av.TurnDirection(util.Select(pt.RightTurns, av.TurnRight, av.TurnLeft))
 	entry := av.Hold{InboundCourse: inboundHdg, TurnDirection: ptTurn}.Entry(acFixHdg)
@@ -709,7 +706,7 @@ func (nav *Nav) HoldAtFix(callsign string, fix string, hold *av.Hold) speech.Com
 func (nav *Nav) makeFlyHold(callsign string, hold av.Hold) *FlyHold {
 	// Calculate heading from aircraft's current position to fix
 	pHold, _ := nav.lookup().Waypoint(hold.Fix)
-	hdg := math.TrueToMagnetic(math.Heading2LL(nav.FlightState.Position, pHold, nav.FlightState.NmPerLongitude),
+	hdg := math.TrueToMagnetic(math.Heading2LL(nav.FlightState.Position, pHold),
 		nav.FlightState.MagneticVariation)
 
 	NavLog(callsign, Time{}, NavLogHold, "makeFlyHold: headingToFix=%.1f hold_inbound=%.1f turn=%s -> %s",

@@ -272,13 +272,13 @@ func (ap *Approach) localizerTurnWaypoint(nmPerLongitude, magneticVariation floa
 	if ap.LocalizerLocation.IsZero() || ap.Threshold.IsZero() || ap.OppositeThreshold.IsZero() {
 		return Waypoint{}, false
 	}
-	wps, _ := ap.FAFSegment(nmPerLongitude, magneticVariation)
+	wps, _ := ap.FAFSegment(magneticVariation)
 	if len(wps) < 2 {
 		return Waypoint{}, false
 	}
 	course := ap.FinalApproachCourseLine(nmPerLongitude, magneticVariation)
-	if math.HeadingDifference(math.Heading2LL(course[0], course[1], nmPerLongitude),
-		ap.RunwayHeading(nmPerLongitude)) < minLocalizerTurn {
+	if math.HeadingDifference(math.Heading2LL(course[0], course[1]),
+		ap.RunwayHeading()) < minLocalizerTurn {
 		return Waypoint{}, false
 	}
 
@@ -305,7 +305,7 @@ func (ap *Approach) localizerTurnWaypoint(nmPerLongitude, magneticVariation floa
 // its IF or IAF, as when a feeder leads to a procedure turn, is taken only
 // if no route leads to the FAF directly, and then from the FAF to the fix
 // after it.
-func (ap *Approach) FAFSegment(nmPerLongitude, magneticVariation float32) (WaypointArray, int) {
+func (ap *Approach) FAFSegment(magneticVariation float32) (WaypointArray, int) {
 	type candidate struct {
 		wps     WaypointArray
 		faf     int
@@ -339,11 +339,11 @@ func (ap *Approach) FAFSegment(nmPerLongitude, magneticVariation float32) (Waypo
 		_, onHeading := wps[c.faf-1].HeadingAction()
 		c.curved = wps[c.faf-1].Arc() != nil || onHeading
 
-		in := math.Heading2LL(wps[c.faf-1].Location, wps[c.faf].Location, nmPerLongitude)
+		in := math.Heading2LL(wps[c.faf-1].Location, wps[c.faf].Location)
 		if visual {
-			c.offset = math.HeadingDifference(in, ap.RunwayHeading(nmPerLongitude))
+			c.offset = math.HeadingDifference(in, ap.RunwayHeading())
 		} else if c.faf+1 < len(wps) {
-			c.offset = math.HeadingDifference(in, math.Heading2LL(wps[c.faf].Location, wps[c.faf+1].Location, nmPerLongitude))
+			c.offset = math.HeadingDifference(in, math.Heading2LL(wps[c.faf].Location, wps[c.faf+1].Location))
 		}
 		if best.wps == nil || better(c, best) {
 			best = c
@@ -371,7 +371,7 @@ func (ap *Approach) FinalApproachCourseLine(nmPerLongitude, magneticVariation fl
 	case ap.Type == VisualApproach || ap.Type == ChartedVisualApproach:
 		return [2]math.Point2LL{ap.Threshold, ap.OppositeThreshold}
 	case ap.Type.HasLocalizer():
-		if wps, _ := ap.FAFSegment(nmPerLongitude, magneticVariation); wps != nil {
+		if wps, _ := ap.FAFSegment(magneticVariation); wps != nil {
 			if i := slices.IndexFunc(wps, func(wp Waypoint) bool { return wp.FAF() }); i != -1 {
 				if !ap.LocalizerLocation.IsZero() {
 					return [2]math.Point2LL{wps[i].Location, ap.LocalizerLocation}
@@ -390,7 +390,7 @@ func (ap *Approach) FinalApproachCourseLine(nmPerLongitude, magneticVariation fl
 // straight-in approach's runs on to the threshold. It returns a zero line
 // if the leg into the FAF is an RF leg or flown on a heading.
 func (ap *Approach) finalRun(nmPerLongitude, magneticVariation float32) [2]math.Point2LL {
-	wps, faf := ap.FAFSegment(nmPerLongitude, magneticVariation)
+	wps, faf := ap.FAFSegment(magneticVariation)
 	if wps == nil {
 		return [2]math.Point2LL{}
 	}
@@ -430,8 +430,8 @@ func LegAlongCourse(line [2]math.Point2LL, a, b math.Point2LL, nmPerLongitude fl
 	onLine := func(p math.Point2LL) bool {
 		return math.Abs(math.SignedPointLineDistance(math.LL2NM(p, nmPerLongitude), p0, p1)) < FinalCourseLateralLeeway
 	}
-	course := math.Heading2LL(line[0], line[1], nmPerLongitude)
-	return math.HeadingDifference(math.Heading2LL(a, b, nmPerLongitude), course) < finalCourseHeadingLeeway &&
+	course := math.Heading2LL(line[0], line[1])
+	return math.HeadingDifference(math.Heading2LL(a, b), course) < finalCourseHeadingLeeway &&
 		onLine(a) && onLine(b)
 }
 
@@ -439,7 +439,7 @@ func LegAlongCourse(line [2]math.Point2LL, a, b math.Point2LL, nmPerLongitude fl
 // approach course.
 func (ap *Approach) FinalApproachCourse(nmPerLongitude, magneticVariation float32) math.TrueHeading {
 	line := ap.FinalApproachCourseLine(nmPerLongitude, magneticVariation)
-	return math.Heading2LL(line[0], line[1], nmPerLongitude)
+	return math.Heading2LL(line[0], line[1])
 }
 
 // maxLocalizerOffset is how far, in degrees, an ILS or localizer approach's
@@ -458,7 +458,7 @@ func (ap *Approach) checkCourseAlignment(nmPerLongitude, magneticVariation float
 	if (ap.Type != ILSApproach && ap.Type != LocalizerApproach) || ap.Threshold.IsZero() || ap.OppositeThreshold.IsZero() {
 		return
 	}
-	offset := math.HeadingDifference(ap.FinalApproachCourse(nmPerLongitude, magneticVariation), ap.RunwayHeading(nmPerLongitude))
+	offset := math.HeadingDifference(ap.FinalApproachCourse(nmPerLongitude, magneticVariation), ap.RunwayHeading())
 	if offset > maxLocalizerOffset {
 		e.ErrorString(`final approach course is %.0f degrees off runway %s; %s approaches must be within %.1f degrees `+
 			`of the runway. Use "LDA" for an offset localizer, or the approach's actual type`, offset, ap.Runway, ap.Type, maxLocalizerOffset)
@@ -467,6 +467,6 @@ func (ap *Approach) checkCourseAlignment(nmPerLongitude, magneticVariation float
 
 // RunwayHeading returns the true heading of the approach's runway, from its
 // threshold to the opposite runway's.
-func (ap *Approach) RunwayHeading(nmPerLongitude float32) math.TrueHeading {
-	return math.Heading2LL(ap.Threshold, ap.OppositeThreshold, nmPerLongitude)
+func (ap *Approach) RunwayHeading() math.TrueHeading {
+	return math.Heading2LL(ap.Threshold, ap.OppositeThreshold)
 }

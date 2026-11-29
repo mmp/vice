@@ -179,7 +179,7 @@ func (ap *Airport) finalizeATPAVolumes(icao ICAOAirportCode, db Database, nmPerL
 				}
 
 				_, named := ap.ATPAVolumes[rwy.Id]
-				straightIn := straight && math.HeadingDifference(hdg, appr.RunwayHeading(nmPerLongitude)) <= maxLocalizerOffset
+				straightIn := straight && math.HeadingDifference(hdg, appr.RunwayHeading()) <= maxLocalizerOffset
 				vol := &ATPAVolume{
 					Id:                 util.Select(straightIn && !named, rwy.Id, name),
 					Runway:             rwy.Id,
@@ -212,7 +212,7 @@ func (ap *Airport) finalizeATPAVolumes(icao ICAOAirportCode, db Database, nmPerL
 // FAF; one without a FAF, as a charted visual may be, follows its whole
 // route.
 func (ap *Approach) atpaCourse(length, nmPerLongitude, magneticVariation float32) (Path, bool) {
-	wps, _ := ap.FAFSegment(nmPerLongitude, magneticVariation)
+	wps, _ := ap.FAFSegment(magneticVariation)
 	if wps == nil && len(ap.Waypoints) > 0 {
 		wps = ap.Waypoints[0]
 	}
@@ -223,7 +223,7 @@ func (ap *Approach) atpaCourse(length, nmPerLongitude, magneticVariation float32
 	var pts []CRDARoutePoint
 	if ap.Type.HasLocalizer() {
 		line := ap.FinalApproachCourseLine(nmPerLongitude, magneticVariation)
-		back := math.OppositeHeading(math.Heading2LL(line[0], line[1], nmPerLongitude))
+		back := math.OppositeHeading(math.Heading2LL(line[0], line[1]))
 		pts = []CRDARoutePoint{{Location: ap.Threshold}}
 		if turn := wps[len(wps)-2]; strings.HasSuffix(turn.Fix, "_LOC_TURN") {
 			pts = append(pts, CRDARoutePoint{Location: turn.Location})
@@ -235,9 +235,9 @@ func (ap *Approach) atpaCourse(length, nmPerLongitude, magneticVariation float32
 	} else {
 		start := max(slices.IndexFunc(wps, func(wp Waypoint) bool { return wp.FAF() }), 0)
 		if start > 0 {
-			course := math.Heading2LL(wps[start-1].Location, wps[start].Location, nmPerLongitude)
+			course := math.Heading2LL(wps[start-1].Location, wps[start].Location)
 			onCourse := func(i int) bool {
-				return math.HeadingDifference(math.Heading2LL(wps[i-1].Location, wps[i].Location, nmPerLongitude),
+				return math.HeadingDifference(math.Heading2LL(wps[i-1].Location, wps[i].Location),
 					course) <= maxATPACourseTurn
 			}
 			for start > 0 && onCourse(start) {

@@ -351,9 +351,8 @@ func (wa WaypointArray) checkTurnAfterFlyOver(i int, e *util.ErrorLogger) {
 		return
 	}
 
-	nmPerLongitude := math.NMPerLongitudeAt(wp)
-	inbound := math.Heading2LL(prev, wp, nmPerLongitude)
-	turn := math.HeadingSignedTurn(inbound, math.Heading2LL(wp, next, nmPerLongitude))
+	inbound := math.Heading2LL(prev, wp)
+	turn := math.HeadingSignedTurn(inbound, math.Heading2LL(wp, next))
 	switch wa[j].Turn() {
 	case TurnRight:
 		turn = util.Select(turn < 0, turn+360, turn)

@@ -1129,7 +1129,7 @@ func TestFAFSegment(t *testing.T) {
 	for name, routes := range map[string][]WaypointArray{"procedure turn feeder": feeder, "RF leg": curved} {
 		ap := &Approach{Type: RNAVApproach, Runway: "35", Threshold: thr35,
 			OppositeThreshold: math.Offset2LL(thr35, 0, 1.5, nmPerLongitude), Waypoints: routes}
-		wps, i := ap.FAFSegment(nmPerLongitude, -11)
+		wps, i := ap.FAFSegment(-11)
 		if wps[0].Fix != "IF" || wps[i].Fix != "FAF" {
 			t.Errorf("%s: got the route from %s with %s as its FAF, expected the one from IF", name, wps[0].Fix, wps[i].Fix)
 		}

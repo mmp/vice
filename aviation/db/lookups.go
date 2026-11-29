@@ -82,7 +82,7 @@ func FormatFRD(fix string, loc, p math.Point2LL) (string, bool) {
 		return "", false
 	}
 	nmPerLongitude := math.NMPerLongitudeAt(loc)
-	radial := int(math.Round(float32(math.TrueToMagnetic(math.Heading2LL(loc, p, nmPerLongitude), variation))))
+	radial := int(math.Round(float32(math.TrueToMagnetic(math.Heading2LL(loc, p), variation))))
 	if radial == 0 {
 		radial = 360
 	}

@@ -318,7 +318,7 @@ func makeNav(callsign av.ADSBCallsign, depAirport, arrAirport av.ICAOAirportCode
 
 	if nav.FlightState.Heading == 0 { // unassigned, so get the heading using the next fix
 		nav.FlightState.Heading = math.TrueToMagnetic(
-			math.Heading2LL(nav.FlightState.Position, nav.Waypoints[1].Location, nav.FlightState.NmPerLongitude),
+			math.Heading2LL(nav.FlightState.Position, nav.Waypoints[1].Location),
 			nav.FlightState.MagneticVariation)
 	}
 

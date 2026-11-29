@@ -869,7 +869,7 @@ func (s *Sim) sameRunwayLaunchInterval(prev, cur DepartureAircraft) time.Duratio
 	if !pok || !cok || pac.FlightRules != av.FlightRulesIFR || cac.FlightRules != av.FlightRulesIFR {
 		return wait // visual separation covers a pair involving a VFR
 	}
-	if climboutCoursesDiverge(prev, cur, s.State.NmPerLongitude) {
+	if climboutCoursesDiverge(prev, cur) {
 		return wait
 	}
 	if delay, ok := sameCourseLaunchDelay(prev, cur); ok {
@@ -882,21 +882,21 @@ func (s *Sim) sameRunwayLaunchInterval(prev, cur DepartureAircraft) time.Duratio
 // its climbout, measured from shortly after liftoff--past the initial turn
 // off runway heading--to the end of its precomputed launch path; ok is
 // false if the path is too short past liftoff to measure it.
-func climboutCourse(dep DepartureAircraft, nmPerLongitude float32) (math.TrueHeading, bool) {
+func climboutCourse(dep DepartureAircraft) (math.TrueHeading, bool) {
 	i0 := int((dep.AirborneTime + climboutCourseDelay) / time.Second)
 	i1 := len(dep.LaunchPath) - 1
 	if dep.AirborneTime == 0 || i1-i0 < 15 {
 		return 0, false
 	}
-	return math.Heading2LL(dep.LaunchPath[i0], dep.LaunchPath[i1], nmPerLongitude), true
+	return math.Heading2LL(dep.LaunchPath[i0], dep.LaunchPath[i1]), true
 }
 
 // climboutCoursesDiverge reports whether the two departures' climbout
 // courses diverge by at least minDivergentCourseAngle; if either course
 // can't be measured it conservatively reports false.
-func climboutCoursesDiverge(prev, cur DepartureAircraft, nmPerLongitude float32) bool {
-	ph, pok := climboutCourse(prev, nmPerLongitude)
-	ch, cok := climboutCourse(cur, nmPerLongitude)
+func climboutCoursesDiverge(prev, cur DepartureAircraft) bool {
+	ph, pok := climboutCourse(prev)
+	ch, cok := climboutCourse(cur)
 	return pok && cok && math.HeadingDifference(ph, ch) >= minDivergentCourseAngle
 }
 

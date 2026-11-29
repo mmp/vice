@@ -932,7 +932,7 @@ func (s *Sim) routePositionReport(ac *Aircraft) *speech.RadioTransmission {
 	if len(fixes) > 0 {
 		dist := func(wp av.Waypoint) float32 { return math.NMDistance2LL(ac.Position(), wp.Location) }
 		nearest := slices.MinFunc(fixes, func(a, b av.Waypoint) int { return cmp.Compare(dist(a), dist(b)) })
-		rt.Add(relativePosition(ac.Position(), nearest.Location, s.State.NmPerLongitude)+" {fix}", nearest.Fix)
+		rt.Add(relativePosition(ac.Position(), nearest.Location)+" {fix}", nearest.Fix)
 	}
 
 	cur := ac.Altitude()

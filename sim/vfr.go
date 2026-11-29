@@ -260,9 +260,9 @@ func (s *Sim) vfrPositionReference(ac *Aircraft) vfrPositionReference {
 // relativePosition says where p is from ref the way a pilot reports it,
 // ready to precede the name of ref: "overhead", "one mile North of", or
 // "5 miles West of".
-func relativePosition(p, ref math.Point2LL, nmPerLongitude float32) string {
+func relativePosition(p, ref math.Point2LL) string {
 	dist := math.NMDistance2LL(p, ref)
-	dir := math.Compass(math.Heading2LL(ref, p, nmPerLongitude))
+	dir := math.Compass(math.Heading2LL(ref, p))
 	if dist < 1 {
 		return "overhead"
 	} else if nm := int(dist + 0.5); nm == 1 {
@@ -280,7 +280,7 @@ func (s *Sim) generateFlightFollowingMessage(ac *Aircraft, r *rand.Rand) *speech
 	if dist < 2 && ref.Airport == ac.DepartureAirport {
 		rt.Add("departing {airport}", ac.DepartureAirport)
 	} else {
-		loc := relativePosition(ac.Position(), ref.Location, s.State.NmPerLongitude)
+		loc := relativePosition(ac.Position(), ref.Location)
 		switch {
 		case ref.Airport != "":
 			rt.Add(loc+" {airport}", ref.Airport)

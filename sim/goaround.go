@@ -157,7 +157,7 @@ func (s *Sim) getGoAroundProcedureForAircraft(ac *Aircraft) *GoAroundProcedure {
 
 	approach := ac.Nav.Approach.Assigned
 	return &GoAroundProcedure{
-		Heading:           int(math.TrueToMagnetic(approach.RunwayHeading(s.State.NmPerLongitude), s.State.MagneticVariation) + 0.5),
+		Heading:           int(math.TrueToMagnetic(approach.RunwayHeading(), s.State.MagneticVariation) + 0.5),
 		IsRunwayHeading:   true,
 		Altitude:          1000 * int((ac.Nav.FlightState.ArrivalAirportElevation+2500)/1000),
 		HandoffController: s.getGoAroundController(ac),

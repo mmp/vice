@@ -862,7 +862,7 @@ func TestCrossDistanceFromFixAtAltitude(t *testing.T) {
 	// Find the correct approach direction.
 	fixLoc := f.nav.Waypoints[1].Location
 	priorLoc := f.nav.Waypoints[0].Location
-	approachHeading := math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude)
+	approachHeading := math.Heading2LL(fixLoc, priorLoc)
 	approachDir := math.ShortCompass(approachHeading)
 	dir, err := math.ParseCardinalOrdinalDirection(approachDir)
 	if err != nil {
@@ -908,7 +908,7 @@ func TestCrossDistanceFromApproachFixAtAltitudeBeforeClearance(t *testing.T) {
 	if roslyIdx > 0 {
 		priorLoc = assignedWps[roslyIdx-1].Location
 	}
-	approachHeading := math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude)
+	approachHeading := math.Heading2LL(fixLoc, priorLoc)
 	dir, err := math.ParseCardinalOrdinalDirection(math.ShortCompass(approachHeading))
 	if err != nil {
 		t.Fatalf("failed to parse direction: %v", err)

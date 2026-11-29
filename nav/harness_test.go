@@ -145,7 +145,7 @@ func NewArrivalFlight(t testing.TB, cfg ArrivalConfig) *FlightTest {
 	if cfg.InitialHeading != 0 {
 		initialHeading = math.MagneticHeading(cfg.InitialHeading)
 	} else if len(navWps) > 1 {
-		trueHdg := math.Heading2LL(navWps[0].Location, navWps[1].Location, nmPerLongitude)
+		trueHdg := math.Heading2LL(navWps[0].Location, navWps[1].Location)
 		initialHeading = math.TrueToMagnetic(trueHdg, magneticVariation)
 	}
 
@@ -263,7 +263,7 @@ func TestContactMessageIncludesCrossDistanceAltitudeAndSpeed(t *testing.T) {
 
 	fixLoc := f.nav.Waypoints[1].Location
 	priorLoc := f.nav.Waypoints[0].Location
-	approachHeading := math.Heading2LL(fixLoc, priorLoc, f.nav.FlightState.NmPerLongitude)
+	approachHeading := math.Heading2LL(fixLoc, priorLoc)
 	dir, err := math.ParseCardinalOrdinalDirection(math.ShortCompass(approachHeading))
 	if err != nil {
 		t.Fatalf("failed to parse direction: %v", err)
@@ -1077,11 +1077,11 @@ func LookupApproachGeometry(t testing.TB, airport av.ICAOAirportCode, approachID
 		a.OppositeThreshold = opp.Threshold
 	}
 
-	rwyHdg := a.RunwayHeading(nmPerLong)
+	rwyHdg := a.RunwayHeading()
 
 	// Find FAF location.
 	var fafLoc math.Point2LL
-	if wps, idx := a.FAFSegment(nmPerLong, magVar); wps != nil {
+	if wps, idx := a.FAFSegment(magVar); wps != nil {
 		fafLoc = wps[idx].Location
 	}
 

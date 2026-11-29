@@ -604,11 +604,7 @@ func zoneBearing(center math.Point2LL, traj *Trajectory, ft av.TypeOfFlight) int
 	if !ok {
 		return 0
 	}
-	nmPer := traj.nmPerLong
-	if nmPer < 1 {
-		nmPer = 47 // mid-latitude default when unset
-	}
-	return int(math.Heading2LL(center, pt, nmPer))
+	return int(math.Heading2LL(center, pt))
 }
 
 func zoneBucket(area *ZoneArea, ft av.TypeOfFlight) []ZoneEntry {
@@ -672,20 +668,18 @@ type Trajectory struct {
 	fieldElev  float32 // departure or arrival field elevation (feet)
 	cruiseAlt  float32 // filed altitude (feet)
 	gradient   float32 // vertical gradient in ft/nm (climb for P, descent for A)
-	nmPerLong  float32 // nm per degree longitude, for bearing computations
 }
 
 // MakeTrajectory builds the trajectory model for a flight: its route
 // waypoints, filed cruise altitude, and — for a departure or arrival — the
 // field elevation it climbs from or descends to. The vertical gradient comes
 // from acType's performance data.
-func MakeTrajectory(wps []av.Waypoint, ft av.TypeOfFlight, acType string, cruiseAlt, fieldElev, nmPerLong float32) *Trajectory {
+func MakeTrajectory(wps []av.Waypoint, ft av.TypeOfFlight, acType string, cruiseAlt, fieldElev float32) *Trajectory {
 	t := &Trajectory{
 		Waypoints:  wps,
 		FlightType: ft,
 		cruiseAlt:  cruiseAlt,
 		fieldElev:  fieldElev,
-		nmPerLong:  nmPerLong,
 	}
 	// Cumulative along-route distance per waypoint.
 	t.cumDist = make([]float32, len(wps))

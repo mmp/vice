@@ -546,7 +546,7 @@ func (s *Sim) enterPattern(ac *Aircraft, airport av.ICAOAirportCode) {
 	}
 
 	ceiling, _ := s.vfrTerminalCeiling(faaAP)
-	hdgToRwy := math.Heading2LL(ac.Position(), rwy.Threshold, s.State.NmPerLongitude)
+	hdgToRwy := math.Heading2LL(ac.Position(), rwy.Threshold)
 	if math.HeadingDifference(hdgToRwy, math.MagneticToTrue(rwy.Heading, s.State.MagneticVariation)) <= 60 && s.finalClear(airport) {
 		ac.Nav.FlyRoute(generateStraightInWaypoints(rwy, faaAP.Elevation, ceiling,
 			s.State.NmPerLongitude, s.State.MagneticVariation))

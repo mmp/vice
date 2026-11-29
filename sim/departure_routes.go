@@ -378,7 +378,7 @@ func (ss *CommonState) findPublishedDeparture(departureAirport av.ICAOAirportCod
 	// Birmingham stands in for Atlanta from Minneapolis, yet one of its routes
 	// sets off up the northeast gate.
 	towardDestination := func(c candidateDeparture) bool {
-		difference, ok := exitHeadingDifference(c, origin.Location, trueHeading, ss.NmPerLongitude)
+		difference, ok := exitHeadingDifference(c, origin.Location, trueHeading)
 		return !ok || difference <= publishedSubstituteMaxExitHeadingDifference
 	}
 	for _, substitute := range substituteAirports(departureAirport, destination, pool,
@@ -401,8 +401,7 @@ func (ss *CommonState) findPublishedDeparture(departureAirport av.ICAOAirportCod
 
 	// Nothing is routed anywhere near where this flight is going; the exits
 	// themselves say which way each one leaves.
-	if c, ok := exitTowardDestination(candidates, origin.Location, trueHeading,
-		ss.NmPerLongitude); ok {
+	if c, ok := exitTowardDestination(candidates, origin.Location, trueHeading); ok {
 		return departureChoice{candidate: c, fit: fitNearestGate, how: "nearest gate"}, nil
 	}
 	return departureChoice{route: filed}, fmt.Errorf("%w: no modeled departure heads toward %s",
@@ -466,22 +465,22 @@ func faaFallbackRoutes(from, to av.ICAOAirportCode) []db.AirportPairRoute {
 // direction the flight is really going. A fix the database can't place gets no
 // say either way.
 func exitHeadingDifference(c candidateDeparture, airport math.Point2LL,
-	trueHeading math.TrueHeading, nmPerLongitude float32) (float32, bool) {
+	trueHeading math.TrueHeading) (float32, bool) {
 	exit, ok := db.DB.LookupWaypoint(c.dep.Exit.Base())
 	if !ok {
 		return 0, false
 	}
-	return math.HeadingDifference(trueHeading, math.Heading2LL(airport, exit, nmPerLongitude)), true
+	return math.HeadingDifference(trueHeading, math.Heading2LL(airport, exit)), true
 }
 
 // exitTowardDestination picks the candidate whose exit fix lies closest in
 // direction to where the flight is really going.
 func exitTowardDestination(candidates []candidateDeparture, airport math.Point2LL,
-	trueHeading math.TrueHeading, nmPerLongitude float32) (candidateDeparture, bool) {
+	trueHeading math.TrueHeading) (candidateDeparture, bool) {
 	var best candidateDeparture
 	bestDifference := float32(0)
 	for _, c := range candidates {
-		difference, ok := exitHeadingDifference(c, airport, trueHeading, nmPerLongitude)
+		difference, ok := exitHeadingDifference(c, airport, trueHeading)
 		if !ok || difference > publishedDepartureMaxHeadingDifference {
 			continue
 		}

@@ -1075,7 +1075,7 @@ func TestUnclearedApproachRestrictionsIgnored(t *testing.T) {
 		f := newFlight(t, "appr")
 		fix := f.nav.Waypoints[1]
 		hdg := math.TrueToMagnetic(
-			math.Heading2LL(fix.Location, f.nav.FlightState.Position, f.nav.FlightState.NmPerLongitude),
+			math.Heading2LL(fix.Location, f.nav.FlightState.Position),
 			f.nav.FlightState.MagneticVariation)
 		dir, err := math.ParseCardinalOrdinalDirection(math.ShortCompass(hdg))
 		if err != nil {
@@ -1890,7 +1890,7 @@ func TestThresholdOffset(t *testing.T) {
 
 	// Perpendicularity: the on-course → offset vector should be ~90° from the course.
 	outbound := math.OppositeHeading(apg.RunwayHeading)
-	offsetHdg := math.Heading2LL(onCourse, right, apg.NmPerLongitude)
+	offsetHdg := math.Heading2LL(onCourse, right)
 	angleDiff := math.HeadingDifference(outbound, offsetHdg)
 	if gomath.Abs(float64(angleDiff)-90) > 1 {
 		t.Errorf("offset direction %.1f° differs from course %.1f° by %.1f° (want ~90°)",
@@ -3183,7 +3183,7 @@ func TestOffsetLocalizerFliesItsCourse(t *testing.T) {
 	}
 	nmPerLong := f.nav.FlightState.NmPerLongitude
 	lda := ap.FinalApproachCourseLine(nmPerLong, f.nav.FlightState.MagneticVariation)
-	if d := math.HeadingDifference(math.Heading2LL(lda[0], lda[1], nmPerLong), ap.RunwayHeading(nmPerLong)); d < 4 || d > 6 {
+	if d := math.HeadingDifference(math.Heading2LL(lda[0], lda[1]), ap.RunwayHeading()); d < 4 || d > 6 {
 		t.Fatalf("LDA course is %.1f degrees off the runway, expected about 5", d)
 	}
 	runway := [2]math.Point2LL{ap.Threshold, ap.OppositeThreshold}
@@ -3215,7 +3215,7 @@ func TestBackCourseApproachFromVectors(t *testing.T) {
 		// 12 nm out, pointed at the course 7 nm out: about a 27 degree intercept.
 		pos := apg.ThresholdOffset(12, lateral)
 		aim := apg.ThresholdOffset(7, 0)
-		hdg := math.TrueToMagnetic(math.Heading2LL(pos, aim, apg.NmPerLongitude), apg.MagneticVariation)
+		hdg := math.TrueToMagnetic(math.Heading2LL(pos, aim), apg.MagneticVariation)
 		f := NewArrivalFlight(t, ArrivalConfig{
 			Waypoints:        pos.DMSString() + " NEWPO WUNAD",
 			DepartureAirport: "KSFO",
@@ -3255,7 +3255,7 @@ func TestInterceptCloseToFAF(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	course := math.Heading2LL(secil, heftl, nmPerLong)
+	course := math.Heading2LL(secil, heftl)
 
 	pos := math.Offset2LL(heftl, math.OppositeHeading(course), 3, nmPerLong)
 	pos = math.Offset2LL(pos, math.OffsetHeading(course, -90), 0.5, nmPerLong)
@@ -3295,9 +3295,9 @@ func TestRNAVFinalOffsetFromRunway(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	course := math.Heading2LL(secil, kuhio, nmPerLong)
+	course := math.Heading2LL(secil, kuhio)
 
-	pos := math.Offset2LL(kuhio, math.OppositeHeading(course), 10, nmPerLong)
+	pos := math.Offset2LL(kuhio, math.OppositeHeading(course), 12, nmPerLong)
 	pos = math.Offset2LL(pos, math.OffsetHeading(course, 90), 0.5, nmPerLong)
 	f := NewArrivalFlight(t, ArrivalConfig{
 		Waypoints:        pos.DMSString() + " SECIL KUHIO",
@@ -3334,7 +3334,7 @@ func TestLDACoursePassingWideOfThreshold(t *testing.T) {
 	secil, _ := db.DB.LookupWaypoint("SECIL")
 	heftl, _ := db.DB.LookupWaypoint("HEFTL")
 	nmPerLong := math.NMPerLongitudeAt(heftl)
-	course := math.Heading2LL(secil, heftl, nmPerLong)
+	course := math.Heading2LL(secil, heftl)
 
 	// The headings the reporting user gave, from 7nm before HEFTL and 0.6nm
 	// left of the localizer.
@@ -3356,7 +3356,7 @@ func TestLDACoursePassingWideOfThreshold(t *testing.T) {
 
 			ap := f.nav.Approach.Assigned
 			loc := ap.FinalApproachCourseLine(nmPerLong, f.nav.FlightState.MagneticVariation)
-			if d := math.HeadingDifference(math.Heading2LL(loc[0], loc[1], nmPerLong), course); d > 0.1 {
+			if d := math.HeadingDifference(math.Heading2LL(loc[0], loc[1]), course); d > 0.1 {
 				t.Fatalf("localizer course is %.2f degrees off the line through SECIL and HEFTL", d)
 			}
 
@@ -3379,7 +3379,7 @@ func TestLDACoursePassingWideOfThreshold(t *testing.T) {
 
 			f.StepUntil("reached the threshold", func() bool { return f.nav.Waypoints[0].Fix == "PHNL" })
 			runway := [2]math.Point2LL{ap.Threshold, ap.OppositeThreshold}
-			rwyHdg := math.TrueToMagnetic(ap.RunwayHeading(nmPerLong), f.nav.FlightState.MagneticVariation)
+			rwyHdg := math.TrueToMagnetic(ap.RunwayHeading(), f.nav.FlightState.MagneticVariation)
 			if d := math.HeadingDifference(f.nav.FlightState.Heading, rwyHdg); d > 3 {
 				t.Errorf("heading %.0f at the threshold, want the runway's %.0f", f.nav.FlightState.Heading, rwyHdg)
 			}

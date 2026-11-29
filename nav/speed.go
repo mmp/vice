@@ -597,7 +597,7 @@ func (nav *Nav) governingSpeed(targetAltitude float32, rules av.FlightRules, wxs
 // with the additives for the arrival airport's wind or, without a METAR
 // that gives its direction, the wind where the aircraft is.
 func (nav *Nav) approachSpeed(wxs wx.Sample, arrivalMETAR *wx.METAR) float32 {
-	hdg := nav.Approach.Assigned.RunwayHeading(nav.FlightState.NmPerLongitude)
+	hdg := nav.Approach.Assigned.RunwayHeading()
 	if arrivalMETAR != nil && arrivalMETAR.WindDir != nil { // METAR and non-VRB winds
 		windSpeed := float32(arrivalMETAR.WindSpeed)
 		windGust := windSpeed // default: no gust above steady wind

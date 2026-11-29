@@ -276,7 +276,7 @@ func (ac *Aircraft) canRequestVisualApproach() bool {
 
 // bearingTo returns the magnetic bearing from the aircraft to p.
 func (ac *Aircraft) bearingTo(p math.Point2LL) math.MagneticHeading {
-	return math.TrueToMagnetic(math.Heading2LL(ac.Position(), p, ac.NmPerLongitude()), ac.MagneticVariation())
+	return math.TrueToMagnetic(math.Heading2LL(ac.Position(), p), ac.MagneticVariation())
 }
 
 // oclockBearing returns the magnetic bearing of the controller's "(oclock)
@@ -897,7 +897,7 @@ func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, cruise Cr
 	if idx := rand.SampleFiltered(r, arr.CruiseAltitudes, withinCeiling(perf)); idx != -1 {
 		ac.CruiseAltitude = arr.CruiseAltitudes[idx]
 	} else {
-		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, nmPerLongitude, magneticVariation, r)
+		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, magneticVariation, r)
 	}
 	ac.TypeOfFlight = av.FlightTypeArrival
 
@@ -935,7 +935,7 @@ func (ac *Aircraft) InitializeDeparture(ap *av.Airport, departureAirport av.ICAO
 	if idx := rand.SampleFiltered(r, dep.Altitudes, withinCeiling(perf)); idx != -1 {
 		ac.CruiseAltitude = dep.Altitudes[idx]
 	} else {
-		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, nmPerLongitude, magneticVariation, r)
+		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, magneticVariation, r)
 	}
 
 	ac.TypeOfFlight = av.FlightTypeDeparture
@@ -989,7 +989,7 @@ func (ac *Aircraft) InitializeOverflight(of *av.Overflight, delays nav.PilotDela
 		ac.CruiseAltitude = of.CruiseAltitudes[idx]
 	} else {
 		cruise := CruiseLimits{Floor: of.Waypoints.AltitudeFloor()}
-		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, nmPerLongitude, magneticVariation, r)
+		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, magneticVariation, r)
 	}
 	ac.TypeOfFlight = av.FlightTypeOverflight
 
@@ -1256,14 +1256,13 @@ func terrainFloor(depAirport, arrAirport av.ICAOAirportCode) int {
 
 // cruiseCourse is the magnetic course the flight makes good, which decides
 // which side of the hemispheric rule its altitude falls on.
-func cruiseCourse(depAirport, arrAirport av.ICAOAirportCode, nmPerLongitude float32,
-	magneticVariation float32) math.MagneticHeading {
+func cruiseCourse(depAirport, arrAirport av.ICAOAirportCode, magneticVariation float32) math.MagneticHeading {
 	dep, dok := db.DB.Airports[depAirport]
 	arr, aok := db.DB.Airports[arrAirport]
 	if !dok || !aok {
 		return 0
 	}
-	return math.TrueToMagnetic(math.Heading2LL(dep.Location, arr.Location, nmPerLongitude),
+	return math.TrueToMagnetic(math.Heading2LL(dep.Location, arr.Location),
 		magneticVariation)
 }
 
@@ -1284,7 +1283,7 @@ type CruiseLimits struct {
 // shouldn't be dragged down because trips that long usually are--what trips
 // like it are flown at.
 func (ac *Aircraft) FiledCruiseAltitude(perf av.AircraftPerformance, limits CruiseLimits,
-	nmPerLongitude float32, magneticVariation float32, r *rand.Rand) int {
+	magneticVariation float32, r *rand.Rand) int {
 	ceiling := int(perf.Ceiling)
 	if ac.FlightRules == av.FlightRulesVFR {
 		// VFRs stay out of class A airspace, and they cruise 500' above
@@ -1302,7 +1301,7 @@ func (ac *Aircraft) FiledCruiseAltitude(perf av.AircraftPerformance, limits Crui
 	}
 	a = a.biasedTo(plausibleCruiseBand(ac.DepartureAirport, ac.ArrivalAirport, perf)) // what trips like it are flown at
 
-	alt := a.sample(r, cruiseCourse(ac.DepartureAirport, ac.ArrivalAirport, nmPerLongitude, magneticVariation),
+	alt := a.sample(r, cruiseCourse(ac.DepartureAirport, ac.ArrivalAirport, magneticVariation),
 		ceiling)
 	if ac.FlightRules == av.FlightRulesVFR {
 		alt += 500

@@ -677,13 +677,12 @@ func runCourseInterceptCase(t *testing.T, hOff, cOff, windRel float32, windKts f
 	skorr, _ := db.DB.LookupWaypoint("SKORR")
 	wavey, _ := db.DB.LookupWaypoint("WAVEY")
 	kjfk := db.DB.Airports["KJFK"]
-	nmPerLong := math.NMPerLongitudeAt(kjfk.Location)
 	magVar, err := db.DB.MagneticGrid.Lookup(kjfk.Location)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	direct := math.TrueToMagnetic(math.Heading2LL(skorr, wavey, nmPerLong), magVar)
+	direct := math.TrueToMagnetic(math.Heading2LL(skorr, wavey), magVar)
 	heading := math.NormalizeHeading(direct + math.MagneticHeading(hOff))
 	course := math.NormalizeHeading(direct + math.MagneticHeading(cOff))
 
@@ -784,7 +783,7 @@ func benchOutboundState(b *testing.B) (*FlightTest, math.Point2LL, math.Magnetic
 	for math.NMDistance2LLFast(f.nav.FlightState.Position, pB, nmPerLong) > 2.5 {
 		f.tickOnce()
 	}
-	hdg := math.TrueToMagnetic(math.Heading2LL(pB, pC, nmPerLong), f.nav.FlightState.MagneticVariation)
+	hdg := math.TrueToMagnetic(math.Heading2LL(pB, pC), f.nav.FlightState.MagneticVariation)
 	return f, pB, hdg
 }
 

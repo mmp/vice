@@ -233,7 +233,7 @@ func flyPatternEntry(t *testing.T, aircraftType string, scale float32) patternEn
 			MagneticVariation:       magneticVariation,
 			NmPerLongitude:          nmPerLongitude,
 			Position:                start,
-			Heading:                 math.TrueToMagnetic(math.Heading2LL(start, wps[0].Location, nmPerLongitude), magneticVariation),
+			Heading:                 math.TrueToMagnetic(math.Heading2LL(start, wps[0].Location), magneticVariation),
 			Altitude:                altitude,
 			IAS:                     speed,
 			GS:                      speed,

@@ -66,7 +66,7 @@ func (s *Sim) makeTrajectory(ac *Aircraft, nasFp *FlightPlan) *enroute.Trajector
 		fieldElev = ac.Nav.FlightState.ArrivalAirportElevation
 	}
 	traj := enroute.MakeTrajectory(ac.Nav.Waypoints, nasFp.TypeOfFlight, nasFp.AircraftType,
-		cruiseAlt, fieldElev, s.State.NmPerLongitude)
+		cruiseAlt, fieldElev)
 	if ec := s.State.ERAMCoordination; ec != nil && len(ec.Restrictions) > 0 {
 		arrivalAirport := ac.ArrivalAirport
 		traj.ApplyRestrictions(ec.Restrictions, nasFp.Route, arrivalAirport,

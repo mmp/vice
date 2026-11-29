@@ -356,7 +356,7 @@ func (nav *Nav) CrossDistanceFromFixAt(fix string, dist float32, dir math.Cardin
 	// Direction validation uses the inbound magnetic course to the fix, since
 	// the controller-issued direction is spoken relative to the magnetic compass.
 	approachHeading := math.TrueToMagnetic(
-		math.Heading2LL(fixLoc, priorLoc, nav.FlightState.NmPerLongitude),
+		math.Heading2LL(fixLoc, priorLoc),
 		nav.FlightState.MagneticVariation,
 	)
 	if math.HeadingDifference(float32(approachHeading), dir.Heading()) > 45 {

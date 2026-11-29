@@ -662,7 +662,7 @@ func (s *Sim) matchTrafficCall(ac *Aircraft, oclock, miles, callAlt int, altUnkn
 		// back past the aircraft and match traffic at its six o'clock.
 		rng := math.NMDistance2LL(ac.Position(), candidate.Position())
 		off := math.Radians(math.HeadingDifference(callBearing,
-			math.Heading2LL(ac.Position(), candidate.Position(), nmPerLong)))
+			math.Heading2LL(ac.Position(), candidate.Position())))
 		alongTrack := rng * math.Cos(off)
 		if alongTrack <= 0 || rng*math.Sin(off) > maxCrossTrack ||
 			math.Abs(alongTrack-float32(miles)) > trafficCallAlongTrackNM {

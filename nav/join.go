@@ -299,7 +299,7 @@ func (nav *Nav) routeJoinManeuvers(join RouteJoin, hdg math.MagneticHeading, tur
 		end++
 	}
 	fix := wps[end]
-	course := math.TrueToMagnetic(math.Heading2LL(wps[start].Location, fix.Location, fs.NmPerLongitude),
+	course := math.TrueToMagnetic(math.Heading2LL(wps[start].Location, fix.Location),
 		fs.MagneticVariation)
 	m := flyHeadingUntilIntercept(hdg, turn, fix.Location, course)
 	m.Until.InterceptTurn = av.TurnClosest
@@ -375,11 +375,11 @@ func procedureLeg(onProcedure func(av.Waypoint) bool) func(a, b av.Waypoint) boo
 // which of those crossings is nearer comes down to rounding, so they come in
 // the order of their routes.
 func (nav *Nav) forwardRouteIntercepts(hdg math.TrueHeading, routes []av.WaypointArray) []av.RouteRayIntersection {
-	pos, nmPerLong := nav.FlightState.Position, nav.FlightState.NmPerLongitude
+	pos := nav.FlightState.Position
 	hits := util.FilterSlice(av.IntersectRayWithRoutes(pos, hdg, routes),
 		func(hit av.RouteRayIntersection) bool {
 			route := routes[hit.RouteIndex]
-			segHdg := math.Heading2LL(route[hit.Index].Location, route[hit.Index+1].Location, nmPerLong)
+			segHdg := math.Heading2LL(route[hit.Index].Location, route[hit.Index+1].Location)
 			return math.HeadingDifference(hdg, segHdg) <= 90
 		})
 	slices.SortStableFunc(hits, func(a, b av.RouteRayIntersection) int {

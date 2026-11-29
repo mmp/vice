@@ -660,7 +660,7 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 				if rwy.GoAround.Heading == 0 {
 					rwy.GoAround.IsRunwayHeading = true
 					if len(approaches) > 0 {
-						rwy.GoAround.Heading = int(math.TrueToMagnetic(approaches[0].RunwayHeading(sg.NmPerLongitude),
+						rwy.GoAround.Heading = int(math.TrueToMagnetic(approaches[0].RunwayHeading(),
 							sg.MagneticVariation) + 0.5)
 					}
 				} else if rwy.GoAround.Heading < 1 || rwy.GoAround.Heading > 360 {

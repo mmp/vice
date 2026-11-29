@@ -182,7 +182,7 @@ func (aw *Airwork) fly(nav *Nav, wxs wx.Sample) bool {
 		if seg.Kind == AirworkCircle {
 			side := math.MagneticToTrue(fs.Heading, fs.MagneticVariation) + math.TrueHeading(90*math.Sign(seg.Turn))
 			pr.Center = math.Offset2LL(fs.Position, side, seg.Radius, fs.NmPerLongitude)
-			pr.Bearing = math.Heading2LL(pr.Center, fs.Position, fs.NmPerLongitude)
+			pr.Bearing = math.Heading2LL(pr.Center, fs.Position)
 		}
 	}
 
@@ -203,7 +203,7 @@ func (aw *Airwork) fly(nav *Nav, wxs wx.Sample) bool {
 		f = min(pr.Done/seg.Distance, 1)
 	case AirworkStayNear:
 		if math.NMDistance2LL(fs.Position, aw.Center) > aw.Radius/4 {
-			hdg := math.Heading2LL(fs.Position, aw.Center, fs.NmPerLongitude)
+			hdg := math.Heading2LL(fs.Position, aw.Center)
 			nav.turnToward(math.TrueToMagnetic(hdg, fs.MagneticVariation), airworkStayNearBank, wxs)
 		}
 		pr.Done++
@@ -245,7 +245,7 @@ func (aw *Airwork) flyCircle(nav *Nav, wxs wx.Sample) float32 {
 	seg, pr := aw.Segments[0], &aw.Progress
 	dir := math.Sign(seg.Turn)
 
-	b := math.Heading2LL(pr.Center, fs.Position, fs.NmPerLongitude)
+	b := math.Heading2LL(pr.Center, fs.Position)
 	pr.Done += dir * math.HeadingSignedTurn(pr.Bearing, b)
 	pr.Bearing = b
 
@@ -582,7 +582,7 @@ func (p *airworkPlanner) reposition() {
 		return
 	}
 	p.changeSpeed(p.cruise())
-	hdg := math.TrueToMagnetic(math.Heading2LL(p.pos, p.aw.Center, fs.NmPerLongitude), fs.MagneticVariation)
+	hdg := math.TrueToMagnetic(math.Heading2LL(p.pos, p.aw.Center), fs.MagneticVariation)
 	p.track(hdg, d-p.r.Float32Range(0, p.aw.Radius/4))
 	p.pos = p.aw.Center
 }
@@ -592,7 +592,7 @@ func (p *airworkPlanner) reposition() {
 // for maneuvers that work their way to one side.
 func (p *airworkPlanner) towardCenter(course math.MagneticHeading) float32 {
 	fs := &p.nav.FlightState
-	hdg := math.TrueToMagnetic(math.Heading2LL(p.pos, p.aw.Center, fs.NmPerLongitude), fs.MagneticVariation)
+	hdg := math.TrueToMagnetic(math.Heading2LL(p.pos, p.aw.Center), fs.MagneticVariation)
 	return util.Select(math.HeadingSignedTurn(course, hdg) > 0, float32(1), -1)
 }
 

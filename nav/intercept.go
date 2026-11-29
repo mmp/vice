@@ -46,8 +46,8 @@ type InterceptCourse struct {
 	Join math.Point2LL
 }
 
-func (c InterceptCourse) course(nmPerLong float32) math.TrueHeading {
-	return math.Heading2LL(c.Line[0], c.Line[1], nmPerLong)
+func (c InterceptCourse) course() math.TrueHeading {
+	return math.Heading2LL(c.Line[0], c.Line[1])
 }
 
 // extent returns the segment of the course that can be joined, in nm
@@ -56,7 +56,7 @@ func (c InterceptCourse) course(nmPerLong float32) math.TrueHeading {
 func (c InterceptCourse) extent(nmPerLong float32) (p0, p1 [2]float32) {
 	p0, p1 = math.LL2NM(c.Line[0], nmPerLong), math.LL2NM(c.Line[1], nmPerLong)
 	if c.Final {
-		p0 = math.Sub2f(p1, math.Scale2f(math.HeadingVector(c.course(nmPerLong)), c.Reach))
+		p0 = math.Sub2f(p1, math.Scale2f(math.HeadingVector(c.course()), c.Reach))
 	}
 	return
 }
@@ -66,7 +66,7 @@ func (c InterceptCourse) extent(nmPerLong float32) (p0, p1 [2]float32) {
 // leg's route.
 func (c InterceptCourse) distanceToThreshold(p [2]float32, threshold math.Point2LL, nmPerLong float32) float32 {
 	if c.Final {
-		dir := math.HeadingVector(c.course(nmPerLong))
+		dir := math.HeadingVector(c.course())
 		return math.Dot(math.Sub2f(math.LL2NM(threshold, nmPerLong), p), dir)
 	}
 	d := math.Distance2f(p, math.LL2NM(c.Line[1], nmPerLong))
@@ -182,7 +182,7 @@ func (nav *Nav) interceptCandidates() []InterceptCourse {
 	alongFinal := func(a, b math.Point2LL) bool { return false }
 	if line := ap.FinalApproachCourseLine(nmPerLong, magVar); ap.Type != av.ChartedVisualApproach && line[0] != line[1] {
 		p1 := math.LL2NM(line[1], nmPerLong)
-		dir := math.HeadingVector(math.Heading2LL(line[0], line[1], nmPerLong))
+		dir := math.HeadingVector(math.Heading2LL(line[0], line[1]))
 		alongFinal = func(a, b math.Point2LL) bool { return av.LegAlongCourse(line, a, b, nmPerLong) }
 
 		reach := float32(100)
@@ -308,7 +308,7 @@ func (nav *Nav) selectInterceptCourse(wxs wx.Sample) (InterceptCourse, bool) {
 	var bestDist float32
 	found := false
 	for _, c := range nav.interceptCandidates() {
-		courseTrue := c.course(nmPerLong)
+		courseTrue := c.course()
 		maxAngle := float32(util.Select(c.Final, maxFinalInterceptAngle, maxLegInterceptAngle))
 		if math.HeadingDifference(courseTrue, hdgTrue) > maxAngle {
 			continue
@@ -366,7 +366,7 @@ func (nav *Nav) ApproachHeading(callsign string, wxs wx.Sample, simTime Time) (h
 
 	ap := nav.Approach.Assigned
 	fs := &nav.FlightState
-	nmPerLong, magVar := fs.NmPerLongitude, fs.MagneticVariation
+	magVar := fs.MagneticVariation
 
 	switch nav.Approach.InterceptState {
 	case InitialHeading:
@@ -382,7 +382,7 @@ func (nav *Nav) ApproachHeading(callsign string, wxs wx.Sample, simTime Time) (h
 			}
 			return
 		}
-		courseTrue := course.course(nmPerLong)
+		courseTrue := course.course()
 		hdgMag := math.TrueToMagnetic(courseTrue, magVar)
 
 		// If the course lies inside the active turn to the assigned
@@ -489,7 +489,7 @@ func (nav *Nav) routeAt(course InterceptCourse, p math.Point2LL) av.WaypointArra
 	route := course.Route[course.Index+1:]
 	nmPerLong := nav.FlightState.NmPerLongitude
 	toEnd := math.Sub2f(math.LL2NM(route[0].Location, nmPerLong), math.LL2NM(p, nmPerLong))
-	if len(route) > 1 && (math.Dot(toEnd, math.HeadingVector(course.course(nmPerLong))) <= courseCaptureTolerance ||
+	if len(route) > 1 && (math.Dot(toEnd, math.HeadingVector(course.course())) <= courseCaptureTolerance ||
 		!nav.canTurnTo(route[0].Location, nav.currentTurnRadius())) {
 		route = route[1:]
 	}
@@ -542,7 +542,7 @@ func (nav *Nav) approachRecoveryFeasible(ap *av.Approach) bool {
 	}
 
 	// Check proximity to the FAF: need at least 2nm along the course.
-	wps, fafIdx := ap.FAFSegment(nmPerLong, magVar)
+	wps, fafIdx := ap.FAFSegment(magVar)
 	if wps != nil {
 		fafDist := math.NMDistance2LLFast(pos, wps[fafIdx].Location, nmPerLong)
 		if fafDist < 2 {
@@ -579,7 +579,7 @@ func (nav *Nav) approachOvershootRequestVectors() {
 // of p, measured along the course.
 func (nav *Nav) finalWaypointsAhead(ap *av.Approach, p math.Point2LL) (av.WaypointArray, int) {
 	apHeading := ap.FinalApproachCourse(nav.FlightState.NmPerLongitude, nav.FlightState.MagneticVariation)
-	wps, idx := ap.FAFSegment(nav.FlightState.NmPerLongitude, nav.FlightState.MagneticVariation)
+	wps, idx := ap.FAFSegment(nav.FlightState.MagneticVariation)
 
 	// The aircraft joins wherever the intercept brings it, which may
 	// be abeam of or past one of the approach's fixes. Flying to one
@@ -596,8 +596,7 @@ func (nav *Nav) finalWaypointsAhead(ap *av.Approach, p math.Point2LL) (av.Waypoi
 
 	for idx > 0 {
 		prev := wps[idx-1]
-		hdg := math.Heading2LL(prev.Location, wps[idx].Location,
-			nav.FlightState.NmPerLongitude)
+		hdg := math.Heading2LL(prev.Location, wps[idx].Location)
 
 		if math.HeadingDifference(hdg, apHeading) > 5 { // not on the final approach course
 			break
@@ -633,7 +632,7 @@ func (nav *Nav) waypointsAfterIntercept() []av.Waypoint {
 		return course.Route[course.Index+1:]
 	}
 
-	courseTrue := course.course(nmPerLong)
+	courseTrue := course.course()
 	pos := math.LL2NM(fs.Position, nmPerLong)
 	join := pos
 	// In its turn onto the final the aircraft is assigned the course itself
@@ -699,7 +698,7 @@ func (nav *Nav) closingOnCourseLine(line [2]math.Point2LL, wxs wx.Sample) bool {
 
 	// The track has to be angled back toward the side of the course the
 	// aircraft is on, and by enough to actually get there.
-	course := math.Heading2LL(line[0], line[1], nav.FlightState.NmPerLongitude)
+	course := math.Heading2LL(line[0], line[1])
 	angle := math.HeadingSignedTurn(course, math.VectorHeading(v))
 	return angle*nav.signedCourseLineDistance(line) < 0 && math.Abs(angle) >= minInterceptAngle
 }

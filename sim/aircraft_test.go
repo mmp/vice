@@ -404,7 +404,7 @@ func TestFiledCruiseAltitude(t *testing.T) {
 			DepartureAirport: tc.from, ArrivalAirport: tc.to}
 		seen := make(map[int]bool)
 		for range 400 {
-			alt := ac.FiledCruiseAltitude(perf, tc.limits, 60, 12, r)
+			alt := ac.FiledCruiseAltitude(perf, tc.limits, 12, r)
 			if !slices.Contains(tc.want, alt) {
 				t.Fatalf("%s-%s %s: filed %d, want one of %v", tc.from, tc.to, tc.acType, alt, tc.want)
 			}
@@ -428,7 +428,7 @@ func TestVFRCruiseUnderCeiling(t *testing.T) {
 			ac := &Aircraft{FlightRules: av.FlightRulesVFR, AircraftType: acType,
 				DepartureAirport: trip[0], ArrivalAirport: trip[1]}
 			for range 10 {
-				if alt := ac.FiledCruiseAltitude(perf, CruiseLimits{Floor: 30000}, 52, 8, r); float32(alt) > perf.Ceiling || alt > maxVFRAltitude {
+				if alt := ac.FiledCruiseAltitude(perf, CruiseLimits{Floor: 30000}, 8, r); float32(alt) > perf.Ceiling || alt > maxVFRAltitude {
 					t.Fatalf("%s %s-%s: filed %d with a ceiling of %.0f", acType, trip[0], trip[1], alt, perf.Ceiling)
 				}
 			}

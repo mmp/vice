@@ -108,10 +108,11 @@ func ParseCardinalOrdinalDirection(s string) (CardinalOrdinalDirection, error) {
 
 // Heading2LL returns the true heading from the point |from| to the point
 // |to| in degrees. The provided points should be in latitude-longitude
-// coordinates.
-func Heading2LL(from Point2LL, to Point2LL, nmPerLongitude float32) TrueHeading {
+// coordinates. Longitude is scaled at the points' mean latitude so that
+// swapping the points gives the opposite heading.
+func Heading2LL(from Point2LL, to Point2LL) TrueHeading {
 	v := Point2LL{to[0] - from[0], to[1] - from[1]}
-	angle := Degrees(Atan2(v[0]*nmPerLongitude, v[1]*NMPerLatitude))
+	angle := Degrees(Atan2(v[0]*NMPerLongitudeAt(Mid2LL(from, to)), v[1]*NMPerLatitude))
 	return TrueHeading(NormalizeHeading(angle))
 }
 

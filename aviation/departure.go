@@ -491,7 +491,7 @@ func atDepartureEnd(wp Waypoint, r, rend Runway, nmPerLongitude float32) bool {
 func (er *ExitRoute) initialize(db Database, icao ICAOAirportCode, rwy RunwayID, r, rend Runway, nmPerLongitude float32,
 	magneticVariation float32, controlPositions map[ControlPosition]*Controller, override Waypoint,
 	e *util.ErrorLogger) {
-	course := math.TrueToMagnetic(math.Heading2LL(r.Threshold, rend.Threshold, nmPerLongitude), magneticVariation)
+	course := math.TrueToMagnetic(math.Heading2LL(r.Threshold, rend.Threshold), magneticVariation)
 
 	// Waypoints at the departure end of the runway are the old way of saying
 	// "fly the runway to the end and then turn on course"; the centerline

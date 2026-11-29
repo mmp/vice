@@ -419,8 +419,8 @@ func TestSpeedInstructionLimits(t *testing.T) {
 			}
 
 			f = newFlight(t)
-			hdg := math.TrueToMagnetic(math.Heading2LL(f.nav.Waypoints[1].Location, f.nav.Waypoints[0].Location,
-				f.nav.FlightState.NmPerLongitude), f.nav.FlightState.MagneticVariation)
+			hdg := math.TrueToMagnetic(math.Heading2LL(f.nav.Waypoints[1].Location, f.nav.Waypoints[0].Location),
+				f.nav.FlightState.MagneticVariation)
 			dir, err := math.ParseCardinalOrdinalDirection(math.ShortCompass(hdg))
 			if err != nil {
 				t.Fatal(err)

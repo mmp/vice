@@ -88,7 +88,7 @@ func (nav *Nav) intendedHeading() math.TrueHeading {
 				nav.FlightState.NmPerLongitude) > 0.5
 		}
 		if i := slices.IndexFunc(wps, far); i != -1 {
-			return math.Heading2LL(nav.FlightState.Position, wps[i].Location, nav.FlightState.NmPerLongitude)
+			return math.Heading2LL(nav.FlightState.Position, wps[i].Location)
 		}
 	}
 	return math.MagneticToTrue(nav.FlightState.Heading, magVar)
@@ -427,7 +427,7 @@ func (nav *Nav) targetHeading(callsign string, wxs wx.Sample, simTime Time) stee
 		}
 
 		// No magnetic correction yet, just the raw geometric heading vector
-		trueHdg := math.Heading2LL(fs.Position, pTarget, fs.NmPerLongitude)
+		trueHdg := math.Heading2LL(fs.Position, pTarget)
 		v := math.SinCos(math.Radians(trueHdg))
 		v = math.Scale2f(v, fs.GS)
 

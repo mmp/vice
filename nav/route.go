@@ -486,7 +486,7 @@ func (nav *Nav) missedUnreachableFix(wp av.Waypoint, wxs wx.Sample) bool {
 	}
 
 	fs := &nav.FlightState
-	bearing := math.TrueToMagnetic(math.Heading2LL(fs.Position, wp.Location, fs.NmPerLongitude), fs.MagneticVariation)
+	bearing := math.TrueToMagnetic(math.Heading2LL(fs.Position, wp.Location), fs.MagneticVariation)
 	if math.HeadingDifference(fs.Heading, bearing) < 90 {
 		return false
 	}
@@ -507,7 +507,7 @@ func (nav *Nav) missedUnreachableFix(wp av.Waypoint, wxs wx.Sample) bool {
 func (nav *Nav) outboundCourse(wp av.Waypoint) (hdg math.MagneticHeading, turn av.TurnDirection, track bool) {
 	fs := &nav.FlightState
 	courseTo := func(p math.Point2LL) math.MagneticHeading {
-		return math.TrueToMagnetic(math.Heading2LL(wp.Location, p, fs.NmPerLongitude), fs.MagneticVariation)
+		return math.TrueToMagnetic(math.Heading2LL(wp.Location, p), fs.MagneticVariation)
 	}
 
 	turn, track = av.TurnClosest, true

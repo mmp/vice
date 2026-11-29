@@ -294,7 +294,7 @@ func makePTFlight(t *testing.T, routeStr string, alt, speed float32) *FlightTest
 	var hdg math.MagneticHeading
 	var startPos math.Point2LL
 	if len(wps) > 1 {
-		inboundTrue := math.Heading2LL(wps[0].Location, wps[1].Location, nmPerLong)
+		inboundTrue := math.Heading2LL(wps[0].Location, wps[1].Location)
 		outboundTrue := math.OppositeHeading(inboundTrue)
 		startPos = math.Offset2LL(wps[0].Location, outboundTrue, 5, nmPerLong)
 		hdg = math.TrueToMagnetic(inboundTrue, magVar)
@@ -405,7 +405,7 @@ func TestStandard45TurnsOutboundOnManeuveringSide(t *testing.T) {
 			fs.Heading = math.TrueToMagnetic(math.OppositeHeading(from), fs.MagneticVariation)
 			f.nav.flyProcedureTurnIfNecessary()
 
-			outbound := math.Heading2LL(zivux, formu, fs.NmPerLongitude)
+			outbound := math.Heading2LL(zivux, formu)
 			p0 := math.LL2NM(formu, fs.NmPerLongitude)
 			p1 := math.Add2f(p0, math.HeadingVector(outbound))
 			f.StepUntil("on the outbound leg", func() bool { return len(f.nav.Heading.Maneuvers) == 5 })
@@ -431,7 +431,7 @@ func TestStandard45ShortTurnJoinsOutboundCourse(t *testing.T) {
 			fs.Heading = math.TrueToMagnetic(math.OppositeHeading(from), fs.MagneticVariation)
 			f.nav.flyProcedureTurnIfNecessary()
 
-			outbound := math.Heading2LL(zivux, formu, fs.NmPerLongitude)
+			outbound := math.Heading2LL(zivux, formu)
 			p0 := math.LL2NM(formu, fs.NmPerLongitude)
 			p1 := math.Add2f(p0, math.HeadingVector(outbound))
 			f.StepUntil("past the outbound leg", func() bool { return len(f.nav.Heading.Maneuvers) == 4 })
@@ -517,7 +517,7 @@ func TestHoldInLieuEntriesJoinApproach(t *testing.T) {
 				AssignedAltitude: 4000,
 			})
 			fs := &f.nav.FlightState
-			fs.Heading = math.TrueToMagnetic(math.Heading2LL(tc.from, wupos, nmPerLong), fs.MagneticVariation)
+			fs.Heading = math.TrueToMagnetic(math.Heading2LL(tc.from, wupos), fs.MagneticVariation)
 
 			f.ExpectApproach("R5")
 			f.DirectFix("WUPOS")
