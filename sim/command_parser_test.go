@@ -591,3 +591,29 @@ func TestSayApproachRequest(t *testing.T) {
 		t.Errorf("requests %v include a visual in IMC", counts)
 	}
 }
+
+// TestImmediateInstructions checks that a pilot told to act immediately, as
+// in a traffic alert, starts the turn sooner than one given the same
+// instruction plainly.
+func TestImmediateInstructions(t *testing.T) {
+	delay := func(commands string) time.Duration {
+		s, callsign := newCommandTestSim(t)
+		ac := s.Aircraft[callsign]
+		ac.Nav.Delays = nav.RealisticPilotDelays
+		if r := s.RunControlCommands(E2ETCW(), callsign, commands, 0, 0, "", false); r.Error != nil {
+			t.Fatalf("%s: %v", commands, r.Error)
+		}
+		if ac.Nav.DeferredNavHeading == nil {
+			t.Fatalf("%s: no pending heading", commands)
+		}
+		return ac.Nav.DeferredNavHeading.Time.Sub(s.State.SimTime.NavTime())
+	}
+	r := nav.RealisticPilotDelays.HeadingFromLNAV
+	if plain := delay("L180"); plain < r.Min || plain > r.Max {
+		t.Errorf("turn started after %s, want %s to %s", plain, r.Min, r.Max)
+	}
+	if immediate := delay("IMMEDIATE L180"); immediate < r.Min-immediateDelayReduction || immediate > r.Max-immediateDelayReduction {
+		t.Errorf("immediate turn started after %s, want %s to %s", immediate,
+			r.Min-immediateDelayReduction, r.Max-immediateDelayReduction)
+	}
+}

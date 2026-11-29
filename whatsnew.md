@@ -15,6 +15,7 @@
   - "Advise when you have the field in sight"
   - "Cleared to (fix), hold west, as published" and holds with mile legs
   - "Last aircraft, say callsign again" (`CALLSIGN`)
+- Pilots act faster on traffic alerts that say "immediately"
 - Speeds given "until" a fix or mile final now end there
 - "Resume the STAR" now works after a direct to one of its fixes
 - Fixed a crash when joining some visual approaches

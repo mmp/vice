@@ -42,6 +42,9 @@ func NewTranscriber(lg *log.Logger) *Transcriber {
 const (
 	correctionCommand = "CORRECTION"
 	rollbackCommand   = "ROLLBACK"
+	// immediateCommand marks instructions to carry out immediately, which
+	// the pilot does with less delay than usual.
+	immediateCommand = "IMMEDIATE"
 )
 
 // DecodeTranscript converts a speech transcript to aircraft control commands.
@@ -70,7 +73,9 @@ func (t *Transcriber) decode(aircraft map[string]Aircraft, transcript string) (o
 	logLocalStt("=== DecodeTranscript START ===")
 	logLocalStt("input transcript: %q", transcript)
 
-	out, settled = decodeTransmission(aircraft, tokenize(transcript))
+	tokens := tokenize(transcript)
+	out, settled = decodeTransmission(aircraft, tokens)
+	out = markUrgent(out, tokens)
 
 	logLocalStt("=== DecodeTranscript END: %q (time=%s) ===", out, time.Since(start))
 	if t.lg != nil {
@@ -236,6 +241,26 @@ func (d *decoding) splitCrossings() {
 		tokens = append(tokens, token{text: cross, sounds: pronounce(cross)}, fix)
 	}
 	d.tokens = tokens
+}
+
+// markUrgent marks the instructions of an alert that says to act
+// "immediately" (7110.65 2-1-6, 5-9-7): "traffic alert, turn right
+// immediately heading two seven zero".
+func markUrgent(out string, tokens []token) string {
+	said := func(word string) bool {
+		return slices.ContainsFunc(tokens, func(t token) bool { return t.text == word })
+	}
+	if !said("alert") || !said("immediately") {
+		return out
+	}
+	callsign, commands, ok := strings.Cut(out, " ")
+	if !ok || commands == "AGAIN" || strings.HasPrefix(commands, rollbackCommand) {
+		return out
+	}
+	if rest, ok := strings.CutPrefix(commands, correctionCommand+" "); ok {
+		return callsign + " " + correctionCommand + " " + immediateCommand + " " + rest
+	}
+	return callsign + " " + immediateCommand + " " + commands
 }
 
 // asksForCallsign reports whether the transmission asks an aircraft that

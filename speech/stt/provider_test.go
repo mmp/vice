@@ -5815,3 +5815,23 @@ func TestCallsignRequest(t *testing.T) {
 		t.Errorf("with no aircraft heard: got %q, want silence", got)
 	}
 }
+
+// TestAlertImmediately covers alerts that tell the pilot to act immediately
+// (7110.65 2-1-6, 5-9-7), whose instructions are marked so.
+func TestAlertImmediately(t *testing.T) {
+	aircraft := map[string]Aircraft{"American 100": {Callsign: "AAL100", State: "arrival", Altitude: 6000}}
+	tests := []struct{ transcript, expected string }{
+		{"traffic alert American 100 turn right immediately heading two seven zero climb and maintain eight thousand",
+			"AAL100 IMMEDIATE R270 C80"},
+		{"American 100 traffic alert advise you turn left heading one eight zero immediately", "AAL100 IMMEDIATE L180"},
+		// "Immediately" without an alert is an ordinary instruction.
+		{"American 100 turn left heading one eight zero immediately", "AAL100 L180"},
+		{"correction American 100 traffic alert turn left heading one eight zero immediately", "AAL100 CORRECTION IMMEDIATE L180"},
+	}
+	provider := NewTranscriber(nil)
+	for _, tt := range tests {
+		if got, _ := provider.DecodeTranscript(aircraft, tt.transcript, ""); got != tt.expected {
+			t.Errorf("%q: got %q, want %q", tt.transcript, got, tt.expected)
+		}
+	}
+}

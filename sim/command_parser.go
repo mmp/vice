@@ -77,6 +77,11 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 	if len(commands) > 0 && (commands[0] == correctionCommand || commands[0] == rollbackCommand) {
 		marker, commands = commands[0], commands[1:]
 	}
+	// Instructions to carry out immediately, as in an alert.
+	var urgency time.Duration
+	if len(commands) > 0 && commands[0] == immediateCommand {
+		urgency, commands = immediateDelayReduction, commands[1:]
+	}
 
 	// Update aircraft's last addressing form for readback rendering
 	if ac, ok := s.Aircraft[callsign]; ok {
@@ -159,7 +164,7 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 		if clearance && isAltitudeAssignment(command) {
 			run = s.runAltitudeBeforeClearance
 		}
-		delayReduction := sttDuration + time.Duration(len(commands)-1-i)*audioShare
+		delayReduction := urgency + sttDuration + time.Duration(len(commands)-1-i)*audioShare
 		intent, err := run(tcw, callsign, command, delayReduction)
 		if err != nil {
 			cmdErr = err
@@ -239,6 +244,17 @@ func (s *Sim) runAltitudeBeforeClearance(tcw TCW, callsign av.ADSBCallsign, comm
 	}
 	return s.AssignAltitudeBeforeClearance(tcw, callsign, alt, delayReduction)
 }
+
+const (
+	// immediateCommand is the marker that the STT decoder puts ahead of the
+	// instructions of an alert that the pilot is told to carry out
+	// immediately.
+	immediateCommand = "IMMEDIATE"
+	// immediateDelayReduction is how much sooner than usual a pilot acts on
+	// such instructions: realistic delays of 9 to 12 seconds become 3 to 6,
+	// and brief ones go to nothing.
+	immediateDelayReduction = 6 * time.Second
+)
 
 // Markers that the STT decoder puts ahead of the commands when the controller
 // revised what they had just transmitted.
