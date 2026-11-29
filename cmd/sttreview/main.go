@@ -58,8 +58,8 @@ import (
 var (
 	addr          = flag.String("addr", "127.0.0.1:8765", "`address` to serve the review page on")
 	modelsFlag    = flag.String("models", "", "comma-separated Parakeet model `files` to compare with the shipped model")
-	cacheFlag     = flag.String("cache", "~/.sttreview/transcripts.jsonl", "`file` of the models' transcripts")
-	decodesFlag   = flag.String("decodes", "~/.sttreview/decodes.json", "`file` of the decoder's outputs, which hold while speech/stt is unchanged")
+	cacheFlag     = flag.String("cache", "speech/stt/review/transcripts.jsonl", "`file` of the models' transcripts")
+	decodesFlag   = flag.String("decodes", "speech/stt/review/decodes.json", "`file` of the decoder's outputs, which hold while speech/stt is unchanged")
 	noTranscribe  = flag.Bool("no-transcribe", false, "use only the cached transcripts")
 	score         = flag.Bool("score", false, "report how often each model's transcript decodes to the labels, and exit")
 	selectFlag    = flag.Bool("select", false, "choose the transcript tests in -tests by what they cover (see selectTests), and exit")
@@ -67,8 +67,8 @@ var (
 	apply         = flag.Bool("apply", false, "with -select, change -tests to match the selection")
 	k             = flag.Int("k", 2, "with -select, pick tests until each feature is in this many `tests`")
 	testsFlag     = flag.String("tests", "speech/stt/tests", "`directory` of the transcript tests")
-	dismissedFlag = flag.String("dismissed", "~/.sttreview/dismissed.json", "`file` of the dismissed transmissions")
-	ignoredFlag   = flag.String("ignored", "~/.sttreview/ignored.json", "`file` of the reporter and session IDs whose transmissions are not reviewed")
+	dismissedFlag = flag.String("dismissed", "speech/stt/review/dismissed.json", "`file` of the dismissed transmissions")
+	ignoredFlag   = flag.String("ignored", "speech/stt/review/ignored.json", "`file` of the reporter and session IDs whose transmissions are not reviewed")
 	labelsFlag    = flag.String("labels", "speech/stt/labels", "`directory` of the reviewers' labels")
 	flaggedFlag   = flag.String("flagged", "speech/stt/flagged", "`directory` of the transmissions flagged for investigation")
 )
@@ -95,16 +95,16 @@ func run(mirror string) error {
 	if err != nil {
 		return err
 	}
-	cache, err := loadTranscriptCache(expandHome(*cacheFlag))
+	cache, err := loadTranscriptCache(*cacheFlag)
 	if err != nil {
 		return err
 	}
 	dismissed := make(map[string]string)
-	if err := readJSON(expandHome(*dismissedFlag), &dismissed); err != nil {
+	if err := readJSON(*dismissedFlag, &dismissed); err != nil {
 		return err
 	}
 	ignored := make(map[string]string)
-	if err := readJSON(expandHome(*ignoredFlag), &ignored); err != nil {
+	if err := readJSON(*ignoredFlag, &ignored); err != nil {
 		return err
 	}
 	labels, err := readReportFiles(*labelsFlag, func(l label) string { return l.Report })
@@ -161,7 +161,7 @@ func run(mirror string) error {
 	if err != nil {
 		return fmt.Errorf("run sttreview from the root of the repository: %w", err)
 	}
-	decodes, err := loadDecodeCache(expandHome(*decodesFlag), fingerprint)
+	decodes, err := loadDecodeCache(*decodesFlag, fingerprint)
 	if err != nil {
 		return err
 	}
@@ -185,8 +185,7 @@ func run(mirror string) error {
 		return fmt.Errorf("%w (another program is serving on %s; -addr picks another address)", err, *addr)
 	}
 	fmt.Printf("Review at http://%s/\n", ln.Addr())
-	s := newServer(items, *labelsFlag, *flaggedFlag, expandHome(*dismissedFlag), dismissed,
-		expandHome(*ignoredFlag), ignored)
+	s := newServer(items, *labelsFlag, *flaggedFlag, *dismissedFlag, dismissed, *ignoredFlag, ignored)
 	return http.Serve(ln, s.handler())
 }
 
@@ -203,13 +202,4 @@ func readJSON(path string, v any) error {
 		return fmt.Errorf("%s: %w", path, err)
 	}
 	return nil
-}
-
-func expandHome(path string) string {
-	if rest, ok := strings.CutPrefix(path, "~/"); ok {
-		if home, err := os.UserHomeDir(); err == nil {
-			return filepath.Join(home, rest)
-		}
-	}
-	return path
 }
