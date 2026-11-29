@@ -4509,6 +4509,9 @@ func TestInquiriesAndInformation(t *testing.T) {
 		{"say approach request", "American 870 say approach request", "AAL870 SAYAPP"},
 		{"report established", "American 870 report established", "AAL870 REPEST"},
 		{"report established on the localizer", "American 870 report established on the localizer", "AAL870 REPEST"},
+		{"report airport name in sight with position", "American 870 report Sky Harbor in sight ten o'clock one two miles", "AAL870 AP/10/12"},
+		{"airport name position report in sight", "American 870 Phoenix Sky Harbor ten o'clock twelve miles report in sight", "AAL870 AP/10/12"},
+		{"advise airport name in sight", "American 870 advise when you have Sky Harbor in sight", "AAL870 AP"},
 	}
 
 	provider := NewTranscriber(nil)
