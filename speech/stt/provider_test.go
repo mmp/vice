@@ -692,6 +692,142 @@ func TestBasicSpeedCommands(t *testing.T) {
 			},
 			expected: "ASA500 SM",
 		},
+		{
+			name:       "reduce speed by knots",
+			transcript: "Alaska 500 reduce speed twenty knots",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S-20",
+		},
+		{
+			name:       "reduce by knots",
+			transcript: "Alaska 500 reduce speed by one zero knots",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S-10",
+		},
+		{
+			name:       "slow by knots",
+			transcript: "Alaska 500 slow twenty knots",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S-20",
+		},
+		{
+			name:       "increase speed by knots",
+			transcript: "Alaska 500 increase speed one zero knots",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S+10",
+		},
+		{
+			name:       "speed change then descend",
+			transcript: "Alaska 500 reduce speed twenty knots then descend and maintain six thousand",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival", Altitude: 10000},
+			},
+			expected: "ASA500 S-20 TD60",
+		},
+		{
+			name:       "descend then speed change",
+			transcript: "Alaska 500 descend and maintain six thousand then reduce speed twenty knots",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival", Altitude: 10000},
+			},
+			expected: "ASA500 D60 TS-20",
+		},
+		{
+			name:       "reduce to speed is not a change",
+			transcript: "Alaska 500 reduce speed to two two zero knots",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S220",
+		},
+		{
+			name:       "resume published speed",
+			transcript: "Alaska 500 resume published speed",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 SPUB",
+		},
+		{
+			name:       "comply with speed restrictions",
+			transcript: "Alaska 500 comply with speed restrictions",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 SPUB",
+		},
+		{
+			name:       "resume normal speed",
+			transcript: "Alaska 500 resume normal speed",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S",
+		},
+		{
+			name:       "until then resume published speed",
+			transcript: "Alaska 500 maintain two two zero knots until Baltr then resume published speed",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival", Fixes: map[string]string{"Baltr": "BALTR"}},
+			},
+			expected: "ASA500 S220/UBALTR",
+		},
+		{
+			name:       "until the final approach fix",
+			transcript: "Alaska 500 maintain one seven zero knots until the final approach fix",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S170/UFAF",
+		},
+		{
+			name:       "to the marker",
+			transcript: "Alaska 500 maintain one seven zero knots to the marker",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S170/UFAF",
+		},
+		{
+			name:       "until the outer marker",
+			transcript: "Alaska 500 one seven zero knots until the outer marker",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S170/UFAF",
+		},
+		{
+			name:       "maintain that until mile final",
+			transcript: "Alaska 500 reduce speed to one seven zero maintain that until five mile final",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S170/U5",
+		},
+		{
+			name:       "maintain that until final approach fix",
+			transcript: "Alaska 500 reduce speed to one seven zero maintain that until the final approach fix",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S170/UFAF",
+		},
+		{
+			name:       "maintain that until fix",
+			transcript: "Alaska 500 reduce speed to two one zero maintain that until Baltr",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival", Fixes: map[string]string{"Baltr": "BALTR"}},
+			},
+			expected: "ASA500 S210/UBALTR",
+		},
 	}
 
 	provider := NewTranscriber(nil)

@@ -6,5 +6,9 @@
   - "(heading), when able, direct (fix)" (`L120/DWAVEY`)
   - "Say approach request" (`SAYAPP`) and "report established" (`REPEST`)
   - "Expect to resume the STAR at (fix)" (`ERSTAR/CAMRN`)
+  - "Reduce speed twenty knots" (`S-20`, `S+10`)
+  - "Resume published speed" (`SPUB`)
+  - "Until the final approach fix" (`S170/UFAF`)
+- Speeds given "until" a fix or mile final now end there
 - "Resume the STAR" now works after a direct to one of its fixes
 - Fixed a crash when joining some visual approaches

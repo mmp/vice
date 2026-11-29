@@ -527,6 +527,14 @@ func (ac *Aircraft) AssignSpeed(sr *av.SpeedRestriction, afterAltitude bool, tem
 	return ac.Nav.AssignSpeed(sr, afterAltitude, temp)
 }
 
+func (ac *Aircraft) AssignSpeedChange(delta int, afterAltitude bool, temp av.Temperature) speech.CommandIntent {
+	return ac.Nav.AssignSpeedChange(delta, afterAltitude, temp)
+}
+
+func (ac *Aircraft) ResumePublishedSpeed() speech.CommandIntent {
+	return ac.Nav.ResumePublishedSpeed()
+}
+
 func (ac *Aircraft) AssignSpeedUntil(sr *av.SpeedRestriction, until *speech.SpeedUntil, temp av.Temperature) speech.CommandIntent {
 	return ac.Nav.AssignSpeedUntil(sr, until, temp)
 }

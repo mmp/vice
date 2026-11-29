@@ -904,8 +904,18 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                       applied after the aircraft climbs or descends to the
                       most recent controller-specified altitude.
                       As with <code>S</code>, speed restrictions are
-                      canceled at 5 mile final.</td>
-                    <td><code>TS210</code></td>
+                      canceled at 5 mile final.
+                      <code>TS-<var>knots</var></code> and <code>TS+<var>knots</var></code>
+                      give a change of speed after the altitude.</td>
+                    <td><code>TS210</code>, <code>TS-20</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>S-<var>knots</var></code>, <code>S+<var>knots</var></code></td>
+                    <td>"Reduce speed (knots) knots" or "increase speed (knots) knots".
+                      The change is from the assigned speed. If no speed is assigned, the change is from
+                      the present speed, rounded to 10 knots. The sign comes before the number. A sign
+                      after the number gives a speed floor or ceiling.</td>
+                    <td><code>S-20</code>, <code>S+10</code></td>
                   </tr>
                   <tr>
                     <td><code>M<var>mach</var></code></td>
@@ -936,6 +946,13 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>SPRES</code></td>
                   </tr>
                   <tr>
+                    <td><code>SPUB</code></td>
+                    <td>"Resume published speed": the aircraft stops flying the speeds that you assigned and
+                      flies the published speeds of its route again, starting with the speed it carries
+                      from the last fix that had one. Use <code>S</code> to cancel all speed restrictions.</td>
+                    <td><code>SPUB</code></td>
+                  </tr>
+                  <tr>
                     <td><code>S<var>kts</var>+</code></td>
                     <td>Assigns a speed floor: aircraft should fly at or above the specified speed.</td>
                     <td><code>S180+</code></td>
@@ -947,9 +964,13 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   </tr>
                   <tr>
                     <td><code>S<var>kts</var>/U<var>spec</var></code></td>
-                    <td>Assigns a speed restriction for an aircraft cleared for an approach until a specified point.
-                      The specification may be a fix name, a number (for mile final), or a number followed by <code>DME</code>.</td>
-                    <td><code>S210/U5</code>, <code>S210/U5DME</code>, <code>S210/UROSLY</code></td>
+                    <td>Assigns a speed restriction until a specified point. At that point the restriction ends,
+                      and the aircraft flies the published speeds of its route.
+                      The specification may be a fix name, <code>FAF</code> for the final approach fix of
+                      the assigned approach, a number (for mile final), or a number followed by <code>DME</code>.
+                      A mile final or a DME distance ends the restriction only after the aircraft is cleared
+                      for the approach.</td>
+                    <td><code>S210/U5</code>, <code>S210/U5DME</code>, <code>S210/UROSLY</code>, <code>S170/UFAF</code></td>
                   </tr>
                   <tr>
                     <td><code>S<var>kts</var>/U<var>fix</var>/<var>kts</var></code>[<code>/U<var>fix</var>/<var>kts</var></code>]...</td>
@@ -1560,6 +1581,12 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <i>Speed (speed)</i> /  <i>Maintain (speed) knots</i>
                   </td>
                 </tr>
+                <tr><td>Change Speed</td>
+                  <td>
+                    <i>Reduce speed (number) knots</i> / <i>Increase speed (number) knots</i> /
+                    <i>Slow (number) knots</i>. Say the word "knots". The number is from 5 to 50.
+                  </td>
+                </tr>
                 <tr><td>Assign Mach</td>
                   <td>
                     <i>Reduce mach to Mach (mach)</i> /  <i>Slow to Mach (mach)</i> /  <i>Increase to Mach (mach)</i> / 
@@ -1626,7 +1653,14 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <tr><td>Cancel Speed</td>
                   <td>
                     <i>Cancel speed restrictions</i> /  <i>Resume normal speed</i> / <i>Speed your discretion</i> /
-                    <i>Comply with speed restrictions</i> / <i>Delete speed restrictions</i> / <i>No speed restrictions</i>
+                    <i>Delete speed restrictions</i> / <i>No speed restrictions</i>
+                  </td>
+                </tr>
+                <tr><td>Resume Published Speed</td>
+                  <td>
+                    <i>Resume published speed</i> / <i>Comply with speed restrictions</i>.
+                    "Maintain (speed) knots until (fix), then resume published speed" is one instruction:
+                    the speed ends at the fix.
                   </td>
                 </tr>
                 <tr><td>Maintain Present Speed</td>
@@ -1662,12 +1696,15 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 </tr>
               </tbody>
             </table>
-            <p>When a speed instruction is given after an approach clearance, the following qualifiers may be added:
+            <p>You can add one of the following qualifiers to a speed instruction. The speed ends at the point
+              that you give, and then the aircraft flies the published speeds of its route.
+              "Maintain that until ..." adds a qualifier to the speed of the instruction before it.
             </p>
             <ul>
-              <li>"... until X mile final"</li>
-              <li>"... until X DME"</li>
-              <li>"... until (fix)" (generally, the FAF).</li>
+              <li>"... until (fix)"</li>
+              <li>"... until the final approach fix" / "... until the marker" / "... to the outer marker"</li>
+              <li>"... until X mile final", after an approach clearance</li>
+              <li>"... until X DME", after an approach clearance</li>
             </ul>
             <h3 id="spoken-routing">Routing and Holds</h3>
             <table class="table">

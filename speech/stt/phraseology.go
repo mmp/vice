@@ -155,6 +155,7 @@ func (p *phraseology) defineSlots() {
 	p.slot("vague_final_miles", (*decoding).readVagueFinalMiles)
 	ranged("runway_number", 1, 36)
 	ranged("degrees", 1, 45)
+	ranged("speed_change", 5, 50)
 	ranged("minutes", 1, 10)
 	ranged("digit", 1, 9)
 
@@ -502,6 +503,10 @@ func (p *phraseology) defineSpeedRules() {
 		return fmt.Sprintf("/U%d", c.int(0))
 	})
 	p.define("until", "to {fix}", func(c captured) any { return "/U" + c.str(0) })
+	faf := func(captured) any { return "/UFAF" }
+	// "The" is required: a garbled fix name sounds enough like "marker".
+	p.define("until", "until|till|til|unto|to the final approach fix", faf)
+	p.define("until", "until|till|til|unto|to the [outer] marker", faf)
 	p.define("until", "until|till|til|unto [the|a] {final_miles} mile|miles correction {final_miles} [mile|miles] [final]",
 		func(c captured) any { return fmt.Sprintf("/U%d", c.int(1)) })
 
@@ -552,8 +557,17 @@ func (p *phraseology) defineSpeedRules() {
 	// "Have you maintained two two zero knots" assigns the speed.
 	p.command("maintained {speed} knots", func(c captured) string { return speedCommand(c, strconv.Itoa(c.int(0))) }).in(categorySpeed)
 	// "Maintain that until Dennis" extends the speed just assigned; see
-	// mergeUntilFix.
-	p.command("maintain that|it until {fix}", func(c captured) string { return untilFixMarker + c.str(0) })
+	// compose.
+	p.command("maintain that|it {until}", func(c captured) string { return untilMarker + c.str(0) })
+	// A change by a number of knots, which "knots" marks: "reduce speed
+	// twenty knots" (7110.65 5-7-2).
+	p.command("reduce|slow|increase [your] [speed] [by] {speed_change} knots", func(c captured) string {
+		sign := "-"
+		if c.said("increase") {
+			sign = "+"
+		}
+		return "S" + sign + strconv.Itoa(c.int(0))
+	}).in(categorySpeed).then()
 
 	p.command("[maintain] slowest|minimum practical|possible|approach [speed]", func(captured) string { return "SMIN" }).in(categorySpeed)
 	p.command("[maintain] minimum speed", func(captured) string { return "SMIN" }).in(categorySpeed)
@@ -566,7 +580,9 @@ func (p *phraseology) defineSpeedRules() {
 	p.command("cancel speed [restrictions|restriction]", cancel).in(categorySpeed)
 	p.command("resume normal speed", cancel).in(categorySpeed)
 	p.command("speed [at] [your] discretion", cancel).in(categorySpeed)
-	p.command("comply [with] speed restrictions", cancel).in(categorySpeed)
+	// Published speeds apply again (7110.65 5-7-4).
+	p.command("resume published speed|speeds", func(captured) string { return "SPUB" }).in(categorySpeed)
+	p.command("comply [with] speed restrictions|restriction", func(captured) string { return "SPUB" }).in(categorySpeed)
 	p.command("delete|no speed restrictions|restriction", cancel).in(categorySpeed)
 
 	p.command("say speed|airspeed", func(captured) string { return "SS" })

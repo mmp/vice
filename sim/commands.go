@@ -74,6 +74,24 @@ func (s *Sim) AssignSpeed(tcw TCW, callsign av.ADSBCallsign, sr *av.SpeedRestric
 		})
 }
 
+// AssignSpeedChange has the aircraft change its speed by delta knots,
+// after its altitude change if afterAltitude.
+func (s *Sim) AssignSpeedChange(tcw TCW, callsign av.ADSBCallsign, delta int, afterAltitude bool) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.AssignSpeedChange(delta, afterAltitude, s.temperatureAt(ac))
+		})
+}
+
+// ResumePublishedSpeed ends the controller's speed instructions to the
+// aircraft so that the published speeds of its route apply.
+func (s *Sim) ResumePublishedSpeed(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.ResumePublishedSpeed()
+		})
+}
+
 func (s *Sim) AssignSpeedUntil(tcw TCW, callsign av.ADSBCallsign, sr *av.SpeedRestriction, until *speech.SpeedUntil) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {

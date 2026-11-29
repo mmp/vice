@@ -614,6 +614,6 @@ func (nav *Nav) DescendViaSTARAtPassedFix(exceptAlt *float32) bool {
 // 5-7-1).
 func (nav *Nav) flyProcedureRestrictions(cleared *ClearedAltitude) {
 	nav.Altitude = Altitude{Cleared: cleared}
-	nav.Speed = Speed{Restriction: nav.Speed.Restriction}
+	nav.endIssuedSpeed()
 	nav.clearAfterFixSpeeds()
 }

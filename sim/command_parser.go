@@ -345,8 +345,12 @@ func parseNumber(s string) (int, error) {
 	return n, nil
 }
 
-// parseSpeedRestriction parses the speed restriction of a command.
+// parseSpeedRestriction parses the speed restriction of a command. A sign
+// before the speed is a change of speed (parseSpeedChange), not part of it.
 func parseSpeedRestriction(s string) (*av.SpeedRestriction, error) {
+	if strings.HasPrefix(s, "+") || strings.HasPrefix(s, "-") {
+		return nil, ErrInvalidCommandSyntax
+	}
 	sr, err := av.ParseSpeedRestriction(s)
 	if err != nil || sr.Range[0] < 0 || sr.Range[1] < 0 {
 		return nil, ErrInvalidCommandSyntax
@@ -373,8 +377,12 @@ func parseAltitudeRestriction(s string) (*av.AltitudeRestriction, error) {
 //   - "ROSLY" -> fix name
 //   - "5DME"  -> 5 DME
 //   - "6"     -> 6 mile final
+//   - "FAF"   -> the final approach fix, which no fix is named
 func parseSpeedUntil(untilStr string) *speech.SpeedUntil {
 	untilStr = strings.ToUpper(untilStr)
+	if untilStr == "FAF" {
+		return &speech.SpeedUntil{FAF: true}
+	}
 
 	// Check for DME pattern: digits followed by DME
 	if before, ok := strings.CutSuffix(untilStr, "DME"); ok {
@@ -390,6 +398,23 @@ func parseSpeedUntil(untilStr string) *speech.SpeedUntil {
 
 	// Otherwise it's a fix name
 	return &speech.SpeedUntil{Fix: untilStr}
+}
+
+// parseSpeedChange parses a change of speed in knots, with its sign
+// first: "-20" or "+20". (A sign after a speed makes it a floor or a
+// ceiling.)
+func parseSpeedChange(s string) (int, bool) {
+	if len(s) < 2 || (s[0] != '+' && s[0] != '-') {
+		return 0, false
+	}
+	n, err := parseNumber(s[1:])
+	if err != nil || n == 0 || n > 100 {
+		return 0, false
+	}
+	if s[0] == '-' {
+		n = -n
+	}
+	return n, true
 }
 
 // parseCompoundSpeed parses a compound speed command string like
@@ -1114,6 +1139,10 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.AssignSpeed(tcw, callsign, nil, false)
 		} else if command == "SPRES" {
 			return s.MaintainPresentSpeed(tcw, callsign)
+		} else if command == "SPUB" {
+			return s.ResumePublishedSpeed(tcw, callsign)
+		} else if delta, ok := parseSpeedChange(command[1:]); ok {
+			return s.AssignSpeedChange(tcw, callsign, delta, false)
 		} else if command == "SMIN" {
 			return s.MaintainSlowestPractical(tcw, callsign)
 		} else if command == "SMAX" {
@@ -1233,6 +1262,9 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 
 			switch command[:2] {
 			case "TS":
+				if delta, ok := parseSpeedChange(command[2:]); ok {
+					return s.AssignSpeedChange(tcw, callsign, delta, true)
+				}
 				sr, err := parseSpeedRestriction(command[2:])
 				if err != nil {
 					return nil, err

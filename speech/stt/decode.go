@@ -634,16 +634,26 @@ func compose(cmds []string, ac *Aircraft) []string {
 
 	// "Maintain that until Dennis" ends the speed assigned before it.
 	for i, cmd := range cmds {
-		fix, ok := strings.CutPrefix(cmd, untilFixMarker)
+		until, ok := strings.CutPrefix(cmd, untilMarker)
 		if !ok {
 			continue
 		}
 		cmds[i] = ""
 		for j, prev := range slices.Backward(cmds[:i]) {
 			if len(prev) > 1 && prev[0] == 'S' && isDigits(prev[1:]) {
-				cmds[j] += "/U" + fix
+				cmds[j] += until
 				break
 			}
+		}
+	}
+	// "Maintain two two zero until BALTR, then resume published speed"
+	// says what happens at BALTR, which the speed's end already does.
+	prev := ""
+	for i, cmd := range cmds {
+		if cmd == "SPUB" && strings.HasPrefix(prev, "S") && strings.Contains(prev, "/U") {
+			cmds[i] = ""
+		} else if cmd != "" {
+			prev = cmd
 		}
 	}
 

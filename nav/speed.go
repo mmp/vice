@@ -17,6 +17,7 @@ type Speed struct {
 	MaintainSlowestPractical bool
 	MaintainMaximumForward   bool
 	Restriction              *av.SpeedRestriction // Carried after passing a waypoint
+	Until                    *speech.SpeedUntil   // where the assigned speed ends, if the controller said
 }
 
 // SpeedAfterAltitude is a speed assignment that waits on an altitude change,
@@ -134,12 +135,12 @@ func (nav *Nav) AssignSpeed(sr *av.SpeedRestriction, afterAltitude bool, temp av
 	spd := sr.Speed()
 	_, exact := sr.ExactValue()
 	if nav.Approach.Cleared && exact {
-		nav.Speed = Speed{Assigned: sr}
+		nav.setIssuedSpeed(Speed{Assigned: sr})
 		return speech.SpeedIntent{Speed: spd, Type: speech.SpeedUntilFinal, UntilFinalDirection: nav.speedChangeType(spd)}
 	} else if afterAltitude && nav.Altitude.Assigned != nil &&
 		*nav.Altitude.Assigned != nav.FlightState.Altitude {
 		alt := *nav.Altitude.Assigned
-		nav.Speed = Speed{AfterAltitude: &SpeedAfterAltitude{Speed: *sr, Altitude: alt}}
+		nav.setIssuedSpeed(Speed{AfterAltitude: &SpeedAfterAltitude{Speed: *sr, Altitude: alt}})
 		intent := speech.SpeedIntent{Speed: spd, Type: speech.SpeedAssign}
 		if !exact {
 			intent = rangeSpeedIntent(sr)
@@ -147,7 +148,7 @@ func (nav *Nav) AssignSpeed(sr *av.SpeedRestriction, afterAltitude bool, temp av
 		intent.AfterAltitude = &alt
 		return intent
 	} else if !exact {
-		nav.Speed = Speed{Assigned: sr}
+		nav.setIssuedSpeed(Speed{Assigned: sr})
 		return rangeSpeedIntent(sr)
 	}
 
@@ -158,8 +159,52 @@ func (nav *Nav) AssignSpeed(sr *av.SpeedRestriction, afterAltitude bool, temp av
 		alt := *nav.Altitude.Assigned
 		nav.Altitude = Altitude{AfterSpeed: &AltitudeAfterSpeed{Altitude: alt, Speed: spd, Rate: nav.Altitude.Rate}}
 	}
-	nav.Speed = Speed{Assigned: sr}
+	nav.setIssuedSpeed(Speed{Assigned: sr})
 	return speech.SpeedIntent{Speed: spd, Type: nav.speedChangeType(spd)}
+}
+
+// AssignSpeedChange assigns a speed delta knots faster than the present
+// one, or slower if delta is negative: "reduce speed twenty knots". The
+// change is from the assigned speed if there is one in knots, and
+// otherwise from the present speed rounded to 10 knots.
+func (nav *Nav) AssignSpeedChange(delta int, afterAltitude bool, temp av.Temperature) speech.CommandIntent {
+	defer nav.record("AssignSpeedChange", delta, afterAltitude, temp)()
+	base := roundedIAS(nav.FlightState.IAS)
+	if sr := nav.Speed.Assigned; sr != nil && !sr.IsMach {
+		if spd, exact := sr.ExactValue(); exact {
+			base = spd
+		}
+	}
+	sr := av.MakeAtAirspeedRestriction(av.MakeIAS(base + float32(delta)))
+	return nav.AssignSpeed(&sr, afterAltitude, temp)
+}
+
+// roundedIAS returns ias rounded to the nearest 10 knots.
+func roundedIAS(ias float32) float32 {
+	return float32(int((ias+5)/10) * 10)
+}
+
+// ResumePublishedSpeed ends the controller's speed instructions so that
+// the published speeds of the route govern again, starting with the one
+// the aircraft carries from the last fix that had one.
+func (nav *Nav) ResumePublishedSpeed() speech.CommandIntent {
+	defer nav.record("ResumePublishedSpeed")()
+	nav.clearAfterFixSpeeds()
+	nav.endIssuedSpeed()
+	return speech.SpeedIntent{Type: speech.SpeedResumePublished}
+}
+
+// setIssuedSpeed makes s the controller's speed instruction, replacing
+// any earlier one. The published speed carried from the last fix stays,
+// so that it applies again once the instruction ends.
+func (nav *Nav) setIssuedSpeed(s Speed) {
+	s.Restriction = nav.Speed.Restriction
+	nav.Speed = s
+}
+
+// endIssuedSpeed ends the controller's speed instruction.
+func (nav *Nav) endIssuedSpeed() {
+	nav.setIssuedSpeed(Speed{})
 }
 
 func (nav *Nav) AssignSpeedUntil(sr *av.SpeedRestriction, until *speech.SpeedUntil, temp av.Temperature) speech.CommandIntent {
@@ -167,13 +212,19 @@ func (nav *Nav) AssignSpeedUntil(sr *av.SpeedRestriction, until *speech.SpeedUnt
 	if until.Fix != "" && !nav.knowsFix(until.Fix) {
 		return speech.MakeUnableIntent("unable. {fix} isn't a valid fix", until.Fix)
 	}
+	if until.FAF && nav.Approach.Assigned == nil {
+		return speech.MakeUnableIntent("unable. We haven't been told to expect an approach")
+	}
+	if until.FAF && nav.Approach.PassedFAF {
+		return speech.MakeUnableIntent("unable. We're past the final approach fix")
+	}
 
 	if intent, ok := nav.checkAssignedSpeed(sr, temp); !ok {
 		return intent
 	}
 	nav.clearAfterFixSpeeds()
 
-	nav.Speed = Speed{Assigned: sr}
+	nav.setIssuedSpeed(Speed{Assigned: sr, Until: until})
 	if _, exact := sr.ExactValue(); !exact {
 		intent := rangeSpeedIntent(sr)
 		intent.Until = until
@@ -185,14 +236,14 @@ func (nav *Nav) AssignSpeedUntil(sr *av.SpeedRestriction, until *speech.SpeedUnt
 func (nav *Nav) MaintainSlowestPractical() speech.CommandIntent {
 	defer nav.record("MaintainSlowestPractical")()
 	nav.clearAfterFixSpeeds()
-	nav.Speed = Speed{MaintainSlowestPractical: true}
+	nav.setIssuedSpeed(Speed{MaintainSlowestPractical: true})
 	return speech.SpeedIntent{Type: speech.SpeedSlowestPractical}
 }
 
 func (nav *Nav) MaintainMaximumForward() speech.CommandIntent {
 	defer nav.record("MaintainMaximumForward")()
 	nav.clearAfterFixSpeeds()
-	nav.Speed = Speed{MaintainMaximumForward: true}
+	nav.setIssuedSpeed(Speed{MaintainMaximumForward: true})
 	return speech.SpeedIntent{Type: speech.SpeedMaximumForward}
 }
 
@@ -200,10 +251,9 @@ func (nav *Nav) MaintainPresentSpeed() speech.CommandIntent {
 	defer nav.record("MaintainPresentSpeed")()
 	nav.clearAfterFixSpeeds()
 	// Capture current indicated airspeed and assign it, rounded to nearest 10
-	currentSpeed := nav.FlightState.IAS
-	spd := av.MakeIAS(float32(int((currentSpeed+5)/10) * 10))
+	spd := av.MakeIAS(roundedIAS(nav.FlightState.IAS))
 	sr := av.MakeAtAirspeedRestriction(spd)
-	nav.Speed = Speed{Assigned: &sr}
+	nav.setIssuedSpeed(Speed{Assigned: &sr})
 	return speech.SpeedIntent{Speed: spd, Type: speech.SpeedPresentSpeed}
 }
 
@@ -265,11 +315,29 @@ func (nav *Nav) crossSpeed(next float32, simTime Time) {
 }
 
 // cancelSpeedOnFinal drops the aircraft's speed assignments and
-// restrictions inside 5 miles of the end of a cleared approach, where it
-// flies its approach speed.
+// restrictions on the final of a cleared approach, where it flies its
+// approach speed: at the mile final or DME distance that the controller
+// gave the speed until, and otherwise 5 miles from the end of the
+// approach.
 func (nav *Nav) cancelSpeedOnFinal() {
-	if fd, ok := nav.approachDistanceRemaining(); ok && fd < 5 {
+	fd, ok := nav.approachDistanceRemaining()
+	if !ok {
+		return
+	}
+	end := float32(5)
+	if u := nav.Speed.Until; u != nil && (u.MileFinal > 0 || u.DME > 0) {
+		end = float32(max(u.MileFinal, u.DME))
+	}
+	if fd < end {
 		nav.Speed = Speed{}
+	}
+}
+
+// endSpeedAtFix ends an assigned speed that the controller gave until wp,
+// by name or as the final approach fix.
+func (nav *Nav) endSpeedAtFix(wp av.Waypoint) {
+	if u := nav.Speed.Until; u != nil && ((u.Fix != "" && u.Fix == wp.Fix) || (u.FAF && wp.FAF())) {
+		nav.endIssuedSpeed()
 	}
 }
 

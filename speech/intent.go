@@ -271,6 +271,7 @@ const (
 	SpeedUntilFinal // speed restriction until 5 mile final
 	SpeedAtOrAbove  // "maintain X or greater"
 	SpeedAtOrBelow  // "do not exceed X"
+	SpeedResumePublished
 )
 
 // SpeedUntil specifies when a speed restriction ends.
@@ -279,6 +280,7 @@ type SpeedUntil struct {
 	Fix       string // fix name (e.g., "ROSLY")
 	DME       int    // DME distance (e.g., 5 for "5 DME")
 	MileFinal int    // mile final (e.g., 6 for "6 mile final")
+	FAF       bool   // the final approach fix of the assigned approach
 }
 
 // SpeedIntent represents speed assignment commands
@@ -298,6 +300,8 @@ func (s SpeedIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	switch s.Type {
 	case SpeedCancel:
 		rt.Add("cancel speed restrictions")
+	case SpeedResumePublished:
+		rt.Add("[resume published speed|resuming published speed]")
 	case SpeedSlowestPractical:
 		rt.Add("[slowest practical speed|slowing as much as we can]")
 	case SpeedMaximumForward:
@@ -371,6 +375,8 @@ func (s SpeedIntent) renderUntil(rt *RadioTransmission, suffix string) {
 		rt.Add("{airspeed}"+suffix+" until {num} DME", s.Speed, s.Until.DME)
 	} else if s.Until.MileFinal > 0 {
 		rt.Add("{airspeed}"+suffix+" until {num} mile final", s.Speed, s.Until.MileFinal)
+	} else if s.Until.FAF {
+		rt.Add("{airspeed}"+suffix+" until the final approach fix", s.Speed)
 	}
 }
 

@@ -47,9 +47,9 @@ func (nav *Nav) applyFixAssignments(wp av.Waypoint) {
 
 	if nfa.Depart.Speed != nil {
 		sr := *nfa.Depart.Speed
-		nav.Speed = Speed{Assigned: &sr}
+		nav.setIssuedSpeed(Speed{Assigned: &sr})
 	} else if nfa.Depart.CancelSpeed {
-		nav.Speed = Speed{}
+		nav.endIssuedSpeed()
 	} else if nfa.Arrive.Speed != nil && !wp.OnSID() && !nav.hasIssuedSpeed() {
 		// The controller's crossing speed is held past the fix as an
 		// assigned speed, which a via clearance cancels, unless a
@@ -140,7 +140,7 @@ func (nav *Nav) AssignCompoundSpeed(segments []speech.CompoundSpeedSegment, temp
 	// Apply: first segment sets the current speed, subsequent segments
 	// set after-fix speed assignments.
 	nav.clearAfterFixSpeeds()
-	nav.Speed = Speed{Assigned: segments[0].Speed}
+	nav.setIssuedSpeed(Speed{Assigned: segments[0].Speed})
 
 	for i := 1; i < len(segments); i++ {
 		fix := segments[i-1].UntilFix

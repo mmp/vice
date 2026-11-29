@@ -135,7 +135,7 @@ func (nav *Nav) prepareAltitudeAssignment(alt float32, afterSpeed bool) (speech.
 	if sr := nav.Speed.Assigned; sr != nil && direction != speech.AltitudeMaintain {
 		if spd, exact := sr.ExactValue(); exact &&
 			(sr.IsMach || math.Abs(spd-nav.FlightState.IAS) > 20) {
-			nav.Speed = Speed{AfterAltitude: &SpeedAfterAltitude{Speed: *sr, Altitude: alt}}
+			nav.setIssuedSpeed(Speed{AfterAltitude: &SpeedAfterAltitude{Speed: *sr, Altitude: alt}})
 		}
 	}
 
@@ -500,9 +500,12 @@ func (nav *Nav) crossAltitude(next float32, slowingTo250 bool) float32 {
 				next = 10000
 			}
 		}
-		if sr := nav.Speed.Restriction; sr != nil {
-			if sr.Speed().Value > 250 {
-				nav.Speed.Restriction = nil
+		// A published speed over 250 knots is dropped, and the aircraft
+		// levels off to slow down if it is flying it, which it is not when
+		// a controller's speed instruction governs.
+		if sr := nav.Speed.Restriction; sr != nil && sr.Speed().Value > 250 {
+			nav.Speed.Restriction = nil
+			if !nav.hasIssuedSpeed() {
 				next = 10000
 			}
 		}

@@ -193,12 +193,17 @@ func TestParseControlCommand(t *testing.T) {
 		{"SMIN", plainCommand, speed},
 		{"SMAX", plainCommand, speed},
 		{"SPRES", plainCommand, speed},
+		{"SPUB", plainCommand, speed},
+		{"S-20", plainCommand, speed},
+		{"S+10", plainCommand, speed},
+		{"TS-20", plainCommand, speed},
 		{"M78", plainCommand, unable},
 		{"M78+", plainCommand, unable},
 		{"TM78", plainCommand, unable},
 		{"S210/U5", plainCommand, speed},
 		{"S210/U5DME", plainCommand, speed},
 		{"S210/UROSLY", plainCommand, speed},
+		{"S170/UFAF", plainCommand, speed},
 		{"S250/UROSLY/210", plainCommand, "speech.CompoundSpeedIntent"},
 		{"S250/UROSLY/210/UCAMRN/180", plainCommand, "speech.CompoundSpeedIntent"},
 		{"SS", plainCommand, "speech.ReportSpeedIntent"},
@@ -313,6 +318,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"UPX", "U", "ROGERX",
 		"REPESTX", "SAYAPPX",
 		"H120/D", "H120/DA", "L120/D", "R120/RD",
+		"S-0", "S+101", "S+250", "S-", "S-X", "TS+", "SPUBX",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {
 			t.Errorf("%q: got error %v, want %v", command, err, ErrInvalidCommandSyntax)

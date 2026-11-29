@@ -382,7 +382,7 @@ func (p *phraseology) defineApproachRules() {
 // or an earlier one to resolve; see compose.go.
 const (
 	expediteMarker = "EXPEDITE"
-	untilFixMarker = "UNTILFIX/"
+	untilMarker    = "UNTIL"
 	approvedMarker = "APPROVED"
 	whenAbleMarker = "WHENABLE"
 	// rogerCommand has the pilot acknowledge information that asks nothing

@@ -1348,3 +1348,138 @@ func TestOrGreaterSpeedKeepsMovingUntilStabilizing(t *testing.T) {
 	}
 	t.Fatal("never got to the distance it must be stabilized at")
 }
+
+// TestSpeedUntilFixEnds verifies that a speed assigned until a fix ends
+// there.
+func TestSpeedUntilFixEnds(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/star DETGY/star HAUPT/star LEFER/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  9000,
+		InitialSpeed:     250,
+		OnSTAR:           true,
+	})
+	sr := av.MakeAtSpeedRestriction(210)
+	f.nav.AssignSpeedUntil(&sr, &speech.SpeedUntil{Fix: "DETGY"}, f.temp())
+
+	f.BeforeFix("DETGY", func(f *FlightTest) {
+		if f.nav.Speed.Assigned == nil {
+			t.Error("speed ended before DETGY")
+		}
+	})
+	f.AtFix("HAUPT", func(f *FlightTest) {
+		if f.nav.Speed.Assigned != nil {
+			t.Errorf("speed still assigned after DETGY: %v", f.nav.Speed.Assigned)
+		}
+		f.AssertSpeedAbove(225)
+	})
+	f.Run()
+}
+
+// TestSpeedUntilFAFEnds verifies that a speed assigned until the final
+// approach fix ends there, before the 5 mile final where assigned speeds
+// otherwise end.
+func TestSpeedUntilFAFEnds(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "LEFER/a4000/star ROSLY/a3000/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  3000,
+		InitialSpeed:     180,
+	})
+	f.ExpectApproach("I22L")
+	f.ClearedApproach("I22L")
+	sr := av.MakeAtSpeedRestriction(170)
+	f.nav.AssignSpeedUntil(&sr, &speech.SpeedUntil{FAF: true}, f.temp())
+
+	f.StepUntil("passed the FAF", func() bool {
+		if !f.nav.Approach.PassedFAF && f.nav.Speed.Assigned == nil {
+			t.Fatal("speed ended before the FAF")
+		}
+		return f.nav.Approach.PassedFAF
+	})
+	if f.nav.Speed.Assigned != nil {
+		t.Errorf("speed still assigned after the FAF: %v", f.nav.Speed.Assigned)
+	}
+	if fd, err := f.nav.DistanceToEndOfApproach(); err != nil || fd < 5 {
+		t.Fatalf("the FAF should be outside 5 mile final to test this: %.1f nm, %v", fd, err)
+	}
+
+	f.nav.Approach.PassedFAF = true
+	if intent := f.nav.AssignSpeedUntil(&sr, &speech.SpeedUntil{FAF: true}, f.temp()); !unable(intent) {
+		t.Errorf("speed until the FAF after passing it: got %v, want unable", intent)
+	}
+}
+
+// TestResumePublishedSpeed verifies that "resume published speed" ends an
+// assigned speed and brings back the published speed that the aircraft
+// carried from the last fix, which a controller's speed does not erase.
+func TestResumePublishedSpeed(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/s230/star DETGY/star HAUPT/star LEFER/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  9000,
+		InitialSpeed:     250,
+		OnSTAR:           true,
+	})
+	f.AtFix("DETGY", func(f *FlightTest) {
+		f.AssignSpeed(200)
+		if r := f.nav.Speed.Restriction; r == nil || r.Speed().Value != 230 {
+			t.Fatalf("published 230 knots from SAJUL not kept under the assigned speed: %v", r)
+		}
+		f.nav.ResumePublishedSpeed()
+		if f.nav.Speed.Assigned != nil {
+			t.Errorf("assigned speed not ended: %v", f.nav.Speed.Assigned)
+		}
+		targetAltitude, _, _ := f.nav.TargetAltitude()
+		if spd, _ := f.nav.TargetSpeed(targetAltitude, f.rules, f.weather(f.nav.FlightState.Altitude), nil, false); spd != 230 {
+			t.Errorf("target speed %.0f after resuming the published speed, want 230", spd)
+		}
+	})
+	f.Run()
+}
+
+// TestAssignSpeedChange verifies "reduce speed twenty knots" and "increase
+// speed ten knots": the change is from the assigned speed, or else from
+// the present speed rounded to 10 knots.
+func TestAssignSpeedChange(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/star DETGY/star HAUPT/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  9000,
+		InitialSpeed:     247,
+		OnSTAR:           true,
+	})
+	assigned := func() float32 {
+		spd, exact := f.nav.Speed.Assigned.ExactValue()
+		if !exact {
+			t.Fatalf("assigned speed %v is not exact", f.nav.Speed.Assigned)
+		}
+		return spd
+	}
+
+	f.nav.AssignSpeedChange(-20, false, f.temp())
+	if spd := assigned(); spd != 230 {
+		t.Errorf("reduce 20 knots from 247: assigned %.0f, want 230", spd)
+	}
+	f.nav.AssignSpeedChange(10, false, f.temp())
+	if spd := assigned(); spd != 240 {
+		t.Errorf("increase 10 knots from an assigned 230: assigned %.0f, want 240", spd)
+	}
+	if intent := f.nav.AssignSpeedChange(-150, false, f.temp()); !unable(intent) {
+		t.Errorf("reduce 150 knots from 240: got %v, want unable", intent)
+	}
+}
+
+// unable reports whether intent is the pilot's refusal.
+func unable(intent speech.CommandIntent) bool {
+	_, ok := intent.(speech.UnableIntent)
+	return ok
+}

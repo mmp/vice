@@ -265,6 +265,9 @@ func (nav *Nav) SayIndicatedSpeed(temp av.Temperature) speech.CommandIntent {
 		if spd, exact := sr.ExactValue(); exact {
 			intent.Assigned = &spd
 		}
+	} else if nav.hasIssuedSpeed() {
+		// Slowest practical or maximum forward speed: no published speed
+		// governs.
 	} else if _, sr, ok := nav.getUpcomingSpeedRestrictionWaypoint(); nav.Heading.Assigned == nil && ok {
 		naturalIAS, _ := nav.targetAltitudeIAS(temp)
 		spd := nav.restrictedSpeed(sr, naturalIAS)

@@ -527,6 +527,7 @@ func (nav *Nav) passWaypoint(callsign string, wp av.Waypoint, simTime Time) Upda
 		actionEvent = waypointActionEvent(wp, groups[0].Actions)
 	}
 
+	nav.endSpeedAtFix(wp)
 	nav.applyFixAssignments(wp)
 	nav.departFix(wp, clearedAtFix, interceptedAtFix)
 
