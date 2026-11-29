@@ -69,6 +69,8 @@ func TestTriage(t *testing.T) {
 		decodedReport(t, "d/5", 300, "american one twenty three heading"),
 		// Understood, but no label has a squawk code.
 		decodedReport(t, "d/6", 400, "american one twenty three squawk one two three four"),
+		// A new instruction to the same aircraft, after the readback.
+		decodedReport(t, "d/7", 420, "american one twenty three descend and maintain five thousand"),
 	}
 	cache, err := loadTranscriptCache(filepath.Join(t.TempDir(), "transcripts.jsonl"))
 	if err != nil {
@@ -97,12 +99,13 @@ func TestTriage(t *testing.T) {
 			t.Errorf("%s with score %d comes after a score of %d", it.report.ID, it.score, items[i-1].score)
 		}
 	}
-	// d/2, d/4, and d/6 are flagged. d/1 has no signal and d/3 has no
-	// later repeat, so they come after as random samples. d/5 is reviewed.
-	if len(items) != 5 || items[0].sample || items[1].sample || items[2].sample || !items[3].sample ||
-		!items[4].sample || byID["d/2"] == nil || byID["d/4"] == nil || byID["d/6"] == nil ||
-		byID["d/1"] == nil || byID["d/3"] == nil {
-		t.Fatalf("listed %d transmissions, want d/2, d/4, and d/6, then the samples d/1 and d/3", len(items))
+	// d/2, d/4, and d/6 are flagged. d/1 has no signal and d/3 and d/7
+	// have no later repeat, so they come after as random samples. d/5 is
+	// reviewed.
+	if len(items) != 6 || items[0].sample || items[1].sample || items[2].sample || !items[3].sample ||
+		!items[4].sample || !items[5].sample || byID["d/2"] == nil || byID["d/4"] == nil ||
+		byID["d/6"] == nil || byID["d/1"] == nil || byID["d/3"] == nil || byID["d/7"] == nil {
+		t.Fatalf("listed %d transmissions, want d/2, d/4, and d/6, then the samples d/1, d/3, and d/7", len(items))
 	}
 	if it := byID["d/6"]; it.score != scoreRare || !slices.Equal(it.signals, []string{"rare command: 0 labels have SQ#"}) {
 		t.Errorf("d/6: score %d, signals %q", it.score, it.signals)

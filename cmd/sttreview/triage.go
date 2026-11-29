@@ -33,13 +33,9 @@ const (
 // decoded right, so that the labels cover what controllers say rarely.
 const rareLabels = 3
 
-// A repeat is a transmission from the same session to the same callsign
-// within repeatWindow whose words overlap the first's by at least
-// repeatOverlap.
-const (
-	repeatWindow  = 30 * time.Second
-	repeatOverlap = 0.5
-)
+// A repeat is the next transmission in the same session if it goes to the
+// same callsign within repeatWindow.
+const repeatWindow = 15 * time.Second
 
 // item is a reported transmission and what the triage made of it.
 type item struct {
@@ -267,11 +263,8 @@ func findRepeats(items []*item) {
 		if a.report.SessionID == "" || a.report.SessionID != b.report.SessionID || b.time.Sub(a.time) > repeatWindow {
 			continue
 		}
-		if callsign(a.current) == "" || callsign(a.current) != callsign(b.current) ||
-			stt.CommandsEquivalent(a.current, b.current, a.aircraft) {
-			continue
-		}
-		if wordOverlap(a.report.Transcript, b.report.Transcript) >= repeatOverlap {
+		if callsign(a.current) != "" && callsign(a.current) == callsign(b.current) &&
+			!stt.CommandsEquivalent(a.current, b.current, a.aircraft) {
 			a.repeat = b
 		}
 	}
@@ -280,25 +273,6 @@ func findRepeats(items []*item) {
 func callsign(decoded string) string {
 	cs, _, _ := strings.Cut(decoded, " ")
 	return strings.TrimSuffix(cs, "/T")
-}
-
-// wordOverlap returns the share of the words of the shorter transcript that
-// the other one has.
-func wordOverlap(a, b string) float64 {
-	wa, wb := strings.Fields(strings.ToLower(a)), strings.Fields(strings.ToLower(b))
-	if len(wa) == 0 || len(wb) == 0 {
-		return 0
-	}
-	if len(wa) > len(wb) {
-		wa, wb = wb, wa
-	}
-	n := 0
-	for _, w := range wa {
-		if slices.Contains(wb, w) {
-			n++
-		}
-	}
-	return float64(n) / float64(len(wa))
 }
 
 // signalsAndScore returns the transmission's score and the descriptions of
