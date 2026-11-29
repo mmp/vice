@@ -56,7 +56,6 @@ func (sg *Group) NewSimConfiguration(scenarioName string, lc sim.LaunchConfig) (
 		VFRReportingPoints:         sg.VFRReportingPoints,
 		MagneticVariation:          sg.MagneticVariation,
 		NmPerLongitude:             sg.NmPerLongitude,
-		WindSpecifier:              sc.WindSpecifier,
 		Airports:                   sg.Airports,
 		Fixes:                      sg.Fixes,
 		Center:                     sc.center(sg),

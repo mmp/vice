@@ -175,7 +175,7 @@ func (c *NewSimConfiguration) SetScenario(groupName, scenarioName string) {
 	c.ScenarioSpec = spec
 	c.ScenarioName = scenarioName
 	normalizeTrafficSourceConfig(c.ScenarioSpec)
-	c.initDefaultWindDirection()
+	c.initWeatherFilter()
 	c.clearTrafficPreviewLocked()
 	c.fetchSeq++
 	seq := c.fetchSeq

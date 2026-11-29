@@ -6559,7 +6559,7 @@
                   <tr>
                     <td>"wind"</td>
                     <td>Object</td>
-                    <td>Specifies constraints for selecting wind conditions for the scenario. When a scenario is loaded, <i>vice</i> will randomly select historical weather data that matches the specified wind.
+                    <td>Specifies constraints for selecting wind conditions for the scenario. When a scenario is selected, <i>vice</i> fills in the weather filter in the new simulation window from these values and randomly selects historical weather data that matches the filter.
                       
                       If no wind specifier is provided, vice will automatically select weather compatible with the scenario's runway configuration.
                       <p>
@@ -6584,7 +6584,7 @@
                             <tr>
                               <td>"direction"</td>
                               <td>String</td>
-                              <td>(<i>Optional</i>) Wind direction range in degrees. Ranges must be less than 180 degrees wide and can wrap through north (e.g., "340-20" for a 40-degree range).</td>
+                              <td>(<i>Optional</i>) Wind direction range in magnetic degrees. Ranges must be less than 180 degrees wide and can wrap through north (e.g., "340-20" for a 40-degree range).</td>
                             </tr>
                             <tr>
                               <td>"flight_rules"</td>
@@ -6594,7 +6594,7 @@
                             <tr>
                               <td>"speed"</td>
                               <td>String</td>
-                              <td>(<i>Optional</i>) Wind speed constraint in knots. Formats: "N+" for greater than N knots (e.g., "5+"), "N-" for less than N knots (e.g., "10-"), "N-M" for between N and M knots (e.g., "5-15").</td>
+                              <td>(<i>Optional</i>) Wind speed constraint in knots. Formats: "N+" for N knots or more (e.g., "5+"), "N-" for N knots or less (e.g., "10-"), "N-M" for N to M knots (e.g., "5-15").</td>
                             </tr>
                           </tbody>
                         </table>

@@ -25,10 +25,24 @@ import (
 	"github.com/AllenDang/cimgui-go/imgui"
 )
 
-// initDefaultWindDirection computes the default wind direction range from the scenario's runways.
-// It calculates the average runway heading and sets a ±30 degree range around it.
-func (c *NewSimConfiguration) initDefaultWindDirection() {
+// initWeatherFilter resets the weather filter to the scenario's "wind"
+// specifier. If the specifier gives no direction, the wind direction range is
+// ±30 degrees from the average heading of the scenario's runways.
+func (c *NewSimConfiguration) initWeatherFilter() {
 	if c.ScenarioSpec == nil {
+		return
+	}
+
+	c.weatherFilter = wx.WeatherFilter{}
+	c.weatherFilterError = ""
+	if ws := c.ScenarioSpec.WindSpecifier; ws != nil {
+		if wf, err := ws.WeatherFilter(); err != nil {
+			c.lg.Errorf("%s: %v", c.ScenarioName, err)
+		} else {
+			c.weatherFilter = wf
+		}
+	}
+	if c.weatherFilter.WindDirMin != nil {
 		return
 	}
 
@@ -60,16 +74,10 @@ func (c *NewSimConfiguration) initDefaultWindDirection() {
 	// average is magnetic as well; no further conversion needed.
 	avgRwyMagneticHeading := float32(math.VectorHeading(sumRunwayVecs))
 
-	// Set default wind direction range to ±30 degrees from average runway heading
 	windDirMin := int(math.NormalizeHeading(avgRwyMagneticHeading - 30))
 	windDirMax := int(math.NormalizeHeading(avgRwyMagneticHeading + 30))
-
-	// Reset weather filter for the new scenario with default wind direction
-	c.weatherFilter = wx.WeatherFilter{
-		WindDirMin: &windDirMin,
-		WindDirMax: &windDirMax,
-	}
-	c.weatherFilterError = ""
+	c.weatherFilter.WindDirMin = &windDirMin
+	c.weatherFilter.WindDirMax = &windDirMax
 }
 
 // fetchMETAR runs in its own goroutine. Its inputs come in by parameter so it

@@ -14,181 +14,110 @@ import (
 	"github.com/mmp/vice/util"
 )
 
-// WindSpecifier defines constraints for sampling weather data
+// WindSpecifier is a scenario's constraint on the weather at the start of a
+// sim. It gives the initial weather filter in the new sim dialog.
 type WindSpecifier struct {
-	Direction   string `json:"direction,omitempty"`    // e.g., "30-90", "270", empty for any
-	Speed       string `json:"speed,omitempty"`        // e.g., "5+", "5-", "5-15", empty for any
-	FlightRules string `json:"flight_rules,omitempty"` // "VMC" or "IMC", empty defaults to "VMC"
+	Direction   string `json:"direction,omitempty"`    // magnetic, e.g., "30-90"; empty for any
+	Speed       string `json:"speed,omitempty"`        // knots, e.g., "5+", "5-", "5-15"; empty for any
+	FlightRules string `json:"flight_rules,omitempty"` // "VMC" or "IMC"; empty for any
 }
 
-// Validate checks if the wind specifier is valid
-func (ws *WindSpecifier) Validate() error {
+// WeatherFilter returns the weather filter that the specifier describes.
+func (ws *WindSpecifier) WeatherFilter() (WeatherFilter, error) {
+	var wf WeatherFilter
 	if ws.Direction != "" {
-		if err := validateDirection(ws.Direction); err != nil {
-			return fmt.Errorf("invalid direction %q: %w", ws.Direction, err)
+		min, max, err := parseDirectionRange(ws.Direction)
+		if err != nil {
+			return WeatherFilter{}, fmt.Errorf("invalid direction %q: %w", ws.Direction, err)
 		}
+		wf.WindDirMin, wf.WindDirMax = &min, &max
 	}
 
 	if ws.Speed != "" {
-		if err := validateSpeed(ws.Speed); err != nil {
-			return fmt.Errorf("invalid speed %q: %w", ws.Speed, err)
+		var err error
+		wf.WindSpeedMin, wf.WindSpeedMax, err = parseSpeedRange(ws.Speed)
+		if err != nil {
+			return WeatherFilter{}, fmt.Errorf("invalid speed %q: %w", ws.Speed, err)
 		}
 	}
 
-	if ws.FlightRules != "" && ws.FlightRules != "VMC" && ws.FlightRules != "IMC" {
-		return fmt.Errorf(`invalid flight_rules %q: must be "VMC" or "IMC"`, ws.FlightRules)
+	switch ws.FlightRules {
+	case "":
+	case "VMC":
+		wf.FlightRules = FlightRulesVMC
+	case "IMC":
+		wf.FlightRules = FlightRulesIMC
+	default:
+		return WeatherFilter{}, fmt.Errorf(`invalid flight_rules %q: must be "VMC" or "IMC"`, ws.FlightRules)
 	}
 
-	return nil
+	return wf, nil
 }
 
-// validateDirection validates direction range strings like "30-90"
-func validateDirection(dir string) error {
-	// Range format: "min-max"
-	parts := strings.Split(dir, "-")
-	if len(parts) != 2 {
-		return fmt.Errorf(`direction range must be in format "min-max"`)
+// parseDirectionRange parses direction range strings like "30-90".
+func parseDirectionRange(dir string) (min, max int, err error) {
+	lo, hi, ok := strings.Cut(dir, "-")
+	if !ok || strings.Contains(hi, "-") {
+		return 0, 0, fmt.Errorf(`direction range must be in format "min-max"`)
 	}
 
-	min, err := strconv.Atoi(strings.TrimSpace(parts[0]))
-	if err != nil {
-		return fmt.Errorf("invalid minimum direction: %w", err)
+	if min, err = strconv.Atoi(strings.TrimSpace(lo)); err != nil {
+		return 0, 0, fmt.Errorf("invalid minimum direction: %w", err)
 	}
-	max, err := strconv.Atoi(strings.TrimSpace(parts[1]))
-	if err != nil {
-		return fmt.Errorf("invalid maximum direction: %w", err)
+	if max, err = strconv.Atoi(strings.TrimSpace(hi)); err != nil {
+		return 0, 0, fmt.Errorf("invalid maximum direction: %w", err)
 	}
 
 	if min < 0 || min > 360 {
-		return fmt.Errorf("minimum direction %d out of range [0, 360]", min)
+		return 0, 0, fmt.Errorf("minimum direction %d out of range [0, 360]", min)
 	}
 	if max < 0 || max > 360 {
-		return fmt.Errorf("maximum direction %d out of range [0, 360]", max)
+		return 0, 0, fmt.Errorf("maximum direction %d out of range [0, 360]", max)
 	}
 
-	// Calculate range size
-	rangeSize := (max - min + 360) % 360
-	if rangeSize >= 180 {
-		return fmt.Errorf("direction range must be < 180 degrees (got %d degrees from %d to %d)", rangeSize, min, max)
+	if rangeSize := (max - min + 360) % 360; rangeSize >= 180 {
+		return 0, 0, fmt.Errorf("direction range must be < 180 degrees (got %d degrees from %d to %d)", rangeSize, min, max)
 	}
 
-	return nil
+	return min, max, nil
 }
 
-// validateSpeed validates speed strings like "5+", "5-", "5-15"
-func validateSpeed(speed string) error {
+// parseSpeedRange parses speed strings like "5+", "5-", and "5-15". The
+// bound that the string leaves open is returned as nil.
+func parseSpeedRange(speed string) (min, max *int, err error) {
 	speed = strings.TrimSpace(speed)
-
-	if before, ok := strings.CutSuffix(speed, "+"); ok {
-		// Minimum speed: "5+"
-		val := before
-		if _, err := strconv.Atoi(val); err != nil {
-			return fmt.Errorf("invalid minimum speed: %w", err)
-		}
-	} else if before, ok := strings.CutSuffix(speed, "-"); ok {
-		// Maximum speed: "5-"
-		val := before
-		if _, err := strconv.Atoi(val); err != nil {
-			return fmt.Errorf("invalid maximum speed: %w", err)
-		}
-	} else if strings.Contains(speed, "-") {
-		// Range: "5-15"
-		parts := strings.Split(speed, "-")
-		if len(parts) != 2 {
-			return fmt.Errorf(`speed range must be in format "min-max"`)
-		}
-		min, err := strconv.Atoi(strings.TrimSpace(parts[0]))
-		if err != nil {
-			return fmt.Errorf("invalid minimum speed: %w", err)
-		}
-		max, err := strconv.Atoi(strings.TrimSpace(parts[1]))
-		if err != nil {
-			return fmt.Errorf("invalid maximum speed: %w", err)
-		}
-		if min >= max {
-			return fmt.Errorf("minimum speed %d must be less than maximum speed %d", min, max)
-		}
-	} else {
-		return fmt.Errorf(`speed must be in format "N+", "N-", or "N-M"`)
+	parse := func(s string) (*int, error) {
+		v, err := strconv.Atoi(strings.TrimSpace(s))
+		return &v, err
 	}
 
-	return nil
-}
-
-// Matches checks if a METAR matches this wind specifier
-func (ws *WindSpecifier) Matches(metar METAR, magVar float32) bool {
-	// Check direction if specified
-	if ws.Direction != "" {
-		if metar.WindDir == nil {
-			// Variable winds don't match a specific direction requirement
-			return false
+	if s, ok := strings.CutSuffix(speed, "+"); ok {
+		if min, err = parse(s); err != nil {
+			return nil, nil, fmt.Errorf("invalid minimum speed: %w", err)
 		}
-
-		windMagnetic := float32(math.TrueToMagnetic(math.TrueHeading(*metar.WindDir), magVar))
-		if !matchesDirection(ws.Direction, windMagnetic) {
-			return false
+		return min, nil, nil
+	}
+	if s, ok := strings.CutSuffix(speed, "-"); ok {
+		if max, err = parse(s); err != nil {
+			return nil, nil, fmt.Errorf("invalid maximum speed: %w", err)
 		}
+		return nil, max, nil
 	}
 
-	if ws.Speed != "" {
-		if !matchesSpeed(ws.Speed, metar.WindSpeed) {
-			return false
-		}
+	lo, hi, ok := strings.Cut(speed, "-")
+	if !ok {
+		return nil, nil, fmt.Errorf(`speed must be in format "N+", "N-", or "N-M"`)
 	}
-
-	if ws.FlightRules != "" {
-		if ws.FlightRules == "VMC" && !metar.IsVMC() {
-			return false
-		} else if ws.FlightRules == "IMC" && metar.IsVMC() {
-			return false
-		}
+	if min, err = parse(lo); err != nil {
+		return nil, nil, fmt.Errorf("invalid minimum speed: %w", err)
 	}
-
-	return true
-}
-
-// matchesDirection checks if a magnetic heading matches the direction specifier
-func matchesDirection(dirSpec string, heading float32) bool {
-	// Normalize heading to [0, 360)
-	heading = math.NormalizeHeading(heading)
-
-	// Range format
-	parts := strings.Split(dirSpec, "-")
-	min, _ := strconv.Atoi(strings.TrimSpace(parts[0]))
-	max, _ := strconv.Atoi(strings.TrimSpace(parts[1]))
-
-	if min <= max {
-		// Simple range, no wrap
-		return heading >= float32(min) && heading <= float32(max)
-	} else {
-		// Wraps through North
-		return heading >= float32(min) || heading <= float32(max)
+	if max, err = parse(hi); err != nil {
+		return nil, nil, fmt.Errorf("invalid maximum speed: %w", err)
 	}
-}
-
-// matchesSpeed checks if a wind speed matches the speed specifier
-func matchesSpeed(speedSpec string, windSpeed int) bool {
-	speedSpec = strings.TrimSpace(speedSpec)
-
-	if before, ok := strings.CutSuffix(speedSpec, "+"); ok {
-		// Minimum speed
-		val := before
-		min, _ := strconv.Atoi(val)
-		return windSpeed >= min
-	} else if before, ok := strings.CutSuffix(speedSpec, "-"); ok {
-		// Maximum speed
-		val := before
-		max, _ := strconv.Atoi(val)
-		return windSpeed <= max
-	} else if strings.Contains(speedSpec, "-") {
-		// Range
-		parts := strings.Split(speedSpec, "-")
-		min, _ := strconv.Atoi(strings.TrimSpace(parts[0]))
-		max, _ := strconv.Atoi(strings.TrimSpace(parts[1]))
-		return windSpeed >= min && windSpeed <= max
+	if *min >= *max {
+		return nil, nil, fmt.Errorf("minimum speed %d must be less than maximum speed %d", *min, *max)
 	}
-
-	return false
+	return min, max, nil
 }
 
 // FlightRulesFilter represents user preference for VMC/IMC
@@ -235,7 +164,7 @@ type WeatherFilter struct {
 	Gusting GustFilter
 
 	// Ground wind direction range in magnetic degrees (nil means no constraint)
-	// Uses the same wraparound logic as WindSpecifier
+	// Ranges with min > max wrap through north.
 	WindDirMin *int
 	WindDirMax *int
 

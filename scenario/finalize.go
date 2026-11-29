@@ -423,10 +423,9 @@ func checkExitVariants(ap *av.Airport, runway av.RunwayID, categories map[string
 func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.LibrarySpec) {
 	defer e.CheckDepth(e.CurrentDepth())
 
-	// Validate wind specifier if present
 	if s.WindSpecifier != nil {
 		e.Push(`"wind"`)
-		if err := s.WindSpecifier.Validate(); err != nil {
+		if _, err := s.WindSpecifier.WeatherFilter(); err != nil {
 			e.Error(err)
 		}
 		e.Pop()
