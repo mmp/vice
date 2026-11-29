@@ -13,6 +13,7 @@ import (
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/speech"
+	"github.com/mmp/vice/util"
 )
 
 // downwindFlight returns a jet at alt feet on the downwind heading, offset
@@ -359,5 +360,59 @@ func TestVisualCrossingFinalCloseInLinesUp(t *testing.T) {
 		if off := math.HeadingDifference(math.MagneticToTrue(f.nav.FlightState.Heading, magVar), landing); off > 20 {
 			t.Errorf("%s: crossed the threshold %.0f degrees off the runway", name, off)
 		}
+	}
+}
+
+// TestVisualCapturedOnFinalWithoutFAF covers a visual whose only reference
+// is a hand-written visual with no FAF, as N90's KFOK V15 is. An aircraft
+// that captures the centerline from a heading flies it to the runway.
+func TestVisualCapturedOnFinalWithoutFAF(t *testing.T) {
+	rwy, _ := av.LookupRunway(db.Lookups{}, "KFOK", "15")
+	opp, _ := av.LookupOppositeRunway(db.Lookups{}, "KFOK", "15")
+	nmPerLong := math.NMPerLongitudeAt(rwy.Threshold)
+	magVar, err := db.DB.MagneticGrid.Lookup(rwy.Threshold)
+	if err != nil {
+		t.Fatal(err)
+	}
+	landing := math.Heading2LL(rwy.Threshold, opp.Threshold, nmPerLong)
+	onFinal := math.Offset2LL(rwy.Threshold, math.OppositeHeading(landing), 6, nmPerLong)
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        math.Offset2LL(onFinal, math.OffsetHeading(landing, -90), 1.5, nmPerLong).DMSString(),
+		DepartureAirport: "KJFK",
+		ArrivalAirport:   "KFOK",
+		AircraftType:     "A320",
+		InitialAltitude:  2000,
+		InitialSpeed:     180,
+		InitialHeading:   float32(math.TrueToMagnetic(math.OffsetHeading(landing, 30), magVar)),
+	})
+
+	v15 := av.Approach{
+		Id:        "V15",
+		FullName:  "Visual Runway 15",
+		Runway:    "15",
+		Type:      av.VisualApproach,
+		Waypoints: []av.WaypointArray{parseRoute(t, "N040.55.37.756,W072.45.26.229/a2000 N040.53.07.998,W072.41.45.734/a1500", magVar)},
+	}
+	e := &util.ErrorLogger{}
+	v15.InitializeWaypoints("KFOK", db.Lookups{}, nmPerLong, magVar, e)
+	if e.HaveErrors() {
+		t.Fatal(e.String())
+	}
+	airport := &av.Airport{Location: f.nav.FlightState.ArrivalAirportLocation, Approaches: map[string]*av.Approach{"V15": &v15}}
+	if u, unable := f.expectApproachAt(airport, "_VIS15", nil).(speech.UnableIntent); unable {
+		t.Fatalf("expect refused: %v", u)
+	}
+	if u, unable := f.ClearedVisualApproach("15").(speech.UnableIntent); unable {
+		t.Fatalf("refused: %v", u)
+	}
+
+	f.StepUntil("reached the threshold", func() bool {
+		if !f.nav.Approach.Cleared {
+			t.Fatalf("clearance dropped %.1f nm out", math.NMDistance2LL(f.nav.FlightState.Position, rwy.Threshold))
+		}
+		return math.NMDistance2LL(f.nav.FlightState.Position, rwy.Threshold) < 0.2
+	})
+	if off := math.HeadingDifference(math.MagneticToTrue(f.nav.FlightState.Heading, magVar), landing); off > 10 {
+		t.Errorf("crossed the threshold %.0f degrees off the runway", off)
 	}
 }

@@ -7,3 +7,4 @@
   - "Say approach request" (`SAYAPP`) and "report established" (`REPEST`)
   - "Expect to resume the STAR at (fix)" (`ERSTAR/CAMRN`)
 - "Resume the STAR" now works after a direct to one of its fixes
+- Fixed a crash when joining some visual approaches

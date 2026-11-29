@@ -366,6 +366,11 @@ func (nav *Nav) visualRouteAt(course InterceptCourse, p math.Point2LL) []av.Wayp
 			d := math.SignedPointLineDistance(math.LL2NM(wp.Location, nmPerLong), thr, math.Add2f(thr, out))
 			return math.Abs(d) >= av.FinalCourseLateralLeeway
 		})
+		if len(onFinal) == 0 {
+			// The references have no fixes on the final, as when none of
+			// them has a FAF, so the centerline runs to the threshold alone.
+			onFinal = av.WaypointArray{{Fix: "_" + ap.Runway + "_THRESHOLD", Location: ap.Threshold}}
+		}
 		route = slices.Concat(av.WaypointArray{start}, onFinal)
 	}
 	// The join is ahead of the aircraft, which may still be turning onto
