@@ -3654,6 +3654,62 @@ func TestTrafficAdvisorySTTPatterns(t *testing.T) {
 		expected   string
 	}{
 		{
+			name:       "relative altitude below",
+			transcript: "American 123 traffic ten o'clock four miles southbound one thousand feet below you",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/10/4/-10",
+		},
+		{
+			name:       "relative altitude above",
+			transcript: "American 123 traffic two o'clock six miles a Boeing seven thirty seven two thousand feet above you",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/2/6/+20",
+		},
+		{
+			name:       "relative altitude in hundreds",
+			transcript: "American 123 traffic twelve o'clock three miles five hundred feet below you",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/12/3/-5",
+		},
+		{
+			name:       "relative altitude without you",
+			transcript: "American 123 traffic one o'clock five miles one thousand five hundred feet above",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/1/5/+15",
+		},
+		{
+			name:       "relative altitude then report in sight",
+			transcript: "American 123 traffic nine o'clock two miles one thousand feet above you report it in sight",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/9/2/+10",
+		},
+		{
+			name:       "follow traffic with position",
+			transcript: "American 123 follow the Boeing seven thirty seven twelve o'clock five miles",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/12/5/UNK",
+		},
+		{
+			name:       "follow traffic with position and altitude",
+			transcript: "American 123 follow the Airbus twelve o'clock four miles three thousand",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
+			},
+			expected: "AAL123 TRAFFIC/12/4/30",
+		},
+		{
 			name:       "and before the distance",
 			transcript: "American 123 traffic eleven o'clock and seven miles a vfr three thousand eight hundred",
 			aircraft: map[string]Aircraft{
@@ -3691,7 +3747,7 @@ func TestTrafficAdvisorySTTPatterns(t *testing.T) {
 			aircraft: map[string]Aircraft{
 				"American 123": {Callsign: "AAL123", State: "arrival", Altitude: 5000},
 			},
-			expected: "",
+			expected: "AAL123 TRAFFIC/NOMORE",
 		},
 		{
 			name:       "landing the parallel before position",
@@ -4637,8 +4693,17 @@ func TestInquiriesAndInformation(t *testing.T) {
 		{"landing direction", "American 870 descend via the camrn four arrival kennedy landing south kennedy altimeter three zero zero six",
 			"AAL870 DVS"},
 		{"landing direction alone", "American 870 landing north", ""},
-		{"traffic no factor", "American 870 traffic no factor", ""},
-		{"traffic no factor before an instruction", "American 870 traffic no factor descend and maintain four thousand", "AAL870 D40"},
+		{"traffic no factor", "American 870 traffic no factor", "AAL870 TRAFFIC/NOMORE"},
+		{"traffic no factor before an instruction", "American 870 traffic no factor descend and maintain four thousand", "AAL870 TRAFFIC/NOMORE D40"},
+		{"traffic no longer observed", "American 870 traffic no longer observed", "AAL870 TRAFFIC/NOMORE"},
+		{"garbled no factor", "American 870 you'll be climbing above that traffic there'll be no vector", ""},
+		{"clock traffic no longer observed", "American 870 two o'clock traffic no longer observed", "AAL870 TRAFFIC/NOMORE"},
+		{"in sight follow-up", "American 870 do you have it in sight", "AAL870 TRAFFIC"},
+		{"in sight follow-up without do you", "American 870 have him in sight", "AAL870 TRAFFIC"},
+		{"follow that traffic", "American 870 follow that traffic", "AAL870 TRAFFIC"},
+		{"advise field in sight", "American 870 advise when you have the field in sight", "AAL870 AP"},
+		{"advise airport in sight", "American 870 advise when you have the airport in sight", "AAL870 AP"},
+		{"advise field in sight with position", "American 870 advise when you have the field in sight at your ten o'clock and one seven miles", "AAL870 AP/10/17"},
 		{"expect higher", "American 870 expect higher in five miles", "AAL870 ROGER"},
 		{"expect lower", "American 870 expect lower in two minutes", "AAL870 ROGER"},
 		{"expect lower after an instruction", "American 870 descend and maintain one zero thousand expect lower in one zero miles", "AAL870 D100"},

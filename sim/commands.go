@@ -400,8 +400,18 @@ func (s *Sim) ATISCommand(tcw TCW, callsign av.ADSBCallsign, letter string) (spe
 		})
 }
 
+// TrafficAltitude is the altitude of the traffic in a traffic call.
+type TrafficAltitude struct {
+	// Feet is the altitude MSL or, if Relative, the feet above the
+	// aircraft called (below it if negative): "one thousand feet below
+	// you".
+	Feet     int
+	Relative bool
+	Unknown  bool
+}
+
 // TrafficAdvisory handles controller-issued traffic advisories.
-func (s *Sim) TrafficAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles, trafficAlt int, altUnknown bool) (speech.CommandIntent, error) {
+func (s *Sim) TrafficAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles int, alt TrafficAltitude) (speech.CommandIntent, error) {
 	return s.dispatchAircraftCommand(tcw, callsign,
 		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
@@ -410,7 +420,23 @@ func (s *Sim) TrafficAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles, 
 			s.cancelFutureTrafficCheck(ac.ADSBCallsign)
 			ac.clearOfferedToMaintainSeparation()
 
-			return s.handleTrafficAdvisory(ac, oclock, miles, trafficAlt, altUnknown)
+			feet := alt.Feet
+			if alt.Relative {
+				feet += int(ac.Altitude())
+			}
+			return s.handleTrafficAdvisory(ac, oclock, miles, feet, alt.Unknown)
+		})
+}
+
+// TrafficNoFactor handles "traffic no factor" and "traffic no longer
+// observed" (7110.65 2-1-21): the pilot stops looking for the traffic
+// called, so they don't report it in sight later.
+func (s *Sim) TrafficNoFactor(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchAircraftCommand(tcw, callsign,
+		s.checkCanCommand,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			s.cancelFutureTrafficCheck(ac.ADSBCallsign)
+			return speech.RogerIntent{}
 		})
 }
 

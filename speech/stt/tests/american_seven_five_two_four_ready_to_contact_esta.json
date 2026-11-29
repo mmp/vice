@@ -15,7 +15,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 4060 (7956MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "AAL7524",
-  "command": "C340",
+  "command": "TRAFFIC/NOMORE C340",
   "stt_aircraft": {
     "American 75 24 heavy": {
       "Callsign": "AAL7524",

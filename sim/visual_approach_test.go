@@ -1917,7 +1917,7 @@ func TestFutureTrafficInSightSupersededByNewAdvisory(t *testing.T) {
 	}
 
 	// Any new advisory path must purge the stale entry.
-	if _, err := vs.Sim.TrafficAdvisory(vs.tcw, vs.callsign, 12, 5, int(vs.AC.Altitude()), false); err != nil {
+	if _, err := vs.Sim.TrafficAdvisory(vs.tcw, vs.callsign, 12, 5, TrafficAltitude{Feet: int(vs.AC.Altitude())}); err != nil {
 		t.Fatalf("TrafficAdvisory returned error: %v", err)
 	}
 
@@ -1925,6 +1925,44 @@ func TestFutureTrafficInSightSupersededByNewAdvisory(t *testing.T) {
 		if f.TrafficCallsign == "OLD456" {
 			t.Fatal("stale FutureTrafficInSight for OLD456 should be purged by a new advisory")
 		}
+	}
+}
+
+// A traffic call's altitude may be relative to the aircraft called: "one
+// thousand feet below you" picks the traffic below, not the one level with
+// it at the same position.
+func TestTrafficAdvisoryRelativeAltitude(t *testing.T) {
+	vs := NewVisualScenario(t, math.Point2LL{0, 0}, "13L", math.Point2LL{0, 5.0 / 60}, 180)
+	addTrafficAtBearing(vs.Sim, vs.AC, "LOW1", 180, 5, -2000)
+	addTrafficAtBearing(vs.Sim, vs.AC, "SAME1", 180, 5, 0)
+
+	if _, err := vs.Sim.TrafficAdvisory(vs.tcw, vs.callsign, 12, 5, TrafficAltitude{Feet: -2000, Relative: true}); err != nil {
+		t.Fatalf("TrafficAdvisory returned error: %v", err)
+	}
+	looking := vs.Sim.FutureTrafficChecks[vs.callsign]
+	seen := slices.ContainsFunc(vs.AC.SeenTraffic, func(s SeenAircraft) bool { return s.Callsign == "LOW1" })
+	if !seen && (looking == nil || looking.TrafficCallsign != "LOW1") {
+		t.Errorf("traffic 2,000 feet below matched neither a sighting nor a pending check: %+v %+v", vs.AC.SeenTraffic, looking)
+	}
+}
+
+// "Traffic no longer observed" stops the pilot looking, so that they do not
+// call the traffic in sight later.
+func TestTrafficNoFactorStopsLooking(t *testing.T) {
+	vs := NewVisualScenario(t, math.Point2LL{0, 0}, "13L", math.Point2LL{0, 5.0 / 60}, 180)
+	vs.Sim.FutureTrafficChecks = map[av.ADSBCallsign]*FutureTrafficCheck{
+		vs.callsign: {TrafficCallsign: "DAL456", Time: vs.Sim.State.SimTime.Add(10 * time.Second)},
+	}
+
+	intent, err := vs.Sim.TrafficNoFactor(vs.tcw, vs.callsign)
+	if err != nil {
+		t.Fatalf("TrafficNoFactor returned error: %v", err)
+	}
+	if _, ok := intent.(speech.RogerIntent); !ok {
+		t.Errorf("got %T, want a roger", intent)
+	}
+	if len(vs.Sim.FutureTrafficChecks) != 0 {
+		t.Error("the pilot is still looking for the traffic")
 	}
 }
 
@@ -1937,7 +1975,7 @@ func TestTrafficAdvisoryClearsOfferedStateButKeepsSightingHistory(t *testing.T) 
 		vs.callsign: {TrafficCallsign: "DAL456", Time: vs.Sim.State.SimTime.Add(10 * time.Second)},
 	}
 
-	intent, err := vs.Sim.TrafficAdvisory(vs.tcw, vs.callsign, 12, 5, int(vs.AC.Altitude()), false)
+	intent, err := vs.Sim.TrafficAdvisory(vs.tcw, vs.callsign, 12, 5, TrafficAltitude{Feet: int(vs.AC.Altitude())})
 	if err != nil {
 		t.Fatalf("TrafficAdvisory returned error: %v", err)
 	}

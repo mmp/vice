@@ -646,6 +646,16 @@ func compose(cmds []string, ac *Aircraft) []string {
 			}
 		}
 	}
+	// "Follow that traffic" asks whether the pilot has it, unless a visual
+	// approach clearance follows: that clearance follows the traffic in
+	// sight.
+	if i := slices.Index(cmds, followMarker); i >= 0 {
+		cmds[i] = "TRAFFIC"
+		if slices.ContainsFunc(cmds, func(cmd string) bool { return strings.HasPrefix(cmd, "CVA") }) {
+			cmds[i] = ""
+		}
+	}
+
 	// "Maintain two two zero until BALTR, then resume published speed"
 	// says what happens at BALTR, which the speed's end already does.
 	prev := ""

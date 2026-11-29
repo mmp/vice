@@ -9,6 +9,10 @@
   - "Reduce speed twenty knots" (`S-20`, `S+10`)
   - "Resume published speed" (`SPUB`)
   - "Until the final approach fix" (`S170/UFAF`)
+  - "Traffic ... one thousand feet below you" (`TRAFFIC/10/2/-10`)
+  - "Traffic no longer observed" (`TRAFFIC/NOMORE`)
+  - "Do you have it in sight?" and "follow that traffic"
+  - "Advise when you have the field in sight"
 - Speeds given "until" a fix or mile final now end there
 - "Resume the STAR" now works after a direct to one of its fixes
 - Fixed a crash when joining some visual approaches

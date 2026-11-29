@@ -141,6 +141,10 @@ func (d *decoding) readTrafficAltitude(pos, oclock, miles int, evidence float32)
 				}
 			}
 		}
+		// "One thousand feet below you" (7110.65 2-1-21).
+		if sign, rend, ev, ok := d.readRelativeAltitude(end); ok {
+			end, evidence, alt = rend, evidence+ev, sign+alt
+		}
 		end, more := d.readTrafficTail(end)
 		ms = append(ms, match{end: end, evidence: evidence + more, values: command(alt)})
 	}
@@ -214,6 +218,33 @@ func (d *decoding) readTrafficAltitude(pos, oclock, miles int, evidence float32)
 		}
 	}
 	return ms
+}
+
+// readRelativeAltitude reads the words after an altitude that make it
+// one above or below the aircraft called: "feet above you", "below you".
+// It returns the sign of the altitude, the position after the words, and
+// the evidence for them.
+func (d *decoding) readRelativeAltitude(pos int) (sign string, end int, evidence float32, ok bool) {
+	end = pos
+	if t := d.text(end); t == "feet" || t == "foot" {
+		evidence += d.tokens[end].sounds.weight()
+		end++
+	}
+	switch d.text(end) {
+	case "above":
+		sign = "+"
+	case "below":
+		sign = "-"
+	default:
+		return "", pos, 0, false
+	}
+	evidence += d.tokens[end].sounds.weight()
+	end++
+	if d.text(end) == "you" {
+		evidence += d.tokens[end].sounds.weight()
+		end++
+	}
+	return sign, end, evidence, true
 }
 
 // trafficMotion are the words that say what the traffic's altitude is

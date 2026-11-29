@@ -385,6 +385,7 @@ const (
 	untilMarker    = "UNTIL"
 	approvedMarker = "APPROVED"
 	whenAbleMarker = "WHENABLE"
+	followMarker   = "FOLLOW"
 	// rogerCommand has the pilot acknowledge information that asks nothing
 	// of them; next to an instruction, the readback acknowledges it.
 	rogerCommand = "ROGER"
@@ -472,9 +473,22 @@ func (p *phraseology) defineAdvisoryRules() {
 	p.command("traffic [at|to] [your] {traffic}", func(c captured) string { return c.str(0) }).in(categoryTraffic)
 	p.command("traffic landing [the] parallel [runway] [at] [your] {traffic}", func(c captured) string { return c.str(0) }).in(categoryTraffic)
 	p.command("traffic {traffic_in_sight}", func(captured) string { return "TRAFFIC/INSIGHT" }).in(categoryTraffic)
-	p.remark(kindCommand, "traffic [at|to] [your] [{clock} [o'clock]] no factor")
-	// "You'll be climbing above that traffic, it'll be no factor."
-	p.remark(kindCommand, "[that] [traffic] [will] [be] no factor")
+	// The pilot stops looking for the traffic (7110.65 2-1-21).
+	noMore := func(captured) string { return "TRAFFIC/NOMORE" }
+	p.command("traffic [at|to] [your] [{clock} [o'clock]] no factor", noMore).in(categoryTraffic)
+	// "You'll be climbing above that traffic, it'll be no factor." With
+	// none of the other words required, "factor" has to be what was said:
+	// "there'll be no vector" is understood but does nothing.
+	p.command("[that] [traffic] [will] [be] no factor", func(c captured) string {
+		if !c.said("factor") {
+			return ""
+		}
+		return noMore(c)
+	}).in(categoryTraffic)
+	p.remark(kindCommand, "[that] [traffic] [will] [be] no factor").scaled(incompleteScale)
+	p.command("traffic no longer observed", noMore).in(categoryTraffic)
+	p.command("{clock} o'clock traffic no longer observed", noMore).in(categoryTraffic)
+	p.command("[that] traffic is no longer observed", noMore).in(categoryTraffic)
 	// The direction the airport is landing, with its name.
 	p.remark(kindInformational, "[{airport}] landing north|south|east|west [flow]")
 	// "Higher" and "lower" are plain words that the recognizer writes as
@@ -487,6 +501,12 @@ func (p *phraseology) defineAdvisoryRules() {
 			return rogerCommand
 		})
 	p.command("[do] have [the] traffic [in sight]", func(captured) string { return "TRAFFIC" }).in(categoryTraffic)
+	// A follow-up to a traffic call: "do you have it in sight?"
+	p.command("[do] [you] have it|him|them|that in sight", func(captured) string { return "TRAFFIC" }).in(categoryTraffic)
+	// The traffic to follow, given as a traffic call, and "follow that
+	// traffic" (7110.65 7-6-7); see compose.
+	p.command("follow [a|the] {aircraft_type} [at] [your] {traffic}", func(c captured) string { return c.str(1) }).in(categoryTraffic)
+	p.command("follow [that|the] traffic", func(captured) string { return followMarker }).in(categoryTraffic)
 	p.command("report [the] traffic in sight", func(captured) string { return "TRAFFIC" }).in(categoryTraffic)
 	p.command("report [the] traffic [and] [the] field|airport in sight", func(captured) string { return "TRAFFIC AP" }).in(categoryTraffic)
 	p.command("maintain visual separation [from] [with] [the|that] [traffic]", func(captured) string { return "VISSEP" })
@@ -503,6 +523,9 @@ func (p *phraseology) defineAdvisoryRules() {
 	position := func(c captured) string { return fmt.Sprintf("AP/%d/%d", c.int(0), c.int(1)) }
 	p.command("[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]", position).in(categoryLandmark)
 	p.command("report [the] [field|airport] in sight [at] [your] {clock} o'clock {miles} [miles|mile]", position).in(categoryLandmark)
+	p.command("advise [when] [you] have [the] [field|airport] in sight [at] [your] {clock} o'clock [and] {miles} [miles|mile]", position).in(categoryLandmark)
+	p.command("advise [when] [you] have [the] {airport} [international|regional|municipal] [airport|field] in sight [at] [your] {clock} o'clock [and] {miles} [miles|mile]",
+		func(c captured) string { return fmt.Sprintf("AP/%d/%d", c.int(1), c.int(2)) }).in(categoryLandmark)
 	p.command("{airport} [is] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]",
 		func(c captured) string { return fmt.Sprintf("AP/%d/%d", c.int(1), c.int(2)) }).in(categoryLandmark)
 	inSight := func(captured) string { return "AP" }
@@ -510,6 +533,8 @@ func (p *phraseology) defineAdvisoryRules() {
 	p.command("report [the] field|airport in sight", inSight).in(categoryLandmark)
 	p.command("[do] have {airport} [in sight]", inSight).in(categoryLandmark)
 	p.command("report {airport} in sight", inSight).in(categoryLandmark)
+	p.command("advise [when] [you] have [the] field|airport [in sight]", inSight).in(categoryLandmark)
+	p.command("advise [when] [you] have [the] {airport} [international|regional|municipal] [airport|field] [in sight]", inSight).in(categoryLandmark)
 
 	// The landmarks of a charted visual approach.
 	p.command("[the] {reporting_point} [is|its] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [it] [in] [sight]",

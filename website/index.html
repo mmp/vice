@@ -1314,8 +1314,16 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>TRAFFIC/<var>oclock</var>/<var>miles</var>/<var>alt</var></code></td>
                     <td>Issues a traffic advisory (e.g., "traffic, 10 o'clock, 2 miles, 3,000").
                     The altitude is given in hundreds of feet, or <code>UNK</code> if it is unknown.
+                    With a sign first, the altitude is above (<code>+</code>) or below (<code>-</code>) the aircraft:
+                    <code>-10</code> is "one thousand feet below you".
                     The pilot reports the traffic in sight or "looking", depending on conditions.</td>
-                    <td><code>TRAFFIC/10/2/30</code></td>
+                    <td><code>TRAFFIC/10/2/30</code>, <code>TRAFFIC/10/2/-10</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>TRAFFIC/NOMORE</code></td>
+                    <td>"Traffic no factor" or "traffic no longer observed". The pilot stops looking for the traffic
+                    that you called, and does not report it in sight later.</td>
+                    <td><code>TRAFFIC/NOMORE</code></td>
                   </tr>
                   <tr>
                     <td><code>TRAFFIC</code></td>
@@ -1804,12 +1812,14 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   <td>
                     <i>Airport (N) o'clock (N) miles</i> /  <i>Field (N) o'clock (N) miles</i> /
                     <i>(airport name) is at your (N) o'clock (N) miles</i> /
-                    <i>Report (airport name) in sight, (N) o'clock (N) miles</i>
+                    <i>Report (airport name) in sight, (N) o'clock (N) miles</i> /
+                    <i>Advise when you have the (field|airport) in sight at your (N) o'clock and (N) miles</i>
                   </td>
                 </tr>
                 <tr><td>Airport in Sight Inquiry</td>
                   <td>
-                    <i>Do you have the (field|airport) in sight?</i> /  <i>Report the (field|airport) in sight</i>.
+                    <i>Do you have the (field|airport) in sight?</i> /  <i>Report the (field|airport) in sight</i> /
+                    <i>Advise when you have the (field|airport) in sight</i>.
                     The airport's name may be given in place of "the field" or "the airport", as in <i>Do you have Kennedy in sight?</i>
                     Whether the pilot reports the airport in sight depends on distance and the effective visual range.
                   </td>
@@ -1920,6 +1930,22 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <i>Traffic (o'clock), (miles), (aircraft type), (altitude)</i> / <i>Traffic (o'clock), (miles), (aircraft type), (altitude), report in sight</i>.
                     The variant <i>Traffic landing the parallel, (o'clock), (miles), ...</i> is also accepted.
                     The phrase <i>altitude unknown</i> (or <i>unknown altitude</i>) may be substituted for the numeric altitude when calling primary-only traffic; the simulator will identify the target by position alone.
+                    The altitude may also be relative to the aircraft: <i>one thousand feet below you</i>, <i>five hundred feet above you</i>.
+                  </td>
+                </tr>
+                <tr><td>Traffic to Follow</td>
+                  <td>
+                    <i>Follow the (aircraft type), (o'clock), (miles), (altitude)</i> is a traffic advisory.
+                    <i>Follow that traffic</i> asks the pilot whether they have it in sight.
+                    With a visual approach clearance (<i>Follow that traffic, cleared visual approach runway (runway)</i>),
+                    the pilot follows the traffic that they have in sight to the runway.
+                  </td>
+                </tr>
+                <tr><td>Traffic No Factor</td>
+                  <td>
+                    <i>Traffic no factor</i> / <i>That traffic will be no factor</i> / <i>Traffic no longer observed</i> /
+                    <i>(o'clock) o'clock traffic no longer observed</i>.
+                    The pilot stops looking for the traffic and replies "roger".
                   </td>
                 </tr>
                 <tr><td>Traffic Has You in Sight</td>
@@ -1931,7 +1957,8 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 </tr>
                 <tr><td>Traffic in Sight Inquiry</td>
                   <td>
-                    <i>Do you have the traffic in sight?</i> /  <i>Report the traffic in sight</i>: re-asks the pilot whether previously-called traffic (or an obvious nearby aircraft) is in sight.
+                    <i>Do you have the traffic in sight?</i> /  <i>Report the traffic in sight</i> / <i>Do you have it in sight?</i>:
+                    re-asks the pilot whether previously-called traffic (or an obvious nearby aircraft) is in sight.
                     The combined form <i>Report the traffic and the (field|airport) in sight</i> issues both this inquiry and an airport-in-sight inquiry at once.
                   </td>
                 </tr>

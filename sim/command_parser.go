@@ -660,6 +660,27 @@ func parseViaExceptAltitude(arg string) (*float32, error) {
 	return &feet, nil
 }
 
+// parseTrafficAltitude parses the altitude of a traffic call: hundreds of
+// feet MSL, hundreds of feet above or below the aircraft called with a
+// sign first ("+10", "-5"), or "UNK".
+func parseTrafficAltitude(s string) (TrafficAltitude, error) {
+	if s == "UNK" {
+		return TrafficAltitude{Unknown: true}, nil
+	}
+	sign := 1
+	digits := s
+	if rest, ok := strings.CutPrefix(s, "+"); ok {
+		digits = rest
+	} else if rest, ok := strings.CutPrefix(s, "-"); ok {
+		digits, sign = rest, -1
+	}
+	alt, err := parseNumber(digits)
+	if err != nil {
+		return TrafficAltitude{}, err
+	}
+	return TrafficAltitude{Feet: sign * 100 * alt, Relative: digits != s}, nil
+}
+
 // parseOclockMiles parses the "oclock/miles" arguments of a position call
 // like AP/3/5.
 func parseOclockMiles(s string) (oclock, miles int, err error) {
@@ -1204,6 +1225,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.TrafficInSightInquiry(tcw, callsign)
 		} else if command == "TRAFFIC/INSIGHT" {
 			return s.TrafficHasYouInSight(tcw, callsign)
+		} else if command == "TRAFFIC/NOMORE" {
+			return s.TrafficNoFactor(tcw, callsign)
 		} else if trafficSpec, ok := strings.CutPrefix(command, "TRAFFIC/"); ok {
 			// Parse the command: TRAFFIC/oclock/miles/altitude
 			// Altitude may be the literal "UNK" if the controller said
@@ -1223,16 +1246,11 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 				return nil, ErrInvalidCommandSyntax
 			}
 
-			altUnknown := args[2] == "UNK"
-			var trafficAlt int
-			if !altUnknown {
-				trafficAlt, err = parseNumber(args[2])
-				if err != nil {
-					return nil, ErrInvalidCommandSyntax
-				}
+			alt, err := parseTrafficAltitude(args[2])
+			if err != nil {
+				return nil, err
 			}
-
-			return s.TrafficAdvisory(tcw, callsign, oclock, miles, trafficAlt*100, altUnknown)
+			return s.TrafficAdvisory(tcw, callsign, oclock, miles, alt)
 		} else if command == "TO" {
 			return s.ContactTower(tcw, callsign, av.Frequency(0))
 		} else if f, ok := strings.CutPrefix(command, "TO/"); ok {

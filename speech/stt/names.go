@@ -521,21 +521,28 @@ var aircraftMakers = map[string]bool{
 }
 
 // readAircraftType reads the description of an aircraft type: a maker, a
-// model number, or both ("heavy Boeing triple seven").
+// model number, or both ("heavy Boeing triple seven"). It gives a reading
+// for each place the description may end, since a number after a maker
+// may instead start what follows: "follow the Airbus, twelve o'clock".
 func (d *decoding) readAircraftType(pos int) []match {
 	end := pos
 	var evidence float32
 	described := false
+	var ms []match
 	for end < len(d.tokens) {
 		tok := d.tokens[end]
 		if aircraftMakers[tok.text] || tok.text == "triple" || tok.text == "double" {
 			described = true
 			evidence += tok.sounds.weight()
 			end++
+			ms = append(ms, match{end: end, evidence: evidence, values: []any{""}})
 			continue
 		}
 		if tok.text == "heavy" || tok.text == "heavier" || tok.text == "super" {
 			end++
+			if described {
+				ms = append(ms, match{end: end, evidence: evidence, values: []any{""}})
+			}
 			continue
 		}
 		// A model number, or after a maker any short number ("bus three
@@ -556,9 +563,7 @@ func (d *decoding) readAircraftType(pos int) []match {
 		}
 		described = true
 		end = next
+		ms = append(ms, match{end: end, evidence: evidence, values: []any{""}})
 	}
-	if !described {
-		return nil
-	}
-	return []match{{end: end, evidence: evidence, values: []any{""}}}
+	return ms
 }
