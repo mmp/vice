@@ -595,6 +595,14 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 
 		// Build aircraft context before decoding
 		aircraftCtx := c.sttTranscriber.BuildAircraftContext(&c.State.UserState, c.State.UserTCW)
+		if heard := string(c.transmissions.LastTransmissionCallsign()); heard != "" {
+			for name, ac := range aircraftCtx {
+				if ac.Callsign == heard {
+					ac.LastHeard = true
+					aircraftCtx[name] = ac
+				}
+			}
+		}
 
 		// Get controller radio name for position identification detection
 		controllerRadioName := ""

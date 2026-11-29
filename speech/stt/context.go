@@ -20,6 +20,7 @@ import (
 type Aircraft struct {
 	Callsign                  string
 	LastAddressed             bool                         `json:",omitempty"` // Most recent recipient on the user's TCW frequency
+	LastHeard                 bool                         `json:",omitempty"` // The pilot the user heard transmit last
 	AircraftType              string                       `json:",omitempty"` // Aircraft type code (e.g., "C172", "BE36")
 	Fixes                     map[string]string            `json:",omitempty"` // spoken name -> fix ID
 	CandidateApproaches       map[string]string            `json:",omitempty"` // canonical name ("RNAV Z Runway 28R") -> approach ID

@@ -268,6 +268,7 @@ func TestParseControlCommand(t *testing.T) {
 		{"GA", plainCommand, none},
 		{"UP", plainCommand, none},
 		{"ROGER", plainCommand, "speech.RogerIntent"},
+		{"CALLSIGN", plainCommand, "speech.SayCallsignIntent"},
 		{"AGAIN", plainCommand, none},
 		{"SAYAGAIN/HEADING", sayAgainRequest, "speech.SayAgainIntent"},
 		{"X", plainCommand, none},

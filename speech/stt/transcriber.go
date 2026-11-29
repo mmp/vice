@@ -238,6 +238,23 @@ func (d *decoding) splitCrossings() {
 	d.tokens = tokens
 }
 
+// asksForCallsign reports whether the transmission asks an aircraft that
+// is not named to say its callsign: "last aircraft, say callsign again",
+// "aircraft calling, state your call sign".
+func asksForCallsign(tokens []token) bool {
+	for i, t := range tokens {
+		if t.text != "say" && t.text != "state" {
+			continue
+		}
+		for j := i + 1; j < min(i+4, len(tokens)); j++ {
+			if tokens[j].text == "callsign" || (tokens[j].text == "call" && j+1 < len(tokens) && tokens[j+1].text == "sign") {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // lastAddressed returns the aircraft the controller most recently
 // transmitted to. A correction that names no aircraft is for them.
 func lastAddressed(addressees []addressee) *addressee {
@@ -278,6 +295,14 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 	}
 	lead := func(tokens []token) int {
 		return slices.IndexFunc(tokens, func(t token) bool { return !isStopword(t.text) })
+	}
+
+	// "Last aircraft, say callsign again" is for the pilot heard last.
+	if asksForCallsign(tokens) {
+		if i := slices.IndexFunc(addressees, func(a addressee) bool { return a.aircraft.LastHeard }); i >= 0 {
+			return addressees[i].aircraft.Callsign + " CALLSIGN", true
+		}
+		return "", true
 	}
 
 	// How the transmission opens says whether it revises the previous

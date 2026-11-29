@@ -5789,3 +5789,29 @@ func TestHoldInstructions(t *testing.T) {
 		})
 	}
 }
+
+// TestCallsignRequest covers asking the aircraft heard last, whose callsign
+// was not understood, to say it.
+func TestCallsignRequest(t *testing.T) {
+	aircraft := map[string]Aircraft{
+		"American 870": {Callsign: "AAL870", State: "arrival", Altitude: 9000},
+		"Delta 123":    {Callsign: "DAL123", State: "arrival", Altitude: 7000, LastHeard: true},
+	}
+	provider := NewTranscriber(nil)
+	for _, transcript := range []string{
+		"last aircraft say callsign again",
+		"last aircraft state callsign",
+		"aircraft calling say again your call sign",
+	} {
+		if got, _ := provider.DecodeTranscript(aircraft, transcript, ""); got != "DAL123 CALLSIGN" {
+			t.Errorf("%q: got %q, want %q", transcript, got, "DAL123 CALLSIGN")
+		}
+	}
+
+	delta := aircraft["Delta 123"]
+	delta.LastHeard = false
+	aircraft["Delta 123"] = delta
+	if got, _ := provider.DecodeTranscript(aircraft, "last aircraft say callsign again", ""); got != "" {
+		t.Errorf("with no aircraft heard: got %q, want silence", got)
+	}
+}

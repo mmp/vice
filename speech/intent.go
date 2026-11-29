@@ -1110,6 +1110,14 @@ func (RogerIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	rt.Add("roger")
 }
 
+// SayCallsignIntent is a pilot's answer to "say callsign": the readback's
+// callsign says it.
+type SayCallsignIntent struct{}
+
+func (SayCallsignIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	rt.Add("[that was|this is|it's]")
+}
+
 // ApproachRequestIntent is a pilot's answer to "say approach request":
 // the full name of the approach they would like, or "" if they have no
 // preference.

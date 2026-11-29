@@ -551,6 +551,7 @@ var secondaryAcCommands = [][3]string{
 	{"*GA*", `"Go ahead" (VFR) - respond to abbreviated VFR request`, "*GA*"},
 	{"*UP*", `"Are you with me?": a pilot waiting to call makes the call; others reply with their callsign.`, "*UP*"},
 	{"*ROGER*", `The pilot replies "roger", as to "expect higher in five miles".`, "*ROGER*"},
+	{"*CALLSIGN*", `The pilot says their callsign, as to "last aircraft, say callsign again".`, "*CALLSIGN*"},
 	{"*P*", `Pauses/unpauses the sim`, "*P*"},
 	{"*/_message*", `Displays a message to all controllers`, "*/DINNER TIME 2A CLOSED*"},
 }

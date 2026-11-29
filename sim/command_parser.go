@@ -738,7 +738,7 @@ func (s *Sim) parseApproachClearance(command string) (approach string, straightI
 	// The other commands that start with C. An approach id never has a "/",
 	// so a crossing restriction at a fix whose name starts with SI, VA, or
 	// DME is not a clearance.
-	if rest == "AC" || rest == "WT" || rest == "VS" || strings.Contains(rest, "/") {
+	if rest == "AC" || rest == "WT" || rest == "VS" || rest == "ALLSIGN" || strings.Contains(rest, "/") {
 		return "", false, false
 	}
 	if id, ok := strings.CutPrefix(rest, "VA"); ok {
@@ -828,6 +828,9 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 		}
 
 	case 'C':
+		if command == "CALLSIGN" {
+			return s.SayCallsign(tcw, callsign)
+		}
 		if approach, straightIn, ok := s.parseApproachClearance(command); ok {
 			return s.ClearedApproach(tcw, callsign, approach, straightIn, delayReduction)
 		}
