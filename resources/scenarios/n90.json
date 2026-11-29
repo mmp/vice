@@ -4127,7 +4127,7 @@
           "type": "RNAV",
           "waypoints": ["ASALT/if/a3000/s210 CNRSE/a2000+/faf LEISA/a1246+ SILJY/a835+ ROBJE/a450+"]
         },
-        "VIS13L": {
+        "V13L": {
           "full_name": "Visual Runway 13 Left",
           "runway": "13L",
           "type": "Visual",
@@ -4176,7 +4176,7 @@
           "type": "RNAV",
           "waypoints": ["ASALT/if/a3000/s210 NUCRI/a2000+/faf PEEBO/a921+ MAYMA/a520+"]
         },
-        "VIS13R": {
+        "V13R": {
           "full_name": "Visual Runway 13 Right",
           "runway": "13R",
           "type": "Visual",

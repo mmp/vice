@@ -5478,6 +5478,8 @@
                       command before clearing an aircraft for an approach.). A single string identifying the approach
                       may be given if the STAR only serves one airport.  Otherwise, a dictionary from airport names to approaches
                       may be provided—for example, <code>"expect_approach": { "KFLL": "I0L", "KOPF": "I12" }</code>.
+                      For a visual approach, give "VIS" and the runway, for example <code>"VIS25L"</code>. The airport
+                      must have another approach to that runway, because pilots fly the visual by reference to it.
                       This setting is especially useful in "finals" scenarios.
                     </td>
                   </tr>

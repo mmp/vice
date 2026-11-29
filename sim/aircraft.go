@@ -881,12 +881,8 @@ func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, cruise Cr
 	}
 	ac.Nav = *nav
 
-	if arr.ExpectApproach.A != nil {
-		ac.ExpectApproach(*arr.ExpectApproach.A, ap)
-	} else if arr.ExpectApproach.B != nil {
-		if app, ok := (*arr.ExpectApproach.B)[ac.ArrivalAirport]; ok {
-			ac.ExpectApproach(app, ap)
-		}
+	if id := arr.ExpectedApproach(ac.ArrivalAirport); id != "" {
+		ac.ExpectApproach(id, ap)
 	}
 
 	return nil

@@ -111,6 +111,10 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 		if util.IsAllNumbers(name) {
 			e.ErrorString("Approach names cannot only have numbers in them")
 		}
+		if strings.HasPrefix(name, visualApproachPrefix) {
+			e.ErrorString(`Approach names cannot start with %q: "expect_approach" uses it for visual approaches`,
+				visualApproachPrefix)
+		}
 
 		if appr.Id != "" {
 			if dbAppr, ok := db.AirportApproaches(icao)[appr.Id]; !ok {

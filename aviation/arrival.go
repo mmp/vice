@@ -266,20 +266,34 @@ func sharedFixes(fixes []string, wps WaypointArray) int {
 	return n
 }
 
-// joinableApproaches returns the approaches the arrival's aircraft into icao
-// may be cleared for: the one "expect_approach" gives them, and any that land
-// on a runway the arrival has "runway_waypoints" for, since a controller can
-// send them to one of those instead.
-func (ar *Arrival) joinableApproaches(ap *Airport, icao ICAOAirportCode) []*Approach {
+// visualApproachPrefix starts the "expect_approach" of an arrival whose
+// aircraft expect the visual approach to the runway that follows it.
+const visualApproachPrefix = "VIS"
+
+// ExpectedApproach returns the id of the approach that the arrival's
+// aircraft into icao have been told to expect, or "" if there is none. The
+// visual approach to a runway is "_VIS" and the runway, the id the
+// controller's command for it gives.
+func (ar *Arrival) ExpectedApproach(icao ICAOAirportCode) string {
 	var id string
 	if ar.ExpectApproach.A != nil {
 		id = *ar.ExpectApproach.A
 	} else if ar.ExpectApproach.B != nil {
 		id = (*ar.ExpectApproach.B)[icao]
 	}
+	if rwy, ok := strings.CutPrefix(id, visualApproachPrefix); ok {
+		return "_VIS" + rwy
+	}
+	return id
+}
 
+// joinableApproaches returns the approaches the arrival's aircraft into icao
+// may be cleared for: the one "expect_approach" gives them, and any that land
+// on a runway the arrival has "runway_waypoints" for, since a controller can
+// send them to one of those instead.
+func (ar *Arrival) joinableApproaches(ap *Airport, icao ICAOAirportCode) []*Approach {
 	var approaches []*Approach
-	if appr, ok := ap.Approaches[id]; ok {
+	if appr, ok := ap.Approaches[ar.ExpectedApproach(icao)]; ok {
 		approaches = append(approaches, appr)
 	}
 	for _, rwy := range util.SortedMapKeys(ar.RunwayWaypoints[icao]) {
@@ -899,21 +913,32 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		e.Pop()
 	}
 
+	// The arrival airports were checked above, so a missing one is not
+	// reported again.
+	checkExpected := func(airport ICAOAirportCode, id string) {
+		ap, ok := airports[airport]
+		if !ok {
+			return
+		}
+		if rwy, ok := strings.CutPrefix(id, visualApproachPrefix); ok {
+			// A visual approach is flown by reference to the airport's
+			// other approaches to the runway.
+			if _, ok := LookupRunway(db, airport, rwy); !ok {
+				e.ErrorString(`arrival airport %q doesn't have a runway %q for "expect_approach" %q`, airport, rwy, id)
+			} else if len(ap.ApproachesToRunway(rwy)) == 0 {
+				e.ErrorString(`arrival airport %q has no approach to runway %q for the visual approach in "expect_approach"`,
+					airport, rwy)
+			}
+		} else if _, ok := ap.Approaches[id]; !ok {
+			e.ErrorString(`arrival airport %q doesn't have a %q approach for "expect_approach"`, airport, id)
+		}
+	}
 	if ar.ExpectApproach.A != nil { // Given a single string
 		if len(ar.Airports) > 1 {
 			e.ErrorString(`There are multiple arrival airports but only one approach in "expect_approach"; ` +
 				`give an approach for each of them instead`)
 		}
-		airport := ar.Airports[0]
-		// We checked the arrival airports were valid above, no need to issue an error if not found.
-		if ap, ok := airports[airport]; ok {
-			if _, ok := ap.Approaches[*ar.ExpectApproach.A]; !ok {
-				e.ErrorString(
-					`arrival airport %q doesn't have a %q approach for "expect_approach"`,
-					airport, *ar.ExpectApproach.A,
-				)
-			}
-		}
+		checkExpected(ar.Airports[0], *ar.ExpectApproach.A)
 	} else if ar.ExpectApproach.B != nil {
 		for airport, appr := range *ar.ExpectApproach.B {
 			if !slices.Contains(ar.Airports, airport) {
@@ -923,14 +948,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 				)
 				continue
 			}
-			if ap, ok := airports[airport]; ok {
-				if _, ok := ap.Approaches[appr]; !ok {
-					e.ErrorString(
-						`arrival airport %q doesn't have a %q approach for "expect_approach"`,
-						airport, appr,
-					)
-				}
-			}
+			checkExpected(airport, appr)
 		}
 	}
 

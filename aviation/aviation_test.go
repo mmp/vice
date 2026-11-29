@@ -866,6 +866,33 @@ func TestArrivalApproachRoutes(t *testing.T) {
 	}
 }
 
+// TestArrivalExpectedApproach covers the approach ids that "expect_approach"
+// gives, including "VIS" and a runway for the visual approach to it.
+func TestArrivalExpectedApproach(t *testing.T) {
+	str := func(s string) *string { return &s }
+	for _, tc := range []struct {
+		name   string
+		expect util.OneOf[string, map[ICAOAirportCode]string]
+		icao   ICAOAirportCode
+		want   string
+	}{
+		{name: "none", icao: "KPHX", want: ""},
+		{name: "approach", expect: util.OneOf[string, map[ICAOAirportCode]string]{A: str("I5L")}, icao: "KPHX", want: "I5L"},
+		{name: "visual", expect: util.OneOf[string, map[ICAOAirportCode]string]{A: str("VIS25L")}, icao: "KPHX", want: "_VIS25L"},
+		{name: "visual by airport", icao: "KSNA", want: "_VIS20R",
+			expect: util.OneOf[string, map[ICAOAirportCode]string]{B: &map[ICAOAirportCode]string{"KSNA": "VIS20R", "KFUL": "R24"}}},
+		{name: "other airport", icao: "KLGB", want: "",
+			expect: util.OneOf[string, map[ICAOAirportCode]string]{B: &map[ICAOAirportCode]string{"KSNA": "VIS20R"}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			arr := Arrival{ExpectApproach: tc.expect}
+			if got := arr.ExpectedApproach(tc.icao); got != tc.want {
+				t.Errorf("ExpectedApproach(%s) = %q, want %q", tc.icao, got, tc.want)
+			}
+		})
+	}
+}
+
 // TestArrivalApproachRouteCarriesSharedFixActions covers the fix where the
 // runway waypoints take over from the arrival's own: the runway waypoint's
 // copy of it carries none of the arrival's instructions, so the splice has to
