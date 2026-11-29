@@ -117,6 +117,12 @@ func (e trackEnd) at(ap db.Airport, distance float32) bool {
 // at and how far away it was. Candidates the airport database doesn't know are
 // passed over, since there is no telling how far away they are.
 func (e trackEnd) nearest(airports map[av.ICAOAirportCode]db.Airport) (av.ICAOAirportCode, db.Airport, float32, bool) {
+	return e.nearestWhere(airports, func(db.Airport) bool { return true })
+}
+
+// nearestWhere is nearest restricted to the candidates that usable accepts.
+func (e trackEnd) nearestWhere(airports map[av.ICAOAirportCode]db.Airport,
+	usable func(db.Airport) bool) (av.ICAOAirportCode, db.Airport, float32, bool) {
 	if !e.hasPosition {
 		return "", db.Airport{}, 0, false
 	}
@@ -126,7 +132,7 @@ func (e trackEnd) nearest(airports map[av.ICAOAirportCode]db.Airport) (av.ICAOAi
 	distance, found := math.Infinity, false
 	for _, id := range e.candidates {
 		ap, ok := airports[id]
-		if !ok {
+		if !ok || !usable(ap) {
 			continue
 		}
 		if d := math.NMDistance2LL(e.position, ap.Location); d < distance {
@@ -194,6 +200,35 @@ func resolveEndpoint(e trackEnd, airports map[av.ICAOAirportCode]db.Airport) end
 	return endpoint{airport: icao, atAirport: e.at(ap, distance), enroute: !e.endedAt(ap)}
 }
 
+// runwayFits reports whether the airport has a runway at least minRunway
+// feet long. An airport whose runways the CIFP does not give is taken to fit,
+// since there is nothing to judge it by.
+func runwayFits(ap db.Airport, minRunway float32) bool {
+	length := ap.LongestRunwayFeet()
+	return length == 0 || length >= minRunway
+}
+
+// resolveEndpointWithRunway places one end of a track from the track alone, as
+// resolveEndpoint does, for an aircraft that needs a runway at least
+// minRunway feet long. When the end is placed at an airport whose runways are
+// too short, the nearest candidate with a long enough runway takes its place
+// if the track plausibly ended there. That is how an A300 whose track ended
+// low over a small field on the final approach to its real destination lands
+// at the destination.
+func resolveEndpointWithRunway(e trackEnd, airports map[av.ICAOAirportCode]db.Airport,
+	minRunway float32) endpoint {
+	placed := resolveEndpoint(e, airports)
+	if len(e.candidates) < 2 || !placed.atAirport || runwayFits(airports[placed.airport], minRunway) {
+		return placed
+	}
+
+	icao, ap, _, ok := e.nearestWhere(airports, func(ap db.Airport) bool { return runwayFits(ap, minRunway) })
+	if !ok || !e.endedAt(ap) {
+		return placed
+	}
+	return endpoint{airport: icao, atAirport: true}
+}
+
 // settles is the airport the track on its own places this end at, and whether
 // it places the aircraft at one rather than over it. Only an end that does has
 // anything to say about the itinerary: one that faded at altitude names
@@ -204,21 +239,33 @@ func (e trackEnd) settles(airports map[av.ICAOAirportCode]db.Airport) (av.ICAOAi
 	return placed.airport, placed.known() && placed.atAirport
 }
 
+// allows reports whether the track end leaves room for the flight to have
+// begun or ended at the given airport. An end that settles nowhere allows any
+// airport, and one on the ground allows only the airport it settles at. An
+// airborne end also allows any airport that it plausibly ended at: an
+// aircraft on final to one runway can pass low over a small field a few miles
+// out, and if coverage ends there, that field is the nearest airport.
+func (e trackEnd) allows(icao av.ICAOAirportCode, airports map[av.ICAOAirportCode]db.Airport) bool {
+	settled, ok := e.settles(airports)
+	if !ok || settled == icao {
+		return true
+	}
+	if e.onGround || !e.hasPosition {
+		return false
+	}
+	ap, ok := airports[icao]
+	return ok && e.endedAt(ap)
+}
+
 // routeEndpoints places whichever ends the itinerary agrees on, considering the
-// legs that fit the airports the track itself settles. A round trip leaves the
-// end it returns to undecided while still deciding the other one.
+// legs that the track allows. A round trip leaves the end it returns to
+// undecided while still deciding the other one.
 func routeEndpoints(route []av.ICAOAirportCode, origin, destination trackEnd,
 	airports map[av.ICAOAirportCode]db.Airport) (from, to endpoint) {
-	settledFrom, fromSettled := origin.settles(airports)
-	settledTo, toSettled := destination.settles(airports)
-
 	matched := false
 	for i := 0; i+1 < len(route); i++ {
 		f, t := route[i], route[i+1]
-		if fromSettled && f != settledFrom {
-			continue
-		}
-		if toSettled && t != settledTo {
+		if !origin.allows(f, airports) || !destination.allows(t, airports) {
 			continue
 		}
 		if !matched {
@@ -243,15 +290,16 @@ func routeEndpoints(route []av.ICAOAirportCode, origin, destination trackEnd,
 // happened to be picked up; the track places whichever ends it leaves open.
 // Each end is settled on its own, so an origin that could be any of a cluster
 // of airports no longer costs us the arrival at the destination it names
-// outright.
+// outright. minRunway is the shortest runway the aircraft can use, in feet,
+// or zero if any runway will do.
 func resolveEndpoints(origin, destination trackEnd, route []av.ICAOAirportCode,
-	airports map[av.ICAOAirportCode]db.Airport) (from, to endpoint) {
+	airports map[av.ICAOAirportCode]db.Airport, minRunway float32) (from, to endpoint) {
 	from, to = routeEndpoints(route, origin, destination, airports)
 	if !from.known() {
-		from = resolveEndpoint(origin, airports)
+		from = resolveEndpointWithRunway(origin, airports, minRunway)
 	}
 	if !to.known() {
-		to = resolveEndpoint(destination, airports)
+		to = resolveEndpointWithRunway(destination, airports, minRunway)
 	}
 	return from, to
 }

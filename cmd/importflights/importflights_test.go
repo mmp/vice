@@ -73,6 +73,7 @@ func TestResolveEndpoints(t *testing.T) {
 		name                string
 		origin, destination trackEnd
 		route               []av.ICAOAirportCode
+		minRunway           float32
 		from, to            endpoint
 	}{
 		{
@@ -177,6 +178,44 @@ func TestResolveEndpoints(t *testing.T) {
 			from: at("KVNY"), to: crossing("KMSP"),
 		},
 		{
+			// Coverage ended on final to Harrisburg's runway 13, low over
+			// Capital City a few miles out. The itinerary says Harrisburg, and
+			// a track that ended in the air has nothing to say against it.
+			name:   "low over a small field on another airport's final",
+			origin: noTrack("KORD"), destination: aloft(harrisburgFinal13, 1100, "KMDT", "KCXY"),
+			route: []av.ICAOAirportCode{"KORD", "KMDT"}, from: at("KORD"), to: at("KMDT"),
+		},
+		{
+			name:   "on the ground at the small field despite the itinerary",
+			origin: noTrack("KORD"), destination: onGround(capitalCity, "KMDT", "KCXY"),
+			route: []av.ICAOAirportCode{"KORD", "KMDT"}, from: at("KORD"), to: at("KCXY"),
+		},
+		{
+			// Without an itinerary the nearest airport is all there is to go on.
+			name:   "low over a small field with no itinerary",
+			origin: noTrack("KORD"), destination: aloft(harrisburgFinal13, 1100, "KMDT", "KCXY"),
+			from: at("KORD"), to: at("KCXY"),
+		},
+		{
+			// Capital City's 5,000-foot runway is too short for a heavy, and
+			// Harrisburg is close enough that the track plausibly ended there.
+			name:   "a heavy low over a small field with no itinerary",
+			origin: noTrack("KORD"), destination: aloft(harrisburgFinal13, 1100, "KMDT", "KCXY"),
+			minRunway: 5200, from: at("KORD"), to: at("KMDT"),
+		},
+		{
+			name:   "a large jet low over a small field with no itinerary",
+			origin: noTrack("KORD"), destination: aloft(harrisburgFinal13, 1100, "KMDT", "KCXY"),
+			minRunway: 3700, from: at("KORD"), to: at("KCXY"),
+		},
+		{
+			// Harrisburg is more than five miles off, so nothing says the
+			// flight was going there.
+			name:   "a heavy low over a small field with no long runway nearby",
+			origin: noTrack("KORD"), destination: aloft(westOfCapitalCity, 1100, "KMDT", "KCXY"),
+			minRunway: 5200, from: at("KORD"), to: at("KCXY"),
+		},
+		{
 			// Los Angeles to Mexico City, whose track fades over Sonora with
 			// Guaymas the one airport underneath. The itinerary knows where it
 			// was going and the track has nothing to say against it.
@@ -186,7 +225,7 @@ func TestResolveEndpoints(t *testing.T) {
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			from, to := resolveEndpoints(tc.origin, tc.destination, tc.route, testAirports)
+			from, to := resolveEndpoints(tc.origin, tc.destination, tc.route, testAirports, tc.minRunway)
 			if from != tc.from || to != tc.to {
 				t.Errorf("got %+v -> %+v, expected %+v -> %+v", from, to, tc.from, tc.to)
 			}
@@ -356,6 +395,18 @@ var testAirports = map[av.ICAOAirportCode]db.Airport{
 	"KVNY": {Country: "US", Elevation: 802, Location: math.Point2LL{-118.49, 34.21}},
 	"KBUR": {Country: "US", Elevation: 778, Location: math.Point2LL{-118.36, 34.20}},
 	"KWHP": {Country: "US", Elevation: 1003, Location: math.Point2LL{-118.41, 34.26}},
+	// Capital City is under the final approach to Harrisburg's runway 13,
+	// about four miles from its threshold.
+	"KMDT": {Country: "US", Elevation: 310, Location: math.Point2LL{-76.7627, 40.1935},
+		Runways: []av.Runway{
+			{Id: "13", Start: math.Point2LL{-76.77543, 40.19815}},
+			{Id: "31", Start: math.Point2LL{-76.74981, 40.18824}},
+		}},
+	"KCXY": {Country: "US", Elevation: 347, Location: math.Point2LL{-76.8515, 40.2171},
+		Runways: []av.Runway{
+			{Id: "8", Start: math.Point2LL{-76.85854, 40.21559}},
+			{Id: "26", Start: math.Point2LL{-76.84159, 40.22002}},
+		}},
 	"CYYZ": {Country: "CA", Elevation: 569, Location: math.Point2LL{-79.63, 43.68}},
 	"KAAC": {Location: math.Point2LL{-95.68, 36.17}},
 	"KBRT": {Location: math.Point2LL{-95.94, 36.45}},
@@ -368,6 +419,12 @@ var testAirports = map[av.ICAOAirportCode]db.Airport{
 var (
 	vanNuys     = testAirports["KVNY"].Location
 	minneapolis = testAirports["KMSP"].Location
+	capitalCity = testAirports["KCXY"].Location
+	// Two and a half miles out on a straight-in final to Harrisburg's runway
+	// 13, a mile and a quarter from Capital City.
+	harrisburgFinal13 = math.Point2LL{-76.8240, 40.2171}
+	// A mile and a half west of Capital City and six miles from Harrisburg.
+	westOfCapitalCity = math.Point2LL{-76.8842, 40.2171}
 	// Half a degree of latitude north of Minneapolis: thirty miles, far enough
 	// that a track ending there ended somewhere else.
 	offMinneapolis = math.Point2LL{minneapolis[0], minneapolis[1] + 0.5}
@@ -394,14 +451,16 @@ func noTrack(candidates ...av.ICAOAirportCode) trackEnd {
 // testPerformance is an aircraft database holding just the types the tests fly,
 // each with the engine class that repairSuspectTypes works from.
 var testPerformance = map[string]av.AircraftPerformance{
-	"B738": performanceWithEngine("J"),
-	"C172": performanceWithEngine("P"),
-	"B06":  performanceWithEngine("H"),
+	"A306": performanceWithEngine("J", "H"),
+	"B738": performanceWithEngine("J", "L"),
+	"C172": performanceWithEngine("P", "S"),
+	"B06":  performanceWithEngine("H", "S"),
 }
 
-func performanceWithEngine(class string) av.AircraftPerformance {
+func performanceWithEngine(class, weightClass string) av.AircraftPerformance {
 	var perf av.AircraftPerformance
 	perf.Engine.AircraftType = class
+	perf.WeightClass = weightClass
 	return perf
 }
 
@@ -443,6 +502,21 @@ func TestUnknownAirlineCallsigns(t *testing.T) {
 	}
 	if _, ok := imp.unknownAirlines["DAL"]; ok {
 		t.Errorf("DAL is in the airline database but was counted as unknown")
+	}
+}
+
+// A heavy filed at a 5,000-foot field is reported, while a large jet there and
+// a heavy at the big airport next door are not.
+func TestShortRunwayRecords(t *testing.T) {
+	imp := makeTestImporter(t)
+	const when = "2026-03-30 14:04:59"
+	imp.add(cellOf("KCXY"), "KCXY", "KORD", "UPS2072", "A306", when, false)
+	imp.add(cellOf("KCXY"), "KCXY", "KORD", "DAL88", "B738", when, false)
+	imp.add(cellOf("KMDT"), "KMDT", "KORD", "UPS2072", "A306", when, true)
+
+	expected := map[string]int64{"KCXY  4991 ft arrival   A306": 1}
+	if got := imp.shortRunwayRecords(); !maps.Equal(got, expected) {
+		t.Errorf("got %v, expected %v", got, expected)
 	}
 }
 

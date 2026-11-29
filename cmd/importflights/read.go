@@ -287,7 +287,8 @@ func (imp *importer) processRow(row *flightRow) {
 		return
 	}
 
-	from, to := resolveEndpoints(origin, destination, route, imp.airports)
+	aircraftType := strings.ToUpper(strings.TrimSpace(row.AircraftType))
+	from, to := resolveEndpoints(origin, destination, route, imp.airports, imp.minimumRunwayFeet(aircraftType))
 	if !from.known() && !to.known() {
 		imp.noEndpoints++
 		return
@@ -338,7 +339,6 @@ func (imp *importer) processRow(row *flightRow) {
 	// A type Vice doesn't know is imported all the same and counted so that the
 	// report says what to add to openscope-aircraft.json; a row with no type at
 	// all says nothing to import.
-	aircraftType := strings.ToUpper(strings.TrimSpace(row.AircraftType))
 	if aircraftType == "" || aircraftType == "-" {
 		imp.missingAircraftType++
 		return
@@ -504,6 +504,57 @@ func (imp *importer) engineClass(acType uint32) string {
 	return ""
 }
 
+// minimumRunwayFeet returns the shortest runway that an aircraft of the given
+// type plausibly uses, or zero when nearly any runway will do. A track that
+// ends at an airport with a shorter runway usually ended low over a small
+// field on another airport's final. The aircraft database's own runway
+// distances are too unreliable to judge by, so these are floors by weight
+// class instead. Business jets are large aircraft that routinely use
+// 4,000-foot runways, so the floor for large jets cannot be any higher. Each
+// floor is a few hundred feet below the shortest runway the class plausibly
+// uses, since a runway length measured from the CIFP can be off by a few feet
+// from the published one.
+func (imp *importer) minimumRunwayFeet(acType string) float32 {
+	perf, ok := imp.performance[acType]
+	switch {
+	case !ok:
+		return 0
+	case perf.WeightClass == "H" || perf.WeightClass == "J":
+		return 5200
+	case perf.WeightClass == "L" && perf.Engine.AircraftType == "J":
+		return 3700
+	default:
+		return 0
+	}
+}
+
+// shortRunwayRecords counts the records at each airport whose longest runway
+// is shorter than the aircraft type needs, keyed by airport, runway length,
+// direction, and type. The made-up airports are left out, since what they
+// borrow is another airport's traffic on purpose.
+func (imp *importer) shortRunwayRecords() map[string]int64 {
+	counts := make(map[string]int64)
+	for key, records := range imp.buckets {
+		direction := "arrival"
+		if key.departure {
+			direction = "departure"
+		}
+		for _, r := range records {
+			icao := av.ICAOAirportCode(imp.symbols.string(r.airport))
+			if _, ok := traffic.FlightDataSubstitutes[icao]; ok {
+				continue
+			}
+			acType := imp.symbols.string(r.acType)
+			length := imp.airports[icao].LongestRunwayFeet()
+			if length == 0 || length >= imp.minimumRunwayFeet(acType) {
+				continue
+			}
+			counts[fmt.Sprintf("%s %5.0f ft %-9s %s", icao, length, direction, acType)]++
+		}
+	}
+	return counts
+}
+
 // skipped is one line of the import report: how many of something were thrown
 // away, and why.
 type skipped struct {
@@ -551,6 +602,13 @@ func (imp *importer) report() {
 		fmt.Printf("\nGave %s flights the type their callsign otherwise flies, "+
 			"taking them away from:\n", commas(repaired))
 		printCounts(imp.repairedTypes)
+	}
+
+	if short := imp.shortRunwayRecords(); len(short) > 0 {
+		total := util.ReduceMap(short, 0, func(_ string, n, total int64) int64 { return total + n })
+		fmt.Printf("\n%s records at airports whose longest runway is too short for the "+
+			"aircraft (they are imported all the same):\n", commas(total))
+		printCounts(short)
 	}
 
 	fmt.Printf("\n")

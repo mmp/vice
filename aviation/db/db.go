@@ -536,6 +536,20 @@ func (ap Airport) ValidRunways() string {
 	return strings.Join(util.MapSlice(ap.Runways, func(r av.Runway) string { return r.Id }), ", ")
 }
 
+// LongestRunwayFeet returns the full length of the airport's longest runway,
+// measured between the ends of the pavement rather than between thresholds.
+// It is zero for an airport whose runways the CIFP does not give.
+func (ap Airport) LongestRunwayFeet() float32 {
+	var longest float32
+	for _, r := range ap.Runways {
+		opp := av.OppositeRunwayId(r.Id)
+		if i := slices.IndexFunc(ap.Runways, func(o av.Runway) bool { return o.Id == opp }); i != -1 {
+			longest = max(longest, math.NMDistance2LL(r.Start, ap.Runways[i].Start))
+		}
+	}
+	return longest * math.NauticalMilesToFeet
+}
+
 func PrintCIFPRoutes(airport av.ICAOAirportCode) error {
 	ap, ok := DB.Airports[airport]
 	if !ok {
