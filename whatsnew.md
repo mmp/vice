@@ -18,6 +18,7 @@
   - "Last aircraft, say callsign again" (`CALLSIGN`)
   - "Descend via the (STAR), except after (fix) maintain (altitude)"
   - "Maintain (altitude) until (fix), then descend and maintain (altitude)"
+  - "Contact tower at (fix)" (`AROSLY/TO`, `AFAF/TO`)
 - Pilots act faster on traffic alerts that say "immediately"
 - Speeds given "until" a fix or mile final now end there
 - "Resume the STAR" now works after a direct to one of its fixes

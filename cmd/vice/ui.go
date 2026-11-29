@@ -525,6 +525,7 @@ var secondaryAcCommands = [][3]string{
 	{"*A_fix*/S_kts[+|-]", `"After _fix_, maintain _kts_ knots." Append *+* for "or greater", *-* for "or less".`, "*AROSLY/S230*, *ACAMRN/S210+*"},
 	{"*A_fix*/C_alt", `"After _fix_, climb and maintain _alt_."`, "*AROSLY/C50*"},
 	{"*A_fix*/D_alt", `"After _fix_, descend and maintain _alt_."`, "*AROSLY/D30*"},
+	{"*A_fix*/TO*[/_freq*]/*A_fix*/FC*", `"Contact tower/the next controller at _fix_." *FAF* is the final approach fix.`, "*AROSLY/TO*, *AFAF/TO*"},
 	{"*CAC*", `"Cancel approach clearance".`, "*CAC*"},
 	{"*SAYAPP*", `"Say approach request."`, "*SAYAPP*"},
 	{"*REPEST*", `"Report established": the pilot calls once established on the approach.`, "*REPEST*"},

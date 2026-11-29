@@ -453,6 +453,17 @@ func (p *phraseology) defineRadioRules() {
 	p.command("{unknown_word} tower [{frequency}]", tower(1)).in(categoryContact)
 	p.command("tower {frequency}", tower(0)).in(categoryContact)
 	p.command("tower {unknown_word}", func(captured) string { return "TO" }).in(categoryContact)
+	// A frequency change at a fix (7110.65 2-1-17): "contact tower at
+	// CENTR", "at the final approach fix, contact tower".
+	p.define("contact_fix", "{fix}", func(c captured) any { return c.str(0) })
+	p.define("contact_fix", "the final approach fix", func(captured) any { return "FAF" })
+	p.define("contact_fix", "the [outer] marker", func(captured) any { return "FAF" })
+	atFix := func(fix int, cmd func(c captured) string) func(c captured) string {
+		return func(c captured) string { return "A" + c.str(fix) + "/" + cmd(c) }
+	}
+	p.command("contact tower [{frequency}] at {contact_fix}", atFix(1, tower(0))).in(categoryContact)
+	p.command("contact {any_word} tower [{frequency}] at {contact_fix}", atFix(2, tower(1))).in(categoryContact)
+	p.command("at {contact_fix} contact [{any_word}] tower [{frequency}]", atFix(0, tower(2))).in(categoryContact)
 
 	handoff := func(captured) string { return "FC" }
 	p.command("contact approach|departure|center", handoff).in(categoryContact)
@@ -464,6 +475,10 @@ func (p *phraseology) defineRadioRules() {
 	// changes frequency: before another instruction, "contact" is the end
 	// of "radar contact".
 	p.command("contact {facility_word}", handoff).in(categoryContact).last = true
+	p.command("contact approach|departure|center [{frequency}] at {contact_fix}", atFix(1, handoff)).in(categoryContact)
+	p.command("contact {facility_frequency} at {contact_fix}", atFix(1, handoff)).in(categoryContact)
+	p.command("at {contact_fix} contact approach|departure|center [{frequency}]", atFix(0, handoff)).in(categoryContact)
+	p.command("at {contact_fix} contact {facility_frequency}", atFix(0, handoff)).in(categoryContact)
 	p.remark(kindCommand, "frequency change approved")
 
 	p.command("squawk [code] {squawk}", func(c captured) string { return "SQ" + c.str(0) })

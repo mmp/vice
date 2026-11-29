@@ -138,6 +138,7 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 				Callsign:      callsign,
 				NavSnapshot:   ac.Nav.TakeSnapshot(),
 				ReportedATIS:  ac.ReportedATIS,
+				ContactAtFix:  ac.ContactAtFix,
 				Transmissions: len(ac.ControlTransmissions),
 			}
 		}
@@ -286,6 +287,7 @@ func (s *Sim) rollbackLastCommand(tcw TCW) error {
 
 	ac.Nav.RestoreSnapshot(last.NavSnapshot)
 	ac.ReportedATIS = last.ReportedATIS
+	ac.ContactAtFix = last.ContactAtFix
 	for i := last.Transmissions; i < len(ac.ControlTransmissions); i++ {
 		ac.ControlTransmissions[i].RolledBack = true
 	}
@@ -676,6 +678,16 @@ func parseViaExceptAltitude(arg string) (*float32, error) {
 	return &feet, nil
 }
 
+// isContactCommand reports whether command is one that A(fix)/ can defer
+// to the fix: TO, TO/(frequency), or FC.
+func isContactCommand(command string) bool {
+	if freq, ok := strings.CutPrefix(command, "TO/"); ok {
+		_, err := parseNumber(freq)
+		return err == nil
+	}
+	return command == "TO" || command == "FC"
+}
+
 // parseDescendVia parses the arguments of DVS, each at most once: A and the
 // "except maintain" altitude in hundreds of feet, R and the runway of the
 // STAR's runway transition, or L and the direction of landing that names
@@ -838,6 +850,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.AirportAdvisory(tcw, callsign, oclock, miles)
 		} else if letter, ok := strings.CutPrefix(command, "ATIS/"); ok {
 			return s.ATISCommand(tcw, callsign, letter)
+		} else if fix, contact, ok := strings.Cut(command[1:], "/"); ok && fix != "" && isContactCommand(contact) {
+			return s.ContactAtFix(tcw, callsign, strings.ToUpper(fix), contact)
 		} else {
 			components := strings.Split(command, "/")
 			if len(components) != 2 || len(components[1]) == 0 {

@@ -10,6 +10,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -269,6 +270,11 @@ func TestParseControlCommand(t *testing.T) {
 		{"UP", plainCommand, none},
 		{"ROGER", plainCommand, "speech.RogerIntent"},
 		{"CALLSIGN", plainCommand, "speech.SayCallsignIntent"},
+		// The test aircraft is not cleared for its approach. 2B tracks it.
+		{"AROSLY/TO", plainCommand, unable},
+		{"AROSLY/TO/118100", plainCommand, unable},
+		{"AROSLY/FC", plainCommand, contact},
+		{"AFAF/TO", plainCommand, unable},
 		// The test aircraft is not on a STAR.
 		{"DVS/R22L", plainCommand, unable},
 		{"DVS/LS", plainCommand, unable},
@@ -327,6 +333,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"REPESTX", "SAYAPPX",
 		"H120/D", "H120/DA", "L120/D", "R120/RD",
 		"S-0", "S+101", "S+250", "S-", "S-X", "TS+", "SPUBX",
+		"AROSLY/TO/X", "AROSLY/FCX", "A/TO",
 		"DVS/LX", "DVS/R", "DVS/R22L/LS", "DVS/A100/A120", "DVS/X",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {
@@ -659,5 +666,35 @@ func TestSTARRunwayTransition(t *testing.T) {
 	ac.STARRunwayWaypoints = nil
 	if got := pick("", "west"); got != "" {
 		t.Errorf("a STAR without runway transitions: got %q, want no runway", got)
+	}
+}
+
+// TestContactAtFix checks that a frequency change given for a fix happens
+// when the aircraft passes the fix, and that "FAF" names the final approach
+// fix of the approach.
+func TestContactAtFix(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ils := *ac.Nav.Approach.Assigned
+	ils.Waypoints = []av.WaypointArray{slices.Clone(ils.Waypoints[0])}
+	ils.Waypoints[0][0].SetFAF(true)
+	ac.Nav.Approach.Assigned, ac.Nav.Approach.Cleared = &ils, true
+
+	intent, err := s.runOneControlCommand(E2ETCW(), callsign, "AFAF/TO/118100", 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ti, ok := intent.(speech.ContactTowerIntent); !ok || ti.AtFix != "ROSLY" {
+		t.Fatalf("got %T %+v, want contact tower at ROSLY", intent, intent)
+	}
+	frequency := ac.ControllerFrequency
+
+	s.contactAtPassedFix(ac, "CAMRN")
+	if ac.GotContactTower || ac.ControllerFrequency != frequency {
+		t.Fatal("changed frequency at CAMRN")
+	}
+	s.contactAtPassedFix(ac, "ROSLY")
+	if !ac.GotContactTower || ac.ControllerFrequency != "_TOWER" || ac.ContactAtFix != nil {
+		t.Errorf("at ROSLY: contacted tower %v, frequency %s, pending %+v", ac.GotContactTower, ac.ControllerFrequency, ac.ContactAtFix)
 	}
 }

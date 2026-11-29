@@ -219,6 +219,7 @@ type lastSTTCommand struct {
 	Callsign     av.ADSBCallsign
 	NavSnapshot  nav.Instructions
 	ReportedATIS string
+	ContactAtFix *FixContact
 	// Transmissions is how many of the aircraft's ControlTransmissions there
 	// were when the snapshot was taken; undoing it rolls back all that follow.
 	Transmissions int

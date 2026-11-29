@@ -8,6 +8,8 @@ import (
 	"log/slog"
 	"maps"
 	"slices"
+	"strconv"
+	"strings"
 	"time"
 
 	av "github.com/mmp/vice/aviation"
@@ -433,6 +435,65 @@ func (s *Sim) ContactTower(tcw TCW, callsign av.ADSBCallsign, freq av.Frequency)
 			}
 			return result
 		})
+}
+
+// FixContact is a frequency change the controller told the pilot to make
+// at a fix: "contact tower one one eight point one at CENTR" (7110.65
+// 2-1-17).
+type FixContact struct {
+	Fix string
+	// Command is the contact to run at the fix: TO, TO/(frequency), or FC.
+	Command string
+	TCW     TCW
+}
+
+// ContactAtFix has the pilot change frequency at fix, as command (TO,
+// TO/(frequency), or FC) does, when the aircraft passes the fix. "FAF"
+// names the final approach fix of the assigned approach.
+func (s *Sim) ContactAtFix(tcw TCW, callsign av.ADSBCallsign, fix, command string) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			routeFix := ac.Nav.RouteFix(fix)
+			if routeFix == "" {
+				return speech.MakeUnableIntent("unable. {fix} isn't in our route", fix)
+			}
+			var intent speech.CommandIntent
+			if freq, tower := strings.CutPrefix(command, "TO"); tower {
+				if unable := ac.towerContactRefusal(); unable != nil {
+					return unable
+				}
+				f, _ := strconv.Atoi(strings.TrimPrefix(freq, "/"))
+				intent = speech.ContactTowerIntent{Frequency: av.Frequency(f), AtFix: routeFix}
+			} else {
+				ci := speech.ContactIntent{Type: speech.ContactGoodbye, AtFix: routeFix}
+				if fp := ac.FlightPlan; fp != nil {
+					if s.State.TCWControlsPosition(tcw, fp.TrackingController) {
+						return speech.MakeUnableIntent("Unable, we are already on your frequency")
+					}
+					if ctrl, ok := s.State.Controllers[fp.TrackingController]; ok {
+						ci = speech.ContactIntent{Type: speech.ContactController, ToController: ctrl, Frequency: ctrl.Frequency,
+							IsDeparture: ac.TypeOfFlight == av.FlightTypeDeparture, AtFix: routeFix}
+					}
+				}
+				intent = ci
+			}
+			ac.ContactAtFix = &FixContact{Fix: routeFix, Command: command, TCW: tcw}
+			return intent
+		})
+}
+
+// contactAtPassedFix makes the frequency change that ac's pilot was told to
+// make at fix, which the aircraft just passed. The pilot read it back when
+// told, so says nothing now.
+func (s *Sim) contactAtPassedFix(ac *Aircraft, fix string) {
+	fc := ac.ContactAtFix
+	if fc == nil || fc.Fix != fix {
+		return
+	}
+	ac.ContactAtFix = nil
+	if _, err := s.runOneControlCommand(fc.TCW, ac.ADSBCallsign, fc.Command, 0); err != nil {
+		s.lg.Warnf("%s: contact at %s: %v", ac.ADSBCallsign, fix, err)
+	}
 }
 
 // ATISCommand handles the controller telling a pilot the current ATIS letter.

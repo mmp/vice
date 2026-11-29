@@ -86,6 +86,9 @@ type Aircraft struct {
 	STARRunwayWaypoints   map[string]av.WaypointArray
 	GotContactTower       bool
 	AskedAboutTowerSwitch bool
+	// ContactAtFix is a frequency change the controller told the pilot to
+	// make at a fix, if any.
+	ContactAtFix *FixContact
 
 	FlightPlan *FlightPlan
 
@@ -838,19 +841,25 @@ func (ac *Aircraft) ContactTower(lg *log.Logger, freq av.Frequency) (speech.Comm
 	if ac.GotContactTower {
 		// No response; they're not on our frequency any more.
 		return nil, false
-	} else if ac.FlightRules == av.FlightRulesVFR {
-		// VFR aircraft on flight following can be told to contact tower
-		// without needing an approach assignment.
-		ac.GotContactTower = true
-		return speech.ContactTowerIntent{Frequency: freq}, true
-	} else if ac.Nav.Approach.Assigned == nil {
-		return speech.MakeUnableIntent("unable. We haven't been given an approach."), false
-	} else if !ac.Nav.Approach.Cleared {
-		return speech.MakeUnableIntent("unable. We haven't been cleared for the approach."), false
-	} else {
-		ac.GotContactTower = true
-		return speech.ContactTowerIntent{Frequency: freq}, true
+	} else if unable := ac.towerContactRefusal(); unable != nil {
+		return unable, false
 	}
+	ac.GotContactTower = true
+	return speech.ContactTowerIntent{Frequency: freq}, true
+}
+
+// towerContactRefusal returns the pilot's refusal to contact tower, or nil
+// if they can. A VFR aircraft on flight following can go without an
+// approach; an IFR one must be cleared for one.
+func (ac *Aircraft) towerContactRefusal() speech.CommandIntent {
+	if ac.FlightRules == av.FlightRulesVFR {
+		return nil
+	} else if ac.Nav.Approach.Assigned == nil {
+		return speech.MakeUnableIntent("unable. We haven't been given an approach.")
+	} else if !ac.Nav.Approach.Cleared {
+		return speech.MakeUnableIntent("unable. We haven't been cleared for the approach.")
+	}
+	return nil
 }
 
 func (ac *Aircraft) InterceptApproach() speech.CommandIntent {

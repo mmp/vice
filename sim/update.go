@@ -648,6 +648,10 @@ func (s *Sim) updateState() {
 				}
 			}
 
+			if passedWaypoint != nil {
+				s.contactAtPassedFix(ac, passedWaypoint.Fix)
+			}
+
 			deletedByAction := false
 			for _, event := range updateResult.ActionEvents {
 				if s.applyWaypointActionEvent(ac, event) {

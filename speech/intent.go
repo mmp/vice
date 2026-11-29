@@ -944,10 +944,22 @@ type ContactIntent struct {
 	Type         ContactType
 	ToController *av.Controller // the controller being contacted
 	Frequency    av.Frequency
-	IsDeparture  bool // affects rendering (departure vs approach controller)
+	IsDeparture  bool   // affects rendering (departure vs approach controller)
+	AtFix        string // the fix at which to change frequency, if not now
 }
 
 func (c ContactIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	if c.AtFix != "" {
+		switch {
+		case c.Type != ContactController:
+			rt.Add("[we'll switch at|switching at] {fix}", c.AtFix)
+		case c.IsDeparture:
+			rt.Add("[contact|over to|] {dctrl} on {freq} at {fix}", c.ToController, c.Frequency, c.AtFix)
+		default:
+			rt.Add("[contact|over to|] {actrl} on {freq} at {fix}", c.ToController, c.Frequency, c.AtFix)
+		}
+		return
+	}
 	switch c.Type {
 	case ContactController:
 		if c.IsDeparture {
@@ -1004,9 +1016,18 @@ func (t TransponderIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 // readback sometimes includes the tower frequency.
 type ContactTowerIntent struct {
 	Frequency av.Frequency
+	AtFix     string // the fix at which to change frequency, if not now
 }
 
 func (c ContactTowerIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	if c.AtFix != "" {
+		if c.Frequency != 0 {
+			rt.Add("[tower {freq} at {fix}|contact tower {freq} at {fix}]", c.Frequency, c.AtFix)
+		} else {
+			rt.Add("[contact|over to|] tower at {fix}", c.AtFix)
+		}
+		return
+	}
 	if c.Frequency != 0 {
 		rt.Add("[tower {freq}|over to tower {freq}|contact tower {freq}|tower|over to tower]", c.Frequency)
 	} else {
