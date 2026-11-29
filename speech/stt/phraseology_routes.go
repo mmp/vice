@@ -536,13 +536,16 @@ func (p *phraseology) defineAdvisoryRules() {
 	p.command("{star_transition}", func(c captured) string { return starTransitionMarker + c.str(0) })
 	// "Higher" and "lower" are plain words that the recognizer writes as
 	// such; anything else is more likely the name of an approach.
-	p.command("expect higher|lower [altitude] [in] [{miles} mile|miles] [{minutes} minute|minutes]",
-		func(c captured) string {
-			if !c.said("higher", "lower") {
-				return ""
-			}
-			return rogerCommand
-		})
+	expectHigher := func(c captured) string {
+		if !c.said("higher", "lower") {
+			return ""
+		}
+		return rogerCommand
+	}
+	p.command("expect higher|lower [altitude] [in] [{miles} mile|miles] [{minutes} minute|minutes]", expectHigher)
+	// "I'll have higher for you in about five miles."
+	p.command("[i] [will] give|have you higher|lower [in] [about] [{miles} mile|miles] [{minutes} minute|minutes]", expectHigher)
+	p.command("[i] [will] have higher|lower for you [in] [about] [{miles} mile|miles] [{minutes} minute|minutes]", expectHigher)
 	p.command("[do] have [the] traffic [in sight]", func(captured) string { return "TRAFFIC" }).in(categoryTraffic)
 	// A follow-up to a traffic call: "do you have it in sight?"
 	p.command("[do] [you] have it|him|them|that in sight", func(captured) string { return "TRAFFIC" }).in(categoryTraffic)

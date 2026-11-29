@@ -368,6 +368,8 @@ func (p *phraseology) defineAltitudeRules() {
 	p.command("good rate [down|up] [to] {altitude}", rateTo("GR", toAltitude))
 
 	p.command("say altitude", func(captured) string { return "SA" })
+	// Above the lowest usable flight level (7110.65 5-2-15, 6-6-1).
+	p.command("say flight level", func(captured) string { return "SA" })
 
 	// VFR aircraft.
 	p.command("[maintain] [vfr] altitude [at] [your] discretion", func(c captured) string {
