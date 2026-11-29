@@ -408,12 +408,17 @@ func LL2NM(p Point2LL, nmPerLongitude float32) [2]float32 {
 }
 
 // Offset2LL returns the point at distance dist nm along true heading hdg
-// from the given point. The change in latitude doesn't depend on the
-// longitude scale, so longitude is scaled at the mean latitude of the two
-// points, as Heading2LL scales it: Heading2LL from the point to the result
-// gives hdg back.
+// from the given point, as OffsetNM2LL places it: Heading2LL from the point
+// to the result gives hdg back.
 func Offset2LL(pll Point2LL, hdg TrueHeading, dist float32) Point2LL {
-	v := Scale2f(HeadingVector(hdg), dist)
+	return OffsetNM2LL(pll, Scale2f(HeadingVector(hdg), dist))
+}
+
+// OffsetNM2LL returns the point v[0] nm east and v[1] nm north of the given
+// point. The change in latitude doesn't depend on the longitude scale, so
+// longitude is scaled at the mean latitude of the two points, as Heading2LL
+// scales it.
+func OffsetNM2LL(pll Point2LL, v [2]float32) Point2LL {
 	lat := pll[1] + v[1]/NMPerLatitude
 	return Point2LL{pll[0] + v[0]/NMPerLongitudeAt(Point2LL{0, (pll[1] + lat) / 2}), lat}
 }

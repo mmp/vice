@@ -398,8 +398,7 @@ func (fs *FlightState) advance(tas float32, wind [2]float32) {
 	flightVector := math.Scale2f(math.SinCos(math.Radians(hdg)), tas/3600)
 	v := math.Add2f(flightVector, wind)
 
-	p := math.Add2f(math.LL2NM(fs.Position, fs.NmPerLongitude), v)
-	fs.Position = math.NM2LL(p, fs.NmPerLongitude)
+	fs.Position = math.OffsetNM2LL(fs.Position, v)
 	fs.GS = math.Length2f(v) * 3600
 }
 
