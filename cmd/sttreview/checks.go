@@ -30,7 +30,7 @@ var keywordChecks = []struct {
 	{"contact", contactOK},
 	{"tower", contactOK},
 	{"cleared", catIn("cleared_approach", "navigation", "altitude")},
-	{"expect", catIn("expect_approach")},
+	{"expect", anyOf(catIn("expect_approach"), literal("ROGER"))},
 	{"traffic", anyOf(catIn("traffic", "advisory", "wake"), literal("VISSEP", "RST"))},
 }
 

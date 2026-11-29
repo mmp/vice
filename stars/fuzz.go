@@ -1193,6 +1193,8 @@ func generateOneAircraftCommand(r *rand.Rand, ctx *GeneratorContext) string {
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "VFR" }},
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return fmt.Sprintf("VFR/A%d-", r.IntRange(20, 100)) }},
 		{2, func(r *rand.Rand, ctx *GeneratorContext) string { return "VFR/A" }}, // discretion
+		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "UP" }},
+		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "ROGER" }},
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "ERSTAR" }},
 	}
 

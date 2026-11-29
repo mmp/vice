@@ -660,6 +660,15 @@ func (s *Sim) ProceedOnCourse(tcw TCW, callsign av.ADSBCallsign) (speech.Command
 		})
 }
 
+// Acknowledge has the pilot acknowledge information that asks nothing of
+// them, such as "expect higher in five miles".
+func (s *Sim) Acknowledge(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return speech.RogerIntent{}
+		})
+}
+
 func (s *Sim) RadarServicesTerminated(tcw TCW, callsign av.ADSBCallsign, delayReduction time.Duration) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {

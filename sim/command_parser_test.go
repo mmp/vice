@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
@@ -249,6 +250,8 @@ func TestParseControlCommand(t *testing.T) {
 		{"APPROVED", plainCommand, none},
 		{"CWT", plainCommand, "speech.CautionWakeTurbulenceIntent"},
 		{"GA", plainCommand, none},
+		{"UP", plainCommand, none},
+		{"ROGER", plainCommand, "speech.RogerIntent"},
 		{"AGAIN", plainCommand, none},
 		{"SAYAGAIN/HEADING", sayAgainRequest, "speech.SayAgainIntent"},
 		{"X", plainCommand, none},
@@ -299,6 +302,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"CDME10/A-30+", "S180--5", "M-7", "TRAFFIC/1/5/-30",
 		"ERSTAR/",
 		"VFR/", "VFR/AX", "VFR/A45+", "VFR/A0", "VFR/A-45", "VFRX", "POCX", "P",
+		"UPX", "U", "ROGERX",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {
 			t.Errorf("%q: got error %v, want %v", command, err, ErrInvalidCommandSyntax)
@@ -456,6 +460,7 @@ func TestInstructionReadbacks(t *testing.T) {
 		"VFR/A45":     {"vfr at", "five hundred"},
 		"VFR/A45-":    {"vfr at or below", "five hundred"},
 		"POC":         {"on course"},
+		"ROGER":       {"roger"},
 		"EXPDIRROSLY": {"direct ros"},
 	} {
 		s, callsign := newCommandTestSim(t)
@@ -466,5 +471,28 @@ func TestInstructionReadbacks(t *testing.T) {
 				t.Errorf("%s: read back %q (%v), want it to include %q", command, got, res.Error, w)
 			}
 		}
+	}
+}
+
+// TestAnswerRadioCheck checks that a pilot asked "are you with me?" says the
+// call they have been waiting to make, even before they were ready to make
+// it, and otherwise gives their callsign.
+func TestAnswerRadioCheck(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	tcp := TCP(s.Aircraft[callsign].ControllerFrequency)
+	s.addPendingContact(PendingContact{ADSBCallsign: callsign, TCP: tcp, Type: PendingTransmissionTrafficInSight,
+		ReadyTime: s.State.SimTime.Add(time.Minute)})
+
+	res := s.RunControlCommands(E2ETCW(), callsign, "UP", 0, 0, "", false)
+	if got := strings.ToLower(res.ReadbackSpokenText); res.Error != nil || !strings.Contains(got, "traffic") {
+		t.Errorf("answered %q (%v), want the traffic in sight call", got, res.Error)
+	}
+	if n := len(s.PendingContacts[tcp]); n != 0 {
+		t.Errorf("%d contacts still queued, want the call taken out of the queue", n)
+	}
+
+	res = s.RunControlCommands(E2ETCW(), callsign, "UP", 0, 0, "", false)
+	if got := strings.ToLower(res.ReadbackSpokenText); res.Error != nil || got != "american one 23." {
+		t.Errorf("answered %q (%v), want just the callsign", got, res.Error)
 	}
 }

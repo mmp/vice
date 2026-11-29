@@ -115,6 +115,13 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 				ReadbackSpokenText: spokenText,
 				ReadbackCallsign:   cs,
 			}
+		case "UP":
+			cs, spokenText, err := s.AnswerRadioCheck(tcw, callsign)
+			return ControlCommandsResult{
+				Error:              err,
+				ReadbackSpokenText: spokenText,
+				ReadbackCallsign:   cs,
+			}
 		}
 	}
 
@@ -1015,6 +1022,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.ResumeSTAR(tcw, callsign, delayReduction)
 		} else if command == "RST" {
 			return s.RadarServicesTerminated(tcw, callsign, delayReduction)
+		} else if command == "ROGER" {
+			return s.Acknowledge(tcw, callsign)
 		} else if command == "RP" {
 			return s.ReportingPointAdvisory(tcw, callsign, "", 0, 0)
 		} else if remainder, ok := strings.CutPrefix(command, "RP/"); ok {
@@ -1212,6 +1221,14 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 		} else {
 			return nil, ErrInvalidCommandSyntax
 		}
+
+	case 'U':
+		if command == "UP" {
+			// Alone, UP is answered in RunControlCommands. With other
+			// instructions, the readback of those answers it.
+			return nil, nil
+		}
+		return nil, ErrInvalidCommandSyntax
 
 	case 'V':
 		if command == "VISSEP" {

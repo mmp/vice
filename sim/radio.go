@@ -423,9 +423,17 @@ func (s *Sim) TakePilotTransmission(tcw TCW, pt PilotTransmission) bool {
 	if pc == nil || pc.ID != pt.ContactID {
 		return false
 	}
+	s.deliverContact(*pc, pt)
+	return true
+}
+
+// deliverContact takes pc out of the queue, posts pt, what the pilot said
+// for it, and sets in motion whatever follows the pilot saying it. The
+// aircraft must still be in the sim.
+func (s *Sim) deliverContact(pc PendingContact, pt PilotTransmission) {
 	s.PendingContacts[pc.TCP] = slices.DeleteFunc(s.PendingContacts[pc.TCP],
 		func(p PendingContact) bool { return p.ID == pc.ID })
-	ac := s.Aircraft[pc.ADSBCallsign] // present, since the contact applies
+	ac := s.Aircraft[pc.ADSBCallsign]
 
 	switch pc.Type {
 	case PendingTransmissionDeparture:
@@ -454,7 +462,48 @@ func (s *Sim) TakePilotTransmission(tcw TCW, pt PilotTransmission) bool {
 		WrittenText:           pt.Written,
 		RadioTransmissionType: pt.Type,
 	})
-	return true
+}
+
+// AnswerRadioCheck has a pilot answer the controller at tcw who asks whether
+// they are on the frequency ("are you with me?"), as a controller does when
+// the frequency has been too busy for the pilot to call. A pilot who has been
+// waiting to call says what they meant to, at once; any other gives their
+// callsign. It returns the callsign and the spoken text, as SayAgain does.
+func (s *Sim) AnswerRadioCheck(tcw TCW, callsign av.ADSBCallsign) (av.ADSBCallsign, string, error) {
+	var spoken string
+	_, err := s.dispatchAircraftCommand(tcw, callsign, s.checkCanCommand,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			if pc := s.waitingContact(tcw, ac); pc != nil {
+				if pt, err := s.renderContact(*pc); err == nil {
+					s.deliverContact(*pc, *pt)
+					spoken = pt.Spoken
+					return nil
+				}
+			}
+			spoken = s.postReadbackTransmission(callsign, &speech.RadioTransmission{Type: speech.RadioTransmissionReadback}, tcw)
+			return nil
+		})
+	return callsign, spoken, err
+}
+
+// waitingContact returns the longest-waiting contact that the aircraft's
+// pilot has for the controller at tcw and that still applies, or nil if
+// there is none. The pilot is on the controller's frequency, so they can
+// say it whether or not they were ready to call yet.
+func (s *Sim) waitingContact(tcw TCW, ac *Aircraft) *PendingContact {
+	var best *PendingContact
+	for _, tcp := range s.GetPositionsForTCW(tcw) {
+		for i, pc := range s.PendingContacts[tcp] {
+			if pc.ADSBCallsign != ac.ADSBCallsign || ac.ControllerFrequency != ControlPosition(pc.TCP) ||
+				!s.contactApplies(pc) {
+				continue
+			}
+			if best == nil || pc.ReadyTime.Before(best.ReadyTime) {
+				best = &s.PendingContacts[tcp][i]
+			}
+		}
+	}
+	return best
 }
 
 // processVirtualControllerContacts handles pending contacts for virtual

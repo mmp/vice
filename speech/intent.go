@@ -1068,6 +1068,14 @@ func (v VFRIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	}
 }
 
+// RogerIntent is a pilot's acknowledgment of information that asks
+// nothing of them.
+type RogerIntent struct{}
+
+func (RogerIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	rt.Add("roger")
+}
+
 // CautionWakeTurbulenceIntent represents a pilot's acknowledgment of a wake turbulence advisory.
 type CautionWakeTurbulenceIntent struct{}
 

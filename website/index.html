@@ -1297,6 +1297,18 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>APPROVED</code></td>
                   </tr>
                   <tr>
+                    <td><code>UP</code></td>
+                    <td>"Are you with me?" A pilot who is waiting to call you, for example to check in, makes the call at once.
+                    Other pilots reply with their callsign.</td>
+                    <td><code>UP</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>ROGER</code></td>
+                    <td>The pilot acknowledges with "roger". Speech to text gives this command for information that
+                    asks nothing of the pilot, such as "expect higher in five miles".</td>
+                    <td><code>ROGER</code></td>
+                  </tr>
+                  <tr>
                     <td><code>X</code></td>
                     <td>Deletes the specified aircraft from the simulation. This command is useful when one starts going down the tubes.</td>
                     <td><code>X</code></td>
@@ -1903,6 +1915,18 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <i>ATIS (letter) is current / advise you have information (letter)</i>
                   </td>
                 </tr>
+                <tr><td>Expect Higher/Lower</td>
+                  <td>
+                    <i>Expect higher in (N) miles</i> / <i>Expect lower in (N) minutes</i>.
+                    The pilot replies "roger" if nothing else was said.
+                  </td>
+                </tr>
+                <tr><td>Are You With Me?</td>
+                  <td>
+                    <i>Are you with me?</i> / <i>You up?</i> / <i>Are you there?</i>.
+                    A pilot who has been waiting to call you makes the call at once. Other pilots reply with their callsign.
+                  </td>
+                </tr>
               </tbody>
             </table>
             <h3 id="spoken-misc">Miscellaneous / Filler</h3>
@@ -1914,6 +1938,8 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
               <li>"Roger"</li>
               <li>"Good day", "Seeya", "Hello"</li>
               <li>"Altimeter ..."</li>
+              <li>"Traffic no factor"</li>
+              <li>"Landing south", "(airport) landing north", ...</li>
             </ul>
 
 	  </section><!--//docs-intro-->

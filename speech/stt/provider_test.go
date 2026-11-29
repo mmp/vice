@@ -4464,6 +4464,55 @@ func TestDirectNeverDepartureAirport(t *testing.T) {
 	}
 }
 
+// TestInquiriesAndInformation covers questions that the pilot answers and
+// information that asks nothing of them.
+func TestInquiriesAndInformation(t *testing.T) {
+	ac := map[string]Aircraft{
+		"American 870": {
+			Callsign:            "AAL870",
+			Altitude:            11000,
+			State:               "arrival",
+			STAR:                "CAMRN4",
+			Fixes:               map[string]string{"camrn": "CAMRN", "Sky Harbor": "KPHX", "Phoenix": "KPHX"},
+			CandidateApproaches: map[string]string{"ILS Runway 22 Left": "I2L"},
+			AssignedApproach:    "ILS Runway 22 Left",
+		},
+		"Delta 123": {
+			Callsign: "DAL123",
+			Altitude: 4000,
+			State:    "departure",
+			SID:      "SKORR5",
+			Fixes:    map[string]string{"skorr": "SKORR", "wavey": "WAVEY", "beads": "BEADS"},
+		},
+	}
+	tests := []struct {
+		name, transcript, expected string
+	}{
+		{"are you with me", "American 870 are you with me", "AAL870 UP"},
+		{"you with me", "American 870 you with me", "AAL870 UP"},
+		{"you up", "American 870 you up", "AAL870 UP"},
+		{"are you there", "American 870 are you there", "AAL870 UP"},
+		{"words between are not the question", "American 870 are you doing there", "AAL870 AGAIN"},
+		{"landing direction", "American 870 descend via the camrn four arrival kennedy landing south kennedy altimeter three zero zero six",
+			"AAL870 DVS"},
+		{"landing direction alone", "American 870 landing north", ""},
+		{"traffic no factor", "American 870 traffic no factor", ""},
+		{"traffic no factor before an instruction", "American 870 traffic no factor descend and maintain four thousand", "AAL870 D40"},
+		{"expect higher", "American 870 expect higher in five miles", "AAL870 ROGER"},
+		{"expect lower", "American 870 expect lower in two minutes", "AAL870 ROGER"},
+		{"expect lower after an instruction", "American 870 descend and maintain one zero thousand expect lower in one zero miles", "AAL870 D100"},
+	}
+
+	provider := NewTranscriber(nil)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if result, _ := provider.DecodeTranscript(ac, tt.transcript, ""); result != tt.expected {
+				t.Errorf("%q: got %q, want %q", tt.transcript, result, tt.expected)
+			}
+		})
+	}
+}
+
 func TestJoinCommands(t *testing.T) {
 	ac := func() map[string]Aircraft {
 		return map[string]Aircraft{

@@ -685,10 +685,10 @@ func compose(cmds []string, ac *Aircraft) []string {
 		return direct && isAbsoluteHeading(cmd) || clearance && (cmd == "I" || cmd == "SAYAGAIN/FIX")
 	})
 
-	// "Approved" answers a request and says nothing next to an
-	// instruction.
+	// "Approved" answers a request, and an acknowledgment answers
+	// information: neither says anything next to an instruction.
 	if len(cmds) > 1 {
-		cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == approvedMarker })
+		cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == approvedMarker || cmd == rogerCommand })
 	}
 	// "Maintain VFR" says nothing next to an instruction that tells the
 	// pilot how to.

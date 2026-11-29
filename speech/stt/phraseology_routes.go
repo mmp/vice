@@ -379,6 +379,9 @@ const (
 	expediteMarker = "EXPEDITE"
 	untilFixMarker = "UNTILFIX/"
 	approvedMarker = "APPROVED"
+	// rogerCommand has the pilot acknowledge information that asks nothing
+	// of them; next to an instruction, the readback acknowledges it.
+	rogerCommand = "ROGER"
 )
 
 func (p *phraseology) defineRadioRules() {
@@ -438,6 +441,20 @@ func (p *phraseology) defineRadioRules() {
 	p.command("squawk normal", func(captured) string { return "SQON" })
 	p.remark(kindCommand, "squawk vfr|victor")
 
+	// A controller asks this when a busy frequency has kept the pilot from
+	// calling. Its last two words come together: "are you doing there" is
+	// not the question.
+	withMe := func(before string) func(c captured) string {
+		return func(c captured) string {
+			if c.d.text(c.end-2) != before {
+				return ""
+			}
+			return "UP"
+		}
+	}
+	p.command("[are] [you] with me", withMe("with"))
+	p.command("[are] you up|there", withMe("you"))
+
 	p.command("go ahead", func(captured) string { return "GA" })
 	p.command("say request", func(captured) string { return "GA" })
 	p.command("approved", func(captured) string { return approvedMarker })
@@ -452,6 +469,17 @@ func (p *phraseology) defineAdvisoryRules() {
 	p.remark(kindCommand, "traffic [at|to] [your] [{clock} [o'clock]] no factor")
 	// "You'll be climbing above that traffic, it'll be no factor."
 	p.remark(kindCommand, "[that] [traffic] [will] [be] no factor")
+	// The direction the airport is landing, with its name.
+	p.remark(kindInformational, "[{airport}] landing north|south|east|west [flow]")
+	// "Higher" and "lower" are plain words that the recognizer writes as
+	// such; anything else is more likely the name of an approach.
+	p.command("expect higher|lower [altitude] [in] [{miles} mile|miles] [{minutes} minute|minutes]",
+		func(c captured) string {
+			if !c.said("higher", "lower") {
+				return ""
+			}
+			return rogerCommand
+		})
 	p.command("[do] have [the] traffic [in sight]", func(captured) string { return "TRAFFIC" }).in(categoryTraffic)
 	p.command("report [the] traffic in sight", func(captured) string { return "TRAFFIC" }).in(categoryTraffic)
 	p.command("report [the] traffic [and] [the] field|airport in sight", func(captured) string { return "TRAFFIC AP" }).in(categoryTraffic)
