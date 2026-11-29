@@ -23,10 +23,10 @@
 // transcripts are cached already or cannot change the ranking (see
 // transcribeMissing). The signals that rank a transmission are a later
 // repeat of it in the same session, the decodes of the models'
-// transcripts, a decode that differs from vice's at the time, and checks of
-// the transcript against the decode. A proposals file can give a proposed
-// answer, a reason, and a phraseology category for a transmission; -export
-// writes what a proposer needs.
+// transcripts, a decode that differs from vice's at the time, checks of
+// the transcript against the decode, and a decode with a kind of command
+// that few labels have. The answer that the page starts with is the
+// current decoder's output for the shipped model's transcript.
 //
 // With -score, sttreview instead reports, for vice's transcripts and each
 // model's, how often the current decoder's output is the label's: the
@@ -57,7 +57,7 @@ import (
 
 var (
 	addr          = flag.String("addr", "127.0.0.1:8765", "`address` to serve the review page on")
-	modelsFlag    = flag.String("models", "resources/models/ggml-rasr-parakeet-v1-q8_0.bin", "comma-separated Parakeet model `files` whose transcripts are compared")
+	modelsFlag    = flag.String("models", "", "comma-separated Parakeet model `files` to compare with the shipped model")
 	cacheFlag     = flag.String("cache", "~/.sttreview/transcripts.jsonl", "`file` of the models' transcripts")
 	decodesFlag   = flag.String("decodes", "~/.sttreview/decodes.json", "`file` of the decoder's outputs, which hold while speech/stt is unchanged")
 	noTranscribe  = flag.Bool("no-transcribe", false, "use only the cached transcripts")
@@ -67,13 +67,16 @@ var (
 	apply         = flag.Bool("apply", false, "with -select, change -tests to match the selection")
 	k             = flag.Int("k", 2, "with -select, pick tests until each feature is in this many `tests`")
 	testsFlag     = flag.String("tests", "speech/stt/tests", "`directory` of the transcript tests")
-	proposalsFlag = flag.String("proposals", "~/.sttreview/proposals.json", "`file` of proposed answers")
 	dismissedFlag = flag.String("dismissed", "~/.sttreview/dismissed.json", "`file` of the dismissed transmissions")
 	ignoredFlag   = flag.String("ignored", "~/.sttreview/ignored.json", "`file` of the reporter and session IDs whose transmissions are not reviewed")
 	labelsFlag    = flag.String("labels", "speech/stt/labels", "`directory` of the reviewers' labels")
 	flaggedFlag   = flag.String("flagged", "speech/stt/flagged", "`directory` of the transmissions flagged for investigation")
-	exportFlag    = flag.String("export", "", "write the transmissions to review as JSON lines to `file` and exit")
 )
+
+// shippedModel is the speech recognition model that vice ships (see
+// sttModelFile in client/stt.go). Every transmission to review gets its
+// transcript.
+const shippedModel = "resources/models/ggml-rasr-parakeet-v1-q8_0.bin"
 
 func main() {
 	flag.Parse()
@@ -94,10 +97,6 @@ func run(mirror string) error {
 	}
 	cache, err := loadTranscriptCache(expandHome(*cacheFlag))
 	if err != nil {
-		return err
-	}
-	proposals := make(map[string]proposal)
-	if err := readJSON(expandHome(*proposalsFlag), &proposals); err != nil {
 		return err
 	}
 	dismissed := make(map[string]string)
@@ -127,7 +126,10 @@ func run(mirror string) error {
 		reviewed[id] = true
 	}
 
-	modelPaths := strings.Split(*modelsFlag, ",")
+	modelPaths := []string{shippedModel}
+	if *modelsFlag != "" {
+		modelPaths = append(modelPaths, strings.Split(*modelsFlag, ",")...)
+	}
 	models := util.MapSlice(modelPaths, modelName)
 	db.InitDB()
 	stt.DisableStdoutTrace()
@@ -174,13 +176,9 @@ func run(mirror string) error {
 	if err := decodes.save(); err != nil {
 		return err
 	}
-	items := rank(decoded, reviewed, proposals)
+	items := rank(decoded, reviewed, countLabelShapes(labels, reports))
 	samples := len(util.FilterSlice(items, func(it *item) bool { return it.sample }))
-	fmt.Printf("%d to review: %d flagged or proposed, %d random\n", len(items), len(items)-samples, samples)
-
-	if *exportFlag != "" {
-		return export(*exportFlag, items)
-	}
+	fmt.Printf("%d to review: %d flagged, %d random\n", len(items), len(items)-samples, samples)
 
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil {
@@ -190,44 +188,6 @@ func run(mirror string) error {
 	s := newServer(items, *labelsFlag, *flaggedFlag, expandHome(*dismissedFlag), dismissed,
 		expandHome(*ignoredFlag), ignored)
 	return http.Serve(ln, s.handler())
-}
-
-// exportedItem is what a proposer needs to know about a transmission.
-type exportedItem struct {
-	ID         string                  `json:"id"`
-	Transcript string                  `json:"transcript"`
-	Vice       string                  `json:"vice"`    // vice's decode at the time
-	Current    string                  `json:"current"` // the current decoder's
-	Models     []modelDecode           `json:"models"`
-	Repeat     *repeatView             `json:"repeat,omitempty"`
-	Signals    []string                `json:"signals"`
-	Aircraft   map[string]stt.Aircraft `json:"aircraft"`
-}
-
-func export(path string, items []*item) error {
-	f, err := os.Create(path)
-	if err != nil {
-		return err
-	}
-	enc := json.NewEncoder(f)
-	// A random transmission needs no proposal.
-	for _, it := range util.FilterSlice(items, func(it *item) bool { return !it.sample }) {
-		e := exportedItem{
-			ID:         it.report.ID,
-			Transcript: it.report.Transcript,
-			Vice:       it.report.Expected(),
-			Current:    it.current,
-			Models:     it.models,
-			Repeat:     it.repeatView(),
-			Signals:    it.signals,
-			Aircraft:   it.report.STTAircraft,
-		}
-		if err := enc.Encode(e); err != nil {
-			f.Close()
-			return err
-		}
-	}
-	return f.Close()
 }
 
 // readJSON reads the JSON file at path into v. A missing file leaves v as

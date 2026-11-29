@@ -69,7 +69,7 @@ function renderList() {
     d.className = 'row' + (i === sel ? ' sel' : '');
     d.innerHTML = '<div class="t"></div><div class="m mono"></div>';
     d.querySelector('.t').textContent = it.transcript;
-    d.querySelector('.m').textContent = (it.sample ? 'random sample' : 'score ' + it.score) + (it.proposed ? ', proposed' : '') + ' · ' + (it.current || 'silence');
+    d.querySelector('.m').textContent = (it.sample ? 'random sample' : 'score ' + it.score) + ' · ' + (it.current || 'silence');
     d.onclick = () => select(i);
     rows.appendChild(d);
   });
@@ -87,7 +87,6 @@ async function select(i) {
   document.querySelectorAll('.row')[i]?.scrollIntoView({block: 'nearest'});
   const id = items[i].id;
   cur = await (await fetch('/api/item?id=' + encodeURIComponent(id))).json();
-  const p = cur.proposal;
   const reporter = cur.reporterID ? 'reporter ' + cur.reporterID : cur.sessionID ? 'session ' + cur.sessionID : 'no reporter';
   let h = '<h2>' + esc(cur.transcript) + '</h2><div class="m mono">' + esc(cur.id) + ' · ' + esc(cur.model) + ' · ' + esc(reporter) + '</div>';
   h += '<div class="sec"><audio id="audio" controls autoplay src="/audio?id=' + encodeURIComponent(id) + '"></audio></div>';
@@ -98,15 +97,14 @@ async function select(i) {
   h += '</table></div>';
   if (cur.sample) h += '<div class="sec"><span class="cat">random sample</span> Nothing flagged this transmission. It is here so that the labels include a random sample, and to catch what the triage misses.</div>';
   if (cur.signals?.length) h += '<div class="sec"><div class="label">Signals</div>' + cur.signals.map(s => '<div class="signal">' + esc(s) + '</div>').join('') + '</div>';
-  if (cur.repeat) h += '<div class="sec"><div class="label">Repeat, ' + cur.repeat.seconds.toFixed(0) + ' s later</div>' + esc(cur.repeat.transcript) + ' → ' + out(cur.repeat.decoded) + '</div>';
-  if (p) h += '<div class="sec"><div class="label">Proposal</div><span class="cat">' + esc(p.category) + '</span> ' + out(p.answer) + '<div>' + esc(p.reason) + '</div></div>';
+  if (cur.repeat) h += '<div class="sec"><div class="label">Repeat, ' + cur.repeat.seconds.toFixed(0) + ' s later</div>' + esc(cur.repeat.transcript) + ' → ' + pick(cur.repeat.decoded) + '</div>';
   h += '<div class="sec"><div class="label">Answer: callsign and commands, empty for silence</div>' +
        '<input type="text" id="answer" spellcheck="false"><div style="height:6px"></div>' +
        '<input type="text" id="note" placeholder="Note for the label (phraseology category, reason)">' +
        '<div id="selected" class="sec"></div>' +
        '<div style="margin-top:8px"><button class="primary" onclick="save()">Save label</button>' +
-       '<button onclick="useCurrent()">Use current</button><button onclick="flag()">Flag for investigation</button><button onclick="dismiss()">Dismiss</button><button onclick="ignore()">Ignore reporter</button><button onclick="undo()">Undo</button><span id="status"></span></div>' +
-       '<div class="keys">click a decode: use it as the answer · j/k or arrows: next/previous · space: play/pause · r: replay · a: edit answer · c: use current · f: flag for investigation, with the note saying what · d: dismiss · i: ignore the reporter, or the session if the report has no reporter · u: undo the last save, flag, dismissal, or ignore · Enter in the answer: save · Esc: leave field</div></div>';
+       '<button onclick="flag()">Flag for investigation</button><button onclick="dismiss()">Dismiss</button><button onclick="ignore()">Ignore reporter</button><button onclick="undo()">Undo</button><span id="status"></span></div>' +
+       '<div class="keys">click a decode: use it as the answer · j/k or arrows: next/previous · space: play/pause · r: replay · a: edit answer · f: flag for investigation, with the note saying what · d: dismiss · i: ignore the reporter, or the session if the report has no reporter · u: undo the last save, flag, dismissal, or ignore · Enter in the answer: save · Esc: leave field</div></div>';
   h += '<div class="sec"><div class="label">Aircraft in context</div><table><tr><th>callsign</th><th>name</th><th>type</th><th>state</th><th>alt</th></tr>';
   for (const a of cur.aircraft || []) {
     h += '<tr><td class="mono">' + (a.addressed ? '▸ ' : '') + esc(a.callsign) + '</td><td>' + esc(a.name) + '</td><td>' + esc(a.type) + '</td><td>' + esc(a.state) + '</td><td>' + (a.altitude || '') + '</td></tr>';
@@ -114,12 +112,9 @@ async function select(i) {
   }
   h += '</table></div>';
   document.getElementById('detail').innerHTML = h;
-  document.getElementById('answer').value = cur.suggestion;
+  document.getElementById('answer').value = cur.answer;
   document.getElementById('answer').addEventListener('input', showSelected);
   showSelected();
-  // A proposal's reason becomes the note only if the proposal has a
-  // phraseology category; the others only say where the proposal came from.
-  document.getElementById('note').value = p && p.category ? p.category + ': ' + p.reason : '';
 }
 
 // spokenIDs lists fixes or approaches as the controller says them, with
@@ -204,7 +199,6 @@ async function undo() {
   } catch (e) { status(e.message, false); }
 }
 
-function useCurrent() { document.getElementById('answer').value = cur.current; document.getElementById('answer').focus(); }
 
 document.getElementById('detail').addEventListener('click', e => {
   const p = e.target.closest('.pick');
@@ -228,7 +222,6 @@ document.addEventListener('keydown', e => {
     case ' ': e.preventDefault(); if (audio) audio.paused ? audio.play() : audio.pause(); break;
     case 'r': if (audio) { audio.currentTime = 0; audio.play(); } break;
     case 'a': e.preventDefault(); document.getElementById('answer')?.focus(); break;
-    case 'c': useCurrent(); e.preventDefault(); break;
     case 'd': dismiss(); break;
     case 'f': flag(); break;
     case 'i': ignore(); break;

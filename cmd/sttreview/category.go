@@ -5,7 +5,14 @@
 package main
 
 import (
+	"cmp"
+	"maps"
+	"regexp"
+	"slices"
 	"strings"
+
+	"github.com/mmp/vice/speech/stt"
+	"github.com/mmp/vice/util"
 )
 
 // categoryRule maps a command pattern to its category. First match wins.
@@ -114,4 +121,58 @@ func commandCategory(cmd string) string {
 		}
 	}
 	return ""
+}
+
+// shapeNumbers matches a number in a command, with the side of a runway if
+// it is a runway number.
+var shapeNumbers = regexp.MustCompile(`[0-9]+[LRC]?`)
+
+// commandShape returns the form of an output command without its values:
+// the aircraft's fixes and approaches become <fix> and <appr>, an ATIS
+// letter becomes <letter>, and numbers become #. For example, CMYSHN/A62
+// and CPASOE/A30 both have the shape C<fix>/A#.
+func commandShape(cmd string, ac stt.Aircraft) string {
+	if strings.HasPrefix(cmd, "ATIS/") {
+		return "ATIS/<letter>"
+	}
+
+	type name struct{ id, placeholder string }
+	var names []name
+	addFixes := func(ids ...string) {
+		for _, id := range ids {
+			names = append(names, name{id, "<fix>"})
+		}
+	}
+	addFixes(slices.Collect(maps.Values(ac.Fixes))...)
+	for _, fixes := range ac.ApproachFixes {
+		addFixes(slices.Collect(maps.Values(fixes))...)
+	}
+	addFixes(slices.Collect(maps.Values(ac.ReportingPoints))...)
+	addFixes(ac.Route...)
+	addFixes(ac.ExpectedDirectFix)
+	for id := range maps.Values(ac.CandidateApproaches) {
+		names = append(names, name{id, "<appr>"})
+	}
+	// The longest match wins, so that a fix that ends with another fix's
+	// name is not taken for it.
+	slices.SortFunc(names, func(a, b name) int { return cmp.Or(cmp.Compare(len(b.id), len(a.id)), strings.Compare(a.id, b.id)) })
+
+	// A value follows the command's letters, so it ends each part.
+	parts := strings.Split(cmd, "/")
+	for i, p := range parts {
+		if j := slices.IndexFunc(names, func(n name) bool {
+			return n.id != "" && len(p) > len(n.id) && strings.HasSuffix(p, n.id)
+		}); j >= 0 {
+			parts[i] = strings.TrimSuffix(p, names[j].id) + names[j].placeholder
+		}
+	}
+	return shapeNumbers.ReplaceAllString(strings.Join(parts, "/"), "#")
+}
+
+// decodeShapes returns the shapes of the commands in a decoder output (see
+// commandShape).
+func decodeShapes(decoded string, aircraft map[string]stt.Aircraft) []string {
+	cs, commands, _ := strings.Cut(decoded, " ")
+	ac, _ := contextAircraft(cs, aircraft)
+	return util.MapSlice(strings.Fields(commands), func(c string) string { return commandShape(c, ac) })
 }

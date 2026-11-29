@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 
 	"github.com/mmp/vice/speech/stt"
 )
@@ -79,6 +80,24 @@ func writeReportFile(dir, report string, v any) (string, error) {
 		return "", err
 	}
 	return path, os.WriteFile(path, append(b, '\n'), 0o644)
+}
+
+// countLabelShapes returns, for each command shape (see commandShape), the
+// number of labels that have a command of that shape.
+func countLabelShapes(labels map[string]label, reports []*report) map[string]int {
+	counts := make(map[string]int)
+	for _, r := range reports {
+		l, ok := labels[r.ID]
+		if !ok {
+			continue
+		}
+		shapes := decodeShapes(l.Callsign+" "+l.Command, r.BuildAircraftMap())
+		slices.Sort(shapes)
+		for _, s := range slices.Compact(shapes) {
+			counts[s]++
+		}
+	}
+	return counts
 }
 
 // matches reports whether the decoder output for a transcript of the

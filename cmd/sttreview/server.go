@@ -83,7 +83,6 @@ type listedItem struct {
 	Transcript string `json:"transcript"`
 	Current    string `json:"current"`
 	Score      int    `json:"score"`
-	Proposed   bool   `json:"proposed"`
 	Sample     bool   `json:"sample"`
 }
 
@@ -93,7 +92,7 @@ func (s *server) serveItems(w http.ResponseWriter, r *http.Request) {
 	list := make([]listedItem, len(s.items))
 	for i, it := range s.items {
 		list[i] = listedItem{ID: it.report.ID, Transcript: it.report.Transcript, Current: it.current,
-			Score: it.score, Proposed: it.proposal != nil, Sample: it.sample}
+			Score: it.score, Sample: it.sample}
 	}
 	writeJSON(w, list)
 }
@@ -108,11 +107,10 @@ type itemView struct {
 	Model      string         `json:"model"`   // the recognizer that vice used
 	Vice       string         `json:"vice"`    // vice's decode at the time
 	Current    string         `json:"current"` // the current decoder's
-	Suggestion string         `json:"suggestion"`
+	Answer     string         `json:"answer"`  // what the answer field starts with
 	Signals    []string       `json:"signals"`
-	Models     []modelDecode  `json:"models"` // the other models' transcripts and decodes
+	Models     []modelDecode  `json:"models"` // the models' transcripts and decodes, the shipped model's first
 	Repeat     *repeatView    `json:"repeat,omitempty"`
-	Proposal   *proposal      `json:"proposal,omitempty"`
 	Sample     bool           `json:"sample"`
 	Aircraft   []aircraftView `json:"aircraft"`
 }
@@ -160,9 +158,6 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "no such transmission", http.StatusNotFound)
 		return
 	}
-	others := slices.DeleteFunc(slices.Clone(it.models), func(m modelDecode) bool {
-		return m.Model == modelName(it.report.Model)
-	})
 	v := itemView{
 		ID:         it.report.ID,
 		Time:       it.report.Time,
@@ -172,11 +167,10 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 		Model:      it.report.Model,
 		Vice:       it.report.Expected(),
 		Current:    it.current,
-		Suggestion: it.suggestion(),
+		Answer:     it.answer,
 		Signals:    it.signals,
-		Models:     others,
+		Models:     it.models,
 		Repeat:     it.repeatView(),
-		Proposal:   it.proposal,
 		Sample:     it.sample,
 	}
 	for _, name := range util.SortedMapKeys(it.report.STTAircraft) {
@@ -238,7 +232,7 @@ func (s *server) save(w http.ResponseWriter, r *http.Request) {
 
 	l := label{Report: it.report.ID, Note: strings.TrimSpace(a.Note), Sample: it.sample}
 	l.Callsign, l.Command, _ = strings.Cut(strings.Join(strings.Fields(a.Answer), " "), " ")
-	if l.Callsign != "" && !inContext(l.Callsign, it.report.STTAircraft) {
+	if _, ok := contextAircraft(l.Callsign, it.report.STTAircraft); l.Callsign != "" && !ok {
 		http.Error(w, fmt.Sprintf("%s is not an aircraft in the transmission's context", l.Callsign),
 			http.StatusBadRequest)
 		return
@@ -412,16 +406,16 @@ func (s *server) remove(r review, match func(*item) bool) int {
 	return len(r.removed)
 }
 
-// inContext reports whether a callsign, with or without its /T suffix, is
-// one of the aircraft in a transmission's context.
-func inContext(callsign string, aircraft map[string]stt.Aircraft) bool {
+// contextAircraft returns the aircraft in a transmission's context that has
+// the callsign, with or without its /T suffix.
+func contextAircraft(callsign string, aircraft map[string]stt.Aircraft) (stt.Aircraft, bool) {
 	callsign = strings.TrimSuffix(callsign, "/T")
 	for _, ac := range aircraft {
 		if strings.TrimSuffix(ac.Callsign, "/T") == callsign {
-			return true
+			return ac, true
 		}
 	}
-	return false
+	return stt.Aircraft{}, false
 }
 
 func writeJSON(w http.ResponseWriter, v any) {

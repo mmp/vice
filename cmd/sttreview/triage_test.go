@@ -67,6 +67,8 @@ func TestTriage(t *testing.T) {
 		decodedReport(t, "d/4", 200, "american one twenty three heading"),
 		// Reviewed already.
 		decodedReport(t, "d/5", 300, "american one twenty three heading"),
+		// Understood, but no label has a squawk code.
+		decodedReport(t, "d/6", 400, "american one twenty three squawk one two three four"),
 	}
 	cache, err := loadTranscriptCache(filepath.Join(t.TempDir(), "transcripts.jsonl"))
 	if err != nil {
@@ -77,14 +79,15 @@ func TestTriage(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for _, m := range []string{"a", "b", "c"} {
+	models := []string{modelName(shippedModel), "b", "c"}
+	for _, m := range models {
 		add("d/1", m, "united four fifty six descend and maintain five thousand")
 		add("d/4", m, "american one twenty three fly heading two seven zero")
 	}
 
 	reviewed := map[string]bool{"d/5": true}
-	items := rank(decodeAll(reports, reviewed, cache, []string{"a", "b", "c"}, nil), reviewed,
-		map[string]proposal{"d/4": {Answer: "AAL123 H270", Reason: "heading", Category: "standard"}})
+	items := rank(decodeAll(reports, reviewed, cache, models, nil), reviewed,
+		map[string]int{"D#": rareLabels, "H#": rareLabels})
 
 	byID := make(map[string]*item)
 	for i, it := range items {
@@ -94,18 +97,49 @@ func TestTriage(t *testing.T) {
 			t.Errorf("%s with score %d comes after a score of %d", it.report.ID, it.score, items[i-1].score)
 		}
 	}
-	// d/2 and d/4 are flagged. d/1 has no signal and d/3 has no later
-	// repeat, so they come after as random samples. d/5 is reviewed.
-	if len(items) != 4 || items[0].sample || items[1].sample || !items[2].sample || !items[3].sample ||
-		byID["d/2"] == nil || byID["d/4"] == nil || byID["d/1"] == nil || byID["d/3"] == nil {
-		t.Fatalf("listed %d transmissions, want d/2 and d/4, then the samples d/1 and d/3", len(items))
+	// d/2, d/4, and d/6 are flagged. d/1 has no signal and d/3 has no
+	// later repeat, so they come after as random samples. d/5 is reviewed.
+	if len(items) != 5 || items[0].sample || items[1].sample || items[2].sample || !items[3].sample ||
+		!items[4].sample || byID["d/2"] == nil || byID["d/4"] == nil || byID["d/6"] == nil ||
+		byID["d/1"] == nil || byID["d/3"] == nil {
+		t.Fatalf("listed %d transmissions, want d/2, d/4, and d/6, then the samples d/1 and d/3", len(items))
 	}
-	if it := byID["d/2"]; it.repeat == nil || it.repeat.report.ID != "d/3" || it.suggestion() != "AAL123 D50" {
-		t.Errorf("d/2: repeat %v, suggestion %q", it.repeatView(), it.suggestion())
+	if it := byID["d/6"]; it.score != scoreRare || !slices.Equal(it.signals, []string{"rare command: 0 labels have SQ#"}) {
+		t.Errorf("d/6: score %d, signals %q", it.score, it.signals)
 	}
-	if it := byID["d/4"]; !it.hasConsensus || it.consensus != "AAL123 H270" || it.suggestion() != "AAL123 H270" ||
-		it.proposal == nil {
-		t.Errorf("d/4: consensus %q, suggestion %q", it.consensus, it.suggestion())
+	if it := byID["d/2"]; it.repeat == nil || it.repeat.report.ID != "d/3" || it.repeat.current != "AAL123 D50" {
+		t.Errorf("d/2: repeat %v", it.repeatView())
+	}
+	// The answer starts as the decode of the shipped model's transcript.
+	if it := byID["d/4"]; !it.hasConsensus || it.consensus != "AAL123 H270" || it.answer != "AAL123 H270" {
+		t.Errorf("d/4: consensus %q, answer %q", it.consensus, it.answer)
+	}
+	// No model transcribed d/2, so its answer starts as the current decode.
+	if it := byID["d/2"]; it.answer != it.current {
+		t.Errorf("d/2: answer %q, want the current decode %q", it.answer, it.current)
+	}
+}
+
+func TestCommandShape(t *testing.T) {
+	ac := stt.Aircraft{
+		Callsign:            "AAL123",
+		Fixes:               map[string]string{"mysh": "MYSHN", "camrn": "CAMRN", "rn": "RN"},
+		CandidateApproaches: map[string]string{"ILS Runway 22L": "I22L"},
+	}
+	for cmd, want := range map[string]string{
+		"CMYSHN/A62":   "C<fix>/A#",
+		"CCAMRN/A30+":  "C<fix>/A#+",
+		"S170/UCAMRN":  "S#/U<fix>",
+		"ACAMRN/CI22L": "A<fix>/C<appr>",
+		"EI22L":        "E<appr>",
+		"EVA25L":       "EVA#",
+		"DVS":          "DVS",
+		"SQ1234":       "SQ#",
+		"ATIS/Q":       "ATIS/<letter>",
+	} {
+		if got := commandShape(cmd, ac); got != want {
+			t.Errorf("%s: got %s, want %s", cmd, got, want)
+		}
 	}
 }
 

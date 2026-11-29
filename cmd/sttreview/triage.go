@@ -25,7 +25,13 @@ const (
 	scoreChanged      = 2 // the current decoder differs from vice's decode at the time
 	scoreCheck        = 1 // per failed transcript check, up to maxCheckScore
 	maxCheckScore     = 2
+	scoreRare         = 1 // a decode has a command of a shape that few labels have
 )
+
+// A command's shape is rare if fewer than rareLabels labels have it (see
+// commandShape). A transmission with one is worth a label even if it was
+// decoded right, so that the labels cover what controllers say rarely.
+const rareLabels = 3
 
 // A repeat is a transmission from the same session to the same callsign
 // within repeatWindow whose words overlap the first's by at least
@@ -43,14 +49,18 @@ type item struct {
 	current  string // the current decoder's output for the transcript that vice used
 	models   []modelDecode
 
+	// answer is the answer that the reviewer starts with: the decode of
+	// the shipped model's transcript, or the current decode if there is
+	// none, as with -no-transcribe.
+	answer string
+
 	consensus    string // the output that most of the models' transcripts decode to
 	hasConsensus bool
 	repeat       *item // a later transmission that repeats this one
 
-	signals  []string
-	score    int
-	proposal *proposal
-	sample   bool // a random transmission that nothing flagged
+	signals []string
+	score   int
+	sample  bool // a random transmission that nothing flagged
 
 }
 
@@ -59,14 +69,6 @@ type modelDecode struct {
 	Model      string `json:"model"`
 	Transcript string `json:"transcript"`
 	Decoded    string `json:"decoded"`
-}
-
-// proposal is a proposed answer for a transmission, as the proposals file
-// gives it by report ID.
-type proposal struct {
-	Answer   string `json:"answer"` // "CALLSIGN COMMANDS", or "" for silence
-	Reason   string `json:"reason"`
-	Category string `json:"category"` // "standard", "minor deviation", or "nonstandard"
 }
 
 // sampleEvery says how often the list to review has a random transmission
@@ -108,10 +110,10 @@ func inParallel(n int, decodes *decodeCache, f func(d decoder, i int)) {
 }
 
 // rank returns the decoded transmissions that are not reviewed in the order
-// to review them: those that some signal flags or a proposal names, highest
-// score first, with a random one of the others in every sampleEvery-th
-// place.
-func rank(items []*item, reviewed map[string]bool, proposals map[string]proposal) []*item {
+// to review them: those that some signal flags, highest score first, with a random one of the others in every sampleEvery-th
+// place. labelShapes gives the number of labels that have each command
+// shape.
+func rank(items []*item, reviewed map[string]bool, labelShapes map[string]int) []*item {
 	findRepeats(items)
 
 	var flagged, others []*item
@@ -119,11 +121,8 @@ func rank(items []*item, reviewed map[string]bool, proposals map[string]proposal
 		if reviewed[it.report.ID] {
 			continue
 		}
-		if p, ok := proposals[it.report.ID]; ok {
-			it.proposal = &p
-		}
-		it.score, it.signals = it.signalsAndScore()
-		if it.score > 0 || it.proposal != nil {
+		it.score, it.signals = it.signalsAndScore(labelShapes)
+		if it.score > 0 {
 			flagged = append(flagged, it)
 		} else {
 			it.sample = true
@@ -221,6 +220,10 @@ func (it *item) decodeModels(d decoder, cache *transcriptCache, models []string)
 		a := d.decode(r, it.aircraft, m, t.Text, t.Retry)
 		it.models = append(it.models, modelDecode{Model: m, Transcript: a.Transcript, Decoded: a.Decoded})
 	}
+	it.answer = it.current
+	if i := slices.IndexFunc(it.models, func(m modelDecode) bool { return m.Model == modelName(shippedModel) }); i >= 0 {
+		it.answer = it.models[i].Decoded
+	}
 	it.consensus, it.hasConsensus = consensus(it.models, it.aircraft)
 }
 
@@ -300,7 +303,7 @@ func wordOverlap(a, b string) float64 {
 
 // signalsAndScore returns the transmission's score and the descriptions of
 // the signals that make it up.
-func (it *item) signalsAndScore() (int, []string) {
+func (it *item) signalsAndScore(labelShapes map[string]int) (int, []string) {
 	score := 0
 	var signals []string
 	if r := it.repeat; r != nil {
@@ -320,6 +323,10 @@ func (it *item) signalsAndScore() (int, []string) {
 		score += scoreChanged
 		signals = append(signals, "vice decoded it as "+show(it.report.Expected())+" at the time")
 	}
+	if shape, n, ok := it.rarestShape(labelShapes); ok && n < rareLabels {
+		score += scoreRare
+		signals = append(signals, fmt.Sprintf("rare command: %d labels have %s", n, shape))
+	}
 	checks := 0
 	for _, f := range consistencyFlags(it.report.Transcript, it.current) {
 		checks += scoreCheck
@@ -328,22 +335,24 @@ func (it *item) signalsAndScore() (int, []string) {
 	return score + min(checks, maxCheckScore), signals
 }
 
-// suggestion returns the answer to offer the reviewer: the proposal's, else
-// the one that the models or a repeat point to, else the current decode.
-func (it *item) suggestion() string {
-	switch {
-	case it.proposal != nil:
-		return it.proposal.Answer
-	case it.hasConsensus:
-		return it.consensus
-	case it.repeat != nil:
-		return it.repeat.current
-	default:
-		return it.current
+// rarestShape returns the command shape in the current decode and the
+// models' decodes that the fewest labels have, and their number. It returns
+// false if the decodes have no commands.
+func (it *item) rarestShape(labelShapes map[string]int) (string, int, bool) {
+	shapes := decodeShapes(it.current, it.aircraft)
+	for _, m := range it.models {
+		shapes = append(shapes, decodeShapes(m.Decoded, it.aircraft)...)
 	}
+	if len(shapes) == 0 {
+		return "", 0, false
+	}
+	rarest := slices.MinFunc(shapes, func(a, b string) int {
+		return cmp.Or(cmp.Compare(labelShapes[a], labelShapes[b]), strings.Compare(a, b))
+	})
+	return rarest, labelShapes[rarest], true
 }
 
-// repeatView is a transmission's repeat as the page and the export show it.
+// repeatView is a transmission's repeat as the page shows it.
 type repeatView struct {
 	Transcript string  `json:"transcript"`
 	Decoded    string  `json:"decoded"`
