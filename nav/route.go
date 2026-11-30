@@ -237,6 +237,19 @@ func (nav *Nav) ExpectToResume(procedure string, sid bool, fix string) speech.Co
 
 func (nav *Nav) DirectFix(fix string, turn av.TurnDirection, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("DirectFix", fix, turn, simTime, delayReduction)()
+	return nav.directFix(fix, turn, false, simTime, delayReduction)
+}
+
+// DirectFixWhenAble handles the direct-to of "fly heading hdg, when able
+// proceed direct fix". The controller wants the turn to start soon, so the
+// pilot takes only as long as for a heading before turning direct.
+func (nav *Nav) DirectFixWhenAble(fix string, turn av.TurnDirection, simTime Time, delayReduction time.Duration) speech.CommandIntent {
+	defer nav.record("DirectFixWhenAble", fix, turn, simTime, delayReduction)()
+	return nav.directFix(fix, turn, true, simTime, delayReduction)
+}
+
+func (nav *Nav) directFix(fix string, turn av.TurnDirection, whenAble bool, simTime Time,
+	delayReduction time.Duration) speech.CommandIntent {
 	wps, source, err := nav.directFixWaypoints(fix)
 	if err == ErrFixIsTooFarAway {
 		return speech.MakeUnableIntent("unable. {fix} is too far away to go direct", fix)
@@ -269,7 +282,7 @@ func (nav *Nav) DirectFix(fix string, turn av.TurnDirection, simTime Time, delay
 		}
 	}
 
-	nav.enqueueDirectFix(wps, turn, simTime, delayReduction)
+	nav.enqueueDirectFix(wps, turn, whenAble, simTime, delayReduction)
 	nav.Approach.NoPT = false
 	nav.Approach.InterceptState = util.Select(fromApproach, OnApproachCourse, NotIntercepting)
 	return speech.NavigationIntent{

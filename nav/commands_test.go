@@ -266,6 +266,28 @@ func TestExpectDirectReducesDelay(t *testing.T) {
 	}
 }
 
+// TestDirectFixWhenAbleHasHeadingDelay checks that "fly heading, when able
+// proceed direct" starts the turn after the delay for a heading, not the
+// longer one for a direct-to from a heading.
+func TestDirectFixWhenAbleHasHeadingDelay(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/star DETGY/star HAUPT/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  11000,
+		InitialSpeed:     250,
+		OnSTAR:           true,
+	})
+	f.nav.AssignHeading(math.MagneticHeading(360), av.TurnClosest, f.simTime, 0)
+	f.Step(10)
+
+	assertNotUnable(t, f.nav.DirectFixWhenAble("DETGY", av.TurnClosest, f.simTime, 0))
+	if d := f.nav.DeferredNavHeading.Time.Sub(f.simTime); d > f.nav.Delays.HeadingFromHeading.Max {
+		t.Errorf("delay %v is longer than the heading delay %v", d, f.nav.Delays.HeadingFromHeading.Max)
+	}
+}
+
 // TestCrossDistanceFromFixAtDirectionUnable verifies that
 // CrossDistanceFromFixAt returns unable when the direction is wrong.
 func TestCrossDistanceFromFixAtDirectionUnable(t *testing.T) {

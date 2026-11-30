@@ -643,8 +643,8 @@ func (ac *Aircraft) isDepartureAirport(fix string) bool {
 }
 
 // DirectFixWhenAble handles "fly heading hdg, when able proceed direct
-// fix". The pilot goes direct as soon as the instruction takes effect, so
-// only the readback has the heading.
+// fix". The pilot turns direct after the delay for a heading, so only the
+// readback has the heading.
 func (ac *Aircraft) DirectFixWhenAble(hdg int, hdgTurn av.TurnDirection, fix string, turn av.TurnDirection,
 	simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	fix = strings.ToUpper(fix)
@@ -654,7 +654,7 @@ func (ac *Aircraft) DirectFixWhenAble(hdg int, hdgTurn av.TurnDirection, fix str
 	if hdg <= 0 || hdg > 360 {
 		return speech.MakeUnableIntent("unable. {hdg} isn't a valid heading", hdg)
 	}
-	direct := ac.Nav.DirectFix(fix, turn, simTime.NavTime(), delayReduction)
+	direct := ac.Nav.DirectFixWhenAble(fix, turn, simTime.NavTime(), delayReduction)
 	if _, unable := direct.(speech.Refusal); unable {
 		return direct
 	}

@@ -238,30 +238,39 @@ func (nav *Nav) FlyPresentHeading(simTime Time, delayReduction time.Duration) sp
 // since the pilot heard the instruction, is subtracted from the
 // pilot-reaction delay (floored at zero).
 func (nav *Nav) enqueueHeading(hdg math.MagneticHeading, turn av.TurnDirection, approachCleared bool, simTime Time, delayReduction time.Duration) {
-	var d time.Duration
-	if approachCleared {
-		// Minimal delay if the aircraft has been cleared for an approach.
-		d = nav.drawDelay(nav.Delays.HeadingApproachCleared)
-	} else if nav.onHeading() && nav.DeferredNavHeading == nil {
-		// Already flying a heading; minimal delay.
-		d = nav.drawDelay(nav.Delays.HeadingFromHeading)
-	} else {
-		// LNAV -> heading mode
-		d = nav.drawDelay(nav.Delays.HeadingFromLNAV)
-	}
-	d = max(d-delayReduction, 0)
+	d := max(nav.drawHeadingDelay(approachCleared)-delayReduction, 0)
 	nav.DeferredNavHeading = &DeferredNavHeading{
 		Time:    simTime.Add(d),
 		Heading: Heading{Assigned: &hdg, Turn: &turn},
 	}
 }
 
-func (nav *Nav) enqueueDirectFix(wps []av.Waypoint, turn av.TurnDirection, simTime Time, delayReduction time.Duration) {
+// drawHeadingDelay returns the pilot's delay before starting a turn the
+// controller gave.
+func (nav *Nav) drawHeadingDelay(approachCleared bool) time.Duration {
+	if approachCleared {
+		// Minimal delay if the aircraft has been cleared for an approach.
+		return nav.drawDelay(nav.Delays.HeadingApproachCleared)
+	} else if nav.onHeading() && nav.DeferredNavHeading == nil {
+		// Already flying a heading; minimal delay.
+		return nav.drawDelay(nav.Delays.HeadingFromHeading)
+	}
+	// LNAV -> heading mode
+	return nav.drawDelay(nav.Delays.HeadingFromLNAV)
+}
+
+// enqueueDirectFix enqueues a direct-to the controller gave. whenAble is
+// set for a direct the pilot was given with a heading to fly until able:
+// the delay is the one to start that heading's turn.
+func (nav *Nav) enqueueDirectFix(wps []av.Waypoint, turn av.TurnDirection, whenAble bool, simTime Time,
+	delayReduction time.Duration) {
 	var d time.Duration
 	if len(wps) > 0 && nav.ExpectedDirectFix == wps[0].Fix {
 		// Pilot was told to expect this fix; shorter delay
 		d = nav.drawDelay(nav.Delays.DirectExpected)
 		nav.ExpectedDirectFix = ""
+	} else if whenAble {
+		d = nav.drawHeadingDelay(nav.Approach.Cleared)
 	} else if nav.Heading.Assigned == nil && nav.DeferredNavHeading == nil {
 		// Already in LNAV mode; have less of a delay
 		d = nav.drawDelay(nav.Delays.DirectFromLNAV)
