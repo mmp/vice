@@ -82,15 +82,7 @@ func v2(perf av.AircraftPerformance) float32 {
 // the speed authority to meet a restriction. An aircraft expediting a climb
 // or descent holds its speed.
 func (fs *FlightState) stepIAS(perf av.AircraftPerformance, target, rate, targetAltitude float32,
-	geometricDescent, expediting bool, temp av.Temperature) float32 {
-	if !fs.InitialDepartureClimb && targetAltitude > fs.Altitude && perf.Engine.AircraftType == "P" {
-		// Climbing prop; bleed off speed.
-		limit := (v2(perf) + fs.cruiseIAS(perf, temp)) * 0.5
-		if fs.IAS > limit {
-			return max(fs.IAS*.99, limit)
-		}
-	}
-
+	geometricDescent, expediting bool) float32 {
 	if expediting {
 		return fs.IAS
 	}

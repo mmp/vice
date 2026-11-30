@@ -12,6 +12,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/speech"
+	"github.com/mmp/vice/wx"
 )
 
 // TestViaProcedureSpeedOverridesPublished verifies that a speed assigned
@@ -1506,5 +1507,48 @@ func TestSpeedUntilFixDeferredForAltitude(t *testing.T) {
 	f.StepUntil("passed DETGY", func() bool { return f.nav.PassedWaypoint.Fix == "DETGY" })
 	if f.nav.hasIssuedSpeed() {
 		t.Errorf("speed %+v is still assigned after DETGY", f.nav.Speed)
+	}
+}
+
+// TestSaySpeedReportsFlownTarget verifies that "say speed" reports the
+// speed the aircraft flies toward, which is within its capabilities and is
+// its climb speed in a climb, not the speed of a restriction that it cannot
+// fly.
+func TestSaySpeedReportsFlownTarget(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL DETGY HAUPT",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "C172",
+		InitialAltitude:  3000,
+		InitialSpeed:     100,
+	})
+	sr := av.MakeAtSpeedRestriction(250)
+	f.nav.Speed.Restriction = &sr
+
+	report := func() speech.ReportSpeedIntent {
+		t.Helper()
+		intent, ok := f.nav.SayIndicatedSpeed(&wx.Model{}, f.rules, nil, f.simTime, nil).(speech.ReportSpeedIntent)
+		if !ok {
+			t.Fatalf("SayIndicatedSpeed returned %T", intent)
+		}
+		return intent
+	}
+
+	maxIAS := f.nav.maxIAS(f.temp())
+	if r := report(); r.Assigned == nil || *r.Assigned > maxIAS {
+		t.Fatalf("at %.0f knots: reported target %v, want the maximum speed %.0f", r.Current, r.Assigned, maxIAS)
+	}
+
+	f.Step(120)
+	if r := report(); r.Assigned != nil {
+		t.Errorf("at the maximum speed %.0f knots: reported target %.0f, want none", r.Current, *r.Assigned)
+	}
+
+	// A propeller aircraft holds its climb speed until it levels off.
+	f.AssignAltitude(6000)
+	f.Step(60)
+	if r := report(); r.Assigned != nil {
+		t.Errorf("climbing at %.0f knots: reported target %.0f, want none", r.Current, *r.Assigned)
 	}
 }

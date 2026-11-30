@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/rand"
@@ -251,31 +252,34 @@ func (nav *Nav) SayAltitude() speech.CommandIntent {
 	return intent
 }
 
-func (nav *Nav) SaySpeed(temp av.Temperature) speech.CommandIntent {
+// SaySpeed returns the pilot's answer to "say speed": the Mach number above
+// the Mach transition and otherwise the indicated airspeed. Its arguments
+// are the aircraft's surroundings, as for Update.
+func (nav *Nav) SaySpeed(model *wx.Model, rules av.FlightRules, arrivalMETAR *wx.METAR, simTime Time,
+	bravo *db.AirspaceGrid) speech.CommandIntent {
 	if nav.machTransition() {
 		return nav.SayMach()
 	}
-	return nav.SayIndicatedSpeed(temp)
+	return nav.SayIndicatedSpeed(model, rules, arrivalMETAR, simTime, bravo)
 }
 
-func (nav *Nav) SayIndicatedSpeed(temp av.Temperature) speech.CommandIntent {
-	currentSpeed := nav.FlightState.IAS
-	intent := speech.ReportSpeedIntent{Current: currentSpeed}
-	if sr := nav.Speed.Assigned; sr != nil && !sr.IsMach {
-		if spd, exact := sr.ExactValue(); exact {
-			intent.Assigned = &spd
-		}
-	} else if nav.hasIssuedSpeed() {
-		// Slowest practical or maximum forward speed: no published speed
-		// governs.
-	} else if _, sr, ok := nav.getUpcomingSpeedRestrictionWaypoint(); nav.Heading.Assigned == nil && ok {
-		naturalIAS, _ := nav.targetAltitudeIAS(temp)
-		spd := nav.restrictedSpeed(sr, naturalIAS)
-		intent.Assigned = &spd
-	} else if nav.Speed.Restriction != nil {
-		naturalIAS, _ := nav.targetAltitudeIAS(temp)
-		spd := nav.restrictedSpeed(nav.Speed.Restriction, naturalIAS)
-		intent.Assigned = &spd
+// SayIndicatedSpeed returns the pilot's indicated airspeed and, if it is
+// changing, the speed the aircraft is flying toward.
+func (nav *Nav) SayIndicatedSpeed(model *wx.Model, rules av.FlightRules, arrivalMETAR *wx.METAR, simTime Time,
+	bravo *db.AirspaceGrid) speech.CommandIntent {
+	intent := speech.ReportSpeedIntent{Current: nav.FlightState.IAS}
+	if nav.Airwork != nil {
+		// Airwork flies its own speed profile.
+		return intent
+	}
+
+	wxs, underBravo := nav.surroundings(model, rules, simTime, bravo)
+	targetAltitude, _, _ := nav.TargetAltitude()
+	target, _ := nav.TargetSpeed(targetAltitude, rules, wxs, arrivalMETAR, underBravo)
+	// The maximum speed varies with altitude, so an aircraft flying at it
+	// is always a knot or so off. A pilot doesn't report that as a change.
+	if math.Abs(target-nav.FlightState.IAS) >= 2 {
+		intent.Assigned = &target
 	}
 	return intent
 }

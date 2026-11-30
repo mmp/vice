@@ -147,14 +147,16 @@ func (s *Sim) MaintainPresentSpeed(tcw TCW, callsign av.ADSBCallsign) (speech.Co
 func (s *Sim) SaySpeed(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			return ac.SaySpeed(s.temperatureAt(ac))
+			arrivalMETAR := s.State.METAR[ac.ArrivalAirport]
+			return ac.SaySpeed(s.wxModel, s.State.SimTime, &arrivalMETAR, s.bravoAirspace)
 		})
 }
 
 func (s *Sim) SayIndicatedSpeed(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			return ac.SayIndicatedSpeed(s.temperatureAt(ac))
+			arrivalMETAR := s.State.METAR[ac.ArrivalAirport]
+			return ac.SayIndicatedSpeed(s.wxModel, s.State.SimTime, &arrivalMETAR, s.bravoAirspace)
 		})
 }
 

@@ -565,12 +565,13 @@ func (ac *Aircraft) MaintainPresentSpeed() speech.CommandIntent {
 	return ac.Nav.MaintainPresentSpeed()
 }
 
-func (ac *Aircraft) SaySpeed(temp av.Temperature) speech.CommandIntent {
-	return ac.Nav.SaySpeed(temp)
+func (ac *Aircraft) SaySpeed(model *wx.Model, simTime Time, arrivalMETAR *wx.METAR, bravo *db.AirspaceGrid) speech.CommandIntent {
+	return ac.Nav.SaySpeed(model, ac.FlightRules, arrivalMETAR, simTime.NavTime(), bravo)
 }
 
-func (ac *Aircraft) SayIndicatedSpeed(temp av.Temperature) speech.CommandIntent {
-	return ac.Nav.SayIndicatedSpeed(temp)
+func (ac *Aircraft) SayIndicatedSpeed(model *wx.Model, simTime Time, arrivalMETAR *wx.METAR,
+	bravo *db.AirspaceGrid) speech.CommandIntent {
+	return ac.Nav.SayIndicatedSpeed(model, ac.FlightRules, arrivalMETAR, simTime.NavTime(), bravo)
 }
 
 func (ac *Aircraft) SayMach() speech.CommandIntent {

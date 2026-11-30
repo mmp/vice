@@ -378,10 +378,18 @@ func (nav *Nav) Check(lg *log.Logger) {
 // speed's wind additive.
 func (nav *Nav) Update(callsign string, model *wx.Model, rules av.FlightRules, arrivalMETAR *wx.METAR, simTime Time,
 	bravo *db.AirspaceGrid) UpdateResult {
+	wxs, underBravo := nav.surroundings(model, rules, simTime, bravo)
+	return nav.UpdateWithWeather(callsign, wxs, arrivalMETAR, rules, simTime, underBravo)
+}
+
+// surroundings returns the weather at the aircraft and whether it is a VFR
+// aircraft under a shelf of the Class B airspace bravo.
+func (nav *Nav) surroundings(model *wx.Model, rules av.FlightRules, simTime Time,
+	bravo *db.AirspaceGrid) (wx.Sample, bool) {
 	wxs := model.Lookup(nav.FlightState.Position, nav.FlightState.Altitude, simTime.Time())
 	underBravo := rules == av.FlightRulesVFR &&
 		db.UnderBravoShelf(bravo, nav.FlightState.Position, int(nav.FlightState.Altitude))
-	return nav.UpdateWithWeather(callsign, wxs, arrivalMETAR, rules, simTime, underBravo)
+	return wxs, underBravo
 }
 
 // UpdateWithWeather is Update given its surroundings rather than finding

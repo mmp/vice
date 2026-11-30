@@ -278,19 +278,16 @@ func (nav *Nav) updateAirspeed(callsign string, targetAltitude float32, geometri
 		fs.InitialDepartureClimb = false
 	}
 
-	// Stay within the aircraft's capabilities
-	ias := math.Clamp(target.ias, nav.Perf.MinimumSpeed(), nav.maxIAS(wxs.Temperature()))
-
 	// An aircraft descending to below 10,000 feet at more than 250 knots
 	// has to be at 250 or less to descend through it and is held there
 	// until it has slowed, even if it is expediting its descent, which
 	// otherwise holds its speed.
-	slowingTo250 = ias <= 250 && fs.Altitude >= 10000 && targetAltitude < 10000 && fs.IAS > 250
+	slowingTo250 = target.ias <= 250 && fs.Altitude >= 10000 && targetAltitude < 10000 && fs.IAS > 250
 	expediting := nav.Altitude.Rate == RateExpedite && !slowingTo250
 
-	NavLog(callsign, simTime, NavLogSpeed, "target=%.0f current=%.0f rate=%.1f", ias, fs.IAS, target.rate)
+	NavLog(callsign, simTime, NavLogSpeed, "target=%.0f current=%.0f rate=%.1f", target.ias, fs.IAS, target.rate)
 
-	next := fs.stepIAS(nav.Perf, ias, target.rate, targetAltitude, geometricDescent, expediting, wxs.Temperature())
+	next := fs.stepIAS(nav.Perf, target.ias, target.rate, targetAltitude, geometricDescent, expediting)
 	if next == fs.IAS {
 		return 0, slowingTo250
 	}
@@ -351,9 +348,10 @@ type speedTarget struct {
 	initialClimbOver bool
 }
 
-// TargetSpeed returns the IAS the aircraft is currently trying to fly and
-// the rate at which it should get there. underBravo reports whether it is
-// under a Class B shelf, where a VFR aircraft holds 200 knots or less.
+// TargetSpeed returns the IAS the aircraft is currently trying to fly,
+// within its capabilities, and the rate at which it should get there.
+// underBravo reports whether it is under a Class B shelf, where a VFR
+// aircraft holds 200 knots or less.
 func (nav *Nav) TargetSpeed(targetAltitude float32, rules av.FlightRules, wxs wx.Sample, arrivalMETAR *wx.METAR,
 	underBravo bool) (float32, float32) {
 	t := nav.selectTargetSpeed(targetAltitude, rules, wxs, arrivalMETAR, underBravo)
@@ -371,6 +369,16 @@ func (nav *Nav) selectTargetSpeed(targetAltitude float32, rules av.FlightRules, 
 	if nav.Speed.AfterAltitude != nil {
 		t.ias = min(t.ias, nav.FlightState.IAS)
 	}
+
+	// A propeller aircraft climbs at a speed between V2 and its cruise
+	// speed. The initial departure climb has its own speed schedule.
+	fs := &nav.FlightState
+	if !fs.InitialDepartureClimb && targetAltitude > fs.Altitude && nav.Perf.Engine.AircraftType == "P" {
+		t.ias = min(t.ias, (v2(nav.Perf)+fs.cruiseIAS(nav.Perf, wxs.Temperature()))/2)
+	}
+
+	// Stay within the aircraft's capabilities
+	t.ias = math.Clamp(t.ias, nav.Perf.MinimumSpeed(), nav.maxIAS(wxs.Temperature()))
 
 	return t
 }
