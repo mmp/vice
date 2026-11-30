@@ -706,3 +706,29 @@ func TestContactAtFix(t *testing.T) {
 		t.Errorf("at ROSLY: contacted tower %v, frequency %s, pending %+v", ac.GotContactTower, ac.ControllerFrequency, ac.ContactAtFix)
 	}
 }
+
+// TestContactAtPassedFix checks that a frequency change can't be given for
+// a fix the aircraft has already passed, including the final approach fix.
+func TestContactAtPassedFix(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ils := *ac.Nav.Approach.Assigned
+	ils.Waypoints = []av.WaypointArray{slices.Clone(ils.Waypoints[0])}
+	ils.Waypoints[0][0].SetFAF(true)
+	ac.Nav.Approach.Assigned, ac.Nav.Approach.Cleared = &ils, true
+	ac.Nav.Waypoints = ac.Nav.Waypoints[slices.IndexFunc(ac.Nav.Waypoints, func(wp av.Waypoint) bool { return wp.Fix == "ROSLY" })+1:]
+	ac.Nav.Approach.PassedApproachFix, ac.Nav.Approach.PassedFAF = true, true
+
+	for _, command := range []string{"AFAF/TO", "AROSLY/TO", "ACAMRN/FC"} {
+		intent, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0)
+		if _, ok := intent.(speech.UnableIntent); err != nil || !ok {
+			t.Errorf("%s: got %T %+v, %v, want unable", command, intent, intent, err)
+		}
+	}
+	if ac.ContactAtFix != nil {
+		t.Errorf("pending frequency change %+v at a passed fix", ac.ContactAtFix)
+	}
+	if _, err := s.runOneControlCommand(E2ETCW(), callsign, "AWAVEY/TO", 0); err != nil || ac.ContactAtFix == nil {
+		t.Errorf("WAVEY, still ahead: err %v, pending %+v", err, ac.ContactAtFix)
+	}
+}

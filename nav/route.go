@@ -88,17 +88,24 @@ func (nav *Nav) fixInRoute(fix string) bool {
 	return route != nil
 }
 
-// RouteFix returns fix if it is on the aircraft's assigned route or its
-// assigned approach, or "" if it is not. "FAF" names the final approach fix
-// of the assigned approach.
+// RouteFix returns fix if the aircraft is yet to pass it, or "" if not:
+// the fix is ahead on its assigned route, or on its assigned approach
+// before the aircraft has passed any of the approach's fixes. "FAF" names
+// the final approach fix of the assigned approach.
 func (nav *Nav) RouteFix(fix string) string {
 	if fix == "FAF" {
 		fix = nav.finalApproachFix()
 	}
-	if fix == "" || !nav.fixInRoute(fix) {
+	if fix == "" {
 		return ""
 	}
-	return fix
+	if slices.ContainsFunc(nav.AssignedWaypoints(), func(wp av.Waypoint) bool { return wp.Fix == fix }) {
+		return fix
+	}
+	if route, _ := approachRouteThrough(nav.Approach.Assigned, fix); route != nil && !nav.Approach.PassedApproachFix {
+		return fix
+	}
+	return ""
 }
 
 // finalApproachFix returns the final approach fix of the assigned approach,
