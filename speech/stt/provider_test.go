@@ -2552,6 +2552,33 @@ func TestCallsignMatchingPriority(t *testing.T) {
 			},
 			expected: "UAL11 C100",
 		},
+		{
+			name:       "registration with no digits",
+			transcript: "Charlie Golf Alpha Bravo Charlie climb and maintain one zero thousand",
+			aircraft: map[string]Aircraft{
+				"charlie golf alpha brahvo charlie": {Callsign: "CGABC", Altitude: 5000, State: "overflight"},
+				"november one two alpha brahvo":     {Callsign: "N12AB", Altitude: 5000, State: "overflight"},
+			},
+			expected: "CGABC C100",
+		},
+		{
+			name:       "registration with no digits shortened to its last letters",
+			transcript: "alpha bravo charlie turn left heading two seven zero",
+			aircraft: map[string]Aircraft{
+				"charlie golf alpha brahvo charlie": {Callsign: "CGABC", Altitude: 5000, State: "overflight"},
+				"november one two alpha brahvo":     {Callsign: "N12AB", Altitude: 5000, State: "overflight"},
+			},
+			expected: "CGABC L270",
+		},
+		{
+			name:       "N-number beside a registration with no digits",
+			transcript: "November one two alpha bravo climb and maintain one zero thousand",
+			aircraft: map[string]Aircraft{
+				"charlie golf alpha brahvo charlie": {Callsign: "CGABC", Altitude: 5000, State: "overflight"},
+				"november one two alpha brahvo":     {Callsign: "N12AB", Altitude: 5000, State: "overflight"},
+			},
+			expected: "N12AB C100",
+		},
 	}
 
 	provider := NewTranscriber(nil)

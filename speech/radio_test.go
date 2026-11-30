@@ -292,6 +292,29 @@ func TestFlightNumberSpoken(t *testing.T) {
 	}
 }
 
+// Registrations with no digits are spelled out like N-numbers.
+func TestRegistrationSpelledOut(t *testing.T) {
+	db.DB = &db.StaticDatabase{Callsigns: map[string]string{"AAL": "American"}}
+	r := rand.Make()
+	for _, tc := range []struct{ callsign, written, spoken string }{
+		{"CGABC", "CGABC", "charlie golf alpha brahvo charlie"},
+		{"XAABC", "XAABC", "x-ray alpha alpha brahvo charlie"},
+		{"N12AB", "N12AB", "November one two alpha brahvo"},
+		{"AAL12", "American 12", "American 12"},
+	} {
+		arg := CallsignArg{Callsign: av.ADSBCallsign(tc.callsign)}
+		if got, err := (CallsignSnippetFormatter{}).Written(arg); err != nil || got != tc.written {
+			t.Errorf("%s: written as %q (%v), want %q", tc.callsign, got, err, tc.written)
+		}
+		if got, err := (CallsignSnippetFormatter{}).Spoken(r, arg); err != nil || got != tc.spoken {
+			t.Errorf("%s: spoken as %q (%v), want %q", tc.callsign, got, err, tc.spoken)
+		}
+		if got := GetCallsignSpoken(tc.callsign, ""); !strings.EqualFold(got, tc.spoken) {
+			t.Errorf("%s: GetCallsignSpoken() = %q, want %q", tc.callsign, got, tc.spoken)
+		}
+	}
+}
+
 func TestApproachTelephony(t *testing.T) {
 	for _, tc := range []struct{ name, spoken string }{
 		{"ILS Runway 22L", "I L S runway two two left"},
