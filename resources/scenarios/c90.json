@@ -9349,7 +9349,8 @@
               },
               {
                 "airport": "KBRL",
-                "icao": "VTE"
+                "icao": "VTE",
+                "fleet": "jet"
               },
               {
                 "airport": "KBZN",

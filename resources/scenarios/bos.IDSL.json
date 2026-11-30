@@ -39588,11 +39588,6 @@
                 "airport": "CYYZ"
               },
               {
-                "icao": "MTN",
-                "types": ["C208"],
-                "airport": "KEWR"
-              },
-              {
                 "icao": "NKS",
                 "types": ["A319"],
                 "airport": "KMYR"

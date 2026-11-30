@@ -25,7 +25,7 @@ const publishedArrivalMaxHeadingDifference = 60 // degrees
 
 var (
 	// errNoSuitableArrival: no active arrival can carry the aircraft at all,
-	// by class or by altitude.
+	// by class, altitude, or speed.
 	errNoSuitableArrival = errors.New("no arrival suits the aircraft")
 	// errArrivalSTARInactive: the flight's real route ends with a STAR no
 	// active arrival flies, so it is dropped rather than shoehorned onto a
@@ -367,14 +367,15 @@ func matchArrivalRoute(candidates []candidateArrival, aircraftType, route string
 }
 
 // suitableArrivals filters the candidates to those the aircraft can fly: the
-// arrival's aircraft classes and its altitudes both have to admit it.
+// arrival's aircraft classes, its altitudes, and its speed restrictions all
+// have to admit it.
 func suitableArrivals(candidates []candidateArrival, aircraftType string) []candidateArrival {
 	perf, ok := db.DB.AircraftPerformance[aircraftType]
 	return util.FilterSlice(candidates, func(c candidateArrival) bool {
 		if !c.arr.Aircraft.Matches(db.Lookups{}, aircraftType) {
 			return false
 		}
-		return !ok || arrivalWithinCeiling(c.arr, perf)
+		return !ok || (arrivalWithinCeiling(c.arr, perf) && perf.CanReach(c.arr.SpeedFloor()))
 	})
 }
 

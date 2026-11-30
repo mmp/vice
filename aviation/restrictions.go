@@ -7,6 +7,7 @@ package aviation
 import (
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -331,6 +332,56 @@ func (s SpeedRestriction) CheckJSON(json any) bool {
 // IsZero returns true if the speed restriction is unset.
 func (s SpeedRestriction) IsZero() bool {
 	return s.Range[0] == 0 && s.Range[1] == 0
+}
+
+// speedFloor returns the slowest indicated airspeed, in knots, that a flow's
+// speed restriction sr and the speed restrictions at its waypoints all allow,
+// or 0 if none of them sets a floor. A Mach number sets none.
+func speedFloor(sr SpeedRestriction, wps WaypointArray) float32 {
+	var floor float32
+	if !sr.IsMach {
+		floor = sr.Range[0]
+	}
+	for _, wp := range wps {
+		if wsr := wp.SpeedRestriction(); wsr != nil && !wsr.IsMach {
+			floor = max(floor, wsr.Range[0])
+		}
+	}
+	return floor
+}
+
+// routedAirline is an airline that a flow spawns between two airports.
+type routedAirline struct {
+	AirlineSpecifier
+	departure, arrival ICAOAirportCode
+}
+
+// checkAirlineSpeeds reports each airline and fleet that can spawn types on
+// their routes that cannot reach floor, the slowest speed that the flow's
+// speed restrictions allow.
+func checkAirlineSpeeds(db Database, airlines []routedAirline, floor float32, e *util.ErrorLogger) {
+	if floor == 0 {
+		return
+	}
+	slow := make(map[string][]string)
+	for _, al := range airlines {
+		fleet := al.Fleet
+		if fleet == "" {
+			fleet = util.Select(len(al.AircraftTypes) > 0, "types", "default")
+		}
+		key := fmt.Sprintf("airline %q fleet %q", al.ICAO, fleet)
+		for _, ac := range al.routeAircraft(db, al.departure, al.arrival) {
+			if perf, ok := db.AircraftPerformance(ac.ICAO); ok && !perf.CanReach(floor) {
+				slow[key] = append(slow[key], ac.ICAO)
+			}
+		}
+	}
+	for _, key := range util.SortedMapKeys(slow) {
+		types := slow[key]
+		slices.Sort(types)
+		e.ErrorString("%s has aircraft that cannot fly the %.0f knot speed restriction: %s",
+			key, floor, strings.Join(slices.Compact(types), ", "))
+	}
 }
 
 // ParseSpeedRestriction parses a speed restriction from compact text form:

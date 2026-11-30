@@ -1124,7 +1124,7 @@
           "initial_controller": "11U",
           "initial_altitude": [6000, 8000, 10000, 12000],
           "initial_speed": 150,
-          "speed_restriction": "130-230",
+          "speed_restriction": "230-",
           "expect_approach": null,
           "airlines": {
             "KIND": [
@@ -1164,7 +1164,7 @@
           "initial_controller": "51F",
           "initial_altitude": [6000, 8000, 10000],
           "initial_speed": 150,
-          "speed_restriction": "130-230",
+          "speed_restriction": "230-",
           "expect_approach": null,
           "airlines": {
             "KIND": [
@@ -1204,7 +1204,7 @@
           "initial_controller": "41W",
           "initial_altitude": [5000, 7000, 9000, 11000],
           "initial_speed": 150,
-          "speed_restriction": "130-230",
+          "speed_restriction": "230-",
           "expect_approach": null,
           "airlines": {
             "KIND": [
@@ -1249,7 +1249,7 @@
           "initial_controller": "64D",
           "initial_altitude": [6000, 8000, 10000, 12000],
           "initial_speed": 150,
-          "speed_restriction": "130-230",
+          "speed_restriction": "230-",
           "expect_approach": null,
           "airlines": {
             "KIND": [

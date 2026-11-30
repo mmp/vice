@@ -117,6 +117,10 @@ func (of *Overflight) Finalize(db Database, nmPerLongitude float32, magneticVari
 	if !of.SpeedRestriction.IsZero() {
 		checkSpeedRange(e, of.SpeedRestriction)
 	}
+	airlines := util.MapSlice(of.Airlines, func(al OverflightAirline) routedAirline {
+		return routedAirline{al.AirlineSpecifier, al.DepartureAirport, al.ArrivalAirport}
+	})
+	checkAirlineSpeeds(db, airlines, speedFloor(of.SpeedRestriction, of.Waypoints), e)
 
 	if of.InitialController == "" {
 		e.ErrorString(`Must specify "initial_controller".`)

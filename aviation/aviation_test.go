@@ -1872,3 +1872,47 @@ func TestAirspaceVolumeCoversSegment(t *testing.T) {
 		}
 	}
 }
+
+// TestCheckAirlineSpeeds checks that an airline whose aircraft include a
+// type that cannot reach a flow's speed floor is reported once, naming the
+// slow types, and that a fleet of fast enough types, or a flow without a
+// floor, is not.
+func TestCheckAirlineSpeeds(t *testing.T) {
+	oldDB := testDB
+	perf := func(maxTAS float32) AircraftPerformance {
+		var p AircraftPerformance
+		p.Speed.MaxTAS = maxTAS
+		return p
+	}
+	testDB = testDatabase{
+		AircraftPerformance: map[string]AircraftPerformance{
+			"C172": perf(126), "C208": perf(185), "LJ35": perf(470),
+		},
+		Airlines: map[string]Airline{
+			"N": {Fleets: map[string][]FleetAircraft{
+				"default": {{ICAO: "C172", Count: 1}, {ICAO: "C208", Count: 1}, {ICAO: "LJ35", Count: 1}},
+				"fastGA":  {{ICAO: "LJ35", Count: 1}},
+			}},
+		},
+	}
+	t.Cleanup(func() { testDB = oldDB })
+
+	airlines := []routedAirline{{AirlineSpecifier: AirlineSpecifier{ICAO: "N"}},
+		{AirlineSpecifier: AirlineSpecifier{ICAO: "N"}},
+		{AirlineSpecifier: AirlineSpecifier{ICAO: "N", Fleet: "fastGA"}}}
+	wps := WaypointArray{{Fix: "TSTFX"}}
+	wps[0].SetSpeedRestriction(MakeAtSpeedRestriction(250))
+
+	var e util.ErrorLogger
+	checkAirlineSpeeds(testLocator{}, airlines, speedFloor(SpeedRestriction{}, wps), &e)
+	want := `airline "N" fleet "default" has aircraft that cannot fly the 250 knot speed restriction: C172, C208`
+	if got := strings.TrimSpace(e.String()); strings.Count(got, "\n") != 0 || !strings.Contains(got, want) {
+		t.Errorf("got %q, want one error %q", got, want)
+	}
+
+	e = util.ErrorLogger{}
+	checkAirlineSpeeds(testLocator{}, airlines, speedFloor(MakeAtOrBelowSpeedRestriction(250), nil), &e)
+	if e.HaveErrors() {
+		t.Errorf("an at or below restriction has no floor, but got %s", e.String())
+	}
+}

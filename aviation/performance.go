@@ -68,6 +68,13 @@ type FleetAircraft struct {
 	Count int
 }
 
+// CanReach reports whether the aircraft can fly as fast as ias, an
+// indicated airspeed, at some altitude. Its maximum indicated airspeed is
+// highest at sea level, where indicated and true airspeed are the same.
+func (ap AircraftPerformance) CanReach(ias float32) bool {
+	return ias <= ap.Speed.MaxTAS
+}
+
 // MinimumSpeed returns the slowest indicated airspeed the aircraft will fly.
 // The performance database sometimes has a minimum speed above the landing
 // speed; the landing speed wins so the aircraft can slow to it on final.

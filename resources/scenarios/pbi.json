@@ -2200,17 +2200,17 @@
             "KSUA": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KLEE"
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KRVS"
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KECP"
               },
               {
@@ -2246,17 +2246,17 @@
             "KSUA": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KLEE"
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KRVS"
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KECP"
               },
               {

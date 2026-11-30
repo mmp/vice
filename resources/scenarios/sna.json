@@ -2014,7 +2014,7 @@
             "KSNA": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KTRM"
               },
               {
@@ -2024,7 +2024,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KPSP"
               },
               {
@@ -2036,7 +2036,7 @@
             "KFUL": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KTRM"
               },
               {
@@ -2046,7 +2046,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KPSP"
               },
               {
@@ -2246,25 +2246,25 @@
             },
             {
               "icao": "N",
-              "fleet": "GAturbine",
+              "fleet": "fastturbine",
               "departure_airport": "KPSB",
               "arrival_airport": "KCRQ"
             },
             {
               "icao": "N",
-              "fleet": "GAturbine",
+              "fleet": "fastturbine",
               "departure_airport": "KTVL",
               "arrival_airport": "KCRQ"
             },
             {
               "icao": "N",
-              "fleet": "GAturbine",
+              "fleet": "fastturbine",
               "departure_airport": "KRNO",
               "arrival_airport": "KCRQ"
             },
             {
               "icao": "N",
-              "fleet": "GAturbine",
+              "fleet": "fastturbine",
               "departure_airport": "KSBP",
               "arrival_airport": "KCRQ"
             },
@@ -6522,7 +6522,7 @@
             "KSNA": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KTRM"
               },
               {
@@ -6532,7 +6532,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KPSP"
               },
               {
@@ -6544,7 +6544,7 @@
             "KLGB": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KTRM"
               },
               {
@@ -6554,7 +6554,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KPSP"
               },
               {
@@ -6566,7 +6566,7 @@
             "KTOA": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KTRM"
               },
               {
@@ -6576,7 +6576,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KPSP"
               },
               {
@@ -6588,7 +6588,7 @@
             "KFUL": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KTRM"
               },
               {
@@ -6598,7 +6598,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KPSP"
               },
               {

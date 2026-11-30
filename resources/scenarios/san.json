@@ -3758,12 +3758,12 @@
             "KCRQ": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KMRY"
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KSBP"
               },
               {
@@ -6798,7 +6798,7 @@
           }
         },
         {
-          "waypoints": "OCN/ho5M/d7000 N033.11.22.209,W117.23.46.354/d4000/s210 N032.57.58.807,W117.05.03.744/ho/h150/intercept",
+          "waypoints": "OCN/ho5M/d7000 N033.11.22.209,W117.23.46.354/d4000/s210- N032.57.58.807,W117.05.03.744/ho/h150/intercept",
           "flight_strip_route": "OCN V23 MZB",
           "initial_controller": "5N",
           "initial_altitude": [7000, 9000, 11000, 13000, 15000],

@@ -5287,6 +5287,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KTEB"
               },
               {
@@ -5345,12 +5346,12 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KSYR"
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KTEB"
               }
             ]
@@ -6043,6 +6044,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KPWK"
               },
               {
@@ -6187,6 +6189,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KAFW"
               },
               {
@@ -6306,6 +6309,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KTYS"
               },
               {

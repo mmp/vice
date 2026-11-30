@@ -9738,7 +9738,7 @@
             "KLNC": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KCOS"
               }
             ]
@@ -12252,14 +12252,14 @@
             "KRBD": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "fastturbine",
                 "airport": "KACT"
               }
             ],
             "KGPM": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "fastturbine",
                 "airport": "KACT"
               }
             ]
@@ -12301,14 +12301,14 @@
             "KRBD": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "fastturbine",
                 "airport": "KACT"
               }
             ],
             "KGPM": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "fastturbine",
                 "airport": "KACT"
               }
             ]
@@ -13275,7 +13275,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KCOS"
               },
               {
@@ -13286,7 +13286,7 @@
             "KGKY": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastturbine",
                 "airport": "KCOS"
               },
               {
@@ -13719,7 +13719,7 @@
     "YEAGR4_DN_NF_PROP": {
       "arrivals": [
         {
-          "waypoints": "FZT/ho1S HORKO SNOWE AWOLF/ho YEAGR/s230 EESAT/h340/tc",
+          "waypoints": "FZT/ho1S HORKO SNOWE AWOLF/ho YEAGR/s230- EESAT/h340/tc",
           "star": "YEAGR4",
           "initial_controller": "C29",
           "initial_altitude": 6000,

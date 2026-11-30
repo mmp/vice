@@ -2445,6 +2445,7 @@
               },
               {
                 "icao": "USC",
+                "fleet": "jet",
                 "airport": "KBED"
               },
               {
@@ -2534,6 +2535,7 @@
               },
               {
                 "icao": "USC",
+                "fleet": "jet",
                 "airport": "KBED"
               },
               {
@@ -2623,6 +2625,7 @@
               },
               {
                 "icao": "USC",
+                "fleet": "jet",
                 "airport": "KBED"
               },
               {
@@ -2712,6 +2715,7 @@
               },
               {
                 "icao": "USC",
+                "fleet": "jet",
                 "airport": "KBED"
               },
               {

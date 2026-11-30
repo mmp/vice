@@ -343,10 +343,12 @@
             "KAVL": [
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "NC72"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "2OH9"
               }
             ]
@@ -419,6 +421,7 @@
             "KAVL": [
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KPHF"
               },
               {
@@ -431,10 +434,12 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KTPA"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KMLB"
               },
               {
@@ -465,6 +470,7 @@
             "KAVL": [
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KTYS"
               },
               {
@@ -498,6 +504,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KBWI"
               }
             ]

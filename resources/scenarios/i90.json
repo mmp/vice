@@ -14256,7 +14256,7 @@
             "KHOU": [
               {
                 "icao": "N",
-                "fleet": "GAturbine",
+                "fleet": "fastGA",
                 "airport": "KGPT"
               }
             ],

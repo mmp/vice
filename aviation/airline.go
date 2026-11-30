@@ -201,50 +201,10 @@ func (a AirlineSpecifier) sampleAcType(db Database, r *rand.Rand, departureAirpo
 		return ""
 	}
 
-	// Calculate flight distance to filter aircraft by CWT category
-	depLoc, _ := db.AirportLocation(departureAirport)
-	arrLoc, _ := db.AirportLocation(arrivalAirport)
-	flightDistance := math.NMDistance2LL(depLoc, arrLoc)
-
-	// Sample according to fleet count, filtering by maximum distance for CWT category
 	var actype string
-
-	// First attempt: filter aircraft by distance and sample weighted by fleet count
-	filteredAircraft := make([]FleetAircraft, 0)
-	for _, ac := range a.Aircraft(db) {
-		// Filter based on flight distance and aircraft CWT category
-		if flightDistance > 0 && !slices.Contains(extraLongRange, ac.ICAO) {
-			if perf, ok := db.AircraftPerformance(ac.ICAO); ok {
-				if maxRange, ok := cwtMaxRanges[perf.Category.CWT]; ok {
-					// Check if flight distance exceeds category maximum (0 means no limit)
-					if maxRange > 0 && flightDistance > maxRange {
-						continue
-					}
-				}
-			}
-		}
-		filteredAircraft = append(filteredAircraft, ac)
-	}
-
-	if len(filteredAircraft) > 0 {
-		sampled, ok := rand.SampleWeighted(r, filteredAircraft, func(ac FleetAircraft) float32 {
-			return float32(ac.Count)
-		})
-
-		if ok {
-			actype = sampled.ICAO
-		}
-	}
-
-	if actype == "" {
-		// Try again without considering range.
-		sampled, ok := rand.SampleWeighted(r, a.Aircraft(db), func(ac FleetAircraft) float32 {
-			return float32(ac.Count)
-		})
-
-		if ok {
-			actype = sampled.ICAO
-		}
+	if sampled, ok := rand.SampleWeighted(r, a.routeAircraft(db, departureAirport, arrivalAirport),
+		func(ac FleetAircraft) float32 { return float32(ac.Count) }); ok {
+		actype = sampled.ICAO
 	}
 	if actype != "" {
 		if _, ok := db.AircraftPerformance(actype); !ok {
@@ -255,6 +215,35 @@ func (a AirlineSpecifier) sampleAcType(db Database, r *rand.Rand, departureAirpo
 		}
 	}
 	return actype
+}
+
+// routeAircraft returns the aircraft the airline flies between the two
+// airports: those whose wake category has the range for the flight, or all
+// of them if none has. Types given without an airline are all flown.
+func (a AirlineSpecifier) routeAircraft(db Database, departureAirport, arrivalAirport ICAOAirportCode) []FleetAircraft {
+	if a.ICAO == "" {
+		return a.Aircraft(db)
+	}
+	depLoc, _ := db.AirportLocation(departureAirport)
+	arrLoc, _ := db.AirportLocation(arrivalAirport)
+	flightDistance := math.NMDistance2LL(depLoc, arrLoc)
+
+	inRange := util.FilterSlice(a.Aircraft(db), func(ac FleetAircraft) bool {
+		if flightDistance == 0 || slices.Contains(extraLongRange, ac.ICAO) {
+			return true
+		}
+		perf, ok := db.AircraftPerformance(ac.ICAO)
+		if !ok {
+			return true
+		}
+		// A range of 0 means no limit.
+		maxRange, ok := cwtMaxRanges[perf.Category.CWT]
+		return !ok || maxRange == 0 || flightDistance <= maxRange
+	})
+	if len(inRange) == 0 {
+		return a.Aircraft(db)
+	}
+	return inRange
 }
 
 func (a AirlineSpecifier) SampleAcType(db Database, r *rand.Rand, departureAirport, arrivalAirport ICAOAirportCode, lg *log.Logger) string {

@@ -20285,14 +20285,17 @@
             "KPDK": [
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KOPF"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KTMB"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KORL"
               },
               {
@@ -20309,6 +20312,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KLAL"
               },
               {
@@ -20321,6 +20325,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KMYR"
               },
               {
@@ -20337,14 +20342,17 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KHSV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KSAV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KBHM"
               },
               {
@@ -20361,6 +20369,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KAGS"
               }
             ],
@@ -21098,14 +21107,17 @@
             "KPDK": [
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KOPF"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KTMB"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KORL"
               },
               {
@@ -21122,6 +21134,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KLAL"
               },
               {
@@ -21134,6 +21147,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KMYR"
               },
               {
@@ -21150,14 +21164,17 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KHSV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KSAV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KBHM"
               },
               {
@@ -21174,6 +21191,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KAGS"
               }
             ],
@@ -21849,14 +21867,17 @@
             "KPDK": [
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KOPF"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KTMB"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KORL"
               },
               {
@@ -21873,6 +21894,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KLAL"
               },
               {
@@ -21885,6 +21907,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KMYR"
               },
               {
@@ -21901,14 +21924,17 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KHSV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KSAV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KBHM"
               },
               {
@@ -21925,6 +21951,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KAGS"
               }
             ],
@@ -22596,14 +22623,17 @@
             "KPDK": [
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KOPF"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KTMB"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KORL"
               },
               {
@@ -22620,6 +22650,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KLAL"
               },
               {
@@ -22632,6 +22663,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KMYR"
               },
               {
@@ -22648,14 +22680,17 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KHSV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KSAV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KBHM"
               },
               {
@@ -22672,6 +22707,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KAGS"
               }
             ],
@@ -23344,14 +23380,17 @@
             "KPDK": [
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KOPF"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KTMB"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KORL"
               },
               {
@@ -23368,6 +23407,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KLAL"
               },
               {
@@ -23380,6 +23420,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KMYR"
               },
               {
@@ -23396,14 +23437,17 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KHSV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KSAV"
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KBHM"
               },
               {
@@ -23420,6 +23464,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KAGS"
               }
             ],

@@ -5764,7 +5764,7 @@
               {
                 "airport": "KMCI",
                 "icao": "N",
-                "fleet": "GAturbine"
+                "fleet": "fastturbine"
               },
               {
                 "airport": "KBOS",
@@ -5943,7 +5943,7 @@
               {
                 "airport": "KMCI",
                 "icao": "N",
-                "fleet": "GAturbine"
+                "fleet": "fastturbine"
               },
               {
                 "airport": "KBOS",

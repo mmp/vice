@@ -12226,6 +12226,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KSRQ"
               },
               {
@@ -12384,6 +12385,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KSRQ"
               },
               {
@@ -12542,6 +12544,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KSRQ"
               },
               {
@@ -12700,6 +12703,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "fastGA",
                 "airport": "KSRQ"
               },
               {

@@ -124,6 +124,13 @@ type Arrival struct {
 	Airlines map[ICAOAirportCode][]ArrivalAirline `json:"airlines"`
 }
 
+// SpeedFloor returns the slowest indicated airspeed, in knots, that the
+// arrival's speed restriction and the speed restrictions at its waypoints all
+// allow, or 0 if none of them sets a floor.
+func (ar *Arrival) SpeedFloor() float32 {
+	return speedFloor(ar.SpeedRestriction, ar.Waypoints)
+}
+
 // AssignedAltitudeAt returns the altitude assigned to an arrival that spawns
 // at its i'th initial altitude, or 0 if it has none.
 func (ar *Arrival) AssignedAltitudeAt(i int) float32 {
@@ -896,6 +903,14 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 
 	approachAssigned := ar.ExpectApproach.A != nil || ar.ExpectApproach.B != nil
 	ar.Waypoints.CheckArrival(e, controlPositions, approachAssigned, checkScratchpad)
+
+	var airlines []routedAirline
+	for icao, als := range ar.Airlines {
+		for _, al := range als {
+			airlines = append(airlines, routedAirline{al.AirlineSpecifier, al.Airport, icao})
+		}
+	}
+	checkAirlineSpeeds(db, airlines, ar.SpeedFloor(), e)
 
 	for _, arrivalAirport := range ar.Airports {
 		e.Push("Arrival airport " + string(arrivalAirport))

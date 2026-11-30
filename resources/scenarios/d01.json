@@ -8051,11 +8051,13 @@
             "KFNL": [
               {
                 "airport": "KLAA",
-                "icao": "RTY"
+                "icao": "RTY",
+                "fleet": "fastGA"
               },
               {
                 "airport": "KLAA",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "fastGA"
               },
               {
                 "airport": "KLAA",
@@ -8066,11 +8068,13 @@
             "KGXY": [
               {
                 "airport": "KLAA",
-                "icao": "RTY"
+                "icao": "RTY",
+                "fleet": "fastGA"
               },
               {
                 "airport": "KLAA",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "fastGA"
               },
               {
                 "airport": "KLAA",

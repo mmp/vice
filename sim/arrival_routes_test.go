@@ -386,8 +386,9 @@ func TestMatchArrivalRouteWalksTheTransition(t *testing.T) {
 }
 
 // suitableArrivals rules out the arrivals an aircraft can't fly, whether by
-// the arrival's own aircraft classes or by its altitudes against the
-// aircraft's ceiling.
+// the arrival's own aircraft classes, by its altitudes against the
+// aircraft's ceiling, or by its speed restrictions against the aircraft's
+// maximum speed.
 func TestSuitableArrivals(t *testing.T) {
 	db.InitDB()
 
@@ -399,7 +400,11 @@ func TestSuitableArrivals(t *testing.T) {
 		// The filed cruise is flight-strip decoration and must not exclude
 		// anything, whatever the aircraft's ceiling.
 		{Description: "high filed cruise", CruiseAltitudes: []int{39000}},
+		{Description: "at 250", SpeedRestriction: av.MakeAtSpeedRestriction(250)},
+		{Description: "fix at 250", Waypoints: av.WaypointArray{{Fix: "TSTFX"}}},
+		{Description: "at or below 250", SpeedRestriction: av.MakeAtOrBelowSpeedRestriction(250)},
 	}
+	arrivals[5].Waypoints[0].SetSpeedRestriction(av.MakeAtSpeedRestriction(250))
 	candidates := testCandidates(arrivals)
 
 	indices := func(cs []candidateArrival) []int {
@@ -410,13 +415,14 @@ func TestSuitableArrivals(t *testing.T) {
 		return idx
 	}
 
-	if got := indices(suitableArrivals(candidates, "B738")); len(got) != 4 {
-		t.Errorf("B738 suits %v, expected all four", got)
+	if got := indices(suitableArrivals(candidates, "B738")); len(got) != len(arrivals) {
+		t.Errorf("B738 suits %v, expected all %d", got, len(arrivals))
 	}
-	// A Skyhawk is neither a jet nor able to reach FL300, but the filed
-	// cruise says nothing about what it can fly.
-	if got := indices(suitableArrivals(candidates, "C172")); !slices.Equal(got, []int{0, 3}) {
-		t.Errorf("C172 suits %v, expected the unrestricted and filed-cruise arrivals", got)
+	// A Skyhawk is neither a jet nor able to reach FL300 or 250 knots, but
+	// the filed cruise says nothing about what it can fly, and an at or below
+	// speed sets no floor.
+	if got := indices(suitableArrivals(candidates, "C172")); !slices.Equal(got, []int{0, 3, 6}) {
+		t.Errorf("C172 suits %v, expected the unrestricted, filed-cruise, and at or below arrivals", got)
 	}
 }
 
