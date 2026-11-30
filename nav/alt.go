@@ -30,6 +30,9 @@ type Altitude struct {
 	Rate           RateQualifier
 	RateThrough    *float32                // revert to RateNormal after passing this altitude; nil = all the way
 	Restriction    *av.AltitudeRestriction // The restriction at the last waypoint passed.
+	// Discretion is the altitude from which the climb or descent to
+	// Assigned is at the pilot's discretion, if it is.
+	Discretion *float32
 }
 
 // AltitudeAfterSpeed is an altitude assignment that waits on a speed change,
@@ -64,7 +67,26 @@ const vfrDescentRate = 500
 // the altitude it is already flying is only restated and changes nothing.
 func (nav *Nav) AssignAltitude(alt float32, afterSpeed bool, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("AssignAltitude", alt, afterSpeed, simTime, delayReduction)()
-	return nav.assignAltitude(alt, afterSpeed, nav.EstablishedOnApproach(), simTime, delayReduction)
+	return nav.assignAltitude(alt, afterSpeed, nav.EstablishedOnApproach(), nil, simTime, delayReduction)
+}
+
+// AssignAltitudeAtDiscretion assigns an altitude to climb or descend to at
+// the pilot's discretion: "descend at pilot's discretion, maintain six
+// thousand" (AIM 4-4-10c). If after is non-nil, the aircraft climbs or
+// descends to it promptly, and from there at the pilot's discretion:
+// "descend now and maintain flight level two four zero, pilot's discretion
+// after reaching flight level two eight zero".
+func (nav *Nav) AssignAltitudeAtDiscretion(alt float32, after *float32, simTime Time,
+	delayReduction time.Duration) speech.CommandIntent {
+	defer nav.record("AssignAltitudeAtDiscretion", alt, after, simTime, delayReduction)()
+	from := nav.FlightState.Altitude
+	if after != nil {
+		if (*after-from)*(*after-alt) >= 0 {
+			return speech.MakeUnableIntent("unable. {alt} isn't on our way to {alt}", *after, alt)
+		}
+		from = *after
+	}
+	return nav.assignAltitude(alt, false, nav.EstablishedOnApproach(), &from, simTime, delayReduction)
 }
 
 // AssignAltitudeBeforeClearance assigns an altitude given in the same
@@ -73,13 +95,15 @@ func (nav *Nav) AssignAltitude(alt float32, afterSpeed bool, simTime Time, delay
 // has, since the transmission clears it again.
 func (nav *Nav) AssignAltitudeBeforeClearance(alt float32, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("AssignAltitudeBeforeClearance", alt, simTime, delayReduction)()
-	return nav.assignAltitude(alt, false, false, simTime, delayReduction)
+	return nav.assignAltitude(alt, false, false, nil, simTime, delayReduction)
 }
 
 // assignAltitude assigns alt. established is set when the aircraft is
 // established on an approach, where the altitude cancels the clearance
-// unless it restates the one the aircraft is flying.
-func (nav *Nav) assignAltitude(alt float32, afterSpeed, established bool, simTime Time,
+// unless it restates the one the aircraft is flying. discretion, if
+// non-nil, is the altitude from which the change is at the pilot's
+// discretion.
+func (nav *Nav) assignAltitude(alt float32, afterSpeed, established bool, discretion *float32, simTime Time,
 	delayReduction time.Duration) speech.CommandIntent {
 	if alt > nav.Perf.Ceiling {
 		return speech.MakeUnableIntent("unable. That altitude is above our ceiling.")
@@ -94,6 +118,13 @@ func (nav *Nav) assignAltitude(alt float32, afterSpeed, established bool, simTim
 	intent, deferred := nav.prepareAltitudeAssignment(alt, afterSpeed)
 	if !deferred {
 		nav.enqueueAssignedAltitude(alt, simTime, delayReduction)
+		if discretion != nil && intent.Direction != speech.AltitudeMaintain {
+			nav.Altitude.Discretion = discretion
+			intent.Discretion = true
+			if *discretion != nav.FlightState.Altitude {
+				intent.DiscretionAfter = discretion
+			}
+		}
 	}
 	intent.CancelsApproach = established
 	return intent
@@ -319,7 +350,7 @@ func (nav *Nav) MaintainVFR(alt float32, atOrBelow bool, simTime Time, delayRedu
 		nav.clearFixAltitudes()
 		nav.Altitude = Altitude{Cleared: &ClearedAltitude{Altitude: alt}}
 	default:
-		nav.assignAltitude(alt, false, nav.EstablishedOnApproach(), simTime, delayReduction)
+		nav.assignAltitude(alt, false, nav.EstablishedOnApproach(), nil, simTime, delayReduction)
 	}
 	return speech.VFRIntent{Altitude: alt, AtOrBelow: atOrBelow}
 }
@@ -539,6 +570,9 @@ func (nav *Nav) TargetAltitude() (float32, float32, bool) {
 
 	// Controller-assigned altitude overrides everything else
 	if alt := nav.activeAssignedAltitude(); alt != nil {
+		if d := nav.Altitude.Discretion; d != nil && nav.Altitude.ActivateAt.IsZero() {
+			return nav.discretionTargetAltitude(*alt, *d, rate)
+		}
 		return *alt, rate, false
 	}
 
@@ -549,6 +583,70 @@ func (nav *Nav) TargetAltitude() (float32, float32, bool) {
 		return nav.routeTargetAltitude(target, rate)
 	}
 	return nav.untargetedAltitude(rate)
+}
+
+const (
+	// discretionRate is the rate, in feet per minute, of a climb or
+	// descent at the pilot's discretion with no descent path to plan to.
+	discretionRate = 1000
+	// discretionPathRange is how far, in nm, the arrival airport can be
+	// for a descent at the pilot's discretion to be planned to it.
+	discretionPathRange = 200
+)
+
+// discretionTargetAltitude returns what TargetAltitude does for an
+// aircraft assigned alt, with the climb or descent from the altitude
+// from on at the pilot's discretion. Until from, it climbs or descends
+// as usual. A descent from there waits for the 3 degree path down to
+// where the pilot plans it to end, and follows it; without one, and in a
+// climb, the pilot goes at a reduced rate.
+func (nav *Nav) discretionTargetAltitude(alt, from, rate float32) (float32, float32, bool) {
+	fs := &nav.FlightState
+	climb := alt > fs.Altitude
+	if (climb && fs.Altitude < from) || (!climb && fs.Altitude > from) {
+		return from, rate, false
+	}
+	if climb {
+		return alt, discretionRate, false
+	}
+	pathAlt, dist, ok := nav.discretionPath()
+	if !ok {
+		return alt, discretionRate, false
+	}
+	eta := dist / fs.GS * 3600
+	if eta <= 0 {
+		return alt, rate, false
+	}
+	needed := (fs.Altitude - pathAlt) / eta * 60
+	pathRate := fs.GS * ftPerNMOnGlideslope / 60
+	// Once started from the altitude it began at, the descent continues on
+	// the path: the rate check would otherwise stop and restart it.
+	if needed >= pathRate || (fs.AltitudeRate < -50 && fs.Altitude < from-50) {
+		return max(alt, pathAlt), needed, true
+	}
+	return fs.Altitude, 0, false
+}
+
+// discretionPath returns where a descent at the pilot's discretion is
+// planned to end, as an altitude and a distance ahead: the next altitude
+// restriction on the route below the aircraft, or else the arrival
+// airport if it is within discretionPathRange. ok is false if there is
+// neither.
+func (nav *Nav) discretionPath() (alt, dist float32, ok bool) {
+	fs := &nav.FlightState
+	if target, ok := nav.routeAltitudeTarget(); ok && target.altitude < fs.Altitude {
+		if d, ok := nav.routeDistanceToFix(target.fix); ok {
+			return target.altitude, d, true
+		}
+	}
+	d, ok := nav.routeDistanceToFix(fs.ArrivalAirport.Fix)
+	if !ok {
+		d = math.NMDistance2LL(fs.Position, fs.ArrivalAirport.Location)
+	}
+	if d > discretionPathRange || fs.ArrivalAirportElevation >= fs.Altitude {
+		return 0, 0, false
+	}
+	return fs.ArrivalAirportElevation, d, true
 }
 
 // routeTargetAltitude returns what TargetAltitude does for an aircraft

@@ -371,6 +371,41 @@ func (p *phraseology) defineAltitudeRules() {
 	// Above the lowest usable flight level (7110.65 5-2-15, 6-6-1).
 	p.command("say flight level", func(captured) string { return "SA" })
 
+	// At the pilot's discretion (AIM 4-4-10c): "descend at pilot's
+	// discretion, maintain six thousand".
+	const discretion = "pilot's|pilots|pilot|your discretion"
+	atDiscretion := func(c captured, alt int) string {
+		cmd := descendTo(c, alt)
+		if c.said("climb", "climbing") {
+			cmd = climbTo(c, alt)
+		}
+		if cmd[0] != 'C' && cmd[0] != 'D' {
+			return cmd
+		}
+		return cmd + "/PD"
+	}
+	pd := func(c captured) string { return atDiscretion(c, c.int(0)) }
+	p.command("descend|descending|climb|climbing [at] [the] "+discretion+" [and] maintain {altitude_fl}", pd).in(categoryAltitude)
+	p.command("[at] [the] "+discretion+" descend|climb [and] maintain {altitude_fl}", pd).in(categoryAltitude)
+	p.command("descend|climb [and] maintain {altitude_fl} [at] [the] "+discretion, pd).in(categoryAltitude)
+	// Promptly to the first altitude and from there at the pilot's
+	// discretion: "descend now to flight level two eight zero, then
+	// descend at pilot's discretion, maintain flight level two four zero".
+	afterReaching := func(now, final int) func(c captured) string {
+		return func(c captured) string {
+			cmd := atDiscretion(c, c.int(final))
+			first := c.int(now)
+			if !strings.HasSuffix(cmd, "/PD") || (first-c.int(final))*(first*100-c.d.aircraft.Altitude) >= 0 {
+				return cmd
+			}
+			return fmt.Sprintf("%s%d", cmd, first)
+		}
+	}
+	p.command("descend|climb now [and] [maintain] [to] {altitude_fl} then descend|climb [at] [the] "+discretion+" [and] maintain {altitude_fl}",
+		afterReaching(0, 1)).in(categoryAltitude)
+	p.command("descend|climb now [and] maintain {altitude_fl} "+discretion+" after reaching {altitude_fl}",
+		afterReaching(1, 0)).in(categoryAltitude)
+
 	// VFR aircraft.
 	p.command("[maintain] [vfr] altitude [at] [your] discretion", func(c captured) string {
 		if c.d.aircraft.State != stateVFR && !c.said("vfr") {

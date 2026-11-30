@@ -152,6 +152,11 @@ func TestParseControlCommand(t *testing.T) {
 		{"C170", altitudeAssignment, altitude},
 		{"D20", altitudeAssignment, altitude},
 		{"A120", altitudeAssignment, altitude},
+		{"D20/PD", plainCommand, altitude},
+		{"C170/PD", plainCommand, altitude},
+		{"A20/PD", plainCommand, altitude},
+		{"D20/PD40", plainCommand, altitude},
+		{"D20/PD80", plainCommand, unable}, // 8,000 is not on the way down from 6,000
 		{"TC170", plainCommand, altitude},
 		{"TD20", plainCommand, altitude},
 		{"TA120", plainCommand, altitude},
@@ -334,6 +339,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"H120/D", "H120/DA", "L120/D", "R120/RD",
 		"S-0", "S+101", "S+250", "S-", "S-X", "TS+", "SPUBX",
 		"AROSLY/TO/X", "AROSLY/FCX", "A/TO",
+		"D20/PDX", "D20/PD0", "D20/PD-40", "C170/PD+80",
 		"DVS/LX", "DVS/R", "DVS/R22L/LS", "DVS/A100/A120", "DVS/X",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {

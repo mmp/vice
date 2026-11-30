@@ -802,6 +802,16 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>A120</code></td>
                   </tr>
                   <tr>
+                    <td><code>D<var>alt</var>/PD</code>, <code>C<var>alt</var>/PD</code>, <code>D<var>alt</var>/PD<var>alt2</var></code></td>
+                    <td>"Descend (or climb) at pilot's discretion, maintain (alt)". A descent waits until a 3 degree
+                      path down to the next altitude restriction on the route, or to the arrival airport within 200
+                      miles, reaches the aircraft, and then follows it. Without such a path, and in a climb, the
+                      aircraft goes at about 1,000 feet per minute. With <var>alt2</var>, the aircraft first climbs or
+                      descends promptly to <var>alt2</var>, as in "descend now and maintain FL240, pilot's
+                      discretion after reaching FL280".</td>
+                    <td><code>D60/PD</code>, <code>C350/PD</code>, <code>D240/PD280</code></td>
+                  </tr>
+                  <tr>
                     <td><code>ED</code>[<var>alt</var>]</td>
                     <td>Directs the aircraft to expedite the descent to its
                     assigned altitude. Optionally specify an altitude to expedite through
@@ -1495,6 +1505,14 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <tr><td>Say Altitude</td>
                   <td>
                     <i>Say altitude</i> / <i>Say flight level</i>
+                  </td>
+                </tr>
+                <tr><td>Pilot's Discretion</td>
+                  <td>
+                    <i>Descend at pilot's discretion, maintain (altitude)</i> / <i>Pilot's discretion, descend and maintain (altitude)</i> /
+                    <i>Climb and maintain (altitude) at pilot's discretion</i> /
+                    <i>Descend now to (altitude), then descend at pilot's discretion, maintain (altitude)</i> /
+                    <i>Descend now and maintain (altitude), pilot's discretion after reaching (altitude)</i>
                   </td>
                 </tr>
               </tbody>

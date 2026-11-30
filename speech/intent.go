@@ -150,6 +150,10 @@ type AltitudeIntent struct {
 	ThenSpeedType     SpeedType
 	FollowsSpeed      bool // a "then" altitude after a speed readback before it
 	CancelsApproach   bool // the altitude takes the aircraft off an approach approach
+	Discretion        bool // the climb or descent is at the pilot's discretion
+	// DiscretionAfter is the altitude to climb or descend to promptly,
+	// and from which the rest is at the pilot's discretion, if any.
+	DiscretionAfter *float32
 }
 
 func (a AltitudeIntent) Render(rt *RadioTransmission, r *rand.Rand) {
@@ -170,6 +174,20 @@ func (a AltitudeIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 			rt.Add("[after {fix} descend-and-maintain|after {fix} down to] {alt}", a.AfterFix, a.Altitude)
 		case AltitudeMaintain:
 			rt.Add("[after {fix} maintain|after {fix}] {alt}", a.AfterFix, a.Altitude)
+		}
+		return
+	}
+
+	if a.Discretion {
+		switch {
+		case a.DiscretionAfter != nil && a.Direction == AltitudeClimb:
+			rt.Add("[up to|climb to] {alt}, then pilot's discretion to {alt}", *a.DiscretionAfter, a.Altitude)
+		case a.DiscretionAfter != nil:
+			rt.Add("[down to|descend to] {alt}, then pilot's discretion to {alt}", *a.DiscretionAfter, a.Altitude)
+		case a.Direction == AltitudeClimb:
+			rt.Add("[climb at pilot's discretion, maintain|pilot's discretion up to] {alt}", a.Altitude)
+		default:
+			rt.Add("[descend at pilot's discretion, maintain|pilot's discretion down to] {alt}", a.Altitude)
 		}
 		return
 	}

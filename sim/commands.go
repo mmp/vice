@@ -28,6 +28,17 @@ func (s *Sim) AssignAltitude(tcw TCW, callsign av.ADSBCallsign, altitude int, af
 		})
 }
 
+// AssignAltitudeAtDiscretion assigns an altitude to climb or descend to at
+// the pilot's discretion, from after if it is non-zero and from the present
+// altitude otherwise. Altitudes are in feet.
+func (s *Sim) AssignAltitudeAtDiscretion(tcw TCW, callsign av.ADSBCallsign, altitude, after int,
+	delayReduction time.Duration) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.AssignAltitudeAtDiscretion(altitude, after, s.State.SimTime, delayReduction)
+		})
+}
+
 // AssignAltitudeBeforeClearance assigns an altitude given in the same
 // transmission as an approach clearance (nav.AssignAltitudeBeforeClearance).
 func (s *Sim) AssignAltitudeBeforeClearance(tcw TCW, callsign av.ADSBCallsign, altitude int,

@@ -526,6 +526,15 @@ func (ac *Aircraft) AssignAltitude(altitude int, afterSpeed bool, simTime Time, 
 	return ac.Nav.AssignAltitude(float32(altitude), afterSpeed, simTime.NavTime(), delayReduction)
 }
 
+func (ac *Aircraft) AssignAltitudeAtDiscretion(altitude, after int, simTime Time, delayReduction time.Duration) speech.CommandIntent {
+	var from *float32
+	if after != 0 {
+		f := float32(after)
+		from = &f
+	}
+	return ac.Nav.AssignAltitudeAtDiscretion(float32(altitude), from, simTime.NavTime(), delayReduction)
+}
+
 func (ac *Aircraft) AssignSpeed(sr *av.SpeedRestriction, afterAltitude bool, temp av.Temperature) speech.CommandIntent {
 	return ac.Nav.AssignSpeed(sr, afterAltitude, temp)
 }

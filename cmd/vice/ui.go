@@ -459,6 +459,7 @@ var primaryAcCommands = [][3]string{
 	{"*C_alt", `"Climb and maintain _alt_".`, "*C170*"},
 	{"*TC_alt", `"After reaching speed _kts_, climb and maintain _alt_", where _kts_ is a previously-assigned speed.`, "*TC170*"},
 	{"*D_alt", `"Descend and maintain _alt_".`, "*D20*"},
+	{"*D_alt*/PD[_alt2*]", `"Descend at pilot's discretion, maintain _alt_" [promptly to _alt2_ first]. Also *C* and *A*.`, "*D60/PD*, *D240/PD280*"},
 	{"*TD_alt", `"Descend and maintain _alt_ after reaching _kts_ knots", where _kts_ is a previously-assigned
 speed. (*TD* = 'then descend')`, "*TD20*"},
 	{"*S_kts", `"Reduce/increase speed to _kts_."

@@ -2484,3 +2484,97 @@ func TestMaintainVFRAtOrBelow(t *testing.T) {
 		t.Errorf("target altitude %.0f after altitude our discretion, want the cruise altitude, 5500", alt)
 	}
 }
+
+// TestDescendAtPilotsDiscretion verifies a descent at the pilot's
+// discretion with a path to plan to: the aircraft stays level until the 3
+// degree path down to the next restriction, 3,000 at LEFER, reaches it,
+// follows it, and levels at the assigned altitude above the restriction.
+func TestDescendAtPilotsDiscretion(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/star DETGY/star HAUPT/star LEFER/a3000/star ROSLY/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  11000,
+		InitialSpeed:     250,
+		AssignedAltitude: 11000,
+		OnSTAR:           true,
+	})
+	assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(5000, nil, f.simTime, 0))
+
+	f.StepUntil("descended to 5,000", func() bool {
+		fs := &f.nav.FlightState
+		d, _ := f.nav.routeDistanceToFix("LEFER")
+		path := 3000 + d*ftPerNMOnGlideslope
+		switch {
+		case fs.Altitude < 4950:
+			t.Fatalf("descended to %.0f, below the assigned 5,000", fs.Altitude)
+		case path > fs.Altitude+300 && fs.AltitudeRate < -100:
+			t.Fatalf("descending at %.0f ft, below the path at %.0f", fs.Altitude, path)
+		case path < fs.Altitude-1000:
+			t.Fatalf("level at %.0f ft, %.0f ft above the path", fs.Altitude, fs.Altitude-path)
+		}
+		return math.Abs(fs.Altitude-5000) < 50
+	})
+}
+
+// TestDescendAtPilotsDiscretionAfterReaching verifies "descend now and
+// maintain 5,000, pilot's discretion after reaching 9,000": the descent to
+// 9,000 starts at once, and the rest waits for the path.
+func TestDescendAtPilotsDiscretionAfterReaching(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/star DETGY/star HAUPT/star LEFER/a3000/star ROSLY/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  11000,
+		InitialSpeed:     250,
+		AssignedAltitude: 11000,
+		OnSTAR:           true,
+	})
+	after := float32(9000)
+	assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(5000, &after, f.simTime, 0))
+	f.StepUntil("reached 9,000", func() bool { return math.Abs(f.nav.FlightState.Altitude-9000) < 50 })
+	if d, _ := f.nav.routeDistanceToFix("LEFER"); 3000+d*ftPerNMOnGlideslope < 9000 {
+		t.Fatalf("the path to LEFER is already below 9,000 at %.1f nm, which does not test the wait", d)
+	}
+	f.Step(30)
+	if f.nav.FlightState.AltitudeRate < -100 {
+		t.Errorf("descending below 9,000 at %.0f ft/min while above the path", f.nav.FlightState.AltitudeRate)
+	}
+
+	f.nav.FlightState.Altitude = 6000
+	if intent := f.nav.AssignAltitudeAtDiscretion(5000, &after, f.simTime, 0); !unable(intent) {
+		t.Errorf("discretion after 9,000 from 6,000: got %v, want unable", intent)
+	}
+}
+
+// TestPilotsDiscretionWithoutPath verifies that a descent at the pilot's
+// discretion with nothing to plan to, and a climb, go at a reduced rate.
+func TestPilotsDiscretionWithoutPath(t *testing.T) {
+	for _, test := range []struct {
+		name          string
+		from, to, out float32
+	}{
+		{"descent", 15000, 9000, -discretionRate},
+		{"climb", 9000, 15000, discretionRate},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			// The destination is too far away to plan a descent to.
+			f := NewArrivalFlight(t, ArrivalConfig{
+				Waypoints:        "SAJUL DETGY HAUPT",
+				DepartureAirport: "KMCO",
+				ArrivalAirport:   "KLAX",
+				AircraftType:     "A320",
+				InitialAltitude:  test.from,
+				InitialSpeed:     280,
+				AssignedAltitude: test.from,
+			})
+			assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(test.to, nil, f.simTime, 0))
+			f.Step(60)
+			if rate := f.nav.FlightState.AltitudeRate; math.Abs(rate-test.out) > 100 {
+				t.Errorf("rate %.0f ft/min, want about %.0f", rate, test.out)
+			}
+		})
+	}
+}

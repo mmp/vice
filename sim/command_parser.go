@@ -832,6 +832,21 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 		}
 		return s.AssignAltitude(tcw, callsign, alt, false, delayReduction)
 	}
+	if assignment, after, ok := strings.Cut(command, "/PD"); ok && isAltitudeAssignment(assignment) {
+		alt, err := assignedAltitude(assignment)
+		if err != nil {
+			return nil, err
+		}
+		var from int
+		if after != "" {
+			hundreds, err := parseNumber(after)
+			if err != nil || hundreds < 1 || hundreds > 600 {
+				return nil, ErrInvalidCommandSyntax
+			}
+			from = 100 * hundreds
+		}
+		return s.AssignAltitudeAtDiscretion(tcw, callsign, alt, from, delayReduction)
+	}
 
 	switch command[0] {
 	case 'A':
