@@ -179,15 +179,22 @@ func (a AltitudeIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	}
 
 	if a.Discretion {
+		then := ""
+		if a.FollowsSpeed {
+			then = "then "
+		}
 		switch {
 		case a.DiscretionAfter != nil && a.Direction == AltitudeClimb:
-			rt.Add("[up to|climb to] {alt}, then pilot's discretion to {alt}", *a.DiscretionAfter, a.Altitude)
+			rt.Add(then+"[up to|climb to] {alt}, then pilot's discretion to {alt}", *a.DiscretionAfter, a.Altitude)
 		case a.DiscretionAfter != nil:
-			rt.Add("[down to|descend to] {alt}, then pilot's discretion to {alt}", *a.DiscretionAfter, a.Altitude)
+			rt.Add(then+"[down to|descend to] {alt}, then pilot's discretion to {alt}", *a.DiscretionAfter, a.Altitude)
 		case a.Direction == AltitudeClimb:
-			rt.Add("[climb at pilot's discretion, maintain|pilot's discretion up to] {alt}", a.Altitude)
+			rt.Add(then+"[climb at pilot's discretion, maintain|pilot's discretion up to] {alt}", a.Altitude)
 		default:
-			rt.Add("[descend at pilot's discretion, maintain|pilot's discretion down to] {alt}", a.Altitude)
+			rt.Add(then+"[descend at pilot's discretion, maintain|pilot's discretion down to] {alt}", a.Altitude)
+		}
+		if a.AfterSpeed != nil {
+			rt.Add("[once we're|] at {airspeed}", *a.AfterSpeed)
 		}
 		return
 	}

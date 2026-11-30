@@ -157,7 +157,8 @@ func (nav *Nav) AssignSpeed(sr *av.SpeedRestriction, afterAltitude bool, temp av
 	if nav.Altitude.Assigned != nil && *nav.Altitude.Assigned != nav.FlightState.Altitude &&
 		math.Abs(spd.IAS(nav.FlightState.Altitude)-nav.FlightState.IAS) > 20 {
 		alt := *nav.Altitude.Assigned
-		nav.Altitude = Altitude{AfterSpeed: &AltitudeAfterSpeed{Altitude: alt, Speed: spd, Rate: nav.Altitude.Rate}}
+		nav.Altitude = Altitude{AfterSpeed: &AltitudeAfterSpeed{Altitude: alt, Speed: spd, Rate: nav.Altitude.Rate,
+			Discretion: nav.Altitude.Discretion}}
 	}
 	nav.setIssuedSpeed(Speed{Assigned: sr})
 	return speech.SpeedIntent{Speed: spd, Type: nav.speedChangeType(spd)}

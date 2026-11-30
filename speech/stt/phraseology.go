@@ -385,9 +385,9 @@ func (p *phraseology) defineAltitudeRules() {
 		return cmd + "/PD"
 	}
 	pd := func(c captured) string { return atDiscretion(c, c.int(0)) }
-	p.command("descend|descending|climb|climbing [at] [the] "+discretion+" [and] maintain {altitude_fl}", pd).in(categoryAltitude)
-	p.command("[at] [the] "+discretion+" descend|climb [and] maintain {altitude_fl}", pd).in(categoryAltitude)
-	p.command("descend|climb [and] maintain {altitude_fl} [at] [the] "+discretion, pd).in(categoryAltitude)
+	p.command("descend|descending|climb|climbing [at] [the] "+discretion+" [and] maintain {altitude_fl}", pd).in(categoryAltitude).then()
+	p.command("[at] [the] "+discretion+" descend|climb [and] maintain {altitude_fl}", pd).in(categoryAltitude).then()
+	p.command("descend|climb [and] maintain {altitude_fl} [at] [the] "+discretion, pd).in(categoryAltitude).then()
 	// Promptly to the first altitude and from there at the pilot's
 	// discretion: "descend now to flight level two eight zero, then
 	// descend at pilot's discretion, maintain flight level two four zero".
@@ -402,9 +402,9 @@ func (p *phraseology) defineAltitudeRules() {
 		}
 	}
 	p.command("descend|climb now [and] [maintain] [to] {altitude_fl} then descend|climb [at] [the] "+discretion+" [and] maintain {altitude_fl}",
-		afterReaching(0, 1)).in(categoryAltitude)
+		afterReaching(0, 1)).in(categoryAltitude).then()
 	p.command("descend|climb now [and] maintain {altitude_fl} "+discretion+" after reaching {altitude_fl}",
-		afterReaching(1, 0)).in(categoryAltitude)
+		afterReaching(1, 0)).in(categoryAltitude).then()
 
 	// VFR aircraft.
 	p.command("[maintain] [vfr] altitude [is] [at] [your] discretion", func(c captured) string {

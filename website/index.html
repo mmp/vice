@@ -808,8 +808,10 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                       miles, reaches the aircraft, and then follows it. Without such a path, and in a climb, the
                       aircraft goes at about 1,000 feet per minute. With <var>alt2</var>, the aircraft first climbs or
                       descends promptly to <var>alt2</var>, as in "descend now and maintain FL240, pilot's
-                      discretion after reaching FL280".</td>
-                    <td><code>D60/PD</code>, <code>C350/PD</code>, <code>D240/PD280</code></td>
+                      discretion after reaching FL280". With a <code>T</code> ahead of it, as in
+                      <code>TD60/PD</code>, the climb or descent waits until the aircraft finishes a
+                      controller-specified speed change, as with <code>TD</code>.</td>
+                    <td><code>D60/PD</code>, <code>C350/PD</code>, <code>D240/PD280</code>, <code>TD60/PD</code></td>
                   </tr>
                   <tr>
                     <td><code>ED</code>[<var>alt</var>]</td>

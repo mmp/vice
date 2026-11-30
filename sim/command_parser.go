@@ -837,7 +837,10 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 		}
 		return s.AssignAltitude(tcw, callsign, alt, false, delayReduction)
 	}
-	if assignment, after, ok := strings.Cut(command, "/PD"); ok && isAltitudeAssignment(assignment) {
+	// A T ahead of it says that the altitude follows the speed before it
+	// in the transmission: TD60/PD.
+	pd, afterSpeed := strings.CutPrefix(command, "T")
+	if assignment, after, ok := strings.Cut(pd, "/PD"); ok && isAltitudeAssignment(assignment) {
 		alt, err := assignedAltitude(assignment)
 		if err != nil {
 			return nil, err
@@ -850,7 +853,7 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			}
 			from = 100 * hundreds
 		}
-		return s.AssignAltitudeAtDiscretion(tcw, callsign, alt, from, delayReduction)
+		return s.AssignAltitudeAtDiscretion(tcw, callsign, alt, from, afterSpeed, delayReduction)
 	}
 
 	switch command[0] {

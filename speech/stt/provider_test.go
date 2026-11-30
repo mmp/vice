@@ -5901,3 +5901,28 @@ func TestAtFixInstructions(t *testing.T) {
 		}
 	}
 }
+
+// TestPilotsDiscretion covers climbs and descents at the pilot's
+// discretion (AIM 4-4-10c), including one that follows a speed.
+func TestPilotsDiscretion(t *testing.T) {
+	aircraft := map[string]Aircraft{
+		"American 870": {Callsign: "AAL870", State: "arrival", Altitude: 30000},
+	}
+	tests := []struct{ name, transcript, expected string }{
+		{"descend at discretion", "American 870 descend at pilot's discretion maintain one one thousand", "AAL870 D110/PD"},
+		{"discretion first", "American 870 at pilot's discretion descend and maintain one one thousand", "AAL870 D110/PD"},
+		{"discretion last", "American 870 descend and maintain one one thousand at pilot's discretion", "AAL870 D110/PD"},
+		{"after reaching", "American 870 descend now and maintain flight level two four zero pilot's discretion after reaching flight level two eight zero",
+			"AAL870 D240/PD280"},
+		{"then after a speed", "American 870 reduce speed to two one zero then descend at pilot's discretion maintain one one thousand",
+			"AAL870 S210 TD110/PD"},
+	}
+	provider := NewTranscriber(nil)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got, _ := provider.DecodeTranscript(aircraft, tt.transcript, ""); got != tt.expected {
+				t.Errorf("%q: got %q, want %q", tt.transcript, got, tt.expected)
+			}
+		})
+	}
+}

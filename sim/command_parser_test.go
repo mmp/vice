@@ -157,6 +157,8 @@ func TestParseControlCommand(t *testing.T) {
 		{"A20/PD", plainCommand, altitude},
 		{"D20/PD40", plainCommand, altitude},
 		{"D20/PD80", plainCommand, unable}, // 8,000 is not on the way down from 6,000
+		{"TD20/PD", plainCommand, altitude},
+		{"TD20/PD40", plainCommand, altitude},
 		{"TC170", plainCommand, altitude},
 		{"TD20", plainCommand, altitude},
 		{"TA120", plainCommand, altitude},

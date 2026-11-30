@@ -2500,7 +2500,7 @@ func TestDescendAtPilotsDiscretion(t *testing.T) {
 		AssignedAltitude: 11000,
 		OnSTAR:           true,
 	})
-	assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(5000, nil, f.simTime, 0))
+	assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(5000, nil, false, f.simTime, 0))
 
 	f.StepUntil("descended to 5,000", func() bool {
 		fs := &f.nav.FlightState
@@ -2533,7 +2533,7 @@ func TestDescendAtPilotsDiscretionAfterReaching(t *testing.T) {
 		OnSTAR:           true,
 	})
 	after := float32(9000)
-	assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(5000, &after, f.simTime, 0))
+	assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(5000, &after, false, f.simTime, 0))
 	f.StepUntil("reached 9,000", func() bool { return math.Abs(f.nav.FlightState.Altitude-9000) < 50 })
 	if d, _ := f.nav.routeDistanceToFix("LEFER"); 3000+d*ftPerNMOnGlideslope < 9000 {
 		t.Fatalf("the path to LEFER is already below 9,000 at %.1f nm, which does not test the wait", d)
@@ -2544,7 +2544,7 @@ func TestDescendAtPilotsDiscretionAfterReaching(t *testing.T) {
 	}
 
 	f.nav.FlightState.Altitude = 6000
-	if intent := f.nav.AssignAltitudeAtDiscretion(5000, &after, f.simTime, 0); !unable(intent) {
+	if intent := f.nav.AssignAltitudeAtDiscretion(5000, &after, false, f.simTime, 0); !unable(intent) {
 		t.Errorf("discretion after 9,000 from 6,000: got %v, want unable", intent)
 	}
 }
@@ -2570,11 +2570,102 @@ func TestPilotsDiscretionWithoutPath(t *testing.T) {
 				InitialSpeed:     280,
 				AssignedAltitude: test.from,
 			})
-			assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(test.to, nil, f.simTime, 0))
+			assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(test.to, nil, false, f.simTime, 0))
 			f.Step(60)
 			if rate := f.nav.FlightState.AltitudeRate; math.Abs(rate-test.out) > 100 {
 				t.Errorf("rate %.0f ft/min, want about %.0f", rate, test.out)
 			}
 		})
 	}
+}
+
+// discretionFlight returns an aircraft level at 11,000 at 250 knots on a
+// STAR whose next restriction, 3,000 at LEFER, is far enough away that a
+// descent to 5,000 at the pilot's discretion waits for the path to it.
+func discretionFlight(t *testing.T) *FlightTest {
+	return NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/star DETGY/star HAUPT/star LEFER/a3000/star ROSLY/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  11000,
+		InitialSpeed:     250,
+		AssignedAltitude: 11000,
+		OnSTAR:           true,
+	})
+}
+
+// TestPilotsDiscretionClimbLevelsOff verifies that an aircraft stays at the
+// altitude it climbed to at the pilot's discretion.
+func TestPilotsDiscretionClimbLevelsOff(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL DETGY HAUPT",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KLAX",
+		AircraftType:     "A320",
+		InitialAltitude:  11000,
+		InitialSpeed:     280,
+		AssignedAltitude: 11000,
+	})
+	assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(15000, nil, false, f.simTime, 0))
+	f.StepUntil("climbed to 15,000", func() bool { return f.nav.FlightState.Altitude == 15000 })
+	for range 120 {
+		f.Step(1)
+		if fs := f.nav.FlightState; fs.Altitude != 15000 || fs.AltitudeRate != 0 {
+			t.Fatalf("at %.0f, %.0f ft/min after the climb to 15,000", fs.Altitude, fs.AltitudeRate)
+		}
+	}
+}
+
+// TestPilotsDiscretionAfterSpeedChange verifies that a descent at the
+// pilot's discretion that waits on a speed change still waits for the path
+// once the speed change is done, whether the speed was assigned before the
+// descent, with "then", or after it.
+func TestPilotsDiscretionAfterSpeedChange(t *testing.T) {
+	for _, test := range []struct {
+		name   string
+		assign func(t *testing.T, f *FlightTest)
+	}{
+		{"speed then descent", func(t *testing.T, f *FlightTest) {
+			f.AssignSpeed(200)
+			assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(5000, nil, true, f.simTime, 0))
+		}},
+		{"descent then speed", func(t *testing.T, f *FlightTest) {
+			assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(5000, nil, false, f.simTime, 0))
+			f.AssignSpeed(200)
+		}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			f := discretionFlight(t)
+			test.assign(t, f)
+			if a := f.nav.Altitude.AfterSpeed; a == nil || a.Discretion == nil {
+				t.Fatalf("got altitude after speed %+v, want one at the pilot's discretion", a)
+			}
+			f.StepUntil("slowed to 200 and took the altitude", func() bool {
+				return f.nav.Altitude.AfterSpeed == nil && f.nav.Altitude.ActivateAt.IsZero()
+			})
+			if f.nav.Altitude.Discretion == nil {
+				t.Fatalf("the descent after the speed change is not at the pilot's discretion")
+			}
+			f.Step(30)
+			if rate := f.nav.FlightState.AltitudeRate; rate < -100 {
+				t.Errorf("descending at %.0f ft/min while above the path", rate)
+			}
+		})
+	}
+}
+
+// TestExpediteOverridesPilotsDiscretion verifies that an aircraft waiting
+// to descend at the pilot's discretion descends at once when told to
+// expedite.
+func TestExpediteOverridesPilotsDiscretion(t *testing.T) {
+	f := discretionFlight(t)
+	assertNotUnable(t, f.nav.AssignAltitudeAtDiscretion(5000, nil, false, f.simTime, 0))
+	f.StepUntil("took the altitude", func() bool { return f.nav.Altitude.ActivateAt.IsZero() })
+	assertNotUnable(t, f.nav.ExpediteDescent())
+	f.Step(30)
+	if f.nav.Altitude.Rate != RateExpedite {
+		t.Errorf("rate qualifier %v, want expedite", f.nav.Altitude.Rate)
+	}
+	f.AssertDescending()
 }
