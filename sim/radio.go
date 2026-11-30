@@ -550,8 +550,8 @@ func (s *Sim) enqueueControllerContact(ac *Aircraft, tcp TCP, fromPos ControlPos
 		return
 	}
 
-	// Aircraft will switch frequency (2-4 sec), then listen before transmitting (3-6 sec).
-	switchDelay := s.Rand.DurationRange(2*time.Second, 5*time.Second)
+	// Aircraft will switch frequency, then listen before transmitting (3-6 sec).
+	switchDelay := s.frequencySwitchDelay()
 	listenDelay := s.Rand.DurationRange(3*time.Second, 7*time.Second)
 	s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, FutureFrequencyChange{
 		ADSBCallsign: ac.ADSBCallsign,
@@ -566,6 +566,12 @@ func (s *Sim) enqueueControllerContact(ac *Aircraft, tcp TCP, fromPos ControlPos
 		Type:         ac.checkInTransmissionType(),
 		ATIS:         s.atisToReport(ac, tcp, fromPos),
 	})
+}
+
+// frequencySwitchDelay returns how long a pilot takes to change frequency
+// after reading back the instruction to.
+func (s *Sim) frequencySwitchDelay() time.Duration {
+	return s.Rand.DurationRange(2*time.Second, 5*time.Second)
 }
 
 // callForRadarIdentification has the pilot of an aircraft whose flight plan

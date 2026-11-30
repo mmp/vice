@@ -859,9 +859,13 @@ func (s *Sim) RadarServicesTerminated(tcw TCW, callsign av.ADSBCallsign, delayRe
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			s.enqueueTransponderChange(ac.ADSBCallsign, 0o1200, ac.Mode, delayReduction)
 
-			// Leave our frequency
+			// The pilot leaves the frequency once they have read back, as
+			// they do in a handoff.
 			s.cancelFutureFrequencyChange(ac.ADSBCallsign)
-			s.setControllerFrequency(ac, "")
+			s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, FutureFrequencyChange{
+				ADSBCallsign: ac.ADSBCallsign,
+				Time:         s.State.SimTime.Add(max(s.frequencySwitchDelay()-delayReduction, 0)),
+			})
 
 			return speech.ContactIntent{
 				Type: speech.ContactRadarTerminated,

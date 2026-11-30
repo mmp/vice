@@ -287,6 +287,11 @@ func (s *Sim) rollbackLastCommand(tcw TCW) error {
 
 	ac.Nav.RestoreSnapshot(last.NavSnapshot)
 	ac.ReportedATIS = last.ReportedATIS
+	// A pilot told "radar service terminated" who has not yet left the
+	// frequency stays on it.
+	s.FutureFrequencyChanges = slices.DeleteFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
+		return fc.ADSBCallsign == ac.ADSBCallsign && fc.TCP == ""
+	})
 	ac.ContactAtFix = last.ContactAtFix
 	for i := last.Transmissions; i < len(ac.ControlTransmissions); i++ {
 		ac.ControlTransmissions[i].RolledBack = true

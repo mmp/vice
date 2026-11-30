@@ -143,6 +143,10 @@ func TestCorrectionFrequencyTransfer(t *testing.T) {
 				if _, err := s.RadarServicesTerminated(E2ETCW(), ac.ADSBCallsign, 0); err != nil {
 					t.Fatal(err)
 				}
+				// The pilot leaves the frequency a few seconds after the
+				// readback.
+				s.State.SimTime = s.State.SimTime.Add(10 * time.Second)
+				s.processFutureFrequencyChanges()
 			}
 
 			res := s.RunAircraftControlCommands(E2ETCW(), "UAL123", "CORRECTION L020", 0, 0, "")
@@ -167,6 +171,32 @@ func TestCorrectionFrequencyTransfer(t *testing.T) {
 			runCorrectionCommand(t, s, E2ETCW(), "UAL123", "ROLLBACK")
 			assertHeading(t, s, "UAL123", 10)
 		})
+	}
+}
+
+// TestRadarServiceTerminatedLeavesShortly checks that a pilot told "radar
+// service terminated" stays on the frequency for a few seconds after the
+// readback, and that a correction in that time keeps them on it.
+func TestRadarServiceTerminatedLeavesShortly(t *testing.T) {
+	s := makeCorrectionSim()
+	ac := s.Aircraft["UAL123"]
+	frequency := ac.ControllerFrequency
+	runCorrectionCommand(t, s, E2ETCW(), ac.ADSBCallsign, "RST")
+	if ac.ControllerFrequency != frequency {
+		t.Fatalf("left the frequency for %q at once", ac.ControllerFrequency)
+	}
+	runCorrectionCommand(t, s, E2ETCW(), ac.ADSBCallsign, "ROLLBACK")
+	s.State.SimTime = s.State.SimTime.Add(10 * time.Second)
+	s.processFutureFrequencyChanges()
+	if ac.ControllerFrequency != frequency {
+		t.Errorf("left the frequency for %q after the correction", ac.ControllerFrequency)
+	}
+
+	runCorrectionCommand(t, s, E2ETCW(), ac.ADSBCallsign, "RST")
+	s.State.SimTime = s.State.SimTime.Add(10 * time.Second)
+	s.processFutureFrequencyChanges()
+	if ac.ControllerFrequency != "" {
+		t.Errorf("still on %q 10 seconds after radar service terminated", ac.ControllerFrequency)
 	}
 }
 
