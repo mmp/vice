@@ -63,25 +63,31 @@ const (
 // controllerRadioName is the user's controller radio name; it is not
 // used.
 func (t *Transcriber) DecodeTranscript(aircraft map[string]Aircraft, transcript string, controllerRadioName string) (string, error) {
-	out, _ := t.decode(aircraft, transcript)
-	return out, nil
+	return t.Decode(aircraft, transcript).Decoded, nil
+}
+
+// Decode is DecodeTranscript, with the phraseology rules that the output
+// came from.
+func (t *Transcriber) Decode(aircraft map[string]Aircraft, transcript string) Attempt {
+	a, _ := t.decode(aircraft, transcript)
+	return a
 }
 
 // decode is DecodeTranscript; settled is as for decodeTransmission.
-func (t *Transcriber) decode(aircraft map[string]Aircraft, transcript string) (out string, settled bool) {
+func (t *Transcriber) decode(aircraft map[string]Aircraft, transcript string) (a Attempt, settled bool) {
 	start := time.Now()
 	logLocalStt("=== DecodeTranscript START ===")
 	logLocalStt("input transcript: %q", transcript)
 
 	tokens := tokenize(transcript)
-	out, settled = decodeTransmission(aircraft, tokens)
-	out = markUrgent(out, tokens)
+	a, settled = decodeTransmission(aircraft, tokens)
+	a.Transcript, a.Decoded = transcript, markUrgent(a.Decoded, tokens)
 
-	logLocalStt("=== DecodeTranscript END: %q (time=%s) ===", out, time.Since(start))
+	logLocalStt("=== DecodeTranscript END: %q (time=%s) ===", a.Decoded, time.Since(start))
 	if t.lg != nil {
-		t.lg.Infof("local STT: %q -> %q (time=%s)", transcript, out, time.Since(start))
+		t.lg.Infof("local STT: %q -> %q (time=%s)", transcript, a.Decoded, time.Since(start))
 	}
-	return out, settled
+	return a, settled
 }
 
 // Inconclusive reports whether the decoder's output for a transmission
@@ -97,6 +103,9 @@ func Inconclusive(decoded string) bool {
 type Attempt struct {
 	Transcript string
 	Decoded    string
+	// Rules are the templates of the phraseology rules that the
+	// instructions in Decoded matched, each once.
+	Rules []string
 }
 
 // RetryDecode is what DecodeWithRetry made of a transmission.
@@ -121,18 +130,16 @@ type RetryDecode struct {
 func (t *Transcriber) DecodeWithRetry(aircraft map[string]Aircraft, transcript string, controllerRadioName string,
 	retranscribe func() (string, error)) (RetryDecode, error) {
 	conclusive := func(out string, settled bool) bool { return !Inconclusive(out) || out == "" && settled }
-	first := Attempt{Transcript: transcript}
-	var settled bool
-	if first.Decoded, settled = t.decode(aircraft, transcript); conclusive(first.Decoded, settled) {
+	first, settled := t.decode(aircraft, transcript)
+	if conclusive(first.Decoded, settled) {
 		return RetryDecode{Attempt: first}, nil
 	}
 
-	second := Attempt{}
-	var err error
-	if second.Transcript, err = retranscribe(); err != nil {
+	text, err := retranscribe()
+	if err != nil {
 		return RetryDecode{Attempt: first}, fmt.Errorf("second transcript: %w", err)
 	}
-	second.Decoded, settled = t.decode(aircraft, second.Transcript)
+	second, settled := t.decode(aircraft, text)
 
 	d := RetryDecode{Attempt: first, Retried: true, Discarded: second}
 	if conclusive(second.Decoded, settled) || first.Decoded == "" && second.Decoded != "" {
@@ -180,6 +187,7 @@ func (t *Transcriber) GetUsageStats() string {
 type instructions struct {
 	commands []string
 	kinds    map[ruleKind]bool
+	rules    []string // the templates of the rules that matched, each once
 	evidence float32
 	// understood is true if any of the words were read as part of the
 	// phraseology, whether or not they gave the pilot something to do.
@@ -198,9 +206,12 @@ func readInstructions(tokens []token, start int, ac *Aircraft) instructions {
 	d.splitCrossings()
 	in := d.interpret(p.rules, start)
 	cmds, kinds := d.commands(in)
+	var rules []string
 	for _, s := range in.segments {
 		logLocalStt("  [%d,%d) %q -> %v (evidence %.2f)", s.start, s.end, s.rule.template, s.commands, s.evidence)
+		rules = append(rules, s.rule.template)
 	}
+	slices.Sort(rules)
 	// Words that only act on other instructions say nothing themselves.
 	understood := false
 	for kind := range kinds {
@@ -216,8 +227,8 @@ func readInstructions(tokens []token, start int, ac *Aircraft) instructions {
 		}
 		explained = explained && !d.unexplained(s.end, next)
 	}
-	return instructions{commands: compose(cmds, ac), kinds: kinds, evidence: in.evidence, understood: understood,
-		explained: explained}
+	return instructions{commands: compose(cmds, ac), kinds: kinds, rules: slices.Compact(rules), evidence: in.evidence,
+		understood: understood, explained: explained}
 }
 
 // splitCrossings rewrites each word after the callsign that the
@@ -289,11 +300,12 @@ func lastAddressed(addressees []addressee) *addressee {
 	return nil
 }
 
-// decodeTransmission decodes the tokens of one transmission.
-// The second result, settled, is true when the output is silence because
-// the words were understood and ask nothing of the pilot ("Boston Center,
-// good evening"), rather than because they were not understood.
-func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out string, settled bool) {
+// decodeTransmission decodes the tokens of one transmission. The Attempt
+// has the output and its rules but not the transcript. The second result,
+// settled, is true when the output is silence because the words were
+// understood and ask nothing of the pilot ("Boston Center, good evening"),
+// rather than because they were not understood.
+func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt, settled bool) {
 	// "Break, break" separates messages to different aircraft. Only one
 	// response is possible; decode the message the controller ended with.
 	for i := len(tokens) - 2; i >= 0; i-- {
@@ -304,7 +316,7 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 	}
 	logLocalStt("tokens: %v", tokenTexts(tokens))
 	if len(tokens) == 0 || len(aircraft) == 0 {
-		return "", false
+		return Attempt{}, false
 	}
 
 	addressees := makeAddressees(aircraft)
@@ -335,7 +347,7 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 		// "That was not for you" retracts the previous transmission.
 		tokens = tokens[i+3:]
 		if lead(tokens) < 0 {
-			return rollback(nil), true
+			return Attempt{Decoded: rollback(nil)}, true
 		}
 		correction = true
 	}
@@ -354,25 +366,27 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 			d := newDecoding(thePhraseology(), rest[j:], nil)
 			ms := d.matchCallsigns(addressees)
 			if len(ms) == 0 {
-				return rollback(nil), true
+				return Attempt{Decoded: rollback(nil)}, true
 			}
 			m := ms[0]
 			r := readInstructions(rest[j:], m.end, &m.addressee.aircraft)
 			if len(r.commands) == 0 {
-				return rollback(m.addressee), true
+				return Attempt{Decoded: rollback(m.addressee), Rules: r.rules}, true
 			}
-			return m.addressee.aircraft.Callsign + " " + correctionCommand + " " + strings.Join(r.commands, " "), true
+			out := m.addressee.aircraft.Callsign + " " + correctionCommand + " " + strings.Join(r.commands, " ")
+			return Attempt{Decoded: out, Rules: r.rules}, true
 		}
 		unaddressed = true
 		tokens = rest
 	}
 	if lead(tokens) < 0 {
-		return "", false
+		return Attempt{}, false
 	}
 	// answer is the response for a callsign and what was made of the
 	// words after it.
-	answer := func(c callsignMatch, r instructions, correction bool) (string, bool) {
-		return assemble(c, r, correction), r.understood && r.explained && len(r.commands) == 0
+	answer := func(c callsignMatch, r instructions, correction bool) (Attempt, bool) {
+		return Attempt{Decoded: assemble(c, r, correction), Rules: r.rules},
+			r.understood && r.explained && len(r.commands) == 0
 	}
 
 	// The callsign comes first, and it alone decides which aircraft is
@@ -388,7 +402,7 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 	// "correction" in rest, if there is one: the controller started over.
 	// immediate says that rest follows a callsign, so that a "correction"
 	// at its start corrects that callsign.
-	restart := func(rest []token, immediate bool) (out string, settled, ok bool) {
+	restart := func(rest []token, immediate bool) (a Attempt, settled, ok bool) {
 		for i, tok := range rest {
 			if tok.text != "correction" || i+1 >= len(rest) {
 				continue
@@ -396,11 +410,11 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 			sub := newDecoding(thePhraseology(), rest[i+1:], nil)
 			if ms := sub.matchCallsigns(addressees); len(ms) > 0 && ms[0].start == 0 &&
 				(ms[0].certain() || immediate && i == 0 && ms[0].ident == 1) {
-				out, settled := decodeTransmission(aircraft, rest[i+1:])
-				return out, settled, true
+				a, settled := decodeTransmission(aircraft, rest[i+1:])
+				return a, settled, true
 			}
 		}
-		return "", false, false
+		return Attempt{}, false, false
 	}
 
 	candidates := d.matchCallsigns(addressees)
@@ -410,16 +424,16 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 		// misrecognition.
 		if asksForCallsign(tokens) {
 			if i := slices.IndexFunc(addressees, func(a addressee) bool { return a.aircraft.LastHeard }); i >= 0 {
-				return addressees[i].aircraft.Callsign + " CALLSIGN", true
+				return Attempt{Decoded: addressees[i].aircraft.Callsign + " CALLSIGN"}, true
 			}
-			return "", true
+			return Attempt{}, true
 		}
 		if (correction || unaddressed) && last != nil {
 			c := callsignMatch{addressee: last, name: 1, ident: 1}
 			return answer(c, readInstructions(tokens, 0, &last.aircraft), true)
 		}
-		out, settled, _ := restart(tokens, false)
-		return out, settled
+		a, settled, _ := restart(tokens, false)
+		return a, settled
 	}
 
 	// The same callsign can be read as ending at different words, when
@@ -447,15 +461,15 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 	// After the callsign, "correction" and another callsign starts the
 	// transmission over, and "not for you" withdraws it from this aircraft.
 	rest := tokens[best.end:]
-	if out, settled, ok := restart(rest, true); ok {
-		return out, settled
+	if a, settled, ok := restart(rest, true); ok {
+		return a, settled
 	}
 	if i := indexPhrase(rest, 4, "not", "for", "you"); i >= 0 {
 		rest = rest[i+3:]
 		sub := newDecoding(thePhraseology(), rest, nil)
 		ms := sub.matchCallsigns(addressees)
 		if len(ms) == 0 {
-			return best.addressee.aircraft.Callsign + " " + rollbackCommand, true
+			return Attempt{Decoded: best.addressee.aircraft.Callsign + " " + rollbackCommand}, true
 		}
 		return answer(ms[0], readInstructions(rest, ms[0].end, &ms[0].addressee.aircraft), true)
 	}

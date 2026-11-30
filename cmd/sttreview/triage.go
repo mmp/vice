@@ -17,24 +17,30 @@ import (
 	"github.com/mmp/vice/speech/stt"
 )
 
-// How much each signal adds to a transmission's score.
+// How much each signal adds to a transmission's score. Each of the first
+// four outweighs all of the signals after it together, so that the list
+// orders the transmissions by their strongest signal first.
 const (
-	scoreRepeat       = 4 // repeated soon after with a different decode
-	scoreModelsAgree  = 4 // the models agree on a different command
-	scoreModelsDiffer = 2 // the models do not agree on a command
-	scoreChanged      = 2 // the current decoder differs from vice's decode at the time
-	scoreCheck        = 1 // per failed transcript check, up to maxCheckScore
+	scoreRareRule     = 64 // a decode uses a phraseology rule that few labels use
+	scoreRepeat       = 32 // repeated soon after with a different decode
+	scoreModelsAgree  = 16 // the models agree on a different command
+	scoreModelsDiffer = 8  // the models do not agree on a command
+	scoreChanged      = 4  // the current decoder differs from vice's decode at the time
+	scoreCheck        = 1  // per failed transcript check, up to maxCheckScore
 	maxCheckScore     = 2
-	scoreRare         = 1 // a decode has a command of a shape that few labels have
+	scoreRareShape    = 1 // a decode has a command of a shape that few labels have
 )
 
-// A command's shape is rare if fewer than rareLabels labels have it (see
-// commandShape). A transmission with one is worth a label even if it was
-// decoded right, so that the labels cover what controllers say rarely.
+// A phraseology rule or a command's shape (see commandShape) is rare if
+// fewer than rareLabels labels have it. A transmission with one is worth a
+// label even if it was decoded right, so that the labels cover what
+// controllers say rarely. A label counts for a rule only if the decoder
+// gets it right, since only then does its test guard the rule.
 const rareLabels = 3
 
 // A repeat is the next transmission in the same session if it goes to the
-// same callsign within repeatWindow.
+// same callsign within repeatWindow and says again what the first was
+// about (see restates).
 const repeatWindow = 15 * time.Second
 
 // item is a reported transmission and what the triage made of it.
@@ -44,6 +50,7 @@ type item struct {
 	time     time.Time
 	current  string // the current decoder's output for the transcript that vice used
 	models   []modelDecode
+	rules    []string // the phraseology rules that the current decode and the models' decodes use
 
 	// answer is the answer that the reviewer starts with: the decode of
 	// the shipped model's transcript, or the current decode if there is
@@ -107,9 +114,9 @@ func inParallel(n int, decodes *decodeCache, f func(d decoder, i int)) {
 
 // rank returns the decoded transmissions that are not reviewed in the order
 // to review them: those that some signal flags, highest score first, with a random one of the others in every sampleEvery-th
-// place. labelShapes gives the number of labels that have each command
-// shape.
-func rank(items []*item, reviewed map[string]bool, labelShapes map[string]int) []*item {
+// place. labelShapes and labelRules give the number of labels that have
+// each command shape and phraseology rule.
+func rank(items []*item, reviewed map[string]bool, labelShapes, labelRules map[string]int) []*item {
 	findRepeats(items)
 
 	var flagged, others []*item
@@ -117,7 +124,7 @@ func rank(items []*item, reviewed map[string]bool, labelShapes map[string]int) [
 		if reviewed[it.report.ID] {
 			continue
 		}
-		it.score, it.signals = it.signalsAndScore(labelShapes)
+		it.score, it.signals = it.signalsAndScore(labelShapes, labelRules)
 		if it.score > 0 {
 			flagged = append(flagged, it)
 		} else {
@@ -191,7 +198,8 @@ func decodeItem(d decoder, r *report, withModels bool,
 	cache *transcriptCache, models []string) *item {
 	it := &item{report: r, aircraft: r.BuildAircraftMap()}
 	it.time, _ = time.Parse(time.RFC3339Nano, r.Time)
-	it.current = d.decode(r, it.aircraft, viceModel, r.Transcript, r.RetryTranscript).Decoded
+	a := d.decode(r, it.aircraft, viceModel, r.Transcript, r.RetryTranscript)
+	it.current, it.rules = a.Decoded, a.Rules
 	if withModels {
 		it.decodeModels(d, cache, models)
 	}
@@ -215,6 +223,7 @@ func (it *item) decodeModels(d decoder, cache *transcriptCache, models []string)
 		}
 		a := d.decode(r, it.aircraft, m, t.Text, t.Retry)
 		it.models = append(it.models, modelDecode{Model: m, Transcript: a.Transcript, Decoded: a.Decoded})
+		it.rules = append(it.rules, a.Rules...)
 	}
 	it.answer = it.current
 	if i := slices.IndexFunc(it.models, func(m modelDecode) bool { return m.Model == modelName(shippedModel) }); i >= 0 {
@@ -251,8 +260,8 @@ func consensus(models []modelDecode, aircraft map[string]stt.Aircraft) (string, 
 }
 
 // findRepeats sets the repeat of each transmission that the controller
-// said again to the same callsign and that decoded differently the second
-// time. The second attempt is usually what the first one meant.
+// said again to the same callsign right after and that decoded differently
+// the second time. The second attempt is usually what the first one meant.
 func findRepeats(items []*item) {
 	sorted := slices.Clone(items)
 	slices.SortFunc(sorted, func(a, b *item) int {
@@ -264,10 +273,40 @@ func findRepeats(items []*item) {
 			continue
 		}
 		if callsign(a.current) != "" && callsign(a.current) == callsign(b.current) &&
-			!stt.CommandsEquivalent(a.current, b.current, a.aircraft) {
+			!stt.CommandsEquivalent(a.current, b.current, a.aircraft) && restates(a.current, b.current) {
 			a.repeat = b
 		}
 	}
+}
+
+// restates reports whether the second of two decodes for the same aircraft
+// says again what the first was about: the first is inconclusive, or both
+// have commands of a category (see commandCategory) and those commands
+// differ. Otherwise the second is most often the next instruction.
+func restates(first, second string) bool {
+	if stt.Inconclusive(first) {
+		return true
+	}
+	a, b := commandsByCategory(first), commandsByCategory(second)
+	for category, cmds := range a {
+		if other, ok := b[category]; ok && !slices.Equal(cmds, other) {
+			return true
+		}
+	}
+	return false
+}
+
+// commandsByCategory returns the commands of a decoder output that have a
+// category, by category.
+func commandsByCategory(decoded string) map[string][]string {
+	_, commands, _ := strings.Cut(decoded, " ")
+	m := make(map[string][]string)
+	for c := range strings.FieldsSeq(commands) {
+		if category := commandCategory(c); category != "" {
+			m[category] = append(m[category], c)
+		}
+	}
+	return m
 }
 
 func callsign(decoded string) string {
@@ -277,9 +316,13 @@ func callsign(decoded string) string {
 
 // signalsAndScore returns the transmission's score and the descriptions of
 // the signals that make it up.
-func (it *item) signalsAndScore(labelShapes map[string]int) (int, []string) {
+func (it *item) signalsAndScore(labelShapes, labelRules map[string]int) (int, []string) {
 	score := 0
 	var signals []string
+	if rule, n, ok := rarest(it.rules, labelRules); ok && n < rareLabels {
+		score += scoreRareRule
+		signals = append(signals, fmt.Sprintf("rare phrase: %d labels use %q", n, rule))
+	}
 	if r := it.repeat; r != nil {
 		score += scoreRepeat
 		signals = append(signals, fmt.Sprintf("repeated %.0f s later as %q, which decodes to %s",
@@ -297,8 +340,8 @@ func (it *item) signalsAndScore(labelShapes map[string]int) (int, []string) {
 		score += scoreChanged
 		signals = append(signals, "vice decoded it as "+show(it.report.Expected())+" at the time")
 	}
-	if shape, n, ok := it.rarestShape(labelShapes); ok && n < rareLabels {
-		score += scoreRare
+	if shape, n, ok := rarest(it.shapes(), labelShapes); ok && n < rareLabels {
+		score += scoreRareShape
 		signals = append(signals, fmt.Sprintf("rare command: %d labels have %s", n, shape))
 	}
 	checks := 0
@@ -309,21 +352,26 @@ func (it *item) signalsAndScore(labelShapes map[string]int) (int, []string) {
 	return score + min(checks, maxCheckScore), signals
 }
 
-// rarestShape returns the command shape in the current decode and the
-// models' decodes that the fewest labels have, and their number. It returns
-// false if the decodes have no commands.
-func (it *item) rarestShape(labelShapes map[string]int) (string, int, bool) {
+// shapes returns the command shapes in the current decode and the models'
+// decodes.
+func (it *item) shapes() []string {
 	shapes := decodeShapes(it.current, it.aircraft)
 	for _, m := range it.models {
 		shapes = append(shapes, decodeShapes(m.Decoded, it.aircraft)...)
 	}
-	if len(shapes) == 0 {
+	return shapes
+}
+
+// rarest returns the name that the fewest labels have, by counts, and
+// their number. It returns false if there are no names.
+func rarest(names []string, counts map[string]int) (string, int, bool) {
+	if len(names) == 0 {
 		return "", 0, false
 	}
-	rarest := slices.MinFunc(shapes, func(a, b string) int {
-		return cmp.Or(cmp.Compare(labelShapes[a], labelShapes[b]), strings.Compare(a, b))
+	r := slices.MinFunc(names, func(a, b string) int {
+		return cmp.Or(cmp.Compare(counts[a], counts[b]), strings.Compare(a, b))
 	})
-	return rarest, labelShapes[rarest], true
+	return r, counts[r], true
 }
 
 // repeatView is a transmission's repeat as the page shows it.

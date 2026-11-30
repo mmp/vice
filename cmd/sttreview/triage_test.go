@@ -71,6 +71,10 @@ func TestTriage(t *testing.T) {
 		decodedReport(t, "d/6", 400, "american one twenty three squawk one two three four"),
 		// A new instruction to the same aircraft, after the readback.
 		decodedReport(t, "d/7", 420, "american one twenty three descend and maintain five thousand"),
+		// The next instruction to the same aircraft soon after is not a
+		// repeat.
+		decodedReport(t, "d/8", 500, "american one twenty three turn left heading two seven zero"),
+		decodedReport(t, "d/9", 508, "american one twenty three descend and maintain four thousand"),
 	}
 	cache, err := loadTranscriptCache(filepath.Join(t.TempDir(), "transcripts.jsonl"))
 	if err != nil {
@@ -88,8 +92,21 @@ func TestTriage(t *testing.T) {
 	}
 
 	reviewed := map[string]bool{"d/5": true}
-	items := rank(decodeAll(reports, reviewed, cache, models, nil), reviewed,
-		map[string]int{"D#": rareLabels, "H#": rareLabels})
+	decoded := decodeAll(reports, reviewed, cache, models, nil)
+	// Every rule is common but the squawk's.
+	labelRules := make(map[string]int)
+	for _, it := range decoded {
+		for _, rule := range it.rules {
+			labelRules[rule] = rareLabels
+		}
+	}
+	squawk := slices.IndexFunc(decoded, func(it *item) bool { return it.report.ID == "d/6" })
+	for _, rule := range decoded[squawk].rules {
+		if strings.Contains(rule, "squawk") {
+			delete(labelRules, rule)
+		}
+	}
+	items := rank(decoded, reviewed, map[string]int{"D#": rareLabels, "H#": rareLabels, "L#": rareLabels}, labelRules)
 
 	byID := make(map[string]*item)
 	for i, it := range items {
@@ -99,15 +116,20 @@ func TestTriage(t *testing.T) {
 			t.Errorf("%s with score %d comes after a score of %d", it.report.ID, it.score, items[i-1].score)
 		}
 	}
-	// d/2, d/4, and d/6 are flagged. d/1 has no signal and d/3 and d/7
-	// have no later repeat, so they come after as random samples. d/5 is
-	// reviewed.
-	if len(items) != 6 || items[0].sample || items[1].sample || items[2].sample || !items[3].sample ||
-		!items[4].sample || !items[5].sample || byID["d/2"] == nil || byID["d/4"] == nil ||
-		byID["d/6"] == nil || byID["d/1"] == nil || byID["d/3"] == nil || byID["d/7"] == nil {
-		t.Fatalf("listed %d transmissions, want d/2, d/4, and d/6, then the samples d/1, d/3, and d/7", len(items))
+	// d/6, d/2, and d/4 are flagged, in the order of their strongest
+	// signals. The others have no signal, so they come after as random
+	// samples. d/5 is reviewed.
+	flagged := []string{"d/6", "d/2", "d/4"}
+	for i, id := range flagged {
+		if items[i].report.ID != id {
+			t.Errorf("item %d is %s, want %s", i, items[i].report.ID, id)
+		}
 	}
-	if it := byID["d/6"]; it.score != scoreRare || !slices.Equal(it.signals, []string{"rare command: 0 labels have SQ#"}) {
+	if n := len(util.FilterSlice(items, func(it *item) bool { return !it.sample })); len(items) != 8 || n != len(flagged) {
+		t.Fatalf("listed %d transmissions, %d flagged; want 8, with %q flagged", len(items), n, flagged)
+	}
+	if it := byID["d/6"]; it.score != scoreRareRule+scoreRareShape || len(it.signals) != 2 ||
+		!strings.HasPrefix(it.signals[0], "rare phrase: 0 labels use") || it.signals[1] != "rare command: 0 labels have SQ#" {
 		t.Errorf("d/6: score %d, signals %q", it.score, it.signals)
 	}
 	if it := byID["d/2"]; it.repeat == nil || it.repeat.report.ID != "d/3" || it.repeat.current != "AAL123 D50" {
@@ -120,6 +142,28 @@ func TestTriage(t *testing.T) {
 	// No model transcribed d/2, so its answer starts as the current decode.
 	if it := byID["d/2"]; it.answer != it.current {
 		t.Errorf("d/2: answer %q, want the current decode %q", it.answer, it.current)
+	}
+}
+
+func TestRestates(t *testing.T) {
+	for _, tt := range []struct {
+		first, second string
+		want          bool
+	}{
+		{"AAL123 AGAIN", "AAL123 D50", true},
+		{"AAL123 SAYAGAIN/ALTITUDE", "AAL123 D50", true},
+		{"AAL123 D10", "AAL123 D50", true},
+		{"AAL123 R020", "AAL123 R320", true},
+		{"AAL123 H170 D50", "AAL123 H160", true},
+		// The next instruction, of another category.
+		{"AAL123 L270", "AAL123 D40", false},
+		{"AAL123 FC", "AAL123 AGAIN", false},
+		// The same altitude and approach again, after a direct.
+		{"AAL123 A40 CI8R", "AAL123 DGRAYY A40 CI8R", false},
+	} {
+		if got := restates(tt.first, tt.second); got != tt.want {
+			t.Errorf("restates(%q, %q) = %v, want %v", tt.first, tt.second, got, tt.want)
+		}
 	}
 }
 

@@ -53,7 +53,7 @@ func (d decoder) decode(r *report, aircraft map[string]stt.Aircraft, source, tex
 			a = rd.Attempt
 		}
 	case text != "" && text != "[BLANK_AUDIO]":
-		a.Decoded, _ = d.transcriber.DecodeTranscript(aircraft, text, "")
+		a = d.transcriber.Decode(aircraft, text)
 	}
 	d.cache.store(key, input, a)
 	return a
@@ -74,9 +74,10 @@ type decodeCache struct {
 // cachedDecode is a decoder output and the transcript, or transcripts, that
 // it came from.
 type cachedDecode struct {
-	Input      string `json:"input"`
-	Transcript string `json:"transcript"` // the transcript that stands
-	Decoded    string `json:"decoded"`
+	Input      string   `json:"input"`
+	Transcript string   `json:"transcript"` // the transcript that stands
+	Decoded    string   `json:"decoded"`
+	Rules      []string `json:"rules,omitempty"`
 }
 
 // decodeCacheFile is the form of the cache's file.
@@ -115,7 +116,7 @@ func (c *decodeCache) lookup(key, input string) (stt.Attempt, bool) {
 		return stt.Attempt{}, false
 	}
 	c.used[key] = true
-	return stt.Attempt{Transcript: d.Transcript, Decoded: d.Decoded}, true
+	return stt.Attempt{Transcript: d.Transcript, Decoded: d.Decoded, Rules: d.Rules}, true
 }
 
 func (c *decodeCache) store(key, input string, a stt.Attempt) {
@@ -124,7 +125,7 @@ func (c *decodeCache) store(key, input string, a stt.Attempt) {
 	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	c.decodes[key] = cachedDecode{Input: input, Transcript: a.Transcript, Decoded: a.Decoded}
+	c.decodes[key] = cachedDecode{Input: input, Transcript: a.Transcript, Decoded: a.Decoded, Rules: a.Rules}
 	c.used[key] = true
 }
 

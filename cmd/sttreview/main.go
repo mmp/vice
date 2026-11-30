@@ -173,10 +173,11 @@ func run(mirror string) error {
 			return err
 		}
 	}
+	labelRules := countLabelRules(labels, reports, cache, decodes)
 	if err := decodes.save(); err != nil {
 		return err
 	}
-	items := rank(decoded, reviewed, countLabelShapes(labels, reports))
+	items := rank(decoded, reviewed, countLabelShapes(labels, reports), labelRules)
 	samples := len(util.FilterSlice(items, func(it *item) bool { return it.sample }))
 	fmt.Printf("%d to review: %d flagged, %d random\n", len(items), len(items)-samples, samples)
 

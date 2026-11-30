@@ -13,6 +13,7 @@ import (
 	"slices"
 
 	"github.com/mmp/vice/speech/stt"
+	"github.com/mmp/vice/util"
 )
 
 // label is a reviewer's answer for a reported transmission: the decoder
@@ -95,6 +96,36 @@ func countLabelShapes(labels map[string]label, reports []*report) map[string]int
 		slices.Sort(shapes)
 		for _, s := range slices.Compact(shapes) {
 			counts[s]++
+		}
+	}
+	return counts
+}
+
+// countLabelRules returns, for each phraseology rule, the number of labels
+// that the decoder gets right with a decode that uses the rule. The decode
+// is of the shipped model's transcript or, if the cache has none, of vice's.
+func countLabelRules(labels map[string]label, reports []*report, cache *transcriptCache,
+	decodes *decodeCache) map[string]int {
+	labeled := util.FilterSlice(reports, func(r *report) bool {
+		_, ok := labels[r.ID]
+		return ok
+	})
+	rules := make([][]string, len(labeled))
+	inParallel(len(labeled), decodes, func(d decoder, i int) {
+		r := labeled[i]
+		source, text, retry := viceModel, r.Transcript, r.RetryTranscript
+		if t, ok := cache.lookup(r.ID, modelName(shippedModel)); ok {
+			source, text, retry = modelName(shippedModel), t.Text, t.Retry
+		}
+		aircraft := r.BuildAircraftMap()
+		if a := d.decode(r, aircraft, source, text, retry); labels[r.ID].matches(a.Decoded, a.Transcript, aircraft) {
+			rules[i] = a.Rules
+		}
+	})
+	counts := make(map[string]int)
+	for _, rs := range rules {
+		for _, rule := range rs {
+			counts[rule]++
 		}
 	}
 	return counts
