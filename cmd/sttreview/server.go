@@ -8,6 +8,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -131,7 +132,27 @@ type aircraftView struct {
 	STAR             string     `json:"star"`
 	Addressed        bool       `json:"addressed"` // the last aircraft the controller spoke to
 	Fixes            []spokenID `json:"fixes"`
+	ApproachFixes    []spokenID `json:"approachFixes"` // fixes of the candidate approaches that are not in Fixes
+	ReportingPoints  []spokenID `json:"reportingPoints"`
 	Approaches       []spokenID `json:"approaches"`
+	VisualApproaches []spokenID `json:"visualApproaches"` // plain visual approaches, as spoken name and runway
+	LAHSORunways     []string   `json:"lahsoRunways"`
+	DepartureAirport string     `json:"departureAirport"` // never a direct target
+}
+
+// approachFixes returns the fixes of the aircraft's candidate approaches
+// that are not among its other fixes, as the controller says them.
+func approachFixes(ac stt.Aircraft) map[string]string {
+	known := slices.Collect(maps.Values(ac.Fixes))
+	m := make(map[string]string)
+	for _, fixes := range ac.ApproachFixes {
+		for spoken, id := range fixes {
+			if !slices.Contains(known, id) {
+				m[spoken] = id
+			}
+		}
+	}
+	return m
 }
 
 // spokenID is a fix or approach as the controller says it and its
@@ -189,7 +210,12 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 			STAR:             ac.STAR,
 			Addressed:        ac.LastAddressed,
 			Fixes:            spokenIDs(ac.Fixes),
+			ApproachFixes:    spokenIDs(approachFixes(ac)),
+			ReportingPoints:  spokenIDs(ac.ReportingPoints),
 			Approaches:       spokenIDs(ac.CandidateApproaches),
+			VisualApproaches: spokenIDs(ac.CandidateVisualApproaches),
+			LAHSORunways:     append([]string{}, ac.LAHSORunways...),
+			DepartureAirport: ac.DepartureAirport,
 		})
 	}
 	writeJSON(w, v)

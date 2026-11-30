@@ -32,6 +32,7 @@ table { border-collapse: collapse; width: 100%; }
 td, th { text-align: left; padding: 3px 8px 3px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
 th { color: var(--muted); font-weight: normal; font-size: 12px; }
 .signal { color: var(--warn); }
+.dim { color: var(--muted); }
 .pick { cursor: pointer; }
 .pick:hover { text-decoration: underline; }
 .cat { display: inline-block; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); font-size: 12px; }
@@ -108,13 +109,31 @@ async function select(i) {
   h += '<div class="sec"><div class="label">Aircraft in context</div><table><tr><th>callsign</th><th>name</th><th>type</th><th>state</th><th>alt</th></tr>';
   for (const a of cur.aircraft || []) {
     h += '<tr><td class="mono">' + (a.addressed ? '▸ ' : '') + esc(a.callsign) + '</td><td>' + esc(a.name) + '</td><td>' + esc(a.type) + '</td><td>' + esc(a.state) + '</td><td>' + (a.altitude || '') + '</td></tr>';
-    if (a.fixes.length || a.approaches.length) h += '<tr><td></td><td colspan="4"><details><summary>fixes and approaches</summary>' + spokenIDs(a.fixes) + (a.approaches.length ? '<br>' + spokenIDs(a.approaches) : '') + '</details></td></tr>';
+    const fixes = allFixes(a), approaches = allApproaches(a);
+    if (fixes || approaches) h += '<tr><td></td><td colspan="4"><details><summary>fixes and approaches</summary>' + [fixes, approaches].filter(Boolean).join('<br>') + '</details></td></tr>';
   }
   h += '</table></div>';
   document.getElementById('detail').innerHTML = h;
   document.getElementById('answer').value = cur.answer;
   document.getElementById('answer').addEventListener('input', showSelected);
   showSelected();
+}
+
+// allFixes lists the aircraft's fixes, then the fixes of its candidate
+// approaches and the reporting points of its expected charted visual.
+function allFixes(a) {
+  return [spokenIDs(a.fixes), labeledIDs('approach fixes', a.approachFixes),
+          labeledIDs('reporting points', a.reportingPoints)].filter(Boolean).join(' · ');
+}
+
+// allApproaches lists the aircraft's candidate approaches, then its plain
+// visual approaches.
+function allApproaches(a) {
+  return [spokenIDs(a.approaches), labeledIDs('visual', a.visualApproaches)].filter(Boolean).join(' · ');
+}
+
+function labeledIDs(label, list) {
+  return list.length ? '<span class="dim">' + label + ':</span> ' + spokenIDs(list) : '';
 }
 
 // spokenIDs lists fixes or approaches as the controller says them, with
@@ -141,7 +160,9 @@ function showSelected() {
     row('altitude', a.altitude ? a.altitude + ' ft' : '') + row('heading', a.heading ? String(a.heading).padStart(3, '0') : '') +
     row('assigned', [a.assignedAltitude ? a.assignedAltitude + ' ft' : '', a.assignedHeading ? 'heading ' + String(a.assignedHeading).padStart(3, '0') : '', esc(a.assignedApproach)].filter(Boolean).join(' · ')) +
     row('SID / STAR', [esc(a.sid), esc(a.star)].filter(Boolean).join(' · ')) +
-    row('fixes', spokenIDs(a.fixes)) + row('approaches', spokenIDs(a.approaches)) + '</table>';
+    row('fixes', allFixes(a)) + row('approaches', allApproaches(a)) +
+    row('LAHSO runways', a.lahsoRunways.map(esc).join(', ')) +
+    row('departed', a.departureAirport ? '<span class="mono">' + esc(a.departureAirport) + '</span> <span class="dim">(never a direct target)</span>' : '') + '</table>';
 }
 
 function status(msg, ok) { const s = document.getElementById('status'); s.textContent = msg; s.className = ok ? 'ok' : 'bad'; }
