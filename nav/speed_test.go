@@ -1483,3 +1483,28 @@ func unable(intent speech.CommandIntent) bool {
 	_, ok := intent.(speech.UnableIntent)
 	return ok
 }
+
+// TestSpeedUntilFixDeferredForAltitude verifies that a speed given until a
+// fix still ends there when an altitude assignment defers the speed change
+// until the altitude is reached.
+func TestSpeedUntilFixDeferredForAltitude(t *testing.T) {
+	f := NewArrivalFlight(t, ArrivalConfig{
+		Waypoints:        "SAJUL/star DETGY/star HAUPT/star",
+		DepartureAirport: "KMCO",
+		ArrivalAirport:   "KJFK",
+		AircraftType:     "A320",
+		InitialAltitude:  11000,
+		InitialSpeed:     250,
+		OnSTAR:           true,
+	})
+	sr := av.MakeAtSpeedRestriction(210)
+	assertNotUnable(t, f.nav.AssignSpeedUntil(&sr, &speech.SpeedUntil{Fix: "DETGY"}, f.temp()))
+	f.nav.AssignAltitude(6000, false, f.simTime, 0)
+	if f.nav.Speed.AfterAltitude == nil {
+		t.Fatalf("the speed change did not wait on the altitude: %+v", f.nav.Speed)
+	}
+	f.StepUntil("passed DETGY", func() bool { return f.nav.PassedWaypoint.Fix == "DETGY" })
+	if f.nav.hasIssuedSpeed() {
+		t.Errorf("speed %+v is still assigned after DETGY", f.nav.Speed)
+	}
+}
