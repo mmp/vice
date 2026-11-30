@@ -314,6 +314,25 @@ func (s *Sim) addPendingContact(pc PendingContact) {
 // the given aircraft. Called when the aircraft's frequency is being managed
 // directly (e.g., controller contact, radar services terminated) to prevent
 // a stale queued switch from overwriting the new state.
+// isFrequencyExit reports whether fc is callsign's pilot leaving the
+// frequency after "radar service terminated", for no other controller.
+func isFrequencyExit(fc FutureFrequencyChange, callsign av.ADSBCallsign) bool {
+	return fc.ADSBCallsign == callsign && fc.TCP == ""
+}
+
+// pendingFrequencyExit returns a copy of callsign's pending departure from
+// the frequency after "radar service terminated", or nil if there is none.
+func (s *Sim) pendingFrequencyExit(callsign av.ADSBCallsign) *FutureFrequencyChange {
+	i := slices.IndexFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
+		return isFrequencyExit(fc, callsign)
+	})
+	if i < 0 {
+		return nil
+	}
+	fc := s.FutureFrequencyChanges[i]
+	return &fc
+}
+
 func (s *Sim) cancelFutureFrequencyChange(callsign av.ADSBCallsign) {
 	s.FutureFrequencyChanges = slices.DeleteFunc(s.FutureFrequencyChanges,
 		func(ffc FutureFrequencyChange) bool {

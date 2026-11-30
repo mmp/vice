@@ -135,11 +135,12 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 	if recordHistory {
 		if ac, ok := s.Aircraft[callsign]; ok && s.TCWCanCommandAircraft(tcw, ac) {
 			s.lastSTTCommands[tcw] = &lastSTTCommand{
-				Callsign:      callsign,
-				NavSnapshot:   ac.Nav.TakeSnapshot(),
-				ReportedATIS:  ac.ReportedATIS,
-				ContactAtFix:  ac.ContactAtFix,
-				Transmissions: len(ac.ControlTransmissions),
+				Callsign:         callsign,
+				NavSnapshot:      ac.Nav.TakeSnapshot(),
+				ReportedATIS:     ac.ReportedATIS,
+				ContactAtFix:     ac.ContactAtFix,
+				LeavingFrequency: s.pendingFrequencyExit(callsign),
+				Transmissions:    len(ac.ControlTransmissions),
 			}
 		}
 	}
@@ -287,11 +288,14 @@ func (s *Sim) rollbackLastCommand(tcw TCW) error {
 
 	ac.Nav.RestoreSnapshot(last.NavSnapshot)
 	ac.ReportedATIS = last.ReportedATIS
-	// A pilot told "radar service terminated" who has not yet left the
-	// frequency stays on it.
+	// A pilot told "radar service terminated" in the undone transmission
+	// stays on the frequency. One told earlier still leaves it.
 	s.FutureFrequencyChanges = slices.DeleteFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
-		return fc.ADSBCallsign == ac.ADSBCallsign && fc.TCP == ""
+		return isFrequencyExit(fc, ac.ADSBCallsign)
 	})
+	if fc := last.LeavingFrequency; fc != nil {
+		s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, *fc)
+	}
 	ac.ContactAtFix = last.ContactAtFix
 	for i := last.Transmissions; i < len(ac.ControlTransmissions); i++ {
 		ac.ControlTransmissions[i].RolledBack = true

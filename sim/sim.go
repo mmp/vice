@@ -220,6 +220,9 @@ type lastSTTCommand struct {
 	NavSnapshot  nav.Instructions
 	ReportedATIS string
 	ContactAtFix *FixContact
+	// LeavingFrequency is the pilot's pending departure from the frequency
+	// after "radar service terminated", if any.
+	LeavingFrequency *FutureFrequencyChange
 	// Transmissions is how many of the aircraft's ControlTransmissions there
 	// were when the snapshot was taken; undoing it rolls back all that follow.
 	Transmissions int

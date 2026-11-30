@@ -200,6 +200,22 @@ func TestRadarServiceTerminatedLeavesShortly(t *testing.T) {
 	}
 }
 
+// TestRollbackAfterRadarServiceTerminated checks that undoing a
+// transmission after "radar service terminated" leaves the pilot's
+// departure from the frequency in place.
+func TestRollbackAfterRadarServiceTerminated(t *testing.T) {
+	s := makeCorrectionSim()
+	ac := s.Aircraft["UAL123"]
+	runCorrectionCommand(t, s, E2ETCW(), ac.ADSBCallsign, "RST")
+	runCorrectionCommand(t, s, E2ETCW(), ac.ADSBCallsign, "L020")
+	runCorrectionCommand(t, s, E2ETCW(), ac.ADSBCallsign, "ROLLBACK")
+	s.State.SimTime = s.State.SimTime.Add(10 * time.Second)
+	s.processFutureFrequencyChanges()
+	if ac.ControllerFrequency != "" {
+		t.Errorf("still on %q 10 seconds after radar service terminated", ac.ControllerFrequency)
+	}
+}
+
 func TestCorrectionPrivilegedTCW(t *testing.T) {
 	s := makeCorrectionSim()
 	s.PrivilegedTCWs[E2ETCW()] = true
