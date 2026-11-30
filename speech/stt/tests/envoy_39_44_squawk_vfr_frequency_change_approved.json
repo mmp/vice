@@ -15,9 +15,9 @@
   "audio_duration_ms": 3656,
   "processor": "GPU: NVIDIA GeForce RTX 3050 (8256MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
-  "callsign": "",
-  "command": "",
-  "reason": "squawk VFR and frequency change approved need no command",
+  "callsign": "ENY3944",
+  "command": "SQ1200",
+  "reason": "squawk VFR is squawk 1200, and frequency change approved needs no command",
   "stt_aircraft": {
     "American 16 zero eight": {
       "Callsign": "AAL1608",

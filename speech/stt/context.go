@@ -40,6 +40,7 @@ type Aircraft struct {
 	AssignedHeading           int                          `json:",omitempty"` // Controller-assigned heading in degrees (0 if none)
 	AssignedSpeed             av.Airspeed                  `json:",omitzero"`  // Controller-assigned speed in knots or Mach (zero if none)
 	State                     string                       `json:",omitempty"` // "departure", "arrival", "cleared approach", "overflight", "vfr flight following"
+	VFR                       bool                         `json:",omitempty"` // The flight plan's rules are VFR
 	ControllerFrequency       string                       `json:",omitempty"` // Current controller position the aircraft is tuned to
 	TrackingController        string                       `json:",omitempty"` // Controller tracking this aircraft (from flight plan)
 	TrackedByUser             bool                         `json:",omitempty"` // The user's TCW has the track, so it has not been handed off
@@ -100,6 +101,7 @@ func (t *Transcriber) BuildAircraftContext(
 			sttAc.TrackedByUser = state.TCWControlsPosition(userTCW, trk.FlightPlan.TrackingController)
 			sttAc.AircraftType = trk.FlightPlan.AircraftType
 			sttAc.AssignedAltitude = trk.FlightPlan.AssignedAltitude
+			sttAc.VFR = trk.FlightPlan.Rules == av.FlightRulesVFR
 		}
 
 		// Build fixes map

@@ -407,8 +407,8 @@ func (p *phraseology) defineAltitudeRules() {
 		afterReaching(1, 0)).in(categoryAltitude)
 
 	// VFR aircraft.
-	p.command("[maintain] [vfr] altitude [at] [your] discretion", func(c captured) string {
-		if c.d.aircraft.State != stateVFR && !c.said("vfr") {
+	p.command("[maintain] [vfr] altitude [is] [at] [your] discretion", func(c captured) string {
+		if !c.d.aircraft.VFR && c.d.aircraft.State != stateVFR && !c.said("vfr") {
 			return ""
 		}
 		return "VFR/A"

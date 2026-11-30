@@ -491,7 +491,8 @@ func (p *phraseology) defineRadioRules() {
 	p.command("squawk altitude|mode", func(captured) string { return "SQA" })
 	p.command("transponder on", func(captured) string { return "SQON" })
 	p.command("squawk normal", func(captured) string { return "SQON" })
-	p.remark(kindCommand, "squawk vfr|victor")
+	// Radar service terminated sets the code too; see compose.
+	p.command("squawk vfr|victor", func(captured) string { return "SQ1200" })
 
 	// A controller asks this when a busy frequency has kept the pilot from
 	// calling. Its last two words come together: "are you doing there" is
@@ -510,6 +511,9 @@ func (p *phraseology) defineRadioRules() {
 	p.command("go ahead", func(captured) string { return "GA" })
 	p.command("say request", func(captured) string { return "GA" })
 	p.command("approved", func(captured) string { return approvedMarker })
+	// The altitudes of 14 CFR 91.159 for the direction of flight, which a
+	// VFR aircraft cruises at unless assigned another (7110.65 7-7-5).
+	p.command("resume [appropriate] vfr altitude|altitudes", func(captured) string { return "VFR/A" }).in(categoryAltitude)
 	p.command("radar services terminated", func(captured) string { return "RST" })
 	p.remark(kindAcknowledgment, "unable")
 }

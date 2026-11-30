@@ -1597,6 +1597,32 @@ func TestVFRCommands(t *testing.T) {
 			expected: "N345 GA",
 		},
 		{
+			name:       "altitude is your discretion",
+			transcript: "Cessna 345 altitude is your discretion",
+			aircraft: map[string]Aircraft{
+				"Cessna 345": {Callsign: "N345", State: "vfr flight following"},
+			},
+			expected: "N345 VFR/A",
+		},
+		{
+			// A VFR arrival is not on flight following as the context
+			// tells it, but its flight plan is VFR.
+			name:       "altitude your discretion to a VFR arrival",
+			transcript: "November 262AT altitude is your discretion",
+			aircraft: map[string]Aircraft{
+				"November 262AT": {Callsign: "N262AT", State: "arrival", VFR: true},
+			},
+			expected: "N262AT VFR/A",
+		},
+		{
+			name:       "altitude your discretion to an IFR arrival",
+			transcript: "American 100 altitude is your discretion",
+			aircraft: map[string]Aircraft{
+				"American 100": {Callsign: "AAL100", State: "arrival"},
+			},
+			expected: "AAL100 AGAIN",
+		},
+		{
 			name:       "say request",
 			transcript: "Cessna 345 uh say request",
 			aircraft: map[string]Aircraft{
@@ -4717,6 +4743,10 @@ func TestInquiriesAndInformation(t *testing.T) {
 		{"have lower for you", "American 870 i'll have lower for you in two minutes", "AAL870 ROGER"},
 		{"say flight level", "American 870 say flight level", "AAL870 SA"},
 		{"after a fix direct", "American 870 after camrn proceed direct sky harbor", "AAL870 DCAMRN/DKPHX"},
+		{"squawk VFR", "American 870 squawk VFR", "AAL870 SQ1200"},
+		{"radar service terminated squawk VFR", "American 870 radar service terminated squawk VFR frequency change approved", "AAL870 RST"},
+		{"radar service terminated squawk 1200", "American 870 radar service terminated squawk one two zero zero", "AAL870 RST"},
+		{"resume appropriate VFR altitudes", "American 870 resume appropriate VFR altitudes", "AAL870 VFR/A"},
 		{"expect lower", "American 870 expect lower in two minutes", "AAL870 ROGER"},
 		{"expect lower after an instruction", "American 870 descend and maintain one zero thousand expect lower in one zero miles", "AAL870 D100"},
 		{"say approach request", "American 870 say approach request", "AAL870 SAYAPP"},

@@ -679,6 +679,12 @@ func compose(cmds []string, ac *Aircraft) []string {
 		}
 	}
 
+	// "Radar service terminated, squawk VFR": the pilot squawks 1200 for
+	// the radar service terminated, and says so.
+	if slices.Contains(cmds, "RST") {
+		cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == "SQ1200" })
+	}
+
 	// "Follow that traffic" asks whether the pilot has it, unless a visual
 	// approach clearance follows: that clearance follows the traffic in
 	// sight.
