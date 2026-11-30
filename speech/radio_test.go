@@ -292,15 +292,30 @@ func TestFlightNumberSpoken(t *testing.T) {
 	}
 }
 
-// Registrations with no digits are spelled out like N-numbers.
+// Registrations are spelled out like N-numbers whether the country prefix
+// is letters like CG, a letter and a digit like P4 or a digit and a letter
+// like 3A.
 func TestRegistrationSpelledOut(t *testing.T) {
-	db.DB = &db.StaticDatabase{Callsigns: map[string]string{"AAL": "American"}}
+	airline := func(formats ...string) av.Airline {
+		var al av.Airline
+		al.Callsign.CallsignFormats = formats
+		return al
+	}
+	db.DB = &db.StaticDatabase{
+		Callsigns: map[string]string{"AAL": "American", "A": "A", "A6": "Alpha Six", "P4": "Papa Four", "3A": "Three Alpha"},
+		Airlines: map[string]av.Airline{"A": airline("#####"), "A6": airline("@@@", "GY#"), "P4": airline("@@@"),
+			"3A": airline("@@@")},
+	}
 	r := rand.Make()
 	for _, tc := range []struct{ callsign, written, spoken string }{
 		{"CGABC", "CGABC", "charlie golf alpha brahvo charlie"},
 		{"XAABC", "XAABC", "x-ray alpha alpha brahvo charlie"},
+		{"P4ABC", "P4ABC", "Pahpah four alpha brahvo charlie"},
+		{"3AABC", "3AABC", "three alpha alpha brahvo charlie"},
+		{"A6GY1", "A6GY1", "alpha six golf yankee one"}, // a literal GY in the format
 		{"N12AB", "N12AB", "November one two alpha brahvo"},
 		{"AAL12", "American 12", "American 12"},
+		{"A61234", "A 61234", "A six one two three four"}, // USAF rather than the UAE's A6
 	} {
 		arg := CallsignArg{Callsign: av.ADSBCallsign(tc.callsign)}
 		if got, err := (CallsignSnippetFormatter{}).Written(arg); err != nil || got != tc.written {
