@@ -5847,6 +5847,13 @@ func TestCallsignRequest(t *testing.T) {
 		}
 	}
 
+	// With a callsign, the request is a misrecognition, and the
+	// instructions are for the aircraft named.
+	transcript := "American 870 turn left heading one eight zero say callsign again"
+	if got, _ := provider.DecodeTranscript(aircraft, transcript, ""); got != "AAL870 L180" {
+		t.Errorf("%q: got %q, want %q", transcript, got, "AAL870 L180")
+	}
+
 	delta := aircraft["Delta 123"]
 	delta.LastHeard = false
 	aircraft["Delta 123"] = delta

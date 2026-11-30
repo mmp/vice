@@ -322,14 +322,6 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 		return slices.IndexFunc(tokens, func(t token) bool { return !isStopword(t.text) })
 	}
 
-	// "Last aircraft, say callsign again" is for the pilot heard last.
-	if asksForCallsign(tokens) {
-		if i := slices.IndexFunc(addressees, func(a addressee) bool { return a.aircraft.LastHeard }); i >= 0 {
-			return addressees[i].aircraft.Callsign + " CALLSIGN", true
-		}
-		return "", true
-	}
-
 	// How the transmission opens says whether it revises the previous
 	// one.
 	// unaddressed is set when the opening allows the callsign to be left
@@ -413,6 +405,15 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (out strin
 
 	candidates := d.matchCallsigns(addressees)
 	if len(candidates) == 0 {
+		// "Last aircraft, say callsign again" names no aircraft and is for
+		// the pilot heard last. With a callsign, "say callsign" is a
+		// misrecognition.
+		if asksForCallsign(tokens) {
+			if i := slices.IndexFunc(addressees, func(a addressee) bool { return a.aircraft.LastHeard }); i >= 0 {
+				return addressees[i].aircraft.Callsign + " CALLSIGN", true
+			}
+			return "", true
+		}
 		if (correction || unaddressed) && last != nil {
 			c := callsignMatch{addressee: last, name: 1, ident: 1}
 			return answer(c, readInstructions(tokens, 0, &last.aircraft), true)
