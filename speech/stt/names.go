@@ -252,15 +252,35 @@ func (d *decoding) readSureFix(pos int) []match {
 const expectedNameMargin = 0.1
 
 // readExpectedFix reads the words at pos as a fix where the phraseology
-// leaves nothing else to be said: after "direct", after "until". There,
-// one word that is no word of the phraseology is the fix that it most
-// resembles, however faintly, if one fix stands out from the others. A
-// fix that the controller named earlier in the transmission stands out
-// by that: "two miles from Vocus, [...] until Voci".
+// leaves nothing else to be said: after "direct", after "until".
+//
+// A word read as a fix there earns at least the evidence that it earns
+// as a word that was not understood. Otherwise "direct {unknown_word}",
+// which asks for the fix again, would beat a fair match to a fix: it
+// costs less as a request to say again, and a fair match earns little.
 func (d *decoding) readExpectedFix(pos int) []match {
 	names := d.directFixNames()
-	if ms := d.readFixAs(pos, names, true); len(ms) > 0 || !d.isPlainWord(pos) {
-		return ms
+	ms := d.readFixAs(pos, names, true)
+	if len(ms) == 0 {
+		ms = d.readFaintFix(pos, names)
+	}
+	for _, u := range d.readUnknownWord(pos) {
+		for i := range ms {
+			if ms[i].end == u.end {
+				ms[i].evidence = max(ms[i].evidence, u.evidence)
+			}
+		}
+	}
+	return ms
+}
+
+// readFaintFix reads one word that is no word of the phraseology as the
+// fix that it most resembles, however faintly, if one fix stands out from
+// the others. A fix that the controller named earlier in the transmission
+// stands out by that: "two miles from Vocus, [...] until Voci".
+func (d *decoding) readFaintFix(pos int, names []name) []match {
+	if !d.isPlainWord(pos) {
+		return nil
 	}
 	var best name
 	var bestQuality, nextQuality float32
