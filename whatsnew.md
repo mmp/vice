@@ -1,28 +1,32 @@
-- Added support for more commonly-used instructions
-  - "Maintain VFR [at or below] (altitude)" (`VFR`, `VFR/A45`, `VFR/A45-`)
-  - `VFR/A` replaces `A` for "altitude your discretion"
-  - "Proceed on course" (`POC`)
-  - "Are you with me?" (`UP`)
-  - "(heading), when able, direct (fix)" (`L120/DWAVEY`)
-  - "Say approach request" (`SAYAPP`) and "report established" (`REPEST`)
-  - "Expect to resume the STAR at (fix)" (`ERSTAR/CAMRN`)
-  - "Reduce speed twenty knots" (`S-20`, `S+10`)
-  - "Resume published speed" (`SPUB`)
-  - "Until the final approach fix" (`S170/UFAF`)
-  - "Traffic ... one thousand feet below you" (`TRAFFIC/10/2/-10`)
-  - "Traffic no longer observed" (`TRAFFIC/NOMORE`)
-  - "Do you have it in sight?" and "follow that traffic"
-  - "Advise when you have the field in sight"
-  - "Cleared to (fix), hold west, as published" and holds with mile legs
-  - "Descend via the (STAR), landing south" (`DVS/LS`, `DVS/R22L`)
-  - "Last aircraft, say callsign again" (`CALLSIGN`)
-  - "Descend via the (STAR), except after (fix) maintain (altitude)"
-  - "Maintain (altitude) until (fix), then descend and maintain (altitude)"
-  - "Contact tower at (fix)" (`AROSLY/TO`, `AFAF/TO`)
-  - "Descend at pilot's discretion" (`D60/PD`, `D240/PD280`)
-  - "After (fix), proceed direct (fix)" (`DCAMRN/DROSLY`)
-  - "Squawk VFR", "resume appropriate VFR altitudes", and "altitude is your discretion"
+- Replaced STT transcription model with more accurate and more efficient alternative
+- Fixed bug with "resume the STAR" after a direct to one of its fixes
 - Pilots act faster on traffic alerts that say "immediately"
-- Speeds given "until" a fix or mile final now end there
-- "Resume the STAR" now works after a direct to one of its fixes
-- Fixed a crash when joining some visual approaches
+- Greatly expanded the set of supported control instructions:
+  - Routing
+    - "(fly heading), when able, direct (fix)" (`L120/DWAVEY`)
+    - "Maintain (altitude) until (fix), then descend and maintain (altitude)"
+    - "After (fix), proceed direct (fix)" (`DCAMRN/DROSLY`)
+    - "Descend at pilot's discretion" (`D60/PD`, `D240/PD280`)
+    - "Reduce speed twenty knots" (`S-20`, `S+10`)
+    - "Resume published speed" (`SPUB`)
+  - VFR
+    - "Maintain VFR [at or below] (altitude)" (`VFR`, `VFR/A45`, `VFR/A45-`)
+    - `VFR/A` replaces `A` for "altitude your discretion"
+    - "Proceed on course" (`POC`)
+    - "Squawk VFR", "resume appropriate VFR altitudes", and "altitude is your discretion"
+  - Traffic calls
+    - "Traffic ... one thousand feet below you" (`TRAFFIC/10/2/-10`)
+    - "Traffic no longer observed" (`TRAFFIC/NOMORE`)
+    - "Do you have it in sight?" and "follow that traffic"
+    - "Advise when you have the field in sight"
+  - Arrivals
+    - "Descend via the (STAR), landing south" (`DVS/LS`, `DVS/R22L`)
+    - "Descend via the (STAR), except after (fix) maintain (altitude)"
+    - "Expect to resume the STAR at (fix)" (`ERSTAR/CAMRN`)
+    - "Contact tower at (fix)" (`AROSLY/TO`, `AFAF/TO`)
+    - "Speed... until the final approach fix" (`S170/UFAF`)
+    - "Say approach request" (`SAYAPP`) and "report established" (`REPEST`)
+  - Misc
+    - "Last aircraft, say callsign again" (`CALLSIGN`)
+    - "Are you with me?" (`UP`)
+
