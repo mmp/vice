@@ -49,15 +49,15 @@ type item struct {
 	aircraft map[string]stt.Aircraft
 	time     time.Time
 	current  string // the current decoder's output for the transcript that vice used
-	models   []modelDecode
-	rules    []string // the phraseology rules that the current decode and the models' decodes use
 
-	// answer is the answer that the reviewer starts with: the decode of
-	// the shipped model's transcript, or the current decode if there is
-	// none, as with -no-transcribe.
-	answer string
+	// shipped is the shipped model's transcript and the current decoder's
+	// output for it, which every signal but the models' disagreement
+	// judges and the reviewer's answer starts with. If the cache has no
+	// such transcript, as with -no-transcribe, it is vice's.
+	shipped stt.Attempt
 
-	consensus    string // the output that most of the models' transcripts decode to
+	models       []modelDecode
+	consensus    string // the output that most of the transcripts decode to, vice's among them
 	hasConsensus bool
 	repeat       *item // a later transmission that repeats this one
 
@@ -192,18 +192,35 @@ func hashID(id string) uint64 {
 	return h.Sum64()
 }
 
-// decodeItem decodes a report's transcript and, if withModels, the models'
-// transcripts of it.
+// decodeItem decodes vice's and the shipped model's transcripts of a
+// report and, if withModels, the other models' transcripts of it.
 func decodeItem(d decoder, r *report, withModels bool,
 	cache *transcriptCache, models []string) *item {
 	it := &item{report: r, aircraft: r.BuildAircraftMap()}
 	it.time, _ = time.Parse(time.RFC3339Nano, r.Time)
-	a := d.decode(r, it.aircraft, viceModel, r.Transcript, r.RetryTranscript)
-	it.current, it.rules = a.Decoded, a.Rules
+	it.shipped = d.decode(r, it.aircraft, viceModel, r.Transcript, r.RetryTranscript)
+	it.current = it.shipped.Decoded
 	if withModels {
 		it.decodeModels(d, cache, models)
+	} else {
+		it.decodeShipped(d, cache)
 	}
 	return it
+}
+
+// decodeShipped decodes the shipped model's transcript of the transmission
+// if the cache has it, and reports whether it does. vice's own transcript
+// is the shipped model's when vice made it with that model.
+func (it *item) decodeShipped(d decoder, cache *transcriptCache) bool {
+	name := modelName(shippedModel)
+	if modelName(it.report.Model) == name {
+		return true
+	}
+	t, ok := cache.lookup(it.report.ID, name)
+	if ok {
+		it.shipped = d.decode(it.report, it.aircraft, name, t.Text, t.Retry)
+	}
+	return ok
 }
 
 // decodeModels decodes the models' transcripts of the transmission: the
@@ -212,38 +229,48 @@ func (it *item) decodeModels(d decoder, cache *transcriptCache, models []string)
 	r := it.report
 	it.models = nil
 	for _, m := range models {
-		if m == modelName(r.Model) {
+		switch {
+		case m == modelName(r.Model):
 			// See transcribeMissing.
 			it.models = append(it.models, modelDecode{Model: m, Transcript: r.Transcript, Decoded: it.current})
-			continue
+		case m == modelName(shippedModel):
+			if it.decodeShipped(d, cache) {
+				it.models = append(it.models, modelDecode{Model: m, Transcript: it.shipped.Transcript,
+					Decoded: it.shipped.Decoded})
+			}
+		default:
+			if t, ok := cache.lookup(r.ID, m); ok {
+				a := d.decode(r, it.aircraft, m, t.Text, t.Retry)
+				it.models = append(it.models, modelDecode{Model: m, Transcript: a.Transcript, Decoded: a.Decoded})
+			}
 		}
-		t, ok := cache.lookup(r.ID, m)
-		if !ok {
-			continue
-		}
-		a := d.decode(r, it.aircraft, m, t.Text, t.Retry)
-		it.models = append(it.models, modelDecode{Model: m, Transcript: a.Transcript, Decoded: a.Decoded})
-		it.rules = append(it.rules, a.Rules...)
 	}
-	it.answer = it.current
-	if i := slices.IndexFunc(it.models, func(m modelDecode) bool { return m.Model == modelName(shippedModel) }); i >= 0 {
-		it.answer = it.models[i].Decoded
+	it.consensus, it.hasConsensus = consensus(it.voices(), it.aircraft)
+}
+
+// voices returns the models' decodes and, if no model is the one that
+// vice used, the decode of vice's transcript too. An older model's
+// transcript can show where the shipped model went wrong.
+func (it *item) voices() []modelDecode {
+	vice := modelName(it.report.Model)
+	if vice == "" || slices.ContainsFunc(it.models, func(m modelDecode) bool { return m.Model == vice }) {
+		return it.models
 	}
-	it.consensus, it.hasConsensus = consensus(it.models, it.aircraft)
+	return append(slices.Clone(it.models), modelDecode{Model: vice, Transcript: it.report.Transcript, Decoded: it.current})
 }
 
 // settled reports whether more than half of n models decode the
-// transmission as the current decoder decodes vice's transcript, counting
-// only the given models that have a transcript of it.
+// transmission as the current decoder decodes the shipped model's
+// transcript, counting only the given models that have a transcript of it.
 func (it *item) settled(models []string, n int) bool {
 	agree := len(slices.DeleteFunc(slices.Clone(it.models), func(m modelDecode) bool {
-		return !slices.Contains(models, m.Model) || !stt.CommandsEquivalent(m.Decoded, it.current, it.aircraft)
+		return !slices.Contains(models, m.Model) || !stt.CommandsEquivalent(m.Decoded, it.shipped.Decoded, it.aircraft)
 	}))
 	return 2*agree > n
 }
 
-// consensus returns the output that more than half of the models' decodes
-// give, if there are at least two.
+// consensus returns the output that more than half of the decodes give, if
+// there are at least two.
 func consensus(models []modelDecode, aircraft map[string]stt.Aircraft) (string, bool) {
 	if len(models) < 2 {
 		return "", false
@@ -272,8 +299,9 @@ func findRepeats(items []*item) {
 		if a.report.SessionID == "" || a.report.SessionID != b.report.SessionID || b.time.Sub(a.time) > repeatWindow {
 			continue
 		}
-		if callsign(a.current) != "" && callsign(a.current) == callsign(b.current) &&
-			!stt.CommandsEquivalent(a.current, b.current, a.aircraft) && restates(a.current, b.current) {
+		first, second := a.shipped.Decoded, b.shipped.Decoded
+		if callsign(first) != "" && callsign(first) == callsign(second) &&
+			!stt.CommandsEquivalent(first, second, a.aircraft) && restates(first, second) {
 			a.repeat = b
 		}
 	}
@@ -319,47 +347,39 @@ func callsign(decoded string) string {
 func (it *item) signalsAndScore(labelShapes, labelRules map[string]int) (int, []string) {
 	score := 0
 	var signals []string
-	if rule, n, ok := rarest(it.rules, labelRules); ok && n < rareLabels {
+	if rule, n, ok := rarest(it.shipped.Rules, labelRules); ok && n < rareLabels {
 		score += scoreRareRule
 		signals = append(signals, fmt.Sprintf("rare phrase: %d labels use %q", n, rule))
 	}
 	if r := it.repeat; r != nil {
 		score += scoreRepeat
 		signals = append(signals, fmt.Sprintf("repeated %.0f s later as %q, which decodes to %s",
-			r.time.Sub(it.time).Seconds(), r.report.Transcript, show(r.current)))
+			r.time.Sub(it.time).Seconds(), r.shipped.Transcript, show(r.shipped.Decoded)))
 	}
 	switch {
-	case it.hasConsensus && !stt.CommandsEquivalent(it.consensus, it.current, it.aircraft):
+	case it.hasConsensus && !stt.CommandsEquivalent(it.consensus, it.shipped.Decoded, it.aircraft):
 		score += scoreModelsAgree
-		signals = append(signals, "the models' transcripts decode to "+show(it.consensus))
-	case !it.hasConsensus && len(it.models) >= 2:
+		signals = append(signals, "the other transcripts decode to "+show(it.consensus))
+	case !it.hasConsensus && len(it.voices()) >= 2:
 		score += scoreModelsDiffer
-		signals = append(signals, "the models' transcripts do not agree")
+		signals = append(signals, "the transcripts do not agree")
 	}
-	if !it.report.Matches(it.current, it.aircraft) {
+	// Only a change in the decode of the shipped model's transcript is the
+	// decoder's.
+	if modelName(it.report.Model) == modelName(shippedModel) && !it.report.Matches(it.current, it.aircraft) {
 		score += scoreChanged
 		signals = append(signals, "vice decoded it as "+show(it.report.Expected())+" at the time")
 	}
-	if shape, n, ok := rarest(it.shapes(), labelShapes); ok && n < rareLabels {
+	if shape, n, ok := rarest(decodeShapes(it.shipped.Decoded, it.aircraft), labelShapes); ok && n < rareLabels {
 		score += scoreRareShape
 		signals = append(signals, fmt.Sprintf("rare command: %d labels have %s", n, shape))
 	}
 	checks := 0
-	for _, f := range consistencyFlags(it.report.Transcript, it.current) {
+	for _, f := range consistencyFlags(it.shipped.Transcript, it.shipped.Decoded) {
 		checks += scoreCheck
 		signals = append(signals, "check: "+f)
 	}
 	return score + min(checks, maxCheckScore), signals
-}
-
-// shapes returns the command shapes in the current decode and the models'
-// decodes.
-func (it *item) shapes() []string {
-	shapes := decodeShapes(it.current, it.aircraft)
-	for _, m := range it.models {
-		shapes = append(shapes, decodeShapes(m.Decoded, it.aircraft)...)
-	}
-	return shapes
 }
 
 // rarest returns the name that the fewest labels have, by counts, and
@@ -387,8 +407,8 @@ func (it *item) repeatView() *repeatView {
 		return nil
 	}
 	return &repeatView{
-		Transcript: it.repeat.report.Transcript,
-		Decoded:    it.repeat.current,
+		Transcript: it.repeat.shipped.Transcript,
+		Decoded:    it.repeat.shipped.Decoded,
 		Seconds:    it.repeat.time.Sub(it.time).Seconds(),
 		ID:         it.repeat.report.ID,
 	}

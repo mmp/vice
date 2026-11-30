@@ -70,7 +70,7 @@ function renderList() {
     d.className = 'row' + (i === sel ? ' sel' : '');
     d.innerHTML = '<div class="t"></div><div class="m mono"></div>';
     d.querySelector('.t').textContent = it.transcript;
-    d.querySelector('.m').textContent = (it.sample ? 'random sample' : 'score ' + it.score) + ' · ' + (it.current || 'silence');
+    d.querySelector('.m').textContent = (it.sample ? 'random sample' : 'score ' + it.score) + ' · ' + (it.decoded || 'silence');
     d.onclick = () => select(i);
     rows.appendChild(d);
   });
@@ -89,10 +89,10 @@ async function select(i) {
   const id = items[i].id;
   cur = await (await fetch('/api/item?id=' + encodeURIComponent(id))).json();
   const reporter = cur.reporterID ? 'reporter ' + cur.reporterID : cur.sessionID ? 'session ' + cur.sessionID : 'no reporter';
-  let h = '<h2>' + esc(cur.transcript) + '</h2><div class="m mono">' + esc(cur.id) + ' · ' + esc(cur.model) + ' · ' + esc(reporter) + '</div>';
+  let h = '<h2>' + esc(cur.transcript) + '</h2><div class="m mono">' + esc(cur.id) + ' · ' + esc(reporter) + '</div>';
   h += '<div class="sec"><audio id="audio" controls autoplay src="/audio?id=' + encodeURIComponent(id) + '"></audio></div>';
   h += '<div class="sec"><table><tr><th>vice at the time</th><td>' + pick(cur.vice) + '</td></tr>' +
-       '<tr><th>current decoder, vice\'s transcript (' + esc(modelLabel(cur.model)) + ')</th><td>' + pick(cur.current) + '</td></tr>';
+       '<tr><th>current decoder, vice\'s transcript (' + esc(modelLabel(cur.model)) + ')</th><td>' + esc(cur.viceTranscript) + ' → ' + pick(cur.current) + '</td></tr>';
   for (const m of cur.models ?? [])
     h += '<tr><th>current decoder, ' + esc(modelLabel(m.model)) + '</th><td>' + esc(m.transcript) + ' → ' + pick(m.decoded) + '</td></tr>';
   h += '</table></div>';
@@ -150,7 +150,7 @@ function showSelected() {
   const div = document.getElementById('selected');
   const acs = cur.aircraft || [];
   const named = cs => acs.find(a => cs && bareCallsign(a.callsign) === cs);
-  const a = named(bareCallsign(document.getElementById('answer').value)) || named(bareCallsign(cur.current)) ||
+  const a = named(bareCallsign(document.getElementById('answer').value)) || named(bareCallsign(cur.answer)) ||
             acs.find(a => a.addressed);
   if (!a) { div.innerHTML = ''; return; }
   const row = (k, v) => v ? '<tr><th>' + k + '</th><td>' + v + '</td></tr>' : '';
@@ -176,7 +176,7 @@ async function post(url, body) {
 async function save() {
   try {
     const r = await post('/api/save', {id: cur.id, answer: document.getElementById('answer').value, note: document.getElementById('note').value});
-    advance((r.passes ? 'Labeled; vice\'s transcript decodes to it: ' : 'Labeled; vice\'s transcript does not decode to it yet: ') + r.path);
+    advance((r.passes ? 'Labeled; the shipped model\'s transcript decodes to it: ' : 'Labeled; the shipped model\'s transcript does not decode to it yet: ') + r.path);
   } catch (e) { status(e.message, false); }
 }
 

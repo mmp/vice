@@ -102,8 +102,8 @@ func countLabelShapes(labels map[string]label, reports []*report) map[string]int
 }
 
 // countLabelRules returns, for each phraseology rule, the number of labels
-// that the decoder gets right with a decode that uses the rule. The decode
-// is of the shipped model's transcript or, if the cache has none, of vice's.
+// that the decoder gets right with a decode of the shipped model's
+// transcript that uses the rule.
 func countLabelRules(labels map[string]label, reports []*report, cache *transcriptCache,
 	decodes *decodeCache) map[string]int {
 	labeled := util.FilterSlice(reports, func(r *report) bool {
@@ -113,13 +113,12 @@ func countLabelRules(labels map[string]label, reports []*report, cache *transcri
 	rules := make([][]string, len(labeled))
 	inParallel(len(labeled), decodes, func(d decoder, i int) {
 		r := labeled[i]
-		source, text, retry := viceModel, r.Transcript, r.RetryTranscript
-		if t, ok := cache.lookup(r.ID, modelName(shippedModel)); ok {
-			source, text, retry = modelName(shippedModel), t.Text, t.Retry
+		if _, ok := cache.lookup(r.ID, modelName(shippedModel)); !ok && modelName(r.Model) != modelName(shippedModel) {
+			return
 		}
-		aircraft := r.BuildAircraftMap()
-		if a := d.decode(r, aircraft, source, text, retry); labels[r.ID].matches(a.Decoded, a.Transcript, aircraft) {
-			rules[i] = a.Rules
+		it := decodeItem(d, r, false, cache, nil)
+		if labels[r.ID].matches(it.shipped.Decoded, it.shipped.Transcript, it.aircraft) {
+			rules[i] = it.shipped.Rules
 		}
 	})
 	counts := make(map[string]int)

@@ -40,14 +40,14 @@ type testCandidate struct {
 // the statement blocks of speech/stt that a test runs, each with the power
 // of two of its run count, and the phraseology rules that its decode
 // matches. The candidates are the tests in testsDir and, made from each
-// labeled transmission that no test names, a test with vice's transcript and
-// the label's answer. A routine run keeps every test in testsDir and picks
+// labeled transmission that no test names, a test with the shipped model's
+// transcript and the label's answer. A routine run keeps every test in testsDir and picks
 // among the labeled transmissions. With -reselect, it keeps only the tests
 // that testsDir/pinned.txt lists and picks among all of the candidates. It
 // only picks tests that the current decoder passes, and it picks until
 // each feature is in -k tests. With -apply it writes the picks to testsDir
 // and, with -reselect, removes the tests that it did not keep or pick.
-func selectTests(reports []*report, labels map[string]label, testsDir string) error {
+func selectTests(reports []*report, labels map[string]label, cache *transcriptCache, testsDir string) error {
 	pinned, err := readLines(filepath.Join(testsDir, "pinned.txt"))
 	if err != nil {
 		return err
@@ -58,7 +58,7 @@ func selectTests(reports []*report, labels map[string]label, testsDir string) er
 	}
 	defer os.RemoveAll(tmp)
 
-	cands, err := testCandidates(reports, labels, testsDir, filepath.Join(tmp, "labeled"), pinned)
+	cands, err := testCandidates(reports, labels, cache, testsDir, filepath.Join(tmp, "labeled"), pinned)
 	if err != nil {
 		return err
 	}
@@ -104,8 +104,9 @@ func selectTests(reports []*report, labels map[string]label, testsDir string) er
 }
 
 // testCandidates returns the tests in testsDir and, written to labeledDir,
-// a test for each labeled transmission that no test in testsDir names.
-func testCandidates(reports []*report, labels map[string]label, testsDir, labeledDir string,
+// a test for each labeled transmission that no test in testsDir names and
+// that the shipped model has transcribed.
+func testCandidates(reports []*report, labels map[string]label, cache *transcriptCache, testsDir, labeledDir string,
 	pinned map[string]bool) ([]testCandidate, error) {
 	var cands []testCandidate
 	tested := make(map[string]bool)
@@ -133,12 +134,21 @@ func testCandidates(reports []*report, labels map[string]label, testsDir, labele
 		}
 	}
 
+	untranscribed := 0
 	for _, r := range reports {
 		l, ok := labels[r.ID]
 		if !ok || tested[r.ID] {
 			continue
 		}
 		tf := r.TestFile
+		if name := modelName(shippedModel); modelName(r.Model) != name {
+			t, ok := cache.lookup(r.ID, name)
+			if !ok {
+				untranscribed++
+				continue
+			}
+			tf.Transcript, tf.RetryTranscript, tf.Model = t.Text, t.Retry, name
+		}
 		tf.Callsign, tf.Command, tf.Reason, tf.Report = l.Callsign, l.Command, l.Note, r.ID
 		path, err := writeTest(labeledDir, tf)
 		if err != nil {
@@ -150,6 +160,10 @@ func testCandidates(reports []*report, labels map[string]label, testsDir, labele
 		}
 		cands = append(cands, testCandidate{name: strings.TrimSuffix(filepath.Base(path), ".json"), path: path,
 			size: info.Size()})
+	}
+	if untranscribed > 0 {
+		fmt.Printf("%d labeled transmissions have no transcript from %s; run sttreview without -no-transcribe\n",
+			untranscribed, modelName(shippedModel))
 	}
 	return cands, nil
 }

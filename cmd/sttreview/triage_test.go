@@ -63,8 +63,9 @@ func TestTriage(t *testing.T) {
 		// Cut off, and said again 10 seconds later.
 		decodedReport(t, "d/2", 100, "american one twenty three descend and"),
 		decodedReport(t, "d/3", 110, "american one twenty three descend and maintain five thousand"),
-		// The models' transcripts agree on a command that vice missed.
-		decodedReport(t, "d/4", 200, "american one twenty three heading"),
+		// The shipped model's transcript and vice's, from an older model,
+		// decode differently.
+		olderModelReport(t, "d/4", 200, "american one twenty three heading"),
 		// Reviewed already.
 		decodedReport(t, "d/5", 300, "american one twenty three heading"),
 		// Understood, but no label has a squawk code.
@@ -75,6 +76,9 @@ func TestTriage(t *testing.T) {
 		// repeat.
 		decodedReport(t, "d/8", 500, "american one twenty three turn left heading two seven zero"),
 		decodedReport(t, "d/9", 508, "american one twenty three descend and maintain four thousand"),
+		// The other transcripts agree on a command that the shipped
+		// model's misses.
+		olderModelReport(t, "d/10", 600, "united four fifty six descend and maintain five thousand"),
 	}
 	cache, err := loadTranscriptCache(filepath.Join(t.TempDir(), "transcripts.jsonl"))
 	if err != nil {
@@ -88,20 +92,23 @@ func TestTriage(t *testing.T) {
 	models := []string{modelName(shippedModel), "b", "c"}
 	for _, m := range models {
 		add("d/1", m, "united four fifty six descend and maintain five thousand")
-		add("d/4", m, "american one twenty three fly heading two seven zero")
 	}
+	add("d/4", models[0], "american one twenty three fly heading two seven zero")
+	add("d/10", models[0], "united four fifty six descend and maintain nine thousand")
+	add("d/10", models[1], "united four fifty six descend and maintain five thousand")
+	add("d/10", models[2], "united four fifty six descend and maintain five thousand")
 
 	reviewed := map[string]bool{"d/5": true}
 	decoded := decodeAll(reports, reviewed, cache, models, nil)
 	// Every rule is common but the squawk's.
 	labelRules := make(map[string]int)
 	for _, it := range decoded {
-		for _, rule := range it.rules {
+		for _, rule := range it.shipped.Rules {
 			labelRules[rule] = rareLabels
 		}
 	}
 	squawk := slices.IndexFunc(decoded, func(it *item) bool { return it.report.ID == "d/6" })
-	for _, rule := range decoded[squawk].rules {
+	for _, rule := range decoded[squawk].shipped.Rules {
 		if strings.Contains(rule, "squawk") {
 			delete(labelRules, rule)
 		}
@@ -116,33 +123,45 @@ func TestTriage(t *testing.T) {
 			t.Errorf("%s with score %d comes after a score of %d", it.report.ID, it.score, items[i-1].score)
 		}
 	}
-	// d/6, d/2, and d/4 are flagged, in the order of their strongest
+	// d/6, d/2, d/10, and d/4 are flagged, in the order of their strongest
 	// signals. The others have no signal, so they come after as random
-	// samples. d/5 is reviewed.
-	flagged := []string{"d/6", "d/2", "d/4"}
+	// samples, one of them in the fifth place. d/5 is reviewed.
+	flagged := []string{"d/6", "d/2", "d/10", "d/4"}
 	for i, id := range flagged {
 		if items[i].report.ID != id {
 			t.Errorf("item %d is %s, want %s", i, items[i].report.ID, id)
 		}
 	}
-	if n := len(util.FilterSlice(items, func(it *item) bool { return !it.sample })); len(items) != 8 || n != len(flagged) {
-		t.Fatalf("listed %d transmissions, %d flagged; want 8, with %q flagged", len(items), n, flagged)
+	if n := len(util.FilterSlice(items, func(it *item) bool { return !it.sample })); len(items) != 9 || n != len(flagged) {
+		t.Fatalf("listed %d transmissions, %d flagged; want 9, with %q flagged", len(items), n, flagged)
 	}
 	if it := byID["d/6"]; it.score != scoreRareRule+scoreRareShape || len(it.signals) != 2 ||
 		!strings.HasPrefix(it.signals[0], "rare phrase: 0 labels use") || it.signals[1] != "rare command: 0 labels have SQ#" {
 		t.Errorf("d/6: score %d, signals %q", it.score, it.signals)
 	}
-	if it := byID["d/2"]; it.repeat == nil || it.repeat.report.ID != "d/3" || it.repeat.current != "AAL123 D50" {
+	if it := byID["d/2"]; it.repeat == nil || it.repeat.report.ID != "d/3" || it.repeat.shipped.Decoded != "AAL123 D50" {
 		t.Errorf("d/2: repeat %v", it.repeatView())
 	}
-	// The answer starts as the decode of the shipped model's transcript.
-	if it := byID["d/4"]; !it.hasConsensus || it.consensus != "AAL123 H270" || it.answer != "AAL123 H270" {
-		t.Errorf("d/4: consensus %q, answer %q", it.consensus, it.answer)
+	// The signals and the answer judge the shipped model's transcript.
+	if it := byID["d/4"]; it.score != scoreModelsDiffer || it.shipped.Decoded != "AAL123 H270" {
+		t.Errorf("d/4: score %d, signals %q, shipped decode %q", it.score, it.signals, it.shipped.Decoded)
 	}
-	// No model transcribed d/2, so its answer starts as the current decode.
-	if it := byID["d/2"]; it.answer != it.current {
-		t.Errorf("d/2: answer %q, want the current decode %q", it.answer, it.current)
+	if it := byID["d/10"]; it.score != scoreModelsAgree || it.consensus != "UAL456 D50" || it.shipped.Decoded != "UAL456 D90" {
+		t.Errorf("d/10: score %d, signals %q, consensus %q, shipped decode %q", it.score, it.signals, it.consensus,
+			it.shipped.Decoded)
 	}
+	// No model transcribed d/2, so the shipped decode is vice's.
+	if it := byID["d/2"]; it.shipped.Decoded != it.current {
+		t.Errorf("d/2: shipped decode %q, want the current decode %q", it.shipped.Decoded, it.current)
+	}
+}
+
+// olderModelReport returns a report of a transmission that vice
+// transcribed with an older model and decoded as the current decoder does.
+func olderModelReport(t *testing.T, id string, seconds int, transcript string) *report {
+	r := decodedReport(t, id, seconds, transcript)
+	r.Model = "ggml-medium.en-jlvatc-q5_0.bin"
+	return r
 }
 
 func TestRestates(t *testing.T) {

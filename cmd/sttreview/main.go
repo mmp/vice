@@ -21,12 +21,14 @@
 // Before it ranks the transmissions that are not reviewed, sttreview
 // transcribes their audio with other speech recognition models, unless the
 // transcripts are cached already or cannot change the ranking (see
-// transcribeMissing). The signals that rank a transmission are a later
-// repeat of it in the same session, the decodes of the models'
-// transcripts, a decode that differs from vice's at the time, checks of
-// the transcript against the decode, and a decode with a kind of command
-// that few labels have. The answer that the page starts with is the
-// current decoder's output for the shipped model's transcript.
+// transcribeMissing). The signals that rank a transmission judge the
+// current decoder's output for the shipped model's transcript: a
+// phraseology rule in it that few labels use, a later repeat of it in the
+// same session, other transcripts that decode differently (vice's own
+// among them, if vice used an older model), a change since vice decoded
+// the same transcript, checks of the transcript against the decode, and a
+// kind of command that few labels have. The answer that the page starts
+// with is that output.
 //
 // With -score, sttreview instead reports, for vice's transcripts and each
 // model's, how often the current decoder's output is the label's: the
@@ -136,7 +138,7 @@ func run(mirror string) error {
 	parakeet.SetLogCallback(nil)
 
 	if *selectFlag {
-		return selectTests(reports, labels, *testsFlag)
+		return selectTests(reports, labels, cache, *testsFlag)
 	}
 
 	if *score {

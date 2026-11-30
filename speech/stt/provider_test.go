@@ -5767,7 +5767,17 @@ func TestSTTFromJSONFiles(t *testing.T) {
 
 			aircraft := testFile.BuildAircraftMap()
 
+			// A test with a second transcript decodes as vice does, with
+			// the retry that an inconclusive first transcript calls for.
 			a := provider.Decode(aircraft, testFile.Transcript)
+			if retry := testFile.RetryTranscript; retry != nil {
+				rd, err := provider.DecodeWithRetry(aircraft, testFile.Transcript, "",
+					func() (string, error) { return *retry, nil })
+				if err != nil {
+					t.Fatal(err)
+				}
+				a = rd.Attempt
+			}
 			if *printRules {
 				for _, rule := range a.Rules {
 					fmt.Println("rule:", rule)

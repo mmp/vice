@@ -82,7 +82,7 @@ func (s *server) handler() http.Handler {
 type listedItem struct {
 	ID         string `json:"id"`
 	Transcript string `json:"transcript"`
-	Current    string `json:"current"`
+	Decoded    string `json:"decoded"` // the current decoder's output for Transcript
 	Score      int    `json:"score"`
 	Sample     bool   `json:"sample"`
 }
@@ -92,7 +92,7 @@ func (s *server) serveItems(w http.ResponseWriter, r *http.Request) {
 	defer s.mu.Unlock()
 	list := make([]listedItem, len(s.items))
 	for i, it := range s.items {
-		list[i] = listedItem{ID: it.report.ID, Transcript: it.report.Transcript, Current: it.current,
+		list[i] = listedItem{ID: it.report.ID, Transcript: it.shipped.Transcript, Decoded: it.shipped.Decoded,
 			Score: it.score, Sample: it.sample}
 	}
 	writeJSON(w, list)
@@ -100,20 +100,21 @@ func (s *server) serveItems(w http.ResponseWriter, r *http.Request) {
 
 // itemView is everything the page shows about a transmission.
 type itemView struct {
-	ID         string         `json:"id"`
-	Time       string         `json:"time"`
-	ReporterID string         `json:"reporterID"`
-	SessionID  string         `json:"sessionID"`
-	Transcript string         `json:"transcript"`
-	Model      string         `json:"model"`   // the recognizer that vice used
-	Vice       string         `json:"vice"`    // vice's decode at the time
-	Current    string         `json:"current"` // the current decoder's
-	Answer     string         `json:"answer"`  // what the answer field starts with
-	Signals    []string       `json:"signals"`
-	Models     []modelDecode  `json:"models"` // the models' transcripts and decodes, the shipped model's first
-	Repeat     *repeatView    `json:"repeat,omitempty"`
-	Sample     bool           `json:"sample"`
-	Aircraft   []aircraftView `json:"aircraft"`
+	ID             string         `json:"id"`
+	Time           string         `json:"time"`
+	ReporterID     string         `json:"reporterID"`
+	SessionID      string         `json:"sessionID"`
+	Transcript     string         `json:"transcript"`     // the shipped model's
+	ViceTranscript string         `json:"viceTranscript"` // the transcript that vice used
+	Model          string         `json:"model"`          // the recognizer that vice used
+	Vice           string         `json:"vice"`           // vice's decode at the time
+	Current        string         `json:"current"`        // the current decoder's, for vice's transcript
+	Answer         string         `json:"answer"`         // what the answer field starts with
+	Signals        []string       `json:"signals"`
+	Models         []modelDecode  `json:"models"` // the models' transcripts and decodes, the shipped model's first
+	Repeat         *repeatView    `json:"repeat,omitempty"`
+	Sample         bool           `json:"sample"`
+	Aircraft       []aircraftView `json:"aircraft"`
 }
 
 // aircraftView is an aircraft in a transmission's context, with what a
@@ -180,19 +181,20 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v := itemView{
-		ID:         it.report.ID,
-		Time:       it.report.Time,
-		ReporterID: it.report.ReporterID,
-		SessionID:  it.report.SessionID,
-		Transcript: it.report.Transcript,
-		Model:      it.report.Model,
-		Vice:       it.report.Expected(),
-		Current:    it.current,
-		Answer:     it.answer,
-		Signals:    it.signals,
-		Models:     it.models,
-		Repeat:     it.repeatView(),
-		Sample:     it.sample,
+		ID:             it.report.ID,
+		Time:           it.report.Time,
+		ReporterID:     it.report.ReporterID,
+		SessionID:      it.report.SessionID,
+		Transcript:     it.shipped.Transcript,
+		ViceTranscript: it.report.Transcript,
+		Model:          it.report.Model,
+		Vice:           it.report.Expected(),
+		Current:        it.current,
+		Answer:         it.shipped.Decoded,
+		Signals:        it.signals,
+		Models:         it.models,
+		Repeat:         it.repeatView(),
+		Sample:         it.sample,
 	}
 	for _, name := range util.SortedMapKeys(it.report.STTAircraft) {
 		ac := it.report.STTAircraft[name]
@@ -241,7 +243,7 @@ type answer struct {
 // saved says where a label went.
 type saved struct {
 	Path   string `json:"path"`
-	Passes bool   `json:"passes"` // whether the current decoder gives it for vice's transcript
+	Passes bool   `json:"passes"` // whether the current decoder gives it for the shipped model's transcript
 }
 
 func (s *server) save(w http.ResponseWriter, r *http.Request) {
@@ -264,7 +266,7 @@ func (s *server) save(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	result := saved{Passes: l.matches(it.current, it.report.Transcript, it.aircraft)}
+	result := saved{Passes: l.matches(it.shipped.Decoded, it.shipped.Transcript, it.aircraft)}
 	var err error
 	if result.Path, err = writeReportFile(s.labelsDir, l.Report, l); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)

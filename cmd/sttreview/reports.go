@@ -153,7 +153,11 @@ func loadTranscriptCache(path string) (*transcriptCache, error) {
 }
 
 // lookup returns the model's transcript of the report, if the cache has it.
+// A nil cache has none.
 func (c *transcriptCache) lookup(report, model string) (transcript, bool) {
+	if c == nil {
+		return transcript{}, false
+	}
 	t, ok := c.transcripts[transcriptKey{report, model}]
 	return t, ok
 }
