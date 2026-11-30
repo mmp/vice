@@ -5813,10 +5813,11 @@ func TestHoldInstructions(t *testing.T) {
 		{"mile legs", "American 870 hold west of Aston on the two seven zero radial seven mile legs left turns", "AAL870 HASTON/R270/7NM/L"},
 		{"mile leg singular", "American 870 hold west of Aston on the two seven zero radial five mile leg", "AAL870 HASTON/R270/5NM/R"},
 		{"right turns by default", "American 870 hold west of Aston on the two seven zero radial", "AAL870 HASTON/R270/R"},
-		{"cleared to a fix on the route", "American 870 cleared to Aston hold west as published", "AAL870 HASTON"},
+		{"cleared to a fix on the route", "American 870 cleared to Aston hold west as published", "AAL870 DASTON HASTON"},
 		{"cleared to a fix off the route", "American 870 cleared to Sweet hold west as published", "AAL870 DSWEET HSWEET"},
+		{"cleared direct to a fix on the route", "American 870 cleared direct Aston hold west as published", "AAL870 DASTON HASTON"},
 		{"cleared to a fix with a hold given", "American 870 cleared to Aston hold west on the two seven zero radial seven mile legs left turns",
-			"AAL870 HASTON/R270/7NM/L"},
+			"AAL870 DASTON HASTON/R270/7NM/L"},
 	}
 	provider := NewTranscriber(nil)
 	for _, tt := range tests {

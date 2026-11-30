@@ -648,19 +648,16 @@ func compose(cmds []string, ac *Aircraft) []string {
 		}
 	}
 	// "Cleared to SWEET, hold west, as published": the hold is at the fix
-	// of the direct before it. A fix on the route is flown to by the route.
+	// of the direct before it.
 	for i, cmd := range cmds {
 		spec, ok := strings.CutPrefix(cmd, holdMarker)
 		if !ok {
 			continue
 		}
 		cmds[i] = "SAYAGAIN/FIX"
-		for j, prev := range slices.Backward(cmds[:i]) {
+		for _, prev := range slices.Backward(cmds[:i]) {
 			if fix, ok := strings.CutPrefix(prev, "D"); ok && isDirect(prev) && !strings.Contains(fix, "/") {
 				cmds[i] = "H" + fix + spec
-				if ac != nil && slices.Contains(ac.Route, fix) {
-					cmds[j] = ""
-				}
 				break
 			}
 		}
