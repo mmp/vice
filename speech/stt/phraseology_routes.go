@@ -217,6 +217,10 @@ func (p *phraseology) defineRouteRules() {
 		return fmt.Sprintf("A%s/D%d", c.str(0), c.int(1))
 	}
 	p.command("after|at {fix} {thousands}", afterFixAltitude)
+	// "After LAKEVIEW, proceed direct DENIS" (7110.65 4-4-1).
+	p.command("after {fix} [proceed|cleared] direct [to] {fix}", func(c captured) string {
+		return fmt.Sprintf("D%s/D%s", c.str(0), c.str(1))
+	}).in(categoryRoute)
 	p.command("[except] after {fix} maintain {altitude_fl}", afterFixAltitude)
 	// "Maintain six thousand until LAKEVIEW, then descend and maintain four
 	// thousand" (7110.65 4-5-7).

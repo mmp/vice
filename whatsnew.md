@@ -20,6 +20,7 @@
   - "Maintain (altitude) until (fix), then descend and maintain (altitude)"
   - "Contact tower at (fix)" (`AROSLY/TO`, `AFAF/TO`)
   - "Descend at pilot's discretion" (`D60/PD`, `D240/PD280`)
+  - "After (fix), proceed direct (fix)" (`DCAMRN/DROSLY`)
 - Pilots act faster on traffic alerts that say "immediately"
 - Speeds given "until" a fix or mile final now end there
 - "Resume the STAR" now works after a direct to one of its fixes

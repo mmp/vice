@@ -4716,6 +4716,7 @@ func TestInquiriesAndInformation(t *testing.T) {
 		{"will give you higher", "American 870 will give you higher in about five miles", "AAL870 ROGER"},
 		{"have lower for you", "American 870 i'll have lower for you in two minutes", "AAL870 ROGER"},
 		{"say flight level", "American 870 say flight level", "AAL870 SA"},
+		{"after a fix direct", "American 870 after camrn proceed direct sky harbor", "AAL870 DCAMRN/DKPHX"},
 		{"expect lower", "American 870 expect lower in two minutes", "AAL870 ROGER"},
 		{"expect lower after an instruction", "American 870 descend and maintain one zero thousand expect lower in one zero miles", "AAL870 D100"},
 		{"say approach request", "American 870 say approach request", "AAL870 SAYAPP"},
