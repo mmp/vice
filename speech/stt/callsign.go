@@ -59,6 +59,11 @@ func makeAddressee(key string, ac Aircraft) addressee {
 		}
 		name = words[:i]
 		a.ident = strings.TrimLeft(callsign, "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+		if a.ident == "" && len(words) == len(callsign) {
+			// A registration with no digits is spelled out with a word
+			// for each letter so all of it is the identifier.
+			name, a.ident = nil, callsign
+		}
 	}
 	if len(name) > 0 {
 		a.names = append(a.names, makeVocabWord(strings.Join(name, " ")))

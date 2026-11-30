@@ -1060,6 +1060,18 @@ func GetTrailing3Spoken(callsign string) string {
 	return strings.Join(parts, " ")
 }
 
+// spelledCallsign reports whether a callsign is spelled out character by
+// character. That is an N-number or a registration with no digits such as
+// the Canadian CGABC which has no flight number and no telephony.
+func spelledCallsign(callsign string) bool {
+	prefix, fnum := av.SplitCallsign(callsign)
+	if prefix == "N" {
+		return true
+	}
+	_, ok := db.DB.Callsigns[prefix]
+	return fnum == "" && !ok
+}
+
 // GetCallsignSpoken returns the spoken telephony string for a callsign, formatted as it would be
 // pronounced. It is the speech-to-text spelling: it keys the command parser's aircraft context,
 // so it uses the plain telephony name rather than the pronunciation files' voice-synthesis
@@ -1068,8 +1080,8 @@ func GetTrailing3Spoken(callsign string) string {
 func GetCallsignSpoken(callsign string, cwtCategory string) string {
 	prefix, fnum := av.SplitCallsign(callsign)
 
-	// GA N-numbers: spell out character by character
-	if prefix == "N" {
+	// Spell out N-numbers and other registrations character by character
+	if spelledCallsign(callsign) {
 		var s []string
 		for _, ch := range callsign {
 			if ch >= '0' && ch <= '9' {
@@ -1313,7 +1325,7 @@ func (CallsignSnippetFormatter) Written(arg any) (string, error) {
 	}
 
 	icao, fnum := av.SplitCallsign(callsign)
-	if icao == "N" {
+	if spelledCallsign(callsign) {
 		// For GA callsigns with type form, show abbreviated version
 		if useTypeForm && acType != "" {
 			acAlias := db.DB.AircraftTypeAliases[acType]
@@ -1367,7 +1379,7 @@ func (CallsignSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) {
 
 	icao, fnum := av.SplitCallsign(callsign)
 
-	if icao == "N" {
+	if spelledCallsign(callsign) {
 		// For GA callsigns with type form, use aircraft type + trailing 3
 		if useTypeForm && acType != "" {
 			typeVariants := db.DB.Say.ACTypes[acType]
@@ -1388,7 +1400,7 @@ func (CallsignSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) {
 			}
 		}
 
-		// Default: spell out the full N-number
+		// Otherwise spell out the full registration
 		var s []string
 		for _, ch := range callsign {
 			if ch >= '0' && ch <= '9' {
