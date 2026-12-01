@@ -1806,7 +1806,7 @@
       "icao": "9j",
       "name": "General Aviation Zambia",
       "callsign": {
-        "name": "Niner Juliet",
+        "name": "Niner Juliett",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -9960,7 +9960,7 @@
       "icao": "j2",
       "name": "General Aviation Djibouti",
       "callsign": {
-        "name": "Juliet Two",
+        "name": "Juliett Two",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -10008,7 +10008,7 @@
       "icao": "j3",
       "name": "General Aviation Grenada",
       "callsign": {
-        "name": "Juliet Three",
+        "name": "Juliett Three",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -10056,7 +10056,7 @@
       "icao": "j5",
       "name": "General Aviation Guinea Bissau",
       "callsign": {
-        "name": "Juliet Five",
+        "name": "Juliett Five",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -10104,7 +10104,7 @@
       "icao": "j6",
       "name": "General Aviation Saint Lucia",
       "callsign": {
-        "name": "Juliet Six",
+        "name": "Juliett Six",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -10152,7 +10152,7 @@
       "icao": "j7",
       "name": "General Aviation Dominica",
       "callsign": {
-        "name": "Juliet Seven",
+        "name": "Juliett Seven",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -10200,7 +10200,7 @@
       "icao": "j8",
       "name": "General Aviation Saint Vincent and the Grenadines",
       "callsign": {
-        "name": "Juliet Eight",
+        "name": "Juliett Eight",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -10248,7 +10248,7 @@
       "icao": "ja",
       "name": "General Aviation Japen",
       "callsign": {
-        "name": "Juliet Alpha",
+        "name": "Juliett Alpha",
         "callsignFormats": ["####", "###@", "##@@"]
       },
       "fleets": {
@@ -10585,7 +10585,7 @@
       "icao": "ju",
       "name": "General Aviation Mongolia",
       "callsign": {
-        "name": "Juliet Uniform",
+        "name": "Juliett Uniform",
         "callsignFormats": ["####"]
       },
       "fleets": {
@@ -10633,7 +10633,7 @@
       "icao": "jy",
       "name": "General Aviation Jordan",
       "callsign": {
-        "name": "Juliet Yankee",
+        "name": "Juliett Yankee",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -13809,7 +13809,7 @@
       "icao": "pj",
       "name": "General Aviation Netherlands Antilles",
       "callsign": {
-        "name": "Papa Juliet",
+        "name": "Papa Juliett",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -16657,7 +16657,7 @@
       "icao": "tj",
       "name": "General Aviation Cameroon",
       "callsign": {
-        "name": "Tango Juliet",
+        "name": "Tango Juliett",
         "callsignFormats": ["@@@"]
       },
       "fleets": {
@@ -19055,7 +19055,7 @@
       "icao": "yj",
       "name": "General Aviation Vanuatu",
       "callsign": {
-        "name": "Yankee Juliet",
+        "name": "Yankee Juliett",
         "callsignFormats": ["@@#", "@@##"]
       },
       "fleets": {
@@ -19391,7 +19391,7 @@
       "icao": "yv",
       "name": "General Aviation Venezuela",
       "callsign": {
-        "name": "Yankee Viktor",
+        "name": "Yankee Victor",
         "callsignFormats": ["####"]
       },
       "fleets": {
@@ -19708,7 +19708,7 @@
       "icao": "zj",
       "name": "General Aviation Jersey",
       "callsign": {
-        "name": "Zulu Juliet",
+        "name": "Zulu Juliett",
         "callsignFormats": ["@@@"]
       },
       "fleets": {

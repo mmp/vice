@@ -1061,35 +1061,57 @@ func GetTrailing3Spoken(callsign string) string {
 }
 
 // isSpelledCallsign reports whether a callsign is spelled out character by
-// character. That is an N-number, a registration whose country prefix has a
-// digit such as Aruba's P4ABC or a registration with no digits such as the
-// Canadian CGABC which has no flight number and no telephony.
+// character. That is an N-number, another country's registration such as
+// Aruba's P4ABC or the Congo's TN123AB, or a callsign with no digits and no
+// telephony such as the Canadian CGABC.
 func isSpelledCallsign(callsign string) bool {
 	prefix, fnum := av.SplitCallsign(callsign)
-	if prefix == "N" || isDigitPrefixRegistration(callsign) {
+	if prefix == "N" || isRegistration(callsign) {
 		return true
 	}
 	_, ok := db.DB.Callsigns[prefix]
 	return fnum == "" && !ok
 }
 
-// isDigitPrefixRegistration reports whether a callsign is a registration of a
-// country whose prefix has a digit in it such as P4, 3A or 9XR. A military
-// callsign can start the same way, as the USAF's A61234 starts with the
-// UAE's A6, so the rest of the callsign must fit one of the country's
-// formats.
-func isDigitPrefixRegistration(callsign string) bool {
+// isRegistration reports whether a callsign is a country's prefix followed
+// by a callsign that fits one of the country's formats. A prefix with a
+// digit, such as P4, 3A or 9XR, belongs to a country. A prefix of one or
+// two letters belongs to a country when its telephony spells it in the
+// spelling alphabet, as "Tango November" does TN but "Navy" does not VV,
+// and the letters before the first digit are not another airline's code,
+// as Republic's RPA1234 is not the Philippines' RP. The formats tell a
+// registration from a military callsign that starts the same way, as the
+// USAF's A61234 starts with the UAE's A6.
+func isRegistration(callsign string) bool {
+	letters, _ := av.SplitCallsign(callsign)
+	_, lettersAreAirline := db.DB.Callsigns[letters]
 	for n := 1; n <= 3 && n < len(callsign); n++ {
 		code := callsign[:n]
-		if !strings.ContainsAny(code, "0123456789") {
+		al, ok := db.DB.Airlines[code]
+		if !ok || !slices.ContainsFunc(al.Callsign.CallsignFormats, func(f string) bool { return fitsCallsignFormat(callsign[n:], f) }) {
 			continue
 		}
-		if al, ok := db.DB.Airlines[code]; ok &&
-			slices.ContainsFunc(al.Callsign.CallsignFormats, func(f string) bool { return fitsCallsignFormat(callsign[n:], f) }) {
+		if strings.ContainsAny(code, "0123456789") ||
+			(n <= 2 && spellsCode(al.Callsign.Name, code) && (code == letters || !lettersAreAirline)) {
 			return true
 		}
 	}
 	return false
+}
+
+// spellsCode reports whether telephony is code said in the spelling
+// alphabet, one word per letter.
+func spellsCode(telephony, code string) bool {
+	words := strings.Fields(strings.ToLower(telephony))
+	if len(words) != len(code) {
+		return false
+	}
+	for i, w := range words {
+		if c := code[i]; c < 'A' || c > 'Z' || w != SpellingAlphabet[c-'A'] {
+			return false
+		}
+	}
+	return true
 }
 
 // fitsCallsignFormat reports whether s could have come from a callsign
@@ -1521,6 +1543,12 @@ func letterArg(arg any) (string, error) {
 func (LetterSnippetFormatter) Written(arg any) (string, error) {
 	return letterArg(arg)
 }
+
+// SpellingAlphabet is the radiotelephony spelling alphabet, from alpha to
+// zulu.
+var SpellingAlphabet = [26]string{"alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india",
+	"juliett", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo", "sierra", "tango",
+	"uniform", "victor", "whiskey", "xray", "yankee", "zulu"}
 
 var spokenLetters = map[string]string{
 	"A": "alpha", "B": "brahvo", "C": "charlie", "D": "delta",

@@ -293,19 +293,25 @@ func TestFlightNumberSpoken(t *testing.T) {
 }
 
 // Registrations are spelled out like N-numbers whether the country prefix
-// is letters like CG, a letter and a digit like P4 or a digit and a letter
-// like 3A.
+// is letters like TN, a letter and a digit like P4 or a digit and a letter
+// like 3A. So are callsigns with no digits like CGABC. Military and airline
+// callsigns that start like a registration keep their telephony.
 func TestRegistrationSpelledOut(t *testing.T) {
-	airline := func(formats ...string) av.Airline {
+	airline := func(telephony string, formats ...string) av.Airline {
 		var al av.Airline
+		al.Callsign.Name = telephony
 		al.Callsign.CallsignFormats = formats
 		return al
 	}
-	db.DB = &db.StaticDatabase{
-		Callsigns: map[string]string{"AAL": "American", "A": "A", "A6": "Alpha Six", "P4": "Papa Four", "3A": "Three Alpha"},
-		Airlines: map[string]av.Airline{"A": airline("#####"), "A6": airline("@@@", "GY#"), "P4": airline("@@@"),
-			"3A": airline("@@@")},
+	airlines := map[string]av.Airline{"AAL": airline("American", "####"), "A": airline("A", "#####"),
+		"A6": airline("Alpha Six", "@@@", "GY#"), "P4": airline("Papa Four", "@@@"), "3A": airline("Three Alpha", "@@@"),
+		"TN": airline("Tango November", "###@@"), "HZ": airline("Hotel Zulu", "@@#"), "VV": airline("Navy", "#####"),
+		"RP": airline("Romeo Papa", "@####"), "RPA": airline("Brickyard", "####")}
+	callsigns := make(map[string]string)
+	for icao, al := range airlines {
+		callsigns[icao] = al.Callsign.Name
 	}
+	db.DB = &db.StaticDatabase{Airlines: airlines, Callsigns: callsigns}
 	r := rand.Make()
 	for _, tc := range []struct{ callsign, written, spoken string }{
 		{"CGABC", "CGABC", "charlie golf alpha brahvo charlie"},
@@ -316,6 +322,11 @@ func TestRegistrationSpelledOut(t *testing.T) {
 		{"N12AB", "N12AB", "November one two alpha brahvo"},
 		{"AAL12", "American 12", "American 12"},
 		{"A61234", "A 61234", "A six one two three four"}, // USAF rather than the UAE's A6
+		{"TN123AB", "TN123AB", "tango November one two three alpha brahvo"},
+		{"HZAB1", "HZAB1", "hotel zulu alpha brahvo one"},
+		{"VV12345", "Navy 12345", "Navy one two three four five"},
+		{"RPC1234", "RPC1234", "Romeo Pahpah charlie one two three four"},
+		{"RPA1234", "Brickyard 1234", "Brickyard 12 34"}, // Republic rather than the Philippines' RP
 	} {
 		arg := CallsignArg{Callsign: av.ADSBCallsign(tc.callsign)}
 		if got, err := (CallsignSnippetFormatter{}).Written(arg); err != nil || got != tc.written {

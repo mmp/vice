@@ -11,6 +11,7 @@ import (
 	"sync"
 
 	"github.com/mmp/vice/sim"
+	"github.com/mmp/vice/speech"
 )
 
 // This file finds which aircraft a transmission addresses. A callsign is
@@ -627,12 +628,10 @@ func (d *decoding) identCharAt(pos int) bool {
 	return ok
 }
 
-// alphabet is the radiotelephony spelling alphabet.
+// alphabet is the spelling alphabet as vocabulary words.
 var alphabet = func() []vocabWord {
 	var words []vocabWord
-	for _, w := range []string{"alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india",
-		"juliett", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo", "sierra", "tango",
-		"uniform", "victor", "whiskey", "xray", "yankee", "zulu"} {
+	for _, w := range speech.SpellingAlphabet {
 		words = append(words, makeVocabWord(w))
 	}
 	return words
