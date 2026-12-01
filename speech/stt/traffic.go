@@ -37,11 +37,16 @@ var (
 )
 
 // aircraftTypeNumbers are numbers that name an aircraft type and so are
-// not an altitude.
+// not an altitude. Some are also altitudes in feet ("CRJ nine hundred",
+// "nine hundred feet below you"). aircraftTypeNumberEnd tells them apart.
 var aircraftTypeNumbers = map[string]bool{
 	"737": true, "738": true, "739": true, "757": true, "747": true, "767": true, "777": true, "787": true,
 	"319": true, "320": true, "321": true, "330": true, "340": true, "350": true, "380": true, "788": true,
 	"789": true, "748": true, "359": true,
+	"200": true, "400": true, "500": true, "700": true, "900": true,
+	"145": true, "170": true, "175": true, "190": true, "195": true,
+	"152": true, "172": true, "182": true, "206": true, "208": true, "210": true, "310": true, "414": true,
+	"421": true,
 }
 
 // readTraffic reads a traffic advisory after the word "traffic" and
@@ -301,13 +306,23 @@ var trafficWords = map[string]bool{
 	"runway": true, "type": true, "unknown": true, "altitude": true, "indicates": true, "triple": true,
 }
 
+// altitudeFollowers are the words that, after a number, make it an
+// altitude or a part of one: "nine hundred feet below you", "two hundred
+// six thousand".
+var altitudeFollowers = map[string]bool{
+	"feet": true, "foot": true, "above": true, "below": true, "thousand": true, "hundred": true,
+}
+
 // aircraftTypeNumberEnd returns the position after the number of an
 // aircraft type that starts at pos ("seven thirty seven"), or pos if
-// there is none.
+// there is none. A number after "at" is an altitude.
 func (d *decoding) aircraftTypeNumberEnd(pos int) int {
 	end := pos
+	if d.text(pos-1) == "at" {
+		return end
+	}
 	for _, r := range d.readNumbers(pos) {
-		if aircraftTypeNumbers[r.digits] {
+		if aircraftTypeNumbers[r.digits] && !altitudeFollowers[d.text(r.end)] {
 			end = max(end, r.end)
 		}
 	}

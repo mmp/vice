@@ -3721,6 +3721,62 @@ func TestTrafficAdvisorySTTPatterns(t *testing.T) {
 			expected: "AAL123 TRAFFIC/2/6/+20",
 		},
 		{
+			name:       "type number then altitude in group form",
+			transcript: "Frontier Flight 12 30 traffic one o'clock seven miles northeast bound citation five fifty one zero thousand",
+			aircraft: map[string]Aircraft{
+				"Frontier 1230": {Callsign: "FFT1230", State: "arrival", Altitude: 11000},
+			},
+			expected: "FFT1230 TRAFFIC/1/7/100",
+		},
+		{
+			name:       "regional jet type in hundreds is not an altitude",
+			transcript: "Frontier 1230 traffic one o'clock seven miles northeast bound a CRJ nine hundred one zero thousand",
+			aircraft: map[string]Aircraft{
+				"Frontier 1230": {Callsign: "FFT1230", State: "arrival", Altitude: 11000},
+			},
+			expected: "FFT1230 TRAFFIC/1/7/100",
+		},
+		{
+			name:       "regional jet type alone leaves altitude unknown",
+			transcript: "Frontier 1230 traffic one o'clock seven miles northeast bound a CRJ nine hundred",
+			aircraft: map[string]Aircraft{
+				"Frontier 1230": {Callsign: "FFT1230", State: "arrival", Altitude: 11000},
+			},
+			expected: "FFT1230 TRAFFIC/1/7/UNK",
+		},
+		{
+			name:       "type in hundreds before an altitude in hundreds",
+			transcript: "Frontier 1230 traffic one o'clock seven miles a citation five hundred one zero thousand",
+			aircraft: map[string]Aircraft{
+				"Frontier 1230": {Callsign: "FFT1230", State: "arrival", Altitude: 11000},
+			},
+			expected: "FFT1230 TRAFFIC/1/7/100",
+		},
+		{
+			name:       "piston type number does not run into the altitude",
+			transcript: "Frontier 1230 traffic one o'clock seven miles a Cessna one seventy two four thousand five hundred",
+			aircraft: map[string]Aircraft{
+				"Frontier 1230": {Callsign: "FFT1230", State: "arrival", Altitude: 11000},
+			},
+			expected: "FFT1230 TRAFFIC/1/7/45",
+		},
+		{
+			name:       "hundreds that run into thousands are an altitude",
+			transcript: "Frontier 1230 traffic one o'clock seven miles a CRJ two hundred six thousand",
+			aircraft: map[string]Aircraft{
+				"Frontier 1230": {Callsign: "FFT1230", State: "arrival", Altitude: 11000},
+			},
+			expected: "FFT1230 TRAFFIC/1/7/60",
+		},
+		{
+			name:       "hundreds after at are an altitude",
+			transcript: "Frontier 1230 traffic one o'clock seven miles a helicopter at five hundred",
+			aircraft: map[string]Aircraft{
+				"Frontier 1230": {Callsign: "FFT1230", State: "arrival", Altitude: 11000},
+			},
+			expected: "FFT1230 TRAFFIC/1/7/5",
+		},
+		{
 			name:       "relative altitude in hundreds",
 			transcript: "American 123 traffic twelve o'clock three miles five hundred feet below you",
 			aircraft: map[string]Aircraft{
