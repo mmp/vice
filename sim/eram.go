@@ -161,11 +161,12 @@ func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) 
 	// Get the aircraft's speed. TODO: Find out if ERAM uses current or filed speed.
 	speed := ac.Nav.FlightState.GS
 
-	waypoints := []av.Waypoint(ac.Nav.Waypoints)
+	// The line runs through every point of the route, including latitude
+	// and longitude points and FRDs, which are not in the database.
 	waypointPairs := []math.Point2LL{}
-	for _, wyp := range waypoints {
-		if _, ok := db.DB.LookupWaypoint(wyp.Fix); ok { // only send actual waypoints
-			waypointPairs = append(waypointPairs, [2]float32{wyp.Location[0], wyp.Location[1]})
+	for _, wyp := range ac.Nav.Waypoints {
+		if !wyp.Location.IsZero() {
+			waypointPairs = append(waypointPairs, wyp.Location)
 		}
 	}
 
