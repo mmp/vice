@@ -385,6 +385,30 @@ func TestProcedureTurn(t *testing.T) {
 		t.Errorf("procedure turn not flown: altitude %v", w.pen.profile.altitude)
 	}
 	expectNear(t, "inbound to N", w.fixes[2].inbound, [2]float32{0, -1}, 0.01)
+
+	// A transition that passes through F without the procedure turn and
+	// labels it first does not keep the one that flies it from drawing it.
+	drawn := NewDrawnRoutes()
+	w = newRouteWalker(testNmPerLongitude, 0, RouteDrawContext{InitialAltitude: 5000},
+		renderer.GetColoredLinesDrawBuilder(), renderer.RGB{}, drawn)
+	w.walk([]av.Waypoint{fixAt("P", 0, 3), fixAt("F", 0, 0), fixAt("N", 0, -10)})
+	for _, fix := range []string{"P", "F", "N"} {
+		drawn.ClaimFix(fix)
+	}
+	w = newRouteWalker(testNmPerLongitude, 0, RouteDrawContext{InitialAltitude: 5000},
+		renderer.GetColoredLinesDrawBuilder(), renderer.RGB{}, drawn)
+	w.walk([]av.Waypoint{racetrack(false), fixAt("N", 0, -10)})
+	if y1 := w.ld.Bounds().P1[1] * testNmPerLongitude; math.Abs(y1-(4+r)) > 0.05 {
+		t.Errorf("procedure turn after a pass through its fix extends to %v, want %v", y1, 4+r)
+	}
+
+	// A second transition with the same procedure turn does not draw it again.
+	w = newRouteWalker(testNmPerLongitude, 0, RouteDrawContext{InitialAltitude: 5000},
+		renderer.GetColoredLinesDrawBuilder(), renderer.RGB{}, drawn)
+	w.walk([]av.Waypoint{racetrack(false), fixAt("N", 0, -10)})
+	if y1 := w.ld.Bounds().P1[1] * testNmPerLongitude; y1 > 0.05 {
+		t.Errorf("procedure turn drawn twice: extends to %v", y1)
+	}
 }
 
 func TestRouteProfile(t *testing.T) {

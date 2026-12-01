@@ -109,8 +109,9 @@ func ScenarioDepartureRoutes(ap *av.Airport, rates map[av.RunwayID]map[string]fl
 // that routes sharing fixes and legs draw each fix once and stack their
 // labels rather than overprinting them.
 type DrawnRoutes struct {
-	fixes  map[string]any
-	blocks []textBlock
+	fixes          map[string]any
+	procedureTurns map[string]any
+	blocks         []textBlock
 }
 
 // textBlock is the text placed for one point of a route.
@@ -121,22 +122,28 @@ type textBlock struct {
 }
 
 func NewDrawnRoutes() *DrawnRoutes {
-	return &DrawnRoutes{fixes: make(map[string]any)}
-}
-
-// HasFix reports whether the fix has been drawn this frame.
-func (d *DrawnRoutes) HasFix(fix string) bool {
-	_, ok := d.fixes[fix]
-	return ok
+	return &DrawnRoutes{fixes: make(map[string]any), procedureTurns: make(map[string]any)}
 }
 
 // ClaimFix records that the fix is being drawn and reports whether it had
 // not been already.
 func (d *DrawnRoutes) ClaimFix(fix string) bool {
-	if d.HasFix(fix) {
+	return claim(d.fixes, fix)
+}
+
+// ClaimProcedureTurn records that the procedure turn at the fix is being
+// drawn and reports whether it had not been already. It is separate from
+// ClaimFix because a route that only passes through the fix does not draw
+// the procedure turn that another route flies there.
+func (d *DrawnRoutes) ClaimProcedureTurn(fix string) bool {
+	return claim(d.procedureTurns, fix)
+}
+
+func claim(m map[string]any, key string) bool {
+	if _, ok := m[key]; ok {
 		return false
 	}
-	d.fixes[fix] = nil
+	m[key] = nil
 	return true
 }
 
@@ -725,7 +732,7 @@ func (w *routeWalker) procedureTurn(wps []av.Waypoint, i int) {
 
 	flown := !(i > 0 && wps[i-1].NoPT()) &&
 		!(pt.Entry180NoPT && math.HeadingDifference(math.VectorHeading(arrival), math.VectorHeading(inbound)) < 90)
-	if w.drawn.HasFix(wps[i].Fix) {
+	if !w.drawn.ClaimProcedureTurn(wps[i].Fix) {
 		w.pen.dir = inbound
 		if flown && pt.ExitAltitude != 0 {
 			w.pen.profile.altitude, w.pen.profile.known = float32(pt.ExitAltitude), true
