@@ -64,6 +64,41 @@ func presentPositionFRD(t *testing.T, ac *Aircraft) string {
 	return frd
 }
 
+// TestSendRouteCoordinates checks the route lines QU draws. None of the
+// route's points are fixes or navaids in the database, as with the latitude
+// and longitude points and FRDs of filed routes.
+func TestSendRouteCoordinates(t *testing.T) {
+	s, ac := makeFlightPlanDirectSim()
+	ac.Nav.FlightState.GS = 225
+	sub := s.eventStream.Subscribe()
+	defer sub.Unsubscribe()
+	qu := func(minutes int) Event {
+		t.Helper()
+		if err := s.SendRouteCoordinates(E2ETCW(), "AAL123", minutes); err != nil {
+			t.Fatal(err)
+		}
+		events := sub.Get()
+		i := slices.IndexFunc(events, func(e Event) bool { return e.Type == FixCoordinatesEvent })
+		if i == -1 {
+			t.Fatalf("QU %d posted no route coordinates", minutes)
+		}
+		return events[i]
+	}
+
+	route := util.MapSlice(ac.Nav.Waypoints, func(wp av.Waypoint) math.Point2LL { return wp.Location })
+	if got := qu(-1).WaypointInfo; !slices.Equal(got, route) {
+		t.Errorf("QU /M drew %v, want the whole route %v", got, route)
+	}
+
+	// Two minutes at 225 knots is 7.5nm, 5nm to ONE, a mile on to each of
+	// TWO and THREE and half a mile toward FOUR.
+	want := math.Offset2LL(route[2], 180, 0.5)
+	if got := qu(2).WaypointInfo; len(got) != 4 || !slices.Equal(got[:3], route[:3]) ||
+		math.NMDistance2LL(got[3], want) > 0.05 {
+		t.Errorf("QU 2 drew %v, want ONE TWO THREE and the end at %v", got, want)
+	}
+}
+
 // TestFlightPlanDirect checks that QU ALPHA THREE amends the route to ALPHA
 // THREE FOUR KJFK, with the flight plan's route starting at an FRD off ONE and
 // leaving off the destination, as flight plan routes do, and,
