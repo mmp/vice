@@ -580,7 +580,7 @@ func TestSetInboundERAMAltitudes(t *testing.T) {
 // holdTestSim returns a sim whose TEST flow has one arrival, flying route
 // worked by ZNY, a virtual controller, unless initial gives the controller
 // it starts with. N90 is the human position. Every fix on the route is on
-// the arrival's STAR.
+// the arrival's STAR, and its holding fix is the route's second fix.
 func holdTestSim(t *testing.T, route string, initial ControlPosition) *Sim {
 	t.Helper()
 	b, _ := json.Marshal(route)
@@ -603,6 +603,7 @@ func holdTestSim(t *testing.T, route string, initial ControlPosition) *Sim {
 		Waypoints:         wps,
 		InitialController: util.Select(initial != "", initial, "ZNY"),
 		Airports:          []av.ICAOAirportCode{"KEWR"},
+		HoldingFix:        wps[1].Fix,
 	}}}}
 	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
 	return s
@@ -621,10 +622,17 @@ func spawnHoldTestArrival(t *testing.T, s *Sim, callsign av.ADSBCallsign, alt in
 		t.Fatalf("%s: no nav", callsign)
 	}
 	ac := &Aircraft{ADSBCallsign: callsign, TypeOfFlight: av.FlightTypeArrival, ControllerFrequency: "ZNY",
-		ArrivalAirport: "KEWR", Nav: *n}
-	s.joinHoldingStack(ac, "TEST", 0)
+		ArrivalAirport: "KEWR", ArrivalFlow: "TEST", Nav: *n}
+	s.joinHoldingStack(ac)
 	s.Aircraft[callsign] = ac
 	return ac
+}
+
+// trackHoldTestArrival gives the arrival a flight plan tracked by ZNY, to be
+// handed off to N90.
+func trackHoldTestArrival(ac *Aircraft) *FlightPlan {
+	ac.FlightPlan = &FlightPlan{ACID: ACID(ac.ADSBCallsign), TrackingController: "ZNY", InboundHandoffController: "N90"}
+	return ac.FlightPlan
 }
 
 func assignedAltitudeOf(ac *Aircraft) float32 {
@@ -632,27 +640,13 @@ func assignedAltitudeOf(ac *Aircraft) float32 {
 	return alt
 }
 
-// An arrival is held at the first fix in the database past its spawn
-// point, so long as no human controller has the track by then.
+// Center holds an arrival at its holding fix unless a human controller
+// works it from the start.
 func TestArrivalHoldFix(t *testing.T) {
-	for _, tc := range []struct {
-		route   string
-		initial ControlPosition
-		fix     string
-	}{
-		{route: "HAYED RACKI PENNS", fix: "RACKI"},
-		{route: "HAYED RACKI PENNS", initial: "N90"},
-		{route: "HAYED/ho RACKI PENNS"},
-		{route: "HAYED/hoN90 RACKI PENNS"},
-		{route: "HAYED/hoZOB RACKI PENNS", fix: "RACKI"},
-		{route: "HAYED RACKI/ho PENNS", fix: "RACKI"},
-		{route: "HAYED _HAYED_RACKI RACKI PENNS", fix: "RACKI"},
-		{route: "HAYED _HAYED_RACKI/ho RACKI PENNS"},
-		{route: "HAYED/h090 RACKI PENNS"},
-	} {
-		s := holdTestSim(t, tc.route, tc.initial)
-		if fix := s.State.ArrivalHoldFixes["TEST"][0]; fix != tc.fix {
-			t.Errorf("%s (%s): held at %q, expected %q", tc.route, tc.initial, fix, tc.fix)
+	for initial, want := range map[ControlPosition]string{"": "RACKI", "ZOB": "RACKI", "N90": ""} {
+		s := holdTestSim(t, "HAYED RACKI PENNS", initial)
+		if fix := s.State.ArrivalHoldFixes["TEST"][0]; fix != want {
+			t.Errorf("starting with %q: held at %q, expected %q", initial, fix, want)
 		}
 	}
 }
@@ -768,26 +762,8 @@ func TestHeldArrivalsLeaveBottomFirst(t *testing.T) {
 	s := holdTestSim(t, "HAYED RACKI PENNS/a8000 SWEET", "")
 	s.State.LaunchConfig.ArrivalHolds = map[string]bool{"RACKI": true}
 	pRACKI, _ := db.DB.LookupWaypoint("RACKI")
-
-	step := func(seconds int) {
-		for range seconds {
-			s.State.SimTime = s.State.SimTime.Add(time.Second)
-			for ac := range util.SortedMapValues(s.Aircraft) {
-				ac.Nav.UpdateWithWeather(string(ac.ADSBCallsign), wx.MakeStandardSampleForAltitude(ac.Altitude()),
-					nil, av.FlightRulesIFR, s.State.SimTime.NavTime(), false)
-			}
-			s.updateHoldingStacks()
-		}
-	}
-	stepUntil := func(what string, done func() bool) {
-		for range 1800 {
-			if done() {
-				return
-			}
-			step(1)
-		}
-		t.Fatalf("%s never happened", what)
-	}
+	step := func(seconds int) { stepHoldTestSim(s, seconds) }
+	stepUntil := func(what string, done func() bool) { stepHoldTestSimUntil(t, s, what, done) }
 
 	dal1 := spawnHoldTestArrival(t, s, "DAL1", 12000)
 	step(90)
@@ -818,6 +794,155 @@ func TestHeldArrivalsLeaveBottomFirst(t *testing.T) {
 	stepUntil("DAL1 passed PENNS", func() bool { return dal1.Nav.Waypoints[0].Fix == "SWEET" })
 	if alt := dal1.Altitude(); math.Abs(alt-8000) > 100 {
 		t.Errorf("DAL1 crossed PENNS at %.0f, not 8,000", alt)
+	}
+}
+
+// stepHoldTestSim flies the sim's aircraft for the given number of seconds,
+// carrying out their route actions and updating the holding stacks.
+func stepHoldTestSim(s *Sim, seconds int) {
+	for range seconds {
+		s.State.SimTime = s.State.SimTime.Add(time.Second)
+		for ac := range util.SortedMapValues(s.Aircraft) {
+			result := ac.Nav.UpdateWithWeather(string(ac.ADSBCallsign), wx.MakeStandardSampleForAltitude(ac.Altitude()),
+				nil, av.FlightRulesIFR, s.State.SimTime.NavTime(), false)
+			for _, event := range result.ActionEvents {
+				s.applyWaypointActionEvent(ac, event)
+			}
+		}
+		s.updateHoldingStacks()
+	}
+}
+
+// stepHoldTestSimUntil steps the sim a second at a time until done reports
+// true, failing the test if that takes more than half an hour.
+func stepHoldTestSimUntil(t *testing.T, s *Sim, what string, done func() bool) {
+	t.Helper()
+	for range 1800 {
+		if done() {
+			return
+		}
+		stepHoldTestSim(s, 1)
+	}
+	t.Fatalf("%s never happened", what)
+}
+
+// A held arrival's route handoff before its holding fix waits until the
+// arrival is on its way out of the hold, flying the last leg to the fix.
+func TestHoldDefersEarlierHandoff(t *testing.T) {
+	s := holdTestSim(t, "HAYED RACKI/ho PENNS SWEET", "")
+	s.State.InboundFlows["TEST"].Arrivals[0].HoldingFix = "PENNS"
+	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
+	s.State.LaunchConfig.ArrivalHolds = map[string]bool{"PENNS": true}
+	dal1 := spawnHoldTestArrival(t, s, "DAL1", 12000)
+	fp := trackHoldTestArrival(dal1)
+
+	stepHoldTestSimUntil(t, s, "DAL1 passed RACKI", func() bool { return dal1.Nav.Waypoints[0].Fix == "PENNS" })
+	if fp.HandoffController != "" {
+		t.Fatalf("handed off to %s at RACKI while to hold at PENNS", fp.HandoffController)
+	}
+	if h := s.heldArrival("DAL1"); h == nil || h.HandoffTo != "N90" {
+		t.Fatalf("handoff to N90 not held back: %+v", h)
+	}
+	stepHoldTestSimUntil(t, s, "DAL1 entered the hold", func() bool { return dal1.Nav.Heading.Hold != nil })
+	stepHoldTestSim(s, 300)
+	if fp.HandoffController != "" {
+		t.Fatalf("handed off to %s while holding", fp.HandoffController)
+	}
+
+	s.State.LaunchConfig.ArrivalHolds["PENNS"] = false
+	stepHoldTestSimUntil(t, s, "DAL1 handed off", func() bool { return fp.HandoffController != "" })
+	if fp.HandoffController != "N90" || !dal1.Nav.LeavingHoldAt("PENNS") {
+		t.Errorf("handed off to %q, leaving the hold %v; expected N90 on the way out of the hold",
+			fp.HandoffController, dal1.Nav.LeavingHoldAt("PENNS"))
+	}
+}
+
+// When center starts holding at a fix, the arrivals in flight to it that
+// it still tracks join the stack, the closest to the fix at the bottom.
+// Center withdraws a handoff it offered for one of them. It doesn't hold an
+// arrival a human controller has accepted or one within holdingNoticeNM of
+// the fix.
+func TestHoldArrivalsInFlight(t *testing.T) {
+	s := holdTestSim(t, "HAYED RACKI PENNS SWEET", "")
+	s.State.InboundFlows["TEST"].Arrivals[0].HoldingFix = "PENNS"
+	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
+	pPENNS, _ := db.DB.LookupWaypoint("PENNS")
+
+	place := func(callsign av.ADSBCallsign, nm float32) *Aircraft {
+		ac := spawnHoldTestArrival(t, s, callsign, 12000)
+		trackHoldTestArrival(ac)
+		ac.Nav.FlightState.Position = math.Offset2LL(pPENNS, 302, nm)
+		return ac
+	}
+	near, offered, far, accepted := place("DAL1", 0.5), place("DAL2", 5), place("DAL3", 15), place("DAL4", 3)
+	offered.FlightPlan.HandoffController = "N90"
+	s.Handoffs[offered.FlightPlan.ACID] = Handoff{}
+	accepted.FlightPlan.TrackingController = "N90"
+	if len(s.HoldingStacks) != 0 {
+		t.Fatal("arrivals held before center started holding")
+	}
+
+	s.State.LaunchConfig.ArrivalHolds = map[string]bool{"PENNS": true}
+	s.updateHoldingStacks()
+	for _, ac := range []*Aircraft{near, accepted} {
+		if ac.Nav.HoldingAt("PENNS") {
+			t.Errorf("%s is holding", ac.ADSBCallsign)
+		}
+	}
+	for _, ac := range []*Aircraft{offered, far} {
+		if !ac.Nav.HoldingAt("PENNS") {
+			t.Errorf("%s isn't holding", ac.ADSBCallsign)
+		}
+	}
+	if a2, a3 := assignedAltitudeOf(offered), assignedAltitudeOf(far); a2 != 11000 || a3 != 12000 {
+		t.Errorf("DAL2 and DAL3 assigned %.0f and %.0f, expected 11000 and 12000", a2, a3)
+	}
+
+	fp := offered.FlightPlan
+	if _, ok := s.Handoffs[fp.ACID]; ok || fp.HandoffController != "" {
+		t.Errorf("handoff to %q not withdrawn", fp.HandoffController)
+	}
+	if h := s.heldArrival("DAL2"); h == nil || h.HandoffTo != "N90" {
+		t.Errorf("withdrawn handoff not held for the way out of the hold: %+v", h)
+	}
+}
+
+// If center stops holding soon after it starts, the arrivals whose handoffs
+// it withdrew are still handed off. The bottom one is released at once and
+// handed off on its way to the fix. The next one is released once the first
+// is clear of the fix.
+func TestHoldingCancelledBeforeHoldingFix(t *testing.T) {
+	s := holdTestSim(t, "HAYED RACKI/ho PENNS SWEET", "")
+	s.State.InboundFlows["TEST"].Arrivals[0].HoldingFix = "PENNS"
+	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
+	pPENNS, _ := db.DB.LookupWaypoint("PENNS")
+
+	dal1 := spawnHoldTestArrival(t, s, "DAL1", 12000)
+	fp1 := trackHoldTestArrival(dal1)
+	stepHoldTestSim(s, 90)
+	dal2 := spawnHoldTestArrival(t, s, "DAL2", 12000)
+	fp2 := trackHoldTestArrival(dal2)
+	stepHoldTestSimUntil(t, s, "DAL2 passed RACKI", func() bool { return dal2.Nav.Waypoints[0].Fix == "PENNS" })
+	if fp1.HandoffController != "N90" || fp2.HandoffController != "N90" {
+		t.Fatalf("handoffs not offered at RACKI: %q, %q", fp1.HandoffController, fp2.HandoffController)
+	}
+
+	s.State.LaunchConfig.ArrivalHolds = map[string]bool{"PENNS": true}
+	stepHoldTestSim(s, 1)
+	if fp1.HandoffController != "" || fp2.HandoffController != "" {
+		t.Fatalf("handoffs not withdrawn: %q, %q", fp1.HandoffController, fp2.HandoffController)
+	}
+	stepHoldTestSim(s, 10)
+	s.State.LaunchConfig.ArrivalHolds["PENNS"] = false
+
+	stepHoldTestSimUntil(t, s, "DAL1 handed off", func() bool { return fp1.HandoffController != "" })
+	if d := math.NMDistance2LL(dal1.Position(), pPENNS); d < holdingNoticeNM || dal1.Nav.Waypoints[0].Fix != "PENNS" {
+		t.Errorf("DAL1 handed off %.1fnm from PENNS, flying to %s; expected on its way to PENNS",
+			d, dal1.Nav.Waypoints[0].Fix)
+	}
+	stepHoldTestSimUntil(t, s, "DAL2 handed off", func() bool { return fp2.HandoffController != "" })
+	if fp1.HandoffController != "N90" || fp2.HandoffController != "N90" {
+		t.Errorf("handed off to %q and %q, expected N90", fp1.HandoffController, fp2.HandoffController)
 	}
 }
 

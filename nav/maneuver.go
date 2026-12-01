@@ -756,6 +756,14 @@ func (nav *Nav) LeaveHold(fix string) {
 	}
 }
 
+// LeavingHoldAt reports whether the aircraft has been told to leave its
+// hold at fix and is flying the hold's last leg, toward the fix where it
+// leaves.
+func (nav *Nav) LeavingHoldAt(fix string) bool {
+	hold := nav.Heading.Hold
+	return hold != nil && hold.Hold.Fix == fix && hold.Cancel && len(hold.Maneuvers) == 1
+}
+
 // GetHeading returns the heading and turn direction for the hold's current
 // leg, flying its entry and then circuits until it is cancelled.
 func (fh *FlyHold) GetHeading(callsign string, nav *Nav, wxs wx.Sample, simTime Time) (math.MagneticHeading, av.TurnDirection) {

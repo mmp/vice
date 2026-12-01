@@ -5,6 +5,7 @@
 package sim
 
 import (
+	"cmp"
 	"fmt"
 	gomath "math"
 	"slices"
@@ -56,7 +57,8 @@ func (s *Sim) createScheduledArrival(e ScheduledArrival) (*Aircraft, error) {
 	if err := s.finalizeArrival(ac, arr, filedRoute, e.Group); err != nil {
 		return nil, err
 	}
-	s.joinHoldingStack(ac, e.Group, e.Index)
+	ac.ArrivalFlow, ac.ArrivalIndex = e.Group, e.Index
+	s.joinHoldingStack(ac)
 	return ac, nil
 }
 
@@ -447,14 +449,19 @@ type HoldingStack struct {
 // HeldArrival is an arrival in a holding stack.
 type HeldArrival struct {
 	Callsign av.ADSBCallsign
-	Group    string
-	Index    int // into State.InboundFlows[Group].Arrivals
 	Altitude float32
-	// SpawnAssigned is the altitude the arrival was assigned when it
-	// spawned, or 0 if it had none.
-	SpawnAssigned float32
-	Released      bool // it has been cleared out of the hold
+	// JoinAssigned is the altitude the arrival was assigned when it joined
+	// the stack, or 0 if it had none.
+	JoinAssigned float32
+	Released     bool // it has been cleared out of the hold
+	// HandoffTo is the controller center hands the arrival off to on its
+	// way out of the hold, if it held back a handoff for the hold.
+	HandoffTo TCP
 }
+
+// holdingNoticeNM is how far from its holding fix an arrival must be for
+// center to have time to tell it to hold there.
+const holdingNoticeNM = 1
 
 // hasRoom reports whether the stack can take another arrival with its top
 // at top.
@@ -481,30 +488,14 @@ func (s *Sim) findArrivalHoldFixes() map[string]map[int]string {
 	return fixes
 }
 
-// arrivalHoldFix returns the index of the waypoint where a virtual
-// controller can hold arrivals flying arr: the first fix past the spawn
-// point, if a virtual controller still has the track there. It returns -1
-// if a human controller has it by then or the route leaves for a heading
-// before reaching a fix.
+// arrivalHoldFix returns the index of the arrival's holding fix in its
+// waypoints, or -1 if center can't hold it because a human controller works
+// it from the start.
 func (s *Sim) arrivalHoldFix(arr *av.Arrival) int {
-	if !s.isVirtualController(arr.InitialController) {
+	if arr.HoldingFix == "" || !s.isVirtualController(arr.InitialController) {
 		return -1
 	}
-	toHuman := func(g av.WaypointActionGroup) bool {
-		return g.Actions.HumanHandoff ||
-			(g.Actions.HandoffController != "" && !s.isVirtualController(g.Actions.HandoffController))
-	}
-	for i, wp := range arr.Waypoints {
-		if _, ok := db.DB.LookupWaypoint(wp.Fix); ok && i > 0 {
-			return i
-		}
-		// The handoffs at a fix are made as the aircraft passes it, so one
-		// at the holding fix waits until the aircraft leaves the hold.
-		if slices.ContainsFunc(wp.ActionGroups(), toHuman) || wp.AssignsHeading() {
-			return -1
-		}
-	}
-	return -1
+	return slices.IndexFunc(arr.Waypoints, func(wp av.Waypoint) bool { return wp.Fix == arr.HoldingFix })
 }
 
 // arrivalHold returns the hold that arrivals flying arr fly at its ith
@@ -540,21 +531,26 @@ func (s *Sim) holdingStackFull(group string, index int) bool {
 	return ok && !hs.hasRoom(hs.Top)
 }
 
-// joinHoldingStack has a newly created arrival hold at its holding fix if
-// center is holding arrivals there or still has some there in its stack.
-// It joins the stack at the top, holding at the altitude it spawned at or
-// lower if it is to cross the fix lower, and the arrivals already there
-// step down to make room. One that there is no room for flies on.
-func (s *Sim) joinHoldingStack(ac *Aircraft, group string, index int) {
-	arr := &s.State.InboundFlows[group].Arrivals[index]
+// joinHoldingStack has the arrival hold at its holding fix if center is
+// holding arrivals there or still has some there in its stack. It joins
+// the stack at the top, holding at its altitude or lower if it is to cross
+// the fix lower, and the arrivals already there step down to make room. It
+// returns false if the arrival doesn't join: one that there is no room for
+// flies on.
+func (s *Sim) joinHoldingStack(ac *Aircraft) bool {
+	flow, ok := s.State.InboundFlows[ac.ArrivalFlow]
+	if !ok {
+		return false
+	}
+	arr := &flow.Arrivals[ac.ArrivalIndex]
 	i := s.arrivalHoldFix(arr)
 	if i == -1 {
-		return
+		return false
 	}
 	fix := arr.Waypoints[i].Fix
 	hs, ok := s.HoldingStacks[fix]
 	if !ok && !s.State.LaunchConfig.ArrivalHolds[fix] {
-		return
+		return false
 	}
 
 	alt := ac.Altitude()
@@ -573,7 +569,7 @@ func (s *Sim) joinHoldingStack(ac *Aircraft, group string, index int) {
 	}
 	top := min(hs.Top, alt)
 	if !hs.hasRoom(top) {
-		return
+		return false
 	}
 
 	hs.Top = top
@@ -581,16 +577,99 @@ func (s *Sim) joinHoldingStack(ac *Aircraft, group string, index int) {
 	for j := range hs.Aircraft {
 		s.lowerHeldArrival(&hs.Aircraft[j], top-1000*float32(n-j))
 	}
-	spawnAssigned, _ := ac.Nav.AssignedAltitude()
+	joinAssigned, _ := ac.Nav.AssignedAltitude()
 	ac.Nav.HoldAtFix(string(ac.ADSBCallsign), fix, &hs.Hold)
 	s.assignHoldingAltitude(ac, top)
-	hs.Aircraft = append(hs.Aircraft, HeldArrival{Callsign: ac.ADSBCallsign, Group: group, Index: index,
-		Altitude: top, SpawnAssigned: spawnAssigned})
+	hs.Aircraft = append(hs.Aircraft, HeldArrival{Callsign: ac.ADSBCallsign, Altitude: top,
+		JoinAssigned: joinAssigned})
 
 	if s.HoldingStacks == nil {
 		s.HoldingStacks = make(map[string]*HoldingStack)
 	}
 	s.HoldingStacks[fix] = hs
+	return true
+}
+
+// holdArrivalsInFlight has center hold the arrivals in flight to a fix
+// where it is holding that are still more than holdingNoticeNM from the
+// fix and that no human controller has accepted. Center withdraws a
+// handoff to a human that it has offered for one of them and makes it
+// again when the arrival leaves the hold. The arrivals closest to the fix join the stack
+// first, so that they hold at the bottom.
+func (s *Sim) holdArrivalsInFlight() {
+	type candidate struct {
+		ac   *Aircraft
+		dist float32
+	}
+	var candidates []candidate
+	for ac := range util.SortedMapValues(s.Aircraft) {
+		fix, ok := s.State.ArrivalHoldFixes[ac.ArrivalFlow][ac.ArrivalIndex]
+		if !ok || !s.State.LaunchConfig.ArrivalHolds[fix] || s.heldArrival(ac.ADSBCallsign) != nil {
+			continue
+		}
+		if fp := ac.FlightPlan; fp == nil || !s.isVirtualController(fp.TrackingController) {
+			continue
+		}
+		i := slices.IndexFunc(ac.Nav.Waypoints, func(wp av.Waypoint) bool { return wp.Fix == fix })
+		if i == -1 {
+			continue
+		}
+		if d := math.NMDistance2LL(ac.Position(), ac.Nav.Waypoints[i].Location); d > holdingNoticeNM {
+			candidates = append(candidates, candidate{ac: ac, dist: d})
+		}
+	}
+	slices.SortStableFunc(candidates, func(a, b candidate) int { return cmp.Compare(a.dist, b.dist) })
+
+	for _, c := range candidates {
+		fp := c.ac.FlightPlan
+		offeredTo := fp.HandoffController
+		if !s.joinHoldingStack(c.ac) || offeredTo == "" || s.isVirtualController(offeredTo) {
+			continue
+		}
+		s.withdrawHandoff(fp)
+		s.heldArrival(c.ac.ADSBCallsign).HandoffTo = offeredTo
+	}
+}
+
+// heldArrival returns the aircraft's entry in a holding stack, or nil if it
+// is in none.
+func (s *Sim) heldArrival(callsign av.ADSBCallsign) *HeldArrival {
+	for _, hs := range s.HoldingStacks {
+		if i := slices.IndexFunc(hs.Aircraft, func(h HeldArrival) bool { return h.Callsign == callsign }); i != -1 {
+			return &hs.Aircraft[i]
+		}
+	}
+	return nil
+}
+
+// deferHandoff holds back the handoff to a human controller that the
+// aircraft's route makes at fix if the aircraft is to hold at a later fix.
+// Center makes it when the aircraft is on its way out of the hold. It
+// returns true if it held back the handoff.
+func (s *Sim) deferHandoff(ac *Aircraft, fix string, to TCP) bool {
+	h := s.heldArrival(ac.ADSBCallsign)
+	if h == nil || s.isVirtualController(to) {
+		return false
+	}
+	holdFix := s.State.ArrivalHoldFixes[ac.ArrivalFlow][ac.ArrivalIndex]
+	if fix == holdFix || !ac.Nav.HoldingAt(holdFix) {
+		return false
+	}
+	h.HandoffTo = to
+	return true
+}
+
+// handOffLeavingArrival makes the handoff center held back while the
+// arrival held at fix, once the arrival is on its way out of the hold.
+func (s *Sim) handOffLeavingArrival(fix string, h *HeldArrival) {
+	ac, ok := s.Aircraft[h.Callsign]
+	if !ok || h.HandoffTo == "" || (ac.Nav.HoldingAt(fix) && !ac.Nav.LeavingHoldAt(fix)) {
+		return
+	}
+	if fp := s.aircraftFlightPlan(ac); fp != nil && s.isVirtualController(fp.TrackingController) {
+		s.handoffTrack(fp, h.HandoffTo)
+	}
+	h.HandoffTo = ""
 }
 
 // lowerHeldArrival has the held arrival descend to alt if it is holding
@@ -627,10 +706,14 @@ func (s *Sim) inboundAircraft(callsign av.ADSBCallsign) *Aircraft {
 
 // updateHoldingStacks drops the arrivals that have left their holding
 // stacks and the stacks left empty. Where center has stopped holding, the
-// arrivals are cleared out of the hold one at a time from the bottom.
+// arrivals are cleared out of the hold one at a time from the bottom; where
+// it is holding, the arrivals in flight to the fix join the stack.
 func (s *Sim) updateHoldingStacks() {
 	for _, fix := range util.SortedMapKeys(s.HoldingStacks) {
 		hs := s.HoldingStacks[fix]
+		for i := range hs.Aircraft {
+			s.handOffLeavingArrival(fix, &hs.Aircraft[i])
+		}
 		hs.Aircraft = slices.DeleteFunc(hs.Aircraft, func(h HeldArrival) bool {
 			// One waiting to enter the sim is still to come.
 			ac, ok := s.Aircraft[h.Callsign]
@@ -647,6 +730,7 @@ func (s *Sim) updateHoldingStacks() {
 			s.releaseHeldArrival(fix, hs)
 		}
 	}
+	s.holdArrivalsInFlight()
 }
 
 // releaseHeldArrival clears the arrival at the bottom of the stack out of
@@ -668,16 +752,17 @@ func (s *Sim) releaseHeldArrival(fix string, hs *HoldingStack) {
 }
 
 // resumeArrivalAltitudes gives a released arrival back the altitude
-// clearance from its scenario definition, capped at its holding altitude.
+// clearance it had when it joined the stack, or else the one from its
+// scenario definition, capped at its holding altitude.
 func (s *Sim) resumeArrivalAltitudes(ac *Aircraft, h *HeldArrival) {
-	if h.SpawnAssigned > 0 {
-		alt := min(h.SpawnAssigned, h.Altitude)
+	if h.JoinAssigned > 0 {
+		alt := min(h.JoinAssigned, h.Altitude)
 		ac.Nav.AssignAltitudeNow(alt, false)
 		s.recordVirtualAltitudeEntry(ac.FlightPlan, ac.ControllerFrequency, int(alt), false)
 		return
 	}
 	var exceptAlt *float32
-	if arr := &s.State.InboundFlows[h.Group].Arrivals[h.Index]; arr.ClearedAltitude > 0 {
+	if arr := &s.State.InboundFlows[ac.ArrivalFlow].Arrivals[ac.ArrivalIndex]; arr.ClearedAltitude > 0 {
 		alt := min(arr.ClearedAltitude, h.Altitude)
 		exceptAlt = &alt
 	}

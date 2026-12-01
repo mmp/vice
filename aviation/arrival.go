@@ -103,6 +103,10 @@ type Arrival struct {
 	CoordinationFix     string                      `json:"coordination_fix"`
 	IsRNAV              bool                        `json:"is_rnav"`
 
+	// HoldingFix is where center holds the arrival when the controller asks
+	// it to. Finalize defaults it to the first fix past the spawn point.
+	HoldingFix string `json:"holding_fix"`
+
 	// ERAM gives the data block entries the flight arrives with; ERAM
 	// facilities only.
 	ERAM *ERAMEntries `json:"eram"`
@@ -479,6 +483,36 @@ func (ar *Arrival) addWaypointActions(spawnPoint string, spawnT float32, e *util
 			}
 			return amended
 		})
+	}
+}
+
+// resolveHoldingFix checks the arrival's "holding_fix" or, if it gives none,
+// sets it to the first fix past the spawn point. Either way, the aircraft
+// must reach the fix on its route before the route assigns a heading.
+func (ar *Arrival) resolveHoldingFix(db Database, e *util.ErrorLogger) {
+	if ar.HoldingFix == "" {
+		for i := 1; i < len(ar.Waypoints) && !ar.Waypoints[i-1].AssignsHeading(); i++ {
+			if db.IsNavaidOrFix(ar.Waypoints[i].Fix) {
+				ar.HoldingFix = ar.Waypoints[i].Fix
+				return
+			}
+		}
+		return
+	}
+
+	i := slices.IndexFunc(ar.Waypoints, func(wp Waypoint) bool { return wp.Fix == ar.HoldingFix })
+	switch {
+	case i == -1:
+		e.ErrorString(`"holding_fix" %q isn't on the arrival's route`, ar.HoldingFix)
+	case i == 0:
+		e.ErrorString(`"holding_fix" %q is where the arrival spawns`, ar.HoldingFix)
+	case !db.IsNavaidOrFix(ar.HoldingFix):
+		e.ErrorString(`"holding_fix" %q isn't a published fix or navaid`, ar.HoldingFix)
+	default:
+		if j := slices.IndexFunc(ar.Waypoints[:i], Waypoint.AssignsHeading); j != -1 {
+			e.ErrorString(`"holding_fix" %q is after %s, where the route assigns a heading`,
+				ar.HoldingFix, ar.Waypoints[j].Fix)
+		}
 	}
 }
 
@@ -872,6 +906,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 	}
 
 	ar.Waypoints.checkProcedureActions(e)
+	ar.resolveHoldingFix(db, e)
 
 	// Which STAR the waypoints fly: one the arrival doesn't name it should,
 	// and one it does name should be the one they fly.

@@ -464,18 +464,23 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
               A hold is a racetrack pattern that an aircraft flies at a fix while it waits.
               In the scenario information window, the "Hold" column of the arrivals table gives the fix
               where center can hold each arrival.
-              That fix is the first fix after the arrival enters the simulation.
-              Center cannot hold an arrival if a human controller already works it at that point.
+              The scenario can name that fix.
+              Otherwise, it is the first fix after the arrival enters the simulation.
+              Center cannot hold an arrival that a human controller works from the start.
             </p>
             <p>If you select the check box in the "Hold" column, center holds the arrivals that enter after that.
-              They hold at that fix, 1,000' apart.
+              It also holds the arrivals that it still works and that are more than 1 nm from the fix.
+              If center offered you the handoff of one of those arrivals and you did not accept it, center takes the handoff back.
+              The arrivals hold at that fix, 1,000' apart.
               Each new arrival enters the hold at the top, and the others descend to make room for it.
               The arrivals fly the charted hold at the fix, or a standard hold if the fix has none.
               When five arrivals hold, <i>vice</i> launches no more of those arrivals.
-              Arrivals whose routes pass the same fix share one holding stack, so center holds them together.
+              Arrivals with the same holding fix share one holding stack, so center holds them together.
+              Only the first of those arrivals in the table has the check box.
             </p>
             <p>If you clear the check box, center releases the arrivals from the bottom up.
               Each one continues along its route with the altitude clearance that it had before the hold, for example a descent via its STAR.
+              Center hands off an arrival that it held as the arrival flies back to the fix to leave the hold.
             </p>
             <br>
           </section>

@@ -326,6 +326,13 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID) error {
 	return nil
 }
 
+// withdrawHandoff withdraws the handoff offered for the flight plan.
+func (s *Sim) withdrawHandoff(fp *FlightPlan) {
+	delete(s.Handoffs, fp.ACID)
+	fp.HandoffController = ""
+	fp.RedirectedHandoff = RedirectedHandoff{}
+}
+
 func (s *Sim) CancelHandoff(tcw TCW, acid ACID) error {
 	if err := s.dispatchTrackedFlightPlanCommand(tcw, acid, nil,
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) {
@@ -335,9 +342,7 @@ func (s *Sim) CancelHandoff(tcw TCW, acid ACID) error {
 				fp.AutoHandoffInhibited = true
 				fp.HandoffWasAutomatic = false
 			}
-			delete(s.Handoffs, acid)
-			fp.HandoffController = ""
-			fp.RedirectedHandoff = RedirectedHandoff{}
+			s.withdrawHandoff(fp)
 		}); err != nil {
 		return err
 	}

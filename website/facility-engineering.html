@@ -5492,6 +5492,15 @@
                       and an arrival that gives neither shows no route at all.</td>
                   </tr>
                   <tr>
+                    <td>"holding_fix"</td>
+                    <td>String</td>
+                    <td>(<i>Optional</i>) The fix where the center controller holds the arrival's aircraft when the
+                      user asks center to hold arrivals. It must be a fix or navaid on the arrival's route after its first
+                      waypoint. The aircraft must reach it before the route assigns a heading. If it is not given,
+                      center holds the aircraft at the first fix after the first waypoint. A handoff on the route before
+                      the holding fix waits until the aircraft leaves the hold.</td>
+                  </tr>
+                  <tr>
                     <td>"initial_altitude"</td>
                     <td>Number or array of numbers</td>
                     <td>The altitude aircraft will have when first spawned.

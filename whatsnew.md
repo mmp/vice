@@ -31,4 +31,6 @@
     - "Are you with me?" (`UP`)
 - ERAM: `Ctrl-B` resets the brightness settings
 - ERAM: "Lock display" setting disables panning and zooming
+- Center can hold arrivals whose handoff it already offered
+- Scenarios can set an arrival's holding fix with "holding_fix"
 

@@ -213,6 +213,17 @@ func (rd *RouteDrawer) drawArrivalsUI(c *client.ControlClient) {
 	}
 
 	holdFix := func(r row) string { return c.State.ArrivalHoldFixes[r.flow][r.index] }
+	// Arrivals that share a holding fix share its stack, so they are held
+	// together. Only the first row with the fix has its check box; the
+	// others name the fix in line with that check box's label.
+	holdRows := make(map[string]row)
+	for _, r := range rows {
+		if fix := holdFix(r); fix != "" {
+			if _, ok := holdRows[fix]; !ok {
+				holdRows[fix] = r
+			}
+		}
+	}
 	drawSelectionTable("arr", rows,
 		func(r row) {
 			enabled := rd.arrivals[r.flow][r.index]
@@ -220,9 +231,13 @@ func (rd *RouteDrawer) drawArrivalsUI(c *client.ControlClient) {
 			rd.arrivals[r.flow][r.index] = enabled
 		},
 		tableColumn[row]{name: "Hold", text: holdFix, draw: func(r row) {
-			// Arrivals that share a holding fix share its stack, so
-			// they are held together.
 			fix := holdFix(r)
+			if holdRows[fix] != r {
+				imgui.SetCursorPosX(imgui.CursorPosX() + imgui.FrameHeight() + imgui.CurrentStyle().ItemInnerSpacing().X)
+				imgui.AlignTextToFramePadding()
+				imgui.Text(fix)
+				return
+			}
 			lc := c.State.LaunchConfig
 			held := lc.ArrivalHolds[fix]
 			if imgui.Checkbox(fmt.Sprintf("%s##hold-%s-%d", fix, r.flow, r.index), &held) {

@@ -1973,3 +1973,49 @@ func TestCallsignFormatLiterals(t *testing.T) {
 		t.Errorf("format 10# gave callsign %q, want ERU10 and a digit", callsign)
 	}
 }
+
+// An arrival holds at its "holding_fix", which must be a fix on its route
+// past the spawn point that it reaches before the route assigns a heading.
+// Without one, it holds at the first fix past the spawn point, even one
+// after its handoff.
+func TestArrivalHoldingFix(t *testing.T) {
+	oldDB := testDB
+	testDB = testDatabase{Fixes: map[string]bool{"HAYED": true, "RACKI": true, "PENNS": true}}
+	t.Cleanup(func() { testDB = oldDB })
+
+	for _, tc := range []struct {
+		route, holdingFix string
+		want              string // the holding fix after resolving it
+		err               string
+	}{
+		{route: "HAYED RACKI PENNS", want: "RACKI"},
+		{route: "HAYED/ho RACKI PENNS", want: "RACKI"},
+		{route: "N040.00.00.000,W074.00.00.000 N040.10.00.000,W074.10.00.000/ho RACKI PENNS", want: "RACKI"},
+		{route: "HAYED/h090 RACKI PENNS"},
+		{route: "HAYED RACKI PENNS", holdingFix: "PENNS", want: "PENNS"},
+		{route: "HAYED/ho RACKI PENNS", holdingFix: "PENNS", want: "PENNS"},
+		{route: "HAYED RACKI PENNS", holdingFix: "SWEET", err: `"holding_fix" "SWEET" isn't on the arrival's route`},
+		{route: "HAYED RACKI PENNS", holdingFix: "HAYED", err: `"holding_fix" "HAYED" is where the arrival spawns`},
+		{route: "HAYED N040.10.00.000,W074.10.00.000 PENNS", holdingFix: "N040.10.00.000,W074.10.00.000",
+			err: "isn't a published fix or navaid"},
+		{route: "HAYED RACKI/h090 PENNS", holdingFix: "PENNS",
+			err: `"holding_fix" "PENNS" is after RACKI, where the route assigns a heading`},
+	} {
+		wps, err := parseWaypoints(tc.route)
+		if err != nil {
+			t.Fatalf("%s: %v", tc.route, err)
+		}
+		ar := Arrival{Waypoints: wps, HoldingFix: tc.holdingFix}
+		var e util.ErrorLogger
+		ar.resolveHoldingFix(testLocator{}, &e)
+		if tc.err != "" {
+			if !strings.Contains(e.String(), tc.err) {
+				t.Errorf("%s holding at %q: errors %q, expected %q", tc.route, tc.holdingFix, e.String(), tc.err)
+			}
+		} else if e.HaveErrors() {
+			t.Errorf("%s holding at %q: unexpected errors %s", tc.route, tc.holdingFix, e.String())
+		} else if ar.HoldingFix != tc.want {
+			t.Errorf("%s holding at %q: resolved to %q, expected %q", tc.route, tc.holdingFix, ar.HoldingFix, tc.want)
+		}
+	}
+}

@@ -82,6 +82,10 @@ type Aircraft struct {
 	Exit av.ExitID
 
 	// Arrival-related state
+	// ArrivalFlow and ArrivalIndex give the scenario arrival the aircraft
+	// flies: State.InboundFlows[ArrivalFlow].Arrivals[ArrivalIndex].
+	ArrivalFlow           string
+	ArrivalIndex          int
 	STAR                  string
 	STARRunwayWaypoints   map[string]av.WaypointArray
 	GotContactTower       bool
