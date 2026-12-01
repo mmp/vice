@@ -126,6 +126,9 @@ func NewKeyboardState(input string, heldFKeys map[imgui.Key]any) *KeyboardState 
 	if imgui.IsKeyPressedBool(imgui.KeyPageDown) {
 		keyboard.Pressed[imgui.KeyPageDown] = nil
 	}
+	if imgui.IsKeyPressedBool(imgui.KeyB) {
+		keyboard.Pressed[imgui.KeyB] = nil
+	}
 	if imgui.IsKeyPressedBool(imgui.KeyG) {
 		keyboard.Pressed[imgui.KeyG] = nil
 	}

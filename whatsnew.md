@@ -29,4 +29,5 @@
   - Misc
     - "Last aircraft, say callsign again" (`CALLSIGN`)
     - "Are you with me?" (`UP`)
+- ERAM: `Ctrl-B` resets the brightness settings
 

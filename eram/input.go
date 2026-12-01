@@ -227,6 +227,12 @@ func (ep *Scope) processKeyboardInput(ctx *scope.Context) {
 	input := ep.input.String()
 	for key := range ctx.Keyboard.Pressed {
 		switch key {
+		case imgui.KeyB:
+			// Control is the keyboard's MULTI-FUNC key. MULTI-FUNC B sets
+			// the brightness settings to their initial values (Table 1-1).
+			if ctx.Keyboard.KeyControl() {
+				ps.Brightness = makeDefaultPreferences().Brightness
+			}
 		case imgui.KeyG: // debugging
 			if ctx.Keyboard.KeyControl() && ctx.Keyboard.KeyShift() && ctx.Mouse != nil {
 				big := ctx.Mouse.Pos
