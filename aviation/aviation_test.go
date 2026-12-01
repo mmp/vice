@@ -1954,3 +1954,22 @@ func TestCheckAirlineCeilings(t *testing.T) {
 		t.Errorf("every type can fly 12000, but got %s", e.String())
 	}
 }
+
+// A callsign format character other than #, @ and x stands for itself.
+func TestCallsignFormatLiterals(t *testing.T) {
+	al := Airline{ICAO: "ERU"}
+	al.Callsign.CallsignFormats = []string{"10#"}
+	al.Fleets = map[string][]FleetAircraft{"default": {{ICAO: "C172", Count: 1}}}
+
+	oldDB := testDB
+	testDB = testDatabase{
+		Airlines:            map[string]Airline{"ERU": al},
+		AircraftPerformance: map[string]AircraftPerformance{"C172": {}},
+	}
+	t.Cleanup(func() { testDB = oldDB })
+
+	_, callsign := AirlineSpecifier{ICAO: "ERU"}.SampleAcTypeAndCallsign(testLocator{}, rand.Make(), nil, false, "", "", nil)
+	if len(callsign) != 6 || !strings.HasPrefix(callsign, "ERU10") {
+		t.Errorf("format 10# gave callsign %q, want ERU10 and a digit", callsign)
+	}
+}

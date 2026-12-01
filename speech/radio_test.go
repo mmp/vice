@@ -328,6 +328,14 @@ func TestRegistrationSpelledOut(t *testing.T) {
 			t.Errorf("%s: GetCallsignSpoken() = %q, want %q", tc.callsign, got, tc.spoken)
 		}
 	}
+
+	if got, want := GetCallsignSpoken("P4ABC", "B"), "pahpah four alpha brahvo charlie heavy"; got != want {
+		t.Errorf("P4ABC heavy: GetCallsignSpoken() = %q, want %q", got, want)
+	}
+	arg := CallsignArg{Callsign: "P4ABC", IsEmergency: true}
+	if got, err := (CallsignSnippetFormatter{}).Written(arg); err != nil || got != "P4ABC (emergency)" {
+		t.Errorf("P4ABC emergency: written as %q (%v), want %q", got, err, "P4ABC (emergency)")
+	}
 }
 
 func TestApproachTelephony(t *testing.T) {

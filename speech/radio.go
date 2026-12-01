@@ -1060,25 +1060,25 @@ func GetTrailing3Spoken(callsign string) string {
 	return strings.Join(parts, " ")
 }
 
-// spelledCallsign reports whether a callsign is spelled out character by
+// isSpelledCallsign reports whether a callsign is spelled out character by
 // character. That is an N-number, a registration whose country prefix has a
 // digit such as Aruba's P4ABC or a registration with no digits such as the
 // Canadian CGABC which has no flight number and no telephony.
-func spelledCallsign(callsign string) bool {
+func isSpelledCallsign(callsign string) bool {
 	prefix, fnum := av.SplitCallsign(callsign)
-	if prefix == "N" || digitPrefixRegistration(callsign) {
+	if prefix == "N" || isDigitPrefixRegistration(callsign) {
 		return true
 	}
 	_, ok := db.DB.Callsigns[prefix]
 	return fnum == "" && !ok
 }
 
-// digitPrefixRegistration reports whether a callsign is a registration of a
+// isDigitPrefixRegistration reports whether a callsign is a registration of a
 // country whose prefix has a digit in it such as P4, 3A or 9XR. A military
 // callsign can start the same way, as the USAF's A61234 starts with the
 // UAE's A6, so the rest of the callsign must fit one of the country's
 // formats.
-func digitPrefixRegistration(callsign string) bool {
+func isDigitPrefixRegistration(callsign string) bool {
 	for n := 1; n <= 3 && n < len(callsign); n++ {
 		code := callsign[:n]
 		if !strings.ContainsAny(code, "0123456789") {
@@ -1125,10 +1125,8 @@ func fitsCallsignFormat(s, format string) bool {
 // respellings.
 // Example: "JBU520" → "jetblue five 20", "BAW22J" → "speedbird 22 juliet"
 func GetCallsignSpoken(callsign string, cwtCategory string) string {
-	prefix, fnum := av.SplitCallsign(callsign)
-
-	// Spell out N-numbers and other registrations character by character
-	if spelledCallsign(callsign) {
+	var result string
+	if isSpelledCallsign(callsign) {
 		var s []string
 		for _, ch := range callsign {
 			if ch >= '0' && ch <= '9' {
@@ -1137,22 +1135,22 @@ func GetCallsignSpoken(callsign string, cwtCategory string) string {
 				s = append(s, strings.ToLower(spokenLetters[string(ch)]))
 			}
 		}
-		return strings.Join(s, " ")
-	}
+		result = strings.Join(s, " ")
+	} else {
+		prefix, fnum := av.SplitCallsign(callsign)
 
-	// Extract trailing letters from flight number (e.g., "22J" → suffix=" juliet")
-	var suffix strings.Builder
-	if suffixIdx := strings.IndexAny(fnum, "ABCDEFGHIJKLMNOPQRSTUVWXYZ"); suffixIdx != -1 {
-		for _, ch := range fnum[suffixIdx:] {
-			suffix.WriteString(" " + strings.ToLower(spokenLetters[string(ch)]))
+		// Extract trailing letters from flight number (e.g., "22J" → suffix=" juliet")
+		var suffix strings.Builder
+		if suffixIdx := strings.IndexAny(fnum, "ABCDEFGHIJKLMNOPQRSTUVWXYZ"); suffixIdx != -1 {
+			for _, ch := range fnum[suffixIdx:] {
+				suffix.WriteString(" " + strings.ToLower(spokenLetters[string(ch)]))
+			}
+			fnum = fnum[:suffixIdx]
 		}
-		fnum = fnum[:suffixIdx]
+
+		tel := db.DB.Callsigns[prefix]
+		result = strings.TrimSpace(tel + " " + sayFlightNumber(fnum) + suffix.String())
 	}
-
-	tel := db.DB.Callsigns[prefix]
-
-	// Build result with spoken flight number
-	result := strings.TrimSpace(tel + " " + sayFlightNumber(fnum) + suffix.String())
 
 	// Add heavy/super suffix
 	if cwtCategory == "A" {
@@ -1371,8 +1369,9 @@ func (CallsignSnippetFormatter) Written(arg any) (string, error) {
 		return "", fmt.Errorf("expected CallsignArg/GACallsignArg arg, got %T", arg)
 	}
 
+	var cs string
 	icao, fnum := av.SplitCallsign(callsign)
-	if spelledCallsign(callsign) {
+	if isSpelledCallsign(callsign) {
 		// For GA callsigns with type form, show abbreviated version
 		if useTypeForm && acType != "" {
 			acAlias := db.DB.AircraftTypeAliases[acType]
@@ -1384,16 +1383,13 @@ func (CallsignSnippetFormatter) Written(arg any) (string, error) {
 			if len(suffix) > 3 {
 				suffix = suffix[len(suffix)-3:]
 			}
-			cs := acAlias + " " + suffix
-			if isEmergency {
-				cs += " (emergency)"
-			}
-			return cs, nil
+			cs = acAlias + " " + suffix
+		} else {
+			cs = callsign
 		}
-		return callsign, nil
+	} else {
+		cs = db.DB.Callsigns[icao] + " " + fnum
 	}
-
-	cs := db.DB.Callsigns[icao] + " " + fnum
 
 	if isEmergency {
 		cs += " (emergency)"
@@ -1426,7 +1422,7 @@ func (CallsignSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) {
 
 	icao, fnum := av.SplitCallsign(callsign)
 
-	if spelledCallsign(callsign) {
+	if isSpelledCallsign(callsign) {
 		// For GA callsigns with type form, use aircraft type + trailing 3
 		if useTypeForm && acType != "" {
 			typeVariants := db.DB.Say.ACTypes[acType]

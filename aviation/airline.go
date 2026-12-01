@@ -368,6 +368,8 @@ func (a AirlineSpecifier) SampleAcTypeAndCallsign(db Database, r *rand.Rand, cur
 				cs.WriteByte(letters[r.Intn(len(letters))])
 			case 'x':
 				break loop
+			default:
+				cs.WriteRune(ch)
 			}
 		}
 		if _, ok := badCallsigns[cs.String()]; ok {
