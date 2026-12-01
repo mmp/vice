@@ -774,7 +774,7 @@
               "departure_airport": "KAUS",
               "arrival_airport": "KSRQ",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KAUS",

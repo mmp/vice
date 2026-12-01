@@ -13252,7 +13252,7 @@
       }
     },
     {
-      "name": "Embraer Legacy 600",
+      "name": "Embraer Legacy 450/Praetor 500",
       "icao": "E545",
       "engines": {
         "number": 2,
@@ -13264,7 +13264,7 @@
         "lahso": 7,
         "cwt": "H"
       },
-      "ceiling": 37000,
+      "ceiling": 45000,
       "rate": {
         "climb": 1900,
         "descent": 2200,
@@ -13281,7 +13281,7 @@
         "cruise": 440,
         "cruiseM": 0.78,
         "max": 450,
-        "maxM": 0.8
+        "maxM": 0.83
       },
       "capability": {
         "ils": true,

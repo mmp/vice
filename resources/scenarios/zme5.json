@@ -595,7 +595,7 @@
               "departure_airport": "KORD",
               "arrival_airport": "KMEM",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KRDU",
@@ -681,7 +681,7 @@
               "departure_airport": "KORD",
               "arrival_airport": "KMEM",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KRDU",
@@ -806,7 +806,7 @@
               "departure_airport": "KTPA",
               "arrival_airport": "KORD",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KTPA",

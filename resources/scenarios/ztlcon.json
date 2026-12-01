@@ -1185,13 +1185,13 @@
               "departure_airport": "KORF",
               "arrival_airport": "KHOU",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KORF",
               "arrival_airport": "KIAH",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KRIC",
@@ -1340,13 +1340,13 @@
               "departure_airport": "KFLL",
               "arrival_airport": "KMDW",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KFLL",
               "arrival_airport": "KORD",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KMIA",
@@ -1531,13 +1531,13 @@
               "departure_airport": "KFLL",
               "arrival_airport": "KBOS",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KFLL",
               "arrival_airport": "KBOS",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KMIA",
@@ -2205,7 +2205,7 @@
               "departure_airport": "KTPA",
               "arrival_airport": "KCLE",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KTPA",
@@ -2368,7 +2368,7 @@
               "departure_airport": "KIAD",
               "arrival_airport": "KMEM",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KIAD",
@@ -2427,13 +2427,13 @@
               "departure_airport": "KPIT",
               "arrival_airport": "KTPA",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KPIT",
               "arrival_airport": "KMCO",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KSYR",
@@ -2927,13 +2927,13 @@
               "departure_airport": "KBWI",
               "arrival_airport": "KIAH",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KORF",
               "arrival_airport": "KIAH",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KBWI",
@@ -2981,13 +2981,13 @@
               "departure_airport": "KPIT",
               "arrival_airport": "KTPA",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KSYR",
               "arrival_airport": "KMCO",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KPIT",

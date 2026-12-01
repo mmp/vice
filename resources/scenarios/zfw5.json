@@ -90,7 +90,7 @@
               "departure_airport": "KSUS",
               "arrival_airport": "KHOU",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KORD",
@@ -132,7 +132,7 @@
               "departure_airport": "KPWK",
               "arrival_airport": "KHOU",
               "icao": "LXJ",
-              "types": ["CL35", "E550", "E55P", "GLEX", "GLF4", "GLF5", "LJ40", "LJ45", "LJ60", "LJ75"]
+              "types": ["CL35", "E545", "E550", "E55P", "GLEX", "GLF4", "GLF5", "LJ40", "LJ45", "LJ60", "LJ75"]
             }
           ],
           "initial_altitude": 43000,
@@ -251,7 +251,7 @@
               "departure_airport": "KSUS",
               "arrival_airport": "KHOU",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KAUS",
@@ -322,7 +322,7 @@
               "departure_airport": "KDWH",
               "arrival_airport": "KHPN",
               "icao": "LXJ",
-              "types": ["CL35", "E550", "E55P", "GLEX", "GLF4", "GLF5", "LJ40", "LJ45", "LJ60", "LJ75"]
+              "types": ["CL35", "E545", "E550", "E55P", "GLEX", "GLF4", "GLF5", "LJ40", "LJ45", "LJ60", "LJ75"]
             }
           ],
           "initial_altitude": 45000,
@@ -381,7 +381,7 @@
               "departure_airport": "KHOU",
               "arrival_airport": "KSUS",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KDFW",

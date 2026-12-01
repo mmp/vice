@@ -161,7 +161,7 @@
               "departure_airport": "KJAX",
               "arrival_airport": "KASE",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             },
             {
               "departure_airport": "KJAX",
@@ -191,13 +191,13 @@
               "departure_airport": "KJAX",
               "arrival_airport": "KDEN",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             },
             {
               "departure_airport": "KMKE",
               "arrival_airport": "KDFW",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             }
           ],
           "initial_altitude": 43000,

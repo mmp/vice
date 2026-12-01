@@ -125,25 +125,25 @@
               "departure_airport": "KATL",
               "arrival_airport": "KDFW",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KATL",
               "arrival_airport": "KDFW",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KATL",
               "arrival_airport": "KDFW",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KATL",
               "arrival_airport": "KDFW",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KATL",
@@ -216,7 +216,7 @@
               "departure_airport": "KIND",
               "arrival_airport": "KHOU",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             },
             {
               "departure_airport": "KIND",
@@ -234,19 +234,19 @@
               "departure_airport": "KCVG",
               "arrival_airport": "KSAT",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             },
             {
               "departure_airport": "KDTW",
               "arrival_airport": "KHOU",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             },
             {
               "departure_airport": "KMDW",
               "arrival_airport": "KSAT",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             }
           ],
           "initial_altitude": 43000,
@@ -461,19 +461,19 @@
               "departure_airport": "KMDW",
               "arrival_airport": "KMSY",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KORD",
               "arrival_airport": "KMSY",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KMKE",
               "arrival_airport": "KMSY",
               "icao": "N",
-              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
+              "types": ["C510", "C550", "C750", "E50P", "E545", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KORD",
@@ -581,31 +581,31 @@
               "departure_airport": "KMDW",
               "arrival_airport": "KMSY",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             },
             {
               "departure_airport": "KORD",
               "arrival_airport": "KMSY",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             },
             {
               "departure_airport": "KMKE",
               "arrival_airport": "KMSY",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             },
             {
               "departure_airport": "KMKE",
               "arrival_airport": "KMSY",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             },
             {
               "departure_airport": "KMKE",
               "arrival_airport": "KMSY",
               "icao": "N",
-              "types": ["C550", "C750", "E55P"]
+              "types": ["C550", "C750", "E545", "E55P"]
             }
           ],
           "initial_altitude": 43000,
