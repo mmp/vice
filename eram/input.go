@@ -467,7 +467,7 @@ func (ep *Scope) consumeMouseEvents(ctx *scope.Context, transforms scope.Transfo
 	}
 
 	// Pan with a drag of the secondary button.
-	if mouse.Dragging[platform.MouseButtonSecondary] {
+	if mouse.Dragging[platform.MouseButtonSecondary] && !ep.LockDisplay {
 		delta := mouse.DragDelta
 		if delta[0] != 0 || delta[1] != 0 {
 			deltaLL := transforms.LatLongFromWindowV(delta)
@@ -489,7 +489,7 @@ func (ep *Scope) consumeMouseEvents(ctx *scope.Context, transforms scope.Transfo
 	}
 
 	// zoom
-	if z := mouse.Wheel[1]; z != 0 {
+	if z := mouse.Wheel[1]; z != 0 && !ep.LockDisplay {
 		r := ps.Range
 		ps.Range += func() float32 {
 			var amt float32 = 20

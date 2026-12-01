@@ -225,6 +225,7 @@ type Scope struct {
 
 	DisableERAMtoRadio bool
 	FlipNumericKeypad  bool
+	LockDisplay        bool // The mouse does not pan or zoom the display
 
 	systemFont [11]*renderer.Font
 
@@ -581,6 +582,7 @@ func (ep *Scope) DisplayName() string { return "ERAM" }
 func (ep *Scope) DrawUI(p platform.Platform, config *platform.Config) {
 	imgui.Checkbox("Disable ERAM to Radio Commands", &ep.DisableERAMtoRadio)
 	imgui.Checkbox("Invert numeric keypad", &ep.FlipNumericKeypad)
+	imgui.Checkbox("Lock display", &ep.LockDisplay)
 	if ep.prefSet == nil {
 		return
 	}

@@ -30,4 +30,5 @@
     - "Last aircraft, say callsign again" (`CALLSIGN`)
     - "Are you with me?" (`UP`)
 - ERAM: `Ctrl-B` resets the brightness settings
+- ERAM: "Lock display" setting disables panning and zooming
 
