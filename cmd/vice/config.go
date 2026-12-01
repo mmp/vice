@@ -68,6 +68,10 @@ type Config struct {
 	// configuration reports carry, so that reviewers can group them.
 	STTReporterID string
 
+	// BenchmarkedModel is the speech recognition model that this
+	// configuration last sent a benchmark of.
+	BenchmarkedModel string
+
 	ControllerInitials string
 
 	OverlayDir string

@@ -18,6 +18,7 @@ import "unsafe"
 type VulkanDeviceInfo struct {
 	Index       int
 	Description string
+	Driver      string
 	FreeMemory  uint64
 	TotalMemory uint64
 	DeviceType  GPUDeviceType
@@ -39,6 +40,8 @@ func GetVulkanDevices() []VulkanDeviceInfo {
 	for i := 0; i < count; i++ {
 		desc := make([]C.char, 256)
 		C.ggml_backend_vk_get_device_description(C.int(i), &desc[0], 256)
+		driver := make([]C.char, 256)
+		C.ggml_backend_vk_get_device_driver(C.int(i), &driver[0], 256)
 
 		var free, total C.size_t
 		C.ggml_backend_vk_get_device_memory(C.int(i), &free, &total)
@@ -46,6 +49,7 @@ func GetVulkanDevices() []VulkanDeviceInfo {
 		devices[i] = VulkanDeviceInfo{
 			Index:       i,
 			Description: C.GoString(&desc[0]),
+			Driver:      C.GoString(&driver[0]),
 			FreeMemory:  uint64(free),
 			TotalMemory: uint64(total),
 			DeviceType:  GPUDeviceType(C.ggml_backend_vk_get_device_type(C.int(i))),
@@ -110,6 +114,7 @@ func GetGPUInfo() GPUInfo {
 		devices[i] = GPUDeviceInfo{
 			Index:       vd.Index,
 			Description: vd.Description,
+			Driver:      vd.Driver,
 			FreeMemory:  vd.FreeMemory,
 			TotalMemory: vd.TotalMemory,
 			DeviceType:  vd.DeviceType,

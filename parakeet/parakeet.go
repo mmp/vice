@@ -7,6 +7,7 @@ package parakeet
 import (
 	"fmt"
 	"runtime"
+	"slices"
 	"sync"
 
 	"github.com/mmp/vice/parakeet/internal/cparakeet"
@@ -132,19 +133,24 @@ func ProcessorDescription() string {
 }
 
 func describeProcessor() string {
-	info := GetGPUInfo()
-	if info.Enabled && len(info.Devices) > 0 {
-		dev := info.Devices[0]
-		for _, d := range info.Devices {
-			if d.Index == info.SelectedIndex {
-				dev = d
-				break
-			}
-		}
+	if dev, ok := SelectedGPU(); ok {
 		if dev.TotalMemory > 0 {
 			return fmt.Sprintf("GPU: %s (%dMB)", dev.Description, dev.TotalMemory/(1024*1024))
 		}
 		return fmt.Sprintf("GPU: %s", dev.Description)
 	}
 	return fmt.Sprintf("CPU: %s/%s (%d cores)", runtime.GOOS, runtime.GOARCH, runtime.NumCPU())
+}
+
+// SelectedGPU returns the GPU that runs speech recognition. It returns
+// false if speech recognition runs on the CPU.
+func SelectedGPU() (GPUDeviceInfo, bool) {
+	info := GetGPUInfo()
+	if !info.Enabled || len(info.Devices) == 0 {
+		return GPUDeviceInfo{}, false
+	}
+	if i := slices.IndexFunc(info.Devices, func(d GPUDeviceInfo) bool { return d.Index == info.SelectedIndex }); i >= 0 {
+		return info.Devices[i], true
+	}
+	return info.Devices[0], true
 }

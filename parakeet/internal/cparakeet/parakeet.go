@@ -113,6 +113,7 @@ func (t GPUDeviceType) String() string {
 type GPUDeviceInfo struct {
 	Index       int           // Device index (0-based)
 	Description string        // Device name/description
+	Driver      string        // Driver name and version, or the OS version where the OS provides the driver
 	FreeMemory  uint64        // Available memory in bytes
 	TotalMemory uint64        // Total memory in bytes
 	DeviceType  GPUDeviceType // Device type

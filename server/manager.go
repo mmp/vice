@@ -1064,6 +1064,48 @@ func (sm *SimManager) ReportSTTLog(args *STTLogArgs, _ *struct{}) error {
 	return nil
 }
 
+// STTBenchmarkReport is what a client reports, when the user allows it,
+// about how long its speech recognition model takes to transcribe a fixed
+// clip of silence.
+type STTBenchmarkReport struct {
+	SessionID     string // STTLogArgs.SessionID
+	ReporterID    string // STTLogArgs.ReporterID
+	Revision      string // log.VCSRevision of the vice that ran the benchmark
+	Model         string
+	Processor     string // STTLogArgs.Processor
+	GPUDriver     string // Empty if the model ran on the CPU
+	CPU           string
+	CPUCores      int
+	OS            string
+	Arch          string
+	AudioDuration time.Duration
+	Runs          []time.Duration // The first includes the one-time costs that a new clip length incurs
+}
+
+const ReportSTTBenchmarkRPC = "SimManager.ReportSTTBenchmark"
+
+// ReportSTTBenchmark logs a client's speech recognition benchmark.
+func (sm *SimManager) ReportSTTBenchmark(r *STTBenchmarkReport, _ *struct{}) error {
+	defer sm.lg.CatchAndReportCrash()
+
+	ms := func(d time.Duration) float64 { return float64(d.Microseconds()) / 1000 }
+	sm.lg.Info("STT benchmark",
+		slog.String("session_id", r.SessionID),
+		slog.String("reporter_id", r.ReporterID),
+		slog.String("revision", r.Revision),
+		slog.String("model", r.Model),
+		slog.String("processor", r.Processor),
+		slog.String("gpu_driver", r.GPUDriver),
+		slog.String("cpu", r.CPU),
+		slog.Int("cpu_cores", r.CPUCores),
+		slog.String("os", r.OS),
+		slog.String("arch", r.Arch),
+		slog.Float64("audio_ms", ms(r.AudioDuration)),
+		slog.Any("runs_ms", util.MapSlice(r.Runs, ms)))
+
+	return nil
+}
+
 ///////////////////////////////////////////////////////////////////////////
 // Nav trace uploads
 

@@ -120,7 +120,8 @@ import (
 // 108: radar images come from the GetPrecip RPC instead of signed GCS URLs
 // 109: Added Group and Index to HeldArrival
 // 110: speech recognition is rasr-parakeet-v1: renamed the Whisper fields of STTLogArgs and AircraftCommandsArgs, added STTLogArgs.RetryTranscript, removed ReportWhisperBenchmark
-const ViceSerializeVersion = 110
+// 111: added ReportSTTBenchmark
+const ViceSerializeVersion = 111
 
 const ViceServerAddress = "vice.pharr.org"
 const ViceServerPort = 8000 - 90 + ViceRPCVersion

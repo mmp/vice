@@ -49,12 +49,20 @@ type ConnectionManager struct {
 	reportsEnabled      func() bool // Evaluated per report, like ttsEnabled
 	reporterID          string      // server.STTLogArgs.ReporterID
 
+	// benchmarkedModel is the speech recognition model that this
+	// configuration last sent a benchmark of. Update writes it when
+	// startSTTBenchmark's goroutine sends a model on sttBenchmarked.
+	benchmarkedModel    *string
+	sttBenchmarkStarted bool
+	sttBenchmarked      chan string
+
 	onNewClient func(*ControlClient)
 	onError     func(error)
 }
 
-func MakeServerManager(serverAddress string, ttsEnabled, reportsEnabled func() bool, reporterID string, lg *log.Logger,
-	onNewClient func(*ControlClient), onError func(error)) (*ConnectionManager, util.ErrorLogger) {
+func MakeServerManager(serverAddress string, ttsEnabled, reportsEnabled func() bool, reporterID string,
+	benchmarkedModel *string, lg *log.Logger, onNewClient func(*ControlClient),
+	onError func(error)) (*ConnectionManager, util.ErrorLogger) {
 	cm := &ConnectionManager{
 		serverAddress:           serverAddress,
 		lastRemoteServerAttempt: time.Now(),
@@ -62,6 +70,8 @@ func MakeServerManager(serverAddress string, ttsEnabled, reportsEnabled func() b
 		ttsEnabled:              ttsEnabled,
 		reportsEnabled:          reportsEnabled,
 		reporterID:              reporterID,
+		benchmarkedModel:        benchmarkedModel,
+		sttBenchmarked:          make(chan string, 1),
 		navTraces:               make(chan []byte, maxQueuedNavTraces),
 		navTraceUploads:         make(chan navTraceUpload, maxQueuedNavTraces),
 		onNewClient:             onNewClient,
@@ -371,6 +381,7 @@ func (cm *ConnectionManager) Update(p audio.Engine, lg *log.Logger) {
 	}
 
 	cm.sendNavTraces()
+	cm.startSTTBenchmark(lg)
 
 	if cm.client != nil {
 		client := cm.client

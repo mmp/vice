@@ -53,6 +53,7 @@ func GetGPUInfo() GPUInfo {
 			{
 				Index:       0,
 				Description: getMacHardwareDescription(),
+				Driver:      getMacOSVersion(),
 				DeviceType:  GPUDeviceTypeDiscrete, // Treat as discrete for reporting purposes
 			},
 		}
@@ -87,6 +88,21 @@ func getMacHardwareDescription() string {
 	}
 
 	return strings.Join(parts, ", ")
+}
+
+// getMacOSVersion returns the macOS version and build, for example
+// "macOS 15.6 (24G84)", or an empty string on error. Metal's driver ships
+// with the OS.
+func getMacOSVersion() string {
+	out, err := exec.Command("sysctl", "-n", "kern.osproductversion", "kern.osversion").Output()
+	if err != nil {
+		return ""
+	}
+	version, build, ok := strings.Cut(strings.TrimSpace(string(out)), "\n")
+	if !ok {
+		return ""
+	}
+	return "macOS " + version + " (" + build + ")"
 }
 
 // getMacChipName returns the chip name (e.g., "Apple M4 Pro") or empty string on error.
