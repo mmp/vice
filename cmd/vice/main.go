@@ -48,7 +48,7 @@ import (
 
 	"github.com/AllenDang/cimgui-go/imgui"
 	"github.com/apenwarr/fixconsole"
-	"github.com/shirou/gopsutil/cpu"
+	"github.com/shirou/gopsutil/v3/cpu"
 )
 
 var (
