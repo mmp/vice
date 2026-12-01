@@ -571,6 +571,109 @@ func TestReportEstablished(t *testing.T) {
 	}
 }
 
+// queueEstablishedReport has the pilot of the command test sim's aircraft,
+// cleared for the approach and told to report established, become
+// established and wait to say so.
+func queueEstablishedReport(t *testing.T) (*Sim, *Aircraft) {
+	t.Helper()
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.Nav.Approach.Cleared = true
+	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
+	ac.Nav.Approach.InterceptState = nav.OnApproachCourse
+	s.checkReportEstablished(ac)
+	s.State.SimTime = s.State.SimTime.Add(time.Second)
+	if s.NextPilotTransmission(E2ETCW()) == nil {
+		t.Fatal("no report of being established waiting")
+	}
+	return s, ac
+}
+
+// TestEstablishedReportDroppedOffApproach checks that a pilot waiting to
+// report established says nothing once an instruction takes the aircraft
+// off the approach.
+func TestEstablishedReportDroppedOffApproach(t *testing.T) {
+	for _, cmd := range []string{"CAC", "H270", "A40", "DWAVEY", "RST"} {
+		s, ac := queueEstablishedReport(t)
+		if res := s.RunControlCommands(E2ETCW(), ac.ADSBCallsign, cmd, 0, 0, "", false); res.Error != nil {
+			t.Fatalf("%s: %v", cmd, res.Error)
+		}
+		if pt := s.NextPilotTransmission(E2ETCW()); pt != nil {
+			t.Errorf("%s: pilot still says %q", cmd, pt.Written)
+		}
+	}
+}
+
+// TestReportEstablishedEndsWithFrequencyChange checks that a pilot asked to
+// report established does not report to the next controller.
+func TestReportEstablishedEndsWithFrequencyChange(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.Nav.Approach.Cleared = true
+	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
+	s.setControllerFrequency(ac, "3C")
+	ac.Nav.Approach.InterceptState = nav.OnApproachCourse
+	s.checkReportEstablished(ac)
+	if len(s.PendingContacts["3C"]) != 0 {
+		t.Errorf("reported established to the next controller: %+v", s.PendingContacts["3C"])
+	}
+}
+
+// TestTrafficNoFactorDropsInSightCall checks that a pilot waiting to call
+// traffic in sight says nothing after "traffic no longer observed".
+func TestTrafficNoFactorDropsInSightCall(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionTrafficInSight)
+	s.State.SimTime = s.State.SimTime.Add(time.Second)
+	s.RunControlCommands(E2ETCW(), callsign, "TRAFFIC/NOMORE", 0, 0, "", false)
+	if pt := s.NextPilotTransmission(E2ETCW()); pt != nil {
+		t.Errorf("pilot still says %q", pt.Written)
+	}
+}
+
+// TestDescendViaDropsAltitudeRequest checks that a pilot waiting to ask for
+// an altitude says nothing after a descend via clearance.
+func TestDescendViaDropsAltitudeRequest(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.STAR = "PARCH3"
+	for i := range ac.Nav.Waypoints {
+		ac.Nav.Waypoints[i].SetOnSTAR(true)
+	}
+	s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionRequestAltitude)
+	s.State.SimTime = s.State.SimTime.Add(time.Second)
+	if s.NextPilotTransmission(E2ETCW()) == nil {
+		t.Fatal("no altitude request waiting")
+	}
+	if res := s.RunControlCommands(E2ETCW(), callsign, "DVS", 0, 0, "", false); res.Error != nil {
+		t.Fatal(res.Error)
+	}
+	if pt := s.NextPilotTransmission(E2ETCW()); pt != nil {
+		t.Errorf("pilot still says %q", pt.Written)
+	}
+}
+
+// TestTowerContactAtFixEndsWithClearance checks that a tower contact at a fix
+// stands while the approach clearance it came with does, and ends with it.
+func TestTowerContactAtFixEndsWithClearance(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.Nav.Approach.Cleared = true
+	if res := s.RunControlCommands(E2ETCW(), callsign, "AROSLY/TO", 0, 0, "", false); res.Error != nil {
+		t.Fatal(res.Error)
+	}
+	ac.dropVoidTowerContact()
+	if ac.ContactAtFix == nil {
+		t.Fatal("tower contact at ROSLY dropped while cleared")
+	}
+	s.RunControlCommands(E2ETCW(), callsign, "CAC", 0, 0, "", false)
+	ac.dropVoidTowerContact()
+	if ac.ContactAtFix != nil {
+		t.Errorf("tower contact at %s outlived the approach clearance", ac.ContactAtFix.Fix)
+	}
+}
+
 // TestSayApproachRequest checks that a pilot asks for an approach to a runway
 // in use, the same one each time, mostly an ILS or a visual, and a visual only
 // when the weather allows one.

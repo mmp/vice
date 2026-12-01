@@ -281,7 +281,7 @@ func (s *Sim) enqueueFutureFieldCheck(ac *Aircraft, rp *av.ReportingPoint) {
 }
 
 func (s *Sim) enqueueFutureTrafficCheck(callsign, traffic av.ADSBCallsign) {
-	s.cancelFutureTrafficCheck(callsign)
+	s.stopLookingForTraffic(callsign)
 	if t, ok := s.samplePilotLookFireTime(); ok {
 		s.FutureTrafficChecks[callsign] = &FutureTrafficCheck{TrafficCallsign: traffic, Time: t}
 	}
@@ -291,8 +291,11 @@ func (s *Sim) cancelFutureFieldCheck(callsign av.ADSBCallsign) {
 	delete(s.FutureFieldChecks, callsign)
 }
 
-func (s *Sim) cancelFutureTrafficCheck(callsign av.ADSBCallsign) {
+// stopLookingForTraffic ends the pilot's search for traffic the controller
+// called, and takes back a "traffic in sight" they have yet to say.
+func (s *Sim) stopLookingForTraffic(callsign av.ADSBCallsign) {
 	delete(s.FutureTrafficChecks, callsign)
+	s.dropPendingContacts(callsign, PendingTransmissionTrafficInSight)
 }
 
 // hasApproach reports whether the aircraft's arrival airport has an approach

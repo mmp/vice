@@ -216,7 +216,7 @@ func (s *Sim) deleteAircraft(ac *Aircraft, reason DeleteReason) {
 	s.FutureEmergencyUpdates = slices.DeleteFunc(s.FutureEmergencyUpdates,
 		func(feu FutureEmergencyUpdate) bool { return feu.ADSBCallsign == ac.ADSBCallsign })
 	s.cancelFutureFieldCheck(ac.ADSBCallsign)
-	s.cancelFutureTrafficCheck(ac.ADSBCallsign)
+	s.stopLookingForTraffic(ac.ADSBCallsign)
 
 	s.STARSComputer.HoldForRelease = slices.DeleteFunc(s.STARSComputer.HoldForRelease,
 		func(a *Aircraft) bool { return ac.ADSBCallsign == a.ADSBCallsign })

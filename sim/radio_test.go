@@ -995,7 +995,10 @@ func TestPublishingPilotTransmissionsLeavesSimRandAlone(t *testing.T) {
 		PendingTransmissionRequestTowerSwitch:               func(ac *Aircraft) { ac.Nav.Approach.Cleared = true },
 		PendingTransmissionReportingPointInSight:            sighted,
 		PendingTransmissionSpontaneousReportingPointInSight: sighted,
-		PendingTransmissionEstablished:                      func(ac *Aircraft) { ac.Nav.Approach.Cleared = true },
+		PendingTransmissionEstablished: func(ac *Aircraft) {
+			ac.Nav.Approach.Cleared = true
+			ac.Nav.Approach.InterceptState = nav.OnApproachCourse
+		},
 	}
 
 	for ty := PendingTransmissionDeparture; ty <= PendingTransmissionEstablished; ty++ {

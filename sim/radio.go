@@ -211,6 +211,11 @@ func (s *Sim) contactApplies(pc PendingContact) bool {
 	if s.State.SimTime.After(pc.ReadyTime) && ac.ControllerFrequency != ControlPosition(pc.TCP) {
 		return false
 	}
+	// A pilot who read back a frequency change has nothing more to say to
+	// the controller they are leaving.
+	if !pc.Type.isInitialCheckIn() && s.leavingFrequency(ac.ADSBCallsign, pc.TCP) {
+		return false
+	}
 
 	switch pc.Type {
 	case PendingTransmissionDeparture, PendingTransmissionArrival, PendingTransmissionPositionCheckIn:
@@ -260,7 +265,7 @@ func (s *Sim) contactApplies(pc PendingContact) bool {
 		return ac.SightedReportingPoint != nil
 
 	case PendingTransmissionEstablished:
-		return ac.Nav.Approach.Cleared
+		return ac.Nav.EstablishedOnApproach()
 
 	case PendingTransmissionSpontaneousReportingPointInSight:
 		return ac.SightedReportingPoint != nil && !ac.Nav.Approach.EffectivelyCleared()
@@ -295,6 +300,24 @@ func (s *Sim) cullStaleContacts() {
 				}
 			}
 			return false
+		})
+	}
+}
+
+// leavingFrequency reports whether the pilot of the aircraft is about to
+// switch from tcp to another frequency, or to leave the frequency for none.
+func (s *Sim) leavingFrequency(callsign av.ADSBCallsign, tcp TCP) bool {
+	return slices.ContainsFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
+		return fc.ADSBCallsign == callsign && fc.TCP != tcp
+	})
+}
+
+// dropPendingContacts removes the aircraft's pending contacts of type ty,
+// which an instruction has made moot.
+func (s *Sim) dropPendingContacts(callsign av.ADSBCallsign, ty PendingTransmissionType) {
+	for tcp, pcs := range s.PendingContacts {
+		s.PendingContacts[tcp] = slices.DeleteFunc(pcs, func(pc PendingContact) bool {
+			return pc.ADSBCallsign == callsign && pc.Type == ty
 		})
 	}
 }
@@ -365,9 +388,10 @@ func (s *Sim) setControllerFrequency(ac *Aircraft, pos ControlPosition) {
 	if ac.ControllerFrequency != pos {
 		s.clearAircraftSTTCommands(ac.ADSBCallsign)
 		ac.ControllerFrequency = pos
-		// A frequency change the previous controller wanted at a fix is
-		// moot.
+		// A frequency change the previous controller wanted at a fix, and
+		// a report they asked for, are moot.
 		ac.ContactAtFix = nil
+		ac.ReportEstablished = false
 	}
 }
 

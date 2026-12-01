@@ -397,7 +397,12 @@ func (s *Sim) DescendViaSTAR(tcw TCW, callsign av.ADSBCallsign, exceptAlt *float
 			if unable != nil {
 				return unable
 			}
-			return ac.DescendViaSTAR(exceptAlt, transition, s.State.SimTime, delayReduction)
+			intent := ac.DescendViaSTAR(exceptAlt, transition, s.State.SimTime, delayReduction)
+			if _, unable := intent.(speech.Refusal); !unable {
+				// The STAR's restrictions answer a request for an altitude.
+				s.dropPendingContacts(ac.ADSBCallsign, PendingTransmissionRequestAltitude)
+			}
+			return intent
 		})
 }
 
@@ -510,6 +515,15 @@ func (s *Sim) contactAtPassedFix(ac *Aircraft, fix string) {
 	}
 }
 
+// dropVoidTowerContact cancels a tower contact at a fix once the pilot could
+// no longer make it: the approach clearance it came with has ended, and a
+// later clearance does not bring it back.
+func (ac *Aircraft) dropVoidTowerContact() {
+	if fc := ac.ContactAtFix; fc != nil && strings.HasPrefix(fc.Command, "TO") && ac.towerContactRefusal() != nil {
+		ac.ContactAtFix = nil
+	}
+}
+
 // ATISCommand handles the controller telling a pilot the current ATIS letter.
 // If the aircraft already reported the correct ATIS, no readback is needed.
 // Otherwise the pilot responds with "we'll pick up (letter)".
@@ -541,7 +555,7 @@ func (s *Sim) TrafficAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles i
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			// A fresh traffic call supersedes any earlier unresolved advisory or volunteered
 			// separation offer.
-			s.cancelFutureTrafficCheck(ac.ADSBCallsign)
+			s.stopLookingForTraffic(ac.ADSBCallsign)
 			ac.clearOfferedToMaintainSeparation()
 
 			feet := alt.Feet
@@ -559,7 +573,7 @@ func (s *Sim) TrafficNoFactor(tcw TCW, callsign av.ADSBCallsign) (speech.Command
 	return s.dispatchAircraftCommand(tcw, callsign,
 		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			s.cancelFutureTrafficCheck(ac.ADSBCallsign)
+			s.stopLookingForTraffic(ac.ADSBCallsign)
 			return speech.RogerIntent{}
 		})
 }
@@ -571,7 +585,7 @@ func (s *Sim) TrafficHasYouInSight(tcw TCW, callsign av.ADSBCallsign) (speech.Co
 	return s.dispatchAircraftCommand(tcw, callsign,
 		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			s.cancelFutureTrafficCheck(ac.ADSBCallsign)
+			s.stopLookingForTraffic(ac.ADSBCallsign)
 			ac.clearOfferedToMaintainSeparation()
 
 			return speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseAcknowledged}

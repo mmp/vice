@@ -729,6 +729,7 @@ func (s *Sim) updateState() {
 			s.checkSpontaneousVisualRequest(ac)
 			s.checkSpontaneousReportingPoint(ac)
 			s.checkReportEstablished(ac)
+			ac.dropVoidTowerContact()
 		}
 
 		s.possiblyRequestFlightFollowing()
