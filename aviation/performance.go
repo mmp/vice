@@ -75,6 +75,11 @@ func (ap AircraftPerformance) CanReach(ias float32) bool {
 	return ias <= ap.Speed.MaxTAS
 }
 
+// WithinCeiling reports whether the aircraft can climb to alt, in feet.
+func (ap AircraftPerformance) WithinCeiling(alt int) bool {
+	return float32(alt) <= ap.Ceiling
+}
+
 // MinimumSpeed returns the slowest indicated airspeed the aircraft will fly.
 // The performance database sometimes has a minimum speed above the landing
 // speed; the landing speed wins so the aircraft can slow to it on final.

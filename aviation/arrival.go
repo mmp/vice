@@ -911,6 +911,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		}
 	}
 	checkAirlineSpeeds(db, airlines, ar.SpeedFloor(), e)
+	checkAirlineCeilings(db, airlines, ar.InitialAltitudes, e)
 
 	for _, arrivalAirport := range ar.Airports {
 		e.Push("Arrival airport " + string(arrivalAirport))

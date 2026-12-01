@@ -3328,6 +3328,7 @@
             "KCPS": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KENW"
               },
               {
@@ -3342,6 +3343,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KIKK"
               }
             ]
@@ -3384,6 +3386,7 @@
             "KCPS": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KENW"
               },
               {
@@ -3398,6 +3401,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KIKK"
               }
             ]
@@ -3443,6 +3447,7 @@
             "KCPS": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KXNA"
               },
               {
@@ -3463,10 +3468,12 @@
             "KALN": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KXNA"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KFSM"
               }
             ]
@@ -3512,6 +3519,7 @@
             "KCPS": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KXNA"
               },
               {
@@ -3532,10 +3540,12 @@
             "KALN": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KXNA"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KFSM"
               }
             ]
@@ -3719,6 +3729,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMHL"
               }
             ],
@@ -3762,6 +3773,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMHL"
               }
             ],
@@ -3804,6 +3816,7 @@
             "KCPS": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KFFL"
               }
             ],
@@ -3820,10 +3833,12 @@
             "KALN": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KPDC"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KAFK"
               }
             ]
@@ -3856,6 +3871,7 @@
             "KCPS": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KFFL"
               }
             ],
@@ -3872,10 +3888,12 @@
             "KALN": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KPDC"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KAFK"
               }
             ]
@@ -4404,6 +4422,7 @@
             "KCPS": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KENW"
               },
               {
@@ -4418,6 +4437,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KIKK"
               }
             ]
@@ -4450,6 +4470,7 @@
             "KCPS": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KXNA"
               },
               {
@@ -4470,10 +4491,12 @@
             "KALN": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KXNA"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KFSM"
               }
             ]
@@ -4578,6 +4601,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMHL"
               }
             ],
@@ -4610,6 +4634,7 @@
             "KCPS": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KFFL"
               }
             ],
@@ -4626,10 +4651,12 @@
             "KALN": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KPDC"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KAFK"
               }
             ]

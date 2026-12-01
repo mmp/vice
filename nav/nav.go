@@ -257,9 +257,14 @@ func MakeOverflightNav(callsign av.ADSBCallsign, of *av.Overflight, depAirport, 
 }
 
 // startAirborne puts an aircraft that spawns in flight at one of its initial
-// altitudes, flying its initial speed, and returns that altitude's index.
+// altitudes within its ceiling, flying its initial speed, and returns that
+// altitude's index. A type that launch control puts on a flow can have a
+// ceiling below all of them; it starts at the lowest.
 func (nav *Nav) startAirborne(initialAltitudes []int, initialSpeed av.Airspeed, model *wx.Model, simTime Time) int {
-	i := nav.Rand.Intn(len(initialAltitudes))
+	i := rand.SampleFiltered(nav.Rand, initialAltitudes, nav.Perf.WithinCeiling)
+	if i == -1 {
+		i = slices.Index(initialAltitudes, slices.Min(initialAltitudes))
+	}
 	alt := float32(initialAltitudes[i])
 	nav.FlightState.Altitude = alt
 	wxs := model.Lookup(nav.FlightState.Position, alt, simTime.Time())

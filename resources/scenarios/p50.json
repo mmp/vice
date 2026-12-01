@@ -3355,7 +3355,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
                 "airport": "KROW"
               }
             ],
@@ -3367,7 +3367,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
                 "airport": "KROW"
               }
             ],
@@ -3379,7 +3379,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
                 "airport": "KROW"
               }
             ],
@@ -3391,7 +3391,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
                 "airport": "KROW"
               }
             ],
@@ -3403,7 +3403,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
                 "airport": "KROW"
               }
             ]

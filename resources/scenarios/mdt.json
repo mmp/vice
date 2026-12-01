@@ -1973,6 +1973,7 @@
             },
             {
               "icao": "PDT",
+              "fleet": "e145",
               "departure_airport": "KMSN",
               "arrival_airport": "KPHL"
             },
@@ -1990,6 +1991,7 @@
             },
             {
               "icao": "PDT",
+              "fleet": "e145",
               "departure_airport": "KCLE",
               "arrival_airport": "KPHL"
             },
@@ -2049,6 +2051,7 @@
             },
             {
               "icao": "PDT",
+              "fleet": "e145",
               "departure_airport": "KPIT",
               "arrival_airport": "KPHL"
             },
@@ -2108,6 +2111,7 @@
             },
             {
               "icao": "PDT",
+              "fleet": "e145",
               "departure_airport": "KCVG",
               "arrival_airport": "KPHL"
             },
@@ -2173,6 +2177,7 @@
             },
             {
               "icao": "PDT",
+              "fleet": "e145",
               "departure_airport": "KDTW",
               "arrival_airport": "KPHL"
             },

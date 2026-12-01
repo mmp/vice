@@ -10773,7 +10773,8 @@
             "KAPA": [
               {
                 "airport": "KCYS",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KCYS",
@@ -10787,7 +10788,8 @@
             "KBKF": [
               {
                 "airport": "KCYS",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KCYS",
@@ -10813,7 +10815,8 @@
             "KFNL": [
               {
                 "airport": "KCYS",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KCYS",
@@ -10827,7 +10830,8 @@
             "KGXY": [
               {
                 "airport": "KCYS",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KCYS",
@@ -10841,7 +10845,8 @@
             "KCFO": [
               {
                 "airport": "KCYS",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KCYS",
@@ -10855,7 +10860,8 @@
             "KBJC": [
               {
                 "airport": "KCYS",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KCYS",

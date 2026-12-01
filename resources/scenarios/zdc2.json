@@ -77,6 +77,7 @@
               },
               {
                 "icao": "VTE",
+                "fleet": "jet",
                 "airport": "KMCN"
               }
             ]
@@ -139,10 +140,12 @@
               },
               {
                 "icao": "PDT",
+                "fleet": "e145",
                 "airport": "KPHF"
               },
               {
                 "icao": "PDT",
+                "fleet": "e145",
                 "airport": "KSBY"
               },
               {

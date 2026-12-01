@@ -8097,17 +8097,17 @@
             "KDWH": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
                 "airport": "KTKI"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KTKI"
               },
               {
@@ -8131,13 +8131,13 @@
             "KDWH": [
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
 
                 "airport": "KGTU"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KEDC"
               }
             ]
@@ -8161,12 +8161,12 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
                 "airport": "KGGG"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KTYR"
               }
             ]
@@ -8223,7 +8223,7 @@
             "KDWH": [
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
 
                 "airport": "KGTU"
               },
@@ -8481,7 +8481,7 @@
             "KHOU": [
               {
                 "icao": "N",
-                "fleet": "GAsinglepiston",
+                "fleet": "GAturbine",
                 "airport": "KMLU"
               },
               {
@@ -13141,17 +13141,17 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KMLC"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KPRX"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KPRX"
               }
             ]
@@ -13249,12 +13249,12 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KMLC"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KPRX"
               }
             ]
@@ -13577,7 +13577,7 @@
             "KHOU": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13599,7 +13599,7 @@
             "KEFD": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13621,7 +13621,7 @@
             "KGLS": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13643,7 +13643,7 @@
             "KSGR": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13665,7 +13665,7 @@
             "KTME": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13699,7 +13699,7 @@
             "KEFD": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13721,7 +13721,7 @@
             "KGLS": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13743,7 +13743,7 @@
             "KSGR": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13765,7 +13765,7 @@
             "KTME": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13799,7 +13799,7 @@
             "KEFD": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13821,7 +13821,7 @@
             "KGLS": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13843,7 +13843,7 @@
             "KSGR": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -13865,7 +13865,7 @@
             "KTME": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KACT"
               },
               {
@@ -24138,7 +24138,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GApiston",
+                "fleet": "GAturbine",
                 "airport": "KLFT"
               }
             ]
@@ -24174,7 +24174,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GApiston",
+                "fleet": "GAturbine",
                 "airport": "KLFT"
               }
             ]

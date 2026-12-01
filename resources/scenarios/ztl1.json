@@ -687,7 +687,8 @@
             {
               "departure_airport": "CYYZ",
               "arrival_airport": "KTPA",
-              "icao": "JZA"
+              "icao": "JZA",
+              "fleet": "aus"
             }
           ],
           "initial_altitude": 30000,

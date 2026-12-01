@@ -2565,10 +2565,12 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KGRR"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMDW"
               }
             ]

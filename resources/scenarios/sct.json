@@ -8798,6 +8798,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KSEA"
               },
               {
@@ -8836,6 +8837,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KSEA"
               },
               {
@@ -9200,6 +9202,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KSEA"
               },
               {
@@ -9815,7 +9818,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KHND"
               },
               {
@@ -9847,7 +9850,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KHND"
               },
               {
@@ -9879,7 +9882,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KHND"
               },
               {
@@ -9911,7 +9914,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KHND"
               },
               {

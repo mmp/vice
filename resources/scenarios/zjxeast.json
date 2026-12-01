@@ -387,17 +387,56 @@
             {
               "departure_airport": "KTTN",
               "arrival_airport": "KMCO",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "KJFK",
               "arrival_airport": "KMIA",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "short"
             },
             {
               "departure_airport": "KBOS",
               "arrival_airport": "KMCO",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "KJFK",
@@ -474,17 +513,56 @@
             {
               "departure_airport": "KTTN",
               "arrival_airport": "KMCO",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "KJFK",
               "arrival_airport": "KMIA",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "short"
             },
             {
               "departure_airport": "KBOS",
               "arrival_airport": "KMCO",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "KJFK",

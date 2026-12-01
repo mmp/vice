@@ -4468,7 +4468,8 @@
               },
               {
                 "airport": "KLGA",
-                "icao": "LN"
+                "icao": "LN",
+                "fleet": "cessna"
               }
             ]
           }

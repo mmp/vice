@@ -90,17 +90,19 @@
               "departure_airport": "KSUS",
               "arrival_airport": "KHOU",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KORD",
               "arrival_airport": "KIAH",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "short"
             },
             {
               "departure_airport": "KSTL",
               "arrival_airport": "KIAH",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "short"
             },
             {
               "departure_airport": "KMDW",
@@ -129,7 +131,8 @@
             {
               "departure_airport": "KPWK",
               "arrival_airport": "KHOU",
-              "icao": "LXJ"
+              "icao": "LXJ",
+              "types": ["CL35", "E550", "E55P", "GLEX", "GLF4", "GLF5", "LJ40", "LJ45", "LJ60", "LJ75"]
             }
           ],
           "initial_altitude": 43000,
@@ -248,7 +251,7 @@
               "departure_airport": "KSUS",
               "arrival_airport": "KHOU",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KAUS",
@@ -258,7 +261,8 @@
             {
               "departure_airport": "KIAH",
               "arrival_airport": "KEWR",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "short"
             },
             {
               "departure_airport": "KSAT",
@@ -278,12 +282,32 @@
             {
               "departure_airport": "KAUS",
               "arrival_airport": "KJFK",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "KIAH",
               "arrival_airport": "KPHL",
-              "icao": "AAL"
+              "icao": "AAL",
+              "fleet": "short"
             }
           ],
           "initial_altitude": 39000,
@@ -297,7 +321,8 @@
             {
               "departure_airport": "KDWH",
               "arrival_airport": "KHPN",
-              "icao": "LXJ"
+              "icao": "LXJ",
+              "types": ["CL35", "E550", "E55P", "GLEX", "GLF4", "GLF5", "LJ40", "LJ45", "LJ60", "LJ75"]
             }
           ],
           "initial_altitude": 45000,
@@ -356,22 +381,43 @@
               "departure_airport": "KHOU",
               "arrival_airport": "KSUS",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KDFW",
               "arrival_airport": "KCLT",
-              "icao": "AAL"
+              "icao": "AAL",
+              "fleet": "short"
             },
             {
               "departure_airport": "KDFW",
               "arrival_airport": "KATL",
-              "icao": "AAL"
+              "icao": "AAL",
+              "fleet": "short"
             },
             {
               "departure_airport": "KDFW",
               "arrival_airport": "KATL",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "KIAH",

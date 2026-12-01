@@ -169,15 +169,18 @@
             "KGJT": [
               {
                 "airport": "KDEN",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KRAP",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KCYS",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ]
           },
@@ -224,15 +227,18 @@
             "KGJT": [
               {
                 "airport": "KDEN",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KSNY",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KPUB",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ]
           },
@@ -279,15 +285,18 @@
             "KGJT": [
               {
                 "airport": "KALS",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KAXX",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KSKX",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ]
           },
@@ -334,15 +343,18 @@
             "KGJT": [
               {
                 "airport": "KCEZ",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KSLC",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KAIB",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ]
           },
@@ -389,15 +401,18 @@
             "KGJT": [
               {
                 "airport": "KCNY",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KHVE",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KSLC",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ]
           },
@@ -444,15 +459,18 @@
             "KGJT": [
               {
                 "airport": "KRIF",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KFOM",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KPUC",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ]
           },
@@ -499,15 +517,18 @@
             "KGJT": [
               {
                 "airport": "KVEL",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KEEO",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "4V0",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ]
           },

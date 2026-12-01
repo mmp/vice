@@ -1162,12 +1162,14 @@
             "KMYR": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KCAE"
               }
             ],
             "KCRE": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KCAE"
               }
             ],
@@ -1325,12 +1327,14 @@
             "KMYR": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KILM"
               }
             ],
             "KCRE": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KILM"
               }
             ]
@@ -1353,12 +1357,14 @@
             "KMYR": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KILM"
               }
             ],
             "KCRE": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KILM"
               }
             ],
@@ -1472,12 +1478,14 @@
             "KMYR": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KSSC"
               }
             ],
             "KCRE": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KFLO"
               }
             ],
@@ -1587,12 +1595,14 @@
             "KMYR": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KSSI"
               }
             ],
             "KCRE": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KSSI"
               }
             ],
@@ -1636,12 +1646,14 @@
             "KMYR": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KFAY"
               }
             ],
             "KCRE": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KFAY"
               }
             ],

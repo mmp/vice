@@ -811,6 +811,7 @@
             "KPHF": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KILM"
               },
               {
@@ -1016,6 +1017,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KCHO"
               }
             ]
@@ -1041,6 +1043,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KCHO"
               }
             ]

@@ -18842,14 +18842,17 @@
             "KPDK": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KOPF"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KTMB"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KORL"
               },
               {
@@ -18866,6 +18869,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KLAL"
               },
               {
@@ -18878,6 +18882,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMYR"
               },
               {
@@ -18894,14 +18899,17 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KHSV"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KSAV"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KBHM"
               },
               {
@@ -18918,6 +18926,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KAGS"
               }
             ],

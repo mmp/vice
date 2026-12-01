@@ -1345,6 +1345,7 @@
           "airlines": [
             {
               "icao": "RCH",
+              "types": ["C5", "C17"],
               "departure_airport": "KTIK",
               "arrival_airport": "KDOV"
             },
@@ -1790,6 +1791,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KBCT"
               },
               {

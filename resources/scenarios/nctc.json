@@ -4715,51 +4715,51 @@
             "KSJC": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KBIH"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KVGT"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KPVU"
               }
             ],
             "KPAO": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KBIH"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KVGT"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KPVU"
               }
             ],
             "KRHV": [
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KBIH"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KVGT"
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KPVU"
               }
             ]

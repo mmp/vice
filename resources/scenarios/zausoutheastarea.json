@@ -475,7 +475,8 @@
             {
               "departure_airport": "KBNA",
               "arrival_airport": "KMSP",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "short"
             },
             {
               "departure_airport": "KFLL",
@@ -485,7 +486,8 @@
             {
               "departure_airport": "KMIA",
               "arrival_airport": "KMSP",
-              "icao": "AAL"
+              "icao": "AAL",
+              "fleet": "short"
             },
             {
               "departure_airport": "KATL",
@@ -508,7 +510,26 @@
             {
               "departure_airport": "KMEM",
               "arrival_airport": "KMSP",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             }
           ],
           "initial_altitude": 38000,
@@ -531,7 +552,26 @@
             {
               "departure_airport": "KMSY",
               "arrival_airport": "KMSP",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             }
           ],
           "initial_altitude": 38000,

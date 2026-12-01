@@ -2077,36 +2077,42 @@
             "KCRG": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KRYY"
               }
             ],
             "KOCF": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KRYY"
               }
             ],
             "KGNV": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KRYY"
               }
             ],
             "KVQQ": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KRYY"
               }
             ],
             "KFHB": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KRYY"
               }
             ],
             "KNRB": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KRYY"
               }
             ]
@@ -3294,54 +3300,63 @@
             "KCRG": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMTH"
               }
             ],
             "KOCF": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMTH"
               }
             ],
             "KGNV": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMTH"
               }
             ],
             "KVQQ": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMTH"
               }
             ],
             "KFHB": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMTH"
               }
             ],
             "KNRB": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMTH"
               }
             ],
             "KHEG": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMTH"
               }
             ],
             "KNIP": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMTH"
               }
             ],
             "KSGJ": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMTH"
               }
             ]
@@ -3429,63 +3444,63 @@
               {
                 "icao": "N",
                 "airport": "KMLB",
-                "fleet": "lightGA"
+                "fleet": "GAturbine"
               }
             ],
             "KGNV": [
               {
                 "icao": "N",
                 "airport": "KMLB",
-                "fleet": "lightGA"
+                "fleet": "GAturbine"
               }
             ],
             "KOCF": [
               {
                 "icao": "N",
                 "airport": "KMLB",
-                "fleet": "lightGA"
+                "fleet": "GAturbine"
               }
             ],
             "KCRG": [
               {
                 "icao": "N",
                 "airport": "KLAL",
-                "fleet": "lightGA"
+                "fleet": "GAturbine"
               }
             ],
             "KVQQ": [
               {
                 "icao": "N",
                 "airport": "KMLB",
-                "fleet": "lightGA"
+                "fleet": "GAturbine"
               }
             ],
             "KFHB": [
               {
                 "icao": "N",
                 "airport": "KMLB",
-                "fleet": "lightGA"
+                "fleet": "GAturbine"
               }
             ],
             "KNRB": [
               {
                 "icao": "N",
                 "airport": "KMLB",
-                "fleet": "lightGA"
+                "fleet": "GAturbine"
               }
             ],
             "KNIP": [
               {
                 "icao": "N",
                 "airport": "KMLB",
-                "fleet": "lightGA"
+                "fleet": "GAturbine"
               }
             ],
             "KHEG": [
               {
                 "icao": "N",
                 "airport": "KMLB",
-                "fleet": "lightGA"
+                "fleet": "GAturbine"
               }
             ]
           }
@@ -3559,6 +3574,7 @@
             "KHEG": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KMLB"
               }
             ]
@@ -3723,7 +3739,7 @@
               "departure_airport": "KTTS",
               "arrival_airport": "KSAV",
               "icao": "N",
-              "fleet": "lightGA"
+              "fleet": "GAturbine"
             }
           ],
           "initial_altitude": 11000,
@@ -3738,7 +3754,7 @@
               "departure_airport": "KTTS",
               "arrival_airport": "KSAV",
               "icao": "N",
-              "fleet": "lightGA"
+              "fleet": "GAturbine"
             }
           ],
           "initial_altitude": 11000,
@@ -3772,7 +3788,7 @@
               "departure_airport": "KTTS",
               "arrival_airport": "KSAV",
               "icao": "N",
-              "fleet": "lightGA"
+              "fleet": "GAturbine"
             }
           ],
           "initial_altitude": 11000,
@@ -3791,7 +3807,7 @@
               "departure_airport": "KSAV",
               "arrival_airport": "KLEE",
               "icao": "N",
-              "fleet": "lightGA"
+              "fleet": "GAturbine"
             }
           ],
           "initial_altitude": 11000,

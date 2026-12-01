@@ -391,6 +391,7 @@
             "KAVL": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KORL"
               },
               {
@@ -399,6 +400,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KJZP"
               }
             ]

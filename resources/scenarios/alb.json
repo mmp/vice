@@ -404,6 +404,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KPWM"
               },
               {
@@ -416,6 +417,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KBGR"
               }
             ]
@@ -501,6 +503,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KPWM"
               },
               {
@@ -513,6 +516,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KBGR"
               }
             ]
@@ -655,6 +659,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KPWM"
               },
               {
@@ -667,6 +672,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KBGR"
               }
             ]
@@ -809,6 +815,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KPWM"
               },
               {
@@ -821,6 +828,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KBGR"
               }
             ]
@@ -963,6 +971,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KPWM"
               },
               {
@@ -975,6 +984,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KBGR"
               }
             ]
@@ -1053,10 +1063,12 @@
             "KSCH": [
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KPSM"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KRME"
               }
             ]

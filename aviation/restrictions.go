@@ -363,7 +363,27 @@ func checkAirlineSpeeds(db Database, airlines []routedAirline, floor float32, e 
 	if floor == 0 {
 		return
 	}
-	slow := make(map[string][]string)
+	reportUnflyableTypes(db, airlines, func(perf AircraftPerformance) bool { return perf.CanReach(floor) },
+		fmt.Sprintf("the %.0f knot speed restriction", floor), e)
+}
+
+// checkAirlineCeilings reports each airline and fleet that can spawn types on
+// their routes whose ceilings are below all of the flow's initial altitudes.
+func checkAirlineCeilings(db Database, airlines []routedAirline, initialAltitudes []int, e *util.ErrorLogger) {
+	if len(initialAltitudes) == 0 {
+		return
+	}
+	lowest := slices.Min(initialAltitudes)
+	reportUnflyableTypes(db, airlines, func(perf AircraftPerformance) bool { return perf.WithinCeiling(lowest) },
+		fmt.Sprintf("the lowest initial altitude, %d", lowest), e)
+}
+
+// reportUnflyableTypes reports each airline and fleet that can spawn types on
+// their routes for which flies returns false. what names the part of the
+// flow that they cannot fly.
+func reportUnflyableTypes(db Database, airlines []routedAirline, flies func(AircraftPerformance) bool,
+	what string, e *util.ErrorLogger) {
+	unflyable := make(map[string][]string)
 	for _, al := range airlines {
 		fleet := al.Fleet
 		if fleet == "" {
@@ -371,16 +391,15 @@ func checkAirlineSpeeds(db Database, airlines []routedAirline, floor float32, e 
 		}
 		key := fmt.Sprintf("airline %q fleet %q", al.ICAO, fleet)
 		for _, ac := range al.routeAircraft(db, al.departure, al.arrival) {
-			if perf, ok := db.AircraftPerformance(ac.ICAO); ok && !perf.CanReach(floor) {
-				slow[key] = append(slow[key], ac.ICAO)
+			if perf, ok := db.AircraftPerformance(ac.ICAO); ok && !flies(perf) {
+				unflyable[key] = append(unflyable[key], ac.ICAO)
 			}
 		}
 	}
-	for _, key := range util.SortedMapKeys(slow) {
-		types := slow[key]
+	for _, key := range util.SortedMapKeys(unflyable) {
+		types := unflyable[key]
 		slices.Sort(types)
-		e.ErrorString("%s has aircraft that cannot fly the %.0f knot speed restriction: %s",
-			key, floor, strings.Join(slices.Compact(types), ", "))
+		e.ErrorString("%s has aircraft that cannot fly %s: %s", key, what, strings.Join(slices.Compact(types), ", "))
 	}
 }
 

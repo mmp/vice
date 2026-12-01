@@ -1573,7 +1573,7 @@
               },
               {
                 "airport": "KBDL",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "icao": "N"
               }
             ]
@@ -1664,7 +1664,7 @@
               },
               {
                 "airport": "KPBG",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "icao": "N"
               }
             ]

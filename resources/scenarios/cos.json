@@ -461,37 +461,45 @@
             "KCOS": [
               {
                 "airport": "KAPA",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KGXY",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KBJC",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KFNL",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ],
             "KFLY": [
               {
                 "airport": "KAPA",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KGXY",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KBJC",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KFNL",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ]
           },
@@ -513,15 +521,18 @@
             "KCOS": [
               {
                 "airport": "KBJC",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KFNL",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               },
               {
                 "airport": "KGXY",
-                "icao": "N"
+                "icao": "N",
+                "fleet": "GAjetandturbine"
               }
             ]
           },

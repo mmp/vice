@@ -6968,7 +6968,8 @@
               },
               {
                 "airport": "KCGI",
-                "icao": "VTE"
+                "icao": "VTE",
+                "fleet": "jet"
               },
               {
                 "airport": "KCMI",
@@ -7048,7 +7049,8 @@
               },
               {
                 "airport": "KIRK",
-                "icao": "VTE"
+                "icao": "VTE",
+                "fleet": "jet"
               },
               {
                 "airport": "KJLN",
@@ -7139,7 +7141,8 @@
               },
               {
                 "airport": "KMWA",
-                "icao": "VTE"
+                "icao": "VTE",
+                "fleet": "jet"
               },
               {
                 "airport": "KOKC",
@@ -7263,7 +7266,8 @@
               },
               {
                 "airport": "KUIN",
-                "icao": "VTE"
+                "icao": "VTE",
+                "fleet": "jet"
               },
               {
                 "airport": "KXNA",
@@ -10350,7 +10354,8 @@
               },
               {
                 "airport": "KCGI",
-                "icao": "VTE"
+                "icao": "VTE",
+                "fleet": "jet"
               },
               {
                 "airport": "KCMI",
@@ -10438,7 +10443,8 @@
               },
               {
                 "airport": "KIRK",
-                "icao": "VTE"
+                "icao": "VTE",
+                "fleet": "jet"
               },
               {
                 "airport": "KJLN",
@@ -10529,7 +10535,8 @@
               },
               {
                 "airport": "KMWA",
-                "icao": "VTE"
+                "icao": "VTE",
+                "fleet": "jet"
               },
               {
                 "airport": "KOKC",
@@ -10637,7 +10644,8 @@
               },
               {
                 "airport": "KUIN",
-                "icao": "VTE"
+                "icao": "VTE",
+                "fleet": "jet"
               },
               {
                 "airport": "KXNA",

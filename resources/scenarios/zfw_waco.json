@@ -807,7 +807,8 @@
             {
               "departure_airport": "KAUS",
               "arrival_airport": "CYYZ",
-              "icao": "POE"
+              "icao": "POE",
+              "fleet": "long"
             }
           ],
           "initial_altitude": [29000, 31000, 33000],

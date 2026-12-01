@@ -896,7 +896,7 @@ func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, cruise Cr
 		return ErrUnknownAircraftType
 	}
 
-	if idx := rand.SampleFiltered(r, arr.CruiseAltitudes, withinCeiling(perf)); idx != -1 {
+	if idx := rand.SampleFiltered(r, arr.CruiseAltitudes, perf.WithinCeiling); idx != -1 {
 		ac.CruiseAltitude = arr.CruiseAltitudes[idx]
 	} else {
 		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, magneticVariation, r)
@@ -934,7 +934,7 @@ func (ac *Aircraft) InitializeDeparture(ap *av.Airport, departureAirport av.ICAO
 
 	ac.Exit = dep.Exit
 
-	if idx := rand.SampleFiltered(r, dep.Altitudes, withinCeiling(perf)); idx != -1 {
+	if idx := rand.SampleFiltered(r, dep.Altitudes, perf.WithinCeiling); idx != -1 {
 		ac.CruiseAltitude = dep.Altitudes[idx]
 	} else {
 		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, magneticVariation, r)
@@ -987,7 +987,7 @@ func (ac *Aircraft) InitializeOverflight(of *av.Overflight, delays nav.PilotDela
 		return ErrUnknownAircraftType
 	}
 
-	if idx := rand.SampleFiltered(r, of.CruiseAltitudes, withinCeiling(perf)); idx != -1 {
+	if idx := rand.SampleFiltered(r, of.CruiseAltitudes, perf.WithinCeiling); idx != -1 {
 		ac.CruiseAltitude = of.CruiseAltitudes[idx]
 	} else {
 		cruise := CruiseLimits{Floor: of.Waypoints.AltitudeFloor()}
@@ -1126,11 +1126,6 @@ func (ac *Aircraft) CWT() string {
 		return "NOWGT"
 	}
 	return perf.Category.CWT
-}
-
-// withinCeiling reports whether a filed altitude is one the aircraft can reach.
-func withinCeiling(perf av.AircraftPerformance) func(int) bool {
-	return func(alt int) bool { return alt <= int(perf.Ceiling) }
 }
 
 // altitudeRange is the band of altitudes, in feet, a filed cruise altitude is

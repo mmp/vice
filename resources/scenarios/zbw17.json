@@ -209,12 +209,14 @@
             {
               "departure_airport": "EDDF",
               "arrival_airport": "KIAD",
-              "icao": "DLH"
+              "icao": "DLH",
+              "types": ["A321", "A333", "A343", "A346", "A359", "A388", "B744", "B748", "CRJ9", "E190"]
             },
             {
               "departure_airport": "EGLL",
               "arrival_airport": "KIAD",
-              "icao": "BAW"
+              "icao": "BAW",
+              "fleet": "long"
             },
             {
               "departure_airport": "EGLL",
@@ -224,7 +226,8 @@
             {
               "departure_airport": "LSZH",
               "arrival_airport": "KIAD",
-              "icao": "SWR"
+              "icao": "SWR",
+              "types": ["A321", "A333", "A343", "B77W", "BCS1", "BCS3"]
             }
           ],
           "initial_altitude": 40000,
@@ -357,12 +360,14 @@
             {
               "departure_airport": "EDDF",
               "arrival_airport": "KBOS",
-              "icao": "DLH"
+              "icao": "DLH",
+              "types": ["A321", "A333", "A343", "A346", "A359", "A388", "B744", "B748", "CRJ9", "E190"]
             },
             {
               "departure_airport": "EGLL",
               "arrival_airport": "KBOS",
-              "icao": "BAW"
+              "icao": "BAW",
+              "fleet": "long"
             }
           ],
           "initial_altitude": 40000,
@@ -1111,7 +1116,8 @@
             {
               "departure_airport": "TXKF",
               "arrival_airport": "KBOS",
-              "icao": "BWA"
+              "icao": "BWA",
+              "fleet": "b738"
             },
             {
               "departure_airport": "TXKF",

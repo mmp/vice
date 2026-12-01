@@ -482,13 +482,13 @@
               "departure_airport": "KBWI",
               "arrival_airport": "KIAH",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KORF",
               "arrival_airport": "KIAH",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KBWI",
@@ -498,7 +498,26 @@
             {
               "departure_airport": "KLGA",
               "arrival_airport": "KSAT",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             }
           ],
           "initial_altitude": 38000,
@@ -614,13 +633,13 @@
               "departure_airport": "KLGA",
               "arrival_airport": "KLIT",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KBOS",
               "arrival_airport": "KDAL",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KDCA",
@@ -630,7 +649,8 @@
             {
               "departure_airport": "KIAD",
               "arrival_airport": "KSAT",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "short"
             }
           ],
           "initial_altitude": 38000,
@@ -665,7 +685,8 @@
             {
               "departure_airport": "CYYZ",
               "arrival_airport": "KTPA",
-              "icao": "JZA"
+              "icao": "JZA",
+              "fleet": "aus"
             }
           ],
           "initial_altitude": 34000,
@@ -684,23 +705,43 @@
               "departure_airport": "KPIT",
               "arrival_airport": "KTPA",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KPIT",
               "arrival_airport": "KMCO",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KSYR",
               "arrival_airport": "KMCO",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "CYYZ",
               "arrival_airport": "KTPA",
-              "icao": "JZA"
+              "icao": "JZA",
+              "fleet": "aus"
             }
           ],
           "initial_altitude": 38000,
@@ -719,23 +760,43 @@
               "departure_airport": "KPIT",
               "arrival_airport": "KTPA",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KSYR",
               "arrival_airport": "KMCO",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KPIT",
               "arrival_airport": "KMCO",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "CYYZ",
               "arrival_airport": "KTPA",
-              "icao": "JZA"
+              "icao": "JZA",
+              "fleet": "aus"
             }
           ],
           "initial_altitude": 38000,

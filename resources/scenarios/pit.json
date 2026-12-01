@@ -630,6 +630,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KHPN"
               },
               {
@@ -677,6 +678,7 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KSUS"
               },
               {
@@ -846,10 +848,12 @@
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KIAD"
               },
               {
                 "icao": "N",
+                "fleet": "GAjetandturbine",
                 "airport": "KTTN"
               }
             ]

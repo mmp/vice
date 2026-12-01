@@ -161,39 +161,43 @@
               "departure_airport": "KJAX",
               "arrival_airport": "KASE",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C550", "C750", "E55P"]
             },
             {
               "departure_airport": "KJAX",
               "arrival_airport": "KDEN",
-              "icao": "AAL"
+              "icao": "AAL",
+              "types": ["A321", "B772", "B77W", "B788", "B789"]
             },
             {
               "departure_airport": "KATL",
               "arrival_airport": "KDEN",
-              "icao": "AAL"
+              "icao": "AAL",
+              "types": ["A321", "B772", "B77W", "B788", "B789"]
             },
             {
               "departure_airport": "KJAX",
               "arrival_airport": "KSEA",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": ["A321", "B764"]
             },
             {
               "departure_airport": "KJAX",
               "arrival_airport": "KBOI",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": ["A321", "B764"]
             },
             {
               "departure_airport": "KJAX",
               "arrival_airport": "KDEN",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C550", "C750", "E55P"]
             },
             {
               "departure_airport": "KMKE",
               "arrival_airport": "KDFW",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C550", "C750", "E55P"]
             }
           ],
           "initial_altitude": 43000,

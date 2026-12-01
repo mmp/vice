@@ -12,6 +12,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
@@ -2663,4 +2664,35 @@ func TestExpediteOverridesPilotsDiscretion(t *testing.T) {
 		t.Errorf("rate qualifier %v, want expedite", f.nav.Altitude.Rate)
 	}
 	f.AssertDescending()
+}
+
+// TestStartAirborneWithinCeiling checks that an aircraft that spawns in
+// flight starts at one of the initial altitudes within its ceiling, drawing
+// from all of them, and at the lowest when none is within it.
+func TestStartAirborneWithinCeiling(t *testing.T) {
+	n := &Nav{Rand: rand.Make()}
+	n.Perf.Ceiling = 12500
+	n.Perf.Speed.MaxTAS = 130
+	alts := []int{17000, 11000, 12000, 9000}
+	speed := av.Airspeed{Value: 120}
+
+	drawn := make(map[int]bool)
+	for range 200 {
+		i := n.startAirborne(alts, speed, &wx.Model{}, Time{})
+		if alts[i] > 12500 {
+			t.Fatalf("spawned at %d, above the 12500 ceiling", alts[i])
+		}
+		if n.FlightState.Altitude != float32(alts[i]) {
+			t.Fatalf("altitude %.0f, expected %d", n.FlightState.Altitude, alts[i])
+		}
+		drawn[alts[i]] = true
+	}
+	if len(drawn) != 3 {
+		t.Errorf("drew %v, expected each of 11000, 12000, and 9000", drawn)
+	}
+
+	n.Perf.Ceiling = 8000
+	if i := n.startAirborne(alts, speed, &wx.Model{}, Time{}); alts[i] != 9000 {
+		t.Errorf("with every altitude above the ceiling, spawned at %d, expected the lowest, 9000", alts[i])
+	}
 }

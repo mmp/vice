@@ -377,7 +377,7 @@
               "departure_airport": "KTPA",
               "arrival_airport": "KCLE",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KTPA",
@@ -392,7 +392,26 @@
             {
               "departure_airport": "KJAX",
               "arrival_airport": "KPIT",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "KJAX",
@@ -521,12 +540,13 @@
               "departure_airport": "KIAD",
               "arrival_airport": "KMEM",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KIAD",
               "arrival_airport": "KMEM",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "b73x"
             },
             {
               "departure_airport": "KIAD",
@@ -536,7 +556,8 @@
             {
               "departure_airport": "KIAD",
               "arrival_airport": "KLAX",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "b73x"
             },
             {
               "departure_airport": "KDCA",
@@ -546,17 +567,20 @@
             {
               "departure_airport": "KDCA",
               "arrival_airport": "KOKC",
-              "icao": "AAL"
+              "icao": "AAL",
+              "types": ["A321", "B38M", "B738", "B772", "B77W", "B788", "B789"]
             },
             {
               "departure_airport": "KEWR",
               "arrival_airport": "KBNA",
-              "icao": "UAL"
+              "icao": "UAL",
+              "fleet": "b73x"
             },
             {
               "departure_airport": "KBOS",
               "arrival_airport": "KBNA",
-              "icao": "AAL"
+              "icao": "AAL",
+              "types": ["A321", "B38M", "B738", "B772", "B77W", "B788", "B789"]
             }
           ],
           "initial_altitude": 40000,
@@ -575,23 +599,43 @@
               "departure_airport": "KPIT",
               "arrival_airport": "KTPA",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KPIT",
               "arrival_airport": "KMCO",
               "icao": "N",
-              "fleet": "fastGA"
+              "types": ["C510", "C550", "C750", "E50P", "E55P", "HDJT"]
             },
             {
               "departure_airport": "KSYR",
               "arrival_airport": "KMCO",
-              "icao": "DAL"
+              "icao": "DAL",
+              "types": [
+                "BCS1",
+                "BCS3",
+                "A319",
+                "A320",
+                "A321",
+                "A21N",
+                "A332",
+                "A333",
+                "A339",
+                "A359",
+                "B738",
+                "B739",
+                "B752",
+                "B753",
+                "B763",
+                "B764",
+                "CRJ2"
+              ]
             },
             {
               "departure_airport": "CYYZ",
               "arrival_airport": "KTPA",
-              "icao": "JZA"
+              "icao": "JZA",
+              "fleet": "aus"
             }
           ],
           "initial_altitude": 38000,

@@ -385,7 +385,7 @@ func suitableArrivals(candidates []candidateArrival, aircraftType string) []cand
 // the flight strip and are never flown.
 func arrivalWithinCeiling(arr *av.Arrival, perf av.AircraftPerformance) bool {
 	if len(arr.InitialAltitudes) > 0 {
-		return float32(slices.Min(arr.InitialAltitudes)) <= perf.Ceiling
+		return perf.WithinCeiling(slices.Min(arr.InitialAltitudes))
 	}
 	if len(arr.Waypoints) > 0 {
 		if wp := arr.Waypoints[0]; wp.HasAltitudeRestriction() && wp.AltRestriction.Range[0] > perf.Ceiling {

@@ -1296,6 +1296,7 @@
               },
               {
                 "icao": "JZA",
+                "fleet": "aus",
                 "airport": "CYYZ"
               },
               {
@@ -1631,6 +1632,7 @@
               },
               {
                 "icao": "JZA",
+                "fleet": "aus",
                 "airport": "CYYZ"
               }
             ]
@@ -1697,6 +1699,7 @@
               },
               {
                 "icao": "JZA",
+                "fleet": "aus",
                 "airport": "CYYZ"
               }
             ]
@@ -1763,6 +1766,7 @@
               },
               {
                 "icao": "JZA",
+                "fleet": "aus",
                 "airport": "CYYZ"
               }
             ]

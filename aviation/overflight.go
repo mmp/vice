@@ -121,6 +121,7 @@ func (of *Overflight) Finalize(db Database, nmPerLongitude float32, magneticVari
 		return routedAirline{al.AirlineSpecifier, al.DepartureAirport, al.ArrivalAirport}
 	})
 	checkAirlineSpeeds(db, airlines, speedFloor(of.SpeedRestriction, of.Waypoints), e)
+	checkAirlineCeilings(db, airlines, of.InitialAltitudes, e)
 
 	if of.InitialController == "" {
 		e.ErrorString(`Must specify "initial_controller".`)

@@ -1002,7 +1002,8 @@
             {
               "departure_airport": "KTEB",
               "arrival_airport": "KDTW",
-              "icao": "N"
+              "icao": "N",
+              "fleet": "GAjetandturbine"
             }
           ],
           "initial_altitude": 24000,

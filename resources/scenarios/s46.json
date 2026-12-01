@@ -3289,28 +3289,28 @@
             "KBFI": [
               {
                 "icao": "N",
-                "fleet": "GAprop",
+                "fleet": "GAturbine",
                 "airport": "KCOS"
               }
             ],
             "KSEA": [
               {
                 "icao": "N",
-                "fleet": "GAprop",
+                "fleet": "GAturbine",
                 "airport": "KCOS"
               }
             ],
             "KPAE": [
               {
                 "icao": "N",
-                "fleet": "GAprop",
+                "fleet": "GAturbine",
                 "airport": "KCOS"
               }
             ],
             "KRNT": [
               {
                 "icao": "N",
-                "fleet": "GAprop",
+                "fleet": "GAturbine",
                 "airport": "KCOS"
               }
             ]
@@ -4590,7 +4590,7 @@
             "KBFI": [
               {
                 "icao": "N",
-                "fleet": "GAjet",
+                "fleet": "fastGA",
                 "airport": "PAJN"
               }
             ]
@@ -5054,66 +5054,66 @@
             "KSEA": [
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KMWH"
               },
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KEAT"
               },
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KEPH"
               },
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KYKM"
               }
             ],
             "KBFI": [
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KMWH"
               },
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KEAT"
               },
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KEPH"
               },
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KYKM"
               }
             ],
             "KRNT": [
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KMWH"
               },
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KEAT"
               },
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KEPH"
               },
               {
                 "icao": "N",
-                "fleet": "lightGA",
+                "fleet": "GAturbine",
                 "airport": "KYKM"
               }
             ]

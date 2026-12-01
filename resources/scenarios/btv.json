@@ -1762,7 +1762,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KDKK"
               }
             ]
@@ -1883,7 +1883,7 @@
               },
               {
                 "icao": "N",
-                "fleet": "GAmultipiston",
+                "fleet": "GAturbine",
                 "airport": "KDKK"
               }
             ]
