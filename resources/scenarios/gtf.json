@@ -10,13 +10,46 @@
       "approaches": {
         "I3": {
           "cifp_id": "I3"
+        },
+        "L3": {
+          "cifp_id": "L3"
+        },
+        "Y3": {
+          "cifp_id": "RY3"
+        },
+        "Z3": {
+          "cifp_id": "RZ3"
+        },
+        "O3": {
+          "cifp_id": "S3"
+        },
+        "Y1": {
+          "cifp_id": "RY21"
+        },
+        "Z1": {
+          "cifp_id": "RZ21"
+        },
+        "O1": {
+          "cifp_id": "S21"
+        },
+        "R7": {
+          "cifp_id": "R17"
+        },
+        "R5": {
+          "cifp_id": "R35"
         }
       },
       "departure_routes": {
         "3": {
-          "GTF": {
+          "DBS,TOFUU,MLP,HLN,BZN,LWT": {
             "assigned_altitude": 13000,
-            "waypoints": "KGTF-21/h30"
+            "waypoints": "KGTF-21/h030"
+          }
+        },
+        "21": {
+          "DBS,TOFUU,MLP,HLN,BZN,LWT": {
+            "assigned_altitude": 13000,
+            "waypoints": "KGTF-3/h210"
           }
         }
       },
@@ -28,31 +61,23 @@
             }
           ],
           "destination": "KSLC",
-          "exit": "GTF",
-          "waypoints": "GTF DBS NORDK6",
-          "scratchpad": "GTF"
+          "exit": "DBS",
+          "waypoints": "DBS",
+          "scratchpad": "DBS"
         },
         {
           "airlines": [
             {
               "icao": "SKW"
+            },
+            {
+              "icao": "UAL"
             }
           ],
           "destination": "KDEN",
-          "exit": "GTF",
-          "waypoints": "GTF TOFUU FLATI3",
-          "scratchpad": "GTF"
-        },
-        {
-          "airlines": [
-            {
-              "icao": "QXE"
-            }
-          ],
-          "destination": "KPDX",
-          "exit": "GTF",
-          "waypoints": "GTF J36 MLP JORAD HHOOD4",
-          "scratchpad": "GTF"
+          "exit": "TOFUU",
+          "waypoints": "TOFUU FLATI5",
+          "scratchpad": "TOF"
         },
         {
           "airlines": [
@@ -61,9 +86,42 @@
             }
           ],
           "destination": "KSEA",
-          "exit": "GTF",
-          "waypoints": "GTF MLP GLASR3",
-          "scratchpad": "GTF"
+          "exit": "MLP",
+          "waypoints": "MLP GLASR",
+          "scratchpad": "MLP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "QXE"
+            }
+          ],
+          "destination": "KPDX",
+          "exit": "HLN",
+          "waypoints": "HLN HIA J16 PDT JKNOX HHOOD6",
+          "scratchpad": "HLN"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "CFS"
+            }
+          ],
+          "destination": "KBZN",
+          "exit": "BZN",
+          "waypoints": "BZN",
+          "scratchpad": "BZN"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "FDX"
+            }
+          ],
+          "destination": "KMEM",
+          "exit": "LWT",
+          "waypoints": "LWT",
+          "scratchpad": "LWT"
         }
       ],
       "tower_list": 1
@@ -75,11 +133,13 @@
         {
           "waypoints": "N048.02.18.441,W111.44.31.655/ho gtf",
           "flight_strip_route": "N048.02.18.441,W111.44.31.655 GTF",
-          "initial_controller": "C03",
+          "initial_controller": "C19",
           "initial_altitude": 13000,
           "initial_speed": 270,
           "expect_approach": null,
-          "airports": ["KGTF"],
+          "airports": [
+            "KGTF"
+          ],
           "airlines": {
             "KGTF": [
               {
@@ -99,7 +159,8 @@
                 "airport": "KDFW"
               }
             ]
-          }
+          },
+          "scratchpad": "GTF"
         }
       ]
     },
@@ -107,12 +168,14 @@
       "arrivals": [
         {
           "waypoints": "N046.51.34.683,W111.16.52.966/ho gtf",
-          "flight_strip_route": "N046.51.34.683,W111.16.52.9665 GTF",
-          "initial_controller": "C03",
+          "flight_strip_route": "N046.51.34.683,W111.16.52.966 GTF",
+          "initial_controller": "C19",
           "initial_altitude": 13000,
           "initial_speed": 270,
           "expect_approach": null,
-          "airports": ["KGTF"],
+          "airports": [
+            "KGTF"
+          ],
           "airlines": {
             "KGTF": [
               {
@@ -130,9 +193,66 @@
               {
                 "icao": "ENY",
                 "airport": "KDFW"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KSLC"
               }
             ]
-          }
+          },
+          "scratchpad": "GTF"
+        }
+      ]
+    },
+    "West": {
+      "arrivals": [
+        {
+          "waypoints": "N047.29.00.000,W112.12.00.000/ho GTF",
+          "flight_strip_route": "MLP GTF",
+          "initial_controller": "C19",
+          "initial_altitude": 13000,
+          "initial_speed": 270,
+          "expect_approach": null,
+          "airports": [
+            "KGTF"
+          ],
+          "airlines": {
+            "KGTF": [
+              {
+                "icao": "QXE",
+                "airport": "KSEA"
+              }
+            ]
+          },
+          "scratchpad": "GTF"
+        }
+      ]
+    },
+    "East": {
+      "arrivals": [
+        {
+          "waypoints": "N047.25.00.000,W110.36.00.000/ho GTF",
+          "flight_strip_route": "LWT GTF",
+          "initial_controller": "C19",
+          "initial_altitude": 11000,
+          "initial_speed": 220,
+          "expect_approach": null,
+          "airports": [
+            "KGTF"
+          ],
+          "airlines": {
+            "KGTF": [
+              {
+                "icao": "AIP",
+                "airport": "KBIL"
+              },
+              {
+                "icao": "FDX",
+                "airport": "KMEM"
+              }
+            ]
+          },
+          "scratchpad": "GTF"
         }
       ]
     }
@@ -150,6 +270,15 @@
       "inbound_rates": {
         "North": {
           "KGTF": 5
+        },
+        "South": {
+          "KGTF": 5
+        },
+        "West": {
+          "KGTF": 3
+        },
+        "East": {
+          "KGTF": 2
         }
       },
       "configuration": "STD",
@@ -161,9 +290,49 @@
         }
       ],
       "wind": {
-        "direction": "0-60"
+        "direction": "15-95"
       },
-      "default_maps": ["STARS-BIL_MVA__Minimum Vectoring Altitudes", "STARS-BIL_W-FLOW__West Flow Map"]
+      "default_maps": [
+        "STARS-GTF_N-RVM__North RVM",
+        "STARS-GTF_MVA__MVA"
+      ]
+    },
+    "Land South": {
+      "arrival_runways": [
+        {
+          "airport": "KGTF",
+          "runway": "21"
+        }
+      ],
+      "inbound_rates": {
+        "North": {
+          "KGTF": 5
+        },
+        "South": {
+          "KGTF": 5
+        },
+        "West": {
+          "KGTF": 3
+        },
+        "East": {
+          "KGTF": 2
+        }
+      },
+      "configuration": "STD",
+      "departure_runways": [
+        {
+          "airport": "KGTF",
+          "rate": 10,
+          "runway": "21"
+        }
+      ],
+      "wind": {
+        "direction": "195-275"
+      },
+      "default_maps": [
+        "STARS-GTF_S-RVM__South RVM",
+        "STARS-GTF_MVA__MVA"
+      ]
     }
   }
 }
