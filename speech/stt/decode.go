@@ -657,8 +657,10 @@ func compose(cmds []string, ac *Aircraft) []string {
 	cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == whenAbleMarker })
 
 	// "Leaving five thousand, turn right heading zero one zero": the
-	// instruction after the altitude starts there. An altitude with none
-	// after it gives no instruction.
+	// instruction after the altitude starts there. At the end of the
+	// transmission, it is the instruction before it: "cleared direct EPOCH,
+	// leaving three thousand". An altitude with neither gives no
+	// instruction.
 	for i, cmd := range cmds {
 		at, ok := strings.CutPrefix(cmd, atAltitudeMarker)
 		if !ok {
@@ -667,6 +669,8 @@ func compose(cmds []string, ac *Aircraft) []string {
 		cmds[i] = ""
 		if i+1 < len(cmds) && startsAtAltitude(cmds[i+1]) {
 			cmds[i], cmds[i+1] = at+"/"+cmds[i+1], ""
+		} else if i+1 == len(cmds) && i > 0 && startsAtAltitude(cmds[i-1]) {
+			cmds[i-1] = at + "/" + cmds[i-1]
 		}
 	}
 

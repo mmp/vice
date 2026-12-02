@@ -7,7 +7,6 @@ package stt
 import (
 	"cmp"
 	"fmt"
-	"slices"
 	"strings"
 
 	av "github.com/mmp/vice/aviation"
@@ -96,11 +95,11 @@ func (p *phraseology) defineRouteRules() {
 	// A heading, turn, direct-to, speed, or frequency change to start on
 	// leaving or reaching an altitude: "leaving five thousand, turn right
 	// heading zero one zero".
-	// The word must be said as such, and the instruction must follow it:
-	// "descend five, level three zero zero" is no "leaving".
+	// The word must be said as such: "descend five, level three zero zero"
+	// is no "leaving". Neither is "report leaving".
 	atAltitude := func(cmd string, words ...string) func(c captured) string {
 		return func(c captured) string {
-			if !c.said(words...) || !slices.Contains(atAltitudeOpeningWords, c.d.text(c.end)) {
+			if !c.said(words...) || c.d.text(c.start-1) == "report" {
 				return ""
 			}
 			return fmt.Sprintf("%s%s%d", atAltitudeMarker, cmd, c.int(0))
@@ -108,6 +107,8 @@ func (p *phraseology) defineRouteRules() {
 	}
 	p.command("leaving|passing {altitude_fl}", atAltitude("LV", "leaving", "passing")).conditions = true
 	p.command("[on|upon|after] reaching {altitude_fl}", atAltitude("RC", "reaching")).conditions = true
+	// A request for a report (7110.65 6-6-1), which the pilots do not make.
+	p.remark(kindCommand, "report leaving|passing|reaching {altitude_fl}")
 	p.command("proceed|proceeding on course", func(captured) string { return "POC" }).in(categoryRoute)
 
 	// Crossing restrictions. An altitude can be exact, a floor or a
@@ -419,12 +420,6 @@ func (p *phraseology) defineApproachRules() {
 		return fmt.Sprintf("CVA%s CDME%d/%s", c.str(0), c.int(1), c.str(2))
 	}).in(categoryApproachClearance)
 }
-
-// atAltitudeOpeningWords are the words that an instruction to start on
-// leaving or reaching an altitude starts with: a heading, turn, or
-// direct-to, a speed, or a frequency change.
-var atAltitudeOpeningWords = []string{"turn", "fly", "heading", "left", "right", "direct", "proceed",
-	"reduce", "increase", "slow", "speed", "maintain", "mach", "do", "resume", "cancel", "comply", "contact"}
 
 // Markers that a rule leaves in the command list for a later instruction
 // or an earlier one to resolve; see compose.go.
