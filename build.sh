@@ -18,6 +18,8 @@
 set -e
 
 # Check that a submodule is checked out at the commit that vice records for it.
+# A clean submodule that is only behind that commit, as after a pull that
+# moved it, is updated to it. Any other difference is an error.
 check_submodule() {
     local path="$1"
     if [ ! -d "$path/.git" ] && [ ! -f "$path/.git" ]; then
@@ -31,17 +33,29 @@ check_submodule() {
     local expected actual
     expected=$(git rev-parse ":$path")
     actual=$(git -C "$path" rev-parse HEAD)
-    if [ "$actual" != "$expected" ]; then
-        echo "Error: $path submodule is at wrong commit."
-        echo ""
-        echo "  Expected: $expected"
-        echo "  Actual:   $actual"
-        echo ""
-        echo "Please run:"
-        echo "  git submodule update --init --recursive"
-        echo "If you are moving $path to a new commit, run \"git add $path\" instead."
-        exit 1
+    if [ "$actual" = "$expected" ]; then
+        return
     fi
+
+    if ! git -C "$path" cat-file -e "$expected^{commit}" 2>/dev/null; then
+        git -C "$path" fetch -q origin || true
+    fi
+    if [ -z "$(git -C "$path" status --porcelain)" ] &&
+        git -C "$path" merge-base --is-ancestor "$actual" "$expected" 2>/dev/null; then
+        echo "Updating $path submodule from ${actual:0:9} to ${expected:0:9}."
+        git submodule update --init --recursive -- "$path"
+        return
+    fi
+
+    echo "Error: $path submodule is at wrong commit."
+    echo ""
+    echo "  Expected: $expected"
+    echo "  Actual:   $actual"
+    echo ""
+    echo "Please run:"
+    echo "  git submodule update --init --recursive"
+    echo "If you are moving $path to a new commit, run \"git add $path\" instead."
+    exit 1
 }
 
 check_submodule whisper.cpp
