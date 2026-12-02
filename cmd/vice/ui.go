@@ -63,6 +63,7 @@ var (
 		pttMicFailed              bool      // true if mic open failed this press; cleared on release
 		pttCapture                bool      // capturing new PTT key assignment
 		pttPressTime              time.Time // for latency logging
+		pttReleaseTime            time.Time // when the key went up during a recording; zero while it is down
 		audioCaptureWarningLogged bool      // only log audio capture failure once
 
 		// Cached microphone list; SDL's docs warn against enumerating
@@ -1200,6 +1201,12 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 // instruction normally instead of entering garble mode.
 const pttSpeechGraceWindow = 750 * time.Millisecond
 
+// pttReleaseTail is how long recording continues after the PTT key is
+// released. Controllers release the key on their last syllable, and the
+// audio device delivers the end of the transmission a little late. Without
+// the tail, the recording loses the last word.
+const pttReleaseTail = 200 * time.Millisecond
+
 // uiHandlePTTKey handles push-to-talk key or mouse button input for STT
 // recording.
 func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, config *Config, lg *log.Logger) {
@@ -1218,6 +1225,12 @@ func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, co
 				ui.audioCaptureWarningLogged = true
 			}
 		}
+	}
+
+	// A key that goes down again during the release tail continues the
+	// same transmission.
+	if imgui.IsKeyDown(pttKey) {
+		ui.pttReleaseTime = time.Time{}
 	}
 
 	// Start on initial press (ignore repeats by checking our own flags)
@@ -1286,7 +1299,10 @@ func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, co
 			}
 			lg.Infof("Push-to-talk: Stopped garbling")
 		}
-		if ui.pttRecording {
+		if ui.pttRecording && ui.pttReleaseTime.IsZero() {
+			ui.pttReleaseTime = time.Now()
+		}
+		if ui.pttRecording && time.Since(ui.pttReleaseTime) >= pttReleaseTail {
 			// Clear streaming callback first
 			p.SetAudioStreamCallback(nil)
 
@@ -1302,6 +1318,7 @@ func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, co
 			}
 
 			ui.pttRecording = false
+			ui.pttReleaseTime = time.Time{}
 			lg.Infof("Push-to-talk: Stopped recording, processing streaming result...")
 		}
 	}

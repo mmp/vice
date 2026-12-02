@@ -1,4 +1,5 @@
 - Replaced STT transcription model with more accurate and more efficient alternative
+- Fixed push-to-talk recordings that cut off the last word
 - Fixed bug with "resume the STAR" after a direct to one of its fixes
 - Pilots act faster on traffic alerts that say "immediately"
 - Greatly expanded the set of supported control instructions:

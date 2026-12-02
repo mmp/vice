@@ -26,6 +26,11 @@ const prerollDuration = 200 // milliseconds
 // prerollSamples is the number of samples to buffer (200ms at 16kHz = 3200 samples)
 const prerollSamples = audio.InputSampleRate * prerollDuration / 1000
 
+// inputBufferSamples is the number of samples that the device delivers at
+// a time (32ms at 16kHz). A recording ends with the last buffer delivered
+// before it stops, so a large buffer cuts off the end of a transmission.
+const inputBufferSamples = 512
+
 // recorder handles microphone recording
 type recorder struct {
 	deviceID       sdl.AudioDeviceID
@@ -83,7 +88,7 @@ func (ar *recorder) startCaptureWithDevice(deviceName string) error {
 			Freq:     audio.InputSampleRate,
 			Format:   sdl.AUDIO_S16SYS,
 			Channels: 1,
-			Samples:  2048,
+			Samples:  inputBufferSamples,
 			Callback: sdl.AudioCallback(C.audioInputCallback),
 			UserData: user,
 		}
@@ -177,7 +182,7 @@ func (ar *recorder) startRecordingWithDevice(deviceName string) error {
 			Freq:     audio.InputSampleRate,
 			Format:   sdl.AUDIO_S16SYS,
 			Channels: 1,
-			Samples:  2048,
+			Samples:  inputBufferSamples,
 			Callback: sdl.AudioCallback(C.audioInputCallback),
 			UserData: user,
 		}
