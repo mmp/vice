@@ -87,6 +87,10 @@ type rule struct {
 	// last marks a rule for an instruction that no other instruction
 	// follows.
 	last bool
+	// conditions marks a rule for a condition on the instruction after
+	// it, which starts later: "leaving five thousand". That instruction may
+	// assign what another instruction of the transmission assigns now.
+	conditions bool
 }
 
 // segment is a reading of tokens [start, end) as a rule.
@@ -115,11 +119,13 @@ type interpretation struct {
 // replaces it, as a heading does. A misheard speed or a stray number
 // does not.
 func (d *decoding) interpret(rules []*rule, start int) interpretation {
-	// closed is the bit of used that says no instruction can follow.
+	// closed is the bit of used that says no instruction can follow, and
+	// conditioned the one that says the next one starts later.
 	const closed = 1 << 15
+	const conditioned = 1 << 14
 	type state struct {
 		pos  int
-		used uint16 // bit set of categories, and closed
+		used uint16 // bit set of categories, closed, and conditioned
 		// altitude is the altitude assigned so far, in hundreds of feet,
 		// if it was said in full, or 0.
 		altitude int
@@ -141,8 +147,9 @@ func (d *decoding) interpret(rules []*rule, start int) interpretation {
 		skip := state{st.pos + 1, st.used, st.altitude}
 		c := choice{evidence: solve(skip), next: skip}
 		for _, r := range rules {
-			// A request to say a value again assigns nothing.
-			assigns := r.category != categoryNone && !r.incomplete
+			// A request to say a value again assigns nothing, and an
+			// instruction that starts later assigns nothing now.
+			assigns := r.category != categoryNone && !r.incomplete && st.used&conditioned == 0
 			bit := uint16(1) << r.category
 			if assigns && r.category != categoryHeading && r.category != categoryAltitude && st.used&bit != 0 {
 				continue
@@ -164,7 +171,7 @@ func (d *decoding) interpret(rules []*rule, start int) interpretation {
 						continue
 					}
 				}
-				next := state{m.end, st.used, st.altitude}
+				next := state{m.end, st.used &^ conditioned, st.altitude}
 				// Words that put the next instruction after the one in
 				// progress say nothing when no instruction follows them.
 				if r.kind == kindThen && solve(next) <= 0 {
@@ -182,6 +189,9 @@ func (d *decoding) interpret(rules []*rule, start int) interpretation {
 				}
 				if r.last {
 					next.used |= closed
+				}
+				if r.conditions {
+					next.used |= conditioned
 				}
 				cost := float32(instructionCost)
 				if r.kind != kindCommand || r.incomplete {
@@ -573,6 +583,28 @@ func isDirect(cmd string) bool {
 	return cmd == "SAYAGAIN/FIX"
 }
 
+// startsAtAltitude reports whether cmd is an instruction that LV and RC
+// can start at an altitude: a heading, the present heading, a turn by
+// degrees, a direct-to, a speed or Mach number with no end, a speed
+// instruction with no value, or a frequency change.
+func startsAtAltitude(cmd string) bool {
+	switch cmd {
+	case "H", "S", "SPUB", "SMIN", "SMAX", "FC", "TO":
+		return true
+	}
+	if isAbsoluteHeading(cmd) || isDirect(cmd) && cmd != "SAYAGAIN/FIX" && !strings.Contains(cmd, "/") {
+		return true
+	}
+	if freq, ok := strings.CutPrefix(cmd, "TO/"); ok {
+		return isDigits(freq)
+	}
+	if len(cmd) > 1 && (cmd[0] == 'S' || cmd[0] == 'M') {
+		return isDigits(strings.TrimRight(cmd[1:], "+-"))
+	}
+	deg, ok := strings.CutPrefix(cmd, "T")
+	return ok && len(deg) > 1 && strings.ContainsRune("LR", rune(deg[len(deg)-1])) && isDigits(deg[:len(deg)-1])
+}
+
 // isApproachClearance reports whether cmd clears the aircraft for an
 // approach.
 func isApproachClearance(cmd string) bool {
@@ -623,6 +655,20 @@ func compose(cmds []string, ac *Aircraft) []string {
 		}
 	}
 	cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == whenAbleMarker })
+
+	// "Leaving five thousand, turn right heading zero one zero": the
+	// instruction after the altitude starts there. An altitude with none
+	// after it gives no instruction.
+	for i, cmd := range cmds {
+		at, ok := strings.CutPrefix(cmd, atAltitudeMarker)
+		if !ok {
+			continue
+		}
+		cmds[i] = ""
+		if i+1 < len(cmds) && startsAtAltitude(cmds[i+1]) {
+			cmds[i], cmds[i+1] = at+"/"+cmds[i+1], ""
+		}
+	}
 
 	// A second heading restates the first: the controller corrected it.
 	if last := lastIndexFunc(cmds, isAbsoluteHeading); last >= 0 {

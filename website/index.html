@@ -655,6 +655,23 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>L120/DWAVEY</code>, <code>H090/RDHAYES</code></td>
                   </tr>
                   <tr>
+                    <td><code>LV<var>altitude</var>/<var>command</var></code>, <code>RC<var>altitude</var>/<var>command</var></code></td>
+                    <td><p>"Leaving <i>altitude</i>, ..." and "reaching <i>altitude</i>, ...": the aircraft follows
+                    <var>command</var> when it leaves or reaches the altitude, given in hundreds of feet.
+                    The <var>command</var> is written as it is given alone. It can be a heading, turn, or direct-to
+                    (<code>H</code>, <code>L</code>, <code>R</code>, <code>T</code>, <code>D</code>, <code>LD</code>,
+                    <code>RD</code>), a speed (<code>S</code>, <code>M</code>, <code>SPUB</code>, <code>SMIN</code>,
+                    <code>SMAX</code>), or a frequency change (<code>FC</code>, <code>TO</code>). The climb or descent is
+                    normally given first: <code>D50 LV100/DWAVEY</code>.</p>
+                    <p>If the aircraft's altitude instructions do not take it to the altitude, or away from it for
+                    <code>LV</code>, the pilot is unable. An aircraft that is already at the altitude for <code>RC</code>
+                    follows the command at once. A later altitude that does not take the aircraft there cancels the
+                    instruction. A later heading or direct-to cancels one for a heading or direct-to, and a later speed
+                    cancels one for a speed. A Mach number starts no lower than FL240.</p></td>
+                    <td><code>LV30/H010</code>, <code>LV130/R100</code>, <code>RC100/DWAVEY</code>, <code>LV100/S300</code>,
+                    <code>RC240/M78</code>, <code>LV100/FC</code></td>
+                  </tr>
+                  <tr>
                     <td><code>D<var>fix</var>/H<var>heading</var></code></td>
                     <td>Directs the aircraft to depart the specified fix at the given heading.
                     (The specified fix must be in the aircraft's flight plan.)</td>
@@ -1586,6 +1603,18 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   <td>
                     <i>Turn left heading (heading), when able proceed direct (fix)</i> /
                     <i>Fly heading (heading), when able turn right direct (fix)</i>
+                  </td>
+                </tr>
+                <tr><td>Leaving or Reaching an Altitude</td>
+                  <td>
+                    <i>Leaving (altitude), turn right heading (heading)</i> /
+                    <i>Passing (altitude), proceed direct (fix)</i> /
+                    <i>Reaching (altitude), fly heading (heading)</i> /
+                    <i>Upon reaching (altitude), turn left direct (fix)</i> /
+                    <i>Leaving (altitude), increase speed to (speed)</i> /
+                    <i>Reaching (altitude), maintain mach (number)</i> /
+                    <i>Leaving (altitude), resume normal speed</i> /
+                    <i>Reaching (altitude), contact departure</i>
                   </td>
                 </tr>
                 <tr><td>Present Heading</td>

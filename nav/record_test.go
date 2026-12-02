@@ -20,8 +20,8 @@ import (
 var queryMethods = []string{
 	"ApproachHeading", "AssignedAltitude", "AssignedHeading", "AssignedWaypoints", "Check", "ContactMessage",
 	"DepartureHeading", "DepartureMessage", "DistanceToEndOfApproach", "ETA", "EstablishedOnApproach", "HoldingAt",
-	"InterceptedButNotCleared", "IsAirborne", "LeavingHoldAt", "LowestProcedureAltitude", "Mach", "OnApproach",
-	"ResolveApproach", "RouteFeedsApproach", "RouteFix", "SayAltitude", "SayHeading", "SayIndicatedSpeed",
+	"InterceptedButNotCleared", "IsAirborne", "LeavingHoldAt", "LowestProcedureAltitude", "Mach", "MakeAltitudeTrigger",
+	"OnApproach", "Reaches", "ResolveApproach", "RouteFeedsApproach", "RouteFix", "SayAltitude", "SayHeading", "SayIndicatedSpeed",
 	"SayMach", "SaySpeed", "SetLookups", "SetRecorder", "Summary", "TAS", "TakeSnapshot",
 	"TargetAltitude", "TargetSpeed", "Update", "UpdateWithWeather",
 }

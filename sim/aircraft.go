@@ -90,9 +90,9 @@ type Aircraft struct {
 	STARRunwayWaypoints   map[string]av.WaypointArray
 	GotContactTower       bool
 	AskedAboutTowerSwitch bool
-	// ContactAtFix is a frequency change the controller told the pilot to
-	// make at a fix, if any.
-	ContactAtFix *FixContact
+	// ConditionalContact is a frequency change the controller told the
+	// pilot to make at a fix or an altitude, if any.
+	ConditionalContact *ConditionalContact
 
 	FlightPlan *FlightPlan
 
@@ -640,6 +640,18 @@ func (ac *Aircraft) DirectFix(fix string, turn av.TurnDirection, simTime Time, d
 		return speech.SayAgainIntent{CommandType: speech.SayAgainFix}
 	}
 	return ac.Nav.DirectFix(fix, turn, simTime.NavTime(), delayReduction)
+}
+
+// AssignLateralAtAltitude gives the aircraft a heading, turn, or direct-to
+// to start when it leaves alt, if leaving is set, or else when it reaches
+// alt.
+func (ac *Aircraft) AssignLateralAtAltitude(alt int, leaving bool, li nav.LateralInstruction, simTime Time,
+	delayReduction time.Duration) speech.CommandIntent {
+	li.Fix = strings.ToUpper(li.Fix)
+	if ac.isDepartureAirport(li.Fix) {
+		return speech.SayAgainIntent{CommandType: speech.SayAgainFix}
+	}
+	return ac.Nav.AssignLateralAtAltitude(float32(alt), leaving, li, simTime.NavTime(), delayReduction)
 }
 
 // isDepartureAirport reports whether fix is the airport a departure just

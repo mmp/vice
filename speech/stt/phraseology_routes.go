@@ -7,6 +7,7 @@ package stt
 import (
 	"cmp"
 	"fmt"
+	"slices"
 	"strings"
 
 	av "github.com/mmp/vice/aviation"
@@ -92,6 +93,21 @@ func (p *phraseology) defineRouteRules() {
 	// A heading to fly until the pilot can go direct to a fix (7110.65
 	// 5-6-2e); see compose.
 	p.command("when able", func(captured) string { return whenAbleMarker })
+	// A heading, turn, direct-to, speed, or frequency change to start on
+	// leaving or reaching an altitude: "leaving five thousand, turn right
+	// heading zero one zero".
+	// The word must be said as such, and the instruction must follow it:
+	// "descend five, level three zero zero" is no "leaving".
+	atAltitude := func(cmd string, words ...string) func(c captured) string {
+		return func(c captured) string {
+			if !c.said(words...) || !slices.Contains(atAltitudeOpeningWords, c.d.text(c.end)) {
+				return ""
+			}
+			return fmt.Sprintf("%s%s%d", atAltitudeMarker, cmd, c.int(0))
+		}
+	}
+	p.command("leaving|passing {altitude_fl}", atAltitude("LV", "leaving", "passing")).conditions = true
+	p.command("[on|upon|after] reaching {altitude_fl}", atAltitude("RC", "reaching")).conditions = true
 	p.command("proceed|proceeding on course", func(captured) string { return "POC" }).in(categoryRoute)
 
 	// Crossing restrictions. An altitude can be exact, a floor or a
@@ -404,6 +420,12 @@ func (p *phraseology) defineApproachRules() {
 	}).in(categoryApproachClearance)
 }
 
+// atAltitudeOpeningWords are the words that an instruction to start on
+// leaving or reaching an altitude starts with: a heading, turn, or
+// direct-to, a speed, or a frequency change.
+var atAltitudeOpeningWords = []string{"turn", "fly", "heading", "left", "right", "direct", "proceed",
+	"reduce", "increase", "slow", "speed", "maintain", "mach", "do", "resume", "cancel", "comply", "contact"}
+
 // Markers that a rule leaves in the command list for a later instruction
 // or an earlier one to resolve; see compose.go.
 const (
@@ -413,6 +435,9 @@ const (
 	whenAbleMarker = "WHENABLE"
 	followMarker   = "FOLLOW"
 	holdMarker     = "HOLDHERE"
+	// atAltitudeMarker leads an LV or RC command and its altitude, for the
+	// instruction after it.
+	atAltitudeMarker = "ATALTITUDE/"
 	// starTransitionMarker leads the runway transition of a STAR, by
 	// runway (R22L) or by the direction of landing (LS).
 	starTransitionMarker = "STARTRANSITION/"

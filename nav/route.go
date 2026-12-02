@@ -211,6 +211,15 @@ func (nav *Nav) directFixWaypoints(fix string) ([]av.Waypoint, waypointSource, e
 	return nil, waypointSourceOther, ErrInvalidFix
 }
 
+// unableDirectFix returns the pilot's answer to a direct to fix that
+// directFixWaypoints gave err for.
+func unableDirectFix(fix string, err error) speech.CommandIntent {
+	if err == ErrFixIsTooFarAway {
+		return speech.MakeUnableIntent("unable. {fix} is too far away to go direct", fix)
+	}
+	return speech.MakeUnableIntent("unable. {fix} isn't a valid fix", fix)
+}
+
 func (nav *Nav) ExpectDirect(fix string) speech.CommandIntent {
 	defer nav.record("ExpectDirect", fix)()
 	if !nav.knowsFix(fix) {
@@ -258,10 +267,8 @@ func (nav *Nav) DirectFixWhenAble(fix string, turn av.TurnDirection, simTime Tim
 func (nav *Nav) directFix(fix string, turn av.TurnDirection, whenAble bool, simTime Time,
 	delayReduction time.Duration) speech.CommandIntent {
 	wps, source, err := nav.directFixWaypoints(fix)
-	if err == ErrFixIsTooFarAway {
-		return speech.MakeUnableIntent("unable. {fix} is too far away to go direct", fix)
-	} else if err != nil {
-		return speech.MakeUnableIntent("unable. {fix} isn't a valid fix", fix)
+	if err != nil {
+		return unableDirectFix(fix, err)
 	}
 
 	// Waypoints from the approach before the clearance: the aircraft tracks

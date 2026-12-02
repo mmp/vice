@@ -18,6 +18,7 @@ type Speed struct {
 	MaintainMaximumForward   bool
 	Restriction              *av.SpeedRestriction // Carried after passing a waypoint
 	Until                    *speech.SpeedUntil   // where the assigned speed ends, if the controller said
+	AtAltitude               *SpeedAtAltitude
 }
 
 // SpeedAfterAltitude is a speed assignment that waits on an altitude change,

@@ -4,6 +4,7 @@
 - Greatly expanded the set of supported control instructions:
   - Routing
     - "(fly heading), when able, direct (fix)" (`L120/DWAVEY`)
+    - "Leaving/reaching (altitude), (heading, direct, speed, or contact)" (`LV30/H010`, `RC100/S210`)
     - "Maintain (altitude) until (fix), then descend and maintain (altitude)"
     - "After (fix), proceed direct (fix)" (`DCAMRN/DROSLY`)
     - "Descend at pilot's discretion" (`D60/PD`, `D240/PD280`)

@@ -173,7 +173,8 @@ func (nav *Nav) prepareAltitudeAssignment(alt float32, afterSpeed bool) (speech.
 	if sr := nav.Speed.Assigned; sr != nil && direction != speech.AltitudeMaintain {
 		if spd, exact := sr.ExactValue(); exact &&
 			(sr.IsMach || math.Abs(spd-nav.FlightState.IAS) > 20) {
-			nav.setIssuedSpeed(Speed{AfterAltitude: &SpeedAfterAltitude{Speed: *sr, Altitude: alt}, Until: nav.Speed.Until})
+			nav.setIssuedSpeed(Speed{AfterAltitude: &SpeedAfterAltitude{Speed: *sr, Altitude: alt}, Until: nav.Speed.Until,
+				AtAltitude: nav.Speed.AtAltitude})
 		}
 	}
 

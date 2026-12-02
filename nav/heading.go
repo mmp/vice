@@ -141,8 +141,8 @@ func (nav *Nav) DepartureHeading() (int, DepartureHeadingState) {
 
 func (nav *Nav) AssignHeading(hdg math.MagneticHeading, turn av.TurnDirection, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("AssignHeading", hdg, turn, simTime, delayReduction)()
-	if hdg <= 0 || hdg > 360 {
-		return speech.MakeUnableIntent("unable. {hdg} isn't a valid heading", hdg)
+	if unable := unableHeading(hdg); unable != nil {
+		return unable
 	}
 
 	cancelHold := nav.Heading.Hold != nil
@@ -155,6 +155,15 @@ func (nav *Nav) AssignHeading(hdg math.MagneticHeading, turn av.TurnDirection, s
 		CancelHold:      cancelHold,
 		CancelsApproach: cancelsApproach,
 	}
+}
+
+// unableHeading returns the pilot's answer to a heading that is not a
+// valid one, or nil if hdg is valid.
+func unableHeading(hdg math.MagneticHeading) speech.CommandIntent {
+	if hdg <= 0 || hdg > 360 {
+		return speech.MakeUnableIntent("unable. {hdg} isn't a valid heading", hdg)
+	}
+	return nil
 }
 
 // TurnDegrees turns the aircraft deg degrees from its present heading in
@@ -238,6 +247,7 @@ func (nav *Nav) FlyPresentHeading(simTime Time, delayReduction time.Duration) sp
 // since the pilot heard the instruction, is subtracted from the
 // pilot-reaction delay (floored at zero).
 func (nav *Nav) enqueueHeading(hdg math.MagneticHeading, turn av.TurnDirection, approachCleared bool, simTime Time, delayReduction time.Duration) {
+	nav.LateralAtAltitude = nil
 	d := max(nav.drawHeadingDelay(approachCleared)-delayReduction, 0)
 	nav.DeferredNavHeading = &DeferredNavHeading{
 		Time:    simTime.Add(d),
@@ -264,6 +274,7 @@ func (nav *Nav) drawHeadingDelay(approachCleared bool) time.Duration {
 // the delay is the one to start that heading's turn.
 func (nav *Nav) enqueueDirectFix(wps []av.Waypoint, turn av.TurnDirection, whenAble bool, simTime Time,
 	delayReduction time.Duration) {
+	nav.LateralAtAltitude = nil
 	var d time.Duration
 	if len(wps) > 0 && nav.ExpectedDirectFix == wps[0].Fix {
 		// Pilot was told to expect this fix; shorter delay
@@ -290,6 +301,7 @@ func (nav *Nav) enqueueDirectFix(wps []av.Waypoint, turn av.TurnDirection, whenA
 }
 
 func (nav *Nav) enqueueOnCourse(simTime Time, delayReduction time.Duration) {
+	nav.LateralAtAltitude = nil
 	d := max(nav.drawDelay(nav.Delays.OnCourse)-delayReduction, 0)
 	nav.DeferredNavHeading = &DeferredNavHeading{
 		Time: simTime.Add(d),

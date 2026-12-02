@@ -13,6 +13,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 )
@@ -135,12 +136,12 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 	if recordHistory {
 		if ac, ok := s.Aircraft[callsign]; ok && s.TCWCanCommandAircraft(tcw, ac) {
 			s.lastSTTCommands[tcw] = &lastSTTCommand{
-				Callsign:         callsign,
-				NavSnapshot:      ac.Nav.TakeSnapshot(),
-				ReportedATIS:     ac.ReportedATIS,
-				ContactAtFix:     ac.ContactAtFix,
-				LeavingFrequency: s.pendingFrequencyExit(callsign),
-				Transmissions:    len(ac.ControlTransmissions),
+				Callsign:           callsign,
+				NavSnapshot:        ac.Nav.TakeSnapshot(),
+				ReportedATIS:       ac.ReportedATIS,
+				ConditionalContact: ac.ConditionalContact,
+				LeavingFrequency:   s.pendingFrequencyExit(callsign),
+				Transmissions:      len(ac.ControlTransmissions),
 			}
 		}
 	}
@@ -296,7 +297,7 @@ func (s *Sim) rollbackLastCommand(tcw TCW) error {
 	if fc := last.LeavingFrequency; fc != nil {
 		s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, *fc)
 	}
-	ac.ContactAtFix = last.ContactAtFix
+	ac.ConditionalContact = last.ConditionalContact
 	for i := last.Transmissions; i < len(ac.ControlTransmissions); i++ {
 		ac.ControlTransmissions[i].RolledBack = true
 	}
@@ -537,6 +538,124 @@ func parseWhenAbleDirect(spec string) (hdg int, fix string, turn av.TurnDirectio
 	return hdg, fix, turn, true
 }
 
+// parseAtAltitude parses the argument of an LV or RC command: an altitude
+// in hundreds of feet, a slash, and the command to run there, as in
+// "50/R010". It returns the altitude in feet.
+func parseAtAltitude(spec string) (alt int, command string, err error) {
+	a, command, ok := strings.Cut(spec, "/")
+	if !ok || command == "" {
+		return 0, "", ErrInvalidCommandSyntax
+	}
+	if alt, err = parseNumber(a); err != nil || alt < 1 || alt > 600 {
+		return 0, "", ErrInvalidCommandSyntax
+	}
+	return 100 * alt, command, nil
+}
+
+// runAtAltitudeCommand runs an LV command, if leaving is set, or else an RC
+// command, whose argument is spec: the command to run at the altitude is a
+// heading, turn, or direct-to, a speed instruction, or a contact.
+func (s *Sim) runAtAltitudeCommand(tcw TCW, callsign av.ADSBCallsign, spec string, leaving bool,
+	delayReduction time.Duration) (speech.CommandIntent, error) {
+	alt, command, err := parseAtAltitude(spec)
+	if err != nil {
+		return nil, err
+	}
+	switch {
+	case isContactCommand(command):
+		return s.ContactAtAltitude(tcw, callsign, alt, leaving, command, delayReduction)
+	case command[0] == 'S' || command[0] == 'M':
+		si, err := parseSpeedInstruction(command)
+		if err != nil {
+			return nil, err
+		}
+		return s.AssignSpeedAtAltitude(tcw, callsign, alt, leaving, si)
+	default:
+		li, err := parseLateralInstruction(command)
+		if err != nil {
+			return nil, err
+		}
+		return s.AssignLateralAtAltitude(tcw, callsign, alt, leaving, li, delayReduction)
+	}
+}
+
+// parseSpeedInstruction parses a speed instruction written as the command
+// that gives it alone: S and a speed, M and a Mach number, either with + or
+// - for a limit, or S, SPUB, SMIN, or SMAX.
+func parseSpeedInstruction(command string) (nav.SpeedInstruction, error) {
+	if t, ok := map[string]speech.SpeedType{
+		"S":    speech.SpeedCancel,
+		"SPUB": speech.SpeedResumePublished,
+		"SMIN": speech.SpeedSlowestPractical,
+		"SMAX": speech.SpeedMaximumForward,
+	}[command]; ok {
+		return nav.SpeedInstruction{Type: t}, nil
+	}
+	var sr *av.SpeedRestriction
+	var err error
+	if spd, ok := strings.CutPrefix(command, "S"); ok {
+		sr, err = parseSpeedRestriction(spd)
+	} else if len(strings.TrimRight(command, "+-")) == 3 {
+		sr, err = parseSpeedRestriction(command)
+	} else {
+		err = ErrInvalidCommandSyntax
+	}
+	if err != nil {
+		return nav.SpeedInstruction{}, ErrInvalidCommandSyntax
+	}
+	return nav.SpeedInstruction{Restriction: sr}, nil
+}
+
+// parseLateralInstruction parses a heading, turn, or direct-to written as
+// the command that gives it alone: H, L, or R and a heading; H alone for
+// the present heading; L or R, a number of degrees, and D; T, a number of
+// degrees, and L or R; or D, LD, or RD and a fix.
+func parseLateralInstruction(cmd string) (nav.LateralInstruction, error) {
+	if cmd == "H" {
+		return nav.LateralInstruction{Present: true}, nil
+	} else if len(cmd) < 2 {
+		return nav.LateralInstruction{}, ErrInvalidCommandSyntax
+	}
+	degrees := func(spec string, turn av.TurnDirection) (nav.LateralInstruction, error) {
+		deg, err := parseNumber(spec)
+		if err != nil || deg < 1 {
+			return nav.LateralInstruction{}, ErrInvalidCommandSyntax
+		}
+		return nav.LateralInstruction{Degrees: deg, Turn: turn}, nil
+	}
+	direct := func(fix string, turn av.TurnDirection) (nav.LateralInstruction, error) {
+		if len(fix) < 3 || strings.ContainsAny(fix, "/+-") {
+			return nav.LateralInstruction{}, ErrInvalidCommandSyntax
+		}
+		return nav.LateralInstruction{Fix: fix, Turn: turn}, nil
+	}
+
+	turns := map[byte]av.TurnDirection{'L': av.TurnLeft, 'R': av.TurnRight}
+	switch letter, rest := cmd[0], cmd[1:]; letter {
+	case 'D':
+		return direct(rest, av.TurnClosest)
+	case 'T':
+		if turn, ok := turns[cmd[len(cmd)-1]]; ok {
+			return degrees(rest[:len(rest)-1], turn)
+		}
+	case 'L', 'R':
+		if fix, ok := strings.CutPrefix(rest, "D"); ok {
+			return direct(fix, turns[letter])
+		}
+		if deg, ok := strings.CutSuffix(rest, "D"); ok {
+			return degrees(deg, turns[letter])
+		}
+		if hdg, err := parseNumber(rest); err == nil {
+			return nav.LateralInstruction{Heading: math.MagneticHeading(hdg), Turn: turns[letter]}, nil
+		}
+	case 'H':
+		if hdg, err := parseNumber(rest); err == nil {
+			return nav.LateralInstruction{Heading: math.MagneticHeading(hdg), Turn: av.TurnClosest}, nil
+		}
+	}
+	return nav.LateralInstruction{}, ErrInvalidCommandSyntax
+}
+
 // parseVFRAltitude parses the altitude of a VFR/A command: hundreds of feet,
 // followed by "-" for "at or below". It returns the altitude in feet.
 func parseVFRAltitude(spec string) (alt int, atOrBelow bool, err error) {
@@ -688,7 +807,7 @@ func parseViaExceptAltitude(arg string) (*float32, error) {
 }
 
 // isContactCommand reports whether command is one that A(fix)/ can defer
-// to the fix: TO, TO/(frequency), or FC.
+// to the fix, and LV and RC to an altitude: TO, TO/(frequency), or FC.
 func isContactCommand(command string) bool {
 	if freq, ok := strings.CutPrefix(command, "TO/"); ok {
 		_, err := parseNumber(freq)
@@ -1135,7 +1254,9 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 		return s.JoinAirway(tcw, callsign, command[1:], delayReduction)
 
 	case 'L':
-		if hdg, fix, turn, ok := parseWhenAbleDirect(command[1:]); ok {
+		if spec, ok := strings.CutPrefix(command, "LV"); ok {
+			return s.runAtAltitudeCommand(tcw, callsign, spec, true, delayReduction)
+		} else if hdg, fix, turn, ok := parseWhenAbleDirect(command[1:]); ok {
 			return s.DirectFixWhenAble(tcw, callsign, hdg, av.TurnLeft, fix, turn, delayReduction)
 		} else if len(command) >= 5 && command[1] == 'D' {
 			return s.DirectFix(tcw, callsign, command[2:], av.TurnLeft, delayReduction)
@@ -1190,6 +1311,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.ReportEstablished(tcw, callsign)
 		} else if command == "ROGER" {
 			return s.Acknowledge(tcw, callsign)
+		} else if spec, ok := strings.CutPrefix(command, "RC"); ok {
+			return s.runAtAltitudeCommand(tcw, callsign, spec, false, delayReduction)
 		} else if hdg, fix, turn, ok := parseWhenAbleDirect(command[1:]); ok {
 			return s.DirectFixWhenAble(tcw, callsign, hdg, av.TurnRight, fix, turn, delayReduction)
 		} else if command == "RP" {

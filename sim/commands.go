@@ -255,6 +255,28 @@ func (s *Sim) DirectFixWhenAble(tcw TCW, callsign av.ADSBCallsign, hdg int, hdgT
 		})
 }
 
+// AssignLateralAtAltitude gives the aircraft a heading, turn, or direct-to
+// to start when it leaves altitude, if leaving is set, or else when it
+// reaches it. The altitude is in feet.
+func (s *Sim) AssignLateralAtAltitude(tcw TCW, callsign av.ADSBCallsign, altitude int, leaving bool,
+	li nav.LateralInstruction, delayReduction time.Duration) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.AssignLateralAtAltitude(altitude, leaving, li, s.State.SimTime, delayReduction)
+		})
+}
+
+// AssignSpeedAtAltitude gives the aircraft a speed instruction to start
+// when it leaves altitude, if leaving is set, or else when it reaches it.
+// The altitude is in feet.
+func (s *Sim) AssignSpeedAtAltitude(tcw TCW, callsign av.ADSBCallsign, altitude int, leaving bool,
+	si nav.SpeedInstruction) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.Nav.AssignSpeedAtAltitude(float32(altitude), leaving, si, s.temperatureAt(ac))
+		})
+}
+
 func (s *Sim) InterceptRadial(tcw TCW, callsign av.ADSBCallsign, fix string, radial int, outbound bool,
 	delayReduction time.Duration) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
@@ -456,12 +478,14 @@ func (s *Sim) ContactTower(tcw TCW, callsign av.ADSBCallsign, freq av.Frequency)
 		})
 }
 
-// FixContact is a frequency change the controller told the pilot to make
-// at a fix: "contact tower one one eight point one at CENTR" (7110.65
-// 2-1-17).
-type FixContact struct {
-	Fix string
-	// Command is the contact to run at the fix: TO, TO/(frequency), or FC.
+// ConditionalContact is a frequency change the controller told the pilot
+// to make later: at a fix, "contact tower one one eight point one at
+// CENTR" (7110.65 2-1-17), or on leaving or reaching an altitude.
+type ConditionalContact struct {
+	Fix string // the fix, for one at a fix
+	// Altitude is when the pilot changes frequency, for one at an altitude.
+	Altitude *nav.AltitudeTrigger
+	// Command is the contact to run: TO, TO/(frequency), or FC.
 	Command string
 	TCW     TCW
 }
@@ -476,42 +500,96 @@ func (s *Sim) ContactAtFix(tcw TCW, callsign av.ADSBCallsign, fix, command strin
 			if routeFix == "" {
 				return speech.MakeUnableIntent("unable. {fix} isn't in our route", fix)
 			}
-			var intent speech.CommandIntent
-			if freq, tower := strings.CutPrefix(command, "TO"); tower {
-				if unable := ac.towerContactRefusal(); unable != nil {
-					return unable
-				}
-				f, _ := strconv.Atoi(strings.TrimPrefix(freq, "/"))
-				intent = speech.ContactTowerIntent{Frequency: av.Frequency(f), AtFix: routeFix}
-			} else {
-				ci := speech.ContactIntent{Type: speech.ContactGoodbye, AtFix: routeFix}
-				if fp := ac.FlightPlan; fp != nil {
-					if s.State.TCWControlsPosition(tcw, fp.TrackingController) {
-						return speech.MakeUnableIntent("Unable, we are already on your frequency")
-					}
-					if ctrl, ok := s.State.Controllers[fp.TrackingController]; ok {
-						ci = speech.ContactIntent{Type: speech.ContactController, ToController: ctrl, Frequency: ctrl.Frequency,
-							IsDeparture: ac.TypeOfFlight == av.FlightTypeDeparture, AtFix: routeFix}
-					}
-				}
-				intent = ci
+			intent := s.laterContactReadback(tcw, ac, command, routeFix)
+			if _, unable := intent.(speech.Refusal); !unable {
+				ac.ConditionalContact = &ConditionalContact{Fix: routeFix, Command: command, TCW: tcw}
 			}
-			ac.ContactAtFix = &FixContact{Fix: routeFix, Command: command, TCW: tcw}
 			return intent
 		})
+}
+
+// ContactAtAltitude has the pilot change frequency, as command (TO,
+// TO/(frequency), or FC) does, when the aircraft leaves altitude, if leaving
+// is set, or else when it reaches it. The altitude is in feet.
+func (s *Sim) ContactAtAltitude(tcw TCW, callsign av.ADSBCallsign, altitude int, leaving bool, command string,
+	delayReduction time.Duration) (speech.CommandIntent, error) {
+	if ac, ok := s.Aircraft[callsign]; ok {
+		if _, now, _ := ac.Nav.MakeAltitudeTrigger(float32(altitude), leaving); now {
+			return s.runOneControlCommand(tcw, callsign, command, delayReduction)
+		}
+	}
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			t, _, refusal := ac.Nav.MakeAltitudeTrigger(float32(altitude), leaving)
+			if refusal != nil {
+				return refusal
+			}
+			intent := s.laterContactReadback(tcw, ac, command, "")
+			if _, unable := intent.(speech.Refusal); unable {
+				return intent
+			}
+			ac.ConditionalContact = &ConditionalContact{Altitude: &t, Command: command, TCW: tcw}
+			return speech.AtAltitudeIntent{Altitude: float32(altitude), Leaving: leaving, Instruction: intent}
+		})
+}
+
+// laterContactReadback returns the pilot's readback of command, a frequency
+// change (TO, TO/(frequency), or FC) to make later, at fix if it is given,
+// or the pilot's answer if they are unable to make it.
+func (s *Sim) laterContactReadback(tcw TCW, ac *Aircraft, command, fix string) speech.CommandIntent {
+	if freq, tower := strings.CutPrefix(command, "TO"); tower {
+		if unable := ac.towerContactRefusal(); unable != nil {
+			return unable
+		}
+		f, _ := strconv.Atoi(strings.TrimPrefix(freq, "/"))
+		return speech.ContactTowerIntent{Frequency: av.Frequency(f), AtFix: fix}
+	}
+	fp := ac.FlightPlan
+	if fp == nil {
+		return speech.ContactIntent{Type: speech.ContactGoodbye, AtFix: fix}
+	}
+	if s.State.TCWControlsPosition(tcw, fp.TrackingController) {
+		return speech.MakeUnableIntent("Unable, we are already on your frequency")
+	}
+	if ctrl, ok := s.State.Controllers[fp.TrackingController]; ok {
+		return speech.ContactIntent{Type: speech.ContactController, ToController: ctrl, Frequency: ctrl.Frequency,
+			IsDeparture: ac.TypeOfFlight == av.FlightTypeDeparture, AtFix: fix}
+	}
+	return speech.ContactIntent{Type: speech.ContactGoodbye, AtFix: fix}
 }
 
 // contactAtPassedFix makes the frequency change that ac's pilot was told to
 // make at fix, which the aircraft just passed. The pilot read it back when
 // told, so says nothing now.
 func (s *Sim) contactAtPassedFix(ac *Aircraft, fix string) {
-	fc := ac.ContactAtFix
+	fc := ac.ConditionalContact
 	if fc == nil || fc.Fix != fix {
 		return
 	}
-	ac.ContactAtFix = nil
+	ac.ConditionalContact = nil
 	if _, err := s.runOneControlCommand(fc.TCW, ac.ADSBCallsign, fc.Command, 0); err != nil {
 		s.lg.Warnf("%s: contact at %s: %v", ac.ADSBCallsign, fix, err)
+	}
+}
+
+// contactAtAltitude makes the frequency change that ac's pilot was told to
+// make on leaving or reaching an altitude once the aircraft gets there, and
+// drops it if the aircraft's altitude instructions no longer take it there.
+// The pilot read it back when told, so says nothing now.
+func (s *Sim) contactAtAltitude(ac *Aircraft) {
+	fc := ac.ConditionalContact
+	if fc == nil || fc.Altitude == nil {
+		return
+	}
+	if !fc.Altitude.Due(ac.Altitude()) {
+		if !ac.Nav.Reaches(*fc.Altitude) {
+			ac.ConditionalContact = nil
+		}
+		return
+	}
+	ac.ConditionalContact = nil
+	if _, err := s.runOneControlCommand(fc.TCW, ac.ADSBCallsign, fc.Command, 0); err != nil {
+		s.lg.Warnf("%s: contact at %s: %v", ac.ADSBCallsign, av.FormatAltitude(fc.Altitude.Altitude), err)
 	}
 }
 
@@ -519,8 +597,8 @@ func (s *Sim) contactAtPassedFix(ac *Aircraft, fix string) {
 // no longer make it: the approach clearance it came with has ended, and a
 // later clearance does not bring it back.
 func (ac *Aircraft) dropVoidTowerContact() {
-	if fc := ac.ContactAtFix; fc != nil && strings.HasPrefix(fc.Command, "TO") && ac.towerContactRefusal() != nil {
-		ac.ContactAtFix = nil
+	if fc := ac.ConditionalContact; fc != nil && strings.HasPrefix(fc.Command, "TO") && ac.towerContactRefusal() != nil {
+		ac.ConditionalContact = nil
 	}
 }
 

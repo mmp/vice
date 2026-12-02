@@ -388,9 +388,9 @@ func (s *Sim) setControllerFrequency(ac *Aircraft, pos ControlPosition) {
 	if ac.ControllerFrequency != pos {
 		s.clearAircraftSTTCommands(ac.ADSBCallsign)
 		ac.ControllerFrequency = pos
-		// A frequency change the previous controller wanted at a fix, and
-		// a report they asked for, are moot.
-		ac.ContactAtFix = nil
+		// A frequency change the previous controller wanted at a fix or an
+		// altitude, and a report they asked for, are moot.
+		ac.ConditionalContact = nil
 		ac.ReportEstablished = false
 	}
 }

@@ -4848,6 +4848,72 @@ func TestInquiriesAndInformation(t *testing.T) {
 	}
 }
 
+// TestAtAltitude checks instructions to start on leaving or reaching an
+// altitude.
+func TestAtAltitude(t *testing.T) {
+	ac := map[string]Aircraft{
+		"American 870": {
+			Callsign: "AAL870",
+			Altitude: 11000,
+			State:    "arrival",
+			STAR:     "CAMRN4",
+			Fixes:    map[string]string{"camrn": "CAMRN"},
+		},
+		"Delta 123": {
+			Callsign: "DAL123",
+			Altitude: 4000,
+			State:    "departure",
+			SID:      "SKORR5",
+			Fixes:    map[string]string{"skorr": "SKORR", "wavey": "WAVEY", "beads": "BEADS"},
+		},
+	}
+	tests := []struct {
+		name, transcript, expected string
+	}{
+		{"leaving fly heading", "Delta 123 leaving three thousand fly heading zero one zero", "DAL123 LV30/H010"},
+		{"passing right", "Delta 123 passing one three thousand right one zero zero", "DAL123 LV130/R100"},
+		{"leaving turn left", "Delta 123 leaving five thousand turn left two seven zero", "DAL123 LV50/L270"},
+		{"leaving degrees", "Delta 123 leaving three thousand turn left twenty degrees", "DAL123 LV30/T20L"},
+		{"leaving direct", "Delta 123 leaving three thousand direct wavey", "DAL123 LV30/DWAVEY"},
+		{"leaving right direct", "Delta 123 leaving three thousand right direct wavey", "DAL123 LV30/RDWAVEY"},
+		{"leaving flight level", "Delta 123 leaving flight level one niner zero proceed direct skorr", "DAL123 LV190/DSKORR"},
+		{"reaching fly heading", "Delta 123 reaching one zero thousand fly heading zero one zero", "DAL123 RC100/H010"},
+		{"on reaching", "Delta 123 on reaching three thousand turn left two seven zero", "DAL123 RC30/L270"},
+		{"upon reaching direct", "Delta 123 upon reaching five thousand proceed direct beads", "DAL123 RC50/DBEADS"},
+		{"with the climb", "Delta 123 climb and maintain one zero thousand leaving five thousand turn right heading zero one zero",
+			"DAL123 C100 LV50/R010"},
+		{"after a heading", "Delta 123 turn left heading two seven zero leaving five thousand proceed direct skorr",
+			"DAL123 L270 LV50/DSKORR"},
+		{"two headings", "Delta 123 fly heading zero niner zero leaving five thousand turn right heading one two zero",
+			"DAL123 H090 LV50/R120"},
+		{"with the descent", "American 870 descend and maintain five thousand leaving one zero thousand proceed direct camrn",
+			"AAL870 D50 LV100/DCAMRN"},
+		{"report leaving", "Delta 123 climb and maintain one zero thousand report leaving five thousand", "DAL123 C100"},
+		{"present heading", "Delta 123 leaving three thousand fly present heading", "DAL123 LV30/H"},
+		{"leaving speed", "Delta 123 climb and maintain one five thousand leaving one zero thousand increase speed to three zero zero",
+			"DAL123 C150 LV100/S300"},
+		{"two speeds", "Delta 123 maintain two five zero knots leaving one zero thousand increase speed to three zero zero",
+			"DAL123 S250 LV100/S300"},
+		{"resume normal speed", "Delta 123 leaving one zero thousand resume normal speed", "DAL123 LV100/S"},
+		{"resume published speed", "Delta 123 leaving one zero thousand resume published speed", "DAL123 LV100/SPUB"},
+		{"mach", "Delta 123 reaching flight level two four zero maintain mach point seven eight", "DAL123 RC240/M78"},
+		{"reduce on reaching", "American 870 descend and maintain five thousand reaching eight thousand reduce speed to two one zero",
+			"AAL870 D50 RC80/S210"},
+		{"contact", "Delta 123 climb and maintain one five thousand leaving one zero thousand contact center", "DAL123 C150 LV100/FC"},
+		{"heading and contact", "Delta 123 leaving five thousand turn right heading zero one zero reaching one zero thousand contact departure",
+			"DAL123 LV50/R010 RC100/FC"},
+	}
+
+	provider := NewTranscriber(nil)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if result, _ := provider.DecodeTranscript(ac, tt.transcript, ""); result != tt.expected {
+				t.Errorf("%q: got %q, want %q", tt.transcript, result, tt.expected)
+			}
+		})
+	}
+}
+
 func TestJoinCommands(t *testing.T) {
 	ac := func() map[string]Aircraft {
 		return map[string]Aircraft{

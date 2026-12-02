@@ -105,6 +105,8 @@ func TestParseControlCommand(t *testing.T) {
 		transpond = "speech.TransponderIntent"
 		unable    = "speech.UnableIntent"
 		whenAble  = "speech.WhenAbleDirectIntent"
+		// The test aircraft is level at 6,000.
+		notPassing = "speech.NotPassingAltitudeIntent"
 	)
 	tests := []struct {
 		command string
@@ -147,6 +149,31 @@ func TestParseControlCommand(t *testing.T) {
 		{"H120/DWAVEY", plainCommand, whenAble},
 		{"L120/RDROSLY", plainCommand, whenAble},
 		{"R120/LDROSLY", plainCommand, whenAble},
+		{"LV60/H090", plainCommand, notPassing},
+		{"LV80/DROSLY", plainCommand, notPassing},
+		{"RC100/R010", plainCommand, notPassing},
+		{"RC60/H090", plainCommand, heading},
+		{"RC60/L130", plainCommand, heading},
+		{"RC60/R20D", plainCommand, heading},
+		{"RC60/T20L", plainCommand, heading},
+		{"RC60/DROSLY", plainCommand, navigate},
+		{"RC60/LDROSLY", plainCommand, navigate},
+		{"RC60/RDROSLY", plainCommand, navigate},
+		{"RC60/DZZZZZ", plainCommand, unable},
+		{"RC60/H", plainCommand, heading},
+		{"LV60/H", plainCommand, notPassing},
+		{"RC60/S210", plainCommand, speed},
+		{"RC60/S210+", plainCommand, speed},
+		{"RC60/S", plainCommand, speed},
+		{"RC60/SPUB", plainCommand, speed},
+		{"RC60/SMIN", plainCommand, speed},
+		{"RC60/SMAX", plainCommand, speed},
+		{"LV60/S210", plainCommand, notPassing},
+		{"LV60/M78", plainCommand, notPassing},
+		{"RC60/FC", plainCommand, contact},
+		{"LV60/FC", plainCommand, notPassing},
+		{"RC60/TO", plainCommand, unable},
+		{"LV60/TO/118100", plainCommand, notPassing},
 
 		// Altitudes
 		{"C170", altitudeAssignment, altitude},
@@ -339,6 +366,10 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"UPX", "U", "ROGERX",
 		"REPESTX", "SAYAPPX",
 		"H120/D", "H120/DA", "L120/D", "R120/RD",
+		"LV", "LV50", "LV50/", "LV/H090", "LV0/H090", "LV601/H090", "LV-50/H090", "LVX/H090",
+		"LV50/X", "LV50/HX", "LV50/DAB", "LV50/T0L", "LV50/TL", "LV50/L0D", "LV50/H090/J",
+		"LV50/DROSLY/H180", "LV50/LD", "RC", "RCX", "RC50", "RC50/R", "RC50/T20X",
+		"LV50/SX", "LV50/S250/UROSLY", "LV50/S-20", "LV50/M7", "LV50/M788", "LV50/SPUBX", "LV50/TOX", "LV50/FCX",
 		"S-0", "S+101", "S+250", "S-", "S-X", "TS+", "SPUBX",
 		"AROSLY/TO/X", "AROSLY/FCX", "A/TO",
 		"D20/PDX", "D20/PD0", "D20/PD-40", "C170/PD+80",
@@ -664,13 +695,13 @@ func TestTowerContactAtFixEndsWithClearance(t *testing.T) {
 		t.Fatal(res.Error)
 	}
 	ac.dropVoidTowerContact()
-	if ac.ContactAtFix == nil {
+	if ac.ConditionalContact == nil {
 		t.Fatal("tower contact at ROSLY dropped while cleared")
 	}
 	s.RunControlCommands(E2ETCW(), callsign, "CAC", 0, 0, "", false)
 	ac.dropVoidTowerContact()
-	if ac.ContactAtFix != nil {
-		t.Errorf("tower contact at %s outlived the approach clearance", ac.ContactAtFix.Fix)
+	if ac.ConditionalContact != nil {
+		t.Errorf("tower contact at %s outlived the approach clearance", ac.ConditionalContact.Fix)
 	}
 }
 
@@ -805,8 +836,8 @@ func TestContactAtFix(t *testing.T) {
 		t.Fatal("changed frequency at CAMRN")
 	}
 	s.contactAtPassedFix(ac, "ROSLY")
-	if !ac.GotContactTower || ac.ControllerFrequency != "_TOWER" || ac.ContactAtFix != nil {
-		t.Errorf("at ROSLY: contacted tower %v, frequency %s, pending %+v", ac.GotContactTower, ac.ControllerFrequency, ac.ContactAtFix)
+	if !ac.GotContactTower || ac.ControllerFrequency != "_TOWER" || ac.ConditionalContact != nil {
+		t.Errorf("at ROSLY: contacted tower %v, frequency %s, pending %+v", ac.GotContactTower, ac.ControllerFrequency, ac.ConditionalContact)
 	}
 }
 
@@ -828,10 +859,65 @@ func TestContactAtPassedFix(t *testing.T) {
 			t.Errorf("%s: got %T %+v, %v, want unable", command, intent, intent, err)
 		}
 	}
-	if ac.ContactAtFix != nil {
-		t.Errorf("pending frequency change %+v at a passed fix", ac.ContactAtFix)
+	if ac.ConditionalContact != nil {
+		t.Errorf("pending frequency change %+v at a passed fix", ac.ConditionalContact)
 	}
-	if _, err := s.runOneControlCommand(E2ETCW(), callsign, "AWAVEY/TO", 0); err != nil || ac.ContactAtFix == nil {
-		t.Errorf("WAVEY, still ahead: err %v, pending %+v", err, ac.ContactAtFix)
+	if _, err := s.runOneControlCommand(E2ETCW(), callsign, "AWAVEY/TO", 0); err != nil || ac.ConditionalContact == nil {
+		t.Errorf("WAVEY, still ahead: err %v, pending %+v", err, ac.ConditionalContact)
+	}
+}
+
+// TestAtAltitudeReadback checks the readback of a heading to start on
+// leaving an altitude that the descent given with it passes.
+func TestAtAltitudeReadback(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	res := s.RunControlCommands(E2ETCW(), callsign, "D40 LV50/R010", 0, 0, "", false)
+	text := res.ReadbackSpokenText
+	if !strings.Contains(text, "zero one zero") ||
+		!(strings.Contains(text, "leaving") || strings.Contains(text, "passing")) {
+		t.Errorf("readback %q does not give the heading on leaving 5,000", text)
+	}
+	if a := s.Aircraft[callsign].Nav.LateralAtAltitude; a == nil || a.Trigger.Altitude != 5000 || !a.Trigger.Leaving || a.Trigger.Climbing {
+		t.Errorf("aircraft's instruction for 5,000 is %+v", a)
+	}
+}
+
+// TestAtAltitudeSpeedAndContact checks speed instructions and frequency
+// changes given for an altitude that the descent given with them passes.
+func TestAtAltitudeSpeedAndContact(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	res := s.RunControlCommands(E2ETCW(), callsign, "D30 LV50/S210 RC40/FC", 0, 0, "", false)
+	if a := ac.Nav.Speed.AtAltitude; a == nil || a.Trigger.Altitude != 5000 || a.Speed.Restriction == nil {
+		t.Errorf("speed for 5,000 is %+v; readback %q", a, res.ReadbackSpokenText)
+	}
+	c := ac.ConditionalContact
+	if c == nil || c.Altitude == nil || c.Altitude.Altitude != 4000 || c.Altitude.Leaving || c.Command != "FC" {
+		t.Fatalf("contact on reaching 4,000 is %+v; readback %q", c, res.ReadbackSpokenText)
+	}
+
+	// The contact is made on reaching 4,000.
+	ac.Nav.FlightState.Altitude = 4500
+	s.contactAtAltitude(ac)
+	if ac.ConditionalContact == nil {
+		t.Fatalf("contact on reaching 4,000 made at 4,500")
+	}
+	ac.Nav.FlightState.Altitude = 4000
+	s.contactAtAltitude(ac)
+	changes := slices.ContainsFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
+		return fc.ADSBCallsign == callsign
+	})
+	if ac.ConditionalContact != nil || !changes {
+		t.Errorf("contact on reaching 4,000 not made at 4,000")
+	}
+
+	// It is dropped once the aircraft is told to stop above 4,000.
+	s, callsign = newCommandTestSim(t)
+	ac = s.Aircraft[callsign]
+	s.RunControlCommands(E2ETCW(), callsign, "D30 RC40/FC", 0, 0, "", false)
+	s.RunControlCommands(E2ETCW(), callsign, "A45", 0, 0, "", false)
+	s.contactAtAltitude(ac)
+	if ac.ConditionalContact != nil {
+		t.Errorf("contact on reaching 4,000 outlived the altitude 4,500")
 	}
 }

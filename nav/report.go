@@ -142,6 +142,12 @@ func (nav *Nav) Summary(rules av.FlightRules, model *wx.Model, simTime Time, r *
 			lines = append(lines, fmt.Sprintf("Will shortly enter hold at %s", dh.Heading.Hold.Hold.DisplayName()))
 		}
 	}
+	if a := nav.LateralAtAltitude; a != nil {
+		lines = append(lines, a.Trigger.String()+", "+a.Lateral.String())
+	}
+	if a := nav.Speed.AtAltitude; a != nil {
+		lines = append(lines, a.Trigger.String()+", "+a.Speed.String())
+	}
 
 	// weather
 	wxs := model.Lookup(nav.FlightState.Position, nav.FlightState.Altitude, simTime.Time())

@@ -642,6 +642,50 @@ func (w WhenAbleDirectIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	w.Direct.Render(rt, r)
 }
 
+// AtAltitudeIntent is the readback of a heading or a direct-to that the
+// pilot starts on leaving an altitude, if Leaving is set, or else on
+// reaching it.
+type AtAltitudeIntent struct {
+	Altitude    float32
+	Leaving     bool
+	Instruction CommandIntent
+}
+
+func (a AtAltitudeIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	if a.Leaving {
+		rt.Add("[leaving|passing] {alt}", a.Altitude)
+	} else {
+		rt.Add("[reaching|on reaching|upon reaching] {alt}", a.Altitude)
+	}
+	a.Instruction.Render(rt, r)
+}
+
+// NotPassingAltitudeIntent is the pilot's answer to an instruction to start
+// at Altitude when the aircraft is not going to leave or reach it. Current
+// is its altitude and Target the one it is climbing or descending to, if it
+// is.
+type NotPassingAltitudeIntent struct {
+	Altitude float32
+	Current  float32
+	Target   *float32
+}
+
+func (n NotPassingAltitudeIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	rt.Type = RadioTransmissionUnexpected
+	// An aircraft on its way to Altitude is not going to leave it.
+	goingTo := n.Target != nil && math.Abs(*n.Target-n.Altitude) <= 100
+	switch {
+	case !goingTo && r.Bool():
+		rt.Add("unable. we're not on our way to {alt}", n.Altitude)
+	case n.Target != nil:
+		rt.Add("unable. we're at {alt} for {alt}", n.Current, *n.Target)
+	default:
+		rt.Add("unable. we're level at {alt}", n.Current)
+	}
+}
+
+func (NotPassingAltitudeIntent) refusal() {}
+
 ///////////////////////////////////////////////////////////////////////////
 // Navigation Intents
 

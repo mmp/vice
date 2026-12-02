@@ -216,10 +216,10 @@ type Sim struct {
 // lastSTTCommand stores the aircraft state from before the most recent controller
 // transmission was executed, so that a following "correction" can undo it.
 type lastSTTCommand struct {
-	Callsign     av.ADSBCallsign
-	NavSnapshot  nav.Instructions
-	ReportedATIS string
-	ContactAtFix *FixContact
+	Callsign           av.ADSBCallsign
+	NavSnapshot        nav.Instructions
+	ReportedATIS       string
+	ConditionalContact *ConditionalContact
 	// LeavingFrequency is the pilot's pending departure from the frequency
 	// after "radar service terminated", if any.
 	LeavingFrequency *FutureFrequencyChange

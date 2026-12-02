@@ -87,6 +87,10 @@ type Instructions struct {
 	// second to override it.
 	DeferredNavHeading *DeferredNavHeading
 
+	// LateralAtAltitude is a heading, turn, or direct-to that the pilot
+	// starts when the aircraft leaves or reaches an altitude.
+	LateralAtAltitude *LateralAtAltitude
+
 	Waypoints av.WaypointArray
 
 	// PassedWaypoint is the route fix behind the aircraft on the leg it is
@@ -428,6 +432,7 @@ func (nav *Nav) UpdateWithWeather(callsign string, wxs wx.Sample, arrivalMETAR *
 		targetAltitude, altitudeRate, geometricDescent := nav.TargetAltitude()
 		deltaKts, slowingTo250 := nav.updateAirspeed(callsign, targetAltitude, geometricDescent, rules, wxs, arrivalMETAR, simTime, underBravo)
 		nav.updateAltitude(callsign, targetAltitude, altitudeRate, geometricDescent, deltaKts, slowingTo250, wxs, simTime)
+		nav.startAtAltitude(wxs.Temperature(), simTime)
 		nav.updateHeading(callsign, wxs, simTime)
 	}
 	nav.FlightState.advance(nav.TAS(wxs.Temperature()), nav.groundWind(wxs))

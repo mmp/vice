@@ -653,6 +653,7 @@ func (s *Sim) updateState() {
 			if passedWaypoint != nil {
 				s.contactAtPassedFix(ac, passedWaypoint.Fix)
 			}
+			s.contactAtAltitude(ac)
 
 			deletedByAction := false
 			for _, event := range updateResult.ActionEvents {

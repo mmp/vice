@@ -5,6 +5,7 @@
 package stt
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 
@@ -182,15 +183,21 @@ func (d *decoding) interpretSpeed(r numberReading) (quantity, bool) {
 		return quantity{}, false
 	}
 
-	// No more than 250 knots is assigned below 10,000 feet.
-	if alt := d.aircraft.Altitude; in.value > 250 && alt > 0 && alt < 10000 {
+	// No more than 250 knots is assigned below 10,000 feet. A speed after
+	// "leaving", "passing", or "reaching" an altitude may be for one above
+	// it.
+	later := slices.ContainsFunc(d.tokens[:r.end], func(t token) bool {
+		return t.text == "leaving" || t.text == "passing" || t.text == "reaching"
+	})
+	below10k := !later && d.aircraft.Altitude > 0 && d.aircraft.Altitude < 10000
+	if in.value > 250 && below10k {
 		in.quality *= qualityUnlikely
 	}
 
 	// A speed below what the aircraft can fly had its first digit misheard.
 	if lowest := d.aircraft.minimumSpeed(); lowest > 0 && in.value < lowest {
 		for spd := in.value + 100; spd <= 400; spd += 100 {
-			if spd < lowest || (spd > 250 && d.aircraft.Altitude > 0 && d.aircraft.Altitude < 10000) {
+			if spd < lowest || (spd > 250 && below10k) {
 				continue
 			}
 			return quantity{spd, in.quality * qualityMisheardDigit}, true
