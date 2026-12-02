@@ -264,6 +264,9 @@ func (d *decoding) readExpectedFix(pos int) []match {
 	if len(ms) == 0 {
 		ms = d.readFaintFix(pos, names)
 	}
+	if len(ms) == 0 {
+		ms = d.readAbbreviatedFix(pos, names)
+	}
 	for _, u := range d.readUnknownWord(pos) {
 		for i := range ms {
 			if ms[i].end == u.end {
@@ -302,6 +305,49 @@ func (d *decoding) readFaintFix(pos int, names []name) []match {
 		return nil
 	}
 	return []match{{end: pos + 1, evidence: best.spoken.weight * gain(bestQuality), values: []any{best.id}}}
+}
+
+// minAbbreviation is the least number of letters that are read as a fix's
+// identifier with letters left out.
+const minAbbreviation = 3
+
+// readAbbreviatedFix reads one word that is no word of the phraseology as
+// the recognizer's attempt to write a fix's identifier: "hbap" for HUBAP,
+// "gwn" for GYWNN. The word has to start as the identifier does and hold
+// some of its other letters in order, and only one fix may fit.
+func (d *decoding) readAbbreviatedFix(pos int, names []name) []match {
+	if !d.isPlainWord(pos) || len(d.text(pos)) < minAbbreviation {
+		return nil
+	}
+	id := ""
+	for _, n := range names {
+		if n.id == id || !abbreviates(d.text(pos), strings.ToLower(n.id)) {
+			continue
+		}
+		if id != "" {
+			return nil
+		}
+		id = n.id
+	}
+	if id == "" {
+		return nil
+	}
+	return []match{{end: pos + 1, values: []any{id}}}
+}
+
+// abbreviates reports whether short is word with letters after the first
+// left out.
+func abbreviates(short, word string) bool {
+	if len(short) >= len(word) || short[0] != word[0] {
+		return false
+	}
+	i := 0
+	for j := 0; i < len(short) && j < len(word); j++ {
+		if short[i] == word[j] {
+			i++
+		}
+	}
+	return i == len(short)
 }
 
 // directFixNames returns the fixes the aircraft can be sent direct to: all

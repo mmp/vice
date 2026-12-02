@@ -133,9 +133,20 @@ func (p *phraseology) defineRouteRules() {
 		return fmt.Sprintf("CDME%d/%s", c.int(0), c.str(1))
 	})
 
-	p.command("depart {fix} [heading] {heading}", func(c captured) string {
+	p.command("depart {expected_fix} [heading] {heading}", func(c captured) string {
 		return fmt.Sprintf("D%s/H%03d", c.str(0), c.int(1))
 	})
+	// "Depart" with a fix that was not understood, or not written at all.
+	// The heading is for after the fix, so the pilot does not fly it now.
+	// The word has to begin as "depart" does: "report" is another word.
+	departAgain := func(c captured) string {
+		if !strings.HasPrefix(c.d.text(c.start), "depart") {
+			return ""
+		}
+		return "SAYAGAIN/FIX"
+	}
+	p.command("depart {unknown_word} [heading] {heading}", departAgain)
+	p.command("depart heading {heading}", departAgain)
 
 	// Holding instructions (7110.65 4-6-4): the radial, the leg length in
 	// minutes or miles, and the turns, which are right unless said.
@@ -595,12 +606,12 @@ func (p *phraseology) defineAdvisoryRules() {
 
 	// Where the airport is, and whether the pilot sees it.
 	position := func(c captured) string { return fmt.Sprintf("AP/%d/%d", c.int(0), c.int(1)) }
-	p.command("[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]", position).in(categoryLandmark)
-	p.command("report [the] [field|airport] in sight [at] [your] {clock} o'clock {miles} [miles|mile]", position).in(categoryLandmark)
+	p.command("[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock [and] {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]", position).in(categoryLandmark)
+	p.command("report [the] [field|airport] in sight [at] [your] {clock} o'clock [and] {miles} [miles|mile]", position).in(categoryLandmark)
 	p.command("advise [when] [you] have [the] [field|airport] in sight [at] [your] {clock} o'clock [and] {miles} [miles|mile]", position).in(categoryLandmark)
 	p.command("advise [when] [you] have [the] {airport} [international|regional|municipal] [airport|field] in sight [at] [your] {clock} o'clock [and] {miles} [miles|mile]",
 		func(c captured) string { return fmt.Sprintf("AP/%d/%d", c.int(1), c.int(2)) }).in(categoryLandmark)
-	p.command("{airport} [is] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]",
+	p.command("{airport} [is] [at] [your] {clock} o'clock [and] {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]",
 		func(c captured) string { return fmt.Sprintf("AP/%d/%d", c.int(1), c.int(2)) }).in(categoryLandmark)
 	inSight := func(captured) string { return "AP" }
 	p.command("[do] have [the] field|airport [in sight]", inSight).in(categoryLandmark)
@@ -611,7 +622,7 @@ func (p *phraseology) defineAdvisoryRules() {
 	p.command("advise [when] [you] have [the] {airport} [international|regional|municipal] [airport|field] [in sight]", inSight).in(categoryLandmark)
 
 	// The landmarks of a charted visual approach.
-	p.command("[the] {reporting_point} [is|its] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [it] [in] [sight]",
+	p.command("[the] {reporting_point} [is|its] [at] [your] {clock} o'clock [and] {miles} [miles|mile] [report] [it] [in] [sight]",
 		func(c captured) string { return fmt.Sprintf("RP/%d/%d/%s", c.int(1), c.int(2), c.str(0)) }).in(categoryLandmark)
 	p.command("report [the] {reporting_point} in sight", func(c captured) string { return "RP/" + c.str(0) }).in(categoryLandmark)
 	p.command("[do] have [the] {reporting_point} [in sight]", func(c captured) string { return "RP/" + c.str(0) }).in(categoryLandmark)

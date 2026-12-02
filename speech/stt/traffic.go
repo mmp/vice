@@ -205,6 +205,13 @@ func (d *decoding) readTrafficAltitude(pos, oclock, miles int, evidence float32)
 				found(m.end, ev+m.evidence, strconv.Itoa(m.values[0].(int)))
 			}
 		}
+		// "Level" alone marks a flight level, as in an altitude assignment:
+		// the recognizer writes "five level three three zero".
+		if d.text(p) == "level" {
+			for _, m := range d.phraseology.slots["full_flight_level"].matches(d, p+1) {
+				found(m.end, ev+d.tokens[p].sounds.weight()+m.evidence, strconv.Itoa(m.values[0].(int)))
+			}
+		}
 		// "Flight level", not understood: the traffic of an aircraft in the
 		// flight levels is in them too.
 		if d.aircraft.Altitude >= lowestFlightLevel*100 {

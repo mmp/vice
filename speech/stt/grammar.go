@@ -148,6 +148,7 @@ type phrase struct {
 // reads together.
 type phraseTarget struct {
 	next  int // index of the word after the sequence
+	last  int // index of the last word of the sequence
 	words int // number of words in the sequence
 	said  vocabWord
 }
@@ -156,8 +157,8 @@ func newPhrase(words []phraseWord) *phrase {
 	p := &phrase{words: words, targets: make([][]phraseTarget, len(words))}
 	for i := range words {
 		// Enumerate the sequences that start with word i being said.
-		var extend func(next int, said []vocabWord)
-		extend = func(next int, said []vocabWord) {
+		var extend func(next, last int, said []vocabWord)
+		extend = func(next, last int, said []vocabWord) {
 			if len(said) > 0 {
 				joined := said[0]
 				if len(said) > 1 {
@@ -167,20 +168,20 @@ func newPhrase(words []phraseWord) *phrase {
 					}
 					joined = makeVocabWord(strings.Join(texts, " "))
 				}
-				p.targets[i] = append(p.targets[i], phraseTarget{next: next, words: len(said), said: joined})
+				p.targets[i] = append(p.targets[i], phraseTarget{next: next, last: last, words: len(said), said: joined})
 			}
 			if len(said) == maxSpan || next == len(words) {
 				return
 			}
 			// After the first word, an optional word can be left out.
 			if len(said) > 0 && words[next].optional {
-				extend(next+1, said)
+				extend(next+1, last, said)
 			}
 			for _, alt := range words[next].alternatives {
-				extend(next+1, append(slices.Clone(said), alt))
+				extend(next+1, next, append(slices.Clone(said), alt))
 			}
 		}
-		extend(i, nil)
+		extend(i, i, nil)
 	}
 	return p
 }
@@ -200,6 +201,7 @@ func (p *phrase) matches(d *decoding, pos int) []match {
 			anchor   float32
 			reached  bool
 			said     bool
+			last     int // the word of the phrase that was heard last, or -1
 		}
 		nw := len(p.words)
 		nt := min(len(d.tokens)-pos, maxSpan*nw+maxGap)
@@ -207,7 +209,7 @@ func (p *phrase) matches(d *decoding, pos int) []match {
 		for w := range cells {
 			cells[w] = make([]cell, nt+1)
 		}
-		cells[0][0].reached = true
+		cells[0][0] = cell{reached: true, last: -1}
 		relax := func(w, t int, c cell) {
 			if cur := &cells[w][t]; !cur.reached || c.evidence > cur.evidence {
 				*cur = c
@@ -253,7 +255,8 @@ func (p *phrase) matches(d *decoding, pos int) []match {
 							if target.words > 1 && !p.hasLeftover(d, pos+gapEnd, w, target) {
 								continue
 							}
-							next := cell{evidence: c.evidence - gap + target.said.weight*support(q), anchor: c.anchor, reached: true, said: true}
+							next := cell{evidence: c.evidence - gap + target.said.weight*support(q), anchor: c.anchor, reached: true,
+								said: true, last: target.last}
 							if next.anchor == 0 && p.required(w, target.next) {
 								next.anchor = q
 							}
@@ -266,7 +269,7 @@ func (p *phrase) matches(d *decoding, pos int) []match {
 						break
 					}
 					tok := d.tokens[pos+gapEnd]
-					if !isStopword(tok.text) {
+					if !isStopword(tok.text) && !p.saidAgain(c.last, tok.text) {
 						if skipped += d.gapWeight(pos + gapEnd); skipped > maxGap {
 							break
 						}
@@ -306,6 +309,14 @@ func (p *phrase) hasLeftover(d *decoding, pos, w int, target phraseTarget) bool 
 		}
 	}
 	return true
+}
+
+// saidAgain reports whether text is word w of the phrase, the one that was
+// heard last. A controller who stumbles says the word again and goes on:
+// "cleared, I L, cleared approach". The repeat is no noise between the
+// words of the phrase.
+func (p *phrase) saidAgain(w int, text string) bool {
+	return w >= 0 && slices.ContainsFunc(p.words[w].alternatives, func(alt vocabWord) bool { return alt.text == text })
 }
 
 // required reports whether any of words[from:to] is not optional.

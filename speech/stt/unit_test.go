@@ -213,6 +213,11 @@ func TestMisheardPhraseology(t *testing.T) {
 		{"another kind of approach than the one expected", expecting, "cleared ils approach", "CI22"},
 		{"kind of approach not understood", arrival, "expect the islands two two approach", "EI22"},
 		{"kind of approach not heard", arrival, "expect two two approach", "EI22"},
+		{"and before the distance to the airport", arrival,
+			"airport at your twelve o'clock and seven miles report the airport in sight", "AP/12/7"},
+		{"flight level of traffic as five level", cruise,
+			"traffic twelve o'clock one zero miles southbound boeing seventy seven five level three three zero",
+			"TRAFFIC/12/10/330"},
 	} {
 		if got := decodeFor(tt.ac, tt.words); got != tt.expected {
 			t.Errorf("%s: %q: got %q, want %q", tt.name, tt.words, got, tt.expected)
@@ -434,6 +439,24 @@ func TestFixNames(t *testing.T) {
 			"direct ladle at ladle six thousand", "DLADLE ALADLE/D60"},
 		{"proceed direct written as one word", map[string]string{"Greki": "GREKI"},
 			"procedure at greki descend and maintain six thousand", "DGREKI D60"},
+		// The recognizer writes an identifier with letters left out.
+		{"identifier with letters left out", map[string]string{"Gwyn": "GYWNN", "Chicken": "CHKNN", "Riddle": "RIDDL"},
+			"proceed direct gwn", "DGYWNN"},
+		{"letters that two identifiers hold", map[string]string{"Gwyn": "GYWNN", "Gowns": "GOWNS"},
+			"proceed direct gwn", "SAYAGAIN/FIX"},
+		// The heading after "depart" is for after the fix, so it is not
+		// flown when the fix is not known.
+		{"depart and a fix", map[string]string{"Sweet": "SWEET", "Bolts": "BOLTS"},
+			"depart sweet heading zero nine zero", "DSWEET/H090"},
+		{"depart with no fix written", map[string]string{"Sweet": "SWEET", "Bolts": "BOLTS"},
+			"depart heading one eight zero", "SAYAGAIN/FIX"},
+		{"depart and a fix that was not understood", map[string]string{"Sweet": "SWEET", "Bolts": "BOLTS"},
+			"depart marshaller heading zero nine zero", "SAYAGAIN/FIX"},
+		{"depart joined to the fix", map[string]string{"Cliffy": "CLIFY", "Bolts": "BOLTS"},
+			"departy heading one zero five", "SAYAGAIN/FIX"},
+		// A controller who stumbles says a word again and goes on.
+		{"a word of the clearance said again", map[string]string{"Boss": "BOSSS", "Cord": "CORDE"},
+			"at bos cleared iah cleared approach", "ABOSSS/C"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			ac := Aircraft{State: "arrival", Altitude: 10000, AircraftType: "B738", Fixes: tt.fixes}
