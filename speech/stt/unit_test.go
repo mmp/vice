@@ -698,6 +698,31 @@ func TestCallsignRepairs(t *testing.T) {
 	}
 }
 
+// TestSharedIdentifier checks what is made of a callsign when two aircraft
+// on the frequency have the identifier that was said.
+func TestSharedIdentifier(t *testing.T) {
+	aircraft := map[string]Aircraft{
+		"Southwest six 33":   {Callsign: "SWA633", State: "arrival", Altitude: 9000},
+		"Fedex six 33 heavy": {Callsign: "FDX633", State: "arrival", Altitude: 9000},
+		"Alaska 10":          {Callsign: "ASA10", State: "arrival", Altitude: 9000},
+		"Snake 10":           {Callsign: "SNAKE10", State: "arrival", Altitude: 9000},
+	}
+	for _, tt := range []struct{ transcript, expected string }{
+		// The name that was said.
+		{"southwest six thirty three descend and maintain four thousand", "SWA633 D40"},
+		// A word that resembles one name and not the other.
+		{"oscar ten descend and maintain four thousand", "ASA10 D40"},
+		// A word that resembles neither name more than the other, and no
+		// word at all: one of the aircraft asks which was meant.
+		{"sata six thirty three descend and maintain four thousand", "FDX633 SAYAGAIN/CALLSIGN"},
+		{"six thirty three descend and maintain four thousand", "FDX633 SAYAGAIN/CALLSIGN"},
+	} {
+		if got, _ := NewTranscriber(nil).DecodeTranscript(aircraft, tt.transcript, ""); got != tt.expected {
+			t.Errorf("%q: got %q, want %q", tt.transcript, got, tt.expected)
+		}
+	}
+}
+
 // The /T suffix is part of what a test file expects only if the transcript
 // opens with the words that tell the two forms of address apart.
 func TestTestFileMatchesAddressingForm(t *testing.T) {

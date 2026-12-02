@@ -1403,6 +1403,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.SayAltitude(tcw, callsign)
 		} else if command == "SAYAPP" {
 			return s.SayApproachRequest(tcw, callsign)
+		} else if command == "SAYAGAIN/CALLSIGN" {
+			return s.AskWhetherAddressed(tcw, callsign)
 		} else if what, ok := strings.CutPrefix(command, "SAYAGAIN/"); ok {
 			return sayAgainIntent(what)
 		} else if speedStr, untilStr, ok := strings.Cut(command[1:], "/U"); ok {

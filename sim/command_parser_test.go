@@ -315,6 +315,7 @@ func TestParseControlCommand(t *testing.T) {
 		{"DVS/A100/R22L", plainCommand, unable},
 		{"AGAIN", plainCommand, none},
 		{"SAYAGAIN/HEADING", sayAgainRequest, "speech.SayAgainIntent"},
+		{"SAYAGAIN/CALLSIGN", sayAgainRequest, "speech.MixUpIntent"},
 		{"X", plainCommand, none},
 	}
 	for _, tc := range tests {

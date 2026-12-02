@@ -998,6 +998,16 @@ func (s *Sim) SayNotCleared(tcw TCW, callsign av.ADSBCallsign) (av.ADSBCallsign,
 	return callsign, s.postReadbackTransmission(callsign, tr, tcw), nil
 }
 
+// AskWhetherAddressed is called when STT heard a callsign that fits this
+// aircraft and another one equally well. The pilot asks whether the
+// transmission was for them.
+func (s *Sim) AskWhetherAddressed(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.PilotMixUp()
+		})
+}
+
 // sayAgainIntent returns an intent for when STT partially parsed a command but
 // couldn't extract the argument. The pilot will ask the controller to repeat the
 // specific part of the clearance.

@@ -436,6 +436,15 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt
 		return a, settled
 	}
 
+	// Two aircraft with the same identifier, heard exactly: the one whose
+	// name the words before it resemble is addressed. If neither stands
+	// out, one of them asks which was meant.
+	if i, ambiguous := d.settleSharedIdent(candidates); ambiguous {
+		return Attempt{Decoded: candidates[0].addressee.aircraft.Callsign + " SAYAGAIN/CALLSIGN"}, false
+	} else if i > 0 {
+		candidates[0], candidates[i] = candidates[i], candidates[0]
+	}
+
 	// The same callsign can be read as ending at different words, when
 	// what follows it could be more of its number. The reading that
 	// leaves the instructions making the most sense is the right one.
@@ -475,6 +484,49 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt
 	}
 
 	return answer(best, bestInstructions, correction)
+}
+
+// settleSharedIdent looks for readings of the callsign as other aircraft
+// that are as good as the best one, each with its identifier heard exactly:
+// "sata six thirty three" with Southwest 633 and FedEx 633 on the
+// frequency. It returns the index of the reading of the aircraft whose name
+// the words before the identifier resemble most, however faintly. If no
+// aircraft stands out from the others by its name, ambiguous is true.
+func (d *decoding) settleSharedIdent(ms []callsignMatch) (pick int, ambiguous bool) {
+	best := ms[0]
+	if best.ident < 1 {
+		return 0, false
+	}
+	resemblance := d.nameResemblance(best)
+	var next float32
+	shared := false
+	for i, o := range ms[1:] {
+		if sameAircraft(*o.addressee, *best.addressee) || o.ident < 1 || o.end != best.end ||
+			best.evidence-o.evidence >= tieTolerance {
+			continue
+		}
+		shared = true
+		if r := d.nameResemblance(o); r > resemblance {
+			pick, resemblance, next = i+1, r, resemblance
+		} else {
+			next = max(next, r)
+		}
+	}
+	return pick, shared && resemblance-next < expectedNameMargin
+}
+
+// nameResemblance returns how closely the words before the identifier of
+// a callsign reading sound like the aircraft's name.
+func (d *decoding) nameResemblance(m callsignMatch) float32 {
+	if m.start == 0 {
+		return 0
+	}
+	heard := pronouncePhrase(d.spanText(0, m.start))
+	var best float32
+	for _, name := range m.addressee.names {
+		best = max(best, soundSimilarity(heard, name.sounds))
+	}
+	return best
 }
 
 // indexPhrase returns the index at which the words appear in order in
