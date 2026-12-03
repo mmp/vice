@@ -14,6 +14,8 @@ import (
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
+	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/util"
 )
 
@@ -301,6 +303,53 @@ func TestHoldForCrossingDeparture(t *testing.T) {
 	rwy9.LastDeparture = nil
 	if s.departureSpaced(rwy9, dep, "XTST", "9") {
 		t.Error("departureSpaced: the same geometry should hold when the last departure isn't shared")
+	}
+}
+
+// Simulating the initial climb must not advance the aircraft's own random
+// number generator: what it does later can't depend on how long the
+// simulation runs.
+func TestMakeDepartureAircraftPreservesRand(t *testing.T) {
+	db.InitDB()
+
+	r, ok := av.LookupRunway(db.Lookups{}, "KBOS", "33L")
+	if !ok {
+		t.Fatal("no runway KBOS 33L")
+	}
+	rend, ok := av.LookupOppositeRunway(db.Lookups{}, "KBOS", "33L")
+	if !ok {
+		t.Fatal("no runway opposite KBOS 33L")
+	}
+
+	// Choosing airwork maneuvers draws random numbers.
+	area := av.Waypoint{Fix: "AREA", Location: math.Lerp2f(1.5, r.Threshold, rend.Threshold)}
+	area.SetAltitudeRestriction(av.MakeRangeAltitudeRestriction(2000, 4000))
+	area.InitExtra().AirworkRadius = 3
+	area.InitExtra().AirworkMinutes = 10
+
+	ac := &Aircraft{
+		ADSBCallsign:     "N123",
+		AircraftType:     "C172",
+		FlightRules:      av.FlightRulesVFR,
+		DepartureAirport: "KBOS",
+		ArrivalAirport:   "KBOS",
+		CruiseAltitude:   3500,
+	}
+	now := NewSimTime(time.Now())
+	wps := av.WaypointArray{
+		{Fix: "33L", Location: r.Threshold},
+		area,
+		{Fix: "KBOS", Location: r.Threshold},
+	}
+	if err := ac.InitializeVFRDeparture(nil, wps, nav.BriefPilotDelays, false,
+		math.NMPerLongitudeAt(r.Threshold), 0, nil, now, rand.New(1), nil); err != nil {
+		t.Fatal(err)
+	}
+
+	before := ac.Nav.Rand.Clone()
+	makeDepartureAircraft(ac, now, 0)
+	if got, want := ac.Nav.Rand.Float32(), before.Float32(); got != want {
+		t.Errorf("next draw after makeDepartureAircraft = %v, want %v", got, want)
 	}
 }
 

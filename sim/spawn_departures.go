@@ -396,6 +396,7 @@ func makeDepartureAircraft(ac *Aircraft, simTime Time, gateDelay time.Duration) 
 	// speed would otherwise blur it.
 	model := wx.MakeCalmModel()
 	simAc := *ac
+	simAc.Nav.Rand = ac.Nav.Rand.Clone() // don't advance the aircraft's own generator
 	start := ac.Position()
 	const nsteps = 120
 	d.MinSeparation = nsteps * time.Second // just in case

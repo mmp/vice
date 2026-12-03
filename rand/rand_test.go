@@ -218,3 +218,19 @@ func TestSampleWeightedFloat(t *testing.T) {
 		}
 	}
 }
+
+func TestClone(t *testing.T) {
+	r := New(6502)
+	r.Float32()
+
+	c := r.Clone()
+	var fromClone []float32
+	for range 10 {
+		fromClone = append(fromClone, c.Float32())
+	}
+	for i, want := range fromClone {
+		if got := r.Float32(); got != want {
+			t.Errorf("draw %d: original gave %v after its clone gave %v", i, got, want)
+		}
+	}
+}

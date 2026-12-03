@@ -68,6 +68,13 @@ func makeSeed() uint64 {
 	return makeSeeder.Uint64()
 }
 
+// Clone returns an independent generator that will produce the same values
+// as r.
+func (r *Rand) Clone() *Rand {
+	pcg := *r.pcg
+	return &Rand{pcg: &pcg, r: mrand.New(&pcg)}
+}
+
 func (r *Rand) Seed(s uint64) {
 	r.pcg.Seed(s, 0)
 }
