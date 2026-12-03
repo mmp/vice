@@ -1,4 +1,4 @@
-- Scenario updates: OKC (Alex Rueffer), ORF (Jake)
+- Scenario updates: OKC (Alex Rueffer), ORF (Jake), GTF (Austin J)
 - Replaced STT transcription model with more accurate and more efficient alternative
 - Fixed push-to-talk recordings that cut off the last word
 - Fixed bug with "resume the STAR" after a direct to one of its fixes

@@ -137,9 +137,7 @@
           "initial_altitude": 13000,
           "initial_speed": 270,
           "expect_approach": null,
-          "airports": [
-            "KGTF"
-          ],
+          "airports": ["KGTF"],
           "airlines": {
             "KGTF": [
               {
@@ -173,9 +171,7 @@
           "initial_altitude": 13000,
           "initial_speed": 270,
           "expect_approach": null,
-          "airports": [
-            "KGTF"
-          ],
+          "airports": ["KGTF"],
           "airlines": {
             "KGTF": [
               {
@@ -213,9 +209,7 @@
           "initial_altitude": 13000,
           "initial_speed": 270,
           "expect_approach": null,
-          "airports": [
-            "KGTF"
-          ],
+          "airports": ["KGTF"],
           "airlines": {
             "KGTF": [
               {
@@ -237,9 +231,7 @@
           "initial_altitude": 11000,
           "initial_speed": 220,
           "expect_approach": null,
-          "airports": [
-            "KGTF"
-          ],
+          "airports": ["KGTF"],
           "airlines": {
             "KGTF": [
               {
@@ -292,10 +284,7 @@
       "wind": {
         "direction": "15-95"
       },
-      "default_maps": [
-        "STARS-GTF_N-RVM__North RVM",
-        "STARS-GTF_MVA__MVA"
-      ]
+      "default_maps": ["STARS-GTF_N-RVM__North RVM", "STARS-GTF_MVA__MVA"]
     },
     "Land South": {
       "arrival_runways": [
@@ -329,10 +318,7 @@
       "wind": {
         "direction": "195-275"
       },
-      "default_maps": [
-        "STARS-GTF_S-RVM__South RVM",
-        "STARS-GTF_MVA__MVA"
-      ]
+      "default_maps": ["STARS-GTF_S-RVM__South RVM", "STARS-GTF_MVA__MVA"]
     }
   }
 }
