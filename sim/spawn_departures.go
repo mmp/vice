@@ -380,6 +380,23 @@ func (s *Sim) addDepartureToPool(ac *Aircraft, runway av.RunwayID, gateDelay tim
 	}
 }
 
+// initialClimbTime is how long after the start of its takeoff roll a
+// departure is in its initial climb. The tower separates departures there;
+// what their paths do farther along is for the departure controller.
+const initialClimbTime = 2 * time.Minute
+
+// initialPath returns the part of the departure's launch path that it flies
+// within initialClimbTime.
+func (d DepartureAircraft) initialPath() []math.Point2LL {
+	return d.LaunchPath[:min(len(d.LaunchPath), int(initialClimbTime/time.Second)+1)]
+}
+
+// maxMinSeparation bounds a departure's MinSeparation. An aircraft that
+// turns back toward the field, like one flying the pattern, may never get
+// that far down the runway, but once it has turned away the next one may
+// roll (7110.65 3-9-6a).
+const maxMinSeparation = 2 * time.Minute
+
 func makeDepartureAircraft(ac *Aircraft, simTime Time, gateDelay time.Duration) DepartureAircraft {
 	d := DepartureAircraft{
 		ADSBCallsign:        ac.ADSBCallsign,
@@ -398,9 +415,9 @@ func makeDepartureAircraft(ac *Aircraft, simTime Time, gateDelay time.Duration) 
 	simAc := *ac
 	simAc.Nav.Rand = ac.Nav.Rand.Clone() // don't advance the aircraft's own generator
 	start := ac.Position()
-	const nsteps = 120
-	d.MinSeparation = nsteps * time.Second // just in case
-	d.AirborneDistance = -1                // not airborne within the simulation horizon
+	const nsteps = 400
+	d.MinSeparation = maxMinSeparation
+	d.AirborneDistance = -1 // not airborne within the simulation horizon
 	d.LaunchPath = make([]math.Point2LL, 0, nsteps+1)
 	d.LaunchPath = append(d.LaunchPath, start)
 	minSepSet := false
@@ -413,7 +430,7 @@ func makeDepartureAircraft(ac *Aircraft, simTime Time, gateDelay time.Duration) 
 		}
 		// We need 6,000' and airborne, but we'll add a bit of slop
 		if !minSepSet && simAc.IsAirborne() && math.NMDistance2LL(start, simAc.Position()) > 7500*math.FeetToNauticalMiles {
-			d.MinSeparation = time.Duration(i) * time.Second
+			d.MinSeparation = min(time.Duration(i)*time.Second, maxMinSeparation)
 			minSepSet = true
 		}
 	}
@@ -747,7 +764,7 @@ func (s *Sim) holdForCrossingDeparture(prev, dep DepartureAircraft) bool {
 		return false
 	}
 	elapsed := s.State.SimTime.Sub(prev.LaunchTime)
-	return slices.ContainsFunc(math.IntersectPolylines(prev.LaunchPath, dep.LaunchPath),
+	return slices.ContainsFunc(math.IntersectPolylines(prev.initialPath(), dep.initialPath()),
 		func(c math.SegmentCrossing) bool {
 			// Time from now until each aircraft reaches the crossing point
 			// (negative if prev has already passed it); the paths are
@@ -861,7 +878,7 @@ const climboutCourseDelay = 45 * time.Second
 // roll cur may begin its own when prev was the last departure off cur's
 // pavement: the basic launch interval, extended for an IFR pair whose
 // climbout courses don't diverge so that sameCourseSeparation will exist
-// between them when cur lifts off.
+// between them when cur lifts off and cur won't then overtake prev.
 func (s *Sim) sameRunwayLaunchInterval(prev, cur DepartureAircraft) time.Duration {
 	wait := s.launchInterval(prev, cur)
 
@@ -874,18 +891,18 @@ func (s *Sim) sameRunwayLaunchInterval(prev, cur DepartureAircraft) time.Duratio
 		return wait
 	}
 	if delay, ok := sameCourseLaunchDelay(prev, cur); ok {
-		wait = max(wait, delay)
+		wait = max(wait, overtakeLaunchDelay(prev, cur, delay))
 	}
 	return wait
 }
 
 // climboutCourse returns the departure's ground track once established on
 // its climbout, measured from shortly after liftoff--past the initial turn
-// off runway heading--to the end of its precomputed launch path; ok is
-// false if the path is too short past liftoff to measure it.
+// off runway heading--to the end of its initial climb; ok is false if the
+// path is too short past liftoff to measure it.
 func climboutCourse(dep DepartureAircraft) (math.TrueHeading, bool) {
 	i0 := int((dep.AirborneTime + climboutCourseDelay) / time.Second)
-	i1 := len(dep.LaunchPath) - 1
+	i1 := len(dep.initialPath()) - 1
 	if dep.AirborneTime == 0 || i1-i0 < 15 {
 		return 0, false
 	}
@@ -912,24 +929,76 @@ func sameCourseLaunchDelay(prev, cur DepartureAircraft) (time.Duration, bool) {
 		return 0, false
 	}
 	liftoff := cur.LaunchPath[ja]
+	path := prev.initialPath()
 
-	if k := slices.IndexFunc(prev.LaunchPath, func(p math.Point2LL) bool {
+	if k := slices.IndexFunc(path, func(p math.Point2LL) bool {
 		return math.NMDistance2LL(p, liftoff) >= sameCourseSeparation
 	}); k != -1 {
 		return time.Duration(max(0, k-ja)) * time.Second, true
 	}
 
-	// prev doesn't open sameCourseSeparation within its path's horizon;
+	// prev doesn't open sameCourseSeparation in its initial climb;
 	// extrapolate at its final groundspeed. Since the pair is in trail,
 	// prev is flying essentially straight away from cur's liftoff point.
-	n := len(prev.LaunchPath)
-	step := math.NMDistance2LL(prev.LaunchPath[n-2], prev.LaunchPath[n-1]) // nm per second
+	n := len(path)
+	step := math.NMDistance2LL(path[n-2], path[n-1]) // nm per second
 	if step == 0 {
 		return 0, false
 	}
-	short := sameCourseSeparation - math.NMDistance2LL(prev.LaunchPath[n-1], liftoff)
+	short := sameCourseSeparation - math.NMDistance2LL(path[n-1], liftoff)
 	reach := float32(n-1) + short/step
 	return time.Duration(math.Ceil(reach-float32(ja))) * time.Second, true
+}
+
+// overtakeHold is how long after the trailing departure of a same-course
+// pair lifts off it must not gain on the one ahead. With separation only at
+// liftoff, a jet overtakes a piston aircraft within a few minutes; this
+// gives the departure controller time to turn one of them (7110.65 5-8-3
+// Note 2: consider aircraft performance).
+const overtakeHold = 2 * time.Minute
+
+// overtakeLaunchDelay takes the delay after the start of prev's takeoff roll
+// that gives a same-course pair sameCourseSeparation when cur lifts off and
+// returns one, at least as long, for which they still have it overtakeHold
+// later. After liftoff it compares the distances the two fly rather than
+// their positions since a turn brings them closer together even if cur isn't
+// gaining on prev.
+func overtakeLaunchDelay(prev, cur DepartureAircraft, liftoffDelay time.Duration) time.Duration {
+	pf, cf := distancesFlown(prev.LaunchPath), distancesFlown(cur.LaunchPath)
+	n := len(pf)
+	step := pf[n-1] - pf[n-2] // nm per second
+	liftoff := int(cur.AirborneTime / time.Second)
+	start := liftoff + int(liftoffDelay/time.Second) // in prev's path
+	if step == 0 || start >= n {
+		return liftoffDelay
+	}
+
+	delay := float32(liftoffDelay / time.Second)
+	last := min(liftoff+int(overtakeHold/time.Second), len(cf)-1)
+	for t := liftoff + 1; t <= last; t++ {
+		// Find when prev will have flown as far as cur has since liftoff; if
+		// that's past the end of its path, extrapolate at its final
+		// groundspeed.
+		const slop = 0.01 // nm
+		target := pf[start] + cf[t] - cf[liftoff] - slop
+		k, _ := slices.BinarySearch(pf, target)
+		reach := float32(k)
+		if k == n {
+			reach = float32(n-1) + (target-pf[n-1])/step
+		}
+		delay = max(delay, reach-float32(t))
+	}
+	return time.Duration(math.Ceil(delay)) * time.Second
+}
+
+// distancesFlown returns the distance in nm flown along the path by each of
+// its points.
+func distancesFlown(path []math.Point2LL) []float32 {
+	d := make([]float32, len(path))
+	for i := 1; i < len(path); i++ {
+		d[i] = d[i-1] + math.NMDistance2LL(path[i-1], path[i])
+	}
+	return d
 }
 
 func (s *Sim) cullDepartures(keep int, d []DepartureAircraft) []DepartureAircraft {

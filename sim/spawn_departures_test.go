@@ -517,6 +517,126 @@ func TestSameRunwaySlowLeaderExtrapolates(t *testing.T) {
 	}
 }
 
+func TestSameRunwayFastFollowerHolds(t *testing.T) {
+	now := NewSimTime(time.Now())
+	s, _, _ := departureQueueSim(now)
+
+	// The leader flies at 0.03 nm/s and the follower at 0.06 nm/s, both
+	// lifting off 20 seconds after starting to roll. With a delay of d, the
+	// gap s seconds into the follower's roll is 0.03(d+s) - 0.06s. 3 nm at
+	// liftoff (s = 20) needs d = 120, but still having it overtakeHold later
+	// (s = 140) needs d = 240.
+	prev := stageDeparture(s, "PRV1", "ODI", now)
+	prev.LaunchTime = now
+	prev.AirborneTime = 20 * time.Second
+	dep := stageDeparture(s, "DEP1", "ALO", now)
+	dep.LaunchPath = makeTestLaunchPath(0, 0, 0.06, 0, 401)
+	dep.AirborneTime = 20 * time.Second
+
+	// The leader has flown 11.4 nm 380 seconds in; a 301-sample path ends
+	// before that and is extrapolated.
+	for _, n := range []int{401, 301} {
+		prev.LaunchPath = makeTestLaunchPath(0, 0, 0.03, 0, n)
+		want := 240 * time.Second
+		if got := s.sameRunwayLaunchInterval(prev, dep); got < want-time.Second || got > want+time.Second {
+			t.Errorf("%d samples: sameRunwayLaunchInterval = %v, want ~%v", n, got, want)
+		}
+	}
+}
+
+// makeTestTurningLaunchPath returns a fabricated path of n one-second
+// samples flown at the given speed in nm/s: due east for straight seconds
+// and then around a left turn of the given radius in nm, through 180
+// degrees.
+func makeTestTurningLaunchPath(speed, radius float32, straight, n int) []math.Point2LL {
+	path := makeTestLaunchPath(0, 0, speed, 0, n)
+	end := speed * float32(straight)
+	for i := straight; i < n; i++ {
+		d := speed * float32(i-straight)
+		p := [2]float32{end - (d - math.Pi*radius), 2 * radius}
+		if theta := d / radius; theta < math.Pi {
+			sc := math.SinCos(theta)
+			p = [2]float32{end + radius*sc[0], radius * (1 - sc[1])}
+		}
+		path[i] = math.NM2LL(p, testNmPerLongitude)
+	}
+	return path
+}
+
+// Two aircraft flying the same turning departure at the same speed get
+// closer together in the turn, but the follower isn't gaining.
+func TestSameRunwayTurnIsNotOvertaking(t *testing.T) {
+	now := NewSimTime(time.Now())
+	s, _, _ := departureQueueSim(now)
+
+	prev := stageDeparture(s, "PRV1", "ODI", now)
+	prev.LaunchTime = now
+	prev.AirborneTime = 20 * time.Second
+	dep := stageDeparture(s, "DEP1", "ALO", now)
+	dep.AirborneTime = 20 * time.Second
+
+	for _, straight := range []int{100, 130} {
+		prev.LaunchPath = makeTestTurningLaunchPath(0.04, 1, straight, 401)
+		dep.LaunchPath = prev.LaunchPath
+
+		// PRV1 is 3 nm from DEP1's liftoff point (0.8, 0) 95 seconds in.
+		want := 75 * time.Second
+		if base := s.launchInterval(prev, dep); base >= want {
+			t.Fatalf("launchInterval = %v; must be under %v for the test to be meaningful", base, want)
+		}
+		if got := s.sameRunwayLaunchInterval(prev, dep); got < want || got > want+time.Second {
+			t.Errorf("turn at %ds: sameRunwayLaunchInterval = %v, want ~%v", straight, got, want)
+		}
+	}
+}
+
+// With departure_runways_as_one, the two may start their takeoff rolls in
+// different places; that isn't overtaking either.
+func TestSameCourseDifferentRunwayStarts(t *testing.T) {
+	now := NewSimTime(time.Now())
+	s, _, _ := departureQueueSim(now)
+
+	// PRV1 starts 1 nm farther along than DEP1, so it is 3 nm from DEP1's
+	// liftoff point (0.8, 0) 70 seconds in.
+	prev := stageDeparture(s, "PRV1", "ODI", now)
+	prev.LaunchTime = now
+	prev.AirborneTime = 20 * time.Second
+	prev.LaunchPath = makeTestLaunchPath(1, 0, 0.04, 0, 401)
+	dep := stageDeparture(s, "DEP1", "ALO", now)
+	dep.AirborneTime = 20 * time.Second
+	dep.LaunchPath = makeTestLaunchPath(0, 0, 0.04, 0, 401)
+
+	delay, ok := sameCourseLaunchDelay(prev, dep)
+	if !ok {
+		t.Fatal("no same-course delay")
+	}
+	if got := overtakeLaunchDelay(prev, dep, delay); got != delay {
+		t.Errorf("overtakeLaunchDelay = %v for equal speeds, want the liftoff delay %v", got, delay)
+	}
+}
+
+// A leader that turns back after its initial climb doesn't lengthen the
+// wait for separation at liftoff.
+func TestSameRunwayLiftoffUsesInitialClimb(t *testing.T) {
+	now := NewSimTime(time.Now())
+	s, _, _ := departureQueueSim(now)
+
+	// 2.8 nm out when its initial climb ends, 2.333 nm from DEP1's liftoff
+	// point, and then turning back toward the airport.
+	prev := stageDeparture(s, "PRV1", "ODI", now)
+	prev.LaunchTime = now
+	prev.AirborneTime = 20 * time.Second
+	prev.LaunchPath = makeTestTurningLaunchPath(2.8/120, 0.5, 121, 401)
+	dep := stageDeparture(s, "DEP1", "ALO", now)
+	dep.AirborneTime = 20 * time.Second
+	dep.LaunchPath = prev.LaunchPath
+
+	want := 129 * time.Second
+	if got := s.sameRunwayLaunchInterval(prev, dep); got < want-time.Second || got > want+time.Second {
+		t.Errorf("sameRunwayLaunchInterval = %v, want ~%v", got, want)
+	}
+}
+
 func TestSamePavementRunways(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 
