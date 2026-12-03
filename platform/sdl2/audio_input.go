@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"runtime"
 	"sync"
+	"time"
 	"unsafe"
 
 	"github.com/mmp/vice/log"
@@ -272,6 +273,15 @@ func (ar *recorder) isRecording() bool {
 	ar.mu.Lock()
 	defer ar.mu.Unlock()
 	return ar.recording
+}
+
+// endsInSilence returns whether at least the last d of the recording in
+// progress is quiet.
+func (ar *recorder) endsInSilence(d time.Duration) bool {
+	ar.mu.Lock()
+	samples := ar.audioData
+	ar.mu.Unlock()
+	return audio.EndsInSilence(samples, d)
 }
 
 // addAudioData adds audio data to the preroll and recording buffers.

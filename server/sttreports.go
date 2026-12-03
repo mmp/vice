@@ -33,6 +33,11 @@ type STTReport struct {
 	Revision            string `json:"revision"` // of the vice that transcribed and decoded the transmission
 	ReporterID          string `json:"reporter_id,omitempty"`
 	ControllerRadioName string `json:"controller_radio_name"`
+	// PTTReleaseMs is STTLogArgs.PTTRelease. The audio after it was recorded
+	// after the release. What the controller was saying at the release comes
+	// a little later than this in the audio, since the microphone delivers
+	// its audio late.
+	PTTReleaseMs float64 `json:"ptt_release_ms,omitempty"`
 }
 
 // sttReportStore saves reported voice transmissions for testing and training
@@ -88,6 +93,7 @@ func (s *sttReportStore) Save(args *STTLogArgs) {
 		Revision:            args.Revision,
 		ReporterID:          args.ReporterID,
 		ControllerRadioName: args.ControllerRadioName,
+		PTTReleaseMs:        float64(args.PTTRelease.Microseconds()) / 1000,
 	}
 	j, err := json.MarshalIndent(report, "", "  ")
 	if err != nil {

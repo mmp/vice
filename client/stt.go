@@ -537,6 +537,9 @@ func (c *ControlClient) GetAndClearPTTReleaseTime() time.Time {
 type streamingSTT struct {
 	mu      sync.Mutex
 	samples []float32 // 16 kHz mono
+	// released is how many samples had arrived when PTT was released, or 0
+	// if it was not.
+	released int
 }
 
 // StartStreamingSTT begins a transcription session.
@@ -557,6 +560,21 @@ func (c *ControlClient) StartStreamingSTT(lg *log.Logger) error {
 	lg.Info("SPEECH: STT started, sttActive=true")
 
 	return nil
+}
+
+// MarkPTTRelease records that PTT was released at this point in the
+// transmission being recorded, which continues until StopStreamingSTT. If
+// PTT is pressed and released again before then, the last release counts.
+func (c *ControlClient) MarkPTTRelease() {
+	c.mu.Lock()
+	sttSession := c.streamingSTT
+	c.mu.Unlock()
+
+	if sttSession != nil {
+		sttSession.mu.Lock()
+		sttSession.released = len(sttSession.samples)
+		sttSession.mu.Unlock()
+	}
 }
 
 // StopStreamingSTT ends the streaming session and processes the final result.
@@ -589,7 +607,7 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 		defer lg.CatchAndReportCrash()
 
 		sttSession.mu.Lock()
-		samples := sttSession.samples
+		samples, released := sttSession.samples, sttSession.released
 		sttSession.mu.Unlock()
 		audioDuration := time.Duration(len(samples)) * time.Second / audio.InputSampleRate
 
@@ -616,6 +634,7 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 		// deferred call sends the report with the command that vice decoded.
 		report := &server.STTLogArgs{
 			AudioDuration:       audioDuration,
+			PTTRelease:          time.Duration(released) * time.Second / audio.InputSampleRate,
 			Processor:           parakeet.ProcessorDescription(),
 			Model:               sttModelFile,
 			ControllerRadioName: controllerRadioName,

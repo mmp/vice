@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/speech/stt"
@@ -54,6 +55,7 @@ func TestSTTReportStore(t *testing.T) {
 		RetryTranscript:     &retry,
 		Model:               "ggml-rasr-parakeet-v1-q8_0.bin",
 		ControllerRadioName: "New York Approach",
+		PTTRelease:          750 * time.Millisecond,
 		AircraftContext:     map[string]stt.Aircraft{"American 123": {Callsign: "AAL123"}},
 		WAV:                 testWAV(16000),
 	}
@@ -90,7 +92,8 @@ func TestSTTReportStore(t *testing.T) {
 	if err := json.Unmarshal(b, &r); err != nil {
 		t.Fatal(err)
 	}
-	if r.SessionID != "session" || r.ReporterID != "reporter" || r.Revision != "0ee10edbd" || r.ControllerRadioName != "New York Approach" {
+	if r.SessionID != "session" || r.ReporterID != "reporter" || r.Revision != "0ee10edbd" || r.ControllerRadioName != "New York Approach" ||
+		r.PTTReleaseMs != 750 {
 		t.Errorf("saved report %+v does not match the report", r)
 	}
 

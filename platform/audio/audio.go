@@ -95,6 +95,9 @@ type Engine interface {
 	StartAudioRecordingWithDevice(deviceName string) error
 	StopAudioRecording() ([]int16, error)
 	IsAudioRecording() bool
+	// RecordingEndsInSilence returns whether at least the last d of the
+	// recording in progress is quiet (see EndsInSilence).
+	RecordingEndsInSilence(d time.Duration) bool
 	GetAudioInputDevices() []string
 
 	// AudioPlaybackError returns a non-nil error if the audio output device

@@ -1032,6 +1032,7 @@ type STTLogArgs struct {
 	Commands            string
 	STTDuration         time.Duration
 	AudioDuration       time.Duration
+	PTTRelease          time.Duration // How much audio the microphone had delivered at the key release; 0 if unknown
 	Transcript          string
 	RetryTranscript     *string // stt.TestFile.RetryTranscript
 	Processor           string

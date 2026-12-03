@@ -284,6 +284,10 @@ func (a *engine) IsAudioRecording() bool {
 	return a.rec.isRecording()
 }
 
+func (a *engine) RecordingEndsInSilence(d time.Duration) bool {
+	return a.rec.endsInSilence(d)
+}
+
 func (a *engine) GetAudioInputDevices() []string {
 	return inputDevices()
 }

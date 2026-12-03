@@ -1201,11 +1201,18 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 // instruction normally instead of entering garble mode.
 const pttSpeechGraceWindow = 750 * time.Millisecond
 
-// pttReleaseTail is how long recording continues after the PTT key is
-// released. Controllers release the key on their last syllable, and the
-// audio device delivers the end of the transmission a little late. Without
-// the tail, the recording loses the last word.
-const pttReleaseTail = 200 * time.Millisecond
+// Controllers release the PTT key on or before their last syllable, and the
+// audio device delivers the end of the transmission a little late, so
+// recording continues after the release until the controller stops talking.
+// It ends at once if they already had.
+const (
+	// pttEndSilence is how much silence ends a transmission. Few
+	// transmissions pause for this long shortly before they end.
+	pttEndSilence = 160 * time.Millisecond
+	// pttMaxReleaseTail limits how long recording continues after the
+	// release if there is no silence, as with a loud background.
+	pttMaxReleaseTail = 600 * time.Millisecond
+)
 
 // uiHandlePTTKey handles push-to-talk key or mouse button input for STT
 // recording.
@@ -1301,8 +1308,11 @@ func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, co
 		}
 		if ui.pttRecording && ui.pttReleaseTime.IsZero() {
 			ui.pttReleaseTime = time.Now()
+			if controlClient != nil {
+				controlClient.MarkPTTRelease()
+			}
 		}
-		if ui.pttRecording && time.Since(ui.pttReleaseTime) >= pttReleaseTail {
+		if ui.pttRecording && (time.Since(ui.pttReleaseTime) >= pttMaxReleaseTail || p.RecordingEndsInSilence(pttEndSilence)) {
 			// Clear streaming callback first
 			p.SetAudioStreamCallback(nil)
 
