@@ -540,6 +540,14 @@ func (p *phraseology) defineRadioRules() {
 	p.command("[are] [you] with me", withMe("with"))
 	p.command("[are] you up|there", withMe("you"))
 
+	// To an aircraft not cleared for an approach, "go around" acknowledges
+	// the pilot's own.
+	p.command("go around|round", func(c captured) string {
+		if c.d.aircraft.State != stateClearedApproach || !c.said("around", "round") {
+			return ""
+		}
+		return "GOA"
+	})
 	p.command("go ahead", func(captured) string { return "GA" })
 	p.command("say request", func(captured) string { return "GA" })
 	p.command("approved", func(captured) string { return approvedMarker })

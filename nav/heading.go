@@ -242,21 +242,26 @@ func (nav *Nav) FlyPresentHeading(simTime Time, delayReduction time.Duration) sp
 	}
 }
 
-// maxRunwayHeadingDistance is how far an aircraft that departed or went
-// around can be from the departure end of its runway, in nm, and still be
-// told to fly runway heading.
+// maxRunwayHeadingDistance is how far a departure can be from the departure
+// end of its runway, in nm, and still be told to fly runway heading.
 const maxRunwayHeadingDistance = 3
 
 // FlyRunwayHeading has the aircraft fly its runway's heading: that of the
-// approach it was cleared for, which it leaves, or else of the given runway,
-// which it departed or went around from and is still near.
-func (nav *Nav) FlyRunwayHeading(airport av.ICAOAirportCode, runway string, simTime Time,
+// approach it went around from or was cleared for, which it leaves, or else
+// of the runway it departed and is still near, if departed is not empty.
+func (nav *Nav) FlyRunwayHeading(airport av.ICAOAirportCode, departed string, simTime Time,
 	delayReduction time.Duration) speech.CommandIntent {
-	defer nav.record("FlyRunwayHeading", airport, runway, simTime, delayReduction)()
+	defer nav.record("FlyRunwayHeading", airport, departed, simTime, delayReduction)()
 	fs := &nav.FlightState
-	onApproach := nav.Approach.Assigned != nil && nav.Approach.HasBeenCleared
+	runway := nav.Approach.GoAroundRunway
+	if nav.Approach.Assigned != nil && nav.Approach.HasBeenCleared {
+		runway = nav.Approach.Assigned.Runway
+	}
+	onApproach := runway != ""
 	if onApproach {
-		airport, runway = av.ICAOAirportCode(fs.ArrivalAirport.Fix), nav.Approach.Assigned.Runway
+		airport = av.ICAOAirportCode(fs.ArrivalAirport.Fix)
+	} else {
+		runway = departed
 	}
 	rwy, ok := nav.lookup().Runway(airport, runway)
 	opp, oppOk := nav.lookup().OppositeRunway(airport, runway)

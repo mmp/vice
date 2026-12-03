@@ -220,6 +220,7 @@ type lastSTTCommand struct {
 	NavSnapshot        nav.Instructions
 	ReportedATIS       string
 	ConditionalContact *ConditionalContact
+	WentAround         bool
 	// LeavingFrequency is the pilot's pending departure from the frequency
 	// after "radar service terminated", if any.
 	LeavingFrequency *FutureFrequencyChange

@@ -398,9 +398,14 @@ func (nav *Nav) rejoinRoute() {
 // and the GoAroundContactController.
 func (nav *Nav) GoAroundWithProcedure(altitude float32, runwayEndWP av.Waypoint) {
 	defer nav.record("GoAroundWithProcedure", altitude, runwayEndWP)()
+	runway := nav.Approach.GoAroundRunway
+	if ap := nav.Approach.Assigned; ap != nil {
+		runway = ap.Runway
+	}
+	nav.Heading = Heading{}
 	nav.DeferredNavHeading = nil
 	nav.Speed = Speed{}
-	nav.Approach = Approach{}
+	nav.Approach = Approach{GoAroundRunway: runway}
 	nav.Requests = PilotRequests{}
 	nav.setAssignedAltitude(altitude)
 	nav.Waypoints = av.WaypointArray{runwayEndWP, nav.FlightState.ArrivalAirport}

@@ -117,8 +117,6 @@ type Aircraft struct {
 	SpacingGoAroundDeclined bool
 	// Set when going around on runway heading (vs a specific assigned heading).
 	GoAroundOnRunwayHeading bool
-	// The runway of the last approach the aircraft went around from, if any.
-	GoAroundRunway string
 	// Set when the aircraft has gone around; prevents the arrival drop
 	// filter from dropping its flight plan.
 	WentAround bool
@@ -636,11 +634,11 @@ func (ac *Aircraft) FlyPresentHeading(simTime Time, delayReduction time.Duration
 // FlyRunwayHeading has the aircraft fly the heading of the runway of the
 // approach it was cleared for or of the one it departed or went around from.
 func (ac *Aircraft) FlyRunwayHeading(simTime Time, delayReduction time.Duration) speech.CommandIntent {
-	airport, runway := ac.ArrivalAirport, ac.GoAroundRunway
+	var departed string
 	if ac.IsDeparture() {
-		airport, runway = ac.DepartureAirport, ac.DepartureRunway.Base()
+		departed = ac.DepartureRunway.Base()
 	}
-	return ac.Nav.FlyRunwayHeading(airport, runway, simTime.NavTime(), delayReduction)
+	return ac.Nav.FlyRunwayHeading(ac.DepartureAirport, departed, simTime.NavTime(), delayReduction)
 }
 
 func (ac *Aircraft) ExpectDirect(fix string) speech.CommandIntent {

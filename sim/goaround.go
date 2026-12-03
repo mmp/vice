@@ -13,6 +13,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 )
 
@@ -27,30 +28,54 @@ func (s *Sim) contactDeparture(ac *Aircraft, fp *FlightPlan) {
 	s.enqueueDepartureContact(ac, tcp)
 }
 
+// GoAround has an aircraft that is cleared for an approach go around. It stays
+// on the controller's frequency.
+func (s *Sim) GoAround(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			if !ac.Nav.Approach.Cleared {
+				return speech.MakeUnableIntent("unable. We're not cleared for an approach")
+			}
+			proc := s.getGoAroundProcedureForAircraft(ac)
+			// An aircraft far out on the approach can be above the
+			// procedure's altitude; it doesn't descend to go around.
+			altitude := max(float32(proc.Altitude), 100*math.Round(ac.Altitude()/100))
+			s.cancelFutureFrequencyChange(callsign)
+			s.startGoAround(ac, proc, altitude, "")
+			return speech.GoAroundIntent{}
+		})
+}
+
+// goAround has the aircraft go around on the pilot's or the tower's
+// initiative and contact the go-around controller at the end of the runway.
 func (s *Sim) goAround(ac *Aircraft) {
-	// Capture approach info before anything clears it.
-	approach := ac.Nav.Approach.Assigned
-	if approach == nil {
+	if ac.Nav.Approach.Assigned == nil {
 		s.lg.Warn("goAround called without assigned approach",
 			slog.String("callsign", string(ac.ADSBCallsign)))
 		return
 	}
+
+	proc := s.getGoAroundProcedureForAircraft(ac)
+	contact := proc.HandoffController
+	if contact == "" {
+		contact = s.getGoAroundController(ac)
+	}
+	s.startGoAround(ac, proc, float32(proc.Altitude), contact)
+}
+
+// startGoAround has the aircraft fly the go-around procedure at the given
+// altitude. At the end of the runway, it contacts the given controller,
+// unless that is empty.
+func (s *Sim) startGoAround(ac *Aircraft, proc *GoAroundProcedure, altitude float32, contact TCP) {
+	approach := ac.Nav.Approach.Assigned
 	airport := ac.ArrivalAirport
 	runway := approach.Runway
 
-	proc := s.getGoAroundProcedureForAircraft(ac)
-	if proc.HandoffController == "" {
-		proc.HandoffController = s.getGoAroundController(ac)
-	}
-
 	ac.WentAround = true
-	ac.GoAroundRunway = runway
 	ac.GotContactTower = false
 	ac.AskedAboutTowerSwitch = false
 	ac.SpacingGoAroundDeclined = false
 	ac.GoAroundOnRunwayHeading = proc.IsRunwayHeading
-
-	altitude := float32(proc.Altitude)
 
 	// Waypoint at the opposite threshold recording who to contact when it's reached.
 	wp := av.Waypoint{
@@ -60,7 +85,7 @@ func (s *Sim) goAround(ac *Aircraft) {
 		Extra: &av.WaypointExtra{
 			ActionGroups: []av.WaypointActionGroup{{Actions: av.WaypointActions{
 				Heading:                   av.WaypointHeadingAction{Heading: int16(proc.Heading)},
-				GoAroundContactController: proc.HandoffController,
+				GoAroundContactController: contact,
 			}}},
 		},
 	}
@@ -68,7 +93,10 @@ func (s *Sim) goAround(ac *Aircraft) {
 	ac.Nav.GoAroundWithProcedure(altitude, wp)
 
 	holdRunways := append([]string{runway}, proc.HoldDepartures...)
-	s.holdDeparturesForGoAround(airport, holdRunways, proc.HandoffController)
+	if contact == "" {
+		contact = TCP(ac.ControllerFrequency)
+	}
+	s.holdDeparturesForGoAround(airport, holdRunways, contact)
 }
 
 // getGoAroundController returns the TCP that should handle a go-around for

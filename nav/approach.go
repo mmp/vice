@@ -36,6 +36,10 @@ type Approach struct {
 	NoPT            bool
 	Abandoned       bool
 
+	// GoAroundRunway is the runway of the approach the aircraft went around
+	// from, until it is told to expect another.
+	GoAroundRunway string
+
 	// Instructions that take effect at a fix.
 	AtFixClearedRoute []av.Waypoint
 	AtFixInterceptFix string // fix where aircraft should intercept the localizer

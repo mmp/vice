@@ -454,8 +454,8 @@ func uiToggleShowKeyboardWindow() {
 var primaryAcCommands = [][3]string{
 	{"*H_hdg", `"Fly heading _hdg_." If no heading is given, "fly present heading".`,
 		"*H050*, *H*"},
-	{"*HRWY*", `"Fly runway heading". For an aircraft that was cleared for an approach, or one
-within 3 miles of the end of the runway that it departed or went around from.`, "*HRWY*"},
+	{"*HRWY*", `"Fly runway heading". For an aircraft that was cleared for an approach or went around,
+or a departure within 3 miles of the end of its runway.`, "*HRWY*"},
 	{"*D_fix", `"Proceed direct _fix_".`, "*DWAVEY*"},
 	{"*LD_fix", `"Proceed left direct _fix_".`, "*LDHAYES*"},
 	{"*RD_fix", `"Proceed right direct _fix_".`, "*RDHAYES*"},
@@ -475,6 +475,7 @@ altitude. (*TS* = 'then speed')`, "*TS210*"},
 	{"*E*", `"Standby; re-issue expect for the assigned approach."`, "*E*"},
 	{"*C_appr", `"Cleared _appr_ approach."`, "*CI2L*"},
 	{"*C*", `"Cleared for the approach that was previously assigned."`, "*C*"},
+	{"*GOA*", `"Go around."`, "*GOA*"},
 	{"*TO*", `"Contact tower"`, "*TO*"},
 	{"*FC*", `"Contact _ctrl_ on _freq_, where _ctrl_ is the controller who has the track and _freq_ is their frequency."`, "*FC*"},
 	{"*CT_tcp*", `"Contact the controller identified by TCP _tcp_."`, "*CT2J*"},

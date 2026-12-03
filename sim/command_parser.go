@@ -140,6 +140,7 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 				NavSnapshot:        ac.Nav.TakeSnapshot(),
 				ReportedATIS:       ac.ReportedATIS,
 				ConditionalContact: ac.ConditionalContact,
+				WentAround:         ac.WentAround,
 				LeavingFrequency:   s.pendingFrequencyExit(callsign),
 				Transmissions:      len(ac.ControlTransmissions),
 			}
@@ -298,6 +299,7 @@ func (s *Sim) rollbackLastCommand(tcw TCW) error {
 		s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, *fc)
 	}
 	ac.ConditionalContact = last.ConditionalContact
+	ac.WentAround = last.WentAround
 	for i := last.Transmissions; i < len(ac.ControlTransmissions); i++ {
 		ac.ControlTransmissions[i].RolledBack = true
 	}
@@ -1192,6 +1194,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 				return nil, err
 			}
 			return nil, nil // GoAhead returns no intent
+		} else if command == "GOA" {
+			return s.GoAround(tcw, callsign)
 		} else if command == "GRD" {
 			return s.GoodRateDescent(tcw, callsign)
 		} else if command == "GRC" {

@@ -28,6 +28,7 @@
     - "Expect to resume the STAR at (fix)" (`ERSTAR/CAMRN`)
     - "Contact tower at (fix)" (`AROSLY/TO`, `AFAF/TO`)
     - "Speed... until the final approach fix" (`S170/UFAF`)
+    - "Go around" (`GOA`)
     - "Say approach request" (`SAYAPP`) and "report established" (`REPEST`)
   - Misc
     - "Last aircraft, say callsign again" (`CALLSIGN`)

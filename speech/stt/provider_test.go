@@ -578,6 +578,38 @@ func TestBasicHeadingCommands(t *testing.T) {
 			expected: "UAL789 H040",
 		},
 		{
+			name:       "go around with instructions",
+			transcript: "United 789 go around fly runway heading maintain three thousand",
+			aircraft: map[string]Aircraft{
+				"United 789": {Callsign: "UAL789", State: "cleared approach", Altitude: 1500},
+			},
+			expected: "UAL789 GOA HRWY A30",
+		},
+		{
+			name:       "go around",
+			transcript: "United 789 go around",
+			aircraft: map[string]Aircraft{
+				"United 789": {Callsign: "UAL789", State: "cleared approach", Altitude: 1500},
+			},
+			expected: "UAL789 GOA",
+		},
+		{
+			name:       "go ahead to an aircraft cleared for an approach",
+			transcript: "United 789 go ahead",
+			aircraft: map[string]Aircraft{
+				"United 789": {Callsign: "UAL789", State: "cleared approach", Altitude: 1500},
+			},
+			expected: "UAL789 GA",
+		},
+		{
+			name:       "go around acknowledges a pilot who went around",
+			transcript: "United 789 roger go around fly runway heading",
+			aircraft: map[string]Aircraft{
+				"United 789": {Callsign: "UAL789", State: "arrival", Altitude: 1500},
+			},
+			expected: "UAL789 HRWY",
+		},
+		{
 			name:       "turn degrees left",
 			transcript: "Southwest 333 turn twenty degrees left",
 			aircraft: map[string]Aircraft{

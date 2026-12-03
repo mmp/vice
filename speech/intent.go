@@ -879,6 +879,13 @@ func (a ApproachIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	}
 }
 
+// GoAroundIntent represents "go around" from the controller
+type GoAroundIntent struct{}
+
+func (GoAroundIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	rt.Add("[going around|roger, going around]")
+}
+
 // ClearedApproachIntent represents approach clearance
 type ClearedApproachIntent struct {
 	Approach    string

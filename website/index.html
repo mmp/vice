@@ -612,10 +612,10 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   </tr>
                   <tr>
                     <td><code>HRWY</code></td>
-                    <td>Directs the aircraft to fly runway heading. An aircraft that was cleared for an approach flies the
-                      heading of that approach's runway, and any approach clearance is cancelled. An aircraft that departed
-                      or went around flies the heading of that runway. It must be within 3 nautical miles of the departure
-                      end of the runway. Other pilots refuse.</td>
+                    <td>Directs the aircraft to fly runway heading. An aircraft that was cleared for an approach or
+                      went around flies the heading of that approach's runway, and any approach clearance is cancelled.
+                      A departure flies the heading of the runway that it departed. It must be within 3 nautical miles of
+                      the departure end of the runway. Other pilots refuse.</td>
                     <td><code>HRWY</code></td>
                   </tr>
                   <tr>
@@ -1225,6 +1225,13 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>CAC</code></td>
                   </tr>
                   <tr>
+                    <td><code>GOA</code></td>
+                    <td>"Go around." An aircraft that is cleared for an approach leaves it, flies to the end of the runway,
+                      and then flies the runway's go-around heading. It climbs to the go-around altitude, or maintains its
+                      altitude if it is higher. It stays on your frequency. Other instructions can follow.</td>
+                    <td><code>GOA</code>, <code>GOA HRWY A30</code></td>
+                  </tr>
+                  <tr>
                     <td><code>SAYAPP</code></td>
                     <td>"Say approach request." An IFR arrival names the approach it would like. It picks one of the
                     approaches to a runway in use for arrivals, or a visual approach if the weather allows one.
@@ -1632,8 +1639,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 </tr>
                 <tr><td>Runway Heading</td>
                   <td>
-                    <i>Fly runway heading</i> / <i>Maintain runway heading</i> / <i>Continue runway heading</i> /
-                    <i>Go around, fly runway heading, maintain (altitude)</i>
+                    <i>Fly runway heading</i> / <i>Maintain runway heading</i> / <i>Continue runway heading</i>
                   </td>
                 </tr>
                 <tr><td>Turn Degrees</td>
@@ -1891,6 +1897,11 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <i>Expect [the] approach</i>
                   </td>
                   </tr>
+                <tr><td>Go Around</td>
+                  <td>
+                    <i>Go around</i> / <i>Go around, fly runway heading, maintain (altitude)</i>
+                  </td>
+                </tr>
                 <tr><td>Cancel Approach</td>
                   <td>
                     <i>Cancel approach clearance</i>

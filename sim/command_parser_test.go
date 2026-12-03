@@ -302,6 +302,7 @@ func TestParseControlCommand(t *testing.T) {
 		{"APPROVED", plainCommand, none},
 		{"CWT", plainCommand, "speech.CautionWakeTurbulenceIntent"},
 		{"GA", plainCommand, none},
+		{"GOA", plainCommand, unable}, // not cleared for an approach
 		{"UP", plainCommand, none},
 		{"ROGER", plainCommand, "speech.RogerIntent"},
 		{"CALLSIGN", plainCommand, "speech.SayCallsignIntent"},
@@ -978,27 +979,110 @@ func TestRunwayHeading(t *testing.T) {
 	}
 }
 
-// TestRunwayHeadingAfterGoAround checks that an aircraft that went around
-// flies the heading of the runway it was landing on while it is still near it.
-func TestRunwayHeadingAfterGoAround(t *testing.T) {
-	end, ok := av.LookupOppositeRunway(db.Lookups{}, "KJFK", "22L")
-	if !ok {
-		t.Fatal("no runway opposite KJFK 22L")
-	}
-	for nm, flown := range map[float32]bool{1: true, 3.5: false} {
+// TestGoAround checks that an aircraft cleared for an approach goes around on
+// the controller's instruction, stays on the controller's frequency, and takes
+// the instructions that follow, and that others refuse.
+func TestGoAround(t *testing.T) {
+	newSim := func(t *testing.T) (*Sim, *Aircraft) {
 		s, callsign := newCommandTestSim(t)
+		rwy, ok := av.LookupRunway(db.Lookups{}, "KJFK", "22L")
+		opp, oppOk := av.LookupOppositeRunway(db.Lookups{}, "KJFK", "22L")
+		if !ok || !oppOk {
+			t.Fatal("KJFK 22L not found")
+		}
 		ac := s.Aircraft[callsign]
-		ac.TypeOfFlight = av.FlightTypeArrival
 		ac.ArrivalAirport = "KJFK"
-		s.goAround(ac)
-		ac.Nav.FlightState.Position = math.Offset2LL(end.Start, 211, nm)
-
-		res := s.RunControlCommands(E2ETCW(), callsign, "HRWY A30", 0, 0, "", false)
+		ac.Nav.FlightState.ArrivalAirport.Fix = "KJFK"
+		ac.Nav.FlightState.Altitude = 1500
+		ac.Nav.Approach.Assigned.Threshold = rwy.Threshold
+		ac.Nav.Approach.Assigned.OppositeThreshold = opp.Threshold
+		return s, ac
+	}
+	run := func(t *testing.T, s *Sim, ac *Aircraft, commands string) string {
+		res := s.RunControlCommands(E2ETCW(), ac.ADSBCallsign, commands, 0, 0, "", true)
 		if res.Error != nil {
 			t.Fatal(res.Error)
 		}
-		if _, ok := ac.Nav.AssignedHeading(); ok != flown {
-			t.Errorf("%.1f nm: assigned heading %v, want %v (%s)", nm, ok, flown, res.ReadbackSpokenText)
-		}
+		return res.ReadbackSpokenText
 	}
+
+	t.Run("not cleared", func(t *testing.T) {
+		s, ac := newSim(t)
+		if rb := run(t, s, ac, "GOA"); ac.WentAround || !strings.Contains(rb, "unable") {
+			t.Errorf("went around without a clearance: %q", rb)
+		}
+	})
+
+	t.Run("cleared", func(t *testing.T) {
+		s, ac := newSim(t)
+		hdg := math.MagneticHeading(250)
+		ac.Nav.Heading = nav.Heading{Assigned: &hdg}
+		ac.Nav.Approach.Cleared = true
+		freq := ac.ControllerFrequency
+		if rb := run(t, s, ac, "GOA"); !strings.Contains(rb, "going around") {
+			t.Errorf("readback %q", rb)
+		}
+		if !ac.WentAround || ac.Nav.Approach.EffectivelyCleared() || ac.Nav.Heading.Assigned != nil {
+			t.Errorf("the aircraft is still on the approach or its heading: %+v", ac.Nav.Instructions)
+		}
+		if alt, _, _ := ac.Nav.TargetAltitude(); alt != 2000 {
+			t.Errorf("altitude %.0f, want 2000", alt)
+		}
+		h, ok := ac.Nav.Waypoints[0].HeadingAction()
+		if !ok || h.Heading == 0 {
+			t.Error("no heading at the end of the runway")
+		}
+		for _, g := range ac.Nav.Waypoints[0].ActionGroups() {
+			if g.Actions.GoAroundContactController != "" {
+				t.Error("the pilot will leave the controller's frequency")
+			}
+		}
+		if ac.ControllerFrequency != freq {
+			t.Errorf("on frequency %q, want %q", ac.ControllerFrequency, freq)
+		}
+	})
+
+	t.Run("above the go-around altitude", func(t *testing.T) {
+		s, ac := newSim(t)
+		ac.Nav.FlightState.Altitude = 4020
+		ac.Nav.Approach.Cleared = true
+		run(t, s, ac, "GOA")
+		if alt, _, _ := ac.Nav.TargetAltitude(); alt != 4000 {
+			t.Errorf("altitude %.0f, want 4000", alt)
+		}
+	})
+
+	t.Run("with instructions", func(t *testing.T) {
+		for _, commands := range []string{"GOA HRWY A30", "GOA A30 HRWY"} {
+			s, ac := newSim(t)
+			ac.Nav.Approach.Cleared = true
+			rb := run(t, s, ac, commands)
+			if strings.Contains(rb, "unable") || !strings.Contains(rb, "runway heading") {
+				t.Errorf("%s: readback %q", commands, rb)
+			}
+			if hdg, ok := ac.Nav.AssignedHeading(); !ok || math.HeadingDifference(hdg, 224) > 15 {
+				t.Errorf("%s: assigned heading %v %v", commands, hdg, ok)
+			}
+		}
+	})
+
+	t.Run("pending tower switch", func(t *testing.T) {
+		s, ac := newSim(t)
+		ac.Nav.Approach.Cleared = true
+		s.FutureFrequencyChanges = []FutureFrequencyChange{{ADSBCallsign: ac.ADSBCallsign}}
+		run(t, s, ac, "GOA")
+		if len(s.FutureFrequencyChanges) > 0 {
+			t.Error("the pilot will still switch to tower")
+		}
+	})
+
+	t.Run("undone", func(t *testing.T) {
+		s, ac := newSim(t)
+		ac.Nav.Approach.Cleared = true
+		run(t, s, ac, "GOA")
+		run(t, s, ac, "ROLLBACK")
+		if ac.WentAround || !ac.Nav.Approach.Cleared {
+			t.Error("the go-around was not undone")
+		}
+	})
 }
