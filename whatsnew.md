@@ -1,5 +1,6 @@
 - Scenario updates: OKC (Alex Rueffer), ORF (Jake), GTF (Austin J), C90 (Mike Fries)
 - Replaced STT transcription model with more accurate and more efficient alternative
+- TTS: improve handling of foreign country registration codes and callsigns (Christopher Murphy)
 - Fixed push-to-talk recordings that cut off the last word
 - Fixed bug with "resume the STAR" after a direct to one of its fixes
 - Pilots act faster on traffic alerts that say "immediately"
