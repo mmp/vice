@@ -1172,7 +1172,7 @@
           "initial_altitude": 14000,
           "initial_speed": 280,
           "expect_approach": null,
-          "waypoints": "DIMPL/a11000-17000/s280/ho RIFFL/a10000-15000/s250 FAKEY AACES/a6000",
+          "waypoints": "DIMPL/a11000-17000/s280/ho RIFFL/a10000-15000/s250 FAKEY AACES/a6000/t269",
           "airlines": {
             "KOKC": [
               {
