@@ -245,25 +245,25 @@
           {
             "fix_pair": ["FYT", "ORD"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOC,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1F"
+              "KOC": "1F"
             }
           },
           {
             "fix_pair": ["FYW", "ORD"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOC,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1W"
+              "KOC": "1W"
             }
           },
           {
             "fix_pair": ["WYW", "ORD"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOC,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1W"
+              "KOC": "1W"
             }
           },
           {
             "fix_pair": ["WYN", "ORD"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOC,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1F"
+              "KOC": "1F"
             }
           }
         ],
@@ -1020,6 +1020,41 @@
     },
     "center": "41.953248, -87.917847",
     "filters": {
+      "fdam": [
+        {
+          "id": "27RLDR",
+          "description": "27R LDR",
+          "type": "circle",
+          "center": "KORD",
+          "radius": 60,
+          "floor": 0,
+          "ceiling": 60000,
+          "scratchpad": "27R",
+          "new_owner_leader_direction": "N"
+        },
+        {
+          "id": "28CLDR",
+          "description": "28C LDR",
+          "type": "circle",
+          "center": "KORD",
+          "radius": 60,
+          "floor": 0,
+          "ceiling": 60000,
+          "scratchpad": "28C",
+          "new_owner_leader_direction": "S"
+        },
+        {
+          "id": "27CLDR",
+          "description": "27C LDR",
+          "type": "circle",
+          "center": "KORD",
+          "radius": 60,
+          "floor": 0,
+          "ceiling": 60000,
+          "scratchpad": "27C",
+          "new_owner_leader_direction": "E"
+        }
+      ],
       "inhibit_ca": [
         {
           "id": "ORDNOCA",

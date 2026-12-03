@@ -76,6 +76,326 @@
       },
       "traffic_routes": {
         "arrivals": {
+          "KLNS": [
+            {
+              "route": "HAR MCMAN Q62 WATSN WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "HAR MCMAN Q62 WATSN ESSPO5",
+              "aircraft": "jet"
+            }
+          ],
+          "KSPI": [
+            {
+              "route": "PNTAC SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "PNTAC TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KCOU": [
+            {
+              "route": "WELTS SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "WELTS TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KXNA": [
+            {
+              "route": "EOS SGF WELTS SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "EOS SGF WELTS TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KTUL": [
+            {
+              "route": "EOS SGF WELTS SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "EOS SGF WELTS TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "MMGL": [
+            {
+              "route": "GABLA UJ40 NLD J22 LRD WUBID YEVUK KOSTE STVEY WELED RRNET ZALDA MAHER FTZ SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "GABLA UJ40 NLD J22 LRD WUBID YEVUK KOSTE STVEY WELED RRNET ZALDA MAHER FTZ TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KIWD": [
+            {
+              "route": "FGHRN FAALZ MADII7",
+              "aircraft": "jet"
+            },
+            {
+              "route": "FGHRN FAALZ ERNNY8",
+              "aircraft": "jet"
+            }
+          ],
+          "KCOS": [
+            {
+              "route": "BRK JEWLS KK57C IRK SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "BRK JEWLS KK57C IRK BENKY6",
+              "aircraft": "jet"
+            }
+          ],
+          "KPIA": [
+            {
+              "route": "BFORD SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "BFORD BENKY6",
+              "aircraft": "jet"
+            }
+          ],
+          "KHSV": [
+            {
+              "route": "VISQA FTZ SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "VISQA FTZ TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KMEM": [
+            {
+              "route": "JTEEE5 ODATE FTZ SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "JTEEE5 ODATE FTZ TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "MMMX": [
+            {
+              "route": "EBDUB J177 PSX J29 IAH J101 LIT J180 FTZ SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "EBDUB J177 PSX J29 IAH J101 LIT J180 FTZ TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "MMPR": [
+            {
+              "route": "LRD PALMS TNV EIC LIT J180 FTZ SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "LRD PALMS TNV EIC LIT J180 FTZ TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KSGF": [
+            {
+              "route": "WELTS SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "WELTS TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KBHM": [
+            {
+              "route": "KELCC BEATS J151 FAM FTZ SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "KELCC BEATS J151 FAM FTZ TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "MMSD": [
+            {
+              "route": "BGS HNKER END DOSOA IRK SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "BGS HNKER END DOSOA IRK BENKY6",
+              "aircraft": "jet"
+            }
+          ],
+          "KSAT": [
+            {
+              "route": "YODUH2 KLNGR FUZ MLC SGF WELTS SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "YODUH2 KLNGR FUZ MLC SGF WELTS TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KCMI": [
+            {
+              "route": "PNTAC SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "PNTAC TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KAUS": [
+            {
+              "route": "ILEXY4 ZENZI LFK LIT J180 FTZ SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "ILEXY4 ZENZI LFK LIT J180 FTZ TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KCHS": [
+            {
+              "route": "MLTRE3 JYMSE BENBY Q93 HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "MLTRE3 JYMSE BENBY Q93 HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KAVL": [
+            {
+              "route": "DOOGE Q93 HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "DOOGE Q93 HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KSAV": [
+            {
+              "route": "SMALZ MILEN QUIWE Q93 HEVAN Q118 BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "SMALZ MILEN QUIWE Q93 HEVAN Q118 BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KPNS": [
+            {
+              "route": "CEW PIGON VLKNN Q139 IIU HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "CEW PIGON VLKNN Q139 IIU HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KJAX": [
+            {
+              "route": "CROSB2 WISPR GURGE Q93 HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "CROSB2 WISPR GURGE Q93 HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KSRQ": [
+            {
+              "route": "TIDES1 MOMIE BRUTS Q118 HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "TIDES1 MOMIE BRUTS Q118 HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KSDF": [
+            {
+              "route": "SPILR1 BNGIN DECEE BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "SPILR1 BNGIN DECEE BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "MDPC": [
+            {
+              "route": "PITRW BENBY Q93 HEVAN Q118 BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "PITRW BENBY Q93 HEVAN Q118 BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KIND": [
+            {
+              "route": "MEARZ7 MEARZ BRATN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "MEARZ7 MEARZ BRATN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "MROC": [
+            {
+              "route": "BULZI JOHNN Q118 BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "BULZI JOHNN Q118 BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "MKJS": [
+            {
+              "route": "DUCEN TYFTR DGESS FLM BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "DUCEN TYFTR DGESS FLM BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KCLT": [
+            {
+              "route": "JOJJO8 DOOGE Q93 HEVAN BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "JOJJO8 DOOGE Q93 HEVAN BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
+          "KFLL": [
+            {
+              "route": "AGERS1 DUCEN Q87 VIYAP Q69 GURGE Q93 HEVAN Q118 BONNT WATSN4",
+              "aircraft": "jet"
+            },
+            {
+              "route": "AGERS1 DUCEN Q87 VIYAP Q69 GURGE Q93 HEVAN Q118 BONNT VEECK5",
+              "aircraft": "jet"
+            }
+          ],
           "KMCO": [
             {
               "route": "FATHE4 VIYAP Q69 GURGE Q93 HEVAN Q118 BONNT WATSN4",
@@ -376,13 +696,123 @@
               "aircraft": "jet"
             }
           ],
-          "KABQ": [
+          "KBRL": [
             {
-              "route": "FLAVA GCK J96 IRK BENKY6",
+              "route": "BFORD SHAIN2",
               "aircraft": "jet"
             },
             {
+              "route": "BFORD BENKY6",
+              "aircraft": "jet"
+            }
+          ],
+          "KSTL": [
+            {
+              "route": "KSHEE5 LEBOY CASHN SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "KSHEE5 LEBOY CASHN TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KPSP": [
+            {
+              "route": "HWRRD1 ZELMA HAKMN LAKRR PROMT LARVE EKR HCT IRK SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "HWRRD1 ZELMA HAKMN LAKRR PROMT LARVE EKR HCT IRK BENKY6",
+              "aircraft": "jet"
+            }
+          ],
+          "KMSY": [
+            {
+              "route": "SQS FTZ SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "SQS FTZ TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KIAH": [
+            {
+              "route": "INDIE8 TPAKK LIT J180 FTZ SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "INDIE8 TPAKK LIT J180 FTZ TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KOKC": [
+            {
+              "route": "TRUPR3 GTYER WELTS SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "TRUPR3 GTYER WELTS TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KDFW": [
+            {
+              "route": "AKUNA9 MLC SGF WELTS SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "AKUNA9 MLC SGF WELTS TRTLL6",
+              "aircraft": "jet"
+            }
+          ],
+          "KSLN": [
+            {
+              "route": "ARENZ LOAMY SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "ARENZ LOAMY BENKY6",
+              "aircraft": "jet"
+            }
+          ],
+          "KIRK": [
+            {
+              "route": "DRAMS SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "DRAMS BENKY6",
+              "aircraft": "jet"
+            }
+          ],
+          "KELP": [
+            {
+              "route": "LATVE3 CME J26 IRK SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "LATVE3 CME J26 IRK BENKY6",
+              "aircraft": "jet"
+            }
+          ],
+          "KMHK": [
+            {
+              "route": "AGENT J96 IRK SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "AGENT J96 IRK BENKY6",
+              "aircraft": "jet"
+            }
+          ],
+          "KABQ": [
+            {
               "route": "FLAVA GCK J96 IRK SHAIN2",
+              "aircraft": "jet"
+            },
+            {
+              "route": "FLAVA GCK J96 IRK BENKY6",
               "aircraft": "jet"
             }
           ],
@@ -513,22 +943,22 @@
           "DUFEE": {
             "cleared_altitude": 5000,
 
-            "waypoints": "KORD-27L/h090"
+            "waypoints": "KORD-27L/h090/@a2500+/h090/tc"
           },
           "EBAKE": {
             "cleared_altitude": 5000,
 
-            "waypoints": "KORD-27L/h070"
+            "waypoints": "KORD-27L/h093/@a2000+/h070/@a3000+/h070/tc"
           },
           "PMPKN,RAYNR": {
             "cleared_altitude": 5000,
 
-            "waypoints": "KORD-27L/h360"
+            "waypoints": "KORD-27L/h093/@a2000+/h360/@a3000+/h360/tc"
           },
           "MYKIE,NOONY,OLINN,SIMMN": {
             "cleared_altitude": 5000,
 
-            "waypoints": "KORD-27L/h320"
+            "waypoints": "KORD-27L/h093/@a2000+/h320/@a3000+/h320/tc"
           }
         },
         "9C": {
@@ -606,12 +1036,12 @@
           "ACITO,BACEN,CMSKY,DENNT,EARND": {
             "cleared_altitude": 5000,
             "aircraft": "heavy",
-            "waypoints": "KORD-10L/h273/@d2.0/h220/@a3000+/h220/tc"
+            "waypoints": "KORD-10L/h273/@a2000+/h220/@a3000+/h220/tc"
           },
           "MYKIE": {
             "cleared_altitude": 5000,
 
-            "waypoints": "KORD-10L/h273/@d2.0/h290/@a3000+/h290/tc"
+            "waypoints": "KORD-10L/h273/@a2000+/h290/@a3000+/h290/tc"
           },
           "NOONY,OLINN,SIMMN": {
             "cleared_altitude": 5000,
@@ -621,17 +1051,17 @@
           "PEKUE": {
             "cleared_altitude": 5000,
 
-            "waypoints": "KORD-10L/h273/@d2.0/h250/@a3000+/h250/tc"
+            "waypoints": "KORD-10L/h273/@a2000+/h250/@a3000+/h250/tc"
           },
           "MOBLE,DUFEE,EBAKE": {
             "cleared_altitude": 5000,
 
-            "waypoints": "KORD-10L/h273/@d2/h360/@d1.5/h040/tc"
+            "waypoints": "KORD-10L/h273/@a2000+/h360/@d1.5/h040/tc"
           },
           "PMPKN,RAYNR": {
             "cleared_altitude": 5000,
 
-            "waypoints": "KORD-10L/h273/@d2/h360/@a3000+/h360/tc"
+            "waypoints": "KORD-10L/h273/@a2000+/h360/@a3000+/h360/tc"
           }
         },
         "27L": {
@@ -4167,7 +4597,7 @@
         "MYKIE": "West",
         "NOONY": "West",
         "SIMMN": "West",
-        "OLINN": "West",
+        "OLINN": "Southwest",
         "PEKUE": "Southwest"
       },
       "tower_list": 1
@@ -7490,7 +7920,7 @@
           "star_feeds": ["BENKY6", "TRTLL6"],
           "scratchpad": "28C",
           "spawn": "BENKY",
-          "waypoint_actions": { "NEWRK": "ho", "NEWRK@.5": "d7000" }
+          "waypoint_actions": { "AHSTN": "ho", "NEWRK@.5": "d7000" }
         }
       ]
     },
@@ -8713,7 +9143,7 @@
           "star": "WYNDE3",
           "scratchpad": "28C",
           "spawn": "PAITN",
-          "waypoint_actions": { "WYNDE": "ho", "FIYER": "a9000/h170/d6000/tc" }
+          "waypoint_actions": { "PAITN@.3": "d9000", "WYNDE@.5": "ho/h180/d6000" }
         },
         {
           "aircraft": "nonheavy",
@@ -8920,7 +9350,7 @@
           "star": "WYNDE3",
           "scratchpad": "27R",
           "spawn": "PAITN",
-          "waypoint_actions": { "WYNDE": "ho", "FIYER": "a9000/s250", "FIYER@.6": "h180/d6000/tc" }
+          "waypoint_actions": { "FIYER": "a9000/s250/ho", "FIYER@.6": "h180/d6000/tc" }
         }
       ]
     },
@@ -9945,7 +10375,7 @@
           "star_feeds": ["MADII7", "FYTTE7"],
           "scratchpad": "27R",
           "spawn": "FYTTE",
-          "waypoint_actions": { "MADII": "ho/s250", "MADII@.5": "d7000/tc" }
+          "waypoint_actions": { "MADII@.5": "d7000/ho" }
         },
         {
           "aircraft": "heavy",
@@ -10012,7 +10442,7 @@
           "star_feeds": ["MADII7", "FYTTE7"],
           "scratchpad": "28C",
           "spawn": "FYTTE",
-          "waypoint_actions": { "MOTRR": "ho1X", "MADII": "ho/s250/d8000" }
+          "waypoint_actions": { "MOTRR": "ho1X", "MADII@.5": "ho", "SOOLU": "d8000/tc" }
         }
       ]
     },
@@ -11401,27 +11831,12 @@
               }
             ]
           },
-          "initial_altitude": 13000,
+          "initial_altitude": 19000,
           "initial_controller": "C32",
           "initial_speed": 280,
           "star": "VEECK5",
-          "runway_waypoints": {
-            "KORD": {
-              "9L": "PINKK VULCN KURKK BAMBB/h270",
-              "9C": "PINKK MONKZ JORJO POSSM/h270",
-              "9R": "PINKK MONKZ JORJO POSSM/h270",
-              "10L": "PINKK MONKZ JORJO POSSM/h270",
-              "10C": "PINKK MONKZ JORJO POSSM/h270",
-              "10R": "PINKK MONKZ JORJO POSSM/h270",
-              "27L": "PINKK MONKZ JORJO POSSM/h270",
-              "27C": "PINKK MONKZ JORJO POSSM/h270",
-              "27R": "PINKK MONKZ JORJO POSSM/h270",
-              "28L": "PINKK MONKZ JORJO POSSM/h270",
-              "28C": "PINKK MONKZ JORJO POSSM/h270",
-              "28R": "PINKK MONKZ JORJO POSSM/h270"
-            }
-          },
-          "waypoints": "VEECK/ho BOONE/a11000/s250 HANNI CLUSO KAYTO PINKK"
+          "spawn": "VEECK",
+          "waypoint_actions": { "VEECK": "ho", "BOONE": "a11000" }
         }
       ]
     },
@@ -11483,12 +11898,13 @@
           },
           "cruise_altitude": 35000,
           "expect_approach": "I8C",
-          "initial_altitude": 11000,
+          "initial_altitude": 19000,
           "initial_controller": "1E",
           "initial_speed": 250,
           "star": "VEECK5",
+          "spawn": "VEECK",
           "scratchpad": "28C",
-          "waypoints": "VEECK BOONE/a11000/d8000/ho HANNI CLUSO KAYTO/h020"
+          "waypoint_actions": { "BOONE": "a11000/ho", "BOONE@.5": "d8000/tc", "KAYTO": "h020" }
         }
       ]
     },
