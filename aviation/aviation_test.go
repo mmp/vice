@@ -1111,27 +1111,34 @@ func TestChartedSTARRoute(t *testing.T) {
 	}
 
 	// "is_star" defaults to true, which checks hand-written waypoints against
-	// the CIFP's STAR; false allows them to match it.
+	// the CIFP's STARs; false allows them to match one, named or not.
 	for _, tc := range []struct {
 		name   string
+		star   string
 		isSTAR *bool
-		want   bool // whether the charted route is reported
+		want   string // the error reported; none if empty
 	}{
-		{name: "unset", want: true},
-		{name: "true", isSTAR: new(true), want: true},
-		{name: "false", isSTAR: new(false)},
+		{name: "names the STAR, unset", star: "WEMAR1", want: "as the CIFP charts it"},
+		{name: "names the STAR, true", star: "WEMAR1", isSTAR: new(true), want: "as the CIFP charts it"},
+		{name: "names the STAR, false", star: "WEMAR1", isSTAR: new(false)},
+		{name: "names no STAR, unset", want: "follow the WEMAR1 STAR"},
+		{name: "names no STAR, true", isSTAR: new(true), want: "follow the WEMAR1 STAR"},
+		{name: "names no STAR, false", isSTAR: new(false)},
+		{name: "names another STAR, unset", star: "MIPP4", want: `"star" is MIPP4`},
+		{name: "names another STAR, true", star: "MIPP4", isSTAR: new(true), want: `"star" is MIPP4`},
+		{name: "names another STAR, false", star: "MIPP4", isSTAR: new(false)},
 	} {
 		var e util.ErrorLogger
-		ar := Arrival{STAR: "WEMAR1", IsSTAR: tc.isSTAR, Waypoints: route("WEMAR TOOLE/ho GARDY"),
+		ar := Arrival{STAR: tc.star, IsSTAR: tc.isSTAR, Waypoints: route("WEMAR TOOLE/ho GARDY"),
 			Airports: []ICAOAirportCode{"KTST"}, InitialController: "1T",
 			InitialAltitudes: []int{10000}, InitialSpeed: MakeIAS(250)}
 		ar.Finalize(loc, 45, 0, map[ICAOAirportCode]*Airport{"KTST": {}},
 			map[ControlPosition]*Controller{"1T": {Position: "1T"}}, func(string) bool { return true }, &e)
-		if reported := strings.Contains(e.String(), "as the CIFP charts it"); reported != tc.want {
-			t.Errorf("is_star %s: charted route reported %v, want %v: %s", tc.name, reported, tc.want, e.String())
+		if got := e.String(); e.HaveErrors() != (tc.want != "") || !strings.Contains(got, tc.want) {
+			t.Errorf("%s: got errors %q, want %q", tc.name, got, tc.want)
 		}
 		if ar.IsSTAR == nil {
-			t.Errorf("is_star %s: still nil after Finalize", tc.name)
+			t.Errorf("%s: IsSTAR still nil after Finalize", tc.name)
 		}
 	}
 }

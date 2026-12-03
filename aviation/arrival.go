@@ -910,7 +910,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 
 	// Which STAR the waypoints fly: one the arrival doesn't name it should,
 	// and one it does name should be the one they fly.
-	if !historicalManual {
+	if !historicalManual && *ar.IsSTAR {
 		star, run, namedRun := ar.followedSTAR(db)
 		switch {
 		case ar.STAR == "" && star != "":
