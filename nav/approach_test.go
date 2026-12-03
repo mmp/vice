@@ -3751,3 +3751,70 @@ func TestTurnDegrees(t *testing.T) {
 		t.Errorf("intent %+v, want a right turn that cancels nothing", intent)
 	}
 }
+
+// TestRunwayHeadingLeavesApproach checks that an aircraft cleared for an
+// approach that is told to fly runway heading leaves the approach for the
+// heading, however it was flying it, and that one that was not cleared
+// refuses.
+func TestRunwayHeadingLeavesApproach(t *testing.T) {
+	apg := LookupApproachGeometry(t, "KJFK", "I22L")
+	newFlight := func(t *testing.T) *FlightTest {
+		f := NewArrivalFlight(t, ArrivalConfig{
+			Waypoints:        apg.ThresholdOffset(14, 0).DMSString() + " LEFER ROSLY",
+			DepartureAirport: "KMCO",
+			ArrivalAirport:   "KJFK",
+			AircraftType:     "A320",
+			InitialAltitude:  3000,
+			InitialSpeed:     210,
+			AssignedAltitude: 3000,
+		})
+		f.ExpectApproach("I22L")
+		return f
+	}
+	runwayHeading := func(f *FlightTest) speech.CommandIntent {
+		return f.nav.FlyRunwayHeading("KJFK", "", f.simTime, 0)
+	}
+	want := math.TrueToMagnetic(apg.RunwayHeading, apg.MagneticVariation)
+
+	for _, tc := range []struct {
+		name    string
+		setUp   func(f *FlightTest)
+		cancels bool
+	}{
+		{"on the approach", func(f *FlightTest) {
+			f.ClearedApproach("I22L")
+			f.Step(20)
+		}, true},
+		{"intercepting from a heading", func(f *FlightTest) {
+			f.AssignHeading(250, av.TurnClosest)
+			f.Step(20)
+			f.ClearedApproach("I22L")
+		}, true},
+		{"at a fix", func(f *FlightTest) { assertNotUnable(t, f.AtFixCleared("ROSLY", "I22L", false)) }, true},
+		{"after the clearance is cancelled", func(f *FlightTest) {
+			f.ClearedApproach("I22L")
+			f.nav.CancelApproachClearance()
+		}, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := newFlight(t)
+			tc.setUp(f)
+			intent, ok := runwayHeading(f).(speech.HeadingIntent)
+			if !ok {
+				t.Fatalf("the pilot refused runway heading")
+			}
+			if intent.CancelsApproach != tc.cancels {
+				t.Errorf("readback cancels approach: %v, want %v", intent.CancelsApproach, tc.cancels)
+			}
+			if f.nav.Approach.EffectivelyCleared() {
+				t.Error("the clearance survived")
+			}
+			f.Step(120)
+			if d := math.HeadingDifference(f.nav.FlightState.Heading, want); d > 1 {
+				t.Errorf("flying heading %.0f, want %.0f", f.nav.FlightState.Heading, want)
+			}
+		})
+	}
+
+	t.Run("not cleared", func(t *testing.T) { AssertUnable(t, runwayHeading(newFlight(t))) })
+}

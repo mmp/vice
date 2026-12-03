@@ -116,6 +116,7 @@ func TestParseControlCommand(t *testing.T) {
 		// Headings and turns
 		{"H050", plainCommand, heading},
 		{"H", plainCommand, heading},
+		{"HRWY", plainCommand, unable}, // not departing or cleared for its approach
 		{"L130", plainCommand, heading},
 		{"R210", plainCommand, heading},
 		{"T10L", plainCommand, heading},
@@ -920,5 +921,84 @@ func TestAtAltitudeSpeedAndContact(t *testing.T) {
 	s.contactAtAltitude(ac)
 	if ac.ConditionalContact != nil {
 		t.Errorf("contact on reaching 4,000 outlived the altitude 4,500")
+	}
+}
+
+// TestRunwayHeading checks that a departure flies the heading of the runway
+// it departed until it is too far from its departure end, and that other
+// aircraft refuse.
+func TestRunwayHeading(t *testing.T) {
+	end, ok := av.LookupOppositeRunway(db.Lookups{}, "KJFK", "31L")
+	if !ok {
+		t.Fatal("no runway opposite KJFK 31L")
+	}
+	for _, tc := range []struct {
+		name   string
+		flight av.TypeOfFlight
+		runway av.RunwayID
+		nm     float32 // distance from the departure end
+		flown  bool
+	}{
+		{"departure", av.FlightTypeDeparture, "31L", 1, true},
+		{"runway variant", av.FlightTypeDeparture, "31L.All", 2.5, true},
+		{"too far", av.FlightTypeDeparture, "31L", 3.5, false},
+		{"arrival", av.FlightTypeArrival, "31L", 1, false},
+		{"unknown runway", av.FlightTypeDeparture, "", 1, false},
+	} {
+		s, callsign := newCommandTestSim(t)
+		ac := s.Aircraft[callsign]
+		ac.TypeOfFlight = tc.flight
+		ac.DepartureAirport, ac.DepartureRunway = "KJFK", tc.runway
+		ac.Nav.FlightState.MagneticVariation = 13
+		ac.Nav.FlightState.Position = math.Offset2LL(end.Start, 301, tc.nm)
+
+		intent, err := s.runOneControlCommand(E2ETCW(), callsign, "HRWY", 0)
+		if err != nil {
+			t.Fatalf("%s: %v", tc.name, err)
+		}
+		hdg, ok := ac.Nav.AssignedHeading()
+		if ok != tc.flown {
+			t.Errorf("%s: assigned heading %v, want %v (%+v)", tc.name, ok, tc.flown, intent)
+		}
+		if tc.flown && math.HeadingDifference(hdg, 314) > 2 {
+			t.Errorf("%s: heading %v, want about 314", tc.name, hdg)
+		}
+		rt := speech.RenderIntents([]speech.CommandIntent{intent}, s.textRand)
+		rd, err := rt.Render(s.textRand)
+		if err != nil {
+			t.Fatalf("%s: %v", tc.name, err)
+		}
+		want := "not departing a runway"
+		if tc.flown {
+			want = "runway heading"
+		}
+		if !strings.Contains(strings.ToLower(rd.Written), want) {
+			t.Errorf("%s: readback %q, want %q", tc.name, rd.Written, want)
+		}
+	}
+}
+
+// TestRunwayHeadingAfterGoAround checks that an aircraft that went around
+// flies the heading of the runway it was landing on while it is still near it.
+func TestRunwayHeadingAfterGoAround(t *testing.T) {
+	end, ok := av.LookupOppositeRunway(db.Lookups{}, "KJFK", "22L")
+	if !ok {
+		t.Fatal("no runway opposite KJFK 22L")
+	}
+	for nm, flown := range map[float32]bool{1: true, 3.5: false} {
+		s, callsign := newCommandTestSim(t)
+		ac := s.Aircraft[callsign]
+		ac.TypeOfFlight = av.FlightTypeArrival
+		ac.ArrivalAirport = "KJFK"
+		s.goAround(ac)
+		ac.Nav.FlightState.Position = math.Offset2LL(end.Start, 211, nm)
+
+		res := s.RunControlCommands(E2ETCW(), callsign, "HRWY A30", 0, 0, "", false)
+		if res.Error != nil {
+			t.Fatal(res.Error)
+		}
+		if _, ok := ac.Nav.AssignedHeading(); ok != flown {
+			t.Errorf("%.1f nm: assigned heading %v, want %v (%s)", nm, ok, flown, res.ReadbackSpokenText)
+		}
 	}
 }

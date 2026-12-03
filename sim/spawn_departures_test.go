@@ -341,7 +341,7 @@ func TestMakeDepartureAircraftPreservesRand(t *testing.T) {
 		area,
 		{Fix: "KBOS", Location: r.Threshold},
 	}
-	if err := ac.InitializeVFRDeparture(nil, wps, nav.BriefPilotDelays, false,
+	if err := ac.InitializeVFRDeparture(nil, "33L", wps, nav.BriefPilotDelays, false,
 		math.NMPerLongitudeAt(r.Threshold), 0, nil, now, rand.New(1), nil); err != nil {
 		t.Fatal(err)
 	}

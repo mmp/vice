@@ -554,6 +554,30 @@ func TestBasicHeadingCommands(t *testing.T) {
 			expected: "UAL789 H",
 		},
 		{
+			name:       "fly runway heading",
+			transcript: "United 789 radar contact fly runway heading climb and maintain five thousand",
+			aircraft: map[string]Aircraft{
+				"United 789": {Callsign: "UAL789", State: "departure"},
+			},
+			expected: "UAL789 HRWY C50",
+		},
+		{
+			name:       "maintain runway heading",
+			transcript: "United 789 maintain runway heading",
+			aircraft: map[string]Aircraft{
+				"United 789": {Callsign: "UAL789", State: "departure"},
+			},
+			expected: "UAL789 HRWY",
+		},
+		{
+			name:       "runway and a heading",
+			transcript: "United 789 fly runway heading zero four zero",
+			aircraft: map[string]Aircraft{
+				"United 789": {Callsign: "UAL789", State: "departure"},
+			},
+			expected: "UAL789 H040",
+		},
+		{
 			name:       "turn degrees left",
 			transcript: "Southwest 333 turn twenty degrees left",
 			aircraft: map[string]Aircraft{

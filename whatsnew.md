@@ -9,6 +9,7 @@
     - "Maintain (altitude) until (fix), then descend and maintain (altitude)"
     - "After (fix), proceed direct (fix)" (`DCAMRN/DROSLY`)
     - "Descend at pilot's discretion" (`D60/PD`, `D240/PD280`)
+    - "Fly runway heading" (`HRWY`)
     - "Reduce speed twenty knots" (`S-20`, `S+10`)
     - "Resume published speed" (`SPUB`)
   - VFR

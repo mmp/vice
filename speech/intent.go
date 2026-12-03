@@ -499,6 +499,7 @@ const (
 	HeadingTurnLeft
 	HeadingTurnRight
 	HeadingPresent
+	HeadingRunway
 )
 
 type HeadingTurn int
@@ -558,6 +559,8 @@ func (h HeadingIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 		rt.Add("[turn {num} degrees right|{num} to the right|{num} right]", h.Degrees)
 	case HeadingPresent:
 		rt.Add("[fly present heading|present heading]")
+	case HeadingRunway:
+		rt.Add("[fly runway heading|runway heading]")
 	}
 
 	if h.CancelsApproach {

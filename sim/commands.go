@@ -55,6 +55,7 @@ type HeadingArgs struct {
 	ADSBCallsign   av.ADSBCallsign
 	Heading        int
 	Present        bool
+	Runway         bool
 	LeftDegrees    int
 	RightDegrees   int
 	Turn           av.TurnDirection
@@ -67,6 +68,8 @@ func (s *Sim) AssignHeading(hdg *HeadingArgs) (speech.CommandIntent, error) {
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			if hdg.Present {
 				return ac.FlyPresentHeading(s.State.SimTime, hdg.DelayReduction)
+			} else if hdg.Runway {
+				return ac.FlyRunwayHeading(s.State.SimTime, hdg.DelayReduction)
 			} else if hdg.ToJoin {
 				return ac.AssignHeadingToJoin(hdg.Heading, hdg.Turn, s.State.SimTime, hdg.DelayReduction)
 			} else if hdg.LeftDegrees != 0 {

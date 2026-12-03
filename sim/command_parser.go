@@ -1215,6 +1215,13 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 				Present:        true,
 				DelayReduction: delayReduction,
 			})
+		} else if command == "HRWY" {
+			return s.AssignHeading(&HeadingArgs{
+				TCW:            tcw,
+				ADSBCallsign:   callsign,
+				Runway:         true,
+				DelayReduction: delayReduction,
+			})
 		} else if hdg, fix, turn, ok := parseWhenAbleDirect(command[1:]); ok {
 			return s.DirectFixWhenAble(tcw, callsign, hdg, av.TurnClosest, fix, turn, delayReduction)
 		} else if hdg, toJoin, err := parseHeading(command[1:]); err == nil {

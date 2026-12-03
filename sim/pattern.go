@@ -299,7 +299,7 @@ func (s *Sim) spawnPatternAircraft() {
 		wps := generatePatternLap(rwy, opp, faaAP.Elevation, patternCeiling,
 			patternScale(db.DB.AircraftPerformance[ac.AircraftType]), s.State.MagneticVariation)
 
-		err := ac.InitializeVFRDeparture(ap, wps, s.PilotDelays, false, s.State.NmPerLongitude,
+		err := ac.InitializeVFRDeparture(ap, av.RunwayID(rwy.Id), wps, s.PilotDelays, false, s.State.NmPerLongitude,
 			s.State.MagneticVariation, s.wxModel, now, s.Rand, s.lg)
 		if err != nil {
 			s.lg.Warn("failed to initialize pattern aircraft", slog.Any("error", err))

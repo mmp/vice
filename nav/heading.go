@@ -242,6 +242,48 @@ func (nav *Nav) FlyPresentHeading(simTime Time, delayReduction time.Duration) sp
 	}
 }
 
+// maxRunwayHeadingDistance is how far an aircraft that departed or went
+// around can be from the departure end of its runway, in nm, and still be
+// told to fly runway heading.
+const maxRunwayHeadingDistance = 3
+
+// FlyRunwayHeading has the aircraft fly its runway's heading: that of the
+// approach it was cleared for, which it leaves, or else of the given runway,
+// which it departed or went around from and is still near.
+func (nav *Nav) FlyRunwayHeading(airport av.ICAOAirportCode, runway string, simTime Time,
+	delayReduction time.Duration) speech.CommandIntent {
+	defer nav.record("FlyRunwayHeading", airport, runway, simTime, delayReduction)()
+	fs := &nav.FlightState
+	onApproach := nav.Approach.Assigned != nil && nav.Approach.HasBeenCleared
+	if onApproach {
+		airport, runway = av.ICAOAirportCode(fs.ArrivalAirport.Fix), nav.Approach.Assigned.Runway
+	}
+	rwy, ok := nav.lookup().Runway(airport, runway)
+	opp, oppOk := nav.lookup().OppositeRunway(airport, runway)
+	if !ok || !oppOk || (!onApproach && math.NMDistance2LL(fs.Position, opp.Start) > maxRunwayHeadingDistance) {
+		return speech.MakeUnableIntent("unable. We're not departing a runway")
+	}
+
+	course := math.TrueToMagnetic(math.Heading2LL(rwy.Start, opp.Start), fs.MagneticVariation)
+	hdg := math.MagneticHeading(math.Round(float32(course)))
+	if hdg == 0 {
+		hdg = 360
+	}
+	cancelHold := nav.Heading.Hold != nil
+	cancelsApproach := nav.assignHeading(hdg, av.TurnClosest, simTime, delayReduction)
+	if nav.Approach.EffectivelyCleared() {
+		// Unlike other headings, this is never one to intercept from.
+		nav.leaveApproach()
+		cancelsApproach = true
+	}
+	return speech.HeadingIntent{
+		Heading:         hdg,
+		Type:            speech.HeadingRunway,
+		CancelHold:      cancelHold,
+		CancelsApproach: cancelsApproach,
+	}
+}
+
 // enqueueHeading enqueues the given heading assignment to be followed a
 // few seconds in the future. It should only be called for heading changes
 // due to controller instructions to the pilot and never in cases where the

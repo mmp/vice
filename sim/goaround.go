@@ -44,6 +44,7 @@ func (s *Sim) goAround(ac *Aircraft) {
 	}
 
 	ac.WentAround = true
+	ac.GoAroundRunway = runway
 	ac.GotContactTower = false
 	ac.AskedAboutTowerSwitch = false
 	ac.SpacingGoAroundDeclined = false

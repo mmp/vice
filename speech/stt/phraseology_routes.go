@@ -33,6 +33,7 @@ func (p *phraseology) defineHeadingRules() {
 	p.command("[fly] present heading", present).in(categoryHeading)
 	p.command("maintain|continue present|current heading", present).in(categoryHeading)
 	p.command("fly present", present).in(categoryHeading)
+	p.command("[fly|flying|maintain|continue] [on] [the] runway heading", func(captured) string { return "HRWY" }).in(categoryHeading)
 	p.command("say heading", func(captured) string { return "SH" })
 
 	// A turn by a number of degrees, rounded to the fives controllers use.

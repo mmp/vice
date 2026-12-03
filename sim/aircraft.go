@@ -78,8 +78,9 @@ type Aircraft struct {
 	trace *navtrace.Writer
 
 	// Departure-related state
-	SID  string
-	Exit av.ExitID
+	SID             string
+	Exit            av.ExitID
+	DepartureRunway av.RunwayID
 
 	// Arrival-related state
 	// ArrivalFlow and ArrivalIndex give the scenario arrival the aircraft
@@ -116,6 +117,8 @@ type Aircraft struct {
 	SpacingGoAroundDeclined bool
 	// Set when going around on runway heading (vs a specific assigned heading).
 	GoAroundOnRunwayHeading bool
+	// The runway of the last approach the aircraft went around from, if any.
+	GoAroundRunway string
 	// Set when the aircraft has gone around; prevents the arrival drop
 	// filter from dropping its flight plan.
 	WentAround bool
@@ -630,6 +633,16 @@ func (ac *Aircraft) FlyPresentHeading(simTime Time, delayReduction time.Duration
 	return ac.Nav.FlyPresentHeading(simTime.NavTime(), delayReduction)
 }
 
+// FlyRunwayHeading has the aircraft fly the heading of the runway of the
+// approach it was cleared for or of the one it departed or went around from.
+func (ac *Aircraft) FlyRunwayHeading(simTime Time, delayReduction time.Duration) speech.CommandIntent {
+	airport, runway := ac.ArrivalAirport, ac.GoAroundRunway
+	if ac.IsDeparture() {
+		airport, runway = ac.DepartureAirport, ac.DepartureRunway.Base()
+	}
+	return ac.Nav.FlyRunwayHeading(airport, runway, simTime.NavTime(), delayReduction)
+}
+
 func (ac *Aircraft) ExpectDirect(fix string) speech.CommandIntent {
 	return ac.Nav.ExpectDirect(strings.ToUpper(fix))
 }
@@ -934,13 +947,14 @@ func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, cruise Cr
 	return nil
 }
 
-func (ac *Aircraft) InitializeDeparture(ap *av.Airport, departureAirport av.ICAOAirportCode, dep *av.Departure,
-	exitRoute av.ExitRoute, cruise CruiseLimits, delays nav.PilotDelays, nmPerLongitude float32,
+func (ac *Aircraft) InitializeDeparture(ap *av.Airport, departureAirport av.ICAOAirportCode,
+	runway av.RunwayID, dep *av.Departure, exitRoute av.ExitRoute, cruise CruiseLimits, delays nav.PilotDelays, nmPerLongitude float32,
 	magneticVariation float32, model *wx.Model, simTime Time, r *rand.Rand, lg *log.Logger) error {
 	wp := av.SpliceRoutes(exitRoute.Waypoints, dep.Waypoints)
 	wp = util.FilterSliceInPlace(wp, func(wp av.Waypoint) bool { return !wp.Location.IsZero() })
 
 	ac.SID = exitRoute.SID
+	ac.DepartureRunway = runway
 
 	perf, ok := db.DB.AircraftPerformance[ac.AircraftType]
 	if !ok {
@@ -972,7 +986,7 @@ func (ac *Aircraft) InitializeDeparture(ap *av.Airport, departureAirport av.ICAO
 	return nil
 }
 
-func (ac *Aircraft) InitializeVFRDeparture(ap *av.Airport, wps av.WaypointArray, delays nav.PilotDelays,
+func (ac *Aircraft) InitializeVFRDeparture(ap *av.Airport, runway av.RunwayID, wps av.WaypointArray, delays nav.PilotDelays,
 	randomizeAltitudeRange bool, nmPerLongitude float32, magneticVariation float32, model *wx.Model,
 	simTime Time, r *rand.Rand, lg *log.Logger) error {
 	perf, ok := db.DB.AircraftPerformance[ac.AircraftType]
@@ -982,6 +996,7 @@ func (ac *Aircraft) InitializeVFRDeparture(ap *av.Airport, wps av.WaypointArray,
 	}
 
 	ac.TypeOfFlight = av.FlightTypeDeparture
+	ac.DepartureRunway = runway
 
 	nav := nav.MakeDepartureNav(ac.ADSBCallsign, ac.DepartureAirport, ac.ArrivalAirport, ac.CruiseAltitude,
 		perf, delays, 0 /* assigned alt */, ac.CruiseAltitude /* cleared alt */, wps,

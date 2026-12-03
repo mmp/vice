@@ -454,6 +454,8 @@ func uiToggleShowKeyboardWindow() {
 var primaryAcCommands = [][3]string{
 	{"*H_hdg", `"Fly heading _hdg_." If no heading is given, "fly present heading".`,
 		"*H050*, *H*"},
+	{"*HRWY*", `"Fly runway heading". For an aircraft that was cleared for an approach, or one
+within 3 miles of the end of the runway that it departed or went around from.`, "*HRWY*"},
 	{"*D_fix", `"Proceed direct _fix_".`, "*DWAVEY*"},
 	{"*LD_fix", `"Proceed left direct _fix_".`, "*LDHAYES*"},
 	{"*RD_fix", `"Proceed right direct _fix_".`, "*RDHAYES*"},

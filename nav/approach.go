@@ -29,7 +29,9 @@ type Approach struct {
 	// The clearance. Abandoned is set when the approach fell through, by an
 	// intercept the aircraft couldn't make or a clearance the controller
 	// cancelled; the aircraft keeps its speed as if it were still on it.
+	// HasBeenCleared stays set when the aircraft loses the clearance.
 	Cleared         bool
+	HasBeenCleared  bool
 	StandbyApproach bool // suppress repeated approach clearance requests
 	NoPT            bool
 	Abandoned       bool
@@ -509,6 +511,7 @@ func (nav *Nav) applyClearedApproachState() (cancelHold bool) {
 		cancelHold = true
 	}
 	nav.Approach.Cleared = true
+	nav.Approach.HasBeenCleared = true
 	nav.Approach.AtFixClearedRoute = nil
 	nav.Approach.StandbyApproach = false
 	nav.Approach.Abandoned = false
@@ -613,6 +616,7 @@ func (nav *Nav) AtFixCleared(fix, id string, straightIn bool) speech.CommandInte
 	}
 
 	nav.Approach.AtFixClearedRoute = route[idx:].Clone()
+	nav.Approach.HasBeenCleared = true
 	if straightIn && len(nav.Approach.AtFixClearedRoute) > 0 {
 		nav.Approach.AtFixClearedRoute[0].SetNoPT(true)
 	}

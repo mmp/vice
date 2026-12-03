@@ -1098,6 +1098,7 @@ func generateOneAircraftCommand(r *rand.Rand, ctx *GeneratorContext) string {
 
 		// Heading
 		{2, func(r *rand.Rand, ctx *GeneratorContext) string { return "H" }}, // present heading
+		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return "HRWY" }},
 		{3, func(r *rand.Rand, ctx *GeneratorContext) string { return fmt.Sprintf("H%03d", r.IntRange(1, 360)) }},
 		{2, func(r *rand.Rand, ctx *GeneratorContext) string { return fmt.Sprintf("L%03d", r.IntRange(1, 360)) }},
 		{3, func(r *rand.Rand, ctx *GeneratorContext) string { return fmt.Sprintf("R%03d", r.IntRange(1, 360)) }},
