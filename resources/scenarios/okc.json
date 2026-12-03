@@ -909,14 +909,14 @@
     "CAMET3": {
       "arrivals": [
         {
-          "waypoints": "SCUFF/ho CAMET/a10000-15000/s250 DAWKS",
+          "waypoints": "SCUFF/dvs/ho CAMET/a10000-15000/s250 DAWKS",
           "runway_waypoints": {
             "KOKC": {
               "13": "DAWKS WABUT/a4000/s210",
               "17L": "DAWKS FLAPP/a5000/s210",
               "17R": "DAWKS FLAPP/a5000/s210",
-              "35L": "DAWKS TERNE/a8000+ ADWOW/a7000+/s220 QWAKE/a6000/s210 NICOM/flyover/h176",
-              "35R": "DAWKS TERNE/a8000+ ADWOW/a7000+/s220 QWAKE/a6000/s210 NICOM/flyover/h176"
+              "35L": "DAWKS TERNE/a8000+ ADWOW/a7000+/s220 QWAKE/a6000/s210 NICOM/flyover/t176",
+              "35R": "DAWKS TERNE/a8000+ ADWOW/a7000+/s220 QWAKE/a6000/s210 NICOM/flyover/t176"
             }
           },
           "star": "CAMET3",
@@ -964,8 +964,15 @@
     "GHOST3": {
       "arrivals": [
         {
-          "spawn": "BROMA",
-          "waypoint_actions": { "BROMA": "ho", "ADWOW": "h356" },
+          "waypoints": "BROMA/dvs/ho GHOST/a10000-15000/s250 CCASH",
+          "runway_waypoints": {
+            "KOKC": {
+              "17L": "CCASH DIGHT/a8000+ WALLS/a7000+ WWILL/a6000/s210 ADWOW/flyover/t356",
+              "17R": "CCASH DIGHT/a8000+ WALLS/a7000+ WWILL/a6000/s210 ADWOW/flyover/t356",
+              "35L": "CCASH ODOUR/a6000+ LEVEE/a4000/s210",
+              "35R": "CCASH ODOUR/a6000+ LEVEE/a4000/s210"
+            }
+          },
           "star": "GHOST3",
           "initial_controller": "C35",
           "initial_altitude": 14000,
@@ -1014,8 +1021,15 @@
     "MURAH3": {
       "arrivals": [
         {
-          "spawn": "FEDRL",
-          "waypoint_actions": { "FEDRL": "ho", "HALTO": "h176" },
+          "waypoints": "FEDRL/dvs/ho MURAH/a11000-17000/s280 JASKA/a9000+/s250",
+          "runway_waypoints": {
+            "KOKC": {
+              "17L": "JASKA/a9000+/s250 BECTA/a6000+ GOLFS/a4000/s210",
+              "17R": "JASKA/a9000+/s250 BECTA/a6000+ ROHAA/a4000/s210",
+              "35L": "JASKA/a9000+/s250 BOSHY/a9000+ HEDIK/a8000+ MOVIE/a7000+/s220 IMAGE/a6000/s210 HALTO/flyover/t176",
+              "35R": "JASKA/a9000+/s250 BOSHY/a9000+ HEDIK/a8000+ MOVIE/a7000+/s220 IMAGE/a6000/s210 HALTO/flyover/t176"
+            }
+          },
           "star": "MURAH3",
           "initial_controller": "K62",
           "initial_altitude": 14000,
@@ -1064,8 +1078,15 @@
     "TSDEL3": {
       "arrivals": [
         {
-          "spawn": "FIGET",
-          "waypoint_actions": { "FIGET": "ho", "ISAKE": "h356" },
+          "waypoints": "FIGET/dvs/ho TSDEL/a10000-15000/s250 WAYMN",
+          "runway_waypoints": {
+            "KOKC": {
+              "17L": "WAYMN BAISS/a8000+ DIGSE/a7000+/s220 PALMR/a6000/s210 ISAKE/flyover/t356",
+              "17R": "WAYMN BAISS/a8000+ DIGSE/a7000+/s220 PALMR/a6000/s210 ISAKE/flyover/t356",
+              "35L": "WAYMN YUKKY/a9000- NUTRE/a4000/s210",
+              "35R": "WAYMN YUKKY/a9000- CROPE/a4000/s210"
+            }
+          },
           "star": "TSDEL3",
           "initial_controller": "C53",
           "initial_altitude": 15000,
@@ -1124,9 +1145,9 @@
     "YUCKS3": {
       "arrivals": [
         {
-          "spawn": "FOYER",
-          "waypoint_actions": { "FOYER": "ho", "ADWOW": "h356" },
           "star": "YUCKS3",
+          "spawn": "FOYER",
+          "waypoint_actions": { "FOYER": "ho/dvs", "ADWOW": "t356" },
           "initial_controller": "C35",
           "initial_altitude": 15000,
           "initial_speed": 280,
@@ -1151,7 +1172,7 @@
           "initial_altitude": 14000,
           "initial_speed": 280,
           "expect_approach": null,
-          "waypoints": "DIMPL/a11000-17000/s280/ho RIFFL/a10000-15000/s250 FAKEY AACES/a6000+",
+          "waypoints": "DIMPL/a11000-17000/s280/ho RIFFL/a10000-15000/s250 FAKEY AACES/a6000",
           "airlines": {
             "KOKC": [
               {
