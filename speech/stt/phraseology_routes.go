@@ -550,6 +550,15 @@ func (p *phraseology) defineRadioRules() {
 	})
 	p.command("go ahead", func(captured) string { return "GA" })
 	p.command("say request", func(captured) string { return "GA" })
+	sayType := func(c captured) string {
+		if !c.said("type", "kind") {
+			return ""
+		}
+		return "SAC"
+	}
+	p.command("say [your] [aircraft] type [of] [aircraft]", sayType)
+	p.command("what type|kind [of] aircraft are you", sayType)
+	p.command("what is your [aircraft] type", sayType)
 	p.command("approved", func(captured) string { return approvedMarker })
 	// The altitudes of 14 CFR 91.159 for the direction of flight, which a
 	// VFR aircraft cruises at unless assigned another (7110.65 7-7-5).

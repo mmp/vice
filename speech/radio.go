@@ -14,6 +14,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/rand"
@@ -275,6 +276,7 @@ var (
 	phraseFormats map[string]SnippetFormatter = map[string]SnippetFormatter{
 		"actrl":    &ControllerSnippetFormatter{From: "Departure", To: "Approach"},
 		"actype":   &AircraftTypeSnippetFormatter{},
+		"anactype": &AircraftTypeSnippetFormatter{Article: true},
 		"airport":  &AirportSnippetFormatter{},
 		"airway":   &AirwaySnippetFormatter{},
 		"airspeed": &AirspeedSnippetFormatter{},
@@ -1752,26 +1754,55 @@ func (BeaconCodeSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) 
 ///////////////////////////////////////////////////////////////////////////
 // AircraftTypeSnippetFormatter
 
-type AircraftTypeSnippetFormatter struct{}
+// AircraftTypeSnippetFormatter gives the name of an aircraft type, after "a"
+// or "an" if Article is set.
+type AircraftTypeSnippetFormatter struct {
+	Article bool
+}
 
-func (AircraftTypeSnippetFormatter) Written(arg any) (string, error) {
+func (a AircraftTypeSnippetFormatter) Written(arg any) (string, error) {
 	ac, err := stringArg(arg)
 	if err != nil {
 		return "", err
 	}
-	return db.DB.AircraftTypeAliases[ac] + "(" + ac + ")", nil
+	return a.withArticle(db.DB.AircraftTypeAliases[ac] + " (" + ac + ")"), nil
 }
 
-func (AircraftTypeSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) {
+func (a AircraftTypeSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) {
 	ac, err := stringArg(arg)
 	if err != nil {
 		return "", err
 	}
 	if say, ok := db.DB.Say.ACTypes[ac]; ok && len(say) > 0 {
 		s, _ := rand.SampleSeq(r, slices.Values(say))
-		return s, nil
+		return a.withArticle(s), nil
 	}
-	return db.DB.AircraftTypeAliases[ac], nil
+	return a.withArticle(db.DB.AircraftTypeAliases[ac]), nil
+}
+
+func (a AircraftTypeSnippetFormatter) withArticle(name string) string {
+	if !a.Article {
+		return name
+	}
+	return indefiniteArticle(name) + " " + name
+}
+
+// indefiniteArticle returns the article that goes before the name, "a" or
+// "an". A name that starts with letters that are said one by one, like "R-V
+// ten", takes the article of its first letter's name.
+func indefiniteArticle(name string) string {
+	word := name
+	if i := strings.IndexFunc(name, func(ch rune) bool { return !unicode.IsLetter(ch) }); i >= 0 {
+		word = name[:i]
+	}
+	vowels := "AEIOaeio"
+	if strings.ToUpper(word) == word {
+		vowels = "AEFHILMNORSX"
+	}
+	if word != "" && strings.Contains(vowels, word[:1]) {
+		return "an"
+	}
+	return "a"
 }
 
 ///////////////////////////////////////////////////////////////////////////

@@ -34,6 +34,7 @@
     - "Say approach request" (`SAYAPP`) and "report established" (`REPEST`)
   - Misc
     - "Last aircraft, say callsign again" (`CALLSIGN`)
+    - "Say aircraft type" (`SAC`)
     - "Are you with me?" (`UP`)
 - ERAM
  - `Ctrl-B` resets the brightness settings

@@ -365,3 +365,31 @@ func TestApproachTelephony(t *testing.T) {
 		}
 	}
 }
+
+// TestAircraftTypeArticle checks that the article before each way to say or
+// write an aircraft type suits how it is said.
+func TestAircraftTypeArticle(t *testing.T) {
+	for name, want := range map[string]string{
+		"skyhawk":               "a",
+		"king air ninety":       "a",
+		"B E thirty-six":        "a",
+		"T-B-M":                 "a",
+		"Boeing 737-800":        "a",
+		"CRJ 900":               "a",
+		"PC 12":                 "a",
+		"Honda-jet":             "a",
+		"Airbus A320":           "an",
+		"aerostar":              "an",
+		"Embraer 175":           "an",
+		"R-V ten":               "an",
+		"S-R 22":                "an",
+		"M 20":                  "an",
+		"I-A-I westwind":        "an",
+		"E-R-J one thirty-five": "an",
+		"MD 500":                "an",
+	} {
+		if got := indefiniteArticle(name); got != want {
+			t.Errorf("%q: got %q, want %q", name, got, want)
+		}
+	}
+}

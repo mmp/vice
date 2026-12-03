@@ -1412,6 +1412,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.SayHeading(tcw, callsign)
 		} else if command == "SA" {
 			return s.SayAltitude(tcw, callsign)
+		} else if command == "SAC" {
+			return s.SayAircraftType(tcw, callsign)
 		} else if command == "SAYAPP" {
 			return s.SayApproachRequest(tcw, callsign)
 		} else if command == "SAYAGAIN/CALLSIGN" {

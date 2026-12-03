@@ -1225,6 +1225,15 @@ func (SayCallsignIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	rt.Add("[that was|this is|it's]")
 }
 
+// AircraftTypeIntent is a pilot's answer to "say aircraft type".
+type AircraftTypeIntent struct {
+	AircraftType string
+}
+
+func (a AircraftTypeIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	rt.Add("[we're {anactype}|{actype}]", a.AircraftType)
+}
+
 // ApproachRequestIntent is a pilot's answer to "say approach request":
 // the full name of the approach they would like, or "" if they have no
 // preference.

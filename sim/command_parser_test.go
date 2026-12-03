@@ -274,6 +274,7 @@ func TestParseControlCommand(t *testing.T) {
 		{"I", plainCommand, approach},
 		{"CAC", plainCommand, unable},
 		{"SAYAPP", plainCommand, unable},
+		{"SAC", plainCommand, "speech.AircraftTypeIntent"},
 		{"REPEST", plainCommand, unable},
 
 		// Frequency changes
@@ -367,7 +368,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"ERSTAR/",
 		"VFR/", "VFR/AX", "VFR/A45+", "VFR/A0", "VFR/A-45", "VFRX", "POCX", "P",
 		"UPX", "U", "ROGERX",
-		"REPESTX", "SAYAPPX",
+		"REPESTX", "SAYAPPX", "SACX",
 		"H120/D", "H120/DA", "L120/D", "R120/RD",
 		"LV", "LV50", "LV50/", "LV/H090", "LV0/H090", "LV601/H090", "LV-50/H090", "LVX/H090",
 		"LV50/X", "LV50/HX", "LV50/DAB", "LV50/T0L", "LV50/TL", "LV50/L0D", "LV50/H090/J",
@@ -570,6 +571,27 @@ func TestAnswerRadioCheck(t *testing.T) {
 	res = s.RunControlCommands(E2ETCW(), callsign, "UP", 0, 0, "", false)
 	if got := strings.ToLower(res.ReadbackSpokenText); res.Error != nil || got != "american one 23." {
 		t.Errorf("answered %q (%v), want just the callsign", got, res.Error)
+	}
+}
+
+// TestSayAircraftType checks that a pilot says the type of aircraft they are
+// flying.
+func TestSayAircraftType(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	s.Aircraft[callsign].AircraftType = "C172"
+	said := make(map[string]bool)
+	for range 100 {
+		res := s.RunControlCommands(E2ETCW(), callsign, "SAC", 0, 0, "", false)
+		if res.Error != nil {
+			t.Fatal(res.Error)
+		}
+		answer, _, _ := strings.Cut(res.ReadbackSpokenText, ",")
+		said[strings.ToLower(answer)] = true
+	}
+	want := map[string]bool{"we're a skyhawk": true, "skyhawk": true,
+		"we're a cessna one seventy-two": true, "cessna one seventy-two": true}
+	if !maps.Equal(said, want) {
+		t.Errorf("said %v, want %v", said, want)
 	}
 }
 

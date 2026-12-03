@@ -944,6 +944,14 @@ func (s *Sim) SayCallsign(tcw TCW, callsign av.ADSBCallsign) (speech.CommandInte
 		})
 }
 
+// SayAircraftType has the pilot say what type of aircraft they are flying.
+func (s *Sim) SayAircraftType(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return speech.AircraftTypeIntent{AircraftType: ac.AircraftType}
+		})
+}
+
 func (s *Sim) Acknowledge(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {

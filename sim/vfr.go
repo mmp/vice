@@ -273,7 +273,7 @@ func relativePosition(p, ref math.Point2LL) string {
 }
 
 func (s *Sim) generateFlightFollowingMessage(ac *Aircraft, r *rand.Rand) *speech.RadioTransmission {
-	rt := speech.MakeContactTransmission("[we're a|] {actype}", ac.AircraftType)
+	rt := speech.MakeContactTransmission("[we're {anactype}|{actype}]", ac.AircraftType)
 
 	ref := s.vfrPositionReference(ac)
 	dist := math.NMDistance2LL(ac.Position(), ref.Location)
