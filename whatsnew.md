@@ -2,6 +2,7 @@
 - Fixed push-to-talk recordings that cut off the last word
 - Fixed bug with "resume the STAR" after a direct to one of its fixes
 - Pilots act faster on traffic alerts that say "immediately"
+- Various improvements to center holding arrivals (can cancel handoffs, etc.)
 - Greatly expanded the set of supported control instructions:
   - Routing
     - "(fly heading), when able, direct (fix)" (`L120/DWAVEY`)
@@ -33,8 +34,9 @@
   - Misc
     - "Last aircraft, say callsign again" (`CALLSIGN`)
     - "Are you with me?" (`UP`)
-- ERAM: `Ctrl-B` resets the brightness settings
-- ERAM: "Lock display" setting disables panning and zooming
-- Center can hold arrivals whose handoff it already offered
-- Scenarios can set an arrival's holding fix with "holding_fix"
+- ERAM
+ - `Ctrl-B` resets the brightness settings
+  - "Lock display" setting disables panning and zooming
+- Facility engineering
+  - Scenarios can set an arrival's holding fix with "holding_fix"
 
