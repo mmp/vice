@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/sim"
 )
 
@@ -464,6 +465,65 @@ func TestFixNames(t *testing.T) {
 				t.Errorf("%q: got %q, want %q", tt.words, got, tt.expected)
 			}
 		})
+	}
+}
+
+// TestLikelyFix checks the fix that the prior gives for words that tell
+// too little by sound.
+func TestLikelyFix(t *testing.T) {
+	// north returns the point nm nautical miles north of the aircraft.
+	at := math.Point2LL{-80, 35}
+	north := func(nm float32) math.Point2LL { return math.Point2LL{at[0], at[1] + nm/60} }
+	fixes := map[string]string{"Fiton": "FITON", "Mrpit": "MRPIT", "Hookz": "HOOKZ", "Carwn": "CARWN"}
+
+	// A departure on the heading leg of its SID, with FITON first on its
+	// route and near.
+	leg := Aircraft{State: stateDeparture, Altitude: 3000, HeadingLeg: true, Position: at, Fixes: fixes,
+		RouteWaypoints: []Waypoint{{Fix: "FITON", Location: north(12)}, {Fix: "MRPIT", Location: north(40)},
+			{Fix: "HOOKZ", Location: north(90)}, {Fix: "CARWN", Location: north(200)}}}
+	// The same aircraft with no position or route in its context.
+	bare := Aircraft{State: stateDeparture, Altitude: 3000, Fixes: fixes}
+	// One that flies its route, with FITON last on it and far.
+	far := leg
+	far.HeadingLeg = false
+	far.RouteWaypoints = []Waypoint{{Fix: "CARWN", Location: north(12)}, {Fix: "MRPIT", Location: north(40)},
+		{Fix: "HOOKZ", Location: north(90)}, {Fix: "FITON", Location: north(200)}}
+
+	// An arrival cleared for an approach whose final approach fix is WOODY.
+	cleared := Aircraft{State: stateClearedApproach, Altitude: 4000, Position: at,
+		Fixes:          map[string]string{"Adcock": "ADCOK", "Gray": "GRAYY", "Woody": "WOODY"},
+		RouteWaypoints: []Waypoint{{Fix: "GRAYY", Location: north(4)}, {Fix: "WOODY", Location: north(9)}},
+		ApproachWaypoints: [][]Waypoint{{{Fix: "ADCOK", Location: north(-8), IAF: true}, {Fix: "GRAYY", Location: north(4), IF: true},
+			{Fix: "WOODY", Location: north(9), FAF: true}}}}
+
+	// A departure whose route has a fix that the context gives no name for.
+	unnamed := Aircraft{State: stateDeparture, Altitude: 9000, AssignedHeading: 360, Position: at,
+		Fixes:          map[string]string{"VOLUNTEER": "VXV"},
+		RouteWaypoints: []Waypoint{{Fix: "VXV", Location: north(15)}, {Fix: "SITTR", Location: north(60)}}}
+
+	// A departure with a fix whose identifier starts with the letter that
+	// was heard.
+	letter := Aircraft{State: stateDeparture, Altitude: 5000, Position: at,
+		Fixes: map[string]string{"Efram": "EFFRM", "Mishin": "MISHN", "John Wayne Orange County": "KSNA"},
+		RouteWaypoints: []Waypoint{{Fix: "EFFRM", Location: north(5)}, {Fix: "MISHN", Location: north(30)},
+			{Fix: "KSNA", Location: north(110)}}}
+
+	for _, tt := range []struct {
+		name     string
+		ac       Aircraft
+		words    string
+		expected string
+	}{
+		{"the first fix after a heading leg", leg, "cleared direct flight", "DFITON"},
+		{"a letter is not the start of a name", letter, "direct to k wang", "SAYAGAIN/FIX"},
+		{"no position in the context", bare, "cleared direct flight", "SAYAGAIN/FIX"},
+		{"a fix that is last on the route and far", far, "cleared direct flight", "SAYAGAIN/FIX"},
+		{"the final approach fix after until", cleared, "maintain one seven zero knots until willicle", "S170/UWOODY"},
+		{"a route fix with no name to say", unnamed, "direct sitter", "SAYAGAIN/FIX"},
+	} {
+		if got := decodeFor(tt.ac, tt.words); got != tt.expected {
+			t.Errorf("%s: %q: got %q, want %q", tt.name, tt.words, got, tt.expected)
+		}
 	}
 }
 

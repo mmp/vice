@@ -12,6 +12,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 )
@@ -348,6 +349,174 @@ func abbreviates(short, word string) bool {
 		}
 	}
 	return i == len(short)
+}
+
+// fixReader returns the reading of a fix whose use the words before it
+// give. expected says that the phraseology leaves nothing but a fix to be
+// said there. Words that tell too little by sound are the fix that the
+// instruction most likely names, if one is likely enough.
+func fixReader(use FixUse, expected bool) func(d *decoding, pos int) []match {
+	return func(d *decoding, pos int) []match {
+		if !expected {
+			if ms := d.readFix(pos); len(ms) > 0 {
+				return ms
+			}
+			return d.readLikelyFix(pos, use, d.fixNames())
+		}
+		if ms := d.readExpectedFix(pos); len(ms) > 0 {
+			return ms
+		}
+		return d.readLikelyFix(pos, use, d.directFixNames())
+	}
+}
+
+const (
+	// fixSoundWeight is how much the similarity of the words to a fix's
+	// name counts beside the logarithm of the fix's prior probability. It
+	// was fitted to 717 reported transmissions with a fix whose aircraft
+	// state is known from a nav trace.
+	fixSoundWeight = 15
+	// unrelatedSimilarity is how closely words that are none of the
+	// aircraft's fixes sound like the nearest one: the median over the
+	// same transmissions, for the fixes that were not said.
+	unrelatedSimilarity = 0.47
+	// likelyFixFloor is the least probability at which the words are taken
+	// to be the likeliest fix.
+	likelyFixFloor = 0.8
+)
+
+// readLikelyFix reads the words at pos as the fix that an instruction of
+// the given use most likely names: the prior probability of each fix (see
+// fixprior.go) and how its name sounds like the words decide together. It
+// needs the aircraft's position and route, which older contexts lack.
+func (d *decoding) readLikelyFix(pos int, use FixUse, names []name) []match {
+	ac := d.aircraft
+	if pos >= len(d.tokens) || ac.Position.IsZero() || len(names) == 0 {
+		return nil
+	}
+	if tok := d.tokens[pos]; tok.numeral || isNumberWord(tok.text) || isStopword(tok.text) {
+		return nil
+	}
+	// The words have to follow the word that gives the fix its use, and
+	// not one that other things follow too: "cleared ILS".
+	if before, ok := d.fixUseBefore(pos); !ok || before != use {
+		return nil
+	}
+	// Only a fix follows "direct", "cross" and "depart", so a word of the
+	// phraseology there may be one that was not understood: "direct flight"
+	// for "direct FITON". After "until" and "at" such a word is itself:
+	// "until established", "at or above".
+	if !d.isPlainWord(pos) && use != FixDirect && use != FixCross && use != FixDepart {
+		return nil
+	}
+
+	// How closely each fix sounds like the words, over its names and the
+	// number of words taken.
+	type candidate struct {
+		id         string
+		similarity float32
+		span       int
+		score      float32
+	}
+	var candidates []candidate
+	for span := 1; span <= maxSpan && pos+span <= len(d.tokens); span++ {
+		for _, n := range names {
+			q := d.soundsLike(pos, span, n.spoken)
+			// A word, but not a letter, may be the start of a name.
+			if span == 1 && len(d.tokens[pos].text) > 1 {
+				q = max(q, truncationSimilarity(d.tokens[pos].sounds, n.spoken))
+			}
+			i := slices.IndexFunc(candidates, func(c candidate) bool { return c.id == n.id })
+			if i < 0 {
+				candidates = append(candidates, candidate{id: n.id, span: 1})
+				i = len(candidates) - 1
+			}
+			if q > candidates[i].similarity {
+				candidates[i].similarity, candidates[i].span = q, span
+			}
+		}
+	}
+
+	named := d.fixesNamedElsewhere(pos)
+	// The words may be a fix that is none of the aircraft's.
+	total := math.FastExp(fixPriorScore(ac, use, "", false) + fixSoundWeight*unrelatedSimilarity)
+	// They may also be a fix of its route that is too far away for the
+	// context to give its spoken name. Such a fix cannot be the reading,
+	// but it makes the others less likely.
+	for _, fix := range ac.PriorFixes() {
+		if slices.ContainsFunc(candidates, func(c candidate) bool { return c.id == fix }) {
+			continue
+		}
+		var q float32
+		spelled := makeVocabWord(strings.ToLower(fix))
+		for span := 1; span <= maxSpan && pos+span <= len(d.tokens); span++ {
+			q = max(q, d.soundsLike(pos, span, spelled))
+		}
+		total += math.FastExp(fixPriorScore(ac, use, fix, slices.Contains(named, fix)) + fixSoundWeight*q)
+	}
+	for i, c := range candidates {
+		prior := fixPriorScore(ac, use, c.id, slices.Contains(named, c.id))
+		candidates[i].score = math.FastExp(prior + fixSoundWeight*c.similarity)
+		total += candidates[i].score
+	}
+	best := slices.MaxFunc(candidates, func(a, b candidate) int { return cmp.Compare(a.score, b.score) })
+	logLocalStt("  likely %s fix at %q: %s, probability %.2f, similarity %.2f", use, d.spanText(pos, pos+best.span), best.id,
+		best.score/total, best.similarity)
+	if best.score < likelyFixFloor*total {
+		return nil
+	}
+	// The words earn what they earn as a name that was not understood.
+	var evidence float32
+	if d.isPlainWord(pos) {
+		for _, tok := range d.tokens[pos : pos+best.span] {
+			evidence += unknownWordGain * tok.sounds.weight()
+		}
+	}
+	return []match{{end: pos + best.span, evidence: evidence, values: []any{best.id}}}
+}
+
+// fixWords gives the words that the fix of each use follows.
+var fixWords = map[FixUse][]string{
+	FixDirect: {"direct"},
+	FixCross:  {"cross"},
+	FixDepart: {"depart"},
+	FixUntil:  {"until", "till", "til", "unto"},
+	FixAt:     {"at", "after"},
+}
+
+// fixUseBefore returns the use that the word before pos gives a fix there,
+// with at most "to" and "the" between them.
+func (d *decoding) fixUseBefore(pos int) (FixUse, bool) {
+	p := pos - 1
+	for t := d.text(p); t == "to" || t == "the"; t = d.text(p) {
+		p--
+	}
+	if p < d.start {
+		return "", false
+	}
+	for use, words := range fixWords {
+		if slices.Contains(words, d.text(p)) {
+			return use, true
+		}
+	}
+	return "", false
+}
+
+// fixesNamedElsewhere returns the fixes that the words after another fix
+// word of the transmission name by sound. An instruction at a fix often
+// follows one that sends the aircraft to it: "direct (fix), cross (fix) at
+// (altitude)".
+func (d *decoding) fixesNamedElsewhere(pos int) []string {
+	var fixes []string
+	for p := d.start; p < len(d.tokens); p++ {
+		if _, ok := d.fixUseBefore(p); !ok || p == pos {
+			continue
+		}
+		for _, m := range d.readFix(p) {
+			fixes = append(fixes, m.values[0].(string))
+		}
+	}
+	return fixes
 }
 
 // directFixNames returns the fixes the aircraft can be sent direct to: all

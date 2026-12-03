@@ -95,13 +95,15 @@ func (nav *Nav) intendedHeading() math.TrueHeading {
 }
 
 // onHeading reports whether the aircraft is flying a heading: one it was
-// assigned, or a heading leg of a procedure, like a SID's after the climb
-// off the runway.
+// assigned, or a heading leg of a procedure.
 func (nav *Nav) onHeading() bool {
-	if nav.Heading.Assigned != nil {
-		return true
-	}
-	if len(nav.Heading.Maneuvers) == 0 {
+	return nav.Heading.Assigned != nil || nav.OnHeadingLeg()
+}
+
+// OnHeadingLeg reports whether the aircraft is flying a heading leg of a
+// procedure, like a SID's after the climb off the runway.
+func (nav *Nav) OnHeadingLeg() bool {
+	if nav.Heading.Assigned != nil || len(nav.Heading.Maneuvers) == 0 {
 		return false
 	}
 	m := nav.Heading.Maneuvers[0]

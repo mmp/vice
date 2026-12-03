@@ -237,6 +237,7 @@ func makeDerivedState(s *Sim) DerivedState {
 			ReportingPoints:           ac.ReportingPointsAhead(),
 			RouteFixes:                ac.GetRouteFixes(),
 			ExpectedDirectFix:         ac.Nav.ExpectedDirectFix,
+			OnHeadingLeg:              ac.Nav.OnHeadingLeg(),
 			SID:                       ac.SID,
 			STAR:                      ac.STAR,
 			MVAsApply:                 ac.MVAsApply(),
@@ -628,6 +629,7 @@ type Track struct {
 	RouteFixes                []string            // Ordered route waypoint fix names (no truncation)
 	ExpectedDirectFix         string              // Fix the controller said to "expect direct", if any
 	AssignedHeading           int                 // Controller-assigned heading from nav (0 if none)
+	OnHeadingLeg              bool                // Flying a heading leg of a procedure, like a SID's after the climb off the runway
 	AssignedSpeed             av.Airspeed         // Controller-assigned speed from nav (zero if none), for STT
 	SID                       string
 	STAR                      string

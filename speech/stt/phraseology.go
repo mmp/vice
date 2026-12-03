@@ -170,7 +170,12 @@ func (p *phraseology) defineSlots() {
 	p.slot("altimeter_setting", (*decoding).readAltimeterSetting)
 	p.slot("unknown_name", (*decoding).readUnknownName)
 	p.slot("fix", (*decoding).readFix)
-	p.slot("expected_fix", (*decoding).readExpectedFix)
+	// A fix after the words that say what the instruction does with it.
+	p.slot("fix_direct", fixReader(FixDirect, true))
+	p.slot("fix_depart", fixReader(FixDepart, true))
+	p.slot("fix_until", fixReader(FixUntil, true))
+	p.slot("fix_cross", fixReader(FixCross, false))
+	p.slot("fix_at", fixReader(FixAt, false))
 	p.slot("sure_fix", (*decoding).readSureFix)
 	p.slot("unknown_word", (*decoding).readUnknownWord)
 	p.filler("misheard_words", (*decoding).readMisheardWords)
@@ -559,8 +564,8 @@ func (p *phraseology) defineSpeedRules() {
 
 	// Where a speed assignment ends: at a fix, at a distance from the
 	// runway.
-	p.define("until_fix", "until|till|til|unto [the] {expected_fix}", func(c captured) any { return "/U" + c.str(0) })
-	p.define("until", "until|till|til|unto [the] {expected_fix}", func(c captured) any { return "/U" + c.str(0) })
+	p.define("until_fix", "until|till|til|unto [the] {fix_until}", func(c captured) any { return "/U" + c.str(0) })
+	p.define("until", "until|till|til|unto [the] {fix_until}", func(c captured) any { return "/U" + c.str(0) })
 	p.define("until", "until|till|til|unto|to [the|a] {miles} dme", func(c captured) any {
 		return fmt.Sprintf("/U%dDME", c.int(0))
 	})

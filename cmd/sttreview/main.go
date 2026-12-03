@@ -67,6 +67,7 @@ var (
 	selectFlag    = flag.Bool("select", false, "choose the transcript tests in -tests by what they cover (see selectTests), and exit")
 	reselect      = flag.Bool("reselect", false, "with -select, keep only the pinned tests and pick among all candidates")
 	apply         = flag.Bool("apply", false, "with -select, change -tests to match the selection")
+	fixPrior      = flag.Bool("fixprior", false, "fit the decoder's fix prior to the mirror's nav traces and the traces in nav/testtraces, write speech/stt/fixprior_weights.go, and exit")
 	k             = flag.Int("k", 2, "with -select, pick tests until each feature is in this many `tests`")
 	testsFlag     = flag.String("tests", "speech/stt/tests", "`directory` of the transcript tests")
 	dismissedFlag = flag.String("dismissed", "speech/stt/review/dismissed.json", "`file` of the dismissed transmissions")
@@ -93,6 +94,10 @@ func main() {
 }
 
 func run(mirror string) error {
+	if *fixPrior {
+		return fitFixPrior([]string{filepath.Join(mirror, "navtraces"), "nav/testtraces"}, "speech/stt/fixprior_weights.go")
+	}
+
 	reports, err := loadReports(filepath.Join(mirror, "stt"))
 	if err != nil {
 		return err

@@ -9,6 +9,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/speech"
 )
@@ -33,6 +34,10 @@ type Aircraft struct {
 	SID                       string                       `json:",omitempty"`
 	STAR                      string                       `json:",omitempty"`
 	Route                     []string                     `json:",omitempty"` // Ordered route waypoint fix names (full route, no truncation)
+	RouteWaypoints            []Waypoint                   `json:",omitempty"` // The fixes of Route that could be located, in order
+	ApproachWaypoints         [][]Waypoint                 `json:",omitempty"` // The named fixes of each transition of the assigned approach, in order
+	Position                  math.Point2LL                `json:",omitzero"`  // Where the aircraft is
+	HeadingLeg                bool                         `json:",omitempty"` // Flying a heading leg of a procedure, like a SID's after the climb off the runway
 	Altitude                  int                          `json:",omitempty"` // Current altitude in feet
 	Heading                   int                          `json:",omitempty"` // Current magnetic heading in degrees (0 if unknown)
 	Speed                     int                          `json:",omitempty"` // Current groundspeed in knots (0 if unknown)
@@ -46,6 +51,31 @@ type Aircraft struct {
 	TrackedByUser             bool                         `json:",omitempty"` // The user's TCW has the track, so it has not been handed off
 	AddressingForm            sim.CallsignAddressingForm   `json:",omitempty"` // How this aircraft was addressed (based on which key matched)
 	LAHSORunways              []string                     `json:",omitempty"` // Runways that intersect the approach runway (for LAHSO matching)
+}
+
+// Waypoint is a fix of an aircraft's route or of its assigned approach.
+type Waypoint struct {
+	Fix      string
+	Location math.Point2LL
+	IAF      bool `json:",omitempty"`
+	IF       bool `json:",omitempty"`
+	FAF      bool `json:",omitempty"`
+}
+
+// ApproachWaypoints returns the named fixes of each transition of an
+// approach, in order.
+func ApproachWaypoints(appr *av.Approach) [][]Waypoint {
+	var transitions [][]Waypoint
+	for _, wps := range appr.Waypoints {
+		var transition []Waypoint
+		for _, wp := range wps {
+			if av.IsNamedFix(wp.Fix) {
+				transition = append(transition, Waypoint{Fix: wp.Fix, Location: wp.Location, IAF: wp.IAF(), IF: wp.IF(), FAF: wp.FAF()})
+			}
+		}
+		transitions = append(transitions, transition)
+	}
+	return transitions
 }
 
 // Flight states, as BuildAircraftContext sets them in Aircraft.State.
@@ -89,6 +119,13 @@ func (t *Transcriber) BuildAircraftContext(
 			ControllerFrequency: string(trk.ControllerFrequency),
 			Route:               trk.RouteFixes,
 			ExpectedDirectFix:   trk.ExpectedDirectFix,
+			Position:            trk.Location,
+			HeadingLeg:          trk.OnHeadingLeg,
+		}
+		for _, fix := range trk.RouteFixes {
+			if p, ok := state.Locate(fix); ok {
+				sttAc.RouteWaypoints = append(sttAc.RouteWaypoints, Waypoint{Fix: fix, Location: p})
+			}
 		}
 		if trk.DepartureAirport != trk.ArrivalAirport {
 			sttAc.DepartureAirport = string(trk.DepartureAirport)
@@ -158,6 +195,14 @@ func (t *Transcriber) BuildAircraftContext(
 			sttAc.ApproachFixes = make(map[string]map[string]string)
 			if trk.Approach != "" {
 				sttAc.AssignedApproach = trk.Approach
+				if ap, ok := state.Airports[trk.ArrivalAirport]; ok {
+					for _, appr := range ap.Approaches {
+						if appr.FullName == trk.Approach {
+							sttAc.ApproachWaypoints = ApproachWaypoints(appr)
+							break
+						}
+					}
+				}
 			}
 			// Track runways we've seen to avoid duplicate LAHSO runway entries
 			seenRunways := make(map[string]bool)

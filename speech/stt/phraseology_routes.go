@@ -63,11 +63,11 @@ func (p *phraseology) defineRouteRules() {
 	direct := func(prefix string) func(c captured) string {
 		return func(c captured) string { return prefix + c.str(0) }
 	}
-	p.command("[proceed] left [turn] direct [to] [at] {expected_fix}", direct("LD")).in(categoryRoute)
-	p.command("[proceed] right [turn] direct [to] [at] {expected_fix}", direct("RD")).in(categoryRoute)
-	p.command("direct|proceed [direct] [to] [at] {expected_fix}", direct("D")).in(categoryRoute)
-	p.command("cleared [to] [at] {expected_fix}", direct("D")).in(categoryRoute)
-	p.orSayAgain(p.command("cleared direct [to] [at] {expected_fix}", direct("D")).in(categoryRoute), "FIX")
+	p.command("[proceed] left [turn] direct [to] [at] {fix_direct}", direct("LD")).in(categoryRoute)
+	p.command("[proceed] right [turn] direct [to] [at] {fix_direct}", direct("RD")).in(categoryRoute)
+	p.command("direct|proceed [direct] [to] [at] {fix_direct}", direct("D")).in(categoryRoute)
+	p.command("cleared [to] [at] {fix_direct}", direct("D")).in(categoryRoute)
+	p.orSayAgain(p.command("cleared direct [to] [at] {fix_direct}", direct("D")).in(categoryRoute), "FIX")
 	// A word where the fix belongs that is no fix the aircraft knows.
 	sayAgainFix := func(captured) string { return "SAYAGAIN/FIX" }
 	p.command("direct|proceed [direct] [to] {unknown_word}", sayAgainFix).scaled(incompleteScale).incomplete = true
@@ -124,7 +124,7 @@ func (p *phraseology) defineRouteRules() {
 	p.define("crossing", "{speed_limit} [and] {crossing_altitude}", func(c captured) any {
 		return "/" + c.str(1) + "/" + c.str(0)
 	})
-	p.command("cross {fix} {crossing}", func(c captured) string { return "C" + c.str(0) + c.str(1) })
+	p.command("cross {fix_cross} {crossing}", func(c captured) string { return "C" + c.str(0) + c.str(1) })
 	p.command("cross {miles} miles|mile {compass} [of] {fix} {crossing}", func(c captured) string {
 		return fmt.Sprintf("C%s/%d%s%s", c.str(2), c.int(0), c.str(1), c.str(3))
 	})
@@ -133,7 +133,7 @@ func (p *phraseology) defineRouteRules() {
 		return fmt.Sprintf("CDME%d/%s", c.int(0), c.str(1))
 	})
 
-	p.command("depart {expected_fix} [heading] {heading}", func(c captured) string {
+	p.command("depart {fix_depart} [heading] {heading}", func(c captured) string {
 		return fmt.Sprintf("D%s/H%03d", c.str(0), c.int(1))
 	})
 	// "Depart" with a fix that was not understood, or not written at all.
@@ -224,14 +224,14 @@ func (p *phraseology) defineRouteRules() {
 	p.command("[turn] [to] right [heading] {heading} {to_join}", join("R")).in(categoryHeading)
 
 	// Instructions that take effect at a fix.
-	p.command("after|at {fix} {speed_limit}", func(c captured) string { return "A" + c.str(0) + "/" + c.str(1) })
-	p.command("after|at {fix} reduce|slow|increase [speed] [to] {speed_value}", func(c captured) string {
+	p.command("after|at {fix_at} {speed_limit}", func(c captured) string { return "A" + c.str(0) + "/" + c.str(1) })
+	p.command("after|at {fix_at} reduce|slow|increase [speed] [to] {speed_value}", func(c captured) string {
 		return "A" + c.str(0) + "/S" + c.str(1)
 	})
-	p.command("after|at {fix} climb [and] maintain {altitude_fl}", func(c captured) string {
+	p.command("after|at {fix_at} climb [and] maintain {altitude_fl}", func(c captured) string {
 		return fmt.Sprintf("A%s/C%d", c.str(0), c.int(1))
 	})
-	p.command("after|at {fix} descend [and] maintain {altitude_fl}", func(c captured) string {
+	p.command("after|at {fix_at} descend [and] maintain {altitude_fl}", func(c captured) string {
 		return fmt.Sprintf("A%s/D%d", c.str(0), c.int(1))
 	})
 	// An altitude said in thousands needs no verb here either, nor one to
@@ -244,7 +244,7 @@ func (p *phraseology) defineRouteRules() {
 		}
 		return fmt.Sprintf("A%s/D%d", c.str(0), c.int(1))
 	}
-	p.command("after|at {fix} {thousands}", afterFixAltitude)
+	p.command("after|at {fix_at} {thousands}", afterFixAltitude)
 	// "After LAKEVIEW, proceed direct DENIS" (7110.65 4-4-1).
 	p.command("after {fix} [proceed|cleared] direct [to] {fix}", func(c captured) string {
 		return fmt.Sprintf("D%s/D%s", c.str(0), c.str(1))
@@ -368,7 +368,7 @@ func (p *phraseology) defineApproachRules() {
 		}
 		return "A" + c.str(0) + "/C" + c.str(1)
 	}
-	p.orSayAgain(p.command("at {fix} cleared|clear [for] [the] {approach} [approach]", atFix).in(categoryApproachClearance), "APPROACH")
+	p.orSayAgain(p.command("at {fix_at} cleared|clear [for] [the] {approach} [approach]", atFix).in(categoryApproachClearance), "APPROACH")
 	// "At" is heard as "and", which is said for many other reasons: the
 	// fix has to be heard well.
 	p.command("and {sure_fix} cleared|clear [for] [the] {approach} [approach]", atFix).in(categoryApproachClearance)
@@ -386,7 +386,7 @@ func (p *phraseology) defineApproachRules() {
 		return fmt.Sprintf("RWY%d", c.int(i))
 	}
 	atFixChoice := func(c captured) string { return "A" + c.str(0) + "/C" + choice(c, 1) }
-	p.command("at {fix} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixChoice).
+	p.command("at {fix_at} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixChoice).
 		in(categoryApproachClearance)
 	p.command("and {sure_fix} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixChoice).
 		in(categoryApproachClearance)
@@ -398,13 +398,13 @@ func (p *phraseology) defineApproachRules() {
 		}
 		return "C" + choice(c, 0)
 	}).in(categoryApproachClearance)
-	p.command("at {fix} [cleared] [clear] straight [in] [for] [the] {approach} [approach]", func(c captured) string {
+	p.command("at {fix_at} [cleared] [clear] straight [in] [for] [the] {approach} [approach]", func(c captured) string {
 		if c.contradictsVisual(c.str(1)) {
 			return ""
 		}
 		return "A" + c.str(0) + "/CSI" + c.str(1)
 	}).in(categoryApproachClearance)
-	p.command("at {fix} {approach} [approach]", atFix).in(categoryApproachClearance)
+	p.command("at {fix_at} {approach} [approach]", atFix).in(categoryApproachClearance)
 
 	// Intercepting the final approach course.
 	p.define("final_course", "[the] [runway] [{runway_number} [left|right|center]] localizer", func(captured) any { return "" })
@@ -416,7 +416,7 @@ func (p *phraseology) defineApproachRules() {
 	p.command("intercept|join|set {final_course}", func(captured) string { return "I" })
 	p.command("localizer", func(captured) string { return "I" })
 	p.remark(kindCommand, "vectors|vector [to] [the] [for] [through] localizer")
-	p.command("at {fix} intercept|join {final_course}", func(c captured) string { return fmt.Sprintf("A%s/I", c.str(0)) })
+	p.command("at {fix_at} intercept|join {final_course}", func(c captured) string { return fmt.Sprintf("A%s/I", c.str(0)) })
 	p.command("direct|proceed [direct] [to] {fix} intercept|join {final_course}", func(c captured) string {
 		return fmt.Sprintf("D%s A%s/I", c.str(0), c.str(0))
 	}).in(categoryRoute)
