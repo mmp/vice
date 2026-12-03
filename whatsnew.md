@@ -9,7 +9,7 @@
     - "(fly heading), when able, direct (fix)" (`L120/DWAVEY`)
     - "Leaving/reaching (altitude), (heading, direct, speed, or contact)" (`LV30/H010`, `RC100/S210`)
     - "Maintain (altitude) until (fix), then descend and maintain (altitude)"
-    - "After (fix), proceed direct (fix)" (`DCAMRN/DROSLY`)
+    - "After (fix), proceed direct (fix)"
     - "Descend at pilot's discretion" (`D60/PD`, `D240/PD280`)
     - "Fly runway heading" (`HRWY`)
     - "Reduce speed twenty knots" (`S-20`, `S+10`)
@@ -26,7 +26,6 @@
     - "Advise when you have the field in sight"
   - Arrivals
     - "Descend via the (STAR), landing south" (`DVS/LS`, `DVS/R22L`)
-    - "Descend via the (STAR), except after (fix) maintain (altitude)"
     - "Expect to resume the STAR at (fix)" (`ERSTAR/CAMRN`)
     - "Contact tower at (fix)" (`AROSLY/TO`, `AFAF/TO`)
     - "Speed... until the final approach fix" (`S170/UFAF`)
