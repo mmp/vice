@@ -17,6 +17,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/speech/stt"
 	"github.com/mmp/vice/util"
 )
@@ -139,6 +140,45 @@ type aircraftView struct {
 	VisualApproaches []spokenID `json:"visualApproaches"` // plain visual approaches, as spoken name and runway
 	LAHSORunways     []string   `json:"lahsoRunways"`
 	DepartureAirport string     `json:"departureAirport"` // never a direct target
+	// What the fix prior uses, if the context has the aircraft's position:
+	// the fixes of its route and of each transition of its assigned
+	// approach, in order, and whether it flies a heading leg of a
+	// procedure.
+	Route             []fixDistance   `json:"route"`
+	ApproachWaypoints [][]fixDistance `json:"approachWaypoints"`
+	HeadingLeg        bool            `json:"headingLeg"`
+}
+
+// fixDistance is a fix of an aircraft's route or approach, how far the
+// aircraft is from it in nautical miles, and its role on the approach:
+// IAF, IF, FAF, or none.
+type fixDistance struct {
+	Fix  string `json:"fix"`
+	NM   int    `json:"nm"`
+	Role string `json:"role"`
+}
+
+// fixDistances returns the waypoints with their distances from the
+// aircraft, or none if the context does not have its position. It never
+// returns nil, which JSON would give the page as null.
+func fixDistances(ac stt.Aircraft, wps []stt.Waypoint) []fixDistance {
+	fixes := []fixDistance{}
+	if ac.Position.IsZero() {
+		return fixes
+	}
+	for _, wp := range wps {
+		f := fixDistance{Fix: wp.Fix, NM: int(math.Round(math.NMDistance2LL(ac.Position, wp.Location)))}
+		switch {
+		case wp.FAF:
+			f.Role = "FAF"
+		case wp.IAF:
+			f.Role = "IAF"
+		case wp.IF:
+			f.Role = "IF"
+		}
+		fixes = append(fixes, f)
+	}
+	return fixes
 }
 
 // approachFixes returns the fixes of the aircraft's candidate approaches
@@ -218,6 +258,11 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 			VisualApproaches: spokenIDs(ac.CandidateVisualApproaches),
 			LAHSORunways:     append([]string{}, ac.LAHSORunways...),
 			DepartureAirport: ac.DepartureAirport,
+			Route:            fixDistances(ac, ac.RouteWaypoints),
+			ApproachWaypoints: util.MapSlice(ac.ApproachWaypoints, func(wps []stt.Waypoint) []fixDistance {
+				return fixDistances(ac, wps)
+			}),
+			HeadingLeg: ac.HeadingLeg,
 		})
 	}
 	writeJSON(w, v)

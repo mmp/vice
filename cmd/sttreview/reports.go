@@ -24,6 +24,9 @@ type report struct {
 	viceserver.STTReport
 	ID      string // Path of the JSON file below the reports directory, without the extension
 	WAVPath string
+	// traceContext identifies what the nav traces added to the aircraft
+	// context (see fillTraceContexts), or is "" if they added nothing.
+	traceContext string
 }
 
 // loadReports returns the transmissions with audio in dir and below it, in the

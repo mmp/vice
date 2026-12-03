@@ -501,6 +501,14 @@ func TestDecodeCache(t *testing.T) {
 		t.Errorf("decoded %q, not the cached output", it.current)
 	}
 
+	// What the nav traces add to the context changes the decoder's input,
+	// so an output from before does not stand in.
+	traced := *r
+	traced.traceContext = "0123456789abcdef"
+	if it := decodeItem(newDecoder(cache), &traced, false, nil, nil); it.current != first.current {
+		t.Errorf("decoded %q with a trace context, want %q", it.current, first.current)
+	}
+
 	if cache, err = loadDecodeCache(path, "two"); err != nil {
 		t.Fatal(err)
 	}

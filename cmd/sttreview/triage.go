@@ -56,6 +56,13 @@ type item struct {
 	// such transcript, as with -no-transcribe, it is vice's.
 	shipped stt.Attempt
 
+	// fixContext says that the decoder has the position and route of the
+	// aircraft that shipped addresses, so that the fix prior applies (see
+	// speech/stt/fixprior.go). unlocated is then the decoder's output for
+	// the same transcript without them.
+	fixContext bool
+	unlocated  string
+
 	models       []modelDecode
 	consensus    string // the output that most of the transcripts decode to, vice's among them
 	hasConsensus bool
@@ -144,6 +151,18 @@ func rank(items []*item, reviewed map[string]bool, labelShapes, labelRules map[s
 	return interleave(flagged, others)
 }
 
+// fixPriorDecides reports whether the decode differs without the
+// position and route of the aircraft that it addresses.
+func (it *item) fixPriorDecides() bool {
+	return it.fixContext && !stt.CommandsEquivalent(it.unlocated, it.shipped.Decoded, it.aircraft)
+}
+
+// asksForFix reports whether a decode asks the controller to say a fix
+// again.
+func asksForFix(decoded string) bool {
+	return slices.Contains(strings.Fields(decoded), "SAYAGAIN/FIX")
+}
+
 // takeTurns orders the transmissions so that the speakers take turns, for
 // variety in the voices: each speaker's first transmission by cmp, then
 // each one's second, and so on (see report.speaker).
@@ -202,10 +221,31 @@ func decodeItem(d decoder, r *report, withModels bool,
 	it.current = it.shipped.Decoded
 	if withModels {
 		it.decodeModels(d, cache, models)
+		it.decodeWithoutFixContext(d, cache)
 	} else {
 		it.decodeShipped(d, cache)
 	}
 	return it
+}
+
+// decodeWithoutFixContext decodes the transcript of it.shipped again
+// without what the fix prior uses in the aircraft context, if the context
+// has it for the aircraft that it.shipped addresses. A difference between
+// the two outputs is the fix prior's doing.
+func (it *item) decodeWithoutFixContext(d decoder, cache *transcriptCache) {
+	ac, ok := contextAircraft(callsign(it.shipped.Decoded), it.aircraft)
+	if it.fixContext = ok && !ac.Position.IsZero(); !it.fixContext {
+		return
+	}
+	r := it.report
+	source, text, retry := viceModel, r.Transcript, r.RetryTranscript
+	if name := modelName(shippedModel); modelName(r.Model) != name {
+		if t, ok := cache.lookup(r.ID, name); ok {
+			source, text, retry = name, t.Text, t.Retry
+		}
+	}
+	plain := r.withoutFixContext()
+	it.unlocated = d.decode(plain, plain.BuildAircraftMap(), source+" without fix context", text, retry).Decoded
 }
 
 // decodeShipped decodes the shipped model's transcript of the transmission
@@ -373,6 +413,14 @@ func (it *item) signalsAndScore(labelShapes, labelRules map[string]int) (int, []
 	if shape, n, ok := rarest(decodeShapes(it.shipped.Decoded, it.aircraft), labelShapes); ok && n < rareLabels {
 		score += scoreRareShape
 		signals = append(signals, fmt.Sprintf("rare command: %d labels have %s", n, shape))
+	}
+	// What the fix prior did is worth knowing, but it is no sign of a
+	// wrong decode.
+	switch {
+	case it.fixPriorDecides():
+		signals = append(signals, "fix prior: without the aircraft's position and route, the decode is "+show(it.unlocated))
+	case it.fixContext && asksForFix(it.shipped.Decoded):
+		signals = append(signals, "fix prior: the decoder has the aircraft's position and route, and no fix is likely enough")
 	}
 	checks := 0
 	for _, f := range consistencyFlags(it.shipped.Transcript, it.shipped.Decoded) {

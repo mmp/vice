@@ -142,6 +142,13 @@ function spokenIDs(list) {
   return list.map(f => esc(f.spoken) + ' <span class="mono">(' + esc(f.id) + ')</span>').join(', ');
 }
 
+// fixDistances lists the fixes of a route or an approach transition in
+// order, with their roles on the approach and their distances from the
+// aircraft.
+function fixDistances(list) {
+  return (list || []).map(f => '<span class="mono">' + esc(f.fix) + '</span>' + (f.role ? ' ' + f.role : '') + ' ' + f.nm + ' nm').join(' → ');
+}
+
 function bareCallsign(s) { return (s || '').trim().split(/\s+/)[0].replace(/\/T$/, ''); }
 
 // showSelected shows the aircraft that the answer names, else the one that
@@ -160,6 +167,8 @@ function showSelected() {
     row('altitude', a.altitude ? a.altitude + ' ft' : '') + row('heading', a.heading ? String(a.heading).padStart(3, '0') : '') +
     row('assigned', [a.assignedAltitude ? a.assignedAltitude + ' ft' : '', a.assignedHeading ? 'heading ' + String(a.assignedHeading).padStart(3, '0') : '', esc(a.assignedApproach)].filter(Boolean).join(' · ')) +
     row('SID / STAR', [esc(a.sid), esc(a.star)].filter(Boolean).join(' · ')) +
+    row('route ahead', [fixDistances(a.route), a.headingLeg ? '<span class="dim">on a heading leg of its procedure</span>' : ''].filter(Boolean).join(' · ')) +
+    row('approach fixes', (a.approachWaypoints || []).map(fixDistances).filter(Boolean).join('<br>')) +
     row('fixes', allFixes(a)) + row('approaches', allApproaches(a)) +
     row('LAHSO runways', a.lahsoRunways.map(esc).join(', ')) +
     row('departed', a.departureAirport ? '<span class="mono">' + esc(a.departureAirport) + '</span> <span class="dim">(never a direct target)</span>' : '') + '</table>';

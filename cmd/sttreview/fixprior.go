@@ -12,19 +12,16 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"reflect"
 	"slices"
 	"strings"
 	"time"
 
-	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/navtrace"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/speech/stt"
 	"github.com/mmp/vice/util"
-	"github.com/mmp/vice/wx"
 )
 
 // The fix prior of speech/stt says how likely each fix of an aircraft is to
@@ -241,81 +238,41 @@ var fixPriorWeights = map[string]float32{
 	return os.WriteFile(path, src, 0o644)
 }
 
-// maxReplayDrift is how far, in nautical miles, the replayed aircraft may
-// be from where the trace recorded it for its state to count. A trace from
-// an older build can fly differently with the current code.
-const maxReplayDrift = 1
-
 // traceFixChoices replays a trace and returns the fixes that its human
-// controllers named. A trace from an older build can make the current Nav
-// panic, which is an error for that trace.
-func traceFixChoices(path string) (choices []fixChoice, err error) {
-	defer func() {
-		if p := recover(); p != nil {
-			err = fmt.Errorf("replay panicked: %v", p)
-		}
-	}()
+// controllers named.
+func traceFixChoices(path string) ([]fixChoice, error) {
 	tr, err := navtrace.Load(path)
 	if err != nil {
 		return nil, err
 	}
-	var n nav.Nav
-	if err := json.Unmarshal(tr.Header.Nav, &n); err != nil {
-		return nil, err
-	}
-	answers := make(recordedAnswers)
-	for _, rec := range tr.Records {
-		if l := rec.Lookup; l != nil {
-			answers[l.Kind+" "+l.Key] = l.Result
-		}
-	}
-	n.SetLookups(answers)
-
-	var metar *wx.METAR
-	var last *navtrace.Tick
+	var choices []fixChoice
 	// The instructions of one transmission reach the Nav with the same
 	// time. The aircraft as it was before the first of them is what the
 	// controller saw.
 	var transmission time.Time
 	var aircraft stt.Aircraft
 	start := 0 // index in choices of the transmission's first fix
-	for _, rec := range tr.Records {
-		switch {
-		case rec.Command != nil:
-			c := rec.Command
-			if c.Human && last != nil && math.NMDistance2LL(n.FlightState.Position, last.Position) <= maxReplayDrift {
-				if !c.Time.Equal(transmission) {
-					transmission, aircraft, start = c.Time, navAircraft(&n, tr.Header), len(choices)
-				}
-				if use, fix, ok := commandFix(c); ok {
-					for i := start; i < len(choices); i++ {
-						choices[i].others = append(choices[i].others, fix)
-					}
-					others := make([]string, 0, len(choices)-start)
-					for _, o := range choices[start:] {
-						others = append(others, o.fix)
-					}
-					choices = append(choices, fixChoice{facility: tr.Header.Facility, aircraft: aircraft, use: use, fix: fix, others: others})
-				}
-			}
-			giveCommand(&n, c)
-
-		case rec.Tick != nil:
-			tick := rec.Tick
-			last = tick
-			if tick.METAR != nil {
-				metar = &wx.METAR{WindDir: tick.METAR.Direction, WindSpeed: tick.METAR.Speed, WindGust: tick.METAR.Gust}
-			}
-			rules := av.FlightRulesIFR
-			if tick.VFR {
-				rules = av.FlightRulesVFR
-			}
-			n.Prespawn = tick.Prespawn
-			wxs := wx.MakeSample(tick.Wind, tick.Temperature, tick.Dewpoint, tick.Pressure)
-			n.UpdateWithWeather(tr.Header.Callsign, wxs, metar, rules, nav.NewTime(tick.Time), tick.UnderBravo)
+	err = replayTrace(tr, func(n *nav.Nav, c *navtrace.Command) {
+		if !c.Human {
+			return
 		}
-	}
-	return choices, nil
+		if !c.Time.Equal(transmission) {
+			transmission, aircraft, start = c.Time, navAircraft(n, tr.Header), len(choices)
+		}
+		use, fix, ok := commandFix(c)
+		if !ok {
+			return
+		}
+		for i := start; i < len(choices); i++ {
+			choices[i].others = append(choices[i].others, fix)
+		}
+		others := make([]string, 0, len(choices)-start)
+		for _, o := range choices[start:] {
+			others = append(others, o.fix)
+		}
+		choices = append(choices, fixChoice{facility: tr.Header.Facility, aircraft: aircraft, use: use, fix: fix, others: others})
+	}, nil)
+	return choices, err
 }
 
 // commandFix returns the use and the fix of a recorded command that names
@@ -337,86 +294,4 @@ func commandFix(c *navtrace.Command) (stt.FixUse, string, bool) {
 		return "", "", false
 	}
 	return u.use, fix, true
-}
-
-// navAircraft returns what the decoder's context holds about the aircraft
-// that the fix prior uses, as sim.Track and stt.BuildAircraftContext make
-// it from the Nav.
-func navAircraft(n *nav.Nav, h navtrace.Header) stt.Aircraft {
-	ac := stt.Aircraft{Callsign: h.Callsign, State: h.Flight, Position: n.FlightState.Position, HeadingLeg: n.OnHeadingLeg()}
-	if h.Flight == "arrival" && n.Approach.Cleared {
-		ac.State = "cleared approach"
-	}
-	if n.Heading.Assigned != nil {
-		ac.AssignedHeading = int(*n.Heading.Assigned)
-	}
-	for _, wp := range n.AssignedWaypoints() {
-		if av.IsNamedFix(wp.Fix) {
-			ac.RouteWaypoints = append(ac.RouteWaypoints, stt.Waypoint{Fix: wp.Fix, Location: wp.Location})
-		}
-	}
-	if ap := n.Approach.Assigned; ap != nil {
-		ac.ApproachWaypoints = stt.ApproachWaypoints(ap)
-	}
-	return ac
-}
-
-// giveCommand gives the Nav a recorded command by calling the method that
-// it names. It skips a command that the Nav no longer has in that form.
-func giveCommand(n *nav.Nav, c *navtrace.Command) {
-	m := reflect.ValueOf(n).MethodByName(c.Name)
-	if !m.IsValid() || m.Type().NumIn() != len(c.Args) {
-		return
-	}
-	args := make([]reflect.Value, len(c.Args))
-	for i, raw := range c.Args {
-		v := reflect.New(m.Type().In(i))
-		if json.Unmarshal(raw, v.Interface()) != nil {
-			return
-		}
-		args[i] = v.Elem()
-	}
-	m.Call(args)
-}
-
-// recordedAnswers answers the Nav's questions about the world from a
-// trace's recorded lookups, by kind and key. A question that the trace did
-// not record has no answer.
-type recordedAnswers map[string]json.RawMessage
-
-func recorded[T any](a recordedAnswers, kind, key string) (T, bool) {
-	var r nav.LookupResult[T]
-	if raw, ok := a[kind+" "+key]; ok {
-		_ = json.Unmarshal(raw, &r)
-	}
-	return r.Value, r.OK
-}
-
-func (a recordedAnswers) Waypoint(fix string) (math.Point2LL, bool) {
-	return recorded[math.Point2LL](a, "waypoint", fix)
-}
-
-func (a recordedAnswers) Airport(code string) (math.Point2LL, float32, bool) {
-	ap, ok := recorded[nav.AirportLookup](a, "airport", code)
-	return ap.Location, ap.Elevation, ok
-}
-
-func (a recordedAnswers) Declination(fix string) (float32, bool) {
-	return recorded[float32](a, "declination", fix)
-}
-
-func (a recordedAnswers) Airways(name string) ([]av.Airway, bool) {
-	return recorded[[]av.Airway](a, "airways", name)
-}
-
-func (a recordedAnswers) Holds(fix string) ([]av.Hold, bool) {
-	return recorded[[]av.Hold](a, "holds", fix)
-}
-
-func (a recordedAnswers) Runway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
-	return recorded[av.Runway](a, "runway", string(airport)+"/"+runway)
-}
-
-func (a recordedAnswers) OppositeRunway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
-	return recorded[av.Runway](a, "opposite_runway", string(airport)+"/"+runway)
 }

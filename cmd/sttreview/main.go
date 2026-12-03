@@ -30,6 +30,12 @@
 // kind of command that few labels have. The answer that the page starts
 // with is that output.
 //
+// The decoder's fix prior uses the position and route of an aircraft,
+// which the reports from before the prior lack. sttreview takes them from
+// the nav traces of the mirror where a trace has the aircraft at the moment
+// of the transmission (see fillTraceContexts). A transmission's signals say
+// so if its decode differs without them, which is the fix prior's doing.
+//
 // With -score, sttreview instead reports, for vice's transcripts and each
 // model's, how often the current decoder's output is the label's: the
 // accuracy of the whole pipeline from audio to command.
@@ -102,6 +108,11 @@ func run(mirror string) error {
 	if err != nil {
 		return err
 	}
+	traced, err := fillTraceContexts(reports, filepath.Join(mirror, "navtraces"))
+	if err != nil {
+		return err
+	}
+	fmt.Printf("The nav traces give the position and route of aircraft in %d of %d transmissions\n", traced, len(reports))
 	cache, err := loadTranscriptCache(*cacheFlag)
 	if err != nil {
 		return err
@@ -185,8 +196,12 @@ func run(mirror string) error {
 		return err
 	}
 	items := rank(decoded, reviewed, countLabelShapes(labels, reports), labelRules)
+	flagged := len(util.FilterSlice(items, func(it *item) bool { return it.score > 0 }))
 	samples := len(util.FilterSlice(items, func(it *item) bool { return it.sample }))
-	fmt.Printf("%d to review: %d flagged, %d random\n", len(items), len(items)-samples, samples)
+	fmt.Printf("%d to review: %d flagged, %d random\n", len(items), flagged, samples)
+	located := util.FilterSlice(items, func(it *item) bool { return it.fixContext })
+	fmt.Printf("The decoder has the addressed aircraft's position and route in %d of them: the fix prior decides %d decodes\n",
+		len(located), len(util.FilterSlice(located, (*item).fixPriorDecides)))
 
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil {

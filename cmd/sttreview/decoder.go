@@ -41,6 +41,10 @@ func (d decoder) decode(r *report, aircraft map[string]stt.Aircraft, source, tex
 	if retry != nil {
 		input += "\x00" + *retry
 	}
+	// The output also depends on what the nav traces added to the context.
+	if r.traceContext != "" {
+		input += "\x00" + r.traceContext
+	}
 	if a, ok := d.cache.lookup(key, input); ok {
 		return a
 	}
