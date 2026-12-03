@@ -5,12 +5,14 @@
 package stt
 
 import (
+	"maps"
 	"slices"
 	"strings"
 	"testing"
 
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/sim"
+	"github.com/mmp/vice/speech"
 )
 
 func TestTokenize(t *testing.T) {
@@ -465,6 +467,50 @@ func TestFixNames(t *testing.T) {
 				t.Errorf("%q: got %q, want %q", tt.words, got, tt.expected)
 			}
 		})
+	}
+}
+
+// TestUpdateSpokenNames checks that a recorded context gets the names that
+// the pronunciation files give its fixes and aircraft types now.
+func TestUpdateSpokenNames(t *testing.T) {
+	addresses := typeAddresses("N123AB", "C172")
+	if len(addresses) == 0 {
+		t.Fatal("the pronunciation files have no name for a C172")
+	}
+	recorded := map[string]Aircraft{
+		"American 123": {
+			Callsign:      "AAL123",
+			Fixes:         map[string]string{"an old name": "MERIT", "an old airport": "KJFK"},
+			ApproachFixes: map[string]map[string]string{"I4L": {"another old name": "ROSLY"}},
+		},
+		"november one two three alpha bravo": {Callsign: "N123AB", AircraftType: "C172"},
+		"an old type three alpha bravo": {Callsign: "N123AB/T", AircraftType: "C172", LastAddressed: true,
+			AddressingForm: sim.AddressingFormTypeTrailing3},
+	}
+	got := UpdateSpokenNames(recorded)
+
+	ac := got["American 123"]
+	if want := spokenFixes([]string{"KJFK", "MERIT"}); !maps.Equal(ac.Fixes, want) {
+		t.Errorf("fixes %v, want %v", ac.Fixes, want)
+	}
+	if want := map[string]string{speech.GetFixTelephony("ROSLY"): "ROSLY"}; !maps.Equal(ac.ApproachFixes["I4L"], want) {
+		t.Errorf("approach fixes %v, want %v", ac.ApproachFixes["I4L"], want)
+	}
+
+	if _, ok := got["an old type three alpha bravo"]; ok {
+		t.Error("the entry under the old name of the type is still there")
+	}
+	if ac, ok := got["november one two three alpha bravo"]; !ok || ac.Callsign != "N123AB" {
+		t.Errorf("the entry by callsign is %+v, %v", ac, ok)
+	}
+	for _, address := range addresses {
+		ac, ok := got[address]
+		if !ok || ac.Callsign != "N123AB/T" || ac.AddressingForm != sim.AddressingFormTypeTrailing3 || !ac.LastAddressed {
+			t.Errorf("%q: %+v, %v", address, ac, ok)
+		}
+	}
+	if len(got) != 2+len(addresses) {
+		t.Errorf("%d entries, want %d", len(got), 2+len(addresses))
 	}
 }
 

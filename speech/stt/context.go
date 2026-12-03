@@ -5,6 +5,8 @@
 package stt
 
 import (
+	"maps"
+	"slices"
 	"strings"
 
 	av "github.com/mmp/vice/aviation"
@@ -141,23 +143,7 @@ func (t *Transcriber) BuildAircraftContext(
 			sttAc.VFR = trk.FlightPlan.Rules == av.FlightRulesVFR
 		}
 
-		// Build fixes map
-		sttAc.Fixes = make(map[string]string)
-		for _, fix := range trk.Fixes {
-			// For 4-letter ICAO airports, add all telephony variants so STT can match any of them.
-			// For 3-letter identifiers, prefer navaid lookup (via GetFixTelephony) since these
-			// are typically VORs, not airports. This avoids collisions where a 3-letter VOR
-			// identifier matches a foreign airport ICAO code.
-			if len(fix) == 4 {
-				if variants := speech.GetAirportTelephonyVariants(fix); len(variants) > 0 {
-					for _, variant := range variants {
-						sttAc.Fixes[variant] = fix
-					}
-					continue
-				}
-			}
-			sttAc.Fixes[speech.GetFixTelephony(fix)] = fix
-		}
+		sttAc.Fixes = spokenFixes(trk.Fixes)
 
 		if len(trk.ReportingPoints) > 0 {
 			sttAc.ReportingPoints = make(map[string]string)
@@ -255,34 +241,113 @@ func (t *Transcriber) BuildAircraftContext(
 		acCtx[telephony] = sttAc
 
 		// For GA callsigns (N-prefix), also add type-based addressing variants
-		callsign := string(trk.ADSBCallsign)
-		if strings.HasPrefix(callsign, "N") && sttAc.AircraftType != "" {
-			typePronunciations := speech.GetACTypePronunciations(sttAc.AircraftType)
-			if len(typePronunciations) > 0 {
-				trailing3 := speech.GetTrailing3Spoken(callsign)
-				if trailing3 != "" {
-					// Create a copy with TypeTrailing3 addressing form.
-					// Bake /T into the callsign so downstream code gets it automatically.
-					typeAc := sttAc
-					typeAc.Callsign += "/T"
-					typeAc.AddressingForm = sim.AddressingFormTypeTrailing3
-					typeAc.LastAddressed = lastAddressedCallsign == typeAc.Callsign
-
-					// Add entry for each pronunciation variant that doesn't contain numbers
-					// (to avoid confusion with other callsigns)
-					for _, typeSpoken := range typePronunciations {
-						if strings.ContainsAny(typeSpoken, "0123456789") {
-							continue
-						}
-						key := typeSpoken + " " + trailing3
-						acCtx[key] = typeAc
-					}
-				}
+		if addresses := typeAddresses(string(trk.ADSBCallsign), sttAc.AircraftType); len(addresses) > 0 {
+			// Create a copy with TypeTrailing3 addressing form.
+			// Bake /T into the callsign so downstream code gets it automatically.
+			typeAc := sttAc
+			typeAc.Callsign += "/T"
+			typeAc.AddressingForm = sim.AddressingFormTypeTrailing3
+			typeAc.LastAddressed = lastAddressedCallsign == typeAc.Callsign
+			for _, address := range addresses {
+				acCtx[address] = typeAc
 			}
 		}
 	}
 
 	return acCtx
+}
+
+// spokenFixes returns the names that a controller may say for the fixes,
+// from the pronunciation files, as a map from name to fix.
+func spokenFixes(fixes []string) map[string]string {
+	spoken := make(map[string]string)
+	for _, fix := range fixes {
+		// For 4-letter ICAO airports, add all telephony variants so STT can match any of them.
+		// For 3-letter identifiers, prefer navaid lookup (via GetFixTelephony) since these
+		// are typically VORs, not airports. This avoids collisions where a 3-letter VOR
+		// identifier matches a foreign airport ICAO code.
+		if len(fix) == 4 {
+			if variants := speech.GetAirportTelephonyVariants(fix); len(variants) > 0 {
+				for _, variant := range variants {
+					spoken[variant] = fix
+				}
+				continue
+			}
+		}
+		spoken[speech.GetFixTelephony(fix)] = fix
+	}
+	return spoken
+}
+
+// typeAddresses returns the ways to address a GA aircraft by its type and
+// the last three characters of its callsign, like "skyhawk 3 alpha bravo".
+func typeAddresses(callsign, acType string) []string {
+	if !strings.HasPrefix(callsign, "N") || acType == "" {
+		return nil
+	}
+	trailing3 := speech.GetTrailing3Spoken(callsign)
+	if trailing3 == "" {
+		return nil
+	}
+	var addresses []string
+	for _, typeSpoken := range speech.GetACTypePronunciations(acType) {
+		// A type name with a number in it could be taken for another
+		// callsign.
+		if !strings.ContainsAny(typeSpoken, "0123456789") {
+			addresses = append(addresses, typeSpoken+" "+trailing3)
+		}
+	}
+	return addresses
+}
+
+// UpdateSpokenNames returns a recorded context with the names that the
+// pronunciation files give its fixes and aircraft types now. A recorded
+// context holds the names from the time of its transmission.
+func UpdateSpokenNames(aircraft map[string]Aircraft) map[string]Aircraft {
+	// ids returns the fixes of a map from spoken name to fix, in a fixed
+	// order.
+	ids := func(spoken map[string]string) []string {
+		return slices.Compact(slices.Sorted(maps.Values(spoken)))
+	}
+	// Whether the controller last spoke to each aircraft by its type.
+	lastAddressedByType := make(map[string]bool)
+	for _, ac := range aircraft {
+		if ac.AddressingForm == sim.AddressingFormTypeTrailing3 && ac.LastAddressed {
+			lastAddressedByType[strings.TrimSuffix(ac.Callsign, "/T")] = true
+		}
+	}
+
+	updated := make(map[string]Aircraft, len(aircraft))
+	for _, name := range slices.Sorted(maps.Keys(aircraft)) {
+		ac := aircraft[name]
+		// The entries by type are made again from the one by callsign.
+		if ac.AddressingForm == sim.AddressingFormTypeTrailing3 {
+			continue
+		}
+		if len(ac.Fixes) > 0 {
+			ac.Fixes = spokenFixes(ids(ac.Fixes))
+		}
+		if len(ac.ApproachFixes) > 0 {
+			approachFixes := make(map[string]map[string]string, len(ac.ApproachFixes))
+			for approach, fixes := range ac.ApproachFixes {
+				approachFixes[approach] = make(map[string]string, len(fixes))
+				for _, fix := range ids(fixes) {
+					approachFixes[approach][speech.GetFixTelephony(fix)] = fix
+				}
+			}
+			ac.ApproachFixes = approachFixes
+		}
+		updated[name] = ac
+
+		typeAc := ac
+		typeAc.Callsign += "/T"
+		typeAc.AddressingForm = sim.AddressingFormTypeTrailing3
+		typeAc.LastAddressed = lastAddressedByType[ac.Callsign]
+		for _, address := range typeAddresses(ac.Callsign, ac.AircraftType) {
+			updated[address] = typeAc
+		}
+	}
+	return updated
 }
 
 // spokenRunway returns the spoken form of a runway: "31L" is "three one

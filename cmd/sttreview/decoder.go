@@ -158,10 +158,11 @@ func (c *decodeCache) save() error {
 
 // decoderSources are the files, relative to the root of the repository,
 // that the decoder's outputs depend on: its package, the speech package
-// that gives the spoken names of procedures, and the pronunciations of
-// those names. Other code and data can change an output too, such as the
-// aircraft performance database for speed limits, but they rarely do.
-var decoderSources = []string{"speech/stt/*.go", "speech/*.go", "resources/saysid.json", "resources/saystar.json"}
+// that gives the spoken names of fixes, procedures and aircraft types, and
+// the pronunciation files that hold those names. Other code and data can
+// change an output too, such as the aircraft performance database for
+// speed limits, but they rarely do.
+var decoderSources = []string{"speech/stt/*.go", "speech/*.go", "resources/say*.json"}
 
 // decoderFingerprint returns a hash of the decoder's sources, other than
 // tests.

@@ -36,6 +36,11 @@
 // of the transmission (see fillTraceContexts). A transmission's signals say
 // so if its decode differs without them, which is the fix prior's doing.
 //
+// A report's aircraft context holds the spoken names of fixes and aircraft
+// types from the time of the transmission. sttreview replaces them with the
+// names that the pronunciation files (resources/say*.json) give now, so
+// that a change to those files shows in the decodes.
+//
 // With -score, sttreview instead reports, for vice's transcripts and each
 // model's, how often the current decoder's output is the label's: the
 // accuracy of the whole pipeline from audio to command.
@@ -113,6 +118,12 @@ func run(mirror string) error {
 		return err
 	}
 	fmt.Printf("The nav traces give the position and route of aircraft in %d of %d transmissions\n", traced, len(reports))
+	// A report holds the spoken names of its time. The decoder is judged
+	// with the names that the pronunciation files give now.
+	db.InitDB()
+	for _, r := range reports {
+		r.STTAircraft = stt.UpdateSpokenNames(r.STTAircraft)
+	}
 	cache, err := loadTranscriptCache(*cacheFlag)
 	if err != nil {
 		return err
@@ -149,7 +160,6 @@ func run(mirror string) error {
 		modelPaths = append(modelPaths, strings.Split(*modelsFlag, ",")...)
 	}
 	models := util.MapSlice(modelPaths, modelName)
-	db.InitDB()
 	stt.DisableStdoutTrace()
 	parakeet.SetLogCallback(nil)
 
