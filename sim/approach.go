@@ -779,17 +779,32 @@ func (s *Sim) checkVisibility(ac *Aircraft, p math.Point2LL) VisualEligibility {
 
 // Tunables for the pilot-vision model.
 const (
-	visualMaxBearingOff  = 120  // degrees off nose; forward visibility arc
-	visualFieldProb      = 0.15 // fraction of pilots who spontaneously report field in sight
-	visualRequestProb    = 0.3  // fraction of field-in-sight pilots who also request the visual
-	pilotLookDurationMin = 10 * time.Second
-	pilotLookDurationMax = 20 * time.Second
-	pilotNoReportProb    = 0.12 // probability a "looking" pilot never speaks up this window
+	visualMaxBearingOff     = 120  // degrees off nose; forward visibility arc
+	visualFieldProb         = 0.15 // fraction of pilots who spontaneously report field in sight
+	expectedVisualFieldProb = 0.5  // the fraction while they expect a visual approach
+	visualRequestProb       = 0.3  // fraction of field-in-sight pilots who also request the visual
+	pilotLookDurationMin    = 10 * time.Second
+	pilotLookDurationMax    = 20 * time.Second
+	pilotNoReportProb       = 0.12 // probability a "looking" pilot never speaks up this window
 
 	// Above this height AGL, arrivals won't *spontaneously* report the field or a
 	// reporting point in sight; they wait until descended into the terminal
 	// environment. Does not affect controller-prompted (AP/RP command) reports.
 	maxSpontaneousFieldInSightAGL = 8000 // ft AGL
+
+	// Arrivals spontaneously report the field in sight only once the
+	// estimated track miles to landing (Aircraft.trackMilesToLanding) are
+	// within a limit drawn for each pilot from this range, so that the
+	// controller will soon clear them for an approach. The estimate goes
+	// by way of a point this far out along the approach.
+	minFieldReportDistance  = 14 // nm
+	maxFieldReportDistance  = 22 // nm
+	fieldReportGateDistance = 10 // nm
+
+	// The chance that a pilot who is inclined to report the field looks
+	// for it in a given second; pilotSeeProb gives the chance that a look
+	// finds it.
+	spontaneousFieldLookProb = 0.1
 
 	// Pilots expecting a charted visual approach only spontaneously report one
 	// of its reporting points in sight when it is ahead of them: within this
@@ -870,50 +885,45 @@ func relativeAltitudeVisibility(altDiffFt, distNM float32) float32 {
 	return math.Lerp(t, 1, groundClutterFactor)
 }
 
-// checkSpontaneousVisualRequest handles two per-tick behaviours for an
-// arrival that has spontaneous-report flags set at spawn:
-//
-//  1. If VisualRequestDistance > 0 and the aircraft is closer to the arrival
-//     airport than that, perform a single visibility check; request the
-//     visual approach if the field is in sight, otherwise give up.
-//     VisualRequestDistance is zeroed either way to prevent retries.
-//
-//  2. Otherwise, if WantsVisual, report "field in sight" the first tick the
-//     field becomes visible. FieldInSight is then set, which disarms this
-//     function via canRequestVisualApproach.
-func (s *Sim) checkSpontaneousVisualRequest(ac *Aircraft) {
-	if !ac.canRequestVisualApproach() || s.hasPendingCheckIn(ac.ADSBCallsign) {
+// checkSpontaneousFieldInSight has a pilot who is inclined to report things
+// in sight (volunteersSightings) report the field in sight once they see it
+// and are close enough to landing that the controller will soon clear them
+// for an approach. Some of them also request the visual approach, unless
+// it is the approach they already expect. The check runs once a second,
+// and the pilot picks out the field on a given second with a probability
+// that falls off toward the limit of the visual range.
+func (s *Sim) checkSpontaneousFieldInSight(ac *Aircraft) {
+	if !ac.volunteersSightings() || !ac.canReportFieldInSight() || s.hasPendingCheckIn(ac.ADSBCallsign) {
 		return
 	}
 
-	// Don't spontaneously report the field in sight from high altitude; wait
-	// until the aircraft has descended into the terminal environment.
-	if ac.Altitude()-ac.ArrivalAirportElevation() > maxSpontaneousFieldInSightAGL {
+	// Don't spontaneously report the field in sight from high altitude or far
+	// from landing; wait until the aircraft has descended into the terminal
+	// environment and is nearly ready for an approach clearance.
+	if ac.Altitude()-ac.ArrivalAirportElevation() > maxSpontaneousFieldInSightAGL ||
+		ac.trackMilesToLanding() > ac.FieldReportDistance {
 		return
 	}
 
-	if ac.VisualApproachRequestDistance > 0 {
-		dist := math.NMDistance2LL(ac.Position(), ac.ArrivalAirportLocation())
-		if dist > ac.VisualApproachRequestDistance {
-			return
-		}
-		if s.checkAirportVisibility(ac).Visible {
-			ac.FieldInSight = true
-			ac.RequestedVisualApproach = true
-			s.enqueuePilotTransmission(ac.ADSBCallsign, ac.ControllerFrequency, PendingTransmissionRequestVisual)
-		}
-		ac.VisualApproachRequestDistance = 0
-	} else if ac.WantsVisualApproach && s.checkAirportVisibility(ac).Visible {
-		ac.FieldInSight = true
+	elig := s.checkAirportVisibility(ac)
+	if !elig.Visible || s.Rand.Float32() >= spontaneousFieldLookProb*pilotSeeProb(elig.MaxRange, elig.Distance) {
+		return
+	}
+
+	ac.FieldInSight = true
+	if ac.WillRequestVisualApproach && ac.Nav.Approach.Assigned.Type != av.VisualApproach {
+		ac.RequestedVisualApproach = true
+		s.enqueuePilotTransmission(ac.ADSBCallsign, ac.ControllerFrequency, PendingTransmissionRequestVisual)
+	} else {
 		s.enqueuePilotTransmission(ac.ADSBCallsign, ac.ControllerFrequency, PendingTransmissionSpontaneousFieldInSight)
 	}
 }
 
 // checkSpontaneousReportingPoint has a pilot who is inclined to report things
-// in sight (WantsVisualApproach) report a reporting point of the charted
+// in sight (volunteersSightings) report a reporting point of the charted
 // visual approach they are expecting once one is in view ahead of them.
 func (s *Sim) checkSpontaneousReportingPoint(ac *Aircraft) {
-	if !ac.WantsVisualApproach || ac.SightedReportingPoint != nil || ac.ControllerFrequency == "" {
+	if !ac.volunteersSightings() || ac.SightedReportingPoint != nil || ac.ControllerFrequency == "" {
 		return
 	}
 	points := ac.expectedReportingPoints()

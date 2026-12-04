@@ -290,7 +290,7 @@ func TestExpectApproachResetsReportingPoint(t *testing.T) {
 				t.Errorf("inquiry after reassignment: got %+v, want looking IMC", intent)
 			}
 			vs.SetMETAR("KJFK 10SM CLR")
-			vs.AC.WantsVisualApproach = true
+			vs.AC.VolunteersSightingsExpectingVisual = true
 			vs.Sim.checkSpontaneousReportingPoint(vs.AC)
 			if !vs.HasPendingTransmission(PendingTransmissionSpontaneousReportingPointInSight) {
 				t.Error("new approach's landmark was not spontaneously reported")
@@ -414,7 +414,7 @@ func TestSpontaneousReportingPoint(t *testing.T) {
 		{name: "ahead", rp: testBridge, report: true},
 		{name: "off to the side", rp: withLocation(fromTestPosition(40, 5)), report: true},
 		{name: "doesn't report things", rp: testBridge,
-			setup: func(vs *VisualScenario) { vs.AC.WantsVisualApproach = false }},
+			setup: func(vs *VisualScenario) { vs.AC.VolunteersSightingsExpectingVisual = false }},
 		{name: "too close", rp: withLocation(fromTestPosition(0, 2))},
 		{name: "too far", rp: withLocation(fromTestPosition(0, 12))},
 		{name: "too far off the nose", rp: withLocation(fromTestPosition(60, 5))},
@@ -426,7 +426,7 @@ func TestSpontaneousReportingPoint(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			vs := newReportingPointScenario(t, c.rp)
-			vs.AC.WantsVisualApproach = true
+			vs.AC.VolunteersSightingsExpectingVisual = true
 			if c.setup != nil {
 				c.setup(vs)
 			}

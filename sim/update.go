@@ -729,7 +729,7 @@ func (s *Sim) updateState() {
 			// Enqueue a spontaneous "field in sight" or reporting point "in
 			// sight" transmission if the pilot wants to report and it is
 			// currently visible.
-			s.checkSpontaneousVisualRequest(ac)
+			s.checkSpontaneousFieldInSight(ac)
 			s.checkSpontaneousReportingPoint(ac)
 			s.checkReportEstablished(ac)
 			ac.dropVoidTowerContact()

@@ -103,12 +103,16 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 
 	ac.maybeSetGoAround(s.State.LaunchConfig.GoAroundRate, s.Rand)
 
-	// Decide at creation whether this pilot will spontaneously report field in sight and, among
-	// those, whether they will also request the visual approach. VisualRequestDistance, when set,
-	// gates the request to the first tick inside that distance.
-	ac.WantsVisualApproach = s.Rand.Float32() < visualFieldProb
-	if ac.WantsVisualApproach && s.Rand.Float32() < visualRequestProb {
-		ac.VisualApproachRequestDistance = s.Rand.Float32Range(9, 16)
+	// Decide at creation whether this pilot will spontaneously report field in sight, how close
+	// to landing they have to be to do so, and whether they will also request the visual approach.
+	// One draw decides both kinds of volunteering, so every pilot who volunteers when expecting an
+	// instrument approach also does when expecting a visual one.
+	r := s.Rand.Float32()
+	ac.VolunteersSightings = r < visualFieldProb
+	ac.VolunteersSightingsExpectingVisual = r < expectedVisualFieldProb
+	if ac.VolunteersSightingsExpectingVisual {
+		ac.WillRequestVisualApproach = s.Rand.Float32() < visualRequestProb
+		ac.FieldReportDistance = s.Rand.Float32Range(minFieldReportDistance, maxFieldReportDistance)
 	}
 
 	if err := s.ERAMComputer.AssignSquawk(ac, &nasFp, s.Rand); err != nil {

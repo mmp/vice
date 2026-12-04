@@ -1134,6 +1134,44 @@ func TestFAFSegment(t *testing.T) {
 	}
 }
 
+// PointsBeforeThreshold measures back along each route, through any turn
+// before the runway, extends a short route straight back, and falls back to
+// the extended centerline for an approach without routes.
+func TestPointsBeforeThreshold(t *testing.T) {
+	thr35 := math.Point2LL{-111.96, 40.77}
+	nmPerLongitude := math.NMPerLongitudeAt(thr35)
+	at := func(fix string, from math.Point2LL, hdg math.TrueHeading, dist float32) Waypoint {
+		return Waypoint{Fix: fix, Location: math.Offset2LL(from, hdg, dist)}
+	}
+	near := func(p, q math.Point2LL) bool { return math.NMDistance2LL(p, q) < 0.05 }
+
+	// The final turns onto the runway 2nm out and comes from the southeast
+	// before that, like PHNL's LDA 26L, with a feeder 12nm further out.
+	turn := at("TURN", thr35, 180, 2)
+	iaf := at("IAF", turn.Location, 135, 20)
+	dogleg := &Approach{Type: LDAApproach, Runway: "35", Threshold: thr35,
+		Waypoints: []WaypointArray{{iaf, at("IF", turn.Location, 135, 8), turn, at("RW35", thr35, 0, 0)}}}
+	if pts := dogleg.PointsBeforeThreshold(10, nmPerLongitude); len(pts) != 1 ||
+		!near(pts[0], math.Offset2LL(turn.Location, 135, 8)) {
+		t.Errorf("dogleg: got %v, expected 8nm southeast of the turn", pts)
+	}
+
+	// One route is too short and extends straight back.
+	short := &Approach{Type: RNAVApproach, Runway: "35", Threshold: thr35,
+		Waypoints: []WaypointArray{
+			{at("IF", thr35, 180, 6), at("RW35", thr35, 0, 0)},
+			{at("IAF", thr35, 200, 15), at("IF", thr35, 180, 6), at("RW35", thr35, 0, 0)},
+		}}
+	if pts := short.PointsBeforeThreshold(10, nmPerLongitude); len(pts) != 2 || !near(pts[0], math.Offset2LL(thr35, 180, 10)) {
+		t.Errorf("short route: got %v, expected the first point 10nm south", pts)
+	}
+
+	visual := &Approach{Type: VisualApproach, Runway: "35", Threshold: thr35, OppositeThreshold: math.Offset2LL(thr35, 0, 1.5)}
+	if pts := visual.PointsBeforeThreshold(10, nmPerLongitude); len(pts) != 1 || !near(pts[0], math.Offset2LL(thr35, 180, 10)) {
+		t.Errorf("no routes: got %v, expected 10nm out on the extended centerline", pts)
+	}
+}
+
 // ILS and localizer approaches must be aligned with their runway; hand-written
 // approaches of other kinds have been given those types to get localizer-style
 // intercepts, and an offset localizer is an LDA.

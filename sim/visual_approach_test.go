@@ -156,9 +156,23 @@ func (vs *VisualScenario) CheckDelayedFieldInSight() {
 	vs.Sim.processFutureFieldChecks()
 }
 
-// CheckSpontaneousVisual runs the spontaneous visual request check.
-func (vs *VisualScenario) CheckSpontaneousVisual() {
-	vs.Sim.checkSpontaneousVisualRequest(vs.AC)
+// ReportsFieldWithin makes the pilot one who spontaneously reports the field
+// in sight once within limit track miles of landing on the expected ILS.
+func (vs *VisualScenario) ReportsFieldWithin(limit float32) {
+	vs.AC.VolunteersSightings = true
+	vs.AC.FieldReportDistance = limit
+	vs.AC.Nav.Approach.Assigned = vs.Sim.State.Airports["KJFK"].Approaches[vs.AC.Nav.Approach.AssignedId]
+}
+
+// CheckSpontaneousFieldInSight runs the once-a-second spontaneous field in
+// sight check for up to five minutes, stopping once the pilot reports.
+func (vs *VisualScenario) CheckSpontaneousFieldInSight() {
+	for range 300 {
+		if vs.AC.FieldInSight {
+			return
+		}
+		vs.Sim.checkSpontaneousFieldInSight(vs.AC)
+	}
 }
 
 // PendingTransmissions returns all pending transmission types for this aircraft.
@@ -235,7 +249,7 @@ func (vs *VisualScenario) ExpectIMC(intent speech.CommandIntent) {
 // assigned, on frequency, positioned at the given location heading in the
 // given direction. Its arrival airport is at the origin (the zero
 // ArrivalAirportLocation), matching makeVisualTestSim. Suitable for
-// canRequestVisualApproach and checkSpontaneousVisualRequest tests.
+// canReportFieldInSight tests.
 func makeVisualTestAircraft(pos math.Point2LL, heading math.MagneticHeading) *Aircraft {
 	return makeVisualTestAircraftAlt(pos, heading, 3000) // default 3000ft MSL
 }
@@ -427,7 +441,7 @@ func TestCheckVisualEligibility(t *testing.T) {
 	}
 }
 
-func TestCanRequestVisualApproach(t *testing.T) {
+func TestCanReportFieldInSight(t *testing.T) {
 	tests := []struct {
 		name string
 		ac   *Aircraft
@@ -496,7 +510,7 @@ func TestCanRequestVisualApproach(t *testing.T) {
 			want: false,
 		},
 		{
-			name: "Already on a visual approach",
+			name: "Expecting a charted visual approach",
 			ac: func() *Aircraft {
 				ac := makeVisualTestAircraft(math.Point2LL{}, 180)
 				ac.Nav.Approach.Assigned = &av.Approach{
@@ -507,14 +521,42 @@ func TestCanRequestVisualApproach(t *testing.T) {
 			}(),
 			want: false,
 		},
+		{
+			name: "Expecting a visual approach",
+			ac: func() *Aircraft {
+				ac := makeVisualTestAircraft(math.Point2LL{}, 180)
+				ac.Nav.Approach.Assigned = &av.Approach{
+					Type:   av.VisualApproach,
+					Runway: "13L",
+				}
+				return ac
+			}(),
+			want: true,
+		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := tt.ac.canRequestVisualApproach(); got != tt.want {
-				t.Errorf("canRequestVisualApproach() = %v, want %v", got, tt.want)
+			if got := tt.ac.canReportFieldInSight(); got != tt.want {
+				t.Errorf("canReportFieldInSight() = %v, want %v", got, tt.want)
 			}
 		})
+	}
+}
+
+// A pilot's inclination to volunteer sightings follows the approach they
+// expect: visual approaches of either kind use the expecting-visual draw.
+func TestVolunteersSightings(t *testing.T) {
+	ac := makeVisualTestAircraft(math.Point2LL{}, 180)
+	ac.VolunteersSightingsExpectingVisual = true
+	if ac.volunteersSightings() {
+		t.Error("volunteers sightings while expecting an ILS")
+	}
+	for _, typ := range []av.ApproachType{av.VisualApproach, av.ChartedVisualApproach} {
+		ac.Nav.Approach.Assigned = &av.Approach{Type: typ, Runway: "13L"}
+		if !ac.volunteersSightings() {
+			t.Errorf("doesn't volunteer sightings while expecting a %s approach", typ)
+		}
 	}
 }
 
@@ -2473,16 +2515,46 @@ func TestScenarioSpontaneousFieldInSight(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc, Elevation: 13})
 
+	// 5nm north of the field, about 18 track miles from landing by way of
+	// the point 10nm out on the final from the northwest.
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
-	vs.AC.WantsVisualApproach = true
+	vs.ReportsFieldWithin(20)
 
-	vs.CheckSpontaneousVisual()
+	vs.CheckSpontaneousFieldInSight()
 
 	if !vs.AC.FieldInSight {
 		t.Error("expected FieldInSight once eligibility holds")
 	}
 	if !vs.HasPendingTransmission(PendingTransmissionSpontaneousFieldInSight) {
 		t.Error("expected PendingTransmissionSpontaneousFieldInSight to be enqueued")
+	}
+}
+
+// An aircraft that sees the field but has to fly past it and turn around
+// to land doesn't report it until it is close to landing.
+func TestScenarioSpontaneousFieldInSightWaitsUntilCloseToLanding(t *testing.T) {
+	airportLoc := math.Point2LL{0, 0}
+	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc, Elevation: 13})
+
+	// 5nm southeast of the field, headed for it, landing toward the
+	// southeast: 25 track miles from landing.
+	vs := NewVisualScenario(t, airportLoc, "13L", math.Offset2LL(airportLoc, 130, 5), 310)
+	vs.ReportsFieldWithin(20)
+	if !vs.Sim.checkAirportVisibility(vs.AC).Visible {
+		t.Fatal("the field should be visible")
+	}
+
+	vs.CheckSpontaneousFieldInSight()
+	if vs.AC.FieldInSight || len(vs.PendingTransmissions()) > 0 {
+		t.Fatal("reported the field in sight 25 track miles from landing")
+	}
+
+	// Turned onto the final 8nm out: 12 track miles.
+	vs.SetPosition(math.Offset2LL(airportLoc, 310, 8))
+	vs.AC.Nav.FlightState.Heading = 130
+	vs.CheckSpontaneousFieldInSight()
+	if !vs.HasPendingTransmission(PendingTransmissionSpontaneousFieldInSight) {
+		t.Error("expected PendingTransmissionSpontaneousFieldInSight on the final")
 	}
 }
 
@@ -2495,10 +2567,10 @@ func TestScenarioSpontaneousFieldInSightSuppressedByAtFixClearance(t *testing.T)
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc, Elevation: 13})
 
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
-	vs.AC.WantsVisualApproach = true
+	vs.ReportsFieldWithin(20)
 	vs.AC.Nav.Approach.AtFixClearedRoute = []av.Waypoint{{Fix: "FAF13L", Location: airportLoc}}
 
-	vs.CheckSpontaneousVisual()
+	vs.CheckSpontaneousFieldInSight()
 
 	if vs.AC.FieldInSight {
 		t.Error("FieldInSight should not be set after at-fix approach clearance")
@@ -2512,42 +2584,71 @@ func TestScenarioSpontaneousVisualRequest(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc, Elevation: 13})
 
-	// Aircraft starts 5nm north — well inside the request distance.
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
-	vs.AC.VisualApproachRequestDistance = 10
+	vs.ReportsFieldWithin(20)
+	vs.AC.WillRequestVisualApproach = true
 
-	vs.CheckSpontaneousVisual()
+	vs.CheckSpontaneousFieldInSight()
 
 	if !vs.AC.FieldInSight {
 		t.Error("expected FieldInSight")
 	}
 	if !vs.AC.RequestedVisualApproach {
-		t.Error("expected RequestedVisualApproach when within VisualApproachRequestDistance")
-	}
-	if vs.AC.VisualApproachRequestDistance != 0 {
-		t.Error("expected VisualApproachRequestDistance cleared after check")
+		t.Error("expected RequestedVisualApproach")
 	}
 	if !vs.HasPendingTransmission(PendingTransmissionRequestVisual) {
 		t.Error("expected PendingTransmissionRequestVisual to be enqueued")
 	}
 }
 
-func TestScenarioVisualRequestGivesUpIfFieldNotVisible(t *testing.T) {
+// A pilot who will request the visual approach keeps looking for the
+// field until they see it.
+func TestScenarioVisualRequestWaitsForField(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc, Elevation: 13})
 
-	// Aircraft within request distance but with the airport obscured.
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
 	vs.SetMETAR("KJFK 1SM FG OVC003") // IMC + obscuration
-	vs.AC.VisualApproachRequestDistance = 10
+	vs.ReportsFieldWithin(20)
+	vs.AC.WillRequestVisualApproach = true
 
-	vs.CheckSpontaneousVisual()
-
-	if vs.AC.RequestedVisualApproach {
-		t.Error("should not request visual when field not visible")
+	vs.CheckSpontaneousFieldInSight()
+	if vs.AC.FieldInSight || vs.AC.RequestedVisualApproach {
+		t.Fatal("should not request visual when field not visible")
 	}
-	if vs.AC.VisualApproachRequestDistance != 0 {
-		t.Error("VisualApproachRequestDistance should be cleared after the one-shot check")
+
+	vs.SetMETAR("KJFK 10SM BKN050")
+	vs.CheckSpontaneousFieldInSight()
+	if !vs.HasPendingTransmission(PendingTransmissionRequestVisual) {
+		t.Error("expected PendingTransmissionRequestVisual once the field is visible")
+	}
+}
+
+// A pilot told to expect the visual approach reports the field in sight
+// but has no need to request the visual.
+func TestScenarioSpontaneousFieldInSightExpectingVisual(t *testing.T) {
+	airportLoc := math.Point2LL{0, 0}
+	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc, Elevation: 13})
+
+	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
+	vs.AC.VolunteersSightingsExpectingVisual = true
+	vs.AC.WillRequestVisualApproach = true
+	vs.AC.FieldReportDistance = 20
+	vs.AC.Nav.Approach.AssignedId = "_VIS13L"
+	vs.AC.Nav.Approach.Assigned = &av.Approach{
+		Id:        "_VIS13L",
+		Type:      av.VisualApproach,
+		Runway:    "13L",
+		Waypoints: testApproachWaypoints("KJFK", "13L", airportLoc),
+	}
+
+	vs.CheckSpontaneousFieldInSight()
+
+	if vs.AC.RequestedVisualApproach || vs.HasPendingTransmission(PendingTransmissionRequestVisual) {
+		t.Error("requested the visual approach it already expects")
+	}
+	if !vs.HasPendingTransmission(PendingTransmissionSpontaneousFieldInSight) {
+		t.Error("expected PendingTransmissionSpontaneousFieldInSight to be enqueued")
 	}
 }
 

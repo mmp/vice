@@ -170,14 +170,18 @@ type Aircraft struct {
 	// RequestedVisualApproach is set when the pilot has spontaneously requested
 	// the visual approach (field in sight). Prevents repeated requests.
 	RequestedVisualApproach bool
-	// WantsVisualApproach is decided at aircraft creation: whether this pilot spontaneously reports
-	// field in sight when eligible, or, when expecting a charted visual approach, one of its
-	// reporting points.
-	WantsVisualApproach bool
-	// VisualApproachRequestDistance, if non-zero, is the distance (NM) from the arrival airport at
-	// which the pilot will perform a single visibility check and request the visual approach if the
-	// field is in sight. Set to zero after the check (requested or given up) to prevent retries.
-	VisualApproachRequestDistance float32
+	// VolunteersSightings is decided at aircraft creation: whether this pilot spontaneously reports
+	// the field in sight when eligible, or, when expecting a charted visual approach, one of its
+	// reporting points. VolunteersSightingsExpectingVisual decides it instead while the pilot
+	// expects a visual approach of either kind.
+	VolunteersSightings                bool
+	VolunteersSightingsExpectingVisual bool
+	// WillRequestVisualApproach is decided at aircraft creation: whether this pilot's spontaneous
+	// report of the field in sight also requests the visual approach.
+	WillRequestVisualApproach bool
+	// FieldReportDistance is decided at aircraft creation: the pilot spontaneously reports the
+	// field in sight only once the estimated track miles to landing are within it.
+	FieldReportDistance float32
 
 	// ReportEstablished is set when the controller asked the pilot to report
 	// established on the approach they are cleared for; the pilot reports
@@ -264,11 +268,24 @@ func (ac *Aircraft) maybeSetGoAround(goAroundRate float32, r *rand.Rand) {
 	ac.GoAroundDistance = &d
 }
 
-// canRequestVisualApproach reports whether an aircraft is eligible to
-// spontaneously request the visual approach. The aircraft must be an
-// arrival on frequency, assigned a non-visual approach that hasn't been
-// cleared yet, and must not have already made the request.
-func (ac *Aircraft) canRequestVisualApproach() bool {
+// volunteersSightings reports whether the pilot spontaneously reports the
+// field, or a reporting point of an expected charted visual approach, in
+// sight. A pilot told to expect a visual approach knows that the controller
+// needs the report to clear them and is more likely to volunteer it.
+func (ac *Aircraft) volunteersSightings() bool {
+	if appr := ac.Nav.Approach.Assigned; appr != nil &&
+		(appr.Type == av.VisualApproach || appr.Type == av.ChartedVisualApproach) {
+		return ac.VolunteersSightingsExpectingVisual
+	}
+	return ac.VolunteersSightings
+}
+
+// canReportFieldInSight reports whether an aircraft is eligible to
+// spontaneously report the field in sight. The aircraft must be an arrival
+// on frequency, expecting an approach that hasn't been cleared yet, and
+// must not have already reported the field. A pilot expecting a charted
+// visual approach reports its reporting points instead.
+func (ac *Aircraft) canReportFieldInSight() bool {
 	if ac.IsDeparture() || ac.FieldInSight || ac.RequestedVisualApproach || ac.ControllerFrequency == "" {
 		return false
 	}
@@ -276,7 +293,20 @@ func (ac *Aircraft) canRequestVisualApproach() bool {
 		return false
 	}
 	appr := ac.Nav.Approach.Assigned
-	return appr != nil && appr.Type != av.ChartedVisualApproach && appr.Type != av.VisualApproach
+	return appr != nil && appr.Type != av.ChartedVisualApproach
+}
+
+// trackMilesToLanding estimates how far the aircraft has to fly to land on
+// its expected approach: to the point fieldReportGateDistance nm of track
+// out along the approach, then along it to the threshold. Going by way of
+// that point, rather than straight to the runway, counts the turnaround of
+// an aircraft that has to fly past the airport to land. With several routes
+// to the runway, the aircraft goes by way of the nearest.
+func (ac *Aircraft) trackMilesToLanding() float32 {
+	gates := ac.Nav.Approach.Assigned.PointsBeforeThreshold(fieldReportGateDistance, ac.NmPerLongitude())
+	return slices.Min(util.MapSlice(gates, func(p math.Point2LL) float32 {
+		return math.NMDistance2LL(ac.Position(), p)
+	})) + fieldReportGateDistance
 }
 
 // bearingTo returns the magnetic bearing from the aircraft to p.

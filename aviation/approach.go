@@ -442,6 +442,28 @@ func (ap *Approach) FinalApproachCourse(nmPerLongitude, magneticVariation float3
 	return math.Heading2LL(line[0], line[1])
 }
 
+// PointsBeforeThreshold returns the point dist nm of track before the end
+// of each of the approach's routes, which is the runway threshold. A route
+// shorter than dist is extended straight back along its first leg. An
+// approach without routes gives the point on the runway's extended
+// centerline.
+func (ap *Approach) PointsBeforeThreshold(dist, nmPerLongitude float32) []math.Point2LL {
+	var pts []math.Point2LL
+	for _, wps := range ap.Waypoints {
+		path := PathFromRoutePoints(util.MapSlice(wps, func(wp Waypoint) CRDARoutePoint {
+			return CRDARoutePoint{Fix: wp.Fix, Location: wp.Location, Arc: wp.Arc()}
+		}), nmPerLongitude)
+		if len(path.Segments) > 0 {
+			p, _ := path.PointAtDistance(path.Length - dist)
+			pts = append(pts, math.NM2LL(p, nmPerLongitude))
+		}
+	}
+	if len(pts) == 0 {
+		pts = append(pts, math.Offset2LL(ap.Threshold, math.OppositeHeading(ap.RunwayHeading()), dist))
+	}
+	return pts
+}
+
 // maxLocalizerOffset is how far, in degrees, an ILS or localizer approach's
 // final approach course may be from its runway: a localizer offset further
 // than that is an LDA. The largest offset among the CIFP's ILS and localizer
