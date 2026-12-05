@@ -149,30 +149,36 @@
         "default_consolidation": {
           "29": []
         }
+      },
+      "29H": {
+        "inbound_assignments": {
+          "VNYRD1.RGOOD": "33",
+          "WNDSR2": "41",
+          "SERFR4": "14",
+          "DYAMD5": "33"
+        },
+        "departure_assignments": {},
+        "default_consolidation": {
+          "29": ["32"]
+        }
       }
     },
-    "filters": {
-      "inhibit_ca": [
-        {
-          "id": "Q4UNOCA",
-          "description": "SUTRO CONFLICT SUPPRESS",
-          "type": "polygon",
-          "floor": 0,
-          "ceiling": 19000,
-          "vertices": [
-            "N037.37.09.867,W122.22.25.907",
-            "N037.33.45.411,W122.51.17.792",
-            "N037.44.00.756,W122.51.28.366",
-            "N037.51.56.711,W122.39.40.847",
-            "N037.55.36.877,W122.32.17.713",
-            "N037.59.59.011,W122.24.57.216",
-            "N037.37.09.867,W122.22.25.907"
-          ]
-        }
-      ]
+    "controllers": {
+      "29": {
+        "altitude_range": [20000, 29000],
+        "altitude_limits": [188, 999],
+        "center": "DOSCO",
+        "range": 150
+      },
+      "32": {
+        "altitude_range": [30000, 99999],
+        "altitude_limits": [278, 999],
+        "center": "DOSCO",
+        "range": 180
+      }
     },
-    "center": "TIPRE",
-    "range": 120,
+    "center": "N037.43.33.331,W122.13.24.940",
+    "range": 140,
     "video_map_file": "videomaps/ZOA.mappack",
     "arts_coordination": {
       "QQQ": {
@@ -744,6 +750,260 @@
           "from": "NCT"
         }
       ]
+    },
+    "radar_sites": {
+      "NUQ": {
+        "char": "N",
+        "position": "37.424528,-122.01511",
+        "elevation": 112,
+        "primary_range": 60,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "OAK": {
+        "char": "O",
+        "position": "37.706125,-122.22532",
+        "elevation": 50,
+        "primary_range": 60,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "BAB": {
+        "char": "B",
+        "position": "39.129919,-121.46101",
+        "elevation": 167,
+        "primary_range": 60,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "FLX": {
+        "char": "L",
+        "position": "39.405283,-118.722456",
+        "elevation": 3929,
+        "primary_range": 250,
+        "secondary_range": 250,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "MCC": {
+        "char": "M",
+        "position": "38.674069,-121.3655",
+        "elevation": 255,
+        "primary_range": 60,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "MCE": {
+        "char": "E",
+        "position": "37.287139,-120.50908",
+        "elevation": 320,
+        "primary_range": 60,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "MRY": {
+        "char": "Y",
+        "position": "36.69462,-121.76025",
+        "elevation": 449,
+        "primary_range": 60,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "QMV": {
+        "char": "Q",
+        "position": "37.923889,-122.59778",
+        "elevation": 3522,
+        "primary_range": 250,
+        "secondary_range": 250,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "QZZ": {
+        "char": "Q",
+        "position": "40.3943055556,-124.165",
+        "elevation": 3545,
+        "primary_range": 250,
+        "secondary_range": 250,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "PRB": {
+        "char": "P",
+        "position": "35.394722,-120.35444",
+        "elevation": 4920,
+        "primary_range": 250,
+        "secondary_range": 250,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "RNO": {
+        "char": "R",
+        "position": "39.501253,-119.779589",
+        "elevation": 4519,
+        "primary_range": 60,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "SAC": {
+        "char": "S",
+        "position": "38.553806,-121.269",
+        "elevation": 258,
+        "primary_range": 5,
+        "secondary_range": 250,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "SCK": {
+        "char": "A",
+        "position": "37.887714,-121.24351",
+        "elevation": 121,
+        "primary_range": 60,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "SUU": {
+        "char": "T",
+        "position": "38.250619,-121.92464",
+        "elevation": 186,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "RBL": {
+        "char": "F",
+        "position": "40.146167,-122.30453",
+        "elevation": 711,
+        "primary_range": 250,
+        "secondary_range": 250,
+        "silence_angle": 30,
+        "slope_angle": 1.3
+      },
+      "WLWA": {
+        "char": "0",
+        "position": "39.5234,-122.17",
+        "elevation": 275,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0
+      },
+      "SPZA": {
+        "char": "1",
+        "position": "39.48469,-118.857",
+        "elevation": 4150,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 1.5
+      },
+      "RNOA": {
+        "char": "2",
+        "position": "39.5837,-119.799",
+        "elevation": 5450,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0
+      },
+      "JAQA": {
+        "char": "3",
+        "position": "38.34001,-120.721",
+        "elevation": 2275,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "SMFA": {
+        "char": "4",
+        "position": "38.7824,-121.694",
+        "elevation": 200,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0
+      },
+      "SQLA": {
+        "char": "5",
+        "position": "37.41051,-122.307",
+        "elevation": 2300,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0
+      },
+      "RHVA": {
+        "char": "6",
+        "position": "37.3227,-121.755",
+        "elevation": 1000,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0
+      },
+      "O27A": {
+        "char": "7",
+        "position": "37.6415,-120.628",
+        "elevation": 300,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "SNSA": {
+        "char": "8",
+        "position": "36.5348,-121.62",
+        "elevation": 3475,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0
+      },
+      "MAEA": {
+        "char": "9",
+        "position": "37.02199,-120.135",
+        "elevation": 375,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "D86A": {
+        "char": "10",
+        "position": "36.5178,-119.414",
+        "elevation": 425,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "TRKA": {
+        "char": "11",
+        "position": "39.31711,-120.14",
+        "elevation": 5974,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      },
+      "TVLA": {
+        "char": "11",
+        "position": "38.8892,-119.998",
+        "elevation": 6338,
+        "primary_range": 1,
+        "secondary_range": 60,
+        "silence_angle": 30,
+        "slope_angle": 0.3
+      }
     }
   },
   "handoff_ids": [
