@@ -13,8 +13,11 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
+	"time"
 
 	viceserver "github.com/mmp/vice/server"
 )
@@ -27,6 +30,9 @@ type report struct {
 	// traceContext identifies what the nav traces added to the aircraft
 	// context (see fillTraceContexts), or is "" if they added nothing.
 	traceContext string
+	// built is the commit time of the vice that made the report, or zero if
+	// the report has no revision or git does not know it.
+	built time.Time
 }
 
 // loadReports returns the transmissions with audio in dir and below it, in the
@@ -64,6 +70,42 @@ func loadReports(dir string) ([]*report, error) {
 		err = fmt.Errorf("%s: no transmissions with audio", dir)
 	}
 	return reports, err
+}
+
+// fillBuildTimes sets the build time of each report from the commit time
+// of its revision in the git repository in the current directory. It
+// returns the revisions that git does not know. Builds from before vice
+// 0.15.4 report no revision.
+func fillBuildTimes(reports []*report) []string {
+	built := make(map[string]time.Time)
+	var unknown []string
+	for _, r := range reports {
+		rev := strings.TrimSuffix(r.Revision, "+modified")
+		if rev == "" {
+			continue
+		}
+		t, ok := built[rev]
+		if !ok {
+			out, err := exec.Command("git", "show", "-s", "--format=%ct", rev+"^{commit}").Output()
+			if sec, perr := strconv.ParseInt(strings.TrimSpace(string(out)), 10, 64); err == nil && perr == nil {
+				t = time.Unix(sec, 0)
+			} else {
+				unknown = append(unknown, rev)
+			}
+			built[rev] = t
+		}
+		r.built = t
+	}
+	return unknown
+}
+
+// builtTime returns the build time of the report for the page: RFC 3339,
+// or "" if it is unknown.
+func (r *report) builtTime() string {
+	if r.built.IsZero() {
+		return ""
+	}
+	return r.built.Format(time.RFC3339)
 }
 
 // reporter returns the ID that groups the report with the others from the

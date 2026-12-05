@@ -5,11 +5,11 @@
 // sttreview reviews the voice transmissions that vice users reported, in a
 // mirror of the vice-archive bucket (see cdocs/archive.md). It decodes the
 // transcript of each transmission that has not been reviewed with the
-// current decoder, ranks the ones that look wrongly decoded first, and
-// serves a page on this computer for reviewing them. The page plays a
-// transmission's audio, shows its transcripts and their decodes, and saves
-// the reviewer's answer as a label: the decoder output that the audio calls
-// for, which applies to any speech recognition model (see label).
+// current decoder, ranks them, and serves a page on this computer for
+// reviewing them. The page plays a transmission's audio, shows its
+// transcripts and their decodes, and saves the reviewer's answer as a
+// label: the decoder output that the audio calls for, which applies to any
+// speech recognition model (see label).
 //
 // A transmission is reviewed once it has a label or the reviewer dismisses
 // it. The reviewer can also ignore a reporter, for example one whose
@@ -17,6 +17,11 @@
 // reporter that are not reviewed leave the list to review, now and in later
 // runs. A report from before vice sent a reporter ID names only its session,
 // so for such a report, sttreview ignores the session instead.
+//
+// The ranking lists the transmissions from the most recent build of vice
+// first, because those show what the current code does wrong. A build is
+// as recent as the commit time of its revision. Within each build, the
+// transmissions that look wrongly decoded come first.
 //
 // Before it ranks the transmissions that are not reviewed, sttreview
 // transcribes their audio with other speech recognition models, unless the
@@ -116,6 +121,10 @@ func run(mirror string) error {
 	traced, err := fillTraceContexts(reports, filepath.Join(mirror, "navtraces"))
 	if err != nil {
 		return err
+	}
+	if unknown := fillBuildTimes(reports); len(unknown) > 0 {
+		fmt.Printf("git does not know the revisions %s, so their transmissions rank as the oldest (git fetch can add them)\n",
+			strings.Join(unknown, ", "))
 	}
 	fmt.Printf("The nav traces give the position and route of aircraft in %d of %d transmissions\n", traced, len(reports))
 	// A report holds the spoken names of its time. The decoder is judged

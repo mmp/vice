@@ -86,6 +86,7 @@ type listedItem struct {
 	Decoded    string `json:"decoded"` // the current decoder's output for Transcript
 	Score      int    `json:"score"`
 	Sample     bool   `json:"sample"`
+	Built      string `json:"built"` // see report.builtTime
 }
 
 func (s *server) serveItems(w http.ResponseWriter, r *http.Request) {
@@ -94,7 +95,7 @@ func (s *server) serveItems(w http.ResponseWriter, r *http.Request) {
 	list := make([]listedItem, len(s.items))
 	for i, it := range s.items {
 		list[i] = listedItem{ID: it.report.ID, Transcript: it.shipped.Transcript, Decoded: it.shipped.Decoded,
-			Score: it.score, Sample: it.sample}
+			Score: it.score, Sample: it.sample, Built: it.report.builtTime()}
 	}
 	writeJSON(w, list)
 }
@@ -105,6 +106,8 @@ type itemView struct {
 	Time           string         `json:"time"`
 	ReporterID     string         `json:"reporterID"`
 	SessionID      string         `json:"sessionID"`
+	Revision       string         `json:"revision"`       // of the vice that made the report
+	Built          string         `json:"built"`          // see report.builtTime
 	Transcript     string         `json:"transcript"`     // the shipped model's
 	ViceTranscript string         `json:"viceTranscript"` // the transcript that vice used
 	Model          string         `json:"model"`          // the recognizer that vice used
@@ -225,6 +228,8 @@ func (s *server) serveItem(w http.ResponseWriter, r *http.Request) {
 		Time:           it.report.Time,
 		ReporterID:     it.report.ReporterID,
 		SessionID:      it.report.SessionID,
+		Revision:       it.report.Revision,
+		Built:          it.report.builtTime(),
 		Transcript:     it.shipped.Transcript,
 		ViceTranscript: it.report.Transcript,
 		Model:          it.report.Model,

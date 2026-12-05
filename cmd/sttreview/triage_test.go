@@ -356,6 +356,25 @@ func TestFirstModelsAlwaysCompared(t *testing.T) {
 	}
 }
 
+// The transmissions from the most recent build come first, whatever their
+// scores, and those from an unknown build come last.
+func TestRankByBuild(t *testing.T) {
+	unknown := decodedReport(t, "unknown", 0, "american one twenty three squawk one two three four")
+	older := decodedReport(t, "older", 100, "united four fifty six descend and maintain five thousand")
+	older.built = start.Add(-48 * time.Hour)
+	newer := decodedReport(t, "newer", 200, "american one twenty three turn left heading two seven zero")
+	newer.built = start.Add(-24 * time.Hour)
+
+	decoded := decodeAll([]*report{unknown, older, newer}, nil, nil, nil, nil)
+	var got []string
+	for _, it := range rank(decoded, nil, nil, nil) {
+		got = append(got, it.report.ID)
+	}
+	if want := []string{"newer", "older", "unknown"}; !slices.Equal(got, want) {
+		t.Errorf("order %v, want %v", got, want)
+	}
+}
+
 // Every sampleEvery-th transmission in the list is a random one, until the
 // flagged ones run out.
 func TestInterleave(t *testing.T) {

@@ -8,6 +8,7 @@ import (
 	"cmp"
 	"fmt"
 	"hash/fnv"
+	"maps"
 	"runtime"
 	"slices"
 	"strings"
@@ -120,17 +121,32 @@ func inParallel(n int, decodes *decodeCache, f func(d decoder, i int)) {
 }
 
 // rank returns the decoded transmissions that are not reviewed in the order
-// to review them: those that some signal flags, highest score first, with a random one of the others in every sampleEvery-th
-// place. labelShapes and labelRules give the number of labels that have
-// each command shape and phraseology rule.
+// to review them: those from the most recent build first (see
+// report.built), and within each build, those that some signal flags,
+// highest score first, with a random one of the others in every
+// sampleEvery-th place. labelShapes and labelRules give the number of
+// labels that have each command shape and phraseology rule.
 func rank(items []*item, reviewed map[string]bool, labelShapes, labelRules map[string]int) []*item {
 	findRepeats(items)
 
+	builds := make(map[time.Time][]*item)
+	for _, it := range items {
+		if !reviewed[it.report.ID] {
+			builds[it.report.built] = append(builds[it.report.built], it)
+		}
+	}
+	var list []*item
+	for _, built := range slices.Backward(slices.SortedFunc(maps.Keys(builds), time.Time.Compare)) {
+		list = append(list, rankBuild(builds[built], labelShapes, labelRules)...)
+	}
+	return list
+}
+
+// rankBuild returns the transmissions from one build in the order to
+// review them (see rank).
+func rankBuild(items []*item, labelShapes, labelRules map[string]int) []*item {
 	var flagged, others []*item
 	for _, it := range items {
-		if reviewed[it.report.ID] {
-			continue
-		}
 		it.score, it.signals = it.signalsAndScore(labelShapes, labelRules)
 		if it.score > 0 {
 			flagged = append(flagged, it)
