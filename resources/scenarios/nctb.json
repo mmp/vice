@@ -2768,9 +2768,8 @@
     "BDEGA4": {
       "arrivals": [
         {
+          "waypoints": "BGGLO/a19000-23000/s280/ho LOZIT/a14000-16000/s280 BDEGA/a13000- CORRK/a11000/s250 BRIXX/a10000/flyover/t140",
           "star": "BDEGA4",
-          "spawn": "BGGLO",
-          "waypoint_actions": { "BGGLO@0.2": "ho" },
           "initial_controller": "C41",
           "initial_altitude": 20000,
           "initial_speed": 280,

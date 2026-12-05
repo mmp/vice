@@ -1,4 +1,4 @@
-- Scenario updates: OKC (Alex Rueffer), ORF (Jake), GTF (Austin J), C90 (Mike Fries)
+- Scenario updates: OKC (Alex Rueffer), ORF (Jake), GTF (Austin J), C90 (Mike Fries), NCT B (Ketan K)
 - Replaced STT transcription model with more accurate and more efficient alternative
 - TTS: improve handling of foreign country registration codes and callsigns (Christopher Murphy)
 - Fixed push-to-talk recordings that cut off the last word
