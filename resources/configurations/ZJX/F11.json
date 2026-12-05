@@ -426,6 +426,7 @@
           "BITHO7.MCO": "1B",
           "BITHO7.MLB": "1B",
           "GRNCH5.MCON": "1L",
+          "SNFLD3.MCO": "1B",
           "JAFAR3.MCO": "1L",
           "JAFAR3.SAT": "1L",
           "JOKRS4.MCO": "1L",
@@ -451,7 +452,6 @@
           "T210S": "1V",
           "T210N": "1D",
           "SNFLD3.ISM": "1B",
-          "SNFLD3.MCO": "1B",
           "GUANO": "1V",
           "GTOUT": "1V",
           "VALKA": "1A",
@@ -501,6 +501,7 @@
           "BITHO7.MCO": "1B",
           "BITHO7.MLB": "1B",
           "GRNCH5.MCON": "1L",
+          "SNFLD3.MCO": "1B",
           "JAFAR3.MCO": "1L",
           "JAFAR3.SAT": "1L",
           "JOKRS4.MCO": "1L",
@@ -526,7 +527,6 @@
           "T210S": "1V",
           "T210N": "1D",
           "SNFLD3.ISM": "1B",
-          "SNFLD3.MCO": "1B",
           "GUANO": "1V",
           "GTOUT": "1V",
           "VALKA": "1A",
@@ -576,6 +576,7 @@
           "BITHO7.MCO": "1B",
           "BITHO7.MLB": "1B",
           "GRNCH5.MCON": "1L",
+          "SNFLD3.MCO": "1B",
           "JAFAR3.MCO": "1L",
           "JAFAR3.SAT": "1L",
           "JOKRS4.MCO": "1L",
@@ -601,7 +602,6 @@
           "T210S": "1V",
           "T210N": "1D",
           "SNFLD3.ISM": "1B",
-          "SNFLD3.MCO": "1B",
           "GUANO": "1V",
           "GTOUT": "1V",
           "VALKA": "1A",
@@ -651,6 +651,7 @@
           "BITHO7.MCO": "1B",
           "BITHO7.MLB": "1B",
           "GRNCH5.MCON": "1L",
+          "SNFLD3.MCO": "1B",
           "JAFAR3.MCO": "1L",
           "JAFAR3.SAT": "1L",
           "JOKRS4.MCO": "1L",
@@ -676,7 +677,6 @@
           "T210S": "1V",
           "T210N": "1D",
           "SNFLD3.ISM": "1B",
-          "SNFLD3.MCO": "1B",
           "GUANO": "1V",
           "GTOUT": "1V",
           "VALKA": "1A",
@@ -742,7 +742,9 @@
       },
       "FCN": {
         "inbound_assignments": {
-          "GRNCH5.FNLS": "1L"
+          "GRNCH5.FNLS": "1L",
+          "PRICY5.FNLN": "1L",
+          "PRICY5.FNLN3": "1L"
         },
         "default_consolidation": {
           "1M": ["1G"]

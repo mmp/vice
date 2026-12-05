@@ -23581,7 +23581,7 @@
           "expect_approach": "R6L",
           "is_rnav": true,
           "scratchpad": "GL",
-          "waypoints": "BOCCE JUMBA AMADS/a9000- LORRA/a7000/s210/h096",
+          "waypoints": "BOCCE JUMBA/ho1G AMADS/a9000- LORRA/a7000/s210/h096",
           "airports": ["KMCO"],
           "airlines": {
             "KMCO": [
@@ -23762,7 +23762,7 @@
           "expect_approach": "I5L",
           "is_rnav": true,
           "scratchpad": "IZ",
-          "waypoints": "BOCCE JUMBA AMADS/a9000- LORRA/a8000/s210/h095",
+          "waypoints": "BOCCE JUMBA/ho1G AMADS/a9000- LORRA/a8000/s210/h095",
           "airports": ["KMCO"],
           "airlines": {
             "KMCO": [
@@ -23939,7 +23939,7 @@
           "expect_approach": "R6L",
           "is_rnav": true,
           "scratchpad": "GL",
-          "waypoints": "BOCCE JUMBA AMADS/a9000- LORRA/a7000/s210/h096",
+          "waypoints": "BOCCE JUMBA/ho1G AMADS/a9000- LORRA/a7000/s210/h096",
           "airports": ["KMCO"],
           "airlines": {
             "KMCO": [
