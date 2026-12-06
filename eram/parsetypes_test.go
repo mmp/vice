@@ -167,3 +167,67 @@ func TestQSHeadingAndSpeed(t *testing.T) {
 		}
 	}
 }
+
+// QB names flight plans by CID or ACID, slashed or not, whether or not they
+// are associated, or by clicking an associated track. A beacon code is not
+// a QB flight; QB with codes is the CODE view entry.
+func TestFlightPlanListParser(t *testing.T) {
+	aal := &sim.FlightPlan{ACID: "AAL123", CID: "123", AssignedSquawk: 0o2301}
+	ual := &sim.FlightPlan{ACID: "UAL345", CID: "345", AssignedSquawk: 0o2302}
+	ctx := &scope.Context{Client: &client.ControlClient{}}
+	ctx.Client.State.Tracks = map[av.ADSBCallsign]*sim.Track{
+		"AAL123": {RadarTrack: av.RadarTrack{ADSBCallsign: "AAL123"}, FlightPlan: aal},
+		"N123AB": {RadarTrack: av.RadarTrack{ADSBCallsign: "N123AB"}},
+	}
+	ctx.Client.State.UnassociatedFlightPlans = []*sim.FlightPlan{ual}
+
+	var p flightPlanListParser
+	for _, tc := range []struct {
+		text  string
+		input *CommandInput
+		want  []*sim.FlightPlan // nil if the text doesn't name flight plans
+	}{
+		{"AAL123", &CommandInput{}, []*sim.FlightPlan{aal}},
+		{"/123", &CommandInput{}, []*sim.FlightPlan{aal}},
+		{"UAL345", &CommandInput{}, []*sim.FlightPlan{ual}},
+		{"345", &CommandInput{}, []*sim.FlightPlan{ual}},
+		{"123/UAL345", &CommandInput{}, []*sim.FlightPlan{aal, ual}},
+		{"/OK AAL123", &CommandInput{}, nil},
+		{"2301", &CommandInput{}, nil},
+		{"N123AB", &CommandInput{}, nil},
+		{"w", &CommandInput{mousePositions: []math.Point2LL{{-73, 40}}, trackCallsigns: []av.ADSBCallsign{"AAL123"}},
+			[]*sim.FlightPlan{aal}},
+		{"w", &CommandInput{mousePositions: []math.Point2LL{{-73, 40}}, trackCallsigns: []av.ADSBCallsign{"N123AB"}},
+			nil},
+	} {
+		v, _, ok, err := p.Parse(nil, ctx, tc.input, tc.text)
+		if tc.want == nil {
+			if ok && err == nil {
+				t.Errorf("%q: parsed %v", tc.text, v)
+			}
+		} else if !ok || err != nil || !slices.Equal(v.([]*sim.FlightPlan), tc.want) {
+			t.Errorf("%q: got %v %v %v, want %v", tc.text, v, ok, err, tc.want)
+		}
+	}
+}
+
+// QB takes a single-letter equipment suffix before its flights, as in
+// QB A UAL545.
+func TestEquipmentSuffixParser(t *testing.T) {
+	var p equipmentSuffixParser
+	for _, tc := range []struct {
+		text, want string
+		ok         bool
+	}{
+		{"A UAL545", "A", true},
+		{"L 362", "L", true},
+		{"0 UAL135", "", false},
+		{"AB UAL135", "", false},
+		{"UAL545", "", false},
+	} {
+		v, rest, ok, err := p.Parse(nil, nil, &CommandInput{}, tc.text)
+		if ok != tc.ok || err != nil || (ok && (v != tc.want || rest == tc.text)) {
+			t.Errorf("%q: got %v %q %v %v, want %q %v", tc.text, v, rest, ok, err, tc.want, tc.ok)
+		}
+	}
+}

@@ -41,6 +41,7 @@
 - ERAM
  - `Ctrl-B` resets the brightness settings
   - "Lock display" setting disables panning and zooming
+  - `QB` assigns new beacon codes and sets equipment suffixes
 - Facility engineering
   - Scenarios can set an arrival's holding fix with "holding_fix"
 

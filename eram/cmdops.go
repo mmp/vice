@@ -119,8 +119,11 @@ func registerOpsCommands() {
 	registerCommand("QL [SECTOR_ID_LIST]", handleToggleQuicklook)
 	registerCommand("QL", handleDisableAllQuicklook)
 
-	// QB - beacon code view codes
+	// QB - beacon code view codes, discrete code request, and qualifier
+	// modification (Table B-1)
 	registerCommand("QB [BCN_LIST]", handleBeaconCodeViewList)
+	registerCommand("QB [FP_LIST]", (*Scope).requestDiscreteCodes)
+	registerCommand("QB [EQ_SUFFIX] [FP_LIST]", (*Scope).modifyEquipmentSuffixes)
 
 	// QD - Altitude limits filters
 	// QD [LOW]B[HIGH]: set both the target and the LDB filter

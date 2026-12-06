@@ -557,6 +557,9 @@ type FlightPlanSpecifier struct {
 	// "" to remove the plan's code.
 	SquawkAssignment         util.Optional[string]
 	ImplicitSquawkAssignment util.Optional[av.Squawk] // only used when taking the track's current code
+	// ReassignSquawk gives a flight plan being modified a new code from the
+	// pool that its current code came from.
+	ReassignSquawk util.Optional[bool]
 
 	TrackingController util.Optional[ControlPosition]
 
@@ -902,6 +905,11 @@ func (s *Sim) ModifyFlightPlan(tcw TCW, acid ACID, spec FlightPlanSpecifier) err
 		// The code is assigned; Update would draw another one from a pool.
 		spec.SquawkAssignment = util.Optional[string]{}
 	}
+	if spec.ReassignSquawk.GetOr(false) {
+		if err := s.reassignSquawk(fp); err != nil {
+			return err
+		}
+	}
 
 	fp.Update(spec, s)
 
@@ -941,6 +949,25 @@ func (s *Sim) amendSquawk(fp *FlightPlan, code string) error {
 	} else if s.ERAMComputer.SquawkCodePool.InInitialPool(sq) {
 		s.ERAMComputer.SquawkCodePool.Take(sq)
 	}
+	fp.AssignedSquawk = sq
+	return nil
+}
+
+// reassignSquawk gives fp a new code from the pool that returnSquawk gives
+// its current code back to. The new code is drawn first so that it differs
+// from the current one.
+func (s *Sim) reassignSquawk(fp *FlightPlan) error {
+	var sq av.Squawk
+	var err error
+	if fp.PlanType == LocalNonEnroute {
+		sq, _, err = s.LocalCodePool.Get("", fp.Rules, s.Rand)
+	} else {
+		sq, err = s.ERAMComputer.SquawkCodePool.Get(s.Rand)
+	}
+	if err != nil {
+		return err
+	}
+	s.returnSquawk(fp)
 	fp.AssignedSquawk = sq
 	return nil
 }

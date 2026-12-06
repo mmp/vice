@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/rpc"
 	"slices"
+	"strings"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/client"
@@ -16,6 +17,7 @@ import (
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
+	"github.com/mmp/vice/util"
 )
 
 // What the commands do to flight plans and tracks: the calls they make on
@@ -85,6 +87,49 @@ func (ep *Scope) modifyFlightPlan(ctx *scope.Context, trk *sim.Track, spec sim.F
 	if spec.SecondaryScratchpad.IsSet && spec.SecondaryScratchpad.Value != "" {
 		ep.runAircraftCommands(ctx, trk.ADSBCallsign, spec.SecondaryScratchpad.Value)
 	}
+}
+
+// requestDiscreteCodes gives each flight plan a new discrete beacon code
+// and lists the codes in the response area as they are assigned.
+func (ep *Scope) requestDiscreteCodes(ctx *scope.Context, fps []*sim.FlightPlan) CommandStatus {
+	var spec sim.FlightPlanSpecifier
+	spec.ReassignSquawk.Set(true)
+	var assigned []string
+	for _, fp := range fps {
+		acid, flid := fp.ACID, flightPlanFLID(fp)
+		ctx.Client.ModifyFlightPlan(acid, spec, func(err error) {
+			if err != nil {
+				ep.displayError(err, ctx)
+			} else if fp := ctx.Client.State.GetFlightPlanForACID(acid); fp != nil {
+				assigned = append(assigned, flid+" "+fp.AssignedSquawk.String())
+				ep.responseArea = strings.Join(assigned, "\n")
+			}
+		})
+	}
+	return CommandStatus{
+		feedbackArea: []string{"ACCEPT", "DISCRETE CODE REQ", strings.Join(util.MapSlice(fps, flightPlanFLID), " ")},
+	}
+}
+
+// modifyEquipmentSuffixes sets the equipment suffix of each flight plan.
+func (ep *Scope) modifyEquipmentSuffixes(ctx *scope.Context, suffix string, fps []*sim.FlightPlan) CommandStatus {
+	for _, fp := range fps {
+		// The flight plan takes the suffix only along with the aircraft type
+		// and count.
+		var spec sim.FlightPlanSpecifier
+		spec.AircraftType.Set(fp.AircraftType)
+		spec.AircraftCount.Set(fp.AircraftCount)
+		spec.EquipmentSuffix.Set(suffix)
+		ctx.Client.ModifyFlightPlan(fp.ACID, spec, func(err error) { ep.displayError(err, ctx) })
+	}
+	return CommandStatus{
+		feedbackArea: []string{"ACCEPT", "QUALIFIER MOD", strings.Join(util.MapSlice(fps, flightPlanFLID), " ")},
+	}
+}
+
+// flightPlanFLID returns the ACID/CID that feedback identifies a flight by.
+func flightPlanFLID(fp *sim.FlightPlan) string {
+	return string(fp.ACID) + "/" + fp.CID
 }
 
 func (ep *Scope) acceptHandoff(ctx *scope.Context, acid sim.ACID) {

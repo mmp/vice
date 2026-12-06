@@ -9239,6 +9239,32 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
               fix-radial-distance for the aircraft's position, and it is displayed for 15 seconds. <code>QU</code>
               also <a href="#eram-route-display">displays routes</a>.</p>
 
+            <h3 id="eram-beacon-codes">Beacon Codes and Equipment Suffixes</h3>
+            <p>These commands name each flight by its CID or its ACID, or by a slew. A flight plan that is not
+              paired with a track can be named too. Up to four flights can be given, separated by spaces or
+              <code>/</code>, as in <code>QB 367/UAL345</code>. A beacon code is not a FLID for these commands,
+              because <code>QB</code> with beacon codes <a href="#eram-view-code">edits the CODE view</a>.</p>
+            <table class="table table-bordered syntax">
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Function</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>QB <var>flid</var></code></td>
+                  <td>Assigns a new discrete beacon code to the flight plan and shows it in the response area. The
+                    old code goes back to the pool. Give the new code to the pilot with
+                    <a href="#eram-tg"><code>TG</code></a>, as in <code>TG AAL123 SQ4521</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>QB <var>suffix</var> <var>flid</var></code></td>
+                  <td>Sets the equipment suffix of the flight plan, as in <code>QB L AAL123</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+
             <h3 id="eram-conflict-alert">Conflict Alert</h3>
             <p>Conflict alert warns of aircraft that are predicted to lose separation. Both aircraft of an alerting
               pair get FDBs whose text, leader line, velocity vector, and track position symbol blink bright and
@@ -9602,7 +9628,7 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
                 <tr><td><code>LA</code>, <code>LB</code>, <code>LC</code>, <code>LD</code>, <code>LE</code></td><td><a href="#eram-readouts">Range, bearing, and time readouts</a></td></tr>
                 <tr><td><code>LF</code></td><td><a href="#eram-crr">Continuous range readouts</a></td></tr>
                 <tr><td><code>MR</code></td><td><a href="#eram-maps">GeoMaps</a></td></tr>
-                <tr><td><code>QB</code></td><td><a href="#eram-view-code">Beacon codes</a></td></tr>
+                <tr><td><code>QB</code></td><td><a href="#eram-beacon-codes">Beacon code assignment and equipment suffixes</a>, and <a href="#eram-view-code">CODE view codes</a></td></tr>
                 <tr><td><code>QD</code></td><td><a href="#eram-altitude-limits">Altitude limits</a></td></tr>
                 <tr><td><code>QF</code></td><td><a href="#eram-readouts">Flight plan readout</a></td></tr>
                 <tr><td><code>QL</code></td><td><a href="#eram-fdb-requests">Quick look</a></td></tr>

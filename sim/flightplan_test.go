@@ -210,3 +210,34 @@ func TestAssociateFlightPlanAppliesSpecOnce(t *testing.T) {
 		t.Errorf("codes taken from the pool: %v, want only the flight plan's %s", assigned, fp.AssignedSquawk)
 	}
 }
+
+// Reassigning a flight plan's beacon code draws a new code from the pool and
+// gives the old one back. An unassociated flight plan, like one waiting for
+// its aircraft to be radar identified, gets a new code too.
+func TestModifyFlightPlanReassignsSquawk(t *testing.T) {
+	s := NewTestSim(testLogger())
+	s.LocalCodePool = av.MakeLocalSquawkCodePool(av.LocalSquawkCodePoolSpecifier{})
+	s.ERAMComputer = makeERAMComputer("ZNY", s.LocalCodePool)
+	s.STARSComputer = makeSTARSComputer("N90")
+	pool := s.ERAMComputer.SquawkCodePool
+	if err := pool.Take(0o2301); err != nil {
+		t.Fatal(err)
+	}
+	fp := &FlightPlan{ACID: "AAL123", PlanType: RemoteEnroute, AssignedSquawk: 0o2301, OwningTCW: "TEST"}
+	s.STARSComputer.FlightPlans = []*FlightPlan{fp}
+
+	var spec FlightPlanSpecifier
+	spec.ReassignSquawk.Set(true)
+	if err := s.ModifyFlightPlan("TEST", "AAL123", spec); err != nil {
+		t.Fatalf("ModifyFlightPlan: %v", err)
+	}
+	if fp.AssignedSquawk == 0o2301 || fp.AssignedSquawk == av.NoAssignedCodeSquawk {
+		t.Errorf("assigned squawk %s, want a new discrete code", fp.AssignedSquawk)
+	}
+	if pool.IsAssigned(0o2301) {
+		t.Error("previous code 2301 was not returned to the pool")
+	}
+	if !pool.IsAssigned(fp.AssignedSquawk) {
+		t.Errorf("new code %s was not taken from the pool", fp.AssignedSquawk)
+	}
+}

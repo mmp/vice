@@ -6,6 +6,7 @@ package eram
 
 import (
 	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -78,6 +79,11 @@ var typeParsers = []typeParser{
 	// Beacon codes
 	&beaconParser{},
 	&beaconListParser{},
+
+	// QB flight plans come after the beacon codes, so that QB with codes is
+	// the CODE view entry (4.2.4.2).
+	&flightPlanListParser{},
+	&equipmentSuffixParser{},
 
 	// Generic type parsers
 	&numberParser{id: "NUM"},
@@ -192,8 +198,8 @@ func (h *trackParser) GoType() reflect.Type { return reflect.TypeFor[*sim.Track]
 func (h *trackParser) AcceptsClick() bool   { return true }
 
 // trackListParser matches 1..maxTrackList tracks separated by '/' and/or
-// whitespace. Each token is either a clicked track (the 'w' locationSymbol) or
-// a typed identifier that resolved to a CID/ADSB callsign/squawk.
+// whitespace. Each is either a clicked track or a typed CID, ACID, ADS-B
+// callsign, or beacon code.
 type trackListParser struct{}
 
 const maxTrackList = 4
@@ -201,12 +207,62 @@ const maxTrackList = 4
 func (h *trackListParser) Identifier() string { return "TRACK_LIST" }
 
 func (h *trackListParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
+	return parseFLIDList(ctx, input, text,
+		func(trk *sim.Track) (*sim.Track, bool) { return trk, true },
+		func(id string) (*sim.Track, bool) {
+			trk := trackFromFLID(ctx, id)
+			return trk, trk != nil
+		})
+}
+
+func (h *trackListParser) GoType() reflect.Type { return reflect.TypeFor[[]*sim.Track]() }
+func (h *trackListParser) AcceptsClick() bool   { return true }
+
+// flightPlanListParser matches 1..maxTrackList flight plans, associated or
+// not, separated by '/' and/or whitespace. Each is either a clicked track
+// or a typed CID or ACID; Table B-1 gives no QB examples with other FLIDs.
+type flightPlanListParser struct{}
+
+func (h *flightPlanListParser) Identifier() string { return "FP_LIST" }
+
+func (h *flightPlanListParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
+	return parseFLIDList(ctx, input, text,
+		func(trk *sim.Track) (*sim.FlightPlan, bool) { return trk.FlightPlan, trk.FlightPlan != nil },
+		func(id string) (*sim.FlightPlan, bool) {
+			fp := flightPlanFromFLID(ctx, id)
+			return fp, fp != nil
+		})
+}
+
+func (h *flightPlanListParser) GoType() reflect.Type { return reflect.TypeFor[[]*sim.FlightPlan]() }
+func (h *flightPlanListParser) AcceptsClick() bool   { return true }
+
+// flightPlanFromFLID returns the flight plan, associated or not, with the
+// given CID or ACID. The FLID may be preceded by a slash, as in QB /367.
+func flightPlanFromFLID(ctx *scope.Context, id string) *sim.FlightPlan {
+	id = strings.TrimPrefix(id, "/")
+	if fp := ctx.Client.State.GetFlightPlanForACID(sim.ACID(id)); fp != nil {
+		return fp
+	} else if trk, ok := ctx.Client.State.GetTrackByCID(id); ok {
+		return trk.FlightPlan
+	} else if i := slices.IndexFunc(ctx.Client.State.UnassociatedFlightPlans,
+		func(fp *sim.FlightPlan) bool { return fp.CID == id }); i != -1 {
+		return ctx.Client.State.UnassociatedFlightPlans[i]
+	}
+	return nil
+}
+
+// parseFLIDList parses 1..maxTrackList flights separated by '/' and/or
+// whitespace. Each is either a clicked track (the 'w' locationSymbol),
+// which fromTrack resolves, or a typed FLID, which fromFLID resolves.
+func parseFLIDList[T any](ctx *scope.Context, input *CommandInput, text string,
+	fromTrack func(*sim.Track) (T, bool), fromFLID func(string) (T, bool)) (any, string, bool, error) {
 	isSep := func(ch byte) bool { return ch == ' ' || ch == '/' }
 	// Index of the next click in input.mousePositions that has not yet been
 	// consumed (by earlier matchers or earlier 'w's in our own loop).
 	clickIdx := len(input.mousePositions) - strings.Count(text, locationSymbol)
 
-	var tracks []*sim.Track
+	var flights []T
 	pos := 0
 	for pos < len(text) {
 		for pos < len(text) && isSep(text[pos]) {
@@ -228,7 +284,11 @@ func (h *trackListParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInp
 			if !ok {
 				return nil, text, true, ErrIllegalACID
 			}
-			tracks = append(tracks, trk)
+			f, ok := fromTrack(trk)
+			if !ok {
+				return nil, text, true, ErrIllegalACID
+			}
+			flights = append(flights, f)
 			clickIdx++
 			pos++
 		} else {
@@ -236,26 +296,40 @@ func (h *trackListParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInp
 			for pos < len(text) && !isSep(text[pos]) && text[pos] != locationSymbol[0] {
 				pos++
 			}
-			if trk := trackFromFLID(ctx, text[start:pos]); trk == nil {
+			f, ok := fromFLID(text[start:pos])
+			if !ok {
 				return nil, text, true, ErrIllegalACID
-			} else {
-				tracks = append(tracks, trk)
 			}
+			flights = append(flights, f)
 		}
 
-		if len(tracks) > maxTrackList {
+		if len(flights) > maxTrackList {
 			return nil, text, true, ErrCommandFormat
 		}
 	}
 
-	if len(tracks) == 0 {
+	if len(flights) == 0 {
 		return nil, text, false, nil
 	}
-	return tracks, "", true, nil
+	return flights, "", true, nil
 }
 
-func (h *trackListParser) GoType() reflect.Type { return reflect.TypeFor[[]*sim.Track]() }
-func (h *trackListParser) AcceptsClick() bool   { return true }
+// equipmentSuffixParser matches the single-letter equipment suffix of field
+// 03, as in QB A UAL545.
+type equipmentSuffixParser struct{}
+
+func (h *equipmentSuffixParser) Identifier() string { return "EQ_SUFFIX" }
+
+func (h *equipmentSuffixParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
+	field, remaining := util.CutAtSpace(text)
+	if len(field) != 1 || !isAlpha(field[0]) {
+		return nil, text, false, nil
+	}
+	return field, remaining, true, nil
+}
+
+func (h *equipmentSuffixParser) GoType() reflect.Type { return reflect.TypeFor[string]() }
+func (h *equipmentSuffixParser) AcceptsClick() bool   { return false }
 
 // eramAltAParser parses assigned altitude (3 digits, e.g., "350" for FL350)
 type eramAltAParser struct{}
