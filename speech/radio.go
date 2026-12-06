@@ -333,20 +333,41 @@ func (s PhraseFormatString) render(r *rand.Rand, args []any) (written, spoken st
 	return written, spoken, err
 }
 
-// spokenRespellings gives how to say the words of a phrase's literal text
-// that the speech synthesizer gets wrong. The synthesizer spells out a short
-// word in capitals, which suits "IMC" but not "SID".
-var spokenRespellings = map[string]string{
-	"SID": "sid",
+// spokenAcronyms gives how to say the acronyms in transmissions. The speech
+// synthesizer says a word in capitals as letters in some places and as a
+// word in others, so each acronym is respelled for the way pilots say it.
+// The synthesizer always says spaced capitals as letters, except that it
+// reads a final "A" as the article, so "LDA" ends with "eigh".
+var spokenAcronyms = map[string]string{
+	"DME": "D M E",
+	"FMS": "F M S",
+	"GLS": "G L S",
+	"GPS": "G P S",
+	"IFR": "I F R",
+	"ILS": "I L S",
+	"IMC": "I M C",
+	"LDA": "L D eigh",
+	"NDB": "N D B",
+	"RNP": "R N P",
+	"VFR": "V F R",
+	"VMC": "V M C",
+	"VOR": "V O R",
+
+	"HI":    "high",
+	"LOC":   "localizer",
+	"RNAV":  "r-nav",
+	"SID":   "sid",
+	"STAR":  "star",
+	"TACAN": "tacan",
 }
 
 var capitalWord = regexp.MustCompile(`\b[A-Z]+\b`)
 
-// respell returns the phrase with its literal words in spokenRespellings
-// replaced by their spoken forms.
+// respell returns the phrase with the acronyms in its literal text replaced
+// by their spoken forms.
 func (s PhraseFormatString) respell() PhraseFormatString {
 	return PhraseFormatString(capitalWord.ReplaceAllStringFunc(string(s), func(w string) string {
-		if sp, ok := spokenRespellings[w]; ok {
+		if sp, ok := spokenAcronyms[w]; ok {
 			return sp
 		}
 		return w
@@ -588,10 +609,22 @@ func (ApproachSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) {
 	return strings.Join(spokenParts, ", "), nil
 }
 
+var parenthesized = regexp.MustCompile(`\([^)]*\)`)
+
+// splitSpokenApproachWords returns the words of an approach name that are said
+// aloud. The items in parentheses are not said (7110.65 4-8-1, Note 9), and
+// a hyphen or a slash separates words, so that the suffix letter of "VOR-A"
+// is said as a letter.
+func splitSpokenApproachWords(name string) []string {
+	return strings.FieldsFunc(parenthesized.ReplaceAllString(name, " "), func(r rune) bool {
+		return unicode.IsSpace(r) || r == '-' || r == '/'
+	})
+}
+
 func spokenApproachPart(r *rand.Rand, appr string) (string, error) {
 	var result []string
 	lastRunway := false
-	for word := range strings.FieldsSeq(appr) {
+	for _, word := range splitSpokenApproachWords(appr) {
 		if lastRunway {
 			for _, ch := range strings.ToLower(word) {
 				switch ch {
@@ -614,12 +647,8 @@ func spokenApproachPart(r *rand.Rand, appr string) (string, error) {
 				if r.Bool() {
 					result = append(result, "runway")
 				}
-			} else if strings.ToUpper(word) == "ILS" {
-				result = append(result, "I-L-S")
-			} else if strings.ToUpper(word) == "RNAV" {
-				result = append(result, "r-nav")
-			} else if strings.ToUpper(word) == "VOR" {
-				result = append(result, "v-o-r")
+			} else if sp, ok := spokenAcronyms[strings.ToUpper(word)]; ok {
+				result = append(result, sp)
 			} else if sp, ok := spokenLetters[strings.ToUpper(word)]; ok {
 				result = append(result, sp)
 			} else {
@@ -1294,7 +1323,7 @@ func approachTelephonyComponents(approach string) (types []string, runway string
 	var rwy []string
 	lastRunway := false
 
-	for word := range strings.FieldsSeq(approach) {
+	for _, word := range splitSpokenApproachWords(approach) {
 		lower := strings.ToLower(word)
 		// The runway's side may be spelled out as its own word ("Runway 4
 		// Right"); it belongs with the runway, not ahead of it.
@@ -1321,26 +1350,8 @@ func approachTelephonyComponents(approach string) (types []string, runway string
 			upper := strings.ToUpper(word)
 			if lower == "runway" {
 				lastRunway = true
-			} else if upper == "ILS" {
-				types = append(types, "I L S")
-			} else if upper == "RNAV" {
-				types = append(types, "r-nav")
-			} else if upper == "VOR" {
-				types = append(types, "V O R")
-			} else if upper == "GPS" {
-				types = append(types, "G P S")
-			} else if upper == "GLS" {
-				types = append(types, "G L S")
-			} else if upper == "RNP" {
-				types = append(types, "R N P")
-			} else if upper == "LOC" {
-				types = append(types, "localizer")
-			} else if upper == "LDA" {
-				types = append(types, "L D A")
-			} else if upper == "DME" {
-				types = append(types, "D M E")
-			} else if upper == "NDB" {
-				types = append(types, "N D B")
+			} else if sp, ok := spokenAcronyms[upper]; ok {
+				types = append(types, sp)
 			} else if sp, ok := spokenLetters[upper]; ok {
 				types = append(types, sp)
 			} else {

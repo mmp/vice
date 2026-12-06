@@ -533,9 +533,9 @@ func TestInstructionReadbacks(t *testing.T) {
 	for command, want := range map[string][]string{
 		"H120/DWAVEY":  {"heading", ", when able, direct wavey"},
 		"L120/RDROSLY": {"left", ", when able, turn right direct"},
-		"VFR":          {"vfr"},
-		"VFR/A45":      {"vfr at", "five hundred"},
-		"VFR/A45-":     {"vfr at or below", "five hundred"},
+		"VFR":          {"v f r"},
+		"VFR/A45":      {"v f r at", "five hundred"},
+		"VFR/A45-":     {"v f r at or below", "five hundred"},
 		"POC":          {"on course"},
 		"ROGER":        {"roger"},
 		"EXPDIRROSLY":  {"direct ros"},

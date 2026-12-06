@@ -353,15 +353,40 @@ func TestApproachTelephony(t *testing.T) {
 	for _, tc := range []struct{ name, spoken string }{
 		{"ILS Runway 22L", "I L S runway two two left"},
 		{"RNAV Z Runway 13L", "r-nav zulu runway one three left"},
-		{"LDA Runway 35", "L D A runway three five"},
+		{"LDA Runway 35", "L D eigh runway three five"},
 		{"GLS Runway 28R", "G L S runway two eight right"},
 		{"RNAV RNP Runway 18L", "r-nav R N P runway one eight left"},
 		{"VOR DME Runway 23L", "V O R D M E runway two three left"},
 		{"NDB Runway 34", "N D B runway three four"},
 		{"Localizer Back Course Runway 2L", "Localizer Back Course runway two left"},
+		{"RNAV (GPS)-C (Circling) Runway 31", "r-nav charlie runway three one"},
+		{"RNAV Visual Runway 25 (TF)", "r-nav Visual runway two five"},
 	} {
 		if got := GetApproachTelephony(tc.name); got != tc.spoken {
 			t.Errorf("%q: got %q, want %q", tc.name, got, tc.spoken)
+		}
+	}
+}
+
+func TestApproachSpokenAcronyms(t *testing.T) {
+	for _, tc := range []struct{ name, prefix string }{
+		{"ILS Runway 22L", "I L S"},
+		{"RNAV Z Runway 13L", "r-nav zulu"},
+		{"LDA Runway 35", "L D eigh"},
+		{"VOR DME Runway 23L", "V O R D M E"},
+		{"TACAN Runway 36", "tacan"},
+		{"VOR/DME Runway 31", "V O R D M E"},
+		{"HI-TACAN Runway 36", "high tacan"},
+		{"RNAV-A (Circling) Runway 34", "r-nav alpha"},
+		{"RNAV (GPS)-C (Circling) Runway 31", "r-nav charlie"},
+		{"RNAV Visual Runway 25 (TF)", "r-nav Visual"},
+	} {
+		got, err := (ApproachSnippetFormatter{}).Spoken(rand.Make(), tc.name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.HasPrefix(got, tc.prefix+" ") {
+			t.Errorf("%q: got %q, want it to start with %q", tc.name, got, tc.prefix)
 		}
 	}
 }

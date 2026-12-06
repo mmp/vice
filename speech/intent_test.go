@@ -344,6 +344,33 @@ func TestSIDSpoken(t *testing.T) {
 	}
 }
 
+// TestIMCSpoken verifies that every IMC response shows "IMC" but says it as
+// spaced letters, since the speech synthesizer says "IMC" as a word in some
+// places.
+func TestIMCSpoken(t *testing.T) {
+	intents := []CommandIntent{
+		TrafficAdvisoryIntent{Response: TrafficResponseIMC},
+		LookForFieldLookingIMC,
+		ReportingPointIntent{Response: ReportingPointLookingIMC},
+	}
+	for _, intent := range intents {
+		for seed := range 100 {
+			r := rand.Make()
+			r.Seed(uint64(seed))
+			rd, err := RenderIntents([]CommandIntent{intent}, r).Render(r)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if strings.Contains(rd.Spoken, "IMC") {
+				t.Errorf("%v: spoken %q says \"IMC\" as a word", intent, rd.Spoken)
+			}
+			if strings.Contains(rd.Written, "I M C") {
+				t.Errorf("%v: written %q spaces the letters of \"IMC\"", intent, rd.Written)
+			}
+		}
+	}
+}
+
 func TestSpeedUntilFinalDirection(t *testing.T) {
 	for _, test := range []struct {
 		name        string
