@@ -2768,23 +2768,26 @@
           "runway": "24R",
           "type": "ILS",
           "waypoints": [
-            "JLI/iaf/a8000+ ECVOR/a6900+ RYNNO/if/a4700+ JARMO/a3800+ HOMAD/faf/a3000 TUPOC/a1600+ WEVIM/a1200+"
+            "JLI/iaf/a8000+ WATOX/a7200+ ECVOR/a6300+ RYNNO/if/a5100+ JARMO/a4500+ WANRU/a4100+ UYOCA/a3100+ HOMAD/faf/a2600+ TUPOC/a1600+ WEVIM/a1280+"
           ]
         },
         "R4R": {
           "full_name": "RNAV Runway 24R",
           "runway": "24R",
           "type": "RNAV",
-          "waypoints": ["JLI/iaf/a8000+ WATOX/a6800+ SIMBE/if/iaf/a4400+ UYOCA/a3200 CINUS/a2600+/faf FOSEB/a1460+"]
+          "waypoints": [
+            "JLI/iaf/a8000+ WATOX/a7200+ ECVOR/a6300+ RYNNO/if/a5100+ JARMO/a4500+ WANRU/a4100+ UYOCA/a3100+ HOMAD/faf/a2600+ TUPOC/a1600+ WEVIM/a1280+"
+          ]
         },
         "TZ4R": {
           "full_name": "Hi TACAN Z Runway 24R",
           "runway": "24R",
           "type": "VOR",
           "waypoints": [
-            "OCN LOOTS/a14000+/iaf/lhilpt8nm/s230- CHEEF/a9000+ RETOE/a5500+/if LADGE/a3800/faf BIVTE/a1700+ WOXEL/a1260+",
-            "JLI LOOTS/a14000+/iaf/lhilpt8nm/s230- CHEEF/a9000+ RETOE/a5500+/if LADGE/a3800/faf BIVTE/a1700+ WOXEL/a1260+",
-            "GIMPE/iaf/a16000+/s230- NKX BEAJY/a16000+ WARNT/a10000+/s230-/arc16NKX RETOE/a5500+/if LADGE/a3800/faf BIVTE/a1700+ WOXEL/a1260+"
+            "OCN LOOTS/a14000+/iaf/lhilpt8nm/s230- CHEEF/a9000+ RETOE/a5500+/if LADGE/a3800+/faf BIVTE/a1700+ WOXEL/a1260+",
+            "JLI LOOTS/a14000+/iaf CHEEF/a9000+ RETOE/a5500+/if LADGE/a3800+/faf BIVTE/a1700+ WOXEL/a1260+",
+            "WARNT/iaf/a7000+/arc16NKX RETOE/a5500+/if LADGE/a3800+/faf BIVTE/a1700+ WOXEL/a1260+",
+            "GIMPE/iaf/a16000+ NKX BEAJY/a16000+ WARNT/a10000+/arc16NKX RETOE/a5500+/if LADGE/a3800+/faf BIVTE/a1700+ WOXEL/a1260+"
           ]
         }
       },
