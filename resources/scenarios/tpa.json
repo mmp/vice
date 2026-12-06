@@ -3075,10 +3075,10 @@
           "initial_controller": "C46",
           "runway_waypoints": {
             "KTPA": {
-              "1L": "DSIDE JSTRM CRUUZ/a4000",
-              "19R": "DSIDE JSTRM GUZDA LISAF/a4000/h005/s210",
-              "1R": "DSIDE JSTRM CRUUZ/a4000",
-              "19L": "DSIDE JSTRM GUZDA LISAF/a4000/h005/s210"
+              "1L": "DSIDE JSTRM CRUUZ/a4000+",
+              "19R": "DSIDE JSTRM GUZDA LISAF/a4000+/h005/s210",
+              "1R": "DSIDE JSTRM CRUUZ/a4000+",
+              "19L": "DSIDE JSTRM GUZDA LISAF/a4000+/h005/s210"
             },
             "KPIE": {
               "36": "DSIDE OXISE/a4000+/h285",
@@ -3425,12 +3425,12 @@
           "star": "BANGZ2",
           "runway_waypoints": {
             "KSRQ": {
-              "32": "BANGZ KIDLE ALROE MAHAR FIVDO MURDO/flyover/a3000/h228",
-              "14": "BANGZ KIDLE ALROE MAHAR PASOE/a3000/h140"
+              "32": "BANGZ KIDLE ALROE MAHAR FIVDO MURDO/flyover/a2000+/h228",
+              "14": "BANGZ KIDLE ALROE MAHAR PASOE/a2000+/h140"
             },
             "KPIE": {
-              "36": "BANGZ KIDLE BOLTS/a3000/h090",
-              "18": "BANGZ KIDLE BOLTS/a3000/h090"
+              "36": "BANGZ KIDLE BOLTS/a3000+/h090",
+              "18": "BANGZ KIDLE BOLTS/a3000+/h090"
             },
             "KVNC": {
               "5": "BANGZ/a7000-13000 KIDLE ALROE COVUM/a6000+/flyover/h150",
@@ -3514,8 +3514,8 @@
           "star": "LUBBR4",
           "runway_waypoints": {
             "KSRQ": {
-              "32": "ZEBON RUNNE BREKR WUDDY LYFIE MURDO/flyover/a3000/h228",
-              "14": "ZEBON RUNNE BREKR WUDDY LYFIE RUTAE/a3000/h230"
+              "32": "ZEBON RUNNE BREKR WUDDY LYFIE MURDO/flyover/a3000+/h228",
+              "14": "ZEBON RUNNE BREKR WUDDY LYFIE RUTAE/a3000+/h230"
             },
             "KVNC": {
               "5": "ZEBON RUNNE BREKR WUDDY LYFIE ROSTY/a3000+/s210/flyover/h240",
