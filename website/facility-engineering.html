@@ -5564,10 +5564,14 @@
                   <tr>
                     <td>"star_feeds"</td>
                     <td>Array of strings</td>
-                    <td>(<i>Optional</i>) Names of the STARs whose real-world traffic the arrival takes. Use them for an
-                      arrival that starts downstream of the STARs its traffic flew&mdash;a final picking up
-                      aircraft another controller has already sequenced&mdash;where several STARs converge
-                      onto the same path. See <a href="#fe-route-matching">Route Matching</a>.</td>
+                    <td>(<i>Optional</i>) Names of the STARs whose real-world traffic the arrival takes. They
+                      replace "star" for traffic matching, so include the arrival's own STAR if it has one.
+                      Use them for an arrival that takes traffic filed on other STARs. For example, an
+                      east-flow arrival can take the traffic that filed the west-flow STAR from the same
+                      direction, because ATC reroutes those aircraft when the airport changes flow. A final
+                      that picks up aircraft after several STARs converge onto the same path is another use.
+                      Each name must be a STAR that the FAA CIFP charts for one of the arrival's airports,
+                      with its current revision number. See <a href="#fe-route-matching">Route Matching</a>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -6026,9 +6030,13 @@
                 numbers, so a route filing the CUUDA3 still matches a scenario with
                 the CUUDA4.)</li>
                 <li>If an aircraft's STAR is listed in an arrival's "star_feeds", that arrival
-                  is used. This is especially useful for "finals" scenarios where the aircraft
-                  spawn after having flown the STAR: each final feeder can be specified
-                  to carry the appropriate STAR or STARs' traffic.</li>
+                  is used. An aircraft whose STAR matches neither is not flown, so that a scenario
+                  that works only some of an airport's arrival gates does not get all of its traffic.
+                  Aircraft usually file the STARs of the flow that the airport uses most.
+                  When a scenario runs the other flow, list those STARs in the "star_feeds" of
+                  the active arrivals from the same direction. "star_feeds" is also useful for
+                  "finals" scenarios where the aircraft spawn after they flew the STAR: each final
+                  feeder can carry the traffic of the appropriate STAR or STARs.</li>
                 <li>If an aircraft's route does not include a STAR (typical of GA and terminal-en-route
                   traffic) uses an arrival whose spawn point lies closest the aircraft's origin,
                   so long as its "aircraft" classes (if any) admit the aircraft type and its altitudes
