@@ -2703,7 +2703,7 @@
     "BNFSH3": {
       "arrivals": [
         {
-          "waypoints": "CIKEN/a22000+ N026.41.18.776,W079.38.32.814/ho GELDE/a17000+/s280 ENRGY/a16000- WOOSA CASTT/a12000+/s250 BNFSH/a11000",
+          "waypoints": "CIKEN/a22000+/dv16000 N026.41.18.776,W079.38.32.814/ho GELDE/a17000+/s280 ENRGY/a16000- WOOSA CASTT/a12000+/s250 BNFSH/a11000",
           "runway_waypoints": {
             "KMIA": {
               "9": "BNFSH/a11000 FENDE/a11000+ GUCCI PRCHE/a8000+ DAHLA/a6000+ BILZZ/a5000/h272",
@@ -2831,7 +2831,7 @@
     "BNFSH3 NOSATS EAST": {
       "arrivals": [
         {
-          "waypoints": "CIKEN/a22000+ N026.41.18.776,W079.38.32.814/ho GELDE/a17000+/s280 ENRGY/a16000- WOOSA CASTT/a12000/s250 BNFSH/a11000",
+          "waypoints": "CIKEN/a22000+/dv16000 N026.41.18.776,W079.38.32.814/ho GELDE/a17000+/s280 ENRGY/a16000- WOOSA CASTT/a12000/s250 BNFSH/a11000",
           "runway_waypoints": {
             "KMIA": {
               "9": "BNFSH/a11000 FENDE/a11000+ GUCCI PRCHE/a8000+ DAHLA/a6000+ BILZZ/a5000/h272",
@@ -2944,7 +2944,7 @@
     "BNFSH3 NOSATS WEST": {
       "arrivals": [
         {
-          "waypoints": "CIKEN/a22000+ N026.41.18.776,W079.38.32.814/ho GELDE/a17000+/s280 ENRGY/a16000- WOOSA CASTT/a12000/s250 BNFSH/a11000",
+          "waypoints": "CIKEN/a22000+/dv14000 N026.41.18.776,W079.38.32.814/ho GELDE/a17000+/s280 ENRGY/a16000- WOOSA CASTT/a12000/s250 BNFSH/a11000",
           "runway_waypoints": {
             "KMIA": {
               "9": "BNFSH/a11000 FENDE/a11000+ GUCCI PRCHE/a8000+ DAHLA/a6000+ BILZZ/a5000/h272",
