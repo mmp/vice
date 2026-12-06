@@ -1,0 +1,2727 @@
+{
+  "name": "KLEX",
+  "tracon": "LEX",
+  "default_scenario": "LEX Rwy 4 - SWEAT (Consolidated)",
+  "airports": {
+    "KLEX": {
+      "approaches": {
+        "I4": {
+          "cifp_id": "I4"
+        },
+        "L4": {
+          "cifp_id": "L4"
+        },
+        "R4": {
+          "cifp_id": "R4"
+        },
+        "I22": {
+          "cifp_id": "I22"
+        },
+        "L22": {
+          "cifp_id": "L22"
+        },
+        "R22": {
+          "cifp_id": "R22"
+        },
+        "R9": {
+          "cifp_id": "R9"
+        },
+        "R27": {
+          "cifp_id": "R27"
+        }
+      },
+      "departure_routes": {
+        "4": {
+          "FLM.J,CVG.J,YRK.J,HNN.J,LOZ.J,BWG.J,IIU.J": {
+            "aircraft": "jet",
+            "assigned_altitude": 5000,
+            "description": "jets",
+            "waypoints": "KLEX-22/h040"
+          },
+          "FLM.P,CVG.P,YRK.P,HNN.P,LOZ.P,BWG.P,IIU.P": {
+            "aircraft": ["prop", "turboprop"],
+            "assigned_altitude": 3000,
+            "description": "props",
+            "waypoints": "KLEX-22/h040"
+          }
+        },
+        "22": {
+          "FLM.J,CVG.J,YRK.J,HNN.J,LOZ.J,BWG.J,IIU.J": {
+            "aircraft": "jet",
+            "assigned_altitude": 5000,
+            "description": "jets",
+            "waypoints": "KLEX-4/h220"
+          },
+          "FLM.P,CVG.P,YRK.P,HNN.P,LOZ.P,BWG.P,IIU.P": {
+            "aircraft": ["prop", "turboprop"],
+            "assigned_altitude": 3000,
+            "description": "props",
+            "waypoints": "KLEX-4/h220"
+          }
+        }
+      },
+      "departures": [
+        {
+          "destination": "KATL",
+          "exit": "LOZ.J",
+          "altitude": 34000,
+          "waypoints": "LOZ VXV KATL",
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "EDV"
+            }
+          ]
+        },
+        {
+          "destination": "KCLT",
+          "exit": "LOZ.J",
+          "altitude": 33000,
+          "waypoints": "LOZ SPA KCLT",
+          "airlines": [
+            {
+              "icao": "JIA"
+            },
+            {
+              "icao": "AAL",
+              "fleet": "short"
+            }
+          ]
+        },
+        {
+          "destination": "KMCO",
+          "exit": "LOZ.J",
+          "altitude": 36000,
+          "waypoints": "LOZ VXV KMCO",
+          "airlines": [
+            {
+              "icao": "SWA"
+            }
+          ]
+        },
+        {
+          "destination": "KTPA",
+          "exit": "LOZ.J",
+          "altitude": 41000,
+          "waypoints": "LOZ VXV KTPA",
+          "airlines": [
+            {
+              "icao": "EJA"
+            },
+            {
+              "icao": "LXJ"
+            }
+          ]
+        },
+        {
+          "destination": "KORD",
+          "exit": "CVG.J",
+          "altitude": 35000,
+          "waypoints": "CVG KORD",
+          "airlines": [
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "UAL",
+              "fleet": "short"
+            }
+          ]
+        },
+        {
+          "destination": "KIND",
+          "exit": "CVG.P",
+          "altitude": 17000,
+          "waypoints": "CVG KIND",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            }
+          ]
+        },
+        {
+          "destination": "KDTW",
+          "exit": "FLM.J",
+          "altitude": 33000,
+          "waypoints": "FLM APE KDTW",
+          "airlines": [
+            {
+              "icao": "EDV"
+            },
+            {
+              "icao": "SKW"
+            }
+          ]
+        },
+        {
+          "destination": "KCVG",
+          "exit": "CVG.P",
+          "altitude": 6000,
+          "waypoints": "CVG KCVG",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAmultipiston"
+            }
+          ]
+        },
+        {
+          "destination": "KLUK",
+          "exit": "FLM.P",
+          "altitude": 7000,
+          "waypoints": "FLM KLUK",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAsinglepiston"
+            }
+          ]
+        },
+        {
+          "destination": "KLGA",
+          "exit": "YRK.J",
+          "altitude": 35000,
+          "waypoints": "YRK HNN KLGA",
+          "airlines": [
+            {
+              "icao": "RPA"
+            },
+            {
+              "icao": "EDV"
+            }
+          ]
+        },
+        {
+          "destination": "KDCA",
+          "exit": "HNN.J",
+          "altitude": 30000,
+          "waypoints": "HNN KDCA",
+          "airlines": [
+            {
+              "icao": "JIA"
+            },
+            {
+              "icao": "RPA"
+            }
+          ]
+        },
+        {
+          "destination": "KTEB",
+          "exit": "YRK.J",
+          "altitude": 41000,
+          "waypoints": "YRK HNN KTEB",
+          "airlines": [
+            {
+              "icao": "EJA"
+            },
+            {
+              "icao": "LXJ"
+            }
+          ]
+        },
+        {
+          "destination": "KDFW",
+          "exit": "BWG.J",
+          "altitude": 36000,
+          "waypoints": "BWG KDFW",
+          "airlines": [
+            {
+              "icao": "AAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "ENY"
+            }
+          ]
+        },
+        {
+          "destination": "KIAH",
+          "exit": "BWG.J",
+          "altitude": 37000,
+          "waypoints": "BWG KIAH",
+          "airlines": [
+            {
+              "icao": "UAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ]
+        },
+        {
+          "destination": "KBNA",
+          "exit": "BWG.J",
+          "altitude": 24000,
+          "waypoints": "BWG KBNA",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            },
+            {
+              "icao": "EJA"
+            }
+          ]
+        },
+        {
+          "destination": "KSDF",
+          "exit": "IIU.P",
+          "altitude": 8000,
+          "waypoints": "IIU KSDF",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAmultipiston"
+            }
+          ]
+        },
+        {
+          "destination": "KSTL",
+          "exit": "IIU.J",
+          "altitude": 26000,
+          "waypoints": "IIU KSTL",
+          "airlines": [
+            {
+              "icao": "EJA"
+            },
+            {
+              "icao": "LXJ"
+            }
+          ]
+        },
+        {
+          "destination": "KDEN",
+          "exit": "IIU.J",
+          "altitude": 36000,
+          "waypoints": "IIU KDEN",
+          "airlines": [
+            {
+              "icao": "UAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ]
+        }
+      ],
+      "exit_categories": {
+        "FLM.J": "North",
+        "FLM.P": "North",
+        "CVG.J": "North",
+        "CVG.P": "North",
+        "YRK.J": "East",
+        "YRK.P": "East",
+        "HNN.J": "East",
+        "HNN.P": "East",
+        "LOZ.J": "East",
+        "LOZ.P": "East",
+        "BWG.J": "West",
+        "BWG.P": "West",
+        "IIU.J": "West",
+        "IIU.P": "West"
+      },
+      "tower_list": 1
+    },
+    "KFFT": {
+      "approaches": {
+        "R7": {
+          "cifp_id": "R7"
+        },
+        "R25": {
+          "cifp_id": "R25"
+        },
+        "L25": {
+          "cifp_id": "L25"
+        }
+      },
+      "departure_routes": {
+        "7": {
+          "FLM,CVG,YRK,HNN,LOZ,BWG,IIU": {
+            "cleared_altitude": 3000,
+            "waypoints": "KFFT-25/h070"
+          }
+        },
+        "25": {
+          "FLM,CVG,YRK,HNN,LOZ,BWG,IIU": {
+            "cleared_altitude": 3000,
+            "waypoints": "KFFT-7/h250"
+          }
+        }
+      },
+      "departures": [
+        {
+          "destination": "KSDF",
+          "exit": "IIU",
+          "altitude": 6000,
+          "waypoints": "IIU KSDF",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            }
+          ]
+        },
+        {
+          "destination": "KATL",
+          "exit": "LOZ",
+          "altitude": 25000,
+          "waypoints": "LOZ VXV KATL",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ]
+        },
+        {
+          "destination": "KCVG",
+          "exit": "CVG",
+          "altitude": 5000,
+          "waypoints": "CVG KCVG",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAmultipiston"
+            }
+          ]
+        }
+      ],
+      "vfr": {
+        "random_routes": {
+          "rate": 3
+        }
+      },
+      "hold_for_release": true
+    },
+    "27K": {
+      "approaches": {
+        "R3": {
+          "cifp_id": "R3"
+        },
+        "R21": {
+          "cifp_id": "RZ21"
+        },
+        "Y21": {
+          "cifp_id": "RY21"
+        }
+      },
+      "departure_routes": {
+        "3": {
+          "FLM,CVG,YRK,HNN,LOZ,BWG,IIU": {
+            "cleared_altitude": 3000,
+            "waypoints": "27K-21/h030"
+          }
+        },
+        "21": {
+          "FLM,CVG,YRK,HNN,LOZ,BWG,IIU": {
+            "cleared_altitude": 3000,
+            "waypoints": "27K-3/h210"
+          }
+        }
+      },
+      "departures": [
+        {
+          "destination": "KCVG",
+          "exit": "CVG",
+          "altitude": 5000,
+          "waypoints": "CVG KCVG",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAsinglepiston"
+            }
+          ]
+        },
+        {
+          "destination": "KORD",
+          "exit": "CVG",
+          "altitude": 28000,
+          "waypoints": "CVG KORD",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ]
+        },
+        {
+          "destination": "KDTW",
+          "exit": "FLM",
+          "altitude": 27000,
+          "waypoints": "FLM APE KDTW",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ]
+        }
+      ],
+      "vfr": {
+        "random_routes": {
+          "rate": 3
+        }
+      },
+      "hold_for_release": true
+    },
+    "KIOB": {
+      "approaches": {
+        "R3": {
+          "cifp_id": "R3"
+        },
+        "R21": {
+          "cifp_id": "R21"
+        }
+      },
+      "departure_routes": {
+        "3": {
+          "FLM,CVG,YRK,HNN,LOZ,BWG,IIU": {
+            "cleared_altitude": 3000,
+            "waypoints": "KIOB-21/h030"
+          }
+        },
+        "21": {
+          "FLM,CVG,YRK,HNN,LOZ,BWG,IIU": {
+            "cleared_altitude": 3000,
+            "waypoints": "KIOB-3/h210"
+          }
+        }
+      },
+      "departures": [
+        {
+          "destination": "KCRW",
+          "exit": "HNN",
+          "altitude": 9000,
+          "waypoints": "HNN KCRW",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAsinglepiston"
+            }
+          ]
+        },
+        {
+          "destination": "KTYS",
+          "exit": "LOZ",
+          "altitude": 8000,
+          "waypoints": "LOZ KTYS",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAmultipiston"
+            }
+          ]
+        }
+      ],
+      "vfr": {
+        "random_routes": {
+          "rate": 2
+        }
+      },
+      "hold_for_release": true
+    },
+    "KRGA": {
+      "approaches": {
+        "R36": {
+          "cifp_id": "R36"
+        },
+        "R18": {
+          "cifp_id": "R18"
+        },
+        "S18": {
+          "cifp_id": "S18"
+        }
+      },
+      "departure_routes": {
+        "36": {
+          "FLM,CVG,YRK,HNN,LOZ,BWG,IIU": {
+            "cleared_altitude": 3000,
+            "waypoints": "KRGA-18/h360"
+          }
+        },
+        "18": {
+          "FLM,CVG,YRK,HNN,LOZ,BWG,IIU": {
+            "cleared_altitude": 3000,
+            "waypoints": "KRGA-36/h180"
+          }
+        }
+      },
+      "departures": [
+        {
+          "destination": "KBNA",
+          "exit": "BWG",
+          "altitude": 9000,
+          "waypoints": "BWG KBNA",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            }
+          ]
+        },
+        {
+          "destination": "KDCA",
+          "exit": "HNN",
+          "altitude": 27000,
+          "waypoints": "HNN KDCA",
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ]
+        }
+      ],
+      "vfr": {
+        "random_routes": {
+          "rate": 3
+        }
+      },
+      "hold_for_release": true
+    },
+    "KDVK": {
+      "approaches": {
+        "R13": {
+          "cifp_id": "R13"
+        },
+        "R31": {
+          "cifp_id": "R31"
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 2
+        }
+      }
+    },
+    "0I8": {
+      "approaches": {
+        "R11": {
+          "cifp_id": "R11"
+        },
+        "R29": {
+          "cifp_id": "R29"
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 2
+        }
+      }
+    }
+  },
+  "inbound_flows": {
+    "LEX.WEST": {
+      "arrivals": [
+        {
+          "airports": ["KLEX"],
+          "description": "SDF jets via BUSSN at 11000",
+          "waypoints": "BUSSN_S1 BUSSN_HO/ho BUSSN KLEX",
+          "initial_controller": "24E",
+          "initial_altitude": 11000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "SWA",
+                "airport": "KSTL"
+              },
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "ENY",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "UAL",
+                "fleet": "short",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KDEN"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF jets via BUSSN at 11000",
+          "waypoints": "BUSSN_S1 BUSSN_HO/ho BUSSN KLEX",
+          "initial_controller": "24E",
+          "initial_altitude": 11000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "SWA",
+                "airport": "KSTL"
+              },
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "ENY",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "UAL",
+                "fleet": "short",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KDEN"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF jets via BUSSN at 11000",
+          "waypoints": "BUSSN_S1 BUSSN_HO/ho BUSSN KLEX",
+          "initial_controller": "24E",
+          "initial_altitude": 11000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "SWA",
+                "airport": "KSTL"
+              },
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "ENY",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "UAL",
+                "fleet": "short",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KDEN"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF jets via BUSSN at 11000",
+          "waypoints": "BUSSN_S1 BUSSN_HO/ho BUSSN KLEX",
+          "initial_controller": "24E",
+          "initial_altitude": 11000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "SWA",
+                "airport": "KSTL"
+              },
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "ENY",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "UAL",
+                "fleet": "short",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KDEN"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF direct, north of MAUDD, AOB 9000",
+          "waypoints": "SDFN_S1 SDFN_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "24E",
+          "initial_altitude": [8000, 9000],
+          "initial_speed": 220,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KEVV"
+              },
+              {
+                "icao": "KFS",
+                "airport": "KSDF"
+              },
+              {
+                "icao": "EJA",
+                "airport": "KMKC"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF direct, south of MAUDD, AOB 7000",
+          "waypoints": "SDFS_S1 SDFS_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "24E",
+          "initial_altitude": [7000],
+          "initial_speed": 150,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "fleet": "GAsinglepiston",
+                "airport": "KBWG"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAmultipiston",
+                "airport": "KOWB"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "ZID southwest corridor, AOB 7000",
+          "waypoints": "SWC_S1 SWC_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C21",
+          "initial_altitude": [5000, 6000],
+          "initial_speed": 170,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KBNA"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAsinglepiston",
+                "airport": "KSME"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "ZID southwest corridor, AOB 7000",
+          "waypoints": "SWC_S1 SWC_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C21",
+          "initial_altitude": [5000, 6000],
+          "initial_speed": 170,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KBNA"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAsinglepiston",
+                "airport": "KSME"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.EAST": {
+      "arrivals": [
+        {
+          "airports": ["KLEX"],
+          "description": "ZID (LOZ 21) jets, 30nm from HYK at 11000",
+          "waypoints": "LOZ_S1 LOZ_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C21",
+          "initial_altitude": 11000,
+          "initial_speed": 290,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "DAL",
+                "fleet": "short",
+                "airport": "KATL"
+              },
+              {
+                "icao": "EDV",
+                "airport": "KATL"
+              },
+              {
+                "icao": "JIA",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KMCO"
+              },
+              {
+                "icao": "EJA",
+                "airport": "KTPA"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "ZID jets from the east at 11000",
+          "waypoints": "EAST_S1 EAST_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C20",
+          "initial_altitude": 11000,
+          "initial_speed": 290,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "RPA",
+                "airport": "KDCA"
+              },
+              {
+                "icao": "JIA",
+                "airport": "KPHL"
+              },
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KPHL"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KTEB"
+              },
+              {
+                "icao": "EJA",
+                "airport": "KTEB"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "Northeast jets at 10000, head-on with the Rwy 4 departure climb",
+          "waypoints": "NE_S1 NE_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C20",
+          "initial_altitude": 10000,
+          "initial_speed": 300,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "RPA",
+                "airport": "KLGA"
+              },
+              {
+                "icao": "EDV",
+                "airport": "KJFK"
+              },
+              {
+                "icao": "UAL",
+                "fleet": "short",
+                "airport": "KEWR"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KTEB"
+              },
+              {
+                "icao": "EJA",
+                "airport": "KBOS"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "CVG jets via DARKS at 10000",
+          "waypoints": "DARKS_S1 DARKS_HO/ho KLEX",
+          "initial_controller": "11S",
+          "initial_altitude": 10000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "DAL",
+                "fleet": "short",
+                "airport": "KDTW"
+              },
+              {
+                "icao": "EDV",
+                "airport": "KDTW"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KORD"
+              },
+              {
+                "icao": "UAL",
+                "fleet": "short",
+                "airport": "KORD"
+              },
+              {
+                "icao": "RPA",
+                "airport": "KLGA"
+              },
+              {
+                "icao": "EJA",
+                "airport": "KCLE"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "CVG props from the north at 8000",
+          "waypoints": "CVGP_S1 CVGP_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "11S",
+          "initial_altitude": [6000, 8000],
+          "initial_speed": 180,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KLUK"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAmultipiston",
+                "airport": "KDAY"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.4.FFT": {
+      "arrivals": [
+        {
+          "airports": ["KFFT"],
+          "description": "FFT from SDF descending 5000 (RNAV 7)",
+          "waypoints": "FFT_S1 FFT_HO/ho KFFT",
+          "is_star": false,
+          "initial_controller": "24E",
+          "initial_altitude": [5000],
+          "initial_speed": 180,
+          "expect_approach": "R7",
+          "airlines": {
+            "KFFT": [
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KSDF"
+              },
+              {
+                "icao": "KFS",
+                "airport": "KSDF"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.4.GTW": {
+      "arrivals": [
+        {
+          "airports": ["27K"],
+          "description": "27K from CVG at 5000 (RNAV 3)",
+          "waypoints": "GTW_S1 GTW_HO/ho 27K",
+          "is_star": false,
+          "initial_controller": "11S",
+          "initial_altitude": [4000, 5000],
+          "initial_speed": 170,
+          "expect_approach": "R3",
+          "airlines": {
+            "27K": [
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KDTW"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAmultipiston",
+                "airport": "KLUK"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.4.IOB": {
+      "arrivals": [
+        {
+          "airports": ["KIOB"],
+          "description": "IOB from ZID east at 6000 (RNAV 3)",
+          "waypoints": "IOB_S1 IOB_HO/ho KIOB",
+          "is_star": false,
+          "initial_controller": "C20",
+          "initial_altitude": [5000, 6000],
+          "initial_speed": 150,
+          "expect_approach": "R3",
+          "airlines": {
+            "KIOB": [
+              {
+                "icao": "N",
+                "fleet": "GAsinglepiston",
+                "airport": "KCRW"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.4.RGA": {
+      "arrivals": [
+        {
+          "airports": ["KRGA"],
+          "description": "RGA from ZID (LOZ 21) at 6000 (RNAV 36)",
+          "waypoints": "RGA_S1 RGA_HO/ho KRGA",
+          "is_star": false,
+          "initial_controller": "C21",
+          "initial_altitude": [5000, 6000],
+          "initial_speed": 160,
+          "expect_approach": "R36",
+          "airlines": {
+            "KRGA": [
+              {
+                "icao": "N",
+                "fleet": "GAmultipiston",
+                "airport": "KTYS"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KTYS"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.4.DVK": {
+      "arrivals": [
+        {
+          "airports": ["KDVK"],
+          "description": "DVK from SDF at 5000 (RNAV 13)",
+          "waypoints": "DVK_S1 DVK_HO/ho KDVK",
+          "is_star": false,
+          "initial_controller": "24E",
+          "initial_altitude": [4000, 5000],
+          "initial_speed": 150,
+          "expect_approach": "R13",
+          "airlines": {
+            "KDVK": [
+              {
+                "icao": "N",
+                "fleet": "GAsinglepiston",
+                "airport": "KBWG"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.4.CYN": {
+      "arrivals": [
+        {
+          "airports": ["0I8"],
+          "description": "0I8 from CVG at 4000 (RNAV 11)",
+          "waypoints": "CYN_S1 CYN_HO/ho 0I8",
+          "is_star": false,
+          "initial_controller": "11S",
+          "initial_altitude": [4000],
+          "initial_speed": 140,
+          "expect_approach": "R11",
+          "airlines": {
+            "0I8": [
+              {
+                "icao": "N",
+                "fleet": "GAsinglepiston",
+                "airport": "KLUK"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAmultipiston",
+                "airport": "KDAY"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.22.FFT": {
+      "arrivals": [
+        {
+          "airports": ["KFFT"],
+          "description": "FFT from SDF descending 5000 (RNAV 25)",
+          "waypoints": "FFT_S1 FFT_HO/ho KFFT",
+          "is_star": false,
+          "initial_controller": "24E",
+          "initial_altitude": [5000],
+          "initial_speed": 180,
+          "expect_approach": "R25",
+          "airlines": {
+            "KFFT": [
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KSDF"
+              },
+              {
+                "icao": "KFS",
+                "airport": "KSDF"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.22.GTW": {
+      "arrivals": [
+        {
+          "airports": ["27K"],
+          "description": "27K from CVG at 5000 (RNAV Z 21)",
+          "waypoints": "GTW_S1 GTW_HO/ho 27K",
+          "is_star": false,
+          "initial_controller": "11S",
+          "initial_altitude": [4000, 5000],
+          "initial_speed": 170,
+          "expect_approach": "R21",
+          "airlines": {
+            "27K": [
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KDTW"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAmultipiston",
+                "airport": "KLUK"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.22.IOB": {
+      "arrivals": [
+        {
+          "airports": ["KIOB"],
+          "description": "IOB from ZID east at 6000 (RNAV 21, point out to ZID)",
+          "waypoints": "IOB_S1 IOB_HO/ho KIOB",
+          "is_star": false,
+          "initial_controller": "C20",
+          "initial_altitude": [5000, 6000],
+          "initial_speed": 150,
+          "expect_approach": "R21",
+          "airlines": {
+            "KIOB": [
+              {
+                "icao": "N",
+                "fleet": "GAsinglepiston",
+                "airport": "KCRW"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.22.RGA": {
+      "arrivals": [
+        {
+          "airports": ["KRGA"],
+          "description": "RGA from ZID (LOZ 21) at 6000 (RNAV 18)",
+          "waypoints": "RGA_S1 RGA_HO/ho KRGA",
+          "is_star": false,
+          "initial_controller": "C21",
+          "initial_altitude": [5000, 6000],
+          "initial_speed": 160,
+          "expect_approach": "R18",
+          "airlines": {
+            "KRGA": [
+              {
+                "icao": "N",
+                "fleet": "GAmultipiston",
+                "airport": "KTYS"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KTYS"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.22.DVK": {
+      "arrivals": [
+        {
+          "airports": ["KDVK"],
+          "description": "DVK from SDF at 5000 (RNAV 31)",
+          "waypoints": "DVK_S1 DVK_HO/ho KDVK",
+          "is_star": false,
+          "initial_controller": "24E",
+          "initial_altitude": [4000, 5000],
+          "initial_speed": 150,
+          "expect_approach": "R31",
+          "airlines": {
+            "KDVK": [
+              {
+                "icao": "N",
+                "fleet": "GAsinglepiston",
+                "airport": "KBWG"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LEX.SATS.22.CYN": {
+      "arrivals": [
+        {
+          "airports": ["0I8"],
+          "description": "0I8 from CVG at 4000 (RNAV 29)",
+          "waypoints": "CYN_S1 CYN_HO/ho 0I8",
+          "is_star": false,
+          "initial_controller": "11S",
+          "initial_altitude": [4000],
+          "initial_speed": 140,
+          "expect_approach": "R29",
+          "airlines": {
+            "0I8": [
+              {
+                "icao": "N",
+                "fleet": "GAsinglepiston",
+                "airport": "KLUK"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAmultipiston",
+                "airport": "KDAY"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "VS.WEST": {
+      "arrivals": [
+        {
+          "airports": ["KLEX"],
+          "description": "SDF jets via BUSSN at 11000",
+          "waypoints": "BUSSN_S1 BUSSN_HO/ho BUSSN KLEX",
+          "initial_controller": "24E",
+          "initial_altitude": 11000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "SWA",
+                "airport": "KSTL"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KMDW"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KDFW",
+                "fleet": "short"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KDEN",
+                "fleet": "short"
+              },
+              {
+                "icao": "AAY",
+                "airport": "KPIE"
+              },
+              {
+                "icao": "FDX",
+                "airport": "KMEM",
+                "fleet": "md11"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF jets via BUSSN at 11000",
+          "waypoints": "BUSSN_S1 BUSSN_HO/ho BUSSN KLEX",
+          "initial_controller": "24E",
+          "initial_altitude": 11000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "SWA",
+                "airport": "KSTL"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KMDW"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KDFW",
+                "fleet": "short"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KDEN",
+                "fleet": "short"
+              },
+              {
+                "icao": "AAY",
+                "airport": "KPIE"
+              },
+              {
+                "icao": "FDX",
+                "airport": "KMEM",
+                "fleet": "md11"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF jets via BUSSN at 11000",
+          "waypoints": "BUSSN_S1 BUSSN_HO/ho BUSSN KLEX",
+          "initial_controller": "24E",
+          "initial_altitude": 11000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "SWA",
+                "airport": "KSTL"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KMDW"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KDFW",
+                "fleet": "short"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KDEN",
+                "fleet": "short"
+              },
+              {
+                "icao": "AAY",
+                "airport": "KPIE"
+              },
+              {
+                "icao": "FDX",
+                "airport": "KMEM",
+                "fleet": "md11"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF jets via BUSSN at 11000",
+          "waypoints": "BUSSN_S1 BUSSN_HO/ho BUSSN KLEX",
+          "initial_controller": "24E",
+          "initial_altitude": 11000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "SWA",
+                "airport": "KSTL"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KMDW"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KDFW",
+                "fleet": "short"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KDEN",
+                "fleet": "short"
+              },
+              {
+                "icao": "AAY",
+                "airport": "KPIE"
+              },
+              {
+                "icao": "FDX",
+                "airport": "KMEM",
+                "fleet": "md11"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "ZID southwest corridor, AOB 7000",
+          "waypoints": "SWC_S1 SWC_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C21",
+          "initial_altitude": [5000, 6000],
+          "initial_speed": 170,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "airport": "KBNA",
+                "fleet": "GAturbine"
+              },
+              {
+                "icao": "N",
+                "airport": "KCHA",
+                "fleet": "GAjet"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "ZID southwest corridor, AOB 7000",
+          "waypoints": "SWC_S1 SWC_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C21",
+          "initial_altitude": [5000, 6000],
+          "initial_speed": 170,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "airport": "KBNA",
+                "fleet": "GAturbine"
+              },
+              {
+                "icao": "N",
+                "airport": "KCHA",
+                "fleet": "GAjet"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF direct, north of MAUDD, AOB 9000",
+          "waypoints": "SDFN_S1 SDFN_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "24E",
+          "initial_altitude": [8000, 9000],
+          "initial_speed": 220,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "airport": "KEVV",
+                "fleet": "GAturbine"
+              },
+              {
+                "icao": "N",
+                "airport": "KSDF",
+                "fleet": "GAjet"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "SDF direct, south of MAUDD, AOB 7000",
+          "waypoints": "SDFS_S1 SDFS_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "24E",
+          "initial_altitude": [7000],
+          "initial_speed": 150,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "airport": "KBWG",
+                "fleet": "GAsinglepiston"
+              },
+              {
+                "icao": "N",
+                "airport": "KOWB",
+                "fleet": "GAturbine"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "VS.EAST": {
+      "arrivals": [
+        {
+          "airports": ["KLEX"],
+          "description": "ZID (LOZ 21) jets, 30nm from HYK at 11000",
+          "waypoints": "LOZ_S1 LOZ_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C21",
+          "initial_altitude": 11000,
+          "initial_speed": 290,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "DAL",
+                "airport": "KATL",
+                "fleet": "short"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KATL",
+                "fleet": "short"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KCLT",
+                "fleet": "short"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KMCO"
+              },
+              {
+                "icao": "AAY",
+                "airport": "KSFB"
+              },
+              {
+                "icao": "NKS",
+                "airport": "KFLL"
+              },
+              {
+                "icao": "UPS",
+                "airport": "KMIA",
+                "fleet": "b763"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "ZID jets from the east at 11000",
+          "waypoints": "EAST_S1 EAST_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C20",
+          "initial_altitude": 11000,
+          "initial_speed": 290,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "AAL",
+                "airport": "KPHL",
+                "fleet": "short"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KEWR",
+                "fleet": "short"
+              },
+              {
+                "icao": "JBU",
+                "airport": "KJFK"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KLGA",
+                "fleet": "short"
+              },
+              {
+                "icao": "RPA",
+                "airport": "KDCA"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "Northeast jets at 10000, head-on with the Rwy 4 departure climb",
+          "waypoints": "NE_S1 NE_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "C20",
+          "initial_altitude": 10000,
+          "initial_speed": 300,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "JBU",
+                "airport": "KBOS"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KIAD",
+                "fleet": "short"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KJFK",
+                "fleet": "short"
+              },
+              {
+                "icao": "FFT",
+                "airport": "KDEN"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "CVG jets via DARKS at 10000",
+          "waypoints": "DARKS_S1 DARKS_HO/ho KLEX",
+          "initial_controller": "11S",
+          "initial_altitude": 10000,
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "DAL",
+                "airport": "KDTW",
+                "fleet": "short"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KORD",
+                "fleet": "short"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KORD",
+                "fleet": "short"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KMDW"
+              },
+              {
+                "icao": "ASA",
+                "airport": "KSEA"
+              },
+              {
+                "icao": "DAL",
+                "airport": "EGLL",
+                "fleet": "long"
+              }
+            ]
+          }
+        },
+        {
+          "airports": ["KLEX"],
+          "description": "CVG props from the north at 8000",
+          "waypoints": "CVGP_S1 CVGP_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "11S",
+          "initial_altitude": [6000, 8000],
+          "initial_speed": 180,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "N",
+                "airport": "KLUK",
+                "fleet": "GAturbine"
+              },
+              {
+                "icao": "N",
+                "airport": "KDAY",
+                "fleet": "GAjet"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "VS.POPUP.POPW": {
+      "arrivals": [
+        {
+          "airports": ["KLEX"],
+          "description": "Pop-up from the west (center offline)",
+          "waypoints": "POPW_SPAWN POPW_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "none",
+          "initial_altitude": [7000, 9000],
+          "initial_speed": 250,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "SWA",
+                "airport": "KSTL"
+              },
+              {
+                "icao": "N",
+                "airport": "KEVV",
+                "fleet": "GAturbine"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KDFW",
+                "fleet": "short"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "VS.POPUP.POPN": {
+      "arrivals": [
+        {
+          "airports": ["KLEX"],
+          "description": "Pop-up from the north (CVG offline)",
+          "waypoints": "POPN_SPAWN POPN_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "none",
+          "initial_altitude": [6000, 8000],
+          "initial_speed": 250,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "DAL",
+                "airport": "KDTW",
+                "fleet": "short"
+              },
+              {
+                "icao": "N",
+                "airport": "KLUK",
+                "fleet": "GAjet"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KORD",
+                "fleet": "short"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "VS.POPUP.POPSE": {
+      "arrivals": [
+        {
+          "airports": ["KLEX"],
+          "description": "Pop-up from the southeast (center offline)",
+          "waypoints": "POPSE_SPAWN POPSE_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "none",
+          "initial_altitude": [9000, 11000],
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "DAL",
+                "airport": "KATL",
+                "fleet": "short"
+              },
+              {
+                "icao": "AAY",
+                "airport": "KSFB"
+              },
+              {
+                "icao": "N",
+                "airport": "KCHA",
+                "fleet": "GAturbine"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "VS.POPUP.POPE": {
+      "arrivals": [
+        {
+          "airports": ["KLEX"],
+          "description": "Pop-up from the east (center offline)",
+          "waypoints": "POPE_SPAWN POPE_HO/ho KLEX",
+          "is_star": false,
+          "initial_controller": "none",
+          "initial_altitude": [8000, 10000],
+          "initial_speed": 280,
+          "airlines": {
+            "KLEX": [
+              {
+                "icao": "JBU",
+                "airport": "KJFK"
+              },
+              {
+                "icao": "N",
+                "airport": "KCRW",
+                "fleet": "GAjet"
+              },
+              {
+                "icao": "RPA",
+                "airport": "KDCA"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fixes": {
+    "POPW_SPAWN": "HYK@270/27",
+    "POPW_HO": "HYK@270/22",
+    "POPN_SPAWN": "HYK@005/24",
+    "POPN_HO": "HYK@005/20",
+    "POPSE_SPAWN": "HYK@140/27",
+    "POPSE_HO": "HYK@140/22",
+    "POPE_SPAWN": "HYK@110/27",
+    "POPE_HO": "HYK@110/22",
+    "GTW_HO": "HYK@330/43",
+    "GTW_S1": "HYK@330/49",
+    "CVGP_HO": "HYK@015/38",
+    "CVGP_S1": "HYK@015/44",
+    "CYN_HO": "HYK@035/43",
+    "CYN_S1": "HYK@035/49",
+    "NE_HO": "HYK@055/42",
+    "NE_S1": "HYK@055/48",
+    "IOB_HO": "HYK@072/42",
+    "IOB_S1": "HYK@072/48",
+    "EAST_HO": "HYK@092/39",
+    "EAST_S1": "HYK@092/45",
+    "LOZ_HO": "HYK@150/40",
+    "LOZ_S1": "HYK@150/46",
+    "RGA_HO": "HYK@175/41",
+    "RGA_S1": "HYK@175/47",
+    "DVK_HO": "HYK@210/43",
+    "DVK_S1": "HYK@210/49",
+    "SDFS_HO": "HYK@230/46",
+    "SDFS_S1": "HYK@230/52",
+    "SWC_HO": "HYK@250/62",
+    "SWC_S1": "HYK@250/70",
+    "SDFN_HO": "HYK@270/38",
+    "SDFN_S1": "HYK@270/44",
+    "FFT_HO": "HYK@290/42",
+    "FFT_S1": "HYK@290/48",
+    "BUSSN_HO": "BUSSN@290/8",
+    "BUSSN_S1": "BUSSN@290/14",
+    "DARKS_HO": "DARKS@170/2",
+    "DARKS_S1": "DARKS@350/4"
+  },
+  "scenarios": {
+    "LEX Rwy 4 - Easy (Consolidated)": {
+      "description": "Consolidated: all LEX positions (W, F) combined at E. Weekday daytime on VATSIM. Steady trickle of airliners (a few every 10 minutes), the occasional pop-up, a handful of satellite IFRs and VFR flight following. Enough to keep you working and practise every task without getting buried. VMC.",
+      "range": 40,
+      "configuration": "STD",
+      "default_maps": ["LEX NEW BASE", "LEX RWY 4 FINAL", "LEX R04", "LEX CLASS C"],
+      "wind": {
+        "direction": "020-070",
+        "speed": "5-12",
+        "flight_rules": "VMC"
+      },
+      "vfr_rate_scale": 1,
+      "arrival_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "4"
+        },
+        {
+          "airport": "KFFT",
+          "runway": "7"
+        },
+        {
+          "airport": "27K",
+          "runway": "3"
+        },
+        {
+          "airport": "KIOB",
+          "runway": "3"
+        },
+        {
+          "airport": "KRGA",
+          "runway": "36"
+        },
+        {
+          "airport": "KDVK",
+          "runway": "13"
+        },
+        {
+          "airport": "0I8",
+          "runway": "11"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "4",
+          "rate": 6
+        },
+        {
+          "airport": "KFFT",
+          "runway": "7",
+          "rate": 1
+        },
+        {
+          "airport": "27K",
+          "runway": "3",
+          "rate": 0.5
+        },
+        {
+          "airport": "KRGA",
+          "runway": "36",
+          "rate": 0.5
+        }
+      ],
+      "inbound_rates": {
+        "LEX.WEST": {
+          "KLEX": 0.0
+        },
+        "LEX.EAST": {
+          "KLEX": 0.0
+        },
+        "LEX.SATS.4.FFT": {
+          "KFFT": 1.0
+        },
+        "LEX.SATS.4.GTW": {
+          "27K": 0.5
+        },
+        "LEX.SATS.4.IOB": {
+          "KIOB": 0.5
+        },
+        "LEX.SATS.4.RGA": {
+          "KRGA": 0.5
+        },
+        "LEX.SATS.4.DVK": {
+          "KDVK": 0.5
+        },
+        "LEX.SATS.4.CYN": {
+          "0I8": 0.5
+        },
+        "LEX.SATS.22.FFT": {
+          "KFFT": 0.0
+        },
+        "LEX.SATS.22.GTW": {
+          "27K": 0.0
+        },
+        "LEX.SATS.22.IOB": {
+          "KIOB": 0.0
+        },
+        "LEX.SATS.22.RGA": {
+          "KRGA": 0.0
+        },
+        "LEX.SATS.22.DVK": {
+          "KDVK": 0.0
+        },
+        "LEX.SATS.22.CYN": {
+          "0I8": 0.0
+        },
+        "VS.WEST": {
+          "KLEX": 3.26
+        },
+        "VS.EAST": {
+          "KLEX": 4.01
+        },
+        "VS.POPUP.POPW": {
+          "KLEX": 0.18
+        },
+        "VS.POPUP.POPN": {
+          "KLEX": 0.18
+        },
+        "VS.POPUP.POPSE": {
+          "KLEX": 0.18
+        },
+        "VS.POPUP.POPE": {
+          "KLEX": 0.18
+        }
+      },
+      "flight_following_request_rate": 10
+    },
+    "LEX Rwy 4 - Busy (Consolidated)": {
+      "description": "Consolidated: all LEX positions (W, F) combined at E. Busy Saturday night on VATSIM. Mainline-heavy pushes from ATL/CLT/ORD/DFW/NYC with the odd heavy and freighter, a few pop-ups calling cold with no handoff (center/CVG offline), light satellite IFR, lots of VFR flight following. VMC, light winds.",
+      "range": 40,
+      "configuration": "STD",
+      "default_maps": ["LEX NEW BASE", "LEX RWY 4 FINAL", "LEX R04", "LEX CLASS C"],
+      "wind": {
+        "direction": "010-070",
+        "speed": "5-10",
+        "flight_rules": "VMC"
+      },
+      "vfr_rate_scale": 2,
+      "arrival_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "4"
+        },
+        {
+          "airport": "KFFT",
+          "runway": "7"
+        },
+        {
+          "airport": "27K",
+          "runway": "3"
+        },
+        {
+          "airport": "KIOB",
+          "runway": "3"
+        },
+        {
+          "airport": "KRGA",
+          "runway": "36"
+        },
+        {
+          "airport": "KDVK",
+          "runway": "13"
+        },
+        {
+          "airport": "0I8",
+          "runway": "11"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "4",
+          "rate": 10
+        },
+        {
+          "airport": "KFFT",
+          "runway": "7",
+          "rate": 1
+        },
+        {
+          "airport": "27K",
+          "runway": "3",
+          "rate": 1
+        },
+        {
+          "airport": "KRGA",
+          "runway": "36",
+          "rate": 0.5
+        }
+      ],
+      "inbound_rates": {
+        "LEX.WEST": {
+          "KLEX": 0.0
+        },
+        "LEX.EAST": {
+          "KLEX": 0.0
+        },
+        "LEX.SATS.4.FFT": {
+          "KFFT": 1.0
+        },
+        "LEX.SATS.4.GTW": {
+          "27K": 1.0
+        },
+        "LEX.SATS.4.IOB": {
+          "KIOB": 0.5
+        },
+        "LEX.SATS.4.RGA": {
+          "KRGA": 1.0
+        },
+        "LEX.SATS.4.DVK": {
+          "KDVK": 0.5
+        },
+        "LEX.SATS.4.CYN": {
+          "0I8": 0.0
+        },
+        "LEX.SATS.22.FFT": {
+          "KFFT": 0.0
+        },
+        "LEX.SATS.22.GTW": {
+          "27K": 0.0
+        },
+        "LEX.SATS.22.IOB": {
+          "KIOB": 0.0
+        },
+        "LEX.SATS.22.RGA": {
+          "KRGA": 0.0
+        },
+        "LEX.SATS.22.DVK": {
+          "KDVK": 0.0
+        },
+        "LEX.SATS.22.CYN": {
+          "0I8": 0.0
+        },
+        "VS.WEST": {
+          "KLEX": 6.75
+        },
+        "VS.EAST": {
+          "KLEX": 9.33
+        },
+        "VS.POPUP.POPW": {
+          "KLEX": 0.48
+        },
+        "VS.POPUP.POPN": {
+          "KLEX": 0.48
+        },
+        "VS.POPUP.POPSE": {
+          "KLEX": 0.48
+        },
+        "VS.POPUP.POPE": {
+          "KLEX": 0.48
+        }
+      },
+      "flight_following_request_rate": 20
+    },
+    "LEX Rwy 4 - SWEAT (Consolidated)": {
+      "description": "Consolidated: all LEX positions (W, F) combined at E. MAX SWEAT, Runway 4. ~38 LEX arrivals/hr from six gates incl. a northeast flow head-on with the departure stream, ~20 LEX departures/hr, constant satellite IFR arrivals and releases (incl. 0I8), heavy VFR flight following, gusty crosswind, go-arounds. Use speed control, holding and tight departure turns or it will fall apart.",
+      "range": 40,
+      "configuration": "STD",
+      "default_maps": ["LEX NEW BASE", "LEX RWY 4 FINAL", "LEX R04", "LEX CLASS C"],
+      "wind": {
+        "direction": "350-080",
+        "speed": "15-25",
+        "flight_rules": "IMC"
+      },
+      "vfr_rate_scale": 3,
+      "flight_following_request_rate": 30,
+      "arrival_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "4",
+          "go_around": {
+            "altitude": 3000,
+            "handoff_controller": "1E"
+          }
+        },
+        {
+          "airport": "KFFT",
+          "runway": "7"
+        },
+        {
+          "airport": "27K",
+          "runway": "3"
+        },
+        {
+          "airport": "KIOB",
+          "runway": "3"
+        },
+        {
+          "airport": "KRGA",
+          "runway": "36"
+        },
+        {
+          "airport": "KDVK",
+          "runway": "13"
+        },
+        {
+          "airport": "0I8",
+          "runway": "11"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "4",
+          "rate": 14
+        },
+        {
+          "airport": "KFFT",
+          "runway": "7",
+          "rate": 4
+        },
+        {
+          "airport": "27K",
+          "runway": "3",
+          "rate": 4
+        },
+        {
+          "airport": "KIOB",
+          "runway": "3",
+          "rate": 3
+        },
+        {
+          "airport": "KRGA",
+          "runway": "36",
+          "rate": 3
+        }
+      ],
+      "inbound_rates": {
+        "LEX.WEST": {
+          "KLEX": 12.02
+        },
+        "LEX.EAST": {
+          "KLEX": 13.99
+        },
+        "LEX.SATS.4.FFT": {
+          "KFFT": 4.0
+        },
+        "LEX.SATS.4.GTW": {
+          "27K": 4.0
+        },
+        "LEX.SATS.4.IOB": {
+          "KIOB": 3.0
+        },
+        "LEX.SATS.4.RGA": {
+          "KRGA": 3.0
+        },
+        "LEX.SATS.4.DVK": {
+          "KDVK": 2.0
+        },
+        "LEX.SATS.4.CYN": {
+          "0I8": 2.0
+        },
+        "LEX.SATS.22.FFT": {
+          "KFFT": 0.0
+        },
+        "LEX.SATS.22.GTW": {
+          "27K": 0.0
+        },
+        "LEX.SATS.22.IOB": {
+          "KIOB": 0.0
+        },
+        "LEX.SATS.22.RGA": {
+          "KRGA": 0.0
+        },
+        "LEX.SATS.22.DVK": {
+          "KDVK": 0.0
+        },
+        "LEX.SATS.22.CYN": {
+          "0I8": 0.0
+        },
+        "VS.WEST": {
+          "KLEX": 0.0
+        },
+        "VS.EAST": {
+          "KLEX": 0.0
+        },
+        "VS.POPUP.POPW": {
+          "KLEX": 0.0
+        },
+        "VS.POPUP.POPN": {
+          "KLEX": 0.0
+        },
+        "VS.POPUP.POPSE": {
+          "KLEX": 0.0
+        },
+        "VS.POPUP.POPE": {
+          "KLEX": 0.0
+        }
+      }
+    },
+    "LEX Rwy 22 - Easy (Consolidated)": {
+      "description": "Consolidated: all LEX positions (W, F) combined at E. Runway 22 (south flow). Weekday daytime on VATSIM. Steady trickle of airliners (a few every 10 minutes), the occasional pop-up, a handful of satellite IFRs and VFR flight following. Enough to keep you working and practise every task without getting buried. VMC.",
+      "range": 40,
+      "configuration": "STD",
+      "default_maps": ["LEX NEW BASE", "LEX RWY 22 FINAL", "LEX R22", "LEX CLASS C"],
+      "wind": {
+        "direction": "200-250",
+        "speed": "5-12",
+        "flight_rules": "VMC"
+      },
+      "vfr_rate_scale": 1,
+      "arrival_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "22"
+        },
+        {
+          "airport": "KFFT",
+          "runway": "25"
+        },
+        {
+          "airport": "27K",
+          "runway": "21"
+        },
+        {
+          "airport": "KIOB",
+          "runway": "21"
+        },
+        {
+          "airport": "KRGA",
+          "runway": "18"
+        },
+        {
+          "airport": "KDVK",
+          "runway": "31"
+        },
+        {
+          "airport": "0I8",
+          "runway": "29"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "22",
+          "rate": 6
+        },
+        {
+          "airport": "KFFT",
+          "runway": "25",
+          "rate": 1
+        },
+        {
+          "airport": "27K",
+          "runway": "21",
+          "rate": 0.5
+        },
+        {
+          "airport": "KRGA",
+          "runway": "18",
+          "rate": 0.5
+        }
+      ],
+      "inbound_rates": {
+        "LEX.WEST": {
+          "KLEX": 0.0
+        },
+        "LEX.EAST": {
+          "KLEX": 0.0
+        },
+        "LEX.SATS.4.FFT": {
+          "KFFT": 0.0
+        },
+        "LEX.SATS.4.GTW": {
+          "27K": 0.0
+        },
+        "LEX.SATS.4.IOB": {
+          "KIOB": 0.0
+        },
+        "LEX.SATS.4.RGA": {
+          "KRGA": 0.0
+        },
+        "LEX.SATS.4.DVK": {
+          "KDVK": 0.0
+        },
+        "LEX.SATS.4.CYN": {
+          "0I8": 0.0
+        },
+        "LEX.SATS.22.FFT": {
+          "KFFT": 1.0
+        },
+        "LEX.SATS.22.GTW": {
+          "27K": 0.5
+        },
+        "LEX.SATS.22.IOB": {
+          "KIOB": 0.5
+        },
+        "LEX.SATS.22.RGA": {
+          "KRGA": 0.5
+        },
+        "LEX.SATS.22.DVK": {
+          "KDVK": 0.5
+        },
+        "LEX.SATS.22.CYN": {
+          "0I8": 0.5
+        },
+        "VS.WEST": {
+          "KLEX": 3.26
+        },
+        "VS.EAST": {
+          "KLEX": 4.01
+        },
+        "VS.POPUP.POPW": {
+          "KLEX": 0.18
+        },
+        "VS.POPUP.POPN": {
+          "KLEX": 0.18
+        },
+        "VS.POPUP.POPSE": {
+          "KLEX": 0.18
+        },
+        "VS.POPUP.POPE": {
+          "KLEX": 0.18
+        }
+      },
+      "flight_following_request_rate": 10
+    },
+    "LEX Rwy 22 - Busy (Consolidated)": {
+      "description": "Consolidated: all LEX positions (W, F) combined at E. Runway 22 (south flow). Busy Saturday night on VATSIM. Mainline-heavy pushes from ATL/CLT/ORD/DFW/NYC with the odd heavy and freighter, a few pop-ups calling cold with no handoff (center/CVG offline), light satellite IFR, lots of VFR flight following. VMC, light winds.",
+      "range": 40,
+      "configuration": "STD",
+      "default_maps": ["LEX NEW BASE", "LEX RWY 22 FINAL", "LEX R22", "LEX CLASS C"],
+      "wind": {
+        "direction": "200-250",
+        "speed": "5-10",
+        "flight_rules": "VMC"
+      },
+      "vfr_rate_scale": 2,
+      "arrival_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "22"
+        },
+        {
+          "airport": "KFFT",
+          "runway": "25"
+        },
+        {
+          "airport": "27K",
+          "runway": "21"
+        },
+        {
+          "airport": "KIOB",
+          "runway": "21"
+        },
+        {
+          "airport": "KRGA",
+          "runway": "18"
+        },
+        {
+          "airport": "KDVK",
+          "runway": "31"
+        },
+        {
+          "airport": "0I8",
+          "runway": "29"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "22",
+          "rate": 10
+        },
+        {
+          "airport": "KFFT",
+          "runway": "25",
+          "rate": 1
+        },
+        {
+          "airport": "27K",
+          "runway": "21",
+          "rate": 1
+        },
+        {
+          "airport": "KRGA",
+          "runway": "18",
+          "rate": 0.5
+        }
+      ],
+      "inbound_rates": {
+        "LEX.WEST": {
+          "KLEX": 0.0
+        },
+        "LEX.EAST": {
+          "KLEX": 0.0
+        },
+        "LEX.SATS.4.FFT": {
+          "KFFT": 0.0
+        },
+        "LEX.SATS.4.GTW": {
+          "27K": 0.0
+        },
+        "LEX.SATS.4.IOB": {
+          "KIOB": 0.0
+        },
+        "LEX.SATS.4.RGA": {
+          "KRGA": 0.0
+        },
+        "LEX.SATS.4.DVK": {
+          "KDVK": 0.0
+        },
+        "LEX.SATS.4.CYN": {
+          "0I8": 0.0
+        },
+        "LEX.SATS.22.FFT": {
+          "KFFT": 1.0
+        },
+        "LEX.SATS.22.GTW": {
+          "27K": 1.0
+        },
+        "LEX.SATS.22.IOB": {
+          "KIOB": 0.5
+        },
+        "LEX.SATS.22.RGA": {
+          "KRGA": 1.0
+        },
+        "LEX.SATS.22.DVK": {
+          "KDVK": 0.5
+        },
+        "LEX.SATS.22.CYN": {
+          "0I8": 0.0
+        },
+        "VS.WEST": {
+          "KLEX": 6.75
+        },
+        "VS.EAST": {
+          "KLEX": 9.33
+        },
+        "VS.POPUP.POPW": {
+          "KLEX": 0.48
+        },
+        "VS.POPUP.POPN": {
+          "KLEX": 0.48
+        },
+        "VS.POPUP.POPSE": {
+          "KLEX": 0.48
+        },
+        "VS.POPUP.POPE": {
+          "KLEX": 0.48
+        }
+      },
+      "flight_following_request_rate": 20
+    },
+    "LEX Rwy 22 - SWEAT (Consolidated)": {
+      "description": "Consolidated: all LEX positions (W, F) combined at E. MAX SWEAT, Runway 22. ~38 LEX arrivals/hr from six gates incl. a northeast flow descending onto the departure stream, ~20 LEX departures/hr, constant satellite IFR arrivals and releases (incl. 0I8), heavy VFR flight following, gusty crosswind, go-arounds. Use speed control, holding and tight departure turns or it will fall apart.",
+      "range": 40,
+      "configuration": "STD",
+      "default_maps": ["LEX NEW BASE", "LEX RWY 22 FINAL", "LEX R22", "LEX CLASS C"],
+      "wind": {
+        "direction": "170-260",
+        "speed": "15-25",
+        "flight_rules": "IMC"
+      },
+      "vfr_rate_scale": 3,
+      "flight_following_request_rate": 30,
+      "arrival_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "22",
+          "go_around": {
+            "altitude": 3000,
+            "handoff_controller": "1E"
+          }
+        },
+        {
+          "airport": "KFFT",
+          "runway": "25"
+        },
+        {
+          "airport": "27K",
+          "runway": "21"
+        },
+        {
+          "airport": "KIOB",
+          "runway": "21"
+        },
+        {
+          "airport": "KRGA",
+          "runway": "18"
+        },
+        {
+          "airport": "KDVK",
+          "runway": "31"
+        },
+        {
+          "airport": "0I8",
+          "runway": "29"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KLEX",
+          "runway": "22",
+          "rate": 14
+        },
+        {
+          "airport": "KFFT",
+          "runway": "25",
+          "rate": 4
+        },
+        {
+          "airport": "27K",
+          "runway": "21",
+          "rate": 4
+        },
+        {
+          "airport": "KIOB",
+          "runway": "21",
+          "rate": 3
+        },
+        {
+          "airport": "KRGA",
+          "runway": "18",
+          "rate": 3
+        }
+      ],
+      "inbound_rates": {
+        "LEX.WEST": {
+          "KLEX": 12.02
+        },
+        "LEX.EAST": {
+          "KLEX": 13.99
+        },
+        "LEX.SATS.4.FFT": {
+          "KFFT": 0.0
+        },
+        "LEX.SATS.4.GTW": {
+          "27K": 0.0
+        },
+        "LEX.SATS.4.IOB": {
+          "KIOB": 0.0
+        },
+        "LEX.SATS.4.RGA": {
+          "KRGA": 0.0
+        },
+        "LEX.SATS.4.DVK": {
+          "KDVK": 0.0
+        },
+        "LEX.SATS.4.CYN": {
+          "0I8": 0.0
+        },
+        "LEX.SATS.22.FFT": {
+          "KFFT": 4.0
+        },
+        "LEX.SATS.22.GTW": {
+          "27K": 4.0
+        },
+        "LEX.SATS.22.IOB": {
+          "KIOB": 3.0
+        },
+        "LEX.SATS.22.RGA": {
+          "KRGA": 3.0
+        },
+        "LEX.SATS.22.DVK": {
+          "KDVK": 2.0
+        },
+        "LEX.SATS.22.CYN": {
+          "0I8": 2.0
+        },
+        "VS.WEST": {
+          "KLEX": 0.0
+        },
+        "VS.EAST": {
+          "KLEX": 0.0
+        },
+        "VS.POPUP.POPW": {
+          "KLEX": 0.0
+        },
+        "VS.POPUP.POPN": {
+          "KLEX": 0.0
+        },
+        "VS.POPUP.POPSE": {
+          "KLEX": 0.0
+        },
+        "VS.POPUP.POPE": {
+          "KLEX": 0.0
+        }
+      }
+    }
+  }
+}
