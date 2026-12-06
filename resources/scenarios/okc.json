@@ -237,7 +237,7 @@
           "exit": "DRLER",
           "destination": "KMDW",
           "altitude": 39000,
-          "waypoints": "TRUPR3 DRLER MAGOO ENDEE6",
+          "waypoints": "TRUPR3 DRLER MAGOO ENDEE8",
           "airlines": [
             {
               "icao": "SWA",
@@ -273,7 +273,7 @@
           "exit": "ZEEWE",
           "destination": "KDEN",
           "altitude": 36000,
-          "waypoints": "STPHN3 ZEEWE ROLLS HALEN NIIXX3",
+          "waypoints": "STPHN3 ZEEWE ROLLS HALEN NIIXX4",
           "airlines": [
             {
               "icao": "SWA",
@@ -369,7 +369,7 @@
           "exit": "ZEEWE",
           "destination": "KDEN",
           "altitude": 36000,
-          "waypoints": "STPHN3 ZEEWE ROLLS HALEN NIIXX3",
+          "waypoints": "STPHN3 ZEEWE ROLLS HALEN NIIXX4",
           "airlines": [
             {
               "icao": "SWA",
@@ -381,7 +381,7 @@
           "exit": "PHARA",
           "destination": "KBNA",
           "altitude": 39000,
-          "waypoints": "FUNNL3 PHARA KM33G LOPPY CHSNE2",
+          "waypoints": "FUNNL3 PHARA KM33G LOPPY CHSNE3",
           "airlines": [
             {
               "icao": "SWA",
@@ -405,7 +405,7 @@
           "exit": "MOOSE",
           "destination": "KSAT",
           "altitude": 35000,
-          "waypoints": "MUDDE3 MOOSE WINDU QERVO1",
+          "waypoints": "MUDDE3 MOOSE WINDU QERVO3",
           "airlines": [
             {
               "icao": "SWA",
@@ -417,7 +417,7 @@
           "exit": "ZEEWE",
           "destination": "KDEN",
           "altitude": 34000,
-          "waypoints": "STPHN3 ZEEWE KK36A HALEN NIIXX3",
+          "waypoints": "STPHN3 ZEEWE KK36A HALEN NIIXX4",
           "airlines": [
             {
               "icao": "FFT",
@@ -441,7 +441,7 @@
           "exit": "YOUSE",
           "destination": "KLAS",
           "altitude": 40000,
-          "waypoints": "OLGUY3 YOUSE PNH GUP HAHAA RKSTR3",
+          "waypoints": "OLGUY3 YOUSE PNH GUP HAHAA RKSTR4",
           "airlines": [
             {
               "icao": "SWA",
@@ -465,7 +465,7 @@
           "exit": "ZEEWE",
           "destination": "KDEN",
           "altitude": 32000,
-          "waypoints": "STPHN3 ZEEWE KK36A HALEN NIIXX3",
+          "waypoints": "STPHN3 ZEEWE KK36A HALEN NIIXX4",
           "airlines": [
             {
               "icao": "SKW",
@@ -513,7 +513,7 @@
           "exit": "OLFRD",
           "destination": "KHOU",
           "altitude": 35000,
-          "waypoints": "MUDDE3 OLFRD CVE ELLVR NNEAL KIDDZ4",
+          "waypoints": "MUDDE3 OLFRD CVE ELLVR NNEAL KIDDZ5",
           "airlines": [
             {
               "icao": "SWA",
@@ -549,7 +549,7 @@
           "exit": "PHARA",
           "destination": "KATL",
           "altitude": 37000,
-          "waypoints": "FUNNL3 PHARA FSM MEMFS HUTCC KNSAW RUSSA GLAVN1",
+          "waypoints": "FUNNL3 PHARA FSM MEMFS HUTCC KNSAW RUSSA GLAVN2",
           "airlines": [
             {
               "icao": "DAL",
@@ -561,7 +561,7 @@
           "exit": "YOUSE",
           "destination": "KLAS",
           "altitude": 36000,
-          "waypoints": "OLGUY3 YOUSE PNH GUP HAHAA RKSTR3",
+          "waypoints": "OLGUY3 YOUSE PNH GUP HAHAA RKSTR4",
           "airlines": [
             {
               "icao": "SWA",
@@ -573,7 +573,7 @@
           "exit": "HOLLE",
           "destination": "KMIA",
           "altitude": 33000,
-          "waypoints": "RDHWK3 HOLLE PONYY JODOX WINAP MEI MVC DEFUN BAGGS Y290 THMPR MARCI FROGZ4",
+          "waypoints": "RDHWK3 HOLLE PONYY JODOX WINAP MEI MVC DEFUN BAGGS Y290 THMPR MARCI FROGZ5",
           "airlines": [
             {
               "icao": "ENY",
@@ -597,7 +597,7 @@
           "exit": "ZEEWE",
           "destination": "KDEN",
           "altitude": 36000,
-          "waypoints": "STPHN3 ZEEWE ROLLS HALEN NIIXX3",
+          "waypoints": "STPHN3 ZEEWE ROLLS HALEN NIIXX4",
           "airlines": [
             {
               "icao": "SWA",
@@ -609,7 +609,7 @@
           "exit": "DRLER",
           "destination": "KMDW",
           "altitude": 37000,
-          "waypoints": "TRUPR3 DRLER MAGOO ENDEE6",
+          "waypoints": "TRUPR3 DRLER MAGOO ENDEE8",
           "airlines": [
             {
               "icao": "SWA",
@@ -669,7 +669,7 @@
           "exit": "OLFRD",
           "destination": "KHOU",
           "altitude": 39000,
-          "waypoints": "MUDDE3 OLFRD CVE ELLVR NNEAL KIDDZ4",
+          "waypoints": "MUDDE3 OLFRD CVE ELLVR NNEAL KIDDZ5",
           "airlines": [
             {
               "icao": "SWA",
@@ -693,7 +693,7 @@
           "exit": "PHARA",
           "destination": "KMEM",
           "altitude": 31000,
-          "waypoints": "FUNNL3 PHARA LIT HOBRK3",
+          "waypoints": "FUNNL3 PHARA LIT HOBRK4",
           "airlines": [
             {
               "icao": "FDX",
@@ -777,7 +777,7 @@
           "exit": "ZEEWE",
           "destination": "KDEN",
           "altitude": 36000,
-          "waypoints": "STPHN3 ZEEWE ROLLS HALEN NIIXX3",
+          "waypoints": "STPHN3 ZEEWE ROLLS HALEN NIIXX4",
           "airlines": [
             {
               "icao": "SWA",
@@ -813,7 +813,7 @@
           "exit": "PHARA",
           "destination": "KBNA",
           "altitude": 39000,
-          "waypoints": "FUNNL3 PHARA KM33G LOPPY CHSNE2",
+          "waypoints": "FUNNL3 PHARA KM33G LOPPY CHSNE3",
           "airlines": [
             {
               "icao": "SWA",
@@ -837,7 +837,7 @@
           "exit": "ZEEWE",
           "destination": "KDEN",
           "altitude": 32000,
-          "waypoints": "STPHN3 ZEEWE KK36A HALEN NIIXX3",
+          "waypoints": "STPHN3 ZEEWE KK36A HALEN NIIXX4",
           "airlines": [
             {
               "icao": "SKW",

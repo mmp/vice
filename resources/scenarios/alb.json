@@ -107,7 +107,7 @@
           ],
           "destination": "KATL",
           "exit": "ACOVE",
-          "waypoints": "ACOVE DBABE Q448 PTW J48 MOL FLASK OZZZI1",
+          "waypoints": "ACOVE DBABE Q448 PTW J48 MOL FLASK OZZZI2",
           "scratchpad": "ACO"
         },
         {
@@ -140,7 +140,7 @@
           ],
           "destination": "KORD",
           "exit": "PAYGE",
-          "waypoints": "PAYGE Q822 FNT WYNDE2",
+          "waypoints": "PAYGE Q822 FNT WYNDE3",
           "scratchpad": "PAY"
         },
         {

@@ -1037,7 +1037,7 @@
           "altitude": [29000, 31000, 33000, 35000, 37000, 39000],
           "destination": "KMSP",
           "exit": "CHUWY",
-          "waypoints": "CHUWY LLUKY SSWAN TORGY3"
+          "waypoints": "CHUWY LLUKY SSWAN TORGY4"
         },
         {
           "airlines": [
@@ -1546,7 +1546,7 @@
           "altitude": [33000, 35000, 37000, 39000, 41000],
           "destination": "KMDW",
           "exit": "ZIRKL",
-          "waypoints": "ZIRKL JALAP ENDEE7"
+          "waypoints": "ZIRKL JALAP ENDEE8"
         },
         {
           "airlines": [
@@ -1603,7 +1603,7 @@
           "altitude": [35000, 37000, 39000],
           "destination": "KPVD",
           "exit": "ZIRKL",
-          "waypoints": "ZIRKL LNK DSM KG72M CRL J554 JHW Q82 MEMMS HINGZ WIPOR3"
+          "waypoints": "ZIRKL LNK DSM KG72M CRL J554 JHW Q82 MEMMS HINGZ WIPOR4"
         },
         {
           "airlines": [
@@ -1641,7 +1641,7 @@
           "altitude": [31000, 33000, 35000],
           "destination": "KFLL",
           "exit": "DUUZE",
-          "waypoints": "DUUZE ICT RZC KM27K ACORI TEEKY3"
+          "waypoints": "DUUZE ICT RZC KM27K ACORI TEEKY4"
         },
         {
           "airlines": [
@@ -1759,7 +1759,7 @@
           "altitude": [31000, 33000, 35000],
           "destination": "KMIA",
           "exit": "DUUZE",
-          "waypoints": "DUUZE ICT LIT MEI ACORI FROGZ4"
+          "waypoints": "DUUZE ICT LIT MEI ACORI FROGZ5"
         },
         {
           "airlines": [
@@ -1862,7 +1862,7 @@
           "altitude": [33000, 35000, 37000],
           "destination": "KBNA",
           "exit": "SHAYK",
-          "waypoints": "SHAYK SLN BUM YACKS RYYMN2"
+          "waypoints": "SHAYK SLN BUM YACKS RYYMN4"
         },
         {
           "airlines": [
@@ -1926,7 +1926,7 @@
           "altitude": [33000, 35000, 37000],
           "destination": "KCVG",
           "exit": "SHAYK",
-          "waypoints": "SHAYK MCI DAAVE SARGO4"
+          "waypoints": "SHAYK MCI DAAVE SARGO5"
         },
         {
           "airlines": [
@@ -2600,7 +2600,7 @@
           "altitude": [30000, 32000, 34000, 36000, 38000, 40000],
           "destination": "KLAS",
           "exit": "WERNR",
-          "waypoints": "WERNR ZAKRY CHESZ GGAPP CHOWW2"
+          "waypoints": "WERNR ZAKRY CHESZ GGAPP CHOWW4"
         },
         {
           "airlines": [
@@ -2663,7 +2663,7 @@
           "altitude": [30000, 32000, 34000, 36000],
           "destination": "KSBA",
           "exit": "WERNR",
-          "waypoints": "WERNR ZAKRY BUGGG Q114 NATEE HEC PITBL1"
+          "waypoints": "WERNR ZAKRY BUGGG Q114 NATEE HEC PITBL2"
         },
         {
           "airlines": [
@@ -2904,7 +2904,7 @@
           "altitude": [28000, 30000, 32000, 34000, 36000, 38000, 40000],
           "destination": "KPDX",
           "exit": "CHNGY",
-          "waypoints": "CHNGY BOI JOTBA HHOOD5"
+          "waypoints": "CHNGY BOI JOTBA HHOOD6"
         },
         {
           "airlines": [
@@ -3009,7 +3009,7 @@
           "altitude": [28000, 30000, 32000, 34000, 36000, 38000],
           "destination": "KSLC",
           "exit": "CHNGY",
-          "waypoints": "CHNGY EKR PITTT1"
+          "waypoints": "CHNGY EKR PITTT3"
         },
         {
           "airlines": [
@@ -3448,7 +3448,7 @@
           "altitude": 40000,
           "destination": "KSNA",
           "exit": "TEHRU",
-          "waypoints": "TEHRU TOADD Q78 MARUE DSNEE5"
+          "waypoints": "TEHRU TOADD Q78 MARUE DSNEE6"
         },
         {
           "airlines": [

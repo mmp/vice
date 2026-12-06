@@ -208,7 +208,7 @@
           ],
           "altitude": 32000,
           "destination": "KDEN",
-          "waypoints": "CNU KIISS CLASH4",
+          "waypoints": "CNU KIISS CLASH5",
           "exit": "CNU"
         },
         {
@@ -268,7 +268,7 @@
           ],
           "altitude": 35000,
           "destination": "KATL",
-          "waypoints": "MEMFS HUTCC KNSAW RUSSA GLAVN1",
+          "waypoints": "MEMFS HUTCC KNSAW RUSSA GLAVN2",
           "exit": "MEMFS"
         },
         {
@@ -308,7 +308,7 @@
           ],
           "altitude": 35000,
           "destination": "KPIE",
-          "waypoints": "ZAVEL J41 MEM MGM ACORI BANGZ1",
+          "waypoints": "ZAVEL J41 MEM MGM ACORI BANGZ2",
           "exit": "ZAVEL"
         },
         {

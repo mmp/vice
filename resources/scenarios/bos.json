@@ -1801,7 +1801,7 @@
           "exit": "BLZZR.J.4R.4/9",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -1813,7 +1813,7 @@
           "exit": "BLZZR.J.4R.4/9",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -1833,7 +1833,7 @@
           "exit": "BLZZR.J.4R.4/9",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "FDX",
@@ -1869,7 +1869,7 @@
           "exit": "BLZZR.J.4R.4/9",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "DAL",
@@ -2421,7 +2421,7 @@
           "exit": "HYLND.J.4R.4/9",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -2433,7 +2433,7 @@
           "exit": "HYLND.J.4R.4/9",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -2565,7 +2565,7 @@
           "exit": "HYLND.J.4R.4/9",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -2605,7 +2605,7 @@
           "exit": "HYLND.J.4R.4/9",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -2621,7 +2621,7 @@
           "exit": "HYLND.J.4R.4/9",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -2645,7 +2645,7 @@
           "exit": "HYLND.J.4R.4/9",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -2973,7 +2973,7 @@
           "exit": "PATSS.J.4R.4/9",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "AAL",
@@ -2985,7 +2985,7 @@
           "exit": "REVSS.J.4R.4/9",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -3033,7 +3033,7 @@
           "exit": "SSOXS.J.4R.4/9",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -3065,7 +3065,7 @@
           "exit": "SSOXS.J.4R.4/9",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -3189,7 +3189,7 @@
           "exit": "BLZZR.J.4R.4L/9+4R",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -3201,7 +3201,7 @@
           "exit": "BLZZR.J.4R.4L/9+4R",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -3221,7 +3221,7 @@
           "exit": "BLZZR.J.4R.4L/9+4R",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "FDX",
@@ -3257,7 +3257,7 @@
           "exit": "BLZZR.J.4R.4L/9+4R",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "DAL",
@@ -3809,7 +3809,7 @@
           "exit": "HYLND.J.4R.4L/9+4R",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -3821,7 +3821,7 @@
           "exit": "HYLND.J.4R.4L/9+4R",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -3953,7 +3953,7 @@
           "exit": "HYLND.J.4R.4L/9+4R",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -3993,7 +3993,7 @@
           "exit": "HYLND.J.4R.4L/9+4R",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -4009,7 +4009,7 @@
           "exit": "HYLND.J.4R.4L/9+4R",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -4033,7 +4033,7 @@
           "exit": "HYLND.J.4R.4L/9+4R",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -4361,7 +4361,7 @@
           "exit": "PATSS.J.4R.4L/9+4R",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "AAL",
@@ -4373,7 +4373,7 @@
           "exit": "REVSS.J.4R.4L/9+4R",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -4421,7 +4421,7 @@
           "exit": "SSOXS.J.4R.4L/9+4R",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -4453,7 +4453,7 @@
           "exit": "SSOXS.J.4R.4L/9+4R",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -4868,7 +4868,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -4900,7 +4900,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KIAD",
           "altitude": [28000, 30000, 38000, 43000, 24000, 36000],
-          "waypoints": "BLZZR BAF HYPER8 KIAD",
+          "waypoints": "BLZZR BAF HYPER1 KIAD",
           "airlines": [
             {
               "icao": "UAL",
@@ -4956,7 +4956,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "DAL",
@@ -4980,7 +4980,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KBNA",
           "altitude": [36000, 28000, 30000, 38000, 40000, 34000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY4 KBNA",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "DAL",
@@ -5016,7 +5016,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "RPA",
@@ -5124,7 +5124,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "JBU",
@@ -5152,7 +5152,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KCMH",
           "altitude": [34000, 43000, 36000],
-          "waypoints": "BLZZR BAF Q480 AIR CLPRR1 KCMH",
+          "waypoints": "BLZZR BAF Q480 AIR CLPRR4 KCMH",
           "airlines": [
             {
               "icao": "RPA",
@@ -5200,7 +5200,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KMCI",
           "altitude": [34000, 36000, 32000, 25000],
-          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH1 KMCI",
+          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "RPA",
@@ -5796,7 +5796,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -5812,7 +5812,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -5984,7 +5984,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -6036,7 +6036,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KMCI",
           "altitude": [36000, 38000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH1 KMCI",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -6052,7 +6052,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -6092,7 +6092,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -6116,7 +6116,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -6256,7 +6256,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KMDW",
           "altitude": [43000, 40000, 38000, 32000, 34000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "LXJ",
@@ -6696,7 +6696,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "JBU",
@@ -6716,7 +6716,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KRSW",
           "altitude": [34000, 30000, 32000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY5 KRSW",
+          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY6 KRSW",
           "airlines": [
             {
               "icao": "JBU",
@@ -6732,7 +6732,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KAPF",
           "altitude": [38000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY5 KAPF",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY6 KAPF",
           "airlines": [
             {
               "icao": "N",
@@ -6744,7 +6744,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KTPA",
           "altitude": [32000, 28000, 30000, 34000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES9 KTPA",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES2 KTPA",
           "airlines": [
             {
               "icao": "JBU",
@@ -6772,7 +6772,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KGSO",
           "altitude": [32000, 20000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY3 KGSO",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY1 KGSO",
           "airlines": [
             {
               "icao": "FDX",
@@ -6788,7 +6788,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KSRQ",
           "altitude": [32000, 38000, 34000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR3 KSRQ",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR4 KSRQ",
           "airlines": [
             {
               "icao": "JBU",
@@ -6808,7 +6808,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KDCA",
           "altitude": [26000, 34000, 28000, 32000, 30000, 38000, 36000, 16000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR2 KDCA",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR3 KDCA",
           "airlines": [
             {
               "icao": "RPA",
@@ -6828,7 +6828,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KBWI",
           "altitude": [34000, 32000, 30000, 28000, 26000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH3 KBWI",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH5 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -6920,7 +6920,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KHPN",
           "altitude": [14000, 16000, 32000, 10000, 13000],
-          "waypoints": "PATSS NELIE VALRE VALRE5 KHPN",
+          "waypoints": "PATSS NELIE VALRE VALRE1 KHPN",
           "airlines": [
             {
               "icao": "RPA",
@@ -6992,7 +6992,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KBNA",
           "altitude": [38000, 40000, 34000, 36000],
-          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY4 KBNA",
+          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "SWA",
@@ -7020,7 +7020,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KCVG",
           "altitude": [34000, 38000, 24000, 36000, 30000, 32000],
-          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR3 KCVG",
+          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR4 KCVG",
           "airlines": [
             {
               "icao": "DAL",
@@ -7040,7 +7040,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KMDW",
           "altitude": [40000],
-          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "SWA",
@@ -7092,7 +7092,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -7104,7 +7104,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KSDF",
           "altitude": [40000, 34000, 32000, 36000],
-          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP6 KSDF",
+          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP8 KSDF",
           "airlines": [
             {
               "icao": "UPS",
@@ -7144,7 +7144,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KMCI",
           "altitude": [30000, 36000],
-          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS7 KMCI",
+          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS8 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -7172,7 +7172,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -7204,7 +7204,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KMCO",
           "altitude": [36000, 34000, 32000, 28000, 38000, 26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD2 KMCO",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD3 KMCO",
           "airlines": [
             {
               "icao": "FFT",
@@ -7240,7 +7240,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KJAX",
           "altitude": [32000, 36000, 34000, 26000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI1 KJAX",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI2 KJAX",
           "airlines": [
             {
               "icao": "RPA",
@@ -7288,7 +7288,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KMIA",
           "altitude": [36000, 40000, 38000, 20000, 34000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL2 KMIA",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL3 KMIA",
           "airlines": [
             {
               "icao": "DAL",
@@ -7316,7 +7316,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KDJT",
           "altitude": [36000, 43000, 34000, 32000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN2 KDJT",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN4 KDJT",
           "airlines": [
             {
               "icao": "DAL",
@@ -7356,7 +7356,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -7380,7 +7380,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KRDU",
           "altitude": [36000, 38000, 24000, 40000, 28000, 34000, 30000, 22000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE1 KRDU",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE3 KRDU",
           "airlines": [
             {
               "icao": "DAL",
@@ -7420,7 +7420,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KBWI",
           "altitude": [34000, 36000, 28000, 43000, 32000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY2 KBWI",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY4 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -7568,7 +7568,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KPHL",
           "altitude": [30000, 28000, 34000, 26000, 24000, 20000, 38000],
-          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS3 KPHL",
+          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS4 KPHL",
           "airlines": [
             {
               "icao": "UPS",
@@ -7640,7 +7640,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KJFK",
           "altitude": [22000, 20000, 18000, 16000],
-          "waypoints": "SSOXS BUZRD SEY PARCH3 KJFK",
+          "waypoints": "SSOXS BUZRD SEY PARCH4 KJFK",
           "airlines": [
             {
               "icao": "JBU",
@@ -7963,7 +7963,7 @@
           "exit": "BLZZR.J.9.4L/9+4R",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -7995,7 +7995,7 @@
           "exit": "BLZZR.J.9.4L/9+4R",
           "destination": "KIAD",
           "altitude": [28000, 30000, 38000, 43000, 24000, 36000],
-          "waypoints": "BLZZR BAF HYPER8 KIAD",
+          "waypoints": "BLZZR BAF HYPER1 KIAD",
           "airlines": [
             {
               "icao": "UAL",
@@ -8051,7 +8051,7 @@
           "exit": "BLZZR.J.9.4L/9+4R",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "DAL",
@@ -8075,7 +8075,7 @@
           "exit": "BLZZR.J.9.4L/9+4R",
           "destination": "KBNA",
           "altitude": [36000, 28000, 30000, 38000, 40000, 34000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY4 KBNA",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "DAL",
@@ -8111,7 +8111,7 @@
           "exit": "BLZZR.J.9.4L/9+4R",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "RPA",
@@ -8219,7 +8219,7 @@
           "exit": "BLZZR.J.9.4L/9+4R",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "JBU",
@@ -8247,7 +8247,7 @@
           "exit": "BLZZR.J.9.4L/9+4R",
           "destination": "KCMH",
           "altitude": [34000, 43000, 36000],
-          "waypoints": "BLZZR BAF Q480 AIR CLPRR1 KCMH",
+          "waypoints": "BLZZR BAF Q480 AIR CLPRR4 KCMH",
           "airlines": [
             {
               "icao": "RPA",
@@ -8295,7 +8295,7 @@
           "exit": "BLZZR.J.9.4L/9+4R",
           "destination": "KMCI",
           "altitude": [34000, 36000, 32000, 25000],
-          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH1 KMCI",
+          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "RPA",
@@ -8891,7 +8891,7 @@
           "exit": "HYLND.J.9.4L/9+4R",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -8907,7 +8907,7 @@
           "exit": "HYLND.J.9.4L/9+4R",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -9079,7 +9079,7 @@
           "exit": "HYLND.J.9.4L/9+4R",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -9131,7 +9131,7 @@
           "exit": "HYLND.J.9.4L/9+4R",
           "destination": "KMCI",
           "altitude": [36000, 38000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH1 KMCI",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -9147,7 +9147,7 @@
           "exit": "HYLND.J.9.4L/9+4R",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -9187,7 +9187,7 @@
           "exit": "HYLND.J.9.4L/9+4R",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -9211,7 +9211,7 @@
           "exit": "HYLND.J.9.4L/9+4R",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -9351,7 +9351,7 @@
           "exit": "HYLND.J.9.4L/9+4R",
           "destination": "KMDW",
           "altitude": [43000, 40000, 38000, 32000, 34000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "LXJ",
@@ -9791,7 +9791,7 @@
           "exit": "PATSS.J.9.4L/9+4R",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "JBU",
@@ -9811,7 +9811,7 @@
           "exit": "PATSS.J.9.4L/9+4R",
           "destination": "KRSW",
           "altitude": [34000, 30000, 32000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY5 KRSW",
+          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY6 KRSW",
           "airlines": [
             {
               "icao": "JBU",
@@ -9827,7 +9827,7 @@
           "exit": "PATSS.J.9.4L/9+4R",
           "destination": "KAPF",
           "altitude": [38000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY5 KAPF",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY6 KAPF",
           "airlines": [
             {
               "icao": "N",
@@ -9839,7 +9839,7 @@
           "exit": "PATSS.J.9.4L/9+4R",
           "destination": "KTPA",
           "altitude": [32000, 28000, 30000, 34000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES9 KTPA",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES2 KTPA",
           "airlines": [
             {
               "icao": "JBU",
@@ -9867,7 +9867,7 @@
           "exit": "PATSS.J.9.4L/9+4R",
           "destination": "KGSO",
           "altitude": [32000, 20000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY3 KGSO",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY1 KGSO",
           "airlines": [
             {
               "icao": "FDX",
@@ -9883,7 +9883,7 @@
           "exit": "PATSS.J.9.4L/9+4R",
           "destination": "KSRQ",
           "altitude": [32000, 38000, 34000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR3 KSRQ",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR4 KSRQ",
           "airlines": [
             {
               "icao": "JBU",
@@ -9903,7 +9903,7 @@
           "exit": "PATSS.J.9.4L/9+4R",
           "destination": "KDCA",
           "altitude": [26000, 34000, 28000, 32000, 30000, 38000, 36000, 16000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR2 KDCA",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR3 KDCA",
           "airlines": [
             {
               "icao": "RPA",
@@ -9923,7 +9923,7 @@
           "exit": "PATSS.J.9.4L/9+4R",
           "destination": "KBWI",
           "altitude": [34000, 32000, 30000, 28000, 26000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH3 KBWI",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH5 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -10015,7 +10015,7 @@
           "exit": "PATSS.J.9.4L/9+4R",
           "destination": "KHPN",
           "altitude": [14000, 16000, 32000, 10000, 13000],
-          "waypoints": "PATSS NELIE VALRE VALRE5 KHPN",
+          "waypoints": "PATSS NELIE VALRE VALRE1 KHPN",
           "airlines": [
             {
               "icao": "RPA",
@@ -10087,7 +10087,7 @@
           "exit": "REVSS.J.9.4L/9+4R",
           "destination": "KBNA",
           "altitude": [38000, 40000, 34000, 36000],
-          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY4 KBNA",
+          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "SWA",
@@ -10115,7 +10115,7 @@
           "exit": "REVSS.J.9.4L/9+4R",
           "destination": "KCVG",
           "altitude": [34000, 38000, 24000, 36000, 30000, 32000],
-          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR3 KCVG",
+          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR4 KCVG",
           "airlines": [
             {
               "icao": "DAL",
@@ -10135,7 +10135,7 @@
           "exit": "REVSS.J.9.4L/9+4R",
           "destination": "KMDW",
           "altitude": [40000],
-          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "SWA",
@@ -10187,7 +10187,7 @@
           "exit": "REVSS.J.9.4L/9+4R",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -10199,7 +10199,7 @@
           "exit": "REVSS.J.9.4L/9+4R",
           "destination": "KSDF",
           "altitude": [40000, 34000, 32000, 36000],
-          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP6 KSDF",
+          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP8 KSDF",
           "airlines": [
             {
               "icao": "UPS",
@@ -10239,7 +10239,7 @@
           "exit": "REVSS.J.9.4L/9+4R",
           "destination": "KMCI",
           "altitude": [30000, 36000],
-          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS7 KMCI",
+          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS8 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -10267,7 +10267,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -10299,7 +10299,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KMCO",
           "altitude": [36000, 34000, 32000, 28000, 38000, 26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD2 KMCO",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD3 KMCO",
           "airlines": [
             {
               "icao": "FFT",
@@ -10335,7 +10335,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KJAX",
           "altitude": [32000, 36000, 34000, 26000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI1 KJAX",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI2 KJAX",
           "airlines": [
             {
               "icao": "RPA",
@@ -10383,7 +10383,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KMIA",
           "altitude": [36000, 40000, 38000, 20000, 34000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL2 KMIA",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL3 KMIA",
           "airlines": [
             {
               "icao": "DAL",
@@ -10411,7 +10411,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KDJT",
           "altitude": [36000, 43000, 34000, 32000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN2 KDJT",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN4 KDJT",
           "airlines": [
             {
               "icao": "DAL",
@@ -10451,7 +10451,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -10475,7 +10475,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KRDU",
           "altitude": [36000, 38000, 24000, 40000, 28000, 34000, 30000, 22000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE1 KRDU",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE3 KRDU",
           "airlines": [
             {
               "icao": "DAL",
@@ -10515,7 +10515,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KBWI",
           "altitude": [34000, 36000, 28000, 43000, 32000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY2 KBWI",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY4 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -10663,7 +10663,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KPHL",
           "altitude": [30000, 28000, 34000, 26000, 24000, 20000, 38000],
-          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS3 KPHL",
+          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS4 KPHL",
           "airlines": [
             {
               "icao": "UPS",
@@ -10735,7 +10735,7 @@
           "exit": "SSOXS.J.9.4L/9+4R",
           "destination": "KJFK",
           "altitude": [22000, 20000, 18000, 16000],
-          "waypoints": "SSOXS BUZRD SEY PARCH3 KJFK",
+          "waypoints": "SSOXS BUZRD SEY PARCH4 KJFK",
           "airlines": [
             {
               "icao": "JBU",
@@ -10899,7 +10899,7 @@
           "exit": "BLZZR.J.15R.4/9",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -10911,7 +10911,7 @@
           "exit": "BLZZR.J.15R.4/9",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -10931,7 +10931,7 @@
           "exit": "BLZZR.J.15R.4/9",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "FDX",
@@ -10967,7 +10967,7 @@
           "exit": "BLZZR.J.15R.4/9",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "DAL",
@@ -11519,7 +11519,7 @@
           "exit": "HYLND.J.15R.4/9",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -11531,7 +11531,7 @@
           "exit": "HYLND.J.15R.4/9",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -11663,7 +11663,7 @@
           "exit": "HYLND.J.15R.4/9",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -11703,7 +11703,7 @@
           "exit": "HYLND.J.15R.4/9",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -11719,7 +11719,7 @@
           "exit": "HYLND.J.15R.4/9",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -11743,7 +11743,7 @@
           "exit": "HYLND.J.15R.4/9",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -12071,7 +12071,7 @@
           "exit": "PATSS.J.15R.4/9",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "AAL",
@@ -12083,7 +12083,7 @@
           "exit": "REVSS.J.15R.4/9",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -12135,7 +12135,7 @@
           "exit": "SSOXS.J.15R.4/9",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -12167,7 +12167,7 @@
           "exit": "SSOXS.J.15R.4/9",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -12385,7 +12385,7 @@
           "exit": "BLZZR.J.33L.33/27",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -12397,7 +12397,7 @@
           "exit": "BLZZR.J.33L.33/27",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -12417,7 +12417,7 @@
           "exit": "BLZZR.J.33L.33/27",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "FDX",
@@ -12453,7 +12453,7 @@
           "exit": "BLZZR.J.33L.33/27",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "DAL",
@@ -13017,7 +13017,7 @@
           "exit": "HYLND.J.33L.33/27",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -13029,7 +13029,7 @@
           "exit": "HYLND.J.33L.33/27",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -13161,7 +13161,7 @@
           "exit": "HYLND.J.33L.33/27",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -13201,7 +13201,7 @@
           "exit": "HYLND.J.33L.33/27",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -13217,7 +13217,7 @@
           "exit": "HYLND.J.33L.33/27",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -13241,7 +13241,7 @@
           "exit": "HYLND.J.33L.33/27",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -13581,7 +13581,7 @@
           "exit": "PATSS.J.33L.33/27",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "AAL",
@@ -13605,7 +13605,7 @@
           "exit": "REVSS.J.33L.33/27",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -13657,7 +13657,7 @@
           "exit": "SSOXS.J.33L.33/27",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -13689,7 +13689,7 @@
           "exit": "SSOXS.J.33L.33/27",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -14322,7 +14322,7 @@
           "exit": "BLZZR.J.27.33/27",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -14354,7 +14354,7 @@
           "exit": "BLZZR.J.27.33/27",
           "destination": "KIAD",
           "altitude": [28000, 30000, 38000, 43000, 24000, 36000],
-          "waypoints": "BLZZR BAF HYPER8 KIAD",
+          "waypoints": "BLZZR BAF HYPER1 KIAD",
           "airlines": [
             {
               "icao": "UAL",
@@ -14410,7 +14410,7 @@
           "exit": "BLZZR.J.27.33/27",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "DAL",
@@ -14434,7 +14434,7 @@
           "exit": "BLZZR.J.27.33/27",
           "destination": "KBNA",
           "altitude": [36000, 28000, 30000, 38000, 40000, 34000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY4 KBNA",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "DAL",
@@ -14470,7 +14470,7 @@
           "exit": "BLZZR.J.27.33/27",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "RPA",
@@ -14578,7 +14578,7 @@
           "exit": "BLZZR.J.27.33/27",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "JBU",
@@ -14606,7 +14606,7 @@
           "exit": "BLZZR.J.27.33/27",
           "destination": "KCMH",
           "altitude": [34000, 43000, 36000],
-          "waypoints": "BLZZR BAF Q480 AIR CLPRR1 KCMH",
+          "waypoints": "BLZZR BAF Q480 AIR CLPRR4 KCMH",
           "airlines": [
             {
               "icao": "RPA",
@@ -14654,7 +14654,7 @@
           "exit": "BLZZR.J.27.33/27",
           "destination": "KMCI",
           "altitude": [34000, 36000, 32000, 25000],
-          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH1 KMCI",
+          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "RPA",
@@ -15250,7 +15250,7 @@
           "exit": "HYLND.J.27.33/27",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -15266,7 +15266,7 @@
           "exit": "HYLND.J.27.33/27",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -15438,7 +15438,7 @@
           "exit": "HYLND.J.27.33/27",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -15490,7 +15490,7 @@
           "exit": "HYLND.J.27.33/27",
           "destination": "KMCI",
           "altitude": [36000, 38000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH1 KMCI",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -15506,7 +15506,7 @@
           "exit": "HYLND.J.27.33/27",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -15546,7 +15546,7 @@
           "exit": "HYLND.J.27.33/27",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -15570,7 +15570,7 @@
           "exit": "HYLND.J.27.33/27",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -15710,7 +15710,7 @@
           "exit": "HYLND.J.27.33/27",
           "destination": "KMDW",
           "altitude": [43000, 40000, 38000, 32000, 34000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "LXJ",
@@ -16150,7 +16150,7 @@
           "exit": "PATSS.J.27.33/27",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "JBU",
@@ -16170,7 +16170,7 @@
           "exit": "PATSS.J.27.33/27",
           "destination": "KRSW",
           "altitude": [34000, 30000, 32000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY5 KRSW",
+          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY6 KRSW",
           "airlines": [
             {
               "icao": "JBU",
@@ -16186,7 +16186,7 @@
           "exit": "PATSS.J.27.33/27",
           "destination": "KAPF",
           "altitude": [38000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY5 KAPF",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY6 KAPF",
           "airlines": [
             {
               "icao": "N",
@@ -16198,7 +16198,7 @@
           "exit": "PATSS.J.27.33/27",
           "destination": "KTPA",
           "altitude": [32000, 28000, 30000, 34000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES9 KTPA",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES2 KTPA",
           "airlines": [
             {
               "icao": "JBU",
@@ -16226,7 +16226,7 @@
           "exit": "PATSS.J.27.33/27",
           "destination": "KGSO",
           "altitude": [32000, 20000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY3 KGSO",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY1 KGSO",
           "airlines": [
             {
               "icao": "FDX",
@@ -16242,7 +16242,7 @@
           "exit": "PATSS.J.27.33/27",
           "destination": "KSRQ",
           "altitude": [32000, 38000, 34000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR3 KSRQ",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR4 KSRQ",
           "airlines": [
             {
               "icao": "JBU",
@@ -16262,7 +16262,7 @@
           "exit": "PATSS.J.27.33/27",
           "destination": "KDCA",
           "altitude": [26000, 34000, 28000, 32000, 30000, 38000, 36000, 16000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR2 KDCA",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR3 KDCA",
           "airlines": [
             {
               "icao": "RPA",
@@ -16282,7 +16282,7 @@
           "exit": "PATSS.J.27.33/27",
           "destination": "KBWI",
           "altitude": [34000, 32000, 30000, 28000, 26000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH3 KBWI",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH5 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -16374,7 +16374,7 @@
           "exit": "PATSS.J.27.33/27",
           "destination": "KHPN",
           "altitude": [14000, 16000, 32000, 10000, 13000],
-          "waypoints": "PATSS NELIE VALRE VALRE5 KHPN",
+          "waypoints": "PATSS NELIE VALRE VALRE1 KHPN",
           "airlines": [
             {
               "icao": "RPA",
@@ -16446,7 +16446,7 @@
           "exit": "REVSS.J.27.33/27",
           "destination": "KBNA",
           "altitude": [38000, 40000, 34000, 36000],
-          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY4 KBNA",
+          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "SWA",
@@ -16474,7 +16474,7 @@
           "exit": "REVSS.J.27.33/27",
           "destination": "KCVG",
           "altitude": [34000, 38000, 24000, 36000, 30000, 32000],
-          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR3 KCVG",
+          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR4 KCVG",
           "airlines": [
             {
               "icao": "DAL",
@@ -16494,7 +16494,7 @@
           "exit": "REVSS.J.27.33/27",
           "destination": "KMDW",
           "altitude": [40000],
-          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "SWA",
@@ -16546,7 +16546,7 @@
           "exit": "REVSS.J.27.33/27",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -16558,7 +16558,7 @@
           "exit": "REVSS.J.27.33/27",
           "destination": "KSDF",
           "altitude": [40000, 34000, 32000, 36000],
-          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP6 KSDF",
+          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP8 KSDF",
           "airlines": [
             {
               "icao": "UPS",
@@ -16598,7 +16598,7 @@
           "exit": "REVSS.J.27.33/27",
           "destination": "KMCI",
           "altitude": [30000, 36000],
-          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS7 KMCI",
+          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS8 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -16626,7 +16626,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -16658,7 +16658,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KMCO",
           "altitude": [36000, 34000, 32000, 28000, 38000, 26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD2 KMCO",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD3 KMCO",
           "airlines": [
             {
               "icao": "FFT",
@@ -16694,7 +16694,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KJAX",
           "altitude": [32000, 36000, 34000, 26000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI1 KJAX",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI2 KJAX",
           "airlines": [
             {
               "icao": "RPA",
@@ -16742,7 +16742,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KMIA",
           "altitude": [36000, 40000, 38000, 20000, 34000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL2 KMIA",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL3 KMIA",
           "airlines": [
             {
               "icao": "DAL",
@@ -16770,7 +16770,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KDJT",
           "altitude": [36000, 43000, 34000, 32000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN2 KDJT",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN4 KDJT",
           "airlines": [
             {
               "icao": "DAL",
@@ -16810,7 +16810,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -16834,7 +16834,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KRDU",
           "altitude": [36000, 38000, 24000, 40000, 28000, 34000, 30000, 22000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE1 KRDU",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE3 KRDU",
           "airlines": [
             {
               "icao": "DAL",
@@ -16874,7 +16874,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KBWI",
           "altitude": [34000, 36000, 28000, 43000, 32000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY2 KBWI",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY4 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -17022,7 +17022,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KPHL",
           "altitude": [30000, 28000, 34000, 26000, 24000, 20000, 38000],
-          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS3 KPHL",
+          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS4 KPHL",
           "airlines": [
             {
               "icao": "UPS",
@@ -17094,7 +17094,7 @@
           "exit": "SSOXS.J.27.33/27",
           "destination": "KJFK",
           "altitude": [22000, 20000, 18000, 16000],
-          "waypoints": "SSOXS BUZRD SEY PARCH3 KJFK",
+          "waypoints": "SSOXS BUZRD SEY PARCH4 KJFK",
           "airlines": [
             {
               "icao": "JBU",
@@ -17401,7 +17401,7 @@
           "exit": "BLZZR.J.33L.27+32/33",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -17433,7 +17433,7 @@
           "exit": "BLZZR.J.33L.27+32/33",
           "destination": "KIAD",
           "altitude": [28000, 30000, 38000, 43000, 24000, 36000],
-          "waypoints": "BLZZR BAF HYPER8 KIAD",
+          "waypoints": "BLZZR BAF HYPER1 KIAD",
           "airlines": [
             {
               "icao": "UAL",
@@ -17489,7 +17489,7 @@
           "exit": "BLZZR.J.33L.27+32/33",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "DAL",
@@ -17513,7 +17513,7 @@
           "exit": "BLZZR.J.33L.27+32/33",
           "destination": "KBNA",
           "altitude": [36000, 28000, 30000, 38000, 40000, 34000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY4 KBNA",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "DAL",
@@ -17549,7 +17549,7 @@
           "exit": "BLZZR.J.33L.27+32/33",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "RPA",
@@ -17657,7 +17657,7 @@
           "exit": "BLZZR.J.33L.27+32/33",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "JBU",
@@ -17685,7 +17685,7 @@
           "exit": "BLZZR.J.33L.27+32/33",
           "destination": "KCMH",
           "altitude": [34000, 43000, 36000],
-          "waypoints": "BLZZR BAF Q480 AIR CLPRR1 KCMH",
+          "waypoints": "BLZZR BAF Q480 AIR CLPRR4 KCMH",
           "airlines": [
             {
               "icao": "RPA",
@@ -17733,7 +17733,7 @@
           "exit": "BLZZR.J.33L.27+32/33",
           "destination": "KMCI",
           "altitude": [34000, 36000, 32000, 25000],
-          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH1 KMCI",
+          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "RPA",
@@ -18329,7 +18329,7 @@
           "exit": "HYLND.J.33L.27+32/33",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -18345,7 +18345,7 @@
           "exit": "HYLND.J.33L.27+32/33",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -18517,7 +18517,7 @@
           "exit": "HYLND.J.33L.27+32/33",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -18569,7 +18569,7 @@
           "exit": "HYLND.J.33L.27+32/33",
           "destination": "KMCI",
           "altitude": [36000, 38000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH1 KMCI",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -18585,7 +18585,7 @@
           "exit": "HYLND.J.33L.27+32/33",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -18625,7 +18625,7 @@
           "exit": "HYLND.J.33L.27+32/33",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -18649,7 +18649,7 @@
           "exit": "HYLND.J.33L.27+32/33",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -18789,7 +18789,7 @@
           "exit": "HYLND.J.33L.27+32/33",
           "destination": "KMDW",
           "altitude": [43000, 40000, 38000, 32000, 34000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "LXJ",
@@ -19229,7 +19229,7 @@
           "exit": "PATSS.J.33L.27+32/33",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "JBU",
@@ -19249,7 +19249,7 @@
           "exit": "PATSS.J.33L.27+32/33",
           "destination": "KRSW",
           "altitude": [34000, 30000, 32000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY5 KRSW",
+          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY6 KRSW",
           "airlines": [
             {
               "icao": "JBU",
@@ -19265,7 +19265,7 @@
           "exit": "PATSS.J.33L.27+32/33",
           "destination": "KAPF",
           "altitude": [38000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY5 KAPF",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY6 KAPF",
           "airlines": [
             {
               "icao": "N",
@@ -19277,7 +19277,7 @@
           "exit": "PATSS.J.33L.27+32/33",
           "destination": "KTPA",
           "altitude": [32000, 28000, 30000, 34000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES9 KTPA",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES2 KTPA",
           "airlines": [
             {
               "icao": "JBU",
@@ -19305,7 +19305,7 @@
           "exit": "PATSS.J.33L.27+32/33",
           "destination": "KGSO",
           "altitude": [32000, 20000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY3 KGSO",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY1 KGSO",
           "airlines": [
             {
               "icao": "FDX",
@@ -19321,7 +19321,7 @@
           "exit": "PATSS.J.33L.27+32/33",
           "destination": "KSRQ",
           "altitude": [32000, 38000, 34000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR3 KSRQ",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR4 KSRQ",
           "airlines": [
             {
               "icao": "JBU",
@@ -19341,7 +19341,7 @@
           "exit": "PATSS.J.33L.27+32/33",
           "destination": "KDCA",
           "altitude": [26000, 34000, 28000, 32000, 30000, 38000, 36000, 16000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR2 KDCA",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR3 KDCA",
           "airlines": [
             {
               "icao": "RPA",
@@ -19361,7 +19361,7 @@
           "exit": "PATSS.J.33L.27+32/33",
           "destination": "KBWI",
           "altitude": [34000, 32000, 30000, 28000, 26000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH3 KBWI",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH5 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -19453,7 +19453,7 @@
           "exit": "PATSS.J.33L.27+32/33",
           "destination": "KHPN",
           "altitude": [14000, 16000, 32000, 10000, 13000],
-          "waypoints": "PATSS NELIE VALRE VALRE5 KHPN",
+          "waypoints": "PATSS NELIE VALRE VALRE1 KHPN",
           "airlines": [
             {
               "icao": "RPA",
@@ -19525,7 +19525,7 @@
           "exit": "REVSS.J.33L.27+32/33",
           "destination": "KBNA",
           "altitude": [38000, 40000, 34000, 36000],
-          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY4 KBNA",
+          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "SWA",
@@ -19553,7 +19553,7 @@
           "exit": "REVSS.J.33L.27+32/33",
           "destination": "KCVG",
           "altitude": [34000, 38000, 24000, 36000, 30000, 32000],
-          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR3 KCVG",
+          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR4 KCVG",
           "airlines": [
             {
               "icao": "DAL",
@@ -19573,7 +19573,7 @@
           "exit": "REVSS.J.33L.27+32/33",
           "destination": "KMDW",
           "altitude": [40000],
-          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "SWA",
@@ -19625,7 +19625,7 @@
           "exit": "REVSS.J.33L.27+32/33",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -19637,7 +19637,7 @@
           "exit": "REVSS.J.33L.27+32/33",
           "destination": "KSDF",
           "altitude": [40000, 34000, 32000, 36000],
-          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP6 KSDF",
+          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP8 KSDF",
           "airlines": [
             {
               "icao": "UPS",
@@ -19677,7 +19677,7 @@
           "exit": "REVSS.J.33L.27+32/33",
           "destination": "KMCI",
           "altitude": [30000, 36000],
-          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS7 KMCI",
+          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS8 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -19705,7 +19705,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -19737,7 +19737,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KMCO",
           "altitude": [36000, 34000, 32000, 28000, 38000, 26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD2 KMCO",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD3 KMCO",
           "airlines": [
             {
               "icao": "FFT",
@@ -19773,7 +19773,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KJAX",
           "altitude": [32000, 36000, 34000, 26000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI1 KJAX",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI2 KJAX",
           "airlines": [
             {
               "icao": "RPA",
@@ -19821,7 +19821,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KMIA",
           "altitude": [36000, 40000, 38000, 20000, 34000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL2 KMIA",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL3 KMIA",
           "airlines": [
             {
               "icao": "DAL",
@@ -19849,7 +19849,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KDJT",
           "altitude": [36000, 43000, 34000, 32000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN2 KDJT",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN4 KDJT",
           "airlines": [
             {
               "icao": "DAL",
@@ -19889,7 +19889,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -19913,7 +19913,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KRDU",
           "altitude": [36000, 38000, 24000, 40000, 28000, 34000, 30000, 22000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE1 KRDU",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE3 KRDU",
           "airlines": [
             {
               "icao": "DAL",
@@ -19953,7 +19953,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KBWI",
           "altitude": [34000, 36000, 28000, 43000, 32000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY2 KBWI",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY4 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -20101,7 +20101,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KPHL",
           "altitude": [30000, 28000, 34000, 26000, 24000, 20000, 38000],
-          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS3 KPHL",
+          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS4 KPHL",
           "airlines": [
             {
               "icao": "UPS",
@@ -20173,7 +20173,7 @@
           "exit": "SSOXS.J.33L.27+32/33",
           "destination": "KJFK",
           "altitude": [22000, 20000, 18000, 16000],
-          "waypoints": "SSOXS BUZRD SEY PARCH3 KJFK",
+          "waypoints": "SSOXS BUZRD SEY PARCH4 KJFK",
           "airlines": [
             {
               "icao": "JBU",
@@ -20888,7 +20888,7 @@
           "exit": "BLZZR.J.33L.27/33",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -20920,7 +20920,7 @@
           "exit": "BLZZR.J.33L.27/33",
           "destination": "KIAD",
           "altitude": [28000, 30000, 38000, 43000, 24000, 36000],
-          "waypoints": "BLZZR BAF HYPER8 KIAD",
+          "waypoints": "BLZZR BAF HYPER1 KIAD",
           "airlines": [
             {
               "icao": "UAL",
@@ -20976,7 +20976,7 @@
           "exit": "BLZZR.J.33L.27/33",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "DAL",
@@ -21000,7 +21000,7 @@
           "exit": "BLZZR.J.33L.27/33",
           "destination": "KBNA",
           "altitude": [36000, 28000, 30000, 38000, 40000, 34000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY4 KBNA",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "DAL",
@@ -21036,7 +21036,7 @@
           "exit": "BLZZR.J.33L.27/33",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "RPA",
@@ -21144,7 +21144,7 @@
           "exit": "BLZZR.J.33L.27/33",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "JBU",
@@ -21172,7 +21172,7 @@
           "exit": "BLZZR.J.33L.27/33",
           "destination": "KCMH",
           "altitude": [34000, 43000, 36000],
-          "waypoints": "BLZZR BAF Q480 AIR CLPRR1 KCMH",
+          "waypoints": "BLZZR BAF Q480 AIR CLPRR4 KCMH",
           "airlines": [
             {
               "icao": "RPA",
@@ -21220,7 +21220,7 @@
           "exit": "BLZZR.J.33L.27/33",
           "destination": "KMCI",
           "altitude": [34000, 36000, 32000, 25000],
-          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH1 KMCI",
+          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "RPA",
@@ -21816,7 +21816,7 @@
           "exit": "HYLND.J.33L.27/33",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -21832,7 +21832,7 @@
           "exit": "HYLND.J.33L.27/33",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -22004,7 +22004,7 @@
           "exit": "HYLND.J.33L.27/33",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -22056,7 +22056,7 @@
           "exit": "HYLND.J.33L.27/33",
           "destination": "KMCI",
           "altitude": [36000, 38000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH1 KMCI",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -22072,7 +22072,7 @@
           "exit": "HYLND.J.33L.27/33",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -22112,7 +22112,7 @@
           "exit": "HYLND.J.33L.27/33",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -22136,7 +22136,7 @@
           "exit": "HYLND.J.33L.27/33",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -22276,7 +22276,7 @@
           "exit": "HYLND.J.33L.27/33",
           "destination": "KMDW",
           "altitude": [43000, 40000, 38000, 32000, 34000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "LXJ",
@@ -22716,7 +22716,7 @@
           "exit": "PATSS.J.33L.27/33",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "JBU",
@@ -22736,7 +22736,7 @@
           "exit": "PATSS.J.33L.27/33",
           "destination": "KRSW",
           "altitude": [34000, 30000, 32000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY5 KRSW",
+          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY6 KRSW",
           "airlines": [
             {
               "icao": "JBU",
@@ -22752,7 +22752,7 @@
           "exit": "PATSS.J.33L.27/33",
           "destination": "KAPF",
           "altitude": [38000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY5 KAPF",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY6 KAPF",
           "airlines": [
             {
               "icao": "N",
@@ -22764,7 +22764,7 @@
           "exit": "PATSS.J.33L.27/33",
           "destination": "KTPA",
           "altitude": [32000, 28000, 30000, 34000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES9 KTPA",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES2 KTPA",
           "airlines": [
             {
               "icao": "JBU",
@@ -22792,7 +22792,7 @@
           "exit": "PATSS.J.33L.27/33",
           "destination": "KGSO",
           "altitude": [32000, 20000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY3 KGSO",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY1 KGSO",
           "airlines": [
             {
               "icao": "FDX",
@@ -22808,7 +22808,7 @@
           "exit": "PATSS.J.33L.27/33",
           "destination": "KSRQ",
           "altitude": [32000, 38000, 34000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR3 KSRQ",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR4 KSRQ",
           "airlines": [
             {
               "icao": "JBU",
@@ -22828,7 +22828,7 @@
           "exit": "PATSS.J.33L.27/33",
           "destination": "KDCA",
           "altitude": [26000, 34000, 28000, 32000, 30000, 38000, 36000, 16000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR2 KDCA",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR3 KDCA",
           "airlines": [
             {
               "icao": "RPA",
@@ -22848,7 +22848,7 @@
           "exit": "PATSS.J.33L.27/33",
           "destination": "KBWI",
           "altitude": [34000, 32000, 30000, 28000, 26000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH3 KBWI",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH5 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -22940,7 +22940,7 @@
           "exit": "PATSS.J.33L.27/33",
           "destination": "KHPN",
           "altitude": [14000, 16000, 32000, 10000, 13000],
-          "waypoints": "PATSS NELIE VALRE VALRE5 KHPN",
+          "waypoints": "PATSS NELIE VALRE VALRE1 KHPN",
           "airlines": [
             {
               "icao": "RPA",
@@ -23012,7 +23012,7 @@
           "exit": "REVSS.J.33L.27/33",
           "destination": "KBNA",
           "altitude": [38000, 40000, 34000, 36000],
-          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY4 KBNA",
+          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "SWA",
@@ -23040,7 +23040,7 @@
           "exit": "REVSS.J.33L.27/33",
           "destination": "KCVG",
           "altitude": [34000, 38000, 24000, 36000, 30000, 32000],
-          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR3 KCVG",
+          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR4 KCVG",
           "airlines": [
             {
               "icao": "DAL",
@@ -23060,7 +23060,7 @@
           "exit": "REVSS.J.33L.27/33",
           "destination": "KMDW",
           "altitude": [40000],
-          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "SWA",
@@ -23112,7 +23112,7 @@
           "exit": "REVSS.J.33L.27/33",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -23124,7 +23124,7 @@
           "exit": "REVSS.J.33L.27/33",
           "destination": "KSDF",
           "altitude": [40000, 34000, 32000, 36000],
-          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP6 KSDF",
+          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP8 KSDF",
           "airlines": [
             {
               "icao": "UPS",
@@ -23164,7 +23164,7 @@
           "exit": "REVSS.J.33L.27/33",
           "destination": "KMCI",
           "altitude": [30000, 36000],
-          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS7 KMCI",
+          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS8 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -23192,7 +23192,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -23224,7 +23224,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KMCO",
           "altitude": [36000, 34000, 32000, 28000, 38000, 26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD2 KMCO",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD3 KMCO",
           "airlines": [
             {
               "icao": "FFT",
@@ -23260,7 +23260,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KJAX",
           "altitude": [32000, 36000, 34000, 26000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI1 KJAX",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI2 KJAX",
           "airlines": [
             {
               "icao": "RPA",
@@ -23308,7 +23308,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KMIA",
           "altitude": [36000, 40000, 38000, 20000, 34000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL2 KMIA",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL3 KMIA",
           "airlines": [
             {
               "icao": "DAL",
@@ -23336,7 +23336,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KDJT",
           "altitude": [36000, 43000, 34000, 32000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN2 KDJT",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN4 KDJT",
           "airlines": [
             {
               "icao": "DAL",
@@ -23376,7 +23376,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -23400,7 +23400,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KRDU",
           "altitude": [36000, 38000, 24000, 40000, 28000, 34000, 30000, 22000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE1 KRDU",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE3 KRDU",
           "airlines": [
             {
               "icao": "DAL",
@@ -23440,7 +23440,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KBWI",
           "altitude": [34000, 36000, 28000, 43000, 32000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY2 KBWI",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY4 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -23588,7 +23588,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KPHL",
           "altitude": [30000, 28000, 34000, 26000, 24000, 20000, 38000],
-          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS3 KPHL",
+          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS4 KPHL",
           "airlines": [
             {
               "icao": "UPS",
@@ -23660,7 +23660,7 @@
           "exit": "SSOXS.J.33L.27/33",
           "destination": "KJFK",
           "altitude": [22000, 20000, 18000, 16000],
-          "waypoints": "SSOXS BUZRD SEY PARCH3 KJFK",
+          "waypoints": "SSOXS BUZRD SEY PARCH4 KJFK",
           "airlines": [
             {
               "icao": "JBU",
@@ -24159,7 +24159,7 @@
           "exit": "BLZZR.J.22R.22/22",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -24171,7 +24171,7 @@
           "exit": "BLZZR.J.22R.22/22",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -24191,7 +24191,7 @@
           "exit": "BLZZR.J.22R.22/22",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "FDX",
@@ -24227,7 +24227,7 @@
           "exit": "BLZZR.J.22R.22/22",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "DAL",
@@ -24779,7 +24779,7 @@
           "exit": "HYLND.J.22R.22/22",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -24791,7 +24791,7 @@
           "exit": "HYLND.J.22R.22/22",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -24923,7 +24923,7 @@
           "exit": "HYLND.J.22R.22/22",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -24963,7 +24963,7 @@
           "exit": "HYLND.J.22R.22/22",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -24979,7 +24979,7 @@
           "exit": "HYLND.J.22R.22/22",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -25003,7 +25003,7 @@
           "exit": "HYLND.J.22R.22/22",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -25331,7 +25331,7 @@
           "exit": "PATSS.J.22R.22/22",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "AAL",
@@ -25343,7 +25343,7 @@
           "exit": "REVSS.J.22R.22/22",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -25391,7 +25391,7 @@
           "exit": "SSOXS.J.22R.22/22",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -25423,7 +25423,7 @@
           "exit": "SSOXS.J.22R.22/22",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -25547,7 +25547,7 @@
           "exit": "BLZZR.J.22R.27/22",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -25559,7 +25559,7 @@
           "exit": "BLZZR.J.22R.27/22",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -25579,7 +25579,7 @@
           "exit": "BLZZR.J.22R.27/22",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "FDX",
@@ -25615,7 +25615,7 @@
           "exit": "BLZZR.J.22R.27/22",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "DAL",
@@ -26167,7 +26167,7 @@
           "exit": "HYLND.J.22R.27/22",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -26179,7 +26179,7 @@
           "exit": "HYLND.J.22R.27/22",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -26311,7 +26311,7 @@
           "exit": "HYLND.J.22R.27/22",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -26351,7 +26351,7 @@
           "exit": "HYLND.J.22R.27/22",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -26367,7 +26367,7 @@
           "exit": "HYLND.J.22R.27/22",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -26391,7 +26391,7 @@
           "exit": "HYLND.J.22R.27/22",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -26719,7 +26719,7 @@
           "exit": "PATSS.J.22R.27/22",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "AAL",
@@ -26731,7 +26731,7 @@
           "exit": "REVSS.J.22R.27/22",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -26779,7 +26779,7 @@
           "exit": "SSOXS.J.22R.27/22",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -26811,7 +26811,7 @@
           "exit": "SSOXS.J.22R.27/22",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -27226,7 +27226,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -27258,7 +27258,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KIAD",
           "altitude": [28000, 30000, 38000, 43000, 24000, 36000],
-          "waypoints": "BLZZR BAF HYPER8 KIAD",
+          "waypoints": "BLZZR BAF HYPER1 KIAD",
           "airlines": [
             {
               "icao": "UAL",
@@ -27314,7 +27314,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "DAL",
@@ -27338,7 +27338,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KBNA",
           "altitude": [36000, 28000, 30000, 38000, 40000, 34000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY4 KBNA",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 YOCKY DREFT GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "DAL",
@@ -27374,7 +27374,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "RPA",
@@ -27482,7 +27482,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "JBU",
@@ -27510,7 +27510,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KCMH",
           "altitude": [34000, 43000, 36000],
-          "waypoints": "BLZZR BAF Q480 AIR CLPRR1 KCMH",
+          "waypoints": "BLZZR BAF Q480 AIR CLPRR4 KCMH",
           "airlines": [
             {
               "icao": "RPA",
@@ -27558,7 +27558,7 @@
           "exit": "BLZZR.J.9.4/9",
           "destination": "KMCI",
           "altitude": [34000, 36000, 32000, 25000],
-          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH1 KMCI",
+          "waypoints": "BLZZR BAF Q480 AIR J80 SPI BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "RPA",
@@ -28154,7 +28154,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -28170,7 +28170,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -28342,7 +28342,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -28394,7 +28394,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KMCI",
           "altitude": [36000, 38000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH1 KMCI",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 JOT J26 COLIE BULET RUDDH3 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -28410,7 +28410,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -28450,7 +28450,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -28474,7 +28474,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -28614,7 +28614,7 @@
           "exit": "HYLND.J.9.4/9",
           "destination": "KMDW",
           "altitude": [43000, 40000, 38000, 32000, 34000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 DORET DJB J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "LXJ",
@@ -29054,7 +29054,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "JBU",
@@ -29074,7 +29074,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KRSW",
           "altitude": [34000, 30000, 32000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY5 KRSW",
+          "waypoints": "PATSS NELIE BIZEX Q75 FARLE Q75 SACRI Q75 BROSK Q75 SLOJO Q103 CYNTA SHFTY6 KRSW",
           "airlines": [
             {
               "icao": "JBU",
@@ -29090,7 +29090,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KAPF",
           "altitude": [38000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY5 KAPF",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 SLOJO Q103 CYNTA SHFTY6 KAPF",
           "airlines": [
             {
               "icao": "N",
@@ -29102,7 +29102,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KTPA",
           "altitude": [32000, 28000, 30000, 34000, 36000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES9 KTPA",
+          "waypoints": "PATSS NELIE BIZEX Q75 GSO Q75 TEUFL BAAMF DADES2 KTPA",
           "airlines": [
             {
               "icao": "JBU",
@@ -29130,7 +29130,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KGSO",
           "altitude": [32000, 20000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY3 KGSO",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE LYH HENBY1 KGSO",
           "airlines": [
             {
               "icao": "FDX",
@@ -29146,7 +29146,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KSRQ",
           "altitude": [32000, 38000, 34000, 43000],
-          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR3 KSRQ",
+          "waypoints": "PATSS NELIE BIZEX Q75 GVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR4 KSRQ",
           "airlines": [
             {
               "icao": "JBU",
@@ -29166,7 +29166,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KDCA",
           "altitude": [26000, 34000, 28000, 32000, 30000, 38000, 36000, 16000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR2 KDCA",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE CLIPR3 KDCA",
           "airlines": [
             {
               "icao": "RPA",
@@ -29186,7 +29186,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KBWI",
           "altitude": [34000, 32000, 30000, 28000, 26000],
-          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH3 KBWI",
+          "waypoints": "PATSS NELIE BIZEX Q75 MXE V378 NUGGY TRISH5 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -29278,7 +29278,7 @@
           "exit": "PATSS.J.9.4/9",
           "destination": "KHPN",
           "altitude": [14000, 16000, 32000, 10000, 13000],
-          "waypoints": "PATSS NELIE VALRE VALRE5 KHPN",
+          "waypoints": "PATSS NELIE VALRE VALRE1 KHPN",
           "airlines": [
             {
               "icao": "RPA",
@@ -29350,7 +29350,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KBNA",
           "altitude": [38000, 40000, 34000, 36000],
-          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY4 KBNA",
+          "waypoints": "REVSS CTR HNK J49 BUFFY J49 PSB Q71 GEFFS HVQ Q68 YOCKY GROAT PASLY5 KBNA",
           "airlines": [
             {
               "icao": "SWA",
@@ -29378,7 +29378,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KCVG",
           "altitude": [34000, 38000, 24000, 36000, 30000, 32000],
-          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR3 KCVG",
+          "waypoints": "REVSS CTR HNK J49 MAGIO J49 PSB MAULL KODIE CTW TIGRR4 KCVG",
           "airlines": [
             {
               "icao": "DAL",
@@ -29398,7 +29398,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KMDW",
           "altitude": [40000],
-          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG3 KMDW",
+          "waypoints": "REVSS CTR HNK J49 PSB J60 JERRI J60 ASHEN BAGEL PANGG7 KMDW",
           "airlines": [
             {
               "icao": "SWA",
@@ -29450,7 +29450,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -29462,7 +29462,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KSDF",
           "altitude": [40000, 34000, 32000, 36000],
-          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP6 KSDF",
+          "waypoints": "REVSS CTR HNK PSB UKATS DLAMP8 KSDF",
           "airlines": [
             {
               "icao": "UPS",
@@ -29502,7 +29502,7 @@
           "exit": "REVSS.J.9.4/9",
           "destination": "KMCI",
           "altitude": [30000, 36000],
-          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS7 KMCI",
+          "waypoints": "REVSS CTR PONEE J68 HNK KONJE SLT DJB FWA PIA IRK BQS8 KMCI",
           "airlines": [
             {
               "icao": "DAL",
@@ -29530,7 +29530,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -29562,7 +29562,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KMCO",
           "altitude": [36000, 34000, 32000, 28000, 38000, 26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD2 KMCO",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 GEDIC J174 ORF J121 CHS IGARY Q85 LPERD SNFLD3 KMCO",
           "airlines": [
             {
               "icao": "FFT",
@@ -29598,7 +29598,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KJAX",
           "altitude": [32000, 36000, 34000, 26000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI1 KJAX",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 CHS ESENT LUNNI2 KJAX",
           "airlines": [
             {
               "icao": "RPA",
@@ -29646,7 +29646,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KMIA",
           "altitude": [36000, 40000, 38000, 20000, 34000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL2 KMIA",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 DEBRL CSTAL3 KMIA",
           "airlines": [
             {
               "icao": "DAL",
@@ -29674,7 +29674,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KDJT",
           "altitude": [36000, 43000, 34000, 32000, 28000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN2 KDJT",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ORF J121 JMACK DEDDY CAKET Q97 KENLL CPTAN4 KDJT",
           "airlines": [
             {
               "icao": "DAL",
@@ -29714,7 +29714,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -29738,7 +29738,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KRDU",
           "altitude": [36000, 38000, 24000, 40000, 28000, 34000, 30000, 22000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE1 KRDU",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 WARNN ZJAAY TAQLE3 KRDU",
           "airlines": [
             {
               "icao": "DAL",
@@ -29778,7 +29778,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KBWI",
           "altitude": [34000, 36000, 28000, 43000, 32000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY2 KBWI",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 ZIZZI ATR LAFLN MIIDY4 KBWI",
           "airlines": [
             {
               "icao": "SWA",
@@ -29926,7 +29926,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KPHL",
           "altitude": [30000, 28000, 34000, 26000, 24000, 20000, 38000],
-          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS3 KPHL",
+          "waypoints": "SSOXS BUZRD SEY HTO RIFLE Q439 BRIGS JIIMS4 KPHL",
           "airlines": [
             {
               "icao": "UPS",
@@ -29998,7 +29998,7 @@
           "exit": "SSOXS.J.9.4/9",
           "destination": "KJFK",
           "altitude": [22000, 20000, 18000, 16000],
-          "waypoints": "SSOXS BUZRD SEY PARCH3 KJFK",
+          "waypoints": "SSOXS BUZRD SEY PARCH4 KJFK",
           "airlines": [
             {
               "icao": "JBU",
@@ -30162,7 +30162,7 @@
           "exit": "BLZZR.J.15R.27/22",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -30174,7 +30174,7 @@
           "exit": "BLZZR.J.15R.27/22",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -30194,7 +30194,7 @@
           "exit": "BLZZR.J.15R.27/22",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "FDX",
@@ -30230,7 +30230,7 @@
           "exit": "BLZZR.J.15R.27/22",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "DAL",
@@ -30782,7 +30782,7 @@
           "exit": "HYLND.J.15R.27/22",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -30794,7 +30794,7 @@
           "exit": "HYLND.J.15R.27/22",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -30926,7 +30926,7 @@
           "exit": "HYLND.J.15R.27/22",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -30966,7 +30966,7 @@
           "exit": "HYLND.J.15R.27/22",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -30982,7 +30982,7 @@
           "exit": "HYLND.J.15R.27/22",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -31006,7 +31006,7 @@
           "exit": "HYLND.J.15R.27/22",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -31334,7 +31334,7 @@
           "exit": "PATSS.J.15R.27/22",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "AAL",
@@ -31346,7 +31346,7 @@
           "exit": "REVSS.J.15R.27/22",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -31398,7 +31398,7 @@
           "exit": "SSOXS.J.15R.27/22",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -31430,7 +31430,7 @@
           "exit": "SSOXS.J.15R.27/22",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -32424,7 +32424,7 @@
           "exit": "BLZZR.J.15R.15/9",
           "destination": "KLAS",
           "altitude": [30000, 32000],
-          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "BLZZR BAF HNK DJB FWA BURKK LNK J146 GLD J197 HGO LOPEC TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -32436,7 +32436,7 @@
           "exit": "BLZZR.J.15R.15/9",
           "destination": "KDFW",
           "altitude": [28000, 34000, 36000, 26000, 30000, 32000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE3 KDFW",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 COLNS J6 HVQ Q68 BWG ARG FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -32456,7 +32456,7 @@
           "exit": "BLZZR.J.15R.15/9",
           "destination": "KMEM",
           "altitude": [34000, 36000, 38000],
-          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ3 KMEM",
+          "waypoints": "BLZZR BAF Q406 BWZ J6 HVQ Q68 BWG BLUZZ5 KMEM",
           "airlines": [
             {
               "icao": "FDX",
@@ -32492,7 +32492,7 @@
           "exit": "BLZZR.J.15R.15/9",
           "destination": "KATL",
           "altitude": [34000, 28000, 36000, 40000, 38000, 30000, 26000],
-          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI1 KATL",
+          "waypoints": "BLZZR BAF Q448 PTW J48 CSN J48 MOL FLASK OZZZI2 KATL",
           "airlines": [
             {
               "icao": "DAL",
@@ -33044,7 +33044,7 @@
           "exit": "HYLND.J.15R.15/9",
           "destination": "KDFW",
           "altitude": [20000, 36000, 34000, 32000, 30000, 26000],
-          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE3 KDFW",
+          "waypoints": "HYLND CAM PAYGE Q822 PUPPY Q822 GONZZ Q29 HANKK Q29 DORET VHP KI54M KK48K KK42I FSM RRNET BRDJE5 KDFW",
           "airlines": [
             {
               "icao": "AAL",
@@ -33056,7 +33056,7 @@
           "exit": "HYLND.J.15R.15/9",
           "destination": "KORD",
           "altitude": [38000, 36000, 30000, 32000, 34000, 37000],
-          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE2 KORD",
+          "waypoints": "HYLND CAM GONZZ CHAAP Q436 EMMMA WYNDE3 KORD",
           "airlines": [
             {
               "icao": "AAL",
@@ -33188,7 +33188,7 @@
           "exit": "HYLND.J.15R.15/9",
           "destination": "KPDX",
           "altitude": [32000, 34000, 30000],
-          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD4 KPDX",
+          "waypoints": "HYLND GONZZ Q822 HOZIR Q822 DERLO BAE ZZIPR FSD KD87W KU90S KU03M JKNOX HHOOD6 KPDX",
           "airlines": [
             {
               "icao": "ASA",
@@ -33228,7 +33228,7 @@
           "exit": "HYLND.J.15R.15/9",
           "destination": "KLAS",
           "altitude": [32000, 36000, 34000, 28000],
-          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR3 KLAS",
+          "waypoints": "HYLND CAM Q822 GONZZ Q29 KLYNE FYLLS KELLY TILMN J110 STL J110 RSK J64 TBC SQIRE RKSTR4 KLAS",
           "airlines": [
             {
               "icao": "DAL",
@@ -33244,7 +33244,7 @@
           "exit": "HYLND.J.15R.15/9",
           "destination": "KDEN",
           "altitude": [34000, 30000, 36000, 32000],
-          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE3 KDEN",
+          "waypoints": "HYLND HANAA Q816 HOCKE Q824 FNT J94 ONL PORDR AALLE4 KDEN",
           "airlines": [
             {
               "icao": "DAL",
@@ -33268,7 +33268,7 @@
           "exit": "HYLND.J.15R.15/9",
           "destination": "KMSP",
           "altitude": [38000, 34000, 36000, 30000, 32000, 40000],
-          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL3 KMSP",
+          "waypoints": "HYLND HANAA Q816 KELTI Q812 ZOHAN IDIOM MUSCL4 KMSP",
           "airlines": [
             {
               "icao": "DAL",
@@ -33596,7 +33596,7 @@
           "exit": "PATSS.J.15R.15/9",
           "destination": "KCLT",
           "altitude": [36000, 34000, 38000, 32000, 30000, 26000, 24000, 28000],
-          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY5 KCLT",
+          "waypoints": "PATSS NELIE BIZEX Q75 COPES Q75 GVE LYH CHSLY9 KCLT",
           "airlines": [
             {
               "icao": "AAL",
@@ -33608,7 +33608,7 @@
           "exit": "REVSS.J.15R.15/9",
           "destination": "KIAH",
           "altitude": [30000],
-          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR1 KIAH",
+          "waypoints": "REVSS CTR HNK PSB SPAYD BWG UJM Q31 DHART J180 SWB GESNR2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -33660,7 +33660,7 @@
           "exit": "SSOXS.J.15R.15/9",
           "destination": "KFLL",
           "altitude": [38000, 36000, 34000, 32000, 30000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA2 KFLL",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 CHS CAKET PRMUS CUUDA3 KFLL",
           "airlines": [
             {
               "icao": "NKS",
@@ -33692,7 +33692,7 @@
           "exit": "SSOXS.J.15R.15/9",
           "destination": "KIAH",
           "altitude": [26000],
-          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE1 KIAH",
+          "waypoints": "SSOXS BUZRD SEY HTO J174 SWL CCV FKN RDU GRD MGMRY SJI NNCEE2 KIAH",
           "airlines": [
             {
               "icao": "UAL",
@@ -34897,7 +34897,7 @@
           "exit": "SSOXS",
           "altitude": 24000,
           "scratchpad": "S240",
-          "waypoints": "SSOXS BUZRD SEY PARCH3"
+          "waypoints": "SSOXS BUZRD SEY PARCH4"
         },
         {
           "airlines": [

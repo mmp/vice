@@ -120,7 +120,7 @@
           ],
           "destination": "KBUR",
           "exit": "HYVAL",
-          "waypoints": "HYVAL REO J7 FMG FRA REBRG ROKKR2",
+          "waypoints": "HYVAL REO J7 FMG FRA REBRG ROKKR3",
           "scratchpad": "HYV"
         },
         {
@@ -131,7 +131,7 @@
           ],
           "destination": "KDEN",
           "exit": "ROARR",
-          "waypoints": "ROARR PIH MJANE FLATI4",
+          "waypoints": "ROARR PIH MJANE FLATI5",
           "scratchpad": "ROA"
         },
         {
@@ -192,7 +192,7 @@
           ],
           "destination": "KSLC",
           "exit": "ROARR",
-          "waypoints": "ROARR BYI SKEES5",
+          "waypoints": "ROARR BYI SKEES7",
           "scratchpad": "ROA"
         }
       ],

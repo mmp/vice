@@ -71,7 +71,7 @@
           ],
           "destination": "KCLT",
           "exit": "JHW",
-          "waypoints": "JHW HVQ LNDIZ PARQR3"
+          "waypoints": "JHW HVQ LNDIZ PARQR7"
         },
         {
           "airlines": [
@@ -119,7 +119,7 @@
           ],
           "destination": "KLAS",
           "exit": "DAVVK",
-          "waypoints": "DAVVK YARRK FNT MELRR DABJU BAE MCW J148 CYS EKR HVE GGAPP CHOWW2"
+          "waypoints": "DAVVK YARRK FNT MELRR DABJU BAE MCW J148 CYS EKR HVE GGAPP CHOWW4"
         },
         {
           "airlines": [
@@ -139,7 +139,7 @@
           ],
           "destination": "KTPA",
           "exit": "JHW",
-          "waypoints": "JHW PSB J61 EMI Q119 SCOOB EARZZ SKARP SLOJO Q75 TEUFL BAAMF DADES1"
+          "waypoints": "JHW PSB J61 EMI Q119 SCOOB EARZZ SKARP SLOJO Q75 TEUFL BAAMF DADES2"
         },
         {
           "airlines": [
@@ -152,7 +152,7 @@
           ],
           "destination": "KORD",
           "exit": "DAVVK",
-          "waypoints": "DAVVK FARGN CHAAP Q436 EMMMA WYNDE2"
+          "waypoints": "DAVVK FARGN CHAAP Q436 EMMMA WYNDE3"
         },
         {
           "airlines": [
@@ -176,7 +176,7 @@
           ],
           "destination": "KSDF",
           "exit": "JHW",
-          "waypoints": "JHW UKATS DLAMP6"
+          "waypoints": "JHW UKATS DLAMP8"
         },
         {
           "airlines": [
@@ -186,7 +186,7 @@
           ],
           "destination": "KDEN",
           "exit": "DAVVK",
-          "waypoints": "DAVVK YARRK OBK CID OGALE BRWRY LAWGR3"
+          "waypoints": "DAVVK YARRK OBK CID OGALE BRWRY LAWGR4"
         },
         {
           "airlines": [
@@ -197,7 +197,7 @@
           ],
           "destination": "KDFW",
           "exit": "DAVVK",
-          "waypoints": "DAVVK CRL FWA ENL FAM RZC FSM RRNET BRDJE4"
+          "waypoints": "DAVVK CRL FWA ENL FAM RZC FSM RRNET BRDJE5"
         }
       ],
       "exit_categories": {
@@ -288,7 +288,7 @@
           ],
           "destination": "KPGD",
           "exit": "JHW",
-          "waypoints": "JHW RICCS Q103 PUPYY KYYUU LUBBR3"
+          "waypoints": "JHW RICCS Q103 PUPYY KYYUU LUBBR4"
         },
         {
           "airlines": [
@@ -299,7 +299,7 @@
           ],
           "destination": "KMKY",
           "exit": "JHW",
-          "waypoints": "JHW HVQ CYNTA SHFTY SHFTY5"
+          "waypoints": "JHW HVQ CYNTA SHFTY SHFTY6"
         }
       ],
       "exit_categories": {

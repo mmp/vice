@@ -151,7 +151,7 @@
           "altitude": 38000,
           "destination": "KPIE",
           "exit": "ETX",
-          "waypoints": "ETX LRP EMI GVE Q75 TEUFL BAAMF DADES1"
+          "waypoints": "ETX LRP EMI GVE Q75 TEUFL BAAMF DADES2"
         },
         {
           "airlines": [
@@ -195,7 +195,7 @@
           "altitude": 38000,
           "destination": "KCLT",
           "exit": "ETX",
-          "waypoints": "ETX LRP EMI J48 MOL LYH CHSLY5"
+          "waypoints": "ETX LRP EMI J48 MOL LYH CHSLY9"
         },
         {
           "airlines": [

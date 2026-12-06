@@ -449,7 +449,7 @@
           ],
           "destination": "KFLL",
           "exit": "TRFWA",
-          "waypoints": "SILKS6 TRFWA WINNA NOTWO WALET ZPLEN TEEKY3",
+          "waypoints": "SILKS6 TRFWA WINNA NOTWO WALET ZPLEN TEEKY4",
           "scratchpad": "SIL"
         },
         {
@@ -626,7 +626,7 @@
           ],
           "destination": "KPDX",
           "exit": "HELIS",
-          "waypoints": "LOVEY8 HELIS SPI COLIE OVR WYYTE KEEFF DDY DNW DBS SAWTT BKE JOTBA HHOOD5",
+          "waypoints": "LOVEY8 HELIS SPI COLIE OVR WYYTE KEEFF DDY DNW DBS SAWTT BKE JOTBA HHOOD6",
           "scratchpad": "CAR"
         },
         {
@@ -637,7 +637,7 @@
           ],
           "destination": "KPGD",
           "exit": "SHIPR",
-          "waypoints": "KENLN6 SHIPR VXV IRQ KYYUU LUBBR3",
+          "waypoints": "KENLN6 SHIPR VXV IRQ KYYUU LUBBR4",
           "scratchpad": "KEN"
         },
         {
@@ -882,7 +882,7 @@
           ],
           "destination": "KMIA",
           "exit": "TRFWA",
-          "waypoints": "SILKS6 TRFWA WINNA NOTWO HONID FROGZ4",
+          "waypoints": "SILKS6 TRFWA WINNA NOTWO HONID FROGZ5",
           "scratchpad": "SIL"
         },
         {
@@ -1016,7 +1016,7 @@
           ],
           "destination": "KMSP",
           "exit": "CADIZ",
-          "waypoints": "LOVEY8 CADIZ J89 OBK KAMMA KKILR3",
+          "waypoints": "LOVEY8 CADIZ J89 OBK KAMMA KKILR4",
           "scratchpad": "CAR"
         },
         {
@@ -1396,7 +1396,7 @@
           ],
           "destination": "KTMB",
           "exit": "RMG",
-          "waypoints": "RMG BULZI FROGZ4",
+          "waypoints": "RMG BULZI FROGZ5",
           "scratchpad": "LUK"
         },
         {

@@ -1204,7 +1204,7 @@
           "altitude": [32000, 34000, 36000, 38000],
           "destination": "KCMH",
           "exit": "JFRYS",
-          "waypoints": "JFRYS BRUTS Q118 THRSR MCGNS SCRLT2"
+          "waypoints": "JFRYS BRUTS Q118 THRSR MCGNS SCRLT3"
         },
         {
           "airlines": [
@@ -4568,7 +4568,7 @@
           "altitude": [33000, 35000, 37000, 39000, 41000],
           "destination": "KLCK",
           "exit": "PAINN",
-          "waypoints": "PAINN SHRKS Q77 HRTWL NEALS MCGNS SCRLT2"
+          "waypoints": "PAINN SHRKS Q77 HRTWL NEALS MCGNS SCRLT3"
         },
         {
           "airlines": [
@@ -8331,7 +8331,7 @@
           "destination": "KLCK",
           "altitude": [32000, 34000, 36000, 38000],
           "exit": "RDSOX",
-          "waypoints": "RDSOX JFRYS BRUTS Q118 JOHNN Q118 THRSR VXV MCGNS SCRLT2"
+          "waypoints": "RDSOX JFRYS BRUTS Q118 JOHNN Q118 THRSR VXV MCGNS SCRLT3"
         },
         {
           "airlines": [

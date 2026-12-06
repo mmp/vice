@@ -302,7 +302,7 @@
           "exit": "ROZBO",
           "destination": "KMIA",
           "altitude": 38000,
-          "waypoints": "ROZBO5 ROZBO SLITT SMPRR ELMSZ Q97 DEBRL CSTAL2",
+          "waypoints": "ROZBO5 ROZBO SLITT SMPRR ELMSZ Q97 DEBRL CSTAL3",
           "airlines": [
             {
               "icao": "DAL",
@@ -338,7 +338,7 @@
           "exit": "SHPRD",
           "destination": "KDFW",
           "altitude": 34000,
-          "waypoints": "SHPRD4 SHPRD IPTAY CHOPZ THRSR VLKNN Q30 IZAAC YUYUN BEREE2",
+          "waypoints": "SHPRD4 SHPRD IPTAY CHOPZ THRSR VLKNN Q30 IZAAC YUYUN BEREE3",
           "airlines": [
             {
               "icao": "AAL",
@@ -350,7 +350,7 @@
           "exit": "SHPRD",
           "destination": "KATL",
           "altitude": 28000,
-          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI1",
+          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -362,7 +362,7 @@
           "exit": "SHPRD",
           "destination": "KLAS",
           "altitude": 32000,
-          "waypoints": "SHPRD4 SHPRD VXV HITMN LOPPY KM33G IRW NOSEW KA33Y GUP HAHAA RKSTR3",
+          "waypoints": "SHPRD4 SHPRD VXV HITMN LOPPY KM33G IRW NOSEW KA33Y GUP HAHAA RKSTR4",
           "airlines": [
             {
               "icao": "DAL",
@@ -410,7 +410,7 @@
           "exit": "SHPRD",
           "destination": "KBNA",
           "altitude": 28000,
-          "waypoints": "SHPRD4 SHPRD VXV SWFFT2",
+          "waypoints": "SHPRD4 SHPRD VXV SWFFT3",
           "airlines": [
             {
               "icao": "EDV",
@@ -506,7 +506,7 @@
           "exit": "ROZBO",
           "destination": "KMIA",
           "altitude": 36000,
-          "waypoints": "ROZBO5 ROZBO SLITT SMPRR ELMSZ Q97 DEBRL CSTAL2",
+          "waypoints": "ROZBO5 ROZBO SLITT SMPRR ELMSZ Q97 DEBRL CSTAL3",
           "airlines": [
             {
               "icao": "AAL",
@@ -518,7 +518,7 @@
           "exit": "SHPRD",
           "destination": "KIAH",
           "altitude": 34000,
-          "waypoints": "SHPRD4 SHPRD BURGG MERDN AEX GESNR1",
+          "waypoints": "SHPRD4 SHPRD BURGG MERDN AEX GESNR2",
           "airlines": [
             {
               "icao": "UAL",
@@ -542,7 +542,7 @@
           "exit": "DAWTS",
           "destination": "KTPA",
           "altitude": 32000,
-          "waypoints": "HOOKZ5 DAWTS MRPIT Q409 PUPYY BAAMF DADES1",
+          "waypoints": "HOOKZ5 DAWTS MRPIT Q409 PUPYY BAAMF DADES2",
           "airlines": [
             {
               "icao": "DAL",
@@ -566,7 +566,7 @@
           "exit": "DAWTS",
           "destination": "KTPA",
           "altitude": 32000,
-          "waypoints": "HOOKZ5 DAWTS MRPIT Q409 PUPYY BAAMF DADES1",
+          "waypoints": "HOOKZ5 DAWTS MRPIT Q409 PUPYY BAAMF DADES2",
           "airlines": [
             {
               "icao": "DAL",
@@ -578,7 +578,7 @@
           "exit": "SHPRD",
           "destination": "KATL",
           "altitude": 28000,
-          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI1",
+          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -614,7 +614,7 @@
           "exit": "FEBEL",
           "destination": "KJFK",
           "altitude": 33000,
-          "waypoints": "HURIC4 FEBEL GUILD SAWED Q97 BYSEL RADDS SIE CAMRN4",
+          "waypoints": "HURIC4 FEBEL GUILD SAWED Q97 BYSEL RADDS SIE CAMRN5",
           "airlines": [
             {
               "icao": "EDV",
@@ -626,7 +626,7 @@
           "exit": "SHPRD",
           "destination": "KBNA",
           "altitude": 34000,
-          "waypoints": "SHPRD4 SHPRD VXV SWFFT2",
+          "waypoints": "SHPRD4 SHPRD VXV SWFFT3",
           "airlines": [
             {
               "icao": "SWA",
@@ -662,7 +662,7 @@
           "exit": "SHPRD",
           "destination": "KCVG",
           "altitude": 34000,
-          "waypoints": "SHPRD4 SHPRD HMV CUBIM JAKIE6",
+          "waypoints": "SHPRD4 SHPRD HMV CUBIM JAKIE7",
           "airlines": [
             {
               "icao": "EDV",
@@ -674,7 +674,7 @@
           "exit": "DANCO",
           "destination": "KMSP",
           "altitude": 34000,
-          "waypoints": "LWOOD5 DANCO HVQ FWA GIJ KAMMA KKILR3",
+          "waypoints": "LWOOD5 DANCO HVQ FWA GIJ KAMMA KKILR4",
           "airlines": [
             {
               "icao": "DAL",
@@ -710,7 +710,7 @@
           "exit": "BOUSY",
           "destination": "KDCA",
           "altitude": 19000,
-          "waypoints": "BEXGO5 BOUSY WAVES CAPSS3",
+          "waypoints": "BEXGO5 BOUSY WAVES CAPSS4",
           "airlines": [
             {
               "icao": "EDV",
@@ -722,7 +722,7 @@
           "exit": "CARML",
           "destination": "KIAD",
           "altitude": 23000,
-          "waypoints": "OXFRD5 CARML DORRN CAVLR5",
+          "waypoints": "OXFRD5 CARML DORRN CAVLR7",
           "airlines": [
             {
               "icao": "UAL",
@@ -734,7 +734,7 @@
           "exit": "BOUSY",
           "destination": "KBWI",
           "altitude": 25000,
-          "waypoints": "BEXGO5 BOUSY THHMP RAVNN6",
+          "waypoints": "BEXGO5 BOUSY THHMP RAVNN9",
           "airlines": [
             {
               "icao": "SWA",
@@ -758,7 +758,7 @@
           "exit": "DANCO",
           "destination": "KMDW",
           "altitude": 36000,
-          "waypoints": "LWOOD5 DANCO HVQ FWA PANGG5",
+          "waypoints": "LWOOD5 DANCO HVQ FWA PANGG7",
           "airlines": [
             {
               "icao": "SWA",
@@ -782,7 +782,7 @@
           "exit": "SHPRD",
           "destination": "KDEN",
           "altitude": 34000,
-          "waypoints": "SHPRD4 SHPRD LVT CNG SGF ICT OATHE CLASH4",
+          "waypoints": "SHPRD4 SHPRD LVT CNG SGF ICT OATHE CLASH5",
           "airlines": [
             {
               "icao": "SWA",
@@ -818,7 +818,7 @@
           "exit": "SHPRD",
           "destination": "KATL",
           "altitude": 28000,
-          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI1",
+          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -854,7 +854,7 @@
           "exit": "BOUSY",
           "destination": "KDCA",
           "altitude": 21000,
-          "waypoints": "BEXGO5 BOUSY WAVES CAPSS3",
+          "waypoints": "BEXGO5 BOUSY WAVES CAPSS4",
           "airlines": [
             {
               "icao": "JIA",
@@ -938,7 +938,7 @@
           "exit": "DAWTS",
           "destination": "KJAX",
           "altitude": 34000,
-          "waypoints": "HOOKZ5 DAWTS MRPIT Q409 SESUE ESENT LUNNI1",
+          "waypoints": "HOOKZ5 DAWTS MRPIT Q409 SESUE ESENT LUNNI2",
           "airlines": [
             {
               "icao": "MXY",
@@ -950,7 +950,7 @@
           "exit": "SHPRD",
           "destination": "KDFW",
           "altitude": 34000,
-          "waypoints": "SHPRD4 SHPRD IPTAY CHOPZ THRSR VLKNN Q30 IZAAC YUYUN BEREE2",
+          "waypoints": "SHPRD4 SHPRD IPTAY CHOPZ THRSR VLKNN Q30 IZAAC YUYUN BEREE3",
           "airlines": [
             {
               "icao": "AAL",
@@ -962,7 +962,7 @@
           "exit": "SHPRD",
           "destination": "KATL",
           "altitude": 28000,
-          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI1",
+          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -974,7 +974,7 @@
           "exit": "BOUSY",
           "destination": "KDCA",
           "altitude": 17000,
-          "waypoints": "BEXGO5 BOUSY WAVES CAPSS3",
+          "waypoints": "BEXGO5 BOUSY WAVES CAPSS4",
           "airlines": [
             {
               "icao": "EDV",
@@ -998,7 +998,7 @@
           "exit": "DANCO",
           "destination": "KMSP",
           "altitude": 30000,
-          "waypoints": "LWOOD5 DANCO HVQ FWA GIJ KAMMA KKILR3",
+          "waypoints": "LWOOD5 DANCO HVQ FWA GIJ KAMMA KKILR4",
           "airlines": [
             {
               "icao": "DAL",
@@ -1022,7 +1022,7 @@
           "exit": "BOUSY",
           "destination": "KBWI",
           "altitude": 25000,
-          "waypoints": "BEXGO5 BOUSY THHMP RAVNN6",
+          "waypoints": "BEXGO5 BOUSY THHMP RAVNN9",
           "airlines": [
             {
               "icao": "SWA",
@@ -1082,7 +1082,7 @@
           "exit": "SHPRD",
           "destination": "KBNA",
           "altitude": 34000,
-          "waypoints": "SHPRD4 SHPRD VXV SWFFT2",
+          "waypoints": "SHPRD4 SHPRD VXV SWFFT3",
           "airlines": [
             {
               "icao": "SWA",
@@ -1106,7 +1106,7 @@
           "exit": "SHPRD",
           "destination": "KATL",
           "altitude": 28000,
-          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI1",
+          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -1118,7 +1118,7 @@
           "exit": "DANCO",
           "destination": "KMDW",
           "altitude": 40000,
-          "waypoints": "LWOOD5 DANCO HVQ FWA PANGG5",
+          "waypoints": "LWOOD5 DANCO HVQ FWA PANGG7",
           "airlines": [
             {
               "icao": "SWA",
@@ -1166,7 +1166,7 @@
           "exit": "FEBEL",
           "destination": "KJFK",
           "altitude": 27000,
-          "waypoints": "HURIC4 FEBEL GUILD SAWED Q97 BYSEL RADDS SIE CAMRN4",
+          "waypoints": "HURIC4 FEBEL GUILD SAWED Q97 BYSEL RADDS SIE CAMRN5",
           "airlines": [
             {
               "icao": "EDV",
@@ -1190,7 +1190,7 @@
           "exit": "SHPRD",
           "destination": "KATL",
           "altitude": 34000,
-          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI1",
+          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI2",
           "airlines": [
             {
               "icao": "SWA",
@@ -1202,7 +1202,7 @@
           "exit": "DAWTS",
           "destination": "KMIA",
           "altitude": 36000,
-          "waypoints": "HOOKZ5 DAWTS MRPIT CAKET Q97 DEBRL CSTAL2",
+          "waypoints": "HOOKZ5 DAWTS MRPIT CAKET Q97 DEBRL CSTAL3",
           "airlines": [
             {
               "icao": "AAL",
@@ -1226,7 +1226,7 @@
           "exit": "CARML",
           "destination": "KIAD",
           "altitude": 27000,
-          "waypoints": "OXFRD5 CARML DORRN CAVLR5",
+          "waypoints": "OXFRD5 CARML DORRN CAVLR7",
           "airlines": [
             {
               "icao": "EJA",
@@ -1262,7 +1262,7 @@
           "exit": "SHPRD",
           "destination": "KATL",
           "altitude": 28000,
-          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI1",
+          "waypoints": "SHPRD4 SHPRD LEAVI OZZZI2",
           "airlines": [
             {
               "icao": "DAL",

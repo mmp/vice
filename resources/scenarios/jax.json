@@ -318,7 +318,7 @@
           ],
           "destination": "KPHL",
           "exit": "WISPR",
-          "waypoints": "WISPR JROSS BARTL J121 SWL JIIMS3"
+          "waypoints": "WISPR JROSS BARTL J121 SWL JIIMS4"
         },
         {
           "airlines": [
@@ -331,7 +331,7 @@
           ],
           "destination": "KJFK",
           "exit": "WISPR",
-          "waypoints": "WISPR JROSS BARTL J121 SIE CAMRN4"
+          "waypoints": "WISPR JROSS BARTL J121 SIE CAMRN5"
         },
         {
           "airlines": [
@@ -344,7 +344,7 @@
           ],
           "destination": "KBNA",
           "exit": "ALLMA",
-          "waypoints": "ALLMA YANTI THRSR WESSN JAGIR SWFFT2"
+          "waypoints": "ALLMA YANTI THRSR WESSN JAGIR SWFFT3"
         },
         {
           "airlines": [
@@ -358,7 +358,7 @@
           ],
           "destination": "KDEN",
           "exit": "ALLMA",
-          "waypoints": "ALLMA YANTI GIFFY WONEE WRIGL OATHE CLASH4"
+          "waypoints": "ALLMA YANTI GIFFY WONEE WRIGL OATHE CLASH5"
         },
         {
           "airlines": [
@@ -387,7 +387,7 @@
           ],
           "destination": "KIAH",
           "exit": "CAPPS",
-          "waypoints": "CAPPS CABLO DEFUN J2 SJI NNCEE1"
+          "waypoints": "CAPPS CABLO DEFUN J2 SJI NNCEE2"
         },
         {
           "airlines": [
@@ -400,7 +400,7 @@
           ],
           "destination": "KRSW",
           "exit": "JAYJA",
-          "waypoints": "JAYJA INPIN SHFTY5"
+          "waypoints": "JAYJA INPIN SHFTY6"
         },
         {
           "airlines": [
@@ -411,7 +411,7 @@
           ],
           "destination": "KDFW",
           "exit": "CAPPS",
-          "waypoints": "CAPPS CABLO DEFUN J2 CEW KH06M MCB PNUTS BEREE2"
+          "waypoints": "CAPPS CABLO DEFUN J2 CEW KH06M MCB PNUTS BEREE3"
         },
         {
           "airlines": [
@@ -421,7 +421,7 @@
           ],
           "destination": "KBWI",
           "exit": "WISPR",
-          "waypoints": "WISPR JROSS MULLS J79 TYI JAGEM THHMP RAVNN6"
+          "waypoints": "WISPR JROSS MULLS J79 TYI JAGEM THHMP RAVNN9"
         },
         {
           "airlines": [
@@ -435,7 +435,7 @@
           ],
           "destination": "KMIA",
           "exit": "EXBOX",
-          "waypoints": "EXBOX PRMUS DEBRL CSTAL2"
+          "waypoints": "EXBOX PRMUS DEBRL CSTAL3"
         },
         {
           "airlines": [
@@ -452,7 +452,7 @@
           ],
           "destination": "KFLL",
           "exit": "EXBOX",
-          "waypoints": "EXBOX PRMUS CUUDA2"
+          "waypoints": "EXBOX PRMUS CUUDA3"
         },
         {
           "airlines": [
@@ -466,7 +466,7 @@
           ],
           "destination": "KATL",
           "exit": "BAXLY",
-          "waypoints": "BAXLY LAIRI LARZZ SITTH2"
+          "waypoints": "BAXLY LAIRI LARZZ SITTH3"
         },
         {
           "airlines": [
@@ -479,7 +479,7 @@
           ],
           "destination": "KBNA",
           "exit": "ALLMA",
-          "waypoints": "ALLMA YANTI THRSR WESSN JAGIR SWFFT2"
+          "waypoints": "ALLMA YANTI THRSR WESSN JAGIR SWFFT3"
         }
       ],
       "exit_categories": {
@@ -596,7 +596,7 @@
           ],
           "destination": "KIAD",
           "exit": "VIYAP",
-          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR5"
+          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR7"
         },
         {
           "airlines": [
@@ -758,7 +758,7 @@
           ],
           "destination": "KIAD",
           "exit": "VIYAP",
-          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR5"
+          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR7"
         },
         {
           "airlines": [
@@ -926,7 +926,7 @@
           ],
           "destination": "KIAD",
           "exit": "VIYAP",
-          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR5"
+          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR7"
         },
         {
           "airlines": [
@@ -1094,7 +1094,7 @@
           ],
           "destination": "KIAD",
           "exit": "VIYAP",
-          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR5"
+          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR7"
         },
         {
           "airlines": [
@@ -1279,7 +1279,7 @@
           ],
           "destination": "KIAD",
           "exit": "VIYAP",
-          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR5"
+          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR7"
         },
         {
           "airlines": [
@@ -1453,7 +1453,7 @@
           ],
           "destination": "KIAD",
           "exit": "VIYAP",
-          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR5"
+          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR7"
         },
         {
           "airlines": [
@@ -1618,7 +1618,7 @@
           ],
           "destination": "KIAD",
           "exit": "VIYAP",
-          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR5"
+          "waypoints": "VIYAP Q87 JROSS FLO RDU DORRN CAVLR7"
         },
         {
           "airlines": [

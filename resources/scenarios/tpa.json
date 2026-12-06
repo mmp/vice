@@ -390,7 +390,7 @@
           "destination": "KJFK",
           "exit": "CAMJO",
           "scratchpad": "BAY",
-          "waypoints": "CAMJO Q109 DFENC SAWED Q97 DLAAY RADDS SIE CAMRN4"
+          "waypoints": "CAMJO Q109 DFENC SAWED Q97 DLAAY RADDS SIE CAMRN5"
         },
         {
           "airlines": [
@@ -953,7 +953,7 @@
           "destination": "KBNA",
           "exit": "LACEN",
           "scratchpad": "END",
-          "waypoints": "LACEN BRUTS Q118 THRSR WESSN JAGIR SWFFT2"
+          "waypoints": "LACEN BRUTS Q118 THRSR WESSN JAGIR SWFFT3"
         },
         {
           "airlines": [
@@ -1025,7 +1025,7 @@
           "destination": "KMDW",
           "exit": "LACEN.LLRGO1",
           "scratchpad": "LLR",
-          "waypoints": "LACEN PATOY Q116 JAWJA TERES CLRRK RADME OPROE DROSE FISSK6"
+          "waypoints": "LACEN PATOY Q116 JAWJA TERES CLRRK RADME OPROE DROSE FISSK7"
         },
         {
           "airlines": [
@@ -1037,7 +1037,7 @@
           "destination": "KCVG",
           "exit": "LACEN",
           "scratchpad": "END",
-          "waypoints": "LACEN BRUTS Q118 THRSR VXV JAKIE6"
+          "waypoints": "LACEN BRUTS Q118 THRSR VXV JAKIE7"
         }
       ],
       "exit_categories": {

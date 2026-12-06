@@ -346,7 +346,7 @@
           "exit": "COU",
           "destination": "KMDW",
           "altitude": 31000,
-          "waypoints": "LAKES5 COU STL SPI PHEEB ENDEE6",
+          "waypoints": "LAKES5 COU STL SPI PHEEB ENDEE8",
           "airlines": [
             {
               "icao": "SWA",
@@ -394,7 +394,7 @@
           "exit": "TONCE",
           "destination": "KMSP",
           "altitude": 35000,
-          "waypoints": "ROYAL2 TONCE ROKKK NITZR3",
+          "waypoints": "ROYAL2 TONCE ROKKK NITZR4",
           "airlines": [
             {
               "icao": "DAL",
@@ -430,7 +430,7 @@
           "exit": "COU",
           "destination": "KBNA",
           "altitude": 37000,
-          "waypoints": "LAKES5 COU FAM RANTS RYYMN2",
+          "waypoints": "LAKES5 COU FAM RANTS RYYMN4",
           "airlines": [
             {
               "icao": "SWA",
@@ -514,7 +514,7 @@
           "exit": "SLN",
           "destination": "KDEN",
           "altitude": 36000,
-          "waypoints": "WLDCT6 SLN J24 OATHE CLASH4",
+          "waypoints": "WLDCT6 SLN J24 OATHE CLASH5",
           "airlines": [
             {
               "icao": "SWA",
@@ -526,7 +526,7 @@
           "exit": "SGF",
           "destination": "KATL",
           "altitude": 39000,
-          "waypoints": "RACER8 SGF MEM HUTCC KNSAW RUSSA GLAVN1",
+          "waypoints": "RACER8 SGF MEM HUTCC KNSAW RUSSA GLAVN2",
           "airlines": [
             {
               "icao": "DAL",
@@ -610,7 +610,7 @@
           "exit": "DOSOA",
           "destination": "KHOU",
           "altitude": 40000,
-          "waypoints": "RACER8 DOSOA TUL J87 CVE NNEAL KIDDZ4",
+          "waypoints": "RACER8 DOSOA TUL J87 CVE NNEAL KIDDZ5",
           "airlines": [
             {
               "icao": "SWA",
@@ -634,7 +634,7 @@
           "exit": "CATTS",
           "destination": "KLAS",
           "altitude": 34000,
-          "waypoints": "CHIEF9 CATTS HLC HGO J197 DVC TYEGR CHOWW2",
+          "waypoints": "CHIEF9 CATTS HLC HGO J197 DVC TYEGR CHOWW4",
           "airlines": [
             {
               "icao": "SWA",
@@ -694,7 +694,7 @@
           "exit": "COU",
           "destination": "KBNA",
           "altitude": 37000,
-          "waypoints": "LAKES5 COU FAM RANTS RYYMN2",
+          "waypoints": "LAKES5 COU FAM RANTS RYYMN4",
           "airlines": [
             {
               "icao": "SWA",
@@ -706,7 +706,7 @@
           "exit": "TONCE",
           "destination": "KMSP",
           "altitude": 33000,
-          "waypoints": "ROYAL2 TONCE ROKKK NITZR3",
+          "waypoints": "ROYAL2 TONCE ROKKK NITZR4",
           "airlines": [
             {
               "icao": "DAL",
@@ -730,7 +730,7 @@
           "exit": "SGF",
           "destination": "KATL",
           "altitude": 37000,
-          "waypoints": "RACER8 SGF MEM HUTCC KNSAW RUSSA GLAVN1",
+          "waypoints": "RACER8 SGF MEM HUTCC KNSAW RUSSA GLAVN2",
           "airlines": [
             {
               "icao": "DAL",
@@ -754,7 +754,7 @@
           "exit": "CATTS",
           "destination": "KLAS",
           "altitude": 36000,
-          "waypoints": "CHIEF9 CATTS HLC HGO J197 DVC TYEGR CHOWW2",
+          "waypoints": "CHIEF9 CATTS HLC HGO J197 DVC TYEGR CHOWW4",
           "airlines": [
             {
               "icao": "NKS",
@@ -814,7 +814,7 @@
           "exit": "ICT",
           "destination": "KHOU",
           "altitude": 34000,
-          "waypoints": "WLDCT6 ICT CVE NNEAL KIDDZ4",
+          "waypoints": "WLDCT6 ICT CVE NNEAL KIDDZ5",
           "airlines": [
             {
               "icao": "SWA",
@@ -850,7 +850,7 @@
           "exit": "COU",
           "destination": "KBNA",
           "altitude": 37000,
-          "waypoints": "LAKES5 COU FAM RANTS RYYMN2",
+          "waypoints": "LAKES5 COU FAM RANTS RYYMN4",
           "airlines": [
             {
               "icao": "SWA",
@@ -874,7 +874,7 @@
           "exit": "ARENZ",
           "destination": "KMDW",
           "altitude": 31000,
-          "waypoints": "ROYAL2 ARENZ IRK ENDEE6",
+          "waypoints": "ROYAL2 ARENZ IRK ENDEE8",
           "airlines": [
             {
               "icao": "SWA",
@@ -898,7 +898,7 @@
           "exit": "CATTS",
           "destination": "KLAS",
           "altitude": 30000,
-          "waypoints": "CHIEF9 CATTS HLC HGO J197 DVC TYEGR CHOWW2",
+          "waypoints": "CHIEF9 CATTS HLC HGO J197 DVC TYEGR CHOWW4",
           "airlines": [
             {
               "icao": "NKS",
@@ -934,7 +934,7 @@
           "exit": "SLN",
           "destination": "KLAS",
           "altitude": 36000,
-          "waypoints": "WLDCT6 SLN KD45W RSK HAHAA RKSTR3",
+          "waypoints": "WLDCT6 SLN KD45W RSK HAHAA RKSTR4",
           "airlines": [
             {
               "icao": "SWA",
@@ -946,7 +946,7 @@
           "exit": "TONCE",
           "destination": "KMSP",
           "altitude": 33000,
-          "waypoints": "ROYAL2 TONCE ROKKK NITZR3",
+          "waypoints": "ROYAL2 TONCE ROKKK NITZR4",
           "airlines": [
             {
               "icao": "DAL",
@@ -970,7 +970,7 @@
           "exit": "SPI",
           "destination": "KBWI",
           "altitude": 39000,
-          "waypoints": "LAKES5 SPI MIE ROD CTW NUSMM ANTHM3",
+          "waypoints": "LAKES5 SPI MIE ROD CTW NUSMM ANTHM5",
           "airlines": [
             {
               "icao": "SWA",
@@ -994,7 +994,7 @@
           "exit": "SLN",
           "destination": "KDEN",
           "altitude": 36000,
-          "waypoints": "WLDCT6 SLN J24 OATHE CLASH4",
+          "waypoints": "WLDCT6 SLN J24 OATHE CLASH5",
           "airlines": [
             {
               "icao": "SWA",
@@ -1030,7 +1030,7 @@
           "exit": "SGF",
           "destination": "KTPA",
           "altitude": 37000,
-          "waypoints": "RACER8 SGF MEM MGMRY ACORI MAATY4",
+          "waypoints": "RACER8 SGF MEM MGMRY ACORI MAATY6",
           "airlines": [
             {
               "icao": "SWA",
@@ -1114,7 +1114,7 @@
           "exit": "ARENZ",
           "destination": "KMDW",
           "altitude": 31000,
-          "waypoints": "ROYAL2 ARENZ IRK ENDEE6",
+          "waypoints": "ROYAL2 ARENZ IRK ENDEE8",
           "airlines": [
             {
               "icao": "SWA",
@@ -1138,7 +1138,7 @@
           "exit": "SGF",
           "destination": "KMIA",
           "altitude": 35000,
-          "waypoints": "RACER8 SGF MEMFS MGMRY ACORI FROGZ4",
+          "waypoints": "RACER8 SGF MEMFS MGMRY ACORI FROGZ5",
           "airlines": [
             {
               "icao": "AAL",

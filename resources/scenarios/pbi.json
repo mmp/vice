@@ -143,7 +143,7 @@
           ],
           "destination": "KCLT",
           "exit": "BLDOG",
-          "waypoints": "BLDOG MATLK Q87 ZERBO Q87 VIYAP CHECR STOCR5"
+          "waypoints": "BLDOG MATLK Q87 ZERBO Q87 VIYAP CHECR STOCR7"
         },
         {
           "airlines": [
@@ -923,7 +923,7 @@
           ],
           "destination": "KCLT",
           "exit": "VIYAP",
-          "waypoints": "VIYAP CHECR STOCR5"
+          "waypoints": "VIYAP CHECR STOCR7"
         },
         {
           "airlines": [

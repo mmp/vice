@@ -3002,7 +3002,7 @@
           ],
           "destination": "KMHT",
           "exit": "EBAKE",
-          "waypoints": "EBAKE WISMO POSTS PADDE SVM DKK PONCT ROZZE2"
+          "waypoints": "EBAKE WISMO POSTS PADDE SVM DKK PONCT ROZZE3"
         },
         {
           "airlines": [
@@ -4895,7 +4895,7 @@
           "altitude": 38000,
           "destination": "KOAK",
           "exit": "PEKUE",
-          "waypoints": "PEKUE OBENE OGALE LNK DVV J60 DBL J80 MLF KITTN KATTS TATOO MONOH OAKES2"
+          "waypoints": "PEKUE OBENE OGALE LNK DVV J60 DBL J80 MLF KITTN KATTS TATOO MONOH OAKES3"
         },
         {
           "airlines": [
@@ -4975,7 +4975,7 @@
           "altitude": 38000,
           "destination": "KLGB",
           "exit": "PEKUE",
-          "waypoints": "PEKUE ELYNA BACNN J18 GCK J96 CIM GUP J134 DRK HIMDU DSNEE5"
+          "waypoints": "PEKUE ELYNA BACNN J18 GCK J96 CIM GUP J134 DRK HIMDU DSNEE6"
         },
         {
           "airlines": [
@@ -4989,7 +4989,7 @@
           "altitude": 38000,
           "destination": "KDEN",
           "exit": "PEKUE",
-          "waypoints": "PEKUE OBENE NITWT OBH BRWRY LAWGR3"
+          "waypoints": "PEKUE OBENE NITWT OBH BRWRY LAWGR4"
         },
         {
           "airlines": [
@@ -5033,7 +5033,7 @@
           "altitude": 39000,
           "destination": "KDCA",
           "exit": "LEWKE",
-          "waypoints": "LEWKE GIJ OTENS ANEWA JERRI NUSMM BUCKO FRDMM5"
+          "waypoints": "LEWKE GIJ OTENS ANEWA JERRI NUSMM BUCKO FRDMM7"
         },
         {
           "airlines": [
@@ -5044,7 +5044,7 @@
           "altitude": 35000,
           "destination": "KFLL",
           "exit": "DENNT",
-          "waypoints": "DENNT DARCY DREGS DUMGE SCOTO SWAPP Q79 ZPLEN TEEKY3"
+          "waypoints": "DENNT DARCY DREGS DUMGE SCOTO SWAPP Q79 ZPLEN TEEKY4"
         },
         {
           "airlines": [
@@ -5055,7 +5055,7 @@
           "altitude": 29000,
           "destination": "KRSW",
           "exit": "EARND",
-          "waypoints": "EARND ELANR EMMLY ETAME EMEGE FLM J43 VXV THRSR HONID Q81 NICKI PLYER TYNEE2"
+          "waypoints": "EARND ELANR EMMLY ETAME EMEGE FLM J43 VXV THRSR HONID Q81 NICKI PLYER TYNEE4"
         },
         {
           "airlines": [
@@ -5066,7 +5066,7 @@
           "altitude": 37000,
           "destination": "KJAX",
           "exit": "DENNT",
-          "waypoints": "DENNT DARCY DREGS DUMGE SCOTO SWAPP THRSR DUCHY OHDEA1"
+          "waypoints": "DENNT DARCY DREGS DUMGE SCOTO SWAPP THRSR DUCHY OHDEA2"
         },
         {
           "airlines": [
@@ -5080,7 +5080,7 @@
           "altitude": 34000,
           "destination": "KMIA",
           "exit": "CMSKY",
-          "waypoints": "CMSKY CARYN CYBIL PVX HITMN ACORI FROGZ4"
+          "waypoints": "CMSKY CARYN CYBIL PVX HITMN ACORI FROGZ5"
         },
         {
           "airlines": [
@@ -5091,7 +5091,7 @@
           "altitude": 35000,
           "destination": "KMCO",
           "exit": "DENNT",
-          "waypoints": "DENNT DARCY DREGS DUMGE SCOTO SWAPP Q79 THRSR ZJAYX GRNCH4"
+          "waypoints": "DENNT DARCY DREGS DUMGE SCOTO SWAPP Q79 THRSR ZJAYX GRNCH5"
         },
         {
           "airlines": [
@@ -5102,7 +5102,7 @@
           "altitude": 35000,
           "destination": "KPGD",
           "exit": "EARND",
-          "waypoints": "EARND ELANR EMMLY ETAME EMEGE FLM J43 VXV WIGVO KYYLU LUBBR3"
+          "waypoints": "EARND ELANR EMMLY ETAME EMEGE FLM J43 VXV WIGVO KYYLU LUBBR4"
         },
         {
           "airlines": [
@@ -5116,7 +5116,7 @@
           "altitude": 29000,
           "destination": "KTPA",
           "exit": "EARND",
-          "waypoints": "EARND ELANR EMMLY ETAME EMEGE FLM J43 VXV WIGVO BAAMF DADES1"
+          "waypoints": "EARND ELANR EMMLY ETAME EMEGE FLM J43 VXV WIGVO BAAMF DADES2"
         },
         {
           "airlines": [
@@ -5127,7 +5127,7 @@
           "altitude": 35000,
           "destination": "KSRQ",
           "exit": "EARND",
-          "waypoints": "EARND ELANR EMMLY ETAME EMEGE FLM J43 VXV WIGVO KYYLU LUBBR3"
+          "waypoints": "EARND ELANR EMMLY ETAME EMEGE FLM J43 VXV WIGVO KYYLU LUBBR4"
         },
         {
           "airlines": [
@@ -5321,7 +5321,7 @@
           "altitude": 45000,
           "destination": "KBCT",
           "exit": "CYBIL",
-          "waypoints": "CYBIL PXV HITMN ACORI VUUDU1"
+          "waypoints": "CYBIL PXV HITMN ACORI VUUDU3"
         },
         {
           "airlines": [
@@ -5332,7 +5332,7 @@
           "altitude": 45000,
           "destination": "KFLL",
           "exit": "SCOTO",
-          "waypoints": "SCOTO SWAPP Q79 ZPLEN TEEKY3"
+          "waypoints": "SCOTO SWAPP Q79 ZPLEN TEEKY4"
         },
         {
           "airlines": [
@@ -5571,7 +5571,7 @@
           "altitude": 36000,
           "destination": "KFMY",
           "exit": "CMSKY",
-          "waypoints": "CMSKY CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE2"
+          "waypoints": "CMSKY CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE4"
         }
       ],
       "hold_for_release": true,
@@ -5674,7 +5674,7 @@
           "altitude": 36000,
           "destination": "KMSP",
           "exit": "MNOSO",
-          "waypoints": "MNOSO BLUEM4"
+          "waypoints": "MNOSO BLUEM5"
         },
         {
           "airlines": [
@@ -5707,7 +5707,7 @@
           "altitude": 36000,
           "destination": "KFMY",
           "exit": "CYBIL",
-          "waypoints": "CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE2"
+          "waypoints": "CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE4"
         }
       ],
       "exit_categories": {
@@ -5888,7 +5888,7 @@
           "altitude": 36000,
           "destination": "KMSP",
           "exit": "MNOSO",
-          "waypoints": "MNOSO BLUEM4"
+          "waypoints": "MNOSO BLUEM5"
         },
         {
           "airlines": [
@@ -5921,7 +5921,7 @@
           "altitude": 36000,
           "destination": "KFMY",
           "exit": "CYBIL",
-          "waypoints": "CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE2"
+          "waypoints": "CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE4"
         }
       ],
       "exit_categories": {
@@ -6108,7 +6108,7 @@
           "altitude": 36000,
           "destination": "KMSP",
           "exit": "MNOSO",
-          "waypoints": "MNOSO BLUEM4"
+          "waypoints": "MNOSO BLUEM5"
         },
         {
           "airlines": [
@@ -6141,7 +6141,7 @@
           "altitude": 36000,
           "destination": "KFMY",
           "exit": "CYBIL",
-          "waypoints": "CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE2"
+          "waypoints": "CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE4"
         }
       ],
       "exit_categories": {
@@ -6320,7 +6320,7 @@
           "altitude": 36000,
           "destination": "KMSP",
           "exit": "MNOSO",
-          "waypoints": "MNOSO BLUEM4"
+          "waypoints": "MNOSO BLUEM5"
         },
         {
           "airlines": [
@@ -6353,7 +6353,7 @@
           "altitude": 36000,
           "destination": "KFMY",
           "exit": "CYBIL",
-          "waypoints": "CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE2"
+          "waypoints": "CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE4"
         }
       ],
       "exit_categories": {

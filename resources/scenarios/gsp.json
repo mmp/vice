@@ -67,7 +67,7 @@
           ],
           "destination": "KCLT",
           "exit": "SOTHH",
-          "waypoints": "SOTHH BANKR BANKR4"
+          "waypoints": "SOTHH BANKR BANKR8"
         },
         {
           "airlines": [
@@ -78,7 +78,7 @@
           ],
           "destination": "KDFW",
           "exit": "HRS",
-          "waypoints": "HRS GQO MEM J66 LIT FEWWW BRDJE4"
+          "waypoints": "HRS GQO MEM J66 LIT FEWWW BRDJE5"
         },
         {
           "airlines": [
@@ -93,7 +93,7 @@
           ],
           "destination": "KATL",
           "exit": "DGESS",
-          "waypoints": "DGESS OZZZI1"
+          "waypoints": "DGESS OZZZI2"
         },
         {
           "airlines": [
@@ -145,7 +145,7 @@
           ],
           "destination": "KDCA",
           "exit": "DRIVN",
-          "waypoints": "DRIVN JOOLI Q56 KIWII WAVES CAPSS3"
+          "waypoints": "DRIVN JOOLI Q56 KIWII WAVES CAPSS4"
         },
         {
           "airlines": [

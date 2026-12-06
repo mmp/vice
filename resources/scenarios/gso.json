@@ -115,7 +115,7 @@
           ],
           "destination": "KMEM",
           "exit": "CARWN",
-          "waypoints": "CARWN SLOJO TASTY WOPNR COBOK DEBRL CSTAL2"
+          "waypoints": "CARWN SLOJO TASTY WOPNR COBOK DEBRL CSTAL3"
         },
         {
           "airlines": [
@@ -183,7 +183,7 @@
           ],
           "destination": "KATL",
           "exit": "CARWN",
-          "waypoints": "CARWN SLOJO TASTY WOPNR COBOK DEBRL CSTAL2"
+          "waypoints": "CARWN SLOJO TASTY WOPNR COBOK DEBRL CSTAL3"
         },
         {
           "airlines": [
@@ -236,7 +236,7 @@
           ],
           "destination": "KMIA",
           "exit": "CARWN",
-          "waypoints": "CARWN SLOJO TASTY WOPNR COBOK DEBRL CSTAL2"
+          "waypoints": "CARWN SLOJO TASTY WOPNR COBOK DEBRL CSTAL3"
         },
         {
           "airlines": [
@@ -246,7 +246,7 @@
           ],
           "destination": "KIAH",
           "exit": "CARWN",
-          "waypoints": "CARWN SLOJO TASTY WOPNR COBOK DEBRL CSTAL2"
+          "waypoints": "CARWN SLOJO TASTY WOPNR COBOK DEBRL CSTAL3"
         },
         {
           "airlines": [

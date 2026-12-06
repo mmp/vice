@@ -197,6 +197,7 @@ func TestCheckRouteRevisions(t *testing.T) {
 	db.DB = &db.StaticDatabase{
 		Airports: map[av.ICAOAirportCode]db.Airport{
 			"KXYZ": {SIDs: map[string]av.SID{"CLIMB5": {}}, STARs: map[string]av.STAR{"DSCND3": {}}},
+			"KABC": {STARs: map[string]av.STAR{"ARRVE4": {}}},
 		},
 	}
 	t.Cleanup(func() { db.DB = oldDB })
@@ -208,7 +209,9 @@ func TestCheckRouteRevisions(t *testing.T) {
 			},
 			Departures: []av.Departure{
 				{Destination: "KABC", WaypointsString: "CLIMB4 CLIMB J60 KD66Y"},
-				{Destination: "KABC", WaypointsString: "CLIMB5 CLIMB J60"},
+				{Destination: "KABC", WaypointsString: "CLIMB5 CLIMB J60 ARRVE3"},
+				{Destination: "KABC", WaypointsString: "CLIMB5 CLIMB J60 ARRVE4"},
+				{Destination: "KDEF", WaypointsString: "CLIMB5 CLIMB J60 ARRVE3"},
 			},
 		}},
 		InboundFlows: map[string]*av.InboundFlow{
@@ -222,7 +225,7 @@ func TestCheckRouteRevisions(t *testing.T) {
 	var e util.ErrorLogger
 	checkRouteRevisions(sg, &e)
 	errs := strings.Split(strings.TrimSpace(e.String()), "\n")
-	want := []string{"CLIMB4 isn't a SID", "CLIMB4 isn't a SID", "DSCND2 isn't a STAR"}
+	want := []string{"CLIMB4 isn't a SID", "CLIMB4 isn't a SID", "ARRVE3 isn't a STAR", "DSCND2 isn't a STAR"}
 	if len(errs) != len(want) {
 		t.Fatalf("got %d errors, want %d:\n%s", len(errs), len(want), e.String())
 	}

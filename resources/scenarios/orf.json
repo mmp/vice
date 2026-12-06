@@ -1401,7 +1401,7 @@
           "exit": "NUTIY",
           "destination": "KCLT",
           "altitude": 18000,
-          "waypoints": "NUTIY1 NUTIY COUPN CHSLY7",
+          "waypoints": "NUTIY1 NUTIY COUPN CHSLY9",
           "airlines": [
             {
               "icao": "AAL",
@@ -1695,7 +1695,7 @@
           "exit": "RDU",
           "destination": "KCLT",
           "altitude": 18000,
-          "waypoints": "NUTIY1 RDU LIB MAJIC4",
+          "waypoints": "NUTIY1 RDU LIB MAJIC1",
           "airlines": [
             {
               "icao": "AAL",
@@ -2059,7 +2059,7 @@
           "exit": "COUPN",
           "destination": "KCLT",
           "altitude": 20000,
-          "waypoints": "COUPN CHSLY7",
+          "waypoints": "COUPN CHSLY9",
           "airlines": [
             {
               "icao": "PDT",

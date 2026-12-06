@@ -62,7 +62,7 @@
           ],
           "destination": "KJAX",
           "exit": "EMI",
-          "waypoints": "VINNY EMI GVE Q75 SLOJO Q83 WURFL ESENT LUNNI1"
+          "waypoints": "VINNY EMI GVE Q75 SLOJO Q83 WURFL ESENT LUNNI2"
         },
         {
           "airlines": [
@@ -84,7 +84,7 @@
           ],
           "destination": "KPGD",
           "exit": "EMI",
-          "waypoints": "VINNY EMI EVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR3"
+          "waypoints": "VINNY EMI EVE Q75 SLOJO Q103 PUPYY KYYUU LUBBR4"
         },
         {
           "airlines": [
@@ -95,7 +95,7 @@
           ],
           "destination": "KSRQ",
           "exit": "EMI",
-          "waypoints": "VINNY EMI GVE Q75 SLOJO Q103 PUPPY KYYUU LUBBR3"
+          "waypoints": "VINNY EMI GVE Q75 SLOJO Q103 PUPPY KYYUU LUBBR4"
         },
         {
           "airlines": [
@@ -106,7 +106,7 @@
           ],
           "destination": "KPIE",
           "exit": "EMI",
-          "waypoints": "VINNY EMI GVE Q75 TUEFL BAAMF DADES1"
+          "waypoints": "VINNY EMI GVE Q75 TUEFL BAAMF DADES2"
         },
         {
           "airlines": [
@@ -127,7 +127,7 @@
           ],
           "destination": "KBNA",
           "exit": "HAR",
-          "waypoints": "HAR V377 HGR EYTEE J6 HVQ GROAT PASLY4"
+          "waypoints": "HAR V377 HGR EYTEE J6 HVQ GROAT PASLY5"
         },
         {
           "airlines": [
@@ -420,7 +420,7 @@
           ],
           "destination": "KSTP",
           "exit": "PSB",
-          "waypoints": "PSB J60 DJB J34 BAE AGUDE5"
+          "waypoints": "PSB J60 DJB J34 BAE AGUDE6"
         },
         {
           "airlines": [
@@ -430,7 +430,7 @@
           ],
           "destination": "KMIA",
           "exit": "GRAMO",
-          "waypoints": "GRAMO BAL SCOOB EARZZ SKARP Y313 HOAGG BNFSH2"
+          "waypoints": "GRAMO BAL SCOOB EARZZ SKARP Y313 HOAGG BNFSH3"
         }
       ],
       "exit_categories": {

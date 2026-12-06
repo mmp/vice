@@ -202,7 +202,7 @@
           "airlines": [{ "icao": "EDV" }, { "icao": "RPA" }],
           "altitude": [28000, 30000, 32000, 34000, 36000],
           "destination": "KCMH",
-          "waypoints": "ZIMMZ Q42 MIKYG Q480 AIR CLPRR3",
+          "waypoints": "ZIMMZ Q42 MIKYG Q480 AIR CLPRR4",
           "exit": "ZIMMZ"
         },
         {
@@ -1256,7 +1256,7 @@
           "airlines": [{ "icao": "RPA" }],
           "altitude": [28000, 30000, 32000, 34000],
           "destination": "KCMH",
-          "waypoints": "ZIMMZ Q42 MIKYG Q480 AIR CLPRR3",
+          "waypoints": "ZIMMZ Q42 MIKYG Q480 AIR CLPRR4",
           "exit": "ZIMMZ"
         },
         {
@@ -1537,7 +1537,7 @@
           "airlines": [{ "icao": "RPA" }],
           "altitude": [28000, 30000, 32000, 34000, 36000],
           "destination": "KCMH",
-          "waypoints": "RBV Q430 AIR CLPRR3",
+          "waypoints": "RBV Q430 AIR CLPRR4",
           "exit": "RBV"
         },
         {
@@ -1610,7 +1610,7 @@
           "airlines": [{ "icao": "JBU" }],
           "altitude": [32000, 34000, 36000],
           "destination": "KSRQ",
-          "waypoints": "RBV Q430 COPES Q75 SLOJO Q103 PUPYY KYYUU LUBBR3",
+          "waypoints": "RBV Q430 COPES Q75 SLOJO Q103 PUPYY KYYUU LUBBR4",
           "exit": "RBV"
         },
         {

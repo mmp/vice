@@ -293,7 +293,7 @@
           ],
           "destination": "KMSP",
           "exit": "BUFFR",
-          "waypoints": "BUFFR Q178 DJB J34 VIO KAMMA KKILR3"
+          "waypoints": "BUFFR Q178 DJB J34 VIO KAMMA KKILR4"
         },
         {
           "airlines": [
@@ -475,7 +475,7 @@
           ],
           "destination": "KDEN",
           "exit": "RAMAY",
-          "waypoints": "RAMAY Q72 HACKS J149 EMPTY BDF DSM OBH BRWRY LAWGR3",
+          "waypoints": "RAMAY Q72 HACKS J149 EMPTY BDF DSM OBH BRWRY LAWGR4",
           "scratchpad": "FXR"
         },
         {
@@ -511,7 +511,7 @@
           ],
           "destination": "KLAS",
           "exit": "OTTTO",
-          "waypoints": " OTTTO Q176 COLNS FLM J134 STL SLN PUB DVC TYEGR CHOWW3",
+          "waypoints": "OTTTO Q176 COLNS FLM J134 STL SLN PUB DVC TYEGR CHOWW4",
           "scratchpad": "FXO"
         },
         {
@@ -563,7 +563,7 @@
           ],
           "destination": "KMDW",
           "exit": "RAMAY",
-          "waypoints": "RAMAY Q72 HACKS J149 FWA PANGG5",
+          "waypoints": "RAMAY Q72 HACKS J149 FWA PANGG7",
           "scratchpad": "FXR"
         },
         {
@@ -594,7 +594,7 @@
           ],
           "destination": "KATL",
           "exit": "FLASK",
-          "waypoints": "FLASK OZZZI1",
+          "waypoints": "FLASK OZZZI2",
           "scratchpad": "TCL"
         },
         {
@@ -661,7 +661,7 @@
           ],
           "destination": "KMIA",
           "exit": "RRSIN",
-          "waypoints": "RRSIN GSO Q83 JEVED Q97 DEBRL CSTAL2",
+          "waypoints": "RRSIN GSO Q83 JEVED Q97 DEBRL CSTAL3",
           "scratchpad": "TJD"
         },
         {
@@ -675,7 +675,7 @@
           ],
           "destination": "KRDU",
           "exit": "COLIN",
-          "waypoints": "COLIN TAPPA HOUKY TAQLE2",
+          "waypoints": "COLIN TAPPA HOUKY TAQLE3",
           "scratchpad": "AME"
         },
         {
@@ -759,7 +759,7 @@
           ],
           "destination": "KMIA",
           "exit": "SCOOB",
-          "waypoints": "SCOOB EARZZ SKARP Y313 HOAGG BNFSH2",
+          "waypoints": "SCOOB EARZZ SKARP Y313 HOAGG BNFSH3",
           "scratchpad": "AME"
         },
         {
@@ -924,7 +924,7 @@
           ],
           "destination": "KIAH",
           "exit": "MAULS",
-          "waypoints": "MAULS Q40 AEX GESNR1",
+          "waypoints": "MAULS Q40 AEX GESNR2",
           "scratchpad": "TCL"
         },
         {
@@ -1132,7 +1132,7 @@
           ],
           "destination": "KMSP",
           "exit": "MCRAY",
-          "waypoints": "MCRAY Q178 LEJOY DJB J34 VIO KAMMA KKILR3",
+          "waypoints": "MCRAY Q178 LEJOY DJB J34 VIO KAMMA KKILR4",
           "scratchpad": "L78"
         },
         {

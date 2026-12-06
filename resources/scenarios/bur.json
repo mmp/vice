@@ -360,7 +360,7 @@
           "destination": "KDEN",
           "exit": "BEALE",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -381,7 +381,7 @@
           "destination": "KDEN",
           "exit": "BEALE",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -469,7 +469,7 @@
           "destination": "KOAK",
           "exit": "COREZ",
           "scratchpad": "WDY",
-          "waypoints": "WNNDY3 COREZ RGOOD EMZOH3"
+          "waypoints": "WNNDY3 COREZ RGOOD EMZOH4"
         }
       ],
       "tower_list": 1,
@@ -565,7 +565,7 @@
           "destination": "KMDW",
           "exit": "LAS",
           "scratchpad": "NVY",
-          "waypoints": "LAS J146 DVC FLOOD KD51W OATHE KK57C STJ IRK ENDEE6"
+          "waypoints": "LAS J146 DVC FLOOD KD51W OATHE KK57C STJ IRK ENDEE8"
         },
         {
           "airlines": [
@@ -589,7 +589,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "NVY",
-          "waypoints": "LAS J146 DICEE BUMMP SSKII3"
+          "waypoints": "LAS J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -2734,7 +2734,7 @@
           ],
           "destination": "KLAS",
           "exit": "VNY",
-          "waypoints": "VNY PMD MISEN RNDRZ2"
+          "waypoints": "VNY PMD MISEN RNDRZ4"
         },
         {
           "airlines": [

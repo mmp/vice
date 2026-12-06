@@ -554,7 +554,7 @@
           ],
           "destination": "KMIA",
           "exit": "GENDE",
-          "waypoints": "FLAME5 GENDE ACORI FROGZ4"
+          "waypoints": "FLAME5 GENDE ACORI FROGZ5"
         },
         {
           "airlines": [
@@ -691,7 +691,7 @@
           ],
           "destination": "KMSP",
           "exit": "NAKIY",
-          "waypoints": "PARDN5 NAKIY DENNI ENL IOW MNOSO BLUEM4"
+          "waypoints": "PARDN5 NAKIY DENNI ENL IOW MNOSO BLUEM5"
         },
         {
           "airlines": [

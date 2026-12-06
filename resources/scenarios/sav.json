@@ -82,7 +82,7 @@
           ],
           "destination": "KJFK",
           "exit": "JROSS",
-          "waypoints": "JROSS JOHAR Q109 DFENC SAWED Q108 SIE CAMRN4"
+          "waypoints": "JROSS JOHAR Q109 DFENC SAWED Q108 SIE CAMRN5"
         },
         {
           "airlines": [
@@ -180,7 +180,7 @@
           ],
           "destination": "KDCA",
           "exit": "JROSS",
-          "waypoints": "JROSS Q87 RAYVO Q113 AARNN WAVES CAPSS3"
+          "waypoints": "JROSS Q87 RAYVO Q113 AARNN WAVES CAPSS4"
         },
         {
           "airlines": [
@@ -267,7 +267,7 @@
           ],
           "destination": "KCVG",
           "exit": "SMALZ",
-          "waypoints": "SMALZ IRQ VXV JAKIE6"
+          "waypoints": "SMALZ IRQ VXV JAKIE7"
         },
         {
           "airlines": [
@@ -291,7 +291,7 @@
           ],
           "destination": "KMSP",
           "exit": "SMALZ",
-          "waypoints": "SMALZ IRQ SOT FLM RID GIJ KAMMA KKILR3"
+          "waypoints": "SMALZ IRQ SOT FLM RID GIJ KAMMA KKILR4"
         },
         {
           "airlines": [
@@ -321,7 +321,7 @@
           ],
           "destination": "KLCK",
           "exit": "SMALZ",
-          "waypoints": "SMALZ IRQ SPA J85 NEALS MCGNS SCRLT2"
+          "waypoints": "SMALZ IRQ SPA J85 NEALS MCGNS SCRLT3"
         },
         {
           "airlines": [
@@ -419,7 +419,7 @@
           ],
           "destination": "KDCA",
           "exit": "JROSS",
-          "waypoints": "JROSS CEELY Q113 AARNN WAVES CAPSS3"
+          "waypoints": "JROSS CEELY Q113 AARNN WAVES CAPSS4"
         },
         {
           "airlines": [

@@ -267,7 +267,7 @@
           "exit": "GREAS",
           "destination": "KDEN",
           "altitude": 38000,
-          "waypoints": "GREAS JAYEX MCW RAP MBW HIPEE FLATI4",
+          "waypoints": "GREAS JAYEX MCW RAP MBW HIPEE FLATI5",
           "airlines": [
             {
               "icao": "SWA",
@@ -315,7 +315,7 @@
           "exit": "GREAS",
           "destination": "KLAS",
           "altitude": 38000,
-          "waypoints": "GREAS JAYEX IRK J96 SLN KD48Y RSK J64 TBC HAHAA RKSTR3",
+          "waypoints": "GREAS JAYEX IRK J96 SLN KD48Y RSK J64 TBC HAHAA RKSTR4",
           "airlines": [
             {
               "icao": "SWA",
@@ -351,7 +351,7 @@
           "exit": "HAWKN",
           "destination": "KMSP",
           "altitude": 34000,
-          "waypoints": "HAWKN ROBBY KBULL KKILR3",
+          "waypoints": "HAWKN ROBBY KBULL KKILR4",
           "airlines": [
             {
               "icao": "DAL",

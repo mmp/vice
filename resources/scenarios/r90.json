@@ -567,7 +567,7 @@
           ],
           "destination": "KLAS",
           "exit": "LNK",
-          "waypoints": "LNK J146 DICEE TYEGR CHOWW2"
+          "waypoints": "LNK J146 DICEE TYEGR CHOWW4"
         },
         {
           "airlines": [
@@ -625,7 +625,7 @@
           ],
           "destination": "KCLT",
           "exit": "LMN",
-          "waypoints": "LMN IRK J151 STL J45 BNA TAZZA FILPZ3"
+          "waypoints": "LMN IRK J151 STL J45 BNA TAZZA FILPZ7"
         },
         {
           "airlines": [
@@ -661,7 +661,7 @@
           ],
           "destination": "KMDW",
           "exit": "JALAP",
-          "waypoints": "JALAP ENDEE6"
+          "waypoints": "JALAP ENDEE8"
         },
         {
           "airlines": [
@@ -684,7 +684,7 @@
           ],
           "destination": "KHOU",
           "exit": "EMP",
-          "waypoints": "OVR EMP CVE ELLVR NNEAL KIDDZ4"
+          "waypoints": "OVR EMP CVE ELLVR NNEAL KIDDZ5"
         },
         {
           "airlines": [
@@ -703,7 +703,7 @@
           ],
           "destination": "KDEN",
           "exit": "OBH",
-          "waypoints": "OBH BRWRY LAWGR3"
+          "waypoints": "OBH BRWRY LAWGR4"
         },
         {
           "airlines": [
@@ -735,7 +735,7 @@
           ],
           "destination": "KMSP",
           "exit": "ROKKK",
-          "waypoints": "ROKKK NITZR3"
+          "waypoints": "ROKKK NITZR4"
         },
         {
           "airlines": [
@@ -748,7 +748,7 @@
           ],
           "destination": "KDCA",
           "exit": "DSM",
-          "waypoints": "DSM JOT J30 BUCKO FRDMM5"
+          "waypoints": "DSM JOT J30 BUCKO FRDMM7"
         },
         {
           "airlines": [
@@ -918,7 +918,7 @@
           ],
           "destination": "KDEN",
           "exit": "DRABS",
-          "waypoints": "DRABS BRWRY LAWGR3"
+          "waypoints": "DRABS BRWRY LAWGR4"
         },
         {
           "airlines": [

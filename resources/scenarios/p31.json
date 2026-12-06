@@ -98,7 +98,7 @@
           "exit": "TCATE",
           "destination": "KHOU",
           "altitude": 39000,
-          "waypoints": "FRITR3 TCATE IPL J2 ELP J2 FST LLO KIDDZ4",
+          "waypoints": "FRITR3 TCATE IPL J2 ELP J2 FST LLO KIDDZ5",
           "airlines": [
             {
               "icao": "SWA",
@@ -110,7 +110,7 @@
           "exit": "SJI",
           "destination": "KDFW",
           "altitude": 34000,
-          "waypoints": "SJI AEX PNUTS BEREE2",
+          "waypoints": "SJI AEX PNUTS BEREE3",
           "airlines": [
             {
               "icao": "AAL",
@@ -122,7 +122,7 @@
           "exit": "PENSI",
           "destination": "KDFW",
           "altitude": 38000,
-          "waypoints": "PENSI LOXLY SJI AEX PNUTS BEREE2",
+          "waypoints": "PENSI LOXLY SJI AEX PNUTS BEREE3",
           "airlines": [
             {
               "icao": "NKS",
@@ -170,7 +170,7 @@
           "exit": "CEW",
           "destination": "KATL",
           "altitude": 29000,
-          "waypoints": "CEW ENNTT HOBTT2",
+          "waypoints": "CEW ENNTT HOBTT3",
           "airlines": [
             {
               "icao": "DAL",
@@ -194,7 +194,7 @@
           "exit": "PENCL",
           "destination": "KBNA",
           "altitude": 28000,
-          "waypoints": "PENCL2 PENCL JAGIR SWFFT2",
+          "waypoints": "PENCL2 PENCL JAGIR SWFFT3",
           "airlines": [
             {
               "icao": "SWA",
@@ -230,7 +230,7 @@
           "exit": "CEW",
           "destination": "KDCA",
           "altitude": 29000,
-          "waypoints": "CEW MGM KELLN Q56 KIWII WAVES CAPSS3",
+          "waypoints": "CEW MGM KELLN Q56 KIWII WAVES CAPSS4",
           "airlines": [
             {
               "icao": "JIA",
@@ -242,7 +242,7 @@
           "exit": "CEW",
           "destination": "KATL",
           "altitude": 29000,
-          "waypoints": "CEW ENNTT HOBTT2",
+          "waypoints": "CEW ENNTT HOBTT3",
           "airlines": [
             {
               "icao": "DAL",
@@ -266,7 +266,7 @@
           "exit": "PENSI",
           "destination": "KDFW",
           "altitude": 34000,
-          "waypoints": "PENSI V198 LOXLY SJI AEX PNUTS BEREE2",
+          "waypoints": "PENSI V198 LOXLY SJI AEX PNUTS BEREE3",
           "airlines": [
             {
               "icao": "JIA",
@@ -278,7 +278,7 @@
           "exit": "CEW",
           "destination": "KDCA",
           "altitude": 35000,
-          "waypoints": "CEW MAI AMG RAYVO Q113 AARNN WAVES CAPSS3",
+          "waypoints": "CEW MAI AMG RAYVO Q113 AARNN WAVES CAPSS4",
           "airlines": [
             {
               "icao": "JIA",
@@ -290,7 +290,7 @@
           "exit": "BDOCK",
           "destination": "KBWI",
           "altitude": 35000,
-          "waypoints": "MAREO1 BDOCK APE NUSMM ANTHM3",
+          "waypoints": "MAREO1 BDOCK APE NUSMM ANTHM5",
           "airlines": [
             {
               "icao": "SWA",
@@ -302,7 +302,7 @@
           "exit": "CEW",
           "destination": "KMIA",
           "altitude": 31000,
-          "waypoints": "CEW J2 DEFUN FROGZ4",
+          "waypoints": "CEW J2 DEFUN FROGZ5",
           "airlines": [
             {
               "icao": "ENY",
@@ -314,7 +314,7 @@
           "exit": "CEW",
           "destination": "KATL",
           "altitude": 29000,
-          "waypoints": "CEW ENNTT HOBTT2",
+          "waypoints": "CEW ENNTT HOBTT3",
           "airlines": [
             {
               "icao": "DAL",
@@ -338,7 +338,7 @@
           "exit": "PENSI",
           "destination": "KDFW",
           "altitude": 34000,
-          "waypoints": "PENSI V198 LOXLY SJI AEX PNUTS BEREE2",
+          "waypoints": "PENSI V198 LOXLY SJI AEX PNUTS BEREE3",
           "airlines": [
             {
               "icao": "JIA",
@@ -350,7 +350,7 @@
           "exit": "CEW",
           "destination": "KATL",
           "altitude": 29000,
-          "waypoints": "CEW ENNTT HOBTT2",
+          "waypoints": "CEW ENNTT HOBTT3",
           "airlines": [
             {
               "icao": "DAL",
@@ -362,7 +362,7 @@
           "exit": "CEW",
           "destination": "KCVG",
           "altitude": 37000,
-          "waypoints": "CEW GONDR ARTUR JAKIE6",
+          "waypoints": "CEW GONDR ARTUR JAKIE7",
           "airlines": [
             {
               "icao": "FFT",
@@ -374,7 +374,7 @@
           "exit": "BRATT",
           "destination": "KBNA",
           "altitude": 32000,
-          "waypoints": "BRATT MEI IGB HRTUN CHSNE2",
+          "waypoints": "BRATT MEI IGB HRTUN CHSNE3",
           "airlines": [
             {
               "icao": "SWA",
@@ -410,7 +410,7 @@
           "exit": "CEW",
           "destination": "KATL",
           "altitude": 27000,
-          "waypoints": "CEW ENNTT GNDLF2",
+          "waypoints": "CEW ENNTT GNDLF3",
           "airlines": [
             {
               "icao": "DAL",
@@ -422,7 +422,7 @@
           "exit": "JAYDI",
           "destination": "KMIA",
           "altitude": 35000,
-          "waypoints": "JAYDI NICKI Q81 ENDEW SRQ RSW MARCI FROGZ4",
+          "waypoints": "JAYDI NICKI Q81 ENDEW SRQ RSW MARCI FROGZ5",
           "airlines": [
             {
               "icao": "ENY",
@@ -434,7 +434,7 @@
           "exit": "CEW",
           "destination": "KATL",
           "altitude": 29000,
-          "waypoints": "CEW ENNTT HOBTT2",
+          "waypoints": "CEW ENNTT HOBTT3",
           "airlines": [
             {
               "icao": "DAL",
@@ -470,7 +470,7 @@
           "exit": "JAYDI",
           "destination": "KMIA",
           "altitude": 35000,
-          "waypoints": "JAYDI NICKI Q81 ENDEW SRQ RSW MARCI FROGZ4",
+          "waypoints": "JAYDI NICKI Q81 ENDEW SRQ RSW MARCI FROGZ5",
           "airlines": [
             {
               "icao": "ENY",
@@ -494,7 +494,7 @@
           "exit": "SJI",
           "destination": "KDFW",
           "altitude": 24000,
-          "waypoints": "SJI AEX PNUTS BEREE2",
+          "waypoints": "SJI AEX PNUTS BEREE3",
           "airlines": [
             {
               "icao": "AAL",
@@ -542,7 +542,7 @@
           "exit": "PENSI",
           "destination": "KDFW",
           "altitude": 38000,
-          "waypoints": "PENSI LOXLY SJI AEX PNUTS BEREE2",
+          "waypoints": "PENSI LOXLY SJI AEX PNUTS BEREE3",
           "airlines": [
             {
               "icao": "NKS",
@@ -578,7 +578,7 @@
           "exit": "CEW",
           "destination": "KATL",
           "altitude": 29000,
-          "waypoints": "CEW ENNTT HOBTT2",
+          "waypoints": "CEW ENNTT HOBTT3",
           "airlines": [
             {
               "icao": "DAL",

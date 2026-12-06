@@ -3798,7 +3798,7 @@
         {
           "exit": "CRIED",
           "destination": "KDFW",
-          "waypoints": "BLTWY7 CRIED BEREE2",
+          "waypoints": "BLTWY7 CRIED BEREE3",
           "airlines": [
             {
               "icao": "ENY"
@@ -3885,7 +3885,7 @@
         {
           "exit": "DPATY",
           "destination": "KBWI",
-          "waypoints": "STRYA8 DPATY KM21M DAREE LUMAY Q58 PEETT THHMP RAVNN8",
+          "waypoints": "STRYA8 DPATY KM21M DAREE LUMAY Q58 PEETT THHMP RAVNN9",
           "airlines": [
             {
               "icao": "SWA"
@@ -4101,7 +4101,7 @@
         {
           "exit": "LLA",
           "destination": "KMCO",
-          "waypoints": "ELOCO6 LLA LEV Y280 CHRGE PRICY4",
+          "waypoints": "ELOCO6 LLA LEV Y280 CHRGE PRICY5",
           "airlines": [
             {
               "icao": "SWA"
@@ -4130,7 +4130,7 @@
         {
           "exit": "LLA",
           "destination": "KFLL",
-          "waypoints": "ELOCO6 LLA LEV Y290 BLVNS Y290 OCHHO VNECK TEEKY3",
+          "waypoints": "ELOCO6 LLA LEV Y290 BLVNS Y290 OCHHO VNECK TEEKY4",
           "airlines": [
             {
               "icao": "SWA"
@@ -5541,7 +5541,7 @@
           "exit": "CRGER",
           "destination": "KSNA",
           "altitude": 32000,
-          "waypoints": "BNDTO6 CRGER EWM Q2 ITUCO BXK EMLLD DSNEE5",
+          "waypoints": "BNDTO6 CRGER EWM Q2 ITUCO BXK EMLLD DSNEE6",
           "airlines": [
             {
               "icao": "UAL",
@@ -5553,7 +5553,7 @@
           "exit": "GUSTI",
           "destination": "KJAX",
           "altitude": 29000,
-          "waypoints": "GUMBY3 GUSTI AWDAD SJI J2 DEFUN CABLO CAPPS MARQO2",
+          "waypoints": "GUMBY3 GUSTI AWDAD SJI J2 DEFUN CABLO CAPPS MARQO3",
           "airlines": [
             {
               "icao": "UAL",
@@ -5565,7 +5565,7 @@
           "exit": "SPINY",
           "destination": "KJAX",
           "altitude": 29000,
-          "waypoints": "MMUGS4 SPINY AWDAD SJI J2 DEFUN CABLO CAPPS MARQO2",
+          "waypoints": "MMUGS4 SPINY AWDAD SJI J2 DEFUN CABLO CAPPS MARQO3",
           "airlines": [
             {
               "icao": "UAL",
@@ -5612,7 +5612,7 @@
           "exit": "LLA",
           "destination": "KMCO",
           "altitude": 35000,
-          "waypoints": "GUMBY3 LLA LEV Y280 CHRGE PRICY3",
+          "waypoints": "GUMBY3 LLA LEV Y280 CHRGE PRICY5",
           "airlines": [
             {
               "icao": "UAL",
@@ -5624,7 +5624,7 @@
           "exit": "SBI",
           "destination": "KMCO",
           "altitude": 35000,
-          "waypoints": "MMUGS4 SBI LEV Y280 CHRGE PRICY3",
+          "waypoints": "MMUGS4 SBI LEV Y280 CHRGE PRICY5",
           "airlines": [
             {
               "icao": "UAL",
@@ -5648,7 +5648,7 @@
           "exit": "WAILN",
           "destination": "KSAT",
           "altitude": 22000,
-          "waypoints": "BNDTO6 WAILN QERVO1",
+          "waypoints": "BNDTO6 WAILN QERVO3",
           "airlines": [
             {
               "icao": "UAL",
@@ -5660,7 +5660,7 @@
           "exit": "WEEED",
           "destination": "KSAT",
           "altitude": 22000,
-          "waypoints": "PITZZ5 WEEED WAILN QERVO1",
+          "waypoints": "PITZZ5 WEEED WAILN QERVO3",
           "airlines": [
             {
               "icao": "UAL",
@@ -5672,7 +5672,7 @@
           "exit": "LLA",
           "destination": "KFLL",
           "altitude": 33000,
-          "waypoints": "GUMBY3 LLA LEV Y290 OCHHO VNECK TEEKY3",
+          "waypoints": "GUMBY3 LLA LEV Y290 OCHHO VNECK TEEKY4",
           "airlines": [
             {
               "icao": "UAL",
@@ -5684,7 +5684,7 @@
           "exit": "SBI",
           "destination": "KFLL",
           "altitude": 33000,
-          "waypoints": "MMUGS4 SBI LEV Y290 OCHHO VNECK TEEKY3",
+          "waypoints": "MMUGS4 SBI LEV Y290 OCHHO VNECK TEEKY4",
           "airlines": [
             {
               "icao": "UAL",
@@ -5696,7 +5696,7 @@
           "exit": "LCH",
           "destination": "KATL",
           "altitude": 35000,
-          "waypoints": "GUMBY3 LCH COOUP HOBTT2",
+          "waypoints": "GUMBY3 LCH COOUP HOBTT3",
           "airlines": [
             {
               "icao": "DAL",
@@ -5708,7 +5708,7 @@
           "exit": "BLING",
           "destination": "KATL",
           "altitude": 35000,
-          "waypoints": "MMUGS4 BLING COOUP HOBTT2",
+          "waypoints": "MMUGS4 BLING COOUP HOBTT3",
           "airlines": [
             {
               "icao": "DAL",
@@ -5780,7 +5780,7 @@
           "exit": "DOLEY",
           "destination": "KDEN",
           "altitude": 40000,
-          "waypoints": "STYCK8 DOLEY ADM ROLLS KK36A HALEN NIIXX3",
+          "waypoints": "STYCK8 DOLEY ADM ROLLS KK36A HALEN NIIXX4",
           "airlines": [
             {
               "icao": "SWA",

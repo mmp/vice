@@ -1029,7 +1029,7 @@
           ],
           "destination": "KDEN",
           "exit": "YOOPR",
-          "waypoints": "YOOPR SHNPS TBARR3"
+          "waypoints": "YOOPR SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -1046,7 +1046,7 @@
           ],
           "destination": "KLAS",
           "exit": "RRSTA",
-          "waypoints": "RRSTA ELLDA RKSTR3"
+          "waypoints": "RRSTA ELLDA RKSTR4"
         },
         {
           "airlines": [
@@ -1084,7 +1084,7 @@
           ],
           "destination": "KSLC",
           "exit": "CARTL",
-          "waypoints": "CARTL GCN BCE QWENN5"
+          "waypoints": "CARTL GCN BCE QWENN7"
         },
         {
           "airlines": [
@@ -1205,7 +1205,7 @@
           ],
           "destination": "KMSP",
           "exit": "ABQ",
-          "waypoints": "ABQ CIM LAA GLD ONL FSD SSWAN TORGY3"
+          "waypoints": "ABQ CIM LAA GLD ONL FSD SSWAN TORGY4"
         },
         {
           "airlines": [
@@ -1222,7 +1222,7 @@
           ],
           "destination": "KSNA",
           "exit": "HRRBR",
-          "waypoints": "HRRBR EMLLD DSNEE5"
+          "waypoints": "HRRBR EMLLD DSNEE6"
         },
         {
           "airlines": [
@@ -1257,7 +1257,7 @@
           ],
           "destination": "KATL",
           "exit": "MAXXO",
-          "waypoints": "MAXXO IRW MEMFS HUTCC KNSAW RUSSA GLAVN1"
+          "waypoints": "MAXXO IRW MEMFS HUTCC KNSAW RUSSA GLAVN2"
         },
         {
           "airlines": [
@@ -1302,7 +1302,7 @@
           ],
           "destination": "KCLT",
           "exit": "MAXXO",
-          "waypoints": "MAXXO IRW FSM ARG TAZZA FILPZ3"
+          "waypoints": "MAXXO IRW FSM ARG TAZZA FILPZ7"
         },
         {
           "airlines": [
@@ -1316,7 +1316,7 @@
           ],
           "destination": "KAUS",
           "exit": "PHASE",
-          "waypoints": "PHASE ELP J183 FUSCO DILLO LAIKS3"
+          "waypoints": "PHASE ELP J183 FUSCO DILLO LAIKS4"
         },
         {
           "airlines": [
@@ -2118,7 +2118,7 @@
           ],
           "destination": "KPVU",
           "exit": "GCN",
-          "waypoints": "GCN BCE J11 NEEBO TAYTR2"
+          "waypoints": "GCN BCE J11 NEEBO TAYTR4"
         },
         {
           "airlines": [
@@ -2128,7 +2128,7 @@
           ],
           "destination": "KBLI",
           "exit": "RRSTA",
-          "waypoints": "RRSTA DOVEE Q15 SHUFL Q15 LOMIA FMG J5 SEA PAE MADEE5"
+          "waypoints": "RRSTA DOVEE Q15 SHUFL Q15 LOMIA FMG J5 SEA PAE MADEE7"
         },
         {
           "airlines": [
@@ -2171,7 +2171,7 @@
           ],
           "destination": "KSAT",
           "exit": "PHASE",
-          "waypoints": "PHASE ELP FST MOPPP DNKIN1"
+          "waypoints": "PHASE ELP FST MOPPP DNKIN2"
         },
         {
           "airlines": [

@@ -204,7 +204,7 @@
           ],
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "destination": "KCLT",
-          "waypoints": "BIGGY Q75 GVE AIROW CHSLY7",
+          "waypoints": "BIGGY Q75 GVE AIROW CHSLY9",
           "exit": "BIGGY"
         },
         {
@@ -337,7 +337,7 @@
           "airlines": [{ "icao": "EDV" }, { "icao": "RPA" }],
           "altitude": [28000, 30000, 32000, 34000, 36000],
           "destination": "KCMH",
-          "waypoints": "ZIMMZ Q42 MIKYG Q480 AIR CLPRR3",
+          "waypoints": "ZIMMZ Q42 MIKYG Q480 AIR CLPRR4",
           "exit": "ZIMMZ"
         },
         {
@@ -1622,7 +1622,7 @@
           "airlines": [{ "icao": "RPA" }],
           "altitude": [28000, 30000, 32000, 34000],
           "destination": "KCMH",
-          "waypoints": "ZIMMZ Q42 MIKYG Q480 AIR CLPRR3",
+          "waypoints": "ZIMMZ Q42 MIKYG Q480 AIR CLPRR4",
           "exit": "ZIMMZ"
         },
         {
@@ -2060,7 +2060,7 @@
           "airlines": [{ "icao": "AAL", "types": ["A319", "B738", "B38M"] }, { "icao": "EDV" }],
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "destination": "KCLT",
-          "waypoints": "RBV Q430 COPES Q75 GVE AIROW CHSLY7",
+          "waypoints": "RBV Q430 COPES Q75 GVE AIROW CHSLY9",
           "exit": "RBV"
         },
         {
@@ -2130,7 +2130,7 @@
           "airlines": [{ "icao": "RPA" }],
           "altitude": [28000, 30000, 32000, 34000, 36000],
           "destination": "KCMH",
-          "waypoints": "RBV Q430 AIR CLPRR3",
+          "waypoints": "RBV Q430 AIR CLPRR4",
           "exit": "RBV"
         },
         {
@@ -2203,7 +2203,7 @@
           "airlines": [{ "icao": "JBU" }],
           "altitude": [32000, 34000, 36000],
           "destination": "KSRQ",
-          "waypoints": "RBV Q430 COPES Q75 SLOJO Q103 PUPYY KYYUU LUBBR3",
+          "waypoints": "RBV Q430 COPES Q75 SLOJO Q103 PUPYY KYYUU LUBBR4",
           "exit": "RBV"
         },
         {
@@ -2743,7 +2743,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 38000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "AAL",
@@ -2803,7 +2803,7 @@
           "exit": "MXE",
           "destination": "KBNA",
           "altitude": 32000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY4",
+          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY5",
           "airlines": [
             {
               "icao": "AAL",
@@ -2827,7 +2827,7 @@
           "exit": "MXE",
           "destination": "KCVG",
           "altitude": 36000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 COLNS GAVNN7",
+          "waypoints": "MXE PENSY J110 FLIRT J6 COLNS GAVNN8",
           "airlines": [
             {
               "icao": "PDT",
@@ -2851,7 +2851,7 @@
           "exit": "MXE",
           "destination": "KMIA",
           "altitude": 40000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ J85 SPA ALLMA BULZI Q81 ENDEW BROMO FROGZ4",
+          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ J85 SPA ALLMA BULZI Q81 ENDEW BROMO FROGZ5",
           "airlines": [
             {
               "icao": "AAL",
@@ -2887,7 +2887,7 @@
           "exit": "MXE",
           "destination": "KMIA",
           "altitude": 36000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ J85 SPA ALLMA BULZI Q81 ENDEW BROMO FROGZ4",
+          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ J85 SPA ALLMA BULZI Q81 ENDEW BROMO FROGZ5",
           "airlines": [
             {
               "icao": "NKS",
@@ -2911,7 +2911,7 @@
           "exit": "MXE",
           "destination": "KBNA",
           "altitude": 32000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY4",
+          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY5",
           "airlines": [
             {
               "icao": "AAL",
@@ -2923,7 +2923,7 @@
           "exit": "MXE",
           "destination": "KBNA",
           "altitude": 32000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 MRB J6 HVQ Q68 YOCKY GROAT PASLY4",
+          "waypoints": "MXE PENSY J110 FLIRT J6 MRB J6 HVQ Q68 YOCKY GROAT PASLY5",
           "airlines": [
             {
               "icao": "NKS",
@@ -2995,7 +2995,7 @@
           "exit": "STOEN",
           "destination": "KMIA",
           "altitude": 40000,
-          "waypoints": "STOEN Q75 TEEEM BULZI Q81 ENDEW BROMO FROGZ4",
+          "waypoints": "STOEN Q75 TEEEM BULZI Q81 ENDEW BROMO FROGZ5",
           "airlines": [
             {
               "icao": "AAL",
@@ -3019,7 +3019,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 36000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "AAL",
@@ -3067,7 +3067,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 36000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -3103,7 +3103,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 36000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "NKS",
@@ -3127,7 +3127,7 @@
           "exit": "STOEN",
           "destination": "KMIA",
           "altitude": 34000,
-          "waypoints": "STOEN REEFI EMI J48 CSN FANPO Q40 MAULS FEEDS THRSR HONID FROGZ4",
+          "waypoints": "STOEN REEFI EMI J48 CSN FANPO Q40 MAULS FEEDS THRSR HONID FROGZ5",
           "airlines": [
             {
               "icao": "AAL",
@@ -3139,7 +3139,7 @@
           "exit": "STOEN",
           "destination": "KFLL",
           "altitude": 34000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK GOWBE BURGG ENEME TEEKY3",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK GOWBE BURGG ENEME TEEKY4",
           "airlines": [
             {
               "icao": "AAL",
@@ -3163,7 +3163,7 @@
           "exit": "MXE",
           "destination": "KLAS",
           "altitude": 36000,
-          "waypoints": "MXE PENSY J110 AIR J80 SPI KK57C KD54W HBU GGAPP CHOWW3",
+          "waypoints": "MXE PENSY J110 AIR J80 SPI KK57C KD54W HBU GGAPP CHOWW4",
           "airlines": [
             {
               "icao": "NKS",
@@ -3175,7 +3175,7 @@
           "exit": "MXE",
           "destination": "KBNA",
           "altitude": 30000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY4",
+          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY5",
           "airlines": [
             {
               "icao": "FFT",
@@ -3259,7 +3259,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 36000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -3283,7 +3283,7 @@
           "exit": "MXE",
           "destination": "KBNA",
           "altitude": 36000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY4",
+          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY5",
           "airlines": [
             {
               "icao": "AAL",
@@ -3415,7 +3415,7 @@
           "exit": "MXE",
           "destination": "KLAS",
           "altitude": 34000,
-          "waypoints": "MXE PENSY J110 AIR SPI KD54A SELLS J24 HGO KD48S TYEGR CHOWW3",
+          "waypoints": "MXE PENSY J110 AIR SPI KD54A SELLS J24 HGO KD48S TYEGR CHOWW4",
           "airlines": [
             {
               "icao": "AAL",
@@ -3499,7 +3499,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 34000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "JIA",
@@ -3511,7 +3511,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 36000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -3535,7 +3535,7 @@
           "exit": "MXE",
           "destination": "KBNA",
           "altitude": 36000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY4",
+          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY5",
           "airlines": [
             {
               "icao": "AAL",
@@ -3607,7 +3607,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 28000,
-          "waypoints": "STOEN REEFI EMI MRB MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI MRB MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "JIA",
@@ -3667,7 +3667,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 36000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -3739,7 +3739,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 36000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -3751,7 +3751,7 @@
           "exit": "MXE",
           "destination": "KBNA",
           "altitude": 38000,
-          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY4",
+          "waypoints": "MXE PENSY J110 FLIRT J6 HVQ Q68 YOCKY GROAT PASLY5",
           "airlines": [
             {
               "icao": "SWA",
@@ -4135,7 +4135,7 @@
           "exit": "STOEN",
           "destination": "KATL",
           "altitude": 38000,
-          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI1",
+          "waypoints": "STOEN REEFI EMI J48 MOL FLASK OZZZI2",
           "airlines": [
             {
               "icao": "AAL",

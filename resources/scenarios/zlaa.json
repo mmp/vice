@@ -769,7 +769,7 @@
           ],
           "destination": "KOAK",
           "exit": "COREZ",
-          "waypoints": "LADYJ4 COREZ RGOOD EMZOH3"
+          "waypoints": "LADYJ4 COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -780,7 +780,7 @@
           ],
           "destination": "KOAK",
           "exit": "COREZ",
-          "waypoints": "LADYJ4 COREZ RGOOD EMZOH3"
+          "waypoints": "LADYJ4 COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -791,7 +791,7 @@
           ],
           "destination": "KDEN",
           "exit": "LAS",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -801,7 +801,7 @@
           ],
           "destination": "KDEN",
           "exit": "LAS",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -811,7 +811,7 @@
           ],
           "destination": "KDEN",
           "exit": "LAS",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -821,7 +821,7 @@
           ],
           "destination": "KDEN",
           "exit": "LAS",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -831,7 +831,7 @@
           ],
           "destination": "KDEN",
           "exit": "LAS",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -841,7 +841,7 @@
           ],
           "destination": "KDEN",
           "exit": "LAS",
-          "waypoints": "LAS J146 DICEE BUMMP SSKII3"
+          "waypoints": "LAS J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -851,7 +851,7 @@
           ],
           "destination": "KDEN",
           "exit": "LAS",
-          "waypoints": "LAS J146 DICEE BUMMP SSKII3"
+          "waypoints": "LAS J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -861,7 +861,7 @@
           ],
           "destination": "KDEN",
           "exit": "LAS",
-          "waypoints": "LAS J146 DICEE BUMMP SSKII3"
+          "waypoints": "LAS J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -881,7 +881,7 @@
           ],
           "destination": "KIAD",
           "exit": "BEALE",
-          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ4"
+          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -891,7 +891,7 @@
           ],
           "destination": "KIAD",
           "exit": "BEALE",
-          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ4"
+          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -978,7 +978,7 @@
           ],
           "destination": "KBWI",
           "exit": "CLEEE",
-          "waypoints": "CLEEE PKE J96 LANCY ABQ BVO SGF FAM PXV J78 HVQ CACYE RAVNN7"
+          "waypoints": "CLEEE PKE J96 LANCY ABQ BVO SGF FAM PXV J78 HVQ CACYE RAVNN9"
         },
         {
           "airlines": [
@@ -1325,7 +1325,7 @@
           ],
           "destination": "KOAK",
           "exit": "OROSZ",
-          "waypoints": "OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -1355,7 +1355,7 @@
           ],
           "destination": "KPDX",
           "exit": "IKAYE",
-          "waypoints": "IKAYE TESEA SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "IKAYE TESEA SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -1365,7 +1365,7 @@
           ],
           "destination": "KPDX",
           "exit": "HHERO",
-          "waypoints": "HHERO IKAYE TESEA SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "HHERO IKAYE TESEA SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -1434,7 +1434,7 @@
           ],
           "destination": "KSLC",
           "exit": "BEALE",
-          "waypoints": "BEALE Q842 WINEN MLF QWENN5"
+          "waypoints": "BEALE Q842 WINEN MLF QWENN7"
         },
         {
           "airlines": [
@@ -1460,7 +1460,7 @@
           ],
           "destination": "KLAS",
           "exit": "MISEN",
-          "waypoints": "MISEN RNDRZ3"
+          "waypoints": "MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -1481,7 +1481,7 @@
           ],
           "destination": "KSLC",
           "exit": "BEALE.N",
-          "waypoints": "BEALE Q842 WINEN MLF QWENN5"
+          "waypoints": "BEALE Q842 WINEN MLF QWENN7"
         },
         {
           "airlines": [
@@ -1507,7 +1507,7 @@
           ],
           "destination": "KLAS",
           "exit": "MISEN.N",
-          "waypoints": "MISEN RNDRZ3"
+          "waypoints": "MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -1570,7 +1570,7 @@
           ],
           "destination": "KATL",
           "exit": "AVRRY.S",
-          "waypoints": "AVRRY LANCY J78 ABQ ACH TCC CRUSR FSM MEMFS HUTCC KNSAW RUSSA GLAVN1"
+          "waypoints": "AVRRY LANCY J78 ABQ ACH TCC CRUSR FSM MEMFS HUTCC KNSAW RUSSA GLAVN2"
         },
         {
           "airlines": [
@@ -2012,7 +2012,7 @@
           ],
           "altitude": 33000,
           "destination": "KDEN",
-          "waypoints": "PRB CABAB KROST BUMMP SSKII3",
+          "waypoints": "PRB CABAB KROST BUMMP SSKII4",
           "exit": "PRB"
         },
         {

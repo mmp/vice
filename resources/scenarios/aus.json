@@ -191,7 +191,7 @@
           ],
           "destination": "KATL",
           "exit": "ZENZI",
-          "waypoints": "ZENZI TNV MERDN DUUCK ORRKK HOBTT2"
+          "waypoints": "ZENZI TNV MERDN DUUCK ORRKK HOBTT3"
         },
         {
           "airlines": [
@@ -271,7 +271,7 @@
           ],
           "destination": "KDEN",
           "exit": "ABI",
-          "waypoints": "ABI PNH ZIGEE NIIXX3"
+          "waypoints": "ABI PNH ZIGEE NIIXX4"
         },
         {
           "airlines": [
@@ -281,7 +281,7 @@
           ],
           "destination": "KLAS",
           "exit": "SJT",
-          "waypoints": "SJT MAF CME J15 HONDS Q20 CNX J15 ABQ J72 GUP HAHAA RKSTR3"
+          "waypoints": "SJT MAF CME J15 HONDS Q20 CNX J15 ABQ J72 GUP HAHAA RKSTR4"
         },
         {
           "airlines": [
@@ -437,7 +437,7 @@
           ],
           "destination": "KHPN",
           "exit": "SAYBR",
-          "waypoints": "SAYBR SLT HNK DNY VALRE5"
+          "waypoints": "SAYBR SLT HNK DNY VALRE1"
         },
         {
           "airlines": [

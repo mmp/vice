@@ -548,7 +548,7 @@
           ],
           "altitude": 31000,
           "destination": "KPDX",
-          "waypoints": "HALLE WNDEL J92 LMT GALLO TMBRS3",
+          "waypoints": "HALLE WNDEL J92 LMT GALLO TMBRS4",
           "exit": "HALLE"
         },
         {
@@ -572,7 +572,7 @@
           ],
           "altitude": 31000,
           "destination": "KPDX",
-          "waypoints": "BLKJK WNDEL J92 LMT GALLO TMBRS3",
+          "waypoints": "BLKJK WNDEL J92 LMT GALLO TMBRS4",
           "exit": "BLKJK"
         },
         {
@@ -1180,7 +1180,7 @@
           ],
           "altitude": 31000,
           "destination": "KPDX",
-          "waypoints": "RBL MACHU TMBRS3",
+          "waypoints": "RBL MACHU TMBRS4",
           "exit": "RBL"
         },
         {
@@ -1231,7 +1231,7 @@
           ],
           "altitude": 37000,
           "destination": "KDEN",
-          "waypoints": "RALEY JSICA LUDOH BUMMP SSKII3",
+          "waypoints": "RALEY JSICA LUDOH BUMMP SSKII4",
           "exit": "RALEY"
         },
         {

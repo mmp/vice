@@ -261,7 +261,7 @@
           ],
           "destination": "KCLT",
           "exit": "SHIPR",
-          "waypoints": "SHIPR TAFTT PARQR3"
+          "waypoints": "SHIPR TAFTT PARQR7"
         },
         {
           "airlines": [
@@ -304,7 +304,7 @@
           ],
           "destination": "KDCA",
           "exit": "SHIPR",
-          "waypoints": "SHIPR BKW TRUPS4"
+          "waypoints": "SHIPR BKW TRUPS6"
         },
         {
           "airlines": [
@@ -337,7 +337,7 @@
           ],
           "destination": "KDEN",
           "exit": "APALO",
-          "waypoints": "APALO BUM HYS J24 OATHE CLASH4"
+          "waypoints": "APALO BUM HYS J24 OATHE CLASH5"
         },
         {
           "airlines": [
@@ -350,7 +350,7 @@
           ],
           "destination": "KBWI",
           "exit": "SHIPR",
-          "waypoints": "SHIPR BKW RAVNN6"
+          "waypoints": "SHIPR BKW RAVNN9"
         },
         {
           "airlines": [
@@ -389,7 +389,7 @@
           ],
           "destination": "KIAH",
           "exit": "CRRGO",
-          "waypoints": "CRRGO DHART SWB ZEEKK2"
+          "waypoints": "CRRGO DHART SWB ZEEKK3"
         }
       ],
       "exit_categories": {

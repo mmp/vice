@@ -93,7 +93,7 @@
           "exit": "BAXLY",
           "destination": "KMSP",
           "altitude": 34000,
-          "waypoints": "BAXLY AHN VXV RYANS IIU VHP DELHI OBK KAMMA KKILR3",
+          "waypoints": "BAXLY AHN VXV RYANS IIU VHP DELHI OBK KAMMA KKILR4",
           "airlines": [
             {
               "icao": "DAL",

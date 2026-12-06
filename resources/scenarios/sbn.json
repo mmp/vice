@@ -152,7 +152,7 @@
           "exit": "NEWEL",
           "destination": "KMDW",
           "altitude": 43000,
-          "waypoints": "NEWEL J60 DJB BAGEL PANGG5",
+          "waypoints": "NEWEL J60 DJB BAGEL PANGG7",
           "airlines": [
             {
               "icao": "LXJ",
@@ -188,7 +188,7 @@
           "exit": "KAMMA",
           "destination": "KMSP",
           "altitude": 34000,
-          "waypoints": "KAMMA KKILR3",
+          "waypoints": "KAMMA KKILR4",
           "airlines": [
             {
               "icao": "SKW",
@@ -368,7 +368,7 @@
           "exit": "PIA",
           "destination": "KSRQ",
           "altitude": 39000,
-          "waypoints": "PIA SPI PXV J73 LGC HONID BANGZ1",
+          "waypoints": "PIA SPI PXV J73 LGC HONID BANGZ2",
           "airlines": [
             {
               "icao": "AAY",
@@ -380,7 +380,7 @@
           "exit": "DVV",
           "destination": "KOAK",
           "altitude": 43000,
-          "waypoints": "DVV EKR J199 DTA TATOO MONOH OAKES2",
+          "waypoints": "DVV EKR J199 DTA TATOO MONOH OAKES3",
           "airlines": [
             {
               "icao": "EJA",
@@ -452,7 +452,7 @@
           "exit": "KAMMA",
           "destination": "KMSP",
           "altitude": 34000,
-          "waypoints": "KAMMA KKILR3",
+          "waypoints": "KAMMA KKILR4",
           "airlines": [
             {
               "icao": "SKW",
@@ -524,7 +524,7 @@
           "exit": "APE",
           "destination": "KPGD",
           "altitude": 35000,
-          "waypoints": "APE J83 SPA KYYUU LUBBR3",
+          "waypoints": "APE J83 SPA KYYUU LUBBR4",
           "airlines": [
             {
               "icao": "AAY",
@@ -536,7 +536,7 @@
           "exit": "OXI",
           "destination": "KLAS",
           "altitude": 34000,
-          "waypoints": "OXI BDF LMN PWE HBU DVC TYEGR CHOWW3",
+          "waypoints": "OXI BDF LMN PWE HBU DVC TYEGR CHOWW4",
           "airlines": [
             {
               "icao": "AAY",
@@ -560,7 +560,7 @@
           "exit": "MLP",
           "destination": "KDEN",
           "altitude": 33000,
-          "waypoints": "MLP DNW TOFUU FLATI4",
+          "waypoints": "MLP DNW TOFUU FLATI5",
           "airlines": [
             {
               "icao": "SKW",

@@ -105,7 +105,7 @@
           "destination": "KMCO",
           "exit": "CSHEL",
           "scratchpad": "CSH",
-          "waypoints": "CSHEL JOKRS5"
+          "waypoints": "CSHEL JOKRS4"
         },
         {
           "airlines": [{ "icao": "JBU" }, { "icao": "DAL" }],

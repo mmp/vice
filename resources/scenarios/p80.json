@@ -559,7 +559,7 @@
           ],
           "destination": "KBLI",
           "exit": "OLM",
-          "waypoints": "BTG V287 OLM SEA PAE MADEE5",
+          "waypoints": "BTG V287 OLM SEA PAE MADEE7",
           "altitude": 10000
         },
         {
@@ -992,7 +992,7 @@
           ],
           "destination": "KAFW",
           "exit": "IMB",
-          "waypoints": "IMB J15 BOI ALKAL BYI KD51U KA42W TURKI WESAT2"
+          "waypoints": "IMB J15 BOI ALKAL BYI KD51U KA42W TURKI WESAT3"
         },
         {
           "airlines": [
@@ -1062,7 +1062,7 @@
           ],
           "destination": "KATL",
           "exit": "PDT",
-          "waypoints": "PDT JAC MBW Q148 KIRKE J182 ICT MEMFS HUTCC KNSAW RUSSA GLAVN1"
+          "waypoints": "PDT JAC MBW Q148 KIRKE J182 ICT MEMFS HUTCC KNSAW RUSSA GLAVN2"
         },
         {
           "airlines": [
@@ -1235,7 +1235,7 @@
           ],
           "destination": "KMIA",
           "exit": "IMB",
-          "waypoints": "IMB DEVLE HLE PIH KU72Q OCS GLD PENUT CHELI RZC XESSS ACORI FROGZ4"
+          "waypoints": "IMB DEVLE HLE PIH KU72Q OCS GLD PENUT CHELI RZC XESSS ACORI FROGZ5"
         },
         {
           "airlines": [
@@ -1477,7 +1477,7 @@
           ],
           "destination": "KCVG",
           "exit": "PDT",
-          "waypoints": "PDT DLN KD87W FSD ALO ZABNU CEGRM7"
+          "waypoints": "PDT DLN KD87W FSD ALO ZABNU CEGRM8"
         },
         {
           "airlines": [
@@ -1691,7 +1691,7 @@
           ],
           "destination": "KMSP",
           "exit": "PDT",
-          "waypoints": "PDT J16 RECAP J16 DPR UFFDA TORGY3"
+          "waypoints": "PDT J16 RECAP J16 DPR UFFDA TORGY4"
         },
         {
           "airlines": [

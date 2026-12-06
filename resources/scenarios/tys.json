@@ -131,7 +131,7 @@
           "altitude": [35000, 37000],
           "destination": "KPGD",
           "exit": "ODF",
-          "waypoints": "ODF WIGVO KYYUU LUBBR3"
+          "waypoints": "ODF WIGVO KYYUU LUBBR4"
         },
         {
           "airlines": [{ "icao": "AAY" }],
@@ -187,7 +187,7 @@
           "altitude": [30000, 32000, 34000, 41000],
           "destination": "KMIA",
           "exit": "LORNN",
-          "waypoints": "LORNN THRSR HONID FROGZ4"
+          "waypoints": "LORNN THRSR HONID FROGZ5"
         },
         {
           "airlines": [{ "icao": "GJS" }, { "icao": "JIA" }, { "icao": "UAL" }, { "icao": "LXJ" }, { "icao": "SKW" }],
@@ -222,7 +222,7 @@
           "altitude": [34000, 36000, 38000],
           "destination": "KMSP",
           "exit": "VXV",
-          "waypoints": "VXV J99 IIU J89 BGOSH SHEAY MUSCL3"
+          "waypoints": "VXV J99 IIU J89 BGOSH SHEAY MUSCL4"
         },
         {
           "airlines": [{ "icao": "EDV" }],

@@ -1312,7 +1312,7 @@
           ],
           "altitude": 37000,
           "destination": "KDEN",
-          "waypoints": "SYRAH Q128 JSICA LUDOH BUMMP SSKII3",
+          "waypoints": "SYRAH Q128 JSICA LUDOH BUMMP SSKII4",
           "exit": "SYRAH"
         },
         {
@@ -1334,7 +1334,7 @@
           ],
           "altitude": 30000,
           "destination": "KPDX",
-          "waypoints": "GRTFL MACHU MOXEE TMBRS3",
+          "waypoints": "GRTFL MACHU MOXEE TMBRS4",
           "exit": "GRTFL"
         },
         {
@@ -1359,7 +1359,7 @@
           ],
           "altitude": 37000,
           "destination": "KDEN",
-          "waypoints": "SYRAH Q128 JSICA LUDOH BUMMP SSKII3",
+          "waypoints": "SYRAH Q128 JSICA LUDOH BUMMP SSKII4",
           "exit": "SYRAH.28"
         },
         {
@@ -1381,7 +1381,7 @@
           ],
           "altitude": 30000,
           "destination": "KPDX",
-          "waypoints": "GRTFL MACHU MOXEE TMBRS3",
+          "waypoints": "GRTFL MACHU MOXEE TMBRS4",
           "exit": "GRTFL.28"
         },
         {
@@ -1406,7 +1406,7 @@
           ],
           "altitude": 37000,
           "destination": "KDEN",
-          "waypoints": "SYRAH Q128 JSICA LUDOH BUMMP SSKII3",
+          "waypoints": "SYRAH Q128 JSICA LUDOH BUMMP SSKII4",
           "exit": "SYRAH.28RT"
         },
         {
@@ -1428,7 +1428,7 @@
           ],
           "altitude": 30000,
           "destination": "KPDX",
-          "waypoints": "GRTFL MACHU MOXEE TMBRS3",
+          "waypoints": "GRTFL MACHU MOXEE TMBRS4",
           "exit": "GRTFL.28RT"
         },
         {
@@ -2218,7 +2218,7 @@
           ],
           "altitude": 39000,
           "destination": "KPSP",
-          "waypoints": "KAYEX LOSHN CLASN SIZLR3",
+          "waypoints": "KAYEX LOSHN CLASN SIZLR4",
           "exit": "KAYEX"
         },
         {
@@ -2419,7 +2419,7 @@
           ],
           "altitude": 39000,
           "destination": "KPSP",
-          "waypoints": "KAYEX LOSHN CLASN SIZLR3",
+          "waypoints": "KAYEX LOSHN CLASN SIZLR4",
           "exit": "KAYEX.28"
         },
         {
@@ -2531,7 +2531,7 @@
           ],
           "altitude": 37000,
           "destination": "KFLL",
-          "waypoints": "SYRAH Q128 JSICA Q128 JILLS ACORI TEEKY3",
+          "waypoints": "SYRAH Q128 JSICA Q128 JILLS ACORI TEEKY4",
           "exit": "SYRAH"
         },
         {
@@ -2547,7 +2547,7 @@
           ],
           "altitude": 37000,
           "destination": "KFLL",
-          "waypoints": "SYRAH Q128 JSICA Q128 JILLS ACORI TEEKY3",
+          "waypoints": "SYRAH Q128 JSICA Q128 JILLS ACORI TEEKY4",
           "exit": "SYRAH.28RT"
         },
         {

@@ -251,7 +251,7 @@
           "destination": "KMSP",
           "altitude": [32000, 34000, 36000],
           "exit": "JFRYS",
-          "waypoints": "JFRYS AMORY Q110 SKIDO Q110 BLANS MNOSO BLUEM4"
+          "waypoints": "JFRYS AMORY Q110 SKIDO Q110 BLANS MNOSO BLUEM5"
         },
         {
           "airlines": [
@@ -557,7 +557,7 @@
           "destination": "KMSP",
           "altitude": [32000, 34000, 36000, 38000],
           "exit": "ROGAN",
-          "waypoints": "ROGAN SMELZ Q110 BLANS KK54K MNOSO BLUEM4"
+          "waypoints": "ROGAN SMELZ Q110 BLANS KK54K MNOSO BLUEM5"
         }
       ],
       "exit_categories": {
@@ -1117,7 +1117,7 @@
           "altitude": [32000, 34000, 36000],
           "destination": "KMSP",
           "exit": "MOMIE",
-          "waypoints": "MOMIE BRUTS Q118 THRSR Q79 IIU J89 OBK KAMMA KKILR3"
+          "waypoints": "MOMIE BRUTS Q118 THRSR Q79 IIU J89 OBK KAMMA KKILR4"
         },
         {
           "airlines": [
@@ -1132,7 +1132,7 @@
           "altitude": [31000, 33000, 35000, 37000],
           "destination": "KDCA",
           "exit": "CAMJO",
-          "waypoints": "TIDES1 CAMJO Q99 OGRAE FUUFF WAVES CAPSS3"
+          "waypoints": "TIDES1 CAMJO Q99 OGRAE FUUFF WAVES CAPSS4"
         },
         {
           "airlines": [
@@ -1492,7 +1492,7 @@
           "destination": "KMIA",
           "altitude": [23000, 25000],
           "exit": "LAL",
-          "waypoints": "LAL KLEET FROGZ4"
+          "waypoints": "LAL KLEET FROGZ5"
         }
       ],
       "exit_categories": {
@@ -1637,7 +1637,7 @@
           "destination": "KDCA",
           "altitude": [31000, 33000, 35000, 37000],
           "exit": "CAMJO",
-          "waypoints": "BAYPO2 CAMJO Q99 OGRAE FUUFF WAVES CAPSS3"
+          "waypoints": "BAYPO2 CAMJO Q99 OGRAE FUUFF WAVES CAPSS4"
         },
         {
           "airlines": [
@@ -1829,7 +1829,7 @@
           "exit": "OSPRY",
           "destination": "KLAS",
           "altitude": [32000, 34000, 36000, 38000],
-          "waypoints": "OSPRY GDUNN KNOST REMIS Y280 REDFN Q105 HRV J58 FUZ TXO J72 ABQ HAHAA RKSTR3",
+          "waypoints": "OSPRY GDUNN KNOST REMIS Y280 REDFN Q105 HRV J58 FUZ TXO J72 ABQ HAHAA RKSTR4",
           "airlines": [
             {
               "icao": "AAY",

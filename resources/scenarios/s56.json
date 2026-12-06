@@ -81,7 +81,7 @@
           ],
           "destination": "KDEN",
           "exit": "PERTY",
-          "waypoints": "PERTY KAMPR LONGZ2",
+          "waypoints": "PERTY KAMPR LONGZ4",
           "scratchpad": "RHE"
         },
         {
@@ -124,7 +124,7 @@
           ],
           "destination": "KLAS",
           "exit": "MLF",
-          "waypoints": "MLF STEWW CHOWW2"
+          "waypoints": "MLF STEWW CHOWW4"
         },
         {
           "airlines": [

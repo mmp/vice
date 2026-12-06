@@ -623,7 +623,7 @@
           ],
           "destination": "KATL",
           "exit": "TNSLY",
-          "waypoints": "TNSLY LEAVI OZZZI1",
+          "waypoints": "TNSLY LEAVI OZZZI2",
           "altitude": 24000
         },
         {
@@ -635,7 +635,7 @@
           ],
           "destination": "KMSP",
           "exit": "DOOGE",
-          "waypoints": "DOOGE Q93 HEVAN COLNO KAMMA KKILR3",
+          "waypoints": "DOOGE Q93 HEVAN COLNO KAMMA KKILR4",
           "altitude": 30000
         },
         {
@@ -699,7 +699,7 @@
           ],
           "destination": "KJFK",
           "exit": "TYI",
-          "waypoints": "TYI Q64 SAWED Q108 SIE CAMRN4",
+          "waypoints": "TYI Q64 SAWED Q108 SIE CAMRN5",
           "altitude": 35000
         },
         {
@@ -727,7 +727,7 @@
           ],
           "destination": "KBWI",
           "exit": "AUDII",
-          "waypoints": "AUDII THHMP RAVNN7",
+          "waypoints": "AUDII THHMP RAVNN9",
           "altitude": 35000
         },
         {
@@ -751,7 +751,7 @@
           ],
           "destination": "KIAH",
           "exit": "IPTAY",
-          "waypoints": "IPTAY CHOPZ THRSR SARKK AEX SKNRD4",
+          "waypoints": "IPTAY CHOPZ THRSR SARKK AEX SKNRD5",
           "altitude": 38000
         },
         {
@@ -763,7 +763,7 @@
           ],
           "destination": "KMIA",
           "exit": "NOOKS",
-          "waypoints": "NOOKS WURFL Q83 JEVED Q97 DEBRL CSTAL2",
+          "waypoints": "NOOKS WURFL Q83 JEVED Q97 DEBRL CSTAL3",
           "altitude": 38000
         },
         {
@@ -823,7 +823,7 @@
           ],
           "destination": "KBWI",
           "exit": "AUDII",
-          "waypoints": "AUDII THHMP RAVNN7",
+          "waypoints": "AUDII THHMP RAVNN9",
           "altitude": 29000
         },
         {
@@ -835,7 +835,7 @@
           ],
           "destination": "KMDW",
           "exit": "DOOGE",
-          "waypoints": "DOOGE FLM DROSE FISSK6",
+          "waypoints": "DOOGE FLM DROSE FISSK7",
           "altitude": 40000
         },
         {
@@ -859,7 +859,7 @@
           ],
           "destination": "KDEN",
           "exit": "REWET",
-          "waypoints": "REWET VXV WUDYA SIDAE DIRTT LMN DRABS BRWRY LAWGR3",
+          "waypoints": "REWET VXV WUDYA SIDAE DIRTT LMN DRABS BRWRY LAWGR4",
           "altitude": 40000
         },
         {
@@ -871,7 +871,7 @@
           ],
           "destination": "KBNA",
           "exit": "REWET",
-          "waypoints": "REWET VXV SWFFT2",
+          "waypoints": "REWET VXV SWFFT3",
           "altitude": 28000
         },
         {
@@ -931,7 +931,7 @@
           ],
           "destination": "KMIA",
           "exit": "NOOKS",
-          "waypoints": "NOOKS WURFL Q83 JEVED Q97 DEBRL CSTAL2",
+          "waypoints": "NOOKS WURFL Q83 JEVED Q97 DEBRL CSTAL3",
           "altitude": 38000
         },
         {
@@ -991,7 +991,7 @@
           ],
           "destination": "KTPA",
           "exit": "JENDO",
-          "waypoints": "JENDO MAVRC TEUFL BAAMF DADES1",
+          "waypoints": "JENDO MAVRC TEUFL BAAMF DADES2",
           "altitude": 36000
         },
         {
@@ -1015,7 +1015,7 @@
           ],
           "destination": "KDEN",
           "exit": "REWET",
-          "waypoints": "REWET GQO KM33M WLDER KM39I SPOKE KK45E WRIGL KYLER J28 GCK KIISS CLASH4",
+          "waypoints": "REWET GQO KM33M WLDER KM39I SPOKE KK45E WRIGL KYLER J28 GCK KIISS CLASH5",
           "altitude": 28000
         },
         {
@@ -1027,7 +1027,7 @@
           ],
           "destination": "KIAH",
           "exit": "IPTAY",
-          "waypoints": "IPTAY CHOPZ THRSR MERDN AEX GESNR1",
+          "waypoints": "IPTAY CHOPZ THRSR MERDN AEX GESNR2",
           "altitude": 38000
         },
         {
@@ -1051,7 +1051,7 @@
           ],
           "destination": "KIAH",
           "exit": "IPTAY",
-          "waypoints": "IPTAY CHOPZ THRSR JAMMR MERDN AEX ZEEKK2",
+          "waypoints": "IPTAY CHOPZ THRSR JAMMR MERDN AEX ZEEKK3",
           "altitude": 30000
         },
         {
@@ -1127,7 +1127,7 @@
           ],
           "destination": "KATL",
           "exit": "TNSLY",
-          "waypoints": "TNSLY LEAVI OZZZI1",
+          "waypoints": "TNSLY LEAVI OZZZI2",
           "altitude": 26000
         },
         {
@@ -1151,7 +1151,7 @@
           ],
           "destination": "KBWI",
           "exit": "AUDII",
-          "waypoints": "AUDII THHMP RAVNN7",
+          "waypoints": "AUDII THHMP RAVNN9",
           "altitude": 27000
         },
         {
@@ -1259,7 +1259,7 @@
           ],
           "destination": "KCVG",
           "exit": "CUBIM",
-          "waypoints": "CUBIM JAKIE6",
+          "waypoints": "CUBIM JAKIE7",
           "altitude": 30000
         },
         {
@@ -1283,7 +1283,7 @@
           ],
           "destination": "KCMH",
           "exit": "CLAWD",
-          "waypoints": "CLAWD MCGNS SCRLT2",
+          "waypoints": "CLAWD MCGNS SCRLT3",
           "altitude": 28000
         },
         {
@@ -1319,7 +1319,7 @@
           ],
           "destination": "KDEN",
           "exit": "BNA",
-          "waypoints": "BNA FAM J112 BUM J110 GCK KIISS CLASH4",
+          "waypoints": "BNA FAM J112 BUM J110 GCK KIISS CLASH5",
           "altitude": 34000
         },
         {
@@ -1487,7 +1487,7 @@
           ],
           "destination": "KIAH",
           "exit": "IPTAY",
-          "waypoints": "IPTAY CHOPZ THRSR MERDN AEX DOOBI2",
+          "waypoints": "IPTAY CHOPZ THRSR MERDN AEX DOOBI3",
           "altitude": 26000
         },
         {
@@ -1511,7 +1511,7 @@
           ],
           "destination": "KJAX",
           "exit": "NOOKS",
-          "waypoints": "NOOKS ESENT LUNNI1",
+          "waypoints": "NOOKS ESENT LUNNI2",
           "altitude": 28000
         },
         {
@@ -1547,7 +1547,7 @@
           ],
           "destination": "KLAS",
           "exit": "CUBIM",
-          "waypoints": "CUBIM STREP TTH PHEEB ROTTN OVR LBF LANDR ZAKRY GGAPP CHOWW3",
+          "waypoints": "CUBIM STREP TTH PHEEB ROTTN OVR LBF LANDR ZAKRY GGAPP CHOWW4",
           "altitude": 26000
         },
         {
@@ -1655,7 +1655,7 @@
           ],
           "destination": "KMIA",
           "exit": "NOOKS",
-          "waypoints": "NOOKS WURFL Q83 JEVED Q97 DEBRL CSTAL2",
+          "waypoints": "NOOKS WURFL Q83 JEVED Q97 DEBRL CSTAL3",
           "altitude": 34000
         },
         {
@@ -1679,7 +1679,7 @@
           ],
           "destination": "KMSP",
           "exit": "DOOGE",
-          "waypoints": "DOOGE FLM MIE OXI KAMMA KKILR3",
+          "waypoints": "DOOGE FLM MIE OXI KAMMA KKILR4",
           "altitude": 38000
         },
         {
@@ -1727,7 +1727,7 @@
           ],
           "destination": "KBNA",
           "exit": "REWET",
-          "waypoints": "REWET VXV SWFFT2",
+          "waypoints": "REWET VXV SWFFT3",
           "altitude": 20000
         },
         {
@@ -1763,7 +1763,7 @@
           ],
           "destination": "KJFK",
           "exit": "TYI",
-          "waypoints": "TYI Q64 SAWED Q108 SIE CAMRN4",
+          "waypoints": "TYI Q64 SAWED Q108 SIE CAMRN5",
           "altitude": 35000
         },
         {
@@ -2055,7 +2055,7 @@
           ],
           "destination": "KSAT",
           "exit": "IPTAY",
-          "waypoints": "IPTAY CHOPZ THRSR JAMMR MERDN AEX CAAGE QERVO1",
+          "waypoints": "IPTAY CHOPZ THRSR JAMMR MERDN AEX CAAGE QERVO3",
           "altitude": 26000
         },
         {
@@ -2115,7 +2115,7 @@
           ],
           "destination": "KSRQ",
           "exit": "NOOKS",
-          "waypoints": "NOOKS RIELE Q103 PUPYY KYYUU LUBBR3",
+          "waypoints": "NOOKS RIELE Q103 PUPYY KYYUU LUBBR4",
           "altitude": 30000
         },
         {
@@ -2163,7 +2163,7 @@
           ],
           "destination": "KTPA",
           "exit": "JENDO",
-          "waypoints": "JENDO MAVRC TEUFL BAAMF DADES1",
+          "waypoints": "JENDO MAVRC TEUFL BAAMF DADES2",
           "altitude": 34000
         },
         {
@@ -2187,7 +2187,7 @@
           ],
           "destination": "KDCA",
           "exit": "AUDII",
-          "waypoints": "AUDII WAVES CAPSS3",
+          "waypoints": "AUDII WAVES CAPSS4",
           "altitude": 31000
         },
         {
@@ -2291,7 +2291,7 @@
           ],
           "destination": "KATL",
           "exit": "TNSLY",
-          "waypoints": "TNSLY LEAVI OZZZI1",
+          "waypoints": "TNSLY LEAVI OZZZI2",
           "altitude": 22000
         },
         {
@@ -2415,7 +2415,7 @@
           ],
           "destination": "KCVG",
           "exit": "CUBIM",
-          "waypoints": "CUBIM JAKIE6",
+          "waypoints": "CUBIM JAKIE7",
           "altitude": 22000
         },
         {
@@ -2443,7 +2443,7 @@
           ],
           "destination": "KCMH",
           "exit": "CLAWD",
-          "waypoints": "CLAWD MCGNS SCRLT2",
+          "waypoints": "CLAWD MCGNS SCRLT3",
           "altitude": 30000
         },
         {
@@ -2915,7 +2915,7 @@
           ],
           "destination": "KBNA",
           "exit": "REWET",
-          "waypoints": "REWET VXV SWFFT2",
+          "waypoints": "REWET VXV SWFFT3",
           "altitude": 34000
         },
         {
@@ -3199,7 +3199,7 @@
           ],
           "destination": "KDCA",
           "exit": "AUDII",
-          "waypoints": "AUDII WAVES CAPSS3",
+          "waypoints": "AUDII WAVES CAPSS4",
           "altitude": 27000
         },
         {

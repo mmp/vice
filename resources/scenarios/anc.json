@@ -506,7 +506,7 @@
           ],
           "altitude": 28000,
           "destination": "PAFA",
-          "waypoints": "TED CAWIN LIBER5",
+          "waypoints": "TED CAWIN LIBER6",
           "exit": "TED"
         },
         {
@@ -586,7 +586,7 @@
           ],
           "altitude": 31000,
           "destination": "KMSP",
-          "waypoints": "TED JOH HOLIE SSR 5700N/13000W 5400N/12000W 5100N/11000W 5000N/10600W MOT TTAIL BAINY3",
+          "waypoints": "TED JOH HOLIE SSR 5700N/13000W 5400N/12000W 5100N/11000W 5000N/10600W MOT TTAIL BAINY4",
           "exit": "TED"
         }
       ],

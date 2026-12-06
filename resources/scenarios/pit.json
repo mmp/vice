@@ -156,7 +156,7 @@
           "exit": "BSV",
           "destination": "KSFO",
           "altitude": 34000,
-          "waypoints": "BSV BBARB CRL GRB GEP J70 ABR J32 BAM J32 LLC LEGGS BDEGA3",
+          "waypoints": "BSV BBARB CRL GRB GEP J70 ABR J32 BAM J32 LLC LEGGS BDEGA4",
           "airlines": [
             {
               "icao": "UAL",
@@ -180,7 +180,7 @@
           "exit": "DILNE",
           "destination": "KAFW",
           "altitude": 38000,
-          "waypoints": "DILNE TVTRN APE PXV DYR LIT PONYY TRUUK2",
+          "waypoints": "DILNE TVTRN APE PXV DYR LIT PONYY TRUUK3",
           "airlines": [
             {
               "icao": "SCX",
@@ -192,7 +192,7 @@
           "exit": "AIR",
           "destination": "KLAS",
           "altitude": 34000,
-          "waypoints": "AIR OOM FAM ICT J28 PUB DVC TYEGR CHOWW2",
+          "waypoints": "AIR OOM FAM ICT J28 PUB DVC TYEGR CHOWW4",
           "airlines": [
             {
               "icao": "NKS",
@@ -473,7 +473,7 @@
           "exit": "AHTIY",
           "destination": "KBNA",
           "altitude": 41000,
-          "waypoints": "AHTIY BURGS JAYKB ENGRA GROAT PASLY4",
+          "waypoints": "AHTIY BURGS JAYKB ENGRA GROAT PASLY5",
           "airlines": [
             {
               "icao": "EJA",
@@ -509,7 +509,7 @@
           "exit": "CKB",
           "destination": "KGSO",
           "altitude": 20000,
-          "waypoints": "CKB ROA  HENBY3",
+          "waypoints": "CKB ROA HENBY1",
           "airlines": [
             {
               "icao": "N",
@@ -521,7 +521,7 @@
           "exit": "PSB",
           "destination": "KTEB",
           "altitude": 27000,
-          "waypoints": "PSB MAGIO LVZ LVZ4",
+          "waypoints": "PSB MAGIO LVZ LVZ5",
           "airlines": [
             {
               "icao": "N",

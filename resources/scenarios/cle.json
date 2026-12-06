@@ -97,7 +97,7 @@
           ],
           "destination": "KBWI",
           "exit": "NUSMM",
-          "waypoints": "NUSMM ANTHM3"
+          "waypoints": "NUSMM ANTHM5"
         },
         {
           "airlines": [
@@ -137,7 +137,7 @@
           ],
           "destination": "KCLT",
           "exit": "APE",
-          "waypoints": "APE HVQ LNDIZ PARQR3"
+          "waypoints": "APE HVQ LNDIZ PARQR7"
         },
         {
           "airlines": [
@@ -168,7 +168,7 @@
           ],
           "destination": "KDEN",
           "exit": "YABRO",
-          "waypoints": "YABRO IOW OGALE BRWRY LAWGR3"
+          "waypoints": "YABRO IOW OGALE BRWRY LAWGR4"
         },
         {
           "airlines": [
@@ -181,7 +181,7 @@
           ],
           "destination": "KDCA",
           "exit": "NUSMM",
-          "waypoints": "NUSMM BUCKO FRDMM5"
+          "waypoints": "NUSMM BUCKO FRDMM7"
         },
         {
           "airlines": [
@@ -222,7 +222,7 @@
           ],
           "destination": "KFLL",
           "exit": "APE",
-          "waypoints": "APE J83 SPAYD J83 SPA QUIWE Q93 FISHO Q93 GURGE Q93 PRMUS CUUDA2"
+          "waypoints": "APE J83 SPAYD J83 SPA QUIWE Q93 FISHO Q93 GURGE Q93 PRMUS CUUDA3"
         },
         {
           "airlines": [
@@ -232,7 +232,7 @@
           ],
           "destination": "KRSW",
           "exit": "APE",
-          "waypoints": "APE SPAYD VXV WIGVO CYNTA SHFTY5"
+          "waypoints": "APE SPAYD VXV WIGVO CYNTA SHFTY6"
         },
         {
           "airlines": [
@@ -243,7 +243,7 @@
           ],
           "destination": "KIAH",
           "exit": "SINKR",
-          "waypoints": "SINKR TIIDE Q31 DHART J180 SWB GESNR1"
+          "waypoints": "SINKR TIIDE Q31 DHART J180 SWB GESNR2"
         },
         {
           "airlines": [
@@ -256,7 +256,7 @@
           ],
           "destination": "KLAS",
           "exit": "YABRO",
-          "waypoints": "YABRO BDF PWE HBU DVC TYEGR CHOWW2"
+          "waypoints": "YABRO BDF PWE HBU DVC TYEGR CHOWW4"
         },
         {
           "airlines": [
@@ -283,7 +283,7 @@
           ],
           "destination": "KMSP",
           "exit": "ALPHE",
-          "waypoints": "ALPHE VIO KAMMA KKILR3"
+          "waypoints": "ALPHE VIO KAMMA KKILR4"
         },
         {
           "airlines": [
@@ -303,7 +303,7 @@
           ],
           "destination": "KBNA",
           "exit": "SINKR",
-          "waypoints": "SINKR IIU FORKS PASLY4"
+          "waypoints": "SINKR IIU FORKS PASLY5"
         },
         {
           "airlines": [
@@ -356,7 +356,7 @@
           ],
           "destination": "KRDU",
           "exit": "NUSMM",
-          "waypoints": "NUSMM GEFFS ROA TIVAE ALDAN3"
+          "waypoints": "NUSMM GEFFS ROA TIVAE ALDAN4"
         },
         {
           "airlines": [
@@ -370,7 +370,7 @@
           ],
           "destination": "KPHL",
           "exit": "EWC",
-          "waypoints": "EWC JST BOJID3"
+          "waypoints": "EWC JST BOJID4"
         },
         {
           "airlines": [
@@ -383,7 +383,7 @@
           ],
           "destination": "KTPA",
           "exit": "APE",
-          "waypoints": "APE J83 SPA KERLY BAAMF DADES1"
+          "waypoints": "APE J83 SPA KERLY BAAMF DADES2"
         },
         {
           "airlines": [
@@ -480,7 +480,7 @@
           ],
           "destination": "KSFO",
           "exit": "ALPHE",
-          "waypoints": "ALPHE PMM BAE FSD DDY BPI BAM LLC LEGGS BDEGA3"
+          "waypoints": "ALPHE PMM BAE FSD DDY BPI BAM LLC LEGGS BDEGA4"
         }
       ],
       "exit_categories": {
@@ -601,7 +601,7 @@
           ],
           "destination": "KTUS",
           "exit": "YABRO",
-          "waypoints": "YABRO IOW LMN SLB LBL ACH OMM J104 SSO ZONNA1"
+          "waypoints": "YABRO IOW LMN SLB LBL ACH OMM J104 SSO ZONNA2"
         },
         {
           "airlines": [
@@ -684,7 +684,7 @@
           ],
           "destination": "KTUS",
           "exit": "YABRO",
-          "waypoints": "YABRO IOW LMN SLB LBL ACH OMM J104 SSO ZONNA1"
+          "waypoints": "YABRO IOW LMN SLB LBL ACH OMM J104 SSO ZONNA2"
         },
         {
           "airlines": [

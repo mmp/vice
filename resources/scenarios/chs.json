@@ -97,7 +97,7 @@
           "exit": "FILLI",
           "destination": "KDCA",
           "altitude": 31000,
-          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN WAVES CAPSS3",
+          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN WAVES CAPSS4",
           "airlines": [
             {
               "icao": "JIA",
@@ -109,7 +109,7 @@
           "exit": "VANNC",
           "destination": "KMDW",
           "altitude": 40000,
-          "waypoints": "MLTRE3 VANNC BURGG IIU DROSE FISSK6",
+          "waypoints": "MLTRE3 VANNC BURGG IIU DROSE FISSK7",
           "airlines": [
             {
               "icao": "SWA",
@@ -121,7 +121,7 @@
           "exit": "FILLI",
           "destination": "KIAD",
           "altitude": 27000,
-          "waypoints": "SWPFX3 FILLI FLO RDU BZNGA DORRN CAVLR5",
+          "waypoints": "SWPFX3 FILLI FLO RDU BZNGA DORRN CAVLR7",
           "airlines": [
             {
               "icao": "RPA",
@@ -133,7 +133,7 @@
           "exit": "VANNC",
           "destination": "KMSP",
           "altitude": 40000,
-          "waypoints": "MLTRE3 VANNC SPA FLM KAMMA KKILR3",
+          "waypoints": "MLTRE3 VANNC SPA FLM KAMMA KKILR4",
           "airlines": [
             {
               "icao": "SCX",
@@ -157,7 +157,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -169,7 +169,7 @@
           "exit": "VANNC",
           "destination": "KMDW",
           "altitude": 38000,
-          "waypoints": "MLTRE3 VANNC BURGG IIU DROSE FISSK6",
+          "waypoints": "MLTRE3 VANNC BURGG IIU DROSE FISSK7",
           "airlines": [
             {
               "icao": "SWA",
@@ -205,7 +205,7 @@
           "exit": "JYMSE",
           "destination": "KMSP",
           "altitude": 34000,
-          "waypoints": "MLTRE3 JYMSE BURGG FLM OBK MSN DLL KBULL JERMN MUSCL3",
+          "waypoints": "MLTRE3 JYMSE BURGG FLM OBK MSN DLL KBULL JERMN MUSCL4",
           "airlines": [
             {
               "icao": "DAL",
@@ -217,7 +217,7 @@
           "exit": "FILLI",
           "destination": "KIAD",
           "altitude": 27000,
-          "waypoints": "SWPFX3 FILLI FLO RDU BZNGA DORRN CAVLR5",
+          "waypoints": "SWPFX3 FILLI FLO RDU BZNGA DORRN CAVLR7",
           "airlines": [
             {
               "icao": "RPA",
@@ -229,7 +229,7 @@
           "exit": "FILLI",
           "destination": "KDCA",
           "altitude": 31000,
-          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN WAVES CAPSS3",
+          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN WAVES CAPSS4",
           "airlines": [
             {
               "icao": "JIA",
@@ -253,7 +253,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -289,7 +289,7 @@
           "exit": "FILLI",
           "destination": "KBWI",
           "altitude": 37000,
-          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN THHMP RAVNN6",
+          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN THHMP RAVNN9",
           "airlines": [
             {
               "icao": "SWA",
@@ -373,7 +373,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -421,7 +421,7 @@
           "exit": "FILLI",
           "destination": "KDCA",
           "altitude": 35000,
-          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN WAVES CAPSS3",
+          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN WAVES CAPSS4",
           "airlines": [
             {
               "icao": "AAL",
@@ -433,7 +433,7 @@
           "exit": "VANNC",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "MLTRE3 VANNC QUIWE KT24S ODF CORCE T414 MACEY KT24Q WINNG OZZZI1",
+          "waypoints": "MLTRE3 VANNC QUIWE KT24S ODF CORCE T414 MACEY KT24Q WINNG OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -457,7 +457,7 @@
           "exit": "CRE",
           "destination": "KJFK",
           "altitude": 35000,
-          "waypoints": "PLMTO3 CRE LANNA Q109 DFENC SAWED Q97 BYSEL RADDS SIE CAMRN4",
+          "waypoints": "PLMTO3 CRE LANNA Q109 DFENC SAWED Q97 BYSEL RADDS SIE CAMRN5",
           "airlines": [
             {
               "icao": "EDV",
@@ -493,7 +493,7 @@
           "exit": "FILLI",
           "destination": "KIAD",
           "altitude": 37000,
-          "waypoints": "SWPFX3 FILLI LCAPE Q87 ALWZZ OGRAE BZNGA DORRN CAVLR5",
+          "waypoints": "SWPFX3 FILLI LCAPE Q87 ALWZZ OGRAE BZNGA DORRN CAVLR7",
           "airlines": [
             {
               "icao": "UAL",
@@ -517,7 +517,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -577,7 +577,7 @@
           "exit": "CRE",
           "destination": "KJFK",
           "altitude": 33000,
-          "waypoints": "PLMTO3 CRE LANNA Q109 DFENC SAWED Q97 BYSEL RADDS SIE CAMRN4",
+          "waypoints": "PLMTO3 CRE LANNA Q109 DFENC SAWED Q97 BYSEL RADDS SIE CAMRN5",
           "airlines": [
             {
               "icao": "EDV",
@@ -589,7 +589,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -613,7 +613,7 @@
           "exit": "IRQ",
           "destination": "KHOU",
           "altitude": 40000,
-          "waypoints": "STUNO1 IRQ THRSR VLKNN SKNRR IZAAC MLU SWB WAPPL6",
+          "waypoints": "STUNO1 IRQ THRSR VLKNN SKNRR IZAAC MLU SWB WAPPL7",
           "airlines": [
             {
               "icao": "SWA",
@@ -637,7 +637,7 @@
           "exit": "GIPPL",
           "destination": "KMIA",
           "altitude": 36000,
-          "waypoints": "LGRHD3 GIPPL Q93 DEBRL CSTAL2",
+          "waypoints": "LGRHD3 GIPPL Q93 DEBRL CSTAL3",
           "airlines": [
             {
               "icao": "ENY",
@@ -649,7 +649,7 @@
           "exit": "IRQ",
           "destination": "KDEN",
           "altitude": 38000,
-          "waypoints": "STUNO1 IRQ AHN RMG J66 DEVAC MEM KM36G PER GCK KIISS CLASH4",
+          "waypoints": "STUNO1 IRQ AHN RMG J66 DEVAC MEM KM36G PER GCK KIISS CLASH5",
           "airlines": [
             {
               "icao": "SWA",
@@ -661,7 +661,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -685,7 +685,7 @@
           "exit": "IRQ",
           "destination": "KBNA",
           "altitude": 38000,
-          "waypoints": "STUNO1 IRQ JAGIR SWFFT2",
+          "waypoints": "STUNO1 IRQ JAGIR SWFFT3",
           "airlines": [
             {
               "icao": "SWA",
@@ -721,7 +721,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -757,7 +757,7 @@
           "exit": "VANNC",
           "destination": "KMDW",
           "altitude": 38000,
-          "waypoints": "MLTRE3 VANNC BURGG IIU DROSE FISSK6",
+          "waypoints": "MLTRE3 VANNC BURGG IIU DROSE FISSK7",
           "airlines": [
             {
               "icao": "SWA",
@@ -781,7 +781,7 @@
           "exit": "FILLI",
           "destination": "KIAD",
           "altitude": 27000,
-          "waypoints": "SWPFX3 FILLI FLO RDU BZNGA DORRN CAVLR5",
+          "waypoints": "SWPFX3 FILLI FLO RDU BZNGA DORRN CAVLR7",
           "airlines": [
             {
               "icao": "RPA",
@@ -805,7 +805,7 @@
           "exit": "FILLI",
           "destination": "KDCA",
           "altitude": 31000,
-          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN WAVES CAPSS3",
+          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN WAVES CAPSS4",
           "airlines": [
             {
               "icao": "JIA",
@@ -817,7 +817,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -865,7 +865,7 @@
           "exit": "FILLI",
           "destination": "KBWI",
           "altitude": 37000,
-          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN THHMP RAVNN6",
+          "waypoints": "SWPFX3 FILLI SARKY Q113 AARNN THHMP RAVNN9",
           "airlines": [
             {
               "icao": "SWA",
@@ -913,7 +913,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -961,7 +961,7 @@
           "exit": "VANNC",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "MLTRE3 VANNC QUIWE KT24S ODF CORCE T414 MACEY KT24Q WINNG OZZZI1",
+          "waypoints": "MLTRE3 VANNC QUIWE KT24S ODF CORCE T414 MACEY KT24Q WINNG OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -973,7 +973,7 @@
           "exit": "CRE",
           "destination": "KJFK",
           "altitude": 35000,
-          "waypoints": "PLMTO3 CRE LANNA Q109 DFENC SAWED Q97 BYSEL RADDS SIE CAMRN4",
+          "waypoints": "PLMTO3 CRE LANNA Q109 DFENC SAWED Q97 BYSEL RADDS SIE CAMRN5",
           "airlines": [
             {
               "icao": "EDV",
@@ -997,7 +997,7 @@
           "exit": "FILLI",
           "destination": "KIAD",
           "altitude": 37000,
-          "waypoints": "SWPFX3 FILLI LCAPE Q87 ALWZZ OGRAE BZNGA DORRN CAVLR5",
+          "waypoints": "SWPFX3 FILLI LCAPE Q87 ALWZZ OGRAE BZNGA DORRN CAVLR7",
           "airlines": [
             {
               "icao": "UAL",
@@ -1021,7 +1021,7 @@
           "exit": "ALD",
           "destination": "KATL",
           "altitude": 24000,
-          "waypoints": "STUNO1 ALD EEWOK JJEDI3",
+          "waypoints": "STUNO1 ALD EEWOK JJEDI4",
           "airlines": [
             {
               "icao": "DAL",
@@ -1057,7 +1057,7 @@
           "exit": "CRE",
           "destination": "KJFK",
           "altitude": 33000,
-          "waypoints": "PLMTO3 CRE LANNA Q109 DFENC SAWED Q97 BYSEL RADDS SIE CAMRN4",
+          "waypoints": "PLMTO3 CRE LANNA Q109 DFENC SAWED Q97 BYSEL RADDS SIE CAMRN5",
           "airlines": [
             {
               "icao": "EDV",
@@ -1169,7 +1169,7 @@
           "exit": "GIPPL",
           "destination": "KTPA",
           "altitude": 36000,
-          "waypoints": "KIAWA2 GIPPL Q85 BEEGE EDISN DADES1",
+          "waypoints": "KIAWA2 GIPPL Q85 BEEGE EDISN DADES2",
           "airlines": [
             {
               "icao": "EJA"

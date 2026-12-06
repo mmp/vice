@@ -863,7 +863,7 @@
           ],
           "destination": "KHOU",
           "exit": "SSKEE",
-          "waypoints": "SSKEE GUP CNX BGS LLO KIDDZ4"
+          "waypoints": "SSKEE GUP CNX BGS LLO KIDDZ5"
         },
         {
           "airlines": [
@@ -1006,7 +1006,7 @@
           ],
           "destination": "KOAK",
           "exit": "KENNO",
-          "waypoints": "KENNO RUSME OAKES2"
+          "waypoints": "KENNO RUSME OAKES3"
         },
         {
           "airlines": [
@@ -1048,7 +1048,7 @@
           ],
           "destination": "KPDX",
           "exit": "KENNO",
-          "waypoints": "KENNO OAL YERIN MOXEE TMBRS3"
+          "waypoints": "KENNO OAL YERIN MOXEE TMBRS4"
         },
         {
           "airlines": [
@@ -1144,7 +1144,7 @@
           ],
           "destination": "KDEN",
           "exit": "TUKRR",
-          "waypoints": "TUKRR BUMMP SSKII3"
+          "waypoints": "TUKRR BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1274,7 +1274,7 @@
           ],
           "destination": "KATL",
           "exit": "SSKEE",
-          "waypoints": "SSKEE ABQ J72 TXO KVLIP FUZ MLU MHZ ORRKK GNDLF2"
+          "waypoints": "SSKEE ABQ J72 TXO KVLIP FUZ MLU MHZ ORRKK GNDLF3"
         },
         {
           "airlines": [

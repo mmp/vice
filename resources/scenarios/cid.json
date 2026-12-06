@@ -145,7 +145,7 @@
           ],
           "altitude": 34000,
           "destination": "KDEN",
-          "waypoints": "OBH BRWRY LAWGR3",
+          "waypoints": "OBH BRWRY LAWGR4",
           "exit": "OBH"
         },
         {
@@ -157,7 +157,7 @@
           ],
           "altitude": 28000,
           "destination": "KMSP",
-          "waypoints": "MNOSO BLUEM4",
+          "waypoints": "MNOSO BLUEM5",
           "exit": "MNOSO"
         },
         {
@@ -225,7 +225,7 @@
           ],
           "altitude": 36000,
           "destination": "KLAS",
-          "waypoints": "IOW IRK J96 KIDER J96 GCK J110 RSK J64 TBC SQIRE RKSTR3",
+          "waypoints": "IOW IRK J96 KIDER J96 GCK J110 RSK J64 TBC SQIRE RKSTR4",
           "exit": "IOW"
         },
         {
@@ -237,7 +237,7 @@
           ],
           "altitude": 33000,
           "destination": "KPIE",
-          "waypoints": "IOW STL J151 VUZ ACORI BANGZ1",
+          "waypoints": "IOW STL J151 VUZ ACORI BANGZ2",
           "exit": "IOW"
         },
         {
@@ -316,7 +316,7 @@
           ],
           "altitude": 43000,
           "destination": "KAPA",
-          "waypoints": "DSM OVR HLC FRAAY DUNNN5",
+          "waypoints": "DSM OVR HLC FRAAY DUNNN6",
           "exit": "DSM"
         },
         {

@@ -356,7 +356,7 @@
           ],
           "destination": "KIAH",
           "exit": "SINKR",
-          "waypoints": "SINKR TIIDE Q31 DHART SWB ZEEKK2"
+          "waypoints": "SINKR TIIDE Q31 DHART SWB ZEEKK3"
         },
         {
           "airlines": [
@@ -398,7 +398,7 @@
           ],
           "destination": "KDCA",
           "exit": "GRIVY",
-          "waypoints": "GRIVY BUCKO FRDMM5"
+          "waypoints": "GRIVY BUCKO FRDMM7"
         },
         {
           "airlines": [
@@ -411,7 +411,7 @@
           ],
           "destination": "KMSP",
           "exit": "MONEE",
-          "waypoints": "MONEE SLLAP Q440 IDIOM MUSCL3"
+          "waypoints": "MONEE SLLAP Q440 IDIOM MUSCL4"
         },
         {
           "airlines": [
@@ -460,7 +460,7 @@
           ],
           "destination": "PANC",
           "exit": "GNZOE",
-          "waypoints": "GNZOE SSM 50N087W 52N090W 56N100W 58N110W 60N120W 62N130W 62N141W TIEKL WITTI4"
+          "waypoints": "GNZOE SSM 50N087W 52N090W 56N100W 58N110W 60N120W 62N130W 62N141W TIEKL WITTI5"
         },
         {
           "airlines": [
@@ -658,7 +658,7 @@
           ],
           "destination": "KMDW",
           "exit": "SNDRS",
-          "waypoints": "SNDRS BAGEL PANGG5"
+          "waypoints": "SNDRS BAGEL PANGG7"
         },
         {
           "airlines": [
@@ -894,7 +894,7 @@
           ],
           "destination": "KMDW",
           "exit": "SNDRS",
-          "waypoints": "SNDRS BAGEL PANGG5"
+          "waypoints": "SNDRS BAGEL PANGG7"
         },
         {
           "airlines": [
@@ -914,7 +914,7 @@
           ],
           "destination": "KAPA",
           "exit": "BGHRT",
-          "waypoints": "BGHRT KEOKK J26 LOAMY LEFAM Q90 ATIJA FRAAY DUNNN5"
+          "waypoints": "BGHRT KEOKK J26 LOAMY LEFAM Q90 ATIJA FRAAY DUNNN6"
         },
         {
           "airlines": [
@@ -1093,7 +1093,7 @@
           ],
           "destination": "KMDW",
           "exit": "KAYLN",
-          "waypoints": "KAYLN BAGEL PANGG5"
+          "waypoints": "KAYLN BAGEL PANGG7"
         },
         {
           "airlines": [
@@ -1113,7 +1113,7 @@
           ],
           "destination": "KAPF",
           "exit": "CLVIN",
-          "waypoints": "CLVIN CYNTA SHFTY5"
+          "waypoints": "CLVIN CYNTA SHFTY6"
         },
         {
           "airlines": [
@@ -1133,7 +1133,7 @@
           ],
           "destination": "KHOU",
           "exit": "SINKR",
-          "waypoints": "SINKR PXV J131 LIT J180 SWB WAPPL6"
+          "waypoints": "SINKR PXV J131 LIT J180 SWB WAPPL7"
         }
       ],
       "exit_categories": {

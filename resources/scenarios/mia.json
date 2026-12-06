@@ -284,7 +284,7 @@
           "destination": "KATL",
           "exit": "STYMY",
           "scratchpad": "FLM",
-          "waypoints": "STYMY Q77 MJAMS Q77 SHRKS LAIRI LARZZ SITTH2"
+          "waypoints": "STYMY Q77 MJAMS Q77 SHRKS LAIRI LARZZ SITTH3"
         },
         {
           "airlines": [
@@ -327,7 +327,7 @@
           "destination": "KJFK",
           "exit": "ALYRA",
           "scratchpad": "FOL",
-          "waypoints": "ALYRA ROWSY Y309 FLRDA SAGGY CHIEZ Q133 KALDA Q97 DLAAY RADDS SIE CAMRN4"
+          "waypoints": "ALYRA ROWSY Y309 FLRDA SAGGY CHIEZ Q133 KALDA Q97 DLAAY RADDS SIE CAMRN5"
         },
         {
           "airlines": [
@@ -350,7 +350,7 @@
           "destination": "KDFW",
           "exit": "DOLIE",
           "scratchpad": "BNG",
-          "waypoints": "DOLIE CIGAR Y290 BLVNS REDFN Q105 HRV PNUTS BEREE2"
+          "waypoints": "DOLIE CIGAR Y290 BLVNS REDFN Q105 HRV PNUTS BEREE3"
         },
         {
           "airlines": [
@@ -567,7 +567,7 @@
           "destination": "KMSP",
           "exit": "SMELZ",
           "scratchpad": "HUR",
-          "waypoints": "SMELZ Q116 VLKNN GETME J151 STL IOW MNOSO BLUEM4"
+          "waypoints": "SMELZ Q116 VLKNN GETME J151 STL IOW MNOSO BLUEM5"
         },
         {
           "airlines": [
@@ -622,7 +622,7 @@
           "destination": "KCLT",
           "exit": "DUCEN",
           "scratchpad": "ALT",
-          "waypoints": "DUCEN Q87 VIYAP CHECR STOCR3"
+          "waypoints": "DUCEN Q87 VIYAP CHECR STOCR7"
         },
         {
           "airlines": [
@@ -979,7 +979,7 @@
           "destination": "KATL",
           "exit": "STYMY",
           "scratchpad": "FRS",
-          "waypoints": "STYMY Q77 SHRKS LAIRI LARZZ JJEDI3"
+          "waypoints": "STYMY Q77 SHRKS LAIRI LARZZ JJEDI4"
         },
         {
           "airlines": [
@@ -1068,7 +1068,7 @@
           "destination": "KDEN",
           "exit": "SMELZ",
           "scratchpad": "HRO",
-          "waypoints": "SMELZ Q116 JAWJA CABLO DEFUN CEW MHZ KIISS CLASH4"
+          "waypoints": "SMELZ Q116 JAWJA CABLO DEFUN CEW MHZ KIISS CLASH5"
         },
         {
           "airlines": [
@@ -1713,7 +1713,7 @@
           "destination": "KJFK",
           "exit": "ALYRA",
           "scratchpad": "F37",
-          "waypoints": "ALYRA PELCN Y309 FLRDA SAGGY CHIEZ Q133 KALDA Q97 DLAAY RADDS SIE CAMRN4"
+          "waypoints": "ALYRA PELCN Y309 FLRDA SAGGY CHIEZ Q133 KALDA Q97 DLAAY RADDS SIE CAMRN5"
         },
         {
           "airlines": [
@@ -2103,7 +2103,7 @@
           "destination": "KJFK",
           "exit": "ALYRA",
           "scratchpad": "F37",
-          "waypoints": "ALYRA PELCN Y309 FLRDA SAGGY CHIEZ Q133 KALDA Q97 DLAAY RADDS SIE CAMRN4"
+          "waypoints": "ALYRA PELCN Y309 FLRDA SAGGY CHIEZ Q133 KALDA Q97 DLAAY RADDS SIE CAMRN5"
         },
         {
           "airlines": [
@@ -2408,7 +2408,7 @@
           "destination": "KMDW",
           "exit": "STYMY",
           "scratchpad": "F34",
-          "waypoints": "STYMY Q77 SHRKS TEUFL Q77 WIGVO ODF IIU DROSE FISSK6"
+          "waypoints": "STYMY Q77 SHRKS TEUFL Q77 WIGVO ODF IIU DROSE FISSK7"
         },
         {
           "airlines": [
@@ -2450,7 +2450,7 @@
           "destination": "KJFK",
           "exit": "ALYRA",
           "scratchpad": "F37",
-          "waypoints": "ALYRA PELCN Y309 FLRDA SAGGY CHIEZ Q133 KALDA Q97 DLAAY RADDS SIE CAMRN4"
+          "waypoints": "ALYRA PELCN Y309 FLRDA SAGGY CHIEZ Q133 KALDA Q97 DLAAY RADDS SIE CAMRN5"
         },
         {
           "airlines": [

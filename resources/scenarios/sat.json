@@ -168,7 +168,7 @@
           ],
           "destination": "KHOU",
           "exit": "WHAEL",
-          "waypoints": "WHAEL BELLR5"
+          "waypoints": "WHAEL BELLR6"
         },
         {
           "airlines": [
@@ -208,7 +208,7 @@
           ],
           "destination": "KATL",
           "exit": "MOLLR",
-          "waypoints": "MOLLR Q24 PAYTN SHYRE HOBTT2"
+          "waypoints": "MOLLR Q24 PAYTN SHYRE HOBTT3"
         },
         {
           "airlines": [
@@ -218,7 +218,7 @@
           ],
           "destination": "KBNA",
           "exit": "WHAEL",
-          "waypoints": "WHAEL IAH J29 MEM CHSNE2"
+          "waypoints": "WHAEL IAH J29 MEM CHSNE3"
         },
         {
           "airlines": [

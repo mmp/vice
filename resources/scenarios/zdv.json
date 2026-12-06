@@ -599,7 +599,7 @@
           "altitude": 37000,
           "destination": "KMSP",
           "exit": "JEWLS",
-          "waypoints": "JEWLS GLD ONL SSWAN TORGY3"
+          "waypoints": "JEWLS GLD ONL SSWAN TORGY4"
         },
         {
           "airlines": [
@@ -635,7 +635,7 @@
           "altitude": 37000,
           "destination": "KATL",
           "exit": "JEWLS",
-          "waypoints": "JEWLS GCK BVO RZC MEMFS HUTCC KNSAW RUSSA GLAVN1"
+          "waypoints": "JEWLS GCK BVO RZC MEMFS HUTCC KNSAW RUSSA GLAVN2"
         },
         {
           "airlines": [
@@ -647,7 +647,7 @@
           "altitude": 36000,
           "destination": "KLAS",
           "exit": "PUB",
-          "waypoints": "PUB TYEGR CHOWW3"
+          "waypoints": "PUB TYEGR CHOWW4"
         },
         {
           "airlines": [

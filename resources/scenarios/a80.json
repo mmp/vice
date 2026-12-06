@@ -342,7 +342,7 @@
           "destination": "KMCO",
           "exit": "WALET",
           "altitude": [31000, 33000, 35000, 37000],
-          "waypoints": "WALET ZJAYX GRNCH4"
+          "waypoints": "WALET ZJAYX GRNCH5"
         },
         {
           "airlines": [
@@ -362,7 +362,7 @@
           "destination": "KFLL",
           "altitude": [31000, 33000, 35000, 37000],
           "exit": "WALET",
-          "waypoints": "WALET ZPLEN TEEKY3"
+          "waypoints": "WALET ZPLEN TEEKY4"
         },
         {
           "airlines": [
@@ -390,7 +390,7 @@
           "destination": "KMIA",
           "altitude": [31000, 37000, 39000],
           "exit": "LUCKK",
-          "waypoints": "LUCKK HONID FROGZ4"
+          "waypoints": "LUCKK HONID FROGZ5"
         },
         {
           "airlines": [
@@ -414,7 +414,7 @@
           "destination": "KDFW",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "STNGA",
-          "waypoints": "STNGA MLU YUYUN BEREE2"
+          "waypoints": "STNGA MLU YUYUN BEREE3"
         },
         {
           "airlines": [
@@ -438,7 +438,7 @@
           "destination": "KBWI",
           "altitude": [31000, 33000, 35000, 37000, 39000],
           "exit": "KELLN",
-          "waypoints": "KELLN Q58 PEETT THHMP RAVNN6"
+          "waypoints": "KELLN Q58 PEETT THHMP RAVNN9"
         },
         {
           "airlines": [
@@ -486,7 +486,7 @@
           "destination": "KDCA",
           "altitude": [31000, 33000, 35000, 37000, 39000],
           "exit": "KELLN",
-          "waypoints": "KELLN Q56 KIWII WAVES CAPSS3"
+          "waypoints": "KELLN Q56 KIWII WAVES CAPSS4"
         },
         {
           "airlines": [
@@ -546,7 +546,7 @@
           "destination": "KDEN",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "YAALL",
-          "waypoints": "YAALL J14 KOMMA J14 PNH ESPAN GNDLA TBARR3"
+          "waypoints": "YAALL J14 KOMMA J14 PNH ESPAN GNDLA TBARR4"
         },
         {
           "airlines": [
@@ -566,7 +566,7 @@
           "destination": "KTPA",
           "altitude": [31000, 33000, 35000, 37000, 39000],
           "exit": "LUCKK",
-          "waypoints": "LUCKK HONID MAATY4"
+          "waypoints": "LUCKK HONID MAATY6"
         },
         {
           "airlines": [
@@ -594,7 +594,7 @@
           "destination": "KIAH",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "STNGA",
-          "waypoints": "STNGA MHZ AEX DOOBI2"
+          "waypoints": "STNGA MHZ AEX DOOBI3"
         },
         {
           "airlines": [
@@ -660,7 +660,7 @@
           "destination": "KLAS",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "STNGA",
-          "waypoints": "STNGA KF18I EIC UIM GTH CNX HAHHAA RKSTR3"
+          "waypoints": "STNGA KF18I EIC UIM GTH CNX HAHHAA RKSTR4"
         },
         {
           "airlines": [
@@ -948,7 +948,7 @@
           "destination": "KPDX",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "RESPE",
-          "waypoints": "RESPE IIU AXC LMN LNK KP66C KD72A CZI KU87S COD BAXGO BEAMO JKNOX HHOOD5"
+          "waypoints": "RESPE IIU AXC LMN LNK KP66C KD72A CZI KU87S COD BAXGO BEAMO JKNOX HHOOD6"
         },
         {
           "airlines": [
@@ -1520,7 +1520,7 @@
           "destination": "KCVG",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "SMTTH",
-          "waypoints": "SMTTH ARTUR JAKIE6"
+          "waypoints": "SMTTH ARTUR JAKIE7"
         },
         {
           "airlines": [
@@ -1540,7 +1540,7 @@
           "destination": "KMDW",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "RESPE",
-          "waypoints": "RESPE IIU DROSE FISSK6"
+          "waypoints": "RESPE IIU DROSE FISSK7"
         },
         {
           "airlines": [
@@ -1572,7 +1572,7 @@
           "destination": "KCMH",
           "altitude": [31000, 33000, 35000, 37000, 39000],
           "exit": "SMTTH",
-          "waypoints": "SMTTH Q67 JONEN MCGNS SCRLT2"
+          "waypoints": "SMTTH Q67 JONEN MCGNS SCRLT3"
         },
         {
           "airlines": [
@@ -1684,7 +1684,7 @@
           "destination": "KRSW",
           "altitude": [31000, 33000, 35000, 37000, 39000],
           "exit": "LUCKK",
-          "waypoints": "LUCKK HONID Q81 NICKI PLYER TYNEE3"
+          "waypoints": "LUCKK HONID Q81 NICKI PLYER TYNEE4"
         },
         {
           "airlines": [
@@ -1888,7 +1888,7 @@
           "destination": "KHOU",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "STNGA",
-          "waypoints": "STNGA MHZ AEX WAPPL6"
+          "waypoints": "STNGA MHZ AEX WAPPL7"
         },
         {
           "airlines": [
@@ -2247,7 +2247,7 @@
           "destination": "KMSP",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "HANKO",
-          "waypoints": "HANKO MEM J35 FAM J151 STL IOW MNOSO BLUEM4"
+          "waypoints": "HANKO MEM J35 FAM J151 STL IOW MNOSO BLUEM5"
         },
         {
           "airlines": [
@@ -2303,7 +2303,7 @@
           "destination": "KBNA",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "HANKO",
-          "waypoints": "HANKO TINCA CHSNE2"
+          "waypoints": "HANKO TINCA CHSNE3"
         },
         {
           "airlines": [
@@ -2335,7 +2335,7 @@
           "destination": "KJFK",
           "altitude": [31000, 33000, 35000, 37000, 39000],
           "exit": "HRTWL",
-          "waypoints": "HRTWL Q64 SAWED Q108 SIE CAMRN4"
+          "waypoints": "HRTWL Q64 SAWED Q108 SIE CAMRN5"
         },
         {
           "airlines": [
@@ -2703,7 +2703,7 @@
           "destination": "KSAT",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "STEIT",
-          "waypoints": "STEIT AEX CAAGE QERVO1"
+          "waypoints": "STEIT AEX CAAGE QERVO3"
         },
         {
           "airlines": [
@@ -2823,7 +2823,7 @@
           "destination": "KSBA",
           "altitude": [30000, 32000, 34000, 36000, 38000],
           "exit": "SARGE",
-          "waypoints": "SARGE MGMRY MEI MHZ ACT INK ELP ONRTH KA24O FASIR HEC PITBL1"
+          "waypoints": "SARGE MGMRY MEI MHZ ACT INK ELP ONRTH KA24O FASIR HEC PITBL2"
         },
         {
           "airlines": [

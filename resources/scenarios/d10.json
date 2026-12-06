@@ -697,7 +697,7 @@
           "exit": "ZALEA",
           "destination": "KMCO",
           "altitude": 35000,
-          "waypoints": "MRSSH3 ZALEA SWB AEX FATSO Q105 REDFN Y280 CHRGE PRICY4",
+          "waypoints": "MRSSH3 ZALEA SWB AEX FATSO Q105 REDFN Y280 CHRGE PRICY5",
           "airlines": [
             {
               "icao": "UPS",
@@ -845,7 +845,7 @@
           "exit": "FORCK",
           "destination": "KMEM",
           "altitude": 33000,
-          "waypoints": "FORCK ELD HOBRK3",
+          "waypoints": "FORCK ELD HOBRK4",
           "airlines": [
             {
               "icao": "AAL",
@@ -905,7 +905,7 @@
           "exit": "ADM",
           "destination": "PANC",
           "altitude": 40000,
-          "waypoints": "LOWGN8 ADM IFI HLC RAP MLS GGW YEGGA YQU MITOM NCA10 YAK J501 JOH WITTI WITTI4",
+          "waypoints": "LOWGN8 ADM IFI HLC RAP MLS GGW YEGGA YQU MITOM NCA10 YAK J501 JOH WITTI WITTI5",
           "airlines": [
             {
               "icao": "CAL",
@@ -953,7 +953,7 @@
           "exit": "HULZE",
           "destination": "KLAS",
           "altitude": 32000,
-          "waypoints": "HRPER4 HULZE TXO J72 GUP HAHAA RKSTR3",
+          "waypoints": "HRPER4 HULZE TXO J72 GUP HAHAA RKSTR4",
           "airlines": [
             {
               "icao": "AAL",
@@ -1013,7 +1013,7 @@
           "exit": "ELLVR",
           "destination": "KHOU",
           "altitude": 25000,
-          "waypoints": "ARDIA7 ELLVR NNEAL KIDDZ4",
+          "waypoints": "ARDIA7 ELLVR NNEAL KIDDZ5",
           "airlines": [
             {
               "icao": "ENY",
@@ -1301,7 +1301,7 @@
           "exit": "WINDU",
           "destination": "KSAT",
           "altitude": 30000,
-          "waypoints": "JASPA7 WINDU QERVO1",
+          "waypoints": "JASPA7 WINDU QERVO3",
           "airlines": [
             {
               "icao": "AAL",
@@ -1405,7 +1405,7 @@
           "exit": "HUDAD",
           "destination": "KPDX",
           "altitude": 34000,
-          "waypoints": "HUDAD3 HUDAD PNH KD48U KU75M JOTBA HHOOD5",
+          "waypoints": "HUDAD3 HUDAD PNH KD48U KU75M JOTBA HHOOD6",
           "airlines": [
             {
               "icao": "ASA",
@@ -1425,7 +1425,7 @@
           "exit": "LOOSE",
           "destination": "KATL",
           "altitude": 35000,
-          "waypoints": "TRYTN4 LOOSE MEMFS HUTCC KNSAW RUSSA GLAVN1",
+          "waypoints": "TRYTN4 LOOSE MEMFS HUTCC KNSAW RUSSA GLAVN2",
           "airlines": [
             {
               "icao": "AAL",
@@ -1965,7 +1965,7 @@
           "destination": "KATL",
           "exit": "FORCK",
           "scratchpad": "HAN",
-          "waypoints": "FORCK ELD MERDN DUUCK ORRKK HOBTT2"
+          "waypoints": "FORCK ELD MERDN DUUCK ORRKK HOBTT3"
         },
         {
           "airlines": [
@@ -1975,7 +1975,7 @@
           ],
           "destination": "KHOU",
           "exit": "ELLVR",
-          "waypoints": "ELLVR NNEAL KIDDZ4"
+          "waypoints": "ELLVR NNEAL KIDDZ5"
         },
         {
           "airlines": [
@@ -1985,7 +1985,7 @@
           ],
           "destination": "KDEN",
           "exit": "ROLLS",
-          "waypoints": "ROLLS DRAWL HALEN NIIXX3"
+          "waypoints": "ROLLS DRAWL HALEN NIIXX4"
         },
         {
           "airlines": [
@@ -1995,7 +1995,7 @@
           ],
           "destination": "KLAS",
           "exit": "HULZE",
-          "waypoints": "HULZE TXO KA30U KA33Q HAHAA RKSTR3"
+          "waypoints": "HULZE TXO KA30U KA33Q HAHAA RKSTR4"
         },
         {
           "airlines": [
@@ -2059,7 +2059,7 @@
           ],
           "destination": "KMCO",
           "exit": "ZALEA",
-          "waypoints": "ZALEA HRV Q105 REDFN Y280 CHRGE PRICY3"
+          "waypoints": "ZALEA HRV Q105 REDFN Y280 CHRGE PRICY5"
         },
         {
           "airlines": [
@@ -2069,7 +2069,7 @@
           ],
           "destination": "KFLL",
           "exit": "ZALEA",
-          "waypoints": "ZALEA HRV Q105 BLVNS Y290 OCHHO VNECK TEEKY3"
+          "waypoints": "ZALEA HRV Q105 BLVNS Y290 OCHHO VNECK TEEKY4"
         },
         {
           "airlines": [
@@ -2079,7 +2079,7 @@
           ],
           "destination": "KMSP",
           "exit": "TUL",
-          "waypoints": "TUL STJ ROKKK NITZR3"
+          "waypoints": "TUL STJ ROKKK NITZR4"
         },
         {
           "airlines": [
@@ -2089,7 +2089,7 @@
           ],
           "destination": "KPDX",
           "exit": "HUDAD",
-          "waypoints": "HUDAD KA39W KD48U KU63Q KU69O KU81K JOTBA HHOOD4"
+          "waypoints": "HUDAD KA39W KD48U KU63Q KU69O KU81K JOTBA HHOOD6"
         },
         {
           "airlines": [
@@ -2099,7 +2099,7 @@
           ],
           "destination": "KOAK",
           "exit": "HULZE",
-          "waypoints": "HULZE FTI J58 RSK BCE ILC KITTN KATTS TATOO MONOH OAKES2"
+          "waypoints": "HULZE FTI J58 RSK BCE ILC KITTN KATTS TATOO MONOH OAKES3"
         },
         {
           "airlines": [

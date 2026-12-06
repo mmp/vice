@@ -436,7 +436,7 @@
           "destination": "KOAK",
           "exit": "COREZ",
           "scratchpad": "LDB",
-          "waypoints": "LADYJ4 COREZ RGOOD EMZOH3"
+          "waypoints": "LADYJ4 COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -448,7 +448,7 @@
           "destination": "KOAK",
           "exit": "COREZ",
           "scratchpad": "LDB",
-          "waypoints": "LADYJ4 COREZ RGOOD EMZOH3"
+          "waypoints": "LADYJ4 COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -460,7 +460,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "CLP",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -471,7 +471,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "CLP",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -482,7 +482,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "CLP",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -493,7 +493,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "CLP",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -504,7 +504,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "CLP",
-          "waypoints": "LAS SSKII3"
+          "waypoints": "LAS SSKII4"
         },
         {
           "airlines": [
@@ -515,7 +515,7 @@
           "destination": "KPDX",
           "exit": "SCTRR",
           "scratchpad": "SMR",
-          "waypoints": "SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -526,7 +526,7 @@
           "destination": "KPDX",
           "exit": "SCTRR",
           "scratchpad": "SMR",
-          "waypoints": "SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -537,7 +537,7 @@
           "destination": "KPDX",
           "exit": "SCTRR",
           "scratchpad": "SMR",
-          "waypoints": "SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -720,7 +720,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "CLP",
-          "waypoints": "LAS J146 DICEE BUMMP SSKII3"
+          "waypoints": "LAS J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -731,7 +731,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "CLP",
-          "waypoints": "LAS J146 DICEE BUMMP SSKII3"
+          "waypoints": "LAS J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -742,7 +742,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "CLP",
-          "waypoints": "LAS J146 DICEE BUMMP SSKII3"
+          "waypoints": "LAS J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -764,7 +764,7 @@
           "destination": "KIAD",
           "exit": "BEALE",
           "scratchpad": "OSH",
-          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ4"
+          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -775,7 +775,7 @@
           "destination": "KIAD",
           "exit": "BEALE",
           "scratchpad": "OSH",
-          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ4"
+          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -869,7 +869,7 @@
           "destination": "KBWI",
           "exit": "CLEEE",
           "scratchpad": "DOT",
-          "waypoints": "CLEEE PKE J96 LANCY ABQ BVO SGF FAM PXV J78 HVQ CACYE RAVNN7"
+          "waypoints": "CLEEE PKE J96 LANCY ABQ BVO SGF FAM PXV J78 HVQ CACYE RAVNN9"
         },
         {
           "airlines": [
@@ -1161,7 +1161,7 @@
           "destination": "KOAK",
           "exit": "COREZ.E",
           "scratchpad": "WDY",
-          "waypoints": "WNNDY3 COREZ RGOOD EMZOH3"
+          "waypoints": "WNNDY3 COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -1173,7 +1173,7 @@
           "destination": "KOAK",
           "exit": "COREZ.E",
           "scratchpad": "WDY",
-          "waypoints": "WNNDY3 COREZ RGOOD EMZOH3"
+          "waypoints": "WNNDY3 COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -1185,7 +1185,7 @@
           "destination": "KDEN",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1196,7 +1196,7 @@
           "destination": "KDEN",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1207,7 +1207,7 @@
           "destination": "KDEN",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1218,7 +1218,7 @@
           "destination": "KDEN",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1229,7 +1229,7 @@
           "destination": "KDEN",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1240,7 +1240,7 @@
           "destination": "KPDX",
           "exit": "SCTRR.E",
           "scratchpad": "RTN",
-          "waypoints": "SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -1251,7 +1251,7 @@
           "destination": "KPDX",
           "exit": "SCTRR.E",
           "scratchpad": "RTN",
-          "waypoints": "SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -1262,7 +1262,7 @@
           "destination": "KPDX",
           "exit": "SCTRR.E",
           "scratchpad": "RTN",
-          "waypoints": "SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -1433,7 +1433,7 @@
           "destination": "KDEN",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1444,7 +1444,7 @@
           "destination": "KDEN",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1456,7 +1456,7 @@
           "destination": "KDEN",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1478,7 +1478,7 @@
           "destination": "KIAD",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ4"
+          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -1489,7 +1489,7 @@
           "destination": "KIAD",
           "exit": "BEALE.E",
           "scratchpad": "GRD",
-          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ4"
+          "waypoints": "BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -1583,7 +1583,7 @@
           "destination": "KBWI",
           "exit": "TRM",
           "scratchpad": "TRM",
-          "waypoints": "TRM PKE J96 LANCY ABQ BVO SGF FAM PXV J78 HVQ CACYE RAVNN7"
+          "waypoints": "TRM PKE J96 LANCY ABQ BVO SGF FAM PXV J78 HVQ CACYE RAVNN9"
         },
         {
           "airlines": [
@@ -1786,7 +1786,7 @@
           "destination": "KDEN",
           "exit": "BEALE.O",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1797,7 +1797,7 @@
           "destination": "KDEN",
           "exit": "BEALE.O",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1808,7 +1808,7 @@
           "destination": "KDEN",
           "exit": "BEALE.O",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1819,7 +1819,7 @@
           "destination": "KDEN",
           "exit": "BEALE.O",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1830,7 +1830,7 @@
           "destination": "KDEN",
           "exit": "BEALE",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -1841,7 +1841,7 @@
           "destination": "KPDX",
           "exit": "SCTRR.O",
           "scratchpad": "KYO",
-          "waypoints": "KYLOW1 SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "KYLOW1 SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -1852,7 +1852,7 @@
           "destination": "KPDX",
           "exit": "SCTRR.O",
           "scratchpad": "KYO",
-          "waypoints": "KYLOW1 SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "KYLOW1 SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -1863,7 +1863,7 @@
           "destination": "KPDX",
           "exit": "SCTRR.O",
           "scratchpad": "KYO",
-          "waypoints": "KYLOW1 SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "KYLOW1 SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -2024,7 +2024,7 @@
           "destination": "KDEN",
           "exit": "BEALE.O",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -2035,7 +2035,7 @@
           "destination": "KDEN",
           "exit": "BEALE.O",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -2046,7 +2046,7 @@
           "destination": "KDEN",
           "exit": "BEALE.O",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII3"
+          "waypoints": "STHBY1 BEALE J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -2068,7 +2068,7 @@
           "destination": "KIAD",
           "exit": "BEALE.O",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ4"
+          "waypoints": "STHBY1 BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -2079,7 +2079,7 @@
           "destination": "KIAD",
           "exit": "BEALE.O",
           "scratchpad": "SCH",
-          "waypoints": "STHBY1 BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ4"
+          "waypoints": "STHBY1 BEALE J146 DVC HLC STJ SPI J80 VHP APE MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -2173,7 +2173,7 @@
           "destination": "KBWI",
           "exit": "CLEEE.O",
           "scratchpad": "SDT",
-          "waypoints": "STHBY1 CLEEE PKE J96 LANCY ABQ BVO SGF FAM PXV J78 HVQ CACYE RAVNN7"
+          "waypoints": "STHBY1 CLEEE PKE J96 LANCY ABQ BVO SGF FAM PXV J78 HVQ CACYE RAVNN9"
         },
         {
           "airlines": [
@@ -2483,7 +2483,7 @@
           "destination": "KOAK",
           "exit": "OROSZ",
           "scratchpad": "HRC",
-          "waypoints": "OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -2516,7 +2516,7 @@
           "destination": "KPDX",
           "exit": "IKAYE",
           "scratchpad": "HRY",
-          "waypoints": "IKAYE TESEA SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "IKAYE TESEA SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -2527,7 +2527,7 @@
           "destination": "KPDX",
           "exit": "HHERO",
           "scratchpad": "MIK",
-          "waypoints": "HHERO IKAYE TESEA SCTRR SNS SPNSR TMBRS2"
+          "waypoints": "HHERO IKAYE TESEA SCTRR SNS SPNSR TMBRS4"
         },
         {
           "airlines": [
@@ -2602,7 +2602,7 @@
           "destination": "KSLC",
           "exit": "BEALE",
           "scratchpad": "FIN",
-          "waypoints": "BEALE Q842 WINEN MLF QWENN5"
+          "waypoints": "BEALE Q842 WINEN MLF QWENN7"
         },
         {
           "airlines": [
@@ -2630,7 +2630,7 @@
           "destination": "KLAS",
           "exit": "MISEN",
           "scratchpad": "FIN",
-          "waypoints": "MISEN RNDRZ3"
+          "waypoints": "MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -2698,7 +2698,7 @@
           "destination": "KATL",
           "exit": "AVRRY.S",
           "scratchpad": "STY",
-          "waypoints": "AVRRY LANCY J78 ABQ ACH TCC CRUSR FSM MEMFS HUTCC KNSAW RUSSA GLAVN1"
+          "waypoints": "AVRRY LANCY J78 ABQ ACH TCC CRUSR FSM MEMFS HUTCC KNSAW RUSSA GLAVN2"
         },
         {
           "airlines": [
@@ -2845,7 +2845,7 @@
           "destination": "KLAS",
           "exit": "MISEN",
           "scratchpad": "ZMM",
-          "waypoints": "MISEN RNDRZ3"
+          "waypoints": "MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -2856,7 +2856,7 @@
           "destination": "KMDW",
           "exit": "BEALE",
           "scratchpad": "ZMM",
-          "waypoints": "BEALE J146 DICEE KD48S GLD KP60C PWE JALAP ENDEE6"
+          "waypoints": "BEALE J146 DICEE KD48S GLD KP60C PWE JALAP ENDEE8"
         },
         {
           "airlines": [
@@ -2867,7 +2867,7 @@
           "destination": "KHOU",
           "exit": "CNERY",
           "scratchpad": "FRT",
-          "waypoints": "CNERY BLH J169 KOFFA J169 TFD J50 SSO ELP J2 FST J138 SAT BELLR5"
+          "waypoints": "CNERY BLH J169 KOFFA J169 TFD J50 SSO ELP J2 FST J138 SAT BELLR6"
         },
         {
           "airlines": [
@@ -2878,7 +2878,7 @@
           "destination": "KOAK",
           "exit": "COREZ",
           "scratchpad": "TPO",
-          "waypoints": "TOPMM5 COREZ RGOOD EMZOH3"
+          "waypoints": "TOPMM5 COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -3206,7 +3206,7 @@
           "destination": "KSEA",
           "exit": "CSTRO",
           "scratchpad": "ORH",
-          "waypoints": "OROSZ2 CSTRO SHIMR LKV HAWKZ7"
+          "waypoints": "OROSZ2 CSTRO SHIMR LKV HAWKZ8"
         },
         {
           "airlines": [
@@ -3228,7 +3228,7 @@
           "destination": "KSFO",
           "exit": "COREZ",
           "scratchpad": "ORB",
-          "waypoints": "OROSZ2 COREZ MAKRS SERFR WWAVS1"
+          "waypoints": "OROSZ2 COREZ MAKRS SERFR WWAVS2"
         },
         {
           "airlines": [
@@ -3239,7 +3239,7 @@
           "destination": "KLAS",
           "exit": "MISEN",
           "scratchpad": "SLP",
-          "waypoints": "SLAPP2 MISEN RNDRZ2"
+          "waypoints": "SLAPP2 MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -3386,7 +3386,7 @@
           "destination": "KLAS",
           "exit": "MISEN",
           "scratchpad": "HRS",
-          "waypoints": "MISEN RNDRZ2"
+          "waypoints": "MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -3397,7 +3397,7 @@
           "destination": "KAUS",
           "exit": "BLH",
           "scratchpad": "HRS",
-          "waypoints": "BLH J169 TFD J50 ELP J2 FST DILLO LAIKS3"
+          "waypoints": "BLH J169 TFD J50 ELP J2 FST DILLO LAIKS4"
         },
         {
           "airlines": [
@@ -3448,7 +3448,7 @@
           "destination": "KLAS",
           "exit": "MISEN.N",
           "scratchpad": "HZS",
-          "waypoints": "MISEN RNDRZ2"
+          "waypoints": "MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -3459,7 +3459,7 @@
           "destination": "KAUS",
           "exit": "BLH.N",
           "scratchpad": "HZS",
-          "waypoints": "BLH J169 TFD J50 ELP J2 FST DILLO LAIKS3"
+          "waypoints": "BLH J169 TFD J50 ELP J2 FST DILLO LAIKS4"
         },
         {
           "airlines": [
@@ -3581,7 +3581,7 @@
           ],
           "destination": "KLAS",
           "exit": "VNY",
-          "waypoints": "VNY PMD MISEN RNDRZ2"
+          "waypoints": "VNY PMD MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -3755,7 +3755,7 @@
           "destination": "KLAS",
           "exit": "CHKNN",
           "scratchpad": "PAD",
-          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -3766,7 +3766,7 @@
           "destination": "KLAS",
           "exit": "CHKNN",
           "scratchpad": "PAD",
-          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -3907,7 +3907,7 @@
           "destination": "KOAK",
           "exit": "OROSZ",
           "scratchpad": "PAD",
-          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -3919,7 +3919,7 @@
           "destination": "KOAK",
           "exit": "OROSZ",
           "scratchpad": "PAD",
-          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -3931,7 +3931,7 @@
           "destination": "KSEA",
           "exit": "EHF",
           "scratchpad": "PAD",
-          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ7"
+          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ8"
         },
         {
           "airlines": [
@@ -3943,7 +3943,7 @@
           "destination": "KSEA",
           "exit": "EHF",
           "scratchpad": "PAD",
-          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ7"
+          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ8"
         },
         {
           "airlines": [
@@ -3994,7 +3994,7 @@
           "destination": "KDEN",
           "exit": "MTBAL",
           "scratchpad": "ZOI",
-          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR3"
+          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -4030,7 +4030,7 @@
           "destination": "KDEN",
           "exit": "MTBAL",
           "scratchpad": "ZOP",
-          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR3"
+          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -4041,7 +4041,7 @@
           "destination": "KDEN",
           "exit": "MTBAL",
           "scratchpad": "ZOP",
-          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR3"
+          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -4099,7 +4099,7 @@
           "destination": "KLAS",
           "exit": "SLI.E",
           "scratchpad": "ECO",
-          "waypoints": "SLI SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "SLI SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -4110,7 +4110,7 @@
           "destination": "KLAS",
           "exit": "SLI.E",
           "scratchpad": "ECO",
-          "waypoints": "SLI SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "SLI SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -4251,7 +4251,7 @@
           "destination": "KOAK",
           "exit": "SLI.E",
           "scratchpad": "ECO",
-          "waypoints": "SLI OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "SLI OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -4263,7 +4263,7 @@
           "destination": "KOAK",
           "exit": "SLI.E",
           "scratchpad": "ECO",
-          "waypoints": "SLI OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "SLI OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -4275,7 +4275,7 @@
           "destination": "KSEA",
           "exit": "SLI.E",
           "scratchpad": "ECO",
-          "waypoints": "SLI EHF SHIMR LKV HAWKZ7"
+          "waypoints": "SLI EHF SHIMR LKV HAWKZ8"
         },
         {
           "airlines": [
@@ -4287,7 +4287,7 @@
           "destination": "KSEA",
           "exit": "SLI.E",
           "scratchpad": "ECO",
-          "waypoints": "SLI EHF SHIMR LKV HAWKZ7"
+          "waypoints": "SLI EHF SHIMR LKV HAWKZ8"
         },
         {
           "airlines": [
@@ -4338,7 +4338,7 @@
           "destination": "KDEN",
           "exit": "MTBAL.E",
           "scratchpad": "SAJ",
-          "waypoints": "SAYOW2 MTBAL EED J236 TBC SHNPS TBARR3"
+          "waypoints": "SAYOW2 MTBAL EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -4374,7 +4374,7 @@
           "destination": "KDEN",
           "exit": "MTBAL.E",
           "scratchpad": "SAJ",
-          "waypoints": "SAYOW2 MTBAL EED J236 TBC SHNPS TBARR3"
+          "waypoints": "SAYOW2 MTBAL EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -4385,7 +4385,7 @@
           "destination": "KDEN",
           "exit": "MTBAL.E",
           "scratchpad": "SAJ",
-          "waypoints": "SAYOW2 MTBAL EED J236 TBC SHNPS TBARR3"
+          "waypoints": "SAYOW2 MTBAL EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -4443,7 +4443,7 @@
           "destination": "KLAS",
           "exit": "SLI.O",
           "scratchpad": "ECO",
-          "waypoints": "SLI SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "SLI SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -4454,7 +4454,7 @@
           "destination": "KLAS",
           "exit": "SLI.O",
           "scratchpad": "ECO",
-          "waypoints": "SLI SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "SLI SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -4595,7 +4595,7 @@
           "destination": "KOAK",
           "exit": "SLI.O",
           "scratchpad": "ECO",
-          "waypoints": "SLI OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "SLI OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -4607,7 +4607,7 @@
           "destination": "KOAK",
           "exit": "SLI.O",
           "scratchpad": "ECO",
-          "waypoints": "SLI OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "SLI OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -4619,7 +4619,7 @@
           "destination": "KSEA",
           "exit": "SLI.O",
           "scratchpad": "ECO",
-          "waypoints": "SLI EHF SHIMR LKV HAWKZ7"
+          "waypoints": "SLI EHF SHIMR LKV HAWKZ8"
         },
         {
           "airlines": [
@@ -4631,7 +4631,7 @@
           "destination": "KSEA",
           "exit": "SLI.O",
           "scratchpad": "ECO",
-          "waypoints": "SLI EHF SHIMR LKV HAWKZ7"
+          "waypoints": "SLI EHF SHIMR LKV HAWKZ8"
         },
         {
           "airlines": [
@@ -4682,7 +4682,7 @@
           "destination": "KDEN",
           "exit": "MTBAL",
           "scratchpad": "ZOP",
-          "waypoints": "ZZOOO MTBAL EED J236 TBC SHNPS TBARR3"
+          "waypoints": "ZZOOO MTBAL EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -4718,7 +4718,7 @@
           "destination": "KDEN",
           "exit": "MTBAL",
           "scratchpad": "ZOP",
-          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR3"
+          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -4729,7 +4729,7 @@
           "destination": "KDEN",
           "exit": "MTBAL",
           "scratchpad": "ZOP",
-          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR3"
+          "waypoints": "ZZOOO4 MTBAL EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -4903,7 +4903,7 @@
           "destination": "KBNA",
           "exit": "AVRRY",
           "scratchpad": "MTB",
-          "waypoints": "AVRRY LANCY DRK J78 IRW J14 LIT J66 MEM CHSNE2"
+          "waypoints": "AVRRY LANCY DRK J78 IRW J14 LIT J66 MEM CHSNE3"
         },
         {
           "airlines": [
@@ -4917,7 +4917,7 @@
           "destination": "KLAS",
           "exit": "MISEN",
           "scratchpad": "NVY",
-          "waypoints": "MISEN RNDRZ3"
+          "waypoints": "MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -4928,7 +4928,7 @@
           "destination": "KMDW",
           "exit": "LAS",
           "scratchpad": "NVY",
-          "waypoints": "LAS J146 DVC FLOOD KD51W OATHE KK57C STJ IRK ENDEE6"
+          "waypoints": "LAS J146 DVC FLOOD KD51W OATHE KK57C STJ IRK ENDEE8"
         },
         {
           "airlines": [
@@ -4952,7 +4952,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "NVY",
-          "waypoints": "LAS J146 DICEE BUMMP SSKII3"
+          "waypoints": "LAS J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -5122,7 +5122,7 @@
           "destination": "KATL",
           "exit": "AVRRY",
           "scratchpad": "MTB",
-          "waypoints": "AVRRY NICKT J74 DRYHT ONM CNX HUDAD CVE MEMFS HUTCC KNSAW RUSSA GLAVN1"
+          "waypoints": "AVRRY NICKT J74 DRYHT ONM CNX HUDAD CVE MEMFS HUTCC KNSAW RUSSA GLAVN2"
         }
       ]
     },
@@ -5189,7 +5189,7 @@
           "destination": "KLAS",
           "exit": "FUSBL",
           "scratchpad": "MYK",
-          "waypoints": "FUSBL TNP RNDRZ3"
+          "waypoints": "FUSBL TNP RNDRZ4"
         },
         {
           "airlines": [
@@ -5201,7 +5201,7 @@
           "destination": "KMSP",
           "exit": "ZELMA",
           "scratchpad": "MYK",
-          "waypoints": "ZELMA HAKMN VERKN HVE ANW SSWAN TORGY3"
+          "waypoints": "ZELMA HAKMN VERKN HVE ANW SSWAN TORGY4"
         },
         {
           "airlines": [
@@ -5213,7 +5213,7 @@
           "destination": "KMSP",
           "exit": "ZELMA",
           "scratchpad": "MYK",
-          "waypoints": "ZELMA HAKMN VERKN HVE MBW KD78A OTIVE SSWAN TORGY3"
+          "waypoints": "ZELMA HAKMN VERKN HVE MBW KD78A OTIVE SSWAN TORGY4"
         },
         {
           "airlines": [
@@ -5238,7 +5238,7 @@
           "destination": "KDEN",
           "exit": "EED",
           "scratchpad": "MYK",
-          "waypoints": "EED J236 TBC SHNPS TBARR3"
+          "waypoints": "EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [
@@ -5727,7 +5727,7 @@
           ],
           "destination": "KMSP",
           "exit": "TNP",
-          "waypoints": "TNP JOTNU ZELMA HAKMN VERKN HVE MBW KD78A OTIVE SSWAN TORGY3"
+          "waypoints": "TNP JOTNU ZELMA HAKMN VERKN HVE MBW KD78A OTIVE SSWAN TORGY4"
         },
         {
           "airlines": [
@@ -5738,7 +5738,7 @@
           ],
           "destination": "KMSP",
           "exit": "TNP",
-          "waypoints": "TNP JOTNU ZELMA HAKMN VERKN HVE MBW KD78A OTIVE SSWAN TORGY3"
+          "waypoints": "TNP JOTNU ZELMA HAKMN VERKN HVE MBW KD78A OTIVE SSWAN TORGY4"
         },
         {
           "airlines": [
@@ -5759,7 +5759,7 @@
           ],
           "destination": "KAUS",
           "exit": "TNP",
-          "waypoints": "TNP TFD J50 ELP J183 FUSCO DILLO LAIKS3"
+          "waypoints": "TNP TFD J50 ELP J183 FUSCO DILLO LAIKS4"
         }
       ],
       "vfr": {
@@ -5871,7 +5871,7 @@
           ],
           "destination": "KLAS",
           "exit": "CHKNN",
-          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -6077,7 +6077,7 @@
           ],
           "destination": "KLAS",
           "exit": "CHKNN",
-          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -6098,7 +6098,7 @@
           ],
           "destination": "KLAS",
           "exit": "CHKNN",
-          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -6266,7 +6266,7 @@
           ],
           "destination": "KOAK",
           "exit": "OROSZ",
-          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -6287,7 +6287,7 @@
           ],
           "destination": "KOAK",
           "exit": "OROSZ",
-          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -6308,7 +6308,7 @@
           ],
           "destination": "KSEA",
           "exit": "EHF",
-          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ7"
+          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ8"
         },
         {
           "airlines": [
@@ -6329,7 +6329,7 @@
           ],
           "destination": "KSEA",
           "exit": "EHF",
-          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ7"
+          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ8"
         }
       ],
       "vfr": {
@@ -6506,7 +6506,7 @@
           ],
           "destination": "KLAS",
           "exit": "CHKNN",
-          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -6527,7 +6527,7 @@
           ],
           "destination": "KLAS",
           "exit": "CHKNN",
-          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "PADRZ2 CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -6695,7 +6695,7 @@
           ],
           "destination": "KOAK",
           "exit": "OROSZ",
-          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -6716,7 +6716,7 @@
           ],
           "destination": "KOAK",
           "exit": "OROSZ",
-          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH3"
+          "waypoints": "PADRZ2 OROSZ COREZ RGOOD EMZOH4"
         },
         {
           "airlines": [
@@ -6737,7 +6737,7 @@
           ],
           "destination": "KSEA",
           "exit": "EHF",
-          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ7"
+          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ8"
         },
         {
           "airlines": [
@@ -6758,7 +6758,7 @@
           ],
           "destination": "KSEA",
           "exit": "EHF",
-          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ7"
+          "waypoints": "PADRZ2 EHF SHIMR LKV HAWKZ8"
         }
       ],
       "exit_categories": {
@@ -6847,7 +6847,7 @@
           ],
           "destination": "KLAS",
           "exit": "HEC",
-          "waypoints": "HEC SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "HEC SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -6868,7 +6868,7 @@
           ],
           "destination": "KLAS",
           "exit": "HEC",
-          "waypoints": "HEC CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "HEC CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -7077,7 +7077,7 @@
           ],
           "destination": "KLAS",
           "exit": "HEC",
-          "waypoints": "HEC SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "HEC SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -7098,7 +7098,7 @@
           ],
           "destination": "KLAS",
           "exit": "HEC",
-          "waypoints": "HEC CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "HEC CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -7307,7 +7307,7 @@
           ],
           "destination": "KLAS",
           "exit": "HEC",
-          "waypoints": "HEC SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "HEC SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -7328,7 +7328,7 @@
           ],
           "destination": "KLAS",
           "exit": "HEC",
-          "waypoints": "HEC CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "HEC CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -7582,7 +7582,7 @@
           ],
           "destination": "KLAS",
           "exit": "TRM",
-          "waypoints": "TRM SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "TRM SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -7603,7 +7603,7 @@
           ],
           "destination": "KLAS",
           "exit": "TRM",
-          "waypoints": "TRM CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "TRM CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -7841,7 +7841,7 @@
           ],
           "destination": "KLAS",
           "exit": "TRM",
-          "waypoints": "TRM SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "TRM SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -7862,7 +7862,7 @@
           ],
           "destination": "KLAS",
           "exit": "TRM",
-          "waypoints": "TRM CHKNN SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "TRM CHKNN SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -8358,7 +8358,7 @@
           ],
           "destination": "KLAS",
           "exit": "PDZ",
-          "waypoints": "PDZ TRM SEBBY YELAH MISEN RNDRZ2"
+          "waypoints": "PDZ TRM SEBBY YELAH MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -8372,7 +8372,7 @@
           ],
           "destination": "KSFO",
           "exit": "PDZ",
-          "waypoints": "PDZ FICKY RIZIN BSR BSR2"
+          "waypoints": "PDZ FICKY RIZIN BSR BSR3"
         },
         {
           "airlines": [
@@ -8383,7 +8383,7 @@
           ],
           "destination": "KSEA",
           "exit": "PDZ",
-          "waypoints": "PDZ TNP LAS MLF BOI PDT CHINS4"
+          "waypoints": "PDZ TNP LAS MLF BOI PDT CHINS5"
         },
         {
           "airlines": [
@@ -8408,7 +8408,7 @@
           ],
           "destination": "KDEN",
           "exit": "PDZ",
-          "waypoints": "PDZ HITME DVC QUAIL6"
+          "waypoints": "PDZ HITME DVC QUAIL1"
         },
         {
           "airlines": [
@@ -8444,7 +8444,7 @@
           ],
           "destination": "KORD",
           "exit": "PDZ",
-          "waypoints": "PDZ DRK TBC J96 OBH FYTTE5"
+          "waypoints": "PDZ DRK TBC J96 OBH FYTTE7"
         },
         {
           "airlines": [

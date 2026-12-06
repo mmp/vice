@@ -730,7 +730,7 @@
           ],
           "destination": "KATL",
           "exit": "FLASK",
-          "waypoints": "FLASK OZZZI1"
+          "waypoints": "FLASK OZZZI2"
         },
         {
           "airlines": [
@@ -822,7 +822,7 @@
           ],
           "destination": "KBNA",
           "exit": "OTTTO",
-          "waypoints": "OTTTO Q80 DEWAK GROAT PASLY4"
+          "waypoints": "OTTTO Q80 DEWAK GROAT PASLY5"
         },
         {
           "airlines": [
@@ -875,7 +875,7 @@
           ],
           "destination": "KMIA",
           "exit": "SCOOB",
-          "waypoints": "SCOOB EARZZ SKARP Y313 HOAGG BNFSH2"
+          "waypoints": "SCOOB EARZZ SKARP Y313 HOAGG BNFSH3"
         },
         {
           "airlines": [
@@ -908,7 +908,7 @@
           ],
           "destination": "KCLT",
           "exit": "GLANC",
-          "waypoints": "GLANC LYH CHSLY5"
+          "waypoints": "GLANC LYH CHSLY9"
         },
         {
           "airlines": [
@@ -924,7 +924,7 @@
           ],
           "destination": "KCVG",
           "exit": "OTTTO",
-          "waypoints": "OTTTO COLNS GAVNN7"
+          "waypoints": "OTTTO COLNS GAVNN8"
         },
         {
           "airlines": [
@@ -935,7 +935,7 @@
           ],
           "destination": "KDFW",
           "exit": "OTTTO",
-          "waypoints": "OTTTO Q80 FAREV RAMRD Q68 LITTR FEWWW BRDJE4"
+          "waypoints": "OTTTO Q80 FAREV RAMRD Q68 LITTR FEWWW BRDJE5"
         },
         {
           "airlines": [
@@ -968,7 +968,7 @@
           ],
           "destination": "KRDU",
           "exit": "MELTN",
-          "waypoints": "MELTN ALDAN3"
+          "waypoints": "MELTN ALDAN4"
         },
         {
           "airlines": [
@@ -1030,7 +1030,7 @@
           ],
           "destination": "KMSP",
           "exit": "BUFFR",
-          "waypoints": "BUFFR Q178 DJB J34 VIO KAMMA KKILR3"
+          "waypoints": "BUFFR Q178 DJB J34 VIO KAMMA KKILR4"
         },
         {
           "airlines": [
@@ -1063,7 +1063,7 @@
           ],
           "destination": "KFLL",
           "exit": "SCOOB",
-          "waypoints": "SCOOB EARZZ CHIEZ Y291 MAJIK CUUDA2"
+          "waypoints": "SCOOB EARZZ CHIEZ Y291 MAJIK CUUDA3"
         },
         {
           "airlines": [
@@ -1103,7 +1103,7 @@
           ],
           "destination": "KMDW",
           "exit": "RAMAY",
-          "waypoints": "RAMAY Q72 HACKS J149 FWA PANGG5"
+          "waypoints": "RAMAY Q72 HACKS J149 FWA PANGG7"
         },
         {
           "airlines": [
@@ -1117,7 +1117,7 @@
           ],
           "destination": "KTPA",
           "exit": "RRSIN",
-          "waypoints": "RRSIN GSO Q75 TEUFL BAAMF DADES1"
+          "waypoints": "RRSIN GSO Q75 TEUFL BAAMF DADES2"
         },
         {
           "airlines": [
@@ -1190,7 +1190,7 @@
           ],
           "destination": "KIAH",
           "exit": "MAULS",
-          "waypoints": "MAULS Q40 AEX DOOBI2"
+          "waypoints": "MAULS Q40 AEX DOOBI3"
         },
         {
           "airlines": [
@@ -1216,7 +1216,7 @@
           ],
           "destination": "KCMH",
           "exit": "RAMAY",
-          "waypoints": "RAMAY Q72 HACKS SCRLT SCRLT1"
+          "waypoints": "RAMAY Q72 HACKS SCRLT SCRLT3"
         },
         {
           "airlines": [
@@ -1230,7 +1230,7 @@
           ],
           "destination": "KCVG",
           "exit": "OTTTO",
-          "waypoints": "OTTTO Q176 COLNS GAVNN6"
+          "waypoints": "OTTTO Q176 COLNS GAVNN8"
         }
       ],
       "exit_categories": {

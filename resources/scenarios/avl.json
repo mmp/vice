@@ -49,7 +49,7 @@
           "exit": "IRQ",
           "destination": "KMIA",
           "altitude": 32000,
-          "waypoints": "IRQ FISHO TEEEM BULZI Q81 ENDEW BROMO FROGZ4",
+          "waypoints": "IRQ FISHO TEEEM BULZI Q81 ENDEW BROMO FROGZ5",
           "airlines": [
             {
               "icao": "ENY",
@@ -61,7 +61,7 @@
           "exit": "MHONY",
           "destination": "KATL",
           "altitude": 22000,
-          "waypoints": "MHONY WINNG OZZZI1",
+          "waypoints": "MHONY WINNG OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -121,7 +121,7 @@
           "exit": "MHONY",
           "destination": "KATL",
           "altitude": 22000,
-          "waypoints": "MHONY WINNG OZZZI1",
+          "waypoints": "MHONY WINNG OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -133,7 +133,7 @@
           "exit": "BZM",
           "destination": "KDCA",
           "altitude": 33000,
-          "waypoints": "BZM JOOLI Q56 KIWII WAVES CAPSS3",
+          "waypoints": "BZM JOOLI Q56 KIWII WAVES CAPSS4",
           "airlines": [
             {
               "icao": "JIA",
@@ -205,7 +205,7 @@
           "exit": "VXV",
           "destination": "KDFW",
           "altitude": 36000,
-          "waypoints": "VXV YUYUN BEREE2",
+          "waypoints": "VXV YUYUN BEREE3",
           "airlines": [
             {
               "icao": "ENY",
@@ -217,7 +217,7 @@
           "exit": "MHONY",
           "destination": "KATL",
           "altitude": 22000,
-          "waypoints": "MHONY WINNG OZZZI1",
+          "waypoints": "MHONY WINNG OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -229,7 +229,7 @@
           "exit": "MHONY",
           "destination": "KATL",
           "altitude": 22000,
-          "waypoints": "MHONY WINNG OZZZI1",
+          "waypoints": "MHONY WINNG OZZZI2",
           "airlines": [
             {
               "icao": "DAL",
@@ -253,7 +253,7 @@
           "exit": "MHONY",
           "destination": "KATL",
           "altitude": 22000,
-          "waypoints": "MHONY WINNG OZZZI1",
+          "waypoints": "MHONY WINNG OZZZI2",
           "airlines": [
             {
               "icao": "DAL",

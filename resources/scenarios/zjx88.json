@@ -440,14 +440,14 @@
           "altitude": [34000, 36000, 38000],
           "destination": "KMSP",
           "exit": "LACEN",
-          "waypoints": "ENDED2 LACEN PATOY Q116 DEEDA VLKNN MSL STL MNOSO BLUEM4"
+          "waypoints": "ENDED2 LACEN PATOY Q116 DEEDA VLKNN MSL STL MNOSO BLUEM5"
         },
         {
           "airlines": [{ "icao": "LXJ" }],
           "altitude": 47000,
           "destination": "KSLC",
           "exit": "LACEN",
-          "waypoints": "ENDED2 LACEN PATOY Q116 JAWJA SZW MERDN ELD IRW ROLLS KA39Y GOSIP JNC HELPER PITTT1"
+          "waypoints": "ENDED2 LACEN PATOY Q116 JAWJA SZW MERDN ELD IRW ROLLS KA39Y GOSIP JNC HELPER PITTT3"
         },
         {
           "airlines": [{ "icao": "SWA" }, { "icao": "FFT" }, { "icao": "UAL" }],
@@ -612,7 +612,7 @@
           "altitude": [35000, 37000, 39000, 41000, 45000],
           "destination": "KCMH",
           "exit": "CAMJO",
-          "waypoints": "TIDES1 CAMJO Q99 BURGG HMV KONGO MCGNS SCRLT2"
+          "waypoints": "TIDES1 CAMJO Q99 BURGG HMV KONGO MCGNS SCRLT3"
         },
         {
           "airlines": [{ "icao": "AAY" }, { "icao": "N", "fleet": "fastGA" }],

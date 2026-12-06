@@ -238,7 +238,7 @@
           "destination": "KBNA",
           "exit": "AVRRY",
           "scratchpad": "MTB",
-          "waypoints": "AVRRY LANCY DRK J78 IRW J14 LIT J66 MEM CHSNE2"
+          "waypoints": "AVRRY LANCY DRK J78 IRW J14 LIT J66 MEM CHSNE3"
         },
         {
           "airlines": [
@@ -252,7 +252,7 @@
           "destination": "KLAS",
           "exit": "MISEN",
           "scratchpad": "NVY",
-          "waypoints": "MISEN RNDRZ3"
+          "waypoints": "MISEN RNDRZ4"
         },
         {
           "airlines": [
@@ -263,7 +263,7 @@
           "destination": "KMDW",
           "exit": "LAS",
           "scratchpad": "NVY",
-          "waypoints": "LAS J146 DVC FLOOD KD51W OATHE KK57C STJ IRK ENDEE6"
+          "waypoints": "LAS J146 DVC FLOOD KD51W OATHE KK57C STJ IRK ENDEE8"
         },
         {
           "airlines": [
@@ -287,7 +287,7 @@
           "destination": "KDEN",
           "exit": "LAS",
           "scratchpad": "NVY",
-          "waypoints": "LAS J146 DICEE BUMMP SSKII3"
+          "waypoints": "LAS J146 DICEE BUMMP SSKII4"
         },
         {
           "airlines": [
@@ -457,7 +457,7 @@
           "destination": "KATL",
           "exit": "AVRRY",
           "scratchpad": "MTB",
-          "waypoints": "AVRRY NICKT J74 DRYHT ONM CNX HUDAD CVE MEMFS HUTCC KNSAW RUSSA GLAVN1"
+          "waypoints": "AVRRY NICKT J74 DRYHT ONM CNX HUDAD CVE MEMFS HUTCC KNSAW RUSSA GLAVN2"
         }
       ]
     },
@@ -645,7 +645,7 @@
           ],
           "destination": "KCVG",
           "exit": "AVRRY",
-          "waypoints": "AVRRY LANCY DRK CIM GCK BUM DAAVE SARGO4"
+          "waypoints": "AVRRY LANCY DRK CIM GCK BUM DAAVE SARGO5"
         },
         {
           "airlines": [
@@ -825,7 +825,7 @@
           ],
           "destination": "KLAS",
           "exit": "FUSBL",
-          "waypoints": "FUSBL TNP RNDRZ3"
+          "waypoints": "FUSBL TNP RNDRZ4"
         },
         {
           "airlines": [
@@ -836,7 +836,7 @@
           ],
           "destination": "KMSP",
           "exit": "ZELMA",
-          "waypoints": "ZELMA HAKMN VERKN HVE ANW SSWAN TORGY3"
+          "waypoints": "ZELMA HAKMN VERKN HVE ANW SSWAN TORGY4"
         },
         {
           "airlines": [
@@ -847,7 +847,7 @@
           ],
           "destination": "KMSP",
           "exit": "ZELMA",
-          "waypoints": "ZELMA HAKMN VERKN HVE MBW KD78A OTIVE SSWAN TORGY3"
+          "waypoints": "ZELMA HAKMN VERKN HVE MBW KD78A OTIVE SSWAN TORGY4"
         },
         {
           "airlines": [
@@ -871,7 +871,7 @@
           ],
           "destination": "KDEN",
           "exit": "EED",
-          "waypoints": "EED J236 TBC SHNPS TBARR3"
+          "waypoints": "EED J236 TBC SHNPS TBARR4"
         },
         {
           "airlines": [

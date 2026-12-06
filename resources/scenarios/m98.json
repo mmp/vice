@@ -1350,7 +1350,7 @@
           ],
           "destination": "KAFW",
           "exit": "ONTIJ.JET",
-          "waypoints": "ONTIJ J21 IRW FAWNT WESAT2"
+          "waypoints": "ONTIJ J21 IRW FAWNT WESAT3"
         },
         {
           "airlines": [
@@ -1584,7 +1584,7 @@
           ],
           "destination": "KBNA",
           "exit": "ODI.JET",
-          "waypoints": "ODI J30 JOT TTH GUMMA RYYMN2"
+          "waypoints": "ODI J30 JOT TTH GUMMA RYYMN4"
         },
         {
           "airlines": [
@@ -1851,7 +1851,7 @@
           ],
           "destination": "KCLT",
           "exit": "ODI.JET",
-          "waypoints": "ODI J30 JOT LCOLN VHP J24 FLM TAFTT PARQR4"
+          "waypoints": "ODI J30 JOT LCOLN VHP J24 FLM TAFTT PARQR7"
         },
         {
           "airlines": [
@@ -1920,7 +1920,7 @@
           ],
           "destination": "KCVG",
           "exit": "ODI.JET",
-          "waypoints": "ODI J30 COTON ZABNU CEGRM7"
+          "waypoints": "ODI J30 COTON ZABNU CEGRM8"
         },
         {
           "airlines": [
@@ -1974,7 +1974,7 @@
           ],
           "destination": "KDCA",
           "exit": "DLL.JET",
-          "waypoints": "DLL J34 BUCKO FRDMM6"
+          "waypoints": "DLL J34 BUCKO FRDMM7"
         },
         {
           "airlines": [
@@ -2308,7 +2308,7 @@
           ],
           "destination": "KFLL",
           "exit": "ALO.JET",
-          "waypoints": "ALO IRK STL Q19 HITMN ACORI TEEKY3"
+          "waypoints": "ALO IRK STL Q19 HITMN ACORI TEEKY4"
         },
         {
           "airlines": [
@@ -2547,7 +2547,7 @@
           ],
           "destination": "KIAD",
           "exit": "DLL.JET",
-          "waypoints": "DLL J34 DJB MGW GIBBZ5"
+          "waypoints": "DLL J34 DJB MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -2787,7 +2787,7 @@
           ],
           "destination": "KLAS",
           "exit": "LLUKY.JET",
-          "waypoints": "LLUKY KD66Y DVC DICEE TYEGR CHOWW3"
+          "waypoints": "LLUKY KD66Y DVC DICEE TYEGR CHOWW4"
         },
         {
           "airlines": [
@@ -2973,7 +2973,7 @@
           ],
           "destination": "KMDW",
           "exit": "RST.JET",
-          "waypoints": "RST OHHMY ENDEE7"
+          "waypoints": "RST OHHMY ENDEE8"
         },
         {
           "airlines": [
@@ -3030,7 +3030,7 @@
           ],
           "destination": "KMIA",
           "exit": "ODI.JET",
-          "waypoints": "ODI DBQ AXC PXV J73 LGC HONID FROGZ4"
+          "waypoints": "ODI DBQ AXC PXV J73 LGC HONID FROGZ5"
         },
         {
           "airlines": [
@@ -3137,7 +3137,7 @@
           ],
           "destination": "KMSY",
           "exit": "ALO.JET",
-          "waypoints": "ALO KK60I ARG MCB TRSSH1"
+          "waypoints": "ALO KK60I ARG MCB TRSSH2"
         },
         {
           "airlines": [
@@ -3323,7 +3323,7 @@
           ],
           "destination": "KPDX",
           "exit": "LEINY.JET",
-          "waypoints": "LEINY DPR J16 PDT JKNOX HHOOD5"
+          "waypoints": "LEINY DPR J16 PDT JKNOX HHOOD6"
         },
         {
           "airlines": [
@@ -3450,7 +3450,7 @@
           ],
           "destination": "KPVD",
           "exit": "DLL.JET",
-          "waypoints": "DLL HASTE DAFLU J70 JHW Q82 MEMMS HINGZ WIPOR3"
+          "waypoints": "DLL HASTE DAFLU J70 JHW Q82 MEMMS HINGZ WIPOR4"
         },
         {
           "airlines": [
@@ -3682,7 +3682,7 @@
           ],
           "destination": "KSAT",
           "exit": "HSTIN.JET",
-          "waypoints": "HSTIN SAANT STJ OKM URH WINDU QERVO1"
+          "waypoints": "HSTIN SAANT STJ OKM URH WINDU QERVO3"
         },
         {
           "airlines": [
@@ -4019,7 +4019,7 @@
           ],
           "destination": "KTPA",
           "exit": "ALO.JET",
-          "waypoints": "ALO STL DITZL VLKNN ACORI MAATY5"
+          "waypoints": "ALO STL DITZL VLKNN ACORI MAATY6"
         },
         {
           "airlines": [
@@ -5564,7 +5564,7 @@
           ],
           "destination": "KIAD",
           "exit": "DLL.PROP",
-          "waypoints": "DLL MGW GIBBZ5"
+          "waypoints": "DLL MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -5575,7 +5575,7 @@
           ],
           "destination": "KIAD",
           "exit": "DLL.JET",
-          "waypoints": "DLL MGW GIBBZ5"
+          "waypoints": "DLL MGW GIBBZ6"
         },
         {
           "airlines": [
@@ -6163,7 +6163,7 @@
           ],
           "destination": "KBZN",
           "exit": "INUNE.PROP",
-          "waypoints": "INUNE GENEO DKOTA ABR CREKK POWDA1"
+          "waypoints": "INUNE GENEO DKOTA ABR CREKK POWDA2"
         },
         {
           "airlines": [
@@ -6177,7 +6177,7 @@
           ],
           "destination": "KBZN",
           "exit": "INUNE.JET",
-          "waypoints": "INUNE GENEO DKOTA ABR CREKK POWDA1"
+          "waypoints": "INUNE GENEO DKOTA ABR CREKK POWDA2"
         },
         {
           "airlines": [
@@ -7113,7 +7113,7 @@
           ],
           "destination": "KDJT",
           "exit": "ALO",
-          "waypoints": "ALO IRK J45 STL J45 DENNI Q19 HITMN ACORI VUUDU1"
+          "waypoints": "ALO IRK J45 STL J45 DENNI Q19 HITMN ACORI VUUDU3"
         },
         {
           "airlines": [
@@ -7992,7 +7992,7 @@
           ],
           "destination": "KIAD",
           "exit": "DLL",
-          "waypoints": "DLL J34 DJB MGW GIBBZ5"
+          "waypoints": "DLL J34 DJB MGW GIBBZ6"
         },
         {
           "airlines": [

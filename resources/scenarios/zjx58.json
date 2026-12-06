@@ -45,7 +45,7 @@
           "exit": "PAINN",
           "destination": "KATL",
           "altitude": 35000,
-          "waypoints": "PAINN SHRKS LAIRI LARZZ JJEDI3",
+          "waypoints": "PAINN SHRKS LAIRI LARZZ JJEDI4",
           "airlines": [
             {
               "icao": "NKS",
@@ -57,7 +57,7 @@
           "exit": "PAINN",
           "destination": "KATL",
           "altitude": 35000,
-          "waypoints": "PAINN SHRKS LAIRI LARZZ JJEDI3",
+          "waypoints": "PAINN SHRKS LAIRI LARZZ JJEDI4",
           "airlines": [
             {
               "icao": "NKS",

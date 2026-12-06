@@ -129,7 +129,7 @@
           ],
           "altitude": 36000,
           "destination": "KDEN",
-          "waypoints": "ATOMK3 ATOMK GNDLA TBARR3",
+          "waypoints": "ATOMK3 ATOMK GNDLA TBARR4",
           "exit": "ATOMK"
         },
         {
@@ -144,7 +144,7 @@
           ],
           "altitude": 36000,
           "destination": "KDEN",
-          "waypoints": "JEMEZ3 JEMEZ GNDLA TBARR3",
+          "waypoints": "JEMEZ3 JEMEZ GNDLA TBARR4",
           "exit": "JEMEZ"
         },
         {

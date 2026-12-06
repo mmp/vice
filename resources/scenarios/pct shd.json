@@ -1219,7 +1219,7 @@
           ],
           "destination": "KDEN",
           "exit": "RAMAY",
-          "waypoints": "RAMAY Q72 HACKS J149 EMPTY BDF DSM OBH BRWRY LAWGR3",
+          "waypoints": "RAMAY Q72 HACKS J149 EMPTY BDF DSM OBH BRWRY LAWGR4",
           "scratchpad": "RAM"
         },
         {
@@ -1238,7 +1238,7 @@
           ],
           "destination": "KDEN",
           "exit": "OTTTO",
-          "waypoints": "OTTTO Q176 STL HYS J24 OATHE CLASH4",
+          "waypoints": "OTTTO Q176 STL HYS J24 OATHE CLASH5",
           "scratchpad": "OTO"
         },
         {
@@ -1273,7 +1273,7 @@
           ],
           "destination": "KLAS",
           "exit": "RAMAY",
-          "waypoints": "RAMAY Q72 HACKS XUB MIE KG63O HLMIT KG66K KG66I LYMAN KP66C UYOGI KD60W BAYLR KD54S CHESZ GGAPP CHOWW3",
+          "waypoints": "RAMAY Q72 HACKS XUB MIE KG63O HLMIT KG66K KG66I LYMAN KP66C UYOGI KD60W BAYLR KD54S CHESZ GGAPP CHOWW4",
           "scratchpad": "RAM"
         },
         {
@@ -1333,7 +1333,7 @@
           ],
           "destination": "KATL",
           "exit": "FLASK",
-          "waypoints": "FLASK OZZZI1",
+          "waypoints": "FLASK OZZZI2",
           "scratchpad": "CLH"
         },
         {
@@ -1381,7 +1381,7 @@
           ],
           "destination": "KMIA",
           "exit": "RRSIN",
-          "waypoints": "RRSIN GSO Q83 JEVED Q97 DEBRL CSTAL2",
+          "waypoints": "RRSIN GSO Q83 JEVED Q97 DEBRL CSTAL3",
           "scratchpad": "JDB"
         },
         {
@@ -1477,7 +1477,7 @@
           ],
           "destination": "KMIA",
           "exit": "SCOOB",
-          "waypoints": "SCOOB EARZZ SKARP Y313 HOAGG BNFSH2",
+          "waypoints": "SCOOB EARZZ SKARP Y313 HOAGG BNFSH3",
           "scratchpad": "AME"
         },
         {
@@ -1644,7 +1644,7 @@
           ],
           "destination": "KIAH",
           "exit": "MAULS",
-          "waypoints": "MAULS Q40 AEX GESNR1",
+          "waypoints": "MAULS Q40 AEX GESNR2",
           "scratchpad": "CLH"
         },
         {
@@ -1931,7 +1931,7 @@
           ],
           "destination": "KMSP",
           "exit": "MCRAY",
-          "waypoints": "MCRAY Q178 LEJOY DJB J34 VIO KAMMA KKILR3",
+          "waypoints": "MCRAY Q178 LEJOY DJB J34 VIO KAMMA KKILR4",
           "scratchpad": "MCR"
         },
         {
@@ -2047,7 +2047,7 @@
           ],
           "destination": "KPVU",
           "exit": "RAMAY",
-          "waypoints": "RAMAY Q72 HACKS ROD RBS PIA OVR OBH BFF J94 OCS YMONT TAYTR1",
+          "waypoints": "RAMAY Q72 HACKS ROD RBS PIA OVR OBH BFF J94 OCS YMONT TAYTR4",
           "scratchpad": "RAM"
         },
         {

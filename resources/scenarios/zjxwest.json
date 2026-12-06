@@ -113,7 +113,7 @@
           "altitude": 33000,
           "destination": "KDCA",
           "exit": "CEW",
-          "waypoints": "PENSI CEW MGM KELLN Q56 KIWII WAVES CAPSS3"
+          "waypoints": "PENSI CEW MGM KELLN Q56 KIWII WAVES CAPSS4"
         },
         {
           "airlines": [{ "icao": "EDV" }],
@@ -426,7 +426,7 @@
           "altitude": 35000,
           "destination": "KDCA",
           "exit": "CEW",
-          "waypoints": "CEW KBLER Q56 KIWII WAVES CAPSS3"
+          "waypoints": "CEW KBLER Q56 KIWII WAVES CAPSS4"
         },
         {
           "airlines": [{ "icao": "ENY" }],

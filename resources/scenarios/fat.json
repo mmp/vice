@@ -167,7 +167,7 @@
             }
           ],
           "destination": "KSLC",
-          "waypoints": "NIKOL ASTNN RUBII FASTE BVL YUTES1",
+          "waypoints": "NIKOL ASTNN RUBII FASTE BVL YUTES3",
           "exit": "NIKOL"
         },
         {
@@ -319,7 +319,7 @@
             }
           ],
           "destination": "KPDX",
-          "waypoints": "SWR LMT MOXEE TMBRS3",
+          "waypoints": "SWR LMT MOXEE TMBRS4",
           "exit": "SWR"
         },
         {

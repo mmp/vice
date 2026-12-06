@@ -58,7 +58,7 @@
           ],
           "destination": "KATL",
           "exit": "GUMMP",
-          "waypoints": "GUMMP DRSDN GNDLF2"
+          "waypoints": "GUMMP DRSDN GNDLF3"
         },
         {
           "airlines": [
@@ -72,7 +72,7 @@
           ],
           "destination": "KCLT",
           "exit": "CHEHA",
-          "waypoints": "CHEHA BESTT JONZE4"
+          "waypoints": "CHEHA BESTT JONZE8"
         },
         {
           "airlines": [
@@ -100,7 +100,7 @@
           ],
           "destination": "KGSO",
           "exit": "MRICA",
-          "waypoints": "MRICA GAD SPA TRAKS3"
+          "waypoints": "MRICA GAD SPA TRAKS4"
         },
         {
           "airlines": [
@@ -142,7 +142,7 @@
           ],
           "destination": "KDCA",
           "exit": "CHEHA",
-          "waypoints": "CHEHA KBLER Q56 KIWII WAVES CAPSS3"
+          "waypoints": "CHEHA KBLER Q56 KIWII WAVES CAPSS4"
         },
         {
           "airlines": [
@@ -156,7 +156,7 @@
           ],
           "destination": "KJFK",
           "exit": "MRICA",
-          "waypoints": "MRICA GAD RMG FIGEY Q64 SAWED Q97 DLAAY RADDS SIE CAMRN4"
+          "waypoints": "MRICA GAD RMG FIGEY Q64 SAWED Q97 DLAAY RADDS SIE CAMRN5"
         },
         {
           "airlines": [
@@ -169,7 +169,7 @@
           ],
           "destination": "KRDU",
           "exit": "CHEHA",
-          "waypoints": "CHEHA THRSR IRQ PYRES DMSTR1"
+          "waypoints": "CHEHA THRSR IRQ PYRES DMSTR2"
         },
         {
           "airlines": [
@@ -180,7 +180,7 @@
           ],
           "destination": "KBWI",
           "exit": "CHEHA",
-          "waypoints": "CHEHA KBLER KELLN Q58 PEETT THHMP RAVNN6"
+          "waypoints": "CHEHA KBLER KELLN Q58 PEETT THHMP RAVNN9"
         },
         {
           "airlines": [
@@ -204,7 +204,7 @@
           ],
           "destination": "KIAH",
           "exit": "DAYVS",
-          "waypoints": "DAYVS KWANE MEI AEX SKNRD4"
+          "waypoints": "DAYVS KWANE MEI AEX SKNRD5"
         },
         {
           "airlines": [
@@ -214,7 +214,7 @@
           ],
           "destination": "KDEN",
           "exit": "JOEYE",
-          "waypoints": "JOEYE IGB LIT TUL GCK KIISS CLASH4"
+          "waypoints": "JOEYE IGB LIT TUL GCK KIISS CLASH5"
         }
       ],
       "exit_categories": {

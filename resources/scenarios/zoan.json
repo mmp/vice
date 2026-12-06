@@ -322,7 +322,7 @@
           ],
           "altitude": 31000,
           "destination": "KPDX",
-          "waypoints": "PVINE5 HALLE WNDEL J92 LMT GALLO TMBRS3",
+          "waypoints": "PVINE5 HALLE WNDEL J92 LMT GALLO TMBRS4",
           "exit": "HALLE"
         },
         {
@@ -346,7 +346,7 @@
           ],
           "altitude": 31000,
           "destination": "KPDX",
-          "waypoints": "BLKJK WNDEL J92 LMT GALLO TMBRS3",
+          "waypoints": "BLKJK WNDEL J92 LMT GALLO TMBRS4",
           "exit": "BLKJK"
         },
         {
@@ -853,7 +853,7 @@
           ],
           "altitude": [28000, 30000, 34000, 36000, 38000],
           "destination": "KPDX",
-          "waypoints": "HRNER MACHU TMBRS3",
+          "waypoints": "HRNER MACHU TMBRS4",
           "exit": "HRNER"
         },
         {
@@ -864,7 +864,7 @@
           ],
           "altitude": [34000, 36000, 38000, 400000],
           "destination": "KPDX",
-          "waypoints": "HRNER MACHU TMBRS3",
+          "waypoints": "HRNER MACHU TMBRS4",
           "exit": "HRNER"
         },
         {
@@ -1030,7 +1030,7 @@
           ],
           "altitude": 37000,
           "destination": "KMDW",
-          "waypoints": "MOGEE Q122 MCORD CUTVA MAGPY PROXI Q120 BPI JYMBO RAP HON RWF OHHMY ENDEE7",
+          "waypoints": "MOGEE Q122 MCORD CUTVA MAGPY PROXI Q120 BPI JYMBO RAP HON RWF OHHMY ENDEE8",
           "exit": "MOGEE"
         },
         {
@@ -1047,7 +1047,7 @@
           ],
           "altitude": 37000,
           "destination": "KBNA",
-          "waypoints": "SYRAH Q128 JSICA GDGET JNC BASEE GLD DIETS RANTS RYYMN2",
+          "waypoints": "SYRAH Q128 JSICA GDGET JNC BASEE GLD DIETS RANTS RYYMN4",
           "exit": "SYRAH"
         },
         {
@@ -1086,7 +1086,7 @@
           ],
           "altitude": 35000,
           "destination": "KMSP",
-          "waypoints": "TIPRE Q126 INSLO DTA BFF KD78A KP81C UFFDA TORGY3",
+          "waypoints": "TIPRE Q126 INSLO DTA BFF KD78A KP81C UFFDA TORGY4",
           "exit": "TIPRE"
         },
         {
@@ -1102,7 +1102,7 @@
           ],
           "altitude": 35000,
           "destination": "KATL",
-          "waypoints": "SYRAH JSICA REANA MLF DVC TOTOE TUL MEMFS HUTCC KNSAW RUSSA GLAVN1",
+          "waypoints": "SYRAH JSICA REANA MLF DVC TOTOE TUL MEMFS HUTCC KNSAW RUSSA GLAVN2",
           "exit": "SYRAH"
         },
         {
@@ -3457,7 +3457,7 @@
           ],
           "altitude": 30000,
           "destination": "KPDX",
-          "waypoints": "GRTFL MACHU MOXEE TMBRS3",
+          "waypoints": "GRTFL MACHU MOXEE TMBRS4",
           "exit": "GRTFL.28"
         },
         {
@@ -3482,7 +3482,7 @@
           ],
           "altitude": [35000, 37000, 39000, 41000],
           "destination": "KDEN",
-          "waypoints": "SYRAH Q128 JSICA LUDOH BUMMP SSKII3",
+          "waypoints": "SYRAH Q128 JSICA LUDOH BUMMP SSKII4",
           "exit": "SYRAH.1R"
         },
         {
@@ -3504,7 +3504,7 @@
           ],
           "altitude": 30000,
           "destination": "KPDX",
-          "waypoints": "GRTFL MACHU MOXEE TMBRS3",
+          "waypoints": "GRTFL MACHU MOXEE TMBRS4",
           "exit": "GRTFL"
         },
         {
@@ -3526,7 +3526,7 @@
           ],
           "altitude": 30000,
           "destination": "KPDX",
-          "waypoints": "GRTFL MACHU MOXEE TMBRS3",
+          "waypoints": "GRTFL MACHU MOXEE TMBRS4",
           "exit": "GRTFL.1R"
         },
         {
@@ -4510,7 +4510,7 @@
           ],
           "altitude": 39000,
           "destination": "KPSP",
-          "waypoints": "KAYEX LOSHN CLASN SIZLR3",
+          "waypoints": "KAYEX LOSHN CLASN SIZLR4",
           "exit": "KAYEX"
         },
         {
@@ -4711,7 +4711,7 @@
           ],
           "altitude": 39000,
           "destination": "KPSP",
-          "waypoints": "KAYEX LOSHN CLASN SIZLR3",
+          "waypoints": "KAYEX LOSHN CLASN SIZLR4",
           "exit": "KAYEX.28"
         },
         {
@@ -4823,7 +4823,7 @@
           ],
           "altitude": [35000, 37000],
           "destination": "KFLL",
-          "waypoints": "SYRAH Q128 JSICA Q128 JILLS ACORI TEEKY3",
+          "waypoints": "SYRAH Q128 JSICA Q128 JILLS ACORI TEEKY4",
           "exit": "SYRAH"
         },
         {
@@ -4839,7 +4839,7 @@
           ],
           "altitude": [35000, 37000],
           "destination": "KFLL",
-          "waypoints": "SYRAH Q128 JSICA Q128 JILLS ACORI TEEKY3",
+          "waypoints": "SYRAH Q128 JSICA Q128 JILLS ACORI TEEKY4",
           "exit": "SYRAH.1R"
         },
         {
@@ -4897,7 +4897,7 @@
           ],
           "altitude": 35000,
           "destination": "KSLC",
-          "waypoints": "MOGEE Q124 SLOWN FLECC YUTES1",
+          "waypoints": "MOGEE Q124 SLOWN FLECC YUTES3",
           "exit": "MOGEE"
         },
         {
@@ -4924,7 +4924,7 @@
           ],
           "altitude": 35000,
           "destination": "KSLC",
-          "waypoints": "MOGEE Q124 SLOWN FLECC YUTES1",
+          "waypoints": "MOGEE Q124 SLOWN FLECC YUTES3",
           "exit": "MOGEE.1R"
         },
         {

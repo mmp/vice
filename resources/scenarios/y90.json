@@ -112,7 +112,7 @@
           ],
           "destination": "KSJC",
           "exit": "VEERS",
-          "waypoints": "VEERS PWL IGN Q480 AIR J80 ILC KNGRY RAZRR4"
+          "waypoints": "VEERS PWL IGN Q480 AIR J80 ILC KNGRY RAZRR5"
         },
         {
           "airlines": [
@@ -174,7 +174,7 @@
           ],
           "destination": "KOAK",
           "exit": "CTR",
-          "waypoints": "CTR CAM ARNII Q816 HOCKE Q935 MONEE BAE J16 MCW J148 ONL J94 BFF J157 MTU J148 DTA TATOO MONOH OAKES2"
+          "waypoints": "CTR CAM ARNII Q816 HOCKE Q935 MONEE BAE J16 MCW J148 ONL J94 BFF J157 MTU J148 DTA TATOO MONOH OAKES3"
         },
         {
           "airlines": [
