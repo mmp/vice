@@ -86,16 +86,23 @@ func TestSendRouteCoordinates(t *testing.T) {
 	}
 
 	route := util.MapSlice(ac.Nav.Waypoints, func(wp av.Waypoint) math.Point2LL { return wp.Location })
-	if got := qu(-1).WaypointInfo; !slices.Equal(got, route) {
-		t.Errorf("QU /M drew %v, want the whole route %v", got, route)
+	if e := qu(-1); !slices.Equal(e.WaypointInfo, route) || e.RouteTruncated {
+		t.Errorf("QU /M drew %v, truncated %v, want the whole route %v", e.WaypointInfo, e.RouteTruncated, route)
 	}
 
 	// Two minutes at 225 knots is 7.5nm, 5nm to ONE, a mile on to each of
-	// TWO and THREE and half a mile toward FOUR.
+	// TWO and THREE and half a mile toward FOUR. The line is cut short of
+	// the route's end, so the scope draws no X.
 	want := math.Offset2LL(route[2], 180, 0.5)
-	if got := qu(2).WaypointInfo; len(got) != 4 || !slices.Equal(got[:3], route[:3]) ||
-		math.NMDistance2LL(got[3], want) > 0.05 {
-		t.Errorf("QU 2 drew %v, want ONE TWO THREE and the end at %v", got, want)
+	e := qu(2)
+	if got := e.WaypointInfo; len(got) != 4 || !slices.Equal(got[:3], route[:3]) ||
+		math.NMDistance2LL(got[3], want) > 0.05 || !e.RouteTruncated {
+		t.Errorf("QU 2 drew %v, truncated %v, want ONE TWO THREE and the end at %v, truncated", got, e.RouteTruncated, want)
+	}
+
+	// Three minutes is 11.25nm, past the end of the 9nm route
+	if e := qu(3); !slices.Equal(e.WaypointInfo, route) || e.RouteTruncated {
+		t.Errorf("QU 3 drew %v, truncated %v, want the whole route %v", e.WaypointInfo, e.RouteTruncated, route)
 	}
 }
 

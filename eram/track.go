@@ -69,6 +69,7 @@ type TrackState struct {
 
 type aircraftFixCoordinates struct {
 	coords     []math.Point2LL
+	truncated  bool // the time ran out before the route did, so no X
 	deleteTime sim.Time
 }
 
@@ -169,6 +170,7 @@ func (ep *Scope) processEvents(ctx *scope.Context) {
 		case sim.FixCoordinatesEvent:
 			ep.aircraftFixCoordinates[event.ACID] = aircraftFixCoordinates{
 				coords:     event.WaypointInfo,
+				truncated:  event.RouteTruncated,
 				deleteTime: ctx.InterpolatedSimTime.Add(15 * time.Second),
 			}
 
@@ -735,6 +737,9 @@ func (ep *Scope) drawQULines(ctx *scope.Context, transforms scope.Transformation
 
 		for i, coordinate := range info.coords {
 			if i+1 >= len(info.coords) {
+				if info.truncated {
+					break
+				}
 				window := transforms.WindowFromLatLongP(coordinate)
 				// get coordinates of an X shape
 				p1 := math.Add2f(window, [2]float32{5, 8})
