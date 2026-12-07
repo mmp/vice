@@ -1,0 +1,330 @@
+{
+  "artcc": "ZMA",
+  "area": "ZMA West Side Coastal",
+  "name": "ZMA West Side Coastal",
+  "airports": {
+    "KMIA": { "approaches": { "I9": { "cifp_id": "I9" } } },
+    "KFLL": { "approaches": { "I10L": { "cifp_id": "I10L" } } },
+    "KEYW": { "approaches": { "R9": { "cifp_id": "R9" } } },
+    "KDJT": { "approaches": { "I10L": { "cifp_id": "I10L" } } }
+  },
+  "default_scenario": "ZMA 25 Fort Myers High",
+  "scenarios": {
+    "ZMA 25 Fort Myers High": {
+      "configuration": "W25",
+      "default_map_group": "ZMAMAP",
+      "departure_runways": [],
+      "arrival_runways": [
+        { "airport": "KMIA", "runway": "9" },
+        { "airport": "KFLL", "runway": "10L" },
+        { "airport": "KEYW", "runway": "9" },
+        { "airport": "KDJT", "runway": "10L" }
+      ],
+      "inbound_rates": {
+        "FROGZ5 - DOWRY": { "KMIA": 5 },
+        "FROGZ5 - HONID": { "KMIA": 3 },
+        "TEEKY4-DOWRY": { "KFLL": 5 },
+        "TEEKY4-SABEE": { "KFLL": 3 },
+        "KRAKN1 - PIKKR": { "KEYW": 2 },
+        "KRAKN1 - SABEE": { "KEYW": 1 },
+        "FNTSY1 - ENEME": { "KEYW": 3 },
+        "VUUDU3 - GAWKS": { "KDJT": 2 },
+        "VUUDU3 - SABEE": { "KDJT": 1 },
+        "Overflights": { "overflights": 12 }
+      }
+    }
+  },
+  "inbound_flows": {
+    "FROGZ5 - DOWRY": {
+      "arrivals": [
+        {
+          "waypoints": "DOWRY OCHHO N027.14.33.646,W083.25.13.146/ho GAWKS BAGGS PLOWS/a34000+ MATNY KLEET/a21000-28000/s280 BARBN/a15000+ JAMAS/a11000+/s280 FROGZ ARRTT/a9000-11000/s250 ASPPN/a9000- PBJAY/a8000+ SCHAR ACERE LLEGG/a4000/delete",
+          "cruise_altitude": 35000,
+          "star": "FROGZ5",
+          "flight_strip_route": "/. FROGZ5",
+          "initial_controller": "08",
+          "initial_altitude": 35000,
+          "assigned_altitude": 35000,
+          "initial_speed": 300,
+          "airports": ["KMIA"],
+          "airlines": {
+            "KMIA": [
+              { "icao": "AAL", "airport": "KDFW" },
+              { "icao": "CLX", "airport": "KDFW" },
+              { "icao": "AAL", "airport": "KIAH" },
+              { "icao": "ENY", "airport": "KMSY" },
+              { "icao": "AAL", "airport": "KMSY" },
+              { "icao": "SWA", "airport": "KAUS" },
+              { "icao": "AAL", "airport": "KAUS" },
+              { "icao": "CAL", "airport": "KLAX" },
+              { "icao": "AAL", "airport": "KPHX" },
+              { "icao": "EJA", "airport": "KPHX" },
+              { "icao": "AAL", "airport": "KSFO" },
+              { "icao": "EJA", "airport": "KSFO" }
+            ]
+          }
+        }
+      ]
+    },
+    "FROGZ5 - HONID": {
+      "arrivals": [
+        {
+          "waypoints": "HONID IPOKE BULZI SNAPY NICKI/ho BROMO SCURF PLOWS/a34000+ MATNY KLEET/a21000-28000/s280 BARBN/a15000+ JAMAS/a11000+/s280 FROGZ ARRTT/a9000-11000/s250 ASPPN/a9000- PBJAY/a8000+ SCHAR ACERE LLEGG/a4000/delete",
+          "cruise_altitude": 37000,
+          "star": "FROGZ5",
+          "flight_strip_route": "/. FROGZ5",
+          "initial_controller": "08",
+          "initial_altitude": 37000,
+          "assigned_altitude": 37000,
+          "initial_speed": 300,
+          "airports": ["KMIA"],
+          "airlines": {
+            "KMIA": [
+              { "icao": "DAL", "airport": "KATL" },
+              { "icao": "AAL", "airport": "KORD" },
+              { "icao": "UAL", "airport": "KORD" },
+              { "icao": "SCX", "airport": "KMSP" },
+              { "icao": "DAL", "airport": "KMSP" },
+              { "icao": "EJA", "airport": "KMDW" },
+              { "icao": "AAL", "airport": "KSTL" },
+              { "icao": "EJA", "airport": "KSTL" }
+            ]
+          }
+        }
+      ]
+    },
+    "TEEKY4-DOWRY": {
+      "arrivals": [
+        {
+          "waypoints": "DOWRY CIGAR OCHHO VNECK/ho BBALE/a33000 FIGNA/a31000 JASBO/a26000/s280 DANNA/a23000-26000 PCOCK TEEKY/a12000 BANTY/a10000-11000/s250 HEEZE/a7000 HOLID/a5000/delete",
+          "cruise_altitude": 33000,
+          "star": "TEEKY4",
+          "flight_strip_route": "/. TEEKY4",
+          "initial_controller": "08",
+          "initial_altitude": 33000,
+          "assigned_altitude": 33000,
+          "initial_speed": 300,
+          "airports": ["KFLL"],
+          "airlines": {
+            "KFLL": [
+              { "icao": "AAL", "airport": "KDFW" },
+              { "icao": "AAL", "airport": "KDFW" },
+              { "icao": "AAL", "airport": "KIAH" },
+              { "icao": "ENY", "airport": "KMSY" },
+              { "icao": "AAL", "airport": "KMSY" },
+              { "icao": "SWA", "airport": "KAUS" },
+              { "icao": "AAL", "airport": "KAUS" },
+              { "icao": "JBU", "airport": "KLAX" },
+              { "icao": "AAL", "airport": "KPHX" },
+              { "icao": "EJA", "airport": "KPHX" },
+              { "icao": "AAL", "airport": "KSFO" },
+              { "icao": "EJA", "airport": "KSFO" }
+            ]
+          }
+        }
+      ]
+    },
+    "TEEKY4-SABEE": {
+      "arrivals": [
+        {
+          "waypoints": "PAIRS MURDO SABEE/a25000-/s280/ho EXACT INKES PCOCK TEEKY/a12000+ BANTY/a10000-11000/s250 HEEZE/a7000 HOLID/a5000/delete",
+          "cruise_altitude": 25000,
+          "star": "TEEKY4",
+          "flight_strip_route": "/. TEEKY4",
+          "initial_controller": "T1L",
+          "initial_altitude": 25000,
+          "assigned_altitude": 25000,
+          "initial_speed": 280,
+          "airports": ["KFLL"],
+          "airlines": {
+            "KFLL": [
+              { "icao": "SWA", "airport": "KTPA" },
+              { "icao": "NKS", "airport": "KTPA" },
+              { "icao": "JBU", "airport": "KTPA" },
+              { "icao": "AAL", "airport": "KTPA" },
+              { "icao": "DAL", "airport": "KTPA" },
+              { "icao": "EJA", "airport": "KTPA" },
+              { "icao": "AAY", "airport": "KPIE" },
+              { "icao": "NKS", "airport": "KPIE" },
+              { "icao": "JBU", "airport": "KSRQ" },
+              { "icao": "NKS", "airport": "KSRQ" }
+            ]
+          }
+        }
+      ]
+    },
+    "KRAKN1 - PIKKR": {
+      "arrivals": [
+        {
+          "waypoints": "BULZI SNAPY NICKI/ho ENDEW FARLU PIKKR MARCI/a24000- KARTR/s230 KRAKN GIGIH/a10000/s250 STING CHETS/a3000+/s210 KEYW-9/delete",
+          "cruise_altitude": 35000,
+          "star": "KRAKN1",
+          "flight_strip_route": "/. KRAKN1",
+          "initial_controller": "J66",
+          "initial_altitude": 35000,
+          "assigned_altitude": 35000,
+          "initial_speed": 300,
+          "airports": ["KEYW"],
+          "airlines": {
+            "KEYW": [
+              { "icao": "AAL", "types": ["A319", "A320", "B738"], "airport": "KDFW" },
+              { "icao": "UAL", "types": ["A319", "A320", "B738"], "airport": "KIAH" },
+              { "icao": "DAL", "types": ["A319", "A320", "B738"], "airport": "KMSP" }
+            ]
+          }
+        }
+      ]
+    },
+    "KRAKN1 - SABEE": {
+      "arrivals": [
+        {
+          "waypoints": "PAIRS MURDO SABEE/a24000-/s280/ho EXACT MATNY MARCI/a24000- KARTR/s230 KRAKN GIGIH/a10000/s250 STING CHETS/a3000+/s210 KEYW-9/delete",
+          "cruise_altitude": 24000,
+          "star": "KRAKN1",
+          "flight_strip_route": "/. KRAKN1",
+          "initial_controller": "T1L",
+          "initial_altitude": 24000,
+          "assigned_altitude": 24000,
+          "initial_speed": 280,
+          "airports": ["KEYW"],
+          "airlines": {
+            "KEYW": [
+              { "icao": "N", "fleet": "fastGA", "airport": "KTPA" },
+              { "icao": "N", "fleet": "fastGA", "airport": "KPIE" }
+            ]
+          }
+        }
+      ]
+    },
+    "FNTSY1 - ENEME": {
+      "arrivals": [
+        {
+          "waypoints": "ENEME FETAL DOFFY MOLIE/ho WULFF TEEKY/a29000- SNOPY LUKKA STUPR FNTSY/s230 GUCEL/a8000 WISUL AKUNS BEHAV/a4000+/s210 VANED/a3000+/s210 KEYW-9/delete",
+          "cruise_altitude": 37000,
+          "star": "FNTSY1",
+          "flight_strip_route": "/. FNTSY1",
+          "initial_controller": "J66",
+          "initial_altitude": 37000,
+          "assigned_altitude": 37000,
+          "initial_speed": 300,
+          "airports": ["KEYW"],
+          "airlines": {
+            "KEYW": [
+              { "icao": "DAL", "types": ["A319", "A320", "B738"], "airport": "KATL" },
+              { "icao": "AAL", "types": ["A319", "A320", "B738"], "airport": "KCLT" },
+              { "icao": "AAL", "types": ["A319", "A320", "B738"], "airport": "KPHL" },
+              { "icao": "UAL", "types": ["A319", "A320", "B738"], "airport": "KORD" },
+              { "icao": "JBU", "types": ["A320", "A321"], "airport": "KBOS" }
+            ]
+          }
+        }
+      ]
+    },
+    "VUUDU3 - GAWKS": {
+      "arrivals": [
+        {
+          "waypoints": "DOWRY OCHHO N027.14.33.646,W083.25.13.146/ho GAWKS/a31000- BAGGS NOILS/a28000- PEBOE/a26000/s280 PACLA/a24000-25000 TROPS/a22000 RACNO/a19000/s280 LUCYS/a15000 SHRVY/a11000-13000 VUUDU TARTY/a9000-11000/s250 HLIBT/a9000- GULLO/a5000 KDJT-10L/delete",
+          "cruise_altitude": 37000,
+          "star": "VUUDU3",
+          "flight_strip_route": "/. VUUDU3",
+          "initial_controller": "H46",
+          "initial_altitude": 37000,
+          "assigned_altitude": 37000,
+          "initial_speed": 300,
+          "airports": ["KDJT"],
+          "airlines": {
+            "KDJT": [
+              { "icao": "AAL", "types": ["A319", "A320", "A321", "B738"], "airport": "KDFW" },
+              { "icao": "UAL", "types": ["A319", "A320", "B738", "B739"], "airport": "KIAH" },
+              { "icao": "SWA", "types": ["B737", "B738"], "airport": "KHOU" },
+              { "icao": "EJA", "airport": "KAUS" }
+            ]
+          }
+        }
+      ]
+    },
+    "VUUDU3 - SABEE": {
+      "arrivals": [
+        {
+          "waypoints": "PAIRS MURDO SABEE/a25000-/s280/ho FANTE/a24000-25000 HUCUR/a22000 RACNO/a19000/s280 LUCYS/a15000 SHRVY/a11000-13000 VUUDU TARTY/a9000-11000/s250 HLIBT/a9000- GULLO/a5000 KDJT-10L/delete",
+          "cruise_altitude": 25000,
+          "star": "VUUDU3",
+          "flight_strip_route": "/. VUUDU3",
+          "initial_controller": "T1L",
+          "initial_altitude": 25000,
+          "assigned_altitude": 25000,
+          "initial_speed": 280,
+          "airports": ["KDJT"],
+          "airlines": {
+            "KDJT": [
+              { "icao": "N", "fleet": "fastGA", "airport": "KTPA" },
+              { "icao": "N", "fleet": "fastGA", "airport": "KSRQ" }
+            ]
+          }
+        }
+      ]
+    },
+    "Overflights": {
+      "overflights": [
+        {
+          "airlines": [
+            { "departure_airport": "KMIA", "arrival_airport": "KMSY", "icao": "AAL" },
+            { "departure_airport": "KMIA", "arrival_airport": "KDEN", "icao": "DAL" },
+            { "departure_airport": "KMIA", "arrival_airport": "KMEM", "icao": "UAL" },
+            { "departure_airport": "KMIA", "arrival_airport": "KMCI", "icao": "UAL" }
+          ],
+          "initial_altitude": 28000,
+          "assigned_altitude": 35000,
+          "initial_controller": "68",
+          "initial_speed": 300,
+          "waypoints": "DOLIE/ho BAGGS OCHHO REMIS NUN COOUP/delete"
+        },
+        {
+          "airlines": [
+            { "departure_airport": "KMIA", "arrival_airport": "KIAH", "icao": "UAL" },
+            { "departure_airport": "KMIA", "arrival_airport": "KIAH", "icao": "AAL" }
+          ],
+          "initial_altitude": 28000,
+          "assigned_altitude": 36000,
+          "initial_controller": "68",
+          "initial_speed": 300,
+          "waypoints": "DOLIE/ho BAGGS OCHHO REMIS ROZZI Y280 LEV/delete"
+        },
+        {
+          "airlines": [
+            { "departure_airport": "KMIA", "arrival_airport": "KLAX", "icao": "AAL" },
+            { "departure_airport": "KMIA", "arrival_airport": "KLAX", "icao": "DAL" }
+          ],
+          "initial_altitude": 28000,
+          "assigned_altitude": 36000,
+          "initial_controller": "68",
+          "initial_speed": 300,
+          "waypoints": "DOLIE/ho BAGGS OCHHO REMIS ROZZI Y280 LEV J86 ELP J50 SSO J4 WLVRN ESTWD/delete"
+        },
+        {
+          "airlines": [
+            { "departure_airport": "KDFW", "arrival_airport": "MYNN", "icao": "AAL" },
+            { "departure_airport": "KIAH", "arrival_airport": "MYNN", "icao": "UAL" }
+          ],
+          "initial_altitude": 37000,
+          "assigned_altitude": 37000,
+          "initial_controller": "H46",
+          "initial_speed": 300,
+          "waypoints": "DOWRY OCHHO N027.14.33.646,W083.25.13.146/ho FEMID ELQUE RAJAY/delete"
+        },
+        {
+          "airlines": [
+            { "departure_airport": "KDFW", "arrival_airport": "MDPC", "icao": "AAL" },
+            { "departure_airport": "KDFW", "arrival_airport": "TJSJ", "icao": "AAL" },
+            { "departure_airport": "KIAH", "arrival_airport": "MDPC", "icao": "UAL" }
+          ],
+          "initial_altitude": 37000,
+          "assigned_altitude": 37000,
+          "initial_controller": "H46",
+          "initial_speed": 300,
+          "waypoints": "DOWRY OCHHO N027.14.33.646,W083.25.13.146/ho SAXXN/delete"
+        }
+      ]
+    }
+  }
+}

@@ -380,7 +380,29 @@
         }
       ]
     },
-    "configurations": {}
+    "configurations": {
+      "W25": {
+        "default_consolidation": {
+          "25": []
+        },
+        "inbound_assignments": {
+          "FROGZ5 - DOWRY": "25",
+          "FROGZ5 - HONID": "25",
+          "TEEKY4-DOWRY": "25",
+          "TEEKY4-SABEE": "25",
+          "KRAKN1 - PIKKR": "25",
+          "KRAKN1 - SABEE": "25",
+          "FNTSY1 - ENEME": "25",
+          "VUUDU3 - GAWKS": "25",
+          "VUUDU3 - SABEE": "25",
+          "Overflights": "25"
+        }
+      }
+    },
+    "center": "N026.29.00.797,W080.37.40.354",
+    "range": 600,
+    "max_distance": 450,
+    "video_map_file": "videomaps/ZMA.mappack"
   },
   "handoff_ids": [
     {
