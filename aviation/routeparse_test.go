@@ -964,6 +964,27 @@ func TestResolveActionControllers(t *testing.T) {
 	}
 }
 
+func TestParseClearedToFiledAltitude(t *testing.T) {
+	oldDB := testDB
+	testDB = testDatabase{Airways: make(map[string][]Airway)}
+	t.Cleanup(func() { testDB = oldDB })
+
+	wps, err := parseWaypoints("HUNNN/h330/@a5000+/c19000/ho/cfiled ZARTZ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	groups := wps[0].ActionGroups()
+	if len(groups) != 2 || !groups[1].Actions.ClearedToFiledAltitude || groups[0].Actions.ClearedToFiledAltitude {
+		t.Errorf("expected /cfiled in the second action group, got %+v", groups)
+	}
+	if !groups[1].Actions.HasSimActions() {
+		t.Error("expected /cfiled to be an action the sim carries out")
+	}
+	if encoded := wps.Encode(); !strings.Contains(encoded, "/@a5000+/ho/c19000/cfiled") {
+		t.Errorf("expected encoded route to round-trip /cfiled, got %q", encoded)
+	}
+}
+
 func TestParseProcedureActions(t *testing.T) {
 	oldDB := testDB
 	testDB = testDatabase{Airways: make(map[string][]Airway)}

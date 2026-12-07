@@ -67,6 +67,12 @@ func (s *Sim) applyWaypointActionEvent(ac *Aircraft, event av.WaypointActionEven
 		}
 	}
 
+	// /cfiled changes what the route's script allows, not what a controller
+	// tells the pilot, so it applies however the aircraft is being worked.
+	if actions.ClearedToFiledAltitude {
+		ac.Nav.ClearToFiledAltitude()
+	}
+
 	// Removing the aircraft from the sim is no controller instruction, so it
 	// applies however the aircraft is being worked--and last, so that a fix
 	// with both /ho and /delete still hands off before the aircraft goes.

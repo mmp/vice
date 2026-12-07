@@ -306,9 +306,18 @@ func (nav *Nav) directFix(fix string, turn av.TurnDirection, whenAble bool, simT
 	}
 }
 
+// ClearToFiledAltitude carries out a /cfiled action: the route's altitude
+// actions no longer govern the aircraft's altitude, so the next DepartOnCourse
+// climbs it to cruise.
+func (nav *Nav) ClearToFiledAltitude() {
+	defer nav.record("ClearToFiledAltitude")()
+	nav.RouteAltitudeActions = false
+}
+
 // DepartOnCourse sends a departure direct to its exit fix and climbs it to
 // the given cruise altitude—unless the route has /c or /d altitude actions
-// at its waypoints, in which case those govern its altitude instead.
+// at its waypoints and no /cfiled has followed them, in which case those
+// govern its altitude instead.
 func (nav *Nav) DepartOnCourse(alt float32, exit string, simTime Time) {
 	defer nav.record("DepartOnCourse", alt, exit, simTime)()
 	if _, ok := nav.AssignedHeading(); !ok {

@@ -119,11 +119,12 @@ type WaypointActions struct {
 	Delete                    bool
 	Land                      bool
 
-	ClimbAltitude   int
-	DescendAltitude int
-	ClimbViaSID     bool
-	DescendViaSTAR  bool
-	ExceptAltitude  int // "except maintain" in CVS/DVS
+	ClimbAltitude          int
+	DescendAltitude        int
+	ClimbViaSID            bool
+	DescendViaSTAR         bool
+	ExceptAltitude         int  // "except maintain" in CVS/DVS
+	ClearedToFiledAltitude bool // /cfiled...
 }
 
 // HasSimActions reports whether the actions include any the sim carries
@@ -133,7 +134,7 @@ func (wa WaypointActions) HasSimActions() bool {
 		wa.ClearApproach || wa.InterceptApproach || wa.GoAroundContactController != "" ||
 		wa.PrimaryScratchpad != "" || wa.ClearPrimaryScratchpad ||
 		wa.SecondaryScratchpad != "" || wa.ClearSecondaryScratchpad || wa.TransferComms ||
-		wa.Delete || wa.Land || wa.hasAltitudeAction()
+		wa.Delete || wa.Land || wa.hasAltitudeAction() || wa.ClearedToFiledAltitude
 }
 
 // hasAltitudeAction reports whether the actions include a /c, /d, /cvs,
@@ -196,6 +197,9 @@ func (wa WaypointActions) Encoded() string {
 		} else {
 			s += "/dvs"
 		}
+	}
+	if wa.ClearedToFiledAltitude {
+		s += "/cfiled"
 	}
 	if wa.Delete {
 		s += "/delete"

@@ -771,6 +771,40 @@
               </table>
               <br>
 
+              <p>A virtual controller climbs a departure to its filed cruise altitude when the
+                aircraft checks in with it, or when it gets the aircraft in a handoff from another
+                virtual controller. If the route has a <code>/c</code>, <code>/d</code>,
+                <code>/cv</code>, <code>/cvs</code>, <code>/dv</code>, or <code>/dvs</code> action,
+                virtual controllers do not do this. The route's altitude actions then control the
+                aircraft's altitude for the rest of the flight. The following action ends that hold.
+                It changes what the route allows and is not an instruction to the pilot, so it
+                applies when a human controls the aircraft too.</p>
+
+              <table class="table syntax">
+                <thead>
+                  <tr>
+                    <th>Syntax</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/cfiled</code></td>
+                    <td>"Cleared to filed altitude": the route's earlier altitude actions no longer
+                      control the aircraft's altitude. The aircraft does not climb when it reaches the
+                      fix. The next virtual controller that gets the aircraft climbs it to its filed
+                      cruise altitude. Only departures can use this action. It must follow a
+                      <code>/c</code>, <code>/d</code>, <code>/cv</code>, <code>/cvs</code>,
+                      <code>/dv</code>, or <code>/dvs</code> action, and none of those can come after
+                      it. For example, with <code>/c19000/ho/cfiled</code>, the virtual controller
+                      climbs the aircraft to 19,000 and hands it off to the human. When the human
+                      hands it to a virtual controller, that controller climbs it to its filed
+                      altitude.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <br>
+
               <p>Finally, actions are available to remove aircraft from the simulation.
                 Note that <i>vice</i> automatically deletes aircraft after they land or when they have flown
                 a few hundred miles outside of the facility.

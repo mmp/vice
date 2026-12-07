@@ -49,8 +49,9 @@ type Nav struct {
 	// RouteAltitudeActions is set at creation time if the route includes
 	// /c, /d, /cvs, or /dvs altitude actions at any of its waypoints. If it
 	// does, those actions govern the aircraft's altitude and DepartOnCourse
-	// never climbs it to its cruise altitude. (Waypoints are dropped from the
-	// route as they are passed, so this must be recorded up front.)
+	// doesn't climb it to its cruise altitude until a /cfiled action clears
+	// this. (Waypoints are dropped from the route as they are passed, so this
+	// must be recorded up front.)
 	RouteAltitudeActions bool
 
 	PendingWaypointActionEvents []av.WaypointActionEvent

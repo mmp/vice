@@ -1851,6 +1851,25 @@ func TestLevelOffAtSIDRestrictionIsStable(t *testing.T) {
 	f.Run()
 }
 
+// TestClearToFiledAltitudeReleasesCruiseClimb verifies that a departure whose
+// route has altitude actions isn't climbed to cruise when it is sent on
+// course, until a /cfiled action clears the route's hold on its altitude.
+func TestClearToFiledAltitudeReleasesCruiseClimb(t *testing.T) {
+	f := newDepartureOnSID(t, ArrivalConfig{InitialAltitude: 10000, AssignedAltitude: 10000})
+	f.nav.RouteAltitudeActions = true
+
+	f.nav.DepartOnCourse(35000, "LLA", f.simTime)
+	if a := f.nav.Altitude.Assigned; a == nil || *a != 10000 {
+		t.Fatalf("expected the route's 10000 to hold, got %v", a)
+	}
+
+	f.nav.ClearToFiledAltitude()
+	f.nav.DepartOnCourse(35000, "LLA", f.simTime)
+	if a := f.nav.Altitude.Assigned; a == nil || *a != 35000 {
+		t.Fatalf("expected assigned altitude 35000 after /cfiled, got %v", a)
+	}
+}
+
 // TestDepartOnCourseKeepsAssignedAltitude verifies that a departure the
 // controller has already climbed above the SID's crossing restrictions doesn't
 // have them reinstated when it is sent on course; the assigned altitude

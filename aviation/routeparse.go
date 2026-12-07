@@ -152,6 +152,8 @@ func parseWaypointActionModifier(f string) (WaypointActions, bool, error) {
 		return WaypointActions{ClimbViaSID: true}, true, nil
 	case f == "dvs":
 		return WaypointActions{DescendViaSTAR: true}, true, nil
+	case f == "cfiled":
+		return WaypointActions{ClearedToFiledAltitude: true}, true, nil
 	case len(f) > 2 && (f[:2] == "cv" || f[:2] == "dv") && allDigits(f[2:]):
 		alt, err := parseActionAltitude(f, f[2:])
 		if err != nil {
@@ -222,6 +224,7 @@ func (wa *WaypointActions) merge(src WaypointActions) {
 	}
 	wa.ClearSecondaryScratchpad = wa.ClearSecondaryScratchpad || src.ClearSecondaryScratchpad
 	wa.TransferComms = wa.TransferComms || src.TransferComms
+	wa.ClearedToFiledAltitude = wa.ClearedToFiledAltitude || src.ClearedToFiledAltitude
 }
 
 // mergeWaypointActions combines src into dst, rejecting a second value for

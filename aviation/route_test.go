@@ -249,6 +249,50 @@ func TestCheckProcedureActions(t *testing.T) {
 	}
 }
 
+func TestCheckClearedToFiledAltitude(t *testing.T) {
+	oldDB := testDB
+	testDB = testDatabase{Airways: make(map[string][]Airway)}
+	t.Cleanup(func() { testDB = oldDB })
+
+	for _, tc := range []struct {
+		name  string
+		route string
+		err   bool
+	}{
+		{name: "after a climb", route: "HUNNN/c10000 ZARTZ/c19000/ho/cfiled"},
+		{name: "after a climb at an earlier fix", route: "HUNNN/c19000 ZARTZ/cfiled"},
+		{name: "after /cvs", route: "HUNNN/cvs ZARTZ/cfiled"},
+		{name: "in a later action group", route: "HUNNN/h330/@a3000+/c10000/@a9000+/r040/cfiled"},
+		{name: "no altitude action", route: "HUNNN/ho ZARTZ/cfiled", err: true},
+		{name: "altitude action at a later fix", route: "HUNNN/c10000/cfiled ZARTZ/c19000", err: true},
+		{name: "altitude action in a later group", route: "HUNNN/c10000/cfiled/@a9000+/c19000", err: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			wps, err := parseWaypoints(tc.route)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			var e util.ErrorLogger
+			wps.checkClearedToFiledAltitude(&e)
+
+			if e.HaveErrors() != tc.err {
+				t.Errorf("got errors %v, want %v: %s", e.HaveErrors(), tc.err, e.String())
+			}
+		})
+	}
+
+	wps, err := parseWaypoints("HUNNN/c10000 ZARTZ/cfiled")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var e util.ErrorLogger
+	wps.rejectClearedToFiledAltitude(&e, "arrivals")
+	if !e.HaveErrors() {
+		t.Error("expected an error for /cfiled outside a departure")
+	}
+}
+
 func TestCheckApproachBelowSeaLevelThreshold(t *testing.T) {
 	// KTRM's runway 30 threshold is 130' below sea level, so with a 45'
 	// threshold crossing height the approach's final fix sits at -85'.

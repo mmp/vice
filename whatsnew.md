@@ -45,4 +45,5 @@
 - Facility engineering
   - Scenarios can set an arrival's holding fix with "holding_fix"
   - "star_feeds" is set automatically when possible based on common transition fixes
+  - Added a `/cfiled` route action to release departures to their filed altitude
 

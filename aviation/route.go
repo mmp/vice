@@ -215,6 +215,7 @@ func (wa WaypointArray) CheckDeparture(e *util.ErrorLogger, elevation int, contr
 	defer e.CheckDepth(e.CurrentDepth())
 
 	wa.checkBasics(e, controllers, checkScratchpads)
+	wa.checkClearedToFiledAltitude(e)
 
 	var lastMin float32 // previous minimum altitude restriction
 	var minFix string
@@ -507,6 +508,7 @@ func (wa WaypointArray) CheckArrival(e *util.ErrorLogger, ctrl map[ControlPositi
 
 	wa.checkBasics(e, ctrl, checkScratchpad)
 	wa.checkDescending(e)
+	wa.rejectClearedToFiledAltitude(e, "arrivals")
 	haveHO := false
 
 	for i, wp := range wa {
@@ -593,6 +595,52 @@ func (wa WaypointArray) checkApproachJoins(appr *Approach, e *util.ErrorLogger) 
 func (wa WaypointArray) CheckOverflight(e *util.ErrorLogger, ctrl map[ControlPosition]*Controller, checkScratchpads func(string) bool) {
 	wa.checkBasics(e, ctrl, checkScratchpads)
 	wa.checkProcedureActions(e)
+	wa.rejectClearedToFiledAltitude(e, "overflights")
+}
+
+// checkClearedToFiledAltitude reports /cfiled actions in a departure route
+// that have no effect or that a later altitude action would contradict.
+// /cfiled only ends the hold of the altitude actions before it, and once it
+// has, a virtual controller may climb the aircraft to cruise before a later
+// altitude action is reached.
+func (wa WaypointArray) checkClearedToFiledAltitude(e *util.ErrorLogger) {
+	defer e.CheckDepth(e.CurrentDepth())
+
+	haveAltitudeAction, cleared := false, false
+	for _, wp := range wa {
+		e.Push(wp.Fix)
+		for _, group := range wp.ActionGroups() {
+			if group.Actions.hasAltitudeAction() {
+				if cleared {
+					e.ErrorString("/c, /d, /cvs, and /dvs may not follow /cfiled")
+				}
+				haveAltitudeAction = true
+			}
+			if group.Actions.ClearedToFiledAltitude {
+				if !haveAltitudeAction {
+					e.ErrorString("/cfiled has no effect without an earlier /c, /d, /cvs, or /dvs")
+				}
+				cleared = true
+			}
+		}
+		e.Pop()
+	}
+}
+
+// rejectClearedToFiledAltitude reports /cfiled actions in a route that is
+// not a departure's; only departures are climbed to cruise.
+func (wa WaypointArray) rejectClearedToFiledAltitude(e *util.ErrorLogger, kind string) {
+	defer e.CheckDepth(e.CurrentDepth())
+
+	for _, wp := range wa {
+		if slices.ContainsFunc(wp.ActionGroups(), func(g WaypointActionGroup) bool {
+			return g.Actions.ClearedToFiledAltitude
+		}) {
+			e.Push(wp.Fix)
+			e.ErrorString("/cfiled applies only to departures, not %s", kind)
+			e.Pop()
+		}
+	}
 }
 
 // checkProcedureActions reports /cvs, /dvs, /cv, and /dv actions the

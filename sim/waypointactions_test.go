@@ -206,6 +206,33 @@ func TestVirtualControllerInterimAltitudeCleared(t *testing.T) {
 	}
 }
 
+// TestClearedToFiledAltitudeAction checks that /cfiled ends the route's hold
+// on the aircraft's altitude whether a virtual controller or a human is
+// working it.
+func TestClearedToFiledAltitudeAction(t *testing.T) {
+	for _, frequency := range []ControlPosition{"39", "2A"} {
+		t.Run(string(frequency), func(t *testing.T) {
+			s := NewTestSim(testLogger())
+			s.State.Facility = "ZNY"
+			s.ScenarioDefaultConsolidation = PositionConsolidation{TCP("2A"): nil}
+			s.State.Controllers = testERAMControllers()
+
+			ac := MakeTestAircraft("AAL123", "13L")
+			ac.ControllerFrequency = frequency
+			ac.Nav.RouteAltitudeActions = true
+			ac.FlightPlan = &FlightPlan{ACID: "AAL123"}
+			s.Aircraft[ac.ADSBCallsign] = ac
+
+			s.applyWaypointActionEvent(ac, av.WaypointActionEvent{
+				Actions: av.WaypointActions{ClearedToFiledAltitude: true}})
+
+			if ac.Nav.RouteAltitudeActions {
+				t.Error("expected /cfiled to clear the route's altitude actions")
+			}
+		})
+	}
+}
+
 // TestClearApproachActionJoinsAtItsFix verifies that the sim hands a
 // /clearapp action the fix it fired at. nav drops that fix from the route
 // before the sim runs the action, so on an arrival that ends there it is all
