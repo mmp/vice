@@ -17,6 +17,7 @@ var (
 	ErrInvalidTrafficSource      = errors.New("Traffic source is not available for this scenario")
 	ErrNoNamedSim                = errors.New("No Sim with that name")
 	ErrNoSimForControllerToken   = errors.New("No Sim running for controller token")
+	ErrNotLocalServer            = errors.New("Only a local server accepts a sim from its client")
 	ErrRPCTimeout                = errors.New("RPC call timed out")
 	ErrRPCVersionMismatch        = errors.New("Client and server RPC versions don't match")
 	ErrServerDisconnected        = errors.New("Server disconnected")

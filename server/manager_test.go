@@ -81,6 +81,24 @@ func TestMakeSimConfigurationRejectsUnofferedTraffic(t *testing.T) {
 	}
 }
 
+// The public server registers the same RPC methods as a local one, so anyone
+// can send it a whole sim to run.
+func TestPublicServerRefusesAddLocal(t *testing.T) {
+	sm := &SimManager{
+		sessionsByName:  make(map[string]*simSession),
+		sessionsByToken: make(map[string]*simSession),
+		lg:              &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))},
+	}
+
+	var result NewSimResult
+	if err := sm.AddLocal(&AddLocalRequest{}, &result); !errors.Is(err, ErrNotLocalServer) {
+		t.Errorf("error is %v, want %v", err, ErrNotLocalServer)
+	}
+	if len(sm.sessionsByName) != 0 {
+		t.Errorf("%d sessions after a refused AddLocal, want none", len(sm.sessionsByName))
+	}
+}
+
 // Every client that connects lists the running sims, and a session stays
 // locked for as long as its sim takes over a request; one that never finished
 // once wedged every connection to the server. The listing has to answer while

@@ -348,14 +348,18 @@ type AddLocalRequest struct {
 	Initials string
 }
 
+// AddLocal runs a sim that the client restored from its saved state. Only a
+// local server accepts one: the public server does not run sims that its
+// clients made.
 func (sm *SimManager) AddLocal(req *AddLocalRequest, result *NewSimResult) error {
 	defer sm.lg.CatchAndReportCrash()
 
+	if !sm.local {
+		return ErrNotLocalServer
+	}
+
 	req.Sim.Activate(sm.lg, sm.wxProvider)
 	session := makeLocalSimSession(req.Sim, sm.lg)
-	if !sm.local {
-		sm.lg.Errorf("Called AddLocal with sm.local == false")
-	}
 	return sm.Add(session, result, req.Sim.ScenarioRootPosition(), req.Initials, false)
 }
 

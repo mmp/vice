@@ -105,6 +105,7 @@ var errorStringToError = map[string]error{
 	server.ErrInvalidTrafficSource.Error():      server.ErrInvalidTrafficSource,
 	server.ErrNoNamedSim.Error():                server.ErrNoNamedSim,
 	server.ErrNoSimForControllerToken.Error():   server.ErrNoSimForControllerToken,
+	server.ErrNotLocalServer.Error():            server.ErrNotLocalServer,
 	server.ErrRPCTimeout.Error():                server.ErrRPCTimeout,
 	server.ErrRPCVersionMismatch.Error():        server.ErrRPCVersionMismatch,
 	server.ErrServerDisconnected.Error():        server.ErrServerDisconnected,
