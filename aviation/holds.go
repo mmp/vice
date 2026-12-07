@@ -6,124 +6,9 @@ package aviation
 
 import (
 	"fmt"
-	"slices"
 
 	"github.com/mmp/vice/math"
-	"github.com/mmp/vice/util"
 )
-
-///////////////////////////////////////////////////////////////////////////
-// DMEArc
-
-type DMEArcDirection int
-
-const (
-	DMEArcDirectionUnset            DMEArcDirection = iota
-	DMEArcDirectionClockwise                        // right turn
-	DMEArcDirectionCounterClockwise                 // left turn
-)
-
-func (d DMEArcDirection) IsClockwise() bool {
-	return d == DMEArcDirectionClockwise
-}
-
-// Can either be specified with (Fix,Radius), or (Length,Direction); the
-// remaining fields are then derived from those.
-type DMEArc struct {
-	Fix            string
-	Center         math.Point2LL
-	Radius         float32
-	Length         float32
-	InitialHeading math.MagneticHeading
-	Direction      DMEArcDirection
-}
-
-// Initialize resolves the arc's center, radius, and initial heading from
-// its specification. Direction must be set before calling. startLoc and
-// endLoc are the waypoint positions at each end of the arc. Returns true
-// on success; returns false if the arc should be dropped (either due to
-// error or because it's approximately linear).
-func (arc *DMEArc) Initialize(loc Locator, startLoc, endLoc math.Point2LL, nmPerLongitude, magneticVariation float32, e *util.ErrorLogger) bool {
-	p0 := math.LL2NM(startLoc, nmPerLongitude)
-	p1 := math.LL2NM(endLoc, nmPerLongitude)
-
-	if arc.Fix != "" {
-		// Center point was specified
-		var ok bool
-		if arc.Center, ok = loc.Locate(arc.Fix); !ok {
-			e.ErrorString("unable to locate arc center %q%s", arc.Fix, SuggestFixes(loc, arc.Fix, startLoc))
-			return false
-		}
-	} else {
-		// Just the arc length was specified; need to figure out the
-		// center and radius of the circle that gives that.
-		d := math.Distance2f(p0, p1)
-		if arc.Length < d {
-			if math.Abs(arc.Length-d) < float32(0.1) {
-				// Close enough to linear
-				return false
-			}
-			e.ErrorString("distance between waypoints %.2fnm is greater than specified arc length %.2fnm",
-				d, arc.Length)
-			return false
-		}
-		if arc.Length > d*3.14159 {
-			e.ErrorString("no valid circle will give a distance between waypoints %.2fnm", arc.Length)
-			return false
-		}
-
-		// Search for a center point of a circle that goes through p0
-		// and p1 and has the desired arc length, searching along the
-		// line perpendicular to p1-p0 that goes through its center
-		// point.
-		//
-		// There are two possible center points for the circle, one on
-		// each side of the line p0-p1. We will take positive or
-		// negative steps in parametric t along the perpendicular line
-		// so that we're searching in the right direction to get the
-		// clockwise/counter clockwise route we want.
-		delta := float32(util.Select(arc.Direction.IsClockwise(), -.01, .01))
-
-		// We will search with uniform small steps along the line. Some
-		// sort of bisection search would probably be better, but...
-		t := delta
-		limit := 100 * math.Distance2f(p0, p1) // ad-hoc
-		v := math.Normalize2f(math.Sub2f(p1, p0))
-		v[0], v[1] = -v[1], v[0] // perp!
-		for t < limit {
-			center := math.Add2f(math.Mid2f(p0, p1), math.Scale2f(v, t))
-			radius := math.Distance2f(center, p0)
-
-			// Angle subtended by p0 and p1 w.r.t. center
-			cosTheta := math.Dot(math.Sub2f(p0, center), math.Sub2f(p1, center)) / math.Sqr(radius)
-			theta := math.SafeACos(cosTheta)
-
-			arcLength := theta * radius
-
-			if arcLength < arc.Length {
-				arc.Center = math.NM2LL(center, nmPerLongitude)
-				arc.Radius = radius
-				break
-			}
-
-			t += delta
-		}
-
-		if t >= limit {
-			e.ErrorString("unable to find valid circle radius for arc")
-			return false
-		}
-	}
-
-	// Heading from the center of the arc to the start fix (true), then
-	// convert to magnetic; perpendicular depending on the arc's direction.
-	hfix := math.Heading2LL(arc.Center, startLoc)
-	arc.InitialHeading = math.TrueToMagnetic(
-		math.OffsetHeading(hfix, float32(util.Select(arc.Direction.IsClockwise(), 90, -90))),
-		magneticVariation)
-
-	return true
-}
 
 ///////////////////////////////////////////////////////////////////////////
 // Hold
@@ -226,51 +111,46 @@ func (h Hold) Entry(headingToFix math.MagneticHeading) HoldEntry {
 }
 
 ///////////////////////////////////////////////////////////////////////////
-// Airways
+// HILPT
 
-type AirwayLevel int
-
-const (
-	AirwayLevelAll = iota
-	AirwayLevelLow
-	AirwayLevelHigh
-)
-
-type AirwayDirection int
+type PTType int
 
 const (
-	AirwayDirectionAny = iota
-	AirwayDirectionForward
-	AirwayDirectionBackward
+	PTUndefined = iota
+	PTRacetrack
+	PTStandard45
 )
 
-type AirwayFix struct {
-	Fix       string
-	Level     AirwayLevel
-	Direction AirwayDirection
+func (pt PTType) String() string {
+	return []string{"undefined", "racetrack", "standard 45"}[pt]
 }
 
-type Airway struct {
-	Name  string
-	Fixes []AirwayFix
+type ProcedureTurn struct {
+	Type         PTType
+	RightTurns   bool
+	ExitAltitude int     `json:",omitempty"`
+	MinuteLimit  float32 `json:",omitempty"`
+	NmLimit      float32 `json:",omitempty"`
+	Entry180NoPT bool    `json:",omitempty"`
 }
 
-func (a Airway) WaypointsBetween(wp0, wp1 string) ([]Waypoint, bool) {
-	start := slices.IndexFunc(a.Fixes, func(f AirwayFix) bool { return f.Fix == wp0 })
-	end := slices.IndexFunc(a.Fixes, func(f AirwayFix) bool { return f.Fix == wp1 })
-	// A route that joins and leaves the airway at the same fix names no
-	// stretch of it, and walking from one to the other would run off the end.
-	if start == -1 || end == -1 || start == end {
-		return nil, false
+// LegLimit returns the extent of the procedure turn's outbound legs as a
+// distance or a time, whichever the turn gives. Without one, the legs of
+// an ILS, localizer, VOR, LDA, or NDB approach's turn are a minute long and an RNAV
+// approach's are 4nm; both are zero for other approach types.
+func (pt *ProcedureTurn) LegLimit(appr ApproachType) (nm, minutes float32) {
+	switch {
+	case pt.NmLimit > 0:
+		return pt.NmLimit, 0
+	case pt.MinuteLimit > 0:
+		return 0, pt.MinuteLimit
 	}
-
-	var wps []Waypoint
-	delta := util.Select(start < end, 1, -1)
-	// Index so that we return waypoints exclusive of wp0 and wp1
-	for i := start + delta; i != end; i += delta {
-		wp := Waypoint{Fix: a.Fixes[i].Fix}
-		wp.InitExtra().Airway = a.Name // maintain the identity that we're on an airway
-		wps = append(wps, wp)
+	switch appr {
+	case ILSApproach, LocalizerApproach, VORApproach, LDAApproach, NDBApproach:
+		return 0, 1
+	case RNAVApproach:
+		return 4, 0
+	default:
+		return 0, 0
 	}
-	return wps, true
 }

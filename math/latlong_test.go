@@ -199,3 +199,77 @@ func TestOffset2LL(t *testing.T) {
 		}
 	}
 }
+
+func TestParseLatLong(t *testing.T) {
+	type LL struct {
+		str string
+		pos Point2LL
+	}
+	latlongs := []LL{
+		{str: "N40.37.58.400, W073.46.17.000", pos: Point2LL{-73.771385, 40.6328888}}, // JFK VOR
+		{str: "N40.37.58.4,W073.46.17.000", pos: Point2LL{-73.771385, 40.6328888}},    // JFK VOR
+		{str: "40.6328888, -73.771385", pos: Point2LL{-73.771385, 40.6328888}},        // JFK VOR
+		{str: "+403758.400-0734617.000", pos: Point2LL{-73.7713928, 40.632885}},       // JFK VOR
+		{str: "N000.00.00.1234,E001.00.00.000", pos: Point2LL{1, 0.1234 / 3600}},
+		{str: "S000.00.00.12,W001.00.00.000", pos: Point2LL{-1, -0.12 / 3600}},
+		{str: "+003000.000-0003000.000", pos: Point2LL{-0.5, 0.5}},
+		{str: "-003000.000+0003000.000", pos: Point2LL{0.5, -0.5}},
+	}
+
+	for _, ll := range latlongs {
+		p, err := ParseLatLong([]byte(ll.str))
+		if err != nil {
+			t.Errorf("%s: unexpected error: %v", ll.str, err)
+		}
+		if p[0] != ll.pos[0] {
+			t.Errorf("%s: got %.9g for latitude, expected %.9g", ll.str, p[0], ll.pos[0])
+		}
+		if p[1] != ll.pos[1] {
+			t.Errorf("%s: got %.9g for longitude, expected %.9g", ll.str, p[1], ll.pos[1])
+		}
+	}
+
+	for _, ll := range []LL{
+		{str: "4037N/07346W", pos: Point2LL{-73.76666667, 40.616667}},
+		{str: "1234S/12016E", pos: Point2LL{120.2666667, -12.5666667}},
+	} {
+		p, err := ParseLatLong([]byte(ll.str))
+		if err != nil {
+			t.Errorf("%s: unexpected error: %v", ll.str, err)
+		}
+		if Abs(p[0]-ll.pos[0]) > 1e-5 {
+			t.Errorf("%s: got %.9g for latitude, expected %.9g", ll.str, p[0], ll.pos[0])
+		}
+		if Abs(p[1]-ll.pos[1]) > 1e-5 {
+			t.Errorf("%s: got %.9g for longitude, expected %.9g", ll.str, p[1], ll.pos[1])
+		}
+	}
+
+	for _, invalid := range []string{
+		"E40.37.58.400, W073.46.17.000",
+		"40.37.58.400, W073.46.17.000",
+		"N40.37.58.400, -73.22",
+		"N40.37.58.400, W073.46.17",
+		"40632N/12345W",
+		"632N/12345W",
+		"4062N/12435W",
+		"4062N/01245X",
+	} {
+		if _, err := ParseLatLong([]byte(invalid)); err == nil {
+			t.Errorf("%s: no error was returned for invalid latlong string!", invalid)
+		}
+	}
+}
+
+func TestDMEDistance(t *testing.T) {
+	a := Point2LL{-73, 40}
+	b := Point2LL{-73, 40}
+	if got := DMEDistance(a, NauticalMilesToFeet, b, 0); Abs(got-1) > 1e-5 {
+		t.Fatalf("expected 1nm vertical DME, got %.6f", got)
+	}
+
+	b = Point2LL{a[0] + 3/NMPerLongitudeAt(a), a[1]}
+	if got := DMEDistance(a, 4*NauticalMilesToFeet, b, 0); Abs(got-5) > 1e-2 {
+		t.Fatalf("expected 3-4-5 DME distance, got %.6f", got)
+	}
+}

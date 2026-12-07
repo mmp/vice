@@ -1,0 +1,302 @@
+// sim/eram_test.go
+// Copyright(c) vice contributors, licensed under the GNU Public License, Version 3.
+// SPDX: GPL-3.0-only
+
+package sim
+
+import (
+	"slices"
+	"strings"
+	"testing"
+	"time"
+
+	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/enroute"
+	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
+	"github.com/mmp/vice/util"
+)
+
+// flightPlanDirectOrigin is where ONE is in makeFlightPlanDirectSim: an FRD
+// needs the magnetic variation where its fix is, which vice only has for
+// North America.
+var flightPlanDirectOrigin = math.Point2LL{-73.5, 40.5}
+
+// makeFlightPlanDirectSim returns a sim with one associated aircraft on its
+// own navigation along ONE TWO THREE FOUR to KJFK, 5nm north of ONE and on
+// the frequency of the controller at E2ETCW, with its check-in still pending.
+// ALPHA is a scenario fix off the route.
+func makeFlightPlanDirectSim() (*Sim, *Aircraft) {
+	o := flightPlanDirectOrigin
+	s := NewTestSim(testLogger())
+	s.State.NmPerLongitude = math.NMPerLongitudeAt(o)
+	s.State.Fixes = map[string]math.Point2LL{"ALPHA": {o[0] + 0.1, o[1] + 0.2}}
+
+	ac := MakeTestAircraft("AAL123", "22L")
+	ac.Nav.Approach = nav.Approach{}
+	ac.Nav.FlightState.Position = math.Point2LL{o[0], o[1] + 5.0/60}
+	for i, fix := range []string{"ONE", "TWO", "THREE", "FOUR", "KJFK"} {
+		ac.Nav.Waypoints = append(ac.Nav.Waypoints, av.Waypoint{Fix: fix, Location: math.Point2LL{o[0], o[1] - float32(i)/60}})
+	}
+	ac.AssociateFlightPlan(&FlightPlan{ACID: "AAL123", ArrivalAirport: "KJFK", TrackingController: "125.0",
+		OwningTCW: E2ETCW()})
+	s.Aircraft[ac.ADSBCallsign] = ac
+
+	s.PendingContacts["125.0"] = []PendingContact{{ADSBCallsign: ac.ADSBCallsign, TCP: "125.0",
+		Type: PendingTransmissionArrival, ReadyTime: s.State.SimTime.Add(time.Minute)}}
+	return s, ac
+}
+
+// routeFixes returns the fixes of the route the aircraft has been cleared on,
+// which a direct-to it hasn't yet reacted to may have replaced.
+func routeFixes(ac *Aircraft) []string {
+	return util.MapSlice(ac.Nav.AssignedWaypoints(), func(wp av.Waypoint) string { return wp.Fix })
+}
+
+// presentPositionFRD returns the FRD FlightPlanDirect should start the flight
+// plan's route with: the aircraft's position off ONE, 5nm away.
+func presentPositionFRD(t *testing.T, ac *Aircraft) string {
+	frd, ok := db.FormatFRD("ONE", flightPlanDirectOrigin, ac.Position())
+	if !ok || !strings.HasSuffix(frd, "005") {
+		t.Fatalf("FRD for the aircraft's position is %q", frd)
+	}
+	return frd
+}
+
+// TestFlightPlanDirect checks that QU ALPHA THREE amends the route to ALPHA
+// THREE FOUR KJFK, with the flight plan's route starting at an FRD off ONE and
+// leaving off the destination, as flight plan routes do, and,
+// when the controller asks for it, clears the pilot direct: the pilot reads
+// it back and doesn't check in again afterward.
+func TestFlightPlanDirect(t *testing.T) {
+	for _, issueDirect := range []bool{false, true} {
+		s, ac := makeFlightPlanDirectSim()
+		frd := presentPositionFRD(t, ac)
+		sub := s.eventStream.Subscribe()
+
+		callsign, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA", "THREE"}, issueDirect)
+		events := sub.Get()
+		sub.Unsubscribe()
+		if err != nil {
+			t.Fatalf("issueDirect %v: %v", issueDirect, err)
+		}
+
+		if got := routeFixes(ac); !slices.Equal(got, []string{"ALPHA", "THREE", "FOUR", "KJFK"}) {
+			t.Errorf("issueDirect %v: route is %v, want [ALPHA THREE FOUR KJFK]", issueDirect, got)
+		}
+		if route, want := ac.FlightPlan.Route, "/. "+frd+" ALPHA THREE FOUR"; route != want {
+			t.Errorf("issueDirect %v: flight plan route is %q, want %q", issueDirect, route, want)
+		}
+		spoke := slices.ContainsFunc(events, func(e Event) bool {
+			return e.Type == RadioTransmissionEvent && e.ADSBCallsign == "AAL123"
+		})
+		if spoke != issueDirect || (readback != "") != issueDirect {
+			t.Errorf("issueDirect %v: readback %q, transmission posted %v", issueDirect, readback, spoke)
+		}
+		if issueDirect && callsign != "AAL123" {
+			t.Errorf("readback is attributed to %q", callsign)
+		}
+		if pending := s.hasPendingCheckIn(ac.ADSBCallsign); pending == issueDirect {
+			t.Errorf("issueDirect %v: check-in still pending %v", issueDirect, pending)
+		}
+	}
+}
+
+// TestFlightPlanDirectNeedsTrackControl checks that a controller without
+// control of the track can't amend its route, and that one who has it but
+// isn't talking to the pilot amends it without a radio call.
+func TestFlightPlanDirectNeedsTrackControl(t *testing.T) {
+	s, ac := makeFlightPlanDirectSim()
+	delete(s.PrivilegedTCWs, E2ETCW())
+	ac.FlightPlan.TrackingController, ac.FlightPlan.OwningTCW = "126.0", "OTHER"
+
+	if _, _, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"THREE"}, true); err != av.ErrOtherControllerHasTrack {
+		t.Errorf("amending another controller's track: got %v, want ErrOtherControllerHasTrack", err)
+	}
+	if got := routeFixes(ac); !slices.Equal(got, []string{"ONE", "TWO", "THREE", "FOUR", "KJFK"}) {
+		t.Errorf("refused amendment changed the route to %v", got)
+	}
+
+	ac.FlightPlan.TrackingController, ac.FlightPlan.OwningTCW = "125.0", E2ETCW()
+	ac.ControllerFrequency = "126.0"
+	_, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"THREE"}, true)
+	if err != nil {
+		t.Fatalf("amending own track: %v", err)
+	}
+	if got := routeFixes(ac); !slices.Equal(got, []string{"THREE", "FOUR", "KJFK"}) {
+		t.Errorf("route is %v, want [THREE FOUR KJFK]", got)
+	}
+	if readback != "" {
+		t.Errorf("pilot on another frequency read back %q", readback)
+	}
+}
+
+// TestFlightPlanDirectToLocation checks that QU can take the aircraft through
+// a location given as an FRD off a scenario fix, which ends up in the flight
+// plan's route as entered.
+func TestFlightPlanDirectToLocation(t *testing.T) {
+	s, ac := makeFlightPlanDirectSim()
+	frd := presentPositionFRD(t, ac)
+
+	if _, _, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA090030", "FOUR"}, false); err != nil {
+		t.Fatal(err)
+	}
+	if wp := ac.Nav.Waypoints[0]; wp.Fix != "ALPHA090030" {
+		t.Errorf("first waypoint is %s, want ALPHA090030", wp.Fix)
+	} else if d := math.NMDistance2LL(wp.Location, s.State.Fixes["ALPHA"]); math.Abs(d-30) > 0.3 {
+		t.Errorf("ALPHA090030 is %.1fnm from ALPHA", d)
+	}
+	if route, want := ac.FlightPlan.Route, "/. "+frd+" ALPHA090030 FOUR"; route != want {
+		t.Errorf("flight plan route is %q, want %q", route, want)
+	}
+}
+
+// TestFlightPlanDirectAmendsPendingRoute checks that QU amends the route of a
+// direct-to the pilot hasn't reacted to yet, which is what the aircraft will
+// fly: the pilot can then be cleared direct to the amendment's first fix, and
+// the amendment isn't lost when the earlier clearance takes effect.
+func TestFlightPlanDirectAmendsPendingRoute(t *testing.T) {
+	for _, issueDirect := range []bool{false, true} {
+		s, ac := makeFlightPlanDirectSim()
+		if _, err := s.DirectFix(E2ETCW(), ac.ADSBCallsign, "TWO", av.TurnClosest, 0); err != nil {
+			t.Fatal(err)
+		}
+
+		_, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA", "THREE"}, issueDirect)
+		if err != nil {
+			t.Fatalf("issueDirect %v: %v", issueDirect, err)
+		}
+		if got := routeFixes(ac); !slices.Equal(got, []string{"ALPHA", "THREE", "FOUR", "KJFK"}) {
+			t.Errorf("issueDirect %v: cleared route is %v, want [ALPHA THREE FOUR KJFK]", issueDirect, got)
+		}
+		if strings.Contains(readback, "unable") {
+			t.Errorf("issueDirect %v: pilot read back %q", issueDirect, readback)
+		}
+	}
+}
+
+// TestDeriveERAMFixPairFullyContained verifies that a departure whose
+// destination is a local facility airport (an internal / fully-contained
+// flight) gets the destination airport as its exit fix instead of a
+// route/zone-based boundary partition.
+func TestDeriveERAMFixPairFullyContained(t *testing.T) {
+	s := NewTestSim(testLogger())
+	s.State.ERAMCoordination = &enroute.Coordination{Coord: &enroute.ArtsCoordEntry{}}
+	s.State.Airports = map[av.ICAOAirportCode]*av.Airport{"KVPC": {}, "KCPP": {}}
+	// Internal departure KVPC -> KCPP (both local): exit fix = destination (K
+	// stripped), route/zone skipped.
+	ac := &Aircraft{TypeOfFlight: av.FlightTypeDeparture, ArrivalAirport: "KCPP"}
+	fp := &FlightPlan{TypeOfFlight: av.FlightTypeDeparture, ExitFix: "SOONE"}
+	res := s.deriveERAMFixPair(fp, ac)
+	if !res.OK || res.Fix != "CPP" {
+		t.Errorf("fully-contained: got fix=%q ok=%v, want CPP/true", res.Fix, res.OK)
+	}
+	if fp.ExitFix != "CPP" {
+		t.Errorf("ExitFix = %q, want CPP", fp.ExitFix)
+	}
+	// LocalArrival is flagged for the caller to reclassify, but deriveERAMFixPair
+	// itself leaves TypeOfFlight as Departure so the departure fix-pair owner is
+	// used before the reclassification happens.
+	if !fp.LocalArrival {
+		t.Error("LocalArrival not set for internal flight")
+	}
+	if fp.TypeOfFlight != av.FlightTypeDeparture {
+		t.Errorf("deriveERAMFixPair should leave TypeOfFlight=Departure, got %v", fp.TypeOfFlight)
+	}
+}
+
+// TestDeriveERAMFixPairNormalizesFix verifies that a coordination fix an
+// arts_coordination rule names in full is stored on the flight plan as the
+// 3-character id flight plans carry, so that the fix pairs, adapted fix
+// criteria, and airspace awareness rules matching against it can.
+func TestDeriveERAMFixPairNormalizesFix(t *testing.T) {
+	coordSim := func(points map[string]SignificantPoint, fix string) *Sim {
+		s := NewTestSim(testLogger())
+		s.State.ERAMCoordination = &enroute.Coordination{
+			Coord: &enroute.ArtsCoordEntry{
+				RouteBased: []enroute.RouteRule{{Type: "string", ID: fix, DefaultFix: fix}},
+			},
+		}
+		s.State.FacilityAdaptation = FacilityAdaptation{SignificantPoints: points}
+		return s
+	}
+
+	for _, tc := range []struct {
+		name   string
+		points map[string]SignificantPoint
+		fix    string
+		want   string
+	}{
+		{"adapted short name", map[string]SignificantPoint{"BOSOX": {ShortName: "BOX"}}, "BOSOX", "BOX"},
+		{"short name defaults to the first three characters",
+			map[string]SignificantPoint{"ROBUCC": {}}, "ROBUCC", "ROB"},
+		{"unadapted fix is left alone", nil, "ROBUCC", "ROBUCC"},
+		{"already a 3-character id", map[string]SignificantPoint{"PVD": {}}, "PVD", "PVD"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			s := coordSim(tc.points, tc.fix)
+
+			ac := &Aircraft{TypeOfFlight: av.FlightTypeDeparture,
+				DepartureAirport: "KBOS", ArrivalAirport: "KORD"}
+			fp := &FlightPlan{TypeOfFlight: av.FlightTypeDeparture, Route: tc.fix}
+			if res := s.deriveERAMFixPair(fp, ac); !res.OK || res.Fix != tc.want {
+				t.Errorf("departure: got fix=%q ok=%v, want %q/true", res.Fix, res.OK, tc.want)
+			}
+			if fp.ExitFix != tc.want {
+				t.Errorf("departure ExitFix = %q, want %q", fp.ExitFix, tc.want)
+			}
+
+			// An arrival's coordination fix lands on the entry side and is
+			// normalized the same way.
+			arrAc := &Aircraft{TypeOfFlight: av.FlightTypeArrival,
+				DepartureAirport: "KORD", ArrivalAirport: "KBOS"}
+			arrFp := &FlightPlan{TypeOfFlight: av.FlightTypeArrival, Route: tc.fix}
+			s.deriveERAMFixPair(arrFp, arrAc)
+			if arrFp.EntryFix != tc.want {
+				t.Errorf("arrival EntryFix = %q, want %q", arrFp.EntryFix, tc.want)
+			}
+		})
+	}
+}
+
+// TestAssignedLevelForCoord verifies that ARTS coordination's "Assigned"
+// altitude compares against the flight's actual operational level rather than
+// always falling back to filed cruise, per fixPairLevel, when
+// FlightPlan.AssignedAltitude hasn't been set yet (as for a TRACON-facility
+// spawn).
+func TestAssignedLevelForCoord(t *testing.T) {
+	// Departures are unaffected: same as fixPairLevel (requested altitude).
+	depFp := &FlightPlan{TypeOfFlight: av.FlightTypeDeparture, RequestedAltitude: 24000, AssignedAltitude: 10000}
+	if got := assignedLevelForCoord(depFp, &Aircraft{}); got != 240 {
+		t.Errorf("departure = %d, want 240 (fixPairLevel unchanged)", got)
+	}
+
+	// Arrival with AssignedAltitude already known (an ERAM-facility spawn) uses it directly.
+	arrFp := &FlightPlan{TypeOfFlight: av.FlightTypeArrival, AssignedAltitude: 11000, RequestedAltitude: 35000}
+	if got := assignedLevelForCoord(arrFp, &Aircraft{}); got != 110 {
+		t.Errorf("arrival with AssignedAltitude = %d, want 110", got)
+	}
+
+	// Arrival with no AssignedAltitude (a TRACON-facility spawn) but a
+	// waypoint altitude restriction derives the nav/route level instead of
+	// falling back to filed cruise.
+	wp := av.Waypoint{Fix: "FIXXX"}
+	wp.SetAltitudeRestriction(av.MakeAtOrBelowAltitudeRestriction(8000))
+	noAssignedFp := &FlightPlan{TypeOfFlight: av.FlightTypeArrival, RequestedAltitude: 35000}
+	ac := &Aircraft{Nav: nav.Nav{
+		Instructions: nav.Instructions{
+			Waypoints: av.WaypointArray{wp},
+		},
+		FlightState: nav.FlightState{Altitude: 12000},
+	}}
+	if got := assignedLevelForCoord(noAssignedFp, ac); got != 80 {
+		t.Errorf("arrival with restriction, no AssignedAltitude = %d, want 80 (nav/route derived)", got)
+	}
+
+	// No AssignedAltitude and no restrictions falls back to fixPairLevel (cruise).
+	noDataFp := &FlightPlan{TypeOfFlight: av.FlightTypeOverflight, RequestedAltitude: 24000}
+	if got := assignedLevelForCoord(noDataFp, &Aircraft{}); got != 240 {
+		t.Errorf("overflight no data = %d, want 240 (fixPairLevel fallback)", got)
+	}
+}

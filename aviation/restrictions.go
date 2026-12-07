@@ -7,58 +7,12 @@ package aviation
 import (
 	"encoding/json"
 	"fmt"
-	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/util"
 )
-
-///////////////////////////////////////////////////////////////////////////
-// HILPT
-
-type PTType int
-
-const (
-	PTUndefined = iota
-	PTRacetrack
-	PTStandard45
-)
-
-func (pt PTType) String() string {
-	return []string{"undefined", "racetrack", "standard 45"}[pt]
-}
-
-type ProcedureTurn struct {
-	Type         PTType
-	RightTurns   bool
-	ExitAltitude int     `json:",omitempty"`
-	MinuteLimit  float32 `json:",omitempty"`
-	NmLimit      float32 `json:",omitempty"`
-	Entry180NoPT bool    `json:",omitempty"`
-}
-
-// LegLimit returns the extent of the procedure turn's outbound legs as a
-// distance or a time, whichever the turn gives. Without one, the legs of
-// an ILS, localizer, VOR, LDA, or NDB approach's turn are a minute long and an RNAV
-// approach's are 4nm; both are zero for other approach types.
-func (pt *ProcedureTurn) LegLimit(appr ApproachType) (nm, minutes float32) {
-	switch {
-	case pt.NmLimit > 0:
-		return pt.NmLimit, 0
-	case pt.MinuteLimit > 0:
-		return 0, pt.MinuteLimit
-	}
-	switch appr {
-	case ILSApproach, LocalizerApproach, VORApproach, LDAApproach, NDBApproach:
-		return 0, 1
-	case RNAVApproach:
-		return 4, 0
-	default:
-		return 0, 0
-	}
-}
 
 ///////////////////////////////////////////////////////////////////////////
 // NavigationRestriction
@@ -350,56 +304,50 @@ func speedFloor(sr SpeedRestriction, wps WaypointArray) float32 {
 	return floor
 }
 
-// routedAirline is an airline that a flow spawns between two airports.
-type routedAirline struct {
-	AirlineSpecifier
-	departure, arrival ICAOAirportCode
-}
-
-// checkAirlineSpeeds reports each airline and fleet that can spawn types on
-// their routes that cannot reach floor, the slowest speed that the flow's
-// speed restrictions allow.
-func checkAirlineSpeeds(db Database, airlines []routedAirline, floor float32, e *util.ErrorLogger) {
-	if floor == 0 {
-		return
+// ParseAltitudeRestriction parses an altitude restriction in the compact
+// text format used in scenario definition files.
+func ParseAltitudeRestriction(s string) (*AltitudeRestriction, error) {
+	n := len(s)
+	if n == 0 {
+		return nil, fmt.Errorf("%s: no altitude provided for crossing restriction", s)
 	}
-	reportUnflyableTypes(db, airlines, func(perf AircraftPerformance) bool { return perf.CanReach(floor) },
-		fmt.Sprintf("the %.0f knot speed restriction", floor), e)
-}
 
-// checkAirlineCeilings reports each airline and fleet that can spawn types on
-// their routes whose ceilings are below all of the flow's initial altitudes.
-func checkAirlineCeilings(db Database, airlines []routedAirline, initialAltitudes []int, e *util.ErrorLogger) {
-	if len(initialAltitudes) == 0 {
-		return
-	}
-	lowest := slices.Min(initialAltitudes)
-	reportUnflyableTypes(db, airlines, func(perf AircraftPerformance) bool { return perf.WithinCeiling(lowest) },
-		fmt.Sprintf("the lowest initial altitude, %d", lowest), e)
-}
-
-// reportUnflyableTypes reports each airline and fleet that can spawn types on
-// their routes for which flies returns false. what names the part of the
-// flow that they cannot fly.
-func reportUnflyableTypes(db Database, airlines []routedAirline, flies func(AircraftPerformance) bool,
-	what string, e *util.ErrorLogger) {
-	unflyable := make(map[string][]string)
-	for _, al := range airlines {
-		fleet := al.Fleet
-		if fleet == "" {
-			fleet = util.Select(len(al.AircraftTypes) > 0, "types", "default")
+	if s[n-1] == '-' {
+		// At or below
+		alt, err := strconv.Atoi(s[:n-1])
+		if err != nil {
+			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
 		}
-		key := fmt.Sprintf("airline %q fleet %q", al.ICAO, fleet)
-		for _, ac := range al.routeAircraft(db, al.departure, al.arrival) {
-			if perf, ok := db.AircraftPerformance(ac.ICAO); ok && !flies(perf) {
-				unflyable[key] = append(unflyable[key], ac.ICAO)
-			}
+		ar := MakeAtOrBelowAltitudeRestriction(float32(alt))
+		return &ar, nil
+	} else if s[n-1] == '+' {
+		// At or above
+		alt, err := strconv.Atoi(s[:n-1])
+		if err != nil {
+			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
 		}
-	}
-	for _, key := range util.SortedMapKeys(unflyable) {
-		types := unflyable[key]
-		slices.Sort(types)
-		e.ErrorString("%s has aircraft that cannot fly %s: %s", key, what, strings.Join(slices.Compact(types), ", "))
+		ar := MakeAtOrAboveAltitudeRestriction(float32(alt))
+		return &ar, nil
+	} else if alts := strings.Split(s, "-"); len(alts) == 2 {
+		// Between
+		if low, err := strconv.Atoi(alts[0]); err != nil {
+			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
+		} else if high, err := strconv.Atoi(alts[1]); err != nil {
+			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
+		} else if low > high {
+			return nil, fmt.Errorf("%s: low altitude %d is above high altitude %d", s, low, high)
+		} else {
+			ar := MakeRangeAltitudeRestriction(float32(low), float32(high))
+			return &ar, nil
+		}
+	} else {
+		// At
+		if alt, err := strconv.Atoi(s); err != nil {
+			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
+		} else {
+			ar := MakeAtAltitudeRestriction(float32(alt))
+			return &ar, nil
+		}
 	}
 }
 
@@ -461,60 +409,4 @@ func ParseSpeedRestriction(s string) (*SpeedRestriction, error) {
 			return &sr, nil
 		}
 	}
-}
-
-// ParseDistanceDirection parses strings like "5W" or "10NE" into a distance
-// in miles and a cardinal/ordinal direction.
-func ParseDistanceDirection(s string) (int, math.CardinalOrdinalDirection, error) {
-	i := 0
-	for i < len(s) && s[i] >= '0' && s[i] <= '9' {
-		i++
-	}
-	if i == 0 || i == len(s) {
-		return 0, 0, fmt.Errorf("invalid distance/direction")
-	}
-	dist, err := strconv.Atoi(s[:i])
-	if err != nil {
-		return 0, 0, err
-	}
-	dir, err := math.ParseCardinalOrdinalDirection(s[i:])
-	if err != nil {
-		return 0, 0, err
-	}
-	return dist, dir, nil
-}
-
-// ParseSyntheticCrossingFix parses a synthetic cross-distance waypoint name
-// like "_DETGY/5W" and returns the named fix, distance, and direction.
-func ParseSyntheticCrossingFix(fix string) (string, int, math.CardinalOrdinalDirection, bool) {
-	if !strings.HasPrefix(fix, "_") {
-		return "", 0, 0, false
-	}
-	parts := strings.Split(fix[1:], "/")
-	if len(parts) < 2 || parts[0] == "" {
-		return "", 0, 0, false
-	}
-	dist, dir, err := ParseDistanceDirection(parts[1])
-	if err != nil {
-		return "", 0, 0, false
-	}
-	return parts[0], dist, dir, true
-}
-
-// ParseSyntheticDMEFix parses a synthetic cross-DME waypoint name like
-// "_04L_10DME" and returns the runway and distance (in nm) from the threshold.
-func ParseSyntheticDMEFix(fix string) (string, int, bool) {
-	if !strings.HasPrefix(fix, "_") || !strings.HasSuffix(fix, "DME") {
-		return "", 0, false
-	}
-	inner := strings.TrimSuffix(fix[1:], "DME")
-	i := strings.LastIndex(inner, "_")
-	if i <= 0 || i == len(inner)-1 {
-		return "", 0, false
-	}
-	dist, err := strconv.Atoi(inner[i+1:])
-	if err != nil {
-		return "", 0, false
-	}
-	return inner[:i], dist, true
 }

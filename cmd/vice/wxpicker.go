@@ -12,10 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/gui"
 	"github.com/mmp/vice/math"
-	"github.com/mmp/vice/scenario"
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
 
@@ -42,93 +40,6 @@ const (
 	arrowHeadAngle  = 25
 	windDotRadius   = 8
 )
-
-// airportClock is the clock the new sim UI shows times on: the local one where
-// the scenario is flown, which is how a controller working it thinks about the
-// time of day. It falls back to Zulu only for a scenario that can't be placed
-// in a time zone at all.
-type airportClock struct {
-	loc   *time.Location
-	local bool
-}
-
-// makeScenarioClock is the clock for a scenario. Its airports aren't
-// necessarily all in one time zone--A80 spans Eastern and Central--so the zone
-// comes from where the scenario is centered rather than from any one of them.
-// An ARTCC can be centered out over water, though (ZJX's center is in the Gulf),
-// and then its airports are all there is to go on.
-func makeScenarioClock(spec *scenario.Spec) airportClock {
-	if loc, ok := util.TimeZoneAt(spec.Center.Latitude(), spec.Center.Longitude()); ok {
-		return airportClock{loc: loc, local: true}
-	}
-	for _, airport := range spec.AllAirports() {
-		if loc, ok := db.DB.AirportTimeZone(airport); ok {
-			return airportClock{loc: loc, local: true}
-		}
-	}
-	return airportClock{loc: time.UTC}
-}
-
-// format gives t on the clock, tagging the layout so that which clock it is on
-// is never in doubt.
-func (c airportClock) format(t time.Time, layout string) string {
-	return t.In(c.loc).Format(layout + util.Select(c.local, "L", "Z"))
-}
-
-// startOfDay is midnight at the start of the day t falls on.
-func (c airportClock) startOfDay(t time.Time) time.Time {
-	t = t.In(c.loc)
-	return time.Date(t.Year(), t.Month(), t.Day(), 0, 0, 0, 0, c.loc)
-}
-
-// onDay is the instant with t's time of day on the clock but on the day
-// starting at day. Seconds are dropped, matching the picker's minute
-// granularity.
-func (c airportClock) onDay(t, day time.Time) time.Time {
-	t, day = t.In(c.loc), day.In(c.loc)
-	return time.Date(day.Year(), day.Month(), day.Day(), t.Hour(), t.Minute(), 0, 0, c.loc).UTC()
-}
-
-// getValidFullDays returns a sorted list of days at the airport where the whole
-// day, midnight to midnight on its clock, is covered by intervals. Only those
-// can be started in: any time of day on one of them has weather for it.
-func getValidFullDays(intervals []util.TimeInterval, clock airportClock) []time.Time {
-	var days []time.Time
-
-	for _, interval := range intervals {
-		// Start at midnight of the first day that could be fully covered
-		// (the day after the interval starts, if it doesn't start at midnight)
-		day := clock.startOfDay(interval.Start())
-		if day.Before(interval.Start()) {
-			day = day.AddDate(0, 0, 1)
-		}
-
-		// Daylight saving time makes some days 23 or 25 hours long, so the next
-		// midnight comes from the calendar rather than from adding 24 hours.
-		for {
-			nextDay := day.AddDate(0, 0, 1)
-			if nextDay.After(interval.End()) {
-				break
-			}
-			days = append(days, day)
-			day = nextDay
-		}
-	}
-
-	return days
-}
-
-// dayWindows returns the [fromHour, toHour) slice of each day on the clock.
-// The hours follow the day's own wall clock, so windows on daylight saving
-// transition days still start and end at the named hours.
-func dayWindows(days []time.Time, clock airportClock, fromHour, toHour int) []util.TimeInterval {
-	return util.MapSlice(days, func(d time.Time) util.TimeInterval {
-		d = d.In(clock.loc)
-		from := time.Date(d.Year(), d.Month(), d.Day(), fromHour, 0, 0, 0, clock.loc)
-		to := time.Date(d.Year(), d.Month(), d.Day(), toHour, 0, 0, 0, clock.loc)
-		return util.TimeInterval{from, to}
-	})
-}
 
 // dayWeatherStatus returns weather status for the day starting at dayStart
 func dayWeatherStatus(metars []wx.METAR, dayStart time.Time) int {

@@ -63,56 +63,6 @@ func AirportHasRunway(db Database, airport ICAOAirportCode, runway RunwayID) boo
 	return false
 }
 
-///////////////////////////////////////////////////////////////////////////
-
-type RadarSite struct {
-	Char     string           `json:"char"`
-	Position ScenarioPoint2LL `json:"position"`
-
-	Elevation      int32   `json:"elevation"`
-	PrimaryRange   int32   `json:"primary_range"`
-	SecondaryRange int32   `json:"secondary_range"`
-	SlopeAngle     float32 `json:"slope_angle"`
-	SilenceAngle   float32 `json:"silence_angle"`
-}
-
-func (rs *RadarSite) CheckVisibility(p math.Point2LL, altitude int) (primary, secondary bool, distance float32) {
-	// Check altitude first; this is a quick first cull that
-	// e.g. takes care of everyone on the ground.
-	if altitude <= int(rs.Elevation) {
-		return
-	}
-
-	// Time to check the angles..
-	palt := float32(altitude) * math.FeetToNauticalMiles
-	ralt := float32(rs.Elevation) * math.FeetToNauticalMiles
-	dalt := palt - ralt
-	// not quite true distance, but close enough
-	distance = math.NMDistance2LL(rs.Position.Point2LL, p) + math.Abs(palt-ralt)
-
-	// If we normalize the vector from the radar site to the aircraft, then
-	// the z (altitude) component gives the cosine of the angle with the
-	// "up" direction; in turn, we can check that against the two angles.
-	cosAngle := dalt / distance
-	// if angle < silence angle, we can't see it, but the test flips since
-	// we're testing cosines.
-	// FIXME: it's annoying to be repeatedly computing these cosines here...
-	if cosAngle > math.Cos(math.Radians(rs.SilenceAngle)) {
-		// inside the cone of silence
-		return
-	}
-	// similarly, if angle > 90-slope angle, we can't see it, but again the
-	// test flips.
-	if cosAngle < math.Cos(math.Radians(90-rs.SlopeAngle)) {
-		// below the slope angle
-		return
-	}
-
-	primary = distance <= float32(rs.PrimaryRange)
-	secondary = !primary && distance <= float32(rs.SecondaryRange)
-	return
-}
-
 func cleanRunway(rwy string) string {
 	// The runway may have extra text to distinguish different
 	// configurations (e.g., "13.JFK-ILS-13" or "22L,22R"). Find the

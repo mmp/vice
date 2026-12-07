@@ -1,0 +1,270 @@
+// server/reports.go
+// Copyright(c) vice contributors, licensed under the GNU Public License, Version 3.
+// SPDX: GPL-3.0-only
+
+package server
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"log/slog"
+	"os"
+	"path/filepath"
+	"sync"
+	"time"
+
+	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/speech/stt"
+	"github.com/mmp/vice/util"
+)
+
+// STTReportDir is the directory below the log directory in which a server
+// saves the voice transmissions that clients report.
+const STTReportDir = "stt"
+
+// maxSTTReportWAVBytes is the size of a 60 second WAV file at 16 kHz with
+// 16-bit samples. The store does not save longer transmissions.
+const maxSTTReportWAVBytes = 44 + 60*16000*2
+
+// STTReport is the JSON file that the server saves for each reported voice
+// transmission. It has the fields of an STT command log entry, so the tools
+// that read those entries also read reports.
+type STTReport struct {
+	stt.TestFile
+	Revision            string `json:"revision"` // of the vice that transcribed and decoded the transmission
+	ReporterID          string `json:"reporter_id,omitempty"`
+	ControllerRadioName string `json:"controller_radio_name"`
+	// PTTReleaseMs is STTLogArgs.PTTRelease. The audio after it was recorded
+	// after the release. What the controller was saying at the release comes
+	// a little later than this in the audio, since the microphone delivers
+	// its audio late.
+	PTTReleaseMs float64 `json:"ptt_release_ms,omitempty"`
+}
+
+// sttReportStore saves reported voice transmissions for testing and training
+// speech recognition. Each one is an STTReport JSON file and a WAV file of
+// its audio with the same name, in a directory for its UTC day.
+type sttReportStore struct {
+	dir      string
+	finished func(path string) // may be nil
+	lg       *log.Logger
+
+	mu  sync.Mutex
+	seq int // Makes file names unique
+}
+
+// newSTTReportStore returns a store that saves reports in dir. If finished is
+// not nil, the store passes it the path of each file that it saves, and
+// finished may remove the file.
+func newSTTReportStore(dir string, finished func(path string), lg *log.Logger) (*sttReportStore, error) {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return nil, err
+	}
+	lg.Infof("Saving STT reports in %s", dir)
+	return &sttReportStore{dir: dir, finished: finished, lg: lg}, nil
+}
+
+// Save saves a report and its audio. It logs any problem.
+func (s *sttReportStore) Save(args *STTLogArgs) {
+	if len(args.WAV) > maxSTTReportWAVBytes ||
+		(len(args.WAV) > 0 && (len(args.WAV) < 44 || !bytes.Equal(args.WAV[:4], []byte("RIFF")) ||
+			!bytes.Equal(args.WAV[8:12], []byte("WAVE")))) {
+		s.lg.Warnf("STT report: ignoring %d bytes of audio that are not a WAV file of 60 seconds or less", len(args.WAV))
+		return
+	}
+
+	now := time.Now().UTC()
+	report := STTReport{
+		TestFile: stt.TestFile{
+			Time:            now.Format(time.RFC3339Nano),
+			Level:           "INFO",
+			Msg:             "STT command",
+			Transcript:      args.Transcript,
+			RetryTranscript: args.RetryTranscript,
+			STTDurationMs:   float64(args.STTDuration.Microseconds()) / 1000,
+			AudioDurationMs: float64(args.AudioDuration.Microseconds()) / 1000,
+			Processor:       args.Processor,
+			Model:           args.Model,
+			Callsign:        args.Callsign,
+			Command:         args.Commands,
+			STTAircraft:     args.AircraftContext,
+			Logs:            args.STTDebugLogs,
+			SessionID:       args.SessionID,
+		},
+		Revision:            args.Revision,
+		ReporterID:          args.ReporterID,
+		ControllerRadioName: args.ControllerRadioName,
+		PTTReleaseMs:        float64(args.PTTRelease.Microseconds()) / 1000,
+	}
+	j, err := json.MarshalIndent(report, "", "  ")
+	if err != nil {
+		s.lg.Warnf("STT report: %v", err)
+		return
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	dir := filepath.Join(s.dir, now.Format("2006-01-02"))
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		s.lg.Warnf("STT report: %v", err)
+		return
+	}
+	s.seq++
+	base := filepath.Join(dir, fmt.Sprintf("%s-%d", now.Format("150405.000"), s.seq))
+
+	// The WAV file goes first, so that the audio of any JSON file is complete.
+	var paths []string
+	if len(args.WAV) > 0 {
+		if err := os.WriteFile(base+".wav", args.WAV, 0o644); err != nil {
+			s.lg.Warnf("STT report: %v", err)
+			return
+		}
+		paths = append(paths, base+".wav")
+	}
+	if err := os.WriteFile(base+".json", j, 0o644); err != nil {
+		s.lg.Warnf("STT report: %v", err)
+		return
+	}
+	paths = append(paths, base+".json")
+
+	if s.finished != nil {
+		for _, p := range paths {
+			s.finished(p)
+		}
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////
+// Crash Reporting
+
+// ReportCrash receives crash reports from clients and logs them.
+// This RPC does not require a controller token.
+func (sm *SimManager) ReportCrash(report *log.CrashReport, _ *struct{}) error {
+	defer sm.lg.CatchAndReportCrash()
+
+	sm.lg.Warn("Received crash report from client",
+		slog.String("cpu_model", report.System.CPUModel),
+		slog.String("gpu_renderer", report.System.GPURenderer),
+		slog.Time("crash_time", report.Timestamp))
+
+	// Save the crash report to disk
+	fn := filepath.Join(sm.lg.LogDir, "client-crash-"+report.Timestamp.Format(time.RFC3339)+".txt")
+	if err := os.WriteFile(fn, []byte(report.Report), 0o600); err != nil {
+		sm.lg.Errorf("Failed to write crash report: %v", err)
+	}
+
+	return nil
+}
+
+///////////////////////////////////////////////////////////////////////////
+// STT Log Reporting
+
+// STTLogArgs is what a client reports about a voice transmission when the
+// user allows it: the speech recognizer's result that vice acted on, what
+// vice needs to transcribe and decode it again, and its audio.
+type STTLogArgs struct {
+	SessionID           string // Random ID that each run of vice picks, to group its reports
+	ReporterID          string // Random ID that each vice configuration keeps, to group its reports across runs
+	Revision            string // log.VCSRevision of the vice that transcribed and decoded the transmission
+	Callsign            string
+	Commands            string
+	STTDuration         time.Duration
+	AudioDuration       time.Duration
+	PTTRelease          time.Duration // How much audio the microphone had delivered at the key release; 0 if unknown
+	Transcript          string
+	RetryTranscript     *string // stt.TestFile.RetryTranscript
+	Processor           string
+	Model               string
+	ControllerRadioName string
+	AircraftContext     map[string]stt.Aircraft
+	STTDebugLogs        []string
+	WAV                 []byte // The audio, as a 16 kHz mono 16-bit WAV file
+}
+
+const ReportSTTLogRPC = "SimManager.ReportSTTLog"
+
+// ReportSTTLog logs a client's report of a voice transmission and, if the
+// server saves reports, saves it with its audio.
+func (sm *SimManager) ReportSTTLog(args *STTLogArgs, _ *struct{}) error {
+	defer sm.lg.CatchAndReportCrash()
+
+	// The report has the rest: the aircraft context, the decoder's log, and
+	// the audio.
+	sm.lg.Info("STT command",
+		slog.String("session_id", args.SessionID),
+		slog.String("callsign", args.Callsign),
+		slog.String("command", args.Commands),
+		slog.String("transcript", args.Transcript))
+
+	if sm.sttReports != nil {
+		sm.sttReports.Save(args)
+	}
+
+	return nil
+}
+
+// STTBenchmarkReport is what a client reports, when the user allows it,
+// about how long its speech recognition model takes to transcribe a fixed
+// clip of silence.
+type STTBenchmarkReport struct {
+	SessionID     string // STTLogArgs.SessionID
+	ReporterID    string // STTLogArgs.ReporterID
+	Revision      string // log.VCSRevision of the vice that ran the benchmark
+	Model         string
+	Processor     string // STTLogArgs.Processor
+	GPUDriver     string // Empty if the model ran on the CPU
+	CPU           string
+	CPUCores      int
+	OS            string
+	Arch          string
+	AudioDuration time.Duration
+	Runs          []time.Duration // The first includes the one-time costs that a new clip length incurs
+}
+
+const ReportSTTBenchmarkRPC = "SimManager.ReportSTTBenchmark"
+
+// ReportSTTBenchmark logs a client's speech recognition benchmark.
+func (sm *SimManager) ReportSTTBenchmark(r *STTBenchmarkReport, _ *struct{}) error {
+	defer sm.lg.CatchAndReportCrash()
+
+	ms := func(d time.Duration) float64 { return float64(d.Microseconds()) / 1000 }
+	sm.lg.Info("STT benchmark",
+		slog.String("session_id", r.SessionID),
+		slog.String("reporter_id", r.ReporterID),
+		slog.String("revision", r.Revision),
+		slog.String("model", r.Model),
+		slog.String("processor", r.Processor),
+		slog.String("gpu_driver", r.GPUDriver),
+		slog.String("cpu", r.CPU),
+		slog.Int("cpu_cores", r.CPUCores),
+		slog.String("os", r.OS),
+		slog.String("arch", r.Arch),
+		slog.Float64("audio_ms", ms(r.AudioDuration)),
+		slog.Any("runs_ms", util.MapSlice(r.Runs, ms)))
+
+	return nil
+}
+
+///////////////////////////////////////////////////////////////////////////
+// Nav trace uploads
+
+// NavTraceUpload is the trace that a client's local sim recorded of an
+// aircraft that the user commanded.
+type NavTraceUpload struct {
+	Trace []byte // Gzipped, as a navtrace.Writer writes it
+}
+
+const ReportNavTraceRPC = "SimManager.ReportNavTrace"
+
+// ReportNavTrace saves a nav trace that a client uploaded, if the server
+// saves uploaded traces.
+func (sm *SimManager) ReportNavTrace(u *NavTraceUpload, _ *struct{}) error {
+	defer sm.lg.CatchAndReportCrash()
+
+	if sm.navTraceUploads != nil {
+		sm.navTraceUploads.Save(u.Trace)
+	}
+	return nil
+}

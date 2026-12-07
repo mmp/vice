@@ -5,23 +5,18 @@
 package db
 
 import (
-	"archive/zip"
-	"bytes"
 	"encoding/csv"
 	"encoding/json"
-	"encoding/xml"
 	"fmt"
-	av "github.com/mmp/vice/aviation"
 	"io"
 	"os"
 	"slices"
 	"strconv"
 	"strings"
-	"sync"
-	"time"
 	"unicode"
 
-	"github.com/klauspost/compress/zstd"
+	av "github.com/mmp/vice/aviation"
+
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/util"
 )
@@ -270,28 +265,6 @@ func parseAircraft() (map[string]string, map[string]av.AircraftPerformance) {
 	return aliases, ap
 }
 
-// borderAirportTimeZones covers the airports that sit closer to a time zone
-// boundary than the roughly 3km the boundaries are resolved to, so that looking
-// the zone up from the airport's position puts it on the wrong side.
-var borderAirportTimeZones = map[av.ICAOAirportCode]string{
-	"KLSF": "America/New_York", // Fort Benning, a mile east of the Chattahoochee
-}
-
-// AirportTimeZone returns the local time zone at an airport, from where it is.
-// It fails for an airport that isn't in the database or that isn't in any time
-// zone.
-func (d *StaticDatabase) AirportTimeZone(id av.ICAOAirportCode) (*time.Location, bool) {
-	ap, ok := d.Airports[id]
-	if !ok {
-		return nil, false
-	}
-	if zone, ok := borderAirportTimeZones[id]; ok {
-		loc, err := time.LoadLocation(zone)
-		return loc, err == nil
-	}
-	return util.TimeZoneAt(ap.Location.Latitude(), ap.Location.Longitude())
-}
-
 func parseAirlines() (map[string]av.Airline, map[string]string) {
 	r := util.LoadResource("openscope-airlines.json")
 	defer r.Close()
@@ -448,118 +421,6 @@ func parseHPF() map[string][]av.Hold {
 	}
 
 	return enrouteHolds
-}
-
-func parseMVAs() map[string][]MVA {
-	// The MVA files are stored in a zip file to avoid the overhead of
-	// opening lots of files to read them in.
-	z := util.LoadResourceBytes("mva-fus3.zip")
-	zr, err := zip.NewReader(bytes.NewReader(z), int64(len(z)))
-	if err != nil {
-		panic(err)
-	}
-
-	type mvaTracon struct {
-		TRACON string
-		MVAs   []MVA
-	}
-	parsed := make([]mvaTracon, len(zr.File))
-
-	var wg sync.WaitGroup
-	for i, f := range zr.File {
-		// Launch a goroutine for each one so that we load them in
-		// parallel.
-		wg.Go(func() {
-			r, err := f.Open()
-			if err != nil {
-				// Errors are panics since this all happens at startup time
-				// with data that's fixed at release time.
-				panic(err)
-			}
-
-			zr, err := zstd.NewReader(r, zstd.WithDecoderConcurrency(0))
-			if err != nil {
-				panic(err)
-			}
-			defer zr.Close()
-
-			decoder := xml.NewDecoder(zr)
-
-			var mvas []MVA
-			tracon := ""
-			for {
-				// The full XML schema is fairly complex so rather than
-				// declaring a ton of helper types to represent the full
-				// nested complexity, we'll instead walk through until we
-				// find the sections where the MVA altitudes and polygons
-				// are defined.
-				token, _ := decoder.Token()
-				if token == nil {
-					break
-				}
-
-				if se, ok := token.(xml.StartElement); ok {
-					switch se.Name.Local {
-					case "description":
-						// The first <ns1:description> in the file will be
-						// of the form ABE_MVA_FUS3_2022, which gives us
-						// the name of the TRACON we've got (ABE, in that
-						// case). Subsequent descriptions should all be
-						// "MINIMUM VECTORING ALTITUDE (MVA)"
-						var desc string
-						if err := decoder.DecodeElement(&desc, &se); err != nil {
-							panic(fmt.Sprintf("Error decoding element: %v", err))
-						}
-
-						if tracon == "" {
-							var ok bool
-							tracon, _, ok = strings.Cut(desc, "_")
-							if !ok {
-								panic(desc + ": unexpected description string")
-							}
-						} else if desc != "MINIMUM VECTORING ALTITUDE (MVA)" {
-							panic(desc)
-						}
-
-					case "AirspaceVolume":
-						var m MVA
-						if err := decoder.DecodeElement(&m, &se); err != nil {
-							panic(fmt.Sprintf("Error decoding element: %v", err))
-						}
-
-						// Parse the floats and initialize the rings
-						patch := m.Proj.Surface.Patches.PolygonPatch
-						m.ExteriorRing = patch.Exterior.LinearRing.Vertices()
-						for _, in := range patch.Interiors {
-							m.InteriorRings = append(m.InteriorRings, in.LinearRing.Vertices())
-						}
-
-						m.Proj = nil // Don't hold on to the strings
-
-						// Initialize the bounding box
-						m.Bounds = math.Extent2DFromPoints(m.ExteriorRing)
-
-						mvas = append(mvas, m)
-					}
-				}
-			}
-
-			r.Close()
-
-			parsed[i] = mvaTracon{TRACON: tracon, MVAs: mvas}
-		})
-	}
-	wg.Wait()
-
-	// Gathered in the zip's order rather than as the goroutines finish: a
-	// TRACON with more than one MVA chart (D01 has Denver's and Grand
-	// Junction's) takes the volumes of both, always in the same order.
-	mvas := make(map[string][]MVA)
-	for _, m := range parsed {
-		mvas[m.TRACON] = append(mvas[m.TRACON], m.MVAs...)
-	}
-
-	return mvas
 }
 
 func parseAirportPairRoutes() map[AirportPair][]AirportPairRoute {

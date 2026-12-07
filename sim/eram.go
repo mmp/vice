@@ -5,14 +5,21 @@
 package sim
 
 import (
+	"slices"
+	"strings"
+
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/enroute"
+	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/speech"
+	"github.com/mmp/vice/util"
 )
 
 // This file is the glue between the sim and the enroute package's pseudo-ERAM
 // coordination: it extracts what the engine needs from sim types and writes
-// the derived entry/exit fix back to the NAS flight plan.
+// the derived entry/exit fix back to the NAS flight plan. It also holds the
+// flight plan amendments that controllers make from the ERAM scope.
 
 // coordAttrsFor derives the coordination match attributes for a flight. The
 // engine tokens come from the aircraft-performance database's engine type
@@ -124,4 +131,180 @@ func (s *Sim) deriveERAMFixPair(nasFp *FlightPlan, ac *Aircraft) enroute.Result 
 	}
 	nasFp.CoordinationFix = res.Fix
 	return res
+}
+
+// engineClass returns the adaptation engine vocabulary for an aircraft type.
+func engineClass(acType string) string {
+	switch db.DB.AircraftPerformance[acType].Engine.AircraftType {
+	case "J":
+		return "jet"
+	case "T":
+		return "turboprop"
+	default:
+		return "prop"
+	}
+}
+
+// TODO: Migrate to ERAM computer.
+func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) {
+	defer func() {
+		if err == nil {
+			s.publish()
+		}
+	}()
+
+	ac := s.Aircraft[av.ADSBCallsign(acid)]
+	if ac == nil {
+		return av.ErrNoAircraftForCallsign
+	}
+
+	// Get the aircraft's speed. TODO: Find out if ERAM uses current or filed speed.
+	speed := ac.Nav.FlightState.GS
+
+	waypoints := []av.Waypoint(ac.Nav.Waypoints)
+	waypointPairs := []math.Point2LL{}
+	for _, wyp := range waypoints {
+		if _, ok := db.DB.LookupWaypoint(wyp.Fix); ok { // only send actual waypoints
+			waypointPairs = append(waypointPairs, [2]float32{wyp.Location[0], wyp.Location[1]})
+		}
+	}
+
+	if minutes == -1 {
+		s.eventStream.Post(Event{
+			Type:         FixCoordinatesEvent,
+			ACID:         acid,
+			WaypointInfo: waypointPairs,
+			ToController: s.State.PrimaryPositionForTCW(tcw),
+		})
+		return nil
+	}
+
+	// Calculate the total distance required to be shown
+	requiredDistance := speed * float32(minutes) / 60
+
+	// Build the path starting from the aircraft's current position
+	currentPos := ac.Nav.FlightState.Position
+	nmPerLongitude := ac.Nav.FlightState.NmPerLongitude
+	const nmPerLatitude float32 = 60
+
+	var distance float32
+	var futureWaypoints []math.Point2LL
+
+	for _, wp := range waypointPairs {
+		legDistance := math.NMDistance2LL(currentPos, wp)
+
+		if distance+legDistance >= requiredDistance {
+			// The endpoint is somewhere along this leg
+			remainingDistance := requiredDistance - distance
+			bearing := math.Heading2LL(currentPos, wp)
+
+			// Create a new waypoint at the calculated position
+			location := math.Point2LL{
+				currentPos[0] + remainingDistance*math.Sin(math.Radians(bearing))/nmPerLongitude,
+				currentPos[1] + remainingDistance*math.Cos(math.Radians(bearing))/nmPerLatitude,
+			}
+			futureWaypoints = append(futureWaypoints, location)
+			break
+		}
+
+		// Add this waypoint and continue
+		futureWaypoints = append(futureWaypoints, wp)
+		distance += legDistance
+		currentPos = wp
+	}
+
+	s.eventStream.Post(Event{
+		Type:         FixCoordinatesEvent,
+		ACID:         acid,
+		WaypointInfo: futureWaypoints,
+		ToController: s.State.PrimaryPositionForTCW(tcw),
+	})
+	return nil
+}
+
+// FlightPlanDirect amends the route of the flight with the given ACID as
+// ERAM's QU <fixes> <FLID> does: the route's fixes before the last of fixes,
+// which must be on the route, are removed, and the others, which may be any
+// location Locate accepts, such as an FRD, are inserted ahead of it. The flight plan's
+// route then starts with an FRD for the aircraft's present position. Only a
+// controller with control of the track may amend it. If issueDirect is set and
+// the controller is talking to the aircraft, the pilot is also cleared direct
+// to the first fix; the returned callsign and spoken text are those of the
+// pilot's readback.
+// TODO: Migrate to ERAM computer.
+func (s *Sim) FlightPlanDirect(tcw TCW, acid ACID, fixes []string, issueDirect bool) (av.ADSBCallsign, string, error) {
+	fp, ac, _ := s.getFlightPlanForACID(acid)
+	if fp == nil {
+		return "", "", ErrNoMatchingFlightPlan
+	}
+	if !s.TCWCanModifyFlightPlan(tcw, fp) {
+		return "", "", av.ErrOtherControllerHasTrack
+	}
+	if ac == nil {
+		return "", "", ErrTrackIsNotActive
+	}
+	if len(fixes) == 0 {
+		return "", "", av.ErrNoMatchingFix
+	}
+
+	prefix := make([]av.Waypoint, len(fixes)-1)
+	for i := range len(fixes) - 1 {
+		loc, ok := s.State.Locate(fixes[i])
+		if !ok {
+			return "", "", av.ErrNoMatchingFix
+		}
+		prefix[i] = av.Waypoint{
+			Fix:      fixes[i],
+			Location: loc,
+		}
+	}
+	// The FRD is taken from the first fix of the route being replaced: the
+	// one the pilot has been cleared on, even if they haven't reacted yet.
+	var frd string
+	old := ac.Nav.AssignedWaypoints()
+	if i := slices.IndexFunc(old, isNamedFix); i != -1 {
+		frd, _ = db.FormatFRD(old[i].Fix, old[i].Location, ac.Position())
+	}
+	// The amendment splices in at the last fix in fixes, which must be on
+	// the route.
+	if !ac.Nav.AmendRoute(prefix, fixes[len(fixes)-1]) {
+		return "", "", av.ErrNoMatchingFix
+	}
+	route := av.WaypointArray(util.FilterSlice(ac.Nav.AssignedWaypoints(), func(wp av.Waypoint) bool {
+		return !strings.HasPrefix(wp.Fix, "_")
+	}))
+	// Flight plan routes leave off the destination airport, which readouts
+	// add, but the waypoints end there.
+	if n := len(route); n > 0 && route[n-1].Fix == string(fp.ArrivalAirport) {
+		route = route[:n-1]
+	}
+	// "/." marks a route that begins at the present position.
+	fp.Route = "/. " + strings.TrimSpace(frd+" "+route.RouteString())
+
+	// DirectFix fails if the controller isn't talking to the aircraft; the
+	// amendment stands regardless.
+	var readback string
+	if issueDirect {
+		if intent, err := s.DirectFix(tcw, ac.ADSBCallsign, fixes[0], av.TurnClosest,
+			0 /* delay reduction */); err == nil {
+			readback = s.renderAndPostReadback(ac.ADSBCallsign, tcw, []speech.CommandIntent{intent})
+		}
+	}
+
+	// Waypoints are cloned because the route is encoded for the RPC reply after the sim lock has
+	// been released, while updateWaypoints keeps reslicing it.
+	s.eventStream.Post(Event{
+		Type:  FlightPlanDirectEvent,
+		ACID:  acid,
+		Route: slices.Clone(ac.Nav.AssignedWaypoints()),
+	})
+
+	s.publish()
+	return ac.ADSBCallsign, readback, nil
+}
+
+// isNamedFix reports whether wp is at a published fix, navaid, or airport, as
+// opposed to a waypoint vice synthesized or one given as coordinates or an FRD.
+func isNamedFix(wp av.Waypoint) bool {
+	return !strings.HasPrefix(wp.Fix, "_") && len(wp.Fix) <= 5
 }

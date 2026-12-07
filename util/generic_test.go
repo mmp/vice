@@ -208,63 +208,6 @@ func TestReduceMinMax(t *testing.T) {
 	}
 }
 
-func TestSingleOrArrayJSON(t *testing.T) {
-	type test struct {
-		json   string
-		expect []int
-		err    bool
-	}
-	for _, c := range []test{
-		{json: "null", expect: []int{}},
-		{json: "1234", expect: []int{1234}},
-		{json: "[ 1, 4, 9]", expect: []int{1, 4, 9}},
-		{json: "hai", err: true},
-		{json: `{ "foo": 12 }`, err: true},
-	} {
-		var s SingleOrArray[int]
-		err := s.UnmarshalJSON([]byte(c.json))
-		if err != nil && c.err == false {
-			t.Errorf("Unexpected error %q -> %v", c.json, err)
-		} else if err == nil && c.err == true {
-			t.Errorf("Expected error for %q but got none", c.json)
-		}
-
-		if slices.Compare(s, c.expect) != 0 {
-			t.Errorf("Decode mismatch: %q gave %v expected %v", c.json, s, c.expect)
-		}
-	}
-}
-
-func TestOneOfJSON(t *testing.T) {
-	type test struct {
-		json string
-		str  string
-		m    map[string]string
-		err  bool
-	}
-	for _, c := range []test{
-		{json: `"hello"`, str: "hello"},
-		{json: `{ "a": "1", "b": "2" }`, m: map[string]string{"a": "1", "b": "2"}},
-		{json: "1234", err: true},
-	} {
-		var o OneOf[string, map[string]string]
-		err := o.UnmarshalJSON([]byte(c.json))
-
-		if err != nil && c.err == false {
-			t.Errorf("Unexpected error %q -> %v", c.json, err)
-		} else if err == nil && c.err == true {
-			t.Errorf("Expected error for %q but got none", c.json)
-		}
-
-		if o.A != nil && *o.A != c.str {
-			t.Errorf("String decode mismatch: %q gave %q expected %q", c.json, *o.A, c.str)
-		}
-		if o.B != nil && !maps.Equal(*o.B, c.m) {
-			t.Errorf("Map decode mismatch: %q gave %v expected %v", c.json, *o.B, c.m)
-		}
-	}
-}
-
 func TestAllPermutations(t *testing.T) {
 	s := []int{1, 2, 3}
 	count := 0
@@ -706,5 +649,31 @@ func TestSeq2Single(t *testing.T) {
 	result2 := maps.Collect(Seq2Single(k2, v2))
 	if len(result2) != 1 || result2[k2] != v2 {
 		t.Errorf("Seq2Single returned %v, expected map[%d:%s]", result2, k2, v2)
+	}
+}
+
+func TestObjectArena(t *testing.T) {
+	var a ObjectArena[int]
+
+	for range 10 {
+		seen := make(map[*int]any)
+		for i := range 100 {
+			p := a.AllocClear()
+			if _, ok := seen[p]; ok {
+				t.Errorf("%p: pointer returned twice!", p)
+			}
+			seen[p] = nil
+
+			if *p != 0 {
+				t.Errorf("%p = %d, expected 0", p, *p)
+			}
+			*p = i
+		}
+
+		if a.Cap() > 200 {
+			t.Errorf("Capacity growing too fast: now %d", a.Cap())
+		}
+
+		a.Reset()
 	}
 }

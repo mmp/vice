@@ -55,22 +55,6 @@ type DynamicState struct {
 	AutoHandoffTCPInhibits   map[ControlPosition]AutoHandoffInhibit
 }
 
-type ATPAVolumeState struct {
-	Disabled bool
-}
-
-type ATPARunwayState struct {
-	ReducedSeparationDisabled bool
-}
-
-// AutoHandoffInhibit records which categories of automatic handoff processing
-// a TCP has inhibited (STARS 4.3, p. 4-30). The two are reported separately in
-// the SSA as "HOPT" and "HOPX".
-type AutoHandoffInhibit struct {
-	Intrafacility bool
-	Interfacility bool
-}
-
 // CommonState represents the sim state that is both used server side and client-side.
 type CommonState struct {
 	DynamicState
@@ -439,32 +423,6 @@ func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.M
 	return ss
 }
 
-func initATPAVolumeState(airports map[av.ICAOAirportCode]*av.Airport) map[av.ICAOAirportCode]map[string]*ATPAVolumeState {
-	result := make(map[av.ICAOAirportCode]map[string]*ATPAVolumeState)
-	for icao, ap := range airports {
-		if len(ap.ATPAVolumes) > 0 {
-			result[icao] = make(map[string]*ATPAVolumeState)
-			for volId := range ap.ATPAVolumes {
-				result[icao][volId] = &ATPAVolumeState{}
-			}
-		}
-	}
-	return result
-}
-
-func initATPARunwayState(airports map[av.ICAOAirportCode]*av.Airport) map[av.ICAOAirportCode]map[string]*ATPARunwayState {
-	result := make(map[av.ICAOAirportCode]map[string]*ATPARunwayState)
-	for icao, ap := range airports {
-		if len(ap.ATPARunways) > 0 {
-			result[icao] = make(map[string]*ATPARunwayState)
-			for rwy := range ap.ATPARunways {
-				result[icao][rwy] = &ATPARunwayState{}
-			}
-		}
-	}
-	return result
-}
-
 func (ss *CommonState) Locate(s string) (math.Point2LL, bool) {
 	s = strings.ToUpper(s)
 	// ScenarioGroup's definitions take precedence...
@@ -557,14 +515,6 @@ func (ss *CommonState) TCWForPosition(pos ControlPosition) TCW {
 	return TCW(pos) // it may be a center or external controller, etc.
 }
 
-// AutoHandoffInhibitedForTCW reports whether intrafacility automatic handoff
-// processing is inhibited for the tracks owned by the given TCW, either
-// site-wide (STARS 8.8) or for its primary TCP (STARS 4.3).
-func (ss *CommonState) AutoHandoffInhibitedForTCW(tcw TCW) bool {
-	return ss.AutoHandoffSiteInhibited ||
-		ss.AutoHandoffTCPInhibits[ss.PrimaryPositionForTCW(tcw)].Intrafacility
-}
-
 // PrimaryPositionForTCW returns the primary position for the given TCW.
 // Returns the TCW as position if no consolidation state exists or if Primary is empty.
 func (ss *CommonState) PrimaryPositionForTCW(tcw TCW) ControlPosition {
@@ -572,40 +522,6 @@ func (ss *CommonState) PrimaryPositionForTCW(tcw TCW) ControlPosition {
 		return cons.PrimaryTCP
 	}
 	return ControlPosition(tcw)
-}
-
-///////////////////////////////////////////////////////////////////////////
-// CommonState methods for ATPA configuration
-
-// FindAirportForATPAVolume returns the airport ICAO code that contains the given volume ID
-func (ss *CommonState) FindAirportForATPAVolume(volumeId string) av.ICAOAirportCode {
-	for icao, ap := range ss.Airports {
-		if _, ok := ap.ATPAVolumes[volumeId]; ok {
-			return icao
-		}
-	}
-	return ""
-}
-
-// IsATPAVolumeDisabled checks if the given ATPA volume is disabled
-func (ss *CommonState) IsATPAVolumeDisabled(volumeId string) bool {
-	airport := ss.FindAirportForATPAVolume(volumeId)
-	if airport == "" {
-		return true // Volume not found, treat as disabled
-	}
-	if airportState, ok := ss.ATPAVolumeState[airport]; ok {
-		if volState, ok := airportState[volumeId]; ok {
-			return volState.Disabled
-		}
-	}
-	return true
-}
-
-// IsReducedSeparationEnabled reports whether 2.5nm in-trail separation is
-// authorized for the runway and has not been inhibited.
-func (ss *CommonState) IsReducedSeparationEnabled(icao av.ICAOAirportCode, rwy string) bool {
-	state, ok := ss.ATPARunwayState[icao][rwy]
-	return ok && ss.Airports[icao].ATPARunways[rwy].ReducedSeparation && !state.ReducedSeparationDisabled
 }
 
 type Track struct {
@@ -673,4 +589,80 @@ func (t *Track) IsOverflight() bool {
 // accepted/spawned and updated during full consolidation.
 func (t *Track) ControlledBy(tcw TCW) bool {
 	return t != nil && t.IsAssociated() && t.FlightPlan.OwningTCW == tcw
+}
+
+func (s *Sim) CreateRestrictionArea(ra av.RestrictionArea) (int, error) {
+	ra.UpdateTriangles()
+
+	// Find the smallest unused key in 1-MaxRestrictionAreas (user range)
+	for key := 1; key <= av.MaxRestrictionAreas; key++ {
+		if _, exists := s.State.RestrictionAreas[key]; !exists {
+			s.State.RestrictionAreas[key] = ra
+			s.publish()
+			return key, nil
+		}
+	}
+
+	return 0, ErrTooManyRestrictionAreas
+}
+
+func (s *Sim) UpdateRestrictionArea(idx int, ra av.RestrictionArea) error {
+	if idx < 1 || idx > av.MaxRestrictionAreas {
+		return ErrInvalidRestrictionAreaIndex
+	}
+	if _, exists := s.State.RestrictionAreas[idx]; !exists {
+		return ErrInvalidRestrictionAreaIndex
+	}
+
+	// Update the triangulation just in case it's been moved.
+	ra.UpdateTriangles()
+
+	s.State.RestrictionAreas[idx] = ra
+	s.publish()
+	return nil
+}
+
+func (s *Sim) DeleteRestrictionArea(idx int) error {
+	if idx < 1 || idx > av.MaxRestrictionAreas {
+		return ErrInvalidRestrictionAreaIndex
+	}
+	if _, exists := s.State.RestrictionAreas[idx]; !exists {
+		return ErrInvalidRestrictionAreaIndex
+	}
+
+	delete(s.State.RestrictionAreas, idx)
+	s.publish()
+	return nil
+}
+
+func (s *Sim) UpdateATISGIText(_ TCW, line int, auxiliary bool, atis *string, text *string) error {
+	// Main and auxiliary commands use different line domains even though they
+	// update the same shared arrays.
+	if auxiliary {
+		if line <= 0 || line >= len(s.State.ATIS) {
+			return ErrIllegalLine
+		}
+	} else if line != 0 {
+		return ErrIllegalLine
+	}
+	if atis != nil {
+		// nil means "leave ATIS unchanged"; empty string means "clear ATIS".
+		switch len(*atis) {
+		case 0:
+			s.State.ATIS[line] = ""
+		case 1:
+			if ch := (*atis)[0]; ch < 'A' || ch > 'Z' {
+				return ErrIllegalATIS
+			}
+			s.State.ATIS[line] = *atis
+		default:
+			return ErrIllegalATIS
+		}
+	}
+	if text != nil {
+		s.State.GIText[line] = *text
+	}
+
+	s.publish()
+	return nil
 }

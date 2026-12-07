@@ -6,7 +6,6 @@ package sim
 
 import (
 	"encoding/json"
-	"errors"
 	"reflect"
 	"testing"
 	"time"
@@ -414,6 +413,42 @@ func TestScheduleWaitsForSpawnTime(t *testing.T) {
 	}
 }
 
+// A scenario departure whose runway gate pool is backed up stays queued until
+// the pool drains rather than being lost.
+func TestGateBacklogDefersScheduledDepartures(t *testing.T) {
+	now := NewSimTime(time.Date(2026, time.July, 14, 14, 0, 0, 0, time.UTC))
+	s := launchTestSim()
+	s.State.SimTime = now
+
+	depState := &RunwayLaunchState{}
+	for range 10 {
+		depState.Gate = append(depState.Gate, DepartureAircraft{})
+	}
+	s.DepartureState = map[av.ICAOAirportCode]map[av.RunwayID]*RunwayLaunchState{
+		"KMSP": {"12L": depState},
+	}
+
+	s.Schedule.Departures = []ScheduledDeparture{{
+		ScheduledFlight: ScheduledFlight{Callsign: "AAL1", AircraftType: "B738",
+			DepartureAirport: "KMSP", ArrivalAirport: "KATL",
+			Source: TrafficSourceScenario, SpawnTime: now.Add(-time.Minute)},
+		Runway: "12L",
+	}}
+
+	s.spawnScheduledDepartures()
+	if len(s.Schedule.Departures) != 1 {
+		t.Fatal("dropped a due departure while the gate was backed up")
+	}
+
+	// Once the gate drains, the entry is taken up in its turn; creating it
+	// fails in this bare test sim, but it is no longer deferred.
+	depState.Gate = depState.Gate[:5]
+	s.spawnScheduledDepartures()
+	if len(s.Schedule.Departures) != 0 {
+		t.Error("departure still deferred after the gate drained")
+	}
+}
+
 // The runways at an airport hold different gates, so a flight leaves through
 // the runway whose gates its real route uses. JFK departing 13L/R is the case
 // that caught this: the north and east gates are off 13L and the south and
@@ -511,6 +546,139 @@ func TestScheduleDropsDeparturesNoRunwayFlies(t *testing.T) {
 	}
 }
 
+func TestResolveScheduledDepartureRunwaySplitsByRate(t *testing.T) {
+	seedTestAirports(t)
+	seedTestExits(t)
+	s := publishedDepartureSim()
+
+	// A second runway flies the same gates, so every flight fits both; the
+	// scenario launches five times as many departures off 30L as off 30R.
+	s.State.Airports["KORG"].DepartureRoutes["30R"] = map[av.ExitID]av.ExitRoutes{"NORTH": {{}}, "EAST": {{}}}
+	s.State.DepartureRunways = append(s.State.DepartureRunways,
+		DepartureRunway{Airport: "KORG", Runway: "30R", Category: "jet"})
+	lc := &s.State.LaunchConfig
+	lc.DepartureEnabled = map[av.ICAOAirportCode]map[av.RunwayID]map[string]bool{
+		"KORG": {"30L": {"jet": true}, "30R": {"jet": true}},
+	}
+	lc.DepartureRates = map[av.ICAOAirportCode]map[av.RunwayID]map[string]float32{
+		"KORG": {"30L": {"jet": 10}, "30R": {"jet": 2}},
+	}
+	s.DepartureState["KORG"] = map[av.RunwayID]*RunwayLaunchState{
+		"30L": {PublishedDepartures: make(map[string]int)},
+		"30R": {PublishedDepartures: make(map[string]int)},
+	}
+
+	counts := make(map[av.RunwayID]int)
+	for range 12 {
+		e := ScheduledDeparture{ScheduledFlight: ScheduledFlight{
+			DepartureAirport: "KORG", ArrivalAirport: "KNOR", AircraftType: "B738"}}
+		runway, _, choice, err := s.State.resolvePublishedDepartureRunway(&e, s.routedPairsIndex(),
+			s.DepartureState["KORG"])
+		if err != nil {
+			t.Fatalf("resolvePublishedDepartureRunway: %v", err)
+		}
+		counts[runway]++
+		s.DepartureState["KORG"][runway].PublishedDepartures[choice.candidate.rwy.Category]++
+	}
+
+	if counts["30L"] != 10 || counts["30R"] != 2 {
+		t.Errorf("runway split = %v, want 10 off 30L and 2 off 30R", counts)
+	}
+}
+
+func TestResolveScheduledDepartureRunwaySplitsByCategory(t *testing.T) {
+	seedTestAirports(t)
+	seedTestExits(t)
+
+	// 30L launches only the north gate; 30R launches both, at the same rate
+	// north as 30L. The south flights it has to take shouldn't cost it its
+	// half of the north ones.
+	s := NewTestSim(testLogger())
+	s.State.NmPerLongitude = testNmPerLongitude
+	s.State.Airports = map[av.ICAOAirportCode]*av.Airport{
+		"KORG": {
+			ExitCategories: map[av.ExitID]string{"NORTH": "north", "EAST": "south"},
+			DepartureRoutes: map[av.RunwayID]map[av.ExitID]av.ExitRoutes{
+				"30L": {"NORTH": {{}}},
+				"30R": {"NORTH": {{}}, "EAST": {{}}},
+			},
+		},
+	}
+	s.State.DepartureRunways = []DepartureRunway{
+		{Airport: "KORG", Runway: "30L", Category: "north"},
+		{Airport: "KORG", Runway: "30R", Category: "north"},
+		{Airport: "KORG", Runway: "30R", Category: "south"},
+	}
+	lc := &s.State.LaunchConfig
+	lc.DepartureEnabled = map[av.ICAOAirportCode]map[av.RunwayID]map[string]bool{
+		"KORG": {"30L": {"north": true}, "30R": {"north": true, "south": true}},
+	}
+	lc.DepartureRates = map[av.ICAOAirportCode]map[av.RunwayID]map[string]float32{
+		"KORG": {"30L": {"north": 10}, "30R": {"north": 10, "south": 10}},
+	}
+	s.DepartureState["KORG"] = map[av.RunwayID]*RunwayLaunchState{
+		"30L": {PublishedDepartures: make(map[string]int)},
+		"30R": {PublishedDepartures: make(map[string]int)},
+	}
+
+	counts := make(map[av.RunwayID]map[string]int)
+	for i := range 16 {
+		destination := av.ICAOAirportCode("KNOR")
+		if i%2 == 1 {
+			destination = "KTGT"
+		}
+		e := ScheduledDeparture{ScheduledFlight: ScheduledFlight{
+			DepartureAirport: "KORG", ArrivalAirport: destination, AircraftType: "B738"}}
+		runway, _, choice, err := s.State.resolvePublishedDepartureRunway(&e, s.routedPairsIndex(),
+			s.DepartureState["KORG"])
+		if err != nil {
+			t.Fatalf("resolvePublishedDepartureRunway to %s: %v", destination, err)
+		}
+		category := choice.candidate.rwy.Category
+		if counts[runway] == nil {
+			counts[runway] = make(map[string]int)
+		}
+		counts[runway][category]++
+		s.DepartureState["KORG"][runway].PublishedDepartures[category]++
+	}
+
+	if counts["30L"]["north"] != 4 || counts["30R"]["north"] != 4 {
+		t.Errorf("north split = %d off 30L, %d off 30R; want 4 each",
+			counts["30L"]["north"], counts["30R"]["north"])
+	}
+	if counts["30R"]["south"] != 8 || counts["30L"]["south"] != 0 {
+		t.Errorf("south split = %d off 30L, %d off 30R; want all 8 off 30R",
+			counts["30L"]["south"], counts["30R"]["south"])
+	}
+}
+
+func TestDepartureSplitRestartsOnConfigChange(t *testing.T) {
+	s := NewTestSim(testLogger())
+	s.DepartureState["KORG"] = map[av.RunwayID]*RunwayLaunchState{
+		"30L": {PublishedDepartures: map[string]int{"jet": 120}},
+		"30R": {PublishedDepartures: make(map[string]int)},
+	}
+	s.State.LaunchConfig.TrafficSource = TrafficSourceHistorical
+	s.State.LaunchConfig.DepartureEnabled = map[av.ICAOAirportCode]map[av.RunwayID]map[string]bool{
+		"KORG": {"30L": {"jet": true}},
+	}
+
+	old := s.State.LaunchConfig
+	if s.applyScheduleConfigChanges(&old, nil); s.DepartureState["KORG"]["30L"].PublishedDepartures["jet"] != 120 {
+		t.Error("applyScheduleConfigChanges: an unchanged config shouldn't restart the split")
+	}
+
+	// 30R starts launching too. Without a restart every flight would go to
+	// it until its count caught up with 30L's morning of departures.
+	s.State.LaunchConfig.DepartureEnabled = map[av.ICAOAirportCode]map[av.RunwayID]map[string]bool{
+		"KORG": {"30L": {"jet": true}, "30R": {"jet": true}},
+	}
+	s.applyScheduleConfigChanges(&old, nil)
+	if n := s.DepartureState["KORG"]["30L"].PublishedDepartures["jet"]; n != 0 {
+		t.Errorf("30L has taken %d published departures, want the count restarted at 0", n)
+	}
+}
+
 // A rate scale of zero parks a direction's published flights rather than
 // dropping them: the schedule is the data's only copy, so raising the scale
 // again must bring the traffic back.
@@ -543,34 +711,6 @@ func TestZeroRateScaleParksPublishedFlights(t *testing.T) {
 	if want := start.Add(10 * time.Minute); s.Schedule.Departures[0].SpawnTime != want {
 		t.Errorf("departure spawns at %s after raising the scale, want %s",
 			s.Schedule.Departures[0].SpawnTime.Time(), want.Time())
-	}
-}
-
-// Recycling a published departure shifts the flights of the clicked slot's
-// runway, the one whose gates fly it.
-func TestRecycleDepartureUsesSlotRunway(t *testing.T) {
-	start := NewSimTime(time.Date(2026, time.July, 14, 14, 0, 0, 0, time.UTC))
-	s := publishedProviderTestSim(t, start)
-	s.State.SimTime = start
-
-	// Both fly out the southeast gate, which only 12L launches.
-	s.Schedule.Departures = []ScheduledDeparture{
-		testScheduledDeparture("DAL1", "KMSP", "KORD", start),
-		testScheduledDeparture("DAL2", "KMSP", "KORD", start.Add(5*time.Minute)),
-	}
-
-	err := s.RecycleLaunchAircraft("TCW",
-		LaunchFlight{Callsign: "DAL1", Departure: true, Runway: "12L"})
-	if err != nil {
-		t.Fatalf("recycle: %v", err)
-	}
-	if len(s.Schedule.Departures) != 1 {
-		t.Fatalf("%d departures left, want 1", len(s.Schedule.Departures))
-	}
-	if got := s.Schedule.Departures[0]; got.Callsign != "DAL2" || got.SpawnTime != start ||
-		got.SpawnOffset != -5*time.Minute {
-		t.Errorf("DAL2 at %s offset %s after recycle, want %s offset -5m",
-			got.SpawnTime.Time(), got.SpawnOffset, start.Time())
 	}
 }
 
@@ -622,101 +762,6 @@ func TestScheduleSurvivesSaveAndReload(t *testing.T) {
 	}
 	if !reflect.DeepEqual(s.Schedule, reloaded.Schedule) {
 		t.Error("schedule changed across a save and reload")
-	}
-}
-
-// A negative arrival rate once had regenerating the schedule step backward
-// through time forever with the sim locked, which wedged the server.
-func TestSetLaunchConfigRejectsInvalidRates(t *testing.T) {
-	start := NewSimTime(time.Date(2026, time.July, 14, 14, 0, 0, 0, time.UTC))
-	s := scenarioScheduleTestSim(start)
-	s.generateSchedule(nil)
-	arrivals := len(s.Schedule.Arrivals)
-
-	lc := s.State.LaunchConfig
-	lc.InboundFlowRates = map[string]map[string]float32{"TEST": {"KMSP": -3, "overflights": 10}}
-	if err := s.SetLaunchConfig("", lc, nil); !errors.Is(err, ErrInvalidLaunchConfig) {
-		t.Errorf("error is %v, want %v", err, ErrInvalidLaunchConfig)
-	}
-	if r := s.State.LaunchConfig.InboundFlowRates["TEST"]["KMSP"]; r != 20 {
-		t.Errorf("arrival rate %v after the rejected config, want 20", r)
-	}
-	if n := len(s.Schedule.Arrivals); n != arrivals {
-		t.Errorf("%d scheduled arrivals after the rejected config, want %d", n, arrivals)
-	}
-}
-
-// A rate for a runway or VFR airport the sim doesn't launch from has no
-// launch state to update, and once dereferenced a nil one.
-func TestSetLaunchConfigRejectsUnknownRunways(t *testing.T) {
-	start := NewSimTime(time.Date(2026, time.July, 14, 14, 0, 0, 0, time.UTC))
-	for _, tc := range []struct {
-		name   string
-		modify func(lc *LaunchConfig)
-	}{
-		{"unknown airport", func(lc *LaunchConfig) {
-			lc.DepartureRates = map[av.ICAOAirportCode]map[av.RunwayID]map[string]float32{"KXXX": {"4": {"": 10}}}
-		}},
-		{"unknown runway", func(lc *LaunchConfig) {
-			lc.DepartureRates = map[av.ICAOAirportCode]map[av.RunwayID]map[string]float32{"KMSP": {"4": {"": 10}}}
-		}},
-		{"unknown VFR airport", func(lc *LaunchConfig) {
-			lc.VFRAirportRates = map[av.ICAOAirportCode]float32{"KXXX": 10}
-		}},
-		{"airport without VFR traffic", func(lc *LaunchConfig) {
-			lc.VFRAirportRates = map[av.ICAOAirportCode]float32{"KMSP": 10}
-		}},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			s := scenarioScheduleTestSim(start)
-			s.DepartureState["KMSP"] = map[av.RunwayID]*RunwayLaunchState{"12L": {IFRSpawnRate: 30}}
-
-			lc := s.State.LaunchConfig
-			tc.modify(&lc)
-			if err := s.SetLaunchConfig("", lc, nil); !errors.Is(err, ErrInvalidLaunchConfig) {
-				t.Errorf("error is %v, want %v", err, ErrInvalidLaunchConfig)
-			}
-			if r := s.State.LaunchConfig.DepartureRates["KMSP"]["12L"][""]; r != 30 {
-				t.Errorf("departure rate %v after the rejected config, want 30", r)
-			}
-		})
-	}
-}
-
-// Raising a runway's departure rate once culled its waiting departures to
-// a sixth of the new hourly rate, leaving the runway idle until
-// replacements were through the gate. Only lowering it culls.
-func TestDepartureRateChangeCullsOnlyWhenLowered(t *testing.T) {
-	start := NewSimTime(time.Date(2026, time.July, 14, 14, 0, 0, 0, time.UTC))
-	s := scenarioScheduleTestSim(start)
-	s.generateSchedule(nil)
-	depState := &RunwayLaunchState{IFRSpawnRate: 30, PublishedDepartures: make(map[string]int)}
-	s.DepartureState["KMSP"] = map[av.RunwayID]*RunwayLaunchState{"12L": depState}
-	for _, callsign := range []av.ADSBCallsign{"TST1", "TST2", "TST3", "TST4", "TST5", "TST6", "TST7", "TST8"} {
-		s.Aircraft[callsign] = &Aircraft{ADSBCallsign: callsign}
-		depState.Gate = append(depState.Gate, DepartureAircraft{ADSBCallsign: callsign})
-	}
-
-	setRate := func(r float32) {
-		t.Helper()
-		lc := s.State.LaunchConfig
-		lc.DepartureRates = map[av.ICAOAirportCode]map[av.RunwayID]map[string]float32{"KMSP": {"12L": {"": r}}}
-		if err := s.SetLaunchConfig("", lc, nil); err != nil {
-			t.Fatal(err)
-		}
-	}
-
-	setRate(36)
-	if n := len(depState.Gate); n != 8 {
-		t.Errorf("%d departures at the gate after raising the rate, want 8", n)
-	}
-
-	setRate(12)
-	if n := len(depState.Gate); n != 2 {
-		t.Errorf("%d departures at the gate after lowering the rate to 12, want 2", n)
-	}
-	if n := len(s.Aircraft); n != 2 {
-		t.Errorf("%d aircraft after lowering the rate to 12, want 2", n)
 	}
 }
 

@@ -10,7 +10,6 @@ import (
 	"strings"
 
 	av "github.com/mmp/vice/aviation"
-	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/client"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/platform"
@@ -435,32 +434,6 @@ func (sp *Scope) processKeyboardInput(ctx *scope.Context) {
 			}
 		}
 	}
-}
-
-// minWindDrawAltitudeIndex is the lowest wind-grid altitude worth drawing:
-// the first at or above the lowest of the scenario's airports, since nothing
-// below the ground is of any use.
-func (sp *Scope) minWindDrawAltitudeIndex(ctx *scope.Context) int {
-	if sp.atmosGrid == nil {
-		return 0
-	}
-	var elevations []int
-	for icao := range ctx.Client.State.Airports {
-		if ap, ok := db.DB.Airports[icao]; ok {
-			elevations = append(elevations, ap.Elevation)
-		}
-	}
-	if len(elevations) == 0 {
-		return 0
-	}
-	elev := slices.Min(elevations)
-
-	for i := range sp.atmosGrid.Res[2] - 1 {
-		if sp.atmosGrid.AltitudeForIndex(i) >= float32(elev) {
-			return i
-		}
-	}
-	return 0
 }
 
 func (sp *Scope) executeSTARSCommand(ctx *scope.Context, cmd string) (CommandStatus, error) {
@@ -997,160 +970,29 @@ func (sp *Scope) findClickedTrackAndGhost(ctx *scope.Context, mousePosition [2]f
 	return trk, clickedGhost
 }
 
-// macroCommandModes maps the mode strings used in macro [MODE] prefixes
-// to their corresponding CommandMode values.
-var macroCommandModes = map[string]CommandMode{
-	"INIT CNTL":  CommandModeInitiateControl,
-	"F1":         CommandModeInitiateControl,
-	"TRK RPOS":   CommandModeTrackReposition,
-	"F2":         CommandModeTrackReposition,
-	"TRK SUSP":   CommandModeTrackSuspend,
-	"F3":         CommandModeTrackSuspend,
-	"TERM CNTL":  CommandModeTerminateControl,
-	"F4":         CommandModeTerminateControl,
-	"HND OFF":    CommandModeHandOff,
-	"F5":         CommandModeHandOff,
-	"FLT DATA":   CommandModeFlightData,
-	"F6":         CommandModeFlightData,
-	"MULTI FUNC": CommandModeMultiFunc,
-	"F7":         CommandModeMultiFunc,
-	"F8":         CommandModeFMA_TSAS,
-	"VFR FP":     CommandModeVFRPlan,
-	"F9":         CommandModeVFRPlan,
-	"F10":        CommandModeIFDT,
-	"CA":         CommandModeCollisionAlert,
-	"F11":        CommandModeCollisionAlert,
-	"RESTR AREA": CommandModeRestrictionArea,
-	"F12":        CommandModeRestrictionArea,
-	"REL DEP":    CommandModeReleaseDeparture,
-	"F13":        CommandModeReleaseDeparture,
-	"F14":        CommandModeSite,
-	"TGT GEN":    CommandModeTargetGen,
-	"F15":        CommandModeTargetGen,
-	"F16":        CommandModeMacro,
-	"MAP":        CommandModeMaps,
-}
-
-func init() {
-	sim.ValidateMacroCommandMode = func(mode string) bool {
-		_, ok := macroCommandModes[mode]
-		return ok
+// Returns the cardinal-ordinal direction associated with the numbpad keys,
+// interpreting 5 as the center; (nil, true) is returned for '5' and
+// (nil, false) is returned for an invalid key.
+func (sp *Scope) numpadToDirection(key int) (*math.CardinalOrdinalDirection, bool) {
+	if key < 1 || key > 9 {
+		return nil, false
 	}
-}
-
-func (sp *Scope) executeMacro(ctx *scope.Context, macro *sim.STARSMacro, inputIsSlew bool, args []string,
-	mousePosition [2]float32, ghosts []*av.GhostTrack, transforms scope.Transformations) (CommandStatus, error) {
-
-	for _, cmd := range macro.Commands {
-		// Parse optional [MODE] prefix; if absent, use CommandModeNone.
-		mode := CommandModeNone
-		if strings.HasPrefix(cmd, "[") {
-			endBracket := strings.Index(cmd, "]")
-			if endBracket == -1 {
-				sp.setCommandMode(ctx, CommandModeNone)
-				return CommandStatus{}, ErrCommandFormat
-			}
-			var ok bool
-			mode, ok = macroCommandModes[cmd[1:endBracket]]
-			if !ok {
-				sp.setCommandMode(ctx, CommandModeNone)
-				return CommandStatus{}, ErrCommandFormat
-			}
-			cmd = cmd[endBracket+1:]
-		}
-
-		// Substitute $1..$9 with args
-		for i := 1; i <= 9; i++ {
-			placeholder := "$" + strconv.Itoa(i)
-			var replacement string
-			if i-1 < len(args) {
-				replacement = args[i-1]
-			}
-			cmd = strings.ReplaceAll(cmd, placeholder, replacement)
-		}
-
-		// Use setCommandMode to properly reset state between sub-commands.
-		sp.setCommandMode(ctx, mode)
-
-		// For MultiFunc mode, extract the first character as the
-		// multi-func prefix, matching the normal keyboard input behavior.
-		if mode == CommandModeMultiFunc && len(cmd) > 0 {
-			sp.multiFuncPrefix = string(cmd[0])
-			cmd = cmd[1:]
-		}
-
-		var err error
-		if inputIsSlew {
-			_, err = sp.executeSTARSClickedCommand(ctx, cmd, mousePosition, ghosts, transforms)
-		} else {
-			_, err = sp.executeSTARSCommand(ctx, cmd)
-		}
-		if err != nil {
-			sp.setCommandMode(ctx, CommandModeNone)
-			return CommandStatus{}, err
-		}
+	if key == 5 {
+		return nil, true
 	}
-
-	sp.setCommandMode(ctx, CommandModeNone)
-	return CommandStatus{Output: strings.ToUpper(macro.Output)}, nil
-}
-
-// tryExecuteMacro checks all facility macros against the current command
-// mode and user input. Returns matched=true if a macro was found and
-// executed; the caller should fall through to built-in commands otherwise.
-//
-// Two-pass matching: exact-name macros take priority (pass 1), then
-// parameterized catch-all macros (empty name + uses $1) act as a
-// fallback (pass 2).
-func (sp *Scope) tryExecuteMacro(ctx *scope.Context, input string, isSlew bool, mousePosition [2]float32,
-	ghosts []*av.GhostTrack, transforms scope.Transformations) (CommandStatus, error, bool) {
-	fields := strings.Fields(input)
-	var inputName string
-	var args []string
-	if len(fields) > 0 {
-		inputName, args = fields[0], fields[1:]
+	if sp.FlipNumericKeypad {
+		dirs := [9]math.CardinalOrdinalDirection{
+			math.NorthWest, math.North, math.NorthEast,
+			math.West, math.CardinalOrdinalDirection(-1), math.East,
+			math.SouthWest, math.South, math.SouthEast,
+		}
+		return &dirs[key-1], true
+	} else {
+		dirs := [9]math.CardinalOrdinalDirection{
+			math.SouthWest, math.South, math.SouthEast,
+			math.West, math.CardinalOrdinalDirection(-1), math.East,
+			math.NorthWest, math.North, math.NorthEast,
+		}
+		return &dirs[key-1], true
 	}
-
-	macros := ctx.FacilityAdaptation.STARSMacrosForConfiguration(ctx.Client.State.ConfigurationId)
-
-	// Helper: check mode and slew match.
-	modeMatches := func(macro *sim.STARSMacro) bool {
-		if macro.IsSlew() != isSlew {
-			return false
-		}
-		if mode := macro.Mode(); mode == "" {
-			return sp.commandMode == CommandModeNone
-		} else {
-			return macroCommandModes[mode] == sp.commandMode
-		}
-	}
-
-	// Pass 1: exact name match. Skip parameterized catch-alls (empty
-	// name + uses $1) — those belong in pass 2.
-	for i := range macros {
-		macro := &macros[i]
-		if macro.Name() == "" && macro.HasParameters() {
-			continue
-		}
-		if macro.Name() != inputName || !modeMatches(macro) {
-			continue
-		}
-		status, err := sp.executeMacro(ctx, macro, isSlew, args, mousePosition, ghosts, transforms)
-		return status, err, true
-	}
-
-	// Pass 2: catch-all macros with empty name that use $1.
-	// All entered words become parameters ($1, $2, ...).
-	if len(fields) > 0 {
-		for i := range macros {
-			macro := &macros[i]
-			if macro.Name() != "" || !macro.HasParameters() || !modeMatches(macro) {
-				continue
-			}
-			status, err := sp.executeMacro(ctx, macro, isSlew, fields, mousePosition, ghosts, transforms)
-			return status, err, true
-		}
-	}
-
-	return CommandStatus{}, nil, false
 }

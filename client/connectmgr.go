@@ -14,6 +14,7 @@ import (
 
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/platform/audio"
+	"github.com/mmp/vice/scenario"
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
@@ -411,4 +412,166 @@ func (cm *ConnectionManager) Update(p audio.Engine, lg *log.Logger) {
 				}
 			})
 	}
+}
+
+///////////////////////////////////////////////////////////////////////////
+// Server
+
+// This is the client-side representation of a server (perhaps could be better-named...)
+type Server struct {
+	*RPCClient
+
+	name        string
+	catalogs    map[string]map[string]*scenario.Catalog
+	runningSims map[string]*server.RunningSim
+}
+
+type serverConnection struct {
+	Server *Server
+	Err    error
+}
+
+func (s *Server) Close() error {
+	return s.RPCClient.Close()
+}
+
+func (s *Server) GetScenarioCatalogs() map[string]map[string]*scenario.Catalog {
+	return s.catalogs
+}
+
+func (s *Server) setRunningSims(rs map[string]*server.RunningSim) {
+	s.runningSims = rs
+}
+
+func (s *Server) GetRunningSims() map[string]*server.RunningSim {
+	return s.runningSims
+}
+
+func getClient(hostname string, lg *log.Logger) (*RPCClient, error) {
+	conn, err := net.Dial("tcp", hostname)
+	if err != nil {
+		return nil, err
+	}
+	return makeRPCClient(conn, hostname, lg)
+}
+
+func makeRPCClient(conn net.Conn, hostname string, lg *log.Logger) (*RPCClient, error) {
+	cc, err := util.MakeCompressedConn(conn)
+	if err != nil {
+		conn.Close()
+		return nil, err
+	}
+
+	codec := util.MakeMessagepackClientCodec(cc)
+	codec = util.MakeLoggingClientCodec(hostname, codec, lg)
+	return &RPCClient{rpc.NewClientWithCodec(codec)}, nil
+}
+
+func TryConnectRemoteServer(hostname string, lg *log.Logger) chan *serverConnection {
+	ch := make(chan *serverConnection, 1)
+	go func() {
+		if client, err := getClient(hostname, lg); err != nil {
+			ch <- &serverConnection{Err: err}
+			return
+		} else {
+			var cr server.ConnectResult
+			start := time.Now()
+			if err := client.CallWithTimeout(server.ConnectRPC, server.ViceRPCVersion, &cr); err != nil {
+				// Close the dialed client; otherwise its socket stays open and
+				// the server holds the connection until an EOF that never comes.
+				client.Close()
+				ch <- &serverConnection{Err: err}
+			} else {
+				lg.Debugf("%s: server returned configuration in %s", hostname, time.Since(start))
+				ch <- &serverConnection{
+					Server: &Server{
+						RPCClient:   client,
+						name:        "Network (Multi-controller)",
+						catalogs:    cr.ScenarioCatalogs,
+						runningSims: cr.RunningSims,
+					},
+				}
+			}
+		}
+	}()
+
+	return ch
+}
+
+// ReportCrashesTo has lg send crash reports to the vice server at hostname,
+// connecting only when there is a report to send. It is for programs that
+// don't otherwise talk to the server; vice's own connection to it carries
+// its crash reports.
+func ReportCrashesTo(hostname string, lg *log.Logger) {
+	lg.SetCrashReportDialer(func() (*rpc.Client, error) {
+		// A crashing program is waiting on this, so don't leave it to the
+		// operating system's much longer connection timeout.
+		conn, err := net.DialTimeout("tcp", hostname, 5*time.Second)
+		if err != nil {
+			return nil, err
+		}
+		c, err := makeRPCClient(conn, hostname, lg)
+		if err != nil {
+			return nil, err
+		}
+		return c.Client, nil
+	})
+}
+
+func BroadcastMessage(hostname, msg, password string, lg *log.Logger) {
+	client, err := getClient(hostname, lg)
+	if err != nil {
+		lg.Errorf("unable to get client for broadcast: %v", err)
+		return
+	}
+
+	err = client.CallWithTimeout(server.BroadcastRPC, &server.BroadcastMessage{
+		Password: password,
+		Message:  msg,
+	}, nil)
+
+	if err != nil {
+		lg.Errorf("broadcast error: %v", err)
+	}
+}
+
+// ScenarioReload is an in-flight request for the server to re-read the
+// scenario and facility configuration files from disk. Loading them takes
+// long enough to be worth not blocking a frame on, so the caller starts one
+// with Server.ReloadScenarios and polls Done until it can take the Result.
+type ScenarioReload struct {
+	srv    *Server
+	call   *rpc.Call
+	result server.ReloadScenariosResult
+}
+
+// ReloadScenarios starts a scenario reload. Sims that are already running
+// keep the scenario they were created with; the reloaded scenarios apply to
+// sims created afterward.
+func (s *Server) ReloadScenarios() *ScenarioReload {
+	r := &ScenarioReload{srv: s}
+	r.call = s.Go(server.ReloadScenariosRPC, 0, &r.result, nil)
+	return r
+}
+
+func (r *ScenarioReload) Done() bool {
+	select {
+	case <-r.call.Done:
+		return true
+	default:
+		return false
+	}
+}
+
+// Result returns the outcome of a finished reload, adopting the reloaded
+// scenario list if it validated. A non-empty Errors in the result means
+// nothing changed on the server.
+func (r *ScenarioReload) Result() (server.ReloadScenariosResult, error) {
+	if err := r.call.Error; err != nil {
+		return r.result, TryDecodeError(err)
+	}
+	if len(r.result.Errors) == 0 && r.result.Catalogs != nil {
+		r.srv.catalogs = r.result.Catalogs
+	}
+	return r.result, nil
 }

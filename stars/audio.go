@@ -14,6 +14,34 @@ import (
 	"github.com/mmp/vice/util"
 )
 
+type AudioType int
+
+// The types of events we may play audio for.
+const (
+	AudioConflictAlert = iota
+	AudioSquawkSPC
+	AudioMinimumSafeAltitudeWarning
+	AudioModeCIntruder
+	AudioTest
+	AudioInboundHandoff
+	AudioCommandError
+	AudioHandoffAccepted
+	AudioNumTypes
+)
+
+func (ae AudioType) String() string {
+	return [...]string{
+		"Conflict Alert",
+		"Emergency Squawk Code",
+		"Minimum Safe Altitude Warning",
+		"Mode C Intruder",
+		"Test",
+		"Inbound Handoff",
+		"Command Error",
+		"Handoff Accepted",
+	}[ae]
+}
+
 func (sp *Scope) initializeAudio(p platform.Platform, lg *log.Logger) {
 	if sp.audioEffects == nil {
 		sp.audioEffects = make(map[AudioType]int)

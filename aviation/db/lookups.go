@@ -5,7 +5,9 @@
 package db
 
 import (
+	"bufio"
 	"fmt"
+	"io"
 	"iter"
 	"maps"
 	"slices"
@@ -189,4 +191,71 @@ func (Lookups) InClassBOrC(p math.Point2LL, alt int) bool {
 		})
 	}
 	return inside(maps.Values(DB.BravoAirspace)) || inside(maps.Values(DB.CharlieAirspace))
+}
+
+type MagneticGrid struct {
+	MinLatitude, MaxLatitude   float32
+	MinLongitude, MaxLongitude float32
+	LatLongStep                float32
+	Samples                    []float32
+}
+
+func parseMagneticGrid() MagneticGrid {
+	/*
+		1. Download software and coefficients from https://www.ncei.noaa.gov/products/world-magnetic-model
+		2. Build wmm_grid, run with the parameters in the MagneticGrid initializer below, year 2024,
+		   altitude 0 -> 0, select "declination" for output.
+		3. awk '{print $5}' < GridResults.txt | zstd -19 -o magnetic_grid.txt.zst
+	*/
+	mg := MagneticGrid{
+		MinLatitude:  17,
+		MaxLatitude:  75,
+		MinLongitude: -180,
+		MaxLongitude: 150,
+		LatLongStep:  0.25,
+	}
+
+	r := util.LoadResource("magnetic_grid.txt.zst")
+	defer r.Close()
+	br := bufio.NewReader(r)
+	for {
+		line, err := br.ReadString('\n')
+		if err == io.EOF {
+			break
+		} else if err != nil {
+			panic(err)
+		}
+
+		if v, err := strconv.ParseFloat(strings.TrimSpace(line), 32); err != nil {
+			panic(line + ": parsing error: " + err.Error())
+		} else {
+			mg.Samples = append(mg.Samples, float32(v))
+		}
+	}
+
+	nlat := int(1 + (mg.MaxLatitude-mg.MinLatitude)/mg.LatLongStep)
+	nlong := int(1 + (mg.MaxLongitude-mg.MinLongitude)/mg.LatLongStep)
+	if len(mg.Samples) != nlat*nlong {
+		panic(fmt.Sprintf("found %d magnetic grid samples, expected %d x %d = %d",
+			len(mg.Samples), nlat, nlong, nlat*nlong))
+	}
+
+	return mg
+}
+
+func (mg *MagneticGrid) Lookup(p math.Point2LL) (float32, error) {
+	if p[0] < mg.MinLongitude || p[0] > mg.MaxLongitude ||
+		p[1] < mg.MinLatitude || p[1] > mg.MaxLatitude {
+		return 0, fmt.Errorf("lookup point outside sampled grid")
+	}
+
+	nlat := int(1 + (mg.MaxLatitude-mg.MinLatitude)/mg.LatLongStep)
+	nlong := int(1 + (mg.MaxLongitude-mg.MinLongitude)/mg.LatLongStep)
+
+	// Round to nearest
+	lat := min(int((p[1]-mg.MinLatitude)/mg.LatLongStep+0.5), nlat-1)
+	long := min(int((p[0]-mg.MinLongitude)/mg.LatLongStep+0.5), nlong-1)
+
+	// Note: we flip the sign
+	return -mg.Samples[long+nlong*lat], nil
 }

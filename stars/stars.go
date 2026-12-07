@@ -7,7 +7,6 @@ package stars
 import (
 	"image"
 	"os"
-	"slices"
 	"time"
 
 	av "github.com/mmp/vice/aviation"
@@ -20,7 +19,6 @@ import (
 	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
-	"github.com/mmp/vice/videomaps"
 	"github.com/mmp/vice/wx"
 )
 
@@ -274,85 +272,6 @@ func (sp *Scope) clearPendingATISGITextUpdate(line int) {
 	}{}
 }
 
-const (
-	fontDefault = iota
-	fontLegacy
-	fontARTS
-)
-
-type AudioType int
-
-// The types of events we may play audio for.
-const (
-	AudioConflictAlert = iota
-	AudioSquawkSPC
-	AudioMinimumSafeAltitudeWarning
-	AudioModeCIntruder
-	AudioTest
-	AudioInboundHandoff
-	AudioCommandError
-	AudioHandoffAccepted
-	AudioNumTypes
-)
-
-func (ae AudioType) String() string {
-	return [...]string{
-		"Conflict Alert",
-		"Emergency Squawk Code",
-		"Minimum Safe Altitude Warning",
-		"Mode C Intruder",
-		"Test",
-		"Inbound Handoff",
-		"Command Error",
-		"Handoff Accepted",
-	}[ae]
-}
-
-// Used both for CAs and MCIs.
-type CAAircraft struct {
-	ADSBCallsigns [2]av.ADSBCallsign // sorted alphabetically
-	Acknowledged  bool
-	SoundEnd      sim.Time
-	Start         sim.Time
-}
-
-type CRDAMode int
-
-const (
-	CRDAModeStagger = iota
-	CRDAModeTie
-)
-
-// this is read-only, stored in Scope for convenience
-type CRDAPair struct {
-	av.CRDAPair
-	Source  *av.CRDARegion
-	Ghost   *av.CRDARegion
-	Airport av.FAAAirportCode
-	Index   int
-}
-
-type CRDARunwayState struct {
-	Enabled                 bool
-	Airport                 av.FAAAirportCode
-	Region                  string
-	LeaderLineDirection     *math.CardinalOrdinalDirection // nil -> unset
-	DrawCourseLines         bool
-	DrawQualificationRegion bool
-}
-
-// stores the per-preference set state for each CRDAPair
-type CRDARunwayPairState struct {
-	Enabled     bool
-	Mode        CRDAMode
-	SourceState CRDARunwayState
-	GhostState  CRDARunwayState
-}
-
-func (c *CRDAPair) getRegionsString() string {
-	return c.SourceRegion + "/" + c.GhostRegion
-}
-
 // VideoMapsGroup is the category of video maps the MAPS list is showing;
 // its values are the scope.VideoMap* category constants.
 type VideoMapsGroup int
@@ -381,9 +300,6 @@ func (d DwellMode) String() string {
 		return "unhandled DwellMode"
 	}
 }
-
-///////////////////////////////////////////////////////////////////////////
-// Monitor colors
 
 func NewScope() *Scope {
 	InitCommands()
@@ -519,93 +435,6 @@ func (sp *Scope) ResetSim(client *client.ControlClient, pl platform.Platform, lg
 	// nil these out rather than clearing them so that they are rebuilt
 	// from scratch.
 	sp.ScenarioRoutes.Clear()
-}
-
-func (sp *Scope) makeMaps(client *client.ControlClient, lg *log.Logger) {
-	sp.allVideoMaps = nil
-	usedIds := make(map[int]any)
-
-	// addMap inserts a scope.Map into allVideoMaps, probing forward
-	// through STARS Id space [1, 1000) for a free slot starting at the
-	// map's Id. Maps with Id == 0 are appended without claiming
-	// a slot (they have no DCB Id and are unreachable via the [NUM]
-	// command; they still show up in the MAPS list if they carry a label).
-	addMap := func(vm scope.Map) {
-		if vm.Id == 0 {
-			sp.allVideoMaps = append(sp.allVideoMaps, vm)
-			return
-		}
-		for i := range 999 {
-			// See if id is available
-			id := (vm.Id + i) % 1000
-			if id == 0 {
-				continue // 0 isn't a valid DCB Id
-			}
-			if _, ok := usedIds[id]; !ok {
-				vm.Id = id
-				sp.allVideoMaps = append(sp.allVideoMaps, vm)
-				usedIds[id] = nil
-				return
-			}
-		}
-		// Unable to find a free slot!
-	}
-
-	ss := client.State
-	vmf, err := client.LoadVideoMapLibrary(ss.ControllerVideoMapFile)
-	if err != nil {
-		lg.Errorf("%v", err)
-	}
-
-	// First grab the video maps needed for the DCB
-	var dcbMaps []videomaps.STARSMap
-	addedNames := make(map[string]bool)
-	for _, name := range client.State.ControllerVideoMaps {
-		if m, ok := vmf.Maps[name]; ok && !addedNames[name] {
-			dcbMaps = append(dcbMaps, m)
-			addedNames[name] = true
-		}
-	}
-	for _, vm := range scope.BuildMaps(dcbMaps) {
-		addMap(vm)
-	}
-
-	// Then add every other library map. Maps colliding with a DCB-held
-	// Id get probe-reassigned so they stay reachable via [NUM] and
-	// visible in the MAPS list. Iterate by sorted name so the warning
-	// (and the choice of which map keeps a collided Id) is deterministic
-	// across runs.
-	var additionalMaps []videomaps.STARSMap
-	for name, vm := range util.SortedMap(vmf.Maps) {
-		if !addedNames[name] {
-			additionalMaps = append(additionalMaps, vm)
-		}
-	}
-	for _, vm := range scope.BuildMaps(additionalMaps) {
-		addMap(vm)
-	}
-
-	for _, vm := range scope.SystemMaps(scope.SystemMapSpec{
-		Facility:          ss.Facility,
-		Center:            ss.Center,
-		NmPerLongitude:    ss.NmPerLongitude,
-		MagneticVariation: ss.MagneticVariation,
-		Adaptation:        &ss.FacilityAdaptation,
-		Airports:          ss.Airports,
-		ArrivalAirports:   ss.ArrivalAirports,
-	}) {
-		addMap(vm)
-	}
-
-	// Start with the video maps associated with the Sim.
-	sp.dcbVideoMaps = nil
-	for _, name := range client.State.ControllerVideoMaps {
-		if idx := slices.IndexFunc(sp.allVideoMaps, func(v scope.Map) bool { return v.Name == name }); idx != -1 && name != "" {
-			sp.dcbVideoMaps = append(sp.dcbVideoMaps, &sp.allVideoMaps[idx])
-		} else {
-			sp.dcbVideoMaps = append(sp.dcbVideoMaps, nil)
-		}
-	}
 }
 
 func (sp *Scope) Upgrade(from, to int) {

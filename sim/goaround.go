@@ -17,17 +17,6 @@ import (
 	"github.com/mmp/vice/util"
 )
 
-func (s *Sim) contactDeparture(ac *Aircraft, fp *FlightPlan) {
-	tcp := fp.InboundHandoffController
-	s.lg.Debug("contacting departure controller", slog.String("tcp", string(tcp)))
-
-	// Mark as already contacted so we only send one contact message
-	ac.DepartureContactAltitude = -1
-
-	// Queue the contact (may be delayed due to radio activity)
-	s.enqueueDepartureContact(ac, tcp)
-}
-
 // GoAround has an aircraft that is cleared for an approach go around. It stays
 // on the controller's frequency.
 func (s *Sim) GoAround(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {

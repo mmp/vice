@@ -433,32 +433,6 @@ func (ep *Scope) updateVisibleTracks(ctx *scope.Context) { // When radar holes a
 	}
 }
 
-// datablockBrightness returns the brightness of a track's data block: FDB's
-// or LDB's.
-func (ep *Scope) datablockBrightness(ctx *scope.Context, trk sim.Track) scope.Brightness {
-	ps := ep.currentPrefs()
-	return util.Select(ep.datablockType(ctx, trk) == FullDatablock, ps.Brightness.FDB, ps.Brightness.LDB)
-}
-
-// datablockDirection returns the position of a track's datablock relative to
-// its target. LDBs and FDBs without a leader line may only be positioned to
-// the left or right of the target.
-func (ep *Scope) datablockDirection(state *TrackState, dbType DatablockType) math.CardinalOrdinalDirection {
-	dir := math.NorthEast
-	if state.LeaderLineDirection != nil {
-		dir = *state.LeaderLineDirection
-	}
-	if dbType == FullDatablock && ep.leaderLineLength(state) != 0 {
-		return dir
-	}
-	switch dir {
-	case math.West, math.NorthWest, math.SouthWest:
-		return math.West
-	default:
-		return math.East
-	}
-}
-
 // leaderLineLength returns the length mode of a track's FDB leader line.
 func (ep *Scope) leaderLineLength(state *TrackState) int {
 	if state.LeaderLineLength != nil {
@@ -539,81 +513,6 @@ func (ep *Scope) radarFilterShowsTarget(ctx *scope.Context, trk sim.Track) bool 
 	default:
 		return rf.NonModeC || rf.AllPrimary || (rf.SelectBeacon && ep.onBeaconCodeList(ctx, rt.Squawk))
 	}
-}
-
-// datablockVisible reports whether a datablock should be drawn. The LDB
-// filters are independent of the target ones, so a datablock may be drawn
-// for a track whose target is filtered out.
-func (ep *Scope) datablockVisible(ctx *scope.Context, trk sim.Track) bool {
-	return ep.passesAltitudeLimits(ctx, trk, ep.currentPrefs().AltitudeLimits.LDBs) &&
-		(ep.datablockType(ctx, trk) == FullDatablock || ep.radarFilterShowsLDB(ctx, trk))
-}
-
-// radarFilterShowsLDB reports whether the RADAR FILTER menu's filters
-// display a track's LDB: ALL LDBS displays them all, and otherwise PR LDB
-// and UNP LDB display the paired and unpaired ones with codes on the
-// beacon code list (3.15).
-func (ep *Scope) radarFilterShowsLDB(ctx *scope.Context, trk sim.Track) bool {
-	rf := &ep.currentPrefs().RadarFilter
-	if rf.AllLDBs {
-		return true
-	}
-	return util.Select(trk.IsAssociated(), rf.PairedLDBs, rf.UnpairedLDBs) &&
-		ep.onBeaconCodeList(ctx, ep.TrackState[trk.ADSBCallsign].Track.Squawk)
-}
-
-// datablockType chooses which datablock format to display. Design.
-func (ep *Scope) datablockType(ctx *scope.Context, trk sim.Track) DatablockType {
-	if trk.IsUnassociated() {
-		return LimitedDatablock
-	} else {
-		state := ep.TrackState[trk.ADSBCallsign]
-		fp := trk.FlightPlan
-		if ctx.UserOwnsFlightPlan(fp) {
-			return FullDatablock
-		}
-		// Conflict alert forces a full datablock for both participants.
-		if ep.inConflictAlert(trk.ADSBCallsign) {
-			return FullDatablock
-		}
-		if ctx.IsHandoffToUser(&trk) {
-			return FullDatablock
-		}
-		if len(ctx.InboundPointOuts(fp)) > 0 {
-			return FullDatablock
-		}
-		if ep.quickLooked(ctx, fp) {
-			return FullDatablock
-		}
-		if state == nil {
-			// No radar track has been taken of it yet.
-			return LimitedDatablock
-		}
-		if state.PointOutFDBLocked {
-			return FullDatablock
-		}
-		if state.EFDB {
-			return FullDatablock
-		}
-		if state.ELDB {
-			return LimitedDatablock
-		}
-	}
-	return LimitedDatablock
-}
-
-// quickLooked reports whether the user has quick looked the sector that
-// owns a flight plan.
-func (ep *Scope) quickLooked(ctx *scope.Context, fp *sim.FlightPlan) bool {
-	_, ok := ep.QuickLookSectors[string(ctx.PrimaryTCPForTCW(fp.OwningTCW))]
-	return ok
-}
-
-// trackDatablockColor returns the color of a track's leader line and
-// vector line: that of its data block, which dwell emphasis brightens
-// (5.1.5.8).
-func (ep *Scope) trackDatablockColor(ctx *scope.Context, trk sim.Track) renderer.RGB {
-	return (ep.datablockBrightness(ctx, trk) + ep.dwellBrightness(trk)).ScaleRGB(colors.yellow)
 }
 
 // drawLeaderLines draws leader lines for visible datablocks.

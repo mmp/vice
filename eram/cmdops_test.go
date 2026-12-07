@@ -6,112 +6,13 @@ package eram
 
 import (
 	"slices"
-	"strings"
 	"testing"
-	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
-	"github.com/mmp/vice/client"
 	"github.com/mmp/vice/math"
-	"github.com/mmp/vice/platform"
-	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
-	"github.com/mmp/vice/wx"
-
-	"github.com/AllenDang/cimgui-go/imgui"
 )
-
-// QZ takes the VFR and VFR-on-top altitude forms.
-func TestAltVFRParser(t *testing.T) {
-	var p altVFRParser
-	for _, tc := range []struct {
-		text string
-		want *altitudeEntry
-	}{
-		{"VFR AAL123", &altitudeEntry{qualifier: sim.VFRAltitude}},
-		{"VFR/105 AAL123", &altitudeEntry{altitude: 10500, qualifier: sim.VFRAltitude}},
-		{"OTP AAL123", &altitudeEntry{qualifier: sim.OTPAltitude}},
-		{"OTP/105 AAL123", &altitudeEntry{altitude: 10500, qualifier: sim.OTPAltitude}},
-		{"ABV/170 AAL123", nil},
-		{"350 AAL123", nil},
-	} {
-		v, rest, ok, err := p.Parse(nil, nil, &CommandInput{}, tc.text)
-		if tc.want == nil {
-			if ok {
-				t.Errorf("%q: parsed %v", tc.text, v)
-			}
-		} else if !ok || err != nil || v != *tc.want || rest != " AAL123" {
-			t.Errorf("%q: got %v %q %v %v, want %v", tc.text, v, rest, ok, err, *tc.want)
-		}
-	}
-
-	// The altitude has exactly three digits.
-	for _, text := range []string{"VFR/95 AAL123", "OTP/1050 AAL123", "VFR/ AAL123"} {
-		if _, _, ok, err := p.Parse(nil, nil, &CommandInput{}, text); !ok || err == nil {
-			t.Errorf("%q: got ok %v, error %v; want a format error", text, ok, err)
-		}
-	}
-}
-
-// QF reads out the flight plan's aircraft data, with the number of aircraft
-// and the heavy indicator, and its route from the departure airport to the
-// destination. A flight not reporting ADS-B gets the non-ADS-B indicator
-// (2.13).
-func TestFlightPlanReadout(t *testing.T) {
-	db.InitDB()
-	InitCommands()
-	ep := &Scope{
-		prefSet:    &PreferenceSet{Current: *makeDefaultPreferences()},
-		TrackState: map[av.ADSBCallsign]*TrackState{"AAL123": {}},
-	}
-	ctx := &scope.Context{Client: &client.ControlClient{}}
-	ctx.Client.State.Tracks = map[av.ADSBCallsign]*sim.Track{
-		"AAL123": {
-			RadarTrack: av.RadarTrack{ADSBCallsign: "AAL123", Mode: av.TransponderModeAltitude},
-			FlightPlan: &sim.FlightPlan{ACID: "AAL123", CID: "123", TrackingController: "15", AircraftType: "B744",
-				AircraftCount: 2, EquipmentSuffix: "L", AssignedSquawk: 0o2301, CruiseSpeed: 480,
-				AssignedAltitude: 35000, DepartureAirport: "KBOS", Route: "SSOXS SEY PARCH4", ArrivalAirport: "KJFK"},
-		},
-	}
-
-	status, err, _ := ep.tryExecuteUserCommand(ctx, "QF AAL123", nil, nil)
-	want := []string{"0000", "123 AAL123(15) 2H/B744/L 2301 480 350 KBOS..SSOXS..SEY.PARCH4.KJFK"}
-	if err != nil || !slices.Equal(status.responseArea, want) {
-		t.Errorf("QF AAL123: got %q, error %v; want %q", status.responseArea, err, want)
-	}
-
-	ctx.Client.State.Tracks["AAL123"].Mode = av.TransponderModeOn
-	status, err, _ = ep.tryExecuteUserCommand(ctx, "QF AAL123", nil, nil)
-	want[1] = nonADSBMark + " " + want[1]
-	if err != nil || !slices.Equal(status.responseArea, want) {
-		t.Errorf("QF AAL123 without Mode C: got %q, error %v; want %q", status.responseArea, err, want)
-	}
-}
-
-// Readouts show routes in the NAS form: ".." between points flown direct,
-// "." on either side of an airway or a procedure, and "./." after the
-// departure airport of a route from present position (figures 2-32 and
-// 4-253).
-func TestFormatRoute(t *testing.T) {
-	db.InitDB()
-	ctx := &scope.Context{Client: &client.ControlClient{}}
-	for _, tc := range []struct {
-		dep, route, arr, want string
-	}{
-		{"KPHL", "PTW PTW320 SARAA J64 HLC J80 OAL MOD3", "KSFO", "KPHL..PTW.PTW320.SARAA.J64.HLC.J80.OAL.MOD3.KSFO"},
-		{"KATL", "/. ROA205050 ROA HAR", "KPIT", "KATL./.ROA205050..ROA..HAR..KPIT"},
-		{"KJFK", "DEEZZ5 CANDR J60 PSB", "KORD", "KJFK.DEEZZ5.CANDR.J60.PSB..KORD"},
-		{"KORD", "./.CVG.V70.VHP", "KIND", "KORD./.CVG.V70.VHP..KIND"},
-		{"KMSP", "CSHEL DCT KMSP", "KMSP", "KMSP..CSHEL..KMSP"},
-	} {
-		fp := sim.FlightPlan{DepartureAirport: av.ICAOAirportCode(tc.dep), Route: tc.route,
-			ArrivalAirport: av.ICAOAirportCode(tc.arr)}
-		if got := formatRoute(&fp, &ctx.Client.State); got != tc.want {
-			t.Errorf("%q: got %s, want %s", tc.route, got, tc.want)
-		}
-	}
-}
 
 // Toggling the on-frequency indicator of a flight shown as an LDB expands it
 // to an FDB, where the indicator is drawn.
@@ -245,65 +146,6 @@ func TestRangeBearingFixFeedback(t *testing.T) {
 	}
 }
 
-// A CRR group may be located at an airport given by its FAA identifier,
-// which also labels the group (4.2.11.4.1).
-func TestCRRAtAirport(t *testing.T) {
-	db.InitDB()
-	InitCommands()
-	h := makeTrackTestHarness()
-
-	if _, err, _ := h.ep.tryExecuteUserCommand(h.ctx, "LF //IAD", nil, nil); err != nil {
-		t.Fatalf("LF //IAD: %v", err)
-	}
-	g, ok := h.ep.CRRGroups["IAD"]
-	if !ok {
-		t.Fatalf("LF //IAD: no IAD group in %v", h.ep.CRRGroups)
-	}
-	if want := db.DB.Airports["KIAD"].Location; g.Location != want {
-		t.Errorf("LF //IAD: group at %v; want %v", g.Location, want)
-	}
-}
-
-// LF with a picked point and a label creates a group there, with the
-// flights that follow; it rejects the label of an existing group rather
-// than adding a picked flight to the group (4.2.11.4.1, 4.2.11.4.2).
-func TestCRRAtPoint(t *testing.T) {
-	InitCommands()
-	h := makeTrackTestHarness()
-	trackAt := math.Point2LL{-73, 40}
-	h.addTrack(&sim.Track{
-		RadarTrack: av.RadarTrack{ADSBCallsign: "AAL1", Location: trackAt},
-		FlightPlan: &sim.FlightPlan{ACID: "AAL1"},
-	})
-	point := math.Point2LL{-73.1, 40.1}
-	lf := func(cmd string, clicks []math.Point2LL, tracks []av.ADSBCallsign) error {
-		_, err, _ := h.ep.tryExecuteUserCommand(h.ctx, cmd, clicks, tracks)
-		return err
-	}
-
-	if err := lf("LF w ABC", []math.Point2LL{point}, []av.ADSBCallsign{""}); err != nil {
-		t.Fatalf("LF {point} ABC: %v", err)
-	}
-	if g := h.ep.CRRGroups["ABC"]; g == nil || g.Location != point || len(g.Aircraft) != 0 {
-		t.Fatalf("LF {point} ABC: group %+v", g)
-	}
-
-	err := lf("LF w ABC", []math.Point2LL{trackAt}, []av.ADSBCallsign{"AAL1"})
-	if err == nil || !strings.Contains(err.Error(), "ALREADY EXISTS") {
-		t.Errorf("LF {AAL1} ABC with ABC existing: error %v", err)
-	}
-	if g := h.ep.CRRGroups["ABC"]; len(g.Aircraft) != 0 {
-		t.Errorf("LF {AAL1} ABC with ABC existing: aircraft %v", g.Aircraft)
-	}
-
-	if err := lf("LF w DEF w", []math.Point2LL{point, trackAt}, []av.ADSBCallsign{"", "AAL1"}); err != nil {
-		t.Fatalf("LF {point} DEF {AAL1}: %v", err)
-	}
-	if g := h.ep.CRRGroups["DEF"]; g == nil || g.Location != point || len(g.Aircraft) != 1 {
-		t.Errorf("LF {point} DEF {AAL1}: group %+v", g)
-	}
-}
-
 // LC reads out the change to the ground speed that puts the aircraft over
 // the fix at the given time, and its present ground speed (3.12.3, figure
 // 3-30).
@@ -373,24 +215,10 @@ func TestRouteFixTimeReadouts(t *testing.T) {
 	}
 }
 
-// QB adds a code to the CODE view or removes it, and says so (4.2.4.2,
-// figure 4-31).
-func TestBeaconCodeViewFeedback(t *testing.T) {
-	InitCommands()
-	h := makeTrackTestHarness()
-	for _, want := range [][]av.Squawk{{0o1200}, nil} {
-		status, err, _ := h.ep.tryExecuteUserCommand(h.ctx, "QB 1200", nil, nil)
-		if err != nil || !slices.Equal(status.feedbackArea, []string{"ACCEPT", "BC LIST UPDATE"}) ||
-			!slices.Equal(h.ep.AddedBeaconCodes, want) {
-			t.Errorf("QB 1200: got %q and codes %v, error %v; want ACCEPT / BC LIST UPDATE and %v",
-				status.feedbackArea, h.ep.AddedBeaconCodes, err, want)
-		}
-	}
-}
-
 // QU displays a route for 1 to 99 minutes (2.11), which may be given before
 // or after the FLID.
 func TestRouteDisplayMinutesRange(t *testing.T) {
+	db.InitDB()
 	InitCommands()
 	h := makeTrackTestHarness()
 	h.addTrack(&sim.Track{
@@ -406,142 +234,49 @@ func TestRouteDisplayMinutesRange(t *testing.T) {
 	}
 }
 
-// AR and WR take station identifiers of two to five characters (4.2.1.1.2,
-// 4.2.20.1); those that are not in the database are unknown rather than
-// invalid.
-func TestStationIDLength(t *testing.T) {
-	db.InitDB()
+// 5 is not a data block offset direction in either keypad layout.
+func TestKeypadFiveIsNoDirection(t *testing.T) {
 	InitCommands()
 	h := makeTrackTestHarness()
-	for _, tc := range []struct {
-		cmd, want string
-	}{
-		{"AR Q", "REJECT - AR - INVALID AIRPORT CODE"},
-		{"AR QQ", "REJECT - AR - UNKNOWN AIRPORT"},
-		{"AR QQQQQ", "REJECT - AR - UNKNOWN AIRPORT"},
-		{"AR QQQQQQ", "REJECT - AR - INVALID AIRPORT CODE"},
-		{"WR QQQQQ", "REJECT - WR - UNKNOWN AIRPORT"},
-		{"WR R QQ", "REJECT - WR R - UNKNOWN AIRPORT"},
-	} {
-		if _, err, _ := h.ep.tryExecuteUserCommand(h.ctx, tc.cmd, nil, nil); err == nil || err.Error() != tc.want {
-			t.Errorf("%s: got error %v, want %s", tc.cmd, err, tc.want)
+	h.addTrack(&sim.Track{
+		RadarTrack: av.RadarTrack{ADSBCallsign: "AAL123", Mode: av.TransponderModeAltitude,
+			TransponderAltitude: 20000, Location: math.Point2LL{-73, 40}},
+		FlightPlan: &sim.FlightPlan{ACID: "AAL123", CID: "123", TrackingController: "1A", OwningTCW: "TCW1"},
+	})
+	h.frame(0)
+	for _, flip := range []bool{false, true} {
+		h.ep.FlipNumericKeypad = flip
+		for _, cmd := range []string{"5 AAL123", "5/2 AAL123"} {
+			if _, err, _ := h.ep.tryExecuteUserCommand(h.ctx, cmd, nil, nil); err != ErrIllegalValue {
+				t.Errorf("%q, inverted keypad %v: got %v, want %v", cmd, flip, err, ErrIllegalValue)
+			}
+		}
+		if _, err, _ := h.ep.tryExecuteUserCommand(h.ctx, "9 AAL123", nil, nil); err != nil {
+			t.Errorf("\"9 AAL123\", inverted keypad %v: %v", flip, err)
 		}
 	}
+	if h.ep.TrackState["AAL123"].LeaderLineDirection == nil {
+		t.Errorf("9 did not offset the data block")
+	}
 }
 
-// WR adds up to three stations at once, or removes them (4.2.20.2).
-func TestWXReportStations(t *testing.T) {
-	db.InitDB()
-	InitCommands()
-	h := makeTrackTestHarness()
-	h.ctx.Client.State.METAR = map[av.ICAOAirportCode]wx.METAR{"KJFK": {}, "KBOS": {}, "KEWR": {}}
-
-	for _, tc := range []struct {
-		cmd  string
-		err  error
-		want []av.ICAOAirportCode
-	}{
-		{"WR KJFK BOS KEWR", nil, []av.ICAOAirportCode{"KJFK", "KBOS", "KEWR"}},
-		{"WR KBOS", nil, []av.ICAOAirportCode{"KJFK", "KEWR"}},
-		{"WR KJFK QQQQQ", NewError("REJECT - WR - UNKNOWN AIRPORT"), []av.ICAOAirportCode{"KJFK", "KEWR"}},
-		{"WR KJFK KBOS KEWR KJFK", ErrMessageTooLong, []av.ICAOAirportCode{"KJFK", "KEWR"}},
-	} {
-		_, err, _ := h.ep.tryExecuteUserCommand(h.ctx, tc.cmd, nil, nil)
-		if (err == nil) != (tc.err == nil) || (err != nil && err.Error() != tc.err.Error()) ||
-			!slices.Equal(h.ep.WXReportStations, tc.want) {
-			t.Errorf("%s: got %v, error %v; want %v, error %v", tc.cmd, h.ep.WXReportStations, err, tc.want, tc.err)
+func TestAltitudeLimitsFilterRange(t *testing.T) {
+	ep := &Scope{prefSet: &PreferenceSet{}}
+	for _, limits := range [][2]int{{0, 999}, {100, 230}, {234, 400}} {
+		if err := handleAltitudeLimitsFilter(ep, limits); err != nil {
+			t.Errorf("%v: %v", limits, err)
+		} else if f := ep.currentPrefs().AltitudeLimits; f.Targets != limits || f.LDBs != limits {
+			t.Errorf("%v: filters set to %v and %v", limits, f.Targets, f.LDBs)
 		}
 	}
-}
 
-// AR puts a station in the first empty position of the ALTIM SET view and
-// removes one by emptying its position (4.2.1.1.2).
-func TestAltimSetStations(t *testing.T) {
-	db.InitDB()
-	InitCommands()
-	h := makeTrackTestHarness()
-	h.ctx.Client.State.METAR = map[av.ICAOAirportCode]wx.METAR{"KJFK": {}, "KBOS": {}, "KEWR": {}, "KLGA": {}}
-
-	for _, tc := range []struct {
-		cmd  string
-		want []av.ICAOAirportCode
-	}{
-		{"AR KJFK", []av.ICAOAirportCode{"KJFK"}},
-		{"AR BOS", []av.ICAOAirportCode{"KJFK", "KBOS"}},
-		{"AR KEWR", []av.ICAOAirportCode{"KJFK", "KBOS", "KEWR"}},
-		{"AR KJFK", []av.ICAOAirportCode{"", "KBOS", "KEWR"}},
-		{"AR KEWR", []av.ICAOAirportCode{"", "KBOS"}},
-		{"AR KLGA", []av.ICAOAirportCode{"KLGA", "KBOS"}},
-		{"AR KBOS", []av.ICAOAirportCode{"KLGA"}},
-	} {
-		if _, err, _ := h.ep.tryExecuteUserCommand(h.ctx, tc.cmd, nil, nil); err != nil ||
-			!slices.Equal(h.ep.AltimSetAirports, tc.want) {
-			t.Errorf("%s: got %q, error %v; want %q", tc.cmd, h.ep.AltimSetAirports, err, tc.want)
+	// Degenerate and inverted ranges leave the filters as they were.
+	for _, limits := range [][2]int{{0, 0}, {50, 50}, {200, 100}} {
+		if err := handleAltitudeLimitsFilter(ep, limits); err != ErrInvalidAltitudeLimits {
+			t.Errorf("%v: got error %v", limits, err)
 		}
-	}
-}
-
-// The ALTIM SET view gives the observation time in UTC, whatever zone the
-// METAR's time was decoded in.
-func TestAltimSetTimeIsUTC(t *testing.T) {
-	obs := time.Date(2026, 10, 20, 22, 37, 0, 0, time.UTC)
-	metar := wx.METAR{Time: obs.In(time.FixedZone("EDT", -4*60*60))}
-	if ts, _, _ := altimMetarForDisplay(metar); ts != "2237" {
-		t.Errorf("got time %q; want %q", ts, "2237")
-	}
-}
-
-type fakeClipboard struct{ text string }
-
-func (c *fakeClipboard) GetClipboard() string  { return c.text }
-func (c *fakeClipboard) SetClipboard(s string) { c.text = s }
-
-// clipboardPlatform stands in for the platform, whose clipboard .DRAWROUTE
-// copies the route's points to.
-type clipboardPlatform struct {
-	platform.Platform
-	clipboard fakeClipboard
-}
-
-func (p *clipboardPlatform) GetClipboard() imgui.ClipboardHandler { return &p.clipboard }
-
-// .DRAWROUTE takes clicks as the points of a route, which it copies to the
-// clipboard, until Escape; Backspace removes the last point.
-func TestDrawRoute(t *testing.T) {
-	InitCommands()
-	ep := &Scope{prefSet: &PreferenceSet{Current: *makeDefaultPreferences()}}
-	pl := &clipboardPlatform{}
-	ctx := &scope.Context{DrawExtent: math.Extent2D{P1: [2]float32{1600, 900}}, Platform: pl,
-		Client: &client.ControlClient{}}
-	transforms := scope.GetTransformations(ctx.DrawExtent, 45, math.Point2LL{-77, 39}, 100, 0)
-	click := func(p [2]float32) {
-		ctx.Mouse, ctx.Keyboard = &platform.MouseState{Pos: p}, nil
-		ctx.Mouse.Clicked[platform.MouseButtonPrimary] = true
-		ep.consumeMouseEvents(ctx, transforms)
-	}
-	press := func(k imgui.Key) {
-		ctx.Mouse, ctx.Keyboard = nil, &platform.KeyboardState{Pressed: map[imgui.Key]any{k: nil}}
-		ep.processKeyboardInput(ctx)
-	}
-
-	status, err, _ := ep.tryExecuteUserCommand(ctx, ".DRAWROUTE", nil, nil)
-	ep.applyCommandStatus(ctx, status, err)
-	click([2]float32{800, 450})
-	click([2]float32{900, 500})
-	if n := len(strings.Fields(pl.clipboard.text)); len(ep.drawRoutePoints) != 2 || n != 2 ||
-		ep.responseArea != "DRAWROUTE: 2 POINTS" {
-		t.Fatalf("after two clicks: %d points, %d on the clipboard, RA %q", len(ep.drawRoutePoints), n, ep.responseArea)
-	}
-
-	press(imgui.KeyBackspace)
-	if n := len(strings.Fields(pl.clipboard.text)); len(ep.drawRoutePoints) != 1 || n != 1 {
-		t.Errorf("after Backspace: %d points, %d on the clipboard", len(ep.drawRoutePoints), n)
-	}
-
-	press(imgui.KeyEscape)
-	click([2]float32{800, 450})
-	if ep.drawingRoute || len(ep.drawRoutePoints) != 0 || ep.responseArea != "" {
-		t.Errorf("after Escape and a click: drawing %v, %d points, RA %q", ep.drawingRoute, len(ep.drawRoutePoints),
-			ep.responseArea)
+		if f := ep.currentPrefs().AltitudeLimits; f.Targets != [2]int{234, 400} {
+			t.Errorf("%v: filter changed to %v", limits, f.Targets)
+		}
 	}
 }

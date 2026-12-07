@@ -231,3 +231,35 @@ func TestEquipmentSuffixParser(t *testing.T) {
 		}
 	}
 }
+
+// QZ takes the VFR and VFR-on-top altitude forms.
+func TestAltVFRParser(t *testing.T) {
+	var p altVFRParser
+	for _, tc := range []struct {
+		text string
+		want *altitudeEntry
+	}{
+		{"VFR AAL123", &altitudeEntry{qualifier: sim.VFRAltitude}},
+		{"VFR/105 AAL123", &altitudeEntry{altitude: 10500, qualifier: sim.VFRAltitude}},
+		{"OTP AAL123", &altitudeEntry{qualifier: sim.OTPAltitude}},
+		{"OTP/105 AAL123", &altitudeEntry{altitude: 10500, qualifier: sim.OTPAltitude}},
+		{"ABV/170 AAL123", nil},
+		{"350 AAL123", nil},
+	} {
+		v, rest, ok, err := p.Parse(nil, nil, &CommandInput{}, tc.text)
+		if tc.want == nil {
+			if ok {
+				t.Errorf("%q: parsed %v", tc.text, v)
+			}
+		} else if !ok || err != nil || v != *tc.want || rest != " AAL123" {
+			t.Errorf("%q: got %v %q %v %v, want %v", tc.text, v, rest, ok, err, *tc.want)
+		}
+	}
+
+	// The altitude has exactly three digits.
+	for _, text := range []string{"VFR/95 AAL123", "OTP/1050 AAL123", "VFR/ AAL123"} {
+		if _, _, ok, err := p.Parse(nil, nil, &CommandInput{}, text); !ok || err == nil {
+			t.Errorf("%q: got ok %v, error %v; want a format error", text, ok, err)
+		}
+	}
+}

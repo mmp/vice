@@ -8,7 +8,9 @@ package stars
 
 import (
 	"fmt"
+	"maps"
 	"slices"
+	"sort"
 	"strings"
 	"time"
 
@@ -1295,35 +1297,6 @@ func registerToolsCommands() {
 	// 6.29 Terminal sequencing and spacing (TSAS) commands...
 }
 
-// trackInCRDARegion checks if a track is inside any enabled CRDA region.
-func trackInCRDARegion(sp *Scope, ctx *scope.Context, trk *sim.Track) bool {
-	ps := sp.currentPrefs()
-	state := sp.TrackState[trk.ADSBCallsign]
-
-	for i, pairState := range ps.CRDA.RunwayPairState {
-		if !pairState.Enabled {
-			continue
-		}
-		pair := sp.CRDAPairs[i]
-		for _, rs := range []struct {
-			region *av.CRDARegion
-			state  CRDARunwayState
-		}{
-			{pair.Source, pairState.SourceState},
-			{pair.Ghost, pairState.GhostState},
-		} {
-			if !rs.state.Enabled {
-				continue
-			}
-			if lat, _ := rs.region.Inside(state.track.Location, state.track.TrueAltitude,
-				ctx.NmPerLongitude); lat {
-				return true
-			}
-		}
-	}
-	return false
-}
-
 func displayQLStatus(sp *Scope, ctx *scope.Context) CommandStatus {
 	ps := sp.currentPrefs()
 	var output string
@@ -1363,4 +1336,40 @@ func displayQLStatus(sp *Scope, ctx *scope.Context) CommandStatus {
 	appendRegions(inactive, "INACTIVE")
 
 	return CommandStatus{Output: output}
+}
+
+func (sp *Scope) qlPositionsString() string {
+	ps := sp.currentPrefs()
+	tcps := slices.Collect(maps.Keys(ps.QuickLookTCPs))
+	sort.Slice(tcps, func(a, b int) bool {
+		aplus, bplus := ps.QuickLookTCPs[tcps[a]], ps.QuickLookTCPs[tcps[b]]
+		if aplus && !bplus {
+			return true
+		} else if bplus && !aplus {
+			return false
+		}
+		return tcps[a] < tcps[b]
+	})
+	for i := range tcps {
+		if ps.QuickLookTCPs[tcps[i]] {
+			tcps[i] += "+"
+		}
+	}
+
+	s := strings.Join(tcps, " ")
+	if len(s) > 32 {
+		// Split if the first line is too long
+		idx := strings.LastIndexByte(s[:32], ' ')
+		if idx != -1 {
+			s = s[:idx] + "\n" + s[idx+1:]
+		}
+		// If it can't fit into two lines, truncate and end with a +
+		if len(s) > 64 {
+			idx := strings.LastIndexByte(s[:64], ' ')
+			if idx != -1 {
+				s = s[:idx] + "+"
+			}
+		}
+	}
+	return s
 }

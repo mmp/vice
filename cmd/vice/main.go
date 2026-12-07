@@ -12,6 +12,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"log/slog"
 	"net"
 	"os"
 	"path/filepath"
@@ -899,4 +900,35 @@ func main() {
 		os.Exit(1)
 	}
 	cleanExit = true
+}
+
+// Stats collects a few statistics related to rendering and time spent in
+// various phases of the system.
+type Stats struct {
+	drawWindows renderer.Stats
+	drawUI      renderer.Stats
+	startTime   time.Time
+	redraws     int
+}
+
+var startupMallocs uint64
+
+func (stats Stats) LogValue() slog.Value {
+	var mem runtime.MemStats
+	runtime.ReadMemStats(&mem)
+
+	if startupMallocs == 0 { // first call
+		startupMallocs = mem.Mallocs
+	}
+
+	elapsed := time.Since(stats.startTime).Seconds()
+	mallocsPerSecond := float64(mem.Mallocs-startupMallocs) / elapsed
+
+	return slog.GroupValue(
+		slog.Float64("redraws_per_second", float64(stats.redraws)/time.Since(stats.startTime).Seconds()),
+		slog.Float64("mallocs_per_second", mallocsPerSecond),
+		slog.Int64("active_mallocs", int64(mem.Mallocs-mem.Frees)),
+		slog.Int64("memory_in_use", int64(mem.HeapAlloc)),
+		slog.Any("draw_windows", stats.drawWindows),
+		slog.Any("draw_ui", stats.drawUI))
 }

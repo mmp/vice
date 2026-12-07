@@ -7,20 +7,18 @@ package sim
 import (
 	"encoding/json"
 	"fmt"
-	"maps"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"testing"
-	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
+	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/speech"
-	"github.com/mmp/vice/wx"
 )
 
 // newCommandTestSim returns a sim with one arrival, AAL123, that is on the
@@ -420,113 +418,6 @@ func TestParseSTTTestCommands(t *testing.T) {
 	}
 }
 
-// TestClearanceLeftToExpectedApproach checks the clearances that leave the
-// approach or its runway to the one the aircraft expects.
-func TestClearanceLeftToExpectedApproach(t *testing.T) {
-	run := func(s *Sim, callsign av.ADSBCallsign, command string) *Aircraft {
-		s.RunControlCommands(E2ETCW(), callsign, command, 0, 0, "", false)
-		return s.Aircraft[callsign]
-	}
-
-	for command, cleared := range map[string]bool{"CRWY22L": true, "CSIRWY22L": true, "CRWY4R": false, "AROSLY/CRWY4R": false} {
-		s, callsign := newCommandTestSim(t)
-		if ac := run(s, callsign, command); ac.Nav.Approach.EffectivelyCleared() != cleared {
-			t.Errorf("%s: cleared %v for the expected ILS 22L, want %v", command, !cleared, cleared)
-		}
-	}
-
-	t.Run("CVA with no expected approach", func(t *testing.T) {
-		s, callsign := newCommandTestSim(t)
-		ac := s.Aircraft[callsign]
-		ac.Nav.Approach = nav.Approach{}
-		ac.FieldInSight = true
-		if run(s, callsign, "CVA"); ac.Nav.Approach.Cleared {
-			t.Errorf("CVA with no runway to take was not refused")
-		}
-	})
-
-	// CVA is the visual to the expected approach's runway, and C for an
-	// expected visual is the clearance for that visual.
-	for _, fieldInSight := range []bool{false, true} {
-		readback := func(expect, command string) string {
-			s, callsign := newCommandTestSim(t)
-			s.Aircraft[callsign].FieldInSight = fieldInSight
-			if expect != "" {
-				run(s, callsign, expect)
-			}
-			return s.RunControlCommands(E2ETCW(), callsign, command, 0, 0, "", false).ReadbackSpokenText
-		}
-		if cva, want := readback("", "CVA"), readback("", "CVA22L"); cva != want {
-			t.Errorf("field in sight %v: CVA reads back %q, CVA22L %q", fieldInSight, cva, want)
-		}
-		if c, want := readback("EVA22L", "C"), readback("EVA22L", "CVA22L"); c != want {
-			t.Errorf("field in sight %v: C reads back %q, CVA22L %q", fieldInSight, c, want)
-		}
-	}
-}
-
-// TestClearanceHoldShort checks that a clearance with a hold-short runway
-// passes the runway on to the pilot.
-func TestClearanceHoldShort(t *testing.T) {
-	for _, command := range []string{"CI22L/LAHSO4R", "C/LAHSO4R", "CRWY22L/LAHSO4R"} {
-		s, callsign := newCommandTestSim(t)
-		approach, straightIn, ok := s.parseApproachClearance(command)
-		if !ok {
-			t.Fatalf("%s is not a clearance", command)
-		}
-		intent, err := s.ClearedApproach(E2ETCW(), callsign, approach, straightIn, 0)
-		if err != nil {
-			t.Fatalf("%s: %v", command, err)
-		}
-		if ci, ok := intent.(speech.ClearedApproachIntent); !ok || ci.LAHSORunway != "4R" {
-			t.Errorf("%s: got %#v, want a clearance holding short of 4R", command, intent)
-		}
-	}
-}
-
-// TestClearanceWithoutExpect checks that an aircraft told to expect no
-// approach takes a clearance for one that its route leads onto, and only
-// that.
-func TestClearanceWithoutExpect(t *testing.T) {
-	tests := []struct {
-		name     string
-		command  string
-		heading  bool
-		accepted bool
-	}{
-		{"route leads onto the approach", "CI22L", false, true},
-		{"straight in", "CSII22L", false, true},
-		{"at a fix of the approach", "AROSLY/CI22L", false, true},
-		{"at a fix off the approach", "AWAVEY/CI22L", false, false},
-		{"on a heading", "CI22L", true, false},
-		{"no approach named", "C", false, true},
-		{"no approach named, on a heading", "C", true, false},
-		{"runway named", "CRWY22L", false, true},
-		{"runway with no approach the route leads onto", "CRWY4R", false, false},
-		{"at a fix with no approach named", "AROSLY/C", false, true},
-		{"at a fix with the runway named", "AROSLY/CRWY22L", false, true},
-		{"at a fix off the approach with no approach named", "AWAVEY/C", false, false},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			s, callsign := newCommandTestSim(t)
-			ac := s.Aircraft[callsign]
-			ac.Nav.Approach = nav.Approach{}
-			if tt.heading {
-				hdg := math.MagneticHeading(270)
-				ac.Nav.Heading = nav.Heading{Assigned: &hdg}
-			}
-			s.RunControlCommands(E2ETCW(), callsign, tt.command, 0, 0, "", false)
-			if accepted := ac.Nav.Approach.EffectivelyCleared(); accepted != tt.accepted {
-				t.Errorf("%s: cleared %v, want %v", tt.command, accepted, tt.accepted)
-			}
-			if !tt.accepted && ac.Nav.Approach.Assigned != nil {
-				t.Errorf("%s: refused clearance left the aircraft expecting %s", tt.command, ac.Nav.Approach.AssignedId)
-			}
-		})
-	}
-}
-
 // TestInstructionReadbacks checks what the pilot says back to instructions
 // whose readback differs from that of the commands they run.
 func TestInstructionReadbacks(t *testing.T) {
@@ -548,402 +439,6 @@ func TestInstructionReadbacks(t *testing.T) {
 				t.Errorf("%s: read back %q (%v), want it to include %q", command, got, res.Error, w)
 			}
 		}
-	}
-}
-
-// TestAnswerRadioCheck checks that a pilot asked "are you with me?" says the
-// call they have been waiting to make, even before they were ready to make
-// it, and otherwise gives their callsign.
-func TestAnswerRadioCheck(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	tcp := TCP(s.Aircraft[callsign].ControllerFrequency)
-	s.addPendingContact(PendingContact{ADSBCallsign: callsign, TCP: tcp, Type: PendingTransmissionTrafficInSight,
-		ReadyTime: s.State.SimTime.Add(time.Minute)})
-
-	res := s.RunControlCommands(E2ETCW(), callsign, "UP", 0, 0, "", false)
-	if got := strings.ToLower(res.ReadbackSpokenText); res.Error != nil || !strings.Contains(got, "traffic") {
-		t.Errorf("answered %q (%v), want the traffic in sight call", got, res.Error)
-	}
-	if n := len(s.PendingContacts[tcp]); n != 0 {
-		t.Errorf("%d contacts still queued, want the call taken out of the queue", n)
-	}
-
-	res = s.RunControlCommands(E2ETCW(), callsign, "UP", 0, 0, "", false)
-	if got := strings.ToLower(res.ReadbackSpokenText); res.Error != nil || got != "american one 23." {
-		t.Errorf("answered %q (%v), want just the callsign", got, res.Error)
-	}
-}
-
-// TestSayAircraftType checks that a pilot says the type of aircraft they are
-// flying.
-func TestSayAircraftType(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	s.Aircraft[callsign].AircraftType = "C172"
-	said := make(map[string]bool)
-	for range 100 {
-		res := s.RunControlCommands(E2ETCW(), callsign, "SAC", 0, 0, "", false)
-		if res.Error != nil {
-			t.Fatal(res.Error)
-		}
-		answer, _, _ := strings.Cut(res.ReadbackSpokenText, ",")
-		said[strings.ToLower(answer)] = true
-	}
-	want := map[string]bool{"we're a skyhawk": true, "skyhawk": true,
-		"we're a cessna one seventy-two": true, "cessna one seventy-two": true}
-	if !maps.Equal(said, want) {
-		t.Errorf("said %v, want %v", said, want)
-	}
-}
-
-// TestReportEstablished checks that a pilot told to report established says
-// so once they are, and that one not cleared for an approach says so.
-func TestReportEstablished(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	res := s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
-	if got := strings.ToLower(res.ReadbackSpokenText); !strings.Contains(got, "not cleared") {
-		t.Errorf("read back %q, want that the aircraft is not cleared for an approach", got)
-	}
-
-	ac.Nav.Approach.Cleared = true
-	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
-	if !ac.ReportEstablished {
-		t.Fatal("not waiting to report established")
-	}
-	s.checkReportEstablished(ac)
-	if len(s.PendingContacts) != 0 && len(s.PendingContacts[TCP(ac.ControllerFrequency)]) != 0 {
-		t.Error("reported established before the aircraft was")
-	}
-
-	ac.Nav.Approach.InterceptState = nav.OnApproachCourse
-	s.checkReportEstablished(ac)
-	s.State.SimTime = s.State.SimTime.Add(time.Second)
-	pt := s.NextPilotTransmission(E2ETCW())
-	if pt == nil || !strings.Contains(strings.ToLower(pt.Written), "established") {
-		t.Fatalf("next call %+v, want the report of being established", pt)
-	}
-	if ac.ReportEstablished {
-		t.Error("still waiting to report established after the report")
-	}
-}
-
-// queueEstablishedReport has the pilot of the command test sim's aircraft,
-// cleared for the approach and told to report established, become
-// established and wait to say so.
-func queueEstablishedReport(t *testing.T) (*Sim, *Aircraft) {
-	t.Helper()
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	ac.Nav.Approach.Cleared = true
-	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
-	ac.Nav.Approach.InterceptState = nav.OnApproachCourse
-	s.checkReportEstablished(ac)
-	s.State.SimTime = s.State.SimTime.Add(time.Second)
-	if s.NextPilotTransmission(E2ETCW()) == nil {
-		t.Fatal("no report of being established waiting")
-	}
-	return s, ac
-}
-
-// TestEstablishedReportDroppedOffApproach checks that a pilot waiting to
-// report established says nothing once an instruction takes the aircraft
-// off the approach.
-func TestEstablishedReportDroppedOffApproach(t *testing.T) {
-	for _, cmd := range []string{"CAC", "H270", "A40", "DWAVEY", "RST"} {
-		s, ac := queueEstablishedReport(t)
-		if res := s.RunControlCommands(E2ETCW(), ac.ADSBCallsign, cmd, 0, 0, "", false); res.Error != nil {
-			t.Fatalf("%s: %v", cmd, res.Error)
-		}
-		if pt := s.NextPilotTransmission(E2ETCW()); pt != nil {
-			t.Errorf("%s: pilot still says %q", cmd, pt.Written)
-		}
-	}
-}
-
-// TestReportEstablishedEndsWithFrequencyChange checks that a pilot asked to
-// report established does not report to the next controller.
-func TestReportEstablishedEndsWithFrequencyChange(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	ac.Nav.Approach.Cleared = true
-	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
-	s.setControllerFrequency(ac, "3C")
-	ac.Nav.Approach.InterceptState = nav.OnApproachCourse
-	s.checkReportEstablished(ac)
-	if len(s.PendingContacts["3C"]) != 0 {
-		t.Errorf("reported established to the next controller: %+v", s.PendingContacts["3C"])
-	}
-}
-
-// TestTrafficNoFactorDropsInSightCall checks that a pilot waiting to call
-// traffic in sight says nothing after "traffic no longer observed".
-func TestTrafficNoFactorDropsInSightCall(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionTrafficInSight)
-	s.State.SimTime = s.State.SimTime.Add(time.Second)
-	s.RunControlCommands(E2ETCW(), callsign, "TRAFFIC/NOMORE", 0, 0, "", false)
-	if pt := s.NextPilotTransmission(E2ETCW()); pt != nil {
-		t.Errorf("pilot still says %q", pt.Written)
-	}
-}
-
-// TestDescendViaDropsAltitudeRequest checks that a pilot waiting to ask for
-// an altitude says nothing after a descend via clearance.
-func TestDescendViaDropsAltitudeRequest(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	ac.STAR = "PARCH3"
-	for i := range ac.Nav.Waypoints {
-		ac.Nav.Waypoints[i].SetOnSTAR(true)
-	}
-	s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionRequestAltitude)
-	s.State.SimTime = s.State.SimTime.Add(time.Second)
-	if s.NextPilotTransmission(E2ETCW()) == nil {
-		t.Fatal("no altitude request waiting")
-	}
-	if res := s.RunControlCommands(E2ETCW(), callsign, "DVS", 0, 0, "", false); res.Error != nil {
-		t.Fatal(res.Error)
-	}
-	if pt := s.NextPilotTransmission(E2ETCW()); pt != nil {
-		t.Errorf("pilot still says %q", pt.Written)
-	}
-}
-
-// TestTowerContactAtFixEndsWithClearance checks that a tower contact at a fix
-// stands while the approach clearance it came with does, and ends with it.
-func TestTowerContactAtFixEndsWithClearance(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	ac.Nav.Approach.Cleared = true
-	if res := s.RunControlCommands(E2ETCW(), callsign, "AROSLY/TO", 0, 0, "", false); res.Error != nil {
-		t.Fatal(res.Error)
-	}
-	ac.dropVoidTowerContact()
-	if ac.ConditionalContact == nil {
-		t.Fatal("tower contact at ROSLY dropped while cleared")
-	}
-	s.RunControlCommands(E2ETCW(), callsign, "CAC", 0, 0, "", false)
-	ac.dropVoidTowerContact()
-	if ac.ConditionalContact != nil {
-		t.Errorf("tower contact at %s outlived the approach clearance", ac.ConditionalContact.Fix)
-	}
-}
-
-// TestSayApproachRequest checks that a pilot asks for an approach to a runway
-// in use, the same one each time, mostly an ILS or a visual, and a visual only
-// when the weather allows one.
-func TestSayApproachRequest(t *testing.T) {
-	s, _ := newCommandTestSim(t)
-	ap := s.State.Airports["KJFK"]
-	maps.Copy(ap.Approaches, map[string]*av.Approach{
-		"R22L": {Type: av.RNAVApproach, Runway: "22L", FullName: "RNAV Runway 22L"},
-		"V22L": {Type: av.VORApproach, Runway: "22L", FullName: "VOR Runway 22L"},
-		"I4R":  {Type: av.ILSApproach, Runway: "4R", FullName: "ILS Runway 4R"},
-	})
-	s.State.ArrivalRunways = []ArrivalRunway{{Airport: "KJFK", Runway: "22L"}}
-
-	requests := func() map[string]int {
-		counts := make(map[string]int)
-		for i := range 300 {
-			ac := MakeTestAircraft(av.ADSBCallsign(fmt.Sprintf("AAL%d", i)), "22L")
-			if r := s.requestedApproach(ac); r != s.requestedApproach(ac) {
-				t.Fatalf("%s asked for %q, then for something else", ac.ADSBCallsign, r)
-			} else {
-				counts[r]++
-			}
-		}
-		return counts
-	}
-
-	counts := requests()
-	if counts["ILS Runway 4R"] > 0 || counts[""] > 0 {
-		t.Errorf("requests %v include an approach to a runway not in use", counts)
-	}
-	preferred := counts["ILS Runway 22L"] + counts["Visual Approach Runway 22L"]
-	if preferred < 2*counts["RNAV Runway 22L"] || counts["RNAV Runway 22L"] < counts["VOR Runway 22L"] {
-		t.Errorf("requests %v, want mostly the ILS or the visual, then the RNAV", counts)
-	}
-
-	s.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC004"}
-	if counts := requests(); counts["Visual Approach Runway 22L"] > 0 {
-		t.Errorf("requests %v include a visual in IMC", counts)
-	}
-}
-
-// TestImmediateInstructions checks that a pilot told to act immediately, as
-// in a traffic alert, starts the turn sooner than one given the same
-// instruction plainly.
-func TestImmediateInstructions(t *testing.T) {
-	delay := func(commands string) time.Duration {
-		s, callsign := newCommandTestSim(t)
-		ac := s.Aircraft[callsign]
-		ac.Nav.Delays = nav.RealisticPilotDelays
-		if r := s.RunControlCommands(E2ETCW(), callsign, commands, 0, 0, "", false); r.Error != nil {
-			t.Fatalf("%s: %v", commands, r.Error)
-		}
-		if ac.Nav.DeferredNavHeading == nil {
-			t.Fatalf("%s: no pending heading", commands)
-		}
-		return ac.Nav.DeferredNavHeading.Time.Sub(s.State.SimTime.NavTime())
-	}
-	r := nav.RealisticPilotDelays.HeadingFromLNAV
-	if plain := delay("L180"); plain < r.Min || plain > r.Max {
-		t.Errorf("turn started after %s, want %s to %s", plain, r.Min, r.Max)
-	}
-	if immediate := delay("IMMEDIATE L180"); immediate < r.Min-immediateDelayReduction || immediate > r.Max-immediateDelayReduction {
-		t.Errorf("immediate turn started after %s, want %s to %s", immediate,
-			r.Min-immediateDelayReduction, r.Max-immediateDelayReduction)
-	}
-}
-
-// TestSTARRunwayTransition checks which runway transition of a STAR a
-// descend via clearance names by the direction of landing: one for an
-// arrival runway in use, and otherwise the first in runway order.
-func TestSTARRunwayTransition(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	wps := av.WaypointArray{{Fix: "ROSLY"}}
-	ac.STARRunwayWaypoints = map[string]av.WaypointArray{"22L": wps, "22R": wps, "4R": wps}
-
-	pick := func(runway, landing string) string {
-		tr, unable := s.starRunwayTransition(ac, runway, landing)
-		if unable != nil {
-			return "unable"
-		}
-		return tr.Runway
-	}
-	if got := pick("", "south"); got != "22L" {
-		t.Errorf("landing south: got %s, want 22L", got)
-	}
-	s.State.ArrivalRunways = []ArrivalRunway{{Airport: "KJFK", Runway: "22R"}}
-	if got := pick("", "south"); got != "22R" {
-		t.Errorf("landing south with 22R in use: got %s, want 22R", got)
-	}
-	if got := pick("", "north"); got != "4R" {
-		t.Errorf("landing north: got %s, want 4R", got)
-	}
-	if got := pick("", "west"); got != "unable" {
-		t.Errorf("landing west: got %s, want unable", got)
-	}
-	if got := pick("31L", ""); got != "unable" {
-		t.Errorf("runway 31L: got %s, want unable", got)
-	}
-
-	ac.STARRunwayWaypoints = nil
-	if got := pick("", "west"); got != "" {
-		t.Errorf("a STAR without runway transitions: got %q, want no runway", got)
-	}
-}
-
-// TestContactAtFix checks that a frequency change given for a fix happens
-// when the aircraft passes the fix, and that "FAF" names the final approach
-// fix of the approach.
-func TestContactAtFix(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	ils := *ac.Nav.Approach.Assigned
-	ils.Waypoints = []av.WaypointArray{slices.Clone(ils.Waypoints[0])}
-	ils.Waypoints[0][0].SetFAF(true)
-	ac.Nav.Approach.Assigned, ac.Nav.Approach.Cleared = &ils, true
-
-	intent, err := s.runOneControlCommand(E2ETCW(), callsign, "AFAF/TO/118100", 0)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if ti, ok := intent.(speech.ContactTowerIntent); !ok || ti.AtFix != "ROSLY" {
-		t.Fatalf("got %T %+v, want contact tower at ROSLY", intent, intent)
-	}
-	frequency := ac.ControllerFrequency
-
-	s.contactAtPassedFix(ac, "CAMRN")
-	if ac.GotContactTower || ac.ControllerFrequency != frequency {
-		t.Fatal("changed frequency at CAMRN")
-	}
-	s.contactAtPassedFix(ac, "ROSLY")
-	if !ac.GotContactTower || ac.ControllerFrequency != "_TOWER" || ac.ConditionalContact != nil {
-		t.Errorf("at ROSLY: contacted tower %v, frequency %s, pending %+v", ac.GotContactTower, ac.ControllerFrequency, ac.ConditionalContact)
-	}
-}
-
-// TestContactAtPassedFix checks that a frequency change can't be given for
-// a fix the aircraft has already passed, including the final approach fix.
-func TestContactAtPassedFix(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	ils := *ac.Nav.Approach.Assigned
-	ils.Waypoints = []av.WaypointArray{slices.Clone(ils.Waypoints[0])}
-	ils.Waypoints[0][0].SetFAF(true)
-	ac.Nav.Approach.Assigned, ac.Nav.Approach.Cleared = &ils, true
-	ac.Nav.Waypoints = ac.Nav.Waypoints[slices.IndexFunc(ac.Nav.Waypoints, func(wp av.Waypoint) bool { return wp.Fix == "ROSLY" })+1:]
-	ac.Nav.Approach.PassedApproachFix, ac.Nav.Approach.PassedFAF = true, true
-
-	for _, command := range []string{"AFAF/TO", "AROSLY/TO", "ACAMRN/FC"} {
-		intent, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0)
-		if _, ok := intent.(speech.UnableIntent); err != nil || !ok {
-			t.Errorf("%s: got %T %+v, %v, want unable", command, intent, intent, err)
-		}
-	}
-	if ac.ConditionalContact != nil {
-		t.Errorf("pending frequency change %+v at a passed fix", ac.ConditionalContact)
-	}
-	if _, err := s.runOneControlCommand(E2ETCW(), callsign, "AWAVEY/TO", 0); err != nil || ac.ConditionalContact == nil {
-		t.Errorf("WAVEY, still ahead: err %v, pending %+v", err, ac.ConditionalContact)
-	}
-}
-
-// TestAtAltitudeReadback checks the readback of a heading to start on
-// leaving an altitude that the descent given with it passes.
-func TestAtAltitudeReadback(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	res := s.RunControlCommands(E2ETCW(), callsign, "D40 LV50/R010", 0, 0, "", false)
-	text := res.ReadbackSpokenText
-	if !strings.Contains(text, "zero one zero") ||
-		!(strings.Contains(text, "leaving") || strings.Contains(text, "passing")) {
-		t.Errorf("readback %q does not give the heading on leaving 5,000", text)
-	}
-	if a := s.Aircraft[callsign].Nav.LateralAtAltitude; a == nil || a.Trigger.Altitude != 5000 || !a.Trigger.Leaving || a.Trigger.Climbing {
-		t.Errorf("aircraft's instruction for 5,000 is %+v", a)
-	}
-}
-
-// TestAtAltitudeSpeedAndContact checks speed instructions and frequency
-// changes given for an altitude that the descent given with them passes.
-func TestAtAltitudeSpeedAndContact(t *testing.T) {
-	s, callsign := newCommandTestSim(t)
-	ac := s.Aircraft[callsign]
-	res := s.RunControlCommands(E2ETCW(), callsign, "D30 LV50/S210 RC40/FC", 0, 0, "", false)
-	if a := ac.Nav.Speed.AtAltitude; a == nil || a.Trigger.Altitude != 5000 || a.Speed.Restriction == nil {
-		t.Errorf("speed for 5,000 is %+v; readback %q", a, res.ReadbackSpokenText)
-	}
-	c := ac.ConditionalContact
-	if c == nil || c.Altitude == nil || c.Altitude.Altitude != 4000 || c.Altitude.Leaving || c.Command != "FC" {
-		t.Fatalf("contact on reaching 4,000 is %+v; readback %q", c, res.ReadbackSpokenText)
-	}
-
-	// The contact is made on reaching 4,000.
-	ac.Nav.FlightState.Altitude = 4500
-	s.contactAtAltitude(ac)
-	if ac.ConditionalContact == nil {
-		t.Fatalf("contact on reaching 4,000 made at 4,500")
-	}
-	ac.Nav.FlightState.Altitude = 4000
-	s.contactAtAltitude(ac)
-	changes := slices.ContainsFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
-		return fc.ADSBCallsign == callsign
-	})
-	if ac.ConditionalContact != nil || !changes {
-		t.Errorf("contact on reaching 4,000 not made at 4,000")
-	}
-
-	// It is dropped once the aircraft is told to stop above 4,000.
-	s, callsign = newCommandTestSim(t)
-	ac = s.Aircraft[callsign]
-	s.RunControlCommands(E2ETCW(), callsign, "D30 RC40/FC", 0, 0, "", false)
-	s.RunControlCommands(E2ETCW(), callsign, "A45", 0, 0, "", false)
-	s.contactAtAltitude(ac)
-	if ac.ConditionalContact != nil {
-		t.Errorf("contact on reaching 4,000 outlived the altitude 4,500")
 	}
 }
 
@@ -1001,110 +496,613 @@ func TestRunwayHeading(t *testing.T) {
 	}
 }
 
-// TestGoAround checks that an aircraft cleared for an approach goes around on
-// the controller's instruction, stays on the controller's frequency, and takes
-// the instructions that follow, and that others refuse.
-func TestGoAround(t *testing.T) {
-	newSim := func(t *testing.T) (*Sim, *Aircraft) {
-		s, callsign := newCommandTestSim(t)
-		rwy, ok := av.LookupRunway(db.Lookups{}, "KJFK", "22L")
-		opp, oppOk := av.LookupOppositeRunway(db.Lookups{}, "KJFK", "22L")
-		if !ok || !oppOk {
-			t.Fatal("KJFK 22L not found")
-		}
-		ac := s.Aircraft[callsign]
-		ac.ArrivalAirport = "KJFK"
-		ac.Nav.FlightState.ArrivalAirport.Fix = "KJFK"
-		ac.Nav.FlightState.Altitude = 1500
-		ac.Nav.Approach.Assigned.Threshold = rwy.Threshold
-		ac.Nav.Approach.Assigned.OppositeThreshold = opp.Threshold
-		return s, ac
+func TestParseHold(t *testing.T) {
+	tests := []struct {
+		name          string
+		command       string
+		wantFix       string
+		wantHold      *av.Hold
+		wantErr       bool
+		errContains   string
+		checkTurn     bool
+		wantTurnDir   av.TurnDirection
+		checkLeg      bool
+		wantLegLength float32
+		wantLegTime   float32
+		checkRadial   bool
+		wantRadial    math.MagneticHeading
+	}{
+		{
+			name:     "Published hold - no options",
+			command:  "JIMEE",
+			wantFix:  "JIMEE",
+			wantHold: nil,
+			wantErr:  false,
+		},
+		{
+			name:        "Controller hold - left turns with radial",
+			command:     "JIMEE/L/R090",
+			wantFix:     "JIMEE",
+			wantErr:     false,
+			checkTurn:   true,
+			wantTurnDir: av.TurnLeft,
+			checkRadial: true,
+			wantRadial:  90,
+			checkLeg:    true,
+			wantLegTime: 1.0,
+		},
+		{
+			name:        "Controller hold - right turns with radial",
+			command:     "JIMEE/R/R270",
+			wantFix:     "JIMEE",
+			wantErr:     false,
+			checkTurn:   true,
+			wantTurnDir: av.TurnRight,
+			checkRadial: true,
+			wantRadial:  270,
+			checkLeg:    true,
+			wantLegTime: 1.0,
+		},
+		{
+			name:          "Controller hold - distance legs",
+			command:       "JIMEE/5NM/R180",
+			wantFix:       "JIMEE",
+			wantErr:       false,
+			checkLeg:      true,
+			wantLegLength: 5.0,
+			wantLegTime:   0,
+			checkRadial:   true,
+			wantRadial:    180,
+		},
+		{
+			name:          "Controller hold - time legs",
+			command:       "JIMEE/2M/R045",
+			wantFix:       "JIMEE",
+			wantErr:       false,
+			checkLeg:      true,
+			wantLegTime:   2.0,
+			wantLegLength: 0,
+			checkRadial:   true,
+			wantRadial:    45,
+		},
+		{
+			name:          "Controller hold - all options",
+			command:       "JIMEE/L/5NM/R090",
+			wantFix:       "JIMEE",
+			wantErr:       false,
+			checkTurn:     true,
+			wantTurnDir:   av.TurnLeft,
+			checkLeg:      true,
+			wantLegLength: 5.0,
+			wantLegTime:   0,
+			checkRadial:   true,
+			wantRadial:    90,
+		},
+		{
+			name:        "Controller hold - variable digit radial (2 digits)",
+			command:     "JIMEE/R90",
+			wantFix:     "JIMEE",
+			wantErr:     false,
+			checkRadial: true,
+			wantRadial:  90,
+		},
+		{
+			name:        "Controller hold - variable digit radial (1 digit)",
+			command:     "JIMEE/R5",
+			wantFix:     "JIMEE",
+			wantErr:     false,
+			checkRadial: true,
+			wantRadial:  5,
+		},
+		{
+			name:        "Controller hold - lowercase options normalized",
+			command:     "jimee/l/5nm/r090",
+			wantFix:     "JIMEE",
+			wantErr:     false,
+			checkTurn:   true,
+			wantTurnDir: av.TurnLeft,
+		},
+		{
+			name:        "Error - conflicting turn directions",
+			command:     "JIMEE/L/R/R090",
+			wantErr:     true,
+			errContains: "conflicting hold options: both left and right turns",
+		},
+		{
+			name:        "Error - conflicting leg types",
+			command:     "JIMEE/2M/5NM/R090",
+			wantErr:     true,
+			errContains: "conflicting hold options: both distance and time legs",
+		},
+		{
+			name:        "Error - duplicate left turns",
+			command:     "JIMEE/L/L/R090",
+			wantErr:     true,
+			errContains: "duplicate hold option: left turns",
+		},
+		{
+			name:        "Error - duplicate right turns",
+			command:     "JIMEE/R/R/R090",
+			wantErr:     true,
+			errContains: "duplicate hold option: right turns",
+		},
+		{
+			name:        "Error - duplicate distance legs",
+			command:     "JIMEE/5NM/3NM/R090",
+			wantErr:     true,
+			errContains: "duplicate hold option: distance legs",
+		},
+		{
+			name:        "Error - duplicate time legs",
+			command:     "JIMEE/2M/3M/R090",
+			wantErr:     true,
+			errContains: "duplicate hold option: time legs",
+		},
+		{
+			name:        "Error - duplicate radials",
+			command:     "JIMEE/R090/R180",
+			wantErr:     true,
+			errContains: "duplicate hold option: radial",
+		},
+		{
+			name:        "Error - missing radial for controller hold",
+			command:     "JIMEE/L",
+			wantErr:     true,
+			errContains: "radial (Rxxx) is required",
+		},
+		{
+			name:        "Error - invalid distance",
+			command:     "JIMEE/XNM/R090",
+			wantErr:     true,
+			errContains: "invalid distance",
+		},
+		{
+			name:        "Error - negative distance",
+			command:     "JIMEE/-5NM/R090",
+			wantErr:     true,
+			errContains: "invalid distance",
+		},
+		{
+			name:        "Error - zero distance",
+			command:     "JIMEE/0NM/R090",
+			wantErr:     true,
+			errContains: "invalid distance",
+		},
+		{
+			name:        "Error - invalid time",
+			command:     "JIMEE/XM/R090",
+			wantErr:     true,
+			errContains: "invalid time",
+		},
+		{
+			name:        "Error - negative time",
+			command:     "JIMEE/-2M/R090",
+			wantErr:     true,
+			errContains: "invalid time",
+		},
+		{
+			name:        "Error - zero time",
+			command:     "JIMEE/0M/R090",
+			wantErr:     true,
+			errContains: "invalid time",
+		},
+		{
+			name:        "Error - invalid radial format",
+			command:     "JIMEE/RX",
+			wantErr:     true,
+			errContains: "invalid radial",
+		},
+		{
+			name:        "Error - radial too large",
+			command:     "JIMEE/R361",
+			wantErr:     true,
+			errContains: "invalid radial",
+		},
+		{
+			name:        "Error - negative radial",
+			command:     "JIMEE/R-90",
+			wantErr:     true,
+			errContains: "invalid radial",
+		},
+		{
+			name:        "Error - invalid option",
+			command:     "JIMEE/INVALID/R090",
+			wantErr:     true,
+			errContains: "invalid hold option",
+		},
 	}
-	run := func(t *testing.T, s *Sim, ac *Aircraft, commands string) string {
-		res := s.RunControlCommands(E2ETCW(), ac.ADSBCallsign, commands, 0, 0, "", true)
-		if res.Error != nil {
-			t.Fatal(res.Error)
-		}
-		return res.ReadbackSpokenText
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			gotFix, gotHold, ok := parseHold(tt.command)
+
+			if tt.wantErr {
+				if ok {
+					t.Errorf("parseHold() expected error, got success")
+					return
+				}
+				return
+			}
+
+			if !ok {
+				t.Errorf("parseHold() unexpected failure")
+				return
+			}
+
+			if gotFix != tt.wantFix {
+				t.Errorf("parseHold() fix = %v, want %v", gotFix, tt.wantFix)
+			}
+
+			// If no checks are specified, we expect a published hold (nil)
+			expectPublishedHold := !tt.checkTurn && !tt.checkLeg && !tt.checkRadial
+
+			if expectPublishedHold {
+				if gotHold != nil {
+					t.Errorf("parseHold() hold = %v, want nil", gotHold)
+				}
+				return
+			}
+
+			if gotHold == nil {
+				t.Errorf("parseHold() hold = nil, want non-nil")
+				return
+			}
+
+			if gotHold.Fix != tt.wantFix {
+				t.Errorf("parseHold() hold.Fix = %v, want %v", gotHold.Fix, tt.wantFix)
+			}
+
+			if tt.checkTurn && gotHold.TurnDirection != tt.wantTurnDir {
+				t.Errorf("parseHold() hold.TurnDirection = %v, want %v", gotHold.TurnDirection, tt.wantTurnDir)
+			}
+
+			if tt.checkLeg {
+				if gotHold.LegLengthNM != tt.wantLegLength {
+					t.Errorf("parseHold() hold.LegLengthNM = %v, want %v", gotHold.LegLengthNM, tt.wantLegLength)
+				}
+				if gotHold.LegMinutes != tt.wantLegTime {
+					t.Errorf("parseHold() hold.LegMinutes = %v, want %v", gotHold.LegMinutes, tt.wantLegTime)
+				}
+			}
+
+			if tt.checkRadial && gotHold.InboundCourse != tt.wantRadial {
+				t.Errorf("parseHold() hold.InboundCourse = %v, want %v", gotHold.InboundCourse, tt.wantRadial)
+			}
+		})
+	}
+}
+
+func TestParseInterceptRadial(t *testing.T) {
+	tests := []struct {
+		command      string
+		wantFix      string
+		wantRadial   int
+		wantOutbound bool
+		wantOk       bool
+	}{
+		{command: "WAVEY/050", wantFix: "WAVEY", wantRadial: 50, wantOk: true},
+		{command: "WAVEY/50", wantFix: "WAVEY", wantRadial: 50, wantOk: true},
+		{command: "WAVEY/050I", wantFix: "WAVEY", wantRadial: 50, wantOk: true},
+		{command: "WAVEY/050O", wantFix: "WAVEY", wantRadial: 50, wantOutbound: true, wantOk: true},
+		{command: "wavey/360o", wantFix: "WAVEY", wantRadial: 360, wantOutbound: true, wantOk: true},
+		{command: "WAVEY/000"},
+		{command: "WAVEY/361"},
+		{command: "WAVEY/"},
+		{command: "WAVEY"},
+		{command: "/050"},
+		{command: "WAVEY/05X"},
+		{command: "WAVEY/050IO"},
 	}
 
-	t.Run("not cleared", func(t *testing.T) {
-		s, ac := newSim(t)
-		if rb := run(t, s, ac, "GOA"); ac.WentAround || !strings.Contains(rb, "unable") {
-			t.Errorf("went around without a clearance: %q", rb)
-		}
-	})
-
-	t.Run("cleared", func(t *testing.T) {
-		s, ac := newSim(t)
-		hdg := math.MagneticHeading(250)
-		ac.Nav.Heading = nav.Heading{Assigned: &hdg}
-		ac.Nav.Approach.Cleared = true
-		freq := ac.ControllerFrequency
-		if rb := run(t, s, ac, "GOA"); !strings.Contains(rb, "going around") {
-			t.Errorf("readback %q", rb)
-		}
-		if !ac.WentAround || ac.Nav.Approach.EffectivelyCleared() || ac.Nav.Heading.Assigned != nil {
-			t.Errorf("the aircraft is still on the approach or its heading: %+v", ac.Nav.Instructions)
-		}
-		if alt, _, _ := ac.Nav.TargetAltitude(); alt != 2000 {
-			t.Errorf("altitude %.0f, want 2000", alt)
-		}
-		h, ok := ac.Nav.Waypoints[0].HeadingAction()
-		if !ok || h.Heading == 0 {
-			t.Error("no heading at the end of the runway")
-		}
-		for _, g := range ac.Nav.Waypoints[0].ActionGroups() {
-			if g.Actions.GoAroundContactController != "" {
-				t.Error("the pilot will leave the controller's frequency")
+	for _, tt := range tests {
+		t.Run(tt.command, func(t *testing.T) {
+			fix, radial, outbound, ok := parseInterceptRadial(tt.command)
+			if ok != tt.wantOk {
+				t.Fatalf("parseInterceptRadial() ok = %v, want %v", ok, tt.wantOk)
 			}
-		}
-		if ac.ControllerFrequency != freq {
-			t.Errorf("on frequency %q, want %q", ac.ControllerFrequency, freq)
-		}
-	})
-
-	t.Run("above the go-around altitude", func(t *testing.T) {
-		s, ac := newSim(t)
-		ac.Nav.FlightState.Altitude = 4020
-		ac.Nav.Approach.Cleared = true
-		run(t, s, ac, "GOA")
-		if alt, _, _ := ac.Nav.TargetAltitude(); alt != 4000 {
-			t.Errorf("altitude %.0f, want 4000", alt)
-		}
-	})
-
-	t.Run("with instructions", func(t *testing.T) {
-		for _, commands := range []string{"GOA HRWY A30", "GOA A30 HRWY"} {
-			s, ac := newSim(t)
-			ac.Nav.Approach.Cleared = true
-			rb := run(t, s, ac, commands)
-			if strings.Contains(rb, "unable") || !strings.Contains(rb, "runway heading") {
-				t.Errorf("%s: readback %q", commands, rb)
+			if !ok {
+				return
 			}
-			if hdg, ok := ac.Nav.AssignedHeading(); !ok || math.HeadingDifference(hdg, 224) > 15 {
-				t.Errorf("%s: assigned heading %v %v", commands, hdg, ok)
+			if fix != tt.wantFix || radial != tt.wantRadial || outbound != tt.wantOutbound {
+				t.Errorf("parseInterceptRadial() = (%q, %d, %v), want (%q, %d, %v)",
+					fix, radial, outbound, tt.wantFix, tt.wantRadial, tt.wantOutbound)
 			}
+		})
+	}
+}
+
+func TestParseHeading(t *testing.T) {
+	for _, tc := range []struct {
+		spec    string
+		hdg     int
+		toJoin  bool
+		wantErr bool
+	}{
+		{spec: "120", hdg: 120},
+		{spec: "120/J", hdg: 120, toJoin: true},
+		{spec: "/J", wantErr: true},
+		{spec: "WAVEY", wantErr: true},
+	} {
+		hdg, toJoin, err := parseHeading(tc.spec)
+		if (err != nil) != tc.wantErr {
+			t.Errorf("parseHeading(%q) error = %v, want error %v", tc.spec, err, tc.wantErr)
+		} else if err == nil && (hdg != tc.hdg || toJoin != tc.toJoin) {
+			t.Errorf("parseHeading(%q) = (%d, %v), want (%d, %v)", tc.spec, hdg, toJoin, tc.hdg, tc.toJoin)
+		}
+	}
+}
+
+func TestRunOneControlCommandInterceptRadial(t *testing.T) {
+	lg := log.New(true, "error", t.TempDir())
+
+	wavey, ok := db.DB.LookupWaypoint("WAVEY")
+	if !ok {
+		t.Fatal("WAVEY not found")
+	}
+
+	newSim := func() (*Sim, av.ADSBCallsign) {
+		callsign := av.ADSBCallsign("TEST123")
+		s := NewTestSim(lg)
+		s.State.CurrentConsolidation["TCW1"] = &TCPConsolidation{PrimaryTCP: "1A"}
+		s.Aircraft[callsign] = &Aircraft{
+			ADSBCallsign:        callsign,
+			ControllerFrequency: "1A",
+			Nav: nav.Nav{
+				Instructions: nav.Instructions{
+					Waypoints: []av.Waypoint{{Fix: "WAVEY", Location: wavey}},
+				},
+				// Ten miles north of WAVEY heading east, so the 050 radial
+				// lies ahead of the aircraft and northeast of the fix.
+				FlightState: nav.FlightState{
+					Position:          math.Point2LL{wavey[0], wavey[1] + 10.0/60},
+					Heading:           90,
+					NmPerLongitude:    math.NMPerLongitudeAt(wavey),
+					MagneticVariation: 13,
+				},
+				Rand: rand.Make(),
+			},
+		}
+		return s, callsign
+	}
+
+	for _, tc := range []struct {
+		command      string
+		wantRadial   math.MagneticHeading
+		wantOutbound bool
+	}{
+		{command: "IWAVEY/050", wantRadial: 50},
+		{command: "IWAVEY/050O", wantRadial: 50, wantOutbound: true},
+	} {
+		t.Run(tc.command, func(t *testing.T) {
+			s, callsign := newSim()
+			intent, err := s.runOneControlCommand("TCW1", callsign, tc.command, 0)
+			if err != nil {
+				t.Fatalf("runOneControlCommand() returned error: %v", err)
+			}
+			navIntent, ok := intent.(speech.NavigationIntent)
+			if !ok {
+				t.Fatalf("runOneControlCommand() returned %T, want speech.NavigationIntent", intent)
+			}
+			if navIntent.Type != speech.NavInterceptRadial || navIntent.Fix != "WAVEY" ||
+				navIntent.Radial != tc.wantRadial || navIntent.Outbound != tc.wantOutbound {
+				t.Errorf("got %+v, want intercept of the WAVEY %v radial, outbound %v",
+					navIntent, tc.wantRadial, tc.wantOutbound)
+			}
+			if dh := s.Aircraft[callsign].Nav.DeferredNavHeading; dh == nil || len(dh.Heading.Maneuvers) == 0 {
+				t.Error("no maneuvers were queued for the intercept")
+			}
+		})
+	}
+}
+
+func TestRunOneControlCommandAtFixClearedStraightInApproach(t *testing.T) {
+	lg := log.New(true, "error", t.TempDir())
+
+	appr := &av.Approach{
+		FullName: "RNAV Runway 24",
+		Waypoints: []av.WaypointArray{
+			{
+				{Fix: "MATTY"},
+			},
+		},
+	}
+
+	callsign := av.ADSBCallsign("TEST123")
+	s := NewTestSim(lg)
+	s.State.CurrentConsolidation["TCW1"] = &TCPConsolidation{PrimaryTCP: "1A"}
+	s.Aircraft[callsign] = &Aircraft{
+		ADSBCallsign:        callsign,
+		ControllerFrequency: "1A",
+		Nav: nav.Nav{
+			Instructions: nav.Instructions{
+				Waypoints: []av.Waypoint{
+					{Fix: "MATTY"},
+				},
+				Approach: nav.Approach{
+					Assigned:   appr,
+					AssignedId: "RG24",
+				},
+			},
+		},
+	}
+
+	intent, err := s.runOneControlCommand("TCW1", callsign, "AMATTY/CSIRG24", 0)
+	if err != nil {
+		t.Fatalf("runOneControlCommand() returned error: %v", err)
+	}
+
+	approachIntent, ok := intent.(speech.ApproachIntent)
+	if !ok {
+		t.Fatalf("runOneControlCommand() returned %T, want speech.ApproachIntent", intent)
+	}
+	if approachIntent.Type != speech.ApproachAtFixCleared {
+		t.Fatalf("runOneControlCommand() intent type = %v, want %v", approachIntent.Type, speech.ApproachAtFixCleared)
+	}
+	if !approachIntent.StraightIn {
+		t.Fatal("runOneControlCommand() did not preserve straight-in clearance")
+	}
+	if approachIntent.Fix != "MATTY" {
+		t.Fatalf("runOneControlCommand() fix = %q, want %q", approachIntent.Fix, "MATTY")
+	}
+	if s.Aircraft[callsign].Nav.Approach.AtFixClearedRoute == nil {
+		t.Fatal("AtFixClearedRoute was not populated")
+	}
+}
+
+// An approach whose scenario name reads as an expedite command ("D26" at
+// KLNS) is still expected as an approach; without such an approach the
+// command is the expedite.
+func TestRunOneControlCommandExpectApproachNamedLikeExpedite(t *testing.T) {
+	lg := log.New(true, "error", t.TempDir())
+	callsign := av.ADSBCallsign("TEST123")
+	for _, tc := range []struct {
+		name       string
+		approaches map[string]*av.Approach
+		expect     bool
+	}{
+		{"approach D26", map[string]*av.Approach{"D26": {FullName: "VOR DME Runway 26", Type: av.VORApproach, Runway: "26",
+			Waypoints: []av.WaypointArray{{{Fix: "AVOCI"}}}}}, true},
+		{"no such approach", nil, false},
+	} {
+		s := NewTestSim(lg)
+		s.State.CurrentConsolidation["TCW1"] = &TCPConsolidation{PrimaryTCP: "1A"}
+		s.State.Airports["KLNS"] = &av.Airport{Approaches: tc.approaches}
+		s.Aircraft[callsign] = &Aircraft{
+			ADSBCallsign:        callsign,
+			ControllerFrequency: "1A",
+			ArrivalAirport:      "KLNS",
+			Nav: nav.Nav{
+				Instructions: nav.Instructions{
+					Waypoints: []av.Waypoint{{Fix: "AVOCI"}},
+				},
+				FlightState: nav.FlightState{Altitude: 8000},
+			},
+		}
+
+		intent, err := s.runOneControlCommand("TCW1", callsign, "ED26", 0)
+		if err != nil {
+			t.Fatalf("%s: runOneControlCommand() returned error: %v", tc.name, err)
+		}
+		approachIntent, ok := intent.(speech.ApproachIntent)
+		if ok != tc.expect {
+			t.Fatalf("%s: runOneControlCommand() returned %T (%v), expected an approach intent: %v", tc.name, intent, intent, tc.expect)
+		}
+		if ok && (approachIntent.Type != speech.ApproachExpect || s.Aircraft[callsign].Nav.Approach.AssignedId != "D26") {
+			t.Errorf("%s: intent %v, assigned approach %q", tc.name, approachIntent, s.Aircraft[callsign].Nav.Approach.AssignedId)
+		}
+	}
+}
+
+func TestRunOneControlCommandJoin(t *testing.T) {
+	lg := log.New(true, "error", t.TempDir())
+
+	fixes := make(map[string]math.Point2LL)
+	for _, id := range []string{"CYN", "WHITE", "DIXIE", "MOVFA"} {
+		p, ok := db.DB.LookupWaypoint(id)
+		if !ok {
+			t.Fatalf("%s not found", id)
+		}
+		fixes[id] = p
+	}
+
+	// Ten miles to the left of the V1 leg from WHITE to DIXIE, heading to
+	// cross it partway along.
+	const magneticVariation = 13
+	nmPerLong := math.NMPerLongitudeAt(fixes["WHITE"])
+	white, dixie := math.LL2NM(fixes["WHITE"], nmPerLong), math.LL2NM(fixes["DIXIE"], nmPerLong)
+	leg := math.Normalize2f(math.Sub2f(dixie, white))
+	pos := math.NM2LL(math.Add2f(math.Lerp2f(0.5, white, dixie), math.Scale2f([2]float32{-leg[1], leg[0]}, 10)), nmPerLong)
+	headingTo := func(t float32) int {
+		target := math.NM2LL(math.Lerp2f(t, white, dixie), nmPerLong)
+		return int(math.TrueToMagnetic(math.Heading2LL(pos, target), magneticVariation))
+	}
+
+	newSim := func(sid, star string, onSTAR bool) (*Sim, av.ADSBCallsign) {
+		callsign := av.ADSBCallsign("TEST123")
+		s := NewTestSim(lg)
+		s.State.CurrentConsolidation["TCW1"] = &TCPConsolidation{PrimaryTCP: "1A"}
+
+		var wps []av.Waypoint
+		for _, id := range []string{"CYN", "WHITE", "DIXIE", "MOVFA"} {
+			wp := av.Waypoint{Fix: id, Location: fixes[id]}
+			wp.SetOnSTAR(onSTAR)
+			wps = append(wps, wp)
+		}
+		hdg := math.MagneticHeading(headingTo(0.75))
+		s.Aircraft[callsign] = &Aircraft{
+			ADSBCallsign:        callsign,
+			ControllerFrequency: "1A",
+			SID:                 sid,
+			STAR:                star,
+			Nav: nav.Nav{
+				Instructions: nav.Instructions{
+					Heading:   nav.Heading{Assigned: &hdg},
+					Waypoints: wps,
+				},
+				FlightState: nav.FlightState{
+					Position:          pos,
+					Heading:           hdg,
+					NmPerLongitude:    nmPerLong,
+					MagneticVariation: magneticVariation,
+				},
+				Rand: rand.Make(),
+			},
+		}
+		return s, callsign
+	}
+
+	run := func(t *testing.T, s *Sim, callsign av.ADSBCallsign, command string) speech.CommandIntent {
+		t.Helper()
+		intent, err := s.runOneControlCommand("TCW1", callsign, command, 0)
+		if err != nil {
+			t.Fatalf("%s: runOneControlCommand() returned error: %v", command, err)
+		}
+		return intent
+	}
+	wantNavigation := func(t *testing.T, intent speech.CommandIntent, want speech.NavigationIntent) {
+		t.Helper()
+		if got, ok := intent.(speech.NavigationIntent); !ok || got != want {
+			t.Errorf("got %+v, want %+v", intent, want)
+		}
+	}
+	wantUnable := func(t *testing.T, intent speech.CommandIntent) {
+		t.Helper()
+		if _, ok := intent.(speech.UnableIntent); !ok {
+			t.Errorf("got %+v, want an unable response", intent)
+		}
+	}
+
+	t.Run("JV1", func(t *testing.T) {
+		s, callsign := newSim("", "", false)
+		wantNavigation(t, run(t, s, callsign, "JV1"), speech.NavigationIntent{Type: speech.NavJoinAirway, Airway: "V1"})
+		if dh := s.Aircraft[callsign].Nav.DeferredNavHeading; dh == nil || len(dh.Heading.Maneuvers) == 0 || dh.Heading.Join == nil {
+			t.Error("no maneuvers were queued for the join")
+		}
+
+		// A new heading to make the same join.
+		command := fmt.Sprintf("H%03d/J", headingTo(0.9))
+		intent := run(t, s, callsign, command)
+		hi, ok := intent.(speech.HeadingIntent)
+		if !ok || hi.Join == nil || hi.Join.Type != speech.NavJoinAirway || hi.Join.Airway != "V1" {
+			t.Errorf("%s: got %+v, want a heading to join V1", command, intent)
 		}
 	})
-
-	t.Run("pending tower switch", func(t *testing.T) {
-		s, ac := newSim(t)
-		ac.Nav.Approach.Cleared = true
-		s.FutureFrequencyChanges = []FutureFrequencyChange{{ADSBCallsign: ac.ADSBCallsign}}
-		run(t, s, ac, "GOA")
-		if len(s.FutureFrequencyChanges) > 0 {
-			t.Error("the pilot will still switch to tower")
+	t.Run("J", func(t *testing.T) {
+		s, callsign := newSim("", "", false)
+		if _, err := s.runOneControlCommand("TCW1", callsign, "J", 0); err != ErrInvalidCommandSyntax {
+			t.Errorf("J: got error %v, want %v", err, ErrInvalidCommandSyntax)
 		}
 	})
-
-	t.Run("undone", func(t *testing.T) {
-		s, ac := newSim(t)
-		ac.Nav.Approach.Cleared = true
-		run(t, s, ac, "GOA")
-		run(t, s, ac, "ROLLBACK")
-		if ac.WentAround || !ac.Nav.Approach.Cleared {
-			t.Error("the go-around was not undone")
-		}
+	t.Run("RSTAR", func(t *testing.T) {
+		s, callsign := newSim("", "CAMRN4", true)
+		wantNavigation(t, run(t, s, callsign, "RSTAR"), speech.NavigationIntent{Type: speech.NavResumeSTAR, Procedure: "CAMRN4"})
+	})
+	t.Run("RSID without a SID", func(t *testing.T) {
+		s, callsign := newSim("", "CAMRN4", true)
+		wantUnable(t, run(t, s, callsign, "RSID"))
+	})
+	t.Run("heading to join without a join", func(t *testing.T) {
+		s, callsign := newSim("", "", false)
+		wantUnable(t, run(t, s, callsign, "R120/J"))
 	})
 }

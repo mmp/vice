@@ -5,7 +5,6 @@
 package crc
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -15,7 +14,6 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/videomaps"
 	"golang.org/x/sync/errgroup"
@@ -128,49 +126,6 @@ func (c *converter) videoMapPath(id string) string {
 	return filepath.Join(c.crcDir, videoMapSubdir, c.artccID, id+".geojson")
 }
 
-// loadedSource is one parsed .geojson with its three sentinel defaults
-// extracted and the non-sentinel features retained for downstream
-// processing.
-type loadedSource struct {
-	path           string
-	lineDefaults   geoJSONProperties
-	symbolDefaults geoJSONProperties
-	textDefaults   geoJSONProperties
-	features       []geoJSONFeature
-}
-
-// loadGeoJSON reads one .geojson and partitions the three sentinel
-// defaults features out of the regular feature list.
-func loadGeoJSON(path string) (loadedSource, error) {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return loadedSource{}, err
-	}
-	data = bytes.TrimPrefix(data, []byte{0xEF, 0xBB, 0xBF}) // UTF-8 BOM borkage
-	var gj geoJSON
-	if err := json.Unmarshal(data, &gj); err != nil {
-		return loadedSource{}, fmt.Errorf("decode %s: %w", path, err)
-	}
-	src := loadedSource{path: path}
-	for i := range gj.Features {
-		if p := gj.Features[i].Properties; p == nil {
-			src.features = append(src.features, gj.Features[i])
-		} else {
-			switch {
-			case p.IsLineDefaults:
-				src.lineDefaults = *p
-			case p.IsSymbolDefaults:
-				src.symbolDefaults = *p
-			case p.IsTextDefaults:
-				src.textDefaults = *p
-			default:
-				src.features = append(src.features, gj.Features[i])
-			}
-		}
-	}
-	return src, nil
-}
-
 // featureSink is the trio of slices that both STARS VideoMap and
 // ERAMMap expose; appendFeatures pushes into them via the pointers.
 type featureSink struct {
@@ -262,132 +217,4 @@ func (c *converter) warnUnknownStyle(path, style string) {
 	}
 	c.warnedStyles[key] = struct{}{}
 	c.reportf("  WARN: %s: unknown symbol style %q (using VOR)", path, style)
-}
-
-func mergeDefaults(feat *geoJSONProperties, def *geoJSONProperties) geoJSONProperties {
-	var eff geoJSONProperties
-	if feat != nil {
-		eff = *feat
-	}
-	if eff.BCG == 0 && def.BCG != 0 {
-		eff.BCG = def.BCG
-	}
-	if len(eff.Filters) == 0 && len(def.Filters) > 0 {
-		eff.Filters = append([]int(nil), def.Filters...)
-	}
-	if eff.Style == "" && def.Style != "" {
-		eff.Style = def.Style
-	}
-	if eff.Thickness == 0 && def.Thickness != 0 {
-		eff.Thickness = def.Thickness
-	}
-	if eff.Size == 0 && def.Size != 0 {
-		eff.Size = def.Size
-	}
-	if eff.XOffset == 0 && def.XOffset != 0 {
-		eff.XOffset = def.XOffset
-	}
-	if eff.YOffset == 0 && def.YOffset != 0 {
-		eff.YOffset = def.YOffset
-	}
-	if !eff.Underline && def.Underline {
-		eff.Underline = def.Underline
-	}
-	if !eff.Opaque && def.Opaque {
-		eff.Opaque = def.Opaque
-	}
-	return eff
-}
-
-func decodePoint(raw json.RawMessage) (math.Point2LL, bool) {
-	var coords [2]float32
-	if err := json.Unmarshal(raw, &coords); err != nil {
-		return math.Point2LL{}, false
-	}
-	return math.Point2LL{coords[0], coords[1]}, true
-}
-
-func decodePolylines(geomType string, raw json.RawMessage) [][]math.Point2LL {
-	switch geomType {
-	case "LineString":
-		var pts [][2]float32
-		if err := json.Unmarshal(raw, &pts); err != nil {
-			return nil
-		}
-		line := util.MapSlice(pts, func(p [2]float32) math.Point2LL { return p })
-		return [][]math.Point2LL{line}
-	case "MultiLineString":
-		var lines [][][2]float32
-		if err := json.Unmarshal(raw, &lines); err != nil {
-			return nil
-		}
-		out := make([][]math.Point2LL, 0, len(lines))
-		for _, pts := range lines {
-			line := util.MapSlice(pts, func(p [2]float32) math.Point2LL { return p })
-			out = append(out, line)
-		}
-		return out
-	}
-	return nil
-}
-
-// parseLineStyle accepts CRC's case-inconsistent line-style strings
-// ("Solid", "solid", "ShortDashed", "LongDashShortDash", …). Unknown
-// strings fall back to LineStyleSolid.
-func parseLineStyle(s string) videomaps.LineStyle {
-	switch strings.ToLower(strings.ReplaceAll(s, "_", "")) {
-	case "shortdashed", "shortdash", "dashed":
-		return videomaps.LineStyleShortDashed
-	case "longdashed", "longdash":
-		return videomaps.LineStyleLongDashed
-	case "longdashshortdash", "longshortdash":
-		return videomaps.LineStyleLongDashShortDash
-	default:
-		return videomaps.LineStyleSolid
-	}
-}
-
-// parseSymbolStyle accepts CRC's case-inconsistent symbol-style strings
-// ("Vor", "vor", "OtherWaypoints", "Ndb", …). Returns ok=false for
-// unrecognized styles; callers may log and fall back to a default.
-func parseSymbolStyle(s string) (videomaps.SymbolStyle, bool) {
-	switch strings.ToLower(strings.ReplaceAll(s, "_", "")) {
-	case "vor":
-		return videomaps.SymbolStyleVOR, true
-	case "ndb":
-		return videomaps.SymbolStyleNDB, true
-	case "tacan":
-		return videomaps.SymbolStyleTACAN, true
-	case "vortacan":
-		return videomaps.SymbolStyleVOR_TACAN, true
-	case "dme":
-		return videomaps.SymbolStyleDME, true
-	case "rnav":
-		return videomaps.SymbolStyleRNAV, true
-	case "rnavonlywaypoint", "rnavonlywp":
-		return videomaps.SymbolStyleRNAVOnlyWaypoint, true
-	case "airport":
-		return videomaps.SymbolStyleAirport, true
-	case "satelliteairport", "satelliteaiport": // CRC has a misspelled variant in the wild
-		return videomaps.SymbolStyleSatelliteAirport, true
-	case "emergencyairport":
-		return videomaps.SymbolStyleEmergencyAirport, true
-	case "heliport":
-		return videomaps.SymbolStyleHeliport, true
-	case "otherwaypoints", "otherwaypoint", "waypoint":
-		return videomaps.SymbolStyleOtherWaypoints, true
-	case "airwayintersections", "airwayintersection":
-		return videomaps.SymbolStyleAirwayIntersections, true
-	case "iaf":
-		return videomaps.SymbolStyleIAF, true
-	case "obstruction1", "obstruction":
-		return videomaps.SymbolStyleObstruction1, true
-	case "obstruction2":
-		return videomaps.SymbolStyleObstruction2, true
-	case "nuclear":
-		return videomaps.SymbolStyleNuclear, true
-	case "radar":
-		return videomaps.SymbolStyleRadar, true
-	}
-	return 0, false
 }

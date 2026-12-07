@@ -7,6 +7,7 @@ package stars
 import (
 	_ "embed"
 	"fmt"
+	"maps"
 	gomath "math"
 	"slices"
 	"strconv"
@@ -15,6 +16,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/client"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/renderer"
 	"github.com/mmp/vice/scope"
@@ -701,6 +703,32 @@ func (sp *Scope) drawWind(ctx *scope.Context, transforms scope.Transformations, 
 	txtd.GenerateCommands(cb)
 }
 
+// minWindDrawAltitudeIndex is the lowest wind-grid altitude worth drawing:
+// the first at or above the lowest of the scenario's airports, since nothing
+// below the ground is of any use.
+func (sp *Scope) minWindDrawAltitudeIndex(ctx *scope.Context) int {
+	if sp.atmosGrid == nil {
+		return 0
+	}
+	var elevations []int
+	for icao := range ctx.Client.State.Airports {
+		if ap, ok := db.DB.Airports[icao]; ok {
+			elevations = append(elevations, ap.Elevation)
+		}
+	}
+	if len(elevations) == 0 {
+		return 0
+	}
+	elev := slices.Min(elevations)
+
+	for i := range sp.atmosGrid.Res[2] - 1 {
+		if sp.atmosGrid.AltitudeForIndex(i) >= float32(elev) {
+			return i
+		}
+	}
+	return 0
+}
+
 type RangeBearingLine struct {
 	P [2]struct {
 		// If callsign is given, use that aircraft's position;
@@ -777,4 +805,88 @@ func (sp *Scope) displaySignificantPointInfo(p0, p1 math.Point2LL, magneticVaria
 	}
 
 	return CommandStatus{Output: str.String()}
+}
+
+func (sp *Scope) makeSignificantPoints(ss client.SimState) {
+	sp.significantPoints = maps.Clone(ss.FacilityAdaptation.SignificantPoints)
+	sp.significantPointsSlice = nil
+	for _, pt := range sp.significantPoints {
+		sp.significantPointsSlice = append(sp.significantPointsSlice, pt)
+	}
+
+	tryAdd := func(name string, desc string, loc math.Point2LL) {
+		if _, ok := sp.significantPoints[name]; ok {
+			return
+		}
+
+		pt := sim.SignificantPoint{
+			Name:        name,
+			Description: desc,
+			Location:    av.ScenarioPoint2LL{Point2LL: loc},
+		}
+		sp.significantPoints[name] = pt
+		sp.significantPointsSlice = append(sp.significantPointsSlice, pt)
+	}
+
+	// Adapted fix-pair airports carry their own name, location, and
+	// abbreviation; add them ahead of the database airports below so the
+	// adaptation wins.
+	for id, ap := range ss.FacilityAdaptation.Airports {
+		if _, ok := sp.significantPoints[id]; ok {
+			continue
+		}
+		pt := sim.SignificantPoint{
+			Name:         id,
+			Abbreviation: ap.Abbreviation,
+			Description:  ap.Name,
+			Location:     ap.Location,
+		}
+		sp.significantPoints[id] = pt
+		sp.significantPointsSlice = append(sp.significantPointsSlice, pt)
+	}
+
+	// All airports within 250nm
+	center := ss.GetInitialCenter()
+	for name, ap := range db.DB.Airports {
+		if math.NMDistance2LL(ap.Location, center) < 250 {
+			id := db.AirportDisplayId(name)
+			tryAdd(id, id+" AIRPORT", ap.Location)
+
+			for _, rwy := range ap.Runways {
+				// e.g. JFK22LT -> JFK RWY 22L THRESHOLD
+				tryAdd(id+rwy.Id+"T", id+" RWY "+rwy.Id+" THRESHOLD", rwy.Threshold)
+			}
+		}
+	}
+
+	for name, nav := range db.DB.Navaids {
+		if math.NMDistance2LL(nav.Location, center) < 250 {
+			tryAdd(name, name+" "+nav.Type, nav.Location)
+		}
+	}
+
+	for name, fix := range db.DB.Fixes {
+		if math.NMDistance2LL(fix.Location, center) < 250 {
+			// FIXME: should be INTERSECTION not WAYPOINT potentially
+			tryAdd(name, name+" WAYPOINT", fix.Location)
+		}
+	}
+
+	// Flight plans carry the 3-character fix id of an adapted significant
+	// point: its short name, or the first three characters of its name when no
+	// short name is adapted. Alias the points by that id so lookups by
+	// flight-plan fix resolve.
+	fa := &ss.FacilityAdaptation
+	for _, name := range slices.Sorted(maps.Keys(fa.SignificantPoints)) {
+		if id := fa.FixPairFixID(name); id != name {
+			if _, ok := sp.significantPoints[id]; !ok {
+				sp.significantPoints[id] = fa.SignificantPoints[name]
+			}
+		}
+	}
+
+	// Sort the slice
+	slices.SortFunc(sp.significantPointsSlice, func(a, b sim.SignificantPoint) int {
+		return strings.Compare(a.Name, b.Name)
+	})
 }

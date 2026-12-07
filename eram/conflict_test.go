@@ -442,3 +442,106 @@ func TestGroupSupInputBox(t *testing.T) {
 		t.Errorf("after Enter: popup %v, groups %+v; want the menu closed and a group", h.ep.popup, h.ep.SuppressionGroups)
 	}
 }
+
+func TestConflictAlertsWithStaggeredArrivals(t *testing.T) {
+	for _, tc := range []struct {
+		name         string
+		separation   float32
+		leaderFirst  bool
+		wantConflict bool
+	}{
+		{name: "no false conflict", separation: 5.5, leaderFirst: true},
+		{name: "no missed conflict", separation: 4.5, wantConflict: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := makeTrackTestHarness()
+			h.ctx.NmPerLongitude = 60
+			h.ctx.Client.State.Controllers = map[sim.ControlPosition]*av.Controller{"1A": {}}
+			makeTrack := func(callsign av.ADSBCallsign) *sim.Track {
+				return &sim.Track{
+					RadarTrack: av.RadarTrack{ADSBCallsign: callsign, Mode: av.TransponderModeAltitude,
+						TransponderAltitude: 30000, Groundspeed: 480},
+					FlightPlan: &sim.FlightPlan{ACID: sim.ACID(callsign), AssignedAltitude: 30000,
+						TrackingController: "1A"},
+				}
+			}
+			leader, follower := makeTrack("AAL1"), makeTrack("DAL2")
+			first, second := follower, leader
+			if tc.leaderFirst {
+				first, second = leader, follower
+			}
+			h.addTrack(first)
+			for seconds := 0; seconds <= 48; seconds++ {
+				// Level aircraft fly north at 480 knots with constant separation.
+				latitude := float32(40) + float32(seconds)*480/3600/60
+				follower.Location = math.Point2LL{-73, latitude}
+				leader.Location = math.Point2LL{-73, latitude + tc.separation/60}
+				if seconds == 10 {
+					h.addTrack(second)
+				}
+				h.frame(time.Duration(seconds) * time.Second)
+				h.ep.updateConflictAlerts(h.ctx, h.ep.visibleTracks)
+				// The new target is sampled at 12s and 24s, so both targets
+				// have radar history by the detection pass at 25s.
+				if seconds >= 25 && (len(h.ep.caPairs) != 0) != tc.wantConflict {
+					t.Errorf("at %ds: conflict = %v, want %v", seconds, h.ep.caPairs, tc.wantConflict)
+				}
+			}
+		})
+	}
+}
+
+// headOnConflict flies two tracks toward each other at FL300 and 480
+// knots, starting 40 nm apart, after configure sets them up, and reports
+// whether conflict alert has flagged them once both have radar history.
+// Flying straight, they would meet 150 seconds in.
+func headOnConflict(configure func(northbound, southbound *sim.Track)) bool {
+	h := makeTrackTestHarness()
+	h.ctx.NmPerLongitude = 60
+	h.ctx.Client.State.Controllers = map[sim.ControlPosition]*av.Controller{"1A": {}}
+	makeTrack := func(callsign av.ADSBCallsign) *sim.Track {
+		return &sim.Track{
+			RadarTrack: av.RadarTrack{ADSBCallsign: callsign, Mode: av.TransponderModeAltitude,
+				TransponderAltitude: 30000, Groundspeed: 480},
+			FlightPlan: &sim.FlightPlan{ACID: sim.ACID(callsign), AssignedAltitude: 30000,
+				TrackingController: "1A"},
+		}
+	}
+	northbound, southbound := makeTrack("AAL1"), makeTrack("DAL2")
+	configure(northbound, southbound)
+	h.addTrack(northbound)
+	h.addTrack(southbound)
+
+	for seconds := 0; seconds <= 25; seconds++ {
+		flown := float32(seconds) * 480 / 3600 / 60 // degrees of latitude
+		northbound.Location = math.Point2LL{-73, 40 + flown}
+		southbound.Location = math.Point2LL{-73, 40 + 40.0/60 - flown}
+		h.frame(time.Duration(seconds) * time.Second)
+		h.ep.updateConflictAlerts(h.ctx, h.ep.visibleTracks)
+	}
+	return len(h.ep.caPairs) != 0
+}
+
+func TestConflictAlertsFollowRoutes(t *testing.T) {
+	// The northbound aircraft's route turns east 10 nm ahead; the two then
+	// come no closer than 14 nm.
+	turnEast := []math.Point2LL{{-73, 40 + 10.0/60}, {-73 + 30.0/60, 40 + 10.0/60}}
+	if !headOnConflict(func(n, s *sim.Track) {}) {
+		t.Error("head-on tracks: want conflict")
+	}
+	if headOnConflict(func(n, s *sim.Track) { n.Route = turnEast }) {
+		t.Error("route turns away before they meet: want no conflict")
+	}
+	if !headOnConflict(func(n, s *sim.Track) { n.Route, n.AssignedHeading = turnEast, 360 }) {
+		t.Error("on an assigned heading rather than its route: want conflict")
+	}
+}
+
+func TestConflictAlertsSkipVirtualPairs(t *testing.T) {
+	if headOnConflict(func(n, s *sim.Track) { n.VirtuallyControlled, s.VirtuallyControlled = true, true }) {
+		t.Error("both tracks worked by virtual controllers: want no conflict")
+	}
+	if !headOnConflict(func(n, s *sim.Track) { n.VirtuallyControlled = true }) {
+		t.Error("one track worked by a human: want conflict")
+	}
+}

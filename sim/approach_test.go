@@ -1,0 +1,247 @@
+// sim/approach_test.go
+// Copyright(c) vice contributors, licensed under the GNU Public License, Version 3.
+// SPDX: GPL-3.0-only
+
+package sim
+
+import (
+	"fmt"
+	"maps"
+	"strings"
+	"testing"
+	"time"
+
+	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
+	"github.com/mmp/vice/speech"
+	"github.com/mmp/vice/wx"
+)
+
+// TestClearanceLeftToExpectedApproach checks the clearances that leave the
+// approach or its runway to the one the aircraft expects.
+func TestClearanceLeftToExpectedApproach(t *testing.T) {
+	run := func(s *Sim, callsign av.ADSBCallsign, command string) *Aircraft {
+		s.RunControlCommands(E2ETCW(), callsign, command, 0, 0, "", false)
+		return s.Aircraft[callsign]
+	}
+
+	for command, cleared := range map[string]bool{"CRWY22L": true, "CSIRWY22L": true, "CRWY4R": false, "AROSLY/CRWY4R": false} {
+		s, callsign := newCommandTestSim(t)
+		if ac := run(s, callsign, command); ac.Nav.Approach.EffectivelyCleared() != cleared {
+			t.Errorf("%s: cleared %v for the expected ILS 22L, want %v", command, !cleared, cleared)
+		}
+	}
+
+	t.Run("CVA with no expected approach", func(t *testing.T) {
+		s, callsign := newCommandTestSim(t)
+		ac := s.Aircraft[callsign]
+		ac.Nav.Approach = nav.Approach{}
+		ac.FieldInSight = true
+		if run(s, callsign, "CVA"); ac.Nav.Approach.Cleared {
+			t.Errorf("CVA with no runway to take was not refused")
+		}
+	})
+
+	// CVA is the visual to the expected approach's runway, and C for an
+	// expected visual is the clearance for that visual.
+	for _, fieldInSight := range []bool{false, true} {
+		readback := func(expect, command string) string {
+			s, callsign := newCommandTestSim(t)
+			s.Aircraft[callsign].FieldInSight = fieldInSight
+			if expect != "" {
+				run(s, callsign, expect)
+			}
+			return s.RunControlCommands(E2ETCW(), callsign, command, 0, 0, "", false).ReadbackSpokenText
+		}
+		if cva, want := readback("", "CVA"), readback("", "CVA22L"); cva != want {
+			t.Errorf("field in sight %v: CVA reads back %q, CVA22L %q", fieldInSight, cva, want)
+		}
+		if c, want := readback("EVA22L", "C"), readback("EVA22L", "CVA22L"); c != want {
+			t.Errorf("field in sight %v: C reads back %q, CVA22L %q", fieldInSight, c, want)
+		}
+	}
+}
+
+// TestClearanceHoldShort checks that a clearance with a hold-short runway
+// passes the runway on to the pilot.
+func TestClearanceHoldShort(t *testing.T) {
+	for _, command := range []string{"CI22L/LAHSO4R", "C/LAHSO4R", "CRWY22L/LAHSO4R"} {
+		s, callsign := newCommandTestSim(t)
+		approach, straightIn, ok := s.parseApproachClearance(command)
+		if !ok {
+			t.Fatalf("%s is not a clearance", command)
+		}
+		intent, err := s.ClearedApproach(E2ETCW(), callsign, approach, straightIn, 0)
+		if err != nil {
+			t.Fatalf("%s: %v", command, err)
+		}
+		if ci, ok := intent.(speech.ClearedApproachIntent); !ok || ci.LAHSORunway != "4R" {
+			t.Errorf("%s: got %#v, want a clearance holding short of 4R", command, intent)
+		}
+	}
+}
+
+// TestClearanceWithoutExpect checks that an aircraft told to expect no
+// approach takes a clearance for one that its route leads onto, and only
+// that.
+func TestClearanceWithoutExpect(t *testing.T) {
+	tests := []struct {
+		name     string
+		command  string
+		heading  bool
+		accepted bool
+	}{
+		{"route leads onto the approach", "CI22L", false, true},
+		{"straight in", "CSII22L", false, true},
+		{"at a fix of the approach", "AROSLY/CI22L", false, true},
+		{"at a fix off the approach", "AWAVEY/CI22L", false, false},
+		{"on a heading", "CI22L", true, false},
+		{"no approach named", "C", false, true},
+		{"no approach named, on a heading", "C", true, false},
+		{"runway named", "CRWY22L", false, true},
+		{"runway with no approach the route leads onto", "CRWY4R", false, false},
+		{"at a fix with no approach named", "AROSLY/C", false, true},
+		{"at a fix with the runway named", "AROSLY/CRWY22L", false, true},
+		{"at a fix off the approach with no approach named", "AWAVEY/C", false, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			s, callsign := newCommandTestSim(t)
+			ac := s.Aircraft[callsign]
+			ac.Nav.Approach = nav.Approach{}
+			if tt.heading {
+				hdg := math.MagneticHeading(270)
+				ac.Nav.Heading = nav.Heading{Assigned: &hdg}
+			}
+			s.RunControlCommands(E2ETCW(), callsign, tt.command, 0, 0, "", false)
+			if accepted := ac.Nav.Approach.EffectivelyCleared(); accepted != tt.accepted {
+				t.Errorf("%s: cleared %v, want %v", tt.command, accepted, tt.accepted)
+			}
+			if !tt.accepted && ac.Nav.Approach.Assigned != nil {
+				t.Errorf("%s: refused clearance left the aircraft expecting %s", tt.command, ac.Nav.Approach.AssignedId)
+			}
+		})
+	}
+}
+
+// TestReportEstablished checks that a pilot told to report established says
+// so once they are, and that one not cleared for an approach says so.
+func TestReportEstablished(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	res := s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
+	if got := strings.ToLower(res.ReadbackSpokenText); !strings.Contains(got, "not cleared") {
+		t.Errorf("read back %q, want that the aircraft is not cleared for an approach", got)
+	}
+
+	ac.Nav.Approach.Cleared = true
+	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
+	if !ac.ReportEstablished {
+		t.Fatal("not waiting to report established")
+	}
+	s.checkReportEstablished(ac)
+	if len(s.PendingContacts) != 0 && len(s.PendingContacts[TCP(ac.ControllerFrequency)]) != 0 {
+		t.Error("reported established before the aircraft was")
+	}
+
+	ac.Nav.Approach.InterceptState = nav.OnApproachCourse
+	s.checkReportEstablished(ac)
+	s.State.SimTime = s.State.SimTime.Add(time.Second)
+	pt := s.NextPilotTransmission(E2ETCW())
+	if pt == nil || !strings.Contains(strings.ToLower(pt.Written), "established") {
+		t.Fatalf("next call %+v, want the report of being established", pt)
+	}
+	if ac.ReportEstablished {
+		t.Error("still waiting to report established after the report")
+	}
+}
+
+// queueEstablishedReport has the pilot of the command test sim's aircraft,
+// cleared for the approach and told to report established, become
+// established and wait to say so.
+func queueEstablishedReport(t *testing.T) (*Sim, *Aircraft) {
+	t.Helper()
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.Nav.Approach.Cleared = true
+	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
+	ac.Nav.Approach.InterceptState = nav.OnApproachCourse
+	s.checkReportEstablished(ac)
+	s.State.SimTime = s.State.SimTime.Add(time.Second)
+	if s.NextPilotTransmission(E2ETCW()) == nil {
+		t.Fatal("no report of being established waiting")
+	}
+	return s, ac
+}
+
+// TestEstablishedReportDroppedOffApproach checks that a pilot waiting to
+// report established says nothing once an instruction takes the aircraft
+// off the approach.
+func TestEstablishedReportDroppedOffApproach(t *testing.T) {
+	for _, cmd := range []string{"CAC", "H270", "A40", "DWAVEY", "RST"} {
+		s, ac := queueEstablishedReport(t)
+		if res := s.RunControlCommands(E2ETCW(), ac.ADSBCallsign, cmd, 0, 0, "", false); res.Error != nil {
+			t.Fatalf("%s: %v", cmd, res.Error)
+		}
+		if pt := s.NextPilotTransmission(E2ETCW()); pt != nil {
+			t.Errorf("%s: pilot still says %q", cmd, pt.Written)
+		}
+	}
+}
+
+// TestReportEstablishedEndsWithFrequencyChange checks that a pilot asked to
+// report established does not report to the next controller.
+func TestReportEstablishedEndsWithFrequencyChange(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.Nav.Approach.Cleared = true
+	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
+	s.setControllerFrequency(ac, "3C")
+	ac.Nav.Approach.InterceptState = nav.OnApproachCourse
+	s.checkReportEstablished(ac)
+	if len(s.PendingContacts["3C"]) != 0 {
+		t.Errorf("reported established to the next controller: %+v", s.PendingContacts["3C"])
+	}
+}
+
+// TestSayApproachRequest checks that a pilot asks for an approach to a runway
+// in use, the same one each time, mostly an ILS or a visual, and a visual only
+// when the weather allows one.
+func TestSayApproachRequest(t *testing.T) {
+	s, _ := newCommandTestSim(t)
+	ap := s.State.Airports["KJFK"]
+	maps.Copy(ap.Approaches, map[string]*av.Approach{
+		"R22L": {Type: av.RNAVApproach, Runway: "22L", FullName: "RNAV Runway 22L"},
+		"V22L": {Type: av.VORApproach, Runway: "22L", FullName: "VOR Runway 22L"},
+		"I4R":  {Type: av.ILSApproach, Runway: "4R", FullName: "ILS Runway 4R"},
+	})
+	s.State.ArrivalRunways = []ArrivalRunway{{Airport: "KJFK", Runway: "22L"}}
+
+	requests := func() map[string]int {
+		counts := make(map[string]int)
+		for i := range 300 {
+			ac := MakeTestAircraft(av.ADSBCallsign(fmt.Sprintf("AAL%d", i)), "22L")
+			if r := s.requestedApproach(ac); r != s.requestedApproach(ac) {
+				t.Fatalf("%s asked for %q, then for something else", ac.ADSBCallsign, r)
+			} else {
+				counts[r]++
+			}
+		}
+		return counts
+	}
+
+	counts := requests()
+	if counts["ILS Runway 4R"] > 0 || counts[""] > 0 {
+		t.Errorf("requests %v include an approach to a runway not in use", counts)
+	}
+	preferred := counts["ILS Runway 22L"] + counts["Visual Approach Runway 22L"]
+	if preferred < 2*counts["RNAV Runway 22L"] || counts["RNAV Runway 22L"] < counts["VOR Runway 22L"] {
+		t.Errorf("requests %v, want mostly the ILS or the visual, then the RNAV", counts)
+	}
+
+	s.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC004"}
+	if counts := requests(); counts["Visual Approach Runway 22L"] > 0 {
+		t.Errorf("requests %v include a visual in IMC", counts)
+	}
+}

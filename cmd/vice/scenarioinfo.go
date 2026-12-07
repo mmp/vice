@@ -261,3 +261,31 @@ func drawScenarioInfoWindow(mgr *client.ConnectionManager, config *Config, c *cl
 
 	return show
 }
+
+// drawScenarioBriefSection draws the scenario brief as a collapsing header section inside the
+// scenario info window.
+func drawScenarioBriefSection(mgr *client.ConnectionManager, config *Config, c *client.ControlClient,
+	p platform.Platform, lg *log.Logger) {
+	if c.State.ScenarioBrief == "" {
+		return
+	}
+
+	if !imgui.CollapsingHeaderBoolPtr(c.State.Facility+" Procedures", nil) {
+		return
+	}
+
+	imgui.Indent()
+
+	// Check for Control-R to reload the brief.
+	if imgui.IsKeyPressedBool(imgui.KeyR) && imgui.CurrentIO().KeyCtrl() {
+		if err := c.ReloadScenarioBrief(); err != nil {
+			lg.Errorf("Failed to reload scenario brief: %v", err)
+		} else {
+			ui.brief.Invalidate()
+		}
+	}
+
+	ui.brief.Draw(c.State.ScenarioBrief, p, config.UIFontSize, &c.State, c, lg)
+
+	imgui.Unindent()
+}

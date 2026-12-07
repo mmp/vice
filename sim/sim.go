@@ -675,3 +675,12 @@ func IsValidACID(acid string) bool {
 	}
 	return true
 }
+
+func (s *Sim) Facility() string {
+	return s.State.Facility
+}
+
+// GetTrafficCounts returns the current IFR and VFR traffic counts.
+func (s *Sim) GetTrafficCounts() (ifr, vfr int) {
+	return s.TotalIFR, s.TotalVFR
+}

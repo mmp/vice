@@ -6,6 +6,7 @@ package sim
 
 import (
 	"cmp"
+	"log/slog"
 	"slices"
 	"strings"
 	"time"
@@ -770,6 +771,17 @@ func (s *Sim) enqueueDepartureContact(ac *Aircraft, tcp TCP) {
 		ReportDepartureHeading: ac.ReportDepartureHeading,
 		HasQueuedEmergency:     ac.EmergencyState != nil && ac.EmergencyState.CurrentStage == -1,
 	})
+}
+
+func (s *Sim) contactDeparture(ac *Aircraft, fp *FlightPlan) {
+	tcp := fp.InboundHandoffController
+	s.lg.Debug("contacting departure controller", slog.String("tcp", string(tcp)))
+
+	// Mark as already contacted so we only send one contact message
+	ac.DepartureContactAltitude = -1
+
+	// Queue the contact (may be delayed due to radio activity)
+	s.enqueueDepartureContact(ac, tcp)
 }
 
 // enqueuePilotTransmission adds a pilot-initiated transmission to the pending queue.

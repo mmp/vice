@@ -6,13 +6,13 @@ package util
 
 import (
 	"cmp"
-	"encoding/json"
+	"errors"
 	"iter"
 	"maps"
 	"slices"
+	"strings"
+	"sync"
 	"time"
-
-	"github.com/iancoleman/orderedmap"
 )
 
 ///////////////////////////////////////////////////////////////////////////
@@ -60,98 +60,6 @@ func (t *TransientMap[K, V]) Get(key K) (V, bool) {
 // Delete deletes the item in the map with the given key, if present.
 func (t *TransientMap[K, V]) Delete(key K) {
 	delete(t.m, key)
-}
-
-///////////////////////////////////////////////////////////////////////////
-// OrderedMap
-
-type OrderedMap struct {
-	orderedmap.OrderedMap
-}
-
-func (o *OrderedMap) CheckJSON(json any) bool {
-	_, ok := json.(map[string]any)
-	return ok
-}
-
-///////////////////////////////////////////////////////////////////////////
-// SingleOrArray
-
-// SingleOrArray makes it possible to have an object in a JSON file that
-// may be initialized with either a single value or an array of values.  In
-// either case, the object's value is represented by a slice of the
-// underlying type.
-type SingleOrArray[V any] []V
-
-func (s *SingleOrArray[V]) UnmarshalJSON(b []byte) error {
-	if string(b) == "null" {
-		*s = nil
-		return nil
-	}
-
-	if n := len(b); n > 2 && b[0] == '[' && b[n-1] == ']' { // Array
-		var v []V
-		err := json.Unmarshal(b, &v)
-		if err != nil {
-			return err
-		}
-		*s = v
-		return nil
-	} else {
-		var v V
-		err := json.Unmarshal(b, &v)
-		if err != nil {
-			return err
-		}
-		*s = []V{v}
-		return nil
-	}
-}
-
-func (s *SingleOrArray[V]) CheckJSON(json any) bool {
-	return TypeCheckJSON[V](json) || TypeCheckJSON[[]V](json)
-}
-
-///////////////////////////////////////////////////////////////////////////
-// OneOf
-
-type OneOf[A, B any] struct {
-	A *A
-	B *B
-}
-
-func (o OneOf[A, B]) MarshalJSON() ([]byte, error) {
-	if o.A != nil {
-		return json.Marshal(*o.A)
-	} else if o.B != nil {
-		return json.Marshal(*o.B)
-	} else {
-		return []byte("null"), nil
-	}
-}
-
-func (o *OneOf[A, B]) UnmarshalJSON(j []byte) error {
-	o.A = nil
-	o.B = nil
-	if string(j) == "null" {
-		return nil
-	}
-
-	var a A
-	if err := json.Unmarshal(j, &a); err == nil {
-		o.A = &a
-		return nil
-	}
-	var b B
-	err := json.Unmarshal(j, &b)
-	if err == nil {
-		o.B = &b
-	}
-	return err
-}
-
-func (o OneOf[A, B]) CheckJSON(json any) bool {
-	return TypeCheckJSON[A](json) || TypeCheckJSON[B](json)
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -624,4 +532,57 @@ func (o Optional[T]) GetOr(v T) T {
 func (o *Optional[T]) Set(v T) {
 	o.IsSet = true
 	o.Value = v
+}
+
+// Given a map from strings to some type T where the keys are assumed to be
+// of the form "foo,bar,bat", return a new map where each comma-delineated
+// string in the keys has its own entry in the returned map.  Returns an
+// error if a key is repeated.
+func CommaKeyExpand[S ~string, T any](in map[S]T) (map[S]T, error) {
+	m := make(map[S]T)
+	for k, v := range in {
+		for s := range strings.SplitSeq(string(k), ",") {
+			s = strings.TrimSpace(s)
+			if _, ok := m[S(s)]; ok {
+				return nil, errors.New("key repeated in map " + s)
+			}
+			m[S(s)] = v
+		}
+	}
+	return m, nil
+}
+
+type ObjectArena[T any] struct {
+	pool   []T
+	offset int
+	mu     sync.Mutex
+}
+
+func (a *ObjectArena[T]) AllocClear() *T {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+
+	if a.offset == len(a.pool) {
+		var t T
+		a.pool = append(a.pool, t)
+	}
+
+	p := &a.pool[a.offset]
+	var t T
+	*p = t
+
+	a.offset++
+	return p
+}
+
+func (a *ObjectArena[T]) Reset() {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	a.offset = 0
+}
+
+func (a *ObjectArena[T]) Cap() int {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return cap(a.pool)
 }

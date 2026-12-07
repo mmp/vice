@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"log/slog"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -513,6 +514,62 @@ func IsNamedFix(fix string) bool {
 		}
 	}
 	return true
+}
+
+// ParseDistanceDirection parses strings like "5W" or "10NE" into a distance
+// in miles and a cardinal/ordinal direction.
+func ParseDistanceDirection(s string) (int, math.CardinalOrdinalDirection, error) {
+	i := 0
+	for i < len(s) && s[i] >= '0' && s[i] <= '9' {
+		i++
+	}
+	if i == 0 || i == len(s) {
+		return 0, 0, fmt.Errorf("invalid distance/direction")
+	}
+	dist, err := strconv.Atoi(s[:i])
+	if err != nil {
+		return 0, 0, err
+	}
+	dir, err := math.ParseCardinalOrdinalDirection(s[i:])
+	if err != nil {
+		return 0, 0, err
+	}
+	return dist, dir, nil
+}
+
+// ParseSyntheticCrossingFix parses a synthetic cross-distance waypoint name
+// like "_DETGY/5W" and returns the named fix, distance, and direction.
+func ParseSyntheticCrossingFix(fix string) (string, int, math.CardinalOrdinalDirection, bool) {
+	if !strings.HasPrefix(fix, "_") {
+		return "", 0, 0, false
+	}
+	parts := strings.Split(fix[1:], "/")
+	if len(parts) < 2 || parts[0] == "" {
+		return "", 0, 0, false
+	}
+	dist, dir, err := ParseDistanceDirection(parts[1])
+	if err != nil {
+		return "", 0, 0, false
+	}
+	return parts[0], dist, dir, true
+}
+
+// ParseSyntheticDMEFix parses a synthetic cross-DME waypoint name like
+// "_04L_10DME" and returns the runway and distance (in nm) from the threshold.
+func ParseSyntheticDMEFix(fix string) (string, int, bool) {
+	if !strings.HasPrefix(fix, "_") || !strings.HasSuffix(fix, "DME") {
+		return "", 0, false
+	}
+	inner := strings.TrimSuffix(fix[1:], "DME")
+	i := strings.LastIndex(inner, "_")
+	if i <= 0 || i == len(inner)-1 {
+		return "", 0, false
+	}
+	dist, err := strconv.Atoi(inner[i+1:])
+	if err != nil {
+		return "", 0, false
+	}
+	return inner[:i], dist, true
 }
 func (wp Waypoint) HasAltitudeRestriction() bool {
 	return wp.Flags&WaypointFlagHasAltRestriction != 0

@@ -8,8 +8,6 @@ import (
 	"maps"
 	"runtime"
 
-	av "github.com/mmp/vice/aviation"
-	"github.com/mmp/vice/client"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/platform"
 	"github.com/mmp/vice/sim"
@@ -433,25 +431,4 @@ func drawOverflightUI(lc *sim.LaunchConfig, p platform.Platform) (changed bool) 
 	}
 
 	return
-}
-
-func controllerDisplayLabel(controllers map[av.ControlPosition]*av.Controller, pos av.ControlPosition) string {
-	if ctrl, ok := controllers[pos]; ok && ctrl != nil {
-		if label := ctrl.ERAMID(); label != "" {
-			return label
-		}
-	}
-	return string(pos)
-}
-
-func controlPositionsForGroup(server *client.Server, groupName string) map[sim.TCP]*av.Controller {
-	if server == nil || groupName == "" {
-		return nil
-	}
-	for _, groups := range server.GetScenarioCatalogs() {
-		if catalog, ok := groups[groupName]; ok {
-			return catalog.ControlPositions
-		}
-	}
-	return nil
 }

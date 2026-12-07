@@ -12,6 +12,8 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/client"
+	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
 )
 
@@ -112,5 +114,95 @@ func TestCFRLayout(t *testing.T) {
 	l = h.ep.layoutCFR(h.ctx)
 	if e = l.entries[0]; len(l.columns) != len(cfrColumns) || e.truncated || !strings.HasPrefix(e.flid, "001 ") {
 		t.Errorf("SHOW FIELDS: %d columns, truncated %v, FLID %q", len(l.columns), e.truncated, e.flid)
+	}
+}
+
+// QF reads out the flight plan's aircraft data, with the number of aircraft
+// and the heavy indicator, and its route from the departure airport to the
+// destination. A flight not reporting ADS-B gets the non-ADS-B indicator
+// (2.13).
+func TestFlightPlanReadout(t *testing.T) {
+	db.InitDB()
+	InitCommands()
+	ep := &Scope{
+		prefSet:    &PreferenceSet{Current: *makeDefaultPreferences()},
+		TrackState: map[av.ADSBCallsign]*TrackState{"AAL123": {}},
+	}
+	ctx := &scope.Context{Client: &client.ControlClient{}}
+	ctx.Client.State.Tracks = map[av.ADSBCallsign]*sim.Track{
+		"AAL123": {
+			RadarTrack: av.RadarTrack{ADSBCallsign: "AAL123", Mode: av.TransponderModeAltitude},
+			FlightPlan: &sim.FlightPlan{ACID: "AAL123", CID: "123", TrackingController: "15", AircraftType: "B744",
+				AircraftCount: 2, EquipmentSuffix: "L", AssignedSquawk: 0o2301, CruiseSpeed: 480,
+				AssignedAltitude: 35000, DepartureAirport: "KBOS", Route: "SSOXS SEY PARCH4", ArrivalAirport: "KJFK"},
+		},
+	}
+
+	status, err, _ := ep.tryExecuteUserCommand(ctx, "QF AAL123", nil, nil)
+	want := []string{"0000", "123 AAL123(15) 2H/B744/L 2301 480 350 KBOS..SSOXS..SEY.PARCH4.KJFK"}
+	if err != nil || !slices.Equal(status.responseArea, want) {
+		t.Errorf("QF AAL123: got %q, error %v; want %q", status.responseArea, err, want)
+	}
+
+	ctx.Client.State.Tracks["AAL123"].Mode = av.TransponderModeOn
+	status, err, _ = ep.tryExecuteUserCommand(ctx, "QF AAL123", nil, nil)
+	want[1] = nonADSBMark + " " + want[1]
+	if err != nil || !slices.Equal(status.responseArea, want) {
+		t.Errorf("QF AAL123 without Mode C: got %q, error %v; want %q", status.responseArea, err, want)
+	}
+}
+
+// Readouts show routes in the NAS form: ".." between points flown direct,
+// "." on either side of an airway or a procedure, and "./." after the
+// departure airport of a route from present position (figures 2-32 and
+// 4-253).
+func TestFormatRoute(t *testing.T) {
+	db.InitDB()
+	ctx := &scope.Context{Client: &client.ControlClient{}}
+	for _, tc := range []struct {
+		dep, route, arr, want string
+	}{
+		{"KPHL", "PTW PTW320 SARAA J64 HLC J80 OAL MOD3", "KSFO", "KPHL..PTW.PTW320.SARAA.J64.HLC.J80.OAL.MOD3.KSFO"},
+		{"KATL", "/. ROA205050 ROA HAR", "KPIT", "KATL./.ROA205050..ROA..HAR..KPIT"},
+		{"KJFK", "DEEZZ5 CANDR J60 PSB", "KORD", "KJFK.DEEZZ5.CANDR.J60.PSB..KORD"},
+		{"KORD", "./.CVG.V70.VHP", "KIND", "KORD./.CVG.V70.VHP..KIND"},
+		{"KMSP", "CSHEL DCT KMSP", "KMSP", "KMSP..CSHEL..KMSP"},
+	} {
+		fp := sim.FlightPlan{DepartureAirport: av.ICAOAirportCode(tc.dep), Route: tc.route,
+			ArrivalAirport: av.ICAOAirportCode(tc.arr)}
+		if got := formatRoute(&fp, &ctx.Client.State); got != tc.want {
+			t.Errorf("%q: got %s, want %s", tc.route, got, tc.want)
+		}
+	}
+}
+
+func TestParseAltitudeBlock(t *testing.T) {
+	for _, s := range []string{"000B999", "100B230", "234B400", "050B050", "230B100"} {
+		block, ok := parseAltitudeBlock(s, 3)
+		if !ok {
+			t.Errorf("%q: rejected", s)
+		} else if got := formatAltitudeBlock(block); got != s {
+			t.Errorf("%q: formatted back as %q", s, got)
+		}
+	}
+
+	// Malformed entries are rejected, so QD gives FORMAT.
+	for _, s := range []string{"", "100B23", "100B2300", "90B110", "AAAAAAA", "100X230", "10BB230",
+		"1 0B230", "100B", "B230"} {
+		if _, ok := parseAltitudeBlock(s, 3); ok {
+			t.Errorf("%q: accepted", s)
+		}
+	}
+
+	// A QZ block altitude may have two digits on either side, (d)ddB(d)dd.
+	for s, want := range map[string][2]int{"90B110": {90, 110}, "50B70": {50, 70}, "100B230": {100, 230}} {
+		if block, ok := parseAltitudeBlock(s, 2); !ok || block != want {
+			t.Errorf("%q: got %v, %v; want %v", s, block, ok, want)
+		}
+	}
+	for _, s := range []string{"5B70", "90B1100", "90B", "B110"} {
+		if _, ok := parseAltitudeBlock(s, 2); ok {
+			t.Errorf("%q: accepted as a QZ block", s)
+		}
 	}
 }

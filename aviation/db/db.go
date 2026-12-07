@@ -13,6 +13,7 @@ import (
 
 	// Embed the time zone database: Windows has no system copy, and the zone
 	// names in TFR NOTAMs have to resolve everywhere Vice runs.
+	"time"
 	_ "time/tzdata"
 
 	av "github.com/mmp/vice/aviation"
@@ -608,4 +609,26 @@ func AirportDisplayId(icao av.ICAOAirportCode) string {
 		return string(faa)
 	}
 	return string(icao)
+}
+
+// borderAirportTimeZones covers the airports that sit closer to a time zone
+// boundary than the roughly 3km the boundaries are resolved to, so that looking
+// the zone up from the airport's position puts it on the wrong side.
+var borderAirportTimeZones = map[av.ICAOAirportCode]string{
+	"KLSF": "America/New_York", // Fort Benning, a mile east of the Chattahoochee
+}
+
+// AirportTimeZone returns the local time zone at an airport, from where it is.
+// It fails for an airport that isn't in the database or that isn't in any time
+// zone.
+func (d *StaticDatabase) AirportTimeZone(id av.ICAOAirportCode) (*time.Location, bool) {
+	ap, ok := d.Airports[id]
+	if !ok {
+		return nil, false
+	}
+	if zone, ok := borderAirportTimeZones[id]; ok {
+		loc, err := time.LoadLocation(zone)
+		return loc, err == nil
+	}
+	return util.TimeZoneAt(ap.Location.Latitude(), ap.Location.Longitude())
 }

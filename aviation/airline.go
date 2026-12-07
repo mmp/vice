@@ -5,6 +5,7 @@
 package aviation
 
 import (
+	"fmt"
 	"slices"
 	"strconv"
 	"strings"
@@ -408,4 +409,82 @@ func airlineFleets(db Database, icao string) map[string][]FleetAircraft {
 		return nil
 	}
 	return al.Fleets
+}
+
+// routedAirline is an airline that a flow spawns between two airports.
+type routedAirline struct {
+	AirlineSpecifier
+	departure, arrival ICAOAirportCode
+}
+
+// checkAirlineSpeeds reports each airline and fleet that can spawn types on
+// their routes that cannot reach floor, the slowest speed that the flow's
+// speed restrictions allow.
+func checkAirlineSpeeds(db Database, airlines []routedAirline, floor float32, e *util.ErrorLogger) {
+	if floor == 0 {
+		return
+	}
+	reportUnflyableTypes(db, airlines, func(perf AircraftPerformance) bool { return perf.CanReach(floor) },
+		fmt.Sprintf("the %.0f knot speed restriction", floor), e)
+}
+
+// checkAirlineCeilings reports each airline and fleet that can spawn types on
+// their routes whose ceilings are below all of the flow's initial altitudes.
+func checkAirlineCeilings(db Database, airlines []routedAirline, initialAltitudes []int, e *util.ErrorLogger) {
+	if len(initialAltitudes) == 0 {
+		return
+	}
+	lowest := slices.Min(initialAltitudes)
+	reportUnflyableTypes(db, airlines, func(perf AircraftPerformance) bool { return perf.WithinCeiling(lowest) },
+		fmt.Sprintf("the lowest initial altitude, %d", lowest), e)
+}
+
+// reportUnflyableTypes reports each airline and fleet that can spawn types on
+// their routes for which flies returns false. what names the part of the
+// flow that they cannot fly.
+func reportUnflyableTypes(db Database, airlines []routedAirline, flies func(AircraftPerformance) bool,
+	what string, e *util.ErrorLogger) {
+	unflyable := make(map[string][]string)
+	for _, al := range airlines {
+		fleet := al.Fleet
+		if fleet == "" {
+			fleet = util.Select(len(al.AircraftTypes) > 0, "types", "default")
+		}
+		key := fmt.Sprintf("airline %q fleet %q", al.ICAO, fleet)
+		for _, ac := range al.routeAircraft(db, al.departure, al.arrival) {
+			if perf, ok := db.AircraftPerformance(ac.ICAO); ok && !flies(perf) {
+				unflyable[key] = append(unflyable[key], ac.ICAO)
+			}
+		}
+	}
+	for _, key := range util.SortedMapKeys(unflyable) {
+		types := unflyable[key]
+		slices.Sort(types)
+		e.ErrorString("%s has aircraft that cannot fly %s: %s", key, what, strings.Join(slices.Compact(types), ", "))
+	}
+}
+
+// SplitCallsign splits a callsign into ICAO prefix and flight number.
+// For "UAL123" returns ("UAL", "123"). For "N12345" returns ("N", "12345").
+func SplitCallsign(callsign string) (prefix, number string) {
+	if idx := strings.IndexAny(callsign, "0123456789"); idx != -1 {
+		return callsign[:idx], callsign[idx:]
+	}
+	return callsign, ""
+}
+
+type Airline struct {
+	ICAO     string `json:"icao"`
+	Name     string `json:"name"`
+	Callsign struct {
+		Name            string   `json:"name"`
+		CallsignFormats []string `json:"callsignFormats"`
+	} `json:"callsign"`
+	JSONFleets map[string][][2]any `json:"fleets"`
+	Fleets     map[string][]FleetAircraft
+}
+
+type FleetAircraft struct {
+	ICAO  string
+	Count int
 }

@@ -7,6 +7,7 @@ package eram
 import (
 	"slices"
 	"testing"
+	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
@@ -216,5 +217,158 @@ func TestMenuOpeningCursor(t *testing.T) {
 					tc.row, tc.left)
 			}
 		})
+	}
+}
+
+// A pending point out is shown from the flight plan alone, so a scope that
+// was not signed on when it was made--during prespawn, say--still shows it,
+// and the receiver's FDB stays after it is acknowledged until QP <FLID>.
+// Once the user's point out is acknowledged, its indicator stays as a white
+// "A" until dismissed.
+func TestPointOutIndicator(t *testing.T) {
+	h := makeTrackTestHarness()
+	inbound := &sim.Track{
+		RadarTrack: av.RadarTrack{ADSBCallsign: "AAL1", Mode: av.TransponderModeAltitude,
+			TransponderAltitude: 20000, Location: math.Point2LL{-73, 40}},
+		FlightPlan: &sim.FlightPlan{ACID: "AAL1", OwningTCW: "TCW2",
+			PointOuts: []sim.PointOut{{FromController: "2B", ToController: "1A"}}},
+	}
+	outbound := &sim.Track{
+		RadarTrack: av.RadarTrack{ADSBCallsign: "UAL2", Mode: av.TransponderModeAltitude,
+			TransponderAltitude: 20000, Location: math.Point2LL{-73.5, 40}},
+		FlightPlan: &sim.FlightPlan{ACID: "UAL2",
+			PointOuts: []sim.PointOut{{FromController: "1A", ToController: "2B"}}},
+	}
+	h.addTrack(inbound)
+	h.addTrack(outbound)
+	h.frame(0)
+
+	glyph := func(trk *sim.Track) rune {
+		ch, _, _ := h.ep.pointOutIndicatorGlyph(h.ctx, trk)
+		return ch
+	}
+
+	if g := glyph(inbound); g != 'P' {
+		t.Errorf("inbound point out: got indicator %q, want 'P'", g)
+	}
+	ps := h.ep.currentPrefs()
+	ps.Brightness.FDB, ps.Brightness.Text = 90, 40
+	if _, c, _ := h.ep.pointOutIndicatorGlyph(h.ctx, inbound); c != ps.Brightness.Text.ScaleRGB(colors.yellow) {
+		t.Errorf("inbound point out: indicator color %v is not at the TEXT brightness", c)
+	}
+	if dt := h.ep.datablockType(h.ctx, *inbound); dt != FullDatablock {
+		t.Errorf("inbound point out: got datablock type %v, want a full datablock", dt)
+	}
+	if g := glyph(outbound); g != 'P' {
+		t.Errorf("outbound point out: got indicator %q, want 'P'", g)
+	}
+	if _, err := h.ep.requestSuppressDatablock(h.ctx, inbound); err == nil {
+		t.Errorf("QP cleared the FDB lock of a pending point out")
+	}
+
+	h.ep.handlePointOutIndicatorClick(h.ctx, *outbound, math.Extent2D{})
+	if h.ep.popup == nil {
+		t.Errorf("clicking a pending outbound point out did not open the pop-up")
+	}
+	h.ep.popup = nil
+
+	inbound.FlightPlan.PointOuts = nil
+	outbound.FlightPlan.PointOuts = nil
+	h.frame(time.Second, sim.Event{Type: sim.AcknowledgedPointOutEvent, ACID: "UAL2",
+		FromController: "2B", ToController: "1A"})
+	if g := glyph(outbound); g != 'A' {
+		t.Errorf("acknowledged point out: got indicator %q, want 'A'", g)
+	}
+
+	if dt := h.ep.datablockType(h.ctx, *inbound); dt != FullDatablock {
+		t.Errorf("acknowledged inbound point out: got datablock type %v, want a full datablock", dt)
+	}
+	if _, err := h.ep.requestSuppressDatablock(h.ctx, inbound); err != nil {
+		t.Errorf("QP of an acknowledged point out: %v", err)
+	}
+	if dt := h.ep.datablockType(h.ctx, *inbound); dt != LimitedDatablock {
+		t.Errorf("after QP: got datablock type %v, want a limited datablock", dt)
+	}
+
+	h.ep.handlePointOutIndicatorClick(h.ctx, *outbound, math.Extent2D{})
+	if h.ep.pointOutIndicatorActive(h.ctx, outbound) {
+		t.Errorf("dismissed acknowledgment is still shown")
+	}
+
+	// QP <FLID> requests the FDB again and then suppresses it.
+	for _, want := range []DatablockType{FullDatablock, LimitedDatablock} {
+		if _, err := h.ep.requestSuppressDatablock(h.ctx, inbound); err != nil {
+			t.Errorf("QP: %v", err)
+		}
+		if dt := h.ep.datablockType(h.ctx, *inbound); dt != want {
+			t.Errorf("after QP: got datablock type %v, want %v", dt, want)
+		}
+	}
+}
+
+// The point out pop-up lists the other sectors in one row. The originator's
+// shows unacknowledged receivers yellow and boxed and acknowledged ones white,
+// which a click removes. The receiver's shows the originators cyan and boxed
+// until acknowledged, then white until removed, and its P turns white once
+// all are acknowledged.
+func TestPointOutPopupRow(t *testing.T) {
+	h := makeTrackTestHarness()
+	type seg struct {
+		text  string
+		color renderer.RGB
+		boxed bool
+	}
+	segments := func(row MenuItem) []seg {
+		return util.MapSlice(row.Segments, func(s MenuSegment) seg { return seg{s.Text, s.Color, s.Boxed} })
+	}
+	click := func(row MenuItem, text string) {
+		i := slices.IndexFunc(row.Segments, func(s MenuSegment) bool { return s.Text == text })
+		if i == -1 || row.Segments[i].OnClick == nil {
+			t.Fatalf("no clickable %s in %+v", text, segments(row))
+		}
+		row.Segments[i].OnClick(MenuClickPrimary)
+	}
+
+	outbound := &sim.Track{FlightPlan: &sim.FlightPlan{ACID: "UAL2",
+		PointOuts: []sim.PointOut{{FromController: "1A", ToController: "2B"}}}}
+	h.ep.AckedPointOuts["UAL2"] = []sim.ControlPosition{"3C"}
+	po := &pointOutPopup{acid: "UAL2", outbound: true}
+	row := po.row(h.ep, h.ctx, outbound)
+	want := []seg{{"2B", colors.yellow, true}, {"3C", colors.pointOut.white, false}}
+	if row.Color != colors.yellow || !slices.Equal(segments(row), want) {
+		t.Errorf("originator: got P %v and %+v, want yellow and %+v", row.Color, segments(row), want)
+	}
+	click(row, "3C")
+	if len(h.ep.AckedPointOuts["UAL2"]) != 0 {
+		t.Errorf("originator: acknowledged sector not removed")
+	}
+
+	inbound := &sim.Track{FlightPlan: &sim.FlightPlan{ACID: "AAL1", PointOuts: []sim.PointOut{
+		{FromController: "2B", ToController: "1A"}, {FromController: "3C", ToController: "1A"}}}}
+	po = &pointOutPopup{acid: "AAL1"}
+	row = po.row(h.ep, h.ctx, inbound)
+	want = []seg{{"2B", colors.pointOut.cyan, true}, {"3C", colors.pointOut.cyan, true}}
+	if row.Color != colors.pointOut.cyan || !slices.Equal(segments(row), want) {
+		t.Errorf("receiver: got P %v and %+v, want cyan and %+v", row.Color, segments(row), want)
+	}
+
+	// Acknowledging 2B takes it off the flight plan's pending point outs.
+	po.originators[0].acked = true
+	inbound.FlightPlan.PointOuts = inbound.FlightPlan.PointOuts[1:]
+	row = po.row(h.ep, h.ctx, inbound)
+	want = []seg{{"2B", colors.pointOut.white, false}, {"3C", colors.pointOut.cyan, true}}
+	if row.Color != colors.pointOut.cyan || !slices.Equal(segments(row), want) {
+		t.Errorf("receiver, 2B acknowledged: got P %v and %+v, want cyan and %+v", row.Color, segments(row), want)
+	}
+
+	po.originators[1].acked = true
+	inbound.FlightPlan.PointOuts = nil
+	row = po.row(h.ep, h.ctx, inbound)
+	if row.Color != colors.pointOut.white || len(row.Segments) != 2 {
+		t.Errorf("receiver, all acknowledged: got P %v and %+v, want white and two sectors", row.Color, segments(row))
+	}
+	click(row, "2B")
+	if row = po.row(h.ep, h.ctx, inbound); len(row.Segments) != 1 || row.Segments[0].Text != "3C" {
+		t.Errorf("receiver: after removing 2B got %+v", segments(row))
 	}
 }

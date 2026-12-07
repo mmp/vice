@@ -6,6 +6,7 @@ package main
 
 import (
 	"crypto/rand"
+	_ "embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -13,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 
 	"github.com/mmp/vice/client"
 	"github.com/mmp/vice/eram"
@@ -28,6 +30,8 @@ import (
 
 	"github.com/AllenDang/cimgui-go/imgui"
 	"github.com/klauspost/compress/zstd"
+	"github.com/mmp/vice/gui"
+	"github.com/mmp/vice/util"
 )
 
 // Config holds the user's settings. It is saved as JSON in config.json. The
@@ -439,4 +443,51 @@ func (c *Config) Activate(r renderer.Renderer, p platform.Platform, lg *log.Logg
 	c.ERAMScope.Activate(r, p, lg)
 	c.MessagesWindow.Activate(r, p, lg)
 	c.FlightStripWindow.Activate(r, p, lg)
+}
+
+// setUpOverlayDir prepares the overlay directory dir that vice was launched
+// with, if any. One that has been removed is disabled rather than made
+// again.
+func setUpOverlayDir(dir string, config *Config, p platform.Platform, lg *log.Logger) {
+	if dir == "" {
+		return
+	}
+	if util.IsDir(dir) {
+		mirrorOverlayDir(dir, p, lg)
+		return
+	}
+
+	util.SetResourcesOverlay("")
+	if config.OverlayDir == dir {
+		config.OverlayDir = ""
+	}
+	msg := "The overlay directory " + dir + " doesn't exist, so it has been disabled."
+	lg.Warn(msg)
+	uiShowModalDialog(gui.NewModalDialog(&MessageModalClient{title: "Overlay Directory", message: msg}, p), false)
+}
+
+// mirrorOverlayDir creates the resources directory's directories in the
+// overlay directory dir, if there is one.
+func mirrorOverlayDir(dir string, p platform.Platform, lg *log.Logger) {
+	if dir == "" {
+		return
+	}
+	if err := util.MirrorResourceDirs(dir); err != nil {
+		ShowErrorDialog(p, lg, "Unable to set up the overlay directory %s: %v", dir, err)
+	}
+}
+
+// warnUnreadOverlayFiles lists the files in the overlay directory that
+// weren't read when the resources were loaded, which are likely misnamed or
+// misplaced.
+func warnUnreadOverlayFiles(p platform.Platform, lg *log.Logger) {
+	unread, err := util.UnreadOverlayFiles()
+	if err != nil {
+		lg.Errorf("Unable to check the overlay directory: %v", err)
+	} else if len(unread) > 0 {
+		msg := "These files in the overlay directory weren't loaded; check that their names and " +
+			"directories match the ones in vice's resources:\n\n" + strings.Join(unread, "\n")
+		lg.Warn(msg)
+		uiShowModalDialog(gui.NewModalDialog(&MessageModalClient{title: "Overlay Directory", message: msg}, p), false)
+	}
 }

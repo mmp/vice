@@ -5,15 +5,10 @@
 package eram
 
 import (
-	"fmt"
-	"strconv"
-	"strings"
-
 	"github.com/mmp/vice/client"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
-	"github.com/mmp/vice/util"
 )
 
 type Preferences struct {
@@ -380,41 +375,6 @@ const (
 	NexradToolbarHeavy   = 23
 	NexradToolbarAll     = 123
 )
-
-// altitudeBlockLength is the number of characters in an altitude limits
-// entry such as "100B230".
-const altitudeBlockLength = 7
-
-// formatAltitudeBlock renders a floor and ceiling in hundreds of feet in the
-// <floor>B<ceiling> form that parseAltitudeBlock reads.
-func formatAltitudeBlock(block [2]int) string {
-	return fmt.Sprintf("%03dB%03d", block[0], block[1])
-}
-
-// parseAltitudeBlock parses a <floor>B<ceiling> altitude entry in hundreds
-// of feet, such as "100B230", with minDigits to three digits on each side.
-// The altitude limits filters take exactly three (3.14) and a QZ block
-// altitude two or three, (d)ddB(d)dd (8.1.3). It only checks the format;
-// the entry may still fail validAltitudeBlock.
-func parseAltitudeBlock(s string, minDigits int) (block [2]int, ok bool) {
-	floor, ceiling, found := strings.Cut(s, "B")
-	if !found {
-		return [2]int{}, false
-	}
-	for i, d := range [2]string{floor, ceiling} {
-		if len(d) < minDigits || len(d) > 3 || !util.IsAllNumbers(d) {
-			return [2]int{}, false
-		}
-		block[i], _ = strconv.Atoi(d)
-	}
-	return block, true
-}
-
-// validAltitudeBlock reports whether block spans a range: a floor equal to
-// or above the ceiling is rejected.
-func validAltitudeBlock(block [2]int) bool {
-	return block[0] < block[1]
-}
 
 // defaultERAMRange is the initial scope range, in nautical miles of vertical
 // extent, when no facility or scenario adapts one.

@@ -109,3 +109,9 @@ func createFontAtlas(r renderer.Renderer, dpiScale float32) []*renderer.Font {
 	}
 	return renderer.CreateBitmapFontAtlas(r, dpiScale, maps.All(fonts))
 }
+
+const (
+	fontDefault = iota
+	fontLegacy
+	fontARTS
+)

@@ -5,9 +5,12 @@
 package sim
 
 import (
+	"io"
+	"log/slog"
 	"testing"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/log"
 )
 
 // Amending a flight plan's beacon code gives its old code back to the pool
@@ -239,5 +242,124 @@ func TestModifyFlightPlanReassignsSquawk(t *testing.T) {
 	}
 	if !pool.IsAssigned(fp.AssignedSquawk) {
 		t.Errorf("new code %s was not taken from the pool", fp.AssignedSquawk)
+	}
+}
+
+func TestFlightPlanUpdateClearsDerivedFix(t *testing.T) {
+	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
+	s := NewTestSim(lg)
+
+	fp := &FlightPlan{EntryFix: "PVA", ExitFix: "BOS", DerivedEntryFix: "ROB", DerivedExitFix: "LGA"}
+
+	// Re-affirming the same fixes leaves the derived substitutions in place.
+	var spec FlightPlanSpecifier
+	spec.EntryFix.Set("PVA")
+	spec.ExitFix.Set("BOS")
+	if err := fp.Update(spec, s); err != nil {
+		t.Fatalf("Update: %v", err)
+	}
+	if fp.DerivedEntryFix != "ROB" || fp.DerivedExitFix != "LGA" {
+		t.Errorf("unchanged fixes should not clear derived fixes: got entry=%q exit=%q", fp.DerivedEntryFix, fp.DerivedExitFix)
+	}
+
+	// Changing the entry fix clears only the derived entry fix.
+	var spec2 FlightPlanSpecifier
+	spec2.EntryFix.Set("XYZ")
+	if err := fp.Update(spec2, s); err != nil {
+		t.Fatalf("Update: %v", err)
+	}
+	if fp.DerivedEntryFix != "" {
+		t.Errorf("DerivedEntryFix = %q, want cleared after entry fix change", fp.DerivedEntryFix)
+	}
+	if fp.DerivedExitFix != "LGA" {
+		t.Errorf("DerivedExitFix = %q, want unchanged", fp.DerivedExitFix)
+	}
+
+	// Changing the exit fix clears the derived exit fix.
+	var spec3 FlightPlanSpecifier
+	spec3.ExitFix.Set("PVD")
+	if err := fp.Update(spec3, s); err != nil {
+		t.Fatalf("Update: %v", err)
+	}
+	if fp.DerivedExitFix != "" {
+		t.Errorf("DerivedExitFix = %q, want cleared after exit fix change", fp.DerivedExitFix)
+	}
+}
+
+// TestApplyERAMEntries checks that the data block entries a scenario gives a
+// flight are stored the way the ERAM commands that make them store theirs.
+func TestApplyERAMEntries(t *testing.T) {
+	// The data block fields the entries fill in.
+	type fields struct {
+		assignedAltitude     int
+		interimAltitude      int
+		interimType          InterimAltType
+		localInterimAltitude int
+		scratchpad           string
+		secondaryScratchpad  string
+	}
+
+	for _, tc := range []struct {
+		name     string
+		entries  *av.ERAMEntries
+		expected fields
+	}{
+		{
+			name:     "no entries",
+			expected: fields{assignedAltitude: 35000},
+		},
+		{
+			name:     "assigned altitude",
+			entries:  &av.ERAMEntries{AssignedAltitude: 24000},
+			expected: fields{assignedAltitude: 24000},
+		},
+		{
+			name:    "interim altitude",
+			entries: &av.ERAMEntries{InterimAltitude: 17000},
+			expected: fields{assignedAltitude: 35000, interimAltitude: 17000,
+				interimType: InterimNormal},
+		},
+		{
+			name:    "procedure altitude",
+			entries: &av.ERAMEntries{InterimAltitude: 17000, InterimType: "procedure"},
+			expected: fields{assignedAltitude: 35000, interimAltitude: 17000,
+				interimType: InterimProcedure},
+		},
+		{
+			name:     "local interim altitude",
+			entries:  &av.ERAMEntries{InterimAltitude: 17000, InterimType: "local"},
+			expected: fields{assignedAltitude: 35000, localInterimAltitude: 17000},
+		},
+		{
+			name:     "heading",
+			entries:  &av.ERAMEntries{Heading: 90},
+			expected: fields{assignedAltitude: 35000, scratchpad: "090"},
+		},
+		{
+			name:     "free text",
+			entries:  &av.ERAMEntries{FreeText: "VIAJ121"},
+			expected: fields{assignedAltitude: 35000, scratchpad: "`VIAJ121"},
+		},
+		{
+			name:     "speed",
+			entries:  &av.ERAMEntries{Speed: av.MakeIAS(280)},
+			expected: fields{assignedAltitude: 35000, secondaryScratchpad: "S280"},
+		},
+		{
+			name:     "mach",
+			entries:  &av.ERAMEntries{Speed: av.MakeMach(.78)},
+			expected: fields{assignedAltitude: 35000, secondaryScratchpad: "M78"},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fp := FlightPlan{AssignedAltitude: 35000}
+			fp.applyERAMEntries(tc.entries)
+
+			got := fields{fp.AssignedAltitude, fp.InterimAlt, fp.InterimType, fp.LocalInterimAlt,
+				fp.Scratchpad, fp.SecondaryScratchpad}
+			if got != tc.expected {
+				t.Errorf("got %+v, expected %+v", got, tc.expected)
+			}
+		})
 	}
 }

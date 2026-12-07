@@ -8,11 +8,9 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 	"testing"
 	"time"
 
-	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/navtrace"
 	"github.com/mmp/vice/speech/stt"
@@ -116,77 +114,5 @@ func TestFillTraceContexts(t *testing.T) {
 	if ac := same.withoutFixContext().STTAircraft["the aircraft"]; !ac.Position.IsZero() || len(ac.RouteWaypoints) > 0 ||
 		!slices.Equal(ac.Route, recorded.Route) {
 		t.Errorf("without the fix context: %+v", ac)
-	}
-}
-
-// The signals say what the fix prior did, and they do not change the order
-// of the list.
-func TestFixPriorSignals(t *testing.T) {
-	at := math.Point2LL{-80, 35}
-	north := func(nm float32) math.Point2LL { return math.Point2LL{at[0], at[1] + nm/60} }
-	// A departure on the heading leg of its SID, with FITON first on its
-	// route, and the same aircraft with FITON last and far away.
-	near := stt.Aircraft{Callsign: "AAL123", State: "departure", Altitude: 3000, HeadingLeg: true, Position: at,
-		Fixes: map[string]string{"Fiton": "FITON", "Mrpit": "MRPIT", "Hookz": "HOOKZ", "Carwn": "CARWN"},
-		RouteWaypoints: []stt.Waypoint{{Fix: "FITON", Location: north(12)}, {Fix: "MRPIT", Location: north(40)},
-			{Fix: "HOOKZ", Location: north(90)}, {Fix: "CARWN", Location: north(200)}}}
-	far := near
-	far.HeadingLeg = false
-	far.RouteWaypoints = []stt.Waypoint{{Fix: "CARWN", Location: north(12)}, {Fix: "MRPIT", Location: north(40)},
-		{Fix: "HOOKZ", Location: north(90)}, {Fix: "FITON", Location: north(200)}}
-
-	makeReport := func(id string, seconds int, transcript string, ac stt.Aircraft) *report {
-		r := testReport(id, id, seconds, transcript, "")
-		r.STTAircraft = map[string]stt.Aircraft{"American 123": ac}
-		out, err := stt.NewTranscriber(nil).DecodeTranscript(r.BuildAircraftMap(), transcript, "")
-		if err != nil {
-			t.Fatal(err)
-		}
-		r.Callsign, r.Command, _ = strings.Cut(out, " ")
-		return r
-	}
-	unlocated := near
-	unlocated.Position, unlocated.HeadingLeg, unlocated.RouteWaypoints = math.Point2LL{}, false, nil
-	reports := []*report{
-		makeReport("d/absent", 0, "american one twenty three climb and maintain five thousand", unlocated),
-		makeReport("d/applies", 100, "american one twenty three climb and maintain five thousand", near),
-		makeReport("d/declines", 200, "american one twenty three cleared direct flight", far),
-		makeReport("d/decides", 300, "american one twenty three cleared direct flight", near),
-	}
-	decoded := decodeAll(reports, nil, nil, nil, nil)
-	labelRules := make(map[string]int)
-	for _, it := range decoded {
-		for _, rule := range it.shipped.Rules {
-			labelRules[rule] = rareLabels
-		}
-	}
-	items := rank(decoded, nil, map[string]int{"C#": rareLabels, "D<fix>": rareLabels, "SAYAGAIN/FIX": rareLabels}, labelRules)
-
-	byID := make(map[string]*item)
-	for _, it := range items {
-		t.Logf("%s: %q, without the fix context %q, score %d, %q", it.report.ID, it.shipped.Decoded, it.unlocated, it.score, it.signals)
-		byID[it.report.ID] = it
-		if it.sample != (it.score == 0) {
-			t.Errorf("%s: sample %v with score %d", it.report.ID, it.sample, it.score)
-		}
-	}
-	priorSignal := func(id string) string {
-		i := slices.IndexFunc(byID[id].signals, func(s string) bool { return strings.HasPrefix(s, "fix prior: ") })
-		if i < 0 {
-			return ""
-		}
-		return byID[id].signals[i]
-	}
-	if it := byID["d/decides"]; it.shipped.Decoded != "AAL123 DFITON" || it.unlocated != "AAL123 SAYAGAIN/FIX" ||
-		!strings.Contains(priorSignal("d/decides"), "AAL123 SAYAGAIN/FIX") {
-		t.Errorf("the fix prior's decode is %q, and %q without the fix context; signals %q", it.shipped.Decoded, it.unlocated, it.signals)
-	}
-	if !strings.Contains(priorSignal("d/declines"), "no fix is likely enough") {
-		t.Errorf("signals of a decode that still asks for the fix: %q", byID["d/declines"].signals)
-	}
-	for _, id := range []string{"d/applies", "d/absent"} {
-		if s := priorSignal(id); s != "" {
-			t.Errorf("%s has the signal %q", id, s)
-		}
 	}
 }

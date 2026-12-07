@@ -5,7 +5,6 @@
 package sim
 
 import (
-	"log/slog"
 	"maps"
 	"slices"
 	"strconv"
@@ -18,7 +17,6 @@ import (
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
-	"github.com/mmp/vice/wx"
 )
 
 func (s *Sim) AssignAltitude(tcw TCW, callsign av.ADSBCallsign, altitude int, afterSpeed bool, delayReduction time.Duration) (speech.CommandIntent, error) {
@@ -619,109 +617,6 @@ func (s *Sim) ATISCommand(tcw TCW, callsign av.ADSBCallsign, letter string) (spe
 		})
 }
 
-// TrafficAltitude is the altitude of the traffic in a traffic call.
-type TrafficAltitude struct {
-	// Feet is the altitude MSL or, if Relative, the feet above the
-	// aircraft called (below it if negative): "one thousand feet below
-	// you".
-	Feet     int
-	Relative bool
-	Unknown  bool
-}
-
-// TrafficAdvisory handles controller-issued traffic advisories.
-func (s *Sim) TrafficAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles int, alt TrafficAltitude) (speech.CommandIntent, error) {
-	return s.dispatchAircraftCommand(tcw, callsign,
-		s.checkCanCommand,
-		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			// A fresh traffic call supersedes any earlier unresolved advisory or volunteered
-			// separation offer.
-			s.stopLookingForTraffic(ac.ADSBCallsign)
-			ac.clearOfferedToMaintainSeparation()
-
-			feet := alt.Feet
-			if alt.Relative {
-				feet += int(ac.Altitude())
-			}
-			return s.handleTrafficAdvisory(ac, oclock, miles, feet, alt.Unknown)
-		})
-}
-
-// TrafficNoFactor handles "traffic no factor" and "traffic no longer
-// observed" (7110.65 2-1-21): the pilot stops looking for the traffic
-// called, so they don't report it in sight later.
-func (s *Sim) TrafficNoFactor(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
-	return s.dispatchAircraftCommand(tcw, callsign,
-		s.checkCanCommand,
-		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			s.stopLookingForTraffic(ac.ADSBCallsign)
-			return speech.RogerIntent{}
-		})
-}
-
-// TrafficHasYouInSight handles a traffic call that ends with "(traffic) has you in sight
-// and will maintain visual separation". The pilot has nothing to look for and just
-// acknowledges it.
-func (s *Sim) TrafficHasYouInSight(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
-	return s.dispatchAircraftCommand(tcw, callsign,
-		s.checkCanCommand,
-		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			s.stopLookingForTraffic(ac.ADSBCallsign)
-			ac.clearOfferedToMaintainSeparation()
-
-			return speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseAcknowledged}
-		})
-}
-
-// handleTrafficAdvisory determines the pilot response to a traffic advisory based on:
-//  1. Weather conditions at the nearest reporting station (IMC -> "we're in IMC"
-//     from an IFR pilot; a VFR pilot is supposed to be clear of the clouds and
-//     just looks)
-//  2. Presence of traffic (if no traffic in area -> "looking")
-//  3. Pilot see-probability derived from METAR effective visual range, with a
-//     relative-altitude boost/penalty (above against sky, below against ground)
-func (s *Sim) handleTrafficAdvisory(ac *Aircraft, oclock int, miles, callAlt int, altUnknown bool) speech.CommandIntent {
-	nearestMETAR, _ := s.nearestMETAR(ac.Position())
-
-	tlg := s.lg.With(slog.Any("looking_aircraft", ac),
-		slog.Int("oclock", oclock), slog.Int("miles", miles),
-		slog.Int("call_altitude_ft", callAlt), slog.Bool("alt_unknown", altUnknown),
-		slog.Any("metar", nearestMETAR))
-	logResult := func(intent speech.TrafficAdvisoryIntent) speech.CommandIntent {
-		tlg.Info("traffic_advisory", slog.String("result", intent.String()))
-		return intent
-	}
-
-	if ac.FlightRules != av.FlightRulesVFR && !nearestMETAR.IsVMC() {
-		return logResult(speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseIMC})
-	}
-
-	traffic := s.matchTrafficCall(ac, oclock, miles, callAlt, altUnknown)
-	if traffic == nil {
-		// Nothing there; the pilot will report that they're looking but we won't re-check in the
-		// future since there's no identified aircraft to check...
-		return logResult(speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseLooking})
-	}
-
-	tlg = tlg.With(
-		slog.String("traffic_callsign", string(traffic.ADSBCallsign)),
-		slog.Float64("traffic_altitude_ft", float64(traffic.Altitude())),
-		slog.Float64("traffic_distance_nm",
-			float64(math.NMDistance2LL(ac.Position(), traffic.Position()))))
-	if s.trafficIsVisible(ac, traffic) {
-		sighting := ac.RecordSighting(traffic.ADSBCallsign, s.State.SimTime)
-		sighting.OfferedToMaintainSeparation = s.Rand.Float32() < 0.3
-		return logResult(speech.TrafficAdvisoryIntent{
-			Response:               speech.TrafficResponseTrafficSeen,
-			WillMaintainSeparation: sighting.OfferedToMaintainSeparation,
-		})
-	} else {
-		// "Looking" - schedule a recheck
-		s.enqueueFutureTrafficCheck(ac.ADSBCallsign, traffic.ADSBCallsign)
-		return logResult(speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseLooking})
-	}
-}
-
 // The o'clock quantizes the bearing to 30-degree steps and the range to whole miles,
 // so the region a call can plausibly refer to is a box around the called position that
 // is elongated across track and grows with range, not a circle. A range-scaled circle
@@ -733,137 +628,6 @@ const (
 	trafficCallAlongTrackNM        = 3.0
 	trafficCallVerticalToleranceFt = 1000.0
 )
-
-// matchTrafficCall returns the aircraft the controller's traffic call most likely refers
-// to, or nil if nothing plausibly matches.
-func (s *Sim) matchTrafficCall(ac *Aircraft, oclock, miles, callAlt int, altUnknown bool) *Aircraft {
-	callBearing := math.MagneticToTrue(ac.oclockBearing(oclock), ac.MagneticVariation())
-	callPos := math.Offset2LL(ac.Position(), callBearing, float32(miles))
-	maxCrossTrack := max(trafficCallMinCrossTrackNM, trafficCallCrossTrackFraction*float32(miles))
-
-	var best *Aircraft
-	for cs, candidate := range s.Aircraft {
-		if cs == ac.ADSBCallsign {
-			continue // Skip self
-		}
-
-		// Use altitude as a strict cutoff selector. Skipped when the
-		// controller said "altitude unknown" — pick by position alone.
-		if !altUnknown && math.Abs(candidate.Altitude()-float32(callAlt)) > trafficCallVerticalToleranceFt {
-			continue
-		}
-
-		// The candidate must lie ahead of abeam along the called bearing. Without this,
-		// a close-in call whose range is under the along-track tolerance would reach
-		// back past the aircraft and match traffic at its six o'clock.
-		rng := math.NMDistance2LL(ac.Position(), candidate.Position())
-		off := math.Radians(math.HeadingDifference(callBearing,
-			math.Heading2LL(ac.Position(), candidate.Position())))
-		alongTrack := rng * math.Cos(off)
-		if alongTrack <= 0 || rng*math.Sin(off) > maxCrossTrack ||
-			math.Abs(alongTrack-float32(miles)) > trafficCallAlongTrackNM {
-			continue
-		}
-
-		// Take the closest to the called position if there are multiple.
-		if best == nil || math.NMDistance2LL(callPos, candidate.Position()) <
-			math.NMDistance2LL(callPos, best.Position()) {
-			best = candidate
-		}
-	}
-	return best
-}
-
-func (s *Sim) trafficIsVisible(ac, traffic *Aircraft) bool {
-	nearestMETAR, nearestElev := s.nearestMETAR(ac.Position())
-
-	if !nearestMETAR.IsVMC() {
-		s.lg.Infof("trafficIsVisible: %s -> %s: IMC", ac.ADSBCallsign, traffic.ADSBCallsign)
-		return false
-	}
-
-	dist := math.NMDistance2LL(ac.Position(), traffic.Position())
-	altDiff := traffic.Altitude() - ac.Altitude()
-	if !withinVerticalFieldOfView(altDiff, dist) {
-		s.lg.Infof("trafficIsVisible: %s -> %s: outside vertical field of view (%.0f ft over %.2f nm)",
-			ac.ADSBCallsign, traffic.ADSBCallsign, altDiff, dist)
-		return false
-	}
-
-	// Base probability from METAR-derived effective visual range at the pilot's AGL.
-	trafficAltAGL := max(traffic.Altitude()-nearestElev, 0)
-	acAltAGL := max(ac.Altitude()-nearestElev, 0)
-	effRange := nearestMETAR.EffectiveVisualRange(acAltAGL, trafficAltAGL)
-	baseProb := pilotSeeProb(effRange, dist)
-	p := baseProb
-
-	// Only apply altitude modulation + floor clamp if the target is within
-	// effective visual range; otherwise the pilot simply can't see it.
-	altFactor := float32(1)
-	if p > 0 {
-		altFactor = relativeAltitudeVisibility(altDiff, dist)
-		p = math.Clamp(p*altFactor, 0.2, 1)
-	}
-
-	roll := s.Rand.Float32()
-	seen := roll < p
-	s.lg.Info("trafficIsVisible",
-		slog.Any("ac", ac), slog.Any("traffic", traffic),
-		slog.Any("metar", nearestMETAR),
-		slog.Float64("distance_nm", float64(dist)),
-		slog.Float64("aircraft_agl_ft", float64(acAltAGL)),
-		slog.Float64("traffic_agl_ft", float64(trafficAltAGL)),
-		slog.Float64("effective_range_nm", float64(effRange)),
-		slog.Float64("base_prob", float64(baseProb)),
-		slog.Float64("relative_altitude_factor", float64(altFactor)),
-		slog.Float64("adjusted_prob", float64(p)),
-		slog.Float64("roll", float64(roll)),
-		slog.String("result", util.Select(seen, "seen", "not_seen")))
-	return seen
-}
-
-// nearestMETAR returns the METAR and airport elevation for the reporting
-// station closest to pos. Returns a zero METAR if no stations are available.
-func (s *Sim) nearestMETAR(pos math.Point2LL) (wx.METAR, float32) {
-	var nearest wx.METAR
-	var elev float32
-	closestDist := float32(999999)
-	for _, metar := range s.State.METAR {
-		ap, ok := s.State.Airports[av.ICAOAirportCode(metar.ICAO)]
-		if !ok {
-			continue
-		}
-		dist := math.NMDistance2LL(pos, ap.Location)
-		if dist >= closestDist {
-			continue
-		}
-		closestDist = dist
-		nearest = metar
-		elev = float32(db.DB.Airports[av.ICAOAirportCode(metar.ICAO)].Elevation)
-	}
-	return nearest, elev
-}
-
-// airportMETAR returns the airport's METAR and its elevation or, if it
-// doesn't report one, those of the reporting station nearest to it. It
-// returns a zero METAR if no stations are available.
-func (s *Sim) airportMETAR(icao av.ICAOAirportCode) (wx.METAR, float32) {
-	ap, ok := db.DB.Airports[icao]
-	if !ok {
-		return wx.METAR{}, 0
-	}
-	if metar, ok := s.State.METAR[icao]; ok {
-		return metar, float32(ap.Elevation)
-	}
-	return s.nearestMETAR(ap.Location)
-}
-
-// airportIsVMC reports whether the weather at the airport, as airportMETAR
-// gives it, allows VFR flight.
-func (s *Sim) airportIsVMC(icao av.ICAOAirportCode) bool {
-	metar, _ := s.airportMETAR(icao)
-	return metar.IsVMC()
-}
 
 // MaintainVisualSeparation handles "maintain visual separation from the traffic" command.
 // The aircraft should have recently reported traffic in sight.
@@ -1045,4 +809,38 @@ func sayAgainIntent(commandType string) (speech.CommandIntent, error) {
 		return nil, ErrInvalidCommandSyntax
 	}
 	return speech.SayAgainIntent{CommandType: cmdType}, nil
+}
+
+func (s *Sim) ChangeSquawk(tcw TCW, callsign av.ADSBCallsign, sq av.Squawk,
+	delayReduction time.Duration) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			s.enqueueTransponderChange(ac.ADSBCallsign, sq, ac.Mode, delayReduction)
+
+			return speech.TransponderIntent{Code: &sq}
+		})
+}
+
+func (s *Sim) ChangeTransponderMode(tcw TCW, callsign av.ADSBCallsign, mode av.TransponderMode,
+	delayReduction time.Duration) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			s.enqueueTransponderChange(ac.ADSBCallsign, ac.Squawk, mode, delayReduction)
+
+			return speech.TransponderIntent{Mode: &mode}
+		})
+}
+
+func (s *Sim) Ident(tcw TCW, callsign av.ADSBCallsign, delayReduction time.Duration) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.Ident(s.State.SimTime, delayReduction, s.Rand)
+		})
+}
+
+func (s *Sim) ResumeOwnNavigation(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			return ac.ResumeOwnNavigation()
+		})
 }

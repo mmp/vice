@@ -206,30 +206,3 @@ func ifrAirports(ss *client.SimState) []av.ICAOAirportCode {
 	}
 	return util.SortedMapKeys(airports)
 }
-
-func (in *inspector) drawBriefTab(a *app) {
-	if !imgui.BeginTabItem("Brief") {
-		return
-	}
-	defer imgui.EndTabItem()
-
-	if a.cc == nil {
-		imgui.Text("No sim running.")
-		return
-	}
-	if a.cc.State.ScenarioBrief == "" {
-		imgui.Text("This facility has no brief.")
-		return
-	}
-
-	if imgui.Button("Reload brief") {
-		if err := a.cc.ReloadScenarioBrief(); err != nil {
-			a.status = "brief reload failed: " + err.Error()
-		} else {
-			in.brief.Invalidate()
-		}
-	}
-	imgui.Separator()
-
-	in.brief.Draw(a.cc.State.ScenarioBrief, a.plat, a.config.UIFontSize, &a.cc.State, a.cc, a.lg)
-}

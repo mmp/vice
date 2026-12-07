@@ -9,10 +9,10 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
-	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/videomaps"
+	"github.com/mmp/vice/wx"
 )
 
 // AircraftCommandRequest contains parameters for RunAircraftCommands.
@@ -502,29 +502,39 @@ func (c *ControlClient) RunAircraftCommands(req AircraftCommandRequest,
 		}))
 }
 
-// takePilotCall takes a pilot call the client is ready to play from the
-// server, which hands it over only if it is still the one the controller is
-// to hear next, and plays it if so. The call's text comes back to the
-// messages pane with the reply.
-func (c *ControlClient) takePilotCall(p audio.Engine, pc *pilotCall) {
-	var result server.TakePilotTransmissionResult
-	call := makeStateUpdateRPCCall(c.client.Go(server.TakePilotTransmissionRPC, &server.TakePilotTransmissionArgs{
-		ControllerToken: c.controllerToken,
-		Transmission:    pc.transmission,
-	}, &result, nil), &result.SimStateUpdate,
-		func(err error) {
-			c.transmissions.PilotCallTaken(p, pc, err == nil && result.Taken)
-		})
-	// makeStateUpdateRPCCall doesn't call back if the call itself fails,
-	// but the pilot call still has to be let go of.
-	stateUpdated := call.Callback
-	call.Callback = func(c *ControlClient, err error) {
-		if err != nil {
-			c.transmissions.PilotCallTaken(p, pc, false)
-		}
-		stateUpdated(c, err)
+// GetPrecip gets the radar image at or before t. callback receives it
+// encoded, as wx.DecodePrecip reads it.
+func (c *ControlClient) GetPrecip(t sim.Time, callback func(encoded []byte, nextTime sim.Time, err error)) {
+	args := wx.GetPrecipArgs{
+		Facility: c.State.Facility,
+		Time:     t.Time(),
 	}
-	c.addCall(call)
+	var result wx.GetPrecipResult
+	c.addCall(makeRPCCall(c.client.Go(wx.GetPrecipRPC, args, &result, nil),
+		func(err error) {
+			if callback != nil {
+				callback(result.Encoded, sim.NewSimTime(result.NextTime), err)
+			}
+		}))
+}
+
+func (c *ControlClient) GetAtmosGrid(t time.Time, callback func(*wx.AtmosGrid, error)) {
+	spec := wx.GetAtmosArgs{
+		Facility:       c.State.Facility,
+		Time:           t,
+		WeatherStation: string(c.State.FacilityAdaptation.WeatherStation),
+	}
+	var result wx.GetAtmosResult
+	c.addCall(makeRPCCall(c.client.Go(wx.GetAtmosGridRPC, spec, &result, nil),
+		func(err error) {
+			if callback != nil {
+				if result.AtmosByPointSOA != nil {
+					callback(result.AtmosByPointSOA.ToAOS().GetGrid(), err)
+				} else {
+					callback(nil, err)
+				}
+			}
+		}))
 }
 
 func (c *ControlClient) ConfigureATPA(op sim.ATPAConfigOp, id string, callback func(output string, err error)) {

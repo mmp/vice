@@ -8,7 +8,6 @@ import (
 	"cmp"
 	"fmt"
 	"slices"
-	"strconv"
 	"strings"
 
 	av "github.com/mmp/vice/aviation"
@@ -467,94 +466,6 @@ func (rd *RouteDrawer) drawAirspaceUI(c *client.ControlClient) {
 			imgui.EndTable()
 		}
 		imgui.TreePop()
-	}
-}
-
-///////////////////////////////////////////////////////////////////////////
-// Informational tables
-
-func DrawTowerListsUI(c *client.ControlClient) {
-	if !imgui.CollapsingHeaderBoolPtr("Tower/Coordination Lists", nil) {
-		return
-	}
-	if !imgui.BeginTableV("tclists", 3, TableFlags, imgui.Vec2{}, 0) {
-		return
-	}
-	defer imgui.EndTable()
-
-	imgui.TableSetupColumn("Id")
-	imgui.TableSetupColumn("Type")
-	imgui.TableSetupColumn("Airports")
-	imgui.TableHeadersRow()
-
-	for i, ap := range c.TowerListAirports() {
-		imgui.TableNextRow()
-		imgui.TableNextColumn()
-		imgui.Text(strconv.Itoa(i + 1))
-		imgui.TableNextColumn()
-		imgui.Text("Tower")
-		imgui.TableNextColumn()
-		imgui.Text(string(ap))
-	}
-
-	cl := util.DuplicateSlice(c.State.FacilityAdaptation.Lists.Coordination)
-	slices.SortFunc(cl, func(a, b sim.CoordinationList) int { return strings.Compare(a.Id, b.Id) })
-
-	for _, list := range cl {
-		imgui.TableNextRow()
-		imgui.TableNextColumn()
-		imgui.Text(list.Id)
-		imgui.TableNextColumn()
-		imgui.Text("Coord. (" + list.Name + ")")
-		imgui.TableNextColumn()
-		imgui.Text(joinWrapped(list.Airports, 1000))
-	}
-}
-
-func DrawAirspaceAwarenessUI(c *client.ControlClient) {
-	userPos := c.State.PrimaryPositionForTCW(c.State.UserTCW)
-	userArea := ""
-	if ctrl, ok := c.State.Controllers[userPos]; ok {
-		userArea = ctrl.Area
-	}
-	aa := c.State.FacilityAdaptation.AirspaceAwarenessForArea(userArea)
-	if len(aa) == 0 || !imgui.CollapsingHeaderBoolPtr("Airspace Awareness", nil) {
-		return
-	}
-	if !imgui.BeginTableV("awareness", 4, TableFlags, imgui.Vec2{}, 0) {
-		return
-	}
-	defer imgui.EndTable()
-
-	imgui.TableSetupColumn("Fix")
-	imgui.TableSetupColumn("Altitude")
-	imgui.TableSetupColumn("A/C Type")
-	imgui.TableSetupColumn("Controller")
-	imgui.TableHeadersRow()
-
-	for _, aware := range aa {
-		for _, fix := range aware.Fix {
-			imgui.TableNextRow()
-			imgui.TableNextColumn()
-			imgui.Text(fix)
-			imgui.TableNextColumn()
-			alt := ""
-			if aware.AltitudeRange[0] > 0 {
-				if aware.AltitudeRange[1] < 60000 {
-					alt = av.FormatAltitude(float32(aware.AltitudeRange[0])) + " - " +
-						av.FormatAltitude(float32(aware.AltitudeRange[1]))
-				} else {
-					alt = av.FormatAltitude(float32(aware.AltitudeRange[0])) + "+"
-				}
-			} else if aware.AltitudeRange[1] < 60000 {
-				alt = av.FormatAltitude(float32(aware.AltitudeRange[1])) + "-"
-			}
-			imgui.Text(alt)
-			imgui.TableNextColumn()
-			imgui.Text(strings.Join(aware.AircraftType, ", "))
-			imgui.TableNextColumn()
-			imgui.Text(aware.ReceivingController)
-		}
 	}
 }
 

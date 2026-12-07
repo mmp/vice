@@ -6,16 +6,13 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
-	"net/http"
-	"net/http/httptest"
-	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/mmp/vice/math"
 	viceserver "github.com/mmp/vice/server"
 	"github.com/mmp/vice/speech/stt"
 	"github.com/mmp/vice/util"
@@ -186,105 +183,6 @@ func TestRestates(t *testing.T) {
 	}
 }
 
-func TestCommandShape(t *testing.T) {
-	ac := stt.Aircraft{
-		Callsign:            "AAL123",
-		Fixes:               map[string]string{"mysh": "MYSHN", "camrn": "CAMRN", "rn": "RN"},
-		CandidateApproaches: map[string]string{"ILS Runway 22L": "I22L"},
-	}
-	for cmd, want := range map[string]string{
-		"CMYSHN/A62":   "C<fix>/A#",
-		"CCAMRN/A30+":  "C<fix>/A#+",
-		"S170/UCAMRN":  "S#/U<fix>",
-		"ACAMRN/CI22L": "A<fix>/C<appr>",
-		"EI22L":        "E<appr>",
-		"EVA25L":       "EVA#",
-		"DVS":          "DVS",
-		"SQ1234":       "SQ#",
-		"ATIS/Q":       "ATIS/<letter>",
-	} {
-		if got := commandShape(cmd, ac); got != want {
-			t.Errorf("%s: got %s, want %s", cmd, got, want)
-		}
-	}
-}
-
-func TestSave(t *testing.T) {
-	r := testReport("2026-11-24/150405.000-1", "s", 0, "american one twenty three descend and maintain five thousand",
-		"AAL123 D50")
-	it := decodeItem(newDecoder(nil), r, false, nil, nil)
-	if it.current != "AAL123 D50" {
-		t.Fatalf("decoded %q", it.current)
-	}
-	other := decodeItem(newDecoder(nil), testReport("2026-11-24/150410.000-2", "s", 5,
-		"american one twenty three descend and maintain five thousand", "AAL123 D50"), false, nil, nil)
-
-	it.sample = true
-	dir := t.TempDir()
-	labelsDir := filepath.Join(dir, "labels")
-	dismissedPath := filepath.Join(dir, "dismissed.json")
-	s := newServer([]*item{it, other}, labelsDir, filepath.Join(dir, "flagged"), dismissedPath, make(map[string]string),
-		filepath.Join(dir, "ignored.json"), make(map[string]string))
-	h := s.handler()
-	post := func(url string, a answer) *httptest.ResponseRecorder {
-		b, _ := json.Marshal(a)
-		w := httptest.NewRecorder()
-		h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, url, bytes.NewReader(b)))
-		return w
-	}
-
-	if w := post("/api/save", answer{ID: r.ID, Answer: "DAL1 D50"}); w.Code != http.StatusBadRequest {
-		t.Errorf("saved an answer for an aircraft not in the context: %d", w.Code)
-	}
-	w := post("/api/save", answer{ID: r.ID, Answer: "AAL123  D40", Note: "minor deviation: said five thousand"})
-	var res saved
-	if err := json.Unmarshal(w.Body.Bytes(), &res); err != nil || w.Code != http.StatusOK {
-		t.Fatalf("save: %d %s", w.Code, w.Body)
-	}
-	if res.Passes || res.Path != reportFilePath(labelsDir, r.ID) {
-		t.Errorf("an answer the decoder does not give went to %s, passes %v", res.Path, res.Passes)
-	}
-	labels, err := readReportFiles(labelsDir, func(l label) string { return l.Report })
-	if err != nil {
-		t.Fatal(err)
-	}
-	if l := labels[r.ID]; len(labels) != 1 || l.Callsign != "AAL123" || l.Command != "D40" || l.Note == "" ||
-		!l.Sample {
-		t.Errorf("saved %+v", labels)
-	}
-
-	if w := post("/api/dismiss", answer{ID: other.report.ID}); w.Code != http.StatusOK {
-		t.Fatalf("dismiss: %d %s", w.Code, w.Body)
-	}
-	b, err := os.ReadFile(dismissedPath)
-	if err != nil || !bytes.Contains(b, []byte(other.report.ID)) {
-		t.Errorf("dismissed file %s, %v", b, err)
-	}
-	if len(s.items) != 0 {
-		t.Errorf("%d transmissions left after saving one and dismissing the other", len(s.items))
-	}
-
-	// Undo takes back the dismissal, then the save, and puts both
-	// transmissions back in order.
-	for range 2 {
-		if w := post("/api/undo", answer{}); w.Code != http.StatusOK {
-			t.Fatalf("undo: %d %s", w.Code, w.Body)
-		}
-	}
-	if len(s.items) != 2 || s.items[0] != it || s.items[1] != other {
-		t.Errorf("after undo the list is %v", s.items)
-	}
-	if _, err := os.Stat(res.Path); !os.IsNotExist(err) {
-		t.Errorf("undo left the label %s", res.Path)
-	}
-	if b, err := os.ReadFile(dismissedPath); err != nil || bytes.Contains(b, []byte(other.report.ID)) {
-		t.Errorf("undo left the dismissal: %s, %v", b, err)
-	}
-	if w := post("/api/undo", answer{}); w.Code != http.StatusBadRequest {
-		t.Errorf("undo with nothing to undo: %d", w.Code)
-	}
-}
-
 // A model is not run on a transmission that vice transcribed with it: vice's
 // transcript stands in for the model's.
 func TestViceTranscriptStandsInForItsModel(t *testing.T) {
@@ -395,147 +293,6 @@ func TestInterleave(t *testing.T) {
 	}
 }
 
-// A flag needs a note, takes the transmission out of the list, and can be
-// undone.
-func TestFlag(t *testing.T) {
-	r := testReport("2026-11-22/021356.331-1913", "s", 0, "american one twenty three expect rnav runway one", "AAL123")
-	it := decodeItem(newDecoder(nil), r, false, nil, nil)
-	dir := t.TempDir()
-	flaggedDir := filepath.Join(dir, "flagged")
-	s := newServer([]*item{it}, filepath.Join(dir, "labels"), flaggedDir, filepath.Join(dir, "dismissed.json"),
-		make(map[string]string), filepath.Join(dir, "ignored.json"), make(map[string]string))
-	h := s.handler()
-	post := func(url string, a answer) *httptest.ResponseRecorder {
-		b, _ := json.Marshal(a)
-		w := httptest.NewRecorder()
-		h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, url, bytes.NewReader(b)))
-		return w
-	}
-
-	if w := post("/api/flag", answer{ID: r.ID}); w.Code != http.StatusBadRequest {
-		t.Errorf("flagged with no note: %d", w.Code)
-	}
-	if w := post("/api/flag", answer{ID: r.ID, Note: "RNAV runway 1 is not in the context"}); w.Code != http.StatusOK {
-		t.Fatalf("flag: %d %s", w.Code, w.Body)
-	}
-	flags, err := readReportFiles(flaggedDir, func(f investigation) string { return f.Report })
-	if err != nil || len(flags) != 1 || flags[r.ID].Note == "" || len(s.items) != 0 {
-		t.Fatalf("flags %v, %v; %d left in the list", flags, err, len(s.items))
-	}
-
-	if w := post("/api/undo", answer{}); w.Code != http.StatusOK || len(s.items) != 1 {
-		t.Fatalf("undo: %d, %d in the list", w.Code, len(s.items))
-	}
-	if flags, err := readReportFiles(flaggedDir, func(f investigation) string { return f.Report }); err != nil ||
-		len(flags) != 0 {
-		t.Errorf("undo left flags %v, %v", flags, err)
-	}
-}
-
-// An ignore takes out all of the reporter's transmissions, by the reporter
-// ID or else the session ID, and an undo puts them back where they were.
-func TestIgnore(t *testing.T) {
-	transcript := "american one twenty three descend and maintain five thousand"
-	var items []*item
-	add := func(id, session, reporter string) {
-		r := testReport(id, session, len(items), transcript, "AAL123 D50")
-		r.ReporterID = reporter
-		items = append(items, &item{report: r})
-	}
-	add("d/1", "s1", "alice")
-	add("d/2", "s2", "")
-	add("d/3", "s3", "alice")
-	add("d/4", "s2", "")
-	add("d/5", "s4", "bob")
-	dir := t.TempDir()
-	ignoredPath := filepath.Join(dir, "ignored.json")
-	s := newServer(slices.Clone(items), filepath.Join(dir, "labels"), filepath.Join(dir, "flagged"),
-		filepath.Join(dir, "dismissed.json"), make(map[string]string), ignoredPath, make(map[string]string))
-	h := s.handler()
-	post := func(url string, a answer) *httptest.ResponseRecorder {
-		b, _ := json.Marshal(a)
-		w := httptest.NewRecorder()
-		h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, url, bytes.NewReader(b)))
-		return w
-	}
-	left := func() []string {
-		return util.MapSlice(s.items, func(it *item) string { return it.report.ID })
-	}
-
-	if w := post("/api/ignore", answer{ID: "d/3"}); w.Code != http.StatusOK {
-		t.Fatalf("ignore: %d %s", w.Code, w.Body)
-	}
-	if w := post("/api/ignore", answer{ID: "d/4"}); w.Code != http.StatusOK {
-		t.Fatalf("ignore: %d %s", w.Code, w.Body)
-	}
-	if got := left(); !slices.Equal(got, []string{"d/5"}) {
-		t.Errorf("left %v, want d/5", got)
-	}
-	ignored := make(map[string]string)
-	if err := readJSON(ignoredPath, &ignored); err != nil || len(ignored) != 2 || ignored["alice"] == "" ||
-		ignored["s2"] == "" {
-		t.Errorf("ignored file %v, %v", ignored, err)
-	}
-
-	if w := post("/api/undo", answer{}); w.Code != http.StatusOK {
-		t.Fatalf("undo: %d %s", w.Code, w.Body)
-	}
-	if w := post("/api/undo", answer{}); w.Code != http.StatusOK {
-		t.Fatalf("undo: %d %s", w.Code, w.Body)
-	}
-	if got := left(); !slices.Equal(got, []string{"d/1", "d/2", "d/3", "d/4", "d/5"}) {
-		t.Errorf("undo left %v, want the original order", got)
-	}
-	ignored = make(map[string]string)
-	if err := readJSON(ignoredPath, &ignored); err != nil || len(ignored) != 0 {
-		t.Errorf("undo left the ignored file %v, %v", ignored, err)
-	}
-}
-
-// The decode cache gives the same outputs on a second run without decoding,
-// and a different fingerprint, from a change to the decoder, empties it.
-func TestDecodeCache(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "decodes.json")
-	r := decodedReport(t, "d/1", 0, "american one twenty three descend and maintain five thousand")
-
-	cache, err := loadDecodeCache(path, "one")
-	if err != nil {
-		t.Fatal(err)
-	}
-	first := decodeItem(newDecoder(cache), r, false, nil, nil)
-	if err := cache.save(); err != nil {
-		t.Fatal(err)
-	}
-
-	cache, err = loadDecodeCache(path, "one")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if a, ok := cache.lookup("d/1\x00"+viceModel, r.Transcript); !ok || a.Decoded != first.current {
-		t.Errorf("cached %+v, %v; decoded %q", a, ok, first.current)
-	}
-	// A cached output stands in for the decoder's.
-	cache.store("d/1\x00"+viceModel, r.Transcript, stt.Attempt{Transcript: r.Transcript, Decoded: "AAL123 H090"})
-	if it := decodeItem(newDecoder(cache), r, false, nil, nil); it.current != "AAL123 H090" {
-		t.Errorf("decoded %q, not the cached output", it.current)
-	}
-
-	// What the nav traces add to the context changes the decoder's input,
-	// so an output from before does not stand in.
-	traced := *r
-	traced.traceContext = "0123456789abcdef"
-	if it := decodeItem(newDecoder(cache), &traced, false, nil, nil); it.current != first.current {
-		t.Errorf("decoded %q with a trace context, want %q", it.current, first.current)
-	}
-
-	if cache, err = loadDecodeCache(path, "two"); err != nil {
-		t.Fatal(err)
-	}
-	if _, ok := cache.lookup("d/1\x00"+viceModel, r.Transcript); ok {
-		t.Error("a cache for another fingerprint was used")
-	}
-}
-
 // Speakers, as their reporter IDs or computers name them, take turns: each
 // one's best transmission comes before any speaker's second.
 func TestTakeTurns(t *testing.T) {
@@ -562,5 +319,77 @@ func TestTakeTurns(t *testing.T) {
 	}
 	if want := []string{"a1", "c1", "b1", "d1", "a2", "b2", "a3"}; !slices.Equal(got, want) {
 		t.Errorf("order %v, want %v", got, want)
+	}
+}
+
+// The signals say what the fix prior did, and they do not change the order
+// of the list.
+func TestFixPriorSignals(t *testing.T) {
+	at := math.Point2LL{-80, 35}
+	north := func(nm float32) math.Point2LL { return math.Point2LL{at[0], at[1] + nm/60} }
+	// A departure on the heading leg of its SID, with FITON first on its
+	// route, and the same aircraft with FITON last and far away.
+	near := stt.Aircraft{Callsign: "AAL123", State: "departure", Altitude: 3000, HeadingLeg: true, Position: at,
+		Fixes: map[string]string{"Fiton": "FITON", "Mrpit": "MRPIT", "Hookz": "HOOKZ", "Carwn": "CARWN"},
+		RouteWaypoints: []stt.Waypoint{{Fix: "FITON", Location: north(12)}, {Fix: "MRPIT", Location: north(40)},
+			{Fix: "HOOKZ", Location: north(90)}, {Fix: "CARWN", Location: north(200)}}}
+	far := near
+	far.HeadingLeg = false
+	far.RouteWaypoints = []stt.Waypoint{{Fix: "CARWN", Location: north(12)}, {Fix: "MRPIT", Location: north(40)},
+		{Fix: "HOOKZ", Location: north(90)}, {Fix: "FITON", Location: north(200)}}
+
+	makeReport := func(id string, seconds int, transcript string, ac stt.Aircraft) *report {
+		r := testReport(id, id, seconds, transcript, "")
+		r.STTAircraft = map[string]stt.Aircraft{"American 123": ac}
+		out, err := stt.NewTranscriber(nil).DecodeTranscript(r.BuildAircraftMap(), transcript, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		r.Callsign, r.Command, _ = strings.Cut(out, " ")
+		return r
+	}
+	unlocated := near
+	unlocated.Position, unlocated.HeadingLeg, unlocated.RouteWaypoints = math.Point2LL{}, false, nil
+	reports := []*report{
+		makeReport("d/absent", 0, "american one twenty three climb and maintain five thousand", unlocated),
+		makeReport("d/applies", 100, "american one twenty three climb and maintain five thousand", near),
+		makeReport("d/declines", 200, "american one twenty three cleared direct flight", far),
+		makeReport("d/decides", 300, "american one twenty three cleared direct flight", near),
+	}
+	decoded := decodeAll(reports, nil, nil, nil, nil)
+	labelRules := make(map[string]int)
+	for _, it := range decoded {
+		for _, rule := range it.shipped.Rules {
+			labelRules[rule] = rareLabels
+		}
+	}
+	items := rank(decoded, nil, map[string]int{"C#": rareLabels, "D<fix>": rareLabels, "SAYAGAIN/FIX": rareLabels}, labelRules)
+
+	byID := make(map[string]*item)
+	for _, it := range items {
+		t.Logf("%s: %q, without the fix context %q, score %d, %q", it.report.ID, it.shipped.Decoded, it.unlocated, it.score, it.signals)
+		byID[it.report.ID] = it
+		if it.sample != (it.score == 0) {
+			t.Errorf("%s: sample %v with score %d", it.report.ID, it.sample, it.score)
+		}
+	}
+	priorSignal := func(id string) string {
+		i := slices.IndexFunc(byID[id].signals, func(s string) bool { return strings.HasPrefix(s, "fix prior: ") })
+		if i < 0 {
+			return ""
+		}
+		return byID[id].signals[i]
+	}
+	if it := byID["d/decides"]; it.shipped.Decoded != "AAL123 DFITON" || it.unlocated != "AAL123 SAYAGAIN/FIX" ||
+		!strings.Contains(priorSignal("d/decides"), "AAL123 SAYAGAIN/FIX") {
+		t.Errorf("the fix prior's decode is %q, and %q without the fix context; signals %q", it.shipped.Decoded, it.unlocated, it.signals)
+	}
+	if !strings.Contains(priorSignal("d/declines"), "no fix is likely enough") {
+		t.Errorf("signals of a decode that still asks for the fix: %q", byID["d/declines"].signals)
+	}
+	for _, id := range []string{"d/applies", "d/absent"} {
+		if s := priorSignal(id); s != "" {
+			t.Errorf("%s has the signal %q", id, s)
+		}
 	}
 }

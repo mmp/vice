@@ -1073,3 +1073,22 @@ func (rls RunwayLaunchState) Dump(airport av.ICAOAirportCode, runway av.RunwayID
 		fmt.Printf("    next VFR in %s, rate %f\n", rls.NextVFRSpawn.Sub(now), rls.VFRSpawnRate)
 	}
 }
+
+// GetDepartureController returns the TCP responsible for a departure given the
+// airport, runway, and SID. Checks in order: airport/SID, airport/runway, airport only.
+func (s *Sim) GetDepartureController(airport av.ICAOAirportCode, runway, sid string) TCP {
+	if sid != "" {
+		if tcp, ok := s.DepartureAssignments[string(airport)+"/"+sid]; ok {
+			return tcp
+		}
+	}
+	if runway != "" {
+		if tcp, ok := s.DepartureAssignments[string(airport)+"/"+runway]; ok {
+			return tcp
+		}
+	}
+	if tcp, ok := s.DepartureAssignments[string(airport)]; ok {
+		return tcp
+	}
+	return ""
+}

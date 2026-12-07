@@ -10,86 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mmp/vice/log"
-	"github.com/mmp/vice/math"
-	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/util"
 )
-
-func RandomizeRoute(w []Waypoint, r *rand.Rand, randomizeAltitudeRange bool, perf AircraftPerformance, nmPerLongitude float32,
-	magneticVariation float32, airport ICAOAirportCode, lg *log.Logger) {
-	// Random values used for altitude and position randomization
-	rtheta, rrad := r.Float32(), r.Float32()
-	ralt := r.Float32()
-
-	// We use this to some random variation to the random sample after each
-	// use. In this way, there's some correlation between adjacent
-	// waypoints: if they're relatively high at one, they'll tend to be
-	// relatively high at the next one, though the random choices still
-	// vary a bit.
-	jitter := func(v float32) float32 {
-		v += r.Float32Range(-0.1, 0.1)
-		if v < 0 {
-			v = -v
-		} else if v > 1 {
-			v = 1 - (v - 1)
-		}
-		return v
-	}
-
-	for i := range w {
-		wp := &w[i]
-		if rad := wp.Radius(); rad > 0 {
-			// Work in nm coordinates
-			p := math.LL2NM(wp.Location, nmPerLongitude)
-
-			// radius and theta
-			r := math.Sqrt(rrad) * rad // equi-area mapping
-			const Pi = 3.1415926535
-			t := 2 * Pi * rtheta
-
-			pp := math.Add2f(p, math.Scale2f(math.SinCos(t), r))
-			wp.Location = math.NM2LL(pp, nmPerLongitude)
-			wp.InitExtra().Radius = 0 // clean up
-
-			rtheta = jitter(rtheta)
-			rrad = jitter(rrad)
-		} else if sh := wp.Shift(); sh > 0 {
-			p0, p1 := math.LL2NM(w[i-1].Location, nmPerLongitude), math.LL2NM(w[i].Location, nmPerLongitude)
-			v := math.Normalize2f(math.Sub2f(p1, p0))
-			t := math.Lerp(rrad, -sh, sh)
-			p := math.Add2f(p1, math.Scale2f(v, t))
-			wp.Location = math.NM2LL(p, nmPerLongitude)
-
-			wp.InitExtra().Shift = 0 // clean up
-
-			rrad = jitter(rrad)
-		}
-
-		// Airwork maneuvers through the whole of its waypoint's range.
-		if randomizeAltitudeRange && wp.AirworkMinutes() == 0 {
-			if ar := wp.AltitudeRestriction(); ar != nil {
-				low, high := ar.Range[0], ar.Range[1]
-				// We should clamp low to be a few hundred feet AGL, but
-				// hopefully we'll generally be given a full range.
-				if high == MaxAltitude {
-					high = low + 3000
-				}
-				// Cap at VFR max (17,500') since randomizeAltitudeRange is only true for VFR.
-				// This prevents VFR aircraft from being assigned altitudes in Class A airspace.
-				const maxVFRAltitude = 17500
-				high = min(high, maxVFRAltitude)
-				low = min(low, maxVFRAltitude)
-				alt := math.Lerp(ralt, low, high)
-
-				// Update the altitude restriction to just be the single altitude.
-				wp.SetAltitudeRestriction(MakeAtAltitudeRestriction(alt))
-
-				ralt = jitter(ralt)
-			}
-		}
-	}
-}
 
 func parsePTExtent(pt *ProcedureTurn, extent string) error {
 	if len(extent) == 0 {
@@ -946,53 +868,6 @@ func parseWaypoints(str string) (WaypointArray, error) {
 	}
 
 	return waypoints, nil
-}
-
-// ParseAltitudeRestriction parses an altitude restriction in the compact
-// text format used in scenario definition files.
-func ParseAltitudeRestriction(s string) (*AltitudeRestriction, error) {
-	n := len(s)
-	if n == 0 {
-		return nil, fmt.Errorf("%s: no altitude provided for crossing restriction", s)
-	}
-
-	if s[n-1] == '-' {
-		// At or below
-		alt, err := strconv.Atoi(s[:n-1])
-		if err != nil {
-			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
-		}
-		ar := MakeAtOrBelowAltitudeRestriction(float32(alt))
-		return &ar, nil
-	} else if s[n-1] == '+' {
-		// At or above
-		alt, err := strconv.Atoi(s[:n-1])
-		if err != nil {
-			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
-		}
-		ar := MakeAtOrAboveAltitudeRestriction(float32(alt))
-		return &ar, nil
-	} else if alts := strings.Split(s, "-"); len(alts) == 2 {
-		// Between
-		if low, err := strconv.Atoi(alts[0]); err != nil {
-			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
-		} else if high, err := strconv.Atoi(alts[1]); err != nil {
-			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
-		} else if low > high {
-			return nil, fmt.Errorf("%s: low altitude %d is above high altitude %d", s, low, high)
-		} else {
-			ar := MakeRangeAltitudeRestriction(float32(low), float32(high))
-			return &ar, nil
-		}
-	} else {
-		// At
-		if alt, err := strconv.Atoi(s); err != nil {
-			return nil, fmt.Errorf("%s: error parsing altitude restriction: %v", s, err)
-		} else {
-			ar := MakeAtAltitudeRestriction(float32(alt))
-			return &ar, nil
-		}
-	}
 }
 
 // RouteWaypoints converts a real-world route from the city-pair database into

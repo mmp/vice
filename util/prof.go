@@ -13,6 +13,7 @@ import (
 	"runtime/pprof"
 	"runtime/trace"
 	"slices"
+	"strings"
 	"sync"
 	"syscall"
 	"time"
@@ -256,4 +257,12 @@ func writeProfile(ptype string, debug int, lg *log.Logger) {
 		}
 		f.Close()
 	}
+}
+
+// DebuggerIsRunning returns true if we are running under a debugger; this
+// allows inhibiting various timeouts that may otherwise get in the way of
+// debugging. Currently only detects dlv (TODO others as applicable).
+func DebuggerIsRunning() bool {
+	dlv, ok := os.LookupEnv("_")
+	return ok && strings.HasSuffix(dlv, "/dlv")
 }

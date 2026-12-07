@@ -443,3 +443,53 @@ func (wa WaypointArray) takeAirways(loc Locator, e *util.ErrorLogger) WaypointAr
 	}
 	return out
 }
+
+///////////////////////////////////////////////////////////////////////////
+// Airways
+
+type AirwayLevel int
+
+const (
+	AirwayLevelAll = iota
+	AirwayLevelLow
+	AirwayLevelHigh
+)
+
+type AirwayDirection int
+
+const (
+	AirwayDirectionAny = iota
+	AirwayDirectionForward
+	AirwayDirectionBackward
+)
+
+type AirwayFix struct {
+	Fix       string
+	Level     AirwayLevel
+	Direction AirwayDirection
+}
+
+type Airway struct {
+	Name  string
+	Fixes []AirwayFix
+}
+
+func (a Airway) WaypointsBetween(wp0, wp1 string) ([]Waypoint, bool) {
+	start := slices.IndexFunc(a.Fixes, func(f AirwayFix) bool { return f.Fix == wp0 })
+	end := slices.IndexFunc(a.Fixes, func(f AirwayFix) bool { return f.Fix == wp1 })
+	// A route that joins and leaves the airway at the same fix names no
+	// stretch of it, and walking from one to the other would run off the end.
+	if start == -1 || end == -1 || start == end {
+		return nil, false
+	}
+
+	var wps []Waypoint
+	delta := util.Select(start < end, 1, -1)
+	// Index so that we return waypoints exclusive of wp0 and wp1
+	for i := start + delta; i != end; i += delta {
+		wp := Waypoint{Fix: a.Fixes[i].Fix}
+		wp.InitExtra().Airway = a.Name // maintain the identity that we're on an airway
+		wps = append(wps, wp)
+	}
+	return wps, true
+}

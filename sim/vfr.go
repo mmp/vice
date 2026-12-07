@@ -76,16 +76,6 @@ func (s *Sim) RequestFlightFollowing() error {
 	return nil
 }
 
-func (s *Sim) TriggerEmergency(name string) {
-	// Find the specified emergency type by name
-	if idx := slices.IndexFunc(s.State.Emergencies, func(em Emergency) bool { return em.Name == name }); idx == -1 {
-		s.lg.Error("triggerEmergency: emergency not found", "name", name)
-	} else {
-		s.triggerEmergency(idx)
-	}
-	s.publish()
-}
-
 func (s *Sim) requestRandomFlightFollowing() error {
 	candidates := make(map[av.ADSBCallsign]TCP)
 
@@ -323,38 +313,4 @@ func (s *Sim) generateFlightFollowingMessage(ac *Aircraft, r *rand.Rand) *speech
 
 	rt.Type = speech.RadioTransmissionContact
 	return rt
-}
-
-func (s *Sim) ChangeSquawk(tcw TCW, callsign av.ADSBCallsign, sq av.Squawk,
-	delayReduction time.Duration) (speech.CommandIntent, error) {
-	return s.dispatchControlledAircraftCommand(tcw, callsign,
-		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			s.enqueueTransponderChange(ac.ADSBCallsign, sq, ac.Mode, delayReduction)
-
-			return speech.TransponderIntent{Code: &sq}
-		})
-}
-
-func (s *Sim) ChangeTransponderMode(tcw TCW, callsign av.ADSBCallsign, mode av.TransponderMode,
-	delayReduction time.Duration) (speech.CommandIntent, error) {
-	return s.dispatchControlledAircraftCommand(tcw, callsign,
-		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			s.enqueueTransponderChange(ac.ADSBCallsign, ac.Squawk, mode, delayReduction)
-
-			return speech.TransponderIntent{Mode: &mode}
-		})
-}
-
-func (s *Sim) Ident(tcw TCW, callsign av.ADSBCallsign, delayReduction time.Duration) (speech.CommandIntent, error) {
-	return s.dispatchControlledAircraftCommand(tcw, callsign,
-		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			return ac.Ident(s.State.SimTime, delayReduction, s.Rand)
-		})
-}
-
-func (s *Sim) ResumeOwnNavigation(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
-	return s.dispatchControlledAircraftCommand(tcw, callsign,
-		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			return ac.ResumeOwnNavigation()
-		})
 }

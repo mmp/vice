@@ -197,24 +197,6 @@ func IsAllLetters(s string) bool {
 	return true
 }
 
-// Given a map from strings to some type T where the keys are assumed to be
-// of the form "foo,bar,bat", return a new map where each comma-delineated
-// string in the keys has its own entry in the returned map.  Returns an
-// error if a key is repeated.
-func CommaKeyExpand[S ~string, T any](in map[S]T) (map[S]T, error) {
-	m := make(map[S]T)
-	for k, v := range in {
-		for s := range strings.SplitSeq(string(k), ",") {
-			s = strings.TrimSpace(s)
-			if _, ok := m[S(s)]; ok {
-				return nil, errors.New("key repeated in map " + s)
-			}
-			m[S(s)] = v
-		}
-	}
-	return m, nil
-}
-
 func Hash(r io.Reader) ([]byte, error) {
 	hash := sha256.New()
 	_, err := io.Copy(hash, r)

@@ -10,11 +10,8 @@ import (
 	"image/color"
 	"image/gif"
 	"image/png"
-	"maps"
 	"os"
 	"slices"
-	"sort"
-	"strings"
 	"time"
 
 	"github.com/mmp/vice/math"
@@ -223,40 +220,4 @@ func captureEncodeFrames(ch chan *image.RGBA) {
 			return
 		}
 	}
-}
-
-func (sp *Scope) qlPositionsString() string {
-	ps := sp.currentPrefs()
-	tcps := slices.Collect(maps.Keys(ps.QuickLookTCPs))
-	sort.Slice(tcps, func(a, b int) bool {
-		aplus, bplus := ps.QuickLookTCPs[tcps[a]], ps.QuickLookTCPs[tcps[b]]
-		if aplus && !bplus {
-			return true
-		} else if bplus && !aplus {
-			return false
-		}
-		return tcps[a] < tcps[b]
-	})
-	for i := range tcps {
-		if ps.QuickLookTCPs[tcps[i]] {
-			tcps[i] += "+"
-		}
-	}
-
-	s := strings.Join(tcps, " ")
-	if len(s) > 32 {
-		// Split if the first line is too long
-		idx := strings.LastIndexByte(s[:32], ' ')
-		if idx != -1 {
-			s = s[:idx] + "\n" + s[idx+1:]
-		}
-		// If it can't fit into two lines, truncate and end with a +
-		if len(s) > 64 {
-			idx := strings.LastIndexByte(s[:64], ' ')
-			if idx != -1 {
-				s = s[:idx] + "+"
-			}
-		}
-	}
-	return s
 }

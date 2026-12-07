@@ -5,7 +5,6 @@
 package main
 
 import (
-	"bufio"
 	"cmp"
 	"encoding/binary"
 	"encoding/json"
@@ -145,84 +144,4 @@ func readSamples(path string) ([]int16, error) {
 // the transcript cache give it.
 func modelName(path string) string {
 	return strings.TrimSuffix(filepath.Base(path), ".bin")
-}
-
-// transcript is one model's transcript of a transmission. The cache file
-// holds one per line.
-type transcript struct {
-	Report string `json:"report"`
-	Model  string `json:"model"`
-	Text   string `json:"text"`
-	Ms     int64  `json:"ms"` // How long the model took on this computer
-	// Retry is the text from the model's second way to transcribe, or nil
-	// if it has none. vice would make it only for an inconclusive first
-	// transcript. The cache holds it for every transmission, so that a
-	// change to the decoder needs no new transcripts.
-	Retry   *string `json:"retry,omitempty"`
-	RetryMs int64   `json:"retry_ms,omitempty"`
-}
-
-type transcriptKey struct {
-	report, model string
-}
-
-// transcriptCache holds the models' transcripts of the transmissions, by
-// report ID and model name.
-type transcriptCache struct {
-	path        string
-	transcripts map[transcriptKey]transcript
-}
-
-// loadTranscriptCache reads the cache in the file at path. A missing file
-// is an empty cache.
-func loadTranscriptCache(path string) (*transcriptCache, error) {
-	c := &transcriptCache{path: path, transcripts: make(map[transcriptKey]transcript)}
-	f, err := os.Open(path)
-	if errors.Is(err, fs.ErrNotExist) {
-		return c, nil
-	} else if err != nil {
-		return nil, err
-	}
-	defer f.Close()
-
-	sc := bufio.NewScanner(f)
-	sc.Buffer(nil, 1<<20)
-	for sc.Scan() {
-		var t transcript
-		if err := json.Unmarshal(sc.Bytes(), &t); err != nil {
-			return nil, fmt.Errorf("%s: %w", path, err)
-		}
-		c.transcripts[transcriptKey{t.Report, t.Model}] = t
-	}
-	return c, sc.Err()
-}
-
-// lookup returns the model's transcript of the report, if the cache has it.
-// A nil cache has none.
-func (c *transcriptCache) lookup(report, model string) (transcript, bool) {
-	if c == nil {
-		return transcript{}, false
-	}
-	t, ok := c.transcripts[transcriptKey{report, model}]
-	return t, ok
-}
-
-// add adds a transcript to the cache and its file.
-func (c *transcriptCache) add(t transcript) error {
-	if err := os.MkdirAll(filepath.Dir(c.path), 0o755); err != nil {
-		return err
-	}
-	f, err := os.OpenFile(c.path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
-	if err != nil {
-		return err
-	}
-	if err := json.NewEncoder(f).Encode(t); err != nil {
-		f.Close()
-		return err
-	}
-	if err := f.Close(); err != nil {
-		return err
-	}
-	c.transcripts[transcriptKey{t.Report, t.Model}] = t
-	return nil
 }

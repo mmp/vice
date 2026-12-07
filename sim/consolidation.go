@@ -540,3 +540,51 @@ func (s *Sim) GetCurrentConsolidation() map[TCW]*TCPConsolidation {
 func (s *Sim) DefaultConsolidation() PositionConsolidation {
 	return deep.MustCopy(s.ScenarioDefaultConsolidation)
 }
+
+// ScenarioRootPosition returns the root position from the scenario's default consolidation.
+func (s *Sim) ScenarioRootPosition() TCP {
+	if root, err := s.ScenarioDefaultConsolidation.RootPosition(); err != nil {
+		return ""
+	} else {
+		return root
+	}
+}
+
+// AllScenarioPositions returns all positions defined in the scenario's default consolidation.
+func (s *Sim) AllScenarioPositions() []TCP {
+	return s.ScenarioDefaultConsolidation.AllPositions()
+}
+
+// humanControlled reports whether a human controller is working the
+// aircraft.
+func (s *Sim) humanControlled(ac *Aircraft) bool {
+	return s.ScenarioDefaultConsolidation.IsHumanPosition(ac.ControllerFrequency)
+}
+
+// isVirtualController returns true if the given position is virtual
+// (i.e., simulated by the system rather than allocated to humans).
+// Virtual controllers auto-accept handoffs and pointouts.
+// Human-allocatable positions (from ControllerConfig) do NOT auto-accept,
+// regardless of whether a human is currently signed in.
+func (s *Sim) isVirtualController(pos ControlPosition) bool {
+	// A controller is virtual if it's a valid control position but NOT
+	// a human-allocatable position (i.e., not in the consolidation hierarchy).
+	if _, ok := s.ControlPositions[TCP(pos)]; !ok {
+		return false
+	}
+	return !s.ScenarioDefaultConsolidation.IsHumanPosition(pos)
+}
+
+func (s *Sim) isTRACONController(pos ControlPosition) bool {
+	ctrl, ok := s.State.Controllers[pos]
+	return ok && !ctrl.ERAMFacility
+}
+
+// areaForTCP returns the TRACON area a control position belongs to, or "" if
+// it has none.
+func (s *Sim) areaForTCP(tcp TCP) string {
+	if ctrl, ok := s.ControlPositions[tcp]; ok {
+		return ctrl.Area
+	}
+	return ""
+}

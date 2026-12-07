@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -813,5 +814,122 @@ func TestHistoricalWindowFitsFlightCells(t *testing.T) {
 	}
 	if w := MaxPublishedRateScale * PrespawnDuration; w > traffic.FlightCellSpan {
 		t.Errorf("sim reads %v before its start but flight cells keep only %v", w, traffic.FlightCellSpan)
+	}
+}
+
+// A route seen filed only at night--noise abatement, typically--wins at
+// night and loses by day; observed aircraft classes steer prop traffic onto
+// the routes props really file.
+func TestOrderScrapedRoutes(t *testing.T) {
+	db.InitDB()
+
+	var night av.HourRanges
+	for _, hour := range []int{22, 23, 0, 1, 2, 3, 4, 5} {
+		night.Add(hour)
+	}
+	var day av.HourRanges
+	for hour := 6; hour <= 21; hour++ {
+		day.Add(hour)
+	}
+
+	var sparse av.HourRanges
+	for _, hour := range []int{0, 5, 9} {
+		sparse.Add(hour)
+	}
+
+	routes := []av.ScrapedRoute{
+		{Route: "TRUKN2 DEDHD RBL LMT HAWKZ8", Count: 116, Hours: day,
+			Aircraft: av.AircraftClassHeavyJet | av.AircraftClassNonheavyJet},
+		{Route: "NIITE4 MOGEE RBL LMT HAWKZ8", Count: 20, Hours: night,
+			Aircraft: av.AircraftClassHeavyJet | av.AircraftClassNonheavyJet},
+		{Route: "PORTE3 ORRCA SHAZM", Count: 8, Aircraft: av.AircraftClassTurboprop,
+			MinAltitude: 16000, MaxAltitude: 20000, Hours: sparse},
+	}
+
+	first := func(hour int, acType string) string {
+		return orderScrapedRoutes(routes, acType, hour, true)[0].Route
+	}
+	if got := first(14, "B738"); !strings.HasPrefix(got, "TRUKN2") {
+		t.Errorf("daytime jet got %q, want the TRUKN2", got)
+	}
+	if got := first(2, "B738"); !strings.HasPrefix(got, "NIITE4") {
+		t.Errorf("nighttime jet got %q, want the night-observed NIITE4", got)
+	}
+	// The turboprop route was observed at only a few scattered hours, but the
+	// hours compare only among routes of matching class: it still comes first
+	// at an hour no one sampled it at.
+	if got := first(14, "DH8D"); !strings.HasPrefix(got, "PORTE3") {
+		t.Errorf("turboprop got %q, want the turboprop-observed PORTE3", got)
+	}
+	// A prop has no prop-observed route; it follows the turboprops, not the
+	// far more-filed jets.
+	if got := first(14, "C172"); !strings.HasPrefix(got, "PORTE3") {
+		t.Errorf("prop got %q, want the turboprop-observed PORTE3", got)
+	}
+
+	// With no time zone known, the hours have no say and the most-filed
+	// suitable route stands.
+	if got := orderScrapedRoutes(routes, "B738", 0, false)[0].Route; !strings.HasPrefix(got, "TRUKN2") {
+		t.Errorf("unknown hour got %q, want the most-filed TRUKN2", got)
+	}
+
+	// The scraped classes record what was seen, not what may match: a heavy
+	// jet whose pair has no heavy-observed route follows the other jets, not
+	// the more-filed turboprop route.
+	observed := []av.ScrapedRoute{
+		{Route: "JETRT J1 FIXES", Count: 10, Aircraft: av.AircraftClassNonheavyJet},
+		{Route: "TPRPT V1 FIXES", Count: 20, Aircraft: av.AircraftClassTurboprop},
+	}
+	if got := orderScrapedRoutes(observed, "B77W", 0, false)[0].Route; got != "JETRT J1 FIXES" {
+		t.Errorf("heavy jet got %q, want the jet-observed route", got)
+	}
+	// With a heavy-observed route present, the heavy takes it.
+	observed = append(observed, av.ScrapedRoute{Route: "HEVYT J2 FIXES", Count: 5,
+		Aircraft: av.AircraftClassHeavyJet})
+	if got := orderScrapedRoutes(observed, "B77W", 0, false)[0].Route; got != "HEVYT J2 FIXES" {
+		t.Errorf("heavy jet got %q, want the heavy-observed route", got)
+	}
+}
+
+// The sim start time is chosen in UTC; a timetable needs it as a local clock
+// time at its airport. KMSP is America/Chicago.
+func TestTimetableStartMinuteSummer(t *testing.T) {
+	// 19:00Z on July 14 is 14:00 CDT.
+	got, err := TimetableStartMinute(time.Date(2026, time.July, 14, 19, 0, 0, 0, time.UTC), "KMSP")
+	if err != nil {
+		t.Fatalf("TimetableStartMinute: %v", err)
+	}
+	if want := 14 * 60; got != want {
+		t.Fatalf("TimetableStartMinute = %d, want %d", got, want)
+	}
+}
+
+func TestTimetableStartMinuteWinter(t *testing.T) {
+	// 20:00Z on January 14 is 14:00 CST; the same local time is an hour later
+	// in UTC than it is in summer.
+	got, err := TimetableStartMinute(time.Date(2026, time.January, 14, 20, 0, 0, 0, time.UTC), "KMSP")
+	if err != nil {
+		t.Fatalf("TimetableStartMinute: %v", err)
+	}
+	if want := 14 * 60; got != want {
+		t.Fatalf("TimetableStartMinute = %d, want %d", got, want)
+	}
+}
+
+func TestTimetableStartMinuteAcrossLocalMidnight(t *testing.T) {
+	// 04:00Z on July 16 is still 23:00 CDT on July 15.
+	got, err := TimetableStartMinute(time.Date(2026, time.July, 16, 4, 0, 0, 0, time.UTC), "KMSP")
+	if err != nil {
+		t.Fatalf("TimetableStartMinute: %v", err)
+	}
+	if want := 23 * 60; got != want {
+		t.Fatalf("TimetableStartMinute = %d, want %d", got, want)
+	}
+}
+
+func TestTimetableStartMinuteRejectsUnknownAirport(t *testing.T) {
+	if _, err := TimetableStartMinute(time.Date(2026, time.July, 14, 0, 0, 0, 0, time.UTC),
+		"XXXX"); err == nil {
+		t.Fatal("expected unknown-airport error")
 	}
 }

@@ -11,6 +11,7 @@ import (
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/platform"
 
+	"github.com/AllenDang/cimgui-go/imgui"
 	glfw3 "github.com/go-gl/glfw/v3.4/glfw"
 )
 
@@ -60,4 +61,55 @@ func (g *glfwPlatform) CreateCursorFromImage(img *image.RGBA, hotspotX, hotspotY
 		return nil, fmt.Errorf("failed to create cursor")
 	}
 	return &cursor{g: g, handle: handle}, nil
+}
+
+func (g *glfwPlatform) createMouseCursors() {
+	g.mouseCursors[imgui.MouseCursorArrow] = glfw3.CreateStandardCursor(glfw3.ArrowCursor)
+	g.mouseCursors[imgui.MouseCursorTextInput] = glfw3.CreateStandardCursor(glfw3.IBeamCursor)
+	g.mouseCursors[imgui.MouseCursorResizeAll] = glfw3.CreateStandardCursor(glfw3.ArrowCursor) // FIXME: GLFW doesn't have this.
+	g.mouseCursors[imgui.MouseCursorResizeNS] = glfw3.CreateStandardCursor(glfw3.VResizeCursor)
+	g.mouseCursors[imgui.MouseCursorResizeEW] = glfw3.CreateStandardCursor(glfw3.HResizeCursor)
+	g.mouseCursors[imgui.MouseCursorResizeNESW] = glfw3.CreateStandardCursor(glfw3.ArrowCursor) // FIXME: GLFW doesn't have this.
+	g.mouseCursors[imgui.MouseCursorResizeNWSE] = glfw3.CreateStandardCursor(glfw3.ArrowCursor) // FIXME: GLFW doesn't have this.
+	g.mouseCursors[imgui.MouseCursorHand] = glfw3.CreateStandardCursor(glfw3.HandCursor)
+
+}
+
+func (g *glfwPlatform) StartCaptureMouse(e math.Extent2D) {
+	g.StopMouseDeltaMode()
+	g.mouseCapture = math.Extent2D{
+		P0: [2]float32{math.Ceil(e.P0[0]), math.Ceil(e.P0[1])},
+		P1: [2]float32{math.Floor(e.P1[0]), math.Floor(e.P1[1])}}
+}
+
+func (g *glfwPlatform) EndCaptureMouse() {
+	g.mouseCapture = math.Extent2D{}
+}
+
+func (g *glfwPlatform) StartMouseDeltaMode() {
+	g.EndCaptureMouse()
+
+	g.mouseDeltaMode = true
+	g.mouseDelta = [2]float32{}
+	g.mouseDeltaStartPos = g.getCursorPos()
+
+	// Put the mouse at the center of the window (where we'll reset it
+	// after each frame) so that there's plenty of room for movement to get
+	// deltas in all directions.
+	wsz := g.WindowSize()
+	wsz[0] /= 2
+	wsz[1] /= 2
+	g.window.SetCursorPos(float64(wsz[0]), float64(wsz[1]))
+	g.mouseDeltaWindowCenter = g.getCursorPos()
+}
+
+func (g *glfwPlatform) StopMouseDeltaMode() {
+	if g.mouseDeltaMode {
+		g.mouseDeltaMode = false
+		g.SetMousePosition(g.mouseDeltaStartPos)
+	}
+}
+
+func (g *glfwPlatform) SetMousePosition(p [2]float32) {
+	g.window.SetCursorPos(float64(p[0]), float64(p[1]))
 }

@@ -1,0 +1,299 @@
+// scenario/validate_test.go
+// Copyright(c) vice contributors, licensed under the GNU Public License, Version 3.
+// SPDX: GPL-3.0-only
+
+package scenario
+
+import (
+	"slices"
+	"strings"
+	"testing"
+
+	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/sim"
+	"github.com/mmp/vice/util"
+)
+
+// TestCheckRouteRevisions checks that the procedure names a scenario writes
+// out itself are reported when they carry a revision the CIFP no longer
+// charts, and left alone when current or when nothing of their name is
+// charted, as with an NRS waypoint that starts like a procedure name.
+func TestCheckRouteRevisions(t *testing.T) {
+	oldDB := db.DB
+	db.DB = &db.StaticDatabase{
+		Airports: map[av.ICAOAirportCode]db.Airport{
+			"KXYZ": {SIDs: map[string]av.SID{"CLIMB5": {}}, STARs: map[string]av.STAR{"DSCND3": {}}},
+			"KABC": {STARs: map[string]av.STAR{"ARRVE4": {}}},
+		},
+	}
+	t.Cleanup(func() { db.DB = oldDB })
+
+	sg := &Group{
+		Airports: map[av.ICAOAirportCode]*av.Airport{"KXYZ": {
+			DepartureRoutes: map[av.RunwayID]map[av.ExitID]av.ExitRoutes{
+				"27": {"CLIMB": {{SID: "CLIMB4"}}, "OTHER": {{SID: "CLIMB5"}, {SID: "VECTR2"}}},
+			},
+			Departures: []av.Departure{
+				{Destination: "KABC", WaypointsString: "CLIMB4 CLIMB J60 KD66Y"},
+				{Destination: "KABC", WaypointsString: "CLIMB5 CLIMB J60 ARRVE3"},
+				{Destination: "KABC", WaypointsString: "CLIMB5 CLIMB J60 ARRVE4"},
+				{Destination: "KDEF", WaypointsString: "CLIMB5 CLIMB J60 ARRVE3"},
+			},
+		}},
+		InboundFlows: map[string]*av.InboundFlow{
+			"EAST": {Arrivals: []av.Arrival{
+				{Airports: []av.ICAOAirportCode{"KXYZ"}, FlightStripDisplayRoute: "ABC DSCND2"},
+				{Airports: []av.ICAOAirportCode{"KXYZ"}, FlightStripDisplayRoute: "ABC DSCND3"},
+			}},
+		},
+	}
+
+	var e util.ErrorLogger
+	checkRouteRevisions(sg, &e)
+	errs := strings.Split(strings.TrimSpace(e.String()), "\n")
+	want := []string{"CLIMB4 isn't a SID", "CLIMB4 isn't a SID", "ARRVE3 isn't a STAR", "DSCND2 isn't a STAR"}
+	if len(errs) != len(want) {
+		t.Fatalf("got %d errors, want %d:\n%s", len(errs), len(want), e.String())
+	}
+	for i, w := range want {
+		if !strings.Contains(errs[i], w) {
+			t.Errorf("error %d: %q doesn't report %q", i, errs[i], w)
+		}
+	}
+}
+
+// TestCheckDepartureAssignments checks that a departure_assignments entry
+// is reported when no departure or go-around can look it up: one naming an
+// exit rather than a SID, a SID no route flies, or a SID whose departures
+// start with a virtual controller in every scenario.
+func TestCheckDepartureAssignments(t *testing.T) {
+	oldDB := db.DB
+	db.DB = &db.StaticDatabase{
+		Airports: map[av.ICAOAirportCode]db.Airport{
+			"KXYZ": {Runways: []av.Runway{{Id: "9"}, {Id: "27"}}},
+			"KABC": {Runways: []av.Runway{{Id: "4"}}},
+		},
+	}
+	t.Cleanup(func() { db.DB = oldDB })
+
+	sg := &Group{
+		Airports: map[av.ICAOAirportCode]*av.Airport{
+			"KXYZ": {DepartureRoutes: map[av.RunwayID]map[av.ExitID]av.ExitRoutes{
+				"27_SOUTH": {
+					"CLIMB": {{SID: "CLIMB5"}},
+					"TOWER": {{SID: "VECTR2", DepartureController: "1T"}},
+				},
+			}},
+			"KABC": {DepartureController: "1T", DepartureRoutes: map[av.RunwayID]map[av.ExitID]av.ExitRoutes{
+				"4": {"CLIMB": {{SID: "CLIMB5"}}},
+			}},
+		},
+		Scenarios: map[string]*Scenario{"S": {ControllerConfiguration: sim.ControllerConfiguration{
+			DefaultConsolidation: sim.PositionConsolidation{"1D": nil},
+		}}},
+	}
+	sg.FacilityConfig.ControlPositions = map[sim.TCP]*av.Controller{"1D": {}, "1T": {}}
+	sg.FacilityConfig.FacilityAdaptation.Configurations = map[string]*sim.FacilityConfiguration{
+		"C": {DepartureAssignments: map[string]sim.TCP{
+			"KXYZ":          "1D", // go-arounds and departures
+			"KXYZ/CLIMB5":   "1D",
+			"KXYZ/27_SOUTH": "1D", // the departure runway as scenarios name it
+			"KXYZ/9":        "1D", // go-arounds land on it
+			"KXYZ/CLIMB":    "1D", // an exit, not a SID
+			"KXYZ/QUAKE2":   "1D", // flown nowhere
+			"KXYZ/VECTR2":   "1D", // its departures start with the virtual 1T
+			"KABC/CLIMB5":   "1D", // so do KABC's
+			"KJKL":          "1D", // not one of the facility's airports
+		}},
+	}
+
+	var e util.ErrorLogger
+	checkDepartureAssignments(map[string]map[string]*Group{"TST": {"G": sg}}, &e)
+	var got []string
+	for line := range strings.SplitSeq(strings.TrimSpace(e.String()), "\n") {
+		if _, spec, ok := strings.Cut(line, "departure_assignments: "); ok {
+			spec, _, _ = strings.Cut(spec, " matches")
+			got = append(got, spec)
+		}
+	}
+	want := []string{`"KABC/CLIMB5"`, `"KJKL"`, `"KXYZ/CLIMB"`, `"KXYZ/QUAKE2"`, `"KXYZ/VECTR2"`}
+	if !slices.Equal(got, want) {
+		t.Errorf("got %v, want %v\n%s", got, want, e.String())
+	}
+}
+
+// TestCheckATISAirports checks that an "atis_airports" list may name any
+// airport that some scenario using it flies, across the facility's groups,
+// and that an airport no such scenario flies, or one listed twice, is
+// reported.
+func TestCheckATISAirports(t *testing.T) {
+	flying := func(departure, arrival av.ICAOAirportCode) *Spec {
+		return &Spec{LaunchConfig: sim.LaunchConfig{
+			DepartureRates:   map[av.ICAOAirportCode]map[av.RunwayID]map[string]float32{departure: nil},
+			InboundFlowRates: map[string]map[string]float32{"FLOW": {string(arrival): 1, "overflights": 1}},
+		}}
+	}
+	fa := sim.FacilityAdaptation{
+		ATISAirports: []av.ICAOAirportCode{"KDEP", "KARR", "KTWO", "KNON"},
+		Configurations: map[string]*sim.FacilityConfiguration{
+			"PLN": {},
+			"OWN": {ATISAirports: []av.ICAOAirportCode{"KOWN", "KOWN", "KTWO"}},
+		},
+	}
+	group := func(scenarios map[string]*Scenario) *Group {
+		return &Group{FacilityConfig: sim.FacilityConfig{FacilityAdaptation: fa}, Scenarios: scenarios}
+	}
+	groups := map[string]*Group{
+		"G1": group(map[string]*Scenario{
+			"facility": {ConfigurationString: "PLN"},
+			"config":   {ConfigurationString: "OWN"},
+		}),
+		"G2": group(map[string]*Scenario{
+			"facility": {ConfigurationString: "PLN"},
+			"scenario": {ConfigurationString: "OWN", ATISAirports: []av.ICAOAirportCode{"KTWO", "KDEP"}},
+		}),
+	}
+	catalogs := map[string]map[string]*Catalog{"TST": {
+		"G1": {Scenarios: map[string]*Spec{"facility": flying("KDEP", "KARR"), "config": flying("KOWN", "KOWN")}},
+		"G2": {Scenarios: map[string]*Spec{"facility": flying("KTWO", "KTWO"), "scenario": flying("KTWO", "KTWO")}},
+	}}
+
+	var e util.ErrorLogger
+	checkATISAirports(map[string]map[string]*Group{"TST": groups}, catalogs, &e)
+	got := util.MapSlice(slices.Collect(e.Errors()), func(s string) string { return strings.TrimPrefix(s, ": ") })
+	unflown := " is not an IFR departure or arrival airport of any scenario that uses this list"
+	want := []string{
+		`TST/G2/scenario: "atis_airports": KDEP` + unflown,
+		`TST: configurations: OWN: "atis_airports": KOWN is listed more than once`,
+		`TST: configurations: OWN: "atis_airports": KTWO` + unflown,
+		`TST: facility_adaptations: "atis_airports": KNON` + unflown,
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+// A polygon written longitude first lands thousands of miles from the
+// facility and is reported; a significant point may name a far-off
+// destination and is not.
+func TestCheckLocationsNearFacility(t *testing.T) {
+	sg := &Group{Name: "test", TRACON: "BHM"}
+	fa := &sg.FacilityConfig.FacilityAdaptation
+	fa.Center.Point2LL = math.Point2LL{-86.75, 33.56}
+	fa.MaxDistance = 200
+	fa.Filters.InhibitCA = sim.FilterRegions{{AirspaceVolume: av.AirspaceVolume{
+		Type: av.AirspaceVolumePolygon,
+		Vertices: []math.Point2LL{
+			{-86.89, 33.53}, {-86.64, 33.67}, {-86.58, 33.61}, // correct
+			{33.46, -86.83}, // longitude first
+		},
+	}}}
+	fa.SignificantPoints = map[string]sim.SignificantPoint{
+		"DVV": {Location: av.ScenarioPoint2LL{Point2LL: math.Point2LL{-104.62, 39.89}}},
+	}
+
+	var e util.ErrorLogger
+	checkLocations(sg, &e)
+	errs := e.String()
+	if !strings.Contains(errs, "InhibitCA[0].AirspaceVolume.Vertices[3]") {
+		t.Errorf("expected the longitude-first vertex to be reported, got %q", errs)
+	}
+	if strings.Contains(errs, "Vertices[0]") || strings.Contains(errs, "SignificantPoints") {
+		t.Errorf("unexpected errors: %q", errs)
+	}
+}
+
+// A location written as a name that resolves far from the facility is likely a
+// misspelling, so the error offers the similarly-spelled fixes nearby.
+func TestCheckLocationsSuggestsNearbyFixes(t *testing.T) {
+	far := math.Point2LL{-81.36, 28.80}
+	oldDB := db.DB
+	db.DB = &db.StaticDatabase{
+		Fixes: map[string]db.Fix{
+			"PAOLA": {Id: "PAOLA", Location: far},
+			"PAOLE": {Id: "PAOLE", Location: math.Point2LL{-94.8, 38.6}},
+		},
+	}
+	t.Cleanup(func() { db.DB = oldDB })
+
+	sg := &Group{Name: "test", TRACON: "MCI"}
+	fa := &sg.FacilityConfig.FacilityAdaptation
+	fa.Center.Point2LL = math.Point2LL{-94.71, 39.30}
+	fa.MaxDistance = 200
+	fa.RestrictionAreas = map[int]av.RestrictionArea{
+		1: {TextPosition: av.ScenarioPoint2LL{String: "PAOLA", Point2LL: far}},
+	}
+
+	var e util.ErrorLogger
+	checkLocations(sg, &e)
+	if errs := e.String(); !strings.Contains(errs, `"PAOLA"`) || !strings.Contains(errs, "Did you mean: PAOLE") {
+		t.Errorf("expected PAOLA to be reported with PAOLE suggested, got %q", errs)
+	}
+}
+
+// TestCheckExitVariants checks that a runway launching two categories' routes
+// to one gate is reported when the routes admit the same aircraft, since
+// published traffic would then be placed on whichever sorts first.
+func TestCheckExitVariants(t *testing.T) {
+	jets := av.AircraftClassHeavyJet | av.AircraftClassNonheavyJet
+	props := av.AircraftClassProp | av.AircraftClassTurboprop
+	vectors := av.ExitRoutes{{SID: "LOGAN4"}}
+	ap := &av.Airport{
+		DepartureRoutes: map[av.RunwayID]map[av.ExitID]av.ExitRoutes{
+			"22R": {
+				"HYLND.P":   {{SID: "LOGAN4"}},
+				"HYLND.J":   {{SID: "HYLND7"}},
+				"SSOXS.P":   {{SID: "LOGAN4", Aircraft: props}},
+				"SSOXS.J":   {{SID: "SSOXS7", Aircraft: jets}},
+				"LBSTA.P":   {{SID: "LOGAN4", Aircraft: props}},
+				"LBSTA.J":   {{SID: "LBSTA8", Aircraft: jets | av.AircraftClassTurboprop}},
+				"DUNKK.HYA": vectors,
+				"DUNKK.MVY": vectors,
+				"BLZZR.J":   {{SID: "BLZZR6"}},
+			},
+		},
+		ExitCategories: map[av.ExitID]string{
+			"HYLND.P": "PROP", "HYLND.J": "JET",
+			"SSOXS.P": "PROP", "SSOXS.J": "JET",
+			"LBSTA.P": "PROP", "LBSTA.J": "JET",
+			"DUNKK.HYA": "PROP", "DUNKK.MVY": "JET",
+			"BLZZR.J": "JET",
+		},
+	}
+
+	var e util.ErrorLogger
+	checkExitVariants(ap, "22R", map[string]bool{"PROP": true, "JET": true}, &e)
+	errs := e.String()
+	for _, want := range []string{
+		`"HYLND.J" (JET) and "HYLND.P" (PROP) both take prop, turboprop, jet to HYLND`,
+		`"LBSTA.J" (JET) and "LBSTA.P" (PROP) both take turboprop to LBSTA`,
+	} {
+		if !strings.Contains(errs, want) {
+			t.Errorf("expected an error containing %q; got %q", want, errs)
+		}
+	}
+	// SSOXS's routes are restricted to disjoint classes; DUNKK's variants share
+	// one route; BLZZR has one route.
+	for _, unwanted := range []string{"SSOXS", "DUNKK", "BLZZR"} {
+		if strings.Contains(errs, unwanted) {
+			t.Errorf("unexpected error mentioning %s: %q", unwanted, errs)
+		}
+	}
+
+	// A scenario launching only one of the categories has nothing to choose.
+	e = util.ErrorLogger{}
+	checkExitVariants(ap, "22R", map[string]bool{"JET": true}, &e)
+	if e.HaveErrors() {
+		t.Errorf("unexpected errors with one category launched: %q", e.String())
+	}
+
+	// A runway launched with no category flies its exits as one flow, where
+	// exit ids rather than category names order the routes.
+	e = util.ErrorLogger{}
+	checkExitVariants(ap, "22R", map[string]bool{"": true}, &e)
+	if e.HaveErrors() {
+		t.Errorf("unexpected errors with every exit launched as one flow: %q", e.String())
+	}
+}

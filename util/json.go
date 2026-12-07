@@ -11,6 +11,8 @@ import (
 	"io"
 	"reflect"
 	"strings"
+
+	"github.com/iancoleman/orderedmap"
 )
 
 ///////////////////////////////////////////////////////////////////////////
@@ -297,4 +299,96 @@ func typeCheckJSON(json any, ty reflect.Type, structTypeCache map[reflect.Type]m
 			}
 		}
 	}
+}
+
+///////////////////////////////////////////////////////////////////////////
+// OrderedMap
+
+type OrderedMap struct {
+	orderedmap.OrderedMap
+}
+
+func (o *OrderedMap) CheckJSON(json any) bool {
+	_, ok := json.(map[string]any)
+	return ok
+}
+
+///////////////////////////////////////////////////////////////////////////
+// SingleOrArray
+
+// SingleOrArray makes it possible to have an object in a JSON file that
+// may be initialized with either a single value or an array of values.  In
+// either case, the object's value is represented by a slice of the
+// underlying type.
+type SingleOrArray[V any] []V
+
+func (s *SingleOrArray[V]) UnmarshalJSON(b []byte) error {
+	if string(b) == "null" {
+		*s = nil
+		return nil
+	}
+
+	if n := len(b); n > 2 && b[0] == '[' && b[n-1] == ']' { // Array
+		var v []V
+		err := json.Unmarshal(b, &v)
+		if err != nil {
+			return err
+		}
+		*s = v
+		return nil
+	} else {
+		var v V
+		err := json.Unmarshal(b, &v)
+		if err != nil {
+			return err
+		}
+		*s = []V{v}
+		return nil
+	}
+}
+
+func (s *SingleOrArray[V]) CheckJSON(json any) bool {
+	return TypeCheckJSON[V](json) || TypeCheckJSON[[]V](json)
+}
+
+///////////////////////////////////////////////////////////////////////////
+// OneOf
+
+type OneOf[A, B any] struct {
+	A *A
+	B *B
+}
+
+func (o OneOf[A, B]) MarshalJSON() ([]byte, error) {
+	if o.A != nil {
+		return json.Marshal(*o.A)
+	} else if o.B != nil {
+		return json.Marshal(*o.B)
+	} else {
+		return []byte("null"), nil
+	}
+}
+
+func (o *OneOf[A, B]) UnmarshalJSON(j []byte) error {
+	o.A = nil
+	o.B = nil
+	if string(j) == "null" {
+		return nil
+	}
+
+	var a A
+	if err := json.Unmarshal(j, &a); err == nil {
+		o.A = &a
+		return nil
+	}
+	var b B
+	err := json.Unmarshal(j, &b)
+	if err == nil {
+		o.B = &b
+	}
+	return err
+}
+
+func (o OneOf[A, B]) CheckJSON(json any) bool {
+	return TypeCheckJSON[A](json) || TypeCheckJSON[B](json)
 }

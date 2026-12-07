@@ -670,51 +670,6 @@ type DepartureAirline struct {
 	AirlineSpecifier
 }
 
-// TrafficRoutes says how published traffic between an airport and specific
-// other airports is routed, keyed by the other airport's ICAO code.
-type TrafficRoutes struct {
-	Departures map[ICAOAirportCode]TrafficRouteSet `json:"departures"`
-	Arrivals   map[ICAOAirportCode]TrafficRouteSet `json:"arrivals"`
-}
-
-// TrafficRoute is one route and the aircraft classes it applies to.
-type TrafficRoute struct {
-	Route    string        `json:"route"`
-	Aircraft AircraftClass `json:"aircraft,omitempty"`
-}
-
-// TrafficRouteSet is the routes for one city pair; a bare JSON string is
-// shorthand for a single route open to all aircraft.
-type TrafficRouteSet []TrafficRoute
-
-func (ts *TrafficRouteSet) UnmarshalJSON(b []byte) error {
-	if len(b) > 0 && b[0] == '"' {
-		var route string
-		if err := json.Unmarshal(b, &route); err != nil {
-			return err
-		}
-		*ts = TrafficRouteSet{TrafficRoute{Route: route}}
-		return nil
-	}
-	var routes []TrafficRoute
-	if err := json.Unmarshal(b, &routes); err != nil {
-		return err
-	}
-	*ts = routes
-	return nil
-}
-
-// Routes returns the routes the given aircraft type may fly, in listed order.
-func (ts TrafficRouteSet) Routes(db Database, acType string) []string {
-	var routes []string
-	for _, r := range ts {
-		if r.Aircraft.Matches(db, acType) {
-			routes = append(routes, r.Route)
-		}
-	}
-	return routes
-}
-
 // ExitCategory returns the category the airport gives the exit, or "" if it
 // gives it none. A suffix on an exit id selects one of a gate's variants (the
 // runway flow it is flown in, the class of aircraft flying it, an enroute

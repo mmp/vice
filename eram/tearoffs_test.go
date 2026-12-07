@@ -326,3 +326,69 @@ func TestEntryTearOffNotOnToolbar(t *testing.T) {
 		t.Error("Escape didn't cancel the tear-off")
 	}
 }
+
+// DELETE TEAROFF deletes the torn-off button that is middle-clicked along
+// with those picked with left clicks (2.5.1.2).
+func TestDeleteTearoff(t *testing.T) {
+	ep, ctx := makeToolbarTestScope()
+	ps := ep.currentPrefs()
+	font, bright, cursor := toolbarButtonID(t, ep, "FONT"), toolbarButtonID(t, ep, "BRIGHT"), toolbarButtonID(t, ep, "CURSOR")
+	ps.TornOffButtons = map[string][2]float32{font: {100, 600}, bright: {100, 500}, cursor: {100, 400}}
+	ep.handleToolbarInput(ctx)
+	deleteTearoff := placedButtonFace(t, ep, ep.toolbar.layout.main, "DELETE\nTEAROFF").Center()
+	check := func(when string, deleting bool, torn ...string) {
+		t.Helper()
+		if ep.toolbar.deleting != deleting {
+			t.Errorf("%s: DELETE TEAROFF active %v, want %v", when, ep.toolbar.deleting, deleting)
+		}
+		if len(ps.TornOffButtons) != len(torn) {
+			t.Errorf("%s: torn off %v, want %v", when, ps.TornOffButtons, torn)
+		}
+		for _, id := range torn {
+			if _, ok := ps.TornOffButtons[id]; !ok {
+				t.Errorf("%s: %q was deleted", when, id)
+			}
+		}
+	}
+
+	clickToolbarAt(ep, ctx, deleteTearoff, platform.MouseButtonPrimary)
+	clickToolbarAt(ep, ctx, tornOffButton(t, ep, "FONT").face.Center(), platform.MouseButtonTertiary)
+	check("middle click on FONT", false, bright, cursor)
+
+	clickToolbarAt(ep, ctx, deleteTearoff, platform.MouseButtonPrimary)
+	clickToolbarAt(ep, ctx, tornOffButton(t, ep, "BRIGHT").face.Center(), platform.MouseButtonPrimary)
+	clickToolbarAt(ep, ctx, [2]float32{800, 200}, platform.MouseButtonTertiary)
+	check("middle click away from the torn-off buttons", true, bright, cursor)
+	clickToolbarAt(ep, ctx, tornOffButton(t, ep, "CURSOR").face.Center(), platform.MouseButtonTertiary)
+	check("BRIGHT picked and middle click on CURSOR", false)
+}
+
+// A torn-off button's menus are forgotten when it is no longer torn off,
+// so that it displays none when it is torn off again.
+func TestTornOffMenusForgotten(t *testing.T) {
+	ep, ctx := makeToolbarTestScope()
+	ps := ep.currentPrefs()
+	bright := toolbarButtonID(t, ep, "BRIGHT")
+	ps.TornOffButtons = map[string][2]float32{bright: {100, 600}}
+	ep.handleToolbarInput(ctx)
+	ep.setOpenMenus(ep.toolbar.tornOff[0], []string{bright})
+	ep.setOpenMenus(&ep.toolbar.main, []string{toolbarButtonID(t, ep, "VIEWS")})
+
+	delete(ps.TornOffButtons, bright)
+	ep.handleToolbarInput(ctx)
+	if _, ok := ps.OpenToolbarMenus[bright]; ok || len(ps.OpenToolbarMenus[toolbarMainID]) != 1 {
+		t.Errorf("menus displayed after BRIGHT's tear-off went: %q", ps.OpenToolbarMenus)
+	}
+}
+
+// DELETE TEAROFF doesn't pick the toolbar control button, which is moved
+// rather than torn off.
+func TestDeleteTearoffSkipsToolbarControl(t *testing.T) {
+	ep, ctx := makeToolbarTestScope()
+	ep.handleToolbarInput(ctx)
+	ep.toggleDeleteTearoffs()
+	control := &ep.toolbar.layout.control.levels[0].buttons[0]
+	if ep.clickWhileDeletingTearoffs(ctx, toolbarHit{button: control}, toolbarClick{}) || len(ep.toolbar.selected) != 0 {
+		t.Errorf("DELETE TEAROFF took a click on TOOLBAR; picked %v", ep.toolbar.selected)
+	}
+}

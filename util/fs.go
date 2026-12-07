@@ -11,6 +11,8 @@ import (
 	"slices"
 	"strings"
 	"sync"
+
+	"github.com/mmp/vice/log"
 )
 
 type RootFS struct{}
@@ -140,4 +142,43 @@ func findFold(fsys fs.FS, name string) (string, bool) {
 // case, or -1 if there is none.
 func indexFold(entries []fs.DirEntry, name string) int {
 	return slices.IndexFunc(entries, func(e fs.DirEntry) bool { return strings.EqualFold(e.Name(), name) })
+}
+
+type TempFileRegistry struct {
+	mu    sync.Mutex
+	paths map[string]struct{} // group -> path
+}
+
+func MakeTempFileRegistry(lg *log.Logger) *TempFileRegistry {
+	r := &TempFileRegistry{
+		paths: make(map[string]struct{}),
+	}
+
+	return r
+}
+
+func (t *TempFileRegistry) RegisterPath(path string) {
+	t.mu.Lock()
+	t.paths[path] = struct{}{}
+	t.mu.Unlock()
+}
+
+func (t *TempFileRegistry) RemoveAllPrefix(prefix string) {
+	t.mu.Lock()
+	for path := range t.paths {
+		if strings.HasPrefix(path, prefix) {
+			os.Remove(path) // ignore errors
+			delete(t.paths, path)
+		}
+	}
+	t.mu.Unlock()
+}
+
+func (t *TempFileRegistry) RemoveAll() {
+	t.mu.Lock()
+	for path := range t.paths {
+		os.Remove(path) // ignore errors
+	}
+	clear(t.paths)
+	t.mu.Unlock()
 }

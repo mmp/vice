@@ -5,82 +5,19 @@
 package db
 
 import (
-	"bufio"
+	"archive/zip"
+	"bytes"
+	"encoding/xml"
 	"fmt"
-	"io"
+	"slices"
 	"strconv"
 	"strings"
+	"sync"
 
+	"github.com/klauspost/compress/zstd"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/util"
 )
-
-type MagneticGrid struct {
-	MinLatitude, MaxLatitude   float32
-	MinLongitude, MaxLongitude float32
-	LatLongStep                float32
-	Samples                    []float32
-}
-
-func parseMagneticGrid() MagneticGrid {
-	/*
-		1. Download software and coefficients from https://www.ncei.noaa.gov/products/world-magnetic-model
-		2. Build wmm_grid, run with the parameters in the MagneticGrid initializer below, year 2024,
-		   altitude 0 -> 0, select "declination" for output.
-		3. awk '{print $5}' < GridResults.txt | zstd -19 -o magnetic_grid.txt.zst
-	*/
-	mg := MagneticGrid{
-		MinLatitude:  17,
-		MaxLatitude:  75,
-		MinLongitude: -180,
-		MaxLongitude: 150,
-		LatLongStep:  0.25,
-	}
-
-	r := util.LoadResource("magnetic_grid.txt.zst")
-	defer r.Close()
-	br := bufio.NewReader(r)
-	for {
-		line, err := br.ReadString('\n')
-		if err == io.EOF {
-			break
-		} else if err != nil {
-			panic(err)
-		}
-
-		if v, err := strconv.ParseFloat(strings.TrimSpace(line), 32); err != nil {
-			panic(line + ": parsing error: " + err.Error())
-		} else {
-			mg.Samples = append(mg.Samples, float32(v))
-		}
-	}
-
-	nlat := int(1 + (mg.MaxLatitude-mg.MinLatitude)/mg.LatLongStep)
-	nlong := int(1 + (mg.MaxLongitude-mg.MinLongitude)/mg.LatLongStep)
-	if len(mg.Samples) != nlat*nlong {
-		panic(fmt.Sprintf("found %d magnetic grid samples, expected %d x %d = %d",
-			len(mg.Samples), nlat, nlong, nlat*nlong))
-	}
-
-	return mg
-}
-
-func (mg *MagneticGrid) Lookup(p math.Point2LL) (float32, error) {
-	if p[0] < mg.MinLongitude || p[0] > mg.MaxLongitude ||
-		p[1] < mg.MinLatitude || p[1] > mg.MaxLatitude {
-		return 0, fmt.Errorf("lookup point outside sampled grid")
-	}
-
-	nlat := int(1 + (mg.MaxLatitude-mg.MinLatitude)/mg.LatLongStep)
-	nlong := int(1 + (mg.MaxLongitude-mg.MinLongitude)/mg.LatLongStep)
-
-	// Round to nearest
-	lat := min(int((p[1]-mg.MinLatitude)/mg.LatLongStep+0.5), nlat-1)
-	long := min(int((p[0]-mg.MinLongitude)/mg.LatLongStep+0.5), nlong-1)
-
-	// Note: we flip the sign
-	return -mg.Samples[long+nlong*lat], nil
-}
 
 ///////////////////////////////////////////////////////////////////////////
 // MVA
@@ -166,3 +103,160 @@ type MVAHorizontalProjection struct {
 // % zip mva-fus3.zip *FUS3_*zst
 // % mv mva*zip ~/vice/resources/
 // % /bin/rm MVA_*zst MVA_*xml
+
+func parseMVAs() map[string][]MVA {
+	// The MVA files are stored in a zip file to avoid the overhead of
+	// opening lots of files to read them in.
+	z := util.LoadResourceBytes("mva-fus3.zip")
+	zr, err := zip.NewReader(bytes.NewReader(z), int64(len(z)))
+	if err != nil {
+		panic(err)
+	}
+
+	type mvaTracon struct {
+		TRACON string
+		MVAs   []MVA
+	}
+	parsed := make([]mvaTracon, len(zr.File))
+
+	var wg sync.WaitGroup
+	for i, f := range zr.File {
+		// Launch a goroutine for each one so that we load them in
+		// parallel.
+		wg.Go(func() {
+			r, err := f.Open()
+			if err != nil {
+				// Errors are panics since this all happens at startup time
+				// with data that's fixed at release time.
+				panic(err)
+			}
+
+			zr, err := zstd.NewReader(r, zstd.WithDecoderConcurrency(0))
+			if err != nil {
+				panic(err)
+			}
+			defer zr.Close()
+
+			decoder := xml.NewDecoder(zr)
+
+			var mvas []MVA
+			tracon := ""
+			for {
+				// The full XML schema is fairly complex so rather than
+				// declaring a ton of helper types to represent the full
+				// nested complexity, we'll instead walk through until we
+				// find the sections where the MVA altitudes and polygons
+				// are defined.
+				token, _ := decoder.Token()
+				if token == nil {
+					break
+				}
+
+				if se, ok := token.(xml.StartElement); ok {
+					switch se.Name.Local {
+					case "description":
+						// The first <ns1:description> in the file will be
+						// of the form ABE_MVA_FUS3_2022, which gives us
+						// the name of the TRACON we've got (ABE, in that
+						// case). Subsequent descriptions should all be
+						// "MINIMUM VECTORING ALTITUDE (MVA)"
+						var desc string
+						if err := decoder.DecodeElement(&desc, &se); err != nil {
+							panic(fmt.Sprintf("Error decoding element: %v", err))
+						}
+
+						if tracon == "" {
+							var ok bool
+							tracon, _, ok = strings.Cut(desc, "_")
+							if !ok {
+								panic(desc + ": unexpected description string")
+							}
+						} else if desc != "MINIMUM VECTORING ALTITUDE (MVA)" {
+							panic(desc)
+						}
+
+					case "AirspaceVolume":
+						var m MVA
+						if err := decoder.DecodeElement(&m, &se); err != nil {
+							panic(fmt.Sprintf("Error decoding element: %v", err))
+						}
+
+						// Parse the floats and initialize the rings
+						patch := m.Proj.Surface.Patches.PolygonPatch
+						m.ExteriorRing = patch.Exterior.LinearRing.Vertices()
+						for _, in := range patch.Interiors {
+							m.InteriorRings = append(m.InteriorRings, in.LinearRing.Vertices())
+						}
+
+						m.Proj = nil // Don't hold on to the strings
+
+						// Initialize the bounding box
+						m.Bounds = math.Extent2DFromPoints(m.ExteriorRing)
+
+						mvas = append(mvas, m)
+					}
+				}
+			}
+
+			r.Close()
+
+			parsed[i] = mvaTracon{TRACON: tracon, MVAs: mvas}
+		})
+	}
+	wg.Wait()
+
+	// Gathered in the zip's order rather than as the goroutines finish: a
+	// TRACON with more than one MVA chart (D01 has Denver's and Grand
+	// Junction's) takes the volumes of both, always in the same order.
+	mvas := make(map[string][]MVA)
+	for _, m := range parsed {
+		mvas[m.TRACON] = append(mvas[m.TRACON], m.MVAs...)
+	}
+
+	return mvas
+}
+
+// MVAGrid organizes MVA definitions and provides efficient lookups via a
+// grid in lat-long space that records which MVAs overlap grid cells. Grid
+// cells are initialized on demand rather than upfront.
+type MVAGrid struct {
+	mvas    []MVA
+	entries map[[2]int][]MVA
+}
+
+func MakeMVAGrid(mvas []MVA) *MVAGrid {
+	return &MVAGrid{
+		mvas:    slices.Clone(mvas),
+		entries: make(map[[2]int][]MVA),
+	}
+}
+
+func (g *MVAGrid) getEntries(p [2]float32) []MVA {
+	// Quantize coordinates to grid; roughly 6nm resolution
+	pq := [2]int{int(10 * p[0]), int(10 * p[1])}
+
+	if mvas, ok := g.entries[pq]; ok {
+		return mvas
+	} else {
+		// Center of the grid cell
+		pc := [2]float32{(float32(pq[0]) + 0.5) / 10, (float32(pq[1]) + 0.5) / 10}
+
+		mvas := util.FilterSlice(g.mvas, func(m MVA) bool {
+			// Check if grid cell center is within 10nm of the MVA bounds
+			return math.NMDistance2LL(m.Bounds.ClosestPointInBox(pc), pc) < 10
+		})
+		g.entries[pq] = mvas
+		return mvas
+	}
+}
+
+// GetMVA returns the maximum MVA altitude at the given location.
+// Returns 0 if no MVA covers the point.
+func (g *MVAGrid) GetMVA(p [2]float32) int {
+	for _, mva := range g.getEntries(p) {
+		if mva.Inside(p) {
+			return mva.MinimumLimit
+		}
+	}
+	return 0
+}

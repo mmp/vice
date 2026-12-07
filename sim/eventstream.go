@@ -315,3 +315,16 @@ func (e Event) LogValue() slog.Value {
 	}
 	return slog.GroupValue(attrs...)
 }
+
+func (s *Sim) GlobalMessage(tcw TCW, message string) {
+	s.eventStream.Post(Event{
+		Type:           GlobalMessageEvent,
+		WrittenText:    message,
+		FromController: s.State.PrimaryPositionForTCW(tcw),
+	})
+	s.publish()
+}
+
+func (s *Sim) PostEvent(e Event) {
+	s.eventStream.Post(e)
+}

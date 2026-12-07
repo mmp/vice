@@ -21,6 +21,40 @@ import (
 // the recognizer does to numbers: it drops digits, repeats them, and runs
 // a following word into them.
 
+// quantity is what a kind of quantity makes of a digit string: the value
+// it stands for, and how much of the evidence for the digits carries over. A
+// string that is the value as the controller would say it carries all of
+// it; one that must be repaired to be a valid value carries less.
+type quantity struct {
+	value   int
+	quality float32
+}
+
+// Qualities of the repairs that turn a digit string into a valid value.
+const (
+	qualityExact         = 1.0
+	qualityStutter       = 0.95 // a digit was said twice
+	qualityRestored      = 0.90 // a digit the recognizer dropped is put back
+	qualityDroppedFirst  = 0.85 // a leading digit is ignored
+	qualityDroppedLast   = 0.80 // a trailing digit is ignored
+	qualityRounded       = 0.80 // the value is moved to the nearest one that is used
+	qualityMisheardDigit = 0.75 // a digit is replaced
+	qualityUnlikely      = 0.50 // the value is valid but is not said this way
+)
+
+// readQuantity reads the words at pos as a number and interprets each
+// reading with interpret. It returns one match per end position: the
+// interpretation with the most evidence.
+func (d *decoding) readQuantity(pos int, interpret func(r numberReading) (quantity, bool)) []match {
+	var ms []match
+	for _, r := range d.readNumbers(pos) {
+		if in, ok := interpret(r); ok {
+			ms = append(ms, match{end: r.end, evidence: r.evidence * in.quality, values: []any{in.value}})
+		}
+	}
+	return ms
+}
+
 // interpretHeading reads a digit string as a heading, which is spoken as
 // three digits.
 func interpretHeading(r numberReading) (quantity, bool) {

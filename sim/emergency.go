@@ -177,6 +177,16 @@ type EmergencyState struct {
 	NextUpdateTime Time
 }
 
+func (s *Sim) TriggerEmergency(name string) {
+	// Find the specified emergency type by name
+	if idx := slices.IndexFunc(s.State.Emergencies, func(em Emergency) bool { return em.Name == name }); idx == -1 {
+		s.lg.Error("triggerEmergency: emergency not found", "name", name)
+	} else {
+		s.triggerEmergency(idx)
+	}
+	s.publish()
+}
+
 func (s *Sim) triggerEmergency(idx int) bool {
 	if len(s.State.Emergencies) == 0 {
 		s.lg.Warn("triggerEmergency: no emergency types loaded")
