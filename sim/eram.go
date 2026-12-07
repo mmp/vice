@@ -190,12 +190,14 @@ func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) 
 
 	var distance float32
 	var futureWaypoints []math.Point2LL
+	var truncated bool
 
 	for _, wp := range waypointPairs {
 		legDistance := math.NMDistance2LL(currentPos, wp)
 
 		if distance+legDistance >= requiredDistance {
 			// The endpoint is somewhere along this leg
+			truncated = true
 			remainingDistance := requiredDistance - distance
 			bearing := math.Heading2LL(currentPos, wp)
 
@@ -215,10 +217,11 @@ func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) 
 	}
 
 	s.eventStream.Post(Event{
-		Type:         FixCoordinatesEvent,
-		ACID:         acid,
-		WaypointInfo: futureWaypoints,
-		ToController: s.State.PrimaryPositionForTCW(tcw),
+		Type:           FixCoordinatesEvent,
+		ACID:           acid,
+		WaypointInfo:   futureWaypoints,
+		RouteTruncated: truncated,
+		ToController:   s.State.PrimaryPositionForTCW(tcw),
 	})
 	return nil
 }
