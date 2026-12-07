@@ -9,6 +9,7 @@ import (
 	"fmt"
 	gomath "math"
 	"slices"
+	"strings"
 	"time"
 
 	av "github.com/mmp/vice/aviation"
@@ -69,7 +70,7 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 	nasFp := s.initFlightPlan(ac, av.FlightTypeArrival)
 	switch {
 	case filedRoute != "":
-		nasFp.Route = filedRoute
+		nasFp.Route = rerouteSTAR(filedRoute, ac.ArrivalAirport, arr)
 	case arr.FlightStripDisplayRoute != "":
 		nasFp.Route = arr.FlightStripDisplayRoute
 	case arr.STAR != "":
@@ -127,6 +128,19 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 	s.giveFlightStrip(&nasFp, nasFp.TrackingController)
 
 	return s.associateAtSpawn(ac, nasFp)
+}
+
+// rerouteSTAR amends a filed route whose STAR the arrival does not take to end
+// with the arrival's STAR instead, as ATC does when it reroutes a flight. ERAM
+// coordination and fix pairs then see the STAR that the flight flies.
+func rerouteSTAR(route string, airport av.ICAOAirportCode, arr *av.Arrival) string {
+	if star, _ := av.RouteSTAR(db.Lookups{}, route, airport); star == "" || arr.STAR == "" || arr.ServesSTAR(star) {
+		return route
+	}
+	filed, _ := av.RouteFiledSTAR(db.Lookups{}, route, airport)
+	fields := strings.Fields(route)
+	fields[slices.Index(fields, filed)] = arr.STAR
+	return strings.Join(fields, " ")
 }
 
 // Published arrivals come when their data says, so each inbound flow spaces

@@ -7,7 +7,6 @@ package sim
 import (
 	"errors"
 	"fmt"
-	"slices"
 	"time"
 
 	av "github.com/mmp/vice/aviation"
@@ -34,10 +33,11 @@ import (
 // departure leaves through, the STAR an arrival comes in on and the inbound
 // flows that fly it, or the reason the scenario can't fly the route at all.
 type RouteUse struct {
-	Exit    av.ExitID
-	STAR    string
-	Flows   []string
-	Problem string
+	Exit     av.ExitID
+	STAR     string
+	Flows    []string
+	Rerouted bool
+	Problem  string
 }
 
 // PairRoute is one way a directed airport pair is flown, taken from the
@@ -176,10 +176,11 @@ func (ss *CommonState) modeledExits(airport av.ICAOAirportCode) []candidateDepar
 
 // arrivalRouteUse says which of the scenario's inbound flows a route into one
 // of its airports comes in on. A route that ends with a STAR belongs to the
-// flows that fly it; one with no STAR--GA and terminal-en-route traffic--comes
-// in through the gate nearest its origin. Which arrival of a flow ends up
-// carrying a particular aircraft is settled at spawn, when there is an aircraft
-// to settle it for; what matters here is that some flow flies the route at all.
+// flows that fly it, or else to those that ATC would reroute it onto; one with
+// no STAR--GA and terminal-en-route traffic--comes in through the gate nearest
+// its origin. Which arrival of a flow ends up carrying a particular aircraft is
+// settled at spawn, when there is an aircraft to settle it for; what matters
+// here is that some flow flies the route at all.
 func arrivalRouteUse(to, from av.ICAOAirportCode, route string, candidates []candidateArrival) RouteUse {
 	star, _ := av.RouteSTAR(db.Lookups{}, route, to)
 	if star == "" {
@@ -191,16 +192,20 @@ func arrivalRouteUse(to, from av.ICAOAirportCode, route string, candidates []can
 
 	flows := make(map[string]bool)
 	for _, c := range candidates {
-		if slices.ContainsFunc(c.arr.ServedSTARs(), func(s string) bool {
-			return av.ProcedureBase(s) == av.ProcedureBase(star)
-		}) {
+		if c.arr.ServesSTAR(star) {
+			flows[c.group] = true
+		}
+	}
+	rerouted := len(flows) == 0
+	if rerouted {
+		for _, c := range reroutedArrivals(candidates, to, star) {
 			flows[c.group] = true
 		}
 	}
 	if len(flows) == 0 {
 		return RouteUse{STAR: star, Problem: "no arrival flies the " + star}
 	}
-	return RouteUse{STAR: star, Flows: util.SortedMapKeys(flows)}
+	return RouteUse{STAR: star, Flows: util.SortedMapKeys(flows), Rerouted: rerouted}
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -244,6 +249,7 @@ type PublishedFlight struct {
 	Flow         string // arrivals
 	ArrivalIndex int
 	STAR         string
+	ReroutedFrom string             // the STAR filed, when the flight is rerouted onto the arrival's STAR
 	Substitute   av.ICAOAirportCode // the origin stood in for, if any
 
 	Route   string
@@ -368,7 +374,12 @@ func (ss *CommonState) reportArrival(pf *PublishedFlight, routed routedPairs) {
 	pf.Flow, pf.ArrivalIndex = placement.group, placement.index
 	pf.Route, pf.How, pf.Substitute = placement.filedRoute, placement.how, placement.substitute
 	if flow, ok := ss.InboundFlows[placement.group]; ok && placement.index < len(flow.Arrivals) {
-		pf.STAR = flow.Arrivals[placement.index].STAR
+		arr := &flow.Arrivals[placement.index]
+		pf.STAR = arr.STAR
+		if route := rerouteSTAR(pf.Route, pf.To, arr); route != pf.Route {
+			pf.ReroutedFrom, _ = av.RouteFiledSTAR(db.Lookups{}, pf.Route, pf.To)
+			pf.Route = route
+		}
 	}
 }
 

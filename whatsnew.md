@@ -44,4 +44,5 @@
   - `QB` assigns new beacon codes and sets equipment suffixes
 - Facility engineering
   - Scenarios can set an arrival's holding fix with "holding_fix"
+  - "star_feeds" is set automatically when possible based on common transition fixes
 

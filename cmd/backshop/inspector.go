@@ -31,6 +31,9 @@ const scrollingTableFlags = tableFlags | imgui.TableFlagsScrollY
 // the scenario can't fly, a file it can't read.
 var warningColor = imgui.Vec4{X: 1, Y: 0.35, Z: 0.35, W: 1}
 
+// reroutedColor marks the arrivals that fly a different STAR than they filed.
+var reroutedColor = imgui.Vec4{X: 0.4, Y: 0.8, Z: 1, W: 1}
+
 // inspector is the side window: the textual half of the tool, where a
 // scenario is chosen and everything vice knows about it can be read and
 // copied.

@@ -1285,7 +1285,6 @@
         {
           "spawn": "CLDON",
           "waypoint_actions": { "CLDON": "ho" },
-          "star_feeds": ["CRAKN2", "HTROD2"],
           "star": "CRAKN2",
           "initial_controller": "1F",
           "initial_altitude": 10000,
@@ -1385,7 +1384,6 @@
         {
           "spawn": "HHUNT",
           "waypoint_actions": { "CUUGR": "ho" },
-          "star_feeds": ["CUUGR2", "TPGUN2"],
           "star": "CUUGR2",
           "initial_controller": "1F",
           "initial_altitude": 12000,
@@ -1626,7 +1624,7 @@
         {
           "spawn": "HYPED",
           "waypoint_actions": { "MERFI": "ho" },
-          "star_feeds": ["GRAYT2", "LAYKS2", "RKCTY2"],
+          "star_feeds": ["GRAYT2", "RKCTY2"],
           "star": "GRAYT2",
           "initial_controller": "1F",
           "initial_altitude": 12000,
@@ -1866,7 +1864,6 @@
       "arrivals": [
         {
           "waypoints": "VCTRZ/a8000-10000 MAAZE GRBAC/a5000/s210/h141",
-          "star_feeds": ["HAYLL3", "VCTRZ2"],
           "star": "HAYLL3",
           "initial_controller": "1F",
           "initial_altitude": 9000,
@@ -2140,7 +2137,6 @@
         {
           "spawn": "KLYNK",
           "waypoint_actions": { "KLYNK": "ho" },
-          "star_feeds": ["BONZZ2", "KLYNK3"],
           "star": "KLYNK3",
           "initial_controller": "1F",
           "initial_altitude": 9000,
@@ -2331,7 +2327,6 @@
         {
           "spawn": "FAAVA",
           "waypoint_actions": { "FAAVA": "ho" },
-          "star_feeds": ["HANBL3", "LECTR3"],
           "star": "LECTR3",
           "initial_controller": "1F",
           "initial_altitude": 6000,
@@ -2829,7 +2824,6 @@
         {
           "spawn": "BOUTU",
           "waypoint_actions": { "ROOAD": "ho" },
-          "star_feeds": ["FERRL2", "WNGNT2"],
           "star": "WNGNT2",
           "initial_controller": "1F",
           "initial_altitude": 12000,

@@ -266,7 +266,7 @@ func (t *trafficTab) refilter() {
 
 func (t *trafficTab) drawSummary(a *app) {
 	departures, arrivals := 0, 0
-	unflown := make(map[string]int)
+	unflown, rerouted := make(map[string]int), make(map[string]int)
 	for _, f := range t.report.Flights {
 		if f.Departure {
 			departures++
@@ -275,6 +275,9 @@ func (t *trafficTab) drawSummary(a *app) {
 		}
 		if f.Outcome != sim.FlightFlown {
 			unflown[f.Problem]++
+		}
+		if f.ReroutedFrom != "" {
+			rerouted[fmt.Sprintf("%s: %s to %s", f.To, f.ReroutedFrom, f.STAR)]++
 		}
 	}
 
@@ -285,7 +288,8 @@ func (t *trafficTab) drawSummary(a *app) {
 		summary += "; left out " + strings.Join(t.report.Excluded, ", ")
 	}
 	imgui.TextWrapped(summary)
-	drawUnflownReasons(unflown)
+	drawCounts(unflown, warningColor, "%d flights the scenario won't fly")
+	drawCounts(rerouted, reroutedColor, "%d arrivals rerouted onto another STAR")
 
 	changed := imgui.Checkbox("Only what won't fly", &t.filter.onlyUnflown)
 	imgui.SameLine()
@@ -302,22 +306,24 @@ func (t *trafficTab) drawSummary(a *app) {
 	}
 }
 
-// drawUnflownReasons breaks the traffic the scenario won't fly down by reason,
-// which is what says whether an exit is missing or a whole airport is idle.
-func drawUnflownReasons(unflown map[string]int) {
-	total := util.ReduceMap(unflown, 0, func(_ string, n, total int) int { return total + n })
+// drawCounts breaks a set of flights down by what they have in common, under a
+// header giving their total: the traffic the scenario won't fly by reason,
+// which says whether an exit is missing or a whole airport is idle, and the
+// arrivals rerouted by the STARs they filed and fly.
+func drawCounts(counts map[string]int, color imgui.Vec4, header string) {
+	total := util.ReduceMap(counts, 0, func(_ string, n, total int) int { return total + n })
 	if total == 0 {
 		return
 	}
 
-	imgui.PushStyleColorVec4(imgui.ColText, warningColor)
-	open := imgui.CollapsingHeaderBoolPtr(fmt.Sprintf("%d flights the scenario won't fly", total), nil)
+	imgui.PushStyleColorVec4(imgui.ColText, color)
+	open := imgui.CollapsingHeaderBoolPtr(fmt.Sprintf(header, total), nil)
 	imgui.PopStyleColor()
 	if !open {
 		return
 	}
-	for _, reason := range util.SortedMapKeys(unflown) {
-		imgui.Text(fmt.Sprintf("%6d  %s", unflown[reason], reason))
+	for _, key := range util.SortedMapKeys(counts) {
+		imgui.Text(fmt.Sprintf("%6d  %s", counts[key], key))
 	}
 }
 
@@ -331,7 +337,7 @@ func (ff flightFilter) matches(f sim.PublishedFlight) bool {
 		return true
 	}
 	return slices.ContainsFunc([]string{f.Callsign, f.AircraftType, string(f.From), string(f.To),
-		string(f.Runway), string(f.Exit), f.Flow, f.STAR, f.Route},
+		string(f.Runway), string(f.Exit), f.Flow, f.STAR, f.ReroutedFrom, f.Route},
 		func(field string) bool { return strings.Contains(strings.ToUpper(field), text) })
 }
 
@@ -440,7 +446,12 @@ func (t *trafficTab) drawFlightRow(a *app, f sim.PublishedFlight) {
 			tooltip(fmt.Sprintf("Arrival %d of the %s flow", f.ArrivalIndex, f.Flow))
 		}
 		imgui.TableNextColumn()
-		imgui.Text(f.STAR)
+		if f.ReroutedFrom == "" {
+			imgui.Text(f.STAR)
+		} else {
+			imgui.TextColored(reroutedColor, f.STAR)
+			tooltip("Filed the " + f.ReroutedFrom + " and rerouted onto the " + f.STAR)
+		}
 	}
 
 	imgui.TableNextColumn()
@@ -537,6 +548,9 @@ func flightText(f sim.PublishedFlight) string {
 		f.From, f.To, flownVia(f))
 	if f.Substitute != "" {
 		line += " (as from " + string(f.Substitute) + ")"
+	}
+	if f.ReroutedFrom != "" {
+		line += " (rerouted from the " + f.ReroutedFrom + ")"
 	}
 	switch f.Outcome {
 	case sim.FlightDisabled:

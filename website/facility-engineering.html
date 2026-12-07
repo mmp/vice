@@ -5564,14 +5564,11 @@
                   <tr>
                     <td>"star_feeds"</td>
                     <td>Array of strings</td>
-                    <td>(<i>Optional</i>) Names of the STARs whose real-world traffic the arrival takes. They
-                      replace "star" for traffic matching, so include the arrival's own STAR if it has one.
-                      Use them for an arrival that takes traffic filed on other STARs. For example, an
-                      east-flow arrival can take the traffic that filed the west-flow STAR from the same
-                      direction, because ATC reroutes those aircraft when the airport changes flow. A final
-                      that picks up aircraft after several STARs converge onto the same path is another use.
-                      Each name must be a STAR that the FAA CIFP charts for one of the arrival's airports,
-                      with its current revision number. See <a href="#fe-route-matching">Route Matching</a>.</td>
+                    <td>(<i>Optional</i>) Names of the STARs whose real-world traffic the arrival covers.
+                      This can be set for arrivals that start after those STARs end, for example a finals scenario
+                      that picks up aircraft after several STARs converge onto the same path.
+                      The names replace "star" for traffic matching, so include the current STAR if appropriate.
+                      See also <a href="#fe-route-matching">Route Matching</a>.</td>
                   </tr>
                 </tbody>
               </table>
@@ -6030,13 +6027,16 @@
                 numbers, so a route filing the CUUDA3 still matches a scenario with
                 the CUUDA4.)</li>
                 <li>If an aircraft's STAR is listed in an arrival's "star_feeds", that arrival
-                  is used. An aircraft whose STAR matches neither is not flown, so that a scenario
-                  that works only some of an airport's arrival gates does not get all of its traffic.
-                  Aircraft usually file the STARs of the flow that the airport uses most.
-                  When a scenario runs the other flow, list those STARs in the "star_feeds" of
-                  the active arrivals from the same direction. "star_feeds" is also useful for
-                  "finals" scenarios where the aircraft spawn after they flew the STAR: each final
-                  feeder can carry the traffic of the appropriate STAR or STARs.</li>
+                  is used. This is useful for "finals" scenarios where the aircraft spawn after they
+                  flew the STAR: each final feeder can carry the traffic of the appropriate STAR or
+                  STARs.</li>
+                <li>If no active arrival flies or lists the aircraft's STAR, <i>vice</i> tries to
+                  reroute the aircraft onto an active arrival whose "star" shares a transition entry
+                  fix with the filed STAR. A transition entry fix is the fix where one of a STAR's
+                  enroute transitions begins. The new STAR is usually the one that the airport uses in
+                  another configuration, from the same direction. If <i>vice</i>
+                  cannot reroute the aircraft, the aircraft is dropped. (This keeps a scenario that
+                  works only some of an airport's arrival gates from getting all of its traffic.)</li>
                 <li>If an aircraft's route does not include a STAR (typical of GA and terminal-en-route
                   traffic) uses an arrival whose spawn point lies closest the aircraft's origin,
                   so long as its "aircraft" classes (if any) admit the aircraft type and its altitudes

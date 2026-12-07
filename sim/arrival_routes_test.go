@@ -13,6 +13,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/util"
 )
 
 // testCandidates makes the arrivals into candidates the way candidateArrivals
@@ -116,6 +117,82 @@ func TestPlaceArrivalDropsUnfedSTAR(t *testing.T) {
 	_, err := s.State.placeArrival("KJFK", "KORF", "B738", makeRoutedPairs())
 	if !errors.Is(err, errArrivalSTARInactive) {
 		t.Errorf("placeArrival = %v, expected the flight dropped for its unfed STAR", err)
+	}
+}
+
+// sanEastArrivals are SAN's east-flow TOPGN2 arrivals: one from MOMAR and one
+// from IPL.
+func sanEastArrivals() []av.Arrival {
+	fixes := func(names ...string) av.WaypointArray {
+		return util.MapSlice(names, func(n string) av.Waypoint { return av.Waypoint{Fix: n} })
+	}
+	return []av.Arrival{
+		{STAR: "TOPGN2", Waypoints: fixes("MOMAR", "DSURT", "TRIXI", "TOPGN"), Airports: []av.ICAOAirportCode{"KSAN"}},
+		{STAR: "TOPGN2", Waypoints: fixes("IPL", "BLUZE", "GUUSE", "TOPGN"), Airports: []av.ICAOAirportCode{"KSAN"}},
+	}
+}
+
+// A flight filed on a STAR that no arrival flies is rerouted onto the arrival
+// whose STAR starts a transition at the same fix: SAN's LUCKI1 and TOPGN2 both
+// have transitions from MOMAR and IPL. A STAR from another direction still
+// drops the flight.
+func TestPlaceArrivalReroutes(t *testing.T) {
+	db.InitDB()
+
+	ap := &av.Airport{TrafficRoutes: av.TrafficRoutes{
+		Arrivals: map[av.ICAOAirportCode]av.TrafficRouteSet{
+			"KLAS": {av.TrafficRoute{Route: "RADYR2 LVELL LUCKI1"}},
+			"KSJC": {av.TrafficRoute{Route: "CNDEL5 YYUNG LAX COMIX2"}},
+		},
+	}}
+	s := placeArrivalTestSim("KSAN", sanEastArrivals(), ap)
+
+	placement, err := s.State.placeArrival("KSAN", "KLAS", "B738", makeRoutedPairs())
+	if err != nil {
+		t.Fatalf("placeArrival found no way to fly KLAS->KSAN: %v", err)
+	}
+	if placement.index != 0 {
+		t.Errorf("placed on arrival %d, expected the TOPGN2 from MOMAR at 0", placement.index)
+	}
+
+	// The traffic report shows the reroute and the route the flight files.
+	pf := PublishedFlight{From: "KLAS", To: "KSAN", AircraftType: "B738"}
+	s.State.reportArrival(&pf, makeRoutedPairs())
+	if pf.ReroutedFrom != "LUCKI1" || pf.Route != "RADYR2 LVELL TOPGN2" {
+		t.Errorf("report has the flight rerouted from %q filing %q, expected the LUCKI1 and %q",
+			pf.ReroutedFrom, pf.Route, "RADYR2 LVELL TOPGN2")
+	}
+	if use := arrivalRouteUse("KSAN", "KLAS", "RADYR2 LVELL LUCKI1", testCandidates(sanEastArrivals())); !use.Rerouted {
+		t.Errorf("route use %+v doesn't say that the LUCKI1 is rerouted", use)
+	}
+
+	if _, err := s.State.placeArrival("KSAN", "KSJC", "B738", makeRoutedPairs()); !errors.Is(err, errArrivalSTARInactive) {
+		t.Errorf("placeArrival = %v, expected the COMIX2 flight dropped", err)
+	}
+}
+
+// A rerouted flight's route names the STAR it flies. A route on one of the
+// arrival's STARs, including its "star_feeds", or on no STAR at all is filed
+// as is.
+func TestRerouteSTAR(t *testing.T) {
+	db.InitDB()
+
+	arr := sanEastArrivals()[0]
+	for route, want := range map[string]string{
+		"FYRBD1 MOHAK J2 HOGGZ LUCKI1":    "FYRBD1 MOHAK J2 HOGGZ TOPGN2",
+		"KLAS RADYR2 LVELL LUCKI1 KSAN":   "KLAS RADYR2 LVELL TOPGN2 KSAN",
+		"PGS TOPGN2":                      "PGS TOPGN2",
+		"BOBKT5":                          "BOBKT5",
+		"BAYLR6 TEHRU PLNDL Q86 TTRUE J2": "BAYLR6 TEHRU PLNDL Q86 TTRUE J2",
+	} {
+		if got := rerouteSTAR(route, "KSAN", &arr); got != want {
+			t.Errorf("rerouteSTAR(%q) = %q, expected %q", route, got, want)
+		}
+	}
+
+	arr.STARFeeds = []string{"TOPGN2", "LUCKI1"}
+	if got := rerouteSTAR("RADYR2 LVELL LUCKI1", "KSAN", &arr); got != "RADYR2 LVELL LUCKI1" {
+		t.Errorf("rerouteSTAR amended a fed STAR's route to %q", got)
 	}
 }
 
@@ -368,7 +445,7 @@ func TestMatchArrivalRouteWalksTheTransition(t *testing.T) {
 		{"KORD PWE TTRUE LUCKI1 KTST", 0},
 		{"KORD PWE SOFII LUCKI1 KTST", 1},
 	} {
-		c, err := matchArrivalRoute(candidates, "B738", tc.route, "KTST", "KORD", false)
+		c, err := matchArrivalRoute(candidates, "B738", tc.route, "KTST", "KORD", false, false)
 		if err != nil {
 			t.Errorf("%s: %v", tc.route, err)
 		} else if c.index != tc.want {
@@ -378,7 +455,7 @@ func TestMatchArrivalRouteWalksTheTransition(t *testing.T) {
 
 	// A route filing a stale revision of the STAR still matches it.
 	if c, err := matchArrivalRoute(candidates, "B738", "KORD TTRUE LUCKI2 KTST", "KTST", "KORD",
-		false); err != nil {
+		false, false); err != nil {
 		t.Errorf("stale revision: %v", err)
 	} else if c.index != 0 {
 		t.Errorf("stale revision matched arrival %d, expected 0", c.index)
@@ -504,7 +581,7 @@ func TestMatchHistoricalArrivalRoute(t *testing.T) {
 		{"CCCCC OTHER1", 4},
 		{"CCCCC NORTH1", 2},
 	} {
-		c, err := matchArrivalRoute(candidates, "B738", tc.route, "KJFK", "KORF", true)
+		c, err := matchArrivalRoute(candidates, "B738", tc.route, "KJFK", "KORF", true, false)
 		if err != nil {
 			t.Errorf("%s: %v", tc.route, err)
 		} else if c.index != tc.want {
@@ -514,7 +591,7 @@ func TestMatchHistoricalArrivalRoute(t *testing.T) {
 
 	// A STAR no arrival flies drops the flight rather than leaving its gate
 	// to be picked by direction.
-	_, err := matchArrivalRoute(candidates, "B738", "BBBBB GONE1", "KJFK", "KORF", true)
+	_, err := matchArrivalRoute(candidates, "B738", "BBBBB GONE1", "KJFK", "KORF", true, false)
 	if !errors.Is(err, errArrivalSTARInactive) {
 		t.Errorf("unflown STAR: %v", err)
 	}

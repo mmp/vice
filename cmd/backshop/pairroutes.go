@@ -233,10 +233,15 @@ func drawRouteUse(use sim.RouteUse) {
 		return
 	}
 	flows := strings.Join(use.Flows, ", ")
-	imgui.Text(flows)
-	if use.STAR == "" {
+	switch {
+	case use.STAR == "":
+		imgui.Text(flows)
 		tooltip("Comes in on the " + flows + " flow")
-	} else {
+	case use.Rerouted:
+		imgui.TextColored(reroutedColor, flows)
+		tooltip("No flow flies the " + use.STAR + "; rerouted onto the " + flows + " flow")
+	default:
+		imgui.Text(flows)
 		tooltip("Flies the " + use.STAR + " on the " + flows + " flow")
 	}
 }

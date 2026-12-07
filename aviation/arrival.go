@@ -153,6 +153,12 @@ func (ar Arrival) ServedSTARs() []string {
 	return nil
 }
 
+// ServesSTAR reports whether the arrival takes the STAR's traffic, whatever
+// revision of it is named.
+func (ar Arrival) ServesSTAR(star string) bool {
+	return slices.ContainsFunc(ar.ServedSTARs(), func(s string) bool { return ProcedureBase(s) == ProcedureBase(star) })
+}
+
 // starAirports returns the airports among those given that the FAA CIFP charts
 // the named STAR for, in sorted order. A STAR serving several airports is
 // recorded once under each of them, so the ones whose entry has it are the ones

@@ -236,20 +236,23 @@ func arrivalCruiseLimits(route string, origin, arrivalAirport av.ICAOAirportCode
 }
 
 // matchArrivalRoutes matches each route in turn against the candidates,
-// returning the first one of them can fly. The first route's failure is the
-// one reported, along with the route it failed on: it is the preferred way the
+// returning the first one of them can fly. A route whose STAR an arrival
+// flies beats rerouting any of them. The first route's failure is the one
+// reported, along with the route it failed on: it is the preferred way the
 // pair is flown, and it is what says why the flight can't be flown.
 func matchArrivalRoutes(candidates []candidateArrival, aircraftType string, routes []string,
 	arrivalAirport, origin av.ICAOAirportCode, historical bool) (candidateArrival, string, error) {
 	var firstErr error
 	var firstRoute string
-	for _, route := range routes {
-		c, err := matchArrivalRoute(candidates, aircraftType, route, arrivalAirport, origin, historical)
-		if err == nil {
-			return c, route, nil
-		}
-		if firstErr == nil {
-			firstErr, firstRoute = err, route
+	for _, reroute := range []bool{false, true} {
+		for _, route := range routes {
+			c, err := matchArrivalRoute(candidates, aircraftType, route, arrivalAirport, origin, historical, reroute)
+			if err == nil {
+				return c, route, nil
+			}
+			if firstErr == nil {
+				firstErr, firstRoute = err, route
+			}
 		}
 	}
 	if firstErr == nil {
@@ -266,10 +269,18 @@ func matchArrivalRoutes(candidates []candidateArrival, aircraftType string, rout
 // Suitability is judged here rather than up front so that the errors can tell
 // an inactive STAR apart from active arrivals that don't admit the aircraft.
 //
+// With reroute set, a STAR that no arrival flies goes to the arrivals that
+// ATC would reroute its traffic onto: those whose own STAR starts a transition
+// at a fix where the filed STAR also starts one. Airports often have a STAR
+// for each runway configuration from the same direction. Arrivals from other
+// directions never take the flight, so a scenario that works some of an
+// airport's gates does not get the traffic of the others.
+//
 // A historical scenario's arrivals fly STARs the CIFP may no longer chart, so
-// its routes' STARs are taken as filed rather than looked up there.
+// its routes' STARs are taken as filed rather than looked up there, and they
+// are never rerouted.
 func matchArrivalRoute(candidates []candidateArrival, aircraftType, route string, arrivalAirport,
-	origin av.ICAOAirportCode, historical bool) (candidateArrival, error) {
+	origin av.ICAOAirportCode, historical, reroute bool) (candidateArrival, error) {
 	airport := traffic.NormalizeAirportCode(arrivalAirport)
 	var star, entry string
 	if historical {
@@ -288,11 +299,10 @@ func matchArrivalRoute(candidates []candidateArrival, aircraftType, route string
 		return candidateArrival{}, errNoPlausibleArrival
 	}
 
-	matching := util.FilterSlice(candidates, func(c candidateArrival) bool {
-		return slices.ContainsFunc(c.arr.ServedSTARs(), func(s string) bool {
-			return av.ProcedureBase(s) == av.ProcedureBase(star)
-		})
-	})
+	matching := util.FilterSlice(candidates, func(c candidateArrival) bool { return c.arr.ServesSTAR(star) })
+	if len(matching) == 0 && reroute && !historical {
+		matching = reroutedArrivals(candidates, airport, star)
+	}
 	if len(matching) == 0 {
 		return candidateArrival{}, fmt.Errorf("%w %s into %s", errArrivalSTARInactive,
 			star, arrivalAirport)
@@ -364,6 +374,32 @@ func matchArrivalRoute(candidates []candidateArrival, aircraftType, route string
 		return c, nil
 	}
 	return matching[0], nil
+}
+
+// reroutedArrivals returns the candidates whose own STAR starts a transition at
+// a fix where the given STAR also starts one.
+func reroutedArrivals(candidates []candidateArrival, airport av.ICAOAirportCode, star string) []candidateArrival {
+	entries := starTransitionEntries(airport, star)
+	return util.FilterSlice(candidates, func(c candidateArrival) bool {
+		return c.arr.STAR != "" && util.MapContains(starTransitionEntries(airport, c.arr.STAR),
+			func(fix string, _ bool) bool { return entries[fix] })
+	})
+}
+
+// starTransitionEntries returns the fixes where the STAR's enroute transitions
+// start, whatever revision of it the CIFP charts.
+func starTransitionEntries(airport av.ICAOAirportCode, star string) map[string]bool {
+	entries := make(map[string]bool)
+	for name, s := range db.DB.Airports[airport].STARs {
+		if av.ProcedureBase(name) == av.ProcedureBase(star) {
+			for _, wps := range s.Transitions {
+				if len(wps) > 0 {
+					entries[wps[0].Fix] = true
+				}
+			}
+		}
+	}
+	return entries
 }
 
 // suitableArrivals filters the candidates to those the aircraft can fly: the
