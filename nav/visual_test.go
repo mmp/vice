@@ -2065,3 +2065,80 @@ func setupTestRunways(t *testing.T, icao av.ICAOAirportCode, runways []av.Runway
 		}
 	})
 }
+
+// TestExpectVisualDirectToOtherRunwayApproachFix checks that an aircraft
+// told to expect a visual approach and sent direct to a fix that only an
+// approach it is not flown by reference to has follows that approach from
+// the fix, not straight to the airport, still flies the visual, and lands
+// on it once cleared.
+func TestExpectVisualDirectToOtherRunwayApproachFix(t *testing.T) {
+	for _, tc := range []struct {
+		airport  av.ICAOAirportCode
+		approach string // the approach with the fix
+		runway   string
+		fix      string
+	}{
+		{"KLAS", "R26R", "26R", "JALID"},
+	} {
+		t.Run(string(tc.airport)+" "+tc.runway+" "+tc.fix, func(t *testing.T) {
+			apg := LookupApproachGeometry(t, tc.airport, tc.approach)
+			f := NewArrivalFlight(t, ArrivalConfig{
+				Waypoints:        apg.ThresholdOffset(25, 3).DMSString() + " " + apg.ThresholdOffset(15, 3).DMSString(),
+				DepartureAirport: "KSLC",
+				ArrivalAirport:   tc.airport,
+				AircraftType:     "A320",
+				InitialAltitude:  7000,
+				InitialSpeed:     210,
+			})
+			assertNotUnable(t, f.ExpectVisualApproach(tc.runway))
+
+			if slices.ContainsFunc(f.nav.Approach.VisualReferences, func(ap *av.Approach) bool {
+				route, _ := approachRouteThrough(ap, tc.fix)
+				return route != nil
+			}) {
+				t.Fatalf("%s is on an approach that the visual is flown by reference to", tc.fix)
+			}
+			var want av.WaypointArray
+			for _, ap := range f.nav.Approach.RunwayApproaches {
+				if route, idx := approachRouteThrough(ap, tc.fix); route != nil && want == nil {
+					want = route[idx:]
+				}
+			}
+			if want == nil {
+				t.Fatalf("no approach to %s has %s", tc.runway, tc.fix)
+			}
+
+			f.DirectFix(tc.fix)
+			f.StepUntil("the direct took effect", func() bool {
+				wps := f.nav.AssignedWaypoints()
+				return len(wps) > 0 && wps[0].Fix == tc.fix
+			})
+			wps := f.nav.AssignedWaypoints()
+			if len(wps) != len(want)+1 || wps[len(wps)-1].Fix != f.nav.FlightState.ArrivalAirport.Fix {
+				t.Errorf("route %v, want the approach from %s and the airport", wps, tc.fix)
+			}
+			for i, wp := range want {
+				if i < len(wps) && wps[i].Fix != wp.Fix {
+					t.Errorf("route fix %d is %s, want %s", i, wps[i].Fix, wp.Fix)
+				}
+			}
+			if f.nav.Approach.AssignedId != "_VIS"+tc.runway {
+				t.Errorf("expected approach %q, want the visual", f.nav.Approach.AssignedId)
+			}
+
+			if u, unable := f.ClearedVisualApproach(tc.runway).(speech.UnableIntent); unable {
+				t.Fatalf("visual clearance refused: %v", u)
+			}
+			threshold := want[len(want)-1].Location
+			f.StepUntil("reached the threshold", func() bool {
+				if !f.nav.Approach.Cleared {
+					t.Fatal("visual clearance dropped")
+				}
+				return math.NMDistance2LL(f.nav.FlightState.Position, threshold) < 0.3
+			})
+			if agl := f.nav.FlightState.Altitude - f.nav.FlightState.ArrivalAirportElevation; agl > 400 {
+				t.Errorf("crossed the threshold %.0f feet above the field", agl)
+			}
+		})
+	}
+}

@@ -185,6 +185,15 @@ func (nav *Nav) directFixWaypoints(fix string) ([]av.Waypoint, waypointSource, e
 		return slices.Concat(route[idx:].Clone(), av.WaypointArray{nav.FlightState.ArrivalAirport}),
 			waypointSourceApproach, nil
 	}
+	// A visual approach is flown to its runway along any of the
+	// instrument approaches to it, not only those it is flown by
+	// reference to. The aircraft still flies the visual.
+	for _, ap := range nav.Approach.RunwayApproaches {
+		if route, idx := approachRouteThrough(ap, fix); route != nil {
+			return slices.Concat(stripProcedureTurns(route[idx:]), av.WaypointArray{nav.FlightState.ArrivalAirport}),
+				waypointSourceApproach, nil
+		}
+	}
 
 	// See if it's a random fix not in the flight plan. It may name an
 	// airport by either of its ids.

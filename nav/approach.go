@@ -25,6 +25,10 @@ type Approach struct {
 	AssignedId       string
 	ATPAVolume       *av.ATPAVolume
 	VisualReferences []*av.Approach // Reference approaches for non-charted visual approach
+	// RunwayApproaches are the instrument approaches to the runway of a
+	// non-charted visual approach. A direct to one of their fixes follows
+	// that approach to the runway.
+	RunwayApproaches []*av.Approach
 
 	// The clearance. Abandoned is set when the approach fell through, by an
 	// intercept the aircraft couldn't make or a clearance the controller
@@ -138,7 +142,10 @@ type ExpectedApproach struct {
 	// References are the approaches a visual approach is flown by
 	// reference to; see selectVisualReferences.
 	References []*av.Approach
-	ATPAVolume *av.ATPAVolume
+	// RunwayApproaches are the instrument approaches to the runway of a
+	// non-charted visual approach.
+	RunwayApproaches []*av.Approach
+	ATPAVolume       *av.ATPAVolume
 }
 
 // ResolveApproach finds the approach that approach names at the airport, with
@@ -153,7 +160,11 @@ func (nav *Nav) ResolveApproach(airport *av.Airport, approach string) (ExpectedA
 		}
 		return ExpectedApproach{}, speech.MakeUnableIntent("unable. We don't know the {appr} approach.", id)
 	}
-	return ExpectedApproach{Approach: ap, References: refs, ATPAVolume: airport.ATPAVolumes[ap.ATPAVolumeId]}, nil
+	ea := ExpectedApproach{Approach: ap, References: refs, ATPAVolume: airport.ATPAVolumes[ap.ATPAVolumeId]}
+	if strings.HasPrefix(id, "_VIS") {
+		ea.RunwayApproaches = instrumentApproachesTo(airport, ap.Runway)
+	}
+	return ea, nil
 }
 
 // ExpectApproach tells the pilot to expect the approach ResolveApproach
@@ -184,6 +195,7 @@ func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypo
 		AssignedId:       id,
 		ATPAVolume:       ea.ATPAVolume,
 		VisualReferences: ea.References,
+		RunwayApproaches: ea.RunwayApproaches,
 	}
 
 	if waypoints := runwayWaypoints[ap.Runway]; len(waypoints) > 0 {

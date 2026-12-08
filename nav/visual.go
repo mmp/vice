@@ -100,6 +100,19 @@ func selectVisualReferences(airport *av.Airport, runway string) []*av.Approach {
 	return refs
 }
 
+// instrumentApproachesTo returns the instrument approaches to the runway at
+// the airport.
+func instrumentApproachesTo(airport *av.Airport, runway string) []*av.Approach {
+	runwayBase := av.RunwayID(runway).Base()
+	var out []*av.Approach
+	for ap := range util.SortedMapValues(airport.Approaches) {
+		if av.RunwayID(ap.Runway).Base() == runwayBase && ap.Type != av.VisualApproach && ap.Type != av.ChartedVisualApproach {
+			out = append(out, ap)
+		}
+	}
+	return out
+}
+
 // visualATPAVolumeId returns the ATPA volume a visual approach to the runway
 // flies in: the runway's own, or failing that the one of the first reference
 // approach the visual is built from.
