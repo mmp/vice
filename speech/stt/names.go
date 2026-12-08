@@ -268,11 +268,15 @@ func (d *decoding) readExpectedFix(pos int) []match {
 	if len(ms) == 0 {
 		ms = d.readAbbreviatedFix(pos, names)
 	}
-	for _, u := range d.readUnknownWord(pos) {
-		for i := range ms {
-			if ms[i].end == u.end {
-				ms[i].evidence = max(ms[i].evidence, u.evidence)
-			}
+	// A fix read from words that are no words of the phraseology is at
+	// least as good a reading as those words not understood.
+	for i, m := range ms {
+		plain := true
+		for p := pos; p < m.end; p++ {
+			plain = plain && d.isPlainWord(p)
+		}
+		if plain {
+			ms[i].evidence = max(m.evidence, unknownWordGain*d.spanWeight(pos, m.end))
 		}
 	}
 	return ms
