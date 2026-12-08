@@ -23,12 +23,10 @@ func (g *glfwPlatform) EnableFullScreen(fullscreen bool) {
 	}
 
 	if fullscreen {
-		g.config.InitialWindowSize = g.WindowSize()
-		g.config.InitialWindowPosition = g.WindowPosition()
 		monitor := g.monitorUnderWindow()
 		vm := monitor.GetVideoMode()
-		g.window.SetMonitor(monitor, 0, 0, vm.Width, vm.Height, vm.RefreshRate)
 		g.glfwFullScreen = true
+		g.window.SetMonitor(monitor, 0, 0, vm.Width, vm.Height, vm.RefreshRate)
 	} else {
 		g.glfwFullScreen = false
 		g.restoreSavedWindow()

@@ -90,10 +90,8 @@ func loadConfig(lg *log.Logger) *Config {
 	return c
 }
 
-func (c *Config) save(p platform.Platform, lg *log.Logger) {
+func (c *Config) save(lg *log.Logger) {
 	c.ImGuiSettings = imgui.SaveIniSettingsToMemory()
-	c.InitialWindowSize = p.WindowSize()
-	c.InitialWindowPosition = p.WindowPosition()
 
 	var b strings.Builder
 	enc := json.NewEncoder(&b)

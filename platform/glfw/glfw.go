@@ -131,8 +131,6 @@ func New(config *platform.Config, lg *log.Logger) (platform.Window, error) {
 		g.EnableFullScreen(true)
 	}
 
-	glfw3.SetMonitorCallback(g.MonitorCallback)
-
 	lg.Info("Finished GLFW initialization")
 
 	return g, nil
@@ -219,11 +217,15 @@ func fitSavedWindowToMonitors(c *platform.Config) {
 // and position.
 func (g *glfwPlatform) restoreSavedWindow() {
 	pos, size := g.config.InitialWindowPosition, g.config.InitialWindowSize
+	if g.config.MainWindowSquare {
+		size = squareWindowSize(size)
+	}
 	g.window.SetMonitor(nil, pos[0], pos[1], size[0], size[1], glfw3.DontCare)
 }
 
 func (g *glfwPlatform) MonitorCallback(monitor *glfw3.Monitor, event glfw3.PeripheralEvent) {
-	if event != glfw3.Disconnected {
+	// With no monitor connected, wait until one is connected.
+	if len(glfw3.GetMonitors()) == 0 {
 		return
 	}
 
@@ -300,11 +302,6 @@ func (g *glfwPlatform) DisplaySize() [2]float32 {
 func (g *glfwPlatform) WindowSize() [2]int {
 	w, h := g.window.GetSize()
 	return [2]int{w, h}
-}
-
-func (g *glfwPlatform) WindowPosition() [2]int {
-	x, y := g.window.GetPos()
-	return [2]int{x, y}
 }
 
 func (g *glfwPlatform) FramebufferSize() [2]float32 {
@@ -542,6 +539,9 @@ func (g *glfwPlatform) InitViewportBackends() {
 	// go-gl/glfw's callbacks fire for the main window but not for secondary
 	// viewport windows (which go-gl/glfw doesn't know about).
 	implglfw.InstallCallbacks(implWindow)
+	// imgui replaces the monitor callback with an empty function of its
+	// own, so install ours after it.
+	glfw3.SetMonitorCallback(g.MonitorCallback)
 
 	// Initialize the OpenGL3 backend with GLSL 1.20 for OpenGL 2.1 compatibility.
 	implogl3.InitV("#version 120")
@@ -579,6 +579,30 @@ func (g *glfwPlatform) installCallbacks() {
 	g.window.SetKeyCallback(g.keyChange)
 	g.window.SetCharCallback(g.charChange)
 	g.window.SetFocusCallback(g.focusChange)
+	g.window.SetPosCallback(g.windowMoved)
+	g.window.SetSizeCallback(g.windowResized)
+}
+
+// windowMoved and windowResized keep the saved window geometry current
+// while the window is in windowed mode, so that it holds the windowed
+// geometry when the window is in full-screen mode.
+func (g *glfwPlatform) windowMoved(window *glfw3.Window, x, y int) {
+	if g.isWindowed() {
+		g.config.InitialWindowPosition = [2]int{x, y}
+	}
+}
+
+func (g *glfwPlatform) windowResized(window *glfw3.Window, width, height int) {
+	if g.isWindowed() {
+		g.config.InitialWindowSize = [2]int{width, height}
+	}
+}
+
+// isWindowed reports whether the window is neither in full-screen mode nor
+// minimized. glfwFullScreen is still set while GLFW returns a full-screen
+// window to windowed mode after its monitor is disconnected.
+func (g *glfwPlatform) isWindowed() bool {
+	return !g.glfwFullScreen && !g.IsFullScreen() && g.window.GetAttrib(glfw3.Iconified) == 0
 }
 
 func (g *glfwPlatform) focusChange(window *glfw3.Window, focused bool) {

@@ -99,9 +99,6 @@ type Window interface {
 	// WindowSize returns the size of the window.
 	WindowSize() [2]int
 
-	// WindowSize returns the position of the window on the screen.
-	WindowPosition() [2]int
-
 	// FramebufferSize returns the dimension of the framebuffer.
 	FramebufferSize() [2]float32
 

@@ -177,7 +177,7 @@ func run(config *Config, lg *log.Logger) error {
 	}
 
 	app.shutdown()
-	config.save(plat, lg)
+	config.save(lg)
 	return nil
 }
 
@@ -189,7 +189,7 @@ func showStartupError(plat platform.Platform, font *gui.Font, err error, config 
 	d := gui.NewModalDialog(se, plat)
 	gui.RunDialogEventLoop(plat, font, d, d.Closed)
 	if config != nil {
-		config.save(plat, lg)
+		config.save(lg)
 	}
 }
 
