@@ -215,16 +215,18 @@ func findResourcesBasePath() string {
 	}
 
 	// Try CWD as well as the two directories above it
+	var tried []string
 	for range 3 {
 		candidate := filepath.Join(dir, "resources")
 		if _, err := os.Stat(filepath.Join(candidate, "videomaps")); err == nil {
 			resourcesBasePath = candidate
 			return resourcesBasePath
 		}
+		tried = append(tried, candidate)
 		dir = filepath.Join(dir, "..")
 	}
 
-	panic("unable to find resources directory")
+	panic("unable to find resources directory: no videomaps/ in " + strings.Join(tried, ", "))
 }
 
 // GetResourcePath returns the absolute filesystem path to a resource.
