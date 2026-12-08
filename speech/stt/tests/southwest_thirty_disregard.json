@@ -1,0 +1,339 @@
+{
+  "time": "2026-11-29T00:04:03.925883806Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "QOVOZOSHPQ3HS5HA3FBOYKJZUY",
+  "transcript": "southwest thirty disregard",
+  "retry_transcript": "southwest thirty disregard",
+  "whisper_duration_ms": 111.965,
+  "audio_duration_ms": 4552,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 Ti (15995MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "Southwest seven 42": {
+      "Callsign": "SWA742",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Chipper": "CHPPR",
+        "Denst": "DENST",
+        "Nashville": "KBNA",
+        "Rory": "RORRY",
+        "Tippin": "TIPPN"
+      },
+      "DepartureAirport": "KBNA",
+      "SID": "TIPPN5",
+      "Route": [
+        "RORRY",
+        "TIPPN",
+        "DENST",
+        "CHPPR",
+        "KATL"
+      ],
+      "Altitude": 7596,
+      "Heading": 186,
+      "Speed": 282,
+      "AssignedAltitude": 12000,
+      "State": "departure",
+      "ControllerFrequency": "1Y",
+      "TrackingController": "1Y"
+    },
+    "Southwest six 34": {
+      "Callsign": "SWA634",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Cramer": "CRAMR",
+        "Den": "DEENN",
+        "Himat": "HIMAT",
+        "Jud": "JUUDD",
+        "Miranda": "MRNDA",
+        "Nashville": "KBNA",
+        "Reaba": "REABA",
+        "Ryan": "RYAAN",
+        "Sippo": "SIPPO",
+        "Waylan": "WAYLN",
+        "Wemal": "WEMAL",
+        "swift": "SWFFT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 20L": "I0L",
+        "ILS Runway 20R": "I0R",
+        "RNAV Y Runway 20L": "Y0L",
+        "RNAV Y Runway 20R": "Y0R",
+        "RNAV Z Runway 20L": "Z0L",
+        "RNAV Z Runway 20R": "Z0R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two zero left": "20L",
+        "visual approach runway two zero right": "20R",
+        "visual runway two zero left": "20L",
+        "visual runway two zero right": "20R",
+        "visual two zero left": "20L",
+        "visual two zero right": "20R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "Cramer": "CRAMR",
+          "Jud": "JUUDD",
+          "Miranda": "MRNDA",
+          "Reaba": "REABA",
+          "Waylan": "WAYLN"
+        },
+        "I0R": {
+          "Akuf": "AKUFF",
+          "Guitar": "GUITR",
+          "Hickory": "HIKRY",
+          "Opery": "OPERY",
+          "pickin": "PICKN"
+        },
+        "Y0L": {
+          "Cramer": "CRAMR",
+          "Jud": "JUUDD",
+          "Miranda": "MRNDA",
+          "Reaba": "REABA",
+          "Waylan": "WAYLN",
+          "Ziyri": "XIYRI"
+        },
+        "Y0R": {
+          "Akuf": "AKUFF",
+          "Guitar": "GUITR",
+          "Hickory": "HIKRY",
+          "Marge": "MARJG",
+          "Opery": "OPERY",
+          "pickin": "PICKN"
+        },
+        "Z0L": {
+          "Boebo": "BOEBO",
+          "Cramer": "CRAMR",
+          "Idade": "IDADE",
+          "Joglo": "JOGLO",
+          "Jud": "JUUDD",
+          "Lick": "LICKK",
+          "Mashe": "MASHE",
+          "Miranda": "MRNDA",
+          "Pebish": "PBISH",
+          "Reaba": "REABA",
+          "Redneck": "RDNEK",
+          "Sippo": "SIPPO",
+          "Tooto": "TOOTO",
+          "Waylan": "WAYLN",
+          "Wokap": "WOKAP",
+          "turnt": "TURNT"
+        },
+        "Z0R": {
+          "Akuf": "AKUFF",
+          "Clopper": "KLOPR",
+          "Guitar": "GUITR",
+          "Hickory": "HIKRY",
+          "Icks": "IICKS",
+          "Idade": "IDADE",
+          "Jackie": "JAQQE",
+          "Joglo": "JOGLO",
+          "Opery": "OPERY",
+          "Poor": "POORR",
+          "Redneck": "RDNEK",
+          "Sippo": "SIPPO",
+          "Wokap": "WOKAP",
+          "flambe": "FLMBE",
+          "pickin": "PICKN",
+          "turnt": "TURNT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 20L",
+      "DepartureAirport": "KJAX",
+      "STAR": "SWFFT3",
+      "Route": [
+        "SWFFT",
+        "HIMAT",
+        "WEMAL",
+        "RYAAN",
+        "DEENN",
+        "SIPPO",
+        "KBNA"
+      ],
+      "Altitude": 23950,
+      "Heading": 318,
+      "Speed": 423,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "13",
+        "31",
+        "13",
+        "31"
+      ]
+    },
+    "Southwest three zero six": {
+      "Callsign": "SWA306",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Akuf": "AKUFF",
+        "Bones": "BBONZ",
+        "Guitar": "GUITR",
+        "Hickory": "HIKRY",
+        "Nashville": "KBNA",
+        "Opery": "OPERY",
+        "Peeky": "PEKIE",
+        "Ryman": "RYYMN",
+        "Tonkin": "TONKN",
+        "pickin": "PICKN",
+        "turnt": "TURNT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 20L": "I0L",
+        "ILS Runway 20R": "I0R",
+        "RNAV Y Runway 20L": "Y0L",
+        "RNAV Y Runway 20R": "Y0R",
+        "RNAV Z Runway 20L": "Z0L",
+        "RNAV Z Runway 20R": "Z0R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two zero left": "20L",
+        "visual approach runway two zero right": "20R",
+        "visual runway two zero left": "20L",
+        "visual runway two zero right": "20R",
+        "visual two zero left": "20L",
+        "visual two zero right": "20R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "Cramer": "CRAMR",
+          "Jud": "JUUDD",
+          "Miranda": "MRNDA",
+          "Reaba": "REABA",
+          "Waylan": "WAYLN"
+        },
+        "I0R": {
+          "Akuf": "AKUFF",
+          "Guitar": "GUITR",
+          "Hickory": "HIKRY",
+          "Opery": "OPERY",
+          "pickin": "PICKN"
+        },
+        "Y0L": {
+          "Cramer": "CRAMR",
+          "Jud": "JUUDD",
+          "Miranda": "MRNDA",
+          "Reaba": "REABA",
+          "Waylan": "WAYLN",
+          "Ziyri": "XIYRI"
+        },
+        "Y0R": {
+          "Akuf": "AKUFF",
+          "Guitar": "GUITR",
+          "Hickory": "HIKRY",
+          "Marge": "MARJG",
+          "Opery": "OPERY",
+          "pickin": "PICKN"
+        },
+        "Z0L": {
+          "Boebo": "BOEBO",
+          "Cramer": "CRAMR",
+          "Idade": "IDADE",
+          "Joglo": "JOGLO",
+          "Jud": "JUUDD",
+          "Lick": "LICKK",
+          "Mashe": "MASHE",
+          "Miranda": "MRNDA",
+          "Pebish": "PBISH",
+          "Reaba": "REABA",
+          "Redneck": "RDNEK",
+          "Sippo": "SIPPO",
+          "Tooto": "TOOTO",
+          "Waylan": "WAYLN",
+          "Wokap": "WOKAP",
+          "turnt": "TURNT"
+        },
+        "Z0R": {
+          "Akuf": "AKUFF",
+          "Clopper": "KLOPR",
+          "Guitar": "GUITR",
+          "Hickory": "HIKRY",
+          "Icks": "IICKS",
+          "Idade": "IDADE",
+          "Jackie": "JAQQE",
+          "Joglo": "JOGLO",
+          "Opery": "OPERY",
+          "Poor": "POORR",
+          "Redneck": "RDNEK",
+          "Sippo": "SIPPO",
+          "Wokap": "WOKAP",
+          "flambe": "FLMBE",
+          "pickin": "PICKN",
+          "turnt": "TURNT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 20R",
+      "DepartureAirport": "KMDW",
+      "STAR": "RYYMN4",
+      "Route": [
+        "RYYMN",
+        "PEKIE",
+        "TONKN",
+        "BBONZ",
+        "TURNT",
+        "KBNA"
+      ],
+      "Altitude": 18368,
+      "Heading": 194,
+      "Speed": 359,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "13",
+        "31",
+        "13",
+        "31"
+      ]
+    },
+    "Speedbird 32 zulu mike heavy": {
+      "Callsign": "BAW32ZM",
+      "LastAddressed": true,
+      "AircraftType": "B789",
+      "Fixes": {
+        "Jax": "JAEXX",
+        "LOUISVILLE": "IIU",
+        "Memmy": "MEMMY",
+        "Nashville": "KBNA",
+        "Olsy": "OLSIE",
+        "Serah": "CERAH",
+        "krista": "KRSTA"
+      },
+      "DepartureAirport": "KBNA",
+      "SID": "KRSTA4",
+      "Route": [
+        "MEMMY",
+        "JAEXX",
+        "CERAH",
+        "KRSTA",
+        "OLSIE",
+        "IIU",
+        "AIR",
+        "PSB",
+        "HNK",
+        "MIILS",
+        "JOOPY",
+        "EGLL"
+      ],
+      "Altitude": 5699,
+      "Heading": 286,
+      "Speed": 210,
+      "AssignedAltitude": 10000,
+      "State": "departure",
+      "ControllerFrequency": "1Y",
+      "TrackingController": "1Y"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest Thirty... Disagard\"",
+    "[local-stt] tokens: [southwest thirty disagard]",
+    "[local-stt]   [2,3) \"disregard\" -\u003e [] (evidence 1.26)",
+    "[local-stt] callsign SWA306 [0,2): evidence 6.66 (name 1.00, ident 0.75), instructions 0.26 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=2.0028ms) ==="
+  ],
+  "report": "2026-11-29/000403.925-89"
+}

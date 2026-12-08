@@ -1,0 +1,576 @@
+{
+  "time": "2026-11-23T06:34:33.58847582Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "4ACACWRGMRVQ3PJFCGO5W6555J",
+  "transcript": "southwest four three si sixty eight turn right heading one correction three six",
+  "retry_transcript": "southwest four three si sixty eight turn right heading one correction three six zero",
+  "whisper_duration_ms": 643.592,
+  "audio_duration_ms": 4168,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12329MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SWA4368",
+  "command": "R360",
+  "stt_aircraft": {
+    "Aeronaves TSM 26 87": {
+      "Callsign": "VTM2687",
+      "AircraftType": "CRJ1",
+      "Fixes": {
+        "Phoenix": "KPHX",
+        "Sky Harbor": "KPHX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 26",
+      "STAR": "PINNG1",
+      "Route": [
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZERLO",
+            "Location": "N033.35.37.390,W111.31.42.777"
+          },
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          },
+          {
+            "Fix": "DELSE",
+            "Location": "N033.26.26.810,W111.57.28.361"
+          }
+        ]
+      ],
+      "Position": "N033.26.46.311,W111.42.02.048",
+      "Altitude": 5694,
+      "Heading": 257,
+      "Speed": 232,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Envoy 39 29": {
+      "Callsign": "ENY3929",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Jagal": "JAGAL",
+        "Phoenix": "KPHX",
+        "Prune": "PRUNN",
+        "Sky Harbor": "KPHX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 26",
+      "STAR": "BRUSR1",
+      "Route": [
+        "JAGAL",
+        "PRUNN",
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JAGAL",
+          "Location": "N033.26.25.739,W111.48.46.400"
+        },
+        {
+          "Fix": "PRUNN",
+          "Location": "N033.26.26.315,W111.52.44.007"
+        },
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZERLO",
+            "Location": "N033.35.37.390,W111.31.42.777"
+          },
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          },
+          {
+            "Fix": "DELSE",
+            "Location": "N033.26.26.810,W111.57.28.361"
+          }
+        ]
+      ],
+      "Position": "N033.26.25.437,W111.46.43.189",
+      "Altitude": 4456,
+      "Heading": 259,
+      "Speed": 228,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Southwest 15 56": {
+      "Callsign": "SWA1556",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Phoenix": "KPHX",
+        "Sky Harbor": "KPHX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 26",
+      "STAR": "BRUSR1",
+      "Route": [
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZERLO",
+            "Location": "N033.35.37.390,W111.31.42.777"
+          },
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          },
+          {
+            "Fix": "DELSE",
+            "Location": "N033.26.26.810,W111.57.28.361"
+          }
+        ]
+      ],
+      "Position": "N033.28.22.262,W111.33.43.956",
+      "Altitude": 7000,
+      "Heading": 182,
+      "Speed": 231,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Southwest 43 68": {
+      "Callsign": "SWA4368",
+      "LastAddressed": true,
+      "AircraftType": "B737",
+      "Fixes": {
+        "Budme": "BUDME",
+        "Conte": "KONTE",
+        "Fixar": "FIXAR",
+        "Gypsy": "GIPSE",
+        "Hamek": "HAMEK",
+        "Phoenix": "KPHX",
+        "Scade": "SCADE",
+        "Sky Harbor": "KPHX",
+        "Zerlo": "ZERLO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 25L",
+      "STAR": "HYDRR1",
+      "Route": [
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZERLO",
+            "Location": "N033.35.37.390,W111.31.42.777"
+          },
+          {
+            "Fix": "FIXAR",
+            "Location": "N033.25.40.640,W111.35.55.957",
+            "IAF": true
+          },
+          {
+            "Fix": "BUDME",
+            "Location": "N033.25.41.711,W111.40.10.427"
+          },
+          {
+            "Fix": "HAMEK",
+            "Location": "N033.25.42.315,W111.44.28.524",
+            "IF": true
+          },
+          {
+            "Fix": "GIPSE",
+            "Location": "N033.25.42.933,W111.48.46.620"
+          },
+          {
+            "Fix": "SCADE",
+            "Location": "N033.25.43.469,W111.53.21.196",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "BUDME",
+            "Location": "N033.25.41.711,W111.40.10.427"
+          },
+          {
+            "Fix": "HAMEK",
+            "Location": "N033.25.42.315,W111.44.28.524",
+            "IF": true
+          },
+          {
+            "Fix": "GIPSE",
+            "Location": "N033.25.42.933,W111.48.46.620"
+          },
+          {
+            "Fix": "SCADE",
+            "Location": "N033.25.43.469,W111.53.21.196",
+            "FAF": true
+          },
+          {
+            "Fix": "KONTE",
+            "Location": "N033.25.43.702,W111.56.53.424"
+          }
+        ]
+      ],
+      "Position": "N033.20.39.848,W111.35.35.522",
+      "Altitude": 7000,
+      "Heading": 140,
+      "Speed": 234,
+      "AssignedHeading": 280,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest 45 68 turn right heading one correction three six zero.\"",
+    "[local-stt] tokens: [southwest 45 68 turn right heading one correction three six zero]",
+    "[local-stt]   [3,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R360] (evidence 21.25)",
+    "[local-stt] callsign SWA4368 [0,3): evidence 10.89 (name 1.00, ident 0.80), instructions 19.25 [R360]",
+    "[local-stt] === DecodeTranscript END: \"SWA4368 R360\" (time=8.9718ms) ==="
+  ],
+  "report": "2026-11-23/063433.588-2165"
+}

@@ -1,0 +1,852 @@
+{
+  "time": "2026-12-05T06:00:59.599899464Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "PKVMENLWBMYS4CYXXLE2GRZB4K",
+  "transcript": "jetblue forty eight maintain one seven zero knots until birdie",
+  "whisper_duration_ms": 44.138,
+  "audio_duration_ms": 3720,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "JBU48",
+  "command": "S170/UBERDY",
+  "stt_aircraft": {
+    "Air Canada 28": {
+      "Callsign": "ACA28",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Cruise": "CRUSE",
+        "Cubal": "CUBAL",
+        "Fesha": "FESHA",
+        "Hahna": "HAHNA",
+        "Hews": "HEWES",
+        "Orlando": "KMCO",
+        "Seray": "SERAY",
+        "Sunday": "SUNDE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 35R",
+      "DepartureAirport": "CYQB",
+      "STAR": "SNFLD3",
+      "Route": [
+        "SUNDE",
+        "CUBAL",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SUNDE",
+          "Location": "N028.25.35.579,W081.11.14.066"
+        },
+        {
+          "Fix": "CUBAL",
+          "Location": "N028.18.37.666,W081.11.17.197"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CRUSE",
+            "Location": "N028.09.40.599,W081.16.46.869",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HAHNA",
+            "Location": "N028.08.05.877,W081.12.01.417",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.29.02.520,W081.11.12.390",
+      "Altitude": 8643,
+      "Heading": 190,
+      "Speed": 262,
+      "State": "arrival",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M",
+      "TrackedByUser": true
+    },
+    "Frontier Flight niner 17": {
+      "Callsign": "FFT917",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Am-ebe": "AMEBE",
+        "Birdie": "BERDY",
+        "Brice": "BRICE",
+        "Exban": "EXBAN",
+        "Lorra": "LORRA",
+        "Orlando": "KMCO",
+        "Rutney": "RUTNE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 36L",
+      "DepartureAirport": "KAZO",
+      "STAR": "GRNCH5",
+      "Route": [
+        "BRICE",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BRICE",
+          "Location": "N028.20.53.004,W081.25.26.989"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "LORRA",
+            "Location": "N028.04.57.200,W081.25.27.896"
+          },
+          {
+            "Fix": "EXBAN",
+            "Location": "N028.12.33.785,W081.19.27.764"
+          },
+          {
+            "Fix": "AMEBE",
+            "Location": "N028.15.54.677,W081.19.30.071"
+          },
+          {
+            "Fix": "BERDY",
+            "Location": "N028.20.19.660,W081.19.32.872",
+            "FAF": true
+          },
+          {
+            "Fix": "RUTNE",
+            "Location": "N028.22.54.561,W081.19.34.520"
+          }
+        ]
+      ],
+      "Position": "N028.25.40.276,W081.25.27.044",
+      "Altitude": 6150,
+      "Heading": 188,
+      "Speed": 239,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "TrackedByUser": true
+    },
+    "Gol 93 47": {
+      "Callsign": "GLO9347",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Fesha": "FESHA",
+        "Hews": "HEWES",
+        "Orlando": "KMCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 35R",
+      "DepartureAirport": "SBGR",
+      "STAR": "MUNGI1",
+      "Route": [
+        "FESHA",
+        "HEWES",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FESHA",
+          "Location": "N028.16.07.971,W081.16.50.852"
+        },
+        {
+          "Fix": "HEWES",
+          "Location": "N028.20.33.263,W081.16.53.571"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CRUSE",
+            "Location": "N028.09.40.599,W081.16.46.869",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HAHNA",
+            "Location": "N028.08.05.877,W081.12.01.417",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.15.50.221,W081.16.50.604",
+      "Altitude": 2000,
+      "Heading": 6,
+      "Speed": 186,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M",
+      "TrackedByUser": true
+    },
+    "JetBlue 48": {
+      "Callsign": "JBU48",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "E190",
+      "Fixes": {
+        "Am-ebe": "AMEBE",
+        "Birdie": "BERDY",
+        "Exban": "EXBAN",
+        "Orlando": "KMCO",
+        "Rutney": "RUTNE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 36L",
+      "DepartureAirport": "KSLC",
+      "STAR": "PRICY5",
+      "Route": [
+        "EXBAN",
+        "AMEBE",
+        "BERDY",
+        "RUTNE",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "EXBAN",
+          "Location": "N028.12.33.785,W081.19.27.764"
+        },
+        {
+          "Fix": "AMEBE",
+          "Location": "N028.15.54.677,W081.19.30.071"
+        },
+        {
+          "Fix": "BERDY",
+          "Location": "N028.20.19.660,W081.19.32.872"
+        },
+        {
+          "Fix": "RUTNE",
+          "Location": "N028.22.54.561,W081.19.34.520"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "LORRA",
+            "Location": "N028.04.57.200,W081.25.27.896"
+          },
+          {
+            "Fix": "EXBAN",
+            "Location": "N028.12.33.785,W081.19.27.764"
+          },
+          {
+            "Fix": "AMEBE",
+            "Location": "N028.15.54.677,W081.19.30.071"
+          },
+          {
+            "Fix": "BERDY",
+            "Location": "N028.20.19.660,W081.19.32.872",
+            "FAF": true
+          },
+          {
+            "Fix": "RUTNE",
+            "Location": "N028.22.54.561,W081.19.34.520"
+          }
+        ]
+      ],
+      "Position": "N028.10.48.509,W081.20.51.177",
+      "Altitude": 4635,
+      "Heading": 40,
+      "Speed": 197,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "TrackedByUser": true
+    },
+    "Southwest two 62": {
+      "Callsign": "SWA262",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Am-ebe": "AMEBE",
+        "Birdie": "BERDY",
+        "Exban": "EXBAN",
+        "Lorra": "LORRA",
+        "Orlando": "KMCO",
+        "Rutney": "RUTNE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 36L",
+      "DepartureAirport": "KDEN",
+      "STAR": "GRNCH5",
+      "Route": [
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "LORRA",
+            "Location": "N028.04.57.200,W081.25.27.896"
+          },
+          {
+            "Fix": "EXBAN",
+            "Location": "N028.12.33.785,W081.19.27.764"
+          },
+          {
+            "Fix": "AMEBE",
+            "Location": "N028.15.54.677,W081.19.30.071"
+          },
+          {
+            "Fix": "BERDY",
+            "Location": "N028.20.19.660,W081.19.32.872",
+            "FAF": true
+          },
+          {
+            "Fix": "RUTNE",
+            "Location": "N028.22.54.561,W081.19.34.520"
+          }
+        ]
+      ],
+      "Position": "N028.16.49.245,W081.20.04.486",
+      "Altitude": 3000,
+      "Heading": 26,
+      "Speed": 190,
+      "AssignedHeading": 25,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "TrackedByUser": true
+    },
+    "Speedbird 15 heavy": {
+      "Callsign": "BAW15",
+      "AircraftType": "B789",
+      "Fixes": {
+        "Cruise": "CRUSE",
+        "Fesha": "FESHA",
+        "Hahna": "HAHNA",
+        "Hews": "HEWES",
+        "Orlando": "KMCO",
+        "Seray": "SERAY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 35R",
+      "DepartureAirport": "EGLL",
+      "STAR": "SNFLD3",
+      "Route": [
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CRUSE",
+            "Location": "N028.09.40.599,W081.16.46.869",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HAHNA",
+            "Location": "N028.08.05.877,W081.12.01.417",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.15.10.382,W081.11.16.318",
+      "Altitude": 3126,
+      "Heading": 205,
+      "Speed": 224,
+      "AssignedHeading": 280,
+      "State": "arrival",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"jetblue forty eight maintain one seven zero knots until birdie\"",
+    "[local-stt] tokens: [jetblue forty eight maintain one seven zero knots until birdie]",
+    "[local-stt]   [3,10) \"maintain [speed] {speed_steps}\" -\u003e [S170/UBERDY] (evidence 20.00)",
+    "[local-stt] callsign JBU48 [0,3): evidence 8.30 (name 1.00, ident 1.00), instructions 18.00 [S170/UBERDY]",
+    "[local-stt] === DecodeTranscript END: \"JBU48 S170/UBERDY\" (time=6.7566ms) ==="
+  ],
+  "report": "2026-12-05/060059.599-1744"
+}

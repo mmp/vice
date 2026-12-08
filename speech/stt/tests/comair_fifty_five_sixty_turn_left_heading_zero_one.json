@@ -1,0 +1,412 @@
+{
+  "time": "2026-12-01T04:52:50.078829513Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "UPQ27ZEO6NLE7XC3LZ3UEJQCO6",
+  "transcript": "comair fifty five sixty turn left heading zero one zero descend and maintain four thousand speed two five zero knots or greater",
+  "retry_transcript": "communair fifty five sixty turn left heading zero one zero descend and maintain four thousand speed two five zero knots or greater",
+  "whisper_duration_ms": 847.891,
+  "audio_duration_ms": 7496,
+  "processor": "GPU: Apple M2, 8 CPU / 8 GPU cores, 8GB",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UCA5560",
+  "command": "L010 D40 S250+",
+  "stt_aircraft": {
+    "Commute Air 55 60": {
+      "Callsign": "UCA5560",
+      "LastAddressed": true,
+      "AircraftType": "E145",
+      "Fixes": {
+        "Cuska": "CUSKA",
+        "Mink": "MINNK",
+        "Providence": "KPVD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23",
+      "DepartureAirport": "KEWR",
+      "STAR": "JORDN2",
+      "Route": [
+        "MINNK",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MINNK",
+          "Location": "N041.21.40.657,W071.25.27.182"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CUSKA",
+            "Location": "N041.48.37.556,W071.21.13.452",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.21.59.155,W071.25.14.630",
+      "Altitude": 4876,
+      "Heading": 49,
+      "Speed": 305,
+      "AssignedHeading": 10,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    },
+    "Delta 12": {
+      "Callsign": "DAL12",
+      "AircraftType": "BCS1",
+      "Fixes": {
+        "Cuska": "CUSKA",
+        "Mink": "MINNK",
+        "Providence": "KPVD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23",
+      "DepartureAirport": "KATL",
+      "STAR": "JORDN2",
+      "Route": [
+        "MINNK",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MINNK",
+          "Location": "N041.21.40.657,W071.25.27.182"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CUSKA",
+            "Location": "N041.48.37.556,W071.21.13.452",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.09.28.872,W071.44.56.539",
+      "Altitude": 5840,
+      "Heading": 67,
+      "Speed": 296,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    },
+    "Envoy 80 75": {
+      "Callsign": "ENY8075",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Cuska": "CUSKA",
+        "Nosuh": "NOSUH",
+        "Providence": "KPVD",
+        "Saugy": "SAUGY",
+        "Seabee": "SEABE",
+        "Wawik": "WAWIK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23",
+      "DepartureAirport": "KORD",
+      "STAR": "WIPOR4",
+      "Route": [
+        "SAUGY",
+        "WAWIK",
+        "SEABE",
+        "NOSUH",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SAUGY",
+          "Location": "N041.29.22.028,W071.48.01.961"
+        },
+        {
+          "Fix": "WAWIK",
+          "Location": "N041.37.11.570,W071.39.09.453"
+        },
+        {
+          "Fix": "SEABE",
+          "Location": "N041.46.44.521,W071.30.42.269"
+        },
+        {
+          "Fix": "NOSUH",
+          "Location": "N041.49.57.592,W071.27.59.891"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CUSKA",
+            "Location": "N041.48.37.556,W071.21.13.452",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.31.21.298,W071.53.57.890",
+      "Altitude": 5120,
+      "Heading": 136,
+      "Speed": 261,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    },
+    "Lindbergh 29 47": {
+      "Callsign": "GJS2947",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Cuska": "CUSKA",
+        "Mink": "MINNK",
+        "PROVIDENCE": "PVD",
+        "Providence": "KPVD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23",
+      "DepartureAirport": "KEWR",
+      "Route": [
+        "MINNK",
+        "PVD",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MINNK",
+          "Location": "N041.21.40.657,W071.25.27.182"
+        },
+        {
+          "Fix": "PVD",
+          "Location": "N041.43.27.646,W071.25.46.682"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CUSKA",
+            "Location": "N041.48.37.556,W071.21.13.452",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.19.50.025,W072.02.54.517",
+      "Altitude": 7563,
+      "Heading": 110,
+      "Speed": 287,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    },
+    "Southwest one 40": {
+      "Callsign": "SWA140",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Cuska": "CUSKA",
+        "Jordan": "JORDN",
+        "Mink": "MINNK",
+        "Providence": "KPVD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23",
+      "DepartureAirport": "KBWI",
+      "STAR": "JORDN2",
+      "Route": [
+        "JORDN",
+        "MINNK",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JORDN",
+          "Location": "N041.03.16.916,W071.54.52.657"
+        },
+        {
+          "Fix": "MINNK",
+          "Location": "N041.21.40.657,W071.25.27.182"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CUSKA",
+            "Location": "N041.48.37.556,W071.21.13.452",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.58.51.362,W072.07.59.663",
+      "Altitude": 13519,
+      "Heading": 83,
+      "Speed": 395,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    },
+    "Southwest three 12": {
+      "Callsign": "SWA312",
+      "AircraftType": "B737",
+      "Fixes": {
+        "NORWICH": "ORW",
+        "Providence": "KPVD",
+        "Saugy": "SAUGY",
+        "Wiper": "WIPOR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "DepartureAirport": "KDCA",
+      "STAR": "WIPOR4",
+      "Route": [
+        "WIPOR",
+        "ORW",
+        "SAUGY",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WIPOR",
+          "Location": "N041.39.23.076,W072.10.37.673"
+        },
+        {
+          "Fix": "ORW",
+          "Location": "N041.33.23.041,W071.59.57.665"
+        },
+        {
+          "Fix": "SAUGY",
+          "Location": "N041.29.22.028,W071.48.01.961"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "Position": "N041.53.09.207,W072.35.11.599",
+      "Altitude": 19356,
+      "Heading": 147,
+      "Speed": 391,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Commute air fifty five six zero one zero descend and maintain four thousand speed two five zero now to grade air.\"",
+    "[local-stt] tokens: [commute air fifty five six zero one zero descend and maintain four thousand speed two five zero now to grade air]",
+    "[local-stt]   [8,13) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
+    "[local-stt]   [13,18) \"speed [to] {speed_steps}\" -\u003e [S250] (evidence 8.45)",
+    "[local-stt] callsign UCA5560 [0,6): evidence 15.65 (name 1.00, ident 1.00), instructions 19.85 [D40 S250]",
+    "[local-stt] === DecodeTranscript END: \"UCA5560 D40 S250\" (time=17.724334ms) ==="
+  ],
+  "report": "2026-12-01/045250.078-6446"
+}

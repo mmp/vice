@@ -1,0 +1,317 @@
+{
+  "time": "2026-11-30T20:10:37.930598409Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "UWCEADYYF4O4WWMUWDOQO3GPUW",
+  "transcript": "kros three thirty seven six miles from at Dog cross at Dog at two thousand cleared rnav runway two nine approach",
+  "retry_transcript": "conos three thirty seven six miles from at Dog cross at Dog at two thousand cleared rnav runway two nine approach",
+  "whisper_duration_ms": 495.725,
+  "audio_duration_ms": 9032,
+  "processor": "GPU: NVIDIA GeForce RTX 3090 (24322MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "CNS337",
+  "command": "CMADDG/A20 CR29",
+  "stt_aircraft": {
+    "Chronos three 37": {
+      "Callsign": "CNS337",
+      "LastAddressed": true,
+      "AircraftType": "PC12",
+      "Fixes": {
+        "Bridgeport": "KBDR",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Mad Dog": "MADDG",
+        "Seth": "SETHE"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 29": "R29"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner": "29",
+        "visual runway two niner": "29",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "R29": {
+          "CALVERTON": "CCC",
+          "MADISON": "MAD",
+          "Mad Dog": "MADDG",
+          "Seth": "SETHE"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 29",
+      "DepartureAirport": "KJFK",
+      "Route": [
+        "MADDG",
+        "SETHE",
+        "KBDR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MADDG",
+          "Location": "N041.08.35.753,W072.54.57.271"
+        },
+        {
+          "Fix": "SETHE",
+          "Location": "N041.09.15.413,W073.01.13.306"
+        },
+        {
+          "Fix": "KBDR",
+          "Location": "N041.09.48.537,W073.07.34.229"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CCC",
+            "Location": "N040.55.46.627,W072.47.55.891",
+            "IAF": true
+          },
+          {
+            "Fix": "MADDG",
+            "Location": "N041.08.35.753,W072.54.57.271",
+            "IF": true
+          },
+          {
+            "Fix": "SETHE",
+            "Location": "N041.09.15.413,W073.01.13.306",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MAD",
+            "Location": "N041.18.49.902,W072.41.31.946",
+            "IAF": true
+          },
+          {
+            "Fix": "MADDG",
+            "Location": "N041.08.35.753,W072.54.57.271",
+            "IF": true
+          },
+          {
+            "Fix": "SETHE",
+            "Location": "N041.09.15.413,W073.01.13.306",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.01.36.968,W072.54.41.561",
+      "Altitude": 2000,
+      "Heading": 105,
+      "Speed": 233,
+      "AssignedAltitude": 2000,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "3O",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "Iconic three 56": {
+      "Callsign": "VJA356",
+      "AircraftType": "CL35",
+      "Fixes": {
+        "Bridgeport": "KBDR",
+        "CALVERTON": "CCC",
+        "MADISON": "MAD",
+        "Mad Dog": "MADDG",
+        "Seth": "SETHE"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 29": "R29"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner": "29",
+        "visual runway two niner": "29",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "R29": {
+          "CALVERTON": "CCC",
+          "MADISON": "MAD",
+          "Mad Dog": "MADDG",
+          "Seth": "SETHE"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 29",
+      "DepartureAirport": "KLEW",
+      "Route": [
+        "KBDR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KBDR",
+          "Location": "N041.09.48.537,W073.07.34.229"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CCC",
+            "Location": "N040.55.46.627,W072.47.55.891",
+            "IAF": true
+          },
+          {
+            "Fix": "MADDG",
+            "Location": "N041.08.35.753,W072.54.57.271",
+            "IF": true
+          },
+          {
+            "Fix": "SETHE",
+            "Location": "N041.09.15.413,W073.01.13.306",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MAD",
+            "Location": "N041.18.49.902,W072.41.31.946",
+            "IAF": true
+          },
+          {
+            "Fix": "MADDG",
+            "Location": "N041.08.35.753,W072.54.57.271",
+            "IF": true
+          },
+          {
+            "Fix": "SETHE",
+            "Location": "N041.09.15.413,W073.01.13.306",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.29.14.173,W073.26.21.509",
+      "Altitude": 5000,
+      "Heading": 170,
+      "Speed": 294,
+      "AssignedHeading": 170,
+      "State": "arrival",
+      "ControllerFrequency": "3R",
+      "TrackingController": "3R",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "november seven one zero brahvo alpha": {
+      "Callsign": "N710BA",
+      "AircraftType": "AT8T",
+      "Fixes": {
+        "CALVERTON": "CCC",
+        "COYLE": "CYN",
+        "Dixie": "DIXIE",
+        "Islip": "KISP",
+        "Jaffy": "JAFFY",
+        "Jim's": "JIIMS",
+        "KENNEDY": "JFK",
+        "Kepem": "KEEPM",
+        "Lebve": "LEBVE",
+        "MacArthur": "KISP",
+        "Move fa": "MOVFA",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "Phl": "PHL",
+        "Trans": "TRANZ",
+        "WOODSTOWN": "OOD",
+        "White": "WHITE"
+      },
+      "DepartureAirport": "KISP",
+      "SID": "LONGI7",
+      "Route": [
+        "CCC",
+        "JAFFY",
+        "TRANZ",
+        "KEEPM",
+        "JFK",
+        "MOVFA",
+        "DIXIE",
+        "WHITE",
+        "CYN",
+        "LEBVE",
+        "JIIMS",
+        "OOD",
+        "PHL",
+        "KPHL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CCC",
+          "Location": "N040.55.46.627,W072.47.55.891"
+        },
+        {
+          "Fix": "JAFFY",
+          "Location": "N040.53.24.080,W073.07.28.187"
+        },
+        {
+          "Fix": "TRANZ",
+          "Location": "N040.51.31.950,W073.22.30.796"
+        },
+        {
+          "Fix": "KEEPM",
+          "Location": "N040.50.14.772,W073.32.42.570"
+        },
+        {
+          "Fix": "JFK",
+          "Location": "N040.37.58.372,W073.46.17.014"
+        },
+        {
+          "Fix": "MOVFA",
+          "Location": "N040.13.54.466,W074.03.58.458"
+        },
+        {
+          "Fix": "DIXIE",
+          "Location": "N040.05.57.714,W074.09.52.163"
+        },
+        {
+          "Fix": "WHITE",
+          "Location": "N040.00.24.320,W074.15.04.614"
+        },
+        {
+          "Fix": "CYN",
+          "Location": "N039.49.02.413,W074.25.53.851"
+        },
+        {
+          "Fix": "LEBVE",
+          "Location": "N039.39.25.013,W074.44.23.415"
+        },
+        {
+          "Fix": "JIIMS",
+          "Location": "N039.32.15.612,W074.58.01.732"
+        },
+        {
+          "Fix": "OOD",
+          "Location": "N039.38.09.880,W075.18.10.997"
+        },
+        {
+          "Fix": "PHL",
+          "Location": "N039.52.19.494,W075.14.26.381"
+        },
+        {
+          "Fix": "KPHL",
+          "Location": "N039.52.19.494,W075.14.26.381"
+        }
+      ],
+      "Position": "N040.51.21.925,W072.59.43.905",
+      "Altitude": 3000,
+      "Heading": 270,
+      "Speed": 173,
+      "AssignedHeading": 270,
+      "State": "departure",
+      "ControllerFrequency": "3H",
+      "TrackingController": "2K"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Chronos three 37 six miles from Maddog cross Maddog at two thousand cleared r-nav runway two niner approach\"",
+    "[local-stt] tokens: [chronos three 37 six miles from maddog cross maddog at two thousand cleared r nav runway two niner approach]",
+    "[local-stt]   [7,12) \"cross {fix} {crossing}\" -\u003e [CMADDG/A20] (evidence 10.88)",
+    "[local-stt]   [12,19) \"cleared [for] [the] {approach} [approach]\" -\u003e [CR29] (evidence 17.50)",
+    "[local-stt] callsign CNS337 [0,3): evidence 11.30 (name 1.00, ident 1.00), instructions 24.37 [CMADDG/A20 CR29]",
+    "[local-stt] === DecodeTranscript END: \"CNS337 CMADDG/A20 CR29\" (time=13.5407ms) ==="
+  ],
+  "report": "2026-11-30/201037.930-5188"
+}

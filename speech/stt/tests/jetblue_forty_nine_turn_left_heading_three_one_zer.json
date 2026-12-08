@@ -1,0 +1,450 @@
+{
+  "time": "2026-11-30T17:22:36.176694359Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LYX2HUJBIDGONSDXU7PXIACNGV",
+  "transcript": "jetblue forty nine turn left heading three one zero descending three thousand cleared i less",
+  "retry_transcript": "jetblue forty nine turn left heading three one zero descending maintain three thousand cleared i l s three eight eight",
+  "whisper_duration_ms": 540.123,
+  "audio_duration_ms": 5576,
+  "processor": "GPU: NVIDIA GeForce RTX 3050 Ti Laptop GPU (3962MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "JBU49",
+  "command": "L310 D30 CI8R",
+  "stt_aircraft": {
+    "American 71 40": {
+      "Callsign": "AAL7140",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KLGA",
+      "Route": [
+        "WOODY",
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WOODY",
+          "Location": "N036.09.43.511,W095.33.21.214"
+        },
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.08.38.733,W095.27.24.543",
+      "Altitude": 3001,
+      "Heading": 310,
+      "Speed": 194,
+      "AssignedHeading": 310,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Delta 66": {
+      "Callsign": "DAL66",
+      "LastAddressed": true,
+      "AircraftType": "BCS1",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KLGA",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.05.07.095,W095.13.54.851",
+      "Altitude": 5456,
+      "Heading": 236,
+      "Speed": 264,
+      "AssignedHeading": 310,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Endeavor 34 zero five": {
+      "Callsign": "EDV3405",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KBOS",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.13.57.281,W095.21.56.821",
+      "Altitude": 5000,
+      "Heading": 100,
+      "Speed": 266,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "JetBlue 49": {
+      "Callsign": "JBU49",
+      "AircraftType": "E190",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KBOS",
+      "Route": [
+        "KAAC"
+      ],
+      "Altitude": 4219,
+      "Heading": 10,
+      "Speed": 282,
+      "AssignedHeading": 10,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "cheyenne three one six niner": {
+      "Callsign": "N39169/T",
+      "AircraftType": "PAY3",
+      "Fixes": {
+        "Academy": "KAAC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "DepartureAirport": "KMCI",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "Position": "N036.03.14.155,W095.32.52.814",
+      "Altitude": 3000,
+      "Heading": 100,
+      "Speed": 225,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "AddressingForm": 1
+    },
+    "november three niner one six niner": {
+      "Callsign": "N39169",
+      "AircraftType": "PAY3",
+      "Fixes": {
+        "Academy": "KAAC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "DepartureAirport": "KMCI",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "Position": "N036.03.14.155,W095.32.52.814",
+      "Altitude": 3000,
+      "Heading": 100,
+      "Speed": 225,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "piper cheyenne three one six niner": {
+      "Callsign": "N39169/T",
+      "AircraftType": "PAY3",
+      "Fixes": {
+        "Academy": "KAAC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "DepartureAirport": "KMCI",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "Position": "N036.03.14.155,W095.32.52.814",
+      "Altitude": 3000,
+      "Heading": 100,
+      "Speed": 225,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"JetBlue Forty Nine turn left heading three one zero descend and maintain three thousand cleared I L S three right\"",
+    "[local-stt] tokens: [jetblue forty nine turn left heading three one zero descend and maintain three thousand cleared i l s three right]",
+    "[local-stt]   [3,9) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L310] (evidence 14.30)",
+    "[local-stt]   [9,14) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D30] (evidence 15.40)",
+    "[local-stt]   [14,20) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 8.79)",
+    "[local-stt] callsign JBU49 [0,3): evidence 9.20 (name 1.00, ident 1.00), instructions 32.49 [L310 D30 CI8R]",
+    "[local-stt] === DecodeTranscript END: \"JBU49 L310 D30 CI8R\" (time=20.5493ms) ==="
+  ],
+  "report": "2026-11-30/172236.176-4747"
+}

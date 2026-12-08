@@ -1,0 +1,171 @@
+{
+  "time": "2026-11-29T00:31:52.962669593Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "RQ3UX5TSOPS2WL6I77N52XTRWM",
+  "transcript": "sata six thirty three expect the visual approach two eight right",
+  "retry_transcript": "sata six thirty three expect the visual approach two eight right",
+  "whisper_duration_ms": 345.444,
+  "audio_duration_ms": 4040,
+  "processor": "GPU: NVIDIA GeForce RTX 4060 Ti (7939MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "FDX633",
+  "command": "SAYAGAIN/CALLSIGN",
+  "reason": "SWA633 and FDX633 are both on frequency and the airline cannot be told from the audio",
+  "stt_aircraft": {
+    "Fedex six 33 heavy": {
+      "Callsign": "FDX633",
+      "AircraftType": "A306",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Howard": "HOWRD",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8L": {
+          "Chapp": "CHAPP",
+          "Little": "LITTL",
+          "Oneta": "ONETA",
+          "Ricky": "RICKY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KMEM",
+      "Route": [
+        "HOWRD",
+        "GRAYY",
+        "ADCOK",
+        "KAAC"
+      ],
+      "Altitude": 8000,
+      "Heading": 278,
+      "Speed": 270,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Southwest six 33": {
+      "Callsign": "SWA633",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8L": {
+          "Chapp": "CHAPP",
+          "Little": "LITTL",
+          "Oneta": "ONETA",
+          "Ricky": "RICKY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KSTL",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.18.23.521,W095.09.02.010",
+      "Altitude": 5799,
+      "Heading": 190,
+      "Speed": 276,
+      "AssignedHeading": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest six 33 expect the visual approach two eight right\"",
+    "[local-stt] tokens: [southwest six 33 expect the visual approach two eight right]",
+    "[local-stt]   [3,10) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA28R] (evidence 13.60)",
+    "[local-stt] callsign SWA633 [0,3): evidence 11.35 (name 1.00, ident 1.00), instructions 11.60 [EVA28R]",
+    "[local-stt] === DecodeTranscript END: \"SWA633 EVA28R\" (time=7.0699ms) ==="
+  ],
+  "report": "2026-11-29/003152.962-210"
+}

@@ -1,0 +1,366 @@
+{
+  "time": "2026-11-22T20:47:25.652291263Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "southwest twenty five sixty eight cleared visual approach runway two three contact nof tower one two zero point eight good day",
+  "retry_transcript": "southwest twenty five sixty eight cleared visual approach runway two three contact nofok tower one two zero point eight good day",
+  "whisper_duration_ms": 250.59,
+  "audio_duration_ms": 5704,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SWA2568",
+  "command": "CVA23 TO/120800",
+  "stt_aircraft": {
+    "Brickyard 43 59": {
+      "Callsign": "RPA4359",
+      "LastAddressed": true,
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Bahn": "BAAGN",
+        "Coret": "CORET",
+        "Dults": "DULTS",
+        "Gump": "GUMPP",
+        "Gutly": "GUTLE",
+        "HARCUM": "HCM",
+        "Huxol": "HUXOL",
+        "Jehall": "JHALL",
+        "Lufsy": "LUFSY",
+        "Meeka": "MEEKA",
+        "NORFOLK": "ORF",
+        "Norfolk": "KORF",
+        "Omree": "OMRIE",
+        "Outla": "OUTLA",
+        "Stein": "STEIN",
+        "Turks": "TERKS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Turks": "TERKS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23",
+      "STAR": "OUTLA1",
+      "Route": [
+        "CORET",
+        "STEIN",
+        "OUTLA",
+        "MEEKA",
+        "KORF"
+      ],
+      "Altitude": 13306,
+      "Heading": 148,
+      "Speed": 402,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Moxy four zero one": {
+      "Callsign": "MXY401",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Bahn": "BAAGN",
+        "Drone": "DRONE",
+        "Dults": "DULTS",
+        "Gump": "GUMPP",
+        "Gutly": "GUTLE",
+        "HARCUM": "HCM",
+        "Huxol": "HUXOL",
+        "Jehall": "JHALL",
+        "Lufsy": "LUFSY",
+        "NORFOLK": "ORF",
+        "Norfolk": "KORF",
+        "Omree": "OMRIE",
+        "Outla": "OUTLA",
+        "Turks": "TERKS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Turks": "TERKS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23",
+      "STAR": "KOHLS1",
+      "Route": [
+        "DRONE",
+        "KORF"
+      ],
+      "Altitude": 5406,
+      "Heading": 50,
+      "Speed": 280,
+      "AssignedHeading": 50,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "Southwest 25 68": {
+      "Callsign": "SWA2568",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Jehall": "JHALL",
+        "Lufsy": "LUFSY",
+        "Norfolk": "KORF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Turks": "TERKS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23",
+      "STAR": "OUTLA1",
+      "Route": [
+        "JHALL",
+        "LUFSY",
+        "KORF"
+      ],
+      "Altitude": 2000,
+      "Heading": 198,
+      "Speed": 247,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "november eight one five eight romeo": {
+      "Callsign": "N8158R",
+      "Fixes": {
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "Route": [
+        "KSBY"
+      ],
+      "Altitude": 7500,
+      "Heading": 17,
+      "Speed": 119,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november four six eight five kebeck": {
+      "Callsign": "N4685Q",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Tangier Island": "KTGI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 23": "R23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "R23": {
+          "Fubsy": "FUBSY",
+          "NORFOLK": "ORF",
+          "Zimon": "ZIMON"
+        }
+      },
+      "Route": [
+        "KCPK"
+      ],
+      "Altitude": 6500,
+      "Heading": 243,
+      "Speed": 180,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november niner six two whiskey lima": {
+      "Callsign": "N962WL",
+      "Fixes": {
+        "Elizabeth City": "KECG",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25": "I25",
+        "Localizer Runway 20": "L20",
+        "Localizer Runway 25": "L25",
+        "RNAV Runway 20": "R20",
+        "RNAV Runway 25": "R25"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five": "25",
+        "visual approach runway two zero": "20",
+        "visual runway two five": "25",
+        "visual runway two zero": "20",
+        "visual two five": "25",
+        "visual two zero": "20"
+      },
+      "ApproachFixes": {
+        "I25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "L20": {
+          "HARCUM": "HCM",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "L25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "R20": {
+          "HARCUM": "HCM",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "R25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Steve": "STEVE"
+        }
+      },
+      "Route": [
+        "KPHF"
+      ],
+      "Altitude": 6500,
+      "Heading": 323,
+      "Speed": 117,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    },
+    "november one five three tango sierra": {
+      "Callsign": "N153TS",
+      "AircraftType": "DA42",
+      "Fixes": {
+        "Actup": "ACTUP",
+        "Bisel": "BYSEL",
+        "Kalda": "KALDA",
+        "Norfolk": "KORF",
+        "SEA ISLE": "SIE",
+        "Zjaay": "ZJAAY",
+        "howdy": "HOWYU"
+      },
+      "SID": "HOLND1",
+      "Route": [
+        "KALDA",
+        "ZJAAY",
+        "BYSEL",
+        "HOWYU",
+        "ACTUP",
+        "SIE",
+        "KFRG"
+      ],
+      "Altitude": 9000,
+      "Heading": 4,
+      "Speed": 166,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest Twenty Five Sixty Eight cleared visual approach runway two three contact Norfolk tower one two zero point eight good day\"",
+    "[local-stt] tokens: [southwest twenty five sixty eight cleared visual approach runway two three contact norfolk tower one two zero point eight good day]",
+    "[local-stt]   [5,11) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA23] (evidence 13.35)",
+    "[local-stt]   [11,19) \"contact {any_word} tower [{frequency}]\" -\u003e [TO/120800] (evidence 13.45)",
+    "[local-stt]   [19,21) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.05)",
+    "[local-stt] callsign SWA2568 [0,5): evidence 15.15 (name 1.00, ident 1.00), instructions 24.85 [CVA23 TO/120800]",
+    "[local-stt] === DecodeTranscript END: \"SWA2568 CVA23 TO/120800\" (time=10.8306ms) ==="
+  ],
+  "report": "2026-11-22/204725.652-1993"
+}

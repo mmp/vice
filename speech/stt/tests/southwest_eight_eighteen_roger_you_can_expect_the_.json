@@ -1,0 +1,425 @@
+{
+  "time": "2026-11-24T00:50:15.467701113Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LIMUEJLEZPTGWDZA3KHTCUUW3E",
+  "transcript": "southwest eight eighteen roger you can expect the visual approach runway one zero",
+  "retry_transcript": "southwest eight eighteen roger you can expect the visual approach runway one zero",
+  "whisper_duration_ms": 265.415,
+  "audio_duration_ms": 3784,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SWA818",
+  "command": "SAYAGAIN/APPROACH",
+  "reason": "visual approach runway one zero, no side, with 10L and 10R in use",
+  "stt_aircraft": {
+    "Southwest eight 18": {
+      "Callsign": "SWA818",
+      "LastAddressed": true,
+      "AircraftType": "B38M",
+      "Fixes": {
+        "BOISE": "BOI",
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Kolke": "KOLKE",
+        "Renol": "RENOL",
+        "Robbie": "ROWBI",
+        "Sala": "SALLA",
+        "Sitsy": "SITSE"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "KOURT4",
+      "Route": [
+        "ROWBI",
+        "KOLKE",
+        "KBOI"
+      ],
+      "Altitude": 9294,
+      "Heading": 279,
+      "Speed": 290,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "cessna T two ten niner three november": {
+      "Callsign": "N6993N/T",
+      "AircraftType": "T210",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Sitsy": "SITSE"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "BEWTE4",
+      "Route": [
+        "JIMMI",
+        "ELUBE",
+        "SITSE",
+        "KBOI"
+      ],
+      "Altitude": 8192,
+      "Heading": 166,
+      "Speed": 167,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    },
+    "november six niner niner three november": {
+      "Callsign": "N6993N",
+      "AircraftType": "T210",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Sitsy": "SITSE"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "BEWTE4",
+      "Route": [
+        "JIMMI",
+        "ELUBE",
+        "SITSE",
+        "KBOI"
+      ],
+      "Altitude": 8192,
+      "Heading": 166,
+      "Speed": 167,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "turbo centurion niner three november": {
+      "Callsign": "N6993N/T",
+      "AircraftType": "T210",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Sitsy": "SITSE"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "BEWTE4",
+      "Route": [
+        "JIMMI",
+        "ELUBE",
+        "SITSE",
+        "KBOI"
+      ],
+      "Altitude": 8192,
+      "Heading": 166,
+      "Speed": 167,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest Eight Eight Eight roger you can expect the visual approach runway one zero\"",
+    "[local-stt] tokens: [southwest eight eight eight roger you can expect the visual approach runway one zero]",
+    "[local-stt]   [4,5) \"roger|wilco|copy|affirm|affirmative\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,14) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI0R] (evidence 12.56)",
+    "[local-stt] callsign SWA818 [0,4): evidence 7.04 (name 1.00, ident 0.75), instructions 12.66 [EI0R]",
+    "[local-stt]   [4,5) \"roger|wilco|copy|affirm|affirmative\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,14) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI0R] (evidence 12.56)",
+    "[local-stt] callsign SWA818 [0,3): evidence 6.18 (name 1.00, ident 0.75), instructions 12.66 [EI0R]",
+    "[local-stt] === DecodeTranscript END: \"SWA818 EI0R\" (time=13.5342ms) ==="
+  ],
+  "report": "2026-11-24/005015.467-3802"
+}

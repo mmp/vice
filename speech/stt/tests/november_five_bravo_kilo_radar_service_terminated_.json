@@ -1,0 +1,185 @@
+{
+  "time": "2026-11-30T14:13:30.055164046Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "N3ZEFXWSXJ3AQFUWLUQAXWA3QU",
+  "transcript": "november five bravo kilo radar service terminated squawk maintain vfr frequency change approved",
+  "retry_transcript": "november five bravo kilo radar service terminated squawk maintain vfr frequency change approved",
+  "whisper_duration_ms": 1421.812,
+  "audio_duration_ms": 7624,
+  "processor": "GPU: Intel(R) Iris(R) Xe Graphics (16254MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N725BK",
+  "command": "RST VFR",
+  "stt_aircraft": {
+    "ExecJet 34 12": {
+      "Callsign": "EJA3412",
+      "LastAddressed": true,
+      "AircraftType": "C680",
+      "Fixes": {
+        "Buster": "BUSTR",
+        "Idore": "IDORE",
+        "JOHNSTOWN": "JST",
+        "Jeres": "JERES",
+        "Leoni": "LEONI",
+        "Washington Dulles": "KIAD"
+      },
+      "DepartureAirport": "KIAD",
+      "Route": [
+        "IDORE",
+        "JERES",
+        "BUSTR",
+        "LEONI",
+        "JST",
+        "KCLE"
+      ],
+      "Altitude": 6629,
+      "Heading": 4,
+      "Speed": 289,
+      "State": "departure",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H"
+    },
+    "Southwest two 34": {
+      "Callsign": "SWA234",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Anchor": "ANCRR",
+        "Baltimore/Washington International Thurgood Marshall": "KBWI",
+        "Column": "COLUM",
+        "Efys": "EFFYS",
+        "Hun": "HUNNN",
+        "Hut Two": "HUTOO",
+        "Jeans": "JEANS",
+        "Laurel": "LURRL",
+        "Remy": "REMMY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10": "I10",
+        "RNAV Z Runway 10": "RZ10"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero": "10",
+        "visual one zero": "10",
+        "visual runway one zero": "10"
+      },
+      "ApproachFixes": {
+        "I10": {
+          "Column": "COLUM",
+          "Efys": "EFFYS",
+          "Jeans": "JEANS",
+          "Remy": "REMMY"
+        },
+        "RZ10": {
+          "Anchor": "ANCRR",
+          "Beg": "BEGUE",
+          "Catvi": "CATVI",
+          "Column": "COLUM",
+          "Dedle": "DEDLE",
+          "Edmef": "EDMEF",
+          "Efys": "EFFYS",
+          "Jeans": "JEANS",
+          "Remy": "REMMY",
+          "Stripes": "STRPS",
+          "Vobih": "VOBIH"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10",
+      "DepartureAirport": "KATL",
+      "STAR": "RAVNN9",
+      "Route": [
+        "ANCRR",
+        "LURRL",
+        "HUNNN",
+        "HUTOO",
+        "KBWI"
+      ],
+      "Altitude": 4738,
+      "Heading": 307,
+      "Speed": 246,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "15L",
+        "33R",
+        "15R",
+        "33L"
+      ]
+    },
+    "citation X five brahvo kilo": {
+      "Callsign": "N725BK/T",
+      "AircraftType": "C750",
+      "Fixes": {
+        "Carroll County Regional Jack B Poage": "KDMW",
+        "Hagerstown Regional Richard A Henson": "KHGR"
+      },
+      "DepartureAirport": "KDMW",
+      "Altitude": 6500,
+      "Heading": 294,
+      "Speed": 269,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1
+    },
+    "citation five brahvo kilo": {
+      "Callsign": "N725BK/T",
+      "AircraftType": "C750",
+      "Fixes": {
+        "Carroll County Regional Jack B Poage": "KDMW",
+        "Hagerstown Regional Richard A Henson": "KHGR"
+      },
+      "DepartureAirport": "KDMW",
+      "Altitude": 6500,
+      "Heading": 294,
+      "Speed": 269,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1
+    },
+    "citation ten five brahvo kilo": {
+      "Callsign": "N725BK/T",
+      "AircraftType": "C750",
+      "Fixes": {
+        "Carroll County Regional Jack B Poage": "KDMW",
+        "Hagerstown Regional Richard A Henson": "KHGR"
+      },
+      "DepartureAirport": "KDMW",
+      "Altitude": 6500,
+      "Heading": 294,
+      "Speed": 269,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1
+    },
+    "november seven two five brahvo kilo": {
+      "Callsign": "N725BK",
+      "AircraftType": "C750",
+      "Fixes": {
+        "Carroll County Regional Jack B Poage": "KDMW",
+        "Hagerstown Regional Richard A Henson": "KHGR"
+      },
+      "DepartureAirport": "KDMW",
+      "Altitude": 6500,
+      "Heading": 294,
+      "Speed": 269,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november five bravo kilo s radar service terminus squawk maintain vfr frequency change approved\"",
+    "[local-stt] tokens: [november five bravo kilo s radar service terminus squawk maintain vfr frequency change approved]",
+    "[local-stt]   [5,8) \"radar services terminated\" -\u003e [RST] (evidence 5.04)",
+    "[local-stt]   [8,11) \"squawk vfr|victor\" -\u003e [] (evidence 5.22)",
+    "[local-stt]   [11,14) \"frequency change approved\" -\u003e [] (evidence 12.15)",
+    "[local-stt] callsign N725BK [0,4): evidence 11.95 (name 1.00, ident 0.85), instructions 16.42 [RST]",
+    "[local-stt] === DecodeTranscript END: \"N725BK RST\" (time=20.7825ms) ==="
+  ],
+  "report": "2026-11-30/141330.055-4291"
+}

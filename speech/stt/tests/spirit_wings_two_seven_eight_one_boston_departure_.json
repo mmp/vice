@@ -1,0 +1,639 @@
+{
+  "time": "2026-11-29T00:07:24.371757708Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "D2DIQH5ZMHKBDC3PKSTSTHTL6X",
+  "transcript": "spirit wings two seven eight one boston departure radar contact climb maintain one four thousand",
+  "retry_transcript": "spirit wings two seventy one boston departure radar contact climb maintain one four thousand",
+  "whisper_duration_ms": 106.387,
+  "audio_duration_ms": 5448,
+  "processor": "GPU: Apple M5, 10 CPU / 10 GPU cores, 24GB",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "NKS271",
+  "command": "C140",
+  "stt_aircraft": {
+    "Brickyard 56 zero two": {
+      "Callsign": "RPA5602",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Nelly": "NELIE",
+        "Pats": "PATSS"
+      },
+      "DepartureAirport": "KBOS",
+      "SID": "PATSS7",
+      "Route": [
+        "PATSS",
+        "NELIE",
+        "KLGA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PATSS",
+          "Location": "N042.05.20.649,W071.42.39.017"
+        },
+        {
+          "Fix": "NELIE",
+          "Location": "N041.56.27.648,W072.41.18.872"
+        },
+        {
+          "Fix": "KLGA",
+          "Location": "N040.46.38.066,W073.52.21.375"
+        }
+      ],
+      "Position": "N042.20.39.697,W071.13.44.057",
+      "Altitude": 7516,
+      "Heading": 256,
+      "Speed": 239,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "C47"
+    },
+    "Cair 50 zero one": {
+      "Callsign": "KAP5001",
+      "AircraftType": "C402",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Fredo": "FREDO",
+        "Nantucket": "KACK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "DepartureAirport": "KACK",
+      "Route": [
+        "FREDO",
+        "KBOS",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FREDO",
+          "Location": "N041.54.20.426,W070.34.56.026"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "Position": "N041.47.56.289,W070.29.11.495",
+      "Altitude": 6000,
+      "Heading": 332,
+      "Speed": 143,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "Cair eight 11": {
+      "Callsign": "KAP811",
+      "LastAddressed": true,
+      "AircraftType": "C402",
+      "Fixes": {
+        "Bigdig": "BGDIG",
+        "Boston": "KBOS",
+        "Hyannis": "KHYA",
+        "Yard": "YAARD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 32",
+      "DepartureAirport": "KHYA",
+      "Route": [
+        "YAARD",
+        "BGDIG",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "YAARD",
+          "Location": "N042.13.20.505,W070.50.23.822"
+        },
+        {
+          "Fix": "BGDIG",
+          "Location": "N042.17.38.436,W070.56.02.118"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FREDO",
+            "Location": "N041.54.20.426,W070.34.56.026"
+          },
+          {
+            "Fix": "DUNKK",
+            "Location": "N042.04.54.145,W070.39.22.829"
+          },
+          {
+            "Fix": "HAVRD",
+            "Location": "N042.10.06.857,W070.46.10.587",
+            "IAF": true
+          },
+          {
+            "Fix": "YAARD",
+            "Location": "N042.13.20.505,W070.50.23.822",
+            "IF": true
+          },
+          {
+            "Fix": "BGDIG",
+            "Location": "N042.17.38.436,W070.56.02.118",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "INNDY",
+            "Location": "N041.46.19.183,W071.05.55.929"
+          },
+          {
+            "Fix": "QUINC",
+            "Location": "N042.00.43.327,W070.45.09.558"
+          },
+          {
+            "Fix": "DUNKK",
+            "Location": "N042.04.54.145,W070.39.22.829"
+          },
+          {
+            "Fix": "HAVRD",
+            "Location": "N042.10.06.857,W070.46.10.587",
+            "IAF": true
+          },
+          {
+            "Fix": "YAARD",
+            "Location": "N042.13.20.505,W070.50.23.822",
+            "IF": true
+          },
+          {
+            "Fix": "BGDIG",
+            "Location": "N042.17.38.436,W070.56.02.118",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "SCUPP",
+            "Location": "N042.36.11.008,W070.13.49.357"
+          },
+          {
+            "Fix": "BOATZ",
+            "Location": "N042.09.04.688,W070.33.35.332"
+          },
+          {
+            "Fix": "DUNKK",
+            "Location": "N042.04.54.145,W070.39.22.829"
+          },
+          {
+            "Fix": "HAVRD",
+            "Location": "N042.10.06.857,W070.46.10.587",
+            "IAF": true
+          },
+          {
+            "Fix": "YAARD",
+            "Location": "N042.13.20.505,W070.50.23.822",
+            "IF": true
+          },
+          {
+            "Fix": "BGDIG",
+            "Location": "N042.17.38.436,W070.56.02.118",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "WOONS",
+            "Location": "N041.57.02.076,W071.30.25.350"
+          },
+          {
+            "Fix": "QUINC",
+            "Location": "N042.00.43.327,W070.45.09.558"
+          },
+          {
+            "Fix": "DUNKK",
+            "Location": "N042.04.54.145,W070.39.22.829"
+          },
+          {
+            "Fix": "HAVRD",
+            "Location": "N042.10.06.857,W070.46.10.587",
+            "IAF": true
+          },
+          {
+            "Fix": "YAARD",
+            "Location": "N042.13.20.505,W070.50.23.822",
+            "IF": true
+          },
+          {
+            "Fix": "BGDIG",
+            "Location": "N042.17.38.436,W070.56.02.118",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.03.43.393,W070.43.30.021",
+      "Altitude": 5519,
+      "Heading": 337,
+      "Speed": 144,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "Cair seven 17": {
+      "Callsign": "KAP717",
+      "AircraftType": "C402",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Fredo": "FREDO",
+        "Hyannis": "KHYA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "DepartureAirport": "KHYA",
+      "Route": [
+        "FREDO",
+        "KBOS",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FREDO",
+          "Location": "N041.54.20.426,W070.34.56.026"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "Position": "N041.42.44.497,W070.24.33.211",
+      "Altitude": 6000,
+      "Heading": 333,
+      "Speed": 146,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "JetBlue eight 21": {
+      "Callsign": "JBU821",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Buzard": "BUZRD",
+        "Elbow": "ALBOW",
+        "Hofi": "HOFFI",
+        "Nest": "NESTT",
+        "Orcha": "ORCHA",
+        "Socks": "SSOXS",
+        "gronk": "GRONC",
+        "rifle": "RIFLE"
+      },
+      "DepartureAirport": "KBOS",
+      "SID": "SSOXS7",
+      "Route": [
+        "SSOXS",
+        "BUZRD",
+        "NESTT",
+        "GRONC",
+        "ALBOW",
+        "ORCHA",
+        "HOFFI",
+        "RIFLE",
+        "HEADI",
+        "YAZUU",
+        "KDJT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SSOXS",
+          "Location": "N041.50.12.615,W070.44.46.239"
+        },
+        {
+          "Fix": "BUZRD",
+          "Location": "N041.32.45.879,W070.57.50.690"
+        },
+        {
+          "Fix": "NESTT",
+          "Location": "N041.21.35.837,W071.20.05.392"
+        },
+        {
+          "Fix": "GRONC",
+          "Location": "N041.08.42.811,W071.45.27.740"
+        },
+        {
+          "Fix": "ALBOW",
+          "Location": "N041.02.04.035,W071.58.30.681"
+        },
+        {
+          "Fix": "ORCHA",
+          "Location": "N040.54.55.458,W072.18.43.654"
+        },
+        {
+          "Fix": "HOFFI",
+          "Location": "N040.48.03.457,W072.27.41.956"
+        },
+        {
+          "Fix": "RIFLE",
+          "Location": "N040.41.24.187,W072.34.54.873"
+        },
+        {
+          "Fix": "HEADI",
+          "Location": "N039.57.49.564,W073.43.28.840"
+        },
+        {
+          "Fix": "YAZUU",
+          "Location": "N039.24.44.829,W074.01.01.550"
+        },
+        {
+          "Fix": "KDJT",
+          "Location": "N026.40.59.378,W080.05.44.146"
+        }
+      ],
+      "Position": "N042.13.07.747,W071.01.34.564",
+      "Altitude": 11033,
+      "Heading": 173,
+      "Speed": 353,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "C18"
+    },
+    "JetBlue two 17": {
+      "Callsign": "JBU217",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Buzard": "BUZRD",
+        "Colin": "COLYN",
+        "Koozy": "COUSY",
+        "SANDY POINT": "SEY",
+        "See-Bear": "CBEAR",
+        "Socks": "SSOXS"
+      },
+      "DepartureAirport": "KBOS",
+      "SID": "SSOXS7",
+      "Route": [
+        "COUSY",
+        "CBEAR",
+        "COLYN",
+        "SSOXS",
+        "BUZRD",
+        "SEY",
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COUSY",
+          "Location": "N042.21.17.915,W071.12.31.684"
+        },
+        {
+          "Fix": "CBEAR",
+          "Location": "N042.15.19.940,W071.09.36.287"
+        },
+        {
+          "Fix": "COLYN",
+          "Location": "N042.09.09.659,W071.02.24.387"
+        },
+        {
+          "Fix": "SSOXS",
+          "Location": "N041.50.12.615,W070.44.46.239"
+        },
+        {
+          "Fix": "BUZRD",
+          "Location": "N041.32.45.879,W070.57.50.690"
+        },
+        {
+          "Fix": "SEY",
+          "Location": "N041.10.02.778,W071.34.33.916"
+        },
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "Position": "N042.22.58.138,W071.09.32.525",
+      "Altitude": 7413,
+      "Heading": 254,
+      "Speed": 245,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "C18"
+    },
+    "Spirit Wings two 71": {
+      "Callsign": "NKS271",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Buzard": "BUZRD",
+        "Colin": "COLYN",
+        "Elbow": "ALBOW",
+        "Hofi": "HOFFI",
+        "Koozy": "COUSY",
+        "Nest": "NESTT",
+        "Orcha": "ORCHA",
+        "See-Bear": "CBEAR",
+        "Socks": "SSOXS",
+        "Tech": "TEKKK",
+        "gronk": "GRONC",
+        "rifle": "RIFLE"
+      },
+      "DepartureAirport": "KBOS",
+      "SID": "SSOXS7",
+      "Route": [
+        "TEKKK",
+        "COUSY",
+        "CBEAR",
+        "COLYN",
+        "SSOXS",
+        "BUZRD",
+        "NESTT",
+        "GRONC",
+        "ALBOW",
+        "ORCHA",
+        "HOFFI",
+        "RIFLE",
+        "HEADI",
+        "YAZUU",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TEKKK",
+          "Location": "N042.24.45.859,W071.05.55.105"
+        },
+        {
+          "Fix": "COUSY",
+          "Location": "N042.21.17.915,W071.12.31.684"
+        },
+        {
+          "Fix": "CBEAR",
+          "Location": "N042.15.19.940,W071.09.36.287"
+        },
+        {
+          "Fix": "COLYN",
+          "Location": "N042.09.09.659,W071.02.24.387"
+        },
+        {
+          "Fix": "SSOXS",
+          "Location": "N041.50.12.615,W070.44.46.239"
+        },
+        {
+          "Fix": "BUZRD",
+          "Location": "N041.32.45.879,W070.57.50.690"
+        },
+        {
+          "Fix": "NESTT",
+          "Location": "N041.21.35.837,W071.20.05.392"
+        },
+        {
+          "Fix": "GRONC",
+          "Location": "N041.08.42.811,W071.45.27.740"
+        },
+        {
+          "Fix": "ALBOW",
+          "Location": "N041.02.04.035,W071.58.30.681"
+        },
+        {
+          "Fix": "ORCHA",
+          "Location": "N040.54.55.458,W072.18.43.654"
+        },
+        {
+          "Fix": "HOFFI",
+          "Location": "N040.48.03.457,W072.27.41.956"
+        },
+        {
+          "Fix": "RIFLE",
+          "Location": "N040.41.24.187,W072.34.54.873"
+        },
+        {
+          "Fix": "HEADI",
+          "Location": "N039.57.49.564,W073.43.28.840"
+        },
+        {
+          "Fix": "YAZUU",
+          "Location": "N039.24.44.829,W074.01.01.550"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "Position": "N042.23.31.674,W071.02.59.873",
+      "Altitude": 2067,
+      "Heading": 310,
+      "Speed": 170,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Spirit Wings two seventy one Boston departure radar contact climb maintain one four thousand.\"",
+    "[local-stt] tokens: [spirit wings two seventy one boston departure radar contact climb maintain one four thousand]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [9,14) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C140] (evidence 14.30)",
+    "[local-stt] callsign NKS271 [0,5): evidence 13.70 (name 1.00, ident 1.00), instructions 23.05 [C140]",
+    "[local-stt] === DecodeTranscript END: \"NKS271 C140\" (time=4.935125ms) ==="
+  ],
+  "report": "2026-11-29/000724.371-122"
+}

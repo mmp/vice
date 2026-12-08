@@ -1,0 +1,112 @@
+{
+  "time": "2026-11-29T01:54:58.963066128Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "FDJOB7HMLL6PVWZ5IOYAZPPVNB",
+  "transcript": "Land Pro Twenty Six Ninety One heavy proceed direct shep co correction proceed direct wavy",
+  "retry_transcript": "lan pro twenty six ninety one heavy proceed direct shep correction proceed direct wavy",
+  "whisper_duration_ms": 403.419,
+  "audio_duration_ms": 4936,
+  "processor": "GPU: NVIDIA GeForce RTX 3070 Ti (8231MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "LPE2691",
+  "command": "DWAVEY",
+  "stt_aircraft": {
+    "LAN Peru 26 91 heavy": {
+      "Callsign": "LPE2691",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Cano": "CAANO",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "M.J.": "EMJAY",
+        "Paget": "PAJET",
+        "T Bone": "TBONN",
+        "Toper": "TOPRR",
+        "Wavey": "WAVEY",
+        "Yazoo": "YAZUU",
+        "Zizi": "ZIZZI"
+      },
+      "DepartureAirport": "KJFK",
+      "SID": "JFK5",
+      "Route": [
+        "WAVEY",
+        "EMJAY",
+        "TOPRR",
+        "YAZUU",
+        "ZIZZI",
+        "TBONN",
+        "CAANO",
+        "PAJET",
+        "ZJAAY",
+        "KALDA",
+        "SPJC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WAVEY",
+          "Location": "N040.14.04.505,W073.23.39.763"
+        },
+        {
+          "Fix": "EMJAY",
+          "Location": "N040.05.34.890,W073.15.42.297"
+        },
+        {
+          "Fix": "TOPRR",
+          "Location": "N039.50.49.131,W073.32.12.028"
+        },
+        {
+          "Fix": "YAZUU",
+          "Location": "N039.24.44.829,W074.01.01.550"
+        },
+        {
+          "Fix": "ZIZZI",
+          "Location": "N038.56.26.466,W074.31.44.287"
+        },
+        {
+          "Fix": "TBONN",
+          "Location": "N038.45.02.828,W074.45.03.762"
+        },
+        {
+          "Fix": "CAANO",
+          "Location": "N038.31.46.375,W074.58.52.324"
+        },
+        {
+          "Fix": "PAJET",
+          "Location": "N038.28.04.135,W075.03.00.560"
+        },
+        {
+          "Fix": "ZJAAY",
+          "Location": "N038.03.09.953,W075.26.34.281"
+        },
+        {
+          "Fix": "KALDA",
+          "Location": "N037.50.31.059,W075.37.35.355"
+        },
+        {
+          "Fix": "SPJC",
+          "Location": "S012.01.18.840,W077.06.51.492"
+        }
+      ],
+      "Position": "N040.38.27.403,W073.41.16.565",
+      "HeadingLeg": true,
+      "Altitude": 3254,
+      "Heading": 99,
+      "Speed": 208,
+      "State": "departure",
+      "ControllerFrequency": "2J",
+      "TrackingController": "C66"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"LAN Peru 26 91 heavy proceed direct ship, correction proceed direct Wavey.\"",
+    "[local-stt] tokens: [lan peru 26 91 heavy proceed direct ship correction proceed direct wavey]",
+    "[local-stt]   [5,8) \"direct|proceed [direct] [to] {unknown_word}\" -\u003e [SAYAGAIN/FIX] (evidence 4.26)",
+    "[local-stt]   [8,9) \"correction\" -\u003e [] (evidence 4.90)",
+    "[local-stt]   [9,12) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DWAVEY] (evidence 9.85)",
+    "[local-stt] callsign LPE2691 [0,5): evidence 14.65 (name 1.00, ident 1.00), instructions 15.01 [DWAVEY]",
+    "[local-stt] === DecodeTranscript END: \"LPE2691 DWAVEY\" (time=6.7596ms) ==="
+  ],
+  "report": "2026-11-29/015458.963-225"
+}

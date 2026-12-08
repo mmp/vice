@@ -1,0 +1,370 @@
+{
+  "time": "2026-12-02T15:48:22.922829185Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ICAPDEWQBCVEXWIVDYWCZWD3IK",
+  "transcript": "air transport six ninety one turn left heading zero five zero maintain three thousand until established on the localizer cleared ias yankee romeo",
+  "retry_transcript": "air transport six ninety one turn left heading zero five zero maintain three thousand until established on the localizer cleared ias yankee romeo two",
+  "whisper_duration_ms": 326.605,
+  "audio_duration_ms": 7240,
+  "processor": "GPU: NVIDIA GeForce RTX 5060 Ti (16050MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "ATN691",
+  "command": "L050 A30 CIY2",
+  "stt_aircraft": {
+    "Air Transport six 91 heavy": {
+      "Callsign": "ATN691",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Camps": "CAMPS",
+        "Kahului": "PHOG",
+        "Keiki": "KEIKI",
+        "MAUI": "OGG",
+        "Tebs": "TEBBS"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 2": "IY2",
+        "ILS Z Runway 2": "IZ2",
+        "RNAV Y Runway 2": "RY2",
+        "RNAV Z Runway 2": "RZ2",
+        "Smoke Stack Visual Runway 2": "SSV"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two": "2",
+        "visual runway two": "2",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "IY2": {
+          "Camps": "CAMPS",
+          "MAUI": "OGG",
+          "Tebs": "TEBBS"
+        },
+        "IZ2": {
+          "Greg": "GREHG",
+          "Homai": "HOMAI",
+          "Jubeg": "JUBEG",
+          "Keiki": "KEIKI",
+          "MAUI": "OGG",
+          "Tebs": "TEBBS",
+          "Yevlu": "YEVLU",
+          "Zoxup": "ZOXUP"
+        },
+        "RY2": {
+          "Greg": "GREHG",
+          "Homai": "HOMAI",
+          "Jinas": "JINAS",
+          "Keiki": "KEIKI",
+          "Sabae": "SABAE",
+          "Wunat": "WUNAT",
+          "Zetma": "ZETMA",
+          "corbu": "CORBU"
+        },
+        "RZ2": {
+          "Greg": "GREHG",
+          "Homai": "HOMAI",
+          "Jopob": "JOPOB",
+          "Kawla": "KAWLA",
+          "Keiki": "KEIKI",
+          "Wasba": "WASBA",
+          "Zorty": "ZORTI",
+          "Zoxup": "ZOXUP",
+          "worek": "WOREK"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 2",
+      "DepartureAirport": "PHLI",
+      "STAR": "CAMPS4",
+      "Route": [
+        "KEIKI",
+        "CAMPS",
+        "PHOG"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEIKI",
+          "Location": "N020.41.09.129,W156.40.42.260"
+        },
+        {
+          "Fix": "CAMPS",
+          "Location": "N020.39.54.937,W156.36.09.415"
+        },
+        {
+          "Fix": "PHOG",
+          "Location": "N020.53.55.137,W156.25.49.676"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "OGG",
+            "Location": "N020.54.23.296,W156.25.15.454"
+          },
+          {
+            "Fix": "CAMPS",
+            "Location": "N020.39.54.937,W156.36.09.415",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "TEBBS",
+            "Location": "N020.47.26.928,W156.30.34.002",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N020.41.28.217,W156.41.50.046",
+      "Altitude": 3000,
+      "Heading": 95,
+      "Speed": 261,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "Alaska niner 36": {
+      "Callsign": "ASA936",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Greg": "GREHG",
+        "Homai": "HOMAI",
+        "Jubeg": "JUBEG",
+        "Kahului": "PHOG",
+        "Keiki": "KEIKI",
+        "MAUI": "OGG",
+        "Tebs": "TEBBS",
+        "Yevlu": "YEVLU",
+        "Zoxup": "ZOXUP"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 2": "IY2",
+        "ILS Z Runway 2": "IZ2",
+        "RNAV Y Runway 2": "RY2",
+        "RNAV Z Runway 2": "RZ2",
+        "Smoke Stack Visual Runway 2": "SSV"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two": "2",
+        "visual runway two": "2",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "IY2": {
+          "Camps": "CAMPS",
+          "MAUI": "OGG",
+          "Tebs": "TEBBS"
+        },
+        "IZ2": {
+          "Greg": "GREHG",
+          "Homai": "HOMAI",
+          "Jubeg": "JUBEG",
+          "Keiki": "KEIKI",
+          "MAUI": "OGG",
+          "Tebs": "TEBBS",
+          "Yevlu": "YEVLU",
+          "Zoxup": "ZOXUP"
+        },
+        "RY2": {
+          "Greg": "GREHG",
+          "Homai": "HOMAI",
+          "Jinas": "JINAS",
+          "Keiki": "KEIKI",
+          "Sabae": "SABAE",
+          "Wunat": "WUNAT",
+          "Zetma": "ZETMA",
+          "corbu": "CORBU"
+        },
+        "RZ2": {
+          "Greg": "GREHG",
+          "Homai": "HOMAI",
+          "Jopob": "JOPOB",
+          "Kawla": "KAWLA",
+          "Keiki": "KEIKI",
+          "Wasba": "WASBA",
+          "Zorty": "ZORTI",
+          "Zoxup": "ZOXUP",
+          "worek": "WOREK"
+        }
+      },
+      "AssignedApproach": "ILS Z Runway 2",
+      "DepartureAirport": "KSAN",
+      "STAR": "LNDHY1",
+      "Route": [
+        "PHOG"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PHOG",
+          "Location": "N020.53.55.137,W156.25.49.676"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GREHG",
+            "Location": "N020.36.26.038,W156.30.28.674",
+            "IAF": true
+          },
+          {
+            "Fix": "ZOXUP",
+            "Location": "N020.41.55.924,W156.34.39.876",
+            "IF": true
+          },
+          {
+            "Fix": "TEBBS",
+            "Location": "N020.47.26.928,W156.30.34.002",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HOMAI",
+            "Location": "N020.53.32.326,W156.20.23.437",
+            "IAF": true
+          },
+          {
+            "Fix": "JUBEG",
+            "Location": "N020.45.48.072,W156.26.06.815"
+          },
+          {
+            "Fix": "YEVLU",
+            "Location": "N020.39.25.548,W156.30.51.196"
+          },
+          {
+            "Fix": "ZOXUP",
+            "Location": "N020.41.55.924,W156.34.39.876",
+            "IF": true
+          },
+          {
+            "Fix": "TEBBS",
+            "Location": "N020.47.26.928,W156.30.34.002",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "KEIKI",
+            "Location": "N020.41.09.129,W156.40.42.260",
+            "IAF": true
+          },
+          {
+            "Fix": "ZOXUP",
+            "Location": "N020.41.55.924,W156.34.39.876",
+            "IF": true
+          },
+          {
+            "Fix": "TEBBS",
+            "Location": "N020.47.26.928,W156.30.34.002",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "OGG",
+            "Location": "N020.54.23.296,W156.25.15.454"
+          },
+          {
+            "Fix": "ZOXUP",
+            "Location": "N020.41.55.924,W156.34.39.876",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "TEBBS",
+            "Location": "N020.47.26.928,W156.30.34.002",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N020.47.48.605,W156.24.47.658",
+      "Altitude": 5000,
+      "Heading": 204,
+      "Speed": 236,
+      "AssignedHeading": 204,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "Friendly 38": {
+      "Callsign": "FDY38",
+      "LastAddressed": true,
+      "AircraftType": "C208",
+      "Fixes": {
+        "Camps": "CAMPS",
+        "Dudvy": "DUDVE",
+        "Harpo": "HARPO",
+        "Kahului": "PHOG",
+        "Keiki": "KEIKI",
+        "LANAI": "LNY",
+        "Lanai": "PHNY",
+        "MAUI": "OGG"
+      },
+      "DepartureAirport": "PHOG",
+      "Route": [
+        "HARPO",
+        "OGG",
+        "HARPO",
+        "CAMPS",
+        "KEIKI",
+        "DUDVE",
+        "LNY",
+        "PHNY"
+      ],
+      "Altitude": 4000,
+      "Heading": 188,
+      "Speed": 162,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "november niner six seven niner": {
+      "Callsign": "N9679",
+      "Fixes": {
+        "Lanai": "PHNY",
+        "Upolu": "PHUP"
+      },
+      "DepartureAirport": "PHUP",
+      "Route": [
+        "PHNY"
+      ],
+      "Altitude": 6500,
+      "Heading": 305,
+      "Speed": 158,
+      "AssignedHeading": 305,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1S"
+    },
+    "november seven one zero niner hotel": {
+      "Callsign": "N7109H",
+      "Fixes": {
+        "Hana": "PHHN",
+        "Kalaupapa": "PHLU"
+      },
+      "DepartureAirport": "PHHN",
+      "Altitude": 6471,
+      "Heading": 287,
+      "Speed": 142,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1S"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Air Transport Six Ninety One turn left heading zero five zero maintain three thousand to establish now the localizer cleared ILS Yankee runway two\"",
+    "[local-stt] tokens: [air transport six ninety one turn left heading zero five zero maintain three thousand to establish now the localizer cleared ils yankee runway two]",
+    "[local-stt]   [5,11) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L050] (evidence 15.10)",
+    "[local-stt]   [11,14) \"maintain [at] {altitude}\" -\u003e [A30] (evidence 9.70)",
+    "[local-stt]   [18,19) \"localizer\" -\u003e [I] (evidence 5.45)",
+    "[local-stt]   [19,24) \"cleared [for] [the] {approach} [approach]\" -\u003e [CIY2] (evidence 14.90)",
+    "[local-stt] callsign ATN691 [0,5): evidence 15.15 (name 1.00, ident 1.00), instructions 37.15 [L050 A30 CIY2]",
+    "[local-stt] === DecodeTranscript END: \"ATN691 L050 A30 CIY2\" (time=19.0001ms) ==="
+  ],
+  "report": "2026-12-02/154822.922-10701"
+}

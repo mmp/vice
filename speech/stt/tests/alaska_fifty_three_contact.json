@@ -1,0 +1,193 @@
+{
+  "time": "2026-11-29T09:32:09.464211851Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "3BL2GRLYMAPIGYIL4CDKL24H2W",
+  "transcript": "alaska fifty three contact",
+  "retry_transcript": "alaska fifty three contact",
+  "whisper_duration_ms": 317.177,
+  "audio_duration_ms": 1736,
+  "processor": "GPU: NVIDIA GeForce RTX 3050 Ti Laptop GPU (3962MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "ASA53",
+  "command": "AGAIN",
+  "stt_aircraft": {
+    "Alaska 53": {
+      "Callsign": "ASA53",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Academy": "KAAC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 28R",
+      "DepartureAirport": "KBOS",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.05.57.192,W095.27.38.551",
+      "Altitude": 5001,
+      "Heading": 328,
+      "Speed": 234,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Piedmont 74 48": {
+      "Callsign": "PDT7448",
+      "LastAddressed": true,
+      "AircraftType": "E145",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KBOS",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.16.11.603,W095.42.24.570",
+      "Altitude": 9603,
+      "Heading": 94,
+      "Speed": 320,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Alaska 53 contact tower\"",
+    "[local-stt] tokens: [alaska 53 contact tower]",
+    "[local-stt]   [2,4) \"contact tower [{frequency}]\" -\u003e [TO] (evidence 6.75)",
+    "[local-stt] callsign ASA53 [0,2): evidence 7.75 (name 1.00, ident 1.00), instructions 4.75 [TO]",
+    "[local-stt] === DecodeTranscript END: \"ASA53 TO\" (time=2.0567ms) ==="
+  ],
+  "report": "2026-11-29/093209.464-894"
+}

@@ -1,0 +1,417 @@
+{
+  "time": "2026-12-02T19:16:53.956897017Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "RLAWZKNXVPW5FNOMMDWSDPE2AA",
+  "transcript": "fox jet eighty four direct hotel victor quebec",
+  "retry_transcript": "Flex Jety Four direct hotel victor quebec",
+  "whisper_duration_ms": 383.923,
+  "audio_duration_ms": 3528,
+  "processor": "GPU: NVIDIA GeForce GTX 1050 (4218MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "LXJ84",
+  "command": "DHVQ",
+  "reason": "nato spelling of VOR",
+  "stt_aircraft": {
+    "Delta 38": {
+      "Callsign": "DAL38",
+      "AircraftType": "B752",
+      "Fixes": {
+        "Ahti": "AHTIY",
+        "Burgs": "BURGS",
+        "CHARLESTON": "HVQ",
+        "Pittsburgh": "KPIT",
+        "Rande": "RANDE"
+      },
+      "DepartureAirport": "KPIT",
+      "SID": "PIT5",
+      "Route": [
+        "AHTIY",
+        "BURGS",
+        "RANDE",
+        "HVQ",
+        "HLRRY",
+        "KATL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "AHTIY",
+          "Location": "N039.54.51.860,W080.23.05.211"
+        },
+        {
+          "Fix": "BURGS",
+          "Location": "N039.41.54.660,W080.35.10.995"
+        },
+        {
+          "Fix": "RANDE",
+          "Location": "N039.29.22.097,W080.46.24.539"
+        },
+        {
+          "Fix": "HVQ",
+          "Location": "N038.20.58.827,W081.46.11.713"
+        },
+        {
+          "Fix": "HLRRY",
+          "Location": "N037.04.30.002,W082.19.12.877"
+        },
+        {
+          "Fix": "KATL",
+          "Location": "N033.38.12.132,W084.25.40.310"
+        }
+      ],
+      "Position": "N040.12.59.823,W080.13.41.255",
+      "Altitude": 12887,
+      "Heading": 214,
+      "Speed": 318,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "C69"
+    },
+    "Endeavor 95 zero one": {
+      "Callsign": "EDV9501",
+      "LastAddressed": true,
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "ALLEGHENY": "AGC",
+        "Cutter": "CUTTA",
+        "Jesse": "JESEY",
+        "Pittsburgh": "KPIT",
+        "Raco": "RACOO",
+        "Stowie": "STOWI",
+        "Yinz": "YINZZ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "ALLEGHENY": "AGC",
+          "Raco": "RACOO",
+          "Stowie": "STOWI"
+        },
+        "I0R": {
+          "ALLEGHENY": "AGC",
+          "Mufti": "MUFTI",
+          "Starg": "STARG",
+          "Willie": "WIILE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10L",
+      "DepartureAirport": "KDTW",
+      "STAR": "JESEY5",
+      "Route": [
+        "CUTTA",
+        "JESEY",
+        "YINZZ",
+        "KPIT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CUTTA",
+          "Location": "N040.52.34.504,W080.38.35.643"
+        },
+        {
+          "Fix": "JESEY",
+          "Location": "N040.44.30.913,W080.29.04.848"
+        },
+        {
+          "Fix": "YINZZ",
+          "Location": "N040.35.57.247,W080.36.09.415"
+        },
+        {
+          "Fix": "KPIT",
+          "Location": "N040.29.29.100,W080.13.57.707"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "AGC",
+            "Location": "N040.16.43.120,W080.02.27.079"
+          },
+          {
+            "Fix": "STOWI",
+            "Location": "N040.30.31.311,W080.31.42.392",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "RACOO",
+            "Location": "N040.30.19.267,W080.23.25.233",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.55.54.922,W080.46.36.487",
+      "Altitude": 11030,
+      "Heading": 132,
+      "Speed": 358,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "LAHSORunways": [
+        "14",
+        "32",
+        "14",
+        "32"
+      ]
+    },
+    "Flexjet 84": {
+      "Callsign": "LXJ84",
+      "AircraftType": "CL30",
+      "Fixes": {
+        "Collins": "COLNS",
+        "Eytee": "EYTEE",
+        "Hyper": "HYPER",
+        "MARTINSBURG": "MRB",
+        "Park": "PARKE",
+        "Pittsburgh": "KPIT",
+        "perks": "PERKS"
+      },
+      "DepartureAirport": "KPIT",
+      "SID": "PIT5",
+      "Route": [
+        "PARKE",
+        "TOWIN",
+        "KAYNE",
+        "HOUTN",
+        "LRP",
+        "SAAME",
+        "FLIRT",
+        "HYPER",
+        "MRB",
+        "EYTEE",
+        "COLNS",
+        "PERKS",
+        "HVQ",
+        "SPAYD",
+        "YOCKY",
+        "UNCKL",
+        "RYANS",
+        "RAMRD",
+        "LAJUG",
+        "SOPIE",
+        "LITTR",
+        "DIRRK",
+        "KADS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PARKE",
+          "Location": "N040.40.59.468,W075.04.35.317"
+        },
+        {
+          "Fix": "TOWIN",
+          "Location": "N040.32.06.754,W075.24.01.378"
+        },
+        {
+          "Fix": "KAYNE",
+          "Location": "N040.25.27.415,W075.38.27.403"
+        },
+        {
+          "Fix": "HOUTN",
+          "Location": "N040.20.15.678,W075.49.38.421"
+        },
+        {
+          "Fix": "LRP",
+          "Location": "N040.07.11.900,W076.17.28.645"
+        },
+        {
+          "Fix": "SAAME",
+          "Location": "N040.01.51.813,W076.29.02.376"
+        },
+        {
+          "Fix": "FLIRT",
+          "Location": "N039.55.43.510,W076.42.15.287"
+        },
+        {
+          "Fix": "HYPER",
+          "Location": "N039.41.02.159,W077.13.30.351"
+        },
+        {
+          "Fix": "MRB",
+          "Location": "N039.23.08.067,W077.50.54.089"
+        },
+        {
+          "Fix": "EYTEE",
+          "Location": "N038.58.45.238,W078.51.32.816"
+        },
+        {
+          "Fix": "COLNS",
+          "Location": "N038.50.25.469,W079.11.48.618"
+        },
+        {
+          "Fix": "PERKS",
+          "Location": "N038.39.40.847,W080.10.29.351"
+        },
+        {
+          "Fix": "HVQ",
+          "Location": "N038.20.58.827,W081.46.11.713"
+        },
+        {
+          "Fix": "SPAYD",
+          "Location": "N038.11.36.560,W082.19.28.698"
+        },
+        {
+          "Fix": "YOCKY",
+          "Location": "N037.39.14.795,W084.09.22.445"
+        },
+        {
+          "Fix": "UNCKL",
+          "Location": "N037.28.52.887,W084.42.58.765"
+        },
+        {
+          "Fix": "RYANS",
+          "Location": "N037.23.16.664,W085.01.01.166"
+        },
+        {
+          "Fix": "RAMRD",
+          "Location": "N036.55.44.046,W086.26.36.588"
+        },
+        {
+          "Fix": "LAJUG",
+          "Location": "N036.36.43.514,W087.18.57.359"
+        },
+        {
+          "Fix": "SOPIE",
+          "Location": "N036.08.37.483,W088.33.47.966"
+        },
+        {
+          "Fix": "LITTR",
+          "Location": "N034.40.39.898,W092.10.49.264"
+        },
+        {
+          "Fix": "DIRRK",
+          "Location": "N034.08.16.842,W093.46.35.169"
+        },
+        {
+          "Fix": "KADS",
+          "Location": "N032.58.06.799,W096.50.11.242"
+        }
+      ],
+      "Position": "N040.30.10.258,W079.56.21.289",
+      "Altitude": 10718,
+      "Heading": 100,
+      "Speed": 358,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "Southwest 17 68": {
+      "Callsign": "SWA1768",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Mufti": "MUFTI",
+        "Pittsburgh": "KPIT",
+        "Starg": "STARG",
+        "Willie": "WIILE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "ALLEGHENY": "AGC",
+          "Raco": "RACOO",
+          "Stowie": "STOWI"
+        },
+        "I0R": {
+          "ALLEGHENY": "AGC",
+          "Mufti": "MUFTI",
+          "Starg": "STARG",
+          "Willie": "WIILE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10R",
+      "DepartureAirport": "KHOU",
+      "STAR": "FEWGA7",
+      "Route": [
+        "MUFTI",
+        "WIILE",
+        "STARG",
+        "KPIT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MUFTI",
+          "Location": "N040.29.38.672,W080.32.50.919"
+        },
+        {
+          "Fix": "WIILE",
+          "Location": "N040.29.31.202,W080.27.39.017"
+        },
+        {
+          "Fix": "STARG",
+          "Location": "N040.29.23.621,W080.22.34.614"
+        },
+        {
+          "Fix": "KPIT",
+          "Location": "N040.29.29.100,W080.13.57.707"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "AGC",
+            "Location": "N040.16.43.120,W080.02.27.079"
+          },
+          {
+            "Fix": "MUFTI",
+            "Location": "N040.29.38.672,W080.32.50.919",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "WIILE",
+            "Location": "N040.29.31.202,W080.27.39.017"
+          },
+          {
+            "Fix": "STARG",
+            "Location": "N040.29.23.621,W080.22.34.614",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.24.47.178,W080.34.45.067",
+      "Altitude": 8646,
+      "Heading": 20,
+      "Speed": 320,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "14",
+        "32",
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Flexjet eighty four direct hotel victor good back\"",
+    "[local-stt] tokens: [flexjet eighty four direct hotel victor good back]",
+    "[local-stt]   [3,5) \"direct|proceed [direct] [to] {unknown_word}\" -\u003e [SAYAGAIN/FIX] (evidence 2.48)",
+    "[local-stt] callsign LXJ84 [0,3): evidence 9.20 (name 1.00, ident 1.00), instructions 1.48 [SAYAGAIN/FIX]",
+    "[local-stt] === DecodeTranscript END: \"LXJ84 SAYAGAIN/FIX\" (time=4.9667ms) ==="
+  ],
+  "report": "2026-12-02/191653.956-11485"
+}

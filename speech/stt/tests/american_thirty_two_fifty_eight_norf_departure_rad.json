@@ -1,0 +1,383 @@
+{
+  "time": "2026-12-01T22:21:20.684124543Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "DCJPSIJGAMVKPBP6SSCJC62CML",
+  "transcript": "american thirty two fifty eight norf departure radar contact turn left direct to scattered climb maintain one correction flight level two three zero",
+  "retry_transcript": "american thirty two fifty eight norf departure radar contact turn left direct to  p climb and maintain one correction flight level two three zero",
+  "whisper_duration_ms": 262.482,
+  "audio_duration_ms": 11720,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL3258",
+  "command": "LDSCTYP C230",
+  "stt_aircraft": {
+    "American 32 58": {
+      "Callsign": "AAL3258",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY",
+        "Scotty P": "SCTYP"
+      },
+      "DepartureAirport": "KORF",
+      "SID": "NUTIY1",
+      "Route": [
+        "SCTYP",
+        "NUTIY",
+        "COUPN",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SCTYP",
+          "Location": "N036.56.46.915,W076.22.07.807"
+        },
+        {
+          "Fix": "NUTIY",
+          "Location": "N036.56.43.482,W076.33.00.258"
+        },
+        {
+          "Fix": "COUPN",
+          "Location": "N036.42.50.828,W077.00.44.027"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "Position": "N036.54.52.726,W076.10.43.826",
+      "HeadingLeg": true,
+      "Altitude": 1476,
+      "Heading": 47,
+      "Speed": 171,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "B E thirty-three eight yankee zulu": {
+      "Callsign": "N708YZ/T",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Akkom": "ACCOM",
+        "Chesapeake": "KCPK",
+        "Elmer": "ELMER",
+        "Meeka": "MEEKA",
+        "Ocean City Municipal": "KOXB"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "ELMER",
+        "MEEKA",
+        "ACCOM",
+        "KOXB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ELMER",
+          "Location": "N037.10.22.210,W076.00.01.565"
+        },
+        {
+          "Fix": "MEEKA",
+          "Location": "N037.15.54.835,W075.58.57.295"
+        },
+        {
+          "Fix": "ACCOM",
+          "Location": "N037.34.16.764,W075.48.04.680"
+        },
+        {
+          "Fix": "KOXB",
+          "Location": "N038.18.37.721,W075.07.26.484"
+        }
+      ],
+      "Position": "N036.46.23.180,W076.07.08.659",
+      "Altitude": 3500,
+      "Heading": 360,
+      "Speed": 127,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "Bonanza eight yankee zulu": {
+      "Callsign": "N708YZ/T",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Akkom": "ACCOM",
+        "Chesapeake": "KCPK",
+        "Elmer": "ELMER",
+        "Meeka": "MEEKA",
+        "Ocean City Municipal": "KOXB"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "ELMER",
+        "MEEKA",
+        "ACCOM",
+        "KOXB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ELMER",
+          "Location": "N037.10.22.210,W076.00.01.565"
+        },
+        {
+          "Fix": "MEEKA",
+          "Location": "N037.15.54.835,W075.58.57.295"
+        },
+        {
+          "Fix": "ACCOM",
+          "Location": "N037.34.16.764,W075.48.04.680"
+        },
+        {
+          "Fix": "KOXB",
+          "Location": "N038.18.37.721,W075.07.26.484"
+        }
+      ],
+      "Position": "N036.46.23.180,W076.07.08.659",
+      "Altitude": 3500,
+      "Heading": 360,
+      "Speed": 127,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "Delta 11 zero one": {
+      "Callsign": "DAL1101",
+      "AircraftType": "B752",
+      "Fixes": {
+        "Caley": "CALEY",
+        "Norfolk": "KORF",
+        "Peay": "PEAAY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I05",
+        "RNAV Y Runway 5": "Y05",
+        "RNAV Z Runway 5": "Z05"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I05": {
+          "Caley": "CALEY",
+          "Peay": "PEAAY"
+        },
+        "Y05": {
+          "Caley": "CALEY",
+          "Cegli": "CEGLI",
+          "Merfy": "MERFE",
+          "Omree": "OMRIE",
+          "Peay": "PEAAY",
+          "rillo": "RILLO"
+        },
+        "Z05": {
+          "Ardeb": "ARDEB",
+          "Caley": "CALEY",
+          "Drone": "DRONE",
+          "ELIZABETH CITY": "ECG",
+          "Fran": "FRAAN",
+          "Peay": "PEAAY",
+          "Waiks": "WAIKS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "DepartureAirport": "KATL",
+      "STAR": "KOHLS1",
+      "Route": [
+        "CALEY",
+        "PEAAY",
+        "KORF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CALEY",
+          "Location": "N036.44.27.247,W076.20.52.359"
+        },
+        {
+          "Fix": "PEAAY",
+          "Location": "N036.49.29.783,W076.16.01.331"
+        },
+        {
+          "Fix": "KORF",
+          "Location": "N036.53.44.281,W076.11.55.924"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CALEY",
+            "Location": "N036.44.27.247,W076.20.52.359",
+            "IF": true
+          },
+          {
+            "Fix": "PEAAY",
+            "Location": "N036.49.29.783,W076.16.01.331",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.31.04.283,W076.40.32.125",
+      "Altitude": 9797,
+      "Heading": 58,
+      "Speed": 309,
+      "State": "cleared approach",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "Southwest 37 91": {
+      "Callsign": "SWA3791",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Baltimore/Washington International Thurgood Marshall": "KBWI",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY",
+        "Thump": "THHMP",
+        "hooky": "HOUKY"
+      },
+      "DepartureAirport": "KORF",
+      "SID": "NUTIY1",
+      "Route": [
+        "NUTIY",
+        "HOUKY",
+        "THHMP",
+        "KBWI"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "NUTIY",
+          "Location": "N036.56.43.482,W076.33.00.258"
+        },
+        {
+          "Fix": "HOUKY",
+          "Location": "N037.19.55.971,W077.07.57.630"
+        },
+        {
+          "Fix": "THHMP",
+          "Location": "N037.29.29.471,W077.19.08.757"
+        },
+        {
+          "Fix": "KBWI",
+          "Location": "N039.10.32.620,W076.40.08.367"
+        }
+      ],
+      "Position": "N036.58.42.642,W076.11.33.923",
+      "Altitude": 6023,
+      "Heading": 273,
+      "Speed": 240,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "bonanza thirty-three eight yankee zulu": {
+      "Callsign": "N708YZ/T",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Akkom": "ACCOM",
+        "Chesapeake": "KCPK",
+        "Elmer": "ELMER",
+        "Meeka": "MEEKA",
+        "Ocean City Municipal": "KOXB"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "ELMER",
+        "MEEKA",
+        "ACCOM",
+        "KOXB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ELMER",
+          "Location": "N037.10.22.210,W076.00.01.565"
+        },
+        {
+          "Fix": "MEEKA",
+          "Location": "N037.15.54.835,W075.58.57.295"
+        },
+        {
+          "Fix": "ACCOM",
+          "Location": "N037.34.16.764,W075.48.04.680"
+        },
+        {
+          "Fix": "KOXB",
+          "Location": "N038.18.37.721,W075.07.26.484"
+        }
+      ],
+      "Position": "N036.46.23.180,W076.07.08.659",
+      "Altitude": 3500,
+      "Heading": 360,
+      "Speed": 127,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "november seven zero eight yankee zulu": {
+      "Callsign": "N708YZ",
+      "LastAddressed": true,
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Akkom": "ACCOM",
+        "Chesapeake": "KCPK",
+        "Elmer": "ELMER",
+        "Meeka": "MEEKA",
+        "Ocean City Municipal": "KOXB"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "ELMER",
+        "MEEKA",
+        "ACCOM",
+        "KOXB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ELMER",
+          "Location": "N037.10.22.210,W076.00.01.565"
+        },
+        {
+          "Fix": "MEEKA",
+          "Location": "N037.15.54.835,W075.58.57.295"
+        },
+        {
+          "Fix": "ACCOM",
+          "Location": "N037.34.16.764,W075.48.04.680"
+        },
+        {
+          "Fix": "KOXB",
+          "Location": "N038.18.37.721,W075.07.26.484"
+        }
+      ],
+      "Position": "N036.46.23.180,W076.07.08.659",
+      "Altitude": 3500,
+      "Heading": 360,
+      "Speed": 127,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American 32 58 Norfolk departure radar contact turn left direct to Scottyp climb and maintain one correction flight level two three zero\"",
+    "[local-stt] tokens: [american 32 58 norfolk departure radar contact turn left direct to scottyp climb and maintain one correction flight level two three zero]",
+    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [5,7) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [8,12) \"[proceed] left [turn] direct [to] [at] {expected_fix}\" -\u003e [LDSCTYP] (evidence 11.30)",
+    "[local-stt]   [12,16) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C10] (evidence 10.27)",
+    "[local-stt]   [16,17) \"correction\" -\u003e [] (evidence 4.90)",
+    "[local-stt]   [17,22) \"fly {full_heading}\" -\u003e [H230] (evidence 5.33)",
+    "[local-stt] callsign AAL3258 [0,3): evidence 11.60 (name 1.00, ident 1.00), instructions 35.55 [LDSCTYP]",
+    "[local-stt] === DecodeTranscript END: \"AAL3258 LDSCTYP\" (time=14.8986ms) ==="
+  ],
+  "report": "2026-12-01/222120.684-7814"
+}

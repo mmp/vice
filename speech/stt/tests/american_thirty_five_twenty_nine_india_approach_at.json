@@ -1,0 +1,384 @@
+{
+  "time": "2026-12-04T04:25:44.575472408Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "I65EXFTZE2H4IG5EXT6NXMCRYX",
+  "transcript": "american thirty five twenty nine india approach at iu join the localizer on my five left descend and maintain four thousand",
+  "whisper_duration_ms": 200.103,
+  "audio_duration_ms": 9480,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 SUPER (11997MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "AAL3529",
+  "command": "AIIUUU/I D40",
+  "stt_aircraft": {
+    "American 35 29": {
+      "Callsign": "AAL3529",
+      "LastHeard": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "Football": "FTBLL",
+        "Indianapolis": "KIND",
+        "Indy": "KIND",
+        "Kelly": "KELLY",
+        "Oink": "OINKK",
+        "Stadium": "STDUM",
+        "Wayne": "WAAYN",
+        "Wesley": "WESLE",
+        "fire": "FIIRE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "R5L",
+        "RNAV Y Runway 5R": "R5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "I5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "R5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "R5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "Z5L": {
+          "Ateen": "ATEEN",
+          "Beware": "BWARE",
+          "Football": "FTBLL",
+          "Helmet": "HLLMT",
+          "Mamte": "MAMTE",
+          "Oink": "OINKK",
+          "Sarah": "SARUH",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN",
+          "Yolo": "EYOLO",
+          "cream": "KREEM",
+          "peyton": "PETYN"
+        },
+        "Z5R": {
+          "Ateen": "ATEEN",
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "Hornet": "HORNT",
+          "I You": "IIUUU",
+          "Jane": "JAANE",
+          "Kyle": "KYYLL",
+          "big red": "BIGRD",
+          "cream": "KREEM",
+          "knight": "KNIGT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5L",
+      "DepartureAirport": "KAUS",
+      "STAR": "SMUKE3",
+      "Route": [
+        "FIIRE",
+        "WESLE",
+        "WAAYN",
+        "KIND"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FIIRE",
+          "Location": "N039.24.09.398,W086.39.05.141"
+        },
+        {
+          "Fix": "WESLE",
+          "Location": "N039.28.15.204,W086.36.00.351"
+        },
+        {
+          "Fix": "WAAYN",
+          "Location": "N039.32.57.003,W086.31.13.690"
+        },
+        {
+          "Fix": "KIND",
+          "Location": "N039.43.02.295,W086.17.40.702"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "KELLY",
+            "Location": "N039.24.49.251,W086.40.16.937",
+            "IAF": true
+          },
+          {
+            "Fix": "CFVDC",
+            "Location": "N039.25.44.869,W086.40.18.475"
+          },
+          {
+            "Fix": "WAAYN",
+            "Location": "N039.32.57.003,W086.31.13.690"
+          },
+          {
+            "Fix": "FTBLL",
+            "Location": "N039.35.11.160,W086.28.23.732",
+            "IF": true
+          },
+          {
+            "Fix": "STDUM",
+            "Location": "N039.37.25.742,W086.25.33.004"
+          },
+          {
+            "Fix": "OINKK",
+            "Location": "N039.39.26.990,W086.22.58.976",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "WAAYN",
+            "Location": "N039.32.57.003,W086.31.13.690",
+            "IAF": true
+          },
+          {
+            "Fix": "FTBLL",
+            "Location": "N039.35.11.160,W086.28.23.732",
+            "IF": true
+          },
+          {
+            "Fix": "STDUM",
+            "Location": "N039.37.25.742,W086.25.33.004"
+          },
+          {
+            "Fix": "OINKK",
+            "Location": "N039.39.26.990,W086.22.58.976",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.19.34.397,W086.43.17.305",
+      "Altitude": 10146,
+      "Heading": 40,
+      "Speed": 298,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "14",
+        "32",
+        "14",
+        "32"
+      ]
+    },
+    "United four 66": {
+      "Callsign": "UAL466",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Football": "FTBLL",
+        "Indianapolis": "KIND",
+        "Indy": "KIND",
+        "Kelly": "KELLY",
+        "Oink": "OINKK",
+        "Stadium": "STDUM",
+        "Wanob": "WANOB",
+        "Wayne": "WAAYN",
+        "peyton": "PETYN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "R5L",
+        "RNAV Y Runway 5R": "R5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "I5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "R5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "R5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "Z5L": {
+          "Ateen": "ATEEN",
+          "Beware": "BWARE",
+          "Football": "FTBLL",
+          "Helmet": "HLLMT",
+          "Mamte": "MAMTE",
+          "Oink": "OINKK",
+          "Sarah": "SARUH",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN",
+          "Yolo": "EYOLO",
+          "cream": "KREEM",
+          "peyton": "PETYN"
+        },
+        "Z5R": {
+          "Ateen": "ATEEN",
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "Hornet": "HORNT",
+          "I You": "IIUUU",
+          "Jane": "JAANE",
+          "Kyle": "KYYLL",
+          "big red": "BIGRD",
+          "cream": "KREEM",
+          "knight": "KNIGT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5L",
+      "DepartureAirport": "KORD",
+      "STAR": "JAKKS2",
+      "Route": [
+        "PETYN",
+        "WANOB",
+        "KIND"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PETYN",
+          "Location": "N039.47.17.164,W086.21.36.139"
+        },
+        {
+          "Fix": "WANOB",
+          "Location": "N039.41.54.248,W086.28.22.798"
+        },
+        {
+          "Fix": "KIND",
+          "Location": "N039.43.02.295,W086.17.40.702"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "KELLY",
+            "Location": "N039.24.49.251,W086.40.16.937",
+            "IAF": true
+          },
+          {
+            "Fix": "CFVDC",
+            "Location": "N039.25.44.869,W086.40.18.475"
+          },
+          {
+            "Fix": "WAAYN",
+            "Location": "N039.32.57.003,W086.31.13.690"
+          },
+          {
+            "Fix": "FTBLL",
+            "Location": "N039.35.11.160,W086.28.23.732",
+            "IF": true
+          },
+          {
+            "Fix": "STDUM",
+            "Location": "N039.37.25.742,W086.25.33.004"
+          },
+          {
+            "Fix": "OINKK",
+            "Location": "N039.39.26.990,W086.22.58.976",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "WAAYN",
+            "Location": "N039.32.57.003,W086.31.13.690",
+            "IAF": true
+          },
+          {
+            "Fix": "FTBLL",
+            "Location": "N039.35.11.160,W086.28.23.732",
+            "IF": true
+          },
+          {
+            "Fix": "STDUM",
+            "Location": "N039.37.25.742,W086.25.33.004"
+          },
+          {
+            "Fix": "OINKK",
+            "Location": "N039.39.26.990,W086.22.58.976",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.45.34.016,W086.24.51.668",
+      "Altitude": 5196,
+      "Heading": 210,
+      "Speed": 254,
+      "AssignedHeading": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "14",
+        "32",
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"american thirty five twenty nine india approach at iu join the localizer on my five left descend and maintain four thousand\"",
+    "[local-stt] tokens: [american thirty five twenty nine india approach at iu join the localizer on my five left descend and maintain four thousand]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,16) \"at {fix_at} intercept|join {final_course}\" -\u003e [AIIUUU/I] (evidence 15.31)",
+    "[local-stt]   [16,21) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
+    "[local-stt] callsign AAL3529 [0,5): evidence 15.80 (name 1.00, ident 1.00), instructions 28.81 [AIIUUU/I D40]",
+    "[local-stt] === DecodeTranscript END: \"AAL3529 AIIUUU/I D40\" (time=19.8033ms) ==="
+  ],
+  "report": "2026-12-04/042544.575-65"
+}

@@ -1,0 +1,1940 @@
+{
+  "time": "2026-11-24T17:01:48.214789607Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "OMQLEIYA5MLLS3AFTSPUCLR4NS",
+  "transcript": "and american who twenty five thirty one miami departure youre radar contact",
+  "retry_transcript": "and american who twenty five thirty one miami departure youre radar contact",
+  "whisper_duration_ms": 178.44,
+  "audio_duration_ms": 5704,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "American 10 11": {
+      "Callsign": "AAL1011",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Hinku": "HINKU",
+        "Jodax": "JODAX",
+        "Miami": "KMIA",
+        "Terry": "TERRI"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "Localizer Runway 26R",
+      "STAR": "CSTAL3",
+      "Route": [
+        "TERRI",
+        "HINKU",
+        "JODAX",
+        "KMIA"
+      ],
+      "Altitude": 3000,
+      "Heading": 274,
+      "Speed": 230,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "American 15 74": {
+      "Callsign": "AAL1574",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Clada": "KLADA",
+        "Jagor": "JAGOR",
+        "Lonzo": "LONZO",
+        "Miami": "KMIA",
+        "Seaweed": "CWEAD",
+        "Upace": "UPACE"
+      },
+      "SID": "KLADA2",
+      "Route": [
+        "LONZO",
+        "CWEAD",
+        "KLADA",
+        "UPACE",
+        "JAGOR",
+        "RUMFO",
+        "MDSD"
+      ],
+      "Altitude": 9695,
+      "Heading": 142,
+      "Speed": 314,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "C41"
+    },
+    "American 17 53": {
+      "Callsign": "AAL1753",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Agers": "AGERS",
+        "Arps": "AARPS",
+        "Ducen": "DUCEN",
+        "Fort Lauderdale": "KFLL",
+        "Mart": "MMART",
+        "Seazy": "SEAZY",
+        "Shells": "SHELZ",
+        "enwod": "ENWOD",
+        "perts": "PERTS"
+      },
+      "SID": "AGERS1",
+      "Route": [
+        "SHELZ",
+        "AGERS",
+        "PERTS",
+        "AARPS",
+        "MMART",
+        "ENWOD",
+        "SEAZY",
+        "DUCEN",
+        "KCLT"
+      ],
+      "Altitude": 4154,
+      "Heading": 320,
+      "Speed": 207,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "C46"
+    },
+    "American 19 hundred": {
+      "Callsign": "AAL1900",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bird": "BIRDD",
+        "Eltod": "ELTOD",
+        "Miami": "KMIA",
+        "Oldie": "OLDDE",
+        "Shannon": "SHANN",
+        "Suites": "SUITZ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "STAR": "VIICE2",
+      "Route": [
+        "ELTOD",
+        "SUITZ",
+        "SHANN",
+        "KMIA"
+      ],
+      "Altitude": 7306,
+      "Heading": 330,
+      "Speed": 267,
+      "AssignedHeading": 330,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "American 25 31": {
+      "Callsign": "AAL2531",
+      "AircraftType": "B738",
+      "Fixes": {
+        "B-king": "BKING",
+        "Beads": "BEEDZ",
+        "Dreds": "DREDS",
+        "E-teck": "ETECK",
+        "Felix": "FEALX",
+        "Fort Lauderdale": "KFLL",
+        "Jamaica": "JMACA",
+        "Lincoln": "LNKIN",
+        "Shells": "SHELZ",
+        "Wolfo": "WOLFO"
+      },
+      "SID": "FEALX2",
+      "Route": [
+        "DREDS",
+        "SHELZ",
+        "JMACA",
+        "BEEDZ",
+        "LNKIN",
+        "FEALX",
+        "BKING",
+        "WOLFO",
+        "ETECK",
+        "KPHL"
+      ],
+      "Altitude": 1643,
+      "Heading": 276,
+      "Speed": 176,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L"
+    },
+    "American three 32": {
+      "Callsign": "AAL332",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Bird": "BIRDD",
+        "Jump": "JJUMP",
+        "Miami": "KMIA",
+        "Oldie": "OLDDE",
+        "Shannon": "SHANN",
+        "Winner": "WNNER",
+        "reel": "REELN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "STAR": "SNDBR3",
+      "Route": [
+        "JJUMP",
+        "REELN",
+        "WNNER",
+        "KMIA"
+      ],
+      "Altitude": 10475,
+      "Heading": 62,
+      "Speed": 324,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "American three 48": {
+      "Callsign": "AAL348",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bird": "BIRDD",
+        "Dump": "DUMPP",
+        "Feefa": "FEEFA",
+        "Hildy": "HILDI",
+        "Jump": "JJUMP",
+        "Miami": "KMIA",
+        "Oldie": "OLDDE",
+        "Shannon": "SHANN",
+        "Winner": "WNNER",
+        "reel": "REELN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "STAR": "SNDBR3",
+      "Route": [
+        "DUMPP",
+        "FEEFA",
+        "HILDI",
+        "JJUMP",
+        "REELN",
+        "WNNER",
+        "KMIA"
+      ],
+      "Altitude": 14406,
+      "Heading": 43,
+      "Speed": 372,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "Cargo South two 34 heavy": {
+      "Callsign": "CSB234",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Bird": "BIRDD",
+        "Miami": "KMIA",
+        "Oldie": "OLDDE",
+        "Shannon": "SHANN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "STAR": "VIICE2",
+      "Route": [
+        "SHANN",
+        "OLDDE",
+        "BIRDD",
+        "KMIA"
+      ],
+      "Altitude": 3000,
+      "Heading": 303,
+      "Speed": 177,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "Delta 15 14": {
+      "Callsign": "DAL1514",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Hinku": "HINKU",
+        "Jodax": "JODAX",
+        "Miami": "KMIA",
+        "Rhodes": "RHODZ",
+        "Terry": "TERRI",
+        "Tubbs": "TUBBZ",
+        "good day": "GDDAY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "Localizer Runway 26R",
+      "STAR": "BNFSH3",
+      "Route": [
+        "GDDAY",
+        "RHODZ",
+        "KMIA"
+      ],
+      "Altitude": 6812,
+      "Heading": 180,
+      "Speed": 262,
+      "AssignedHeading": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "Delta 23 46": {
+      "Callsign": "DAL2346",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Bond": "BONHD",
+        "Bonefish": "BNFSH",
+        "Cast": "CASTT",
+        "Hinku": "HINKU",
+        "Jodax": "JODAX",
+        "Miami": "KMIA",
+        "Ocean": "OTION",
+        "Rhodes": "RHODZ",
+        "Terry": "TERRI",
+        "Tubbs": "TUBBZ",
+        "good day": "GDDAY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "Localizer Runway 26R",
+      "STAR": "BNFSH3",
+      "Route": [
+        "CASTT",
+        "BNFSH",
+        "OTION",
+        "BONHD",
+        "GDDAY",
+        "RHODZ",
+        "KMIA"
+      ],
+      "Altitude": 13243,
+      "Heading": 242,
+      "Speed": 310,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "Dragster 29 65": {
+      "Callsign": "KII2965",
+      "AircraftType": "B734",
+      "Fixes": {
+        "Glams": "GLAMS",
+        "Gwava": "GWAVA",
+        "L Rod": "LRODD",
+        "Miami": "KMIA",
+        "Ursus": "URSUS"
+      },
+      "SID": "GWAVA2",
+      "Route": [
+        "GWAVA",
+        "GLAMS",
+        "LRODD",
+        "URSUS",
+        "MKJP"
+      ],
+      "Altitude": 11417,
+      "Heading": 144,
+      "Speed": 351,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "C41"
+    },
+    "Envoy 38 32": {
+      "Callsign": "ENY3832",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Hinku": "HINKU",
+        "Jodax": "JODAX",
+        "Miami": "KMIA",
+        "Rhodes": "RHODZ",
+        "Terry": "TERRI",
+        "Tubbs": "TUBBZ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "Localizer Runway 26R",
+      "STAR": "BNFSH3",
+      "Route": [
+        "RHODZ",
+        "KMIA"
+      ],
+      "Altitude": 4976,
+      "Heading": 180,
+      "Speed": 258,
+      "AssignedHeading": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "ExecJet three 47": {
+      "Callsign": "EJA347",
+      "LastAddressed": true,
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Bird": "BIRDD",
+        "Miami": "KMIA",
+        "Oldie": "OLDDE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "STAR": "FROGZ5",
+      "Route": [
+        "OLDDE",
+        "BIRDD",
+        "KMIA"
+      ],
+      "Altitude": 3000,
+      "Heading": 303,
+      "Speed": 247,
+      "State": "cleared approach",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "Southwest 50 94": {
+      "Callsign": "SWA5094",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Bird": "BIRDD",
+        "Cotol": "COTOL",
+        "Hakul": "HAKUL",
+        "Holz": "HOLEZ",
+        "Macys": "MACYS",
+        "Miami": "KMIA",
+        "Oldie": "OLDDE",
+        "Shannon": "SHANN",
+        "Sofas": "SOFAS",
+        "Veyga": "VEYGA",
+        "Winner": "WNNER",
+        "enole": "ENOLE",
+        "reel": "REELN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "STAR": "FROGZ5",
+      "Route": [
+        "ENOLE",
+        "HAKUL",
+        "VEYGA",
+        "SOFAS",
+        "HOLEZ",
+        "COTOL",
+        "MACYS",
+        "REELN",
+        "WNNER",
+        "KMIA"
+      ],
+      "Altitude": 16310,
+      "Heading": 119,
+      "Speed": 389,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "Speedbird three golf super": {
+      "Callsign": "BAW3G",
+      "AircraftType": "A388",
+      "Fixes": {
+        "Bond": "BONHD",
+        "Bonefish": "BNFSH",
+        "Cast": "CASTT",
+        "Hinku": "HINKU",
+        "Jodax": "JODAX",
+        "Miami": "KMIA",
+        "Ocean": "OTION",
+        "Rhodes": "RHODZ",
+        "Terry": "TERRI",
+        "Tubbs": "TUBBZ",
+        "Woosa": "WOOSA",
+        "energy": "ENRGY",
+        "good day": "GDDAY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26L": "I6L",
+        "ILS Runway 27": "I27",
+        "ILS Runway 30": "I30",
+        "Localizer Runway 26R": "L6R",
+        "RNAV Runway 26R": "R6R",
+        "RNAV Y Runway 26L": "RY6L",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Y Runway 30": "RY3",
+        "RNAV Z Runway 26L": "RZ6L",
+        "RNAV Z Runway 27": "RZ7",
+        "RNAV Z Runway 30": "RZ3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two seven": "27",
+        "visual approach runway two six left": "26L",
+        "visual approach runway two six right": "26R",
+        "visual runway three zero": "30",
+        "visual runway two seven": "27",
+        "visual runway two six left": "26L",
+        "visual runway two six right": "26R",
+        "visual three zero": "30",
+        "visual two seven": "27",
+        "visual two six left": "26L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        },
+        "I30": {
+          "Bird": "BIRDD",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN"
+        },
+        "I6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "L6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "R6R": {
+          "Hinku": "HINKU",
+          "Jodax": "JODAX",
+          "Patly": "PATLY",
+          "Rhodes": "RHODZ",
+          "Terry": "TERRI",
+          "Tubbs": "TUBBZ"
+        },
+        "RY3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RY6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Const": "CONST",
+          "Rhodes": "RHODZ",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RY7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tinky": "TINKE",
+          "Tubbs": "TUBBZ"
+        },
+        "RZ3": {
+          "Bird": "BIRDD",
+          "Hiley": "HILEY",
+          "Manty": "MANTY",
+          "Oldie": "OLDDE",
+          "Shannon": "SHANN",
+          "flipper": "FLIPR"
+        },
+        "RZ6L": {
+          "Agler": "AGLER",
+          "Basho": "BASHO",
+          "Sidun": "CIDUN",
+          "Tubbs": "TUBBZ",
+          "Zilbi": "ZILBI"
+        },
+        "RZ7": {
+          "Chaz": "CHHAZ",
+          "Hendon": "HENDN",
+          "Jamroy": "JMROY",
+          "Sarco": "SARCO",
+          "Tubbs": "TUBBZ"
+        }
+      },
+      "AssignedApproach": "Localizer Runway 26R",
+      "STAR": "BNFSH3",
+      "Route": [
+        "ENRGY",
+        "WOOSA",
+        "CASTT",
+        "BNFSH",
+        "OTION",
+        "BONHD",
+        "GDDAY",
+        "RHODZ",
+        "KMIA"
+      ],
+      "Altitude": 16372,
+      "Heading": 207,
+      "Speed": 334,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30",
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27"
+      ]
+    },
+    "Spirit Wings 13 35": {
+      "Callsign": "NKS1335",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Agers": "AGERS",
+        "Arps": "AARPS",
+        "Ducen": "DUCEN",
+        "Fort Lauderdale": "KFLL",
+        "Mart": "MMART",
+        "Seazy": "SEAZY",
+        "enwod": "ENWOD",
+        "perts": "PERTS"
+      },
+      "SID": "AGERS1",
+      "Route": [
+        "AGERS",
+        "PERTS",
+        "AARPS",
+        "MMART",
+        "ENWOD",
+        "SEAZY",
+        "DUCEN",
+        "KRDU"
+      ],
+      "Altitude": 9185,
+      "Heading": 10,
+      "Speed": 301,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "C46"
+    },
+    "Spirit Wings 22 42": {
+      "Callsign": "NKS2242",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Duske": "DUSKE",
+        "Fort Lauderdale": "KFLL",
+        "Gnarl": "GNARL",
+        "Hard Rock": "HROCK",
+        "Jones": "JOENZ",
+        "Kay bunk": "KBUNK",
+        "Theuu": "THEUU",
+        "smells": "SMELZ"
+      },
+      "SID": "HROCK2",
+      "Route": [
+        "DUSKE",
+        "KBUNK",
+        "JOENZ",
+        "HROCK",
+        "THEUU",
+        "GNARL",
+        "SMELZ",
+        "PATOY",
+        "KMCI"
+      ],
+      "Altitude": 3183,
+      "Heading": 276,
+      "Speed": 209,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "C46"
+    },
+    "Spirit Wings seven 56": {
+      "Callsign": "NKS756",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Black": "BLAAK",
+        "Hurricane": "HURCN",
+        "Jones": "JOENZ",
+        "Kpasa": "KPASA",
+        "Miami": "KMIA",
+        "Niblet": "NIBLT",
+        "Russ": "RUSSS",
+        "pyros": "PYROS"
+      },
+      "SID": "HURCN4",
+      "Route": [
+        "RUSSS",
+        "NIBLT",
+        "JOENZ",
+        "HURCN",
+        "BLAAK",
+        "PYROS",
+        "KPASA",
+        "JINOS",
+        "BRUTS",
+        "KORD"
+      ],
+      "Altitude": 5018,
+      "Heading": 313,
+      "Speed": 205,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "C46"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"An American who 25 31 Miami departure you're red eye contact\"",
+    "[local-stt] tokens: [an american who 25 31 miami departure youre red eye contact]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [8,11) \"radar contact\" -\u003e [] (evidence 5.24)",
+    "[local-stt] callsign AAL2531 [1,5): evidence 11.02 (name 1.00, ident 1.00), instructions 8.24 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=4.6739ms) ==="
+  ],
+  "report": "2026-11-24/170148.214-4087"
+}

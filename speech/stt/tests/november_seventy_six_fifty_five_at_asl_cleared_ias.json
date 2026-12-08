@@ -1,0 +1,1153 @@
+{
+  "time": "2026-12-02T03:06:09.384914374Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "7RZFP2K7O6RTXP5I4IBA7INOBC",
+  "transcript": "november seventy six fifty five at asl cleared ias runway two three right approach, maintain two one zero knots unvised.",
+  "retry_transcript": "november seventy six fifty five at asl cleared ias runway two three right approach maintain two one zero knots until advised",
+  "whisper_duration_ms": 543.203,
+  "audio_duration_ms": 8520,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 SUPER (11997MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EDV7655",
+  "command": "AESELL/CI3R S210",
+  "stt_aircraft": {
+    "American 51 21": {
+      "Callsign": "AAL5121",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bodly": "BODLY",
+        "Butts": "BUTTS",
+        "Dabke": "DABKE",
+        "Esel": "ESELL",
+        "Glaze": "GLEYS",
+        "Jolty": "JOLTY",
+        "Marby": "MARBY",
+        "Noble": "NOBVE",
+        "Preston": "PRSTN",
+        "Raleigh-Durham": "KRDU",
+        "Uncut": "UNCUT",
+        "Warms": "WARMS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Y Runway 23L": "Y3L",
+        "RNAV Y Runway 23R": "Y3R",
+        "RNAV Z Runway 23L": "Z3L",
+        "RNAV Z Runway 23R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Warms": "WARMS"
+        },
+        "I3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Y3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Lepec": "LEPEC",
+          "Warms": "WARMS"
+        },
+        "Y3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Z3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Kench": "KENCH",
+          "Lezzy": "LEZZY",
+          "Warms": "WARMS",
+          "Zesbi": "ZESBI"
+        },
+        "Z3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Glaze": "GLEYS",
+          "Jolty": "JOLTY",
+          "Marby": "MARBY",
+          "Noble": "NOBVE",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23R",
+      "DepartureAirport": "KMIA",
+      "STAR": "BLOGS3",
+      "Route": [
+        "UNCUT",
+        "KRDU"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "UNCUT",
+          "Location": "N035.57.43.742,W078.31.52.582"
+        },
+        {
+          "Fix": "KRDU",
+          "Location": "N035.52.39.489,W078.47.14.884"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BUTTS",
+            "Location": "N036.11.23.720,W078.40.12.680",
+            "IAF": true
+          },
+          {
+            "Fix": "WARMS",
+            "Location": "N036.06.29.492,W078.35.19.042"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ESELL",
+            "Location": "N036.07.28.695,W078.25.36.795",
+            "IAF": true
+          },
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674",
+            "IAF": true
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "BUTTS",
+            "Location": "N036.11.23.720,W078.40.12.680",
+            "IAF": true
+          },
+          {
+            "Fix": "WARMS",
+            "Location": "N036.06.29.492,W078.35.19.042"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ESELL",
+            "Location": "N036.07.28.695,W078.25.36.795",
+            "IAF": true
+          },
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674",
+            "IAF": true
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "BUTTS",
+            "Location": "N036.11.23.720,W078.40.12.680",
+            "IAF": true
+          },
+          {
+            "Fix": "WARMS",
+            "Location": "N036.06.29.492,W078.35.19.042"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ESELL",
+            "Location": "N036.07.28.695,W078.25.36.795",
+            "IAF": true
+          },
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "GLEYS",
+            "Location": "N035.58.03.613,W078.49.56.109",
+            "IF": true
+          },
+          {
+            "Fix": "JOLTY",
+            "Location": "N035.59.59.121,W078.47.33.231"
+          },
+          {
+            "Fix": "NOBVE",
+            "Location": "N036.01.01.743,W078.46.15.833"
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674",
+            "IAF": true
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.59.16.507,W078.30.54.437",
+      "Altitude": 7255,
+      "Heading": 50,
+      "Speed": 215,
+      "AssignedHeading": 50,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Endeavor 76 55": {
+      "Callsign": "EDV7655",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Bodly": "BODLY",
+        "Butts": "BUTTS",
+        "Dabke": "DABKE",
+        "Esel": "ESELL",
+        "Karoo": "KAROO",
+        "Marby": "MARBY",
+        "Preston": "PRSTN",
+        "Raleigh-Durham": "KRDU",
+        "Warms": "WARMS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Y Runway 23L": "Y3L",
+        "RNAV Y Runway 23R": "Y3R",
+        "RNAV Z Runway 23L": "Z3L",
+        "RNAV Z Runway 23R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Warms": "WARMS"
+        },
+        "I3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Y3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Lepec": "LEPEC",
+          "Warms": "WARMS"
+        },
+        "Y3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Z3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Kench": "KENCH",
+          "Lezzy": "LEZZY",
+          "Warms": "WARMS",
+          "Zesbi": "ZESBI"
+        },
+        "Z3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Glaze": "GLEYS",
+          "Jolty": "JOLTY",
+          "Marby": "MARBY",
+          "Noble": "NOBVE",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23R",
+      "DepartureAirport": "KLGA",
+      "STAR": "TAQLE3",
+      "Route": [
+        "KAROO",
+        "ESELL",
+        "KRDU"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAROO",
+          "Location": "N036.09.01.392,W078.16.58.734"
+        },
+        {
+          "Fix": "ESELL",
+          "Location": "N036.07.28.695,W078.25.36.795"
+        },
+        {
+          "Fix": "KRDU",
+          "Location": "N035.52.39.489,W078.47.14.884"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BUTTS",
+            "Location": "N036.11.23.720,W078.40.12.680",
+            "IAF": true
+          },
+          {
+            "Fix": "WARMS",
+            "Location": "N036.06.29.492,W078.35.19.042"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ESELL",
+            "Location": "N036.07.28.695,W078.25.36.795",
+            "IAF": true
+          },
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674",
+            "IAF": true
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.11.11.759,W078.10.40.283",
+      "Altitude": 9788,
+      "Heading": 255,
+      "Speed": 280,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Frontier Flight 14 65": {
+      "Callsign": "FFT1465",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Apucu": "APUCU",
+        "Butts": "BUTTS",
+        "Cakey": "CAKEY",
+        "Chirm": "CHIRM",
+        "Dints": "DINTS",
+        "Docat": "DOCAT",
+        "Duwon": "DUWON",
+        "Esel": "ESELL",
+        "Jodus": "JODUS",
+        "Kench": "KENCH",
+        "Lepec": "LEPEC",
+        "Lezzy": "LEZZY",
+        "Raleigh-Durham": "KRDU",
+        "Warms": "WARMS",
+        "Zesbi": "ZESBI"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Y Runway 23L": "Y3L",
+        "RNAV Y Runway 23R": "Y3R",
+        "RNAV Z Runway 23L": "Z3L",
+        "RNAV Z Runway 23R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Warms": "WARMS"
+        },
+        "I3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Y3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Lepec": "LEPEC",
+          "Warms": "WARMS"
+        },
+        "Y3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Z3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Kench": "KENCH",
+          "Lezzy": "LEZZY",
+          "Warms": "WARMS",
+          "Zesbi": "ZESBI"
+        },
+        "Z3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Glaze": "GLEYS",
+          "Jolty": "JOLTY",
+          "Marby": "MARBY",
+          "Noble": "NOBVE",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23L",
+      "DepartureAirport": "KDAL",
+      "STAR": "DMSTR2",
+      "Route": [
+        "CAKEY",
+        "JODUS",
+        "CHIRM",
+        "KENCH",
+        "KRDU"
+      ],
+      "Altitude": 10884,
+      "Heading": 63,
+      "Speed": 348,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Frontier Flight 79 21": {
+      "Callsign": "FFT7921",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Apucu": "APUCU",
+        "Butts": "BUTTS",
+        "Dints": "DINTS",
+        "Docat": "DOCAT",
+        "Duwon": "DUWON",
+        "Esel": "ESELL",
+        "Harsh": "HARSH",
+        "Raleigh-Durham": "KRDU",
+        "Warms": "WARMS",
+        "gazer": "GAZER"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Y Runway 23L": "Y3L",
+        "RNAV Y Runway 23R": "Y3R",
+        "RNAV Z Runway 23L": "Z3L",
+        "RNAV Z Runway 23R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Warms": "WARMS"
+        },
+        "I3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Y3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Lepec": "LEPEC",
+          "Warms": "WARMS"
+        },
+        "Y3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Z3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Kench": "KENCH",
+          "Lezzy": "LEZZY",
+          "Warms": "WARMS",
+          "Zesbi": "ZESBI"
+        },
+        "Z3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Glaze": "GLEYS",
+          "Jolty": "JOLTY",
+          "Marby": "MARBY",
+          "Noble": "NOBVE",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23L",
+      "DepartureAirport": "KMDW",
+      "STAR": "ALDAN4",
+      "Route": [
+        "GAZER",
+        "HARSH",
+        "BUTTS",
+        "KRDU"
+      ],
+      "Altitude": 9117,
+      "Heading": 146,
+      "Speed": 277,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "JetBlue two 79": {
+      "Callsign": "JBU279",
+      "AircraftType": "E190",
+      "Fixes": {
+        "Bodly": "BODLY",
+        "Dabke": "DABKE",
+        "Marby": "MARBY",
+        "Preston": "PRSTN",
+        "Raleigh-Durham": "KRDU"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Y Runway 23L": "Y3L",
+        "RNAV Y Runway 23R": "Y3R",
+        "RNAV Z Runway 23L": "Z3L",
+        "RNAV Z Runway 23R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Warms": "WARMS"
+        },
+        "I3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Y3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Lepec": "LEPEC",
+          "Warms": "WARMS"
+        },
+        "Y3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Z3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Kench": "KENCH",
+          "Lezzy": "LEZZY",
+          "Warms": "WARMS",
+          "Zesbi": "ZESBI"
+        },
+        "Z3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Glaze": "GLEYS",
+          "Jolty": "JOLTY",
+          "Marby": "MARBY",
+          "Noble": "NOBVE",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23R",
+      "DepartureAirport": "KJFK",
+      "STAR": "TAQLE3",
+      "Route": [
+        "MARBY",
+        "DABKE",
+        "PRSTN",
+        "BODLY",
+        "KRDU"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MARBY",
+          "Location": "N036.03.40.481,W078.34.13.674"
+        },
+        {
+          "Fix": "DABKE",
+          "Location": "N036.01.27.712,W078.36.58.688"
+        },
+        {
+          "Fix": "PRSTN",
+          "Location": "N035.59.35.624,W078.39.18.078"
+        },
+        {
+          "Fix": "BODLY",
+          "Location": "N035.57.28.718,W078.41.55.209"
+        },
+        {
+          "Fix": "KRDU",
+          "Location": "N035.52.39.489,W078.47.14.884"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BUTTS",
+            "Location": "N036.11.23.720,W078.40.12.680",
+            "IAF": true
+          },
+          {
+            "Fix": "WARMS",
+            "Location": "N036.06.29.492,W078.35.19.042"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ESELL",
+            "Location": "N036.07.28.695,W078.25.36.795",
+            "IAF": true
+          },
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674"
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MARBY",
+            "Location": "N036.03.40.481,W078.34.13.674",
+            "IAF": true
+          },
+          {
+            "Fix": "DABKE",
+            "Location": "N036.01.27.712,W078.36.58.688"
+          },
+          {
+            "Fix": "PRSTN",
+            "Location": "N035.59.35.624,W078.39.18.078",
+            "IF": true
+          },
+          {
+            "Fix": "BODLY",
+            "Location": "N035.57.28.718,W078.41.55.209",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.04.03.978,W078.33.21.654",
+      "Altitude": 5100,
+      "Heading": 248,
+      "Speed": 220,
+      "State": "cleared approach",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "United 78": {
+      "Callsign": "UAL78",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Agole": "AGOLE",
+        "Bodly": "BODLY",
+        "Butts": "BUTTS",
+        "Cabed": "CABED",
+        "Dabke": "DABKE",
+        "Esel": "ESELL",
+        "Glaze": "GLEYS",
+        "Jolty": "JOLTY",
+        "Marby": "MARBY",
+        "Noble": "NOBVE",
+        "Preston": "PRSTN",
+        "Raleigh-Durham": "KRDU",
+        "Sulie": "SULIE",
+        "Tibia": "TIBIA",
+        "Uncut": "UNCUT",
+        "Warms": "WARMS",
+        "blogs": "BLOGS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Y Runway 23L": "Y3L",
+        "RNAV Y Runway 23R": "Y3R",
+        "RNAV Z Runway 23L": "Z3L",
+        "RNAV Z Runway 23R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Warms": "WARMS"
+        },
+        "I3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Y3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Lepec": "LEPEC",
+          "Warms": "WARMS"
+        },
+        "Y3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Marby": "MARBY",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        },
+        "Z3L": {
+          "Apucu": "APUCU",
+          "Butts": "BUTTS",
+          "Dints": "DINTS",
+          "Docat": "DOCAT",
+          "Duwon": "DUWON",
+          "Esel": "ESELL",
+          "Kench": "KENCH",
+          "Lezzy": "LEZZY",
+          "Warms": "WARMS",
+          "Zesbi": "ZESBI"
+        },
+        "Z3R": {
+          "Bodly": "BODLY",
+          "Butts": "BUTTS",
+          "Dabke": "DABKE",
+          "Esel": "ESELL",
+          "Glaze": "GLEYS",
+          "Jolty": "JOLTY",
+          "Marby": "MARBY",
+          "Noble": "NOBVE",
+          "Preston": "PRSTN",
+          "Warms": "WARMS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23R",
+      "DepartureAirport": "KRSW",
+      "STAR": "BLOGS3",
+      "Route": [
+        "BLOGS",
+        "CABED",
+        "AGOLE",
+        "SULIE",
+        "TIBIA",
+        "UNCUT",
+        "KRDU"
+      ],
+      "Altitude": 12319,
+      "Heading": 303,
+      "Speed": 331,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Endeavor 76 55 At Esel cleared ILS runway two three right approach maintain two one zero knots still advised\"",
+    "[local-stt] tokens: [endeavor 76 55 at esel cleared ils runway two three right approach maintain two one zero knots still advised]",
+    "[local-stt]   [3,12) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [AESELL/CI3R] (evidence 22.60)",
+    "[local-stt]   [12,17) \"maintain [speed] {speed_steps}\" -\u003e [S210] (evidence 12.15)",
+    "[local-stt] callsign EDV7655 [0,3): evidence 14.25 (name 1.00, ident 1.00), instructions 30.75 [AESELL/CI3R S210]",
+    "[local-stt] === DecodeTranscript END: \"EDV7655 AESELL/CI3R S210\" (time=10.9341ms) ==="
+  ],
+  "report": "2026-12-02/030609.384-8855"
+}

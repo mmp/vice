@@ -1,0 +1,180 @@
+{
+  "time": "2026-11-29T06:13:39.269532324Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "7YAMB7POROI2HN66DT4TJJQZ3W",
+  "transcript": "west jetblue fly heading three one zero, maintain three thousand until established, cleared ias two two",
+  "retry_transcript": "westurb twenty fly heading three one zero maintain three thousand until established, cleared iah two eight",
+  "whisper_duration_ms": 503.761,
+  "audio_duration_ms": 4936,
+  "processor": "GPU: NVIDIA GeForce RTX 3050 Ti Laptop GPU (3962MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "WJA20",
+  "command": "H310 A30 CI8R",
+  "stt_aircraft": {
+    "Hawaiian two 98 heavy": {
+      "Callsign": "HAL298",
+      "LastAddressed": true,
+      "AircraftType": "A332",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "EGLL",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.14.56.401,W095.33.42.528",
+      "Altitude": 8429,
+      "Heading": 100,
+      "Speed": 296,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "WestJet 20": {
+      "Callsign": "WJA20",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KBOS",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.04.57.976,W095.24.52.602",
+      "Altitude": 7089,
+      "Heading": 21,
+      "Speed": 288,
+      "AssignedHeading": 10,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"WestJet 20 flight heading three one zero maintain three thousand test hours cleared ILS two eight\"",
+    "[local-stt] tokens: [westjet 20 flight heading three one zero maintain three thousand test hours cleared ils two eight]",
+    "[local-stt]   [2,7) \"fly heading {heading}\" -\u003e [H310] (evidence 10.33)",
+    "[local-stt]   [7,10) \"maintain [at] {altitude}\" -\u003e [A30] (evidence 9.70)",
+    "[local-stt]   [12,16) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 9.85)",
+    "[local-stt] callsign WJA20 [0,2): evidence 8.05 (name 1.00, ident 1.00), instructions 23.88 [H310 A30 CI8R]",
+    "[local-stt] === DecodeTranscript END: \"WJA20 H310 A30 CI8R\" (time=19.6885ms) ==="
+  ],
+  "report": "2026-11-29/061339.269-816"
+}

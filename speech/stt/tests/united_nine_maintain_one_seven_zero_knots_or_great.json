@@ -1,0 +1,496 @@
+{
+  "time": "2026-12-04T04:19:42.290708259Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "I65EXFTZE2H4IG5EXT6NXMCRYX",
+  "transcript": "united nine maintain one seven zero knots or greater until oops",
+  "whisper_duration_ms": 181.462,
+  "audio_duration_ms": 6792,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 SUPER (11997MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "UAL9",
+  "command": "S170+/UHUUPS",
+  "stt_aircraft": {
+    "Frontier Flight 92 37": {
+      "Callsign": "FFT9237",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Big Ten": "BGTEN",
+        "Docey": "DOCEY",
+        "Hoops": "HUUPS",
+        "I You": "IIUUU",
+        "Indianapolis": "KIND",
+        "Indy": "KIND",
+        "Kelly": "KELLY",
+        "Mostly": "MOSLY",
+        "big red": "BIGRD",
+        "knight": "KNIGT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "R5L",
+        "RNAV Y Runway 5R": "R5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "I5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "R5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "R5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "Z5L": {
+          "Ateen": "ATEEN",
+          "Beware": "BWARE",
+          "Football": "FTBLL",
+          "Helmet": "HLLMT",
+          "Mamte": "MAMTE",
+          "Oink": "OINKK",
+          "Sarah": "SARUH",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN",
+          "Yolo": "EYOLO",
+          "cream": "KREEM",
+          "peyton": "PETYN"
+        },
+        "Z5R": {
+          "Ateen": "ATEEN",
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "Hornet": "HORNT",
+          "I You": "IIUUU",
+          "Jane": "JAANE",
+          "Kyle": "KYYLL",
+          "big red": "BIGRD",
+          "cream": "KREEM",
+          "knight": "KNIGT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5R",
+      "DepartureAirport": "KMCO",
+      "STAR": "GIIBS4",
+      "Route": [
+        "MOSLY",
+        "KNIGT",
+        "DOCEY",
+        "KIND"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MOSLY",
+          "Location": "N039.35.44.119,W086.06.25.922"
+        },
+        {
+          "Fix": "KNIGT",
+          "Location": "N039.40.06.761,W086.12.09.382"
+        },
+        {
+          "Fix": "DOCEY",
+          "Location": "N039.34.57.152,W086.18.45.247"
+        },
+        {
+          "Fix": "KIND",
+          "Location": "N039.43.02.295,W086.17.40.702"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "IIUUU",
+            "Location": "N039.32.41.787,W086.30.06.069",
+            "IAF": true
+          },
+          {
+            "Fix": "BIGRD",
+            "Location": "N039.34.55.600,W086.27.16.495",
+            "IF": true
+          },
+          {
+            "Fix": "BGTEN",
+            "Location": "N039.37.10.169,W086.24.25.768"
+          },
+          {
+            "Fix": "HUUPS",
+            "Location": "N039.39.11.376,W086.21.51.685",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "KELLY",
+            "Location": "N039.24.49.251,W086.40.16.937",
+            "IAF": true
+          },
+          {
+            "Fix": "CFVBC",
+            "Location": "N039.28.00.386,W086.36.01.697"
+          },
+          {
+            "Fix": "IIUUU",
+            "Location": "N039.32.41.787,W086.30.06.069"
+          },
+          {
+            "Fix": "BIGRD",
+            "Location": "N039.34.55.600,W086.27.16.495",
+            "IF": true
+          },
+          {
+            "Fix": "BGTEN",
+            "Location": "N039.37.10.169,W086.24.25.768"
+          },
+          {
+            "Fix": "HUUPS",
+            "Location": "N039.39.11.376,W086.21.51.685",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.30.24.678,W086.01.11.905",
+      "Altitude": 9814,
+      "Heading": 328,
+      "Speed": 291,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "14",
+        "32",
+        "14",
+        "32"
+      ]
+    },
+    "Southwest three 32": {
+      "Callsign": "SWA332",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Football": "FTBLL",
+        "Indianapolis": "KIND",
+        "Indy": "KIND",
+        "Oink": "OINKK",
+        "Stadium": "STDUM",
+        "Wayne": "WAAYN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "R5L",
+        "RNAV Y Runway 5R": "R5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "I5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "R5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "R5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "Z5L": {
+          "Ateen": "ATEEN",
+          "Beware": "BWARE",
+          "Football": "FTBLL",
+          "Helmet": "HLLMT",
+          "Mamte": "MAMTE",
+          "Oink": "OINKK",
+          "Sarah": "SARUH",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN",
+          "Yolo": "EYOLO",
+          "cream": "KREEM",
+          "peyton": "PETYN"
+        },
+        "Z5R": {
+          "Ateen": "ATEEN",
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "Hornet": "HORNT",
+          "I You": "IIUUU",
+          "Jane": "JAANE",
+          "Kyle": "KYYLL",
+          "big red": "BIGRD",
+          "cream": "KREEM",
+          "knight": "KNIGT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5L",
+      "DepartureAirport": "KAUS",
+      "STAR": "SMUKE3",
+      "Route": [
+        "WAAYN",
+        "FTBLL",
+        "STDUM",
+        "OINKK",
+        "KIND"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WAAYN",
+          "Location": "N039.32.57.003,W086.31.13.690"
+        },
+        {
+          "Fix": "FTBLL",
+          "Location": "N039.35.11.160,W086.28.23.732"
+        },
+        {
+          "Fix": "STDUM",
+          "Location": "N039.37.25.742,W086.25.33.004"
+        },
+        {
+          "Fix": "OINKK",
+          "Location": "N039.39.26.990,W086.22.58.976"
+        },
+        {
+          "Fix": "KIND",
+          "Location": "N039.43.02.295,W086.17.40.702"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "KELLY",
+            "Location": "N039.24.49.251,W086.40.16.937",
+            "IAF": true
+          },
+          {
+            "Fix": "CFVDC",
+            "Location": "N039.25.44.869,W086.40.18.475"
+          },
+          {
+            "Fix": "WAAYN",
+            "Location": "N039.32.57.003,W086.31.13.690"
+          },
+          {
+            "Fix": "FTBLL",
+            "Location": "N039.35.11.160,W086.28.23.732",
+            "IF": true
+          },
+          {
+            "Fix": "STDUM",
+            "Location": "N039.37.25.742,W086.25.33.004"
+          },
+          {
+            "Fix": "OINKK",
+            "Location": "N039.39.26.990,W086.22.58.976",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "WAAYN",
+            "Location": "N039.32.57.003,W086.31.13.690",
+            "IAF": true
+          },
+          {
+            "Fix": "FTBLL",
+            "Location": "N039.35.11.160,W086.28.23.732",
+            "IF": true
+          },
+          {
+            "Fix": "STDUM",
+            "Location": "N039.37.25.742,W086.25.33.004"
+          },
+          {
+            "Fix": "OINKK",
+            "Location": "N039.39.26.990,W086.22.58.976",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.28.47.119,W086.35.27.722",
+      "Altitude": 4731,
+      "Heading": 43,
+      "Speed": 263,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "14",
+        "32",
+        "14",
+        "32"
+      ]
+    },
+    "United niner heavy": {
+      "Callsign": "UAL9",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "B772",
+      "Fixes": {
+        "Indianapolis": "KIND",
+        "Indy": "KIND"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "R5L",
+        "RNAV Y Runway 5R": "R5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "I5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "R5L": {
+          "Football": "FTBLL",
+          "Kelly": "KELLY",
+          "Oink": "OINKK",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN"
+        },
+        "R5R": {
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "I You": "IIUUU",
+          "Kelly": "KELLY",
+          "big red": "BIGRD"
+        },
+        "Z5L": {
+          "Ateen": "ATEEN",
+          "Beware": "BWARE",
+          "Football": "FTBLL",
+          "Helmet": "HLLMT",
+          "Mamte": "MAMTE",
+          "Oink": "OINKK",
+          "Sarah": "SARUH",
+          "Stadium": "STDUM",
+          "Wayne": "WAAYN",
+          "Yolo": "EYOLO",
+          "cream": "KREEM",
+          "peyton": "PETYN"
+        },
+        "Z5R": {
+          "Ateen": "ATEEN",
+          "Big Ten": "BGTEN",
+          "Hoops": "HUUPS",
+          "Hornet": "HORNT",
+          "I You": "IIUUU",
+          "Jane": "JAANE",
+          "Kyle": "KYYLL",
+          "big red": "BIGRD",
+          "cream": "KREEM",
+          "knight": "KNIGT"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 5L",
+      "DepartureAirport": "KORD",
+      "STAR": "JAKKS2",
+      "Route": [
+        "KIND"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KIND",
+          "Location": "N039.43.02.295,W086.17.40.702"
+        }
+      ],
+      "Position": "N039.38.18.847,W086.27.49.317",
+      "Altitude": 2500,
+      "Heading": 113,
+      "Speed": 202,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "14",
+        "32",
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"united nine maintain one seven zero knots or greater until oops\"",
+    "[local-stt] tokens: [united nine maintain one seven zero knots or greater until oops]",
+    "[local-stt]   [2,11) \"maintain [speed] {speed_steps}\" -\u003e [S170+/UHUUPS] (evidence 23.08)",
+    "[local-stt] callsign UAL9 [0,2): evidence 6.15 (name 1.00, ident 1.00), instructions 21.08 [S170+/UHUUPS]",
+    "[local-stt] === DecodeTranscript END: \"UAL9 S170+/UHUUPS\" (time=8.7419ms) ==="
+  ],
+  "report": "2026-12-04/041942.290-36"
+}

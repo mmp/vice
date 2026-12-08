@@ -1,0 +1,302 @@
+{
+  "time": "2026-11-29T16:19:48.206885997Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "U6TYY2J2Y7K7LYHR6EXIY5DP4K",
+  "transcript": "Lindburg Forty Five Sixty Five Greensboro Airports to your eleven o'clock and one five miles report in sight",
+  "retry_transcript": "Lindburg Forty Five Sixty Five Greensboro airports to your eleven o'clock and one five miles report in sight",
+  "whisper_duration_ms": 661.412,
+  "audio_duration_ms": 6088,
+  "processor": "GPU: NVIDIA GeForce RTX 4050 Laptop GPU (5920MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "GJS4565",
+  "command": "AP/11/15",
+  "stt_aircraft": {
+    "Commute Air 43 49": {
+      "Callsign": "UCA4349",
+      "AircraftType": "E45X",
+      "Fixes": {
+        "Cosis": "COSIS",
+        "Cupet": "CUPET",
+        "Finir": "FINIR",
+        "GREENSBORO": "GSO",
+        "Henby": "HENBY",
+        "LIBERTY": "LIB",
+        "Pagan": "PAGAN",
+        "Piedmont Triad": "KGSO",
+        "fonit": "FONIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Runway 5L": "R5L",
+        "RNAV Runway 5R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "GREENSBORO": "GSO",
+          "Jeven": "JEVEN",
+          "LIBERTY": "LIB",
+          "Sives": "CIVES"
+        },
+        "I5R": {
+          "GREENSBORO": "GSO",
+          "LIBERTY": "LIB",
+          "Pagan": "PAGAN"
+        },
+        "R5L": {
+          "Conlow": "CONLO",
+          "Jeven": "JEVEN",
+          "Numue": "NUMUE",
+          "Sives": "CIVES",
+          "Wakim": "WAKIM"
+        },
+        "R5R": {
+          "Cosis": "COSIS",
+          "Cupet": "CUPET",
+          "Finir": "FINIR",
+          "fonit": "FONIT"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 5R",
+      "DepartureAirport": "KIAD",
+      "STAR": "HENBY1",
+      "Route": [
+        "HENBY",
+        "KGSO"
+      ],
+      "Altitude": 12000,
+      "Heading": 185,
+      "Speed": 361,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "LAHSORunways": [
+        "14",
+        "32",
+        "14",
+        "32"
+      ]
+    },
+    "Delta 25 39": {
+      "Callsign": "DAL2539",
+      "LastAddressed": true,
+      "AircraftType": "B739",
+      "Fixes": {
+        "Bolt": "BOLTT",
+        "Carwin": "CARWN",
+        "Levi": "LEAVI",
+        "Piedmont Triad": "KGSO"
+      },
+      "DepartureAirport": "KGSO",
+      "SID": "TRI9",
+      "Route": [
+        "BOLTT",
+        "CARWN",
+        "LEAVI",
+        "KATL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BOLTT",
+          "Location": "N035.37.28.997,W080.11.04.233"
+        },
+        {
+          "Fix": "CARWN",
+          "Location": "N035.32.37.873,W080.25.43.524"
+        },
+        {
+          "Fix": "LEAVI",
+          "Location": "N035.01.01.701,W082.18.47.362"
+        },
+        {
+          "Fix": "KATL",
+          "Location": "N033.38.12.132,W084.25.40.310"
+        }
+      ],
+      "Position": "N036.07.27.926,W079.53.51.655",
+      "Altitude": 2369,
+      "Heading": 62,
+      "Speed": 191,
+      "State": "departure",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H"
+    },
+    "Lindbergh 45 65": {
+      "Callsign": "GJS4565",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Cosis": "COSIS",
+        "Cupet": "CUPET",
+        "Finir": "FINIR",
+        "GREENSBORO": "GSO",
+        "LIBERTY": "LIB",
+        "Pagan": "PAGAN",
+        "Piedmont": "PDMNT",
+        "Piedmont Triad": "KGSO",
+        "fonit": "FONIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Runway 5L": "R5L",
+        "RNAV Runway 5R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "GREENSBORO": "GSO",
+          "Jeven": "JEVEN",
+          "LIBERTY": "LIB",
+          "Sives": "CIVES"
+        },
+        "I5R": {
+          "GREENSBORO": "GSO",
+          "LIBERTY": "LIB",
+          "Pagan": "PAGAN"
+        },
+        "R5L": {
+          "Conlow": "CONLO",
+          "Jeven": "JEVEN",
+          "Numue": "NUMUE",
+          "Sives": "CIVES",
+          "Wakim": "WAKIM"
+        },
+        "R5R": {
+          "Cosis": "COSIS",
+          "Cupet": "CUPET",
+          "Finir": "FINIR",
+          "fonit": "FONIT"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 5R",
+      "DepartureAirport": "KORD",
+      "STAR": "TRAKS4",
+      "Route": [
+        "PDMNT",
+        "KGSO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PDMNT",
+          "Location": "N035.56.25.409,W080.14.09.517"
+        },
+        {
+          "Fix": "KGSO",
+          "Location": "N036.06.04.773,W079.56.28.046"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GSO",
+            "Location": "N036.02.44.492,W079.58.34.938"
+          },
+          {
+            "Fix": "PAGAN",
+            "Location": "N036.01.29.318,W080.01.44.562",
+            "IAF": true,
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LIB",
+            "Location": "N035.48.41.841,W079.36.45.313"
+          },
+          {
+            "Fix": "PAGAN",
+            "Location": "N036.01.29.318,W080.01.44.562",
+            "IAF": true,
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "COSIS",
+            "Location": "N035.57.18.088,W080.07.03.715",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "FONIT",
+            "Location": "N036.01.29.318,W080.01.44.562",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CUPET",
+            "Location": "N036.00.53.723,W080.11.21.124",
+            "IAF": true
+          },
+          {
+            "Fix": "COSIS",
+            "Location": "N035.57.18.088,W080.07.03.715",
+            "IF": true
+          },
+          {
+            "Fix": "FONIT",
+            "Location": "N036.01.29.318,W080.01.44.562",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FINIR",
+            "Location": "N035.53.42.290,W080.02.46.717",
+            "IAF": true
+          },
+          {
+            "Fix": "COSIS",
+            "Location": "N035.57.18.088,W080.07.03.715",
+            "IF": true
+          },
+          {
+            "Fix": "FONIT",
+            "Location": "N036.01.29.318,W080.01.44.562",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.01.56.455,W080.13.35.158",
+      "Altitude": 3168,
+      "Heading": 120,
+      "Speed": 273,
+      "AssignedHeading": 120,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "14",
+        "32",
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Lindbergh Forty Five Sixty Five Greensboro Airports to your eleven o'clock and one five miles reporting sight\"",
+    "[local-stt] tokens: [lindbergh forty five sixty five greensboro airports to your eleven oclock and one five miles reporting sight]",
+    "[local-stt]   [6,17) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/11/15] (evidence 20.63)",
+    "[local-stt] callsign GJS4565 [0,5): evidence 16.45 (name 1.00, ident 1.00), instructions 18.63 [AP/11/15]",
+    "[local-stt] === DecodeTranscript END: \"GJS4565 AP/11/15\" (time=17.9297ms) ==="
+  ],
+  "report": "2026-11-29/161948.206-1096"
+}

@@ -1,0 +1,832 @@
+{
+  "time": "2026-12-03T19:32:10.351843187Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "N2HI6KHFXHNRJNI3EFIHOFU35A",
+  "transcript": "skywest one eighty four fly heading",
+  "retry_transcript": "skywest three one eighty four fly heading",
+  "whisper_duration_ms": 857.467,
+  "audio_duration_ms": 3144,
+  "processor": "GPU: Intel(R) Iris(R) Xe Graphics (3875MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SKW5104",
+  "command": "SAYAGAIN/HEADING",
+  "stt_aircraft": {
+    "B E sixty one kilo sierra": {
+      "Callsign": "N351KS/T",
+      "AircraftType": "BE60",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Noble": "NOBLE",
+        "PARIS": "PRX"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.SW.P",
+      "Route": [
+        "NOBLE",
+        "PRX",
+        "KGGG"
+      ],
+      "Altitude": 9000,
+      "Heading": 190,
+      "Speed": 183,
+      "AssignedHeading": 190,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E02",
+      "AddressingForm": 1
+    },
+    "B E thirty-six seven echo hotel": {
+      "Callsign": "N797EH/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Noble": "NOBLE",
+        "PARIS": "PRX"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.SW.P",
+      "Route": [
+        "NOBLE",
+        "PRX",
+        "KGGG"
+      ],
+      "Altitude": 8000,
+      "Heading": 190,
+      "Speed": 163,
+      "AssignedHeading": 190,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E02",
+      "AddressingForm": 1
+    },
+    "Chronos seven 33": {
+      "Callsign": "CNS733",
+      "LastAddressed": true,
+      "AircraftType": "PC12",
+      "Fixes": {
+        "": "4Y3",
+        "Hammer": "HAMMR",
+        "Olsin": "OLSIN",
+        "chain": "CHAIN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30": "I30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual runway three zero": "30",
+        "visual three zero": "30"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Hammer": "HAMMR",
+          "Olsin": "OLSIN",
+          "chain": "CHAIN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "DepartureAirport": "KLAS",
+      "Altitude": 6000,
+      "Heading": 10,
+      "Speed": 266,
+      "AssignedHeading": 10,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J"
+    },
+    "Chronos two zero two": {
+      "Callsign": "CNS202",
+      "AircraftType": "PC12",
+      "Fixes": {
+        "": "4Y3"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30": "I30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual runway three zero": "30",
+        "visual three zero": "30"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Hammer": "HAMMR",
+          "Olsin": "OLSIN",
+          "chain": "CHAIN"
+        }
+      },
+      "DepartureAirport": "KLAS",
+      "Position": "N035.45.47.831,W095.25.50.939",
+      "Altitude": 6000,
+      "Heading": 80,
+      "Speed": 276,
+      "AssignedHeading": 80,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J"
+    },
+    "Moxy eight 96": {
+      "Callsign": "MXY896",
+      "AircraftType": "E190",
+      "Fixes": {
+        "Arel": "ARREL",
+        "Be-jeo": "BEJEO",
+        "Chapel": "CHAPL",
+        "Jeske": "KJKE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Arel": "ARREL",
+          "Be-jeo": "BEJEO",
+          "Chapel": "CHAPL"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "Route": [
+        "KJKE",
+        "KJKE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KJKE",
+          "Location": "N035.54.58.809,W095.37.01.600"
+        },
+        {
+          "Fix": "KJKE",
+          "Location": "N035.54.58.809,W095.37.01.600"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BEJEO",
+            "Location": "N035.55.28.994,W095.22.24.863",
+            "IAF": true
+          },
+          {
+            "Fix": "ARREL",
+            "Location": "N035.55.28.994,W095.26.07.831",
+            "IF": true
+          },
+          {
+            "Fix": "CHAPL",
+            "Location": "N035.55.28.994,W095.29.13.637",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.56.05.895,W095.16.14.047",
+      "Altitude": 4153,
+      "Heading": 240,
+      "Speed": 220,
+      "AssignedHeading": 240,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "Moxy six zero one": {
+      "Callsign": "MXY601",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Arel": "ARREL",
+        "Be-jeo": "BEJEO",
+        "Chapel": "CHAPL",
+        "Jeske": "KJKE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "Arel": "ARREL",
+          "Be-jeo": "BEJEO",
+          "Chapel": "CHAPL"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "Route": [
+        "KJKE",
+        "KJKE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KJKE",
+          "Location": "N035.54.58.809,W095.37.01.600"
+        },
+        {
+          "Fix": "KJKE",
+          "Location": "N035.54.58.809,W095.37.01.600"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BEJEO",
+            "Location": "N035.55.28.994,W095.22.24.863",
+            "IAF": true
+          },
+          {
+            "Fix": "ARREL",
+            "Location": "N035.55.28.994,W095.26.07.831",
+            "IF": true
+          },
+          {
+            "Fix": "CHAPL",
+            "Location": "N035.55.28.994,W095.29.13.637",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.11.24.819,W095.06.41.275",
+      "Altitude": 5000,
+      "Heading": 190,
+      "Speed": 266,
+      "AssignedHeading": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "SkyWest 51 zero four": {
+      "Callsign": "SKW5104",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8L": {
+          "Chapp": "CHAPP",
+          "Little": "LITTL",
+          "Oneta": "ONETA",
+          "Ricky": "RICKY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KCOS",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.09.22.774,W095.22.05.225",
+      "Altitude": 5626,
+      "Heading": 190,
+      "Speed": 185,
+      "AssignedHeading": 190,
+      "AssignedSpeed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "Southwest eight 29": {
+      "Callsign": "SWA829",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8L": {
+          "Chapp": "CHAPP",
+          "Little": "LITTL",
+          "Oneta": "ONETA",
+          "Ricky": "RICKY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KDAL",
+      "Route": [
+        "RUSTY",
+        "WOODY",
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RUSTY",
+          "Location": "N036.09.12.241,W095.29.41.652"
+        },
+        {
+          "Fix": "WOODY",
+          "Location": "N036.09.43.511,W095.33.21.214"
+        },
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.08.42.811,W095.26.11.127",
+      "Altitude": 4733,
+      "Heading": 280,
+      "Speed": 177,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "Southwest five zero five": {
+      "Callsign": "SWA505",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Academy": "KAAC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8L": {
+          "Chapp": "CHAPP",
+          "Little": "LITTL",
+          "Oneta": "ONETA",
+          "Ricky": "RICKY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "DepartureAirport": "KHOU",
+      "Route": [
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "Position": "N036.10.34.172,W095.39.18.792",
+      "Altitude": 3000,
+      "Heading": 279,
+      "Speed": 258,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "bonanza seven echo hotel": {
+      "Callsign": "N797EH/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Noble": "NOBLE",
+        "PARIS": "PRX"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.SW.P",
+      "Route": [
+        "NOBLE",
+        "PRX",
+        "KGGG"
+      ],
+      "Altitude": 8000,
+      "Heading": 190,
+      "Speed": 163,
+      "AssignedHeading": 190,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E02",
+      "AddressingForm": 1
+    },
+    "caravan eight three": {
+      "Callsign": "N83/T",
+      "AircraftType": "C208",
+      "Fixes": {
+        "Academy": "KAAC",
+        "SPRINGFIELD": "SGF",
+        "Springfield Branson National": "KSGF",
+        "TULSA": "TUL"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.NE.P",
+      "Route": [
+        "TUL",
+        "SGF",
+        "KSGF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TUL",
+          "Location": "N036.11.46.517,W095.47.17.136"
+        },
+        {
+          "Fix": "SGF",
+          "Location": "N037.21.21.404,W093.20.02.563"
+        },
+        {
+          "Fix": "KSGF",
+          "Location": "N037.14.44.385,W093.23.19.053"
+        }
+      ],
+      "Position": "N036.36.16.652,W094.55.20.617",
+      "Altitude": 5000,
+      "Heading": 60,
+      "Speed": 157,
+      "AssignedHeading": 60,
+      "State": "departure",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "cessna caravan eight three": {
+      "Callsign": "N83/T",
+      "AircraftType": "C208",
+      "Fixes": {
+        "Academy": "KAAC",
+        "SPRINGFIELD": "SGF",
+        "Springfield Branson National": "KSGF",
+        "TULSA": "TUL"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.NE.P",
+      "Route": [
+        "TUL",
+        "SGF",
+        "KSGF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TUL",
+          "Location": "N036.11.46.517,W095.47.17.136"
+        },
+        {
+          "Fix": "SGF",
+          "Location": "N037.21.21.404,W093.20.02.563"
+        },
+        {
+          "Fix": "KSGF",
+          "Location": "N037.14.44.385,W093.23.19.053"
+        }
+      ],
+      "Position": "N036.36.16.652,W094.55.20.617",
+      "Altitude": 5000,
+      "Heading": 60,
+      "Speed": 157,
+      "AssignedHeading": 60,
+      "State": "departure",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "cessna three ten two one two": {
+      "Callsign": "N3212/T",
+      "AircraftType": "C310",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Noble": "NOBLE",
+        "PARIS": "PRX"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.SW.P",
+      "Route": [
+        "NOBLE",
+        "PRX",
+        "KGGG"
+      ],
+      "Altitude": 7000,
+      "Heading": 190,
+      "Speed": 172,
+      "AssignedHeading": 190,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E02",
+      "AddressingForm": 1
+    },
+    "duke one kilo sierra": {
+      "Callsign": "N351KS/T",
+      "AircraftType": "BE60",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Noble": "NOBLE",
+        "PARIS": "PRX"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.SW.P",
+      "Route": [
+        "NOBLE",
+        "PRX",
+        "KGGG"
+      ],
+      "Altitude": 9000,
+      "Heading": 190,
+      "Speed": 183,
+      "AssignedHeading": 190,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E02",
+      "AddressingForm": 1
+    },
+    "november eight three": {
+      "Callsign": "N83",
+      "AircraftType": "C208",
+      "Fixes": {
+        "Academy": "KAAC",
+        "SPRINGFIELD": "SGF",
+        "Springfield Branson National": "KSGF",
+        "TULSA": "TUL"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.NE.P",
+      "Route": [
+        "TUL",
+        "SGF",
+        "KSGF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TUL",
+          "Location": "N036.11.46.517,W095.47.17.136"
+        },
+        {
+          "Fix": "SGF",
+          "Location": "N037.21.21.404,W093.20.02.563"
+        },
+        {
+          "Fix": "KSGF",
+          "Location": "N037.14.44.385,W093.23.19.053"
+        }
+      ],
+      "Position": "N036.36.16.652,W094.55.20.617",
+      "Altitude": 5000,
+      "Heading": 60,
+      "Speed": 157,
+      "AssignedHeading": 60,
+      "State": "departure",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    },
+    "november seven niner seven echo hotel": {
+      "Callsign": "N797EH",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Noble": "NOBLE",
+        "PARIS": "PRX"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.SW.P",
+      "Route": [
+        "NOBLE",
+        "PRX",
+        "KGGG"
+      ],
+      "Altitude": 8000,
+      "Heading": 190,
+      "Speed": 163,
+      "AssignedHeading": 190,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E02"
+    },
+    "november six six four sierra brahvo": {
+      "Callsign": "N664SB",
+      "AircraftType": "PA46",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Mays": "MAYES"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.NE.P",
+      "Route": [
+        "MAYES",
+        "LIT",
+        "KLIT"
+      ],
+      "Altitude": 5000,
+      "Heading": 100,
+      "Speed": 179,
+      "AssignedHeading": 100,
+      "State": "departure",
+      "ControllerFrequency": "1B",
+      "TrackingController": "E01"
+    },
+    "november three five one kilo sierra": {
+      "Callsign": "N351KS",
+      "AircraftType": "BE60",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Noble": "NOBLE",
+        "PARIS": "PRX"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.SW.P",
+      "Route": [
+        "NOBLE",
+        "PRX",
+        "KGGG"
+      ],
+      "Altitude": 9000,
+      "Heading": 190,
+      "Speed": 183,
+      "AssignedHeading": 190,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E02"
+    },
+    "november three two one two": {
+      "Callsign": "N3212",
+      "AircraftType": "C310",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Noble": "NOBLE",
+        "PARIS": "PRX"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.SW.P",
+      "Route": [
+        "NOBLE",
+        "PRX",
+        "KGGG"
+      ],
+      "Altitude": 7000,
+      "Heading": 190,
+      "Speed": 172,
+      "AssignedHeading": 190,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E02"
+    },
+    "twin cessna two one two": {
+      "Callsign": "N3212/T",
+      "AircraftType": "C310",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Noble": "NOBLE",
+        "PARIS": "PRX"
+      },
+      "DepartureAirport": "KAAC",
+      "SID": "28R.SW.P",
+      "Route": [
+        "NOBLE",
+        "PRX",
+        "KGGG"
+      ],
+      "Altitude": 7000,
+      "Heading": 190,
+      "Speed": 172,
+      "AssignedHeading": 190,
+      "State": "departure",
+      "ControllerFrequency": "1J",
+      "TrackingController": "E02",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"SkyWest 51 eighty four five heading\"",
+    "[local-stt] tokens: [skywest 51 eighty four five heading]",
+    "[local-stt]   [5,6) \"heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.40)",
+    "[local-stt] callsign SKW5104 [0,5): evidence 10.88 (name 1.00, ident 0.67), instructions 0.40 []",
+    "[local-stt]   [5,6) \"heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.40)",
+    "[local-stt] callsign SKW5104 [0,4): evidence 10.53 (name 1.00, ident 0.80), instructions 0.40 []",
+    "[local-stt]   [5,6) \"heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.40)",
+    "[local-stt] callsign SKW5104 [0,3): evidence 8.61 (name 1.00, ident 0.75), instructions 0.40 []",
+    "[local-stt]   [5,6) \"heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.40)",
+    "[local-stt] callsign SKW5104 [0,2): evidence 6.76 (name 1.00, ident 0.60), instructions 0.40 []",
+    "[local-stt] === DecodeTranscript END: \"SKW5104 AGAIN\" (time=9.9985ms) ==="
+  ],
+  "report": "2026-12-03/193210.351-15481"
+}

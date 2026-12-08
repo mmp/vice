@@ -1,0 +1,164 @@
+{
+  "time": "2026-11-21T03:03:11.208069194Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "IWIX6BWDPKKOEADSBK5TVG24RQ",
+  "transcript": "american four seven fifty eight oakland center descend and maintain flight level two four zero traffic eleven o'clock five miles northbound a seven three seven flight level three four",
+  "retry_transcript": "American Four Seven Fifty Eight Oakland Center descend and maintain flight level two four zero traffic eleven o'clock five miles northbound a 7B7A five level three four out",
+  "whisper_duration_ms": 1370.857,
+  "audio_duration_ms": 10184,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL4358",
+  "command": "A240 TRAFFIC/11/5/340",
+  "stt_aircraft": {
+    "American 43 58": {
+      "Callsign": "AAL4358",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Carv": "CARVV",
+        "Pozur": "POZUR",
+        "Sacramento": "KSMF",
+        "Slammer": "SLMMR",
+        "Tenco": "TENCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "RNAV Y Runway 17L": "RY7L",
+        "RNAV Y Runway 17R": "RY7R",
+        "RNAV Z Runway 17L": "RZ7L",
+        "RNAV Z Runway 17R": "RZ7R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Dirby": "DIRBE",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "I7R": {
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RY7L": {
+          "Dirby": "DIRBE",
+          "Jamim": "JAMIM",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "RY7R": {
+          "Amune": "AMUNE",
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RZ7L": {
+          "Juluk": "JULUK",
+          "Mukvy": "MUKVY",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Uwfur": "UWFUR",
+          "Uzizy": "UZIZY",
+          "Wenud": "WENUD",
+          "Woski": "WOSKI",
+          "Zimam": "ZIMAM",
+          "fikan": "FIKAN"
+        },
+        "RZ7R": {
+          "Jokuv": "JOKUV",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Waxis": "WAXIX",
+          "Zimam": "ZIMAM",
+          "Zolov": "ZOLOV",
+          "fikan": "FIKAN",
+          "wipeb": "WIPEB"
+        }
+      },
+      "STAR": "SLMMR5",
+      "Route": [
+        "CARVV",
+        "SLMMR",
+        "POZUR",
+        "TENCO",
+        "KSMF"
+      ],
+      "Altitude": 34174,
+      "Heading": 268,
+      "Speed": 438,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "JetBlue three 94": {
+      "Callsign": "JBU394",
+      "LastAddressed": true,
+      "AircraftType": "A321",
+      "Fixes": {
+        "BATTLE MOUNTAIN": "BAM",
+        "Betbe": "BETBE",
+        "Orca": "ORRCA",
+        "San Francisco": "KSFO",
+        "Zorun": "ZORUN",
+        "gali": "GALLI"
+      },
+      "SID": "TRUKN2",
+      "Route": [
+        "ORRCA",
+        "BETBE",
+        "ZORUN",
+        "GALLI",
+        "BAM",
+        "LCU",
+        "OCS",
+        "KATES",
+        "DBQ",
+        "DAFLU",
+        "LVZ",
+        "KJFK"
+      ],
+      "Altitude": 11901,
+      "Heading": 22,
+      "Speed": 358,
+      "AssignedAltitude": 35000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American Four Heavy Fifty Eight Oakland Senator descend and maintain flight level two four zero traffic eleven o'clock five miles northbound bound seven three seven flight level three four out\"",
+    "[local-stt] tokens: [american four heavy fifty eight oakland senator descend and maintain flight level two four zero traffic eleven oclock five miles northbound bound seven three seven flight level three four out]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 1.72)",
+    "[local-stt]   [7,15) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
+    "[local-stt]   [15,30) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/5/348] (evidence 41.48)",
+    "[local-stt] callsign AAL4358 [0,5): evidence 10.60 (name 1.00, ident 0.80), instructions 59.40 [D240 TRAFFIC/11/5/348]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 1.72)",
+    "[local-stt]   [7,15) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
+    "[local-stt]   [15,30) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/5/348] (evidence 41.48)",
+    "[local-stt] callsign AAL4358 [0,4): evidence 8.56 (name 1.00, ident 0.60), instructions 59.40 [D240 TRAFFIC/11/5/348]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 1.72)",
+    "[local-stt]   [7,15) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
+    "[local-stt]   [15,30) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/5/348] (evidence 41.48)",
+    "[local-stt] callsign AAL4358 [0,3): evidence 4.13 (name 1.00, ident 0.55), instructions 59.40 [D240 TRAFFIC/11/5/348]",
+    "[local-stt] === DecodeTranscript END: \"AAL4358 D240 TRAFFIC/11/5/348\" (time=119.9839ms) ==="
+  ],
+  "report": "2026-11-21/030311.208-1681"
+}

@@ -1,0 +1,126 @@
+{
+  "time": "2026-11-29T09:41:42.919544708Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "3BL2GRLYMAPIGYIL4CDKL24H2W",
+  "transcript": "iberia two charlie lima left direct grey cross grey at or above four thousand cleared ias two eight",
+  "retry_transcript": "iberia two charlie lima left to right grey cross grey at or above four thousand cleared ias two eight",
+  "whisper_duration_ms": 538.57,
+  "audio_duration_ms": 4808,
+  "processor": "GPU: NVIDIA GeForce RTX 3050 Ti Laptop GPU (3962MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "IBE92CL",
+  "command": "LDGRAYY CGRAYY/A40+ CI8R",
+  "stt_aircraft": {
+    "Envoy 13 37": {
+      "Callsign": "ENY1337",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KLGA",
+      "Route": [
+        "GRAYY",
+        "ADCOK",
+        "RUSTY",
+        "WOODY",
+        "KAAC"
+      ],
+      "Altitude": 4000,
+      "Heading": 283,
+      "Speed": 241,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Iberia 92 charlie lima heavy": {
+      "Callsign": "IBE92CL",
+      "AircraftType": "A332",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "LEMD",
+      "Route": [
+        "KAAC"
+      ],
+      "Altitude": 6026,
+      "Heading": 100,
+      "Speed": 298,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Iberia Two Charlie Lima left direct gray cross gray at or above four thousand cleared ILS two eight\"",
+    "[local-stt] tokens: [iberia two charlie lima left direct gray cross gray at or above four thousand cleared ils two eight]",
+    "[local-stt]   [4,7) \"[proceed] left [turn] direct [to] [at] {expected_fix}\" -\u003e [LDGRAYY] (evidence 8.25)",
+    "[local-stt]   [7,14) \"cross {fix} {crossing}\" -\u003e [CGRAYY/A40+] (evidence 15.65)",
+    "[local-stt]   [14,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 9.85)",
+    "[local-stt] callsign IBE92CL [0,4): evidence 9.52 (name 1.00, ident 0.85), instructions 27.75 [LDGRAYY CGRAYY/A40+ CI8R]",
+    "[local-stt]   [4,7) \"[proceed] left [turn] direct [to] [at] {expected_fix}\" -\u003e [LDGRAYY] (evidence 8.25)",
+    "[local-stt]   [7,14) \"cross {fix} {crossing}\" -\u003e [CGRAYY/A40+] (evidence 15.65)",
+    "[local-stt]   [14,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 9.85)",
+    "[local-stt] callsign IBE92CL [0,3): evidence 6.40 (name 1.00, ident 0.60), instructions 27.75 [LDGRAYY CGRAYY/A40+ CI8R]",
+    "[local-stt] === DecodeTranscript END: \"IBE92CL LDGRAYY CGRAYY/A40+ CI8R\" (time=40.255ms) ==="
+  ],
+  "report": "2026-11-29/094142.919-914"
+}

@@ -1,0 +1,1152 @@
+{
+  "time": "2026-12-02T17:07:37.467966421Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "A3QBMFRTPDP7INQTAIDXECE3FR",
+  "transcript": "break sixty eight zero three disregard maintain actual disregard",
+  "retry_transcript": "breakard sixty eight zero three disregardtain actual disregard",
+  "whisper_duration_ms": 344.89,
+  "audio_duration_ms": 5576,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 Ti SUPER (16061MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "American 81 97 heavy": {
+      "Callsign": "AAL8197",
+      "AircraftType": "B772",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Loner": "LONER",
+        "Ripit": "RIPIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "EGLL",
+      "STAR": "OOSHN5",
+      "Route": [
+        "LONER",
+        "RIPIT",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LONER",
+          "Location": "N042.23.58.879,W070.45.47.790"
+        },
+        {
+          "Fix": "RIPIT",
+          "Location": "N042.22.47.797,W070.52.33.213"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "AYBEE",
+            "Location": "N042.26.26.013,W070.31.40.497",
+            "IAF": true
+          },
+          {
+            "Fix": "KLANE",
+            "Location": "N042.24.50.789,W070.40.50.088"
+          },
+          {
+            "Fix": "LONER",
+            "Location": "N042.23.58.879,W070.45.47.790",
+            "IF": true
+          },
+          {
+            "Fix": "RIPIT",
+            "Location": "N042.22.47.797,W070.52.33.213",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.24.15.001,W070.44.15.670",
+      "Altitude": 3407,
+      "Heading": 274,
+      "Speed": 176,
+      "AssignedAltitude": 99900,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "Brickyard 68 zero three": {
+      "Callsign": "RPA6803",
+      "AircraftType": "E75S",
+      "Fixes": {
+        "A B": "AYBEE",
+        "Boston": "KBOS",
+        "Klane": "KLANE",
+        "Loner": "LONER",
+        "Ripit": "RIPIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KJFK",
+      "STAR": "JFUND2",
+      "Route": [
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "AYBEE",
+            "Location": "N042.26.26.013,W070.31.40.497",
+            "IAF": true
+          },
+          {
+            "Fix": "KLANE",
+            "Location": "N042.24.50.789,W070.40.50.088"
+          },
+          {
+            "Fix": "LONER",
+            "Location": "N042.23.58.879,W070.45.47.790",
+            "IF": true
+          },
+          {
+            "Fix": "RIPIT",
+            "Location": "N042.22.47.797,W070.52.33.213",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.28.28.277,W070.43.24.336",
+      "Altitude": 6000,
+      "Heading": 93,
+      "Speed": 207,
+      "AssignedHeading": 93,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "Cair 54": {
+      "Callsign": "KAP54",
+      "LastAddressed": true,
+      "AircraftType": "C402",
+      "Fixes": {
+        "A B": "AYBEE",
+        "Boston": "KBOS",
+        "Klane": "KLANE",
+        "Loner": "LONER",
+        "Ripit": "RIPIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KBGR",
+      "Route": [
+        "AYBEE",
+        "KLANE",
+        "LONER",
+        "RIPIT",
+        "KBOS"
+      ],
+      "Altitude": 6000,
+      "Heading": 100,
+      "Speed": 184,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "Copa eight 55": {
+      "Callsign": "CMP855",
+      "AircraftType": "B738",
+      "Fixes": {
+        "A B": "AYBEE",
+        "Boston": "KBOS",
+        "Hokdu": "HOKDU",
+        "Klane": "KLANE",
+        "Loner": "LONER",
+        "Ripit": "RIPIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KDCA",
+      "STAR": "ROBUC3",
+      "Route": [
+        "HOKDU",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HOKDU",
+          "Location": "N042.20.43.927,W070.33.55.821"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "AYBEE",
+            "Location": "N042.26.26.013,W070.31.40.497",
+            "IAF": true
+          },
+          {
+            "Fix": "KLANE",
+            "Location": "N042.24.50.789,W070.40.50.088"
+          },
+          {
+            "Fix": "LONER",
+            "Location": "N042.23.58.879,W070.45.47.790",
+            "IF": true
+          },
+          {
+            "Fix": "RIPIT",
+            "Location": "N042.22.47.797,W070.52.33.213",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.15.57.911,W070.34.55.861",
+      "Altitude": 5843,
+      "Heading": 20,
+      "Speed": 253,
+      "State": "arrival",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "Delta 11": {
+      "Callsign": "DAL11",
+      "AircraftType": "A321",
+      "Fixes": {
+        "A B": "AYBEE",
+        "Boston": "KBOS",
+        "Harris": "HRRIS",
+        "Klane": "KLANE",
+        "Loner": "LONER",
+        "Revere": "REVER",
+        "Ripit": "RIPIT",
+        "Seahag": "SEHAG",
+        "Space-eyed": "SPYSD",
+        "Wintah": "WINTA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KDTW",
+      "STAR": "JFUND2",
+      "Route": [
+        "WINTA",
+        "HRRIS",
+        "SPYSD",
+        "REVER",
+        "SEHAG",
+        "KBOS"
+      ],
+      "Altitude": 11223,
+      "Heading": 118,
+      "Speed": 326,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "Delta 36 15 heavy": {
+      "Callsign": "DAL3615",
+      "AircraftType": "A339",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Celtic": "CELTK",
+        "Frill": "FRILL"
+      },
+      "DepartureAirport": "KBOS",
+      "SID": "CELTK7",
+      "Route": [
+        "CELTK",
+        "FRILL",
+        "KANNI",
+        "JOOPY",
+        "ANNET",
+        "LFPG",
+        "LFPG"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CELTK",
+          "Location": "N042.15.59.051,W070.06.12.326"
+        },
+        {
+          "Fix": "FRILL",
+          "Location": "N042.13.47.531,W069.49.28.725"
+        },
+        {
+          "Fix": "KANNI",
+          "Location": "N042.38.00.006,W067.00.00.000"
+        },
+        {
+          "Fix": "JOOPY",
+          "Location": "N048.30.00.000,W052.00.00.000"
+        },
+        {
+          "Fix": "ANNET",
+          "Location": "N039.50.30.770,W075.23.21.910"
+        },
+        {
+          "Fix": "LFPG",
+          "Location": "N049.00.32.258,E002.33.14.821"
+        },
+        {
+          "Fix": "LFPG",
+          "Location": "N049.00.32.258,E002.33.14.821"
+        }
+      ],
+      "Position": "N042.10.24.971,W071.03.51.481",
+      "Altitude": 10424,
+      "Heading": 150,
+      "Speed": 318,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "C17"
+    },
+    "ExecJet 47 16": {
+      "Callsign": "EJA4716",
+      "AircraftType": "C560",
+      "Fixes": {
+        "Bedford": "KBED",
+        "By Sea": "BYSEA",
+        "Byland": "BYLND",
+        "Hanscom": "KBED",
+        "One If": "ONEIF",
+        "Two If": "TWOIF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29": "I29",
+        "RNAV Runway 29": "R29"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner": "29",
+        "visual runway two niner": "29",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "I29": {
+          "Jase": "JAYSE",
+          "Morris": "MORIS"
+        },
+        "R29": {
+          "By Sea": "BYSEA",
+          "Byland": "BYLND",
+          "Lawrence": "LWRNC",
+          "One If": "ONEIF",
+          "Two If": "TWOIF",
+          "rikah": "RIKAH"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 29",
+      "DepartureAirport": "KSAT",
+      "STAR": "ZELKA2",
+      "Route": [
+        "ONEIF",
+        "BYLND",
+        "TWOIF",
+        "BYSEA",
+        "KBED"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ONEIF",
+          "Location": "N042.36.37.210,W071.10.28.005"
+        },
+        {
+          "Fix": "BYLND",
+          "Location": "N042.32.49.120,W071.05.54.171"
+        },
+        {
+          "Fix": "TWOIF",
+          "Location": "N042.28.16.659,W071.08.31.358"
+        },
+        {
+          "Fix": "BYSEA",
+          "Location": "N042.27.53.217,W071.11.18.076"
+        },
+        {
+          "Fix": "KBED",
+          "Location": "N042.28.11.798,W071.17.20.405"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "LWRNC",
+            "Location": "N042.44.25.516,W071.05.42.279",
+            "IAF": true
+          },
+          {
+            "Fix": "BYLND",
+            "Location": "N042.32.49.120,W071.05.54.171",
+            "IF": true
+          },
+          {
+            "Fix": "TWOIF",
+            "Location": "N042.28.16.659,W071.08.31.358"
+          },
+          {
+            "Fix": "BYSEA",
+            "Location": "N042.27.53.217,W071.11.18.076",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ONEIF",
+            "Location": "N042.36.37.210,W071.10.28.005",
+            "IAF": true
+          },
+          {
+            "Fix": "BYLND",
+            "Location": "N042.32.49.120,W071.05.54.171",
+            "IF": true
+          },
+          {
+            "Fix": "TWOIF",
+            "Location": "N042.28.16.659,W071.08.31.358"
+          },
+          {
+            "Fix": "BYSEA",
+            "Location": "N042.27.53.217,W071.11.18.076",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "RIKAH",
+            "Location": "N042.33.05.023,W071.25.07.214",
+            "IAF": true
+          },
+          {
+            "Fix": "ONEIF",
+            "Location": "N042.36.37.210,W071.10.28.005"
+          },
+          {
+            "Fix": "BYLND",
+            "Location": "N042.32.49.120,W071.05.54.171",
+            "IF": true
+          },
+          {
+            "Fix": "TWOIF",
+            "Location": "N042.28.16.659,W071.08.31.358"
+          },
+          {
+            "Fix": "BYSEA",
+            "Location": "N042.27.53.217,W071.11.18.076",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.35.05.158,W071.16.49.533",
+      "Altitude": 3560,
+      "Heading": 83,
+      "Speed": 253,
+      "AssignedAltitude": 99900,
+      "State": "cleared approach",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "LAHSORunways": [
+        "5",
+        "23"
+      ]
+    },
+    "ExecJet 74 zero niner": {
+      "Callsign": "EJA7409",
+      "AircraftType": "CL60",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Buzard": "BUZRD",
+        "Colin": "COLYN",
+        "HAMPTON": "HTO",
+        "SANDY POINT": "SEY",
+        "See-Bear": "CBEAR",
+        "Socks": "SSOXS"
+      },
+      "DepartureAirport": "KBOS",
+      "SID": "SSOXS7",
+      "Route": [
+        "CBEAR",
+        "COLYN",
+        "SSOXS",
+        "BUZRD",
+        "SEY",
+        "HTO",
+        "SWL",
+        "CEBEE",
+        "WETRO",
+        "JENKS",
+        "DULEE",
+        "KBCT",
+        "KBCT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CBEAR",
+          "Location": "N042.15.19.940,W071.09.36.287"
+        },
+        {
+          "Fix": "COLYN",
+          "Location": "N042.09.09.659,W071.02.24.387"
+        },
+        {
+          "Fix": "SSOXS",
+          "Location": "N041.50.12.615,W070.44.46.239"
+        },
+        {
+          "Fix": "BUZRD",
+          "Location": "N041.32.45.879,W070.57.50.690"
+        },
+        {
+          "Fix": "SEY",
+          "Location": "N041.10.02.778,W071.34.33.916"
+        },
+        {
+          "Fix": "HTO",
+          "Location": "N040.55.08.395,W072.19.00.133"
+        },
+        {
+          "Fix": "SWL",
+          "Location": "N038.03.23.741,W075.27.50.031"
+        },
+        {
+          "Fix": "CEBEE",
+          "Location": "N036.52.52.810,W076.09.29.503"
+        },
+        {
+          "Fix": "WETRO",
+          "Location": "N036.23.14.989,W076.26.33.814"
+        },
+        {
+          "Fix": "JENKS",
+          "Location": "N030.38.07.291,W078.41.43.591"
+        },
+        {
+          "Fix": "DULEE",
+          "Location": "N029.49.50.526,W079.08.57.423"
+        },
+        {
+          "Fix": "KBCT",
+          "Location": "N026.22.42.551,W080.06.27.707"
+        },
+        {
+          "Fix": "KBCT",
+          "Location": "N026.22.42.551,W080.06.27.707"
+        }
+      ],
+      "Position": "N042.20.32.666,W071.11.57.681",
+      "Altitude": 7679,
+      "Heading": 201,
+      "Speed": 287,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    },
+    "JetBlue 42": {
+      "Callsign": "JBU42",
+      "AircraftType": "A320",
+      "Fixes": {
+        "A B": "AYBEE",
+        "Boston": "KBOS",
+        "Clebb": "KLEBB",
+        "Cradle": "CRADL",
+        "Hokdu": "HOKDU",
+        "Klane": "KLANE",
+        "Loner": "LONER",
+        "Ripit": "RIPIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KJFK",
+      "STAR": "ROBUC3",
+      "Route": [
+        "CRADL",
+        "KLEBB",
+        "HOKDU",
+        "KBOS"
+      ],
+      "Altitude": 11915,
+      "Heading": 71,
+      "Speed": 291,
+      "State": "arrival",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "JetBlue four 85": {
+      "Callsign": "JBU485",
+      "AircraftType": "A321",
+      "Fixes": {
+        "A B": "AYBEE",
+        "Boston": "KBOS",
+        "Clebb": "KLEBB",
+        "Hokdu": "HOKDU",
+        "Klane": "KLANE",
+        "Loner": "LONER",
+        "Ripit": "RIPIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KDCA",
+      "STAR": "ROBUC3",
+      "Route": [
+        "KLEBB",
+        "HOKDU",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KLEBB",
+          "Location": "N042.06.30.275,W070.36.58.084"
+        },
+        {
+          "Fix": "HOKDU",
+          "Location": "N042.20.43.927,W070.33.55.821"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "AYBEE",
+            "Location": "N042.26.26.013,W070.31.40.497",
+            "IAF": true
+          },
+          {
+            "Fix": "KLANE",
+            "Location": "N042.24.50.789,W070.40.50.088"
+          },
+          {
+            "Fix": "LONER",
+            "Location": "N042.23.58.879,W070.45.47.790",
+            "IF": true
+          },
+          {
+            "Fix": "RIPIT",
+            "Location": "N042.22.47.797,W070.52.33.213",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.01.59.352,W070.43.42.409",
+      "Altitude": 9508,
+      "Heading": 58,
+      "Speed": 272,
+      "State": "arrival",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "JetBlue one zero two": {
+      "Callsign": "JBU102",
+      "AircraftType": "E190",
+      "Fixes": {
+        "A B": "AYBEE",
+        "Boston": "KBOS",
+        "Harris": "HRRIS",
+        "Klane": "KLANE",
+        "Loner": "LONER",
+        "Revere": "REVER",
+        "Ripit": "RIPIT",
+        "Seahag": "SEHAG",
+        "Space-eyed": "SPYSD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KPIT",
+      "STAR": "JFUND2",
+      "Route": [
+        "HRRIS",
+        "SPYSD",
+        "REVER",
+        "SEHAG",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HRRIS",
+          "Location": "N042.27.40.775,W071.09.21.703"
+        },
+        {
+          "Fix": "SPYSD",
+          "Location": "N042.26.58.450,W071.01.37.256"
+        },
+        {
+          "Fix": "REVER",
+          "Location": "N042.26.27.483,W070.57.41.297"
+        },
+        {
+          "Fix": "SEHAG",
+          "Location": "N042.28.04.945,W070.47.06.177"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "AYBEE",
+            "Location": "N042.26.26.013,W070.31.40.497",
+            "IAF": true
+          },
+          {
+            "Fix": "KLANE",
+            "Location": "N042.24.50.789,W070.40.50.088"
+          },
+          {
+            "Fix": "LONER",
+            "Location": "N042.23.58.879,W070.45.47.790",
+            "IF": true
+          },
+          {
+            "Fix": "RIPIT",
+            "Location": "N042.22.47.797,W070.52.33.213",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.29.07.334,W071.16.33.603",
+      "Altitude": 9121,
+      "Heading": 116,
+      "Speed": 228,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "KLM four 82 heavy": {
+      "Callsign": "KLM482",
+      "AircraftType": "A332",
+      "Fixes": {
+        "Boston": "KBOS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "DepartureAirport": "EHAM",
+      "STAR": "OOSHN5",
+      "Route": [
+        "KBOS"
+      ],
+      "Altitude": 4127,
+      "Heading": 80,
+      "Speed": 212,
+      "AssignedAltitude": 4000,
+      "AssignedHeading": 80,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "United two zero niner": {
+      "Callsign": "UAL209",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Klane": "KLANE",
+        "Loner": "LONER",
+        "Ripit": "RIPIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KEWR",
+      "STAR": "JFUND2",
+      "Route": [
+        "KLANE",
+        "LONER",
+        "RIPIT",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KLANE",
+          "Location": "N042.24.50.789,W070.40.50.088"
+        },
+        {
+          "Fix": "LONER",
+          "Location": "N042.23.58.879,W070.45.47.790"
+        },
+        {
+          "Fix": "RIPIT",
+          "Location": "N042.22.47.797,W070.52.33.213"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "AYBEE",
+            "Location": "N042.26.26.013,W070.31.40.497",
+            "IAF": true
+          },
+          {
+            "Fix": "KLANE",
+            "Location": "N042.24.50.789,W070.40.50.088"
+          },
+          {
+            "Fix": "LONER",
+            "Location": "N042.23.58.879,W070.45.47.790",
+            "IF": true
+          },
+          {
+            "Fix": "RIPIT",
+            "Location": "N042.22.47.797,W070.52.33.213",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.25.56.185,W070.34.33.889",
+      "Altitude": 4000,
+      "Heading": 274,
+      "Speed": 217,
+      "AssignedAltitude": 4000,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Brickyard 68 zero three, descend and maintain, actual disregard\"",
+    "[local-stt] tokens: [brickyard 68 zero three descend and maintain actual disregard]",
+    "[local-stt]   [4,7) \"descend|descending|descended [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 4.83)",
+    "[local-stt]   [8,9) \"disregard\" -\u003e [] (evidence 5.85)",
+    "[local-stt] callsign RPA6803 [0,4): evidence 13.85 (name 1.00, ident 1.00), instructions 8.68 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=7.268ms) ==="
+  ],
+  "report": "2026-12-02/170737.467-10931"
+}

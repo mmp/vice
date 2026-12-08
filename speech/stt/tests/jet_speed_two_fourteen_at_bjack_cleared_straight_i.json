@@ -1,0 +1,500 @@
+{
+  "time": "2026-11-30T19:33:20.07661943Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "UWCEADYYF4O4WWMUWDOQO3GPUW",
+  "transcript": "jet speed two fourteen at bjack cleared straight in arnav runway three three left approach",
+  "retry_transcript": "ws speed two fourteen at bjack cleared straight in arnav runway three three left approach",
+  "whisper_duration_ms": 273.209,
+  "audio_duration_ms": 5704,
+  "processor": "GPU: NVIDIA GeForce RTX 3090 (24322MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EJM214",
+  "command": "ABJACK/CSIR3L",
+  "stt_aircraft": {
+    "Avelo 98 zero one": {
+      "Callsign": "VXP9801",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Keyed": "KEYED",
+        "Lil Kim": "LILKM",
+        "MADISON": "MAD",
+        "Nessie": "NESSI",
+        "New Haven": "KHVN",
+        "Pepper": "PEPER",
+        "Salt": "SALLT",
+        "Tweed": "KHVN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 2": "I2",
+        "RNAV Runway 2": "R2"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two": "2",
+        "visual runway two": "2",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "I2": {
+          "BRIDGEPORT": "BDR",
+          "CALVERTON": "CCC",
+          "MADISON": "MAD",
+          "Pepper": "PEPER",
+          "Salt": "SALLT"
+        },
+        "R2": {
+          "Keyed": "KEYED",
+          "MADISON": "MAD",
+          "Nessie": "NESSI",
+          "Pepper": "PEPER",
+          "Salt": "SALLT"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 2",
+      "DepartureAirport": "KILG",
+      "STAR": "SARDI1",
+      "Route": [
+        "LILKM",
+        "KHVN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LILKM",
+          "Location": "N041.04.55.655,W072.53.28.172"
+        },
+        {
+          "Fix": "KHVN",
+          "Location": "N041.15.49.411,W072.53.15.812"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "KEYED",
+            "Location": "N041.00.51.443,W072.41.31.836",
+            "IAF": true
+          },
+          {
+            "Fix": "PEPER",
+            "Location": "N041.05.05.790,W072.53.59.181",
+            "IF": true
+          },
+          {
+            "Fix": "SALLT",
+            "Location": "N041.10.50.061,W072.53.36.027",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MAD",
+            "Location": "N041.18.49.902,W072.41.31.946"
+          },
+          {
+            "Fix": "PEPER",
+            "Location": "N041.05.05.790,W072.53.59.181",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "SALLT",
+            "Location": "N041.10.50.061,W072.53.36.027",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "NESSI",
+            "Location": "N041.06.01.601,W073.02.21.284"
+          },
+          {
+            "Fix": "PEPER",
+            "Location": "N041.05.05.790,W072.53.59.181",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "SALLT",
+            "Location": "N041.10.50.061,W072.53.36.027",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.16.58.061,W072.57.07.432",
+      "Altitude": 3068,
+      "Heading": 340,
+      "Speed": 250,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 340,
+      "State": "arrival",
+      "ControllerFrequency": "3H",
+      "TrackingController": "3H"
+    },
+    "Goodspeed four 37": {
+      "Callsign": "GPD437",
+      "AircraftType": "PC12",
+      "Fixes": {
+        "CALVERTON": "CCC",
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "CandidateApproaches": {
+        "Visual Runway 33": "V33"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three": "33",
+        "visual runway three three": "33",
+        "visual three three": "33"
+      },
+      "AssignedApproach": "Visual Approach Runway 33",
+      "DepartureAirport": "CYTZ",
+      "STAR": "NELIE4",
+      "Route": [
+        "CCC",
+        "KFOK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CCC",
+          "Location": "N040.55.46.627,W072.47.55.891"
+        },
+        {
+          "Fix": "KFOK",
+          "Location": "N040.50.37.019,W072.37.54.526"
+        }
+      ],
+      "ApproachWaypoints": [
+        null
+      ],
+      "Position": "N041.19.57.029,W072.11.55.264",
+      "Altitude": 5000,
+      "Heading": 245,
+      "Speed": 259,
+      "State": "arrival",
+      "ControllerFrequency": "3B",
+      "TrackingController": "3B",
+      "LAHSORunways": [
+        "1",
+        "19",
+        "6",
+        "24"
+      ]
+    },
+    "Jet Speed two 14": {
+      "Callsign": "EJM214",
+      "LastAddressed": true,
+      "AircraftType": "CL35",
+      "Fixes": {
+        "Be jack": "BJACK",
+        "Islip": "KISP",
+        "Jatev": "JATEV",
+        "MacArthur": "KISP"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 33L": "R3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual runway three three left": "33L",
+        "visual three three left": "33L"
+      },
+      "ApproachFixes": {
+        "R3L": {
+          "Be jack": "BJACK",
+          "CALVERTON": "CCC",
+          "Jatev": "JATEV"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 33L",
+      "DepartureAirport": "KLSE",
+      "STAR": "NELIE4",
+      "Route": [
+        "BJACK",
+        "JATEV",
+        "KISP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BJACK",
+          "Location": "N040.40.08.779,W072.55.58.053"
+        },
+        {
+          "Fix": "JATEV",
+          "Location": "N040.44.28.098,W073.01.37.613"
+        },
+        {
+          "Fix": "KISP",
+          "Location": "N040.47.46.085,W073.06.02.384"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CCC",
+            "Location": "N040.55.46.627,W072.47.55.891"
+          },
+          {
+            "Fix": "BJACK",
+            "Location": "N040.40.08.779,W072.55.58.053",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "JATEV",
+            "Location": "N040.44.28.098,W073.01.37.613",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.41.16.373,W072.52.54.801",
+      "Altitude": 2000,
+      "Heading": 260,
+      "Speed": 177,
+      "AssignedAltitude": 2000,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "3B",
+      "TrackingController": "3B",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "JetBlue one 94": {
+      "Callsign": "JBU194",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "BRIDGEPORT": "BDR",
+        "Eileen": "EILEN",
+        "Gweny": "GWENY",
+        "Rhymes": "RYMES",
+        "Westchester": "KHPN",
+        "Westo": "WESTO",
+        "White Plains": "KHPN",
+        "Zahn": "ZAHNN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KMCO",
+      "STAR": "BOUNO5",
+      "Route": [
+        "GWENY",
+        "ZAHNN",
+        "EILEN",
+        "WESTO",
+        "BDR",
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 12927,
+      "Heading": 63,
+      "Speed": 344,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "1V",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "citation three sierra delta": {
+      "Callsign": "N803SD/T",
+      "AircraftType": "C25B",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "BRIDGEPORT": "BDR",
+        "Eileen": "EILEN",
+        "Rhymes": "RYMES",
+        "Westchester": "KHPN",
+        "Westo": "WESTO",
+        "White Plains": "KHPN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KIAD",
+      "STAR": "BOUNO5",
+      "Route": [
+        "EILEN",
+        "WESTO",
+        "BDR",
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 7430,
+      "Heading": 354,
+      "Speed": 268,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "1V",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "november eight zero three sierra delta": {
+      "Callsign": "N803SD",
+      "AircraftType": "C25B",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "BRIDGEPORT": "BDR",
+        "Eileen": "EILEN",
+        "Rhymes": "RYMES",
+        "Westchester": "KHPN",
+        "Westo": "WESTO",
+        "White Plains": "KHPN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KIAD",
+      "STAR": "BOUNO5",
+      "Route": [
+        "EILEN",
+        "WESTO",
+        "BDR",
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 7430,
+      "Heading": 354,
+      "Speed": 268,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "1V",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Jet Speed Two Fourteen @B Jack cleared straight in r-nav runway three three left approach\"",
+    "[local-stt] tokens: [jet speed two fourteen at b jack cleared straight in r nav runway three three left approach]",
+    "[local-stt]   [4,17) \"at {fix} [cleared] [clear] straight [in] [for] [the] {approach} [approach]\" -\u003e [ABJACK/CSIR3L] (evidence 28.34)",
+    "[local-stt] callsign EJM214 [0,4): evidence 9.65 (name 1.00, ident 1.00), instructions 26.34 [ABJACK/CSIR3L]",
+    "[local-stt] === DecodeTranscript END: \"EJM214 ABJACK/CSIR3L\" (time=10.2618ms) ==="
+  ],
+  "report": "2026-11-30/193320.076-4912"
+}

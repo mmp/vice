@@ -1,0 +1,48 @@
+{
+  "time": "2026-11-23T23:50:02.327452194Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LIMUEJLEZPTGWDZA3KHTCUUW3E",
+  "transcript": "Bestonair twenty seven contact zurich center one two eight point zero five",
+  "retry_transcript": "Brainerdair twenty seventy contact salt lake center one two eight point zero five",
+  "whisper_duration_ms": 156.107,
+  "audio_duration_ms": 3016,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "QXE2070",
+  "command": "FC",
+  "stt_aircraft": {
+    "Horizon Air 20 70": {
+      "Callsign": "QXE2070",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Okiny": "OKINY",
+        "Ola": "OLAAH",
+        "Price": "PREIS"
+      },
+      "Route": [
+        "OLAAH",
+        "PREIS",
+        "OKINY",
+        "PDT",
+        "KSEA"
+      ],
+      "Altitude": 11509,
+      "Heading": 316,
+      "Speed": 341,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "C30"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Horizon Air 20 70 contact solving center one two eight point zero five\"",
+    "[local-stt] tokens: [horizon air 20 70 contact solving center one two eight point zero five]",
+    "[local-stt]   [4,13) \"contact {facility_frequency}\" -\u003e [FC] (evidence 13.30)",
+    "[local-stt] callsign QXE2070 [0,4): evidence 14.75 (name 1.00, ident 1.00), instructions 11.30 [FC]",
+    "[local-stt] === DecodeTranscript END: \"QXE2070 FC\" (time=5.2084ms) ==="
+  ],
+  "report": "2026-11-23/235002.327-3123"
+}

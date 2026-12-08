@@ -1,0 +1,935 @@
+{
+  "time": "2026-12-05T03:37:19.22105592Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "GVELOLDOPHVEJXATBWBHEGJFMY",
+  "transcript": "american fifteen seventy six fly heading one six zero maintain five thousand until established cleared ias runway one nine right approach",
+  "whisper_duration_ms": 104.182,
+  "audio_duration_ms": 6696,
+  "processor": "GPU: Apple M5, 10 CPU / 10 GPU cores, 24GB",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "AAL1576",
+  "command": "H160 A50 CI9R",
+  "stt_aircraft": {
+    "American 15 76": {
+      "Callsign": "AAL1576",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Awed": "AUUDD",
+        "Charlotte Douglas": "KCLT",
+        "Emers": "EMERS",
+        "Jhunt": "JHUNT",
+        "Nella": "NELLA",
+        "Rudkey": "RUDKY",
+        "Woven": "WOVEN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one eight": "18",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one eight": "18",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Cavey": "CAVVI",
+          "Eagle": "EGUUL",
+          "Gilge": "GILGE",
+          "Quewed": "QUWED",
+          "Ready": "READY",
+          "Snack": "SNAKK",
+          "Tummy": "TUMIE"
+        },
+        "I9L": {
+          "Fersa": "FERSA",
+          "Haggle": "HAGUL",
+          "Jedko": "JEDKO",
+          "Lerdy": "LERDY",
+          "Ozeji": "OZEJI",
+          "Silo": "CYLOW",
+          "Tommy": "TOMME"
+        },
+        "I9R": {
+          "Awed": "AUUDD",
+          "Emers": "EMERS",
+          "Jhunt": "JHUNT",
+          "Nella": "NELLA",
+          "Rudkey": "RUDKY",
+          "Woven": "WOVEN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "DepartureAirport": "KJAX",
+      "STAR": "JONZE8",
+      "Route": [
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "RUDKY",
+            "Location": "N035.33.01.686,W080.59.43.877",
+            "IAF": true
+          },
+          {
+            "Fix": "NELLA",
+            "Location": "N035.29.52.597,W080.59.27.480"
+          },
+          {
+            "Fix": "WOVEN",
+            "Location": "N035.26.43.509,W080.59.11.083",
+            "IF": true
+          },
+          {
+            "Fix": "EMERS",
+            "Location": "N035.23.34.421,W080.58.54.741"
+          },
+          {
+            "Fix": "JHUNT",
+            "Location": "N035.20.25.744,W080.58.38.453"
+          },
+          {
+            "Fix": "AUUDD",
+            "Location": "N035.18.32.379,W080.58.28.676",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.31.35.361,W081.01.51.209",
+      "Altitude": 5000,
+      "Heading": 90,
+      "Speed": 223,
+      "AssignedHeading": 90,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true
+    },
+    "American 19 zero five": {
+      "Callsign": "AAL1905",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Awed": "AUUDD",
+        "Charlotte Douglas": "KCLT",
+        "Jhunt": "JHUNT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one eight": "18",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one eight": "18",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Cavey": "CAVVI",
+          "Eagle": "EGUUL",
+          "Gilge": "GILGE",
+          "Quewed": "QUWED",
+          "Ready": "READY",
+          "Snack": "SNAKK",
+          "Tummy": "TUMIE"
+        },
+        "I9L": {
+          "Fersa": "FERSA",
+          "Haggle": "HAGUL",
+          "Jedko": "JEDKO",
+          "Lerdy": "LERDY",
+          "Ozeji": "OZEJI",
+          "Silo": "CYLOW",
+          "Tommy": "TOMME"
+        },
+        "I9R": {
+          "Awed": "AUUDD",
+          "Emers": "EMERS",
+          "Jhunt": "JHUNT",
+          "Nella": "NELLA",
+          "Rudkey": "RUDKY",
+          "Woven": "WOVEN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "DepartureAirport": "KDJT",
+      "STAR": "JONZE8",
+      "Route": [
+        "JHUNT",
+        "AUUDD",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JHUNT",
+          "Location": "N035.20.25.744,W080.58.38.453"
+        },
+        {
+          "Fix": "AUUDD",
+          "Location": "N035.18.32.379,W080.58.28.676"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "RUDKY",
+            "Location": "N035.33.01.686,W080.59.43.877",
+            "IAF": true
+          },
+          {
+            "Fix": "NELLA",
+            "Location": "N035.29.52.597,W080.59.27.480"
+          },
+          {
+            "Fix": "WOVEN",
+            "Location": "N035.26.43.509,W080.59.11.083",
+            "IF": true
+          },
+          {
+            "Fix": "EMERS",
+            "Location": "N035.23.34.421,W080.58.54.741"
+          },
+          {
+            "Fix": "JHUNT",
+            "Location": "N035.20.25.744,W080.58.38.453"
+          },
+          {
+            "Fix": "AUUDD",
+            "Location": "N035.18.32.379,W080.58.28.676",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.22.12.243,W080.58.47.572",
+      "Altitude": 3563,
+      "Heading": 188,
+      "Speed": 189,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true
+    },
+    "American 22 45": {
+      "Callsign": "AAL2245",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Awed": "AUUDD",
+        "Charlotte Douglas": "KCLT",
+        "Emers": "EMERS",
+        "Jhunt": "JHUNT",
+        "Nella": "NELLA",
+        "Rudkey": "RUDKY",
+        "Woven": "WOVEN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one eight": "18",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one eight": "18",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Cavey": "CAVVI",
+          "Eagle": "EGUUL",
+          "Gilge": "GILGE",
+          "Quewed": "QUWED",
+          "Ready": "READY",
+          "Snack": "SNAKK",
+          "Tummy": "TUMIE"
+        },
+        "I9L": {
+          "Fersa": "FERSA",
+          "Haggle": "HAGUL",
+          "Jedko": "JEDKO",
+          "Lerdy": "LERDY",
+          "Ozeji": "OZEJI",
+          "Silo": "CYLOW",
+          "Tommy": "TOMME"
+        },
+        "I9R": {
+          "Awed": "AUUDD",
+          "Emers": "EMERS",
+          "Jhunt": "JHUNT",
+          "Nella": "NELLA",
+          "Rudkey": "RUDKY",
+          "Woven": "WOVEN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "DepartureAirport": "KLGA",
+      "STAR": "JONZE8",
+      "Route": [
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "RUDKY",
+            "Location": "N035.33.01.686,W080.59.43.877",
+            "IAF": true
+          },
+          {
+            "Fix": "NELLA",
+            "Location": "N035.29.52.597,W080.59.27.480"
+          },
+          {
+            "Fix": "WOVEN",
+            "Location": "N035.26.43.509,W080.59.11.083",
+            "IF": true
+          },
+          {
+            "Fix": "EMERS",
+            "Location": "N035.23.34.421,W080.58.54.741"
+          },
+          {
+            "Fix": "JHUNT",
+            "Location": "N035.20.25.744,W080.58.38.453"
+          },
+          {
+            "Fix": "AUUDD",
+            "Location": "N035.18.32.379,W080.58.28.676",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.29.35.541,W081.05.43.624",
+      "Altitude": 5015,
+      "Heading": 358,
+      "Speed": 196,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true
+    },
+    "American 25 49": {
+      "Callsign": "AAL2549",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Awed": "AUUDD",
+        "Charlotte Douglas": "KCLT",
+        "Emers": "EMERS",
+        "Jhunt": "JHUNT",
+        "Nella": "NELLA",
+        "Rudkey": "RUDKY",
+        "Woven": "WOVEN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one eight": "18",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one eight": "18",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Cavey": "CAVVI",
+          "Eagle": "EGUUL",
+          "Gilge": "GILGE",
+          "Quewed": "QUWED",
+          "Ready": "READY",
+          "Snack": "SNAKK",
+          "Tummy": "TUMIE"
+        },
+        "I9L": {
+          "Fersa": "FERSA",
+          "Haggle": "HAGUL",
+          "Jedko": "JEDKO",
+          "Lerdy": "LERDY",
+          "Ozeji": "OZEJI",
+          "Silo": "CYLOW",
+          "Tommy": "TOMME"
+        },
+        "I9R": {
+          "Awed": "AUUDD",
+          "Emers": "EMERS",
+          "Jhunt": "JHUNT",
+          "Nella": "NELLA",
+          "Rudkey": "RUDKY",
+          "Woven": "WOVEN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "DepartureAirport": "KAUS",
+      "STAR": "JONZE8",
+      "Route": [
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "RUDKY",
+            "Location": "N035.33.01.686,W080.59.43.877",
+            "IAF": true
+          },
+          {
+            "Fix": "NELLA",
+            "Location": "N035.29.52.597,W080.59.27.480"
+          },
+          {
+            "Fix": "WOVEN",
+            "Location": "N035.26.43.509,W080.59.11.083",
+            "IF": true
+          },
+          {
+            "Fix": "EMERS",
+            "Location": "N035.23.34.421,W080.58.54.741"
+          },
+          {
+            "Fix": "JHUNT",
+            "Location": "N035.20.25.744,W080.58.38.453"
+          },
+          {
+            "Fix": "AUUDD",
+            "Location": "N035.18.32.379,W080.58.28.676",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.25.32.537,W081.05.18.191",
+      "Altitude": 5070,
+      "Heading": 358,
+      "Speed": 197,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true
+    },
+    "American 28 66": {
+      "Callsign": "AAL2866",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Awed": "AUUDD",
+        "Charlotte Douglas": "KCLT",
+        "Emers": "EMERS",
+        "Jhunt": "JHUNT",
+        "Nella": "NELLA",
+        "Rudkey": "RUDKY",
+        "Woven": "WOVEN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one eight": "18",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one eight": "18",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Cavey": "CAVVI",
+          "Eagle": "EGUUL",
+          "Gilge": "GILGE",
+          "Quewed": "QUWED",
+          "Ready": "READY",
+          "Snack": "SNAKK",
+          "Tummy": "TUMIE"
+        },
+        "I9L": {
+          "Fersa": "FERSA",
+          "Haggle": "HAGUL",
+          "Jedko": "JEDKO",
+          "Lerdy": "LERDY",
+          "Ozeji": "OZEJI",
+          "Silo": "CYLOW",
+          "Tommy": "TOMME"
+        },
+        "I9R": {
+          "Awed": "AUUDD",
+          "Emers": "EMERS",
+          "Jhunt": "JHUNT",
+          "Nella": "NELLA",
+          "Rudkey": "RUDKY",
+          "Woven": "WOVEN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "DepartureAirport": "KDFW",
+      "STAR": "JONZE8",
+      "Route": [
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "RUDKY",
+            "Location": "N035.33.01.686,W080.59.43.877",
+            "IAF": true
+          },
+          {
+            "Fix": "NELLA",
+            "Location": "N035.29.52.597,W080.59.27.480"
+          },
+          {
+            "Fix": "WOVEN",
+            "Location": "N035.26.43.509,W080.59.11.083",
+            "IF": true
+          },
+          {
+            "Fix": "EMERS",
+            "Location": "N035.23.34.421,W080.58.54.741"
+          },
+          {
+            "Fix": "JHUNT",
+            "Location": "N035.20.25.744,W080.58.38.453"
+          },
+          {
+            "Fix": "AUUDD",
+            "Location": "N035.18.32.379,W080.58.28.676",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.21.53.085,W081.04.55.532",
+      "Altitude": 7513,
+      "Heading": 358,
+      "Speed": 217,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true
+    },
+    "Endeavor 50 68": {
+      "Callsign": "EDV5068",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Awed": "AUUDD",
+        "Charlotte Douglas": "KCLT",
+        "Emers": "EMERS",
+        "Jhunt": "JHUNT",
+        "Jorden": "JRDEN",
+        "Nella": "NELLA",
+        "Rudkey": "RUDKY",
+        "Woven": "WOVEN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one eight": "18",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one eight": "18",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Cavey": "CAVVI",
+          "Eagle": "EGUUL",
+          "Gilge": "GILGE",
+          "Quewed": "QUWED",
+          "Ready": "READY",
+          "Snack": "SNAKK",
+          "Tummy": "TUMIE"
+        },
+        "I9L": {
+          "Fersa": "FERSA",
+          "Haggle": "HAGUL",
+          "Jedko": "JEDKO",
+          "Lerdy": "LERDY",
+          "Ozeji": "OZEJI",
+          "Silo": "CYLOW",
+          "Tommy": "TOMME"
+        },
+        "I9R": {
+          "Awed": "AUUDD",
+          "Emers": "EMERS",
+          "Jhunt": "JHUNT",
+          "Nella": "NELLA",
+          "Rudkey": "RUDKY",
+          "Woven": "WOVEN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "DepartureAirport": "KLGA",
+      "STAR": "JONZE8",
+      "Route": [
+        "JRDEN",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JRDEN",
+          "Location": "N035.20.45.780,W081.04.48.308"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "RUDKY",
+            "Location": "N035.33.01.686,W080.59.43.877",
+            "IAF": true
+          },
+          {
+            "Fix": "NELLA",
+            "Location": "N035.29.52.597,W080.59.27.480"
+          },
+          {
+            "Fix": "WOVEN",
+            "Location": "N035.26.43.509,W080.59.11.083",
+            "IF": true
+          },
+          {
+            "Fix": "EMERS",
+            "Location": "N035.23.34.421,W080.58.54.741"
+          },
+          {
+            "Fix": "JHUNT",
+            "Location": "N035.20.25.744,W080.58.38.453"
+          },
+          {
+            "Fix": "AUUDD",
+            "Location": "N035.18.32.379,W080.58.28.676",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.17.15.337,W081.04.30.538",
+      "Altitude": 9713,
+      "Heading": 358,
+      "Speed": 228,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true
+    },
+    "Envoy 42 77": {
+      "Callsign": "ENY4277",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Awed": "AUUDD",
+        "Charlotte Douglas": "KCLT",
+        "Emers": "EMERS",
+        "Jhunt": "JHUNT",
+        "Woven": "WOVEN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one eight": "18",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one eight": "18",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Cavey": "CAVVI",
+          "Eagle": "EGUUL",
+          "Gilge": "GILGE",
+          "Quewed": "QUWED",
+          "Ready": "READY",
+          "Snack": "SNAKK",
+          "Tummy": "TUMIE"
+        },
+        "I9L": {
+          "Fersa": "FERSA",
+          "Haggle": "HAGUL",
+          "Jedko": "JEDKO",
+          "Lerdy": "LERDY",
+          "Ozeji": "OZEJI",
+          "Silo": "CYLOW",
+          "Tommy": "TOMME"
+        },
+        "I9R": {
+          "Awed": "AUUDD",
+          "Emers": "EMERS",
+          "Jhunt": "JHUNT",
+          "Nella": "NELLA",
+          "Rudkey": "RUDKY",
+          "Woven": "WOVEN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "DepartureAirport": "KBHM",
+      "STAR": "JONZE8",
+      "Route": [
+        "WOVEN",
+        "EMERS",
+        "JHUNT",
+        "AUUDD",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WOVEN",
+          "Location": "N035.26.43.509,W080.59.11.083"
+        },
+        {
+          "Fix": "EMERS",
+          "Location": "N035.23.34.421,W080.58.54.741"
+        },
+        {
+          "Fix": "JHUNT",
+          "Location": "N035.20.25.744,W080.58.38.453"
+        },
+        {
+          "Fix": "AUUDD",
+          "Location": "N035.18.32.379,W080.58.28.676"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "RUDKY",
+            "Location": "N035.33.01.686,W080.59.43.877",
+            "IAF": true
+          },
+          {
+            "Fix": "NELLA",
+            "Location": "N035.29.52.597,W080.59.27.480"
+          },
+          {
+            "Fix": "WOVEN",
+            "Location": "N035.26.43.509,W080.59.11.083",
+            "IF": true
+          },
+          {
+            "Fix": "EMERS",
+            "Location": "N035.23.34.421,W080.58.54.741"
+          },
+          {
+            "Fix": "JHUNT",
+            "Location": "N035.20.25.744,W080.58.38.453"
+          },
+          {
+            "Fix": "AUUDD",
+            "Location": "N035.18.32.379,W080.58.28.676",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.27.52.270,W080.59.16.246",
+      "Altitude": 5000,
+      "Heading": 188,
+      "Speed": 215,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true
+    },
+    "Piedmont 61 27": {
+      "Callsign": "PDT6127",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "E145",
+      "Fixes": {
+        "Charlotte Douglas": "KCLT",
+        "Fersa": "FERSA",
+        "Haggle": "HAGUL",
+        "Jedko": "JEDKO",
+        "Lerdy": "LERDY",
+        "Ozeji": "OZEJI",
+        "Silo": "CYLOW",
+        "Tommy": "TOMME"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one eight": "18",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one eight": "18",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Cavey": "CAVVI",
+          "Eagle": "EGUUL",
+          "Gilge": "GILGE",
+          "Quewed": "QUWED",
+          "Ready": "READY",
+          "Snack": "SNAKK",
+          "Tummy": "TUMIE"
+        },
+        "I9L": {
+          "Fersa": "FERSA",
+          "Haggle": "HAGUL",
+          "Jedko": "JEDKO",
+          "Lerdy": "LERDY",
+          "Ozeji": "OZEJI",
+          "Silo": "CYLOW",
+          "Tommy": "TOMME"
+        },
+        "I9R": {
+          "Awed": "AUUDD",
+          "Emers": "EMERS",
+          "Jhunt": "JHUNT",
+          "Nella": "NELLA",
+          "Rudkey": "RUDKY",
+          "Woven": "WOVEN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "DepartureAirport": "KFWA",
+      "STAR": "PARQR7",
+      "Route": [
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "JEDKO",
+            "Location": "N035.36.37.540,W080.59.10.534",
+            "IAF": true
+          },
+          {
+            "Fix": "LERDY",
+            "Location": "N035.33.07.756,W080.58.52.379"
+          },
+          {
+            "Fix": "FERSA",
+            "Location": "N035.29.58.942,W080.58.36.009"
+          },
+          {
+            "Fix": "TOMME",
+            "Location": "N035.26.50.719,W080.58.19.722",
+            "IF": true
+          },
+          {
+            "Fix": "HAGUL",
+            "Location": "N035.23.41.905,W080.58.03.407"
+          },
+          {
+            "Fix": "OZEJI",
+            "Location": "N035.20.33.682,W080.57.47.147"
+          },
+          {
+            "Fix": "CYLOW",
+            "Location": "N035.18.40.303,W080.57.37.397",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.39.42.069,W081.01.01.962",
+      "Altitude": 8000,
+      "Heading": 119,
+      "Speed": 222,
+      "AssignedHeading": 160,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"american fifteen seventy six fly heading one six zero maintain five thousand until established cleared ias runway one nine right approach\"",
+    "[local-stt] tokens: [american fifteen seventy six fly heading one six zero maintain five thousand until established cleared ias runway one nine right approach]",
+    "[local-stt]   [4,9) \"fly heading {heading}\" -\u003e [H160] (evidence 12.05)",
+    "[local-stt]   [9,14) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A50] (evidence 18.50)",
+    "[local-stt]   [14,21) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI9R] (evidence 15.89)",
+    "[local-stt] callsign AAL1576 [0,4): evidence 16.20 (name 1.00, ident 1.00), instructions 40.44 [H160 A50 CI9R]",
+    "[local-stt] === DecodeTranscript END: \"AAL1576 H160 A50 CI9R\" (time=12.202916ms) ==="
+  ],
+  "report": "2026-12-05/033719.221-1307"
+}

@@ -1,0 +1,562 @@
+{
+  "time": "2026-11-29T18:01:51.825636102Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ZJ6S7P5ADLNFF2N4U5EM7B66RZ",
+  "transcript": "execjet six six eight cleared pattern",
+  "retry_transcript": "execjet six six eight cleared direct pattern",
+  "whisper_duration_ms": 152.209,
+  "audio_duration_ms": 1992,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EJA668",
+  "command": "DPTW",
+  "stt_aircraft": {
+    "American 23 54": {
+      "Callsign": "AAL2354",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Chapman": "CHPMN",
+        "Enzew": "ENZEW",
+        "Jalto": "JALTO",
+        "Martin": "MRTIN",
+        "McCord": "MKORD",
+        "Menge": "MENGE",
+        "Peaceout": "PSOUT",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KTPA",
+      "STAR": "PAATS4",
+      "Route": [
+        "CHPMN",
+        "PSOUT",
+        "MKORD",
+        "KPHL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CHPMN",
+          "Location": "N039.43.46.528,W075.04.57.015"
+        },
+        {
+          "Fix": "PSOUT",
+          "Location": "N039.50.06.134,W074.55.57.147"
+        },
+        {
+          "Fix": "MKORD",
+          "Location": "N039.50.52.688,W074.52.11.405"
+        },
+        {
+          "Fix": "KPHL",
+          "Location": "N039.52.19.494,W075.14.26.381"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ENZEW",
+            "Location": "N039.56.40.982,W074.52.02.149",
+            "IAF": true
+          },
+          {
+            "Fix": "MRTIN",
+            "Location": "N039.55.21.647,W074.59.00.097",
+            "IF": true
+          },
+          {
+            "Fix": "JALTO",
+            "Location": "N039.54.04.921,W075.05.28.546",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MENGE",
+            "Location": "N040.00.24.993,W074.57.50.800",
+            "IAF": true
+          },
+          {
+            "Fix": "MRTIN",
+            "Location": "N039.55.21.647,W074.59.00.097",
+            "IF": true
+          },
+          {
+            "Fix": "JALTO",
+            "Location": "N039.54.04.921,W075.05.28.546",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.33.03.622,W075.14.06.112",
+      "Altitude": 5276,
+      "Heading": 43,
+      "Speed": 316,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "American 32 38": {
+      "Callsign": "AAL3238",
+      "LastAddressed": true,
+      "AircraftType": "A321",
+      "Fixes": {
+        "Chapman": "CHPMN",
+        "Enzew": "ENZEW",
+        "Jalto": "JALTO",
+        "Martin": "MRTIN",
+        "McCord": "MKORD",
+        "Menge": "MENGE",
+        "Peaceout": "PSOUT",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "R-roll": "RROLL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KDFW",
+      "STAR": "PAATS4",
+      "Route": [
+        "RROLL",
+        "CHPMN",
+        "PSOUT",
+        "MKORD",
+        "KPHL"
+      ],
+      "Altitude": 8686,
+      "Heading": 84,
+      "Speed": 322,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "ExecJet six 68": {
+      "Callsign": "EJA668",
+      "AircraftType": "C68A",
+      "Fixes": {
+        "PHILIPSBURG": "PSB",
+        "POTTSTOWN": "PTW",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "RAVINE": "RAV",
+        "Sara": "SARAA"
+      },
+      "DepartureAirport": "KPHL",
+      "SID": "PHL4",
+      "Route": [
+        "PTW",
+        "SARAA",
+        "RAV",
+        "PSB",
+        "WOZEE",
+        "CYYZ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PTW",
+          "Location": "N040.13.20.038,W075.33.36.897"
+        },
+        {
+          "Fix": "SARAA",
+          "Location": "N040.26.21.578,W075.53.16.279"
+        },
+        {
+          "Fix": "RAV",
+          "Location": "N040.33.12.219,W076.35.57.769"
+        },
+        {
+          "Fix": "PSB",
+          "Location": "N040.54.58.535,W077.59.33.770"
+        },
+        {
+          "Fix": "WOZEE",
+          "Location": "N042.56.01.651,W078.44.19.625"
+        },
+        {
+          "Fix": "CYYZ",
+          "Location": "N043.40.33.361,W079.37.45.902"
+        }
+      ],
+      "Position": "N039.51.13.548,W075.21.23.972",
+      "HeadingLeg": true,
+      "Altitude": 4297,
+      "Heading": 265,
+      "Speed": 187,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Piedmont 59 99": {
+      "Callsign": "PDT5999",
+      "AircraftType": "E145",
+      "Fixes": {
+        "Bojid": "BOJID",
+        "Enzew": "ENZEW",
+        "Eyrie": "EYRIE",
+        "Ferus": "FERUS",
+        "Hifal": "HIFAL",
+        "Jalto": "JALTO",
+        "Martin": "MRTIN",
+        "Menge": "MENGE",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "School": "SCOOL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KCVG",
+      "STAR": "BOJID4",
+      "Route": [
+        "SCOOL",
+        "BOJID",
+        "HIFAL",
+        "EYRIE",
+        "FERUS",
+        "KPHL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SCOOL",
+          "Location": "N040.03.59.927,W075.25.10.537"
+        },
+        {
+          "Fix": "BOJID",
+          "Location": "N040.03.20.871,W075.12.16.248"
+        },
+        {
+          "Fix": "HIFAL",
+          "Location": "N039.58.19.200,W075.10.28.555"
+        },
+        {
+          "Fix": "EYRIE",
+          "Location": "N039.59.29.046,W075.05.01.327"
+        },
+        {
+          "Fix": "FERUS",
+          "Location": "N040.02.55.300,W074.49.26.226"
+        },
+        {
+          "Fix": "KPHL",
+          "Location": "N039.52.19.494,W075.14.26.381"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ENZEW",
+            "Location": "N039.56.40.982,W074.52.02.149",
+            "IAF": true
+          },
+          {
+            "Fix": "MRTIN",
+            "Location": "N039.55.21.647,W074.59.00.097",
+            "IF": true
+          },
+          {
+            "Fix": "JALTO",
+            "Location": "N039.54.04.921,W075.05.28.546",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MENGE",
+            "Location": "N040.00.24.993,W074.57.50.800",
+            "IAF": true
+          },
+          {
+            "Fix": "MRTIN",
+            "Location": "N039.55.21.647,W074.59.00.097",
+            "IF": true
+          },
+          {
+            "Fix": "JALTO",
+            "Location": "N039.54.04.921,W075.05.28.546",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.04.47.265,W075.41.51.364",
+      "Altitude": 8000,
+      "Heading": 112,
+      "Speed": 315,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "Southwest 24 96": {
+      "Callsign": "SWA2496",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Carpler": "CRPLR",
+        "Haydo": "HAYDO",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "Teebee": "TEBEE",
+        "Tripod": "TRPOD",
+        "WOODSTOWN": "OOD"
+      },
+      "DepartureAirport": "KPHL",
+      "SID": "PHL4",
+      "Route": [
+        "OOD",
+        "TEBEE",
+        "HAYDO",
+        "TRPOD",
+        "CRPLR",
+        "MOXXY",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OOD",
+          "Location": "N039.38.09.880,W075.18.10.997"
+        },
+        {
+          "Fix": "TEBEE",
+          "Location": "N039.30.13.966,W075.19.37.185"
+        },
+        {
+          "Fix": "HAYDO",
+          "Location": "N039.12.23.417,W075.22.50.214"
+        },
+        {
+          "Fix": "TRPOD",
+          "Location": "N038.20.20.320,W075.32.01.838"
+        },
+        {
+          "Fix": "CRPLR",
+          "Location": "N037.36.23.999,W076.09.57.683"
+        },
+        {
+          "Fix": "MOXXY",
+          "Location": "N036.02.46.621,W077.19.31.719"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "Position": "N039.44.47.187,W075.19.26.912",
+      "Altitude": 7351,
+      "Heading": 192,
+      "Speed": 247,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Twilight four 68": {
+      "Callsign": "TWY468",
+      "AircraftType": "GL5T",
+      "Fixes": {
+        "Flirt": "FLIRT",
+        "Graham": "GRAHM",
+        "Kippy": "KIPPI",
+        "Larry": "LARRI",
+        "Pensy": "PENSY",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "Vince": "VINSE",
+        "beets": "BEETS"
+      },
+      "DepartureAirport": "KPHL",
+      "SID": "PHL4",
+      "Route": [
+        "PENSY",
+        "FLIRT",
+        "KIPPI",
+        "LARRI",
+        "BEETS",
+        "GRAHM",
+        "VINSE",
+        "LEJOY",
+        "AIR",
+        "KSTL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PENSY",
+          "Location": "N039.54.25.960,W076.10.57.119"
+        },
+        {
+          "Fix": "FLIRT",
+          "Location": "N039.55.43.510,W076.42.15.287"
+        },
+        {
+          "Fix": "KIPPI",
+          "Location": "N039.56.37.947,W077.06.17.023"
+        },
+        {
+          "Fix": "LARRI",
+          "Location": "N039.57.02.337,W077.17.54.133"
+        },
+        {
+          "Fix": "BEETS",
+          "Location": "N039.57.20.574,W077.26.59.549"
+        },
+        {
+          "Fix": "GRAHM",
+          "Location": "N039.58.06.579,W077.52.04.072"
+        },
+        {
+          "Fix": "VINSE",
+          "Location": "N039.58.16.206,W077.57.21.192"
+        },
+        {
+          "Fix": "LEJOY",
+          "Location": "N040.00.12.222,W079.24.53.618"
+        },
+        {
+          "Fix": "AIR",
+          "Location": "N040.01.01.289,W080.49.02.028"
+        },
+        {
+          "Fix": "KSTL",
+          "Location": "N038.44.55.317,W090.22.12.092"
+        }
+      ],
+      "Position": "N039.54.56.282,W075.47.37.104",
+      "Altitude": 10000,
+      "Heading": 272,
+      "Speed": 242,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "november seven one two hotel kebeck": {
+      "Callsign": "N712HQ",
+      "Fixes": {
+        "Trenton Mercer": "KTTN",
+        "Wilmington": "KILG"
+      },
+      "DepartureAirport": "KILG",
+      "Altitude": 2242,
+      "Heading": 87,
+      "Speed": 228,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1N"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"ExecJet Six 68 cleared to accept Poxtrot\"",
+    "[local-stt] tokens: [execjet six 68 cleared to accept poxtrot]",
+    "[local-stt]   [3,7) \"cleared [to] [at] {expected_fix}\" -\u003e [DPTW] (evidence 3.61)",
+    "[local-stt] callsign EJA668 [0,3): evidence 12.00 (name 1.00, ident 1.00), instructions 1.61 [DPTW]",
+    "[local-stt] === DecodeTranscript END: \"EJA668 DPTW\" (time=2.6082ms) ==="
+  ],
+  "report": "2026-11-29/180151.825-1533"
+}

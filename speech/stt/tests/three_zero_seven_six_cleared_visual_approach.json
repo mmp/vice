@@ -1,0 +1,129 @@
+{
+  "time": "2026-11-30T14:47:25.226547159Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "IDYREMMLUUCVOWQIHXOEDRHZVQ",
+  "transcript": "three zero seven six cleared visual approach",
+  "retry_transcript": "three zero seven six cleared for dual approach",
+  "whisper_duration_ms": 205.546,
+  "audio_duration_ms": 4424,
+  "processor": "GPU: NVIDIA GeForce RTX 4060 Ti (7949MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "DAL3076",
+  "command": "CVA",
+  "stt_aircraft": {
+    "Delta 30 76": {
+      "Callsign": "DAL3076",
+      "LastAddressed": true,
+      "AircraftType": "B739",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Hartsfield": "KATL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26R": "I6R",
+        "ILS Runway 27L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven left": "27L",
+        "visual approach runway two six right": "26R",
+        "visual runway two seven left": "27L",
+        "visual runway two six right": "26R",
+        "visual two seven left": "27L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I6R": {
+          "A jay": "AJAAY",
+          "Bamboo": "BAMBU",
+          "Hainz": "HAINZ",
+          "Zelow": "ZELOW"
+        },
+        "I7L": {
+          "Depot": "DEPOT",
+          "Grumpy": "GRMPI",
+          "Romm": "ROMMM",
+          "Sejay": "SEJAY",
+          "Slava": "SLVAA"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 26R",
+      "DepartureAirport": "KCVG",
+      "STAR": "GLAVN2",
+      "Route": [
+        "KATL"
+      ],
+      "Altitude": 4064,
+      "Heading": 244,
+      "Speed": 225,
+      "State": "cleared approach",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    },
+    "Delta six 86": {
+      "Callsign": "DAL686",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Depot": "DEPOT",
+        "Grumpy": "GRMPI",
+        "Hartsfield": "KATL",
+        "Hit": "HITTT",
+        "Romm": "ROMMM",
+        "Sejay": "SEJAY",
+        "Slava": "SLVAA",
+        "Yuri": "YURII"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26R": "I6R",
+        "ILS Runway 27L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven left": "27L",
+        "visual approach runway two six right": "26R",
+        "visual runway two seven left": "27L",
+        "visual runway two six right": "26R",
+        "visual two seven left": "27L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I6R": {
+          "A jay": "AJAAY",
+          "Bamboo": "BAMBU",
+          "Hainz": "HAINZ",
+          "Zelow": "ZELOW"
+        },
+        "I7L": {
+          "Depot": "DEPOT",
+          "Grumpy": "GRMPI",
+          "Romm": "ROMMM",
+          "Sejay": "SEJAY",
+          "Slava": "SLVAA"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 27L",
+      "DepartureAirport": "KSAV",
+      "STAR": "HOBTT3",
+      "Route": [
+        "HITTT",
+        "YURII",
+        "KATL"
+      ],
+      "Altitude": 6000,
+      "Heading": 94,
+      "Speed": 236,
+      "State": "arrival",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Three Zero Seven Six cleared visual approach\"",
+    "[local-stt] tokens: [three zero seven six cleared visual approach]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt] callsign DAL3076 [0,4): evidence 10.55 (name 0.00, ident 1.00), instructions 2.10 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=2.5133ms) ==="
+  ],
+  "report": "2026-11-30/144725.226-4508"
+}

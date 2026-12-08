@@ -1,0 +1,726 @@
+{
+  "time": "2026-11-29T20:25:33.084736323Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "5M2MM4ZPTIDBOWCRTXBS64IUA2",
+  "transcript": "eja nine one sixty five cleared straight in i al s two three right approach",
+  "retry_transcript": "eight nine one sixty five cleared straight in ILS two three right approach",
+  "whisper_duration_ms": 408.869,
+  "audio_duration_ms": 4424,
+  "processor": "GPU: NVIDIA GeForce GTX 1050 (4218MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAY9165",
+  "command": "CSII3R",
+  "stt_aircraft": {
+    "Allegiant 91 65": {
+      "Callsign": "AAY9165",
+      "LastAddressed": true,
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Busby": "BUZBY",
+        "Hi gar": "HIGAR",
+        "Knee-land": "NEYLN",
+        "McGhee Tyson": "KTYS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Runway 23L": "R3L",
+        "RNAV Runway 23R": "R3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP"
+        },
+        "I3R": {
+          "Busby": "BUZBY",
+          "Hi gar": "HIGAR",
+          "Knee-land": "NEYLN"
+        },
+        "R3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP",
+          "Zekef": "XEKEF"
+        },
+        "R3R": {
+          "Awoki": "AWOKI",
+          "Knee-land": "NEYLN",
+          "Zivzu": "XIVZU"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23R",
+      "DepartureAirport": "KPIE",
+      "Route": [
+        "NEYLN",
+        "HIGAR",
+        "BUZBY",
+        "KTYS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "NEYLN",
+          "Location": "N035.57.17.278,W083.49.17.272"
+        },
+        {
+          "Fix": "HIGAR",
+          "Location": "N035.53.59.717,W083.53.19.163"
+        },
+        {
+          "Fix": "BUZBY",
+          "Location": "N035.52.16.212,W083.55.25.836"
+        },
+        {
+          "Fix": "KTYS",
+          "Location": "N035.48.39.932,W083.59.38.631"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NEYLN",
+            "Location": "N035.57.17.278,W083.49.17.272",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HIGAR",
+            "Location": "N035.53.59.717,W083.53.19.163"
+          },
+          {
+            "Fix": "BUZBY",
+            "Location": "N035.52.16.212,W083.55.25.836",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.58.29.843,W083.38.58.714",
+      "Altitude": 4100,
+      "Heading": 294,
+      "Speed": 257,
+      "State": "cleared approach",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Endeavor 89 67": {
+      "Callsign": "EDV8967",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Ghats": "GHATS",
+        "McGhee Tyson": "KTYS",
+        "Ryans": "RYANS",
+        "VOLUNTEER": "VXV"
+      },
+      "DepartureAirport": "KTYS",
+      "SID": "TYS7",
+      "Route": [
+        "VXV",
+        "GHATS",
+        "RYANS",
+        "IIU",
+        "KURTZ",
+        "MACES",
+        "TORIO",
+        "BVT",
+        "FATOX",
+        "CADIZ",
+        "OBK",
+        "BAE",
+        "BGOSH",
+        "SHEAY",
+        "KMSP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "VXV",
+          "Location": "N035.54.17.418,W083.53.40.971"
+        },
+        {
+          "Fix": "GHATS",
+          "Location": "N036.48.06.753,W084.34.02.440"
+        },
+        {
+          "Fix": "RYANS",
+          "Location": "N037.23.16.664,W085.01.01.166"
+        },
+        {
+          "Fix": "IIU",
+          "Location": "N038.06.12.463,W085.34.38.778"
+        },
+        {
+          "Fix": "KURTZ",
+          "Location": "N038.58.19.887,W086.05.33.544"
+        },
+        {
+          "Fix": "MACES",
+          "Location": "N040.00.13.252,W086.43.22.633"
+        },
+        {
+          "Fix": "TORIO",
+          "Location": "N040.14.56.704,W086.52.33.735"
+        },
+        {
+          "Fix": "BVT",
+          "Location": "N040.33.22.217,W087.04.09.746"
+        },
+        {
+          "Fix": "FATOX",
+          "Location": "N040.48.04.336,W087.11.45.487"
+        },
+        {
+          "Fix": "CADIZ",
+          "Location": "N041.10.04.000,W087.23.15.758"
+        },
+        {
+          "Fix": "OBK",
+          "Location": "N042.13.16.961,W087.57.06.004"
+        },
+        {
+          "Fix": "BAE",
+          "Location": "N043.07.00.666,W088.17.03.651"
+        },
+        {
+          "Fix": "BGOSH",
+          "Location": "N044.15.43.368,W089.26.02.969"
+        },
+        {
+          "Fix": "SHEAY",
+          "Location": "N044.53.23.434,W090.04.41.414"
+        },
+        {
+          "Fix": "KMSP",
+          "Location": "N044.52.55.090,W093.13.18.403"
+        }
+      ],
+      "Position": "N035.48.16.751,W084.01.30.472",
+      "Altitude": 9276,
+      "Heading": 50,
+      "Speed": 325,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Endeavor 99 20": {
+      "Callsign": "EDV9920",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "McGhee Tyson": "KTYS",
+        "Sitter": "SITTR"
+      },
+      "DepartureAirport": "KTYS",
+      "SID": "TYS7",
+      "Route": [
+        "SITTR",
+        "ASBUR",
+        "DENNY",
+        "MAULS",
+        "GVE",
+        "KLGA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SITTR",
+          "Location": "N037.46.49.135,W081.07.23.710"
+        },
+        {
+          "Fix": "ASBUR",
+          "Location": "N037.49.24.399,W080.27.51.432"
+        },
+        {
+          "Fix": "DENNY",
+          "Location": "N037.52.00.144,W079.44.13.747"
+        },
+        {
+          "Fix": "MAULS",
+          "Location": "N037.52.49.349,W079.19.49.187"
+        },
+        {
+          "Fix": "GVE",
+          "Location": "N038.00.48.957,W078.09.10.909"
+        },
+        {
+          "Fix": "KLGA",
+          "Location": "N040.46.38.066,W073.52.21.375"
+        }
+      ],
+      "Position": "N035.43.11.043,W084.01.11.054",
+      "HeadingLeg": true,
+      "Altitude": 4203,
+      "Heading": 200,
+      "Speed": 208,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Flexjet 98": {
+      "Callsign": "LXJ98",
+      "AircraftType": "LJ40",
+      "Fixes": {
+        "Busby": "BUZBY",
+        "Hi gar": "HIGAR",
+        "Knee-land": "NEYLN",
+        "McGhee Tyson": "KTYS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Runway 23L": "R3L",
+        "RNAV Runway 23R": "R3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP"
+        },
+        "I3R": {
+          "Busby": "BUZBY",
+          "Hi gar": "HIGAR",
+          "Knee-land": "NEYLN"
+        },
+        "R3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP",
+          "Zekef": "XEKEF"
+        },
+        "R3R": {
+          "Awoki": "AWOKI",
+          "Knee-land": "NEYLN",
+          "Zivzu": "XIVZU"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23R",
+      "DepartureAirport": "KBOS",
+      "Route": [
+        "NEYLN",
+        "HIGAR",
+        "BUZBY",
+        "KTYS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "NEYLN",
+          "Location": "N035.57.17.278,W083.49.17.272"
+        },
+        {
+          "Fix": "HIGAR",
+          "Location": "N035.53.59.717,W083.53.19.163"
+        },
+        {
+          "Fix": "BUZBY",
+          "Location": "N035.52.16.212,W083.55.25.836"
+        },
+        {
+          "Fix": "KTYS",
+          "Location": "N035.48.39.932,W083.59.38.631"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NEYLN",
+            "Location": "N035.57.17.278,W083.49.17.272",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HIGAR",
+            "Location": "N035.53.59.717,W083.53.19.163"
+          },
+          {
+            "Fix": "BUZBY",
+            "Location": "N035.52.16.212,W083.55.25.836",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.58.47.998,W083.24.03.740",
+      "Altitude": 5000,
+      "Heading": 267,
+      "Speed": 172,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "SkyWest 86 66": {
+      "Callsign": "SKW8666",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Busby": "BUZBY",
+        "Hi gar": "HIGAR",
+        "Knee-land": "NEYLN",
+        "McGhee Tyson": "KTYS",
+        "VOLUNTEER": "VXV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Runway 23L": "R3L",
+        "RNAV Runway 23R": "R3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP"
+        },
+        "I3R": {
+          "Busby": "BUZBY",
+          "Hi gar": "HIGAR",
+          "Knee-land": "NEYLN"
+        },
+        "R3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP",
+          "Zekef": "XEKEF"
+        },
+        "R3R": {
+          "Awoki": "AWOKI",
+          "Knee-land": "NEYLN",
+          "Zivzu": "XIVZU"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23R",
+      "DepartureAirport": "KORD",
+      "Route": [
+        "VXV",
+        "KTYS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "VXV",
+          "Location": "N035.54.17.418,W083.53.40.971"
+        },
+        {
+          "Fix": "KTYS",
+          "Location": "N035.48.39.932,W083.59.38.631"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NEYLN",
+            "Location": "N035.57.17.278,W083.49.17.272",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HIGAR",
+            "Location": "N035.53.59.717,W083.53.19.163"
+          },
+          {
+            "Fix": "BUZBY",
+            "Location": "N035.52.16.212,W083.55.25.836",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.58.31.230,W084.14.57.445",
+      "Altitude": 5351,
+      "Heading": 115,
+      "Speed": 247,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "embraer phenom three hundred niner four": {
+      "Callsign": "N94/T",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Busby": "BUZBY",
+        "Hi gar": "HIGAR",
+        "Knee-land": "NEYLN",
+        "McGhee Tyson": "KTYS",
+        "Talla": "TALLA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Runway 23L": "R3L",
+        "RNAV Runway 23R": "R3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP"
+        },
+        "I3R": {
+          "Busby": "BUZBY",
+          "Hi gar": "HIGAR",
+          "Knee-land": "NEYLN"
+        },
+        "R3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP",
+          "Zekef": "XEKEF"
+        },
+        "R3R": {
+          "Awoki": "AWOKI",
+          "Knee-land": "NEYLN",
+          "Zivzu": "XIVZU"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23R",
+      "DepartureAirport": "KJAX",
+      "Route": [
+        "TALLA",
+        "KTYS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TALLA",
+          "Location": "N035.41.27.194,W083.58.31.642"
+        },
+        {
+          "Fix": "KTYS",
+          "Location": "N035.48.39.932,W083.59.38.631"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NEYLN",
+            "Location": "N035.57.17.278,W083.49.17.272",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HIGAR",
+            "Location": "N035.53.59.717,W083.53.19.163"
+          },
+          {
+            "Fix": "BUZBY",
+            "Location": "N035.52.16.212,W083.55.25.836",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.24.45.887,W084.14.36.489",
+      "Altitude": 8000,
+      "Heading": 40,
+      "Speed": 315,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1
+    },
+    "november niner four": {
+      "Callsign": "N94",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Busby": "BUZBY",
+        "Hi gar": "HIGAR",
+        "Knee-land": "NEYLN",
+        "McGhee Tyson": "KTYS",
+        "Talla": "TALLA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Runway 23L": "R3L",
+        "RNAV Runway 23R": "R3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP"
+        },
+        "I3R": {
+          "Busby": "BUZBY",
+          "Hi gar": "HIGAR",
+          "Knee-land": "NEYLN"
+        },
+        "R3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP",
+          "Zekef": "XEKEF"
+        },
+        "R3R": {
+          "Awoki": "AWOKI",
+          "Knee-land": "NEYLN",
+          "Zivzu": "XIVZU"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23R",
+      "DepartureAirport": "KJAX",
+      "Route": [
+        "TALLA",
+        "KTYS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TALLA",
+          "Location": "N035.41.27.194,W083.58.31.642"
+        },
+        {
+          "Fix": "KTYS",
+          "Location": "N035.48.39.932,W083.59.38.631"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NEYLN",
+            "Location": "N035.57.17.278,W083.49.17.272",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HIGAR",
+            "Location": "N035.53.59.717,W083.53.19.163"
+          },
+          {
+            "Fix": "BUZBY",
+            "Location": "N035.52.16.212,W083.55.25.836",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.24.45.887,W084.14.36.489",
+      "Altitude": 8000,
+      "Heading": 40,
+      "Speed": 315,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "phenom three hundred niner four": {
+      "Callsign": "N94/T",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Busby": "BUZBY",
+        "Hi gar": "HIGAR",
+        "Knee-land": "NEYLN",
+        "McGhee Tyson": "KTYS",
+        "Talla": "TALLA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23L": "I3L",
+        "ILS Runway 23R": "I3R",
+        "RNAV Runway 23L": "R3L",
+        "RNAV Runway 23R": "R3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three left": "23L",
+        "visual approach runway two three right": "23R",
+        "visual runway two three left": "23L",
+        "visual runway two three right": "23R",
+        "visual two three left": "23L",
+        "visual two three right": "23R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP"
+        },
+        "I3R": {
+          "Busby": "BUZBY",
+          "Hi gar": "HIGAR",
+          "Knee-land": "NEYLN"
+        },
+        "R3L": {
+          "Good Ole": "GOODL",
+          "Rocky Top": "RKYTP",
+          "Zekef": "XEKEF"
+        },
+        "R3R": {
+          "Awoki": "AWOKI",
+          "Knee-land": "NEYLN",
+          "Zivzu": "XIVZU"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23R",
+      "DepartureAirport": "KJAX",
+      "Route": [
+        "TALLA",
+        "KTYS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TALLA",
+          "Location": "N035.41.27.194,W083.58.31.642"
+        },
+        {
+          "Fix": "KTYS",
+          "Location": "N035.48.39.932,W083.59.38.631"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NEYLN",
+            "Location": "N035.57.17.278,W083.49.17.272",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HIGAR",
+            "Location": "N035.53.59.717,W083.53.19.163"
+          },
+          {
+            "Fix": "BUZBY",
+            "Location": "N035.52.16.212,W083.55.25.836",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.24.45.887,W084.14.36.489",
+      "Altitude": 8000,
+      "Heading": 40,
+      "Speed": 315,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Legion 91 65 cleared straight in ah L S two three right approach\"",
+    "[local-stt] tokens: [legion 91 65 cleared straight in ah l s two three right approach]",
+    "[local-stt]   [3,13) \"cleared|clear [for] [the] straight [in] [approach] [for] [the] {approach} [approach]\" -\u003e [CSII3R] (evidence 19.64)",
+    "[local-stt] callsign AAY9165 [0,3): evidence 10.41 (name 0.81, ident 1.00), instructions 17.64 [CSII3R]",
+    "[local-stt] === DecodeTranscript END: \"AAY9165 CSII3R\" (time=7.45ms) ==="
+  ],
+  "report": "2026-11-29/202533.084-1857"
+}

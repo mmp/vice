@@ -1,0 +1,360 @@
+{
+  "time": "2026-11-21T00:06:16.359922504Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "WQ23ITOPLN7U2ML7VYE6RDS3NJ",
+  "transcript": "Brick Rady Five Fifty One depart proud heading zero five zero",
+  "retry_transcript": "Brick Radar forty five fifty one depart proud heading zero five zero",
+  "whisper_duration_ms": 187.918,
+  "audio_duration_ms": 4168,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "RPA4551",
+  "command": "DPROUD/H050",
+  "stt_aircraft": {
+    "Brickyard 45 51": {
+      "Callsign": "RPA4551",
+      "LastAddressed": true,
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Grecko": "GREKO",
+        "LaGuardia": "KLGA",
+        "Proud": "PROUD",
+        "Yoman": "YOMAN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22": "I22",
+        "RNAV X Runway 22": "RX2",
+        "RNAV Y Runway 22": "RY2",
+        "RNAV Z Runway 22": "RZ2"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "I22": {
+          "Grecko": "GREKO",
+          "Yoman": "YOMAN"
+        },
+        "RX2": {
+          "Da-zoo": "DAZOO",
+          "Dans": "DANPS",
+          "Donny B": "DONYB",
+          "Eyrod": "EYROD",
+          "Jotre": "JOTRE",
+          "Kuz": "KUZZZ"
+        },
+        "RY2": {
+          "Froggy": "FROGI",
+          "Grecko": "GREKO"
+        },
+        "RZ2": {
+          "Castle": "CASLE",
+          "Harp": "HAARP",
+          "Kuz": "KUZZZ",
+          "Kylie": "KYLIE",
+          "Pargs": "PARGS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22",
+      "STAR": "MIP4",
+      "Route": [
+        "PROUD",
+        "KLGA"
+      ],
+      "Altitude": 5173,
+      "Heading": 44,
+      "Speed": 300,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "Brickyard 47 97": {
+      "Callsign": "RPA4797",
+      "AircraftType": "E170",
+      "Fixes": {
+        "Apple": "APPLE",
+        "Dreams": "DREMS",
+        "Grecko": "GREKO",
+        "LaGuardia": "KLGA",
+        "Proud": "PROUD",
+        "Yoman": "YOMAN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22": "I22",
+        "RNAV X Runway 22": "RX2",
+        "RNAV Y Runway 22": "RY2",
+        "RNAV Z Runway 22": "RZ2"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "I22": {
+          "Grecko": "GREKO",
+          "Yoman": "YOMAN"
+        },
+        "RX2": {
+          "Da-zoo": "DAZOO",
+          "Dans": "DANPS",
+          "Donny B": "DONYB",
+          "Eyrod": "EYROD",
+          "Jotre": "JOTRE",
+          "Kuz": "KUZZZ"
+        },
+        "RY2": {
+          "Froggy": "FROGI",
+          "Grecko": "GREKO"
+        },
+        "RZ2": {
+          "Castle": "CASLE",
+          "Harp": "HAARP",
+          "Kuz": "KUZZZ",
+          "Kylie": "KYLIE",
+          "Pargs": "PARGS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22",
+      "STAR": "MIP4",
+      "Route": [
+        "DREMS",
+        "APPLE",
+        "PROUD",
+        "KLGA"
+      ],
+      "Altitude": 10000,
+      "Heading": 137,
+      "Speed": 286,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "Delta 14 87": {
+      "Callsign": "DAL1487",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Apple": "APPLE",
+        "Dreams": "DREMS",
+        "Grecko": "GREKO",
+        "Harlem": "HARLM",
+        "LaGuardia": "KLGA",
+        "Proud": "PROUD",
+        "Yoman": "YOMAN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22": "I22",
+        "RNAV X Runway 22": "RX2",
+        "RNAV Y Runway 22": "RY2",
+        "RNAV Z Runway 22": "RZ2"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "I22": {
+          "Grecko": "GREKO",
+          "Yoman": "YOMAN"
+        },
+        "RX2": {
+          "Da-zoo": "DAZOO",
+          "Dans": "DANPS",
+          "Donny B": "DONYB",
+          "Eyrod": "EYROD",
+          "Jotre": "JOTRE",
+          "Kuz": "KUZZZ"
+        },
+        "RY2": {
+          "Froggy": "FROGI",
+          "Grecko": "GREKO"
+        },
+        "RZ2": {
+          "Castle": "CASLE",
+          "Harp": "HAARP",
+          "Kuz": "KUZZZ",
+          "Kylie": "KYLIE",
+          "Pargs": "PARGS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22",
+      "STAR": "MIP4",
+      "Route": [
+        "HARLM",
+        "DREMS",
+        "APPLE",
+        "PROUD",
+        "KLGA"
+      ],
+      "Altitude": 10000,
+      "Heading": 136,
+      "Speed": 286,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "Delta 15 23": {
+      "Callsign": "DAL1523",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Apple": "APPLE",
+        "Grecko": "GREKO",
+        "Jersey": "JERZY",
+        "LaGuardia": "KLGA",
+        "Minks": "MINKS",
+        "Proud": "PROUD",
+        "Renew": "RENUE",
+        "Tykes": "TYKES",
+        "Yoman": "YOMAN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22": "I22",
+        "RNAV X Runway 22": "RX2",
+        "RNAV Y Runway 22": "RY2",
+        "RNAV Z Runway 22": "RZ2"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "I22": {
+          "Grecko": "GREKO",
+          "Yoman": "YOMAN"
+        },
+        "RX2": {
+          "Da-zoo": "DAZOO",
+          "Dans": "DANPS",
+          "Donny B": "DONYB",
+          "Eyrod": "EYROD",
+          "Jotre": "JOTRE",
+          "Kuz": "KUZZZ"
+        },
+        "RY2": {
+          "Froggy": "FROGI",
+          "Grecko": "GREKO"
+        },
+        "RZ2": {
+          "Castle": "CASLE",
+          "Harp": "HAARP",
+          "Kuz": "KUZZZ",
+          "Kylie": "KYLIE",
+          "Pargs": "PARGS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22",
+      "STAR": "PROUD2",
+      "Route": [
+        "TYKES",
+        "MINKS",
+        "JERZY",
+        "RENUE",
+        "APPLE",
+        "PROUD",
+        "KLGA"
+      ],
+      "Altitude": 9000,
+      "Heading": 59,
+      "Speed": 345,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "Porter Air six zero three": {
+      "Callsign": "POE603",
+      "AircraftType": "E295",
+      "Fixes": {
+        "Crally": "CRALY",
+        "Grecko": "GREKO",
+        "Harp": "HAARP",
+        "LaGuardia": "KLGA",
+        "Vader": "VADDR",
+        "Yoman": "YOMAN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22": "I22",
+        "RNAV X Runway 22": "RX2",
+        "RNAV Y Runway 22": "RY2",
+        "RNAV Z Runway 22": "RZ2"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "I22": {
+          "Grecko": "GREKO",
+          "Yoman": "YOMAN"
+        },
+        "RX2": {
+          "Da-zoo": "DAZOO",
+          "Dans": "DANPS",
+          "Donny B": "DONYB",
+          "Eyrod": "EYROD",
+          "Jotre": "JOTRE",
+          "Kuz": "KUZZZ"
+        },
+        "RY2": {
+          "Froggy": "FROGI",
+          "Grecko": "GREKO"
+        },
+        "RZ2": {
+          "Castle": "CASLE",
+          "Harp": "HAARP",
+          "Kuz": "KUZZZ",
+          "Kylie": "KYLIE",
+          "Pargs": "PARGS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22",
+      "STAR": "VADDR1",
+      "Route": [
+        "HAARP",
+        "CRALY",
+        "VADDR",
+        "KLGA"
+      ],
+      "Altitude": 8000,
+      "Heading": 168,
+      "Speed": 256,
+      "State": "arrival",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Brickyard Forty Five Fifty One to Pomp Proud heading zero five zero\"",
+    "[local-stt] tokens: [brickyard forty five fifty one to pomp proud heading zero five zero]",
+    "[local-stt]   [8,12) \"heading {heading}\" -\u003e [H050] (evidence 10.05)",
+    "[local-stt] callsign RPA4551 [0,5): evidence 15.50 (name 1.00, ident 1.00), instructions 8.05 [H050]",
+    "[local-stt] === DecodeTranscript END: \"RPA4551 H050\" (time=5.6837ms) ==="
+  ],
+  "report": "2026-11-21/000616.359-1044"
+}

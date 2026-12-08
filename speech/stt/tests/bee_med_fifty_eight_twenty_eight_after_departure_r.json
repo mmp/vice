@@ -1,0 +1,1054 @@
+{
+  "time": "2026-12-01T22:33:01.134851808Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "DCJPSIJGAMVKPBP6SSCJC62CML",
+  "transcript": "bee med fifty eight twenty eight after departure radar contact turn left direct con climb maintain flight level one eight zero",
+  "retry_transcript": "bee med fifty eight twenty eight nor for departure radar contact turn left direct couin climb and maintain flight level one eight zero",
+  "whisper_duration_ms": 256.639,
+  "audio_duration_ms": 4936,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "PDT5828",
+  "command": "LDCOUPN C180",
+  "stt_aircraft": {
+    "American 24 68": {
+      "Callsign": "AAL2468",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Norfolk": "KORF"
+      },
+      "DepartureAirport": "KORF",
+      "SID": "NUTIY1",
+      "Route": [
+        "COUPN",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COUPN",
+          "Location": "N036.42.50.828,W077.00.44.027"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "Position": "N036.49.46.866,W076.38.27.458",
+      "Altitude": 14833,
+      "Heading": 259,
+      "Speed": 336,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "B E thirty-three eight yankee zulu": {
+      "Callsign": "N708YZ/T",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Ocean City Municipal": "KOXB"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "KOXB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KOXB",
+          "Location": "N038.18.37.721,W075.07.26.484"
+        }
+      ],
+      "Position": "N037.07.26.649,W075.52.44.144",
+      "Altitude": 3500,
+      "Heading": 33,
+      "Speed": 131,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "Bonanza eight yankee zulu": {
+      "Callsign": "N708YZ/T",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Ocean City Municipal": "KOXB"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "KOXB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KOXB",
+          "Location": "N038.18.37.721,W075.07.26.484"
+        }
+      ],
+      "Position": "N037.07.26.649,W075.52.44.144",
+      "Altitude": 3500,
+      "Heading": 33,
+      "Speed": 131,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "Brickyard 78 90": {
+      "Callsign": "RPA7890",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Richmond": "KRIC"
+      },
+      "DepartureAirport": "KLGA",
+      "Route": [
+        "KRIC",
+        "KRIC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KRIC",
+          "Location": "N037.30.18.649,W077.19.11.065"
+        },
+        {
+          "Fix": "KRIC",
+          "Location": "N037.30.18.649,W077.19.11.065"
+        }
+      ],
+      "Position": "N037.36.05.899,W076.01.11.548",
+      "Altitude": 9099,
+      "Heading": 273,
+      "Speed": 259,
+      "AssignedSpeed": 250,
+      "State": "overflight",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Delta 27 58": {
+      "Callsign": "DAL2758",
+      "AircraftType": "B712",
+      "Fixes": {
+        "HARCUM": "HCM",
+        "Meeka": "MEEKA",
+        "Norfolk": "KORF",
+        "Outla": "OUTLA",
+        "Turks": "TERKS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I05",
+        "RNAV Y Runway 5": "Y05",
+        "RNAV Z Runway 5": "Z05"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I05": {
+          "Caley": "CALEY",
+          "Peay": "PEAAY"
+        },
+        "Y05": {
+          "Caley": "CALEY",
+          "Cegli": "CEGLI",
+          "Merfy": "MERFE",
+          "Omree": "OMRIE",
+          "Peay": "PEAAY",
+          "rillo": "RILLO"
+        },
+        "Z05": {
+          "Ardeb": "ARDEB",
+          "Caley": "CALEY",
+          "Drone": "DRONE",
+          "ELIZABETH CITY": "ECG",
+          "Fran": "FRAAN",
+          "Peay": "PEAAY",
+          "Waiks": "WAIKS"
+        }
+      },
+      "DepartureAirport": "KDTW",
+      "STAR": "OUTLA1",
+      "Route": [
+        "HCM",
+        "TERKS",
+        "OUTLA",
+        "MEEKA",
+        "KORF"
+      ],
+      "Altitude": 17093,
+      "Heading": 107,
+      "Speed": 403,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "Endeavor 47 hundred": {
+      "Callsign": "EDV4700",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Jamie": "JAMIE",
+        "Richmond": "KRIC"
+      },
+      "DepartureAirport": "KJFK",
+      "Route": [
+        "JAMIE",
+        "KRIC",
+        "KRIC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JAMIE",
+          "Location": "N037.36.20.580,W075.57.48.795"
+        },
+        {
+          "Fix": "KRIC",
+          "Location": "N037.30.18.649,W077.19.11.065"
+        },
+        {
+          "Fix": "KRIC",
+          "Location": "N037.30.18.649,W077.19.11.065"
+        }
+      ],
+      "Position": "N037.39.57.134,W075.48.09.926",
+      "Altitude": 11000,
+      "Heading": 255,
+      "Speed": 263,
+      "AssignedSpeed": 250,
+      "State": "overflight",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "ExecJet four 64": {
+      "Callsign": "EJA464",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "HARCUM": "HCM",
+        "James": "JAWES",
+        "Jetit": "JETIT",
+        "Meeka": "MEEKA",
+        "Midre": "MIDRE",
+        "Newport News Williamsburg": "KPHF",
+        "Outla": "OUTLA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7": "I07",
+        "Localizer Runway 7": "L07",
+        "RNAV Runway 2": "R02",
+        "RNAV Runway 7": "R07"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway seven": "7",
+        "visual approach runway two": "2",
+        "visual runway seven": "7",
+        "visual runway two": "2",
+        "visual seven": "7",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "I07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "L07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "R02": {
+          "Beeoat": "BCOAT",
+          "Evan": "EVINN",
+          "HARCUM": "HCM",
+          "Nutty": "NUTIY",
+          "Soloc": "SOLOC",
+          "Waiks": "WAIKS"
+        },
+        "R07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Kohls": "KOHLS",
+          "Midre": "MIDRE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 7",
+      "DepartureAirport": "CYYZ",
+      "STAR": "OUTLA1",
+      "Route": [
+        "OUTLA",
+        "MEEKA",
+        "KPHF"
+      ],
+      "Altitude": 4000,
+      "Heading": 260,
+      "Speed": 256,
+      "AssignedHeading": 260,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    },
+    "Grumman Cheetah three one four": {
+      "Callsign": "N3314/T",
+      "AircraftType": "AA5",
+      "Fixes": {
+        "Cape May County": "KWWD",
+        "Chesapeake": "KCPK"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "KWWD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KWWD",
+          "Location": "N039.00.30.130,W074.54.30.629"
+        }
+      ],
+      "Position": "N037.18.08.058,W075.49.38.448",
+      "Altitude": 3500,
+      "Heading": 29,
+      "Speed": 115,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "Grumman Tiger three one four": {
+      "Callsign": "N3314/T",
+      "AircraftType": "AA5",
+      "Fixes": {
+        "Cape May County": "KWWD",
+        "Chesapeake": "KCPK"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "KWWD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KWWD",
+          "Location": "N039.00.30.130,W074.54.30.629"
+        }
+      ],
+      "Position": "N037.18.08.058,W075.49.38.448",
+      "Altitude": 3500,
+      "Heading": 29,
+      "Speed": 115,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "Moxy seven zero four": {
+      "Callsign": "MXY704",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Caley": "CALEY",
+        "Meeka": "MEEKA",
+        "Norfolk": "KORF",
+        "Outla": "OUTLA",
+        "Peay": "PEAAY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I05",
+        "RNAV Y Runway 5": "Y05",
+        "RNAV Z Runway 5": "Z05"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I05": {
+          "Caley": "CALEY",
+          "Peay": "PEAAY"
+        },
+        "Y05": {
+          "Caley": "CALEY",
+          "Cegli": "CEGLI",
+          "Merfy": "MERFE",
+          "Omree": "OMRIE",
+          "Peay": "PEAAY",
+          "rillo": "RILLO"
+        },
+        "Z05": {
+          "Ardeb": "ARDEB",
+          "Caley": "CALEY",
+          "Drone": "DRONE",
+          "ELIZABETH CITY": "ECG",
+          "Fran": "FRAAN",
+          "Peay": "PEAAY",
+          "Waiks": "WAIKS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "DepartureAirport": "KPVD",
+      "STAR": "OUTLA1",
+      "Route": [
+        "OUTLA",
+        "MEEKA",
+        "KORF"
+      ],
+      "Altitude": 7746,
+      "Heading": 224,
+      "Speed": 259,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Piedmont 58 28": {
+      "Callsign": "PDT5828",
+      "AircraftType": "E145",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "DepartureAirport": "KPHF",
+      "Route": [
+        "COUPN",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COUPN",
+          "Location": "N036.42.50.828,W077.00.44.027"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "Position": "N037.11.14.327,W076.28.51.692",
+      "HeadingLeg": true,
+      "Altitude": 2000,
+      "Heading": 22,
+      "Speed": 248,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "bonanza thirty-three eight yankee zulu": {
+      "Callsign": "N708YZ/T",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Ocean City Municipal": "KOXB"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "KOXB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KOXB",
+          "Location": "N038.18.37.721,W075.07.26.484"
+        }
+      ],
+      "Position": "N037.07.26.649,W075.52.44.144",
+      "Altitude": 3500,
+      "Heading": 33,
+      "Speed": 131,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "cessna one eighty-two R-G zero niner five": {
+      "Callsign": "N81095/T",
+      "AircraftType": "C82R",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Hanover County Municipal": "KOFP",
+        "hooky": "HOUKY"
+      },
+      "DepartureAirport": "KPVG",
+      "Route": [
+        "HOUKY",
+        "KOFP"
+      ],
+      "Altitude": 3000,
+      "Heading": 311,
+      "Speed": 144,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "falcon two thousand six sierra foxtrot": {
+      "Callsign": "N376SF/T",
+      "AircraftType": "F2TH",
+      "Fixes": {
+        "HARCUM": "HCM",
+        "James": "JAWES",
+        "Jetit": "JETIT",
+        "Midre": "MIDRE",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7": "I07",
+        "Localizer Runway 7": "L07",
+        "RNAV Runway 2": "R02",
+        "RNAV Runway 7": "R07"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway seven": "7",
+        "visual approach runway two": "2",
+        "visual runway seven": "7",
+        "visual runway two": "2",
+        "visual seven": "7",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "I07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "L07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "R02": {
+          "Beeoat": "BCOAT",
+          "Evan": "EVINN",
+          "HARCUM": "HCM",
+          "Nutty": "NUTIY",
+          "Soloc": "SOLOC",
+          "Waiks": "WAIKS"
+        },
+        "R07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Kohls": "KOHLS",
+          "Midre": "MIDRE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 7",
+      "DepartureAirport": "KMHT",
+      "STAR": "OUTLA1",
+      "Route": [
+        "KPHF"
+      ],
+      "Altitude": 3000,
+      "Heading": 260,
+      "Speed": 257,
+      "AssignedHeading": 260,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    },
+    "hawker eight fifty one mike sierra": {
+      "Callsign": "N321MS/T",
+      "AircraftType": "H25B",
+      "Fixes": {
+        "HARCUM": "HCM",
+        "James": "JAWES",
+        "Jetit": "JETIT",
+        "Midre": "MIDRE",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7": "I07",
+        "Localizer Runway 7": "L07",
+        "RNAV Runway 2": "R02",
+        "RNAV Runway 7": "R07"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway seven": "7",
+        "visual approach runway two": "2",
+        "visual runway seven": "7",
+        "visual runway two": "2",
+        "visual seven": "7",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "I07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "L07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "R02": {
+          "Beeoat": "BCOAT",
+          "Evan": "EVINN",
+          "HARCUM": "HCM",
+          "Nutty": "NUTIY",
+          "Soloc": "SOLOC",
+          "Waiks": "WAIKS"
+        },
+        "R07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Kohls": "KOHLS",
+          "Midre": "MIDRE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 7",
+      "DepartureAirport": "KBED",
+      "STAR": "OUTLA1",
+      "Route": [
+        "KPHF"
+      ],
+      "Altitude": 3000,
+      "Heading": 260,
+      "Speed": 258,
+      "AssignedHeading": 260,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    },
+    "king air three fifty zero victor lima": {
+      "Callsign": "N500VL/T",
+      "AircraftType": "B350",
+      "Fixes": {
+        "Caley": "CALEY",
+        "Norfolk": "KORF",
+        "Peay": "PEAAY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I05",
+        "RNAV Y Runway 5": "Y05",
+        "RNAV Z Runway 5": "Z05"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I05": {
+          "Caley": "CALEY",
+          "Peay": "PEAAY"
+        },
+        "Y05": {
+          "Caley": "CALEY",
+          "Cegli": "CEGLI",
+          "Merfy": "MERFE",
+          "Omree": "OMRIE",
+          "Peay": "PEAAY",
+          "rillo": "RILLO"
+        },
+        "Z05": {
+          "Ardeb": "ARDEB",
+          "Caley": "CALEY",
+          "Drone": "DRONE",
+          "ELIZABETH CITY": "ECG",
+          "Fran": "FRAAN",
+          "Peay": "PEAAY",
+          "Waiks": "WAIKS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "DepartureAirport": "KCDW",
+      "STAR": "OUTLA1",
+      "Route": [
+        "KORF"
+      ],
+      "Altitude": 5000,
+      "Heading": 230,
+      "Speed": 258,
+      "AssignedHeading": 230,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1
+    },
+    "november eight one zero niner five": {
+      "Callsign": "N81095",
+      "LastAddressed": true,
+      "AircraftType": "C82R",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Hanover County Municipal": "KOFP",
+        "hooky": "HOUKY"
+      },
+      "DepartureAirport": "KPVG",
+      "Route": [
+        "HOUKY",
+        "KOFP"
+      ],
+      "Altitude": 3000,
+      "Heading": 311,
+      "Speed": 144,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "november five zero zero victor lima": {
+      "Callsign": "N500VL",
+      "AircraftType": "B350",
+      "Fixes": {
+        "Caley": "CALEY",
+        "Norfolk": "KORF",
+        "Peay": "PEAAY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I05",
+        "RNAV Y Runway 5": "Y05",
+        "RNAV Z Runway 5": "Z05"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I05": {
+          "Caley": "CALEY",
+          "Peay": "PEAAY"
+        },
+        "Y05": {
+          "Caley": "CALEY",
+          "Cegli": "CEGLI",
+          "Merfy": "MERFE",
+          "Omree": "OMRIE",
+          "Peay": "PEAAY",
+          "rillo": "RILLO"
+        },
+        "Z05": {
+          "Ardeb": "ARDEB",
+          "Caley": "CALEY",
+          "Drone": "DRONE",
+          "ELIZABETH CITY": "ECG",
+          "Fran": "FRAAN",
+          "Peay": "PEAAY",
+          "Waiks": "WAIKS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "DepartureAirport": "KCDW",
+      "STAR": "OUTLA1",
+      "Route": [
+        "KORF"
+      ],
+      "Altitude": 5000,
+      "Heading": 230,
+      "Speed": 258,
+      "AssignedHeading": 230,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "november seven zero eight yankee zulu": {
+      "Callsign": "N708YZ",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Ocean City Municipal": "KOXB"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "KOXB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KOXB",
+          "Location": "N038.18.37.721,W075.07.26.484"
+        }
+      ],
+      "Position": "N037.07.26.649,W075.52.44.144",
+      "Altitude": 3500,
+      "Heading": 33,
+      "Speed": 131,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "november three seven six sierra foxtrot": {
+      "Callsign": "N376SF",
+      "AircraftType": "F2TH",
+      "Fixes": {
+        "HARCUM": "HCM",
+        "James": "JAWES",
+        "Jetit": "JETIT",
+        "Midre": "MIDRE",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7": "I07",
+        "Localizer Runway 7": "L07",
+        "RNAV Runway 2": "R02",
+        "RNAV Runway 7": "R07"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway seven": "7",
+        "visual approach runway two": "2",
+        "visual runway seven": "7",
+        "visual runway two": "2",
+        "visual seven": "7",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "I07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "L07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "R02": {
+          "Beeoat": "BCOAT",
+          "Evan": "EVINN",
+          "HARCUM": "HCM",
+          "Nutty": "NUTIY",
+          "Soloc": "SOLOC",
+          "Waiks": "WAIKS"
+        },
+        "R07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Kohls": "KOHLS",
+          "Midre": "MIDRE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 7",
+      "DepartureAirport": "KMHT",
+      "STAR": "OUTLA1",
+      "Route": [
+        "KPHF"
+      ],
+      "Altitude": 3000,
+      "Heading": 260,
+      "Speed": 257,
+      "AssignedHeading": 260,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    },
+    "november three three one four": {
+      "Callsign": "N3314",
+      "AircraftType": "AA5",
+      "Fixes": {
+        "Cape May County": "KWWD",
+        "Chesapeake": "KCPK"
+      },
+      "DepartureAirport": "KCPK",
+      "Route": [
+        "KWWD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KWWD",
+          "Location": "N039.00.30.130,W074.54.30.629"
+        }
+      ],
+      "Position": "N037.18.08.058,W075.49.38.448",
+      "Altitude": 3500,
+      "Heading": 29,
+      "Speed": 115,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "november three two one mike sierra": {
+      "Callsign": "N321MS",
+      "AircraftType": "H25B",
+      "Fixes": {
+        "HARCUM": "HCM",
+        "James": "JAWES",
+        "Jetit": "JETIT",
+        "Midre": "MIDRE",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7": "I07",
+        "Localizer Runway 7": "L07",
+        "RNAV Runway 2": "R02",
+        "RNAV Runway 7": "R07"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway seven": "7",
+        "visual approach runway two": "2",
+        "visual runway seven": "7",
+        "visual runway two": "2",
+        "visual seven": "7",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "I07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "L07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Midre": "MIDRE"
+        },
+        "R02": {
+          "Beeoat": "BCOAT",
+          "Evan": "EVINN",
+          "HARCUM": "HCM",
+          "Nutty": "NUTIY",
+          "Soloc": "SOLOC",
+          "Waiks": "WAIKS"
+        },
+        "R07": {
+          "HARCUM": "HCM",
+          "James": "JAWES",
+          "Jetit": "JETIT",
+          "Kohls": "KOHLS",
+          "Midre": "MIDRE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 7",
+      "DepartureAirport": "KBED",
+      "STAR": "OUTLA1",
+      "Route": [
+        "KPHF"
+      ],
+      "Altitude": 3000,
+      "Heading": 260,
+      "Speed": 258,
+      "AssignedHeading": 260,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    },
+    "skylane R-G zero niner five": {
+      "Callsign": "N81095/T",
+      "AircraftType": "C82R",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Hanover County Municipal": "KOFP",
+        "hooky": "HOUKY"
+      },
+      "DepartureAirport": "KPVG",
+      "Route": [
+        "HOUKY",
+        "KOFP"
+      ],
+      "Altitude": 3000,
+      "Heading": 311,
+      "Speed": 144,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "super king air zero victor lima": {
+      "Callsign": "N500VL/T",
+      "AircraftType": "B350",
+      "Fixes": {
+        "Caley": "CALEY",
+        "Norfolk": "KORF",
+        "Peay": "PEAAY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I05",
+        "RNAV Y Runway 5": "Y05",
+        "RNAV Z Runway 5": "Z05"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I05": {
+          "Caley": "CALEY",
+          "Peay": "PEAAY"
+        },
+        "Y05": {
+          "Caley": "CALEY",
+          "Cegli": "CEGLI",
+          "Merfy": "MERFE",
+          "Omree": "OMRIE",
+          "Peay": "PEAAY",
+          "rillo": "RILLO"
+        },
+        "Z05": {
+          "Ardeb": "ARDEB",
+          "Caley": "CALEY",
+          "Drone": "DRONE",
+          "ELIZABETH CITY": "ECG",
+          "Fran": "FRAAN",
+          "Peay": "PEAAY",
+          "Waiks": "WAIKS"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "DepartureAirport": "KCDW",
+      "STAR": "OUTLA1",
+      "Route": [
+        "KORF"
+      ],
+      "Altitude": 5000,
+      "Heading": 230,
+      "Speed": 258,
+      "AssignedHeading": 230,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"PMOD fifty eight twenty eight Norfolk departure route of contact turn left direct coupon climb and maintain flight level one eight zero\"",
+    "[local-stt] tokens: [pmod fifty eight twenty eight norfolk departure route of contact turn left direct coupon climb and maintain flight level one eight zero]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [7,10) \"radar contact\" -\u003e [] (evidence 5.79)",
+    "[local-stt]   [11,14) \"[proceed] left [turn] direct [to] [at] {expected_fix}\" -\u003e [LDCOUPN] (evidence 9.30)",
+    "[local-stt]   [14,22) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C180] (evidence 19.95)",
+    "[local-stt] callsign PDT5828 [1,5): evidence 8.05 (name 0.00, ident 1.00), instructions 34.04 [LDCOUPN C180]",
+    "[local-stt] === DecodeTranscript END: \"PDT5828 LDCOUPN C180\" (time=14.4551ms) ==="
+  ],
+  "report": "2026-12-01/223301.134-7871"
+}

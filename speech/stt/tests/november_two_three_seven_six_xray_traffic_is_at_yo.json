@@ -1,0 +1,204 @@
+{
+  "time": "2026-11-22T20:28:22.076263703Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "november two three seven six xray traffic is at your nine correction three o'clock and six miles ah southeast bound at four thousand vfr type is unknown",
+  "retry_transcript": "november two three seven six xray traffic is at your nine correction three o'clock and six miles ah southeastbound at four thousand vfr type is unknown",
+  "whisper_duration_ms": 319.669,
+  "audio_duration_ms": 9288,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N2376X",
+  "command": "TRAFFIC/3/6/40",
+  "stt_aircraft": {
+    "Blue Streak 50 94": {
+      "Callsign": "JIA5094",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "NUTIY",
+        "COUPN",
+        "KCLT"
+      ],
+      "Altitude": 4447,
+      "Heading": 299,
+      "Speed": 204,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "cessna T one eighty-two seven six x-ray": {
+      "Callsign": "N2376X/T",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 1756,
+      "Heading": 235,
+      "Speed": 108,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    },
+    "cherokee two alpha tango": {
+      "Callsign": "N262AT/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 3727,
+      "Heading": 189,
+      "Speed": 106,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "november two six two alpha tango": {
+      "Callsign": "N262AT",
+      "LastAddressed": true,
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 3727,
+      "Heading": 189,
+      "Speed": 106,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "november two three seven six x-ray": {
+      "Callsign": "N2376X",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 1756,
+      "Heading": 235,
+      "Speed": 108,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "piper cherokee two alpha tango": {
+      "Callsign": "N262AT/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 3727,
+      "Heading": 189,
+      "Speed": 106,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "turbo skylane seven six x-ray": {
+      "Callsign": "N2376X/T",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 1756,
+      "Heading": 235,
+      "Speed": 108,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November two three seven six x-ray traffic is at your nine correction three o'clock and six miles southeastbound at four thousand VFR type is unknown.\"",
+    "[local-stt] tokens: [november two three seven six x ray traffic is at your nine correction three oclock and six miles southeastbound at four thousand vfr type is unknown]",
+    "[local-stt]   [7,22) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/3/16/40] (evidence 35.46)",
+    "[local-stt] callsign N2376X [0,7): evidence 16.90 (name 1.00, ident 1.00), instructions 33.46 [TRAFFIC/3/16/40]",
+    "[local-stt] === DecodeTranscript END: \"N2376X TRAFFIC/3/16/40\" (time=16.0676ms) ==="
+  ],
+  "report": "2026-11-22/202822.076-1955"
+}

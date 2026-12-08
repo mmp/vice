@@ -1,0 +1,148 @@
+{
+  "time": "2026-12-02T07:08:47.526108663Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "AJKSJ7YY4CMG6HSSMXK4YNFV2Q",
+  "transcript": "Seventy Three Twenty Five Great Falls Approach say approach request",
+  "retry_transcript": "Seventy Three Twenty Five Great Falls Approach say approach request",
+  "whisper_duration_ms": 423.901,
+  "audio_duration_ms": 7112,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 (16048MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "QXE7325",
+  "command": "SAYAPP",
+  "stt_aircraft": {
+    "Fedex 61 14": {
+      "Callsign": "FDX6114",
+      "LastAddressed": true,
+      "AircraftType": "B752",
+      "Fixes": {
+        "Great Falls": "KGTF",
+        "LEWISTOWN": "LWT"
+      },
+      "DepartureAirport": "KGTF",
+      "Route": [
+        "LWT",
+        "KMEM"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LWT",
+          "Location": "N047.03.10.681,W109.36.22.214"
+        },
+        {
+          "Fix": "KMEM",
+          "Location": "N035.02.32.682,W089.58.36.064"
+        }
+      ],
+      "Position": "N047.28.50.950,W111.10.01.309",
+      "Altitude": 10153,
+      "Heading": 101,
+      "Speed": 309,
+      "State": "departure",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A"
+    },
+    "Horizon Air 73 25": {
+      "Callsign": "QXE7325",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "GREAT FALLS": "GTF",
+        "Great Falls": "KGTF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 3": "I3",
+        "Localizer Runway 3": "L3",
+        "RNAV Y Runway 3": "Y3",
+        "RNAV Z Runway 3": "Z3",
+        "VOR Runway 3": "O3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "I3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "hoxek": "HOXEK"
+        },
+        "L3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "hoxek": "HOXEK"
+        },
+        "O3": {
+          "Bilty": "BILTE",
+          "GREAT FALLS": "GTF",
+          "Jake": "JAYKE",
+          "Kyle": "KYELL",
+          "figmo": "FIGMU"
+        },
+        "Y3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "Roscoe": "ROSOE",
+          "Woken": "WOKEN",
+          "hoxek": "HOXEK"
+        },
+        "Z3": {
+          "Auer": "AUERR",
+          "Belt": "BELLT",
+          "D-see": "DCEEE",
+          "Dvint": "DVINT",
+          "Hantz": "HANTZ",
+          "Jake": "JAYKE",
+          "Kepper": "KEPPR",
+          "Kyle": "KYELL",
+          "Missouri": "MSURY",
+          "Mudler": "MUDLR",
+          "Nymph": "NIMPH",
+          "Pushkin": "PSHKN",
+          "Shimmy": "SHIMY",
+          "Tester": "TESTR"
+        }
+      },
+      "DepartureAirport": "KSEA",
+      "Route": [
+        "GTF",
+        "KGTF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "GTF",
+          "Location": "N047.26.59.934,W111.24.43.786"
+        },
+        {
+          "Fix": "KGTF",
+          "Location": "N047.28.56.279,W111.22.13.026"
+        }
+      ],
+      "Position": "N047.28.44.853,W112.06.01.120",
+      "Altitude": 13000,
+      "Heading": 81,
+      "Speed": 366,
+      "State": "arrival",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A",
+      "LAHSORunways": [
+        "17",
+        "35"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Horizon Air 73 25 Great Falls Approach say approach request\"",
+    "[local-stt] tokens: [horizon air 73 25 great falls approach say approach request]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,10) \"say request\" -\u003e [GA] (evidence 4.20)",
+    "[local-stt] callsign QXE7325 [0,4): evidence 13.65 (name 1.00, ident 1.00), instructions 4.30 [GA]",
+    "[local-stt] === DecodeTranscript END: \"QXE7325 GA\" (time=7.7345ms) ==="
+  ],
+  "report": "2026-12-02/070847.526-9896"
+}

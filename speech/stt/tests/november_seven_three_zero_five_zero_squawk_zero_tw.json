@@ -1,0 +1,219 @@
+{
+  "time": "2026-11-30T00:37:19.542898697Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "7FHV4TSA4UXFULI5LS2UNCDDX2",
+  "transcript": "november seven three zero five zero squawk zero two seven one",
+  "retry_transcript": "november seven three zero five zero squawk zero two seven one",
+  "whisper_duration_ms": 253.764,
+  "audio_duration_ms": 4552,
+  "processor": "GPU: NVIDIA GeForce RTX 5060 Ti (16050MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N7305Z",
+  "command": "SQ0271",
+  "stt_aircraft": {
+    "JetBlue 22": {
+      "Callsign": "JBU22",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Barrett": "BARET",
+        "Hannah": "HNAHH",
+        "Husker": "HSKER",
+        "Lindy": "LYNDI",
+        "Lucky": "LUCKI",
+        "San Diego": "KSAN",
+        "Trixie": "TRIXI"
+      },
+      "CandidateApproaches": {
+        "Localizer Runway 27": "L27",
+        "RNAV M Runway 27": "RM7",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Z Runway 27": "RZ7"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "L27": {
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sijhi": "CIJHI",
+          "Vai-Da": "VYDDA",
+          "reebo": "REEBO"
+        },
+        "RM7": {
+          "A Jade": "AJADE",
+          "Carsner": "CRSNR",
+          "Catdog": "CATDG",
+          "Klo-min": "KLOMN",
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sayae": "SAYAE",
+          "Sijhi": "CIJHI",
+          "Taco": "TOKOE",
+          "Vai-Da": "VYDDA"
+        },
+        "RY7": {
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sijhi": "CIJHI",
+          "Vai-Da": "VYDDA",
+          "reebo": "REEBO"
+        },
+        "RZ7": {
+          "A Jade": "AJADE",
+          "Carsner": "CRSNR",
+          "Catdog": "CATDG",
+          "Klo-min": "KLOMN",
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sayae": "SAYAE",
+          "Sijhi": "CIJHI",
+          "Taco": "TOKOE",
+          "Vai-Da": "VYDDA"
+        }
+      },
+      "DepartureAirport": "KBOS",
+      "STAR": "LUCKI1",
+      "Route": [
+        "TRIXI",
+        "HSKER",
+        "BARET",
+        "HNAHH",
+        "LUCKI",
+        "LYNDI",
+        "KSAN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TRIXI",
+          "Location": "N033.00.19.995,W116.26.39.005"
+        },
+        {
+          "Fix": "HSKER",
+          "Location": "N032.50.39.999,W116.36.23.999"
+        },
+        {
+          "Fix": "BARET",
+          "Location": "N032.46.26.791,W116.40.38.854"
+        },
+        {
+          "Fix": "HNAHH",
+          "Location": "N032.44.23.703,W116.44.58.873"
+        },
+        {
+          "Fix": "LUCKI",
+          "Location": "N032.42.27.001,W116.49.04.995"
+        },
+        {
+          "Fix": "LYNDI",
+          "Location": "N032.41.17.609,W116.52.47.495"
+        },
+        {
+          "Fix": "KSAN",
+          "Location": "N032.44.00.824,W117.11.22.800"
+        }
+      ],
+      "Position": "N033.07.49.816,W116.22.15.964",
+      "Altitude": 15994,
+      "Heading": 200,
+      "Speed": 347,
+      "State": "arrival",
+      "ControllerFrequency": "5E",
+      "TrackingController": "5E"
+    },
+    "RAIDR 95": {
+      "Callsign": "RAIDR95",
+      "AircraftType": "C30J",
+      "Fixes": {
+        "BLYTHE": "BLH",
+        "Blythe": "KBLH",
+        "Gerny": "GERNE",
+        "Helsi": "HELSI",
+        "JULIAN": "JLI",
+        "Lake-e": "LAKEE",
+        "Miramar Marine Corps Air Station - Mitscher": "KNKX",
+        "Shadi": "SHADI",
+        "Tocor": "TOCOR"
+      },
+      "DepartureAirport": "KNKX",
+      "SID": "LAKEE3",
+      "Route": [
+        "HELSI",
+        "GERNE",
+        "LAKEE",
+        "TOCOR",
+        "JLI",
+        "SHADI",
+        "BLH",
+        "KBLH"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HELSI",
+          "Location": "N032.54.40.462,W117.11.03.931"
+        },
+        {
+          "Fix": "GERNE",
+          "Location": "N033.00.28.825,W117.09.12.969"
+        },
+        {
+          "Fix": "LAKEE",
+          "Location": "N033.03.26.213,W117.08.16.362"
+        },
+        {
+          "Fix": "TOCOR",
+          "Location": "N033.05.47.813,W116.52.44.419"
+        },
+        {
+          "Fix": "JLI",
+          "Location": "N033.08.25.659,W116.35.09.375"
+        },
+        {
+          "Fix": "SHADI",
+          "Location": "N033.37.14.179,W115.45.41.967"
+        },
+        {
+          "Fix": "BLH",
+          "Location": "N033.35.45.822,W114.45.40.567"
+        },
+        {
+          "Fix": "KBLH",
+          "Location": "N033.37.08.988,W114.43.00.798"
+        }
+      ],
+      "Position": "N032.51.41.852,W117.10.48.413",
+      "Altitude": 1725,
+      "Heading": 254,
+      "Speed": 154,
+      "State": "departure",
+      "ControllerFrequency": "5M",
+      "TrackingController": "5M"
+    },
+    "november seven three zero five zulu": {
+      "Callsign": "N7305Z",
+      "LastAddressed": true,
+      "Fixes": {
+        "Brown Field Municipal": "KSDM",
+        "Long Beach": "KLGB"
+      },
+      "DepartureAirport": "KSDM",
+      "Altitude": 1500,
+      "Heading": 320,
+      "Speed": 144,
+      "State": "vfr flight following",
+      "ControllerFrequency": "5W"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november seven three zero five zulu squawk zero two seven one\"",
+    "[local-stt] tokens: [november seven three zero five zulu squawk zero two seven one]",
+    "[local-stt]   [6,11) \"squawk [code] {squawk}\" -\u003e [SQ0271] (evidence 11.95)",
+    "[local-stt] callsign N7305Z [0,6): evidence 17.55 (name 1.00, ident 1.00), instructions 9.95 [SQ0271]",
+    "[local-stt] === DecodeTranscript END: \"N7305Z SQ0271\" (time=5.7266ms) ==="
+  ],
+  "report": "2026-11-30/003719.542-2361"
+}

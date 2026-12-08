@@ -1,0 +1,521 @@
+{
+  "time": "2026-11-30T02:27:57.848617135Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "L3LQQTFLKJ5AQ45MLVMSUAQWXW",
+  "transcript": "november five one whiskey Myrtle Beach departure turn right heading two seven zero climb maintain six thousand",
+  "retry_transcript": "November Five One Whiskey Myrtle Beach Departure turn right heading two seven zero climb and maintain six thousand",
+  "whisper_duration_ms": 378.089,
+  "audio_duration_ms": 5064,
+  "processor": "GPU: NVIDIA GeForce RTX 5060 (7895MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N51W",
+  "command": "R270 C60",
+  "stt_aircraft": {
+    "cessna one fifty five one whiskey": {
+      "Callsign": "N51W/T",
+      "AircraftType": "C150",
+      "Fixes": {
+        "COLUMBIA": "CAE",
+        "Myrtle Beach": "KMYR",
+        "SHAW": "SSC",
+        "Shaw Air Force Base": "KSSC"
+      },
+      "DepartureAirport": "KMYR",
+      "SID": "West",
+      "Route": [
+        "CAE",
+        "SSC",
+        "KSSC"
+      ],
+      "Altitude": 1199,
+      "Heading": 180,
+      "Speed": 88,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1
+    },
+    "cessna skymaster six yankee x-ray": {
+      "Callsign": "N266YX/T",
+      "AircraftType": "C337",
+      "Fixes": {
+        "Columbia Metropolitan": "KCAE",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "Localizer Runway 18": "L18",
+        "Visual Runway 18": "V18"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual one eight": "18",
+        "visual runway one eight": "18"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Bevet": "BEVET",
+          "Mulligan": "MULGN",
+          "Pee Dee": "PEDEE",
+          "See You": "CCYOU"
+        },
+        "L18": {
+          "Bevet": "BEVET",
+          "Jokix": "JOKIX",
+          "Mulligan": "MULGN",
+          "Pee Dee": "PEDEE",
+          "See You": "CCYOU"
+        },
+        "V18": {
+          "Pee Dee": "PEDEE"
+        }
+      },
+      "DepartureAirport": "KCAE",
+      "Route": [
+        "KMYR",
+        "KMYR"
+      ],
+      "Altitude": 11000,
+      "Heading": 114,
+      "Speed": 184,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "citation X two x-ray yankee": {
+      "Callsign": "N292XY/T",
+      "AircraftType": "C750",
+      "Fixes": {
+        "Conway Horry County": "KHYW",
+        "Florence": "KFLO",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 22": "R22"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "R22": {
+          "Aktuf": "AKTUF",
+          "Cleta": "CLETA",
+          "Cooky": "KOOKE",
+          "Lizep": "LIZEP",
+          "Marfe": "MARFE",
+          "Onobe": "ONOBE"
+        }
+      },
+      "DepartureAirport": "KFLO",
+      "Route": [
+        "KMYR",
+        "KHYW"
+      ],
+      "Altitude": 11000,
+      "Heading": 141,
+      "Speed": 344,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "citation mustang six x-ray echo": {
+      "Callsign": "N356XE/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Grand Strand": "KCRE",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Runway 23": "R23",
+        "Visual Approach Runway 23": "V23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Ashes": "ASHES",
+          "Chams": "CHAMS",
+          "Fipeg": "FIPEG",
+          "GRAND STRAND": "CRE",
+          "Gappy": "GAPNY"
+        },
+        "R23": {
+          "Chams": "CHAMS",
+          "Fipeg": "FIPEG",
+          "Gappy": "GAPNY",
+          "Hickey": "HICKE",
+          "Muktu": "MUQTU",
+          "Oten": "OTCEN"
+        },
+        "V23": {
+          "Fipeg": "FIPEG"
+        }
+      },
+      "DepartureAirport": "KCLT",
+      "Route": [
+        "KMYR",
+        "KCRE"
+      ],
+      "Altitude": 11000,
+      "Heading": 111,
+      "Speed": 312,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "citation ten two x-ray yankee": {
+      "Callsign": "N292XY/T",
+      "AircraftType": "C750",
+      "Fixes": {
+        "Conway Horry County": "KHYW",
+        "Florence": "KFLO",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 22": "R22"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "R22": {
+          "Aktuf": "AKTUF",
+          "Cleta": "CLETA",
+          "Cooky": "KOOKE",
+          "Lizep": "LIZEP",
+          "Marfe": "MARFE",
+          "Onobe": "ONOBE"
+        }
+      },
+      "DepartureAirport": "KFLO",
+      "Route": [
+        "KMYR",
+        "KHYW"
+      ],
+      "Altitude": 11000,
+      "Heading": 141,
+      "Speed": 344,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "citation two x-ray yankee": {
+      "Callsign": "N292XY/T",
+      "AircraftType": "C750",
+      "Fixes": {
+        "Conway Horry County": "KHYW",
+        "Florence": "KFLO",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 22": "R22"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "R22": {
+          "Aktuf": "AKTUF",
+          "Cleta": "CLETA",
+          "Cooky": "KOOKE",
+          "Lizep": "LIZEP",
+          "Marfe": "MARFE",
+          "Onobe": "ONOBE"
+        }
+      },
+      "DepartureAirport": "KFLO",
+      "Route": [
+        "KMYR",
+        "KHYW"
+      ],
+      "Altitude": 11000,
+      "Heading": 141,
+      "Speed": 344,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "mustang six x-ray echo": {
+      "Callsign": "N356XE/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Grand Strand": "KCRE",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Runway 23": "R23",
+        "Visual Approach Runway 23": "V23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Ashes": "ASHES",
+          "Chams": "CHAMS",
+          "Fipeg": "FIPEG",
+          "GRAND STRAND": "CRE",
+          "Gappy": "GAPNY"
+        },
+        "R23": {
+          "Chams": "CHAMS",
+          "Fipeg": "FIPEG",
+          "Gappy": "GAPNY",
+          "Hickey": "HICKE",
+          "Muktu": "MUQTU",
+          "Oten": "OTCEN"
+        },
+        "V23": {
+          "Fipeg": "FIPEG"
+        }
+      },
+      "DepartureAirport": "KCLT",
+      "Route": [
+        "KMYR",
+        "KCRE"
+      ],
+      "Altitude": 11000,
+      "Heading": 111,
+      "Speed": 312,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "november five one whiskey": {
+      "Callsign": "N51W",
+      "AircraftType": "C150",
+      "Fixes": {
+        "COLUMBIA": "CAE",
+        "Myrtle Beach": "KMYR",
+        "SHAW": "SSC",
+        "Shaw Air Force Base": "KSSC"
+      },
+      "DepartureAirport": "KMYR",
+      "SID": "West",
+      "Route": [
+        "CAE",
+        "SSC",
+        "KSSC"
+      ],
+      "Altitude": 1199,
+      "Heading": 180,
+      "Speed": 88,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "november three five six x-ray echo": {
+      "Callsign": "N356XE",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Grand Strand": "KCRE",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Runway 23": "R23",
+        "Visual Approach Runway 23": "V23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Ashes": "ASHES",
+          "Chams": "CHAMS",
+          "Fipeg": "FIPEG",
+          "GRAND STRAND": "CRE",
+          "Gappy": "GAPNY"
+        },
+        "R23": {
+          "Chams": "CHAMS",
+          "Fipeg": "FIPEG",
+          "Gappy": "GAPNY",
+          "Hickey": "HICKE",
+          "Muktu": "MUQTU",
+          "Oten": "OTCEN"
+        },
+        "V23": {
+          "Fipeg": "FIPEG"
+        }
+      },
+      "DepartureAirport": "KCLT",
+      "Route": [
+        "KMYR",
+        "KCRE"
+      ],
+      "Altitude": 11000,
+      "Heading": 111,
+      "Speed": 312,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "november two niner two x-ray yankee": {
+      "Callsign": "N292XY",
+      "AircraftType": "C750",
+      "Fixes": {
+        "Conway Horry County": "KHYW",
+        "Florence": "KFLO",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 22": "R22"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "R22": {
+          "Aktuf": "AKTUF",
+          "Cleta": "CLETA",
+          "Cooky": "KOOKE",
+          "Lizep": "LIZEP",
+          "Marfe": "MARFE",
+          "Onobe": "ONOBE"
+        }
+      },
+      "DepartureAirport": "KFLO",
+      "Route": [
+        "KMYR",
+        "KHYW"
+      ],
+      "Altitude": 11000,
+      "Heading": 141,
+      "Speed": 344,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "november two six six yankee x-ray": {
+      "Callsign": "N266YX",
+      "AircraftType": "C337",
+      "Fixes": {
+        "Columbia Metropolitan": "KCAE",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "Localizer Runway 18": "L18",
+        "Visual Runway 18": "V18"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual one eight": "18",
+        "visual runway one eight": "18"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Bevet": "BEVET",
+          "Mulligan": "MULGN",
+          "Pee Dee": "PEDEE",
+          "See You": "CCYOU"
+        },
+        "L18": {
+          "Bevet": "BEVET",
+          "Jokix": "JOKIX",
+          "Mulligan": "MULGN",
+          "Pee Dee": "PEDEE",
+          "See You": "CCYOU"
+        },
+        "V18": {
+          "Pee Dee": "PEDEE"
+        }
+      },
+      "DepartureAirport": "KCAE",
+      "Route": [
+        "KMYR",
+        "KMYR"
+      ],
+      "Altitude": 11000,
+      "Heading": 114,
+      "Speed": 184,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "skymaster six yankee x-ray": {
+      "Callsign": "N266YX/T",
+      "AircraftType": "C337",
+      "Fixes": {
+        "Columbia Metropolitan": "KCAE",
+        "Myrtle Beach": "KMYR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 18": "I18",
+        "Localizer Runway 18": "L18",
+        "Visual Runway 18": "V18"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight": "18",
+        "visual one eight": "18",
+        "visual runway one eight": "18"
+      },
+      "ApproachFixes": {
+        "I18": {
+          "Bevet": "BEVET",
+          "Mulligan": "MULGN",
+          "Pee Dee": "PEDEE",
+          "See You": "CCYOU"
+        },
+        "L18": {
+          "Bevet": "BEVET",
+          "Jokix": "JOKIX",
+          "Mulligan": "MULGN",
+          "Pee Dee": "PEDEE",
+          "See You": "CCYOU"
+        },
+        "V18": {
+          "Pee Dee": "PEDEE"
+        }
+      },
+      "DepartureAirport": "KCAE",
+      "Route": [
+        "KMYR",
+        "KMYR"
+      ],
+      "Altitude": 11000,
+      "Heading": 114,
+      "Speed": 184,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November Five One Whiskey Myrtle Beach departure turn right heading two seven zero climb maintain six thousand\"",
+    "[local-stt] tokens: [november five one whiskey myrtle beach departure turn right heading two seven zero climb maintain six thousand]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [7,13) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R270] (evidence 13.95)",
+    "[local-stt]   [13,17) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C60] (evidence 13.25)",
+    "[local-stt] callsign N51W [0,4): evidence 12.10 (name 1.00, ident 1.00), instructions 27.20 [R270 C60]",
+    "[local-stt] === DecodeTranscript END: \"N51W R270 C60\" (time=13.0569ms) ==="
+  ],
+  "report": "2026-11-30/022757.848-2809"
+}

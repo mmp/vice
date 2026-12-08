@@ -1,0 +1,223 @@
+{
+  "time": "2026-11-29T04:47:41.947152139Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "AOHWJ6H5F5UAKONKYT5VEDSA3V",
+  "transcript": "jet sierra seven boston departure radar contact clear direct to walmart climb maintain one three thirteen thousand",
+  "retry_transcript": "jet set seven boston departure radar contact clear direct to walmart climb maintain one three thirteen thousand",
+  "whisper_duration_ms": 165.757,
+  "audio_duration_ms": 5704,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "JRE707",
+  "command": "DWLMRT C130",
+  "stt_aircraft": {
+    "Alaska seven 82": {
+      "Callsign": "ASA782",
+      "LastAddressed": true,
+      "AircraftType": "B39M",
+      "Fixes": {
+        "ABILENE": "ABI",
+        "Austin Bergstrom": "KAUS",
+        "Force": "FORSS",
+        "L O L": "ELOEL",
+        "Walmart": "WLMRT"
+      },
+      "DepartureAirport": "KAUS",
+      "SID": "ELOEL3",
+      "Route": [
+        "WLMRT",
+        "ELOEL",
+        "FORSS",
+        "ABI",
+        "KSEA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WLMRT",
+          "Location": "N030.44.26.821,W097.51.33.585"
+        },
+        {
+          "Fix": "ELOEL",
+          "Location": "N030.54.19.307,W097.55.14.053"
+        },
+        {
+          "Fix": "FORSS",
+          "Location": "N031.10.19.876,W098.04.39.849"
+        },
+        {
+          "Fix": "ABI",
+          "Location": "N032.28.52.791,W099.51.48.416"
+        },
+        {
+          "Fix": "KSEA",
+          "Location": "N047.26.59.604,W122.18.42.418"
+        }
+      ],
+      "Position": "N030.16.33.864,W097.43.33.427",
+      "Altitude": 4642,
+      "Heading": 344,
+      "Speed": 229,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "JetLinx 11 zero seven": {
+      "Callsign": "JTL1107",
+      "AircraftType": "CL30",
+      "Fixes": {
+        "Austin Bergstrom": "KAUS",
+        "Susie": "SEWZY",
+        "hoof": "HHOOF",
+        "mare": "MMARE",
+        "smurf": "SMRFF",
+        "vader": "VADRR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36L": "I6L",
+        "ILS Runway 36R": "I6R",
+        "RNAV RNP Runway 36L": "R6L",
+        "RNAV RNP Runway 36R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six left": "36L",
+        "visual approach runway three six right": "36R",
+        "visual runway three six left": "36L",
+        "visual runway three six right": "36R",
+        "visual three six left": "36L",
+        "visual three six right": "36R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "bird": "BIIRD",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "jovsa": "JOVSA",
+          "lamas": "LAMAS"
+        },
+        "I6R": {
+          "bald": "BALLD",
+          "finnley": "FNNLY",
+          "shoe": "SSHOE",
+          "zedku": "ZEDKU"
+        },
+        "R6L": {
+          "Hegvo": "HEGVO",
+          "Odine": "ODINE",
+          "Squatch": "SQWCH",
+          "Zilker": "ZILKR",
+          "angs": "ANGGS",
+          "bird": "BIIRD",
+          "bowties": "BOWTZ",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "lady": "LAIDY",
+          "lamas": "LAMAS",
+          "lips": "LIPSS",
+          "poimm": "POIMM",
+          "smurf": "SMRFF",
+          "sukey": "SUKEY"
+        },
+        "R6R": {
+          "Blurg": "BLURG",
+          "R-force": "RFRCE",
+          "Treks": "TREKS",
+          "angs": "ANGGS",
+          "apale": "APALE",
+          "bald": "BALLD",
+          "bowties": "BOWTZ",
+          "finnley": "FNNLY",
+          "lady": "LAIDY",
+          "lips": "LIPSS",
+          "myope": "MYOPE",
+          "poimm": "POIMM",
+          "shoe": "SSHOE",
+          "smurf": "SMRFF",
+          "word": "WRRDD"
+        }
+      },
+      "DepartureAirport": "KDAL",
+      "STAR": "SEWZY6",
+      "Route": [
+        "SEWZY",
+        "VADRR",
+        "HHOOF",
+        "MMARE",
+        "SMRFF",
+        "KAUS"
+      ],
+      "Altitude": 13000,
+      "Heading": 195,
+      "Speed": 323,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "JetShare seven zero seven": {
+      "Callsign": "JRE707",
+      "AircraftType": "C25B",
+      "Fixes": {
+        "Austin Bergstrom": "KAUS",
+        "L O L": "ELOEL",
+        "Walmart": "WLMRT",
+        "klinger": "KLNGR"
+      },
+      "DepartureAirport": "KAUS",
+      "SID": "ELOEL3",
+      "Route": [
+        "WLMRT",
+        "ELOEL",
+        "KLNGR",
+        "MQP",
+        "TSDEL",
+        "KOKC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WLMRT",
+          "Location": "N030.44.26.821,W097.51.33.585"
+        },
+        {
+          "Fix": "ELOEL",
+          "Location": "N030.54.19.307,W097.55.14.053"
+        },
+        {
+          "Fix": "KLNGR",
+          "Location": "N031.13.24.789,W098.02.19.855"
+        },
+        {
+          "Fix": "MQP",
+          "Location": "N032.43.34.251,W097.59.50.771"
+        },
+        {
+          "Fix": "TSDEL",
+          "Location": "N034.53.44.116,W097.19.47.374"
+        },
+        {
+          "Fix": "KOKC",
+          "Location": "N035.23.35.066,W097.36.02.741"
+        }
+      ],
+      "Position": "N030.13.00.558,W097.41.44.882",
+      "HeadingLeg": true,
+      "Altitude": 1896,
+      "Heading": 320,
+      "Speed": 190,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"JetShare seven Austin departure radar contact cleared direct Walmart climb maintain one three thirteen thousand\"",
+    "[local-stt] tokens: [jetshare seven austin departure radar contact cleared direct walmart climb maintain one three thirteen thousand]",
+    "[local-stt]   [3,4) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [4,6) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [6,9) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DWLMRT] (evidence 11.40)",
+    "[local-stt]   [9,15) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C130] (evidence 17.44)",
+    "[local-stt] callsign JRE707 [0,2): evidence 5.81 (name 1.00, ident 0.60), instructions 35.59 [DWLMRT C130]",
+    "[local-stt] === DecodeTranscript END: \"JRE707 DWLMRT C130\" (time=7.7741ms) ==="
+  ],
+  "report": "2026-11-29/044741.947-694"
+}

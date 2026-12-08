@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-24T00:17:54.219698804Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "DNLBELK3Z2OSUMSSIHDJLUGXXL",
+  "transcript": "",
+  "retry_transcript": "hello",
+  "whisper_duration_ms": 73.86,
+  "audio_duration_ms": 328,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {},
+  "report": "2026-11-24/001754.219-3471"
+}

@@ -1,0 +1,432 @@
+{
+  "time": "2026-12-02T08:05:28.958037962Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "AJKSJ7YY4CMG6HSSMXK4YNFV2Q",
+  "transcript": "skywest eighty three zero six slow to final approach speed",
+  "retry_transcript": "skywest eighty three zero six slow to final approach speed",
+  "whisper_duration_ms": 320.515,
+  "audio_duration_ms": 4040,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 (16048MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SKW8306",
+  "command": "SMIN",
+  "stt_aircraft": {
+    "Cair 74": {
+      "Callsign": "KAP74",
+      "AircraftType": "C402",
+      "Fixes": {
+        "D-see": "DCEEE",
+        "Fryman": "FRYMN",
+        "GREAT FALLS": "GTF",
+        "Great Falls": "KGTF",
+        "hoxek": "HOXEK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 3": "I3",
+        "Localizer Runway 3": "L3",
+        "RNAV Y Runway 3": "Y3",
+        "RNAV Z Runway 3": "Z3",
+        "VOR Runway 3": "O3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "I3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "hoxek": "HOXEK"
+        },
+        "L3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "hoxek": "HOXEK"
+        },
+        "O3": {
+          "Bilty": "BILTE",
+          "GREAT FALLS": "GTF",
+          "Jake": "JAYKE",
+          "Kyle": "KYELL",
+          "figmo": "FIGMU"
+        },
+        "Y3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "Roscoe": "ROSOE",
+          "Woken": "WOKEN",
+          "hoxek": "HOXEK"
+        },
+        "Z3": {
+          "Auer": "AUERR",
+          "Belt": "BELLT",
+          "D-see": "DCEEE",
+          "Dvint": "DVINT",
+          "Hantz": "HANTZ",
+          "Jake": "JAYKE",
+          "Kepper": "KEPPR",
+          "Kyle": "KYELL",
+          "Missouri": "MSURY",
+          "Mudler": "MUDLR",
+          "Nymph": "NIMPH",
+          "Pushkin": "PSHKN",
+          "Shimmy": "SHIMY",
+          "Tester": "TESTR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 3",
+      "DepartureAirport": "KBIL",
+      "Route": [
+        "GTF",
+        "KGTF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "GTF",
+          "Location": "N047.26.59.934,W111.24.43.786"
+        },
+        {
+          "Fix": "KGTF",
+          "Location": "N047.28.56.279,W111.22.13.026"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GTF",
+            "Location": "N047.26.59.934,W111.24.43.786"
+          },
+          {
+            "Fix": "FRYMN",
+            "Location": "N047.17.32.394,W111.38.36.824",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "DCEEE",
+            "Location": "N047.23.07.669,W111.30.26.065",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HOXEK",
+            "Location": "N047.06.38.158,W111.37.56.367",
+            "IAF": true
+          },
+          {
+            "Fix": "FRYMN",
+            "Location": "N047.17.32.394,W111.38.36.824",
+            "IF": true
+          },
+          {
+            "Fix": "DCEEE",
+            "Location": "N047.23.07.669,W111.30.26.065",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N047.15.41.651,W111.11.53.095",
+      "Altitude": 11000,
+      "Heading": 240,
+      "Speed": 163,
+      "AssignedHeading": 240,
+      "State": "arrival",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A",
+      "LAHSORunways": [
+        "17",
+        "35"
+      ]
+    },
+    "Horizon Air 25 36": {
+      "Callsign": "QXE2536",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Great Falls": "KGTF",
+        "HELENA": "HLN",
+        "WHITEHALL": "HIA"
+      },
+      "DepartureAirport": "KGTF",
+      "Route": [
+        "HLN",
+        "HIA",
+        "DOXIE",
+        "CHASS",
+        "PDT",
+        "JKNOX",
+        "KPDX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HLN",
+          "Location": "N046.36.24.548,W111.57.12.485"
+        },
+        {
+          "Fix": "HIA",
+          "Location": "N045.51.42.429,W112.10.10.592"
+        },
+        {
+          "Fix": "DOXIE",
+          "Location": "N045.50.20.223,W115.10.16.882"
+        },
+        {
+          "Fix": "CHASS",
+          "Location": "N045.45.22.604,W117.44.56.704"
+        },
+        {
+          "Fix": "PDT",
+          "Location": "N045.41.54.317,W118.56.19.367"
+        },
+        {
+          "Fix": "JKNOX",
+          "Location": "N045.31.02.649,W120.24.40.737"
+        },
+        {
+          "Fix": "KPDX",
+          "Location": "N045.35.19.345,W122.35.48.733"
+        }
+      ],
+      "Position": "N047.09.13.106,W111.31.03.061",
+      "Altitude": 13000,
+      "Heading": 198,
+      "Speed": 338,
+      "State": "departure",
+      "ControllerFrequency": "1A",
+      "TrackingController": "C19"
+    },
+    "SkyWest 69 zero five": {
+      "Callsign": "SKW6905",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "D-see": "DCEEE",
+        "Fryman": "FRYMN",
+        "GREAT FALLS": "GTF",
+        "Great Falls": "KGTF",
+        "gtf": "gtf",
+        "hoxek": "HOXEK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 3": "I3",
+        "Localizer Runway 3": "L3",
+        "RNAV Y Runway 3": "Y3",
+        "RNAV Z Runway 3": "Z3",
+        "VOR Runway 3": "O3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "I3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "hoxek": "HOXEK"
+        },
+        "L3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "hoxek": "HOXEK"
+        },
+        "O3": {
+          "Bilty": "BILTE",
+          "GREAT FALLS": "GTF",
+          "Jake": "JAYKE",
+          "Kyle": "KYELL",
+          "figmo": "FIGMU"
+        },
+        "Y3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "Roscoe": "ROSOE",
+          "Woken": "WOKEN",
+          "hoxek": "HOXEK"
+        },
+        "Z3": {
+          "Auer": "AUERR",
+          "Belt": "BELLT",
+          "D-see": "DCEEE",
+          "Dvint": "DVINT",
+          "Hantz": "HANTZ",
+          "Jake": "JAYKE",
+          "Kepper": "KEPPR",
+          "Kyle": "KYELL",
+          "Missouri": "MSURY",
+          "Mudler": "MUDLR",
+          "Nymph": "NIMPH",
+          "Pushkin": "PSHKN",
+          "Shimmy": "SHIMY",
+          "Tester": "TESTR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 3",
+      "DepartureAirport": "KDEN",
+      "Route": [
+        "gtf",
+        "KGTF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "gtf",
+          "Location": "N047.26.59.934,W111.24.43.786"
+        },
+        {
+          "Fix": "KGTF",
+          "Location": "N047.28.56.279,W111.22.13.026"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GTF",
+            "Location": "N047.26.59.934,W111.24.43.786"
+          },
+          {
+            "Fix": "FRYMN",
+            "Location": "N047.17.32.394,W111.38.36.824",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "DCEEE",
+            "Location": "N047.23.07.669,W111.30.26.065",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HOXEK",
+            "Location": "N047.06.38.158,W111.37.56.367",
+            "IAF": true
+          },
+          {
+            "Fix": "FRYMN",
+            "Location": "N047.17.32.394,W111.38.36.824",
+            "IF": true
+          },
+          {
+            "Fix": "DCEEE",
+            "Location": "N047.23.07.669,W111.30.26.065",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N047.31.29.126,W111.29.03.750",
+      "Altitude": 13000,
+      "Heading": 194,
+      "Speed": 341,
+      "AssignedHeading": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A",
+      "LAHSORunways": [
+        "17",
+        "35"
+      ]
+    },
+    "SkyWest 83 zero six": {
+      "Callsign": "SKW8306",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "D-see": "DCEEE",
+        "Fryman": "FRYMN",
+        "GREAT FALLS": "GTF",
+        "Great Falls": "KGTF",
+        "hoxek": "HOXEK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 3": "I3",
+        "Localizer Runway 3": "L3",
+        "RNAV Y Runway 3": "Y3",
+        "RNAV Z Runway 3": "Z3",
+        "VOR Runway 3": "O3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "I3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "hoxek": "HOXEK"
+        },
+        "L3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "hoxek": "HOXEK"
+        },
+        "O3": {
+          "Bilty": "BILTE",
+          "GREAT FALLS": "GTF",
+          "Jake": "JAYKE",
+          "Kyle": "KYELL",
+          "figmo": "FIGMU"
+        },
+        "Y3": {
+          "D-see": "DCEEE",
+          "Fryman": "FRYMN",
+          "GREAT FALLS": "GTF",
+          "Roscoe": "ROSOE",
+          "Woken": "WOKEN",
+          "hoxek": "HOXEK"
+        },
+        "Z3": {
+          "Auer": "AUERR",
+          "Belt": "BELLT",
+          "D-see": "DCEEE",
+          "Dvint": "DVINT",
+          "Hantz": "HANTZ",
+          "Jake": "JAYKE",
+          "Kepper": "KEPPR",
+          "Kyle": "KYELL",
+          "Missouri": "MSURY",
+          "Mudler": "MUDLR",
+          "Nymph": "NIMPH",
+          "Pushkin": "PSHKN",
+          "Shimmy": "SHIMY",
+          "Tester": "TESTR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 3",
+      "DepartureAirport": "KDEN",
+      "Route": [
+        "KGTF"
+      ],
+      "Altitude": 6538,
+      "Heading": 60,
+      "Speed": 183,
+      "AssignedHeading": 33,
+      "State": "cleared approach",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A",
+      "LAHSORunways": [
+        "17",
+        "35"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Skywest 83 zero six low to final approach speed\"",
+    "[local-stt] tokens: [skywest 83 zero six low to final approach speed]",
+    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt] callsign SKW8306 [0,4): evidence 13.05 (name 1.00, ident 1.00), instructions 2.10 []",
+    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt] callsign SKW8306 [0,5): evidence 12.73 (name 1.00, ident 1.00), instructions 2.10 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=8.2497ms) ==="
+  ],
+  "report": "2026-12-02/080528.958-9974"
+}

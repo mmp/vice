@@ -1,0 +1,319 @@
+{
+  "time": "2026-12-01T03:09:04.060341888Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "CDDP2CTBELP5PPXKRAOI7PFR7X",
+  "transcript": "five romeo echo maintain one eight zero knots until four mile final",
+  "retry_transcript": "five romeo echo maintain one eight zero knots until four mile final",
+  "whisper_duration_ms": 104.489,
+  "audio_duration_ms": 5704,
+  "processor": "GPU: Apple M5, 10 CPU / 10 GPU cores, 24GB",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N245RE",
+  "command": "S180/U4",
+  "stt_aircraft": {
+    "gulfstream G five hundred five romeo echo": {
+      "Callsign": "N245RE/T",
+      "AircraftType": "GA5C",
+      "Fixes": {
+        "Dandy": "DANDY",
+        "Leesy": "LEESY",
+        "Teterboro": "KTEB",
+        "Torby": "TORBY",
+        "Vings": "VINGS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 6": "I6",
+        "ILS Z Runway 6": "IZ6",
+        "RNAV X Runway 6": "RX6",
+        "RNAV Y Runway 6": "RY6",
+        "RNAV Z Runway 6": "RZ6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "I6": {
+          "Dandy": "DANDY",
+          "Leesy": "LEESY",
+          "Torby": "TORBY",
+          "Vings": "VINGS"
+        },
+        "IZ6": {
+          "Alida": "ALIDA",
+          "Coate": "COATE",
+          "Dandy": "DANDY",
+          "Elize": "ELIZE",
+          "Leesy": "LEESY",
+          "Malcon": "MALCN",
+          "SOLBERG": "SBJ",
+          "STILLWATER": "STW",
+          "Torby": "TORBY",
+          "Vings": "VINGS",
+          "Wawa": "WAWAH"
+        },
+        "RX6": {
+          "Alida": "ALIDA",
+          "Coate": "COATE",
+          "Elize": "ELIZE",
+          "Frankie": "FRNKI",
+          "Jersey": "JERSE",
+          "Pesme": "PESME",
+          "SOLBERG": "SBJ",
+          "STILLWATER": "STW",
+          "Teebern": "TBERN"
+        },
+        "RY6": {
+          "Alida": "ALIDA",
+          "Coate": "COATE",
+          "Dandy": "DANDY",
+          "Elize": "ELIZE",
+          "Leesy": "LEESY",
+          "Malcon": "MALCN",
+          "SOLBERG": "SBJ",
+          "STILLWATER": "STW",
+          "Torby": "TORBY",
+          "Vings": "VINGS",
+          "Wawa": "WAWAH"
+        },
+        "RZ6": {
+          "Awkeb": "AWKEB",
+          "Catxo": "CATXO",
+          "Coate": "COATE",
+          "Elize": "ELIZE",
+          "Evege": "EVEGE",
+          "Guzti": "GUZTI",
+          "Holler": "HOLUR",
+          "Offec": "OFFEC",
+          "SOLBERG": "SBJ",
+          "STILLWATER": "STW"
+        }
+      },
+      "AssignedApproach": "ILS Runway 6",
+      "DepartureAirport": "KOPF",
+      "STAR": "JAIKE4",
+      "Route": [
+        "VINGS",
+        "LEESY",
+        "DANDY",
+        "TORBY",
+        "KTEB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "VINGS",
+          "Location": "N040.42.36.793,W074.16.12.921"
+        },
+        {
+          "Fix": "LEESY",
+          "Location": "N040.44.43.685,W074.13.07.527"
+        },
+        {
+          "Fix": "DANDY",
+          "Location": "N040.46.48.105,W074.10.05.484"
+        },
+        {
+          "Fix": "TORBY",
+          "Location": "N040.48.11.986,W074.08.02.574"
+        },
+        {
+          "Fix": "KTEB",
+          "Location": "N040.51.00.365,W074.03.39.012"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VINGS",
+            "Location": "N040.42.36.793,W074.16.12.921",
+            "IF": true
+          },
+          {
+            "Fix": "LEESY",
+            "Location": "N040.44.43.685,W074.13.07.527"
+          },
+          {
+            "Fix": "DANDY",
+            "Location": "N040.46.48.105,W074.10.05.484"
+          },
+          {
+            "Fix": "TORBY",
+            "Location": "N040.48.11.986,W074.08.02.574",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.37.50.434,W074.28.00.606",
+      "Altitude": 3017,
+      "Heading": 74,
+      "Speed": 240,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "4H",
+      "TrackingController": "4H",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "1",
+        "19"
+      ]
+    },
+    "november two four five romeo echo": {
+      "Callsign": "N245RE",
+      "LastAddressed": true,
+      "AircraftType": "GA5C",
+      "Fixes": {
+        "Dandy": "DANDY",
+        "Leesy": "LEESY",
+        "Teterboro": "KTEB",
+        "Torby": "TORBY",
+        "Vings": "VINGS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 6": "I6",
+        "ILS Z Runway 6": "IZ6",
+        "RNAV X Runway 6": "RX6",
+        "RNAV Y Runway 6": "RY6",
+        "RNAV Z Runway 6": "RZ6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "I6": {
+          "Dandy": "DANDY",
+          "Leesy": "LEESY",
+          "Torby": "TORBY",
+          "Vings": "VINGS"
+        },
+        "IZ6": {
+          "Alida": "ALIDA",
+          "Coate": "COATE",
+          "Dandy": "DANDY",
+          "Elize": "ELIZE",
+          "Leesy": "LEESY",
+          "Malcon": "MALCN",
+          "SOLBERG": "SBJ",
+          "STILLWATER": "STW",
+          "Torby": "TORBY",
+          "Vings": "VINGS",
+          "Wawa": "WAWAH"
+        },
+        "RX6": {
+          "Alida": "ALIDA",
+          "Coate": "COATE",
+          "Elize": "ELIZE",
+          "Frankie": "FRNKI",
+          "Jersey": "JERSE",
+          "Pesme": "PESME",
+          "SOLBERG": "SBJ",
+          "STILLWATER": "STW",
+          "Teebern": "TBERN"
+        },
+        "RY6": {
+          "Alida": "ALIDA",
+          "Coate": "COATE",
+          "Dandy": "DANDY",
+          "Elize": "ELIZE",
+          "Leesy": "LEESY",
+          "Malcon": "MALCN",
+          "SOLBERG": "SBJ",
+          "STILLWATER": "STW",
+          "Torby": "TORBY",
+          "Vings": "VINGS",
+          "Wawa": "WAWAH"
+        },
+        "RZ6": {
+          "Awkeb": "AWKEB",
+          "Catxo": "CATXO",
+          "Coate": "COATE",
+          "Elize": "ELIZE",
+          "Evege": "EVEGE",
+          "Guzti": "GUZTI",
+          "Holler": "HOLUR",
+          "Offec": "OFFEC",
+          "SOLBERG": "SBJ",
+          "STILLWATER": "STW"
+        }
+      },
+      "AssignedApproach": "ILS Runway 6",
+      "DepartureAirport": "KOPF",
+      "STAR": "JAIKE4",
+      "Route": [
+        "VINGS",
+        "LEESY",
+        "DANDY",
+        "TORBY",
+        "KTEB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "VINGS",
+          "Location": "N040.42.36.793,W074.16.12.921"
+        },
+        {
+          "Fix": "LEESY",
+          "Location": "N040.44.43.685,W074.13.07.527"
+        },
+        {
+          "Fix": "DANDY",
+          "Location": "N040.46.48.105,W074.10.05.484"
+        },
+        {
+          "Fix": "TORBY",
+          "Location": "N040.48.11.986,W074.08.02.574"
+        },
+        {
+          "Fix": "KTEB",
+          "Location": "N040.51.00.365,W074.03.39.012"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VINGS",
+            "Location": "N040.42.36.793,W074.16.12.921",
+            "IF": true
+          },
+          {
+            "Fix": "LEESY",
+            "Location": "N040.44.43.685,W074.13.07.527"
+          },
+          {
+            "Fix": "DANDY",
+            "Location": "N040.46.48.105,W074.10.05.484"
+          },
+          {
+            "Fix": "TORBY",
+            "Location": "N040.48.11.986,W074.08.02.574",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.37.50.434,W074.28.00.606",
+      "Altitude": 3017,
+      "Heading": 74,
+      "Speed": 240,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "4H",
+      "TrackingController": "4H",
+      "LAHSORunways": [
+        "1",
+        "19"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"five romeo echo maintain one eight zero not until four miles final\"",
+    "[local-stt] tokens: [five romeo echo maintain one eight zero not until four miles final]",
+    "[local-stt]   [3,11) \"maintain [speed] {speed_steps}\" -\u003e [S180] (evidence 12.27)",
+    "[local-stt] callsign N245RE [0,3): evidence 4.93 (name 0.00, ident 0.70), instructions 10.27 [S180]",
+    "[local-stt] === DecodeTranscript END: \"N245RE S180\" (time=4.889084ms) ==="
+  ],
+  "report": "2026-12-01/030904.060-6086"
+}

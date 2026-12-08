@@ -1,0 +1,452 @@
+{
+  "time": "2026-11-29T02:04:57.632259124Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "TX4L5JV2LUQHA55CANWRHW6Q7U",
+  "transcript": "southwest forty two ninety raleigh departure radar contact proceed direct Shepard climb and maintain one two thousand",
+  "retry_transcript": "southwest forty two ninety raleigh departure radar contact proceed direct to shepard climb and maintain one two thousand",
+  "whisper_duration_ms": 236.316,
+  "audio_duration_ms": 7496,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 Ti (15995MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SWA4290",
+  "command": "DSHPRD C120",
+  "stt_aircraft": {
+    "Blue Streak 11 zero three": {
+      "Callsign": "JIA1103",
+      "LastAddressed": true,
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Boula": "BOULE",
+        "Charlotte Douglas": "KCLT",
+        "Chowder": "CHWDR",
+        "Deemster": "DMSTR",
+        "Malner": "MALNR",
+        "Nigel": "NYGEL",
+        "Ottos": "OTTOS",
+        "Raleigh-Durham": "KRDU",
+        "Wepas": "WEPAS",
+        "shoe": "SCHOO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "Y5L",
+        "RNAV Y Runway 5R": "Y5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "I5R": {
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Y5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "Y5R": {
+          "Amort": "AMORT",
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Z5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Jemy": "JEMMY",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "Zosap": "ZOSAP",
+          "heave": "HEAVE",
+          "shoe": "SCHOO"
+        },
+        "Z5R": {
+          "Beach": "BEICH",
+          "Cats": "CATTZ",
+          "Defer": "DEFER",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "Stint": "STINT",
+          "Wosbo": "WOSBO",
+          "peck it": "PECIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5L",
+      "DepartureAirport": "KCLT",
+      "STAR": "DMSTR2",
+      "Route": [
+        "DMSTR",
+        "MALNR",
+        "NYGEL",
+        "OTTOS",
+        "KRDU"
+      ],
+      "Altitude": 14334,
+      "Heading": 14,
+      "Speed": 371,
+      "AssignedAltitude": 4000,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Delta 41 41": {
+      "Callsign": "DAL4141",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Beach": "BEICH",
+        "Cats": "CATTZ",
+        "Defer": "DEFER",
+        "Karoo": "KAROO",
+        "Mufly": "MUFLY",
+        "Ochre": "OCHRE",
+        "Ottos": "OTTOS",
+        "Purmy": "PURME",
+        "Raleigh-Durham": "KRDU",
+        "Ratty": "RATTY",
+        "Stint": "STINT",
+        "Tackle": "TAQLE",
+        "Wosbo": "WOSBO",
+        "peck it": "PECIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "Y5L",
+        "RNAV Y Runway 5R": "Y5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "I5R": {
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Y5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "Y5R": {
+          "Amort": "AMORT",
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Z5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Jemy": "JEMMY",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "Zosap": "ZOSAP",
+          "heave": "HEAVE",
+          "shoe": "SCHOO"
+        },
+        "Z5R": {
+          "Beach": "BEICH",
+          "Cats": "CATTZ",
+          "Defer": "DEFER",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "Stint": "STINT",
+          "Wosbo": "WOSBO",
+          "peck it": "PECIT"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 5R",
+      "DepartureAirport": "KJFK",
+      "STAR": "TAQLE3",
+      "Route": [
+        "TAQLE",
+        "KAROO",
+        "MUFLY",
+        "OCHRE",
+        "STINT",
+        "KRDU"
+      ],
+      "Altitude": 15000,
+      "Heading": 249,
+      "Speed": 355,
+      "AssignedAltitude": 6000,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Jazz eight zero five": {
+      "Callsign": "JZA805",
+      "AircraftType": "DH8D",
+      "Fixes": {
+        "Billa": "BILLA",
+        "Boula": "BOULE",
+        "Chowder": "CHWDR",
+        "Gable": "GABLR",
+        "Jemy": "JEMMY",
+        "Ottos": "OTTOS",
+        "Raleigh-Durham": "KRDU",
+        "Wepas": "WEPAS",
+        "Zosap": "ZOSAP",
+        "blanker": "BLNKR",
+        "heave": "HEAVE",
+        "shoe": "SCHOO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "Y5L",
+        "RNAV Y Runway 5R": "Y5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "I5R": {
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Y5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "Y5R": {
+          "Amort": "AMORT",
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Z5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Jemy": "JEMMY",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "Zosap": "ZOSAP",
+          "heave": "HEAVE",
+          "shoe": "SCHOO"
+        },
+        "Z5R": {
+          "Beach": "BEICH",
+          "Cats": "CATTZ",
+          "Defer": "DEFER",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "Stint": "STINT",
+          "Wosbo": "WOSBO",
+          "peck it": "PECIT"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 5L",
+      "DepartureAirport": "CYYZ",
+      "STAR": "ALDAN4",
+      "Route": [
+        "BILLA",
+        "BLNKR",
+        "GABLR",
+        "HEAVE",
+        "KRDU"
+      ],
+      "Altitude": 12000,
+      "Heading": 177,
+      "Speed": 307,
+      "AssignedAltitude": 6000,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Southwest 42 90": {
+      "Callsign": "SWA4290",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Kay-Tar": "CATAR",
+        "Raleigh-Durham": "KRDU",
+        "Shepherd": "SHPRD",
+        "Wolf": "WLFFF"
+      },
+      "DepartureAirport": "KRDU",
+      "SID": "SHPRD4",
+      "Route": [
+        "CATAR",
+        "WLFFF",
+        "SHPRD",
+        "VXV",
+        "BNA",
+        "KSTL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CATAR",
+          "Location": "N035.50.07.438,W079.18.00.670"
+        },
+        {
+          "Fix": "WLFFF",
+          "Location": "N035.49.03.415,W079.32.05.518"
+        },
+        {
+          "Fix": "SHPRD",
+          "Location": "N035.39.15.564,W080.28.36.366"
+        },
+        {
+          "Fix": "VXV",
+          "Location": "N035.54.17.418,W083.53.40.971"
+        },
+        {
+          "Fix": "BNA",
+          "Location": "N036.08.13.066,W086.41.05.194"
+        },
+        {
+          "Fix": "KSTL",
+          "Location": "N038.44.55.317,W090.22.12.092"
+        }
+      ],
+      "Position": "N035.54.20.893,W078.44.47.365",
+      "HeadingLeg": true,
+      "Altitude": 2445,
+      "Heading": 54,
+      "Speed": 210,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "Southwest two zero seven": {
+      "Callsign": "SWA207",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Bexgo": "BEXGO",
+        "Bousy": "BOUSY",
+        "Raleigh-Durham": "KRDU",
+        "Thump": "THHMP"
+      },
+      "DepartureAirport": "KRDU",
+      "SID": "BEXGO5",
+      "Route": [
+        "BEXGO",
+        "BOUSY",
+        "THHMP",
+        "KBWI"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BEXGO",
+          "Location": "N036.30.00.096,W078.12.07.706"
+        },
+        {
+          "Fix": "BOUSY",
+          "Location": "N036.49.04.404,W077.54.05.086"
+        },
+        {
+          "Fix": "THHMP",
+          "Location": "N037.29.29.471,W077.19.08.757"
+        },
+        {
+          "Fix": "KBWI",
+          "Location": "N039.10.32.620,W076.40.08.367"
+        }
+      ],
+      "Position": "N035.58.09.477,W078.43.23.732",
+      "Altitude": 4363,
+      "Heading": 46,
+      "Speed": 227,
+      "AssignedAltitude": 12000,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest Forty Two Ninety, Riley to Parchner, radar contact proceed direct Shepherd climb and maintain one two thousand\"",
+    "[local-stt] tokens: [southwest forty two ninety riley to parchner radar contact proceed direct shepherd climb and maintain one two thousand]",
+    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [9,12) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DSHPRD] (evidence 11.20)",
+    "[local-stt]   [12,18) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 15.30)",
+    "[local-stt] callsign SWA4290 [0,4): evidence 12.00 (name 1.00, ident 1.00), instructions 29.25 [DSHPRD C120]",
+    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [9,12) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DSHPRD] (evidence 11.20)",
+    "[local-stt]   [12,18) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 15.30)",
+    "[local-stt] callsign SWA4290 [0,5): evidence 11.35 (name 1.00, ident 1.00), instructions 29.25 [DSHPRD C120]",
+    "[local-stt] === DecodeTranscript END: \"SWA4290 DSHPRD C120\" (time=26.4905ms) ==="
+  ],
+  "report": "2026-11-29/020457.632-252"
+}

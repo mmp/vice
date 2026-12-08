@@ -1,0 +1,212 @@
+{
+  "time": "2026-11-20T22:05:34.45040738Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "FOIWPO565G4VAYRU3ONBXMVPUE",
+  "transcript": "skywest sixty four sixty eight  la o continue descend and maintain flight level two four zero",
+  "retry_transcript": "SkyWest Sixty Four Sixty Eight  la One Center maintain flight level two four zero",
+  "whisper_duration_ms": 622.497,
+  "audio_duration_ms": 4552,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SKW6468",
+  "command": "D240",
+  "stt_aircraft": {
+    "SkyWest 64 68": {
+      "Callsign": "SKW6468",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Carv": "CARVV",
+        "Pozur": "POZUR",
+        "Sacramento": "KSMF",
+        "Slammer": "SLMMR",
+        "Tenco": "TENCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "RNAV Y Runway 17L": "RY7L",
+        "RNAV Y Runway 17R": "RY7R",
+        "RNAV Z Runway 17L": "RZ7L",
+        "RNAV Z Runway 17R": "RZ7R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Dirby": "DIRBE",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "I7R": {
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RY7L": {
+          "Dirby": "DIRBE",
+          "Jamim": "JAMIM",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "RY7R": {
+          "Amune": "AMUNE",
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RZ7L": {
+          "Juluk": "JULUK",
+          "Mukvy": "MUKVY",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Uwfur": "UWFUR",
+          "Uzizy": "UZIZY",
+          "Wenud": "WENUD",
+          "Woski": "WOSKI",
+          "Zimam": "ZIMAM",
+          "fikan": "FIKAN"
+        },
+        "RZ7R": {
+          "Jokuv": "JOKUV",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Waxis": "WAXIX",
+          "Zimam": "ZIMAM",
+          "Zolov": "ZOLOV",
+          "fikan": "FIKAN",
+          "wipeb": "WIPEB"
+        }
+      },
+      "STAR": "SLMMR5",
+      "Route": [
+        "CARVV",
+        "SLMMR",
+        "POZUR",
+        "TENCO",
+        "KSMF"
+      ],
+      "Altitude": 30303,
+      "Heading": 287,
+      "Speed": 423,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "Southwest eight 57": {
+      "Callsign": "SWA857",
+      "LastAddressed": true,
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Pozur": "POZUR",
+        "Sacramento": "KSMF",
+        "Slammer": "SLMMR",
+        "Tenco": "TENCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "RNAV Y Runway 17L": "RY7L",
+        "RNAV Y Runway 17R": "RY7R",
+        "RNAV Z Runway 17L": "RZ7L",
+        "RNAV Z Runway 17R": "RZ7R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Dirby": "DIRBE",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "I7R": {
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RY7L": {
+          "Dirby": "DIRBE",
+          "Jamim": "JAMIM",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "RY7R": {
+          "Amune": "AMUNE",
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RZ7L": {
+          "Juluk": "JULUK",
+          "Mukvy": "MUKVY",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Uwfur": "UWFUR",
+          "Uzizy": "UZIZY",
+          "Wenud": "WENUD",
+          "Woski": "WOSKI",
+          "Zimam": "ZIMAM",
+          "fikan": "FIKAN"
+        },
+        "RZ7R": {
+          "Jokuv": "JOKUV",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Waxis": "WAXIX",
+          "Zimam": "ZIMAM",
+          "Zolov": "ZOLOV",
+          "fikan": "FIKAN",
+          "wipeb": "WIPEB"
+        }
+      },
+      "STAR": "SLMMR5",
+      "Route": [
+        "SLMMR",
+        "POZUR",
+        "TENCO",
+        "KSMF"
+      ],
+      "Altitude": 24000,
+      "Heading": 266,
+      "Speed": 368,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Skywest 64 68 to that line, local incentive to descend and maintain flight level two four zero\"",
+    "[local-stt] tokens: [skywest 64 68 to that line local incentive to descend and maintain flight level two four zero]",
+    "[local-stt]   [9,17) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
+    "[local-stt] callsign SKW6468 [0,3): evidence 13.25 (name 1.00, ident 1.00), instructions 19.20 [D240]",
+    "[local-stt] === DecodeTranscript END: \"SKW6468 D240\" (time=16.2711ms) ==="
+  ],
+  "report": "2026-11-20/220534.450-866"
+}

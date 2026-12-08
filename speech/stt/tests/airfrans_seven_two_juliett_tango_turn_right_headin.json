@@ -1,0 +1,384 @@
+{
+  "time": "2026-11-30T13:26:55.684297515Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ODFQ5JWN6EE5PGFHH73OTZQROY",
+  "transcript": "airfrans seven two juliett tango turn right heading two five zero maintain three thousand until established on the localizer cleared ias approach runway two eight right maintain one nine zero knots for now",
+  "retry_transcript": "air france seven two juliett tango turn right heading two five zero maintaining three thousand until established on a localizer cleared ILS approach runway two eight right maintain one nine zero knots for now",
+  "whisper_duration_ms": 4653.141,
+  "audio_duration_ms": 8648,
+  "processor": "CPU: windows/amd64 (16 cores)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AFR72JT",
+  "command": "R250 A30 CI8R S190",
+  "stt_aircraft": {
+    "Air France 72 juliet tango": {
+      "Callsign": "AFR72JT",
+      "AircraftType": "E190",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "TUL",
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TUL",
+          "Location": "N036.11.46.517,W095.47.17.136"
+        },
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.11.29.131,W095.13.26.616",
+      "Altitude": 3000,
+      "Heading": 198,
+      "Speed": 212,
+      "AssignedHeading": 200,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Delta 12 12": {
+      "Callsign": "DAL1212",
+      "AircraftType": "B752",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "ADCOK",
+        "RUSTY",
+        "WOODY",
+        "KAAC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ADCOK",
+          "Location": "N036.08.37.868,W095.25.40.090"
+        },
+        {
+          "Fix": "RUSTY",
+          "Location": "N036.09.12.241,W095.29.41.652"
+        },
+        {
+          "Fix": "WOODY",
+          "Location": "N036.09.43.511,W095.33.21.214"
+        },
+        {
+          "Fix": "KAAC",
+          "Location": "N036.10.14.932,W095.39.37.331"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GRAYY",
+            "Location": "N036.08.04.524,W095.21.45.862",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ADCOK",
+            "Location": "N036.08.37.868,W095.25.40.090"
+          },
+          {
+            "Fix": "RUSTY",
+            "Location": "N036.09.12.241,W095.29.41.652"
+          },
+          {
+            "Fix": "WOODY",
+            "Location": "N036.09.43.511,W095.33.21.214",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N036.08.05.128,W095.21.59.815",
+      "Altitude": 3000,
+      "Heading": 277,
+      "Speed": 211,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Delta 91": {
+      "Callsign": "DAL91",
+      "AircraftType": "B753",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "KAAC"
+      ],
+      "Altitude": 5301,
+      "Heading": 160,
+      "Speed": 211,
+      "AssignedHeading": 160,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Endeavor 62 69": {
+      "Callsign": "EDV6269",
+      "LastAddressed": true,
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 3147,
+      "Heading": 100,
+      "Speed": 193,
+      "AssignedHeading": 100,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Hawaiian three 77": {
+      "Callsign": "HAL377",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 7000,
+      "Heading": 150,
+      "Speed": 231,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "SkyWest 86 88": {
+      "Callsign": "SKW8688",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 7000,
+      "Heading": 100,
+      "Speed": 242,
+      "AssignedHeading": 100,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"airfrans seven two juliett tango turn right heading two five zero maintain three thousand until established normal climb your kraero oscar progerly two eight rate maintain one nine zero now thats for now\"",
+    "[local-stt] tokens: [airfrans seven two juliett tango turn right heading two five zero maintain three thousand until established normal climb your kraero oscar progerly two eight rate maintain one nine zero now thats for now]",
+    "[local-stt]   [5,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R250] (evidence 12.90)",
+    "[local-stt]   [11,16) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 18.50)",
+    "[local-stt]   [25,33) \"maintain [speed] {speed_steps}\" -\u003e [S190] (evidence 13.10)",
+    "[local-stt] callsign AFR72JT [0,5): evidence 15.00 (name 0.95, ident 1.00), instructions 38.50 [R250 A30 S190]",
+    "[local-stt] === DecodeTranscript END: \"AFR72JT R250 A30 S190\" (time=34.7844ms) ==="
+  ],
+  "report": "2026-11-30/132655.684-4173"
+}

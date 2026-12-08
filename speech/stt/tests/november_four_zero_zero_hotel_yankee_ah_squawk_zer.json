@@ -1,0 +1,760 @@
+{
+  "time": "2026-11-29T04:59:24.148062649Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "AOHWJ6H5F5UAKONKYT5VEDSA3V",
+  "transcript": "november four zero zero hotel yankee ah squawk zero two zero seven",
+  "retry_transcript": "november four zero zero hotel yankee ah squawk zero two zero seven",
+  "whisper_duration_ms": 200.327,
+  "audio_duration_ms": 5448,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N400HY",
+  "command": "SQ0207",
+  "stt_aircraft": {
+    "Endeavor 50 zero five": {
+      "Callsign": "EDV5005",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Austin Bergstrom": "KAUS",
+        "bald": "BALLD",
+        "finnley": "FNNLY",
+        "shoe": "SSHOE",
+        "smurf": "SMRFF",
+        "zedku": "ZEDKU"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36L": "I6L",
+        "ILS Runway 36R": "I6R",
+        "RNAV RNP Runway 36L": "R6L",
+        "RNAV RNP Runway 36R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six left": "36L",
+        "visual approach runway three six right": "36R",
+        "visual runway three six left": "36L",
+        "visual runway three six right": "36R",
+        "visual three six left": "36L",
+        "visual three six right": "36R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "bird": "BIIRD",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "jovsa": "JOVSA",
+          "lamas": "LAMAS"
+        },
+        "I6R": {
+          "bald": "BALLD",
+          "finnley": "FNNLY",
+          "shoe": "SSHOE",
+          "zedku": "ZEDKU"
+        },
+        "R6L": {
+          "Hegvo": "HEGVO",
+          "Odine": "ODINE",
+          "Squatch": "SQWCH",
+          "Zilker": "ZILKR",
+          "angs": "ANGGS",
+          "bird": "BIIRD",
+          "bowties": "BOWTZ",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "lady": "LAIDY",
+          "lamas": "LAMAS",
+          "lips": "LIPSS",
+          "poimm": "POIMM",
+          "smurf": "SMRFF",
+          "sukey": "SUKEY"
+        },
+        "R6R": {
+          "Blurg": "BLURG",
+          "R-force": "RFRCE",
+          "Treks": "TREKS",
+          "angs": "ANGGS",
+          "apale": "APALE",
+          "bald": "BALLD",
+          "bowties": "BOWTZ",
+          "finnley": "FNNLY",
+          "lady": "LAIDY",
+          "lips": "LIPSS",
+          "myope": "MYOPE",
+          "poimm": "POIMM",
+          "shoe": "SSHOE",
+          "smurf": "SMRFF",
+          "word": "WRRDD"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36R",
+      "DepartureAirport": "KCVG",
+      "STAR": "SEWZY6",
+      "Route": [
+        "SMRFF",
+        "KAUS"
+      ],
+      "Altitude": 5044,
+      "Heading": 173,
+      "Speed": 233,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "ExecJet six 94": {
+      "Callsign": "EJA694",
+      "LastAddressed": true,
+      "AircraftType": "C68A",
+      "Fixes": {
+        "Austin Bergstrom": "KAUS",
+        "bald": "BALLD",
+        "bowties": "BOWTZ",
+        "finnley": "FNNLY",
+        "scute": "SCUTE",
+        "shoe": "SSHOE",
+        "tune": "TOONE",
+        "zedku": "ZEDKU"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36L": "I6L",
+        "ILS Runway 36R": "I6R",
+        "RNAV RNP Runway 36L": "R6L",
+        "RNAV RNP Runway 36R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six left": "36L",
+        "visual approach runway three six right": "36R",
+        "visual runway three six left": "36L",
+        "visual runway three six right": "36R",
+        "visual three six left": "36L",
+        "visual three six right": "36R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "bird": "BIIRD",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "jovsa": "JOVSA",
+          "lamas": "LAMAS"
+        },
+        "I6R": {
+          "bald": "BALLD",
+          "finnley": "FNNLY",
+          "shoe": "SSHOE",
+          "zedku": "ZEDKU"
+        },
+        "R6L": {
+          "Hegvo": "HEGVO",
+          "Odine": "ODINE",
+          "Squatch": "SQWCH",
+          "Zilker": "ZILKR",
+          "angs": "ANGGS",
+          "bird": "BIIRD",
+          "bowties": "BOWTZ",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "lady": "LAIDY",
+          "lamas": "LAMAS",
+          "lips": "LIPSS",
+          "poimm": "POIMM",
+          "smurf": "SMRFF",
+          "sukey": "SUKEY"
+        },
+        "R6R": {
+          "Blurg": "BLURG",
+          "R-force": "RFRCE",
+          "Treks": "TREKS",
+          "angs": "ANGGS",
+          "apale": "APALE",
+          "bald": "BALLD",
+          "bowties": "BOWTZ",
+          "finnley": "FNNLY",
+          "lady": "LAIDY",
+          "lips": "LIPSS",
+          "myope": "MYOPE",
+          "poimm": "POIMM",
+          "shoe": "SSHOE",
+          "smurf": "SMRFF",
+          "word": "WRRDD"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36R",
+      "DepartureAirport": "KDJT",
+      "STAR": "WLEEE7",
+      "Route": [
+        "TOONE",
+        "BOWTZ",
+        "SCUTE",
+        "KAUS"
+      ],
+      "Altitude": 3000,
+      "Heading": 31,
+      "Speed": 177,
+      "AssignedHeading": 30,
+      "State": "cleared approach",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Frontier Flight 37 22": {
+      "Callsign": "FFT3722",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Austin Bergstrom": "KAUS",
+        "bird": "BIIRD",
+        "camdy": "CAMDY",
+        "fun": "FUNNN",
+        "jovsa": "JOVSA",
+        "lady": "LAIDY",
+        "lamas": "LAMAS",
+        "rat": "RATTT",
+        "travis": "TRVSS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36L": "I6L",
+        "ILS Runway 36R": "I6R",
+        "RNAV RNP Runway 36L": "R6L",
+        "RNAV RNP Runway 36R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six left": "36L",
+        "visual approach runway three six right": "36R",
+        "visual runway three six left": "36L",
+        "visual runway three six right": "36R",
+        "visual three six left": "36L",
+        "visual three six right": "36R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "bird": "BIIRD",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "jovsa": "JOVSA",
+          "lamas": "LAMAS"
+        },
+        "I6R": {
+          "bald": "BALLD",
+          "finnley": "FNNLY",
+          "shoe": "SSHOE",
+          "zedku": "ZEDKU"
+        },
+        "R6L": {
+          "Hegvo": "HEGVO",
+          "Odine": "ODINE",
+          "Squatch": "SQWCH",
+          "Zilker": "ZILKR",
+          "angs": "ANGGS",
+          "bird": "BIIRD",
+          "bowties": "BOWTZ",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "lady": "LAIDY",
+          "lamas": "LAMAS",
+          "lips": "LIPSS",
+          "poimm": "POIMM",
+          "smurf": "SMRFF",
+          "sukey": "SUKEY"
+        },
+        "R6R": {
+          "Blurg": "BLURG",
+          "R-force": "RFRCE",
+          "Treks": "TREKS",
+          "angs": "ANGGS",
+          "apale": "APALE",
+          "bald": "BALLD",
+          "bowties": "BOWTZ",
+          "finnley": "FNNLY",
+          "lady": "LAIDY",
+          "lips": "LIPSS",
+          "myope": "MYOPE",
+          "poimm": "POIMM",
+          "shoe": "SSHOE",
+          "smurf": "SMRFF",
+          "word": "WRRDD"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36L",
+      "DepartureAirport": "KPHX",
+      "STAR": "LAIKS4",
+      "Route": [
+        "TRVSS",
+        "RATTT",
+        "LAIDY",
+        "KAUS"
+      ],
+      "Altitude": 8040,
+      "Heading": 148,
+      "Speed": 279,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "JetLinx 11 zero seven": {
+      "Callsign": "JTL1107",
+      "AircraftType": "CL30",
+      "Fixes": {
+        "Austin Bergstrom": "KAUS",
+        "bald": "BALLD",
+        "finnley": "FNNLY",
+        "shoe": "SSHOE",
+        "zedku": "ZEDKU"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36L": "I6L",
+        "ILS Runway 36R": "I6R",
+        "RNAV RNP Runway 36L": "R6L",
+        "RNAV RNP Runway 36R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six left": "36L",
+        "visual approach runway three six right": "36R",
+        "visual runway three six left": "36L",
+        "visual runway three six right": "36R",
+        "visual three six left": "36L",
+        "visual three six right": "36R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "bird": "BIIRD",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "jovsa": "JOVSA",
+          "lamas": "LAMAS"
+        },
+        "I6R": {
+          "bald": "BALLD",
+          "finnley": "FNNLY",
+          "shoe": "SSHOE",
+          "zedku": "ZEDKU"
+        },
+        "R6L": {
+          "Hegvo": "HEGVO",
+          "Odine": "ODINE",
+          "Squatch": "SQWCH",
+          "Zilker": "ZILKR",
+          "angs": "ANGGS",
+          "bird": "BIIRD",
+          "bowties": "BOWTZ",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "lady": "LAIDY",
+          "lamas": "LAMAS",
+          "lips": "LIPSS",
+          "poimm": "POIMM",
+          "smurf": "SMRFF",
+          "sukey": "SUKEY"
+        },
+        "R6R": {
+          "Blurg": "BLURG",
+          "R-force": "RFRCE",
+          "Treks": "TREKS",
+          "angs": "ANGGS",
+          "apale": "APALE",
+          "bald": "BALLD",
+          "bowties": "BOWTZ",
+          "finnley": "FNNLY",
+          "lady": "LAIDY",
+          "lips": "LIPSS",
+          "myope": "MYOPE",
+          "poimm": "POIMM",
+          "shoe": "SSHOE",
+          "smurf": "SMRFF",
+          "word": "WRRDD"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36R",
+      "DepartureAirport": "KDAL",
+      "STAR": "SEWZY6",
+      "Route": [
+        "KAUS"
+      ],
+      "Altitude": 5000,
+      "Heading": 175,
+      "Speed": 227,
+      "AssignedHeading": 175,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "SkyWest 41 64": {
+      "Callsign": "SKW4164",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Alexi": "ILEXY",
+        "Asher": "ASHRR",
+        "Austin Bergstrom": "KAUS",
+        "Hook": "HOOKK",
+        "Jay-Jo": "JAYJO",
+        "zenzi": "ZENZI"
+      },
+      "DepartureAirport": "KAUS",
+      "SID": "ILEXI4",
+      "Route": [
+        "HOOKK",
+        "ILEXY",
+        "JAYJO",
+        "ASHRR",
+        "ZENZI",
+        "LFK",
+        "ELD",
+        "KBNA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HOOKK",
+          "Location": "N030.21.36.002,W097.12.10.865"
+        },
+        {
+          "Fix": "ILEXY",
+          "Location": "N030.21.09.998,W097.04.45.452"
+        },
+        {
+          "Fix": "JAYJO",
+          "Location": "N030.20.13.742,W096.48.54.063"
+        },
+        {
+          "Fix": "ASHRR",
+          "Location": "N030.19.04.576,W096.30.27.658"
+        },
+        {
+          "Fix": "ZENZI",
+          "Location": "N030.17.18.736,W096.03.30.360"
+        },
+        {
+          "Fix": "LFK",
+          "Location": "N031.09.44.788,W094.43.00.606"
+        },
+        {
+          "Fix": "ELD",
+          "Location": "N033.15.22.151,W092.44.38.192"
+        },
+        {
+          "Fix": "KBNA",
+          "Location": "N036.07.28.104,W086.40.41.436"
+        }
+      ],
+      "Position": "N030.22.58.626,W097.31.50.357",
+      "Altitude": 10383,
+      "Heading": 92,
+      "Speed": 308,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Southwest 32 46": {
+      "Callsign": "SWA3246",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Austin Bergstrom": "KAUS",
+        "bird": "BIIRD",
+        "camdy": "CAMDY",
+        "fun": "FUNNN",
+        "jovsa": "JOVSA",
+        "lady": "LAIDY",
+        "lamas": "LAMAS",
+        "rat": "RATTT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36L": "I6L",
+        "ILS Runway 36R": "I6R",
+        "RNAV RNP Runway 36L": "R6L",
+        "RNAV RNP Runway 36R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six left": "36L",
+        "visual approach runway three six right": "36R",
+        "visual runway three six left": "36L",
+        "visual runway three six right": "36R",
+        "visual three six left": "36L",
+        "visual three six right": "36R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "bird": "BIIRD",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "jovsa": "JOVSA",
+          "lamas": "LAMAS"
+        },
+        "I6R": {
+          "bald": "BALLD",
+          "finnley": "FNNLY",
+          "shoe": "SSHOE",
+          "zedku": "ZEDKU"
+        },
+        "R6L": {
+          "Hegvo": "HEGVO",
+          "Odine": "ODINE",
+          "Squatch": "SQWCH",
+          "Zilker": "ZILKR",
+          "angs": "ANGGS",
+          "bird": "BIIRD",
+          "bowties": "BOWTZ",
+          "camdy": "CAMDY",
+          "fun": "FUNNN",
+          "lady": "LAIDY",
+          "lamas": "LAMAS",
+          "lips": "LIPSS",
+          "poimm": "POIMM",
+          "smurf": "SMRFF",
+          "sukey": "SUKEY"
+        },
+        "R6R": {
+          "Blurg": "BLURG",
+          "R-force": "RFRCE",
+          "Treks": "TREKS",
+          "angs": "ANGGS",
+          "apale": "APALE",
+          "bald": "BALLD",
+          "bowties": "BOWTZ",
+          "finnley": "FNNLY",
+          "lady": "LAIDY",
+          "lips": "LIPSS",
+          "myope": "MYOPE",
+          "poimm": "POIMM",
+          "shoe": "SSHOE",
+          "smurf": "SMRFF",
+          "word": "WRRDD"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36L",
+      "DepartureAirport": "KPHX",
+      "STAR": "LAIKS4",
+      "Route": [
+        "RATTT",
+        "LAIDY",
+        "KAUS"
+      ],
+      "Altitude": 6674,
+      "Heading": 148,
+      "Speed": 274,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "cessna one seventy-two four echo sierra": {
+      "Callsign": "N504ES/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Georgetown Executive": "KGTU",
+        "San Marcos": "KHYI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 29": "R29"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner": "29",
+        "visual runway two niner": "29",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "R29": {
+          "CENTEX": "CWK",
+          "Darty": "DARTE",
+          "apcex": "APCEX",
+          "febyi": "FEBYI",
+          "hegur": "HEGUR",
+          "iwkok": "IWKOK",
+          "kojcy": "KOJCY"
+        }
+      },
+      "DepartureAirport": "KHYI",
+      "Altitude": 3455,
+      "Heading": 345,
+      "Speed": 127,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "18",
+        "36"
+      ]
+    },
+    "cessna skymaster three charlie november": {
+      "Callsign": "N263CN/T",
+      "AircraftType": "C337",
+      "Fixes": {
+        "": "5C1",
+        "Easterwood": "KCLL",
+        "Marks": "MARCS",
+        "craze": "CRAYS"
+      },
+      "DepartureAirport": "KCLL",
+      "Route": [
+        "CRAYS",
+        "MARCS"
+      ],
+      "Altitude": 6000,
+      "Heading": 231,
+      "Speed": 168,
+      "State": "overflight",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1
+    },
+    "november five zero four echo sierra": {
+      "Callsign": "N504ES",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Georgetown Executive": "KGTU",
+        "San Marcos": "KHYI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 29": "R29"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner": "29",
+        "visual runway two niner": "29",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "R29": {
+          "CENTEX": "CWK",
+          "Darty": "DARTE",
+          "apcex": "APCEX",
+          "febyi": "FEBYI",
+          "hegur": "HEGUR",
+          "iwkok": "IWKOK",
+          "kojcy": "KOJCY"
+        }
+      },
+      "DepartureAirport": "KHYI",
+      "Altitude": 3455,
+      "Heading": 345,
+      "Speed": 127,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "18",
+        "36"
+      ]
+    },
+    "november four zero zero hotel yankee": {
+      "Callsign": "N400HY",
+      "Fixes": {
+        "Georgetown Executive": "KGTU",
+        "San Marcos": "KHYI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 29": "R29"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner": "29",
+        "visual runway two niner": "29",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "R29": {
+          "CENTEX": "CWK",
+          "Darty": "DARTE",
+          "apcex": "APCEX",
+          "febyi": "FEBYI",
+          "hegur": "HEGUR",
+          "iwkok": "IWKOK",
+          "kojcy": "KOJCY"
+        }
+      },
+      "DepartureAirport": "KHYI",
+      "Altitude": 3500,
+      "Heading": 19,
+      "Speed": 239,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "18",
+        "36"
+      ]
+    },
+    "november two six three charlie november": {
+      "Callsign": "N263CN",
+      "AircraftType": "C337",
+      "Fixes": {
+        "": "5C1",
+        "Easterwood": "KCLL",
+        "Marks": "MARCS",
+        "craze": "CRAYS"
+      },
+      "DepartureAirport": "KCLL",
+      "Route": [
+        "CRAYS",
+        "MARCS"
+      ],
+      "Altitude": 6000,
+      "Heading": 231,
+      "Speed": 168,
+      "State": "overflight",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "skyhawk four echo sierra": {
+      "Callsign": "N504ES/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Georgetown Executive": "KGTU",
+        "San Marcos": "KHYI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 29": "R29"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner": "29",
+        "visual runway two niner": "29",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "R29": {
+          "CENTEX": "CWK",
+          "Darty": "DARTE",
+          "apcex": "APCEX",
+          "febyi": "FEBYI",
+          "hegur": "HEGUR",
+          "iwkok": "IWKOK",
+          "kojcy": "KOJCY"
+        }
+      },
+      "DepartureAirport": "KHYI",
+      "Altitude": 3455,
+      "Heading": 345,
+      "Speed": 127,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "18",
+        "36"
+      ]
+    },
+    "skymaster three charlie november": {
+      "Callsign": "N263CN/T",
+      "AircraftType": "C337",
+      "Fixes": {
+        "": "5C1",
+        "Easterwood": "KCLL",
+        "Marks": "MARCS",
+        "craze": "CRAYS"
+      },
+      "DepartureAirport": "KCLL",
+      "Route": [
+        "CRAYS",
+        "MARCS"
+      ],
+      "Altitude": 6000,
+      "Heading": 231,
+      "Speed": 168,
+      "State": "overflight",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November four zero zero hotel yankee squawk zero two zero seven\"",
+    "[local-stt] tokens: [november four zero zero hotel yankee squawk zero two zero seven]",
+    "[local-stt]   [6,11) \"squawk [code] {squawk}\" -\u003e [SQ0207] (evidence 12.75)",
+    "[local-stt] callsign N400HY [0,6): evidence 18.30 (name 1.00, ident 1.00), instructions 10.75 [SQ0207]",
+    "[local-stt] === DecodeTranscript END: \"N400HY SQ0207\" (time=3.1291ms) ==="
+  ],
+  "report": "2026-11-29/045924.148-781"
+}

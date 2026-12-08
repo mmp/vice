@@ -1,0 +1,312 @@
+{
+  "time": "2026-11-30T14:22:35.009733787Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "N3ZEFXWSXJ3AQFUWLUQAXWA3QU",
+  "transcript": "an air fifty two thirty eight new approach depart backe heading one seven zero vectors ias runway three one left approach descend maintain one seven thousand new ktimar two nine seven seven",
+  "retry_transcript": "anger fifty two thirty eight new approach depart b heading one seven zero vectors ias runway three one left approach descend and maintain one seven thousand new altimeter two nine seven seven",
+  "whisper_duration_ms": 2088.549,
+  "audio_duration_ms": 14920,
+  "processor": "GPU: Intel(R) Iris(R) Xe Graphics (16254MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EDV5238",
+  "command": "DPUCKY/H170 EI1L D170",
+  "stt_aircraft": {
+    "American 20 zero niner": {
+      "Callsign": "AAL2009",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Cano": "CAANO",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "M.J.": "EMJAY",
+        "Paget": "PAJET",
+        "T Bone": "TBONN",
+        "Toper": "TOPRR",
+        "Wavey": "WAVEY",
+        "Yazoo": "YAZUU",
+        "Zizi": "ZIZZI"
+      },
+      "DepartureAirport": "KJFK",
+      "SID": "SKORR6",
+      "Route": [
+        "WAVEY",
+        "EMJAY",
+        "TOPRR",
+        "YAZUU",
+        "ZIZZI",
+        "TBONN",
+        "CAANO",
+        "PAJET",
+        "ZJAAY",
+        "KALDA",
+        "KMIA"
+      ],
+      "Altitude": 3908,
+      "Heading": 160,
+      "Speed": 247,
+      "State": "departure",
+      "ControllerFrequency": "2J",
+      "TrackingController": "C66"
+    },
+    "Delta 14 42": {
+      "Callsign": "DAL1442",
+      "LastAddressed": true,
+      "AircraftType": "A321",
+      "Fixes": {
+        "Cano": "CAANO",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "M.J.": "EMJAY",
+        "Paget": "PAJET",
+        "T Bone": "TBONN",
+        "Toper": "TOPRR",
+        "Wavey": "WAVEY",
+        "Yazoo": "YAZUU",
+        "Zizi": "ZIZZI"
+      },
+      "DepartureAirport": "KJFK",
+      "SID": "SKORR6",
+      "Route": [
+        "WAVEY",
+        "EMJAY",
+        "TOPRR",
+        "YAZUU",
+        "ZIZZI",
+        "TBONN",
+        "CAANO",
+        "PAJET",
+        "ZJAAY",
+        "KALDA",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WAVEY",
+          "Location": "N040.14.04.505,W073.23.39.763"
+        },
+        {
+          "Fix": "EMJAY",
+          "Location": "N040.05.34.890,W073.15.42.297"
+        },
+        {
+          "Fix": "TOPRR",
+          "Location": "N039.50.49.131,W073.32.12.028"
+        },
+        {
+          "Fix": "YAZUU",
+          "Location": "N039.24.44.829,W074.01.01.550"
+        },
+        {
+          "Fix": "ZIZZI",
+          "Location": "N038.56.26.466,W074.31.44.287"
+        },
+        {
+          "Fix": "TBONN",
+          "Location": "N038.45.02.828,W074.45.03.762"
+        },
+        {
+          "Fix": "CAANO",
+          "Location": "N038.31.46.375,W074.58.52.324"
+        },
+        {
+          "Fix": "PAJET",
+          "Location": "N038.28.04.135,W075.03.00.560"
+        },
+        {
+          "Fix": "ZJAAY",
+          "Location": "N038.03.09.953,W075.26.34.281"
+        },
+        {
+          "Fix": "KALDA",
+          "Location": "N037.50.31.059,W075.37.35.355"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "Position": "N040.31.23.180,W073.44.07.705",
+      "Altitude": 6089,
+      "Heading": 156,
+      "Speed": 305,
+      "State": "departure",
+      "ControllerFrequency": "2J",
+      "TrackingController": "C66"
+    },
+    "Delta seven 71 heavy": {
+      "Callsign": "DAL771",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Bird": "BYRDD",
+        "Copes": "COPES",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Mets": "METSS",
+        "ROBBINSVILLE": "RBV",
+        "Ranger": "RNGRR",
+        "Same": "SAAME",
+        "Score": "SKORR"
+      },
+      "DepartureAirport": "KJFK",
+      "SID": "SKORR6",
+      "Route": [
+        "SKORR",
+        "METSS",
+        "RNGRR",
+        "RBV",
+        "COPES",
+        "BYRDD",
+        "SAAME",
+        "LARRI",
+        "BEETS",
+        "VINSE",
+        "KLAX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SKORR",
+          "Location": "N040.35.47.003,W073.53.21.828"
+        },
+        {
+          "Fix": "METSS",
+          "Location": "N040.33.48.240,W073.56.04.700"
+        },
+        {
+          "Fix": "RNGRR",
+          "Location": "N040.13.48.588,W074.12.20.670"
+        },
+        {
+          "Fix": "RBV",
+          "Location": "N040.12.08.654,W074.29.42.064"
+        },
+        {
+          "Fix": "COPES",
+          "Location": "N040.07.50.558,W075.22.36.372"
+        },
+        {
+          "Fix": "BYRDD",
+          "Location": "N040.05.31.924,W075.49.07.274"
+        },
+        {
+          "Fix": "SAAME",
+          "Location": "N040.01.51.813,W076.29.02.376"
+        },
+        {
+          "Fix": "LARRI",
+          "Location": "N039.57.02.337,W077.17.54.133"
+        },
+        {
+          "Fix": "BEETS",
+          "Location": "N039.57.20.574,W077.26.59.549"
+        },
+        {
+          "Fix": "VINSE",
+          "Location": "N039.58.16.206,W077.57.21.192"
+        },
+        {
+          "Fix": "KLAX",
+          "Location": "N033.56.32.990,W118.24.28.981"
+        }
+      ],
+      "Position": "N040.38.28.268,W073.48.07.344",
+      "Altitude": 1170,
+      "Heading": 293,
+      "Speed": 148,
+      "State": "departure",
+      "ControllerFrequency": "2J",
+      "TrackingController": "2J"
+    },
+    "Endeavor 52 38": {
+      "Callsign": "EDV5238",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Pucky": "PUCKY",
+        "Vader": "VADDR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 31L": "I1L",
+        "ILS Runway 31R": "I1R",
+        "RNAV Runway 31L": "R1L",
+        "RNAV Runway 31R": "R1R",
+        "VOR Runway 31 Left": "V1L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three one left": "31L",
+        "visual approach runway three one right": "31R",
+        "visual runway three one left": "31L",
+        "visual runway three one right": "31R",
+        "visual three one left": "31L",
+        "visual three one right": "31R"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Chant": "CHANT",
+          "DEER PARK": "DPK",
+          "Meals": "MEALS",
+          "Zachs": "ZACHS"
+        },
+        "I1R": {
+          "Catod": "CATOD",
+          "Maldey": "MALDE",
+          "Zulab": "ZULAB"
+        },
+        "R1L": {
+          "Chant": "CHANT",
+          "Cuvku": "CUVKU",
+          "DEER PARK": "DPK",
+          "Rissy": "RISSY",
+          "Seske": "SESKE",
+          "Zachs": "ZACHS"
+        },
+        "R1R": {
+          "Cameron": "CAMRN",
+          "Catod": "CATOD",
+          "DEER PARK": "DPK",
+          "Eyeguide": "IGIDE",
+          "P Zulu": "PZULU",
+          "Video": "VIDIO"
+        },
+        "V1L": {
+          "Jamca": "JAMCA",
+          "Lokoe": "LOKOE"
+        }
+      },
+      "DepartureAirport": "KORD",
+      "STAR": "PUCKY1",
+      "Route": [
+        "PUCKY",
+        "VADDR",
+        "KJFK"
+      ],
+      "Altitude": 19000,
+      "Heading": 136,
+      "Speed": 384,
+      "State": "arrival",
+      "ControllerFrequency": "2E",
+      "TrackingController": "2E",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Endeavor fifty two thirty eight, New York operate, depart, Pucky heading one seven zero vectors isle as runway three one left approach descend and maintain one seven thousand new york cotemirair to nadir seven seven\"",
+    "[local-stt] tokens: [endeavor fifty two thirty eight new york operate depart pucky heading one seven zero vectors isle as runway three one left approach descend and maintain one seven thousand new york cotemirair to nadir seven seven]",
+    "[local-stt]   [8,14) \"depart {fix} [heading] {heading}\" -\u003e [DPUCKY/H170] (evidence 16.70)",
+    "[local-stt]   [14,22) \"vector|vectors [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI1L] (evidence 18.55)",
+    "[local-stt]   [22,28) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D170] (evidence 18.25)",
+    "[local-stt]   [30,35) \"{misheard_words} {altimeter_setting}\" -\u003e [] (evidence 7.39)",
+    "[local-stt] callsign EDV5238 [0,5): evidence 12.70 (name 1.00, ident 1.00), instructions 53.89 [DPUCKY/H170 EI1L D170]",
+    "[local-stt] === DecodeTranscript END: \"EDV5238 DPUCKY/H170 EI1L D170\" (time=73.6443ms) ==="
+  ],
+  "report": "2026-11-30/142235.009-4356"
+}

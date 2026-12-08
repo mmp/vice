@@ -1,0 +1,54 @@
+{
+  "time": "2026-11-24T00:22:05.918735154Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "57BRP7SXDOUAROJWVUIBR77V7T",
+  "transcript": "",
+  "retry_transcript": "hapag lloyd",
+  "whisper_duration_ms": 728.839,
+  "audio_duration_ms": 712,
+  "processor": "GPU: NVIDIA GeForce RTX 3070 (8232MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "American four 78": {
+      "Callsign": "AAL478",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Tampa": "KTPA"
+      },
+      "SID": "DORMR3",
+      "Route": [
+        "KTPA",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KTPA",
+          "Location": "N027.58.31.690,W082.31.59.696"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "Position": "N027.54.30.664,W082.33.53.404",
+      "HeadingLeg": true,
+      "Altitude": 3639,
+      "Heading": 203,
+      "Speed": 212,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"(clicking)\"",
+    "[local-stt] tokens: [clicking]",
+    "[local-stt] === DecodeTranscript END: \"\" (time=0s) ==="
+  ],
+  "report": "2026-11-24/002205.918-3526"
+}

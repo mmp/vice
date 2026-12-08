@@ -1,0 +1,658 @@
+{
+  "time": "2026-12-01T13:42:06.47259404Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "NSF3B2ETGAQKXQRQLLTZFUNC76",
+  "transcript": "united twenty six zero three expect clearance runway two two left",
+  "retry_transcript": "united twenty six zero three expect clear s runway two two left",
+  "whisper_duration_ms": 319.8,
+  "audio_duration_ms": 3528,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (16193MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UAL2603",
+  "command": "CI2L",
+  "stt_aircraft": {
+    "Allegiant 14 55": {
+      "Callsign": "AAY1455",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Mart": "MARRT",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Philbo": "PHLBO",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KVPS",
+      "STAR": "PHLBO4",
+      "Route": [
+        "MARRT",
+        "PHLBO",
+        "KEWR"
+      ],
+      "Altitude": 6000,
+      "Heading": 16,
+      "Speed": 289,
+      "State": "arrival",
+      "ControllerFrequency": "4P",
+      "TrackingController": "4P",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "American 17 96": {
+      "Callsign": "AAL1796",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Copes": "COPES",
+        "MODENA": "MXE",
+        "Murph": "MURPH",
+        "Newark": "KEWR",
+        "SOLBERG": "SBJ",
+        "Sacri": "SACRI",
+        "Stoen": "STOEN",
+        "biggie": "BIGGY"
+      },
+      "DepartureAirport": "KEWR",
+      "SID": "EWR5",
+      "Route": [
+        "SBJ",
+        "BIGGY",
+        "COPES",
+        "MXE",
+        "STOEN",
+        "SACRI",
+        "MURPH",
+        "TOOBN",
+        "HAMMZ",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SBJ",
+          "Location": "N040.34.58.951,W074.44.30.446"
+        },
+        {
+          "Fix": "BIGGY",
+          "Location": "N040.25.10.620,W074.58.21.727"
+        },
+        {
+          "Fix": "COPES",
+          "Location": "N040.07.50.558,W075.22.36.372"
+        },
+        {
+          "Fix": "MXE",
+          "Location": "N039.55.04.989,W075.40.14.959"
+        },
+        {
+          "Fix": "STOEN",
+          "Location": "N039.50.17.532,W075.47.54.929"
+        },
+        {
+          "Fix": "SACRI",
+          "Location": "N039.36.07.327,W076.10.24.682"
+        },
+        {
+          "Fix": "MURPH",
+          "Location": "N039.27.51.226,W076.23.07.243"
+        },
+        {
+          "Fix": "TOOBN",
+          "Location": "N038.59.54.314,W076.59.25.805"
+        },
+        {
+          "Fix": "HAMMZ",
+          "Location": "N038.43.51.555,W077.19.59.844"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "Position": "N040.40.02.833,W074.11.05.771",
+      "HeadingLeg": true,
+      "Altitude": 1613,
+      "Heading": 215,
+      "Speed": 165,
+      "State": "departure",
+      "ControllerFrequency": "4N",
+      "TrackingController": "4N"
+    },
+    "Frontier Flight 14 14": {
+      "Callsign": "FFT1414",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "BROADWAY": "BWZ",
+        "Newark": "KEWR",
+        "Sweet": "SWEET"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "DepartureAirport": "KMDW",
+      "STAR": "FQM3",
+      "Route": [
+        "SWEET",
+        "BWZ",
+        "KEWR"
+      ],
+      "Altitude": 7301,
+      "Heading": 127,
+      "Speed": 312,
+      "State": "arrival",
+      "ControllerFrequency": "4W",
+      "TrackingController": "4W",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "Gosling two 40": {
+      "Callsign": "BMA240",
+      "AircraftType": "E190",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Metro": "METRO",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "TXKF",
+      "Route": [
+        "METRO",
+        "KEWR",
+        "KEWR"
+      ],
+      "Altitude": 3000,
+      "Heading": 260,
+      "Speed": 207,
+      "AssignedHeading": 260,
+      "AssignedSpeed": 220,
+      "State": "arrival",
+      "ControllerFrequency": "4P",
+      "TrackingController": "4Z",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "Jazz eight 74": {
+      "Callsign": "JZA874",
+      "AircraftType": "E75S",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Hokir": "HOKIR",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Philbo": "PHLBO",
+        "SPARTA": "SAX",
+        "Shaff": "SHAFF",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "CYYZ",
+      "STAR": "FLOSI4",
+      "Route": [
+        "SHAFF",
+        "SAX",
+        "PHLBO",
+        "HOKIR",
+        "KEWR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SHAFF",
+          "Location": "N041.17.22.932,W074.26.36.258"
+        },
+        {
+          "Fix": "SAX",
+          "Location": "N041.04.03.141,W074.32.17.905"
+        },
+        {
+          "Fix": "PHLBO",
+          "Location": "N040.49.49.379,W074.33.36.677"
+        },
+        {
+          "Fix": "HOKIR",
+          "Location": "N040.39.20.151,W074.33.03.169"
+        },
+        {
+          "Fix": "KEWR",
+          "Location": "N040.41.32.935,W074.10.07.269"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PATRN",
+            "Location": "N040.56.28.403,W074.09.03.328",
+            "IAF": true
+          },
+          {
+            "Fix": "IZEKO",
+            "Location": "N040.50.12.203,W074.04.22.161",
+            "IF": true
+          },
+          {
+            "Fix": "GIMEE",
+            "Location": "N040.48.47.265,W074.05.16.461"
+          },
+          {
+            "Fix": "ZAVPI",
+            "Location": "N040.47.22.561,W074.06.10.486"
+          },
+          {
+            "Fix": "BUZZD",
+            "Location": "N040.45.57.746,W074.07.04.594",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.53.31.015,W074.06.37.952",
+      "Altitude": 3000,
+      "Heading": 190,
+      "Speed": 235,
+      "AssignedHeading": 190,
+      "State": "cleared approach",
+      "ControllerFrequency": "4A",
+      "TrackingController": "4A",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "Spirit Wings 16 60": {
+      "Callsign": "NKS1660",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Bird": "BYRDD",
+        "Hagan": "HAAGN",
+        "Lanna": "LANNA",
+        "Newark": "KEWR",
+        "POTTSTOWN": "PTW",
+        "Pensy": "PENSY",
+        "SOLBERG": "SBJ",
+        "WESTMINSTER": "EMI"
+      },
+      "DepartureAirport": "KEWR",
+      "SID": "EWR5",
+      "Route": [
+        "SBJ",
+        "LANNA",
+        "PTW",
+        "BYRDD",
+        "HAAGN",
+        "PENSY",
+        "EMI",
+        "CSN",
+        "KAUS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SBJ",
+          "Location": "N040.34.58.951,W074.44.30.446"
+        },
+        {
+          "Fix": "LANNA",
+          "Location": "N040.33.35.071,W075.01.39.810"
+        },
+        {
+          "Fix": "PTW",
+          "Location": "N040.13.20.038,W075.33.36.897"
+        },
+        {
+          "Fix": "BYRDD",
+          "Location": "N040.05.31.924,W075.49.07.274"
+        },
+        {
+          "Fix": "HAAGN",
+          "Location": "N039.57.41.393,W076.04.34.328"
+        },
+        {
+          "Fix": "PENSY",
+          "Location": "N039.54.25.960,W076.10.57.119"
+        },
+        {
+          "Fix": "EMI",
+          "Location": "N039.29.42.037,W076.58.42.848"
+        },
+        {
+          "Fix": "CSN",
+          "Location": "N038.38.28.337,W077.51.55.805"
+        },
+        {
+          "Fix": "KAUS",
+          "Location": "N030.11.40.296,W097.40.11.553"
+        }
+      ],
+      "Position": "N040.34.42.939,W074.17.14.088",
+      "Altitude": 6306,
+      "Heading": 280,
+      "Speed": 237,
+      "AssignedHeading": 280,
+      "State": "departure",
+      "ControllerFrequency": "4N",
+      "TrackingController": "4N"
+    },
+    "United 13 43": {
+      "Callsign": "UAL1343",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KATL",
+      "STAR": "PHLBO4",
+      "Route": [
+        "KEWR"
+      ],
+      "Altitude": 6000,
+      "Heading": 25,
+      "Speed": 293,
+      "AssignedHeading": 25,
+      "State": "arrival",
+      "ControllerFrequency": "4P",
+      "TrackingController": "4P",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "United 14 37": {
+      "Callsign": "UAL1437",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KMSY",
+      "STAR": "PHLBO4",
+      "Route": [
+        "KEWR"
+      ],
+      "Altitude": 6000,
+      "Heading": 90,
+      "Speed": 311,
+      "AssignedHeading": 90,
+      "State": "arrival",
+      "ControllerFrequency": "4P",
+      "TrackingController": "4P",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "United 18 47": {
+      "Callsign": "UAL1847",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KDFW",
+      "STAR": "FQM3",
+      "Route": [
+        "KEWR"
+      ],
+      "Altitude": 6000,
+      "Heading": 77,
+      "Speed": 311,
+      "AssignedHeading": 60,
+      "State": "arrival",
+      "ControllerFrequency": "4W",
+      "TrackingController": "4W",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "United 26 zero three": {
+      "Callsign": "UAL2603",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Mart": "MARRT",
+        "Metro": "METRO",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Philbo": "PHLBO",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KFLL",
+      "STAR": "PHLBO4",
+      "Route": [
+        "METRO",
+        "MARRT",
+        "PHLBO",
+        "KEWR"
+      ],
+      "Altitude": 8000,
+      "Heading": 54,
+      "Speed": 312,
+      "State": "arrival",
+      "ControllerFrequency": "4P",
+      "TrackingController": "4P",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "United four zero eight": {
+      "Callsign": "UAL408",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Philbo": "PHLBO",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KMIA",
+      "STAR": "PHLBO4",
+      "Route": [
+        "PHLBO",
+        "KEWR"
+      ],
+      "Altitude": 3953,
+      "Heading": 125,
+      "Speed": 284,
+      "AssignedHeading": 120,
+      "State": "arrival",
+      "ControllerFrequency": "4P",
+      "TrackingController": "4P",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"United 26 zero three expect ILS runway two two left\"",
+    "[local-stt] tokens: [united 26 zero three expect ils runway two two left]",
+    "[local-stt]   [4,10) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI2L] (evidence 16.90)",
+    "[local-stt] callsign UAL2603 [0,4): evidence 12.70 (name 1.00, ident 1.00), instructions 14.90 [EI2L]",
+    "[local-stt] === DecodeTranscript END: \"UAL2603 EI2L\" (time=4.0587ms) ==="
+  ],
+  "report": "2026-12-01/134206.472-6752"
+}

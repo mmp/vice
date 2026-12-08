@@ -1,0 +1,387 @@
+{
+  "time": "2026-11-29T16:43:52.128352884Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "XWINWWWTJ63PXHSWTVIJLY7EE3",
+  "transcript": "american twenty two turn right heading three six zero speed one eight zero knots",
+  "retry_transcript": "american twenty two turn right heading three six zero speed one eight zero knots",
+  "whisper_duration_ms": 498.743,
+  "audio_duration_ms": 4296,
+  "processor": "GPU: NVIDIA GeForce GTX 1050 (4218MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL22",
+  "command": "R360 S180",
+  "stt_aircraft": {
+    "American 22": {
+      "Callsign": "AAL22",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Alogee": "ALOGE",
+        "Balty": "BALTE",
+        "Cager": "CAGOR",
+        "Falgo": "FALGO",
+        "Kneel": "NEELE",
+        "Phoenix": "KPHX",
+        "Sky Harbor": "KPHX",
+        "Teslee": "TESLE",
+        "Totie": "TOTIE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7R": "I7R",
+        "ILS Runway 8": "I8",
+        "Visual Runway 7R ": "V7R",
+        "Visual Runway 8": "V08"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight": "8",
+        "visual approach runway seven right": "7R",
+        "visual eight": "8",
+        "visual runway eight": "8",
+        "visual runway seven right": "7R",
+        "visual seven right": "7R"
+      },
+      "ApproachFixes": {
+        "I7R": {
+          "Alice": "ALLIS",
+          "Balty": "BALTE",
+          "Cager": "CAGOR",
+          "Falgo": "FALGO",
+          "Teslee": "TESLE",
+          "Totie": "TOTIE"
+        },
+        "I8": {
+          "Alice": "ALLIS",
+          "Hikid": "HIKID",
+          "I like": "ILIKE",
+          "Jamil": "JAMIL",
+          "Sarte": "SARTE",
+          "Wazzup": "WAZUP"
+        },
+        "V08": {
+          "Hikid": "HIKID",
+          "I like": "ILIKE",
+          "Jamil": "JAMIL",
+          "Sarte": "SARTE",
+          "Wazzup": "WAZUP"
+        },
+        "V7R": {
+          "Alogee": "ALOGE",
+          "Balty": "BALTE",
+          "Cager": "CAGOR",
+          "Falgo": "FALGO",
+          "Teslee": "TESLE",
+          "Totie": "TOTIE"
+        }
+      },
+      "AssignedApproach": "Visual Runway 7R ",
+      "DepartureAirport": "KMCO",
+      "STAR": "PINNG1",
+      "Route": [
+        "NEELE",
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "NEELE",
+          "Location": "N033.20.30.647,W112.21.23.038"
+        },
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "TESLE",
+            "Location": "N033.25.42.439,W112.25.31.384",
+            "IF": true
+          },
+          {
+            "Fix": "FALGO",
+            "Location": "N033.25.43.029,W112.21.15.457"
+          },
+          {
+            "Fix": "CAGOR",
+            "Location": "N033.25.43.482,W112.16.58.103"
+          },
+          {
+            "Fix": "BALTE",
+            "Location": "N033.25.43.798,W112.12.40.720"
+          },
+          {
+            "Fix": "TOTIE",
+            "Location": "N033.25.43.881,W112.08.30.067",
+            "FAF": true
+          },
+          {
+            "Fix": "ALOGE",
+            "Location": "N033.25.43.936,W112.04.11.696"
+          }
+        ]
+      ],
+      "Position": "N033.20.30.812,W112.20.21.350",
+      "Altitude": 5000,
+      "Heading": 261,
+      "Speed": 210,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Delta seven 82": {
+      "Callsign": "DAL782",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Phoenix": "KPHX",
+        "Sky Harbor": "KPHX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7R": "I7R",
+        "ILS Runway 8": "I8",
+        "Visual Runway 7R ": "V7R",
+        "Visual Runway 8": "V08"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight": "8",
+        "visual approach runway seven right": "7R",
+        "visual eight": "8",
+        "visual runway eight": "8",
+        "visual runway seven right": "7R",
+        "visual seven right": "7R"
+      },
+      "ApproachFixes": {
+        "I7R": {
+          "Alice": "ALLIS",
+          "Balty": "BALTE",
+          "Cager": "CAGOR",
+          "Falgo": "FALGO",
+          "Teslee": "TESLE",
+          "Totie": "TOTIE"
+        },
+        "I8": {
+          "Alice": "ALLIS",
+          "Hikid": "HIKID",
+          "I like": "ILIKE",
+          "Jamil": "JAMIL",
+          "Sarte": "SARTE",
+          "Wazzup": "WAZUP"
+        },
+        "V08": {
+          "Hikid": "HIKID",
+          "I like": "ILIKE",
+          "Jamil": "JAMIL",
+          "Sarte": "SARTE",
+          "Wazzup": "WAZUP"
+        },
+        "V7R": {
+          "Alogee": "ALOGE",
+          "Balty": "BALTE",
+          "Cager": "CAGOR",
+          "Falgo": "FALGO",
+          "Teslee": "TESLE",
+          "Totie": "TOTIE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 7R",
+      "DepartureAirport": "KLAX",
+      "STAR": "HYDRR1",
+      "Route": [
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ALLIS",
+            "Location": "N033.26.57.187,W112.37.31.647",
+            "IAF": true
+          },
+          {
+            "Fix": "FFIXA",
+            "Location": "N033.25.39.871,W112.35.59.445"
+          },
+          {
+            "Fix": "TESLE",
+            "Location": "N033.25.42.439,W112.25.31.384",
+            "IF": true
+          },
+          {
+            "Fix": "FALGO",
+            "Location": "N033.25.43.029,W112.21.15.457"
+          },
+          {
+            "Fix": "CAGOR",
+            "Location": "N033.25.43.482,W112.16.58.103"
+          },
+          {
+            "Fix": "BALTE",
+            "Location": "N033.25.43.798,W112.12.40.720"
+          },
+          {
+            "Fix": "TOTIE",
+            "Location": "N033.25.43.881,W112.08.30.067",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TESLE",
+            "Location": "N033.25.42.439,W112.25.31.384",
+            "IF": true
+          },
+          {
+            "Fix": "FALGO",
+            "Location": "N033.25.43.029,W112.21.15.457"
+          },
+          {
+            "Fix": "CAGOR",
+            "Location": "N033.25.43.482,W112.16.58.103"
+          },
+          {
+            "Fix": "BALTE",
+            "Location": "N033.25.43.798,W112.12.40.720"
+          },
+          {
+            "Fix": "TOTIE",
+            "Location": "N033.25.43.881,W112.08.30.067",
+            "FAF": true
+          },
+          {
+            "Fix": "ALOGE",
+            "Location": "N033.25.43.936,W112.04.11.696"
+          }
+        ]
+      ],
+      "Position": "N033.25.07.406,W112.22.04.209",
+      "Altitude": 6105,
+      "Heading": 75,
+      "Speed": 237,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "United 72 50": {
+      "Callsign": "UAL7250",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Hikid": "HIKID",
+        "I like": "ILIKE",
+        "Jamil": "JAMIL",
+        "Phoenix": "KPHX",
+        "Sarte": "SARTE",
+        "Sky Harbor": "KPHX",
+        "Wazzup": "WAZUP"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7R": "I7R",
+        "ILS Runway 8": "I8",
+        "Visual Runway 7R ": "V7R",
+        "Visual Runway 8": "V08"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight": "8",
+        "visual approach runway seven right": "7R",
+        "visual eight": "8",
+        "visual runway eight": "8",
+        "visual runway seven right": "7R",
+        "visual seven right": "7R"
+      },
+      "ApproachFixes": {
+        "I7R": {
+          "Alice": "ALLIS",
+          "Balty": "BALTE",
+          "Cager": "CAGOR",
+          "Falgo": "FALGO",
+          "Teslee": "TESLE",
+          "Totie": "TOTIE"
+        },
+        "I8": {
+          "Alice": "ALLIS",
+          "Hikid": "HIKID",
+          "I like": "ILIKE",
+          "Jamil": "JAMIL",
+          "Sarte": "SARTE",
+          "Wazzup": "WAZUP"
+        },
+        "V08": {
+          "Hikid": "HIKID",
+          "I like": "ILIKE",
+          "Jamil": "JAMIL",
+          "Sarte": "SARTE",
+          "Wazzup": "WAZUP"
+        },
+        "V7R": {
+          "Alogee": "ALOGE",
+          "Balty": "BALTE",
+          "Cager": "CAGOR",
+          "Falgo": "FALGO",
+          "Teslee": "TESLE",
+          "Totie": "TOTIE"
+        }
+      },
+      "AssignedApproach": "Visual Runway 8",
+      "DepartureAirport": "KORD",
+      "STAR": "EAGUL6",
+      "Route": [
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "SARTE",
+            "Location": "N033.26.26.068,W112.25.41.326"
+          },
+          {
+            "Fix": "HIKID",
+            "Location": "N033.26.26.576,W112.21.26.087"
+          },
+          {
+            "Fix": "ILIKE",
+            "Location": "N033.26.26.961,W112.17.08.677",
+            "IF": true
+          },
+          {
+            "Fix": "JAMIL",
+            "Location": "N033.26.27.194,W112.12.51.240"
+          },
+          {
+            "Fix": "WAZUP",
+            "Location": "N033.26.27.277,W112.08.33.858",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.31.00.630,W112.16.34.757",
+      "Altitude": 7000,
+      "Heading": 258,
+      "Speed": 242,
+      "AssignedHeading": 258,
+      "State": "arrival",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American 22 turn right heading three six zero speed one eight zero knots.\"",
+    "[local-stt] tokens: [american 22 turn right heading three six zero speed one eight zero knots]",
+    "[local-stt]   [2,8) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R360] (evidence 14.55)",
+    "[local-stt]   [8,13) \"speed [to] {speed_steps}\" -\u003e [S180] (evidence 10.85)",
+    "[local-stt] callsign AAL22 [0,2): evidence 7.50 (name 1.00, ident 1.00), instructions 21.40 [R360 S180]",
+    "[local-stt] === DecodeTranscript END: \"AAL22 R360 S180\" (time=7.4496ms) ==="
+  ],
+  "report": "2026-11-29/164352.128-1231"
+}

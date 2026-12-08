@@ -1,0 +1,153 @@
+{
+  "time": "2026-11-22T02:21:43.528990532Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "HAEZZDAMFRT5MCK6CSECIX3EZL",
+  "transcript": "delta seventeen forty four bee sky departure radar contact direct ro",
+  "retry_transcript": "delta seventeen forty four big Sky Departure radar contact direct route",
+  "whisper_duration_ms": 251.534,
+  "audio_duration_ms": 3656,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "DAL1744",
+  "command": "DROARR",
+  "stt_aircraft": {
+    "Delta 17 44": {
+      "Callsign": "DAL1744",
+      "AircraftType": "A319",
+      "Fixes": {
+        "BURLEY": "BYI",
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Roar": "ROARR"
+      },
+      "Route": [
+        "ROARR",
+        "BYI",
+        "KSLC"
+      ],
+      "Altitude": 4096,
+      "Heading": 100,
+      "Speed": 173,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Frontier Flight 39 33": {
+      "Callsign": "FFT3933",
+      "LastAddressed": true,
+      "AircraftType": "A21N",
+      "Fixes": {
+        "BOISE": "BOI",
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Kolke": "KOLKE",
+        "Leafs": "LEAFS",
+        "Renol": "RENOL",
+        "Robbie": "ROWBI",
+        "Sala": "SALLA",
+        "Sitsy": "SITSE",
+        "grizzy": "GRZZY"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "KOURT4",
+      "Route": [
+        "GRZZY",
+        "LEAFS",
+        "ROWBI",
+        "KOLKE",
+        "KBOI"
+      ],
+      "Altitude": 14000,
+      "Heading": 282,
+      "Speed": 261,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Delta 17 44 Big Sky departure radar contact cleared right to roar\"",
+    "[local-stt] tokens: [delta 17 44 big sky departure radar contact cleared right to roar]",
+    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [6,8) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [8,12) \"cleared [to] [at] {expected_fix}\" -\u003e [DROARR] (evidence 4.50)",
+    "[local-stt] callsign DAL1744 [0,3): evidence 11.80 (name 1.00, ident 1.00), instructions 13.25 [DROARR]",
+    "[local-stt] === DecodeTranscript END: \"DAL1744 DROARR\" (time=4.675ms) ==="
+  ],
+  "report": "2026-11-22/022143.528-1921"
+}

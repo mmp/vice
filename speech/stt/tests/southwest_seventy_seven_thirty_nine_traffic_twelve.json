@@ -1,10 +1,17 @@
 {
+  "time": "2026-11-21T03:08:20.942205495Z",
+  "level": "INFO",
   "msg": "STT command",
-  "transcript": "Southwest seventy seven thirty nine traffic twelve o'clock one zero miles southbound long seventy seven thought of tree tree zero.",
-  "whisper_model": "ggml-parakeet-tdt-0.6b-v3-q8_0.bin",
+  "session_id": "IWIX6BWDPKKOEADSBK5TVG24RQ",
+  "transcript": "southwest seventy seven thirty nine traffic twelve o'clock one zero miles southbound Boeing seventy seven five level three three zero",
+  "retry_transcript": "Southwest Seventy Seven Thirty Nine traffic twelve o'clock one zero miles southbound Boeing 77 flight level three three zero",
+  "whisper_duration_ms": 808.713,
+  "audio_duration_ms": 7624,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "SWA7739",
   "command": "TRAFFIC/12/10/330",
-  "reason": "the flight level of the traffic, garbled",
+  "reason": "\"five level\" -\u003e \"flight level\"",
   "stt_aircraft": {
     "Air France 98 zero niner heavy": {
       "Callsign": "AFR9809",
@@ -32,7 +39,7 @@
       "Callsign": "ASA28",
       "AircraftType": "B739",
       "Fixes": {
-        "Marcus": "MACUS",
+        "Mackus": "MACUS",
         "McCord": "MCORD",
         "San Francisco": "KSFO"
       },
@@ -179,5 +186,14 @@
       "ControllerFrequency": "29",
       "TrackingController": "29"
     }
-  }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest 77 39 traffic twelve o'clock one zero miles southbound long seventy seven flight level three three zero\"",
+    "[local-stt] tokens: [southwest 77 39 traffic twelve oclock one zero miles southbound long seventy seven flight level three three zero]",
+    "[local-stt]   [3,18) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/10/330] (evidence 33.62)",
+    "[local-stt] callsign SWA7739 [0,3): evidence 14.75 (name 1.00, ident 1.00), instructions 31.62 [TRAFFIC/12/10/330]",
+    "[local-stt] === DecodeTranscript END: \"SWA7739 TRAFFIC/12/10/330\" (time=21.1462ms) ==="
+  ],
+  "report": "2026-11-21/030820.942-1690"
 }

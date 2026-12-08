@@ -1,0 +1,120 @@
+{
+  "time": "2026-11-21T03:13:32.943440682Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "IWIX6BWDPKKOEADSBK5TVG24RQ",
+  "transcript": "skywest six two one six nine oak center descend and maintain flight level two four zero",
+  "retry_transcript": "skywest one six nine Oklahoma City descend maintain flight level two four zero",
+  "whisper_duration_ms": 609.627,
+  "audio_duration_ms": 4040,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SKW6169",
+  "command": "D240",
+  "stt_aircraft": {
+    "SkyWest 61 69": {
+      "Callsign": "SKW6169",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Carv": "CARVV",
+        "Pozur": "POZUR",
+        "Sacramento": "KSMF",
+        "Slammer": "SLMMR",
+        "Tenco": "TENCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "RNAV Y Runway 17L": "RY7L",
+        "RNAV Y Runway 17R": "RY7R",
+        "RNAV Z Runway 17L": "RZ7L",
+        "RNAV Z Runway 17R": "RZ7R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Dirby": "DIRBE",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "I7R": {
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RY7L": {
+          "Dirby": "DIRBE",
+          "Jamim": "JAMIM",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "RY7R": {
+          "Amune": "AMUNE",
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RZ7L": {
+          "Juluk": "JULUK",
+          "Mukvy": "MUKVY",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Uwfur": "UWFUR",
+          "Uzizy": "UZIZY",
+          "Wenud": "WENUD",
+          "Woski": "WOSKI",
+          "Zimam": "ZIMAM",
+          "fikan": "FIKAN"
+        },
+        "RZ7R": {
+          "Jokuv": "JOKUV",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Waxis": "WAXIX",
+          "Zimam": "ZIMAM",
+          "Zolov": "ZOLOV",
+          "fikan": "FIKAN",
+          "wipeb": "WIPEB"
+        }
+      },
+      "STAR": "SLMMR5",
+      "Route": [
+        "CARVV",
+        "SLMMR",
+        "POZUR",
+        "TENCO",
+        "KSMF"
+      ],
+      "Altitude": 31289,
+      "Heading": 268,
+      "Speed": 419,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Skywest 61 69 Oakland Center descend and maintain flight level two four zero\"",
+    "[local-stt] tokens: [skywest 61 69 oakland center descend and maintain flight level two four zero]",
+    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
+    "[local-stt]   [5,13) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
+    "[local-stt] callsign SKW6169 [0,3): evidence 13.90 (name 1.00, ident 1.00), instructions 21.90 [D240]",
+    "[local-stt] === DecodeTranscript END: \"SKW6169 D240\" (time=11.8111ms) ==="
+  ],
+  "report": "2026-11-21/031332.943-1695"
+}

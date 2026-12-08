@@ -1,0 +1,1068 @@
+{
+  "time": "2026-11-20T18:57:05.347620028Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LX4A7UOPOOHGPCYRIBTPN2QCFK",
+  "transcript": "spirit wings one twenty five cleared direct to as ready",
+  "retry_transcript": "spirit wings one twenty five cleared direct asrey",
+  "whisper_duration_ms": 164.032,
+  "audio_duration_ms": 2632,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "NKS125",
+  "command": "DOSPRY",
+  "stt_aircraft": {
+    "Frontier Flight 12 33": {
+      "Callsign": "FFT1233",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Cruise": "CRUSE",
+        "Cubal": "CUBAL",
+        "Fesha": "FESHA",
+        "Hahna": "HAHNA",
+        "Hews": "HEWES",
+        "Orlando": "KMCO",
+        "Seray": "SERAY",
+        "Sunday": "SUNDE",
+        "Voss": "VOSSS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 35R",
+      "STAR": "SNFLD3",
+      "Route": [
+        "VOSSS",
+        "SUNDE",
+        "CUBAL",
+        "KMCO"
+      ],
+      "Altitude": 10764,
+      "Heading": 200,
+      "Speed": 302,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    },
+    "Frontier Flight 25 zero seven": {
+      "Callsign": "FFT2507",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Alina": "ALYNA",
+        "Orlando": "KMCO",
+        "Surfer": "SURFR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "STAR": "ALYNA4",
+      "Route": [
+        "SURFR",
+        "ALYNA",
+        "KMCO"
+      ],
+      "Altitude": 17000,
+      "Heading": 260,
+      "Speed": 370,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R"
+    },
+    "Moxy eight 31": {
+      "Callsign": "MXY831",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Cruise": "CRUSE",
+        "Cubal": "CUBAL",
+        "Fesha": "FESHA",
+        "Hahna": "HAHNA",
+        "Hews": "HEWES",
+        "Orlando": "KMCO",
+        "Seray": "SERAY",
+        "Sunday": "SUNDE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 35R",
+      "STAR": "SNFLD3",
+      "Route": [
+        "SUNDE",
+        "CUBAL",
+        "KMCO"
+      ],
+      "Altitude": 8038,
+      "Heading": 187,
+      "Speed": 265,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    },
+    "Moxy eight 49": {
+      "Callsign": "MXY849",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Am-ebe": "AMEBE",
+        "Birdie": "BERDY",
+        "Brice": "BRICE",
+        "Dorey": "DORII",
+        "Exban": "EXBAN",
+        "Haram": "HARAM",
+        "Lorra": "LORRA",
+        "Orlando": "KMCO",
+        "Rutney": "RUTNE",
+        "Whoville": "WHOVL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 36L",
+      "STAR": "GRNCH5",
+      "Route": [
+        "WHOVL",
+        "HARAM",
+        "DORII",
+        "BRICE",
+        "KMCO"
+      ],
+      "Altitude": 12540,
+      "Heading": 134,
+      "Speed": 324,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L"
+    },
+    "Rouge 16 38": {
+      "Callsign": "ROU1638",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Cruise": "CRUSE",
+        "Cubal": "CUBAL",
+        "Fesha": "FESHA",
+        "Getout": "GTOUT",
+        "Hahna": "HAHNA",
+        "Hews": "HEWES",
+        "Higgs": "HIGGZ",
+        "Orlando": "KMCO",
+        "Seinfeld": "SNFLD",
+        "Seray": "SERAY",
+        "Sunday": "SUNDE",
+        "Tugle": "TUGLE",
+        "Voss": "VOSSS",
+        "Woldi": "WOLDI"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 35R",
+      "STAR": "SNFLD3",
+      "Route": [
+        "SNFLD",
+        "GTOUT",
+        "TUGLE",
+        "HIGGZ",
+        "VOSSS",
+        "SUNDE",
+        "CUBAL",
+        "KMCO"
+      ],
+      "Altitude": 17000,
+      "Heading": 168,
+      "Speed": 391,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    },
+    "Spirit Wings four 42": {
+      "Callsign": "NKS442",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Am-ebe": "AMEBE",
+        "Birdie": "BERDY",
+        "Black": "BLAYK",
+        "Brice": "BRICE",
+        "Buggs": "BUGGZ",
+        "Dorey": "DORII",
+        "Exban": "EXBAN",
+        "Haram": "HARAM",
+        "Lorra": "LORRA",
+        "Orlando": "KMCO",
+        "Rutney": "RUTNE",
+        "Whoville": "WHOVL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 36L",
+      "STAR": "GRNCH5",
+      "Route": [
+        "BUGGZ",
+        "BLAYK",
+        "WHOVL",
+        "HARAM",
+        "DORII",
+        "BRICE",
+        "KMCO"
+      ],
+      "Altitude": 16106,
+      "Heading": 144,
+      "Speed": 387,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L"
+    },
+    "Spirit Wings one 25": {
+      "Callsign": "NKS125",
+      "LastAddressed": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "Blossom": "BLOSM",
+        "Ears": "EARRS",
+        "Facts": "FACTS",
+        "G'Dunn": "GDUNN",
+        "Knost": "KNOST",
+        "Lefty": "LEFTI",
+        "Orlando": "KMCO",
+        "Osprey": "OSPRY",
+        "Remiss": "REMIS"
+      },
+      "SID": "OSPRY1",
+      "Route": [
+        "FACTS",
+        "EARRS",
+        "LEFTI",
+        "BLOSM",
+        "OSPRY",
+        "GDUNN",
+        "KNOST",
+        "REMIS",
+        "KIAH"
+      ],
+      "Altitude": 2338,
+      "Heading": 8,
+      "Speed": 215,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "cessna one seventy-two six four delta": {
+      "Callsign": "N5464D/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Denmore": "DNMOR",
+        "Esraq": "ESRAQ",
+        "Orlando Executive": "KORL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7": "I7",
+        "RNAV Runway 7": "R7"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway seven": "7",
+        "visual runway seven": "7",
+        "visual seven": "7"
+      },
+      "ApproachFixes": {
+        "I7": {
+          "Denmore": "DNMOR",
+          "Esraq": "ESRAQ"
+        },
+        "R7": {
+          "Denmore": "DNMOR",
+          "Esraq": "ESRAQ",
+          "Swelter": "SWLTR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 7",
+      "Route": [
+        "KORL"
+      ],
+      "Altitude": 4000,
+      "Heading": 180,
+      "Speed": 123,
+      "AssignedHeading": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "cherokee four alpha alpha": {
+      "Callsign": "N264AA/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Cunpa": "CUNPA",
+        "Dorms": "DORMS",
+        "Ipneck": "IPNEC",
+        "Olnaf": "OLNAF",
+        "Sanford": "KSFB",
+        "Sloao": "SLOAO",
+        "Uduzi": "UDUZI",
+        "Ugmah": "UGMAH",
+        "Vero Beach": "KVRB"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 9L": "I9L",
+        "ILS Runway 9R": "I9R",
+        "RNAV Runway 9L": "R9L",
+        "RNAV Runway 9R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway niner left": "9L",
+        "visual approach runway niner right": "9R",
+        "visual niner left": "9L",
+        "visual niner right": "9R",
+        "visual runway niner left": "9L",
+        "visual runway niner right": "9R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Ipneck": "IPNEC",
+          "Olnaf": "OLNAF",
+          "Uduzi": "UDUZI",
+          "Ugmah": "UGMAH"
+        },
+        "I9R": {
+          "Coyva": "COYVA",
+          "Ipneck": "IPNEC",
+          "Jorvu": "JORVU",
+          "Uduzi": "UDUZI"
+        },
+        "R9L": {
+          "Cunpa": "CUNPA",
+          "Ipneck": "IPNEC",
+          "Olnaf": "OLNAF",
+          "Uduzi": "UDUZI",
+          "Ugmah": "UGMAH"
+        },
+        "R9R": {
+          "Coyva": "COYVA",
+          "Ipneck": "IPNEC",
+          "Jorvu": "JORVU",
+          "Uduzi": "UDUZI"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 9L",
+      "STAR": "SLOAO1",
+      "Route": [
+        "SLOAO",
+        "DORMS",
+        "KSFB"
+      ],
+      "Altitude": 8184,
+      "Heading": 316,
+      "Speed": 119,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "18",
+        "36",
+        "18",
+        "36"
+      ]
+    },
+    "cherokee seven whiskey x-ray": {
+      "Callsign": "N517WX/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Akojo": "AKOJO",
+        "Clearwater": "KPIE",
+        "Dale": "DAIYL",
+        "Flagler": "KFIN",
+        "Kizer": "KIZER",
+        "MC": "EMSEE",
+        "Punqu": "PUNQU",
+        "Varze": "VARZE"
+      },
+      "Route": [
+        "KIZER",
+        "EMSEE",
+        "DAIYL",
+        "AKOJO",
+        "PUNQU",
+        "VARZE",
+        "KPIE"
+      ],
+      "Altitude": 4000,
+      "Heading": 220,
+      "Speed": 122,
+      "State": "overflight",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "AddressingForm": 1
+    },
+    "november five four six four delta": {
+      "Callsign": "N5464D",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Denmore": "DNMOR",
+        "Esraq": "ESRAQ",
+        "Orlando Executive": "KORL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7": "I7",
+        "RNAV Runway 7": "R7"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway seven": "7",
+        "visual runway seven": "7",
+        "visual seven": "7"
+      },
+      "ApproachFixes": {
+        "I7": {
+          "Denmore": "DNMOR",
+          "Esraq": "ESRAQ"
+        },
+        "R7": {
+          "Denmore": "DNMOR",
+          "Esraq": "ESRAQ",
+          "Swelter": "SWLTR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 7",
+      "Route": [
+        "KORL"
+      ],
+      "Altitude": 4000,
+      "Heading": 180,
+      "Speed": 123,
+      "AssignedHeading": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "november five one seven whiskey x-ray": {
+      "Callsign": "N517WX",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Akojo": "AKOJO",
+        "Clearwater": "KPIE",
+        "Dale": "DAIYL",
+        "Flagler": "KFIN",
+        "Kizer": "KIZER",
+        "MC": "EMSEE",
+        "Punqu": "PUNQU",
+        "Varze": "VARZE"
+      },
+      "Route": [
+        "KIZER",
+        "EMSEE",
+        "DAIYL",
+        "AKOJO",
+        "PUNQU",
+        "VARZE",
+        "KPIE"
+      ],
+      "Altitude": 4000,
+      "Heading": 220,
+      "Speed": 122,
+      "State": "overflight",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V"
+    },
+    "november two six four alpha alpha": {
+      "Callsign": "N264AA",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Cunpa": "CUNPA",
+        "Dorms": "DORMS",
+        "Ipneck": "IPNEC",
+        "Olnaf": "OLNAF",
+        "Sanford": "KSFB",
+        "Sloao": "SLOAO",
+        "Uduzi": "UDUZI",
+        "Ugmah": "UGMAH",
+        "Vero Beach": "KVRB"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 9L": "I9L",
+        "ILS Runway 9R": "I9R",
+        "RNAV Runway 9L": "R9L",
+        "RNAV Runway 9R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway niner left": "9L",
+        "visual approach runway niner right": "9R",
+        "visual niner left": "9L",
+        "visual niner right": "9R",
+        "visual runway niner left": "9L",
+        "visual runway niner right": "9R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Ipneck": "IPNEC",
+          "Olnaf": "OLNAF",
+          "Uduzi": "UDUZI",
+          "Ugmah": "UGMAH"
+        },
+        "I9R": {
+          "Coyva": "COYVA",
+          "Ipneck": "IPNEC",
+          "Jorvu": "JORVU",
+          "Uduzi": "UDUZI"
+        },
+        "R9L": {
+          "Cunpa": "CUNPA",
+          "Ipneck": "IPNEC",
+          "Olnaf": "OLNAF",
+          "Uduzi": "UDUZI",
+          "Ugmah": "UGMAH"
+        },
+        "R9R": {
+          "Coyva": "COYVA",
+          "Ipneck": "IPNEC",
+          "Jorvu": "JORVU",
+          "Uduzi": "UDUZI"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 9L",
+      "STAR": "SLOAO1",
+      "Route": [
+        "SLOAO",
+        "DORMS",
+        "KSFB"
+      ],
+      "Altitude": 8184,
+      "Heading": 316,
+      "Speed": 119,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "LAHSORunways": [
+        "18",
+        "36",
+        "18",
+        "36"
+      ]
+    },
+    "piper cherokee four alpha alpha": {
+      "Callsign": "N264AA/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Cunpa": "CUNPA",
+        "Dorms": "DORMS",
+        "Ipneck": "IPNEC",
+        "Olnaf": "OLNAF",
+        "Sanford": "KSFB",
+        "Sloao": "SLOAO",
+        "Uduzi": "UDUZI",
+        "Ugmah": "UGMAH",
+        "Vero Beach": "KVRB"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 9L": "I9L",
+        "ILS Runway 9R": "I9R",
+        "RNAV Runway 9L": "R9L",
+        "RNAV Runway 9R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway niner left": "9L",
+        "visual approach runway niner right": "9R",
+        "visual niner left": "9L",
+        "visual niner right": "9R",
+        "visual runway niner left": "9L",
+        "visual runway niner right": "9R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Ipneck": "IPNEC",
+          "Olnaf": "OLNAF",
+          "Uduzi": "UDUZI",
+          "Ugmah": "UGMAH"
+        },
+        "I9R": {
+          "Coyva": "COYVA",
+          "Ipneck": "IPNEC",
+          "Jorvu": "JORVU",
+          "Uduzi": "UDUZI"
+        },
+        "R9L": {
+          "Cunpa": "CUNPA",
+          "Ipneck": "IPNEC",
+          "Olnaf": "OLNAF",
+          "Uduzi": "UDUZI",
+          "Ugmah": "UGMAH"
+        },
+        "R9R": {
+          "Coyva": "COYVA",
+          "Ipneck": "IPNEC",
+          "Jorvu": "JORVU",
+          "Uduzi": "UDUZI"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 9L",
+      "STAR": "SLOAO1",
+      "Route": [
+        "SLOAO",
+        "DORMS",
+        "KSFB"
+      ],
+      "Altitude": 8184,
+      "Heading": 316,
+      "Speed": 119,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "18",
+        "36",
+        "18",
+        "36"
+      ]
+    },
+    "piper cherokee seven whiskey x-ray": {
+      "Callsign": "N517WX/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Akojo": "AKOJO",
+        "Clearwater": "KPIE",
+        "Dale": "DAIYL",
+        "Flagler": "KFIN",
+        "Kizer": "KIZER",
+        "MC": "EMSEE",
+        "Punqu": "PUNQU",
+        "Varze": "VARZE"
+      },
+      "Route": [
+        "KIZER",
+        "EMSEE",
+        "DAIYL",
+        "AKOJO",
+        "PUNQU",
+        "VARZE",
+        "KPIE"
+      ],
+      "Altitude": 4000,
+      "Heading": 220,
+      "Speed": 122,
+      "State": "overflight",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "AddressingForm": 1
+    },
+    "skyhawk six four delta": {
+      "Callsign": "N5464D/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Denmore": "DNMOR",
+        "Esraq": "ESRAQ",
+        "Orlando Executive": "KORL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 7": "I7",
+        "RNAV Runway 7": "R7"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway seven": "7",
+        "visual runway seven": "7",
+        "visual seven": "7"
+      },
+      "ApproachFixes": {
+        "I7": {
+          "Denmore": "DNMOR",
+          "Esraq": "ESRAQ"
+        },
+        "R7": {
+          "Denmore": "DNMOR",
+          "Esraq": "ESRAQ",
+          "Swelter": "SWLTR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 7",
+      "Route": [
+        "KORL"
+      ],
+      "Altitude": 4000,
+      "Heading": 180,
+      "Speed": 123,
+      "AssignedHeading": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Spirit Wings One Twenty Five cleared to act Osprey\"",
+    "[local-stt] tokens: [spirit wings one twenty five cleared to act osprey]",
+    "[local-stt]   [5,9) \"cleared [to] [at] {expected_fix}\" -\u003e [DOSPRY] (evidence 7.43)",
+    "[local-stt] callsign NKS125 [0,5): evidence 13.90 (name 1.00, ident 1.00), instructions 5.43 [DOSPRY]",
+    "[local-stt] === DecodeTranscript END: \"NKS125 DOSPRY\" (time=3.0897ms) ==="
+  ],
+  "report": "2026-11-20/185705.347-297"
+}

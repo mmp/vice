@@ -1,0 +1,95 @@
+{
+  "time": "2026-12-06T01:06:30.279402475Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "2IGQMBFE6XOVYCH3UY2Z6NA2NQ",
+  "transcript": "frontier flight eleven thirteen tango departure radar contact cleared direct end climb and maintain one two thousand",
+  "whisper_duration_ms": 1282.125,
+  "audio_duration_ms": 8200,
+  "processor": "GPU: Radeon RX550/550 Series (4096MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "FFT1113",
+  "command": "DENDED C120",
+  "stt_aircraft": {
+    "Frontier Flight 11 13": {
+      "Callsign": "FFT1113",
+      "LastHeard": true,
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Deaner": "DEANR",
+        "Ended": "ENDED",
+        "Lacen": "LACEN",
+        "Mices": "MICES",
+        "Patoy": "PATOY",
+        "Tampa": "KTPA"
+      },
+      "DepartureAirport": "KTPA",
+      "SID": "ENDED2",
+      "Route": [
+        "ENDED",
+        "LACEN",
+        "PATOY",
+        "DEANR",
+        "MICES",
+        "JAWJA",
+        "MGMRY",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ENDED",
+          "Location": "N028.24.35.141,W082.47.03.980"
+        },
+        {
+          "Fix": "LACEN",
+          "Location": "N028.34.28.093,W082.48.40.797"
+        },
+        {
+          "Fix": "PATOY",
+          "Location": "N029.03.52.484,W082.54.00.087"
+        },
+        {
+          "Fix": "DEANR",
+          "Location": "N029.15.30.397,W083.03.30.250"
+        },
+        {
+          "Fix": "MICES",
+          "Location": "N029.51.37.650,W083.33.18.303"
+        },
+        {
+          "Fix": "JAWJA",
+          "Location": "N030.10.25.547,W083.48.58.952"
+        },
+        {
+          "Fix": "MGMRY",
+          "Location": "N032.13.20.779,W086.19.11.229"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "Position": "N027.55.36.589,W082.33.31.267",
+      "HeadingLeg": true,
+      "Altitude": 3589,
+      "Heading": 203,
+      "Speed": 203,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"frontier flight eleven thirteen tango departure radar contact cleared direct end climb and maintain one two thousand\"",
+    "[local-stt] tokens: [frontier flight eleven thirteen tango departure radar contact cleared direct end climb and maintain one two thousand]",
+    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [6,8) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [8,11) \"cleared direct [to] [at] {fix_direct}\" -\u003e [DENDED] (evidence 7.90)",
+    "[local-stt]   [11,17) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 15.30)",
+    "[local-stt] callsign FFT1113 [0,4): evidence 15.00 (name 1.00, ident 1.00), instructions 29.95 [DENDED C120]",
+    "[local-stt] === DecodeTranscript END: \"FFT1113 DENDED C120\" (time=58.8571ms) ==="
+  ],
+  "report": "2026-12-06/010630.279-2413"
+}

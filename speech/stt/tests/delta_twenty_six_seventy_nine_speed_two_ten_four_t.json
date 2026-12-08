@@ -1,0 +1,960 @@
+{
+  "time": "2026-11-30T11:53:55.204890761Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "5PAY62C3BQ4FGG2CTNB63RNH2R",
+  "transcript": "delta twenty six seventy nine speed two ten four thousand",
+  "retry_transcript": "delta twenty six seventy nine speed two ten decimal maintain four thousand",
+  "whisper_duration_ms": 1283.021,
+  "audio_duration_ms": 4296,
+  "processor": "GPU: Intel(R) Iris(R) Xe Graphics (16254MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "DAL2679",
+  "command": "S210 A40",
+  "stt_aircraft": {
+    "Air France 88 heavy": {
+      "Callsign": "AFR88",
+      "AircraftType": "B772",
+      "Fixes": {
+        "Minneapolis": "KMSP",
+        "Washy": "WASHY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12L": "I12L",
+        "ILS Runway 12R": "I12R",
+        "RNAV Y Runway 12L": "YL1",
+        "RNAV Y Runway 12R": "YR1",
+        "RNAV Z Runway 12L": "ZL1",
+        "RNAV Z Runway 12R": "ZR1"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one two left": "12L",
+        "visual approach runway one two right": "12R",
+        "visual one two left": "12L",
+        "visual one two right": "12R",
+        "visual runway one two left": "12L",
+        "visual runway one two right": "12R"
+      },
+      "ApproachFixes": {
+        "I12L": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "I12R": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        },
+        "YL1": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "F Scott": "FSCOT",
+          "Golden": "GLDON",
+          "Hamel": "HAMML",
+          "Ingls": "INGLS",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "YR1": {
+          "Eden": "EEDDN",
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "Tieten": "TIETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "carlson": "KRLSN",
+          "krug": "KRUGG"
+        },
+        "ZL1": {
+          "Algin": "ALGIN",
+          "Asun": "AASUN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "ZR1": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wabs": "WABBS",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12L",
+      "DepartureAirport": "LFPG",
+      "STAR": "MUSCL4",
+      "Route": [
+        "WASHY",
+        "KMSP"
+      ],
+      "Altitude": 3198,
+      "Heading": 120,
+      "Speed": 211,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1I",
+      "TrackingController": "1I",
+      "LAHSORunways": [
+        "4",
+        "22",
+        "4",
+        "22",
+        "17",
+        "35"
+      ]
+    },
+    "Delta 20 zero six": {
+      "Callsign": "DAL2006",
+      "AircraftType": "BCS1",
+      "Fixes": {
+        "Afton": "AFTYN",
+        "Efex": "EFEXX",
+        "Greek": "GREAK",
+        "Jonzy": "JONZY",
+        "Kins": "KINNS",
+        "Minneapolis": "KMSP",
+        "Paten": "PAETN",
+        "Tieten": "TIETN",
+        "U think": "UTHNK",
+        "Wayza": "WAYZA",
+        "Zesty": "ZESTY",
+        "crisp": "KRISP",
+        "krug": "KRUGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12L": "I12L",
+        "ILS Runway 12R": "I12R",
+        "RNAV Y Runway 12L": "YL1",
+        "RNAV Y Runway 12R": "YR1",
+        "RNAV Z Runway 12L": "ZL1",
+        "RNAV Z Runway 12R": "ZR1"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one two left": "12L",
+        "visual approach runway one two right": "12R",
+        "visual one two left": "12L",
+        "visual one two right": "12R",
+        "visual runway one two left": "12L",
+        "visual runway one two right": "12R"
+      },
+      "ApproachFixes": {
+        "I12L": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "I12R": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        },
+        "YL1": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "F Scott": "FSCOT",
+          "Golden": "GLDON",
+          "Hamel": "HAMML",
+          "Ingls": "INGLS",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "YR1": {
+          "Eden": "EEDDN",
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "Tieten": "TIETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "carlson": "KRLSN",
+          "krug": "KRUGG"
+        },
+        "ZL1": {
+          "Algin": "ALGIN",
+          "Asun": "AASUN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "ZR1": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wabs": "WABBS",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12R",
+      "DepartureAirport": "KMKE",
+      "STAR": "KKILR4",
+      "Route": [
+        "KRISP",
+        "AFTYN",
+        "JONZY",
+        "GREAK",
+        "TIETN",
+        "KMSP"
+      ],
+      "Altitude": 18855,
+      "Heading": 273,
+      "Speed": 338,
+      "State": "arrival",
+      "ControllerFrequency": "1I",
+      "TrackingController": "1I",
+      "LAHSORunways": [
+        "4",
+        "22",
+        "4",
+        "22",
+        "17",
+        "35"
+      ]
+    },
+    "Delta 24 89": {
+      "Callsign": "DAL2489",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Algin": "ALGIN",
+        "CJ": "CCJAY",
+        "Hamel": "HAMML",
+        "Kay Coo": "KAYQU",
+        "Minneapolis": "KMSP",
+        "Shut": "SHUUT",
+        "Washy": "WASHY",
+        "You betcha": "UBTYA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12L": "I12L",
+        "ILS Runway 12R": "I12R",
+        "RNAV Y Runway 12L": "YL1",
+        "RNAV Y Runway 12R": "YR1",
+        "RNAV Z Runway 12L": "ZL1",
+        "RNAV Z Runway 12R": "ZR1"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one two left": "12L",
+        "visual approach runway one two right": "12R",
+        "visual one two left": "12L",
+        "visual one two right": "12R",
+        "visual runway one two left": "12L",
+        "visual runway one two right": "12R"
+      },
+      "ApproachFixes": {
+        "I12L": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "I12R": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        },
+        "YL1": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "F Scott": "FSCOT",
+          "Golden": "GLDON",
+          "Hamel": "HAMML",
+          "Ingls": "INGLS",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "YR1": {
+          "Eden": "EEDDN",
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "Tieten": "TIETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "carlson": "KRLSN",
+          "krug": "KRUGG"
+        },
+        "ZL1": {
+          "Algin": "ALGIN",
+          "Asun": "AASUN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "ZR1": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wabs": "WABBS",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12L",
+      "DepartureAirport": "CYYC",
+      "STAR": "BAINY4",
+      "Route": [
+        "KAYQU",
+        "KMSP"
+      ],
+      "Altitude": 9891,
+      "Heading": 188,
+      "Speed": 249,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1I",
+      "TrackingController": "1I",
+      "LAHSORunways": [
+        "4",
+        "22",
+        "4",
+        "22",
+        "17",
+        "35"
+      ]
+    },
+    "Delta 25 28": {
+      "Callsign": "DAL2528",
+      "AircraftType": "BCS1",
+      "Fixes": {
+        "Minneapolis": "KMSP"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12L": "I12L",
+        "ILS Runway 12R": "I12R",
+        "RNAV Y Runway 12L": "YL1",
+        "RNAV Y Runway 12R": "YR1",
+        "RNAV Z Runway 12L": "ZL1",
+        "RNAV Z Runway 12R": "ZR1"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one two left": "12L",
+        "visual approach runway one two right": "12R",
+        "visual one two left": "12L",
+        "visual one two right": "12R",
+        "visual runway one two left": "12L",
+        "visual runway one two right": "12R"
+      },
+      "ApproachFixes": {
+        "I12L": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "I12R": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        },
+        "YL1": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "F Scott": "FSCOT",
+          "Golden": "GLDON",
+          "Hamel": "HAMML",
+          "Ingls": "INGLS",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "YR1": {
+          "Eden": "EEDDN",
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "Tieten": "TIETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "carlson": "KRLSN",
+          "krug": "KRUGG"
+        },
+        "ZL1": {
+          "Algin": "ALGIN",
+          "Asun": "AASUN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "ZR1": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wabs": "WABBS",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        }
+      },
+      "DepartureAirport": "KSAT",
+      "STAR": "NITZR4",
+      "Route": [
+        "KMSP"
+      ],
+      "Altitude": 3000,
+      "Heading": 210,
+      "Speed": 263,
+      "AssignedHeading": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4",
+        "22",
+        "4",
+        "22",
+        "17",
+        "35"
+      ]
+    },
+    "Delta 26 79": {
+      "Callsign": "DAL2679",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Efex": "EFEXX",
+        "Kins": "KINNS",
+        "Minneapolis": "KMSP",
+        "Paten": "PAETN",
+        "U think": "UTHNK",
+        "Wayza": "WAYZA",
+        "Zesty": "ZESTY",
+        "krug": "KRUGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12L": "I12L",
+        "ILS Runway 12R": "I12R",
+        "RNAV Y Runway 12L": "YL1",
+        "RNAV Y Runway 12R": "YR1",
+        "RNAV Z Runway 12L": "ZL1",
+        "RNAV Z Runway 12R": "ZR1"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one two left": "12L",
+        "visual approach runway one two right": "12R",
+        "visual one two left": "12L",
+        "visual one two right": "12R",
+        "visual runway one two left": "12L",
+        "visual runway one two right": "12R"
+      },
+      "ApproachFixes": {
+        "I12L": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "I12R": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        },
+        "YL1": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "F Scott": "FSCOT",
+          "Golden": "GLDON",
+          "Hamel": "HAMML",
+          "Ingls": "INGLS",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "YR1": {
+          "Eden": "EEDDN",
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "Tieten": "TIETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "carlson": "KRLSN",
+          "krug": "KRUGG"
+        },
+        "ZL1": {
+          "Algin": "ALGIN",
+          "Asun": "AASUN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "ZR1": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wabs": "WABBS",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12R",
+      "DepartureAirport": "KPHL",
+      "STAR": "KKILR4",
+      "Route": [
+        "KMSP"
+      ],
+      "Altitude": 8000,
+      "Heading": 299,
+      "Speed": 243,
+      "State": "arrival",
+      "ControllerFrequency": "1I",
+      "TrackingController": "1I",
+      "LAHSORunways": [
+        "4",
+        "22",
+        "4",
+        "22",
+        "17",
+        "35"
+      ]
+    },
+    "Delta niner 14": {
+      "Callsign": "DAL914",
+      "LastAddressed": true,
+      "AircraftType": "B753",
+      "Fixes": {
+        "Efex": "EFEXX",
+        "Kins": "KINNS",
+        "Minneapolis": "KMSP",
+        "Paten": "PAETN",
+        "U think": "UTHNK",
+        "Wayza": "WAYZA",
+        "Zesty": "ZESTY",
+        "krug": "KRUGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12L": "I12L",
+        "ILS Runway 12R": "I12R",
+        "RNAV Y Runway 12L": "YL1",
+        "RNAV Y Runway 12R": "YR1",
+        "RNAV Z Runway 12L": "ZL1",
+        "RNAV Z Runway 12R": "ZR1"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one two left": "12L",
+        "visual approach runway one two right": "12R",
+        "visual one two left": "12L",
+        "visual one two right": "12R",
+        "visual runway one two left": "12L",
+        "visual runway one two right": "12R"
+      },
+      "ApproachFixes": {
+        "I12L": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "I12R": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        },
+        "YL1": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "F Scott": "FSCOT",
+          "Golden": "GLDON",
+          "Hamel": "HAMML",
+          "Ingls": "INGLS",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "YR1": {
+          "Eden": "EEDDN",
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "Tieten": "TIETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "carlson": "KRLSN",
+          "krug": "KRUGG"
+        },
+        "ZL1": {
+          "Algin": "ALGIN",
+          "Asun": "AASUN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "ZR1": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wabs": "WABBS",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12R",
+      "DepartureAirport": "KLAX",
+      "STAR": "TORGY4",
+      "Route": [
+        "KMSP"
+      ],
+      "Altitude": 4834,
+      "Heading": 91,
+      "Speed": 270,
+      "AssignedHeading": 121,
+      "AssignedSpeed": 230,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "LAHSORunways": [
+        "4",
+        "22",
+        "4",
+        "22",
+        "17",
+        "35"
+      ]
+    },
+    "Delta six 73": {
+      "Callsign": "DAL673",
+      "AircraftType": "B753",
+      "Fixes": {
+        "Efex": "EFEXX",
+        "Greek": "GREAK",
+        "Kins": "KINNS",
+        "Minneapolis": "KMSP",
+        "Paten": "PAETN",
+        "Savage": "SAVVG",
+        "Tieten": "TIETN",
+        "U think": "UTHNK",
+        "Wayza": "WAYZA",
+        "Zesty": "ZESTY",
+        "krug": "KRUGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12L": "I12L",
+        "ILS Runway 12R": "I12R",
+        "RNAV Y Runway 12L": "YL1",
+        "RNAV Y Runway 12R": "YR1",
+        "RNAV Z Runway 12L": "ZL1",
+        "RNAV Z Runway 12R": "ZR1"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one two left": "12L",
+        "visual approach runway one two right": "12R",
+        "visual one two left": "12L",
+        "visual one two right": "12R",
+        "visual runway one two left": "12L",
+        "visual runway one two right": "12R"
+      },
+      "ApproachFixes": {
+        "I12L": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "I12R": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        },
+        "YL1": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "F Scott": "FSCOT",
+          "Golden": "GLDON",
+          "Hamel": "HAMML",
+          "Ingls": "INGLS",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "YR1": {
+          "Eden": "EEDDN",
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "Tieten": "TIETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "carlson": "KRLSN",
+          "krug": "KRUGG"
+        },
+        "ZL1": {
+          "Algin": "ALGIN",
+          "Asun": "AASUN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "ZR1": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wabs": "WABBS",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12R",
+      "DepartureAirport": "KFLL",
+      "STAR": "BLUEM5",
+      "Route": [
+        "SAVVG",
+        "GREAK",
+        "TIETN",
+        "KMSP"
+      ],
+      "Altitude": 9312,
+      "Heading": 350,
+      "Speed": 293,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "LAHSORunways": [
+        "4",
+        "22",
+        "4",
+        "22",
+        "17",
+        "35"
+      ]
+    },
+    "Delta two 99 heavy": {
+      "Callsign": "DAL299",
+      "AircraftType": "A339",
+      "Fixes": {
+        "Algin": "ALGIN",
+        "C Moe": "CMMOE",
+        "CJ": "CCJAY",
+        "F Scott": "FSCOT",
+        "Hamel": "HAMML",
+        "Kay Coo": "KAYQU",
+        "Loon": "LOOON",
+        "Minneapolis": "KMSP",
+        "Shut": "SHUUT",
+        "Washy": "WASHY",
+        "Wolves": "WOLVS",
+        "Woodbery": "WDBRY",
+        "You betcha": "UBTYA",
+        "Zasky": "ZASKY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12L": "I12L",
+        "ILS Runway 12R": "I12R",
+        "RNAV Y Runway 12L": "YL1",
+        "RNAV Y Runway 12R": "YR1",
+        "RNAV Z Runway 12L": "ZL1",
+        "RNAV Z Runway 12R": "ZR1"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one two left": "12L",
+        "visual approach runway one two right": "12R",
+        "visual one two left": "12L",
+        "visual one two right": "12R",
+        "visual runway one two left": "12L",
+        "visual runway one two right": "12R"
+      },
+      "ApproachFixes": {
+        "I12L": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "I12R": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        },
+        "YL1": {
+          "Algin": "ALGIN",
+          "CJ": "CCJAY",
+          "F Scott": "FSCOT",
+          "Golden": "GLDON",
+          "Hamel": "HAMML",
+          "Ingls": "INGLS",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "YR1": {
+          "Eden": "EEDDN",
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "Tieten": "TIETN",
+          "U think": "UTHNK",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "carlson": "KRLSN",
+          "krug": "KRUGG"
+        },
+        "ZL1": {
+          "Algin": "ALGIN",
+          "Asun": "AASUN",
+          "CJ": "CCJAY",
+          "Hamel": "HAMML",
+          "Kay Coo": "KAYQU",
+          "Shut": "SHUUT",
+          "Washy": "WASHY",
+          "You betcha": "UBTYA"
+        },
+        "ZR1": {
+          "Efex": "EFEXX",
+          "Kins": "KINNS",
+          "Paten": "PAETN",
+          "U think": "UTHNK",
+          "Wabs": "WABBS",
+          "Wayza": "WAYZA",
+          "Zesty": "ZESTY",
+          "krug": "KRUGG"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12L",
+      "DepartureAirport": "LIRF",
+      "STAR": "MUSCL4",
+      "Route": [
+        "WOLVS",
+        "LOOON",
+        "WDBRY",
+        "ZASKY",
+        "CMMOE",
+        "FSCOT",
+        "KMSP"
+      ],
+      "Altitude": 18995,
+      "Heading": 263,
+      "Speed": 344,
+      "State": "arrival",
+      "ControllerFrequency": "1I",
+      "TrackingController": "1I",
+      "LAHSORunways": [
+        "4",
+        "22",
+        "4",
+        "22",
+        "17",
+        "35"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Delta twenty six seven nine speed two ten set up maintain four thousand\"",
+    "[local-stt] tokens: [delta twenty six seven nine speed two ten set up maintain four thousand]",
+    "[local-stt]   [5,8) \"speed [to] {speed_steps}\" -\u003e [S210] (evidence 5.70)",
+    "[local-stt]   [10,13) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 9.70)",
+    "[local-stt] callsign DAL2679 [0,5): evidence 14.30 (name 1.00, ident 1.00), instructions 11.40 [S210 A40]",
+    "[local-stt] === DecodeTranscript END: \"DAL2679 S210 A40\" (time=11.0762ms) ==="
+  ],
+  "report": "2026-11-30/115355.204-3999"
+}

@@ -1,0 +1,1052 @@
+{
+  "time": "2026-12-06T22:04:20.833301591Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "K2PDVFAUVIV7KC3GIW4BZYO2QU",
+  "transcript": "jetblue fifty descend and maintain four three thousand",
+  "retry_transcript": "jetblue fifty descend maintain four three thousand",
+  "whisper_duration_ms": 83.601,
+  "audio_duration_ms": 4904,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "JBU50",
+  "command": "SAYAGAIN/ALTITUDE",
+  "stt_aircraft": {
+    "Caribbean Airlines eight 41": {
+      "Callsign": "BWA841",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bepac": "BEPAC",
+        "FORT LAUDERDALE": "FLL",
+        "Fort Lauderdale": "KFLL",
+        "Holid": "HOLID",
+        "Kevey": "KEVEY",
+        "Latin": "LATNN",
+        "Nova": "NOVAE",
+        "Ollas": "OLAHS",
+        "Wanar": "WANAR",
+        "Warrior": "WAROR",
+        "Wavun": "WAVUN",
+        "gamvy": "GAMVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R",
+        "RNAV Runway 10R": "R0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Z Runway 10L": "RZ0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        },
+        "I0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII"
+        },
+        "R0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII",
+          "Zalal": "ZALAL"
+        },
+        "RY0L": {
+          "Holid": "HOLID",
+          "Jepy": "IJEPY",
+          "Nova": "NOVAE",
+          "Ogihi": "OGIHI",
+          "Siol": "SIYOL",
+          "Vanuy": "VANUY",
+          "Warrior": "WAROR",
+          "Yely": "YELUY",
+          "gamvy": "GAMVE"
+        },
+        "RZ0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Packy": "PAKEE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10L",
+      "DepartureAirport": "TTPP",
+      "STAR": "OLAHS3",
+      "Route": [
+        "OLAHS",
+        "LATNN",
+        "WAVUN",
+        "KEVEY",
+        "BEPAC",
+        "WANAR",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OLAHS",
+          "Location": "N025.50.21.164,W079.35.58.071"
+        },
+        {
+          "Fix": "LATNN",
+          "Location": "N025.51.22.509,W079.38.40.504"
+        },
+        {
+          "Fix": "WAVUN",
+          "Location": "N025.53.39.001,W079.43.58.009"
+        },
+        {
+          "Fix": "KEVEY",
+          "Location": "N025.59.15.587,W079.57.08.668"
+        },
+        {
+          "Fix": "BEPAC",
+          "Location": "N026.09.00.589,W080.09.11.733"
+        },
+        {
+          "Fix": "WANAR",
+          "Location": "N026.09.03.576,W080.20.46.096"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FLL",
+            "Location": "N026.04.26.205,W080.09.59.194"
+          },
+          {
+            "Fix": "HOLID",
+            "Location": "N026.04.42.925,W080.31.20.584",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "GAMVE",
+            "Location": "N026.04.41.105,W080.23.38.884"
+          },
+          {
+            "Fix": "WAROR",
+            "Location": "N026.04.40.110,W080.20.09.649"
+          },
+          {
+            "Fix": "NOVAE",
+            "Location": "N026.04.38.922,W080.15.58.419",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N025.48.14.396,W079.27.58.903",
+      "Altitude": 8376,
+      "Heading": 290,
+      "Speed": 283,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "TrackedByUser": true
+    },
+    "JetBlue 25": {
+      "Callsign": "JBU25",
+      "AircraftType": "R10R",
+      "Fixes": {
+        "Bepac": "BEPAC",
+        "FORT LAUDERDALE": "FLL",
+        "Fort Lauderdale": "KFLL",
+        "Holid": "HOLID",
+        "Nova": "NOVAE",
+        "Wanar": "WANAR",
+        "Warrior": "WAROR",
+        "gamvy": "GAMVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R",
+        "RNAV Runway 10R": "R0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Z Runway 10L": "RZ0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        },
+        "I0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII"
+        },
+        "R0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII",
+          "Zalal": "ZALAL"
+        },
+        "RY0L": {
+          "Holid": "HOLID",
+          "Jepy": "IJEPY",
+          "Nova": "NOVAE",
+          "Ogihi": "OGIHI",
+          "Siol": "SIYOL",
+          "Vanuy": "VANUY",
+          "Warrior": "WAROR",
+          "Yely": "YELUY",
+          "gamvy": "GAMVE"
+        },
+        "RZ0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Packy": "PAKEE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10L",
+      "DepartureAirport": "MBPV",
+      "STAR": "OLAHS3",
+      "Route": [
+        "BEPAC",
+        "WANAR",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BEPAC",
+          "Location": "N026.09.00.589,W080.09.11.733"
+        },
+        {
+          "Fix": "WANAR",
+          "Location": "N026.09.03.576,W080.20.46.096"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FLL",
+            "Location": "N026.04.26.205,W080.09.59.194"
+          },
+          {
+            "Fix": "HOLID",
+            "Location": "N026.04.42.925,W080.31.20.584",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "GAMVE",
+            "Location": "N026.04.41.105,W080.23.38.884"
+          },
+          {
+            "Fix": "WAROR",
+            "Location": "N026.04.40.110,W080.20.09.649"
+          },
+          {
+            "Fix": "NOVAE",
+            "Location": "N026.04.38.922,W080.15.58.419",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N026.13.59.513,W080.00.51.855",
+      "Altitude": 5000,
+      "Heading": 235,
+      "Speed": 271,
+      "AssignedHeading": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "TrackedByUser": true
+    },
+    "JetBlue 38": {
+      "Callsign": "JBU38",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Cudel": "CUDEL",
+        "Fort Lauderdale": "KFLL",
+        "Heyder": "HEYDR",
+        "Kraft": "KRAFT",
+        "Lynden Pindling": "MYNN",
+        "Rajay": "RAJAY",
+        "Zombie": "ZOMBI",
+        "snapper": "SNAPR"
+      },
+      "DepartureAirport": "KFLL",
+      "SID": "SNAPR2",
+      "Route": [
+        "CUDEL",
+        "ZOMBI",
+        "SNAPR",
+        "KRAFT",
+        "HEYDR",
+        "RAJAY",
+        "MYNN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CUDEL",
+          "Location": "N026.03.56.027,W079.49.51.824"
+        },
+        {
+          "Fix": "ZOMBI",
+          "Location": "N026.02.13.566,W079.38.53.413"
+        },
+        {
+          "Fix": "SNAPR",
+          "Location": "N025.58.30.159,W079.23.02.519"
+        },
+        {
+          "Fix": "KRAFT",
+          "Location": "N025.44.28.833,W078.42.58.216"
+        },
+        {
+          "Fix": "HEYDR",
+          "Location": "N025.34.37.452,W078.26.54.770"
+        },
+        {
+          "Fix": "RAJAY",
+          "Location": "N025.18.02.778,W078.11.09.506"
+        },
+        {
+          "Fix": "MYNN",
+          "Location": "N025.02.20.398,W077.27.58.326"
+        }
+      ],
+      "Position": "N026.03.59.172,W079.55.22.760",
+      "Altitude": 7926,
+      "Heading": 97,
+      "Speed": 291,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "C06"
+    },
+    "JetBlue 50": {
+      "Callsign": "JBU50",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "FORT LAUDERDALE": "FLL",
+        "Fort Lauderdale": "KFLL",
+        "Holid": "HOLID",
+        "Nova": "NOVAE",
+        "Wanar": "WANAR",
+        "Warrior": "WAROR",
+        "gamvy": "GAMVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R",
+        "RNAV Runway 10R": "R0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Z Runway 10L": "RZ0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        },
+        "I0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII"
+        },
+        "R0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII",
+          "Zalal": "ZALAL"
+        },
+        "RY0L": {
+          "Holid": "HOLID",
+          "Jepy": "IJEPY",
+          "Nova": "NOVAE",
+          "Ogihi": "OGIHI",
+          "Siol": "SIYOL",
+          "Vanuy": "VANUY",
+          "Warrior": "WAROR",
+          "Yely": "YELUY",
+          "gamvy": "GAMVE"
+        },
+        "RZ0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Packy": "PAKEE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10L",
+      "DepartureAirport": "KJFK",
+      "STAR": "CUUDA3",
+      "Route": [
+        "WANAR",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WANAR",
+          "Location": "N026.09.03.576,W080.20.46.096"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FLL",
+            "Location": "N026.04.26.205,W080.09.59.194"
+          },
+          {
+            "Fix": "HOLID",
+            "Location": "N026.04.42.925,W080.31.20.584",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "GAMVE",
+            "Location": "N026.04.41.105,W080.23.38.884"
+          },
+          {
+            "Fix": "WAROR",
+            "Location": "N026.04.40.110,W080.20.09.649"
+          },
+          {
+            "Fix": "NOVAE",
+            "Location": "N026.04.38.922,W080.15.58.419",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N026.09.01.207,W080.12.15.617",
+      "Altitude": 7603,
+      "Heading": 274,
+      "Speed": 278,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "TrackedByUser": true
+    },
+    "JetBlue 77 34": {
+      "Callsign": "JBU7734",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Adobe": "ADUBE",
+        "Bahia": "BHHIA",
+        "Bezer": "BEZER",
+        "Blame": "BLAIM",
+        "Bunker": "BUNKR",
+        "FORT LAUDERDALE": "FLL",
+        "Fort Lauderdale": "KFLL",
+        "Lori": "LORII"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R",
+        "RNAV Runway 10R": "R0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Z Runway 10L": "RZ0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        },
+        "I0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII"
+        },
+        "R0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII",
+          "Zalal": "ZALAL"
+        },
+        "RY0L": {
+          "Holid": "HOLID",
+          "Jepy": "IJEPY",
+          "Nova": "NOVAE",
+          "Ogihi": "OGIHI",
+          "Siol": "SIYOL",
+          "Vanuy": "VANUY",
+          "Warrior": "WAROR",
+          "Yely": "YELUY",
+          "gamvy": "GAMVE"
+        },
+        "RZ0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Packy": "PAKEE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10R",
+      "DepartureAirport": "MMUN",
+      "STAR": "BHHIA3",
+      "Route": [
+        "BHHIA",
+        "ADUBE",
+        "BUNKR",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BHHIA",
+          "Location": "N025.52.32.492,W080.56.08.298"
+        },
+        {
+          "Fix": "ADUBE",
+          "Location": "N026.00.44.707,W080.51.06.531"
+        },
+        {
+          "Fix": "BUNKR",
+          "Location": "N026.04.02.976,W080.30.16.040"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BUNKR",
+            "Location": "N026.04.02.976,W080.30.16.040",
+            "IAF": true
+          },
+          {
+            "Fix": "BEZER",
+            "Location": "N026.04.01.383,W080.23.22.926",
+            "IF": true
+          },
+          {
+            "Fix": "BLAIM",
+            "Location": "N026.04.00.422,W080.19.45.726"
+          },
+          {
+            "Fix": "LORII",
+            "Location": "N026.03.59.186,W080.15.34.002",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FLL",
+            "Location": "N026.04.26.205,W080.09.59.194"
+          },
+          {
+            "Fix": "BEZER",
+            "Location": "N026.04.01.383,W080.23.22.926",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "BLAIM",
+            "Location": "N026.04.00.422,W080.19.45.726"
+          },
+          {
+            "Fix": "LORII",
+            "Location": "N026.03.59.186,W080.15.34.002",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N025.50.59.980,W080.56.16.098",
+      "Altitude": 7000,
+      "Heading": 8,
+      "Speed": 283,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "TrackedByUser": true
+    },
+    "JetBlue 86": {
+      "Callsign": "JBU86",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Bepac": "BEPAC",
+        "Cuda": "CUUDA",
+        "FORT LAUDERDALE": "FLL",
+        "Fort Lauderdale": "KFLL",
+        "Holid": "HOLID",
+        "Loker": "LOKKR",
+        "Nova": "NOVAE",
+        "Serif": "SERIF",
+        "Wanar": "WANAR",
+        "Warrior": "WAROR",
+        "gamvy": "GAMVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R",
+        "RNAV Runway 10R": "R0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Z Runway 10L": "RZ0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        },
+        "I0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII"
+        },
+        "R0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII",
+          "Zalal": "ZALAL"
+        },
+        "RY0L": {
+          "Holid": "HOLID",
+          "Jepy": "IJEPY",
+          "Nova": "NOVAE",
+          "Ogihi": "OGIHI",
+          "Siol": "SIYOL",
+          "Vanuy": "VANUY",
+          "Warrior": "WAROR",
+          "Yely": "YELUY",
+          "gamvy": "GAMVE"
+        },
+        "RZ0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Packy": "PAKEE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10L",
+      "DepartureAirport": "KDCA",
+      "STAR": "CUUDA3",
+      "Route": [
+        "CUUDA",
+        "LOKKR",
+        "SERIF",
+        "BEPAC",
+        "WANAR",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CUUDA",
+          "Location": "N026.23.00.171,W079.55.21.496"
+        },
+        {
+          "Fix": "LOKKR",
+          "Location": "N026.16.11.967,W079.59.43.602"
+        },
+        {
+          "Fix": "SERIF",
+          "Location": "N026.10.49.497,W080.03.10.777"
+        },
+        {
+          "Fix": "BEPAC",
+          "Location": "N026.09.00.589,W080.09.11.733"
+        },
+        {
+          "Fix": "WANAR",
+          "Location": "N026.09.03.576,W080.20.46.096"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FLL",
+            "Location": "N026.04.26.205,W080.09.59.194"
+          },
+          {
+            "Fix": "HOLID",
+            "Location": "N026.04.42.925,W080.31.20.584",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "GAMVE",
+            "Location": "N026.04.41.105,W080.23.38.884"
+          },
+          {
+            "Fix": "WAROR",
+            "Location": "N026.04.40.110,W080.20.09.649"
+          },
+          {
+            "Fix": "NOVAE",
+            "Location": "N026.04.38.922,W080.15.58.419",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N026.26.45.747,W079.53.35.560",
+      "Altitude": 9351,
+      "Heading": 209,
+      "Speed": 282,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "TrackedByUser": true
+    },
+    "Spirit Wings 94 36": {
+      "Callsign": "NKS9436",
+      "AircraftType": "A320",
+      "Fixes": {
+        "FORT LAUDERDALE": "FLL",
+        "Fort Lauderdale": "KFLL",
+        "Heeze": "HEEZE",
+        "Holid": "HOLID",
+        "Nova": "NOVAE",
+        "Warrior": "WAROR",
+        "gamvy": "GAMVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R",
+        "RNAV Runway 10R": "R0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Z Runway 10L": "RZ0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        },
+        "I0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII"
+        },
+        "R0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII",
+          "Zalal": "ZALAL"
+        },
+        "RY0L": {
+          "Holid": "HOLID",
+          "Jepy": "IJEPY",
+          "Nova": "NOVAE",
+          "Ogihi": "OGIHI",
+          "Siol": "SIYOL",
+          "Vanuy": "VANUY",
+          "Warrior": "WAROR",
+          "Yely": "YELUY",
+          "gamvy": "GAMVE"
+        },
+        "RZ0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Packy": "PAKEE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10L",
+      "DepartureAirport": "MUHA",
+      "STAR": "TEEKY4",
+      "Route": [
+        "HEEZE",
+        "HOLID",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HEEZE",
+          "Location": "N026.06.58.908,W080.47.39.356"
+        },
+        {
+          "Fix": "HOLID",
+          "Location": "N026.04.42.925,W080.31.20.584"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FLL",
+            "Location": "N026.04.26.205,W080.09.59.194"
+          },
+          {
+            "Fix": "HOLID",
+            "Location": "N026.04.42.925,W080.31.20.584",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "GAMVE",
+            "Location": "N026.04.41.105,W080.23.38.884"
+          },
+          {
+            "Fix": "WAROR",
+            "Location": "N026.04.40.110,W080.20.09.649"
+          },
+          {
+            "Fix": "NOVAE",
+            "Location": "N026.04.38.922,W080.15.58.419",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N026.08.21.779,W080.56.04.755",
+      "Altitude": 9638,
+      "Heading": 106,
+      "Speed": 301,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "TrackedByUser": true
+    },
+    "United six": {
+      "Callsign": "UAL6",
+      "AircraftType": "R10L",
+      "Fixes": {
+        "Fort Lauderdale": "KFLL",
+        "Nova": "NOVAE",
+        "Warrior": "WAROR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R",
+        "RNAV Runway 10R": "R0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Z Runway 10L": "RZ0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        },
+        "I0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII"
+        },
+        "R0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII",
+          "Zalal": "ZALAL"
+        },
+        "RY0L": {
+          "Holid": "HOLID",
+          "Jepy": "IJEPY",
+          "Nova": "NOVAE",
+          "Ogihi": "OGIHI",
+          "Siol": "SIYOL",
+          "Vanuy": "VANUY",
+          "Warrior": "WAROR",
+          "Yely": "YELUY",
+          "gamvy": "GAMVE"
+        },
+        "RZ0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Packy": "PAKEE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10L",
+      "DepartureAirport": "KEWR",
+      "STAR": "CUUDA3",
+      "Route": [
+        "WAROR",
+        "NOVAE",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WAROR",
+          "Location": "N026.04.40.110,W080.20.09.649"
+        },
+        {
+          "Fix": "NOVAE",
+          "Location": "N026.04.38.922,W080.15.58.419"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FLL",
+            "Location": "N026.04.26.205,W080.09.59.194"
+          },
+          {
+            "Fix": "HOLID",
+            "Location": "N026.04.42.925,W080.31.20.584",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "GAMVE",
+            "Location": "N026.04.41.105,W080.23.38.884"
+          },
+          {
+            "Fix": "WAROR",
+            "Location": "N026.04.40.110,W080.20.09.649"
+          },
+          {
+            "Fix": "NOVAE",
+            "Location": "N026.04.38.922,W080.15.58.419",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N026.04.39.753,W080.23.52.589",
+      "Altitude": 3000,
+      "Heading": 88,
+      "Speed": 220,
+      "State": "cleared approach",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"jetblue fifty descend and maintain four three thousand\"",
+    "[local-stt] tokens: [jetblue fifty descend and maintain four three thousand]",
+    "[local-stt]   [2,8) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 17.45)",
+    "[local-stt] callsign JBU50 [0,2): evidence 7.15 (name 1.00, ident 1.00), instructions 15.45 [SAYAGAIN/ALTITUDE]",
+    "[local-stt] === DecodeTranscript END: \"JBU50 SAYAGAIN/ALTITUDE\" (time=6.8167ms) ===",
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"jetblue fifty descend maintain four three thousand\"",
+    "[local-stt] tokens: [jetblue fifty descend maintain four three thousand]",
+    "[local-stt]   [2,7) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 15.55)",
+    "[local-stt] callsign JBU50 [0,2): evidence 7.15 (name 1.00, ident 1.00), instructions 13.55 [SAYAGAIN/ALTITUDE]",
+    "[local-stt] === DecodeTranscript END: \"JBU50 SAYAGAIN/ALTITUDE\" (time=5.2123ms) ===",
+    "[local-stt] retry: first transcript \"jetblue fifty descend and maintain four three thousand\" -\u003e \"JBU50 SAYAGAIN/ALTITUDE\" is inconclusive; second transcript \"jetblue fifty descend maintain four three thousand\" -\u003e \"JBU50 SAYAGAIN/ALTITUDE\"; the first stands"
+  ],
+  "report": "2026-12-06/220420.833-3788"
+}

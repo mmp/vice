@@ -1,0 +1,472 @@
+{
+  "time": "2026-11-23T06:36:32.724771409Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "M4BQF3NMAHGBNVX7DWX73AUFLC",
+  "transcript": "zero one mike charlie cleared direct willman cleared rnav runway two one approach",
+  "retry_transcript": "nero one mike charlie cleared direct willman cleared rnav runway two one approach",
+  "whisper_duration_ms": 456.328,
+  "audio_duration_ms": 4680,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 (12010MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N901MC",
+  "command": "DWLLMN CRD21",
+  "stt_aircraft": {
+    "cessna three ten five seven kebeck": {
+      "Callsign": "N5057Q/T",
+      "AircraftType": "C310",
+      "Fixes": {
+        "Cults": "CULTS",
+        "Emerald": "EMLLD",
+        "Harbor": "HRRBR",
+        "Izzo": "IZZZO",
+        "Keens": "KEENS",
+        "Scottsdale": "KSDL"
+      },
+      "SID": "IZZZO8",
+      "Route": [
+        "KEENS",
+        "IZZZO",
+        "CULTS",
+        "HRRBR",
+        "EMLLD",
+        "KCNO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEENS",
+          "Location": "N033.27.00.497,W112.36.03.125"
+        },
+        {
+          "Fix": "IZZZO",
+          "Location": "N033.27.09.931,W112.48.00.148"
+        },
+        {
+          "Fix": "CULTS",
+          "Location": "N033.35.03.153,W113.30.40.182"
+        },
+        {
+          "Fix": "HRRBR",
+          "Location": "N033.38.59.772,W113.51.54.733"
+        },
+        {
+          "Fix": "EMLLD",
+          "Location": "N033.45.28.797,W114.08.45.997"
+        },
+        {
+          "Fix": "KCNO",
+          "Location": "N033.58.29.211,W117.38.11.336"
+        }
+      ],
+      "Position": "N033.38.56.531,W111.57.30.476",
+      "HeadingLeg": true,
+      "Altitude": 2924,
+      "Heading": 335,
+      "Speed": 152,
+      "State": "departure",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "metro three one mike charlie": {
+      "Callsign": "N901MC/T",
+      "AircraftType": "SW3",
+      "Fixes": {
+        "Ilele": "ILELE",
+        "PHOENIX": "PXR",
+        "Scottsdale": "KSDL",
+        "Zirik": "ZIRIK"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 21": "RD21",
+        "VOR Runway 21": "VORA21"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two one": "21",
+        "visual runway two one": "21",
+        "visual two one": "21"
+      },
+      "ApproachFixes": {
+        "R21": {
+          "B Ball": "BBALL",
+          "Class": "CLAAS",
+          "Denaho": "DNAHO",
+          "Edgar": "EEDGR",
+          "Fireman": "FRMAN",
+          "Hawaii": "HAWAI",
+          "Ibobe": "IBOBE",
+          "L T Col": "LTCOL",
+          "Mareen": "MREEN",
+          "Nave": "NAAVE",
+          "Onele": "ONELE",
+          "Willman": "WLLMN",
+          "first": "FURST",
+          "swirl": "SWIRL"
+        },
+        "RD21": {
+          "Cacto": "CACTO",
+          "Pours": "POURS",
+          "Tago": "TAGOC",
+          "Wilup": "WILUP"
+        },
+        "RE21": {
+          "Ilele": "ILELE",
+          "PHOENIX": "PXR",
+          "Zirik": "ZIRIK"
+        },
+        "VORA21": {
+          "Cacya": "CACYA",
+          "Gelts": "GELTS",
+          "PHOENIX": "PXR"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 21",
+      "STAR": "SUNSS8",
+      "Route": [
+        "KSDL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSDL",
+          "Location": "N033.37.22.364,W111.54.37.908"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PXR",
+            "Location": "N033.25.58.863,W111.58.12.718",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ZIRIK",
+            "Location": "N033.31.47.775,W111.56.23.404",
+            "FAF": true
+          },
+          {
+            "Fix": "ILELE",
+            "Location": "N033.34.51.687,W111.55.25.424"
+          }
+        ]
+      ],
+      "Position": "N033.43.30.310,W112.03.19.896",
+      "Altitude": 4000,
+      "Heading": 4,
+      "Speed": 196,
+      "AssignedHeading": 50,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "metroliner one mike charlie": {
+      "Callsign": "N901MC/T",
+      "AircraftType": "SW3",
+      "Fixes": {
+        "Ilele": "ILELE",
+        "PHOENIX": "PXR",
+        "Scottsdale": "KSDL",
+        "Zirik": "ZIRIK"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 21": "RD21",
+        "VOR Runway 21": "VORA21"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two one": "21",
+        "visual runway two one": "21",
+        "visual two one": "21"
+      },
+      "ApproachFixes": {
+        "R21": {
+          "B Ball": "BBALL",
+          "Class": "CLAAS",
+          "Denaho": "DNAHO",
+          "Edgar": "EEDGR",
+          "Fireman": "FRMAN",
+          "Hawaii": "HAWAI",
+          "Ibobe": "IBOBE",
+          "L T Col": "LTCOL",
+          "Mareen": "MREEN",
+          "Nave": "NAAVE",
+          "Onele": "ONELE",
+          "Willman": "WLLMN",
+          "first": "FURST",
+          "swirl": "SWIRL"
+        },
+        "RD21": {
+          "Cacto": "CACTO",
+          "Pours": "POURS",
+          "Tago": "TAGOC",
+          "Wilup": "WILUP"
+        },
+        "RE21": {
+          "Ilele": "ILELE",
+          "PHOENIX": "PXR",
+          "Zirik": "ZIRIK"
+        },
+        "VORA21": {
+          "Cacya": "CACYA",
+          "Gelts": "GELTS",
+          "PHOENIX": "PXR"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 21",
+      "STAR": "SUNSS8",
+      "Route": [
+        "KSDL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSDL",
+          "Location": "N033.37.22.364,W111.54.37.908"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PXR",
+            "Location": "N033.25.58.863,W111.58.12.718",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ZIRIK",
+            "Location": "N033.31.47.775,W111.56.23.404",
+            "FAF": true
+          },
+          {
+            "Fix": "ILELE",
+            "Location": "N033.34.51.687,W111.55.25.424"
+          }
+        ]
+      ],
+      "Position": "N033.43.30.310,W112.03.19.896",
+      "Altitude": 4000,
+      "Heading": 4,
+      "Speed": 196,
+      "AssignedHeading": 50,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "november five zero five seven kebeck": {
+      "Callsign": "N5057Q",
+      "AircraftType": "C310",
+      "Fixes": {
+        "Cults": "CULTS",
+        "Emerald": "EMLLD",
+        "Harbor": "HRRBR",
+        "Izzo": "IZZZO",
+        "Keens": "KEENS",
+        "Scottsdale": "KSDL"
+      },
+      "SID": "IZZZO8",
+      "Route": [
+        "KEENS",
+        "IZZZO",
+        "CULTS",
+        "HRRBR",
+        "EMLLD",
+        "KCNO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEENS",
+          "Location": "N033.27.00.497,W112.36.03.125"
+        },
+        {
+          "Fix": "IZZZO",
+          "Location": "N033.27.09.931,W112.48.00.148"
+        },
+        {
+          "Fix": "CULTS",
+          "Location": "N033.35.03.153,W113.30.40.182"
+        },
+        {
+          "Fix": "HRRBR",
+          "Location": "N033.38.59.772,W113.51.54.733"
+        },
+        {
+          "Fix": "EMLLD",
+          "Location": "N033.45.28.797,W114.08.45.997"
+        },
+        {
+          "Fix": "KCNO",
+          "Location": "N033.58.29.211,W117.38.11.336"
+        }
+      ],
+      "Position": "N033.38.56.531,W111.57.30.476",
+      "HeadingLeg": true,
+      "Altitude": 2924,
+      "Heading": 335,
+      "Speed": 152,
+      "State": "departure",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    },
+    "november niner zero one mike charlie": {
+      "Callsign": "N901MC",
+      "LastAddressed": true,
+      "AircraftType": "SW3",
+      "Fixes": {
+        "Ilele": "ILELE",
+        "PHOENIX": "PXR",
+        "Scottsdale": "KSDL",
+        "Zirik": "ZIRIK"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 21": "RD21",
+        "VOR Runway 21": "VORA21"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two one": "21",
+        "visual runway two one": "21",
+        "visual two one": "21"
+      },
+      "ApproachFixes": {
+        "R21": {
+          "B Ball": "BBALL",
+          "Class": "CLAAS",
+          "Denaho": "DNAHO",
+          "Edgar": "EEDGR",
+          "Fireman": "FRMAN",
+          "Hawaii": "HAWAI",
+          "Ibobe": "IBOBE",
+          "L T Col": "LTCOL",
+          "Mareen": "MREEN",
+          "Nave": "NAAVE",
+          "Onele": "ONELE",
+          "Willman": "WLLMN",
+          "first": "FURST",
+          "swirl": "SWIRL"
+        },
+        "RD21": {
+          "Cacto": "CACTO",
+          "Pours": "POURS",
+          "Tago": "TAGOC",
+          "Wilup": "WILUP"
+        },
+        "RE21": {
+          "Ilele": "ILELE",
+          "PHOENIX": "PXR",
+          "Zirik": "ZIRIK"
+        },
+        "VORA21": {
+          "Cacya": "CACYA",
+          "Gelts": "GELTS",
+          "PHOENIX": "PXR"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 21",
+      "STAR": "SUNSS8",
+      "Route": [
+        "KSDL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSDL",
+          "Location": "N033.37.22.364,W111.54.37.908"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PXR",
+            "Location": "N033.25.58.863,W111.58.12.718",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ZIRIK",
+            "Location": "N033.31.47.775,W111.56.23.404",
+            "FAF": true
+          },
+          {
+            "Fix": "ILELE",
+            "Location": "N033.34.51.687,W111.55.25.424"
+          }
+        ]
+      ],
+      "Position": "N033.43.30.310,W112.03.19.896",
+      "Altitude": 4000,
+      "Heading": 4,
+      "Speed": 196,
+      "AssignedHeading": 50,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    },
+    "twin cessna five seven kebeck": {
+      "Callsign": "N5057Q/T",
+      "AircraftType": "C310",
+      "Fixes": {
+        "Cults": "CULTS",
+        "Emerald": "EMLLD",
+        "Harbor": "HRRBR",
+        "Izzo": "IZZZO",
+        "Keens": "KEENS",
+        "Scottsdale": "KSDL"
+      },
+      "SID": "IZZZO8",
+      "Route": [
+        "KEENS",
+        "IZZZO",
+        "CULTS",
+        "HRRBR",
+        "EMLLD",
+        "KCNO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEENS",
+          "Location": "N033.27.00.497,W112.36.03.125"
+        },
+        {
+          "Fix": "IZZZO",
+          "Location": "N033.27.09.931,W112.48.00.148"
+        },
+        {
+          "Fix": "CULTS",
+          "Location": "N033.35.03.153,W113.30.40.182"
+        },
+        {
+          "Fix": "HRRBR",
+          "Location": "N033.38.59.772,W113.51.54.733"
+        },
+        {
+          "Fix": "EMLLD",
+          "Location": "N033.45.28.797,W114.08.45.997"
+        },
+        {
+          "Fix": "KCNO",
+          "Location": "N033.58.29.211,W117.38.11.336"
+        }
+      ],
+      "Position": "N033.38.56.531,W111.57.30.476",
+      "HeadingLeg": true,
+      "Altitude": 2924,
+      "Heading": 335,
+      "Speed": 152,
+      "State": "departure",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"One Mike Charlie cleared direct Willman cleared R Nav runway two one approach\"",
+    "[local-stt] tokens: [one mike charlie cleared direct willman cleared r nav runway two one approach]",
+    "[local-stt]   [3,6) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DWLLMN] (evidence 9.99)",
+    "[local-stt]   [6,13) \"cleared [for] [the] {approach} [approach]\" -\u003e [CRD21] (evidence 16.20)",
+    "[local-stt] callsign N901MC [0,3): evidence 5.04 (name 0.00, ident 0.70), instructions 22.19 [DWLLMN CRD21]",
+    "[local-stt] === DecodeTranscript END: \"N901MC DWLLMN CRD21\" (time=7.2158ms) ==="
+  ],
+  "report": "2026-11-23/063632.724-2171"
+}

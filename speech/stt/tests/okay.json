@@ -1,0 +1,293 @@
+{
+  "time": "2026-11-23T06:33:13.854917761Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "M4BQF3NMAHGBNVX7DWX73AUFLC",
+  "transcript": "okay",
+  "retry_transcript": "okay",
+  "whisper_duration_ms": 315.67,
+  "audio_duration_ms": 328,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 (12010MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "metro three one mike charlie": {
+      "Callsign": "N901MC/T",
+      "AircraftType": "SW3",
+      "Fixes": {
+        "Ilele": "ILELE",
+        "PHOENIX": "PXR",
+        "Scottsdale": "KSDL",
+        "Zirik": "ZIRIK"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 21": "RE21",
+        "VOR Runway 21": "VORA21"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two one": "21",
+        "visual runway two one": "21",
+        "visual two one": "21"
+      },
+      "ApproachFixes": {
+        "R21": {
+          "B Ball": "BBALL",
+          "Class": "CLAAS",
+          "Denaho": "DNAHO",
+          "Edgar": "EEDGR",
+          "Fireman": "FRMAN",
+          "Hawaii": "HAWAI",
+          "Ibobe": "IBOBE",
+          "L T Col": "LTCOL",
+          "Mareen": "MREEN",
+          "Nave": "NAAVE",
+          "Onele": "ONELE",
+          "Willman": "WLLMN",
+          "first": "FURST",
+          "swirl": "SWIRL"
+        },
+        "RD21": {
+          "Cacto": "CACTO",
+          "Pours": "POURS",
+          "Tago": "TAGOC",
+          "Wilup": "WILUP"
+        },
+        "RE21": {
+          "Ilele": "ILELE",
+          "PHOENIX": "PXR",
+          "Zirik": "ZIRIK"
+        },
+        "VORA21": {
+          "Cacya": "CACYA",
+          "Gelts": "GELTS",
+          "PHOENIX": "PXR"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 21",
+      "STAR": "SUNSS8",
+      "Route": [
+        "KSDL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSDL",
+          "Location": "N033.37.22.364,W111.54.37.908"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PXR",
+            "Location": "N033.25.58.863,W111.58.12.718",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ZIRIK",
+            "Location": "N033.31.47.775,W111.56.23.404",
+            "FAF": true
+          },
+          {
+            "Fix": "ILELE",
+            "Location": "N033.34.51.687,W111.55.25.424"
+          }
+        ]
+      ],
+      "Position": "N033.39.37.317,W112.04.11.147",
+      "Altitude": 4000,
+      "Heading": 360,
+      "Speed": 270,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "metroliner one mike charlie": {
+      "Callsign": "N901MC/T",
+      "AircraftType": "SW3",
+      "Fixes": {
+        "Ilele": "ILELE",
+        "PHOENIX": "PXR",
+        "Scottsdale": "KSDL",
+        "Zirik": "ZIRIK"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 21": "RE21",
+        "VOR Runway 21": "VORA21"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two one": "21",
+        "visual runway two one": "21",
+        "visual two one": "21"
+      },
+      "ApproachFixes": {
+        "R21": {
+          "B Ball": "BBALL",
+          "Class": "CLAAS",
+          "Denaho": "DNAHO",
+          "Edgar": "EEDGR",
+          "Fireman": "FRMAN",
+          "Hawaii": "HAWAI",
+          "Ibobe": "IBOBE",
+          "L T Col": "LTCOL",
+          "Mareen": "MREEN",
+          "Nave": "NAAVE",
+          "Onele": "ONELE",
+          "Willman": "WLLMN",
+          "first": "FURST",
+          "swirl": "SWIRL"
+        },
+        "RD21": {
+          "Cacto": "CACTO",
+          "Pours": "POURS",
+          "Tago": "TAGOC",
+          "Wilup": "WILUP"
+        },
+        "RE21": {
+          "Ilele": "ILELE",
+          "PHOENIX": "PXR",
+          "Zirik": "ZIRIK"
+        },
+        "VORA21": {
+          "Cacya": "CACYA",
+          "Gelts": "GELTS",
+          "PHOENIX": "PXR"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 21",
+      "STAR": "SUNSS8",
+      "Route": [
+        "KSDL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSDL",
+          "Location": "N033.37.22.364,W111.54.37.908"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PXR",
+            "Location": "N033.25.58.863,W111.58.12.718",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ZIRIK",
+            "Location": "N033.31.47.775,W111.56.23.404",
+            "FAF": true
+          },
+          {
+            "Fix": "ILELE",
+            "Location": "N033.34.51.687,W111.55.25.424"
+          }
+        ]
+      ],
+      "Position": "N033.39.37.317,W112.04.11.147",
+      "Altitude": 4000,
+      "Heading": 360,
+      "Speed": 270,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "november niner zero one mike charlie": {
+      "Callsign": "N901MC",
+      "LastAddressed": true,
+      "AircraftType": "SW3",
+      "Fixes": {
+        "Ilele": "ILELE",
+        "PHOENIX": "PXR",
+        "Scottsdale": "KSDL",
+        "Zirik": "ZIRIK"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 21": "RE21",
+        "VOR Runway 21": "VORA21"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two one": "21",
+        "visual runway two one": "21",
+        "visual two one": "21"
+      },
+      "ApproachFixes": {
+        "R21": {
+          "B Ball": "BBALL",
+          "Class": "CLAAS",
+          "Denaho": "DNAHO",
+          "Edgar": "EEDGR",
+          "Fireman": "FRMAN",
+          "Hawaii": "HAWAI",
+          "Ibobe": "IBOBE",
+          "L T Col": "LTCOL",
+          "Mareen": "MREEN",
+          "Nave": "NAAVE",
+          "Onele": "ONELE",
+          "Willman": "WLLMN",
+          "first": "FURST",
+          "swirl": "SWIRL"
+        },
+        "RD21": {
+          "Cacto": "CACTO",
+          "Pours": "POURS",
+          "Tago": "TAGOC",
+          "Wilup": "WILUP"
+        },
+        "RE21": {
+          "Ilele": "ILELE",
+          "PHOENIX": "PXR",
+          "Zirik": "ZIRIK"
+        },
+        "VORA21": {
+          "Cacya": "CACYA",
+          "Gelts": "GELTS",
+          "PHOENIX": "PXR"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 21",
+      "STAR": "SUNSS8",
+      "Route": [
+        "KSDL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSDL",
+          "Location": "N033.37.22.364,W111.54.37.908"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PXR",
+            "Location": "N033.25.58.863,W111.58.12.718",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "ZIRIK",
+            "Location": "N033.31.47.775,W111.56.23.404",
+            "FAF": true
+          },
+          {
+            "Fix": "ILELE",
+            "Location": "N033.34.51.687,W111.55.25.424"
+          }
+        ]
+      ],
+      "Position": "N033.39.37.317,W112.04.11.147",
+      "Altitude": 4000,
+      "Heading": 360,
+      "Speed": 270,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    }
+  },
+  "report": "2026-11-23/063313.854-2160"
+}

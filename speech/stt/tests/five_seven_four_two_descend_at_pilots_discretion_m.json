@@ -1,0 +1,480 @@
+{
+  "time": "2026-12-07T07:49:15.185072621Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "F4TAPUFVEKIPH72U7SICAEKPID",
+  "transcript": "five seven four two descend at pilot's discretion maintain three thousand",
+  "whisper_duration_ms": 71.584,
+  "audio_duration_ms": 3816,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "TIV740",
+  "command": "D30/PD",
+  "stt_aircraft": {
+    "Cream City six 23": {
+      "Callsign": "CRE623",
+      "AircraftType": "C25C",
+      "Fixes": {
+        "Agare": "AGARE",
+        "Coal Er": "COLER",
+        "Geceb": "GECEB",
+        "Isajy": "ISAJY",
+        "Kamiz": "NKMIZ",
+        "Naples Municipal": "KAPF",
+        "Okay": "OIKEH",
+        "Tee Off": "TIOFF",
+        "fly qt": "FLYQT"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 14": "R14",
+        "RNAV Y Runway 5": "RY5",
+        "RNAV Z Runway 5": "RZ5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual approach runway one four": "14",
+        "visual five": "5",
+        "visual one four": "14",
+        "visual runway five": "5",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "R14": {
+          "Eh Jelu": "EJELU",
+          "Lenke": "LENKE",
+          "Wenbo": "WENBO",
+          "Zalto": "ZALTO",
+          "hebep": "HEBEP"
+        },
+        "RY5": {
+          "Agare": "AGARE",
+          "Coal Er": "COLER",
+          "Isajy": "ISAJY",
+          "fly qt": "FLYQT"
+        },
+        "RZ5": {
+          "Coal Er": "COLER",
+          "Geceb": "GECEB",
+          "Isajy": "ISAJY",
+          "Kamiz": "NKMIZ",
+          "Okay": "OIKEH",
+          "Tee Off": "TIOFF",
+          "fly qt": "FLYQT"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 5",
+      "DepartureAirport": "KRVS",
+      "STAR": "SHFTY6",
+      "Route": [
+        "TIOFF",
+        "KAPF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TIOFF",
+          "Location": "N026.04.55.971,W081.43.46.721"
+        },
+        {
+          "Fix": "KAPF",
+          "Location": "N026.09.08.787,W081.46.32.312"
+        }
+      ],
+      "Position": "N026.15.43.320,W081.31.51.538",
+      "Altitude": 6495,
+      "Heading": 230,
+      "Speed": 277,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "5",
+        "23",
+        "14",
+        "32"
+      ]
+    },
+    "Thrive seven 40": {
+      "Callsign": "TIV740",
+      "AircraftType": "C700",
+      "Fixes": {
+        "Agare": "AGARE",
+        "Coal Er": "COLER",
+        "Cogdl": "COGDL",
+        "Geceb": "GECEB",
+        "Irnie": "IRNIE",
+        "Isajy": "ISAJY",
+        "Kamiz": "NKMIZ",
+        "Kochee": "KOCHE",
+        "La Belle": "LBELL",
+        "Naples Municipal": "KAPF",
+        "Okay": "OIKEH",
+        "Tee Off": "TIOFF",
+        "fly qt": "FLYQT"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 14": "R14",
+        "RNAV Y Runway 5": "RY5",
+        "RNAV Z Runway 5": "RZ5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual approach runway one four": "14",
+        "visual five": "5",
+        "visual one four": "14",
+        "visual runway five": "5",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "R14": {
+          "Eh Jelu": "EJELU",
+          "Lenke": "LENKE",
+          "Wenbo": "WENBO",
+          "Zalto": "ZALTO",
+          "hebep": "HEBEP"
+        },
+        "RY5": {
+          "Agare": "AGARE",
+          "Coal Er": "COLER",
+          "Isajy": "ISAJY",
+          "fly qt": "FLYQT"
+        },
+        "RZ5": {
+          "Coal Er": "COLER",
+          "Geceb": "GECEB",
+          "Isajy": "ISAJY",
+          "Kamiz": "NKMIZ",
+          "Okay": "OIKEH",
+          "Tee Off": "TIOFF",
+          "fly qt": "FLYQT"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 5",
+      "DepartureAirport": "KOKC",
+      "STAR": "SHFTY6",
+      "Route": [
+        "LBELL",
+        "IRNIE",
+        "KOCHE",
+        "COGDL",
+        "TIOFF",
+        "KAPF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LBELL",
+          "Location": "N026.49.42.012,W081.23.29.436"
+        },
+        {
+          "Fix": "IRNIE",
+          "Location": "N026.39.56.701,W081.23.48.771"
+        },
+        {
+          "Fix": "KOCHE",
+          "Location": "N026.31.14.775,W081.24.08.272"
+        },
+        {
+          "Fix": "COGDL",
+          "Location": "N026.18.15.357,W081.29.04.931"
+        },
+        {
+          "Fix": "TIOFF",
+          "Location": "N026.04.55.971,W081.43.46.721"
+        },
+        {
+          "Fix": "KAPF",
+          "Location": "N026.09.08.787,W081.46.32.312"
+        }
+      ],
+      "Position": "N026.52.10.986,W081.24.44.143",
+      "Altitude": 10000,
+      "Heading": 162,
+      "Speed": 289,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "5",
+        "23",
+        "14",
+        "32"
+      ]
+    },
+    "learjet forty-five one november brahvo": {
+      "Callsign": "N21NB/T",
+      "AircraftType": "LJ45",
+      "Fixes": {
+        "Agare": "AGARE",
+        "Coal Er": "COLER",
+        "Cogdl": "COGDL",
+        "Geceb": "GECEB",
+        "Isajy": "ISAJY",
+        "Kamiz": "NKMIZ",
+        "Naples Municipal": "KAPF",
+        "Okay": "OIKEH",
+        "Tee Off": "TIOFF",
+        "fly qt": "FLYQT"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 14": "R14",
+        "RNAV Y Runway 5": "RY5",
+        "RNAV Z Runway 5": "RZ5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual approach runway one four": "14",
+        "visual five": "5",
+        "visual one four": "14",
+        "visual runway five": "5",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "R14": {
+          "Eh Jelu": "EJELU",
+          "Lenke": "LENKE",
+          "Wenbo": "WENBO",
+          "Zalto": "ZALTO",
+          "hebep": "HEBEP"
+        },
+        "RY5": {
+          "Agare": "AGARE",
+          "Coal Er": "COLER",
+          "Isajy": "ISAJY",
+          "fly qt": "FLYQT"
+        },
+        "RZ5": {
+          "Coal Er": "COLER",
+          "Geceb": "GECEB",
+          "Isajy": "ISAJY",
+          "Kamiz": "NKMIZ",
+          "Okay": "OIKEH",
+          "Tee Off": "TIOFF",
+          "fly qt": "FLYQT"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 5",
+      "DepartureAirport": "KASG",
+      "STAR": "SHFTY6",
+      "Route": [
+        "COGDL",
+        "TIOFF",
+        "KAPF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COGDL",
+          "Location": "N026.18.15.357,W081.29.04.931"
+        },
+        {
+          "Fix": "TIOFF",
+          "Location": "N026.04.55.971,W081.43.46.721"
+        },
+        {
+          "Fix": "KAPF",
+          "Location": "N026.09.08.787,W081.46.32.312"
+        }
+      ],
+      "Position": "N026.28.18.678,W081.25.14.382",
+      "Altitude": 10000,
+      "Heading": 204,
+      "Speed": 290,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "5",
+        "23",
+        "14",
+        "32"
+      ]
+    },
+    "november five uniform uniform": {
+      "Callsign": "N5UU",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "C560",
+      "Fixes": {
+        "Agare": "AGARE",
+        "Coal Er": "COLER",
+        "Geceb": "GECEB",
+        "Isajy": "ISAJY",
+        "Kamiz": "NKMIZ",
+        "Naples Municipal": "KAPF",
+        "Okay": "OIKEH",
+        "Tee Off": "TIOFF",
+        "fly qt": "FLYQT"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 14": "R14",
+        "RNAV Y Runway 5": "RY5",
+        "RNAV Z Runway 5": "RZ5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual approach runway one four": "14",
+        "visual five": "5",
+        "visual one four": "14",
+        "visual runway five": "5",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "R14": {
+          "Eh Jelu": "EJELU",
+          "Lenke": "LENKE",
+          "Wenbo": "WENBO",
+          "Zalto": "ZALTO",
+          "hebep": "HEBEP"
+        },
+        "RY5": {
+          "Agare": "AGARE",
+          "Coal Er": "COLER",
+          "Isajy": "ISAJY",
+          "fly qt": "FLYQT"
+        },
+        "RZ5": {
+          "Coal Er": "COLER",
+          "Geceb": "GECEB",
+          "Isajy": "ISAJY",
+          "Kamiz": "NKMIZ",
+          "Okay": "OIKEH",
+          "Tee Off": "TIOFF",
+          "fly qt": "FLYQT"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 5",
+      "DepartureAirport": "KBHM",
+      "STAR": "SHFTY6",
+      "Route": [
+        "TIOFF",
+        "KAPF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TIOFF",
+          "Location": "N026.04.55.971,W081.43.46.721"
+        },
+        {
+          "Fix": "KAPF",
+          "Location": "N026.09.08.787,W081.46.32.312"
+        }
+      ],
+      "Position": "N026.06.05.501,W081.42.29.761",
+      "Altitude": 3000,
+      "Heading": 230,
+      "Speed": 267,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "5",
+        "23",
+        "14",
+        "32"
+      ]
+    },
+    "november two one november brahvo": {
+      "Callsign": "N21NB",
+      "AircraftType": "LJ45",
+      "Fixes": {
+        "Agare": "AGARE",
+        "Coal Er": "COLER",
+        "Cogdl": "COGDL",
+        "Geceb": "GECEB",
+        "Isajy": "ISAJY",
+        "Kamiz": "NKMIZ",
+        "Naples Municipal": "KAPF",
+        "Okay": "OIKEH",
+        "Tee Off": "TIOFF",
+        "fly qt": "FLYQT"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 14": "R14",
+        "RNAV Y Runway 5": "RY5",
+        "RNAV Z Runway 5": "RZ5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual approach runway one four": "14",
+        "visual five": "5",
+        "visual one four": "14",
+        "visual runway five": "5",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "R14": {
+          "Eh Jelu": "EJELU",
+          "Lenke": "LENKE",
+          "Wenbo": "WENBO",
+          "Zalto": "ZALTO",
+          "hebep": "HEBEP"
+        },
+        "RY5": {
+          "Agare": "AGARE",
+          "Coal Er": "COLER",
+          "Isajy": "ISAJY",
+          "fly qt": "FLYQT"
+        },
+        "RZ5": {
+          "Coal Er": "COLER",
+          "Geceb": "GECEB",
+          "Isajy": "ISAJY",
+          "Kamiz": "NKMIZ",
+          "Okay": "OIKEH",
+          "Tee Off": "TIOFF",
+          "fly qt": "FLYQT"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 5",
+      "DepartureAirport": "KASG",
+      "STAR": "SHFTY6",
+      "Route": [
+        "COGDL",
+        "TIOFF",
+        "KAPF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COGDL",
+          "Location": "N026.18.15.357,W081.29.04.931"
+        },
+        {
+          "Fix": "TIOFF",
+          "Location": "N026.04.55.971,W081.43.46.721"
+        },
+        {
+          "Fix": "KAPF",
+          "Location": "N026.09.08.787,W081.46.32.312"
+        }
+      ],
+      "Position": "N026.28.18.678,W081.25.14.382",
+      "Altitude": 10000,
+      "Heading": 204,
+      "Speed": 290,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "5",
+        "23",
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"five seven four two descend at pilot's discretion maintain three thousand\"",
+    "[local-stt] tokens: [five seven four two descend at pilots discretion maintain three thousand]",
+    "[local-stt]   [4,11) \"descend|descending|climb|climbing [at] [the] pilot's|pilots|pilot|your discretion [and] maintain {altitude_fl}\" -\u003e [D30/PD] (evidence 24.35)",
+    "[local-stt] callsign TIV740 [0,4): evidence 4.99 (name 0.69, ident 0.75), instructions 22.35 [D30/PD]",
+    "[local-stt]   [4,11) \"descend|descending|climb|climbing [at] [the] pilot's|pilots|pilot|your discretion [and] maintain {altitude_fl}\" -\u003e [D30/PD] (evidence 24.35)",
+    "[local-stt] callsign TIV740 [0,3): evidence 4.13 (name 0.69, ident 0.75), instructions 22.35 [D30/PD]",
+    "[local-stt] === DecodeTranscript END: \"TIV740 D30/PD\" (time=14.1155ms) ==="
+  ],
+  "report": "2026-12-07/074915.185-4142"
+}

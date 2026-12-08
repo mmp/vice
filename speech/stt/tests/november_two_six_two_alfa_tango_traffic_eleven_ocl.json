@@ -1,0 +1,299 @@
+{
+  "time": "2026-11-22T20:32:31.081375552Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "november two six two alfa tango traffic eleven o'clock and seven miles is a vfr descending at three thousand eight hundred type is unknown",
+  "retry_transcript": "november two six two alfa tango traffic eleven o'clock and seven miles is a vfr descending at three thousand eight hundred type is unknown",
+  "whisper_duration_ms": 294.43,
+  "audio_duration_ms": 6344,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N262AT",
+  "command": "TRAFFIC/11/7/38",
+  "stt_aircraft": {
+    "B E thirty-six eight alpha yankee": {
+      "Callsign": "N228AY/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "First Flight": "KFFA",
+        "Hampton Roads Executive": "KPVG"
+      },
+      "Altitude": 5468,
+      "Heading": 111,
+      "Speed": 139,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "Blue Streak 50 94": {
+      "Callsign": "JIA5094",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Norfolk": "KORF"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "COUPN",
+        "KCLT"
+      ],
+      "Altitude": 12009,
+      "Heading": 254,
+      "Speed": 312,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Brickyard 56 36": {
+      "Callsign": "RPA5636",
+      "AircraftType": "E170",
+      "Fixes": {
+        "Hytra": "HYTRA",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY",
+        "Tappa": "TAPPA",
+        "hooky": "HOUKY"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "NUTIY",
+        "HOUKY",
+        "TAPPA",
+        "HYTRA",
+        "KLGA"
+      ],
+      "Altitude": 4306,
+      "Heading": 301,
+      "Speed": 203,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Delta 10 51": {
+      "Callsign": "DAL1051",
+      "LastAddressed": true,
+      "AircraftType": "B739",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Jimar": "JIMAR",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY",
+        "Yobi": "EYOBI",
+        "beaten": "BEETN"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "NUTIY",
+        "COUPN",
+        "BEETN",
+        "JIMAR",
+        "EYOBI",
+        "CEELY",
+        "KATL"
+      ],
+      "Altitude": 1520,
+      "Heading": 240,
+      "Speed": 173,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "bonanza eight alpha yankee": {
+      "Callsign": "N228AY/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "First Flight": "KFFA",
+        "Hampton Roads Executive": "KPVG"
+      },
+      "Altitude": 5468,
+      "Heading": 111,
+      "Speed": 139,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1
+    },
+    "cessna T one eighty-two seven six x-ray": {
+      "Callsign": "N2376X/T",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 5474,
+      "Heading": 244,
+      "Speed": 108,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    },
+    "cherokee two alpha tango": {
+      "Callsign": "N262AT/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 2852,
+      "Heading": 182,
+      "Speed": 115,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "november two six two alpha tango": {
+      "Callsign": "N262AT",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 2852,
+      "Heading": 182,
+      "Speed": 115,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "november two three seven six x-ray": {
+      "Callsign": "N2376X",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 5474,
+      "Heading": 244,
+      "Speed": 108,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "november two two eight alpha yankee": {
+      "Callsign": "N228AY",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "First Flight": "KFFA",
+        "Hampton Roads Executive": "KPVG"
+      },
+      "Altitude": 5468,
+      "Heading": 111,
+      "Speed": 139,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "piper cherokee two alpha tango": {
+      "Callsign": "N262AT/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 2852,
+      "Heading": 182,
+      "Speed": 115,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "turbo skylane seven six x-ray": {
+      "Callsign": "N2376X/T",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 5474,
+      "Heading": 244,
+      "Speed": 108,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November two six two alpha tango traffic eleven o'clock and seven miles as a VFR descending at three thousand eight hundred type as unknown\"",
+    "[local-stt] tokens: [november two six two alpha tango traffic eleven oclock and seven miles as a vfr descending at three thousand eight hundred type as unknown]",
+    "[local-stt]   [6,21) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/17/38] (evidence 33.68)",
+    "[local-stt] callsign N262AT [0,6): evidence 15.80 (name 1.00, ident 1.00), instructions 31.68 [TRAFFIC/11/17/38]",
+    "[local-stt] === DecodeTranscript END: \"N262AT TRAFFIC/11/17/38\" (time=12.7845ms) ==="
+  ],
+  "report": "2026-11-22/203231.081-1965"
+}

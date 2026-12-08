@@ -1,0 +1,504 @@
+{
+  "time": "2026-12-05T06:33:30.670379135Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "VN6R4NUIVKJHJRZRY6CMMQOTVT",
+  "transcript": "american two seven zero two expect r ios runway one zero left",
+  "whisper_duration_ms": 60.512,
+  "audio_duration_ms": 6344,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "AAL2702",
+  "command": "EI0L",
+  "stt_aircraft": {
+    "American 27 zero two": {
+      "Callsign": "AAL2702",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bepac": "BEPAC",
+        "Cuda": "CUUDA",
+        "FORT LAUDERDALE": "FLL",
+        "Fort Lauderdale": "KFLL",
+        "Holid": "HOLID",
+        "Loker": "LOKKR",
+        "Nova": "NOVAE",
+        "Serif": "SERIF",
+        "Wanar": "WANAR",
+        "Warrior": "WAROR",
+        "gamvy": "GAMVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I0L",
+        "ILS Runway 10R": "I0R",
+        "RNAV Runway 10R": "R0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Z Runway 10L": "RZ0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        },
+        "I0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII"
+        },
+        "R0R": {
+          "Bezer": "BEZER",
+          "Blame": "BLAIM",
+          "Bunker": "BUNKR",
+          "FORT LAUDERDALE": "FLL",
+          "Lori": "LORII",
+          "Zalal": "ZALAL"
+        },
+        "RY0L": {
+          "Holid": "HOLID",
+          "Jepy": "IJEPY",
+          "Nova": "NOVAE",
+          "Ogihi": "OGIHI",
+          "Siol": "SIYOL",
+          "Vanuy": "VANUY",
+          "Warrior": "WAROR",
+          "Yely": "YELUY",
+          "gamvy": "GAMVE"
+        },
+        "RZ0L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Packy": "PAKEE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10L",
+      "DepartureAirport": "KPHL",
+      "STAR": "CUUDA3",
+      "Route": [
+        "CUUDA",
+        "LOKKR",
+        "SERIF",
+        "BEPAC",
+        "WANAR",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CUUDA",
+          "Location": "N026.23.00.171,W079.55.21.496"
+        },
+        {
+          "Fix": "LOKKR",
+          "Location": "N026.16.11.967,W079.59.43.602"
+        },
+        {
+          "Fix": "SERIF",
+          "Location": "N026.10.49.497,W080.03.10.777"
+        },
+        {
+          "Fix": "BEPAC",
+          "Location": "N026.09.00.589,W080.09.11.733"
+        },
+        {
+          "Fix": "WANAR",
+          "Location": "N026.09.03.576,W080.20.46.096"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FLL",
+            "Location": "N026.04.26.205,W080.09.59.194"
+          },
+          {
+            "Fix": "HOLID",
+            "Location": "N026.04.42.925,W080.31.20.584",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "GAMVE",
+            "Location": "N026.04.41.105,W080.23.38.884"
+          },
+          {
+            "Fix": "WAROR",
+            "Location": "N026.04.40.110,W080.20.09.649"
+          },
+          {
+            "Fix": "NOVAE",
+            "Location": "N026.04.38.922,W080.15.58.419",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N026.29.25.695,W079.52.20.524",
+      "Altitude": 10075,
+      "Heading": 207,
+      "Speed": 309,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "TrackedByUser": true
+    },
+    "American five 12": {
+      "Callsign": "AAL512",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bozzy": "BOZZE",
+        "Haler": "HALER",
+        "Lawn": "LAWNN",
+        "Miami": "KMIA",
+        "PB Jay": "PBJAY",
+        "chrome": "KROME",
+        "copra": "COPRA",
+        "scar": "SCHAR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12": "I12",
+        "ILS Runway 8R": "I8R",
+        "ILS Runway 9": "I9",
+        "Localizer Runway 8L": "L8L",
+        "RNAV Runway 9": "R9",
+        "RNAV Y Runway 12": "RY12",
+        "RNAV Y Runway 8L": "RY8L",
+        "RNAV Y Runway 8R": "RY8R",
+        "RNAV Z Runway 12": "RZ12",
+        "RNAV Z Runway 8L": "RZ8L",
+        "RNAV Z Runway 8R": "RZ8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway eight right": "8R",
+        "visual approach runway niner": "9",
+        "visual approach runway one two": "12",
+        "visual eight left": "8L",
+        "visual eight right": "8R",
+        "visual niner": "9",
+        "visual one two": "12",
+        "visual runway eight left": "8L",
+        "visual runway eight right": "8R",
+        "visual runway niner": "9",
+        "visual runway one two": "12"
+      },
+      "ApproachFixes": {
+        "I12": {
+          "DOLPHIN": "DHP",
+          "Gloria": "GLRIA",
+          "Vepco": "VEPCO",
+          "piano": "PIANA"
+        },
+        "I8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        },
+        "I9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "grit": "GRITT"
+        },
+        "L8L": {
+          "Licey": "LICEY",
+          "Paboy": "PABOY"
+        },
+        "R9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "Wukvu": "WUKVU",
+          "grit": "GRITT"
+        },
+        "RY12": {
+          "Fender": "FENDR",
+          "Gloria": "GLRIA",
+          "Havoc": "HAVOC",
+          "Vepco": "VEPCO",
+          "piano": "PIANA"
+        },
+        "RY8L": {
+          "Bracey": "BRACY",
+          "Froth": "FROTH",
+          "Kacde": "KACDE",
+          "Vicuv": "VICUV"
+        },
+        "RY8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        },
+        "RZ12": {
+          "Fogso": "FOGSO",
+          "Gloria": "GLRIA",
+          "Vepco": "VEPCO",
+          "piano": "PIANA",
+          "worppe": "WORPP"
+        },
+        "RZ8L": {
+          "Bracey": "BRACY",
+          "Froth": "FROTH",
+          "Kacde": "KACDE",
+          "Vicuv": "VICUV"
+        },
+        "RZ8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 8R",
+      "DepartureAirport": "KATL",
+      "STAR": "FROGZ5",
+      "Route": [
+        "PBJAY",
+        "SCHAR",
+        "HALER",
+        "BOZZE",
+        "KMIA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PBJAY",
+          "Location": "N025.50.34.471,W080.51.13.919"
+        },
+        {
+          "Fix": "SCHAR",
+          "Location": "N025.48.52.697,W080.46.49.561"
+        },
+        {
+          "Fix": "HALER",
+          "Location": "N025.47.01.055,W080.42.00.043"
+        },
+        {
+          "Fix": "BOZZE",
+          "Location": "N025.47.11.629,W080.37.19.947"
+        },
+        {
+          "Fix": "KMIA",
+          "Location": "N025.47.43.298,W080.17.24.415"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOZZE",
+            "Location": "N025.47.11.629,W080.37.19.947",
+            "IAF": true
+          },
+          {
+            "Fix": "KROME",
+            "Location": "N025.47.25.527,W080.32.40.400",
+            "IF": true
+          },
+          {
+            "Fix": "COPRA",
+            "Location": "N025.47.36.761,W080.28.18.458"
+          },
+          {
+            "Fix": "LAWNN",
+            "Location": "N025.47.49.965,W080.23.05.650",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "KROME",
+            "Location": "N025.47.25.527,W080.32.40.400",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "COPRA",
+            "Location": "N025.47.36.761,W080.28.18.458"
+          },
+          {
+            "Fix": "LAWNN",
+            "Location": "N025.47.49.965,W080.23.05.650",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N025.52.14.310,W080.55.33.773",
+      "Altitude": 9003,
+      "Heading": 118,
+      "Speed": 294,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27",
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    },
+    "ExecJet two zero eight": {
+      "Callsign": "EJA208",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "CL60",
+      "Fixes": {
+        "Agers": "AGERS",
+        "Arps": "AARPS",
+        "Boca Raton": "KBCT",
+        "Elbow": "LLBOW",
+        "Fort Lauderdale": "KFLL",
+        "Hurgi": "HURGI",
+        "L Rick": "LRICK",
+        "Room": "ROOOM",
+        "Yoloo": "YOLOO"
+      },
+      "DepartureAirport": "KFLL",
+      "SID": "AGERS1",
+      "Route": [
+        "LLBOW",
+        "ROOOM",
+        "YOLOO",
+        "LRICK",
+        "AGERS",
+        "HURGI",
+        "AARPS",
+        "KBCT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LLBOW",
+          "Location": "N026.05.18.363,W080.04.20.238"
+        },
+        {
+          "Fix": "ROOOM",
+          "Location": "N026.09.14.706,W080.02.44.547"
+        },
+        {
+          "Fix": "YOLOO",
+          "Location": "N026.13.25.668,W080.04.21.639"
+        },
+        {
+          "Fix": "LRICK",
+          "Location": "N026.15.15.978,W080.09.31.206"
+        },
+        {
+          "Fix": "AGERS",
+          "Location": "N026.22.36.227,W080.13.39.937"
+        },
+        {
+          "Fix": "HURGI",
+          "Location": "N026.25.45.845,W080.13.46.693"
+        },
+        {
+          "Fix": "AARPS",
+          "Location": "N026.42.24.330,W080.16.15.283"
+        },
+        {
+          "Fix": "KBCT",
+          "Location": "N026.22.42.551,W080.06.27.707"
+        }
+      ],
+      "Position": "N026.05.00.180,W080.05.13.385",
+      "Altitude": 4727,
+      "Heading": 74,
+      "Speed": 224,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true
+    },
+    "Pat five 27": {
+      "Callsign": "PAT527",
+      "AircraftType": "BE20",
+      "Fixes": {
+        "Fort Lauderdale": "KFLL",
+        "Heyder": "HEYDR",
+        "Kraft": "KRAFT",
+        "Sumac": "SUMAC",
+        "Zombie": "ZOMBI",
+        "snapper": "SNAPR"
+      },
+      "DepartureAirport": "KFLL",
+      "SID": "SNAPR2",
+      "Route": [
+        "ZOMBI",
+        "SNAPR",
+        "KRAFT",
+        "HEYDR",
+        "SUMAC",
+        "WISET",
+        "TJSJ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ZOMBI",
+          "Location": "N026.02.13.566,W079.38.53.413"
+        },
+        {
+          "Fix": "SNAPR",
+          "Location": "N025.58.30.159,W079.23.02.519"
+        },
+        {
+          "Fix": "KRAFT",
+          "Location": "N025.44.28.833,W078.42.58.216"
+        },
+        {
+          "Fix": "HEYDR",
+          "Location": "N025.34.37.452,W078.26.54.770"
+        },
+        {
+          "Fix": "SUMAC",
+          "Location": "N025.17.33.506,W077.21.02.933"
+        },
+        {
+          "Fix": "WISET",
+          "Location": "N024.34.31.781,W076.07.59.800"
+        },
+        {
+          "Fix": "TJSJ",
+          "Location": "N018.26.21.838,W066.00.07.690"
+        }
+      ],
+      "Position": "N026.03.17.472,W079.45.44.329",
+      "Altitude": 7074,
+      "Heading": 105,
+      "Speed": 262,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "C01"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"american two seven zero two expect r ios runway one zero left\"",
+    "[local-stt] tokens: [american two seven zero two expect r ios runway one zero left]",
+    "[local-stt]   [5,12) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI0L] (evidence 15.06)",
+    "[local-stt] callsign AAL2702 [0,5): evidence 13.20 (name 1.00, ident 1.00), instructions 13.06 [EI0L]",
+    "[local-stt] === DecodeTranscript END: \"AAL2702 EI0L\" (time=6.7923ms) ==="
+  ],
+  "report": "2026-12-05/063330.670-1783"
+}

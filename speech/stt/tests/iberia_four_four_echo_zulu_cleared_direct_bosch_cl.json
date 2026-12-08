@@ -1,0 +1,1246 @@
+{
+  "time": "2026-12-04T05:38:50.286533438Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "USGORVTHDPFN53H6QFX5XDUGJV",
+  "transcript": "iberia four four echo zulu cleared direct bosch cleared for the iil s runway one seven left",
+  "whisper_duration_ms": 4181.637,
+  "audio_duration_ms": 8232,
+  "processor": "CPU: windows/amd64 (32 cores)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "IBE44EZ",
+  "command": "DBOSCH CI7L",
+  "stt_aircraft": {
+    "Air Canada 39": {
+      "Callsign": "ACA39",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Cocas": "COCAS",
+        "Fonic": "FONIK",
+        "Hervi": "HERVI",
+        "Orlando": "KMCO",
+        "Seedo": "SEEDO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "ILS Runway 18R": "I8R",
+        "RNAV Runway 17R": "R7R",
+        "RNAV Y Runway 17L": "R7L",
+        "RNAV Y Runway 18R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one eight right": "18R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one eight right": "18R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "I7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Rahtoy": "RATOY",
+          "Sacro": "SACRO",
+          "Tacot": "TACOT"
+        },
+        "I8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        },
+        "R7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Jaxes": "JAXES",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "R7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Sacro": "SACRO"
+        },
+        "R8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17L",
+      "DepartureAirport": "CYUL",
+      "STAR": "GTOUT1",
+      "Route": [
+        "HERVI",
+        "FONIK",
+        "SEEDO",
+        "COCAS",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HERVI",
+          "Location": "N028.38.48.648,W081.17.04.804"
+        },
+        {
+          "Fix": "FONIK",
+          "Location": "N028.35.38.564,W081.17.02.854"
+        },
+        {
+          "Fix": "SEEDO",
+          "Location": "N028.34.03.511,W081.17.01.865"
+        },
+        {
+          "Fix": "COCAS",
+          "Location": "N028.30.53.421,W081.16.59.943"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BANYA",
+            "Location": "N028.46.22.617,W081.09.26.043",
+            "IAF": true
+          },
+          {
+            "Fix": "HERVI",
+            "Location": "N028.38.48.648,W081.17.04.804",
+            "IF": true
+          },
+          {
+            "Fix": "FONIK",
+            "Location": "N028.35.38.564,W081.17.02.854"
+          },
+          {
+            "Fix": "SEEDO",
+            "Location": "N028.34.03.511,W081.17.01.865"
+          },
+          {
+            "Fix": "COCAS",
+            "Location": "N028.30.53.421,W081.16.59.943",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "BOSCH",
+            "Location": "N028.45.16.802,W081.17.08.814",
+            "IAF": true
+          },
+          {
+            "Fix": "KAKEY",
+            "Location": "N028.42.00.689,W081.17.06.782"
+          },
+          {
+            "Fix": "HERVI",
+            "Location": "N028.38.48.648,W081.17.04.804",
+            "IF": true
+          },
+          {
+            "Fix": "FONIK",
+            "Location": "N028.35.38.564,W081.17.02.854"
+          },
+          {
+            "Fix": "SEEDO",
+            "Location": "N028.34.03.511,W081.17.01.865"
+          },
+          {
+            "Fix": "COCAS",
+            "Location": "N028.30.53.421,W081.16.59.943",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "KAKEY",
+            "Location": "N028.42.00.689,W081.17.06.782",
+            "IAF": true
+          },
+          {
+            "Fix": "HERVI",
+            "Location": "N028.38.48.648,W081.17.04.804",
+            "IF": true
+          },
+          {
+            "Fix": "FONIK",
+            "Location": "N028.35.38.564,W081.17.02.854"
+          },
+          {
+            "Fix": "SEEDO",
+            "Location": "N028.34.03.511,W081.17.01.865"
+          },
+          {
+            "Fix": "COCAS",
+            "Location": "N028.30.53.421,W081.16.59.943",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.41.25.718,W081.17.06.397",
+      "Altitude": 4821,
+      "Heading": 185,
+      "Speed": 242,
+      "State": "cleared approach",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true
+    },
+    "Air Canada niner 95": {
+      "Callsign": "ACA995",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Hammy": "HAMMY",
+        "Holop": "HOLOP",
+        "Naval": "NAVAL",
+        "Onner": "ONNER",
+        "Orlando": "KMCO",
+        "Tuffy": "TUFFE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "ILS Runway 18R": "I8R",
+        "RNAV Runway 17R": "R7R",
+        "RNAV Y Runway 17L": "R7L",
+        "RNAV Y Runway 18R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one eight right": "18R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one eight right": "18R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "I7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Rahtoy": "RATOY",
+          "Sacro": "SACRO",
+          "Tacot": "TACOT"
+        },
+        "I8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        },
+        "R7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Jaxes": "JAXES",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "R7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Sacro": "SACRO"
+        },
+        "R8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 18R",
+      "DepartureAirport": "CYYZ",
+      "STAR": "GRNCH5",
+      "Route": [
+        "HOLOP",
+        "NAVAL",
+        "ONNER",
+        "HAMMY",
+        "TUFFE",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HOLOP",
+          "Location": "N028.45.17.701,W081.19.49.187"
+        },
+        {
+          "Fix": "NAVAL",
+          "Location": "N028.42.12.849,W081.19.47.127"
+        },
+        {
+          "Fix": "ONNER",
+          "Location": "N028.39.03.088,W081.19.45.040"
+        },
+        {
+          "Fix": "HAMMY",
+          "Location": "N028.35.53.334,W081.19.42.980"
+        },
+        {
+          "Fix": "TUFFE",
+          "Location": "N028.33.21.516,W081.19.41.304"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "HOLOP",
+            "Location": "N028.45.17.701,W081.19.49.187",
+            "IAF": true
+          },
+          {
+            "Fix": "NAVAL",
+            "Location": "N028.42.12.849,W081.19.47.127",
+            "IF": true
+          },
+          {
+            "Fix": "ONNER",
+            "Location": "N028.39.03.088,W081.19.45.040"
+          },
+          {
+            "Fix": "HAMMY",
+            "Location": "N028.35.53.334,W081.19.42.980"
+          },
+          {
+            "Fix": "TUFFE",
+            "Location": "N028.33.21.516,W081.19.41.304",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "YAGGO",
+            "Location": "N028.44.14.283,W081.26.19.092",
+            "IAF": true
+          },
+          {
+            "Fix": "NAVAL",
+            "Location": "N028.42.12.849,W081.19.47.127",
+            "IF": true
+          },
+          {
+            "Fix": "ONNER",
+            "Location": "N028.39.03.088,W081.19.45.040"
+          },
+          {
+            "Fix": "HAMMY",
+            "Location": "N028.35.53.334,W081.19.42.980"
+          },
+          {
+            "Fix": "TUFFE",
+            "Location": "N028.33.21.516,W081.19.41.304",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.48.01.384,W081.14.43.932",
+      "Altitude": 11000,
+      "Heading": 223,
+      "Speed": 281,
+      "State": "cleared approach",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true
+    },
+    "Alaska seven 66": {
+      "Callsign": "ASA766",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Dvola": "DVOLA",
+        "Giraffe": "GIRAF",
+        "Hammy": "HAMMY",
+        "Holop": "HOLOP",
+        "Naval": "NAVAL",
+        "Onner": "ONNER",
+        "Orlando": "KMCO",
+        "Tuffy": "TUFFE",
+        "Yaggo": "YAGGO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "ILS Runway 18R": "I8R",
+        "RNAV Runway 17R": "R7R",
+        "RNAV Y Runway 17L": "R7L",
+        "RNAV Y Runway 18R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one eight right": "18R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one eight right": "18R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "I7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Rahtoy": "RATOY",
+          "Sacro": "SACRO",
+          "Tacot": "TACOT"
+        },
+        "I8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        },
+        "R7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Jaxes": "JAXES",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "R7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Sacro": "SACRO"
+        },
+        "R8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 18R",
+      "DepartureAirport": "KSAN",
+      "STAR": "PRICY5",
+      "Route": [
+        "GIRAF",
+        "DVOLA",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "GIRAF",
+          "Location": "N028.22.36.619,W081.25.26.879"
+        },
+        {
+          "Fix": "DVOLA",
+          "Location": "N028.31.14.267,W081.25.26.962"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "Position": "N028.18.21.750,W081.26.58.753",
+      "Altitude": 10254,
+      "Heading": 63,
+      "Speed": 312,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true
+    },
+    "Alaska six 86": {
+      "Callsign": "ASA686",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Black": "BLAYK",
+        "Bunny": "BUNIE",
+        "Hammy": "HAMMY",
+        "Holop": "HOLOP",
+        "Naval": "NAVAL",
+        "Onner": "ONNER",
+        "Orlando": "KMCO",
+        "Tuffy": "TUFFE",
+        "Yaggo": "YAGGO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "ILS Runway 18R": "I8R",
+        "RNAV Runway 17R": "R7R",
+        "RNAV Y Runway 17L": "R7L",
+        "RNAV Y Runway 18R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one eight right": "18R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one eight right": "18R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "I7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Rahtoy": "RATOY",
+          "Sacro": "SACRO",
+          "Tacot": "TACOT"
+        },
+        "I8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        },
+        "R7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Jaxes": "JAXES",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "R7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Sacro": "SACRO"
+        },
+        "R8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 18R",
+      "DepartureAirport": "KSEA",
+      "STAR": "GRNCH5",
+      "Route": [
+        "BLAYK",
+        "BUNIE",
+        "YAGGO",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BLAYK",
+          "Location": "N028.52.47.097,W081.39.54.250"
+        },
+        {
+          "Fix": "BUNIE",
+          "Location": "N028.47.28.995,W081.32.04.008"
+        },
+        {
+          "Fix": "YAGGO",
+          "Location": "N028.44.14.283,W081.26.19.092"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "HOLOP",
+            "Location": "N028.45.17.701,W081.19.49.187",
+            "IAF": true
+          },
+          {
+            "Fix": "NAVAL",
+            "Location": "N028.42.12.849,W081.19.47.127",
+            "IF": true
+          },
+          {
+            "Fix": "ONNER",
+            "Location": "N028.39.03.088,W081.19.45.040"
+          },
+          {
+            "Fix": "HAMMY",
+            "Location": "N028.35.53.334,W081.19.42.980"
+          },
+          {
+            "Fix": "TUFFE",
+            "Location": "N028.33.21.516,W081.19.41.304",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "YAGGO",
+            "Location": "N028.44.14.283,W081.26.19.092",
+            "IAF": true
+          },
+          {
+            "Fix": "NAVAL",
+            "Location": "N028.42.12.849,W081.19.47.127",
+            "IF": true
+          },
+          {
+            "Fix": "ONNER",
+            "Location": "N028.39.03.088,W081.19.45.040"
+          },
+          {
+            "Fix": "HAMMY",
+            "Location": "N028.35.53.334,W081.19.42.980"
+          },
+          {
+            "Fix": "TUFFE",
+            "Location": "N028.33.21.516,W081.19.41.304",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.55.25.252,W081.43.48.918",
+      "Altitude": 11211,
+      "Heading": 138,
+      "Speed": 327,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true
+    },
+    "Iberia 44 echo zulu heavy": {
+      "Callsign": "IBE44EZ",
+      "AircraftType": "A333",
+      "Fixes": {
+        "Alina": "ALYNA",
+        "Banya": "BANYA",
+        "Bosch": "BOSCH",
+        "Cocas": "COCAS",
+        "Fonic": "FONIK",
+        "Hervi": "HERVI",
+        "Kakey": "KAKEY",
+        "Orlando": "KMCO",
+        "Seedo": "SEEDO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "ILS Runway 18R": "I8R",
+        "RNAV Runway 17R": "R7R",
+        "RNAV Y Runway 17L": "R7L",
+        "RNAV Y Runway 18R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one eight right": "18R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one eight right": "18R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "I7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Rahtoy": "RATOY",
+          "Sacro": "SACRO",
+          "Tacot": "TACOT"
+        },
+        "I8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        },
+        "R7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Jaxes": "JAXES",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "R7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Sacro": "SACRO"
+        },
+        "R8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17L",
+      "DepartureAirport": "LEMD",
+      "STAR": "ALYNA4",
+      "Route": [
+        "ALYNA",
+        "BANYA",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ALYNA",
+          "Location": "N028.47.05.367,W081.01.49.945"
+        },
+        {
+          "Fix": "BANYA",
+          "Location": "N028.46.22.617,W081.09.26.043"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BANYA",
+            "Location": "N028.46.22.617,W081.09.26.043",
+            "IAF": true
+          },
+          {
+            "Fix": "HERVI",
+            "Location": "N028.38.48.648,W081.17.04.804",
+            "IF": true
+          },
+          {
+            "Fix": "FONIK",
+            "Location": "N028.35.38.564,W081.17.02.854"
+          },
+          {
+            "Fix": "SEEDO",
+            "Location": "N028.34.03.511,W081.17.01.865"
+          },
+          {
+            "Fix": "COCAS",
+            "Location": "N028.30.53.421,W081.16.59.943",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "BOSCH",
+            "Location": "N028.45.16.802,W081.17.08.814",
+            "IAF": true
+          },
+          {
+            "Fix": "KAKEY",
+            "Location": "N028.42.00.689,W081.17.06.782"
+          },
+          {
+            "Fix": "HERVI",
+            "Location": "N028.38.48.648,W081.17.04.804",
+            "IF": true
+          },
+          {
+            "Fix": "FONIK",
+            "Location": "N028.35.38.564,W081.17.02.854"
+          },
+          {
+            "Fix": "SEEDO",
+            "Location": "N028.34.03.511,W081.17.01.865"
+          },
+          {
+            "Fix": "COCAS",
+            "Location": "N028.30.53.421,W081.16.59.943",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "KAKEY",
+            "Location": "N028.42.00.689,W081.17.06.782",
+            "IAF": true
+          },
+          {
+            "Fix": "HERVI",
+            "Location": "N028.38.48.648,W081.17.04.804",
+            "IF": true
+          },
+          {
+            "Fix": "FONIK",
+            "Location": "N028.35.38.564,W081.17.02.854"
+          },
+          {
+            "Fix": "SEEDO",
+            "Location": "N028.34.03.511,W081.17.01.865"
+          },
+          {
+            "Fix": "COCAS",
+            "Location": "N028.30.53.421,W081.16.59.943",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.48.10.022,W081.00.46.170",
+      "Altitude": 6000,
+      "Heading": 170,
+      "Speed": 239,
+      "AssignedHeading": 170,
+      "AssignedSpeed": 230,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true
+    },
+    "Jet Speed five 66": {
+      "Callsign": "EJM566",
+      "AircraftType": "E35L",
+      "Fixes": {
+        "G'Dunn": "GDUNN",
+        "Knost": "KNOST",
+        "Orlando": "KMCO",
+        "Osprey": "OSPRY",
+        "Remiss": "REMIS"
+      },
+      "DepartureAirport": "KMCO",
+      "SID": "OSPRY1",
+      "Route": [
+        "OSPRY",
+        "GDUNN",
+        "KNOST",
+        "REMIS",
+        "ROZZI",
+        "LEV",
+        "GIRLY",
+        "ILEXY",
+        "FUSCO",
+        "PEQ",
+        "ELP",
+        "EED",
+        "KVNY"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OSPRY",
+          "Location": "N028.17.41.087,W081.53.35.808"
+        },
+        {
+          "Fix": "GDUNN",
+          "Location": "N028.06.07.211,W082.53.22.322"
+        },
+        {
+          "Fix": "KNOST",
+          "Location": "N028.00.02.547,W083.25.23.968"
+        },
+        {
+          "Fix": "REMIS",
+          "Location": "N027.53.02.588,W085.15.28.399"
+        },
+        {
+          "Fix": "ROZZI",
+          "Location": "N028.18.52.237,W086.42.18.583"
+        },
+        {
+          "Fix": "LEV",
+          "Location": "N029.10.30.828,W090.06.14.468"
+        },
+        {
+          "Fix": "GIRLY",
+          "Location": "N029.29.05.349,W093.04.38.393"
+        },
+        {
+          "Fix": "ILEXY",
+          "Location": "N030.21.09.998,W097.04.45.452"
+        },
+        {
+          "Fix": "FUSCO",
+          "Location": "N031.10.36.939,W101.19.44.985"
+        },
+        {
+          "Fix": "PEQ",
+          "Location": "N031.28.09.532,W103.34.29.110"
+        },
+        {
+          "Fix": "ELP",
+          "Location": "N031.48.57.277,W106.16.54.779"
+        },
+        {
+          "Fix": "EED",
+          "Location": "N034.45.57.623,W114.28.26.781"
+        },
+        {
+          "Fix": "KVNY",
+          "Location": "N034.12.35.296,W118.29.23.882"
+        }
+      ],
+      "Position": "N028.07.14.090,W081.39.54.058",
+      "Altitude": 12366,
+      "Heading": 234,
+      "Speed": 307,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "C10"
+    },
+    "Southwest two 85": {
+      "Callsign": "SWA285",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Hammy": "HAMMY",
+        "Onner": "ONNER",
+        "Orlando": "KMCO",
+        "Tuffy": "TUFFE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "ILS Runway 18R": "I8R",
+        "RNAV Runway 17R": "R7R",
+        "RNAV Y Runway 17L": "R7L",
+        "RNAV Y Runway 18R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one eight right": "18R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one eight right": "18R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "I7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Rahtoy": "RATOY",
+          "Sacro": "SACRO",
+          "Tacot": "TACOT"
+        },
+        "I8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        },
+        "R7L": {
+          "Banya": "BANYA",
+          "Bosch": "BOSCH",
+          "Cocas": "COCAS",
+          "Fonic": "FONIK",
+          "Hervi": "HERVI",
+          "Jaxes": "JAXES",
+          "Kakey": "KAKEY",
+          "Seedo": "SEEDO"
+        },
+        "R7R": {
+          "Daltey": "DALTY",
+          "Ellen": "ELLAN",
+          "Glosi": "GLOSI",
+          "Minco": "MINCO",
+          "Sacro": "SACRO"
+        },
+        "R8R": {
+          "Hammy": "HAMMY",
+          "Holop": "HOLOP",
+          "Naval": "NAVAL",
+          "Onner": "ONNER",
+          "Tuffy": "TUFFE",
+          "Yaggo": "YAGGO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 18R",
+      "DepartureAirport": "KPHX",
+      "STAR": "PRICY5",
+      "Route": [
+        "ONNER",
+        "HAMMY",
+        "TUFFE",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ONNER",
+          "Location": "N028.39.03.088,W081.19.45.040"
+        },
+        {
+          "Fix": "HAMMY",
+          "Location": "N028.35.53.334,W081.19.42.980"
+        },
+        {
+          "Fix": "TUFFE",
+          "Location": "N028.33.21.516,W081.19.41.304"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "HOLOP",
+            "Location": "N028.45.17.701,W081.19.49.187",
+            "IAF": true
+          },
+          {
+            "Fix": "NAVAL",
+            "Location": "N028.42.12.849,W081.19.47.127",
+            "IF": true
+          },
+          {
+            "Fix": "ONNER",
+            "Location": "N028.39.03.088,W081.19.45.040"
+          },
+          {
+            "Fix": "HAMMY",
+            "Location": "N028.35.53.334,W081.19.42.980"
+          },
+          {
+            "Fix": "TUFFE",
+            "Location": "N028.33.21.516,W081.19.41.304",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "YAGGO",
+            "Location": "N028.44.14.283,W081.26.19.092",
+            "IAF": true
+          },
+          {
+            "Fix": "NAVAL",
+            "Location": "N028.42.12.849,W081.19.47.127",
+            "IF": true
+          },
+          {
+            "Fix": "ONNER",
+            "Location": "N028.39.03.088,W081.19.45.040"
+          },
+          {
+            "Fix": "HAMMY",
+            "Location": "N028.35.53.334,W081.19.42.980"
+          },
+          {
+            "Fix": "TUFFE",
+            "Location": "N028.33.21.516,W081.19.41.304",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.41.13.983,W081.19.44.985",
+      "Altitude": 13000,
+      "Heading": 187,
+      "Speed": 239,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true
+    },
+    "United 22 15": {
+      "Callsign": "UAL2215",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Chive": "CHIVE",
+        "Codger": "CODGR",
+        "G'Dunn": "GDUNN",
+        "Orlando": "KMCO",
+        "Osprey": "OSPRY"
+      },
+      "DepartureAirport": "KMCO",
+      "SID": "OSPRY1",
+      "Route": [
+        "OSPRY",
+        "GDUNN",
+        "CHIVE",
+        "CODGR",
+        "CIGAR",
+        "DOWRY",
+        "BACCA",
+        "BUNNZ",
+        "BLVNS",
+        "LEV",
+        "JEPEG",
+        "KIAH"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OSPRY",
+          "Location": "N028.17.41.087,W081.53.35.808"
+        },
+        {
+          "Fix": "GDUNN",
+          "Location": "N028.06.07.211,W082.53.22.322"
+        },
+        {
+          "Fix": "CHIVE",
+          "Location": "N027.52.49.143,W083.15.53.448"
+        },
+        {
+          "Fix": "CODGR",
+          "Location": "N027.26.25.835,W083.21.20.044"
+        },
+        {
+          "Fix": "CIGAR",
+          "Location": "N027.29.36.612,W084.46.59.531"
+        },
+        {
+          "Fix": "DOWRY",
+          "Location": "N027.33.38.188,W085.09.52.657"
+        },
+        {
+          "Fix": "BACCA",
+          "Location": "N027.35.30.530,W085.20.39.614"
+        },
+        {
+          "Fix": "BUNNZ",
+          "Location": "N028.00.34.909,W086.45.45.510"
+        },
+        {
+          "Fix": "BLVNS",
+          "Location": "N028.22.56.188,W088.02.02.964"
+        },
+        {
+          "Fix": "LEV",
+          "Location": "N029.10.30.828,W090.06.14.468"
+        },
+        {
+          "Fix": "JEPEG",
+          "Location": "N029.27.23.911,W092.27.28.086"
+        },
+        {
+          "Fix": "KIAH",
+          "Location": "N029.59.03.969,W095.20.29.205"
+        }
+      ],
+      "Position": "N028.17.25.404,W081.26.04.453",
+      "Altitude": 6142,
+      "Heading": 233,
+      "Speed": 266,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"iberia four four echo zulu cleared direct bosch cleared for the iil s runway one seven left\"",
+    "[local-stt] tokens: [iberia four four echo zulu cleared direct bosch cleared for the iil s runway one seven left]",
+    "[local-stt]   [5,8) \"cleared direct [to] [at] {fix_direct}\" -\u003e [DBOSCH] (evidence 9.75)",
+    "[local-stt]   [8,17) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI7L] (evidence 19.90)",
+    "[local-stt] callsign IBE44EZ [0,5): evidence 12.25 (name 1.00, ident 1.00), instructions 25.65 [DBOSCH CI7L]",
+    "[local-stt] === DecodeTranscript END: \"IBE44EZ DBOSCH CI7L\" (time=12.2468ms) ==="
+  ],
+  "report": "2026-12-04/053850.286-178"
+}

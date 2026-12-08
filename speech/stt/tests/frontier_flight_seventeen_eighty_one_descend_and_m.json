@@ -1,0 +1,478 @@
+{
+  "time": "2026-12-06T09:06:47.131470753Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "X6ORAEEO6SSF74VIAKLZL3ZKES",
+  "transcript": "frontier flight seventeen eighty one descend and maintain one zero thousand",
+  "whisper_duration_ms": 525.741,
+  "audio_duration_ms": 4360,
+  "processor": "GPU: Radeon RX550/550 Series (4096MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "FFT1781",
+  "command": "D100",
+  "stt_aircraft": {
+    "B E thirty-three five niner lima": {
+      "Callsign": "N8259L/T",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Crowd": "CROWD",
+        "Peter O Knight": "KTPF"
+      },
+      "DepartureAirport": "KTPF",
+      "Route": [
+        "CROWD",
+        "KFXE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CROWD",
+          "Location": "N027.40.01.460,W081.57.40.171"
+        },
+        {
+          "Fix": "KFXE",
+          "Location": "N026.11.50.204,W080.10.14.520"
+        }
+      ],
+      "Position": "N027.53.22.851,W082.28.01.759",
+      "Altitude": 1186,
+      "Heading": 168,
+      "Speed": 87,
+      "AssignedHeading": 120,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true,
+      "AddressingForm": 1
+    },
+    "Bonanza five niner lima": {
+      "Callsign": "N8259L/T",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Crowd": "CROWD",
+        "Peter O Knight": "KTPF"
+      },
+      "DepartureAirport": "KTPF",
+      "Route": [
+        "CROWD",
+        "KFXE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CROWD",
+          "Location": "N027.40.01.460,W081.57.40.171"
+        },
+        {
+          "Fix": "KFXE",
+          "Location": "N026.11.50.204,W080.10.14.520"
+        }
+      ],
+      "Position": "N027.53.22.851,W082.28.01.759",
+      "Altitude": 1186,
+      "Heading": 168,
+      "Speed": 87,
+      "AssignedHeading": 120,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true,
+      "AddressingForm": 1
+    },
+    "Frontier Flight 17 81": {
+      "Callsign": "FFT1781",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Frugal": "FRUGL",
+        "Lifie": "LYFIE",
+        "Pasoy": "PASOE",
+        "Rune": "RUNNE",
+        "Ruthie": "RUTAE",
+        "SARASOTA": "SRQ",
+        "ST PETERSBURG": "PIE",
+        "Sarasota": "KSRQ",
+        "Zebon": "ZEBON",
+        "breaker": "BREKR",
+        "woody": "WUDDY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "DepartureAirport": "KPHL",
+      "STAR": "LUBBR4",
+      "Route": [
+        "ZEBON",
+        "RUNNE",
+        "BREKR",
+        "WUDDY",
+        "LYFIE",
+        "RUTAE",
+        "KSRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ZEBON",
+          "Location": "N028.29.14.358,W082.05.22.668"
+        },
+        {
+          "Fix": "RUNNE",
+          "Location": "N028.17.48.001,W082.02.26.914"
+        },
+        {
+          "Fix": "BREKR",
+          "Location": "N028.07.09.222,W082.00.51.086"
+        },
+        {
+          "Fix": "WUDDY",
+          "Location": "N027.46.19.740,W082.13.33.098"
+        },
+        {
+          "Fix": "LYFIE",
+          "Location": "N027.36.37.183,W082.23.06.804"
+        },
+        {
+          "Fix": "RUTAE",
+          "Location": "N027.36.09.971,W082.39.31.893"
+        },
+        {
+          "Fix": "KSRQ",
+          "Location": "N027.23.43.601,W082.33.15.803"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PIE",
+            "Location": "N027.54.27.951,W082.41.03.519",
+            "IAF": true
+          },
+          {
+            "Fix": "PASOE",
+            "Location": "N027.32.33.616,W082.43.26.451",
+            "IF": true
+          },
+          {
+            "Fix": "FRUGL",
+            "Location": "N027.28.21.432,W082.38.36.851",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "SRQ",
+            "Location": "N027.24.25.260,W082.33.49.202"
+          },
+          {
+            "Fix": "FRUGL",
+            "Location": "N027.28.21.432,W082.38.36.851",
+            "IAF": true,
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.35.03.092,W082.06.12.216",
+      "Altitude": 12000,
+      "Heading": 182,
+      "Speed": 288,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "JetBlue 27 52": {
+      "Callsign": "JBU2752",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Guzda": "GUZDA",
+        "Jetstream": "JSTRM",
+        "Lisa F": "LISAF",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "DepartureAirport": "TJSJ",
+      "STAR": "BLFRG3",
+      "Route": [
+        "JSTRM",
+        "GUZDA",
+        "LISAF",
+        "KTPA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JSTRM",
+          "Location": "N027.41.30.566,W082.25.21.057"
+        },
+        {
+          "Fix": "GUZDA",
+          "Location": "N027.59.26.580,W082.24.55.156"
+        },
+        {
+          "Fix": "LISAF",
+          "Location": "N028.11.48.357,W082.24.37.166"
+        },
+        {
+          "Fix": "KTPA",
+          "Location": "N027.58.31.690,W082.31.59.696"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BUCCS",
+            "Location": "N028.08.25.632,W082.31.22.781",
+            "IF": true
+          },
+          {
+            "Fix": "POMSE",
+            "Location": "N028.05.16.811,W082.31.29.208",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N027.30.07.511,W082.12.56.046",
+      "Altitude": 10330,
+      "Heading": 316,
+      "Speed": 293,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest 23 22": {
+      "Callsign": "SWA2322",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Ahoy": "AAHOY",
+        "Matty": "MAATY",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "DepartureAirport": "KAUS",
+      "STAR": "MAATY6",
+      "Route": [
+        "AAHOY",
+        "MAATY",
+        "KTPA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "AAHOY",
+          "Location": "N028.34.14.326,W083.05.52.468"
+        },
+        {
+          "Fix": "MAATY",
+          "Location": "N028.25.09.178,W083.00.10.382"
+        },
+        {
+          "Fix": "KTPA",
+          "Location": "N027.58.31.690,W082.31.59.696"
+        }
+      ],
+      "Position": "N028.37.27.658,W083.07.55.213",
+      "Altitude": 13980,
+      "Heading": 161,
+      "Speed": 306,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "bonanza thirty-three five niner lima": {
+      "Callsign": "N8259L/T",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Crowd": "CROWD",
+        "Peter O Knight": "KTPF"
+      },
+      "DepartureAirport": "KTPF",
+      "Route": [
+        "CROWD",
+        "KFXE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CROWD",
+          "Location": "N027.40.01.460,W081.57.40.171"
+        },
+        {
+          "Fix": "KFXE",
+          "Location": "N026.11.50.204,W080.10.14.520"
+        }
+      ],
+      "Position": "N027.53.22.851,W082.28.01.759",
+      "Altitude": 1186,
+      "Heading": 168,
+      "Speed": 87,
+      "AssignedHeading": 120,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true,
+      "AddressingForm": 1
+    },
+    "november eight two five niner lima": {
+      "Callsign": "N8259L",
+      "AircraftType": "BE33",
+      "Fixes": {
+        "Crowd": "CROWD",
+        "Peter O Knight": "KTPF"
+      },
+      "DepartureAirport": "KTPF",
+      "Route": [
+        "CROWD",
+        "KFXE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CROWD",
+          "Location": "N027.40.01.460,W081.57.40.171"
+        },
+        {
+          "Fix": "KFXE",
+          "Location": "N026.11.50.204,W080.10.14.520"
+        }
+      ],
+      "Position": "N027.53.22.851,W082.28.01.759",
+      "Altitude": 1186,
+      "Heading": 168,
+      "Speed": 87,
+      "AssignedHeading": 120,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"frontier flight seventeen eighty one descend and maintain one zero thousand\"",
+    "[local-stt] tokens: [frontier flight seventeen eighty one descend and maintain one zero thousand]",
+    "[local-stt]   [5,11) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D100] (evidence 17.75)",
+    "[local-stt] callsign FFT1781 [0,5): evidence 16.15 (name 1.00, ident 1.00), instructions 15.75 [D100]",
+    "[local-stt] === DecodeTranscript END: \"FFT1781 D100\" (time=19.7348ms) ==="
+  ],
+  "report": "2026-12-06/090647.131-3166"
+}

@@ -1,0 +1,250 @@
+{
+  "time": "2026-11-20T00:10:26.716280138Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "3M2J77IJC2U7A7EE2R6TRG33CZ",
+  "transcript": "november seven three three charlie say request",
+  "retry_transcript": "november seven three three charlie say request",
+  "whisper_duration_ms": 111.553,
+  "audio_duration_ms": 3656,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N733C",
+  "command": "GA",
+  "stt_aircraft": {
+    "Delta 21 53": {
+      "Callsign": "DAL2153",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Esso": "ESSSO",
+        "Pats": "PAATS",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "STAR": "PAATS4",
+      "Route": [
+        "ESSSO",
+        "PAATS",
+        "KPHL"
+      ],
+      "Altitude": 10000,
+      "Heading": 12,
+      "Speed": 306,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "United 20 38": {
+      "Callsign": "UAL2038",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Bunts": "BUNTS",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "STAR": "BOJID4",
+      "Route": [
+        "BUNTS",
+        "KPHL"
+      ],
+      "Altitude": 8000,
+      "Heading": 110,
+      "Speed": 309,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "cessna one seventy-two zero echo november": {
+      "Callsign": "N530EN/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Awisa": "AWISA",
+        "Bunts": "BUNTS",
+        "Monmouth Executive": "KBLM",
+        "Ocean County": "KMJX",
+        "Pike": "PIKKE",
+        "Reading": "KRDG",
+        "Tragg": "TRAGG",
+        "YARDLEY": "ARD",
+        "spiry": "SPERY"
+      },
+      "Route": [
+        "TRAGG",
+        "PIKKE",
+        "BUNTS",
+        "SPERY",
+        "AWISA",
+        "ARD",
+        "KBLM",
+        "KMJX"
+      ],
+      "Altitude": 3000,
+      "Heading": 111,
+      "Speed": 140,
+      "State": "overflight",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "AddressingForm": 1
+    },
+    "november five three zero echo november": {
+      "Callsign": "N530EN",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Awisa": "AWISA",
+        "Bunts": "BUNTS",
+        "Monmouth Executive": "KBLM",
+        "Ocean County": "KMJX",
+        "Pike": "PIKKE",
+        "Reading": "KRDG",
+        "Tragg": "TRAGG",
+        "YARDLEY": "ARD",
+        "spiry": "SPERY"
+      },
+      "Route": [
+        "TRAGG",
+        "PIKKE",
+        "BUNTS",
+        "SPERY",
+        "AWISA",
+        "ARD",
+        "KBLM",
+        "KMJX"
+      ],
+      "Altitude": 3000,
+      "Heading": 111,
+      "Speed": 140,
+      "State": "overflight",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "november seven three three charlie": {
+      "Callsign": "N733C",
+      "Fixes": {
+        "Lancaster": "KLNS",
+        "Wilmington": "KILG"
+      },
+      "Altitude": 5318,
+      "Heading": 158,
+      "Speed": 110,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1N"
+    },
+    "skyhawk zero echo november": {
+      "Callsign": "N530EN/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Awisa": "AWISA",
+        "Bunts": "BUNTS",
+        "Monmouth Executive": "KBLM",
+        "Ocean County": "KMJX",
+        "Pike": "PIKKE",
+        "Reading": "KRDG",
+        "Tragg": "TRAGG",
+        "YARDLEY": "ARD",
+        "spiry": "SPERY"
+      },
+      "Route": [
+        "TRAGG",
+        "PIKKE",
+        "BUNTS",
+        "SPERY",
+        "AWISA",
+        "ARD",
+        "KBLM",
+        "KMJX"
+      ],
+      "Altitude": 3000,
+      "Heading": 111,
+      "Speed": 140,
+      "State": "overflight",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november seven three three charlie say request\"",
+    "[local-stt] tokens: [november seven three three charlie say request]",
+    "[local-stt]   [5,7) \"say request\" -\u003e [GA] (evidence 5.75)",
+    "[local-stt] callsign N733C [0,5): evidence 15.70 (name 1.00, ident 1.00), instructions 3.75 [GA]",
+    "[local-stt] === DecodeTranscript END: \"N733C GA\" (time=1.6989ms) ==="
+  ],
+  "report": "2026-11-20/001026.716-9"
+}

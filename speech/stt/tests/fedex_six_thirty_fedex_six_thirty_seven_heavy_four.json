@@ -1,0 +1,1450 @@
+{
+  "time": "2026-11-23T01:55:53.554857367Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "WDU5WPF2MROOK5347CEEB4HNG3",
+  "transcript": "fedex six thirty fedex six thirty seven heavy four miles from training turn right heading two seven zero maintain ah four thousand until established on the localizer cleared ias runway three zero approach",
+  "retry_transcript": "Fedex Six Thirty Seven heavy four miles from training turn right heading two seven zero maintain four thousand until established on the localizer cleared ILS runway three zero approach",
+  "whisper_duration_ms": 914.474,
+  "audio_duration_ms": 9160,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "FDX637",
+  "command": "H270 A40 CI30",
+  "stt_aircraft": {
+    "Allegiant 80 23": {
+      "Callsign": "AAY8023",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Cabab": "CABAB",
+        "MODESTO": "MOD",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "Route": [
+        "MOD",
+        "CABAB",
+        "TTMSN",
+        "SKANN",
+        "FLCHR",
+        "KLAS"
+      ],
+      "Altitude": 7000,
+      "Heading": 50,
+      "Speed": 290,
+      "State": "departure",
+      "ControllerFrequency": "3Y",
+      "TrackingController": "5P"
+    },
+    "Bigstripe 54 95": {
+      "Callsign": "JSX5495",
+      "AircraftType": "E145",
+      "Fixes": {
+        "Bub": "BBUBB",
+        "Cuvsa": "CUVSA",
+        "Cymbal": "CYMBL",
+        "Fist": "FFIST",
+        "Mission": "MYSHN",
+        "Nag-vee": "NAGVY",
+        "Nixdy": "NIXDE",
+        "Oakland San Francisco Bay": "KOAK",
+        "Skylin": "SKYLN",
+        "Urzaf": "URZAF",
+        "grove": "GROVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "STAR": "OAKES3",
+      "Route": [
+        "KOAK"
+      ],
+      "Altitude": 7121,
+      "Heading": 360,
+      "Speed": 219,
+      "AssignedHeading": 360,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "Fedex five 81 heavy": {
+      "Callsign": "FDX581",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Fist": "FFIST",
+        "Franny": "FRNNY",
+        "Mission": "MYSHN",
+        "Mito": "MITOE",
+        "My Caf": "MYCAF",
+        "Oakland San Francisco Bay": "KOAK",
+        "Parb": "PARBB",
+        "Perfect": "PRFCT",
+        "Zolum": "ZOLUM",
+        "woovon": "WUVON"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "STAR": "OAKES3",
+      "Route": [
+        "FFIST",
+        "KOAK"
+      ],
+      "Altitude": 12549,
+      "Heading": 238,
+      "Speed": 236,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "Fedex six 37 heavy": {
+      "Callsign": "FDX637",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Oakland San Francisco Bay": "KOAK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "STAR": "PIRAT3",
+      "Route": [
+        "KOAK"
+      ],
+      "Altitude": 5000,
+      "Heading": 250,
+      "Speed": 201,
+      "AssignedHeading": 250,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "3M",
+      "TrackingController": "3M",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "Southwest 25 73": {
+      "Callsign": "SWA2573",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Mito": "MITOE",
+        "Oakland San Francisco Bay": "KOAK",
+        "woovon": "WUVON"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "STAR": "EMZOH4",
+      "Route": [
+        "WUVON",
+        "MITOE",
+        "KOAK"
+      ],
+      "Altitude": 3684,
+      "Heading": 296,
+      "Speed": 204,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "Southwest 81 98": {
+      "Callsign": "SWA8198",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Alex": "ALLXX",
+        "Carsen": "CRSEN",
+        "Fist": "FFIST",
+        "Franny": "FRNNY",
+        "Hopta": "HOPTA",
+        "Mission": "MYSHN",
+        "Mito": "MITOE",
+        "My Caf": "MYCAF",
+        "Oakland San Francisco Bay": "KOAK",
+        "Parb": "PARBB",
+        "Perfect": "PRFCT",
+        "Zolum": "ZOLUM",
+        "woovon": "WUVON"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "STAR": "WNDSR2",
+      "Route": [
+        "HOPTA",
+        "ALLXX",
+        "CRSEN",
+        "KOAK"
+      ],
+      "Altitude": 5058,
+      "Heading": 131,
+      "Speed": 261,
+      "State": "arrival",
+      "ControllerFrequency": "3G",
+      "TrackingController": "3G",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "Southwest five 72": {
+      "Callsign": "SWA572",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Minnie": "MYNEE",
+        "Mission": "MYSHN",
+        "Oakland San Francisco Bay": "KOAK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "STAR": "EMZOH4",
+      "Route": [
+        "MYNEE",
+        "MYSHN",
+        "KOAK"
+      ],
+      "Altitude": 7184,
+      "Heading": 290,
+      "Speed": 245,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "UPS one 32 heavy": {
+      "Callsign": "UPS132",
+      "AircraftType": "B763",
+      "Fixes": {
+        "LINDEN": "LIN",
+        "Sacramento Mather": "KMHR"
+      },
+      "CandidateApproaches": {
+        "ILS Z Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Aseko": "ACEKO",
+          "Camper": "CAMRR",
+          "Colm": "COLOM",
+          "Esdie": "ESDIE",
+          "Gadby": "GADBE",
+          "HANGTOWN": "HNW",
+          "Lador": "LDOOR",
+          "Ohdee": "OHDEE",
+          "PALISADES": "SWR",
+          "Yoshi": "YOSHE"
+        }
+      },
+      "Route": [
+        "LIN",
+        "KMHR"
+      ],
+      "Altitude": 19000,
+      "Heading": 48,
+      "Speed": 355,
+      "AssignedHeading": 360,
+      "AssignedSpeed": 250,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "5P"
+    },
+    "aero commander six eighty T three three three": {
+      "Callsign": "N3333/T",
+      "AircraftType": "AC80",
+      "Fixes": {
+        "Bored": "BORED",
+        "Clyde": "KLIDE",
+        "Reid-Hillview": "KRHV"
+      },
+      "CandidateApproaches": {
+        "RNAV Y Runway 31R": "Y3R",
+        "RNAV Z Runway 31R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three one right": "31R",
+        "visual runway three one right": "31R",
+        "visual three one right": "31R"
+      },
+      "ApproachFixes": {
+        "Y3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Sikew": "SIKEW",
+          "Ubipe": "UBIPE",
+          "Zuxox": "ZUXOX"
+        },
+        "Z3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Oznum": "OZNUM",
+          "Zuxox": "ZUXOX"
+        }
+      },
+      "Route": [
+        "BORED",
+        "KLIDE",
+        "KRHV"
+      ],
+      "Altitude": 10110,
+      "Heading": 150,
+      "Speed": 210,
+      "AssignedHeading": 150,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "AddressingForm": 1
+    },
+    "aerostar eight niner golf": {
+      "Callsign": "N5989G/T",
+      "AircraftType": "AEST",
+      "Fixes": {
+        "Bushy": "BUSHY",
+        "Mineta San Jose": "KSJC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30L": "I3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero left": "30L",
+        "visual runway three zero left": "30L",
+        "visual three zero left": "30L"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Bored": "BORED",
+          "Clyde": "KLIDE",
+          "Hivak": "HIVAK",
+          "Jenes": "JENES",
+          "Zulup": "ZULUP",
+          "swigs": "SWIGS"
+        }
+      },
+      "Route": [
+        "BUSHY",
+        "KSJC"
+      ],
+      "Altitude": 14000,
+      "Heading": 230,
+      "Speed": 179,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "AddressingForm": 1
+    },
+    "citation three eight charlie": {
+      "Callsign": "N5338C/T",
+      "AircraftType": "C550",
+      "Fixes": {
+        "Diger": "DIJER",
+        "Fresno Yosemite": "KFAT",
+        "Ho-nez": "HONEZ",
+        "Ipdew": "IPDEW",
+        "LINDEN": "LIN",
+        "MODESTO": "MOD",
+        "Simms": "SIMMS",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29R": "I9R",
+        "RNAV Runway 29R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner right": "29R",
+        "visual runway two niner right": "29R",
+        "visual two niner right": "29R"
+      },
+      "ApproachFixes": {
+        "I9R": {
+          "Diger": "DIJER",
+          "Ho-nez": "HONEZ",
+          "Ipdew": "IPDEW",
+          "LINDEN": "LIN",
+          "MODESTO": "MOD",
+          "Simms": "SIMMS"
+        },
+        "R9R": {
+          "Fasit": "FASIT",
+          "Ipdew": "IPDEW",
+          "Oxjef": "OXJEF",
+          "Wigbi": "WIGBI",
+          "axing": "AXING"
+        }
+      },
+      "AssignedApproach": "ILS Runway 29R",
+      "Route": [
+        "SIMMS",
+        "KSCK"
+      ],
+      "Altitude": 4000,
+      "Heading": 299,
+      "Speed": 281,
+      "State": "arrival",
+      "ControllerFrequency": "3K",
+      "TrackingController": "3K",
+      "AddressingForm": 1
+    },
+    "embraer phenom one hundred zero juliet zulu": {
+      "Callsign": "N920JZ/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Diger": "DIJER",
+        "Ho-nez": "HONEZ",
+        "Ipdew": "IPDEW",
+        "LINDEN": "LIN",
+        "MODESTO": "MOD",
+        "Simms": "SIMMS",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29R": "I9R",
+        "RNAV Runway 29R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner right": "29R",
+        "visual runway two niner right": "29R",
+        "visual two niner right": "29R"
+      },
+      "ApproachFixes": {
+        "I9R": {
+          "Diger": "DIJER",
+          "Ho-nez": "HONEZ",
+          "Ipdew": "IPDEW",
+          "LINDEN": "LIN",
+          "MODESTO": "MOD",
+          "Simms": "SIMMS"
+        },
+        "R9R": {
+          "Fasit": "FASIT",
+          "Ipdew": "IPDEW",
+          "Oxjef": "OXJEF",
+          "Wigbi": "WIGBI",
+          "axing": "AXING"
+        }
+      },
+      "AssignedApproach": "ILS Runway 29R",
+      "Route": [
+        "MOD",
+        "KSCK"
+      ],
+      "Altitude": 3000,
+      "Heading": 360,
+      "Speed": 274,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "3Y",
+      "TrackingController": "3Y",
+      "AddressingForm": 1
+    },
+    "november five niner eight niner golf": {
+      "Callsign": "N5989G",
+      "AircraftType": "AEST",
+      "Fixes": {
+        "Bushy": "BUSHY",
+        "Mineta San Jose": "KSJC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30L": "I3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero left": "30L",
+        "visual runway three zero left": "30L",
+        "visual three zero left": "30L"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Bored": "BORED",
+          "Clyde": "KLIDE",
+          "Hivak": "HIVAK",
+          "Jenes": "JENES",
+          "Zulup": "ZULUP",
+          "swigs": "SWIGS"
+        }
+      },
+      "Route": [
+        "BUSHY",
+        "KSJC"
+      ],
+      "Altitude": 14000,
+      "Heading": 230,
+      "Speed": 179,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S"
+    },
+    "november five three three eight charlie": {
+      "Callsign": "N5338C",
+      "AircraftType": "C550",
+      "Fixes": {
+        "Diger": "DIJER",
+        "Fresno Yosemite": "KFAT",
+        "Ho-nez": "HONEZ",
+        "Ipdew": "IPDEW",
+        "LINDEN": "LIN",
+        "MODESTO": "MOD",
+        "Simms": "SIMMS",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29R": "I9R",
+        "RNAV Runway 29R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner right": "29R",
+        "visual runway two niner right": "29R",
+        "visual two niner right": "29R"
+      },
+      "ApproachFixes": {
+        "I9R": {
+          "Diger": "DIJER",
+          "Ho-nez": "HONEZ",
+          "Ipdew": "IPDEW",
+          "LINDEN": "LIN",
+          "MODESTO": "MOD",
+          "Simms": "SIMMS"
+        },
+        "R9R": {
+          "Fasit": "FASIT",
+          "Ipdew": "IPDEW",
+          "Oxjef": "OXJEF",
+          "Wigbi": "WIGBI",
+          "axing": "AXING"
+        }
+      },
+      "AssignedApproach": "ILS Runway 29R",
+      "Route": [
+        "SIMMS",
+        "KSCK"
+      ],
+      "Altitude": 4000,
+      "Heading": 299,
+      "Speed": 281,
+      "State": "arrival",
+      "ControllerFrequency": "3K",
+      "TrackingController": "3K"
+    },
+    "november niner two zero juliet zulu": {
+      "Callsign": "N920JZ",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Diger": "DIJER",
+        "Ho-nez": "HONEZ",
+        "Ipdew": "IPDEW",
+        "LINDEN": "LIN",
+        "MODESTO": "MOD",
+        "Simms": "SIMMS",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29R": "I9R",
+        "RNAV Runway 29R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner right": "29R",
+        "visual runway two niner right": "29R",
+        "visual two niner right": "29R"
+      },
+      "ApproachFixes": {
+        "I9R": {
+          "Diger": "DIJER",
+          "Ho-nez": "HONEZ",
+          "Ipdew": "IPDEW",
+          "LINDEN": "LIN",
+          "MODESTO": "MOD",
+          "Simms": "SIMMS"
+        },
+        "R9R": {
+          "Fasit": "FASIT",
+          "Ipdew": "IPDEW",
+          "Oxjef": "OXJEF",
+          "Wigbi": "WIGBI",
+          "axing": "AXING"
+        }
+      },
+      "AssignedApproach": "ILS Runway 29R",
+      "Route": [
+        "MOD",
+        "KSCK"
+      ],
+      "Altitude": 3000,
+      "Heading": 360,
+      "Speed": 274,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "3Y",
+      "TrackingController": "3Y"
+    },
+    "november three three three three": {
+      "Callsign": "N3333",
+      "AircraftType": "AC80",
+      "Fixes": {
+        "Bored": "BORED",
+        "Clyde": "KLIDE",
+        "Reid-Hillview": "KRHV"
+      },
+      "CandidateApproaches": {
+        "RNAV Y Runway 31R": "Y3R",
+        "RNAV Z Runway 31R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three one right": "31R",
+        "visual runway three one right": "31R",
+        "visual three one right": "31R"
+      },
+      "ApproachFixes": {
+        "Y3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Sikew": "SIKEW",
+          "Ubipe": "UBIPE",
+          "Zuxox": "ZUXOX"
+        },
+        "Z3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Oznum": "OZNUM",
+          "Zuxox": "ZUXOX"
+        }
+      },
+      "Route": [
+        "BORED",
+        "KLIDE",
+        "KRHV"
+      ],
+      "Altitude": 10110,
+      "Heading": 150,
+      "Speed": 210,
+      "AssignedHeading": 150,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S"
+    },
+    "phenom one hundred zero juliet zulu": {
+      "Callsign": "N920JZ/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Diger": "DIJER",
+        "Ho-nez": "HONEZ",
+        "Ipdew": "IPDEW",
+        "LINDEN": "LIN",
+        "MODESTO": "MOD",
+        "Simms": "SIMMS",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29R": "I9R",
+        "RNAV Runway 29R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner right": "29R",
+        "visual runway two niner right": "29R",
+        "visual two niner right": "29R"
+      },
+      "ApproachFixes": {
+        "I9R": {
+          "Diger": "DIJER",
+          "Ho-nez": "HONEZ",
+          "Ipdew": "IPDEW",
+          "LINDEN": "LIN",
+          "MODESTO": "MOD",
+          "Simms": "SIMMS"
+        },
+        "R9R": {
+          "Fasit": "FASIT",
+          "Ipdew": "IPDEW",
+          "Oxjef": "OXJEF",
+          "Wigbi": "WIGBI",
+          "axing": "AXING"
+        }
+      },
+      "AssignedApproach": "ILS Runway 29R",
+      "Route": [
+        "MOD",
+        "KSCK"
+      ],
+      "Altitude": 3000,
+      "Heading": 360,
+      "Speed": 274,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "3Y",
+      "TrackingController": "3Y",
+      "AddressingForm": 1
+    },
+    "turbo commander three three three": {
+      "Callsign": "N3333/T",
+      "AircraftType": "AC80",
+      "Fixes": {
+        "Bored": "BORED",
+        "Clyde": "KLIDE",
+        "Reid-Hillview": "KRHV"
+      },
+      "CandidateApproaches": {
+        "RNAV Y Runway 31R": "Y3R",
+        "RNAV Z Runway 31R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three one right": "31R",
+        "visual runway three one right": "31R",
+        "visual three one right": "31R"
+      },
+      "ApproachFixes": {
+        "Y3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Sikew": "SIKEW",
+          "Ubipe": "UBIPE",
+          "Zuxox": "ZUXOX"
+        },
+        "Z3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Oznum": "OZNUM",
+          "Zuxox": "ZUXOX"
+        }
+      },
+      "Route": [
+        "BORED",
+        "KLIDE",
+        "KRHV"
+      ],
+      "Altitude": 10110,
+      "Heading": 150,
+      "Speed": 210,
+      "AssignedHeading": 150,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Fedex Six Fifty Fedex Six Thirty Seven heavy four miles from Franning to rioting two seven zero maintain four thousand feet on local Isoco Dallas runway three zero approach\"",
+    "[local-stt] tokens: [fedex six fifty fedex six thirty seven heavy four miles from franning to rioting two seven zero maintain four thousand feet on local isoco dallas runway three zero approach]",
+    "[local-stt]   [11,17) \"flying {heading}\" -\u003e [H270] (evidence 2.29)",
+    "[local-stt]   [17,21) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 11.60)",
+    "[local-stt]   [24,29) \"{named_approach} [approach]\" -\u003e [EI30] (evidence 3.28)",
+    "[local-stt] callsign FDX637 [0,8): evidence 13.64 (name 1.00, ident 0.54), instructions 11.17 [H270 A40 EI30]",
+    "[local-stt]   [11,17) \"flying {heading}\" -\u003e [H270] (evidence 2.29)",
+    "[local-stt]   [17,21) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 11.60)",
+    "[local-stt]   [24,29) \"{named_approach} [approach]\" -\u003e [EI30] (evidence 3.28)",
+    "[local-stt] callsign FDX637 [3,9): evidence 8.45 (name 1.00, ident 0.67), instructions 11.17 [H270 A40 EI30]",
+    "[local-stt]   [11,17) \"flying {heading}\" -\u003e [H270] (evidence 2.29)",
+    "[local-stt]   [17,21) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 11.60)",
+    "[local-stt]   [24,29) \"{named_approach} [approach]\" -\u003e [EI30] (evidence 3.28)",
+    "[local-stt] callsign FDX637 [3,6): evidence 5.26 (name 1.00, ident 0.75), instructions 11.17 [H270 A40 EI30]",
+    "[local-stt] === DecodeTranscript END: \"FDX637 H270 A40 EI30\" (time=74.8986ms) ==="
+  ],
+  "report": "2026-11-23/015553.554-2048"
+}

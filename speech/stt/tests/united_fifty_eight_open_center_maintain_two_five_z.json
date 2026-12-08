@@ -1,0 +1,212 @@
+{
+  "time": "2026-11-20T22:14:26.707811521Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "FOIWPO565G4VAYRU3ONBXMVPUE",
+  "transcript": "United Fifty Eight Open Center maintain two five zero knots ah then maintain flight level two four zero",
+  "retry_transcript": "United Field Oakland Center maintain two five zero knots  then maintain flight level two four zero",
+  "whisper_duration_ms": 680.499,
+  "audio_duration_ms": 5320,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UAL58",
+  "command": "S250 TD240",
+  "stt_aircraft": {
+    "Southwest eight 57": {
+      "Callsign": "SWA857",
+      "LastAddressed": true,
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Carv": "CARVV",
+        "Sacramento": "KSMF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "RNAV Y Runway 17L": "RY7L",
+        "RNAV Y Runway 17R": "RY7R",
+        "RNAV Z Runway 17L": "RZ7L",
+        "RNAV Z Runway 17R": "RZ7R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Dirby": "DIRBE",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "I7R": {
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RY7L": {
+          "Dirby": "DIRBE",
+          "Jamim": "JAMIM",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "RY7R": {
+          "Amune": "AMUNE",
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RZ7L": {
+          "Juluk": "JULUK",
+          "Mukvy": "MUKVY",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Uwfur": "UWFUR",
+          "Uzizy": "UZIZY",
+          "Wenud": "WENUD",
+          "Woski": "WOSKI",
+          "Zimam": "ZIMAM",
+          "fikan": "FIKAN"
+        },
+        "RZ7R": {
+          "Jokuv": "JOKUV",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Waxis": "WAXIX",
+          "Zimam": "ZIMAM",
+          "Zolov": "ZOLOV",
+          "fikan": "FIKAN",
+          "wipeb": "WIPEB"
+        }
+      },
+      "STAR": "SLMMR5",
+      "Route": [
+        "CARVV",
+        "KSMF"
+      ],
+      "Altitude": 24000,
+      "Heading": 160,
+      "Speed": 350,
+      "AssignedAltitude": 30000,
+      "AssignedSpeed": 250,
+      "State": "arrival",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "United 58": {
+      "Callsign": "UAL58",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Carv": "CARVV",
+        "Pozur": "POZUR",
+        "Sacramento": "KSMF",
+        "Slammer": "SLMMR",
+        "Tenco": "TENCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "RNAV Y Runway 17L": "RY7L",
+        "RNAV Y Runway 17R": "RY7R",
+        "RNAV Z Runway 17L": "RZ7L",
+        "RNAV Z Runway 17R": "RZ7R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Dirby": "DIRBE",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "I7R": {
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RY7L": {
+          "Dirby": "DIRBE",
+          "Jamim": "JAMIM",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "RY7R": {
+          "Amune": "AMUNE",
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RZ7L": {
+          "Juluk": "JULUK",
+          "Mukvy": "MUKVY",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Uwfur": "UWFUR",
+          "Uzizy": "UZIZY",
+          "Wenud": "WENUD",
+          "Woski": "WOSKI",
+          "Zimam": "ZIMAM",
+          "fikan": "FIKAN"
+        },
+        "RZ7R": {
+          "Jokuv": "JOKUV",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Waxis": "WAXIX",
+          "Zimam": "ZIMAM",
+          "Zolov": "ZOLOV",
+          "fikan": "FIKAN",
+          "wipeb": "WIPEB"
+        }
+      },
+      "STAR": "SLMMR5",
+      "Route": [
+        "CARVV",
+        "SLMMR",
+        "POZUR",
+        "TENCO",
+        "KSMF"
+      ],
+      "Altitude": 31791,
+      "Heading": 287,
+      "Speed": 433,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"United Fifty Eight open center maintain two five zero knots  then descend and maintain flight level two four zero\"",
+    "[local-stt] tokens: [united fifty eight open center maintain two five zero knots then descend and maintain flight level two four zero]",
+    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
+    "[local-stt]   [5,10) \"maintain [speed] {speed_steps}\" -\u003e [S250] (evidence 12.40)",
+    "[local-stt]   [10,11) \"then|than\" -\u003e [] (evidence 2.05)",
+    "[local-stt]   [11,19) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [TD240] (evidence 21.20)",
+    "[local-stt] callsign UAL58 [0,3): evidence 8.45 (name 1.00, ident 1.00), instructions 33.35 [S250 TD240]",
+    "[local-stt] === DecodeTranscript END: \"UAL58 S250 TD240\" (time=19.7271ms) ==="
+  ],
+  "report": "2026-11-20/221426.707-883"
+}

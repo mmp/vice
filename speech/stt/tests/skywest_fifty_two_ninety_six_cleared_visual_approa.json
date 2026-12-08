@@ -1,0 +1,1442 @@
+{
+  "time": "2026-12-02T20:58:09.601742202Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "7NQE2UJ7JOLEMDCXA7FIEYX4I2",
+  "transcript": "skywest fifty two ninety six cleared visual approach runway two eight center caution wake turbulence following a heavy A350",
+  "retry_transcript": "skywest fifty two ninety six cleared visual approach runway two eight center caution turbulence following a heavy A350",
+  "whisper_duration_ms": 288.835,
+  "audio_duration_ms": 9160,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SKW5296",
+  "command": "CVA28C CWT",
+  "stt_aircraft": {
+    "American 91 heavy": {
+      "Callsign": "AAL91",
+      "AircraftType": "B789",
+      "Fixes": {
+        "Bamb": "BAMBB",
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Ernie": "ERNNY",
+        "Hazel": "HAZIL",
+        "Kurk": "KURKK",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Pappy": "PAPPI",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Tubes": "TUBEZ",
+        "Vogler": "VOGLR",
+        "Vulcan": "VULCN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "EGLL",
+      "STAR": "WYNDE3",
+      "Route": [
+        "ERNNY",
+        "PAPPI",
+        "TUBEZ",
+        "VULCN",
+        "KURKK",
+        "BAMBB",
+        "KORD"
+      ],
+      "Altitude": 6000,
+      "Heading": 200,
+      "Speed": 223,
+      "AssignedHeading": 200,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "Brickyard 34 55": {
+      "Callsign": "RPA3455",
+      "AircraftType": "E170",
+      "Fixes": {
+        "Bow": "BOOWW",
+        "Cermi": "CERMI",
+        "Chicago O'Hare": "KORD",
+        "Crico": "CRICO",
+        "Driscoll": "DRSCL",
+        "Jumbo": "JMBBO",
+        "Murrff": "MRRFF",
+        "Nichols": "NCHLS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27C",
+      "DepartureAirport": "KMDT",
+      "STAR": "WATSN4",
+      "Route": [
+        "NCHLS",
+        "CRICO",
+        "CERMI",
+        "BOOWW",
+        "MRRFF",
+        "JMBBO",
+        "DRSCL",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "NCHLS",
+          "Location": "N041.59.12.456,W087.18.05.778"
+        },
+        {
+          "Fix": "CRICO",
+          "Location": "N041.59.13.678,W087.22.18.409"
+        },
+        {
+          "Fix": "CERMI",
+          "Location": "N041.59.14.736,W087.26.31.040"
+        },
+        {
+          "Fix": "BOOWW",
+          "Location": "N041.59.15.656,W087.30.43.670"
+        },
+        {
+          "Fix": "MRRFF",
+          "Location": "N041.59.16.425,W087.34.56.273"
+        },
+        {
+          "Fix": "JMBBO",
+          "Location": "N041.59.17.015,W087.39.08.931"
+        },
+        {
+          "Fix": "DRSCL",
+          "Location": "N041.59.17.743,W087.47.07.908"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "NCHLS",
+            "Location": "N041.59.12.456,W087.18.05.778"
+          },
+          {
+            "Fix": "CRICO",
+            "Location": "N041.59.13.678,W087.22.18.409"
+          },
+          {
+            "Fix": "CERMI",
+            "Location": "N041.59.14.736,W087.26.31.040"
+          },
+          {
+            "Fix": "BOOWW",
+            "Location": "N041.59.15.656,W087.30.43.670"
+          },
+          {
+            "Fix": "MRRFF",
+            "Location": "N041.59.16.425,W087.34.56.273",
+            "IF": true
+          },
+          {
+            "Fix": "JMBBO",
+            "Location": "N041.59.17.015,W087.39.08.931"
+          },
+          {
+            "Fix": "DRSCL",
+            "Location": "N041.59.17.743,W087.47.07.908",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.59.15.395,W087.10.14.053",
+      "Altitude": 10000,
+      "Heading": 272,
+      "Speed": 261,
+      "AssignedSpeed": 280,
+      "State": "arrival",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1Z",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "Brickyard 35 21": {
+      "Callsign": "RPA3521",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Bonzo": "BONZO",
+        "Chicago O'Hare": "KORD",
+        "Harry": "HAREE",
+        "Sibly": "SIBLY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 27R",
+      "DepartureAirport": "KCID",
+      "STAR": "FYTTE7",
+      "Route": [
+        "HAREE",
+        "BONZO",
+        "SIBLY",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HAREE",
+          "Location": "N042.00.08.583,W087.34.55.367"
+        },
+        {
+          "Fix": "BONZO",
+          "Location": "N042.00.08.995,W087.39.08.437"
+        },
+        {
+          "Fix": "SIBLY",
+          "Location": "N042.00.09.915,W087.47.42.295"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "VINYY",
+            "Location": "N042.00.04.586,W087.18.04.872"
+          },
+          {
+            "Fix": "JOKKR",
+            "Location": "N042.00.05.836,W087.22.17.475"
+          },
+          {
+            "Fix": "IYLEK",
+            "Location": "N042.00.06.907,W087.26.30.078"
+          },
+          {
+            "Fix": "WELEV",
+            "Location": "N042.00.07.841,W087.30.42.709"
+          },
+          {
+            "Fix": "HAREE",
+            "Location": "N042.00.08.583,W087.34.55.367",
+            "IF": true
+          },
+          {
+            "Fix": "BONZO",
+            "Location": "N042.00.08.995,W087.39.08.437"
+          },
+          {
+            "Fix": "SIBLY",
+            "Location": "N042.00.09.915,W087.47.42.295",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.00.08.088,W087.31.52.994",
+      "Altitude": 4000,
+      "Heading": 272,
+      "Speed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "Brickyard 44 31": {
+      "Callsign": "RPA4431",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Tony": "TONIE",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KIAH",
+      "STAR": "BENKY6",
+      "Route": [
+        "TONIE",
+        "KORD"
+      ],
+      "Altitude": 7000,
+      "Heading": 93,
+      "Speed": 319,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "Envoy 35 zero four": {
+      "Callsign": "ENY3504",
+      "AircraftType": "E170",
+      "Fixes": {
+        "Bamb": "BAMBB",
+        "Bonzo": "BONZO",
+        "Chicago O'Hare": "KORD",
+        "Ernie": "ERNNY",
+        "Harry": "HAREE",
+        "Iylek": "IYLEK",
+        "Joker": "JOKKR",
+        "Kalamazoo/Battle Creek": "KAZO",
+        "Kurk": "KURKK",
+        "Pappy": "PAPPI",
+        "Sibly": "SIBLY",
+        "Tubes": "TUBEZ",
+        "Vinnie": "VINYY",
+        "Vogler": "VOGLR",
+        "Vulcan": "VULCN",
+        "Welev": "WELEV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KAZO",
+      "STAR": "WYNDE3",
+      "Route": [
+        "ERNNY",
+        "PAPPI",
+        "TUBEZ",
+        "VULCN",
+        "KURKK",
+        "BAMBB",
+        "KORD"
+      ],
+      "Altitude": 6000,
+      "Heading": 180,
+      "Speed": 266,
+      "AssignedHeading": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "SkyWest 49 zero five": {
+      "Callsign": "SKW4905",
+      "LastAddressed": true,
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Bonzo": "BONZO",
+        "Chicago O'Hare": "KORD",
+        "Dane County Regional Truax": "KMSN",
+        "Harry": "HAREE",
+        "Himgo": "HIMGO",
+        "Iylek": "IYLEK",
+        "Joker": "JOKKR",
+        "Sibly": "SIBLY",
+        "Vinnie": "VINYY",
+        "Vogler": "VOGLR",
+        "Welev": "WELEV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KMSN",
+      "STAR": "FYTTE7",
+      "Route": [
+        "HIMGO",
+        "KORD"
+      ],
+      "Altitude": 7000,
+      "Heading": 94,
+      "Speed": 283,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "SkyWest 52 96": {
+      "Callsign": "SKW5296",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Hazel": "HAZIL",
+        "Meemaw": "MEMAW",
+        "Ruzko": "RZUKO",
+        "Seika": "SEIKA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KTUL",
+      "STAR": "BENKY6",
+      "Route": [
+        "MEMAW",
+        "RZUKO",
+        "HAZIL",
+        "SEIKA",
+        "KORD"
+      ],
+      "Altitude": 5000,
+      "Heading": 271,
+      "Speed": 140,
+      "AssignedSpeed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "SkyWest 58 69": {
+      "Callsign": "SKW5869",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Jorjo": "JORJO",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Monks": "MONKZ",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Tony": "TONIE",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KCOU",
+      "STAR": "BENKY6",
+      "Route": [
+        "JORJO",
+        "MONKZ",
+        "TONIE",
+        "KORD"
+      ],
+      "Altitude": 7000,
+      "Heading": 90,
+      "Speed": 318,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "United 11 96": {
+      "Callsign": "UAL1196",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "MMUN",
+      "STAR": "BENKY6",
+      "Route": [
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.53.58.165,W087.25.27.896",
+      "Altitude": 5000,
+      "Heading": 29,
+      "Speed": 240,
+      "AssignedHeading": 360,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "United 15 83": {
+      "Callsign": "UAL1583",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Bonzo": "BONZO",
+        "Chicago O'Hare": "KORD",
+        "Harry": "HAREE",
+        "Himgo": "HIMGO",
+        "Iylek": "IYLEK",
+        "Joker": "JOKKR",
+        "Sibly": "SIBLY",
+        "Vinnie": "VINYY",
+        "Vogler": "VOGLR",
+        "Vulcan": "VULCN",
+        "Welev": "WELEV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KLAS",
+      "STAR": "FYTTE7",
+      "Route": [
+        "VULCN",
+        "HIMGO",
+        "KORD"
+      ],
+      "Altitude": 7000,
+      "Heading": 93,
+      "Speed": 317,
+      "State": "arrival",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "United 18 68": {
+      "Callsign": "UAL1868",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bonzo": "BONZO",
+        "Chicago O'Hare": "KORD",
+        "Harry": "HAREE",
+        "Himgo": "HIMGO",
+        "Iylek": "IYLEK",
+        "Joker": "JOKKR",
+        "Kurk": "KURKK",
+        "Sibly": "SIBLY",
+        "Soolu": "SOOLU",
+        "Vinnie": "VINYY",
+        "Vogler": "VOGLR",
+        "Vulcan": "VULCN",
+        "Welev": "WELEV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "CYVR",
+      "STAR": "FYTTE7",
+      "Route": [
+        "SOOLU",
+        "KURKK",
+        "VULCN",
+        "HIMGO",
+        "KORD"
+      ],
+      "Altitude": 10383,
+      "Heading": 141,
+      "Speed": 321,
+      "State": "arrival",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "United 26 52": {
+      "Callsign": "UAL2652",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Bonzo": "BONZO",
+        "Chicago O'Hare": "KORD",
+        "Harry": "HAREE",
+        "Iylek": "IYLEK",
+        "Sibly": "SIBLY",
+        "Welev": "WELEV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KJAC",
+      "STAR": "FYTTE7",
+      "Route": [
+        "IYLEK",
+        "WELEV",
+        "HAREE",
+        "BONZO",
+        "SIBLY",
+        "KORD"
+      ],
+      "Altitude": 4000,
+      "Heading": 282,
+      "Speed": 223,
+      "State": "arrival",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "United niner 59 heavy": {
+      "Callsign": "UAL959",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "EGLL",
+      "STAR": "WYNDE3",
+      "Route": [
+        "LNDUH",
+        "SNTOE",
+        "KOENN",
+        "MEMAW",
+        "RZUKO",
+        "HAZIL",
+        "SEIKA",
+        "KORD"
+      ],
+      "Altitude": 6000,
+      "Heading": 270,
+      "Speed": 139,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "United two 91": {
+      "Callsign": "UAL291",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Bow": "BOOWW",
+        "Cermi": "CERMI",
+        "Chicago O'Hare": "KORD",
+        "Crico": "CRICO",
+        "Driscoll": "DRSCL",
+        "Jumbo": "JMBBO",
+        "Murrff": "MRRFF",
+        "Nichols": "NCHLS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27C",
+      "DepartureAirport": "KMCO",
+      "STAR": "WATSN4",
+      "Route": [
+        "NCHLS",
+        "CRICO",
+        "CERMI",
+        "BOOWW",
+        "MRRFF",
+        "JMBBO",
+        "DRSCL",
+        "KORD"
+      ],
+      "Altitude": 10081,
+      "Heading": 273,
+      "Speed": 264,
+      "State": "arrival",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1Z",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"SkyWest 52 96 cleared visual approach runway two eight center cross-mark turbulence falling heavy eighty three fifty\"",
+    "[local-stt] tokens: [skywest 52 96 cleared visual approach runway two eight center cross mark turbulence falling heavy eighty three fifty]",
+    "[local-stt]   [3,10) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA28C] (evidence 16.15)",
+    "[local-stt]   [13,18) \"follow|following [a|the] {aircraft_type}\" -\u003e [] (evidence 5.63)",
+    "[local-stt] callsign SKW5296 [0,3): evidence 12.50 (name 1.00, ident 1.00), instructions 18.78 [CVA28C]",
+    "[local-stt] === DecodeTranscript END: \"SKW5296 CVA28C\" (time=13.6593ms) ==="
+  ],
+  "report": "2026-12-02/205809.601-11946"
+}

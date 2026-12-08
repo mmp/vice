@@ -1,0 +1,551 @@
+{
+  "time": "2026-12-03T20:08:53.423381824Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "RPP4G7UXF7OC3IRW2BHLTUUYDA",
+  "transcript": "emirates five five one two no traffic observed between you and the airport radar services terminated squawk vfr contact seva county tower",
+  "retry_transcript": "emirates five five one two no traffic observed between you and the airport radar services terminated squawk vfr contact seva county tower",
+  "whisper_duration_ms": 556.313,
+  "audio_duration_ms": 8904,
+  "processor": "GPU: NVIDIA GeForce RTX 3090 (24322MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N85112",
+  "command": "RST TO",
+  "stt_aircraft": {
+    "Bigstripe eight 52": {
+      "Callsign": "JSX852",
+      "AircraftType": "E145",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "BRIDGEPORT": "BDR",
+        "Bouno": "BOUNO",
+        "DEER PARK": "DPK",
+        "Eileen": "EILEN",
+        "Gweny": "GWENY",
+        "Rhymes": "RYMES",
+        "Sound": "SOUND",
+        "Westchester": "KHPN",
+        "Westo": "WESTO",
+        "White Plains": "KHPN",
+        "Zahn": "ZAHNN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KFXE",
+      "STAR": "BOUNO5",
+      "Route": [
+        "BOUNO",
+        "DPK",
+        "SOUND",
+        "GWENY",
+        "ZAHNN",
+        "EILEN",
+        "WESTO",
+        "BDR",
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BOUNO",
+          "Location": "N040.21.55.544,W073.27.25.367"
+        },
+        {
+          "Fix": "DPK",
+          "Location": "N040.47.30.361,W073.18.13.249"
+        },
+        {
+          "Fix": "SOUND",
+          "Location": "N040.51.51.657,W073.09.22.500"
+        },
+        {
+          "Fix": "GWENY",
+          "Location": "N040.55.39.637,W073.01.37.393"
+        },
+        {
+          "Fix": "ZAHNN",
+          "Location": "N041.01.36.363,W072.49.25.649"
+        },
+        {
+          "Fix": "EILEN",
+          "Location": "N041.09.24.710,W072.51.26.306"
+        },
+        {
+          "Fix": "WESTO",
+          "Location": "N041.09.28.872,W072.56.00.443"
+        },
+        {
+          "Fix": "BDR",
+          "Location": "N041.09.38.540,W073.07.28.159"
+        },
+        {
+          "Fix": "ALIXX",
+          "Location": "N041.10.52.848,W073.23.34.874"
+        },
+        {
+          "Fix": "RYMES",
+          "Location": "N041.11.30.010,W073.31.50.742"
+        },
+        {
+          "Fix": "KHPN",
+          "Location": "N041.04.01.026,W073.42.27.235"
+        }
+      ],
+      "Position": "N040.20.50.312,W073.28.35.789",
+      "Altitude": 17000,
+      "Heading": 42,
+      "Speed": 333,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "3O",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "Moxy eight 30": {
+      "Callsign": "MXY830",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Elvis": "ELLVS",
+        "Gump": "GUUMP",
+        "HARTFORD": "HFD",
+        "Keyed": "KEYED",
+        "Lil Kim": "LILKM",
+        "New Haven": "KHVN",
+        "Soars": "SOARS",
+        "Sorry": "SORRY",
+        "Tweed": "KHVN",
+        "Yernu": "YERNU"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 20": "R20"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two zero": "20",
+        "visual runway two zero": "20",
+        "visual two zero": "20"
+      },
+      "ApproachFixes": {
+        "R20": {
+          "Elvis": "ELLVS",
+          "Gump": "GUUMP",
+          "HARTFORD": "HFD",
+          "Soars": "SOARS",
+          "Sorry": "SORRY",
+          "Yernu": "YERNU"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 20",
+      "DepartureAirport": "KMCO",
+      "STAR": "SARDI1",
+      "Route": [
+        "KEYED",
+        "LILKM",
+        "KHVN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEYED",
+          "Location": "N041.00.51.443,W072.41.31.836"
+        },
+        {
+          "Fix": "LILKM",
+          "Location": "N041.04.55.655,W072.53.28.172"
+        },
+        {
+          "Fix": "KHVN",
+          "Location": "N041.15.49.411,W072.53.15.812"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "HFD",
+            "Location": "N041.38.27.980,W072.32.50.700",
+            "IAF": true
+          },
+          {
+            "Fix": "GUUMP",
+            "Location": "N041.26.20.809,W072.52.33.186",
+            "IF": true
+          },
+          {
+            "Fix": "ELLVS",
+            "Location": "N041.20.40.370,W072.52.56.229",
+            "FAF": true
+          },
+          {
+            "Fix": "YERNU",
+            "Location": "N041.18.34.549,W072.53.04.689"
+          }
+        ],
+        [
+          {
+            "Fix": "SOARS",
+            "Location": "N041.30.42.063,W073.16.17.783"
+          },
+          {
+            "Fix": "SORRY",
+            "Location": "N041.28.43.095,W073.01.02.677",
+            "IAF": true
+          },
+          {
+            "Fix": "GUUMP",
+            "Location": "N041.26.20.809,W072.52.33.186",
+            "IF": true
+          },
+          {
+            "Fix": "ELLVS",
+            "Location": "N041.20.40.370,W072.52.56.229",
+            "FAF": true
+          },
+          {
+            "Fix": "YERNU",
+            "Location": "N041.18.34.549,W072.53.04.689"
+          }
+        ]
+      ],
+      "Position": "N040.45.52.583,W072.41.29.089",
+      "Altitude": 7000,
+      "Heading": 6,
+      "Speed": 270,
+      "State": "arrival",
+      "ControllerFrequency": "3H",
+      "TrackingController": "3H"
+    },
+    "cessna one seventy-two one one two": {
+      "Callsign": "N85112/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Blairstown Airport": "1N7",
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24": "I24",
+        "RNAV Runway 24": "R24"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two four": "24",
+        "visual runway two four": "24",
+        "visual two four": "24"
+      },
+      "ApproachFixes": {
+        "I24": {
+          "Matty": "MATTY",
+          "Orcha": "ORCHA",
+          "spree": "SPREE"
+        },
+        "R24": {
+          "Cream": "CREAM",
+          "Hagik": "HAGIK",
+          "Matty": "MATTY",
+          "Orcha": "ORCHA",
+          "Sibni": "CIBNI"
+        }
+      },
+      "DepartureAirport": "1N7",
+      "Altitude": 1557,
+      "Heading": 150,
+      "Speed": 117,
+      "State": "arrival",
+      "ControllerFrequency": "3H",
+      "TrackingController": "3H",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "1",
+        "19",
+        "15",
+        "33"
+      ]
+    },
+    "gulfstream G five hundred five charlie brahvo": {
+      "Callsign": "N975CB/T",
+      "AircraftType": "GA5C",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "BRIDGEPORT": "BDR",
+        "Rhymes": "RYMES",
+        "Westchester": "KHPN",
+        "White Plains": "KHPN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KPNE",
+      "STAR": "BOUNO5",
+      "Route": [
+        "BDR",
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 5561,
+      "Heading": 282,
+      "Speed": 245,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "1X",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "november eight five one one two": {
+      "Callsign": "N85112",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Blairstown Airport": "1N7",
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24": "I24",
+        "RNAV Runway 24": "R24"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two four": "24",
+        "visual runway two four": "24",
+        "visual two four": "24"
+      },
+      "ApproachFixes": {
+        "I24": {
+          "Matty": "MATTY",
+          "Orcha": "ORCHA",
+          "spree": "SPREE"
+        },
+        "R24": {
+          "Cream": "CREAM",
+          "Hagik": "HAGIK",
+          "Matty": "MATTY",
+          "Orcha": "ORCHA",
+          "Sibni": "CIBNI"
+        }
+      },
+      "DepartureAirport": "1N7",
+      "Altitude": 1557,
+      "Heading": 150,
+      "Speed": 117,
+      "State": "arrival",
+      "ControllerFrequency": "3H",
+      "TrackingController": "3H",
+      "LAHSORunways": [
+        "1",
+        "19",
+        "15",
+        "33"
+      ]
+    },
+    "november niner seven five charlie brahvo": {
+      "Callsign": "N975CB",
+      "AircraftType": "GA5C",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "BRIDGEPORT": "BDR",
+        "Rhymes": "RYMES",
+        "Westchester": "KHPN",
+        "White Plains": "KHPN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KPNE",
+      "STAR": "BOUNO5",
+      "Route": [
+        "BDR",
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 5561,
+      "Heading": 282,
+      "Speed": 245,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "1X",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "skyhawk one one two": {
+      "Callsign": "N85112/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Blairstown Airport": "1N7",
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24": "I24",
+        "RNAV Runway 24": "R24"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two four": "24",
+        "visual runway two four": "24",
+        "visual two four": "24"
+      },
+      "ApproachFixes": {
+        "I24": {
+          "Matty": "MATTY",
+          "Orcha": "ORCHA",
+          "spree": "SPREE"
+        },
+        "R24": {
+          "Cream": "CREAM",
+          "Hagik": "HAGIK",
+          "Matty": "MATTY",
+          "Orcha": "ORCHA",
+          "Sibni": "CIBNI"
+        }
+      },
+      "DepartureAirport": "1N7",
+      "Altitude": 1557,
+      "Heading": 150,
+      "Speed": 117,
+      "State": "arrival",
+      "ControllerFrequency": "3H",
+      "TrackingController": "3H",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "1",
+        "19",
+        "15",
+        "33"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November eight five five one two no traffic observed between you and the airport radar services terminated squawk VFR contact selva county tower\"",
+    "[local-stt] tokens: [november eight five five one two no traffic observed between you and the airport radar services terminated squawk vfr contact selva county tower]",
+    "[local-stt]   [14,17) \"radar services terminated\" -\u003e [RST] (evidence 13.35)",
+    "[local-stt]   [17,19) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
+    "[local-stt]   [19,23) \"contact {any_word} tower [{frequency}]\" -\u003e [TO] (evidence 5.95)",
+    "[local-stt] callsign N85112 [0,6): evidence 11.98 (name 1.00, ident 0.83), instructions 20.50 [RST TO]",
+    "[local-stt]   [14,17) \"radar services terminated\" -\u003e [RST] (evidence 13.35)",
+    "[local-stt]   [17,19) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
+    "[local-stt]   [19,23) \"contact {any_word} tower [{frequency}]\" -\u003e [TO] (evidence 5.95)",
+    "[local-stt] callsign N85112 [0,5): evidence 9.85 (name 1.00, ident 0.67), instructions 20.50 [RST TO]",
+    "[local-stt] === DecodeTranscript END: \"N85112 RST TO\" (time=27.98ms) ==="
+  ],
+  "report": "2026-12-03/200853.423-15620"
+}

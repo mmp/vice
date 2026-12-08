@@ -1,0 +1,208 @@
+{
+  "time": "2026-12-01T04:50:40.066347961Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "UPQ27ZEO6NLE7XC3LZ3UEJQCO6",
+  "transcript": "convoy eighty seventy five Providence Approach expect ias runway two three providence altimeter two nine nine one",
+  "retry_transcript": "convoy eighty seventy five providence approach expect ias runway two three providence altimeter two nine nine one",
+  "whisper_duration_ms": 829.889,
+  "audio_duration_ms": 9544,
+  "processor": "GPU: Apple M2, 8 CPU / 8 GPU cores, 8GB",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "ENY8075",
+  "command": "EI23",
+  "stt_aircraft": {
+    "Commute Air 55 60": {
+      "Callsign": "UCA5560",
+      "LastAddressed": true,
+      "AircraftType": "E145",
+      "Fixes": {
+        "Cuska": "CUSKA",
+        "Mink": "MINNK",
+        "Providence": "KPVD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23",
+      "DepartureAirport": "KEWR",
+      "STAR": "JORDN2",
+      "Route": [
+        "MINNK",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MINNK",
+          "Location": "N041.21.40.657,W071.25.27.182"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CUSKA",
+            "Location": "N041.48.37.556,W071.21.13.452",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.03.56.398,W071.53.49.595",
+      "Altitude": 9580,
+      "Heading": 66,
+      "Speed": 324,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    },
+    "Delta 12": {
+      "Callsign": "DAL12",
+      "AircraftType": "BCS1",
+      "Fixes": {
+        "HAMPTON": "HTO",
+        "Jordan": "JORDN",
+        "Mink": "MINNK",
+        "Providence": "KPVD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "DepartureAirport": "KATL",
+      "STAR": "JORDN2",
+      "Route": [
+        "HTO",
+        "JORDN",
+        "MINNK",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HTO",
+          "Location": "N040.55.08.395,W072.19.00.133"
+        },
+        {
+          "Fix": "JORDN",
+          "Location": "N041.03.16.916,W071.54.52.657"
+        },
+        {
+          "Fix": "MINNK",
+          "Location": "N041.21.40.657,W071.25.27.182"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "Position": "N040.53.25.329,W072.24.18.792",
+      "Altitude": 17298,
+      "Heading": 83,
+      "Speed": 424,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    },
+    "Envoy 80 75": {
+      "Callsign": "ENY8075",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "NORWICH": "ORW",
+        "Providence": "KPVD",
+        "Saugy": "SAUGY",
+        "Wiper": "WIPOR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "DepartureAirport": "KORD",
+      "STAR": "WIPOR4",
+      "Route": [
+        "WIPOR",
+        "ORW",
+        "SAUGY",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WIPOR",
+          "Location": "N041.39.23.076,W072.10.37.673"
+        },
+        {
+          "Fix": "ORW",
+          "Location": "N041.33.23.041,W071.59.57.665"
+        },
+        {
+          "Fix": "SAUGY",
+          "Location": "N041.29.22.028,W071.48.01.961"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "Position": "N041.48.02.331,W072.26.04.974",
+      "Altitude": 16459,
+      "Heading": 147,
+      "Speed": 372,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Envoy eighty seventy five Providence approach expect isle is turn right two three Providence altimeter two nine nine one\"",
+    "[local-stt] tokens: [envoy eighty seventy five providence approach expect isle is turn right two three providence altimeter two nine nine one]",
+    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [6,7) \"expect [vectors] [for] [to] [the]\" -\u003e [SAYAGAIN/APPROACH] (evidence 2.35)",
+    "[local-stt]   [9,13) \"[turn] [to] right [turn] {heading}\" -\u003e [R230] (evidence 7.50)",
+    "[local-stt]   [14,19) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.20)",
+    "[local-stt] callsign ENY8075 [0,4): evidence 10.60 (name 1.00, ident 1.00), instructions 20.15 [SAYAGAIN/APPROACH R230]",
+    "[local-stt] === DecodeTranscript END: \"ENY8075 SAYAGAIN/APPROACH R230\" (time=17.62025ms) ==="
+  ],
+  "report": "2026-12-01/045040.066-6440"
+}

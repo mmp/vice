@@ -1,0 +1,471 @@
+{
+  "time": "2026-11-29T16:16:30.60772085Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "JCOPNIKWSU6M2L3GJ5ZUI4D7CT",
+  "transcript": "november four four four lima juliett say your speed",
+  "retry_transcript": "november four four four lima juliett say airspeed",
+  "whisper_duration_ms": 432.978,
+  "audio_duration_ms": 2504,
+  "processor": "GPU: NVIDIA GeForce RTX 3090 (24322MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N444LJ",
+  "command": "SS",
+  "stt_aircraft": {
+    "Southwest 46 91": {
+      "Callsign": "SWA4691",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Islip": "KISP",
+        "Keyed": "KEYED",
+        "Lil Kim": "LILKM",
+        "MacArthur": "KISP",
+        "Riced": "RICED",
+        "Sardi": "SARDI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five right": "15R",
+        "visual one five right": "15R",
+        "visual runway one five right": "15R"
+      },
+      "ApproachFixes": {
+        "R5R": {
+          "CALVERTON": "CCC",
+          "Formu": "FORMU",
+          "Wenga": "WENGA",
+          "Zivux": "ZIVUX"
+        }
+      },
+      "DepartureAirport": "KBWI",
+      "STAR": "SARDI1",
+      "Route": [
+        "SARDI",
+        "RICED",
+        "KEYED",
+        "LILKM",
+        "KISP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SARDI",
+          "Location": "N040.31.26.613,W072.47.55.863"
+        },
+        {
+          "Fix": "RICED",
+          "Location": "N040.36.43.088,W072.41.31.864"
+        },
+        {
+          "Fix": "KEYED",
+          "Location": "N041.00.51.443,W072.41.31.836"
+        },
+        {
+          "Fix": "LILKM",
+          "Location": "N041.04.55.655,W072.53.28.172"
+        },
+        {
+          "Fix": "KISP",
+          "Location": "N040.47.46.085,W073.06.02.384"
+        }
+      ],
+      "Position": "N040.51.14.894,W073.03.22.972",
+      "Altitude": 2713,
+      "Heading": 330,
+      "Speed": 219,
+      "AssignedAltitude": 2000,
+      "AssignedHeading": 330,
+      "State": "arrival",
+      "ControllerFrequency": "3H",
+      "TrackingController": "3H",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "cessna three ten four lima juliet": {
+      "Callsign": "N444LJ/T",
+      "AircraftType": "C310",
+      "Fixes": {
+        "CALVERTON": "CCC",
+        "Islip": "KISP",
+        "MacArthur": "KISP",
+        "Quonset": "KOQU"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five right": "15R",
+        "visual one five right": "15R",
+        "visual runway one five right": "15R"
+      },
+      "ApproachFixes": {
+        "R5R": {
+          "CALVERTON": "CCC",
+          "Formu": "FORMU",
+          "Wenga": "WENGA",
+          "Zivux": "ZIVUX"
+        }
+      },
+      "DepartureAirport": "KOQU",
+      "STAR": "NELIE4",
+      "Route": [
+        "CCC",
+        "KISP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CCC",
+          "Location": "N040.55.46.627,W072.47.55.891"
+        },
+        {
+          "Fix": "KISP",
+          "Location": "N040.47.46.085,W073.06.02.384"
+        }
+      ],
+      "Position": "N041.05.40.658,W072.44.30.034",
+      "Altitude": 4000,
+      "Heading": 270,
+      "Speed": 192,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 270,
+      "State": "arrival",
+      "ControllerFrequency": "3B",
+      "TrackingController": "3B",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "embraer phenom one hundred eight brahvo charlie": {
+      "Callsign": "N988BC/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "Rhymes": "RYMES",
+        "Westchester": "KHPN",
+        "White Plains": "KHPN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KHEF",
+      "STAR": "BOUNO5",
+      "Route": [
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 5056,
+      "Heading": 288,
+      "Speed": 273,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "1V",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "november four four four lima juliet": {
+      "Callsign": "N444LJ",
+      "LastAddressed": true,
+      "AircraftType": "C310",
+      "Fixes": {
+        "CALVERTON": "CCC",
+        "Islip": "KISP",
+        "MacArthur": "KISP",
+        "Quonset": "KOQU"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five right": "15R",
+        "visual one five right": "15R",
+        "visual runway one five right": "15R"
+      },
+      "ApproachFixes": {
+        "R5R": {
+          "CALVERTON": "CCC",
+          "Formu": "FORMU",
+          "Wenga": "WENGA",
+          "Zivux": "ZIVUX"
+        }
+      },
+      "DepartureAirport": "KOQU",
+      "STAR": "NELIE4",
+      "Route": [
+        "CCC",
+        "KISP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CCC",
+          "Location": "N040.55.46.627,W072.47.55.891"
+        },
+        {
+          "Fix": "KISP",
+          "Location": "N040.47.46.085,W073.06.02.384"
+        }
+      ],
+      "Position": "N041.05.40.658,W072.44.30.034",
+      "Altitude": 4000,
+      "Heading": 270,
+      "Speed": 192,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 270,
+      "State": "arrival",
+      "ControllerFrequency": "3B",
+      "TrackingController": "3B",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "november niner eight eight brahvo charlie": {
+      "Callsign": "N988BC",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "Rhymes": "RYMES",
+        "Westchester": "KHPN",
+        "White Plains": "KHPN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KHEF",
+      "STAR": "BOUNO5",
+      "Route": [
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 5056,
+      "Heading": 288,
+      "Speed": 273,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "1V",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "phenom one hundred eight brahvo charlie": {
+      "Callsign": "N988BC/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "Rhymes": "RYMES",
+        "Westchester": "KHPN",
+        "White Plains": "KHPN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KHEF",
+      "STAR": "BOUNO5",
+      "Route": [
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 5056,
+      "Heading": 288,
+      "Speed": 273,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "1V",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "twin cessna four lima juliet": {
+      "Callsign": "N444LJ/T",
+      "AircraftType": "C310",
+      "Fixes": {
+        "CALVERTON": "CCC",
+        "Islip": "KISP",
+        "MacArthur": "KISP",
+        "Quonset": "KOQU"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five right": "15R",
+        "visual one five right": "15R",
+        "visual runway one five right": "15R"
+      },
+      "ApproachFixes": {
+        "R5R": {
+          "CALVERTON": "CCC",
+          "Formu": "FORMU",
+          "Wenga": "WENGA",
+          "Zivux": "ZIVUX"
+        }
+      },
+      "DepartureAirport": "KOQU",
+      "STAR": "NELIE4",
+      "Route": [
+        "CCC",
+        "KISP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CCC",
+          "Location": "N040.55.46.627,W072.47.55.891"
+        },
+        {
+          "Fix": "KISP",
+          "Location": "N040.47.46.085,W073.06.02.384"
+        }
+      ],
+      "Position": "N041.05.40.658,W072.44.30.034",
+      "Altitude": 4000,
+      "Heading": 270,
+      "Speed": 192,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 270,
+      "State": "arrival",
+      "ControllerFrequency": "3B",
+      "TrackingController": "3B",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November four four four lima juliett say air speed\"",
+    "[local-stt] tokens: [november four four four lima juliett say air speed]",
+    "[local-stt]   [6,9) \"say speed|airspeed\" -\u003e [SS] (evidence 4.40)",
+    "[local-stt] callsign N444LJ [0,6): evidence 17.40 (name 1.00, ident 1.00), instructions 2.40 [SS]",
+    "[local-stt] === DecodeTranscript END: \"N444LJ SS\" (time=3.3193ms) ==="
+  ],
+  "report": "2026-11-29/161630.607-1070"
+}

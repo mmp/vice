@@ -1,0 +1,529 @@
+{
+  "time": "2026-12-02T04:16:37.664979863Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ALOKF5RQSRARGP3WYGFJWMPNTL",
+  "transcript": "deber fifty three twelve departure radar contact climb and maintain six thousand fly runway heading",
+  "retry_transcript": "november fifty three twelve departure radar contact climb and maintain six thousand fly runway heading",
+  "whisper_duration_ms": 265.963,
+  "audio_duration_ms": 5448,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EDV5312",
+  "command": "C60 HRWY",
+  "reason": "TODO: we need to add a command for fly runway heading",
+  "stt_aircraft": {
+    "Delta 15 94": {
+      "Callsign": "DAL1594",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Bang": "BANNG",
+        "Hartsfield": "KATL",
+        "Luck": "LUCKK",
+        "honey": "HONID"
+      },
+      "DepartureAirport": "KATL",
+      "SID": "BANNG3",
+      "Route": [
+        "BANNG",
+        "LUCKK",
+        "HONID",
+        "KTPA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BANNG",
+          "Location": "N032.57.40.487,W084.25.16.964"
+        },
+        {
+          "Fix": "LUCKK",
+          "Location": "N032.18.01.246,W084.24.29.311"
+        },
+        {
+          "Fix": "HONID",
+          "Location": "N031.38.50.310,W084.23.42.592"
+        },
+        {
+          "Fix": "KTPA",
+          "Location": "N027.58.31.690,W082.31.59.696"
+        }
+      ],
+      "Position": "N033.27.32.618,W084.13.53.175",
+      "Altitude": 8187,
+      "Heading": 201,
+      "Speed": 290,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "C43"
+    },
+    "Delta 20 86": {
+      "Callsign": "DAL2086",
+      "AircraftType": "B712",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Hartsfield": "KATL",
+        "Hoyt": "HOYYT",
+        "Jace": "JAACE",
+        "Leader": "LEDRR",
+        "Pencil": "PENCL",
+        "Ronnie": "RONII"
+      },
+      "DepartureAirport": "KATL",
+      "SID": "PENCL2",
+      "Route": [
+        "RONII",
+        "HOYYT",
+        "PENCL",
+        "LEDRR",
+        "JAACE",
+        "BNA",
+        "LAJUG",
+        "KDSM"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RONII",
+          "Location": "N033.41.05.524,W084.10.44.732"
+        },
+        {
+          "Fix": "HOYYT",
+          "Location": "N033.50.54.528,W084.10.45.034"
+        },
+        {
+          "Fix": "PENCL",
+          "Location": "N034.15.19.390,W084.42.47.916"
+        },
+        {
+          "Fix": "LEDRR",
+          "Location": "N035.06.53.580,W085.04.47.347"
+        },
+        {
+          "Fix": "JAACE",
+          "Location": "N035.32.46.621,W085.44.55.166"
+        },
+        {
+          "Fix": "BNA",
+          "Location": "N036.08.13.066,W086.41.05.194"
+        },
+        {
+          "Fix": "LAJUG",
+          "Location": "N036.36.43.514,W087.18.57.359"
+        },
+        {
+          "Fix": "KDSM",
+          "Location": "N041.32.02.291,W093.39.47.054"
+        }
+      ],
+      "Position": "N033.40.16.085,W084.14.52.886",
+      "Altitude": 4795,
+      "Heading": 82,
+      "Speed": 266,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "Delta 27 71": {
+      "Callsign": "DAL2771",
+      "AircraftType": "B712",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Cobb": "COBBB",
+        "Cotton": "CUTTN",
+        "Hanko": "HANKO",
+        "Hartsfield": "KATL"
+      },
+      "DepartureAirport": "KATL",
+      "SID": "CUTTN2",
+      "Route": [
+        "COBBB",
+        "CUTTN",
+        "HANKO",
+        "MEM",
+        "KXNA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COBBB",
+          "Location": "N033.48.53.349,W084.31.32.230"
+        },
+        {
+          "Fix": "CUTTN",
+          "Location": "N033.49.07.151,W085.12.06.416"
+        },
+        {
+          "Fix": "HANKO",
+          "Location": "N033.50.18.081,W085.38.54.704"
+        },
+        {
+          "Fix": "MEM",
+          "Location": "N035.00.54.382,W089.58.59.520"
+        },
+        {
+          "Fix": "KXNA",
+          "Location": "N036.16.53.694,W094.18.27.971"
+        }
+      ],
+      "Position": "N033.48.51.770,W084.23.22.926",
+      "Altitude": 6000,
+      "Heading": 274,
+      "Speed": 284,
+      "AssignedSpeed": 250,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "Delta 27 80": {
+      "Callsign": "DAL2780",
+      "AircraftType": "B712",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Hartsfield": "KATL",
+        "Stinga": "STNGA"
+      },
+      "DepartureAirport": "KATL",
+      "SID": "KAJIN2",
+      "Route": [
+        "STNGA",
+        "MLU",
+        "KDAL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "STNGA",
+          "Location": "N033.07.03.468,W087.27.12.678"
+        },
+        {
+          "Fix": "MLU",
+          "Location": "N032.31.00.768,W092.02.09.638"
+        },
+        {
+          "Fix": "KDAL",
+          "Location": "N032.50.45.396,W096.51.03.153"
+        }
+      ],
+      "Position": "N033.32.46.841,W085.14.28.551",
+      "Altitude": 14000,
+      "Heading": 262,
+      "Speed": 370,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "C43"
+    },
+    "Delta 29 28": {
+      "Callsign": "DAL2928",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Beefout": "BFOUT",
+        "Hartsfield": "KATL",
+        "Irwin": "ERWIN",
+        "Jack": "JACCC",
+        "Kellen": "KELLN",
+        "Lydas": "LIDAS",
+        "Shut": "SHUTT"
+      },
+      "DepartureAirport": "KATL",
+      "SID": "JACCC2",
+      "Route": [
+        "LIDAS",
+        "ERWIN",
+        "JACCC",
+        "SHUTT",
+        "BFOUT",
+        "KELLN",
+        "GLOVR",
+        "KBWI"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LIDAS",
+          "Location": "N033.38.01.091,W084.16.09.131"
+        },
+        {
+          "Fix": "ERWIN",
+          "Location": "N033.38.03.000,W084.06.01.999"
+        },
+        {
+          "Fix": "JACCC",
+          "Location": "N033.45.38.356,W083.38.59.566"
+        },
+        {
+          "Fix": "SHUTT",
+          "Location": "N034.07.33.378,W082.57.48.630"
+        },
+        {
+          "Fix": "BFOUT",
+          "Location": "N034.26.42.328,W082.20.54.830"
+        },
+        {
+          "Fix": "KELLN",
+          "Location": "N034.31.33.218,W082.10.16.909"
+        },
+        {
+          "Fix": "GLOVR",
+          "Location": "N035.30.24.403,W080.14.51.210"
+        },
+        {
+          "Fix": "KBWI",
+          "Location": "N039.10.32.620,W076.40.08.367"
+        }
+      ],
+      "Position": "N033.38.01.462,W084.16.49.231",
+      "Altitude": 4728,
+      "Heading": 96,
+      "Speed": 220,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "C43"
+    },
+    "Delta 29 zero eight": {
+      "Callsign": "DAL2908",
+      "LastAddressed": true,
+      "AircraftType": "B739",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Hartsfield": "KATL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10": "I10",
+        "ILS Runway 8L": "I8L",
+        "ILS Runway 9R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway niner right": "9R",
+        "visual approach runway one zero": "10",
+        "visual eight left": "8L",
+        "visual niner right": "9R",
+        "visual one zero": "10",
+        "visual runway eight left": "8L",
+        "visual runway niner right": "9R",
+        "visual runway one zero": "10"
+      },
+      "ApproachFixes": {
+        "I10": {
+          "City": "CTEEE",
+          "Dewhy": "DEWHY",
+          "Yinz": "YINNZ",
+          "Zman": "ZMANN"
+        },
+        "I8L": {
+          "Bazaar": "BAZAR",
+          "Jaaj": "JAAJJ",
+          "Larry": "LARII",
+          "Shell": "SCHEL"
+        },
+        "I9R": {
+          "Andie": "ANDIY",
+          "Burny": "BURNY",
+          "Defense": "DFINS",
+          "Easy": "EEASY",
+          "Guy": "GGUYY"
+        }
+      },
+      "DepartureAirport": "KMCI",
+      "STAR": "CHPPR1",
+      "Route": [
+        "KATL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KATL",
+          "Location": "N033.38.12.132,W084.25.40.310"
+        }
+      ],
+      "Position": "N033.37.37.182,W084.21.34.793",
+      "Altitude": 3434,
+      "Heading": 123,
+      "Speed": 259,
+      "AssignedHeading": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "Delta 30 30": {
+      "Callsign": "DAL3030",
+      "AircraftType": "B712",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Hartsfield": "KATL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10": "I10",
+        "ILS Runway 8L": "I8L",
+        "ILS Runway 9R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway niner right": "9R",
+        "visual approach runway one zero": "10",
+        "visual eight left": "8L",
+        "visual niner right": "9R",
+        "visual one zero": "10",
+        "visual runway eight left": "8L",
+        "visual runway niner right": "9R",
+        "visual runway one zero": "10"
+      },
+      "ApproachFixes": {
+        "I10": {
+          "City": "CTEEE",
+          "Dewhy": "DEWHY",
+          "Yinz": "YINNZ",
+          "Zman": "ZMANN"
+        },
+        "I8L": {
+          "Bazaar": "BAZAR",
+          "Jaaj": "JAAJJ",
+          "Larry": "LARII",
+          "Shell": "SCHEL"
+        },
+        "I9R": {
+          "Andie": "ANDIY",
+          "Burny": "BURNY",
+          "Defense": "DFINS",
+          "Easy": "EEASY",
+          "Guy": "GGUYY"
+        }
+      },
+      "DepartureAirport": "KGNV",
+      "STAR": "SITTH3",
+      "Route": [
+        "KATL"
+      ],
+      "Altitude": 6000,
+      "Heading": 270,
+      "Speed": 240,
+      "AssignedHeading": 270,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1H"
+    },
+    "Endeavor 53 12": {
+      "Callsign": "EDV5312",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Hartsfield": "KATL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10": "I10",
+        "ILS Runway 8L": "I8L",
+        "ILS Runway 9R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway niner right": "9R",
+        "visual approach runway one zero": "10",
+        "visual eight left": "8L",
+        "visual niner right": "9R",
+        "visual one zero": "10",
+        "visual runway eight left": "8L",
+        "visual runway niner right": "9R",
+        "visual runway one zero": "10"
+      },
+      "ApproachFixes": {
+        "I10": {
+          "City": "CTEEE",
+          "Dewhy": "DEWHY",
+          "Yinz": "YINNZ",
+          "Zman": "ZMANN"
+        },
+        "I8L": {
+          "Bazaar": "BAZAR",
+          "Jaaj": "JAAJJ",
+          "Larry": "LARII",
+          "Shell": "SCHEL"
+        },
+        "I9R": {
+          "Andie": "ANDIY",
+          "Burny": "BURNY",
+          "Defense": "DFINS",
+          "Easy": "EEASY",
+          "Guy": "GGUYY"
+        }
+      },
+      "DepartureAirport": "KVLD",
+      "STAR": "GNDLF3",
+      "Route": [
+        "KATL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KATL",
+          "Location": "N033.38.12.132,W084.25.40.310"
+        }
+      ],
+      "Position": "N033.37.54.540,W084.24.09.014",
+      "Altitude": 3000,
+      "Heading": 95,
+      "Speed": 257,
+      "AssignedHeading": 95,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "Southwest two 15": {
+      "Callsign": "SWA215",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Cobb": "COBBB",
+        "Cotton": "CUTTN",
+        "Hanko": "HANKO",
+        "Hartsfield": "KATL"
+      },
+      "DepartureAirport": "KATL",
+      "SID": "CUTTN2",
+      "Route": [
+        "COBBB",
+        "CUTTN",
+        "HANKO",
+        "MEMFS",
+        "KLAS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COBBB",
+          "Location": "N033.48.53.349,W084.31.32.230"
+        },
+        {
+          "Fix": "CUTTN",
+          "Location": "N033.49.07.151,W085.12.06.416"
+        },
+        {
+          "Fix": "HANKO",
+          "Location": "N033.50.18.081,W085.38.54.704"
+        },
+        {
+          "Fix": "MEMFS",
+          "Location": "N035.00.54.615,W089.58.58.861"
+        },
+        {
+          "Fix": "KLAS",
+          "Location": "N036.04.49.228,W115.09.08.822"
+        }
+      ],
+      "Position": "N033.48.53.541,W084.29.36.516",
+      "Altitude": 10616,
+      "Heading": 275,
+      "Speed": 337,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "C43"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Endeavour Fifty Three Twelve departure radar contact climb and maintain six thousand fly runway heading\"",
+    "[local-stt] tokens: [endeavour fifty three twelve departure radar contact climb and maintain six thousand fly runway heading]",
+    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [5,7) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [7,12) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C60] (evidence 15.15)",
+    "[local-stt]   [12,15) \"fly heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.65)",
+    "[local-stt] callsign EDV5312 [0,4): evidence 11.76 (name 0.95, ident 1.00), instructions 24.55 [C60 SAYAGAIN/HEADING]",
+    "[local-stt] === DecodeTranscript END: \"EDV5312 C60 SAYAGAIN/HEADING\" (time=8.2931ms) ==="
+  ],
+  "report": "2026-12-02/041637.664-9217"
+}

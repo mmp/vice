@@ -1,0 +1,428 @@
+{
+  "time": "2026-11-22T20:56:14.089145892Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "bee med sixty thirty four traffic at your nine o'clock and seven miles is a vfr four thousand three hundred ah correction four thousand two hundred southwest bound type is unknown",
+  "retry_transcript": "kmn sixty thirty four traffic at your nine o'clock and seven miles is a vfr four thousand three hundred ah correction four thousand two hundred southwest bound type is unknown",
+  "whisper_duration_ms": 355.775,
+  "audio_duration_ms": 7368,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "PDT6034",
+  "command": "TRAFFIC/9/7/42",
+  "stt_aircraft": {
+    "American 31 87": {
+      "Callsign": "AAL3187",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Norfolk": "KORF"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "COUPN",
+        "KCLT"
+      ],
+      "Altitude": 5192,
+      "Heading": 270,
+      "Speed": 205,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Brickyard 43 59": {
+      "Callsign": "RPA4359",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Jehall": "JHALL",
+        "Lufsy": "LUFSY",
+        "Norfolk": "KORF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Turks": "TERKS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23",
+      "STAR": "OUTLA1",
+      "Route": [
+        "JHALL",
+        "LUFSY",
+        "KORF"
+      ],
+      "Altitude": 2000,
+      "Heading": 185,
+      "Speed": 252,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Moxy four zero one": {
+      "Callsign": "MXY401",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Bahn": "BAAGN",
+        "Drone": "DRONE",
+        "Dults": "DULTS",
+        "Gump": "GUMPP",
+        "Gutly": "GUTLE",
+        "HARCUM": "HCM",
+        "Huxol": "HUXOL",
+        "Jehall": "JHALL",
+        "Lufsy": "LUFSY",
+        "NORFOLK": "ORF",
+        "Norfolk": "KORF",
+        "Omree": "OMRIE",
+        "Outla": "OUTLA",
+        "Turks": "TERKS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Turks": "TERKS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23",
+      "STAR": "KOHLS1",
+      "Route": [
+        "DRONE",
+        "KORF"
+      ],
+      "Altitude": 2000,
+      "Heading": 194,
+      "Speed": 250,
+      "AssignedHeading": 200,
+      "State": "cleared approach",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "Piedmont 60 34": {
+      "Callsign": "PDT6034",
+      "LastAddressed": true,
+      "AircraftType": "E145",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KCLT"
+      ],
+      "Altitude": 1939,
+      "Heading": 237,
+      "Speed": 190,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "november eight one five eight romeo": {
+      "Callsign": "N8158R",
+      "Fixes": {
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "Altitude": 6619,
+      "Heading": 241,
+      "Speed": 82,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november four six eight five kebeck": {
+      "Callsign": "N4685Q",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Tangier Island": "KTGI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 23": "R23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "R23": {
+          "Fubsy": "FUBSY",
+          "NORFOLK": "ORF",
+          "Zimon": "ZIMON"
+        }
+      },
+      "Altitude": 1983,
+      "Heading": 346,
+      "Speed": 72,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november niner six two whiskey lima": {
+      "Callsign": "N962WL",
+      "Fixes": {
+        "Elizabeth City": "KECG",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25": "I25",
+        "Localizer Runway 20": "L20",
+        "Localizer Runway 25": "L25",
+        "RNAV Runway 20": "R20",
+        "RNAV Runway 25": "R25"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five": "25",
+        "visual approach runway two zero": "20",
+        "visual runway two five": "25",
+        "visual runway two zero": "20",
+        "visual two five": "25",
+        "visual two zero": "20"
+      },
+      "ApproachFixes": {
+        "I25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "L20": {
+          "HARCUM": "HCM",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "L25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "R20": {
+          "HARCUM": "HCM",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "R25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Steve": "STEVE"
+        }
+      },
+      "Route": [
+        "KPHF"
+      ],
+      "Altitude": 6500,
+      "Heading": 332,
+      "Speed": 143,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    },
+    "november one five charlie mike": {
+      "Callsign": "N15CM",
+      "AircraftType": "HUSK",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Jimar": "JIMAR",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY",
+        "RALEIGH/DURHAM": "RDU",
+        "Scotty P": "SCTYP",
+        "Triangle North Executive": "KLHZ",
+        "beaten": "BEETN"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "SCTYP",
+        "NUTIY",
+        "COUPN",
+        "BEETN",
+        "JIMAR",
+        "RDU",
+        "KLHZ"
+      ],
+      "Altitude": 6000,
+      "Heading": 299,
+      "Speed": 94,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "november seven zero zero yankee yankee": {
+      "Callsign": "N700YY",
+      "Fixes": {
+        "Suffolk Executive": "KSFQ"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 22": "R22"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "R22": {
+          "Jovam": "JOVAM",
+          "Veghe": "VEGHE",
+          "Wolib": "WOLIB",
+          "Zaken": "ZAKEN"
+        }
+      },
+      "Altitude": 4601,
+      "Heading": 353,
+      "Speed": 134,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "7",
+        "25"
+      ]
+    },
+    "november six eight niner one uniform": {
+      "Callsign": "N6891U",
+      "Fixes": {
+        "Elizabeth City": "KECG",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25": "I25",
+        "Localizer Runway 20": "L20",
+        "Localizer Runway 25": "L25",
+        "RNAV Runway 20": "R20",
+        "RNAV Runway 25": "R25"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five": "25",
+        "visual approach runway two zero": "20",
+        "visual runway two five": "25",
+        "visual runway two zero": "20",
+        "visual two five": "25",
+        "visual two zero": "20"
+      },
+      "ApproachFixes": {
+        "I25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "L20": {
+          "HARCUM": "HCM",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "L25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "R20": {
+          "HARCUM": "HCM",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "R25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Steve": "STEVE"
+        }
+      },
+      "Route": [
+        "KPHF"
+      ],
+      "Altitude": 6500,
+      "Heading": 330,
+      "Speed": 98,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Piedmont Sixty Thirty Four traffic at your nine o'clock and seven miles is a VFR four thousand three hundred correction four thousand two hundred south westbound time is unknown\"",
+    "[local-stt] tokens: [piedmont sixty thirty four traffic at your nine oclock and seven miles is a vfr four thousand three hundred correction four thousand two hundred south westbound time is unknown]",
+    "[local-stt]   [4,12) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/9/17/UNK] (evidence 18.10)",
+    "[local-stt]   [15,24) \"{thousands} [feet]\" -\u003e [A42] (evidence 27.40)",
+    "[local-stt] callsign PDT6034 [0,4): evidence 14.05 (name 1.00, ident 1.00), instructions 41.50 [TRAFFIC/9/17/UNK A42]",
+    "[local-stt] === DecodeTranscript END: \"PDT6034 TRAFFIC/9/17/UNK A42\" (time=17.7353ms) ==="
+  ],
+  "report": "2026-11-22/205614.089-2009"
+}

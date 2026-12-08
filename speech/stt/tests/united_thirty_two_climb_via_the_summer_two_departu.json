@@ -1,0 +1,98 @@
+{
+  "time": "2026-12-01T08:04:59.436757423Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "5UMGY6L3F3M7I24LIVJGHYH5XS",
+  "transcript": "United Thirty Two climb via the Summer Two departure",
+  "retry_transcript": "United Thirty Two climb via the Summer Two departure",
+  "whisper_duration_ms": 502.452,
+  "audio_duration_ms": 2248,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12329MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UAL32",
+  "command": "CVS",
+  "stt_aircraft": {
+    "United 32 heavy": {
+      "Callsign": "UAL32",
+      "AircraftType": "B789",
+      "Fixes": {
+        "Dark": "DARRK",
+        "Docker": "DOCKR",
+        "Los Angeles": "KLAX",
+        "McGee": "MKGEE",
+        "Mickey": "MCKEY",
+        "Olof": "OLOFF",
+        "Rizin": "RIZIN",
+        "Summer": "SUMMR",
+        "evoke": "EVOSE"
+      },
+      "DepartureAirport": "KLAX",
+      "SID": "SUMMR2",
+      "Route": [
+        "DOCKR",
+        "EVOSE",
+        "MKGEE",
+        "DARRK",
+        "SUMMR",
+        "OLOFF",
+        "RIZIN",
+        "MCKEY",
+        "RJAA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "DOCKR",
+          "Location": "N033.55.54.647,W118.27.29.157"
+        },
+        {
+          "Fix": "EVOSE",
+          "Location": "N033.55.42.260,W118.29.59.011"
+        },
+        {
+          "Fix": "MKGEE",
+          "Location": "N033.55.04.000,W118.37.41.013"
+        },
+        {
+          "Fix": "DARRK",
+          "Location": "N033.55.01.062,W118.49.57.180"
+        },
+        {
+          "Fix": "SUMMR",
+          "Location": "N033.55.20.576,W119.00.59.930"
+        },
+        {
+          "Fix": "OLOFF",
+          "Location": "N034.00.35.966,W119.11.11.072"
+        },
+        {
+          "Fix": "RIZIN",
+          "Location": "N034.24.39.981,W119.31.57.059"
+        },
+        {
+          "Fix": "MCKEY",
+          "Location": "N035.28.59.135,W121.04.59.295"
+        },
+        {
+          "Fix": "RJAA",
+          "Location": "N035.45.52.926,E140.23.09.605"
+        }
+      ],
+      "Position": "N033.56.06.787,W118.25.32.592",
+      "Altitude": 1174,
+      "Heading": 250,
+      "Speed": 183,
+      "State": "departure",
+      "ControllerFrequency": "6N",
+      "TrackingController": "6N"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"United Thirty Two climb via the Summer Two departure.\"",
+    "[local-stt] tokens: [united thirty two climb via the summer two departure]",
+    "[local-stt]   [3,9) \"climb|climbing via [the] {sid} [departure] [{except}]\" -\u003e [CVS] (evidence 14.70)",
+    "[local-stt] callsign UAL32 [0,3): evidence 8.20 (name 1.00, ident 1.00), instructions 12.70 [CVS]",
+    "[local-stt] === DecodeTranscript END: \"UAL32 CVS\" (time=9.062ms) ==="
+  ],
+  "report": "2026-12-01/080459.436-6618"
+}

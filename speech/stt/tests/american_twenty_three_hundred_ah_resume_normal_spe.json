@@ -1,0 +1,475 @@
+{
+  "time": "2026-11-23T07:45:26.70503187Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ZMKY7DXPTPPLFFPWCQH3HAMAKB",
+  "transcript": "american twenty three hundred ah resume normal speed",
+  "retry_transcript": "american twenty three hundred ah resume normal",
+  "whisper_duration_ms": 224.808,
+  "audio_duration_ms": 3144,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12329MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL2300",
+  "command": "S",
+  "stt_aircraft": {
+    "American 23 hundred": {
+      "Callsign": "AAL2300",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Basil": "BASSL",
+        "Delsey": "DELSE",
+        "Dervil": "DERVL",
+        "Jagal": "JAGAL",
+        "Phoenix": "KPHX",
+        "Prune": "PRUNN",
+        "Serun": "CERUN",
+        "Sky Harbor": "KPHX",
+        "Todre": "TODRE",
+        "Zemos": "ZEMOS",
+        "Zerlo": "ZERLO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 26",
+      "STAR": "EAGUL6",
+      "Route": [
+        "BASSL",
+        "DERVL",
+        "JAGAL",
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BASSL",
+          "Location": "N033.33.33.945,W111.40.42.041"
+        },
+        {
+          "Fix": "DERVL",
+          "Location": "N033.28.04.918,W111.45.19.775"
+        },
+        {
+          "Fix": "JAGAL",
+          "Location": "N033.26.25.739,W111.48.46.400"
+        },
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZERLO",
+            "Location": "N033.35.37.390,W111.31.42.777"
+          },
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          },
+          {
+            "Fix": "DELSE",
+            "Location": "N033.26.26.810,W111.57.28.361"
+          }
+        ]
+      ],
+      "Position": "N033.35.33.462,W111.38.20.482",
+      "Altitude": 7171,
+      "Heading": 170,
+      "Speed": 232,
+      "AssignedHeading": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "American 31 37": {
+      "Callsign": "AAL3137",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Phoenix": "KPHX",
+        "Sky Harbor": "KPHX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 26",
+      "STAR": "EAGUL6",
+      "Route": [
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZERLO",
+            "Location": "N033.35.37.390,W111.31.42.777"
+          },
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          },
+          {
+            "Fix": "DELSE",
+            "Location": "N033.26.26.810,W111.57.28.361"
+          }
+        ]
+      ],
+      "Position": "N033.26.26.521,W111.55.31.384",
+      "Altitude": 2141,
+      "Heading": 260,
+      "Speed": 151,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "SkyWest 49 54": {
+      "Callsign": "SKW4954",
+      "LastAddressed": true,
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Basil": "BASSL",
+        "Delsey": "DELSE",
+        "Dervil": "DERVL",
+        "Jagal": "JAGAL",
+        "Phoenix": "KPHX",
+        "Prune": "PRUNN",
+        "Serun": "CERUN",
+        "Sky Harbor": "KPHX",
+        "Todre": "TODRE",
+        "Zemos": "ZEMOS",
+        "Zerlo": "ZERLO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 26",
+      "STAR": "EAGUL6",
+      "Route": [
+        "BASSL",
+        "DERVL",
+        "JAGAL",
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BASSL",
+          "Location": "N033.33.33.945,W111.40.42.041"
+        },
+        {
+          "Fix": "DERVL",
+          "Location": "N033.28.04.918,W111.45.19.775"
+        },
+        {
+          "Fix": "JAGAL",
+          "Location": "N033.26.25.739,W111.48.46.400"
+        },
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZERLO",
+            "Location": "N033.35.37.390,W111.31.42.777"
+          },
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          },
+          {
+            "Fix": "DELSE",
+            "Location": "N033.26.26.810,W111.57.28.361"
+          }
+        ]
+      ],
+      "Position": "N033.30.28.056,W111.39.32.607",
+      "Altitude": 5084,
+      "Heading": 150,
+      "Speed": 231,
+      "AssignedHeading": 150,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American 23 hundred resume normal speed.\"",
+    "[local-stt] tokens: [american 23 hundred resume normal speed]",
+    "[local-stt]   [3,6) \"resume normal speed\" -\u003e [S] (evidence 9.85)",
+    "[local-stt] callsign AAL2300 [0,3): evidence 12.30 (name 1.00, ident 1.00), instructions 7.85 [S]",
+    "[local-stt] === DecodeTranscript END: \"AAL2300 S\" (time=3.6397ms) ==="
+  ],
+  "report": "2026-11-23/074526.705-2403"
+}

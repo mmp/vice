@@ -1,0 +1,404 @@
+{
+  "time": "2026-11-23T07:22:30.545724976Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "C76WAOUEB5DQISFOTESW3UMW7K",
+  "transcript": "airfrans 211 flight zero nine zero",
+  "retry_transcript": "Airframe Two Zero Ninety-Flight Zero Nine Zero",
+  "whisper_duration_ms": 774.732,
+  "audio_duration_ms": 1992,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12324MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AMF2119",
+  "command": "H090",
+  "stt_aircraft": {
+    "Allegiant five 62": {
+      "Callsign": "AAY562",
+      "LastAddressed": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "Jarpa": "JARPA",
+        "Mesa Gateway": "KIWA",
+        "Mister Bill": "MRBIL",
+        "Yotes": "YOTES"
+      },
+      "SID": "YOTES6",
+      "Route": [
+        "MRBIL",
+        "YOTES",
+        "JARPA",
+        "RSK",
+        "KGRR"
+      ],
+      "Altitude": 3888,
+      "Heading": 25,
+      "Speed": 231,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "Amflight 21 19": {
+      "Callsign": "AMF2119",
+      "AircraftType": "BE99",
+      "Fixes": {
+        "Aleys": "ALEYS",
+        "Amber": "AMBRR",
+        "Arlin": "ARLIN",
+        "Budme": "BUDME",
+        "Conte": "KONTE",
+        "Fixar": "FIXAR",
+        "Gypsy": "GIPSE",
+        "Hamek": "HAMEK",
+        "Hyder": "HYDRR",
+        "Paint": "PAYNT",
+        "Phoenix": "KPHX",
+        "Scade": "SCADE",
+        "Sky Harbor": "KPHX",
+        "Tukee": "TUKEE",
+        "Zerlo": "ZERLO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 25L",
+      "STAR": "BLH5",
+      "Route": [
+        "HYDRR",
+        "PAYNT",
+        "ARLIN",
+        "AMBRR",
+        "ALEYS",
+        "TUKEE",
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HYDRR",
+          "Location": "N033.16.27.492,W113.04.10.817"
+        },
+        {
+          "Fix": "PAYNT",
+          "Location": "N033.16.47.844,W112.50.38.818"
+        },
+        {
+          "Fix": "ARLIN",
+          "Location": "N033.17.01.371,W112.41.06.485"
+        },
+        {
+          "Fix": "AMBRR",
+          "Location": "N033.17.27.642,W112.20.50.079"
+        },
+        {
+          "Fix": "ALEYS",
+          "Location": "N033.17.48.104,W112.02.56.632"
+        },
+        {
+          "Fix": "TUKEE",
+          "Location": "N033.17.57.552,W111.53.50.804"
+        },
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZERLO",
+            "Location": "N033.35.37.390,W111.31.42.777"
+          },
+          {
+            "Fix": "FIXAR",
+            "Location": "N033.25.40.640,W111.35.55.957",
+            "IAF": true
+          },
+          {
+            "Fix": "BUDME",
+            "Location": "N033.25.41.711,W111.40.10.427"
+          },
+          {
+            "Fix": "HAMEK",
+            "Location": "N033.25.42.315,W111.44.28.524",
+            "IF": true
+          },
+          {
+            "Fix": "GIPSE",
+            "Location": "N033.25.42.933,W111.48.46.620"
+          },
+          {
+            "Fix": "SCADE",
+            "Location": "N033.25.43.469,W111.53.21.196",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "BUDME",
+            "Location": "N033.25.41.711,W111.40.10.427"
+          },
+          {
+            "Fix": "HAMEK",
+            "Location": "N033.25.42.315,W111.44.28.524",
+            "IF": true
+          },
+          {
+            "Fix": "GIPSE",
+            "Location": "N033.25.42.933,W111.48.46.620"
+          },
+          {
+            "Fix": "SCADE",
+            "Location": "N033.25.43.469,W111.53.21.196",
+            "FAF": true
+          },
+          {
+            "Fix": "KONTE",
+            "Location": "N033.25.43.702,W111.56.53.424"
+          }
+        ]
+      ],
+      "Position": "N033.14.45.374,W111.52.34.257",
+      "Altitude": 5126,
+      "Heading": 110,
+      "Speed": 240,
+      "AssignedHeading": 110,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1Q"
+    },
+    "United 24 zero six": {
+      "Callsign": "UAL2406",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Budme": "BUDME",
+        "Conte": "KONTE",
+        "Finap": "FINAP",
+        "Gypsy": "GIPSE",
+        "Hamek": "HAMEK",
+        "Par": "PAAAR",
+        "Phoenix": "KPHX",
+        "Puker": "PUKRE",
+        "Scade": "SCADE",
+        "Sky Harbor": "KPHX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Runway 25L",
+      "STAR": "PINNG1",
+      "Route": [
+        "PAAAR",
+        "PUKRE",
+        "FINAP",
+        "GIPSE",
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PAAAR",
+          "Location": "N033.04.14.360,W111.33.58.320"
+        },
+        {
+          "Fix": "PUKRE",
+          "Location": "N033.13.41.063,W111.38.38.362"
+        },
+        {
+          "Fix": "FINAP",
+          "Location": "N033.24.11.788,W111.44.46.679"
+        },
+        {
+          "Fix": "GIPSE",
+          "Location": "N033.25.42.933,W111.48.46.620"
+        },
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BUDME",
+            "Location": "N033.25.41.711,W111.40.10.427"
+          },
+          {
+            "Fix": "HAMEK",
+            "Location": "N033.25.42.315,W111.44.28.524",
+            "IF": true
+          },
+          {
+            "Fix": "GIPSE",
+            "Location": "N033.25.42.933,W111.48.46.620"
+          },
+          {
+            "Fix": "SCADE",
+            "Location": "N033.25.43.469,W111.53.21.196",
+            "FAF": true
+          },
+          {
+            "Fix": "KONTE",
+            "Location": "N033.25.43.702,W111.56.53.424"
+          }
+        ]
+      ],
+      "Position": "N032.54.16.855,W111.28.35.734",
+      "Altitude": 15554,
+      "Heading": 296,
+      "Speed": 316,
+      "State": "arrival",
+      "ControllerFrequency": "1Q",
+      "TrackingController": "1Q"
+    },
+    "november five zero": {
+      "Callsign": "N50",
+      "Fixes": {
+        "Buckeye Municipal": "KBXK",
+        "Casa Grande Municipal": "KCGZ"
+      },
+      "Position": "N033.01.04.613,W111.47.21.229",
+      "Altitude": 2654,
+      "Heading": 38,
+      "Speed": 85,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1P"
+    },
+    "november four six four brahvo hotel": {
+      "Callsign": "N464BH",
+      "Fixes": {
+        "": "P08",
+        "Falcon": "KFFZ"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 22L": "RB2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "RB2L": {
+          "A-vent": "AVENT",
+          "Azcaf": "AZCAF",
+          "Lynette": "LYNET",
+          "Toxie": "TOXIE"
+        }
+      },
+      "Position": "N033.30.25.790,W111.44.50.469",
+      "Altitude": 2198,
+      "Heading": 213,
+      "Speed": 74,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november six five one november x-ray": {
+      "Callsign": "N651NX",
+      "Fixes": {
+        "": "P08",
+        "Mesa Gateway": "KIWA"
+      },
+      "Position": "N033.10.04.344,W111.32.31.885",
+      "Altitude": 4251,
+      "Heading": 144,
+      "Speed": 99,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Amflight Twenty One Ninety Flight XO Nine Zero\"",
+    "[local-stt] tokens: [amflight twenty one ninety flight xo nine zero]",
+    "[local-stt] callsign AMF2119 [0,4): evidence 10.79 (name 1.00, ident 0.80), instructions 0.00 []",
+    "[local-stt] callsign AMF2119 [0,3): evidence 7.16 (name 1.00, ident 0.60), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"AMF2119 AGAIN\" (time=14.2848ms) ==="
+  ],
+  "report": "2026-11-23/072230.545-2363"
+}

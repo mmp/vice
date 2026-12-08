@@ -1,0 +1,479 @@
+{
+  "time": "2026-12-02T01:54:01.54141924Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LF234GU4FN4CCYK47FJYH7P3H3",
+  "transcript": "and fifty four eighty three near approach depart cram rhein zero four zero vectors i alas four right instead of maintain four thousand",
+  "retry_transcript": "and we are fifty for eighty three next approach depart climb heading zero four zero vectors four right descend maintain four thousand",
+  "whisper_duration_ms": 1604.372,
+  "audio_duration_ms": 7624,
+  "processor": "GPU: Intel(R) Iris(R) Xe Graphics (16254MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EDV5483",
+  "command": "DCAMRN/H040 EI4R A40",
+  "stt_aircraft": {
+    "Endeavor 54 83": {
+      "Callsign": "EDV5483",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Cameron": "CAMRN",
+        "Ebbie": "EBBEE",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Zetal": "ZETAL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 4L": "I4L",
+        "ILS Runway 4R": "I4R",
+        "RNAV Y Runway 4L": "R4L",
+        "RNAV Y Runway 4R": "R4R",
+        "VOR Runway 4 Right": "V4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway four left": "4L",
+        "visual approach runway four right": "4R",
+        "visual four left": "4L",
+        "visual four right": "4R",
+        "visual runway four left": "4L",
+        "visual runway four right": "4R"
+      },
+      "ApproachFixes": {
+        "I4L": {
+          "Aroke": "AROKE",
+          "Crystal": "KRSTL"
+        },
+        "I4R": {
+          "Ebbie": "EBBEE",
+          "Zetal": "ZETAL"
+        },
+        "R4L": {
+          "Crystal": "KRSTL",
+          "Repre": "REPRE"
+        },
+        "R4R": {
+          "Ebbie": "EBBEE",
+          "Veru": "VERRU"
+        },
+        "V4": {
+          "Bebke": "BEBKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 4R",
+      "DepartureAirport": "KJAX",
+      "STAR": "CAMRN5",
+      "Route": [
+        "CAMRN",
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CAMRN",
+          "Location": "N040.01.02.292,W073.51.39.792"
+        },
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZETAL",
+            "Location": "N040.29.23.800,W073.52.33.350",
+            "IF": true
+          },
+          {
+            "Fix": "EBBEE",
+            "Location": "N040.33.38.916,W073.49.14.745",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.54.13.271,W073.56.28.980",
+      "Altitude": 8149,
+      "Heading": 40,
+      "Speed": 271,
+      "AssignedAltitude": 4000,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13R",
+        "31L",
+        "13L",
+        "31R"
+      ]
+    },
+    "Itarrow six zero two heavy": {
+      "Callsign": "ITY602",
+      "AircraftType": "A339",
+      "Fixes": {
+        "Ebbie": "EBBEE",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Zetal": "ZETAL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 4L": "I4L",
+        "ILS Runway 4R": "I4R",
+        "RNAV Y Runway 4L": "R4L",
+        "RNAV Y Runway 4R": "R4R",
+        "VOR Runway 4 Right": "V4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway four left": "4L",
+        "visual approach runway four right": "4R",
+        "visual four left": "4L",
+        "visual four right": "4R",
+        "visual runway four left": "4L",
+        "visual runway four right": "4R"
+      },
+      "ApproachFixes": {
+        "I4L": {
+          "Aroke": "AROKE",
+          "Crystal": "KRSTL"
+        },
+        "I4R": {
+          "Ebbie": "EBBEE",
+          "Zetal": "ZETAL"
+        },
+        "R4L": {
+          "Crystal": "KRSTL",
+          "Repre": "REPRE"
+        },
+        "R4R": {
+          "Ebbie": "EBBEE",
+          "Veru": "VERRU"
+        },
+        "V4": {
+          "Bebke": "BEBKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 4R",
+      "DepartureAirport": "LIRF",
+      "STAR": "PARCH4",
+      "Route": [
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZETAL",
+            "Location": "N040.29.23.800,W073.52.33.350",
+            "IF": true
+          },
+          {
+            "Fix": "EBBEE",
+            "Location": "N040.33.38.916,W073.49.14.745",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.22.33.831,W073.49.36.828",
+      "Altitude": 3000,
+      "Heading": 310,
+      "Speed": 221,
+      "AssignedHeading": 310,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13R",
+        "31L",
+        "13L",
+        "31R"
+      ]
+    },
+    "JetBlue 10 zero two": {
+      "Callsign": "JBU1002",
+      "LastAddressed": true,
+      "AircraftType": "A321",
+      "Fixes": {
+        "Ebbie": "EBBEE",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Zetal": "ZETAL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 4L": "I4L",
+        "ILS Runway 4R": "I4R",
+        "RNAV Y Runway 4L": "R4L",
+        "RNAV Y Runway 4R": "R4R",
+        "VOR Runway 4 Right": "V4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway four left": "4L",
+        "visual approach runway four right": "4R",
+        "visual four left": "4L",
+        "visual four right": "4R",
+        "visual runway four left": "4L",
+        "visual runway four right": "4R"
+      },
+      "ApproachFixes": {
+        "I4L": {
+          "Aroke": "AROKE",
+          "Crystal": "KRSTL"
+        },
+        "I4R": {
+          "Ebbie": "EBBEE",
+          "Zetal": "ZETAL"
+        },
+        "R4L": {
+          "Crystal": "KRSTL",
+          "Repre": "REPRE"
+        },
+        "R4R": {
+          "Ebbie": "EBBEE",
+          "Veru": "VERRU"
+        },
+        "V4": {
+          "Bebke": "BEBKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 4R",
+      "DepartureAirport": "KFLL",
+      "STAR": "CAMRN5",
+      "Route": [
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZETAL",
+            "Location": "N040.29.23.800,W073.52.33.350",
+            "IF": true
+          },
+          {
+            "Fix": "EBBEE",
+            "Location": "N040.33.38.916,W073.49.14.745",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.24.30.671,W073.55.30.862",
+      "Altitude": 3000,
+      "Heading": 10,
+      "Speed": 172,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 10,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13R",
+        "31L",
+        "13L",
+        "31R"
+      ]
+    },
+    "JetBlue four 26": {
+      "Callsign": "JBU426",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Ebbie": "EBBEE",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Zetal": "ZETAL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 4L": "I4L",
+        "ILS Runway 4R": "I4R",
+        "RNAV Y Runway 4L": "R4L",
+        "RNAV Y Runway 4R": "R4R",
+        "VOR Runway 4 Right": "V4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway four left": "4L",
+        "visual approach runway four right": "4R",
+        "visual four left": "4L",
+        "visual four right": "4R",
+        "visual runway four left": "4L",
+        "visual runway four right": "4R"
+      },
+      "ApproachFixes": {
+        "I4L": {
+          "Aroke": "AROKE",
+          "Crystal": "KRSTL"
+        },
+        "I4R": {
+          "Ebbie": "EBBEE",
+          "Zetal": "ZETAL"
+        },
+        "R4L": {
+          "Crystal": "KRSTL",
+          "Repre": "REPRE"
+        },
+        "R4R": {
+          "Ebbie": "EBBEE",
+          "Veru": "VERRU"
+        },
+        "V4": {
+          "Bebke": "BEBKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 4R",
+      "DepartureAirport": "KTPA",
+      "STAR": "CAMRN5",
+      "Route": [
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZETAL",
+            "Location": "N040.29.23.800,W073.52.33.350",
+            "IF": true
+          },
+          {
+            "Fix": "EBBEE",
+            "Location": "N040.33.38.916,W073.49.14.745",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.16.40.140,W073.50.22.448",
+      "Altitude": 3024,
+      "Heading": 360,
+      "Speed": 206,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 360,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13R",
+        "31L",
+        "13L",
+        "31R"
+      ]
+    },
+    "Shamrock one zero five heavy": {
+      "Callsign": "EIN105",
+      "AircraftType": "A333",
+      "Fixes": {
+        "Ebbie": "EBBEE",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Zetal": "ZETAL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 4L": "I4L",
+        "ILS Runway 4R": "I4R",
+        "RNAV Y Runway 4L": "R4L",
+        "RNAV Y Runway 4R": "R4R",
+        "VOR Runway 4 Right": "V4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway four left": "4L",
+        "visual approach runway four right": "4R",
+        "visual four left": "4L",
+        "visual four right": "4R",
+        "visual runway four left": "4L",
+        "visual runway four right": "4R"
+      },
+      "ApproachFixes": {
+        "I4L": {
+          "Aroke": "AROKE",
+          "Crystal": "KRSTL"
+        },
+        "I4R": {
+          "Ebbie": "EBBEE",
+          "Zetal": "ZETAL"
+        },
+        "R4L": {
+          "Crystal": "KRSTL",
+          "Repre": "REPRE"
+        },
+        "R4R": {
+          "Ebbie": "EBBEE",
+          "Veru": "VERRU"
+        },
+        "V4": {
+          "Bebke": "BEBKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 4R",
+      "DepartureAirport": "EIDW",
+      "STAR": "PARCH4",
+      "Route": [
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZETAL",
+            "Location": "N040.29.23.800,W073.52.33.350",
+            "IF": true
+          },
+          {
+            "Fix": "EBBEE",
+            "Location": "N040.33.38.916,W073.49.14.745",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.19.48.720,W073.27.53.492",
+      "Altitude": 3000,
+      "Heading": 270,
+      "Speed": 274,
+      "AssignedHeading": 270,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13R",
+        "31L",
+        "13L",
+        "31R"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Endeavor fifty four eighty three new Reprej depart Cameron heading zero eight four zero vectors r s four right s in maintain four thousand\"",
+    "[local-stt] tokens: [endeavor fifty four eighty three new reprej depart cameron heading zero eight four zero vectors r s four right s in maintain four thousand]",
+    "[local-stt]   [7,14) \"depart {fix} [heading] {heading}\" -\u003e [DCAMRN/H084] (evidence 17.47)",
+    "[local-stt]   [14,19) \"vector|vectors [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI4R] (evidence 9.48)",
+    "[local-stt]   [21,24) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 9.70)",
+    "[local-stt] callsign EDV5483 [0,5): evidence 13.25 (name 1.00, ident 1.00), instructions 30.65 [DCAMRN/H084 EI4R A40]",
+    "[local-stt] === DecodeTranscript END: \"EDV5483 DCAMRN/H084 EI4R A40\" (time=31.5002ms) ==="
+  ],
+  "report": "2026-12-02/015401.541-8114"
+}

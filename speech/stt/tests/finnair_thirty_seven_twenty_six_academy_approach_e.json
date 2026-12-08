@@ -1,0 +1,260 @@
+{
+  "time": "2026-11-26T21:58:11.249652951Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "QDPJNCA5NDQLYXSYGBXONYV2YG",
+  "transcript": "finnair thirty seven twenty six academy approach expect vectors to the ias romeo two eight right approach descend maintain seven thousand reduce speed to two five zero knots",
+  "retry_transcript": "finnair thirteen twenty six academy approach expect vectors to the ias rwy two eight right approach descend maintain seven thousand reduce speed to two five zero knots",
+  "whisper_duration_ms": 4022.383,
+  "audio_duration_ms": 7240,
+  "processor": "CPU: windows/amd64 (16 cores)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "FIN3726",
+  "command": "EI8R D70 S250",
+  "stt_aircraft": {
+    "American 54": {
+      "Callsign": "AAL54",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "KAAC"
+      ],
+      "Altitude": 3094,
+      "Heading": 190,
+      "Speed": 223,
+      "AssignedHeading": 190,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Envoy 13 58": {
+      "Callsign": "ENY1358",
+      "LastAddressed": true,
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "KAAC"
+      ],
+      "Altitude": 9423,
+      "Heading": 212,
+      "Speed": 286,
+      "AssignedHeading": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Finnair 37 26": {
+      "Callsign": "FIN3726",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 10000,
+      "Heading": 151,
+      "Speed": 264,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Iberia 25 18": {
+      "Callsign": "IBE2518",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 7000,
+      "Heading": 149,
+      "Speed": 290,
+      "AssignedSpeed": 250,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Shamrock four echo charlie": {
+      "Callsign": "EIN4EC",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 7000,
+      "Heading": 100,
+      "Speed": 251,
+      "AssignedHeading": 100,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Finnair 37 26 academy projects vectors as far as your direct approach to send maintain seven thousand route speed two two five zero knots\"",
+    "[local-stt] tokens: [finnair 37 26 academy projects vectors as far as your direct approach to send maintain seven thousand route speed two two five zero knots]",
+    "[local-stt]   [7,12) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 1.32)",
+    "[local-stt]   [12,17) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D70] (evidence 12.68)",
+    "[local-stt]   [18,24) \"speed [to] {speed_steps}\" -\u003e [S250] (evidence 12.00)",
+    "[local-stt] callsign FIN3726 [0,3): evidence 12.45 (name 1.00, ident 1.00), instructions 21.01 [D70 S250]",
+    "[local-stt] === DecodeTranscript END: \"FIN3726 D70 S250\" (time=25.5606ms) ==="
+  ],
+  "report": "2026-11-26/215811.249-63"
+}

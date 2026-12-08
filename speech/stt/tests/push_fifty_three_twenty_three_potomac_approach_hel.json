@@ -1,0 +1,478 @@
+{
+  "time": "2026-12-06T01:27:19.57148309Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "3TWZW2OLPO4GBDNRKISBSJMFIV",
+  "transcript": "push fifty three twenty three potomac approach hello",
+  "whisper_duration_ms": 34.014,
+  "audio_duration_ms": 2248,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "American 27 75": {
+      "Callsign": "AAL2775",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Baam": "BAAAM",
+        "Daric": "DARIC",
+        "Firop": "FIROP",
+        "Fonvi": "FONVI",
+        "Greys": "GREYZ",
+        "Jiles": "JILES",
+        "Jubol": "JUBOL",
+        "Pack": "PACKE",
+        "Ronald Reagan Washington National": "KDCA",
+        "Smoot": "SMOOT",
+        "Sunny": "SUNEY",
+        "Wirso": "WIRSO"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15": "R15",
+        "RNAV Y Runway 19": "RY9",
+        "RNAV Z Runway 19": "RZ9",
+        "River Visual Runway 19": "RIV"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five": "15",
+        "visual approach runway one niner": "19",
+        "visual one five": "15",
+        "visual one niner": "19",
+        "visual runway one five": "15",
+        "visual runway one niner": "19"
+      },
+      "ApproachFixes": {
+        "R15": {
+          "Avole": "AVOLE",
+          "Punkin": "PUNKN"
+        },
+        "RIV": {
+          "Daric": "DARIC",
+          "Fergi": "FERGI"
+        },
+        "RY9": {
+          "Dalla": "DALLA",
+          "Daric": "DARIC",
+          "Rork": "RORRK",
+          "Sunny": "SUNEY",
+          "Udere": "UDERE",
+          "slacker": "SLAKR"
+        },
+        "RZ9": {
+          "Daric": "DARIC",
+          "Firop": "FIROP",
+          "Fonvi": "FONVI",
+          "Greys": "GREYZ",
+          "Jubol": "JUBOL",
+          "Sunny": "SUNEY",
+          "Wirso": "WIRSO"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 19",
+      "DepartureAirport": "KTPA",
+      "STAR": "CAPSS4",
+      "Route": [
+        "JILES",
+        "SMOOT",
+        "BAAAM",
+        "PACKE",
+        "KDCA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JILES",
+          "Location": "N038.41.15.123,W077.04.16.228"
+        },
+        {
+          "Fix": "SMOOT",
+          "Location": "N038.45.56.579,W077.03.47.801"
+        },
+        {
+          "Fix": "BAAAM",
+          "Location": "N038.49.55.010,W077.07.03.275"
+        },
+        {
+          "Fix": "PACKE",
+          "Location": "N038.55.54.414,W077.14.30.584"
+        },
+        {
+          "Fix": "KDCA",
+          "Location": "N038.51.05.185,W077.02.15.791"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DARIC",
+            "Location": "N038.57.54.055,W077.09.11.486",
+            "IF": true
+          },
+          {
+            "Fix": "SUNEY",
+            "Location": "N038.56.01.692,W077.07.06.681",
+            "FAF": true
+          },
+          {
+            "Fix": "GREYZ",
+            "Location": "N038.55.05.525,W077.06.30.261"
+          },
+          {
+            "Fix": "FONVI",
+            "Location": "N038.54.17.611,W077.05.08.166"
+          },
+          {
+            "Fix": "JUBOL",
+            "Location": "N038.53.54.896,W077.04.10.213"
+          },
+          {
+            "Fix": "WIRSO",
+            "Location": "N038.52.55.488,W077.02.48.475"
+          },
+          {
+            "Fix": "FIROP",
+            "Location": "N038.52.13.918,W077.02.22.794"
+          }
+        ]
+      ],
+      "Position": "N038.36.38.048,W077.06.03.098",
+      "Altitude": 9981,
+      "Heading": 24,
+      "Speed": 316,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1V",
+      "LAHSORunways": [
+        "1",
+        "19",
+        "4",
+        "22",
+        "4",
+        "22",
+        "15",
+        "33"
+      ]
+    },
+    "Blue Streak 53 23": {
+      "Callsign": "JIA5323",
+      "LastHeard": true,
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Daric": "DARIC",
+        "Firop": "FIROP",
+        "Fonvi": "FONVI",
+        "Freedom": "FRDMM",
+        "Greys": "GREYZ",
+        "Jubol": "JUBOL",
+        "Ronald Reagan Washington National": "KDCA",
+        "Stand": "STAND",
+        "Sunny": "SUNEY",
+        "Together": "TGTHR",
+        "Wirso": "WIRSO"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15": "R15",
+        "RNAV Y Runway 19": "RY9",
+        "RNAV Z Runway 19": "RZ9",
+        "River Visual Runway 19": "RIV"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five": "15",
+        "visual approach runway one niner": "19",
+        "visual one five": "15",
+        "visual one niner": "19",
+        "visual runway one five": "15",
+        "visual runway one niner": "19"
+      },
+      "ApproachFixes": {
+        "R15": {
+          "Avole": "AVOLE",
+          "Punkin": "PUNKN"
+        },
+        "RIV": {
+          "Daric": "DARIC",
+          "Fergi": "FERGI"
+        },
+        "RY9": {
+          "Dalla": "DALLA",
+          "Daric": "DARIC",
+          "Rork": "RORRK",
+          "Sunny": "SUNEY",
+          "Udere": "UDERE",
+          "slacker": "SLAKR"
+        },
+        "RZ9": {
+          "Daric": "DARIC",
+          "Firop": "FIROP",
+          "Fonvi": "FONVI",
+          "Greys": "GREYZ",
+          "Jubol": "JUBOL",
+          "Sunny": "SUNEY",
+          "Wirso": "WIRSO"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 19",
+      "DepartureAirport": "KPIT",
+      "STAR": "FRDMM7",
+      "Route": [
+        "FRDMM",
+        "STAND",
+        "TGTHR",
+        "DARIC",
+        "KDCA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FRDMM",
+          "Location": "N038.56.34.541,W077.31.01.413"
+        },
+        {
+          "Fix": "STAND",
+          "Location": "N039.00.16.163,W077.19.57.839"
+        },
+        {
+          "Fix": "TGTHR",
+          "Location": "N039.02.08.402,W077.14.23.690"
+        },
+        {
+          "Fix": "DARIC",
+          "Location": "N038.57.54.055,W077.09.11.486"
+        },
+        {
+          "Fix": "KDCA",
+          "Location": "N038.51.05.185,W077.02.15.791"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DARIC",
+            "Location": "N038.57.54.055,W077.09.11.486",
+            "IF": true
+          },
+          {
+            "Fix": "SUNEY",
+            "Location": "N038.56.01.692,W077.07.06.681",
+            "FAF": true
+          },
+          {
+            "Fix": "GREYZ",
+            "Location": "N038.55.05.525,W077.06.30.261"
+          },
+          {
+            "Fix": "FONVI",
+            "Location": "N038.54.17.611,W077.05.08.166"
+          },
+          {
+            "Fix": "JUBOL",
+            "Location": "N038.53.54.896,W077.04.10.213"
+          },
+          {
+            "Fix": "WIRSO",
+            "Location": "N038.52.55.488,W077.02.48.475"
+          },
+          {
+            "Fix": "FIROP",
+            "Location": "N038.52.13.918,W077.02.22.794"
+          }
+        ]
+      ],
+      "Position": "N038.57.36.065,W077.34.32.186",
+      "Altitude": 8656,
+      "Heading": 125,
+      "Speed": 300,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "1",
+        "19",
+        "4",
+        "22",
+        "4",
+        "22",
+        "15",
+        "33"
+      ]
+    },
+    "Blue Streak 53 hundred": {
+      "Callsign": "JIA5300",
+      "LastAddressed": true,
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Baam": "BAAAM",
+        "Bully": "BULII",
+        "Caps": "CAPSS",
+        "Daric": "DARIC",
+        "Firop": "FIROP",
+        "Flips": "FLIPZ",
+        "Fonvi": "FONVI",
+        "Greys": "GREYZ",
+        "Jiles": "JILES",
+        "Jubol": "JUBOL",
+        "Moejo": "MOEJO",
+        "Pack": "PACKE",
+        "Ronald Reagan Washington National": "KDCA",
+        "Smoot": "SMOOT",
+        "Sunny": "SUNEY",
+        "Wirso": "WIRSO"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15": "R15",
+        "RNAV Y Runway 19": "RY9",
+        "RNAV Z Runway 19": "RZ9",
+        "River Visual Runway 19": "RIV"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five": "15",
+        "visual approach runway one niner": "19",
+        "visual one five": "15",
+        "visual one niner": "19",
+        "visual runway one five": "15",
+        "visual runway one niner": "19"
+      },
+      "ApproachFixes": {
+        "R15": {
+          "Avole": "AVOLE",
+          "Punkin": "PUNKN"
+        },
+        "RIV": {
+          "Daric": "DARIC",
+          "Fergi": "FERGI"
+        },
+        "RY9": {
+          "Dalla": "DALLA",
+          "Daric": "DARIC",
+          "Rork": "RORRK",
+          "Sunny": "SUNEY",
+          "Udere": "UDERE",
+          "slacker": "SLAKR"
+        },
+        "RZ9": {
+          "Daric": "DARIC",
+          "Firop": "FIROP",
+          "Fonvi": "FONVI",
+          "Greys": "GREYZ",
+          "Jubol": "JUBOL",
+          "Sunny": "SUNEY",
+          "Wirso": "WIRSO"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 19",
+      "DepartureAirport": "KMYR",
+      "STAR": "CAPSS4",
+      "Route": [
+        "BULII",
+        "CAPSS",
+        "FLIPZ",
+        "MOEJO",
+        "JILES",
+        "SMOOT",
+        "BAAAM",
+        "PACKE",
+        "KDCA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BULII",
+          "Location": "N038.04.16.365,W077.17.54.517"
+        },
+        {
+          "Fix": "CAPSS",
+          "Location": "N038.12.02.817,W077.15.27.987"
+        },
+        {
+          "Fix": "FLIPZ",
+          "Location": "N038.22.09.537,W077.11.38.428"
+        },
+        {
+          "Fix": "MOEJO",
+          "Location": "N038.34.32.680,W077.06.51.328"
+        },
+        {
+          "Fix": "JILES",
+          "Location": "N038.41.15.123,W077.04.16.228"
+        },
+        {
+          "Fix": "SMOOT",
+          "Location": "N038.45.56.579,W077.03.47.801"
+        },
+        {
+          "Fix": "BAAAM",
+          "Location": "N038.49.55.010,W077.07.03.275"
+        },
+        {
+          "Fix": "PACKE",
+          "Location": "N038.55.54.414,W077.14.30.584"
+        },
+        {
+          "Fix": "KDCA",
+          "Location": "N038.51.05.185,W077.02.15.791"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DARIC",
+            "Location": "N038.57.54.055,W077.09.11.486",
+            "IF": true
+          },
+          {
+            "Fix": "SUNEY",
+            "Location": "N038.56.01.692,W077.07.06.681",
+            "FAF": true
+          },
+          {
+            "Fix": "GREYZ",
+            "Location": "N038.55.05.525,W077.06.30.261"
+          },
+          {
+            "Fix": "FONVI",
+            "Location": "N038.54.17.611,W077.05.08.166"
+          },
+          {
+            "Fix": "JUBOL",
+            "Location": "N038.53.54.896,W077.04.10.213"
+          },
+          {
+            "Fix": "WIRSO",
+            "Location": "N038.52.55.488,W077.02.48.475"
+          },
+          {
+            "Fix": "FIROP",
+            "Location": "N038.52.13.918,W077.02.22.794"
+          }
+        ]
+      ],
+      "Position": "N038.02.30.842,W077.18.27.119",
+      "Altitude": 15356,
+      "Heading": 21,
+      "Speed": 375,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "1",
+        "19",
+        "4",
+        "22",
+        "4",
+        "22",
+        "15",
+        "33"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"push fifty three twenty three potomac approach hello\"",
+    "[local-stt] tokens: [push fifty three twenty three potomac approach hello]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,8) \"hello|hey|hi|howdy\" -\u003e [] (evidence 1.95)",
+    "[local-stt] callsign JIA5323 [1,5): evidence 9.85 (name 0.00, ident 1.00), instructions 3.05 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=3.6973ms) ==="
+  ],
+  "report": "2026-12-06/012719.571-2456"
+}

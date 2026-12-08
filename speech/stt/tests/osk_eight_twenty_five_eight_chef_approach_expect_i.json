@@ -1,0 +1,648 @@
+{
+  "time": "2026-11-30T00:15:52.634198032Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "YFGFLFL3OZ6SPLCMIGDPE6IDNI",
+  "transcript": "osk eight twenty five eight chef approach expect ias runway",
+  "retry_transcript": "osk eight twenty five htf approach expect ias runway",
+  "whisper_duration_ms": 229.422,
+  "audio_duration_ms": 8648,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "ASA825",
+  "command": "SAYAGAIN/APPROACH",
+  "stt_aircraft": {
+    "Alaska 10 54": {
+      "Callsign": "ASA1054",
+      "LastAddressed": true,
+      "AircraftType": "B712",
+      "Fixes": {
+        "Capvi": "CAPVI",
+        "Daniel K. Inouye": "PHNL",
+        "Jungle": "JUNGL",
+        "Lihue": "PHLI",
+        "Selic": "SELIC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 8L": "I8L",
+        "ILS Y Runway 4R": "IY4R",
+        "ILS Z Runway 4R": "IZ4R",
+        "RNAV Runway 4L": "R4L",
+        "RNAV Runway 8R": "R8R",
+        "RNAV Y Runway 4R": "Y4R",
+        "RNAV Y Runway 8L": "Y8L",
+        "RNAV Z Runway 4R": "Z4R",
+        "RNAV Z Runway 8L": "Z8L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway eight right": "8R",
+        "visual approach runway four left": "4L",
+        "visual approach runway four right": "4R",
+        "visual eight left": "8L",
+        "visual eight right": "8R",
+        "visual four left": "4L",
+        "visual four right": "4R",
+        "visual runway eight left": "8L",
+        "visual runway eight right": "8R",
+        "visual runway four left": "4L",
+        "visual runway four right": "4R"
+      },
+      "ApproachFixes": {
+        "I8L": {
+          "Book": "BOOKE",
+          "Fog Tree": "FGTRE",
+          "Ookah": "OOKAH",
+          "Pako": "PAKOE",
+          "Selic": "SELIC"
+        },
+        "IY4R": {
+          "Alana": "ALANA",
+          "Debry": "DEBRY",
+          "Hogro": "HOGRO",
+          "Hubap": "HUBAP",
+          "Yepgu": "YEPGU",
+          "pearly": "PERLY"
+        },
+        "IZ4R": {
+          "Alana": "ALANA",
+          "Debry": "DEBRY",
+          "Harry": "HAURY",
+          "Yepgu": "YEPGU",
+          "pearly": "PERLY"
+        },
+        "R4L": {
+          "Alana": "ALANA",
+          "Book": "BOOKE",
+          "Fexan": "FEXAN",
+          "Gecko": "GECKO",
+          "Gidmy": "GIDME",
+          "Makai": "MAKAI"
+        },
+        "R8R": {
+          "Alana": "ALANA",
+          "Book": "BOOKE",
+          "Colis": "COLIS",
+          "Eveve": "EVEVE",
+          "Gecko": "GECKO",
+          "Hadig": "HADIG",
+          "Huxor": "HUXOR",
+          "Kitke": "KITKE",
+          "Penre": "PENRE"
+        },
+        "Y4R": {
+          "Gecko": "GECKO",
+          "Harry": "HAURY",
+          "Hubap": "HUBAP",
+          "Jogob": "JOGOB",
+          "Julie": "JULLE",
+          "Keola": "KEOLA",
+          "Luyev": "LUYEV",
+          "Richew": "RCHEW",
+          "pearly": "PERLY"
+        },
+        "Y8L": {
+          "Book": "BOOKE",
+          "Capvi": "CAPVI",
+          "Gecko": "GECKO",
+          "Jungle": "JUNGL",
+          "Ookah": "OOKAH",
+          "Pako": "PAKOE",
+          "Selic": "SELIC"
+        },
+        "Z4R": {
+          "Alana": "ALANA",
+          "Cixop": "CIXOP",
+          "Debry": "DEBRY",
+          "Harry": "HAURY",
+          "Hubap": "HUBAP",
+          "Oo La Jee": "ULAJY",
+          "Wikur": "WIKUR",
+          "Yetuc": "YETUC",
+          "Zepas": "ZEPAS",
+          "Zumwe": "XUMWE",
+          "pearly": "PERLY",
+          "worub": "WORUB"
+        },
+        "Z8L": {
+          "Fog Tree": "FGTRE",
+          "Jibni": "JIBNI",
+          "Makoa": "MAKOA",
+          "Ookah": "OOKAH",
+          "Selic": "SELIC",
+          "Zobux": "ZOBUX",
+          "Zusly": "XUSLY"
+        }
+      },
+      "AssignedApproach": "RNAV Y Runway 8L",
+      "DepartureAirport": "PHLI",
+      "STAR": "BOOKE8",
+      "Route": [
+        "SELIC",
+        "JUNGL",
+        "CAPVI",
+        "PHNL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SELIC",
+          "Location": "N021.19.30.085,W158.13.11.015"
+        },
+        {
+          "Fix": "JUNGL",
+          "Location": "N021.19.30.503,W158.06.47.647"
+        },
+        {
+          "Fix": "CAPVI",
+          "Location": "N021.19.30.723,W158.02.53.583"
+        },
+        {
+          "Fix": "PHNL",
+          "Location": "N021.19.04.171,W157.55.12.927"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOOKE",
+            "Location": "N021.27.47.154,W158.26.59.384",
+            "IAF": true
+          },
+          {
+            "Fix": "SELIC",
+            "Location": "N021.19.30.085,W158.13.11.015",
+            "IF": true
+          },
+          {
+            "Fix": "JUNGL",
+            "Location": "N021.19.30.503,W158.06.47.647",
+            "FAF": true
+          },
+          {
+            "Fix": "CAPVI",
+            "Location": "N021.19.30.723,W158.02.53.583"
+          }
+        ],
+        [
+          {
+            "Fix": "GECKO",
+            "Location": "N021.11.32.097,W158.18.35.222",
+            "IAF": true
+          },
+          {
+            "Fix": "SELIC",
+            "Location": "N021.19.30.085,W158.13.11.015",
+            "IF": true
+          },
+          {
+            "Fix": "JUNGL",
+            "Location": "N021.19.30.503,W158.06.47.647",
+            "FAF": true
+          },
+          {
+            "Fix": "CAPVI",
+            "Location": "N021.19.30.723,W158.02.53.583"
+          }
+        ],
+        [
+          {
+            "Fix": "OOKAH",
+            "Location": "N021.14.17.043,W157.59.41.817",
+            "IAF": true
+          },
+          {
+            "Fix": "PAKOE",
+            "Location": "N021.14.16.961,W158.13.10.686"
+          },
+          {
+            "Fix": "SELIC",
+            "Location": "N021.19.30.085,W158.13.11.015",
+            "IF": true
+          },
+          {
+            "Fix": "JUNGL",
+            "Location": "N021.19.30.503,W158.06.47.647",
+            "FAF": true
+          },
+          {
+            "Fix": "CAPVI",
+            "Location": "N021.19.30.723,W158.02.53.583"
+          }
+        ],
+        [
+          {
+            "Fix": "SELIC",
+            "Location": "N021.19.30.085,W158.13.11.015",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "JUNGL",
+            "Location": "N021.19.30.503,W158.06.47.647",
+            "FAF": true
+          },
+          {
+            "Fix": "CAPVI",
+            "Location": "N021.19.30.723,W158.02.53.583"
+          }
+        ]
+      ],
+      "Position": "N021.25.21.153,W158.22.56.092",
+      "Altitude": 6201,
+      "Heading": 112,
+      "Speed": 278,
+      "State": "cleared approach",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8L",
+        "26R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "Alaska eight 25": {
+      "Callsign": "ASA825",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Bambo": "BAMBO",
+        "Daniel K. Inouye": "PHNL",
+        "KOKO HEAD": "CKH",
+        "grittle": "GRITL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 8L": "I8L",
+        "ILS Y Runway 4R": "IY4R",
+        "ILS Z Runway 4R": "IZ4R",
+        "RNAV Runway 4L": "R4L",
+        "RNAV Runway 8R": "R8R",
+        "RNAV Y Runway 4R": "Y4R",
+        "RNAV Y Runway 8L": "Y8L",
+        "RNAV Z Runway 4R": "Z4R",
+        "RNAV Z Runway 8L": "Z8L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway eight right": "8R",
+        "visual approach runway four left": "4L",
+        "visual approach runway four right": "4R",
+        "visual eight left": "8L",
+        "visual eight right": "8R",
+        "visual four left": "4L",
+        "visual four right": "4R",
+        "visual runway eight left": "8L",
+        "visual runway eight right": "8R",
+        "visual runway four left": "4L",
+        "visual runway four right": "4R"
+      },
+      "ApproachFixes": {
+        "I8L": {
+          "Book": "BOOKE",
+          "Fog Tree": "FGTRE",
+          "Ookah": "OOKAH",
+          "Pako": "PAKOE",
+          "Selic": "SELIC"
+        },
+        "IY4R": {
+          "Alana": "ALANA",
+          "Debry": "DEBRY",
+          "Hogro": "HOGRO",
+          "Hubap": "HUBAP",
+          "Yepgu": "YEPGU",
+          "pearly": "PERLY"
+        },
+        "IZ4R": {
+          "Alana": "ALANA",
+          "Debry": "DEBRY",
+          "Harry": "HAURY",
+          "Yepgu": "YEPGU",
+          "pearly": "PERLY"
+        },
+        "R4L": {
+          "Alana": "ALANA",
+          "Book": "BOOKE",
+          "Fexan": "FEXAN",
+          "Gecko": "GECKO",
+          "Gidmy": "GIDME",
+          "Makai": "MAKAI"
+        },
+        "R8R": {
+          "Alana": "ALANA",
+          "Book": "BOOKE",
+          "Colis": "COLIS",
+          "Eveve": "EVEVE",
+          "Gecko": "GECKO",
+          "Hadig": "HADIG",
+          "Huxor": "HUXOR",
+          "Kitke": "KITKE",
+          "Penre": "PENRE"
+        },
+        "Y4R": {
+          "Gecko": "GECKO",
+          "Harry": "HAURY",
+          "Hubap": "HUBAP",
+          "Jogob": "JOGOB",
+          "Julie": "JULLE",
+          "Keola": "KEOLA",
+          "Luyev": "LUYEV",
+          "Richew": "RCHEW",
+          "pearly": "PERLY"
+        },
+        "Y8L": {
+          "Book": "BOOKE",
+          "Capvi": "CAPVI",
+          "Gecko": "GECKO",
+          "Jungle": "JUNGL",
+          "Ookah": "OOKAH",
+          "Pako": "PAKOE",
+          "Selic": "SELIC"
+        },
+        "Z4R": {
+          "Alana": "ALANA",
+          "Cixop": "CIXOP",
+          "Debry": "DEBRY",
+          "Harry": "HAURY",
+          "Hubap": "HUBAP",
+          "Oo La Jee": "ULAJY",
+          "Wikur": "WIKUR",
+          "Yetuc": "YETUC",
+          "Zepas": "ZEPAS",
+          "Zumwe": "XUMWE",
+          "pearly": "PERLY",
+          "worub": "WORUB"
+        },
+        "Z8L": {
+          "Fog Tree": "FGTRE",
+          "Jibni": "JIBNI",
+          "Makoa": "MAKOA",
+          "Ookah": "OOKAH",
+          "Selic": "SELIC",
+          "Zobux": "ZOBUX",
+          "Zusly": "XUSLY"
+        }
+      },
+      "DepartureAirport": "KLAX",
+      "STAR": "MAGGI3",
+      "Route": [
+        "BAMBO",
+        "GRITL",
+        "CKH",
+        "PHNL"
+      ],
+      "Altitude": 14043,
+      "Heading": 220,
+      "Speed": 368,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8L",
+        "26R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "Fedex 10 zero three": {
+      "Callsign": "FDX1003",
+      "AircraftType": "B752",
+      "Fixes": {
+        "Daniel K. Inouye": "PHNL",
+        "Kahului": "PHOG",
+        "LANAI": "LNY"
+      },
+      "DepartureAirport": "PHNL",
+      "SID": "PALAY3",
+      "Route": [
+        "LNY",
+        "PHOG"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LNY",
+          "Location": "N020.45.52.212,W156.58.07.994"
+        },
+        {
+          "Fix": "PHOG",
+          "Location": "N020.53.55.137,W156.25.49.676"
+        }
+      ],
+      "Position": "N021.15.02.760,W157.52.06.873",
+      "Altitude": 4864,
+      "Heading": 108,
+      "Speed": 224,
+      "State": "departure",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L"
+    },
+    "United 11 75 heavy": {
+      "Callsign": "UAL1175",
+      "AircraftType": "B77W",
+      "Fixes": {
+        "Book": "BOOKE",
+        "Daniel K. Inouye": "PHNL",
+        "Fog Tree": "FGTRE",
+        "Ookah": "OOKAH",
+        "Pako": "PAKOE",
+        "Selic": "SELIC"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 8L": "I8L",
+        "ILS Y Runway 4R": "IY4R",
+        "ILS Z Runway 4R": "IZ4R",
+        "RNAV Runway 4L": "R4L",
+        "RNAV Runway 8R": "R8R",
+        "RNAV Y Runway 4R": "Y4R",
+        "RNAV Y Runway 8L": "Y8L",
+        "RNAV Z Runway 4R": "Z4R",
+        "RNAV Z Runway 8L": "Z8L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway eight right": "8R",
+        "visual approach runway four left": "4L",
+        "visual approach runway four right": "4R",
+        "visual eight left": "8L",
+        "visual eight right": "8R",
+        "visual four left": "4L",
+        "visual four right": "4R",
+        "visual runway eight left": "8L",
+        "visual runway eight right": "8R",
+        "visual runway four left": "4L",
+        "visual runway four right": "4R"
+      },
+      "ApproachFixes": {
+        "I8L": {
+          "Book": "BOOKE",
+          "Fog Tree": "FGTRE",
+          "Ookah": "OOKAH",
+          "Pako": "PAKOE",
+          "Selic": "SELIC"
+        },
+        "IY4R": {
+          "Alana": "ALANA",
+          "Debry": "DEBRY",
+          "Hogro": "HOGRO",
+          "Hubap": "HUBAP",
+          "Yepgu": "YEPGU",
+          "pearly": "PERLY"
+        },
+        "IZ4R": {
+          "Alana": "ALANA",
+          "Debry": "DEBRY",
+          "Harry": "HAURY",
+          "Yepgu": "YEPGU",
+          "pearly": "PERLY"
+        },
+        "R4L": {
+          "Alana": "ALANA",
+          "Book": "BOOKE",
+          "Fexan": "FEXAN",
+          "Gecko": "GECKO",
+          "Gidmy": "GIDME",
+          "Makai": "MAKAI"
+        },
+        "R8R": {
+          "Alana": "ALANA",
+          "Book": "BOOKE",
+          "Colis": "COLIS",
+          "Eveve": "EVEVE",
+          "Gecko": "GECKO",
+          "Hadig": "HADIG",
+          "Huxor": "HUXOR",
+          "Kitke": "KITKE",
+          "Penre": "PENRE"
+        },
+        "Y4R": {
+          "Gecko": "GECKO",
+          "Harry": "HAURY",
+          "Hubap": "HUBAP",
+          "Jogob": "JOGOB",
+          "Julie": "JULLE",
+          "Keola": "KEOLA",
+          "Luyev": "LUYEV",
+          "Richew": "RCHEW",
+          "pearly": "PERLY"
+        },
+        "Y8L": {
+          "Book": "BOOKE",
+          "Capvi": "CAPVI",
+          "Gecko": "GECKO",
+          "Jungle": "JUNGL",
+          "Ookah": "OOKAH",
+          "Pako": "PAKOE",
+          "Selic": "SELIC"
+        },
+        "Z4R": {
+          "Alana": "ALANA",
+          "Cixop": "CIXOP",
+          "Debry": "DEBRY",
+          "Harry": "HAURY",
+          "Hubap": "HUBAP",
+          "Oo La Jee": "ULAJY",
+          "Wikur": "WIKUR",
+          "Yetuc": "YETUC",
+          "Zepas": "ZEPAS",
+          "Zumwe": "XUMWE",
+          "pearly": "PERLY",
+          "worub": "WORUB"
+        },
+        "Z8L": {
+          "Fog Tree": "FGTRE",
+          "Jibni": "JIBNI",
+          "Makoa": "MAKOA",
+          "Ookah": "OOKAH",
+          "Selic": "SELIC",
+          "Zobux": "ZOBUX",
+          "Zusly": "XUSLY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 8L",
+      "DepartureAirport": "KSFO",
+      "STAR": "MAGGI3",
+      "Route": [
+        "PHNL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PHNL",
+          "Location": "N021.19.04.171,W157.55.12.927"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOOKE",
+            "Location": "N021.27.47.154,W158.26.59.384",
+            "IAF": true
+          },
+          {
+            "Fix": "SELIC",
+            "Location": "N021.19.30.085,W158.13.11.015",
+            "IF": true
+          },
+          {
+            "Fix": "FGTRE",
+            "Location": "N021.19.30.682,W158.03.46.043",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "OOKAH",
+            "Location": "N021.14.17.043,W157.59.41.817",
+            "IAF": true
+          },
+          {
+            "Fix": "PAKOE",
+            "Location": "N021.14.16.961,W158.13.10.686"
+          },
+          {
+            "Fix": "SELIC",
+            "Location": "N021.19.30.085,W158.13.11.015",
+            "IF": true
+          },
+          {
+            "Fix": "FGTRE",
+            "Location": "N021.19.30.682,W158.03.46.043",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N021.16.24.333,W158.15.16.094",
+      "Altitude": 4000,
+      "Heading": 25,
+      "Speed": 263,
+      "AssignedHeading": 30,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8L",
+        "26R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Alaska eight twenty five HF at bridge expect ILS runway\"",
+    "[local-stt] tokens: [alaska eight twenty five hf at bridge expect ils runway]",
+    "[local-stt]   [7,9) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI8L] (evidence 7.85)",
+    "[local-stt] callsign ASA825 [0,4): evidence 10.40 (name 1.00, ident 1.00), instructions 5.85 [EI8L]",
+    "[local-stt] === DecodeTranscript END: \"ASA825 EI8L\" (time=6.3808ms) ==="
+  ],
+  "report": "2026-11-30/001552.634-2294"
+}

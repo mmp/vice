@@ -1,0 +1,245 @@
+{
+  "time": "2026-11-29T00:05:32.344475538Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LXSJIFYVVXT4EJYCQJHCINBET6",
+  "transcript": "southwest eight nine eight three turn left heading three six zero reduce speed to one eight zero",
+  "retry_transcript": "southwest eight ninety three turn left heading three six zero reduce speed to one eight zero",
+  "whisper_duration_ms": 461.684,
+  "audio_duration_ms": 4424,
+  "processor": "GPU: NVIDIA GeForce RTX 3070 (8232MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SWA893",
+  "command": "L360 S180",
+  "stt_aircraft": {
+    "Delta 12 71": {
+      "Callsign": "DAL1271",
+      "LastAddressed": true,
+      "AircraftType": "A321",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Depot": "DEPOT",
+        "Grumpy": "GRMPI",
+        "Hartsfield": "KATL",
+        "Hit": "HITTT",
+        "Romm": "ROMMM",
+        "Sejay": "SEJAY",
+        "Slava": "SLVAA",
+        "Yuri": "YURII"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26R": "I6R",
+        "ILS Runway 27L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven left": "27L",
+        "visual approach runway two six right": "26R",
+        "visual runway two seven left": "27L",
+        "visual runway two six right": "26R",
+        "visual two seven left": "27L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I6R": {
+          "A jay": "AJAAY",
+          "Bamboo": "BAMBU",
+          "Hainz": "HAINZ",
+          "Zelow": "ZELOW"
+        },
+        "I7L": {
+          "Depot": "DEPOT",
+          "Grumpy": "GRMPI",
+          "Romm": "ROMMM",
+          "Sejay": "SEJAY",
+          "Slava": "SLVAA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27L",
+      "DepartureAirport": "KFLL",
+      "STAR": "HOBTT3",
+      "Route": [
+        "HITTT",
+        "YURII",
+        "KATL"
+      ],
+      "Altitude": 3000,
+      "Heading": 339,
+      "Speed": 193,
+      "AssignedHeading": 305,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    },
+    "Delta 17 37": {
+      "Callsign": "DAL1737",
+      "AircraftType": "B712",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Depot": "DEPOT",
+        "Grumpy": "GRMPI",
+        "Hartsfield": "KATL",
+        "Hit": "HITTT",
+        "Romm": "ROMMM",
+        "Sejay": "SEJAY",
+        "Slava": "SLVAA",
+        "Yuri": "YURII"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26R": "I6R",
+        "ILS Runway 27L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven left": "27L",
+        "visual approach runway two six right": "26R",
+        "visual runway two seven left": "27L",
+        "visual runway two six right": "26R",
+        "visual two seven left": "27L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I6R": {
+          "A jay": "AJAAY",
+          "Bamboo": "BAMBU",
+          "Hainz": "HAINZ",
+          "Zelow": "ZELOW"
+        },
+        "I7L": {
+          "Depot": "DEPOT",
+          "Grumpy": "GRMPI",
+          "Romm": "ROMMM",
+          "Sejay": "SEJAY",
+          "Slava": "SLVAA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27L",
+      "DepartureAirport": "KCHA",
+      "STAR": "HOBTT3",
+      "Route": [
+        "HITTT",
+        "YURII",
+        "KATL"
+      ],
+      "Altitude": 4000,
+      "Heading": 96,
+      "Speed": 237,
+      "State": "arrival",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    },
+    "Delta eight 51": {
+      "Callsign": "DAL851",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Depot": "DEPOT",
+        "Grumpy": "GRMPI",
+        "Hartsfield": "KATL",
+        "Hit": "HITTT",
+        "Romm": "ROMMM",
+        "Sejay": "SEJAY",
+        "Slava": "SLVAA",
+        "Yuri": "YURII"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26R": "I6R",
+        "ILS Runway 27L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven left": "27L",
+        "visual approach runway two six right": "26R",
+        "visual runway two seven left": "27L",
+        "visual runway two six right": "26R",
+        "visual two seven left": "27L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I6R": {
+          "A jay": "AJAAY",
+          "Bamboo": "BAMBU",
+          "Hainz": "HAINZ",
+          "Zelow": "ZELOW"
+        },
+        "I7L": {
+          "Depot": "DEPOT",
+          "Grumpy": "GRMPI",
+          "Romm": "ROMMM",
+          "Sejay": "SEJAY",
+          "Slava": "SLVAA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27L",
+      "DepartureAirport": "KMEM",
+      "STAR": "HOBTT3",
+      "Route": [
+        "HITTT",
+        "YURII",
+        "KATL"
+      ],
+      "Altitude": 5318,
+      "Heading": 96,
+      "Speed": 242,
+      "State": "arrival",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    },
+    "Southwest eight 93": {
+      "Callsign": "SWA893",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Hartsfield": "KATL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 26R": "I6R",
+        "ILS Runway 27L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven left": "27L",
+        "visual approach runway two six right": "26R",
+        "visual runway two seven left": "27L",
+        "visual runway two six right": "26R",
+        "visual two seven left": "27L",
+        "visual two six right": "26R"
+      },
+      "ApproachFixes": {
+        "I6R": {
+          "A jay": "AJAAY",
+          "Bamboo": "BAMBU",
+          "Hainz": "HAINZ",
+          "Zelow": "ZELOW"
+        },
+        "I7L": {
+          "Depot": "DEPOT",
+          "Grumpy": "GRMPI",
+          "Romm": "ROMMM",
+          "Sejay": "SEJAY",
+          "Slava": "SLVAA"
+        }
+      },
+      "DepartureAirport": "KBNA",
+      "STAR": "HOBTT3",
+      "Route": [
+        "KATL"
+      ],
+      "Altitude": 3000,
+      "Heading": 95,
+      "Speed": 233,
+      "AssignedHeading": 95,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest eight 93 turn left heading three six zero reduce speed to one eight zero\"",
+    "[local-stt] tokens: [southwest eight 93 turn left heading three six zero reduce speed to one eight zero]",
+    "[local-stt]   [3,9) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L360] (evidence 15.30)",
+    "[local-stt]   [9,15) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S180] (evidence 12.55)",
+    "[local-stt] callsign SWA893 [0,3): evidence 9.70 (name 1.00, ident 1.00), instructions 23.85 [L360 S180]",
+    "[local-stt] === DecodeTranscript END: \"SWA893 L360 S180\" (time=10.2212ms) ==="
+  ],
+  "report": "2026-11-29/000532.344-105"
+}

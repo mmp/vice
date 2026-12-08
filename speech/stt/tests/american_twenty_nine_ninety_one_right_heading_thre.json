@@ -1,0 +1,1233 @@
+{
+  "time": "2026-12-07T08:22:08.296041737Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "PLOWO4Y6SGSNFC7EHE2LGBDHZQ",
+  "transcript": "american twenty nine ninety one right heading three six zero vectors approach",
+  "whisper_duration_ms": 94.922,
+  "audio_duration_ms": 3304,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "AAL2991",
+  "command": "R360",
+  "stt_aircraft": {
+    "American 19 26": {
+      "Callsign": "AAL1926",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Hazel": "HAZIL",
+        "Meemaw": "MEMAW",
+        "Ruzko": "RZUKO",
+        "Seika": "SEIKA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KSTL",
+      "STAR": "BENKY6",
+      "Route": [
+        "MEMAW",
+        "RZUKO",
+        "HAZIL",
+        "SEIKA",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MEMAW",
+          "Location": "N041.57.56.458,W087.30.43.423"
+        },
+        {
+          "Fix": "RZUKO",
+          "Location": "N041.57.56.856,W087.34.55.916"
+        },
+        {
+          "Fix": "HAZIL",
+          "Location": "N041.57.57.104,W087.39.08.464"
+        },
+        {
+          "Fix": "SEIKA",
+          "Location": "N041.57.57.145,W087.46.47.748"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.58.17.772,W087.30.26.779",
+      "Altitude": 5000,
+      "Heading": 270,
+      "Speed": 257,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    },
+    "American 29 91": {
+      "Callsign": "AAL2991",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Clouseau": "CLUSO",
+        "Coen": "KOENN",
+        "Hanni": "HANNI",
+        "Hazel": "HAZIL",
+        "Jorjo": "JORJO",
+        "Kayto": "KAYTO",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Monks": "MONKZ",
+        "Pink": "PINKK",
+        "Possum": "POSSM",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KCHS",
+      "STAR": "VEECK5",
+      "Route": [
+        "HANNI",
+        "CLUSO",
+        "KAYTO",
+        "PINKK",
+        "MONKZ",
+        "JORJO",
+        "POSSM",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HANNI",
+          "Location": "N041.30.11.370,W087.21.32.294"
+        },
+        {
+          "Fix": "CLUSO",
+          "Location": "N041.39.17.048,W087.29.41.597"
+        },
+        {
+          "Fix": "KAYTO",
+          "Location": "N041.43.55.784,W087.34.58.883"
+        },
+        {
+          "Fix": "PINKK",
+          "Location": "N041.49.54.255,W087.41.40.543"
+        },
+        {
+          "Fix": "MONKZ",
+          "Location": "N041.53.03.590,W087.48.06.492"
+        },
+        {
+          "Fix": "JORJO",
+          "Location": "N041.53.04.140,W087.59.18.773"
+        },
+        {
+          "Fix": "POSSM",
+          "Location": "N041.52.28.777,W088.16.30.637"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.27.59.315,W087.18.54.228",
+      "Altitude": 10262,
+      "Heading": 324,
+      "Speed": 283,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    },
+    "Copa two 28": {
+      "Callsign": "CMP228",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Clouseau": "CLUSO",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Jorjo": "JORJO",
+        "Kayto": "KAYTO",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Monks": "MONKZ",
+        "Pink": "PINKK",
+        "Possum": "POSSM",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "MPTO",
+      "STAR": "VEECK5",
+      "Route": [
+        "CLUSO",
+        "KAYTO",
+        "PINKK",
+        "MONKZ",
+        "JORJO",
+        "POSSM",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CLUSO",
+          "Location": "N041.39.17.048,W087.29.41.597"
+        },
+        {
+          "Fix": "KAYTO",
+          "Location": "N041.43.55.784,W087.34.58.883"
+        },
+        {
+          "Fix": "PINKK",
+          "Location": "N041.49.54.255,W087.41.40.543"
+        },
+        {
+          "Fix": "MONKZ",
+          "Location": "N041.53.03.590,W087.48.06.492"
+        },
+        {
+          "Fix": "JORJO",
+          "Location": "N041.53.04.140,W087.59.18.773"
+        },
+        {
+          "Fix": "POSSM",
+          "Location": "N041.52.28.777,W088.16.30.637"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.57.25.875,W087.24.54.415",
+      "Altitude": 5000,
+      "Heading": 337,
+      "Speed": 262,
+      "AssignedHeading": 300,
+      "State": "cleared approach",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    },
+    "Envoy 34 65": {
+      "Callsign": "ENY3465",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Jorjo": "JORJO",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Monks": "MONKZ",
+        "Petah": "PETAH",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Tony": "TONIE",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KBHM",
+      "STAR": "BENKY6",
+      "Route": [
+        "PETAH",
+        "JORJO",
+        "MONKZ",
+        "TONIE",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PETAH",
+          "Location": "N041.53.07.861,W088.09.00.225"
+        },
+        {
+          "Fix": "JORJO",
+          "Location": "N041.53.04.140,W087.59.18.773"
+        },
+        {
+          "Fix": "MONKZ",
+          "Location": "N041.53.03.590,W087.48.06.492"
+        },
+        {
+          "Fix": "TONIE",
+          "Location": "N041.53.01.379,W087.29.26.738"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.46.58.528,W088.16.23.468",
+      "Altitude": 7310,
+      "Heading": 44,
+      "Speed": 269,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    },
+    "Envoy 37 30": {
+      "Callsign": "ENY3730",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Jorjo": "JORJO",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Monks": "MONKZ",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Tony": "TONIE",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KOMA",
+      "STAR": "BENKY6",
+      "Route": [
+        "JORJO",
+        "MONKZ",
+        "TONIE",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JORJO",
+          "Location": "N041.53.04.140,W087.59.18.773"
+        },
+        {
+          "Fix": "MONKZ",
+          "Location": "N041.53.03.590,W087.48.06.492"
+        },
+        {
+          "Fix": "TONIE",
+          "Location": "N041.53.01.379,W087.29.26.738"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.53.09.193,W088.07.53.840",
+      "Altitude": 7000,
+      "Heading": 85,
+      "Speed": 273,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    },
+    "ExecJet four 34": {
+      "Callsign": "EJA434",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Tony": "TONIE",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KPIA",
+      "STAR": "BENKY6",
+      "Route": [
+        "TONIE",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TONIE",
+          "Location": "N041.53.01.379,W087.29.26.738"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.53.01.475,W087.31.00.260",
+      "Altitude": 5979,
+      "Heading": 91,
+      "Speed": 270,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    },
+    "United 12 15": {
+      "Callsign": "UAL1215",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Clouseau": "CLUSO",
+        "Coen": "KOENN",
+        "Hanni": "HANNI",
+        "Hazel": "HAZIL",
+        "Jorjo": "JORJO",
+        "Kayto": "KAYTO",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Monks": "MONKZ",
+        "Pink": "PINKK",
+        "Possum": "POSSM",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KSAV",
+      "STAR": "VEECK5",
+      "Route": [
+        "HANNI",
+        "CLUSO",
+        "KAYTO",
+        "PINKK",
+        "MONKZ",
+        "JORJO",
+        "POSSM",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HANNI",
+          "Location": "N041.30.11.370,W087.21.32.294"
+        },
+        {
+          "Fix": "CLUSO",
+          "Location": "N041.39.17.048,W087.29.41.597"
+        },
+        {
+          "Fix": "KAYTO",
+          "Location": "N041.43.55.784,W087.34.58.883"
+        },
+        {
+          "Fix": "PINKK",
+          "Location": "N041.49.54.255,W087.41.40.543"
+        },
+        {
+          "Fix": "MONKZ",
+          "Location": "N041.53.03.590,W087.48.06.492"
+        },
+        {
+          "Fix": "JORJO",
+          "Location": "N041.53.04.140,W087.59.18.773"
+        },
+        {
+          "Fix": "POSSM",
+          "Location": "N041.52.28.777,W088.16.30.637"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.44.30.460,W087.22.59.772",
+      "Altitude": 8000,
+      "Heading": 360,
+      "Speed": 263,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    },
+    "embraer legacy five hundred two echo echo": {
+      "Callsign": "N682EE/T",
+      "LastHeard": true,
+      "AircraftType": "E550",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Monks": "MONKZ",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Tony": "TONIE",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KMUT",
+      "STAR": "BENKY6",
+      "Route": [
+        "MONKZ",
+        "TONIE",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MONKZ",
+          "Location": "N041.53.03.590,W087.48.06.492"
+        },
+        {
+          "Fix": "TONIE",
+          "Location": "N041.53.01.379,W087.29.26.738"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.53.03.673,W087.49.24.248",
+      "Altitude": 7000,
+      "Heading": 91,
+      "Speed": 276,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    },
+    "legacy five hundred two echo echo": {
+      "Callsign": "N682EE/T",
+      "LastHeard": true,
+      "AircraftType": "E550",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Monks": "MONKZ",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Tony": "TONIE",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KMUT",
+      "STAR": "BENKY6",
+      "Route": [
+        "MONKZ",
+        "TONIE",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MONKZ",
+          "Location": "N041.53.03.590,W087.48.06.492"
+        },
+        {
+          "Fix": "TONIE",
+          "Location": "N041.53.01.379,W087.29.26.738"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.53.03.673,W087.49.24.248",
+      "Altitude": 7000,
+      "Heading": 91,
+      "Speed": 276,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    },
+    "november six eight two echo echo": {
+      "Callsign": "N682EE",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "E550",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Coen": "KOENN",
+        "Hazel": "HAZIL",
+        "Landuh": "LNDUH",
+        "Meemaw": "MEMAW",
+        "Monks": "MONKZ",
+        "Ruzko": "RZUKO",
+        "Santoe": "SNTOE",
+        "Seika": "SEIKA",
+        "Tony": "TONIE",
+        "Vogler": "VOGLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual runway two eight center": "28C",
+        "visual two eight center": "28C"
+      },
+      "ApproachFixes": {
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28C",
+      "DepartureAirport": "KMUT",
+      "STAR": "BENKY6",
+      "Route": [
+        "MONKZ",
+        "TONIE",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MONKZ",
+          "Location": "N041.53.03.590,W087.48.06.492"
+        },
+        {
+          "Fix": "TONIE",
+          "Location": "N041.53.01.379,W087.29.26.738"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "VOGLR",
+            "Location": "N041.56.41.998,W086.55.06.994",
+            "IAF": true
+          },
+          {
+            "Fix": "LNDUH",
+            "Location": "N041.57.54.357,W087.18.05.943"
+          },
+          {
+            "Fix": "SNTOE",
+            "Location": "N041.57.55.209,W087.22.18.409"
+          },
+          {
+            "Fix": "KOENN",
+            "Location": "N041.57.55.909,W087.26.30.902"
+          },
+          {
+            "Fix": "MEMAW",
+            "Location": "N041.57.56.458,W087.30.43.423"
+          },
+          {
+            "Fix": "RZUKO",
+            "Location": "N041.57.56.856,W087.34.55.916",
+            "IF": true
+          },
+          {
+            "Fix": "HAZIL",
+            "Location": "N041.57.57.104,W087.39.08.464"
+          },
+          {
+            "Fix": "SEIKA",
+            "Location": "N041.57.57.145,W087.46.47.748",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.53.03.673,W087.49.24.248",
+      "Altitude": 7000,
+      "Heading": 91,
+      "Speed": 276,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4R",
+        "22L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"american twenty nine ninety one right heading three six zero vectors approach\"",
+    "[local-stt] tokens: [american twenty nine ninety one right heading three six zero vectors approach]",
+    "[local-stt]   [5,10) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R360] (evidence 12.15)",
+    "[local-stt] callsign AAL2991 [0,5): evidence 15.80 (name 1.00, ident 1.00), instructions 10.15 [R360]",
+    "[local-stt] === DecodeTranscript END: \"AAL2991 R360\" (time=6.7493ms) ==="
+  ],
+  "report": "2026-12-07/082208.296-4233"
+}

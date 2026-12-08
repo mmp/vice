@@ -1,0 +1,736 @@
+{
+  "time": "2026-12-01T07:29:22.226607227Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "5UMGY6L3F3M7I24LIVJGHYH5XS",
+  "transcript": "november four nine eight two romeo turn right direct to juliett climb maintain one five thousand",
+  "retry_transcript": "november four nine eight two romeo turn right direct to juliett climb maintain one five thousand",
+  "whisper_duration_ms": 550.648,
+  "audio_duration_ms": 4680,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12329MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N4982R",
+  "command": "RDJLI C150",
+  "stt_aircraft": {
+    "Alaska two 17": {
+      "Callsign": "ASA217",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Malit": "MALIT",
+        "Moto": "MMOTO",
+        "SANTA CATALINA": "SXC",
+        "San Diego": "KSAN",
+        "gopher": "GOFUR"
+      },
+      "DepartureAirport": "KSAN",
+      "SID": "MMOTO2",
+      "Route": [
+        "GOFUR",
+        "MMOTO",
+        "SXC",
+        "MALIT",
+        "FICKY",
+        "PHLI"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "GOFUR",
+          "Location": "N033.10.29.722,W117.35.26.156"
+        },
+        {
+          "Fix": "MMOTO",
+          "Location": "N033.16.10.422,W117.41.42.932"
+        },
+        {
+          "Fix": "SXC",
+          "Location": "N033.22.30.192,W118.25.11.663"
+        },
+        {
+          "Fix": "MALIT",
+          "Location": "N032.28.32.136,W119.35.28.271"
+        },
+        {
+          "Fix": "FICKY",
+          "Location": "N031.33.27.380,W121.23.30.452"
+        },
+        {
+          "Fix": "PHLI",
+          "Location": "N021.58.33.544,W159.20.20.251"
+        }
+      ],
+      "Position": "N033.03.51.536,W117.28.29.609",
+      "Altitude": 13172,
+      "Heading": 306,
+      "Speed": 354,
+      "State": "departure",
+      "ControllerFrequency": "5N",
+      "TrackingController": "C21"
+    },
+    "Alaska two 32": {
+      "Callsign": "ASA232",
+      "LastAddressed": true,
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Echo": "ECHHO",
+        "Malit": "MALIT",
+        "Moto": "MMOTO",
+        "SANTA CATALINA": "SXC",
+        "San Diego": "KSAN",
+        "gopher": "GOFUR"
+      },
+      "DepartureAirport": "KSAN",
+      "SID": "MMOTO2",
+      "Route": [
+        "ECHHO",
+        "GOFUR",
+        "MMOTO",
+        "SXC",
+        "MALIT",
+        "FICKY",
+        "PHOG"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ECHHO",
+          "Location": "N032.58.01.443,W117.22.23.408"
+        },
+        {
+          "Fix": "GOFUR",
+          "Location": "N033.10.29.722,W117.35.26.156"
+        },
+        {
+          "Fix": "MMOTO",
+          "Location": "N033.16.10.422,W117.41.42.932"
+        },
+        {
+          "Fix": "SXC",
+          "Location": "N033.22.30.192,W118.25.11.663"
+        },
+        {
+          "Fix": "MALIT",
+          "Location": "N032.28.32.136,W119.35.28.271"
+        },
+        {
+          "Fix": "FICKY",
+          "Location": "N031.33.27.380,W121.23.30.452"
+        },
+        {
+          "Fix": "PHOG",
+          "Location": "N020.53.55.137,W156.25.49.676"
+        }
+      ],
+      "Position": "N032.53.11.349,W117.17.19.828",
+      "Altitude": 12275,
+      "Heading": 306,
+      "Speed": 347,
+      "State": "departure",
+      "ControllerFrequency": "5N",
+      "TrackingController": "C21"
+    },
+    "Grumman Cheetah niner zero romeo": {
+      "Callsign": "N1390R/T",
+      "AircraftType": "AA5",
+      "Fixes": {
+        "Chino": "KCNO",
+        "Holvi": "HOLVI",
+        "McClellan-Palomar": "KCRQ",
+        "Trip": "TRRIP",
+        "swag": "SWWAG"
+      },
+      "CandidateApproaches": {
+        "RNAV Z Runway 6": "RZ6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "RZ6": {
+          "Degle": "DEGLE",
+          "Flee": "FLEEE",
+          "Holvi": "HOLVI",
+          "JULIAN": "JLI",
+          "Pasmy": "PASME",
+          "Pass-if": "PACIF",
+          "Robin": "ROBNN",
+          "Tanner": "TANNR",
+          "Trip": "TRRIP",
+          "Yagzy": "YAGZY",
+          "Zasog": "ZASOG",
+          "swag": "SWWAG"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 6",
+      "DepartureAirport": "KCNO",
+      "Route": [
+        "TRRIP",
+        "HOLVI",
+        "SWWAG",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TRRIP",
+          "Location": "N033.13.42.216,W117.16.57.114"
+        },
+        {
+          "Fix": "HOLVI",
+          "Location": "N033.12.41.393,W117.23.22.102"
+        },
+        {
+          "Fix": "SWWAG",
+          "Location": "N033.06.50.861,W117.22.02.698"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "JLI",
+            "Location": "N033.08.25.659,W116.35.09.375",
+            "IAF": true
+          },
+          {
+            "Fix": "ROBNN",
+            "Location": "N033.12.12.527,W117.06.12.573"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "PACIF",
+            "Location": "N033.17.09.185,W117.44.52.913",
+            "IAF": true
+          },
+          {
+            "Fix": "YAGZY",
+            "Location": "N033.09.36.383,W117.31.21.820",
+            "IF": true
+          },
+          {
+            "Fix": "FLEEE",
+            "Location": "N033.06.17.764,W117.25.26.055"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TANNR",
+            "Location": "N033.28.35.899,W117.09.40.929",
+            "IAF": true
+          },
+          {
+            "Fix": "PASME",
+            "Location": "N033.17.00.108,W117.12.22.236"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ZASOG",
+            "Location": "N033.18.32.640,W116.36.58.716",
+            "IAF": true
+          },
+          {
+            "Fix": "DEGLE",
+            "Location": "N033.16.05.093,W117.07.01.737"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.14.26.107,W117.15.55.563",
+      "Altitude": 5661,
+      "Heading": 214,
+      "Speed": 120,
+      "State": "cleared approach",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5U",
+      "AddressingForm": 1
+    },
+    "Grumman Tiger niner zero romeo": {
+      "Callsign": "N1390R/T",
+      "AircraftType": "AA5",
+      "Fixes": {
+        "Chino": "KCNO",
+        "Holvi": "HOLVI",
+        "McClellan-Palomar": "KCRQ",
+        "Trip": "TRRIP",
+        "swag": "SWWAG"
+      },
+      "CandidateApproaches": {
+        "RNAV Z Runway 6": "RZ6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "RZ6": {
+          "Degle": "DEGLE",
+          "Flee": "FLEEE",
+          "Holvi": "HOLVI",
+          "JULIAN": "JLI",
+          "Pasmy": "PASME",
+          "Pass-if": "PACIF",
+          "Robin": "ROBNN",
+          "Tanner": "TANNR",
+          "Trip": "TRRIP",
+          "Yagzy": "YAGZY",
+          "Zasog": "ZASOG",
+          "swag": "SWWAG"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 6",
+      "DepartureAirport": "KCNO",
+      "Route": [
+        "TRRIP",
+        "HOLVI",
+        "SWWAG",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TRRIP",
+          "Location": "N033.13.42.216,W117.16.57.114"
+        },
+        {
+          "Fix": "HOLVI",
+          "Location": "N033.12.41.393,W117.23.22.102"
+        },
+        {
+          "Fix": "SWWAG",
+          "Location": "N033.06.50.861,W117.22.02.698"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "JLI",
+            "Location": "N033.08.25.659,W116.35.09.375",
+            "IAF": true
+          },
+          {
+            "Fix": "ROBNN",
+            "Location": "N033.12.12.527,W117.06.12.573"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "PACIF",
+            "Location": "N033.17.09.185,W117.44.52.913",
+            "IAF": true
+          },
+          {
+            "Fix": "YAGZY",
+            "Location": "N033.09.36.383,W117.31.21.820",
+            "IF": true
+          },
+          {
+            "Fix": "FLEEE",
+            "Location": "N033.06.17.764,W117.25.26.055"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TANNR",
+            "Location": "N033.28.35.899,W117.09.40.929",
+            "IAF": true
+          },
+          {
+            "Fix": "PASME",
+            "Location": "N033.17.00.108,W117.12.22.236"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ZASOG",
+            "Location": "N033.18.32.640,W116.36.58.716",
+            "IAF": true
+          },
+          {
+            "Fix": "DEGLE",
+            "Location": "N033.16.05.093,W117.07.01.737"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.14.26.107,W117.15.55.563",
+      "Altitude": 5661,
+      "Heading": 214,
+      "Speed": 120,
+      "State": "cleared approach",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5U",
+      "AddressingForm": 1
+    },
+    "king air three fifty eight two romeo": {
+      "Callsign": "N4982R/T",
+      "AircraftType": "B350",
+      "Fixes": {
+        "JULIAN": "JLI",
+        "Montgomery-Gibbs Executive": "KMYF"
+      },
+      "DepartureAirport": "KMYF",
+      "Route": [
+        "JLI",
+        "KAFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JLI",
+          "Location": "N033.08.25.659,W116.35.09.375"
+        },
+        {
+          "Fix": "KAFW",
+          "Location": "N032.59.25.104,W097.19.09.938"
+        }
+      ],
+      "Position": "N032.48.35.167,W117.11.42.575",
+      "HeadingLeg": true,
+      "Altitude": 2934,
+      "Heading": 280,
+      "Speed": 229,
+      "State": "departure",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N",
+      "AddressingForm": 1
+    },
+    "november four niner eight two romeo": {
+      "Callsign": "N4982R",
+      "AircraftType": "B350",
+      "Fixes": {
+        "JULIAN": "JLI",
+        "Montgomery-Gibbs Executive": "KMYF"
+      },
+      "DepartureAirport": "KMYF",
+      "Route": [
+        "JLI",
+        "KAFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JLI",
+          "Location": "N033.08.25.659,W116.35.09.375"
+        },
+        {
+          "Fix": "KAFW",
+          "Location": "N032.59.25.104,W097.19.09.938"
+        }
+      ],
+      "Position": "N032.48.35.167,W117.11.42.575",
+      "HeadingLeg": true,
+      "Altitude": 2934,
+      "Heading": 280,
+      "Speed": 229,
+      "State": "departure",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N"
+    },
+    "november one three niner zero romeo": {
+      "Callsign": "N1390R",
+      "AircraftType": "AA5",
+      "Fixes": {
+        "Chino": "KCNO",
+        "Holvi": "HOLVI",
+        "McClellan-Palomar": "KCRQ",
+        "Trip": "TRRIP",
+        "swag": "SWWAG"
+      },
+      "CandidateApproaches": {
+        "RNAV Z Runway 6": "RZ6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "RZ6": {
+          "Degle": "DEGLE",
+          "Flee": "FLEEE",
+          "Holvi": "HOLVI",
+          "JULIAN": "JLI",
+          "Pasmy": "PASME",
+          "Pass-if": "PACIF",
+          "Robin": "ROBNN",
+          "Tanner": "TANNR",
+          "Trip": "TRRIP",
+          "Yagzy": "YAGZY",
+          "Zasog": "ZASOG",
+          "swag": "SWWAG"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 6",
+      "DepartureAirport": "KCNO",
+      "Route": [
+        "TRRIP",
+        "HOLVI",
+        "SWWAG",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TRRIP",
+          "Location": "N033.13.42.216,W117.16.57.114"
+        },
+        {
+          "Fix": "HOLVI",
+          "Location": "N033.12.41.393,W117.23.22.102"
+        },
+        {
+          "Fix": "SWWAG",
+          "Location": "N033.06.50.861,W117.22.02.698"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "JLI",
+            "Location": "N033.08.25.659,W116.35.09.375",
+            "IAF": true
+          },
+          {
+            "Fix": "ROBNN",
+            "Location": "N033.12.12.527,W117.06.12.573"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "PACIF",
+            "Location": "N033.17.09.185,W117.44.52.913",
+            "IAF": true
+          },
+          {
+            "Fix": "YAGZY",
+            "Location": "N033.09.36.383,W117.31.21.820",
+            "IF": true
+          },
+          {
+            "Fix": "FLEEE",
+            "Location": "N033.06.17.764,W117.25.26.055"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TANNR",
+            "Location": "N033.28.35.899,W117.09.40.929",
+            "IAF": true
+          },
+          {
+            "Fix": "PASME",
+            "Location": "N033.17.00.108,W117.12.22.236"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ZASOG",
+            "Location": "N033.18.32.640,W116.36.58.716",
+            "IAF": true
+          },
+          {
+            "Fix": "DEGLE",
+            "Location": "N033.16.05.093,W117.07.01.737"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.14.26.107,W117.15.55.563",
+      "Altitude": 5661,
+      "Heading": 214,
+      "Speed": 120,
+      "State": "cleared approach",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5U"
+    },
+    "super king air eight two romeo": {
+      "Callsign": "N4982R/T",
+      "AircraftType": "B350",
+      "Fixes": {
+        "JULIAN": "JLI",
+        "Montgomery-Gibbs Executive": "KMYF"
+      },
+      "DepartureAirport": "KMYF",
+      "Route": [
+        "JLI",
+        "KAFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JLI",
+          "Location": "N033.08.25.659,W116.35.09.375"
+        },
+        {
+          "Fix": "KAFW",
+          "Location": "N032.59.25.104,W097.19.09.938"
+        }
+      ],
+      "Position": "N032.48.35.167,W117.11.42.575",
+      "HeadingLeg": true,
+      "Altitude": 2934,
+      "Heading": 280,
+      "Speed": 229,
+      "State": "departure",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november four niner eight two romeo turn right direct julian climb maintain one five thousand\"",
+    "[local-stt] tokens: [november four niner eight two romeo turn right direct julian climb maintain one five thousand]",
+    "[local-stt]   [7,10) \"[proceed] right [turn] direct [to] [at] {expected_fix}\" -\u003e [RDJLI] (evidence 9.35)",
+    "[local-stt]   [10,15) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C150] (evidence 14.30)",
+    "[local-stt] callsign N4982R [0,6): evidence 15.75 (name 1.00, ident 1.00), instructions 19.65 [RDJLI C150]",
+    "[local-stt] === DecodeTranscript END: \"N4982R RDJLI C150\" (time=11.1142ms) ==="
+  ],
+  "report": "2026-12-01/072922.226-6527"
+}

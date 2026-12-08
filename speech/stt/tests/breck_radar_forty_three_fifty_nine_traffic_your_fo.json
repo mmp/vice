@@ -1,0 +1,381 @@
+{
+  "time": "2026-11-22T20:58:18.571976979Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "Breck Radar Forty Three Fifty Nine traffic your following is ah twelve o'clock and five miles is ah Airbus A220 inbound norfolk",
+  "retry_transcript": "Break forty three fifty nine traffic your following is ah twelve o'clock and five miles is ah Airbus A220 inbound norfolk",
+  "whisper_duration_ms": 280.72,
+  "audio_duration_ms": 7880,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "RPA4359",
+  "command": "TRAFFIC/12/5/UNK",
+  "stt_aircraft": {
+    "American 31 87": {
+      "Callsign": "AAL3187",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Norfolk": "KORF"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "COUPN",
+        "KCLT"
+      ],
+      "Altitude": 10013,
+      "Heading": 271,
+      "Speed": 262,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Blue Streak 53 37": {
+      "Callsign": "JIA5337",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY",
+        "Ronald Reagan Washington National": "KDCA",
+        "Thump": "THHMP",
+        "hooky": "HOUKY"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "NUTIY",
+        "HOUKY",
+        "THHMP",
+        "KDCA"
+      ],
+      "Altitude": 5095,
+      "Heading": 296,
+      "Speed": 202,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Brickyard 43 59": {
+      "Callsign": "RPA4359",
+      "LastAddressed": true,
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Lufsy": "LUFSY",
+        "Norfolk": "KORF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Turks": "TERKS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23",
+      "STAR": "OUTLA1",
+      "Route": [
+        "LUFSY",
+        "KORF"
+      ],
+      "Altitude": 2000,
+      "Heading": 230,
+      "Speed": 223,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Piedmont 60 34": {
+      "Callsign": "PDT6034",
+      "AircraftType": "E145",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KCLT"
+      ],
+      "Altitude": 6709,
+      "Heading": 240,
+      "Speed": 262,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "november eight one five eight romeo": {
+      "Callsign": "N8158R",
+      "Fixes": {
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "Altitude": 4536,
+      "Heading": 347,
+      "Speed": 74,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november four six eight five kebeck": {
+      "Callsign": "N4685Q",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Tangier Island": "KTGI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 23": "R23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "R23": {
+          "Fubsy": "FUBSY",
+          "NORFOLK": "ORF",
+          "Zimon": "ZIMON"
+        }
+      },
+      "Altitude": 1094,
+      "Heading": 189,
+      "Speed": 71,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november niner six two whiskey lima": {
+      "Callsign": "N962WL",
+      "Fixes": {
+        "Elizabeth City": "KECG",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25": "I25",
+        "Localizer Runway 20": "L20",
+        "Localizer Runway 25": "L25",
+        "RNAV Runway 20": "R20",
+        "RNAV Runway 25": "R25"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five": "25",
+        "visual approach runway two zero": "20",
+        "visual runway two five": "25",
+        "visual runway two zero": "20",
+        "visual two five": "25",
+        "visual two zero": "20"
+      },
+      "ApproachFixes": {
+        "I25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "L20": {
+          "HARCUM": "HCM",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "L25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "R20": {
+          "HARCUM": "HCM",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "R25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Steve": "STEVE"
+        }
+      },
+      "Route": [
+        "KPHF"
+      ],
+      "Altitude": 6500,
+      "Heading": 332,
+      "Speed": 143,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    },
+    "november one five charlie mike": {
+      "Callsign": "N15CM",
+      "AircraftType": "HUSK",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Jimar": "JIMAR",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY",
+        "RALEIGH/DURHAM": "RDU",
+        "Triangle North Executive": "KLHZ",
+        "beaten": "BEETN"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "NUTIY",
+        "COUPN",
+        "BEETN",
+        "JIMAR",
+        "RDU",
+        "KLHZ"
+      ],
+      "Altitude": 6000,
+      "Heading": 282,
+      "Speed": 93,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "november seven zero zero yankee yankee": {
+      "Callsign": "N700YY",
+      "Fixes": {
+        "Suffolk Executive": "KSFQ"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 22": "R22"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two": "22",
+        "visual runway two two": "22",
+        "visual two two": "22"
+      },
+      "ApproachFixes": {
+        "R22": {
+          "Jovam": "JOVAM",
+          "Veghe": "VEGHE",
+          "Wolib": "WOLIB",
+          "Zaken": "ZAKEN"
+        }
+      },
+      "Altitude": 3519,
+      "Heading": 3,
+      "Speed": 143,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "7",
+        "25"
+      ]
+    },
+    "november six eight niner one uniform": {
+      "Callsign": "N6891U",
+      "Fixes": {
+        "Elizabeth City": "KECG",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25": "I25",
+        "Localizer Runway 20": "L20",
+        "Localizer Runway 25": "L25",
+        "RNAV Runway 20": "R20",
+        "RNAV Runway 25": "R25"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five": "25",
+        "visual approach runway two zero": "20",
+        "visual runway two five": "25",
+        "visual runway two zero": "20",
+        "visual two five": "25",
+        "visual two zero": "20"
+      },
+      "ApproachFixes": {
+        "I25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "L20": {
+          "HARCUM": "HCM",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "L25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Steve": "STEVE"
+        },
+        "R20": {
+          "HARCUM": "HCM",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Panly": "PANLE",
+          "Racot": "RACOT",
+          "Roboy": "ROBOY"
+        },
+        "R25": {
+          "HARCUM": "HCM",
+          "Hasba": "HASBA",
+          "NORFOLK": "ORF",
+          "Outla": "OUTLA",
+          "Steve": "STEVE"
+        }
+      },
+      "Route": [
+        "KPHF"
+      ],
+      "Altitude": 6500,
+      "Heading": 331,
+      "Speed": 96,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "7",
+        "25",
+        "2",
+        "20"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Brickyard Forty Three Fifty Nine traffic your following is twelve o'clock and five miles as airbus a two twenty inbound Norfolk\"",
+    "[local-stt] tokens: [brickyard forty three fifty nine traffic your following is twelve oclock and five miles as airbus a two twenty inbound norfolk]",
+    "[local-stt]   [5,14) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/15/UNK] (evidence 17.00)",
+    "[local-stt] callsign RPA4359 [0,5): evidence 15.75 (name 1.00, ident 1.00), instructions 15.00 [TRAFFIC/12/15/UNK]",
+    "[local-stt] === DecodeTranscript END: \"RPA4359 TRAFFIC/12/15/UNK\" (time=13.4867ms) ==="
+  ],
+  "report": "2026-11-22/205818.571-2016"
+}

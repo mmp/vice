@@ -1,0 +1,91 @@
+{
+  "time": "2026-11-21T03:41:21.366572179Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "IWIX6BWDPKKOEADSBK5TVG24RQ",
+  "transcript": "united two will give you higher in about five miles",
+  "retry_transcript": "United Two will give you higher in about five miles",
+  "whisper_duration_ms": 494.49,
+  "audio_duration_ms": 2632,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UAL2",
+  "command": "ROGER",
+  "stt_aircraft": {
+    "Alaska one 75": {
+      "Callsign": "ASA175",
+      "AircraftType": "B738",
+      "Fixes": {
+        "LAKEVIEW": "LKV",
+        "Shimmer": "SHIMR"
+      },
+      "Route": [
+        "SHIMR",
+        "LKV",
+        "KSEA"
+      ],
+      "Altitude": 36000,
+      "Heading": 331,
+      "Speed": 375,
+      "AssignedAltitude": 36000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "Delta five 58": {
+      "Callsign": "DAL558",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Red hot": "RDHOT",
+        "SACRAMENTO": "SAC"
+      },
+      "Route": [
+        "SAC",
+        "RDHOT",
+        "KSNA"
+      ],
+      "Altitude": 41000,
+      "Heading": 151,
+      "Speed": 510,
+      "AssignedAltitude": 41000,
+      "State": "overflight",
+      "ControllerFrequency": "32",
+      "TrackingController": "32"
+    },
+    "United two": {
+      "Callsign": "UAL2",
+      "LastAddressed": true,
+      "AircraftType": "B737",
+      "Fixes": {
+        "Barb": "BAARB",
+        "Hart": "HARTT",
+        "LAKEVIEW": "LKV",
+        "MUSTANG": "FMG",
+        "pyram": "PYRAM"
+      },
+      "Route": [
+        "FMG",
+        "PYRAM",
+        "HARTT",
+        "BAARB",
+        "LKV",
+        "KSEA"
+      ],
+      "Altitude": 33236,
+      "Heading": 338,
+      "Speed": 376,
+      "AssignedAltitude": 34000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"United two will give you a higher about five miles.\"",
+    "[local-stt] tokens: [united two will give you a higher about five miles]",
+    "[local-stt] callsign UAL2 [0,2): evidence 5.25 (name 1.00, ident 1.00), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"UAL2 AGAIN\" (time=11.6176ms) ==="
+  ],
+  "report": "2026-11-21/034121.366-1704"
+}

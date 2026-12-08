@@ -1,0 +1,805 @@
+{
+  "time": "2026-12-06T02:55:10.513403315Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "NMMEZGRVK4UYTLZAP7VFTHOPU5",
+  "transcript": "southwest six forty one traffic twelve oclock and a mile opposite direction a golf shift flight level three five zero",
+  "whisper_duration_ms": 379.097,
+  "audio_duration_ms": 6888,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "SWA2641",
+  "command": "TRAFFIC/12/1/350",
+  "reason": "the transcription was super clear. what happened??",
+  "stt_aircraft": {
+    "American 25 62": {
+      "Callsign": "AAL2562",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Jessica": "JSICA",
+        "San Francisco": "KSFO"
+      },
+      "DepartureAirport": "KSFO",
+      "SID": "TRUKN2",
+      "Route": [
+        "JSICA",
+        "ILC",
+        "RSK",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JSICA",
+          "Location": "N038.31.13.855,W117.17.12.550"
+        },
+        {
+          "Fix": "ILC",
+          "Location": "N038.15.00.686,W114.23.39.213"
+        },
+        {
+          "Fix": "RSK",
+          "Location": "N036.44.54.204,W108.05.56.039"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "Position": "N038.00.01.455,W121.02.06.177",
+      "Altitude": 19058,
+      "Heading": 68,
+      "Speed": 415,
+      "AssignedAltitude": 33000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "American 95 heavy": {
+      "Callsign": "AAL95",
+      "AircraftType": "B788",
+      "Fixes": {
+        "Ryan": "RYANN",
+        "Slown": "SLOWN"
+      },
+      "DepartureAirport": "PHNL",
+      "Route": [
+        "RYANN",
+        "SLOWN",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RYANN",
+          "Location": "N039.14.01.607,W119.16.46.072"
+        },
+        {
+          "Fix": "SLOWN",
+          "Location": "N040.33.59.996,W116.24.00.005"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "Position": "N038.26.17.774,W120.50.27.227",
+      "Altitude": 41000,
+      "Heading": 42,
+      "Speed": 562,
+      "AssignedAltitude": 37000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "Delta 17 zero one": {
+      "Callsign": "DAL1701",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Mackus": "MACUS",
+        "Sacramento": "KSMF",
+        "gali": "GALLI"
+      },
+      "DepartureAirport": "KSMF",
+      "SID": "SCTWN4",
+      "Route": [
+        "MACUS",
+        "GALLI",
+        "BPI",
+        "KMSP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MACUS",
+          "Location": "N039.53.00.006,W118.48.00.010"
+        },
+        {
+          "Fix": "GALLI",
+          "Location": "N040.19.10.337,W118.07.17.860"
+        },
+        {
+          "Fix": "BPI",
+          "Location": "N042.34.46.001,W110.06.33.173"
+        },
+        {
+          "Fix": "KMSP",
+          "Location": "N044.52.55.090,W093.13.18.403"
+        }
+      ],
+      "Position": "N038.51.47.373,W120.22.28.709",
+      "Altitude": 19696,
+      "Heading": 36,
+      "Speed": 414,
+      "AssignedAltitude": 33000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "43"
+    },
+    "Delta six 68 heavy": {
+      "Callsign": "DAL668",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Mackus": "MACUS",
+        "McCord": "MCORD",
+        "San Francisco": "KSFO"
+      },
+      "DepartureAirport": "KSFO",
+      "SID": "SNTNA2",
+      "Route": [
+        "MACUS",
+        "MCORD",
+        "LCU",
+        "BEARR",
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MACUS",
+          "Location": "N039.53.00.006,W118.48.00.010"
+        },
+        {
+          "Fix": "MCORD",
+          "Location": "N040.12.00.002,W118.01.00.012"
+        },
+        {
+          "Fix": "LCU",
+          "Location": "N041.21.46.617,W113.50.26.239"
+        },
+        {
+          "Fix": "BEARR",
+          "Location": "N041.31.50.852,W112.29.18.389"
+        },
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "Position": "N038.25.49.745,W121.13.58.449",
+      "Altitude": 22584,
+      "Heading": 38,
+      "Speed": 441,
+      "AssignedAltitude": 35000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "EVA six 99 heavy": {
+      "Callsign": "EVA699",
+      "AircraftType": "B77W",
+      "Fixes": {
+        "Burgle": "BURGL",
+        "Dooit": "DOUIT"
+      },
+      "DepartureAirport": "RCTP",
+      "Route": [
+        "BURGL",
+        "DOUIT",
+        "KLAX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BURGL",
+          "Location": "N035.39.57.683,W120.06.27.844"
+        },
+        {
+          "Fix": "DOUIT",
+          "Location": "N035.17.19.883,W119.49.27.269"
+        },
+        {
+          "Fix": "KLAX",
+          "Location": "N033.56.32.990,W118.24.28.981"
+        }
+      ],
+      "Position": "N038.11.09.699,W122.27.24.598",
+      "Altitude": 35000,
+      "Heading": 136,
+      "Speed": 473,
+      "AssignedAltitude": 35000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "13"
+    },
+    "Frontier Flight 68 17": {
+      "Callsign": "FFT6817",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Hulk": "HUULK",
+        "Pasky": "PASKE",
+        "Push": "PUSHH"
+      },
+      "DepartureAirport": "KSEA",
+      "Route": [
+        "PUSHH",
+        "PASKE",
+        "HUULK",
+        "KLAX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PUSHH",
+          "Location": "N038.18.52.992,W119.36.39.984"
+        },
+        {
+          "Fix": "PASKE",
+          "Location": "N036.08.03.000,W119.00.29.003"
+        },
+        {
+          "Fix": "HUULK",
+          "Location": "N034.35.27.296,W118.36.11.392"
+        },
+        {
+          "Fix": "KLAX",
+          "Location": "N033.56.32.990,W118.24.28.981"
+        }
+      ],
+      "Position": "N038.54.57.395,W119.47.22.382",
+      "Altitude": 39000,
+      "Heading": 163,
+      "Speed": 429,
+      "AssignedAltitude": 39000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "Moxy two 59": {
+      "Callsign": "MXY259",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Jessica": "JSICA"
+      },
+      "DepartureAirport": "KSFO",
+      "SID": "TRUKN2",
+      "Route": [
+        "JSICA",
+        "SAKES",
+        "KCVG"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JSICA",
+          "Location": "N038.31.13.855,W117.17.12.550"
+        },
+        {
+          "Fix": "SAKES",
+          "Location": "N038.50.00.503,W110.16.16.519"
+        },
+        {
+          "Fix": "KCVG",
+          "Location": "N039.02.55.822,W084.40.04.138"
+        }
+      ],
+      "Position": "N038.06.51.630,W120.13.00.084",
+      "Altitude": 30699,
+      "Heading": 67,
+      "Speed": 485,
+      "AssignedAltitude": 35000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "SkyWest niner 80 whiskey": {
+      "Callsign": "SKW980W",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Red hot": "RDHOT",
+        "SACRAMENTO": "SAC"
+      },
+      "DepartureAirport": "KEUG",
+      "Route": [
+        "SAC",
+        "RDHOT",
+        "KSNA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SAC",
+          "Location": "N038.26.37.467,W121.33.05.971"
+        },
+        {
+          "Fix": "RDHOT",
+          "Location": "N035.35.33.311,W120.21.36.414"
+        },
+        {
+          "Fix": "KSNA",
+          "Location": "N033.40.32.386,W117.52.05.637"
+        }
+      ],
+      "Position": "N038.59.30.130,W121.46.39.700",
+      "Altitude": 33000,
+      "Heading": 154,
+      "Speed": 420,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "32",
+      "TrackingController": "32",
+      "TrackedByUser": true
+    },
+    "Southwest 19 92": {
+      "Callsign": "SWA1992",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Carv": "CARVV",
+        "Pozur": "POZUR",
+        "Sacramento": "KSMF",
+        "Slammer": "SLMMR",
+        "Tenco": "TENCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L",
+        "ILS Runway 17R": "I7R",
+        "RNAV Y Runway 17L": "RY7L",
+        "RNAV Y Runway 17R": "RY7R",
+        "RNAV Z Runway 17L": "RZ7L",
+        "RNAV Z Runway 17R": "RZ7R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual approach runway one seven right": "17R",
+        "visual one seven left": "17L",
+        "visual one seven right": "17R",
+        "visual runway one seven left": "17L",
+        "visual runway one seven right": "17R"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Dirby": "DIRBE",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "I7R": {
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RY7L": {
+          "Dirby": "DIRBE",
+          "Jamim": "JAMIM",
+          "Levy": "LEVEY",
+          "Tenco": "TENCO",
+          "Verona": "VRONA"
+        },
+        "RY7R": {
+          "Amune": "AMUNE",
+          "Fapin": "FAPIN",
+          "Jarnu": "JARNU",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR"
+        },
+        "RZ7L": {
+          "Juluk": "JULUK",
+          "Mukvy": "MUKVY",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Uwfur": "UWFUR",
+          "Uzizy": "UZIZY",
+          "Wenud": "WENUD",
+          "Woski": "WOSKI",
+          "Zimam": "ZIMAM",
+          "fikan": "FIKAN"
+        },
+        "RZ7R": {
+          "Jokuv": "JOKUV",
+          "Ovomay": "OVOME",
+          "Tenco": "TENCO",
+          "Tudor": "TUDOR",
+          "Waxis": "WAXIX",
+          "Zimam": "ZIMAM",
+          "Zolov": "ZOLOV",
+          "fikan": "FIKAN",
+          "wipeb": "WIPEB"
+        }
+      },
+      "DepartureAirport": "KHOU",
+      "STAR": "SLMMR5",
+      "Route": [
+        "CARVV",
+        "SLMMR",
+        "POZUR",
+        "TENCO",
+        "KSMF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CARVV",
+          "Location": "N038.59.41.474,W120.16.29.483"
+        },
+        {
+          "Fix": "SLMMR",
+          "Location": "N039.04.27.448,W120.41.23.926"
+        },
+        {
+          "Fix": "POZUR",
+          "Location": "N038.58.17.346,W121.05.02.426"
+        },
+        {
+          "Fix": "TENCO",
+          "Location": "N038.53.28.021,W121.23.14.686"
+        },
+        {
+          "Fix": "KSMF",
+          "Location": "N038.41.43.605,W121.35.26.815"
+        }
+      ],
+      "Position": "N038.48.31.102,W119.18.58.156",
+      "Altitude": 30000,
+      "Heading": 268,
+      "Speed": 416,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "Southwest 26 41": {
+      "Callsign": "SWA2641",
+      "AircraftType": "B737",
+      "Fixes": {
+        "LAKEVIEW": "LKV",
+        "Shimmer": "SHIMR"
+      },
+      "DepartureAirport": "KLGB",
+      "Route": [
+        "SHIMR",
+        "LKV",
+        "KSEA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SHIMR",
+          "Location": "N038.13.59.135,W120.05.47.332"
+        },
+        {
+          "Fix": "LKV",
+          "Location": "N042.29.34.237,W120.30.25.570"
+        },
+        {
+          "Fix": "KSEA",
+          "Location": "N047.26.59.604,W122.18.42.418"
+        }
+      ],
+      "Position": "N038.08.26.661,W120.04.03.814",
+      "Altitude": 34000,
+      "Heading": 326,
+      "Speed": 433,
+      "AssignedAltitude": 34000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "Southwest 40 61": {
+      "Callsign": "SWA4061",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Mackus": "MACUS",
+        "McCord": "MCORD",
+        "Sacramento": "KSMF",
+        "Slown": "SLOWN"
+      },
+      "DepartureAirport": "KSMF",
+      "SID": "SCTWN4",
+      "Route": [
+        "MACUS",
+        "MCORD",
+        "SLOWN",
+        "FASTE",
+        "BVL",
+        "TCH",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MACUS",
+          "Location": "N039.53.00.006,W118.48.00.010"
+        },
+        {
+          "Fix": "MCORD",
+          "Location": "N040.12.00.002,W118.01.00.012"
+        },
+        {
+          "Fix": "SLOWN",
+          "Location": "N040.33.59.996,W116.24.00.005"
+        },
+        {
+          "Fix": "FASTE",
+          "Location": "N040.42.00.002,W114.30.00.000"
+        },
+        {
+          "Fix": "BVL",
+          "Location": "N040.43.33.949,W113.45.26.696"
+        },
+        {
+          "Fix": "TCH",
+          "Location": "N040.51.00.928,W111.58.54.851"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "Position": "N038.44.29.142,W120.33.37.996",
+      "Altitude": 18459,
+      "Heading": 37,
+      "Speed": 420,
+      "AssignedAltitude": 37000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "Southwest niner 70": {
+      "Callsign": "SWA970",
+      "AircraftType": "B738",
+      "Fixes": {
+        "AVENAL": "AVE"
+      },
+      "DepartureAirport": "KEUG",
+      "Route": [
+        "AVE",
+        "KSAN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "AVE",
+          "Location": "N035.38.49.115,W119.58.42.985"
+        },
+        {
+          "Fix": "KSAN",
+          "Location": "N032.44.00.824,W117.11.22.800"
+        }
+      ],
+      "Position": "N037.50.18.452,W121.12.21.110",
+      "Altitude": 35000,
+      "Heading": 149,
+      "Speed": 429,
+      "AssignedAltitude": 35000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "13"
+    },
+    "Turkish four 95 heavy": {
+      "Callsign": "THY495",
+      "AircraftType": "B77W",
+      "Fixes": {
+        "FRIANT": "FRA",
+        "reberg": "REBRG"
+      },
+      "DepartureAirport": "LTFM",
+      "Route": [
+        "FRA",
+        "REBRG",
+        "KSAN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FRA",
+          "Location": "N037.06.15.910,W119.35.43.597"
+        },
+        {
+          "Fix": "REBRG",
+          "Location": "N035.58.52.997,W119.36.53.003"
+        },
+        {
+          "Fix": "KSAN",
+          "Location": "N032.44.00.824,W117.11.22.800"
+        }
+      ],
+      "Position": "N038.46.00.809,W119.52.26.429",
+      "Altitude": 37000,
+      "Heading": 166,
+      "Speed": 441,
+      "AssignedAltitude": 37000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "United 11 16": {
+      "Callsign": "UAL1116",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Jessica": "JSICA",
+        "San Francisco": "KSFO",
+        "Sir-ah": "SYRAH"
+      },
+      "DepartureAirport": "KSFO",
+      "SID": "TRUKN2",
+      "Route": [
+        "SYRAH",
+        "JSICA",
+        "REANA",
+        "ROCCY",
+        "KAUS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SYRAH",
+          "Location": "N037.59.27.782,W121.06.11.118"
+        },
+        {
+          "Fix": "JSICA",
+          "Location": "N038.31.13.855,W117.17.12.550"
+        },
+        {
+          "Fix": "REANA",
+          "Location": "N038.24.00.005,W114.20.00.009"
+        },
+        {
+          "Fix": "ROCCY",
+          "Location": "N037.49.41.620,W111.59.59.835"
+        },
+        {
+          "Fix": "KAUS",
+          "Location": "N030.11.40.296,W097.40.11.553"
+        }
+      ],
+      "Position": "N037.58.48.575,W121.09.46.477",
+      "Altitude": 19529,
+      "Heading": 64,
+      "Speed": 423,
+      "AssignedAltitude": 37000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "United 20 78": {
+      "Callsign": "UAL2078",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Jessica": "JSICA",
+        "WILSON CREEK": "ILC"
+      },
+      "DepartureAirport": "KSJC",
+      "SID": "LOUPE1",
+      "Route": [
+        "JSICA",
+        "ILC",
+        "BCE",
+        "KIAH"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JSICA",
+          "Location": "N038.31.13.855,W117.17.12.550"
+        },
+        {
+          "Fix": "ILC",
+          "Location": "N038.15.00.686,W114.23.39.213"
+        },
+        {
+          "Fix": "BCE",
+          "Location": "N037.41.21.083,W112.18.14.073"
+        },
+        {
+          "Fix": "KIAH",
+          "Location": "N029.59.03.969,W095.20.29.205"
+        }
+      ],
+      "Position": "N038.11.26.672,W119.40.00.512",
+      "Altitude": 34873,
+      "Heading": 68,
+      "Speed": 496,
+      "AssignedAltitude": 35000,
+      "AssignedSpeed": "M75",
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "United 97": {
+      "Callsign": "UAL97",
+      "LastHeard": true,
+      "AircraftType": "B737",
+      "Fixes": {
+        "Burgle": "BURGL",
+        "Jaguar": "JAGWA"
+      },
+      "DepartureAirport": "KSEA",
+      "Route": [
+        "JAGWA",
+        "BURGL",
+        "KLAX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JAGWA",
+          "Location": "N037.19.48.995,W120.38.17.982"
+        },
+        {
+          "Fix": "BURGL",
+          "Location": "N035.39.57.683,W120.06.27.844"
+        },
+        {
+          "Fix": "KLAX",
+          "Location": "N033.56.32.990,W118.24.28.981"
+        }
+      ],
+      "Position": "N039.21.44.887,W120.47.33.561",
+      "Altitude": 35000,
+      "Heading": 169,
+      "Speed": 466,
+      "AssignedAltitude": 35000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    },
+    "United five 40": {
+      "Callsign": "UAL540",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Jessica": "JSICA"
+      },
+      "DepartureAirport": "KSFO",
+      "SID": "TRUKN2",
+      "Route": [
+        "JSICA",
+        "LUDOH",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JSICA",
+          "Location": "N038.31.13.855,W117.17.12.550"
+        },
+        {
+          "Fix": "LUDOH",
+          "Location": "N038.08.11.651,W110.08.12.407"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "Position": "N038.11.04.645,W119.42.36.930",
+      "Altitude": 29928,
+      "Heading": 67,
+      "Speed": 482,
+      "AssignedAltitude": 37000,
+      "State": "departure",
+      "ControllerFrequency": "29",
+      "TrackingController": "29",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"southwest six forty one traffic twelve oclock and a mile opposite direction a golf shift flight level three five zero\"",
+    "[local-stt] tokens: [southwest six forty one traffic twelve oclock and a mile opposite direction a golf shift flight level three five zero]",
+    "[local-stt]   [11,12) \"correction\" -\u003e [] (evidence 2.05)",
+    "[local-stt]   [15,20) \"fly {full_heading}\" -\u003e [H350] (evidence 6.23)",
+    "[local-stt] callsign SWA2641 [0,4): evidence 11.08 (name 1.00, ident 0.85), instructions 5.28 [H350]",
+    "[local-stt]   [11,12) \"correction\" -\u003e [] (evidence 2.05)",
+    "[local-stt]   [15,20) \"fly {full_heading}\" -\u003e [H350] (evidence 6.23)",
+    "[local-stt] callsign SWA2641 [0,3): evidence 8.05 (name 1.00, ident 0.60), instructions 5.28 [H350]",
+    "[local-stt] === DecodeTranscript END: \"SWA2641 H350\" (time=63.137ms) ==="
+  ],
+  "report": "2026-12-06/025510.513-2625"
+}

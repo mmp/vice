@@ -1,0 +1,282 @@
+{
+  "time": "2026-11-22T20:38:29.484568014Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "november four five six eight quebec right",
+  "retry_transcript": "november four five six eight quebec go ahead",
+  "whisper_duration_ms": 137.074,
+  "audio_duration_ms": 2120,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N4685Q",
+  "command": "GA",
+  "stt_aircraft": {
+    "Delta 10 51": {
+      "Callsign": "DAL1051",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Jimar": "JIMAR",
+        "Norfolk": "KORF",
+        "Yobi": "EYOBI",
+        "beaten": "BEETN"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "COUPN",
+        "BEETN",
+        "JIMAR",
+        "EYOBI",
+        "CEELY",
+        "KATL"
+      ],
+      "Altitude": 13365,
+      "Heading": 254,
+      "Speed": 312,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Moxy three zero seven": {
+      "Callsign": "MXY307",
+      "AircraftType": "E190",
+      "Fixes": {
+        "Kelly": "KELLE",
+        "MONTEBELLO": "MOL",
+        "Midre": "MIDRE",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY",
+        "Waiks": "WAIKS"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "NUTIY",
+        "MIDRE",
+        "WAIKS",
+        "KELLE",
+        "MOL",
+        "BIGAL",
+        "EWESS",
+        "KPIT"
+      ],
+      "Altitude": 10472,
+      "Heading": 299,
+      "Speed": 276,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Southwest 25 68": {
+      "Callsign": "SWA2568",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Bahn": "BAAGN",
+        "Dults": "DULTS",
+        "Gump": "GUMPP",
+        "Gutly": "GUTLE",
+        "HARCUM": "HCM",
+        "Huxol": "HUXOL",
+        "Jehall": "JHALL",
+        "Lufsy": "LUFSY",
+        "Meeka": "MEEKA",
+        "NORFOLK": "ORF",
+        "Norfolk": "KORF",
+        "Omree": "OMRIE",
+        "Outla": "OUTLA",
+        "Turks": "TERKS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Turks": "TERKS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23",
+      "STAR": "OUTLA1",
+      "Route": [
+        "HCM",
+        "TERKS",
+        "OUTLA",
+        "MEEKA",
+        "KORF"
+      ],
+      "Altitude": 16353,
+      "Heading": 106,
+      "Speed": 441,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "cessna T one eighty-two seven six x-ray": {
+      "Callsign": "N2376X/T",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 8000,
+      "Heading": 245,
+      "Speed": 140,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    },
+    "november eight one five eight romeo": {
+      "Callsign": "N8158R",
+      "Fixes": {
+        "Franklin": "KFKN",
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "Route": [
+        "KSBY"
+      ],
+      "Altitude": 7500,
+      "Heading": 19,
+      "Speed": 119,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november four six eight five kebeck": {
+      "Callsign": "N4685Q",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Tangier Island": "KTGI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 23": "R23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "R23": {
+          "Fubsy": "FUBSY",
+          "NORFOLK": "ORF",
+          "Zimon": "ZIMON"
+        }
+      },
+      "Route": [
+        "KCPK"
+      ],
+      "Altitude": 6500,
+      "Heading": 192,
+      "Speed": 206,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november one five three tango sierra": {
+      "Callsign": "N153TS",
+      "AircraftType": "DA42",
+      "Fixes": {
+        "Actup": "ACTUP",
+        "Bisel": "BYSEL",
+        "Holland": "HOLND",
+        "Kalda": "KALDA",
+        "Norfolk": "KORF",
+        "SEA ISLE": "SIE",
+        "Zjaay": "ZJAAY",
+        "howdy": "HOWYU",
+        "school": "SCHOL"
+      },
+      "SID": "HOLND1",
+      "Route": [
+        "HOLND",
+        "SCHOL",
+        "KALDA",
+        "ZJAAY",
+        "BYSEL",
+        "HOWYU",
+        "ACTUP",
+        "SIE",
+        "KFRG"
+      ],
+      "Altitude": 6229,
+      "Heading": 58,
+      "Speed": 161,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "november two three seven six x-ray": {
+      "Callsign": "N2376X",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 8000,
+      "Heading": 245,
+      "Speed": 140,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "turbo skylane seven six x-ray": {
+      "Callsign": "N2376X/T",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 8000,
+      "Heading": 245,
+      "Speed": 140,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November four five six eight Quebec ahead\"",
+    "[local-stt] tokens: [november four five six eight quebec ahead]",
+    "[local-stt] callsign N4685Q [0,6): evidence 12.58 (name 1.00, ident 0.67), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"N4685Q AGAIN\" (time=1.0635ms) ==="
+  ],
+  "report": "2026-11-22/203829.484-1978"
+}

@@ -4,11 +4,11 @@
   "msg": "STT command",
   "session_id": "3M2J77IJC2U7A7EE2R6TRG33CZ",
   "transcript": "",
-  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, kilo, echo, information, Pat's four, Bojid four, Wikav, B-dawk, Jimms, Jepug, Kusle, Albeck, Menge, Martin, Enzew, three five, two seven right, runway, r-nav, I L S, United 20 38, november seven three three charlie, cessna one seventy-two zero echo november, skyhawk zero echo november, november five three zero echo november, Delta 21 53, Awisa, spiry, Pats, Bunts, Pike, Esso, Wilmington Airport, Tragg, Philadelphia International Airport.",
+  "retry_transcript": "",
   "whisper_duration_ms": 68.197,
   "audio_duration_ms": 3528,
   "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
-  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "",
   "command": "",
   "stt_aircraft": {
@@ -46,7 +46,7 @@
           "Cemek": "CEMEK",
           "Harlu": "HARLU",
           "Jepug": "JEPUG",
-          "Jimms": "JIIMS",
+          "Jim's": "JIIMS",
           "Kusle": "KUSLE",
           "Wikav": "WIKAV"
         }
@@ -105,7 +105,7 @@
           "Cemek": "CEMEK",
           "Harlu": "HARLU",
           "Jepug": "JEPUG",
-          "Jimms": "JIIMS",
+          "Jim's": "JIIMS",
           "Kusle": "KUSLE",
           "Wikav": "WIKAV"
         }
@@ -139,7 +139,7 @@
         "Monmouth Executive": "KBLM",
         "Ocean County": "KMJX",
         "Pike": "PIKKE",
-        "Reading Regional Airport (Carl A Spaatz Field)": "KRDG",
+        "Reading": "KRDG",
         "Tragg": "TRAGG",
         "YARDLEY": "ARD",
         "spiry": "SPERY"
@@ -171,7 +171,7 @@
         "Monmouth Executive": "KBLM",
         "Ocean County": "KMJX",
         "Pike": "PIKKE",
-        "Reading Regional Airport (Carl A Spaatz Field)": "KRDG",
+        "Reading": "KRDG",
         "Tragg": "TRAGG",
         "YARDLEY": "ARD",
         "spiry": "SPERY"
@@ -215,7 +215,7 @@
         "Monmouth Executive": "KBLM",
         "Ocean County": "KMJX",
         "Pike": "PIKKE",
-        "Reading Regional Airport (Carl A Spaatz Field)": "KRDG",
+        "Reading": "KRDG",
         "Tragg": "TRAGG",
         "YARDLEY": "ARD",
         "spiry": "SPERY"

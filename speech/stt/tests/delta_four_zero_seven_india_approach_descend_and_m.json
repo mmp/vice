@@ -1,0 +1,122 @@
+{
+  "time": "2026-12-04T04:14:18.29530296Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "I65EXFTZE2H4IG5EXT6NXMCRYX",
+  "transcript": "delta four zero seven india approach descend and maintain three thousand",
+  "whisper_duration_ms": 2031.302,
+  "audio_duration_ms": 4264,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 SUPER (11997MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "DAL407",
+  "command": "D30",
+  "stt_aircraft": {
+    "Delta four zero seven": {
+      "Callsign": "DAL407",
+      "LastHeard": true,
+      "AircraftType": "BCS1",
+      "Fixes": {
+        "Butler": "BTTLR",
+        "Decee": "DECEE",
+        "Indianapolis": "KIND",
+        "Indy": "KIND",
+        "Ozmoe": "OZMOE",
+        "Zesit": "ZESIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 32": "I32",
+        "RNAV Y Runway 32": "R32",
+        "RNAV Z Runway 32": "Z32"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three two": "32",
+        "visual runway three two": "32",
+        "visual three two": "32"
+      },
+      "ApproachFixes": {
+        "I32": {
+          "Butler": "BTTLR",
+          "Decee": "DECEE",
+          "Ozmoe": "OZMOE"
+        },
+        "R32": {
+          "Butler": "BTTLR",
+          "Decee": "DECEE",
+          "Ozmoe": "OZMOE"
+        },
+        "Z32": {
+          "Butler": "BTTLR",
+          "Cureg": "CUREG",
+          "D-Dog": "BDAWG",
+          "Dillinger": "DLNGR",
+          "Evave": "EVAVE",
+          "Hikek": "HIKEK",
+          "Hinkle": "HNKLE",
+          "Ozmoe": "OZMOE",
+          "Plainfield": "PNFLD",
+          "circle": "CRCLE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 32",
+      "DepartureAirport": "KLGA",
+      "STAR": "SNKPT2",
+      "Route": [
+        "ZESIT",
+        "KIND"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ZESIT",
+          "Location": "N039.42.18.377,W086.06.17.902"
+        },
+        {
+          "Fix": "KIND",
+          "Location": "N039.43.02.295,W086.17.40.702"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DECEE",
+            "Location": "N039.18.41.360,W085.45.56.826",
+            "IAF": true
+          },
+          {
+            "Fix": "OZMOE",
+            "Location": "N039.34.09.128,W086.04.20.952",
+            "IF": true
+          },
+          {
+            "Fix": "BTTLR",
+            "Location": "N039.39.45.653,W086.11.41.422",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.46.44.273,W086.11.13.599",
+      "Altitude": 6153,
+      "Heading": 175,
+      "Speed": 246,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "5L",
+        "23R",
+        "5R",
+        "23L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"delta four zero seven india approach descend and maintain three thousand\"",
+    "[local-stt] tokens: [delta four zero seven india approach descend and maintain three thousand]",
+    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [6,11) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D30] (evidence 15.40)",
+    "[local-stt] callsign DAL407 [0,4): evidence 10.55 (name 1.00, ident 1.00), instructions 15.50 [D30]",
+    "[local-stt] === DecodeTranscript END: \"DAL407 D30\" (time=8.9595ms) ==="
+  ],
+  "report": "2026-12-04/041418.295-25"
+}

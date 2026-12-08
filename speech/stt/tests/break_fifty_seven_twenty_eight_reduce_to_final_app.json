@@ -1,0 +1,603 @@
+{
+  "time": "2026-12-06T20:29:03.669883749Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ZCAA4FKJEH3TPD3ULA5FWUOQTZ",
+  "transcript": "break fifty seven twenty eight reduce to final approach speed",
+  "whisper_duration_ms": 483.978,
+  "audio_duration_ms": 3368,
+  "processor": "GPU: AMD Radeon(TM) Graphics (3965MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "RPA5728",
+  "command": "SMIN",
+  "stt_aircraft": {
+    "Brickyard 57 28": {
+      "Callsign": "RPA5728",
+      "AircraftType": "E170",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Cohass": "COHAS",
+        "Neemoy": "NIMOY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 33L": "I3L",
+        "RNAV X Runway 33L": "X3L",
+        "RNAV Z Runway 33L": "Z3L",
+        "Visual Approach Runway 33R": "VA3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual approach runway three three right": "33R",
+        "visual runway three three left": "33L",
+        "visual runway three three right": "33R",
+        "visual three three left": "33L",
+        "visual three three right": "33R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY"
+        },
+        "X3L": {
+          "Bog": "BBOGG",
+          "Brunel": "BRUNL",
+          "Calm": "CALMM",
+          "Carlton": "CRLTN",
+          "Feast": "FEEST",
+          "Fisk": "FSSKK",
+          "Hexus": "HEXUS",
+          "Murmur": "MURMR",
+          "Peaceful": "PCFUL",
+          "People": "PEOPL",
+          "Quiet": "KWIET",
+          "Rylan": "RYLAN",
+          "Shush": "SHUSH",
+          "Tracy": "TRCIE",
+          "Yaz": "YAAZZ",
+          "You UK": "YOUUK",
+          "canoli": "CNOLI",
+          "serene": "SRENE"
+        },
+        "Z3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY",
+          "Reduke": "RDUKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 33L",
+      "DepartureAirport": "KLGA",
+      "STAR": "ROBUC3",
+      "Route": [
+        "COHAS",
+        "NIMOY",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COHAS",
+          "Location": "N042.14.35.074,W070.50.32.995"
+        },
+        {
+          "Fix": "NIMOY",
+          "Location": "N042.18.05.710,W070.55.14.080"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BENNN",
+            "Location": "N042.10.46.298,W070.45.28.536",
+            "IF": true
+          },
+          {
+            "Fix": "COHAS",
+            "Location": "N042.14.35.074,W070.50.32.995"
+          },
+          {
+            "Fix": "NIMOY",
+            "Location": "N042.18.05.710,W070.55.14.080",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.14.14.365,W070.50.05.364",
+      "Altitude": 3194,
+      "Heading": 327,
+      "Speed": 151,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "9",
+        "27",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "Brickyard 57 45": {
+      "Callsign": "RPA5745",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Cohass": "COHAS",
+        "Neemoy": "NIMOY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 33L": "I3L",
+        "RNAV X Runway 33L": "X3L",
+        "RNAV Z Runway 33L": "Z3L",
+        "Visual Approach Runway 33R": "VA3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual approach runway three three right": "33R",
+        "visual runway three three left": "33L",
+        "visual runway three three right": "33R",
+        "visual three three left": "33L",
+        "visual three three right": "33R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY"
+        },
+        "X3L": {
+          "Bog": "BBOGG",
+          "Brunel": "BRUNL",
+          "Calm": "CALMM",
+          "Carlton": "CRLTN",
+          "Feast": "FEEST",
+          "Fisk": "FSSKK",
+          "Hexus": "HEXUS",
+          "Murmur": "MURMR",
+          "Peaceful": "PCFUL",
+          "People": "PEOPL",
+          "Quiet": "KWIET",
+          "Rylan": "RYLAN",
+          "Shush": "SHUSH",
+          "Tracy": "TRCIE",
+          "Yaz": "YAAZZ",
+          "You UK": "YOUUK",
+          "canoli": "CNOLI",
+          "serene": "SRENE"
+        },
+        "Z3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY",
+          "Reduke": "RDUKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 33L",
+      "DepartureAirport": "KLGA",
+      "STAR": "ROBUC3",
+      "Route": [
+        "COHAS",
+        "NIMOY",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COHAS",
+          "Location": "N042.14.35.074,W070.50.32.995"
+        },
+        {
+          "Fix": "NIMOY",
+          "Location": "N042.18.05.710,W070.55.14.080"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BENNN",
+            "Location": "N042.10.46.298,W070.45.28.536",
+            "IF": true
+          },
+          {
+            "Fix": "COHAS",
+            "Location": "N042.14.35.074,W070.50.32.995"
+          },
+          {
+            "Fix": "NIMOY",
+            "Location": "N042.18.05.710,W070.55.14.080",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.10.51.942,W070.45.39.083",
+      "Altitude": 4000,
+      "Heading": 345,
+      "Speed": 201,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "9",
+        "27",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "Delta 59 heavy": {
+      "Callsign": "DAL59",
+      "AircraftType": "A339",
+      "Fixes": {
+        "Boston": "KBOS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 33L": "I3L",
+        "RNAV X Runway 33L": "X3L",
+        "RNAV Z Runway 33L": "Z3L",
+        "Visual Approach Runway 33R": "VA3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual approach runway three three right": "33R",
+        "visual runway three three left": "33L",
+        "visual runway three three right": "33R",
+        "visual three three left": "33L",
+        "visual three three right": "33R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY"
+        },
+        "X3L": {
+          "Bog": "BBOGG",
+          "Brunel": "BRUNL",
+          "Calm": "CALMM",
+          "Carlton": "CRLTN",
+          "Feast": "FEEST",
+          "Fisk": "FSSKK",
+          "Hexus": "HEXUS",
+          "Murmur": "MURMR",
+          "Peaceful": "PCFUL",
+          "People": "PEOPL",
+          "Quiet": "KWIET",
+          "Rylan": "RYLAN",
+          "Shush": "SHUSH",
+          "Tracy": "TRCIE",
+          "Yaz": "YAAZZ",
+          "You UK": "YOUUK",
+          "canoli": "CNOLI",
+          "serene": "SRENE"
+        },
+        "Z3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY",
+          "Reduke": "RDUKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 33L",
+      "DepartureAirport": "EGLL",
+      "STAR": "OOSHN5",
+      "Route": [
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BENNN",
+            "Location": "N042.10.46.298,W070.45.28.536",
+            "IF": true
+          },
+          {
+            "Fix": "COHAS",
+            "Location": "N042.14.35.074,W070.50.32.995"
+          },
+          {
+            "Fix": "NIMOY",
+            "Location": "N042.18.05.710,W070.55.14.080",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.18.02.661,W070.55.09.960",
+      "Altitude": 1520,
+      "Heading": 325,
+      "Speed": 146,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "9",
+        "27",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "JetBlue 21 52": {
+      "Callsign": "JBU2152",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "Ben": "BENNN",
+        "Berry": "BEREI",
+        "Bog": "BBOGG",
+        "Boston": "KBOS",
+        "Cohass": "COHAS",
+        "Neemoy": "NIMOY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 33L": "I3L",
+        "RNAV X Runway 33L": "X3L",
+        "RNAV Z Runway 33L": "Z3L",
+        "Visual Approach Runway 33R": "VA3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual approach runway three three right": "33R",
+        "visual runway three three left": "33L",
+        "visual runway three three right": "33R",
+        "visual three three left": "33L",
+        "visual three three right": "33R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY"
+        },
+        "X3L": {
+          "Bog": "BBOGG",
+          "Brunel": "BRUNL",
+          "Calm": "CALMM",
+          "Carlton": "CRLTN",
+          "Feast": "FEEST",
+          "Fisk": "FSSKK",
+          "Hexus": "HEXUS",
+          "Murmur": "MURMR",
+          "Peaceful": "PCFUL",
+          "People": "PEOPL",
+          "Quiet": "KWIET",
+          "Rylan": "RYLAN",
+          "Shush": "SHUSH",
+          "Tracy": "TRCIE",
+          "Yaz": "YAAZZ",
+          "You UK": "YOUUK",
+          "canoli": "CNOLI",
+          "serene": "SRENE"
+        },
+        "Z3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY",
+          "Reduke": "RDUKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 33L",
+      "DepartureAirport": "KMCO",
+      "STAR": "ROBUC3",
+      "Route": [
+        "BEREI",
+        "BBOGG",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BEREI",
+          "Location": "N042.00.32.093,W070.48.20.747"
+        },
+        {
+          "Fix": "BBOGG",
+          "Location": "N042.05.56.973,W070.41.09.067"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BENNN",
+            "Location": "N042.10.46.298,W070.45.28.536",
+            "IF": true
+          },
+          {
+            "Fix": "COHAS",
+            "Location": "N042.14.35.074,W070.50.32.995"
+          },
+          {
+            "Fix": "NIMOY",
+            "Location": "N042.18.05.710,W070.55.14.080",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.57.09.190,W070.55.46.517",
+      "Altitude": 7174,
+      "Heading": 45,
+      "Speed": 284,
+      "AssignedHeading": 45,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "9",
+        "27",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    },
+    "JetBlue three 18": {
+      "Callsign": "JBU318",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Ben": "BENNN",
+        "Berry": "BEREI",
+        "Bog": "BBOGG",
+        "Boston": "KBOS",
+        "Cohass": "COHAS",
+        "Neemoy": "NIMOY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 33L": "I3L",
+        "RNAV X Runway 33L": "X3L",
+        "RNAV Z Runway 33L": "Z3L",
+        "Visual Approach Runway 33R": "VA3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual approach runway three three right": "33R",
+        "visual runway three three left": "33L",
+        "visual runway three three right": "33R",
+        "visual three three left": "33L",
+        "visual three three right": "33R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY"
+        },
+        "X3L": {
+          "Bog": "BBOGG",
+          "Brunel": "BRUNL",
+          "Calm": "CALMM",
+          "Carlton": "CRLTN",
+          "Feast": "FEEST",
+          "Fisk": "FSSKK",
+          "Hexus": "HEXUS",
+          "Murmur": "MURMR",
+          "Peaceful": "PCFUL",
+          "People": "PEOPL",
+          "Quiet": "KWIET",
+          "Rylan": "RYLAN",
+          "Shush": "SHUSH",
+          "Tracy": "TRCIE",
+          "Yaz": "YAAZZ",
+          "You UK": "YOUUK",
+          "canoli": "CNOLI",
+          "serene": "SRENE"
+        },
+        "Z3L": {
+          "Ben": "BENNN",
+          "Cohass": "COHAS",
+          "Neemoy": "NIMOY",
+          "Reduke": "RDUKE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 33L",
+      "DepartureAirport": "KJFK",
+      "STAR": "ROBUC3",
+      "Route": [
+        "BEREI",
+        "BBOGG",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BEREI",
+          "Location": "N042.00.32.093,W070.48.20.747"
+        },
+        {
+          "Fix": "BBOGG",
+          "Location": "N042.05.56.973,W070.41.09.067"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BENNN",
+            "Location": "N042.10.46.298,W070.45.28.536",
+            "IF": true
+          },
+          {
+            "Fix": "COHAS",
+            "Location": "N042.14.35.074,W070.50.32.995"
+          },
+          {
+            "Fix": "NIMOY",
+            "Location": "N042.18.05.710,W070.55.14.080",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N042.04.08.483,W070.48.21.599",
+      "Altitude": 4000,
+      "Heading": 45,
+      "Speed": 250,
+      "AssignedHeading": 45,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "9",
+        "27",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"break fifty seven twenty eight reduce to final approach speed\"",
+    "[local-stt] tokens: [break fifty seven twenty eight reduce to final approach speed]",
+    "[local-stt]   [5,10) \"reduce|slow [to] [your] final|minimum [approach] [speed]\" -\u003e [SMIN] (evidence 13.20)",
+    "[local-stt] callsign RPA5728 [1,5): evidence 10.00 (name 0.00, ident 1.00), instructions 11.20 [SMIN]",
+    "[local-stt] === DecodeTranscript END: \"RPA5728 SMIN\" (time=18.599ms) ==="
+  ],
+  "report": "2026-12-06/202903.669-3662"
+}

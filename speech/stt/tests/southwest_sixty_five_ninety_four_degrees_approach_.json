@@ -1,0 +1,914 @@
+{
+  "time": "2026-11-30T02:52:21.781585415Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "NINGPVR246VSWMULY4PECMWMD2",
+  "transcript": "southwest sixty five ninety four degrees approach ah thanks for mike delta landing north",
+  "retry_transcript": "southwest sixty five ninety four degrees approach ah thanks for mike delta landing north",
+  "whisper_duration_ms": 426.144,
+  "audio_duration_ms": 5192,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 (16048MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "Frontier Flight 46 90": {
+      "Callsign": "FFT4690",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Ale": "AALLE",
+        "Denver": "KDEN",
+        "Head": "HEDDD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34R": "I4R",
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "RNAV Y Runway 34R": "RY4R",
+        "RNAV Y Runway 35L": "RY5L",
+        "RNAV Y Runway 35R": "RY5R",
+        "RNAV Z Runway 34R": "RZ4R",
+        "RNAV Z Runway 35L": "RZ5L",
+        "RNAV Z Runway 35R": "RZ5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three four right": "34R",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three four right": "34R",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three four right": "34R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Be Happy": "BHAPY",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Boss": "BOSSS",
+          "Breck": "BREKK",
+          "Cord": "CORDE",
+          "Eldora": "LDORA",
+          "Fluff": "FLUFF",
+          "Pass": "PAAAS",
+          "Teller": "TELLR"
+        },
+        "I5L": {
+          "Boss": "BOSSS",
+          "Carve": "KARVE",
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Copper": "CPPER",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON",
+          "Eldora": "LDORA",
+          "Epic": "EPICC",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "I5R": {
+          "Boss": "BOSSS",
+          "Dashy": "DASHY",
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Dove": "DOVVE",
+          "Drats": "DRATS",
+          "Drum": "DRUMM",
+          "Eldora": "LDORA",
+          "Fronz": "FRONZ",
+          "Pearl": "PURRL",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "RY4R": {
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cadko": "CADKO",
+          "Cord": "CORDE"
+        },
+        "RY5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dapage": "DAPGE",
+          "Dymon": "DYMON"
+        },
+        "RY5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Fronz": "FRONZ",
+          "Noe": "NOEEE"
+        },
+        "RZ4R": {
+          "Be Sane": "BSAYN",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cord": "CORDE",
+          "Hi Mom": "HIMOM",
+          "Kuglin": "KUGLN",
+          "McMull": "MCMUL"
+        },
+        "RZ5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON"
+        },
+        "RZ5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dog": "DOGGG",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Em Sims": "MSIMS",
+          "Fronz": "FRONZ"
+        }
+      },
+      "DepartureAirport": "KDTW",
+      "STAR": "AALLE4",
+      "Route": [
+        "AALLE",
+        "HEDDD",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "AALLE",
+          "Location": "N040.27.12.334,W103.45.25.186"
+        },
+        {
+          "Fix": "HEDDD",
+          "Location": "N040.18.55.450,W104.03.25.911"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "Position": "N040.30.13.183,W103.36.41.055",
+      "Altitude": 23141,
+      "Heading": 240,
+      "Speed": 376,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "SkyWest 59 38": {
+      "Callsign": "SKW5938",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Archie": "ARCHY",
+        "Ba-baa": "BABAA",
+        "Be Happy": "BHAPY",
+        "Be free": "BFREE",
+        "Bengal": "BENGL",
+        "Boeing": "BOENG",
+        "Boo-boo": "BOOBU",
+        "Boss": "BOSSS",
+        "Breck": "BREKK",
+        "Cord": "CORDE",
+        "Denver": "KDEN",
+        "Eldora": "LDORA",
+        "Fluff": "FLUFF",
+        "Hi Mom": "HIMOM",
+        "Pass": "PAAAS",
+        "Teller": "TELLR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34R": "I4R",
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "RNAV Y Runway 34R": "RY4R",
+        "RNAV Y Runway 35L": "RY5L",
+        "RNAV Y Runway 35R": "RY5R",
+        "RNAV Z Runway 34R": "RZ4R",
+        "RNAV Z Runway 35L": "RZ5L",
+        "RNAV Z Runway 35R": "RZ5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three four right": "34R",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three four right": "34R",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three four right": "34R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Be Happy": "BHAPY",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Boss": "BOSSS",
+          "Breck": "BREKK",
+          "Cord": "CORDE",
+          "Eldora": "LDORA",
+          "Fluff": "FLUFF",
+          "Pass": "PAAAS",
+          "Teller": "TELLR"
+        },
+        "I5L": {
+          "Boss": "BOSSS",
+          "Carve": "KARVE",
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Copper": "CPPER",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON",
+          "Eldora": "LDORA",
+          "Epic": "EPICC",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "I5R": {
+          "Boss": "BOSSS",
+          "Dashy": "DASHY",
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Dove": "DOVVE",
+          "Drats": "DRATS",
+          "Drum": "DRUMM",
+          "Eldora": "LDORA",
+          "Fronz": "FRONZ",
+          "Pearl": "PURRL",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "RY4R": {
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cadko": "CADKO",
+          "Cord": "CORDE"
+        },
+        "RY5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dapage": "DAPGE",
+          "Dymon": "DYMON"
+        },
+        "RY5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Fronz": "FRONZ",
+          "Noe": "NOEEE"
+        },
+        "RZ4R": {
+          "Be Sane": "BSAYN",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cord": "CORDE",
+          "Hi Mom": "HIMOM",
+          "Kuglin": "KUGLN",
+          "McMull": "MCMUL"
+        },
+        "RZ5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON"
+        },
+        "RZ5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dog": "DOGGG",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Em Sims": "MSIMS",
+          "Fronz": "FRONZ"
+        }
+      },
+      "AssignedApproach": "ILS Runway 34R",
+      "DepartureAirport": "KEUG",
+      "STAR": "LONGZ4",
+      "Route": [
+        "ARCHY",
+        "BABAA",
+        "HIMOM",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ARCHY",
+          "Location": "N040.01.48.146,W104.52.49.171"
+        },
+        {
+          "Fix": "BABAA",
+          "Location": "N039.58.14.544,W104.48.14.842"
+        },
+        {
+          "Fix": "HIMOM",
+          "Location": "N039.47.17.191,W104.48.32.228"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSS",
+            "Location": "N039.21.55.599,W104.35.25.772",
+            "IAF": true
+          },
+          {
+            "Fix": "PAAAS",
+            "Location": "N039.22.54.623,W104.39.29.448"
+          },
+          {
+            "Fix": "BREKK",
+            "Location": "N039.25.36.932,W104.41.31.946"
+          },
+          {
+            "Fix": "BFREE",
+            "Location": "N039.29.22.110,W104.41.29.364"
+          },
+          {
+            "Fix": "BOOBU",
+            "Location": "N039.32.00.382,W104.41.27.579",
+            "IF": true
+          },
+          {
+            "Fix": "BENGL",
+            "Location": "N039.35.14.936,W104.41.25.354"
+          },
+          {
+            "Fix": "BOENG",
+            "Location": "N039.39.58.768,W104.41.22.086"
+          },
+          {
+            "Fix": "CORDE",
+            "Location": "N039.46.50.755,W104.41.17.334",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LDORA",
+            "Location": "N039.21.36.633,W104.47.18.043",
+            "IAF": true
+          },
+          {
+            "Fix": "FLUFF",
+            "Location": "N039.22.35.438,W104.43.28.044"
+          },
+          {
+            "Fix": "BREKK",
+            "Location": "N039.25.36.932,W104.41.31.946"
+          },
+          {
+            "Fix": "BFREE",
+            "Location": "N039.29.22.110,W104.41.29.364"
+          },
+          {
+            "Fix": "BOOBU",
+            "Location": "N039.32.00.382,W104.41.27.579",
+            "IF": true
+          },
+          {
+            "Fix": "BENGL",
+            "Location": "N039.35.14.936,W104.41.25.354"
+          },
+          {
+            "Fix": "BOENG",
+            "Location": "N039.39.58.768,W104.41.22.086"
+          },
+          {
+            "Fix": "CORDE",
+            "Location": "N039.46.50.755,W104.41.17.334",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TELLR",
+            "Location": "N039.26.06.073,W104.45.44.110",
+            "IAF": true
+          },
+          {
+            "Fix": "BHAPY",
+            "Location": "N039.26.56.088,W104.43.03.270"
+          },
+          {
+            "Fix": "BFREE",
+            "Location": "N039.29.22.110,W104.41.29.364"
+          },
+          {
+            "Fix": "BOOBU",
+            "Location": "N039.32.00.382,W104.41.27.579",
+            "IF": true
+          },
+          {
+            "Fix": "BENGL",
+            "Location": "N039.35.14.936,W104.41.25.354"
+          },
+          {
+            "Fix": "BOENG",
+            "Location": "N039.39.58.768,W104.41.22.086"
+          },
+          {
+            "Fix": "CORDE",
+            "Location": "N039.46.50.755,W104.41.17.334",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.06.59.773,W104.59.30.364",
+      "Altitude": 16220,
+      "Heading": 130,
+      "Speed": 350,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H"
+    },
+    "Southwest 65 94": {
+      "Callsign": "SWA6594",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Denver": "KDEN",
+        "Eldo": "ELLDO",
+        "Flatty": "FLATI"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34R": "I4R",
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "RNAV Y Runway 34R": "RY4R",
+        "RNAV Y Runway 35L": "RY5L",
+        "RNAV Y Runway 35R": "RY5R",
+        "RNAV Z Runway 34R": "RZ4R",
+        "RNAV Z Runway 35L": "RZ5L",
+        "RNAV Z Runway 35R": "RZ5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three four right": "34R",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three four right": "34R",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three four right": "34R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Be Happy": "BHAPY",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Boss": "BOSSS",
+          "Breck": "BREKK",
+          "Cord": "CORDE",
+          "Eldora": "LDORA",
+          "Fluff": "FLUFF",
+          "Pass": "PAAAS",
+          "Teller": "TELLR"
+        },
+        "I5L": {
+          "Boss": "BOSSS",
+          "Carve": "KARVE",
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Copper": "CPPER",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON",
+          "Eldora": "LDORA",
+          "Epic": "EPICC",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "I5R": {
+          "Boss": "BOSSS",
+          "Dashy": "DASHY",
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Dove": "DOVVE",
+          "Drats": "DRATS",
+          "Drum": "DRUMM",
+          "Eldora": "LDORA",
+          "Fronz": "FRONZ",
+          "Pearl": "PURRL",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "RY4R": {
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cadko": "CADKO",
+          "Cord": "CORDE"
+        },
+        "RY5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dapage": "DAPGE",
+          "Dymon": "DYMON"
+        },
+        "RY5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Fronz": "FRONZ",
+          "Noe": "NOEEE"
+        },
+        "RZ4R": {
+          "Be Sane": "BSAYN",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cord": "CORDE",
+          "Hi Mom": "HIMOM",
+          "Kuglin": "KUGLN",
+          "McMull": "MCMUL"
+        },
+        "RZ5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON"
+        },
+        "RZ5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dog": "DOGGG",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Em Sims": "MSIMS",
+          "Fronz": "FRONZ"
+        }
+      },
+      "DepartureAirport": "KGEG",
+      "STAR": "FLATI5",
+      "Route": [
+        "FLATI",
+        "ELLDO",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FLATI",
+          "Location": "N040.32.48.022,W105.25.10.702"
+        },
+        {
+          "Fix": "ELLDO",
+          "Location": "N040.27.32.467,W105.10.48.220"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "Position": "N040.33.30.498,W105.27.07.761",
+      "Altitude": 22105,
+      "Heading": 108,
+      "Speed": 415,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H"
+    },
+    "Southwest four 12": {
+      "Callsign": "SWA412",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Boss": "BOSSS",
+        "Boston": "BSTON",
+        "Carve": "KARVE",
+        "Celbi": "CELBI",
+        "Chapp": "CHAPP",
+        "Chola": "CHOLA",
+        "Copper": "CPPER",
+        "Crup": "CRUUP",
+        "Denver": "KDEN",
+        "Dymon": "DYMON",
+        "Eldora": "LDORA",
+        "Epic": "EPICC",
+        "Teller": "TELLR",
+        "Vail": "VAIIL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34R": "I4R",
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "RNAV Y Runway 34R": "RY4R",
+        "RNAV Y Runway 35L": "RY5L",
+        "RNAV Y Runway 35R": "RY5R",
+        "RNAV Z Runway 34R": "RZ4R",
+        "RNAV Z Runway 35L": "RZ5L",
+        "RNAV Z Runway 35R": "RZ5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three four right": "34R",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three four right": "34R",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three four right": "34R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Be Happy": "BHAPY",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Boss": "BOSSS",
+          "Breck": "BREKK",
+          "Cord": "CORDE",
+          "Eldora": "LDORA",
+          "Fluff": "FLUFF",
+          "Pass": "PAAAS",
+          "Teller": "TELLR"
+        },
+        "I5L": {
+          "Boss": "BOSSS",
+          "Carve": "KARVE",
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Copper": "CPPER",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON",
+          "Eldora": "LDORA",
+          "Epic": "EPICC",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "I5R": {
+          "Boss": "BOSSS",
+          "Dashy": "DASHY",
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Dove": "DOVVE",
+          "Drats": "DRATS",
+          "Drum": "DRUMM",
+          "Eldora": "LDORA",
+          "Fronz": "FRONZ",
+          "Pearl": "PURRL",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "RY4R": {
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cadko": "CADKO",
+          "Cord": "CORDE"
+        },
+        "RY5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dapage": "DAPGE",
+          "Dymon": "DYMON"
+        },
+        "RY5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Fronz": "FRONZ",
+          "Noe": "NOEEE"
+        },
+        "RZ4R": {
+          "Be Sane": "BSAYN",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cord": "CORDE",
+          "Hi Mom": "HIMOM",
+          "Kuglin": "KUGLN",
+          "McMull": "MCMUL"
+        },
+        "RZ5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON"
+        },
+        "RZ5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dog": "DOGGG",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Em Sims": "MSIMS",
+          "Fronz": "FRONZ"
+        }
+      },
+      "AssignedApproach": "ILS Runway 35L",
+      "DepartureAirport": "KAUS",
+      "STAR": "NIIXX4",
+      "Route": [
+        "BSTON",
+        "BOSSS",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BSTON",
+          "Location": "N039.20.30.880,W104.26.24.585"
+        },
+        {
+          "Fix": "BOSSS",
+          "Location": "N039.21.55.599,W104.35.25.772"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSS",
+            "Location": "N039.21.55.599,W104.35.25.772",
+            "IAF": true
+          },
+          {
+            "Fix": "EPICC",
+            "Location": "N039.23.18.120,W104.38.21.718"
+          },
+          {
+            "Fix": "CPPER",
+            "Location": "N039.25.36.589,W104.39.55.211"
+          },
+          {
+            "Fix": "CHAPP",
+            "Location": "N039.29.22.110,W104.39.52.547"
+          },
+          {
+            "Fix": "CRUUP",
+            "Location": "N039.32.05.271,W104.39.50.597",
+            "IF": true
+          },
+          {
+            "Fix": "CHOLA",
+            "Location": "N039.35.14.250,W104.39.48.372"
+          },
+          {
+            "Fix": "CELBI",
+            "Location": "N039.38.29.559,W104.39.46.038"
+          },
+          {
+            "Fix": "DYMON",
+            "Location": "N039.44.56.621,W104.39.41.396",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CHAPP",
+            "Location": "N039.29.22.110,W104.39.52.547",
+            "IAF": true
+          },
+          {
+            "Fix": "CRUUP",
+            "Location": "N039.32.05.271,W104.39.50.597",
+            "IF": true
+          },
+          {
+            "Fix": "CHOLA",
+            "Location": "N039.35.14.250,W104.39.48.372"
+          },
+          {
+            "Fix": "CELBI",
+            "Location": "N039.38.29.559,W104.39.46.038"
+          },
+          {
+            "Fix": "DYMON",
+            "Location": "N039.44.56.621,W104.39.41.396",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LDORA",
+            "Location": "N039.21.36.633,W104.47.18.043",
+            "IAF": true
+          },
+          {
+            "Fix": "KARVE",
+            "Location": "N039.23.15.689,W104.41.46.558"
+          },
+          {
+            "Fix": "CPPER",
+            "Location": "N039.25.36.589,W104.39.55.211"
+          },
+          {
+            "Fix": "CHAPP",
+            "Location": "N039.29.22.110,W104.39.52.547"
+          },
+          {
+            "Fix": "CRUUP",
+            "Location": "N039.32.05.271,W104.39.50.597",
+            "IF": true
+          },
+          {
+            "Fix": "CHOLA",
+            "Location": "N039.35.14.250,W104.39.48.372"
+          },
+          {
+            "Fix": "CELBI",
+            "Location": "N039.38.29.559,W104.39.46.038"
+          },
+          {
+            "Fix": "DYMON",
+            "Location": "N039.44.56.621,W104.39.41.396",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TELLR",
+            "Location": "N039.26.06.073,W104.45.44.110",
+            "IAF": true
+          },
+          {
+            "Fix": "VAIIL",
+            "Location": "N039.27.26.768,W104.41.27.112"
+          },
+          {
+            "Fix": "CRUUP",
+            "Location": "N039.32.05.271,W104.39.50.597",
+            "IF": true
+          },
+          {
+            "Fix": "CHOLA",
+            "Location": "N039.35.14.250,W104.39.48.372"
+          },
+          {
+            "Fix": "CELBI",
+            "Location": "N039.38.29.559,W104.39.46.038"
+          },
+          {
+            "Fix": "DYMON",
+            "Location": "N039.44.56.621,W104.39.41.396",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.18.17.053,W104.12.29.267",
+      "Altitude": 17444,
+      "Heading": 274,
+      "Speed": 317,
+      "State": "arrival",
+      "ControllerFrequency": "1X",
+      "TrackingController": "1X"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest 65 94 Dimmer Broach thanks for Mike Deverlani north\"",
+    "[local-stt] tokens: [southwest 65 94 dimmer broach thanks for mike deverlani north]",
+    "[local-stt] callsign SWA6594 [0,3): evidence 13.40 (name 1.00, ident 1.00), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"SWA6594 AGAIN\" (time=8.5837ms) ==="
+  ],
+  "report": "2026-11-30/025221.781-2940"
+}

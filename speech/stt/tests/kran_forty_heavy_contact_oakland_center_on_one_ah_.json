@@ -1,0 +1,155 @@
+{
+  "time": "2026-11-21T05:15:32.87479798Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "L4MPZCC5B6D6T5R3COKMCHF37Y",
+  "transcript": "kran forty heavy contact oakland center on one ah two four point seven five good night",
+  "retry_transcript": "Korea Nine Four Eight Heavy contact Oakland Center on one two four point seven five good night",
+  "whisper_duration_ms": 615.917,
+  "audio_duration_ms": 8648,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "KAL48",
+  "command": "FC",
+  "stt_aircraft": {
+    "Alaska 59 11": {
+      "Callsign": "ASA5911",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Red hot": "RDHOT",
+        "SACRAMENTO": "SAC"
+      },
+      "Route": [
+        "SAC",
+        "RDHOT",
+        "KSNA"
+      ],
+      "Altitude": 33000,
+      "Heading": 154,
+      "Speed": 428,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "32",
+      "TrackingController": "32"
+    },
+    "Alaska eight 12": {
+      "Callsign": "ASA812",
+      "AircraftType": "B738",
+      "Fixes": {
+        "KLAMATH FALLS": "LMT",
+        "RED BLUFF": "RBL"
+      },
+      "Route": [
+        "RBL",
+        "LMT",
+        "KSEA"
+      ],
+      "Altitude": 38000,
+      "Heading": 330,
+      "Speed": 438,
+      "AssignedAltitude": 38000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "Fedex three 65 heavy": {
+      "Callsign": "FDX365",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Burgle": "BURGL",
+        "Jaguar": "JAGWA"
+      },
+      "Route": [
+        "JAGWA",
+        "BURGL",
+        "KLAX"
+      ],
+      "Altitude": 35000,
+      "Heading": 169,
+      "Speed": 456,
+      "AssignedAltitude": 35000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "Korean Air 48 heavy": {
+      "Callsign": "KAL48",
+      "AircraftType": "B789",
+      "Fixes": {
+        "Burgle": "BURGL",
+        "Dooit": "DOUIT"
+      },
+      "Route": [
+        "BURGL",
+        "DOUIT",
+        "KLAX"
+      ],
+      "Altitude": 35000,
+      "Heading": 136,
+      "Speed": 483,
+      "AssignedAltitude": 35000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "13"
+    },
+    "SkyWest five 42 romeo": {
+      "Callsign": "SKW542R",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Barb": "BAARB",
+        "Hart": "HARTT",
+        "LAKEVIEW": "LKV",
+        "MUSTANG": "FMG",
+        "pyram": "PYRAM"
+      },
+      "Route": [
+        "FMG",
+        "PYRAM",
+        "HARTT",
+        "BAARB",
+        "LKV",
+        "KSEA"
+      ],
+      "Altitude": 36000,
+      "Heading": 335,
+      "Speed": 436,
+      "AssignedAltitude": 36000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "United 61 22": {
+      "Callsign": "UAL6122",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Shimmer": "SHIMR",
+        "reberg": "REBRG"
+      },
+      "Route": [
+        "SHIMR",
+        "REBRG",
+        "KLAX"
+      ],
+      "Altitude": 39000,
+      "Heading": 165,
+      "Speed": 405,
+      "AssignedAltitude": 39000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Korean Air Forty heavy contact Oakland center on one  two four point seven five good night\"",
+    "[local-stt] tokens: [korean air forty heavy contact oakland center on one two four point seven five good night]",
+    "[local-stt]   [4,14) \"contact {facility_frequency}\" -\u003e [FC] (evidence 15.50)",
+    "[local-stt]   [14,16) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.80)",
+    "[local-stt] callsign KAL48 [0,4): evidence 8.98 (name 1.00, ident 0.67), instructions 16.30 [FC]",
+    "[local-stt]   [4,14) \"contact {facility_frequency}\" -\u003e [FC] (evidence 15.50)",
+    "[local-stt]   [14,16) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.80)",
+    "[local-stt] callsign KAL48 [0,1): evidence 2.03 (name 0.90, ident 0.00), instructions 16.30 [FC]",
+    "[local-stt] === DecodeTranscript END: \"KAL48 FC\" (time=39.6714ms) ==="
+  ],
+  "report": "2026-11-21/051532.874-1721"
+}

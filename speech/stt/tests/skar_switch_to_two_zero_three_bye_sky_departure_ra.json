@@ -1,0 +1,46 @@
+{
+  "time": "2026-11-23T23:40:06.170182862Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LIMUEJLEZPTGWDZA3KHTCUUW3E",
+  "transcript": "skar switch to two zero three bye sky departure radar contact clear direct ro",
+  "retry_transcript": "skywest two two zero three bye sky departure radar contact clear direct rur",
+  "whisper_duration_ms": 364.599,
+  "audio_duration_ms": 3656,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SKW5203",
+  "command": "DROARR",
+  "stt_aircraft": {
+    "SkyWest 52 zero three": {
+      "Callsign": "SKW5203",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Roar": "ROARR"
+      },
+      "Route": [
+        "ROARR",
+        "AMFAL",
+        "MJANE",
+        "KDEN"
+      ],
+      "Altitude": 3972,
+      "Heading": 100,
+      "Speed": 195,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"SkyWest 52 zero three Big Sky departure radar contact ludurik roar\"",
+    "[local-stt] tokens: [skywest 52 zero three big sky departure radar contact ludurik roar]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt] callsign SKW5203 [0,4): evidence 12.30 (name 1.00, ident 1.00), instructions 10.75 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=7.7244ms) ==="
+  ],
+  "report": "2026-11-23/234006.170-3029"
+}

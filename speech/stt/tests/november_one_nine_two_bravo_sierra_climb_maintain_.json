@@ -1,0 +1,2033 @@
+{
+  "time": "2026-11-30T02:51:24.126463682Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "G7OXNX44HQD6ZSFDQN466RPE6K",
+  "transcript": "november one nine two bravo sierra climb maintain seven thousand traffic twelve o'clock and a mile same direction three thousand",
+  "retry_transcript": "number one Nine Two Bravo Sierra climb maintain seven thousand traffic twelve o'clock and a mile same direction three thousand",
+  "whisper_duration_ms": 723.156,
+  "audio_duration_ms": 6856,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N192BS",
+  "command": "C70 TRAFFIC/12/1/30",
+  "stt_aircraft": {
+    "Pac Valley 37 13": {
+      "Callsign": "PCM3713",
+      "AircraftType": "C208",
+      "Fixes": {
+        "Bored": "BORED",
+        "Bub": "BBUBB",
+        "Bushy": "BUSHY",
+        "Cuvsa": "CUVSA",
+        "Cymbal": "CYMBL",
+        "Fist": "FFIST",
+        "Karen": "KARNN",
+        "Mission": "MYSHN",
+        "Nag-vee": "NAGVY",
+        "Nixdy": "NIXDE",
+        "Oakland San Francisco Bay": "KOAK",
+        "Skylin": "SKYLN",
+        "Sunol": "SUNOL",
+        "Urzaf": "URZAF",
+        "Visalia Municipal": "KVIS",
+        "grove": "GROVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KVIS",
+      "STAR": "PXN6",
+      "Route": [
+        "KARNN",
+        "BORED",
+        "BUSHY",
+        "SUNOL",
+        "KOAK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KARNN",
+          "Location": "N037.09.03.795,W121.16.45.221"
+        },
+        {
+          "Fix": "BORED",
+          "Location": "N037.18.34.151,W121.27.48.054"
+        },
+        {
+          "Fix": "BUSHY",
+          "Location": "N037.23.29.024,W121.33.32.063"
+        },
+        {
+          "Fix": "SUNOL",
+          "Location": "N037.36.19.907,W121.48.37.007"
+        },
+        {
+          "Fix": "KOAK",
+          "Location": "N037.43.16.536,W122.13.16.151"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BBUBB",
+            "Location": "N037.40.14.588,W121.50.18.493",
+            "IAF": true
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FFIST",
+            "Location": "N037.36.56.395,W121.41.12.390",
+            "IAF": true
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MYSHN",
+            "Location": "N037.31.53.461,W121.46.29.318",
+            "IAF": true
+          },
+          {
+            "Fix": "CYMBL",
+            "Location": "N037.34.15.171,W121.50.37.088"
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N037.07.23.586,W121.14.49.810",
+      "Altitude": 8000,
+      "Heading": 301,
+      "Speed": 152,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "Southwest 63 69": {
+      "Callsign": "SWA6369",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Oakland San Francisco Bay": "KOAK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "DepartureAirport": "PHOG",
+      "STAR": "PIRAT3",
+      "Route": [
+        "KOAK"
+      ],
+      "Altitude": 6000,
+      "Heading": 42,
+      "Speed": 285,
+      "State": "arrival",
+      "ControllerFrequency": "3M",
+      "TrackingController": "3M",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "Southwest five 69": {
+      "Callsign": "SWA569",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Fist": "FFIST",
+        "Franny": "FRNNY",
+        "Minnie": "MYNEE",
+        "Mission": "MYSHN",
+        "Mito": "MITOE",
+        "My Caf": "MYCAF",
+        "My Hip": "MYHIP",
+        "My Rib": "MYRIB",
+        "Oakland San Francisco Bay": "KOAK",
+        "Parb": "PARBB",
+        "Perfect": "PRFCT",
+        "Zolum": "ZOLUM",
+        "woovon": "WUVON"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 30",
+      "DepartureAirport": "KSAN",
+      "STAR": "EMZOH4",
+      "Route": [
+        "MYRIB",
+        "MYHIP",
+        "MYNEE",
+        "MYSHN",
+        "KOAK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MYRIB",
+          "Location": "N037.22.33.913,W121.32.29.084"
+        },
+        {
+          "Fix": "MYHIP",
+          "Location": "N037.26.23.692,W121.36.51.492"
+        },
+        {
+          "Fix": "MYNEE",
+          "Location": "N037.28.51.637,W121.41.10.440"
+        },
+        {
+          "Fix": "MYSHN",
+          "Location": "N037.31.53.461,W121.46.29.318"
+        },
+        {
+          "Fix": "KOAK",
+          "Location": "N037.43.16.536,W122.13.16.151"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FFIST",
+            "Location": "N037.36.56.395,W121.41.12.390",
+            "IAF": true
+          },
+          {
+            "Fix": "PRFCT",
+            "Location": "N037.36.24.672,W121.49.04.747"
+          },
+          {
+            "Fix": "PARBB",
+            "Location": "N037.36.27.432,W121.56.41.889"
+          },
+          {
+            "Fix": "ZOLUM",
+            "Location": "N037.36.20.538,W122.01.08.692"
+          },
+          {
+            "Fix": "WUVON",
+            "Location": "N037.36.45.683,W122.04.52.977",
+            "IF": true
+          },
+          {
+            "Fix": "MITOE",
+            "Location": "N037.38.11.171,W122.07.00.693",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MYSHN",
+            "Location": "N037.31.53.461,W121.46.29.318",
+            "IAF": true
+          },
+          {
+            "Fix": "MYCAF",
+            "Location": "N037.32.46.113,W121.53.58.082"
+          },
+          {
+            "Fix": "FRNNY",
+            "Location": "N037.33.28.026,W121.59.57.885"
+          },
+          {
+            "Fix": "WUVON",
+            "Location": "N037.36.45.683,W122.04.52.977",
+            "IF": true
+          },
+          {
+            "Fix": "MITOE",
+            "Location": "N037.38.11.171,W122.07.00.693",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N037.17.14.651,W121.26.17.142",
+      "Altitude": 11636,
+      "Heading": 301,
+      "Speed": 333,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "T-B-M four two lima": {
+      "Callsign": "N42L/T",
+      "AircraftType": "TBM7",
+      "Fixes": {
+        "Bored": "BORED",
+        "Clyde": "KLIDE",
+        "Minden-Tahoe": "KMEV",
+        "Reid-Hillview": "KRHV"
+      },
+      "CandidateApproaches": {
+        "RNAV Y Runway 31R": "Y3R",
+        "RNAV Z Runway 31R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three one right": "31R",
+        "visual runway three one right": "31R",
+        "visual three one right": "31R"
+      },
+      "ApproachFixes": {
+        "Y3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Sikew": "SIKEW",
+          "Ubipe": "UBIPE",
+          "Zuxox": "ZUXOX"
+        },
+        "Z3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Oznum": "OZNUM",
+          "Zuxox": "ZUXOX"
+        }
+      },
+      "DepartureAirport": "KMEV",
+      "Route": [
+        "BORED",
+        "KLIDE",
+        "KRHV"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BORED",
+          "Location": "N037.18.34.151,W121.27.48.054"
+        },
+        {
+          "Fix": "KLIDE",
+          "Location": "N037.09.51.036,W121.42.46.955"
+        },
+        {
+          "Fix": "KRHV",
+          "Location": "N037.19.58.292,W121.49.11.284"
+        }
+      ],
+      "Position": "N037.35.56.767,W120.04.18.013",
+      "Altitude": 20000,
+      "Heading": 241,
+      "Speed": 245,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "AddressingForm": 1
+    },
+    "T-B-M seven hundred four two lima": {
+      "Callsign": "N42L/T",
+      "AircraftType": "TBM7",
+      "Fixes": {
+        "Bored": "BORED",
+        "Clyde": "KLIDE",
+        "Minden-Tahoe": "KMEV",
+        "Reid-Hillview": "KRHV"
+      },
+      "CandidateApproaches": {
+        "RNAV Y Runway 31R": "Y3R",
+        "RNAV Z Runway 31R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three one right": "31R",
+        "visual runway three one right": "31R",
+        "visual three one right": "31R"
+      },
+      "ApproachFixes": {
+        "Y3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Sikew": "SIKEW",
+          "Ubipe": "UBIPE",
+          "Zuxox": "ZUXOX"
+        },
+        "Z3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Oznum": "OZNUM",
+          "Zuxox": "ZUXOX"
+        }
+      },
+      "DepartureAirport": "KMEV",
+      "Route": [
+        "BORED",
+        "KLIDE",
+        "KRHV"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BORED",
+          "Location": "N037.18.34.151,W121.27.48.054"
+        },
+        {
+          "Fix": "KLIDE",
+          "Location": "N037.09.51.036,W121.42.46.955"
+        },
+        {
+          "Fix": "KRHV",
+          "Location": "N037.19.58.292,W121.49.11.284"
+        }
+      ],
+      "Position": "N037.35.56.767,W120.04.18.013",
+      "Altitude": 20000,
+      "Heading": 241,
+      "Speed": 245,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "AddressingForm": 1
+    },
+    "cessna four oh four seven kebeck mike": {
+      "Callsign": "N407QM/T",
+      "AircraftType": "C404",
+      "Fixes": {
+        "Bushy": "BUSHY",
+        "MODESTO": "MOD",
+        "Palo Alto": "KPAO"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 31": "R31"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three one": "31",
+        "visual runway three one": "31",
+        "visual three one": "31"
+      },
+      "ApproachFixes": {
+        "R31": {
+          "Ashoz": "ACHOZ",
+          "Docal": "DOCAL",
+          "Pudby": "PUDBY",
+          "Sapid": "SAPID",
+          "Yerks": "YERKS",
+          "credo": "CREDO"
+        }
+      },
+      "DepartureAirport": "KBIH",
+      "Route": [
+        "MOD",
+        "BUSHY",
+        "KPAO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MOD",
+          "Location": "N037.37.38.541,W120.57.28.306"
+        },
+        {
+          "Fix": "BUSHY",
+          "Location": "N037.23.29.024,W121.33.32.063"
+        },
+        {
+          "Fix": "KPAO",
+          "Location": "N037.27.40.047,W122.06.54.157"
+        }
+      ],
+      "Position": "N037.44.53.051,W120.39.31.179",
+      "Altitude": 10000,
+      "Heading": 229,
+      "Speed": 152,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "AddressingForm": 1
+    },
+    "citation mustang six two one": {
+      "Callsign": "N12621/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Bub": "BBUBB",
+        "Cuvsa": "CUVSA",
+        "Cymbal": "CYMBL",
+        "Fist": "FFIST",
+        "Mission": "MYSHN",
+        "Nag-vee": "NAGVY",
+        "Nixdy": "NIXDE",
+        "Oakland San Francisco Bay": "KOAK",
+        "Skylin": "SKYLN",
+        "Tool": "TOOOL",
+        "Urzaf": "URZAF",
+        "grove": "GROVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KABQ",
+      "STAR": "OAKES3",
+      "Route": [
+        "TOOOL",
+        "FFIST",
+        "KOAK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TOOOL",
+          "Location": "N037.42.48.740,W121.19.38.173"
+        },
+        {
+          "Fix": "FFIST",
+          "Location": "N037.36.56.395,W121.41.12.390"
+        },
+        {
+          "Fix": "KOAK",
+          "Location": "N037.43.16.536,W122.13.16.151"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BBUBB",
+            "Location": "N037.40.14.588,W121.50.18.493",
+            "IAF": true
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FFIST",
+            "Location": "N037.36.56.395,W121.41.12.390",
+            "IAF": true
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MYSHN",
+            "Location": "N037.31.53.461,W121.46.29.318",
+            "IAF": true
+          },
+          {
+            "Fix": "CYMBL",
+            "Location": "N037.34.15.171,W121.50.37.088"
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N037.45.01.112,W121.07.00.721",
+      "Altitude": 18130,
+      "Heading": 243,
+      "Speed": 300,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "daher kodiak two brahvo sierra": {
+      "Callsign": "N192BS/T",
+      "AircraftType": "K100",
+      "Fixes": {
+        "Altam": "ALTAM",
+        "Hayward Executive": "KHWD",
+        "OAKLAND": "OAK",
+        "Salad": "SALAD",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29R": "I9R",
+        "RNAV Runway 29R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner right": "29R",
+        "visual runway two niner right": "29R",
+        "visual two niner right": "29R"
+      },
+      "ApproachFixes": {
+        "I9R": {
+          "Diger": "DIJER",
+          "Ho-nez": "HONEZ",
+          "Ipdew": "IPDEW",
+          "LINDEN": "LIN",
+          "MODESTO": "MOD",
+          "Simms": "SIMMS"
+        },
+        "R9R": {
+          "Fasit": "FASIT",
+          "Ipdew": "IPDEW",
+          "Oxjef": "OXJEF",
+          "Wigbi": "WIGBI",
+          "axing": "AXING"
+        }
+      },
+      "DepartureAirport": "KHWD",
+      "Route": [
+        "OAK",
+        "SALAD",
+        "ALTAM",
+        "KSCK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OAK",
+          "Location": "N037.43.33.331,W122.13.24.940"
+        },
+        {
+          "Fix": "SALAD",
+          "Location": "N037.46.25.913,W121.57.36.655"
+        },
+        {
+          "Fix": "ALTAM",
+          "Location": "N037.48.43.818,W121.44.49.535"
+        },
+        {
+          "Fix": "KSCK",
+          "Location": "N037.53.39.886,W121.14.19.460"
+        }
+      ],
+      "Position": "N037.34.48.734,W122.03.43.901",
+      "Altitude": 2456,
+      "Heading": 60,
+      "Speed": 150,
+      "AssignedHeading": 60,
+      "AssignedSpeed": 160,
+      "State": "arrival",
+      "ControllerFrequency": "3M",
+      "TrackingController": "3M",
+      "AddressingForm": 1
+    },
+    "kodiak one hundred two brahvo sierra": {
+      "Callsign": "N192BS/T",
+      "AircraftType": "K100",
+      "Fixes": {
+        "Altam": "ALTAM",
+        "Hayward Executive": "KHWD",
+        "OAKLAND": "OAK",
+        "Salad": "SALAD",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29R": "I9R",
+        "RNAV Runway 29R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner right": "29R",
+        "visual runway two niner right": "29R",
+        "visual two niner right": "29R"
+      },
+      "ApproachFixes": {
+        "I9R": {
+          "Diger": "DIJER",
+          "Ho-nez": "HONEZ",
+          "Ipdew": "IPDEW",
+          "LINDEN": "LIN",
+          "MODESTO": "MOD",
+          "Simms": "SIMMS"
+        },
+        "R9R": {
+          "Fasit": "FASIT",
+          "Ipdew": "IPDEW",
+          "Oxjef": "OXJEF",
+          "Wigbi": "WIGBI",
+          "axing": "AXING"
+        }
+      },
+      "DepartureAirport": "KHWD",
+      "Route": [
+        "OAK",
+        "SALAD",
+        "ALTAM",
+        "KSCK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OAK",
+          "Location": "N037.43.33.331,W122.13.24.940"
+        },
+        {
+          "Fix": "SALAD",
+          "Location": "N037.46.25.913,W121.57.36.655"
+        },
+        {
+          "Fix": "ALTAM",
+          "Location": "N037.48.43.818,W121.44.49.535"
+        },
+        {
+          "Fix": "KSCK",
+          "Location": "N037.53.39.886,W121.14.19.460"
+        }
+      ],
+      "Position": "N037.34.48.734,W122.03.43.901",
+      "Altitude": 2456,
+      "Heading": 60,
+      "Speed": 150,
+      "AssignedHeading": 60,
+      "AssignedSpeed": 160,
+      "State": "arrival",
+      "ControllerFrequency": "3M",
+      "TrackingController": "3M",
+      "AddressingForm": 1
+    },
+    "mustang six two one": {
+      "Callsign": "N12621/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Bub": "BBUBB",
+        "Cuvsa": "CUVSA",
+        "Cymbal": "CYMBL",
+        "Fist": "FFIST",
+        "Mission": "MYSHN",
+        "Nag-vee": "NAGVY",
+        "Nixdy": "NIXDE",
+        "Oakland San Francisco Bay": "KOAK",
+        "Skylin": "SKYLN",
+        "Tool": "TOOOL",
+        "Urzaf": "URZAF",
+        "grove": "GROVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KABQ",
+      "STAR": "OAKES3",
+      "Route": [
+        "TOOOL",
+        "FFIST",
+        "KOAK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TOOOL",
+          "Location": "N037.42.48.740,W121.19.38.173"
+        },
+        {
+          "Fix": "FFIST",
+          "Location": "N037.36.56.395,W121.41.12.390"
+        },
+        {
+          "Fix": "KOAK",
+          "Location": "N037.43.16.536,W122.13.16.151"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BBUBB",
+            "Location": "N037.40.14.588,W121.50.18.493",
+            "IAF": true
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FFIST",
+            "Location": "N037.36.56.395,W121.41.12.390",
+            "IAF": true
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MYSHN",
+            "Location": "N037.31.53.461,W121.46.29.318",
+            "IAF": true
+          },
+          {
+            "Fix": "CYMBL",
+            "Location": "N037.34.15.171,W121.50.37.088"
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N037.45.01.112,W121.07.00.721",
+      "Altitude": 18130,
+      "Heading": 243,
+      "Speed": 300,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "november four two lima": {
+      "Callsign": "N42L",
+      "AircraftType": "TBM7",
+      "Fixes": {
+        "Bored": "BORED",
+        "Clyde": "KLIDE",
+        "Minden-Tahoe": "KMEV",
+        "Reid-Hillview": "KRHV"
+      },
+      "CandidateApproaches": {
+        "RNAV Y Runway 31R": "Y3R",
+        "RNAV Z Runway 31R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three one right": "31R",
+        "visual runway three one right": "31R",
+        "visual three one right": "31R"
+      },
+      "ApproachFixes": {
+        "Y3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Sikew": "SIKEW",
+          "Ubipe": "UBIPE",
+          "Zuxox": "ZUXOX"
+        },
+        "Z3R": {
+          "Cathy": "CATHE",
+          "Ecyon": "ECYON",
+          "Gilro": "GILRO",
+          "Oznum": "OZNUM",
+          "Zuxox": "ZUXOX"
+        }
+      },
+      "DepartureAirport": "KMEV",
+      "Route": [
+        "BORED",
+        "KLIDE",
+        "KRHV"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BORED",
+          "Location": "N037.18.34.151,W121.27.48.054"
+        },
+        {
+          "Fix": "KLIDE",
+          "Location": "N037.09.51.036,W121.42.46.955"
+        },
+        {
+          "Fix": "KRHV",
+          "Location": "N037.19.58.292,W121.49.11.284"
+        }
+      ],
+      "Position": "N037.35.56.767,W120.04.18.013",
+      "Altitude": 20000,
+      "Heading": 241,
+      "Speed": 245,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S"
+    },
+    "november four zero seven kebeck mike": {
+      "Callsign": "N407QM",
+      "AircraftType": "C404",
+      "Fixes": {
+        "Bushy": "BUSHY",
+        "MODESTO": "MOD",
+        "Palo Alto": "KPAO"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 31": "R31"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three one": "31",
+        "visual runway three one": "31",
+        "visual three one": "31"
+      },
+      "ApproachFixes": {
+        "R31": {
+          "Ashoz": "ACHOZ",
+          "Docal": "DOCAL",
+          "Pudby": "PUDBY",
+          "Sapid": "SAPID",
+          "Yerks": "YERKS",
+          "credo": "CREDO"
+        }
+      },
+      "DepartureAirport": "KBIH",
+      "Route": [
+        "MOD",
+        "BUSHY",
+        "KPAO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MOD",
+          "Location": "N037.37.38.541,W120.57.28.306"
+        },
+        {
+          "Fix": "BUSHY",
+          "Location": "N037.23.29.024,W121.33.32.063"
+        },
+        {
+          "Fix": "KPAO",
+          "Location": "N037.27.40.047,W122.06.54.157"
+        }
+      ],
+      "Position": "N037.44.53.051,W120.39.31.179",
+      "Altitude": 10000,
+      "Heading": 229,
+      "Speed": 152,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S"
+    },
+    "november one niner two brahvo sierra": {
+      "Callsign": "N192BS",
+      "LastAddressed": true,
+      "AircraftType": "K100",
+      "Fixes": {
+        "Altam": "ALTAM",
+        "Hayward Executive": "KHWD",
+        "OAKLAND": "OAK",
+        "Salad": "SALAD",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29R": "I9R",
+        "RNAV Runway 29R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner right": "29R",
+        "visual runway two niner right": "29R",
+        "visual two niner right": "29R"
+      },
+      "ApproachFixes": {
+        "I9R": {
+          "Diger": "DIJER",
+          "Ho-nez": "HONEZ",
+          "Ipdew": "IPDEW",
+          "LINDEN": "LIN",
+          "MODESTO": "MOD",
+          "Simms": "SIMMS"
+        },
+        "R9R": {
+          "Fasit": "FASIT",
+          "Ipdew": "IPDEW",
+          "Oxjef": "OXJEF",
+          "Wigbi": "WIGBI",
+          "axing": "AXING"
+        }
+      },
+      "DepartureAirport": "KHWD",
+      "Route": [
+        "OAK",
+        "SALAD",
+        "ALTAM",
+        "KSCK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OAK",
+          "Location": "N037.43.33.331,W122.13.24.940"
+        },
+        {
+          "Fix": "SALAD",
+          "Location": "N037.46.25.913,W121.57.36.655"
+        },
+        {
+          "Fix": "ALTAM",
+          "Location": "N037.48.43.818,W121.44.49.535"
+        },
+        {
+          "Fix": "KSCK",
+          "Location": "N037.53.39.886,W121.14.19.460"
+        }
+      ],
+      "Position": "N037.34.48.734,W122.03.43.901",
+      "Altitude": 2456,
+      "Heading": 60,
+      "Speed": 150,
+      "AssignedHeading": 60,
+      "AssignedSpeed": 160,
+      "State": "arrival",
+      "ControllerFrequency": "3M",
+      "TrackingController": "3M"
+    },
+    "november one two six two one": {
+      "Callsign": "N12621",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Bub": "BBUBB",
+        "Cuvsa": "CUVSA",
+        "Cymbal": "CYMBL",
+        "Fist": "FFIST",
+        "Mission": "MYSHN",
+        "Nag-vee": "NAGVY",
+        "Nixdy": "NIXDE",
+        "Oakland San Francisco Bay": "KOAK",
+        "Skylin": "SKYLN",
+        "Tool": "TOOOL",
+        "Urzaf": "URZAF",
+        "grove": "GROVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "ILS Runway 30": "I30",
+        "RNAV Y Runway 28L": "RY8L",
+        "RNAV Y Runway 28R": "RY8R",
+        "RNAV Y Runway 30": "RY30",
+        "RNAV Z Runway 28L": "RZ8L",
+        "RNAV Z Runway 28R": "RZ8R",
+        "RNAV Z Runway 30": "RZ30"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero": "30",
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway three zero": "30",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual three zero": "30",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "I8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RY30": {
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "Zolum": "ZOLUM",
+          "woovon": "WUVON"
+        },
+        "RY8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Tenie": "TENIE",
+          "Vodsy": "VODSY"
+        },
+        "RY8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Japso": "JAPSO",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        },
+        "RZ30": {
+          "Alex": "ALLXX",
+          "Carsen": "CRSEN",
+          "Fist": "FFIST",
+          "Franny": "FRNNY",
+          "Hepmo": "HEPMO",
+          "Mission": "MYSHN",
+          "Mito": "MITOE",
+          "My Caf": "MYCAF",
+          "Parb": "PARBB",
+          "Perfect": "PRFCT",
+          "woovon": "WUVON"
+        },
+        "RZ8L": {
+          "Bub": "BBUBB",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Heeder": "HEDER",
+          "Jupap": "JUPAP",
+          "Mission": "MYSHN",
+          "Vodsy": "VODSY"
+        },
+        "RZ8R": {
+          "Bub": "BBUBB",
+          "Cuvsa": "CUVSA",
+          "Cymbal": "CYMBL",
+          "Fist": "FFIST",
+          "Mission": "MYSHN",
+          "Nag-vee": "NAGVY",
+          "Nixdy": "NIXDE",
+          "Skylin": "SKYLN",
+          "Urzaf": "URZAF",
+          "grove": "GROVE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "DepartureAirport": "KABQ",
+      "STAR": "OAKES3",
+      "Route": [
+        "TOOOL",
+        "FFIST",
+        "KOAK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TOOOL",
+          "Location": "N037.42.48.740,W121.19.38.173"
+        },
+        {
+          "Fix": "FFIST",
+          "Location": "N037.36.56.395,W121.41.12.390"
+        },
+        {
+          "Fix": "KOAK",
+          "Location": "N037.43.16.536,W122.13.16.151"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BBUBB",
+            "Location": "N037.40.14.588,W121.50.18.493",
+            "IAF": true
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FFIST",
+            "Location": "N037.36.56.395,W121.41.12.390",
+            "IAF": true
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MYSHN",
+            "Location": "N037.31.53.461,W121.46.29.318",
+            "IAF": true
+          },
+          {
+            "Fix": "CYMBL",
+            "Location": "N037.34.15.171,W121.50.37.088"
+          },
+          {
+            "Fix": "NAGVY",
+            "Location": "N037.38.08.356,W121.55.50.939"
+          },
+          {
+            "Fix": "SKYLN",
+            "Location": "N037.38.43.759,W121.57.39.237"
+          },
+          {
+            "Fix": "GROVE",
+            "Location": "N037.39.19.121,W121.59.27.562",
+            "IF": true
+          },
+          {
+            "Fix": "URZAF",
+            "Location": "N037.40.11.801,W122.02.09.061"
+          },
+          {
+            "Fix": "NIXDE",
+            "Location": "N037.40.57.572,W122.04.29.631"
+          },
+          {
+            "Fix": "CUVSA",
+            "Location": "N037.41.46.599,W122.07.00.089",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N037.45.01.112,W121.07.00.721",
+      "Altitude": 18130,
+      "Heading": 243,
+      "Speed": 300,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "LAHSORunways": [
+        "15",
+        "33",
+        "15",
+        "33"
+      ]
+    },
+    "november one victor": {
+      "Callsign": "N1V",
+      "AircraftType": "PA28",
+      "Fixes": {
+        "": "C83",
+        "Stockton Metropolitan": "KSCK"
+      },
+      "DepartureAirport": "KSCK",
+      "Altitude": 3478,
+      "Heading": 246,
+      "Speed": 86,
+      "State": "arrival",
+      "ControllerFrequency": "3Y",
+      "TrackingController": "3Y"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"one niner two brahvo sierra climb maintain seven thousand traffic twelve o'clock and a mile same direction three thousand\"",
+    "[local-stt] tokens: [one niner two brahvo sierra climb maintain seven thousand traffic twelve oclock and a mile same direction three thousand]",
+    "[local-stt]   [5,9) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C70] (evidence 13.55)",
+    "[local-stt]   [9,19) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/1/30] (evidence 15.83)",
+    "[local-stt] callsign N192BS [0,5): evidence 11.60 (name 0.00, ident 1.00), instructions 25.38 [C70 TRAFFIC/12/1/30]",
+    "[local-stt] === DecodeTranscript END: \"N192BS C70 TRAFFIC/12/1/30\" (time=19.3533ms) ==="
+  ],
+  "report": "2026-11-30/025124.126-2936"
+}

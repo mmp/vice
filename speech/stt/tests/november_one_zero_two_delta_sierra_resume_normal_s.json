@@ -1,0 +1,267 @@
+{
+  "time": "2026-12-05T05:41:01.267266895Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "INX6R6W3DQNCMWXZNQWIQRDR32",
+  "transcript": "november one zero two delta sierra resume normal speed",
+  "whisper_duration_ms": 82.947,
+  "audio_duration_ms": 2568,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "N102DS",
+  "command": "S",
+  "stt_aircraft": {
+    "Southwest 19 41": {
+      "Callsign": "SWA1941",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "B737",
+      "Fixes": {
+        "Allent": "ALLNT",
+        "Bera": "BERAA",
+        "Denny": "DENNI",
+        "Druse": "DRUSE",
+        "L D B": "ELDBB",
+        "La Jug": "LAJUG",
+        "NASHVILLE": "BNA",
+        "Pless": "PLESS",
+        "St. Louis Lambert": "KSTL",
+        "Tings": "TINGS",
+        "pyung": "PYUNG"
+      },
+      "DepartureAirport": "KSTL",
+      "SID": "DRUSE5",
+      "Route": [
+        "PYUNG",
+        "ALLNT",
+        "ELDBB",
+        "BERAA",
+        "DRUSE",
+        "PLESS",
+        "DENNI",
+        "TINGS",
+        "LAJUG",
+        "BNA",
+        "KATL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PYUNG",
+          "Location": "N038.47.18.729,W090.27.00.071"
+        },
+        {
+          "Fix": "ALLNT",
+          "Location": "N038.45.02.966,W090.31.08.692"
+        },
+        {
+          "Fix": "ELDBB",
+          "Location": "N038.41.16.208,W090.32.49.958"
+        },
+        {
+          "Fix": "BERAA",
+          "Location": "N038.32.14.747,W090.24.47.493"
+        },
+        {
+          "Fix": "DRUSE",
+          "Location": "N038.19.45.534,W089.42.19.379"
+        },
+        {
+          "Fix": "PLESS",
+          "Location": "N037.48.34.480,W088.57.47.477"
+        },
+        {
+          "Fix": "DENNI",
+          "Location": "N037.37.22.831,W088.42.03.889"
+        },
+        {
+          "Fix": "TINGS",
+          "Location": "N037.18.10.873,W088.15.22.302"
+        },
+        {
+          "Fix": "LAJUG",
+          "Location": "N036.36.43.514,W087.18.57.359"
+        },
+        {
+          "Fix": "BNA",
+          "Location": "N036.08.13.066,W086.41.05.194"
+        },
+        {
+          "Fix": "KATL",
+          "Location": "N033.38.12.132,W084.25.40.310"
+        }
+      ],
+      "Position": "N038.46.35.402,W090.25.22.128",
+      "Altitude": 3576,
+      "Heading": 300,
+      "Speed": 205,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true
+    },
+    "citation mustang two delta sierra": {
+      "Callsign": "N102DS/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "LITTLE ROCK": "LIT",
+        "Sagza": "SAGZA",
+        "St Louis Downtown": "KCPS",
+        "Twray": "TWRAY",
+        "Weezer": "WEZRR"
+      },
+      "DepartureAirport": "KCPS",
+      "SID": "LINDY9",
+      "Route": [
+        "SAGZA",
+        "TWRAY",
+        "WEZRR",
+        "LIT",
+        "KRBD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SAGZA",
+          "Location": "N038.13.43.686,W090.45.19.912"
+        },
+        {
+          "Fix": "TWRAY",
+          "Location": "N037.36.02.548,W091.01.19.623"
+        },
+        {
+          "Fix": "WEZRR",
+          "Location": "N036.50.28.340,W091.20.17.504"
+        },
+        {
+          "Fix": "LIT",
+          "Location": "N034.48.36.361,W092.09.07.448"
+        },
+        {
+          "Fix": "KRBD",
+          "Location": "N032.40.52.697,W096.52.07.615"
+        }
+      ],
+      "Position": "N038.20.22.229,W090.35.12.863",
+      "Altitude": 12228,
+      "Heading": 241,
+      "Speed": 281,
+      "AssignedSpeed": 240,
+      "State": "departure",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1Z",
+      "TrackedByUser": true,
+      "AddressingForm": 1
+    },
+    "mustang two delta sierra": {
+      "Callsign": "N102DS/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "LITTLE ROCK": "LIT",
+        "Sagza": "SAGZA",
+        "St Louis Downtown": "KCPS",
+        "Twray": "TWRAY",
+        "Weezer": "WEZRR"
+      },
+      "DepartureAirport": "KCPS",
+      "SID": "LINDY9",
+      "Route": [
+        "SAGZA",
+        "TWRAY",
+        "WEZRR",
+        "LIT",
+        "KRBD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SAGZA",
+          "Location": "N038.13.43.686,W090.45.19.912"
+        },
+        {
+          "Fix": "TWRAY",
+          "Location": "N037.36.02.548,W091.01.19.623"
+        },
+        {
+          "Fix": "WEZRR",
+          "Location": "N036.50.28.340,W091.20.17.504"
+        },
+        {
+          "Fix": "LIT",
+          "Location": "N034.48.36.361,W092.09.07.448"
+        },
+        {
+          "Fix": "KRBD",
+          "Location": "N032.40.52.697,W096.52.07.615"
+        }
+      ],
+      "Position": "N038.20.22.229,W090.35.12.863",
+      "Altitude": 12228,
+      "Heading": 241,
+      "Speed": 281,
+      "AssignedSpeed": 240,
+      "State": "departure",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1Z",
+      "TrackedByUser": true,
+      "AddressingForm": 1
+    },
+    "november one zero two delta sierra": {
+      "Callsign": "N102DS",
+      "AircraftType": "C510",
+      "Fixes": {
+        "LITTLE ROCK": "LIT",
+        "Sagza": "SAGZA",
+        "St Louis Downtown": "KCPS",
+        "Twray": "TWRAY",
+        "Weezer": "WEZRR"
+      },
+      "DepartureAirport": "KCPS",
+      "SID": "LINDY9",
+      "Route": [
+        "SAGZA",
+        "TWRAY",
+        "WEZRR",
+        "LIT",
+        "KRBD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SAGZA",
+          "Location": "N038.13.43.686,W090.45.19.912"
+        },
+        {
+          "Fix": "TWRAY",
+          "Location": "N037.36.02.548,W091.01.19.623"
+        },
+        {
+          "Fix": "WEZRR",
+          "Location": "N036.50.28.340,W091.20.17.504"
+        },
+        {
+          "Fix": "LIT",
+          "Location": "N034.48.36.361,W092.09.07.448"
+        },
+        {
+          "Fix": "KRBD",
+          "Location": "N032.40.52.697,W096.52.07.615"
+        }
+      ],
+      "Position": "N038.20.22.229,W090.35.12.863",
+      "Altitude": 12228,
+      "Heading": 241,
+      "Speed": 281,
+      "AssignedSpeed": 240,
+      "State": "departure",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1Z",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november one zero two delta sierra resume normal speed\"",
+    "[local-stt] tokens: [november one zero two delta sierra resume normal speed]",
+    "[local-stt]   [6,9) \"resume normal speed\" -\u003e [S] (evidence 9.85)",
+    "[local-stt] callsign N102DS [0,6): evidence 16.40 (name 1.00, ident 1.00), instructions 7.85 [S]",
+    "[local-stt] === DecodeTranscript END: \"N102DS S\" (time=3.5892ms) ==="
+  ],
+  "report": "2026-12-05/054101.267-1576"
+}

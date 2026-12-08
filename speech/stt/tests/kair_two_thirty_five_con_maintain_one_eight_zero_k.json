@@ -1,0 +1,313 @@
+{
+  "time": "2026-12-01T16:15:23.008537152Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "MUWECFDGT7UFRNXP5I5C3FDIX6",
+  "transcript": "kair two thirty five con maintain one eight zero knots ah disregard kair two thirty five contact long island tower",
+  "retry_transcript": "kair two thirty five con maintain one eight zero knots ah disregard car two thirty five contact long island tower",
+  "whisper_duration_ms": 569.891,
+  "audio_duration_ms": 6856,
+  "processor": "GPU: NVIDIA GeForce RTX 3090 (24322MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "KAP235",
+  "command": "TO",
+  "stt_aircraft": {
+    "Cair two 35": {
+      "Callsign": "KAP235",
+      "AircraftType": "C402",
+      "Fixes": {
+        "Islip": "KISP",
+        "Jatev": "JATEV",
+        "MacArthur": "KISP"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 33L": "R3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual runway three three left": "33L",
+        "visual three three left": "33L"
+      },
+      "ApproachFixes": {
+        "R3L": {
+          "Be jack": "BJACK",
+          "CALVERTON": "CCC",
+          "Jatev": "JATEV"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 33L",
+      "DepartureAirport": "KBOS",
+      "STAR": "NELIE4",
+      "Route": [
+        "JATEV",
+        "KISP"
+      ],
+      "Altitude": 2000,
+      "Heading": 336,
+      "Speed": 100,
+      "AssignedAltitude": 2000,
+      "State": "cleared approach",
+      "ControllerFrequency": "3B",
+      "TrackingController": "3B",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "JetBlue 11 68": {
+      "Callsign": "JBU1168",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "BRIDGEPORT": "BDR",
+        "Eileen": "EILEN",
+        "Rhymes": "RYMES",
+        "Westchester": "KHPN",
+        "Westo": "WESTO",
+        "White Plains": "KHPN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KDJT",
+      "STAR": "BOUNO5",
+      "Route": [
+        "EILEN",
+        "WESTO",
+        "BDR",
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 7208,
+      "Heading": 354,
+      "Speed": 268,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "1V",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "Southwest 21 45": {
+      "Callsign": "SWA2145",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Beads": "BEADS",
+        "Islip": "KISP",
+        "M.J.": "EMJAY",
+        "MacArthur": "KISP",
+        "Toper": "TOPRR",
+        "Yazoo": "YAZUU",
+        "Zizi": "ZIZZI",
+        "knuck": "KNUKK"
+      },
+      "DepartureAirport": "KISP",
+      "SID": "LONGI7",
+      "Route": [
+        "BEADS",
+        "EMJAY",
+        "TOPRR",
+        "YAZUU",
+        "ZIZZI",
+        "KNUKK",
+        "ATR",
+        "LAFLN",
+        "KBWI"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BEADS",
+          "Location": "N040.44.04.505,W072.32.34.220"
+        },
+        {
+          "Fix": "EMJAY",
+          "Location": "N040.05.34.890,W073.15.42.297"
+        },
+        {
+          "Fix": "TOPRR",
+          "Location": "N039.50.49.131,W073.32.12.028"
+        },
+        {
+          "Fix": "YAZUU",
+          "Location": "N039.24.44.829,W074.01.01.550"
+        },
+        {
+          "Fix": "ZIZZI",
+          "Location": "N038.56.26.466,W074.31.44.287"
+        },
+        {
+          "Fix": "KNUKK",
+          "Location": "N038.53.46.300,W074.45.26.641"
+        },
+        {
+          "Fix": "ATR",
+          "Location": "N038.48.35.318,W075.12.40.748"
+        },
+        {
+          "Fix": "LAFLN",
+          "Location": "N038.47.27.395,W075.30.47.708"
+        },
+        {
+          "Fix": "KBWI",
+          "Location": "N039.10.32.620,W076.40.08.367"
+        }
+      ],
+      "Position": "N040.52.11.488,W073.05.17.422",
+      "Altitude": 5434,
+      "Heading": 152,
+      "Speed": 266,
+      "AssignedHeading": 240,
+      "State": "departure",
+      "ControllerFrequency": "3H",
+      "TrackingController": "B17"
+    },
+    "november three eight zero alpha sierra": {
+      "Callsign": "N380AS",
+      "LastAddressed": true,
+      "AircraftType": "S22T",
+      "Fixes": {
+        "Bridgeport": "KBDR",
+        "Mad Dog": "MADDG",
+        "Seth": "SETHE",
+        "Westchester": "KHPN",
+        "White Plains": "KHPN"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 29": "R29"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two niner": "29",
+        "visual runway two niner": "29",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "R29": {
+          "CALVERTON": "CCC",
+          "MADISON": "MAD",
+          "Mad Dog": "MADDG",
+          "Seth": "SETHE"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 29",
+      "DepartureAirport": "KHPN",
+      "Route": [
+        "MADDG",
+        "SETHE",
+        "KBDR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MADDG",
+          "Location": "N041.08.35.753,W072.54.57.271"
+        },
+        {
+          "Fix": "SETHE",
+          "Location": "N041.09.15.413,W073.01.13.306"
+        },
+        {
+          "Fix": "KBDR",
+          "Location": "N041.09.48.537,W073.07.34.229"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CCC",
+            "Location": "N040.55.46.627,W072.47.55.891",
+            "IAF": true
+          },
+          {
+            "Fix": "MADDG",
+            "Location": "N041.08.35.753,W072.54.57.271",
+            "IF": true
+          },
+          {
+            "Fix": "SETHE",
+            "Location": "N041.09.15.413,W073.01.13.306",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MAD",
+            "Location": "N041.18.49.902,W072.41.31.946",
+            "IAF": true
+          },
+          {
+            "Fix": "MADDG",
+            "Location": "N041.08.35.753,W072.54.57.271",
+            "IF": true
+          },
+          {
+            "Fix": "SETHE",
+            "Location": "N041.09.15.413,W073.01.13.306",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N041.06.33.585,W072.53.32.319",
+      "Altitude": 2000,
+      "Heading": 353,
+      "Speed": 169,
+      "AssignedAltitude": 2000,
+      "State": "cleared approach",
+      "ControllerFrequency": "3O",
+      "TrackingController": "3O",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Cair two 35, maintain one eight zero knots, disregard Cair two 35 contact Long Island tower\"",
+    "[local-stt] tokens: [cair two 35 maintain one eight zero knots disregard cair two 35 contact long island tower]",
+    "[local-stt]   [3,8) \"maintain [speed] {speed_steps}\" -\u003e [S180] (evidence 12.15)",
+    "[local-stt]   [8,9) \"disregard\" -\u003e [] (evidence 5.85)",
+    "[local-stt]   [12,16) \"contact {any_word} tower [{frequency}]\" -\u003e [TO] (evidence 6.24)",
+    "[local-stt] callsign KAP235 [0,3): evidence 7.30 (name 1.00, ident 1.00), instructions 19.24 [TO]",
+    "[local-stt] === DecodeTranscript END: \"KAP235 TO\" (time=11.5541ms) ==="
+  ],
+  "report": "2026-12-01/161523.008-6990"
+}

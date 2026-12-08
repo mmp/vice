@@ -1,0 +1,93 @@
+{
+  "time": "2026-11-29T00:02:35.063367532Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "QOVOZOSHPQ3HS5HA3FBOYKJZUY",
+  "transcript": "thir ah speedbird thirty two zulu mike heavy nashville departure radar contact climb via the sea",
+  "retry_transcript": "thir ah speedbird thirty two zulu mike heavy nash departure radar contact climb via the seed",
+  "whisper_duration_ms": 211.215,
+  "audio_duration_ms": 9928,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 Ti (15995MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "BAW32ZM",
+  "command": "CVS",
+  "stt_aircraft": {
+    "Southwest seven 42": {
+      "Callsign": "SWA742",
+      "LastAddressed": true,
+      "AircraftType": "B737",
+      "Fixes": {
+        "Chipper": "CHPPR",
+        "Denst": "DENST",
+        "Dixie": "DIXII",
+        "Nashville": "KBNA",
+        "Rory": "RORRY",
+        "Tippin": "TIPPN"
+      },
+      "DepartureAirport": "KBNA",
+      "SID": "TIPPN5",
+      "Route": [
+        "DIXII",
+        "RORRY",
+        "TIPPN",
+        "DENST",
+        "CHPPR",
+        "KATL"
+      ],
+      "Altitude": 4056,
+      "Heading": 203,
+      "Speed": 209,
+      "State": "departure",
+      "ControllerFrequency": "1Y",
+      "TrackingController": "1Y"
+    },
+    "Speedbird 32 zulu mike heavy": {
+      "Callsign": "BAW32ZM",
+      "AircraftType": "B789",
+      "Fixes": {
+        "Bubbie": "BUBYY",
+        "Jax": "JAEXX",
+        "LOUISVILLE": "IIU",
+        "Memmy": "MEMMY",
+        "Nashville": "KBNA",
+        "Olsy": "OLSIE",
+        "Serah": "CERAH",
+        "krista": "KRSTA"
+      },
+      "DepartureAirport": "KBNA",
+      "SID": "KRSTA4",
+      "Route": [
+        "BUBYY",
+        "MEMMY",
+        "JAEXX",
+        "CERAH",
+        "KRSTA",
+        "OLSIE",
+        "IIU",
+        "AIR",
+        "PSB",
+        "HNK",
+        "MIILS",
+        "JOOPY",
+        "EGLL"
+      ],
+      "Altitude": 2250,
+      "Heading": 241,
+      "Speed": 174,
+      "State": "departure",
+      "ControllerFrequency": "1Y",
+      "TrackingController": "1Y"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Thir, Speedbird 32 zulu mike heavy, NASA departure, radar contact, climb via the SID.\"",
+    "[local-stt] tokens: [thir speedbird 32 zulu mike heavy nasa departure radar contact climb via the sid]",
+    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [8,10) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [10,14) \"climb|climbing via [the] sid [{except}]\" -\u003e [CVS] (evidence 7.35)",
+    "[local-stt] callsign BAW32ZM [1,6): evidence 14.10 (name 1.00, ident 1.00), instructions 16.10 [CVS]",
+    "[local-stt] === DecodeTranscript END: \"BAW32ZM CVS\" (time=10.3211ms) ==="
+  ],
+  "report": "2026-11-29/000235.063-80"
+}

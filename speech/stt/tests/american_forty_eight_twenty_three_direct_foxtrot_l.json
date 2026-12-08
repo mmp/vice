@@ -1,0 +1,99 @@
+{
+  "time": "2026-12-02T19:50:28.320116294Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "V2NJEXJNTVYJIQXAYDTJOBYVPP",
+  "transcript": "american forty eight twenty three direct foxtrot lima mike",
+  "retry_transcript": "American Forty Eight Twenty Three direct foxtrot lima mike",
+  "whisper_duration_ms": 375.305,
+  "audio_duration_ms": 3656,
+  "processor": "GPU: NVIDIA GeForce GTX 1050 (4218MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL4823",
+  "command": "DFLM",
+  "reason": "VOR is spelled out with nato alphabet",
+  "stt_aircraft": {
+    "American 48 23": {
+      "Callsign": "AAL4823",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Dilny": "DILNE",
+        "Pittsburgh": "KPIT",
+        "Tavern": "TVTRN"
+      },
+      "DepartureAirport": "KPIT",
+      "SID": "PIT5",
+      "Route": [
+        "DILNE",
+        "TVTRN",
+        "FLM",
+        "RAMRD",
+        "LAJUG",
+        "SOPIE",
+        "LITTR",
+        "MEEOW",
+        "FEWWW",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "DILNE",
+          "Location": "N040.28.04.602,W080.52.32.499"
+        },
+        {
+          "Fix": "TVTRN",
+          "Location": "N040.27.28.553,W082.07.36.976"
+        },
+        {
+          "Fix": "FLM",
+          "Location": "N038.38.58.000,W084.18.38.188"
+        },
+        {
+          "Fix": "RAMRD",
+          "Location": "N036.55.44.046,W086.26.36.588"
+        },
+        {
+          "Fix": "LAJUG",
+          "Location": "N036.36.43.514,W087.18.57.359"
+        },
+        {
+          "Fix": "SOPIE",
+          "Location": "N036.08.37.483,W088.33.47.966"
+        },
+        {
+          "Fix": "LITTR",
+          "Location": "N034.40.39.898,W092.10.49.264"
+        },
+        {
+          "Fix": "MEEOW",
+          "Location": "N034.19.05.132,W093.31.24.951"
+        },
+        {
+          "Fix": "FEWWW",
+          "Location": "N034.11.44.058,W093.54.08.245"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "Position": "N040.29.38.123,W080.18.48.378",
+      "HeadingLeg": true,
+      "Altitude": 3924,
+      "Heading": 281,
+      "Speed": 220,
+      "State": "departure",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American 48 23 direct fox track lima mike\"",
+    "[local-stt] tokens: [american 48 23 direct fox track lima mike]",
+    "[local-stt] callsign AAL4823 [0,3): evidence 11.60 (name 1.00, ident 1.00), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"AAL4823 AGAIN\" (time=3.9734ms) ==="
+  ],
+  "report": "2026-12-02/195028.320-11565"
+}

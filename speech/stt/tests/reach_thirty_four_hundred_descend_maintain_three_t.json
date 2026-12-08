@@ -1,0 +1,107 @@
+{
+  "time": "2026-12-06T05:20:32.196568166Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SDHJQBU55SPW664ML4EICII3LV",
+  "transcript": "reach thirty four hundred descend maintain three thousand turn right heading one three zero",
+  "whisper_duration_ms": 120.633,
+  "audio_duration_ms": 5640,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (16193MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "RPA3400",
+  "command": "D30 R130",
+  "stt_aircraft": {
+    "Brickyard 34 hundred": {
+      "Callsign": "RPA3400",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KIND",
+      "Route": [
+        "KEWR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEWR",
+          "Location": "N040.41.32.935,W074.10.07.269"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PATRN",
+            "Location": "N040.56.28.403,W074.09.03.328",
+            "IAF": true
+          },
+          {
+            "Fix": "IZEKO",
+            "Location": "N040.50.12.203,W074.04.22.161",
+            "IF": true
+          },
+          {
+            "Fix": "GIMEE",
+            "Location": "N040.48.47.265,W074.05.16.461"
+          },
+          {
+            "Fix": "ZAVPI",
+            "Location": "N040.47.22.561,W074.06.10.486"
+          },
+          {
+            "Fix": "BUZZD",
+            "Location": "N040.45.57.746,W074.07.04.594",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.51.52.591,W074.16.42.777",
+      "Altitude": 5000,
+      "Heading": 80,
+      "Speed": 265,
+      "AssignedHeading": 80,
+      "State": "arrival",
+      "ControllerFrequency": "4A",
+      "TrackingController": "4A",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"reach thirty four hundred descend maintain three thousand turn right heading one three zero\"",
+    "[local-stt] tokens: [reach thirty four hundred descend maintain three thousand turn right heading one three zero]",
+    "[local-stt]   [4,8) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D30] (evidence 13.50)",
+    "[local-stt]   [8,14) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R130] (evidence 13.55)",
+    "[local-stt] callsign RPA3400 [1,4): evidence 7.90 (name 0.00, ident 1.00), instructions 23.05 [D30 R130]",
+    "[local-stt] === DecodeTranscript END: \"RPA3400 D30 R130\" (time=8.9196ms) ==="
+  ],
+  "report": "2026-12-06/052032.196-3086"
+}

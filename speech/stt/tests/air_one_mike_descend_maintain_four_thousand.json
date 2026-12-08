@@ -1,0 +1,231 @@
+{
+  "time": "2026-11-23T06:27:59.096766679Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "M4BQF3NMAHGBNVX7DWX73AUFLC",
+  "transcript": "air one mike descend maintain four thousand",
+  "retry_transcript": "air one mike charlie descend maintain four thousand",
+  "whisper_duration_ms": 370.693,
+  "audio_duration_ms": 2120,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 (12010MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N901MC",
+  "command": "D40",
+  "stt_aircraft": {
+    "metro three one mike charlie": {
+      "Callsign": "N901MC/T",
+      "AircraftType": "SW3",
+      "Fixes": {
+        "Scottsdale": "KSDL"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 21": "RE21",
+        "VOR Runway 21": "VORA21"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two one": "21",
+        "visual runway two one": "21",
+        "visual two one": "21"
+      },
+      "ApproachFixes": {
+        "R21": {
+          "B Ball": "BBALL",
+          "Class": "CLAAS",
+          "Denaho": "DNAHO",
+          "Edgar": "EEDGR",
+          "Fireman": "FRMAN",
+          "Hawaii": "HAWAI",
+          "Ibobe": "IBOBE",
+          "L T Col": "LTCOL",
+          "Mareen": "MREEN",
+          "Nave": "NAAVE",
+          "Onele": "ONELE",
+          "Willman": "WLLMN",
+          "first": "FURST",
+          "swirl": "SWIRL"
+        },
+        "RD21": {
+          "Cacto": "CACTO",
+          "Pours": "POURS",
+          "Tago": "TAGOC",
+          "Wilup": "WILUP"
+        },
+        "RE21": {
+          "Ilele": "ILELE",
+          "PHOENIX": "PXR",
+          "Zirik": "ZIRIK"
+        },
+        "VORA21": {
+          "Cacya": "CACYA",
+          "Gelts": "GELTS",
+          "PHOENIX": "PXR"
+        }
+      },
+      "STAR": "SUNSS8",
+      "Route": [
+        "KSDL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSDL",
+          "Location": "N033.37.22.364,W111.54.37.908"
+        }
+      ],
+      "Position": "N033.24.11.445,W112.01.58.377",
+      "Altitude": 6100,
+      "Heading": 300,
+      "Speed": 269,
+      "AssignedHeading": 300,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "metroliner one mike charlie": {
+      "Callsign": "N901MC/T",
+      "AircraftType": "SW3",
+      "Fixes": {
+        "Scottsdale": "KSDL"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 21": "RE21",
+        "VOR Runway 21": "VORA21"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two one": "21",
+        "visual runway two one": "21",
+        "visual two one": "21"
+      },
+      "ApproachFixes": {
+        "R21": {
+          "B Ball": "BBALL",
+          "Class": "CLAAS",
+          "Denaho": "DNAHO",
+          "Edgar": "EEDGR",
+          "Fireman": "FRMAN",
+          "Hawaii": "HAWAI",
+          "Ibobe": "IBOBE",
+          "L T Col": "LTCOL",
+          "Mareen": "MREEN",
+          "Nave": "NAAVE",
+          "Onele": "ONELE",
+          "Willman": "WLLMN",
+          "first": "FURST",
+          "swirl": "SWIRL"
+        },
+        "RD21": {
+          "Cacto": "CACTO",
+          "Pours": "POURS",
+          "Tago": "TAGOC",
+          "Wilup": "WILUP"
+        },
+        "RE21": {
+          "Ilele": "ILELE",
+          "PHOENIX": "PXR",
+          "Zirik": "ZIRIK"
+        },
+        "VORA21": {
+          "Cacya": "CACYA",
+          "Gelts": "GELTS",
+          "PHOENIX": "PXR"
+        }
+      },
+      "STAR": "SUNSS8",
+      "Route": [
+        "KSDL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSDL",
+          "Location": "N033.37.22.364,W111.54.37.908"
+        }
+      ],
+      "Position": "N033.24.11.445,W112.01.58.377",
+      "Altitude": 6100,
+      "Heading": 300,
+      "Speed": 269,
+      "AssignedHeading": 300,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B",
+      "AddressingForm": 1
+    },
+    "november niner zero one mike charlie": {
+      "Callsign": "N901MC",
+      "AircraftType": "SW3",
+      "Fixes": {
+        "Scottsdale": "KSDL"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 21": "RE21",
+        "VOR Runway 21": "VORA21"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two one": "21",
+        "visual runway two one": "21",
+        "visual two one": "21"
+      },
+      "ApproachFixes": {
+        "R21": {
+          "B Ball": "BBALL",
+          "Class": "CLAAS",
+          "Denaho": "DNAHO",
+          "Edgar": "EEDGR",
+          "Fireman": "FRMAN",
+          "Hawaii": "HAWAI",
+          "Ibobe": "IBOBE",
+          "L T Col": "LTCOL",
+          "Mareen": "MREEN",
+          "Nave": "NAAVE",
+          "Onele": "ONELE",
+          "Willman": "WLLMN",
+          "first": "FURST",
+          "swirl": "SWIRL"
+        },
+        "RD21": {
+          "Cacto": "CACTO",
+          "Pours": "POURS",
+          "Tago": "TAGOC",
+          "Wilup": "WILUP"
+        },
+        "RE21": {
+          "Ilele": "ILELE",
+          "PHOENIX": "PXR",
+          "Zirik": "ZIRIK"
+        },
+        "VORA21": {
+          "Cacya": "CACYA",
+          "Gelts": "GELTS",
+          "PHOENIX": "PXR"
+        }
+      },
+      "STAR": "SUNSS8",
+      "Route": [
+        "KSDL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSDL",
+          "Location": "N033.37.22.364,W111.54.37.908"
+        }
+      ],
+      "Position": "N033.24.11.445,W112.01.58.377",
+      "Altitude": 6100,
+      "Heading": 300,
+      "Speed": 269,
+      "AssignedHeading": 300,
+      "State": "arrival",
+      "ControllerFrequency": "1B",
+      "TrackingController": "1B"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November one mike charlie descend maintain four thousand\"",
+    "[local-stt] tokens: [november one mike charlie descend maintain four thousand]",
+    "[local-stt]   [4,8) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 13.50)",
+    "[local-stt] callsign N901MC [0,4): evidence 11.27 (name 1.00, ident 0.85), instructions 11.50 [D40]",
+    "[local-stt] === DecodeTranscript END: \"N901MC D40\" (time=3.1567ms) ==="
+  ],
+  "report": "2026-11-23/062759.096-2141"
+}

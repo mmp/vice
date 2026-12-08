@@ -1,0 +1,183 @@
+{
+  "time": "2026-12-05T05:39:33.334347529Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "INX6R6W3DQNCMWXZNQWIQRDR32",
+  "transcript": "november one zero two delta sierra the traffic will be no factor there'll be above and in front of you",
+  "whisper_duration_ms": 110.386,
+  "audio_duration_ms": 4296,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "N102DS",
+  "command": "TRAFFIC/NOMORE",
+  "stt_aircraft": {
+    "citation mustang two delta sierra": {
+      "Callsign": "N102DS/T",
+      "LastHeard": true,
+      "AircraftType": "C510",
+      "Fixes": {
+        "LITTLE ROCK": "LIT",
+        "Sagza": "SAGZA",
+        "St Louis Downtown": "KCPS",
+        "Twray": "TWRAY",
+        "Weezer": "WEZRR"
+      },
+      "DepartureAirport": "KCPS",
+      "SID": "LINDY9",
+      "Route": [
+        "SAGZA",
+        "TWRAY",
+        "WEZRR",
+        "LIT",
+        "KRBD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SAGZA",
+          "Location": "N038.13.43.686,W090.45.19.912"
+        },
+        {
+          "Fix": "TWRAY",
+          "Location": "N037.36.02.548,W091.01.19.623"
+        },
+        {
+          "Fix": "WEZRR",
+          "Location": "N036.50.28.340,W091.20.17.504"
+        },
+        {
+          "Fix": "LIT",
+          "Location": "N034.48.36.361,W092.09.07.448"
+        },
+        {
+          "Fix": "KRBD",
+          "Location": "N032.40.52.697,W096.52.07.615"
+        }
+      ],
+      "Position": "N038.23.54.786,W090.29.48.684",
+      "Altitude": 10277,
+      "Heading": 240,
+      "Speed": 277,
+      "AssignedSpeed": 240,
+      "State": "departure",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1Z",
+      "TrackedByUser": true,
+      "AddressingForm": 1
+    },
+    "mustang two delta sierra": {
+      "Callsign": "N102DS/T",
+      "LastHeard": true,
+      "AircraftType": "C510",
+      "Fixes": {
+        "LITTLE ROCK": "LIT",
+        "Sagza": "SAGZA",
+        "St Louis Downtown": "KCPS",
+        "Twray": "TWRAY",
+        "Weezer": "WEZRR"
+      },
+      "DepartureAirport": "KCPS",
+      "SID": "LINDY9",
+      "Route": [
+        "SAGZA",
+        "TWRAY",
+        "WEZRR",
+        "LIT",
+        "KRBD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SAGZA",
+          "Location": "N038.13.43.686,W090.45.19.912"
+        },
+        {
+          "Fix": "TWRAY",
+          "Location": "N037.36.02.548,W091.01.19.623"
+        },
+        {
+          "Fix": "WEZRR",
+          "Location": "N036.50.28.340,W091.20.17.504"
+        },
+        {
+          "Fix": "LIT",
+          "Location": "N034.48.36.361,W092.09.07.448"
+        },
+        {
+          "Fix": "KRBD",
+          "Location": "N032.40.52.697,W096.52.07.615"
+        }
+      ],
+      "Position": "N038.23.54.786,W090.29.48.684",
+      "Altitude": 10277,
+      "Heading": 240,
+      "Speed": 277,
+      "AssignedSpeed": 240,
+      "State": "departure",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1Z",
+      "TrackedByUser": true,
+      "AddressingForm": 1
+    },
+    "november one zero two delta sierra": {
+      "Callsign": "N102DS",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "C510",
+      "Fixes": {
+        "LITTLE ROCK": "LIT",
+        "Sagza": "SAGZA",
+        "St Louis Downtown": "KCPS",
+        "Twray": "TWRAY",
+        "Weezer": "WEZRR"
+      },
+      "DepartureAirport": "KCPS",
+      "SID": "LINDY9",
+      "Route": [
+        "SAGZA",
+        "TWRAY",
+        "WEZRR",
+        "LIT",
+        "KRBD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SAGZA",
+          "Location": "N038.13.43.686,W090.45.19.912"
+        },
+        {
+          "Fix": "TWRAY",
+          "Location": "N037.36.02.548,W091.01.19.623"
+        },
+        {
+          "Fix": "WEZRR",
+          "Location": "N036.50.28.340,W091.20.17.504"
+        },
+        {
+          "Fix": "LIT",
+          "Location": "N034.48.36.361,W092.09.07.448"
+        },
+        {
+          "Fix": "KRBD",
+          "Location": "N032.40.52.697,W096.52.07.615"
+        }
+      ],
+      "Position": "N038.23.54.786,W090.29.48.684",
+      "Altitude": 10277,
+      "Heading": 240,
+      "Speed": 277,
+      "AssignedSpeed": 240,
+      "State": "departure",
+      "ControllerFrequency": "1Z",
+      "TrackingController": "1Z",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november one zero two delta sierra the traffic will be no factor there'll be above and in front of you\"",
+    "[local-stt] tokens: [november one zero two delta sierra the traffic will be no factor therell be above and in front of you]",
+    "[local-stt]   [7,12) \"[that] [traffic] [will] [be] no factor\" -\u003e [TRAFFIC/NOMORE] (evidence 12.05)",
+    "[local-stt] callsign N102DS [0,6): evidence 16.40 (name 1.00, ident 1.00), instructions 10.05 [TRAFFIC/NOMORE]",
+    "[local-stt] === DecodeTranscript END: \"N102DS TRAFFIC/NOMORE\" (time=15.2582ms) ==="
+  ],
+  "report": "2026-12-05/053933.334-1565"
+}

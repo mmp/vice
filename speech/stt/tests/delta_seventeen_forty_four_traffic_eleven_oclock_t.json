@@ -1,0 +1,255 @@
+{
+  "time": "2026-11-22T02:23:33.673155404Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "HAEZZDAMFRT5MCK6CSECIX3EZL",
+  "transcript": "delta seventeen forty four traffic eleven o'clock ten miles an A321 at twelve thousand eight hundred opposite direction report in sight",
+  "retry_transcript": "delta seventeen forty four traffic eleven o'clock ten miles an A321 at twelve thousand eight hundred opposite direction report in sight",
+  "whisper_duration_ms": 318.358,
+  "audio_duration_ms": 7112,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "DAL1744",
+  "command": "TRAFFIC/11/10/128",
+  "stt_aircraft": {
+    "Delta 17 44": {
+      "Callsign": "DAL1744",
+      "AircraftType": "A319",
+      "Fixes": {
+        "BURLEY": "BYI",
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Roar": "ROARR"
+      },
+      "Route": [
+        "ROARR",
+        "BYI",
+        "KSLC"
+      ],
+      "Altitude": 8487,
+      "Heading": 105,
+      "Speed": 287,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Frontier Flight 39 33": {
+      "Callsign": "FFT3933",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "BOISE": "BOI",
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Kolke": "KOLKE",
+        "Leafs": "LEAFS",
+        "Renol": "RENOL",
+        "Robbie": "ROWBI",
+        "Sala": "SALLA",
+        "Sitsy": "SITSE"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "KOURT4",
+      "Route": [
+        "LEAFS",
+        "ROWBI",
+        "KOLKE",
+        "KBOI"
+      ],
+      "Altitude": 12755,
+      "Heading": 281,
+      "Speed": 258,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Southwest 34 13": {
+      "Callsign": "SWA3413",
+      "LastAddressed": true,
+      "AircraftType": "B737",
+      "Fixes": {
+        "Apise": "APISE",
+        "BOISE": "BOI",
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Murphy": "MRFEE",
+        "Renol": "RENOL",
+        "Saddle": "SADYL",
+        "Sala": "SALLA",
+        "Sitsy": "SITSE",
+        "Swan": "SWAAN"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "SADYL4",
+      "Route": [
+        "SADYL",
+        "MRFEE",
+        "SWAAN",
+        "APISE",
+        "KBOI"
+      ],
+      "Altitude": 20419,
+      "Heading": 26,
+      "Speed": 393,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Delta 17 44 traffic eleven o'clock ten miles and a three twenty one at twelve thousand eight hundred opposite direction important sight\"",
+    "[local-stt] tokens: [delta 17 44 traffic eleven oclock ten miles and a three twenty one at twelve thousand eight hundred opposite direction important sight]",
+    "[local-stt]   [3,18) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/10/128] (evidence 36.35)",
+    "[local-stt]   [19,20) \"correction\" -\u003e [] (evidence 2.05)",
+    "[local-stt] callsign DAL1744 [0,3): evidence 11.80 (name 1.00, ident 1.00), instructions 35.40 [TRAFFIC/11/10/128]",
+    "[local-stt] === DecodeTranscript END: \"DAL1744 TRAFFIC/11/10/128\" (time=17.9707ms) ==="
+  ],
+  "report": "2026-11-22/022333.673-1923"
+}

@@ -1,0 +1,383 @@
+{
+  "time": "2026-12-04T15:07:09.270108876Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "FTZOBNNWBYKSQFKSXNELAZHEQY",
+  "transcript": "Tumbar Forty Five Sixty Five traffic at your one o'clock six miles Boeing seven eight seven report in sight",
+  "whisper_duration_ms": 116.582,
+  "audio_duration_ms": 6504,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (16193MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "GJS4565",
+  "command": "TRAFFIC/1/6/UNK",
+  "stt_aircraft": {
+    "Dash Port 21 25": {
+      "Callsign": "PTR2125",
+      "AircraftType": "DH8D",
+      "Fixes": {
+        "Hokir": "HOKIR",
+        "Newark": "KEWR",
+        "Philbo": "PHLBO",
+        "SPARTA": "SAX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "DepartureAirport": "CYTZ",
+      "STAR": "FLOSI4",
+      "Route": [
+        "SAX",
+        "PHLBO",
+        "HOKIR",
+        "KEWR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SAX",
+          "Location": "N041.04.03.141,W074.32.17.905"
+        },
+        {
+          "Fix": "PHLBO",
+          "Location": "N040.49.49.379,W074.33.36.677"
+        },
+        {
+          "Fix": "HOKIR",
+          "Location": "N040.39.20.151,W074.33.03.169"
+        },
+        {
+          "Fix": "KEWR",
+          "Location": "N040.41.32.935,W074.10.07.269"
+        }
+      ],
+      "Position": "N041.15.50.097,W074.27.16.303",
+      "Altitude": 7000,
+      "Heading": 211,
+      "Speed": 257,
+      "State": "arrival",
+      "ControllerFrequency": "4A",
+      "TrackingController": "4A",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "Delta 23 97": {
+      "Callsign": "DAL2397",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KATL",
+      "Route": [
+        "KEWR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEWR",
+          "Location": "N040.41.32.935,W074.10.07.269"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PATRN",
+            "Location": "N040.56.28.403,W074.09.03.328",
+            "IAF": true
+          },
+          {
+            "Fix": "IZEKO",
+            "Location": "N040.50.12.203,W074.04.22.161",
+            "IF": true
+          },
+          {
+            "Fix": "GIMEE",
+            "Location": "N040.48.47.265,W074.05.16.461"
+          },
+          {
+            "Fix": "ZAVPI",
+            "Location": "N040.47.22.561,W074.06.10.486"
+          },
+          {
+            "Fix": "BUZZD",
+            "Location": "N040.45.57.746,W074.07.04.594",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.50.19.262,W074.26.16.235",
+      "Altitude": 6000,
+      "Heading": 60,
+      "Speed": 277,
+      "AssignedHeading": 60,
+      "State": "arrival",
+      "ControllerFrequency": "4A",
+      "TrackingController": "4A",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "Lindbergh 44 93": {
+      "Callsign": "GJS4493",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KRIC",
+      "Route": [
+        "KEWR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEWR",
+          "Location": "N040.41.32.935,W074.10.07.269"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PATRN",
+            "Location": "N040.56.28.403,W074.09.03.328",
+            "IAF": true
+          },
+          {
+            "Fix": "IZEKO",
+            "Location": "N040.50.12.203,W074.04.22.161",
+            "IF": true
+          },
+          {
+            "Fix": "GIMEE",
+            "Location": "N040.48.47.265,W074.05.16.461"
+          },
+          {
+            "Fix": "ZAVPI",
+            "Location": "N040.47.22.561,W074.06.10.486"
+          },
+          {
+            "Fix": "BUZZD",
+            "Location": "N040.45.57.746,W074.07.04.594",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.43.52.859,W074.34.56.493",
+      "Altitude": 6000,
+      "Heading": 40,
+      "Speed": 277,
+      "AssignedHeading": 40,
+      "State": "arrival",
+      "ControllerFrequency": "4A",
+      "TrackingController": "4A",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "Lindbergh 45 65": {
+      "Callsign": "GJS4565",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 22L",
+      "DepartureAirport": "KCAE",
+      "Route": [
+        "KEWR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEWR",
+          "Location": "N040.41.32.935,W074.10.07.269"
+        }
+      ],
+      "Position": "N040.52.28.310,W074.14.41.954",
+      "Altitude": 4997,
+      "Heading": 92,
+      "Speed": 263,
+      "AssignedHeading": 120,
+      "State": "arrival",
+      "ControllerFrequency": "4A",
+      "TrackingController": "4A",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "United 23 zero three heavy": {
+      "Callsign": "UAL2303",
+      "AircraftType": "B78X",
+      "Fixes": {
+        "Buzzed": "BUZZD",
+        "Gimme": "GIMEE",
+        "Newark": "KEWR",
+        "Pattern": "PATRN",
+        "Zavpi": "ZAVPI",
+        "eye-zee-ko": "IZEKO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 22L": "I2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual runway two two left": "22L",
+        "visual two two left": "22L"
+      },
+      "ApproachFixes": {
+        "I2L": {
+          "Buzzed": "BUZZD",
+          "Gimme": "GIMEE",
+          "Pattern": "PATRN",
+          "Zavpi": "ZAVPI",
+          "eye-zee-ko": "IZEKO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KLAX",
+      "Route": [
+        "KEWR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEWR",
+          "Location": "N040.41.32.935,W074.10.07.269"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PATRN",
+            "Location": "N040.56.28.403,W074.09.03.328",
+            "IAF": true
+          },
+          {
+            "Fix": "IZEKO",
+            "Location": "N040.50.12.203,W074.04.22.161",
+            "IF": true
+          },
+          {
+            "Fix": "GIMEE",
+            "Location": "N040.48.47.265,W074.05.16.461"
+          },
+          {
+            "Fix": "ZAVPI",
+            "Location": "N040.47.22.561,W074.06.10.486"
+          },
+          {
+            "Fix": "BUZZD",
+            "Location": "N040.45.57.746,W074.07.04.594",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.51.25.812,W074.05.37.033",
+      "Altitude": 2738,
+      "Heading": 146,
+      "Speed": 250,
+      "AssignedHeading": 190,
+      "State": "cleared approach",
+      "ControllerFrequency": "4A",
+      "TrackingController": "4Z",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Tumbar Forty Five Sixty Five traffic at your one o'clock six miles Boeing seven eight seven report in sight\"",
+    "[local-stt] tokens: [tumbar forty five sixty five traffic at your one oclock six miles boeing seven eight seven report in sight]",
+    "[local-stt]   [5,12) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/1/6/UNK] (evidence 16.75)",
+    "[local-stt] callsign GJS4565 [1,5): evidence 10.25 (name 0.00, ident 1.00), instructions 14.75 [TRAFFIC/1/6/UNK]",
+    "[local-stt] === DecodeTranscript END: \"GJS4565 TRAFFIC/1/6/UNK\" (time=16.6264ms) ==="
+  ],
+  "report": "2026-12-04/150709.270-572"
+}

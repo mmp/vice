@@ -1,0 +1,48 @@
+{
+  "time": "2026-11-23T23:58:34.196219162Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LIMUEJLEZPTGWDZA3KHTCUUW3E",
+  "transcript": "skywest fifty three two six cleared further",
+  "retry_transcript": "skywest fifty three two six cleared direct further",
+  "whisper_duration_ms": 207.671,
+  "audio_duration_ms": 2632,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SKW5386",
+  "command": "DFETHR",
+  "stt_aircraft": {
+    "SkyWest 53 86": {
+      "Callsign": "SKW5386",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Feather": "FETHR"
+      },
+      "Route": [
+        "FETHR",
+        "DBS",
+        "CZI",
+        "KORD"
+      ],
+      "Altitude": 10993,
+      "Heading": 100,
+      "Speed": 348,
+      "AssignedHeading": 100,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"SkyWest Fifty Three Six cleared at feather.\"",
+    "[local-stt] tokens: [skywest fifty three six cleared at feather]",
+    "[local-stt]   [4,7) \"cleared [to] [at] {expected_fix}\" -\u003e [DFETHR] (evidence 6.98)",
+    "[local-stt] callsign SKW5386 [0,4): evidence 10.89 (name 1.00, ident 0.80), instructions 4.98 [DFETHR]",
+    "[local-stt]   [4,7) \"cleared [to] [at] {expected_fix}\" -\u003e [DFETHR] (evidence 6.98)",
+    "[local-stt] callsign SKW5386 [0,3): evidence 7.60 (name 1.00, ident 0.60), instructions 4.98 [DFETHR]",
+    "[local-stt] === DecodeTranscript END: \"SKW5386 DFETHR\" (time=3.6596ms) ==="
+  ],
+  "report": "2026-11-23/235834.196-3233"
+}

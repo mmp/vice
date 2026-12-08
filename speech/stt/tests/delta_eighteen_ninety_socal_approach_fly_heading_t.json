@@ -1,0 +1,1479 @@
+{
+  "time": "2026-11-30T15:19:54.365105996Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "COHILMRYIMSXEXWLKI3CUPA6I6",
+  "transcript": "delta eighteen ninety socal approach fly heading three one zero vector for sequence descend and maintain one four thousand",
+  "retry_transcript": "delta eighteen nine this oclock approach fly heading three one zero vector for sequence descend and maintain one four thousand",
+  "whisper_duration_ms": 317.397,
+  "audio_duration_ms": 6728,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "DAL1890",
+  "command": "H310 D140",
+  "stt_aircraft": {
+    "Delta 17 28": {
+      "Callsign": "DAL1728",
+      "AircraftType": "B752",
+      "Fixes": {
+        "Gigi": "GIGII",
+        "Los Angeles": "KLAX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24R": "I4R",
+        "ILS Runway 25L": "I5L",
+        "RNAV Y Runway 24R": "RY4R",
+        "RNAV Y Runway 25L": "RY5L",
+        "RNAV Z Runway 24R": "RZ4R",
+        "RNAV Z Runway 25L": "RZ5L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two four right": "24R",
+        "visual runway two five left": "25L",
+        "visual runway two four right": "24R",
+        "visual two five left": "25L",
+        "visual two four right": "24R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "I5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RY4R": {
+          "Arby": "ARBIE",
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RY5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Ladle": "LADLE",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RZ4R": {
+          "Curxo": "KURXO",
+          "Darts": "DARTS",
+          "Decor": "DECOR",
+          "Dodger": "DAHJR",
+          "Lazes": "LAZES",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Mubme": "MUBME",
+          "Norpe": "NORPE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "Tornado": "TRNDO",
+          "Vale": "VAALE",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RZ5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Hyped": "HIPED",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Wavud": "WAVUD",
+          "Witz": "WITZZ",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "snack": "SNNAK"
+        }
+      },
+      "AssignedApproach": "ILS Runway 25L",
+      "DepartureAirport": "KBOS",
+      "STAR": "ANJLL4",
+      "Route": [
+        "GIGII",
+        "KLAX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "GIGII",
+          "Location": "N033.56.54.468,W118.16.24.841"
+        },
+        {
+          "Fix": "KLAX",
+          "Location": "N033.56.32.990,W118.24.28.981"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CLPUR",
+            "Location": "N033.57.00.716,W117.40.36.877",
+            "IAF": true
+          },
+          {
+            "Fix": "WITZZ",
+            "Location": "N033.56.35.709,W117.44.55.385"
+          },
+          {
+            "Fix": "JUDOH",
+            "Location": "N033.56.12.377,W117.48.58.293"
+          },
+          {
+            "Fix": "KENZO",
+            "Location": "N033.55.42.507,W117.54.05.938"
+          },
+          {
+            "Fix": "SNNAK",
+            "Location": "N033.55.21.249,W117.57.51.047"
+          },
+          {
+            "Fix": "WUNAR",
+            "Location": "N033.58.02.666,W118.02.59.571"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CRCUS",
+            "Location": "N034.04.23.520,W117.29.54.369",
+            "IAF": true
+          },
+          {
+            "Fix": "KRAIN",
+            "Location": "N034.00.24.636,W117.40.58.053"
+          },
+          {
+            "Fix": "TAROC",
+            "Location": "N034.00.00.659,W117.45.06.289"
+          },
+          {
+            "Fix": "DYMMO",
+            "Location": "N033.59.36.818,W117.49.09.526"
+          },
+          {
+            "Fix": "FUELR",
+            "Location": "N033.59.09.668,W117.53.48.771"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423",
+            "IAF": true
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "SEAVU",
+            "Location": "N033.58.20.697,W117.29.18.526",
+            "IAF": true
+          },
+          {
+            "Fix": "KRAIN",
+            "Location": "N034.00.24.636,W117.40.58.053"
+          },
+          {
+            "Fix": "TAROC",
+            "Location": "N034.00.00.659,W117.45.06.289"
+          },
+          {
+            "Fix": "DYMMO",
+            "Location": "N033.59.36.818,W117.49.09.526"
+          },
+          {
+            "Fix": "FUELR",
+            "Location": "N033.59.09.668,W117.53.48.771"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TRNDO",
+            "Location": "N033.53.31.427,W118.06.24.933",
+            "IAF": true
+          },
+          {
+            "Fix": "HIGHT",
+            "Location": "N033.55.42.054,W118.06.33.090"
+          },
+          {
+            "Fix": "OUTDO",
+            "Location": "N033.57.31.258,W118.08.14.769"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.57.15.644,W118.12.55.277",
+      "Altitude": 2802,
+      "Heading": 251,
+      "Speed": 227,
+      "State": "cleared approach",
+      "ControllerFrequency": "2F",
+      "TrackingController": "2F"
+    },
+    "Delta 18 90": {
+      "Callsign": "DAL1890",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Los Angeles": "KLAX",
+        "Neil": "NEILE",
+        "Sea-view": "SEAVU",
+        "day": "DAAAY",
+        "wadup": "WADUP"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24R": "I4R",
+        "ILS Runway 25L": "I5L",
+        "RNAV Y Runway 24R": "RY4R",
+        "RNAV Y Runway 25L": "RY5L",
+        "RNAV Z Runway 24R": "RZ4R",
+        "RNAV Z Runway 25L": "RZ5L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two four right": "24R",
+        "visual runway two five left": "25L",
+        "visual runway two four right": "24R",
+        "visual two five left": "25L",
+        "visual two four right": "24R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "I5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RY4R": {
+          "Arby": "ARBIE",
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RY5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Ladle": "LADLE",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RZ4R": {
+          "Curxo": "KURXO",
+          "Darts": "DARTS",
+          "Decor": "DECOR",
+          "Dodger": "DAHJR",
+          "Lazes": "LAZES",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Mubme": "MUBME",
+          "Norpe": "NORPE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "Tornado": "TRNDO",
+          "Vale": "VAALE",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RZ5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Hyped": "HIPED",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Wavud": "WAVUD",
+          "Witz": "WITZZ",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "snack": "SNNAK"
+        }
+      },
+      "DepartureAirport": "KAUS",
+      "STAR": "HLYWD1",
+      "Route": [
+        "DAAAY",
+        "WADUP",
+        "NEILE",
+        "SEAVU",
+        "KLAX"
+      ],
+      "Altitude": 21424,
+      "Heading": 247,
+      "Speed": 397,
+      "State": "arrival",
+      "ControllerFrequency": "2F",
+      "TrackingController": "2F"
+    },
+    "Delta 23 27": {
+      "Callsign": "DAL2327",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Los Angeles": "KLAX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24R": "I4R",
+        "ILS Runway 25L": "I5L",
+        "RNAV Y Runway 24R": "RY4R",
+        "RNAV Y Runway 25L": "RY5L",
+        "RNAV Z Runway 24R": "RZ4R",
+        "RNAV Z Runway 25L": "RZ5L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two four right": "24R",
+        "visual runway two five left": "25L",
+        "visual runway two four right": "24R",
+        "visual two five left": "25L",
+        "visual two four right": "24R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "I5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RY4R": {
+          "Arby": "ARBIE",
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RY5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Ladle": "LADLE",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RZ4R": {
+          "Curxo": "KURXO",
+          "Darts": "DARTS",
+          "Decor": "DECOR",
+          "Dodger": "DAHJR",
+          "Lazes": "LAZES",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Mubme": "MUBME",
+          "Norpe": "NORPE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "Tornado": "TRNDO",
+          "Vale": "VAALE",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RZ5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Hyped": "HIPED",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Wavud": "WAVUD",
+          "Witz": "WITZZ",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "snack": "SNNAK"
+        }
+      },
+      "AssignedApproach": "ILS Runway 25L",
+      "DepartureAirport": "KMSP",
+      "STAR": "ANJLL4",
+      "Route": [
+        "KLAX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KLAX",
+          "Location": "N033.56.32.990,W118.24.28.981"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CLPUR",
+            "Location": "N033.57.00.716,W117.40.36.877",
+            "IAF": true
+          },
+          {
+            "Fix": "WITZZ",
+            "Location": "N033.56.35.709,W117.44.55.385"
+          },
+          {
+            "Fix": "JUDOH",
+            "Location": "N033.56.12.377,W117.48.58.293"
+          },
+          {
+            "Fix": "KENZO",
+            "Location": "N033.55.42.507,W117.54.05.938"
+          },
+          {
+            "Fix": "SNNAK",
+            "Location": "N033.55.21.249,W117.57.51.047"
+          },
+          {
+            "Fix": "WUNAR",
+            "Location": "N033.58.02.666,W118.02.59.571"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CRCUS",
+            "Location": "N034.04.23.520,W117.29.54.369",
+            "IAF": true
+          },
+          {
+            "Fix": "KRAIN",
+            "Location": "N034.00.24.636,W117.40.58.053"
+          },
+          {
+            "Fix": "TAROC",
+            "Location": "N034.00.00.659,W117.45.06.289"
+          },
+          {
+            "Fix": "DYMMO",
+            "Location": "N033.59.36.818,W117.49.09.526"
+          },
+          {
+            "Fix": "FUELR",
+            "Location": "N033.59.09.668,W117.53.48.771"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423",
+            "IAF": true
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "SEAVU",
+            "Location": "N033.58.20.697,W117.29.18.526",
+            "IAF": true
+          },
+          {
+            "Fix": "KRAIN",
+            "Location": "N034.00.24.636,W117.40.58.053"
+          },
+          {
+            "Fix": "TAROC",
+            "Location": "N034.00.00.659,W117.45.06.289"
+          },
+          {
+            "Fix": "DYMMO",
+            "Location": "N033.59.36.818,W117.49.09.526"
+          },
+          {
+            "Fix": "FUELR",
+            "Location": "N033.59.09.668,W117.53.48.771"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TRNDO",
+            "Location": "N033.53.31.427,W118.06.24.933",
+            "IAF": true
+          },
+          {
+            "Fix": "HIGHT",
+            "Location": "N033.55.42.054,W118.06.33.090"
+          },
+          {
+            "Fix": "OUTDO",
+            "Location": "N033.57.31.258,W118.08.14.769"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.56.49.442,W118.17.14.472",
+      "Altitude": 1677,
+      "Heading": 251,
+      "Speed": 145,
+      "State": "cleared approach",
+      "ControllerFrequency": "2F",
+      "TrackingController": "2F"
+    },
+    "United 12 52": {
+      "Callsign": "UAL1252",
+      "LastAddressed": true,
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Boyle": "BOYEL",
+        "Can": "CAANN",
+        "Dynamo": "DYMMO",
+        "Fueler": "FUELR",
+        "Gigi": "GIGII",
+        "Honda": "HUNDA",
+        "Judo": "JUDOH",
+        "Kenzo": "KENZO",
+        "Krain": "KRAIN",
+        "Los Angeles": "KLAX",
+        "Outdo": "OUTDO",
+        "Sea-view": "SEAVU",
+        "Tarok": "TAROC",
+        "Tornado": "TRNDO",
+        "Witz": "WITZZ",
+        "Wunar": "WUNAR",
+        "circus": "CRCUS",
+        "clipper": "CLPUR",
+        "gate": "GAATE",
+        "height": "HIGHT",
+        "snack": "SNNAK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24R": "I4R",
+        "ILS Runway 25L": "I5L",
+        "RNAV Y Runway 24R": "RY4R",
+        "RNAV Y Runway 25L": "RY5L",
+        "RNAV Z Runway 24R": "RZ4R",
+        "RNAV Z Runway 25L": "RZ5L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two four right": "24R",
+        "visual runway two five left": "25L",
+        "visual runway two four right": "24R",
+        "visual two five left": "25L",
+        "visual two four right": "24R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "I5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RY4R": {
+          "Arby": "ARBIE",
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RY5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Ladle": "LADLE",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RZ4R": {
+          "Curxo": "KURXO",
+          "Darts": "DARTS",
+          "Decor": "DECOR",
+          "Dodger": "DAHJR",
+          "Lazes": "LAZES",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Mubme": "MUBME",
+          "Norpe": "NORPE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "Tornado": "TRNDO",
+          "Vale": "VAALE",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RZ5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Hyped": "HIPED",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Wavud": "WAVUD",
+          "Witz": "WITZZ",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "snack": "SNNAK"
+        }
+      },
+      "AssignedApproach": "ILS Runway 25L",
+      "DepartureAirport": "KDEN",
+      "STAR": "ANJLL4",
+      "Route": [
+        "CAANN",
+        "BOYEL",
+        "CRCUS",
+        "KLAX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CAANN",
+          "Location": "N034.09.56.900,W117.09.02.065"
+        },
+        {
+          "Fix": "BOYEL",
+          "Location": "N034.06.19.069,W117.22.12.888"
+        },
+        {
+          "Fix": "CRCUS",
+          "Location": "N034.04.23.520,W117.29.54.369"
+        },
+        {
+          "Fix": "KLAX",
+          "Location": "N033.56.32.990,W118.24.28.981"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CLPUR",
+            "Location": "N033.57.00.716,W117.40.36.877",
+            "IAF": true
+          },
+          {
+            "Fix": "WITZZ",
+            "Location": "N033.56.35.709,W117.44.55.385"
+          },
+          {
+            "Fix": "JUDOH",
+            "Location": "N033.56.12.377,W117.48.58.293"
+          },
+          {
+            "Fix": "KENZO",
+            "Location": "N033.55.42.507,W117.54.05.938"
+          },
+          {
+            "Fix": "SNNAK",
+            "Location": "N033.55.21.249,W117.57.51.047"
+          },
+          {
+            "Fix": "WUNAR",
+            "Location": "N033.58.02.666,W118.02.59.571"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CRCUS",
+            "Location": "N034.04.23.520,W117.29.54.369",
+            "IAF": true
+          },
+          {
+            "Fix": "KRAIN",
+            "Location": "N034.00.24.636,W117.40.58.053"
+          },
+          {
+            "Fix": "TAROC",
+            "Location": "N034.00.00.659,W117.45.06.289"
+          },
+          {
+            "Fix": "DYMMO",
+            "Location": "N033.59.36.818,W117.49.09.526"
+          },
+          {
+            "Fix": "FUELR",
+            "Location": "N033.59.09.668,W117.53.48.771"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423",
+            "IAF": true
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "SEAVU",
+            "Location": "N033.58.20.697,W117.29.18.526",
+            "IAF": true
+          },
+          {
+            "Fix": "KRAIN",
+            "Location": "N034.00.24.636,W117.40.58.053"
+          },
+          {
+            "Fix": "TAROC",
+            "Location": "N034.00.00.659,W117.45.06.289"
+          },
+          {
+            "Fix": "DYMMO",
+            "Location": "N033.59.36.818,W117.49.09.526"
+          },
+          {
+            "Fix": "FUELR",
+            "Location": "N033.59.09.668,W117.53.48.771"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TRNDO",
+            "Location": "N033.53.31.427,W118.06.24.933",
+            "IAF": true
+          },
+          {
+            "Fix": "HIGHT",
+            "Location": "N033.55.42.054,W118.06.33.090"
+          },
+          {
+            "Fix": "OUTDO",
+            "Location": "N033.57.31.258,W118.08.14.769"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N034.10.23.529,W117.07.23.188",
+      "Altitude": 18936,
+      "Heading": 239,
+      "Speed": 378,
+      "State": "arrival",
+      "ControllerFrequency": "2F",
+      "TrackingController": "2F"
+    },
+    "United 16 89": {
+      "Callsign": "UAL1689",
+      "AircraftType": "B39M",
+      "Fixes": {
+        "Dynamo": "DYMMO",
+        "Fueler": "FUELR",
+        "Gigi": "GIGII",
+        "Honda": "HUNDA",
+        "Judo": "JUDOH",
+        "Kenzo": "KENZO",
+        "Krain": "KRAIN",
+        "Los Angeles": "KLAX",
+        "Outdo": "OUTDO",
+        "Sea-view": "SEAVU",
+        "Tarok": "TAROC",
+        "Tornado": "TRNDO",
+        "Witz": "WITZZ",
+        "Wunar": "WUNAR",
+        "circus": "CRCUS",
+        "clipper": "CLPUR",
+        "gate": "GAATE",
+        "height": "HIGHT",
+        "snack": "SNNAK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24R": "I4R",
+        "ILS Runway 25L": "I5L",
+        "RNAV Y Runway 24R": "RY4R",
+        "RNAV Y Runway 25L": "RY5L",
+        "RNAV Z Runway 24R": "RZ4R",
+        "RNAV Z Runway 25L": "RZ5L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two four right": "24R",
+        "visual runway two five left": "25L",
+        "visual runway two four right": "24R",
+        "visual two five left": "25L",
+        "visual two four right": "24R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "I5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RY4R": {
+          "Arby": "ARBIE",
+          "Decor": "DECOR",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RY5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Ladle": "LADLE",
+          "Outdo": "OUTDO",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Witz": "WITZZ",
+          "Wunar": "WUNAR",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "height": "HIGHT",
+          "snack": "SNNAK"
+        },
+        "RZ4R": {
+          "Curxo": "KURXO",
+          "Darts": "DARTS",
+          "Decor": "DECOR",
+          "Dodger": "DAHJR",
+          "Lazes": "LAZES",
+          "Livin": "LIVVN",
+          "Mercy": "MERCE",
+          "Mubme": "MUBME",
+          "Norpe": "NORPE",
+          "Palace": "PALAC",
+          "Sea-view": "SEAVU",
+          "Tornado": "TRNDO",
+          "Vale": "VAALE",
+          "brea": "BREEA",
+          "brook": "BROUK",
+          "circus": "CRCUS",
+          "kobe": "KOBEE",
+          "skull": "SKOLL"
+        },
+        "RZ5L": {
+          "Dynamo": "DYMMO",
+          "Fueler": "FUELR",
+          "Gigi": "GIGII",
+          "Honda": "HUNDA",
+          "Hyped": "HIPED",
+          "Judo": "JUDOH",
+          "Kenzo": "KENZO",
+          "Krain": "KRAIN",
+          "Sea-view": "SEAVU",
+          "Tarok": "TAROC",
+          "Tornado": "TRNDO",
+          "Wavud": "WAVUD",
+          "Witz": "WITZZ",
+          "circus": "CRCUS",
+          "clipper": "CLPUR",
+          "gate": "GAATE",
+          "snack": "SNNAK"
+        }
+      },
+      "AssignedApproach": "ILS Runway 25L",
+      "DepartureAirport": "KIAD",
+      "STAR": "ANJLL4",
+      "Route": [
+        "CRCUS",
+        "KLAX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CRCUS",
+          "Location": "N034.04.23.520,W117.29.54.369"
+        },
+        {
+          "Fix": "KLAX",
+          "Location": "N033.56.32.990,W118.24.28.981"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CLPUR",
+            "Location": "N033.57.00.716,W117.40.36.877",
+            "IAF": true
+          },
+          {
+            "Fix": "WITZZ",
+            "Location": "N033.56.35.709,W117.44.55.385"
+          },
+          {
+            "Fix": "JUDOH",
+            "Location": "N033.56.12.377,W117.48.58.293"
+          },
+          {
+            "Fix": "KENZO",
+            "Location": "N033.55.42.507,W117.54.05.938"
+          },
+          {
+            "Fix": "SNNAK",
+            "Location": "N033.55.21.249,W117.57.51.047"
+          },
+          {
+            "Fix": "WUNAR",
+            "Location": "N033.58.02.666,W118.02.59.571"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CRCUS",
+            "Location": "N034.04.23.520,W117.29.54.369",
+            "IAF": true
+          },
+          {
+            "Fix": "KRAIN",
+            "Location": "N034.00.24.636,W117.40.58.053"
+          },
+          {
+            "Fix": "TAROC",
+            "Location": "N034.00.00.659,W117.45.06.289"
+          },
+          {
+            "Fix": "DYMMO",
+            "Location": "N033.59.36.818,W117.49.09.526"
+          },
+          {
+            "Fix": "FUELR",
+            "Location": "N033.59.09.668,W117.53.48.771"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423",
+            "IAF": true
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "SEAVU",
+            "Location": "N033.58.20.697,W117.29.18.526",
+            "IAF": true
+          },
+          {
+            "Fix": "KRAIN",
+            "Location": "N034.00.24.636,W117.40.58.053"
+          },
+          {
+            "Fix": "TAROC",
+            "Location": "N034.00.00.659,W117.45.06.289"
+          },
+          {
+            "Fix": "DYMMO",
+            "Location": "N033.59.36.818,W117.49.09.526"
+          },
+          {
+            "Fix": "FUELR",
+            "Location": "N033.59.09.668,W117.53.48.771"
+          },
+          {
+            "Fix": "GAATE",
+            "Location": "N033.58.06.428,W118.04.28.423"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TRNDO",
+            "Location": "N033.53.31.427,W118.06.24.933",
+            "IAF": true
+          },
+          {
+            "Fix": "HIGHT",
+            "Location": "N033.55.42.054,W118.06.33.090"
+          },
+          {
+            "Fix": "OUTDO",
+            "Location": "N033.57.31.258,W118.08.14.769"
+          },
+          {
+            "Fix": "HUNDA",
+            "Location": "N033.57.34.994,W118.09.43.648",
+            "IF": true
+          },
+          {
+            "Fix": "GIGII",
+            "Location": "N033.56.54.468,W118.16.24.841",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N034.04.51.343,W117.28.03.380",
+      "Altitude": 14285,
+      "Heading": 239,
+      "Speed": 346,
+      "State": "arrival",
+      "ControllerFrequency": "2F",
+      "TrackingController": "2F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Delta Eight T Ninety so call approach flighting three one zero vector for sequence descend and maintain one four thousand\"",
+    "[local-stt] tokens: [delta eight t ninety so call approach flighting three one zero vector for sequence descend and maintain one four thousand]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,11) \"flying {heading}\" -\u003e [H310] (evidence 7.73)",
+    "[local-stt]   [11,14) \"vectors|vector [for] [the] sequence|spacing|final|traffic\" -\u003e [] (evidence 10.10)",
+    "[local-stt]   [14,20) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D140] (evidence 17.20)",
+    "[local-stt] callsign DAL1890 [0,4): evidence 5.82 (name 1.00, ident 0.60), instructions 31.13 [H310 D140]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,11) \"flying {heading}\" -\u003e [H310] (evidence 7.73)",
+    "[local-stt]   [11,14) \"vectors|vector [for] [the] sequence|spacing|final|traffic\" -\u003e [] (evidence 10.10)",
+    "[local-stt]   [14,20) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D140] (evidence 17.20)",
+    "[local-stt] callsign DAL1890 [0,5): evidence 5.62 (name 1.00, ident 0.60), instructions 31.13 [H310 D140]",
+    "[local-stt] === DecodeTranscript END: \"DAL1890 H310 D140\" (time=24.1488ms) ==="
+  ],
+  "report": "2026-11-30/151954.365-4584"
+}

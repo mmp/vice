@@ -1,0 +1,92 @@
+{
+  "time": "2026-11-21T03:40:48.793480979Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "IWIX6BWDPKKOEADSBK5TVG24RQ",
+  "transcript": "united two traffic two o'clock one five miles westbound s a two seven at flight level three six zero",
+  "retry_transcript": "United Two traffic two o'clock one five miles westbound CR27 at flight level three six zero",
+  "whisper_duration_ms": 653.278,
+  "audio_duration_ms": 6856,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5996MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UAL2",
+  "command": "TRAFFIC/2/15/360",
+  "stt_aircraft": {
+    "Alaska one 75": {
+      "Callsign": "ASA175",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Shimmer": "SHIMR"
+      },
+      "Route": [
+        "SHIMR",
+        "LKV",
+        "KSEA"
+      ],
+      "Altitude": 36000,
+      "Heading": 331,
+      "Speed": 375,
+      "AssignedAltitude": 36000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    },
+    "Delta five 58": {
+      "Callsign": "DAL558",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Red hot": "RDHOT",
+        "SACRAMENTO": "SAC"
+      },
+      "Route": [
+        "SAC",
+        "RDHOT",
+        "KSNA"
+      ],
+      "Altitude": 41000,
+      "Heading": 152,
+      "Speed": 511,
+      "AssignedAltitude": 41000,
+      "State": "overflight",
+      "ControllerFrequency": "32",
+      "TrackingController": "32"
+    },
+    "United two": {
+      "Callsign": "UAL2",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Barb": "BAARB",
+        "Hart": "HARTT",
+        "LAKEVIEW": "LKV",
+        "MUSTANG": "FMG",
+        "pyram": "PYRAM"
+      },
+      "Route": [
+        "FMG",
+        "PYRAM",
+        "HARTT",
+        "BAARB",
+        "LKV",
+        "KSEA"
+      ],
+      "Altitude": 34000,
+      "Heading": 338,
+      "Speed": 379,
+      "AssignedAltitude": 34000,
+      "State": "overflight",
+      "ControllerFrequency": "29",
+      "TrackingController": "29"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"United two traffic two o'clock one five miles westbound CRG seven that credible three six zero\"",
+    "[local-stt] tokens: [united two traffic two oclock one five miles westbound crg seven that credible three six zero]",
+    "[local-stt]   [2,8) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/2/15/UNK] (evidence 14.20)",
+    "[local-stt] callsign UAL2 [0,2): evidence 5.25 (name 1.00, ident 1.00), instructions 12.20 [TRAFFIC/2/15/UNK]",
+    "[local-stt] callsign UAL2 [0,4): evidence 1.79 (name 0.83, ident 1.00), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"UAL2 TRAFFIC/2/15/UNK\" (time=36.1979ms) ==="
+  ],
+  "report": "2026-11-21/034048.793-1702"
+}

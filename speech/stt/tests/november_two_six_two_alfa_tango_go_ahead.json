@@ -1,0 +1,56 @@
+{
+  "time": "2026-11-22T20:26:29.970960287Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "november two six two alfa tango go ahead",
+  "retry_transcript": "november two six two alfa tango go ahead",
+  "whisper_duration_ms": 157.773,
+  "audio_duration_ms": 2760,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N262AT",
+  "command": "GA",
+  "stt_aircraft": {
+    "november two six two alpha tango": {
+      "Callsign": "N262AT",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 4575,
+      "Heading": 179,
+      "Speed": 126,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November two six two alpha tango, go ahead.\"",
+    "[local-stt] tokens: [november two six two alpha tango go ahead]",
+    "[local-stt]   [6,8) \"go ahead\" -\u003e [GA] (evidence 3.10)",
+    "[local-stt] callsign N262AT [0,6): evidence 15.80 (name 1.00, ident 1.00), instructions 1.10 [GA]",
+    "[local-stt] === DecodeTranscript END: \"N262AT GA\" (time=2.0034ms) ==="
+  ],
+  "report": "2026-11-22/202629.970-1947"
+}

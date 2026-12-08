@@ -1,0 +1,259 @@
+{
+  "time": "2026-11-20T05:01:53.705246778Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "E2NT2IKEJYXI3RKQZZUAM5BEQZ",
+  "transcript": "fedex one eighty eight descend via the rfle three arrival will roger landing south the will rogers altimeter three zero zero eight",
+  "retry_transcript": "fedex one eighty eight descend via the rifle three arrival will roger landing south the will rogers altimeter three zero zero eight",
+  "whisper_duration_ms": 478.081,
+  "audio_duration_ms": 9288,
+  "processor": "GPU: NVIDIA GeForce RTX 3080 (10267MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "FDX188",
+  "command": "DVS/LS",
+  "stt_aircraft": {
+    "American 50 47": {
+      "Callsign": "AAL5047",
+      "AircraftType": "B738",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "TULSA": "TUL",
+        "Zemma": "ZEMMA"
+      },
+      "Route": [
+        "ZEMMA",
+        "TUL",
+        "KFSD"
+      ],
+      "Altitude": 26237,
+      "Heading": 3,
+      "Speed": 433,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    },
+    "American 55": {
+      "Callsign": "AAL55",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Leather": "LETHR",
+        "Neck": "NECKK",
+        "Proud": "PROWD",
+        "Sailor": "SAYLR",
+        "Seever": "SEEVR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "PROWD",
+        "LETHR",
+        "NECKK",
+        "SAYLR",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 34000,
+      "Heading": 245,
+      "Speed": 494,
+      "AssignedAltitude": 34000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "American one 34": {
+      "Callsign": "AAL134",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Chimley": "CHMLI",
+        "Just": "JUSST",
+        "Seever": "SEEVR",
+        "Them": "THEMM",
+        "switch": "SWTCH"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "CHMLI",
+        "JUSST",
+        "SWTCH",
+        "THEMM",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 30502,
+      "Heading": 215,
+      "Speed": 477,
+      "AssignedAltitude": 34000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "Envoy 81 11": {
+      "Callsign": "ENY8111",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "FORT SMITH": "FSM",
+        "MC ALESTER": "MLC",
+        "Springfield Branson National": "KSGF"
+      },
+      "Route": [
+        "MLC",
+        "FSM",
+        "KSGF"
+      ],
+      "Altitude": 25344,
+      "Heading": 32,
+      "Speed": 432,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    },
+    "Fedex one 88 heavy": {
+      "Callsign": "FDX188",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Club": "KLUBB",
+        "Dimple": "DIMPL",
+        "Dwine": "DWINE",
+        "Fakey": "FAKEY",
+        "riffle": "RIFFL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual one seven left": "17L",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Atrec": "ATREC",
+          "Hangs": "HANGS",
+          "golfs": "GOLFS"
+        }
+      },
+      "STAR": "RIFFL3",
+      "Route": [
+        "KLUBB",
+        "DWINE",
+        "DIMPL",
+        "RIFFL",
+        "FAKEY",
+        "AACES",
+        "KOKC"
+      ],
+      "Altitude": 30000,
+      "Heading": 275,
+      "Speed": 467,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "50",
+      "TrackingController": "50"
+    },
+    "SkyWest 99 78": {
+      "Callsign": "SKW9978",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Dwine": "DWINE",
+        "TULSA": "TUL"
+      },
+      "Route": [
+        "DWINE",
+        "TUL",
+        "KIND"
+      ],
+      "Altitude": 33000,
+      "Heading": 14,
+      "Speed": 457,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Fedex one eighty eight descend via the Riffle three arrival Will Rogers landing south the Will Rogers altimeter three zero zero eight\"",
+    "[local-stt] tokens: [fedex one eighty eight descend via the riffle three arrival will rogers landing south the will rogers altimeter three zero zero eight]",
+    "[local-stt]   [4,10) \"descend|descending via [the] {star} [arrival] [{except}]\" -\u003e [DVS] (evidence 14.70)",
+    "[local-stt]   [17,22) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 13.55)",
+    "[local-stt] callsign FDX188 [0,4): evidence 8.60 (name 1.00, ident 1.00), instructions 25.25 [DVS]",
+    "[local-stt] === DecodeTranscript END: \"FDX188 DVS\" (time=13.4144ms) ==="
+  ],
+  "report": "2026-11-20/050153.705-33"
+}

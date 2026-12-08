@@ -1,0 +1,358 @@
+{
+  "time": "2026-11-30T01:32:21.381084309Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "NINGPVR246VSWMULY4PECMWMD2",
+  "transcript": "jat three seven descend and maintain twelve thousand direct bos to join the ias rnav three five left approach",
+  "retry_transcript": "jat three seven descend maintain twelve thousand direct bos to join the ias one three five left approach",
+  "whisper_duration_ms": 470.291,
+  "audio_duration_ms": 6088,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 (16048MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UAL37",
+  "command": "D120 DBOSSS IRY5L",
+  "stt_aircraft": {
+    "United 37": {
+      "Callsign": "UAL37",
+      "LastAddressed": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "Boss": "BOSSS",
+        "Carve": "KARVE",
+        "Celbi": "CELBI",
+        "Chapp": "CHAPP",
+        "Chola": "CHOLA",
+        "Clash": "CLASH",
+        "Copper": "CPPER",
+        "Crup": "CRUUP",
+        "Denver": "KDEN",
+        "Dymon": "DYMON",
+        "Ebbler": "EBBLR",
+        "Eldora": "LDORA",
+        "Epic": "EPICC",
+        "Everly": "EVRLY",
+        "Pinball": "PNBAL",
+        "Record": "RECRD",
+        "Rocks": "ROCCS",
+        "Teller": "TELLR",
+        "Townsend": "TWNSN",
+        "Vail": "VAIIL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34R": "I4R",
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "RNAV Y Runway 34R": "RY4R",
+        "RNAV Y Runway 35L": "RY5L",
+        "RNAV Y Runway 35R": "RY5R",
+        "RNAV Z Runway 34R": "RZ4R",
+        "RNAV Z Runway 35L": "RZ5L",
+        "RNAV Z Runway 35R": "RZ5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three four right": "34R",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three four right": "34R",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three four right": "34R"
+      },
+      "ApproachFixes": {
+        "I4R": {
+          "Be Happy": "BHAPY",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Boss": "BOSSS",
+          "Breck": "BREKK",
+          "Cord": "CORDE",
+          "Eldora": "LDORA",
+          "Fluff": "FLUFF",
+          "Pass": "PAAAS",
+          "Teller": "TELLR"
+        },
+        "I5L": {
+          "Boss": "BOSSS",
+          "Carve": "KARVE",
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Copper": "CPPER",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON",
+          "Eldora": "LDORA",
+          "Epic": "EPICC",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "I5R": {
+          "Boss": "BOSSS",
+          "Dashy": "DASHY",
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Dove": "DOVVE",
+          "Drats": "DRATS",
+          "Drum": "DRUMM",
+          "Eldora": "LDORA",
+          "Fronz": "FRONZ",
+          "Pearl": "PURRL",
+          "Teller": "TELLR",
+          "Vail": "VAIIL"
+        },
+        "RY4R": {
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cadko": "CADKO",
+          "Cord": "CORDE"
+        },
+        "RY5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dapage": "DAPGE",
+          "Dymon": "DYMON"
+        },
+        "RY5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Fronz": "FRONZ",
+          "Noe": "NOEEE"
+        },
+        "RZ4R": {
+          "Be Sane": "BSAYN",
+          "Be free": "BFREE",
+          "Bengal": "BENGL",
+          "Boeing": "BOENG",
+          "Boo-boo": "BOOBU",
+          "Cord": "CORDE",
+          "Hi Mom": "HIMOM",
+          "Kuglin": "KUGLN",
+          "McMull": "MCMUL"
+        },
+        "RZ5L": {
+          "Celbi": "CELBI",
+          "Chapp": "CHAPP",
+          "Chola": "CHOLA",
+          "Crup": "CRUUP",
+          "Dymon": "DYMON"
+        },
+        "RZ5R": {
+          "Dean": "DEANE",
+          "Ditse": "DITSE",
+          "Dog": "DOGGG",
+          "Dorry": "DORRY",
+          "Drum": "DRUMM",
+          "Em Sims": "MSIMS",
+          "Fronz": "FRONZ"
+        }
+      },
+      "AssignedApproach": "ILS Runway 35L",
+      "DepartureAirport": "KXNA",
+      "STAR": "CLASH5",
+      "Route": [
+        "CLASH",
+        "EVRLY",
+        "RECRD",
+        "TWNSN",
+        "PNBAL",
+        "ROCCS",
+        "EBBLR",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CLASH",
+          "Location": "N039.17.10.874,W103.41.56.116"
+        },
+        {
+          "Fix": "EVRLY",
+          "Location": "N039.26.30.065,W103.59.35.665"
+        },
+        {
+          "Fix": "RECRD",
+          "Location": "N039.25.54.840,W104.16.22.122"
+        },
+        {
+          "Fix": "TWNSN",
+          "Location": "N039.25.45.213,W104.20.45.904"
+        },
+        {
+          "Fix": "PNBAL",
+          "Location": "N039.25.33.801,W104.25.56.048"
+        },
+        {
+          "Fix": "ROCCS",
+          "Location": "N039.25.23.364,W104.31.06.275"
+        },
+        {
+          "Fix": "EBBLR",
+          "Location": "N039.25.12.858,W104.37.23.627"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSS",
+            "Location": "N039.21.55.599,W104.35.25.772",
+            "IAF": true
+          },
+          {
+            "Fix": "EPICC",
+            "Location": "N039.23.18.120,W104.38.21.718"
+          },
+          {
+            "Fix": "CPPER",
+            "Location": "N039.25.36.589,W104.39.55.211"
+          },
+          {
+            "Fix": "CHAPP",
+            "Location": "N039.29.22.110,W104.39.52.547"
+          },
+          {
+            "Fix": "CRUUP",
+            "Location": "N039.32.05.271,W104.39.50.597",
+            "IF": true
+          },
+          {
+            "Fix": "CHOLA",
+            "Location": "N039.35.14.250,W104.39.48.372"
+          },
+          {
+            "Fix": "CELBI",
+            "Location": "N039.38.29.559,W104.39.46.038"
+          },
+          {
+            "Fix": "DYMON",
+            "Location": "N039.44.56.621,W104.39.41.396",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CHAPP",
+            "Location": "N039.29.22.110,W104.39.52.547",
+            "IAF": true
+          },
+          {
+            "Fix": "CRUUP",
+            "Location": "N039.32.05.271,W104.39.50.597",
+            "IF": true
+          },
+          {
+            "Fix": "CHOLA",
+            "Location": "N039.35.14.250,W104.39.48.372"
+          },
+          {
+            "Fix": "CELBI",
+            "Location": "N039.38.29.559,W104.39.46.038"
+          },
+          {
+            "Fix": "DYMON",
+            "Location": "N039.44.56.621,W104.39.41.396",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LDORA",
+            "Location": "N039.21.36.633,W104.47.18.043",
+            "IAF": true
+          },
+          {
+            "Fix": "KARVE",
+            "Location": "N039.23.15.689,W104.41.46.558"
+          },
+          {
+            "Fix": "CPPER",
+            "Location": "N039.25.36.589,W104.39.55.211"
+          },
+          {
+            "Fix": "CHAPP",
+            "Location": "N039.29.22.110,W104.39.52.547"
+          },
+          {
+            "Fix": "CRUUP",
+            "Location": "N039.32.05.271,W104.39.50.597",
+            "IF": true
+          },
+          {
+            "Fix": "CHOLA",
+            "Location": "N039.35.14.250,W104.39.48.372"
+          },
+          {
+            "Fix": "CELBI",
+            "Location": "N039.38.29.559,W104.39.46.038"
+          },
+          {
+            "Fix": "DYMON",
+            "Location": "N039.44.56.621,W104.39.41.396",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TELLR",
+            "Location": "N039.26.06.073,W104.45.44.110",
+            "IAF": true
+          },
+          {
+            "Fix": "VAIIL",
+            "Location": "N039.27.26.768,W104.41.27.112"
+          },
+          {
+            "Fix": "CRUUP",
+            "Location": "N039.32.05.271,W104.39.50.597",
+            "IF": true
+          },
+          {
+            "Fix": "CHOLA",
+            "Location": "N039.35.14.250,W104.39.48.372"
+          },
+          {
+            "Fix": "CELBI",
+            "Location": "N039.38.29.559,W104.39.46.038"
+          },
+          {
+            "Fix": "DYMON",
+            "Location": "N039.44.56.621,W104.39.41.396",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.15.14.845,W103.45.05.410",
+      "Altitude": 20016,
+      "Heading": 270,
+      "Speed": 312,
+      "AssignedHeading": 270,
+      "State": "arrival",
+      "ControllerFrequency": "1X",
+      "TrackingController": "1X"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"You had three seven descend maintain twelve thousand direct boss to join the ILS runway three five left approach.\"",
+    "[local-stt] tokens: [you had three seven descend maintain twelve thousand direct boss to join the ils runway three five left approach]",
+    "[local-stt]   [4,8) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D120] (evidence 14.60)",
+    "[local-stt]   [8,10) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DBOSSS] (evidence 5.60)",
+    "[local-stt]   [11,13) \"intercept|join the\" -\u003e [SAYAGAIN/FIX] (evidence 1.55)",
+    "[local-stt]   [13,19) \"{named_approach} [approach]\" -\u003e [CI5L] (evidence 5.13)",
+    "[local-stt] callsign UAL37 [2,4): evidence 3.15 (name 0.00, ident 1.00), instructions 19.88 [D120 DBOSSS CI5L]",
+    "[local-stt] === DecodeTranscript END: \"UAL37 D120 DBOSSS CI5L\" (time=15.1227ms) ==="
+  ],
+  "report": "2026-11-30/013221.381-2714"
+}

@@ -1,0 +1,1632 @@
+{
+  "time": "2026-12-05T15:15:32.934446495Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "VGAQKUKAZ2QMT4DQF2I5J6NVWU",
+  "transcript": "execjet seven twenty six turn five degrees left descend and maintain three thousand six hundred",
+  "whisper_duration_ms": 268.382,
+  "audio_duration_ms": 5576,
+  "processor": "GPU: AMD Radeon TM Graphics (8343MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "EJA726",
+  "command": "T5L D36",
+  "stt_aircraft": {
+    "Alaska 13 67": {
+      "Callsign": "ASA1367",
+      "AircraftType": "B739",
+      "Fixes": {
+        "A Jade": "AJADE",
+        "Carsner": "CRSNR",
+        "Catdog": "CATDG",
+        "Klo-min": "KLOMN",
+        "San Diego": "KSAN",
+        "Sayae": "SAYAE",
+        "Sijhi": "CIJHI",
+        "Taco": "TOKOE"
+      },
+      "CandidateApproaches": {
+        "Localizer Runway 27": "L27",
+        "RNAV M Runway 27": "RM7",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Z Runway 27": "RZ7"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "L27": {
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sijhi": "CIJHI",
+          "Vai-Da": "VYDDA",
+          "reebo": "REEBO"
+        },
+        "RM7": {
+          "A Jade": "AJADE",
+          "Carsner": "CRSNR",
+          "Catdog": "CATDG",
+          "Klo-min": "KLOMN",
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sayae": "SAYAE",
+          "Sijhi": "CIJHI",
+          "Taco": "TOKOE",
+          "Vai-Da": "VYDDA"
+        },
+        "RY7": {
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sijhi": "CIJHI",
+          "Vai-Da": "VYDDA",
+          "reebo": "REEBO"
+        },
+        "RZ7": {
+          "A Jade": "AJADE",
+          "Carsner": "CRSNR",
+          "Catdog": "CATDG",
+          "Klo-min": "KLOMN",
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sayae": "SAYAE",
+          "Sijhi": "CIJHI",
+          "Taco": "TOKOE",
+          "Vai-Da": "VYDDA"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 27",
+      "DepartureAirport": "KSEA",
+      "STAR": "COMIX2",
+      "Route": [
+        "KLOMN",
+        "AJADE",
+        "CATDG",
+        "CRSNR",
+        "SAYAE",
+        "CIJHI",
+        "TOKOE",
+        "KSAN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KLOMN",
+          "Location": "N032.46.43.944,W117.03.51.838"
+        },
+        {
+          "Fix": "AJADE",
+          "Location": "N032.45.35.005,W116.59.08.501"
+        },
+        {
+          "Fix": "CATDG",
+          "Location": "N032.44.45.360,W116.57.45.362"
+        },
+        {
+          "Fix": "CRSNR",
+          "Location": "N032.41.30.518,W116.58.45.265"
+        },
+        {
+          "Fix": "SAYAE",
+          "Location": "N032.41.23.102,W117.00.34.497"
+        },
+        {
+          "Fix": "CIJHI",
+          "Location": "N032.41.49.936,W117.02.24.470"
+        },
+        {
+          "Fix": "TOKOE",
+          "Location": "N032.42.27.605,W117.04.58.910"
+        },
+        {
+          "Fix": "KSAN",
+          "Location": "N032.44.00.824,W117.11.22.800"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "KLOMN",
+            "Location": "N032.46.43.944,W117.03.51.838",
+            "IF": true
+          },
+          {
+            "Fix": "AJADE",
+            "Location": "N032.45.35.005,W116.59.08.501"
+          },
+          {
+            "Fix": "CATDG",
+            "Location": "N032.44.45.360,W116.57.45.362"
+          },
+          {
+            "Fix": "CRSNR",
+            "Location": "N032.41.30.518,W116.58.45.265"
+          },
+          {
+            "Fix": "SAYAE",
+            "Location": "N032.41.23.102,W117.00.34.497",
+            "IF": true
+          },
+          {
+            "Fix": "CIJHI",
+            "Location": "N032.41.49.936,W117.02.24.470"
+          },
+          {
+            "Fix": "TOKOE",
+            "Location": "N032.42.27.605,W117.04.58.910",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LYNDI",
+            "Location": "N032.41.17.609,W116.52.47.495",
+            "IAF": true
+          },
+          {
+            "Fix": "VYDDA",
+            "Location": "N032.40.18.159,W116.56.08.847",
+            "IF": true
+          },
+          {
+            "Fix": "OKAIN",
+            "Location": "N032.40.51.557,W116.58.25.407"
+          },
+          {
+            "Fix": "SAYAE",
+            "Location": "N032.41.23.102,W117.00.34.497",
+            "IF": true
+          },
+          {
+            "Fix": "CIJHI",
+            "Location": "N032.41.49.936,W117.02.24.470"
+          },
+          {
+            "Fix": "TOKOE",
+            "Location": "N032.42.27.605,W117.04.58.910",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N032.47.45.907,W117.08.32.704",
+      "Altitude": 7516,
+      "Heading": 95,
+      "Speed": 260,
+      "State": "cleared approach",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N",
+      "TrackedByUser": true
+    },
+    "Career Track five 97": {
+      "Callsign": "CXK597",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "C172",
+      "Fixes": {
+        "Brackett": "KPOC",
+        "McClellan-Palomar": "KCRQ",
+        "OCEANSIDE": "OCN",
+        "Robin": "ROBNN",
+        "Tanner": "TANNR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24": "I4",
+        "RNAV Y Runway 24": "RY4",
+        "RNAV Z Runway 24": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two four": "24",
+        "visual runway two four": "24",
+        "visual two four": "24"
+      },
+      "ApproachFixes": {
+        "I4": {
+          "Genta": "GENTA",
+          "JULIAN": "JLI",
+          "OCEANSIDE": "OCN",
+          "S-con": "ESCON",
+          "Sidru": "CIDRU",
+          "Wunub": "WUNUB",
+          "Zanig": "ZANIG",
+          "homely": "HOMLY",
+          "recco": "RECCO"
+        },
+        "RY4": {
+          "Dunby": "DUNBY",
+          "Gicep": "GICEP",
+          "Gugec": "GUGEC",
+          "JULIAN": "JLI",
+          "Jabal": "JABAL",
+          "Kanec": "KANEC",
+          "OCEANSIDE": "OCN",
+          "THERMAL": "TRM",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Zasog": "ZASOG",
+          "Zee Jay": "ZZJAY",
+          "Zuxax": "ZUXAX"
+        },
+        "RZ4": {
+          "Alipe": "ALIPE",
+          "Carca": "CARCA",
+          "Cogid": "COGID",
+          "Gates": "GAETS",
+          "Give": "EGIVE",
+          "Icuga": "ICUGA",
+          "JULIAN": "JLI",
+          "Jubim": "JUBIM",
+          "Palsy": "PALCI",
+          "Pass-if": "PACIF",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Vivof": "VIVOF",
+          "Zasog": "ZASOG",
+          "Zavan": "ZAVAN",
+          "wagav": "WAGAV"
+        }
+      },
+      "DepartureAirport": "KPOC",
+      "Route": [
+        "TANNR",
+        "ROBNN",
+        "OCN",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TANNR",
+          "Location": "N033.28.35.899,W117.09.40.929"
+        },
+        {
+          "Fix": "ROBNN",
+          "Location": "N033.12.12.527,W117.06.12.573"
+        },
+        {
+          "Fix": "OCN",
+          "Location": "N033.14.26.285,W117.25.03.781"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "Position": "N033.27.00.648,W117.04.43.639",
+      "Altitude": 7000,
+      "Heading": 125,
+      "Speed": 122,
+      "AssignedHeading": 134,
+      "State": "arrival",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5D",
+      "TrackedByUser": true
+    },
+    "Cargo South five 29 heavy": {
+      "Callsign": "CSB529",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Barrett": "BARET",
+        "Hannah": "HNAHH",
+        "Husker": "HSKER",
+        "Lindy": "LYNDI",
+        "Lucky": "LUCKI",
+        "San Diego": "KSAN",
+        "Trixie": "TRIXI"
+      },
+      "CandidateApproaches": {
+        "Localizer Runway 27": "L27",
+        "RNAV M Runway 27": "RM7",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Z Runway 27": "RZ7"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "L27": {
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sijhi": "CIJHI",
+          "Vai-Da": "VYDDA",
+          "reebo": "REEBO"
+        },
+        "RM7": {
+          "A Jade": "AJADE",
+          "Carsner": "CRSNR",
+          "Catdog": "CATDG",
+          "Klo-min": "KLOMN",
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sayae": "SAYAE",
+          "Sijhi": "CIJHI",
+          "Taco": "TOKOE",
+          "Vai-Da": "VYDDA"
+        },
+        "RY7": {
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sijhi": "CIJHI",
+          "Vai-Da": "VYDDA",
+          "reebo": "REEBO"
+        },
+        "RZ7": {
+          "A Jade": "AJADE",
+          "Carsner": "CRSNR",
+          "Catdog": "CATDG",
+          "Klo-min": "KLOMN",
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sayae": "SAYAE",
+          "Sijhi": "CIJHI",
+          "Taco": "TOKOE",
+          "Vai-Da": "VYDDA"
+        }
+      },
+      "DepartureAirport": "KELP",
+      "STAR": "LUCKI1",
+      "Route": [
+        "TRIXI",
+        "HSKER",
+        "BARET",
+        "HNAHH",
+        "LUCKI",
+        "LYNDI",
+        "KSAN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TRIXI",
+          "Location": "N033.00.19.995,W116.26.39.005"
+        },
+        {
+          "Fix": "HSKER",
+          "Location": "N032.50.39.999,W116.36.23.999"
+        },
+        {
+          "Fix": "BARET",
+          "Location": "N032.46.26.791,W116.40.38.854"
+        },
+        {
+          "Fix": "HNAHH",
+          "Location": "N032.44.23.703,W116.44.58.873"
+        },
+        {
+          "Fix": "LUCKI",
+          "Location": "N032.42.27.001,W116.49.04.995"
+        },
+        {
+          "Fix": "LYNDI",
+          "Location": "N032.41.17.609,W116.52.47.495"
+        },
+        {
+          "Fix": "KSAN",
+          "Location": "N032.44.00.824,W117.11.22.800"
+        }
+      ],
+      "Position": "N033.02.48.255,W116.25.12.350",
+      "Altitude": 13873,
+      "Heading": 196,
+      "Speed": 348,
+      "State": "arrival",
+      "ControllerFrequency": "5E",
+      "TrackingController": "5E",
+      "TrackedByUser": true
+    },
+    "ExecJet seven 26": {
+      "Callsign": "EJA726",
+      "AircraftType": "CL35",
+      "Fixes": {
+        "Genta": "GENTA",
+        "JULIAN": "JLI",
+        "McClellan-Palomar": "KCRQ",
+        "OCEANSIDE": "OCN",
+        "Robin": "ROBNN",
+        "S-con": "ESCON",
+        "Sidru": "CIDRU",
+        "Wunub": "WUNUB",
+        "Zanig": "ZANIG",
+        "homely": "HOMLY",
+        "recco": "RECCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24": "I4",
+        "RNAV Y Runway 24": "RY4",
+        "RNAV Z Runway 24": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two four": "24",
+        "visual runway two four": "24",
+        "visual two four": "24"
+      },
+      "ApproachFixes": {
+        "I4": {
+          "Genta": "GENTA",
+          "JULIAN": "JLI",
+          "OCEANSIDE": "OCN",
+          "S-con": "ESCON",
+          "Sidru": "CIDRU",
+          "Wunub": "WUNUB",
+          "Zanig": "ZANIG",
+          "homely": "HOMLY",
+          "recco": "RECCO"
+        },
+        "RY4": {
+          "Dunby": "DUNBY",
+          "Gicep": "GICEP",
+          "Gugec": "GUGEC",
+          "JULIAN": "JLI",
+          "Jabal": "JABAL",
+          "Kanec": "KANEC",
+          "OCEANSIDE": "OCN",
+          "THERMAL": "TRM",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Zasog": "ZASOG",
+          "Zee Jay": "ZZJAY",
+          "Zuxax": "ZUXAX"
+        },
+        "RZ4": {
+          "Alipe": "ALIPE",
+          "Carca": "CARCA",
+          "Cogid": "COGID",
+          "Gates": "GAETS",
+          "Give": "EGIVE",
+          "Icuga": "ICUGA",
+          "JULIAN": "JLI",
+          "Jubim": "JUBIM",
+          "Palsy": "PALCI",
+          "Pass-if": "PACIF",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Vivof": "VIVOF",
+          "Zasog": "ZASOG",
+          "Zavan": "ZAVAN",
+          "wagav": "WAGAV"
+        }
+      },
+      "AssignedApproach": "ILS Runway 24",
+      "DepartureAirport": "KSLC",
+      "Route": [
+        "ROBNN",
+        "OCN",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ROBNN",
+          "Location": "N033.12.12.527,W117.06.12.573"
+        },
+        {
+          "Fix": "OCN",
+          "Location": "N033.14.26.285,W117.25.03.781"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "JLI",
+            "Location": "N033.08.25.659,W116.35.09.375",
+            "IAF": true
+          },
+          {
+            "Fix": "GENTA",
+            "Location": "N033.09.04.990,W116.52.10.334"
+          },
+          {
+            "Fix": "RECCO",
+            "Location": "N033.09.15.413,W116.56.51.639"
+          },
+          {
+            "Fix": "ZANIG",
+            "Location": "N033.09.25.823,W117.01.37.256"
+          },
+          {
+            "Fix": "ESCON",
+            "Location": "N033.09.33.527,W117.05.11.489",
+            "IF": true
+          },
+          {
+            "Fix": "WUNUB",
+            "Location": "N033.09.06.665,W117.08.00.130"
+          },
+          {
+            "Fix": "CIDRU",
+            "Location": "N033.08.50.104,W117.09.43.456",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "OCN",
+            "Location": "N033.14.26.285,W117.25.03.781"
+          },
+          {
+            "Fix": "HOMLY",
+            "Location": "N033.11.58.780,W117.04.17.684",
+            "IAF": true
+          },
+          {
+            "Fix": "ESCON",
+            "Location": "N033.09.33.527,W117.05.11.489",
+            "IF": true
+          },
+          {
+            "Fix": "WUNUB",
+            "Location": "N033.09.06.665,W117.08.00.130"
+          },
+          {
+            "Fix": "CIDRU",
+            "Location": "N033.08.50.104,W117.09.43.456",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.16.44.878,W117.05.39.669",
+      "Altitude": 4646,
+      "Heading": 151,
+      "Speed": 168,
+      "AssignedHeading": 151,
+      "State": "arrival",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5D",
+      "TrackedByUser": true
+    },
+    "Southwest 18 zero niner": {
+      "Callsign": "SWA1809",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Comics": "COMIX",
+        "Flash": "FLSHH",
+        "Klo-min": "KLOMN",
+        "Lantern": "LNTRN",
+        "Naddo": "NADDO",
+        "San Diego": "KSAN",
+        "X-mans": "XMANS"
+      },
+      "CandidateApproaches": {
+        "Localizer Runway 27": "L27",
+        "RNAV M Runway 27": "RM7",
+        "RNAV Y Runway 27": "RY7",
+        "RNAV Z Runway 27": "RZ7"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "L27": {
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sijhi": "CIJHI",
+          "Vai-Da": "VYDDA",
+          "reebo": "REEBO"
+        },
+        "RM7": {
+          "A Jade": "AJADE",
+          "Carsner": "CRSNR",
+          "Catdog": "CATDG",
+          "Klo-min": "KLOMN",
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sayae": "SAYAE",
+          "Sijhi": "CIJHI",
+          "Taco": "TOKOE",
+          "Vai-Da": "VYDDA"
+        },
+        "RY7": {
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sijhi": "CIJHI",
+          "Vai-Da": "VYDDA",
+          "reebo": "REEBO"
+        },
+        "RZ7": {
+          "A Jade": "AJADE",
+          "Carsner": "CRSNR",
+          "Catdog": "CATDG",
+          "Klo-min": "KLOMN",
+          "Lindy": "LYNDI",
+          "Okain": "OKAIN",
+          "Sayae": "SAYAE",
+          "Sijhi": "CIJHI",
+          "Taco": "TOKOE",
+          "Vai-Da": "VYDDA"
+        }
+      },
+      "DepartureAirport": "KSJC",
+      "STAR": "COMIX2",
+      "Route": [
+        "COMIX",
+        "FLSHH",
+        "LNTRN",
+        "XMANS",
+        "KLOMN",
+        "NADDO",
+        "KSAN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COMIX",
+          "Location": "N033.08.14.783,W117.29.01.635"
+        },
+        {
+          "Fix": "FLSHH",
+          "Location": "N033.03.02.002,W117.24.41.011"
+        },
+        {
+          "Fix": "LNTRN",
+          "Location": "N032.55.06.005,W117.18.02.015"
+        },
+        {
+          "Fix": "XMANS",
+          "Location": "N032.48.42.473,W117.12.43.302"
+        },
+        {
+          "Fix": "KLOMN",
+          "Location": "N032.46.43.944,W117.03.51.838"
+        },
+        {
+          "Fix": "NADDO",
+          "Location": "N032.45.02.499,W116.59.31.463"
+        },
+        {
+          "Fix": "KSAN",
+          "Location": "N032.44.00.824,W117.11.22.800"
+        }
+      ],
+      "Position": "N033.10.40.090,W117.31.34.482",
+      "Altitude": 16003,
+      "Heading": 132,
+      "Speed": 362,
+      "State": "arrival",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N",
+      "TrackedByUser": true
+    },
+    "Southwest 32 71": {
+      "Callsign": "SWA3271",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Chicken": "CHKNN",
+        "Gwyn": "GYWNN",
+        "Hofmann": "HFMNN",
+        "Kernel": "KERNL",
+        "Lando": "LANDO",
+        "Padres": "PADRZ",
+        "Riddle": "RIDDL",
+        "SHAFTER": "EHF",
+        "San Diego": "KSAN",
+        "Winfield": "WNFLD"
+      },
+      "DepartureAirport": "KSAN",
+      "SID": "PADRZ2",
+      "Route": [
+        "WNFLD",
+        "KERNL",
+        "GYWNN",
+        "PADRZ",
+        "HFMNN",
+        "CHKNN",
+        "RIDDL",
+        "LANDO",
+        "EHF",
+        "NURAY",
+        "KSMF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WNFLD",
+          "Location": "N032.47.52.828,W117.18.57.496"
+        },
+        {
+          "Fix": "KERNL",
+          "Location": "N032.55.46.806,W117.31.13.114"
+        },
+        {
+          "Fix": "GYWNN",
+          "Location": "N033.03.48.433,W117.43.45.238"
+        },
+        {
+          "Fix": "PADRZ",
+          "Location": "N033.11.38.002,W117.51.43.005"
+        },
+        {
+          "Fix": "HFMNN",
+          "Location": "N033.34.33.133,W118.14.10.094"
+        },
+        {
+          "Fix": "CHKNN",
+          "Location": "N033.45.30.184,W118.20.12.286"
+        },
+        {
+          "Fix": "RIDDL",
+          "Location": "N034.00.07.305,W118.27.35.282"
+        },
+        {
+          "Fix": "LANDO",
+          "Location": "N035.00.44.741,W118.36.58.936"
+        },
+        {
+          "Fix": "EHF",
+          "Location": "N035.29.04.395,W119.05.50.271"
+        },
+        {
+          "Fix": "NURAY",
+          "Location": "N036.35.44.750,W119.42.05.262"
+        },
+        {
+          "Fix": "KSMF",
+          "Location": "N038.41.43.605,W121.35.26.815"
+        }
+      ],
+      "Position": "N032.47.33.506,W117.18.21.763",
+      "Altitude": 4399,
+      "Heading": 289,
+      "Speed": 228,
+      "State": "departure",
+      "ControllerFrequency": "5W",
+      "TrackingController": "5W",
+      "TrackedByUser": true
+    },
+    "Southwest six 82": {
+      "Callsign": "SWA682",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Anchorman": "ANRMN",
+        "BARD": "BZA",
+        "Blues": "BLUZE",
+        "GILA BEND": "GBN",
+        "Goose": "GUUSE",
+        "Hogs": "HOGGZ",
+        "IMPERIAL": "IPL",
+        "Jorge": "JORRJ",
+        "Judith": "JUDTH",
+        "Mohawk": "MOHAK",
+        "San Diego": "KSAN",
+        "Zoo": "ZZOOO",
+        "grider": "GRIDR"
+      },
+      "DepartureAirport": "KSAN",
+      "SID": "ZZOOO4",
+      "Route": [
+        "ZZOOO",
+        "ANRMN",
+        "JORRJ",
+        "GRIDR",
+        "GUUSE",
+        "BLUZE",
+        "IPL",
+        "BZA",
+        "HOGGZ",
+        "MOHAK",
+        "JUDTH",
+        "GBN",
+        "KAUS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ZZOOO",
+          "Location": "N032.37.53.236,W117.14.44.976"
+        },
+        {
+          "Fix": "ANRMN",
+          "Location": "N032.37.07.038,W117.06.16.391"
+        },
+        {
+          "Fix": "JORRJ",
+          "Location": "N032.39.58.617,W116.57.31.300"
+        },
+        {
+          "Fix": "GRIDR",
+          "Location": "N032.40.16.099,W116.45.11.672"
+        },
+        {
+          "Fix": "GUUSE",
+          "Location": "N032.39.56.859,W116.25.30.587"
+        },
+        {
+          "Fix": "BLUZE",
+          "Location": "N032.42.04.520,W116.01.52.252"
+        },
+        {
+          "Fix": "IPL",
+          "Location": "N032.44.55.921,W115.30.30.899"
+        },
+        {
+          "Fix": "BZA",
+          "Location": "N032.46.05.190,W114.36.10.596"
+        },
+        {
+          "Fix": "HOGGZ",
+          "Location": "N032.46.29.497,W114.04.09.114"
+        },
+        {
+          "Fix": "MOHAK",
+          "Location": "N032.46.33.040,W113.58.19.557"
+        },
+        {
+          "Fix": "JUDTH",
+          "Location": "N032.48.59.405,W113.41.18.213"
+        },
+        {
+          "Fix": "GBN",
+          "Location": "N032.57.22.538,W112.40.27.374"
+        },
+        {
+          "Fix": "KAUS",
+          "Location": "N030.11.40.296,W097.40.11.553"
+        }
+      ],
+      "Position": "N032.43.51.623,W117.21.19.687",
+      "Altitude": 6666,
+      "Heading": 159,
+      "Speed": 235,
+      "State": "departure",
+      "ControllerFrequency": "5Z",
+      "TrackingController": "C30"
+    },
+    "cardinal R-G eight six niner": {
+      "Callsign": "N34869/T",
+      "AircraftType": "C77R",
+      "Fixes": {
+        "Bayji": "BAYJY",
+        "Ccb": "CCB",
+        "Dana": "DANAH",
+        "EL TORO": "ELB",
+        "Jogit": "JOGIT",
+        "Kelps": "KELPS",
+        "Montgomery-Gibbs Executive": "KMYF",
+        "OCEANSIDE": "OCN",
+        "POMONA": "POM",
+        "Poxku": "POXKU",
+        "Prado": "PRADO",
+        "Randal": "RNDAL",
+        "Upland-Cable": "KCCB",
+        "Wokro": "WOKRO"
+      },
+      "DepartureAirport": "KMYF",
+      "Route": [
+        "OCN",
+        "KELPS",
+        "DANAH",
+        "ELB",
+        "WOKRO",
+        "JOGIT",
+        "POXKU",
+        "PRADO",
+        "RNDAL",
+        "BAYJY",
+        "POM",
+        "CCB",
+        "KCCB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OCN",
+          "Location": "N033.14.26.285,W117.25.03.781"
+        },
+        {
+          "Fix": "KELPS",
+          "Location": "N033.19.27.118,W117.30.54.190"
+        },
+        {
+          "Fix": "DANAH",
+          "Location": "N033.28.51.623,W117.41.54.166"
+        },
+        {
+          "Fix": "ELB",
+          "Location": "N033.40.33.732,W117.43.51.939"
+        },
+        {
+          "Fix": "WOKRO",
+          "Location": "N033.45.43.148,W117.46.17.563"
+        },
+        {
+          "Fix": "JOGIT",
+          "Location": "N033.46.54.340,W117.46.51.071"
+        },
+        {
+          "Fix": "POXKU",
+          "Location": "N033.51.13.466,W117.46.56.510"
+        },
+        {
+          "Fix": "PRADO",
+          "Location": "N033.55.23.419,W117.47.01.701"
+        },
+        {
+          "Fix": "RNDAL",
+          "Location": "N033.58.29.925,W117.47.05.628"
+        },
+        {
+          "Fix": "BAYJY",
+          "Location": "N034.00.26.463,W117.47.08.100"
+        },
+        {
+          "Fix": "POM",
+          "Location": "N034.04.42.197,W117.47.13.456"
+        },
+        {
+          "Fix": "CCB",
+          "Location": "N034.06.41.783,W117.41.14.615"
+        },
+        {
+          "Fix": "KCCB",
+          "Location": "N034.06.41.783,W117.41.14.615"
+        }
+      ],
+      "Position": "N033.03.51.811,W117.20.55.023",
+      "Altitude": 5932,
+      "Heading": 325,
+      "Speed": 125,
+      "State": "departure",
+      "ControllerFrequency": "5W",
+      "TrackingController": "4Y",
+      "AddressingForm": 1
+    },
+    "cessna one seventy-seven R-G eight six niner": {
+      "Callsign": "N34869/T",
+      "AircraftType": "C77R",
+      "Fixes": {
+        "Bayji": "BAYJY",
+        "Ccb": "CCB",
+        "Dana": "DANAH",
+        "EL TORO": "ELB",
+        "Jogit": "JOGIT",
+        "Kelps": "KELPS",
+        "Montgomery-Gibbs Executive": "KMYF",
+        "OCEANSIDE": "OCN",
+        "POMONA": "POM",
+        "Poxku": "POXKU",
+        "Prado": "PRADO",
+        "Randal": "RNDAL",
+        "Upland-Cable": "KCCB",
+        "Wokro": "WOKRO"
+      },
+      "DepartureAirport": "KMYF",
+      "Route": [
+        "OCN",
+        "KELPS",
+        "DANAH",
+        "ELB",
+        "WOKRO",
+        "JOGIT",
+        "POXKU",
+        "PRADO",
+        "RNDAL",
+        "BAYJY",
+        "POM",
+        "CCB",
+        "KCCB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OCN",
+          "Location": "N033.14.26.285,W117.25.03.781"
+        },
+        {
+          "Fix": "KELPS",
+          "Location": "N033.19.27.118,W117.30.54.190"
+        },
+        {
+          "Fix": "DANAH",
+          "Location": "N033.28.51.623,W117.41.54.166"
+        },
+        {
+          "Fix": "ELB",
+          "Location": "N033.40.33.732,W117.43.51.939"
+        },
+        {
+          "Fix": "WOKRO",
+          "Location": "N033.45.43.148,W117.46.17.563"
+        },
+        {
+          "Fix": "JOGIT",
+          "Location": "N033.46.54.340,W117.46.51.071"
+        },
+        {
+          "Fix": "POXKU",
+          "Location": "N033.51.13.466,W117.46.56.510"
+        },
+        {
+          "Fix": "PRADO",
+          "Location": "N033.55.23.419,W117.47.01.701"
+        },
+        {
+          "Fix": "RNDAL",
+          "Location": "N033.58.29.925,W117.47.05.628"
+        },
+        {
+          "Fix": "BAYJY",
+          "Location": "N034.00.26.463,W117.47.08.100"
+        },
+        {
+          "Fix": "POM",
+          "Location": "N034.04.42.197,W117.47.13.456"
+        },
+        {
+          "Fix": "CCB",
+          "Location": "N034.06.41.783,W117.41.14.615"
+        },
+        {
+          "Fix": "KCCB",
+          "Location": "N034.06.41.783,W117.41.14.615"
+        }
+      ],
+      "Position": "N033.03.51.811,W117.20.55.023",
+      "Altitude": 5932,
+      "Heading": 325,
+      "Speed": 125,
+      "State": "departure",
+      "ControllerFrequency": "5W",
+      "TrackingController": "4Y",
+      "AddressingForm": 1
+    },
+    "gulfstream two eighty one victor pahpah": {
+      "Callsign": "N711VP/T",
+      "AircraftType": "G280",
+      "Fixes": {
+        "Alipe": "ALIPE",
+        "Hollywood Burbank/Bob Hope": "KBUR",
+        "Jubim": "JUBIM",
+        "McClellan-Palomar": "KCRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24": "I4",
+        "RNAV Y Runway 24": "RY4",
+        "RNAV Z Runway 24": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two four": "24",
+        "visual runway two four": "24",
+        "visual two four": "24"
+      },
+      "ApproachFixes": {
+        "I4": {
+          "Genta": "GENTA",
+          "JULIAN": "JLI",
+          "OCEANSIDE": "OCN",
+          "S-con": "ESCON",
+          "Sidru": "CIDRU",
+          "Wunub": "WUNUB",
+          "Zanig": "ZANIG",
+          "homely": "HOMLY",
+          "recco": "RECCO"
+        },
+        "RY4": {
+          "Dunby": "DUNBY",
+          "Gicep": "GICEP",
+          "Gugec": "GUGEC",
+          "JULIAN": "JLI",
+          "Jabal": "JABAL",
+          "Kanec": "KANEC",
+          "OCEANSIDE": "OCN",
+          "THERMAL": "TRM",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Zasog": "ZASOG",
+          "Zee Jay": "ZZJAY",
+          "Zuxax": "ZUXAX"
+        },
+        "RZ4": {
+          "Alipe": "ALIPE",
+          "Carca": "CARCA",
+          "Cogid": "COGID",
+          "Gates": "GAETS",
+          "Give": "EGIVE",
+          "Icuga": "ICUGA",
+          "JULIAN": "JLI",
+          "Jubim": "JUBIM",
+          "Palsy": "PALCI",
+          "Pass-if": "PACIF",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Vivof": "VIVOF",
+          "Zasog": "ZASOG",
+          "Zavan": "ZAVAN",
+          "wagav": "WAGAV"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 24",
+      "DepartureAirport": "KBUR",
+      "STAR": "LEGOZ4",
+      "Route": [
+        "ALIPE",
+        "JUBIM",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ALIPE",
+          "Location": "N033.10.02.256,W117.07.34.174"
+        },
+        {
+          "Fix": "JUBIM",
+          "Location": "N033.08.51.381,W117.09.35.463"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ICUGA",
+            "Location": "N033.04.19.016,W116.57.35.172",
+            "IAF": true
+          },
+          {
+            "Fix": "CARCA",
+            "Location": "N033.08.44.995,W117.03.15.309",
+            "IF": true
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "JLI",
+            "Location": "N033.08.25.659,W116.35.09.375",
+            "IAF": true
+          },
+          {
+            "Fix": "VIVOF",
+            "Location": "N033.08.34.476,W116.49.48.226"
+          },
+          {
+            "Fix": "GAETS",
+            "Location": "N033.08.34.476,W116.54.58.150"
+          },
+          {
+            "Fix": "CARCA",
+            "Location": "N033.08.44.995,W117.03.15.309",
+            "IF": true
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "PACIF",
+            "Location": "N033.17.09.185,W117.44.52.913",
+            "IAF": true
+          },
+          {
+            "Fix": "ZAVAN",
+            "Location": "N033.13.49.701,W117.16.09.625",
+            "IF": true
+          },
+          {
+            "Fix": "PALCI",
+            "Location": "N033.13.54.040,W117.10.11.993"
+          },
+          {
+            "Fix": "EGIVE",
+            "Location": "N033.10.56.927,W117.07.10.224"
+          },
+          {
+            "Fix": "ALIPE",
+            "Location": "N033.10.02.256,W117.07.34.174"
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TANNR",
+            "Location": "N033.28.35.899,W117.09.40.929",
+            "IAF": true
+          },
+          {
+            "Fix": "WAGAV",
+            "Location": "N033.15.53.613,W117.06.13.013",
+            "IF": true
+          },
+          {
+            "Fix": "EGIVE",
+            "Location": "N033.10.56.927,W117.07.10.224"
+          },
+          {
+            "Fix": "ALIPE",
+            "Location": "N033.10.02.256,W117.07.34.174"
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ZASOG",
+            "Location": "N033.18.32.640,W116.36.58.716",
+            "IAF": true
+          },
+          {
+            "Fix": "URIJI",
+            "Location": "N033.14.26.615,W116.47.07.166"
+          },
+          {
+            "Fix": "COGID",
+            "Location": "N033.10.42.851,W116.56.33.484"
+          },
+          {
+            "Fix": "CARCA",
+            "Location": "N033.08.44.995,W117.03.15.309",
+            "IF": true
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.11.07.831,W117.07.08.768",
+      "Altitude": 3323,
+      "Heading": 175,
+      "Speed": 217,
+      "AssignedSpeed": 210,
+      "State": "cleared approach",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5D",
+      "TrackedByUser": true,
+      "AddressingForm": 1
+    },
+    "november seven one one victor pahpah": {
+      "Callsign": "N711VP",
+      "AircraftType": "G280",
+      "Fixes": {
+        "Alipe": "ALIPE",
+        "Hollywood Burbank/Bob Hope": "KBUR",
+        "Jubim": "JUBIM",
+        "McClellan-Palomar": "KCRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24": "I4",
+        "RNAV Y Runway 24": "RY4",
+        "RNAV Z Runway 24": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two four": "24",
+        "visual runway two four": "24",
+        "visual two four": "24"
+      },
+      "ApproachFixes": {
+        "I4": {
+          "Genta": "GENTA",
+          "JULIAN": "JLI",
+          "OCEANSIDE": "OCN",
+          "S-con": "ESCON",
+          "Sidru": "CIDRU",
+          "Wunub": "WUNUB",
+          "Zanig": "ZANIG",
+          "homely": "HOMLY",
+          "recco": "RECCO"
+        },
+        "RY4": {
+          "Dunby": "DUNBY",
+          "Gicep": "GICEP",
+          "Gugec": "GUGEC",
+          "JULIAN": "JLI",
+          "Jabal": "JABAL",
+          "Kanec": "KANEC",
+          "OCEANSIDE": "OCN",
+          "THERMAL": "TRM",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Zasog": "ZASOG",
+          "Zee Jay": "ZZJAY",
+          "Zuxax": "ZUXAX"
+        },
+        "RZ4": {
+          "Alipe": "ALIPE",
+          "Carca": "CARCA",
+          "Cogid": "COGID",
+          "Gates": "GAETS",
+          "Give": "EGIVE",
+          "Icuga": "ICUGA",
+          "JULIAN": "JLI",
+          "Jubim": "JUBIM",
+          "Palsy": "PALCI",
+          "Pass-if": "PACIF",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Vivof": "VIVOF",
+          "Zasog": "ZASOG",
+          "Zavan": "ZAVAN",
+          "wagav": "WAGAV"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 24",
+      "DepartureAirport": "KBUR",
+      "STAR": "LEGOZ4",
+      "Route": [
+        "ALIPE",
+        "JUBIM",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ALIPE",
+          "Location": "N033.10.02.256,W117.07.34.174"
+        },
+        {
+          "Fix": "JUBIM",
+          "Location": "N033.08.51.381,W117.09.35.463"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ICUGA",
+            "Location": "N033.04.19.016,W116.57.35.172",
+            "IAF": true
+          },
+          {
+            "Fix": "CARCA",
+            "Location": "N033.08.44.995,W117.03.15.309",
+            "IF": true
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "JLI",
+            "Location": "N033.08.25.659,W116.35.09.375",
+            "IAF": true
+          },
+          {
+            "Fix": "VIVOF",
+            "Location": "N033.08.34.476,W116.49.48.226"
+          },
+          {
+            "Fix": "GAETS",
+            "Location": "N033.08.34.476,W116.54.58.150"
+          },
+          {
+            "Fix": "CARCA",
+            "Location": "N033.08.44.995,W117.03.15.309",
+            "IF": true
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "PACIF",
+            "Location": "N033.17.09.185,W117.44.52.913",
+            "IAF": true
+          },
+          {
+            "Fix": "ZAVAN",
+            "Location": "N033.13.49.701,W117.16.09.625",
+            "IF": true
+          },
+          {
+            "Fix": "PALCI",
+            "Location": "N033.13.54.040,W117.10.11.993"
+          },
+          {
+            "Fix": "EGIVE",
+            "Location": "N033.10.56.927,W117.07.10.224"
+          },
+          {
+            "Fix": "ALIPE",
+            "Location": "N033.10.02.256,W117.07.34.174"
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TANNR",
+            "Location": "N033.28.35.899,W117.09.40.929",
+            "IAF": true
+          },
+          {
+            "Fix": "WAGAV",
+            "Location": "N033.15.53.613,W117.06.13.013",
+            "IF": true
+          },
+          {
+            "Fix": "EGIVE",
+            "Location": "N033.10.56.927,W117.07.10.224"
+          },
+          {
+            "Fix": "ALIPE",
+            "Location": "N033.10.02.256,W117.07.34.174"
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ZASOG",
+            "Location": "N033.18.32.640,W116.36.58.716",
+            "IAF": true
+          },
+          {
+            "Fix": "URIJI",
+            "Location": "N033.14.26.615,W116.47.07.166"
+          },
+          {
+            "Fix": "COGID",
+            "Location": "N033.10.42.851,W116.56.33.484"
+          },
+          {
+            "Fix": "CARCA",
+            "Location": "N033.08.44.995,W117.03.15.309",
+            "IF": true
+          },
+          {
+            "Fix": "JUBIM",
+            "Location": "N033.08.51.381,W117.09.35.463",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.11.07.831,W117.07.08.768",
+      "Altitude": 3323,
+      "Heading": 175,
+      "Speed": 217,
+      "AssignedSpeed": 210,
+      "State": "cleared approach",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5D",
+      "TrackedByUser": true
+    },
+    "november three four eight five": {
+      "Callsign": "N3485",
+      "Fixes": {
+        "Catalina": "KAVX",
+        "Ramona": "KRNM"
+      },
+      "DepartureAirport": "KRNM",
+      "Position": "N033.15.00.851,W117.40.09.686",
+      "Altitude": 4500,
+      "Heading": 250,
+      "Speed": 116,
+      "State": "vfr flight following",
+      "ControllerFrequency": "5W"
+    },
+    "november three four eight six niner": {
+      "Callsign": "N34869",
+      "AircraftType": "C77R",
+      "Fixes": {
+        "Bayji": "BAYJY",
+        "Ccb": "CCB",
+        "Dana": "DANAH",
+        "EL TORO": "ELB",
+        "Jogit": "JOGIT",
+        "Kelps": "KELPS",
+        "Montgomery-Gibbs Executive": "KMYF",
+        "OCEANSIDE": "OCN",
+        "POMONA": "POM",
+        "Poxku": "POXKU",
+        "Prado": "PRADO",
+        "Randal": "RNDAL",
+        "Upland-Cable": "KCCB",
+        "Wokro": "WOKRO"
+      },
+      "DepartureAirport": "KMYF",
+      "Route": [
+        "OCN",
+        "KELPS",
+        "DANAH",
+        "ELB",
+        "WOKRO",
+        "JOGIT",
+        "POXKU",
+        "PRADO",
+        "RNDAL",
+        "BAYJY",
+        "POM",
+        "CCB",
+        "KCCB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OCN",
+          "Location": "N033.14.26.285,W117.25.03.781"
+        },
+        {
+          "Fix": "KELPS",
+          "Location": "N033.19.27.118,W117.30.54.190"
+        },
+        {
+          "Fix": "DANAH",
+          "Location": "N033.28.51.623,W117.41.54.166"
+        },
+        {
+          "Fix": "ELB",
+          "Location": "N033.40.33.732,W117.43.51.939"
+        },
+        {
+          "Fix": "WOKRO",
+          "Location": "N033.45.43.148,W117.46.17.563"
+        },
+        {
+          "Fix": "JOGIT",
+          "Location": "N033.46.54.340,W117.46.51.071"
+        },
+        {
+          "Fix": "POXKU",
+          "Location": "N033.51.13.466,W117.46.56.510"
+        },
+        {
+          "Fix": "PRADO",
+          "Location": "N033.55.23.419,W117.47.01.701"
+        },
+        {
+          "Fix": "RNDAL",
+          "Location": "N033.58.29.925,W117.47.05.628"
+        },
+        {
+          "Fix": "BAYJY",
+          "Location": "N034.00.26.463,W117.47.08.100"
+        },
+        {
+          "Fix": "POM",
+          "Location": "N034.04.42.197,W117.47.13.456"
+        },
+        {
+          "Fix": "CCB",
+          "Location": "N034.06.41.783,W117.41.14.615"
+        },
+        {
+          "Fix": "KCCB",
+          "Location": "N034.06.41.783,W117.41.14.615"
+        }
+      ],
+      "Position": "N033.03.51.811,W117.20.55.023",
+      "Altitude": 5932,
+      "Heading": 325,
+      "Speed": 125,
+      "State": "departure",
+      "ControllerFrequency": "5W",
+      "TrackingController": "4Y"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"execjet seven twenty six turn five degrees left descend and maintain three thousand six hundred\"",
+    "[local-stt] tokens: [execjet seven twenty six turn five degrees left descend and maintain three thousand six hundred]",
+    "[local-stt]   [4,8) \"[turn] {degrees} degrees|degree [to] [the] left\" -\u003e [T5L] (evidence 11.05)",
+    "[local-stt]   [8,15) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D36] (evidence 22.10)",
+    "[local-stt] callsign EJA726 [0,4): evidence 14.70 (name 1.00, ident 1.00), instructions 29.15 [T5L D36]",
+    "[local-stt] === DecodeTranscript END: \"EJA726 T5L D36\" (time=30.5989ms) ==="
+  ],
+  "report": "2026-12-05/151532.934-1920"
+}

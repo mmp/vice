@@ -1,0 +1,190 @@
+{
+  "time": "2026-12-01T07:53:30.749835869Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ZPDJ5RI34XM3I2OF2T5FCYXPC7",
+  "transcript": "november two two three alfa quebec socal approach descend and maintain seven thousand three hundred",
+  "retry_transcript": "november two two three alfa quebec sierra approach descend maintain seven thousand three hundred",
+  "whisper_duration_ms": 691.79,
+  "audio_duration_ms": 4680,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 Laptop GPU (7948MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N333AQ",
+  "command": "D73",
+  "stt_aircraft": {
+    "American 33 hundred": {
+      "Callsign": "AAL3300",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "JULIAN": "JLI",
+        "Meat Ball": "MTBAL",
+        "N She": "NSHEE",
+        "San Diego": "KSAN"
+      },
+      "DepartureAirport": "KSAN",
+      "SID": "SAYOW2",
+      "Route": [
+        "JLI",
+        "NSHEE",
+        "MTBAL",
+        "LANCY",
+        "DRK",
+        "KMIA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JLI",
+          "Location": "N033.08.25.659,W116.35.09.375"
+        },
+        {
+          "Fix": "NSHEE",
+          "Location": "N033.23.57.712,W116.22.59.196"
+        },
+        {
+          "Fix": "MTBAL",
+          "Location": "N033.36.11.928,W116.02.32.297"
+        },
+        {
+          "Fix": "LANCY",
+          "Location": "N034.16.03.404,W114.05.31.347"
+        },
+        {
+          "Fix": "DRK",
+          "Location": "N034.42.09.190,W112.28.49.220"
+        },
+        {
+          "Fix": "KMIA",
+          "Location": "N025.47.43.298,W080.17.24.415"
+        }
+      ],
+      "Position": "N032.52.39.049,W116.49.18.013",
+      "Altitude": 13104,
+      "Heading": 26,
+      "Speed": 358,
+      "State": "departure",
+      "ControllerFrequency": "5E",
+      "TrackingController": "C09"
+    },
+    "United 10 71": {
+      "Callsign": "UAL1071",
+      "AircraftType": "B739",
+      "Fixes": {
+        "JULIAN": "JLI",
+        "League": "LEGUE",
+        "Meat Ball": "MTBAL",
+        "N She": "NSHEE",
+        "San Diego": "KSAN"
+      },
+      "DepartureAirport": "KSAN",
+      "SID": "SAYOW2",
+      "Route": [
+        "LEGUE",
+        "JLI",
+        "NSHEE",
+        "MTBAL",
+        "EED",
+        "KIAD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LEGUE",
+          "Location": "N032.51.50.998,W116.50.00.997"
+        },
+        {
+          "Fix": "JLI",
+          "Location": "N033.08.25.659,W116.35.09.375"
+        },
+        {
+          "Fix": "NSHEE",
+          "Location": "N033.23.57.712,W116.22.59.196"
+        },
+        {
+          "Fix": "MTBAL",
+          "Location": "N033.36.11.928,W116.02.32.297"
+        },
+        {
+          "Fix": "EED",
+          "Location": "N034.45.57.623,W114.28.26.781"
+        },
+        {
+          "Fix": "KIAD",
+          "Location": "N038.56.50.842,W077.27.35.722"
+        }
+      ],
+      "Position": "N032.43.00.441,W116.57.21.796",
+      "Altitude": 7669,
+      "Heading": 24,
+      "Speed": 282,
+      "State": "departure",
+      "ControllerFrequency": "5E",
+      "TrackingController": "C09"
+    },
+    "november three three three alpha kebeck": {
+      "Callsign": "N333AQ",
+      "AircraftType": "S22T",
+      "Fixes": {
+        "McClellan-Palomar": "KCRQ",
+        "S-con": "ESCON"
+      },
+      "CandidateApproaches": {
+        "RNAV Z Runway 6": "RZ6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "RZ6": {
+          "Degle": "DEGLE",
+          "Flee": "FLEEE",
+          "Holvi": "HOLVI",
+          "JULIAN": "JLI",
+          "Pasmy": "PASME",
+          "Pass-if": "PACIF",
+          "Robin": "ROBNN",
+          "Tanner": "TANNR",
+          "Trip": "TRRIP",
+          "Yagzy": "YAGZY",
+          "Zasog": "ZASOG",
+          "swag": "SWWAG"
+        }
+      },
+      "DepartureAirport": "KSEZ",
+      "Route": [
+        "ESCON",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ESCON",
+          "Location": "N033.09.33.527,W117.05.11.489"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "Position": "N033.24.07.846,W116.36.22.818",
+      "Altitude": 9467,
+      "Heading": 225,
+      "Speed": 196,
+      "State": "arrival",
+      "ControllerFrequency": "5M",
+      "TrackingController": "5M"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Denver Three Three Alpha Quebec SoCal Approach stand and maintain seven thousand three hundred\"",
+    "[local-stt] tokens: [denver three three alpha quebec socal approach stand and maintain seven thousand three hundred]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [9,14) \"maintain [at] {altitude}\" -\u003e [A73] (evidence 16.70)",
+    "[local-stt] callsign N333AQ [1,5): evidence 5.68 (name 0.00, ident 0.70), instructions 16.80 [A73]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [9,14) \"maintain [at] {altitude}\" -\u003e [A73] (evidence 16.70)",
+    "[local-stt] callsign N333AQ [1,4): evidence 3.30 (name 0.00, ident 0.67), instructions 16.80 [A73]",
+    "[local-stt] === DecodeTranscript END: \"N333AQ A73\" (time=23.8881ms) ==="
+  ],
+  "report": "2026-12-01/075330.749-6590"
+}

@@ -1,0 +1,221 @@
+{
+  "time": "2026-11-22T02:27:00.142511106Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "HAEZZDAMFRT5MCK6CSECIX3EZL",
+  "transcript": "aircraft with you information delta non currently altimeter three zero zero one",
+  "retry_transcript": "National Aircraft with you information delta now currently altimeter three zero zero one",
+  "whisper_duration_ms": 253.3,
+  "audio_duration_ms": 3912,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "Frontier Flight 39 33": {
+      "Callsign": "FFT3933",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "BOISE": "BOI",
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Renol": "RENOL",
+        "Sala": "SALLA",
+        "Sitsy": "SITSE"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "KOURT4",
+      "Route": [
+        "KBOI"
+      ],
+      "Altitude": 8000,
+      "Heading": 277,
+      "Speed": 214,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Southwest 34 13": {
+      "Callsign": "SWA3413",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Apise": "APISE",
+        "BOISE": "BOI",
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Renol": "RENOL",
+        "Sala": "SALLA",
+        "Sitsy": "SITSE",
+        "Swan": "SWAAN"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "SADYL4",
+      "Route": [
+        "SWAAN",
+        "APISE",
+        "KBOI"
+      ],
+      "Altitude": 12829,
+      "Heading": 352,
+      "Speed": 312,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Attention aircraft boys the information delta now current the altimeter three zero zero one\"",
+    "[local-stt] tokens: [attention aircraft boys the information delta now current the altimeter three zero zero one]",
+    "[local-stt] === DecodeTranscript END: \"\" (time=516.2µs) ==="
+  ],
+  "report": "2026-11-22/022700.142-1927"
+}

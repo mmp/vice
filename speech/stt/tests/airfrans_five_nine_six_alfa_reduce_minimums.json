@@ -1,0 +1,718 @@
+{
+  "time": "2026-12-06T00:56:48.698866254Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "MFR4NPA27MJQ4O353TMKTV4F2T",
+  "transcript": "airfrans five nine six alfa reduce minimums",
+  "whisper_duration_ms": 79.106,
+  "audio_duration_ms": 3400,
+  "processor": "GPU: NVIDIA GeForce RTX 4060 (7956MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "AFR596A",
+  "command": "SMIN",
+  "stt_aircraft": {
+    "Air France five 96 alpha heavy": {
+      "Callsign": "AFR596A",
+      "AircraftType": "B77W",
+      "Fixes": {
+        "Domse": "DOMSE",
+        "Larky": "LARKY",
+        "Lefy": "LEFFY",
+        "Loot": "LOOOT",
+        "Threat": "THRET",
+        "Tooper": "TOOPR",
+        "Washington Dulles": "KIAD",
+        "forkle": "FORKL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19C": "I9C",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Y Runway 19C": "R9C",
+        "RNAV Y Runway 19L": "R9L",
+        "RNAV Y Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner center": "19C",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner center": "19C",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner center": "19C",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9C": {
+          "Bulger": "BULGR",
+          "Chadman": "CHDMN",
+          "Clarz": "CLARZ",
+          "Covul": "COVUL",
+          "Cower": "COWRR",
+          "Crackle": "CRAKL",
+          "Cutz": "CUTZZ",
+          "Dubbv": "DUBBV",
+          "Femko": "FEMKO",
+          "Hugs": "HUGGZ",
+          "Logow": "LOGOW",
+          "Noggle": "NOGGL",
+          "Nux": "NOOXX",
+          "Pat Way": "PATWY",
+          "carlet": "CRLET"
+        },
+        "I9L": {
+          "Domse": "DOMSE",
+          "Dubbv": "DUBBV",
+          "Host": "HOSTT",
+          "Hugs": "HUGGZ",
+          "Larky": "LARKY",
+          "Lefy": "LEFFY",
+          "Lemiu": "LEMIU",
+          "Logow": "LOGOW",
+          "Loot": "LOOOT",
+          "Noggle": "NOGGL",
+          "Pat Way": "PATWY",
+          "Threat": "THRET",
+          "Tooper": "TOOPR",
+          "forkle": "FORKL"
+        },
+        "I9R": {
+          "Dubbv": "DUBBV",
+          "Hugs": "HUGGZ",
+          "Mulky": "MULKY",
+          "Noggle": "NOGGL",
+          "Raggy": "RAGGY",
+          "Raise": "RAYZE",
+          "Randon": "RNDON",
+          "Reece": "RIECE",
+          "Rubens": "RUBNZ",
+          "reckon": "REKKN",
+          "rowan": "ROWYN"
+        },
+        "R9C": {
+          "Bulger": "BULGR",
+          "Chadman": "CHDMN",
+          "Clarz": "CLARZ",
+          "Covul": "COVUL",
+          "Cower": "COWRR",
+          "Crackle": "CRAKL",
+          "Cutz": "CUTZZ",
+          "Dubbv": "DUBBV",
+          "Femko": "FEMKO",
+          "Hugs": "HUGGZ",
+          "Logow": "LOGOW",
+          "Noggle": "NOGGL",
+          "Nux": "NOOXX",
+          "Pat Way": "PATWY",
+          "carlet": "CRLET"
+        },
+        "R9L": {
+          "Domse": "DOMSE",
+          "Dubbv": "DUBBV",
+          "Host": "HOSTT",
+          "Hugs": "HUGGZ",
+          "Larky": "LARKY",
+          "Lefy": "LEFFY",
+          "Lemiu": "LEMIU",
+          "Logow": "LOGOW",
+          "Loot": "LOOOT",
+          "Noggle": "NOGGL",
+          "Pat Way": "PATWY",
+          "Threat": "THRET",
+          "Tooper": "TOOPR",
+          "forkle": "FORKL"
+        },
+        "R9R": {
+          "Dubbv": "DUBBV",
+          "Hugs": "HUGGZ",
+          "Mulky": "MULKY",
+          "Noggle": "NOGGL",
+          "Raggy": "RAGGY",
+          "Raise": "RAYZE",
+          "Randon": "RNDON",
+          "Reece": "RIECE",
+          "Rubens": "RUBNZ",
+          "reckon": "REKKN",
+          "rowan": "ROWYN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "DepartureAirport": "LFPG",
+      "STAR": "HYPER1",
+      "Route": [
+        "LARKY",
+        "FORKL",
+        "THRET",
+        "TOOPR",
+        "LEFFY",
+        "LOOOT",
+        "DOMSE",
+        "KIAD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LARKY",
+          "Location": "N039.19.37.143,W077.25.49.429"
+        },
+        {
+          "Fix": "FORKL",
+          "Location": "N039.16.25.075,W077.25.52.340"
+        },
+        {
+          "Fix": "THRET",
+          "Location": "N039.12.57.873,W077.25.55.361"
+        },
+        {
+          "Fix": "TOOPR",
+          "Location": "N039.09.54.319,W077.25.58.190"
+        },
+        {
+          "Fix": "LEFFY",
+          "Location": "N039.06.37.210,W077.26.01.184"
+        },
+        {
+          "Fix": "LOOOT",
+          "Location": "N039.03.25.073,W077.26.04.041"
+        },
+        {
+          "Fix": "DOMSE",
+          "Location": "N039.00.56.373,W077.26.06.265"
+        },
+        {
+          "Fix": "KIAD",
+          "Location": "N038.56.50.842,W077.27.35.722"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DUBBV",
+            "Location": "N039.14.37.519,W077.41.53.479",
+            "IAF": true
+          },
+          {
+            "Fix": "HUGGZ",
+            "Location": "N039.14.28.414,W077.36.05.872"
+          },
+          {
+            "Fix": "NOGGL",
+            "Location": "N039.13.56.965,W077.31.38.382"
+          },
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190"
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FORKL",
+            "Location": "N039.16.25.075,W077.25.52.340",
+            "IAF": true
+          },
+          {
+            "Fix": "THRET",
+            "Location": "N039.12.57.873,W077.25.55.361"
+          },
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190"
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LEMIU",
+            "Location": "N039.23.21.141,W077.25.45.996",
+            "IAF": true
+          },
+          {
+            "Fix": "LARKY",
+            "Location": "N039.19.37.143,W077.25.49.429"
+          },
+          {
+            "Fix": "FORKL",
+            "Location": "N039.16.25.075,W077.25.52.340"
+          },
+          {
+            "Fix": "THRET",
+            "Location": "N039.12.57.873,W077.25.55.361"
+          },
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190"
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LOGOW",
+            "Location": "N039.18.14.581,W077.42.29.432",
+            "IAF": true
+          },
+          {
+            "Fix": "PATWY",
+            "Location": "N039.18.53.610,W077.32.25.294"
+          },
+          {
+            "Fix": "HOSTT",
+            "Location": "N039.19.03.786,W077.27.41.874"
+          },
+          {
+            "Fix": "FORKL",
+            "Location": "N039.16.25.075,W077.25.52.340"
+          },
+          {
+            "Fix": "THRET",
+            "Location": "N039.12.57.873,W077.25.55.361"
+          },
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190"
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190",
+            "IAF": true
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.22.40.615,W077.25.47.204",
+      "Altitude": 7000,
+      "Heading": 193,
+      "Speed": 227,
+      "AssignedSpeed": 230,
+      "State": "cleared approach",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    },
+    "Speedbird six 16 uniform heavy": {
+      "Callsign": "BAW616U",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "A35K",
+      "Fixes": {
+        "Domse": "DOMSE",
+        "Lefy": "LEFFY",
+        "Loot": "LOOOT",
+        "Threat": "THRET",
+        "Tooper": "TOOPR",
+        "Washington Dulles": "KIAD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19C": "I9C",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Y Runway 19C": "R9C",
+        "RNAV Y Runway 19L": "R9L",
+        "RNAV Y Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner center": "19C",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner center": "19C",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner center": "19C",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9C": {
+          "Bulger": "BULGR",
+          "Chadman": "CHDMN",
+          "Clarz": "CLARZ",
+          "Covul": "COVUL",
+          "Cower": "COWRR",
+          "Crackle": "CRAKL",
+          "Cutz": "CUTZZ",
+          "Dubbv": "DUBBV",
+          "Femko": "FEMKO",
+          "Hugs": "HUGGZ",
+          "Logow": "LOGOW",
+          "Noggle": "NOGGL",
+          "Nux": "NOOXX",
+          "Pat Way": "PATWY",
+          "carlet": "CRLET"
+        },
+        "I9L": {
+          "Domse": "DOMSE",
+          "Dubbv": "DUBBV",
+          "Host": "HOSTT",
+          "Hugs": "HUGGZ",
+          "Larky": "LARKY",
+          "Lefy": "LEFFY",
+          "Lemiu": "LEMIU",
+          "Logow": "LOGOW",
+          "Loot": "LOOOT",
+          "Noggle": "NOGGL",
+          "Pat Way": "PATWY",
+          "Threat": "THRET",
+          "Tooper": "TOOPR",
+          "forkle": "FORKL"
+        },
+        "I9R": {
+          "Dubbv": "DUBBV",
+          "Hugs": "HUGGZ",
+          "Mulky": "MULKY",
+          "Noggle": "NOGGL",
+          "Raggy": "RAGGY",
+          "Raise": "RAYZE",
+          "Randon": "RNDON",
+          "Reece": "RIECE",
+          "Rubens": "RUBNZ",
+          "reckon": "REKKN",
+          "rowan": "ROWYN"
+        },
+        "R9C": {
+          "Bulger": "BULGR",
+          "Chadman": "CHDMN",
+          "Clarz": "CLARZ",
+          "Covul": "COVUL",
+          "Cower": "COWRR",
+          "Crackle": "CRAKL",
+          "Cutz": "CUTZZ",
+          "Dubbv": "DUBBV",
+          "Femko": "FEMKO",
+          "Hugs": "HUGGZ",
+          "Logow": "LOGOW",
+          "Noggle": "NOGGL",
+          "Nux": "NOOXX",
+          "Pat Way": "PATWY",
+          "carlet": "CRLET"
+        },
+        "R9L": {
+          "Domse": "DOMSE",
+          "Dubbv": "DUBBV",
+          "Host": "HOSTT",
+          "Hugs": "HUGGZ",
+          "Larky": "LARKY",
+          "Lefy": "LEFFY",
+          "Lemiu": "LEMIU",
+          "Logow": "LOGOW",
+          "Loot": "LOOOT",
+          "Noggle": "NOGGL",
+          "Pat Way": "PATWY",
+          "Threat": "THRET",
+          "Tooper": "TOOPR",
+          "forkle": "FORKL"
+        },
+        "R9R": {
+          "Dubbv": "DUBBV",
+          "Hugs": "HUGGZ",
+          "Mulky": "MULKY",
+          "Noggle": "NOGGL",
+          "Raggy": "RAGGY",
+          "Raise": "RAYZE",
+          "Randon": "RNDON",
+          "Reece": "RIECE",
+          "Rubens": "RUBNZ",
+          "reckon": "REKKN",
+          "rowan": "ROWYN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "DepartureAirport": "EGLL",
+      "STAR": "HYPER1",
+      "Route": [
+        "THRET",
+        "TOOPR",
+        "LEFFY",
+        "LOOOT",
+        "DOMSE",
+        "KIAD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "THRET",
+          "Location": "N039.12.57.873,W077.25.55.361"
+        },
+        {
+          "Fix": "TOOPR",
+          "Location": "N039.09.54.319,W077.25.58.190"
+        },
+        {
+          "Fix": "LEFFY",
+          "Location": "N039.06.37.210,W077.26.01.184"
+        },
+        {
+          "Fix": "LOOOT",
+          "Location": "N039.03.25.073,W077.26.04.041"
+        },
+        {
+          "Fix": "DOMSE",
+          "Location": "N039.00.56.373,W077.26.06.265"
+        },
+        {
+          "Fix": "KIAD",
+          "Location": "N038.56.50.842,W077.27.35.722"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DUBBV",
+            "Location": "N039.14.37.519,W077.41.53.479",
+            "IAF": true
+          },
+          {
+            "Fix": "HUGGZ",
+            "Location": "N039.14.28.414,W077.36.05.872"
+          },
+          {
+            "Fix": "NOGGL",
+            "Location": "N039.13.56.965,W077.31.38.382"
+          },
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190"
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FORKL",
+            "Location": "N039.16.25.075,W077.25.52.340",
+            "IAF": true
+          },
+          {
+            "Fix": "THRET",
+            "Location": "N039.12.57.873,W077.25.55.361"
+          },
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190"
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LEMIU",
+            "Location": "N039.23.21.141,W077.25.45.996",
+            "IAF": true
+          },
+          {
+            "Fix": "LARKY",
+            "Location": "N039.19.37.143,W077.25.49.429"
+          },
+          {
+            "Fix": "FORKL",
+            "Location": "N039.16.25.075,W077.25.52.340"
+          },
+          {
+            "Fix": "THRET",
+            "Location": "N039.12.57.873,W077.25.55.361"
+          },
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190"
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LOGOW",
+            "Location": "N039.18.14.581,W077.42.29.432",
+            "IAF": true
+          },
+          {
+            "Fix": "PATWY",
+            "Location": "N039.18.53.610,W077.32.25.294"
+          },
+          {
+            "Fix": "HOSTT",
+            "Location": "N039.19.03.786,W077.27.41.874"
+          },
+          {
+            "Fix": "FORKL",
+            "Location": "N039.16.25.075,W077.25.52.340"
+          },
+          {
+            "Fix": "THRET",
+            "Location": "N039.12.57.873,W077.25.55.361"
+          },
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190"
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TOOPR",
+            "Location": "N039.09.54.319,W077.25.58.190",
+            "IAF": true
+          },
+          {
+            "Fix": "LEFFY",
+            "Location": "N039.06.37.210,W077.26.01.184",
+            "IF": true
+          },
+          {
+            "Fix": "LOOOT",
+            "Location": "N039.03.25.073,W077.26.04.041"
+          },
+          {
+            "Fix": "DOMSE",
+            "Location": "N039.00.56.373,W077.26.06.265",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.19.51.824,W077.16.14.514",
+      "Altitude": 6000,
+      "Heading": 224,
+      "Speed": 197,
+      "AssignedSpeed": 200,
+      "State": "arrival",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"airfrans five nine six alfa reduce minimums\"",
+    "[local-stt] tokens: [airfrans five nine six alfa reduce minimums]",
+    "[local-stt]   [5,7) \"reduce|slow [to] [your] final|minimum [approach] [speed]\" -\u003e [SMIN] (evidence 5.50)",
+    "[local-stt] callsign AFR596A [0,5): evidence 12.56 (name 0.95, ident 1.00), instructions 3.50 [SMIN]",
+    "[local-stt] === DecodeTranscript END: \"AFR596A SMIN\" (time=4.1554ms) ==="
+  ],
+  "report": "2026-12-06/005648.698-2364"
+}

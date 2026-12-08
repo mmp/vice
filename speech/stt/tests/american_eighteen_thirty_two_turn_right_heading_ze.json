@@ -1,0 +1,250 @@
+{
+  "time": "2026-11-23T23:54:00.577740545Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "DV7GA6IWHLX3YIN4JHJFWMEJNE",
+  "transcript": "american eighteen thirty two turn right heading zero three zero immediately traffic twelve o'clock in five miles it's a s eight three twenty at four thousand descending",
+  "retry_transcript": "American eighteen thirty two turn right heading zero three zero immediately traffic twelve o'clock in five miles it's a s A three twenty at four thousand descending",
+  "whisper_duration_ms": 411.835,
+  "audio_duration_ms": 8904,
+  "processor": "GPU: NVIDIA GeForce RTX 3080 (10267MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL1832",
+  "command": "R030 TRAFFIC/12/5/40",
+  "stt_aircraft": {
+    "American 18 32": {
+      "Callsign": "AAL1832",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Lisa F": "LISAF",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "BLFRG3",
+      "Route": [
+        "LISAF",
+        "KTPA"
+      ],
+      "Altitude": 3000,
+      "Heading": 280,
+      "Speed": 223,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 280,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Frontier Flight 66 14": {
+      "Callsign": "FFT6614",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Fadi": "FADDI",
+        "Jim Bob": "JMBOB",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "STAR": "MAATY6",
+      "Route": [
+        "FADDI",
+        "JMBOB",
+        "KTPA"
+      ],
+      "Altitude": 4000,
+      "Heading": 191,
+      "Speed": 224,
+      "AssignedAltitude": 4000,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest 89 38": {
+      "Callsign": "SWA8938",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "DADES2",
+      "Route": [
+        "KTPA"
+      ],
+      "Altitude": 5566,
+      "Heading": 277,
+      "Speed": 228,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 277,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American Eight Eighteen Thirty Two turn right heading zero three zero immediately traffic twelve o'clock in five miles it's a a three twenty at four thousand descending\"",
+    "[local-stt] tokens: [american eight eighteen thirty two turn right heading zero three zero immediately traffic twelve oclock in five miles its a a three twenty at four thousand descending]",
+    "[local-stt]   [5,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R030] (evidence 14.35)",
+    "[local-stt]   [12,27) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/5/40] (evidence 33.15)",
+    "[local-stt] callsign AAL1832 [0,5): evidence 10.74 (name 1.00, ident 0.72), instructions 43.50 [R030 TRAFFIC/12/5/40]",
+    "[local-stt]   [5,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R030] (evidence 14.35)",
+    "[local-stt]   [12,27) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/5/40] (evidence 33.15)",
+    "[local-stt] callsign AAL1832 [0,4): evidence 9.57 (name 1.00, ident 0.67), instructions 43.50 [R030 TRAFFIC/12/5/40]",
+    "[local-stt]   [5,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R030] (evidence 14.35)",
+    "[local-stt]   [12,27) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/5/40] (evidence 33.15)",
+    "[local-stt] callsign AAL1832 [0,3): evidence 4.04 (name 0.87, ident 0.60), instructions 43.50 [R030 TRAFFIC/12/5/40]",
+    "[local-stt] === DecodeTranscript END: \"AAL1832 R030 TRAFFIC/12/5/40\" (time=47.0398ms) ==="
+  ],
+  "report": "2026-11-23/235400.577-3180"
+}

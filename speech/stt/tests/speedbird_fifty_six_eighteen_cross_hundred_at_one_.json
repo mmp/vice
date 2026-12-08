@@ -1,0 +1,335 @@
+{
+  "time": "2026-12-02T02:19:58.547796117Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "5DNM4HZL4NXLAT3ZZ3WMBPKGI5",
+  "transcript": "speedbird fifty six eighteen cross hundred at one thousand eight hundred cleared direct rolf at route cleared to arnav runway three approach",
+  "retry_transcript": "speedbird fifty six eighteen cross hando at one thousand eight hundred cleared direct roll at route cleared arnav runway three approach",
+  "whisper_duration_ms": 289.694,
+  "audio_duration_ms": 7880,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "RPA5618",
+  "command": "CHUNDO/A18 DROLFF AROLFF/CR3",
+  "stt_aircraft": {
+    "Air Shuttle 63 21": {
+      "Callsign": "ASH6321",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "SAVANNAH": "SAV",
+        "Savannah Hilton Head": "KSAV",
+        "Sovie": "SOVIE",
+        "Tilee": "TILEE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1": "I1",
+        "ILS Runway 10": "I10",
+        "RNAV Runway 1": "R1",
+        "RNAV Runway 10": "R10"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one": "1",
+        "visual approach runway one zero": "10",
+        "visual one": "1",
+        "visual one zero": "10",
+        "visual runway one": "1",
+        "visual runway one zero": "10"
+      },
+      "ApproachFixes": {
+        "I1": {
+          "Mizlu": "MIZLU",
+          "Sinba": "CINBA",
+          "Terbe": "TERBE"
+        },
+        "I10": {
+          "SAVANNAH": "SAV",
+          "Sovie": "SOVIE",
+          "Tilee": "TILEE"
+        },
+        "R1": {
+          "Mizlu": "MIZLU",
+          "Terbe": "TERBE",
+          "Wosug": "WOSUG",
+          "Zutan": "ZUTAN"
+        },
+        "R10": {
+          "Sovie": "SOVIE",
+          "Tilee": "TILEE",
+          "Woxit": "WOXIT",
+          "Zutox": "ZUTOX"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10",
+      "DepartureAirport": "KIAD",
+      "Route": [
+        "KSAV"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSAV",
+          "Location": "N032.07.39.297,W081.12.07.679"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "SAV",
+            "Location": "N032.08.46.560,W081.11.56.775"
+          },
+          {
+            "Fix": "TILEE",
+            "Location": "N032.07.50.379,W081.27.14.078",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "SOVIE",
+            "Location": "N032.07.47.138,W081.20.09.457",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N032.28.03.064,W081.15.43.121",
+      "Altitude": 6449,
+      "Heading": 210,
+      "Speed": 271,
+      "AssignedHeading": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "1",
+        "19"
+      ]
+    },
+    "Brickyard 35 72": {
+      "Callsign": "RPA3572",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Gorge": "GORGE",
+        "Hilton Head": "KHXD",
+        "Hundo": "HUNDO",
+        "Rolf": "ROLFF"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 3": "R3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "R3": {
+          "Gorge": "GORGE",
+          "Hundo": "HUNDO",
+          "Judes": "JUDES",
+          "Rolf": "ROLFF"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 3",
+      "DepartureAirport": "KEWR",
+      "Route": [
+        "ROLFF",
+        "GORGE",
+        "HUNDO",
+        "KHXD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ROLFF",
+          "Location": "N032.03.38.916,W080.55.20.040"
+        },
+        {
+          "Fix": "GORGE",
+          "Location": "N032.01.00.987,W080.48.59.282"
+        },
+        {
+          "Fix": "HUNDO",
+          "Location": "N032.08.13.299,W080.44.51.540"
+        },
+        {
+          "Fix": "KHXD",
+          "Location": "N032.13.28.181,W080.41.50.650"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "JUDES",
+            "Location": "N031.58.22.743,W080.42.38.825",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ROLFF",
+            "Location": "N032.03.38.916,W080.55.20.040",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N032.21.41.454,W081.05.19.207",
+      "Altitude": 5000,
+      "Heading": 163,
+      "Speed": 269,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "Brickyard 56 18": {
+      "Callsign": "RPA5618",
+      "AircraftType": "E170",
+      "Fixes": {
+        "Gorge": "GORGE",
+        "Hilton Head": "KHXD",
+        "Hundo": "HUNDO",
+        "Rolf": "ROLFF"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 3": "R3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "R3": {
+          "Gorge": "GORGE",
+          "Hundo": "HUNDO",
+          "Judes": "JUDES",
+          "Rolf": "ROLFF"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 3",
+      "DepartureAirport": "KLGA",
+      "Route": [
+        "ROLFF",
+        "GORGE",
+        "HUNDO",
+        "KHXD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ROLFF",
+          "Location": "N032.03.38.916,W080.55.20.040"
+        },
+        {
+          "Fix": "GORGE",
+          "Location": "N032.01.00.987,W080.48.59.282"
+        },
+        {
+          "Fix": "HUNDO",
+          "Location": "N032.08.13.299,W080.44.51.540"
+        },
+        {
+          "Fix": "KHXD",
+          "Location": "N032.13.28.181,W080.41.50.650"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "JUDES",
+            "Location": "N031.58.22.743,W080.42.38.825",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ROLFF",
+            "Location": "N032.03.38.916,W080.55.20.040",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N032.06.01.711,W080.56.31.864",
+      "Altitude": 8423,
+      "Heading": 166,
+      "Speed": 284,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Brickyard 56 18 cross Hundo at one thousand eight hundred cleared direct Rolf at Rolf cleared r-nav runway three\"",
+    "[local-stt] tokens: [brickyard 56 18 cross hundo at one thousand eight hundred cleared direct rolf at rolf cleared r nav runway three]",
+    "[local-stt]   [3,10) \"cross {fix} {crossing}\" -\u003e [CHUNDO/A18] (evidence 17.30)",
+    "[local-stt]   [10,13) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DROLFF] (evidence 9.16)",
+    "[local-stt]   [13,20) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [AROLFF/CR3] (evidence 15.56)",
+    "[local-stt] callsign RPA5618 [0,3): evidence 13.05 (name 1.00, ident 1.00), instructions 36.02 [CHUNDO/A18 DROLFF AROLFF/CR3]",
+    "[local-stt] === DecodeTranscript END: \"RPA5618 CHUNDO/A18 DROLFF AROLFF/CR3\" (time=11.8298ms) ==="
+  ],
+  "report": "2026-12-02/021958.547-8325"
+}

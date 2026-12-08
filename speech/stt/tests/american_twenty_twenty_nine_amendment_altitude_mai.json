@@ -1,0 +1,169 @@
+{
+  "time": "2026-11-29T01:55:54.336670395Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "FDJOB7HMLL6PVWZ5IOYAZPPVNB",
+  "transcript": "american twenty twenty nine amendment altitude maintain one one eleven thousand",
+  "retry_transcript": "American Twenty Twenty Nine altitude maintain one one eleven thousand",
+  "whisper_duration_ms": 463.713,
+  "audio_duration_ms": 3272,
+  "processor": "GPU: NVIDIA GeForce RTX 3070 Ti (8231MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL2829",
+  "command": "A110",
+  "stt_aircraft": {
+    "American 28 29": {
+      "Callsign": "AAL2829",
+      "LastAddressed": true,
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Bird": "BYRDD",
+        "Copes": "COPES",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "ROBBINSVILLE": "RBV",
+        "Same": "SAAME"
+      },
+      "DepartureAirport": "KJFK",
+      "SID": "JFK5",
+      "Route": [
+        "RBV",
+        "COPES",
+        "BYRDD",
+        "SAAME",
+        "LARRI",
+        "BEETS",
+        "VINSE",
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RBV",
+          "Location": "N040.12.08.654,W074.29.42.064"
+        },
+        {
+          "Fix": "COPES",
+          "Location": "N040.07.50.558,W075.22.36.372"
+        },
+        {
+          "Fix": "BYRDD",
+          "Location": "N040.05.31.924,W075.49.07.274"
+        },
+        {
+          "Fix": "SAAME",
+          "Location": "N040.01.51.813,W076.29.02.376"
+        },
+        {
+          "Fix": "LARRI",
+          "Location": "N039.57.02.337,W077.17.54.133"
+        },
+        {
+          "Fix": "BEETS",
+          "Location": "N039.57.20.574,W077.26.59.549"
+        },
+        {
+          "Fix": "VINSE",
+          "Location": "N039.58.16.206,W077.57.21.192"
+        },
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "Position": "N040.38.28.186,W073.44.09.270",
+      "HeadingLeg": true,
+      "Altitude": 2066,
+      "Heading": 99,
+      "Speed": 199,
+      "State": "departure",
+      "ControllerFrequency": "2J",
+      "TrackingController": "2J"
+    },
+    "Endeavor 53 28": {
+      "Callsign": "EDV5328",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "BINGHAMTON": "CFB",
+        "Cords": "CORDS",
+        "Hopce": "HOPCE",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Neon": "NEION"
+      },
+      "DepartureAirport": "KJFK",
+      "SID": "JFK5",
+      "Route": [
+        "NEION",
+        "HOPCE",
+        "CORDS",
+        "CFB",
+        "CORTA",
+        "VESPE",
+        "TUMPS",
+        "SYR",
+        "KSYR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "NEION",
+          "Location": "N041.13.41.214,W074.34.50.780"
+        },
+        {
+          "Fix": "HOPCE",
+          "Location": "N041.18.42.651,W074.43.00.688"
+        },
+        {
+          "Fix": "CORDS",
+          "Location": "N041.34.11.037,W075.08.23.503"
+        },
+        {
+          "Fix": "CFB",
+          "Location": "N042.09.26.976,W076.08.11.281"
+        },
+        {
+          "Fix": "CORTA",
+          "Location": "N042.40.25.657,W076.04.34.932"
+        },
+        {
+          "Fix": "VESPE",
+          "Location": "N042.47.51.633,W076.06.31.717"
+        },
+        {
+          "Fix": "TUMPS",
+          "Location": "N043.01.18.263,W076.10.04.083"
+        },
+        {
+          "Fix": "SYR",
+          "Location": "N043.09.37.880,W076.12.16.386"
+        },
+        {
+          "Fix": "KSYR",
+          "Location": "N043.06.40.245,W076.06.22.736"
+        }
+      ],
+      "Position": "N040.40.59.056,W073.41.06.952",
+      "Altitude": 3762,
+      "Heading": 50,
+      "Speed": 209,
+      "AssignedHeading": 50,
+      "State": "departure",
+      "ControllerFrequency": "2J",
+      "TrackingController": "5E"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American Twenty Twenty Nine to men altitude maintain one one eleven thousand\"",
+    "[local-stt] tokens: [american twenty twenty nine to men altitude maintain one one eleven thousand]",
+    "[local-stt]   [7,12) \"maintain [at] {altitude}\" -\u003e [A110] (evidence 14.35)",
+    "[local-stt] callsign AAL2829 [0,4): evidence 12.52 (name 1.00, ident 0.80), instructions 12.35 [A110]",
+    "[local-stt]   [7,12) \"maintain [at] {altitude}\" -\u003e [A110] (evidence 14.35)",
+    "[local-stt] callsign AAL2829 [0,5): evidence 11.54 (name 1.00, ident 0.67), instructions 12.35 [A110]",
+    "[local-stt]   [7,12) \"maintain [at] {altitude}\" -\u003e [A110] (evidence 14.35)",
+    "[local-stt] callsign AAL2829 [0,6): evidence 10.81 (name 1.00, ident 0.57), instructions 12.35 [A110]",
+    "[local-stt]   [7,12) \"maintain [at] {altitude}\" -\u003e [A110] (evidence 14.35)",
+    "[local-stt] callsign AAL2829 [0,3): evidence 9.46 (name 1.00, ident 0.60), instructions 12.35 [A110]",
+    "[local-stt] === DecodeTranscript END: \"AAL2829 A110\" (time=21.1291ms) ==="
+  ],
+  "report": "2026-11-29/015554.336-230"
+}

@@ -1,0 +1,211 @@
+{
+  "time": "2026-12-04T14:59:37.556248302Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "IE2UCFJ7R4HPJG5JXTHXO4B5HF",
+  "transcript": "execjet one twenty seven expect rnav zulu runway two four approach",
+  "whisper_duration_ms": 165.048,
+  "audio_duration_ms": 4968,
+  "processor": "GPU: AMD Radeon TM Graphics (8343MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "EJA127",
+  "command": "ERZ4",
+  "stt_aircraft": {
+    "Alaska 14 92": {
+      "Callsign": "ASA1492",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Anchorman": "ANRMN",
+        "Jetti": "JETTI",
+        "Jorge": "JORRJ",
+        "Meat Ball": "MTBAL",
+        "N She": "NSHEE",
+        "Pizza": "PIEZZ",
+        "San Diego": "KSAN",
+        "Zoo": "ZZOOO",
+        "grider": "GRIDR"
+      },
+      "DepartureAirport": "KSAN",
+      "SID": "ZZOOO4",
+      "Route": [
+        "JETTI",
+        "ZZOOO",
+        "ANRMN",
+        "JORRJ",
+        "GRIDR",
+        "PIEZZ",
+        "NSHEE",
+        "MTBAL",
+        "EED",
+        "TBC",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JETTI",
+          "Location": "N032.45.49.493,W117.18.52.388"
+        },
+        {
+          "Fix": "ZZOOO",
+          "Location": "N032.37.53.236,W117.14.44.976"
+        },
+        {
+          "Fix": "ANRMN",
+          "Location": "N032.37.07.038,W117.06.16.391"
+        },
+        {
+          "Fix": "JORRJ",
+          "Location": "N032.39.58.617,W116.57.31.300"
+        },
+        {
+          "Fix": "GRIDR",
+          "Location": "N032.40.16.099,W116.45.11.672"
+        },
+        {
+          "Fix": "PIEZZ",
+          "Location": "N033.00.33.892,W116.35.14.813"
+        },
+        {
+          "Fix": "NSHEE",
+          "Location": "N033.23.57.712,W116.22.59.196"
+        },
+        {
+          "Fix": "MTBAL",
+          "Location": "N033.36.11.928,W116.02.32.297"
+        },
+        {
+          "Fix": "EED",
+          "Location": "N034.45.57.623,W114.28.26.781"
+        },
+        {
+          "Fix": "TBC",
+          "Location": "N036.07.16.720,W111.16.10.532"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "Position": "N032.44.24.747,W117.13.01.347",
+      "Altitude": 1027,
+      "Heading": 273,
+      "Speed": 189,
+      "State": "departure",
+      "ControllerFrequency": "5Z",
+      "TrackingController": "5Z",
+      "TrackedByUser": true
+    },
+    "ExecJet one 27": {
+      "Callsign": "EJA127",
+      "LastHeard": true,
+      "AircraftType": "GL5T",
+      "Fixes": {
+        "McClellan-Palomar": "KCRQ",
+        "Pass-if": "PACIF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 24": "I4",
+        "RNAV Y Runway 24": "RY4",
+        "RNAV Z Runway 24": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two four": "24",
+        "visual runway two four": "24",
+        "visual two four": "24"
+      },
+      "ApproachFixes": {
+        "I4": {
+          "Genta": "GENTA",
+          "JULIAN": "JLI",
+          "OCEANSIDE": "OCN",
+          "S-con": "ESCON",
+          "Sidru": "CIDRU",
+          "Wunub": "WUNUB",
+          "Zanig": "ZANIG",
+          "homely": "HOMLY",
+          "recco": "RECCO"
+        },
+        "RY4": {
+          "Dunby": "DUNBY",
+          "Gicep": "GICEP",
+          "Gugec": "GUGEC",
+          "JULIAN": "JLI",
+          "Jabal": "JABAL",
+          "Kanec": "KANEC",
+          "OCEANSIDE": "OCN",
+          "THERMAL": "TRM",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Zasog": "ZASOG",
+          "Zee Jay": "ZZJAY",
+          "Zuxax": "ZUXAX"
+        },
+        "RZ4": {
+          "Alipe": "ALIPE",
+          "Carca": "CARCA",
+          "Cogid": "COGID",
+          "Gates": "GAETS",
+          "Give": "EGIVE",
+          "Icuga": "ICUGA",
+          "JULIAN": "JLI",
+          "Jubim": "JUBIM",
+          "Palsy": "PALCI",
+          "Pass-if": "PACIF",
+          "Tanner": "TANNR",
+          "Uriji": "URIJI",
+          "Vivof": "VIVOF",
+          "Zasog": "ZASOG",
+          "Zavan": "ZAVAN",
+          "wagav": "WAGAV"
+        }
+      },
+      "DepartureAirport": "KSBA",
+      "STAR": "LEGOZ4",
+      "Route": [
+        "PACIF",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PACIF",
+          "Location": "N033.17.09.185,W117.44.52.913"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "Position": "N033.19.41.112,W118.04.14.196",
+      "Altitude": 8835,
+      "Heading": 90,
+      "Speed": 300,
+      "State": "arrival",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5D",
+      "TrackedByUser": true
+    },
+    "november niner six kebeck": {
+      "Callsign": "N96Q",
+      "Fixes": {
+        "Brown Field Municipal": "KSDM",
+        "Long Beach": "KLGB"
+      },
+      "DepartureAirport": "KSDM",
+      "Position": "N032.49.47.100,W117.32.50.343",
+      "Altitude": 1500,
+      "Heading": 315,
+      "Speed": 141,
+      "State": "vfr flight following",
+      "ControllerFrequency": "5W"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"execjet one twenty seven expect rnav zulu runway two four approach\"",
+    "[local-stt] tokens: [execjet one twenty seven expect rnav zulu runway two four approach]",
+    "[local-stt]   [4,11) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [ERZ4] (evidence 20.05)",
+    "[local-stt] callsign EJA127 [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 18.05 [ERZ4]",
+    "[local-stt] === DecodeTranscript END: \"EJA127 ERZ4\" (time=10.933ms) ==="
+  ],
+  "report": "2026-12-04/145937.556-563"
+}

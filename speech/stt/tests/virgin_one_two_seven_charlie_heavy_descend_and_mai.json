@@ -1,0 +1,762 @@
+{
+  "time": "2026-11-30T06:03:26.257404046Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "N2EUU433VM5EHKX6MUNRVBLHSZ",
+  "transcript": "virgin one two seven charlie heavy descend and maintain disregard",
+  "retry_transcript": "virgin one two seven charlie heavy descend and maintain disregard",
+  "whisper_duration_ms": 479.139,
+  "audio_duration_ms": 3912,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 (12010MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "American one 68 heavy": {
+      "Callsign": "AAL168",
+      "AircraftType": "B789",
+      "Fixes": {
+        "Cimble": "CIMBL",
+        "DEER PARK": "DPK",
+        "Detgy": "DETGY",
+        "Hair": "HAIRR",
+        "Haupt": "HAUPT",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Lefer": "LEFER",
+        "Norton": "NRTON",
+        "Rosley": "ROSLY",
+        "Sajul": "SAJUL",
+        "Seagull": "CEEGL",
+        "Tapper": "TAPPR",
+        "Zalpo": "ZALPO"
+      },
+      "CandidateApproaches": {
+        "Belmont Visual Runway 22 Left": "BVA",
+        "ILS Runway 22L": "I2L",
+        "ILS Runway 22R": "I2R",
+        "RNAV Runway 22R": "R2R",
+        "RNAV X Runway 22L": "RX2L",
+        "RNAV Y Runway 22L": "RY2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual approach runway two two right": "22R",
+        "visual runway two two left": "22L",
+        "visual runway two two right": "22R",
+        "visual two two left": "22L",
+        "visual two two right": "22R"
+      },
+      "ApproachFixes": {
+        "BVA": {
+          "Zalpo": "ZALPO"
+        },
+        "I2L": {
+          "Cimble": "CIMBL",
+          "DEER PARK": "DPK",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Norton": "NRTON",
+          "Rosley": "ROSLY",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR",
+          "Zalpo": "ZALPO"
+        },
+        "I2R": {
+          "Cimble": "CIMBL",
+          "Corvet": "CORVT",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Matter": "MATTR",
+          "Norton": "NRTON",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR"
+        },
+        "R2R": {
+          "DEER PARK": "DPK",
+          "Heneb": "HENEB",
+          "Rivra": "RIVRA"
+        },
+        "RX2L": {
+          "Capit": "CAPIT",
+          "DEER PARK": "DPK",
+          "E-knee": "ENEEE",
+          "Gigpe": "GIGPE",
+          "Wikol": "WIKOL",
+          "Zosdo": "ZOSDO"
+        },
+        "RY2L": {
+          "DEER PARK": "DPK",
+          "Nayik": "NAYIK",
+          "Zalpo": "ZALPO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "RJTT",
+      "STAR": "CAMRN5",
+      "Route": [
+        "KJFK"
+      ],
+      "Altitude": 4000,
+      "Heading": 40,
+      "Speed": 289,
+      "AssignedHeading": 40,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R",
+        "13R",
+        "31L"
+      ]
+    },
+    "Delta three 33": {
+      "Callsign": "DAL333",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Cimble": "CIMBL",
+        "DEER PARK": "DPK",
+        "Detgy": "DETGY",
+        "Hair": "HAIRR",
+        "Haupt": "HAUPT",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Lefer": "LEFER",
+        "Norton": "NRTON",
+        "Rosley": "ROSLY",
+        "Sajul": "SAJUL",
+        "Seagull": "CEEGL",
+        "Tapper": "TAPPR",
+        "Zalpo": "ZALPO"
+      },
+      "CandidateApproaches": {
+        "Belmont Visual Runway 22 Left": "BVA",
+        "ILS Runway 22L": "I2L",
+        "ILS Runway 22R": "I2R",
+        "RNAV Runway 22R": "R2R",
+        "RNAV X Runway 22L": "RX2L",
+        "RNAV Y Runway 22L": "RY2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual approach runway two two right": "22R",
+        "visual runway two two left": "22L",
+        "visual runway two two right": "22R",
+        "visual two two left": "22L",
+        "visual two two right": "22R"
+      },
+      "ApproachFixes": {
+        "BVA": {
+          "Zalpo": "ZALPO"
+        },
+        "I2L": {
+          "Cimble": "CIMBL",
+          "DEER PARK": "DPK",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Norton": "NRTON",
+          "Rosley": "ROSLY",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR",
+          "Zalpo": "ZALPO"
+        },
+        "I2R": {
+          "Cimble": "CIMBL",
+          "Corvet": "CORVT",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Matter": "MATTR",
+          "Norton": "NRTON",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR"
+        },
+        "R2R": {
+          "DEER PARK": "DPK",
+          "Heneb": "HENEB",
+          "Rivra": "RIVRA"
+        },
+        "RX2L": {
+          "Capit": "CAPIT",
+          "DEER PARK": "DPK",
+          "E-knee": "ENEEE",
+          "Gigpe": "GIGPE",
+          "Wikol": "WIKOL",
+          "Zosdo": "ZOSDO"
+        },
+        "RY2L": {
+          "DEER PARK": "DPK",
+          "Nayik": "NAYIK",
+          "Zalpo": "ZALPO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KLAS",
+      "STAR": "CAMRN5",
+      "Route": [
+        "KJFK"
+      ],
+      "Altitude": 4000,
+      "Heading": 40,
+      "Speed": 289,
+      "AssignedHeading": 40,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R",
+        "13R",
+        "31L"
+      ]
+    },
+    "Endeavor 52 96": {
+      "Callsign": "EDV5296",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Cimble": "CIMBL",
+        "DEER PARK": "DPK",
+        "Detgy": "DETGY",
+        "Hair": "HAIRR",
+        "Haupt": "HAUPT",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Lefer": "LEFER",
+        "Norton": "NRTON",
+        "Rosley": "ROSLY",
+        "Sajul": "SAJUL",
+        "Seagull": "CEEGL",
+        "Tapper": "TAPPR",
+        "Zalpo": "ZALPO"
+      },
+      "CandidateApproaches": {
+        "Belmont Visual Runway 22 Left": "BVA",
+        "ILS Runway 22L": "I2L",
+        "ILS Runway 22R": "I2R",
+        "RNAV Runway 22R": "R2R",
+        "RNAV X Runway 22L": "RX2L",
+        "RNAV Y Runway 22L": "RY2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual approach runway two two right": "22R",
+        "visual runway two two left": "22L",
+        "visual runway two two right": "22R",
+        "visual two two left": "22L",
+        "visual two two right": "22R"
+      },
+      "ApproachFixes": {
+        "BVA": {
+          "Zalpo": "ZALPO"
+        },
+        "I2L": {
+          "Cimble": "CIMBL",
+          "DEER PARK": "DPK",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Norton": "NRTON",
+          "Rosley": "ROSLY",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR",
+          "Zalpo": "ZALPO"
+        },
+        "I2R": {
+          "Cimble": "CIMBL",
+          "Corvet": "CORVT",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Matter": "MATTR",
+          "Norton": "NRTON",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR"
+        },
+        "R2R": {
+          "DEER PARK": "DPK",
+          "Heneb": "HENEB",
+          "Rivra": "RIVRA"
+        },
+        "RX2L": {
+          "Capit": "CAPIT",
+          "DEER PARK": "DPK",
+          "E-knee": "ENEEE",
+          "Gigpe": "GIGPE",
+          "Wikol": "WIKOL",
+          "Zosdo": "ZOSDO"
+        },
+        "RY2L": {
+          "DEER PARK": "DPK",
+          "Nayik": "NAYIK",
+          "Zalpo": "ZALPO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "KBUF",
+      "STAR": "CAMRN5",
+      "Route": [
+        "KJFK"
+      ],
+      "Altitude": 4000,
+      "Heading": 40,
+      "Speed": 292,
+      "AssignedHeading": 40,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R",
+        "13R",
+        "31L"
+      ]
+    },
+    "Jordanian two 61 golf heavy": {
+      "Callsign": "RJA261G",
+      "AircraftType": "B788",
+      "Fixes": {
+        "Cimble": "CIMBL",
+        "DEER PARK": "DPK",
+        "Detgy": "DETGY",
+        "Hair": "HAIRR",
+        "Haupt": "HAUPT",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Lefer": "LEFER",
+        "Norton": "NRTON",
+        "Rosley": "ROSLY",
+        "Sajul": "SAJUL",
+        "Seagull": "CEEGL",
+        "Tapper": "TAPPR",
+        "Zalpo": "ZALPO"
+      },
+      "CandidateApproaches": {
+        "Belmont Visual Runway 22 Left": "BVA",
+        "ILS Runway 22L": "I2L",
+        "ILS Runway 22R": "I2R",
+        "RNAV Runway 22R": "R2R",
+        "RNAV X Runway 22L": "RX2L",
+        "RNAV Y Runway 22L": "RY2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual approach runway two two right": "22R",
+        "visual runway two two left": "22L",
+        "visual runway two two right": "22R",
+        "visual two two left": "22L",
+        "visual two two right": "22R"
+      },
+      "ApproachFixes": {
+        "BVA": {
+          "Zalpo": "ZALPO"
+        },
+        "I2L": {
+          "Cimble": "CIMBL",
+          "DEER PARK": "DPK",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Norton": "NRTON",
+          "Rosley": "ROSLY",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR",
+          "Zalpo": "ZALPO"
+        },
+        "I2R": {
+          "Cimble": "CIMBL",
+          "Corvet": "CORVT",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Matter": "MATTR",
+          "Norton": "NRTON",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR"
+        },
+        "R2R": {
+          "DEER PARK": "DPK",
+          "Heneb": "HENEB",
+          "Rivra": "RIVRA"
+        },
+        "RX2L": {
+          "Capit": "CAPIT",
+          "DEER PARK": "DPK",
+          "E-knee": "ENEEE",
+          "Gigpe": "GIGPE",
+          "Wikol": "WIKOL",
+          "Zosdo": "ZOSDO"
+        },
+        "RY2L": {
+          "DEER PARK": "DPK",
+          "Nayik": "NAYIK",
+          "Zalpo": "ZALPO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "OJAI",
+      "STAR": "PARCH4",
+      "Route": [
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CIMBL",
+            "Location": "N040.45.11.247,W074.00.19.143",
+            "IAF": true
+          },
+          {
+            "Fix": "HAIRR",
+            "Location": "N040.40.04.577,W073.51.32.871"
+          },
+          {
+            "Fix": "CEEGL",
+            "Location": "N040.32.00.794,W073.35.45.300"
+          },
+          {
+            "Fix": "TAPPR",
+            "Location": "N040.38.25.110,W073.29.39.016"
+          },
+          {
+            "Fix": "DETGY",
+            "Location": "N040.41.01.706,W073.27.46.296"
+          },
+          {
+            "Fix": "HAUPT",
+            "Location": "N040.46.02.594,W073.24.35.546"
+          },
+          {
+            "Fix": "LEFER",
+            "Location": "N040.49.27.242,W073.31.57.965"
+          },
+          {
+            "Fix": "ROSLY",
+            "Location": "N040.47.49.972,W073.38.08.671",
+            "IF": true
+          },
+          {
+            "Fix": "ZALPO",
+            "Location": "N040.43.23.842,W073.41.37.576",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "DPK",
+            "Location": "N040.47.30.361,W073.18.13.249",
+            "IAF": true
+          },
+          {
+            "Fix": "ROSLY",
+            "Location": "N040.47.49.972,W073.38.08.671",
+            "IF": true
+          },
+          {
+            "Fix": "ZALPO",
+            "Location": "N040.43.23.842,W073.41.37.576",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "NRTON",
+            "Location": "N040.08.34.750,W073.44.07.567",
+            "IAF": true
+          },
+          {
+            "Fix": "SAJUL",
+            "Location": "N040.19.38.558,W073.33.00.120"
+          },
+          {
+            "Fix": "DETGY",
+            "Location": "N040.41.01.706,W073.27.46.296"
+          },
+          {
+            "Fix": "HAUPT",
+            "Location": "N040.46.02.594,W073.24.35.546"
+          },
+          {
+            "Fix": "LEFER",
+            "Location": "N040.49.27.242,W073.31.57.965"
+          },
+          {
+            "Fix": "ROSLY",
+            "Location": "N040.47.49.972,W073.38.08.671",
+            "IF": true
+          },
+          {
+            "Fix": "ZALPO",
+            "Location": "N040.43.23.842,W073.41.37.576",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.51.28.023,W073.23.46.272",
+      "Altitude": 3000,
+      "Heading": 280,
+      "Speed": 252,
+      "AssignedHeading": 280,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R",
+        "13R",
+        "31L"
+      ]
+    },
+    "Virgin one 27 charlie heavy": {
+      "Callsign": "VIR127C",
+      "LastAddressed": true,
+      "AircraftType": "A333",
+      "Fixes": {
+        "Cimble": "CIMBL",
+        "DEER PARK": "DPK",
+        "Detgy": "DETGY",
+        "Hair": "HAIRR",
+        "Haupt": "HAUPT",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Lefer": "LEFER",
+        "Norton": "NRTON",
+        "Rosley": "ROSLY",
+        "Sajul": "SAJUL",
+        "Seagull": "CEEGL",
+        "Tapper": "TAPPR",
+        "Zalpo": "ZALPO"
+      },
+      "CandidateApproaches": {
+        "Belmont Visual Runway 22 Left": "BVA",
+        "ILS Runway 22L": "I2L",
+        "ILS Runway 22R": "I2R",
+        "RNAV Runway 22R": "R2R",
+        "RNAV X Runway 22L": "RX2L",
+        "RNAV Y Runway 22L": "RY2L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two two left": "22L",
+        "visual approach runway two two right": "22R",
+        "visual runway two two left": "22L",
+        "visual runway two two right": "22R",
+        "visual two two left": "22L",
+        "visual two two right": "22R"
+      },
+      "ApproachFixes": {
+        "BVA": {
+          "Zalpo": "ZALPO"
+        },
+        "I2L": {
+          "Cimble": "CIMBL",
+          "DEER PARK": "DPK",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Norton": "NRTON",
+          "Rosley": "ROSLY",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR",
+          "Zalpo": "ZALPO"
+        },
+        "I2R": {
+          "Cimble": "CIMBL",
+          "Corvet": "CORVT",
+          "Detgy": "DETGY",
+          "Hair": "HAIRR",
+          "Haupt": "HAUPT",
+          "Lefer": "LEFER",
+          "Matter": "MATTR",
+          "Norton": "NRTON",
+          "Sajul": "SAJUL",
+          "Seagull": "CEEGL",
+          "Tapper": "TAPPR"
+        },
+        "R2R": {
+          "DEER PARK": "DPK",
+          "Heneb": "HENEB",
+          "Rivra": "RIVRA"
+        },
+        "RX2L": {
+          "Capit": "CAPIT",
+          "DEER PARK": "DPK",
+          "E-knee": "ENEEE",
+          "Gigpe": "GIGPE",
+          "Wikol": "WIKOL",
+          "Zosdo": "ZOSDO"
+        },
+        "RY2L": {
+          "DEER PARK": "DPK",
+          "Nayik": "NAYIK",
+          "Zalpo": "ZALPO"
+        }
+      },
+      "AssignedApproach": "ILS Runway 22L",
+      "DepartureAirport": "EGCC",
+      "STAR": "PARCH4",
+      "Route": [
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CIMBL",
+            "Location": "N040.45.11.247,W074.00.19.143",
+            "IAF": true
+          },
+          {
+            "Fix": "HAIRR",
+            "Location": "N040.40.04.577,W073.51.32.871"
+          },
+          {
+            "Fix": "CEEGL",
+            "Location": "N040.32.00.794,W073.35.45.300"
+          },
+          {
+            "Fix": "TAPPR",
+            "Location": "N040.38.25.110,W073.29.39.016"
+          },
+          {
+            "Fix": "DETGY",
+            "Location": "N040.41.01.706,W073.27.46.296"
+          },
+          {
+            "Fix": "HAUPT",
+            "Location": "N040.46.02.594,W073.24.35.546"
+          },
+          {
+            "Fix": "LEFER",
+            "Location": "N040.49.27.242,W073.31.57.965"
+          },
+          {
+            "Fix": "ROSLY",
+            "Location": "N040.47.49.972,W073.38.08.671",
+            "IF": true
+          },
+          {
+            "Fix": "ZALPO",
+            "Location": "N040.43.23.842,W073.41.37.576",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "DPK",
+            "Location": "N040.47.30.361,W073.18.13.249",
+            "IAF": true
+          },
+          {
+            "Fix": "ROSLY",
+            "Location": "N040.47.49.972,W073.38.08.671",
+            "IF": true
+          },
+          {
+            "Fix": "ZALPO",
+            "Location": "N040.43.23.842,W073.41.37.576",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "NRTON",
+            "Location": "N040.08.34.750,W073.44.07.567",
+            "IAF": true
+          },
+          {
+            "Fix": "SAJUL",
+            "Location": "N040.19.38.558,W073.33.00.120"
+          },
+          {
+            "Fix": "DETGY",
+            "Location": "N040.41.01.706,W073.27.46.296"
+          },
+          {
+            "Fix": "HAUPT",
+            "Location": "N040.46.02.594,W073.24.35.546"
+          },
+          {
+            "Fix": "LEFER",
+            "Location": "N040.49.27.242,W073.31.57.965"
+          },
+          {
+            "Fix": "ROSLY",
+            "Location": "N040.47.49.972,W073.38.08.671",
+            "IF": true
+          },
+          {
+            "Fix": "ZALPO",
+            "Location": "N040.43.23.842,W073.41.37.576",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.45.53.489,W073.16.13.526",
+      "Altitude": 4639,
+      "Heading": 300,
+      "Speed": 265,
+      "AssignedHeading": 300,
+      "State": "arrival",
+      "ControllerFrequency": "2A",
+      "TrackingController": "2A",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R",
+        "13R",
+        "31L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Virgin one two seven charlie heavy descend maintain disregard\"",
+    "[local-stt] tokens: [virgin one two seven charlie heavy descend maintain disregard]",
+    "[local-stt]   [6,8) \"descend|descending|descended [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 3.88)",
+    "[local-stt]   [8,9) \"disregard\" -\u003e [] (evidence 5.85)",
+    "[local-stt] callsign VIR127C [0,6): evidence 15.45 (name 1.00, ident 1.00), instructions 7.72 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=2.5002ms) ==="
+  ],
+  "report": "2026-11-30/060326.257-3463"
+}

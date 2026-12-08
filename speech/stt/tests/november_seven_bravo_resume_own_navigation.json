@@ -1,0 +1,955 @@
+{
+  "time": "2026-12-01T07:45:43.259533155Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "5UMGY6L3F3M7I24LIVJGHYH5XS",
+  "transcript": "november seven bravo resume own navigation",
+  "retry_transcript": "november seven bravo resume own navigation",
+  "whisper_duration_ms": 408.415,
+  "audio_duration_ms": 1992,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12329MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N7B",
+  "command": "RON",
+  "stt_aircraft": {
+    "B E thirty-six four six tango": {
+      "Callsign": "N6746T/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "Asixy": "ASIXY",
+        "Gillespie": "KSEE",
+        "Jugal": "JUGAL",
+        "Tomty": "TOMTY",
+        "Zamperini": "KTOA"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 17": "R17",
+        "RNAV Runway 9L": "R9L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway niner left": "9L",
+        "visual approach runway one seven": "17",
+        "visual niner left": "9L",
+        "visual one seven": "17",
+        "visual runway niner left": "9L",
+        "visual runway one seven": "17"
+      },
+      "ApproachFixes": {
+        "R17": {
+          "Asixy": "ASIXY",
+          "Jugal": "JUGAL",
+          "Robin": "ROBNN",
+          "Tomty": "TOMTY"
+        },
+        "R9L": {
+          "Capos": "CAPOS",
+          "Carif": "CARIF",
+          "Tocod": "TOCOD",
+          "Tyler": "TILRE"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 17",
+      "DepartureAirport": "KTOA",
+      "Route": [
+        "ASIXY",
+        "JUGAL",
+        "TOMTY",
+        "KSEE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ASIXY",
+          "Location": "N033.04.09.417,W117.06.06.174"
+        },
+        {
+          "Fix": "JUGAL",
+          "Location": "N032.55.54.757,W117.00.52.212"
+        },
+        {
+          "Fix": "TOMTY",
+          "Location": "N032.53.11.830,W116.59.40.444"
+        },
+        {
+          "Fix": "KSEE",
+          "Location": "N032.49.34.397,W116.58.20.793"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ROBNN",
+            "Location": "N033.12.12.527,W117.06.12.573",
+            "IAF": true
+          },
+          {
+            "Fix": "ASIXY",
+            "Location": "N033.04.09.417,W117.06.06.174",
+            "IF": true
+          },
+          {
+            "Fix": "JUGAL",
+            "Location": "N032.55.54.757,W117.00.52.212",
+            "FAF": true
+          },
+          {
+            "Fix": "TOMTY",
+            "Location": "N032.53.11.830,W116.59.40.444"
+          }
+        ]
+      ],
+      "Position": "N033.12.33.291,W117.19.49.050",
+      "Altitude": 7000,
+      "Heading": 116,
+      "Speed": 145,
+      "State": "cleared approach",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "9L",
+        "27R",
+        "9R",
+        "27L",
+        "17",
+        "35"
+      ]
+    },
+    "ExecJet four 77": {
+      "Callsign": "EJA477",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Degle": "DEGLE",
+        "Flee": "FLEEE",
+        "Holvi": "HOLVI",
+        "JULIAN": "JLI",
+        "McClellan-Palomar": "KCRQ",
+        "OCEANSIDE": "OCN",
+        "Pasmy": "PASME",
+        "Pass-if": "PACIF",
+        "Robin": "ROBNN",
+        "Tanner": "TANNR",
+        "Trip": "TRRIP",
+        "Yagzy": "YAGZY",
+        "Zasog": "ZASOG",
+        "swag": "SWWAG"
+      },
+      "CandidateApproaches": {
+        "RNAV Z Runway 6": "RZ6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "RZ6": {
+          "Degle": "DEGLE",
+          "Flee": "FLEEE",
+          "Holvi": "HOLVI",
+          "JULIAN": "JLI",
+          "Pasmy": "PASME",
+          "Pass-if": "PACIF",
+          "Robin": "ROBNN",
+          "Tanner": "TANNR",
+          "Trip": "TRRIP",
+          "Yagzy": "YAGZY",
+          "Zasog": "ZASOG",
+          "swag": "SWWAG"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 6",
+      "DepartureAirport": "KSLC",
+      "Route": [
+        "ROBNN",
+        "OCN",
+        "KCRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ROBNN",
+          "Location": "N033.12.12.527,W117.06.12.573"
+        },
+        {
+          "Fix": "OCN",
+          "Location": "N033.14.26.285,W117.25.03.781"
+        },
+        {
+          "Fix": "KCRQ",
+          "Location": "N033.07.41.700,W117.16.48.325"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "JLI",
+            "Location": "N033.08.25.659,W116.35.09.375",
+            "IAF": true
+          },
+          {
+            "Fix": "ROBNN",
+            "Location": "N033.12.12.527,W117.06.12.573"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "PACIF",
+            "Location": "N033.17.09.185,W117.44.52.913",
+            "IAF": true
+          },
+          {
+            "Fix": "YAGZY",
+            "Location": "N033.09.36.383,W117.31.21.820",
+            "IF": true
+          },
+          {
+            "Fix": "FLEEE",
+            "Location": "N033.06.17.764,W117.25.26.055"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TANNR",
+            "Location": "N033.28.35.899,W117.09.40.929",
+            "IAF": true
+          },
+          {
+            "Fix": "PASME",
+            "Location": "N033.17.00.108,W117.12.22.236"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ZASOG",
+            "Location": "N033.18.32.640,W116.36.58.716",
+            "IAF": true
+          },
+          {
+            "Fix": "DEGLE",
+            "Location": "N033.16.05.093,W117.07.01.737"
+          },
+          {
+            "Fix": "TRRIP",
+            "Location": "N033.13.42.216,W117.16.57.114",
+            "IF": true
+          },
+          {
+            "Fix": "HOLVI",
+            "Location": "N033.12.41.393,W117.23.22.102"
+          },
+          {
+            "Fix": "SWWAG",
+            "Location": "N033.06.50.861,W117.22.02.698",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.11.12.198,W117.25.25.616",
+      "Altitude": 2383,
+      "Heading": 250,
+      "Speed": 193,
+      "AssignedHeading": 250,
+      "AssignedSpeed": 180,
+      "State": "arrival",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5D"
+    },
+    "bonanza four six tango": {
+      "Callsign": "N6746T/T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "Asixy": "ASIXY",
+        "Gillespie": "KSEE",
+        "Jugal": "JUGAL",
+        "Tomty": "TOMTY",
+        "Zamperini": "KTOA"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 17": "R17",
+        "RNAV Runway 9L": "R9L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway niner left": "9L",
+        "visual approach runway one seven": "17",
+        "visual niner left": "9L",
+        "visual one seven": "17",
+        "visual runway niner left": "9L",
+        "visual runway one seven": "17"
+      },
+      "ApproachFixes": {
+        "R17": {
+          "Asixy": "ASIXY",
+          "Jugal": "JUGAL",
+          "Robin": "ROBNN",
+          "Tomty": "TOMTY"
+        },
+        "R9L": {
+          "Capos": "CAPOS",
+          "Carif": "CARIF",
+          "Tocod": "TOCOD",
+          "Tyler": "TILRE"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 17",
+      "DepartureAirport": "KTOA",
+      "Route": [
+        "ASIXY",
+        "JUGAL",
+        "TOMTY",
+        "KSEE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ASIXY",
+          "Location": "N033.04.09.417,W117.06.06.174"
+        },
+        {
+          "Fix": "JUGAL",
+          "Location": "N032.55.54.757,W117.00.52.212"
+        },
+        {
+          "Fix": "TOMTY",
+          "Location": "N032.53.11.830,W116.59.40.444"
+        },
+        {
+          "Fix": "KSEE",
+          "Location": "N032.49.34.397,W116.58.20.793"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ROBNN",
+            "Location": "N033.12.12.527,W117.06.12.573",
+            "IAF": true
+          },
+          {
+            "Fix": "ASIXY",
+            "Location": "N033.04.09.417,W117.06.06.174",
+            "IF": true
+          },
+          {
+            "Fix": "JUGAL",
+            "Location": "N032.55.54.757,W117.00.52.212",
+            "FAF": true
+          },
+          {
+            "Fix": "TOMTY",
+            "Location": "N032.53.11.830,W116.59.40.444"
+          }
+        ]
+      ],
+      "Position": "N033.12.33.291,W117.19.49.050",
+      "Altitude": 7000,
+      "Heading": 116,
+      "Speed": 145,
+      "State": "cleared approach",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "9L",
+        "27R",
+        "9R",
+        "27L",
+        "17",
+        "35"
+      ]
+    },
+    "meridian seven four victor": {
+      "Callsign": "N4174V/T",
+      "AircraftType": "P46T",
+      "Fixes": {
+        "Adam": "ADAMM",
+        "Bayji": "BAYJY",
+        "Dana": "DANAH",
+        "Darts": "DARTS",
+        "EL TORO": "ELB",
+        "Elmo": "ELMOO",
+        "Gillespie": "KSEE",
+        "Itsme": "ITSME",
+        "Jogit": "JOGIT",
+        "Kelps": "KELPS",
+        "OCEANSIDE": "OCN",
+        "Pirro": "PIRRO",
+        "Poxku": "POXKU",
+        "Prado": "PRADO",
+        "Purms": "PURMS",
+        "Randal": "RNDAL",
+        "SANTA MONICA": "SMO",
+        "Santa Monica Municipal": "KSMO",
+        "Wokro": "WOKRO"
+      },
+      "DepartureAirport": "KSEE",
+      "Route": [
+        "OCN",
+        "KELPS",
+        "DANAH",
+        "ELB",
+        "WOKRO",
+        "JOGIT",
+        "POXKU",
+        "PRADO",
+        "RNDAL",
+        "BAYJY",
+        "ADAMM",
+        "PIRRO",
+        "ITSME",
+        "ELMOO",
+        "PURMS",
+        "DARTS",
+        "SMO",
+        "KSMO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OCN",
+          "Location": "N033.14.26.285,W117.25.03.781"
+        },
+        {
+          "Fix": "KELPS",
+          "Location": "N033.19.27.118,W117.30.54.190"
+        },
+        {
+          "Fix": "DANAH",
+          "Location": "N033.28.51.623,W117.41.54.166"
+        },
+        {
+          "Fix": "ELB",
+          "Location": "N033.40.33.732,W117.43.51.939"
+        },
+        {
+          "Fix": "WOKRO",
+          "Location": "N033.45.43.148,W117.46.17.563"
+        },
+        {
+          "Fix": "JOGIT",
+          "Location": "N033.46.54.340,W117.46.51.071"
+        },
+        {
+          "Fix": "POXKU",
+          "Location": "N033.51.13.466,W117.46.56.510"
+        },
+        {
+          "Fix": "PRADO",
+          "Location": "N033.55.23.419,W117.47.01.701"
+        },
+        {
+          "Fix": "RNDAL",
+          "Location": "N033.58.29.925,W117.47.05.628"
+        },
+        {
+          "Fix": "BAYJY",
+          "Location": "N034.00.26.463,W117.47.08.100"
+        },
+        {
+          "Fix": "ADAMM",
+          "Location": "N034.01.01.372,W117.49.00.545"
+        },
+        {
+          "Fix": "PIRRO",
+          "Location": "N034.02.07.606,W117.52.34.806"
+        },
+        {
+          "Fix": "ITSME",
+          "Location": "N034.04.30.071,W118.00.17.303"
+        },
+        {
+          "Fix": "ELMOO",
+          "Location": "N034.05.54.597,W118.04.52.538"
+        },
+        {
+          "Fix": "PURMS",
+          "Location": "N034.07.26.388,W118.09.52.382"
+        },
+        {
+          "Fix": "DARTS",
+          "Location": "N034.09.21.772,W118.16.10.559"
+        },
+        {
+          "Fix": "SMO",
+          "Location": "N034.00.36.886,W118.27.24.158"
+        },
+        {
+          "Fix": "KSMO",
+          "Location": "N034.00.56.964,W118.27.04.685"
+        }
+      ],
+      "Position": "N033.12.26.781,W117.22.48.182",
+      "Altitude": 6000,
+      "Heading": 305,
+      "Speed": 234,
+      "State": "departure",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N",
+      "AddressingForm": 1
+    },
+    "november four one seven four victor": {
+      "Callsign": "N4174V",
+      "AircraftType": "P46T",
+      "Fixes": {
+        "Adam": "ADAMM",
+        "Bayji": "BAYJY",
+        "Dana": "DANAH",
+        "Darts": "DARTS",
+        "EL TORO": "ELB",
+        "Elmo": "ELMOO",
+        "Gillespie": "KSEE",
+        "Itsme": "ITSME",
+        "Jogit": "JOGIT",
+        "Kelps": "KELPS",
+        "OCEANSIDE": "OCN",
+        "Pirro": "PIRRO",
+        "Poxku": "POXKU",
+        "Prado": "PRADO",
+        "Purms": "PURMS",
+        "Randal": "RNDAL",
+        "SANTA MONICA": "SMO",
+        "Santa Monica Municipal": "KSMO",
+        "Wokro": "WOKRO"
+      },
+      "DepartureAirport": "KSEE",
+      "Route": [
+        "OCN",
+        "KELPS",
+        "DANAH",
+        "ELB",
+        "WOKRO",
+        "JOGIT",
+        "POXKU",
+        "PRADO",
+        "RNDAL",
+        "BAYJY",
+        "ADAMM",
+        "PIRRO",
+        "ITSME",
+        "ELMOO",
+        "PURMS",
+        "DARTS",
+        "SMO",
+        "KSMO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OCN",
+          "Location": "N033.14.26.285,W117.25.03.781"
+        },
+        {
+          "Fix": "KELPS",
+          "Location": "N033.19.27.118,W117.30.54.190"
+        },
+        {
+          "Fix": "DANAH",
+          "Location": "N033.28.51.623,W117.41.54.166"
+        },
+        {
+          "Fix": "ELB",
+          "Location": "N033.40.33.732,W117.43.51.939"
+        },
+        {
+          "Fix": "WOKRO",
+          "Location": "N033.45.43.148,W117.46.17.563"
+        },
+        {
+          "Fix": "JOGIT",
+          "Location": "N033.46.54.340,W117.46.51.071"
+        },
+        {
+          "Fix": "POXKU",
+          "Location": "N033.51.13.466,W117.46.56.510"
+        },
+        {
+          "Fix": "PRADO",
+          "Location": "N033.55.23.419,W117.47.01.701"
+        },
+        {
+          "Fix": "RNDAL",
+          "Location": "N033.58.29.925,W117.47.05.628"
+        },
+        {
+          "Fix": "BAYJY",
+          "Location": "N034.00.26.463,W117.47.08.100"
+        },
+        {
+          "Fix": "ADAMM",
+          "Location": "N034.01.01.372,W117.49.00.545"
+        },
+        {
+          "Fix": "PIRRO",
+          "Location": "N034.02.07.606,W117.52.34.806"
+        },
+        {
+          "Fix": "ITSME",
+          "Location": "N034.04.30.071,W118.00.17.303"
+        },
+        {
+          "Fix": "ELMOO",
+          "Location": "N034.05.54.597,W118.04.52.538"
+        },
+        {
+          "Fix": "PURMS",
+          "Location": "N034.07.26.388,W118.09.52.382"
+        },
+        {
+          "Fix": "DARTS",
+          "Location": "N034.09.21.772,W118.16.10.559"
+        },
+        {
+          "Fix": "SMO",
+          "Location": "N034.00.36.886,W118.27.24.158"
+        },
+        {
+          "Fix": "KSMO",
+          "Location": "N034.00.56.964,W118.27.04.685"
+        }
+      ],
+      "Position": "N033.12.26.781,W117.22.48.182",
+      "Altitude": 6000,
+      "Heading": 305,
+      "Speed": 234,
+      "State": "departure",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N"
+    },
+    "november niner one one zero": {
+      "Callsign": "N9110",
+      "Fixes": {
+        "Ramona": "KRNM",
+        "Riverside Municipal": "KRAL"
+      },
+      "DepartureAirport": "KRNM",
+      "Position": "N033.22.38.020,W117.13.57.625",
+      "Altitude": 6500,
+      "Heading": 349,
+      "Speed": 128,
+      "State": "arrival",
+      "ControllerFrequency": "5N",
+      "TrackingController": "3V"
+    },
+    "november seven brahvo": {
+      "Callsign": "N7B",
+      "LastAddressed": true,
+      "Fixes": {
+        "Long Beach": "KLGB",
+        "McClellan-Palomar": "KCRQ"
+      },
+      "CandidateApproaches": {
+        "RNAV Z Runway 6": "RZ6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "RZ6": {
+          "Degle": "DEGLE",
+          "Flee": "FLEEE",
+          "Holvi": "HOLVI",
+          "JULIAN": "JLI",
+          "Pasmy": "PASME",
+          "Pass-if": "PACIF",
+          "Robin": "ROBNN",
+          "Tanner": "TANNR",
+          "Trip": "TRRIP",
+          "Yagzy": "YAGZY",
+          "Zasog": "ZASOG",
+          "swag": "SWWAG"
+        }
+      },
+      "DepartureAirport": "KLGB",
+      "Position": "N033.13.10.452,W117.26.05.002",
+      "Altitude": 2500,
+      "Heading": 60,
+      "Speed": 159,
+      "AssignedHeading": 60,
+      "State": "arrival",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N"
+    },
+    "november six seven four six tango": {
+      "Callsign": "N6746T",
+      "AircraftType": "BE36",
+      "Fixes": {
+        "Asixy": "ASIXY",
+        "Gillespie": "KSEE",
+        "Jugal": "JUGAL",
+        "Tomty": "TOMTY",
+        "Zamperini": "KTOA"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 17": "R17",
+        "RNAV Runway 9L": "R9L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway niner left": "9L",
+        "visual approach runway one seven": "17",
+        "visual niner left": "9L",
+        "visual one seven": "17",
+        "visual runway niner left": "9L",
+        "visual runway one seven": "17"
+      },
+      "ApproachFixes": {
+        "R17": {
+          "Asixy": "ASIXY",
+          "Jugal": "JUGAL",
+          "Robin": "ROBNN",
+          "Tomty": "TOMTY"
+        },
+        "R9L": {
+          "Capos": "CAPOS",
+          "Carif": "CARIF",
+          "Tocod": "TOCOD",
+          "Tyler": "TILRE"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 17",
+      "DepartureAirport": "KTOA",
+      "Route": [
+        "ASIXY",
+        "JUGAL",
+        "TOMTY",
+        "KSEE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ASIXY",
+          "Location": "N033.04.09.417,W117.06.06.174"
+        },
+        {
+          "Fix": "JUGAL",
+          "Location": "N032.55.54.757,W117.00.52.212"
+        },
+        {
+          "Fix": "TOMTY",
+          "Location": "N032.53.11.830,W116.59.40.444"
+        },
+        {
+          "Fix": "KSEE",
+          "Location": "N032.49.34.397,W116.58.20.793"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ROBNN",
+            "Location": "N033.12.12.527,W117.06.12.573",
+            "IAF": true
+          },
+          {
+            "Fix": "ASIXY",
+            "Location": "N033.04.09.417,W117.06.06.174",
+            "IF": true
+          },
+          {
+            "Fix": "JUGAL",
+            "Location": "N032.55.54.757,W117.00.52.212",
+            "FAF": true
+          },
+          {
+            "Fix": "TOMTY",
+            "Location": "N032.53.11.830,W116.59.40.444"
+          }
+        ]
+      ],
+      "Position": "N033.12.33.291,W117.19.49.050",
+      "Altitude": 7000,
+      "Heading": 116,
+      "Speed": 145,
+      "State": "cleared approach",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N",
+      "LAHSORunways": [
+        "9L",
+        "27R",
+        "9R",
+        "27L",
+        "17",
+        "35"
+      ]
+    },
+    "november six six seven one six": {
+      "Callsign": "N66716",
+      "Fixes": {
+        "Long Beach": "KLGB",
+        "Ramona": "KRNM"
+      },
+      "DepartureAirport": "KLGB",
+      "Position": "N033.06.35.329,W117.11.19.971",
+      "Altitude": 5500,
+      "Heading": 98,
+      "Speed": 135,
+      "State": "arrival",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N"
+    },
+    "piper meridian seven four victor": {
+      "Callsign": "N4174V/T",
+      "AircraftType": "P46T",
+      "Fixes": {
+        "Adam": "ADAMM",
+        "Bayji": "BAYJY",
+        "Dana": "DANAH",
+        "Darts": "DARTS",
+        "EL TORO": "ELB",
+        "Elmo": "ELMOO",
+        "Gillespie": "KSEE",
+        "Itsme": "ITSME",
+        "Jogit": "JOGIT",
+        "Kelps": "KELPS",
+        "OCEANSIDE": "OCN",
+        "Pirro": "PIRRO",
+        "Poxku": "POXKU",
+        "Prado": "PRADO",
+        "Purms": "PURMS",
+        "Randal": "RNDAL",
+        "SANTA MONICA": "SMO",
+        "Santa Monica Municipal": "KSMO",
+        "Wokro": "WOKRO"
+      },
+      "DepartureAirport": "KSEE",
+      "Route": [
+        "OCN",
+        "KELPS",
+        "DANAH",
+        "ELB",
+        "WOKRO",
+        "JOGIT",
+        "POXKU",
+        "PRADO",
+        "RNDAL",
+        "BAYJY",
+        "ADAMM",
+        "PIRRO",
+        "ITSME",
+        "ELMOO",
+        "PURMS",
+        "DARTS",
+        "SMO",
+        "KSMO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OCN",
+          "Location": "N033.14.26.285,W117.25.03.781"
+        },
+        {
+          "Fix": "KELPS",
+          "Location": "N033.19.27.118,W117.30.54.190"
+        },
+        {
+          "Fix": "DANAH",
+          "Location": "N033.28.51.623,W117.41.54.166"
+        },
+        {
+          "Fix": "ELB",
+          "Location": "N033.40.33.732,W117.43.51.939"
+        },
+        {
+          "Fix": "WOKRO",
+          "Location": "N033.45.43.148,W117.46.17.563"
+        },
+        {
+          "Fix": "JOGIT",
+          "Location": "N033.46.54.340,W117.46.51.071"
+        },
+        {
+          "Fix": "POXKU",
+          "Location": "N033.51.13.466,W117.46.56.510"
+        },
+        {
+          "Fix": "PRADO",
+          "Location": "N033.55.23.419,W117.47.01.701"
+        },
+        {
+          "Fix": "RNDAL",
+          "Location": "N033.58.29.925,W117.47.05.628"
+        },
+        {
+          "Fix": "BAYJY",
+          "Location": "N034.00.26.463,W117.47.08.100"
+        },
+        {
+          "Fix": "ADAMM",
+          "Location": "N034.01.01.372,W117.49.00.545"
+        },
+        {
+          "Fix": "PIRRO",
+          "Location": "N034.02.07.606,W117.52.34.806"
+        },
+        {
+          "Fix": "ITSME",
+          "Location": "N034.04.30.071,W118.00.17.303"
+        },
+        {
+          "Fix": "ELMOO",
+          "Location": "N034.05.54.597,W118.04.52.538"
+        },
+        {
+          "Fix": "PURMS",
+          "Location": "N034.07.26.388,W118.09.52.382"
+        },
+        {
+          "Fix": "DARTS",
+          "Location": "N034.09.21.772,W118.16.10.559"
+        },
+        {
+          "Fix": "SMO",
+          "Location": "N034.00.36.886,W118.27.24.158"
+        },
+        {
+          "Fix": "KSMO",
+          "Location": "N034.00.56.964,W118.27.04.685"
+        }
+      ],
+      "Position": "N033.12.26.781,W117.22.48.182",
+      "Altitude": 6000,
+      "Heading": 305,
+      "Speed": 234,
+      "State": "departure",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November Seven Bravo Zuma Navigation\"",
+    "[local-stt] tokens: [november seven bravo zuma navigation]",
+    "[local-stt] callsign N7B [0,3): evidence 11.60 (name 1.00, ident 1.00), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"N7B AGAIN\" (time=3.74ms) ==="
+  ],
+  "report": "2026-12-01/074543.259-6576"
+}

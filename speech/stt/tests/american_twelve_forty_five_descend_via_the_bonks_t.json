@@ -1,0 +1,625 @@
+{
+  "time": "2026-12-06T17:35:20.417325488Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "GMJI4PV36DI2V4CYUEFAKMRAIY",
+  "transcript": "american twelve forty five descend via the bonks three arrival",
+  "whisper_duration_ms": 60.621,
+  "audio_duration_ms": 4488,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "AAL1245",
+  "command": "DVS",
+  "stt_aircraft": {
+    "American 12 45 heavy": {
+      "Callsign": "AAL1245",
+      "LastHeard": true,
+      "AircraftType": "B772",
+      "Fixes": {
+        "Armani": "RMANI",
+        "Blimy": "BLYMY",
+        "Capone": "KPONE",
+        "Chum": "CHUUM",
+        "DOLPHIN": "DHP",
+        "Fende": "FENDE",
+        "Gloria": "GLRIA",
+        "Gucci": "GUCCI",
+        "Madonna": "MDONA",
+        "Miami": "KMIA",
+        "Vepco": "VEPCO",
+        "piano": "PIANA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12": "I12",
+        "ILS Runway 8R": "I8R",
+        "ILS Runway 9": "I9",
+        "Localizer Runway 8L": "L8L",
+        "RNAV Runway 9": "R9",
+        "RNAV Y Runway 12": "RY12",
+        "RNAV Y Runway 8L": "RY8L",
+        "RNAV Y Runway 8R": "RY8R",
+        "RNAV Z Runway 12": "RZ12",
+        "RNAV Z Runway 8L": "RZ8L",
+        "RNAV Z Runway 8R": "RZ8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway eight right": "8R",
+        "visual approach runway niner": "9",
+        "visual approach runway one two": "12",
+        "visual eight left": "8L",
+        "visual eight right": "8R",
+        "visual niner": "9",
+        "visual one two": "12",
+        "visual runway eight left": "8L",
+        "visual runway eight right": "8R",
+        "visual runway niner": "9",
+        "visual runway one two": "12"
+      },
+      "ApproachFixes": {
+        "I12": {
+          "DOLPHIN": "DHP",
+          "Gloria": "GLRIA",
+          "Vepco": "VEPCO",
+          "piano": "PIANA"
+        },
+        "I8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        },
+        "I9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "grit": "GRITT"
+        },
+        "L8L": {
+          "Licey": "LICEY",
+          "Paboy": "PABOY"
+        },
+        "R9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "Wukvu": "WUKVU",
+          "grit": "GRITT"
+        },
+        "RY12": {
+          "Fender": "FENDR",
+          "Gloria": "GLRIA",
+          "Havoc": "HAVOC",
+          "Vepco": "VEPCO",
+          "piano": "PIANA"
+        },
+        "RY8L": {
+          "Bracey": "BRACY",
+          "Froth": "FROTH",
+          "Kacde": "KACDE",
+          "Vicuv": "VICUV"
+        },
+        "RY8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        },
+        "RZ12": {
+          "Fogso": "FOGSO",
+          "Gloria": "GLRIA",
+          "Vepco": "VEPCO",
+          "piano": "PIANA",
+          "worppe": "WORPP"
+        },
+        "RZ8L": {
+          "Bracey": "BRACY",
+          "Froth": "FROTH",
+          "Kacde": "KACDE",
+          "Vicuv": "VICUV"
+        },
+        "RZ8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12",
+      "DepartureAirport": "EGLL",
+      "STAR": "BNFSH3",
+      "Route": [
+        "FENDE",
+        "GUCCI",
+        "BLYMY",
+        "RMANI",
+        "MDONA",
+        "KPONE",
+        "CHUUM",
+        "KMIA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FENDE",
+          "Location": "N026.04.09.904,W080.03.50.328"
+        },
+        {
+          "Fix": "GUCCI",
+          "Location": "N025.55.21.908,W080.06.07.465"
+        },
+        {
+          "Fix": "BLYMY",
+          "Location": "N025.52.45.483,W080.09.19.863"
+        },
+        {
+          "Fix": "RMANI",
+          "Location": "N025.52.42.771,W080.11.32.880"
+        },
+        {
+          "Fix": "MDONA",
+          "Location": "N025.52.31.538,W080.17.24.909"
+        },
+        {
+          "Fix": "KPONE",
+          "Location": "N025.56.15.604,W080.25.05.099"
+        },
+        {
+          "Fix": "CHUUM",
+          "Location": "N025.56.12.418,W080.28.24.748"
+        },
+        {
+          "Fix": "KMIA",
+          "Location": "N025.47.43.298,W080.17.24.415"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DHP",
+            "Location": "N025.47.59.866,W080.20.56.533"
+          },
+          {
+            "Fix": "GLRIA",
+            "Location": "N025.55.24.215,W080.32.44.382",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "PIANA",
+            "Location": "N025.52.27.088,W080.26.56.473"
+          },
+          {
+            "Fix": "VEPCO",
+            "Location": "N025.50.54.295,W080.23.54.512",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N026.11.02.406,W080.02.15.955",
+      "Altitude": 16000,
+      "Heading": 198,
+      "Speed": 319,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27",
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    },
+    "American eight zero three": {
+      "Callsign": "AAL803",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Armani": "RMANI",
+        "Blimy": "BLYMY",
+        "Bonefish": "BNFSH",
+        "Capone": "KPONE",
+        "Cast": "CASTT",
+        "Chum": "CHUUM",
+        "DOLPHIN": "DHP",
+        "Fende": "FENDE",
+        "Gloria": "GLRIA",
+        "Gucci": "GUCCI",
+        "Madonna": "MDONA",
+        "Miami": "KMIA",
+        "Vepco": "VEPCO",
+        "Woosa": "WOOSA",
+        "piano": "PIANA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12": "I12",
+        "ILS Runway 8R": "I8R",
+        "ILS Runway 9": "I9",
+        "Localizer Runway 8L": "L8L",
+        "RNAV Runway 9": "R9",
+        "RNAV Y Runway 12": "RY12",
+        "RNAV Y Runway 8L": "RY8L",
+        "RNAV Y Runway 8R": "RY8R",
+        "RNAV Z Runway 12": "RZ12",
+        "RNAV Z Runway 8L": "RZ8L",
+        "RNAV Z Runway 8R": "RZ8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway eight right": "8R",
+        "visual approach runway niner": "9",
+        "visual approach runway one two": "12",
+        "visual eight left": "8L",
+        "visual eight right": "8R",
+        "visual niner": "9",
+        "visual one two": "12",
+        "visual runway eight left": "8L",
+        "visual runway eight right": "8R",
+        "visual runway niner": "9",
+        "visual runway one two": "12"
+      },
+      "ApproachFixes": {
+        "I12": {
+          "DOLPHIN": "DHP",
+          "Gloria": "GLRIA",
+          "Vepco": "VEPCO",
+          "piano": "PIANA"
+        },
+        "I8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        },
+        "I9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "grit": "GRITT"
+        },
+        "L8L": {
+          "Licey": "LICEY",
+          "Paboy": "PABOY"
+        },
+        "R9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "Wukvu": "WUKVU",
+          "grit": "GRITT"
+        },
+        "RY12": {
+          "Fender": "FENDR",
+          "Gloria": "GLRIA",
+          "Havoc": "HAVOC",
+          "Vepco": "VEPCO",
+          "piano": "PIANA"
+        },
+        "RY8L": {
+          "Bracey": "BRACY",
+          "Froth": "FROTH",
+          "Kacde": "KACDE",
+          "Vicuv": "VICUV"
+        },
+        "RY8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        },
+        "RZ12": {
+          "Fogso": "FOGSO",
+          "Gloria": "GLRIA",
+          "Vepco": "VEPCO",
+          "piano": "PIANA",
+          "worppe": "WORPP"
+        },
+        "RZ8L": {
+          "Bracey": "BRACY",
+          "Froth": "FROTH",
+          "Kacde": "KACDE",
+          "Vicuv": "VICUV"
+        },
+        "RZ8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12",
+      "DepartureAirport": "KJFK",
+      "STAR": "BNFSH3",
+      "Route": [
+        "WOOSA",
+        "CASTT",
+        "BNFSH",
+        "FENDE",
+        "GUCCI",
+        "BLYMY",
+        "RMANI",
+        "MDONA",
+        "KPONE",
+        "CHUUM",
+        "KMIA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WOOSA",
+          "Location": "N026.23.04.579,W079.48.49.421"
+        },
+        {
+          "Fix": "CASTT",
+          "Location": "N026.19.33.175,W079.54.27.526"
+        },
+        {
+          "Fix": "BNFSH",
+          "Location": "N026.15.15.827,W080.01.18.140"
+        },
+        {
+          "Fix": "FENDE",
+          "Location": "N026.04.09.904,W080.03.50.328"
+        },
+        {
+          "Fix": "GUCCI",
+          "Location": "N025.55.21.908,W080.06.07.465"
+        },
+        {
+          "Fix": "BLYMY",
+          "Location": "N025.52.45.483,W080.09.19.863"
+        },
+        {
+          "Fix": "RMANI",
+          "Location": "N025.52.42.771,W080.11.32.880"
+        },
+        {
+          "Fix": "MDONA",
+          "Location": "N025.52.31.538,W080.17.24.909"
+        },
+        {
+          "Fix": "KPONE",
+          "Location": "N025.56.15.604,W080.25.05.099"
+        },
+        {
+          "Fix": "CHUUM",
+          "Location": "N025.56.12.418,W080.28.24.748"
+        },
+        {
+          "Fix": "KMIA",
+          "Location": "N025.47.43.298,W080.17.24.415"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DHP",
+            "Location": "N025.47.59.866,W080.20.56.533"
+          },
+          {
+            "Fix": "GLRIA",
+            "Location": "N025.55.24.215,W080.32.44.382",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "PIANA",
+            "Location": "N025.52.27.088,W080.26.56.473"
+          },
+          {
+            "Fix": "VEPCO",
+            "Location": "N025.50.54.295,W080.23.54.512",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N026.26.56.308,W079.44.05.562",
+      "Altitude": 16000,
+      "Heading": 228,
+      "Speed": 354,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27",
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    },
+    "Speedbird 20 46 heavy": {
+      "Callsign": "BAW2046",
+      "AircraftType": "B772",
+      "Fixes": {
+        "Capone": "KPONE",
+        "Chum": "CHUUM",
+        "DOLPHIN": "DHP",
+        "Gloria": "GLRIA",
+        "Miami": "KMIA",
+        "Vepco": "VEPCO",
+        "piano": "PIANA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 12": "I12",
+        "ILS Runway 8R": "I8R",
+        "ILS Runway 9": "I9",
+        "Localizer Runway 8L": "L8L",
+        "RNAV Runway 9": "R9",
+        "RNAV Y Runway 12": "RY12",
+        "RNAV Y Runway 8L": "RY8L",
+        "RNAV Y Runway 8R": "RY8R",
+        "RNAV Z Runway 12": "RZ12",
+        "RNAV Z Runway 8L": "RZ8L",
+        "RNAV Z Runway 8R": "RZ8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway eight right": "8R",
+        "visual approach runway niner": "9",
+        "visual approach runway one two": "12",
+        "visual eight left": "8L",
+        "visual eight right": "8R",
+        "visual niner": "9",
+        "visual one two": "12",
+        "visual runway eight left": "8L",
+        "visual runway eight right": "8R",
+        "visual runway niner": "9",
+        "visual runway one two": "12"
+      },
+      "ApproachFixes": {
+        "I12": {
+          "DOLPHIN": "DHP",
+          "Gloria": "GLRIA",
+          "Vepco": "VEPCO",
+          "piano": "PIANA"
+        },
+        "I8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        },
+        "I9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "grit": "GRITT"
+        },
+        "L8L": {
+          "Licey": "LICEY",
+          "Paboy": "PABOY"
+        },
+        "R9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "Wukvu": "WUKVU",
+          "grit": "GRITT"
+        },
+        "RY12": {
+          "Fender": "FENDR",
+          "Gloria": "GLRIA",
+          "Havoc": "HAVOC",
+          "Vepco": "VEPCO",
+          "piano": "PIANA"
+        },
+        "RY8L": {
+          "Bracey": "BRACY",
+          "Froth": "FROTH",
+          "Kacde": "KACDE",
+          "Vicuv": "VICUV"
+        },
+        "RY8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        },
+        "RZ12": {
+          "Fogso": "FOGSO",
+          "Gloria": "GLRIA",
+          "Vepco": "VEPCO",
+          "piano": "PIANA",
+          "worppe": "WORPP"
+        },
+        "RZ8L": {
+          "Bracey": "BRACY",
+          "Froth": "FROTH",
+          "Kacde": "KACDE",
+          "Vicuv": "VICUV"
+        },
+        "RZ8R": {
+          "Bozzy": "BOZZE",
+          "Lawn": "LAWNN",
+          "chrome": "KROME",
+          "copra": "COPRA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 12",
+      "DepartureAirport": "EGLL",
+      "STAR": "BNFSH3",
+      "Route": [
+        "KPONE",
+        "CHUUM",
+        "KMIA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KPONE",
+          "Location": "N025.56.15.604,W080.25.05.099"
+        },
+        {
+          "Fix": "CHUUM",
+          "Location": "N025.56.12.418,W080.28.24.748"
+        },
+        {
+          "Fix": "KMIA",
+          "Location": "N025.47.43.298,W080.17.24.415"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DHP",
+            "Location": "N025.47.59.866,W080.20.56.533"
+          },
+          {
+            "Fix": "GLRIA",
+            "Location": "N025.55.24.215,W080.32.44.382",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "PIANA",
+            "Location": "N025.52.27.088,W080.26.56.473"
+          },
+          {
+            "Fix": "VEPCO",
+            "Location": "N025.50.54.295,W080.23.54.512",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N025.53.23.757,W080.19.16.201",
+      "Altitude": 16000,
+      "Heading": 302,
+      "Speed": 309,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "8L",
+        "26R",
+        "8R",
+        "26L",
+        "9",
+        "27",
+        "12",
+        "30",
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"american twelve forty five descend via the bonks three arrival\"",
+    "[local-stt] tokens: [american twelve forty five descend via the bonks three arrival]",
+    "[local-stt]   [4,10) \"descend|descending via [the] {unknown_name} arrival [{star_transition}] [{except}]\" -\u003e [DVS] (evidence 9.85)",
+    "[local-stt] callsign AAL1245 [0,4): evidence 13.60 (name 1.00, ident 1.00), instructions 7.85 [DVS]",
+    "[local-stt] === DecodeTranscript END: \"AAL1245 DVS\" (time=8.9247ms) ==="
+  ],
+  "report": "2026-12-06/173520.417-3377"
+}

@@ -1,0 +1,106 @@
+{
+  "time": "2026-12-07T07:31:19.905864313Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "F4TAPUFVEKIPH72U7SICAEKPID",
+  "transcript": "delta six ninety four",
+  "retry_transcript": "delta six ninety four marshaller",
+  "whisper_duration_ms": 99.736,
+  "audio_duration_ms": 2184,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "DAL690",
+  "command": "AGAIN",
+  "stt_aircraft": {
+    "Delta six 90": {
+      "Callsign": "DAL690",
+      "LastHeard": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bagout": "BGOUT",
+        "Etore": "ETORE",
+        "Femon": "FEMON",
+        "Jinos": "JINOS",
+        "Pulec": "PULEC",
+        "Seashell": "CSHEL",
+        "Southwest Florida": "KRSW",
+        "Viyap": "VIYAP",
+        "smells": "SMELZ"
+      },
+      "DepartureAirport": "KRSW",
+      "SID": "CSHEL8",
+      "Route": [
+        "CSHEL",
+        "BGOUT",
+        "PULEC",
+        "SMELZ",
+        "JINOS",
+        "ETORE",
+        "FEMON",
+        "VIYAP",
+        "KBOS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CSHEL",
+          "Location": "N027.01.24.320,W081.44.40.801"
+        },
+        {
+          "Fix": "BGOUT",
+          "Location": "N027.23.26.442,W081.52.18.134"
+        },
+        {
+          "Fix": "PULEC",
+          "Location": "N027.46.45.949,W082.00.25.708"
+        },
+        {
+          "Fix": "SMELZ",
+          "Location": "N028.04.58.999,W082.06.33.997"
+        },
+        {
+          "Fix": "JINOS",
+          "Location": "N028.28.46.000,W082.08.51.985"
+        },
+        {
+          "Fix": "ETORE",
+          "Location": "N029.41.48.995,W081.40.47.753"
+        },
+        {
+          "Fix": "FEMON",
+          "Location": "N030.27.31.574,W081.23.36.192"
+        },
+        {
+          "Fix": "VIYAP",
+          "Location": "N031.15.08.150,W081.26.08.188"
+        },
+        {
+          "Fix": "KBOS",
+          "Location": "N042.21.46.590,W071.00.22.988"
+        }
+      ],
+      "Position": "N026.33.23.329,W081.43.28.813",
+      "HeadingLeg": true,
+      "Altitude": 1718,
+      "Heading": 60,
+      "Speed": 194,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"delta six ninety four\"",
+    "[local-stt] tokens: [delta six ninety four]",
+    "[local-stt] callsign DAL690 [0,3): evidence 8.80 (name 1.00, ident 1.00), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"DAL690 AGAIN\" (time=3.6404ms) ===",
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"delta six ninety four marshaller\"",
+    "[local-stt] tokens: [delta six ninety four marshaller]",
+    "[local-stt] callsign DAL690 [0,3): evidence 8.80 (name 1.00, ident 1.00), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"DAL690 AGAIN\" (time=3.2286ms) ===",
+    "[local-stt] retry: first transcript \"delta six ninety four\" -\u003e \"DAL690 AGAIN\" is inconclusive; second transcript \"delta six ninety four marshaller\" -\u003e \"DAL690 AGAIN\"; the first stands"
+  ],
+  "report": "2026-12-07/073119.905-4070"
+}

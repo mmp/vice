@@ -1,0 +1,322 @@
+{
+  "time": "2026-11-20T05:03:56.290960608Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "E2NT2IKEJYXI3RKQZZUAM5BEQZ",
+  "transcript": "delta six eight eight seven descend via the sea four arrival dfw altimeter three zero zero nine",
+  "retry_transcript": "delta six eight eight seven descend via the sea four arrival dfw altimeter three zero zero nine",
+  "whisper_duration_ms": 459.146,
+  "audio_duration_ms": 4552,
+  "processor": "GPU: NVIDIA GeForce RTX 3080 (10267MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "DAL687",
+  "command": "DVS",
+  "stt_aircraft": {
+    "American 50 47": {
+      "Callsign": "AAL5047",
+      "AircraftType": "B738",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "TULSA": "TUL"
+      },
+      "Route": [
+        "TUL",
+        "KFSD"
+      ],
+      "Altitude": 29107,
+      "Heading": 27,
+      "Speed": 429,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    },
+    "American 55": {
+      "Callsign": "AAL55",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Leather": "LETHR",
+        "Neck": "NECKK",
+        "Proud": "PROWD",
+        "Sailor": "SAYLR",
+        "Seever": "SEEVR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "PROWD",
+        "LETHR",
+        "NECKK",
+        "SAYLR",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 34000,
+      "Heading": 297,
+      "Speed": 458,
+      "AssignedAltitude": 34000,
+      "AssignedHeading": 360,
+      "AssignedSpeed": "M75",
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "American one 34": {
+      "Callsign": "AAL134",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Blue Ridge": "BRDJE",
+        "Just": "JUSST",
+        "Seever": "SEEVR",
+        "Them": "THEMM",
+        "switch": "SWTCH"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "JUSST",
+        "SWTCH",
+        "THEMM",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 27495,
+      "Heading": 215,
+      "Speed": 449,
+      "AssignedAltitude": 34000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "Delta six 87": {
+      "Callsign": "DAL687",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Chimley": "CHMLI",
+        "Just": "JUSST",
+        "Please": "PLEZE",
+        "Them": "THEMM",
+        "switch": "SWTCH"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven center": "17C",
+        "visual approach runway one seven left": "17L",
+        "visual one seven center": "17C",
+        "visual one seven left": "17L",
+        "visual runway one seven center": "17C",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I7L": {
+          "Drake": "DRAAK",
+          "G. Bush": "GBUSH",
+          "Inwood": "INWOD",
+          "Rivet": "RIVET"
+        }
+      },
+      "STAR": "SEEVR4",
+      "Route": [
+        "PLEZE",
+        "CHMLI",
+        "JUSST",
+        "SWTCH",
+        "THEMM",
+        "SEEVR",
+        "BRDJE",
+        "NUSSS",
+        "YAHBT",
+        "KDFW"
+      ],
+      "Altitude": 34000,
+      "Heading": 215,
+      "Speed": 495,
+      "AssignedAltitude": 34000,
+      "AssignedSpeed": "M81",
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13L",
+        "31R",
+        "13L",
+        "31R"
+      ]
+    },
+    "Envoy 81 11": {
+      "Callsign": "ENY8111",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "FORT SMITH": "FSM",
+        "MC ALESTER": "MLC",
+        "Springfield Branson National": "KSGF"
+      },
+      "Route": [
+        "MLC",
+        "FSM",
+        "KSGF"
+      ],
+      "Altitude": 28214,
+      "Heading": 33,
+      "Speed": 439,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    },
+    "Fedex one 88 heavy": {
+      "Callsign": "FDX188",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Club": "KLUBB",
+        "Dimple": "DIMPL",
+        "Dwine": "DWINE",
+        "Fakey": "FAKEY",
+        "riffle": "RIFFL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one seven left": "17L",
+        "visual one seven left": "17L",
+        "visual runway one seven left": "17L"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Atrec": "ATREC",
+          "Hangs": "HANGS",
+          "golfs": "GOLFS"
+        }
+      },
+      "STAR": "RIFFL3",
+      "Route": [
+        "KLUBB",
+        "DWINE",
+        "DIMPL",
+        "RIFFL",
+        "FAKEY",
+        "AACES",
+        "KOKC"
+      ],
+      "Altitude": 27485,
+      "Heading": 275,
+      "Speed": 447,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "50",
+      "TrackingController": "50"
+    },
+    "SkyWest 99 78": {
+      "Callsign": "SKW9978",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Dwine": "DWINE",
+        "TULSA": "TUL"
+      },
+      "Route": [
+        "DWINE",
+        "TUL",
+        "KIND"
+      ],
+      "Altitude": 33000,
+      "Heading": 13,
+      "Speed": 458,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "48",
+      "TrackingController": "48"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Delta Six 87 descend via the Seever Four Rival DFW altimeter three zero zero niner\"",
+    "[local-stt] tokens: [delta six 87 descend via the seever four rival dfw altimeter three zero zero niner]",
+    "[local-stt]   [3,9) \"descend|descending via [the] {star} [arrival] [{except}]\" -\u003e [DVS] (evidence 12.92)",
+    "[local-stt]   [10,15) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 15.50)",
+    "[local-stt] callsign DAL687 [0,3): evidence 9.85 (name 1.00, ident 1.00), instructions 25.42 [DVS]",
+    "[local-stt] === DecodeTranscript END: \"DAL687 DVS\" (time=11.8925ms) ==="
+  ],
+  "report": "2026-11-20/050356.290-40"
+}

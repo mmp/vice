@@ -1,0 +1,983 @@
+{
+  "time": "2026-12-07T01:31:30.26930404Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "72ASGV4C2MECHWQKQ7STA6T4LT",
+  "transcript": "united one maintain two five zero knots or greater until modal",
+  "whisper_duration_ms": 40.876,
+  "audio_duration_ms": 3368,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "UAL1",
+  "command": "S250+/UMODLL",
+  "stt_aircraft": {
+    "Air Shuttle 70 zero seven": {
+      "Callsign": "ASH7007",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Edsco": "EDSCO",
+        "Ella": "ELLLA",
+        "Errors": "EERRS",
+        "Estin": "ESTYN",
+        "Fowler": "FAWLR",
+        "Grask": "GRASK",
+        "Helmz": "HELMZ",
+        "Huff": "HUFFF",
+        "Jamatz": "JMATZ",
+        "Laser": "LAZER",
+        "Laws": "LAWWS",
+        "Trea": "TREAA",
+        "Twoot": "TWOOT",
+        "Washington Dulles": "KIAD",
+        "Waxin": "WAXIN",
+        "Yack": "YACKK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1C": "I1C",
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "RNAV Y Runway 1C": "01C",
+        "RNAV Y Runway 1L": "01L",
+        "RNAV Y Runway 1R": "01R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one center": "1C",
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual one center": "1C",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one center": "1C",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R"
+      },
+      "ApproachFixes": {
+        "01C": {
+          "Brody": "BRODY",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Mama": "MAMAA",
+          "Marty": "MRTZY",
+          "Mayfer": "MAYFR",
+          "Model": "MODLL",
+          "Moker": "MOKRR",
+          "Moov": "MOOOV",
+          "Skins": "SKINS",
+          "meest": "MEEST"
+        },
+        "01L": {
+          "Faxes": "FAXES",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Laser": "LAZER",
+          "Waber": "WABER",
+          "Wesva": "WESVA",
+          "Wishy": "WISHY",
+          "Woeful": "WOFUL",
+          "Worth": "WERTH",
+          "wirly": "WIRLY"
+        },
+        "01R": {
+          "Edsco": "EDSCO",
+          "Ella": "ELLLA",
+          "Errors": "EERRS",
+          "Estin": "ESTYN",
+          "Fowler": "FAWLR",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Trea": "TREAA",
+          "Twoot": "TWOOT",
+          "Waxin": "WAXIN"
+        },
+        "I1C": {
+          "Brody": "BRODY",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Mama": "MAMAA",
+          "Marty": "MRTZY",
+          "Mayfer": "MAYFR",
+          "Model": "MODLL",
+          "Moker": "MOKRR",
+          "Moov": "MOOOV",
+          "Skins": "SKINS",
+          "meest": "MEEST"
+        },
+        "I1L": {
+          "Faxes": "FAXES",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Laser": "LAZER",
+          "Waber": "WABER",
+          "Wesva": "WESVA",
+          "Wishy": "WISHY",
+          "Woeful": "WOFUL",
+          "Worth": "WERTH",
+          "wirly": "WIRLY"
+        },
+        "I1R": {
+          "Edsco": "EDSCO",
+          "Ella": "ELLLA",
+          "Errors": "EERRS",
+          "Estin": "ESTYN",
+          "Fowler": "FAWLR",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Trea": "TREAA",
+          "Twoot": "TWOOT",
+          "Waxin": "WAXIN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 1R",
+      "DepartureAirport": "KROC",
+      "Route": [
+        "YACKK",
+        "KIAD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "YACKK",
+          "Location": "N038.54.28.803,W077.21.25.208"
+        },
+        {
+          "Fix": "KIAD",
+          "Location": "N038.56.50.842,W077.27.35.722"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "EERRS",
+            "Location": "N038.30.09.393,W077.26.33.704",
+            "IAF": true
+          },
+          {
+            "Fix": "ELLLA",
+            "Location": "N038.33.52.086,W077.26.30.435"
+          },
+          {
+            "Fix": "FAWLR",
+            "Location": "N038.36.58.249,W077.26.27.661"
+          },
+          {
+            "Fix": "TREAA",
+            "Location": "N038.40.44.252,W077.26.24.310"
+          },
+          {
+            "Fix": "TWOOT",
+            "Location": "N038.43.50.758,W077.26.21.564"
+          },
+          {
+            "Fix": "ESTYN",
+            "Location": "N038.47.08.361,W077.26.18.625",
+            "IF": true
+          },
+          {
+            "Fix": "EDSCO",
+            "Location": "N038.50.17.532,W077.26.15.823"
+          },
+          {
+            "Fix": "WAXIN",
+            "Location": "N038.51.51.836,W077.26.14.423",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FAWLR",
+            "Location": "N038.36.58.249,W077.26.27.661",
+            "IAF": true
+          },
+          {
+            "Fix": "TREAA",
+            "Location": "N038.40.44.252,W077.26.24.310"
+          },
+          {
+            "Fix": "TWOOT",
+            "Location": "N038.43.50.758,W077.26.21.564"
+          },
+          {
+            "Fix": "ESTYN",
+            "Location": "N038.47.08.361,W077.26.18.625",
+            "IF": true
+          },
+          {
+            "Fix": "EDSCO",
+            "Location": "N038.50.17.532,W077.26.15.823"
+          },
+          {
+            "Fix": "WAXIN",
+            "Location": "N038.51.51.836,W077.26.14.423",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HELMZ",
+            "Location": "N038.38.13.080,W077.49.18.975",
+            "IAF": true
+          },
+          {
+            "Fix": "GRASK",
+            "Location": "N038.38.23.407,W077.39.51.476"
+          },
+          {
+            "Fix": "LAZER",
+            "Location": "N038.39.38.031,W077.33.17.039"
+          },
+          {
+            "Fix": "TWOOT",
+            "Location": "N038.43.50.758,W077.26.21.564"
+          },
+          {
+            "Fix": "ESTYN",
+            "Location": "N038.47.08.361,W077.26.18.625",
+            "IF": true
+          },
+          {
+            "Fix": "EDSCO",
+            "Location": "N038.50.17.532,W077.26.15.823"
+          },
+          {
+            "Fix": "WAXIN",
+            "Location": "N038.51.51.836,W077.26.14.423",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HUFFF",
+            "Location": "N038.33.43.091,W077.50.07.232",
+            "IAF": true
+          },
+          {
+            "Fix": "JMATZ",
+            "Location": "N038.33.58.128,W077.38.49.650"
+          },
+          {
+            "Fix": "LAWWS",
+            "Location": "N038.34.59.212,W077.31.46.896"
+          },
+          {
+            "Fix": "FAWLR",
+            "Location": "N038.36.58.249,W077.26.27.661"
+          },
+          {
+            "Fix": "TREAA",
+            "Location": "N038.40.44.252,W077.26.24.310"
+          },
+          {
+            "Fix": "TWOOT",
+            "Location": "N038.43.50.758,W077.26.21.564"
+          },
+          {
+            "Fix": "ESTYN",
+            "Location": "N038.47.08.361,W077.26.18.625",
+            "IF": true
+          },
+          {
+            "Fix": "EDSCO",
+            "Location": "N038.50.17.532,W077.26.15.823"
+          },
+          {
+            "Fix": "WAXIN",
+            "Location": "N038.51.51.836,W077.26.14.423",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "TWOOT",
+            "Location": "N038.43.50.758,W077.26.21.564",
+            "IAF": true
+          },
+          {
+            "Fix": "ESTYN",
+            "Location": "N038.47.08.361,W077.26.18.625",
+            "IF": true
+          },
+          {
+            "Fix": "EDSCO",
+            "Location": "N038.50.17.532,W077.26.15.823"
+          },
+          {
+            "Fix": "WAXIN",
+            "Location": "N038.51.51.836,W077.26.14.423",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N039.03.54.352,W077.21.26.938",
+      "Altitude": 3000,
+      "Heading": 194,
+      "Speed": 263,
+      "State": "arrival",
+      "ControllerFrequency": "3X",
+      "TrackingController": "3X",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    },
+    "Air Shuttle 73 zero one": {
+      "Callsign": "ASH7301",
+      "LastHeard": true,
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Faxes": "FAXES",
+        "Grask": "GRASK",
+        "Helmz": "HELMZ",
+        "Laser": "LAZER",
+        "Siob": "SIYOB",
+        "Sunyj": "SUNYJ",
+        "Waber": "WABER",
+        "Washington Dulles": "KIAD",
+        "Wesva": "WESVA",
+        "Wishy": "WISHY",
+        "Woeful": "WOFUL",
+        "Worth": "WERTH",
+        "wirly": "WIRLY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1C": "I1C",
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "RNAV Y Runway 1C": "01C",
+        "RNAV Y Runway 1L": "01L",
+        "RNAV Y Runway 1R": "01R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one center": "1C",
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual one center": "1C",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one center": "1C",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R"
+      },
+      "ApproachFixes": {
+        "01C": {
+          "Brody": "BRODY",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Mama": "MAMAA",
+          "Marty": "MRTZY",
+          "Mayfer": "MAYFR",
+          "Model": "MODLL",
+          "Moker": "MOKRR",
+          "Moov": "MOOOV",
+          "Skins": "SKINS",
+          "meest": "MEEST"
+        },
+        "01L": {
+          "Faxes": "FAXES",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Laser": "LAZER",
+          "Waber": "WABER",
+          "Wesva": "WESVA",
+          "Wishy": "WISHY",
+          "Woeful": "WOFUL",
+          "Worth": "WERTH",
+          "wirly": "WIRLY"
+        },
+        "01R": {
+          "Edsco": "EDSCO",
+          "Ella": "ELLLA",
+          "Errors": "EERRS",
+          "Estin": "ESTYN",
+          "Fowler": "FAWLR",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Trea": "TREAA",
+          "Twoot": "TWOOT",
+          "Waxin": "WAXIN"
+        },
+        "I1C": {
+          "Brody": "BRODY",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Mama": "MAMAA",
+          "Marty": "MRTZY",
+          "Mayfer": "MAYFR",
+          "Model": "MODLL",
+          "Moker": "MOKRR",
+          "Moov": "MOOOV",
+          "Skins": "SKINS",
+          "meest": "MEEST"
+        },
+        "I1L": {
+          "Faxes": "FAXES",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Laser": "LAZER",
+          "Waber": "WABER",
+          "Wesva": "WESVA",
+          "Wishy": "WISHY",
+          "Woeful": "WOFUL",
+          "Worth": "WERTH",
+          "wirly": "WIRLY"
+        },
+        "I1R": {
+          "Edsco": "EDSCO",
+          "Ella": "ELLLA",
+          "Errors": "EERRS",
+          "Estin": "ESTYN",
+          "Fowler": "FAWLR",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Trea": "TREAA",
+          "Twoot": "TWOOT",
+          "Waxin": "WAXIN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 1L",
+      "DepartureAirport": "KCLE",
+      "STAR": "GIBBZ6",
+      "Route": [
+        "SUNYJ",
+        "SIYOB",
+        "KIAD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SUNYJ",
+          "Location": "N038.57.04.946,W077.37.23.902"
+        },
+        {
+          "Fix": "SIYOB",
+          "Location": "N038.51.12.505,W077.34.22.902"
+        },
+        {
+          "Fix": "KIAD",
+          "Location": "N038.56.50.842,W077.27.35.722"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "HELMZ",
+            "Location": "N038.38.13.080,W077.49.18.975",
+            "IAF": true
+          },
+          {
+            "Fix": "GRASK",
+            "Location": "N038.38.23.407,W077.39.51.476"
+          },
+          {
+            "Fix": "LAZER",
+            "Location": "N038.39.38.031,W077.33.17.039"
+          },
+          {
+            "Fix": "WIRLY",
+            "Location": "N038.43.46.817,W077.28.40.266"
+          },
+          {
+            "Fix": "WERTH",
+            "Location": "N038.47.04.873,W077.28.37.520",
+            "IF": true
+          },
+          {
+            "Fix": "FAXES",
+            "Location": "N038.51.30.921,W077.28.33.784",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "WABER",
+            "Location": "N038.30.06.124,W077.28.52.049",
+            "IAF": true
+          },
+          {
+            "Fix": "WESVA",
+            "Location": "N038.33.52.086,W077.28.48.863"
+          },
+          {
+            "Fix": "WOFUL",
+            "Location": "N038.36.58.263,W077.28.46.199"
+          },
+          {
+            "Fix": "WISHY",
+            "Location": "N038.40.36.053,W077.28.43.123"
+          },
+          {
+            "Fix": "WIRLY",
+            "Location": "N038.43.46.817,W077.28.40.266"
+          },
+          {
+            "Fix": "WERTH",
+            "Location": "N038.47.04.873,W077.28.37.520",
+            "IF": true
+          },
+          {
+            "Fix": "FAXES",
+            "Location": "N038.51.30.921,W077.28.33.784",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "WIRLY",
+            "Location": "N038.43.46.817,W077.28.40.266",
+            "IAF": true
+          },
+          {
+            "Fix": "WERTH",
+            "Location": "N038.47.04.873,W077.28.37.520",
+            "IF": true
+          },
+          {
+            "Fix": "FAXES",
+            "Location": "N038.51.30.921,W077.28.33.784",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "WOFUL",
+            "Location": "N038.36.58.263,W077.28.46.199",
+            "IAF": true
+          },
+          {
+            "Fix": "WISHY",
+            "Location": "N038.40.36.053,W077.28.43.123"
+          },
+          {
+            "Fix": "WIRLY",
+            "Location": "N038.43.46.817,W077.28.40.266"
+          },
+          {
+            "Fix": "WERTH",
+            "Location": "N038.47.04.873,W077.28.37.520",
+            "IF": true
+          },
+          {
+            "Fix": "FAXES",
+            "Location": "N038.51.30.921,W077.28.33.784",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N038.57.32.467,W077.41.51.859",
+      "Altitude": 6000,
+      "Heading": 101,
+      "Speed": 283,
+      "State": "arrival",
+      "ControllerFrequency": "3U",
+      "TrackingController": "3U",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    },
+    "United one": {
+      "Callsign": "UAL1",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Mama": "MAMAA",
+        "Marty": "MRTZY",
+        "Mayfer": "MAYFR",
+        "Model": "MODLL",
+        "Moker": "MOKRR",
+        "Moov": "MOOOV",
+        "Skins": "SKINS",
+        "Washington Dulles": "KIAD",
+        "meest": "MEEST"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1C": "I1C",
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "RNAV Y Runway 1C": "01C",
+        "RNAV Y Runway 1L": "01L",
+        "RNAV Y Runway 1R": "01R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one center": "1C",
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual one center": "1C",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one center": "1C",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R"
+      },
+      "ApproachFixes": {
+        "01C": {
+          "Brody": "BRODY",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Mama": "MAMAA",
+          "Marty": "MRTZY",
+          "Mayfer": "MAYFR",
+          "Model": "MODLL",
+          "Moker": "MOKRR",
+          "Moov": "MOOOV",
+          "Skins": "SKINS",
+          "meest": "MEEST"
+        },
+        "01L": {
+          "Faxes": "FAXES",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Laser": "LAZER",
+          "Waber": "WABER",
+          "Wesva": "WESVA",
+          "Wishy": "WISHY",
+          "Woeful": "WOFUL",
+          "Worth": "WERTH",
+          "wirly": "WIRLY"
+        },
+        "01R": {
+          "Edsco": "EDSCO",
+          "Ella": "ELLLA",
+          "Errors": "EERRS",
+          "Estin": "ESTYN",
+          "Fowler": "FAWLR",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Trea": "TREAA",
+          "Twoot": "TWOOT",
+          "Waxin": "WAXIN"
+        },
+        "I1C": {
+          "Brody": "BRODY",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Mama": "MAMAA",
+          "Marty": "MRTZY",
+          "Mayfer": "MAYFR",
+          "Model": "MODLL",
+          "Moker": "MOKRR",
+          "Moov": "MOOOV",
+          "Skins": "SKINS",
+          "meest": "MEEST"
+        },
+        "I1L": {
+          "Faxes": "FAXES",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Laser": "LAZER",
+          "Waber": "WABER",
+          "Wesva": "WESVA",
+          "Wishy": "WISHY",
+          "Woeful": "WOFUL",
+          "Worth": "WERTH",
+          "wirly": "WIRLY"
+        },
+        "I1R": {
+          "Edsco": "EDSCO",
+          "Ella": "ELLLA",
+          "Errors": "EERRS",
+          "Estin": "ESTYN",
+          "Fowler": "FAWLR",
+          "Grask": "GRASK",
+          "Helmz": "HELMZ",
+          "Huff": "HUFFF",
+          "Jamatz": "JMATZ",
+          "Laser": "LAZER",
+          "Laws": "LAWWS",
+          "Trea": "TREAA",
+          "Twoot": "TWOOT",
+          "Waxin": "WAXIN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 1C",
+      "DepartureAirport": "KIAH",
+      "STAR": "CAVLR7",
+      "Route": [
+        "MRTZY",
+        "MOKRR",
+        "MAYFR",
+        "MODLL",
+        "MOOOV",
+        "MAMAA",
+        "MEEST",
+        "SKINS",
+        "KIAD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "MRTZY",
+          "Location": "N038.30.09.585,W077.27.57.886"
+        },
+        {
+          "Fix": "MOKRR",
+          "Location": "N038.33.52.086,W077.27.54.700"
+        },
+        {
+          "Fix": "MAYFR",
+          "Location": "N038.36.58.263,W077.27.52.009"
+        },
+        {
+          "Fix": "MODLL",
+          "Location": "N038.40.42.768,W077.27.48.768"
+        },
+        {
+          "Fix": "MOOOV",
+          "Location": "N038.43.50.868,W077.27.46.049"
+        },
+        {
+          "Fix": "MAMAA",
+          "Location": "N038.47.08.704,W077.27.43.192"
+        },
+        {
+          "Fix": "MEEST",
+          "Location": "N038.50.17.504,W077.27.40.473"
+        },
+        {
+          "Fix": "SKINS",
+          "Location": "N038.51.45.368,W077.27.39.182"
+        },
+        {
+          "Fix": "KIAD",
+          "Location": "N038.56.50.842,W077.27.35.722"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BRODY",
+            "Location": "N038.25.15.605,W077.28.02.144",
+            "IAF": true
+          },
+          {
+            "Fix": "MRTZY",
+            "Location": "N038.30.09.585,W077.27.57.886"
+          },
+          {
+            "Fix": "MOKRR",
+            "Location": "N038.33.52.086,W077.27.54.700"
+          },
+          {
+            "Fix": "MAYFR",
+            "Location": "N038.36.58.263,W077.27.52.009"
+          },
+          {
+            "Fix": "MODLL",
+            "Location": "N038.40.42.768,W077.27.48.768"
+          },
+          {
+            "Fix": "MOOOV",
+            "Location": "N038.43.50.868,W077.27.46.049"
+          },
+          {
+            "Fix": "MAMAA",
+            "Location": "N038.47.08.704,W077.27.43.192",
+            "IF": true
+          },
+          {
+            "Fix": "MEEST",
+            "Location": "N038.50.17.504,W077.27.40.473"
+          },
+          {
+            "Fix": "SKINS",
+            "Location": "N038.51.45.368,W077.27.39.182",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HELMZ",
+            "Location": "N038.38.13.080,W077.49.18.975",
+            "IAF": true
+          },
+          {
+            "Fix": "GRASK",
+            "Location": "N038.38.23.407,W077.39.51.476"
+          },
+          {
+            "Fix": "LAZER",
+            "Location": "N038.39.38.031,W077.33.17.039"
+          },
+          {
+            "Fix": "MOOOV",
+            "Location": "N038.43.50.868,W077.27.46.049"
+          },
+          {
+            "Fix": "MAMAA",
+            "Location": "N038.47.08.704,W077.27.43.192",
+            "IF": true
+          },
+          {
+            "Fix": "MEEST",
+            "Location": "N038.50.17.504,W077.27.40.473"
+          },
+          {
+            "Fix": "SKINS",
+            "Location": "N038.51.45.368,W077.27.39.182",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HUFFF",
+            "Location": "N038.33.43.091,W077.50.07.232",
+            "IAF": true
+          },
+          {
+            "Fix": "JMATZ",
+            "Location": "N038.33.58.128,W077.38.49.650"
+          },
+          {
+            "Fix": "LAWWS",
+            "Location": "N038.34.59.212,W077.31.46.896"
+          },
+          {
+            "Fix": "MAYFR",
+            "Location": "N038.36.58.263,W077.27.52.009"
+          },
+          {
+            "Fix": "MODLL",
+            "Location": "N038.40.42.768,W077.27.48.768"
+          },
+          {
+            "Fix": "MOOOV",
+            "Location": "N038.43.50.868,W077.27.46.049"
+          },
+          {
+            "Fix": "MAMAA",
+            "Location": "N038.47.08.704,W077.27.43.192",
+            "IF": true
+          },
+          {
+            "Fix": "MEEST",
+            "Location": "N038.50.17.504,W077.27.40.473"
+          },
+          {
+            "Fix": "SKINS",
+            "Location": "N038.51.45.368,W077.27.39.182",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MAYFR",
+            "Location": "N038.36.58.263,W077.27.52.009",
+            "IAF": true
+          },
+          {
+            "Fix": "MODLL",
+            "Location": "N038.40.42.768,W077.27.48.768"
+          },
+          {
+            "Fix": "MOOOV",
+            "Location": "N038.43.50.868,W077.27.46.049"
+          },
+          {
+            "Fix": "MAMAA",
+            "Location": "N038.47.08.704,W077.27.43.192",
+            "IF": true
+          },
+          {
+            "Fix": "MEEST",
+            "Location": "N038.50.17.504,W077.27.40.473"
+          },
+          {
+            "Fix": "SKINS",
+            "Location": "N038.51.45.368,W077.27.39.182",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "MOOOV",
+            "Location": "N038.43.50.868,W077.27.46.049",
+            "IAF": true
+          },
+          {
+            "Fix": "MAMAA",
+            "Location": "N038.47.08.704,W077.27.43.192",
+            "IF": true
+          },
+          {
+            "Fix": "MEEST",
+            "Location": "N038.50.17.504,W077.27.40.473"
+          },
+          {
+            "Fix": "SKINS",
+            "Location": "N038.51.45.368,W077.27.39.182",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N038.28.04.588,W077.27.46.708",
+      "Altitude": 8000,
+      "Heading": 359,
+      "Speed": 219,
+      "State": "cleared approach",
+      "ControllerFrequency": "3S",
+      "TrackingController": "3S",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"united one maintain two five zero knots or greater until modal\"",
+    "[local-stt] tokens: [united one maintain two five zero knots or greater until modal]",
+    "[local-stt]   [2,11) \"maintain [speed] {speed_steps}\" -\u003e [S250+/UMODLL] (evidence 22.29)",
+    "[local-stt] callsign UAL1 [0,2): evidence 5.90 (name 1.00, ident 1.00), instructions 20.29 [S250+/UMODLL]",
+    "[local-stt] === DecodeTranscript END: \"UAL1 S250+/UMODLL\" (time=10.913ms) ==="
+  ],
+  "report": "2026-12-07/013130.269-3979"
+}

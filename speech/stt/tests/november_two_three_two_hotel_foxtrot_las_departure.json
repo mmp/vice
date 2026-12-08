@@ -1,0 +1,219 @@
+{
+  "time": "2026-11-21T07:57:37.508054804Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "K3G3SKWOOLJXN7TOJYILTQOHRP",
+  "transcript": "november two three two hotel foxtrot las departure radar contact climb via six maintain flight level one nine zero",
+  "retry_transcript": "november two three two hotel foxtrot las departure radar contact climb via six maintain flight level one nine zero",
+  "whisper_duration_ms": 321.477,
+  "audio_duration_ms": 5448,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N232HF",
+  "command": "CVS/A190",
+  "stt_aircraft": {
+    "ExecJet two 57": {
+      "Callsign": "EJA257",
+      "AircraftType": "CL60",
+      "Fixes": {
+        "Bicker": "BIKKR",
+        "Cage": "CAGEE",
+        "Deadpool": "DEDPL",
+        "Grimes": "GRYMZ",
+        "Harry Reid": "KLAS",
+        "Joker": "JOHKR",
+        "Keno": "KENNO",
+        "Quinn": "KWYYN",
+        "Rock": "RAWKK",
+        "Rusty": "RUSME"
+      },
+      "SID": "JOHKR5",
+      "Route": [
+        "KWYYN",
+        "RAWKK",
+        "JOHKR",
+        "GRYMZ",
+        "DEDPL",
+        "BIKKR",
+        "CAGEE",
+        "KENNO",
+        "RUSME",
+        "KSFO"
+      ],
+      "Altitude": 13577,
+      "Heading": 193,
+      "Speed": 348,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    },
+    "United 23 16": {
+      "Callsign": "UAL2316",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Bessy": "BESSY",
+        "Black": "BLAQQ",
+        "Gruden": "GRUDN",
+        "Harry Reid": "KLAS",
+        "Hurly": "HRRLY",
+        "Raider": "RADYR",
+        "Shatner": "SHTNR"
+      },
+      "SID": "RADYR2",
+      "Route": [
+        "BESSY",
+        "HRRLY",
+        "GRUDN",
+        "RADYR",
+        "BLAQQ",
+        "SHTNR",
+        "KLAX"
+      ],
+      "Altitude": 5614,
+      "Heading": 249,
+      "Speed": 229,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    },
+    "global express two hotel foxtrot": {
+      "Callsign": "N232HF/T",
+      "AircraftType": "GLEX",
+      "Fixes": {
+        "Henderson Executive": "KHND",
+        "Jafar": "JFFAR",
+        "Jamia": "JAMIA",
+        "Kitty": "KITEE",
+        "Oyoda": "OYODA",
+        "Raider": "RADYR",
+        "Silver": "SLVRR",
+        "Zigler": "ZIGLR",
+        "cream": "KREME"
+      },
+      "SID": "OYODA2",
+      "Route": [
+        "KITEE",
+        "JAMIA",
+        "ZIGLR",
+        "OYODA",
+        "JFFAR",
+        "RADYR",
+        "SLVRR",
+        "KREME",
+        "KVNY"
+      ],
+      "Altitude": 3822,
+      "Heading": 29,
+      "Speed": 199,
+      "State": "departure",
+      "ControllerFrequency": "1Y",
+      "TrackingController": "1Y",
+      "AddressingForm": 1
+    },
+    "november six three zero one x-ray": {
+      "Callsign": "N6301X",
+      "LastAddressed": true,
+      "AircraftType": "C340",
+      "Fixes": {
+        "Agnut": "AGNUT",
+        "BOULDER CITY": "BLD",
+        "Cixog": "CIXOG",
+        "Garden": "KGRDN",
+        "Henderson Executive": "KHND",
+        "Putt": "PUTTT"
+      },
+      "CandidateApproaches": {
+        "RNAV (GPS) B Runway 35L": "RB",
+        "RNAV Visual Runway 35L": "V35L",
+        "VOR Runway 35L": "VC"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual runway three five left": "35L",
+        "visual three five left": "35L"
+      },
+      "ApproachFixes": {
+        "RB": {
+          "Hakid": "HAKID",
+          "Itfel": "ITFEL",
+          "Jerar": "JERAR",
+          "Jexix": "JEXIX",
+          "Kaytu": "KAYTU",
+          "Skebr": "SKEBR"
+        },
+        "V35L": {
+          "Balmer": "BALMR",
+          "Cakca": "CAKCA",
+          "Garden": "KGRDN",
+          "Hakid": "HAKID",
+          "Ilial": "ILIAL",
+          "Longo": "LONGO",
+          "Nintendo": "NTNDO",
+          "Pie Gow": "PIGOW"
+        },
+        "VC": {
+          "Agnut": "AGNUT",
+          "BOULDER CITY": "BLD",
+          "Cixog": "CIXOG"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 35L",
+      "STAR": "BOEGY2",
+      "Route": [
+        "PUTTT",
+        "KGRDN",
+        "KHND"
+      ],
+      "Altitude": 13114,
+      "Heading": 233,
+      "Speed": 162,
+      "State": "arrival",
+      "ControllerFrequency": "1L",
+      "TrackingController": "1L"
+    },
+    "november two three two hotel foxtrot": {
+      "Callsign": "N232HF",
+      "AircraftType": "GLEX",
+      "Fixes": {
+        "Henderson Executive": "KHND",
+        "Jafar": "JFFAR",
+        "Jamia": "JAMIA",
+        "Kitty": "KITEE",
+        "Oyoda": "OYODA",
+        "Raider": "RADYR",
+        "Silver": "SLVRR",
+        "Zigler": "ZIGLR",
+        "cream": "KREME"
+      },
+      "SID": "OYODA2",
+      "Route": [
+        "KITEE",
+        "JAMIA",
+        "ZIGLR",
+        "OYODA",
+        "JFFAR",
+        "RADYR",
+        "SLVRR",
+        "KREME",
+        "KVNY"
+      ],
+      "Altitude": 3822,
+      "Heading": 29,
+      "Speed": 199,
+      "State": "departure",
+      "ControllerFrequency": "1Y",
+      "TrackingController": "1Y"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November two three two hotel foxtrot Las Vegas departure Radar contact climb be acidic set maintain flight level one niner zero\"",
+    "[local-stt] tokens: [november two three two hotel foxtrot las vegas departure radar contact climb be acidic set maintain flight level one niner zero]",
+    "[local-stt]   [8,9) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [9,11) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [15,21) \"maintain [at] {altitude}\" -\u003e [A190] (evidence 17.20)",
+    "[local-stt] callsign N232HF [0,6): evidence 17.60 (name 1.00, ident 1.00), instructions 25.95 [A190]",
+    "[local-stt] === DecodeTranscript END: \"N232HF A190\" (time=10.0494ms) ==="
+  ],
+  "report": "2026-11-21/075737.508-1772"
+}

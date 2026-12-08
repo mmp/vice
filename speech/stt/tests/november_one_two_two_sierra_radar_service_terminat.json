@@ -3,12 +3,12 @@
   "level": "INFO",
   "msg": "STT command",
   "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
-  "transcript": "november one two two sierra radar service terminated squawk VFR frequency change approved",
-  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, papa, information, Outlaw one, Kohls one, Holland one, Terks, Outla, Omree, Huxol, Gutly, Dults, Gump, HARCUM, Simon, NORFOLK, two three, runway, zulu, yankee, r-nav, I L S, Approach, Visual, Southwest 25 68, november eight one five eight romeo, november four six eight five kebeck, november one five three tango sierra, november one two two seven, Moxy four zero one, howdy, Bisel, Lufsy, Zjaay, Jehall, Drone, Chesapeake Regional Airport, school, Kalda, Norfolk International Airport.",
+  "transcript": "november one two two sierra radar service terminates squawk via fire frequency change approved",
+  "retry_transcript": "november one two two sierra radar service terminated squawk via fire frequency change approved",
   "whisper_duration_ms": 224.283,
   "audio_duration_ms": 4552,
   "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
-  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "N1227",
   "command": "RST",
   "stt_aircraft": {
@@ -50,7 +50,7 @@
           "Jehall": "JHALL",
           "Omree": "OMRIE",
           "Outla": "OUTLA",
-          "Terks": "TERKS"
+          "Turks": "TERKS"
         }
       },
       "STAR": "KOHLS1",
@@ -105,7 +105,7 @@
           "Jehall": "JHALL",
           "Omree": "OMRIE",
           "Outla": "OUTLA",
-          "Terks": "TERKS"
+          "Turks": "TERKS"
         }
       },
       "AssignedApproach": "Visual Approach Runway 23",
@@ -155,7 +155,7 @@
         "R23": {
           "Fubsy": "FUBSY",
           "NORFOLK": "ORF",
-          "Simon": "ZIMON"
+          "Zimon": "ZIMON"
         }
       },
       "Route": [

@@ -1,0 +1,2066 @@
+{
+  "time": "2026-12-02T05:07:00.209766441Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "XRGHWWQTKN5DNHJJ64SUHYDPAE",
+  "transcript": "execjet eight thirty five contact norcal approach one three correction one two zero point three five",
+  "retry_transcript": "execjet eight thirty five contact norcal approach one three correction one two zero point three five",
+  "whisper_duration_ms": 345.663,
+  "audio_duration_ms": 5576,
+  "processor": "GPU: NVIDIA GeForce GTX 1080 Ti (11321MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EJA835",
+  "command": "FC",
+  "stt_aircraft": {
+    "ExecJet eight 35": {
+      "Callsign": "EJA835",
+      "AircraftType": "C700",
+      "Fixes": {
+        "Archie": "ARCHI",
+        "Eddie": "EDDYY",
+        "Freely": "FRELY",
+        "Garow": "GAROW",
+        "Janny": "JANYY",
+        "Rachel": "RAACL",
+        "San Francisco": "KSFO",
+        "Sap": "SAPPP",
+        "Shelton": "SHLTN",
+        "Sid-bee": "SIDBY",
+        "Turbo": "TRBOW"
+      },
+      "CandidateApproaches": {
+        "FMS Bridge Visual Runway 28R": "FMS",
+        "GLS Runway 28L": "GLL",
+        "GLS Runway 28R": "GLR",
+        "ILS Runway 28L": "I8L",
+        "ILS Runway 28R": "I8R",
+        "Quiet Bridge Visual Runway 28R": "QBR",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Y Runway 28R": "Y8R",
+        "RNAV Z Runway 28R": "Z8R",
+        "Tipp Toe Visual Runway 28L": "TTL",
+        "Tipp Toe Visual Runway 28R": "TTR"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "FMS": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "GLL": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "GLR": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "I8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "I8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "QBR": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "R8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "TTL": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "TTR": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "Y8R": {
+          "Archie": "ARCHI",
+          "Dong": "DONNG",
+          "Eddie": "EDDYY",
+          "Fabla": "FABLA",
+          "Guts": "GUTTS",
+          "Joseph": "JOSUF",
+          "Sid-bee": "SIDBY",
+          "wibni": "WIBNI"
+        },
+        "Z8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        }
+      },
+      "ReportingPoints": {
+        "airport": "Airport",
+        "bridge": "SanMateoBridge",
+        "bridges": "DumbartonBridges",
+        "dumbarton bridges": "DumbartonBridges",
+        "san mateo bridge": "SanMateoBridge"
+      },
+      "AssignedApproach": "Quiet Bridge Visual Runway 28R",
+      "DepartureAirport": "KDEN",
+      "STAR": "DYAMD5",
+      "Route": [
+        "FRELY",
+        "ARCHI",
+        "KSFO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FRELY",
+          "Location": "N037.30.36.186,W121.47.43.174"
+        },
+        {
+          "Fix": "ARCHI",
+          "Location": "N037.29.26.876,W121.52.31.950"
+        },
+        {
+          "Fix": "KSFO",
+          "Location": "N037.37.07.697,W122.22.31.510"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ARCHI",
+            "Location": "N037.29.26.876,W121.52.31.950",
+            "IAF": true
+          },
+          {
+            "Fix": "TRBOW",
+            "Location": "N037.29.37.780,W121.59.07.924"
+          },
+          {
+            "Fix": "GAROW",
+            "Location": "N037.31.31.296,W122.04.57.015"
+          },
+          {
+            "Fix": "JANYY",
+            "Location": "N037.33.24.537,W122.10.46.380",
+            "IF": true
+          },
+          {
+            "Fix": "RAACL",
+            "Location": "N037.34.49.791,W122.15.10.244",
+            "FAF": true
+          },
+          {
+            "Fix": "SHLTN",
+            "Location": "N037.35.48.266,W122.18.27.806"
+          },
+          {
+            "Fix": "SAPPP",
+            "Location": "N037.36.22.077,W122.20.22.229"
+          }
+        ],
+        [
+          {
+            "Fix": "EDDYY",
+            "Location": "N037.22.29.642,W122.07.07.505",
+            "IAF": true
+          },
+          {
+            "Fix": "SIDBY",
+            "Location": "N037.27.02.557,W122.08.41.081",
+            "IAF": true
+          },
+          {
+            "Fix": "JANYY",
+            "Location": "N037.33.24.537,W122.10.46.380",
+            "IF": true
+          },
+          {
+            "Fix": "RAACL",
+            "Location": "N037.34.49.791,W122.15.10.244",
+            "FAF": true
+          },
+          {
+            "Fix": "SHLTN",
+            "Location": "N037.35.48.266,W122.18.27.806"
+          },
+          {
+            "Fix": "SAPPP",
+            "Location": "N037.36.22.077,W122.20.22.229"
+          }
+        ]
+      ],
+      "Position": "N037.32.27.161,W121.39.59.386",
+      "Altitude": 10585,
+      "Heading": 243,
+      "Speed": 272,
+      "AssignedSpeed": 230,
+      "State": "arrival",
+      "ControllerFrequency": "2Z",
+      "TrackingController": "2F",
+      "LAHSORunways": [
+        "1L",
+        "19R",
+        "1R",
+        "19L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "ExecJet one 54": {
+      "Callsign": "EJA154",
+      "AircraftType": "GLEX",
+      "Fixes": {
+        "Bored": "BORED",
+        "Clyde": "KLIDE",
+        "Fodpa": "FODPA",
+        "Hepap": "HEPAP",
+        "Hosbo": "HOSBO",
+        "Jegsa": "JEGSA",
+        "Jilna": "JILNA",
+        "Luyta": "LUYTA",
+        "Mineta San Jose": "KSJC",
+        "Moffett Federal Airfield": "KNUQ",
+        "Woxar": "WOXAR",
+        "Yadut": "YADUT",
+        "Zulup": "ZULUP",
+        "swigs": "SWIGS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 30L": "I3L",
+        "RNAV Y Runway 30L": "Y3L",
+        "RNAV Z Runway 30L": "Z3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero left": "30L",
+        "visual runway three zero left": "30L",
+        "visual three zero left": "30L"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Bored": "BORED",
+          "Clyde": "KLIDE",
+          "Hivak": "HIVAK",
+          "Jenes": "JENES",
+          "Zulup": "ZULUP",
+          "swigs": "SWIGS"
+        },
+        "Y3L": {
+          "Bored": "BORED",
+          "Clyde": "KLIDE",
+          "Forul": "FORUL",
+          "Hivak": "HIVAK",
+          "Zulup": "ZULUP",
+          "swigs": "SWIGS"
+        },
+        "Z3L": {
+          "Bored": "BORED",
+          "Clyde": "KLIDE",
+          "Fodpa": "FODPA",
+          "Hepap": "HEPAP",
+          "Hosbo": "HOSBO",
+          "Jegsa": "JEGSA",
+          "Jilna": "JILNA",
+          "Woxar": "WOXAR",
+          "Yadut": "YADUT",
+          "Zulup": "ZULUP",
+          "swigs": "SWIGS"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 30L",
+      "DepartureAirport": "KNUQ",
+      "STAR": "BRIXX4",
+      "Route": [
+        "LUYTA",
+        "JILNA",
+        "KSJC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LUYTA",
+          "Location": "N037.17.41.595,W122.12.16.386"
+        },
+        {
+          "Fix": "JILNA",
+          "Location": "N037.13.54.919,W122.09.56.502"
+        },
+        {
+          "Fix": "KSJC",
+          "Location": "N037.21.46.768,W121.55.43.029"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BORED",
+            "Location": "N037.18.34.151,W121.27.48.054",
+            "IAF": true
+          },
+          {
+            "Fix": "SWIGS",
+            "Location": "N037.12.28.182,W121.38.17.598"
+          },
+          {
+            "Fix": "KLIDE",
+            "Location": "N037.09.51.036,W121.42.46.955"
+          },
+          {
+            "Fix": "ZULUP",
+            "Location": "N037.12.20.409,W121.45.29.882",
+            "IF": true
+          },
+          {
+            "Fix": "HOSBO",
+            "Location": "N037.15.22.796,W121.48.48.707"
+          },
+          {
+            "Fix": "WOXAR",
+            "Location": "N037.17.51.043,W121.51.30.673",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "JILNA",
+            "Location": "N037.13.54.919,W122.09.56.502",
+            "IAF": true
+          },
+          {
+            "Fix": "YADUT",
+            "Location": "N037.11.48.576,W122.01.03.748"
+          },
+          {
+            "Fix": "HEPAP",
+            "Location": "N037.11.57.201,W121.58.57.899",
+            "IF": true
+          },
+          {
+            "Fix": "FODPA",
+            "Location": "N037.13.23.828,W121.55.19.107"
+          },
+          {
+            "Fix": "JEGSA",
+            "Location": "N037.14.34.662,W121.52.19.755"
+          },
+          {
+            "Fix": "WOXAR",
+            "Location": "N037.17.51.043,W121.51.30.673",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "KLIDE",
+            "Location": "N037.09.51.036,W121.42.46.955",
+            "IAF": true
+          },
+          {
+            "Fix": "ZULUP",
+            "Location": "N037.12.20.409,W121.45.29.882",
+            "IF": true
+          },
+          {
+            "Fix": "HOSBO",
+            "Location": "N037.15.22.796,W121.48.48.707"
+          },
+          {
+            "Fix": "WOXAR",
+            "Location": "N037.17.51.043,W121.51.30.673",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N037.32.58.363,W122.21.46.851",
+      "Altitude": 12000,
+      "Heading": 180,
+      "Speed": 315,
+      "AssignedHeading": 180,
+      "State": "arrival",
+      "ControllerFrequency": "2B",
+      "TrackingController": "2B"
+    },
+    "Lufthansa four 58 heavy": {
+      "Callsign": "DLH458",
+      "LastAddressed": true,
+      "AircraftType": "A359",
+      "Fixes": {
+        "Archie": "ARCHI",
+        "Diveck": "DIVEC",
+        "Duyet": "DUYET",
+        "Eddie": "EDDYY",
+        "Faith": "FAITH",
+        "He-Man": "HEMAN",
+        "Ponke": "PONKE",
+        "Rock me": "ROKME",
+        "San Francisco": "KSFO",
+        "Sid-bee": "SIDBY",
+        "Wetor": "WETOR"
+      },
+      "CandidateApproaches": {
+        "FMS Bridge Visual Runway 28R": "FMS",
+        "GLS Runway 28L": "GLL",
+        "GLS Runway 28R": "GLR",
+        "ILS Runway 28L": "I8L",
+        "ILS Runway 28R": "I8R",
+        "Quiet Bridge Visual Runway 28R": "QBR",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Y Runway 28R": "Y8R",
+        "RNAV Z Runway 28R": "Z8R",
+        "Tipp Toe Visual Runway 28L": "TTL",
+        "Tipp Toe Visual Runway 28R": "TTR"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "FMS": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "GLL": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "GLR": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "I8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "I8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "QBR": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "R8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "TTL": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "TTR": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "Y8R": {
+          "Archie": "ARCHI",
+          "Dong": "DONNG",
+          "Eddie": "EDDYY",
+          "Fabla": "FABLA",
+          "Guts": "GUTTS",
+          "Joseph": "JOSUF",
+          "Sid-bee": "SIDBY",
+          "wibni": "WIBNI"
+        },
+        "Z8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28L",
+      "DepartureAirport": "EDDM",
+      "STAR": "BDEGA4",
+      "Route": [
+        "KSFO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSFO",
+          "Location": "N037.37.07.697,W122.22.31.510"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ARCHI",
+            "Location": "N037.29.26.876,W121.52.31.950",
+            "IAF": true
+          },
+          {
+            "Fix": "PONKE",
+            "Location": "N037.27.31.739,W121.59.45.772"
+          },
+          {
+            "Fix": "WETOR",
+            "Location": "N037.29.04.985,W122.03.25.718"
+          },
+          {
+            "Fix": "ROKME",
+            "Location": "N037.30.38.136,W122.07.05.802"
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "EDDYY",
+            "Location": "N037.22.29.642,W122.07.07.505",
+            "IAF": true
+          },
+          {
+            "Fix": "SIDBY",
+            "Location": "N037.27.02.557,W122.08.41.081"
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FAITH",
+            "Location": "N037.24.04.386,W121.51.42.841",
+            "IAF": true
+          },
+          {
+            "Fix": "DIVEC",
+            "Location": "N037.25.58.383,W121.56.06.046"
+          },
+          {
+            "Fix": "PONKE",
+            "Location": "N037.27.31.739,W121.59.45.772"
+          },
+          {
+            "Fix": "WETOR",
+            "Location": "N037.29.04.985,W122.03.25.718"
+          },
+          {
+            "Fix": "ROKME",
+            "Location": "N037.30.38.136,W122.07.05.802"
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "SIDBY",
+            "Location": "N037.27.02.557,W122.08.41.081",
+            "IAF": true
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N037.35.44.064,W122.21.36.633",
+      "Altitude": 11000,
+      "Heading": 139,
+      "Speed": 316,
+      "AssignedSpeed": 250,
+      "State": "arrival",
+      "ControllerFrequency": "2B",
+      "TrackingController": "2B",
+      "LAHSORunways": [
+        "1L",
+        "19R",
+        "1R",
+        "19L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "Moxy six zero one": {
+      "Callsign": "MXY601",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Archie": "ARCHI",
+        "Diveck": "DIVEC",
+        "Duyet": "DUYET",
+        "Eddie": "EDDYY",
+        "Faith": "FAITH",
+        "Follet": "FOLET",
+        "He-Man": "HEMAN",
+        "Nepic": "NEPIC",
+        "Ponke": "PONKE",
+        "Rock me": "ROKME",
+        "San Francisco": "KSFO",
+        "Sid-bee": "SIDBY",
+        "Wetor": "WETOR"
+      },
+      "CandidateApproaches": {
+        "FMS Bridge Visual Runway 28R": "FMS",
+        "GLS Runway 28L": "GLL",
+        "GLS Runway 28R": "GLR",
+        "ILS Runway 28L": "I8L",
+        "ILS Runway 28R": "I8R",
+        "Quiet Bridge Visual Runway 28R": "QBR",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Y Runway 28R": "Y8R",
+        "RNAV Z Runway 28R": "Z8R",
+        "Tipp Toe Visual Runway 28L": "TTL",
+        "Tipp Toe Visual Runway 28R": "TTR"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "FMS": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "GLL": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "GLR": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "I8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "I8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "QBR": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "R8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "TTL": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "TTR": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "Y8R": {
+          "Archie": "ARCHI",
+          "Dong": "DONNG",
+          "Eddie": "EDDYY",
+          "Fabla": "FABLA",
+          "Guts": "GUTTS",
+          "Joseph": "JOSUF",
+          "Sid-bee": "SIDBY",
+          "wibni": "WIBNI"
+        },
+        "Z8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        }
+      },
+      "AssignedApproach": "GLS Runway 28L",
+      "DepartureAirport": "KSBD",
+      "STAR": "SERFR4",
+      "Route": [
+        "FOLET",
+        "EDDYY",
+        "KSFO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FOLET",
+          "Location": "N037.16.29.208,W122.04.45.452"
+        },
+        {
+          "Fix": "EDDYY",
+          "Location": "N037.22.29.642,W122.07.07.505"
+        },
+        {
+          "Fix": "KSFO",
+          "Location": "N037.37.07.697,W122.22.31.510"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ARCHI",
+            "Location": "N037.29.26.876,W121.52.31.950",
+            "IAF": true
+          },
+          {
+            "Fix": "PONKE",
+            "Location": "N037.27.31.739,W121.59.45.772"
+          },
+          {
+            "Fix": "WETOR",
+            "Location": "N037.29.04.985,W122.03.25.718"
+          },
+          {
+            "Fix": "ROKME",
+            "Location": "N037.30.38.136,W122.07.05.802"
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          },
+          {
+            "Fix": "NEPIC",
+            "Location": "N037.35.09.210,W122.17.48.777"
+          }
+        ],
+        [
+          {
+            "Fix": "EDDYY",
+            "Location": "N037.22.29.642,W122.07.07.505",
+            "IAF": true
+          },
+          {
+            "Fix": "SIDBY",
+            "Location": "N037.27.02.557,W122.08.41.081"
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          },
+          {
+            "Fix": "NEPIC",
+            "Location": "N037.35.09.210,W122.17.48.777"
+          }
+        ],
+        [
+          {
+            "Fix": "FAITH",
+            "Location": "N037.24.04.386,W121.51.42.841",
+            "IAF": true
+          },
+          {
+            "Fix": "DIVEC",
+            "Location": "N037.25.58.383,W121.56.06.046"
+          },
+          {
+            "Fix": "PONKE",
+            "Location": "N037.27.31.739,W121.59.45.772"
+          },
+          {
+            "Fix": "WETOR",
+            "Location": "N037.29.04.985,W122.03.25.718"
+          },
+          {
+            "Fix": "ROKME",
+            "Location": "N037.30.38.136,W122.07.05.802"
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          },
+          {
+            "Fix": "NEPIC",
+            "Location": "N037.35.09.210,W122.17.48.777"
+          }
+        ],
+        [
+          {
+            "Fix": "SIDBY",
+            "Location": "N037.27.02.557,W122.08.41.081",
+            "IAF": true
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          },
+          {
+            "Fix": "NEPIC",
+            "Location": "N037.35.09.210,W122.17.48.777"
+          }
+        ]
+      ],
+      "Position": "N037.13.39.223,W122.03.38.930",
+      "Altitude": 8837,
+      "Heading": 329,
+      "Speed": 274,
+      "AssignedSpeed": 250,
+      "State": "arrival",
+      "ControllerFrequency": "2G",
+      "TrackingController": "2W",
+      "LAHSORunways": [
+        "1L",
+        "19R",
+        "1R",
+        "19L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "United five zero six heavy": {
+      "Callsign": "UAL506",
+      "AircraftType": "B772",
+      "Fixes": {
+        "Archie": "ARCHI",
+        "Bricks": "BRIXX",
+        "Diveck": "DIVEC",
+        "Duyet": "DUYET",
+        "Eddie": "EDDYY",
+        "Faith": "FAITH",
+        "He-Man": "HEMAN",
+        "Ponke": "PONKE",
+        "Rock me": "ROKME",
+        "San Francisco": "KSFO",
+        "Sid-bee": "SIDBY",
+        "Wetor": "WETOR"
+      },
+      "CandidateApproaches": {
+        "FMS Bridge Visual Runway 28R": "FMS",
+        "GLS Runway 28L": "GLL",
+        "GLS Runway 28R": "GLR",
+        "ILS Runway 28L": "I8L",
+        "ILS Runway 28R": "I8R",
+        "Quiet Bridge Visual Runway 28R": "QBR",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Y Runway 28R": "Y8R",
+        "RNAV Z Runway 28R": "Z8R",
+        "Tipp Toe Visual Runway 28L": "TTL",
+        "Tipp Toe Visual Runway 28R": "TTR"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "FMS": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "GLL": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "GLR": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "I8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "I8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "QBR": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "R8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "TTL": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "TTR": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "Y8R": {
+          "Archie": "ARCHI",
+          "Dong": "DONNG",
+          "Eddie": "EDDYY",
+          "Fabla": "FABLA",
+          "Guts": "GUTTS",
+          "Joseph": "JOSUF",
+          "Sid-bee": "SIDBY",
+          "wibni": "WIBNI"
+        },
+        "Z8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28L",
+      "DepartureAirport": "LIRF",
+      "STAR": "BDEGA4",
+      "Route": [
+        "BRIXX",
+        "KSFO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BRIXX",
+          "Location": "N037.37.04.237,W122.22.28.297"
+        },
+        {
+          "Fix": "KSFO",
+          "Location": "N037.37.07.697,W122.22.31.510"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ARCHI",
+            "Location": "N037.29.26.876,W121.52.31.950",
+            "IAF": true
+          },
+          {
+            "Fix": "PONKE",
+            "Location": "N037.27.31.739,W121.59.45.772"
+          },
+          {
+            "Fix": "WETOR",
+            "Location": "N037.29.04.985,W122.03.25.718"
+          },
+          {
+            "Fix": "ROKME",
+            "Location": "N037.30.38.136,W122.07.05.802"
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "EDDYY",
+            "Location": "N037.22.29.642,W122.07.07.505",
+            "IAF": true
+          },
+          {
+            "Fix": "SIDBY",
+            "Location": "N037.27.02.557,W122.08.41.081"
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "FAITH",
+            "Location": "N037.24.04.386,W121.51.42.841",
+            "IAF": true
+          },
+          {
+            "Fix": "DIVEC",
+            "Location": "N037.25.58.383,W121.56.06.046"
+          },
+          {
+            "Fix": "PONKE",
+            "Location": "N037.27.31.739,W121.59.45.772"
+          },
+          {
+            "Fix": "WETOR",
+            "Location": "N037.29.04.985,W122.03.25.718"
+          },
+          {
+            "Fix": "ROKME",
+            "Location": "N037.30.38.136,W122.07.05.802"
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "SIDBY",
+            "Location": "N037.27.02.557,W122.08.41.081",
+            "IAF": true
+          },
+          {
+            "Fix": "HEMAN",
+            "Location": "N037.32.01.852,W122.10.23.995",
+            "IF": true
+          },
+          {
+            "Fix": "DUYET",
+            "Location": "N037.34.02.633,W122.15.10.546",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N037.42.21.824,W122.28.06.099",
+      "Altitude": 11000,
+      "Heading": 126,
+      "Speed": 314,
+      "AssignedSpeed": 250,
+      "State": "arrival",
+      "ControllerFrequency": "2B",
+      "TrackingController": "2B",
+      "LAHSORunways": [
+        "1L",
+        "19R",
+        "1R",
+        "19L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "United six 73 heavy": {
+      "Callsign": "UAL673",
+      "AircraftType": "B772",
+      "Fixes": {
+        "Archie": "ARCHI",
+        "Cedar": "CEDES",
+        "Eddie": "EDDYY",
+        "Freely": "FRELY",
+        "Garow": "GAROW",
+        "Janny": "JANYY",
+        "Rachel": "RAACL",
+        "San Francisco": "KSFO",
+        "Sap": "SAPPP",
+        "Shelton": "SHLTN",
+        "Sid-bee": "SIDBY",
+        "Turbo": "TRBOW"
+      },
+      "CandidateApproaches": {
+        "FMS Bridge Visual Runway 28R": "FMS",
+        "GLS Runway 28L": "GLL",
+        "GLS Runway 28R": "GLR",
+        "ILS Runway 28L": "I8L",
+        "ILS Runway 28R": "I8R",
+        "Quiet Bridge Visual Runway 28R": "QBR",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Y Runway 28R": "Y8R",
+        "RNAV Z Runway 28R": "Z8R",
+        "Tipp Toe Visual Runway 28L": "TTL",
+        "Tipp Toe Visual Runway 28R": "TTR"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "FMS": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "GLL": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "GLR": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "I8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "I8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "QBR": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "R8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "TTL": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "TTR": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "Y8R": {
+          "Archie": "ARCHI",
+          "Dong": "DONNG",
+          "Eddie": "EDDYY",
+          "Fabla": "FABLA",
+          "Guts": "GUTTS",
+          "Joseph": "JOSUF",
+          "Sid-bee": "SIDBY",
+          "wibni": "WIBNI"
+        },
+        "Z8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        }
+      },
+      "ReportingPoints": {
+        "airport": "Airport",
+        "bridge": "SanMateoBridge",
+        "bridges": "DumbartonBridges",
+        "dumbarton bridges": "DumbartonBridges",
+        "san mateo bridge": "SanMateoBridge"
+      },
+      "AssignedApproach": "Quiet Bridge Visual Runway 28R",
+      "DepartureAirport": "LEBL",
+      "STAR": "DYAMD5",
+      "Route": [
+        "CEDES",
+        "FRELY",
+        "ARCHI",
+        "KSFO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CEDES",
+          "Location": "N037.33.02.963,W121.37.28.516"
+        },
+        {
+          "Fix": "FRELY",
+          "Location": "N037.30.36.186,W121.47.43.174"
+        },
+        {
+          "Fix": "ARCHI",
+          "Location": "N037.29.26.876,W121.52.31.950"
+        },
+        {
+          "Fix": "KSFO",
+          "Location": "N037.37.07.697,W122.22.31.510"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ARCHI",
+            "Location": "N037.29.26.876,W121.52.31.950",
+            "IAF": true
+          },
+          {
+            "Fix": "TRBOW",
+            "Location": "N037.29.37.780,W121.59.07.924"
+          },
+          {
+            "Fix": "GAROW",
+            "Location": "N037.31.31.296,W122.04.57.015"
+          },
+          {
+            "Fix": "JANYY",
+            "Location": "N037.33.24.537,W122.10.46.380",
+            "IF": true
+          },
+          {
+            "Fix": "RAACL",
+            "Location": "N037.34.49.791,W122.15.10.244",
+            "FAF": true
+          },
+          {
+            "Fix": "SHLTN",
+            "Location": "N037.35.48.266,W122.18.27.806"
+          },
+          {
+            "Fix": "SAPPP",
+            "Location": "N037.36.22.077,W122.20.22.229"
+          }
+        ],
+        [
+          {
+            "Fix": "EDDYY",
+            "Location": "N037.22.29.642,W122.07.07.505",
+            "IAF": true
+          },
+          {
+            "Fix": "SIDBY",
+            "Location": "N037.27.02.557,W122.08.41.081",
+            "IAF": true
+          },
+          {
+            "Fix": "JANYY",
+            "Location": "N037.33.24.537,W122.10.46.380",
+            "IF": true
+          },
+          {
+            "Fix": "RAACL",
+            "Location": "N037.34.49.791,W122.15.10.244",
+            "FAF": true
+          },
+          {
+            "Fix": "SHLTN",
+            "Location": "N037.35.48.266,W122.18.27.806"
+          },
+          {
+            "Fix": "SAPPP",
+            "Location": "N037.36.22.077,W122.20.22.229"
+          }
+        ]
+      ],
+      "Position": "N037.34.11.957,W121.27.33.771",
+      "Altitude": 13347,
+      "Heading": 251,
+      "Speed": 304,
+      "AssignedSpeed": 250,
+      "State": "arrival",
+      "ControllerFrequency": "2Z",
+      "TrackingController": "2F",
+      "LAHSORunways": [
+        "1L",
+        "19R",
+        "1R",
+        "19L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "United two 34": {
+      "Callsign": "UAL234",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Always": "ALWYS",
+        "Archie": "ARCHI",
+        "Cedar": "CEDES",
+        "Freely": "FRELY",
+        "Lane": "LAANE",
+        "San Francisco": "KSFO",
+        "flows": "FLOWZ"
+      },
+      "CandidateApproaches": {
+        "FMS Bridge Visual Runway 28R": "FMS",
+        "GLS Runway 28L": "GLL",
+        "GLS Runway 28R": "GLR",
+        "ILS Runway 28L": "I8L",
+        "ILS Runway 28R": "I8R",
+        "Quiet Bridge Visual Runway 28R": "QBR",
+        "RNAV Runway 28L": "R8L",
+        "RNAV Y Runway 28R": "Y8R",
+        "RNAV Z Runway 28R": "Z8R",
+        "Tipp Toe Visual Runway 28L": "TTL",
+        "Tipp Toe Visual Runway 28R": "TTR"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight left": "28L",
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight left": "28L",
+        "visual runway two eight right": "28R",
+        "visual two eight left": "28L",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "FMS": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "GLL": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "GLR": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "I8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "I8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        },
+        "QBR": {
+          "Archie": "ARCHI",
+          "Eddie": "EDDYY",
+          "Garow": "GAROW",
+          "Janny": "JANYY",
+          "Rachel": "RAACL",
+          "Sap": "SAPPP",
+          "Shelton": "SHLTN",
+          "Sid-bee": "SIDBY",
+          "Turbo": "TRBOW"
+        },
+        "R8L": {
+          "Archie": "ARCHI",
+          "Diveck": "DIVEC",
+          "Duyet": "DUYET",
+          "Eddie": "EDDYY",
+          "Faith": "FAITH",
+          "He-Man": "HEMAN",
+          "Nepic": "NEPIC",
+          "Ponke": "PONKE",
+          "Rock me": "ROKME",
+          "Sid-bee": "SIDBY",
+          "Wetor": "WETOR"
+        },
+        "TTL": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "TTR": {
+          "Eddie": "EDDYY",
+          "She-Ra": "CHERA",
+          "Sid-bee": "SIDBY"
+        },
+        "Y8R": {
+          "Archie": "ARCHI",
+          "Dong": "DONNG",
+          "Eddie": "EDDYY",
+          "Fabla": "FABLA",
+          "Guts": "GUTTS",
+          "Joseph": "JOSUF",
+          "Sid-bee": "SIDBY",
+          "wibni": "WIBNI"
+        },
+        "Z8R": {
+          "Archie": "ARCHI",
+          "Axmul": "AXMUL",
+          "Dumba": "DUMBA",
+          "Eddie": "EDDYY",
+          "Girr": "GIRRR",
+          "Sepin": "CEPIN",
+          "Sid-bee": "SIDBY",
+          "Ziled": "ZILED"
+        }
+      },
+      "DepartureAirport": "KIAH",
+      "STAR": "DYAMD5",
+      "Route": [
+        "LAANE",
+        "ALWYS",
+        "FLOWZ",
+        "CEDES",
+        "FRELY",
+        "ARCHI",
+        "KSFO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LAANE",
+          "Location": "N037.39.32.346,W120.44.50.606"
+        },
+        {
+          "Fix": "ALWYS",
+          "Location": "N037.38.00.322,W120.57.33.936"
+        },
+        {
+          "Fix": "FLOWZ",
+          "Location": "N037.35.33.064,W121.15.53.091"
+        },
+        {
+          "Fix": "CEDES",
+          "Location": "N037.33.02.963,W121.37.28.516"
+        },
+        {
+          "Fix": "FRELY",
+          "Location": "N037.30.36.186,W121.47.43.174"
+        },
+        {
+          "Fix": "ARCHI",
+          "Location": "N037.29.26.876,W121.52.31.950"
+        },
+        {
+          "Fix": "KSFO",
+          "Location": "N037.37.07.697,W122.22.31.510"
+        }
+      ],
+      "Position": "N037.40.31.205,W120.36.26.279",
+      "Altitude": 25924,
+      "Heading": 251,
+      "Speed": 422,
+      "State": "arrival",
+      "ControllerFrequency": "2Z",
+      "TrackingController": "2Z",
+      "LAHSORunways": [
+        "1L",
+        "19R",
+        "1R",
+        "19L",
+        "1L",
+        "19R",
+        "1R",
+        "19L"
+      ]
+    },
+    "embraer legacy five hundred four yankee pahpah": {
+      "Callsign": "N24YP/T",
+      "AircraftType": "E550",
+      "Fixes": {
+        "Burden": "BURDE",
+        "Charles M. Schulz Sonoma County": "KSTS",
+        "Kimzy": "KIMZY",
+        "OAKLAND": "OAK",
+        "Steve": "STEEV",
+        "Vineyard": "VNYRD",
+        "river": "REEVR"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "R14": {
+          "Cabex": "CABEX",
+          "Ehety": "EHETY",
+          "Fipum": "FIPUM",
+          "Laped": "LAPED",
+          "Lozwu": "LOZWU",
+          "MENDOCINO": "ENI",
+          "Uceve": "UCEVE"
+        }
+      },
+      "DepartureAirport": "KSAF",
+      "STAR": "VNYRD1",
+      "Route": [
+        "KIMZY",
+        "STEEV",
+        "OAK",
+        "VNYRD",
+        "BURDE",
+        "REEVR",
+        "KSTS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KIMZY",
+          "Location": "N037.28.14.229,W121.13.04.918"
+        },
+        {
+          "Fix": "STEEV",
+          "Location": "N037.25.35.751,W121.33.02.565"
+        },
+        {
+          "Fix": "OAK",
+          "Location": "N037.43.33.331,W122.13.24.940"
+        },
+        {
+          "Fix": "VNYRD",
+          "Location": "N037.57.31.821,W122.30.57.843"
+        },
+        {
+          "Fix": "BURDE",
+          "Location": "N038.06.19.440,W122.35.35.028"
+        },
+        {
+          "Fix": "REEVR",
+          "Location": "N038.14.49.865,W122.50.27.529"
+        },
+        {
+          "Fix": "KSTS",
+          "Location": "N038.30.34.895,W122.48.46.400"
+        }
+      ],
+      "Position": "N037.30.33.178,W120.54.54.195",
+      "Altitude": 23073,
+      "Heading": 251,
+      "Speed": 409,
+      "State": "arrival",
+      "ControllerFrequency": "2Z",
+      "TrackingController": "4Q",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "legacy five hundred four yankee pahpah": {
+      "Callsign": "N24YP/T",
+      "AircraftType": "E550",
+      "Fixes": {
+        "Burden": "BURDE",
+        "Charles M. Schulz Sonoma County": "KSTS",
+        "Kimzy": "KIMZY",
+        "OAKLAND": "OAK",
+        "Steve": "STEEV",
+        "Vineyard": "VNYRD",
+        "river": "REEVR"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "R14": {
+          "Cabex": "CABEX",
+          "Ehety": "EHETY",
+          "Fipum": "FIPUM",
+          "Laped": "LAPED",
+          "Lozwu": "LOZWU",
+          "MENDOCINO": "ENI",
+          "Uceve": "UCEVE"
+        }
+      },
+      "DepartureAirport": "KSAF",
+      "STAR": "VNYRD1",
+      "Route": [
+        "KIMZY",
+        "STEEV",
+        "OAK",
+        "VNYRD",
+        "BURDE",
+        "REEVR",
+        "KSTS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KIMZY",
+          "Location": "N037.28.14.229,W121.13.04.918"
+        },
+        {
+          "Fix": "STEEV",
+          "Location": "N037.25.35.751,W121.33.02.565"
+        },
+        {
+          "Fix": "OAK",
+          "Location": "N037.43.33.331,W122.13.24.940"
+        },
+        {
+          "Fix": "VNYRD",
+          "Location": "N037.57.31.821,W122.30.57.843"
+        },
+        {
+          "Fix": "BURDE",
+          "Location": "N038.06.19.440,W122.35.35.028"
+        },
+        {
+          "Fix": "REEVR",
+          "Location": "N038.14.49.865,W122.50.27.529"
+        },
+        {
+          "Fix": "KSTS",
+          "Location": "N038.30.34.895,W122.48.46.400"
+        }
+      ],
+      "Position": "N037.30.33.178,W120.54.54.195",
+      "Altitude": 23073,
+      "Heading": 251,
+      "Speed": 409,
+      "State": "arrival",
+      "ControllerFrequency": "2Z",
+      "TrackingController": "4Q",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "november two four yankee pahpah": {
+      "Callsign": "N24YP",
+      "AircraftType": "E550",
+      "Fixes": {
+        "Burden": "BURDE",
+        "Charles M. Schulz Sonoma County": "KSTS",
+        "Kimzy": "KIMZY",
+        "OAKLAND": "OAK",
+        "Steve": "STEEV",
+        "Vineyard": "VNYRD",
+        "river": "REEVR"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "R14": {
+          "Cabex": "CABEX",
+          "Ehety": "EHETY",
+          "Fipum": "FIPUM",
+          "Laped": "LAPED",
+          "Lozwu": "LOZWU",
+          "MENDOCINO": "ENI",
+          "Uceve": "UCEVE"
+        }
+      },
+      "DepartureAirport": "KSAF",
+      "STAR": "VNYRD1",
+      "Route": [
+        "KIMZY",
+        "STEEV",
+        "OAK",
+        "VNYRD",
+        "BURDE",
+        "REEVR",
+        "KSTS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KIMZY",
+          "Location": "N037.28.14.229,W121.13.04.918"
+        },
+        {
+          "Fix": "STEEV",
+          "Location": "N037.25.35.751,W121.33.02.565"
+        },
+        {
+          "Fix": "OAK",
+          "Location": "N037.43.33.331,W122.13.24.940"
+        },
+        {
+          "Fix": "VNYRD",
+          "Location": "N037.57.31.821,W122.30.57.843"
+        },
+        {
+          "Fix": "BURDE",
+          "Location": "N038.06.19.440,W122.35.35.028"
+        },
+        {
+          "Fix": "REEVR",
+          "Location": "N038.14.49.865,W122.50.27.529"
+        },
+        {
+          "Fix": "KSTS",
+          "Location": "N038.30.34.895,W122.48.46.400"
+        }
+      ],
+      "Position": "N037.30.33.178,W120.54.54.195",
+      "Altitude": 23073,
+      "Heading": 251,
+      "Speed": 409,
+      "State": "arrival",
+      "ControllerFrequency": "2Z",
+      "TrackingController": "4Q",
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Exact jet eight thirty five contact nor calliperge one three correction one two zero point three five\"",
+    "[local-stt] tokens: [exact jet eight thirty five contact nor calliperge one three correction one two zero point three five]",
+    "[local-stt]   [5,17) \"contact {facility_frequency}\" -\u003e [FC] (evidence 22.95)",
+    "[local-stt] callsign EJA835 [0,5): evidence 8.58 (name 0.86, ident 1.00), instructions 20.95 [FC]",
+    "[local-stt] === DecodeTranscript END: \"EJA835 FC\" (time=14.5544ms) ==="
+  ],
+  "report": "2026-12-02/050700.209-9598"
+}

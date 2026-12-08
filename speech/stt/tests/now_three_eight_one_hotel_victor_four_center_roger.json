@@ -1,0 +1,90 @@
+{
+  "time": "2026-12-07T01:18:29.45331454Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "72ASGV4C2MECHWQKQ7STA6T4LT",
+  "transcript": "now three eight one hotel victor four center roger",
+  "whisper_duration_ms": 34.238,
+  "audio_duration_ms": 2376,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "citation one hotel victor": {
+      "Callsign": "N381HV/T",
+      "LastHeard": true,
+      "AircraftType": "C550",
+      "Fixes": {
+        "TULSA": "TUL"
+      },
+      "DepartureAirport": "KHOU",
+      "Route": [
+        "TUL",
+        "KMSP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TUL",
+          "Location": "N036.11.46.517,W095.47.17.136"
+        },
+        {
+          "Fix": "KMSP",
+          "Location": "N044.52.55.090,W093.13.18.403"
+        }
+      ],
+      "Position": "N033.19.22.312,W095.33.10.667",
+      "Altitude": 31000,
+      "Heading": 351,
+      "Speed": 383,
+      "AssignedAltitude": 31000,
+      "State": "overflight",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "TrackedByUser": true,
+      "AddressingForm": 1
+    },
+    "november three eight one hotel victor": {
+      "Callsign": "N381HV",
+      "LastHeard": true,
+      "AircraftType": "C550",
+      "Fixes": {
+        "TULSA": "TUL"
+      },
+      "DepartureAirport": "KHOU",
+      "Route": [
+        "TUL",
+        "KMSP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TUL",
+          "Location": "N036.11.46.517,W095.47.17.136"
+        },
+        {
+          "Fix": "KMSP",
+          "Location": "N044.52.55.090,W093.13.18.403"
+        }
+      ],
+      "Position": "N033.19.22.312,W095.33.10.667",
+      "Altitude": 31000,
+      "Heading": 351,
+      "Speed": 383,
+      "AssignedAltitude": 31000,
+      "State": "overflight",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"now three eight one hotel victor four center roger\"",
+    "[local-stt] tokens: [now three eight one hotel victor four center roger]",
+    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
+    "[local-stt]   [8,9) \"roger|wilco|copy|affirm|affirmative\" -\u003e [] (evidence 3.10)",
+    "[local-stt] callsign N381HV [1,6): evidence 10.50 (name 0.00, ident 1.00), instructions 4.80 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=3.1004ms) ==="
+  ],
+  "report": "2026-12-07/011829.453-3963"
+}

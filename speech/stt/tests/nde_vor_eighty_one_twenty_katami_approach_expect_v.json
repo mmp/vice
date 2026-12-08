@@ -1,0 +1,169 @@
+{
+  "time": "2026-11-24T23:58:01.179459794Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ROX2I5JLUSEB2GDNOA5FODE6LD",
+  "transcript": "nde vor eighty one twenty katami approach expect vectors for the iah s rate two eight right approach reduce speed to two five zero then descend maintain seven thousand",
+  "retry_transcript": "india one twenty katami approach expect vectors for the ias rate two eight right approach reduce speed to two five zero then descend maintain seven thousand",
+  "whisper_duration_ms": 1025.636,
+  "audio_duration_ms": 7112,
+  "processor": "CPU: windows/amd64 (16 cores)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EDV8120",
+  "command": "EI8R S250 TD70",
+  "stt_aircraft": {
+    "American six 55": {
+      "Callsign": "AAL655",
+      "AircraftType": "MD82",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "KAAC"
+      ],
+      "Altitude": 10000,
+      "Heading": 250,
+      "Speed": 239,
+      "AssignedHeading": 250,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "Endeavor 81 20": {
+      "Callsign": "EDV8120",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Barts": "BARTS",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "BARTS",
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 10000,
+      "Heading": 160,
+      "Speed": 235,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    },
+    "United five": {
+      "Callsign": "UAL5",
+      "LastAddressed": true,
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 7000,
+      "Heading": 155,
+      "Speed": 280,
+      "AssignedSpeed": 250,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Endeavor eighty one twenty academy in protest expect vectors to the i l s rate two at rate of port reduce speed two two five zero then descend maintain seven thousand\"",
+    "[local-stt] tokens: [endeavor eighty one twenty academy in protest expect vectors to the i l s rate two at rate of port reduce speed two two five zero then descend maintain seven thousand]",
+    "[local-stt]   [7,16) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI8R] (evidence 16.58)",
+    "[local-stt]   [16,26) \"after|at {fix} reduce|slow|increase [speed] [to] {speed_value}\" -\u003e [ABARTS/S250] (evidence 13.74)",
+    "[local-stt]   [26,27) \"then|than\" -\u003e [] (evidence 2.05)",
+    "[local-stt]   [27,31) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [TD70] (evidence 14.55)",
+    "[local-stt] callsign EDV8120 [0,4): evidence 11.30 (name 1.00, ident 1.00), instructions 39.92 [EI8R ABARTS/S250 TD70]",
+    "[local-stt] === DecodeTranscript END: \"EDV8120 EI8R ABARTS/S250 TD70\" (time=32.6037ms) ==="
+  ],
+  "report": "2026-11-24/235801.179-2"
+}

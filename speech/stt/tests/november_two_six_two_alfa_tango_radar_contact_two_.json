@@ -1,0 +1,206 @@
+{
+  "time": "2026-11-22T20:28:04.836919479Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "november two six two alfa tango radar contact two miles southwest of the lupron is airport lupronce altimeter is three zero zero zero maintain vfr four thousand five hundred",
+  "retry_transcript": "november two six two alfa tango radar contact two miles southwest of the npros airport nprings altimeter is three zero zero zero maintain vfr four thousand five hundred",
+  "whisper_duration_ms": 420.346,
+  "audio_duration_ms": 9800,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N262AT",
+  "command": "VFR/A45",
+  "stt_aircraft": {
+    "Blue Streak 50 94": {
+      "Callsign": "JIA5094",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "NUTIY",
+        "COUPN",
+        "KCLT"
+      ],
+      "Altitude": 3879,
+      "Heading": 299,
+      "Speed": 206,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "cessna T one eighty-two seven six x-ray": {
+      "Callsign": "N2376X/T",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 1466,
+      "Heading": 235,
+      "Speed": 100,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    },
+    "cherokee two alpha tango": {
+      "Callsign": "N262AT/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 3766,
+      "Heading": 187,
+      "Speed": 122,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "november two six two alpha tango": {
+      "Callsign": "N262AT",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 3766,
+      "Heading": 187,
+      "Speed": 122,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "november two three seven six x-ray": {
+      "Callsign": "N2376X",
+      "LastAddressed": true,
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 1466,
+      "Heading": 235,
+      "Speed": 100,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "piper cherokee two alpha tango": {
+      "Callsign": "N262AT/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 3766,
+      "Heading": 187,
+      "Speed": 122,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    },
+    "turbo skylane seven six x-ray": {
+      "Callsign": "N2376X/T",
+      "AircraftType": "C82S",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Newport News Williamsburg": "KPHF"
+      },
+      "Route": [
+        "COUPN",
+        "KINT"
+      ],
+      "Altitude": 1466,
+      "Heading": 235,
+      "Speed": 100,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November two six two alpha tango radar contact two miles southwest of the Newport News Airport Newport News Altimeter is three zero zero zero maintain VFR four thousand five hundred\"",
+    "[local-stt] tokens: [november two six two alpha tango radar contact two miles southwest of the newport news airport newport news altimeter is three zero zero zero maintain vfr four thousand five hundred]",
+    "[local-stt]   [7,11) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 12.95)",
+    "[local-stt]   [18,24) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 15.00)",
+    "[local-stt]   [24,30) \"maintain [at] {altitude}\" -\u003e [A45] (evidence 13.70)",
+    "[local-stt] callsign N262AT [0,6): evidence 15.80 (name 1.00, ident 1.00), instructions 37.65 [A45]",
+    "[local-stt] === DecodeTranscript END: \"N262AT A45\" (time=17.1469ms) ==="
+  ],
+  "report": "2026-11-22/202804.836-1954"
+}

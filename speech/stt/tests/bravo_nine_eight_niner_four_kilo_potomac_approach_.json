@@ -1,0 +1,319 @@
+{
+  "time": "2026-12-04T00:23:50.972534485Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SDS5I4JXN7UZIJZS7G3OEOWVUI",
+  "transcript": "Bravo Nine Eight Niner Four Kilo Potomac Approach resume own navigation",
+  "retry_transcript": "Savir Niner Eight Niner Four Kilo Atomic Approach resume own navigation",
+  "whisper_duration_ms": 467.386,
+  "audio_duration_ms": 3528,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 Laptop GPU (7948MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N9894K",
+  "command": "RON",
+  "stt_aircraft": {
+    "B E thirty-five niner four kilo": {
+      "Callsign": "N9894K/T",
+      "AircraftType": "BE35",
+      "Fixes": {
+        "Carroll County Regional Jack B Poage": "KDMW",
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "DepartureAirport": "KDMW",
+      "Altitude": 2000,
+      "Heading": 135,
+      "Speed": 179,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1
+    },
+    "Bonanza niner four kilo": {
+      "Callsign": "N9894K/T",
+      "AircraftType": "BE35",
+      "Fixes": {
+        "Carroll County Regional Jack B Poage": "KDMW",
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "DepartureAirport": "KDMW",
+      "Altitude": 2000,
+      "Heading": 135,
+      "Speed": 179,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1
+    },
+    "Envoy 36 79": {
+      "Callsign": "ENY3679",
+      "AircraftType": "E170",
+      "Fixes": {
+        "Baltimore/Washington International Thurgood Marshall": "KBWI",
+        "Bench": "BENSH",
+        "Fox Hole": "FOXHL",
+        "Once": "WONCE",
+        "Ram-ay": "RAMAY",
+        "Turps": "TERPZ"
+      },
+      "DepartureAirport": "KBWI",
+      "SID": "FOXHL1",
+      "Route": [
+        "WONCE",
+        "TERPZ",
+        "FOXHL",
+        "RAMAY",
+        "BENSH",
+        "GEQUE",
+        "HACKS",
+        "SUMET",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WONCE",
+          "Location": "N039.13.11.578,W076.58.10.493"
+        },
+        {
+          "Fix": "TERPZ",
+          "Location": "N039.13.20.711,W077.08.20.289"
+        },
+        {
+          "Fix": "FOXHL",
+          "Location": "N039.02.49.972,W077.22.12.257"
+        },
+        {
+          "Fix": "RAMAY",
+          "Location": "N038.57.38.578,W078.12.58.985"
+        },
+        {
+          "Fix": "BENSH",
+          "Location": "N039.01.10.477,W079.10.29.132"
+        },
+        {
+          "Fix": "GEQUE",
+          "Location": "N039.05.19.125,W080.17.57.511"
+        },
+        {
+          "Fix": "HACKS",
+          "Location": "N039.07.45.888,W081.05.34.918"
+        },
+        {
+          "Fix": "SUMET",
+          "Location": "N039.18.00.711,W081.30.36.941"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "Position": "N039.12.01.678,W076.52.09.428",
+      "Altitude": 7501,
+      "Heading": 296,
+      "Speed": 229,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "Southwest 12 52": {
+      "Callsign": "SWA1252",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Baltimore/Washington International Thurgood Marshall": "KBWI",
+        "Bill-it": "BILIT",
+        "Chops": "CHOPS",
+        "Cools": "KOOLZ",
+        "Grafe": "GRAFE",
+        "Janns": "JANNS",
+        "Laflin": "LAFLN",
+        "Mighty": "MIIDY",
+        "Splat": "SPLAT",
+        "Truth": "TRUTH",
+        "snuggy": "SNUGI"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 33L": "I3L",
+        "ILS Runway 33R": "I3R",
+        "RNAV X Runway 33L": "RX3L",
+        "RNAV Z Runway 33L": "RZ3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual approach runway three three right": "33R",
+        "visual runway three three left": "33L",
+        "visual runway three three right": "33R",
+        "visual three three left": "33L",
+        "visual three three right": "33R"
+      },
+      "ApproachFixes": {
+        "I3L": {
+          "Cools": "KOOLZ",
+          "Grafe": "GRAFE",
+          "Janns": "JANNS",
+          "Splat": "SPLAT"
+        },
+        "I3R": {
+          "Duds": "DUDDS",
+          "Oriole": "ORIOL"
+        },
+        "RX3L": {
+          "Cools": "KOOLZ",
+          "Ranks": "RANKS",
+          "Vega": "VGEGA",
+          "Wicca": "WICCA",
+          "bridle": "BRDLE"
+        },
+        "RZ3L": {
+          "Cools": "KOOLZ",
+          "Grafe": "GRAFE",
+          "Janns": "JANNS",
+          "Key": "KEEYY",
+          "Labby": "LABPI",
+          "Splat": "SPLAT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 33L",
+      "DepartureAirport": "KBOS",
+      "STAR": "MIIDY4",
+      "Route": [
+        "LAFLN",
+        "CHOPS",
+        "BILIT",
+        "TRUTH",
+        "MIIDY",
+        "SNUGI",
+        "JANNS",
+        "KBWI"
+      ],
+      "Altitude": 15314,
+      "Heading": 261,
+      "Speed": 307,
+      "State": "arrival",
+      "ControllerFrequency": "1P",
+      "TrackingController": "1P",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest 26 71": {
+      "Callsign": "SWA2671",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Amy": "AMEEE",
+        "Baltimore/Washington International Thurgood Marshall": "KBWI",
+        "Colin": "COLIN",
+        "Connoley": "CONLE",
+        "Ohss": "OHSSS",
+        "Scoob": "SCOOB",
+        "Stable": "STABL",
+        "Suggs": "SUGGS"
+      },
+      "DepartureAirport": "KBWI",
+      "SID": "CONLE5",
+      "Route": [
+        "SUGGS",
+        "STABL",
+        "OHSSS",
+        "CONLE",
+        "AMEEE",
+        "COLIN",
+        "SCOOB",
+        "PAACK",
+        "WYLMS",
+        "KMYR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SUGGS",
+          "Location": "N039.02.24.552,W076.39.18.380"
+        },
+        {
+          "Fix": "STABL",
+          "Location": "N038.55.37.069,W076.29.06.936"
+        },
+        {
+          "Fix": "OHSSS",
+          "Location": "N038.50.45.561,W076.30.28.482"
+        },
+        {
+          "Fix": "CONLE",
+          "Location": "N038.41.30.257,W076.35.01.629"
+        },
+        {
+          "Fix": "AMEEE",
+          "Location": "N038.24.34.351,W076.42.50.498"
+        },
+        {
+          "Fix": "COLIN",
+          "Location": "N038.05.59.225,W076.39.50.844"
+        },
+        {
+          "Fix": "SCOOB",
+          "Location": "N037.35.31.993,W076.37.49.006"
+        },
+        {
+          "Fix": "PAACK",
+          "Location": "N035.55.40.269,W077.15.30.981"
+        },
+        {
+          "Fix": "WYLMS",
+          "Location": "N034.05.59.033,W078.16.30.280"
+        },
+        {
+          "Fix": "KMYR",
+          "Location": "N033.40.47.080,W078.55.41.958"
+        }
+      ],
+      "Position": "N039.07.59.100,W076.44.17.455",
+      "Altitude": 4668,
+      "Heading": 157,
+      "Speed": 261,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "bonanza thirty-five niner four kilo": {
+      "Callsign": "N9894K/T",
+      "AircraftType": "BE35",
+      "Fixes": {
+        "Carroll County Regional Jack B Poage": "KDMW",
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "DepartureAirport": "KDMW",
+      "Altitude": 2000,
+      "Heading": 135,
+      "Speed": 179,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1
+    },
+    "november niner eight niner four kilo": {
+      "Callsign": "N9894K",
+      "LastAddressed": true,
+      "AircraftType": "BE35",
+      "Fixes": {
+        "Carroll County Regional Jack B Poage": "KDMW",
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "DepartureAirport": "KDMW",
+      "Altitude": 2000,
+      "Heading": 135,
+      "Speed": 179,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November niner eight niner four kilo Potomac Approach Zuma Navigation\"",
+    "[local-stt] tokens: [november niner eight niner four kilo potomac approach zuma navigation]",
+    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt] callsign N9894K [0,6): evidence 17.15 (name 1.00, ident 1.00), instructions 2.10 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=3.9193ms) ==="
+  ],
+  "report": "2026-12-04/002350.972-16339"
+}

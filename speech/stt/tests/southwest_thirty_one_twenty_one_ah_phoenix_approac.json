@@ -1,0 +1,127 @@
+{
+  "time": "2026-11-23T06:06:31.036631159Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "C76WAOUEB5DQISFOTESW3UMW7K",
+  "transcript": "southwest thirty one twenty one ah phoenix approach expect a visual approach ah two five left",
+  "retry_transcript": "southwest thirty one twenty one ah phoenix approach expect a visual approach ah two five left",
+  "whisper_duration_ms": 1585.481,
+  "audio_duration_ms": 5320,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12324MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SWA3121",
+  "command": "EVA25L",
+  "stt_aircraft": {
+    "Southwest 31 21": {
+      "Callsign": "SWA3121",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Birdie": "BRDEY",
+        "Finap": "FINAP",
+        "Par": "PAAAR",
+        "Phoenix": "KPHX",
+        "Puker": "PUKRE",
+        "Sky Harbor": "KPHX"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "STAR": "PINNG1",
+      "Route": [
+        "BRDEY",
+        "BRDEY",
+        "PAAAR",
+        "PUKRE",
+        "FINAP",
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BRDEY",
+          "Location": "N032.54.40.339,W111.29.18.581"
+        },
+        {
+          "Fix": "BRDEY",
+          "Location": "N032.54.40.339,W111.29.18.581"
+        },
+        {
+          "Fix": "PAAAR",
+          "Location": "N033.04.14.360,W111.33.58.320"
+        },
+        {
+          "Fix": "PUKRE",
+          "Location": "N033.13.41.063,W111.38.38.362"
+        },
+        {
+          "Fix": "FINAP",
+          "Location": "N033.24.11.788,W111.44.46.679"
+        },
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "Position": "N032.48.11.670,W111.17.49.079",
+      "Altitude": 17062,
+      "Heading": 293,
+      "Speed": 342,
+      "State": "arrival",
+      "ControllerFrequency": "1Q",
+      "TrackingController": "1Q"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest 31 21, Phoenix Approach expect visual approach two five left\"",
+    "[local-stt] tokens: [southwest 31 21 phoenix approach expect visual approach two five left]",
+    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [5,11) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA25L] (evidence 14.20)",
+    "[local-stt] callsign SWA3121 [0,3): evidence 11.25 (name 1.00, ident 1.00), instructions 14.30 [EVA25L]",
+    "[local-stt] === DecodeTranscript END: \"SWA3121 EVA25L\" (time=13.0241ms) ==="
+  ],
+  "report": "2026-11-23/060631.036-2050"
+}

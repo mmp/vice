@@ -1,0 +1,477 @@
+{
+  "time": "2026-12-03T04:36:29.171548284Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "7L6SDRZYUUJDFXBSCMRAMW3EQB",
+  "transcript": "frontier eight zero nine cleared direct jodge cross  at five thousand cleared ias runway eight left approach",
+  "retry_transcript": "frontier eight zero nine cleared direct jode cross jodge at five thousand cleared ias runway eight left approach",
+  "whisper_duration_ms": 589.094,
+  "audio_duration_ms": 6088,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 Laptop GPU (5994MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "FFT809",
+  "command": "DJAAJJ CJAAJJ/A50 CI8L",
+  "stt_aircraft": {
+    "American 95 83": {
+      "Callsign": "AAL9583",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Andie": "ANDIY",
+        "Atlanta": "KATL",
+        "Burny": "BURNY",
+        "Dactyl": "DACTL",
+        "Defense": "DFINS",
+        "Easy": "EEASY",
+        "Guy": "GGUYY",
+        "Hartsfield": "KATL",
+        "Stump": "STUMP"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 8L": "I8L",
+        "ILS Runway 9R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway niner right": "9R",
+        "visual eight left": "8L",
+        "visual niner right": "9R",
+        "visual runway eight left": "8L",
+        "visual runway niner right": "9R"
+      },
+      "ApproachFixes": {
+        "I8L": {
+          "Bazaar": "BAZAR",
+          "Jaaj": "JAAJJ",
+          "Larry": "LARII",
+          "Shell": "SCHEL"
+        },
+        "I9R": {
+          "Andie": "ANDIY",
+          "Burny": "BURNY",
+          "Defense": "DFINS",
+          "Easy": "EEASY",
+          "Guy": "GGUYY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 9R",
+      "DepartureAirport": "KMIA",
+      "STAR": "SITTH3",
+      "Route": [
+        "DACTL",
+        "STUMP",
+        "KATL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "DACTL",
+          "Location": "N033.32.11.643,W084.42.58.189"
+        },
+        {
+          "Fix": "STUMP",
+          "Location": "N033.32.11.135,W084.48.57.908"
+        },
+        {
+          "Fix": "KATL",
+          "Location": "N033.38.12.132,W084.25.40.310"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ANDIY",
+            "Location": "N033.37.51.368,W084.51.46.604",
+            "IAF": true
+          },
+          {
+            "Fix": "DFINS",
+            "Location": "N033.37.52.233,W084.47.37.983"
+          },
+          {
+            "Fix": "GGUYY",
+            "Location": "N033.37.53.030,W084.43.07.802",
+            "IF": true
+          },
+          {
+            "Fix": "EEASY",
+            "Location": "N033.37.53.606,W084.38.59.154"
+          },
+          {
+            "Fix": "BURNY",
+            "Location": "N033.37.54.211,W084.32.57.868",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "DFINS",
+            "Location": "N033.37.52.233,W084.47.37.983"
+          },
+          {
+            "Fix": "GGUYY",
+            "Location": "N033.37.53.030,W084.43.07.802",
+            "IF": true
+          },
+          {
+            "Fix": "EEASY",
+            "Location": "N033.37.53.606,W084.38.59.154"
+          },
+          {
+            "Fix": "BURNY",
+            "Location": "N033.37.54.211,W084.32.57.868",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.32.12.398,W084.37.57.905",
+      "Altitude": 5000,
+      "Heading": 276,
+      "Speed": 220,
+      "AssignedSpeed": 200,
+      "State": "arrival",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    },
+    "Delta 63": {
+      "Callsign": "DAL63",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Burny": "BURNY",
+        "Easy": "EEASY",
+        "Hartsfield": "KATL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 8L": "I8L",
+        "ILS Runway 9R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway niner right": "9R",
+        "visual eight left": "8L",
+        "visual niner right": "9R",
+        "visual runway eight left": "8L",
+        "visual runway niner right": "9R"
+      },
+      "ApproachFixes": {
+        "I8L": {
+          "Bazaar": "BAZAR",
+          "Jaaj": "JAAJJ",
+          "Larry": "LARII",
+          "Shell": "SCHEL"
+        },
+        "I9R": {
+          "Andie": "ANDIY",
+          "Burny": "BURNY",
+          "Defense": "DFINS",
+          "Easy": "EEASY",
+          "Guy": "GGUYY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 9R",
+      "DepartureAirport": "KOKC",
+      "STAR": "GNDLF3",
+      "Route": [
+        "EEASY",
+        "BURNY",
+        "KATL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "EEASY",
+          "Location": "N033.37.53.606,W084.38.59.154"
+        },
+        {
+          "Fix": "BURNY",
+          "Location": "N033.37.54.211,W084.32.57.868"
+        },
+        {
+          "Fix": "KATL",
+          "Location": "N033.38.12.132,W084.25.40.310"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ANDIY",
+            "Location": "N033.37.51.368,W084.51.46.604",
+            "IAF": true
+          },
+          {
+            "Fix": "DFINS",
+            "Location": "N033.37.52.233,W084.47.37.983"
+          },
+          {
+            "Fix": "GGUYY",
+            "Location": "N033.37.53.030,W084.43.07.802",
+            "IF": true
+          },
+          {
+            "Fix": "EEASY",
+            "Location": "N033.37.53.606,W084.38.59.154"
+          },
+          {
+            "Fix": "BURNY",
+            "Location": "N033.37.54.211,W084.32.57.868",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "DFINS",
+            "Location": "N033.37.52.233,W084.47.37.983"
+          },
+          {
+            "Fix": "GGUYY",
+            "Location": "N033.37.53.030,W084.43.07.802",
+            "IF": true
+          },
+          {
+            "Fix": "EEASY",
+            "Location": "N033.37.53.606,W084.38.59.154"
+          },
+          {
+            "Fix": "BURNY",
+            "Location": "N033.37.54.211,W084.32.57.868",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.37.09.826,W084.39.48.977",
+      "Altitude": 4000,
+      "Heading": 48,
+      "Speed": 223,
+      "State": "cleared approach",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    },
+    "Frontier Flight eight zero niner": {
+      "Callsign": "FFT809",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Bazaar": "BAZAR",
+        "Hartsfield": "KATL",
+        "Jaaj": "JAAJJ",
+        "Larry": "LARII",
+        "Shell": "SCHEL",
+        "Sneve": "SNEVE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 8L": "I8L",
+        "ILS Runway 9R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway niner right": "9R",
+        "visual eight left": "8L",
+        "visual niner right": "9R",
+        "visual runway eight left": "8L",
+        "visual runway niner right": "9R"
+      },
+      "ApproachFixes": {
+        "I8L": {
+          "Bazaar": "BAZAR",
+          "Jaaj": "JAAJJ",
+          "Larry": "LARII",
+          "Shell": "SCHEL"
+        },
+        "I9R": {
+          "Andie": "ANDIY",
+          "Burny": "BURNY",
+          "Defense": "DFINS",
+          "Easy": "EEASY",
+          "Guy": "GGUYY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 8L",
+      "DepartureAirport": "KRDU",
+      "STAR": "OZZZI2",
+      "Route": [
+        "SNEVE",
+        "KATL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SNEVE",
+          "Location": "N033.43.56.334,W084.48.57.908"
+        },
+        {
+          "Fix": "KATL",
+          "Location": "N033.38.12.132,W084.25.40.310"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "JAAJJ",
+            "Location": "N033.38.56.833,W084.42.36.518",
+            "IF": true
+          },
+          {
+            "Fix": "BAZAR",
+            "Location": "N033.38.57.409,W084.38.28.612",
+            "IF": true
+          },
+          {
+            "Fix": "SCHEL",
+            "Location": "N033.38.57.959,W084.33.14.760",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LARII",
+            "Location": "N033.38.55.116,W084.51.27.652",
+            "IAF": true
+          },
+          {
+            "Fix": "JAAJJ",
+            "Location": "N033.38.56.833,W084.42.36.518",
+            "IF": true
+          },
+          {
+            "Fix": "BAZAR",
+            "Location": "N033.38.57.409,W084.38.28.612",
+            "IF": true
+          },
+          {
+            "Fix": "SCHEL",
+            "Location": "N033.38.57.959,W084.33.14.760",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.43.56.416,W084.48.23.219",
+      "Altitude": 5000,
+      "Heading": 276,
+      "Speed": 231,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    },
+    "German Cargo niner 33 heavy": {
+      "Callsign": "BOX933",
+      "AircraftType": "B772",
+      "Fixes": {
+        "Atlanta": "KATL",
+        "Bazaar": "BAZAR",
+        "Hartsfield": "KATL",
+        "Jaaj": "JAAJJ",
+        "Larry": "LARII",
+        "Shell": "SCHEL",
+        "Sneve": "SNEVE",
+        "Trape": "TRAPE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 8L": "I8L",
+        "ILS Runway 9R": "I9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway eight left": "8L",
+        "visual approach runway niner right": "9R",
+        "visual eight left": "8L",
+        "visual niner right": "9R",
+        "visual runway eight left": "8L",
+        "visual runway niner right": "9R"
+      },
+      "ApproachFixes": {
+        "I8L": {
+          "Bazaar": "BAZAR",
+          "Jaaj": "JAAJJ",
+          "Larry": "LARII",
+          "Shell": "SCHEL"
+        },
+        "I9R": {
+          "Andie": "ANDIY",
+          "Burny": "BURNY",
+          "Defense": "DFINS",
+          "Easy": "EEASY",
+          "Guy": "GGUYY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 8L",
+      "DepartureAirport": "EDDF",
+      "STAR": "OZZZI2",
+      "Route": [
+        "TRAPE",
+        "SNEVE",
+        "KATL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TRAPE",
+          "Location": "N033.43.57.336,W084.42.58.189"
+        },
+        {
+          "Fix": "SNEVE",
+          "Location": "N033.43.56.334,W084.48.57.908"
+        },
+        {
+          "Fix": "KATL",
+          "Location": "N033.38.12.132,W084.25.40.310"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "JAAJJ",
+            "Location": "N033.38.56.833,W084.42.36.518",
+            "IF": true
+          },
+          {
+            "Fix": "BAZAR",
+            "Location": "N033.38.57.409,W084.38.28.612",
+            "IF": true
+          },
+          {
+            "Fix": "SCHEL",
+            "Location": "N033.38.57.959,W084.33.14.760",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "LARII",
+            "Location": "N033.38.55.116,W084.51.27.652",
+            "IAF": true
+          },
+          {
+            "Fix": "JAAJJ",
+            "Location": "N033.38.56.833,W084.42.36.518",
+            "IF": true
+          },
+          {
+            "Fix": "BAZAR",
+            "Location": "N033.38.57.409,W084.38.28.612",
+            "IF": true
+          },
+          {
+            "Fix": "SCHEL",
+            "Location": "N033.38.57.959,W084.33.14.760",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.43.58.352,W084.35.38.900",
+      "Altitude": 6112,
+      "Heading": 276,
+      "Speed": 236,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1O",
+      "TrackingController": "1O"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Frontier Eight Zero Niner cleared direct jodge cross jodge at five thousand cleared ILS runway eight left approach\"",
+    "[local-stt] tokens: [frontier eight zero niner cleared direct jodge cross jodge at five thousand cleared ils runway eight left approach]",
+    "[local-stt]   [4,7) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DJAAJJ] (evidence 7.42)",
+    "[local-stt]   [7,12) \"cross {fix} {crossing}\" -\u003e [CJAAJJ/A50] (evidence 10.17)",
+    "[local-stt]   [12,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8L] (evidence 17.55)",
+    "[local-stt] callsign FFT809 [0,4): evidence 9.87 (name 0.90, ident 1.00), instructions 29.15 [DJAAJJ CJAAJJ/A50 CI8L]",
+    "[local-stt] === DecodeTranscript END: \"FFT809 DJAAJJ CJAAJJ/A50 CI8L\" (time=34.8635ms) ==="
+  ],
+  "report": "2026-12-03/043629.171-13671"
+}

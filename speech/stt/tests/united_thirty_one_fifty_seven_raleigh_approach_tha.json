@@ -1,0 +1,255 @@
+{
+  "time": "2026-11-29T01:59:11.409819135Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "TX4L5JV2LUQHA55CANWRHW6Q7U",
+  "transcript": "United Thirty One Fifty Seven Raleigh Approach thanks for golf  expect iLS runway five left approach descend and maintain four thousand expedite descent",
+  "retry_transcript": "United Thirty One Fifty Seven Raleigh Approach thanks for golf expect i l s runway five left approach descend and maintain four thousand expedite descent",
+  "whisper_duration_ms": 241.056,
+  "audio_duration_ms": 13000,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 Ti (15995MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UAL3157",
+  "command": "EI5L D40 ED",
+  "stt_aircraft": {
+    "Endeavor 62 90": {
+      "Callsign": "EDV6290",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Carmel": "CARML",
+        "Harvey": "HARVY",
+        "Oxford": "OXFRD",
+        "Quart": "QUART",
+        "Raleigh-Durham": "KRDU"
+      },
+      "DepartureAirport": "KRDU",
+      "SID": "OXFRD5",
+      "Route": [
+        "OXFRD",
+        "HARVY",
+        "CARML",
+        "QUART",
+        "KEWR"
+      ],
+      "Altitude": 4194,
+      "Heading": 24,
+      "Speed": 215,
+      "AssignedAltitude": 12000,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "United 31 57": {
+      "Callsign": "UAL3157",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Deemster": "DMSTR",
+        "Raleigh-Durham": "KRDU"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "Y5L",
+        "RNAV Y Runway 5R": "Y5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "I5R": {
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Y5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "Y5R": {
+          "Amort": "AMORT",
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Z5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Jemy": "JEMMY",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "Zosap": "ZOSAP",
+          "heave": "HEAVE",
+          "shoe": "SCHOO"
+        },
+        "Z5R": {
+          "Beach": "BEICH",
+          "Cats": "CATTZ",
+          "Defer": "DEFER",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "Stint": "STINT",
+          "Wosbo": "WOSBO",
+          "peck it": "PECIT"
+        }
+      },
+      "DepartureAirport": "KIAH",
+      "STAR": "DMSTR2",
+      "Route": [
+        "DMSTR",
+        "KRDU"
+      ],
+      "Altitude": 15000,
+      "Heading": 14,
+      "Speed": 363,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "United 67": {
+      "Callsign": "UAL67",
+      "LastAddressed": true,
+      "AircraftType": "B737",
+      "Fixes": {
+        "Beach": "BEICH",
+        "Cabed": "CABED",
+        "Ochre": "OCHRE",
+        "Orlac": "ORLAC",
+        "Ottos": "OTTOS",
+        "Purmy": "PURME",
+        "Raleigh-Durham": "KRDU",
+        "Ratty": "RATTY",
+        "Stint": "STINT",
+        "blogs": "BLOGS",
+        "peck it": "PECIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5L": "I5L",
+        "ILS Runway 5R": "I5R",
+        "RNAV Y Runway 5L": "Y5L",
+        "RNAV Y Runway 5R": "Y5R",
+        "RNAV Z Runway 5L": "Z5L",
+        "RNAV Z Runway 5R": "Z5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five left": "5L",
+        "visual approach runway five right": "5R",
+        "visual five left": "5L",
+        "visual five right": "5R",
+        "visual runway five left": "5L",
+        "visual runway five right": "5R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "I5R": {
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Y5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "shoe": "SCHOO"
+        },
+        "Y5R": {
+          "Amort": "AMORT",
+          "Beach": "BEICH",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "peck it": "PECIT"
+        },
+        "Z5L": {
+          "Boula": "BOULE",
+          "Chowder": "CHWDR",
+          "Jemy": "JEMMY",
+          "Ottos": "OTTOS",
+          "Wepas": "WEPAS",
+          "Zosap": "ZOSAP",
+          "heave": "HEAVE",
+          "shoe": "SCHOO"
+        },
+        "Z5R": {
+          "Beach": "BEICH",
+          "Cats": "CATTZ",
+          "Defer": "DEFER",
+          "Ottos": "OTTOS",
+          "Purmy": "PURME",
+          "Ratty": "RATTY",
+          "Stint": "STINT",
+          "Wosbo": "WOSBO",
+          "peck it": "PECIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5R",
+      "DepartureAirport": "KRSW",
+      "STAR": "BLOGS3",
+      "Route": [
+        "BLOGS",
+        "CABED",
+        "ORLAC",
+        "OCHRE",
+        "STINT",
+        "KRDU"
+      ],
+      "Altitude": 12694,
+      "Heading": 306,
+      "Speed": 334,
+      "AssignedAltitude": 10000,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"United 31 57 rally approach thanks for golf expect ILS runway five left approach descend and maintain four thousand expedite descent\"",
+    "[local-stt] tokens: [united 31 57 rally approach thanks for golf expect ils runway five left approach descend and maintain four thousand expedite descent]",
+    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [8,14) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5L] (evidence 18.75)",
+    "[local-stt]   [14,19) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
+    "[local-stt]   [19,21) \"expedite descent|descend\" -\u003e [ED] (evidence 8.65)",
+    "[local-stt] callsign UAL3157 [0,3): evidence 13.10 (name 1.00, ident 1.00), instructions 38.90 [EI5L D40 ED]",
+    "[local-stt] === DecodeTranscript END: \"UAL3157 EI5L D40 ED\" (time=17.5096ms) ==="
+  ],
+  "report": "2026-11-29/015911.409-242"
+}

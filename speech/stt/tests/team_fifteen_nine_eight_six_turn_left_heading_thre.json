@@ -1,0 +1,755 @@
+{
+  "time": "2026-11-29T18:17:06.63035487Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "ZJ6S7P5ADLNFF2N4U5EM7B66RZ",
+  "transcript": "team fifteen nine eight six turn left heading three three zero join ah maintain two thousand until established on the final approach course cleared on iav runway three five approach",
+  "retry_transcript": "Tima Fifteen Eighty Six turn left heading three three zero join ah maintain two thousand until established on the final approach course cleared on runway three five approach",
+  "whisper_duration_ms": 320.69,
+  "audio_duration_ms": 6984,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "PDT5986",
+  "command": "L330 A20 CG35",
+  "stt_aircraft": {
+    "American 15 60": {
+      "Callsign": "AAL1560",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Chapman": "CHPMN",
+        "Enzew": "ENZEW",
+        "Jalto": "JALTO",
+        "Martin": "MRTIN",
+        "McCord": "MKORD",
+        "Menge": "MENGE",
+        "Peaceout": "PSOUT",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "Zimmerman": "ZMRMN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KFLL",
+      "STAR": "JIIMS4",
+      "Route": [
+        "ZMRMN",
+        "CHPMN",
+        "PSOUT",
+        "MKORD",
+        "KPHL"
+      ],
+      "Altitude": 5000,
+      "Heading": 325,
+      "Speed": 274,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "American 19 64": {
+      "Callsign": "AAL1964",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Jim's": "JIIMS",
+        "M Dog": "MDOGG",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "Turnbull": "TRNBL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "DepartureAirport": "KMIA",
+      "STAR": "JIIMS4",
+      "Route": [
+        "JIIMS",
+        "MDOGG",
+        "TRNBL",
+        "KPHL"
+      ],
+      "Altitude": 9000,
+      "Heading": 348,
+      "Speed": 299,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "American 32 38": {
+      "Callsign": "AAL3238",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Albeck": "ALBEK",
+        "B-dawk": "BDAWK",
+        "Cemek": "CEMEK",
+        "Harlu": "HARLU",
+        "Jepug": "JEPUG",
+        "Jim's": "JIIMS",
+        "Kusle": "KUSLE",
+        "Pats": "PAATS",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "Teebee": "TEBEE",
+        "Wikav": "WIKAV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 35",
+      "DepartureAirport": "KDFW",
+      "STAR": "PAATS4",
+      "Route": [
+        "PAATS",
+        "TEBEE",
+        "KPHL"
+      ],
+      "Altitude": 4000,
+      "Heading": 240,
+      "Speed": 214,
+      "AssignedHeading": 240,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "Blue Streak 51 40": {
+      "Callsign": "JIA5140",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Bojid": "BOJID",
+        "Enzew": "ENZEW",
+        "Eyrie": "EYRIE",
+        "Ferus": "FERUS",
+        "Hifal": "HIFAL",
+        "Jalto": "JALTO",
+        "Martin": "MRTIN",
+        "Menge": "MENGE",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KCMH",
+      "STAR": "BOJID4",
+      "Route": [
+        "BOJID",
+        "HIFAL",
+        "EYRIE",
+        "FERUS",
+        "KPHL"
+      ],
+      "Altitude": 5000,
+      "Heading": 114,
+      "Speed": 295,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "Blue Streak 56 36": {
+      "Callsign": "JIA5636",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Bojid": "BOJID",
+        "Enzew": "ENZEW",
+        "Eyrie": "EYRIE",
+        "Ferus": "FERUS",
+        "Hifal": "HIFAL",
+        "Jalto": "JALTO",
+        "Martin": "MRTIN",
+        "Menge": "MENGE",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "School": "SCOOL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KDTW",
+      "STAR": "BOJID4",
+      "Route": [
+        "SCOOL",
+        "BOJID",
+        "HIFAL",
+        "EYRIE",
+        "FERUS",
+        "KPHL"
+      ],
+      "Altitude": 5000,
+      "Heading": 114,
+      "Speed": 296,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "ExecJet eight 41": {
+      "Callsign": "EJA841",
+      "AircraftType": "C700",
+      "Fixes": {
+        "Enzew": "ENZEW",
+        "Eyrie": "EYRIE",
+        "Ferus": "FERUS",
+        "Hifal": "HIFAL",
+        "Jalto": "JALTO",
+        "Martin": "MRTIN",
+        "Menge": "MENGE",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KPIT",
+      "STAR": "BOJID4",
+      "Route": [
+        "HIFAL",
+        "EYRIE",
+        "FERUS",
+        "KPHL"
+      ],
+      "Altitude": 3000,
+      "Heading": 183,
+      "Speed": 178,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "Piedmont 59 60": {
+      "Callsign": "PDT5960",
+      "AircraftType": "E145",
+      "Fixes": {
+        "Hamz": "HAMMZ",
+        "Murph": "MURPH",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "Sacri": "SACRI",
+        "Stoen": "STOEN",
+        "Tubing": "TOOBN"
+      },
+      "DepartureAirport": "KPHL",
+      "SID": "PHL4",
+      "Route": [
+        "STOEN",
+        "SACRI",
+        "MURPH",
+        "TOOBN",
+        "HAMMZ",
+        "GVE",
+        "AIROW",
+        "KGSO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "STOEN",
+          "Location": "N039.50.17.532,W075.47.54.929"
+        },
+        {
+          "Fix": "SACRI",
+          "Location": "N039.36.07.327,W076.10.24.682"
+        },
+        {
+          "Fix": "MURPH",
+          "Location": "N039.27.51.226,W076.23.07.243"
+        },
+        {
+          "Fix": "TOOBN",
+          "Location": "N038.59.54.314,W076.59.25.805"
+        },
+        {
+          "Fix": "HAMMZ",
+          "Location": "N038.43.51.555,W077.19.59.844"
+        },
+        {
+          "Fix": "GVE",
+          "Location": "N038.00.48.957,W078.09.10.909"
+        },
+        {
+          "Fix": "AIROW",
+          "Location": "N037.14.48.684,W079.13.47.490"
+        },
+        {
+          "Fix": "KGSO",
+          "Location": "N036.06.04.773,W079.56.28.046"
+        }
+      ],
+      "Position": "N039.50.00.819,W075.37.11.762",
+      "Altitude": 10000,
+      "Heading": 275,
+      "Speed": 246,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "C25"
+    },
+    "Piedmont 59 86": {
+      "Callsign": "PDT5986",
+      "LastAddressed": true,
+      "AircraftType": "E145",
+      "Fixes": {
+        "Albeck": "ALBEK",
+        "B-dawk": "BDAWK",
+        "Cemek": "CEMEK",
+        "Harlu": "HARLU",
+        "Jepug": "JEPUG",
+        "Jim's": "JIIMS",
+        "Kusle": "KUSLE",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL",
+        "Sneed": "SNEDE",
+        "Wikav": "WIKAV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 35",
+      "DepartureAirport": "KMHT",
+      "STAR": "JIIMS4",
+      "Route": [
+        "SNEDE",
+        "KPHL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SNEDE",
+          "Location": "N039.33.45.645,W075.01.23.303"
+        },
+        {
+          "Fix": "KPHL",
+          "Location": "N039.52.19.494,W075.14.26.381"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ALBEK",
+            "Location": "N039.46.39.920,W074.54.25.988"
+          },
+          {
+            "Fix": "KUSLE",
+            "Location": "N039.41.01.088,W074.57.09.794",
+            "IAF": true
+          },
+          {
+            "Fix": "JEPUG",
+            "Location": "N039.40.53.851,W075.08.02.574",
+            "IF": true
+          },
+          {
+            "Fix": "HARLU",
+            "Location": "N039.46.35.333,W075.10.51.406",
+            "FAF": true
+          },
+          {
+            "Fix": "CEMEK",
+            "Location": "N039.49.55.353,W075.12.30.531"
+          }
+        ],
+        [
+          {
+            "Fix": "JIIMS",
+            "Location": "N039.32.15.612,W074.58.01.732"
+          },
+          {
+            "Fix": "BDAWK",
+            "Location": "N039.36.13.480,W075.05.44.338",
+            "IAF": true
+          },
+          {
+            "Fix": "JEPUG",
+            "Location": "N039.40.53.851,W075.08.02.574",
+            "IF": true
+          },
+          {
+            "Fix": "HARLU",
+            "Location": "N039.46.35.333,W075.10.51.406",
+            "FAF": true
+          },
+          {
+            "Fix": "CEMEK",
+            "Location": "N039.49.55.353,W075.12.30.531"
+          }
+        ],
+        [
+          {
+            "Fix": "WIKAV",
+            "Location": "N039.35.23.423,W075.16.15.503",
+            "IAF": true
+          },
+          {
+            "Fix": "JEPUG",
+            "Location": "N039.40.53.851,W075.08.02.574",
+            "IF": true
+          },
+          {
+            "Fix": "HARLU",
+            "Location": "N039.46.35.333,W075.10.51.406",
+            "FAF": true
+          },
+          {
+            "Fix": "CEMEK",
+            "Location": "N039.49.55.353,W075.12.30.531"
+          }
+        ]
+      ],
+      "Position": "N039.41.49.744,W075.07.45.298",
+      "Altitude": 2133,
+      "Heading": 350,
+      "Speed": 239,
+      "AssignedHeading": 340,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "Piedmont 60 44": {
+      "Callsign": "PDT6044",
+      "AircraftType": "E145",
+      "Fixes": {
+        "Enzew": "ENZEW",
+        "Ferus": "FERUS",
+        "Jalto": "JALTO",
+        "Martin": "MRTIN",
+        "Menge": "MENGE",
+        "Philadelphia": "KPHL",
+        "Philly": "KPHL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27R": "27R",
+        "RNAV Runway 35": "G35"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five": "35",
+        "visual approach runway two seven right": "27R",
+        "visual runway three five": "35",
+        "visual runway two seven right": "27R",
+        "visual three five": "35",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "27R": {
+          "Enzew": "ENZEW",
+          "Jalto": "JALTO",
+          "Martin": "MRTIN",
+          "Menge": "MENGE"
+        },
+        "G35": {
+          "Albeck": "ALBEK",
+          "B-dawk": "BDAWK",
+          "Cemek": "CEMEK",
+          "Harlu": "HARLU",
+          "Jepug": "JEPUG",
+          "Jim's": "JIIMS",
+          "Kusle": "KUSLE",
+          "Wikav": "WIKAV"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27R",
+      "DepartureAirport": "KSDF",
+      "STAR": "BOJID4",
+      "Route": [
+        "FERUS",
+        "KPHL"
+      ],
+      "Altitude": 3000,
+      "Heading": 95,
+      "Speed": 238,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "17",
+        "35",
+        "8",
+        "26",
+        "9L",
+        "27R"
+      ]
+    },
+    "november eight seven niner five kilo": {
+      "Callsign": "N8795K",
+      "Fixes": {
+        "Doylestown": "KDYL",
+        "Millville Municipal": "KMIV"
+      },
+      "DepartureAirport": "KMIV",
+      "Altitude": 2500,
+      "Heading": 7,
+      "Speed": 192,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1N"
+    },
+    "november seven one two hotel kebeck": {
+      "Callsign": "N712HQ",
+      "Fixes": {
+        "Trenton Mercer": "KTTN",
+        "Wilmington": "KILG"
+      },
+      "DepartureAirport": "KILG",
+      "Altitude": 343,
+      "Heading": 237,
+      "Speed": 88,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1N"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Piedmont 59 86 turn left heading three three zero join maintain two thousand till established on the fun approach course cleared out of runway three five Approach\"",
+    "[local-stt] tokens: [piedmont 59 86 turn left heading three three zero join maintain two thousand till established on the fun approach course cleared out of runway three five approach]",
+    "[local-stt]   [3,9) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L330] (evidence 14.55)",
+    "[local-stt]   [9,10) \"join|intercept [the]\" -\u003e [SAYAGAIN/AIRWAY] (evidence 1.02)",
+    "[local-stt]   [10,20) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A20] (evidence 24.81)",
+    "[local-stt]   [20,27) \"cleared [for] [the] {approach} [approach]\" -\u003e [CG35] (evidence 14.41)",
+    "[local-stt] callsign PDT5986 [0,3): evidence 13.15 (name 1.00, ident 1.00), instructions 47.79 [L330 A20 CG35]",
+    "[local-stt] === DecodeTranscript END: \"PDT5986 L330 A20 CG35\" (time=21.6794ms) ==="
+  ],
+  "report": "2026-11-29/181706.630-1594"
+}

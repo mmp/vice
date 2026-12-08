@@ -1,0 +1,76 @@
+{
+  "time": "2026-11-21T06:05:24.05928762Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "PXV4YZ6EDCTPI7RPHQBT24LGE7",
+  "transcript": "aircraft for information zulu now current altimeter three zero five three",
+  "retry_transcript": "jetblue aircraft cargo information zulu now current altimeter three zero five three",
+  "whisper_duration_ms": 168.835,
+  "audio_duration_ms": 4808,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "Alpine Air 15 66": {
+      "Callsign": "AIP1566",
+      "LastAddressed": true,
+      "AircraftType": "B190",
+      "Fixes": {
+        "Dave": "DAYAV",
+        "FARGO": "FAR",
+        "Hector": "KFAR",
+        "Obtie": "OBTIE",
+        "Woluv": "WOLUV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36": "I36",
+        "RNAV Runway 36": "R36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six": "36",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I36": {
+          "Dave": "DAYAV",
+          "FARGO": "FAR",
+          "Obtie": "OBTIE",
+          "Woluv": "WOLUV"
+        },
+        "R36": {
+          "Hubet": "HUBET",
+          "Ridue": "RIDUE",
+          "Tuloee": "TULOE",
+          "kobme": "KOBME"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36",
+      "Route": [
+        "FAR",
+        "KFAR"
+      ],
+      "Altitude": 3000,
+      "Heading": 122,
+      "Speed": 254,
+      "AssignedHeading": 122,
+      "State": "arrival",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A",
+      "LAHSORunways": [
+        "9",
+        "27",
+        "13",
+        "31"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Attention all aircraft FARGO information Zulu now current altimeter three zero five three\"",
+    "[local-stt] tokens: [attention all aircraft fargo information zulu now current altimeter three zero five three]",
+    "[local-stt] === DecodeTranscript END: \"\" (time=1.0064ms) ==="
+  ],
+  "report": "2026-11-21/060524.059-1762"
+}

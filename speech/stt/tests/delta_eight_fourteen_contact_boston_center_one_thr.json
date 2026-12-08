@@ -1,0 +1,372 @@
+{
+  "time": "2026-12-02T17:21:59.258329548Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "A3QBMFRTPDP7INQTAIDXECE3FR",
+  "transcript": "delta eight fourteen contact boston center one three three point four five",
+  "retry_transcript": "delta eight fourteen contact boston center one three three point four five",
+  "whisper_duration_ms": 368.432,
+  "audio_duration_ms": 5576,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 Ti SUPER (16061MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "DAL814",
+  "command": "FC",
+  "stt_aircraft": {
+    "Delta 11": {
+      "Callsign": "DAL11",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Ripit": "RIPIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KDTW",
+      "STAR": "JFUND2",
+      "Route": [
+        "RIPIT",
+        "KBOS"
+      ],
+      "Altitude": 3141,
+      "Heading": 274,
+      "Speed": 174,
+      "AssignedAltitude": 99900,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "Delta eight 14 heavy": {
+      "Callsign": "DAL814",
+      "AircraftType": "A333",
+      "Fixes": {
+        "Boston": "KBOS",
+        "Celtic": "CELTK",
+        "Colin": "COLYN",
+        "Frill": "FRILL",
+        "See-Bear": "CBEAR"
+      },
+      "DepartureAirport": "KBOS",
+      "SID": "CELTK7",
+      "Route": [
+        "CBEAR",
+        "COLYN",
+        "CELTK",
+        "FRILL",
+        "BRADD",
+        "ELSIR",
+        "ELB",
+        "LIRF",
+        "LIRF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CBEAR",
+          "Location": "N042.15.19.940,W071.09.36.287"
+        },
+        {
+          "Fix": "COLYN",
+          "Location": "N042.09.09.659,W071.02.24.387"
+        },
+        {
+          "Fix": "CELTK",
+          "Location": "N042.15.59.051,W070.06.12.326"
+        },
+        {
+          "Fix": "FRILL",
+          "Location": "N042.13.47.531,W069.49.28.725"
+        },
+        {
+          "Fix": "BRADD",
+          "Location": "N043.09.00.005,W067.00.00.000"
+        },
+        {
+          "Fix": "ELSIR",
+          "Location": "N049.30.00.000,W052.00.00.000"
+        },
+        {
+          "Fix": "ELB",
+          "Location": "N033.40.33.732,W117.43.51.939"
+        },
+        {
+          "Fix": "LIRF",
+          "Location": "N041.48.16.311,E012.15.07.192"
+        },
+        {
+          "Fix": "LIRF",
+          "Location": "N041.48.16.311,E012.15.07.192"
+        }
+      ],
+      "Position": "N042.21.34.834,W071.11.42.053",
+      "Altitude": 5850,
+      "Heading": 232,
+      "Speed": 260,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "C17"
+    },
+    "Flexjet 98": {
+      "Callsign": "LXJ98",
+      "LastAddressed": true,
+      "AircraftType": "CL30",
+      "Fixes": {
+        "Boston": "KBOS",
+        "CAMBRIDGE": "CAM",
+        "Camwee": "CAMWI",
+        "Highland": "HYLND",
+        "Mystic": "MYSTK",
+        "Paige": "PAYGE",
+        "Tech": "TEKKK"
+      },
+      "DepartureAirport": "KBOS",
+      "SID": "HYLND7",
+      "Route": [
+        "TEKKK",
+        "MYSTK",
+        "CAMWI",
+        "HYLND",
+        "CAM",
+        "PAYGE",
+        "PUPPY",
+        "GONZZ",
+        "HANKK",
+        "JHW",
+        "DORET",
+        "DJB",
+        "ASHEN",
+        "BAGEL",
+        "KMDW",
+        "KMDW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TEKKK",
+          "Location": "N042.24.45.859,W071.05.55.105"
+        },
+        {
+          "Fix": "MYSTK",
+          "Location": "N042.26.49.991,W071.07.02.808"
+        },
+        {
+          "Fix": "CAMWI",
+          "Location": "N042.30.41.967,W071.09.09.591"
+        },
+        {
+          "Fix": "HYLND",
+          "Location": "N042.46.51.112,W071.16.31.104"
+        },
+        {
+          "Fix": "CAM",
+          "Location": "N042.59.39.441,W073.20.38.488"
+        },
+        {
+          "Fix": "PAYGE",
+          "Location": "N043.00.50.482,W074.15.12.771"
+        },
+        {
+          "Fix": "PUPPY",
+          "Location": "N043.03.26.460,W075.17.39.301"
+        },
+        {
+          "Fix": "GONZZ",
+          "Location": "N043.05.21.995,W076.41.12.006"
+        },
+        {
+          "Fix": "HANKK",
+          "Location": "N042.53.41.823,W077.09.15.221"
+        },
+        {
+          "Fix": "JHW",
+          "Location": "N042.11.18.996,W079.07.16.706"
+        },
+        {
+          "Fix": "DORET",
+          "Location": "N041.48.05.902,W080.35.04.650"
+        },
+        {
+          "Fix": "DJB",
+          "Location": "N041.21.29.025,W082.09.43.099"
+        },
+        {
+          "Fix": "ASHEN",
+          "Location": "N041.28.49.769,W084.38.48.305"
+        },
+        {
+          "Fix": "BAGEL",
+          "Location": "N041.30.57.513,W085.36.49.268"
+        },
+        {
+          "Fix": "KMDW",
+          "Location": "N041.47.08.320,W087.45.09.832"
+        },
+        {
+          "Fix": "KMDW",
+          "Location": "N041.47.08.320,W087.45.09.832"
+        }
+      ],
+      "Position": "N042.22.56.600,W071.01.44.891",
+      "Altitude": 3459,
+      "Heading": 329,
+      "Speed": 202,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    },
+    "JetBlue 42": {
+      "Callsign": "JBU42",
+      "AircraftType": "A320",
+      "Fixes": {
+        "A B": "AYBEE",
+        "Boston": "KBOS",
+        "Hokdu": "HOKDU",
+        "Klane": "KLANE",
+        "Loner": "LONER",
+        "Ripit": "RIPIT"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "AssignedApproach": "ILS Runway 27",
+      "DepartureAirport": "KJFK",
+      "STAR": "ROBUC3",
+      "Route": [
+        "HOKDU",
+        "KBOS"
+      ],
+      "Altitude": 4000,
+      "Heading": 300,
+      "Speed": 211,
+      "AssignedAltitude": 99900,
+      "AssignedHeading": 300,
+      "AssignedSpeed": 210,
+      "State": "cleared approach",
+      "ControllerFrequency": "1M",
+      "TrackingController": "1M",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    },
+    "KLM four 82 heavy": {
+      "Callsign": "KLM482",
+      "AircraftType": "A332",
+      "Fixes": {
+        "Boston": "KBOS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27": "I27",
+        "RNAV Runway 27": "R27"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven": "27",
+        "visual runway two seven": "27",
+        "visual two seven": "27"
+      },
+      "ApproachFixes": {
+        "I27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        },
+        "R27": {
+          "A B": "AYBEE",
+          "Klane": "KLANE",
+          "Loner": "LONER",
+          "Ripit": "RIPIT"
+        }
+      },
+      "DepartureAirport": "EHAM",
+      "STAR": "OOSHN5",
+      "Route": [
+        "KBOS"
+      ],
+      "Altitude": 4000,
+      "Heading": 93,
+      "Speed": 175,
+      "AssignedAltitude": 4000,
+      "AssignedHeading": 90,
+      "AssignedSpeed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4R",
+        "22L",
+        "14",
+        "32",
+        "15R",
+        "33L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Delta Eight Fourteen contact Boston center one three three point four five\"",
+    "[local-stt] tokens: [delta eight fourteen contact boston center one three three point four five]",
+    "[local-stt]   [3,12) \"contact {facility_frequency}\" -\u003e [FC] (evidence 14.55)",
+    "[local-stt] callsign DAL814 [0,3): evidence 7.90 (name 1.00, ident 1.00), instructions 12.55 [FC]",
+    "[local-stt] === DecodeTranscript END: \"DAL814 FC\" (time=8.8522ms) ==="
+  ],
+  "report": "2026-12-02/172159.258-11006"
+}

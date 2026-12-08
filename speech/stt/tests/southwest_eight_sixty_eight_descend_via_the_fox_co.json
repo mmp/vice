@@ -1,0 +1,979 @@
+{
+  "time": "2026-12-06T20:15:42.591605292Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "KNYYDBG3DTBSDINN62DOYWWOSK",
+  "transcript": "southwest eight sixty eight descend via the fox correction yk four arrival four later to land z east of four later altimeter three zero zero zero",
+  "whisper_duration_ms": 107.783,
+  "audio_duration_ms": 6440,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "SWA868",
+  "command": "DVS/LE",
+  "stt_aircraft": {
+    "American two 59": {
+      "Callsign": "AAL259",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Barn": "BARBN",
+        "Cleet": "KLEET",
+        "Jamas": "JAMAS",
+        "Matney": "MATNY",
+        "plows": "PLOWS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 9": "I9"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway niner": "9",
+        "visual niner": "9",
+        "visual runway niner": "9"
+      },
+      "ApproachFixes": {
+        "I9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "grit": "GRITT"
+        }
+      },
+      "DepartureAirport": "KIAH",
+      "STAR": "FROGZ5",
+      "Route": [
+        "PLOWS",
+        "MATNY",
+        "KLEET",
+        "BARBN",
+        "JAMAS",
+        "FROGZ",
+        "ARRTT",
+        "ASPPN",
+        "PBJAY",
+        "SCHAR",
+        "ACERE",
+        "LLEGG",
+        "KMIA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PLOWS",
+          "Location": "N026.54.54.449,W082.26.33.319"
+        },
+        {
+          "Fix": "MATNY",
+          "Location": "N026.31.49.039,W082.04.27.599"
+        },
+        {
+          "Fix": "KLEET",
+          "Location": "N026.14.13.768,W081.46.46.814"
+        },
+        {
+          "Fix": "BARBN",
+          "Location": "N026.04.13.495,W081.23.48.799"
+        },
+        {
+          "Fix": "JAMAS",
+          "Location": "N025.56.58.684,W081.07.12.669"
+        },
+        {
+          "Fix": "FROGZ",
+          "Location": "N025.54.47.438,W081.02.13.209"
+        },
+        {
+          "Fix": "ARRTT",
+          "Location": "N025.53.32.271,W080.58.56.993"
+        },
+        {
+          "Fix": "ASPPN",
+          "Location": "N025.52.23.772,W080.55.58.410"
+        },
+        {
+          "Fix": "PBJAY",
+          "Location": "N025.50.34.471,W080.51.13.919"
+        },
+        {
+          "Fix": "SCHAR",
+          "Location": "N025.48.52.697,W080.46.49.561"
+        },
+        {
+          "Fix": "ACERE",
+          "Location": "N025.46.14.837,W080.40.00.347"
+        },
+        {
+          "Fix": "LLEGG",
+          "Location": "N025.46.31.097,W080.34.08.565"
+        },
+        {
+          "Fix": "KMIA",
+          "Location": "N025.47.43.298,W080.17.24.415"
+        }
+      ],
+      "Position": "N027.03.59.968,W082.43.01.375",
+      "Altitude": 34214,
+      "Heading": 129,
+      "Speed": 471,
+      "AssignedAltitude": 35000,
+      "State": "arrival",
+      "ControllerFrequency": "25",
+      "TrackingController": "24",
+      "LAHSORunways": [
+        "12",
+        "30"
+      ]
+    },
+    "Delta 82 51 heavy": {
+      "Callsign": "DAL8251",
+      "AircraftType": "A359",
+      "Fixes": {
+        "Ocho": "OCHHO",
+        "Remiss": "REMIS",
+        "Rozi": "ROZZI",
+        "bags": "BAGGS"
+      },
+      "DepartureAirport": "KMIA",
+      "Route": [
+        "BAGGS",
+        "OCHHO",
+        "REMIS",
+        "ROZZI",
+        "NAITE",
+        "REDFN",
+        "LEV",
+        "PEKON",
+        "KAPAA",
+        "IAH",
+        "CUZZZ",
+        "PUFER",
+        "SPURS",
+        "JCT",
+        "KEMPL",
+        "FST",
+        "FIGMO",
+        "ELP",
+        "ALIBY",
+        "SSO",
+        "BXK",
+        "WLVRN",
+        "ESTWD",
+        "KLAX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BAGGS",
+          "Location": "N027.08.03.281,W082.50.27.200"
+        },
+        {
+          "Fix": "OCHHO",
+          "Location": "N027.25.19.525,W084.23.03.041"
+        },
+        {
+          "Fix": "REMIS",
+          "Location": "N027.53.02.588,W085.15.28.399"
+        },
+        {
+          "Fix": "ROZZI",
+          "Location": "N028.18.52.237,W086.42.18.583"
+        },
+        {
+          "Fix": "NAITE",
+          "Location": "N028.42.38.496,W088.05.00.009"
+        },
+        {
+          "Fix": "REDFN",
+          "Location": "N028.52.58.688,W088.42.06.388"
+        },
+        {
+          "Fix": "LEV",
+          "Location": "N029.10.30.828,W090.06.14.468"
+        },
+        {
+          "Fix": "PEKON",
+          "Location": "N029.37.22.879,W092.55.26.358"
+        },
+        {
+          "Fix": "KAPAA",
+          "Location": "N029.50.28.683,W094.28.05.247"
+        },
+        {
+          "Fix": "IAH",
+          "Location": "N029.57.24.900,W095.20.44.586"
+        },
+        {
+          "Fix": "CUZZZ",
+          "Location": "N030.04.14.333,W096.03.48.076"
+        },
+        {
+          "Fix": "PUFER",
+          "Location": "N030.13.26.478,W097.04.32.076"
+        },
+        {
+          "Fix": "SPURS",
+          "Location": "N030.24.19.046,W098.20.58.566"
+        },
+        {
+          "Fix": "JCT",
+          "Location": "N030.35.52.880,W099.49.02.935"
+        },
+        {
+          "Fix": "KEMPL",
+          "Location": "N030.43.13.240,W100.49.54.488"
+        },
+        {
+          "Fix": "FST",
+          "Location": "N030.57.07.590,W102.58.32.548"
+        },
+        {
+          "Fix": "FIGMO",
+          "Location": "N031.35.26.774,W105.22.54.746"
+        },
+        {
+          "Fix": "ELP",
+          "Location": "N031.48.57.277,W106.16.54.779"
+        },
+        {
+          "Fix": "ALIBY",
+          "Location": "N031.55.16.614,W107.46.44.122"
+        },
+        {
+          "Fix": "SSO",
+          "Location": "N032.16.09.282,W109.15.47.131"
+        },
+        {
+          "Fix": "BXK",
+          "Location": "N033.27.12.458,W112.49.28.533"
+        },
+        {
+          "Fix": "WLVRN",
+          "Location": "N033.47.59.379,W113.48.11.381"
+        },
+        {
+          "Fix": "ESTWD",
+          "Location": "N033.54.18.503,W114.06.48.883"
+        },
+        {
+          "Fix": "KLAX",
+          "Location": "N033.56.32.990,W118.24.28.981"
+        }
+      ],
+      "Position": "N027.10.05.161,W082.37.58.619",
+      "Altitude": 30000,
+      "Heading": 265,
+      "Speed": 479,
+      "AssignedAltitude": 36000,
+      "State": "overflight",
+      "ControllerFrequency": "25",
+      "TrackingController": "08"
+    },
+    "Southwest eight 68": {
+      "Callsign": "SWA868",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Dana": "DANNA",
+        "Jasbo": "JASBO",
+        "Peacock": "PCOCK",
+        "Tiki": "TEEKY",
+        "figna": "FIGNA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I10L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual one zero left": "10L",
+        "visual runway one zero left": "10L"
+      },
+      "ApproachFixes": {
+        "I10L": {
+          "FORT LAUDERDALE": "FLL",
+          "Holid": "HOLID",
+          "Nova": "NOVAE",
+          "Warrior": "WAROR",
+          "gamvy": "GAMVE"
+        }
+      },
+      "DepartureAirport": "KAUS",
+      "STAR": "TEEKY4",
+      "Route": [
+        "FIGNA",
+        "JASBO",
+        "DANNA",
+        "PCOCK",
+        "TEEKY",
+        "BANTY",
+        "HEEZE",
+        "HOLID",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FIGNA",
+          "Location": "N026.57.41.943,W082.02.36.005"
+        },
+        {
+          "Fix": "JASBO",
+          "Location": "N026.46.17.151,W081.49.07.192"
+        },
+        {
+          "Fix": "DANNA",
+          "Location": "N026.37.52.068,W081.39.19.918"
+        },
+        {
+          "Fix": "PCOCK",
+          "Location": "N026.24.45.578,W081.19.52.785"
+        },
+        {
+          "Fix": "TEEKY",
+          "Location": "N026.17.20.810,W081.09.58.068"
+        },
+        {
+          "Fix": "BANTY",
+          "Location": "N026.08.49.479,W080.58.45.567"
+        },
+        {
+          "Fix": "HEEZE",
+          "Location": "N026.06.58.908,W080.47.39.356"
+        },
+        {
+          "Fix": "HOLID",
+          "Location": "N026.04.42.925,W080.31.20.584"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "Position": "N027.06.57.810,W082.23.27.485",
+      "Altitude": 33000,
+      "Heading": 124,
+      "Speed": 463,
+      "AssignedAltitude": 33000,
+      "State": "arrival",
+      "ControllerFrequency": "25",
+      "TrackingController": "25",
+      "TrackedByUser": true
+    },
+    "Southwest three 95": {
+      "Callsign": "SWA395",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Lucy's": "LUCYS",
+        "Racno": "RACNO",
+        "Shervy": "SHRVY",
+        "Troops": "TROPS",
+        "Voodoo": "VUUDU"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I10L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual one zero left": "10L",
+        "visual runway one zero left": "10L"
+      },
+      "ApproachFixes": {
+        "I10L": {
+          "Gullo": "GULLO",
+          "Wilba": "WILBA",
+          "Zisur": "ZISUR"
+        }
+      },
+      "DepartureAirport": "KHOU",
+      "STAR": "VUUDU3",
+      "Route": [
+        "TROPS",
+        "RACNO",
+        "LUCYS",
+        "SHRVY",
+        "VUUDU",
+        "TARTY",
+        "HLIBT",
+        "GULLO",
+        "KDJT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TROPS",
+          "Location": "N026.49.27.764,W081.53.55.940"
+        },
+        {
+          "Fix": "RACNO",
+          "Location": "N026.40.24.826,W081.29.28.057"
+        },
+        {
+          "Fix": "LUCYS",
+          "Location": "N026.43.58.545,W081.14.17.373"
+        },
+        {
+          "Fix": "SHRVY",
+          "Location": "N026.47.11.980,W081.00.25.762"
+        },
+        {
+          "Fix": "VUUDU",
+          "Location": "N026.47.42.700,W080.48.41.896"
+        },
+        {
+          "Fix": "TARTY",
+          "Location": "N026.47.49.697,W080.45.44.549"
+        },
+        {
+          "Fix": "HLIBT",
+          "Location": "N026.44.20.943,W080.35.15.829"
+        },
+        {
+          "Fix": "GULLO",
+          "Location": "N026.42.02.591,W080.28.39.799"
+        },
+        {
+          "Fix": "KDJT",
+          "Location": "N026.40.59.378,W080.05.44.146"
+        }
+      ],
+      "Position": "N026.51.59.046,W082.02.19.746",
+      "Altitude": 23884,
+      "Heading": 115,
+      "Speed": 400,
+      "AssignedAltitude": 37000,
+      "State": "arrival",
+      "ControllerFrequency": "25",
+      "TrackingController": "24",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Sun Country eight 69": {
+      "Callsign": "SCX869",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Barn": "BARBN",
+        "Cleet": "KLEET",
+        "Matney": "MATNY",
+        "plows": "PLOWS",
+        "scurf": "SCURF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 9": "I9"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway niner": "9",
+        "visual niner": "9",
+        "visual runway niner": "9"
+      },
+      "ApproachFixes": {
+        "I9": {
+          "Ines": "INESS",
+          "Leg": "LLEGG",
+          "grit": "GRITT"
+        }
+      },
+      "DepartureAirport": "KMSP",
+      "STAR": "FROGZ5",
+      "Route": [
+        "SCURF",
+        "PLOWS",
+        "MATNY",
+        "KLEET",
+        "BARBN",
+        "JAMAS",
+        "FROGZ",
+        "ARRTT",
+        "ASPPN",
+        "PBJAY",
+        "SCHAR",
+        "ACERE",
+        "LLEGG",
+        "KMIA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SCURF",
+          "Location": "N027.31.52.170,W082.37.22.529"
+        },
+        {
+          "Fix": "PLOWS",
+          "Location": "N026.54.54.449,W082.26.33.319"
+        },
+        {
+          "Fix": "MATNY",
+          "Location": "N026.31.49.039,W082.04.27.599"
+        },
+        {
+          "Fix": "KLEET",
+          "Location": "N026.14.13.768,W081.46.46.814"
+        },
+        {
+          "Fix": "BARBN",
+          "Location": "N026.04.13.495,W081.23.48.799"
+        },
+        {
+          "Fix": "JAMAS",
+          "Location": "N025.56.58.684,W081.07.12.669"
+        },
+        {
+          "Fix": "FROGZ",
+          "Location": "N025.54.47.438,W081.02.13.209"
+        },
+        {
+          "Fix": "ARRTT",
+          "Location": "N025.53.32.271,W080.58.56.993"
+        },
+        {
+          "Fix": "ASPPN",
+          "Location": "N025.52.23.772,W080.55.58.410"
+        },
+        {
+          "Fix": "PBJAY",
+          "Location": "N025.50.34.471,W080.51.13.919"
+        },
+        {
+          "Fix": "SCHAR",
+          "Location": "N025.48.52.697,W080.46.49.561"
+        },
+        {
+          "Fix": "ACERE",
+          "Location": "N025.46.14.837,W080.40.00.347"
+        },
+        {
+          "Fix": "LLEGG",
+          "Location": "N025.46.31.097,W080.34.08.565"
+        },
+        {
+          "Fix": "KMIA",
+          "Location": "N025.47.43.298,W080.17.24.415"
+        }
+      ],
+      "Position": "N027.43.07.046,W082.39.35.079",
+      "Altitude": 37000,
+      "Heading": 174,
+      "Speed": 461,
+      "AssignedAltitude": 37000,
+      "State": "arrival",
+      "ControllerFrequency": "25",
+      "TrackingController": "25",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "12",
+        "30"
+      ]
+    },
+    "United 82 36 heavy": {
+      "Callsign": "UAL8236",
+      "AircraftType": "B772",
+      "Fixes": {
+        "Elque": "ELQUE",
+        "Femid": "FEMID",
+        "Rajay": "RAJAY"
+      },
+      "DepartureAirport": "KIAH",
+      "Route": [
+        "FEMID",
+        "ELQUE",
+        "RAJAY",
+        "MYNN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FEMID",
+          "Location": "N026.06.29.588,W081.27.23.060"
+        },
+        {
+          "Fix": "ELQUE",
+          "Location": "N025.16.12.866,W078.27.22.565"
+        },
+        {
+          "Fix": "RAJAY",
+          "Location": "N025.18.02.778,W078.11.09.506"
+        },
+        {
+          "Fix": "MYNN",
+          "Location": "N025.02.20.398,W077.27.58.326"
+        }
+      ],
+      "Position": "N027.05.50.539,W083.10.01.885",
+      "Altitude": 37000,
+      "Heading": 130,
+      "Speed": 451,
+      "AssignedAltitude": 37000,
+      "State": "overflight",
+      "ControllerFrequency": "25",
+      "TrackingController": "25",
+      "TrackedByUser": true
+    },
+    "United two zero eight": {
+      "Callsign": "UAL208",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Carter": "KARTR",
+        "Endew": "ENDEW",
+        "Farlu": "FARLU",
+        "Marcy": "MARCI",
+        "Picker": "PIKKR"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 9": "R9"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway niner": "9",
+        "visual niner": "9",
+        "visual runway niner": "9"
+      },
+      "ApproachFixes": {
+        "R9": {
+          "Atnaw": "ATNAW",
+          "Busby": "BUSBY",
+          "Chets": "CHETS",
+          "veined": "VANED"
+        }
+      },
+      "DepartureAirport": "KIAH",
+      "STAR": "KRAKN1",
+      "Route": [
+        "ENDEW",
+        "FARLU",
+        "PIKKR",
+        "MARCI",
+        "KARTR",
+        "KRAKN",
+        "GIGIH",
+        "STING",
+        "CHETS",
+        "KEYW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ENDEW",
+          "Location": "N028.18.01.727,W082.55.56.680"
+        },
+        {
+          "Fix": "FARLU",
+          "Location": "N027.45.32.560,W082.50.43.789"
+        },
+        {
+          "Fix": "PIKKR",
+          "Location": "N026.56.24.427,W082.41.25.272"
+        },
+        {
+          "Fix": "MARCI",
+          "Location": "N025.53.27.836,W081.47.02.360"
+        },
+        {
+          "Fix": "KARTR",
+          "Location": "N025.29.45.758,W081.30.46.252"
+        },
+        {
+          "Fix": "KRAKN",
+          "Location": "N025.15.50.482,W081.37.12.888"
+        },
+        {
+          "Fix": "GIGIH",
+          "Location": "N025.00.32.698,W081.44.15.834"
+        },
+        {
+          "Fix": "STING",
+          "Location": "N024.52.53.723,W081.47.46.635"
+        },
+        {
+          "Fix": "CHETS",
+          "Location": "N024.38.15.071,W081.58.08.241"
+        },
+        {
+          "Fix": "KEYW",
+          "Location": "N024.33.22.024,W081.45.35.842"
+        }
+      ],
+      "Position": "N028.23.42.859,W082.58.22.716",
+      "Altitude": 35000,
+      "Heading": 163,
+      "Speed": 404,
+      "AssignedAltitude": 35000,
+      "State": "arrival",
+      "ControllerFrequency": "25",
+      "TrackingController": "25",
+      "TrackedByUser": true
+    },
+    "citation mustang two niner pahpah": {
+      "Callsign": "N2929P/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Hucur": "HUCUR",
+        "Lucy's": "LUCYS",
+        "Racno": "RACNO",
+        "Shervy": "SHRVY",
+        "Tampa": "KTPA",
+        "Voodoo": "VUUDU"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I10L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual one zero left": "10L",
+        "visual runway one zero left": "10L"
+      },
+      "ApproachFixes": {
+        "I10L": {
+          "Gullo": "GULLO",
+          "Wilba": "WILBA",
+          "Zisur": "ZISUR"
+        }
+      },
+      "DepartureAirport": "KTPA",
+      "STAR": "VUUDU3",
+      "Route": [
+        "HUCUR",
+        "RACNO",
+        "LUCYS",
+        "SHRVY",
+        "VUUDU",
+        "TARTY",
+        "HLIBT",
+        "GULLO",
+        "KDJT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HUCUR",
+          "Location": "N026.51.56.491,W081.44.34.758"
+        },
+        {
+          "Fix": "RACNO",
+          "Location": "N026.40.24.826,W081.29.28.057"
+        },
+        {
+          "Fix": "LUCYS",
+          "Location": "N026.43.58.545,W081.14.17.373"
+        },
+        {
+          "Fix": "SHRVY",
+          "Location": "N026.47.11.980,W081.00.25.762"
+        },
+        {
+          "Fix": "VUUDU",
+          "Location": "N026.47.42.700,W080.48.41.896"
+        },
+        {
+          "Fix": "TARTY",
+          "Location": "N026.47.49.697,W080.45.44.549"
+        },
+        {
+          "Fix": "HLIBT",
+          "Location": "N026.44.20.943,W080.35.15.829"
+        },
+        {
+          "Fix": "GULLO",
+          "Location": "N026.42.02.591,W080.28.39.799"
+        },
+        {
+          "Fix": "KDJT",
+          "Location": "N026.40.59.378,W080.05.44.146"
+        }
+      ],
+      "Position": "N027.01.51.765,W081.58.02.556",
+      "Altitude": 25000,
+      "Heading": 129,
+      "Speed": 362,
+      "AssignedAltitude": 25000,
+      "State": "arrival",
+      "ControllerFrequency": "25",
+      "TrackingController": "25",
+      "TrackedByUser": true,
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "mustang two niner pahpah": {
+      "Callsign": "N2929P/T",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Hucur": "HUCUR",
+        "Lucy's": "LUCYS",
+        "Racno": "RACNO",
+        "Shervy": "SHRVY",
+        "Tampa": "KTPA",
+        "Voodoo": "VUUDU"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I10L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual one zero left": "10L",
+        "visual runway one zero left": "10L"
+      },
+      "ApproachFixes": {
+        "I10L": {
+          "Gullo": "GULLO",
+          "Wilba": "WILBA",
+          "Zisur": "ZISUR"
+        }
+      },
+      "DepartureAirport": "KTPA",
+      "STAR": "VUUDU3",
+      "Route": [
+        "HUCUR",
+        "RACNO",
+        "LUCYS",
+        "SHRVY",
+        "VUUDU",
+        "TARTY",
+        "HLIBT",
+        "GULLO",
+        "KDJT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HUCUR",
+          "Location": "N026.51.56.491,W081.44.34.758"
+        },
+        {
+          "Fix": "RACNO",
+          "Location": "N026.40.24.826,W081.29.28.057"
+        },
+        {
+          "Fix": "LUCYS",
+          "Location": "N026.43.58.545,W081.14.17.373"
+        },
+        {
+          "Fix": "SHRVY",
+          "Location": "N026.47.11.980,W081.00.25.762"
+        },
+        {
+          "Fix": "VUUDU",
+          "Location": "N026.47.42.700,W080.48.41.896"
+        },
+        {
+          "Fix": "TARTY",
+          "Location": "N026.47.49.697,W080.45.44.549"
+        },
+        {
+          "Fix": "HLIBT",
+          "Location": "N026.44.20.943,W080.35.15.829"
+        },
+        {
+          "Fix": "GULLO",
+          "Location": "N026.42.02.591,W080.28.39.799"
+        },
+        {
+          "Fix": "KDJT",
+          "Location": "N026.40.59.378,W080.05.44.146"
+        }
+      ],
+      "Position": "N027.01.51.765,W081.58.02.556",
+      "Altitude": 25000,
+      "Heading": 129,
+      "Speed": 362,
+      "AssignedAltitude": 25000,
+      "State": "arrival",
+      "ControllerFrequency": "25",
+      "TrackingController": "25",
+      "TrackedByUser": true,
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "november two niner two niner pahpah": {
+      "Callsign": "N2929P",
+      "AircraftType": "C510",
+      "Fixes": {
+        "Hucur": "HUCUR",
+        "Lucy's": "LUCYS",
+        "Racno": "RACNO",
+        "Shervy": "SHRVY",
+        "Tampa": "KTPA",
+        "Voodoo": "VUUDU"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 10L": "I10L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual one zero left": "10L",
+        "visual runway one zero left": "10L"
+      },
+      "ApproachFixes": {
+        "I10L": {
+          "Gullo": "GULLO",
+          "Wilba": "WILBA",
+          "Zisur": "ZISUR"
+        }
+      },
+      "DepartureAirport": "KTPA",
+      "STAR": "VUUDU3",
+      "Route": [
+        "HUCUR",
+        "RACNO",
+        "LUCYS",
+        "SHRVY",
+        "VUUDU",
+        "TARTY",
+        "HLIBT",
+        "GULLO",
+        "KDJT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HUCUR",
+          "Location": "N026.51.56.491,W081.44.34.758"
+        },
+        {
+          "Fix": "RACNO",
+          "Location": "N026.40.24.826,W081.29.28.057"
+        },
+        {
+          "Fix": "LUCYS",
+          "Location": "N026.43.58.545,W081.14.17.373"
+        },
+        {
+          "Fix": "SHRVY",
+          "Location": "N026.47.11.980,W081.00.25.762"
+        },
+        {
+          "Fix": "VUUDU",
+          "Location": "N026.47.42.700,W080.48.41.896"
+        },
+        {
+          "Fix": "TARTY",
+          "Location": "N026.47.49.697,W080.45.44.549"
+        },
+        {
+          "Fix": "HLIBT",
+          "Location": "N026.44.20.943,W080.35.15.829"
+        },
+        {
+          "Fix": "GULLO",
+          "Location": "N026.42.02.591,W080.28.39.799"
+        },
+        {
+          "Fix": "KDJT",
+          "Location": "N026.40.59.378,W080.05.44.146"
+        }
+      ],
+      "Position": "N027.01.51.765,W081.58.02.556",
+      "Altitude": 25000,
+      "Heading": 129,
+      "Speed": 362,
+      "AssignedAltitude": 25000,
+      "State": "arrival",
+      "ControllerFrequency": "25",
+      "TrackingController": "25",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"southwest eight sixty eight descend via the fox correction yk four arrival four later to land z east of four later altimeter three zero zero zero\"",
+    "[local-stt] tokens: [southwest eight sixty eight descend via the fox correction yk four arrival four later to land z east of four later altimeter three zero zero zero]",
+    "[local-stt]   [4,18) \"descend|descending via [the] {unknown_name} arrival [{star_transition}] [{except}]\" -\u003e [DVS/LE] (evidence 15.18)",
+    "[local-stt]   [21,26) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 15.00)",
+    "[local-stt] callsign SWA868 [0,4): evidence 10.70 (name 1.00, ident 1.00), instructions 27.18 [DVS/LE]",
+    "[local-stt] === DecodeTranscript END: \"SWA868 DVS/LE\" (time=26.3713ms) ==="
+  ],
+  "report": "2026-12-06/201542.591-3600"
+}

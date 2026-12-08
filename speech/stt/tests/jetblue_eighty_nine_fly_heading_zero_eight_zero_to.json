@@ -1,0 +1,275 @@
+{
+  "time": "2026-11-20T21:20:28.819823359Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "NPPXDIRFAQ3BKG737HBVCTGS55",
+  "transcript": "jetblue eighty nine fly heading zero eight zero to join the localizer",
+  "retry_transcript": "jetblue eighty nine fly heading zero eight zero to join the localizer",
+  "whisper_duration_ms": 149.501,
+  "audio_duration_ms": 4296,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "JBU89",
+  "command": "H080 I",
+  "stt_aircraft": {
+    "Brickyard 39 45": {
+      "Callsign": "RPA3945",
+      "AircraftType": "E75S",
+      "Fixes": {
+        "Beanie": "BENEE",
+        "Buffalo Niagara": "KBUF",
+        "Plaza": "PLAZZ",
+        "Zobso": "ZOBSO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I5",
+        "RNAV Y Runway 5": "Y5",
+        "RNAV Z Runway 5": "Z5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I5": {
+          "Plaza": "PLAZZ",
+          "Zobso": "ZOBSO"
+        },
+        "Y5": {
+          "Hirin": "HIRIN",
+          "Laneck": "LANEC",
+          "Langs": "LANGS",
+          "Ritee": "RITEE",
+          "Vicu": "VICCU",
+          "Wabus": "WABUS"
+        },
+        "Z5": {
+          "Ebbed": "EBBED",
+          "Glute": "GLUTE",
+          "Goals": "GOALS",
+          "Jaxon": "JAXYN",
+          "Lake Erie": "LKERI",
+          "Oncet": "ONCET",
+          "Roswell": "ROZWL",
+          "Snopo": "SNOPO",
+          "Wabus": "WABUS",
+          "Zurus": "ZURUS",
+          "form": "FORMN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "Route": [
+        "BENEE",
+        "KBUF"
+      ],
+      "Altitude": 7109,
+      "Heading": 300,
+      "Speed": 271,
+      "AssignedHeading": 300,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Delta 18 82": {
+      "Callsign": "DAL1882",
+      "LastAddressed": true,
+      "AircraftType": "B752",
+      "Fixes": {
+        "Buffalo Niagara": "KBUF",
+        "Plaza": "PLAZZ",
+        "Zobso": "ZOBSO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I5",
+        "RNAV Y Runway 5": "Y5",
+        "RNAV Z Runway 5": "Z5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I5": {
+          "Plaza": "PLAZZ",
+          "Zobso": "ZOBSO"
+        },
+        "Y5": {
+          "Hirin": "HIRIN",
+          "Laneck": "LANEC",
+          "Langs": "LANGS",
+          "Ritee": "RITEE",
+          "Vicu": "VICCU",
+          "Wabus": "WABUS"
+        },
+        "Z5": {
+          "Ebbed": "EBBED",
+          "Glute": "GLUTE",
+          "Goals": "GOALS",
+          "Jaxon": "JAXYN",
+          "Lake Erie": "LKERI",
+          "Oncet": "ONCET",
+          "Roswell": "ROZWL",
+          "Snopo": "SNOPO",
+          "Wabus": "WABUS",
+          "Zurus": "ZURUS",
+          "form": "FORMN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "Route": [
+        "PLAZZ",
+        "KBUF"
+      ],
+      "Altitude": 5000,
+      "Heading": 80,
+      "Speed": 277,
+      "AssignedHeading": 80,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "JetBlue 89": {
+      "Callsign": "JBU89",
+      "AircraftType": "A321",
+      "Fixes": {
+        "BUFFALO": "BUF",
+        "Buffalo Niagara": "KBUF",
+        "DUNKIRK": "DKK"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I5",
+        "RNAV Y Runway 5": "Y5",
+        "RNAV Z Runway 5": "Z5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I5": {
+          "Plaza": "PLAZZ",
+          "Zobso": "ZOBSO"
+        },
+        "Y5": {
+          "Hirin": "HIRIN",
+          "Laneck": "LANEC",
+          "Langs": "LANGS",
+          "Ritee": "RITEE",
+          "Vicu": "VICCU",
+          "Wabus": "WABUS"
+        },
+        "Z5": {
+          "Ebbed": "EBBED",
+          "Glute": "GLUTE",
+          "Goals": "GOALS",
+          "Jaxon": "JAXYN",
+          "Lake Erie": "LKERI",
+          "Oncet": "ONCET",
+          "Roswell": "ROZWL",
+          "Snopo": "SNOPO",
+          "Wabus": "WABUS",
+          "Zurus": "ZURUS",
+          "form": "FORMN"
+        }
+      },
+      "Route": [
+        "DKK",
+        "BUF",
+        "KBUF"
+      ],
+      "Altitude": 6830,
+      "Heading": 60,
+      "Speed": 288,
+      "AssignedHeading": 60,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    },
+    "Southwest eight 95": {
+      "Callsign": "SWA895",
+      "AircraftType": "B737",
+      "Fixes": {
+        "BUFFALO": "BUF",
+        "Buffalo Niagara": "KBUF",
+        "Plaza": "PLAZZ",
+        "Zobso": "ZOBSO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I5",
+        "RNAV Y Runway 5": "Y5",
+        "RNAV Z Runway 5": "Z5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I5": {
+          "Plaza": "PLAZZ",
+          "Zobso": "ZOBSO"
+        },
+        "Y5": {
+          "Hirin": "HIRIN",
+          "Laneck": "LANEC",
+          "Langs": "LANGS",
+          "Ritee": "RITEE",
+          "Vicu": "VICCU",
+          "Wabus": "WABUS"
+        },
+        "Z5": {
+          "Ebbed": "EBBED",
+          "Glute": "GLUTE",
+          "Goals": "GOALS",
+          "Jaxon": "JAXYN",
+          "Lake Erie": "LKERI",
+          "Oncet": "ONCET",
+          "Roswell": "ROZWL",
+          "Snopo": "SNOPO",
+          "Wabus": "WABUS",
+          "Zurus": "ZURUS",
+          "form": "FORMN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "Route": [
+        "BUF",
+        "KBUF"
+      ],
+      "Altitude": 13653,
+      "Heading": 346,
+      "Speed": 343,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"JetBlue 89 fly heading zero eight zero to join the localizer.\"",
+    "[local-stt] tokens: [jetblue 89 fly heading zero eight zero to join the localizer]",
+    "[local-stt]   [2,11) \"[fly] heading {heading} {to_join}\" -\u003e [H080 I] (evidence 20.90)",
+    "[local-stt] callsign JBU89 [0,2): evidence 7.15 (name 1.00, ident 1.00), instructions 18.90 [H080 I]",
+    "[local-stt] === DecodeTranscript END: \"JBU89 H080 I\" (time=5.0029ms) ==="
+  ],
+  "report": "2026-11-20/212028.819-797"
+}

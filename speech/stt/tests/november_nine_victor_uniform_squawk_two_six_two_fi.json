@@ -1,0 +1,274 @@
+{
+  "time": "2026-12-05T23:00:36.556865422Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "KBYDLST4SG7W4BFWH5GM3XUIQ5",
+  "transcript": "november nine victor uniform squawk two six two five",
+  "whisper_duration_ms": 595.732,
+  "audio_duration_ms": 4744,
+  "processor": "GPU: AMD Radeon(TM) Graphics (3965MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "N599VU",
+  "command": "SQ2625",
+  "stt_aircraft": {
+    "Air Transport 35 97 heavy": {
+      "Callsign": "ATN3597",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Elmac": "ELMAC",
+        "Hadsu": "HADSU",
+        "SACRAMENTO": "SAC",
+        "Sacramento": "KSMF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "RNAV Y Runway 35L": "RY5L",
+        "RNAV Y Runway 35R": "RY5R",
+        "RNAV Z Runway 35L": "RZ5L",
+        "RNAV Z Runway 35R": "RZ5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual three five left": "35L",
+        "visual three five right": "35R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Elmac": "ELMAC",
+          "Hadsu": "HADSU",
+          "SACRAMENTO": "SAC"
+        },
+        "RY5L": {
+          "Canlo": "CANLO",
+          "Elmac": "ELMAC",
+          "Hadsu": "HADSU",
+          "Isyoh": "ISYOH",
+          "Miner": "MYNRR"
+        },
+        "RY5R": {
+          "Amnic": "AMNIC",
+          "Cedar": "CEDRA",
+          "Fipin": "FIPIN",
+          "Isyoh": "ISYOH",
+          "Miner": "MYNRR"
+        },
+        "RZ5L": {
+          "Banza": "BANZA",
+          "Elmac": "ELMAC",
+          "Isyoh": "ISYOH",
+          "Miner": "MYNRR",
+          "Womav": "WOMAV",
+          "Zitul": "ZITUL",
+          "peach": "PIECH"
+        },
+        "RZ5R": {
+          "Banza": "BANZA",
+          "Fipin": "FIPIN",
+          "Isyoh": "ISYOH",
+          "Junbo": "JUNBO",
+          "Leriy": "LERIY",
+          "Miner": "MYNRR",
+          "Pugyi": "PUGYI",
+          "Zitul": "ZITUL",
+          "peach": "PIECH"
+        }
+      },
+      "AssignedApproach": "ILS Runway 35L",
+      "DepartureAirport": "PHNL",
+      "Route": [
+        "KSMF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSMF",
+          "Location": "N038.41.43.605,W121.35.26.815"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "SAC",
+            "Location": "N038.26.37.467,W121.33.05.971",
+            "IAF": true
+          },
+          {
+            "Fix": "ELMAC",
+            "Location": "N038.29.37.134,W121.36.16.693",
+            "IF": true
+          },
+          {
+            "Fix": "HADSU",
+            "Location": "N038.36.52.852,W121.36.09.415",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N038.20.41.413,W121.55.19.381",
+      "HeadingLeg": true,
+      "Altitude": 5000,
+      "Heading": 60,
+      "Speed": 259,
+      "State": "arrival",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5D",
+      "TrackedByUser": true
+    },
+    "Southwest 23 26": {
+      "Callsign": "SWA2326",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Banza": "BANZA",
+        "Elmac": "ELMAC",
+        "Hadsu": "HADSU",
+        "P Kay": "PKAAY",
+        "Ricey": "RICEE",
+        "SACRAMENTO": "SAC",
+        "Sacramento": "KSMF",
+        "Than": "THANN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "RNAV Y Runway 35L": "RY5L",
+        "RNAV Y Runway 35R": "RY5R",
+        "RNAV Z Runway 35L": "RZ5L",
+        "RNAV Z Runway 35R": "RZ5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual three five left": "35L",
+        "visual three five right": "35R"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Elmac": "ELMAC",
+          "Hadsu": "HADSU",
+          "SACRAMENTO": "SAC"
+        },
+        "RY5L": {
+          "Canlo": "CANLO",
+          "Elmac": "ELMAC",
+          "Hadsu": "HADSU",
+          "Isyoh": "ISYOH",
+          "Miner": "MYNRR"
+        },
+        "RY5R": {
+          "Amnic": "AMNIC",
+          "Cedar": "CEDRA",
+          "Fipin": "FIPIN",
+          "Isyoh": "ISYOH",
+          "Miner": "MYNRR"
+        },
+        "RZ5L": {
+          "Banza": "BANZA",
+          "Elmac": "ELMAC",
+          "Isyoh": "ISYOH",
+          "Miner": "MYNRR",
+          "Womav": "WOMAV",
+          "Zitul": "ZITUL",
+          "peach": "PIECH"
+        },
+        "RZ5R": {
+          "Banza": "BANZA",
+          "Fipin": "FIPIN",
+          "Isyoh": "ISYOH",
+          "Junbo": "JUNBO",
+          "Leriy": "LERIY",
+          "Miner": "MYNRR",
+          "Pugyi": "PUGYI",
+          "Zitul": "ZITUL",
+          "peach": "PIECH"
+        }
+      },
+      "AssignedApproach": "ILS Runway 35L",
+      "DepartureAirport": "KDAL",
+      "STAR": "SLMMR5",
+      "Route": [
+        "RICEE",
+        "PKAAY",
+        "THANN",
+        "BANZA",
+        "KSMF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RICEE",
+          "Location": "N038.53.47.384,W121.23.39.845"
+        },
+        {
+          "Fix": "PKAAY",
+          "Location": "N038.46.26.599,W121.35.28.930"
+        },
+        {
+          "Fix": "THANN",
+          "Location": "N038.42.53.107,W121.41.39.636"
+        },
+        {
+          "Fix": "BANZA",
+          "Location": "N038.40.53.013,W121.41.41.614"
+        },
+        {
+          "Fix": "KSMF",
+          "Location": "N038.41.43.605,W121.35.26.815"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "SAC",
+            "Location": "N038.26.37.467,W121.33.05.971",
+            "IAF": true
+          },
+          {
+            "Fix": "ELMAC",
+            "Location": "N038.29.37.134,W121.36.16.693",
+            "IF": true
+          },
+          {
+            "Fix": "HADSU",
+            "Location": "N038.36.52.852,W121.36.09.415",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N038.55.31.658,W121.16.28.494",
+      "Altitude": 10959,
+      "Heading": 241,
+      "Speed": 350,
+      "State": "arrival",
+      "ControllerFrequency": "5B",
+      "TrackingController": "5B",
+      "TrackedByUser": true
+    },
+    "november five niner niner victor uniform": {
+      "Callsign": "N599VU",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "Fixes": {
+        "": "C83",
+        "Auburn Municipal": "KAUN"
+      },
+      "DepartureAirport": "KAUN",
+      "Position": "N038.47.10.146,W121.13.57.762",
+      "Altitude": 6263,
+      "Heading": 190,
+      "Speed": 147,
+      "State": "vfr flight following",
+      "ControllerFrequency": "5P"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november nine victor uniform squawk two six two five\"",
+    "[local-stt] tokens: [november nine victor uniform squawk two six two five]",
+    "[local-stt]   [4,9) \"squawk [code] {squawk}\" -\u003e [SQ2625] (evidence 10.45)",
+    "[local-stt] callsign N599VU [0,4): evidence 14.20 (name 1.00, ident 0.85), instructions 8.45 [SQ2625]",
+    "[local-stt] === DecodeTranscript END: \"N599VU SQ2625\" (time=21.6231ms) ==="
+  ],
+  "report": "2026-12-05/230036.556-2196"
+}

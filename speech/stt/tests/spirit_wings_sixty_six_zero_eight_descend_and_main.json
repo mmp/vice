@@ -1,0 +1,596 @@
+{
+  "time": "2026-12-06T21:58:46.569531555Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "QKJAK4GNHN7PLI46NEBRA3QVKB",
+  "transcript": "spirit wings sixty six zero eight descend and maintain one zero thousand for traffic",
+  "whisper_duration_ms": 92.536,
+  "audio_duration_ms": 5320,
+  "processor": "GPU: NVIDIA GeForce RTX 3080 (10267MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "NKS6608",
+  "command": "D100",
+  "stt_aircraft": {
+    "Avelo niner 87": {
+      "Callsign": "VXP987",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Alroe": "ALROE",
+        "Frugal": "FRUGL",
+        "Kidle": "KIDLE",
+        "Mahar": "MAHAR",
+        "Pasoy": "PASOE",
+        "SARASOTA": "SRQ",
+        "ST PETERSBURG": "PIE",
+        "Sarasota": "KSRQ"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 14": "I14",
+        "RNAV Runway 14": "R14"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one four": "14",
+        "visual one four": "14",
+        "visual runway one four": "14"
+      },
+      "ApproachFixes": {
+        "I14": {
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        },
+        "R14": {
+          "Etigy": "ETIGY",
+          "Frugal": "FRUGL",
+          "Pasoy": "PASOE",
+          "SARASOTA": "SRQ",
+          "ST PETERSBURG": "PIE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 14",
+      "DepartureAirport": "KABE",
+      "STAR": "BANGZ2",
+      "Route": [
+        "KIDLE",
+        "ALROE",
+        "MAHAR",
+        "PASOE",
+        "KSRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KIDLE",
+          "Location": "N028.11.46.805,W083.01.34.592"
+        },
+        {
+          "Fix": "ALROE",
+          "Location": "N027.47.11.087,W083.00.29.003"
+        },
+        {
+          "Fix": "MAHAR",
+          "Location": "N027.41.47.519,W082.53.53.633"
+        },
+        {
+          "Fix": "PASOE",
+          "Location": "N027.32.33.616,W082.43.26.451"
+        },
+        {
+          "Fix": "KSRQ",
+          "Location": "N027.23.43.601,W082.33.15.803"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PIE",
+            "Location": "N027.54.27.951,W082.41.03.519",
+            "IAF": true
+          },
+          {
+            "Fix": "PASOE",
+            "Location": "N027.32.33.616,W082.43.26.451",
+            "IF": true
+          },
+          {
+            "Fix": "FRUGL",
+            "Location": "N027.28.21.432,W082.38.36.851",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "SRQ",
+            "Location": "N027.24.25.260,W082.33.49.202"
+          },
+          {
+            "Fix": "FRUGL",
+            "Location": "N027.28.21.432,W082.38.36.851",
+            "IAF": true,
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.13.46.782,W083.03.30.910",
+      "Altitude": 12249,
+      "Heading": 148,
+      "Speed": 306,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4",
+        "22"
+      ]
+    },
+    "Delta 85 heavy": {
+      "Callsign": "DAL85",
+      "AircraftType": "A332",
+      "Fixes": {
+        "Baypo": "BAYPO",
+        "Camjo": "CAMJO",
+        "Ecake": "ECAKE",
+        "Finki": "FINKI",
+        "Tampa": "KTPA",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "DepartureAirport": "KTPA",
+      "SID": "BAYPO2",
+      "Route": [
+        "FINKI",
+        "BAYPO",
+        "ECAKE",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "HEPAR",
+        "TEEEM",
+        "RIELE",
+        "PANDY",
+        "RAYVO",
+        "SESUE",
+        "BUMMA",
+        "YURCK",
+        "JOHAR",
+        "TINKK",
+        "DFENC",
+        "SAWED",
+        "RADDS",
+        "SIE",
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FINKI",
+          "Location": "N028.11.53.404,W082.34.33.394"
+        },
+        {
+          "Fix": "BAYPO",
+          "Location": "N028.21.46.370,W082.34.50.698"
+        },
+        {
+          "Fix": "ECAKE",
+          "Location": "N028.40.12.638,W082.35.18.493"
+        },
+        {
+          "Fix": "WILON",
+          "Location": "N029.25.04.234,W082.41.35.626"
+        },
+        {
+          "Fix": "SPRNG",
+          "Location": "N030.00.12.730,W082.41.22.415"
+        },
+        {
+          "Fix": "CAMJO",
+          "Location": "N030.30.31.997,W082.41.10.989"
+        },
+        {
+          "Fix": "HEPAR",
+          "Location": "N031.05.13.000,W082.33.46.016"
+        },
+        {
+          "Fix": "TEEEM",
+          "Location": "N032.08.41.205,W081.54.50.570"
+        },
+        {
+          "Fix": "RIELE",
+          "Location": "N032.37.27.129,W081.23.34.956"
+        },
+        {
+          "Fix": "PANDY",
+          "Location": "N033.28.29.390,W080.26.55.209"
+        },
+        {
+          "Fix": "RAYVO",
+          "Location": "N033.38.44.130,W080.04.00.847"
+        },
+        {
+          "Fix": "SESUE",
+          "Location": "N033.52.02.575,W079.33.51.893"
+        },
+        {
+          "Fix": "BUMMA",
+          "Location": "N034.01.58.089,W079.11.07.501"
+        },
+        {
+          "Fix": "YURCK",
+          "Location": "N034.11.14.807,W078.52.40.629"
+        },
+        {
+          "Fix": "JOHAR",
+          "Location": "N034.19.41.346,W078.35.37.170"
+        },
+        {
+          "Fix": "TINKK",
+          "Location": "N034.51.03.771,W078.05.48.101"
+        },
+        {
+          "Fix": "DFENC",
+          "Location": "N035.55.11.100,W077.03.37.556"
+        },
+        {
+          "Fix": "SAWED",
+          "Location": "N037.32.00.726,W075.51.29.080"
+        },
+        {
+          "Fix": "RADDS",
+          "Location": "N038.38.54.800,W075.05.18.493"
+        },
+        {
+          "Fix": "SIE",
+          "Location": "N039.05.43.830,W074.48.01.246"
+        },
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "Position": "N027.53.40.243,W082.34.05.379",
+      "HeadingLeg": true,
+      "Altitude": 2875,
+      "Heading": 203,
+      "Speed": 209,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "TrackedByUser": true
+    },
+    "Southwest three 62": {
+      "Callsign": "SWA362",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Dades": "DADES",
+        "Jackball": "JKBAL",
+        "Lizard": "LZARD",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "DepartureAirport": "KCHS",
+      "STAR": "DADES2",
+      "Route": [
+        "DADES",
+        "LZARD",
+        "JKBAL",
+        "KTPA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "DADES",
+          "Location": "N028.21.45.622,W082.15.07.800"
+        },
+        {
+          "Fix": "LZARD",
+          "Location": "N028.18.00.546,W082.18.42.637"
+        },
+        {
+          "Fix": "JKBAL",
+          "Location": "N028.17.22.877,W082.24.07.970"
+        },
+        {
+          "Fix": "KTPA",
+          "Location": "N027.58.31.690,W082.31.59.696"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BUCCS",
+            "Location": "N028.08.25.632,W082.31.22.781",
+            "IF": true
+          },
+          {
+            "Fix": "POMSE",
+            "Location": "N028.05.16.811,W082.31.29.208",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N028.28.38.474,W082.15.13.568",
+      "Altitude": 9587,
+      "Heading": 186,
+      "Speed": 281,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest two 60": {
+      "Callsign": "SWA260",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Cosar": "COSAR",
+        "Deside": "DSIDE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "DepartureAirport": "KFLL",
+      "STAR": "BLFRG3",
+      "Route": [
+        "COSAR",
+        "DSIDE",
+        "KTPA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "COSAR",
+          "Location": "N027.22.08.501,W082.04.51.467"
+        },
+        {
+          "Fix": "DSIDE",
+          "Location": "N027.26.30.058,W082.08.54.622"
+        },
+        {
+          "Fix": "KTPA",
+          "Location": "N027.58.31.690,W082.31.59.696"
+        }
+      ],
+      "Position": "N027.19.51.666,W082.02.54.215",
+      "Altitude": 12739,
+      "Heading": 325,
+      "Speed": 307,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Spirit Wings 66 zero eight": {
+      "Callsign": "NKS6608",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Fadi": "FADDI",
+        "Hidos": "HIDOS",
+        "Jim Bob": "JMBOB",
+        "Mera": "MERRA",
+        "Rays": "RAYZZ",
+        "ST PETERSBURG": "PIE",
+        "Tampa": "KTPA",
+        "Venue": "VENNU",
+        "entah": "ENTAH"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19R",
+      "DepartureAirport": "KMSY",
+      "STAR": "RAYZZ3",
+      "Route": [
+        "RAYZZ",
+        "HIDOS",
+        "ENTAH",
+        "VENNU",
+        "KTPA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RAYZZ",
+          "Location": "N027.54.49.670,W083.10.07.186"
+        },
+        {
+          "Fix": "HIDOS",
+          "Location": "N028.03.42.589,W082.50.07.150"
+        },
+        {
+          "Fix": "ENTAH",
+          "Location": "N028.04.03.271,W082.36.41.632"
+        },
+        {
+          "Fix": "VENNU",
+          "Location": "N028.09.04.077,W082.36.41.632"
+        },
+        {
+          "Fix": "KTPA",
+          "Location": "N027.58.31.690,W082.31.59.696"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "PIE",
+            "Location": "N027.54.27.951,W082.41.03.519"
+          },
+          {
+            "Fix": "MERRA",
+            "Location": "N028.13.41.269,W082.31.59.970",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "FADDI",
+            "Location": "N028.09.25.095,W082.32.08.732"
+          },
+          {
+            "Fix": "JMBOB",
+            "Location": "N028.05.40.184,W082.32.16.422",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N027.54.15.619,W083.15.16.561",
+      "Altitude": 12262,
+      "Heading": 89,
+      "Speed": 321,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"spirit wings sixty six zero eight descend and maintain one zero thousand for traffic\"",
+    "[local-stt] tokens: [spirit wings sixty six zero eight descend and maintain one zero thousand for traffic]",
+    "[local-stt]   [6,12) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D100] (evidence 17.75)",
+    "[local-stt] callsign NKS6608 [0,6): evidence 17.00 (name 1.00, ident 1.00), instructions 15.75 [D100]",
+    "[local-stt] === DecodeTranscript END: \"NKS6608 D100\" (time=12.1751ms) ==="
+  ],
+  "report": "2026-12-06/215846.569-3750"
+}

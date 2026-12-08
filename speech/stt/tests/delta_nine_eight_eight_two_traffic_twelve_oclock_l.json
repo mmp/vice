@@ -1,0 +1,1450 @@
+{
+  "time": "2026-12-05T22:30:32.151197354Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "HK5QUYBQ742RBREXTJ63NQOFFS",
+  "transcript": "delta nine eight eight two traffic twelve o'clock less than a mile southbound ah united seven three seven flight level three eight zero",
+  "whisper_duration_ms": 114.126,
+  "audio_duration_ms": 7496,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "DAL982",
+  "command": "TRAFFIC/12/1/380",
+  "reason": "traffic call, \"less than a mile\"",
+  "stt_aircraft": {
+    "American 24 88": {
+      "Callsign": "AAL2488",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Coney": "KONEY",
+        "Isuzo": "ISUZO",
+        "J-ross": "JROSS",
+        "Puppy": "PUPYY",
+        "Sesue": "SESUE"
+      },
+      "DepartureAirport": "KPHL",
+      "Route": [
+        "SESUE",
+        "JROSS",
+        "KONEY",
+        "ISUZO",
+        "PUPYY",
+        "ENEME",
+        "FETAL",
+        "DOFFY",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SESUE",
+          "Location": "N033.52.02.575,W079.33.51.893"
+        },
+        {
+          "Fix": "JROSS",
+          "Location": "N032.42.40.006,W080.37.38.020"
+        },
+        {
+          "Fix": "KONEY",
+          "Location": "N032.17.01.618,W081.01.23.798"
+        },
+        {
+          "Fix": "ISUZO",
+          "Location": "N031.57.47.855,W081.14.14.763"
+        },
+        {
+          "Fix": "PUPYY",
+          "Location": "N031.24.35.580,W081.49.06.176"
+        },
+        {
+          "Fix": "ENEME",
+          "Location": "N030.42.12.094,W082.26.09.314"
+        },
+        {
+          "Fix": "FETAL",
+          "Location": "N030.11.03.684,W082.30.24.746"
+        },
+        {
+          "Fix": "DOFFY",
+          "Location": "N029.15.22.727,W082.31.38.107"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "Position": "N033.59.18.224,W079.26.44.827",
+      "Altitude": 34000,
+      "Heading": 224,
+      "Speed": 428,
+      "AssignedAltitude": 34000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "American 52 40": {
+      "Callsign": "AAL5240",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Efay": "EFFAY",
+        "Jusee": "JUSEE",
+        "whittle": "WHTTL"
+      },
+      "DepartureAirport": "KMIA",
+      "Route": [
+        "JUSEE",
+        "EFFAY",
+        "WHTTL",
+        "KPIT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JUSEE",
+          "Location": "N033.30.53.228,W080.43.55.290"
+        },
+        {
+          "Fix": "EFFAY",
+          "Location": "N034.15.30.665,W080.30.37.930"
+        },
+        {
+          "Fix": "WHTTL",
+          "Location": "N035.23.30.040,W080.17.52.238"
+        },
+        {
+          "Fix": "KPIT",
+          "Location": "N040.29.29.100,W080.13.57.707"
+        }
+      ],
+      "Position": "N033.05.05.776,W080.51.28.449",
+      "Altitude": 37000,
+      "Heading": 21,
+      "Speed": 418,
+      "AssignedAltitude": 37000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "American 62": {
+      "Callsign": "AAL62",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Camjo": "CAMJO",
+        "Hepar": "HEPAR",
+        "Pandy": "PANDY",
+        "Rielle": "RIELE",
+        "Teem": "TEEEM"
+      },
+      "DepartureAirport": "KMIA",
+      "Route": [
+        "CAMJO",
+        "HEPAR",
+        "TEEEM",
+        "RIELE",
+        "PANDY",
+        "RAYVO",
+        "SESUE",
+        "BUMMA",
+        "YURCK",
+        "JOHAR",
+        "TINKK",
+        "DFENC",
+        "KJFK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CAMJO",
+          "Location": "N030.30.31.997,W082.41.10.989"
+        },
+        {
+          "Fix": "HEPAR",
+          "Location": "N031.05.13.000,W082.33.46.016"
+        },
+        {
+          "Fix": "TEEEM",
+          "Location": "N032.08.41.205,W081.54.50.570"
+        },
+        {
+          "Fix": "RIELE",
+          "Location": "N032.37.27.129,W081.23.34.956"
+        },
+        {
+          "Fix": "PANDY",
+          "Location": "N033.28.29.390,W080.26.55.209"
+        },
+        {
+          "Fix": "RAYVO",
+          "Location": "N033.38.44.130,W080.04.00.847"
+        },
+        {
+          "Fix": "SESUE",
+          "Location": "N033.52.02.575,W079.33.51.893"
+        },
+        {
+          "Fix": "BUMMA",
+          "Location": "N034.01.58.089,W079.11.07.501"
+        },
+        {
+          "Fix": "YURCK",
+          "Location": "N034.11.14.807,W078.52.40.629"
+        },
+        {
+          "Fix": "JOHAR",
+          "Location": "N034.19.41.346,W078.35.37.170"
+        },
+        {
+          "Fix": "TINKK",
+          "Location": "N034.51.03.771,W078.05.48.101"
+        },
+        {
+          "Fix": "DFENC",
+          "Location": "N035.55.11.100,W077.03.37.556"
+        },
+        {
+          "Fix": "KJFK",
+          "Location": "N040.38.23.750,W073.46.43.298"
+        }
+      ],
+      "Position": "N030.19.33.449,W082.44.29.046",
+      "Altitude": 37000,
+      "Heading": 23,
+      "Speed": 405,
+      "AssignedAltitude": 37000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "American 63 66": {
+      "Callsign": "AAL6366",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Elms": "ELMSZ",
+        "Raps": "RAPZZ",
+        "Zordo": "ZORDO"
+      },
+      "DepartureAirport": "KDJT",
+      "Route": [
+        "ELMSZ",
+        "RAPZZ",
+        "ZORDO",
+        "KPHL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ELMSZ",
+          "Location": "N033.40.36.616,W079.17.59.571"
+        },
+        {
+          "Fix": "RAPZZ",
+          "Location": "N034.15.03.337,W078.29.17.565"
+        },
+        {
+          "Fix": "ZORDO",
+          "Location": "N034.52.01.723,W077.49.30.593"
+        },
+        {
+          "Fix": "KPHL",
+          "Location": "N039.52.19.494,W075.14.26.381"
+        }
+      ],
+      "Position": "N033.28.50.909,W079.34.21.749",
+      "Altitude": 33000,
+      "Heading": 56,
+      "Speed": 452,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "American 74": {
+      "Callsign": "AAL74",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Bumma": "BUMMA",
+        "Igary": "IGARY",
+        "Kaat": "KAATT",
+        "Pelly": "PELIE",
+        "simper": "SMPRR"
+      },
+      "DepartureAirport": "KRSW",
+      "Route": [
+        "IGARY",
+        "PELIE",
+        "BUMMA",
+        "KAATT",
+        "SMPRR",
+        "MIROO",
+        "PBCUP",
+        "KPHL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "IGARY",
+          "Location": "N032.34.41.359,W080.22.36.015"
+        },
+        {
+          "Fix": "PELIE",
+          "Location": "N033.21.23.876,W079.44.43.410"
+        },
+        {
+          "Fix": "BUMMA",
+          "Location": "N034.01.58.089,W079.11.07.501"
+        },
+        {
+          "Fix": "KAATT",
+          "Location": "N034.15.35.430,W078.59.42.366"
+        },
+        {
+          "Fix": "SMPRR",
+          "Location": "N034.26.28.320,W078.50.31.814"
+        },
+        {
+          "Fix": "MIROO",
+          "Location": "N034.30.27.410,W078.46.51.978"
+        },
+        {
+          "Fix": "PBCUP",
+          "Location": "N034.59.29.650,W078.19.51.055"
+        },
+        {
+          "Fix": "KPHL",
+          "Location": "N039.52.19.494,W075.14.26.381"
+        }
+      ],
+      "Position": "N032.30.31.558,W080.25.23.501",
+      "Altitude": 39000,
+      "Heading": 37,
+      "Speed": 441,
+      "AssignedAltitude": 39000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "American 89": {
+      "Callsign": "AAL89",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Awk-nee": "OKNEE",
+        "Coney": "KONEY",
+        "J-ross": "JROSS",
+        "Marpit": "MRPIT",
+        "Sesue": "SESUE"
+      },
+      "DepartureAirport": "KDJT",
+      "Route": [
+        "KONEY",
+        "JROSS",
+        "SESUE",
+        "OKNEE",
+        "MRPIT",
+        "ESCHR",
+        "DEEEZ",
+        "KLGA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KONEY",
+          "Location": "N032.17.01.618,W081.01.23.798"
+        },
+        {
+          "Fix": "JROSS",
+          "Location": "N032.42.40.006,W080.37.38.020"
+        },
+        {
+          "Fix": "SESUE",
+          "Location": "N033.52.02.575,W079.33.51.893"
+        },
+        {
+          "Fix": "OKNEE",
+          "Location": "N034.15.39.921,W079.10.40.667"
+        },
+        {
+          "Fix": "MRPIT",
+          "Location": "N034.26.05.098,W079.01.45.111"
+        },
+        {
+          "Fix": "ESCHR",
+          "Location": "N034.30.04.380,W078.58.05.604"
+        },
+        {
+          "Fix": "DEEEZ",
+          "Location": "N035.16.55.919,W078.14.24.266"
+        },
+        {
+          "Fix": "KLGA",
+          "Location": "N040.46.38.066,W073.52.21.375"
+        }
+      ],
+      "Position": "N032.07.55.817,W081.07.28.379",
+      "Altitude": 39000,
+      "Heading": 37,
+      "Speed": 432,
+      "AssignedAltitude": 39000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "American eight 23": {
+      "Callsign": "AAL823",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Cake It": "CAKET",
+        "Jeved": "JEVED"
+      },
+      "DepartureAirport": "KLGA",
+      "Route": [
+        "CAKET",
+        "JEVED",
+        "KMIA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CAKET",
+          "Location": "N032.31.08.623,W080.16.09.213"
+        },
+        {
+          "Fix": "JEVED",
+          "Location": "N031.15.02.602,W081.03.40.138"
+        },
+        {
+          "Fix": "KMIA",
+          "Location": "N025.47.43.298,W080.17.24.415"
+        }
+      ],
+      "Position": "N033.16.21.120,W079.38.25.014",
+      "Altitude": 36000,
+      "Heading": 220,
+      "Speed": 458,
+      "AssignedAltitude": 36000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "American niner 23": {
+      "Callsign": "AAL923",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Blan": "BLAAN",
+        "Emset": "EMCET",
+        "Ricki": "RYCKI"
+      },
+      "DepartureAirport": "KMIA",
+      "Route": [
+        "BLAAN",
+        "EMCET",
+        "RYCKI",
+        "KCMH"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BLAAN",
+          "Location": "N033.51.09.374,W080.53.32.759"
+        },
+        {
+          "Fix": "EMCET",
+          "Location": "N034.09.42.000,W080.50.12.506"
+        },
+        {
+          "Fix": "RYCKI",
+          "Location": "N036.24.43.058,W080.25.07.489"
+        },
+        {
+          "Fix": "KCMH",
+          "Location": "N039.59.49.013,W082.53.31.770"
+        }
+      ],
+      "Position": "N032.39.30.533,W081.10.16.690",
+      "Altitude": 31000,
+      "Heading": 18,
+      "Speed": 445,
+      "AssignedAltitude": 31000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "American three 95 heavy": {
+      "Callsign": "AAL395",
+      "AircraftType": "B77W",
+      "Fixes": {
+        "Ceely": "CEELY",
+        "Marcel": "MARCL",
+        "Sarky": "SARKY"
+      },
+      "DepartureAirport": "KMIA",
+      "Route": [
+        "CEELY",
+        "SARKY",
+        "MARCL",
+        "KDCA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CEELY",
+          "Location": "N034.12.54.728,W079.27.57.008"
+        },
+        {
+          "Fix": "SARKY",
+          "Location": "N034.25.41.436,W079.14.17.482"
+        },
+        {
+          "Fix": "MARCL",
+          "Location": "N035.43.54.411,W078.25.46.572"
+        },
+        {
+          "Fix": "KDCA",
+          "Location": "N038.51.05.185,W077.02.15.791"
+        }
+      ],
+      "Position": "N033.39.25.631,W080.03.16.682",
+      "Altitude": 37000,
+      "Heading": 46,
+      "Speed": 456,
+      "AssignedAltitude": 37000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "Delta 74": {
+      "Callsign": "DAL74",
+      "AircraftType": "B752",
+      "Fixes": {
+        "Bumma": "BUMMA",
+        "Johar": "JOHAR",
+        "Rayvo": "RAYVO",
+        "Sesue": "SESUE",
+        "Yurk": "YURCK"
+      },
+      "DepartureAirport": "KJFK",
+      "Route": [
+        "JOHAR",
+        "YURCK",
+        "BUMMA",
+        "SESUE",
+        "RAYVO",
+        "PANDY",
+        "RIELE",
+        "TEEEM",
+        "HEPAR",
+        "CAMJO",
+        "EVANZ",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JOHAR",
+          "Location": "N034.19.41.346,W078.35.37.170"
+        },
+        {
+          "Fix": "YURCK",
+          "Location": "N034.11.14.807,W078.52.40.629"
+        },
+        {
+          "Fix": "BUMMA",
+          "Location": "N034.01.58.089,W079.11.07.501"
+        },
+        {
+          "Fix": "SESUE",
+          "Location": "N033.52.02.575,W079.33.51.893"
+        },
+        {
+          "Fix": "RAYVO",
+          "Location": "N033.38.44.130,W080.04.00.847"
+        },
+        {
+          "Fix": "PANDY",
+          "Location": "N033.28.29.390,W080.26.55.209"
+        },
+        {
+          "Fix": "RIELE",
+          "Location": "N032.37.27.129,W081.23.34.956"
+        },
+        {
+          "Fix": "TEEEM",
+          "Location": "N032.08.41.205,W081.54.50.570"
+        },
+        {
+          "Fix": "HEPAR",
+          "Location": "N031.05.13.000,W082.33.46.016"
+        },
+        {
+          "Fix": "CAMJO",
+          "Location": "N030.30.31.997,W082.41.10.989"
+        },
+        {
+          "Fix": "EVANZ",
+          "Location": "N029.54.12.111,W082.52.03.825"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "Position": "N034.22.37.896,W078.32.49.683",
+      "Altitude": 32000,
+      "Heading": 223,
+      "Speed": 442,
+      "AssignedAltitude": 32000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "Delta 88 31": {
+      "Callsign": "DAL8831",
+      "AircraftType": "B752",
+      "Fixes": {
+        "Bamf": "BAAMF",
+        "Capoh": "CAPOH",
+        "Corey": "CORYY",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I19L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual one niner left": "19L",
+        "visual runway one niner left": "19L"
+      },
+      "ApproachFixes": {
+        "I19L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        }
+      },
+      "DepartureAirport": "KGNV",
+      "STAR": "DADES2",
+      "Route": [
+        "BAAMF",
+        "CORYY",
+        "CAPOH",
+        "KTPA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BAAMF",
+          "Location": "N030.40.13.174,W082.19.02.468"
+        },
+        {
+          "Fix": "CORYY",
+          "Location": "N030.10.15.886,W082.22.46.342"
+        },
+        {
+          "Fix": "CAPOH",
+          "Location": "N029.35.15.582,W082.20.49.557"
+        },
+        {
+          "Fix": "KTPA",
+          "Location": "N027.58.31.690,W082.31.59.696"
+        }
+      ],
+      "Position": "N032.38.56.352,W081.29.21.712",
+      "Altitude": 32000,
+      "Heading": 205,
+      "Speed": 455,
+      "AssignedAltitude": 32000,
+      "State": "arrival",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "10",
+        "28"
+      ]
+    },
+    "Delta 94 70": {
+      "Callsign": "DAL9470",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Always": "ALWZZ",
+        "Cape": "LCAPE",
+        "Hintz": "HINTZ",
+        "Rayvo": "RAYVO",
+        "redfish": "REDFH"
+      },
+      "DepartureAirport": "KHPN",
+      "Route": [
+        "ALWZZ",
+        "LCAPE",
+        "REDFH",
+        "HINTZ",
+        "RAYVO",
+        "JROSS",
+        "TAALN",
+        "KDJT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ALWZZ",
+          "Location": "N034.42.02.900,W079.24.36.562"
+        },
+        {
+          "Fix": "LCAPE",
+          "Location": "N034.33.03.471,W079.30.39.468"
+        },
+        {
+          "Fix": "REDFH",
+          "Location": "N034.22.36.344,W079.37.08.356"
+        },
+        {
+          "Fix": "HINTZ",
+          "Location": "N034.10.11.018,W079.44.48.107"
+        },
+        {
+          "Fix": "RAYVO",
+          "Location": "N033.38.44.130,W080.04.00.847"
+        },
+        {
+          "Fix": "JROSS",
+          "Location": "N032.42.40.006,W080.37.38.020"
+        },
+        {
+          "Fix": "TAALN",
+          "Location": "N031.59.56.182,W081.01.41.925"
+        },
+        {
+          "Fix": "KDJT",
+          "Location": "N026.40.59.378,W080.05.44.146"
+        }
+      ],
+      "Position": "N034.52.05.871,W079.17.45.261",
+      "Altitude": 38000,
+      "Heading": 216,
+      "Speed": 424,
+      "AssignedAltitude": 38000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "Delta niner 82": {
+      "Callsign": "DAL982",
+      "AircraftType": "B739",
+      "Fixes": {
+        "McGhee Tyson": "KTYS",
+        "Melker": "MELKR",
+        "Wigvo": "WIGVO"
+      },
+      "DepartureAirport": "KFLL",
+      "Route": [
+        "WIGVO",
+        "MELKR",
+        "KTYS"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WIGVO",
+          "Location": "N032.27.24.007,W082.02.17.988"
+        },
+        {
+          "Fix": "MELKR",
+          "Location": "N033.37.09.606,W082.06.46.439"
+        },
+        {
+          "Fix": "KTYS",
+          "Location": "N035.48.39.932,W083.59.38.631"
+        }
+      ],
+      "Position": "N031.51.59.114,W082.01.03.610",
+      "Altitude": 39000,
+      "Heading": 2,
+      "Speed": 417,
+      "AssignedAltitude": 39000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "Delta one 30": {
+      "Callsign": "DAL130",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Igary": "IGARY",
+        "Roy Co": "ROYCO"
+      },
+      "DepartureAirport": "KJFK",
+      "Route": [
+        "IGARY",
+        "ROYCO",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "IGARY",
+          "Location": "N032.34.41.359,W080.22.36.015"
+        },
+        {
+          "Fix": "ROYCO",
+          "Location": "N031.35.10.384,W081.02.22.437"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "Position": "N032.40.39.871,W080.17.45.948",
+      "Altitude": 36000,
+      "Heading": 220,
+      "Speed": 433,
+      "AssignedAltitude": 36000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "67"
+    },
+    "Delta six 50": {
+      "Callsign": "DAL650",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Fisho": "FISHO",
+        "Gurge": "GURGE",
+        "Isuzo": "ISUZO",
+        "Susie Q": "SUSYQ"
+      },
+      "DepartureAirport": "KAVL",
+      "Route": [
+        "FISHO",
+        "GURGE",
+        "ISUZO",
+        "SUSYQ",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FISHO",
+          "Location": "N033.16.46.251,W081.24.43.538"
+        },
+        {
+          "Fix": "GURGE",
+          "Location": "N032.29.02.266,W081.12.41.462"
+        },
+        {
+          "Fix": "ISUZO",
+          "Location": "N031.57.47.855,W081.14.14.763"
+        },
+        {
+          "Fix": "SUSYQ",
+          "Location": "N031.40.54.277,W081.12.07.981"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "Position": "N033.18.24.551,W081.24.56.694",
+      "Altitude": 38000,
+      "Heading": 179,
+      "Speed": 439,
+      "AssignedAltitude": 38000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "JetBlue 38 94": {
+      "Callsign": "JBU3894",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Elms": "ELMSZ",
+        "J-ross": "JROSS",
+        "Pelly": "PELIE",
+        "Raps": "RAPZZ",
+        "talon": "TAALN"
+      },
+      "DepartureAirport": "KHPN",
+      "Route": [
+        "RAPZZ",
+        "ELMSZ",
+        "PELIE",
+        "JROSS",
+        "TAALN",
+        "SUSYQ",
+        "KRSW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RAPZZ",
+          "Location": "N034.15.03.337,W078.29.17.565"
+        },
+        {
+          "Fix": "ELMSZ",
+          "Location": "N033.40.36.616,W079.17.59.571"
+        },
+        {
+          "Fix": "PELIE",
+          "Location": "N033.21.23.876,W079.44.43.410"
+        },
+        {
+          "Fix": "JROSS",
+          "Location": "N032.42.40.006,W080.37.38.020"
+        },
+        {
+          "Fix": "TAALN",
+          "Location": "N031.59.56.182,W081.01.41.925"
+        },
+        {
+          "Fix": "SUSYQ",
+          "Location": "N031.40.54.277,W081.12.07.981"
+        },
+        {
+          "Fix": "KRSW",
+          "Location": "N026.32.10.187,W081.45.18.566"
+        }
+      ],
+      "Position": "N034.21.33.392,W078.22.19.068",
+      "Altitude": 36000,
+      "Heading": 227,
+      "Speed": 449,
+      "AssignedAltitude": 36000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "JetBlue 93 20": {
+      "Callsign": "JBU9320",
+      "AircraftType": "E190",
+      "Fixes": {
+        "Emset": "EMCET",
+        "Puppy": "PUPYY",
+        "Rielle": "RIELE",
+        "Slojo": "SLOJO",
+        "gronk": "GRONK"
+      },
+      "DepartureAirport": "KRSW",
+      "Route": [
+        "PUPYY",
+        "RIELE",
+        "GRONK",
+        "EMCET",
+        "SLOJO",
+        "DANCO",
+        "KBWI"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PUPYY",
+          "Location": "N031.24.35.580,W081.49.06.176"
+        },
+        {
+          "Fix": "RIELE",
+          "Location": "N032.37.27.129,W081.23.34.956"
+        },
+        {
+          "Fix": "GRONK",
+          "Location": "N033.24.27.045,W081.06.44.022"
+        },
+        {
+          "Fix": "EMCET",
+          "Location": "N034.09.42.000,W080.50.12.506"
+        },
+        {
+          "Fix": "SLOJO",
+          "Location": "N034.38.46.313,W080.39.25.631"
+        },
+        {
+          "Fix": "DANCO",
+          "Location": "N037.05.15.747,W080.42.46.433"
+        },
+        {
+          "Fix": "KBWI",
+          "Location": "N039.10.32.620,W076.40.08.367"
+        }
+      ],
+      "Position": "N031.23.29.072,W081.49.28.807",
+      "Altitude": 31000,
+      "Heading": 24,
+      "Speed": 466,
+      "AssignedAltitude": 31000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "JetBlue four zero three": {
+      "Callsign": "JBU403",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Ellde": "ELLDE",
+        "Yeaso": "YEASO"
+      },
+      "DepartureAirport": "KRSW",
+      "Route": [
+        "ELLDE",
+        "YEASO",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ELLDE",
+          "Location": "N034.24.14.576,W078.41.50.595"
+        },
+        {
+          "Fix": "YEASO",
+          "Location": "N035.33.12.411,W077.37.07.285"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "Position": "N034.22.53.963,W078.42.57.941",
+      "Altitude": 37000,
+      "Heading": 41,
+      "Speed": 458,
+      "AssignedAltitude": 37000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "W12"
+    },
+    "United 17 66": {
+      "Callsign": "UAL1766",
+      "AircraftType": "B752",
+      "Fixes": {
+        "Bo Cap": "BOCAP",
+        "Cinta": "CYNTA",
+        "Hepox": "HEPOX",
+        "Puppy": "PUPYY",
+        "Rielle": "RIELE"
+      },
+      "DepartureAirport": "KEWR",
+      "Route": [
+        "RIELE",
+        "PUPYY",
+        "CYNTA",
+        "BOCAP",
+        "HEPOX",
+        "KRSW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RIELE",
+          "Location": "N032.37.27.129,W081.23.34.956"
+        },
+        {
+          "Fix": "PUPYY",
+          "Location": "N031.24.35.580,W081.49.06.176"
+        },
+        {
+          "Fix": "CYNTA",
+          "Location": "N030.36.27.062,W082.05.35.467"
+        },
+        {
+          "Fix": "BOCAP",
+          "Location": "N030.11.11.134,W082.07.56.724"
+        },
+        {
+          "Fix": "HEPOX",
+          "Location": "N029.23.03.611,W081.58.17.415"
+        },
+        {
+          "Fix": "KRSW",
+          "Location": "N026.32.10.187,W081.45.18.566"
+        }
+      ],
+      "Position": "N033.12.58.861,W081.10.51.242",
+      "Altitude": 30000,
+      "Heading": 203,
+      "Speed": 452,
+      "AssignedAltitude": 30000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "United 25 57": {
+      "Callsign": "UAL2557",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Camjo": "CAMJO",
+        "Doffy": "DOFFY",
+        "Hepar": "HEPAR",
+        "Teem": "TEEEM"
+      },
+      "DepartureAirport": "KEWR",
+      "Route": [
+        "TEEEM",
+        "HEPAR",
+        "CAMJO",
+        "DOFFY",
+        "KRSW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TEEEM",
+          "Location": "N032.08.41.205,W081.54.50.570"
+        },
+        {
+          "Fix": "HEPAR",
+          "Location": "N031.05.13.000,W082.33.46.016"
+        },
+        {
+          "Fix": "CAMJO",
+          "Location": "N030.30.31.997,W082.41.10.989"
+        },
+        {
+          "Fix": "DOFFY",
+          "Location": "N029.15.22.727,W082.31.38.107"
+        },
+        {
+          "Fix": "KRSW",
+          "Location": "N026.32.10.187,W081.45.18.566"
+        }
+      ],
+      "Position": "N032.24.48.702,W081.45.16.177",
+      "Altitude": 36000,
+      "Heading": 212,
+      "Speed": 445,
+      "AssignedAltitude": 36000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "United 62": {
+      "Callsign": "UAL62",
+      "AircraftType": "B752",
+      "Fixes": {
+        "Fisho": "FISHO",
+        "Ilbee": "ILBEE",
+        "Shrill": "SHRIL",
+        "Teem": "TEEEM",
+        "Teufel": "TEUFL"
+      },
+      "DepartureAirport": "KRSW",
+      "Route": [
+        "TEUFL",
+        "TEEEM",
+        "SHRIL",
+        "FISHO",
+        "ILBEE",
+        "SLOJO",
+        "GSO",
+        "KEWR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "TEUFL",
+          "Location": "N031.52.00.460,W082.01.04.572"
+        },
+        {
+          "Fix": "TEEEM",
+          "Location": "N032.08.41.205,W081.54.50.570"
+        },
+        {
+          "Fix": "SHRIL",
+          "Location": "N032.54.42.220,W081.34.09.774"
+        },
+        {
+          "Fix": "FISHO",
+          "Location": "N033.16.46.251,W081.24.43.538"
+        },
+        {
+          "Fix": "ILBEE",
+          "Location": "N034.18.41.662,W081.01.07.895"
+        },
+        {
+          "Fix": "SLOJO",
+          "Location": "N034.38.46.313,W080.39.25.631"
+        },
+        {
+          "Fix": "GSO",
+          "Location": "N036.02.44.492,W079.58.34.938"
+        },
+        {
+          "Fix": "KEWR",
+          "Location": "N040.41.32.935,W074.10.07.269"
+        }
+      ],
+      "Position": "N031.12.37.775,W082.15.16.149",
+      "Altitude": 33000,
+      "Heading": 25,
+      "Speed": 440,
+      "AssignedAltitude": 33000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "United 74 38": {
+      "Callsign": "UAL7438",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Etore": "ETORE",
+        "Sharks": "SHRKS"
+      },
+      "DepartureAirport": "KCLE",
+      "Route": [
+        "SHRKS",
+        "ETORE",
+        "KRSW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SHRKS",
+          "Location": "N030.37.23.229,W081.45.59.133"
+        },
+        {
+          "Fix": "ETORE",
+          "Location": "N029.41.48.995,W081.40.47.753"
+        },
+        {
+          "Fix": "KRSW",
+          "Location": "N026.32.10.187,W081.45.18.566"
+        }
+      ],
+      "Position": "N031.50.34.231,W082.00.48.284",
+      "Altitude": 38000,
+      "Heading": 174,
+      "Speed": 438,
+      "AssignedAltitude": 38000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "United 74 49": {
+      "Callsign": "UAL7449",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Jepex": "JEPEX"
+      },
+      "DepartureAirport": "KFLL",
+      "Route": [
+        "JEPEX",
+        "KCLE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JEPEX",
+          "Location": "N034.58.29.403,W081.44.15.093"
+        },
+        {
+          "Fix": "KCLE",
+          "Location": "N041.24.33.870,W081.51.16.885"
+        }
+      ],
+      "Position": "N034.02.24.662,W081.31.20.941",
+      "Altitude": 31000,
+      "Heading": 356,
+      "Speed": 425,
+      "AssignedAltitude": 31000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "T43"
+    },
+    "United 77 21": {
+      "Callsign": "UAL7721",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "B739",
+      "Fixes": {
+        "Fisho": "FISHO",
+        "Ilbee": "ILBEE",
+        "Shrill": "SHRIL",
+        "Slojo": "SLOJO",
+        "Teem": "TEEEM"
+      },
+      "DepartureAirport": "KEWR",
+      "Route": [
+        "SLOJO",
+        "ILBEE",
+        "FISHO",
+        "SHRIL",
+        "TEEEM",
+        "TEUFL",
+        "ENEME",
+        "FETAL",
+        "DOFFY",
+        "KRSW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SLOJO",
+          "Location": "N034.38.46.313,W080.39.25.631"
+        },
+        {
+          "Fix": "ILBEE",
+          "Location": "N034.18.41.662,W081.01.07.895"
+        },
+        {
+          "Fix": "FISHO",
+          "Location": "N033.16.46.251,W081.24.43.538"
+        },
+        {
+          "Fix": "SHRIL",
+          "Location": "N032.54.42.220,W081.34.09.774"
+        },
+        {
+          "Fix": "TEEEM",
+          "Location": "N032.08.41.205,W081.54.50.570"
+        },
+        {
+          "Fix": "TEUFL",
+          "Location": "N031.52.00.460,W082.01.04.572"
+        },
+        {
+          "Fix": "ENEME",
+          "Location": "N030.42.12.094,W082.26.09.314"
+        },
+        {
+          "Fix": "FETAL",
+          "Location": "N030.11.03.684,W082.30.24.746"
+        },
+        {
+          "Fix": "DOFFY",
+          "Location": "N029.15.22.727,W082.31.38.107"
+        },
+        {
+          "Fix": "KRSW",
+          "Location": "N026.32.10.187,W081.45.18.566"
+        }
+      ],
+      "Position": "N034.50.44.517,W080.33.37.391",
+      "Altitude": 30000,
+      "Heading": 209,
+      "Speed": 427,
+      "AssignedAltitude": 30000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "United niner 19": {
+      "Callsign": "UAL919",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Blan": "BLAAN",
+        "Bwags": "BWAGS",
+        "Efay": "EFFAY",
+        "Poly": "POLYY",
+        "Wangud": "WNGUD"
+      },
+      "DepartureAirport": "KDJT",
+      "Route": [
+        "BLAAN",
+        "BWAGS",
+        "EFFAY",
+        "WNGUD",
+        "POLYY",
+        "RAANE",
+        "OGRAE",
+        "KEWR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BLAAN",
+          "Location": "N033.51.09.374,W080.53.32.759"
+        },
+        {
+          "Fix": "BWAGS",
+          "Location": "N034.00.03.776,W080.45.12.249"
+        },
+        {
+          "Fix": "EFFAY",
+          "Location": "N034.15.30.665,W080.30.37.930"
+        },
+        {
+          "Fix": "WNGUD",
+          "Location": "N034.41.53.163,W080.06.12.106"
+        },
+        {
+          "Fix": "POLYY",
+          "Location": "N034.48.37.543,W079.59.55.797"
+        },
+        {
+          "Fix": "RAANE",
+          "Location": "N035.09.21.978,W079.41.33.896"
+        },
+        {
+          "Fix": "OGRAE",
+          "Location": "N035.44.44.413,W079.11.07.721"
+        },
+        {
+          "Fix": "KEWR",
+          "Location": "N040.41.32.935,W074.10.07.269"
+        }
+      ],
+      "Position": "N032.30.25.598,W081.41.55.621",
+      "Altitude": 31000,
+      "Heading": 34,
+      "Speed": 454,
+      "AssignedAltitude": 31000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    },
+    "United three": {
+      "Callsign": "UAL3",
+      "AircraftType": "B739",
+      "Fixes": {
+        "J-ross": "JROSS",
+        "Rayvo": "RAYVO",
+        "Susie Q": "SUSYQ",
+        "talon": "TAALN"
+      },
+      "DepartureAirport": "KEWR",
+      "Route": [
+        "RAYVO",
+        "JROSS",
+        "TAALN",
+        "SUSYQ",
+        "KFLL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RAYVO",
+          "Location": "N033.38.44.130,W080.04.00.847"
+        },
+        {
+          "Fix": "JROSS",
+          "Location": "N032.42.40.006,W080.37.38.020"
+        },
+        {
+          "Fix": "TAALN",
+          "Location": "N031.59.56.182,W081.01.41.925"
+        },
+        {
+          "Fix": "SUSYQ",
+          "Location": "N031.40.54.277,W081.12.07.981"
+        },
+        {
+          "Fix": "KFLL",
+          "Location": "N026.04.18.000,W080.08.58.879"
+        }
+      ],
+      "Position": "N033.50.55.805,W079.51.09.827",
+      "Altitude": 32000,
+      "Heading": 227,
+      "Speed": 425,
+      "AssignedAltitude": 32000,
+      "State": "overflight",
+      "ControllerFrequency": "66",
+      "TrackingController": "66",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"delta nine eight eight two traffic twelve o'clock less than a mile southbound ah united seven three seven flight level three eight zero\"",
+    "[local-stt] tokens: [delta nine eight eight two traffic twelve oclock less than a mile southbound ah united seven three seven flight level three eight zero]",
+    "[local-stt]   [9,10) \"then|than\" -\u003e [] (evidence 2.05)",
+    "[local-stt]   [18,23) \"fly {full_heading}\" -\u003e [H038] (evidence 4.17)",
+    "[local-stt] callsign DAL982 [0,5): evidence 7.20 (name 1.00, ident 0.80), instructions 3.22 [H038]",
+    "[local-stt]   [9,10) \"then|than\" -\u003e [] (evidence 2.05)",
+    "[local-stt]   [18,23) \"fly {full_heading}\" -\u003e [H038] (evidence 4.17)",
+    "[local-stt] callsign DAL982 [0,4): evidence 6.06 (name 1.00, ident 0.75), instructions 3.22 [H038]",
+    "[local-stt]   [9,10) \"then|than\" -\u003e [] (evidence 2.05)",
+    "[local-stt]   [18,23) \"fly {full_heading}\" -\u003e [H038] (evidence 4.17)",
+    "[local-stt] callsign DAL982 [0,3): evidence 5.20 (name 1.00, ident 0.75), instructions 3.22 [H038]",
+    "[local-stt] === DecodeTranscript END: \"DAL982 H038\" (time=46.3404ms) ==="
+  ],
+  "report": "2026-12-05/223032.151-2169"
+}

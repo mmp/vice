@@ -1,0 +1,174 @@
+{
+  "time": "2026-11-23T23:57:12.364147092Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "DV7GA6IWHLX3YIN4JHJFWMEJNE",
+  "transcript": "american eighteen thirty two traffic is ten o'clock in four miles seven thirty seven southbound report in",
+  "retry_transcript": "american eighteen thirty two traffic is ten o'clock in four miles seven thirty seven southbound report in sight",
+  "whisper_duration_ms": 269.502,
+  "audio_duration_ms": 6600,
+  "processor": "GPU: NVIDIA GeForce RTX 3080 (10267MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL1832",
+  "command": "TRAFFIC/10/4/UNK",
+  "reason": "\"reporting 7\" (thousand, presumably)",
+  "stt_aircraft": {
+    "American 18 32": {
+      "Callsign": "AAL1832",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Lisa F": "LISAF",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "BLFRG3",
+      "Route": [
+        "LISAF",
+        "KTPA"
+      ],
+      "Altitude": 3000,
+      "Heading": 261,
+      "Speed": 202,
+      "AssignedAltitude": 3000,
+      "AssignedHeading": 220,
+      "AssignedSpeed": 190,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    },
+    "Southwest 89 38": {
+      "Callsign": "SWA8938",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bucks": "BUCCS",
+        "Pomse": "POMSE",
+        "Tampa": "KTPA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Runway 19L": "R9L",
+        "RNAV Runway 19R": "R9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9L": {
+          "Bucks": "BUCCS",
+          "Pomse": "POMSE"
+        },
+        "I9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE"
+        },
+        "R9L": {
+          "Darbs": "DARBS",
+          "Jetstream": "JSTRM",
+          "Lizard": "LZARD",
+          "Pomse": "POMSE",
+          "Uflix": "UFLIX",
+          "Zadsa": "ZADSA",
+          "Zaplin": "ZPLIN",
+          "cobox": "COBOX"
+        },
+        "R9R": {
+          "Fadi": "FADDI",
+          "Jim Bob": "JMBOB",
+          "Mera": "MERRA",
+          "ST PETERSBURG": "PIE",
+          "Zeshy": "ZESHY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 19L",
+      "STAR": "DADES2",
+      "Route": [
+        "BUCCS",
+        "POMSE",
+        "KTPA"
+      ],
+      "Altitude": 3000,
+      "Heading": 186,
+      "Speed": 223,
+      "AssignedAltitude": 3000,
+      "State": "cleared approach",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "10",
+        "28"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American 18 32 traffic is ten o'clock in four miles seven thirty seven southbound reporting seven\"",
+    "[local-stt] tokens: [american 18 32 traffic is ten oclock in four miles seven thirty seven southbound reporting seven]",
+    "[local-stt]   [3,10) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/10/4/UNK] (evidence 13.15)",
+    "[local-stt]   [12,14) \"{thousands} [feet]\" -\u003e [A70] (evidence 3.60)",
+    "[local-stt] callsign AAL1832 [0,3): evidence 11.35 (name 1.00, ident 1.00), instructions 12.75 [TRAFFIC/10/4/UNK A70]",
+    "[local-stt] === DecodeTranscript END: \"AAL1832 TRAFFIC/10/4/UNK A70\" (time=10.4937ms) ==="
+  ],
+  "report": "2026-11-23/235712.364-3215"
+}

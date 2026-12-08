@@ -17,7 +17,7 @@ import (
 
 // TestFile is the on-disk record for one STT transmission: the shape of
 // the transmissions that vice users report (server.STTReport) and of the
-// corpus files in speech/stt/tests/ and speech/stt/failing_tests/.
+// corpus files in speech/stt/tests/.
 // Callsign and Command hold the expected decoder output (both empty means
 // the expected output is silence).
 type TestFile struct {

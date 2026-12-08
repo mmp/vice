@@ -1,0 +1,387 @@
+{
+  "time": "2026-11-29T20:22:01.375979384Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "GRXOMECQ4JIGHCMGDEUFGYQVH2",
+  "transcript": "air track five twenty six miles from bejak cross bejak at two thousand at bjx cleared straight in rnav runway three three left approach",
+  "retry_transcript": "air track five twenty six miles from bjack cross bjak at two thousand at bjack cleared straight in rnav runway three three left approach",
+  "whisper_duration_ms": 526.266,
+  "audio_duration_ms": 8520,
+  "processor": "GPU: NVIDIA GeForce RTX 3090 (24322MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "CXK520",
+  "command": "CBJACK/A20 ABJACK/CSIR3L",
+  "stt_aircraft": {
+    "Career Track five 20": {
+      "Callsign": "CXK520",
+      "LastAddressed": true,
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Be jack": "BJACK",
+        "Islip": "KISP",
+        "Jatev": "JATEV",
+        "MacArthur": "KISP"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 33L": "R3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual runway three three left": "33L",
+        "visual three three left": "33L"
+      },
+      "ApproachFixes": {
+        "R3L": {
+          "Be jack": "BJACK",
+          "CALVERTON": "CCC",
+          "Jatev": "JATEV"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 33L",
+      "DepartureAirport": "KROC",
+      "Route": [
+        "BJACK",
+        "JATEV",
+        "KISP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BJACK",
+          "Location": "N040.40.08.779,W072.55.58.053"
+        },
+        {
+          "Fix": "JATEV",
+          "Location": "N040.44.28.098,W073.01.37.613"
+        },
+        {
+          "Fix": "KISP",
+          "Location": "N040.47.46.085,W073.06.02.384"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CCC",
+            "Location": "N040.55.46.627,W072.47.55.891"
+          },
+          {
+            "Fix": "BJACK",
+            "Location": "N040.40.08.779,W072.55.58.053",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "JATEV",
+            "Location": "N040.44.28.098,W073.01.37.613",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.43.47.449,W072.49.32.653",
+      "Altitude": 2000,
+      "Heading": 140,
+      "Speed": 149,
+      "AssignedAltitude": 2000,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "3O",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "Flexjet three 38": {
+      "Callsign": "LXJ338",
+      "AircraftType": "E545",
+      "Fixes": {
+        "Alex": "ALIXX",
+        "BRIDGEPORT": "BDR",
+        "Eileen": "EILEN",
+        "Gweny": "GWENY",
+        "Rhymes": "RYMES",
+        "Sound": "SOUND",
+        "Westchester": "KHPN",
+        "Westo": "WESTO",
+        "White Plains": "KHPN",
+        "Zahn": "ZAHNN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 34": "I34",
+        "RNAV Y Runway 34": "RY4",
+        "RNAV Z Runway 34": "RZ4"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three four": "34",
+        "visual runway three four": "34",
+        "visual three four": "34"
+      },
+      "ApproachFixes": {
+        "I34": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RY4": {
+          "Harp": "HAARP",
+          "Islet": "ISLET",
+          "Jetax": "JETAX",
+          "Rhymes": "RYMES",
+          "Secret": "SGRET",
+          "Sigh": "SIGHH",
+          "Taysh": "TAYSH",
+          "Toe doe": "TOEDO",
+          "Tworf": "TWORF"
+        },
+        "RZ4": {
+          "CARMEL": "CMK",
+          "Harp": "HAARP",
+          "Ikily": "IKILY",
+          "Kibge": "KIBGE",
+          "Nida": "NIDAE"
+        }
+      },
+      "DepartureAirport": "KGAI",
+      "STAR": "BOUNO5",
+      "Route": [
+        "SOUND",
+        "GWENY",
+        "ZAHNN",
+        "EILEN",
+        "WESTO",
+        "BDR",
+        "ALIXX",
+        "RYMES",
+        "KHPN"
+      ],
+      "Altitude": 13768,
+      "Heading": 62,
+      "Speed": 352,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "3O",
+      "LAHSORunways": [
+        "11",
+        "29"
+      ]
+    },
+    "Goodspeed niner 28": {
+      "Callsign": "GPD928",
+      "AircraftType": "PC12",
+      "Fixes": {
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "CandidateApproaches": {
+        "Visual Runway 33": "V33"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three": "33",
+        "visual runway three three": "33",
+        "visual three three": "33"
+      },
+      "AssignedApproach": "Visual Approach Runway 33",
+      "DepartureAirport": "CYTZ",
+      "STAR": "NELIE4",
+      "Route": [
+        "KFOK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KFOK",
+          "Location": "N040.50.37.019,W072.37.54.526"
+        }
+      ],
+      "ApproachWaypoints": [
+        null
+      ],
+      "Position": "N040.54.45.214,W072.26.36.505",
+      "Altitude": 2000,
+      "Heading": 170,
+      "Speed": 232,
+      "AssignedAltitude": 2000,
+      "AssignedHeading": 170,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "3B",
+      "TrackingController": "3B",
+      "LAHSORunways": [
+        "1",
+        "19",
+        "6",
+        "24"
+      ]
+    },
+    "Southwest niner 21": {
+      "Callsign": "SWA921",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Be jack": "BJACK",
+        "CALVERTON": "CCC",
+        "Copy": "KOPPY",
+        "Dunee": "DUNEE",
+        "Islip": "KISP",
+        "Jatev": "JATEV",
+        "Keyed": "KEYED",
+        "Lil Kim": "LILKM",
+        "MacArthur": "KISP",
+        "Riced": "RICED",
+        "Sardi": "SARDI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 33L": "R3L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three left": "33L",
+        "visual runway three three left": "33L",
+        "visual three three left": "33L"
+      },
+      "ApproachFixes": {
+        "R3L": {
+          "Be jack": "BJACK",
+          "CALVERTON": "CCC",
+          "Jatev": "JATEV"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 33L",
+      "DepartureAirport": "KDJT",
+      "STAR": "SARDI1",
+      "Route": [
+        "DUNEE",
+        "KOPPY",
+        "SARDI",
+        "RICED",
+        "KEYED",
+        "LILKM",
+        "KISP"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "DUNEE",
+          "Location": "N040.19.24.372,W073.02.26.063"
+        },
+        {
+          "Fix": "KOPPY",
+          "Location": "N040.25.03.561,W072.55.38.470"
+        },
+        {
+          "Fix": "SARDI",
+          "Location": "N040.31.26.613,W072.47.55.863"
+        },
+        {
+          "Fix": "RICED",
+          "Location": "N040.36.43.088,W072.41.31.864"
+        },
+        {
+          "Fix": "KEYED",
+          "Location": "N041.00.51.443,W072.41.31.836"
+        },
+        {
+          "Fix": "LILKM",
+          "Location": "N041.04.55.655,W072.53.28.172"
+        },
+        {
+          "Fix": "KISP",
+          "Location": "N040.47.46.085,W073.06.02.384"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CCC",
+            "Location": "N040.55.46.627,W072.47.55.891"
+          },
+          {
+            "Fix": "BJACK",
+            "Location": "N040.40.08.779,W072.55.58.053",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "JATEV",
+            "Location": "N040.44.28.098,W073.01.37.613",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.18.59.749,W073.02.55.534",
+      "Altitude": 7023,
+      "Heading": 47,
+      "Speed": 295,
+      "State": "arrival",
+      "ControllerFrequency": "3H",
+      "TrackingController": "3H",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "november seven eight whiskey delta": {
+      "Callsign": "N78WD",
+      "AircraftType": "MU2",
+      "Fixes": {
+        "BRIDGEPORT": "BDR",
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "CandidateApproaches": {
+        "Visual Runway 33": "V33"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three three": "33",
+        "visual runway three three": "33",
+        "visual three three": "33"
+      },
+      "AssignedApproach": "Visual Approach Runway 33",
+      "DepartureAirport": "KAIK",
+      "Route": [
+        "BDR",
+        "KFOK"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BDR",
+          "Location": "N041.09.38.540,W073.07.28.159"
+        },
+        {
+          "Fix": "KFOK",
+          "Location": "N040.50.37.019,W072.37.54.526"
+        }
+      ],
+      "ApproachWaypoints": [
+        null
+      ],
+      "Position": "N040.54.32.209,W073.02.16.010",
+      "Altitude": 4162,
+      "Heading": 140,
+      "Speed": 259,
+      "AssignedAltitude": 4000,
+      "AssignedHeading": 140,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "3O",
+      "LAHSORunways": [
+        "1",
+        "19",
+        "6",
+        "24"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Career Track five 20 six miles from Be Jack cross Be Jack at two thousand at Be Jack cleared straight in r-nav runway three three left approach\"",
+    "[local-stt] tokens: [career track five 20 six miles from be jack cross be jack at two thousand at be jack cleared straight in r nav runway three three left approach]",
+    "[local-stt]   [9,15) \"cross {fix} {crossing}\" -\u003e [CBJACK/A20] (evidence 12.15)",
+    "[local-stt]   [15,28) \"at {fix} [cleared] [clear] straight [in] [for] [the] {approach} [approach]\" -\u003e [ABJACK/CSIR3L] (evidence 29.05)",
+    "[local-stt] callsign CXK520 [0,4): evidence 11.80 (name 1.00, ident 1.00), instructions 37.20 [CBJACK/A20 ABJACK/CSIR3L]",
+    "[local-stt] === DecodeTranscript END: \"CXK520 CBJACK/A20 ABJACK/CSIR3L\" (time=19.6843ms) ==="
+  ],
+  "report": "2026-11-29/202201.375-1829"
+}

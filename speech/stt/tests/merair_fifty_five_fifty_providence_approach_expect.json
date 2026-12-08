@@ -1,0 +1,105 @@
+{
+  "time": "2026-12-01T04:49:32.99212701Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "UPQ27ZEO6NLE7XC3LZ3UEJQCO6",
+  "transcript": "merair fifty five fifty providence approach expect ias runway two three providance altimeter two nine nine one descend and maintain five thousand",
+  "retry_transcript": "Unir fifty five fifty Providence approach expect ias runway two three Providence altimeter two nine niner one descend and maintain five thousand",
+  "whisper_duration_ms": 908.496,
+  "audio_duration_ms": 10184,
+  "processor": "GPU: Apple M2, 8 CPU / 8 GPU cores, 8GB",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UCA5560",
+  "command": "EI23 D50",
+  "stt_aircraft": {
+    "Commute Air 55 60": {
+      "Callsign": "UCA5560",
+      "LastAddressed": true,
+      "AircraftType": "E145",
+      "Fixes": {
+        "Cuska": "CUSKA",
+        "HAMPTON": "HTO",
+        "Jordan": "JORDN",
+        "Mink": "MINNK",
+        "Newark": "KEWR",
+        "Providence": "KPVD"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "Cuska": "CUSKA"
+        }
+      },
+      "AssignedApproach": "ILS Runway 23",
+      "DepartureAirport": "KEWR",
+      "STAR": "JORDN2",
+      "Route": [
+        "HTO",
+        "JORDN",
+        "MINNK",
+        "KPVD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HTO",
+          "Location": "N040.55.08.395,W072.19.00.133"
+        },
+        {
+          "Fix": "JORDN",
+          "Location": "N041.03.16.916,W071.54.52.657"
+        },
+        {
+          "Fix": "MINNK",
+          "Location": "N041.21.40.657,W071.25.27.182"
+        },
+        {
+          "Fix": "KPVD",
+          "Location": "N041.43.20.395,W071.25.39.788"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CUSKA",
+            "Location": "N041.48.37.556,W071.21.13.452",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N040.54.55.967,W072.19.38.530",
+      "Altitude": 16265,
+      "Heading": 83,
+      "Speed": 422,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "LAHSORunways": [
+        "16",
+        "34"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Meteor fifty five fifty previdence of periocic spectralis runway two three previdence altimeter two nine nine one descend and maintain five thousand\"",
+    "[local-stt] tokens: [meteor fifty five fifty previdence of periocic spectralis runway two three previdence altimeter two nine nine one descend and maintain five thousand]",
+    "[local-stt]   [12,17) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.20)",
+    "[local-stt]   [17,22) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 15.40)",
+    "[local-stt] callsign UCA5560 [0,4): evidence 6.83 (name 0.60, ident 0.80), instructions 24.60 [D50]",
+    "[local-stt]   [12,17) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.20)",
+    "[local-stt]   [17,22) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 15.40)",
+    "[local-stt] callsign UCA5560 [0,3): evidence 3.22 (name 0.60, ident 0.60), instructions 24.60 [D50]",
+    "[local-stt]   [12,17) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.20)",
+    "[local-stt]   [17,22) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 15.40)",
+    "[local-stt] callsign UCA5560 [0,2): evidence 1.99 (name 0.60, ident 0.60), instructions 24.60 [D50]",
+    "[local-stt] === DecodeTranscript END: \"UCA5560 D50\" (time=63.899042ms) ==="
+  ],
+  "report": "2026-12-01/044932.992-6439"
+}

@@ -1,0 +1,119 @@
+{
+  "time": "2026-11-24T02:06:12.858188226Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "UB7WMA742NKG622J2KQ2OSKEHI",
+  "transcript": "jetblue fourteen sixty three turn thirty degrees left for traffic",
+  "retry_transcript": "jetblue fourteen sixty three turn thirty degrees left for traffic",
+  "whisper_duration_ms": 132.197,
+  "audio_duration_ms": 4680,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "JBU1463",
+  "command": "T30L",
+  "stt_aircraft": {
+    "Avelo three hundred": {
+      "Callsign": "VXP300",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Drift": "DRIFT",
+        "Harbor": "HARBO",
+        "Manta": "MANTA",
+        "Sheryl": "SHERL",
+        "plume": "PLUME"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 2": "I2"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two": "2",
+        "visual runway two": "2",
+        "visual two": "2"
+      },
+      "ApproachFixes": {
+        "I2": {
+          "BRIDGEPORT": "BDR",
+          "CALVERTON": "CCC",
+          "MADISON": "MAD",
+          "Pepper": "PEPER",
+          "Salt": "SALLT"
+        }
+      },
+      "STAR": "SARDI1",
+      "Route": [
+        "HARBO",
+        "DRIFT",
+        "MANTA",
+        "PLUME",
+        "SHERL",
+        "DUNEE",
+        "KOPPY",
+        "SARDI",
+        "CCC",
+        "KHVN"
+      ],
+      "Altitude": 19393,
+      "Heading": 62,
+      "Speed": 408,
+      "AssignedAltitude": 21000,
+      "State": "arrival",
+      "ControllerFrequency": "66",
+      "TrackingController": "66"
+    },
+    "JetBlue 14 63": {
+      "Callsign": "JBU1463",
+      "LastAddressed": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "Blue": "BLUUU",
+        "Doggers": "DOGRS",
+        "Dumper": "DUMPR",
+        "J F K": "KJFK",
+        "Kennedy": "KJFK",
+        "Ship": "SHIPP",
+        "speedy": "SPDEY"
+      },
+      "SID": "JFK5",
+      "Route": [
+        "SHIPP",
+        "SPDEY",
+        "DOGRS",
+        "BLUUU",
+        "DUMPR",
+        "ICCEY",
+        "OHRYN",
+        "GMENN",
+        "BEHHR",
+        "ROLLE",
+        "ATUGI",
+        "ITCHE",
+        "JNFOX",
+        "SAVON",
+        "GRAMN",
+        "SEBIS",
+        "RABAL",
+        "LUCTI",
+        "SINGL",
+        "MNDEZ",
+        "TNCC"
+      ],
+      "Altitude": 4935,
+      "Heading": 166,
+      "Speed": 209,
+      "AssignedAltitude": 35000,
+      "AssignedHeading": 166,
+      "State": "departure",
+      "ControllerFrequency": "66",
+      "TrackingController": "66"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"JetBlue Fourteen Sixty Three turn thirty degrees left for traffic\"",
+    "[local-stt] tokens: [jetblue fourteen sixty three turn thirty degrees left for traffic]",
+    "[local-stt]   [4,8) \"[turn] {degrees} degrees|degree [to] [the] left\" -\u003e [T30L] (evidence 11.95)",
+    "[local-stt] callsign JBU1463 [0,4): evidence 13.90 (name 1.00, ident 1.00), instructions 9.95 [T30L]",
+    "[local-stt] === DecodeTranscript END: \"JBU1463 T30L\" (time=4.6794ms) ==="
+  ],
+  "report": "2026-11-24/020612.858-3903"
+}

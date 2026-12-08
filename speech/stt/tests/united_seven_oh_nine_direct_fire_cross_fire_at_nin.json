@@ -1,0 +1,138 @@
+{
+  "time": "2026-11-29T00:18:17.947625919Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "RQ3UX5TSOPS2WL6I77N52XTRWM",
+  "transcript": "united seven oh nine direct fire cross fire at nine thousand depart fire on a heading of one eight five",
+  "retry_transcript": "united seven oh nine direct fire cross fire at nine thousand depart fire on a heading of one eight five",
+  "whisper_duration_ms": 550.668,
+  "audio_duration_ms": 9032,
+  "processor": "GPU: NVIDIA GeForce RTX 4060 Ti (7939MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "UAL709",
+  "command": "DFIYER CFIYER/A90 DFIYER/H185",
+  "stt_aircraft": {
+    "United seven zero niner heavy": {
+      "Callsign": "UAL709",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Chicago O'Hare": "KORD",
+        "Ernie": "ERNNY",
+        "Fire": "FIYER",
+        "Pappy": "PAPPI",
+        "Tubes": "TUBEZ",
+        "Windy": "WYNDE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27C": "I7C",
+        "ILS Runway 27R": "I7R",
+        "ILS Runway 28C": "I8C"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight center": "28C",
+        "visual approach runway two seven center": "27C",
+        "visual approach runway two seven right": "27R",
+        "visual runway two eight center": "28C",
+        "visual runway two seven center": "27C",
+        "visual runway two seven right": "27R",
+        "visual two eight center": "28C",
+        "visual two seven center": "27C",
+        "visual two seven right": "27R"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bow": "BOOWW",
+          "Cermi": "CERMI",
+          "Crico": "CRICO",
+          "Driscoll": "DRSCL",
+          "Jumbo": "JMBBO",
+          "Murrff": "MRRFF",
+          "Nichols": "NCHLS",
+          "Vogler": "VOGLR"
+        },
+        "I7R": {
+          "Bonzo": "BONZO",
+          "Harry": "HAREE",
+          "Iylek": "IYLEK",
+          "Joker": "JOKKR",
+          "Sibly": "SIBLY",
+          "Vinnie": "VINYY",
+          "Vogler": "VOGLR",
+          "Welev": "WELEV"
+        },
+        "I8C": {
+          "Coen": "KOENN",
+          "Hazel": "HAZIL",
+          "Landuh": "LNDUH",
+          "Meemaw": "MEMAW",
+          "Ruzko": "RZUKO",
+          "Santoe": "SNTOE",
+          "Seika": "SEIKA",
+          "Vogler": "VOGLR"
+        }
+      },
+      "DepartureAirport": "LGAV",
+      "STAR": "WYNDE3",
+      "Route": [
+        "WYNDE",
+        "FIYER",
+        "ERNNY",
+        "PAPPI",
+        "TUBEZ",
+        "KORD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WYNDE",
+          "Location": "N042.27.20.739,W087.06.36.633"
+        },
+        {
+          "Fix": "FIYER",
+          "Location": "N042.23.51.971,W087.19.16.201"
+        },
+        {
+          "Fix": "ERNNY",
+          "Location": "N042.20.19.386,W087.32.03.046"
+        },
+        {
+          "Fix": "PAPPI",
+          "Location": "N042.16.11.905,W087.36.25.922"
+        },
+        {
+          "Fix": "TUBEZ",
+          "Location": "N042.10.51.310,W087.42.02.872"
+        },
+        {
+          "Fix": "KORD",
+          "Location": "N041.58.36.998,W087.54.29.338"
+        }
+      ],
+      "Position": "N042.31.34.235,W086.51.03.922",
+      "Altitude": 13893,
+      "Heading": 254,
+      "Speed": 301,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "4L",
+        "22R",
+        "4L",
+        "22R",
+        "4R",
+        "22L"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"United seven zero nine direct Fiir cross Fiir at nine thousand depart Fiir on a heading of one eight five\"",
+    "[local-stt] tokens: [united seven zero nine direct fiir cross fiir at nine thousand depart fiir on a heading of one eight five]",
+    "[local-stt]   [4,6) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DFIYER] (evidence 4.94)",
+    "[local-stt]   [6,11) \"cross {fix} {crossing}\" -\u003e [CFIYER/A90] (evidence 11.09)",
+    "[local-stt]   [11,20) \"depart {fix} [heading] {heading}\" -\u003e [DFIYER/H185] (evidence 12.99)",
+    "[local-stt] callsign UAL709 [0,4): evidence 11.85 (name 1.00, ident 1.00), instructions 23.03 [DFIYER CFIYER/A90 DFIYER/H185]",
+    "[local-stt] === DecodeTranscript END: \"UAL709 DFIYER CFIYER/A90 DFIYER/H185\" (time=27.6771ms) ==="
+  ],
+  "report": "2026-11-29/001817.947-156"
+}

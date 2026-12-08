@@ -1,0 +1,139 @@
+{
+  "time": "2026-11-20T21:23:56.791460659Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "NPPXDIRFAQ3BKG737HBVCTGS55",
+  "transcript": "Breakbird thirty nine forty five contact buffalo tower good day",
+  "retry_transcript": "BRICARD33945 contact Buffalo Tower good day",
+  "whisper_duration_ms": 120.01,
+  "audio_duration_ms": 3528,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "Allegiant eight 66": {
+      "Callsign": "AAY866",
+      "AircraftType": "A320",
+      "Fixes": {
+        "JAMESTOWN": "JHW",
+        "Niagara Falls": "KIAG"
+      },
+      "SID": "BUF8",
+      "Route": [
+        "JHW",
+        "RICCS",
+        "PERKS",
+        "PERRI",
+        "OAKLE",
+        "ASBUR",
+        "DANCO",
+        "SLOJO",
+        "EMCET",
+        "GRONK",
+        "RIELE",
+        "PUPYY",
+        "KYYUU",
+        "KPGD"
+      ],
+      "Altitude": 1336,
+      "Heading": 128,
+      "Speed": 169,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "Brickyard 22 41": {
+      "Callsign": "RPA2241",
+      "LastAddressed": true,
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Buffalo Niagara": "KBUF",
+        "PHILIPSBURG": "PSB",
+        "Vairs": "VAIRS"
+      },
+      "SID": "BUF8",
+      "Route": [
+        "VAIRS",
+        "PSB",
+        "KDCA"
+      ],
+      "Altitude": 2243,
+      "Heading": 55,
+      "Speed": 186,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "Southwest eight 95": {
+      "Callsign": "SWA895",
+      "AircraftType": "B737",
+      "Fixes": {
+        "BUFFALO": "BUF",
+        "Buffalo Niagara": "KBUF",
+        "Plaza": "PLAZZ",
+        "Zobso": "ZOBSO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 5": "I5",
+        "RNAV Y Runway 5": "Y5",
+        "RNAV Z Runway 5": "Z5"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway five": "5",
+        "visual five": "5",
+        "visual runway five": "5"
+      },
+      "ApproachFixes": {
+        "I5": {
+          "Plaza": "PLAZZ",
+          "Zobso": "ZOBSO"
+        },
+        "Y5": {
+          "Hirin": "HIRIN",
+          "Laneck": "LANEC",
+          "Langs": "LANGS",
+          "Ritee": "RITEE",
+          "Vicu": "VICCU",
+          "Wabus": "WABUS"
+        },
+        "Z5": {
+          "Ebbed": "EBBED",
+          "Glute": "GLUTE",
+          "Goals": "GOALS",
+          "Jaxon": "JAXYN",
+          "Lake Erie": "LKERI",
+          "Oncet": "ONCET",
+          "Roswell": "ROZWL",
+          "Snopo": "SNOPO",
+          "Wabus": "WABUS",
+          "Zurus": "ZURUS",
+          "form": "FORMN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 5",
+      "Route": [
+        "BUF",
+        "KBUF"
+      ],
+      "Altitude": 6646,
+      "Heading": 320,
+      "Speed": 273,
+      "AssignedHeading": 320,
+      "State": "arrival",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "LAHSORunways": [
+        "14",
+        "32"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Brickyard Thirty Nine Forty Five contact Buffalo tower good day\"",
+    "[local-stt] tokens: [brickyard thirty nine forty five contact buffalo tower good day]",
+    "[local-stt] === DecodeTranscript END: \"\" (time=501.1µs) ==="
+  ],
+  "report": "2026-11-20/212356.791-825"
+}

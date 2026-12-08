@@ -1,0 +1,181 @@
+{
+  "time": "2026-11-28T23:50:14.068496686Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "RQ3UX5TSOPS2WL6I77N52XTRWM",
+  "transcript": "american eight seven eight seven expect the visual approach runway three six and cross pat at one zero thousand",
+  "retry_transcript": "american eight seven eight seven expect the visual approach runway three six and cross kat at one zero thousand",
+  "whisper_duration_ms": 453.946,
+  "audio_duration_ms": 9800,
+  "processor": "GPU: NVIDIA GeForce RTX 4060 Ti (7939MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL877",
+  "command": "EVA36 CCAATT/A100",
+  "stt_aircraft": {
+    "American eight 77": {
+      "Callsign": "AAL877",
+      "LastAddressed": true,
+      "AircraftType": "A319",
+      "Fixes": {
+        "Cat": "CAATT",
+        "Charlotte Douglas": "KCLT",
+        "Chesley": "CHSLY",
+        "Epaye": "EPAYE",
+        "Hekam": "HEKAM",
+        "Hey-you": "HAYOU",
+        "Jamgo": "JAMGO",
+        "Jenda": "JENDA",
+        "Lancer": "LANSR",
+        "Nugget": "NUGGT",
+        "Pool": "PPOOL",
+        "Sikdu": "CIKDU",
+        "Slip Oh": "SLPOH",
+        "Willish": "WLLSH",
+        "Wise": "WHIZE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "ILS Runway 36": "I36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual approach runway three six": "36",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Canuck": "CUNUK",
+          "Defox": "DEFOX",
+          "Lonia": "LONIA",
+          "Nelson": "NLSON",
+          "Nuxey": "NUXXY",
+          "Welet": "WELET"
+        },
+        "I1R": {
+          "Denny": "DENNE",
+          "Glassy": "GLASI",
+          "Hunex": "HUNEX",
+          "Krisel": "KRISL",
+          "Marjo": "MARJO",
+          "Nivse": "NIVSE",
+          "Solomon": "SOLMN"
+        },
+        "I36": {
+          "Hekam": "HEKAM",
+          "Hey-you": "HAYOU",
+          "Jenda": "JENDA",
+          "Lancer": "LANSR",
+          "Nugget": "NUGGT",
+          "Pool": "PPOOL",
+          "Sikdu": "CIKDU"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36",
+      "DepartureAirport": "KORF",
+      "STAR": "CHSLY9",
+      "Route": [
+        "WLLSH",
+        "CHSLY",
+        "SLPOH",
+        "JAMGO",
+        "WHIZE",
+        "CAATT",
+        "EPAYE",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WLLSH",
+          "Location": "N035.53.21.388,W080.12.09.629"
+        },
+        {
+          "Fix": "CHSLY",
+          "Location": "N035.49.56.163,W080.25.09.411"
+        },
+        {
+          "Fix": "SLPOH",
+          "Location": "N035.41.23.610,W080.31.55.164"
+        },
+        {
+          "Fix": "JAMGO",
+          "Location": "N035.32.34.838,W080.38.36.220"
+        },
+        {
+          "Fix": "WHIZE",
+          "Location": "N035.25.26.550,W080.43.55.482"
+        },
+        {
+          "Fix": "CAATT",
+          "Location": "N035.16.56.001,W080.50.14.483"
+        },
+        {
+          "Fix": "EPAYE",
+          "Location": "N035.04.56.534,W080.49.14.415"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NUGGT",
+            "Location": "N034.49.00.394,W080.54.04.647",
+            "IAF": true
+          },
+          {
+            "Fix": "PPOOL",
+            "Location": "N034.52.28.420,W080.54.22.362"
+          },
+          {
+            "Fix": "HEKAM",
+            "Location": "N034.55.37.550,W080.54.38.485"
+          },
+          {
+            "Fix": "JENDA",
+            "Location": "N034.58.46.666,W080.54.54.635"
+          },
+          {
+            "Fix": "LANSR",
+            "Location": "N035.01.55.782,W080.55.10.757",
+            "IF": true
+          },
+          {
+            "Fix": "CIKDU",
+            "Location": "N035.05.04.884,W080.55.26.934"
+          },
+          {
+            "Fix": "HAYOU",
+            "Location": "N035.06.39.449,W080.55.35.037",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.55.20.700,W080.01.00.205",
+      "Altitude": 22000,
+      "Heading": 270,
+      "Speed": 359,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American Eight Seventy Seven expect the visual approach runway three six and cross cat at one zero thousand\"",
+    "[local-stt] tokens: [american eight seventy seven expect the visual approach runway three six and cross cat at one zero thousand]",
+    "[local-stt]   [4,12) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA36] (evidence 18.15)",
+    "[local-stt]   [12,18) \"cross {fix} {crossing}\" -\u003e [CCAATT/A100] (evidence 13.95)",
+    "[local-stt] callsign AAL877 [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 28.10 [EVA36 CCAATT/A100]",
+    "[local-stt] === DecodeTranscript END: \"AAL877 EVA36 CCAATT/A100\" (time=16.1051ms) ==="
+  ],
+  "report": "2026-11-28/235014.068-14"
+}

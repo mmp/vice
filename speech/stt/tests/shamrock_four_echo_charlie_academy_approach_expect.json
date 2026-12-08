@@ -1,0 +1,77 @@
+{
+  "time": "2026-11-26T21:53:48.650675522Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "QDPJNCA5NDQLYXSYGBXONYV2YG",
+  "transcript": "shamrock four echo charlie academy approach expect vectors to the ias runway two eight right approach reduce speed two two five zero then descend maintain seven thousand",
+  "retry_transcript": "shamrock four echo charlie academy approach expect vectors to the ias runway two eight right approach reduce speed two two five zero then descend maintain seven thousand",
+  "whisper_duration_ms": 37161.849,
+  "audio_duration_ms": 7624,
+  "processor": "CPU: windows/amd64 (16 cores)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EIN4EC",
+  "command": "EI8R S250 TA70",
+  "stt_aircraft": {
+    "Shamrock four echo charlie": {
+      "Callsign": "EIN4EC",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Academy": "KAAC",
+        "Adcock": "ADCOK",
+        "Barts": "BARTS",
+        "Gray": "GRAYY",
+        "Rusty": "RUSTY",
+        "TULSA": "TUL",
+        "Woody": "WOODY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 28R": "I8R",
+        "RNAV Runway 28R": "R8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight right": "28R",
+        "visual runway two eight right": "28R",
+        "visual two eight right": "28R"
+      },
+      "ApproachFixes": {
+        "I8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        },
+        "R8R": {
+          "Adcock": "ADCOK",
+          "Gray": "GRAYY",
+          "Rusty": "RUSTY",
+          "Woody": "WOODY"
+        }
+      },
+      "AssignedApproach": "ILS Runway 28R",
+      "Route": [
+        "BARTS",
+        "TUL",
+        "KAAC"
+      ],
+      "Altitude": 10000,
+      "Heading": 151,
+      "Speed": 264,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Shamrock four echo charlie, academy approach expect vectors to the ils for maintain rate approach for speed two two five zero then set maintain seven thousand\"",
+    "[local-stt] tokens: [shamrock four echo charlie academy approach expect vectors to the ils for maintain rate approach for speed two two five zero then set maintain seven thousand]",
+    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [6,15) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI8R] (evidence 18.66)",
+    "[local-stt]   [16,21) \"speed [to] {speed_steps}\" -\u003e [S250] (evidence 9.35)",
+    "[local-stt]   [21,22) \"then|than\" -\u003e [] (evidence 2.05)",
+    "[local-stt]   [23,26) \"maintain [at] {altitude}\" -\u003e [TA70] (evidence 10.75)",
+    "[local-stt] callsign EIN4EC [0,4): evidence 11.35 (name 1.00, ident 1.00), instructions 35.91 [EI8R S250 TA70]",
+    "[local-stt] === DecodeTranscript END: \"EIN4EC EI8R S250 TA70\" (time=70.2353ms) ==="
+  ],
+  "report": "2026-11-26/215348.650-35"
+}

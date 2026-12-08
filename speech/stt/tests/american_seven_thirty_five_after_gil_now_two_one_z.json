@@ -1,0 +1,842 @@
+{
+  "time": "2026-11-29T00:07:52.389610538Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "RQ3UX5TSOPS2WL6I77N52XTRWM",
+  "transcript": "american seven thirty five after gil now two one zero knots",
+  "retry_transcript": "american seven thirty five after gil now two one zero knots",
+  "whisper_duration_ms": 412.758,
+  "audio_duration_ms": 6088,
+  "processor": "GPU: NVIDIA GeForce RTX 4060 Ti (7939MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL735",
+  "command": "AJELNO/S210",
+  "stt_aircraft": {
+    "American 56": {
+      "Callsign": "AAL56",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Cat": "CAATT",
+        "Charlotte Douglas": "KCLT",
+        "Chesley": "CHSLY",
+        "Epaye": "EPAYE",
+        "Hekam": "HEKAM",
+        "Hey-you": "HAYOU",
+        "Jamgo": "JAMGO",
+        "Jenda": "JENDA",
+        "Lancer": "LANSR",
+        "Nugget": "NUGGT",
+        "Pool": "PPOOL",
+        "Sikdu": "CIKDU",
+        "Slip Oh": "SLPOH",
+        "Willish": "WLLSH",
+        "Wise": "WHIZE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "ILS Runway 36": "I36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual approach runway three six": "36",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Canuck": "CUNUK",
+          "Defox": "DEFOX",
+          "Lonia": "LONIA",
+          "Nelson": "NLSON",
+          "Nuxey": "NUXXY",
+          "Welet": "WELET"
+        },
+        "I1R": {
+          "Denny": "DENNE",
+          "Glassy": "GLASI",
+          "Hunex": "HUNEX",
+          "Krisel": "KRISL",
+          "Marjo": "MARJO",
+          "Nivse": "NIVSE",
+          "Solomon": "SOLMN"
+        },
+        "I36": {
+          "Hekam": "HEKAM",
+          "Hey-you": "HAYOU",
+          "Jenda": "JENDA",
+          "Lancer": "LANSR",
+          "Nugget": "NUGGT",
+          "Pool": "PPOOL",
+          "Sikdu": "CIKDU"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 36",
+      "DepartureAirport": "KSYR",
+      "STAR": "CHSLY9",
+      "Route": [
+        "WLLSH",
+        "CHSLY",
+        "SLPOH",
+        "JAMGO",
+        "WHIZE",
+        "CAATT",
+        "EPAYE",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WLLSH",
+          "Location": "N035.53.21.388,W080.12.09.629"
+        },
+        {
+          "Fix": "CHSLY",
+          "Location": "N035.49.56.163,W080.25.09.411"
+        },
+        {
+          "Fix": "SLPOH",
+          "Location": "N035.41.23.610,W080.31.55.164"
+        },
+        {
+          "Fix": "JAMGO",
+          "Location": "N035.32.34.838,W080.38.36.220"
+        },
+        {
+          "Fix": "WHIZE",
+          "Location": "N035.25.26.550,W080.43.55.482"
+        },
+        {
+          "Fix": "CAATT",
+          "Location": "N035.16.56.001,W080.50.14.483"
+        },
+        {
+          "Fix": "EPAYE",
+          "Location": "N035.04.56.534,W080.49.14.415"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NUGGT",
+            "Location": "N034.49.00.394,W080.54.04.647",
+            "IAF": true
+          },
+          {
+            "Fix": "PPOOL",
+            "Location": "N034.52.28.420,W080.54.22.362"
+          },
+          {
+            "Fix": "HEKAM",
+            "Location": "N034.55.37.550,W080.54.38.485"
+          },
+          {
+            "Fix": "JENDA",
+            "Location": "N034.58.46.666,W080.54.54.635"
+          },
+          {
+            "Fix": "LANSR",
+            "Location": "N035.01.55.782,W080.55.10.757",
+            "IF": true
+          },
+          {
+            "Fix": "CIKDU",
+            "Location": "N035.05.04.884,W080.55.26.934"
+          },
+          {
+            "Fix": "HAYOU",
+            "Location": "N035.06.39.449,W080.55.35.037",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.55.54.153,W079.57.53.629",
+      "Altitude": 22000,
+      "Heading": 270,
+      "Speed": 358,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H"
+    },
+    "American 96 75": {
+      "Callsign": "AAL9675",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Charlotte Douglas": "KCLT",
+        "Fibber": "FIBBR",
+        "Gatee": "GATEE",
+        "Hekam": "HEKAM",
+        "Hey-you": "HAYOU",
+        "Jenda": "JENDA",
+        "Lancer": "LANSR",
+        "Nugget": "NUGGT",
+        "Pool": "PPOOL",
+        "Sikdu": "CIKDU",
+        "Stoker": "STOCR",
+        "Terry": "TERIE",
+        "Timer": "TYMER"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "ILS Runway 36": "I36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual approach runway three six": "36",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Canuck": "CUNUK",
+          "Defox": "DEFOX",
+          "Lonia": "LONIA",
+          "Nelson": "NLSON",
+          "Nuxey": "NUXXY",
+          "Welet": "WELET"
+        },
+        "I1R": {
+          "Denny": "DENNE",
+          "Glassy": "GLASI",
+          "Hunex": "HUNEX",
+          "Krisel": "KRISL",
+          "Marjo": "MARJO",
+          "Nivse": "NIVSE",
+          "Solomon": "SOLMN"
+        },
+        "I36": {
+          "Hekam": "HEKAM",
+          "Hey-you": "HAYOU",
+          "Jenda": "JENDA",
+          "Lancer": "LANSR",
+          "Nugget": "NUGGT",
+          "Pool": "PPOOL",
+          "Sikdu": "CIKDU"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36",
+      "DepartureAirport": "KEYW",
+      "STAR": "STOCR7",
+      "Route": [
+        "STOCR",
+        "FIBBR",
+        "TYMER",
+        "TERIE",
+        "GATEE",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "STOCR",
+          "Location": "N034.36.16.158,W080.20.21.459"
+        },
+        {
+          "Fix": "FIBBR",
+          "Location": "N034.41.15.398,W080.25.09.384"
+        },
+        {
+          "Fix": "TYMER",
+          "Location": "N034.48.37.597,W080.32.23.399"
+        },
+        {
+          "Fix": "TERIE",
+          "Location": "N034.53.34.942,W080.37.17.310"
+        },
+        {
+          "Fix": "GATEE",
+          "Location": "N034.52.37.237,W080.42.33.305"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NUGGT",
+            "Location": "N034.49.00.394,W080.54.04.647",
+            "IAF": true
+          },
+          {
+            "Fix": "PPOOL",
+            "Location": "N034.52.28.420,W080.54.22.362"
+          },
+          {
+            "Fix": "HEKAM",
+            "Location": "N034.55.37.550,W080.54.38.485"
+          },
+          {
+            "Fix": "JENDA",
+            "Location": "N034.58.46.666,W080.54.54.635"
+          },
+          {
+            "Fix": "LANSR",
+            "Location": "N035.01.55.782,W080.55.10.757",
+            "IF": true
+          },
+          {
+            "Fix": "CIKDU",
+            "Location": "N035.05.04.884,W080.55.26.934"
+          },
+          {
+            "Fix": "HAYOU",
+            "Location": "N035.06.39.449,W080.55.35.037",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N034.33.20.212,W080.18.36.705",
+      "Altitude": 15788,
+      "Heading": 340,
+      "Speed": 330,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H"
+    },
+    "American seven 35": {
+      "Callsign": "AAL735",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Adown": "ADOWN",
+        "Canuck": "CUNUK",
+        "Cedox": "CEDOX",
+        "Charlotte Douglas": "KCLT",
+        "Defox": "DEFOX",
+        "Inwal": "INWAL",
+        "Jelno": "JELNO",
+        "Lonia": "LONIA",
+        "Nelson": "NLSON",
+        "Nuxey": "NUXXY",
+        "Vall": "VALLL",
+        "Welet": "WELET"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "ILS Runway 36": "I36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual approach runway three six": "36",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Canuck": "CUNUK",
+          "Defox": "DEFOX",
+          "Lonia": "LONIA",
+          "Nelson": "NLSON",
+          "Nuxey": "NUXXY",
+          "Welet": "WELET"
+        },
+        "I1R": {
+          "Denny": "DENNE",
+          "Glassy": "GLASI",
+          "Hunex": "HUNEX",
+          "Krisel": "KRISL",
+          "Marjo": "MARJO",
+          "Nivse": "NIVSE",
+          "Solomon": "SOLMN"
+        },
+        "I36": {
+          "Hekam": "HEKAM",
+          "Hey-you": "HAYOU",
+          "Jenda": "JENDA",
+          "Lancer": "LANSR",
+          "Nugget": "NUGGT",
+          "Pool": "PPOOL",
+          "Sikdu": "CIKDU"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 1L",
+      "DepartureAirport": "KDFW",
+      "STAR": "FILPZ7",
+      "Route": [
+        "ADOWN",
+        "INWAL",
+        "JELNO",
+        "CEDOX",
+        "VALLL",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ADOWN",
+          "Location": "N035.26.17.142,W081.40.55.856"
+        },
+        {
+          "Fix": "INWAL",
+          "Location": "N035.22.58.839,W081.29.14.324"
+        },
+        {
+          "Fix": "JELNO",
+          "Location": "N035.18.31.953,W081.13.35.927"
+        },
+        {
+          "Fix": "CEDOX",
+          "Location": "N035.15.53.640,W081.04.22.188"
+        },
+        {
+          "Fix": "VALLL",
+          "Location": "N035.03.54.393,W081.03.18.413"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "WELET",
+            "Location": "N034.52.31.016,W080.56.14.533",
+            "IAF": true
+          },
+          {
+            "Fix": "NUXXY",
+            "Location": "N034.55.40.145,W080.56.30.737"
+          },
+          {
+            "Fix": "LONIA",
+            "Location": "N034.58.49.248,W080.56.46.970"
+          },
+          {
+            "Fix": "CUNUK",
+            "Location": "N035.01.58.363,W080.57.03.175",
+            "IF": true
+          },
+          {
+            "Fix": "DEFOX",
+            "Location": "N035.05.07.466,W080.57.19.407"
+          },
+          {
+            "Fix": "NLSON",
+            "Location": "N035.06.42.030,W080.57.27.537",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.30.19.184,W081.52.02.973",
+      "Altitude": 18983,
+      "Heading": 121,
+      "Speed": 397,
+      "State": "arrival",
+      "ControllerFrequency": "1U",
+      "TrackingController": "1U"
+    },
+    "Delta seven 69": {
+      "Callsign": "DAL769",
+      "AircraftType": "B712",
+      "Fixes": {
+        "Canuck": "CUNUK",
+        "Cedox": "CEDOX",
+        "Charlotte Douglas": "KCLT",
+        "Defox": "DEFOX",
+        "Lonia": "LONIA",
+        "Nelson": "NLSON",
+        "Nuxey": "NUXXY",
+        "Vall": "VALLL",
+        "Welet": "WELET"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "ILS Runway 36": "I36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual approach runway three six": "36",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Canuck": "CUNUK",
+          "Defox": "DEFOX",
+          "Lonia": "LONIA",
+          "Nelson": "NLSON",
+          "Nuxey": "NUXXY",
+          "Welet": "WELET"
+        },
+        "I1R": {
+          "Denny": "DENNE",
+          "Glassy": "GLASI",
+          "Hunex": "HUNEX",
+          "Krisel": "KRISL",
+          "Marjo": "MARJO",
+          "Nivse": "NIVSE",
+          "Solomon": "SOLMN"
+        },
+        "I36": {
+          "Hekam": "HEKAM",
+          "Hey-you": "HAYOU",
+          "Jenda": "JENDA",
+          "Lancer": "LANSR",
+          "Nugget": "NUGGT",
+          "Pool": "PPOOL",
+          "Sikdu": "CIKDU"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 1L",
+      "DepartureAirport": "KMSP",
+      "STAR": "PARQR7",
+      "Route": [
+        "CEDOX",
+        "VALLL",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CEDOX",
+          "Location": "N035.15.53.640,W081.04.22.188"
+        },
+        {
+          "Fix": "VALLL",
+          "Location": "N035.03.54.393,W081.03.18.413"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "WELET",
+            "Location": "N034.52.31.016,W080.56.14.533",
+            "IAF": true
+          },
+          {
+            "Fix": "NUXXY",
+            "Location": "N034.55.40.145,W080.56.30.737"
+          },
+          {
+            "Fix": "LONIA",
+            "Location": "N034.58.49.248,W080.56.46.970"
+          },
+          {
+            "Fix": "CUNUK",
+            "Location": "N035.01.58.363,W080.57.03.175",
+            "IF": true
+          },
+          {
+            "Fix": "DEFOX",
+            "Location": "N035.05.07.466,W080.57.19.407"
+          },
+          {
+            "Fix": "NLSON",
+            "Location": "N035.06.42.030,W080.57.27.537",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.22.29.986,W081.04.56.548",
+      "Altitude": 11160,
+      "Heading": 186,
+      "Speed": 264,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1U",
+      "TrackingController": "1U"
+    },
+    "Frontier Flight one 66": {
+      "Callsign": "FFT166",
+      "LastAddressed": true,
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Cat": "CAATT",
+        "Charlotte Douglas": "KCLT",
+        "Epaye": "EPAYE",
+        "Hekam": "HEKAM",
+        "Hey-you": "HAYOU",
+        "Jamgo": "JAMGO",
+        "Jenda": "JENDA",
+        "Lancer": "LANSR",
+        "Nugget": "NUGGT",
+        "Pool": "PPOOL",
+        "Sikdu": "CIKDU",
+        "Wise": "WHIZE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "ILS Runway 36": "I36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual approach runway three six": "36",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Canuck": "CUNUK",
+          "Defox": "DEFOX",
+          "Lonia": "LONIA",
+          "Nelson": "NLSON",
+          "Nuxey": "NUXXY",
+          "Welet": "WELET"
+        },
+        "I1R": {
+          "Denny": "DENNE",
+          "Glassy": "GLASI",
+          "Hunex": "HUNEX",
+          "Krisel": "KRISL",
+          "Marjo": "MARJO",
+          "Nivse": "NIVSE",
+          "Solomon": "SOLMN"
+        },
+        "I36": {
+          "Hekam": "HEKAM",
+          "Hey-you": "HAYOU",
+          "Jenda": "JENDA",
+          "Lancer": "LANSR",
+          "Nugget": "NUGGT",
+          "Pool": "PPOOL",
+          "Sikdu": "CIKDU"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 36",
+      "DepartureAirport": "KBOS",
+      "STAR": "CHSLY9",
+      "Route": [
+        "JAMGO",
+        "WHIZE",
+        "CAATT",
+        "EPAYE",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JAMGO",
+          "Location": "N035.32.34.838,W080.38.36.220"
+        },
+        {
+          "Fix": "WHIZE",
+          "Location": "N035.25.26.550,W080.43.55.482"
+        },
+        {
+          "Fix": "CAATT",
+          "Location": "N035.16.56.001,W080.50.14.483"
+        },
+        {
+          "Fix": "EPAYE",
+          "Location": "N035.04.56.534,W080.49.14.415"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "NUGGT",
+            "Location": "N034.49.00.394,W080.54.04.647",
+            "IAF": true
+          },
+          {
+            "Fix": "PPOOL",
+            "Location": "N034.52.28.420,W080.54.22.362"
+          },
+          {
+            "Fix": "HEKAM",
+            "Location": "N034.55.37.550,W080.54.38.485"
+          },
+          {
+            "Fix": "JENDA",
+            "Location": "N034.58.46.666,W080.54.54.635"
+          },
+          {
+            "Fix": "LANSR",
+            "Location": "N035.01.55.782,W080.55.10.757",
+            "IF": true
+          },
+          {
+            "Fix": "CIKDU",
+            "Location": "N035.05.04.884,W080.55.26.934"
+          },
+          {
+            "Fix": "HAYOU",
+            "Location": "N035.06.39.449,W080.55.35.037",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N035.34.59.707,W080.36.46.439",
+      "Altitude": 13749,
+      "Heading": 224,
+      "Speed": 286,
+      "AssignedSpeed": 210,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H"
+    },
+    "Piedmont 75 98": {
+      "Callsign": "PDT7598",
+      "AircraftType": "E145",
+      "Fixes": {
+        "Augusta Regional At Bush": "KAGS",
+        "Canuck": "CUNUK",
+        "Charlotte Douglas": "KCLT",
+        "Defox": "DEFOX",
+        "Dub": "DUBBB",
+        "Jones": "JONZE",
+        "Lonia": "LONIA",
+        "Nelson": "NLSON",
+        "Nuxey": "NUXXY",
+        "Shelley": "CHELE",
+        "Welet": "WELET"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1L": "I1L",
+        "ILS Runway 1R": "I1R",
+        "ILS Runway 36": "I36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one left": "1L",
+        "visual approach runway one right": "1R",
+        "visual approach runway three six": "36",
+        "visual one left": "1L",
+        "visual one right": "1R",
+        "visual runway one left": "1L",
+        "visual runway one right": "1R",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I1L": {
+          "Canuck": "CUNUK",
+          "Defox": "DEFOX",
+          "Lonia": "LONIA",
+          "Nelson": "NLSON",
+          "Nuxey": "NUXXY",
+          "Welet": "WELET"
+        },
+        "I1R": {
+          "Denny": "DENNE",
+          "Glassy": "GLASI",
+          "Hunex": "HUNEX",
+          "Krisel": "KRISL",
+          "Marjo": "MARJO",
+          "Nivse": "NIVSE",
+          "Solomon": "SOLMN"
+        },
+        "I36": {
+          "Hekam": "HEKAM",
+          "Hey-you": "HAYOU",
+          "Jenda": "JENDA",
+          "Lancer": "LANSR",
+          "Nugget": "NUGGT",
+          "Pool": "PPOOL",
+          "Sikdu": "CIKDU"
+        }
+      },
+      "AssignedApproach": "ILS Runway 1L",
+      "DepartureAirport": "KAGS",
+      "STAR": "JONZE8",
+      "Route": [
+        "JONZE",
+        "DUBBB",
+        "CHELE",
+        "KCLT"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JONZE",
+          "Location": "N034.45.07.896,W081.30.59.051"
+        },
+        {
+          "Fix": "DUBBB",
+          "Location": "N034.46.43.422,W081.27.18.775"
+        },
+        {
+          "Fix": "CHELE",
+          "Location": "N034.51.22.255,W081.08.37.703"
+        },
+        {
+          "Fix": "KCLT",
+          "Location": "N035.12.47.477,W080.57.04.960"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "WELET",
+            "Location": "N034.52.31.016,W080.56.14.533",
+            "IAF": true
+          },
+          {
+            "Fix": "NUXXY",
+            "Location": "N034.55.40.145,W080.56.30.737"
+          },
+          {
+            "Fix": "LONIA",
+            "Location": "N034.58.49.248,W080.56.46.970"
+          },
+          {
+            "Fix": "CUNUK",
+            "Location": "N035.01.58.363,W080.57.03.175",
+            "IF": true
+          },
+          {
+            "Fix": "DEFOX",
+            "Location": "N035.05.07.466,W080.57.19.407"
+          },
+          {
+            "Fix": "NLSON",
+            "Location": "N035.06.42.030,W080.57.27.537",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N034.32.16.477,W081.55.31.796",
+      "Altitude": 16841,
+      "Heading": 61,
+      "Speed": 362,
+      "State": "arrival",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"American seven 35 after Jelno two one zero knots.\"",
+    "[local-stt] tokens: [american seven 35 after jelno two one zero knots]",
+    "[local-stt]   [3,9) \"after|at {fix} {speed_limit}\" -\u003e [AJELNO/S210] (evidence 14.50)",
+    "[local-stt] callsign AAL735 [0,3): evidence 12.40 (name 1.00, ident 1.00), instructions 12.50 [AJELNO/S210]",
+    "[local-stt] === DecodeTranscript END: \"AAL735 AJELNO/S210\" (time=8.2135ms) ==="
+  ],
+  "report": "2026-11-29/000752.389-127"
+}

@@ -1,0 +1,1153 @@
+{
+  "time": "2026-12-04T19:50:45.760223176Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "UHP24H4LG2UXWG74N3ZZSFQVZW",
+  "transcript": "whiskey fifty two forty four maintain one seven zero knots until jfy at jfy contact tower",
+  "whisper_duration_ms": 247.6,
+  "audio_duration_ms": 5608,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 SUPER (11997MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "JIA5244",
+  "command": "S170/UJIFFY AJIFFY/TO",
+  "stt_aircraft": {
+    "Abex five zero two heavy": {
+      "Callsign": "ABX502",
+      "AircraftType": "B763",
+      "Fixes": {
+        "Bossy": "BOSSI",
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Jiffy": "JIFFY",
+        "Penny": "PENNY",
+        "Yeah but": "YAHBT",
+        "Zing": "ZINGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17C",
+      "DepartureAirport": "KCVG",
+      "STAR": "SEEVR4",
+      "Route": [
+        "YAHBT",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "YAHBT",
+          "Location": "N033.16.27.478,W096.50.24.975"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSI",
+            "Location": "N033.11.54.907,W097.01.28.000",
+            "IF": true
+          },
+          {
+            "Fix": "PENNY",
+            "Location": "N033.08.45.544,W097.01.29.044"
+          },
+          {
+            "Fix": "ZINGG",
+            "Location": "N033.02.27.422,W097.01.31.076"
+          },
+          {
+            "Fix": "JIFFY",
+            "Location": "N033.00.13.705,W097.01.31.790",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.17.03.348,W096.37.24.699",
+      "Altitude": 9035,
+      "Heading": 266,
+      "Speed": 245,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "American 14 10": {
+      "Callsign": "AAL1410",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bossy": "BOSSI",
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Jiffy": "JIFFY",
+        "Penny": "PENNY",
+        "Zing": "ZINGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17C",
+      "DepartureAirport": "KSTL",
+      "STAR": "SEEVR4",
+      "Route": [
+        "BOSSI",
+        "PENNY",
+        "ZINGG",
+        "JIFFY",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BOSSI",
+          "Location": "N033.11.54.907,W097.01.28.000"
+        },
+        {
+          "Fix": "PENNY",
+          "Location": "N033.08.45.544,W097.01.29.044"
+        },
+        {
+          "Fix": "ZINGG",
+          "Location": "N033.02.27.422,W097.01.31.076"
+        },
+        {
+          "Fix": "JIFFY",
+          "Location": "N033.00.13.705,W097.01.31.790"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSI",
+            "Location": "N033.11.54.907,W097.01.28.000",
+            "IF": true
+          },
+          {
+            "Fix": "PENNY",
+            "Location": "N033.08.45.544,W097.01.29.044"
+          },
+          {
+            "Fix": "ZINGG",
+            "Location": "N033.02.27.422,W097.01.31.076"
+          },
+          {
+            "Fix": "JIFFY",
+            "Location": "N033.00.13.705,W097.01.31.790",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.13.32.329,W097.01.29.346",
+      "Altitude": 6000,
+      "Heading": 183,
+      "Speed": 179,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "American 22 74": {
+      "Callsign": "AAL2274",
+      "AircraftType": "B738",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Jiffy": "JIFFY",
+        "Penny": "PENNY",
+        "Zing": "ZINGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17C",
+      "DepartureAirport": "KORF",
+      "STAR": "BEREE3",
+      "Route": [
+        "PENNY",
+        "ZINGG",
+        "JIFFY",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "PENNY",
+          "Location": "N033.08.45.544,W097.01.29.044"
+        },
+        {
+          "Fix": "ZINGG",
+          "Location": "N033.02.27.422,W097.01.31.076"
+        },
+        {
+          "Fix": "JIFFY",
+          "Location": "N033.00.13.705,W097.01.31.790"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSI",
+            "Location": "N033.11.54.907,W097.01.28.000",
+            "IF": true
+          },
+          {
+            "Fix": "PENNY",
+            "Location": "N033.08.45.544,W097.01.29.044"
+          },
+          {
+            "Fix": "ZINGG",
+            "Location": "N033.02.27.422,W097.01.31.076"
+          },
+          {
+            "Fix": "JIFFY",
+            "Location": "N033.00.13.705,W097.01.31.790",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.10.21.015,W097.01.28.604",
+      "Altitude": 5000,
+      "Heading": 179,
+      "Speed": 173,
+      "AssignedSpeed": 170,
+      "State": "cleared approach",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "American 23 89": {
+      "Callsign": "AAL2389",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Bossy": "BOSSI",
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Jiffy": "JIFFY",
+        "Penny": "PENNY",
+        "Yeah but": "YAHBT",
+        "Zing": "ZINGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17C",
+      "DepartureAirport": "KSYR",
+      "STAR": "SEEVR4",
+      "Route": [
+        "YAHBT",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "YAHBT",
+          "Location": "N033.16.27.478,W096.50.24.975"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSI",
+            "Location": "N033.11.54.907,W097.01.28.000",
+            "IF": true
+          },
+          {
+            "Fix": "PENNY",
+            "Location": "N033.08.45.544,W097.01.29.044"
+          },
+          {
+            "Fix": "ZINGG",
+            "Location": "N033.02.27.422,W097.01.31.076"
+          },
+          {
+            "Fix": "JIFFY",
+            "Location": "N033.00.13.705,W097.01.31.790",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.16.45.455,W096.44.01.690",
+      "Altitude": 7364,
+      "Heading": 264,
+      "Speed": 183,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "American 24 zero five": {
+      "Callsign": "AAL2405",
+      "LastAddressed": true,
+      "LastHeard": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bossy": "BOSSI",
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Jiffy": "JIFFY",
+        "Penny": "PENNY",
+        "Yeah but": "YAHBT",
+        "Zing": "ZINGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17C",
+      "DepartureAirport": "KBUF",
+      "STAR": "SEEVR4",
+      "Route": [
+        "YAHBT",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "YAHBT",
+          "Location": "N033.16.27.478,W096.50.24.975"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSI",
+            "Location": "N033.11.54.907,W097.01.28.000",
+            "IF": true
+          },
+          {
+            "Fix": "PENNY",
+            "Location": "N033.08.45.544,W097.01.29.044"
+          },
+          {
+            "Fix": "ZINGG",
+            "Location": "N033.02.27.422,W097.01.31.076"
+          },
+          {
+            "Fix": "JIFFY",
+            "Location": "N033.00.13.705,W097.01.31.790",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.18.35.538,W097.00.39.385",
+      "Altitude": 6000,
+      "Heading": 233,
+      "Speed": 188,
+      "AssignedHeading": 200,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "American six 34": {
+      "Callsign": "AAL634",
+      "AircraftType": "A321",
+      "Fixes": {
+        "Bossy": "BOSSI",
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Jiffy": "JIFFY",
+        "Penny": "PENNY",
+        "Yeah but": "YAHBT",
+        "Zing": "ZINGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17C",
+      "DepartureAirport": "KDCA",
+      "STAR": "SEEVR4",
+      "Route": [
+        "YAHBT",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "YAHBT",
+          "Location": "N033.16.27.478,W096.50.24.975"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSI",
+            "Location": "N033.11.54.907,W097.01.28.000",
+            "IF": true
+          },
+          {
+            "Fix": "PENNY",
+            "Location": "N033.08.45.544,W097.01.29.044"
+          },
+          {
+            "Fix": "ZINGG",
+            "Location": "N033.02.27.422,W097.01.31.076"
+          },
+          {
+            "Fix": "JIFFY",
+            "Location": "N033.00.13.705,W097.01.31.790",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.18.15.199,W096.50.18.548",
+      "Altitude": 6000,
+      "Heading": 270,
+      "Speed": 190,
+      "AssignedHeading": 270,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "Blue Streak 52 44": {
+      "Callsign": "JIA5244",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Jiffy": "JIFFY",
+        "Zing": "ZINGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17C",
+      "DepartureAirport": "KEVV",
+      "STAR": "SEEVR4",
+      "Route": [
+        "ZINGG",
+        "JIFFY",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ZINGG",
+          "Location": "N033.02.27.422,W097.01.31.076"
+        },
+        {
+          "Fix": "JIFFY",
+          "Location": "N033.00.13.705,W097.01.31.790"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSI",
+            "Location": "N033.11.54.907,W097.01.28.000",
+            "IF": true
+          },
+          {
+            "Fix": "PENNY",
+            "Location": "N033.08.45.544,W097.01.29.044"
+          },
+          {
+            "Fix": "ZINGG",
+            "Location": "N033.02.27.422,W097.01.31.076"
+          },
+          {
+            "Fix": "JIFFY",
+            "Location": "N033.00.13.705,W097.01.31.790",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.06.41.234,W097.01.29.785",
+      "Altitude": 4344,
+      "Heading": 178,
+      "Speed": 162,
+      "AssignedSpeed": 160,
+      "State": "cleared approach",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "Blue Streak 53 55": {
+      "Callsign": "JIA5355",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Headman": "HEDMN",
+        "Ickle": "ICKEL",
+        "Legree": "LEGRE",
+        "Nettie": "NETEE",
+        "Whoot": "WHOOT",
+        "Yohan": "YOHAN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 18R",
+      "DepartureAirport": "KAGS",
+      "STAR": "BEREE3",
+      "Route": [
+        "WHOOT",
+        "HEDMN",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WHOOT",
+          "Location": "N032.59.28.016,W096.54.49.416"
+        },
+        {
+          "Fix": "HEDMN",
+          "Location": "N033.11.45.899,W096.54.44.664"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ICKEL",
+            "Location": "N033.11.55.292,W097.03.11.436",
+            "IF": true
+          },
+          {
+            "Fix": "YOHAN",
+            "Location": "N033.08.45.942,W097.03.12.425"
+          },
+          {
+            "Fix": "LEGRE",
+            "Location": "N033.02.27.807,W097.03.14.403"
+          },
+          {
+            "Fix": "NETEE",
+            "Location": "N033.00.24.403,W097.03.15.007",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N032.51.46.494,W096.56.11.374",
+      "Altitude": 12000,
+      "Heading": 310,
+      "Speed": 226,
+      "AssignedHeading": 310,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1J",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "Delta eight 39": {
+      "Callsign": "DAL839",
+      "AircraftType": "A321",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Headman": "HEDMN",
+        "Ickle": "ICKEL",
+        "Legree": "LEGRE",
+        "Nettie": "NETEE",
+        "Yohan": "YOHAN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 18R",
+      "DepartureAirport": "KATL",
+      "STAR": "BEREE3",
+      "Route": [
+        "HEDMN",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HEDMN",
+          "Location": "N033.11.45.899,W096.54.44.664"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ICKEL",
+            "Location": "N033.11.55.292,W097.03.11.436",
+            "IF": true
+          },
+          {
+            "Fix": "YOHAN",
+            "Location": "N033.08.45.942,W097.03.12.425"
+          },
+          {
+            "Fix": "LEGRE",
+            "Location": "N033.02.27.807,W097.03.14.403"
+          },
+          {
+            "Fix": "NETEE",
+            "Location": "N033.00.24.403,W097.03.15.007",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.03.49.627,W096.54.47.164",
+      "Altitude": 7000,
+      "Heading": 348,
+      "Speed": 190,
+      "AssignedSpeed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "Envoy 33 70": {
+      "Callsign": "ENY3370",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Bossy": "BOSSI",
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Jiffy": "JIFFY",
+        "Penny": "PENNY",
+        "Yeah but": "YAHBT",
+        "Zing": "ZINGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17C",
+      "DepartureAirport": "KBMI",
+      "STAR": "SEEVR4",
+      "Route": [
+        "YAHBT",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "YAHBT",
+          "Location": "N033.16.27.478,W096.50.24.975"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSI",
+            "Location": "N033.11.54.907,W097.01.28.000",
+            "IF": true
+          },
+          {
+            "Fix": "PENNY",
+            "Location": "N033.08.45.544,W097.01.29.044"
+          },
+          {
+            "Fix": "ZINGG",
+            "Location": "N033.02.27.422,W097.01.31.076"
+          },
+          {
+            "Fix": "JIFFY",
+            "Location": "N033.00.13.705,W097.01.31.790",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.18.20.500,W096.56.07.419",
+      "Altitude": 6000,
+      "Heading": 271,
+      "Speed": 189,
+      "AssignedHeading": 271,
+      "AssignedSpeed": 190,
+      "State": "arrival",
+      "ControllerFrequency": "1H",
+      "TrackingController": "1H",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "Envoy 42 66": {
+      "Callsign": "ENY4266",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Headman": "HEDMN",
+        "Ickle": "ICKEL",
+        "Legree": "LEGRE",
+        "Nettie": "NETEE",
+        "Yohan": "YOHAN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 18R",
+      "DepartureAirport": "KGNV",
+      "STAR": "BEREE3",
+      "Route": [
+        "HEDMN",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HEDMN",
+          "Location": "N033.11.45.899,W096.54.44.664"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ICKEL",
+            "Location": "N033.11.55.292,W097.03.11.436",
+            "IF": true
+          },
+          {
+            "Fix": "YOHAN",
+            "Location": "N033.08.45.942,W097.03.12.425"
+          },
+          {
+            "Fix": "LEGRE",
+            "Location": "N033.02.27.807,W097.03.14.403"
+          },
+          {
+            "Fix": "NETEE",
+            "Location": "N033.00.24.403,W097.03.15.007",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.09.46.079,W096.54.45.186",
+      "Altitude": 7000,
+      "Heading": 348,
+      "Speed": 190,
+      "AssignedSpeed": 170,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    },
+    "United three 58": {
+      "Callsign": "UAL358",
+      "AircraftType": "B739",
+      "Fixes": {
+        "D F W": "KDFW",
+        "Dallas Fort Worth": "KDFW",
+        "Jiffy": "JIFFY",
+        "Zing": "ZINGG"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 17C": "I7C",
+        "ILS Runway 18R": "I8R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one eight right": "18R",
+        "visual approach runway one seven center": "17C",
+        "visual one eight right": "18R",
+        "visual one seven center": "17C",
+        "visual runway one eight right": "18R",
+        "visual runway one seven center": "17C"
+      },
+      "ApproachFixes": {
+        "I7C": {
+          "Bossy": "BOSSI",
+          "Jiffy": "JIFFY",
+          "Penny": "PENNY",
+          "Zing": "ZINGG"
+        },
+        "I8R": {
+          "Ickle": "ICKEL",
+          "Legree": "LEGRE",
+          "Nettie": "NETEE",
+          "Yohan": "YOHAN"
+        }
+      },
+      "AssignedApproach": "ILS Runway 17C",
+      "DepartureAirport": "KIAH",
+      "STAR": "BEREE3",
+      "Route": [
+        "ZINGG",
+        "JIFFY",
+        "KDFW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ZINGG",
+          "Location": "N033.02.27.422,W097.01.31.076"
+        },
+        {
+          "Fix": "JIFFY",
+          "Location": "N033.00.13.705,W097.01.31.790"
+        },
+        {
+          "Fix": "KDFW",
+          "Location": "N032.53.50.049,W097.02.15.708"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "BOSSI",
+            "Location": "N033.11.54.907,W097.01.28.000",
+            "IF": true
+          },
+          {
+            "Fix": "PENNY",
+            "Location": "N033.08.45.544,W097.01.29.044"
+          },
+          {
+            "Fix": "ZINGG",
+            "Location": "N033.02.27.422,W097.01.31.076"
+          },
+          {
+            "Fix": "JIFFY",
+            "Location": "N033.00.13.705,W097.01.31.790",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N033.02.47.788,W097.01.30.994",
+      "Altitude": 3106,
+      "Heading": 178,
+      "Speed": 180,
+      "AssignedSpeed": 180,
+      "State": "cleared approach",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1J",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "13L",
+        "31R"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"whiskey fifty two forty four maintain one seven zero knots until jfy at jfy contact tower\"",
+    "[local-stt] tokens: [whiskey fifty two forty four maintain one seven zero knots until jfy at jfy contact tower]",
+    "[local-stt]   [5,12) \"maintain [speed] {speed_steps}\" -\u003e [S170/UJIFFY] (evidence 18.24)",
+    "[local-stt]   [12,16) \"at {contact_fix} contact [{any_word}] tower [{frequency}]\" -\u003e [AJIFFY/TO] (evidence 9.09)",
+    "[local-stt] callsign JIA5244 [1,5): evidence 8.60 (name 0.00, ident 1.00), instructions 23.32 [S170/UJIFFY AJIFFY/TO]",
+    "[local-stt] === DecodeTranscript END: \"JIA5244 S170/UJIFFY AJIFFY/TO\" (time=10.9456ms) ==="
+  ],
+  "report": "2026-12-04/195045.760-746"
+}

@@ -1,0 +1,27 @@
+{
+  "time": "2026-12-06T01:23:20.55465403Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "KOWMFSV6EE4K2HNZC72NWJWVEQ",
+  "transcript": "frontier flight six eighty six potomac approach",
+  "retry_transcript": "frontier six eighty six potomac approach",
+  "whisper_duration_ms": 2046.244,
+  "audio_duration_ms": 2952,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {},
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"frontier flight six eighty six potomac approach\"",
+    "[local-stt] tokens: [frontier flight six eighty six potomac approach]",
+    "[local-stt] === DecodeTranscript END: \"\" (time=518.6µs) ===",
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"frontier six eighty six potomac approach\"",
+    "[local-stt] tokens: [frontier six eighty six potomac approach]",
+    "[local-stt] === DecodeTranscript END: \"\" (time=0s) ===",
+    "[local-stt] retry: first transcript \"frontier flight six eighty six potomac approach\" -\u003e \"\" is inconclusive; second transcript \"frontier six eighty six potomac approach\" -\u003e \"\"; the first stands"
+  ],
+  "report": "2026-12-06/012320.554-2441"
+}

@@ -1,0 +1,114 @@
+{
+  "time": "2026-12-01T07:39:27.424860441Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "5UMGY6L3F3M7I24LIVJGHYH5XS",
+  "transcript": "november six six seven one six maintain vfr at five thousand five hundred",
+  "retry_transcript": "november six six seven one six maintain vfr at five thousand five hundred",
+  "whisper_duration_ms": 605.304,
+  "audio_duration_ms": 4040,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12329MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N66716",
+  "command": "VFR/A55",
+  "stt_aircraft": {
+    "ExecJet four 77": {
+      "Callsign": "EJA477",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Degle": "DEGLE",
+        "Flee": "FLEEE",
+        "Holvi": "HOLVI",
+        "JULIAN": "JLI",
+        "McClellan-Palomar": "KCRQ",
+        "OCEANSIDE": "OCN",
+        "Pasmy": "PASME",
+        "Pass-if": "PACIF",
+        "Robin": "ROBNN",
+        "Tanner": "TANNR",
+        "Trip": "TRRIP",
+        "Yagzy": "YAGZY",
+        "Zasog": "ZASOG",
+        "swag": "SWWAG"
+      },
+      "CandidateApproaches": {
+        "RNAV Z Runway 6": "RZ6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "RZ6": {
+          "Degle": "DEGLE",
+          "Flee": "FLEEE",
+          "Holvi": "HOLVI",
+          "JULIAN": "JLI",
+          "Pasmy": "PASME",
+          "Pass-if": "PACIF",
+          "Robin": "ROBNN",
+          "Tanner": "TANNR",
+          "Trip": "TRRIP",
+          "Yagzy": "YAGZY",
+          "Zasog": "ZASOG",
+          "swag": "SWWAG"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 6",
+      "DepartureAirport": "KSLC",
+      "Route": [
+        "ROBNN",
+        "OCN",
+        "KCRQ"
+      ],
+      "Altitude": 4953,
+      "Heading": 157,
+      "Speed": 258,
+      "AssignedHeading": 157,
+      "State": "arrival",
+      "ControllerFrequency": "5D",
+      "TrackingController": "5D"
+    },
+    "november niner one one zero": {
+      "Callsign": "N9110",
+      "Fixes": {
+        "Ramona": "KRNM",
+        "Riverside Municipal": "KRAL"
+      },
+      "DepartureAirport": "KRNM",
+      "Position": "N033.11.10.523,W117.08.48.991",
+      "Altitude": 6500,
+      "Heading": 272,
+      "Speed": 127,
+      "State": "arrival",
+      "ControllerFrequency": "5N",
+      "TrackingController": "3V"
+    },
+    "november six six seven one six": {
+      "Callsign": "N66716",
+      "LastAddressed": true,
+      "Fixes": {
+        "Long Beach": "KLGB",
+        "Ramona": "KRNM"
+      },
+      "DepartureAirport": "KLGB",
+      "Position": "N033.11.59.041,W117.19.06.093",
+      "Altitude": 4879,
+      "Heading": 95,
+      "Speed": 135,
+      "State": "arrival",
+      "ControllerFrequency": "5N",
+      "TrackingController": "5N"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"november six six seven one six maintain VFR at five thousand five hundred\"",
+    "[local-stt] tokens: [november six six seven one six maintain vfr at five thousand five hundred]",
+    "[local-stt]   [6,13) \"maintain [at] {altitude}\" -\u003e [A55] (evidence 13.70)",
+    "[local-stt] callsign N66716 [0,6): evidence 18.45 (name 1.00, ident 1.00), instructions 11.70 [A55]",
+    "[local-stt] === DecodeTranscript END: \"N66716 A55\" (time=8.6932ms) ==="
+  ],
+  "report": "2026-12-01/073927.424-6558"
+}

@@ -1,0 +1,1785 @@
+{
+  "time": "2026-11-30T03:14:54.46348022Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "XSXDLWOTS2DCBNT3CO4JMURZLK",
+  "transcript": "southwest one seventy two orlando approach descend via la three vfr arrival landing north expect visual approach runway three five right orlando altimeter three zero one three",
+  "retry_transcript": "atlas forty one seventy two orlando approach descend via lana three arrival landing north expect visual approach runway three five right orlando altimeter three zero one three",
+  "whisper_duration_ms": 345.258,
+  "audio_duration_ms": 8776,
+  "processor": "GPU: NVIDIA GeForce RTX 5070 (11943MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SWA4172",
+  "command": "DVS/LN EVA35R",
+  "stt_aircraft": {
+    "Epic Red niner 91": {
+      "Callsign": "EPI991",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Clearwater": "KPIE",
+        "New Smyrna": "KEVB",
+        "New Smyrna Beach": "KEVB",
+        "Varze": "VARZE"
+      },
+      "DepartureAirport": "KEVB",
+      "Route": [
+        "VARZE",
+        "KPIE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "VARZE",
+          "Location": "N028.16.25.851,W082.01.44.534"
+        },
+        {
+          "Fix": "KPIE",
+          "Location": "N027.54.31.076,W082.41.11.456"
+        }
+      ],
+      "Position": "N028.20.44.029,W081.58.47.737",
+      "Altitude": 4000,
+      "Heading": 218,
+      "Speed": 120,
+      "State": "overflight",
+      "ControllerFrequency": "1V",
+      "TrackingController": "11E"
+    },
+    "Frontier Flight 39 15": {
+      "Callsign": "FFT3915",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Bikini": "BKENI",
+        "Father": "FATHE",
+        "Femon": "FEMON",
+        "Mud Bog": "MDBOG",
+        "Orlando": "KMCO",
+        "Viyap": "VIYAP"
+      },
+      "DepartureAirport": "KMCO",
+      "SID": "FATHE4",
+      "Route": [
+        "FATHE",
+        "MDBOG",
+        "BKENI",
+        "FEMON",
+        "VIYAP",
+        "OLBEC",
+        "ISUZO",
+        "KCLE"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FATHE",
+          "Location": "N028.59.26.223,W081.18.04.213"
+        },
+        {
+          "Fix": "MDBOG",
+          "Location": "N029.06.22.798,W081.18.50.520"
+        },
+        {
+          "Fix": "BKENI",
+          "Location": "N029.38.17.838,W081.20.45.904"
+        },
+        {
+          "Fix": "FEMON",
+          "Location": "N030.27.31.574,W081.23.36.192"
+        },
+        {
+          "Fix": "VIYAP",
+          "Location": "N031.15.08.150,W081.26.08.188"
+        },
+        {
+          "Fix": "OLBEC",
+          "Location": "N031.28.32.850,W081.26.17.609"
+        },
+        {
+          "Fix": "ISUZO",
+          "Location": "N031.57.47.855,W081.14.14.763"
+        },
+        {
+          "Fix": "KCLE",
+          "Location": "N041.24.33.870,W081.51.16.885"
+        }
+      ],
+      "Position": "N028.51.34.999,W081.04.29.302",
+      "Altitude": 12014,
+      "Heading": 359,
+      "Speed": 335,
+      "AssignedHeading": 290,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "Frontier Flight 43 83": {
+      "Callsign": "FFT4383",
+      "LastAddressed": true,
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Alina": "ALYNA",
+        "Cruise": "CRUSE",
+        "Cubal": "CUBAL",
+        "Fesha": "FESHA",
+        "Hahna": "HAHNA",
+        "Hews": "HEWES",
+        "Higgs": "HIGGZ",
+        "Orlando": "KMCO",
+        "Seray": "SERAY",
+        "Sunday": "SUNDE",
+        "Voss": "VOSSS",
+        "Woldi": "WOLDI"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Kanhigh": "KANHI",
+          "Lorra": "LORRA",
+          "Two High": "TWOHI"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 35R",
+      "DepartureAirport": "KLGA",
+      "STAR": "ALYNA4",
+      "Route": [
+        "ALYNA",
+        "HIGGZ",
+        "VOSSS",
+        "SUNDE",
+        "CUBAL",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ALYNA",
+          "Location": "N028.47.05.367,W081.01.49.945"
+        },
+        {
+          "Fix": "HIGGZ",
+          "Location": "N028.42.16.962,W081.08.39.790"
+        },
+        {
+          "Fix": "VOSSS",
+          "Location": "N028.32.37.976,W081.11.10.440"
+        },
+        {
+          "Fix": "SUNDE",
+          "Location": "N028.25.35.579,W081.11.14.066"
+        },
+        {
+          "Fix": "CUBAL",
+          "Location": "N028.18.37.666,W081.11.17.197"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CRUSE",
+            "Location": "N028.09.40.599,W081.16.46.869",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HAHNA",
+            "Location": "N028.08.05.877,W081.12.01.417",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CRUSE",
+            "Location": "N028.09.40.599,W081.16.46.869",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          },
+          {
+            "Fix": "WOLDI",
+            "Location": "N028.23.53.502,W081.16.55.631"
+          }
+        ],
+        [
+          {
+            "Fix": "HAHNA",
+            "Location": "N028.08.05.877,W081.12.01.417",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          },
+          {
+            "Fix": "WOLDI",
+            "Location": "N028.23.53.502,W081.16.55.631"
+          }
+        ]
+      ],
+      "Position": "N028.47.52.657,W080.52.17.640",
+      "Altitude": 14000,
+      "Heading": 273,
+      "Speed": 354,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R"
+    },
+    "JetBlue 12 83": {
+      "Callsign": "JBU1283",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Alina": "ALYNA",
+        "Cruise": "CRUSE",
+        "Cubal": "CUBAL",
+        "Fesha": "FESHA",
+        "Hahna": "HAHNA",
+        "Hews": "HEWES",
+        "Higgs": "HIGGZ",
+        "Orlando": "KMCO",
+        "Seray": "SERAY",
+        "Sunday": "SUNDE",
+        "Voss": "VOSSS",
+        "Woldi": "WOLDI"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Kanhigh": "KANHI",
+          "Lorra": "LORRA",
+          "Two High": "TWOHI"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 35R",
+      "DepartureAirport": "KJFK",
+      "STAR": "ALYNA4",
+      "Route": [
+        "ALYNA",
+        "HIGGZ",
+        "VOSSS",
+        "SUNDE",
+        "CUBAL",
+        "KMCO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ALYNA",
+          "Location": "N028.47.05.367,W081.01.49.945"
+        },
+        {
+          "Fix": "HIGGZ",
+          "Location": "N028.42.16.962,W081.08.39.790"
+        },
+        {
+          "Fix": "VOSSS",
+          "Location": "N028.32.37.976,W081.11.10.440"
+        },
+        {
+          "Fix": "SUNDE",
+          "Location": "N028.25.35.579,W081.11.14.066"
+        },
+        {
+          "Fix": "CUBAL",
+          "Location": "N028.18.37.666,W081.11.17.197"
+        },
+        {
+          "Fix": "KMCO",
+          "Location": "N028.25.45.817,W081.18.32.393"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "CRUSE",
+            "Location": "N028.09.40.599,W081.16.46.869",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "HAHNA",
+            "Location": "N028.08.05.877,W081.12.01.417",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CRUSE",
+            "Location": "N028.09.40.599,W081.16.46.869",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          },
+          {
+            "Fix": "WOLDI",
+            "Location": "N028.23.53.502,W081.16.55.631"
+          }
+        ],
+        [
+          {
+            "Fix": "HAHNA",
+            "Location": "N028.08.05.877,W081.12.01.417",
+            "IAF": true
+          },
+          {
+            "Fix": "SERAY",
+            "Location": "N028.12.50.100,W081.16.48.847",
+            "IF": true
+          },
+          {
+            "Fix": "FESHA",
+            "Location": "N028.16.07.971,W081.16.50.852"
+          },
+          {
+            "Fix": "HEWES",
+            "Location": "N028.20.33.263,W081.16.53.571",
+            "FAF": true
+          },
+          {
+            "Fix": "WOLDI",
+            "Location": "N028.23.53.502,W081.16.55.631"
+          }
+        ]
+      ],
+      "Position": "N028.48.57.881,W080.39.09.371",
+      "Altitude": 10817,
+      "Heading": 272,
+      "Speed": 324,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R"
+    },
+    "Riddle 96": {
+      "Callsign": "ERU96",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Daytona": "KDAB",
+        "Daytona Beach": "KDAB",
+        "Vero Beach": "KVRB",
+        "Wixed": "WIXED"
+      },
+      "DepartureAirport": "KVRB",
+      "Route": [
+        "WIXED",
+        "KDAB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "WIXED",
+          "Location": "N027.41.24.860,W080.29.56.539"
+        },
+        {
+          "Fix": "KDAB",
+          "Location": "N029.10.47.664,W081.03.28.959"
+        }
+      ],
+      "Position": "N028.22.17.654,W080.45.52.020",
+      "Altitude": 5000,
+      "Heading": 172,
+      "Speed": 122,
+      "State": "overflight",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A"
+    },
+    "Riddle eight": {
+      "Callsign": "ERU8",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Dale": "DAIYL",
+        "Daytona": "KDAB",
+        "Daytona Beach": "KDAB",
+        "Guano": "GUANO",
+        "Kizer": "KIZER",
+        "MC": "EMSEE",
+        "Sarasota": "KSRQ"
+      },
+      "DepartureAirport": "KSRQ",
+      "Route": [
+        "DAIYL",
+        "EMSEE",
+        "KIZER",
+        "GUANO",
+        "KDAB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "DAIYL",
+          "Location": "N028.49.10.742,W081.41.29.694"
+        },
+        {
+          "Fix": "EMSEE",
+          "Location": "N028.50.43.721,W081.32.47.019"
+        },
+        {
+          "Fix": "KIZER",
+          "Location": "N028.55.26.000,W081.22.17.832"
+        },
+        {
+          "Fix": "GUANO",
+          "Location": "N029.05.58.731,W081.23.18.916"
+        },
+        {
+          "Fix": "KDAB",
+          "Location": "N029.10.47.664,W081.03.28.959"
+        }
+      ],
+      "Position": "N028.47.13.477,W081.42.38.880",
+      "Altitude": 5000,
+      "Heading": 32,
+      "Speed": 126,
+      "State": "overflight",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    },
+    "Riddle five": {
+      "Callsign": "ERU5",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Daytona": "KDAB",
+        "Daytona Beach": "KDAB",
+        "Dimby": "DIMBY",
+        "Sultry": "SULTY",
+        "Valka": "VALKA",
+        "Vero Beach": "KVRB",
+        "Wixed": "WIXED"
+      },
+      "DepartureAirport": "KDAB",
+      "Route": [
+        "DIMBY",
+        "VALKA",
+        "SULTY",
+        "WIXED",
+        "KVRB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "DIMBY",
+          "Location": "N028.04.52.545,W080.37.37.608"
+        },
+        {
+          "Fix": "VALKA",
+          "Location": "N027.55.06.060,W080.34.17.162"
+        },
+        {
+          "Fix": "SULTY",
+          "Location": "N027.48.12.404,W080.32.59.159"
+        },
+        {
+          "Fix": "WIXED",
+          "Location": "N027.41.24.860,W080.29.56.539"
+        },
+        {
+          "Fix": "KVRB",
+          "Location": "N027.39.20.000,W080.25.04.632"
+        }
+      ],
+      "Position": "N028.11.27.174,W080.40.10.977",
+      "Altitude": 4000,
+      "Heading": 172,
+      "Speed": 120,
+      "State": "overflight",
+      "ControllerFrequency": "1K",
+      "TrackingController": "1K"
+    },
+    "Sky Flite four zero four": {
+      "Callsign": "SFY404",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Deary": "DEARY",
+        "Odell": "ODDEL",
+        "Tampa": "KTPA",
+        "Witham": "KSUA",
+        "Yojix": "YOJIX",
+        "Yonma": "YONMA"
+      },
+      "DepartureAirport": "KTPA",
+      "Route": [
+        "YOJIX",
+        "YONMA",
+        "ODDEL",
+        "DEARY",
+        "KSUA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "YOJIX",
+          "Location": "N028.02.44.039,W081.33.45.357"
+        },
+        {
+          "Fix": "YONMA",
+          "Location": "N028.03.55.677,W081.24.31.179"
+        },
+        {
+          "Fix": "ODDEL",
+          "Location": "N028.05.45.513,W081.10.10.235"
+        },
+        {
+          "Fix": "DEARY",
+          "Location": "N028.06.02.528,W080.54.51.394"
+        },
+        {
+          "Fix": "KSUA",
+          "Location": "N027.10.54.119,W080.13.16.673"
+        }
+      ],
+      "Position": "N028.02.36.342,W081.45.22.384",
+      "Altitude": 5000,
+      "Heading": 96,
+      "Speed": 120,
+      "State": "overflight",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    },
+    "Southwest 19 16": {
+      "Callsign": "SWA1916",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Ache": "ACCHE",
+        "Orlando": "KMCO",
+        "Pain": "PAINN",
+        "Sharks": "SHRKS",
+        "Teufel": "TEUFL"
+      },
+      "DepartureAirport": "KMCO",
+      "SID": "JEEMY4",
+      "Route": [
+        "ACCHE",
+        "PAINN",
+        "SHRKS",
+        "TEUFL",
+        "KCMH"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ACCHE",
+          "Location": "N029.34.43.021,W081.28.29.197"
+        },
+        {
+          "Fix": "PAINN",
+          "Location": "N029.53.24.656,W081.30.11.041"
+        },
+        {
+          "Fix": "SHRKS",
+          "Location": "N030.37.23.229,W081.45.59.133"
+        },
+        {
+          "Fix": "TEUFL",
+          "Location": "N031.52.00.460,W082.01.04.572"
+        },
+        {
+          "Fix": "KCMH",
+          "Location": "N039.59.49.013,W082.53.31.770"
+        }
+      ],
+      "Position": "N029.27.13.364,W081.27.46.351",
+      "Altitude": 16000,
+      "Heading": 359,
+      "Speed": 368,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "C57"
+    },
+    "Southwest 41 72": {
+      "Callsign": "SWA4172",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Alina": "ALYNA",
+        "Orlando": "KMCO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35L": "I5L",
+        "ILS Runway 35R": "I5R",
+        "ILS Runway 36L": "I6L",
+        "RNAV Runway 35L": "R5L",
+        "RNAV Runway 36L": "R6L",
+        "RNAV Y Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five left": "35L",
+        "visual approach runway three five right": "35R",
+        "visual approach runway three six left": "36L",
+        "visual runway three five left": "35L",
+        "visual runway three five right": "35R",
+        "visual runway three six left": "36L",
+        "visual three five left": "35L",
+        "visual three five right": "35R",
+        "visual three six left": "36L"
+      },
+      "ApproachFixes": {
+        "I5L": {
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Noggi": "NOGGI",
+          "Spur": "SPURR"
+        },
+        "I5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY"
+        },
+        "I6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Kanhigh": "KANHI",
+          "Lorra": "LORRA",
+          "Two High": "TWOHI"
+        },
+        "R5L": {
+          "Amici": "AMICI",
+          "Fitem": "FITEM",
+          "Fobuk": "FOBUK",
+          "Odell": "ODDEL",
+          "Spur": "SPURR"
+        },
+        "R5R": {
+          "Cruise": "CRUSE",
+          "Fesha": "FESHA",
+          "Hahna": "HAHNA",
+          "Hews": "HEWES",
+          "Seray": "SERAY",
+          "Woldi": "WOLDI"
+        },
+        "R6L": {
+          "Am-ebe": "AMEBE",
+          "Birdie": "BERDY",
+          "Exban": "EXBAN",
+          "Lorra": "LORRA",
+          "Rutney": "RUTNE"
+        }
+      },
+      "DepartureAirport": "KPHL",
+      "STAR": "ALYNA4",
+      "Route": [
+        "ALYNA",
+        "KMCO"
+      ],
+      "Altitude": 14000,
+      "Heading": 271,
+      "Speed": 350,
+      "State": "arrival",
+      "ControllerFrequency": "1R",
+      "TrackingController": "1R"
+    },
+    "United 26 48": {
+      "Callsign": "UAL2648",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Deaner": "DEANR",
+        "Jawja": "JAWJA",
+        "Jfrys": "JFRYS",
+        "Mices": "MICES",
+        "Orlando": "KMCO",
+        "Patoy": "PATOY",
+        "Red Sox": "RDSOX"
+      },
+      "DepartureAirport": "KMCO",
+      "SID": "RDSOX1",
+      "Route": [
+        "RDSOX",
+        "JFRYS",
+        "PATOY",
+        "DEANR",
+        "MICES",
+        "JAWJA",
+        "CABLO",
+        "KDEN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "RDSOX",
+          "Location": "N028.25.33.018,W081.55.11.801"
+        },
+        {
+          "Fix": "JFRYS",
+          "Location": "N028.26.03.148,W082.28.34.910"
+        },
+        {
+          "Fix": "PATOY",
+          "Location": "N029.03.52.484,W082.54.00.087"
+        },
+        {
+          "Fix": "DEANR",
+          "Location": "N029.15.30.397,W083.03.30.250"
+        },
+        {
+          "Fix": "MICES",
+          "Location": "N029.51.37.650,W083.33.18.303"
+        },
+        {
+          "Fix": "JAWJA",
+          "Location": "N030.10.25.547,W083.48.58.952"
+        },
+        {
+          "Fix": "CABLO",
+          "Location": "N030.46.28.996,W084.50.24.014"
+        },
+        {
+          "Fix": "KDEN",
+          "Location": "N039.51.41.989,W104.40.23.391"
+        }
+      ],
+      "Position": "N028.26.18.804,W081.53.38.334",
+      "Altitude": 16000,
+      "Heading": 250,
+      "Speed": 374,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "Volaris 17 81": {
+      "Callsign": "VOI1781",
+      "AircraftType": "A21N",
+      "Fixes": {
+        "Cigar": "CIGAR",
+        "snowman": "SNOMN"
+      },
+      "DepartureAirport": "KMCO",
+      "SID": "OSPRY1",
+      "Route": [
+        "CIGAR",
+        "SNOMN",
+        "MMGL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "CIGAR",
+          "Location": "N027.29.36.612,W084.46.59.531"
+        },
+        {
+          "Fix": "SNOMN",
+          "Location": "N026.39.06.466,W085.29.08.886"
+        },
+        {
+          "Fix": "MMGL",
+          "Location": "N020.31.24.031,W103.18.36.375"
+        }
+      ],
+      "Position": "N027.54.49.924,W083.39.26.372",
+      "Altitude": 16000,
+      "Heading": 253,
+      "Speed": 381,
+      "State": "departure",
+      "ControllerFrequency": "1W",
+      "TrackingController": "C14"
+    },
+    "cessna one fifty-two five romeo foxtrot": {
+      "Callsign": "N585RF/T",
+      "AircraftType": "C152",
+      "Fixes": {
+        "Clearwater Air Park": "KCLW",
+        "Deary": "DEARY",
+        "Witham": "KSUA"
+      },
+      "DepartureAirport": "KCLW",
+      "Route": [
+        "DEARY",
+        "KSUA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "DEARY",
+          "Location": "N028.06.02.528,W080.54.51.394"
+        },
+        {
+          "Fix": "KSUA",
+          "Location": "N027.10.54.119,W080.13.16.673"
+        }
+      ],
+      "Position": "N028.05.58.456,W080.58.29.912",
+      "Altitude": 5000,
+      "Heading": 96,
+      "Speed": 114,
+      "State": "overflight",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D",
+      "AddressingForm": 1
+    },
+    "cessna one seventy-two zero four foxtrot": {
+      "Callsign": "N904F/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Akojo": "AKOJO",
+        "Dale": "DAIYL",
+        "Daytona": "KDAB",
+        "Daytona Beach": "KDAB",
+        "Kizer": "KIZER",
+        "MC": "EMSEE",
+        "Punqu": "PUNQU",
+        "Sarasota": "KSRQ",
+        "Varze": "VARZE"
+      },
+      "DepartureAirport": "KDAB",
+      "Route": [
+        "KIZER",
+        "EMSEE",
+        "DAIYL",
+        "AKOJO",
+        "PUNQU",
+        "VARZE",
+        "KSRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KIZER",
+          "Location": "N028.55.26.000,W081.22.17.832"
+        },
+        {
+          "Fix": "EMSEE",
+          "Location": "N028.50.43.721,W081.32.47.019"
+        },
+        {
+          "Fix": "DAIYL",
+          "Location": "N028.49.10.742,W081.41.29.694"
+        },
+        {
+          "Fix": "AKOJO",
+          "Location": "N028.45.44.007,W081.43.31.532"
+        },
+        {
+          "Fix": "PUNQU",
+          "Location": "N028.34.33.655,W081.49.22.435"
+        },
+        {
+          "Fix": "VARZE",
+          "Location": "N028.16.25.851,W082.01.44.534"
+        },
+        {
+          "Fix": "KSRQ",
+          "Location": "N027.23.43.601,W082.33.15.803"
+        }
+      ],
+      "Position": "N029.01.01.159,W081.17.59.681",
+      "Altitude": 4000,
+      "Heading": 222,
+      "Speed": 116,
+      "State": "overflight",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "AddressingForm": 1
+    },
+    "cessna two oh six four charlie kebeck": {
+      "Callsign": "N464CQ/T",
+      "AircraftType": "C206",
+      "Fixes": {
+        "Dimby": "DIMBY",
+        "Flagler": "KFIN",
+        "India": "INDIA",
+        "Malet": "MALET",
+        "Oakie": "OAKIE",
+        "Sultry": "SULTY",
+        "Tico": "TICCO",
+        "Treasure Coast": "KFPR",
+        "Valka": "VALKA",
+        "Wixed": "WIXED"
+      },
+      "DepartureAirport": "KFIN",
+      "Route": [
+        "OAKIE",
+        "MALET",
+        "TICCO",
+        "INDIA",
+        "DIMBY",
+        "VALKA",
+        "SULTY",
+        "WIXED",
+        "KFPR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OAKIE",
+          "Location": "N028.51.04.258,W080.55.52.340"
+        },
+        {
+          "Fix": "MALET",
+          "Location": "N028.41.29.900,W080.52.04.319"
+        },
+        {
+          "Fix": "TICCO",
+          "Location": "N028.31.00.500,W080.47.52.787"
+        },
+        {
+          "Fix": "INDIA",
+          "Location": "N028.26.04.185,W080.45.55.261"
+        },
+        {
+          "Fix": "DIMBY",
+          "Location": "N028.04.52.545,W080.37.37.608"
+        },
+        {
+          "Fix": "VALKA",
+          "Location": "N027.55.06.060,W080.34.17.162"
+        },
+        {
+          "Fix": "SULTY",
+          "Location": "N027.48.12.404,W080.32.59.159"
+        },
+        {
+          "Fix": "WIXED",
+          "Location": "N027.41.24.860,W080.29.56.539"
+        },
+        {
+          "Fix": "KFPR",
+          "Location": "N027.29.50.901,W080.22.21.513"
+        }
+      ],
+      "Position": "N028.51.42.745,W080.56.07.968",
+      "Altitude": 4000,
+      "Heading": 170,
+      "Speed": 143,
+      "State": "overflight",
+      "ControllerFrequency": "1K",
+      "TrackingController": "1K",
+      "AddressingForm": 1
+    },
+    "falcon two thousand one sierra charlie": {
+      "Callsign": "N421SC/T",
+      "AircraftType": "F2TH",
+      "Fixes": {
+        "Ache": "ACCHE",
+        "Aloha": "ALOHH",
+        "Jeemy": "JEEMY",
+        "Medusa": "MDUSA",
+        "Orlando": "KMCO",
+        "Pain": "PAINN",
+        "Sharks": "SHRKS",
+        "Snobe": "SNOBE"
+      },
+      "DepartureAirport": "KMCO",
+      "SID": "JEEMY4",
+      "Route": [
+        "ALOHH",
+        "SNOBE",
+        "MDUSA",
+        "JEEMY",
+        "ACCHE",
+        "PAINN",
+        "SHRKS",
+        "TEUFL",
+        "KAZO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ALOHH",
+          "Location": "N028.38.23.118,W081.16.49.835"
+        },
+        {
+          "Fix": "SNOBE",
+          "Location": "N028.44.32.369,W081.22.06.901"
+        },
+        {
+          "Fix": "MDUSA",
+          "Location": "N028.57.09.141,W081.24.46.450"
+        },
+        {
+          "Fix": "JEEMY",
+          "Location": "N029.05.52.922,W081.25.44.403"
+        },
+        {
+          "Fix": "ACCHE",
+          "Location": "N029.34.43.021,W081.28.29.197"
+        },
+        {
+          "Fix": "PAINN",
+          "Location": "N029.53.24.656,W081.30.11.041"
+        },
+        {
+          "Fix": "SHRKS",
+          "Location": "N030.37.23.229,W081.45.59.133"
+        },
+        {
+          "Fix": "TEUFL",
+          "Location": "N031.52.00.460,W082.01.04.572"
+        },
+        {
+          "Fix": "KAZO",
+          "Location": "N042.14.02.404,W085.33.05.174"
+        }
+      ],
+      "Position": "N028.36.35.549,W081.15.55.426",
+      "Altitude": 7696,
+      "Heading": 341,
+      "Speed": 283,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "AddressingForm": 1
+    },
+    "november five eight five romeo foxtrot": {
+      "Callsign": "N585RF",
+      "AircraftType": "C152",
+      "Fixes": {
+        "Clearwater Air Park": "KCLW",
+        "Deary": "DEARY",
+        "Witham": "KSUA"
+      },
+      "DepartureAirport": "KCLW",
+      "Route": [
+        "DEARY",
+        "KSUA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "DEARY",
+          "Location": "N028.06.02.528,W080.54.51.394"
+        },
+        {
+          "Fix": "KSUA",
+          "Location": "N027.10.54.119,W080.13.16.673"
+        }
+      ],
+      "Position": "N028.05.58.456,W080.58.29.912",
+      "Altitude": 5000,
+      "Heading": 96,
+      "Speed": 114,
+      "State": "overflight",
+      "ControllerFrequency": "1D",
+      "TrackingController": "1D"
+    },
+    "november four one five three three": {
+      "Callsign": "N41533",
+      "Fixes": {
+        "Bjota": "BJOTA",
+        "Expresso": "XPRSO",
+        "Greed": "GREAD",
+        "Yeppa": "YEPPA",
+        "recek": "RECEK"
+      },
+      "DepartureAirport": "KFIN",
+      "Route": [
+        "GREAD",
+        "XPRSO",
+        "YEPPA",
+        "RECEK",
+        "BJOTA",
+        "KTMB"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "GREAD",
+          "Location": "N027.39.29.146,W080.30.25.488"
+        },
+        {
+          "Fix": "XPRSO",
+          "Location": "N027.12.45.644,W080.19.51.384"
+        },
+        {
+          "Fix": "YEPPA",
+          "Location": "N026.51.47.352,W080.11.43.509"
+        },
+        {
+          "Fix": "RECEK",
+          "Location": "N026.42.42.313,W080.08.21.361"
+        },
+        {
+          "Fix": "BJOTA",
+          "Location": "N026.35.57.412,W080.06.31.580"
+        },
+        {
+          "Fix": "KTMB",
+          "Location": "N025.38.51.230,W080.25.59.591"
+        }
+      ],
+      "Position": "N027.40.27.971,W080.30.42.956",
+      "Altitude": 6000,
+      "Heading": 173,
+      "Speed": 274,
+      "ControllerFrequency": "1R"
+    },
+    "november four one six mike pahpah": {
+      "Callsign": "N416MP",
+      "AircraftType": "P32R",
+      "Fixes": {
+        "Naples Municipal": "KAPF",
+        "Orlando Executive": "KORL"
+      },
+      "DepartureAirport": "KORL",
+      "SID": "TOLLZ2",
+      "Route": [
+        "KAPF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAPF",
+          "Location": "N026.09.08.787,W081.46.32.312"
+        }
+      ],
+      "Position": "N027.32.10.236,W081.33.50.136",
+      "Altitude": 6000,
+      "Heading": 194,
+      "Speed": 155,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "Z67"
+    },
+    "november four six four charlie kebeck": {
+      "Callsign": "N464CQ",
+      "AircraftType": "C206",
+      "Fixes": {
+        "Dimby": "DIMBY",
+        "Flagler": "KFIN",
+        "India": "INDIA",
+        "Malet": "MALET",
+        "Oakie": "OAKIE",
+        "Sultry": "SULTY",
+        "Tico": "TICCO",
+        "Treasure Coast": "KFPR",
+        "Valka": "VALKA",
+        "Wixed": "WIXED"
+      },
+      "DepartureAirport": "KFIN",
+      "Route": [
+        "OAKIE",
+        "MALET",
+        "TICCO",
+        "INDIA",
+        "DIMBY",
+        "VALKA",
+        "SULTY",
+        "WIXED",
+        "KFPR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OAKIE",
+          "Location": "N028.51.04.258,W080.55.52.340"
+        },
+        {
+          "Fix": "MALET",
+          "Location": "N028.41.29.900,W080.52.04.319"
+        },
+        {
+          "Fix": "TICCO",
+          "Location": "N028.31.00.500,W080.47.52.787"
+        },
+        {
+          "Fix": "INDIA",
+          "Location": "N028.26.04.185,W080.45.55.261"
+        },
+        {
+          "Fix": "DIMBY",
+          "Location": "N028.04.52.545,W080.37.37.608"
+        },
+        {
+          "Fix": "VALKA",
+          "Location": "N027.55.06.060,W080.34.17.162"
+        },
+        {
+          "Fix": "SULTY",
+          "Location": "N027.48.12.404,W080.32.59.159"
+        },
+        {
+          "Fix": "WIXED",
+          "Location": "N027.41.24.860,W080.29.56.539"
+        },
+        {
+          "Fix": "KFPR",
+          "Location": "N027.29.50.901,W080.22.21.513"
+        }
+      ],
+      "Position": "N028.51.42.745,W080.56.07.968",
+      "Altitude": 4000,
+      "Heading": 170,
+      "Speed": 143,
+      "State": "overflight",
+      "ControllerFrequency": "1K",
+      "TrackingController": "1K"
+    },
+    "november four two one sierra charlie": {
+      "Callsign": "N421SC",
+      "AircraftType": "F2TH",
+      "Fixes": {
+        "Ache": "ACCHE",
+        "Aloha": "ALOHH",
+        "Jeemy": "JEEMY",
+        "Medusa": "MDUSA",
+        "Orlando": "KMCO",
+        "Pain": "PAINN",
+        "Sharks": "SHRKS",
+        "Snobe": "SNOBE"
+      },
+      "DepartureAirport": "KMCO",
+      "SID": "JEEMY4",
+      "Route": [
+        "ALOHH",
+        "SNOBE",
+        "MDUSA",
+        "JEEMY",
+        "ACCHE",
+        "PAINN",
+        "SHRKS",
+        "TEUFL",
+        "KAZO"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "ALOHH",
+          "Location": "N028.38.23.118,W081.16.49.835"
+        },
+        {
+          "Fix": "SNOBE",
+          "Location": "N028.44.32.369,W081.22.06.901"
+        },
+        {
+          "Fix": "MDUSA",
+          "Location": "N028.57.09.141,W081.24.46.450"
+        },
+        {
+          "Fix": "JEEMY",
+          "Location": "N029.05.52.922,W081.25.44.403"
+        },
+        {
+          "Fix": "ACCHE",
+          "Location": "N029.34.43.021,W081.28.29.197"
+        },
+        {
+          "Fix": "PAINN",
+          "Location": "N029.53.24.656,W081.30.11.041"
+        },
+        {
+          "Fix": "SHRKS",
+          "Location": "N030.37.23.229,W081.45.59.133"
+        },
+        {
+          "Fix": "TEUFL",
+          "Location": "N031.52.00.460,W082.01.04.572"
+        },
+        {
+          "Fix": "KAZO",
+          "Location": "N042.14.02.404,W085.33.05.174"
+        }
+      ],
+      "Position": "N028.36.35.549,W081.15.55.426",
+      "Altitude": 7696,
+      "Heading": 341,
+      "Speed": 283,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E"
+    },
+    "november niner niner four golf sierra": {
+      "Callsign": "N994GS",
+      "AircraftType": "M20P",
+      "Fixes": {
+        "Flagler": "KFIN",
+        "India": "INDIA",
+        "Malet": "MALET",
+        "Oakie": "OAKIE",
+        "Smyra": "SMYRA",
+        "Tico": "TICCO",
+        "Vero Beach": "KVRB"
+      },
+      "DepartureAirport": "KVRB",
+      "Route": [
+        "INDIA",
+        "TICCO",
+        "MALET",
+        "OAKIE",
+        "SMYRA",
+        "KFIN"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "INDIA",
+          "Location": "N028.26.04.185,W080.45.55.261"
+        },
+        {
+          "Fix": "TICCO",
+          "Location": "N028.31.00.500,W080.47.52.787"
+        },
+        {
+          "Fix": "MALET",
+          "Location": "N028.41.29.900,W080.52.04.319"
+        },
+        {
+          "Fix": "OAKIE",
+          "Location": "N028.51.04.258,W080.55.52.340"
+        },
+        {
+          "Fix": "SMYRA",
+          "Location": "N029.00.19.480,W080.59.34.484"
+        },
+        {
+          "Fix": "KFIN",
+          "Location": "N029.27.54.542,W081.12.27.509"
+        }
+      ],
+      "Position": "N028.19.00.353,W080.43.08.873",
+      "Altitude": 5000,
+      "Heading": 344,
+      "Speed": 173,
+      "State": "overflight",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A"
+    },
+    "november niner zero four foxtrot": {
+      "Callsign": "N904F",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Akojo": "AKOJO",
+        "Dale": "DAIYL",
+        "Daytona": "KDAB",
+        "Daytona Beach": "KDAB",
+        "Kizer": "KIZER",
+        "MC": "EMSEE",
+        "Punqu": "PUNQU",
+        "Sarasota": "KSRQ",
+        "Varze": "VARZE"
+      },
+      "DepartureAirport": "KDAB",
+      "Route": [
+        "KIZER",
+        "EMSEE",
+        "DAIYL",
+        "AKOJO",
+        "PUNQU",
+        "VARZE",
+        "KSRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KIZER",
+          "Location": "N028.55.26.000,W081.22.17.832"
+        },
+        {
+          "Fix": "EMSEE",
+          "Location": "N028.50.43.721,W081.32.47.019"
+        },
+        {
+          "Fix": "DAIYL",
+          "Location": "N028.49.10.742,W081.41.29.694"
+        },
+        {
+          "Fix": "AKOJO",
+          "Location": "N028.45.44.007,W081.43.31.532"
+        },
+        {
+          "Fix": "PUNQU",
+          "Location": "N028.34.33.655,W081.49.22.435"
+        },
+        {
+          "Fix": "VARZE",
+          "Location": "N028.16.25.851,W082.01.44.534"
+        },
+        {
+          "Fix": "KSRQ",
+          "Location": "N027.23.43.601,W082.33.15.803"
+        }
+      ],
+      "Position": "N029.01.01.159,W081.17.59.681",
+      "Altitude": 4000,
+      "Heading": 222,
+      "Speed": 116,
+      "State": "overflight",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V"
+    },
+    "piper saratoga six mike pahpah": {
+      "Callsign": "N416MP/T",
+      "AircraftType": "P32R",
+      "Fixes": {
+        "Naples Municipal": "KAPF",
+        "Orlando Executive": "KORL"
+      },
+      "DepartureAirport": "KORL",
+      "SID": "TOLLZ2",
+      "Route": [
+        "KAPF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAPF",
+          "Location": "N026.09.08.787,W081.46.32.312"
+        }
+      ],
+      "Position": "N027.32.10.236,W081.33.50.136",
+      "Altitude": 6000,
+      "Heading": 194,
+      "Speed": 155,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "Z67",
+      "AddressingForm": 1
+    },
+    "saratoga six mike pahpah": {
+      "Callsign": "N416MP/T",
+      "AircraftType": "P32R",
+      "Fixes": {
+        "Naples Municipal": "KAPF",
+        "Orlando Executive": "KORL"
+      },
+      "DepartureAirport": "KORL",
+      "SID": "TOLLZ2",
+      "Route": [
+        "KAPF"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KAPF",
+          "Location": "N026.09.08.787,W081.46.32.312"
+        }
+      ],
+      "Position": "N027.32.10.236,W081.33.50.136",
+      "Altitude": 6000,
+      "Heading": 194,
+      "Speed": 155,
+      "State": "departure",
+      "ControllerFrequency": "1D",
+      "TrackingController": "Z67",
+      "AddressingForm": 1
+    },
+    "skyhawk zero four foxtrot": {
+      "Callsign": "N904F/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Akojo": "AKOJO",
+        "Dale": "DAIYL",
+        "Daytona": "KDAB",
+        "Daytona Beach": "KDAB",
+        "Kizer": "KIZER",
+        "MC": "EMSEE",
+        "Punqu": "PUNQU",
+        "Sarasota": "KSRQ",
+        "Varze": "VARZE"
+      },
+      "DepartureAirport": "KDAB",
+      "Route": [
+        "KIZER",
+        "EMSEE",
+        "DAIYL",
+        "AKOJO",
+        "PUNQU",
+        "VARZE",
+        "KSRQ"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KIZER",
+          "Location": "N028.55.26.000,W081.22.17.832"
+        },
+        {
+          "Fix": "EMSEE",
+          "Location": "N028.50.43.721,W081.32.47.019"
+        },
+        {
+          "Fix": "DAIYL",
+          "Location": "N028.49.10.742,W081.41.29.694"
+        },
+        {
+          "Fix": "AKOJO",
+          "Location": "N028.45.44.007,W081.43.31.532"
+        },
+        {
+          "Fix": "PUNQU",
+          "Location": "N028.34.33.655,W081.49.22.435"
+        },
+        {
+          "Fix": "VARZE",
+          "Location": "N028.16.25.851,W082.01.44.534"
+        },
+        {
+          "Fix": "KSRQ",
+          "Location": "N027.23.43.601,W082.33.15.803"
+        }
+      ],
+      "Position": "N029.01.01.159,W081.17.59.681",
+      "Altitude": 4000,
+      "Heading": 222,
+      "Speed": 116,
+      "State": "overflight",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "AddressingForm": 1
+    },
+    "stationair four charlie kebeck": {
+      "Callsign": "N464CQ/T",
+      "AircraftType": "C206",
+      "Fixes": {
+        "Dimby": "DIMBY",
+        "Flagler": "KFIN",
+        "India": "INDIA",
+        "Malet": "MALET",
+        "Oakie": "OAKIE",
+        "Sultry": "SULTY",
+        "Tico": "TICCO",
+        "Treasure Coast": "KFPR",
+        "Valka": "VALKA",
+        "Wixed": "WIXED"
+      },
+      "DepartureAirport": "KFIN",
+      "Route": [
+        "OAKIE",
+        "MALET",
+        "TICCO",
+        "INDIA",
+        "DIMBY",
+        "VALKA",
+        "SULTY",
+        "WIXED",
+        "KFPR"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OAKIE",
+          "Location": "N028.51.04.258,W080.55.52.340"
+        },
+        {
+          "Fix": "MALET",
+          "Location": "N028.41.29.900,W080.52.04.319"
+        },
+        {
+          "Fix": "TICCO",
+          "Location": "N028.31.00.500,W080.47.52.787"
+        },
+        {
+          "Fix": "INDIA",
+          "Location": "N028.26.04.185,W080.45.55.261"
+        },
+        {
+          "Fix": "DIMBY",
+          "Location": "N028.04.52.545,W080.37.37.608"
+        },
+        {
+          "Fix": "VALKA",
+          "Location": "N027.55.06.060,W080.34.17.162"
+        },
+        {
+          "Fix": "SULTY",
+          "Location": "N027.48.12.404,W080.32.59.159"
+        },
+        {
+          "Fix": "WIXED",
+          "Location": "N027.41.24.860,W080.29.56.539"
+        },
+        {
+          "Fix": "KFPR",
+          "Location": "N027.29.50.901,W080.22.21.513"
+        }
+      ],
+      "Position": "N028.51.42.745,W080.56.07.968",
+      "Altitude": 4000,
+      "Heading": 170,
+      "Speed": 143,
+      "State": "overflight",
+      "ControllerFrequency": "1K",
+      "TrackingController": "1K",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Luxor Forty One Seventy Two Orlando Approach descend via landing three arrival landing north expect visual approach runway three five right orlando altimeter three zero one three\"",
+    "[local-stt] tokens: [luxor forty one seventy two orlando approach descend via landing three arrival landing north expect visual approach runway three five right orlando altimeter three zero one three]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,12) \"descend|descending via [the] {unknown_name} arrival [{except}]\" -\u003e [DVS] (evidence 6.82)",
+    "[local-stt]   [14,21) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA35R] (evidence 17.45)",
+    "[local-stt]   [22,27) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 13.65)",
+    "[local-stt] callsign SWA4172 [1,5): evidence 9.40 (name 0.00, ident 1.00), instructions 35.02 [DVS EVA35R]",
+    "[local-stt] === DecodeTranscript END: \"SWA4172 DVS EVA35R\" (time=17.6355ms) ==="
+  ],
+  "report": "2026-11-30/031454.463-3058"
+}

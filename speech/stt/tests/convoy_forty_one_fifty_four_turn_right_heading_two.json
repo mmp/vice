@@ -1,0 +1,169 @@
+{
+  "time": "2026-11-23T07:32:29.483427811Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "6KS57ODY7HAXPPR7ZBOJHM3MTU",
+  "transcript": "convoy forty one fifty four turn right heading two three zero cleared visual approach runway two six speed one eight zero knots until five mile final speed one seven zero knots until five mile final",
+  "retry_transcript": "convoy forty one fifty four turn right heading two three zero cleared visual approach runway two six speed one eight zero knots until five mile final speed one seven zero knots until five mile final",
+  "whisper_duration_ms": 576.172,
+  "audio_duration_ms": 10568,
+  "processor": "GPU: NVIDIA GeForce RTX 3060 (12329MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "ENY4154",
+  "command": "R230 CVA26 S170/U5",
+  "stt_aircraft": {
+    "Envoy 41 54": {
+      "Callsign": "ENY4154",
+      "LastAddressed": true,
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Delsey": "DELSE",
+        "Jagal": "JAGAL",
+        "Phoenix": "KPHX",
+        "Prune": "PRUNN",
+        "Serun": "CERUN",
+        "Sky Harbor": "KPHX",
+        "Todre": "TODRE",
+        "Zemos": "ZEMOS",
+        "Zerlo": "ZERLO"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 25L": "I5L",
+        "ILS Runway 26": "I26",
+        "Visual Runway 25L": "V5L",
+        "Visual Runway 26": "V26"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two five left": "25L",
+        "visual approach runway two six": "26",
+        "visual runway two five left": "25L",
+        "visual runway two six": "26",
+        "visual two five left": "25L",
+        "visual two six": "26"
+      },
+      "ApproachFixes": {
+        "I26": {
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS",
+          "Zerlo": "ZERLO"
+        },
+        "I5L": {
+          "Budme": "BUDME",
+          "Fixar": "FIXAR",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE",
+          "Zerlo": "ZERLO"
+        },
+        "V26": {
+          "Delsey": "DELSE",
+          "Jagal": "JAGAL",
+          "Prune": "PRUNN",
+          "Serun": "CERUN",
+          "Todre": "TODRE",
+          "Zemos": "ZEMOS"
+        },
+        "V5L": {
+          "Budme": "BUDME",
+          "Conte": "KONTE",
+          "Gypsy": "GIPSE",
+          "Hamek": "HAMEK",
+          "Scade": "SCADE"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 26",
+      "STAR": "BRUSR1",
+      "Route": [
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "ZERLO",
+            "Location": "N033.35.37.390,W111.31.42.777"
+          },
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "CERUN",
+            "Location": "N033.26.22.978,W111.35.37.692",
+            "IAF": true
+          },
+          {
+            "Fix": "ZEMOS",
+            "Location": "N033.26.24.091,W111.40.10.153"
+          },
+          {
+            "Fix": "TODRE",
+            "Location": "N033.26.24.997,W111.44.28.249",
+            "IF": true
+          },
+          {
+            "Fix": "JAGAL",
+            "Location": "N033.26.25.739,W111.48.46.400"
+          },
+          {
+            "Fix": "PRUNN",
+            "Location": "N033.26.26.315,W111.52.44.007",
+            "FAF": true
+          },
+          {
+            "Fix": "DELSE",
+            "Location": "N033.26.26.810,W111.57.28.361"
+          }
+        ]
+      ],
+      "Position": "N033.28.49.302,W111.42.50.910",
+      "Altitude": 5000,
+      "Heading": 150,
+      "Speed": 230,
+      "AssignedHeading": 150,
+      "State": "arrival",
+      "ControllerFrequency": "1F",
+      "TrackingController": "1F"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Envoy 41 54 turn right heading two three zero cleared visual approach runway two six speed one eight zero knots until five miles final speed one seven zero knots until five miles final\"",
+    "[local-stt] tokens: [envoy 41 54 turn right heading two three zero cleared visual approach runway two six speed one eight zero knots until five miles final speed one seven zero knots until five miles final]",
+    "[local-stt]   [3,9) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R230] (evidence 12.90)",
+    "[local-stt]   [9,15) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA26] (evidence 14.10)",
+    "[local-stt]   [24,33) \"speed [to] {speed_steps}\" -\u003e [S170/U5] (evidence 23.70)",
+    "[local-stt] callsign ENY4154 [0,3): evidence 10.55 (name 1.00, ident 1.00), instructions 44.70 [R230 CVA26 S170/U5]",
+    "[local-stt] === DecodeTranscript END: \"ENY4154 R230 CVA26 S170/U5\" (time=35.9156ms) ==="
+  ],
+  "report": "2026-11-23/073229.483-2379"
+}

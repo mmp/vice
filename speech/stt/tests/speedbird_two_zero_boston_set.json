@@ -1,0 +1,22 @@
+{
+  "time": "2026-11-21T05:24:09.342792682Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "PXV4YZ6EDCTPI7RPHQBT24LGE7",
+  "transcript": "speedbird two zero boston set",
+  "retry_transcript": "speedbird two zero boston center",
+  "whisper_duration_ms": 1902.478,
+  "audio_duration_ms": 1736,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {},
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Speedbird Two Zero Boston Center\"",
+    "[local-stt] tokens: [speedbird two zero boston center]",
+    "[local-stt] === DecodeTranscript END: \"\" (time=0s) ==="
+  ],
+  "report": "2026-11-21/052409.342-1726"
+}

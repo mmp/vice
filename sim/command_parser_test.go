@@ -389,7 +389,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 // TestParseSTTTestCommands checks that the sim can parse every command that
 // the speech recognition tests expect the decoder to give it.
 func TestParseSTTTestCommands(t *testing.T) {
-	for _, dir := range []string{"../speech/stt/tests", "../speech/stt/failing_tests"} {
+	for _, dir := range []string{"../speech/stt/tests"} {
 		files, err := filepath.Glob(filepath.Join(dir, "*.json"))
 		if err != nil || len(files) == 0 {
 			t.Fatalf("%s: no test files: %v", dir, err)

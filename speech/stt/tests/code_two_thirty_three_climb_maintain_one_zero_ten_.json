@@ -1,0 +1,582 @@
+{
+  "time": "2026-11-29T00:14:52.031604104Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "QD4WY7UJQUZANLMXKVRTTUJCPJ",
+  "transcript": "code two thirty three climb maintain one zero ten thousand",
+  "retry_transcript": "fedex two thirty three climb maintain one zero ten thousand",
+  "whisper_duration_ms": 480.269,
+  "audio_duration_ms": 3784,
+  "processor": "GPU: NVIDIA GeForce RTX 3090 (24322MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "VXP233",
+  "command": "C100",
+  "stt_aircraft": {
+    "Avelo two 33": {
+      "Callsign": "VXP233",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Beads": "BEADS",
+        "M.J.": "EMJAY",
+        "New Haven": "KHVN",
+        "Toper": "TOPRR",
+        "Tweed": "KHVN",
+        "Yazoo": "YAZUU"
+      },
+      "DepartureAirport": "KHVN",
+      "SID": "BHAVN1",
+      "Route": [
+        "BEADS",
+        "EMJAY",
+        "TOPRR",
+        "YAZUU",
+        "ZIZZI",
+        "TBONN",
+        "CAANO",
+        "PAJET",
+        "ZJAAY",
+        "KALDA",
+        "KLAL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BEADS",
+          "Location": "N040.44.04.505,W072.32.34.220"
+        },
+        {
+          "Fix": "EMJAY",
+          "Location": "N040.05.34.890,W073.15.42.297"
+        },
+        {
+          "Fix": "TOPRR",
+          "Location": "N039.50.49.131,W073.32.12.028"
+        },
+        {
+          "Fix": "YAZUU",
+          "Location": "N039.24.44.829,W074.01.01.550"
+        },
+        {
+          "Fix": "ZIZZI",
+          "Location": "N038.56.26.466,W074.31.44.287"
+        },
+        {
+          "Fix": "TBONN",
+          "Location": "N038.45.02.828,W074.45.03.762"
+        },
+        {
+          "Fix": "CAANO",
+          "Location": "N038.31.46.375,W074.58.52.324"
+        },
+        {
+          "Fix": "PAJET",
+          "Location": "N038.28.04.135,W075.03.00.560"
+        },
+        {
+          "Fix": "ZJAAY",
+          "Location": "N038.03.09.953,W075.26.34.281"
+        },
+        {
+          "Fix": "KALDA",
+          "Location": "N037.50.31.059,W075.37.35.355"
+        },
+        {
+          "Fix": "KLAL",
+          "Location": "N027.59.15.498,W082.01.08.417"
+        }
+      ],
+      "Position": "N041.11.55.168,W072.53.49.348",
+      "HeadingLeg": true,
+      "Altitude": 2000,
+      "Heading": 200,
+      "Speed": 243,
+      "State": "departure",
+      "ControllerFrequency": "3H",
+      "TrackingController": "3H"
+    },
+    "ExecJet niner 66": {
+      "Callsign": "EJA966",
+      "AircraftType": "C68A",
+      "Fixes": {
+        "Bedford": "KBED",
+        "CALVERTON": "CCC",
+        "Hanscom": "KBED",
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "CandidateApproaches": {
+        "Visual Runway 15": "V15"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five": "15",
+        "visual one five": "15",
+        "visual runway one five": "15"
+      },
+      "AssignedApproach": "Visual Approach Runway 15",
+      "DepartureAirport": "KBED",
+      "STAR": "NELIE4",
+      "Route": [
+        "CCC",
+        "KFOK"
+      ],
+      "Altitude": 5000,
+      "Heading": 240,
+      "Speed": 272,
+      "State": "arrival",
+      "ControllerFrequency": "3B",
+      "TrackingController": "3B",
+      "LAHSORunways": [
+        "1",
+        "19",
+        "6",
+        "24"
+      ]
+    },
+    "ExecJet two 89": {
+      "Callsign": "EJA289",
+      "AircraftType": "E545",
+      "Fixes": {
+        "Bedford": "KBED",
+        "CALVERTON": "CCC",
+        "Hanscom": "KBED",
+        "Suffolk County": "KFOK",
+        "Wandi": "WANDI",
+        "Westhampton": "KFOK"
+      },
+      "CandidateApproaches": {
+        "Visual Runway 15": "V15"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five": "15",
+        "visual one five": "15",
+        "visual runway one five": "15"
+      },
+      "DepartureAirport": "KBED",
+      "STAR": "NELIE4",
+      "Route": [
+        "WANDI",
+        "CCC",
+        "KFOK"
+      ],
+      "Altitude": 5000,
+      "Heading": 221,
+      "Speed": 270,
+      "State": "arrival",
+      "ControllerFrequency": "3B",
+      "TrackingController": "3B",
+      "LAHSORunways": [
+        "1",
+        "19",
+        "6",
+        "24"
+      ]
+    },
+    "Moxy five 84": {
+      "Callsign": "MXY584",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "CALVERTON": "CCC",
+        "Formu": "FORMU",
+        "Islip": "KISP",
+        "Keyed": "KEYED",
+        "Lil Kim": "LILKM",
+        "MacArthur": "KISP",
+        "Riced": "RICED",
+        "Sardi": "SARDI",
+        "Wenga": "WENGA",
+        "Zivux": "ZIVUX"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five right": "15R",
+        "visual one five right": "15R",
+        "visual runway one five right": "15R"
+      },
+      "ApproachFixes": {
+        "R5R": {
+          "CALVERTON": "CCC",
+          "Formu": "FORMU",
+          "Wenga": "WENGA",
+          "Zivux": "ZIVUX"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 15R",
+      "DepartureAirport": "KVRB",
+      "STAR": "SARDI1",
+      "Route": [
+        "SARDI",
+        "RICED",
+        "KEYED",
+        "LILKM",
+        "KISP"
+      ],
+      "Altitude": 4000,
+      "Heading": 360,
+      "Speed": 260,
+      "AssignedHeading": 360,
+      "State": "arrival",
+      "ControllerFrequency": "3H",
+      "TrackingController": "3H",
+      "LAHSORunways": [
+        "6",
+        "24"
+      ]
+    },
+    "cessna one seventy-two six four brahvo": {
+      "Callsign": "N8364B/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Block Island State": "KBID",
+        "HAMPTON": "HTO",
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "DepartureAirport": "KFOK",
+      "Route": [
+        "HTO",
+        "KBID"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HTO",
+          "Location": "N040.55.08.395,W072.19.00.133"
+        },
+        {
+          "Fix": "KBID",
+          "Location": "N041.10.05.209,W071.34.40.206"
+        }
+      ],
+      "Position": "N040.48.56.824,W072.35.26.705",
+      "Altitude": 1306,
+      "Heading": 84,
+      "Speed": 104,
+      "State": "departure",
+      "ControllerFrequency": "3I",
+      "TrackingController": "B17",
+      "AddressingForm": 1
+    },
+    "cherokee six alpha charlie": {
+      "Callsign": "N616AC/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Elvis": "ELLVS",
+        "Gump": "GUUMP",
+        "HARTFORD": "HFD",
+        "New Haven": "KHVN",
+        "Soars": "SOARS",
+        "Sorry": "SORRY",
+        "Tweed": "KHVN",
+        "Westfield-Barnes": "KBAF",
+        "Yernu": "YERNU"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 20": "R20"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two zero": "20",
+        "visual runway two zero": "20",
+        "visual two zero": "20"
+      },
+      "ApproachFixes": {
+        "R20": {
+          "Elvis": "ELLVS",
+          "Gump": "GUUMP",
+          "HARTFORD": "HFD",
+          "Soars": "SOARS",
+          "Sorry": "SORRY",
+          "Yernu": "YERNU"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 20",
+      "DepartureAirport": "KBAF",
+      "Route": [
+        "KHVN"
+      ],
+      "Altitude": 8000,
+      "Heading": 231,
+      "Speed": 132,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "3O",
+      "AddressingForm": 1
+    },
+    "november eight four three zero brahvo": {
+      "Callsign": "N8430B",
+      "AircraftType": "P32R",
+      "Fixes": {
+        "CARMEL": "CMK",
+        "Islip": "KISP",
+        "MacArthur": "KISP",
+        "Morristown": "KMMU",
+        "Nyack": "NYACK",
+        "SPARTA": "SAX"
+      },
+      "DepartureAirport": "KISP",
+      "SID": "LONGI7",
+      "Route": [
+        "CMK",
+        "NYACK",
+        "SAX",
+        "KMMU"
+      ],
+      "Altitude": 1584,
+      "Heading": 60,
+      "Speed": 111,
+      "AssignedHeading": 60,
+      "State": "departure",
+      "ControllerFrequency": "3H",
+      "TrackingController": "1Y"
+    },
+    "november eight three six four brahvo": {
+      "Callsign": "N8364B",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Block Island State": "KBID",
+        "HAMPTON": "HTO",
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "DepartureAirport": "KFOK",
+      "Route": [
+        "HTO",
+        "KBID"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HTO",
+          "Location": "N040.55.08.395,W072.19.00.133"
+        },
+        {
+          "Fix": "KBID",
+          "Location": "N041.10.05.209,W071.34.40.206"
+        }
+      ],
+      "Position": "N040.48.56.824,W072.35.26.705",
+      "Altitude": 1306,
+      "Heading": 84,
+      "Speed": 104,
+      "State": "departure",
+      "ControllerFrequency": "3I",
+      "TrackingController": "B17"
+    },
+    "november seven six six mike alpha": {
+      "Callsign": "N766MA",
+      "AircraftType": "MU2",
+      "Fixes": {
+        "Dream": "DREEM",
+        "HARTFORD": "HFD",
+        "Islip": "KISP",
+        "MADISON": "MAD",
+        "MacArthur": "KISP",
+        "Norwood": "KOWD",
+        "We got": "WEGOT",
+        "Yodel": "YODEL"
+      },
+      "DepartureAirport": "KISP",
+      "SID": "LONGI7",
+      "Route": [
+        "MAD",
+        "YODEL",
+        "WEGOT",
+        "HFD",
+        "DREEM",
+        "KOWD"
+      ],
+      "Altitude": 9781,
+      "Heading": 35,
+      "Speed": 293,
+      "State": "departure",
+      "ControllerFrequency": "3H",
+      "TrackingController": "B17"
+    },
+    "november six one six alpha charlie": {
+      "Callsign": "N616AC",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Elvis": "ELLVS",
+        "Gump": "GUUMP",
+        "HARTFORD": "HFD",
+        "New Haven": "KHVN",
+        "Soars": "SOARS",
+        "Sorry": "SORRY",
+        "Tweed": "KHVN",
+        "Westfield-Barnes": "KBAF",
+        "Yernu": "YERNU"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 20": "R20"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two zero": "20",
+        "visual runway two zero": "20",
+        "visual two zero": "20"
+      },
+      "ApproachFixes": {
+        "R20": {
+          "Elvis": "ELLVS",
+          "Gump": "GUUMP",
+          "HARTFORD": "HFD",
+          "Soars": "SOARS",
+          "Sorry": "SORRY",
+          "Yernu": "YERNU"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 20",
+      "DepartureAirport": "KBAF",
+      "Route": [
+        "KHVN"
+      ],
+      "Altitude": 8000,
+      "Heading": 231,
+      "Speed": 132,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "3O"
+    },
+    "piper cherokee six alpha charlie": {
+      "Callsign": "N616AC/T",
+      "AircraftType": "P28A",
+      "Fixes": {
+        "Elvis": "ELLVS",
+        "Gump": "GUUMP",
+        "HARTFORD": "HFD",
+        "New Haven": "KHVN",
+        "Soars": "SOARS",
+        "Sorry": "SORRY",
+        "Tweed": "KHVN",
+        "Westfield-Barnes": "KBAF",
+        "Yernu": "YERNU"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 20": "R20"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two zero": "20",
+        "visual runway two zero": "20",
+        "visual two zero": "20"
+      },
+      "ApproachFixes": {
+        "R20": {
+          "Elvis": "ELLVS",
+          "Gump": "GUUMP",
+          "HARTFORD": "HFD",
+          "Soars": "SOARS",
+          "Sorry": "SORRY",
+          "Yernu": "YERNU"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 20",
+      "DepartureAirport": "KBAF",
+      "Route": [
+        "KHVN"
+      ],
+      "Altitude": 8000,
+      "Heading": 231,
+      "Speed": 132,
+      "State": "arrival",
+      "ControllerFrequency": "3O",
+      "TrackingController": "3O",
+      "AddressingForm": 1
+    },
+    "piper saratoga three zero brahvo": {
+      "Callsign": "N8430B/T",
+      "AircraftType": "P32R",
+      "Fixes": {
+        "CARMEL": "CMK",
+        "Islip": "KISP",
+        "MacArthur": "KISP",
+        "Morristown": "KMMU",
+        "Nyack": "NYACK",
+        "SPARTA": "SAX"
+      },
+      "DepartureAirport": "KISP",
+      "SID": "LONGI7",
+      "Route": [
+        "CMK",
+        "NYACK",
+        "SAX",
+        "KMMU"
+      ],
+      "Altitude": 1584,
+      "Heading": 60,
+      "Speed": 111,
+      "AssignedHeading": 60,
+      "State": "departure",
+      "ControllerFrequency": "3H",
+      "TrackingController": "1Y",
+      "AddressingForm": 1
+    },
+    "saratoga three zero brahvo": {
+      "Callsign": "N8430B/T",
+      "AircraftType": "P32R",
+      "Fixes": {
+        "CARMEL": "CMK",
+        "Islip": "KISP",
+        "MacArthur": "KISP",
+        "Morristown": "KMMU",
+        "Nyack": "NYACK",
+        "SPARTA": "SAX"
+      },
+      "DepartureAirport": "KISP",
+      "SID": "LONGI7",
+      "Route": [
+        "CMK",
+        "NYACK",
+        "SAX",
+        "KMMU"
+      ],
+      "Altitude": 1584,
+      "Heading": 60,
+      "Speed": 111,
+      "AssignedHeading": 60,
+      "State": "departure",
+      "ControllerFrequency": "3H",
+      "TrackingController": "1Y",
+      "AddressingForm": 1
+    },
+    "skyhawk six four brahvo": {
+      "Callsign": "N8364B/T",
+      "AircraftType": "C172",
+      "Fixes": {
+        "Block Island State": "KBID",
+        "HAMPTON": "HTO",
+        "Suffolk County": "KFOK",
+        "Westhampton": "KFOK"
+      },
+      "DepartureAirport": "KFOK",
+      "Route": [
+        "HTO",
+        "KBID"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "HTO",
+          "Location": "N040.55.08.395,W072.19.00.133"
+        },
+        {
+          "Fix": "KBID",
+          "Location": "N041.10.05.209,W071.34.40.206"
+        }
+      ],
+      "Position": "N040.48.56.824,W072.35.26.705",
+      "Altitude": 1306,
+      "Heading": 84,
+      "Speed": 104,
+      "State": "departure",
+      "ControllerFrequency": "3I",
+      "TrackingController": "B17",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"We have two thirty three climb maintain one zero ten thousand\"",
+    "[local-stt] tokens: [we have two thirty three climb maintain one zero ten thousand]",
+    "[local-stt]   [5,11) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C100] (evidence 16.25)",
+    "[local-stt] callsign VXP233 [2,5): evidence 4.15 (name 0.00, ident 1.00), instructions 14.25 [C100]",
+    "[local-stt] === DecodeTranscript END: \"VXP233 C100\" (time=4.7743ms) ==="
+  ],
+  "report": "2026-11-29/001452.031-142"
+}

@@ -1,0 +1,250 @@
+{
+  "time": "2026-11-22T20:43:36.460906271Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "november one two two see your radar contact two miles south of the active airport ah norf altimeter is three zero zero one",
+  "retry_transcript": "november one two two sierra radar contact two miles south of the active airport ah norfolk altimeter three zero zero one",
+  "whisper_duration_ms": 300.253,
+  "audio_duration_ms": 6856,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "Moxy four zero one": {
+      "Callsign": "MXY401",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "Drone": "DRONE",
+        "Norfolk": "KORF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Turks": "TERKS"
+        }
+      },
+      "STAR": "KOHLS1",
+      "Route": [
+        "DRONE",
+        "KORF"
+      ],
+      "Altitude": 11832,
+      "Heading": 50,
+      "Speed": 359,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "Southwest 25 68": {
+      "Callsign": "SWA2568",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Bahn": "BAAGN",
+        "Dults": "DULTS",
+        "Gump": "GUMPP",
+        "Gutly": "GUTLE",
+        "HARCUM": "HCM",
+        "Huxol": "HUXOL",
+        "Jehall": "JHALL",
+        "Lufsy": "LUFSY",
+        "Meeka": "MEEKA",
+        "NORFOLK": "ORF",
+        "Norfolk": "KORF",
+        "Omree": "OMRIE",
+        "Outla": "OUTLA",
+        "Turks": "TERKS"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23",
+        "RNAV Y Runway 23": "Y23",
+        "RNAV Z Runway 23": "Z23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "HARCUM": "HCM",
+          "Jehall": "JHALL",
+          "Lufsy": "LUFSY",
+          "NORFOLK": "ORF"
+        },
+        "Y23": {
+          "Bahn": "BAAGN",
+          "Dults": "DULTS",
+          "Gump": "GUMPP",
+          "Gutly": "GUTLE",
+          "Huxol": "HUXOL",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE"
+        },
+        "Z23": {
+          "Bahn": "BAAGN",
+          "Jehall": "JHALL",
+          "Omree": "OMRIE",
+          "Outla": "OUTLA",
+          "Turks": "TERKS"
+        }
+      },
+      "AssignedApproach": "Visual Approach Runway 23",
+      "STAR": "OUTLA1",
+      "Route": [
+        "OUTLA",
+        "MEEKA",
+        "KORF"
+      ],
+      "Altitude": 9140,
+      "Heading": 111,
+      "Speed": 326,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    },
+    "november eight one five eight romeo": {
+      "Callsign": "N8158R",
+      "Fixes": {
+        "Franklin": "KFKN",
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "Route": [
+        "KSBY"
+      ],
+      "Altitude": 7500,
+      "Heading": 18,
+      "Speed": 119,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november four six eight five kebeck": {
+      "Callsign": "N4685Q",
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Tangier Island": "KTGI"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 23": "R23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "R23": {
+          "Fubsy": "FUBSY",
+          "NORFOLK": "ORF",
+          "Zimon": "ZIMON"
+        }
+      },
+      "Route": [
+        "KCPK"
+      ],
+      "Altitude": 6500,
+      "Heading": 212,
+      "Speed": 194,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W"
+    },
+    "november one five three tango sierra": {
+      "Callsign": "N153TS",
+      "AircraftType": "DA42",
+      "Fixes": {
+        "Actup": "ACTUP",
+        "Bisel": "BYSEL",
+        "Kalda": "KALDA",
+        "Norfolk": "KORF",
+        "SEA ISLE": "SIE",
+        "Zjaay": "ZJAAY",
+        "howdy": "HOWYU",
+        "school": "SCHOL"
+      },
+      "SID": "HOLND1",
+      "Route": [
+        "SCHOL",
+        "KALDA",
+        "ZJAAY",
+        "BYSEL",
+        "HOWYU",
+        "ACTUP",
+        "SIE",
+        "KFRG"
+      ],
+      "Altitude": 9000,
+      "Heading": 63,
+      "Speed": 200,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "november one two two seven": {
+      "Callsign": "N1227",
+      "LastAddressed": true,
+      "Fixes": {
+        "Chesapeake": "KCPK",
+        "Kalda": "KALDA",
+        "Salisbury Ocean City Wicomico": "KSBY"
+      },
+      "Route": [
+        "KALDA",
+        "KSBY"
+      ],
+      "Altitude": 5500,
+      "Heading": 29,
+      "Speed": 123,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"November one two two sierra to contact two miles south of the ackerman county airport norfolk altimeter three zero zero one\"",
+    "[local-stt] tokens: [november one two two sierra to contact two miles south of the ackerman county airport norfolk altimeter three zero zero one]",
+    "[local-stt]   [6,10) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 10.55)",
+    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 14.20)",
+    "[local-stt] callsign N1227 [0,5): evidence 10.75 (name 1.00, ident 0.80), instructions 22.75 []",
+    "[local-stt]   [6,10) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 10.55)",
+    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 14.20)",
+    "[local-stt] callsign N1227 [0,4): evidence 8.43 (name 1.00, ident 0.80), instructions 22.75 []",
+    "[local-stt]   [6,10) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 10.55)",
+    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 14.20)",
+    "[local-stt] callsign N1227 [0,6): evidence 8.12 (name 1.00, ident 0.67), instructions 22.75 []",
+    "[local-stt]   [6,10) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 10.55)",
+    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 14.20)",
+    "[local-stt] callsign N1227 [0,3): evidence 6.92 (name 1.00, ident 0.60), instructions 22.75 []",
+    "[local-stt] === DecodeTranscript END: \"\" (time=33.6861ms) ==="
+  ],
+  "report": "2026-11-22/204336.460-1986"
+}

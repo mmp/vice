@@ -1,0 +1,196 @@
+{
+  "time": "2026-11-24T00:24:21.159257046Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "57BRP7SXDOUAROJWVUIBR77V7T",
+  "transcript": "delta fifty five thirty cleared direct finn",
+  "retry_transcript": "Delta Fifty Thirty cleared direct Finky",
+  "whisper_duration_ms": 475.802,
+  "audio_duration_ms": 2376,
+  "processor": "GPU: NVIDIA GeForce RTX 3070 (8232MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "DAL5530",
+  "command": "DFINKI",
+  "stt_aircraft": {
+    "Delta 55 30": {
+      "Callsign": "DAL5530",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Baypo": "BAYPO",
+        "Camjo": "CAMJO",
+        "Ecake": "ECAKE",
+        "Finki": "FINKI",
+        "Tampa": "KTPA",
+        "Wilon": "WILON",
+        "spring": "SPRNG"
+      },
+      "SID": "BAYPO2",
+      "Route": [
+        "FINKI",
+        "BAYPO",
+        "ECAKE",
+        "WILON",
+        "SPRNG",
+        "CAMJO",
+        "HEPAR",
+        "TEEEM",
+        "BLAAN",
+        "BWAGS",
+        "EFFAY",
+        "WNGUD",
+        "POLYY",
+        "RAANE",
+        "OGRAE",
+        "PEETT",
+        "BBDOL",
+        "KPHL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FINKI",
+          "Location": "N028.11.53.404,W082.34.33.394"
+        },
+        {
+          "Fix": "BAYPO",
+          "Location": "N028.21.46.370,W082.34.50.698"
+        },
+        {
+          "Fix": "ECAKE",
+          "Location": "N028.40.12.638,W082.35.18.493"
+        },
+        {
+          "Fix": "WILON",
+          "Location": "N029.25.04.234,W082.41.35.626"
+        },
+        {
+          "Fix": "SPRNG",
+          "Location": "N030.00.12.730,W082.41.22.415"
+        },
+        {
+          "Fix": "CAMJO",
+          "Location": "N030.30.31.997,W082.41.10.989"
+        },
+        {
+          "Fix": "HEPAR",
+          "Location": "N031.05.13.000,W082.33.46.016"
+        },
+        {
+          "Fix": "TEEEM",
+          "Location": "N032.08.41.205,W081.54.50.570"
+        },
+        {
+          "Fix": "BLAAN",
+          "Location": "N033.51.09.374,W080.53.32.759"
+        },
+        {
+          "Fix": "BWAGS",
+          "Location": "N034.00.03.776,W080.45.12.249"
+        },
+        {
+          "Fix": "EFFAY",
+          "Location": "N034.15.30.665,W080.30.37.930"
+        },
+        {
+          "Fix": "WNGUD",
+          "Location": "N034.41.53.163,W080.06.12.106"
+        },
+        {
+          "Fix": "POLYY",
+          "Location": "N034.48.37.543,W079.59.55.797"
+        },
+        {
+          "Fix": "RAANE",
+          "Location": "N035.09.21.978,W079.41.33.896"
+        },
+        {
+          "Fix": "OGRAE",
+          "Location": "N035.44.44.413,W079.11.07.721"
+        },
+        {
+          "Fix": "PEETT",
+          "Location": "N036.26.44.937,W078.34.16.173"
+        },
+        {
+          "Fix": "BBDOL",
+          "Location": "N037.38.09.207,W077.50.47.882"
+        },
+        {
+          "Fix": "KPHL",
+          "Location": "N039.52.19.494,W075.14.26.381"
+        }
+      ],
+      "Position": "N027.54.35.594,W082.33.51.564",
+      "HeadingLeg": true,
+      "Altitude": 3579,
+      "Heading": 203,
+      "Speed": 212,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "Southwest six 17": {
+      "Callsign": "SWA617",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Frogs": "FROGZ",
+        "Murdo": "MURDO",
+        "Pairs": "PAIRS",
+        "Sabe": "SABEE",
+        "Tampa": "KTPA",
+        "gandy": "GANDY"
+      },
+      "SID": "GANDY8",
+      "Route": [
+        "GANDY",
+        "PAIRS",
+        "MURDO",
+        "SABEE",
+        "FROGZ",
+        "KMIA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "GANDY",
+          "Location": "N027.46.05.251,W082.34.26.995"
+        },
+        {
+          "Fix": "PAIRS",
+          "Location": "N027.34.09.094,W082.28.47.243"
+        },
+        {
+          "Fix": "MURDO",
+          "Location": "N027.19.07.453,W082.19.45.919"
+        },
+        {
+          "Fix": "SABEE",
+          "Location": "N027.05.16.200,W082.11.29.337"
+        },
+        {
+          "Fix": "FROGZ",
+          "Location": "N025.54.47.438,W081.02.13.209"
+        },
+        {
+          "Fix": "KMIA",
+          "Location": "N025.47.43.298,W080.17.24.415"
+        }
+      ],
+      "Position": "N027.48.24.867,W082.34.23.424",
+      "Altitude": 7407,
+      "Heading": 188,
+      "Speed": 272,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Delta 55 30 cleared direct Finki\"",
+    "[local-stt] tokens: [delta 55 30 cleared direct finki]",
+    "[local-stt]   [3,6) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DFINKI] (evidence 10.30)",
+    "[local-stt] callsign DAL5530 [0,3): evidence 11.55 (name 1.00, ident 1.00), instructions 8.30 [DFINKI]",
+    "[local-stt] === DecodeTranscript END: \"DAL5530 DFINKI\" (time=2.5865ms) ==="
+  ],
+  "report": "2026-11-24/002421.159-3561"
+}

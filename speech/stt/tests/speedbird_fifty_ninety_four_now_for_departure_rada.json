@@ -1,0 +1,83 @@
+{
+  "time": "2026-11-22T20:26:57.527574282Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "SUBGOFIBLPQH7IXI75K5JFS5QT",
+  "transcript": "speedbird fifty ninety four now for departure radar contact turn right direct to nudi climb maintain one six sixteen thousand",
+  "retry_transcript": "speedbird fifty ninety four now for departure radar contact turn right direct to nudi climb and maintain one six sixteen thousand",
+  "whisper_duration_ms": 271.106,
+  "audio_duration_ms": 6600,
+  "processor": "GPU: NVIDIA GeForce RTX 4080 SUPER (16045MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "JIA5094",
+  "command": "RDNUTIY C160",
+  "stt_aircraft": {
+    "Blue Streak 50 94": {
+      "Callsign": "JIA5094",
+      "AircraftType": "CRJ9",
+      "Fixes": {
+        "Coupon": "COUPN",
+        "Norfolk": "KORF",
+        "Nutty": "NUTIY",
+        "Scotty P": "SCTYP"
+      },
+      "SID": "NUTIY1",
+      "Route": [
+        "SCTYP",
+        "NUTIY",
+        "COUPN",
+        "KCLT"
+      ],
+      "Altitude": 1558,
+      "Heading": 227,
+      "Speed": 174,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "november two six two alpha tango": {
+      "Callsign": "N262AT",
+      "LastAddressed": true,
+      "Fixes": {
+        "Hampton Roads Executive": "KPVG",
+        "Williamsburg Jamestown": "KJGG"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Foxei": "FOXEI",
+          "Jajae": "JAJAE",
+          "Yinuk": "YINUK"
+        }
+      },
+      "Altitude": 4337,
+      "Heading": 182,
+      "Speed": 125,
+      "State": "vfr flight following",
+      "ControllerFrequency": "1W",
+      "LAHSORunways": [
+        "2",
+        "20"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Blue Streak Fifty Ninety Four north for departure over to contact turn right direct to Nutty comma maintain one six sixteen thousand\"",
+    "[local-stt] tokens: [blue streak fifty ninety four north for departure over to contact turn right direct to nutty comma maintain one six sixteen thousand]",
+    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [10,12) \"contact tower [{frequency}]\" -\u003e [TO] (evidence 4.16)",
+    "[local-stt]   [12,16) \"[proceed] right [turn] direct [to] [at] {expected_fix}\" -\u003e [RDNUTIY] (evidence 8.17)",
+    "[local-stt]   [17,22) \"maintain [at] {altitude}\" -\u003e [A160] (evidence 16.30)",
+    "[local-stt] callsign JIA5094 [0,5): evidence 13.90 (name 1.00, ident 1.00), instructions 26.63 [TO RDNUTIY A160]",
+    "[local-stt] === DecodeTranscript END: \"JIA5094 TO RDNUTIY A160\" (time=13.6638ms) ==="
+  ],
+  "report": "2026-11-22/202657.527-1949"
+}

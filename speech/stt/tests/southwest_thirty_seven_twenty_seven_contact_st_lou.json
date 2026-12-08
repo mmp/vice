@@ -1,0 +1,714 @@
+{
+  "time": "2026-12-05T05:59:16.883868163Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "INX6R6W3DQNCMWXZNQWIQRDR32",
+  "transcript": "southwest thirty seven twenty seven contact st louis tower one two zero point zero five",
+  "whisper_duration_ms": 90.996,
+  "audio_duration_ms": 4040,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "SWA3727",
+  "command": "TO/120050",
+  "stt_aircraft": {
+    "American 22 89": {
+      "Callsign": "AAL2289",
+      "AircraftType": "A320",
+      "Fixes": {
+        "Hoot": "HOOOT",
+        "Hugba": "HUGBA",
+        "Jigim": "JIGIM",
+        "Kegbe": "KEGBE",
+        "Ozzie": "OZZEE",
+        "P J": "PEJAA",
+        "Snyder": "SNYDR",
+        "St. Louis Lambert": "KSTL",
+        "Zumla": "ZUMLA",
+        "flood": "FLUDD",
+        "foram": "FORAM"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29": "I29",
+        "ILS Runway 30L": "I3L",
+        "ILS Runway 30R": "I3R",
+        "Localizer Runway 30L": "L3L",
+        "Localizer Runway 30R": "L3R",
+        "RNAV Y Runway 29": "Y29",
+        "RNAV Y Runway 30L": "Y3L",
+        "RNAV Y Runway 30R": "Y3R",
+        "RNAV Z Runway 29": "Z29",
+        "RNAV Z Runway 30L": "Z3L",
+        "RNAV Z Runway 30R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero left": "30L",
+        "visual approach runway three zero right": "30R",
+        "visual approach runway two niner": "29",
+        "visual runway three zero left": "30L",
+        "visual runway three zero right": "30R",
+        "visual runway two niner": "29",
+        "visual three zero left": "30L",
+        "visual three zero right": "30R",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "I29": {
+          "Hugba": "HUGBA",
+          "Jigim": "JIGIM",
+          "Kegbe": "KEGBE",
+          "Zumla": "ZUMLA",
+          "foram": "FORAM"
+        },
+        "I3L": {
+          "Joyce": "JOICE",
+          "Moods": "MOODS",
+          "Torme": "TORME",
+          "fonti": "FONTI"
+        },
+        "I3R": {
+          "Hixom": "HIXOM",
+          "Riley": "RELEY",
+          "Tyrsh": "TYRSH",
+          "exhale": "EXALE"
+        },
+        "L3L": {
+          "Joyce": "JOICE",
+          "Moods": "MOODS",
+          "Torme": "TORME",
+          "fonti": "FONTI"
+        },
+        "L3R": {
+          "Hixom": "HIXOM",
+          "Riley": "RELEY",
+          "Tyrsh": "TYRSH",
+          "exhale": "EXALE"
+        },
+        "Y29": {
+          "Jigim": "JIGIM",
+          "Kegbe": "KEGBE",
+          "Zumla": "ZUMLA",
+          "foram": "FORAM"
+        },
+        "Y3L": {
+          "Sugar": "SUGAR",
+          "Torme": "TORME",
+          "Zetgo": "ZETGO",
+          "fonti": "FONTI"
+        },
+        "Y3R": {
+          "Hixom": "HIXOM",
+          "Riley": "RELEY",
+          "Sevta": "CEVTA",
+          "Tyrsh": "TYRSH",
+          "exhale": "EXALE"
+        },
+        "Z29": {
+          "Busso": "BUSSO",
+          "Demoto": "DMOTO",
+          "Doblez": "DOBLZ",
+          "Federko": "FDRKO",
+          "Hugba": "HUGBA",
+          "J R": "JYAAR",
+          "J V": "JVEEE",
+          "P J": "PEJAA",
+          "Rascal": "RSCAL",
+          "Shreck": "SHREC",
+          "Suter": "SUTRR",
+          "Tee Bee": "TEEBE",
+          "U City": "UCITY",
+          "Vermel": "VERML",
+          "Weaver": "WEVRR",
+          "Zumla": "ZUMLA"
+        },
+        "Z3L": {
+          "Almac": "ALMAC",
+          "Busso": "BUSSO",
+          "Doblez": "DOBLZ",
+          "Federko": "FDRKO",
+          "J R": "JYAAR",
+          "Kaace": "KAACE",
+          "Lizzik": "LIZZK",
+          "P J": "PEJAA",
+          "Say it": "SAYIT",
+          "Shreck": "SHREC",
+          "Tee Bee": "TEEBE",
+          "Zetgo": "ZETGO",
+          "fonti": "FONTI",
+          "slay": "SLAYY"
+        },
+        "Z3R": {
+          "Busso": "BUSSO",
+          "Demoto": "DMOTO",
+          "Doblez": "DOBLZ",
+          "Federko": "FDRKO",
+          "Hixom": "HIXOM",
+          "J R": "JYAAR",
+          "Leta": "LETAA",
+          "P J": "PEJAA",
+          "Rubeck": "RUBEC",
+          "Shreck": "SHREC",
+          "Tee Bee": "TEEBE",
+          "Tyrsh": "TYRSH",
+          "bakes": "BAKIZ",
+          "rem": "REHMM"
+        }
+      },
+      "AssignedApproach": "ILS Runway 29",
+      "DepartureAirport": "KDFW",
+      "STAR": "KAYLA3",
+      "Route": [
+        "OZZEE",
+        "SNYDR",
+        "HOOOT",
+        "PEJAA",
+        "FLUDD",
+        "KSTL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "OZZEE",
+          "Location": "N038.42.21.069,W090.43.19.008"
+        },
+        {
+          "Fix": "SNYDR",
+          "Location": "N038.42.52.105,W090.31.31.516"
+        },
+        {
+          "Fix": "HOOOT",
+          "Location": "N038.40.24.037,W090.26.31.397"
+        },
+        {
+          "Fix": "PEJAA",
+          "Location": "N038.38.32.100,W090.22.44.447"
+        },
+        {
+          "Fix": "FLUDD",
+          "Location": "N038.35.51.892,W090.17.20.679"
+        },
+        {
+          "Fix": "KSTL",
+          "Location": "N038.44.55.317,W090.22.12.092"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FORAM",
+            "Location": "N038.35.11.077,W090.03.33.601",
+            "IAF": true
+          },
+          {
+            "Fix": "ZUMLA",
+            "Location": "N038.36.09.758,W090.05.31.567"
+          },
+          {
+            "Fix": "HUGBA",
+            "Location": "N038.38.30.012,W090.10.13.916",
+            "IF": true
+          },
+          {
+            "Fix": "JIGIM",
+            "Location": "N038.40.05.209,W090.13.25.984"
+          },
+          {
+            "Fix": "KEGBE",
+            "Location": "N038.42.01.334,W090.17.20.734",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N038.42.05.811,W090.54.17.583",
+      "Altitude": 15132,
+      "Heading": 84,
+      "Speed": 386,
+      "State": "arrival",
+      "ControllerFrequency": "1Q",
+      "TrackingController": "1Q",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "6",
+        "24",
+        "6",
+        "24",
+        "6",
+        "24"
+      ]
+    },
+    "Southwest 15 57": {
+      "Callsign": "SWA1557",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "Hugba": "HUGBA",
+        "Jigim": "JIGIM",
+        "Kegbe": "KEGBE",
+        "St. Louis Lambert": "KSTL",
+        "Zumla": "ZUMLA",
+        "foram": "FORAM"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29": "I29",
+        "ILS Runway 30L": "I3L",
+        "ILS Runway 30R": "I3R",
+        "Localizer Runway 30L": "L3L",
+        "Localizer Runway 30R": "L3R",
+        "RNAV Y Runway 29": "Y29",
+        "RNAV Y Runway 30L": "Y3L",
+        "RNAV Y Runway 30R": "Y3R",
+        "RNAV Z Runway 29": "Z29",
+        "RNAV Z Runway 30L": "Z3L",
+        "RNAV Z Runway 30R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero left": "30L",
+        "visual approach runway three zero right": "30R",
+        "visual approach runway two niner": "29",
+        "visual runway three zero left": "30L",
+        "visual runway three zero right": "30R",
+        "visual runway two niner": "29",
+        "visual three zero left": "30L",
+        "visual three zero right": "30R",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "I29": {
+          "Hugba": "HUGBA",
+          "Jigim": "JIGIM",
+          "Kegbe": "KEGBE",
+          "Zumla": "ZUMLA",
+          "foram": "FORAM"
+        },
+        "I3L": {
+          "Joyce": "JOICE",
+          "Moods": "MOODS",
+          "Torme": "TORME",
+          "fonti": "FONTI"
+        },
+        "I3R": {
+          "Hixom": "HIXOM",
+          "Riley": "RELEY",
+          "Tyrsh": "TYRSH",
+          "exhale": "EXALE"
+        },
+        "L3L": {
+          "Joyce": "JOICE",
+          "Moods": "MOODS",
+          "Torme": "TORME",
+          "fonti": "FONTI"
+        },
+        "L3R": {
+          "Hixom": "HIXOM",
+          "Riley": "RELEY",
+          "Tyrsh": "TYRSH",
+          "exhale": "EXALE"
+        },
+        "Y29": {
+          "Jigim": "JIGIM",
+          "Kegbe": "KEGBE",
+          "Zumla": "ZUMLA",
+          "foram": "FORAM"
+        },
+        "Y3L": {
+          "Sugar": "SUGAR",
+          "Torme": "TORME",
+          "Zetgo": "ZETGO",
+          "fonti": "FONTI"
+        },
+        "Y3R": {
+          "Hixom": "HIXOM",
+          "Riley": "RELEY",
+          "Sevta": "CEVTA",
+          "Tyrsh": "TYRSH",
+          "exhale": "EXALE"
+        },
+        "Z29": {
+          "Busso": "BUSSO",
+          "Demoto": "DMOTO",
+          "Doblez": "DOBLZ",
+          "Federko": "FDRKO",
+          "Hugba": "HUGBA",
+          "J R": "JYAAR",
+          "J V": "JVEEE",
+          "P J": "PEJAA",
+          "Rascal": "RSCAL",
+          "Shreck": "SHREC",
+          "Suter": "SUTRR",
+          "Tee Bee": "TEEBE",
+          "U City": "UCITY",
+          "Vermel": "VERML",
+          "Weaver": "WEVRR",
+          "Zumla": "ZUMLA"
+        },
+        "Z3L": {
+          "Almac": "ALMAC",
+          "Busso": "BUSSO",
+          "Doblez": "DOBLZ",
+          "Federko": "FDRKO",
+          "J R": "JYAAR",
+          "Kaace": "KAACE",
+          "Lizzik": "LIZZK",
+          "P J": "PEJAA",
+          "Say it": "SAYIT",
+          "Shreck": "SHREC",
+          "Tee Bee": "TEEBE",
+          "Zetgo": "ZETGO",
+          "fonti": "FONTI",
+          "slay": "SLAYY"
+        },
+        "Z3R": {
+          "Busso": "BUSSO",
+          "Demoto": "DMOTO",
+          "Doblez": "DOBLZ",
+          "Federko": "FDRKO",
+          "Hixom": "HIXOM",
+          "J R": "JYAAR",
+          "Leta": "LETAA",
+          "P J": "PEJAA",
+          "Rubeck": "RUBEC",
+          "Shreck": "SHREC",
+          "Tee Bee": "TEEBE",
+          "Tyrsh": "TYRSH",
+          "bakes": "BAKIZ",
+          "rem": "REHMM"
+        }
+      },
+      "AssignedApproach": "ILS Runway 29",
+      "DepartureAirport": "KBWI",
+      "STAR": "BOOSH3",
+      "Route": [
+        "KSTL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSTL",
+          "Location": "N038.44.55.317,W090.22.12.092"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FORAM",
+            "Location": "N038.35.11.077,W090.03.33.601",
+            "IAF": true
+          },
+          {
+            "Fix": "ZUMLA",
+            "Location": "N038.36.09.758,W090.05.31.567"
+          },
+          {
+            "Fix": "HUGBA",
+            "Location": "N038.38.30.012,W090.10.13.916",
+            "IF": true
+          },
+          {
+            "Fix": "JIGIM",
+            "Location": "N038.40.05.209,W090.13.25.984"
+          },
+          {
+            "Fix": "KEGBE",
+            "Location": "N038.42.01.334,W090.17.20.734",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N038.23.13.327,W090.05.54.061",
+      "Altitude": 7583,
+      "Heading": 354,
+      "Speed": 259,
+      "State": "arrival",
+      "ControllerFrequency": "1J",
+      "TrackingController": "1J",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "6",
+        "24",
+        "6",
+        "24",
+        "6",
+        "24"
+      ]
+    },
+    "Southwest 37 27": {
+      "Callsign": "SWA3727",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Kegbe": "KEGBE",
+        "St. Louis Lambert": "KSTL"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 29": "I29",
+        "ILS Runway 30L": "I3L",
+        "ILS Runway 30R": "I3R",
+        "Localizer Runway 30L": "L3L",
+        "Localizer Runway 30R": "L3R",
+        "RNAV Y Runway 29": "Y29",
+        "RNAV Y Runway 30L": "Y3L",
+        "RNAV Y Runway 30R": "Y3R",
+        "RNAV Z Runway 29": "Z29",
+        "RNAV Z Runway 30L": "Z3L",
+        "RNAV Z Runway 30R": "Z3R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three zero left": "30L",
+        "visual approach runway three zero right": "30R",
+        "visual approach runway two niner": "29",
+        "visual runway three zero left": "30L",
+        "visual runway three zero right": "30R",
+        "visual runway two niner": "29",
+        "visual three zero left": "30L",
+        "visual three zero right": "30R",
+        "visual two niner": "29"
+      },
+      "ApproachFixes": {
+        "I29": {
+          "Hugba": "HUGBA",
+          "Jigim": "JIGIM",
+          "Kegbe": "KEGBE",
+          "Zumla": "ZUMLA",
+          "foram": "FORAM"
+        },
+        "I3L": {
+          "Joyce": "JOICE",
+          "Moods": "MOODS",
+          "Torme": "TORME",
+          "fonti": "FONTI"
+        },
+        "I3R": {
+          "Hixom": "HIXOM",
+          "Riley": "RELEY",
+          "Tyrsh": "TYRSH",
+          "exhale": "EXALE"
+        },
+        "L3L": {
+          "Joyce": "JOICE",
+          "Moods": "MOODS",
+          "Torme": "TORME",
+          "fonti": "FONTI"
+        },
+        "L3R": {
+          "Hixom": "HIXOM",
+          "Riley": "RELEY",
+          "Tyrsh": "TYRSH",
+          "exhale": "EXALE"
+        },
+        "Y29": {
+          "Jigim": "JIGIM",
+          "Kegbe": "KEGBE",
+          "Zumla": "ZUMLA",
+          "foram": "FORAM"
+        },
+        "Y3L": {
+          "Sugar": "SUGAR",
+          "Torme": "TORME",
+          "Zetgo": "ZETGO",
+          "fonti": "FONTI"
+        },
+        "Y3R": {
+          "Hixom": "HIXOM",
+          "Riley": "RELEY",
+          "Sevta": "CEVTA",
+          "Tyrsh": "TYRSH",
+          "exhale": "EXALE"
+        },
+        "Z29": {
+          "Busso": "BUSSO",
+          "Demoto": "DMOTO",
+          "Doblez": "DOBLZ",
+          "Federko": "FDRKO",
+          "Hugba": "HUGBA",
+          "J R": "JYAAR",
+          "J V": "JVEEE",
+          "P J": "PEJAA",
+          "Rascal": "RSCAL",
+          "Shreck": "SHREC",
+          "Suter": "SUTRR",
+          "Tee Bee": "TEEBE",
+          "U City": "UCITY",
+          "Vermel": "VERML",
+          "Weaver": "WEVRR",
+          "Zumla": "ZUMLA"
+        },
+        "Z3L": {
+          "Almac": "ALMAC",
+          "Busso": "BUSSO",
+          "Doblez": "DOBLZ",
+          "Federko": "FDRKO",
+          "J R": "JYAAR",
+          "Kaace": "KAACE",
+          "Lizzik": "LIZZK",
+          "P J": "PEJAA",
+          "Say it": "SAYIT",
+          "Shreck": "SHREC",
+          "Tee Bee": "TEEBE",
+          "Zetgo": "ZETGO",
+          "fonti": "FONTI",
+          "slay": "SLAYY"
+        },
+        "Z3R": {
+          "Busso": "BUSSO",
+          "Demoto": "DMOTO",
+          "Doblez": "DOBLZ",
+          "Federko": "FDRKO",
+          "Hixom": "HIXOM",
+          "J R": "JYAAR",
+          "Leta": "LETAA",
+          "P J": "PEJAA",
+          "Rubeck": "RUBEC",
+          "Shreck": "SHREC",
+          "Tee Bee": "TEEBE",
+          "Tyrsh": "TYRSH",
+          "bakes": "BAKIZ",
+          "rem": "REHMM"
+        }
+      },
+      "AssignedApproach": "ILS Runway 29",
+      "DepartureAirport": "KLAX",
+      "STAR": "KAYLA3",
+      "Route": [
+        "KEGBE",
+        "KSTL"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KEGBE",
+          "Location": "N038.42.01.334,W090.17.20.734"
+        },
+        {
+          "Fix": "KSTL",
+          "Location": "N038.44.55.317,W090.22.12.092"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "FORAM",
+            "Location": "N038.35.11.077,W090.03.33.601",
+            "IAF": true
+          },
+          {
+            "Fix": "ZUMLA",
+            "Location": "N038.36.09.758,W090.05.31.567"
+          },
+          {
+            "Fix": "HUGBA",
+            "Location": "N038.38.30.012,W090.10.13.916",
+            "IF": true
+          },
+          {
+            "Fix": "JIGIM",
+            "Location": "N038.40.05.209,W090.13.25.984"
+          },
+          {
+            "Fix": "KEGBE",
+            "Location": "N038.42.01.334,W090.17.20.734",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N038.41.32.166,W090.16.19.678",
+      "Altitude": 2583,
+      "Heading": 302,
+      "Speed": 166,
+      "State": "cleared approach",
+      "ControllerFrequency": "1Q",
+      "TrackingController": "1Q",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "6",
+        "24",
+        "6",
+        "24",
+        "6",
+        "24"
+      ]
+    },
+    "Southwest 38 81": {
+      "Callsign": "SWA3881",
+      "AircraftType": "B38M",
+      "Fixes": {
+        "BIBLE GROVE": "BIB",
+        "Dobler": "DOBLR",
+        "Jay Hart": "JHART",
+        "K I": "KAEYE",
+        "Kelly": "KELLY",
+        "Lennox": "LENXX",
+        "Rinte": "RINTE",
+        "SHELBYVILLE": "SHB",
+        "St. Louis Lambert": "KSTL",
+        "worke": "WORKE"
+      },
+      "DepartureAirport": "KSTL",
+      "SID": "JHART7",
+      "Route": [
+        "LENXX",
+        "KAEYE",
+        "JHART",
+        "DOBLR",
+        "BIB",
+        "WORKE",
+        "KELLY",
+        "SHB",
+        "RINTE",
+        "KLGA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "LENXX",
+          "Location": "N038.54.04.001,W090.18.47.005"
+        },
+        {
+          "Fix": "KAEYE",
+          "Location": "N038.53.23.942,W090.13.43.892"
+        },
+        {
+          "Fix": "JHART",
+          "Location": "N038.47.32.792,W089.30.39.111"
+        },
+        {
+          "Fix": "DOBLR",
+          "Location": "N038.50.31.910,W089.07.10.938"
+        },
+        {
+          "Fix": "BIB",
+          "Location": "N038.55.13.243,W088.28.54.494"
+        },
+        {
+          "Fix": "WORKE",
+          "Location": "N039.07.02.946,W087.46.25.226"
+        },
+        {
+          "Fix": "KELLY",
+          "Location": "N039.24.49.251,W086.40.16.937"
+        },
+        {
+          "Fix": "SHB",
+          "Location": "N039.37.57.149,W085.49.27.544"
+        },
+        {
+          "Fix": "RINTE",
+          "Location": "N040.17.16.106,W084.02.34.495"
+        },
+        {
+          "Fix": "KLGA",
+          "Location": "N040.46.38.066,W073.52.21.375"
+        }
+      ],
+      "Position": "N038.51.51.671,W090.23.56.654",
+      "Altitude": 6715,
+      "Heading": 23,
+      "Speed": 264,
+      "State": "departure",
+      "ControllerFrequency": "1E",
+      "TrackingController": "1E",
+      "TrackedByUser": true
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"southwest thirty seven twenty seven contact st louis tower one two zero point zero five\"",
+    "[local-stt] tokens: [southwest thirty seven twenty seven contact st louis tower one two zero point zero five]",
+    "[local-stt]   [5,15) \"contact {any_word} tower [{frequency}]\" -\u003e [TO/120050] (evidence 16.34)",
+    "[local-stt] callsign SWA3727 [0,5): evidence 17.15 (name 1.00, ident 1.00), instructions 14.34 [TO/120050]",
+    "[local-stt] === DecodeTranscript END: \"SWA3727 TO/120050\" (time=10.5226ms) ==="
+  ],
+  "report": "2026-12-05/055916.883-1733"
+}

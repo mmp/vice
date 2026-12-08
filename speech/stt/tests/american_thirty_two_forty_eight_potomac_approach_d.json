@@ -1,0 +1,229 @@
+{
+  "time": "2026-12-07T01:28:26.85697826Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "72ASGV4C2MECHWQKQ7STA6T4LT",
+  "transcript": "american thirty two forty eight potomac approach descend and maintain two thousand",
+  "whisper_duration_ms": 46.142,
+  "audio_duration_ms": 3784,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "AAL3248",
+  "command": "D20",
+  "stt_aircraft": {
+    "American 32 48": {
+      "Callsign": "AAL3248",
+      "LastHeard": true,
+      "AircraftType": "A319",
+      "Fixes": {
+        "Badden": "BADDN",
+        "Cavdee": "CAVDI",
+        "Felty": "FELTY",
+        "Hitek": "HITEK",
+        "Katrin": "KATRN",
+        "Ronald Reagan Washington National": "KDCA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1": "ILS",
+        "Mount Vernon Visual Runway 1": "MTV",
+        "RNAV Runway 1": "R1",
+        "RNAV Runway 33": "R33"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one": "1",
+        "visual approach runway three three": "33",
+        "visual one": "1",
+        "visual runway one": "1",
+        "visual runway three three": "33",
+        "visual three three": "33"
+      },
+      "ApproachFixes": {
+        "ILS": {
+          "Badden": "BADDN",
+          "Katrin": "KATRN"
+        },
+        "MTV": {
+          "Badden": "BADDN",
+          "Katrin": "KATRN"
+        },
+        "R1": {
+          "Badden": "BADDN",
+          "Jaral": "JARAL",
+          "Katrin": "KATRN"
+        },
+        "R33": {
+          "Id-tek": "IDTEK",
+          "Katrin": "KATRN",
+          "Nadse": "NADSE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 1",
+      "DepartureAirport": "KBDL",
+      "STAR": "CLIPR3",
+      "Route": [
+        "FELTY",
+        "HITEK",
+        "CAVDI",
+        "KDCA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "FELTY",
+          "Location": "N038.46.46.155,W076.56.40.790"
+        },
+        {
+          "Fix": "HITEK",
+          "Location": "N038.41.19.010,W076.56.09.012"
+        },
+        {
+          "Fix": "CAVDI",
+          "Location": "N038.25.33.430,W076.54.43.483"
+        },
+        {
+          "Fix": "KDCA",
+          "Location": "N038.51.05.185,W077.02.15.791"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "KATRN",
+            "Location": "N038.40.53.906,W077.01.14.377",
+            "IF": true
+          },
+          {
+            "Fix": "BADDN",
+            "Location": "N038.45.41.047,W077.01.43.244",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N038.51.34.628,W076.56.31.287",
+      "Altitude": 6126,
+      "Heading": 198,
+      "Speed": 262,
+      "State": "arrival",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4",
+        "22",
+        "15",
+        "33",
+        "1",
+        "19",
+        "4",
+        "22"
+      ]
+    },
+    "Delta eight 50": {
+      "Callsign": "DAL850",
+      "LastAddressed": true,
+      "AircraftType": "A320",
+      "Fixes": {
+        "Badden": "BADDN",
+        "Katrin": "KATRN",
+        "Ronald Reagan Washington National": "KDCA"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1": "ILS",
+        "Mount Vernon Visual Runway 1": "MTV",
+        "RNAV Runway 1": "R1",
+        "RNAV Runway 33": "R33"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one": "1",
+        "visual approach runway three three": "33",
+        "visual one": "1",
+        "visual runway one": "1",
+        "visual runway three three": "33",
+        "visual three three": "33"
+      },
+      "ApproachFixes": {
+        "ILS": {
+          "Badden": "BADDN",
+          "Katrin": "KATRN"
+        },
+        "MTV": {
+          "Badden": "BADDN",
+          "Katrin": "KATRN"
+        },
+        "R1": {
+          "Badden": "BADDN",
+          "Jaral": "JARAL",
+          "Katrin": "KATRN"
+        },
+        "R33": {
+          "Id-tek": "IDTEK",
+          "Katrin": "KATRN",
+          "Nadse": "NADSE"
+        }
+      },
+      "AssignedApproach": "ILS Runway 1",
+      "DepartureAirport": "KATL",
+      "STAR": "CAPSS4",
+      "Route": [
+        "KATRN",
+        "BADDN",
+        "KDCA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KATRN",
+          "Location": "N038.40.53.906,W077.01.14.377"
+        },
+        {
+          "Fix": "BADDN",
+          "Location": "N038.45.41.047,W077.01.43.244"
+        },
+        {
+          "Fix": "KDCA",
+          "Location": "N038.51.05.185,W077.02.15.791"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "KATRN",
+            "Location": "N038.40.53.906,W077.01.14.377",
+            "IF": true
+          },
+          {
+            "Fix": "BADDN",
+            "Location": "N038.45.41.047,W077.01.43.244",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N038.29.54.534,W077.02.08.732",
+      "Altitude": 5250,
+      "Heading": 27,
+      "Speed": 254,
+      "State": "cleared approach",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "4",
+        "22",
+        "15",
+        "33",
+        "1",
+        "19",
+        "4",
+        "22"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"american thirty two forty eight potomac approach descend and maintain two thousand\"",
+    "[local-stt] tokens: [american thirty two forty eight potomac approach descend and maintain two thousand]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,12) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D20] (evidence 14.50)",
+    "[local-stt] callsign AAL3248 [0,5): evidence 13.65 (name 1.00, ident 1.00), instructions 14.60 [D20]",
+    "[local-stt] === DecodeTranscript END: \"AAL3248 D20\" (time=9.6149ms) ==="
+  ],
+  "report": "2026-12-07/012826.856-3973"
+}

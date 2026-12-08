@@ -4,11 +4,11 @@
   "msg": "STT command",
   "session_id": "ELYUI3PFLW3CELCGJRE7Q3RRJF",
   "transcript": "november zero uniform yankee",
-  "whisper_prompt": "landing the parallel, maintain visual separation, caution wake turbulence, the airport is at your, the field is at your, visual approach, airport in sight, field in sight, maintain mach, say mach, mach, expect further clearance, right turns, left turns, minute legs, radial inbound, as published, hold, good rate, expedite descent, expedite climb, arrival, descend via, climb via, cleared straight-in, flight level, on the localizer, until established, cleared, established, miles from, reduce to final approach speed, radar contact, altimeter, ident, squawk, vectors, expect, contact tower, maintain maximum forward speed, reduce speed to, expect the, proceed direct, fly heading, turn right, turn left, cleared direct, direct, maintain, descend and maintain, climb and maintain, niner, india, foxtrot, alpha, information, Rays three, Matty six, Dades two, Bullfrog three, Bangs two, Tides one, Bay-po two, Zaplin, Uflix, cobox, Zadsa, Detse, Donhu, two eight, one niner right, one niner left, one eight, one four, runway, r-nav, I L S, Southwest five 87, Southwest 24 zero one, Southwest two 14, SkyWest 55 10, embraer legacy seven lima whiskey, legacy six hundred seven lima whiskey, november niner four seven lima whiskey, mustang three romeo tango, citation mustang three romeo tango, november four one three romeo tango, citation zero uniform yankee, november four zero uniform yankee, mustang two romeo mike, citation mustang two romeo mike, november two four two romeo mike, Frontier Flight niner 88, Delta 42 76 heavy, American eight zero three, American 69, American one 35, wipso, Retme, SARASOTA, Zepum, Jambob, Venue, bring, Cuvna, Darbs, Fadi, spring, entah, Hyron, Ecade, Bolts, Mera, Wilon, Jackball, Jetstream, Hidos, Pomse, Tides, Matty, Frugal, Gilda, Kidle, ST PETERSBURG, Ecake, Lisa F, Lizard, Deside, Raise, Bucks, Fins, Ahoy, Pasoy, Conde, Bangs, slop, Baypo, Guzda, Dades, Thong, Sarasota Bradenton International Airport, Lakeland Linder International Airport, St. Petersburg Clearwater International Airport, Finki, Tampa International Airport.",
+  "retry_transcript": "november zero uniform yankee",
   "whisper_duration_ms": 258.884,
   "audio_duration_ms": 3272,
   "processor": "GPU: NVIDIA GeForce RTX 3080 (10267MB)",
-  "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "N40UY",
   "command": "AGAIN",
   "stt_aircraft": {
@@ -63,7 +63,7 @@
         },
         "I9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE"
         },
@@ -79,7 +79,7 @@
         },
         "R9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE",
           "Zeshy": "ZESHY"
@@ -139,7 +139,7 @@
         },
         "I9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE"
         },
@@ -155,7 +155,7 @@
         },
         "R9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE",
           "Zeshy": "ZESHY"
@@ -230,7 +230,7 @@
       "AircraftType": "A319",
       "Fixes": {
         "Fadi": "FADDI",
-        "Jambob": "JMBOB",
+        "Jim Bob": "JMBOB",
         "Mera": "MERRA",
         "ST PETERSBURG": "PIE",
         "Tampa": "KTPA",
@@ -257,7 +257,7 @@
         },
         "I9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE"
         },
@@ -273,7 +273,7 @@
         },
         "R9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE",
           "Zeshy": "ZESHY"
@@ -342,9 +342,9 @@
       "Fixes": {
         "Fadi": "FADDI",
         "Hidos": "HIDOS",
-        "Jambob": "JMBOB",
+        "Jim Bob": "JMBOB",
         "Mera": "MERRA",
-        "Raise": "RAYZZ",
+        "Rays": "RAYZZ",
         "ST PETERSBURG": "PIE",
         "Tampa": "KTPA",
         "Venue": "VENNU",
@@ -371,7 +371,7 @@
         },
         "I9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE"
         },
@@ -387,7 +387,7 @@
         },
         "R9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE",
           "Zeshy": "ZESHY"
@@ -448,7 +448,7 @@
         },
         "I9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE"
         },
@@ -464,7 +464,7 @@
         },
         "R9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE",
           "Zeshy": "ZESHY"
@@ -522,7 +522,7 @@
         },
         "I9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE"
         },
@@ -538,7 +538,7 @@
         },
         "R9R": {
           "Fadi": "FADDI",
-          "Jambob": "JMBOB",
+          "Jim Bob": "JMBOB",
           "Mera": "MERRA",
           "ST PETERSBURG": "PIE",
           "Zeshy": "ZESHY"
@@ -626,7 +626,7 @@
         "Clearwater": "KPIE",
         "Darbs": "DARBS",
         "Kidle": "KIDLE",
-        "Ocala International Airport - Jim Taylor": "KOCF",
+        "Ocala": "KOCF",
         "ST PETERSBURG": "PIE",
         "Zepum": "ZEPUM",
         "wipso": "WIPSO"
@@ -766,7 +766,7 @@
         "23"
       ]
     },
-    "legacy six hundred seven lima whiskey": {
+    "legacy four fifty seven lima whiskey": {
       "Callsign": "N947LW/T",
       "AircraftType": "E545",
       "Fixes": {
@@ -869,7 +869,7 @@
         "Clearwater": "KPIE",
         "Darbs": "DARBS",
         "Kidle": "KIDLE",
-        "Ocala International Airport - Jim Taylor": "KOCF",
+        "Ocala": "KOCF",
         "ST PETERSBURG": "PIE",
         "Zepum": "ZEPUM",
         "wipso": "WIPSO"
@@ -1068,7 +1068,7 @@
         "Clearwater": "KPIE",
         "Darbs": "DARBS",
         "Kidle": "KIDLE",
-        "Ocala International Airport - Jim Taylor": "KOCF",
+        "Ocala": "KOCF",
         "ST PETERSBURG": "PIE",
         "Zepum": "ZEPUM",
         "wipso": "WIPSO"
@@ -1115,6 +1115,47 @@
       "LAHSORunways": [
         "4",
         "22"
+      ]
+    },
+    "praetor five hundred seven lima whiskey": {
+      "Callsign": "N947LW/T",
+      "AircraftType": "E545",
+      "Fixes": {
+        "Lakeland Linder": "KLAL",
+        "Matty": "MAATY"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 28": "R28"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two eight": "28",
+        "visual runway two eight": "28",
+        "visual two eight": "28"
+      },
+      "ApproachFixes": {
+        "R28": {
+          "Conde": "KONDE",
+          "Cuvna": "CUVNA",
+          "Ecade": "ECADE",
+          "Gilda": "GILDE",
+          "Retme": "RETME"
+        }
+      },
+      "STAR": "MAATY6",
+      "Route": [
+        "MAATY",
+        "KLAL"
+      ],
+      "Altitude": 12866,
+      "Heading": 160,
+      "Speed": 308,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "5",
+        "23"
       ]
     }
   },

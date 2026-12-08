@@ -1,0 +1,234 @@
+{
+  "time": "2026-12-06T01:25:05.399543914Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "KOWMFSV6EE4K2HNZC72NWJWVEQ",
+  "transcript": "frontier flight six eighty six potomac approach are you up",
+  "whisper_duration_ms": 53.787,
+  "audio_duration_ms": 3016,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "FFT686",
+  "command": "UP",
+  "stt_aircraft": {
+    "Delta seven 37": {
+      "Callsign": "DAL737",
+      "AircraftType": "A319",
+      "Fixes": {
+        "Baam": "BAAAM",
+        "Daric": "DARIC",
+        "Firop": "FIROP",
+        "Fonvi": "FONVI",
+        "Greys": "GREYZ",
+        "Jubol": "JUBOL",
+        "Pack": "PACKE",
+        "Ronald Reagan Washington National": "KDCA",
+        "Sunny": "SUNEY",
+        "Wirso": "WIRSO"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15": "R15",
+        "RNAV Y Runway 19": "RY9",
+        "RNAV Z Runway 19": "RZ9",
+        "River Visual Runway 19": "RIV"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five": "15",
+        "visual approach runway one niner": "19",
+        "visual one five": "15",
+        "visual one niner": "19",
+        "visual runway one five": "15",
+        "visual runway one niner": "19"
+      },
+      "ApproachFixes": {
+        "R15": {
+          "Avole": "AVOLE",
+          "Punkin": "PUNKN"
+        },
+        "RIV": {
+          "Daric": "DARIC",
+          "Fergi": "FERGI"
+        },
+        "RY9": {
+          "Dalla": "DALLA",
+          "Daric": "DARIC",
+          "Rork": "RORRK",
+          "Sunny": "SUNEY",
+          "Udere": "UDERE",
+          "slacker": "SLAKR"
+        },
+        "RZ9": {
+          "Daric": "DARIC",
+          "Firop": "FIROP",
+          "Fonvi": "FONVI",
+          "Greys": "GREYZ",
+          "Jubol": "JUBOL",
+          "Sunny": "SUNEY",
+          "Wirso": "WIRSO"
+        }
+      },
+      "AssignedApproach": "RNAV Z Runway 19",
+      "DepartureAirport": "KATL",
+      "STAR": "CAPSS4",
+      "Route": [
+        "BAAAM",
+        "PACKE",
+        "KDCA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BAAAM",
+          "Location": "N038.49.55.010,W077.07.03.275"
+        },
+        {
+          "Fix": "PACKE",
+          "Location": "N038.55.54.414,W077.14.30.584"
+        },
+        {
+          "Fix": "KDCA",
+          "Location": "N038.51.05.185,W077.02.15.791"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "DARIC",
+            "Location": "N038.57.54.055,W077.09.11.486",
+            "IF": true
+          },
+          {
+            "Fix": "SUNEY",
+            "Location": "N038.56.01.692,W077.07.06.681",
+            "FAF": true
+          },
+          {
+            "Fix": "GREYZ",
+            "Location": "N038.55.05.525,W077.06.30.261"
+          },
+          {
+            "Fix": "FONVI",
+            "Location": "N038.54.17.611,W077.05.08.166"
+          },
+          {
+            "Fix": "JUBOL",
+            "Location": "N038.53.54.896,W077.04.10.213"
+          },
+          {
+            "Fix": "WIRSO",
+            "Location": "N038.52.55.488,W077.02.48.475"
+          },
+          {
+            "Fix": "FIROP",
+            "Location": "N038.52.13.918,W077.02.22.794"
+          }
+        ]
+      ],
+      "Position": "N038.45.29.800,W077.03.53.294",
+      "Altitude": 7670,
+      "Heading": 2,
+      "Speed": 300,
+      "State": "arrival",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "1",
+        "19",
+        "4",
+        "22",
+        "4",
+        "22",
+        "15",
+        "33"
+      ]
+    },
+    "Frontier Flight six 86": {
+      "Callsign": "FFT686",
+      "AircraftType": "A20N",
+      "Fixes": {
+        "Ronald Reagan Washington National": "KDCA"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 15": "R15",
+        "RNAV Y Runway 19": "RY9",
+        "RNAV Z Runway 19": "RZ9",
+        "River Visual Runway 19": "RIV"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one five": "15",
+        "visual approach runway one niner": "19",
+        "visual one five": "15",
+        "visual one niner": "19",
+        "visual runway one five": "15",
+        "visual runway one niner": "19"
+      },
+      "ApproachFixes": {
+        "R15": {
+          "Avole": "AVOLE",
+          "Punkin": "PUNKN"
+        },
+        "RIV": {
+          "Daric": "DARIC",
+          "Fergi": "FERGI"
+        },
+        "RY9": {
+          "Dalla": "DALLA",
+          "Daric": "DARIC",
+          "Rork": "RORRK",
+          "Sunny": "SUNEY",
+          "Udere": "UDERE",
+          "slacker": "SLAKR"
+        },
+        "RZ9": {
+          "Daric": "DARIC",
+          "Firop": "FIROP",
+          "Fonvi": "FONVI",
+          "Greys": "GREYZ",
+          "Jubol": "JUBOL",
+          "Sunny": "SUNEY",
+          "Wirso": "WIRSO"
+        }
+      },
+      "DepartureAirport": "KDEN",
+      "STAR": "FRDMM7",
+      "Route": [
+        "KDCA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KDCA",
+          "Location": "N038.51.05.185,W077.02.15.791"
+        }
+      ],
+      "Position": "N038.55.47.836,W077.23.11.473",
+      "Altitude": 6669,
+      "Heading": 96,
+      "Speed": 299,
+      "AssignedHeading": 70,
+      "State": "arrival",
+      "ControllerFrequency": "1V",
+      "TrackingController": "1V",
+      "TrackedByUser": true,
+      "LAHSORunways": [
+        "1",
+        "19",
+        "4",
+        "22",
+        "4",
+        "22",
+        "15",
+        "33"
+      ]
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"frontier flight six eighty six potomac approach are you up\"",
+    "[local-stt] tokens: [frontier flight six eighty six potomac approach are you up]",
+    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
+    "[local-stt]   [7,10) \"[are] you up|there\" -\u003e [UP] (evidence 3.65)",
+    "[local-stt] callsign FFT686 [0,5): evidence 14.95 (name 1.00, ident 1.00), instructions 3.75 [UP]",
+    "[local-stt] === DecodeTranscript END: \"FFT686 UP\" (time=5.7809ms) ==="
+  ],
+  "report": "2026-12-06/012505.399-2446"
+}

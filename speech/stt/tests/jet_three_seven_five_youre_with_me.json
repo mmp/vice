@@ -1,0 +1,185 @@
+{
+  "time": "2026-11-30T01:44:05.219616452Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "IXOYVY7Y3EDZRGCGAW3HIQWBWA",
+  "transcript": "jet three seven five youre with me",
+  "retry_transcript": "jet three seven five you with me",
+  "whisper_duration_ms": 503.706,
+  "audio_duration_ms": 2376,
+  "processor": "GPU: Apple M5, 10 CPU / 8 GPU cores, 16GB",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "EJM375",
+  "command": "UP",
+  "stt_aircraft": {
+    "Jet Speed three 75": {
+      "Callsign": "EJM375",
+      "AircraftType": "GLF5",
+      "Fixes": {
+        "Ayes": "AAYES",
+        "Bowlen": "BWLIN",
+        "Bronco": "BRNKO",
+        "Centennial": "KAPA",
+        "Paydirt": "PYDRT",
+        "blitz": "BLTZZ",
+        "pick": "PICKK",
+        "redzone": "REDZN"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 35R": "I5R",
+        "RNAV Runway 35R": "R5R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three five right": "35R",
+        "visual runway three five right": "35R",
+        "visual three five right": "35R"
+      },
+      "ApproachFixes": {
+        "I5R": {
+          "Firpi": "FIRPI",
+          "Jidog": "JIDOG",
+          "Zebee": "XBEEE"
+        },
+        "R5R": {
+          "Firpi": "FIRPI",
+          "Jidog": "JIDOG",
+          "Leset": "LECET",
+          "Ronny": "RONNI",
+          "Zebee": "XBEEE"
+        }
+      },
+      "DepartureAirport": "KDPA",
+      "STAR": "BRNKO4",
+      "Route": [
+        "BRNKO",
+        "PICKK",
+        "BLTZZ",
+        "BWLIN",
+        "REDZN",
+        "PYDRT",
+        "AAYES",
+        "KAPA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "BRNKO",
+          "Location": "N040.36.17.339,W104.05.52.880"
+        },
+        {
+          "Fix": "PICKK",
+          "Location": "N040.35.19.400,W104.11.04.233"
+        },
+        {
+          "Fix": "BLTZZ",
+          "Location": "N040.33.05.092,W104.23.05.266"
+        },
+        {
+          "Fix": "BWLIN",
+          "Location": "N040.26.55.278,W104.55.40.090"
+        },
+        {
+          "Fix": "REDZN",
+          "Location": "N040.13.26.135,W105.01.28.275"
+        },
+        {
+          "Fix": "PYDRT",
+          "Location": "N040.08.07.628,W105.02.05.628"
+        },
+        {
+          "Fix": "AAYES",
+          "Location": "N039.43.12.018,W105.04.43.337"
+        },
+        {
+          "Fix": "KAPA",
+          "Location": "N039.34.12.424,W104.50.57.467"
+        }
+      ],
+      "Position": "N040.40.08.944,W103.53.54.100",
+      "Altitude": 17113,
+      "Heading": 242,
+      "Speed": 311,
+      "State": "arrival",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "10",
+        "28"
+      ]
+    },
+    "United two 99": {
+      "Callsign": "UAL299",
+      "LastAddressed": true,
+      "AircraftType": "B738",
+      "Fixes": {
+        "Bonita": "BNITA",
+        "Denver": "KDEN",
+        "Hawker": "HAWKR",
+        "Nakata": "NKATA",
+        "Ric": "RIKKK",
+        "x-wing": "XXWNG"
+      },
+      "DepartureAirport": "KDEN",
+      "SID": "XXWNG1",
+      "Route": [
+        "NKATA",
+        "HAWKR",
+        "BNITA",
+        "RIKKK",
+        "XXWNG",
+        "BIL",
+        "TOVUM",
+        "CYYC"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "NKATA",
+          "Location": "N040.02.18.194,W104.41.34.253"
+        },
+        {
+          "Fix": "HAWKR",
+          "Location": "N040.09.36.301,W104.40.24.655"
+        },
+        {
+          "Fix": "BNITA",
+          "Location": "N040.17.25.912,W104.42.36.408"
+        },
+        {
+          "Fix": "RIKKK",
+          "Location": "N040.47.04.351,W104.51.00.708"
+        },
+        {
+          "Fix": "XXWNG",
+          "Location": "N041.28.12.828,W105.22.02.396"
+        },
+        {
+          "Fix": "BIL",
+          "Location": "N045.48.30.813,W108.37.28.736"
+        },
+        {
+          "Fix": "TOVUM",
+          "Location": "N049.14.29.004,W112.48.53.020"
+        },
+        {
+          "Fix": "CYYC",
+          "Location": "N051.07.07.752,W114.00.35.760"
+        }
+      ],
+      "Position": "N040.02.47.156,W104.49.16.558",
+      "Altitude": 10636,
+      "Heading": 327,
+      "Speed": 332,
+      "AssignedHeading": 37,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Jet Three Seventy Five you with me\"",
+    "[local-stt] tokens: [jet three seventy five you with me]",
+    "[local-stt] callsign EJM375 [0,4): evidence 9.50 (name 0.90, ident 1.00), instructions 0.00 []",
+    "[local-stt] === DecodeTranscript END: \"EJM375 AGAIN\" (time=1.098209ms) ==="
+  ],
+  "report": "2026-11-30/014405.219-2730"
+}

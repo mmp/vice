@@ -1,0 +1,773 @@
+{
+  "time": "2026-12-02T04:40:45.949508086Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "DNJMCORQSJXHDMYNIAKRJCHI2X",
+  "transcript": "southwest twenty one hundred traffic no factor cleared direct smalls",
+  "retry_transcript": "southwest twenty one hundred traffic no factor cleared direct smals",
+  "whisper_duration_ms": 296.38,
+  "audio_duration_ms": 2760,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SWA2100",
+  "command": "TRAFFIC/NOMORE DSMALZ",
+  "stt_aircraft": {
+    "Northwoods 14": {
+      "Callsign": "NTW14",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Gorge": "GORGE",
+        "Hilton Head": "KHXD",
+        "Hundo": "HUNDO",
+        "Judes": "JUDES",
+        "Rolf": "ROLFF"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 3": "R3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "R3": {
+          "Gorge": "GORGE",
+          "Hundo": "HUNDO",
+          "Judes": "JUDES",
+          "Rolf": "ROLFF"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 3",
+      "DepartureAirport": "KRSW",
+      "Route": [
+        "KHXD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KHXD",
+          "Location": "N032.13.28.181,W080.41.50.650"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "JUDES",
+            "Location": "N031.58.22.743,W080.42.38.825",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ROLFF",
+            "Location": "N032.03.38.916,W080.55.20.040",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N031.27.47.216,W081.23.21.800",
+      "Altitude": 10000,
+      "Heading": 18,
+      "Speed": 280,
+      "AssignedHeading": 18,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S"
+    },
+    "Southwest 21 hundred": {
+      "Callsign": "SWA2100",
+      "AircraftType": "B737",
+      "Fixes": {
+        "Milen": "MILEN",
+        "Quiwe": "QUIWE",
+        "Savannah Hilton Head": "KSAV",
+        "Smalls": "SMALZ"
+      },
+      "DepartureAirport": "KSAV",
+      "Route": [
+        "SMALZ",
+        "MILEN",
+        "QUIWE",
+        "JEPEX",
+        "BENBY",
+        "KMDW"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SMALZ",
+          "Location": "N032.28.33.002,W081.31.41.019"
+        },
+        {
+          "Fix": "MILEN",
+          "Location": "N032.54.02.889,W081.36.33.997"
+        },
+        {
+          "Fix": "QUIWE",
+          "Location": "N033.57.05.564,W081.30.07.937"
+        },
+        {
+          "Fix": "JEPEX",
+          "Location": "N034.58.29.403,W081.44.15.093"
+        },
+        {
+          "Fix": "BENBY",
+          "Location": "N035.44.54.685,W081.55.16.662"
+        },
+        {
+          "Fix": "KMDW",
+          "Location": "N041.47.08.320,W087.45.09.832"
+        }
+      ],
+      "Position": "N032.11.03.999,W081.05.34.368",
+      "Altitude": 5667,
+      "Heading": 327,
+      "Speed": 243,
+      "AssignedHeading": 280,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "cherokee six three zero three": {
+      "Callsign": "N32303/T",
+      "AircraftType": "PA32",
+      "Fixes": {
+        "Savannah Hilton Head": "KSAV",
+        "Smalls": "SMALZ",
+        "Tie-fighter": "TYFTR"
+      },
+      "DepartureAirport": "KSAV",
+      "Route": [
+        "SMALZ",
+        "TYFTR",
+        "KFTY"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SMALZ",
+          "Location": "N032.28.33.002,W081.31.41.019"
+        },
+        {
+          "Fix": "TYFTR",
+          "Location": "N032.24.13.450,W082.07.12.009"
+        },
+        {
+          "Fix": "KFTY",
+          "Location": "N033.46.48.435,W084.31.14.569"
+        }
+      ],
+      "Position": "N032.12.29.899,W081.10.49.072",
+      "Altitude": 4135,
+      "Heading": 324,
+      "Speed": 112,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "AddressingForm": 1
+    },
+    "embraer phenom three hundred whiskey one four": {
+      "Callsign": "NTW14/T",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Gorge": "GORGE",
+        "Hilton Head": "KHXD",
+        "Hundo": "HUNDO",
+        "Judes": "JUDES",
+        "Rolf": "ROLFF"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 3": "R3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "R3": {
+          "Gorge": "GORGE",
+          "Hundo": "HUNDO",
+          "Judes": "JUDES",
+          "Rolf": "ROLFF"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 3",
+      "DepartureAirport": "KRSW",
+      "Route": [
+        "KHXD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KHXD",
+          "Location": "N032.13.28.181,W080.41.50.650"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "JUDES",
+            "Location": "N031.58.22.743,W080.42.38.825",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ROLFF",
+            "Location": "N032.03.38.916,W080.55.20.040",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N031.27.47.216,W081.23.21.800",
+      "Altitude": 10000,
+      "Heading": 18,
+      "Speed": 280,
+      "AssignedHeading": 18,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1
+    },
+    "november niner two one four hotel": {
+      "Callsign": "N9214H",
+      "AircraftType": "PA46",
+      "Fixes": {
+        "Gorge": "GORGE",
+        "Hilton Head": "KHXD",
+        "Hundo": "HUNDO",
+        "Judes": "JUDES",
+        "Lowcountry": "KRBW"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 3": "R3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "R3": {
+          "Gorge": "GORGE",
+          "Hundo": "HUNDO",
+          "Judes": "JUDES",
+          "Rolf": "ROLFF"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 3",
+      "DepartureAirport": "KRBW",
+      "Route": [
+        "JUDES",
+        "GORGE",
+        "HUNDO",
+        "KHXD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "JUDES",
+          "Location": "N031.58.22.743,W080.42.38.825"
+        },
+        {
+          "Fix": "GORGE",
+          "Location": "N032.01.00.987,W080.48.59.282"
+        },
+        {
+          "Fix": "HUNDO",
+          "Location": "N032.08.13.299,W080.44.51.540"
+        },
+        {
+          "Fix": "KHXD",
+          "Location": "N032.13.28.181,W080.41.50.650"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "JUDES",
+            "Location": "N031.58.22.743,W080.42.38.825",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ROLFF",
+            "Location": "N032.03.38.916,W080.55.20.040",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N032.09.27.045,W080.37.14.838",
+      "Altitude": 6227,
+      "Heading": 210,
+      "Speed": 185,
+      "State": "cleared approach",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "november one six four brahvo brahvo": {
+      "Callsign": "N164BB",
+      "AircraftType": "SR22",
+      "Fixes": {
+        "Savannah Hilton Head": "KSAV",
+        "Sovie": "SOVIE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1": "I1",
+        "ILS Runway 10": "I10",
+        "RNAV Runway 1": "R1",
+        "RNAV Runway 10": "R10"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one": "1",
+        "visual approach runway one zero": "10",
+        "visual one": "1",
+        "visual one zero": "10",
+        "visual runway one": "1",
+        "visual runway one zero": "10"
+      },
+      "ApproachFixes": {
+        "I1": {
+          "Mizlu": "MIZLU",
+          "Sinba": "CINBA",
+          "Terbe": "TERBE"
+        },
+        "I10": {
+          "SAVANNAH": "SAV",
+          "Sovie": "SOVIE",
+          "Tilee": "TILEE"
+        },
+        "R1": {
+          "Mizlu": "MIZLU",
+          "Terbe": "TERBE",
+          "Wosug": "WOSUG",
+          "Zutan": "ZUTAN"
+        },
+        "R10": {
+          "Sovie": "SOVIE",
+          "Tilee": "TILEE",
+          "Woxit": "WOXIT",
+          "Zutox": "ZUTOX"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10",
+      "DepartureAirport": "KINT",
+      "Route": [
+        "SOVIE",
+        "KSAV"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SOVIE",
+          "Location": "N032.07.47.138,W081.20.09.457"
+        },
+        {
+          "Fix": "KSAV",
+          "Location": "N032.07.39.297,W081.12.07.679"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "SAV",
+            "Location": "N032.08.46.560,W081.11.56.775"
+          },
+          {
+            "Fix": "TILEE",
+            "Location": "N032.07.50.379,W081.27.14.078",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "SOVIE",
+            "Location": "N032.07.47.138,W081.20.09.457",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N032.07.43.719,W081.21.40.698",
+      "Altitude": 2128,
+      "Heading": 90,
+      "Speed": 156,
+      "State": "cleared approach",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "1",
+        "19"
+      ]
+    },
+    "november three five echo charlie": {
+      "Callsign": "N35EC",
+      "LastAddressed": true,
+      "AircraftType": "SR22",
+      "Fixes": {
+        "SAVANNAH": "SAV",
+        "Savannah Hilton Head": "KSAV",
+        "Sovie": "SOVIE",
+        "Tilee": "TILEE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 1": "I1",
+        "ILS Runway 10": "I10",
+        "RNAV Runway 1": "R1",
+        "RNAV Runway 10": "R10"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one": "1",
+        "visual approach runway one zero": "10",
+        "visual one": "1",
+        "visual one zero": "10",
+        "visual runway one": "1",
+        "visual runway one zero": "10"
+      },
+      "ApproachFixes": {
+        "I1": {
+          "Mizlu": "MIZLU",
+          "Sinba": "CINBA",
+          "Terbe": "TERBE"
+        },
+        "I10": {
+          "SAVANNAH": "SAV",
+          "Sovie": "SOVIE",
+          "Tilee": "TILEE"
+        },
+        "R1": {
+          "Mizlu": "MIZLU",
+          "Terbe": "TERBE",
+          "Wosug": "WOSUG",
+          "Zutan": "ZUTAN"
+        },
+        "R10": {
+          "Sovie": "SOVIE",
+          "Tilee": "TILEE",
+          "Woxit": "WOXIT",
+          "Zutox": "ZUTOX"
+        }
+      },
+      "AssignedApproach": "ILS Runway 10",
+      "DepartureAirport": "KTMA",
+      "Route": [
+        "KSAV"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KSAV",
+          "Location": "N032.07.39.297,W081.12.07.679"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "SAV",
+            "Location": "N032.08.46.560,W081.11.56.775"
+          },
+          {
+            "Fix": "TILEE",
+            "Location": "N032.07.50.379,W081.27.14.078",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "SOVIE",
+            "Location": "N032.07.47.138,W081.20.09.457",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N032.15.51.896,W081.39.25.795",
+      "Altitude": 6086,
+      "Heading": 124,
+      "Speed": 200,
+      "AssignedHeading": 130,
+      "State": "arrival",
+      "ControllerFrequency": "1W",
+      "TrackingController": "1W",
+      "LAHSORunways": [
+        "10",
+        "28",
+        "1",
+        "19"
+      ]
+    },
+    "november three two three zero three": {
+      "Callsign": "N32303",
+      "AircraftType": "PA32",
+      "Fixes": {
+        "Savannah Hilton Head": "KSAV",
+        "Smalls": "SMALZ",
+        "Tie-fighter": "TYFTR"
+      },
+      "DepartureAirport": "KSAV",
+      "Route": [
+        "SMALZ",
+        "TYFTR",
+        "KFTY"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SMALZ",
+          "Location": "N032.28.33.002,W081.31.41.019"
+        },
+        {
+          "Fix": "TYFTR",
+          "Location": "N032.24.13.450,W082.07.12.009"
+        },
+        {
+          "Fix": "KFTY",
+          "Location": "N033.46.48.435,W084.31.14.569"
+        }
+      ],
+      "Position": "N032.12.29.899,W081.10.49.072",
+      "Altitude": 4135,
+      "Heading": 324,
+      "Speed": 112,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    },
+    "phenom three hundred whiskey one four": {
+      "Callsign": "NTW14/T",
+      "AircraftType": "E55P",
+      "Fixes": {
+        "Gorge": "GORGE",
+        "Hilton Head": "KHXD",
+        "Hundo": "HUNDO",
+        "Judes": "JUDES",
+        "Rolf": "ROLFF"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 3": "R3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "R3": {
+          "Gorge": "GORGE",
+          "Hundo": "HUNDO",
+          "Judes": "JUDES",
+          "Rolf": "ROLFF"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 3",
+      "DepartureAirport": "KRSW",
+      "Route": [
+        "KHXD"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "KHXD",
+          "Location": "N032.13.28.181,W080.41.50.650"
+        }
+      ],
+      "ApproachWaypoints": [
+        [
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IAF": true,
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "JUDES",
+            "Location": "N031.58.22.743,W080.42.38.825",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ],
+        [
+          {
+            "Fix": "ROLFF",
+            "Location": "N032.03.38.916,W080.55.20.040",
+            "IAF": true
+          },
+          {
+            "Fix": "GORGE",
+            "Location": "N032.01.00.987,W080.48.59.282",
+            "IF": true
+          },
+          {
+            "Fix": "HUNDO",
+            "Location": "N032.08.13.299,W080.44.51.540",
+            "FAF": true
+          }
+        ]
+      ],
+      "Position": "N031.27.47.216,W081.23.21.800",
+      "Altitude": 10000,
+      "Heading": 18,
+      "Speed": 280,
+      "AssignedHeading": 18,
+      "State": "arrival",
+      "ControllerFrequency": "1S",
+      "TrackingController": "1S",
+      "AddressingForm": 1
+    },
+    "piper cherokee six three zero three": {
+      "Callsign": "N32303/T",
+      "AircraftType": "PA32",
+      "Fixes": {
+        "Savannah Hilton Head": "KSAV",
+        "Smalls": "SMALZ",
+        "Tie-fighter": "TYFTR"
+      },
+      "DepartureAirport": "KSAV",
+      "Route": [
+        "SMALZ",
+        "TYFTR",
+        "KFTY"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SMALZ",
+          "Location": "N032.28.33.002,W081.31.41.019"
+        },
+        {
+          "Fix": "TYFTR",
+          "Location": "N032.24.13.450,W082.07.12.009"
+        },
+        {
+          "Fix": "KFTY",
+          "Location": "N033.46.48.435,W084.31.14.569"
+        }
+      ],
+      "Position": "N032.12.29.899,W081.10.49.072",
+      "Altitude": 4135,
+      "Heading": 324,
+      "Speed": 112,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"Southwest Twenty One Hundred characno factor cleared to wreck Smalls\"",
+    "[local-stt] tokens: [southwest twenty one hundred characno factor cleared to wreck smalls]",
+    "[local-stt]   [6,10) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DSMALZ] (evidence 7.90)",
+    "[local-stt] callsign SWA2100 [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 5.90 [DSMALZ]",
+    "[local-stt]   [6,10) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DSMALZ] (evidence 7.90)",
+    "[local-stt] callsign SWA2100 [0,5): evidence 12.54 (name 1.00, ident 1.00), instructions 5.90 [DSMALZ]",
+    "[local-stt] === DecodeTranscript END: \"SWA2100 DSMALZ\" (time=8.36ms) ==="
+  ],
+  "report": "2026-12-02/044045.949-9304"
+}

@@ -1,0 +1,229 @@
+{
+  "time": "2026-11-24T00:33:48.077391675Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LIMUEJLEZPTGWDZA3KHTCUUW3E",
+  "transcript": "skywest thirty one sixteen vx departure radar contact cleared direct hbo",
+  "retry_transcript": "skywest thirty one sixteen bxkay departure radar contact cleared direct hibal",
+  "whisper_duration_ms": 269.185,
+  "audio_duration_ms": 3528,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "SKW3116",
+  "command": "DHYVAL",
+  "stt_aircraft": {
+    "Horizon Air 21 84": {
+      "Callsign": "QXE2184",
+      "LastAddressed": true,
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Buell": "BUEEL",
+        "Sail": "SAILL"
+      },
+      "Route": [
+        "SAILL",
+        "BUEEL",
+        "JOTBA",
+        "KPDX"
+      ],
+      "Altitude": 8122,
+      "Heading": 197,
+      "Speed": 251,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "SkyWest 31 16": {
+      "Callsign": "SKW3116",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Hyval": "HYVAL",
+        "ROME": "REO"
+      },
+      "Route": [
+        "HYVAL",
+        "REO",
+        "ZORUN",
+        "KBUR"
+      ],
+      "Altitude": 4226,
+      "Heading": 100,
+      "Speed": 195,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "SkyWest 47 65": {
+      "Callsign": "SKW4765",
+      "AircraftType": "E75L",
+      "Fixes": {
+        "BOISE": "BOI",
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Elube": "ELUBE",
+        "Jimmy": "JIMMI",
+        "Renol": "RENOL",
+        "Sala": "SALLA",
+        "Sitsy": "SITSE"
+      },
+      "CandidateApproaches": {
+        "ILS Y Runway 10R": "I0R",
+        "RNAV Y Runway 10L": "RY0L",
+        "RNAV Y Runway 10R": "RY0R",
+        "RNAV Z Runway 10L": "RZ0L",
+        "RNAV Z Runway 10R": "RZ0R",
+        "VOR Runway 10L": "V0L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one zero left": "10L",
+        "visual approach runway one zero right": "10R",
+        "visual one zero left": "10L",
+        "visual one zero right": "10R",
+        "visual runway one zero left": "10L",
+        "visual runway one zero right": "10R"
+      },
+      "ApproachFixes": {
+        "I0R": {
+          "BOISE": "BOI",
+          "Elube": "ELUBE",
+          "Jimmy": "JIMMI",
+          "Renol": "RENOL",
+          "Sala": "SALLA",
+          "Sitsy": "SITSE"
+        },
+        "RY0L": {
+          "Jimmy": "JIMMI",
+          "Miggy": "MIGEE"
+        },
+        "RY0R": {
+          "Jimmy": "JIMMI",
+          "Sitsy": "SITSE"
+        },
+        "RZ0L": {
+          "Aedes": "AEDES",
+          "Alsiz": "ALSIZ",
+          "Apise": "APISE",
+          "Camel": "CAMML",
+          "Cuvel": "CUVEL",
+          "Ekeme": "EKEME",
+          "Fatib": "FATIB",
+          "Jimmy": "JIMMI",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "Odume": "ODUME",
+          "Sepre": "SEPRE",
+          "Zamda": "ZAMDA"
+        },
+        "RZ0R": {
+          "Apise": "APISE",
+          "Bovxe": "BUVXE",
+          "Camel": "CAMML",
+          "Ekeme": "EKEME",
+          "Elube": "ELUBE",
+          "Isebe": "ISEBE",
+          "Jimmy": "JIMMI",
+          "Jodix": "JODIX",
+          "Kolke": "KOLKE",
+          "Libby": "LIBYY",
+          "One ex": "ONEXE",
+          "Oyisi": "OYISI",
+          "onion": "INION"
+        },
+        "V0L": {
+          "Crockett": "CROKT",
+          "Emmett": "EMETT",
+          "Feeled": "FELED",
+          "Hamish": "HMISH",
+          "Sala": "SALLA",
+          "Ucaga": "UCAGA",
+          "Yarul": "YARUL"
+        }
+      },
+      "AssignedApproach": "ILS Y Runway 10R",
+      "STAR": "KOURT4",
+      "Route": [
+        "KBOI"
+      ],
+      "Altitude": 5020,
+      "Heading": 281,
+      "Speed": 235,
+      "State": "arrival",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "cessna one eighty-two R-G two two romeo": {
+      "Callsign": "N9222R/T",
+      "AircraftType": "C82R",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Hyval": "HYVAL",
+        "ROME": "REO"
+      },
+      "Route": [
+        "HYVAL",
+        "REO",
+        "KSJC"
+      ],
+      "Altitude": 8330,
+      "Heading": 218,
+      "Speed": 121,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    },
+    "november niner two two two romeo": {
+      "Callsign": "N9222R",
+      "AircraftType": "C82R",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Hyval": "HYVAL",
+        "ROME": "REO"
+      },
+      "Route": [
+        "HYVAL",
+        "REO",
+        "KSJC"
+      ],
+      "Altitude": 8330,
+      "Heading": 218,
+      "Speed": 121,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G"
+    },
+    "skylane R-G two two romeo": {
+      "Callsign": "N9222R/T",
+      "AircraftType": "C82R",
+      "Fixes": {
+        "Boise Air Terminal/Gowen": "KBOI",
+        "Hyval": "HYVAL",
+        "ROME": "REO"
+      },
+      "Route": [
+        "HYVAL",
+        "REO",
+        "KSJC"
+      ],
+      "Altitude": 8330,
+      "Heading": 218,
+      "Speed": 121,
+      "State": "departure",
+      "ControllerFrequency": "1G",
+      "TrackingController": "1G",
+      "AddressingForm": 1
+    }
+  },
+  "logs": [
+    "[local-stt] === DecodeTranscript START ===",
+    "[local-stt] input transcript: \"SkyWest 31 16 Big Sky departure radar contact cleared direct Hyval\"",
+    "[local-stt] tokens: [skywest 31 16 big sky departure radar contact cleared direct hyval]",
+    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
+    "[local-stt]   [6,8) \"radar contact\" -\u003e [] (evidence 7.75)",
+    "[local-stt]   [8,11) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DHYVAL] (evidence 9.65)",
+    "[local-stt] callsign SKW3116 [0,3): evidence 12.90 (name 1.00, ident 1.00), instructions 18.40 [DHYVAL]",
+    "[local-stt] === DecodeTranscript END: \"SKW3116 DHYVAL\" (time=4.6363ms) ==="
+  ],
+  "report": "2026-11-24/003348.077-3669"
+}
