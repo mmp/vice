@@ -203,9 +203,18 @@ func (d *decoding) matchCallsigns(addressees []addressee) []callsignMatch {
 				}) {
 					continue
 				}
-				if q := identQualityAlone(r, a.ident, uniqueTail); q > 0 && !r.altered {
+				q := identQualityAlone(r, a.ident, uniqueTail)
+				if r.altered {
+					// Without the name, "fifteen" for fifty is too little to
+					// go on.
+					if len(r.chars) < 3 {
+						continue
+					}
+					q *= teenTensQuality
+				}
+				if q > 0 {
 					ms = append(ms, d.finishCallsign(callsignMatch{addressee: a, start: start, end: r.end,
-						evidence: r.evidence*q - startCost, ident: q}))
+						evidence: r.evidence*q - startCost, ident: q, kept: keptShare(r.chars, a.ident)}))
 				}
 			}
 
@@ -264,9 +273,9 @@ func (d *decoding) matchCallsigns(addressees []addressee) []callsignMatch {
 							q = 0
 						}
 						if q > 0 {
-							kept := float32(commonSubsequence(r.chars, a.ident)) / float32(max(len(r.chars), len(a.ident)))
 							ms = append(ms, d.finishCallsign(callsignMatch{addressee: a, start: start, end: r.end,
-								evidence: nameEvidence - gap + r.evidence*q, name: nameQuality, ident: q, kept: kept}))
+								evidence: nameEvidence - gap + r.evidence*q, name: nameQuality, ident: q,
+								kept: keptShare(r.chars, a.ident)}))
 						}
 					}
 					// A number word starts the identifier. A word that only
@@ -412,6 +421,12 @@ func identResemblance(heard, ident string, moved bool) float32 {
 		q = max(q, float32(commonSubsequence(heard, ident))/float32(longer))
 	}
 	return q
+}
+
+// keptShare returns the share of the identifier's characters that were
+// heard in order.
+func keptShare(heard, ident string) float32 {
+	return float32(commonSubsequence(heard, ident)) / float32(max(len(heard), len(ident)))
 }
 
 // commonSubsequence returns the length of the longest sequence of
@@ -574,8 +589,8 @@ func (d *decoding) readIdents(pos int) []identReading {
 			extend(state{identReading{chars: s.chars + letters, end: s.end + 1, evidence: s.evidence + evidence,
 				altered: s.altered, guessed: s.guessed}, atomNumeral, s.skipped})
 		}
-		// "sixteen and twelve".
-		if s.chars != "" && d.text(s.end) == "and" && len(d.atomsAt(s.end+1)) > 0 {
+		// "sixteen and twelve", "six ah ninety".
+		if t := d.text(s.end); s.chars != "" && (t == "and" || hesitations[t]) && len(d.atomsAt(s.end+1)) > 0 {
 			next := s
 			next.end++
 			extend(next)

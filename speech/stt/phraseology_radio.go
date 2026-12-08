@@ -212,6 +212,7 @@ func (p *phraseology) defineDiscourseRules() {
 	p.remark(kindCorrection, "correction")
 
 	p.remark(kindAcknowledgment, "roger|wilco|copy|affirm|affirmative")
+	p.remark(kindAcknowledgment, "thank you|thanks")
 	p.remark(kindAcknowledgment, "hello|hey|hi|howdy")
 	// A greeting, which a controller gives when first answering an
 	// aircraft, not when sending it away.

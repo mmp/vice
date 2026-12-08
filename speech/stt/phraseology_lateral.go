@@ -65,7 +65,8 @@ func (p *phraseology) defineRouteRules() {
 	}
 	p.command("[proceed] left [turn] direct [to] [at] {fix_direct}", direct("LD")).in(categoryRoute)
 	p.command("[proceed] right [turn] direct [to] [at] {fix_direct}", direct("RD")).in(categoryRoute)
-	p.command("direct|proceed [direct] [to] [at] {fix_direct}", direct("D")).in(categoryRoute)
+	p.command("direct [to] [at] {fix_direct}", direct("D")).in(categoryRoute)
+	p.orSayAgain(p.command("proceed [direct] [to] [at] {fix_direct}", direct("D")).in(categoryRoute), "FIX")
 	p.command("cleared [to] [at] {fix_direct}", direct("D")).in(categoryRoute)
 	p.orSayAgain(p.command("cleared direct [to] [at] {fix_direct}", direct("D")).in(categoryRoute), "FIX")
 	// A word where the fix belongs that is no fix the aircraft knows.
