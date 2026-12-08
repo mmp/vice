@@ -6,6 +6,7 @@ package db
 
 import (
 	"bufio"
+	"bytes"
 	"fmt"
 	"io"
 	"slices"
@@ -70,6 +71,12 @@ func parseMagneticCourse(s []byte) int16 {
 
 func parseLLDigits(d, m, s []byte) float32 {
 	return float32(parseInt(d)) + float32(parseInt(m))/60 + float32(parseInt(s))/100/3600
+}
+
+// isCNF reports whether a waypoint record is of a computer navigation fix:
+// the FAA CIFP marks one with "(CNF)" in the waypoint name (columns 99-123).
+func isCNF(line []byte) bool {
+	return len(line) >= 123 && bytes.Contains(line[98:123], []byte("(CNF)"))
 }
 
 func parseLatLong(lat, long []byte) math.Point2LL {
@@ -312,6 +319,7 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 				result.Fixes[id] = Fix{
 					Id:       id,
 					Location: parseLatLong(line[32:41], line[41:51]),
+					CNF:      isCNF(line),
 				}
 
 			case 'P': // holding patterns
@@ -417,7 +425,7 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 						 fmt.Printf("%s: repeats\n", id)
 					  }
 				*/
-				result.Fixes[id] = Fix{Id: id, Location: location}
+				result.Fixes[id] = Fix{Id: id, Location: location, CNF: isCNF(line)}
 
 			case 'I': // localizer/glide slope record 4.1.11
 				continuation := line[21]

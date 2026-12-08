@@ -165,6 +165,9 @@ type Navaid struct {
 type Fix struct {
 	Id       string
 	Location math.Point2LL
+	// CNF is set for a computer navigation fix, a point that only GPS
+	// receivers use. ATC never names one (AIM 1-1-17).
+	CNF bool
 }
 
 const (

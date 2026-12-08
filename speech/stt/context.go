@@ -211,7 +211,7 @@ func (t *Transcriber) BuildAircraftContext(
 							approachFixes := make(map[string]string)
 							for _, wps := range appr.Waypoints {
 								for _, wp := range wps {
-									if av.IsNamedFix(wp.Fix) {
+									if av.IsNamedFix(wp.Fix) && namedByControllers(wp.Fix) {
 										approachFixes[speech.GetFixTelephony(wp.Fix)] = wp.Fix
 									}
 								}
@@ -262,6 +262,9 @@ func (t *Transcriber) BuildAircraftContext(
 func spokenFixes(fixes []string) map[string]string {
 	spoken := make(map[string]string)
 	for _, fix := range fixes {
+		if !namedByControllers(fix) {
+			continue
+		}
 		// For 4-letter ICAO airports, add all telephony variants so STT can match any of them.
 		// For 3-letter identifiers, prefer navaid lookup (via GetFixTelephony) since these
 		// are typically VORs, not airports. This avoids collisions where a 3-letter VOR
@@ -277,6 +280,16 @@ func spokenFixes(fixes []string) map[string]string {
 		spoken[speech.GetFixTelephony(fix)] = fix
 	}
 	return spoken
+}
+
+// namedByControllers reports whether a controller can name the fix: a
+// computer navigation fix is only for GPS receivers (AIM 1-1-17).
+func namedByControllers(fix string) bool {
+	if db.DB == nil {
+		return true
+	}
+	f, ok := db.DB.Fixes[fix]
+	return !ok || !f.CNF
 }
 
 // typeAddresses returns the ways to address a GA aircraft by its type and
@@ -332,7 +345,9 @@ func UpdateSpokenNames(aircraft map[string]Aircraft) map[string]Aircraft {
 			for approach, fixes := range ac.ApproachFixes {
 				approachFixes[approach] = make(map[string]string, len(fixes))
 				for _, fix := range ids(fixes) {
-					approachFixes[approach][speech.GetFixTelephony(fix)] = fix
+					if namedByControllers(fix) {
+						approachFixes[approach][speech.GetFixTelephony(fix)] = fix
+					}
 				}
 			}
 			ac.ApproachFixes = approachFixes
