@@ -77,57 +77,48 @@ def parse_whatsnew_md(path):
     """Parse whatsnew.md, combining all sections (beta1, beta2, final).
 
     Returns a list of (text, children) tuples where children is a list of
-    strings (empty for leaf items).
+    such tuples (empty for leaf items). Each nesting level is indented two
+    spaces more than its parent; exits on any line that does not fit.
     """
     with open(path) as f:
         lines = f.readlines()
 
-    # First pass: identify which top-level items have nested children
-    has_children = set()
-    for i, line in enumerate(lines):
-        if re.match(r'^  - ', line):
-            for j in range(i - 1, -1, -1):
-                if re.match(r'^- ', lines[j]):
-                    has_children.add(j)
-                    break
-
     items = []
-    current_parent_idx = None
-
-    for i, line in enumerate(lines):
-        stripped = line.rstrip('\n')
-
-        if re.match(r'^--', stripped):
+    # stack[d] is the list that receives items at depth d.
+    stack = [items]
+    for n, line in enumerate(lines, 1):
+        line = line.rstrip('\n')
+        if not line.strip() or line.startswith('--'):
             continue
 
-        if re.match(r'^- ', stripped):
-            text = stripped[2:]
-            if i in has_children:
-                current_parent_idx = len(items)
-                items.append((text, []))
-            else:
-                current_parent_idx = None
-                items.append((text, []))
-        elif re.match(r'^  - ', stripped):
-            text = stripped[4:]
-            if current_parent_idx is not None:
-                items[current_parent_idx][1].append(text)
-            else:
-                items.append((text, []))
+        m = re.match(r'^( *)- (.*)$', line)
+        if not m or len(m.group(1)) % 2 != 0:
+            print(f"Error: {path}:{n}: expected a list item indented by a multiple of two spaces")
+            print(f"  {line}")
+            sys.exit(1)
+
+        depth = len(m.group(1)) // 2
+        if depth >= len(stack):
+            print(f"Error: {path}:{n}: item is nested more than one level below its parent")
+            print(f"  {line}")
+            sys.exit(1)
+
+        del stack[depth + 1:]
+        children = []
+        stack[depth].append((m.group(2), children))
+        stack.append(children)
 
     return items
 
 
-def flatten_items(items):
-    """Flatten structured items into a flat list with parent prefix for children."""
+def flatten_items(items, prefix=''):
+    """Flatten structured items into a flat list, prefixing children with their parents' text."""
     flat = []
     for text, children in items:
         if children:
-            prefix = text.rstrip().rstrip(':') + ':'
-            for child in children:
-                flat.append(prefix + ' ' + child)
+            flat.extend(flatten_items(children, prefix + text.rstrip().rstrip(':') + ': '))
         else:
-            flat.append(text)
+            flat.append(prefix + text)
     return flat
 
 
@@ -249,17 +240,19 @@ def update_website(tag, old_tag, items):
     today_str = date.today().strftime("%-d %b %Y")
 
     li_lines = []
-    for text, children in items:
-        if children:
-            li_lines.append(f'              <li>{escape_html(text)}')
-            li_lines.append('                <ul>')
-            for child in children:
-                li_lines.append(f'                  <li>{escape_html(child)}</li>')
-            li_lines.append('                </ul>')
-            li_lines.append('              </li>')
-        else:
-            li_lines.append(f'              <li>{escape_html(text)}</li>')
 
+    def add_list_items(items, indent):
+        for text, children in items:
+            if children:
+                li_lines.append(f'{indent}<li>{escape_html(text)}')
+                li_lines.append(f'{indent}  <ul>')
+                add_list_items(children, indent + '    ')
+                li_lines.append(f'{indent}  </ul>')
+                li_lines.append(f'{indent}</li>')
+            else:
+                li_lines.append(f'{indent}<li>{escape_html(text)}</li>')
+
+    add_list_items(items, ' ' * 14)
     li_items = '\n'.join(li_lines)
 
     new_section = f'''
