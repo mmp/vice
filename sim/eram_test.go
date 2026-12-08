@@ -85,9 +85,13 @@ func TestSendRouteCoordinates(t *testing.T) {
 		return events[i]
 	}
 
+	// No update yet, so the line starts at the target
+	start := ac.Nav.FlightState.Position
 	route := util.MapSlice(ac.Nav.Waypoints, func(wp av.Waypoint) math.Point2LL { return wp.Location })
-	if e := qu(-1); !slices.Equal(e.WaypointInfo, route) || e.RouteTruncated {
-		t.Errorf("QU /M drew %v, truncated %v, want the whole route %v", e.WaypointInfo, e.RouteTruncated, route)
+	whole := append([]math.Point2LL{start}, route...)
+	if e := qu(-1); !slices.Equal(e.WaypointInfo, whole) || e.RouteTruncated {
+		t.Errorf("QU /M drew %v, truncated %v, want the target and the whole route %v", e.WaypointInfo,
+			e.RouteTruncated, route)
 	}
 
 	// No filed TAS, so radar ground speed.
@@ -96,13 +100,13 @@ func TestSendRouteCoordinates(t *testing.T) {
 	// the route's end, so the scope draws no X.
 	want := math.Offset2LL(route[2], 180, 0.5)
 	e := qu(2)
-	if got := e.WaypointInfo; len(got) != 4 || !slices.Equal(got[:3], route[:3]) ||
-		math.NMDistance2LL(got[3], want) > 0.05 || !e.RouteTruncated {
+	if got := e.WaypointInfo; len(got) != 5 || got[0] != start || !slices.Equal(got[1:4], route[:3]) ||
+		math.NMDistance2LL(got[4], want) > 0.05 || !e.RouteTruncated {
 		t.Errorf("QU 2 drew %v, truncated %v, want ONE TWO THREE and the end at %v, truncated", got, e.RouteTruncated, want)
 	}
 
 	// Three minutes is 11.25nm, past the end of the 9nm route
-	if e := qu(3); !slices.Equal(e.WaypointInfo, route) || e.RouteTruncated {
+	if e := qu(3); !slices.Equal(e.WaypointInfo, whole) || e.RouteTruncated {
 		t.Errorf("QU 3 drew %v, truncated %v, want the whole route %v", e.WaypointInfo, e.RouteTruncated, route)
 	}
 
@@ -111,7 +115,7 @@ func TestSendRouteCoordinates(t *testing.T) {
 	ac.FlightPlan.CruiseSpeed = 240
 	ac.Nav.FlightState.GS = 480
 	want = math.Offset2LL(route[2], 180, 1./3)
-	if got := qu(1).WaypointInfo; len(got) != 4 || math.NMDistance2LL(got[3], want) > 0.05 {
+	if got := qu(1).WaypointInfo; len(got) != 5 || math.NMDistance2LL(got[4], want) > 0.05 {
 		t.Errorf("QU 1 from a radar 480 knots drew %v, want the end at %v", got, want)
 	}
 
@@ -119,7 +123,7 @@ func TestSendRouteCoordinates(t *testing.T) {
 	ac.FlightPlan.CruiseSpeed = 120
 	ac.Nav.FlightState.GS = 60
 	want = math.Offset2LL(route[1], 180, 0.5)
-	if got := qu(4).WaypointInfo; len(got) != 3 || math.NMDistance2LL(got[2], want) > 0.05 {
+	if got := qu(4).WaypointInfo; len(got) != 4 || math.NMDistance2LL(got[3], want) > 0.05 {
 		t.Errorf("QU 4 from a radar 60 knots drew %v, want the end at %v", got, want)
 	}
 }

@@ -74,6 +74,8 @@ type Aircraft struct {
 
 	// State related to navigation.
 	Nav nav.Nav
+	// RouteLine is where ERAM has the aircraft on its route; QU lines start there.
+	RouteLine RouteLineStart
 	// trace records the flight if the sim records traces; see Sim.SetTraces.
 	trace *navtrace.Writer
 

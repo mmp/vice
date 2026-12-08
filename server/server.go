@@ -123,7 +123,8 @@ import (
 // 111: added ReportSTTBenchmark
 // 112: added Arrival.HoldingFix and HeldArrival.HandoffTo; moved HeldArrival Group and Index to Aircraft
 // 114: added Track.OnHeadingLeg
-const ViceSerializeVersion = 114
+// 115: added Aircraft.RouteLine, removed Event.Route
+const ViceSerializeVersion = 115
 
 const ViceServerAddress = "vice.pharr.org"
 const ViceServerPort = 8000 - 90 + ViceRPCVersion
