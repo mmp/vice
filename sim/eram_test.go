@@ -106,12 +106,21 @@ func TestSendRouteCoordinates(t *testing.T) {
 		t.Errorf("QU 3 drew %v, truncated %v, want the whole route %v", e.WaypointInfo, e.RouteTruncated, route)
 	}
 
-	// Filed TAS 240 in calm air, not radar 480: 4nm in a minute, a mile short of ONE
+	// Calm air. Radar 480 fading to filed 240 averages 440 knots over the
+	// first minute: 7.33nm, a third of a mile past THREE.
 	ac.FlightPlan.CruiseSpeed = 240
 	ac.Nav.FlightState.GS = 480
-	want = math.Offset2LL(route[0], 0, 1)
-	if got := qu(1).WaypointInfo; len(got) != 1 || math.NMDistance2LL(got[0], want) > 0.05 {
-		t.Errorf("QU 1 at a filed 240 knots drew %v, want the end at %v", got, want)
+	want = math.Offset2LL(route[2], 180, 1./3)
+	if got := qu(1).WaypointInfo; len(got) != 4 || math.NMDistance2LL(got[3], want) > 0.05 {
+		t.Errorf("QU 1 from a radar 480 knots drew %v, want the end at %v", got, want)
+	}
+
+	// Radar 60 fading to filed 120: 4.5nm in the fade, then 2nm, half a mile past TWO
+	ac.FlightPlan.CruiseSpeed = 120
+	ac.Nav.FlightState.GS = 60
+	want = math.Offset2LL(route[1], 180, 0.5)
+	if got := qu(4).WaypointInfo; len(got) != 3 || math.NMDistance2LL(got[2], want) > 0.05 {
+		t.Errorf("QU 4 from a radar 60 knots drew %v, want the end at %v", got, want)
 	}
 }
 

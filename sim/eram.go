@@ -158,8 +158,8 @@ func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) 
 		return av.ErrNoAircraftForCallsign
 	}
 
-	// ERAM times the line by filed TAS + winds aloft, not radar ground speed
-	groundSpeed := s.filedGroundSpeed(ac)
+	// ERAM times the line by filed TAS + winds aloft, faded in from radar ground speed
+	groundSpeed := s.routeLineGroundSpeed(ac)
 
 	// The line runs through every point of the route, including latitude
 	// and longitude points and FRDs, which are not in the database.
@@ -212,6 +212,21 @@ func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) 
 	return nil
 }
 
+// routeLineFadeHours is how long a QU line fades from radar ground speed to filed.
+const routeLineFadeHours = 3. / 60
+
+// routeLineGroundSpeed is radar ground speed, which the velocity vector uses,
+// fading to filedGroundSpeed over routeLineFadeHours.
+func (s *Sim) routeLineGroundSpeed(ac *Aircraft) func(pos math.Point2LL, course math.TrueHeading, elapsedHours float32) float32 {
+	radarGS := max(ac.Nav.FlightState.GS, 1)
+	filedGS := s.filedGroundSpeed(ac)
+	return func(pos math.Point2LL, course math.TrueHeading, elapsedHours float32) float32 {
+		// 0 is all radar ground speed, 1 is all filed
+		fade := math.Clamp(elapsedHours/routeLineFadeHours, 0, 1)
+		return math.Lerp(fade, radarGS, filedGS(pos, course))
+	}
+}
+
 // filedGroundSpeed is filed TAS + winds aloft at the assigned, else filed, else
 // current altitude. Without a filed TAS it's the radar ground speed.
 func (s *Sim) filedGroundSpeed(ac *Aircraft) func(pos math.Point2LL, course math.TrueHeading) float32 {
@@ -237,8 +252,9 @@ func (s *Sim) filedGroundSpeed(ac *Aircraft) func(pos math.Point2LL, course math
 }
 
 // flyRouteLeg flies toward legEnd until it arrives or requiredHours runs out, and
-// returns where and when. Speed is resampled every 5nm.
-func flyRouteLeg(pos, legEnd math.Point2LL, groundSpeed func(pos math.Point2LL, course math.TrueHeading) float32,
+// returns where and when. Speed is resampled every 5nm, or 10 seconds in the fade.
+func flyRouteLeg(pos, legEnd math.Point2LL,
+	groundSpeed func(pos math.Point2LL, course math.TrueHeading, elapsedHours float32) float32,
 	elapsedHours, requiredHours float32) (math.Point2LL, float32) {
 	const maxStepNM = 5
 	for elapsedHours < requiredHours {
@@ -248,9 +264,15 @@ func flyRouteLeg(pos, legEnd math.Point2LL, groundSpeed func(pos math.Point2LL, 
 		}
 		course := math.Heading2LL(pos, legEnd)
 		stepNM := min(remainingNM, maxStepNM)
+		if elapsedHours < routeLineFadeHours {
+			// Ten seconds of flight; an hour has 360 of them
+			stepNM = min(remainingNM, groundSpeed(pos, course, elapsedHours)/360)
+		}
 
-		// The speed at the middle of the step
-		speed := groundSpeed(math.Offset2LL(pos, course, stepNM/2), course)
+		// Speed at the step's midpoint, at about when the aircraft gets there
+		midpoint := math.Offset2LL(pos, course, stepNM/2)
+		midpointHours := elapsedHours + stepNM/2/groundSpeed(midpoint, course, elapsedHours)
+		speed := groundSpeed(midpoint, course, midpointHours)
 		stepHours := stepNM / speed
 		if elapsedHours+stepHours > requiredHours {
 			// The time runs out during this step
