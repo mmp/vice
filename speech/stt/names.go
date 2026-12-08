@@ -364,16 +364,20 @@ func abbreviates(short, word string) bool {
 // instruction most likely names, if one is likely enough.
 func fixReader(use FixUse, expected bool) func(d *decoding, pos int) []match {
 	return func(d *decoding, pos int) []match {
-		if !expected {
-			if ms := d.readFix(pos); len(ms) > 0 {
-				return ms
-			}
-			return d.readLikelyFix(pos, use, d.fixNames())
+		read, names := d.readFix, d.fixNames()
+		if expected {
+			read, names = d.readExpectedFix, d.directFixNames()
 		}
-		if ms := d.readExpectedFix(pos); len(ms) > 0 {
+		ms := read(pos)
+		likely := d.readLikelyFix(pos, use, names)
+		if len(likely) == 0 {
 			return ms
 		}
-		return d.readLikelyFix(pos, use, d.directFixNames())
+		// The prior and the sound together single out a fix: readings of
+		// the words by sound alone as other fixes are weaker evidence.
+		fix := likely[0].values[0]
+		ms = slices.DeleteFunc(ms, func(m match) bool { return m.values[0] != fix })
+		return append(ms, likely...)
 	}
 }
 
