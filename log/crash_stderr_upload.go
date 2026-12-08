@@ -152,6 +152,7 @@ func (l *Logger) uploadCrashStderrFile(rpcClient *rpc.Client, sysInfo SystemInfo
 	}
 	if sysInfo.GPURenderer != "" {
 		fmt.Fprintf(&b, "GPU: %s (%s)\n", sysInfo.GPURenderer, sysInfo.GPUVendor)
+		fmt.Fprintf(&b, "GPU Version: %s\n", sysInfo.GPUVersion)
 	}
 	fmt.Fprintf(&b, "Go: %s\n", sysInfo.GoVersion)
 	fmt.Fprintf(&b, "OS/Arch: %s/%s\n\n", sysInfo.OS, sysInfo.Arch)

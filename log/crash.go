@@ -24,6 +24,7 @@ type SystemInfo struct {
 	CPUFlags    []string
 	GPUVendor   string
 	GPURenderer string
+	GPUVersion  string
 	AudioDriver string
 	GoVersion   string
 	OS          string
@@ -90,13 +91,14 @@ func (l *Logger) crashReportClient(wait time.Duration) (*rpc.Client, func()) {
 
 // SetGPUInfo sets the GPU information for crash reports. This should be
 // called after OpenGL is initialized.
-func (l *Logger) SetGPUInfo(vendor, renderer string) {
+func (l *Logger) SetGPUInfo(vendor, renderer, version string) {
 	l.mu.Lock()
 	l.systemInfo.GPUVendor = vendor
 	l.systemInfo.GPURenderer = renderer
+	l.systemInfo.GPUVersion = version
 	l.mu.Unlock()
 
-	l.Infof("GPU: %s (%s)", renderer, vendor)
+	l.Infof("GPU: %s (%s), %s", renderer, vendor, version)
 }
 
 // SetAudioDriver records the SDL audio driver in use for crash reports, or
@@ -154,6 +156,7 @@ func (l *Logger) ReportCrash(err any) {
 	}
 	if sysInfo.GPURenderer != "" {
 		report.WriteString(fmt.Sprintf("GPU: %s (%s)\n", sysInfo.GPURenderer, sysInfo.GPUVendor))
+		report.WriteString(fmt.Sprintf("GPU Version: %s\n", sysInfo.GPUVersion))
 	}
 	if sysInfo.AudioDriver != "" {
 		report.WriteString(fmt.Sprintf("Audio: %s\n", sysInfo.AudioDriver))

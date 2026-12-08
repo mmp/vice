@@ -147,6 +147,7 @@ func (sm *SimManager) ReportCrash(report *log.CrashReport, _ *struct{}) error {
 	sm.lg.Warn("Received crash report from client",
 		slog.String("cpu_model", report.System.CPUModel),
 		slog.String("gpu_renderer", report.System.GPURenderer),
+		slog.String("gpu_version", report.System.GPUVersion),
 		slog.Time("crash_time", report.Timestamp))
 
 	// Save the crash report to disk

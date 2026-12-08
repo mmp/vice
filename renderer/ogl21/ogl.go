@@ -23,6 +23,7 @@ type ogl struct {
 	lg              *log.Logger
 	createdTextures map[uint32]int
 	vendor, device  string
+	version         string
 }
 
 // NewRenderer initializes OpenGL in the current context and returns a
@@ -34,7 +35,8 @@ func NewRenderer(lg *log.Logger) (renderer.Renderer, error) {
 	}
 	vendor := C.GoString((*C.char)(unsafe.Pointer(gl.GetString(gl.VENDOR))))
 	device := C.GoString((*C.char)(unsafe.Pointer(gl.GetString(gl.RENDERER))))
-	lg.Infof("OpenGL vendor %s renderer %s", vendor, device)
+	version := C.GoString((*C.char)(unsafe.Pointer(gl.GetString(gl.VERSION))))
+	lg.Infof("OpenGL vendor %s renderer %s version %s", vendor, device, version)
 
 	lg.Info("Finished OpenGL 2.1 renderer initialization")
 	return &ogl{
@@ -42,11 +44,12 @@ func NewRenderer(lg *log.Logger) (renderer.Renderer, error) {
 		createdTextures: make(map[uint32]int),
 		vendor:          vendor,
 		device:          device,
+		version:         version,
 	}, nil
 }
 
-func (o *ogl) GetGPUInfo() (vendor, device string) {
-	return o.vendor, o.device
+func (o *ogl) GetGPUInfo() (vendor, device, version string) {
+	return o.vendor, o.device, o.version
 }
 
 func (o *ogl) Dispose() {
