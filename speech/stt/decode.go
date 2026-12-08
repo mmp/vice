@@ -6,12 +6,14 @@ package stt
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
 	"sync"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/util"
 )
 
 // This file finds the best interpretation of the words after the
@@ -592,6 +594,69 @@ func isDirect(cmd string) bool {
 	return cmd == "SAYAGAIN/FIX"
 }
 
+// directFix returns the fix of a direct-to, with or without a turn
+// direction and a heading or fix after it.
+func directFix(cmd string) (string, bool) {
+	if !isDirect(cmd) || cmd == "SAYAGAIN/FIX" {
+		return "", false
+	}
+	_, rest, _ := strings.Cut(cmd, "D")
+	fix, _, _ := strings.Cut(rest, "/")
+	return fix, true
+}
+
+// onlyApproachFix reports whether the aircraft knows the fix only as one
+// of an approach, or of its STAR's transition to the approach's runway.
+func onlyApproachFix(fix string, ac *Aircraft) bool {
+	return !slices.Contains(slices.Collect(maps.Values(ac.Fixes)), fix) &&
+		util.MapContains(ac.ApproachFixes, func(_ string, fixes map[string]string) bool {
+			return slices.Contains(slices.Collect(maps.Values(fixes)), fix)
+		})
+}
+
+// approachFixesNamed returns the fixes of the approaches that the commands
+// expect, clear, or intercept, and, for a visual approach, those of every
+// approach to its runway. A command with no approach is for the expected
+// one.
+func approachFixesNamed(cmds []string, ac *Aircraft) map[string]bool {
+	approaches := util.MapSlice(slices.Collect(maps.Keys(ac.CandidateApproaches)), func(name string) approach {
+		return parseApproach(name, ac.CandidateApproaches[name])
+	})
+	named := make(map[string]bool)
+	add := func(id string) {
+		for _, fix := range ac.ApproachFixes[id] {
+			named[fix] = true
+		}
+	}
+	for _, cmd := range cmds {
+		cmd, _, _ = strings.Cut(cmd, "/LAHSO")
+		if _, clearance, ok := strings.Cut(cmd, "/C"); ok && strings.HasPrefix(cmd, "A") {
+			cmd = "C" + clearance
+		}
+		for _, verb := range []string{"CSI", "C", "E", "I"} {
+			id, ok := strings.CutPrefix(cmd, verb)
+			if !ok {
+				continue
+			}
+			rwy, visual := strings.CutPrefix(id, "VA")
+			switch {
+			case visual && rwy != "":
+				for _, a := range approaches {
+					if a.runwayID() == rwy {
+						add(a.id)
+					}
+				}
+			case id == "" || visual:
+				add(ac.CandidateApproaches[ac.AssignedApproach])
+			default:
+				add(id)
+			}
+			break
+		}
+	}
+	return named
+}
+
 // startsAtAltitude reports whether cmd is an instruction that LV and RC
 // can start at an altitude: a heading, the present heading, a turn by
 // degrees, a direct-to, a speed or Mach number with no end, a speed
@@ -874,6 +939,16 @@ func compose(cmds []string, ac *Aircraft) []string {
 	}
 
 	cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == "" })
+
+	// A fix that the aircraft knows only from approaches that it does not
+	// expect is on its way only along one of them: the transmission has to
+	// name one, or the pilot asks which fix was meant.
+	named := approachFixesNamed(cmds, ac)
+	for i, cmd := range cmds {
+		if fix, ok := directFix(cmd); ok && !named[fix] && onlyApproachFix(fix, ac) {
+			cmds[i] = "SAYAGAIN/FIX"
+		}
+	}
 
 	// A heading and a direct-to cannot both be flown: the route is the
 	// instruction, and the heading was misheard. An approach clearance

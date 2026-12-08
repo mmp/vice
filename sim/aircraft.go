@@ -346,17 +346,30 @@ func (ac *Aircraft) refreshSeenTraffic(now Time, aircraft map[av.ADSBCallsign]*A
 		})
 }
 
+// STARRunwayFixes returns the named fixes of the transitions of the
+// aircraft's STAR to each runway. Speech recognition takes them as fixes of
+// the approaches to the runway: "expect the ILS runway 9R, cleared direct
+// YABBA" names one of the transition to 9R.
+func (ac *Aircraft) STARRunwayFixes() map[string][]string {
+	fixes := make(map[string][]string)
+	for rwy, wps := range ac.STARRunwayWaypoints {
+		for _, wp := range wps {
+			if av.IsNamedFix(wp.Fix) && !slices.Contains(fixes[rwy], wp.Fix) {
+				fixes[rwy] = append(fixes[rwy], wp.Fix)
+			}
+		}
+	}
+	return fixes
+}
+
 // GetSTTFixes returns the raw fix names relevant for STT context.
 // For ERAM (enroute) sessions, up to 5 assigned waypoints within 300nm are included. For
 // STARS (terminal) sessions, the fixes depend on the type of flight: for departures, the
 // SID's waypoints and the exit fix plus the route fixes within 150nm; for arrivals, all
 // remaining route waypoints; for overflights, remaining route waypoints within 120nm.
 // For aircraft that have been told to expect an approach but haven't joined it yet, all
-// of the approach's waypoints are included as well. For arrivals that expect no approach,
-// the fixes of the STAR's transitions to arrivalRunways, the active arrival runways at
-// the arrival airport, are included: the controller may name one with the approach in
-// the same transmission ("expect the ILS runway 9R, cleared direct YABBA").
-func (ac *Aircraft) GetSTTFixes(isERAM bool, arrivalRunways []string) []string {
+// of the approach's waypoints are included as well.
+func (ac *Aircraft) GetSTTFixes(isERAM bool) []string {
 	var fixes []string
 	p := ac.Nav.FlightState.Position
 
@@ -414,15 +427,6 @@ func (ac *Aircraft) GetSTTFixes(isERAM bool, arrivalRunways []string) []string {
 		for _, wp := range ac.Nav.AssignedWaypoints() {
 			if av.IsNamedFix(wp.Fix) && !slices.Contains(fixes, wp.Fix) {
 				fixes = append(fixes, wp.Fix)
-			}
-		}
-		if ac.Nav.Approach.Assigned == nil {
-			for _, rwy := range arrivalRunways {
-				for _, wp := range ac.STARRunwayWaypoints[rwy] {
-					if av.IsNamedFix(wp.Fix) && !slices.Contains(fixes, wp.Fix) {
-						fixes = append(fixes, wp.Fix)
-					}
-				}
 			}
 		}
 	} else {

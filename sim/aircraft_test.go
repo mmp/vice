@@ -55,7 +55,7 @@ func TestGetSTTFixes_STARS_Departure(t *testing.T) {
 	ac.TypeOfFlight = av.FlightTypeDeparture
 	ac.Exit = "EXITF"
 
-	got := ac.GetSTTFixes(false, nil)
+	got := ac.GetSTTFixes(false)
 	want := []string{"SIDAA", "SIDBB", "EXITF", "NEARE"}
 	if !equalStrings(got, want) {
 		t.Errorf("STARS departure: got %v, want %v", got, want)
@@ -74,7 +74,7 @@ func TestGetSTTFixes_STARS_DepartureFarSIDAndExit(t *testing.T) {
 	ac.TypeOfFlight = av.FlightTypeDeparture
 	ac.Exit = "EXITF"
 
-	got := ac.GetSTTFixes(false, nil)
+	got := ac.GetSTTFixes(false)
 	want := []string{"SIDAA", "EXITF"}
 	if !equalStrings(got, want) {
 		t.Errorf("STARS departure, distant SID: got %v, want %v", got, want)
@@ -90,7 +90,7 @@ func TestGetSTTFixes_STARS_ArrivalFullRoute(t *testing.T) {
 	ac := makeAircraftForSTTFixes(wps)
 	ac.TypeOfFlight = av.FlightTypeArrival
 
-	got := ac.GetSTTFixes(false, nil)
+	got := ac.GetSTTFixes(false)
 	want := []string{"KBOS", "NEAR", "MIDDL", "FAR"}
 	if !equalStrings(got, want) {
 		t.Errorf("STARS arrival: got %v, want %v", got, want)
@@ -108,7 +108,7 @@ func TestGetSTTFixes_STARS_ArrivalExpectedApproach(t *testing.T) {
 	ac.TypeOfFlight = av.FlightTypeArrival
 	ac.Nav.Approach.Assigned = appr
 
-	got := ac.GetSTTFixes(false, nil)
+	got := ac.GetSTTFixes(false)
 	want := []string{"KBOS", "NEAR", "TRANS", "FINAL"}
 	if !equalStrings(got, want) {
 		t.Errorf("expecting approach: got %v, want %v", got, want)
@@ -122,7 +122,7 @@ func TestGetSTTFixes_STARS_ArrivalExpectedApproach(t *testing.T) {
 	ac.TypeOfFlight = av.FlightTypeArrival
 	ac.Nav.Approach.Assigned = appr
 
-	got = ac.GetSTTFixes(false, nil)
+	got = ac.GetSTTFixes(false)
 	want = []string{"KBOS", "FINAL"}
 	if !equalStrings(got, want) {
 		t.Errorf("joined approach: got %v, want %v", got, want)
@@ -139,7 +139,7 @@ func TestGetSTTFixes_STARS_Overflight120NM(t *testing.T) {
 	ac := makeAircraftForSTTFixes(wps)
 	ac.TypeOfFlight = av.FlightTypeOverflight
 
-	got := ac.GetSTTFixes(false, nil)
+	got := ac.GetSTTFixes(false)
 	want := []string{"NEAR", "MIDDL"}
 	if !equalStrings(got, want) {
 		t.Errorf("STARS overflight: got %v, want %v", got, want)
@@ -154,7 +154,7 @@ func TestGetSTTFixes_STARS_OverflightFirstFixAlwaysIncluded(t *testing.T) {
 	ac := makeAircraftForSTTFixes(wps)
 	ac.TypeOfFlight = av.FlightTypeOverflight
 
-	got := ac.GetSTTFixes(false, nil)
+	got := ac.GetSTTFixes(false)
 	want := []string{"FIRST"}
 	if !equalStrings(got, want) {
 		t.Errorf("STARS overflight: got %v, want %v", got, want)
@@ -173,7 +173,7 @@ func TestGetSTTFixes_ERAM_Allows300NMAndCapsAt5(t *testing.T) {
 	}
 	ac := makeAircraftForSTTFixes(wps)
 
-	got := ac.GetSTTFixes(true, nil)
+	got := ac.GetSTTFixes(true)
 	want := []string{"ALPHA", "BRAVO", "CHARL", "DELTA", "ECHO"}
 	if !equalStrings(got, want) {
 		t.Errorf("ERAM: got %v, want %v", got, want)
@@ -189,7 +189,7 @@ func TestGetSTTFixes_ERAM_CullsBeyond300NM(t *testing.T) {
 	}
 	ac := makeAircraftForSTTFixes(wps)
 
-	got := ac.GetSTTFixes(true, nil)
+	got := ac.GetSTTFixes(true)
 	want := []string{"NEAR", "MID"}
 	if !equalStrings(got, want) {
 		t.Errorf("ERAM: got %v, want %v", got, want)
@@ -206,7 +206,7 @@ func TestGetSTTFixes_SkipsInternalAndShortFixes(t *testing.T) {
 	}
 	ac := makeAircraftForSTTFixes(wps)
 
-	got := ac.GetSTTFixes(false, nil)
+	got := ac.GetSTTFixes(false)
 	want := []string{"GOOD"}
 	if !equalStrings(got, want) {
 		t.Errorf("got %v, want %v", got, want)
@@ -242,36 +242,24 @@ func TestGetSTTFixes_AirportsOnlyWhenNear(t *testing.T) {
 			ac.ArrivalAirport = tc.arrival
 			ac.TypeOfFlight = tc.flight
 
-			if got := ac.GetSTTFixes(false, nil); !equalStrings(got, tc.want) {
+			if got := ac.GetSTTFixes(false); !equalStrings(got, tc.want) {
 				t.Errorf("got %v, want %v", got, tc.want)
 			}
 		})
 	}
 }
 
-// An arrival that expects no approach carries the fixes of its STAR's
-// transitions to the active runways: "expect the ILS runway 9R, cleared
-// direct YABBA" names one before the approach is assigned.
-func TestGetSTTFixes_STARRunwayTransitions(t *testing.T) {
-	ac := makeAircraftForSTTFixes([]av.Waypoint{wp("NEAR", 0.5)})
-	ac.TypeOfFlight = av.FlightTypeArrival
+// The fixes of an arrival's STAR's transitions to each runway are named
+// fixes only, once each.
+func TestSTARRunwayFixes(t *testing.T) {
+	ac := makeAircraftForSTTFixes(nil)
 	ac.STARRunwayWaypoints = map[string]av.WaypointArray{
-		"9R":  {wp("YABBA", 0.4), wp("NAVVY", 0.3)},
+		"9R":  {wp("YABBA", 0.4), wp("NAVVY", 0.3), {Fix: "_9R_THRESHOLD"}, wp("NAVVY", 0.3)},
 		"27L": {wp("OTHER", 0.4)},
 	}
-
-	got := ac.GetSTTFixes(false, []string{"9R", "9L"})
-	want := []string{"KBOS", "NEAR", "YABBA", "NAVVY"}
-	if !equalStrings(got, want) {
-		t.Errorf("no approach: got %v, want %v", got, want)
-	}
-
-	// With an approach assigned, its fixes stand in for the transition's.
-	ac.Nav.Approach.Assigned = &av.Approach{Waypoints: []av.WaypointArray{{wp("FINAL", 0.2)}}}
-	got = ac.GetSTTFixes(false, []string{"9R"})
-	want = []string{"KBOS", "NEAR", "FINAL"}
-	if !equalStrings(got, want) {
-		t.Errorf("approach assigned: got %v, want %v", got, want)
+	got := ac.STARRunwayFixes()
+	if !equalStrings(got["9R"], []string{"YABBA", "NAVVY"}) || !equalStrings(got["27L"], []string{"OTHER"}) || len(got) != 2 {
+		t.Errorf("got %v", got)
 	}
 }
 

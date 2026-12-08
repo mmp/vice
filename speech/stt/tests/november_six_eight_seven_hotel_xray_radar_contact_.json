@@ -10,7 +10,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 5060 Ti (16050MB)",
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "N687HX",
-  "command": "SAYAGAIN/APPROACH DBAKEL",
+  "command": "SAYAGAIN/APPROACH SAYAGAIN/FIX",
   "stt_aircraft": {
     "Alaska 80 17": {
       "Callsign": "ASA8017",

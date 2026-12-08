@@ -1023,6 +1023,47 @@ func TestDirectNeverDepartureAirport(t *testing.T) {
 	}
 }
 
+// A fix that the aircraft knows only from an approach, or from its STAR's
+// transition to the approach's runway, is a direct only along that
+// approach: the transmission has to name it.
+func TestDirectToApproachFix(t *testing.T) {
+	aircraft := map[string]Aircraft{
+		"Delta 409": {
+			Callsign: "DAL409",
+			State:    "arrival",
+			STAR:     "GLAVN2",
+			Fixes:    map[string]string{"stern": "STHRN"},
+			CandidateApproaches: map[string]string{
+				"ILS Runway 9R": "I9R", "ILS Runway 8L": "I8L", "RNAV Runway 9R": "R9R",
+			},
+			CandidateVisualApproaches: map[string]string{"visual approach runway niner right": "9R"},
+			ApproachFixes: map[string]map[string]string{
+				"I9R": {"yabba": "YABBA", "navvy": "NAVVY"},
+				"I8L": {"gangg": "GANGG"},
+				"R9R": {"topsy": "TOPSY"},
+			},
+		},
+	}
+	provider := NewTranscriber(nil)
+	for _, tt := range []struct {
+		transcript string
+		expected   string
+	}{
+		{"Delta 409 expect ILS runway niner right cleared direct yabba", "DAL409 EI9R DYABBA"},
+		{"Delta 409 cleared direct yabba", "DAL409 SAYAGAIN/FIX"},
+		{"Delta 409 expect ILS runway eight left cleared direct yabba", "DAL409 EI8L SAYAGAIN/FIX"},
+		{"Delta 409 expect the visual approach runway niner right direct topsy", "DAL409 EVA9R DTOPSY"},
+		{"Delta 409 cleared direct stern", "DAL409 DSTHRN"},
+	} {
+		result, err := provider.DecodeTranscript(aircraft, tt.transcript, "")
+		if err != nil {
+			t.Errorf("%q: unexpected error: %v", tt.transcript, err)
+		} else if result != tt.expected {
+			t.Errorf("%q: got %q, want %q", tt.transcript, result, tt.expected)
+		}
+	}
+}
+
 func TestJoinCommands(t *testing.T) {
 	ac := func() map[string]Aircraft {
 		return map[string]Aircraft{

@@ -28,7 +28,7 @@ type Aircraft struct {
 	Fixes                     map[string]string            `json:",omitempty"` // spoken name -> fix ID
 	CandidateApproaches       map[string]string            `json:",omitempty"` // canonical name ("RNAV Z Runway 28R") -> approach ID
 	CandidateVisualApproaches map[string]string            `json:",omitempty"` // spoken name -> runway ID for active plain visual approaches
-	ApproachFixes             map[string]map[string]string `json:",omitempty"` // approach ID -> (spoken name -> fix ID)
+	ApproachFixes             map[string]map[string]string `json:",omitempty"` // approach ID -> (spoken name -> fix ID), with the STAR's transition to its runway
 	ReportingPoints           map[string]string            `json:",omitempty"` // spoken name -> identifier, for the expected charted visual's reporting points ahead
 	AssignedApproach          string                       `json:",omitempty"`
 	ExpectedDirectFix         string                       `json:",omitempty"` // Fix the controller said to "expect direct" (if any)
@@ -207,13 +207,19 @@ func (t *Transcriber) BuildAircraftContext(
 						if appr.Runway == ar.Runway.Base() {
 							sttAc.CandidateApproaches[appr.FullName] = code
 
-							// Build fixes map for this approach
+							// The approach's fixes, and those of the aircraft's
+							// STAR's transition to its runway, which leads onto it.
 							approachFixes := make(map[string]string)
 							for _, wps := range appr.Waypoints {
 								for _, wp := range wps {
 									if av.IsNamedFix(wp.Fix) && namedByControllers(wp.Fix) {
 										approachFixes[speech.GetFixTelephony(wp.Fix)] = wp.Fix
 									}
+								}
+							}
+							for _, fix := range trk.STARRunwayFixes[appr.Runway] {
+								if namedByControllers(fix) {
+									approachFixes[speech.GetFixTelephony(fix)] = fix
 								}
 							}
 							if len(approachFixes) > 0 {

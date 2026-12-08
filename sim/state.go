@@ -217,7 +217,8 @@ func makeDerivedState(s *Sim) DerivedState {
 			OnApproach:                ac.OnApproach(false), /* don't check altitude */
 			ClearedForApproach:        ac.Nav.Approach.Cleared,
 			Approach:                  approach,
-			Fixes:                     ac.GetSTTFixes(db.DB.IsARTCC(s.State.Facility), s.arrivalRunwaysAt(ac.ArrivalAirport)),
+			Fixes:                     ac.GetSTTFixes(db.DB.IsARTCC(s.State.Facility)),
+			STARRunwayFixes:           ac.STARRunwayFixes(),
 			ReportingPoints:           ac.ReportingPointsAhead(),
 			RouteFixes:                ac.GetRouteFixes(),
 			ExpectedDirectFix:         ac.Nav.ExpectedDirectFix,
@@ -269,17 +270,6 @@ func makeDerivedState(s *Sim) DerivedState {
 	}
 
 	return ds
-}
-
-// arrivalRunwaysAt returns the active arrival runways at the airport.
-func (s *Sim) arrivalRunwaysAt(airport av.ICAOAirportCode) []string {
-	var rwys []string
-	for _, ar := range s.State.ArrivalRunways {
-		if ar.Airport == airport {
-			rwys = append(rwys, ar.Runway.Base())
-		}
-	}
-	return rwys
 }
 
 func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.Model,
@@ -554,6 +544,7 @@ type Track struct {
 	Fixes                     []string            // Relevant fix names for STT
 	ReportingPoints           []av.ReportingPoint // Expected charted visual's reporting points that aren't behind the aircraft, for STT
 	RouteFixes                []string            // Ordered route waypoint fix names (no truncation)
+	STARRunwayFixes           map[string][]string // Runway -> the named fixes of the STAR's transition to it, for STT
 	ExpectedDirectFix         string              // Fix the controller said to "expect direct", if any
 	AssignedHeading           int                 // Controller-assigned heading from nav (0 if none)
 	OnHeadingLeg              bool                // Flying a heading leg of a procedure, like a SID's after the climb off the runway
