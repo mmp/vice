@@ -734,6 +734,29 @@ func compose(cmds []string, ac *Aircraft) []string {
 		}
 	}
 
+	// A crossing with no fix is at the fix of the direct before it, or
+	// asks for the fix. One that names a fix is a crossing only if that
+	// is the fix of the direct.
+	for i, cmd := range cmds {
+		rest, ok := strings.CutPrefix(cmd, crossMarker)
+		if !ok {
+			continue
+		}
+		named, crossing, _ := strings.Cut(rest, "/")
+		cmds[i] = ""
+		if named == "" {
+			cmds[i] = "SAYAGAIN/FIX"
+		}
+		for _, prev := range slices.Backward(cmds[:i]) {
+			if fix, ok := strings.CutPrefix(prev, "D"); ok && isDirect(prev) && !strings.Contains(fix, "/") {
+				if named == "" || named == fix {
+					cmds[i] = "C" + fix + "/" + crossing
+				}
+				break
+			}
+		}
+	}
+
 	// "Descend via the EAGUL five arrival, landing south": the runway
 	// transition is that of the STAR descended via, and is moot without it.
 	for i, cmd := range cmds {

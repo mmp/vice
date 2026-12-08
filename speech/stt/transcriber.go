@@ -231,7 +231,9 @@ func readInstructions(tokens []token, start int, ac *Aircraft) instructions {
 
 // splitCrossings rewrites each word after the callsign that the
 // recognizer made of "cross" and the name of one of the aircraft's fixes
-// ("crossroads" for "cross Rhodes") as the two words.
+// ("crossroads" for "cross Rhodes") as the two words. Before "at", the
+// rest of the word need not sound like a fix: "crossin at two thousand"
+// is "cross" and a name that was not understood.
 func (d *decoding) splitCrossings() {
 	const cross = "cross"
 	isFix := func(tok token) bool {
@@ -243,7 +245,8 @@ func (d *decoding) splitCrossings() {
 	for i, tok := range d.tokens {
 		rest, ok := strings.CutPrefix(tok.text, cross)
 		fix := token{text: rest, sounds: pronounce(rest)}
-		if i < d.start || !ok || len(rest) < 3 || d.phraseology.vocabulary[tok.text] || !isFix(fix) {
+		beforeAt := d.text(i+1) == "at" && rest != "" && !slices.Contains([]string{"ing", "ed", "es"}, rest)
+		if i < d.start || !ok || d.phraseology.vocabulary[tok.text] || !beforeAt && (len(rest) < 3 || !isFix(fix)) {
 			tokens = append(tokens, tok)
 			continue
 		}

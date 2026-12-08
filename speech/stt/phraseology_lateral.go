@@ -7,6 +7,7 @@ package stt
 import (
 	"cmp"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/mmp/vice/math"
@@ -126,6 +127,22 @@ func (p *phraseology) defineRouteRules() {
 		return "/" + c.str(1) + "/" + c.str(0)
 	})
 	p.command("cross {fix_cross} {crossing}", func(c captured) string { return "C" + c.str(0) + c.str(1) })
+	// A crossing whose fix was lost is at the fix of the direct before it:
+	// "cleared direct CINUS, cross at two thousand six hundred". A fix
+	// named again after its direct, without "cross", is a minor
+	// deviation: "direct MRTZY, MRTZY at eight thousand".
+	p.command("cross {crossing}", func(c captured) string {
+		if !c.said("cross") || len(c.d.phraseology.slots["fix_cross"].matches(c.d, c.start+1)) > 0 {
+			return ""
+		}
+		return crossMarker + c.str(0)
+	})
+	p.command("{fix} at [and] [maintain] {altitude}", func(c captured) string {
+		if _, ok := c.d.fixUseBefore(c.start); ok || !slices.Contains(c.d.fixesNamedElsewhere(c.start), c.str(0)) {
+			return ""
+		}
+		return fmt.Sprintf("%s%s/A%d", crossMarker, c.str(0), c.int(1))
+	})
 	p.command("cross {miles} miles|mile {compass} [of] {fix} {crossing}", func(c captured) string {
 		return fmt.Sprintf("C%s/%d%s%s", c.str(2), c.int(0), c.str(1), c.str(3))
 	})
@@ -464,6 +481,9 @@ const (
 	whenAbleMarker = "WHENABLE"
 	followMarker   = "FOLLOW"
 	holdMarker     = "HOLDHERE"
+	// crossMarker leads a crossing restriction, and the fix that was said
+	// with it if any, for the fix of the direct before it.
+	crossMarker = "CROSSHERE"
 	// atAltitudeMarker leads an LV or RC command and its altitude, for the
 	// instruction after it.
 	atAltitudeMarker = "ATALTITUDE/"
