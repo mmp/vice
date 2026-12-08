@@ -5,7 +5,7 @@
 package tts
 
 /*
-#cgo CFLAGS: -I${SRCDIR}/../../sherpa-onnx/sherpa-onnx/c-api
+#cgo CFLAGS: -I${SRCDIR}/../../sherpa-onnx/sherpa-onnx/c-api -I${SRCDIR}/../../sherpa-onnx/build_go/_deps/onnxruntime-src/include
 
 #cgo !windows LDFLAGS: ${SRCDIR}/../../sherpa-onnx/build_go/lib/libsherpa-onnx-c-api.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libsherpa-onnx-core.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libsherpa-onnx-fstfar.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libsherpa-onnx-fst.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libsherpa-onnx-kaldifst-core.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libkaldi-decoder-core.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libkaldi-native-fbank-core.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libssentencepiece_core.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libpiper_phonemize.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libespeak-ng.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libucd.a ${SRCDIR}/../../sherpa-onnx/build_go/lib/libkissfft-float.a -lm
 
@@ -14,11 +14,36 @@ package tts
 #cgo windows LDFLAGS: -L${SRCDIR}/../../sherpa-onnx/build_go/lib -lsherpa-onnx-c-api -L${SRCDIR}/../../sherpa-onnx/build_go/_deps/onnxruntime-src/lib -lonnxruntime -static-libstdc++ -static-libgcc
 
 #include <c-api.h>
+#include <onnxruntime_c_api.h>
 #include <stdlib.h>
+
+static int ortAPISupported(void) {
+	return OrtGetApiBase()->GetApi(ORT_API_VERSION) != NULL;
+}
+
+static const char *ortVersion(void) {
+	return OrtGetApiBase()->GetVersionString();
+}
 */
 import "C"
 
-import "unsafe"
+import (
+	"fmt"
+	"unsafe"
+)
+
+// checkOnnxRuntime returns an error if the ONNX Runtime library that was
+// loaded does not provide the API version that sherpa-onnx was built
+// against. sherpa-onnx does not check, and crashes on its first ONNX
+// Runtime call. On Windows, this happens when the loader finds an older
+// onnxruntime.dll, such as the one in System32, before vice's.
+func checkOnnxRuntime() error {
+	if C.ortAPISupported() == 0 {
+		return fmt.Errorf("ONNX Runtime %s does not provide API version %d. vice loaded an older onnxruntime library than the one it was built with",
+			C.GoString(C.ortVersion()), C.ORT_API_VERSION)
+	}
+	return nil
+}
 
 // SharedWeights holds model data loaded once for sharing between TTS instances.
 type SharedWeights struct {

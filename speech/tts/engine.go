@@ -139,6 +139,12 @@ func (t *localTTS) load() {
 		return
 	}
 
+	if err := checkOnnxRuntime(); err != nil {
+		t.loadErr = err
+		t.lg.Errorf("TTS unavailable: %v", t.loadErr)
+		return
+	}
+
 	// Get the filesystem path to the model directory
 	// sherpa-onnx needs actual file paths, not embedded data
 	modelDir := util.GetResourcePath(modelPath)

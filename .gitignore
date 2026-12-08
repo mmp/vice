@@ -26,6 +26,8 @@
 AGENTS.md
 CLAUDE.md
 SDL2.dll
+/sherpa-onnx-c-api.dll
+/onnxruntime.dll
 Backshop.app/
 Vice.App/
 __debug_*

@@ -371,6 +371,14 @@ if errorlevel 1 exit /b 1
 powershell -NoProfile -ExecutionPolicy Bypass -File windows\check-imports.ps1 -Exe backshop.exe
 if errorlevel 1 exit /b 1
 
+REM Windows searches System32 for a DLL before it searches PATH, and System32
+REM holds an older onnxruntime.dll for Windows ML. A vice.exe that found its
+REM DLLs through PATH would load that one, and TTS would not load. Copy
+REM the ONNX DLLs next to vice.exe, which Windows searches first.
+for %%d in (sherpa-onnx-c-api.dll onnxruntime.dll) do (
+    if exist "windows\%%d" copy /y "windows\%%d" . >nul
+)
+
 echo Build complete: vice.exe, backshop.exe
 
 REM Build tools. -extldflags=-static bakes the MinGW C/C++ runtime (libgcc,
