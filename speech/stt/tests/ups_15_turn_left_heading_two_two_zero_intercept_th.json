@@ -16,7 +16,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 2070 (8220MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "UPS15",
-  "command": "L220 I",
+  "command": "L220 IL18R",
   "reason": "localizer named with its runway",
   "stt_aircraft": {
     "Commute Air 23 62": {

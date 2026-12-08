@@ -116,6 +116,7 @@ func TestParseControlCommand(t *testing.T) {
 		{"H", plainCommand, heading},
 		{"HRWY", plainCommand, unable}, // not departing or cleared for its approach
 		{"L130", plainCommand, heading},
+		{"L130/X", plainCommand, heading},
 		{"R210", plainCommand, heading},
 		{"T10L", plainCommand, heading},
 		{"T20R", plainCommand, heading},
@@ -128,6 +129,7 @@ func TestParseControlCommand(t *testing.T) {
 		// Navigation
 		{"DWAVEY", plainCommand, navigate},
 		{"LDROSLY", plainCommand, navigate},
+		{"LDROSLY/X", plainCommand, navigate},
 		{"RDROSLY", plainCommand, navigate},
 		{"DROSLY/H180", plainCommand, navigate},
 		{"DROSLY/DWAVEY", plainCommand, navigate},
@@ -270,6 +272,7 @@ func TestParseControlCommand(t *testing.T) {
 		{"AROSLY/CSII22L", plainCommand, approach},
 		{"AROSLY/I", plainCommand, approach},
 		{"I", plainCommand, approach},
+		{"II22L", plainCommand, approach},
 		{"CAC", plainCommand, unable},
 		{"SAYAPP", plainCommand, unable},
 		{"SAC", plainCommand, "speech.AircraftTypeIntent"},
@@ -354,7 +357,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 	s, callsign := newCommandTestSim(t)
 	for _, command := range []string{
 		"", "Q", "5", "/", "F", "FCX", "G", "GRX", "V", "VISSEPX", "NOTCLEARED",
-		"D", "DAB", "DABCDEF", "DROSLY/X180", "I/", "IWAVEY", "IWAVEY/361", "J", "HROSLY/INVALID/R090",
+		"D", "DAB", "DABCDEF", "DROSLY/X180", "I/", "IWAVEY/361", "J", "HROSLY/INVALID/R090",
 		"AROSLY/", "AROSLY/X", "AROSLY/C/I", "AROSLY/D", "AP/13/8", "AP/2",
 		"CDME10", "CDME10/X", "CROSLY/X", "CROSLY/A", "CROSLY/A50-30", "CVS/100", "DVS/A601",
 		"M7", "M788", "T", "TL", "T5X", "TX50", "TAX", "LABC", "DROSLY/HX", "S2X0", "AROSLY/SX",
@@ -1105,4 +1108,32 @@ func TestRunOneControlCommandJoin(t *testing.T) {
 		s, callsign := newSim("", "", false)
 		wantUnable(t, run(t, s, callsign, "R120/J"))
 	})
+}
+
+// "Intercept the ILS runway 22L" has an aircraft that expects no approach
+// expect that one and intercept it.
+func TestInterceptNamedApproach(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.Nav.Approach.Assigned = nil
+	ac.ArrivalAirport = "KJFK"
+
+	if _, err := s.runOneControlCommand(E2ETCW(), callsign, "L180", 0); err != nil {
+		t.Fatalf("L180: %v", err)
+	}
+	intent, err := s.runOneControlCommand(E2ETCW(), callsign, "II22L", 0)
+	if err != nil {
+		t.Fatalf("II22L: %v", err)
+	}
+	if ac.Nav.Approach.Assigned == nil || ac.Nav.Approach.AssignedId != "I22L" {
+		t.Errorf("expected approach %q, want I22L", ac.Nav.Approach.AssignedId)
+	}
+	if _, ok := intent.(speech.ApproachIntent); !ok {
+		t.Errorf("got %T (%v), want an approach intent", intent, intent)
+	}
+	// An approach that the airport does not have is one the pilot cannot fly.
+	intent, err = s.runOneControlCommand(E2ETCW(), callsign, "IWAVEY", 0)
+	if _, ok := intent.(speech.UnableIntent); err != nil || !ok {
+		t.Errorf("IWAVEY: got %T (%v), %v, want an unable intent", intent, intent, err)
+	}
 }

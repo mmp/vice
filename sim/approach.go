@@ -305,6 +305,25 @@ func (s *Sim) InterceptApproach(tcw TCW, callsign av.ADSBCallsign) (speech.Comma
 		})
 }
 
+// InterceptNamedApproach has the aircraft expect the approach, unless it
+// already does, and intercept it: "intercept the RNAV runway 15R approach".
+func (s *Sim) InterceptNamedApproach(tcw TCW, callsign av.ADSBCallsign, approach string) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			ap := s.State.Airports[ac.ArrivalAirport]
+			ea, unable := ac.Nav.ResolveApproach(ap, approach)
+			if unable != nil {
+				return unable
+			}
+			if ac.Nav.Approach.Assigned != ea.Approach {
+				if intent := ac.ExpectApproach(approach, ap); ac.Nav.Approach.Assigned != ea.Approach {
+					return intent
+				}
+			}
+			return ac.InterceptApproach()
+		})
+}
+
 func (s *Sim) CancelApproachClearance(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {

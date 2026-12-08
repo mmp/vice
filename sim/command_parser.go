@@ -937,6 +937,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.Ident(tcw, callsign, delayReduction)
 		} else if fix, radial, outbound, ok := parseInterceptRadial(command[1:]); ok {
 			return s.InterceptRadial(tcw, callsign, fix, radial, outbound, delayReduction)
+		} else if !strings.Contains(command, "/") {
+			return s.InterceptNamedApproach(tcw, callsign, command[1:])
 		} else {
 			return nil, ErrInvalidCommandSyntax
 		}

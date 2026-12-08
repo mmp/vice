@@ -51,6 +51,19 @@ func (p *phraseology) defineHeadingRules() {
 	p.remark(kindCommand, "vectors|vector [for] [the] sequence|spacing|final|traffic")
 }
 
+// interceptApproach returns the command to intercept the approach that
+// the first value names: I alone for the approach that the aircraft
+// expects, and I and the approach for another, which it then expects. An
+// approach named without its runway ("intercept the localizer") is the
+// expected one.
+func interceptApproach(c captured) string {
+	runway := slices.ContainsFunc(c.d.tokens[c.start:c.end], func(t token) bool { return t.numeral || isNumberWord(t.text) })
+	if id := c.str(0); runway && id != "" && id != c.d.assignedApproachID() {
+		return "I" + id
+	}
+	return "I"
+}
+
 // reciprocal returns the opposite of a magnetic course, with 360 for
 // north as in the commands.
 func reciprocal(course int) int {
@@ -233,6 +246,9 @@ func (p *phraseology) defineRouteRules() {
 	// make.
 	p.define("to_join", "to join|intercept", func(captured) any { return "/J" })
 	p.define("to_join", "to join|intercept [the] localizer", func(captured) any { return " I" })
+	p.define("to_join", "[to] join|intercept [the] {named_approach} [approach]", func(c captured) any {
+		return " " + interceptApproach(c)
+	})
 	join := func(dir string) func(c captured) string {
 		return func(c captured) string { return fmt.Sprintf("%s%03d%s", dir, c.int(0), c.str(1)) }
 	}
@@ -454,6 +470,7 @@ func (p *phraseology) defineApproachRules() {
 		func(captured) any { return "" })
 	p.define("final_course", "[the] [runway] [{runway_number} [left|right|center]] approach course", func(captured) any { return "" })
 	p.command("intercept|join|set {final_course}", func(captured) string { return "I" })
+	p.command("intercept|join [the] {named_approach} [approach]", interceptApproach)
 	p.command("localizer", func(captured) string { return "I" })
 	p.remark(kindCommand, "vectors|vector [to] [the] [for] [through] localizer")
 	p.command("at {fix_at} intercept|join {final_course}", func(c captured) string { return fmt.Sprintf("A%s/I", c.str(0)) })

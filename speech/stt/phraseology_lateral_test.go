@@ -1027,11 +1027,13 @@ func TestJoinCommands(t *testing.T) {
 	ac := func() map[string]Aircraft {
 		return map[string]Aircraft{
 			"American 870": {
-				Callsign: "AAL870",
-				Altitude: 11000,
-				State:    "arrival",
-				STAR:     "CAMRN4",
-				Fixes:    map[string]string{"wavey": "WAVEY", "camrn": "CAMRN"},
+				Callsign:            "AAL870",
+				Altitude:            11000,
+				State:               "arrival",
+				STAR:                "CAMRN4",
+				Fixes:               map[string]string{"wavey": "WAVEY", "camrn": "CAMRN"},
+				CandidateApproaches: map[string]string{"ILS Runway 22L": "I22L", "RNAV Runway 22R": "R22R"},
+				AssignedApproach:    "ILS Runway 22L",
 			},
 			"Delta 123": {
 				Callsign: "DAL123",
@@ -1085,6 +1087,9 @@ func TestJoinCommands(t *testing.T) {
 		{"turn left to intercept the localizer", "American 870 turn left heading one two zero to intercept the localizer", "AAL870 L120 I"},
 		{"make it a heading to join the localizer", "American 870 make it a one two zero heading to join the localizer", "AAL870 H120 I"},
 		{"heading to join the final approach course", "American 870 fly heading one two zero to join the final approach course", "AAL870 H120 I"},
+		{"intercept the expected approach", "American 870 intercept the ILS runway two two left approach", "AAL870 I"},
+		{"heading to intercept another approach", "American 870 turn left heading one two zero intercept the RNAV runway two two right approach",
+			"AAL870 L120 IR22R"},
 		{"expect to rejoin the arrival", "American 870 expect to rejoin the arrival at camrn", "AAL870 ERSTAR/CAMRN"},
 		{"expect to resume the star", "American 870 expect to resume the star", "AAL870 ERSTAR"},
 		{"expect to resume named star at fix", "American 870 expect to resume the camrn four arrival at camrn", "AAL870 ERSTAR/CAMRN"},
