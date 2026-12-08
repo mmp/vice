@@ -140,16 +140,11 @@ func testCandidates(reports []*report, labels map[string]label, cache *transcrip
 		if !ok || tested[r.ID] {
 			continue
 		}
-		tf := r.TestFile
-		if name := modelName(shippedModel); modelName(r.Model) != name {
-			t, ok := cache.lookup(r.ID, name)
-			if !ok {
-				untranscribed++
-				continue
-			}
-			tf.Transcript, tf.RetryTranscript, tf.Model = t.Text, t.Retry, name
+		tf, ok := labelTest(r, l, cache)
+		if !ok {
+			untranscribed++
+			continue
 		}
-		tf.Callsign, tf.Command, tf.Reason, tf.Report = l.Callsign, l.Command, l.Note, r.ID
 		path, err := writeTest(labeledDir, tf)
 		if err != nil {
 			return nil, err

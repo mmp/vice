@@ -130,6 +130,22 @@ func countLabelRules(labels map[string]label, reports []*report, cache *transcri
 	return counts
 }
 
+// labelTest returns a transcript test made of the shipped model's
+// transcripts of a labeled transmission and its label. It reports false if
+// the shipped model has not transcribed the transmission.
+func labelTest(r *report, l label, cache *transcriptCache) (stt.TestFile, bool) {
+	tf := r.TestFile
+	if name := modelName(shippedModel); modelName(r.Model) != name {
+		t, ok := cache.lookup(r.ID, name)
+		if !ok {
+			return stt.TestFile{}, false
+		}
+		tf.Transcript, tf.RetryTranscript, tf.Model = t.Text, t.Retry, name
+	}
+	tf.Callsign, tf.Command, tf.Reason, tf.Report = l.Callsign, l.Command, l.Note, r.ID
+	return tf, true
+}
+
 // matches reports whether the decoder output for a transcript of the
 // transmission is the label's, by the rules of the speech/stt tests (see
 // stt.TestFile.Matches).

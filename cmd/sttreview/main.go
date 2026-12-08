@@ -80,6 +80,7 @@ var (
 	decodesFlag   = flag.String("decodes", "speech/stt/review/decodes.json", "`file` of the decoder's outputs, which hold while speech/stt is unchanged")
 	noTranscribe  = flag.Bool("no-transcribe", false, "use only the cached transcripts")
 	score         = flag.Bool("score", false, "report how often each model's transcript decodes to the labels, and exit")
+	missesFlag    = flag.String("misses", "", "write a transcript test to `directory` for each label that the shipped model's transcript does not decode to, list them, and exit")
 	selectFlag    = flag.Bool("select", false, "choose the transcript tests in -tests by what they cover (see selectTests), and exit")
 	reselect      = flag.Bool("reselect", false, "with -select, keep only the pinned tests and pick among all candidates")
 	apply         = flag.Bool("apply", false, "with -select, change -tests to match the selection")
@@ -176,7 +177,7 @@ func run(mirror string) error {
 		return selectTests(reports, labels, cache, *testsFlag)
 	}
 
-	if *score {
+	if *score || *missesFlag != "" {
 		labeled := util.FilterSlice(reports, func(r *report) bool {
 			_, ok := labels[r.ID]
 			return ok
@@ -185,6 +186,9 @@ func run(mirror string) error {
 			if err := transcribeMissing(cache, decodeAll(labeled, nil, cache, models, nil), modelPaths, false, nil); err != nil {
 				return err
 			}
+		}
+		if *missesFlag != "" {
+			return writeMisses(labeled, labels, cache, *missesFlag)
 		}
 		printScores(labeled, labels, models, cache)
 		return nil

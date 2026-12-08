@@ -5,7 +5,9 @@
 package main
 
 import (
+	"errors"
 	"fmt"
+	"os"
 	"slices"
 	"strconv"
 
@@ -116,6 +118,68 @@ func printScoreTable(labeled []*report, labels map[string]label, models []string
 			percent(s.rightCallsign, s.withCallsign), percent(s.retried, s.canRetry), percent(s.usedRetry, s.canRetry),
 			percentile(s.ms, 0.5), percentile(s.ms, 0.9))
 	}
+}
+
+// writeMisses writes a transcript test to dir for each labeled transmission
+// whose shipped model's transcript the current decoder does not decode to
+// the label, and prints them. dir must be empty or missing, so that it
+// holds only the misses of this run.
+func writeMisses(labeled []*report, labels map[string]label, cache *transcriptCache, dir string) error {
+	if entries, err := os.ReadDir(dir); err == nil && len(entries) > 0 {
+		return fmt.Errorf("%s: the directory for the misses is not empty", dir)
+	} else if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+
+	type miss struct {
+		test    stt.TestFile
+		decoded string
+	}
+	misses := make([]*miss, len(labeled))
+	untranscribed := make([]bool, len(labeled))
+	inParallel(len(labeled), nil, func(d decoder, i int) {
+		r := labeled[i]
+		l := labels[r.ID]
+		tf, ok := labelTest(r, l, cache)
+		if !ok {
+			untranscribed[i] = true
+			return
+		}
+		aircraft := r.BuildAircraftMap()
+		a := d.decode(r, aircraft, modelName(shippedModel), tf.Transcript, tf.RetryTranscript)
+		if !l.matches(a.Decoded, a.Transcript, aircraft) {
+			misses[i] = &miss{test: tf, decoded: a.Decoded}
+		}
+	})
+
+	n, noted := 0, 0
+	for _, m := range misses {
+		if m == nil {
+			continue
+		}
+		path, err := writeTest(dir, m.test)
+		if err != nil {
+			return err
+		}
+		n++
+		fmt.Printf("%s\n  report:     %s\n", path, m.test.Report)
+		if m.test.Reason != "" {
+			noted++
+			fmt.Printf("  note:       %s\n", m.test.Reason)
+		}
+		fmt.Printf("  transcript: %s\n", m.test.Transcript)
+		if m.test.RetryTranscript != nil {
+			fmt.Printf("  retry:      %s\n", *m.test.RetryTranscript)
+		}
+		fmt.Printf("  label:      %q\n  decoded:    %q\n\n", m.test.Expected(), m.decoded)
+	}
+	fmt.Printf("%d of %d labeled transmissions do not decode to their label, %d of them with a note\n",
+		n, len(labeled), noted)
+	if u := len(util.FilterSlice(untranscribed, func(b bool) bool { return b })); u > 0 {
+		fmt.Printf("%d labeled transmissions have no transcript from %s; run without -no-transcribe\n",
+			u, modelName(shippedModel))
+	}
+	return nil
 }
 
 func percent(n, total int) string {

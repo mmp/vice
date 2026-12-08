@@ -37,23 +37,35 @@ func main() {
 
 	aircraft := testFile.BuildAircraftMap()
 
-	// Run the transcript through STT
+	// A test with a second transcript decodes as vice does, with the retry
+	// that an inconclusive first transcript calls for.
 	provider := stt.NewTranscriber(nil)
-	result, err := provider.DecodeTranscript(aircraft, testFile.Transcript, "")
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "DecodeTranscript error: %v\n", err)
-		os.Exit(1)
+	a := provider.Decode(aircraft, testFile.Transcript)
+	if retry := testFile.RetryTranscript; retry != nil {
+		rd, err := provider.DecodeWithRetry(aircraft, testFile.Transcript, "",
+			func() (string, error) { return *retry, nil })
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "DecodeWithRetry error: %v\n", err)
+			os.Exit(1)
+		}
+		a = rd.Attempt
 	}
 
-	expected := testFile.Expected()
-
-	// Output results
 	fmt.Printf("File:       %s\n", file)
 	fmt.Printf("Transcript: %s\n", testFile.Transcript)
-	fmt.Printf("Expected:   %q\n", expected)
-	fmt.Printf("Actual:     %q\n", result)
+	if testFile.RetryTranscript != nil {
+		fmt.Printf("Retry:      %s\n", *testFile.RetryTranscript)
+	}
+	if testFile.Reason != "" {
+		fmt.Printf("Note:       %s\n", testFile.Reason)
+	}
+	fmt.Printf("Expected:   %q\n", testFile.Expected())
+	fmt.Printf("Actual:     %q\n", a.Decoded)
+	for _, rule := range a.Rules {
+		fmt.Printf("Rule:       %s\n", rule)
+	}
 
-	if testFile.Matches(result, aircraft) {
+	if testFile.Matches(a.Decoded, aircraft) {
 		fmt.Println("\nPASS")
 		os.Exit(0)
 	} else {
