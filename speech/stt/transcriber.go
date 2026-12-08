@@ -351,11 +351,11 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt
 	}
 	if i := lead(tokens); i >= 0 && (tokens[i].text == "negative" || tokens[i].text == "no") && i+1 < len(tokens) {
 		rest := tokens[i+1:]
+		// "That was for", with "that" said any number of times.
 		j := -1
-		if indexPhrase(rest, 1, "that", "was", "for") == 0 {
-			j = 3
-		} else if indexPhrase(rest, 1, "was", "for") == 0 {
-			j = 2
+		if i := indexPhrase(rest, 3, "was", "for"); i >= 0 &&
+			!slices.ContainsFunc(rest[:i], func(t token) bool { return t.text != "that" }) {
+			j = i + 2
 		}
 		if j > 0 {
 			// "Negative, that was for Delta four five six": the previous
@@ -397,12 +397,12 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt
 		return answer(c, readInstructions(tokens, 0, &last.aircraft), true)
 	}
 	// restart decodes the transmission from the callsign after a
-	// "correction" in rest, if there is one: the controller started over.
-	// immediate says that rest follows a callsign, so that a "correction"
-	// at its start corrects that callsign.
+	// "correction" or "disregard" in rest, if there is one: the controller
+	// started over. immediate says that rest follows a callsign, so that a
+	// "correction" at its start corrects that callsign.
 	restart := func(rest []token, immediate bool) (a Attempt, settled, ok bool) {
 		for i, tok := range rest {
-			if tok.text != "correction" || i+1 >= len(rest) {
+			if tok.text != "correction" && tok.text != "disregard" || i+1 >= len(rest) {
 				continue
 			}
 			sub := newDecoding(thePhraseology(), rest[i+1:], nil)
@@ -468,8 +468,8 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt
 		}
 	}
 
-	// After the callsign, "correction" and another callsign starts the
-	// transmission over, and "not for you" withdraws it from this aircraft.
+	// After the callsign, "correction" or "disregard" and another callsign
+	// starts the transmission over, and "not for you" withdraws it from this aircraft.
 	rest := tokens[best.end:]
 	if a, settled, ok := restart(rest, true); ok {
 		return a, settled
