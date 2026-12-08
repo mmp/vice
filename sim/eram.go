@@ -158,8 +158,8 @@ func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) 
 		return av.ErrNoAircraftForCallsign
 	}
 
-	// Get the aircraft's speed. TODO: Find out if ERAM uses current or filed speed.
-	speed := ac.Nav.FlightState.GS
+	// ERAM times the line by filed TAS + winds aloft, not radar ground speed
+	groundSpeed := s.filedGroundSpeed(ac)
 
 	// The line runs through every point of the route, including latitude
 	// and longitude points and FRDs, which are not in the database.
@@ -180,40 +180,26 @@ func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) 
 		return nil
 	}
 
-	// Calculate the total distance required to be shown
-	requiredDistance := speed * float32(minutes) / 60
+	// Calculate the total flight time required to be shown, in hours
+	requiredHours := float32(minutes) / 60
 
 	// Build the path starting from the aircraft's current position
 	currentPos := ac.Nav.FlightState.Position
-	nmPerLongitude := ac.Nav.FlightState.NmPerLongitude
-	const nmPerLatitude float32 = 60
-
-	var distance float32
+	var elapsedHours float32
 	var futureWaypoints []math.Point2LL
 	var truncated bool
 
 	for _, wp := range waypointPairs {
-		legDistance := math.NMDistance2LL(currentPos, wp)
+		currentPos, elapsedHours = flyRouteLeg(currentPos, wp, groundSpeed, elapsedHours, requiredHours)
 
-		if distance+legDistance >= requiredDistance {
+		if elapsedHours >= requiredHours {
 			// The endpoint is somewhere along this leg
 			truncated = true
-			remainingDistance := requiredDistance - distance
-			bearing := math.Heading2LL(currentPos, wp)
-
-			// Create a new waypoint at the calculated position
-			location := math.Point2LL{
-				currentPos[0] + remainingDistance*math.Sin(math.Radians(bearing))/nmPerLongitude,
-				currentPos[1] + remainingDistance*math.Cos(math.Radians(bearing))/nmPerLatitude,
-			}
-			futureWaypoints = append(futureWaypoints, location)
+			futureWaypoints = append(futureWaypoints, currentPos)
 			break
 		}
 
-		// Add this waypoint and continue
 		futureWaypoints = append(futureWaypoints, wp)
-		distance += legDistance
-		currentPos = wp
 	}
 
 	s.eventStream.Post(Event{
@@ -224,6 +210,61 @@ func (s *Sim) SendRouteCoordinates(tcw TCW, acid ACID, minutes int) (err error) 
 		ToController:   s.State.PrimaryPositionForTCW(tcw),
 	})
 	return nil
+}
+
+// filedGroundSpeed is filed TAS + winds aloft at the assigned, else filed, else
+// current altitude. Without a filed TAS it's the radar ground speed.
+func (s *Sim) filedGroundSpeed(ac *Aircraft) func(pos math.Point2LL, course math.TrueHeading) float32 {
+	fp := s.aircraftFlightPlan(ac)
+	if fp == nil || fp.CruiseSpeed <= 0 {
+		radarGS := max(ac.Nav.FlightState.GS, 1)
+		return func(math.Point2LL, math.TrueHeading) float32 { return radarGS }
+	}
+
+	windAltitude := ac.Nav.FlightState.Altitude
+	if fp.AssignedAltitude > 0 {
+		windAltitude = float32(fp.AssignedAltitude)
+	} else if fp.RequestedAltitude > 0 {
+		windAltitude = float32(fp.RequestedAltitude)
+	}
+
+	// The filed TAS through each point's winds at this snapshot in time
+	tas := float32(fp.CruiseSpeed)
+	simTime := s.State.SimTime.Time()
+	return func(pos math.Point2LL, course math.TrueHeading) float32 {
+		return s.wxModel.Lookup(pos, windAltitude, simTime).GroundSpeed(tas, course)
+	}
+}
+
+// flyRouteLeg flies toward legEnd until it arrives or requiredHours runs out, and
+// returns where and when. Speed is resampled every 5nm.
+func flyRouteLeg(pos, legEnd math.Point2LL, groundSpeed func(pos math.Point2LL, course math.TrueHeading) float32,
+	elapsedHours, requiredHours float32) (math.Point2LL, float32) {
+	const maxStepNM = 5
+	for elapsedHours < requiredHours {
+		remainingNM := math.NMDistance2LL(pos, legEnd)
+		if remainingNM < 0.01 {
+			return legEnd, elapsedHours
+		}
+		course := math.Heading2LL(pos, legEnd)
+		stepNM := min(remainingNM, maxStepNM)
+
+		// The speed at the middle of the step
+		speed := groundSpeed(math.Offset2LL(pos, course, stepNM/2), course)
+		stepHours := stepNM / speed
+		if elapsedHours+stepHours > requiredHours {
+			// The time runs out during this step
+			return math.Offset2LL(pos, course, speed*(requiredHours-elapsedHours)), requiredHours
+		}
+
+		elapsedHours += stepHours
+		// The last step returns legEnd to prevent overshoot
+		if stepNM >= remainingNM {
+			return legEnd, elapsedHours
+		}
+		pos = math.Offset2LL(pos, course, stepNM)
+	}
+	return pos, elapsedHours
 }
 
 // FlightPlanDirect amends the route of the flight with the given ACID as

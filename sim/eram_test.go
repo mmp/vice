@@ -90,6 +90,7 @@ func TestSendRouteCoordinates(t *testing.T) {
 		t.Errorf("QU /M drew %v, truncated %v, want the whole route %v", e.WaypointInfo, e.RouteTruncated, route)
 	}
 
+	// No filed TAS, so radar ground speed.
 	// Two minutes at 225 knots is 7.5nm, 5nm to ONE, a mile on to each of
 	// TWO and THREE and half a mile toward FOUR. The line is cut short of
 	// the route's end, so the scope draws no X.
@@ -103,6 +104,14 @@ func TestSendRouteCoordinates(t *testing.T) {
 	// Three minutes is 11.25nm, past the end of the 9nm route
 	if e := qu(3); !slices.Equal(e.WaypointInfo, route) || e.RouteTruncated {
 		t.Errorf("QU 3 drew %v, truncated %v, want the whole route %v", e.WaypointInfo, e.RouteTruncated, route)
+	}
+
+	// Filed TAS 240 in calm air, not radar 480: 4nm in a minute, a mile short of ONE
+	ac.FlightPlan.CruiseSpeed = 240
+	ac.Nav.FlightState.GS = 480
+	want = math.Offset2LL(route[0], 0, 1)
+	if got := qu(1).WaypointInfo; len(got) != 1 || math.NMDistance2LL(got[0], want) > 0.05 {
+		t.Errorf("QU 1 at a filed 240 knots drew %v, want the end at %v", got, want)
 	}
 }
 
