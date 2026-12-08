@@ -92,29 +92,6 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 		if imgui.Checkbox("Maintain square main window", &config.MainWindowSquare) {
 			p.SetMainWindowSquare(config.MainWindowSquare)
 		}
-
-		imgui.Checkbox("Start in full-screen", &config.StartInFullScreen)
-
-		monitorNames := p.GetAllMonitorNames()
-		if len(monitorNames) == 0 {
-			imgui.TextDisabled("Monitor information unavailable")
-		} else {
-			if config.FullScreenMonitor >= len(monitorNames) {
-				config.FullScreenMonitor = 0
-			}
-			if imgui.BeginComboV("Monitor", monitorNames[config.FullScreenMonitor], imgui.ComboFlagsHeightLarge) {
-				for index, monitor := range monitorNames {
-					label := fmt.Sprintf("%s##monitor%d", monitor, index)
-					if imgui.SelectableBoolV(label, monitor == monitorNames[config.FullScreenMonitor], 0, imgui.Vec2{}) {
-						config.FullScreenMonitor = index
-
-						p.EnableFullScreen(p.IsFullScreen())
-					}
-				}
-
-				imgui.EndCombo()
-			}
-		}
 	}
 
 	// Show settings only for the windows that are actually displayed.

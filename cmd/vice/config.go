@@ -285,8 +285,11 @@ func (c *Config) SaveAtExit(platform platform.Platform, client *client.ControlCl
 
 	// Grab assorted things that may have changed during this session.
 	c.ImGuiSettings = imgui.SaveIniSettingsToMemory()
-	c.InitialWindowSize = platform.WindowSize()
-	c.InitialWindowPosition = platform.WindowPosition()
+	c.StartInFullScreen = platform.IsFullScreen()
+	if !c.StartInFullScreen {
+		c.InitialWindowSize = platform.WindowSize()
+		c.InitialWindowPosition = platform.WindowPosition()
+	}
 
 	if err := c.Save(lg); err != nil {
 		ShowBlockingErrorDialog(platform, lg, "Error saving configuration file: %v", err)

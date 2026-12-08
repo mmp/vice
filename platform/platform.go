@@ -27,7 +27,6 @@ type Config struct {
 	EnableMSAA bool
 
 	StartInFullScreen bool
-	FullScreenMonitor int
 }
 
 // Window is the interface to the application window and to the mouse and
@@ -93,9 +92,6 @@ type Window interface {
 
 	// IsAppFocused returns true if the application has OS focus.
 	IsAppFocused() bool
-
-	// GetAllMonitorNames() returns an array of all available monitors' names.
-	GetAllMonitorNames() []string
 
 	// DisplaySize returns the dimension of the display.
 	DisplaySize() [2]float32

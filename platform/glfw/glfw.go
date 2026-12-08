@@ -13,7 +13,7 @@ package glfw
 import (
 	"fmt"
 	"runtime"
-	"strconv"
+	"slices"
 	"unsafe"
 
 	"github.com/mmp/vice/log"
@@ -55,6 +55,10 @@ type glfwPlatform struct {
 	mouseDelta             [2]float32
 
 	appFocused bool
+
+	// glfwFullScreen is set while the window uses GLFW full-screen mode on
+	// a monitor, which vice uses on Windows and Linux.
+	glfwFullScreen bool
 }
 
 // New opens the application window at the size and position given by config
@@ -87,11 +91,8 @@ func New(config *platform.Config, lg *log.Logger) (platform.Window, error) {
 		config.InitialWindowSize = squareWindowSize(config.InitialWindowSize)
 	}
 
-	// If window position is out of bounds, create the window at (100, 100)
-	if config.InitialWindowPosition[0] < 0 || config.InitialWindowPosition[1] < 0 ||
-		config.InitialWindowPosition[0] > vm.Width || config.InitialWindowPosition[1] > vm.Height {
-		config.InitialWindowPosition = [2]int{100, 100}
-	}
+	fitSavedWindowToMonitors(config)
+
 	// Start with an invisible window so that we can position it first
 	glfw3.WindowHint(glfw3.Visible, 0)
 	// Disable GLFW_AUTO_ICONIFY to stop the window from automatically minimizing in fullscreen
@@ -100,18 +101,7 @@ func New(config *platform.Config, lg *log.Logger) (platform.Window, error) {
 	if config.EnableMSAA {
 		glfw3.WindowHint(glfw3.Samples, 4)
 	}
-	var window *glfw3.Window
-	monitors := glfw3.GetMonitors()
-	if config.FullScreenMonitor >= len(monitors) {
-		// Monitor saved in config not found, fallback to default
-		config.FullScreenMonitor = 0
-	}
-	if config.StartInFullScreen {
-		vm := monitors[config.FullScreenMonitor].GetVideoMode()
-		window, err = glfw3.CreateWindow(vm.Width, vm.Height, "vice", monitors[config.FullScreenMonitor], nil)
-	} else {
-		window, err = glfw3.CreateWindow(config.InitialWindowSize[0], config.InitialWindowSize[1], "vice", nil, nil)
-	}
+	window, err := glfw3.CreateWindow(config.InitialWindowSize[0], config.InitialWindowSize[1], "vice", nil, nil)
 	if err != nil {
 		glfw3.Terminate()
 		return nil, fmt.Errorf("failed to create window: %w", err)
@@ -134,6 +124,12 @@ func New(config *platform.Config, lg *log.Logger) (platform.Window, error) {
 	g.installCallbacks()
 	g.createMouseCursors()
 	g.EnableVSync(true)
+
+	// Enter full-screen mode after the window is shown, so that the window
+	// returns to its saved size and position when it leaves full-screen mode.
+	if config.StartInFullScreen {
+		g.EnableFullScreen(true)
+	}
 
 	glfw3.SetMonitorCallback(g.MonitorCallback)
 
@@ -197,19 +193,47 @@ func (g *glfwPlatform) EnableVSync(sync bool) {
 		glfw3.SwapInterval(0)
 	}
 }
-func (g *glfwPlatform) GetAllMonitorNames() []string {
-	var monitorNames []string
-	monitors := glfw3.GetMonitors()
-	for index, monitor := range monitors {
-		monitorNames = append(monitorNames, "("+strconv.Itoa(index)+") "+monitor.GetName())
+
+// fitSavedWindowToMonitors moves the saved window position to the primary
+// monitor if it is not on a connected monitor. It then shrinks the saved
+// size to fit the primary monitor.
+func fitSavedWindowToMonitors(c *platform.Config) {
+	p := c.InitialWindowPosition
+	if slices.ContainsFunc(glfw3.GetMonitors(), func(m *glfw3.Monitor) bool {
+		x, y, w, h := m.GetWorkarea()
+		return p[0] >= x && p[0] < x+w && p[1] >= y && p[1] < y+h
+	}) {
+		return
 	}
-	return monitorNames
+
+	const margin = 100
+	x, y, w, h := glfw3.GetPrimaryMonitor().GetWorkarea()
+	c.InitialWindowPosition = [2]int{x + margin, y + margin}
+	c.InitialWindowSize = [2]int{min(c.InitialWindowSize[0], w-2*margin), min(c.InitialWindowSize[1], h-2*margin)}
+	if c.MainWindowSquare {
+		c.InitialWindowSize = squareWindowSize(c.InitialWindowSize)
+	}
+}
+
+// restoreSavedWindow puts the window in windowed mode at its saved size
+// and position.
+func (g *glfwPlatform) restoreSavedWindow() {
+	pos, size := g.config.InitialWindowPosition, g.config.InitialWindowSize
+	g.window.SetMonitor(nil, pos[0], pos[1], size[0], size[1], glfw3.DontCare)
 }
 
 func (g *glfwPlatform) MonitorCallback(monitor *glfw3.Monitor, event glfw3.PeripheralEvent) {
-	if event == glfw3.Disconnected {
-		g.config.FullScreenMonitor = 0
-		g.config.StartInFullScreen = false
+	if event != glfw3.Disconnected {
+		return
+	}
+
+	fitSavedWindowToMonitors(g.config)
+
+	// When a full-screen window's monitor is disconnected, GLFW returns the
+	// window to windowed mode at the full-screen size.
+	if g.glfwFullScreen && g.window.GetMonitor() == nil {
+		g.glfwFullScreen = false
+		g.restoreSavedWindow()
 	}
 }
 
