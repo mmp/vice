@@ -191,10 +191,13 @@ func (d *decoding) readFixAs(pos int, names []name, expected bool) []match {
 	}
 
 	// A spelling stands on its own, and it settles what a name before it
-	// was: "Deer Park, that's delta papa kilo".
+	// was: "Deer Park, that's delta papa kilo". Three letters or more
+	// single out a fix of the route that is too far away for the context
+	// to give its spoken name: "direct hotel victor quebec".
 	spelled := func(pos int) (id string, end int, evidence float32, ok bool) {
 		id, end, evidence = d.readSpelling(pos)
-		ok = len(id) >= 2 && slices.ContainsFunc(names, func(n name) bool { return n.id == id })
+		ok = len(id) >= 2 && slices.ContainsFunc(names, func(n name) bool { return n.id == id }) ||
+			len(id) >= 3 && slices.Contains(d.aircraft.Route, id)
 		return
 	}
 
