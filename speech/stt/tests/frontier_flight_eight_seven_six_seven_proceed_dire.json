@@ -14,8 +14,8 @@
   "audio_duration_ms": 3144,
   "processor": "GPU: AMD Radeon RX 9060 XT (16304MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
-  "callsign": "FFT8765",
-  "command": "DBEPAC",
+  "callsign": "JBU8767",
+  "command": "SAYAGAIN/CALLSIGN",
   "stt_aircraft": {
     "Frontier Flight 87 65": {
       "Callsign": "FFT8765",

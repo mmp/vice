@@ -442,6 +442,9 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt
 	} else if i > 0 {
 		candidates[0], candidates[i] = candidates[i], candidates[0]
 	}
+	if o, ok := d.numberOfAnother(candidates, addressees); ok {
+		return Attempt{Decoded: o.addressee.aircraft.Callsign + " SAYAGAIN/CALLSIGN"}, false
+	}
 
 	// The same callsign can be read as ending at different words, when
 	// what follows it could be more of its number. The reading that
@@ -482,6 +485,42 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt
 	}
 
 	return answer(best, bestInstructions, correction)
+}
+
+// numberOfAnother looks for a reading of the words after a name as the
+// whole identifier of an aircraft that has another name, when the name is
+// that of another aircraft on the frequency: "FedEx nine eighty eight"
+// with FedEx 981 and Frontier 988 on the frequency. The pilot of Frontier
+// 988 asks whether the call was for them. A name heard with its own
+// aircraft's whole identifier is no conflict.
+func (d *decoding) numberOfAnother(ms []callsignMatch, addressees []addressee) (callsignMatch, bool) {
+	if ms[0].name > 0 && ms[0].ident == 1 {
+		return callsignMatch{}, false
+	}
+	// otherName reports whether the words just before pos sound clearly
+	// like the name of an aircraft other than o's.
+	otherName := func(o callsignMatch, pos int) bool {
+		return slices.ContainsFunc(addressees, func(a addressee) bool {
+			if sameAircraft(a, *o.addressee) {
+				return false
+			}
+			return slices.ContainsFunc(a.names, func(name vocabWord) bool {
+				for span := 1; span <= min(maxSpan, pos); span++ {
+					if d.spanSimilarity(pos-span, span, name) >= nameOnlyQuality {
+						return true
+					}
+				}
+				return false
+			})
+		})
+	}
+	i := slices.IndexFunc(ms, func(o callsignMatch) bool {
+		return o.name == 0 && o.ident == 1 && len(o.addressee.ident) >= 3 && otherName(o, o.start)
+	})
+	if i < 0 {
+		return callsignMatch{}, false
+	}
+	return ms[i], true
 }
 
 // settleSharedIdent looks for readings of the callsign as other aircraft

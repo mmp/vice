@@ -16,7 +16,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 4070 (12226MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "ACA730",
-  "command": "CPACHU/A30 CRX1",
+  "command": "SAYAGAIN/CALLSIGN",
   "stt_aircraft": {
     "Air Canada seven 30": {
       "Callsign": "ACA730",

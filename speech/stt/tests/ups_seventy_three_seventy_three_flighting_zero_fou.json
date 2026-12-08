@@ -16,7 +16,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 4080 Laptop GPU (11995MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "UAL7373",
-  "command": "H040 D30",
+  "command": "SAYAGAIN/CALLSIGN",
   "reason": "UPS for United; number exact; later transmission confirms",
   "stt_aircraft": {
     "B Three Six Tango seven niner kebeck": {

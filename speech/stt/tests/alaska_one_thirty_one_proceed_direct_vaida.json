@@ -16,7 +16,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 5060 Ti (16050MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "SWA131",
-  "command": "DVYDDA",
+  "command": "SAYAGAIN/CALLSIGN",
   "reason": "Alaska for Southwest; number exact",
   "stt_aircraft": {
     "Alaska 25": {

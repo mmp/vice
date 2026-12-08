@@ -16,7 +16,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 4070 (12010MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "DAL1541",
-  "command": "CI5R",
+  "command": "SAYAGAIN/CALLSIGN",
   "stt_aircraft": {
     "Delta 15 41": {
       "Callsign": "DAL1541",

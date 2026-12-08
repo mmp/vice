@@ -16,7 +16,7 @@
   "processor": "GPU: NVIDIA GeForce RTX 5070 Ti (15995MB)",
   "whisper_model": "ggml-medium.en-jlvatc-q5_0.bin",
   "callsign": "RPA9674",
-  "command": "DCIKDU",
+  "command": "SAYAGAIN/CALLSIGN",
   "reason": "Blue Streak for Brickyard; number exact; later transmission confirms",
   "stt_aircraft": {
     "American 50 53": {
