@@ -737,6 +737,42 @@ func TestBasicSpeedCommands(t *testing.T) {
 			expected: "ASA500 S170/U5",
 		},
 		{
+			name:       "until four mile final",
+			transcript: "Alaska 500 maintain one eight zero knots until four mile final",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S180/U4",
+		},
+		{
+			name:       "until a bare distance next to five",
+			transcript: "Alaska 500 maintain one eight zero knots until six",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "arrival"},
+			},
+			expected: "ASA500 S180/U6",
+		},
+		{
+			name:       "until the final approach fix heard as a number",
+			transcript: "Alaska 500 maintain one seven zero knots until nine",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "cleared approach", AssignedApproach: "ILS Runway 9",
+					Fixes:             map[string]string{"neemoy": "NIMOY", "murmur": "MURMR"},
+					ApproachWaypoints: [][]Waypoint{{{Fix: "NIMOY", FAF: true}}}},
+			},
+			expected: "ASA500 S170/UNIMOY",
+		},
+		{
+			name:       "until a final approach fix that sounds like a distance",
+			transcript: "Alaska 500 maintain one seven zero knots until six",
+			aircraft: map[string]Aircraft{
+				"Alaska 500": {Callsign: "ASA500", State: "cleared approach", AssignedApproach: "ILS Runway 9",
+					Fixes:             map[string]string{"sicks": "SIICX"},
+					ApproachWaypoints: [][]Waypoint{{{Fix: "SIICX", FAF: true}}}},
+			},
+			expected: "ASA500 S170/USIICX",
+		},
+		{
 			name:       "maintain that until final approach fix",
 			transcript: "Alaska 500 reduce speed to one seven zero maintain that until the final approach fix",
 			aircraft: map[string]Aircraft{

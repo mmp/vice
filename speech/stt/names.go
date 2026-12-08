@@ -530,6 +530,22 @@ func (d *decoding) fixesNamedElsewhere(pos int) []string {
 	return fixes
 }
 
+// soundsLikeFAF reports whether the word at pos sounds like the name of a
+// final approach fix of the aircraft's assigned approach.
+func (d *decoding) soundsLikeFAF(pos int) bool {
+	var fafs []string
+	for _, transition := range d.aircraft.ApproachWaypoints {
+		for _, wp := range transition {
+			if wp.FAF {
+				fafs = append(fafs, wp.Fix)
+			}
+		}
+	}
+	return slices.ContainsFunc(d.fixNames(), func(n name) bool {
+		return slices.Contains(fafs, n.id) && d.soundsLike(pos, 1, n.spoken) >= nameFloor
+	})
+}
+
 // directFixNames returns the fixes the aircraft can be sent direct to: all
 // of its fixes but the airport it departed, which is among them only so
 // that the controller can call its position.

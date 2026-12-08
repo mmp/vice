@@ -589,12 +589,18 @@ func (p *phraseology) defineSpeedRules() {
 	p.define("until", "until|till|til|unto|to [the|a] {final_miles} mile|miles final", finalMiles)
 	p.define("until", "until|till|til|unto [the|a] {vague_final_miles} mile|miles final", finalMiles)
 	// A distance with no "mile final" after it is one only if it was heard
-	// as a number: a word that sounds like one may be a fix.
+	// as a number: a word that sounds like one may be a fix. Five is the
+	// usual distance; after it the likeliest end of a speed is the final
+	// approach fix, so a distance next to five is taken only if the word
+	// does not sound like that fix ("until nine" for NIMOY), and one
+	// farther from five is not taken at all.
 	p.define("until", "until|till|til|unto [the|a] {final_miles}", func(c captured) any {
-		if !isNumberWord(c.d.text(c.end - 1)) {
+		v := c.int(0)
+		if !isNumberWord(c.d.text(c.end-1)) || v > highestBareMiles ||
+			v != usualFinalMiles && c.d.soundsLikeFAF(c.end-1) {
 			return nil
 		}
-		return fmt.Sprintf("/U%d", c.int(0))
+		return fmt.Sprintf("/U%d", v)
 	})
 	p.define("until", "to {fix}", func(c captured) any { return "/U" + c.str(0) })
 	faf := func(captured) any { return "/UFAF" }

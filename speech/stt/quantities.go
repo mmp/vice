@@ -265,17 +265,22 @@ func interpretRange(lo, hi int) func(r numberReading) (quantity, bool) {
 
 // A speed that holds until a distance on final ends between these
 // distances, in miles from the runway. A speed is not assigned inside the
-// lowest (7110.65 5-7-1).
+// final approach fix or five miles, whichever is closer to the runway
+// (7110.65 5-7-1), so four miles is the least for a final approach fix
+// inside five. Five is the distance that controllers use most, and the
+// distances next to it are the only others that they use without saying
+// "mile final".
 const (
-	lowestFinalMiles  = 5
+	lowestFinalMiles  = 4
+	usualFinalMiles   = 5
 	highestFinalMiles = 20
+	highestBareMiles  = 7
 )
 
 // readVagueFinalMiles reads one word that is not a number as the distance
 // in "until five mile final". The words around it say that a distance was
 // said, so the word is the distance it sounds most like, however faintly.
-// When no distance stands out from the others, it is the lowest one,
-// which is the one that controllers use most.
+// When no distance stands out from the others, it is the usual one.
 func (d *decoding) readVagueFinalMiles(pos int) []match {
 	if pos >= len(d.tokens) || d.tokens[pos].numeral || isStopword(d.tokens[pos].text) || len(d.atomsAt(pos)) > 0 {
 		return nil
@@ -289,7 +294,7 @@ func (d *decoding) readVagueFinalMiles(pos int) []match {
 			continue
 		}
 		q := soundSimilarity(d.tokens[pos].sounds, w.sounds)
-		if v == lowestFinalMiles && q > usualQuality {
+		if v == usualFinalMiles && q > usualQuality {
 			usual, usualQuality = w, q
 		}
 		if q > bestQuality {
