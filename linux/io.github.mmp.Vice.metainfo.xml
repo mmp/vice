@@ -48,6 +48,27 @@
   </branding>
 
   <releases>
+    <release version="0.15.5" date="2026-12-08">
+      <url type="details">https://pharr.org/vice/#release-0.15.5</url>
+      <description>
+        <ul>
+          <li>New scenarios: ZOA (Crepe), LEX (Grandpa Rex), ZMA (Owen)</li>
+          <li>Scenario updates: OKC (Alex Rueffer), ORF (Jake), GTF (Austin J), C90 (Mike Fries), NCT B (Ketan K), F11 (Jud Lopez), TPA (Nelson Tieku), MIA (Owen)</li>
+          <li>TTS: improve handling of foreign country registration codes and callsigns (Christopher Murphy)</li>
+          <li>Replaced STT transcription model with more accurate and more efficient alternative</li>
+          <li>Fixed push-to-talk recordings that cut off the last word</li>
+          <li>Updated CIFP to Nov 26 release</li>
+          <li>Flight model: Fixed bug with &quot;resume the STAR&quot; after a direct to one of its fixes</li>
+          <li>Flight model: Fixed inbound aircraft spawning above their filed altitude</li>
+          <li>Flight model: Various improvements to center holding arrivals (can take back unaccepted handoffs, etc.)</li>
+	  <li>Greatly expanded the set of supported speech to text control instructions</li>
+          <li>ERAM: QB assigns new beacon codes and sets equipment suffixes</li>
+          <li>Facility engineering: Scenarios can set an arrival's holding fix with &quot;holding_fix&quot;</li>
+          <li>Facility engineering: &quot;star_feeds&quot; is set automatically when possible based on common transition fixes</li>
+          <li>Facility engineering: Added a /cfiled route action to clear altitude assignments / allow clearing aircraft to their filed altitude</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.15.4" date="2026-11-28">
       <url type="details">https://pharr.org/vice/#release-0.15.4</url>
       <description>

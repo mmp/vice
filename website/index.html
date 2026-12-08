@@ -2228,7 +2228,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <p>Your browser may warn about the installer being from an unknown publisher and when you run the installer, Windows will put up a window informing you that it has protected your PC and prevented the installer from running. Click "More Info" and then "Run anyway" to proceed with installation.</p>
               </div><!--//callout-block-->
             </div><!--//content-->
-            <a href="https://github.com/mmp/vice/releases/download/v0.15.4/Vice-v0.15.4-installer.msi" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.4 for Windows</a>
+            <a href="https://github.com/mmp/vice/releases/download/v0.15.5/Vice-v0.15.5-installer.msi" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.5 for Windows</a>
           </section><!--//section-->
           
           <section class="docs-section" id="install-mac">
@@ -2237,7 +2237,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
             <p>On a Mac, download the <i>zip</i> file below; it contains a universal binary that runs
               on both Intel and Apple CPUs. Note that MacOS Ventura or a more recent version of OSX is required.
               After opening the <i>zip</i> file, drag <i>Vice.app</i> to your <i>Applications</i> folder to install it.</p>
-            <a href="https://github.com/mmp/vice/releases/download/v0.15.4/Vice-v0.15.4-osx.zip" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.4 for Mac</a>
+            <a href="https://github.com/mmp/vice/releases/download/v0.15.5/Vice-v0.15.5-osx.zip" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.5 for Mac</a>
           </section><!--//section-->
 
           <section class="docs-section" id="install-linux">
@@ -2265,6 +2265,88 @@ how it simulates aircraft or the STARS interface.
 
           <section class="docs-section" id="releases">
             <h2 class="section-heading">Release History</h2>
+
+            <h3 id="release-0.15.5" data-nav-title="0.15.5">0.15.5 (8 Dec 2026)</h3>
+            <ul>
+              <li>New scenarios: ZOA (Crepe), LEX (Grandpa Rex), ZMA (Owen)</li>
+              <li>Scenario updates: OKC (Alex Rueffer), ORF (Jake), GTF (Austin J), C90 (Mike Fries), NCT B (Ketan K), F11 (Jud Lopez), TPA (Nelson Tieku), MIA (Owen)</li>
+              <li>TTS: improve handling of foreign country registration codes and callsigns (Christopher Murphy)</li>
+              <li>Replaced STT transcription model with more accurate and more efficient alternative</li>
+              <li>Fixed push-to-talk recordings that cut off the last word</li>
+              <li>Updated CIFP to Nov 26 release</li>
+              <li>Flight model
+                <ul>
+                  <li>Fixed bug with &quot;resume the STAR&quot; after a direct to one of its fixes</li>
+                  <li>Fixed inbound aircraft spawning above their filed altitude</li>
+                  <li>Various improvements to center holding arrivals (can take back unaccepted handoffs, etc.)</li>
+                </ul>
+              </li>
+              <li>Greatly expanded the set of supported control instructions:
+                <ul>
+                  <li>Pilots act faster on traffic alerts that say &quot;immediately&quot;</li>
+                  <li>Routing
+                    <ul>
+                      <li>&quot;(fly heading), when able, direct (fix)&quot; (<code>L120/DWAVEY</code>)</li>
+                      <li>&quot;Leaving/reaching (altitude), (heading, direct, speed, or contact)&quot; (<code>LV30/H010</code>, <code>RC100/S210</code>)</li>
+                      <li>&quot;Maintain (altitude) until (fix), then descend and maintain (altitude)&quot;</li>
+                      <li>&quot;After (fix), proceed direct (fix)&quot;</li>
+                      <li>&quot;Descend at pilot's discretion&quot; (<code>D60/PD</code>, <code>D240/PD280</code>)</li>
+                      <li>&quot;Fly runway heading&quot; (<code>HRWY</code>)</li>
+                      <li>&quot;Reduce speed twenty knots&quot; (<code>S-20</code>, <code>S+10</code>)</li>
+                      <li>&quot;Resume published speed&quot; (<code>SPUB</code>)</li>
+                    </ul>
+                  </li>
+                  <li>VFR
+                    <ul>
+                      <li>&quot;Maintain VFR [at or below] (altitude)&quot; (<code>VFR</code>, <code>VFR/A45</code>, <code>VFR/A45-</code>)</li>
+                      <li><code>VFR/A</code> replaces <code>A</code> for &quot;altitude your discretion&quot;</li>
+                      <li>&quot;Proceed on course&quot; (<code>POC</code>)</li>
+                      <li>&quot;Squawk VFR&quot;, &quot;resume appropriate VFR altitudes&quot;, and &quot;altitude is your discretion&quot;</li>
+                    </ul>
+                  </li>
+                  <li>Traffic calls
+                    <ul>
+                      <li>&quot;Traffic ... one thousand feet below you&quot; (<code>TRAFFIC/10/2/-10</code>)</li>
+                      <li>&quot;Traffic no longer observed&quot; (<code>TRAFFIC/NOMORE</code>)</li>
+                      <li>&quot;Do you have it in sight?&quot; and &quot;follow that traffic&quot;</li>
+                      <li>&quot;Advise when you have the field in sight&quot;</li>
+                    </ul>
+                  </li>
+                  <li>Arrivals
+                    <ul>
+                      <li>&quot;Descend via the (STAR), landing south&quot; (<code>DVS/LS</code>, <code>DVS/R22L</code>)</li>
+                      <li>&quot;Expect to resume the STAR at (fix)&quot; (<code>ERSTAR/CAMRN</code>)</li>
+                      <li>&quot;Contact tower at (fix)&quot; (<code>AROSLY/TO</code>, <code>AFAF/TO</code>)</li>
+                      <li>&quot;Speed... until the final approach fix&quot; (<code>S170/UFAF</code>)</li>
+                      <li>&quot;Go around&quot; (<code>GOA</code>)</li>
+                      <li>&quot;Say approach request&quot; (<code>SAYAPP</code>) and &quot;report established&quot; (<code>REPEST</code>)</li>
+                    </ul>
+                  </li>
+                  <li>Misc
+                    <ul>
+                      <li>&quot;Last aircraft, say callsign again&quot; (<code>CALLSIGN</code>)</li>
+                      <li>&quot;Say aircraft type&quot; (<code>SAC</code>)</li>
+                      <li>&quot;Are you with me?&quot; (<code>UP</code>)</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li>ERAM
+                <ul>
+                  <li><code>Ctrl-B</code> resets the brightness settings</li>
+                  <li>&quot;Lock display&quot; setting disables panning and zooming</li>
+                  <li><code>QB</code> assigns new beacon codes and sets equipment suffixes</li>
+                </ul>
+              </li>
+              <li>Facility engineering
+                <ul>
+                  <li>Scenarios can set an arrival's holding fix with &quot;holding_fix&quot;</li>
+                  <li>&quot;star_feeds&quot; is set automatically when possible based on common transition fixes</li>
+                  <li>Added a <code>/cfiled</code> route action to clear altitude assignments / allow clearing aircraft to their filed altitude</li>
+                </ul>
+              </li>
+            </ul>
+
 
             <h3 id="release-0.15.4" data-nav-title="0.15.4">0.15.4 (28 Nov 2026)</h3>
             <ul>
