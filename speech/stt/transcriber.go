@@ -492,7 +492,7 @@ func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt
 
 // numberOfAnother looks for a reading of the words after a name as the
 // whole identifier of an aircraft that has another name, when the name is
-// that of another aircraft on the frequency: "FedEx nine eighty eight"
+// that of another airline's aircraft on the frequency: "FedEx nine eighty eight"
 // with FedEx 981 and Frontier 988 on the frequency. The pilot of Frontier
 // 988 asks whether the call was for them. A name heard with its own
 // aircraft's whole identifier is no conflict.
@@ -504,7 +504,7 @@ func (d *decoding) numberOfAnother(ms []callsignMatch, addressees []addressee) (
 	// like the name of an aircraft other than o's.
 	otherName := func(o callsignMatch, pos int) bool {
 		return slices.ContainsFunc(addressees, func(a addressee) bool {
-			if sameAircraft(a, *o.addressee) {
+			if sameAircraft(a, *o.addressee) || !isAirlineCallsign(a.aircraft.Callsign) {
 				return false
 			}
 			return slices.ContainsFunc(a.names, func(name vocabWord) bool {
@@ -524,6 +524,13 @@ func (d *decoding) numberOfAnother(ms []callsignMatch, addressees []addressee) (
 		return callsignMatch{}, false
 	}
 	return ms[i], true
+}
+
+// isAirlineCallsign reports whether a callsign is an airline's: three
+// letters, the ICAO designator, and then the flight number.
+func isAirlineCallsign(callsign string) bool {
+	return len(callsign) > 3 && !strings.ContainsFunc(callsign[:3], func(r rune) bool { return r < 'A' || r > 'Z' }) &&
+		callsign[3] >= '0' && callsign[3] <= '9'
 }
 
 // settleSharedIdent looks for readings of the callsign as other aircraft
