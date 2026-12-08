@@ -324,6 +324,28 @@ func (p *phraseology) defineApproachRules() {
 	p.command("cleared [for] [the] {visual_runway} [approach] [{lahso}]", func(c captured) string {
 		return withLAHSO(c, clearance(c, "VA"+c.str(0)), 1)
 	}).in(categoryApproachClearance)
+	// A visual approach with no runway said is to the runway of the
+	// approach that the aircraft expects; the sim resolves it. It must end
+	// the transmission or be followed by another instruction: other words
+	// after it are a runway that was said and not understood.
+	p.command("cleared|clear [for] [the] visual approach", func(c captured) string {
+		d, next := c.d, c.end
+		for hesitations[d.text(next)] {
+			next++
+		}
+		if next == len(d.tokens) {
+			return "CVA"
+		}
+		for p := next; p < min(next+2, len(d.tokens)); p++ {
+			if t := d.text(p); t == "runway" || t == "rwy" || len(d.atomsAt(p)) > 0 {
+				return ""
+			}
+		}
+		if t := d.text(next); isFunctionWord(t) || !d.phraseology.vocabulary[t] {
+			return ""
+		}
+		return "CVA"
+	}).in(categoryApproachClearance)
 	// A visual approach whose runway was not understood, or did not single
 	// one out.
 	p.command("cleared|clear [for] [the] visual [approach]", func(captured) string {
