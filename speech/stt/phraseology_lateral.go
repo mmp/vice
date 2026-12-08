@@ -476,11 +476,14 @@ func (p *phraseology) defineApproachRules() {
 // or an earlier one to resolve; see compose.go.
 const (
 	expediteMarker = "EXPEDITE"
-	untilMarker    = "UNTIL"
-	approvedMarker = "APPROVED"
-	whenAbleMarker = "WHENABLE"
-	followMarker   = "FOLLOW"
-	holdMarker     = "HOLDHERE"
+	// expediteTurnMarker leads the direction of a turn to expedite, if
+	// one was said, for the heading or direct that the turn is for.
+	expediteTurnMarker = "EXPEDITETURN"
+	untilMarker        = "UNTIL"
+	approvedMarker     = "APPROVED"
+	whenAbleMarker     = "WHENABLE"
+	followMarker       = "FOLLOW"
+	holdMarker         = "HOLDHERE"
 	// crossMarker leads a crossing restriction, and the fix that was said
 	// with it if any, for the fix of the direct before it.
 	crossMarker = "CROSSHERE"

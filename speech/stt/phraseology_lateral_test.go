@@ -24,6 +24,30 @@ func TestBasicHeadingCommands(t *testing.T) {
 			expected: "AAL123 L270",
 		},
 		{
+			name:       "expedite the turn before the heading",
+			transcript: "American 123 expedite the right turn heading three one zero",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Heading: 250},
+			},
+			expected: "AAL123 R310/X",
+		},
+		{
+			name:       "expedite the turn after the heading",
+			transcript: "American 123 turn left heading two seven zero expedite the turn",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Heading: 300},
+			},
+			expected: "AAL123 L270/X",
+		},
+		{
+			name:       "expedite a turn direct",
+			transcript: "American 123 expedite right hand turn direct rusty",
+			aircraft: map[string]Aircraft{
+				"American 123": {Callsign: "AAL123", State: "arrival", Fixes: map[string]string{"rusty": "RUSTY"}},
+			},
+			expected: "AAL123 RDRUSTY/X",
+		},
+		{
 			name:       "turn right heading with leading zero",
 			transcript: "Delta 456 turn right heading zero niner zero",
 			aircraft: map[string]Aircraft{

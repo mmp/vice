@@ -165,6 +165,27 @@ func parseCompoundSpeed(s string) ([]speech.CompoundSpeedSegment, error) {
 
 // parseHeading parses the heading of an H, L, or R command, which may be
 // given "to join" with a /J suffix: "120" or "120/J".
+// expediteTurnSuffix ends a heading, or a direct with a turn direction,
+// whose turn the controller told the pilot to expedite: "expedite the
+// right turn, heading three one zero" is R310/X.
+const expediteTurnSuffix = "/X"
+
+// cutExpeditedTurn returns the command without the suffix that expedites
+// its turn, and whether it had the suffix.
+func cutExpeditedTurn(command string) (string, bool) {
+	base, ok := strings.CutSuffix(command, expediteTurnSuffix)
+	if !ok || len(base) < 2 || !strings.ContainsRune("HLR", rune(base[0])) {
+		return command, false
+	}
+	if _, _, err := parseHeading(base[1:]); err == nil {
+		return base, true
+	}
+	if base[0] != 'H' && base[1] == 'D' && len(base) >= 5 && !strings.Contains(base, "/") {
+		return base, true
+	}
+	return command, false
+}
+
 func parseHeading(spec string) (hdg int, toJoin bool, err error) {
 	spec, toJoin = strings.CutSuffix(spec, "/J")
 	hdg, err = parseNumber(spec)
@@ -610,6 +631,11 @@ func (s *Sim) parseApproachClearance(command string) (approach string, straightI
 func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command string, delayReduction time.Duration) (speech.CommandIntent, error) {
 	if len(command) == 0 {
 		return nil, ErrInvalidCommandSyntax
+	}
+	// An expedited turn starts as soon as one that is to be made
+	// immediately.
+	if base, ok := cutExpeditedTurn(command); ok {
+		command, delayReduction = base, delayReduction+immediateDelayReduction
 	}
 
 	if isAltitudeAssignment(command) {

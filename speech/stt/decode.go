@@ -655,6 +655,46 @@ func compose(cmds []string, ac *Aircraft) []string {
 		}
 	}
 
+	// "Expedite the right turn, heading three one zero": the turn is that
+	// of the heading or direct after the words, or else the one before
+	// them, in the direction said. A direct with no direction has no turn
+	// to expedite.
+	turns := func(cmd string) bool {
+		return !strings.Contains(cmd, "/") && cmd != "SAYAGAIN/FIX" && (isAbsoluteHeading(cmd) || isDirect(cmd))
+	}
+	for i, cmd := range cmds {
+		dir, ok := strings.CutPrefix(cmd, expediteTurnMarker)
+		if !ok {
+			continue
+		}
+		cmds[i] = ""
+		j := slices.IndexFunc(cmds[i+1:], turns)
+		if j >= 0 {
+			j += i + 1
+		} else {
+			for k := i - 1; k >= 0 && j < 0; k-- {
+				if turns(cmds[k]) {
+					j = k
+				}
+			}
+		}
+		if j < 0 {
+			continue
+		}
+		turn := cmds[j]
+		if dir != "" {
+			if isAbsoluteHeading(turn) {
+				turn = dir + turn[1:]
+			} else {
+				_, fix, _ := strings.Cut(turn, "D")
+				turn = dir + "D" + fix
+			}
+		}
+		if isAbsoluteHeading(turn) || strings.HasPrefix(turn, "LD") || strings.HasPrefix(turn, "RD") {
+			cmds[j] = turn + "/X"
+		}
+	}
+
 	// A heading, "when able", and a direct-to: the pilot flies the heading
 	// until they can go direct. An altitude or a speed may come between
 	// the heading and "when able".

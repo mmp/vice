@@ -228,8 +228,8 @@ func TestRunControlCommandsRecordsTransmissions(t *testing.T) {
 }
 
 // TestImmediateInstructions checks that a pilot told to act immediately, as
-// in a traffic alert, starts the turn sooner than one given the same
-// instruction plainly.
+// in a traffic alert, or to expedite the turn, starts the turn sooner than
+// one given the same instruction plainly.
 func TestImmediateInstructions(t *testing.T) {
 	delay := func(commands string) time.Duration {
 		s, callsign := newCommandTestSim(t)
@@ -249,6 +249,10 @@ func TestImmediateInstructions(t *testing.T) {
 	}
 	if immediate := delay("IMMEDIATE L180"); immediate < r.Min-immediateDelayReduction || immediate > r.Max-immediateDelayReduction {
 		t.Errorf("immediate turn started after %s, want %s to %s", immediate,
+			r.Min-immediateDelayReduction, r.Max-immediateDelayReduction)
+	}
+	if expedited := delay("L180/X"); expedited < r.Min-immediateDelayReduction || expedited > r.Max-immediateDelayReduction {
+		t.Errorf("expedited turn started after %s, want %s to %s", expedited,
 			r.Min-immediateDelayReduction, r.Max-immediateDelayReduction)
 	}
 }

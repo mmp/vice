@@ -6,6 +6,7 @@ package stt
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -359,10 +360,21 @@ func (p *phraseology) defineAltitudeRules() {
 	}
 	p.command("expedite [down|up] [to] {altitude}", rateTo("E", toAltitude))
 	// "Expedite" alone takes its direction from the altitude instruction
-	// next to it; see compose.
+	// next to it, and "expedite the right turn" is for the heading or
+	// direct after it; see compose. The words after "expedite" are left
+	// for the heading.
 	p.command("expedite", func(c captured) string {
 		if t := c.d.text(c.end); t == "climb" || t == "descent" || t == "descend" {
 			return ""
+		}
+		dir, p := "", c.end
+		for ; slices.Contains([]string{"the", "your", "left", "right", "hand"}, c.d.text(p)); p++ {
+			if t := c.d.text(p); t == "left" || t == "right" {
+				dir = strings.ToUpper(t[:1])
+			}
+		}
+		if c.d.text(p) == "turn" {
+			return expediteTurnMarker + dir
 		}
 		return expediteMarker
 	})
