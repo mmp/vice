@@ -498,7 +498,7 @@ func (p *phraseology) defineProcedureRules() {
 	p.command("climb|climbing via [the] sid|six [{except}]", via0(climbVia)).in(categoryAltitude)
 	// The STAR's runway transition, by runway or by the direction of
 	// landing: "R22L", "LS".
-	p.define("star_transition", "[{airport}] landing north|south|east|west [flow]", func(c captured) any {
+	p.define("star_transition", "[{airport}] landing|lands north|south|east|west [flow]", func(c captured) any {
 		for _, dir := range []string{"north", "south", "east", "west"} {
 			if c.said(dir) {
 				return "L" + strings.ToUpper(dir[:1])
@@ -534,6 +534,8 @@ func (p *phraseology) defineProcedureRules() {
 
 	p.command("descend|descending via [the] {star} [arrival] [{star_transition}] [{except}]", withTransition(descendVia)).in(categoryAltitude)
 	p.command("descend|descending via [the] star|stars|arrival [{star_transition}] [{except}]", via0(withTransition(descendVia))).in(categoryAltitude)
+	// The STAR can go unnamed when the exception is said (7110.65 4-5-7h).
+	p.command("descend|descending via {except}", via0(descendVia)).in(categoryAltitude)
 	// "Via the (STAR) arrival" says enough even when "descend" is lost.
 	p.command("via [the] {star} arrival [{star_transition}] [{except}]", withTransition(descendVia)).in(categoryAltitude)
 	// The name of the procedure, not understood. An altitude after it can
