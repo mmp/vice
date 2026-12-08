@@ -5,10 +5,13 @@
 package stt
 
 import (
+	"cmp"
 	"fmt"
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/mmp/vice/util"
 )
 
 // This file reads traffic advisories: "traffic, ten o'clock, five miles,
@@ -93,11 +96,19 @@ func (d *decoding) readTrafficDistance(pos, oclock int, evidence float32) []matc
 		if d.text(p) == "and" {
 			continue
 		}
+		if end, ev, ok := d.readOneMile(p); ok {
+			ms = append(ms, d.readTrafficAltitude(end, oclock, 1, evidence+ev)...)
+		}
 		for _, miles := range d.readNumbers(p) {
 			if v := miles.value(); v < 1 || v > 50 {
 				continue
 			}
 			end, ev := miles.end, evidence+miles.evidence
+			// "Two and a half miles": the command has whole miles.
+			if d.text(end) == "and" && d.text(end+1) == "a" && d.text(end+2) == "half" {
+				ev += d.spanWeight(end, end+3)
+				end += 3
+			}
 			for _, w := range milesWords {
 				if q := d.spanSimilarity(end, 1, w); q > similarityFloor {
 					ev += w.weight * gain(q)
@@ -127,23 +138,49 @@ func (d *decoding) readTrafficDistance(pos, oclock int, evidence float32) []matc
 	return ms
 }
 
+// readOneMile reads a distance of a mile or less that is said without a
+// number: "a mile", "less than a mile", "half a mile". The command gives
+// it as one mile. It returns the position after the words and the
+// evidence for them.
+func (d *decoding) readOneMile(pos int) (end int, evidence float32, ok bool) {
+	end = pos
+	if d.text(end) == "less" && d.text(end+1) == "than" {
+		end += 2
+	} else if d.text(end) == "half" {
+		end++
+	}
+	if d.text(end) != "a" || d.text(end+1) != "mile" {
+		return pos, 0, false
+	}
+	end += 2
+	return end, d.spanWeight(pos, end), true
+}
+
 // readTrafficAltitude reads the description of the traffic for its
-// altitude. It returns a reading that ends before the description, with
-// the altitude unknown, and one for each altitude it finds.
+// altitude. It returns a reading for each altitude it finds and, with the
+// altitude unknown, one that ends before the description. If it finds no
+// altitude, it also returns one that ends after each word that describes
+// the traffic, so that no other instruction takes those words.
 func (d *decoding) readTrafficAltitude(pos, oclock, miles int, evidence float32) []match {
 	command := func(alt string) []any { return []any{fmt.Sprintf("TRAFFIC/%d/%d/%s", oclock, miles, alt)} }
 	ms := []match{{end: pos, evidence: evidence, values: command("UNK")}}
 	// found adds a reading that ends with the altitude, and with what is
 	// said about the traffic after it.
+	var described []match
 	found := func(end int, evidence float32, alt string) {
-		// "Four thousand three hundred, correction, four thousand two
+		// "Four thousand three hundred, ah, correction, four thousand two
 		// hundred."
-		if d.text(end) == "correction" {
-			for _, m := range d.readThousands(end+1, true) {
-				if v := m.values[0].(int); v <= highestAltitude {
-					end, evidence, alt = m.end, evidence+m.evidence, strconv.Itoa(v)
-					break
-				}
+		c := end
+		for hesitations[d.text(c)] {
+			c++
+		}
+		if d.text(c) == "correction" {
+			corrected := util.FilterSlice(d.readThousands(c+1, true), func(m match) bool {
+				return m.values[0].(int) <= highestAltitude
+			})
+			if len(corrected) > 0 {
+				m := slices.MaxFunc(corrected, func(a, b match) int { return cmp.Compare(a.end, b.end) })
+				end, evidence, alt = m.end, evidence+d.spanWeight(c, c+1)+m.evidence, strconv.Itoa(m.values[0].(int))
 			}
 		}
 		// "One thousand feet below you" (7110.65 2-1-21).
@@ -163,9 +200,8 @@ func (d *decoding) readTrafficAltitude(pos, oclock, miles int, evidence float32)
 		// The number of an aircraft type is not an altitude, nor is any
 		// part of it.
 		if end := d.aircraftTypeNumberEnd(p); end > p {
-			for _, tok := range d.tokens[p:end] {
-				understood += tok.sounds.weight()
-			}
+			understood += d.spanWeight(p, end)
+			described = append(described, match{end: end, evidence: evidence + understood - cost, values: command("UNK")})
 			p = end - 1
 			continue
 		}
@@ -225,9 +261,15 @@ func (d *decoding) readTrafficAltitude(pos, oclock, miles int, evidence float32)
 		case isStopword(tok.text):
 		case trafficWords[tok.text] || strings.HasSuffix(tok.text, "bound"):
 			understood += tok.sounds.weight()
+			described = append(described, match{end: p + 1, evidence: evidence + understood - cost, values: command("UNK")})
 		default:
 			cost += descriptionCost * tok.sounds.weight()
 		}
+	}
+	// The first reading, which ends before the description, is the only
+	// one if the description had no altitude.
+	if len(ms) == 1 {
+		ms = append(ms, described...)
 	}
 	return ms
 }
@@ -305,12 +347,15 @@ func (d *decoding) readTrafficTail(pos int) (end int, evidence float32) {
 	return end, evidence
 }
 
-// trafficWords are words that describe traffic: its type and what it is
-// doing.
+// trafficWords are words that describe traffic: its type, what it is
+// doing, and how it moves relative to the aircraft called.
 var trafficWords = map[string]bool{
 	"heavy": true, "super": true, "boeing": true, "airbus": true, "embraer": true, "cessna": true, "regional": true,
 	"jet": true, "climbing": true, "descending": true, "level": true, "landing": true, "parallel": true,
 	"runway": true, "type": true, "unknown": true, "altitude": true, "indicates": true, "triple": true,
+	// Relative movement (7110.65 2-1-21).
+	"closing": true, "converging": true, "same": true, "opposite": true, "direction": true, "diverging": true,
+	"overtaking": true, "crossing": true, "turning": true,
 }
 
 // altitudeFollowers are the words that, after a number, make it an

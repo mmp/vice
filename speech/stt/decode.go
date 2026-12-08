@@ -460,6 +460,15 @@ func (d *decoding) text(pos int) string {
 	return d.tokens[pos].text
 }
 
+// spanWeight returns the weight of the sound of the tokens from pos to end.
+func (d *decoding) spanWeight(pos, end int) float32 {
+	var w float32
+	for _, t := range d.tokens[pos:end] {
+		w += t.sounds.weight()
+	}
+	return w
+}
+
 // spanText returns the tokens from pos to end joined by spaces.
 func (d *decoding) spanText(pos, end int) string {
 	if end-pos == 1 {

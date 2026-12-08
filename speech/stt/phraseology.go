@@ -305,10 +305,12 @@ func (p *phraseology) defineAltitudeRules() {
 	// "Level" alone marks a flight level.
 	p.command("maintain level {flight_level}", maintain).in(categoryAltitude)
 
-	// An altitude said in thousands needs no verb to be understood, and
+	// An altitude said in thousands or as a flight level needs no verb to
+	// be understood, and
 	// one before "until established" belongs to an approach clearance.
 	established := " until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]"
 	p.command("{thousands} [feet]", maintain).in(categoryAltitude).withoutVerb()
+	p.command("flight level {flight_level}", maintain).in(categoryAltitude).withoutVerb()
 	p.command("{thousands} [feet]"+established, maintain).in(categoryAltitude).withoutVerb()
 	p.command("maintain [at] {altitude}"+established, maintain).in(categoryAltitude)
 	p.remark(kindInformational, established[1:])
