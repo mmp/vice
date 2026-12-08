@@ -705,6 +705,8 @@ func (ep *Scope) drawQULines(ctx *scope.Context, transforms scope.Transformation
 	cb *renderer.CommandBuffer) {
 	ld := renderer.GetColoredLinesDrawBuilder()
 	defer renderer.ReturnColoredLinesDrawBuilder(ld)
+	td := renderer.GetTextDrawBuilder()
+	defer renderer.ReturnTextDrawBuilder(td)
 
 	for acid, info := range ep.aircraftFixCoordinates {
 		trk, ok := ctx.Client.State.GetTrackByACID(acid)
@@ -720,6 +722,22 @@ func (ep *Scope) drawQULines(ctx *scope.Context, transforms scope.Transformation
 		if len(info.coords) < 2 {
 			continue
 		}
+		// The line starts in a small box, with the ACID below it away from the
+		// target, one font size smaller than the data block
+		targetPos := transforms.WindowFromLatLongP(state.Track.Location)
+		boxCenter := transforms.WindowFromLatLongP(info.coords[0])
+		font := ep.ERAMFont(min(ep.currentPrefs().FDBSize, maxERAMFontSize) - 1)
+		halfBox := font.LookupGlyph('X').AdvanceX / 2
+		ld.AddLineLoop(color, math.Extent2D{P0: boxCenter, P1: boxCenter}.Expand(halfBox).Corners())
+		style := renderer.TextStyle{Font: font, Color: color}
+		label := string(acid)
+		// Left-aligned with the box, 2 pixels below it
+		labelPos := [2]float32{boxCenter[0] - halfBox, boxCenter[1] - halfBox - 2}
+		if targetPos[0] > boxCenter[0] {
+			// Right-aligned instead, away from a target to the right
+			labelPos[0] = boxCenter[0] + halfBox - font.LayoutBounds(label, style.LineSpacing).Width()
+		}
+		td.AddText(label, labelPos, style)
 
 		for i, coordinate := range info.coords {
 			if i+1 >= len(info.coords) {
@@ -740,5 +758,7 @@ func (ep *Scope) drawQULines(ctx *scope.Context, transforms scope.Transformation
 			}
 		}
 	}
+	transforms.LoadWindowViewingMatrices(cb)
 	ld.GenerateCommands(cb)
+	td.GenerateCommands(cb)
 }
