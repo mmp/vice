@@ -217,7 +217,7 @@ func makeDerivedState(s *Sim) DerivedState {
 			OnApproach:                ac.OnApproach(false), /* don't check altitude */
 			ClearedForApproach:        ac.Nav.Approach.Cleared,
 			Approach:                  approach,
-			Fixes:                     ac.GetSTTFixes(db.DB.IsARTCC(s.State.Facility)),
+			Fixes:                     ac.GetSTTFixes(db.DB.IsARTCC(s.State.Facility), s.arrivalRunwaysAt(ac.ArrivalAirport)),
 			ReportingPoints:           ac.ReportingPointsAhead(),
 			RouteFixes:                ac.GetRouteFixes(),
 			ExpectedDirectFix:         ac.Nav.ExpectedDirectFix,
@@ -269,6 +269,17 @@ func makeDerivedState(s *Sim) DerivedState {
 	}
 
 	return ds
+}
+
+// arrivalRunwaysAt returns the active arrival runways at the airport.
+func (s *Sim) arrivalRunwaysAt(airport av.ICAOAirportCode) []string {
+	var rwys []string
+	for _, ar := range s.State.ArrivalRunways {
+		if ar.Airport == airport {
+			rwys = append(rwys, ar.Runway.Base())
+		}
+	}
+	return rwys
 }
 
 func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.Model,
