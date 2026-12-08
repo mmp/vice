@@ -88,33 +88,34 @@ func TestCommandValidation(t *testing.T) {
 	})
 }
 
-// TestStartAirborneWithinCeiling checks that an aircraft that spawns in
-// flight starts at one of the initial altitudes within its ceiling, drawing
-// from all of them, and at the lowest when none is within it.
-func TestStartAirborneWithinCeiling(t *testing.T) {
-	n := &Nav{Rand: rand.Make()}
-	n.Perf.Ceiling = 12500
-	n.Perf.Speed.MaxTAS = 130
+// TestStartAirborneBelowCruise checks that an aircraft that spawns in flight
+// starts at the highest initial altitude at or below both its cruise altitude
+// and its ceiling, and at the lowest when none is.
+func TestStartAirborneBelowCruise(t *testing.T) {
 	alts := []int{17000, 11000, 12000, 9000}
-	speed := av.Airspeed{Value: 120}
+	for _, tc := range []struct {
+		name             string
+		cruise, ceiling  float32
+		expectedAltitude int
+	}{
+		{name: "cruise above all", cruise: 20000, ceiling: 41000, expectedAltitude: 17000},
+		{name: "cruise between", cruise: 16000, ceiling: 41000, expectedAltitude: 12000},
+		{name: "cruise at one", cruise: 11000, ceiling: 41000, expectedAltitude: 11000},
+		{name: "ceiling below cruise", cruise: 20000, ceiling: 11500, expectedAltitude: 11000},
+		{name: "cruise below all", cruise: 8000, ceiling: 41000, expectedAltitude: 9000},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			n := &Nav{Rand: rand.Make(), FinalAltitude: tc.cruise}
+			n.Perf.Ceiling = tc.ceiling
+			n.Perf.Speed.MaxTAS = 130
 
-	drawn := make(map[int]bool)
-	for range 200 {
-		i := n.startAirborne(alts, speed, &wx.Model{}, Time{})
-		if alts[i] > 12500 {
-			t.Fatalf("spawned at %d, above the 12500 ceiling", alts[i])
-		}
-		if n.FlightState.Altitude != float32(alts[i]) {
-			t.Fatalf("altitude %.0f, expected %d", n.FlightState.Altitude, alts[i])
-		}
-		drawn[alts[i]] = true
-	}
-	if len(drawn) != 3 {
-		t.Errorf("drew %v, expected each of 11000, 12000, and 9000", drawn)
-	}
-
-	n.Perf.Ceiling = 8000
-	if i := n.startAirborne(alts, speed, &wx.Model{}, Time{}); alts[i] != 9000 {
-		t.Errorf("with every altitude above the ceiling, spawned at %d, expected the lowest, 9000", alts[i])
+			i := n.startAirborne(alts, av.Airspeed{Value: 120}, &wx.Model{}, Time{})
+			if alts[i] != tc.expectedAltitude {
+				t.Errorf("spawned at %d, expected %d", alts[i], tc.expectedAltitude)
+			}
+			if n.FlightState.Altitude != float32(alts[i]) {
+				t.Errorf("altitude %.0f, expected %d", n.FlightState.Altitude, alts[i])
+			}
+		})
 	}
 }

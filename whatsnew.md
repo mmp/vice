@@ -4,6 +4,7 @@
 - TTS: improve handling of foreign country registration codes and callsigns (Christopher Murphy)
 - Fixed push-to-talk recordings that cut off the last word
 - Fixed bug with "resume the STAR" after a direct to one of its fixes
+- Fixed inbound aircraft spawning above their filed altitude
 - Various improvements to center holding arrivals (can take back unaccepted handoffs, etc.)
 - Updated CIFP to Nov 26 release
 - Greatly expanded the set of supported control instructions:

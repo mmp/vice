@@ -5485,7 +5485,8 @@
                   <tr>
                     <td>"cruise_altitude"</td>
                     <td>Number or array of numbers</td>
-                    <td>(<i>Optional</i>) The aircraft's final cruise altitude. (This is only used in the aircraft's flight strip.)
+                    <td>(<i>Optional</i>) The aircraft's final cruise altitude. It is shown in the aircraft's flight strip,
+                      and it decides which "initial_altitude" the aircraft spawns at.
                       If multiple altitudes are specified, one is chosen at random. If
                       unspecified, <i>vice</i> tries to choose a reasonable
                       cruise altitude based on the distance and direction of flight.</td>
@@ -5538,7 +5539,8 @@
                     <td>"initial_altitude"</td>
                     <td>Number or array of numbers</td>
                     <td>The altitude aircraft will have when first spawned.
-                      If multiple altitudes are specified, one is chosen at random.
+                      If multiple altitudes are specified, an aircraft spawns at the highest one that is at or below
+                      its cruise altitude, or at the lowest one if all of them are above it.
                     </td>
                   </tr>
                   <tr>
@@ -5795,7 +5797,8 @@
                   <tr>
                     <td>"cruise_altitude"</td>
                     <td>Number or array of numbers</td>
-                    <td>(<i>Optional</i>) The aircraft's final altitude in its flight plan.
+                    <td>(<i>Optional</i>) The aircraft's final altitude in its flight plan. It decides which
+                      "initial_altitude" the aircraft spawns at.
                       If multiple altitudes are specified, one is chosen at random. If unspecified, a reasonable
                       guess will be made based on direction of flight and the aircraft's departure and arrival airports.</td>
                   </tr>
@@ -5821,7 +5824,8 @@
                     <td>"initial_altitude"</td>
                     <td>Number or array of numbers</td>
                     <td>The altitude aircraft will have when they are spawned at the initial fix.
-                      If multiple altitudes are specified, one is chosen at random.
+                      If multiple altitudes are specified, an aircraft spawns at the highest one that is at or below
+                      its cruise altitude, or at the lowest one if all of them are above it.
                     </td>
                   </tr>
                   <tr>

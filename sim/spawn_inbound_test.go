@@ -1004,13 +1004,15 @@ func TestSpawnAssignedAltitudes(t *testing.T) {
 		of := av.Overflight{Waypoints: arr.Waypoints, InitialAltitudes: initial, AssignedAltitudes: tc.assigned,
 			InitialSpeed: av.MakeIAS(250)}
 
+		// Each cruise altitude spawns the aircraft at a different initial
+		// altitude: the highest one at or below it.
 		spawned := make(map[float32]bool)
-		for range 50 {
+		for _, cruise := range []int{11000, 13000, 35000} {
 			for _, n := range []*nav.Nav{
-				nav.MakeArrivalNav("DAL1", &arr, "KATL", "KEWR", 35000, db.DB.AircraftPerformance["B738"],
+				nav.MakeArrivalNav("DAL1", &arr, "KATL", "KEWR", cruise, db.DB.AircraftPerformance["B738"],
 					nav.BriefPilotDelays, false, s.State.NmPerLongitude, s.State.MagneticVariation, s.wxModel,
 					s.State.SimTime.NavTime(), s.Rand, s.lg),
-				nav.MakeOverflightNav("DAL2", &of, "KATL", "KBOS", 35000, db.DB.AircraftPerformance["B738"],
+				nav.MakeOverflightNav("DAL2", &of, "KATL", "KBOS", cruise, db.DB.AircraftPerformance["B738"],
 					nav.BriefPilotDelays, false, s.State.NmPerLongitude, s.State.MagneticVariation, s.wxModel,
 					s.State.SimTime.NavTime(), s.Rand, s.lg),
 			} {
