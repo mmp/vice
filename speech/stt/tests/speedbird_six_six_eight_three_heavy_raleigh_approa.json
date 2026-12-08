@@ -376,15 +376,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Speedbird Six Sixty Three heavy, Raleigh Approach, thanks for golf, expect the ILS runway five right approach descend and maintain one zero thousand\"",
-    "[local-stt] tokens: [speedbird six sixty three heavy raleigh approach thanks for golf expect the ils runway five right approach descend and maintain one zero thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [10,17) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5R] (evidence 19.05)",
-    "[local-stt]   [17,23) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D100] (evidence 17.75)",
-    "[local-stt] callsign BAW663 [0,5): evidence 16.05 (name 1.00, ident 1.00), instructions 34.90 [EI5R D100]",
-    "[local-stt] === DecodeTranscript END: \"BAW663 EI5R D100\" (time=17.0844ms) ==="
-  ],
   "report": "2026-11-29/020009.873-243"
 }

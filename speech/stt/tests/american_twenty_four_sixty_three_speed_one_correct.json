@@ -707,13 +707,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Twenty Four Sixty Three speed one correction two one zero\"",
-    "[local-stt] tokens: [american twenty four sixty three speed one correction two one zero]",
-    "[local-stt]   [5,11) \"speed [to] {speed_steps}\" -\u003e [S210] (evidence 14.90)",
-    "[local-stt] callsign AAL2463 [0,5): evidence 16.80 (name 1.00, ident 1.00), instructions 12.90 [S210]",
-    "[local-stt] === DecodeTranscript END: \"AAL2463 S210\" (time=6.4163ms) ==="
-  ],
   "report": "2026-11-23/064539.349-2222"
 }

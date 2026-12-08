@@ -813,23 +813,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"blue strike kt one ninety three maintain one seven zero knots until odd contact tower at odd\"",
-    "[local-stt] tokens: [blue strike kt one ninety three maintain one seven zero knots until odd contact tower at odd]",
-    "[local-stt]   [6,13) \"maintain [speed] {speed_steps}\" -\u003e [S170/UAUUDD] (evidence 17.87)",
-    "[local-stt]   [13,17) \"contact tower [{frequency}] at {contact_fix}\" -\u003e [AAUUDD/TO] (evidence 8.72)",
-    "[local-stt] callsign JIA5193 [0,6): evidence 9.58 (name 0.94, ident 0.85), instructions 22.59 [S170/UAUUDD AAUUDD/TO]",
-    "[local-stt]   [6,13) \"maintain [speed] {speed_steps}\" -\u003e [S170/UAUUDD] (evidence 17.87)",
-    "[local-stt]   [13,17) \"contact tower [{frequency}] at {contact_fix}\" -\u003e [AAUUDD/TO] (evidence 8.72)",
-    "[local-stt] callsign JIA5193 [0,5): evidence 6.59 (name 0.94, ident 0.60), instructions 22.59 [S170/UAUUDD AAUUDD/TO]",
-    "[local-stt]   [6,13) \"maintain [speed] {speed_steps}\" -\u003e [S170/UAUUDD] (evidence 17.87)",
-    "[local-stt]   [13,17) \"contact tower [{frequency}] at {contact_fix}\" -\u003e [AAUUDD/TO] (evidence 8.72)",
-    "[local-stt] callsign JIA5193 [0,2): evidence 4.20 (name 0.94, ident 0.00), instructions 22.59 [S170/UAUUDD AAUUDD/TO]",
-    "[local-stt]   [6,13) \"maintain [speed] {speed_steps}\" -\u003e [S170/UAUUDD] (evidence 17.87)",
-    "[local-stt]   [13,17) \"contact tower [{frequency}] at {contact_fix}\" -\u003e [AAUUDD/TO] (evidence 8.72)",
-    "[local-stt] callsign JIA5193 [0,1): evidence 1.24 (name 0.90, ident 0.00), instructions 22.59 [S170/UAUUDD AAUUDD/TO]",
-    "[local-stt] === DecodeTranscript END: \"JIA5193 S170/UAUUDD AAUUDD/TO\" (time=32.734ms) ==="
-  ],
   "report": "2026-12-05/031742.694-1217"
 }

@@ -1923,13 +1923,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex Six Forty Five heavy contact tower one two seven point two\"",
-    "[local-stt] tokens: [fedex six forty five heavy contact tower one two seven point two]",
-    "[local-stt]   [5,12) \"contact tower [{frequency}]\" -\u003e [TO/127200] (evidence 13.95)",
-    "[local-stt] callsign FDX653 [0,5): evidence 8.99 (name 1.00, ident 0.60), instructions 11.95 [TO/127200]",
-    "[local-stt] === DecodeTranscript END: \"FDX653 TO/127200\" (time=7.9971ms) ==="
-  ],
   "report": "2026-11-21/163637.526-1867"
 }

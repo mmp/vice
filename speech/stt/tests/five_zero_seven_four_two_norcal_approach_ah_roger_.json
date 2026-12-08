@@ -1116,15 +1116,5 @@
       "TrackingController": "3S"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November five zero seven four two NorCal Approach  roger the merced altimeter two niner eight niner\"",
-    "[local-stt] tokens: [november five zero seven four two norcal approach roger the merced altimeter two niner eight niner]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [8,9) \"roger|wilco|copy|affirm|affirmative\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [11,16) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 13.65)",
-    "[local-stt] callsign N50742 [0,6): evidence 16.10 (name 1.00, ident 1.00), instructions 16.85 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=8.4429ms) ==="
-  ],
   "report": "2026-11-23/210429.818-2430"
 }

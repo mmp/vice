@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "",
   "command": "",
-  "reason": "\"disregard\"",
   "stt_aircraft": {
     "American 10 20": {
       "Callsign": "AAL1020",
@@ -2937,13 +2936,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 29 81 disregard\"",
-    "[local-stt] tokens: [american 29 81 disregard]",
-    "[local-stt]   [3,4) \"disregard\" -\u003e [] (evidence 5.85)",
-    "[local-stt] callsign AAL2981 [0,3): evidence 11.35 (name 1.00, ident 1.00), instructions 4.85 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=551.4µs) ==="
-  ],
   "report": "2026-11-24/000103.883-3257"
 }

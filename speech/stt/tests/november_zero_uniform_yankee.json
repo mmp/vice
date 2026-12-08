@@ -1159,13 +1159,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november zero uniform yankee\"",
-    "[local-stt] tokens: [november zero uniform yankee]",
-    "[local-stt] callsign N40UY [0,4): evidence 14.16 (name 1.00, ident 0.85), instructions 0.00 []",
-    "[local-stt] callsign N40UY [0,3): evidence 9.65 (name 1.00, ident 0.60), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"N40UY AGAIN\" (time=1.0495ms) ==="
-  ],
   "report": "2026-11-21/015414.771-1528"
 }

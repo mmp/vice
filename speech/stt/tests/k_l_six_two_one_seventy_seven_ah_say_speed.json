@@ -504,15 +504,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"k l six two one seventy seven ah say speed\"",
-    "[local-stt] tokens: [k l six two one seventy seven ah say speed]",
-    "[local-stt]   [8,10) \"say speed|airspeed\" -\u003e [SS] (evidence 3.95)",
-    "[local-stt] callsign KAP6177 [0,7): evidence 10.99 (name 0.75, ident 0.83), instructions 1.95 [SS]",
-    "[local-stt]   [8,10) \"say speed|airspeed\" -\u003e [SS] (evidence 3.95)",
-    "[local-stt] callsign KAP6177 [0,6): evidence 6.74 (name 0.75, ident 0.67), instructions 1.95 [SS]",
-    "[local-stt] === DecodeTranscript END: \"KAP6177 SS\" (time=17.7741ms) ==="
-  ],
   "report": "2026-12-06/202120.331-3632"
 }

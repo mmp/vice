@@ -1471,14 +1471,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"execjet seven twenty six reduce as slow as practical speed traffic two o'clock six miles eastbound five thousand golf\"",
-    "[local-stt] tokens: [execjet seven twenty six reduce as slow as practical speed traffic two oclock six miles eastbound five thousand golf]",
-    "[local-stt]   [6,10) \"[maintain] slowest|minimum practical|possible|approach [speed]\" -\u003e [SMIN] (evidence 9.80)",
-    "[local-stt]   [10,18) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/2/6/50] (evidence 23.45)",
-    "[local-stt] callsign EJA726 [0,4): evidence 14.70 (name 1.00, ident 1.00), instructions 29.25 [SMIN TRAFFIC/2/6/50]",
-    "[local-stt] === DecodeTranscript END: \"EJA726 SMIN TRAFFIC/2/6/50\" (time=78.4094ms) ==="
-  ],
   "report": "2026-12-05/151352.369-1913"
 }

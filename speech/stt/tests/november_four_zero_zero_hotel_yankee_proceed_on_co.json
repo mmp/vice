@@ -818,13 +818,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November Four Zero Zero Hotel Yankee proceed on course.\"",
-    "[local-stt] tokens: [november four zero zero hotel yankee proceed on course]",
-    "[local-stt]   [6,9) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DKOJCY] (evidence 4.04)",
-    "[local-stt] callsign N400HY [0,6): evidence 18.30 (name 1.00, ident 1.00), instructions 2.04 [DKOJCY]",
-    "[local-stt] === DecodeTranscript END: \"N400HY DKOJCY\" (time=3.1084ms) ==="
-  ],
   "report": "2026-11-29/050229.736-800"
 }

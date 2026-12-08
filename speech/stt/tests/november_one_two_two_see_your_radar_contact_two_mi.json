@@ -228,23 +228,5 @@
       "TrackingController": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November one two two sierra to contact two miles south of the ackerman county airport norfolk altimeter three zero zero one\"",
-    "[local-stt] tokens: [november one two two sierra to contact two miles south of the ackerman county airport norfolk altimeter three zero zero one]",
-    "[local-stt]   [6,10) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 10.55)",
-    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 14.20)",
-    "[local-stt] callsign N1227 [0,5): evidence 10.75 (name 1.00, ident 0.80), instructions 22.75 []",
-    "[local-stt]   [6,10) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 10.55)",
-    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 14.20)",
-    "[local-stt] callsign N1227 [0,4): evidence 8.43 (name 1.00, ident 0.80), instructions 22.75 []",
-    "[local-stt]   [6,10) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 10.55)",
-    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 14.20)",
-    "[local-stt] callsign N1227 [0,6): evidence 8.12 (name 1.00, ident 0.67), instructions 22.75 []",
-    "[local-stt]   [6,10) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 10.55)",
-    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 14.20)",
-    "[local-stt] callsign N1227 [0,3): evidence 6.92 (name 1.00, ident 0.60), instructions 22.75 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=33.6861ms) ==="
-  ],
   "report": "2026-11-22/204336.460-1986"
 }

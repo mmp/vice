@@ -211,11 +211,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Attention aircraft boys the information delta now current the altimeter three zero zero one\"",
-    "[local-stt] tokens: [attention aircraft boys the information delta now current the altimeter three zero zero one]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=516.2µs) ==="
-  ],
   "report": "2026-11-22/022700.142-1927"
 }

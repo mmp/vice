@@ -541,17 +541,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Niner Fourty One Sixty Seven descend maintain four thousand expotite\"",
-    "[local-stt] tokens: [niner fourty one sixty seven descend maintain four thousand expotite]",
-    "[local-stt]   [5,9) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 13.50)",
-    "[local-stt]   [9,10) \"expedite\" -\u003e [EXPEDITE] (evidence 3.43)",
-    "[local-stt] callsign ENY4167 [0,5): evidence 10.42 (name 0.00, ident 0.72), instructions 12.93 [D40 ED]",
-    "[local-stt]   [5,9) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 13.50)",
-    "[local-stt]   [9,10) \"expedite\" -\u003e [EXPEDITE] (evidence 3.43)",
-    "[local-stt] callsign ENY4167 [0,4): evidence 7.59 (name 0.00, ident 0.67), instructions 12.93 [D40 ED]",
-    "[local-stt] === DecodeTranscript END: \"ENY4167 D40 ED\" (time=12.182ms) ==="
-  ],
   "report": "2026-11-23/064923.338-2250"
 }

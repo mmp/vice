@@ -311,13 +311,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Six Eighty Seven Samaak number\"",
-    "[local-stt] tokens: [delta six eighty seven samaak number]",
-    "[local-stt]   [4,6) \"say mach [number]\" -\u003e [SM] (evidence 3.98)",
-    "[local-stt] callsign DAL687 [0,4): evidence 10.40 (name 1.00, ident 1.00), instructions 1.98 [SM]",
-    "[local-stt] === DecodeTranscript END: \"DAL687 SM\" (time=2.0632ms) ==="
-  ],
   "report": "2026-11-20/050238.142-37"
 }

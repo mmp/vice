@@ -184,23 +184,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Fifty Three Thirty Tampa departure radar contact climb maintain one two thousandth\"",
-    "[local-stt] tokens: [delta fifty three thirty tampa departure radar contact climb maintain one two thousandth]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [6,8) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [8,13) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 11.92)",
-    "[local-stt] callsign DAL5530 [0,4): evidence 9.36 (name 1.00, ident 0.80), instructions 20.67 [C120]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [6,8) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [8,13) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 11.92)",
-    "[local-stt] callsign DAL5530 [0,3): evidence 5.95 (name 1.00, ident 0.60), instructions 20.67 [C120]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [6,8) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [8,13) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 11.92)",
-    "[local-stt] callsign DAL5530 [0,2): evidence 4.72 (name 1.00, ident 0.60), instructions 20.67 [C120]",
-    "[local-stt] === DecodeTranscript END: \"DAL5530 C120\" (time=20.1318ms) ==="
-  ],
   "report": "2026-11-24/002326.658-3546"
 }

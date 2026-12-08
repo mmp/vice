@@ -205,15 +205,5 @@
       "TrackingController": "1Y"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two three two hotel foxtrot Las Vegas departure Radar contact climb be acidic set maintain flight level one niner zero\"",
-    "[local-stt] tokens: [november two three two hotel foxtrot las vegas departure radar contact climb be acidic set maintain flight level one niner zero]",
-    "[local-stt]   [8,9) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [9,11) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [15,21) \"maintain [at] {altitude}\" -\u003e [A190] (evidence 17.20)",
-    "[local-stt] callsign N232HF [0,6): evidence 17.60 (name 1.00, ident 1.00), instructions 25.95 [A190]",
-    "[local-stt] === DecodeTranscript END: \"N232HF A190\" (time=10.0494ms) ==="
-  ],
   "report": "2026-11-21/075737.508-1772"
 }

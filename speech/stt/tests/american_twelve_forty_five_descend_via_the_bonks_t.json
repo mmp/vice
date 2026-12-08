@@ -613,13 +613,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american twelve forty five descend via the bonks three arrival\"",
-    "[local-stt] tokens: [american twelve forty five descend via the bonks three arrival]",
-    "[local-stt]   [4,10) \"descend|descending via [the] {unknown_name} arrival [{star_transition}] [{except}]\" -\u003e [DVS] (evidence 9.85)",
-    "[local-stt] callsign AAL1245 [0,4): evidence 13.60 (name 1.00, ident 1.00), instructions 7.85 [DVS]",
-    "[local-stt] === DecodeTranscript END: \"AAL1245 DVS\" (time=8.9247ms) ==="
-  ],
   "report": "2026-12-06/173520.417-3377"
 }

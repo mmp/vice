@@ -192,13 +192,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Navair two three seven six x-ray maintain visual separation with that traffic.\"",
-    "[local-stt] tokens: [navair two three seven six x ray maintain visual separation with that traffic]",
-    "[local-stt]   [7,13) \"maintain visual separation [from] [with] [the|that] [traffic]\" -\u003e [VISSEP] (evidence 20.70)",
-    "[local-stt] callsign N2376X [1,7): evidence 10.75 (name 0.00, ident 1.00), instructions 18.70 [VISSEP]",
-    "[local-stt] === DecodeTranscript END: \"N2376X VISSEP\" (time=5.1719ms) ==="
-  ],
   "report": "2026-11-22/202827.925-1956"
 }

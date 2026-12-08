@@ -814,14 +814,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"JetBlue two seventy nine at Esel cleared ILS runway two three right approach maintain two one zero knots till advised\"",
-    "[local-stt] tokens: [jetblue two seventy nine at esel cleared ils runway two three right approach maintain two one zero knots till advised]",
-    "[local-stt]   [4,13) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [AESELL/CI3R] (evidence 22.60)",
-    "[local-stt]   [13,20) \"maintain [speed] {speed_steps}\" -\u003e [S210] (evidence 17.60)",
-    "[local-stt] callsign JBU279 [0,4): evidence 11.40 (name 1.00, ident 1.00), instructions 36.20 [AESELL/CI3R S210]",
-    "[local-stt] === DecodeTranscript END: \"JBU279 AESELL/CI3R S210\" (time=12.943ms) ==="
-  ],
   "report": "2026-12-02/030109.138-8805"
 }

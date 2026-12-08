@@ -154,17 +154,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"SkyWest 64 46 98 contact approach\"",
-    "[local-stt] tokens: [skywest 64 46 98 contact approach]",
-    "[local-stt]   [4,6) \"contact approach|departure|center\" -\u003e [FC] (evidence 7.65)",
-    "[local-stt] callsign SKW6498 [0,4): evidence 13.66 (name 1.00, ident 0.71), instructions 5.65 [FC]",
-    "[local-stt]   [4,6) \"contact approach|departure|center\" -\u003e [FC] (evidence 7.65)",
-    "[local-stt] callsign SKW6498 [0,3): evidence 10.27 (name 1.00, ident 0.60), instructions 5.65 [FC]",
-    "[local-stt]   [4,6) \"contact approach|departure|center\" -\u003e [FC] (evidence 7.65)",
-    "[local-stt] callsign SKW6498 [0,2): evidence 7.36 (name 1.00, ident 0.60), instructions 5.65 [FC]",
-    "[local-stt] === DecodeTranscript END: \"SKW6498 FC\" (time=4.7538ms) ==="
-  ],
   "report": "2026-11-23/064929.763-2251"
 }

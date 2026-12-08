@@ -485,16 +485,5 @@
       "TrackingController": "4N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 17 zero seven turn right heading one nine r zero cleared four I L S runway two two left approach speed and maintain two thousand five hundred\"",
-    "[local-stt] tokens: [american 17 zero seven turn right heading one nine r zero cleared four i l s runway two two left approach speed and maintain two thousand five hundred]",
-    "[local-stt]   [4,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R190] (evidence 13.23)",
-    "[local-stt]   [11,21) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI2L] (evidence 19.65)",
-    "[local-stt]   [21,23) \"speed [to] {digit}\" -\u003e [SAYAGAIN/SPEED] (evidence 3.45)",
-    "[local-stt]   [23,28) \"maintain [at] {altitude}\" -\u003e [A25] (evidence 14.75)",
-    "[local-stt] callsign AAL1707 [0,4): evidence 15.80 (name 1.00, ident 1.00), instructions 43.07 [R190 CI2L SAYAGAIN/SPEED A25]",
-    "[local-stt] === DecodeTranscript END: \"AAL1707 R190 CI2L SAYAGAIN/SPEED A25\" (time=19.6814ms) ==="
-  ],
   "report": "2026-11-29/135102.942-971"
 }

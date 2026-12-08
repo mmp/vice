@@ -1937,18 +1937,5 @@
       "TrackingController": "1X"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest two 73 good evening denver approach expect ILS runway three five left approach descend and maintain one three thousand direct out door at at Eldora cleared the approach\"",
-    "[local-stt] tokens: [southwest two 73 good evening denver approach expect ils runway three five left approach descend and maintain one three thousand direct out door at at eldora cleared the approach]",
-    "[local-stt]   [3,5) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 5.80)",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,14) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5L] (evidence 20.80)",
-    "[local-stt]   [14,20) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D130] (evidence 17.20)",
-    "[local-stt]   [20,24) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DLDORA] (evidence 3.76)",
-    "[local-stt]   [24,29) \"at {fix} cleared|clear approach [runway {runway_number} [left|right|center]]\" -\u003e [ALDORA/C] (evidence 10.61)",
-    "[local-stt] callsign SWA273 [0,3): evidence 10.75 (name 1.00, ident 1.00), instructions 51.27 [EI5L D130 DLDORA ALDORA/C]",
-    "[local-stt] === DecodeTranscript END: \"SWA273 EI5L D130 DLDORA ALDORA/C\" (time=28.1447ms) ==="
-  ],
   "report": "2026-11-30/022928.399-2819"
 }

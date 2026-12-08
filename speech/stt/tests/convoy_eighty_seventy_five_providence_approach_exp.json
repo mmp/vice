@@ -193,16 +193,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Envoy eighty seventy five Providence approach expect isle is turn right two three Providence altimeter two nine nine one\"",
-    "[local-stt] tokens: [envoy eighty seventy five providence approach expect isle is turn right two three providence altimeter two nine nine one]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [6,7) \"expect [vectors] [for] [to] [the]\" -\u003e [SAYAGAIN/APPROACH] (evidence 2.35)",
-    "[local-stt]   [9,13) \"[turn] [to] right [turn] {heading}\" -\u003e [R230] (evidence 7.50)",
-    "[local-stt]   [14,19) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.20)",
-    "[local-stt] callsign ENY8075 [0,4): evidence 10.60 (name 1.00, ident 1.00), instructions 20.15 [SAYAGAIN/APPROACH R230]",
-    "[local-stt] === DecodeTranscript END: \"ENY8075 SAYAGAIN/APPROACH R230\" (time=17.62025ms) ==="
-  ],
   "report": "2026-12-01/045040.066-6440"
 }

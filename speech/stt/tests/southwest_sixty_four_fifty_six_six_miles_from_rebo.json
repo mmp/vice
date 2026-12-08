@@ -1555,15 +1555,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Sixty Four Fifty Six Six miles from Rebo turn right heading two three zero intercept the localizer cleared localizer two seven approach\"",
-    "[local-stt] tokens: [southwest sixty four fifty six six miles from rebo turn right heading two three zero intercept the localizer cleared localizer two seven approach]",
-    "[local-stt]   [9,15) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R230] (evidence 12.90)",
-    "[local-stt]   [15,18) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 12.10)",
-    "[local-stt]   [18,23) \"cleared [for] [the] {approach} [approach]\" -\u003e [CL27] (evidence 16.20)",
-    "[local-stt] callsign SWA6456 [0,5): evidence 16.45 (name 1.00, ident 1.00), instructions 35.20 [R230 CL27]",
-    "[local-stt] === DecodeTranscript END: \"SWA6456 R230 CL27\" (time=20.4818ms) ==="
-  ],
   "report": "2026-11-29/044023.523-641"
 }

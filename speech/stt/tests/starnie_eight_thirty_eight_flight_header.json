@@ -57,13 +57,5 @@
       "TrackingController": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Varney Eight Thirty Eight Flight Wing Three Zero Zero\"",
-    "[local-stt] tokens: [varney eight thirty eight flight wing three zero zero]",
-    "[local-stt]   [4,9) \"fly {full_heading}\" -\u003e [H300] (evidence 7.88)",
-    "[local-stt] callsign VAR838 [0,4): evidence 8.60 (name 1.00, ident 1.00), instructions 5.88 [H300]",
-    "[local-stt] === DecodeTranscript END: \"VAR838 H300\" (time=4.2002ms) ==="
-  ],
   "report": "2026-11-23/062039.423-2096"
 }

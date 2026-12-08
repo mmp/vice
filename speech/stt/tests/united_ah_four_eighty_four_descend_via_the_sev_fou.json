@@ -469,14 +469,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Four Eighty Four descend via the Seever Four arrival DFW landing south of DFW altimeter three zero zero six\"",
-    "[local-stt] tokens: [united four eighty four descend via the seever four arrival dfw landing south of dfw altimeter three zero zero six]",
-    "[local-stt]   [4,10) \"descend|descending via [the] {star} [arrival] [{except}]\" -\u003e [DVS] (evidence 15.25)",
-    "[local-stt]   [15,20) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 15.20)",
-    "[local-stt] callsign UAL484 [0,4): evidence 9.90 (name 1.00, ident 1.00), instructions 27.45 [DVS]",
-    "[local-stt] === DecodeTranscript END: \"UAL484 DVS\" (time=13.6718ms) ==="
-  ],
   "report": "2026-11-20/052814.674-103"
 }

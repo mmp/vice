@@ -708,14 +708,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Horizon Twenty Seventy Eight Airport three o'clock seven miles report field in sight descend and maintain four thousand.\"",
-    "[local-stt] tokens: [horizon twenty seventy eight airport three oclock seven miles report field in sight descend and maintain four thousand]",
-    "[local-stt]   [4,13) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/3/7] (evidence 24.13)",
-    "[local-stt]   [13,18) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
-    "[local-stt] callsign QXE2078 [0,4): evidence 11.37 (name 0.90, ident 1.00), instructions 35.53 [AP/3/7 D40]",
-    "[local-stt] === DecodeTranscript END: \"QXE2078 AP/3/7 D40\" (time=14.7858ms) ==="
-  ],
   "report": "2026-11-20/162647.543-146"
 }

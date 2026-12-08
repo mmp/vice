@@ -10,7 +10,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
   "callsign": "DAL982",
   "command": "TRAFFIC/12/1/380",
-  "reason": "traffic call, \"less than a mile\"",
   "stt_aircraft": {
     "American 24 88": {
       "Callsign": "AAL2488",
@@ -1431,20 +1430,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta nine eight eight two traffic twelve o'clock less than a mile southbound ah united seven three seven flight level three eight zero\"",
-    "[local-stt] tokens: [delta nine eight eight two traffic twelve oclock less than a mile southbound ah united seven three seven flight level three eight zero]",
-    "[local-stt]   [9,10) \"then|than\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [18,23) \"fly {full_heading}\" -\u003e [H038] (evidence 4.17)",
-    "[local-stt] callsign DAL982 [0,5): evidence 7.20 (name 1.00, ident 0.80), instructions 3.22 [H038]",
-    "[local-stt]   [9,10) \"then|than\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [18,23) \"fly {full_heading}\" -\u003e [H038] (evidence 4.17)",
-    "[local-stt] callsign DAL982 [0,4): evidence 6.06 (name 1.00, ident 0.75), instructions 3.22 [H038]",
-    "[local-stt]   [9,10) \"then|than\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [18,23) \"fly {full_heading}\" -\u003e [H038] (evidence 4.17)",
-    "[local-stt] callsign DAL982 [0,3): evidence 5.20 (name 1.00, ident 0.75), instructions 3.22 [H038]",
-    "[local-stt] === DecodeTranscript END: \"DAL982 H038\" (time=46.3404ms) ==="
-  ],
   "report": "2026-12-05/223032.151-2169"
 }

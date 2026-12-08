@@ -1271,27 +1271,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November nine zero two X three zero NorCal Approach the Stockton Altimbrator Two Niner Eight Niner to seven maintain one zero thousand\"",
-    "[local-stt] tokens: [november nine zero two x three zero norcal approach the stockton altimbrator two niner eight niner to seven maintain one zero thousand]",
-    "[local-stt]   [8,9) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [11,16) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 6.46)",
-    "[local-stt]   [18,22) \"maintain [at] {altitude}\" -\u003e [A100] (evidence 12.05)",
-    "[local-stt] callsign N902XZ [0,7): evidence 12.90 (name 1.00, ident 0.83), instructions 17.61 [A100]",
-    "[local-stt]   [8,9) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [11,16) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 6.46)",
-    "[local-stt]   [18,22) \"maintain [at] {altitude}\" -\u003e [A100] (evidence 12.05)",
-    "[local-stt] callsign N902XZ [0,6): evidence 10.73 (name 1.00, ident 0.83), instructions 17.61 [A100]",
-    "[local-stt]   [8,9) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [11,16) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 6.46)",
-    "[local-stt]   [18,22) \"maintain [at] {altitude}\" -\u003e [A100] (evidence 12.05)",
-    "[local-stt] callsign N902XZ [0,5): evidence 9.23 (name 1.00, ident 0.67), instructions 17.61 [A100]",
-    "[local-stt]   [8,9) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [11,16) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 6.46)",
-    "[local-stt]   [18,22) \"maintain [at] {altitude}\" -\u003e [A100] (evidence 12.05)",
-    "[local-stt] callsign N902XZ [0,4): evidence 9.02 (name 1.00, ident 0.67), instructions 17.61 [A100]",
-    "[local-stt] === DecodeTranscript END: \"N902XZ A100\" (time=69.104ms) ==="
-  ],
   "report": "2026-11-24/015748.903-3866"
 }

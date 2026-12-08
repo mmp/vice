@@ -338,13 +338,5 @@
       "TrackingController": "3S"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"UPS Three heavy north panel thank you for yankee stock down on temperature three zero zero three\"",
-    "[local-stt] tokens: [ups three heavy north panel thank you for yankee stock down on temperature three zero zero three]",
-    "[local-stt]   [12,17) \"{misheard_words} {altimeter_setting}\" -\u003e [] (evidence 9.30)",
-    "[local-stt] callsign UPS3 [0,3): evidence 3.65 (name 1.00, ident 0.67), instructions 8.30 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=20.14ms) ==="
-  ],
   "report": "2026-11-30/024642.827-2895"
 }

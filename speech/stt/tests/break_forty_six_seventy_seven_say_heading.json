@@ -235,13 +235,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard 46 77 say heading\"",
-    "[local-stt] tokens: [brickyard 46 77 say heading]",
-    "[local-stt]   [3,5) \"say heading\" -\u003e [SH] (evidence 4.10)",
-    "[local-stt] callsign RPA4677 [0,3): evidence 16.30 (name 1.00, ident 1.00), instructions 2.10 [SH]",
-    "[local-stt] === DecodeTranscript END: \"RPA4677 SH\" (time=1.0353ms) ==="
-  ],
   "report": "2026-11-20/235612.493-1019"
 }

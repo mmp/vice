@@ -625,15 +625,5 @@
       "TrackingController": "1D"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Spirit Wings two seventy one Boston departure radar contact climb maintain one four thousand.\"",
-    "[local-stt] tokens: [spirit wings two seventy one boston departure radar contact climb maintain one four thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [9,14) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C140] (evidence 14.30)",
-    "[local-stt] callsign NKS271 [0,5): evidence 13.70 (name 1.00, ident 1.00), instructions 23.05 [C140]",
-    "[local-stt] === DecodeTranscript END: \"NKS271 C140\" (time=4.935125ms) ==="
-  ],
   "report": "2026-11-29/000724.371-122"
 }

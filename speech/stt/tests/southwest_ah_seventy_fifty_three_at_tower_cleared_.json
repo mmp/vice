@@ -1053,15 +1053,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Seventy Fifty Three at tower cleared approach\"",
-    "[local-stt] tokens: [southwest seventy fifty three at tower cleared approach]",
-    "[local-stt]   [4,8) \"at {fix} cleared|clear approach [runway {runway_number} [left|right|center]]\" -\u003e [ATELLR/C] (evidence 7.89)",
-    "[local-stt] callsign SWA7253 [0,4): evidence 12.05 (name 1.00, ident 0.80), instructions 5.89 [ATELLR/C]",
-    "[local-stt]   [4,8) \"at {fix} cleared|clear approach [runway {runway_number} [left|right|center]]\" -\u003e [ATELLR/C] (evidence 7.89)",
-    "[local-stt] callsign SWA7253 [0,3): evidence 8.92 (name 1.00, ident 0.60), instructions 5.89 [ATELLR/C]",
-    "[local-stt] === DecodeTranscript END: \"SWA7253 ATELLR/C\" (time=8.1222ms) ==="
-  ],
   "report": "2026-11-30/024856.373-2912"
 }

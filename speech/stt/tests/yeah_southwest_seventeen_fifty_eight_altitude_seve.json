@@ -1055,13 +1055,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Oh yeah, Southwest 17 58 altitude seven thousand.\"",
-    "[local-stt] tokens: [oh yeah southwest 17 58 altitude seven thousand]",
-    "[local-stt]   [6,8) \"{thousands} [feet]\" -\u003e [A70] (evidence 6.80)",
-    "[local-stt] callsign SWA1758 [2,5): evidence 10.55 (name 1.00, ident 1.00), instructions 4.80 [A70]",
-    "[local-stt] === DecodeTranscript END: \"SWA1758 A70\" (time=3.7294ms) ==="
-  ],
   "report": "2026-11-23/062451.727-2120"
 }

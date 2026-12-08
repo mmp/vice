@@ -248,13 +248,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United six six five traffic triple clock one zero miles westbound altitude indicate four thousand type Boeing seven thirty seven\"",
-    "[local-stt] tokens: [united six six five traffic triple clock one zero miles westbound altitude indicate four thousand type boeing seven thirty seven]",
-    "[local-stt]   [4,14) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/10/4/UNK] (evidence 10.40)",
-    "[local-stt] callsign AAL655 [1,4): evidence 4.74 (name 0.00, ident 0.75), instructions 8.40 [TRAFFIC/10/4/UNK]",
-    "[local-stt] === DecodeTranscript END: \"AAL655 TRAFFIC/10/4/UNK\" (time=21.4091ms) ==="
-  ],
   "report": "2026-11-26/060247.620-19"
 }

@@ -855,18 +855,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Remember four six hotel whiskey descend maintain two thousand then maintain two one correction then maintain one eight zero knots\"",
-    "[local-stt] tokens: [remember four six hotel whiskey descend maintain two thousand then maintain two one correction then maintain one eight zero knots]",
-    "[local-stt]   [5,9) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D20] (evidence 12.60)",
-    "[local-stt]   [9,10) \"then|than\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [10,13) \"maintain [speed] {speed_steps}\" -\u003e [TS210] (evidence 6.31)",
-    "[local-stt]   [13,14) \"correction\" -\u003e [] (evidence 4.90)",
-    "[local-stt]   [14,15) \"then|than\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [15,20) \"maintain [speed] {speed_steps}\" -\u003e [TS180] (evidence 12.15)",
-    "[local-stt] callsign N46HW [0,5): evidence 10.95 (name 0.64, ident 1.00), instructions 31.06 [D20 TS180]",
-    "[local-stt] === DecodeTranscript END: \"N46HW D20 TS180\" (time=14.9925ms) ==="
-  ],
   "report": "2026-11-29/160957.326-1050"
 }

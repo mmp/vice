@@ -200,13 +200,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Skywest 64 68 to that line, local incentive to descend and maintain flight level two four zero\"",
-    "[local-stt] tokens: [skywest 64 68 to that line local incentive to descend and maintain flight level two four zero]",
-    "[local-stt]   [9,17) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
-    "[local-stt] callsign SKW6468 [0,3): evidence 13.25 (name 1.00, ident 1.00), instructions 19.20 [D240]",
-    "[local-stt] === DecodeTranscript END: \"SKW6468 D240\" (time=16.2711ms) ==="
-  ],
   "report": "2026-11-20/220534.450-866"
 }

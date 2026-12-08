@@ -808,15 +808,5 @@
       "TrackingController": "C09"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"JetBlue Four S... Disregard\"",
-    "[local-stt] tokens: [jetblue four s disregard]",
-    "[local-stt]   [3,4) \"disregard\" -\u003e [] (evidence 5.85)",
-    "[local-stt] callsign JBU43 [0,3): evidence 6.00 (name 1.00, ident 0.67), instructions 4.85 []",
-    "[local-stt]   [3,4) \"disregard\" -\u003e [] (evidence 5.85)",
-    "[local-stt] callsign JBU43 [0,2): evidence 5.32 (name 1.00, ident 0.67), instructions 4.85 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=3.1636ms) ==="
-  ],
   "report": "2026-11-29/021628.924-261"
 }

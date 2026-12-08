@@ -557,15 +557,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Four 84 maintain flight level three three zero turn left heading one eight zero vectors for sequencing\"",
-    "[local-stt] tokens: [united four 84 maintain flight level three three zero turn left heading one eight zero vectors for sequencing]",
-    "[local-stt]   [3,9) \"maintain [at] {altitude}\" -\u003e [A330] (evidence 16.40)",
-    "[local-stt]   [9,15) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L180] (evidence 13.40)",
-    "[local-stt]   [15,18) \"vectors|vector [for] [the] sequence|spacing|final|traffic\" -\u003e [] (evidence 7.40)",
-    "[local-stt] callsign UAL484 [0,3): evidence 9.35 (name 1.00, ident 1.00), instructions 31.20 [A330 L180]",
-    "[local-stt] === DecodeTranscript END: \"UAL484 A330 L180\" (time=11.317ms) ==="
-  ],
   "report": "2026-11-20/052858.460-105"
 }

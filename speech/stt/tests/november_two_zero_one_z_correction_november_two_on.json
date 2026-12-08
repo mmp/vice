@@ -1378,17 +1378,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two zero one z- correction november two one zero one seven turn left heading two five zero\"",
-    "[local-stt] tokens: [november two zero one z correction november two one zero one seven turn left heading two five zero]",
-    "[local-stt]   [5,6) \"correction\" -\u003e [] (evidence 4.90)",
-    "[local-stt]   [12,18) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L250] (evidence 13.65)",
-    "[local-stt] callsign N21017 [0,4): evidence 8.85 (name 1.00, ident 0.67), instructions 15.55 [L250]",
-    "[local-stt] tokens: [november two one zero one seven turn left heading two five zero]",
-    "[local-stt]   [6,12) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L250] (evidence 13.65)",
-    "[local-stt] callsign N21017 [0,6): evidence 15.60 (name 1.00, ident 1.00), instructions 11.65 [L250]",
-    "[local-stt] === DecodeTranscript END: \"N21017 L250\" (time=21.3426ms) ==="
-  ],
   "report": "2026-11-29/042029.232-528"
 }

@@ -1459,21 +1459,5 @@
       "TrackingController": "2F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Eight T Ninety so call approach flighting three one zero vector for sequence descend and maintain one four thousand\"",
-    "[local-stt] tokens: [delta eight t ninety so call approach flighting three one zero vector for sequence descend and maintain one four thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,11) \"flying {heading}\" -\u003e [H310] (evidence 7.73)",
-    "[local-stt]   [11,14) \"vectors|vector [for] [the] sequence|spacing|final|traffic\" -\u003e [] (evidence 10.10)",
-    "[local-stt]   [14,20) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D140] (evidence 17.20)",
-    "[local-stt] callsign DAL1890 [0,4): evidence 5.82 (name 1.00, ident 0.60), instructions 31.13 [H310 D140]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,11) \"flying {heading}\" -\u003e [H310] (evidence 7.73)",
-    "[local-stt]   [11,14) \"vectors|vector [for] [the] sequence|spacing|final|traffic\" -\u003e [] (evidence 10.10)",
-    "[local-stt]   [14,20) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D140] (evidence 17.20)",
-    "[local-stt] callsign DAL1890 [0,5): evidence 5.62 (name 1.00, ident 0.60), instructions 31.13 [H310 D140]",
-    "[local-stt] === DecodeTranscript END: \"DAL1890 H310 D140\" (time=24.1488ms) ==="
-  ],
   "report": "2026-11-30/151954.365-4584"
 }

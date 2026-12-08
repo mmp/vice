@@ -426,14 +426,5 @@
       "TrackingController": "1O"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Twelve 81 cleared visual approach runway two seven left maintain one seven zero knots to Depot.\"",
-    "[local-stt] tokens: [delta twelve 81 cleared visual approach runway two seven left maintain one seven zero knots to depot]",
-    "[local-stt]   [3,10) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA27L] (evidence 17.05)",
-    "[local-stt]   [10,17) \"maintain [speed] {speed_steps}\" -\u003e [S170/UDEPOT] (evidence 18.30)",
-    "[local-stt] callsign DAL1281 [0,3): evidence 8.90 (name 1.00, ident 1.00), instructions 31.35 [CVA27L S170/UDEPOT]",
-    "[local-stt] === DecodeTranscript END: \"DAL1281 CVA27L S170/UDEPOT\" (time=13.4051ms) ==="
-  ],
   "report": "2026-11-28/235157.821-24"
 }

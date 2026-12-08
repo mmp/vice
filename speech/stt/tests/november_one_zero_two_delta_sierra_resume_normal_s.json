@@ -255,13 +255,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november one zero two delta sierra resume normal speed\"",
-    "[local-stt] tokens: [november one zero two delta sierra resume normal speed]",
-    "[local-stt]   [6,9) \"resume normal speed\" -\u003e [S] (evidence 9.85)",
-    "[local-stt] callsign N102DS [0,6): evidence 16.40 (name 1.00, ident 1.00), instructions 7.85 [S]",
-    "[local-stt] === DecodeTranscript END: \"N102DS S\" (time=3.5892ms) ==="
-  ],
   "report": "2026-12-05/054101.267-1576"
 }

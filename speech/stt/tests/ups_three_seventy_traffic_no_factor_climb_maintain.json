@@ -1298,14 +1298,5 @@
       "TrackingController": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"UPS Three Seventy traffic no factor climb maintain one six thousand\"",
-    "[local-stt] tokens: [ups three seventy traffic no factor climb maintain one six thousand]",
-    "[local-stt]   [3,6) \"traffic [at|to] [your] [{clock} [o'clock]] no factor\" -\u003e [] (evidence 8.95)",
-    "[local-stt]   [6,11) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C160] (evidence 15.05)",
-    "[local-stt] callsign UPS370 [0,3): evidence 8.35 (name 1.00, ident 1.00), instructions 20.00 [C160]",
-    "[local-stt] === DecodeTranscript END: \"UPS370 C160\" (time=6.1191ms) ==="
-  ],
   "report": "2026-11-20/174211.974-258"
 }

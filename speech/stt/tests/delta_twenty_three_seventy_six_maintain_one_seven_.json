@@ -10,7 +10,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
   "callsign": "DAL2376",
   "command": "S170/UNIMOY",
-  "reason": "again, should prefer matching the FAF for an approach-cleared aircraft",
   "stt_aircraft": {
     "Cair 61 77": {
       "Callsign": "KAP6177",
@@ -627,13 +626,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta twenty three seventy six maintain one seven zero knots until nine\"",
-    "[local-stt] tokens: [delta twenty three seventy six maintain one seven zero knots until nine]",
-    "[local-stt]   [5,12) \"maintain [speed] {speed_steps}\" -\u003e [S170/U9] (evidence 19.10)",
-    "[local-stt] callsign DAL2376 [0,5): evidence 15.45 (name 1.00, ident 1.00), instructions 17.10 [S170/U9]",
-    "[local-stt] === DecodeTranscript END: \"DAL2376 S170/U9\" (time=32.1913ms) ==="
-  ],
   "report": "2026-12-06/201806.267-3611"
 }

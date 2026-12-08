@@ -481,16 +481,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Skywest one 51 alpha flighting two two zero cleared ILS approach\"",
-    "[local-stt] tokens: [skywest one 51 alpha flighting two two zero cleared ils approach]",
-    "[local-stt]   [4,8) \"flying {heading}\" -\u003e [H220] (evidence 6.18)",
-    "[local-stt]   [8,11) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI4R] (evidence 10.65)",
-    "[local-stt] callsign SKW151A [0,4): evidence 12.45 (name 1.00, ident 1.00), instructions 12.83 [H220 CI4R]",
-    "[local-stt]   [8,11) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI4R] (evidence 10.65)",
-    "[local-stt] callsign SKW151A [0,5): evidence 11.46 (name 1.00, ident 1.00), instructions 8.65 [CI4R]",
-    "[local-stt] === DecodeTranscript END: \"SKW151A H220 CI4R\" (time=8.4942ms) ==="
-  ],
   "report": "2026-11-20/161337.320-128"
 }

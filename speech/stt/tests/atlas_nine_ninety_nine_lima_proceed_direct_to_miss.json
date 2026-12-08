@@ -1324,13 +1324,5 @@
       "TrackingController": "5W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"SkyWest niner 99 lima proceed to recognition bay\"",
-    "[local-stt] tokens: [skywest niner 99 lima proceed to recognition bay]",
-    "[local-stt]   [4,7) \"direct|proceed [direct] [to] {unknown_word}\" -\u003e [SAYAGAIN/FIX] (evidence 4.16)",
-    "[local-stt] callsign SKW999L [0,4): evidence 14.00 (name 1.00, ident 1.00), instructions 3.16 [SAYAGAIN/FIX]",
-    "[local-stt] === DecodeTranscript END: \"SKW999L SAYAGAIN/FIX\" (time=3.6504ms) ==="
-  ],
   "report": "2026-11-29/043600.252-614"
 }

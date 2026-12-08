@@ -954,13 +954,5 @@
       "TrackingController": "2F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Twenty Fifteen do you not exceed two zero zero nine\"",
-    "[local-stt] tokens: [delta twenty fifteen do you not exceed two zero zero nine]",
-    "[local-stt]   [3,11) \"do not exceed {speed} [knots]\" -\u003e [S200-] (evidence 12.97)",
-    "[local-stt] callsign DAL2015 [0,3): evidence 10.30 (name 1.00, ident 1.00), instructions 10.97 [S200-]",
-    "[local-stt] === DecodeTranscript END: \"DAL2015 S200-\" (time=7.5104ms) ==="
-  ],
   "report": "2026-11-20/163231.703-161"
 }

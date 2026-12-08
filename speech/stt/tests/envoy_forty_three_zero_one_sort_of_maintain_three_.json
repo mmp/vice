@@ -2445,12 +2445,5 @@
       "TrackingController": "C21"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Envoy Forty Three Zero One Sion Air Tank Three Tha-\"",
-    "[local-stt] tokens: [envoy forty three zero one sion air tank three tha]",
-    "[local-stt] callsign ENY4301 [0,5): evidence 12.25 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"ENY4301 AGAIN\" (time=4.1679ms) ==="
-  ],
   "report": "2026-11-23/235238.316-3158"
 }

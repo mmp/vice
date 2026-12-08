@@ -232,17 +232,5 @@
       "TrackingController": "1O"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Delta 30 64 cleared visual approach runway two seven left maintain one two hundred ten knots\"",
-    "[local-stt] tokens: [delta delta 30 64 cleared visual approach runway two seven left maintain one two hundred ten knots]",
-    "[local-stt]   [4,11) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA27L] (evidence 17.05)",
-    "[local-stt]   [11,17) \"maintain [speed] {speed_steps}\" -\u003e [S210] (evidence 12.65)",
-    "[local-stt] callsign DAL3064 [0,4): evidence 11.66 (name 1.00, ident 0.72), instructions 25.70 [CVA27L S210]",
-    "[local-stt]   [4,11) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA27L] (evidence 17.05)",
-    "[local-stt]   [11,17) \"maintain [speed] {speed_steps}\" -\u003e [S210] (evidence 12.65)",
-    "[local-stt] callsign DAL3064 [0,3): evidence 4.89 (name 1.00, ident 0.60), instructions 25.70 [CVA27L S210]",
-    "[local-stt] === DecodeTranscript END: \"DAL3064 CVA27L S210\" (time=23.1492ms) ==="
-  ],
   "report": "2026-11-29/000233.226-79"
 }

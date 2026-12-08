@@ -348,13 +348,5 @@
       "ControllerFrequency": "5W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"execjet one twenty seven at passive cleared rnav zulu runway two four approach\"",
-    "[local-stt] tokens: [execjet one twenty seven at passive cleared rnav zulu runway two four approach]",
-    "[local-stt]   [4,13) \"at {fix_at} cleared|clear [for] [the] {approach} [approach]\" -\u003e [APACIF/CRZ4] (evidence 22.31)",
-    "[local-stt] callsign EJA127 [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 20.31 [APACIF/CRZ4]",
-    "[local-stt] === DecodeTranscript END: \"EJA127 APACIF/CRZ4\" (time=15.9264ms) ==="
-  ],
   "report": "2026-12-04/150236.120-567"
 }

@@ -699,13 +699,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november two four two golf mike good rate the flight level three five zero\"",
-    "[local-stt] tokens: [november two four two golf mike good rate the flight level three five zero]",
-    "[local-stt]   [6,14) \"good rate [down|up] [to] {altitude}\" -\u003e [C350 GRC] (evidence 16.25)",
-    "[local-stt] callsign N242GM [0,6): evidence 14.35 (name 1.00, ident 1.00), instructions 14.25 [C350 GRC]",
-    "[local-stt] === DecodeTranscript END: \"N242GM C350 GRC\" (time=13.0528ms) ==="
-  ],
   "report": "2026-12-06/033838.651-2805"
 }

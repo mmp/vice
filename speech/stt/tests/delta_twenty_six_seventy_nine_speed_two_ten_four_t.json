@@ -947,14 +947,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta twenty six seven nine speed two ten set up maintain four thousand\"",
-    "[local-stt] tokens: [delta twenty six seven nine speed two ten set up maintain four thousand]",
-    "[local-stt]   [5,8) \"speed [to] {speed_steps}\" -\u003e [S210] (evidence 5.70)",
-    "[local-stt]   [10,13) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 9.70)",
-    "[local-stt] callsign DAL2679 [0,5): evidence 14.30 (name 1.00, ident 1.00), instructions 11.40 [S210 A40]",
-    "[local-stt] === DecodeTranscript END: \"DAL2679 S210 A40\" (time=11.0762ms) ==="
-  ],
   "report": "2026-11-30/115355.204-3999"
 }

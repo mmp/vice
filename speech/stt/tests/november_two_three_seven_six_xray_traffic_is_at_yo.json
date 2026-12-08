@@ -192,13 +192,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two three seven six x-ray traffic is at your nine correction three o'clock and six miles southeastbound at four thousand VFR type is unknown.\"",
-    "[local-stt] tokens: [november two three seven six x ray traffic is at your nine correction three oclock and six miles southeastbound at four thousand vfr type is unknown]",
-    "[local-stt]   [7,22) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/3/16/40] (evidence 35.46)",
-    "[local-stt] callsign N2376X [0,7): evidence 16.90 (name 1.00, ident 1.00), instructions 33.46 [TRAFFIC/3/16/40]",
-    "[local-stt] === DecodeTranscript END: \"N2376X TRAFFIC/3/16/40\" (time=16.0676ms) ==="
-  ],
   "report": "2026-11-22/202822.076-1955"
 }

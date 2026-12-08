@@ -2051,13 +2051,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex Ninety One Twenty Six traffic twelve o'clock seven miles southbound  three thirteen hundred feet\"",
-    "[local-stt] tokens: [fedex ninety one twenty six traffic twelve oclock seven miles southbound three thirteen hundred feet]",
-    "[local-stt]   [5,10) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/7/UNK] (evidence 15.45)",
-    "[local-stt] callsign FDX9126 [0,5): evidence 15.30 (name 1.00, ident 1.00), instructions 13.45 [TRAFFIC/12/7/UNK]",
-    "[local-stt] === DecodeTranscript END: \"FDX9126 TRAFFIC/12/7/UNK\" (time=18.2629ms) ==="
-  ],
   "report": "2026-11-24/020206.418-3881"
 }

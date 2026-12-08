@@ -805,14 +805,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"jetblue five forty five contact oakland center one three four point four five good day\"",
-    "[local-stt] tokens: [jetblue five forty five contact oakland center one three four point four five good day]",
-    "[local-stt]   [4,13) \"contact {facility_frequency}\" -\u003e [FC] (evidence 14.55)",
-    "[local-stt]   [13,15) \"good day|night\" -\u003e [] (evidence 3.05)",
-    "[local-stt] callsign JBU545 [0,4): evidence 11.25 (name 1.00, ident 1.00), instructions 14.60 [FC]",
-    "[local-stt] === DecodeTranscript END: \"JBU545 FC\" (time=16.7886ms) ==="
-  ],
   "report": "2026-12-04/211022.762-869"
 }

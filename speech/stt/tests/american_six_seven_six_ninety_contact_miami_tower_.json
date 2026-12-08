@@ -1451,17 +1451,5 @@
       "TrackingController": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Six Seventy Six Ninety contact Miami tower one two three point nine\"",
-    "[local-stt] tokens: [american six seventy six ninety contact miami tower one two three point nine]",
-    "[local-stt]   [5,13) \"contact {any_word} tower [{frequency}]\" -\u003e [TO/123900] (evidence 13.80)",
-    "[local-stt] callsign AAL7690 [0,5): evidence 14.60 (name 1.00, ident 0.72), instructions 11.80 [TO/123900]",
-    "[local-stt]   [5,13) \"contact {any_word} tower [{frequency}]\" -\u003e [TO/123900] (evidence 13.80)",
-    "[local-stt] callsign AAL7690 [0,3): evidence 9.43 (name 1.00, ident 0.60), instructions 11.80 [TO/123900]",
-    "[local-stt]   [5,13) \"contact {any_word} tower [{frequency}]\" -\u003e [TO/123900] (evidence 13.80)",
-    "[local-stt] callsign AAL7690 [0,4): evidence 4.78 (name 0.70, ident 0.60), instructions 11.80 [TO/123900]",
-    "[local-stt] === DecodeTranscript END: \"AAL7690 TO/123900\" (time=17.8146ms) ==="
-  ],
   "report": "2026-11-20/174406.439-268"
 }

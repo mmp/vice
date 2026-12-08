@@ -446,11 +446,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 19 disregard.\"",
-    "[local-stt] tokens: [american 19 disregard]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=0s) ==="
-  ],
   "report": "2026-11-23/062234.096-2107"
 }

@@ -591,13 +591,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"break fifty seven twenty eight reduce to final approach speed\"",
-    "[local-stt] tokens: [break fifty seven twenty eight reduce to final approach speed]",
-    "[local-stt]   [5,10) \"reduce|slow [to] [your] final|minimum [approach] [speed]\" -\u003e [SMIN] (evidence 13.20)",
-    "[local-stt] callsign RPA5728 [1,5): evidence 10.00 (name 0.00, ident 1.00), instructions 11.20 [SMIN]",
-    "[local-stt] === DecodeTranscript END: \"RPA5728 SMIN\" (time=18.599ms) ==="
-  ],
   "report": "2026-12-06/202903.669-3662"
 }

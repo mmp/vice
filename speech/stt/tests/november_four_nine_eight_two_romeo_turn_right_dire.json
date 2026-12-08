@@ -723,14 +723,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november four niner eight two romeo turn right direct julian climb maintain one five thousand\"",
-    "[local-stt] tokens: [november four niner eight two romeo turn right direct julian climb maintain one five thousand]",
-    "[local-stt]   [7,10) \"[proceed] right [turn] direct [to] [at] {expected_fix}\" -\u003e [RDJLI] (evidence 9.35)",
-    "[local-stt]   [10,15) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C150] (evidence 14.30)",
-    "[local-stt] callsign N4982R [0,6): evidence 15.75 (name 1.00, ident 1.00), instructions 19.65 [RDJLI C150]",
-    "[local-stt] === DecodeTranscript END: \"N4982R RDJLI C150\" (time=11.1142ms) ==="
-  ],
   "report": "2026-12-01/072922.226-6527"
 }

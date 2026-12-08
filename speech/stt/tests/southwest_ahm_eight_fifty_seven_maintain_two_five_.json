@@ -102,14 +102,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest eight 57 maintain two five zero knots and over to Oakland Center on one two seven point nine five good day\"",
-    "[local-stt] tokens: [southwest eight 57 maintain two five zero knots and over to oakland center on one two seven point nine five good day]",
-    "[local-stt]   [3,19) \"maintain [speed] {speed_steps}\" -\u003e [S250/UWENUD/270/U9] (evidence 14.11)",
-    "[local-stt]   [20,22) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.05)",
-    "[local-stt] callsign SWA857 [0,3): evidence 10.75 (name 1.00, ident 1.00), instructions 14.16 [S250/UWENUD/270/U9]",
-    "[local-stt] === DecodeTranscript END: \"SWA857 S250/UWENUD/270/U9\" (time=23.1878ms) ==="
-  ],
   "report": "2026-11-20/221248.793-879"
 }

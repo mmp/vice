@@ -397,13 +397,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Moxty Four Zero One advise when you have the Norfolk International Airport in sight on your roll out it will be out twelve o'clock and approximately one three miles\"",
-    "[local-stt] tokens: [moxty four zero one advise when you have the norfolk international airport in sight on your roll out it will be out twelve oclock and approximately one three miles]",
-    "[local-stt]   [7,14) \"[do] have [the] field|airport [in sight]\" -\u003e [AP] (evidence 6.80)",
-    "[local-stt] callsign MXY401 [0,4): evidence 7.92 (name 0.85, ident 1.00), instructions 4.80 [AP]",
-    "[local-stt] === DecodeTranscript END: \"MXY401 AP\" (time=22.0364ms) ==="
-  ],
   "report": "2026-11-22/205542.722-2006"
 }

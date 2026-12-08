@@ -311,15 +311,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Six Eighty One maintain mark point eight one\"",
-    "[local-stt] tokens: [delta six eighty one maintain mark point eight one]",
-    "[local-stt]   [4,9) \"[maintain] {mach_value}\" -\u003e [M81] (evidence 8.01)",
-    "[local-stt] callsign DAL687 [0,4): evidence 7.53 (name 1.00, ident 0.75), instructions 6.01 [M81]",
-    "[local-stt]   [4,9) \"[maintain] {mach_value}\" -\u003e [M81] (evidence 8.01)",
-    "[local-stt] callsign DAL687 [0,3): evidence 6.18 (name 1.00, ident 0.75), instructions 6.01 [M81]",
-    "[local-stt] === DecodeTranscript END: \"DAL687 M81\" (time=7.8758ms) ==="
-  ],
   "report": "2026-11-20/050243.369-38"
 }

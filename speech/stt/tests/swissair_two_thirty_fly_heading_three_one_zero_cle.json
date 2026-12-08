@@ -259,13 +259,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Ice Air Two Thirty flight angle three one zero thirty L S two eight\"",
-    "[local-stt] tokens: [ice air two thirty flight angle three one zero thirty l s two eight]",
-    "[local-stt]   [4,9) \"fly {full_heading}\" -\u003e [H310] (evidence 6.76)",
-    "[local-stt] callsign ICE230 [0,4): evidence 6.70 (name 1.00, ident 1.00), instructions 4.76 [H310]",
-    "[local-stt] === DecodeTranscript END: \"ICE230 H310\" (time=17.0958ms) ==="
-  ],
   "report": "2026-11-29/061843.231-827"
 }

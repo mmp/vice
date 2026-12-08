@@ -459,13 +459,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November four four four lima juliett say air speed\"",
-    "[local-stt] tokens: [november four four four lima juliett say air speed]",
-    "[local-stt]   [6,9) \"say speed|airspeed\" -\u003e [SS] (evidence 4.40)",
-    "[local-stt] callsign N444LJ [0,6): evidence 17.40 (name 1.00, ident 1.00), instructions 2.40 [SS]",
-    "[local-stt] === DecodeTranscript END: \"N444LJ SS\" (time=3.3193ms) ==="
-  ],
   "report": "2026-11-29/161630.607-1070"
 }

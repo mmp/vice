@@ -145,6 +145,8 @@ func testCandidates(reports []*report, labels map[string]label, cache *transcrip
 			untranscribed++
 			continue
 		}
+		// The tests are public; the reviewers' notes are not.
+		tf.Reason = ""
 		path, err := writeTest(labeledDir, tf)
 		if err != nil {
 			return nil, err

@@ -369,13 +369,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard Forty Three Fifty Nine traffic your following is twelve o'clock and five miles as airbus a two twenty inbound Norfolk\"",
-    "[local-stt] tokens: [brickyard forty three fifty nine traffic your following is twelve oclock and five miles as airbus a two twenty inbound norfolk]",
-    "[local-stt]   [5,14) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/15/UNK] (evidence 17.00)",
-    "[local-stt] callsign RPA4359 [0,5): evidence 15.75 (name 1.00, ident 1.00), instructions 15.00 [TRAFFIC/12/15/UNK]",
-    "[local-stt] === DecodeTranscript END: \"RPA4359 TRAFFIC/12/15/UNK\" (time=13.4867ms) ==="
-  ],
   "report": "2026-11-22/205818.571-2016"
 }

@@ -1139,14 +1139,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard 68 zero three, descend and maintain, actual disregard\"",
-    "[local-stt] tokens: [brickyard 68 zero three descend and maintain actual disregard]",
-    "[local-stt]   [4,7) \"descend|descending|descended [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 4.83)",
-    "[local-stt]   [8,9) \"disregard\" -\u003e [] (evidence 5.85)",
-    "[local-stt] callsign RPA6803 [0,4): evidence 13.85 (name 1.00, ident 1.00), instructions 8.68 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=7.268ms) ==="
-  ],
   "report": "2026-12-02/170737.467-10931"
 }

@@ -1001,13 +1001,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Aviro Four Seventy Six traffic set your nine o'clock two miles north eastbound is a T two ten at fifty five hundred\"",
-    "[local-stt] tokens: [aviro four seventy six traffic set your nine oclock two miles north eastbound is a t two ten at fifty five hundred]",
-    "[local-stt]   [4,22) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/9/2/5] (evidence 22.59)",
-    "[local-stt] callsign VXP476 [0,4): evidence 9.86 (name 0.77, ident 1.00), instructions 20.59 [TRAFFIC/9/2/5]",
-    "[local-stt] === DecodeTranscript END: \"VXP476 TRAFFIC/9/2/5\" (time=16.6735ms) ==="
-  ],
   "report": "2026-11-29/164034.784-1208"
 }

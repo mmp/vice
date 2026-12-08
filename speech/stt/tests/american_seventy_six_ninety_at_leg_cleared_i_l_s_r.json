@@ -663,13 +663,5 @@
       "TrackingController": "1R"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Seventy Six Ninety at Leg cleared ILS runway nine air approach\"",
-    "[local-stt] tokens: [american seventy six ninety at leg cleared ils runway nine air approach]",
-    "[local-stt]   [4,12) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [ALLEGG/CI9] (evidence 18.67)",
-    "[local-stt] callsign AAL7690 [0,4): evidence 15.45 (name 1.00, ident 1.00), instructions 16.67 [ALLEGG/CI9]",
-    "[local-stt] === DecodeTranscript END: \"AAL7690 ALLEGG/CI9\" (time=17.2304ms) ==="
-  ],
   "report": "2026-11-20/173656.292-247"
 }

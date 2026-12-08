@@ -533,18 +533,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"hapag lloyd descend at piles discretion maintain three thousand\"",
-    "[local-stt] tokens: [hapag lloyd descend at piles discretion maintain three thousand]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=522.5µs) ===",
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"hapag lloyd three fifty descend at pilot's discretion maintain three thousand\"",
-    "[local-stt] tokens: [hapag lloyd three fifty descend at pilots discretion maintain three thousand]",
-    "[local-stt]   [4,11) \"descend|descending|climb|climbing [at] [the] pilot's|pilots|pilot|your discretion [and] maintain {altitude_fl}\" -\u003e [D30/PD] (evidence 24.35)",
-    "[local-stt] callsign HPJ350 [0,4): evidence 5.54 (name 0.67, ident 1.00), instructions 22.35 [D30/PD]",
-    "[local-stt] === DecodeTranscript END: \"HPJ350 D30/PD\" (time=9.3503ms) ===",
-    "[local-stt] retry: first transcript \"hapag lloyd descend at piles discretion maintain three thousand\" -\u003e \"\" is inconclusive; second transcript \"hapag lloyd three fifty descend at pilot's discretion maintain three thousand\" -\u003e \"HPJ350 D30/PD\"; the second stands"
-  ],
   "report": "2026-12-07/075320.798-4166"
 }

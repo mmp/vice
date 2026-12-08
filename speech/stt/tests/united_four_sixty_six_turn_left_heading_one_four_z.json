@@ -370,15 +370,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united four sixty six turn left heading one four zero speed your discretion advise when you have the airport in sight\"",
-    "[local-stt] tokens: [united four sixty six turn left heading one four zero speed your discretion advise when you have the airport in sight]",
-    "[local-stt]   [4,10) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L140] (evidence 14.30)",
-    "[local-stt]   [10,13) \"speed [at] [your] discretion\" -\u003e [S] (evidence 10.20)",
-    "[local-stt]   [13,21) \"advise [when] [you] have [the] field|airport [in sight]\" -\u003e [AP] (evidence 15.90)",
-    "[local-stt] callsign UAL466 [0,4): evidence 12.90 (name 1.00, ident 1.00), instructions 34.40 [L140 S AP]",
-    "[local-stt] === DecodeTranscript END: \"UAL466 L140 S AP\" (time=22.4859ms) ==="
-  ],
   "report": "2026-12-04/042641.767-69"
 }

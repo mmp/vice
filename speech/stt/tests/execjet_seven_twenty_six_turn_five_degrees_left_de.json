@@ -1619,14 +1619,5 @@
       "TrackingController": "4Y"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"execjet seven twenty six turn five degrees left descend and maintain three thousand six hundred\"",
-    "[local-stt] tokens: [execjet seven twenty six turn five degrees left descend and maintain three thousand six hundred]",
-    "[local-stt]   [4,8) \"[turn] {degrees} degrees|degree [to] [the] left\" -\u003e [T5L] (evidence 11.05)",
-    "[local-stt]   [8,15) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D36] (evidence 22.10)",
-    "[local-stt] callsign EJA726 [0,4): evidence 14.70 (name 1.00, ident 1.00), instructions 29.15 [T5L D36]",
-    "[local-stt] === DecodeTranscript END: \"EJA726 T5L D36\" (time=30.5989ms) ==="
-  ],
   "report": "2026-12-05/151532.934-1920"
 }

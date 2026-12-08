@@ -287,13 +287,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two six two alpha tango traffic eleven o'clock and seven miles as a VFR descending at three thousand eight hundred type as unknown\"",
-    "[local-stt] tokens: [november two six two alpha tango traffic eleven oclock and seven miles as a vfr descending at three thousand eight hundred type as unknown]",
-    "[local-stt]   [6,21) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/17/38] (evidence 33.68)",
-    "[local-stt] callsign N262AT [0,6): evidence 15.80 (name 1.00, ident 1.00), instructions 31.68 [TRAFFIC/11/17/38]",
-    "[local-stt] === DecodeTranscript END: \"N262AT TRAFFIC/11/17/38\" (time=12.7845ms) ==="
-  ],
   "report": "2026-11-22/203231.081-1965"
 }

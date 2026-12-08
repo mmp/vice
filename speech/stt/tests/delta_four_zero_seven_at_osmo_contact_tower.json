@@ -105,13 +105,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta four zero seven at osmo contact tower\"",
-    "[local-stt] tokens: [delta four zero seven at osmo contact tower]",
-    "[local-stt]   [4,8) \"at {contact_fix} contact [{any_word}] tower [{frequency}]\" -\u003e [AOZMOE/TO] (evidence 9.95)",
-    "[local-stt] callsign DAL407 [0,4): evidence 10.55 (name 1.00, ident 1.00), instructions 7.95 [AOZMOE/TO]",
-    "[local-stt] === DecodeTranscript END: \"DAL407 AOZMOE/TO\" (time=5.1757ms) ==="
-  ],
   "report": "2026-12-04/041558.124-28"
 }

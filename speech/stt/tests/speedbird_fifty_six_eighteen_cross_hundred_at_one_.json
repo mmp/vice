@@ -321,15 +321,5 @@
       "TrackingController": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard 56 18 cross Hundo at one thousand eight hundred cleared direct Rolf at Rolf cleared r-nav runway three\"",
-    "[local-stt] tokens: [brickyard 56 18 cross hundo at one thousand eight hundred cleared direct rolf at rolf cleared r nav runway three]",
-    "[local-stt]   [3,10) \"cross {fix} {crossing}\" -\u003e [CHUNDO/A18] (evidence 17.30)",
-    "[local-stt]   [10,13) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DROLFF] (evidence 9.16)",
-    "[local-stt]   [13,20) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [AROLFF/CR3] (evidence 15.56)",
-    "[local-stt] callsign RPA5618 [0,3): evidence 13.05 (name 1.00, ident 1.00), instructions 36.02 [CHUNDO/A18 DROLFF AROLFF/CR3]",
-    "[local-stt] === DecodeTranscript END: \"RPA5618 CHUNDO/A18 DROLFF AROLFF/CR3\" (time=11.8298ms) ==="
-  ],
   "report": "2026-12-02/021958.547-8325"
 }

@@ -68,16 +68,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Six Seventeen Tampa departure radar contact climb maintain one two thousand stay altitude\"",
-    "[local-stt] tokens: [american six seventeen tampa departure radar contact climb maintain one two thousand stay altitude]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [5,7) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [7,12) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 13.40)",
-    "[local-stt]   [12,14) \"say altitude\" -\u003e [SA] (evidence 2.01)",
-    "[local-stt] callsign SWA617 [1,3): evidence 6.80 (name 0.00, ident 1.00), instructions 22.16 [C120 SA]",
-    "[local-stt] === DecodeTranscript END: \"SWA617 C120 SA\" (time=9.7645ms) ==="
-  ],
   "report": "2026-11-24/002240.314-3535"
 }

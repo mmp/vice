@@ -1429,14 +1429,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"SkyWest 52 96 cleared visual approach runway two eight center cross-mark turbulence falling heavy eighty three fifty\"",
-    "[local-stt] tokens: [skywest 52 96 cleared visual approach runway two eight center cross mark turbulence falling heavy eighty three fifty]",
-    "[local-stt]   [3,10) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA28C] (evidence 16.15)",
-    "[local-stt]   [13,18) \"follow|following [a|the] {aircraft_type}\" -\u003e [] (evidence 5.63)",
-    "[local-stt] callsign SKW5296 [0,3): evidence 12.50 (name 1.00, ident 1.00), instructions 18.78 [CVA28C]",
-    "[local-stt] === DecodeTranscript END: \"SKW5296 CVA28C\" (time=13.6593ms) ==="
-  ],
   "report": "2026-12-02/205809.601-11946"
 }

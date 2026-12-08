@@ -182,14 +182,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united nine heavy approach descend and maintain four thousand\"",
-    "[local-stt] tokens: [united nine heavy approach descend and maintain four thousand]",
-    "[local-stt]   [3,4) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [4,9) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
-    "[local-stt] callsign UAL9 [0,3): evidence 8.35 (name 1.00, ident 1.00), instructions 15.50 [D40]",
-    "[local-stt] === DecodeTranscript END: \"UAL9 D40\" (time=6.167ms) ==="
-  ],
   "report": "2026-12-04/041814.758-30"
 }

@@ -1187,17 +1187,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November Zero Uniform Yankee thirty miles from Conde cross Conde at or above two thousand seven hundred cleared R\u0026D runway two eight approach\"",
-    "[local-stt] tokens: [november zero uniform yankee thirty miles from conde cross conde at or above two thousand seven hundred cleared r d runway two eight approach]",
-    "[local-stt]   [8,17) \"cross {fix} {crossing}\" -\u003e [CKONDE/A27+] (evidence 22.35)",
-    "[local-stt]   [17,24) \"cleared [for] [the] {approach} [approach]\" -\u003e [CR28] (evidence 13.07)",
-    "[local-stt] callsign N40UY [0,4): evidence 14.16 (name 1.00, ident 0.85), instructions 31.42 [CKONDE/A27+ CR28]",
-    "[local-stt]   [8,17) \"cross {fix} {crossing}\" -\u003e [CKONDE/A27+] (evidence 22.35)",
-    "[local-stt]   [17,24) \"cleared [for] [the] {approach} [approach]\" -\u003e [CR28] (evidence 13.07)",
-    "[local-stt] callsign N40UY [0,3): evidence 9.65 (name 1.00, ident 0.60), instructions 31.42 [CKONDE/A27+ CR28]",
-    "[local-stt] === DecodeTranscript END: \"N40UY CKONDE/A27+ CR28\" (time=39.925ms) ==="
-  ],
   "report": "2026-11-21/015428.047-1529"
 }

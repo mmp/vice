@@ -950,13 +950,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta twenty one twenty one one seven zero north sorry radar contact tower\"",
-    "[local-stt] tokens: [delta twenty one twenty one one seven zero north sorry radar contact tower]",
-    "[local-stt]   [10,12) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt] callsign DAL2121 [0,5): evidence 13.50 (name 1.00, ident 1.00), instructions 6.75 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=12.0844ms) ==="
-  ],
   "report": "2026-11-30/080156.973-3918"
 }

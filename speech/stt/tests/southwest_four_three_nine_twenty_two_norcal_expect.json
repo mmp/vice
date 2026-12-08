@@ -314,13 +314,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest 49 Twenty Two Norcal expect ILS runway three zero, radius information quebecas current yelp\"",
-    "[local-stt] tokens: [southwest 49 twenty two norcal expect ils runway three zero radius information quebecas current yelp]",
-    "[local-stt]   [5,10) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI30] (evidence 15.60)",
-    "[local-stt] callsign SWA4922 [0,4): evidence 13.25 (name 1.00, ident 1.00), instructions 13.60 [EI30]",
-    "[local-stt] === DecodeTranscript END: \"SWA4922 EI30\" (time=11.7712ms) ==="
-  ],
   "report": "2026-11-21/162013.887-1793"
 }

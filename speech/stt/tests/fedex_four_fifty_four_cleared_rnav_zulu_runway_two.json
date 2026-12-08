@@ -771,14 +771,5 @@
       "ControllerFrequency": "5W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"fedex four fifty four cleared rnav zulu runway two seven approach reduce to minimum practical speed\"",
-    "[local-stt] tokens: [fedex four fifty four cleared rnav zulu runway two seven approach reduce to minimum practical speed]",
-    "[local-stt]   [4,11) \"cleared [for] [the] {approach} [approach]\" -\u003e [CRZ7] (evidence 20.80)",
-    "[local-stt]   [13,16) \"[maintain] slowest|minimum practical|possible|approach [speed]\" -\u003e [SMIN] (evidence 12.55)",
-    "[local-stt] callsign FDX454 [0,4): evidence 11.25 (name 1.00, ident 1.00), instructions 29.35 [CRZ7 SMIN]",
-    "[local-stt] === DecodeTranscript END: \"FDX454 CRZ7 SMIN\" (time=34.5653ms) ==="
-  ],
   "report": "2026-12-05/153447.434-1990"
 }

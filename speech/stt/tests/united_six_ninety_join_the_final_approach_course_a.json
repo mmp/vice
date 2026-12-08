@@ -2321,15 +2321,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Six Ninety join the final approach course  or at Archie join the final approach course after Archie descend and maintain six thousand\"",
-    "[local-stt] tokens: [united six ninety join the final approach course or at archie join the final approach course after archie descend and maintain six thousand]",
-    "[local-stt]   [3,8) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 12.10)",
-    "[local-stt]   [9,16) \"at {fix} intercept|join {final_course}\" -\u003e [AARCHI/I] (evidence 15.85)",
-    "[local-stt]   [16,23) \"after|at {fix} descend [and] maintain {altitude_fl}\" -\u003e [AARCHI/D60] (evidence 21.70)",
-    "[local-stt] callsign UAL690 [0,3): evidence 10.10 (name 1.00, ident 1.00), instructions 43.65 [I AARCHI/I AARCHI/D60]",
-    "[local-stt] === DecodeTranscript END: \"UAL690 I AARCHI/I AARCHI/D60\" (time=30.0484ms) ==="
-  ],
   "report": "2026-12-01/015639.203-5875"
 }

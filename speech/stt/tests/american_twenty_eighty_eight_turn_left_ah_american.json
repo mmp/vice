@@ -1942,23 +1942,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Twenty Eighty Eight turn left, actually American Twenty Eighty Six turn left on three three zero intercept the Localizer\"",
-    "[local-stt] tokens: [american twenty eighty eight turn left actually american twenty eighty six turn left on three three zero intercept the localizer]",
-    "[local-stt]   [4,11) \"[turn] [to] left [turn] {heading}\" -\u003e [L208] (evidence 9.14)",
-    "[local-stt]   [11,17) \"[turn] [to] left [turn] {heading}\" -\u003e [L130] (evidence 12.17)",
-    "[local-stt]   [17,20) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 12.10)",
-    "[local-stt] callsign AAL2086 [0,4): evidence 10.32 (name 1.00, ident 0.80), instructions 27.42 [L130 I]",
-    "[local-stt]   [4,11) \"[turn] [to] left [turn] {heading}\" -\u003e [L208] (evidence 9.14)",
-    "[local-stt]   [11,17) \"[turn] [to] left [turn] {heading}\" -\u003e [L130] (evidence 12.17)",
-    "[local-stt]   [17,20) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 12.10)",
-    "[local-stt] callsign AAL2086 [0,3): evidence 9.40 (name 1.00, ident 0.80), instructions 27.42 [L130 I]",
-    "[local-stt]   [4,11) \"[turn] [to] left [turn] {heading}\" -\u003e [L208] (evidence 9.14)",
-    "[local-stt]   [11,17) \"[turn] [to] left [turn] {heading}\" -\u003e [L130] (evidence 12.17)",
-    "[local-stt]   [17,20) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 12.10)",
-    "[local-stt] callsign AAL2086 [0,2): evidence 7.33 (name 1.00, ident 0.60), instructions 27.42 [L130 I]",
-    "[local-stt] === DecodeTranscript END: \"AAL2086 L130 I\" (time=29.9047ms) ==="
-  ],
   "report": "2026-11-24/002818.897-3625"
 }

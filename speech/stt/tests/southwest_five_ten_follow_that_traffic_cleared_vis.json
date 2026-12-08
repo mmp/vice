@@ -1875,14 +1875,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"us Five Ten follow by traffic cleared visual watch runway three zero caution wait turbulence\"",
-    "[local-stt] tokens: [us five ten follow by traffic cleared visual watch runway three zero caution wait turbulence]",
-    "[local-stt]   [6,12) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA30] (evidence 11.80)",
-    "[local-stt]   [12,15) \"caution wake turbulence\" -\u003e [CWT] (evidence 9.23)",
-    "[local-stt] callsign SWA510 [1,3): evidence 2.95 (name 0.00, ident 1.00), instructions 17.03 [CVA30 CWT]",
-    "[local-stt] === DecodeTranscript END: \"SWA510 CVA30 CWT\" (time=15.2158ms) ==="
-  ],
   "report": "2026-11-23/212533.953-2515"
 }

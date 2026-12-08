@@ -533,13 +533,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"copy two twenty eight you up\"",
-    "[local-stt] tokens: [copy two twenty eight you up]",
-    "[local-stt]   [4,6) \"[are] you up|there\" -\u003e [UP] (evidence 2.35)",
-    "[local-stt] callsign CMP228 [0,4): evidence 7.79 (name 0.94, ident 1.00), instructions 0.35 [UP]",
-    "[local-stt] === DecodeTranscript END: \"CMP228 UP\" (time=2.0797ms) ==="
-  ],
   "report": "2026-12-07/081445.618-4207"
 }

@@ -967,16 +967,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Five Eight Six two miles from Fadi turn left heading   creature turn right heading one six zero maintain three thousand established on localizer cleared ILS runway one nine right approach\"",
-    "[local-stt] tokens: [five eight six two miles from fadi turn left heading creature turn right heading one six zero maintain three thousand established on localizer cleared ils runway one nine right approach]",
-    "[local-stt]   [7,10) \"[turn] [to] left [turn] heading\" -\u003e [SAYAGAIN/HEADING] (evidence 3.93)",
-    "[local-stt]   [11,17) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R160] (evidence 14.30)",
-    "[local-stt]   [17,23) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 16.91)",
-    "[local-stt]   [23,30) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI9R] (evidence 19.50)",
-    "[local-stt] callsign SWA586 [0,3): evidence 6.00 (name 0.00, ident 1.00), instructions 47.63 [R160 A30 CI9R]",
-    "[local-stt] === DecodeTranscript END: \"SWA586 R160 A30 CI9R\" (time=26.9361ms) ==="
-  ],
   "report": "2026-11-21/015240.949-1517"
 }

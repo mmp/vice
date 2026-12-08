@@ -1722,15 +1722,5 @@
       "ControllerFrequency": "3Y"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November one zero one victor NorCal go ahead.\"",
-    "[local-stt] tokens: [november one zero one victor norcal go ahead]",
-    "[local-stt]   [6,8) \"go ahead\" -\u003e [GA] (evidence 3.10)",
-    "[local-stt] callsign N1V [0,5): evidence 9.60 (name 1.00, ident 0.45), instructions 1.10 [GA]",
-    "[local-stt]   [6,8) \"go ahead\" -\u003e [GA] (evidence 3.10)",
-    "[local-stt] callsign N1V [0,3): evidence 8.08 (name 1.00, ident 0.67), instructions 1.10 [GA]",
-    "[local-stt] === DecodeTranscript END: \"N1V GA\" (time=9.5369ms) ==="
-  ],
   "report": "2026-11-30/024919.640-2916"
 }

@@ -591,15 +591,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Three Forty Nine maintain present speed\"",
-    "[local-stt] tokens: [american three forty nine maintain present speed]",
-    "[local-stt]   [4,7) \"[maintain] present speed\" -\u003e [SPRES] (evidence 11.05)",
-    "[local-stt] callsign AAL394 [0,4): evidence 10.68 (name 1.00, ident 0.75), instructions 9.05 [SPRES]",
-    "[local-stt]   [4,7) \"[maintain] present speed\" -\u003e [SPRES] (evidence 11.05)",
-    "[local-stt] callsign AAL394 [0,3): evidence 8.70 (name 1.00, ident 0.67), instructions 9.05 [SPRES]",
-    "[local-stt] === DecodeTranscript END: \"AAL394 SPRES\" (time=8.9224ms) ==="
-  ],
   "report": "2026-11-30/172953.179-4783"
 }

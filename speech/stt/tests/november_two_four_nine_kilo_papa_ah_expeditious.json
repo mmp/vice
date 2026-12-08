@@ -1905,13 +1905,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two four niner kilo pahpah at\"",
-    "[local-stt] tokens: [november two four niner kilo pahpah at]",
-    "[local-stt] callsign N349KP [0,6): evidence 13.94 (name 1.00, ident 0.83), instructions 0.00 []",
-    "[local-stt] callsign N349KP [0,5): evidence 11.08 (name 1.00, ident 0.67), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"N349KP AGAIN\" (time=3.1662ms) ==="
-  ],
   "report": "2026-11-24/020226.393-3883"
 }

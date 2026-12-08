@@ -194,14 +194,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 76 60 Oakland Center descend and maintain flight level two four zero\"",
-    "[local-stt] tokens: [american 76 60 oakland center descend and maintain flight level two four zero]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt]   [5,13) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
-    "[local-stt] callsign AAL7660 [0,3): evidence 16.50 (name 1.00, ident 1.00), instructions 21.90 [D240]",
-    "[local-stt] === DecodeTranscript END: \"AAL7660 D240\" (time=10.7026ms) ==="
-  ],
   "report": "2026-11-20/220821.739-872"
 }

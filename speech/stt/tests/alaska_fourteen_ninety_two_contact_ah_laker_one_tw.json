@@ -427,13 +427,5 @@
       "ControllerFrequency": "5W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"alaska fourteen ninety two contact ah laker one two eight point six five\"",
-    "[local-stt] tokens: [alaska fourteen ninety two contact ah laker one two eight point six five]",
-    "[local-stt]   [4,13) \"contact {facility_frequency}\" -\u003e [FC] (evidence 13.50)",
-    "[local-stt] callsign ASA1492 [0,4): evidence 11.95 (name 1.00, ident 1.00), instructions 11.50 [FC]",
-    "[local-stt] === DecodeTranscript END: \"ASA1492 FC\" (time=12.6447ms) ==="
-  ],
   "report": "2026-12-04/150225.022-566"
 }

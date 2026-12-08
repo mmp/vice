@@ -374,14 +374,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Career Track five 20 six miles from Be Jack cross Be Jack at two thousand at Be Jack cleared straight in r-nav runway three three left approach\"",
-    "[local-stt] tokens: [career track five 20 six miles from be jack cross be jack at two thousand at be jack cleared straight in r nav runway three three left approach]",
-    "[local-stt]   [9,15) \"cross {fix} {crossing}\" -\u003e [CBJACK/A20] (evidence 12.15)",
-    "[local-stt]   [15,28) \"at {fix} [cleared] [clear] straight [in] [for] [the] {approach} [approach]\" -\u003e [ABJACK/CSIR3L] (evidence 29.05)",
-    "[local-stt] callsign CXK520 [0,4): evidence 11.80 (name 1.00, ident 1.00), instructions 37.20 [CBJACK/A20 ABJACK/CSIR3L]",
-    "[local-stt] === DecodeTranscript END: \"CXK520 CBJACK/A20 ABJACK/CSIR3L\" (time=19.6843ms) ==="
-  ],
   "report": "2026-11-29/202201.375-1829"
 }

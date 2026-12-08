@@ -1225,14 +1225,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Twenty Four Zero One Tampa Approach expect the ILS runway one nine right approach\"",
-    "[local-stt] tokens: [twenty four zero one tampa approach expect the ils runway one nine right approach]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [6,14) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI9R] (evidence 20.85)",
-    "[local-stt] callsign SWA2401 [0,4): evidence 10.00 (name 0.00, ident 1.00), instructions 20.95 [EI9R]",
-    "[local-stt] === DecodeTranscript END: \"SWA2401 EI9R\" (time=6.6337ms) ==="
-  ],
   "report": "2026-11-21/015338.037-1522"
 }

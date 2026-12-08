@@ -1,12 +1,12 @@
 {
-  "time": "2026-11-29T04:15:23.914271898Z",
+  "time": "2026-11-29T04:15:33.331389087Z",
   "level": "INFO",
   "msg": "STT command",
   "session_id": "KLQDINR2GQT74KQM6JVLACQ7FU",
-  "transcript": "november four zero zero papa mike cross the six at five thousand cleared rnav one seven approach",
-  "retry_transcript": "november four zero zero papa mike cross the sixty at five thousand cleared rnav one seven approach",
-  "whisper_duration_ms": 299.788,
-  "audio_duration_ms": 5320,
+  "transcript": "november four zero zero papa mike cross a sixy at five thousand cleared rnav one seven approach",
+  "retry_transcript": "november four zero zero papa mike cross a sixy at five thousand cleared rnav one seven approach",
+  "whisper_duration_ms": 339.782,
+  "audio_duration_ms": 6344,
   "processor": "GPU: NVIDIA GeForce RTX 5060 Ti (16050MB)",
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "N400PM",
@@ -80,9 +80,9 @@
         "ESCON",
         "KCRQ"
       ],
-      "Altitude": 10734,
+      "Altitude": 10525,
       "Heading": 230,
-      "Speed": 310,
+      "Speed": 300,
       "State": "arrival",
       "ControllerFrequency": "5M",
       "TrackingController": "5M"
@@ -167,10 +167,10 @@
           "Location": "N039.51.41.989,W104.40.23.391"
         }
       ],
-      "Position": "N032.44.19.378,W117.12.39.484",
-      "Altitude": 1550,
+      "Position": "N032.44.27.137,W117.13.11.729",
+      "Altitude": 2055,
       "Heading": 274,
-      "Speed": 177,
+      "Speed": 194,
       "State": "departure",
       "ControllerFrequency": "5Z",
       "TrackingController": "5Z"
@@ -247,9 +247,9 @@
         "LYNDI",
         "KSAN"
       ],
-      "Altitude": 12190,
+      "Altitude": 11928,
       "Heading": 255,
-      "Speed": 284,
+      "Speed": 283,
       "State": "arrival",
       "ControllerFrequency": "5E",
       "TrackingController": "5E"
@@ -367,7 +367,7 @@
           }
         ]
       ],
-      "Position": "N032.42.30.819,W116.51.40.836",
+      "Position": "N032.42.00.909,W116.51.19.632",
       "Altitude": 5000,
       "Heading": 140,
       "Speed": 231,
@@ -474,10 +474,10 @@
           "Location": "N032.44.00.824,W117.11.22.800"
         }
       ],
-      "Position": "N033.05.57.756,W117.27.07.432",
-      "Altitude": 14514,
+      "Position": "N033.05.12.464,W117.26.29.776",
+      "Altitude": 14194,
       "Heading": 137,
-      "Speed": 367,
+      "Speed": 366,
       "State": "arrival",
       "ControllerFrequency": "5N",
       "TrackingController": "5N"
@@ -589,7 +589,7 @@
           }
         ]
       ],
-      "Position": "N032.46.24.237,W117.07.12.751",
+      "Position": "N032.46.21.381,W117.06.56.079",
       "Altitude": 6000,
       "Heading": 90,
       "Speed": 284,
@@ -671,9 +671,9 @@
         "LYNDI",
         "KSAN"
       ],
-      "Altitude": 13717,
+      "Altitude": 13489,
       "Heading": 214,
-      "Speed": 301,
+      "Speed": 308,
       "State": "arrival",
       "ControllerFrequency": "5E",
       "TrackingController": "5E"
@@ -773,8 +773,8 @@
           }
         ]
       ],
-      "Position": "N032.45.56.867,W116.51.06.751",
-      "Altitude": 4715,
+      "Position": "N032.45.37.339,W116.51.20.676",
+      "Altitude": 4658,
       "Heading": 202,
       "Speed": 151,
       "State": "arrival",
@@ -881,8 +881,8 @@
           }
         ]
       ],
-      "Position": "N032.45.56.867,W116.51.06.751",
-      "Altitude": 4715,
+      "Position": "N032.45.37.339,W116.51.20.676",
+      "Altitude": 4658,
       "Heading": 202,
       "Speed": 151,
       "State": "arrival",
@@ -1022,9 +1022,9 @@
           "Location": "N034.25.34.295,W119.50.29.370"
         }
       ],
-      "Position": "N032.52.46.438,W117.01.05.011",
+      "Position": "N032.53.04.181,W117.01.15.448",
       "HeadingLeg": true,
-      "Altitude": 2514,
+      "Altitude": 2675,
       "Heading": 320,
       "Speed": 131,
       "State": "departure",
@@ -1166,7 +1166,7 @@
           }
         ]
       ],
-      "Position": "N033.10.08.354,W116.59.08.364",
+      "Position": "N033.09.50.776,W116.59.29.073",
       "Altitude": 6000,
       "Heading": 216,
       "Speed": 147,
@@ -1275,9 +1275,9 @@
           "Location": "N034.25.34.295,W119.50.29.370"
         }
       ],
-      "Position": "N032.52.46.438,W117.01.05.011",
+      "Position": "N032.53.04.181,W117.01.15.448",
       "HeadingLeg": true,
-      "Altitude": 2514,
+      "Altitude": 2675,
       "Heading": 320,
       "Speed": 131,
       "State": "departure",
@@ -1379,8 +1379,8 @@
           }
         ]
       ],
-      "Position": "N032.45.56.867,W116.51.06.751",
-      "Altitude": 4715,
+      "Position": "N032.45.37.339,W116.51.20.676",
+      "Altitude": 4658,
       "Heading": 202,
       "Speed": 151,
       "State": "arrival",
@@ -1471,8 +1471,8 @@
           "Location": "N032.48.56.590,W117.08.22.404"
         }
       ],
-      "Position": "N033.13.37.300,W116.26.19.641",
-      "Altitude": 10740,
+      "Position": "N033.13.23.787,W116.26.42.740",
+      "Altitude": 10660,
       "Heading": 229,
       "Speed": 156,
       "State": "arrival",
@@ -1576,9 +1576,9 @@
           "Location": "N034.25.34.295,W119.50.29.370"
         }
       ],
-      "Position": "N032.52.46.438,W117.01.05.011",
+      "Position": "N032.53.04.181,W117.01.15.448",
       "HeadingLeg": true,
-      "Altitude": 2514,
+      "Altitude": 2675,
       "Heading": 320,
       "Speed": 131,
       "State": "departure",
@@ -1672,7 +1672,7 @@
           }
         ]
       ],
-      "Position": "N033.10.08.354,W116.59.08.364",
+      "Position": "N033.09.50.776,W116.59.29.073",
       "Altitude": 6000,
       "Heading": 216,
       "Speed": 147,
@@ -1769,8 +1769,8 @@
           "Location": "N032.48.56.590,W117.08.22.404"
         }
       ],
-      "Position": "N033.13.37.300,W116.26.19.641",
-      "Altitude": 10740,
+      "Position": "N033.13.23.787,W116.26.42.740",
+      "Altitude": 10660,
       "Heading": 229,
       "Speed": 156,
       "State": "arrival",
@@ -1868,7 +1868,7 @@
           }
         ]
       ],
-      "Position": "N033.10.08.354,W116.59.08.364",
+      "Position": "N033.09.50.776,W116.59.29.073",
       "Altitude": 6000,
       "Heading": 216,
       "Speed": 147,
@@ -1965,8 +1965,8 @@
           "Location": "N032.48.56.590,W117.08.22.404"
         }
       ],
-      "Position": "N033.13.37.300,W116.26.19.641",
-      "Altitude": 10740,
+      "Position": "N033.13.23.787,W116.26.42.740",
+      "Altitude": 10660,
       "Heading": 229,
       "Speed": 156,
       "State": "arrival",
@@ -1979,14 +1979,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november four zero zero pahpah mike cross the sixty at five thousand cleared our nav one seven approach\"",
-    "[local-stt] tokens: [november four zero zero pahpah mike cross the sixty at five thousand cleared our nav one seven approach]",
-    "[local-stt]   [9,12) \"at {thousands}\" -\u003e [] (evidence 6.90)",
-    "[local-stt]   [12,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CR17] (evidence 14.26)",
-    "[local-stt] callsign N400PM [0,6): evidence 16.09 (name 1.00, ident 1.00), instructions 18.16 [CR17]",
-    "[local-stt] === DecodeTranscript END: \"N400PM CR17\" (time=14.863ms) ==="
-  ],
-  "report": "2026-11-29/041523.914-500"
+  "report": "2026-11-29/041533.331-501"
 }

@@ -1215,16 +1215,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Twenty Eight Forty Two Orlando Approach descend via Atlanta Four arrival landing north the Orlando altimeter three zero one three expect ILS three five route approach\"",
-    "[local-stt] tokens: [delta twenty eight forty two orlando approach descend via atlanta four arrival landing north the orlando altimeter three zero one three expect ils three five route approach]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,12) \"descend|descending via [the] {star} [arrival] [{except}]\" -\u003e [DVS] (evidence 10.00)",
-    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 13.65)",
-    "[local-stt]   [21,27) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5R] (evidence 16.55)",
-    "[local-stt] callsign DAL2842 [0,5): evidence 11.85 (name 1.00, ident 1.00), instructions 37.30 [DVS EI5R]",
-    "[local-stt] === DecodeTranscript END: \"DAL2842 DVS EI5R\" (time=14.0706ms) ==="
-  ],
   "report": "2026-11-20/185911.407-304"
 }

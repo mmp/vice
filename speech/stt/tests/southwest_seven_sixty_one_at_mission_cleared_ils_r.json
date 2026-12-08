@@ -1183,14 +1183,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"South of seven sixty one at Myshion cleared ILS runway three zero approach maintain one eight zero knots or grater until Mito\"",
-    "[local-stt] tokens: [south of seven sixty one at myshion cleared ils runway three zero approach maintain one eight zero knots or grater until mito]",
-    "[local-stt]   [5,13) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [AMYSHN/CI30] (evidence 21.32)",
-    "[local-stt]   [13,22) \"maintain [speed] {speed_steps}\" -\u003e [S180+/UMITOE] (evidence 21.75)",
-    "[local-stt] callsign SWA761 [0,5): evidence 9.32 (name 0.70, ident 1.00), instructions 39.07 [AMYSHN/CI30 S180+/UMITOE]",
-    "[local-stt] === DecodeTranscript END: \"SWA761 AMYSHN/CI30 S180+/UMITOE\" (time=21.1736ms) ==="
-  ],
   "report": "2026-11-23/210829.700-2443"
 }

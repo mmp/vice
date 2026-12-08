@@ -465,14 +465,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"push fifty three twenty three potomac approach hello\"",
-    "[local-stt] tokens: [push fifty three twenty three potomac approach hello]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,8) \"hello|hey|hi|howdy\" -\u003e [] (evidence 1.95)",
-    "[local-stt] callsign JIA5323 [1,5): evidence 9.85 (name 0.00, ident 1.00), instructions 3.05 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=3.6973ms) ==="
-  ],
   "report": "2026-12-06/012719.571-2456"
 }

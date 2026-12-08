@@ -570,13 +570,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"We have two thirty three climb maintain one zero ten thousand\"",
-    "[local-stt] tokens: [we have two thirty three climb maintain one zero ten thousand]",
-    "[local-stt]   [5,11) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C100] (evidence 16.25)",
-    "[local-stt] callsign VXP233 [2,5): evidence 4.15 (name 0.00, ident 1.00), instructions 14.25 [C100]",
-    "[local-stt] === DecodeTranscript END: \"VXP233 C100\" (time=4.7743ms) ==="
-  ],
   "report": "2026-11-29/001452.031-142"
 }

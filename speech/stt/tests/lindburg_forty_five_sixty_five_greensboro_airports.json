@@ -290,13 +290,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Lindbergh Forty Five Sixty Five Greensboro Airports to your eleven o'clock and one five miles reporting sight\"",
-    "[local-stt] tokens: [lindbergh forty five sixty five greensboro airports to your eleven oclock and one five miles reporting sight]",
-    "[local-stt]   [6,17) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/11/15] (evidence 20.63)",
-    "[local-stt] callsign GJS4565 [0,5): evidence 16.45 (name 1.00, ident 1.00), instructions 18.63 [AP/11/15]",
-    "[local-stt] === DecodeTranscript END: \"GJS4565 AP/11/15\" (time=17.9297ms) ==="
-  ],
   "report": "2026-11-29/161948.206-1096"
 }

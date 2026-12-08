@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "LXJ84",
   "command": "DHVQ",
-  "reason": "nato spelling of VOR",
   "stt_aircraft": {
     "Delta 38": {
       "Callsign": "DAL38",
@@ -405,13 +404,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Flexjet eighty four direct hotel victor good back\"",
-    "[local-stt] tokens: [flexjet eighty four direct hotel victor good back]",
-    "[local-stt]   [3,5) \"direct|proceed [direct] [to] {unknown_word}\" -\u003e [SAYAGAIN/FIX] (evidence 2.48)",
-    "[local-stt] callsign LXJ84 [0,3): evidence 9.20 (name 1.00, ident 1.00), instructions 1.48 [SAYAGAIN/FIX]",
-    "[local-stt] === DecodeTranscript END: \"LXJ84 SAYAGAIN/FIX\" (time=4.9667ms) ==="
-  ],
   "report": "2026-12-02/191653.956-11485"
 }

@@ -1140,14 +1140,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"whiskey fifty two forty four maintain one seven zero knots until jfy at jfy contact tower\"",
-    "[local-stt] tokens: [whiskey fifty two forty four maintain one seven zero knots until jfy at jfy contact tower]",
-    "[local-stt]   [5,12) \"maintain [speed] {speed_steps}\" -\u003e [S170/UJIFFY] (evidence 18.24)",
-    "[local-stt]   [12,16) \"at {contact_fix} contact [{any_word}] tower [{frequency}]\" -\u003e [AJIFFY/TO] (evidence 9.09)",
-    "[local-stt] callsign JIA5244 [1,5): evidence 8.60 (name 0.00, ident 1.00), instructions 23.32 [S170/UJIFFY AJIFFY/TO]",
-    "[local-stt] === DecodeTranscript END: \"JIA5244 S170/UJIFFY AJIFFY/TO\" (time=10.9456ms) ==="
-  ],
   "report": "2026-12-04/195045.760-746"
 }

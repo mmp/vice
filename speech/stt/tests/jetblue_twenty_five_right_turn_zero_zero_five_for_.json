@@ -700,13 +700,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"jetblue twenty five right turn zero zero five for spacing\"",
-    "[local-stt] tokens: [jetblue twenty five right turn zero zero five for spacing]",
-    "[local-stt]   [3,9) \"[turn] [to] right [turn] {heading}\" -\u003e [R005] (evidence 12.18)",
-    "[local-stt] callsign JBU25 [0,3): evidence 9.55 (name 1.00, ident 1.00), instructions 10.18 [R005]",
-    "[local-stt] === DecodeTranscript END: \"JBU25 R005\" (time=8.3733ms) ==="
-  ],
   "report": "2026-12-06/220036.437-3761"
 }

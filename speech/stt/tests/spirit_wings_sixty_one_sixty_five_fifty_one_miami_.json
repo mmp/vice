@@ -453,22 +453,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Spirit Wings Sixty One, Sixty Five Fifty One Miami Approach expect the ILS runway one two approach\"",
-    "[local-stt] tokens: [spirit wings sixty one sixty five fifty one miami approach expect the ils runway one two approach]",
-    "[local-stt]   [9,10) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [10,17) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI12] (evidence 19.05)",
-    "[local-stt] callsign NKS6551 [0,8): evidence 16.55 (name 1.00, ident 0.60), instructions 19.15 [EI12]",
-    "[local-stt]   [9,10) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [10,17) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI12] (evidence 19.05)",
-    "[local-stt] callsign NKS6551 [0,7): evidence 15.04 (name 1.00, ident 0.57), instructions 19.15 [EI12]",
-    "[local-stt]   [8,10) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [10,17) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI12] (evidence 19.05)",
-    "[local-stt] callsign NKS6551 [0,4): evidence 9.95 (name 1.00, ident 0.60), instructions 19.15 [EI12]",
-    "[local-stt]   [10,17) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI12] (evidence 19.05)",
-    "[local-stt] callsign NKS6551 [0,1): evidence 2.39 (name 0.90, ident 0.00), instructions 17.05 [EI12]",
-    "[local-stt] === DecodeTranscript END: \"NKS6551 EI12\" (time=34.6574ms) ==="
-  ],
   "report": "2026-11-20/173457.211-243"
 }

@@ -159,17 +159,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Eight Thirty Two traffic eleven o'clock in five miles seven three seven at three thousand seven hundred opposite direction\"",
-    "[local-stt] tokens: [american eight thirty two traffic eleven oclock in five miles seven three seven at three thousand seven hundred opposite direction]",
-    "[local-stt]   [4,18) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/5/37] (evidence 38.20)",
-    "[local-stt]   [19,20) \"correction\" -\u003e [] (evidence 2.05)",
-    "[local-stt] callsign AAL1832 [0,4): evidence 9.66 (name 1.00, ident 0.85), instructions 37.25 [TRAFFIC/11/5/37]",
-    "[local-stt]   [4,18) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/5/37] (evidence 38.20)",
-    "[local-stt]   [19,20) \"correction\" -\u003e [] (evidence 2.05)",
-    "[local-stt] callsign AAL1832 [0,3): evidence 7.66 (name 1.00, ident 0.60), instructions 37.25 [TRAFFIC/11/5/37]",
-    "[local-stt] === DecodeTranscript END: \"AAL1832 TRAFFIC/11/5/37\" (time=22.4177ms) ==="
-  ],
   "report": "2026-11-23/235600.940-3200"
 }

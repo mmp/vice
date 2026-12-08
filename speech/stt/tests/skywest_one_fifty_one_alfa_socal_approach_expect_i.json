@@ -329,14 +329,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Skywest one 51 alpha SoCal approach expect to Alice runway two four right approach\"",
-    "[local-stt] tokens: [skywest one 51 alpha socal approach expect to alice runway two four right approach]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [6,14) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI4R] (evidence 17.65)",
-    "[local-stt] callsign SKW151A [0,4): evidence 12.45 (name 1.00, ident 1.00), instructions 17.75 [EI4R]",
-    "[local-stt] === DecodeTranscript END: \"SKW151A EI4R\" (time=7.6224ms) ==="
-  ],
   "report": "2026-11-20/160431.125-118"
 }

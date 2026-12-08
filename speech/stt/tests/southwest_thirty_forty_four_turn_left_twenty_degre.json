@@ -595,13 +595,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Thirty Forty Four turn left twenty degrees\"",
-    "[local-stt] tokens: [delta thirty forty four turn left twenty degrees]",
-    "[local-stt]   [4,8) \"[turn] left {degrees} degrees|degree\" -\u003e [T20L] (evidence 12.55)",
-    "[local-stt] callsign SWA3044 [1,4): evidence 7.20 (name 0.00, ident 1.00), instructions 10.55 [T20L]",
-    "[local-stt] === DecodeTranscript END: \"SWA3044 T20L\" (time=3.7024ms) ==="
-  ],
   "report": "2026-11-23/064310.006-2203"
 }

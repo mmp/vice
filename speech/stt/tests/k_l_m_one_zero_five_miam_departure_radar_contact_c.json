@@ -2108,15 +2108,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Cayman one zero five Miami departure radar contact Clem and maintain seven thousand\"",
-    "[local-stt] tokens: [cayman one zero five miami departure radar contact clem and maintain seven thousand]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [6,8) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [8,13) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C70] (evidence 14.60)",
-    "[local-stt] callsign CAY105 [0,4): evidence 9.80 (name 1.00, ident 1.00), instructions 23.35 [C70]",
-    "[local-stt] === DecodeTranscript END: \"CAY105 C70\" (time=6.2407ms) ==="
-  ],
   "report": "2026-11-24/171306.036-4156"
 }

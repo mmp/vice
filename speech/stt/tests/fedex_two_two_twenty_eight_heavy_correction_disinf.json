@@ -784,15 +784,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex 32 28 heavy correction a disinformation romeo is current the ocala interpreter two nine nine nine expect dialist right away three zero approach\"",
-    "[local-stt] tokens: [fedex 32 28 heavy correction a disinformation romeo is current the ocala interpreter two nine nine nine expect dialist right away three zero approach]",
-    "[local-stt]   [4,5) \"correction\" -\u003e [] (evidence 4.90)",
-    "[local-stt]   [7,10) \"{letter} [is] [now] current\" -\u003e [ATIS/R] (evidence 8.90)",
-    "[local-stt]   [17,24) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI30] (evidence 13.84)",
-    "[local-stt] callsign FDX3228 [0,4): evidence 11.65 (name 1.00, ident 1.00), instructions 22.64 [ATIS/R EI30]",
-    "[local-stt] === DecodeTranscript END: \"FDX3228 ATIS/R EI30\" (time=25.4341ms) ==="
-  ],
   "report": "2026-11-21/162430.156-1803"
 }

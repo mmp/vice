@@ -359,11 +359,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Attention all aircraft boys information india now currently altimeter two niner niner zero\"",
-    "[local-stt] tokens: [attention all aircraft boys information india now currently altimeter two niner niner zero]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=501.9µs) ==="
-  ],
   "report": "2026-11-24/001654.390-3422"
 }

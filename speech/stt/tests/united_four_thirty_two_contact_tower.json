@@ -378,13 +378,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united four thirty two contact tower\"",
-    "[local-stt] tokens: [united four thirty two contact tower]",
-    "[local-stt]   [4,6) \"contact tower [{frequency}]\" -\u003e [TO] (evidence 6.75)",
-    "[local-stt] callsign UAL432 [0,4): evidence 10.25 (name 1.00, ident 1.00), instructions 4.75 [TO]",
-    "[local-stt] === DecodeTranscript END: \"UAL432 TO\" (time=1.5616ms) ==="
-  ],
   "report": "2026-12-04/092127.840-471"
 }

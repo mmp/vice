@@ -439,13 +439,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard Forty Three Fifty Nine advising you of the Norfolk International Airport in sight at your ten o'clock and one seven miles\"",
-    "[local-stt] tokens: [brickyard forty three fifty nine advising you of the norfolk international airport in sight at your ten oclock and one seven miles]",
-    "[local-stt]   [11,22) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/10/17] (evidence 15.03)",
-    "[local-stt] callsign RPA4359 [0,5): evidence 15.75 (name 1.00, ident 1.00), instructions 13.03 [AP/10/17]",
-    "[local-stt] === DecodeTranscript END: \"RPA4359 AP/10/17\" (time=12.8366ms) ==="
-  ],
   "report": "2026-11-22/205629.883-2011"
 }

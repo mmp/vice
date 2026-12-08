@@ -312,14 +312,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard 33 zero one expect ILS runway two two left depart Three heading zero niner zero\"",
-    "[local-stt] tokens: [brickyard 33 zero one expect ils runway two two left depart three heading zero niner zero]",
-    "[local-stt]   [4,10) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI2L] (evidence 15.90)",
-    "[local-stt]   [12,16) \"heading {heading}\" -\u003e [H090] (evidence 11.10)",
-    "[local-stt] callsign RPA3301 [0,4): evidence 13.75 (name 1.00, ident 1.00), instructions 23.00 [EI2L H090]",
-    "[local-stt] === DecodeTranscript END: \"RPA3301 EI2L H090\" (time=7.8678ms) ==="
-  ],
   "report": "2026-11-30/035714.225-3263"
 }

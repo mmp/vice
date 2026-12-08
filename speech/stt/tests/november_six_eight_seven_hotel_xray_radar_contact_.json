@@ -2645,15 +2645,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November Six Eight Seven Hotel X-ray route of contact expect ILS runway two four approach proceed direct vehicle\"",
-    "[local-stt] tokens: [november six eight seven hotel x ray route of contact expect ils runway two four approach proceed direct vehicle]",
-    "[local-stt]   [7,10) \"radar contact\" -\u003e [] (evidence 5.79)",
-    "[local-stt]   [10,11) \"expect [vectors] [for] [to] [the]\" -\u003e [SAYAGAIN/APPROACH] (evidence 2.35)",
-    "[local-stt]   [16,19) \"direct|proceed [direct] [to] {unknown_word}\" -\u003e [SAYAGAIN/FIX] (evidence 4.68)",
-    "[local-stt] callsign N687HX [0,7): evidence 17.65 (name 1.00, ident 1.00), instructions 9.82 [SAYAGAIN/APPROACH SAYAGAIN/FIX]",
-    "[local-stt] === DecodeTranscript END: \"N687HX SAYAGAIN/APPROACH SAYAGAIN/FIX\" (time=18.5155ms) ==="
-  ],
   "report": "2026-11-30/004944.237-2426"
 }

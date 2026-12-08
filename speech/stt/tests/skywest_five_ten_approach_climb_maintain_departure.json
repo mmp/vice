@@ -736,15 +736,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Five Ten Tampa Approach climb a teen  Tampa Tower departure climb a teen one two thousand\"",
-    "[local-stt] tokens: [southwest five ten tampa approach climb a teen tampa tower departure climb a teen one two thousand]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,11) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.90)",
-    "[local-stt]   [11,17) \"climb|climbing|climbed [and] [to] {altitude_fl}\" -\u003e [C120] (evidence 8.97)",
-    "[local-stt] callsign SKW5510 [0,3): evidence 3.64 (name 0.66, ident 0.85), instructions 11.98 [C120]",
-    "[local-stt] === DecodeTranscript END: \"SKW5510 C120\" (time=14.213ms) ==="
-  ],
   "report": "2026-11-21/015112.810-1508"
 }

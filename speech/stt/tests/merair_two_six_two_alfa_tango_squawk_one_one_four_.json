@@ -122,13 +122,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november two six two alpha tango squawk one one four six sight in\"",
-    "[local-stt] tokens: [november two six two alpha tango squawk one one four six sight in]",
-    "[local-stt]   [6,11) \"squawk [code] {squawk}\" -\u003e [SQ1146] (evidence 11.75)",
-    "[local-stt] callsign N262AT [0,6): evidence 15.80 (name 1.00, ident 1.00), instructions 9.75 [SQ1146]",
-    "[local-stt] === DecodeTranscript END: \"N262AT SQ1146\" (time=4.0005ms) ==="
-  ],
   "report": "2026-11-22/202732.412-1951"
 }

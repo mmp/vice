@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "N106CK",
   "command": "L310 I",
-  "reason": "could also be the (proposed) IR29 syntax, but here R29 has already been assigned,",
   "stt_aircraft": {
     "Endeavor 54 35": {
       "Callsign": "EDV5435",
@@ -375,14 +374,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Remember one zero six charlie kilo turn left heading three one zero intercept r-nav runway two niner approach\"",
-    "[local-stt] tokens: [remember one zero six charlie kilo turn left heading three one zero intercept r nav runway two niner approach]",
-    "[local-stt]   [6,13) \"[turn] [to] left [heading] {heading} {to_join}\" -\u003e [L310/J] (evidence 16.42)",
-    "[local-stt]   [13,19) \"{named_approach} [approach]\" -\u003e [CR29] (evidence 4.23)",
-    "[local-stt] callsign N106CK [0,6): evidence 13.35 (name 0.64, ident 1.00), instructions 16.65 [L310/J CR29]",
-    "[local-stt] === DecodeTranscript END: \"N106CK L310/J CR29\" (time=10.4771ms) ==="
-  ],
   "report": "2026-11-29/203401.887-1949"
 }

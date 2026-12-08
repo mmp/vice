@@ -168,14 +168,5 @@
       "TrackingController": "1H"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Eight Seventy Seven expect the visual approach runway three six and cross cat at one zero thousand\"",
-    "[local-stt] tokens: [american eight seventy seven expect the visual approach runway three six and cross cat at one zero thousand]",
-    "[local-stt]   [4,12) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA36] (evidence 18.15)",
-    "[local-stt]   [12,18) \"cross {fix} {crossing}\" -\u003e [CCAATT/A100] (evidence 13.95)",
-    "[local-stt] callsign AAL877 [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 28.10 [EVA36 CCAATT/A100]",
-    "[local-stt] === DecodeTranscript END: \"AAL877 EVA36 CCAATT/A100\" (time=16.1051ms) ==="
-  ],
   "report": "2026-11-28/235014.068-14"
 }

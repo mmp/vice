@@ -77,14 +77,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"now three eight one hotel victor four center roger\"",
-    "[local-stt] tokens: [now three eight one hotel victor four center roger]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt]   [8,9) \"roger|wilco|copy|affirm|affirmative\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign N381HV [1,6): evidence 10.50 (name 0.00, ident 1.00), instructions 4.80 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=3.1004ms) ==="
-  ],
   "report": "2026-12-07/011829.453-3963"
 }

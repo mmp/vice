@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "",
   "command": "",
-  "reason": "\"good evening\", no responsE",
   "stt_aircraft": {
     "Air Portugal one 60": {
       "Callsign": "TAP160",
@@ -108,14 +107,5 @@
       "TrackingController": "17"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Air Portugal one 60 Boston Center good evening\"",
-    "[local-stt] tokens: [air portugal one 60 boston center good evening]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt]   [6,8) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 5.80)",
-    "[local-stt] callsign TAP160 [0,4): evidence 13.50 (name 1.00, ident 1.00), instructions 7.50 []",
-    "[local-stt] === DecodeTranscript END: \"TAP160 FC\" (time=4.63ms) ==="
-  ],
   "report": "2026-11-21/052446.742-1727"
 }

@@ -139,17 +139,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Korean Air Forty heavy contact Oakland center on one  two four point seven five good night\"",
-    "[local-stt] tokens: [korean air forty heavy contact oakland center on one two four point seven five good night]",
-    "[local-stt]   [4,14) \"contact {facility_frequency}\" -\u003e [FC] (evidence 15.50)",
-    "[local-stt]   [14,16) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.80)",
-    "[local-stt] callsign KAL48 [0,4): evidence 8.98 (name 1.00, ident 0.67), instructions 16.30 [FC]",
-    "[local-stt]   [4,14) \"contact {facility_frequency}\" -\u003e [FC] (evidence 15.50)",
-    "[local-stt]   [14,16) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.80)",
-    "[local-stt] callsign KAL48 [0,1): evidence 2.03 (name 0.90, ident 0.00), instructions 16.30 [FC]",
-    "[local-stt] === DecodeTranscript END: \"KAL48 FC\" (time=39.6714ms) ==="
-  ],
   "report": "2026-11-21/051532.874-1721"
 }

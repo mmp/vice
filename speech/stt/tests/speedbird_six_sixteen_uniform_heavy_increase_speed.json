@@ -698,13 +698,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"speedbird six sixteen uniform heavy increase speed to four zero knots\"",
-    "[local-stt] tokens: [speedbird six sixteen uniform heavy increase speed to four zero knots]",
-    "[local-stt]   [5,11) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S240] (evidence 14.40)",
-    "[local-stt] callsign BAW616U [0,5): evidence 19.65 (name 1.00, ident 1.00), instructions 12.40 [S240]",
-    "[local-stt] === DecodeTranscript END: \"BAW616U S240\" (time=8.6015ms) ==="
-  ],
   "report": "2026-12-06/005809.679-2378"
 }

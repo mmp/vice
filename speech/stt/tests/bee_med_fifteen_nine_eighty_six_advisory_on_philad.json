@@ -746,13 +746,5 @@
       "ControllerFrequency": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Piedmont 59 86 advisory in philadelphia air point sight twelve o'clock two zero miles\"",
-    "[local-stt] tokens: [piedmont 59 86 advisory in philadelphia air point sight twelve oclock two zero miles]",
-    "[local-stt]   [5,14) \"{airport} [is] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/12/20] (evidence 13.42)",
-    "[local-stt] callsign PDT5986 [0,3): evidence 13.15 (name 1.00, ident 1.00), instructions 11.42 [AP/12/20]",
-    "[local-stt] === DecodeTranscript END: \"PDT5986 AP/12/20\" (time=11.3867ms) ==="
-  ],
   "report": "2026-11-29/181531.514-1584"
 }

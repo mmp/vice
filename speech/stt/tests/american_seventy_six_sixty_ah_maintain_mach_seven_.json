@@ -197,13 +197,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 76 60 maintain mach seven zero or greater.\"",
-    "[local-stt] tokens: [american 76 60 maintain mach seven zero or greater]",
-    "[local-stt]   [3,9) \"[maintain] {mach_value}\" -\u003e [M70+] (evidence 16.70)",
-    "[local-stt] callsign AAL7660 [0,3): evidence 16.50 (name 1.00, ident 1.00), instructions 14.70 [M70+]",
-    "[local-stt] === DecodeTranscript END: \"AAL7660 M70+\" (time=6.8832ms) ==="
-  ],
   "report": "2026-11-20/221214.783-877"
 }

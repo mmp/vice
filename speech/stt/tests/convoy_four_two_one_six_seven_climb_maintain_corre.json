@@ -374,16 +374,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Envoy 41 67 climb maintain correction turn left heading two one zero and contact approach\"",
-    "[local-stt] tokens: [envoy 41 67 climb maintain correction turn left heading two one zero and contact approach]",
-    "[local-stt]   [3,5) \"climb|climbing|climbed [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 3.38)",
-    "[local-stt]   [5,6) \"correction\" -\u003e [] (evidence 4.90)",
-    "[local-stt]   [6,13) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L210] (evidence 14.20)",
-    "[local-stt]   [13,15) \"contact approach|departure|center\" -\u003e [FC] (evidence 7.65)",
-    "[local-stt] callsign ENY4167 [0,3): evidence 12.35 (name 1.00, ident 1.00), instructions 24.12 [L210 FC]",
-    "[local-stt] === DecodeTranscript END: \"ENY4167 L210 FC\" (time=13.9593ms) ==="
-  ],
   "report": "2026-11-23/065530.669-2273"
 }

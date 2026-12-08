@@ -578,17 +578,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two eight no question november eight one three golf foxtrot turn right heading two nine zero intercept the localizer\"",
-    "[local-stt] tokens: [november two eight no question november eight one three golf foxtrot turn right heading two nine zero intercept the localizer]",
-    "[local-stt]   [11,17) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R290] (evidence 12.90)",
-    "[local-stt]   [17,20) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 12.10)",
-    "[local-stt] callsign N813GF [0,11): evidence 13.11 (name 0.73, ident 0.75), instructions 21.00 [R290 I]",
-    "[local-stt]   [11,17) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R290] (evidence 12.90)",
-    "[local-stt]   [17,20) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 12.10)",
-    "[local-stt] callsign N813GF [0,3): evidence 3.09 (name 0.86, ident 0.55), instructions 21.00 [R290 I]",
-    "[local-stt] === DecodeTranscript END: \"N813GF R290 I\" (time=15.1501ms) ==="
-  ],
   "report": "2026-11-20/205401.440-690"
 }

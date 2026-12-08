@@ -1198,13 +1198,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"jetblue twenty five left turn heading ah zero two nine five\"",
-    "[local-stt] tokens: [jetblue twenty five left turn heading ah zero two nine five]",
-    "[local-stt]   [3,11) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L295] (evidence 14.92)",
-    "[local-stt] callsign JBU25 [0,3): evidence 9.55 (name 1.00, ident 1.00), instructions 12.92 [L295]",
-    "[local-stt] === DecodeTranscript END: \"JBU25 L295\" (time=8.8114ms) ==="
-  ],
   "report": "2026-12-06/220245.975-3775"
 }

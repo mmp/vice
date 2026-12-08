@@ -697,13 +697,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Sixty Eight Fifty Four say mark number\"",
-    "[local-stt] tokens: [united sixty eight fifty four say mark number]",
-    "[local-stt]   [5,8) \"say mach [number]\" -\u003e [SM] (evidence 5.37)",
-    "[local-stt] callsign UAL6854 [0,5): evidence 14.45 (name 1.00, ident 1.00), instructions 3.37 [SM]",
-    "[local-stt] === DecodeTranscript END: \"UAL6854 SM\" (time=3.5616ms) ==="
-  ],
   "report": "2026-11-20/172853.179-224"
 }

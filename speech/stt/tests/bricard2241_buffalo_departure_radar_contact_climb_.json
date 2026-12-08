@@ -98,15 +98,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard 22 41 Buffalo departure radar contact climb and maintain twelve thousand\"",
-    "[local-stt] tokens: [brickyard 22 41 buffalo departure radar contact climb and maintain twelve thousand]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [5,7) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [7,12) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 15.50)",
-    "[local-stt] callsign RPA2241 [0,3): evidence 11.40 (name 1.00, ident 1.00), instructions 24.25 [C120]",
-    "[local-stt] === DecodeTranscript END: \"RPA2241 C120\" (time=5.9959ms) ==="
-  ],
   "report": "2026-11-20/212350.505-824"
 }

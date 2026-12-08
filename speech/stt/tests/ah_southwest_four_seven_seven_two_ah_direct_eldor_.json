@@ -1644,14 +1644,5 @@
       "TrackingController": "1X"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"So the Southwest 47 72 direct Eldora at Eldora cleared ILS runway three five left approach.\"",
-    "[local-stt] tokens: [so the southwest 47 72 direct eldora at eldora cleared ils runway three five left approach]",
-    "[local-stt]   [5,7) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DLDORA] (evidence 7.30)",
-    "[local-stt]   [7,16) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [ALDORA/CI5L] (evidence 25.40)",
-    "[local-stt] callsign SWA4772 [2,5): evidence 11.85 (name 1.00, ident 1.00), instructions 28.70 [DLDORA ALDORA/CI5L]",
-    "[local-stt] === DecodeTranscript END: \"SWA4772 DLDORA ALDORA/CI5L\" (time=9.2844ms) ==="
-  ],
   "report": "2026-11-30/022901.466-2818"
 }

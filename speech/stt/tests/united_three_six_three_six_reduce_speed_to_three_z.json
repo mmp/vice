@@ -320,20 +320,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united three six three six reduce speed to three zero knots turn right heading zero nine zero\"",
-    "[local-stt] tokens: [united three six three six reduce speed to three zero knots turn right heading zero nine zero]",
-    "[local-stt]   [5,11) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S230] (evidence 13.50)",
-    "[local-stt]   [11,17) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R090] (evidence 14.35)",
-    "[local-stt] callsign UAL366 [0,5): evidence 11.86 (name 1.00, ident 0.80), instructions 23.85 [S230 R090]",
-    "[local-stt]   [5,11) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S230] (evidence 13.50)",
-    "[local-stt]   [11,17) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R090] (evidence 14.35)",
-    "[local-stt] callsign UAL366 [0,4): evidence 9.27 (name 1.00, ident 0.75), instructions 23.85 [S230 R090]",
-    "[local-stt]   [5,11) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S230] (evidence 13.50)",
-    "[local-stt]   [11,17) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R090] (evidence 14.35)",
-    "[local-stt] callsign UAL366 [0,3): evidence 7.74 (name 1.00, ident 0.75), instructions 23.85 [S230 R090]",
-    "[local-stt] === DecodeTranscript END: \"UAL366 S230 R090\" (time=31.9461ms) ==="
-  ],
   "report": "2026-12-04/092404.254-490"
 }

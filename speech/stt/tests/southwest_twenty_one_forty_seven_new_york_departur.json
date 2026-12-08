@@ -339,16 +339,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Twenty One Forty Seven New York departure radar contact turn left heading one one zero when able proceed direct beads\"",
-    "[local-stt] tokens: [southwest twenty one forty seven new york departure radar contact turn left heading one one zero when able proceed direct beads]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [8,10) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [10,17) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L110] (evidence 15.47)",
-    "[local-stt]   [18,21) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DBEADS] (evidence 10.15)",
-    "[local-stt] callsign SWA2147 [0,5): evidence 16.10 (name 1.00, ident 1.00), instructions 32.37 [DBEADS]",
-    "[local-stt] === DecodeTranscript END: \"SWA2147 DBEADS\" (time=15.7508ms) ==="
-  ],
   "report": "2026-11-29/161721.149-1075"
 }

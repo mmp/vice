@@ -343,14 +343,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"nata Forty Nine Seventy One cleared visual approach runway five right maintain one seven zero knots or greater until stadium\"",
-    "[local-stt] tokens: [nata forty nine seventy one cleared visual approach runway five right maintain one seven zero knots or greater until stadium]",
-    "[local-stt]   [5,11) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA5R] (evidence 14.10)",
-    "[local-stt]   [11,20) \"maintain [speed] {speed_steps}\" -\u003e [S170+/USTDUM] (evidence 25.49)",
-    "[local-stt] callsign UAL4971 [0,5): evidence 11.36 (name 0.60, ident 1.00), instructions 35.59 [CVA5R S170+/USTDUM]",
-    "[local-stt] === DecodeTranscript END: \"UAL4971 CVA5R S170+/USTDUM\" (time=15ms) ==="
-  ],
   "report": "2026-12-04/042351.345-55"
 }

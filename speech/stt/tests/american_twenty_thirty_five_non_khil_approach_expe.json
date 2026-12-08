@@ -1698,14 +1698,5 @@
       "TrackingController": "2B"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Americans twenty thirty five now cleared approach expect acquired bridge visual to a right approach\"",
-    "[local-stt] tokens: [americans twenty thirty five now cleared approach expect acquired bridge visual to a right approach]",
-    "[local-stt]   [5,7) \"cleared|clear approach [runway {runway_number} [left|right|center]]\" -\u003e [C] (evidence 6.50)",
-    "[local-stt]   [7,15) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EQBR] (evidence 9.23)",
-    "[local-stt] callsign AAL2035 [0,4): evidence 12.40 (name 0.94, ident 1.00), instructions 11.73 [C EQBR]",
-    "[local-stt] === DecodeTranscript END: \"AAL2035 C EQBR\" (time=17.0098ms) ==="
-  ],
   "report": "2026-12-02/051519.745-9669"
 }

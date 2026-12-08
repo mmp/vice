@@ -285,14 +285,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Ice Air four 86 crossed gray at or above four thousand cleared ILS runway two eight\"",
-    "[local-stt] tokens: [ice air four 86 crossed gray at or above four thousand cleared ils runway two eight]",
-    "[local-stt]   [4,11) \"cross {fix} {crossing}\" -\u003e [CGRAYY/A40+] (evidence 14.35)",
-    "[local-stt]   [11,16) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 12.95)",
-    "[local-stt] callsign ICE486 [0,4): evidence 8.60 (name 1.00, ident 1.00), instructions 23.30 [CGRAYY/A40+ CI8R]",
-    "[local-stt] === DecodeTranscript END: \"ICE486 CGRAYY/A40+ CI8R\" (time=18.7443ms) ==="
-  ],
   "report": "2026-11-29/092505.687-874"
 }

@@ -276,19 +276,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Niner Seven One Seven Papa Sierra Tampa Approach hello expect the visual one four\"",
-    "[local-stt] tokens: [niner seven one seven papa sierra tampa approach hello expect the visual one four]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [8,9) \"hello|hey|hi|howdy\" -\u003e [] (evidence 1.95)",
-    "[local-stt]   [9,14) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA14] (evidence 13.25)",
-    "[local-stt] callsign N717PS [0,6): evidence 12.45 (name 0.00, ident 0.75), instructions 14.30 [EVA14]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [8,9) \"hello|hey|hi|howdy\" -\u003e [] (evidence 1.95)",
-    "[local-stt]   [9,14) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA14] (evidence 13.25)",
-    "[local-stt] callsign N717PS [0,5): evidence 9.13 (name 0.00, ident 0.67), instructions 14.30 [EVA14]",
-    "[local-stt] === DecodeTranscript END: \"N717PS EVA14\" (time=10.1824ms) ==="
-  ],
   "report": "2026-11-22/202242.353-1945"
 }

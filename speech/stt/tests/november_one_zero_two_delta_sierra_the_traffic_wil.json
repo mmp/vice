@@ -171,13 +171,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november one zero two delta sierra the traffic will be no factor there'll be above and in front of you\"",
-    "[local-stt] tokens: [november one zero two delta sierra the traffic will be no factor therell be above and in front of you]",
-    "[local-stt]   [7,12) \"[that] [traffic] [will] [be] no factor\" -\u003e [TRAFFIC/NOMORE] (evidence 12.05)",
-    "[local-stt] callsign N102DS [0,6): evidence 16.40 (name 1.00, ident 1.00), instructions 10.05 [TRAFFIC/NOMORE]",
-    "[local-stt] === DecodeTranscript END: \"N102DS TRAFFIC/NOMORE\" (time=15.2582ms) ==="
-  ],
   "report": "2026-12-05/053933.334-1565"
 }

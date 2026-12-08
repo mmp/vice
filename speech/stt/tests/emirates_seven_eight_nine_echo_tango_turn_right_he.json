@@ -761,15 +761,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"number seven eight nine guten tag turn right heading two five zero maintain one seven zero knots to Woody cleared alos port four eight two eight right\"",
-    "[local-stt] tokens: [number seven eight nine guten tag turn right heading two five zero maintain one seven zero knots to woody cleared alos port four eight two eight right]",
-    "[local-stt]   [6,12) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R250] (evidence 12.90)",
-    "[local-stt]   [12,19) \"maintain [speed] {speed_steps}\" -\u003e [S170/UWOODY] (evidence 17.45)",
-    "[local-stt]   [19,27) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 10.43)",
-    "[local-stt] callsign N789ET [0,4): evidence 5.08 (name 0.74, ident 0.67), instructions 34.78 [R250 S170/UWOODY CI8R]",
-    "[local-stt] === DecodeTranscript END: \"N789ET R250 S170/UWOODY CI8R\" (time=28.53ms) ==="
-  ],
   "report": "2026-11-29/203753.331-1992"
 }

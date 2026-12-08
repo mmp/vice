@@ -348,13 +348,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard Forty Five Fifty One to Pomp Proud heading zero five zero\"",
-    "[local-stt] tokens: [brickyard forty five fifty one to pomp proud heading zero five zero]",
-    "[local-stt]   [8,12) \"heading {heading}\" -\u003e [H050] (evidence 10.05)",
-    "[local-stt] callsign RPA4551 [0,5): evidence 15.50 (name 1.00, ident 1.00), instructions 8.05 [H050]",
-    "[local-stt] === DecodeTranscript END: \"RPA4551 H050\" (time=5.6837ms) ==="
-  ],
   "report": "2026-11-21/000616.359-1044"
 }

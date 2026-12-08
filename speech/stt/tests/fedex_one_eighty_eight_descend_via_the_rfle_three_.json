@@ -246,14 +246,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex one eighty eight descend via the Riffle three arrival Will Rogers landing south the Will Rogers altimeter three zero zero eight\"",
-    "[local-stt] tokens: [fedex one eighty eight descend via the riffle three arrival will rogers landing south the will rogers altimeter three zero zero eight]",
-    "[local-stt]   [4,10) \"descend|descending via [the] {star} [arrival] [{except}]\" -\u003e [DVS] (evidence 14.70)",
-    "[local-stt]   [17,22) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 13.55)",
-    "[local-stt] callsign FDX188 [0,4): evidence 8.60 (name 1.00, ident 1.00), instructions 25.25 [DVS]",
-    "[local-stt] === DecodeTranscript END: \"FDX188 DVS\" (time=13.4144ms) ==="
-  ],
   "report": "2026-11-20/050153.705-33"
 }

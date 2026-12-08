@@ -108,13 +108,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Skywest Sixty One Sixty Nine traffic one o'clock and seven miles southbound a eighty twenty at flight level three three zero one\"",
-    "[local-stt] tokens: [skywest sixty one sixty nine traffic one oclock and seven miles southbound a eighty twenty at flight level three three zero one]",
-    "[local-stt]   [5,21) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/1/17/330] (evidence 33.04)",
-    "[local-stt] callsign SKW6169 [0,5): evidence 16.20 (name 1.00, ident 1.00), instructions 31.04 [TRAFFIC/1/17/330]",
-    "[local-stt] === DecodeTranscript END: \"SKW6169 TRAFFIC/1/17/330\" (time=24.7432ms) ==="
-  ],
   "report": "2026-11-21/031354.331-1696"
 }

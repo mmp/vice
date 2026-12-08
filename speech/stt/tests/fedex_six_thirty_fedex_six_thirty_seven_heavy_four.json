@@ -1428,23 +1428,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex Six Fifty Fedex Six Thirty Seven heavy four miles from Franning to rioting two seven zero maintain four thousand feet on local Isoco Dallas runway three zero approach\"",
-    "[local-stt] tokens: [fedex six fifty fedex six thirty seven heavy four miles from franning to rioting two seven zero maintain four thousand feet on local isoco dallas runway three zero approach]",
-    "[local-stt]   [11,17) \"flying {heading}\" -\u003e [H270] (evidence 2.29)",
-    "[local-stt]   [17,21) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 11.60)",
-    "[local-stt]   [24,29) \"{named_approach} [approach]\" -\u003e [EI30] (evidence 3.28)",
-    "[local-stt] callsign FDX637 [0,8): evidence 13.64 (name 1.00, ident 0.54), instructions 11.17 [H270 A40 EI30]",
-    "[local-stt]   [11,17) \"flying {heading}\" -\u003e [H270] (evidence 2.29)",
-    "[local-stt]   [17,21) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 11.60)",
-    "[local-stt]   [24,29) \"{named_approach} [approach]\" -\u003e [EI30] (evidence 3.28)",
-    "[local-stt] callsign FDX637 [3,9): evidence 8.45 (name 1.00, ident 0.67), instructions 11.17 [H270 A40 EI30]",
-    "[local-stt]   [11,17) \"flying {heading}\" -\u003e [H270] (evidence 2.29)",
-    "[local-stt]   [17,21) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 11.60)",
-    "[local-stt]   [24,29) \"{named_approach} [approach]\" -\u003e [EI30] (evidence 3.28)",
-    "[local-stt] callsign FDX637 [3,6): evidence 5.26 (name 1.00, ident 0.75), instructions 11.17 [H270 A40 EI30]",
-    "[local-stt] === DecodeTranscript END: \"FDX637 H270 A40 EI30\" (time=74.8986ms) ==="
-  ],
   "report": "2026-11-23/015553.554-2048"
 }

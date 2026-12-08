@@ -166,15 +166,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"WestJet 20 flight heading three one zero maintain three thousand test hours cleared ILS two eight\"",
-    "[local-stt] tokens: [westjet 20 flight heading three one zero maintain three thousand test hours cleared ils two eight]",
-    "[local-stt]   [2,7) \"fly heading {heading}\" -\u003e [H310] (evidence 10.33)",
-    "[local-stt]   [7,10) \"maintain [at] {altitude}\" -\u003e [A30] (evidence 9.70)",
-    "[local-stt]   [12,16) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 9.85)",
-    "[local-stt] callsign WJA20 [0,2): evidence 8.05 (name 1.00, ident 1.00), instructions 23.88 [H310 A30 CI8R]",
-    "[local-stt] === DecodeTranscript END: \"WJA20 H310 A30 CI8R\" (time=19.6885ms) ==="
-  ],
   "report": "2026-11-29/061339.269-816"
 }

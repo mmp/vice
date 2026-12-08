@@ -524,15 +524,5 @@
       "TrackingController": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Zero zero one mike charlie flight three zero zero\"",
-    "[local-stt] tokens: [zero zero one mike charlie flight three zero zero]",
-    "[local-stt]   [5,9) \"fly {full_heading}\" -\u003e [H300] (evidence 8.33)",
-    "[local-stt] callsign N901MC [0,5): evidence 10.33 (name 0.00, ident 0.83), instructions 6.33 [H300]",
-    "[local-stt]   [5,9) \"fly {full_heading}\" -\u003e [H300] (evidence 8.33)",
-    "[local-stt] callsign N901MC [0,4): evidence 6.03 (name 0.00, ident 0.67), instructions 6.33 [H300]",
-    "[local-stt] === DecodeTranscript END: \"N901MC H300\" (time=8.8942ms) ==="
-  ],
   "report": "2026-11-23/062330.148-2110"
 }

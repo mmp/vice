@@ -304,14 +304,5 @@
       "TrackingController": "2K"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Chronos three 37 six miles from Maddog cross Maddog at two thousand cleared r-nav runway two niner approach\"",
-    "[local-stt] tokens: [chronos three 37 six miles from maddog cross maddog at two thousand cleared r nav runway two niner approach]",
-    "[local-stt]   [7,12) \"cross {fix} {crossing}\" -\u003e [CMADDG/A20] (evidence 10.88)",
-    "[local-stt]   [12,19) \"cleared [for] [the] {approach} [approach]\" -\u003e [CR29] (evidence 17.50)",
-    "[local-stt] callsign CNS337 [0,3): evidence 11.30 (name 1.00, ident 1.00), instructions 24.37 [CMADDG/A20 CR29]",
-    "[local-stt] === DecodeTranscript END: \"CNS337 CMADDG/A20 CR29\" (time=13.5407ms) ==="
-  ],
   "report": "2026-11-30/201037.930-5188"
 }

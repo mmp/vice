@@ -773,16 +773,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex 32 28 heavy Norquay Approach eight of transformation KVAC is current the ocala inhibitor three zero zero correction ocala inhibitor two nine nine nine expect ILS runway three zero approach\"",
-    "[local-stt] tokens: [fedex 32 28 heavy norquay approach eight of transformation kvac is current the ocala inhibitor three zero zero correction ocala inhibitor two nine nine nine expect ils runway three zero approach]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [9,12) \"{letter} [is] [now] current\" -\u003e [ATIS/Q] (evidence 6.63)",
-    "[local-stt]   [18,19) \"correction\" -\u003e [] (evidence 4.90)",
-    "[local-stt]   [25,31) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI30] (evidence 18.70)",
-    "[local-stt] callsign FDX3228 [0,4): evidence 11.65 (name 1.00, ident 1.00), instructions 27.33 [EI30]",
-    "[local-stt] === DecodeTranscript END: \"FDX3228 EI30\" (time=43.2724ms) ==="
-  ],
   "report": "2026-11-21/162409.312-1802"
 }

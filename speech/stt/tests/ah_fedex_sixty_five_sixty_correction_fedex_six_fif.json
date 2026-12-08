@@ -2059,17 +2059,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex Sixty Five Sixty  Crozic Fedex Six Fifty Three heavy maintain one eight zero knots\"",
-    "[local-stt] tokens: [fedex sixty five sixty crozic fedex six fifty three heavy maintain one eight zero knots]",
-    "[local-stt]   [4,8) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/6/50/UNK] (evidence 5.41)",
-    "[local-stt]   [10,15) \"maintain [speed] {speed_steps}\" -\u003e [S180] (evidence 12.15)",
-    "[local-stt] callsign FDX653 [0,4): evidence 9.92 (name 1.00, ident 0.60), instructions 13.56 [TRAFFIC/6/50/UNK S180]",
-    "[local-stt]   [4,8) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/6/50/UNK] (evidence 5.41)",
-    "[local-stt]   [10,15) \"maintain [speed] {speed_steps}\" -\u003e [S180] (evidence 12.15)",
-    "[local-stt] callsign FDX653 [0,3): evidence 8.45 (name 1.00, ident 0.75), instructions 13.56 [TRAFFIC/6/50/UNK S180]",
-    "[local-stt] === DecodeTranscript END: \"FDX653 TRAFFIC/6/50/UNK S180\" (time=25.7416ms) ==="
-  ],
   "report": "2026-11-21/163830.192-1876"
 }

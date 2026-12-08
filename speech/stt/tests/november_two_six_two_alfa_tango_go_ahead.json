@@ -44,13 +44,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two six two alpha tango, go ahead.\"",
-    "[local-stt] tokens: [november two six two alpha tango go ahead]",
-    "[local-stt]   [6,8) \"go ahead\" -\u003e [GA] (evidence 3.10)",
-    "[local-stt] callsign N262AT [0,6): evidence 15.80 (name 1.00, ident 1.00), instructions 1.10 [GA]",
-    "[local-stt] === DecodeTranscript END: \"N262AT GA\" (time=2.0034ms) ==="
-  ],
   "report": "2026-11-22/202629.970-1947"
 }

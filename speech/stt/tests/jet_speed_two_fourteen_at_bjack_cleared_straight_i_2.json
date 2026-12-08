@@ -488,13 +488,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Catspeed two 14 at be jack cleared straight in r-nav runway three three left approach\"",
-    "[local-stt] tokens: [catspeed two 14 at be jack cleared straight in r nav runway three three left approach]",
-    "[local-stt]   [3,16) \"at {fix} [cleared] [clear] straight [in] [for] [the] {approach} [approach]\" -\u003e [ABJACK/CSIR3L] (evidence 29.05)",
-    "[local-stt] callsign EJM214 [0,3): evidence 6.48 (name 0.81, ident 1.00), instructions 27.05 [ABJACK/CSIR3L]",
-    "[local-stt] === DecodeTranscript END: \"EJM214 ABJACK/CSIR3L\" (time=9.7202ms) ==="
-  ],
   "report": "2026-11-30/193340.260-4914"
 }

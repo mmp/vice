@@ -370,13 +370,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"aca Thirty Five Twenty Nine at big red join the localizer runway five left\"",
-    "[local-stt] tokens: [aca thirty five twenty nine at big red join the localizer runway five left]",
-    "[local-stt]   [5,14) \"at {fix_at} intercept|join {final_course}\" -\u003e [ABIGRD/I] (evidence 20.62)",
-    "[local-stt] callsign AAL3529 [1,5): evidence 9.60 (name 0.00, ident 1.00), instructions 18.62 [ABIGRD/I]",
-    "[local-stt] === DecodeTranscript END: \"AAL3529 ABIGRD/I\" (time=11.8252ms) ==="
-  ],
   "report": "2026-12-04/042555.776-66"
 }

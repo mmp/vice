@@ -528,15 +528,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Horizon Fifteen Ninety Seven Great Falls Approach Altimeter is three zero one three landing north say approach request\"",
-    "[local-stt] tokens: [horizon fifteen ninety seven great falls approach altimeter is three zero one three landing north say approach request]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,13) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 13.65)",
-    "[local-stt]   [15,18) \"say request\" -\u003e [GA] (evidence 4.20)",
-    "[local-stt] callsign QXE1597 [0,4): evidence 12.67 (name 0.90, ident 1.00), instructions 16.95 [GA]",
-    "[local-stt] === DecodeTranscript END: \"QXE1597 GA\" (time=12.4942ms) ==="
-  ],
   "report": "2026-12-02/081350.369-9998"
 }

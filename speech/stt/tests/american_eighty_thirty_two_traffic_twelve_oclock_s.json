@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "AAL1832",
   "command": "TRAFFIC/12/6/42",
-  "reason": "altitude is given as \"4,200 descending to 3,000\"",
   "stt_aircraft": {
     "American 18 32": {
       "Callsign": "AAL1832",
@@ -160,14 +159,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Eighteen Thirty Two traffic golf o'clock six miles to seven three seven at four thousand two hundred standing at three thousand\"",
-    "[local-stt] tokens: [american eighteen thirty two traffic golf oclock six miles to seven three seven at four thousand two hundred standing at three thousand]",
-    "[local-stt]   [4,18) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/6/2/42] (evidence 28.45)",
-    "[local-stt]   [20,22) \"{thousands} [feet]\" -\u003e [A30] (evidence 5.75)",
-    "[local-stt] callsign AAL1832 [0,4): evidence 11.75 (name 1.00, ident 1.00), instructions 30.20 [TRAFFIC/6/2/42 A30]",
-    "[local-stt] === DecodeTranscript END: \"AAL1832 TRAFFIC/6/2/42 A30\" (time=15.7838ms) ==="
-  ],
   "report": "2026-11-23/235545.728-3198"
 }

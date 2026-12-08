@@ -423,14 +423,5 @@
       "TrackingController": "1O"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Five 69 cleared visual approach runway two seven left maintain two one zero knots.\"",
-    "[local-stt] tokens: [delta five 69 cleared visual approach runway two seven left maintain two one zero knots]",
-    "[local-stt]   [3,10) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA27L] (evidence 17.05)",
-    "[local-stt]   [10,15) \"maintain [speed] {speed_steps}\" -\u003e [S210] (evidence 12.15)",
-    "[local-stt] callsign DAL569 [0,3): evidence 9.70 (name 1.00, ident 1.00), instructions 25.20 [CVA27L S210]",
-    "[local-stt] === DecodeTranscript END: \"DAL569 CVA27L S210\" (time=13.9565ms) ==="
-  ],
   "report": "2026-11-28/235115.015-19"
 }

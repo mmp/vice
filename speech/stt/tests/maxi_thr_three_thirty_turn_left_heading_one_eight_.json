@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "MXY330",
   "command": "L180 I",
-  "reason": "proposed new command syntax: intercept a named approach, not just one \"expect\"ed (parallel approach clearances in this respect)",
   "stt_aircraft": {
     "Avelo 11 80": {
       "Callsign": "VXP1180",
@@ -973,17 +972,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Moxy three three three turn left heading one eight zero intercept ARNAV runway one five right approach\"",
-    "[local-stt] tokens: [moxy three three three turn left heading one eight zero intercept arnav runway one five right approach]",
-    "[local-stt]   [4,11) \"[turn] [to] left [heading] {heading} {to_join}\" -\u003e [L180/J] (evidence 15.52)",
-    "[local-stt]   [11,17) \"{named_approach} [approach]\" -\u003e [CR5R] (evidence 4.68)",
-    "[local-stt] callsign MXY330 [0,4): evidence 7.96 (name 1.00, ident 0.75), instructions 16.20 [L180/J CR5R]",
-    "[local-stt]   [4,11) \"[turn] [to] left [heading] {heading} {to_join}\" -\u003e [L180/J] (evidence 15.52)",
-    "[local-stt]   [11,17) \"{named_approach} [approach]\" -\u003e [CR5R] (evidence 4.68)",
-    "[local-stt] callsign MXY330 [0,3): evidence 6.42 (name 1.00, ident 0.75), instructions 16.20 [L180/J CR5R]",
-    "[local-stt] === DecodeTranscript END: \"MXY330 L180/J CR5R\" (time=19.9446ms) ==="
-  ],
   "report": "2026-11-29/191427.304-1634"
 }

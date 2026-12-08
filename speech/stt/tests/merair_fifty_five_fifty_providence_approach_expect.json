@@ -86,20 +86,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Meteor fifty five fifty previdence of periocic spectralis runway two three previdence altimeter two nine nine one descend and maintain five thousand\"",
-    "[local-stt] tokens: [meteor fifty five fifty previdence of periocic spectralis runway two three previdence altimeter two nine nine one descend and maintain five thousand]",
-    "[local-stt]   [12,17) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.20)",
-    "[local-stt]   [17,22) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 15.40)",
-    "[local-stt] callsign UCA5560 [0,4): evidence 6.83 (name 0.60, ident 0.80), instructions 24.60 [D50]",
-    "[local-stt]   [12,17) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.20)",
-    "[local-stt]   [17,22) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 15.40)",
-    "[local-stt] callsign UCA5560 [0,3): evidence 3.22 (name 0.60, ident 0.60), instructions 24.60 [D50]",
-    "[local-stt]   [12,17) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.20)",
-    "[local-stt]   [17,22) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 15.40)",
-    "[local-stt] callsign UCA5560 [0,2): evidence 1.99 (name 0.60, ident 0.60), instructions 24.60 [D50]",
-    "[local-stt] === DecodeTranscript END: \"UCA5560 D50\" (time=63.899042ms) ==="
-  ],
   "report": "2026-12-01/044932.992-6439"
 }

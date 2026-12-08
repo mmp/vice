@@ -921,15 +921,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american fifteen seventy six fly heading one six zero maintain five thousand until established cleared ias runway one nine right approach\"",
-    "[local-stt] tokens: [american fifteen seventy six fly heading one six zero maintain five thousand until established cleared ias runway one nine right approach]",
-    "[local-stt]   [4,9) \"fly heading {heading}\" -\u003e [H160] (evidence 12.05)",
-    "[local-stt]   [9,14) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A50] (evidence 18.50)",
-    "[local-stt]   [14,21) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI9R] (evidence 15.89)",
-    "[local-stt] callsign AAL1576 [0,4): evidence 16.20 (name 1.00, ident 1.00), instructions 40.44 [H160 A50 CI9R]",
-    "[local-stt] === DecodeTranscript END: \"AAL1576 H160 A50 CI9R\" (time=12.202916ms) ==="
-  ],
   "report": "2026-12-05/033719.221-1307"
 }

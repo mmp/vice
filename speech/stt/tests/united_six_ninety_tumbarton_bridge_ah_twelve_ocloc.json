@@ -2139,13 +2139,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Six Ninety, the Dumbarton Bridge, twelve o'clock and one five miles to have the version sight.\"",
-    "[local-stt] tokens: [united six ninety the dumbarton bridge twelve oclock and one five miles to have the version sight]",
-    "[local-stt]   [3,12) \"[the] {reporting_point} [is|its] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [it] [in] [sight]\" -\u003e [RP/12/15/DumbartonBridges] (evidence 19.30)",
-    "[local-stt] callsign UAL690 [0,3): evidence 10.10 (name 1.00, ident 1.00), instructions 17.30 [RP/12/15/DumbartonBridges]",
-    "[local-stt] === DecodeTranscript END: \"UAL690 RP/12/15/DumbartonBridges\" (time=21.3221ms) ==="
-  ],
   "report": "2026-12-01/015607.784-5872"
 }

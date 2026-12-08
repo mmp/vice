@@ -216,14 +216,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american thirty two forty eight potomac approach descend and maintain two thousand\"",
-    "[local-stt] tokens: [american thirty two forty eight potomac approach descend and maintain two thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,12) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D20] (evidence 14.50)",
-    "[local-stt] callsign AAL3248 [0,5): evidence 13.65 (name 1.00, ident 1.00), instructions 14.60 [D20]",
-    "[local-stt] === DecodeTranscript END: \"AAL3248 D20\" (time=9.6149ms) ==="
-  ],
   "report": "2026-12-07/012826.856-3973"
 }

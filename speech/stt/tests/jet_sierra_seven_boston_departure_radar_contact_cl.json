@@ -208,16 +208,5 @@
       "TrackingController": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"JetShare seven Austin departure radar contact cleared direct Walmart climb maintain one three thirteen thousand\"",
-    "[local-stt] tokens: [jetshare seven austin departure radar contact cleared direct walmart climb maintain one three thirteen thousand]",
-    "[local-stt]   [3,4) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [4,6) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [6,9) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DWLMRT] (evidence 11.40)",
-    "[local-stt]   [9,15) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C130] (evidence 17.44)",
-    "[local-stt] callsign JRE707 [0,2): evidence 5.81 (name 1.00, ident 0.60), instructions 35.59 [DWLMRT C130]",
-    "[local-stt] === DecodeTranscript END: \"JRE707 DWLMRT C130\" (time=7.7741ms) ==="
-  ],
   "report": "2026-11-29/044741.947-694"
 }

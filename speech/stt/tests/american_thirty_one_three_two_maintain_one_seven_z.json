@@ -919,20 +919,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american thirty one three two maintain one seven zero knots until gffy at gffy contact tower\"",
-    "[local-stt] tokens: [american thirty one three two maintain one seven zero knots until gffy at gffy contact tower]",
-    "[local-stt]   [5,12) \"maintain [speed] {speed_steps}\" -\u003e [S170/UJIFFY] (evidence 18.23)",
-    "[local-stt]   [12,16) \"at {contact_fix} contact [{any_word}] tower [{frequency}]\" -\u003e [AJIFFY/TO] (evidence 8.36)",
-    "[local-stt] callsign AAL3152 [0,5): evidence 11.56 (name 1.00, ident 0.80), instructions 22.58 [S170/UJIFFY AJIFFY/TO]",
-    "[local-stt]   [5,12) \"maintain [speed] {speed_steps}\" -\u003e [S170/UJIFFY] (evidence 18.23)",
-    "[local-stt]   [12,16) \"at {contact_fix} contact [{any_word}] tower [{frequency}]\" -\u003e [AJIFFY/TO] (evidence 8.36)",
-    "[local-stt] callsign AAL3152 [0,4): evidence 9.28 (name 1.00, ident 0.60), instructions 22.58 [S170/UJIFFY AJIFFY/TO]",
-    "[local-stt]   [5,12) \"maintain [speed] {speed_steps}\" -\u003e [S170/UJIFFY] (evidence 18.23)",
-    "[local-stt]   [12,16) \"at {contact_fix} contact [{any_word}] tower [{frequency}]\" -\u003e [AJIFFY/TO] (evidence 8.36)",
-    "[local-stt] callsign AAL3152 [0,3): evidence 8.05 (name 1.00, ident 0.60), instructions 22.58 [S170/UJIFFY AJIFFY/TO]",
-    "[local-stt] === DecodeTranscript END: \"AAL3152 S170/UJIFFY AJIFFY/TO\" (time=28.317ms) ==="
-  ],
   "report": "2026-12-04/194217.553-685"
 }

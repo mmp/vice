@@ -489,14 +489,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Marroche Five Fifty Eight descend via the Seever Four arrival DFW altimeter three zero zero six\"",
-    "[local-stt] tokens: [marroche five fifty eight descend via the seever four arrival dfw altimeter three zero zero six]",
-    "[local-stt]   [4,10) \"descend|descending via [the] {star} [arrival] [{except}]\" -\u003e [DVS] (evidence 15.25)",
-    "[local-stt]   [11,16) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 15.20)",
-    "[local-stt] callsign AAL558 [1,4): evidence 5.40 (name 0.00, ident 1.00), instructions 27.45 [DVS]",
-    "[local-stt] === DecodeTranscript END: \"AAL558 DVS\" (time=8.8359ms) ==="
-  ],
   "report": "2026-11-20/052515.547-87"
 }

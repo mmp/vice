@@ -79,15 +79,5 @@
       "TrackingController": "1Y"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Thir, Speedbird 32 zulu mike heavy, NASA departure, radar contact, climb via the SID.\"",
-    "[local-stt] tokens: [thir speedbird 32 zulu mike heavy nasa departure radar contact climb via the sid]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [8,10) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [10,14) \"climb|climbing via [the] sid [{except}]\" -\u003e [CVS] (evidence 7.35)",
-    "[local-stt] callsign BAW32ZM [1,6): evidence 14.10 (name 1.00, ident 1.00), instructions 16.10 [CVS]",
-    "[local-stt] === DecodeTranscript END: \"BAW32ZM CVS\" (time=10.3211ms) ==="
-  ],
   "report": "2026-11-29/000235.063-80"
 }

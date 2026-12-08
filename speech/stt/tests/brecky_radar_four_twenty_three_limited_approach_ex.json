@@ -66,16 +66,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard Forty Four Twenty Three Wilmington Approach expect the visual approach runway two four proceed direct to Topsy to set and maintain three thousand.\"",
-    "[local-stt] tokens: [brickyard forty four twenty three wilmington approach expect the visual approach runway two four proceed direct to topsy to set and maintain three thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,14) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA24] (evidence 15.70)",
-    "[local-stt]   [14,18) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DTOPSY] (evidence 11.18)",
-    "[local-stt]   [21,24) \"maintain [at] {altitude}\" -\u003e [A30] (evidence 9.70)",
-    "[local-stt] callsign RPA4423 [0,5): evidence 16.10 (name 1.00, ident 1.00), instructions 32.68 [EVA24 DTOPSY A30]",
-    "[local-stt] === DecodeTranscript END: \"RPA4423 EVA24 DTOPSY A30\" (time=14.6759ms) ==="
-  ],
   "report": "2026-11-22/210759.944-2021"
 }

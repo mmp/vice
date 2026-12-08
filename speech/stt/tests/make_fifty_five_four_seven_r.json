@@ -187,13 +187,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 55 47 roger\"",
-    "[local-stt] tokens: [american 55 47 roger]",
-    "[local-stt]   [3,4) \"roger|wilco|copy|affirm|affirmative\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign AAL5047 [0,3): evidence 12.60 (name 1.00, ident 0.80), instructions 2.10 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=1.0189ms) ==="
-  ],
   "report": "2026-11-20/045946.335-30"
 }

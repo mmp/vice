@@ -2061,17 +2061,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two eight six kilo, number two six quebec kilo expect idols for the weight three zero instead of maintaining five thousand.\"",
-    "[local-stt] tokens: [november two eight six kilo number two six quebec kilo expect idols for the weight three zero instead of maintaining five thousand]",
-    "[local-stt]   [10,11) \"expect [vectors] [for] [to] [the]\" -\u003e [SAYAGAIN/APPROACH] (evidence 2.35)",
-    "[local-stt]   [19,22) \"maintain [at] {altitude}\" -\u003e [A50] (evidence 7.13)",
-    "[local-stt] callsign N286QK [0,5): evidence 11.57 (name 1.00, ident 0.83), instructions 6.48 [SAYAGAIN/APPROACH A50]",
-    "[local-stt]   [10,11) \"expect [vectors] [for] [to] [the]\" -\u003e [SAYAGAIN/APPROACH] (evidence 2.35)",
-    "[local-stt]   [19,22) \"maintain [at] {altitude}\" -\u003e [A50] (evidence 7.13)",
-    "[local-stt] callsign N286QK [0,4): evidence 8.55 (name 1.00, ident 0.67), instructions 6.48 [SAYAGAIN/APPROACH A50]",
-    "[local-stt] === DecodeTranscript END: \"N286QK SAYAGAIN/APPROACH A50\" (time=44.024ms) ==="
-  ],
   "report": "2026-11-21/163842.078-1877"
 }

@@ -108,19 +108,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Iberia Two Charlie Lima left direct gray cross gray at or above four thousand cleared ILS two eight\"",
-    "[local-stt] tokens: [iberia two charlie lima left direct gray cross gray at or above four thousand cleared ils two eight]",
-    "[local-stt]   [4,7) \"[proceed] left [turn] direct [to] [at] {expected_fix}\" -\u003e [LDGRAYY] (evidence 8.25)",
-    "[local-stt]   [7,14) \"cross {fix} {crossing}\" -\u003e [CGRAYY/A40+] (evidence 15.65)",
-    "[local-stt]   [14,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 9.85)",
-    "[local-stt] callsign IBE92CL [0,4): evidence 9.52 (name 1.00, ident 0.85), instructions 27.75 [LDGRAYY CGRAYY/A40+ CI8R]",
-    "[local-stt]   [4,7) \"[proceed] left [turn] direct [to] [at] {expected_fix}\" -\u003e [LDGRAYY] (evidence 8.25)",
-    "[local-stt]   [7,14) \"cross {fix} {crossing}\" -\u003e [CGRAYY/A40+] (evidence 15.65)",
-    "[local-stt]   [14,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 9.85)",
-    "[local-stt] callsign IBE92CL [0,3): evidence 6.40 (name 1.00, ident 0.60), instructions 27.75 [LDGRAYY CGRAYY/A40+ CI8R]",
-    "[local-stt] === DecodeTranscript END: \"IBE92CL LDGRAYY CGRAYY/A40+ CI8R\" (time=40.255ms) ==="
-  ],
   "report": "2026-11-29/094142.919-914"
 }

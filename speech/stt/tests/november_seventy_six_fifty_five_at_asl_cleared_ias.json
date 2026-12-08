@@ -1140,14 +1140,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Endeavor 76 55 At Esel cleared ILS runway two three right approach maintain two one zero knots still advised\"",
-    "[local-stt] tokens: [endeavor 76 55 at esel cleared ils runway two three right approach maintain two one zero knots still advised]",
-    "[local-stt]   [3,12) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [AESELL/CI3R] (evidence 22.60)",
-    "[local-stt]   [12,17) \"maintain [speed] {speed_steps}\" -\u003e [S210] (evidence 12.15)",
-    "[local-stt] callsign EDV7655 [0,3): evidence 14.25 (name 1.00, ident 1.00), instructions 30.75 [AESELL/CI3R S210]",
-    "[local-stt] === DecodeTranscript END: \"EDV7655 AESELL/CI3R S210\" (time=10.9341ms) ==="
-  ],
   "report": "2026-12-02/030609.384-8855"
 }

@@ -1690,14 +1690,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"SkyWest 53 41 fly heading two five zero cleared ILS approach\"",
-    "[local-stt] tokens: [skywest 53 41 fly heading two five zero cleared ils approach]",
-    "[local-stt]   [3,8) \"fly heading {heading}\" -\u003e [H250] (evidence 10.65)",
-    "[local-stt]   [8,11) \"cleared approach [for] [the]\" -\u003e [SAYAGAIN/APPROACH] (evidence 2.86)",
-    "[local-stt] callsign SKW5341 [0,3): evidence 12.40 (name 1.00, ident 1.00), instructions 10.51 [H250 SAYAGAIN/APPROACH]",
-    "[local-stt] === DecodeTranscript END: \"SKW5341 H250 SAYAGAIN/APPROACH\" (time=6.8137ms) ==="
-  ],
   "report": "2026-11-20/165432.093-200"
 }

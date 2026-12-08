@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "N96KC",
   "command": "C50 L080/DMAD",
-  "reason": "tricky since the heading and then \"when able proceed direct\" have an altitude assignment in the middle!",
   "stt_aircraft": {
     "Avelo four 76": {
       "Callsign": "VXP476",
@@ -711,18 +710,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"number nine six kilo charlie new york departure radar contact turn left heading zero eight zero climb maintain five thousand when able proceed direct madison VOR\"",
-    "[local-stt] tokens: [number nine six kilo charlie new york departure radar contact turn left heading zero eight zero climb maintain five thousand when able proceed direct madison vor]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [8,10) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [10,16) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L080] (evidence 14.20)",
-    "[local-stt]   [16,20) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C50] (evidence 12.50)",
-    "[local-stt]   [20,22) \"unable\" -\u003e [] (evidence 1.63)",
-    "[local-stt]   [22,25) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DMAD] (evidence 11.75)",
-    "[local-stt] callsign N96KC [0,5): evidence 11.68 (name 0.74, ident 1.00), instructions 43.83 [C50 DMAD]",
-    "[local-stt] === DecodeTranscript END: \"N96KC C50 DMAD\" (time=18.8438ms) ==="
-  ],
   "report": "2026-11-29/162755.288-1140"
 }

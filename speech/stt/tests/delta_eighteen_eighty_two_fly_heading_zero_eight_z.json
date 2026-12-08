@@ -260,15 +260,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Eight Eight Two fly heading zero eight zero to join the localizer\"",
-    "[local-stt] tokens: [delta eight eight two fly heading zero eight zero to join the localizer]",
-    "[local-stt]   [4,13) \"[fly] heading {heading} {to_join}\" -\u003e [H080 I] (evidence 20.90)",
-    "[local-stt] callsign DAL1882 [0,4): evidence 5.73 (name 1.00, ident 0.85), instructions 18.90 [H080 I]",
-    "[local-stt]   [4,13) \"[fly] heading {heading} {to_join}\" -\u003e [H080 I] (evidence 20.90)",
-    "[local-stt] callsign DAL1882 [0,3): evidence 4.18 (name 1.00, ident 0.60), instructions 18.90 [H080 I]",
-    "[local-stt] === DecodeTranscript END: \"DAL1882 H080 I\" (time=10.4999ms) ==="
-  ],
   "report": "2026-11-20/212004.613-792"
 }

@@ -1223,15 +1223,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Thrive Seven Fifteen Orlando Approach expect ILS runway seven executive altimeter three zero one two\"",
-    "[local-stt] tokens: [thrive seven fifteen orlando approach expect ils runway seven executive altimeter three zero one two]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [5,9) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI7] (evidence 14.05)",
-    "[local-stt]   [10,15) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.75)",
-    "[local-stt] callsign TIV715 [0,3): evidence 9.85 (name 1.00, ident 1.00), instructions 25.90 [EI7]",
-    "[local-stt] === DecodeTranscript END: \"TIV715 EI7\" (time=7.2131ms) ==="
-  ],
   "report": "2026-11-20/185937.862-306"
 }

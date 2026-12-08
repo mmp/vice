@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "EDV5312",
   "command": "C60 HRWY",
-  "reason": "TODO: we need to add a command for fly runway heading",
   "stt_aircraft": {
     "Delta 15 94": {
       "Callsign": "DAL1594",
@@ -514,16 +513,5 @@
       "TrackingController": "C43"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Endeavour Fifty Three Twelve departure radar contact climb and maintain six thousand fly runway heading\"",
-    "[local-stt] tokens: [endeavour fifty three twelve departure radar contact climb and maintain six thousand fly runway heading]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [5,7) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [7,12) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C60] (evidence 15.15)",
-    "[local-stt]   [12,15) \"fly heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.65)",
-    "[local-stt] callsign EDV5312 [0,4): evidence 11.76 (name 0.95, ident 1.00), instructions 24.55 [C60 SAYAGAIN/HEADING]",
-    "[local-stt] === DecodeTranscript END: \"EDV5312 C60 SAYAGAIN/HEADING\" (time=8.2931ms) ==="
-  ],
   "report": "2026-12-02/041637.664-9217"
 }

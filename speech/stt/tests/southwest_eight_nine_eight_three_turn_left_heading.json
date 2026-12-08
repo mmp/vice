@@ -232,14 +232,5 @@
       "TrackingController": "1O"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest eight 93 turn left heading three six zero reduce speed to one eight zero\"",
-    "[local-stt] tokens: [southwest eight 93 turn left heading three six zero reduce speed to one eight zero]",
-    "[local-stt]   [3,9) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L360] (evidence 15.30)",
-    "[local-stt]   [9,15) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S180] (evidence 12.55)",
-    "[local-stt] callsign SWA893 [0,3): evidence 9.70 (name 1.00, ident 1.00), instructions 23.85 [L360 S180]",
-    "[local-stt] === DecodeTranscript END: \"SWA893 L360 S180\" (time=10.2212ms) ==="
-  ],
   "report": "2026-11-29/000532.344-105"
 }

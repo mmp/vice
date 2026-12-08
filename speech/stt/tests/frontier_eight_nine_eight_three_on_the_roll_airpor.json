@@ -565,21 +565,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"frontier eight nine eight three on the roll airport nine o'clock one zero miles reported in sight\"",
-    "[local-stt] tokens: [frontier eight nine eight three on the roll airport nine oclock one zero miles reported in sight]",
-    "[local-stt]   [6,17) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock [and] {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/9/10] (evidence 20.55)",
-    "[local-stt] callsign FFT893 [0,5): evidence 8.14 (name 0.90, ident 0.80), instructions 18.55 [AP/9/10]",
-    "[local-stt]   [6,17) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock [and] {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/9/10] (evidence 20.55)",
-    "[local-stt] callsign FFT893 [0,6): evidence 7.82 (name 0.90, ident 0.67), instructions 18.55 [AP/9/10]",
-    "[local-stt]   [8,17) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock [and] {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/9/10] (evidence 20.02)",
-    "[local-stt] callsign FFT893 [0,8): evidence 7.40 (name 0.90, ident 0.57), instructions 18.02 [AP/9/10]",
-    "[local-stt]   [6,17) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock [and] {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/9/10] (evidence 20.55)",
-    "[local-stt] callsign FFT893 [0,4): evidence 6.29 (name 0.90, ident 0.75), instructions 18.55 [AP/9/10]",
-    "[local-stt]   [6,17) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock [and] {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/9/10] (evidence 20.55)",
-    "[local-stt] callsign FFT893 [0,3): evidence 5.42 (name 0.90, ident 0.75), instructions 18.55 [AP/9/10]",
-    "[local-stt] === DecodeTranscript END: \"FFT893 AP/9/10\" (time=45.8352ms) ==="
-  ],
   "report": "2026-12-05/052318.541-1470"
 }

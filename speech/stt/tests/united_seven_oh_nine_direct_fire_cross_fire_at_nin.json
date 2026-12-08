@@ -124,15 +124,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United seven zero nine direct Fiir cross Fiir at nine thousand depart Fiir on a heading of one eight five\"",
-    "[local-stt] tokens: [united seven zero nine direct fiir cross fiir at nine thousand depart fiir on a heading of one eight five]",
-    "[local-stt]   [4,6) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DFIYER] (evidence 4.94)",
-    "[local-stt]   [6,11) \"cross {fix} {crossing}\" -\u003e [CFIYER/A90] (evidence 11.09)",
-    "[local-stt]   [11,20) \"depart {fix} [heading] {heading}\" -\u003e [DFIYER/H185] (evidence 12.99)",
-    "[local-stt] callsign UAL709 [0,4): evidence 11.85 (name 1.00, ident 1.00), instructions 23.03 [DFIYER CFIYER/A90 DFIYER/H185]",
-    "[local-stt] === DecodeTranscript END: \"UAL709 DFIYER CFIYER/A90 DFIYER/H185\" (time=27.6771ms) ==="
-  ],
   "report": "2026-11-29/001817.947-156"
 }

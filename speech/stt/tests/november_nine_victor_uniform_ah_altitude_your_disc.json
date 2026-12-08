@@ -274,13 +274,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november nine victor uniform ah altitude your discretion\"",
-    "[local-stt] tokens: [november nine victor uniform ah altitude your discretion]",
-    "[local-stt]   [5,8) \"[maintain] [vfr] altitude [is] [at] [your] discretion\" -\u003e [VFR/A] (evidence 11.50)",
-    "[local-stt] callsign N599VU [0,4): evidence 14.20 (name 1.00, ident 0.85), instructions 9.50 [VFR/A]",
-    "[local-stt] === DecodeTranscript END: \"N599VU VFR/A\" (time=18.8808ms) ==="
-  ],
   "report": "2026-12-05/230404.872-2202"
 }

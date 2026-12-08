@@ -2079,23 +2079,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Spirit Rings Forty Three Sixty One maintain one seven zero knots onto Mito tower one two seven point two good day\"",
-    "[local-stt] tokens: [spirit rings forty three sixty one maintain one seven zero knots onto mito tower one two seven point two good day]",
-    "[local-stt]   [6,13) \"maintain [speed] {speed_steps}\" -\u003e [S170/UMITOE] (evidence 18.40)",
-    "[local-stt]   [13,19) \"tower {frequency}\" -\u003e [TO/127200] (evidence 9.40)",
-    "[local-stt]   [19,21) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.05)",
-    "[local-stt] callsign NKS4261 [0,6): evidence 12.33 (name 0.88, ident 0.80), instructions 25.85 [S170/UMITOE TO/127200]",
-    "[local-stt]   [6,13) \"maintain [speed] {speed_steps}\" -\u003e [S170/UMITOE] (evidence 18.40)",
-    "[local-stt]   [13,19) \"tower {frequency}\" -\u003e [TO/127200] (evidence 9.40)",
-    "[local-stt]   [19,21) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.05)",
-    "[local-stt] callsign NKS4261 [0,5): evidence 9.05 (name 0.88, ident 0.60), instructions 25.85 [S170/UMITOE TO/127200]",
-    "[local-stt]   [6,13) \"maintain [speed] {speed_steps}\" -\u003e [S170/UMITOE] (evidence 18.40)",
-    "[local-stt]   [13,19) \"tower {frequency}\" -\u003e [TO/127200] (evidence 9.40)",
-    "[local-stt]   [19,21) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.05)",
-    "[local-stt] callsign NKS4261 [0,1): evidence 2.39 (name 0.90, ident 0.00), instructions 25.85 [S170/UMITOE TO/127200]",
-    "[local-stt] === DecodeTranscript END: \"NKS4261 S170/UMITOE TO/127200\" (time=55.4014ms) ==="
-  ],
   "report": "2026-11-21/163936.410-1880"
 }

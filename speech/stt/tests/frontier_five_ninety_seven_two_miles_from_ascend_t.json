@@ -817,16 +817,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"frontier five ninety seven two miles from ascend turn right heading two one zero descend maintain three thousand six hundred until established cleared ias runway two four approach\"",
-    "[local-stt] tokens: [frontier five ninety seven two miles from ascend turn right heading two one zero descend maintain three thousand six hundred until established cleared ias runway two four approach]",
-    "[local-stt]   [8,14) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R210] (evidence 12.65)",
-    "[local-stt]   [14,20) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D36] (evidence 20.20)",
-    "[local-stt]   [20,22) \"until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [] (evidence 8.80)",
-    "[local-stt]   [22,28) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI4] (evidence 12.34)",
-    "[local-stt] callsign CXK597 [1,4): evidence 7.35 (name 0.00, ident 1.00), instructions 46.99 [R210 D36 CI4]",
-    "[local-stt] === DecodeTranscript END: \"CXK597 R210 D36 CI4\" (time=82.736ms) ==="
-  ],
   "report": "2026-12-05/152354.266-1952"
 }

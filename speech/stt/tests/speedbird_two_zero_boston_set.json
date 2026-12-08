@@ -12,11 +12,5 @@
   "callsign": "",
   "command": "",
   "stt_aircraft": {},
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Speedbird Two Zero Boston Center\"",
-    "[local-stt] tokens: [speedbird two zero boston center]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=0s) ==="
-  ],
   "report": "2026-11-21/052409.342-1726"
 }

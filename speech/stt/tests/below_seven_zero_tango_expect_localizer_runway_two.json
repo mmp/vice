@@ -549,15 +549,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Palais seven zulu tango expect localizer runway two five approach depart Cliffy heading one zero five descend via the arrival except maintain five thousand\"",
-    "[local-stt] tokens: [palais seven zulu tango expect localizer runway two five approach depart cliffy heading one zero five descend via the arrival except maintain five thousand]",
-    "[local-stt]   [4,10) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EL25] (evidence 19.55)",
-    "[local-stt]   [10,16) \"depart {fix} [heading] {heading}\" -\u003e [DCLIFY/H105] (evidence 16.40)",
-    "[local-stt]   [16,24) \"descend|descending via [the] star|stars|arrival [{except}]\" -\u003e [DVS/A50] (evidence 24.25)",
-    "[local-stt] callsign N7ZT [1,4): evidence 7.90 (name 0.00, ident 1.00), instructions 54.20 [EL25 DCLIFY/H105 DVS/A50]",
-    "[local-stt] === DecodeTranscript END: \"N7ZT EL25 DCLIFY/H105 DVS/A50\" (time=20.9179ms) ==="
-  ],
   "report": "2026-11-20/161628.164-132"
 }

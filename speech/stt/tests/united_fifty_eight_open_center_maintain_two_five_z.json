@@ -197,16 +197,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Fifty Eight open center maintain two five zero knots  then descend and maintain flight level two four zero\"",
-    "[local-stt] tokens: [united fifty eight open center maintain two five zero knots then descend and maintain flight level two four zero]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt]   [5,10) \"maintain [speed] {speed_steps}\" -\u003e [S250] (evidence 12.40)",
-    "[local-stt]   [10,11) \"then|than\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [11,19) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [TD240] (evidence 21.20)",
-    "[local-stt] callsign UAL58 [0,3): evidence 8.45 (name 1.00, ident 1.00), instructions 33.35 [S250 TD240]",
-    "[local-stt] === DecodeTranscript END: \"UAL58 S250 TD240\" (time=19.7271ms) ==="
-  ],
   "report": "2026-11-20/221426.707-883"
 }

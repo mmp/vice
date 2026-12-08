@@ -142,16 +142,5 @@
       "TrackingController": "1E"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Endeavor 52 12 Wilmington Approach expect the visual two four cleared direct to Topsy descend and maintain three thousand.\"",
-    "[local-stt] tokens: [endeavor 52 12 wilmington approach expect the visual two four cleared direct to topsy descend and maintain three thousand]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [5,10) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA24] (evidence 12.60)",
-    "[local-stt]   [10,14) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DTOPSY] (evidence 10.63)",
-    "[local-stt]   [14,19) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D30] (evidence 15.40)",
-    "[local-stt] callsign EDV5212 [0,3): evidence 10.40 (name 1.00, ident 1.00), instructions 34.73 [EVA24 DTOPSY D30]",
-    "[local-stt] === DecodeTranscript END: \"EDV5212 EVA24 DTOPSY D30\" (time=10.3519ms) ==="
-  ],
   "report": "2026-11-22/210957.237-2023"
 }

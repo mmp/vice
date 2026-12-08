@@ -174,12 +174,5 @@
       "TrackingController": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Jet Three Seventy Five you with me\"",
-    "[local-stt] tokens: [jet three seventy five you with me]",
-    "[local-stt] callsign EJM375 [0,4): evidence 9.50 (name 0.90, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"EJM375 AGAIN\" (time=1.098209ms) ==="
-  ],
   "report": "2026-11-30/014405.219-2730"
 }

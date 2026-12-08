@@ -262,13 +262,5 @@
       "ControllerFrequency": "5P"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november nine victor uniform squawk two six two five\"",
-    "[local-stt] tokens: [november nine victor uniform squawk two six two five]",
-    "[local-stt]   [4,9) \"squawk [code] {squawk}\" -\u003e [SQ2625] (evidence 10.45)",
-    "[local-stt] callsign N599VU [0,4): evidence 14.20 (name 1.00, ident 0.85), instructions 8.45 [SQ2625]",
-    "[local-stt] === DecodeTranscript END: \"N599VU SQ2625\" (time=21.6231ms) ==="
-  ],
   "report": "2026-12-05/230036.556-2196"
 }

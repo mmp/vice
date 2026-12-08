@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "FDX633",
   "command": "SAYAGAIN/CALLSIGN",
-  "reason": "SWA633 and FDX633 are both on frequency and the airline cannot be told from the audio",
   "stt_aircraft": {
     "Fedex six 33 heavy": {
       "Callsign": "FDX633",
@@ -159,13 +158,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest six 33 expect the visual approach two eight right\"",
-    "[local-stt] tokens: [southwest six 33 expect the visual approach two eight right]",
-    "[local-stt]   [3,10) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA28R] (evidence 13.60)",
-    "[local-stt] callsign SWA633 [0,3): evidence 11.35 (name 1.00, ident 1.00), instructions 11.60 [EVA28R]",
-    "[local-stt] === DecodeTranscript END: \"SWA633 EVA28R\" (time=7.0699ms) ==="
-  ],
   "report": "2026-11-29/003152.962-210"
 }

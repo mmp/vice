@@ -10,7 +10,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
   "callsign": "WJA64",
   "command": "CORRECTION SMIN",
-  "reason": "why is FFT4605's callsign being used? Shouldn't it be WJA64, who is intended to get the instruction?",
   "stt_aircraft": {
     "Avianca eight 41": {
       "Callsign": "AVA841",
@@ -1202,12 +1201,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"negative that that was for  sixty four west jet sixty four slow to final approach speed\"",
-    "[local-stt] tokens: [negative that that was for sixty four west jet sixty four slow to final approach speed]",
-    "[local-stt]   [10,15) \"reduce|slow [to] [your] final|minimum [approach] [speed]\" -\u003e [SMIN] (evidence 12.05)",
-    "[local-stt] === DecodeTranscript END: \"FFT4605 CORRECTION SMIN\" (time=16.2199ms) ==="
-  ],
   "report": "2026-12-05/055055.666-1664"
 }

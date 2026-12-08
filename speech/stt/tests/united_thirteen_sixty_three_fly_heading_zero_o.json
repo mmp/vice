@@ -585,13 +585,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United thirteen sixty three fly heading zero one\"",
-    "[local-stt] tokens: [united thirteen sixty three fly heading zero one]",
-    "[local-stt]   [4,8) \"fly heading {heading}\" -\u003e [H010] (evidence 9.25)",
-    "[local-stt] callsign UAL1363 [0,4): evidence 13.80 (name 1.00, ident 1.00), instructions 7.25 [H010]",
-    "[local-stt] === DecodeTranscript END: \"UAL1363 H010\" (time=5.7582ms) ==="
-  ],
   "report": "2026-12-02/052444.205-9742"
 }

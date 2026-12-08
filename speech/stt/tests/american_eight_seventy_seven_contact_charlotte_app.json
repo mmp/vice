@@ -772,14 +772,5 @@
       "TrackingController": "1H"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American eight seventy seven contact charlotte approach on one three two point seven have a good one\"",
-    "[local-stt] tokens: [american eight seventy seven contact charlotte approach on one three two point seven have a good one]",
-    "[local-stt]   [6,13) \"[{facility_word}] [{facility_word}] approach|departure|center [on] {frequency}\" -\u003e [FC] (evidence 12.50)",
-    "[local-stt]   [13,17) \"have [a] good|nice|great day|night|evening|one|1\" -\u003e [] (evidence 5.65)",
-    "[local-stt] callsign AAL877 [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 15.15 [FC]",
-    "[local-stt] === DecodeTranscript END: \"AAL877 FC\" (time=15.4986ms) ==="
-  ],
   "report": "2026-11-29/000333.907-88"
 }

@@ -365,14 +365,5 @@
       "TrackingController": "50"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest 96 19 descend via the riddle three arrival Will Rogers landing south to Will Rogers altimeter three zero zero six\"",
-    "[local-stt] tokens: [southwest 96 19 descend via the riddle three arrival will rogers landing south to will rogers altimeter three zero zero six]",
-    "[local-stt]   [3,9) \"descend|descending via [the] {star} [arrival] [{except}]\" -\u003e [DVS] (evidence 11.80)",
-    "[local-stt]   [16,21) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 15.20)",
-    "[local-stt] callsign SWA9619 [0,3): evidence 13.15 (name 1.00, ident 1.00), instructions 24.00 [DVS]",
-    "[local-stt] === DecodeTranscript END: \"SWA9619 DVS\" (time=17.3706ms) ==="
-  ],
   "report": "2026-11-20/051326.767-67"
 }

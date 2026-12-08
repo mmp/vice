@@ -129,11 +129,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Brickyard Thirty Nine Forty Five contact Buffalo tower good day\"",
-    "[local-stt] tokens: [brickyard thirty nine forty five contact buffalo tower good day]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=501.1µs) ==="
-  ],
   "report": "2026-11-20/212356.791-825"
 }

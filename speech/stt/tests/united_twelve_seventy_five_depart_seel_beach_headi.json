@@ -2150,14 +2150,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Twelve Seventy Five depart SEAL BEACH heading three six zero after SEAL BEACH descend and maintain five thousand\"",
-    "[local-stt] tokens: [united twelve seventy five depart seal beach heading three six zero after seal beach descend and maintain five thousand]",
-    "[local-stt]   [4,11) \"depart {fix} [heading] {heading}\" -\u003e [DSLI/H360] (evidence 18.15)",
-    "[local-stt]   [11,19) \"after|at {fix} descend [and] maintain {altitude_fl}\" -\u003e [ASLI/D50] (evidence 22.70)",
-    "[local-stt] callsign UAL1275 [0,4): evidence 13.55 (name 1.00, ident 1.00), instructions 36.85 [DSLI/H360 ASLI/D50]",
-    "[local-stt] === DecodeTranscript END: \"UAL1275 DSLI/H360 ASLI/D50\" (time=17.2903ms) ==="
-  ],
   "report": "2026-11-20/165717.540-209"
 }

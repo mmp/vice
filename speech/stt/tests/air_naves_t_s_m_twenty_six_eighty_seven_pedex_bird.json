@@ -936,13 +936,5 @@
       "TrackingController": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Naves TSM 26 87 Felix Birch you expect a visual approach two five left\"",
-    "[local-stt] tokens: [naves tsm 26 87 felix birch you expect a visual approach two five left]",
-    "[local-stt]   [7,14) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA25L] (evidence 14.50)",
-    "[local-stt] callsign VTM2687 [0,4): evidence 9.97 (name 0.75, ident 1.00), instructions 12.50 [EVA25L]",
-    "[local-stt] === DecodeTranscript END: \"VTM2687 EVA25L\" (time=9.2524ms) ==="
-  ],
   "report": "2026-11-23/061958.021-2089"
 }

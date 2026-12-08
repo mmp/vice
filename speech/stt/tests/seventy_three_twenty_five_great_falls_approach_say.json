@@ -135,14 +135,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Horizon Air 73 25 Great Falls Approach say approach request\"",
-    "[local-stt] tokens: [horizon air 73 25 great falls approach say approach request]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,10) \"say request\" -\u003e [GA] (evidence 4.20)",
-    "[local-stt] callsign QXE7325 [0,4): evidence 13.65 (name 1.00, ident 1.00), instructions 4.30 [GA]",
-    "[local-stt] === DecodeTranscript END: \"QXE7325 GA\" (time=7.7345ms) ==="
-  ],
   "report": "2026-12-02/070847.526-9896"
 }

@@ -1,0 +1,545 @@
+{
+  "time": "2026-11-30T14:30:30.489003951Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "COHILMRYIMSXEXWLKI3CUPA6I6",
+  "transcript": "november four seven zero uniform alfa go ahead",
+  "retry_transcript": "november four seven zero uniform alfa go ahead",
+  "whisper_duration_ms": 219.255,
+  "audio_duration_ms": 3912,
+  "processor": "GPU: AMD Radeon RX 9070 XT (16304MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "N470UA",
+  "command": "GA",
+  "stt_aircraft": {
+    "Lindbergh 41 77": {
+      "Callsign": "GJS4177",
+      "AircraftType": "CRJ7",
+      "Fixes": {
+        "Bulger": "BULGR",
+        "Chadman": "CHDMN",
+        "Clarz": "CLARZ",
+        "Covul": "COVUL",
+        "Cower": "COWRR",
+        "Crackle": "CRAKL",
+        "Cutz": "CUTZZ",
+        "Dubbv": "DUBBV",
+        "Fat": "PHATT",
+        "Femko": "FEMKO",
+        "Hugs": "HUGGZ",
+        "Hyper": "HYPER",
+        "Logow": "LOGOW",
+        "Noggle": "NOGGL",
+        "Nux": "NOOXX",
+        "Pat Way": "PATWY",
+        "Washington Dulles": "KIAD",
+        "carlet": "CRLET"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 19C": "I9C",
+        "ILS Runway 19L": "I9L",
+        "ILS Runway 19R": "I9R",
+        "RNAV Y Runway 19C": "R9C",
+        "RNAV Y Runway 19L": "R9L",
+        "RNAV Y Runway 19R": "R9R",
+        "Visual Runway 19C": "V9C",
+        "Visual Runway 19L": "V9L",
+        "Visual Runway 19R": "V9R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one niner center": "19C",
+        "visual approach runway one niner left": "19L",
+        "visual approach runway one niner right": "19R",
+        "visual one niner center": "19C",
+        "visual one niner left": "19L",
+        "visual one niner right": "19R",
+        "visual runway one niner center": "19C",
+        "visual runway one niner left": "19L",
+        "visual runway one niner right": "19R"
+      },
+      "ApproachFixes": {
+        "I9C": {
+          "Bulger": "BULGR",
+          "Chadman": "CHDMN",
+          "Clarz": "CLARZ",
+          "Covul": "COVUL",
+          "Cower": "COWRR",
+          "Crackle": "CRAKL",
+          "Cutz": "CUTZZ",
+          "Dubbv": "DUBBV",
+          "Femko": "FEMKO",
+          "Hugs": "HUGGZ",
+          "Logow": "LOGOW",
+          "Noggle": "NOGGL",
+          "Nux": "NOOXX",
+          "Pat Way": "PATWY",
+          "carlet": "CRLET"
+        },
+        "I9L": {
+          "Domse": "DOMSE",
+          "Dubbv": "DUBBV",
+          "Host": "HOSTT",
+          "Hugs": "HUGGZ",
+          "Larky": "LARKY",
+          "Lefy": "LEFFY",
+          "Lemiu": "LEMIU",
+          "Logow": "LOGOW",
+          "Loot": "LOOOT",
+          "Noggle": "NOGGL",
+          "Pat Way": "PATWY",
+          "Threat": "THRET",
+          "Tooper": "TOOPR",
+          "forkle": "FORKL"
+        },
+        "I9R": {
+          "Dubbv": "DUBBV",
+          "Hugs": "HUGGZ",
+          "Mulky": "MULKY",
+          "Noggle": "NOGGL",
+          "Raggy": "RAGGY",
+          "Raise": "RAYZE",
+          "Randon": "RNDON",
+          "Reece": "RIECE",
+          "Rubens": "RUBNZ",
+          "reckon": "REKKN",
+          "rowan": "ROWYN"
+        },
+        "R9C": {
+          "Bulger": "BULGR",
+          "Chadman": "CHDMN",
+          "Clarz": "CLARZ",
+          "Covul": "COVUL",
+          "Cower": "COWRR",
+          "Crackle": "CRAKL",
+          "Cutz": "CUTZZ",
+          "Dubbv": "DUBBV",
+          "Femko": "FEMKO",
+          "Hugs": "HUGGZ",
+          "Logow": "LOGOW",
+          "Noggle": "NOGGL",
+          "Nux": "NOOXX",
+          "Pat Way": "PATWY",
+          "carlet": "CRLET"
+        },
+        "R9L": {
+          "Domse": "DOMSE",
+          "Dubbv": "DUBBV",
+          "Host": "HOSTT",
+          "Hugs": "HUGGZ",
+          "Larky": "LARKY",
+          "Lefy": "LEFFY",
+          "Lemiu": "LEMIU",
+          "Logow": "LOGOW",
+          "Loot": "LOOOT",
+          "Noggle": "NOGGL",
+          "Pat Way": "PATWY",
+          "Threat": "THRET",
+          "Tooper": "TOOPR",
+          "forkle": "FORKL"
+        },
+        "R9R": {
+          "Dubbv": "DUBBV",
+          "Hugs": "HUGGZ",
+          "Mulky": "MULKY",
+          "Noggle": "NOGGL",
+          "Raggy": "RAGGY",
+          "Raise": "RAYZE",
+          "Randon": "RNDON",
+          "Reece": "RIECE",
+          "Rubens": "RUBNZ",
+          "reckon": "REKKN",
+          "rowan": "ROWYN"
+        },
+        "V9C": {
+          "Chadman": "CHDMN",
+          "Clarz": "CLARZ",
+          "Covul": "COVUL",
+          "Cower": "COWRR",
+          "Crackle": "CRAKL",
+          "Cutz": "CUTZZ",
+          "Femko": "FEMKO",
+          "Nux": "NOOXX",
+          "carlet": "CRLET"
+        },
+        "V9L": {
+          "Domse": "DOMSE",
+          "Larky": "LARKY",
+          "Lefy": "LEFFY",
+          "Lemiu": "LEMIU",
+          "Loot": "LOOOT",
+          "Threat": "THRET",
+          "Tooper": "TOOPR",
+          "forkle": "FORKL"
+        },
+        "V9R": {
+          "Mulky": "MULKY",
+          "Raggy": "RAGGY",
+          "Raise": "RAYZE",
+          "Randon": "RNDON",
+          "Reece": "RIECE",
+          "Rubens": "RUBNZ",
+          "reckon": "REKKN",
+          "rowan": "ROWYN"
+        }
+      },
+      "AssignedApproach": "RNAV Y Runway 19C",
+      "DepartureAirport": "KEWR",
+      "STAR": "HYPER1",
+      "Route": [
+        "HYPER",
+        "PHATT",
+        "KIAD"
+      ],
+      "Altitude": 14000,
+      "Heading": 253,
+      "Speed": 318,
+      "State": "arrival",
+      "ControllerFrequency": "3V",
+      "TrackingController": "3V",
+      "LAHSORunways": [
+        "12",
+        "30",
+        "12",
+        "30"
+      ]
+    },
+    "T-B-M nine hundred zero alpha x-ray": {
+      "Callsign": "N930AX/T",
+      "AircraftType": "TBM9",
+      "Fixes": {
+        "Bins": "BINNS",
+        "Bruh": "BRUHH",
+        "CASANOVA": "CSN",
+        "Dorge": "DORGE",
+        "Duding": "DUDNG",
+        "Giggy": "GIGEY",
+        "Husel": "HUSEL",
+        "Hyper": "HYPER",
+        "Jukik": "JUKIK",
+        "Lurch": "LIRCH",
+        "Manny": "MANNE",
+        "Mowat": "MOWAT",
+        "Sav": "SAVVV",
+        "Sigby": "SIGBE",
+        "Ticon": "TICON",
+        "Washington Manassas Harry P. Davis": "KHEF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 16L": "I6L",
+        "RNAV Runway 16L": "R6L",
+        "RNAV Runway 16R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one six left": "16L",
+        "visual approach runway one six right": "16R",
+        "visual one six left": "16L",
+        "visual one six right": "16R",
+        "visual runway one six left": "16L",
+        "visual runway one six right": "16R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "Dorge": "DORGE",
+          "Giggy": "GIGEY",
+          "Manny": "MANNE"
+        },
+        "R6L": {
+          "CASANOVA": "CSN",
+          "Dorge": "DORGE",
+          "Duding": "DUDNG",
+          "Giggy": "GIGEY",
+          "Jukik": "JUKIK",
+          "Manny": "MANNE",
+          "Sav": "SAVVV"
+        },
+        "R6R": {
+          "Anecu": "ANECU",
+          "CASANOVA": "CSN",
+          "Citrus": "WTRUS",
+          "Manny": "MANNE",
+          "Sav": "SAVVV",
+          "Tikte": "TIKTE",
+          "Wumad": "WUMAD"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 16L",
+      "DepartureAirport": "KALB",
+      "STAR": "HYPER1",
+      "Route": [
+        "LIRCH",
+        "BINNS",
+        "HYPER",
+        "BRUHH",
+        "SIGBE",
+        "MOWAT",
+        "HUSEL",
+        "TICON",
+        "KHEF"
+      ],
+      "Altitude": 13994,
+      "Heading": 254,
+      "Speed": 280,
+      "State": "arrival",
+      "ControllerFrequency": "3V",
+      "TrackingController": "3V",
+      "AddressingForm": 1
+    },
+    "T-B-M nine sixty zero alpha x-ray": {
+      "Callsign": "N930AX/T",
+      "AircraftType": "TBM9",
+      "Fixes": {
+        "Bins": "BINNS",
+        "Bruh": "BRUHH",
+        "CASANOVA": "CSN",
+        "Dorge": "DORGE",
+        "Duding": "DUDNG",
+        "Giggy": "GIGEY",
+        "Husel": "HUSEL",
+        "Hyper": "HYPER",
+        "Jukik": "JUKIK",
+        "Lurch": "LIRCH",
+        "Manny": "MANNE",
+        "Mowat": "MOWAT",
+        "Sav": "SAVVV",
+        "Sigby": "SIGBE",
+        "Ticon": "TICON",
+        "Washington Manassas Harry P. Davis": "KHEF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 16L": "I6L",
+        "RNAV Runway 16L": "R6L",
+        "RNAV Runway 16R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one six left": "16L",
+        "visual approach runway one six right": "16R",
+        "visual one six left": "16L",
+        "visual one six right": "16R",
+        "visual runway one six left": "16L",
+        "visual runway one six right": "16R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "Dorge": "DORGE",
+          "Giggy": "GIGEY",
+          "Manny": "MANNE"
+        },
+        "R6L": {
+          "CASANOVA": "CSN",
+          "Dorge": "DORGE",
+          "Duding": "DUDNG",
+          "Giggy": "GIGEY",
+          "Jukik": "JUKIK",
+          "Manny": "MANNE",
+          "Sav": "SAVVV"
+        },
+        "R6R": {
+          "Anecu": "ANECU",
+          "CASANOVA": "CSN",
+          "Citrus": "WTRUS",
+          "Manny": "MANNE",
+          "Sav": "SAVVV",
+          "Tikte": "TIKTE",
+          "Wumad": "WUMAD"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 16L",
+      "DepartureAirport": "KALB",
+      "STAR": "HYPER1",
+      "Route": [
+        "LIRCH",
+        "BINNS",
+        "HYPER",
+        "BRUHH",
+        "SIGBE",
+        "MOWAT",
+        "HUSEL",
+        "TICON",
+        "KHEF"
+      ],
+      "Altitude": 13994,
+      "Heading": 254,
+      "Speed": 280,
+      "State": "arrival",
+      "ControllerFrequency": "3V",
+      "TrackingController": "3V",
+      "AddressingForm": 1
+    },
+    "T-B-M nine thirty zero alpha x-ray": {
+      "Callsign": "N930AX/T",
+      "AircraftType": "TBM9",
+      "Fixes": {
+        "Bins": "BINNS",
+        "Bruh": "BRUHH",
+        "CASANOVA": "CSN",
+        "Dorge": "DORGE",
+        "Duding": "DUDNG",
+        "Giggy": "GIGEY",
+        "Husel": "HUSEL",
+        "Hyper": "HYPER",
+        "Jukik": "JUKIK",
+        "Lurch": "LIRCH",
+        "Manny": "MANNE",
+        "Mowat": "MOWAT",
+        "Sav": "SAVVV",
+        "Sigby": "SIGBE",
+        "Ticon": "TICON",
+        "Washington Manassas Harry P. Davis": "KHEF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 16L": "I6L",
+        "RNAV Runway 16L": "R6L",
+        "RNAV Runway 16R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one six left": "16L",
+        "visual approach runway one six right": "16R",
+        "visual one six left": "16L",
+        "visual one six right": "16R",
+        "visual runway one six left": "16L",
+        "visual runway one six right": "16R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "Dorge": "DORGE",
+          "Giggy": "GIGEY",
+          "Manny": "MANNE"
+        },
+        "R6L": {
+          "CASANOVA": "CSN",
+          "Dorge": "DORGE",
+          "Duding": "DUDNG",
+          "Giggy": "GIGEY",
+          "Jukik": "JUKIK",
+          "Manny": "MANNE",
+          "Sav": "SAVVV"
+        },
+        "R6R": {
+          "Anecu": "ANECU",
+          "CASANOVA": "CSN",
+          "Citrus": "WTRUS",
+          "Manny": "MANNE",
+          "Sav": "SAVVV",
+          "Tikte": "TIKTE",
+          "Wumad": "WUMAD"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 16L",
+      "DepartureAirport": "KALB",
+      "STAR": "HYPER1",
+      "Route": [
+        "LIRCH",
+        "BINNS",
+        "HYPER",
+        "BRUHH",
+        "SIGBE",
+        "MOWAT",
+        "HUSEL",
+        "TICON",
+        "KHEF"
+      ],
+      "Altitude": 13994,
+      "Heading": 254,
+      "Speed": 280,
+      "State": "arrival",
+      "ControllerFrequency": "3V",
+      "TrackingController": "3V",
+      "AddressingForm": 1
+    },
+    "november four seven zero uniform alpha": {
+      "Callsign": "N470UA",
+      "Fixes": {
+        "Hagerstown Regional Richard A Henson": "KHGR",
+        "Shenandoah Valley": "KSHD"
+      },
+      "DepartureAirport": "KHGR",
+      "Altitude": 6500,
+      "Heading": 252,
+      "Speed": 104,
+      "State": "vfr flight following",
+      "ControllerFrequency": "3B"
+    },
+    "november niner three zero alpha x-ray": {
+      "Callsign": "N930AX",
+      "LastAddressed": true,
+      "AircraftType": "TBM9",
+      "Fixes": {
+        "Bins": "BINNS",
+        "Bruh": "BRUHH",
+        "CASANOVA": "CSN",
+        "Dorge": "DORGE",
+        "Duding": "DUDNG",
+        "Giggy": "GIGEY",
+        "Husel": "HUSEL",
+        "Hyper": "HYPER",
+        "Jukik": "JUKIK",
+        "Lurch": "LIRCH",
+        "Manny": "MANNE",
+        "Mowat": "MOWAT",
+        "Sav": "SAVVV",
+        "Sigby": "SIGBE",
+        "Ticon": "TICON",
+        "Washington Manassas Harry P. Davis": "KHEF"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 16L": "I6L",
+        "RNAV Runway 16L": "R6L",
+        "RNAV Runway 16R": "R6R"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway one six left": "16L",
+        "visual approach runway one six right": "16R",
+        "visual one six left": "16L",
+        "visual one six right": "16R",
+        "visual runway one six left": "16L",
+        "visual runway one six right": "16R"
+      },
+      "ApproachFixes": {
+        "I6L": {
+          "Dorge": "DORGE",
+          "Giggy": "GIGEY",
+          "Manny": "MANNE"
+        },
+        "R6L": {
+          "CASANOVA": "CSN",
+          "Dorge": "DORGE",
+          "Duding": "DUDNG",
+          "Giggy": "GIGEY",
+          "Jukik": "JUKIK",
+          "Manny": "MANNE",
+          "Sav": "SAVVV"
+        },
+        "R6R": {
+          "Anecu": "ANECU",
+          "CASANOVA": "CSN",
+          "Citrus": "WTRUS",
+          "Manny": "MANNE",
+          "Sav": "SAVVV",
+          "Tikte": "TIKTE",
+          "Wumad": "WUMAD"
+        }
+      },
+      "AssignedApproach": "RNAV Runway 16L",
+      "DepartureAirport": "KALB",
+      "STAR": "HYPER1",
+      "Route": [
+        "LIRCH",
+        "BINNS",
+        "HYPER",
+        "BRUHH",
+        "SIGBE",
+        "MOWAT",
+        "HUSEL",
+        "TICON",
+        "KHEF"
+      ],
+      "Altitude": 13994,
+      "Heading": 254,
+      "Speed": 280,
+      "State": "arrival",
+      "ControllerFrequency": "3V",
+      "TrackingController": "3V"
+    }
+  },
+  "report": "2026-11-30/143030.489-4390"
+}

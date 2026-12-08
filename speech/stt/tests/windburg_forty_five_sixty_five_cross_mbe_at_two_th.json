@@ -470,13 +470,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Lindburgh 45 65 cross Embay at two thousand.\"",
-    "[local-stt] tokens: [lindburgh 45 65 cross embay at two thousand]",
-    "[local-stt]   [3,8) \"cross {fix} {crossing}\" -\u003e [CEMBAY/A20] (evidence 11.40)",
-    "[local-stt] callsign GJS4565 [0,3): evidence 13.06 (name 0.95, ident 1.00), instructions 9.40 [CEMBAY/A20]",
-    "[local-stt] === DecodeTranscript END: \"GJS4565 CEMBAY/A20\" (time=2.720167ms) ==="
-  ],
   "report": "2026-12-01/052138.407-6464"
 }

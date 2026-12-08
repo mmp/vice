@@ -1294,15 +1294,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex Three Twenty Four, question Fedex Three Two Twenty Eight heavy turn right heading one two zero\"",
-    "[local-stt] tokens: [fedex three twenty four question fedex three two twenty eight heavy turn right heading one two zero]",
-    "[local-stt]   [11,17) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R120] (evidence 12.65)",
-    "[local-stt] callsign FDX3228 [0,4): evidence 8.54 (name 1.00, ident 0.60), instructions 10.65 [R120]",
-    "[local-stt]   [11,17) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R120] (evidence 12.65)",
-    "[local-stt] callsign FDX3228 [0,3): evidence 7.31 (name 1.00, ident 0.60), instructions 10.65 [R120]",
-    "[local-stt] === DecodeTranscript END: \"FDX3228 R120\" (time=26.7652ms) ==="
-  ],
   "report": "2026-11-21/162717.771-1815"
 }

@@ -2000,18 +2000,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two three three three to set and maintain one zero thousand\"",
-    "[local-stt] tokens: [november two three three three to set and maintain one zero thousand]",
-    "[local-stt]   [8,12) \"maintain [at] {altitude}\" -\u003e [A100] (evidence 12.05)",
-    "[local-stt] callsign N3333 [0,5): evidence 10.99 (name 1.00, ident 0.80), instructions 10.05 [A100]",
-    "[local-stt]   [8,12) \"maintain [at] {altitude}\" -\u003e [A100] (evidence 12.05)",
-    "[local-stt] callsign N3333 [0,6): evidence 10.25 (name 1.00, ident 0.67), instructions 10.05 [A100]",
-    "[local-stt]   [4,8) \"{thousands} [feet]\" -\u003e [A30] (evidence 2.49)",
-    "[local-stt]   [8,12) \"maintain [at] {altitude}\" -\u003e [A100] (evidence 12.05)",
-    "[local-stt] callsign N3333 [0,4): evidence 8.30 (name 1.00, ident 0.60), instructions 10.54 [A100]",
-    "[local-stt] === DecodeTranscript END: \"N3333 A100\" (time=21.6606ms) ==="
-  ],
   "report": "2026-11-21/164159.183-1892"
 }

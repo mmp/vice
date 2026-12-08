@@ -799,27 +799,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"southwest three six eight two ten miles from mbux turn left heading two two zero maintain three thousand until established on localizer cleared ias runway one nine left approach\"",
-    "[local-stt] tokens: [southwest three six eight two ten miles from mbux turn left heading two two zero maintain three thousand until established on localizer cleared ias runway one nine left approach]",
-    "[local-stt]   [9,15) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L220] (evidence 12.75)",
-    "[local-stt]   [15,22) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 25.25)",
-    "[local-stt]   [22,29) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI9L] (evidence 16.64)",
-    "[local-stt] callsign SWA362 [0,5): evidence 10.17 (name 1.00, ident 0.80), instructions 48.64 [L220 A30 CI9L]",
-    "[local-stt]   [9,15) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L220] (evidence 12.75)",
-    "[local-stt]   [15,22) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 25.25)",
-    "[local-stt]   [22,29) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI9L] (evidence 16.64)",
-    "[local-stt] callsign SWA362 [0,6): evidence 9.62 (name 1.00, ident 0.57), instructions 48.64 [L220 A30 CI9L]",
-    "[local-stt]   [9,15) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L220] (evidence 12.75)",
-    "[local-stt]   [15,22) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 25.25)",
-    "[local-stt]   [22,29) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI9L] (evidence 16.64)",
-    "[local-stt] callsign SWA362 [0,4): evidence 8.95 (name 1.00, ident 0.75), instructions 48.64 [L220 A30 CI9L]",
-    "[local-stt]   [9,15) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L220] (evidence 12.75)",
-    "[local-stt]   [15,22) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 25.25)",
-    "[local-stt]   [22,29) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI9L] (evidence 16.64)",
-    "[local-stt] callsign SWA362 [0,3): evidence 8.09 (name 1.00, ident 0.75), instructions 48.64 [L220 A30 CI9L]",
-    "[local-stt] === DecodeTranscript END: \"SWA362 L220 A30 CI9L\" (time=116.8055ms) ==="
-  ],
   "report": "2026-12-06/220323.447-3781"
 }

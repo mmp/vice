@@ -217,23 +217,5 @@
       "TrackingController": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november one two two sierra radar service terminated squawk VFR frequency change approved\"",
-    "[local-stt] tokens: [november one two two sierra radar service terminated squawk vfr frequency change approved]",
-    "[local-stt]   [5,8) \"radar services terminated\" -\u003e [RST] (evidence 9.87)",
-    "[local-stt]   [8,10) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
-    "[local-stt]   [10,13) \"frequency change approved\" -\u003e [] (evidence 12.15)",
-    "[local-stt] callsign N1227 [0,5): evidence 10.75 (name 1.00, ident 0.80), instructions 23.22 [RST]",
-    "[local-stt]   [5,8) \"radar services terminated\" -\u003e [RST] (evidence 9.87)",
-    "[local-stt]   [8,10) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
-    "[local-stt]   [10,13) \"frequency change approved\" -\u003e [] (evidence 12.15)",
-    "[local-stt] callsign N1227 [0,4): evidence 8.43 (name 1.00, ident 0.80), instructions 23.22 [RST]",
-    "[local-stt]   [5,8) \"radar services terminated\" -\u003e [RST] (evidence 9.87)",
-    "[local-stt]   [8,10) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
-    "[local-stt]   [10,13) \"frequency change approved\" -\u003e [] (evidence 12.15)",
-    "[local-stt] callsign N1227 [0,3): evidence 6.92 (name 1.00, ident 0.60), instructions 23.22 [RST]",
-    "[local-stt] === DecodeTranscript END: \"N1227 RST\" (time=12.6113ms) ==="
-  ],
   "report": "2026-11-22/204406.414-1989"
 }

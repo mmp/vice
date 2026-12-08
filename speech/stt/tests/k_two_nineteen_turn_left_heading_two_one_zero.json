@@ -729,13 +729,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Cair Two Nineteen turn left heading two one zero\"",
-    "[local-stt] tokens: [cair two nineteen turn left heading two one zero]",
-    "[local-stt]   [3,9) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L210] (evidence 13.40)",
-    "[local-stt] callsign KAP219 [0,3): evidence 7.15 (name 1.00, ident 1.00), instructions 11.40 [L210]",
-    "[local-stt] === DecodeTranscript END: \"KAP219 L210\" (time=4.8599ms) ==="
-  ],
   "report": "2026-11-29/165304.659-1307"
 }

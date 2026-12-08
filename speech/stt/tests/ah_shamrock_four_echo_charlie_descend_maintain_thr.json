@@ -249,13 +249,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"ah shamrock four echo charlie descend maintain three thousand\"",
-    "[local-stt] tokens: [ah shamrock four echo charlie descend maintain three thousand]",
-    "[local-stt]   [5,9) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D30] (evidence 13.50)",
-    "[local-stt] callsign EIN4EC [1,5): evidence 10.35 (name 1.00, ident 1.00), instructions 11.50 [D30]",
-    "[local-stt] === DecodeTranscript END: \"EIN4EC D30\" (time=3.5737ms) ==="
-  ],
   "report": "2026-11-26/215845.967-66"
 }

@@ -759,15 +759,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Twenty One Hundred characno factor cleared to wreck Smalls\"",
-    "[local-stt] tokens: [southwest twenty one hundred characno factor cleared to wreck smalls]",
-    "[local-stt]   [6,10) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DSMALZ] (evidence 7.90)",
-    "[local-stt] callsign SWA2100 [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 5.90 [DSMALZ]",
-    "[local-stt]   [6,10) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DSMALZ] (evidence 7.90)",
-    "[local-stt] callsign SWA2100 [0,5): evidence 12.54 (name 1.00, ident 1.00), instructions 5.90 [DSMALZ]",
-    "[local-stt] === DecodeTranscript END: \"SWA2100 DSMALZ\" (time=8.36ms) ==="
-  ],
   "report": "2026-12-02/044045.949-9304"
 }

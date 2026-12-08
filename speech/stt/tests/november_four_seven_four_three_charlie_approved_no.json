@@ -939,16 +939,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November four seven four three charlie approved november two eight zero five uniform traffic's at your nine o'clock two miles north eastbound as a t two ten climbing through fifty two hundred report in sight\"",
-    "[local-stt] tokens: [november four seven four three charlie approved november two eight zero five uniform traffics at your nine oclock two miles north eastbound as a t two ten climbing through fifty two hundred report in sight]",
-    "[local-stt]   [6,7) \"approved\" -\u003e [APPROVED] (evidence 3.70)",
-    "[local-stt]   [7,12) \"{letter} {altimeter_setting}\" -\u003e [] (evidence 12.10)",
-    "[local-stt]   [13,20) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/9/2/UNK] (evidence 14.01)",
-    "[local-stt]   [27,31) \"climb|climbing|climbed [and] [to] {altitude_fl}\" -\u003e [C52] (evidence 5.25)",
-    "[local-stt] callsign N4743C [0,6): evidence 17.75 (name 1.00, ident 1.00), instructions 28.06 [TRAFFIC/9/2/UNK C52]",
-    "[local-stt] === DecodeTranscript END: \"N4743C TRAFFIC/9/2/UNK C52\" (time=27.0294ms) ==="
-  ],
   "report": "2026-11-29/163815.547-1198"
 }

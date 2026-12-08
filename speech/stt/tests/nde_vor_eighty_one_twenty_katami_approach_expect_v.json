@@ -154,16 +154,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Endeavor eighty one twenty academy in protest expect vectors to the i l s rate two at rate of port reduce speed two two five zero then descend maintain seven thousand\"",
-    "[local-stt] tokens: [endeavor eighty one twenty academy in protest expect vectors to the i l s rate two at rate of port reduce speed two two five zero then descend maintain seven thousand]",
-    "[local-stt]   [7,16) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI8R] (evidence 16.58)",
-    "[local-stt]   [16,26) \"after|at {fix} reduce|slow|increase [speed] [to] {speed_value}\" -\u003e [ABARTS/S250] (evidence 13.74)",
-    "[local-stt]   [26,27) \"then|than\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [27,31) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [TD70] (evidence 14.55)",
-    "[local-stt] callsign EDV8120 [0,4): evidence 11.30 (name 1.00, ident 1.00), instructions 39.92 [EI8R ABARTS/S250 TD70]",
-    "[local-stt] === DecodeTranscript END: \"EDV8120 EI8R ABARTS/S250 TD70\" (time=32.6037ms) ==="
-  ],
   "report": "2026-11-24/235801.179-2"
 }

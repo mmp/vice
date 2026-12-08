@@ -301,18 +301,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta seven thirty seven\"",
-    "[local-stt] tokens: [delta seven thirty seven]",
-    "[local-stt] callsign DAL737 [0,4): evidence 11.95 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"DAL737 AGAIN\" (time=0s) ===",
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta seven thirty seven\"",
-    "[local-stt] tokens: [delta seven thirty seven]",
-    "[local-stt] callsign DAL737 [0,4): evidence 11.95 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"DAL737 AGAIN\" (time=516µs) ===",
-    "[local-stt] retry: first transcript \"delta seven thirty seven\" -\u003e \"DAL737 AGAIN\" is inconclusive; second transcript \"delta seven thirty seven\" -\u003e \"DAL737 AGAIN\"; the first stands"
-  ],
   "report": "2026-12-06/012549.614-2449"
 }

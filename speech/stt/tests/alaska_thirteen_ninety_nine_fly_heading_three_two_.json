@@ -959,14 +959,5 @@
       "TrackingController": "2F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Alaska 13 99 fly heading three two zero descend and maintain four thousand.\"",
-    "[local-stt] tokens: [alaska 13 99 fly heading three two zero descend and maintain four thousand]",
-    "[local-stt]   [3,8) \"fly heading {heading}\" -\u003e [H320] (evidence 10.65)",
-    "[local-stt]   [8,13) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
-    "[local-stt] callsign ASA1399 [0,3): evidence 11.60 (name 1.00, ident 1.00), instructions 22.05 [H320 D40]",
-    "[local-stt] === DecodeTranscript END: \"ASA1399 H320 D40\" (time=7.1376ms) ==="
-  ],
   "report": "2026-11-20/163210.760-159"
 }

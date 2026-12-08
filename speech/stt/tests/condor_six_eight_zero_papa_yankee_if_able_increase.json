@@ -365,13 +365,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"no six eight zero papa yankee if able increase speed two two one zero knots\"",
-    "[local-stt] tokens: [no six eight zero papa yankee if able increase speed two two one zero knots]",
-    "[local-stt]   [7,14) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S210] (evidence 15.85)",
-    "[local-stt] callsign N680PY [0,5): evidence 12.25 (name 0.00, ident 1.00), instructions 13.85 [S210]",
-    "[local-stt] === DecodeTranscript END: \"N680PY S210\" (time=10.7318ms) ==="
-  ],
   "report": "2026-11-30/010740.857-2563"
 }

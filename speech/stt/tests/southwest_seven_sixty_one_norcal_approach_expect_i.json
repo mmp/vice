@@ -1123,15 +1123,5 @@
       "TrackingController": "3S"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"South West Seven Sixty One workout approach expect ILS runway three zero latest information Oscar is current the oat meltable between nine and nine seven\"",
-    "[local-stt] tokens: [south west seven sixty one workout approach expect ils runway three zero latest information oscar is current the oat meltable between nine and nine seven]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,12) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI30] (evidence 15.60)",
-    "[local-stt]   [13,17) \"information {letter} [is] [current]\" -\u003e [ATIS/O] (evidence 15.05)",
-    "[local-stt] callsign SWA761 [0,5): evidence 12.37 (name 0.95, ident 1.00), instructions 28.75 [EI30 ATIS/O]",
-    "[local-stt] === DecodeTranscript END: \"SWA761 EI30 ATIS/O\" (time=25.2001ms) ==="
-  ],
   "report": "2026-11-23/210522.454-2433"
 }

@@ -370,15 +370,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"airfrans seven two juliett tango turn right heading two five zero maintain three thousand until established normal climb your kraero oscar progerly two eight rate maintain one nine zero now thats for now\"",
-    "[local-stt] tokens: [airfrans seven two juliett tango turn right heading two five zero maintain three thousand until established normal climb your kraero oscar progerly two eight rate maintain one nine zero now thats for now]",
-    "[local-stt]   [5,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R250] (evidence 12.90)",
-    "[local-stt]   [11,16) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 18.50)",
-    "[local-stt]   [25,33) \"maintain [speed] {speed_steps}\" -\u003e [S190] (evidence 13.10)",
-    "[local-stt] callsign AFR72JT [0,5): evidence 15.00 (name 0.95, ident 1.00), instructions 38.50 [R250 A30 S190]",
-    "[local-stt] === DecodeTranscript END: \"AFR72JT R250 A30 S190\" (time=34.7844ms) ==="
-  ],
   "report": "2026-11-30/132655.684-4173"
 }

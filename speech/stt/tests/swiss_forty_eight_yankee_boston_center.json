@@ -108,13 +108,5 @@
       "TrackingController": "17"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Swiss Forty Eight Yankee Boston Center Reg...\"",
-    "[local-stt] tokens: [swiss forty eight yankee boston center reg]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt] callsign SWR48Y [0,4): evidence 10.00 (name 1.00, ident 1.00), instructions 2.70 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=2.1431ms) ==="
-  ],
   "report": "2026-11-21/052518.881-1729"
 }

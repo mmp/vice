@@ -2139,12 +2139,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Six Ninety advise the bridge or the airport in sight\"",
-    "[local-stt] tokens: [united six ninety advise the bridge or the airport in sight]",
-    "[local-stt] callsign UAL690 [0,3): evidence 10.10 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"UAL690 AGAIN\" (time=12.1397ms) ==="
-  ],
   "report": "2026-12-01/015555.247-5869"
 }

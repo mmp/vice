@@ -1831,15 +1831,5 @@
       "TrackingController": "1X"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest two seventy three say or southwest two seventy three cleared approach\"",
-    "[local-stt] tokens: [southwest two seventy three say or southwest two seventy three cleared approach]",
-    "[local-stt]   [10,12) \"cleared|clear approach [runway {runway_number} [left|right|center]]\" -\u003e [C] (evidence 6.50)",
-    "[local-stt] callsign SWA273 [0,4): evidence 11.90 (name 1.00, ident 1.00), instructions 4.50 [C]",
-    "[local-stt]   [10,12) \"cleared|clear approach [runway {runway_number} [left|right|center]]\" -\u003e [C] (evidence 6.50)",
-    "[local-stt] callsign SWA273 [4,10): evidence 3.59 (name 0.63, ident 1.00), instructions 4.50 [C]",
-    "[local-stt] === DecodeTranscript END: \"SWA273 C\" (time=8.7732ms) ==="
-  ],
   "report": "2026-11-30/023301.931-2832"
 }

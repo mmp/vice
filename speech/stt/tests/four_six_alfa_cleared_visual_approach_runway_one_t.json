@@ -1039,13 +1039,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"four six alpha cleared visual report runway one three on merced\"",
-    "[local-stt] tokens: [four six alpha cleared visual report runway one three on merced]",
-    "[local-stt]   [3,9) \"cleared [for] [the] {approach} [approach]\" -\u003e [CR13] (evidence 8.45)",
-    "[local-stt] callsign N7946A [0,3): evidence 5.04 (name 0.00, ident 0.70), instructions 6.45 [CR13]",
-    "[local-stt] === DecodeTranscript END: \"N7946A CR13\" (time=9.1428ms) ==="
-  ],
   "report": "2026-11-21/163048.167-1836"
 }

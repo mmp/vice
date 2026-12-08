@@ -702,13 +702,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"southwest thirty seven twenty seven contact st louis tower one two zero point zero five\"",
-    "[local-stt] tokens: [southwest thirty seven twenty seven contact st louis tower one two zero point zero five]",
-    "[local-stt]   [5,15) \"contact {any_word} tower [{frequency}]\" -\u003e [TO/120050] (evidence 16.34)",
-    "[local-stt] callsign SWA3727 [0,5): evidence 17.15 (name 1.00, ident 1.00), instructions 14.34 [TO/120050]",
-    "[local-stt] === DecodeTranscript END: \"SWA3727 TO/120050\" (time=10.5226ms) ==="
-  ],
   "report": "2026-12-05/055916.883-1733"
 }

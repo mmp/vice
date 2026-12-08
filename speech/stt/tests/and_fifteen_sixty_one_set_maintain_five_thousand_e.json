@@ -559,14 +559,5 @@
       "ControllerFrequency": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Fifteen Sixty One seven maintain five thousand expo day descend\"",
-    "[local-stt] tokens: [united fifteen sixty one seven maintain five thousand expo day descend]",
-    "[local-stt]   [5,8) \"maintain [at] {altitude}\" -\u003e [A50] (evidence 9.70)",
-    "[local-stt]   [8,11) \"expedite descent|descend\" -\u003e [ED] (evidence 6.09)",
-    "[local-stt] callsign UAL1561 [0,4): evidence 13.80 (name 1.00, ident 1.00), instructions 11.79 [A50 ED]",
-    "[local-stt] === DecodeTranscript END: \"UAL1561 A50 ED\" (time=9.9618ms) ==="
-  ],
   "report": "2026-11-23/071154.948-2311"
 }

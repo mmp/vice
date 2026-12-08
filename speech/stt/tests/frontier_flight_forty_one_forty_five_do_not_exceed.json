@@ -1074,13 +1074,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Frontier Flight Forty One Forty Five do not exceed two two zero knots\"",
-    "[local-stt] tokens: [frontier flight forty one forty five do not exceed two two zero knots]",
-    "[local-stt]   [6,13) \"do not exceed {speed} [knots]\" -\u003e [S220-] (evidence 13.80)",
-    "[local-stt] callsign FFT4145 [0,6): evidence 17.90 (name 1.00, ident 1.00), instructions 11.80 [S220-]",
-    "[local-stt] === DecodeTranscript END: \"FFT4145 S220-\" (time=4.931ms) ==="
-  ],
   "report": "2026-11-20/164538.082-185"
 }

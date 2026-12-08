@@ -380,14 +380,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Six Seventy Nine expect ILS runway two five left approach cleared ILS runway two five left approach\"",
-    "[local-stt] tokens: [united six seventy nine expect ils runway two five left approach cleared ils runway two five left approach]",
-    "[local-stt]   [4,11) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5L] (evidence 19.90)",
-    "[local-stt]   [11,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI5L] (evidence 18.60)",
-    "[local-stt] callsign UAL679 [0,4): evidence 13.20 (name 1.00, ident 1.00), instructions 34.50 [EI5L CI5L]",
-    "[local-stt] === DecodeTranscript END: \"UAL679 EI5L CI5L\" (time=10.9426ms) ==="
-  ],
   "report": "2026-11-20/162009.855-135"
 }

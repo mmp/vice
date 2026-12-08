@@ -316,12 +316,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta 23 25 one eight zero knots until parts\"",
-    "[local-stt] tokens: [delta 23 25 one eight zero knots until parts]",
-    "[local-stt] callsign DAL2325 [0,3): evidence 9.20 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"DAL2325 AGAIN\" (time=4.7337ms) ==="
-  ],
   "report": "2026-11-30/035544.184-3250"
 }

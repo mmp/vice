@@ -360,13 +360,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"french nine two three seven descend and maintain six thousand\"",
-    "[local-stt] tokens: [french nine two three seven descend and maintain six thousand]",
-    "[local-stt]   [5,10) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D60] (evidence 16.15)",
-    "[local-stt] callsign FFT9237 [1,5): evidence 7.35 (name 0.00, ident 1.00), instructions 14.15 [D60]",
-    "[local-stt] === DecodeTranscript END: \"FFT9237 D60\" (time=4.5569ms) ==="
-  ],
   "report": "2026-12-04/042223.569-48"
 }

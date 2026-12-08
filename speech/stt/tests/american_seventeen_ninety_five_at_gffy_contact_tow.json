@@ -748,13 +748,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american seventeen ninety five at gffy contact tower\"",
-    "[local-stt] tokens: [american seventeen ninety five at gffy contact tower]",
-    "[local-stt]   [4,8) \"at {contact_fix} contact [{any_word}] tower [{frequency}]\" -\u003e [AJIFFY/TO] (evidence 8.36)",
-    "[local-stt] callsign AAL1795 [0,4): evidence 15.45 (name 1.00, ident 1.00), instructions 6.36 [AJIFFY/TO]",
-    "[local-stt] === DecodeTranscript END: \"AAL1795 AJIFFY/TO\" (time=3.6396ms) ==="
-  ],
   "report": "2026-12-04/193914.225-668"
 }

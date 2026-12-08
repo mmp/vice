@@ -576,17 +576,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Sixty Eight Fifty One maintain mach point eight zero\"",
-    "[local-stt] tokens: [united sixty eight fifty one maintain mach point eight zero]",
-    "[local-stt]   [5,10) \"[maintain] {mach_value}\" -\u003e [M80] (evidence 12.40)",
-    "[local-stt] callsign UAL6854 [0,5): evidence 12.18 (name 1.00, ident 0.80), instructions 10.40 [M80]",
-    "[local-stt]   [5,10) \"[maintain] {mach_value}\" -\u003e [M80] (evidence 12.40)",
-    "[local-stt] callsign UAL6854 [0,4): evidence 10.74 (name 1.00, ident 0.80), instructions 10.40 [M80]",
-    "[local-stt]   [5,10) \"[maintain] {mach_value}\" -\u003e [M80] (evidence 12.40)",
-    "[local-stt] callsign UAL6854 [0,3): evidence 7.16 (name 1.00, ident 0.60), instructions 10.40 [M80]",
-    "[local-stt] === DecodeTranscript END: \"UAL6854 M80\" (time=12.1816ms) ==="
-  ],
   "report": "2026-11-20/173001.027-232"
 }

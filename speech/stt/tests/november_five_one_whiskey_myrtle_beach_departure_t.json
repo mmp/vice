@@ -507,15 +507,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November Five One Whiskey Myrtle Beach departure turn right heading two seven zero climb maintain six thousand\"",
-    "[local-stt] tokens: [november five one whiskey myrtle beach departure turn right heading two seven zero climb maintain six thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [7,13) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R270] (evidence 13.95)",
-    "[local-stt]   [13,17) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C60] (evidence 13.25)",
-    "[local-stt] callsign N51W [0,4): evidence 12.10 (name 1.00, ident 1.00), instructions 27.20 [R270 C60]",
-    "[local-stt] === DecodeTranscript END: \"N51W R270 C60\" (time=13.0569ms) ==="
-  ],
   "report": "2026-11-30/022757.848-2809"
 }

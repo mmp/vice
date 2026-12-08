@@ -1269,14 +1269,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American eighty one ninety seven reduce speed to one seven zero knots maintain that until Ripit\"",
-    "[local-stt] tokens: [american eighty one ninety seven reduce speed to one seven zero knots maintain that until ripit]",
-    "[local-stt]   [5,12) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S170] (evidence 17.15)",
-    "[local-stt]   [12,16) \"maintain that|it until {fix}\" -\u003e [UNTILFIX/RIPIT] (evidence 12.00)",
-    "[local-stt] callsign AAL8197 [0,5): evidence 15.00 (name 1.00, ident 1.00), instructions 25.15 [S170/URIPIT]",
-    "[local-stt] === DecodeTranscript END: \"AAL8197 S170/URIPIT\" (time=9.309ms) ==="
-  ],
   "report": "2026-12-02/170648.525-10924"
 }

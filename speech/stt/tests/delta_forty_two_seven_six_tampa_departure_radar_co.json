@@ -960,15 +960,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Forty Two Seventy Six Tampa departure route at contact six miles southwest of Tampa climb and teen one two thousand\"",
-    "[local-stt] tokens: [delta forty two seventy six tampa departure route at contact six miles southwest of tampa climb and teen one two thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [9,13) \"contact {miles} miles [{compass}]\" -\u003e [] (evidence 14.60)",
-    "[local-stt]   [15,21) \"climb|climbing|climbed [and] [to] {altitude_fl}\" -\u003e [C120] (evidence 10.88)",
-    "[local-stt] callsign DAL4276 [0,5): evidence 14.20 (name 1.00, ident 1.00), instructions 26.48 [C120]",
-    "[local-stt] === DecodeTranscript END: \"DAL4276 C120\" (time=13.0455ms) ==="
-  ],
   "report": "2026-11-21/015313.616-1520"
 }

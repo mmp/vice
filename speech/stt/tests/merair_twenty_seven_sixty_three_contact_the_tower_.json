@@ -1394,13 +1394,5 @@
       "TrackingController": "C46"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Twenty Seven Sixty Three contact the tower one one eight point three\"",
-    "[local-stt] tokens: [american twenty seven sixty three contact the tower one one eight point three]",
-    "[local-stt]   [5,13) \"contact tower [{frequency}]\" -\u003e [TO/118300] (evidence 13.55)",
-    "[local-stt] callsign AAL2763 [0,5): evidence 17.85 (name 1.00, ident 1.00), instructions 11.55 [TO/118300]",
-    "[local-stt] === DecodeTranscript END: \"AAL2763 TO/118300\" (time=5.511ms) ==="
-  ],
   "report": "2026-11-23/223141.579-2647"
 }

@@ -551,17 +551,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"alaska five nine eight nine are you up\"",
-    "[local-stt] tokens: [alaska five nine eight nine are you up]",
-    "[local-stt]   [5,8) \"[are] you up|there\" -\u003e [UP] (evidence 3.65)",
-    "[local-stt] callsign ASA599 [0,5): evidence 9.49 (name 1.00, ident 0.80), instructions 1.65 [UP]",
-    "[local-stt]   [5,8) \"[are] you up|there\" -\u003e [UP] (evidence 3.65)",
-    "[local-stt] callsign ASA599 [0,4): evidence 7.59 (name 1.00, ident 0.75), instructions 1.65 [UP]",
-    "[local-stt]   [5,8) \"[are] you up|there\" -\u003e [UP] (evidence 3.65)",
-    "[local-stt] callsign ASA599 [0,3): evidence 6.72 (name 1.00, ident 0.75), instructions 1.65 [UP]",
-    "[local-stt] === DecodeTranscript END: \"ASA599 UP\" (time=17.2692ms) ==="
-  ],
   "report": "2026-12-05/015217.888-1140"
 }

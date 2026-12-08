@@ -215,15 +215,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"SkyWest 31 16 Big Sky departure radar contact cleared direct Hyval\"",
-    "[local-stt] tokens: [skywest 31 16 big sky departure radar contact cleared direct hyval]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [6,8) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [8,11) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DHYVAL] (evidence 9.65)",
-    "[local-stt] callsign SKW3116 [0,3): evidence 12.90 (name 1.00, ident 1.00), instructions 18.40 [DHYVAL]",
-    "[local-stt] === DecodeTranscript END: \"SKW3116 DHYVAL\" (time=4.6363ms) ==="
-  ],
   "report": "2026-11-24/003348.077-3669"
 }

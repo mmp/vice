@@ -1,0 +1,419 @@
+{
+  "time": "2026-11-28T23:46:50.834824779Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "LXSJIFYVVXT4EJYCQJHCINBET6",
+  "transcript": "Marx Six Forty one center welcome",
+  "retry_transcript": "Marx Six Forty One Center welcome",
+  "whisper_duration_ms": 385.311,
+  "audio_duration_ms": 1864,
+  "processor": "GPU: NVIDIA GeForce RTX 3070 (8232MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "",
+  "command": "",
+  "stt_aircraft": {
+    "American 84 11": {
+      "Callsign": "AAL8411",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Culto": "CULTO",
+        "Hespi": "HESPI",
+        "Smith": "SMTTH"
+      },
+      "DepartureAirport": "KMIA",
+      "Route": [
+        "HESPI",
+        "CULTO",
+        "SMTTH",
+        "KPIT"
+      ],
+      "Altitude": 32000,
+      "Heading": 325,
+      "Speed": 356,
+      "AssignedAltitude": 32000,
+      "State": "overflight",
+      "ControllerFrequency": "22",
+      "TrackingController": "22"
+    },
+    "Delta 73 94": {
+      "Callsign": "DAL7394",
+      "AircraftType": "BCS1",
+      "Fixes": {
+        "Montgomery": "MGMRY",
+        "Nokie": "NOKIE",
+        "Pandy": "PANDY",
+        "Twins": "TWINS"
+      },
+      "DepartureAirport": "KJFK",
+      "Route": [
+        "PANDY",
+        "TWINS",
+        "NOKIE",
+        "MGMRY",
+        "JAN",
+        "EIC",
+        "KPHX"
+      ],
+      "Altitude": 38000,
+      "Heading": 14,
+      "Speed": 441,
+      "AssignedAltitude": 38000,
+      "State": "overflight",
+      "ControllerFrequency": "20",
+      "TrackingController": "20"
+    },
+    "Delta four 91": {
+      "Callsign": "DAL491",
+      "AircraftType": "B712",
+      "Fixes": {
+        "Asheville": "KAVL",
+        "Atlanta": "KATL",
+        "Hartsfield": "KATL",
+        "Hutch": "HUCHH",
+        "SUGARLOAF MOUNTAIN": "SUG"
+      },
+      "DepartureAirport": "KATL",
+      "Route": [
+        "HUCHH",
+        "SUG",
+        "KAVL"
+      ],
+      "Altitude": 14000,
+      "Heading": 11,
+      "Speed": 368,
+      "AssignedAltitude": 23000,
+      "State": "departure",
+      "ControllerFrequency": "38",
+      "TrackingController": "38"
+    },
+    "E-R-J one thirty-five three six echo": {
+      "Callsign": "N8136E/T",
+      "AircraftType": "E135",
+      "Fixes": {
+        "Gimly": "GIMLY",
+        "Grant": "GRANT",
+        "LaGrange Callaway": "KLGC"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 3": "R3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "R3": {
+          "Hunog": "HUNOG",
+          "Sumde": "SUMDE",
+          "Toby": "TOGBE"
+        }
+      },
+      "DepartureAirport": "KIAD",
+      "Route": [
+        "GRANT",
+        "GIMLY",
+        "KLGC"
+      ],
+      "Altitude": 24000,
+      "Heading": 238,
+      "Speed": 390,
+      "AssignedAltitude": 24000,
+      "State": "arrival",
+      "ControllerFrequency": "32",
+      "TrackingController": "32",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "Embraer E-R-J one thirty-five three six echo": {
+      "Callsign": "N8136E/T",
+      "AircraftType": "E135",
+      "Fixes": {
+        "Gimly": "GIMLY",
+        "Grant": "GRANT",
+        "LaGrange Callaway": "KLGC"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 3": "R3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "R3": {
+          "Hunog": "HUNOG",
+          "Sumde": "SUMDE",
+          "Toby": "TOGBE"
+        }
+      },
+      "DepartureAirport": "KIAD",
+      "Route": [
+        "GRANT",
+        "GIMLY",
+        "KLGC"
+      ],
+      "Altitude": 24000,
+      "Heading": 238,
+      "Speed": 390,
+      "AssignedAltitude": 24000,
+      "State": "arrival",
+      "ControllerFrequency": "32",
+      "TrackingController": "32",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "Moxy six 48": {
+      "Callsign": "MXY648",
+      "AircraftType": "BCS3",
+      "Fixes": {
+        "HOLSTON MOUNTAIN": "HMV",
+        "SPARTANBURG": "SPA",
+        "Tri-Cities Regional TN/VA": "KTRI"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 23": "I23"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two three": "23",
+        "visual runway two three": "23",
+        "visual two three": "23"
+      },
+      "ApproachFixes": {
+        "I23": {
+          "GLADE SPRING": "GZG",
+          "Keipy": "KEIPY",
+          "Mocha": "MOCCA"
+        }
+      },
+      "DepartureAirport": "KTPA",
+      "Route": [
+        "SPA",
+        "HMV",
+        "KTRI"
+      ],
+      "Altitude": 30000,
+      "Heading": 349,
+      "Speed": 409,
+      "AssignedAltitude": 30000,
+      "State": "arrival",
+      "ControllerFrequency": "32",
+      "TrackingController": "32",
+      "LAHSORunways": [
+        "9",
+        "27"
+      ]
+    },
+    "United 30": {
+      "Callsign": "UAL30",
+      "AircraftType": "B739",
+      "Fixes": {
+        "Harry": "HAARY",
+        "Ozzi": "OZZZI",
+        "Tedgy": "TEDGE",
+        "Winning": "WINNG",
+        "bake": "GBAKE"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 27L": "I7L"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway two seven left": "27L",
+        "visual runway two seven left": "27L",
+        "visual two seven left": "27L"
+      },
+      "ApproachFixes": {
+        "I7L": {
+          "Depot": "DEPOT",
+          "Grumpy": "GRMPI",
+          "Romm": "ROMMM",
+          "Sejay": "SEJAY",
+          "Slava": "SLVAA"
+        }
+      },
+      "DepartureAirport": "KIAD",
+      "STAR": "OZZZI2",
+      "Route": [
+        "TEDGE",
+        "GBAKE",
+        "WINNG",
+        "OZZZI",
+        "HAARY",
+        "POSEY",
+        "KATL"
+      ],
+      "Altitude": 34000,
+      "Heading": 241,
+      "Speed": 374,
+      "AssignedAltitude": 34000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42"
+    },
+    "embraer phenom one hundred six golf sierra": {
+      "Callsign": "N856GS/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Columbus": "KCSG",
+        "Gimly": "GIMLY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 6": "I6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "I6": {
+          "Fenix": "FENIX",
+          "LAGRANGE": "LGC"
+        }
+      },
+      "DepartureAirport": "KIAD",
+      "Route": [
+        "GIMLY",
+        "KCSG"
+      ],
+      "Altitude": 24000,
+      "Heading": 253,
+      "Speed": 339,
+      "AssignedAltitude": 24000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "november eight five six golf sierra": {
+      "Callsign": "N856GS",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Columbus": "KCSG",
+        "Gimly": "GIMLY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 6": "I6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "I6": {
+          "Fenix": "FENIX",
+          "LAGRANGE": "LGC"
+        }
+      },
+      "DepartureAirport": "KIAD",
+      "Route": [
+        "GIMLY",
+        "KCSG"
+      ],
+      "Altitude": 24000,
+      "Heading": 253,
+      "Speed": 339,
+      "AssignedAltitude": 24000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "november eight one three six echo": {
+      "Callsign": "N8136E",
+      "AircraftType": "E135",
+      "Fixes": {
+        "Gimly": "GIMLY",
+        "Grant": "GRANT",
+        "LaGrange Callaway": "KLGC"
+      },
+      "CandidateApproaches": {
+        "RNAV Runway 3": "R3"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three": "3",
+        "visual runway three": "3",
+        "visual three": "3"
+      },
+      "ApproachFixes": {
+        "R3": {
+          "Hunog": "HUNOG",
+          "Sumde": "SUMDE",
+          "Toby": "TOGBE"
+        }
+      },
+      "DepartureAirport": "KIAD",
+      "Route": [
+        "GRANT",
+        "GIMLY",
+        "KLGC"
+      ],
+      "Altitude": 24000,
+      "Heading": 238,
+      "Speed": 390,
+      "AssignedAltitude": 24000,
+      "State": "arrival",
+      "ControllerFrequency": "32",
+      "TrackingController": "32",
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    },
+    "phenom one hundred six golf sierra": {
+      "Callsign": "N856GS/T",
+      "AircraftType": "E50P",
+      "Fixes": {
+        "Columbus": "KCSG",
+        "Gimly": "GIMLY"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 6": "I6"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway six": "6",
+        "visual runway six": "6",
+        "visual six": "6"
+      },
+      "ApproachFixes": {
+        "I6": {
+          "Fenix": "FENIX",
+          "LAGRANGE": "LGC"
+        }
+      },
+      "DepartureAirport": "KIAD",
+      "Route": [
+        "GIMLY",
+        "KCSG"
+      ],
+      "Altitude": 24000,
+      "Heading": 253,
+      "Speed": 339,
+      "AssignedAltitude": 24000,
+      "State": "arrival",
+      "ControllerFrequency": "42",
+      "TrackingController": "42",
+      "AddressingForm": 1,
+      "LAHSORunways": [
+        "13",
+        "31"
+      ]
+    }
+  },
+  "report": "2026-11-28/234650.834-4"
+}

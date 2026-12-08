@@ -355,16 +355,5 @@
       "ControllerFrequency": "1S"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Air Transport Six Ninety One turn left heading zero five zero maintain three thousand to establish now the localizer cleared ILS Yankee runway two\"",
-    "[local-stt] tokens: [air transport six ninety one turn left heading zero five zero maintain three thousand to establish now the localizer cleared ils yankee runway two]",
-    "[local-stt]   [5,11) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L050] (evidence 15.10)",
-    "[local-stt]   [11,14) \"maintain [at] {altitude}\" -\u003e [A30] (evidence 9.70)",
-    "[local-stt]   [18,19) \"localizer\" -\u003e [I] (evidence 5.45)",
-    "[local-stt]   [19,24) \"cleared [for] [the] {approach} [approach]\" -\u003e [CIY2] (evidence 14.90)",
-    "[local-stt] callsign ATN691 [0,5): evidence 15.15 (name 1.00, ident 1.00), instructions 37.15 [L050 A30 CIY2]",
-    "[local-stt] === DecodeTranscript END: \"ATN691 L050 A30 CIY2\" (time=19.0001ms) ==="
-  ],
   "report": "2026-12-02/154822.922-10701"
 }

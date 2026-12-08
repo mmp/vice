@@ -1003,14 +1003,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"remember four seven four three charlie traffic's at your one o'clock four miles northwestbound is a boeing seven three eight climbing descending through sixty three hundred\"",
-    "[local-stt] tokens: [remember four seven four three charlie traffics at your one oclock four miles northwestbound is a boeing seven three eight climbing descending through sixty three hundred]",
-    "[local-stt]   [6,13) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/1/4/UNK] (evidence 14.66)",
-    "[local-stt]   [21,25) \"descend|descending|descended [and] [to] {altitude_fl}\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 7.08)",
-    "[local-stt] callsign N4743C [0,6): evidence 12.80 (name 0.64, ident 1.00), instructions 17.74 [TRAFFIC/1/4/UNK SAYAGAIN/ALTITUDE]",
-    "[local-stt] === DecodeTranscript END: \"N4743C TRAFFIC/1/4/UNK SAYAGAIN/ALTITUDE\" (time=19.16ms) ==="
-  ],
   "report": "2026-11-29/164018.684-1206"
 }

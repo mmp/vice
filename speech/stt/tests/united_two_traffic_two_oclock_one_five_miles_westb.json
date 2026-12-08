@@ -79,14 +79,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United two traffic two o'clock one five miles westbound CRG seven that credible three six zero\"",
-    "[local-stt] tokens: [united two traffic two oclock one five miles westbound crg seven that credible three six zero]",
-    "[local-stt]   [2,8) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/2/15/UNK] (evidence 14.20)",
-    "[local-stt] callsign UAL2 [0,2): evidence 5.25 (name 1.00, ident 1.00), instructions 12.20 [TRAFFIC/2/15/UNK]",
-    "[local-stt] callsign UAL2 [0,4): evidence 1.79 (name 0.83, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"UAL2 TRAFFIC/2/15/UNK\" (time=36.1979ms) ==="
-  ],
   "report": "2026-11-21/034048.793-1702"
 }

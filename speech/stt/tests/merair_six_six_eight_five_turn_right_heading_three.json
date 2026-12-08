@@ -295,11 +295,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"rec six six zero five turn ranting three one zero cleared aisles report runway two eight rate\"",
-    "[local-stt] tokens: [rec six six zero five turn ranting three one zero cleared aisles report runway two eight rate]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=533µs) ==="
-  ],
   "report": "2026-11-26/060449.652-31"
 }

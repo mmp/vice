@@ -117,13 +117,5 @@
       "TrackingController": "1O"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Three Zero Seven Six cleared visual approach\"",
-    "[local-stt] tokens: [three zero seven six cleared visual approach]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign DAL3076 [0,4): evidence 10.55 (name 0.00, ident 1.00), instructions 2.10 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=2.5133ms) ==="
-  ],
   "report": "2026-11-30/144725.226-4508"
 }

@@ -830,14 +830,5 @@
       "TrackingController": "1D"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American seven thirty five cross Cedox at one zero thousand cross Jeldno at one zero thousand\"",
-    "[local-stt] tokens: [american seven thirty five cross cedox at one zero thousand cross jeldno at one zero thousand]",
-    "[local-stt]   [4,10) \"cross {fix} {crossing}\" -\u003e [CCEDOX/A100] (evidence 16.00)",
-    "[local-stt]   [10,16) \"cross {fix} {crossing}\" -\u003e [CJELNO/A100] (evidence 13.52)",
-    "[local-stt] callsign AAL735 [0,4): evidence 13.30 (name 1.00, ident 1.00), instructions 25.52 [CCEDOX/A100 CJELNO/A100]",
-    "[local-stt] === DecodeTranscript END: \"AAL735 CCEDOX/A100 CJELNO/A100\" (time=15.0564ms) ==="
-  ],
   "report": "2026-11-29/000802.901-130"
 }

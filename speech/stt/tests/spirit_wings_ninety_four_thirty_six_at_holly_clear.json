@@ -962,13 +962,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"spirit wings ninety four thirty six at holly cleared straight in ias approach runway one zero left\"",
-    "[local-stt] tokens: [spirit wings ninety four thirty six at holly cleared straight in ias approach runway one zero left]",
-    "[local-stt]   [6,17) \"at {fix_at} [cleared] [clear] straight [in] [for] [the] {approach} [approach]\" -\u003e [AHOLID/CSII0L] (evidence 20.64)",
-    "[local-stt] callsign NKS9436 [0,6): evidence 17.50 (name 1.00, ident 1.00), instructions 18.64 [AHOLID/CSII0L]",
-    "[local-stt] === DecodeTranscript END: \"NKS9436 AHOLID/CSII0L\" (time=15.7311ms) ==="
-  ],
   "report": "2026-12-06/220445.984-3790"
 }

@@ -2153,12 +2153,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Twenty Three Forty Nine tower one one eight point\"",
-    "[local-stt] tokens: [american twenty three forty nine tower one one eight point]",
-    "[local-stt] callsign AAL2349 [0,5): evidence 16.05 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"AAL2349 AGAIN\" (time=4.1649ms) ==="
-  ],
   "report": "2026-11-24/001627.423-3415"
 }

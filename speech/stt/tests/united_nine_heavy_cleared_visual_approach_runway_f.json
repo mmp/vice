@@ -541,14 +541,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united nine heavy cleared visual approach runway five left maintain one seven zero knots or greater until stadium\"",
-    "[local-stt] tokens: [united nine heavy cleared visual approach runway five left maintain one seven zero knots or greater until stadium]",
-    "[local-stt]   [3,9) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA5L] (evidence 14.85)",
-    "[local-stt]   [9,18) \"maintain [speed] {speed_steps}\" -\u003e [S170+/USTDUM] (evidence 26.40)",
-    "[local-stt] callsign UAL9 [0,3): evidence 8.35 (name 1.00, ident 1.00), instructions 37.25 [CVA5L S170+/USTDUM]",
-    "[local-stt] === DecodeTranscript END: \"UAL9 CVA5L S170+/USTDUM\" (time=17.9999ms) ==="
-  ],
   "report": "2026-12-04/041929.169-35"
 }

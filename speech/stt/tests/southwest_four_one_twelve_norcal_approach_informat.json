@@ -1276,16 +1276,5 @@
       "TrackingController": "3S"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"wesotl One Twelve Norquette Approach status information oscar is current the ocland altimeter two nine nine seven expect ILS four three three zero approach\"",
-    "[local-stt] tokens: [wesotl one twelve norquette approach status information oscar is current the ocland altimeter two nine nine seven expect ils four three three zero approach]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [6,10) \"information {letter} [is] [current]\" -\u003e [ATIS/O] (evidence 15.05)",
-    "[local-stt]   [12,17) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 13.50)",
-    "[local-stt]   [17,24) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI30] (evidence 16.20)",
-    "[local-stt] callsign SWA2112 [1,3): evidence 2.46 (name 0.00, ident 0.70), instructions 41.85 [ATIS/O EI30]",
-    "[local-stt] === DecodeTranscript END: \"SWA2112 ATIS/O EI30\" (time=24.154ms) ==="
-  ],
   "report": "2026-11-23/210556.913-2434"
 }

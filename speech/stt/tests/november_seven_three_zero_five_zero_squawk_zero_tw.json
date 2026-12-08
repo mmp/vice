@@ -207,13 +207,5 @@
       "ControllerFrequency": "5W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november seven three zero five zulu squawk zero two seven one\"",
-    "[local-stt] tokens: [november seven three zero five zulu squawk zero two seven one]",
-    "[local-stt]   [6,11) \"squawk [code] {squawk}\" -\u003e [SQ0271] (evidence 11.95)",
-    "[local-stt] callsign N7305Z [0,6): evidence 17.55 (name 1.00, ident 1.00), instructions 9.95 [SQ0271]",
-    "[local-stt] === DecodeTranscript END: \"N7305Z SQ0271\" (time=5.7266ms) ==="
-  ],
   "report": "2026-11-30/003719.542-2361"
 }

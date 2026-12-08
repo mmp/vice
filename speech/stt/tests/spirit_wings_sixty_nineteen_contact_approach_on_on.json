@@ -486,14 +486,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Spirit Wings 60 19 contact approach on one three three point seven have a good day\"",
-    "[local-stt] tokens: [spirit wings 60 19 contact approach on one three three point seven have a good day]",
-    "[local-stt]   [5,12) \"[{facility_word}] [{facility_word}] approach|departure|center [on] {frequency}\" -\u003e [FC] (evidence 13.40)",
-    "[local-stt]   [12,16) \"have [a] good|nice|great day|night|evening|one|1\" -\u003e [] (evidence 5.00)",
-    "[local-stt] callsign NKS6019 [0,4): evidence 15.75 (name 1.00, ident 1.00), instructions 15.40 [FC]",
-    "[local-stt] === DecodeTranscript END: \"NKS6019 FC\" (time=13.0921ms) ==="
-  ],
   "report": "2026-11-29/000612.304-112"
 }

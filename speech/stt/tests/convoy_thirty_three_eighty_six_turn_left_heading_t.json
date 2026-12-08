@@ -2264,13 +2264,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Envoy Thirty Three Eighty Six turn left turning three three zero to stop the local art\"",
-    "[local-stt] tokens: [envoy thirty three eighty six turn left turning three three zero to stop the local art]",
-    "[local-stt]   [5,12) \"[turn] [to] left [turn] {heading}\" -\u003e [L330] (evidence 12.21)",
-    "[local-stt] callsign ENY3386 [0,5): evidence 12.10 (name 1.00, ident 1.00), instructions 10.21 [L330]",
-    "[local-stt] === DecodeTranscript END: \"ENY3386 L330\" (time=7.7967ms) ==="
-  ],
   "report": "2026-11-23/233527.607-2989"
 }

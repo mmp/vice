@@ -259,19 +259,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Endeavor 51 31 you're eight miles from Grecko maintain three thousand till established cleared ILS two two approach speed one eight zero until Grecko\"",
-    "[local-stt] tokens: [endeavor 51 31 youre eight miles from grecko maintain three thousand till established cleared ils two two approach speed one eight zero until grecko]",
-    "[local-stt]   [8,13) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 17.45)",
-    "[local-stt]   [13,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI22] (evidence 12.95)",
-    "[local-stt]   [18,24) \"speed [to] {speed_steps}\" -\u003e [S180/UGREKO] (evidence 14.50)",
-    "[local-stt] callsign EDV5131 [0,3): evidence 11.95 (name 1.00, ident 1.00), instructions 38.90 [A30 CI22 S180/UGREKO]",
-    "[local-stt]   [8,13) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 17.45)",
-    "[local-stt]   [13,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI22] (evidence 12.95)",
-    "[local-stt]   [18,24) \"speed [to] {speed_steps}\" -\u003e [S180/UGREKO] (evidence 14.50)",
-    "[local-stt] callsign EDV5131 [0,4): evidence 11.50 (name 1.00, ident 1.00), instructions 38.90 [A30 CI22 S180/UGREKO]",
-    "[local-stt] === DecodeTranscript END: \"EDV5131 A30 CI22 S180/UGREKO\" (time=26.4581ms) ==="
-  ],
   "report": "2026-11-20/235354.094-1011"
 }

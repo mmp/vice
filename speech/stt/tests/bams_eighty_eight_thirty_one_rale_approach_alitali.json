@@ -1230,15 +1230,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Bahamas 88 31 Raleigh Approach Raleigh Tower three zero zero two expect the ILS runway two three to approach\"",
-    "[local-stt] tokens: [bahamas 88 31 raleigh approach raleigh tower three zero zero two expect the ils runway two three to approach]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [5,11) \"{misheard_words} {altimeter_setting}\" -\u003e [] (evidence 7.30)",
-    "[local-stt]   [11,19) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI3L] (evidence 18.30)",
-    "[local-stt] callsign BHS8831 [0,3): evidence 10.40 (name 1.00, ident 1.00), instructions 24.70 [EI3L]",
-    "[local-stt] === DecodeTranscript END: \"BHS8831 EI3L\" (time=11.4595ms) ==="
-  ],
   "report": "2026-11-30/210316.706-5369"
 }

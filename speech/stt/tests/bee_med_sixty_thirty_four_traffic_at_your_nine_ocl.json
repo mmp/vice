@@ -415,14 +415,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Piedmont Sixty Thirty Four traffic at your nine o'clock and seven miles is a VFR four thousand three hundred correction four thousand two hundred south westbound time is unknown\"",
-    "[local-stt] tokens: [piedmont sixty thirty four traffic at your nine oclock and seven miles is a vfr four thousand three hundred correction four thousand two hundred south westbound time is unknown]",
-    "[local-stt]   [4,12) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/9/17/UNK] (evidence 18.10)",
-    "[local-stt]   [15,24) \"{thousands} [feet]\" -\u003e [A42] (evidence 27.40)",
-    "[local-stt] callsign PDT6034 [0,4): evidence 14.05 (name 1.00, ident 1.00), instructions 41.50 [TRAFFIC/9/17/UNK A42]",
-    "[local-stt] === DecodeTranscript END: \"PDT6034 TRAFFIC/9/17/UNK A42\" (time=17.7353ms) ==="
-  ],
   "report": "2026-11-22/205614.089-2009"
 }

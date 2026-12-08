@@ -578,11 +578,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Nine Seventy Nine contact Memphis Center\"",
-    "[local-stt] tokens: [american nine seventy nine contact memphis center]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=518.3µs) ==="
-  ],
   "report": "2026-11-20/173021.219-233"
 }

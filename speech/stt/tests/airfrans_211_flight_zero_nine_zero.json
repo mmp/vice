@@ -392,13 +392,5 @@
       "ControllerFrequency": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Amflight Twenty One Ninety Flight XO Nine Zero\"",
-    "[local-stt] tokens: [amflight twenty one ninety flight xo nine zero]",
-    "[local-stt] callsign AMF2119 [0,4): evidence 10.79 (name 1.00, ident 0.80), instructions 0.00 []",
-    "[local-stt] callsign AMF2119 [0,3): evidence 7.16 (name 1.00, ident 0.60), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"AMF2119 AGAIN\" (time=14.2848ms) ==="
-  ],
   "report": "2026-11-23/072230.545-2363"
 }

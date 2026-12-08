@@ -570,16 +570,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Aveo two thirty three New York departure radar contact turn left heading one five zero when able to proceed direct Beads\"",
-    "[local-stt] tokens: [aveo two thirty three new york departure radar contact turn left heading one five zero when able to proceed direct beads]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [9,16) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L150] (evidence 15.72)",
-    "[local-stt]   [18,21) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DBEADS] (evidence 10.15)",
-    "[local-stt] callsign VXP233 [0,4): evidence 6.28 (name 0.64, ident 1.00), instructions 32.62 [DBEADS]",
-    "[local-stt] === DecodeTranscript END: \"VXP233 DBEADS\" (time=11.327ms) ==="
-  ],
   "report": "2026-11-29/001444.972-141"
 }

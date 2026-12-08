@@ -10,7 +10,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
   "callsign": "JBU484",
   "command": "S170/UNIMOY",
-  "reason": "we should be preferring the FAF for a \"speed until\" for an aircraft cleared on an approach",
   "stt_aircraft": {
     "JetBlue four 84": {
       "Callsign": "JBU484",
@@ -129,13 +128,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"jetblue forty four maintain one seven zero knots until near\"",
-    "[local-stt] tokens: [jetblue forty four maintain one seven zero knots until near]",
-    "[local-stt]   [3,10) \"maintain [speed] {speed_steps}\" -\u003e [S170/UMURMR] (evidence 18.08)",
-    "[local-stt] callsign JBU484 [0,3): evidence 7.89 (name 1.00, ident 0.75), instructions 16.08 [S170/UMURMR]",
-    "[local-stt] === DecodeTranscript END: \"JBU484 S170/UMURMR\" (time=25.5137ms) ==="
-  ],
   "report": "2026-12-06/200339.191-3545"
 }

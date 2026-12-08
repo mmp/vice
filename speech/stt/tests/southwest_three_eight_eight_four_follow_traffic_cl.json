@@ -1821,14 +1821,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Salfa Three Eighty Four follow our traffic cleared visual approach runway three zero maintain one eight zero knots until mito\"",
-    "[local-stt] tokens: [salfa three eighty four follow our traffic cleared visual approach runway three zero maintain one eight zero knots until mito]",
-    "[local-stt]   [7,13) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA30] (evidence 14.80)",
-    "[local-stt]   [13,20) \"maintain [speed] {speed_steps}\" -\u003e [S180/UMITOE] (evidence 17.55)",
-    "[local-stt] callsign SWA384 [1,4): evidence 4.80 (name 0.00, ident 1.00), instructions 28.35 [CVA30 S180/UMITOE]",
-    "[local-stt] === DecodeTranscript END: \"SWA384 CVA30 S180/UMITOE\" (time=19.4637ms) ==="
-  ],
   "report": "2026-11-23/212035.572-2489"
 }

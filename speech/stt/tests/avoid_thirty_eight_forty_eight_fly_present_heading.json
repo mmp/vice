@@ -476,14 +476,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Envoy 38 48 fly present heading vectors ILS two two left approach\"",
-    "[local-stt] tokens: [envoy 38 48 fly present heading vectors ils two two left approach]",
-    "[local-stt]   [3,6) \"[fly] present heading\" -\u003e [H] (evidence 9.30)",
-    "[local-stt]   [6,12) \"vector|vectors [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI2L] (evidence 16.65)",
-    "[local-stt] callsign ENY3848 [0,3): evidence 9.00 (name 1.00, ident 1.00), instructions 21.95 [H EI2L]",
-    "[local-stt] === DecodeTranscript END: \"ENY3848 H EI2L\" (time=9.1765ms) ==="
-  ],
   "report": "2026-11-29/034358.961-306"
 }

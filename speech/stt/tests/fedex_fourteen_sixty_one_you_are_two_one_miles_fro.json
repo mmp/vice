@@ -1246,14 +1246,5 @@
       "TrackingController": "C21"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex Fourteen Sixty One you are two one miles from Jodex maintain three thousand till established cleared ILS cleared Localizer Two Six Right Approach\"",
-    "[local-stt] tokens: [fedex fourteen sixty one you are two one miles from jodex maintain three thousand till established cleared ils cleared localizer two six right approach]",
-    "[local-stt]   [11,16) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 17.45)",
-    "[local-stt]   [18,24) \"cleared [for] [the] {approach} [approach]\" -\u003e [CL6R] (evidence 18.80)",
-    "[local-stt] callsign FDX1461 [0,4): evidence 13.65 (name 1.00, ident 1.00), instructions 32.25 [A30 CL6R]",
-    "[local-stt] === DecodeTranscript END: \"FDX1461 A30 CL6R\" (time=11.9798ms) ==="
-  ],
   "report": "2026-11-23/222831.298-2625"
 }

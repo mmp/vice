@@ -66,11 +66,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Attention all aircraft FARGO information Zulu now current altimeter three zero five three\"",
-    "[local-stt] tokens: [attention all aircraft fargo information zulu now current altimeter three zero five three]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=1.0064ms) ==="
-  ],
   "report": "2026-11-21/060524.059-1762"
 }

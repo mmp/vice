@@ -966,14 +966,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"southwest eight sixty eight descend via the fox correction yk four arrival four later to land z east of four later altimeter three zero zero zero\"",
-    "[local-stt] tokens: [southwest eight sixty eight descend via the fox correction yk four arrival four later to land z east of four later altimeter three zero zero zero]",
-    "[local-stt]   [4,18) \"descend|descending via [the] {unknown_name} arrival [{star_transition}] [{except}]\" -\u003e [DVS/LE] (evidence 15.18)",
-    "[local-stt]   [21,26) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 15.00)",
-    "[local-stt] callsign SWA868 [0,4): evidence 10.70 (name 1.00, ident 1.00), instructions 27.18 [DVS/LE]",
-    "[local-stt] === DecodeTranscript END: \"SWA868 DVS/LE\" (time=26.3713ms) ==="
-  ],
   "report": "2026-12-06/201542.591-3600"
 }

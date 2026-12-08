@@ -794,14 +794,5 @@
       "TrackingController": "C09"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"JetBlue 43 valet approach ready  expect the R\u0026F Zulu runway five right approach to sound\"",
-    "[local-stt] tokens: [jetblue 43 valet approach ready expect the r f zulu runway five right approach to sound]",
-    "[local-stt]   [3,4) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [5,14) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EZ5R] (evidence 18.02)",
-    "[local-stt] callsign JBU43 [0,2): evidence 8.05 (name 1.00, ident 1.00), instructions 18.12 [EZ5R]",
-    "[local-stt] === DecodeTranscript END: \"JBU43 EZ5R\" (time=17.7421ms) ==="
-  ],
   "report": "2026-11-29/021614.870-260"
 }

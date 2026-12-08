@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "AAL128",
   "command": "TRAFFIC/12/2/29",
-  "reason": "truncating two and a half to 2 (?)",
   "stt_aircraft": {
     "American 35": {
       "Callsign": "AAL35",
@@ -1316,13 +1315,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American One Twenty Eight traffic twelve o'clock two and a half miles westbound two thousand nine hundred indicated report traffic in sight\"",
-    "[local-stt] tokens: [american one twenty eight traffic twelve oclock two and a half miles westbound two thousand nine hundred indicated report traffic in sight]",
-    "[local-stt]   [4,17) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/21/29] (evidence 27.19)",
-    "[local-stt] callsign AAL128 [0,4): evidence 11.70 (name 1.00, ident 1.00), instructions 25.19 [TRAFFIC/12/21/29]",
-    "[local-stt] === DecodeTranscript END: \"AAL128 TRAFFIC/12/21/29\" (time=22.287ms) ==="
-  ],
   "report": "2026-11-29/044305.057-656"
 }

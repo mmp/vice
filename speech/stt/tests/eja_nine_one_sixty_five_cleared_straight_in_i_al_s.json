@@ -714,13 +714,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Legion 91 65 cleared straight in ah L S two three right approach\"",
-    "[local-stt] tokens: [legion 91 65 cleared straight in ah l s two three right approach]",
-    "[local-stt]   [3,13) \"cleared|clear [for] [the] straight [in] [approach] [for] [the] {approach} [approach]\" -\u003e [CSII3R] (evidence 19.64)",
-    "[local-stt] callsign AAY9165 [0,3): evidence 10.41 (name 0.81, ident 1.00), instructions 17.64 [CSII3R]",
-    "[local-stt] === DecodeTranscript END: \"AAY9165 CSII3R\" (time=7.45ms) ==="
-  ],
   "report": "2026-11-29/202533.084-1857"
 }

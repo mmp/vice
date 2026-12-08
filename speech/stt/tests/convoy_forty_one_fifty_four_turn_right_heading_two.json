@@ -155,15 +155,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Envoy 41 54 turn right heading two three zero cleared visual approach runway two six speed one eight zero knots until five miles final speed one seven zero knots until five miles final\"",
-    "[local-stt] tokens: [envoy 41 54 turn right heading two three zero cleared visual approach runway two six speed one eight zero knots until five miles final speed one seven zero knots until five miles final]",
-    "[local-stt]   [3,9) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R230] (evidence 12.90)",
-    "[local-stt]   [9,15) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA26] (evidence 14.10)",
-    "[local-stt]   [24,33) \"speed [to] {speed_steps}\" -\u003e [S170/U5] (evidence 23.70)",
-    "[local-stt] callsign ENY4154 [0,3): evidence 10.55 (name 1.00, ident 1.00), instructions 44.70 [R230 CVA26 S170/U5]",
-    "[local-stt] === DecodeTranscript END: \"ENY4154 R230 CVA26 S170/U5\" (time=35.9156ms) ==="
-  ],
   "report": "2026-11-23/073229.483-2379"
 }

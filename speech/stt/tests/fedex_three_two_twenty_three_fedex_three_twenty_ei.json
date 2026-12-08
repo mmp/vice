@@ -1783,16 +1783,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex circuit two twenty three Fedex 32 twenty eight four miles from Mito to riding two seven zero maintain three thousand feet on establishment local as we cleared ILS one eight three zero approach maintain one eight zero knots\"",
-    "[local-stt] tokens: [fedex circuit two twenty three fedex 32 twenty eight four miles from mito to riding two seven zero maintain three thousand feet on establishment local as we cleared ils one eight three zero approach maintain one eight zero knots]",
-    "[local-stt]   [13,18) \"[turn] [to] right [turn] {heading}\" -\u003e [R270] (evidence 8.74)",
-    "[local-stt]   [18,26) \"maintain [at] {altitude} until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 12.28)",
-    "[local-stt]   [27,34) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI30] (evidence 15.21)",
-    "[local-stt]   [34,39) \"maintain [speed] {speed_steps}\" -\u003e [S180] (evidence 12.15)",
-    "[local-stt] callsign FDX3228 [4,9): evidence 4.13 (name 0.66, ident 1.00), instructions 40.38 [R270 A30 CI30 S180]",
-    "[local-stt] === DecodeTranscript END: \"FDX3228 R270 A30 CI30 S180\" (time=45.9348ms) ==="
-  ],
   "report": "2026-11-21/163611.118-1865"
 }

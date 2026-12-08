@@ -1062,11 +1062,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Fifty Three Fifty Nine contact Soak At A Bar Two One Two Eight Point One\"",
-    "[local-stt] tokens: [southwest fifty three fifty nine contact soak at a bar two one two eight point one]",
-    "[local-stt] === DecodeTranscript END: \"\" (time=529.3µs) ==="
-  ],
   "report": "2026-11-29/044727.222-691"
 }

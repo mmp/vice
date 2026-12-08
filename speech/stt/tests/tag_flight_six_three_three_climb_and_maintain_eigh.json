@@ -1143,14 +1143,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Tac Flight Six Fifty Three climb and maintain eight thousand expect I climb\"",
-    "[local-stt] tokens: [tac flight six fifty three climb and maintain eight thousand expect i climb]",
-    "[local-stt]   [5,10) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C80] (evidence 13.50)",
-    "[local-stt]   [10,11) \"expect [vectors] [for] [to] [the]\" -\u003e [SAYAGAIN/APPROACH] (evidence 2.35)",
-    "[local-stt] callsign TCF653 [0,5): evidence 11.65 (name 0.95, ident 1.00), instructions 12.85 [C80 SAYAGAIN/APPROACH]",
-    "[local-stt] === DecodeTranscript END: \"TCF653 C80 SAYAGAIN/APPROACH\" (time=6.2ms) ==="
-  ],
   "report": "2026-11-30/032842.078-3124"
 }

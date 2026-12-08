@@ -1519,14 +1519,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Paco Seven Eighty Five contact Oakland tower one one eight point three good day\"",
-    "[local-stt] tokens: [paco seven eighty five contact oakland tower one one eight point three good day]",
-    "[local-stt]   [4,12) \"contact {any_word} tower [{frequency}]\" -\u003e [TO/118300] (evidence 13.55)",
-    "[local-stt]   [12,14) \"good day|night|evening|morning|afternoon\" -\u003e [] (evidence 3.05)",
-    "[local-stt] callsign PXT785 [0,4): evidence 7.51 (name 0.80, ident 1.00), instructions 13.60 [TO/118300]",
-    "[local-stt] === DecodeTranscript END: \"PXT785 TO/118300\" (time=10.2591ms) ==="
-  ],
   "report": "2026-11-23/211249.277-2458"
 }

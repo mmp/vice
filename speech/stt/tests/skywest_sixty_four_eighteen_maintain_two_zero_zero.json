@@ -1050,13 +1050,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"SkyWest 64 18 maintain two zero zero knots until Honda maintain one seven zero knots until Gigi\"",
-    "[local-stt] tokens: [skywest 64 18 maintain two zero zero knots until honda maintain one seven zero knots until gigi]",
-    "[local-stt]   [3,17) \"maintain [speed] {speed_steps}\" -\u003e [S200/UHUNDA/170/UGIGII] (evidence 33.19)",
-    "[local-stt] callsign SKW6418 [0,3): evidence 12.25 (name 1.00, ident 1.00), instructions 31.19 [S200/UHUNDA/170/UGIGII]",
-    "[local-stt] === DecodeTranscript END: \"SKW6418 S200/UHUNDA/170/UGIGII\" (time=12.8267ms) ==="
-  ],
   "report": "2026-11-20/164411.396-177"
 }

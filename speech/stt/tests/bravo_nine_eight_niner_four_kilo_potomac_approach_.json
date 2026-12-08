@@ -307,13 +307,5 @@
       "TrackingController": "1S"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November niner eight niner four kilo Potomac Approach Zuma Navigation\"",
-    "[local-stt] tokens: [november niner eight niner four kilo potomac approach zuma navigation]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign N9894K [0,6): evidence 17.15 (name 1.00, ident 1.00), instructions 2.10 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=3.9193ms) ==="
-  ],
   "report": "2026-12-04/002350.972-16339"
 }

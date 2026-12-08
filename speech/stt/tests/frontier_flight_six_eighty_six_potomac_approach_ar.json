@@ -221,14 +221,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"frontier flight six eighty six potomac approach are you up\"",
-    "[local-stt] tokens: [frontier flight six eighty six potomac approach are you up]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,10) \"[are] you up|there\" -\u003e [UP] (evidence 3.65)",
-    "[local-stt] callsign FFT686 [0,5): evidence 14.95 (name 1.00, ident 1.00), instructions 3.75 [UP]",
-    "[local-stt] === DecodeTranscript END: \"FFT686 UP\" (time=5.7809ms) ==="
-  ],
   "report": "2026-12-06/012505.399-2446"
 }

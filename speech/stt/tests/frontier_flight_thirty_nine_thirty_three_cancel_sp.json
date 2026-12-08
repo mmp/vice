@@ -120,13 +120,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Runseer Flight Thirty Nine Thirty Three cancel speed restrictions\"",
-    "[local-stt] tokens: [runseer flight thirty nine thirty three cancel speed restrictions]",
-    "[local-stt]   [6,9) \"cancel speed [restrictions|restriction]\" -\u003e [S] (evidence 13.75)",
-    "[local-stt] callsign FFT3933 [0,6): evidence 12.10 (name 0.79, ident 1.00), instructions 11.75 [S]",
-    "[local-stt] === DecodeTranscript END: \"FFT3933 S\" (time=3.0931ms) ==="
-  ],
   "report": "2026-11-22/022059.879-1920"
 }

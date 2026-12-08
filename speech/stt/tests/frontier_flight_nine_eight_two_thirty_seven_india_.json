@@ -10,7 +10,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
   "callsign": "FFT9237",
   "command": "DVS/A90",
-  "reason": "\"descend via, except maintain 9,000\" (tricky)",
   "stt_aircraft": {
     "Frontier Flight 92 37": {
       "Callsign": "FFT9237",
@@ -378,23 +377,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"frontier flight nine eight two thirty seven india approach descend via x maintain nine thousand\"",
-    "[local-stt] tokens: [frontier flight nine eight two thirty seven india approach descend via x maintain nine thousand]",
-    "[local-stt]   [8,9) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [9,10) \"descend|descending|descended [and] [to]\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 1.90)",
-    "[local-stt]   [12,15) \"maintain [at] {altitude}\" -\u003e [A90] (evidence 9.70)",
-    "[local-stt] callsign FFT9237 [0,7): evidence 16.32 (name 1.00, ident 0.83), instructions 10.70 [A90]",
-    "[local-stt]   [8,9) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [9,10) \"descend|descending|descended [and] [to]\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 1.90)",
-    "[local-stt]   [12,15) \"maintain [at] {altitude}\" -\u003e [A90] (evidence 9.70)",
-    "[local-stt] callsign FFT9237 [0,6): evidence 12.52 (name 1.00, ident 0.67), instructions 10.70 [A90]",
-    "[local-stt]   [1,7) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S230] (evidence 6.11)",
-    "[local-stt]   [9,10) \"descend|descending|descended [and] [to]\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 1.90)",
-    "[local-stt]   [12,15) \"maintain [at] {altitude}\" -\u003e [A90] (evidence 9.70)",
-    "[local-stt] callsign FFT9237 [0,1): evidence 3.02 (name 0.90, ident 0.00), instructions 12.71 [S230 A90]",
-    "[local-stt] === DecodeTranscript END: \"FFT9237 A90\" (time=31.3111ms) ==="
-  ],
   "report": "2026-12-04/042010.099-40"
 }

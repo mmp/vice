@@ -1915,14 +1915,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two two three three narcal approach Stockton altimeter is two nine nine eight\"",
-    "[local-stt] tokens: [november two two three three narcal approach stockton altimeter is two nine nine eight]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [8,14) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 11.55)",
-    "[local-stt] callsign N3333 [0,5): evidence 8.99 (name 1.00, ident 0.60), instructions 12.65 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=11.624ms) ==="
-  ],
   "report": "2026-11-21/163655.957-1868"
 }

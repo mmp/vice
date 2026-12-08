@@ -587,13 +587,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United 32 42 proceed direct Tofu\"",
-    "[local-stt] tokens: [united 32 42 proceed direct tofu]",
-    "[local-stt]   [3,6) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DTOFUU] (evidence 10.45)",
-    "[local-stt] callsign UAL3242 [0,3): evidence 10.50 (name 1.00, ident 1.00), instructions 8.45 [DTOFUU]",
-    "[local-stt] === DecodeTranscript END: \"UAL3242 DTOFUU\" (time=2.6147ms) ==="
-  ],
   "report": "2026-12-02/083204.498-10047"
 }

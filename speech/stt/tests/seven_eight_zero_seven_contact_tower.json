@@ -481,13 +481,5 @@
       "TrackingController": "4N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Seven Eight Zero Seven contact tower\"",
-    "[local-stt] tokens: [american seven eight zero seven contact tower]",
-    "[local-stt]   [5,7) \"contact tower [{frequency}]\" -\u003e [TO] (evidence 6.75)",
-    "[local-stt] callsign AAL1707 [0,5): evidence 12.66 (name 1.00, ident 0.75), instructions 4.75 [TO]",
-    "[local-stt] === DecodeTranscript END: \"AAL1707 TO\" (time=1.5376ms) ==="
-  ],
   "report": "2026-11-29/135209.934-977"
 }

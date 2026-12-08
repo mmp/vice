@@ -402,13 +402,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Avelo 98 zero one turn right direct sorry.\"",
-    "[local-stt] tokens: [avelo 98 zero one turn right direct sorry]",
-    "[local-stt]   [6,8) \"direct|proceed [direct] [to] {unknown_word}\" -\u003e [SAYAGAIN/FIX] (evidence 2.61)",
-    "[local-stt] callsign VXP9801 [0,4): evidence 10.75 (name 1.00, ident 1.00), instructions 1.61 [SAYAGAIN/FIX]",
-    "[local-stt] === DecodeTranscript END: \"VXP9801 SAYAGAIN/FIX\" (time=3.7451ms) ==="
-  ],
   "report": "2026-11-30/193544.434-4921"
 }

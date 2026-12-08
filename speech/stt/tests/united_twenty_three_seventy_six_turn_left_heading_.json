@@ -466,16 +466,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Twenty Three Seventy Six turn left heading correction turn left ten degrees report airport in sight\"",
-    "[local-stt] tokens: [united twenty three seventy six turn left heading correction turn left ten degrees report airport in sight]",
-    "[local-stt]   [5,8) \"[turn] [to] left [turn] heading\" -\u003e [SAYAGAIN/HEADING] (evidence 3.93)",
-    "[local-stt]   [8,9) \"correction\" -\u003e [] (evidence 4.90)",
-    "[local-stt]   [9,13) \"[turn] left {degrees} degrees|degree\" -\u003e [T10L] (evidence 10.90)",
-    "[local-stt]   [13,17) \"report [the] field|airport in sight\" -\u003e [AP] (evidence 11.10)",
-    "[local-stt] callsign UAL2376 [0,5): evidence 16.75 (name 1.00, ident 1.00), instructions 24.83 [T10L AP]",
-    "[local-stt] === DecodeTranscript END: \"UAL2376 T10L AP\" (time=13.3623ms) ==="
-  ],
   "report": "2026-11-23/071848.434-2345"
 }

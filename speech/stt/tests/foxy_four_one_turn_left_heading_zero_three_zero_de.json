@@ -379,14 +379,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"OXIE four one turn left heading zero three zero to set and maintain two thousand\"",
-    "[local-stt] tokens: [oxie four one turn left heading zero three zero to set and maintain two thousand]",
-    "[local-stt]   [3,10) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L030] (evidence 15.45)",
-    "[local-stt]   [12,15) \"maintain [at] {altitude}\" -\u003e [A20] (evidence 8.80)",
-    "[local-stt] callsign MXY401 [0,3): evidence 3.56 (name 0.75, ident 0.75), instructions 20.25 [L030 A20]",
-    "[local-stt] === DecodeTranscript END: \"MXY401 L030 A20\" (time=8.3368ms) ==="
-  ],
   "report": "2026-11-22/205248.615-1999"
 }

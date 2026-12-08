@@ -466,13 +466,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"frontier flight seventeen eighty one descend and maintain one zero thousand\"",
-    "[local-stt] tokens: [frontier flight seventeen eighty one descend and maintain one zero thousand]",
-    "[local-stt]   [5,11) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D100] (evidence 17.75)",
-    "[local-stt] callsign FFT1781 [0,5): evidence 16.15 (name 1.00, ident 1.00), instructions 15.75 [D100]",
-    "[local-stt] === DecodeTranscript END: \"FFT1781 D100\" (time=19.7348ms) ==="
-  ],
   "report": "2026-12-06/090647.131-3166"
 }

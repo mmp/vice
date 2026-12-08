@@ -348,13 +348,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Sawtooth 11 Big Sky departure into contact.\"",
-    "[local-stt] tokens: [sawtooth 11 big sky departure into contact]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt] callsign STT11 [0,2): evidence 6.80 (name 1.00, ident 1.00), instructions 4.00 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=3.2037ms) ==="
-  ],
   "report": "2026-11-24/002058.603-3509"
 }

@@ -760,13 +760,5 @@
       "ControllerFrequency": "5W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"atlas six seven three field at your five o'clock one zero miles report in sight\"",
-    "[local-stt] tokens: [atlas six seven three field at your five oclock one zero miles report in sight]",
-    "[local-stt]   [4,15) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock [and] {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/5/10] (evidence 24.43)",
-    "[local-stt] callsign ASA673 [1,4): evidence 6.95 (name 0.00, ident 1.00), instructions 22.43 [AP/5/10]",
-    "[local-stt] === DecodeTranscript END: \"ASA673 AP/5/10\" (time=24.6032ms) ==="
-  ],
   "report": "2026-12-05/150056.785-1865"
 }

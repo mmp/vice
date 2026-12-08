@@ -330,14 +330,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"luiss fifty three hundred descend and maintain eight thousand expedite\"",
-    "[local-stt] tokens: [luiss fifty three hundred descend and maintain eight thousand expedite]",
-    "[local-stt]   [4,9) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D80] (evidence 14.50)",
-    "[local-stt]   [9,10) \"expedite\" -\u003e [EXPEDITE] (evidence 4.85)",
-    "[local-stt] callsign JIA5300 [1,4): evidence 8.15 (name 0.00, ident 1.00), instructions 15.35 [D80 ED]",
-    "[local-stt] === DecodeTranscript END: \"JIA5300 D80 ED\" (time=6.7452ms) ==="
-  ],
   "report": "2026-12-06/013449.272-2477"
 }

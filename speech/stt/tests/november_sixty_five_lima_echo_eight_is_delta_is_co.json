@@ -203,19 +203,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november sixty five lima echo eight s delta is correct\"",
-    "[local-stt] tokens: [november sixty five lima echo eight s delta is correct]",
-    "[local-stt]   [7,10) \"{letter} [is] [now] current\" -\u003e [ATIS/D] (evidence 5.17)",
-    "[local-stt] callsign N625LE [0,5): evidence 13.65 (name 1.00, ident 0.83), instructions 3.17 [ATIS/D]",
-    "[local-stt]   [7,10) \"{letter} [is] [now] current\" -\u003e [ATIS/D] (evidence 5.17)",
-    "[local-stt] callsign N625LE [0,6): evidence 12.72 (name 1.00, ident 0.67), instructions 3.17 [ATIS/D]",
-    "[local-stt]   [7,10) \"{letter} [is] [now] current\" -\u003e [ATIS/D] (evidence 5.17)",
-    "[local-stt] callsign N625LE [0,7): evidence 12.50 (name 1.00, ident 0.67), instructions 3.17 [ATIS/D]",
-    "[local-stt]   [7,10) \"{letter} [is] [now] current\" -\u003e [ATIS/D] (evidence 5.17)",
-    "[local-stt] callsign N625LE [0,4): evidence 10.72 (name 1.00, ident 0.67), instructions 3.17 [ATIS/D]",
-    "[local-stt] === DecodeTranscript END: \"N625LE ATIS/D\" (time=14.0916ms) ==="
-  ],
   "report": "2026-11-29/162956.493-1152"
 }

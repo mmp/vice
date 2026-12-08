@@ -109,14 +109,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta four zero seven india approach descend and maintain three thousand\"",
-    "[local-stt] tokens: [delta four zero seven india approach descend and maintain three thousand]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [6,11) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D30] (evidence 15.40)",
-    "[local-stt] callsign DAL407 [0,4): evidence 10.55 (name 1.00, ident 1.00), instructions 15.50 [D30]",
-    "[local-stt] === DecodeTranscript END: \"DAL407 D30\" (time=8.9595ms) ==="
-  ],
   "report": "2026-12-04/041418.295-25"
 }

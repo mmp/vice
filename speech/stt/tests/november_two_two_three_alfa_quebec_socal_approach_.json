@@ -174,17 +174,5 @@
       "TrackingController": "5M"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Denver Three Three Alpha Quebec SoCal Approach stand and maintain seven thousand three hundred\"",
-    "[local-stt] tokens: [denver three three alpha quebec socal approach stand and maintain seven thousand three hundred]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [9,14) \"maintain [at] {altitude}\" -\u003e [A73] (evidence 16.70)",
-    "[local-stt] callsign N333AQ [1,5): evidence 5.68 (name 0.00, ident 0.70), instructions 16.80 [A73]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [9,14) \"maintain [at] {altitude}\" -\u003e [A73] (evidence 16.70)",
-    "[local-stt] callsign N333AQ [1,4): evidence 3.30 (name 0.00, ident 0.67), instructions 16.80 [A73]",
-    "[local-stt] === DecodeTranscript END: \"N333AQ A73\" (time=23.8881ms) ==="
-  ],
   "report": "2026-12-01/075330.749-6590"
 }

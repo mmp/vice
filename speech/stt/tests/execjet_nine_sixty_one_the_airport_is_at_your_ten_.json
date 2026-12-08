@@ -863,13 +863,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"DetectJet niner sixty one the airport is at your ten o'clock six miles report in sight\"",
-    "[local-stt] tokens: [detectjet niner sixty one the airport is at your ten oclock six miles report in sight]",
-    "[local-stt]   [4,16) \"[the] airport|field [is|its] [gonna] [will] [be] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/10/6] (evidence 26.33)",
-    "[local-stt] callsign EJA961 [1,4): evidence 7.85 (name 0.00, ident 1.00), instructions 24.33 [AP/10/6]",
-    "[local-stt] === DecodeTranscript END: \"EJA961 AP/10/6\" (time=12.5649ms) ==="
-  ],
   "report": "2026-11-29/160938.912-1048"
 }

@@ -399,14 +399,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Commute air fifty five six zero one zero descend and maintain four thousand speed two five zero now to grade air.\"",
-    "[local-stt] tokens: [commute air fifty five six zero one zero descend and maintain four thousand speed two five zero now to grade air]",
-    "[local-stt]   [8,13) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
-    "[local-stt]   [13,18) \"speed [to] {speed_steps}\" -\u003e [S250] (evidence 8.45)",
-    "[local-stt] callsign UCA5560 [0,6): evidence 15.65 (name 1.00, ident 1.00), instructions 19.85 [D40 S250]",
-    "[local-stt] === DecodeTranscript END: \"UCA5560 D40 S250\" (time=17.724334ms) ==="
-  ],
   "report": "2026-12-01/045250.078-6446"
 }

@@ -131,10 +131,13 @@ func countLabelRules(labels map[string]label, reports []*report, cache *transcri
 }
 
 // labelTest returns a transcript test made of the shipped model's
-// transcripts of a labeled transmission and its label. It reports false if
-// the shipped model has not transcribed the transmission.
+// transcripts of a labeled transmission and its label, with the label's
+// note as its reason. It leaves out vice's decoder log, which is of
+// another transcript. It reports false if the shipped model has not
+// transcribed the transmission.
 func labelTest(r *report, l label, cache *transcriptCache) (stt.TestFile, bool) {
 	tf := r.TestFile
+	tf.Logs = nil
 	if name := modelName(shippedModel); modelName(r.Model) != name {
 		t, ok := cache.lookup(r.ID, name)
 		if !ok {

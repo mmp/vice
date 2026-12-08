@@ -248,14 +248,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"yeah at six sixty five descend maintain three thousand expedite\"",
-    "[local-stt] tokens: [yeah at six sixty five descend maintain three thousand expedite]",
-    "[local-stt]   [5,9) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D30] (evidence 13.50)",
-    "[local-stt]   [9,10) \"expedite\" -\u003e [EXPEDITE] (evidence 4.85)",
-    "[local-stt] callsign AAL655 [2,5): evidence 4.60 (name 0.00, ident 0.75), instructions 14.35 [D30 ED]",
-    "[local-stt] === DecodeTranscript END: \"AAL655 D30 ED\" (time=5.1156ms) ==="
-  ],
   "report": "2026-11-26/060312.864-22"
 }

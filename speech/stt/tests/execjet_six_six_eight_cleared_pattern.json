@@ -550,13 +550,5 @@
       "ControllerFrequency": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"ExecJet Six 68 cleared to accept Poxtrot\"",
-    "[local-stt] tokens: [execjet six 68 cleared to accept poxtrot]",
-    "[local-stt]   [3,7) \"cleared [to] [at] {expected_fix}\" -\u003e [DPTW] (evidence 3.61)",
-    "[local-stt] callsign EJA668 [0,3): evidence 12.00 (name 1.00, ident 1.00), instructions 1.61 [DPTW]",
-    "[local-stt] === DecodeTranscript END: \"EJA668 DPTW\" (time=2.6082ms) ==="
-  ],
   "report": "2026-11-29/180151.825-1533"
 }

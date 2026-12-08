@@ -438,14 +438,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November five zero four echo sierra Austin departure ident\"",
-    "[local-stt] tokens: [november five zero four echo sierra austin departure ident]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [8,9) \"ident|identified\" -\u003e [ID] (evidence 3.05)",
-    "[local-stt] callsign N504ES [0,6): evidence 16.60 (name 1.00, ident 1.00), instructions 5.05 [ID]",
-    "[local-stt] === DecodeTranscript END: \"N504ES ID\" (time=4.1934ms) ==="
-  ],
   "report": "2026-11-29/045019.168-716"
 }

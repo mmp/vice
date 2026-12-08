@@ -514,13 +514,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November five zero four echo sierra thanks for your help  The Austin Altimeter Three Zero Two Six\"",
-    "[local-stt] tokens: [november five zero four echo sierra thanks for your help the austin altimeter three zero two six]",
-    "[local-stt]   [12,17) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 13.75)",
-    "[local-stt] callsign N504ES [0,6): evidence 16.60 (name 1.00, ident 1.00), instructions 12.75 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=8.5679ms) ==="
-  ],
   "report": "2026-11-29/045105.832-724"
 }

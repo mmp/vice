@@ -249,14 +249,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 54 turn right heading two five zero clear oscar portuguese two eight rate\"",
-    "[local-stt] tokens: [american 54 turn right heading two five zero clear oscar portuguese two eight rate]",
-    "[local-stt]   [2,8) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R250] (evidence 12.90)",
-    "[local-stt]   [8,14) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 4.39)",
-    "[local-stt] callsign AAL54 [0,2): evidence 9.30 (name 1.00, ident 1.00), instructions 13.29 [R250 CI8R]",
-    "[local-stt] === DecodeTranscript END: \"AAL54 R250 CI8R\" (time=12.2277ms) ==="
-  ],
   "report": "2026-11-26/215912.380-69"
 }

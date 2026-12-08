@@ -219,13 +219,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Powergrid four descend maintain five thousand.\"",
-    "[local-stt] tokens: [powergrid four descend maintain five thousand]",
-    "[local-stt]   [2,6) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 13.50)",
-    "[local-stt] callsign PWR4 [0,2): evidence 7.30 (name 1.00, ident 1.00), instructions 11.50 [D50]",
-    "[local-stt] === DecodeTranscript END: \"PWR4 D50\" (time=3.0965ms) ==="
-  ],
   "report": "2026-11-24/010250.981-3851"
 }

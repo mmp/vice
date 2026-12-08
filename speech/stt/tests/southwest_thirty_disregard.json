@@ -327,13 +327,5 @@
       "TrackingController": "1Y"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Thirty... Disagard\"",
-    "[local-stt] tokens: [southwest thirty disagard]",
-    "[local-stt]   [2,3) \"disregard\" -\u003e [] (evidence 1.26)",
-    "[local-stt] callsign SWA306 [0,2): evidence 6.66 (name 1.00, ident 0.75), instructions 0.26 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=2.0028ms) ==="
-  ],
   "report": "2026-11-29/000403.925-89"
 }

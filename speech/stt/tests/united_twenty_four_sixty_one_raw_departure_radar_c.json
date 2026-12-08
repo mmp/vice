@@ -1025,16 +1025,5 @@
       "TrackingController": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Twenty Four Sixty One right departure radar contact cleared direct oxford leaving three thousand\"",
-    "[local-stt] tokens: [united twenty four sixty one right departure radar contact cleared direct oxford leaving three thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [9,12) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DOXFRD] (evidence 11.65)",
-    "[local-stt]   [13,15) \"{thousands} [feet]\" -\u003e [A30] (evidence 5.75)",
-    "[local-stt] callsign UAL2461 [0,5): evidence 15.45 (name 1.00, ident 1.00), instructions 24.15 [DOXFRD A30]",
-    "[local-stt] === DecodeTranscript END: \"UAL2461 DOXFRD A30\" (time=7.7676ms) ==="
-  ],
   "report": "2026-11-30/211115.331-5407"
 }

@@ -597,13 +597,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"jetblue five forty maintain one seven zero knots or greater until nine\"",
-    "[local-stt] tokens: [jetblue five forty maintain one seven zero knots or greater until nine]",
-    "[local-stt]   [3,12) \"maintain [speed] {speed_steps}\" -\u003e [S170+/U9] (evidence 24.10)",
-    "[local-stt] callsign JBU540 [0,3): evidence 9.20 (name 1.00, ident 1.00), instructions 22.10 [S170+/U9]",
-    "[local-stt] === DecodeTranscript END: \"JBU540 S170+/U9\" (time=36.0494ms) ==="
-  ],
   "report": "2026-12-06/204038.024-3695"
 }

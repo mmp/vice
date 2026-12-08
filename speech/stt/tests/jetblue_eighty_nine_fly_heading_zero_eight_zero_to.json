@@ -263,13 +263,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"JetBlue 89 fly heading zero eight zero to join the localizer.\"",
-    "[local-stt] tokens: [jetblue 89 fly heading zero eight zero to join the localizer]",
-    "[local-stt]   [2,11) \"[fly] heading {heading} {to_join}\" -\u003e [H080 I] (evidence 20.90)",
-    "[local-stt] callsign JBU89 [0,2): evidence 7.15 (name 1.00, ident 1.00), instructions 18.90 [H080 I]",
-    "[local-stt] === DecodeTranscript END: \"JBU89 H080 I\" (time=5.0029ms) ==="
-  ],
   "report": "2026-11-20/212028.819-797"
 }

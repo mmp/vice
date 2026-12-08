@@ -194,15 +194,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Six Two Five Lima Echo Green Spray approach expect the visual approach runway five right ADIS information delta is current\"",
-    "[local-stt] tokens: [six two five lima echo green spray approach expect the visual approach runway five right adis information delta is current]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [8,15) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA5R] (evidence 16.45)",
-    "[local-stt]   [16,20) \"information {letter} [is] [current]\" -\u003e [ATIS/D] (evidence 14.75)",
-    "[local-stt] callsign N625LE [0,5): evidence 10.20 (name 0.00, ident 1.00), instructions 29.30 [EVA5R ATIS/D]",
-    "[local-stt] === DecodeTranscript END: \"N625LE EVA5R ATIS/D\" (time=18.2148ms) ==="
-  ],
   "report": "2026-11-29/162947.015-1150"
 }

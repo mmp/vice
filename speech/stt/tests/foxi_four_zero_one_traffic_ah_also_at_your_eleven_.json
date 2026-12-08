@@ -294,13 +294,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Oxi Four Zero One traffic also at your eleven o'clock and six miles northbound VFR five thousand three hundred type is unknown\"",
-    "[local-stt] tokens: [oxi four zero one traffic also at your eleven oclock and six miles northbound vfr five thousand three hundred type is unknown]",
-    "[local-stt]   [4,19) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/16/53] (evidence 33.48)",
-    "[local-stt] callsign MXY401 [0,4): evidence 7.69 (name 0.82, ident 1.00), instructions 31.48 [TRAFFIC/11/16/53]",
-    "[local-stt] === DecodeTranscript END: \"MXY401 TRAFFIC/11/16/53\" (time=12.9981ms) ==="
-  ],
   "report": "2026-11-22/204820.379-1995"
 }

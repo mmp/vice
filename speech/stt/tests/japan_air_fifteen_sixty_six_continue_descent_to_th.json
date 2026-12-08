@@ -64,13 +64,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Alpine Air 15 66 continue descent to three thousand.\"",
-    "[local-stt] tokens: [alpine air 15 66 continue descent to three thousand]",
-    "[local-stt]   [5,9) \"descend|descending|descended [and] [to] {altitude_fl}\" -\u003e [D30] (evidence 9.63)",
-    "[local-stt] callsign AIP1566 [0,4): evidence 14.10 (name 1.00, ident 1.00), instructions 7.63 [D30]",
-    "[local-stt] === DecodeTranscript END: \"AIP1566 D30\" (time=4.4196ms) ==="
-  ],
   "report": "2026-11-21/060228.353-1760"
 }

@@ -651,15 +651,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November four one one echo charlie New York Approach Long Island Altimeter Two Nine Eight Zero descend by the Booo No Five arrival\"",
-    "[local-stt] tokens: [november four one one echo charlie new york approach long island altimeter two nine eight zero descend by the booo no five arrival]",
-    "[local-stt]   [8,9) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [11,16) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.10)",
-    "[local-stt]   [16,17) \"descend|descending|descended [and] [to]\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 1.90)",
-    "[local-stt] callsign N411EC [0,6): evidence 16.00 (name 1.00, ident 1.00), instructions 14.10 [SAYAGAIN/ALTITUDE]",
-    "[local-stt] === DecodeTranscript END: \"N411EC SAYAGAIN/ALTITUDE\" (time=16.6925ms) ==="
-  ],
   "report": "2026-11-30/191756.726-4851"
 }

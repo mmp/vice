@@ -1427,14 +1427,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United twenty two nine eight reduce speed of two one zero after an ad org joined the final\"",
-    "[local-stt] tokens: [united twenty two nine eight reduce speed of two one zero after an ad org joined the final]",
-    "[local-stt]   [5,11) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S210] (evidence 11.40)",
-    "[local-stt]   [15,17) \"intercept|join the\" -\u003e [SAYAGAIN/FIX] (evidence 1.07)",
-    "[local-stt] callsign UAL2298 [0,5): evidence 12.00 (name 1.00, ident 1.00), instructions 9.47 [S210 SAYAGAIN/FIX]",
-    "[local-stt] === DecodeTranscript END: \"UAL2298 S210 SAYAGAIN/FIX\" (time=22.932ms) ==="
-  ],
   "report": "2026-12-02/055448.465-9855"
 }

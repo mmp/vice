@@ -10,7 +10,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
   "callsign": "SWA2641",
   "command": "TRAFFIC/12/1/350",
-  "reason": "the transcription was super clear. what happened??",
   "stt_aircraft": {
     "American 25 62": {
       "Callsign": "AAL2562",
@@ -789,17 +788,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"southwest six forty one traffic twelve oclock and a mile opposite direction a golf shift flight level three five zero\"",
-    "[local-stt] tokens: [southwest six forty one traffic twelve oclock and a mile opposite direction a golf shift flight level three five zero]",
-    "[local-stt]   [11,12) \"correction\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [15,20) \"fly {full_heading}\" -\u003e [H350] (evidence 6.23)",
-    "[local-stt] callsign SWA2641 [0,4): evidence 11.08 (name 1.00, ident 0.85), instructions 5.28 [H350]",
-    "[local-stt]   [11,12) \"correction\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [15,20) \"fly {full_heading}\" -\u003e [H350] (evidence 6.23)",
-    "[local-stt] callsign SWA2641 [0,3): evidence 8.05 (name 1.00, ident 0.60), instructions 5.28 [H350]",
-    "[local-stt] === DecodeTranscript END: \"SWA2641 H350\" (time=63.137ms) ==="
-  ],
   "report": "2026-12-06/025510.513-2625"
 }

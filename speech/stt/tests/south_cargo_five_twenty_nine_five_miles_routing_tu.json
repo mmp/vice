@@ -829,16 +829,5 @@
       "ControllerFrequency": "5W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"south cargo five twenty nine five miles routing turn right heading two four zero descend and maintain five thousand until established cleared localizer runway two seven approach\"",
-    "[local-stt] tokens: [south cargo five twenty nine five miles routing turn right heading two four zero descend and maintain five thousand until established cleared localizer runway two seven approach]",
-    "[local-stt]   [8,14) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R240] (evidence 12.90)",
-    "[local-stt]   [14,19) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D50] (evidence 15.40)",
-    "[local-stt]   [19,21) \"until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [] (evidence 8.80)",
-    "[local-stt]   [21,27) \"cleared [for] [the] {approach} [approach]\" -\u003e [CL27] (evidence 20.30)",
-    "[local-stt] callsign CSB529 [0,5): evidence 9.21 (name 0.85, ident 1.00), instructions 50.40 [R240 D50 CL27]",
-    "[local-stt] === DecodeTranscript END: \"CSB529 R240 D50 CL27\" (time=73.9388ms) ==="
-  ],
   "report": "2026-12-05/154247.919-2018"
 }

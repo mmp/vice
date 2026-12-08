@@ -159,15 +159,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Eight Thirty Two turn twenty degrees left\"",
-    "[local-stt] tokens: [american eight thirty two turn twenty degrees left]",
-    "[local-stt]   [4,8) \"[turn] {degrees} degrees|degree [to] [the] left\" -\u003e [T20L] (evidence 12.55)",
-    "[local-stt] callsign AAL1832 [0,4): evidence 9.66 (name 1.00, ident 0.85), instructions 10.55 [T20L]",
-    "[local-stt]   [4,8) \"[turn] {degrees} degrees|degree [to] [the] left\" -\u003e [T20L] (evidence 12.55)",
-    "[local-stt] callsign AAL1832 [0,3): evidence 7.66 (name 1.00, ident 0.60), instructions 10.55 [T20L]",
-    "[local-stt] === DecodeTranscript END: \"AAL1832 T20L\" (time=4.5992ms) ==="
-  ],
   "report": "2026-11-23/235605.149-3201"
 }

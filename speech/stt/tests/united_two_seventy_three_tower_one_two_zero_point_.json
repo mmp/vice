@@ -2199,20 +2199,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united two seventy three tower one two zero point two five\"",
-    "[local-stt] tokens: [united two seventy three tower one two zero point two five]",
-    "[local-stt] callsign RPA1293 [3,8): evidence 0.51 (name 0.63, ident 0.60), instructions 0.00 []",
-    "[local-stt] callsign RPA1293 [3,7): evidence -1.05 (name 0.63, ident 0.60), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=5.8221ms) ===",
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Two Seventy Three Tower one two zero point two five\"",
-    "[local-stt] tokens: [united two seventy three tower one two zero point two five]",
-    "[local-stt] callsign RPA1293 [3,8): evidence 0.51 (name 0.63, ident 0.60), instructions 0.00 []",
-    "[local-stt] callsign RPA1293 [3,7): evidence -1.05 (name 0.63, ident 0.60), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=4.7324ms) ===",
-    "[local-stt] retry: first transcript \"united two seventy three tower one two zero point two five\" -\u003e \"\" is inconclusive; second transcript \"United Two Seventy Three Tower one two zero point two five\" -\u003e \"\"; the first stands"
-  ],
   "report": "2026-12-07/013801.403-4008"
 }

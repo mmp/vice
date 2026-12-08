@@ -749,14 +749,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Virgin one two seven charlie heavy descend maintain disregard\"",
-    "[local-stt] tokens: [virgin one two seven charlie heavy descend maintain disregard]",
-    "[local-stt]   [6,8) \"descend|descending|descended [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 3.88)",
-    "[local-stt]   [8,9) \"disregard\" -\u003e [] (evidence 5.85)",
-    "[local-stt] callsign VIR127C [0,6): evidence 15.45 (name 1.00, ident 1.00), instructions 7.72 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=2.5002ms) ==="
-  ],
   "report": "2026-11-30/060326.257-3463"
 }

@@ -295,15 +295,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"America six six six five Qatar also portro turn three two eight rate\"",
-    "[local-stt] tokens: [america six six six five qatar also portro turn three two eight rate]",
-    "[local-stt]   [8,13) \"turn {degrees} right\" -\u003e [T30R] (evidence 6.30)",
-    "[local-stt] callsign AAL655 [0,5): evidence 9.94 (name 0.93, ident 0.60), instructions 4.30 [T30R]",
-    "[local-stt]   [8,13) \"turn {degrees} right\" -\u003e [T30R] (evidence 6.30)",
-    "[local-stt] callsign AAL655 [0,6): evidence 9.49 (name 0.93, ident 0.60), instructions 4.30 [T30R]",
-    "[local-stt] === DecodeTranscript END: \"AAL655 T30R\" (time=15.7941ms) ==="
-  ],
   "report": "2026-11-26/060441.898-30"
 }

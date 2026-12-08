@@ -139,15 +139,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta 17 44 Big Sky departure radar contact cleared right to roar\"",
-    "[local-stt] tokens: [delta 17 44 big sky departure radar contact cleared right to roar]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [6,8) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [8,12) \"cleared [to] [at] {expected_fix}\" -\u003e [DROARR] (evidence 4.50)",
-    "[local-stt] callsign DAL1744 [0,3): evidence 11.80 (name 1.00, ident 1.00), instructions 13.25 [DROARR]",
-    "[local-stt] === DecodeTranscript END: \"DAL1744 DROARR\" (time=4.675ms) ==="
-  ],
   "report": "2026-11-22/022143.528-1921"
 }

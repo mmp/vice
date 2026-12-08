@@ -1679,14 +1679,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fractions four victor pahpah still covered respect ILS runway two five left approach at circus cleared ILS runway two five left approach\"",
-    "[local-stt] tokens: [fractions four victor pahpah still covered respect ils runway two five left approach at circus cleared ils runway two five left approach]",
-    "[local-stt]   [6,13) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5L] (evidence 6.46)",
-    "[local-stt]   [13,22) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [ACRCUS/CI5L] (evidence 23.60)",
-    "[local-stt] callsign NJE4VP [0,4): evidence 10.67 (name 0.93, ident 1.00), instructions 26.06 [EI5L ACRCUS/CI5L]",
-    "[local-stt] === DecodeTranscript END: \"NJE4VP EI5L ACRCUS/CI5L\" (time=18.2198ms) ==="
-  ],
   "report": "2026-11-20/165013.736-192"
 }

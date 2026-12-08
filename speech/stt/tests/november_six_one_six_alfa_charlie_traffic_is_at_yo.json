@@ -989,13 +989,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Remember six one six alpha charlie traffic is at your three o'clock two miles type unknown altitude indicates three thousand\"",
-    "[local-stt] tokens: [remember six one six alpha charlie traffic is at your three oclock two miles type unknown altitude indicates three thousand]",
-    "[local-stt]   [6,20) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/3/2/30] (evidence 33.36)",
-    "[local-stt] callsign N616AC [0,6): evidence 13.30 (name 0.64, ident 1.00), instructions 31.36 [TRAFFIC/3/2/30]",
-    "[local-stt] === DecodeTranscript END: \"N616AC TRAFFIC/3/2/30\" (time=13.2546ms) ==="
-  ],
   "report": "2026-11-29/002228.455-181"
 }

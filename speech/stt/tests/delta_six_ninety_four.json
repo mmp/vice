@@ -89,18 +89,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta six ninety four\"",
-    "[local-stt] tokens: [delta six ninety four]",
-    "[local-stt] callsign DAL690 [0,3): evidence 8.80 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"DAL690 AGAIN\" (time=3.6404ms) ===",
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta six ninety four marshaller\"",
-    "[local-stt] tokens: [delta six ninety four marshaller]",
-    "[local-stt] callsign DAL690 [0,3): evidence 8.80 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"DAL690 AGAIN\" (time=3.2286ms) ===",
-    "[local-stt] retry: first transcript \"delta six ninety four\" -\u003e \"DAL690 AGAIN\" is inconclusive; second transcript \"delta six ninety four marshaller\" -\u003e \"DAL690 AGAIN\"; the first stands"
-  ],
   "report": "2026-12-07/073119.905-4070"
 }

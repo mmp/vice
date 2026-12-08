@@ -399,15 +399,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"tunair three six three six continue on present heading\"",
-    "[local-stt] tokens: [tunair three six three six continue on present heading]",
-    "[local-stt]   [5,9) \"maintain|continue present|current heading\" -\u003e [H] (evidence 12.25)",
-    "[local-stt] callsign UAL366 [1,5): evidence 6.76 (name 0.00, ident 0.80), instructions 10.25 [H]",
-    "[local-stt]   [5,9) \"maintain|continue present|current heading\" -\u003e [H] (evidence 12.25)",
-    "[local-stt] callsign UAL366 [1,4): evidence 4.17 (name 0.00, ident 0.75), instructions 10.25 [H]",
-    "[local-stt] === DecodeTranscript END: \"UAL366 H\" (time=7.2649ms) ==="
-  ],
   "report": "2026-12-04/092303.096-482"
 }

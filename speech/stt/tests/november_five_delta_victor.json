@@ -1459,18 +1459,5 @@
       "TrackingController": "4Y"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november five delta victor\"",
-    "[local-stt] tokens: [november five delta victor]",
-    "[local-stt] callsign N5DV [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"N5DV AGAIN\" (time=1.1225ms) ===",
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november five delta victor\"",
-    "[local-stt] tokens: [november five delta victor]",
-    "[local-stt] callsign N5DV [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"N5DV AGAIN\" (time=1.1496ms) ===",
-    "[local-stt] retry: first transcript \"november five delta victor\" -\u003e \"N5DV AGAIN\" is inconclusive; second transcript \"november five delta victor\" -\u003e \"N5DV AGAIN\"; the first stands"
-  ],
   "report": "2026-12-05/151438.694-1916"
 }

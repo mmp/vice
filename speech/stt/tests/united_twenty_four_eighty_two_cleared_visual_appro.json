@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "UAL2482",
   "command": "CVA",
-  "reason": "it's a clear \"cleared visual approach\", they've been told to expect 28L, so even though it's cut off...",
   "stt_aircraft": {
     "Air India one 83 heavy": {
       "Callsign": "AIC183",
@@ -708,12 +707,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"You know nine forty four eighty two cleared visual per which i want to in.\"",
-    "[local-stt] tokens: [you know nine forty four eighty two cleared visual per which i want to in]",
-    "[local-stt] callsign UAL2482 [0,7): evidence 6.82 (name 0.60, ident 0.67), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=12.5994ms) ==="
-  ],
   "report": "2026-12-02/054119.333-9787"
 }

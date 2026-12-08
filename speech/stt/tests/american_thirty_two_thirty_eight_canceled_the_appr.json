@@ -778,15 +778,5 @@
       "ControllerFrequency": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Thirty Two Thirty Eight canceled the approach clearance fly heading two seven zero climb and maintain four thousand\"",
-    "[local-stt] tokens: [american thirty two thirty eight canceled the approach clearance fly heading two seven zero climb and maintain four thousand]",
-    "[local-stt]   [5,9) \"cancel [approach] clearance\" -\u003e [CAC] (evidence 5.17)",
-    "[local-stt]   [9,14) \"fly heading {heading}\" -\u003e [H270] (evidence 11.70)",
-    "[local-stt]   [14,19) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C40] (evidence 14.40)",
-    "[local-stt] callsign AAL3238 [0,5): evidence 13.40 (name 1.00, ident 1.00), instructions 25.27 [CAC H270 C40]",
-    "[local-stt] === DecodeTranscript END: \"AAL3238 CAC H270 C40\" (time=14.0448ms) ==="
-  ],
   "report": "2026-11-29/181058.562-1569"
 }

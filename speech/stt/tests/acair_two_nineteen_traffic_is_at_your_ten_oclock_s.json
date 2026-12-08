@@ -781,15 +781,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Carre Two Nineteen traffic is at your ten o'clock seven miles turning northbound is an Airbus A320 descending through eighty three hundred\"",
-    "[local-stt] tokens: [carre two nineteen traffic is at your ten oclock seven miles turning northbound is an airbus a 320 descending through eighty three hundred]",
-    "[local-stt]   [3,11) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/10/7/UNK] (evidence 14.36)",
-    "[local-stt]   [11,18) \"turn|turning [to] {full_heading}\" -\u003e [H320] (evidence 7.30)",
-    "[local-stt]   [18,22) \"descend|descending|descended [and] [to] {altitude_fl}\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 5.95)",
-    "[local-stt] callsign KAP219 [0,3): evidence 6.72 (name 0.95, ident 1.00), instructions 21.61 [TRAFFIC/10/7/UNK H320 SAYAGAIN/ALTITUDE]",
-    "[local-stt] === DecodeTranscript END: \"KAP219 TRAFFIC/10/7/UNK H320 SAYAGAIN/ALTITUDE\" (time=17.0593ms) ==="
-  ],
   "report": "2026-11-29/164706.365-1256"
 }

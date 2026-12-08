@@ -219,13 +219,5 @@
       "TrackingController": "1B"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November one mike charlie descend maintain four thousand\"",
-    "[local-stt] tokens: [november one mike charlie descend maintain four thousand]",
-    "[local-stt]   [4,8) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 13.50)",
-    "[local-stt] callsign N901MC [0,4): evidence 11.27 (name 1.00, ident 0.85), instructions 11.50 [D40]",
-    "[local-stt] === DecodeTranscript END: \"N901MC D40\" (time=3.1567ms) ==="
-  ],
   "report": "2026-11-23/062759.096-2141"
 }

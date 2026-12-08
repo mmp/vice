@@ -511,13 +511,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"number six pahpah tango maintain present speed\"",
-    "[local-stt] tokens: [number six pahpah tango maintain present speed]",
-    "[local-stt]   [4,7) \"[maintain] present speed\" -\u003e [SPRES] (evidence 11.05)",
-    "[local-stt] callsign N846PT [0,4): evidence 7.38 (name 0.74, ident 0.85), instructions 9.05 [SPRES]",
-    "[local-stt] === DecodeTranscript END: \"N846PT SPRES\" (time=3.5124ms) ==="
-  ],
   "report": "2026-11-30/173051.524-4788"
 }

@@ -814,14 +814,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"piedmont fifty eight twenty seven fly heading zero nine zero reduce speed to one nine zero knots\"",
-    "[local-stt] tokens: [piedmont fifty eight twenty seven fly heading zero nine zero reduce speed to one nine zero knots]",
-    "[local-stt]   [5,10) \"fly heading {heading}\" -\u003e [H090] (evidence 12.10)",
-    "[local-stt]   [10,17) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S190] (evidence 16.10)",
-    "[local-stt] callsign PDT5827 [0,5): evidence 16.10 (name 1.00, ident 1.00), instructions 24.20 [H090 S190]",
-    "[local-stt] === DecodeTranscript END: \"PDT5827 H090 S190\" (time=7.392041ms) ==="
-  ],
   "report": "2026-12-05/031803.651-1218"
 }

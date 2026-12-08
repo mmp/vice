@@ -120,13 +120,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Alaska 31 climb and maintain seven thousand feet\"",
-    "[local-stt] tokens: [alaska 31 climb and maintain seven thousand feet]",
-    "[local-stt]   [2,8) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C70] (evidence 17.35)",
-    "[local-stt] callsign ASA31 [0,2): evidence 7.50 (name 1.00, ident 1.00), instructions 15.35 [C70]",
-    "[local-stt] === DecodeTranscript END: \"ASA31 C70\" (time=5.639625ms) ==="
-  ],
   "report": "2026-11-27/013540.983-78"
 }

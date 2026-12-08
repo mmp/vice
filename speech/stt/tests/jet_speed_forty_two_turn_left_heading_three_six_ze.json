@@ -815,14 +815,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Jet Speed Forty Two turn left heading three six zero when able proceed direct MADISON VOR\"",
-    "[local-stt] tokens: [jet speed forty two turn left heading three six zero when able proceed direct madison vor]",
-    "[local-stt]   [4,11) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L360] (evidence 16.72)",
-    "[local-stt]   [12,15) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DMAD] (evidence 11.75)",
-    "[local-stt] callsign EJM42 [0,4): evidence 8.90 (name 1.00, ident 1.00), instructions 24.47 [DMAD]",
-    "[local-stt] === DecodeTranscript END: \"EJM42 DMAD\" (time=8.5842ms) ==="
-  ],
   "report": "2026-11-29/001941.227-165"
 }

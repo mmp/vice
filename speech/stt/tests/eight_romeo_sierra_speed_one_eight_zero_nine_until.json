@@ -1249,13 +1249,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Eight Romeo Sierra speed one eight zero knots until five miles final\"",
-    "[local-stt] tokens: [eight romeo sierra speed one eight zero knots until five miles final]",
-    "[local-stt]   [3,12) \"speed [to] {speed_steps}\" -\u003e [S180/U5] (evidence 21.75)",
-    "[local-stt] callsign N588RS [0,3): evidence 5.04 (name 0.00, ident 0.70), instructions 19.75 [S180/U5]",
-    "[local-stt] === DecodeTranscript END: \"N588RS S180/U5\" (time=8.508ms) ==="
-  ],
   "report": "2026-11-23/062730.363-2135"
 }

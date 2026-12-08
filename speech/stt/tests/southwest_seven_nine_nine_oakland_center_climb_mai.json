@@ -951,26 +951,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"southwest seven nine nine oakland center climb maintain ah will contact oakland center one two seven point one seven good day\"",
-    "[local-stt] tokens: [southwest seven nine nine oakland center climb maintain ah will contact oakland center one two seven point one seven good day]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt]   [6,8) \"climb|climbing|climbed [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 3.38)",
-    "[local-stt]   [10,19) \"contact {facility_frequency}\" -\u003e [FC] (evidence 15.50)",
-    "[local-stt]   [19,21) \"good day|night\" -\u003e [] (evidence 3.05)",
-    "[local-stt] callsign SWA799 [0,4): evidence 11.65 (name 1.00, ident 1.00), instructions 20.62 [SAYAGAIN/ALTITUDE FC]",
-    "[local-stt] === DecodeTranscript END: \"SWA799 SAYAGAIN/ALTITUDE FC\" (time=38.3951ms) ===",
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Seven Ninety Nine Oakland Center climb maintain  will contact Oakland Center one two seven point one seven good day\"",
-    "[local-stt] tokens: [southwest seven ninety nine oakland center climb maintain will contact oakland center one two seven point one seven good day]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt]   [6,10) \"{misheard_radar} contact\" -\u003e [] (evidence 4.55)",
-    "[local-stt]   [11,18) \"[{facility_word}] [{facility_word}] approach|departure|center [on] {frequency}\" -\u003e [FC] (evidence 14.65)",
-    "[local-stt]   [18,20) \"good day|night\" -\u003e [] (evidence 3.05)",
-    "[local-stt] callsign SWA799 [0,4): evidence 12.80 (name 1.00, ident 1.00), instructions 20.95 [FC]",
-    "[local-stt] === DecodeTranscript END: \"SWA799 FC\" (time=35.7534ms) ===",
-    "[local-stt] retry: first transcript \"southwest seven nine nine oakland center climb maintain ah will contact oakland center one two seven point one seven good day\" -\u003e \"SWA799 SAYAGAIN/ALTITUDE FC\" is inconclusive; second transcript \"Southwest Seven Ninety Nine Oakland Center climb maintain  will contact Oakland Center one two seven point one seven good day\" -\u003e \"SWA799 FC\"; the second stands"
-  ],
   "report": "2026-12-04/215719.460-1027"
 }

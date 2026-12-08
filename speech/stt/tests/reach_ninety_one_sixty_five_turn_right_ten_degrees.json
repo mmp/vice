@@ -312,13 +312,5 @@
       "TrackingController": "1E"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Legion 90 one sixty five turn right ten degrees\"",
-    "[local-stt] tokens: [legion 90 one sixty five turn right ten degrees]",
-    "[local-stt]   [5,9) \"[turn] right {degrees} degrees|degree\" -\u003e [T10R] (evidence 10.15)",
-    "[local-stt] callsign AAY9165 [0,5): evidence 14.16 (name 0.81, ident 1.00), instructions 8.15 [T10R]",
-    "[local-stt] === DecodeTranscript END: \"AAY9165 T10R\" (time=2.98ms) ==="
-  ],
   "report": "2026-11-29/201845.509-1809"
 }

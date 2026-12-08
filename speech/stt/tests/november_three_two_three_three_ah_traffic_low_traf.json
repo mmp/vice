@@ -1911,13 +1911,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November three three three three, traffic cleared for traffic twelve o'clock and one mile northwestbound, Boeing Seven Three Seven at one six thousand four hundred\"",
-    "[local-stt] tokens: [november three three three three traffic cleared for traffic twelve oclock and one mile northwestbound boeing seven three seven at one six thousand four hundred]",
-    "[local-stt]   [8,25) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/11/164] (evidence 48.78)",
-    "[local-stt] callsign N3333 [0,5): evidence 13.35 (name 1.00, ident 1.00), instructions 46.78 [TRAFFIC/12/11/164]",
-    "[local-stt] === DecodeTranscript END: \"N3333 TRAFFIC/12/11/164\" (time=29.2723ms) ==="
-  ],
   "report": "2026-11-21/163738.123-1871"
 }

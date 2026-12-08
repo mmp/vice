@@ -359,17 +359,5 @@
       "ControllerFrequency": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Amflight Twenty One Ninety flight angle one one zero five\"",
-    "[local-stt] tokens: [amflight twenty one ninety flight angle one one zero five]",
-    "[local-stt]   [4,9) \"fly {full_heading}\" -\u003e [H110] (evidence 6.51)",
-    "[local-stt] callsign AMF2119 [0,4): evidence 10.79 (name 1.00, ident 0.80), instructions 4.51 [H110]",
-    "[local-stt]   [4,9) \"fly {full_heading}\" -\u003e [H110] (evidence 6.51)",
-    "[local-stt] callsign AMF2119 [0,3): evidence 7.16 (name 1.00, ident 0.60), instructions 4.51 [H110]",
-    "[local-stt] callsign AMF2119 [4,9): evidence -0.77 (name 0.67, ident 0.60), instructions 0.00 []",
-    "[local-stt] callsign AMF2119 [4,8): evidence -2.33 (name 0.67, ident 0.60), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"AMF2119 H110\" (time=16.8394ms) ==="
-  ],
   "report": "2026-11-23/072104.681-2355"
 }

@@ -742,17 +742,5 @@
       "ControllerFrequency": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Piedmont 59 eight sixty of the Philadelphia Air Force board in sight twelve o'clock two zero miles\"",
-    "[local-stt] tokens: [piedmont 59 eight sixty of the philadelphia air force board in sight twelve oclock two zero miles]",
-    "[local-stt]   [6,17) \"{airport} [is] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/12/20] (evidence 13.38)",
-    "[local-stt] callsign PDT5960 [0,4): evidence 12.77 (name 1.00, ident 0.83), instructions 11.38 [AP/12/20]",
-    "[local-stt]   [6,17) \"{airport} [is] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/12/20] (evidence 13.38)",
-    "[local-stt] callsign PDT5960 [0,3): evidence 8.25 (name 1.00, ident 0.60), instructions 11.38 [AP/12/20]",
-    "[local-stt]   [6,17) \"{airport} [is] [at] [your] {clock} o'clock {miles} [miles|mile] [report] [the] [field|airport] [in] [sight]\" -\u003e [AP/12/20] (evidence 13.38)",
-    "[local-stt] callsign PDT5960 [0,2): evidence 7.56 (name 1.00, ident 0.60), instructions 11.38 [AP/12/20]",
-    "[local-stt] === DecodeTranscript END: \"PDT5960 AP/12/20\" (time=28.1621ms) ==="
-  ],
   "report": "2026-11-29/181629.239-1589"
 }

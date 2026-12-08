@@ -335,13 +335,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november six eight zero papa yankee turn right heading to sjurich\"",
-    "[local-stt] tokens: [november six eight zero papa yankee turn right heading to sjurich]",
-    "[local-stt]   [6,9) \"[turn] [to] right [turn] heading\" -\u003e [SAYAGAIN/HEADING] (evidence 3.55)",
-    "[local-stt] callsign N680PY [0,6): evidence 17.40 (name 1.00, ident 1.00), instructions 2.55 [SAYAGAIN/HEADING]",
-    "[local-stt] === DecodeTranscript END: \"N680PY SAYAGAIN/HEADING\" (time=5.6709ms) ==="
-  ],
   "report": "2026-11-30/141655.075-4320"
 }

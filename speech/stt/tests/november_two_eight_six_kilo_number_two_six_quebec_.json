@@ -1858,21 +1858,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two eight six kilo number two six quebec kilo descend maintain we maintain four thousand turn riding two seven zero on septal runway three zero localizer\"",
-    "[local-stt] tokens: [november two eight six kilo number two six quebec kilo descend maintain we maintain four thousand turn riding two seven zero on septal runway three zero localizer]",
-    "[local-stt]   [10,12) \"descend|descending|descended [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 3.88)",
-    "[local-stt]   [13,16) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 9.70)",
-    "[local-stt]   [16,22) \"[turn] [to] right [turn] {heading}\" -\u003e [R270] (evidence 10.79)",
-    "[local-stt]   [26,27) \"localizer\" -\u003e [I] (evidence 5.45)",
-    "[local-stt] callsign N286QK [0,5): evidence 11.57 (name 1.00, ident 0.83), instructions 22.81 [A40 R270 I]",
-    "[local-stt]   [10,12) \"descend|descending|descended [and] maintain\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 3.88)",
-    "[local-stt]   [13,16) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 9.70)",
-    "[local-stt]   [16,22) \"[turn] [to] right [turn] {heading}\" -\u003e [R270] (evidence 10.79)",
-    "[local-stt]   [26,27) \"localizer\" -\u003e [I] (evidence 5.45)",
-    "[local-stt] callsign N286QK [0,4): evidence 8.55 (name 1.00, ident 0.67), instructions 22.81 [A40 R270 I]",
-    "[local-stt] === DecodeTranscript END: \"N286QK A40 R270 I\" (time=58.949ms) ==="
-  ],
   "report": "2026-11-21/164117.720-1888"
 }

@@ -651,14 +651,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Nine Thirty Nine contact Memphis Center\"",
-    "[local-stt] tokens: [american nine thirty nine contact memphis center]",
-    "[local-stt]   [4,6) \"contact {facility_word}\" -\u003e [FC] (evidence 4.55)",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt] callsign AAL979 [0,4): evidence 10.49 (name 1.00, ident 0.75), instructions 5.25 [FC]",
-    "[local-stt] === DecodeTranscript END: \"AAL979 FC\" (time=4.0642ms) ==="
-  ],
   "report": "2026-11-20/172832.360-220"
 }

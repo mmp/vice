@@ -171,15 +171,5 @@
       "TrackingController": "1S"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november five bravo kilo s radar service terminus squawk maintain vfr frequency change approved\"",
-    "[local-stt] tokens: [november five bravo kilo s radar service terminus squawk maintain vfr frequency change approved]",
-    "[local-stt]   [5,8) \"radar services terminated\" -\u003e [RST] (evidence 5.04)",
-    "[local-stt]   [8,11) \"squawk vfr|victor\" -\u003e [] (evidence 5.22)",
-    "[local-stt]   [11,14) \"frequency change approved\" -\u003e [] (evidence 12.15)",
-    "[local-stt] callsign N725BK [0,4): evidence 11.95 (name 1.00, ident 0.85), instructions 16.42 [RST]",
-    "[local-stt] === DecodeTranscript END: \"N725BK RST\" (time=20.7825ms) ==="
-  ],
   "report": "2026-11-30/141330.055-4291"
 }

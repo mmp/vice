@@ -313,15 +313,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United 23 76 cleared visual approach runway two six fly heading two three zero cleared visual approach runway two six.\"",
-    "[local-stt] tokens: [united 23 76 cleared visual approach runway two six fly heading two three zero cleared visual approach runway two six]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [9,14) \"fly heading {heading}\" -\u003e [H230] (evidence 10.65)",
-    "[local-stt]   [14,20) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA26] (evidence 14.10)",
-    "[local-stt] callsign UAL2376 [0,3): evidence 13.20 (name 1.00, ident 1.00), instructions 22.85 [H230 CVA26]",
-    "[local-stt] === DecodeTranscript END: \"UAL2376 H230 CVA26\" (time=17.6497ms) ==="
-  ],
   "report": "2026-11-23/071936.435-2348"
 }

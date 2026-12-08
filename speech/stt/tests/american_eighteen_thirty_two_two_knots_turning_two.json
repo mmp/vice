@@ -304,14 +304,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Eighteen Thirty Two turn left heading two eight zero vectors to final approach\"",
-    "[local-stt] tokens: [american eighteen thirty two turn left heading two eight zero vectors to final approach]",
-    "[local-stt]   [4,10) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L280] (evidence 12.75)",
-    "[local-stt]   [10,13) \"vectors|vector [for] [the] sequence|spacing|final|traffic\" -\u003e [] (evidence 7.55)",
-    "[local-stt] callsign AAL1832 [0,4): evidence 11.75 (name 1.00, ident 1.00), instructions 16.30 [L280]",
-    "[local-stt] === DecodeTranscript END: \"AAL1832 L280\" (time=7.823ms) ==="
-  ],
   "report": "2026-11-23/235313.998-3168"
 }

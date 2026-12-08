@@ -1083,15 +1083,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Endeavour Seventy Six Fifty Five maintain one eight two knots greater till five mile final contact tower one two seven point four five\"",
-    "[local-stt] tokens: [endeavour seventy six fifty five maintain one eight two knots greater till five mile final contact tower one two seven point four five]",
-    "[local-stt]   [5,6) \"maintain [speed]\" -\u003e [SAYAGAIN/SPEED] (evidence 1.98)",
-    "[local-stt]   [6,15) \"{speed} knots [or greater|better|less] {until}\" -\u003e [S180+/U5] (evidence 18.73)",
-    "[local-stt]   [15,23) \"contact tower [{frequency}]\" -\u003e [TO/127450] (evidence 16.90)",
-    "[local-stt] callsign EDV7655 [0,5): evidence 15.66 (name 0.95, ident 1.00), instructions 32.60 [S180+/U5 TO/127450]",
-    "[local-stt] === DecodeTranscript END: \"EDV7655 S180+/U5 TO/127450\" (time=12.9839ms) ==="
-  ],
   "report": "2026-12-02/031116.699-8915"
 }

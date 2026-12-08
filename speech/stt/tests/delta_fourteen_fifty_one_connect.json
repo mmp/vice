@@ -824,13 +824,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Fourteen Fifty One contact tower\"",
-    "[local-stt] tokens: [delta fourteen fifty one contact tower]",
-    "[local-stt]   [4,6) \"contact tower [{frequency}]\" -\u003e [TO] (evidence 6.75)",
-    "[local-stt] callsign DAL1451 [0,4): evidence 11.75 (name 1.00, ident 1.00), instructions 4.75 [TO]",
-    "[local-stt] === DecodeTranscript END: \"DAL1451 TO\" (time=2.1259ms) ==="
-  ],
   "report": "2026-11-23/064731.257-2238"
 }

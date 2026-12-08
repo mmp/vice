@@ -484,13 +484,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united nine maintain one seven zero knots or greater until oops\"",
-    "[local-stt] tokens: [united nine maintain one seven zero knots or greater until oops]",
-    "[local-stt]   [2,11) \"maintain [speed] {speed_steps}\" -\u003e [S170+/UHUUPS] (evidence 23.08)",
-    "[local-stt] callsign UAL9 [0,2): evidence 6.15 (name 1.00, ident 1.00), instructions 21.08 [S170+/UHUUPS]",
-    "[local-stt] === DecodeTranscript END: \"UAL9 S170+/UHUUPS\" (time=8.7419ms) ==="
-  ],
   "report": "2026-12-04/041942.290-36"
 }

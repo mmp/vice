@@ -3152,14 +3152,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Alaska Nine Two Seven proceed direct Okain cleared localizer two seven approach\"",
-    "[local-stt] tokens: [alaska nine two seven proceed direct okain cleared localizer two seven approach]",
-    "[local-stt]   [4,7) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DOKAIN] (evidence 10.10)",
-    "[local-stt]   [7,12) \"cleared [for] [the] {approach} [approach]\" -\u003e [CL27] (evidence 17.20)",
-    "[local-stt] callsign SKW9237 [1,4): evidence 4.04 (name 0.00, ident 0.80), instructions 23.30 [DOKAIN CL27]",
-    "[local-stt] === DecodeTranscript END: \"SKW9237 DOKAIN CL27\" (time=8.5392ms) ==="
-  ],
   "report": "2026-11-29/040655.839-443"
 }

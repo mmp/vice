@@ -459,14 +459,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"One Mike Charlie cleared direct Willman cleared R Nav runway two one approach\"",
-    "[local-stt] tokens: [one mike charlie cleared direct willman cleared r nav runway two one approach]",
-    "[local-stt]   [3,6) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DWLLMN] (evidence 9.99)",
-    "[local-stt]   [6,13) \"cleared [for] [the] {approach} [approach]\" -\u003e [CRD21] (evidence 16.20)",
-    "[local-stt] callsign N901MC [0,3): evidence 5.04 (name 0.00, ident 0.70), instructions 22.19 [DWLLMN CRD21]",
-    "[local-stt] === DecodeTranscript END: \"N901MC DWLLMN CRD21\" (time=7.2158ms) ==="
-  ],
   "report": "2026-11-23/063632.724-2171"
 }

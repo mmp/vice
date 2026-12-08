@@ -674,13 +674,5 @@
       "TrackingController": "1L"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Eight Seventy Three turn left heading two six zero\"",
-    "[local-stt] tokens: [delta eight seventy three turn left heading two six zero]",
-    "[local-stt]   [4,10) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L260] (evidence 14.40)",
-    "[local-stt] callsign DAL873 [0,4): evidence 10.25 (name 1.00, ident 1.00), instructions 12.40 [L260]",
-    "[local-stt] === DecodeTranscript END: \"DAL873 L260\" (time=3.7932ms) ==="
-  ],
   "report": "2026-11-21/005819.173-1433"
 }

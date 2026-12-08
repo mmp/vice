@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "AAL1832",
   "command": "TRAFFIC/10/4/UNK",
-  "reason": "\"reporting 7\" (thousand, presumably)",
   "stt_aircraft": {
     "American 18 32": {
       "Callsign": "AAL1832",
@@ -161,14 +160,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 18 32 traffic is ten o'clock in four miles seven thirty seven southbound reporting seven\"",
-    "[local-stt] tokens: [american 18 32 traffic is ten oclock in four miles seven thirty seven southbound reporting seven]",
-    "[local-stt]   [3,10) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/10/4/UNK] (evidence 13.15)",
-    "[local-stt]   [12,14) \"{thousands} [feet]\" -\u003e [A70] (evidence 3.60)",
-    "[local-stt] callsign AAL1832 [0,3): evidence 11.35 (name 1.00, ident 1.00), instructions 12.75 [TRAFFIC/10/4/UNK A70]",
-    "[local-stt] === DecodeTranscript END: \"AAL1832 TRAFFIC/10/4/UNK A70\" (time=10.4937ms) ==="
-  ],
   "report": "2026-11-23/235712.364-3215"
 }

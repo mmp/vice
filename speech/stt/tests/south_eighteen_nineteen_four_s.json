@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "",
   "command": "",
-  "reason": "\"roger\"",
   "stt_aircraft": {
     "Alaska niner 50": {
       "Callsign": "ASA950",
@@ -649,14 +648,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"South Eighteen Nineteen Four Center roger\"",
-    "[local-stt] tokens: [south eighteen nineteen four center roger]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt]   [5,6) \"roger|wilco|copy|affirm|affirmative\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign SWA1819 [1,3): evidence 5.40 (name 0.00, ident 1.00), instructions 4.80 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=1.5541ms) ==="
-  ],
   "report": "2026-11-20/173228.123-238"
 }

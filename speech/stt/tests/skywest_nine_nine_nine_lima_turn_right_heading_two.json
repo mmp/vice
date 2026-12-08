@@ -1227,14 +1227,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"SkyWest nine ninety nine lima turnway heading two five zero intercept to Localizer\"",
-    "[local-stt] tokens: [skywest nine ninety nine lima turnway heading two five zero intercept to localizer]",
-    "[local-stt]   [6,10) \"heading {heading}\" -\u003e [H250] (evidence 8.60)",
-    "[local-stt]   [10,13) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 11.40)",
-    "[local-stt] callsign SKW999L [0,5): evidence 14.10 (name 1.00, ident 1.00), instructions 16.00 [H250 I]",
-    "[local-stt] === DecodeTranscript END: \"SKW999L H250 I\" (time=9.4768ms) ==="
-  ],
   "report": "2026-11-29/044615.487-679"
 }

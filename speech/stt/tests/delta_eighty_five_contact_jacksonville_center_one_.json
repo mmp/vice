@@ -643,13 +643,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta eighty five contact jacksonville center one three five point nine two\"",
-    "[local-stt] tokens: [delta eighty five contact jacksonville center one three five point nine two]",
-    "[local-stt]   [3,12) \"contact {facility_frequency}\" -\u003e [FC] (evidence 13.65)",
-    "[local-stt] callsign DAL85 [0,3): evidence 6.55 (name 1.00, ident 1.00), instructions 11.65 [FC]",
-    "[local-stt] === DecodeTranscript END: \"DAL85 FC\" (time=15.0591ms) ==="
-  ],
   "report": "2026-12-06/220135.265-3769"
 }

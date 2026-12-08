@@ -919,14 +919,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american fifteen sixty seven turn left heading two zero zero join the localizer\"",
-    "[local-stt] tokens: [american fifteen sixty seven turn left heading two zero zero join the localizer]",
-    "[local-stt]   [4,10) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L200] (evidence 14.20)",
-    "[local-stt]   [10,13) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 8.55)",
-    "[local-stt] callsign AAL1567 [0,4): evidence 16.20 (name 1.00, ident 1.00), instructions 18.75 [L200 I]",
-    "[local-stt] === DecodeTranscript END: \"AAL1567 L200 I\" (time=7.1805ms) ==="
-  ],
   "report": "2026-12-04/194443.045-701"
 }

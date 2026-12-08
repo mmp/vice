@@ -321,15 +321,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"flx set six zero three descend and maintain two thousand five hundred turn right heading one nine zero cleared for ias runway two two left\"",
-    "[local-stt] tokens: [flx set six zero three descend and maintain two thousand five hundred turn right heading one nine zero cleared for ias runway two two left]",
-    "[local-stt]   [5,12) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D25] (evidence 20.45)",
-    "[local-stt]   [12,18) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R190] (evidence 13.55)",
-    "[local-stt]   [18,25) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI2L] (evidence 14.04)",
-    "[local-stt] callsign LXJ603 [0,5): evidence 8.25 (name 0.72, ident 1.00), instructions 42.04 [D25 R190 CI2L]",
-    "[local-stt] === DecodeTranscript END: \"LXJ603 D25 R190 CI2L\" (time=18.6168ms) ==="
-  ],
   "report": "2026-12-04/092600.994-505"
 }

@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "DAL545",
   "command": "TRAFFIC/1/1/55",
-  "reason": "\"half a mile\" distance is somewhat non-standard, changed to \"1\" in the above",
   "stt_aircraft": {
     "Alaska 22": {
       "Callsign": "ASA22",
@@ -1364,13 +1363,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Five Forty Five traffic one o'clock half a mile five thousand five hundred report traffic in Sae-\"",
-    "[local-stt] tokens: [delta five forty five traffic one oclock half a mile five thousand five hundred report traffic in sae]",
-    "[local-stt]   [4,18) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/1/5/5] (evidence 25.69)",
-    "[local-stt] callsign DAL545 [0,4): evidence 10.10 (name 1.00, ident 1.00), instructions 23.69 [TRAFFIC/1/5/5]",
-    "[local-stt] === DecodeTranscript END: \"DAL545 TRAFFIC/1/5/5\" (time=18.8125ms) ==="
-  ],
   "report": "2026-11-29/042101.193-532"
 }

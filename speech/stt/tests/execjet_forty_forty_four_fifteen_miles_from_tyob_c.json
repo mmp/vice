@@ -1300,14 +1300,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"execjet forty forty four fifteen miles from tyob crossty at or above two thousand six hundred cleared rnf two two into pteron\"",
-    "[local-stt] tokens: [execjet forty forty four fifteen miles from tyob crossty at or above two thousand six hundred cleared rnf two two into pteron]",
-    "[local-stt]   [9,16) \"at {thousands}\" -\u003e [] (evidence 11.40)",
-    "[local-stt]   [16,20) \"cleared [for] [the] {approach} [approach]\" -\u003e [CR22] (evidence 7.53)",
-    "[local-stt] callsign EJA4044 [0,4): evidence 13.70 (name 1.00, ident 1.00), instructions 15.93 [CR22]",
-    "[local-stt] === DecodeTranscript END: \"EJA4044 CR22\" (time=25.8529ms) ==="
-  ],
   "report": "2026-12-06/221908.920-3866"
 }

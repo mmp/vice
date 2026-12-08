@@ -459,22 +459,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"kr eighteen fifty cleared visual approach runway three two right\"",
-    "[local-stt] tokens: [kr eighteen fifty cleared visual approach runway three two right]",
-    "[local-stt]   [3,5) \"cleared|clear [for] [the] visual [approach]\" -\u003e [SAYAGAIN/APPROACH] (evidence 3.53)",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign KAP1850 [0,3): evidence 6.00 (name 0.73, ident 1.00), instructions 4.62 [SAYAGAIN/APPROACH]",
-    "[local-stt] === DecodeTranscript END: \"KAP1850 SAYAGAIN/APPROACH\" (time=48.0319ms) ===",
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"kr eighteen fifty cleared visual approach runway three two right\"",
-    "[local-stt] tokens: [kr eighteen fifty cleared visual approach runway three two right]",
-    "[local-stt]   [3,5) \"cleared|clear [for] [the] visual [approach]\" -\u003e [SAYAGAIN/APPROACH] (evidence 3.53)",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign KAP1850 [0,3): evidence 6.00 (name 0.73, ident 1.00), instructions 4.62 [SAYAGAIN/APPROACH]",
-    "[local-stt] === DecodeTranscript END: \"KAP1850 SAYAGAIN/APPROACH\" (time=26.3417ms) ===",
-    "[local-stt] retry: first transcript \"kr eighteen fifty cleared visual approach runway three two right\" -\u003e \"KAP1850 SAYAGAIN/APPROACH\" is inconclusive; second transcript \"kr eighteen fifty cleared visual approach runway three two right\" -\u003e \"KAP1850 SAYAGAIN/APPROACH\"; the first stands"
-  ],
   "report": "2026-12-06/204945.563-3726"
 }

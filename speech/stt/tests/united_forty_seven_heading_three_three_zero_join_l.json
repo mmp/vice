@@ -674,15 +674,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united forty seven heading three three zero join localizer report orlando in sight\"",
-    "[local-stt] tokens: [united forty seven heading three three zero join localizer report orlando in sight]",
-    "[local-stt]   [3,7) \"heading {heading}\" -\u003e [H330] (evidence 9.50)",
-    "[local-stt]   [7,9) \"intercept|join|set {final_course}\" -\u003e [I] (evidence 7.50)",
-    "[local-stt]   [9,13) \"report {airport} in sight\" -\u003e [AP] (evidence 11.65)",
-    "[local-stt] callsign UAL47 [0,3): evidence 10.40 (name 1.00, ident 1.00), instructions 22.65 [H330 I AP]",
-    "[local-stt] === DecodeTranscript END: \"UAL47 H330 I AP\" (time=8.8874ms) ==="
-  ],
   "report": "2026-12-05/053538.415-1541"
 }

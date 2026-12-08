@@ -360,13 +360,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Eight Fourteen contact Boston center one three three point four five\"",
-    "[local-stt] tokens: [delta eight fourteen contact boston center one three three point four five]",
-    "[local-stt]   [3,12) \"contact {facility_frequency}\" -\u003e [FC] (evidence 14.55)",
-    "[local-stt] callsign DAL814 [0,3): evidence 7.90 (name 1.00, ident 1.00), instructions 12.55 [FC]",
-    "[local-stt] === DecodeTranscript END: \"DAL814 FC\" (time=8.8522ms) ==="
-  ],
   "report": "2026-12-02/172159.258-11006"
 }

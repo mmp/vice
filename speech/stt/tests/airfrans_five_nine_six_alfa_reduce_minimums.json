@@ -706,13 +706,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"airfrans five nine six alfa reduce minimums\"",
-    "[local-stt] tokens: [airfrans five nine six alfa reduce minimums]",
-    "[local-stt]   [5,7) \"reduce|slow [to] [your] final|minimum [approach] [speed]\" -\u003e [SMIN] (evidence 5.50)",
-    "[local-stt] callsign AFR596A [0,5): evidence 12.56 (name 0.95, ident 1.00), instructions 3.50 [SMIN]",
-    "[local-stt] === DecodeTranscript END: \"AFR596A SMIN\" (time=4.1554ms) ==="
-  ],
   "report": "2026-12-06/005648.698-2364"
 }

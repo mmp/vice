@@ -1114,14 +1114,5 @@
       "TrackingController": "3S"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Skywest 49 93 Norqueta Bridge roger stockland altimeter two niner niner correction two niner eight niner\"",
-    "[local-stt] tokens: [skywest 49 93 norqueta bridge roger stockland altimeter two niner niner correction two niner eight niner]",
-    "[local-stt]   [5,6) \"roger|wilco|copy|affirm|affirmative\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,12) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 12.50)",
-    "[local-stt] callsign SKW4993 [0,3): evidence 12.65 (name 1.00, ident 1.00), instructions 13.60 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=11.33ms) ==="
-  ],
   "report": "2026-11-23/210445.753-2431"
 }

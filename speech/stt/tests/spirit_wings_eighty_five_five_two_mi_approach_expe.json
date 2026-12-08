@@ -663,14 +663,5 @@
       "TrackingController": "1R"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Spirit Wings 85 52 Miami Approach expect ILS one zero left approach\"",
-    "[local-stt] tokens: [spirit wings 85 52 miami approach expect ils one zero left approach]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [6,12) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI0L] (evidence 19.00)",
-    "[local-stt] callsign NKS8552 [0,4): evidence 12.90 (name 1.00, ident 1.00), instructions 19.10 [EI0L]",
-    "[local-stt] === DecodeTranscript END: \"NKS8552 EI0L\" (time=5.3425ms) ==="
-  ],
   "report": "2026-11-20/173646.192-246"
 }

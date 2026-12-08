@@ -202,13 +202,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United five say heading\"",
-    "[local-stt] tokens: [united five say heading]",
-    "[local-stt]   [2,4) \"say heading\" -\u003e [SH] (evidence 4.10)",
-    "[local-stt] callsign UAL5 [0,2): evidence 6.15 (name 1.00, ident 1.00), instructions 2.10 [SH]",
-    "[local-stt] === DecodeTranscript END: \"UAL5 SH\" (time=2.5637ms) ==="
-  ],
   "report": "2026-11-26/060143.993-12"
 }

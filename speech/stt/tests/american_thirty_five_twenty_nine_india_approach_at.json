@@ -370,15 +370,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american thirty five twenty nine india approach at iu join the localizer on my five left descend and maintain four thousand\"",
-    "[local-stt] tokens: [american thirty five twenty nine india approach at iu join the localizer on my five left descend and maintain four thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,16) \"at {fix_at} intercept|join {final_course}\" -\u003e [AIIUUU/I] (evidence 15.31)",
-    "[local-stt]   [16,21) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
-    "[local-stt] callsign AAL3529 [0,5): evidence 15.80 (name 1.00, ident 1.00), instructions 28.81 [AIIUUU/I D40]",
-    "[local-stt] === DecodeTranscript END: \"AAL3529 AIIUUU/I D40\" (time=19.8033ms) ==="
-  ],
   "report": "2026-12-04/042544.575-65"
 }

@@ -736,15 +736,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex nine eighty eight contact Jacksonville center one three five point niner two\"",
-    "[local-stt] tokens: [fedex nine eighty eight contact jacksonville center one three five point niner two]",
-    "[local-stt]   [4,13) \"contact {facility_frequency}\" -\u003e [FC] (evidence 14.70)",
-    "[local-stt] callsign FDX981 [0,4): evidence 7.62 (name 1.00, ident 0.75), instructions 12.70 [FC]",
-    "[local-stt]   [4,13) \"contact {facility_frequency}\" -\u003e [FC] (evidence 14.70)",
-    "[local-stt] callsign FDX981 [0,3): evidence 6.76 (name 1.00, ident 0.75), instructions 12.70 [FC]",
-    "[local-stt] === DecodeTranscript END: \"FDX981 FC\" (time=11.2472ms) ==="
-  ],
   "report": "2026-11-21/015120.574-1509"
 }

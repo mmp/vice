@@ -1125,13 +1125,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Break Fity Three Fity Five expedite descent to four\"",
-    "[local-stt] tokens: [break fity three fity five expedite descent to four]",
-    "[local-stt]   [5,9) \"expedite descent|descend [down] [to] {altitude_fl}\" -\u003e [D40 ED] (evidence 11.64)",
-    "[local-stt] callsign JIA5355 [0,5): evidence 1.83 (name 0.66, ident 0.60), instructions 9.64 [D40 ED]",
-    "[local-stt] === DecodeTranscript END: \"JIA5355 D40 ED\" (time=4.5894ms) ==="
-  ],
   "report": "2026-12-04/195649.382-794"
 }

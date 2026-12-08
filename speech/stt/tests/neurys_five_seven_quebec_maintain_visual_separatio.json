@@ -687,13 +687,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Nervous Five Seven Quebec maintain visual separation\"",
-    "[local-stt] tokens: [nervous five seven quebec maintain visual separation]",
-    "[local-stt]   [4,7) \"maintain visual separation [from] [with] [the|that] [traffic]\" -\u003e [VISSEP] (evidence 13.05)",
-    "[local-stt] callsign N5057Q [1,4): evidence 4.78 (name 0.00, ident 0.70), instructions 11.05 [VISSEP]",
-    "[local-stt] === DecodeTranscript END: \"N5057Q VISSEP\" (time=2.6663ms) ==="
-  ],
   "report": "2026-11-23/063847.666-2183"
 }

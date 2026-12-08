@@ -653,13 +653,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Four Seventy One contact Miami center one three two point two\"",
-    "[local-stt] tokens: [delta four seventy one contact miami center one three two point two]",
-    "[local-stt]   [4,12) \"contact {facility_frequency}\" -\u003e [FC] (evidence 10.70)",
-    "[local-stt] callsign DAL471 [0,4): evidence 10.90 (name 1.00, ident 1.00), instructions 8.70 [FC]",
-    "[local-stt] === DecodeTranscript END: \"DAL471 FC\" (time=7.1679ms) ==="
-  ],
   "report": "2026-11-21/014940.301-1498"
 }

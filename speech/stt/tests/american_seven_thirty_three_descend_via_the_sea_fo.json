@@ -368,14 +368,5 @@
       "TrackingController": "50"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American seven thirty three descend via the Seever four arrival DFW altimeter three zero zero six\"",
-    "[local-stt] tokens: [american seven thirty three descend via the seever four arrival dfw altimeter three zero zero six]",
-    "[local-stt]   [4,10) \"descend|descending via [the] {star} [arrival] [{except}]\" -\u003e [DVS] (evidence 15.25)",
-    "[local-stt]   [11,16) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 15.20)",
-    "[local-stt] callsign AAL733 [0,4): evidence 13.30 (name 1.00, ident 1.00), instructions 27.45 [DVS]",
-    "[local-stt] === DecodeTranscript END: \"AAL733 DVS\" (time=11.6587ms) ==="
-  ],
   "report": "2026-11-20/051307.645-66"
 }

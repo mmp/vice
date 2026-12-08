@@ -434,19 +434,5 @@
       "TrackingController": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Forty Two Ninety, Riley to Parchner, radar contact proceed direct Shepherd climb and maintain one two thousand\"",
-    "[local-stt] tokens: [southwest forty two ninety riley to parchner radar contact proceed direct shepherd climb and maintain one two thousand]",
-    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [9,12) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DSHPRD] (evidence 11.20)",
-    "[local-stt]   [12,18) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 15.30)",
-    "[local-stt] callsign SWA4290 [0,4): evidence 12.00 (name 1.00, ident 1.00), instructions 29.25 [DSHPRD C120]",
-    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [9,12) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DSHPRD] (evidence 11.20)",
-    "[local-stt]   [12,18) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C120] (evidence 15.30)",
-    "[local-stt] callsign SWA4290 [0,5): evidence 11.35 (name 1.00, ident 1.00), instructions 29.25 [DSHPRD C120]",
-    "[local-stt] === DecodeTranscript END: \"SWA4290 DSHPRD C120\" (time=26.4905ms) ==="
-  ],
   "report": "2026-11-29/020457.632-252"
 }

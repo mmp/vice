@@ -819,15 +819,5 @@
       "TrackingController": "1D"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 96 75 expect visual approach runway three six cross gate at six thousand speed two one zero knots\"",
-    "[local-stt] tokens: [american 96 75 expect visual approach runway three six cross gate at six thousand speed two one zero knots]",
-    "[local-stt]   [3,9) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA36] (evidence 16.30)",
-    "[local-stt]   [9,14) \"cross {fix} {crossing}\" -\u003e [CGATEE/A60] (evidence 11.83)",
-    "[local-stt]   [14,19) \"speed [to] {speed_steps}\" -\u003e [S210] (evidence 10.85)",
-    "[local-stt] callsign AAL9675 [0,3): evidence 15.20 (name 1.00, ident 1.00), instructions 32.98 [EVA36 CGATEE/A60 S210]",
-    "[local-stt] === DecodeTranscript END: \"AAL9675 EVA36 CGATEE/A60 S210\" (time=22.9535ms) ==="
-  ],
   "report": "2026-11-29/000833.525-132"
 }

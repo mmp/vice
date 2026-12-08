@@ -2245,12 +2245,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Jetblue Three Seventy Seven Euro\"",
-    "[local-stt] tokens: [jetblue three seventy seven euro]",
-    "[local-stt] callsign JBU377 [0,4): evidence 13.35 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"JBU377 AGAIN\" (time=1.591ms) ==="
-  ],
   "report": "2026-11-24/001416.473-3392"
 }

@@ -1277,17 +1277,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november five nine zero three six academy departure radar contact reaching three thousand turn left heading zero six zero climb and maintain one one thousand\"",
-    "[local-stt] tokens: [november five nine zero three six academy departure radar contact reaching three thousand turn left heading zero six zero climb and maintain one one thousand]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [8,10) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [11,13) \"{thousands} [feet]\" -\u003e [A30] (evidence 5.75)",
-    "[local-stt]   [13,19) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L060] (evidence 15.85)",
-    "[local-stt]   [19,25) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C110] (evidence 15.95)",
-    "[local-stt] callsign N59036 [0,6): evidence 16.70 (name 1.00, ident 1.00), instructions 42.30 [L060 C110]",
-    "[local-stt] === DecodeTranscript END: \"N59036 L060 C110\" (time=31.5161ms) ==="
-  ],
   "report": "2026-12-02/180313.031-11102"
 }

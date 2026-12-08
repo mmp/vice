@@ -271,12 +271,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November four five six eight Quebec ahead\"",
-    "[local-stt] tokens: [november four five six eight quebec ahead]",
-    "[local-stt] callsign N4685Q [0,6): evidence 12.58 (name 1.00, ident 0.67), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"N4685Q AGAIN\" (time=1.0635ms) ==="
-  ],
   "report": "2026-11-22/203829.484-1978"
 }

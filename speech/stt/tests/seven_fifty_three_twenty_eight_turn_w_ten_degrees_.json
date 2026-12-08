@@ -151,13 +151,5 @@
       "TrackingController": "5E"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Tower Fifty Three Twenty Eight turn ten degrees right\"",
-    "[local-stt] tokens: [tower fifty three twenty eight turn ten degrees right]",
-    "[local-stt]   [5,9) \"[turn] {degrees} degrees|degree [to] [the] right\" -\u003e [T10R] (evidence 10.15)",
-    "[local-stt] callsign EDV5328 [1,5): evidence 8.95 (name 0.00, ident 1.00), instructions 8.15 [T10R]",
-    "[local-stt] === DecodeTranscript END: \"EDV5328 T10R\" (time=4.1665ms) ==="
-  ],
   "report": "2026-11-29/015626.081-233"
 }

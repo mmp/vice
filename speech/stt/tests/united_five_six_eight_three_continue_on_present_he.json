@@ -455,13 +455,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Five Sixty Three continue on present heading\"",
-    "[local-stt] tokens: [united five sixty three continue on present heading]",
-    "[local-stt]   [4,8) \"maintain|continue present|current heading\" -\u003e [H] (evidence 12.25)",
-    "[local-stt] callsign UAL563 [0,4): evidence 12.15 (name 1.00, ident 1.00), instructions 10.25 [H]",
-    "[local-stt] === DecodeTranscript END: \"UAL563 H\" (time=3.7183ms) ==="
-  ],
   "report": "2026-11-30/071718.675-3828"
 }

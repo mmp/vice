@@ -173,12 +173,5 @@
       "TrackingController": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"EJM 375 you with me?\"",
-    "[local-stt] tokens: [ejm 375 you with me]",
-    "[local-stt] callsign EJM375 [1,2): evidence 6.20 (name 0.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"EJM375 AGAIN\" (time=1.725042ms) ==="
-  ],
   "report": "2026-11-30/014330.507-2726"
 }

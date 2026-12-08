@@ -939,14 +939,5 @@
       "TrackingController": "43"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"skywest ah sixty one thirty eight oak center you up\"",
-    "[local-stt] tokens: [skywest ah sixty one thirty eight oak center you up]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.70)",
-    "[local-stt]   [8,10) \"[are] you up|there\" -\u003e [UP] (evidence 2.35)",
-    "[local-stt] callsign SKW6138 [0,6): evidence 14.16 (name 1.00, ident 1.00), instructions 3.05 [UP]",
-    "[local-stt] === DecodeTranscript END: \"SKW6138 UP\" (time=11.4931ms) ==="
-  ],
   "report": "2026-12-04/213221.898-935"
 }

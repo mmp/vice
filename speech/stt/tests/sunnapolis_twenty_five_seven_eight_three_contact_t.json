@@ -1434,15 +1434,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Snout Plus point five seventy three contact tower one two seven point two\"",
-    "[local-stt] tokens: [snout plus point five seventy three contact tower one two seven point two]",
-    "[local-stt]   [6,13) \"contact tower [{frequency}]\" -\u003e [TO/127200] (evidence 13.95)",
-    "[local-stt] callsign SWA572 [3,6): evidence 3.26 (name 0.00, ident 0.75), instructions 11.95 [TO/127200]",
-    "[local-stt]   [6,13) \"contact tower [{frequency}]\" -\u003e [TO/127200] (evidence 13.95)",
-    "[local-stt] callsign SWA572 [3,5): evidence 1.73 (name 0.00, ident 0.75), instructions 11.95 [TO/127200]",
-    "[local-stt] === DecodeTranscript END: \"SWA572 TO/127200\" (time=13.0393ms) ==="
-  ],
   "report": "2026-11-23/015611.564-2049"
 }

@@ -1,0 +1,93 @@
+{
+  "time": "2026-12-06T06:21:01.193220105Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "PZ4TOAABNE32MMKTD345S67YC6",
+  "transcript": "six three five climb maintain flight level two three zero",
+  "whisper_duration_ms": 71.38,
+  "audio_duration_ms": 3848,
+  "processor": "GPU: NVIDIA GeForce RTX 4060 Ti (7949MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
+  "callsign": "SWA635",
+  "command": "C230",
+  "stt_aircraft": {
+    "Southwest six 35": {
+      "Callsign": "SWA635",
+      "AircraftType": "B738",
+      "Fixes": {
+        "Dana": "DANAH",
+        "John Wayne Orange County": "KSNA",
+        "Piggin": "PIGGN",
+        "Shir": "SHIRR",
+        "Wild": "WIILD",
+        "flowers": "FLWRZ"
+      },
+      "DepartureAirport": "KSNA",
+      "SID": "PIGGN3",
+      "Route": [
+        "SHIRR",
+        "DANAH",
+        "PIGGN",
+        "WIILD",
+        "FLWRZ",
+        "BLCKD",
+        "CSTWY",
+        "CNERY",
+        "BLH",
+        "KPHX"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "SHIRR",
+          "Location": "N033.28.30.008,W117.46.30.005"
+        },
+        {
+          "Fix": "DANAH",
+          "Location": "N033.28.51.623,W117.41.54.166"
+        },
+        {
+          "Fix": "PIGGN",
+          "Location": "N033.34.59.995,W117.28.59.987"
+        },
+        {
+          "Fix": "WIILD",
+          "Location": "N033.30.17.344,W117.13.59.877"
+        },
+        {
+          "Fix": "FLWRZ",
+          "Location": "N033.29.52.996,W116.54.05.910"
+        },
+        {
+          "Fix": "BLCKD",
+          "Location": "N033.29.31.765,W116.25.28.143"
+        },
+        {
+          "Fix": "CSTWY",
+          "Location": "N033.29.09.765,W116.02.03.046"
+        },
+        {
+          "Fix": "CNERY",
+          "Location": "N033.37.03.742,W115.34.56.713"
+        },
+        {
+          "Fix": "BLH",
+          "Location": "N033.35.45.822,W114.45.40.567"
+        },
+        {
+          "Fix": "KPHX",
+          "Location": "N033.26.03.409,W112.00.41.693"
+        }
+      ],
+      "Position": "N033.29.06.620,W117.48.05.229",
+      "Altitude": 8216,
+      "Heading": 102,
+      "Speed": 285,
+      "AssignedAltitude": 31000,
+      "State": "departure",
+      "ControllerFrequency": "12",
+      "TrackingController": "12",
+      "TrackedByUser": true
+    }
+  },
+  "report": "2026-12-06/062101.193-3158"
+}

@@ -151,19 +151,5 @@
       "TrackingController": "5E"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Twenty Twenty Nine to men altitude maintain one one eleven thousand\"",
-    "[local-stt] tokens: [american twenty twenty nine to men altitude maintain one one eleven thousand]",
-    "[local-stt]   [7,12) \"maintain [at] {altitude}\" -\u003e [A110] (evidence 14.35)",
-    "[local-stt] callsign AAL2829 [0,4): evidence 12.52 (name 1.00, ident 0.80), instructions 12.35 [A110]",
-    "[local-stt]   [7,12) \"maintain [at] {altitude}\" -\u003e [A110] (evidence 14.35)",
-    "[local-stt] callsign AAL2829 [0,5): evidence 11.54 (name 1.00, ident 0.67), instructions 12.35 [A110]",
-    "[local-stt]   [7,12) \"maintain [at] {altitude}\" -\u003e [A110] (evidence 14.35)",
-    "[local-stt] callsign AAL2829 [0,6): evidence 10.81 (name 1.00, ident 0.57), instructions 12.35 [A110]",
-    "[local-stt]   [7,12) \"maintain [at] {altitude}\" -\u003e [A110] (evidence 14.35)",
-    "[local-stt] callsign AAL2829 [0,3): evidence 9.46 (name 1.00, ident 0.60), instructions 12.35 [A110]",
-    "[local-stt] === DecodeTranscript END: \"AAL2829 A110\" (time=21.1291ms) ==="
-  ],
   "report": "2026-11-29/015554.336-230"
 }

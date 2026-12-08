@@ -1033,20 +1033,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"jetblue fifty descend and maintain four three thousand\"",
-    "[local-stt] tokens: [jetblue fifty descend and maintain four three thousand]",
-    "[local-stt]   [2,8) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 17.45)",
-    "[local-stt] callsign JBU50 [0,2): evidence 7.15 (name 1.00, ident 1.00), instructions 15.45 [SAYAGAIN/ALTITUDE]",
-    "[local-stt] === DecodeTranscript END: \"JBU50 SAYAGAIN/ALTITUDE\" (time=6.8167ms) ===",
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"jetblue fifty descend maintain four three thousand\"",
-    "[local-stt] tokens: [jetblue fifty descend maintain four three thousand]",
-    "[local-stt]   [2,7) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 15.55)",
-    "[local-stt] callsign JBU50 [0,2): evidence 7.15 (name 1.00, ident 1.00), instructions 13.55 [SAYAGAIN/ALTITUDE]",
-    "[local-stt] === DecodeTranscript END: \"JBU50 SAYAGAIN/ALTITUDE\" (time=5.2123ms) ===",
-    "[local-stt] retry: first transcript \"jetblue fifty descend and maintain four three thousand\" -\u003e \"JBU50 SAYAGAIN/ALTITUDE\" is inconclusive; second transcript \"jetblue fifty descend maintain four three thousand\" -\u003e \"JBU50 SAYAGAIN/ALTITUDE\"; the first stands"
-  ],
   "report": "2026-12-06/220420.833-3788"
 }

@@ -941,15 +941,5 @@
       "TrackingController": "2F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"SkyWest 64 18 SoCal Approach expect ILS runway two five left approach at circus cleared ILS approach\"",
-    "[local-stt] tokens: [skywest 64 18 socal approach expect ils runway two five left approach at circus cleared ils approach]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [5,12) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5L] (evidence 19.90)",
-    "[local-stt]   [14,17) \"cleared approach [for] [the]\" -\u003e [SAYAGAIN/APPROACH] (evidence 2.86)",
-    "[local-stt] callsign SKW6418 [0,3): evidence 12.25 (name 1.00, ident 1.00), instructions 21.86 [EI5L SAYAGAIN/APPROACH]",
-    "[local-stt] === DecodeTranscript END: \"SKW6418 EI5L SAYAGAIN/APPROACH\" (time=10.0397ms) ==="
-  ],
   "report": "2026-11-20/163158.664-158"
 }

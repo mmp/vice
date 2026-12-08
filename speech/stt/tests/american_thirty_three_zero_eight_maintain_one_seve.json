@@ -367,14 +367,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american thirty three zero eight maintain one seven zero knots until odd at odd contact tower on thirty three seventy five\"",
-    "[local-stt] tokens: [american thirty three zero eight maintain one seven zero knots until odd at odd contact tower on thirty three seventy five]",
-    "[local-stt]   [5,12) \"maintain [speed] {speed_steps}\" -\u003e [S170/UAUUDD] (evidence 17.87)",
-    "[local-stt]   [12,16) \"at {contact_fix} contact [{any_word}] tower [{frequency}]\" -\u003e [AAUUDD/TO] (evidence 8.72)",
-    "[local-stt] callsign AAL3308 [0,5): evidence 13.95 (name 1.00, ident 1.00), instructions 22.59 [S170/UAUUDD AAUUDD/TO]",
-    "[local-stt] === DecodeTranscript END: \"AAL3308 S170/UAUUDD AAUUDD/TO\" (time=15.683209ms) ==="
-  ],
   "report": "2026-12-05/030331.251-1166"
 }

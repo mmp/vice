@@ -180,13 +180,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex Six Thirty Three expect the visual approach runway two eight left\"",
-    "[local-stt] tokens: [fedex six thirty three expect the visual approach runway two eight left]",
-    "[local-stt]   [4,12) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA28L] (evidence 17.45)",
-    "[local-stt] callsign FDX633 [0,4): evidence 11.75 (name 1.00, ident 1.00), instructions 15.45 [EVA28L]",
-    "[local-stt] === DecodeTranscript END: \"FDX633 EVA28L\" (time=10.0607ms) ==="
-  ],
   "report": "2026-11-29/003210.185-211"
 }

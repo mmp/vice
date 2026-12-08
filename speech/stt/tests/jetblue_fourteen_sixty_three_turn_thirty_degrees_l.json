@@ -107,13 +107,5 @@
       "TrackingController": "66"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"JetBlue Fourteen Sixty Three turn thirty degrees left for traffic\"",
-    "[local-stt] tokens: [jetblue fourteen sixty three turn thirty degrees left for traffic]",
-    "[local-stt]   [4,8) \"[turn] {degrees} degrees|degree [to] [the] left\" -\u003e [T30L] (evidence 11.95)",
-    "[local-stt] callsign JBU1463 [0,4): evidence 13.90 (name 1.00, ident 1.00), instructions 9.95 [T30L]",
-    "[local-stt] === DecodeTranscript END: \"JBU1463 T30L\" (time=4.6794ms) ==="
-  ],
   "report": "2026-11-24/020612.858-3903"
 }

@@ -1232,19 +1232,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united twenty seven eight eight good rate to flight level three five zero\"",
-    "[local-stt] tokens: [united twenty seven eight eight good rate to flight level three five zero]",
-    "[local-stt]   [5,13) \"good rate [down|up] [to] {altitude}\" -\u003e [C350 GRC] (evidence 17.40)",
-    "[local-stt] callsign UAL2078 [0,4): evidence 10.34 (name 1.00, ident 0.80), instructions 15.40 [C350 GRC]",
-    "[local-stt]   [5,13) \"good rate [down|up] [to] {altitude}\" -\u003e [C350 GRC] (evidence 17.40)",
-    "[local-stt] callsign UAL2078 [0,5): evidence 9.47 (name 1.00, ident 0.60), instructions 15.40 [C350 GRC]",
-    "[local-stt]   [5,13) \"good rate [down|up] [to] {altitude}\" -\u003e [C350 GRC] (evidence 17.40)",
-    "[local-stt] callsign UAL2078 [0,3): evidence 8.09 (name 1.00, ident 0.60), instructions 15.40 [C350 GRC]",
-    "[local-stt]   [5,13) \"good rate [down|up] [to] {altitude}\" -\u003e [C350 GRC] (evidence 17.40)",
-    "[local-stt] callsign UAL2078 [0,2): evidence 6.23 (name 1.00, ident 0.60), instructions 15.40 [C350 GRC]",
-    "[local-stt] === DecodeTranscript END: \"UAL2078 C350 GRC\" (time=54.6998ms) ==="
-  ],
   "report": "2026-12-06/024256.915-2571"
 }

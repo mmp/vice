@@ -10,7 +10,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
   "callsign": "ASA417",
   "command": "TRAFFIC/11/1/350",
-  "reason": "clearly a traffic call. what happened? \"less than a mile\"",
   "stt_aircraft": {
     "Alaska four 17": {
       "Callsign": "ASA417",
@@ -603,14 +602,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"oscar four seventeen traffic eleven o'clock and ah less than a mile southbound Boeing seven five seven flight level three five zero\"",
-    "[local-stt] tokens: [oscar four seventeen traffic eleven oclock and ah less than a mile southbound boeing seven five seven flight level three five zero]",
-    "[local-stt]   [9,10) \"then|than\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [17,22) \"fly {full_heading}\" -\u003e [H350] (evidence 6.23)",
-    "[local-stt] callsign ASA417 [1,3): evidence 6.05 (name 0.00, ident 1.00), instructions 5.28 [H350]",
-    "[local-stt] === DecodeTranscript END: \"ASA417 H350\" (time=43.7574ms) ==="
-  ],
   "report": "2026-12-06/044025.000-3069"
 }

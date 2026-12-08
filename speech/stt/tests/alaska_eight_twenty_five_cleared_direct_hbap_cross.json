@@ -672,15 +672,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Alaska eight twenty five cleared direct Hubap cross Hubap at seven thousand cleared RNF Zulu runway four right approach\"",
-    "[local-stt] tokens: [alaska eight twenty five cleared direct hubap cross hubap at seven thousand cleared rnf zulu runway four right approach]",
-    "[local-stt]   [4,7) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DHUBAP] (evidence 10.40)",
-    "[local-stt]   [7,12) \"cross {fix} {crossing}\" -\u003e [CHUBAP/A70] (evidence 14.20)",
-    "[local-stt]   [12,19) \"cleared [for] [the] {approach} [approach]\" -\u003e [CZ4R] (evidence 17.46)",
-    "[local-stt] callsign ASA825 [0,4): evidence 10.40 (name 1.00, ident 1.00), instructions 36.06 [DHUBAP CHUBAP/A70 CZ4R]",
-    "[local-stt] === DecodeTranscript END: \"ASA825 DHUBAP CHUBAP/A70 CZ4R\" (time=15.5452ms) ==="
-  ],
   "report": "2026-11-30/001703.519-2299"
 }

@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "UAL1964",
   "command": "SAYAGAIN/CALLSIGN",
-  "reason": "we have the right callsign but the wrong airline (or vice versa)",
   "stt_aircraft": {
     "American 19 51": {
       "Callsign": "AAL1951",
@@ -308,16 +307,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 19 64 Port Airport in sight.\"",
-    "[local-stt] tokens: [american 19 64 port airport in sight]",
-    "[local-stt]   [3,7) \"report [the] field|airport in sight\" -\u003e [AP] (evidence 3.08)",
-    "[local-stt] callsign AAL1951 [0,3): evidence 10.42 (name 1.00, ident 0.60), instructions 1.08 [AP]",
-    "[local-stt] callsign AAL1951 [0,4): evidence 9.43 (name 1.00, ident 0.46), instructions 0.00 []",
-    "[local-stt]   [3,7) \"report [the] field|airport in sight\" -\u003e [AP] (evidence 3.08)",
-    "[local-stt] callsign AAL1951 [0,2): evidence 7.51 (name 1.00, ident 0.60), instructions 1.08 [AP]",
-    "[local-stt] === DecodeTranscript END: \"AAL1951 AP\" (time=9.5608ms) ==="
-  ],
   "report": "2026-11-23/061907.438-2085"
 }

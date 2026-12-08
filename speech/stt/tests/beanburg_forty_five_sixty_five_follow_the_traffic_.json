@@ -371,14 +371,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"beanburg forty five sixty five follow the traffic you are number two cleared for visual approach runway two two left\"",
-    "[local-stt] tokens: [beanburg forty five sixty five follow the traffic you are number two cleared for visual approach runway two two left]",
-    "[local-stt]   [5,8) \"follow [that|the] traffic\" -\u003e [FOLLOW] (evidence 7.60)",
-    "[local-stt]   [12,20) \"cleared [for] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [CVA22L] (evidence 17.15)",
-    "[local-stt] callsign GJS4565 [0,5): evidence 11.64 (name 0.67, ident 1.00), instructions 20.75 [CVA22L]",
-    "[local-stt] === DecodeTranscript END: \"GJS4565 CVA22L\" (time=16.5538ms) ==="
-  ],
   "report": "2026-12-04/150719.995-573"
 }

@@ -335,13 +335,5 @@
       "ControllerFrequency": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United 1561 Phoenix Express back to Visual two five left\"",
-    "[local-stt] tokens: [united 1561 phoenix express back to visual two five left]",
-    "[local-stt]   [4,10) \"vector|vectors [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA25L] (evidence 5.28)",
-    "[local-stt] callsign UAL1561 [0,2): evidence 12.55 (name 1.00, ident 1.00), instructions 3.28 [EVA25L]",
-    "[local-stt] === DecodeTranscript END: \"UAL1561 EVA25L\" (time=16.9509ms) ==="
-  ],
   "report": "2026-11-23/070453.356-2297"
 }

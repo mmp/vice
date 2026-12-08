@@ -945,14 +945,5 @@
       "TrackingController": "2F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Horizon Twenty Seventy Eight flight eight two two zero cleared ILS approach\"",
-    "[local-stt] tokens: [horizon twenty seventy eight flight eight two two zero cleared ils approach]",
-    "[local-stt]   [4,9) \"fly {full_heading}\" -\u003e [H220] (evidence 5.70)",
-    "[local-stt]   [9,12) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI4R] (evidence 10.65)",
-    "[local-stt] callsign QXE2078 [0,4): evidence 11.37 (name 0.90, ident 1.00), instructions 12.35 [H220 CI4R]",
-    "[local-stt] === DecodeTranscript END: \"QXE2078 H220 CI4R\" (time=5.8373ms) ==="
-  ],
   "report": "2026-11-20/162946.599-152"
 }

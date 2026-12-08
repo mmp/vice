@@ -373,13 +373,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Thirty One Eighty Seven contact Washington Center one three three point seven two\"",
-    "[local-stt] tokens: [american thirty one eighty seven contact washington center one three three point seven two]",
-    "[local-stt]   [5,14) \"contact {facility_frequency}\" -\u003e [FC] (evidence 14.70)",
-    "[local-stt] callsign AAL3187 [0,5): evidence 14.75 (name 1.00, ident 1.00), instructions 12.70 [FC]",
-    "[local-stt] === DecodeTranscript END: \"AAL3187 FC\" (time=5.1498ms) ==="
-  ],
   "report": "2026-11-22/205954.013-2018"
 }

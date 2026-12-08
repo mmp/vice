@@ -2054,13 +2054,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Exact jet eight thirty five contact nor calliperge one three correction one two zero point three five\"",
-    "[local-stt] tokens: [exact jet eight thirty five contact nor calliperge one three correction one two zero point three five]",
-    "[local-stt]   [5,17) \"contact {facility_frequency}\" -\u003e [FC] (evidence 22.95)",
-    "[local-stt] callsign EJA835 [0,5): evidence 8.58 (name 0.86, ident 1.00), instructions 20.95 [FC]",
-    "[local-stt] === DecodeTranscript END: \"EJA835 FC\" (time=14.5544ms) ==="
-  ],
   "report": "2026-12-02/050700.209-9598"
 }

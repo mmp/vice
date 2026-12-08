@@ -1929,26 +1929,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex 32 20 Fedex 32 28 heavy maintain one seven zero knots until mito caution wake turbulence\"",
-    "[local-stt] tokens: [fedex 32 20 fedex 32 28 heavy maintain one seven zero knots until mito caution wake turbulence]",
-    "[local-stt]   [7,14) \"maintain [speed] {speed_steps}\" -\u003e [S170/UMITOE] (evidence 19.50)",
-    "[local-stt]   [14,17) \"caution wake turbulence\" -\u003e [CWT] (evidence 10.65)",
-    "[local-stt] callsign FDX3228 [0,7): evidence 11.31 (name 1.00, ident 0.45), instructions 26.15 [S170/UMITOE CWT]",
-    "[local-stt]   [7,14) \"maintain [speed] {speed_steps}\" -\u003e [S170/UMITOE] (evidence 19.50)",
-    "[local-stt]   [14,17) \"caution wake turbulence\" -\u003e [CWT] (evidence 10.65)",
-    "[local-stt] callsign FDX3228 [0,3): evidence 9.51 (name 1.00, ident 0.80), instructions 26.15 [S170/UMITOE CWT]",
-    "[local-stt]   [7,14) \"maintain [speed] {speed_steps}\" -\u003e [S170/UMITOE] (evidence 19.50)",
-    "[local-stt]   [14,17) \"caution wake turbulence\" -\u003e [CWT] (evidence 10.65)",
-    "[local-stt] callsign FDX3228 [0,5): evidence 9.19 (name 1.00, ident 0.57), instructions 26.15 [S170/UMITOE CWT]",
-    "[local-stt]   [7,14) \"maintain [speed] {speed_steps}\" -\u003e [S170/UMITOE] (evidence 19.50)",
-    "[local-stt]   [14,17) \"caution wake turbulence\" -\u003e [CWT] (evidence 10.65)",
-    "[local-stt] callsign FDX3228 [0,4): evidence 8.72 (name 1.00, ident 0.80), instructions 26.15 [S170/UMITOE CWT]",
-    "[local-stt]   [7,14) \"maintain [speed] {speed_steps}\" -\u003e [S170/UMITOE] (evidence 19.50)",
-    "[local-stt]   [14,17) \"caution wake turbulence\" -\u003e [CWT] (evidence 10.65)",
-    "[local-stt] callsign FDX3228 [0,2): evidence 5.87 (name 1.00, ident 0.60), instructions 26.15 [S170/UMITOE CWT]",
-    "[local-stt] === DecodeTranscript END: \"FDX3228 S170/UMITOE CWT\" (time=61.1752ms) ==="
-  ],
   "report": "2026-11-21/163628.074-1866"
 }

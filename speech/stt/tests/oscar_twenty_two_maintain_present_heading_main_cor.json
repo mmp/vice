@@ -1934,14 +1934,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Alaska Twenty Two maintain present heading maintain six thousand\"",
-    "[local-stt] tokens: [alaska twenty two maintain present heading maintain six thousand]",
-    "[local-stt]   [3,6) \"maintain|continue present|current heading\" -\u003e [H] (evidence 11.20)",
-    "[local-stt]   [6,9) \"maintain [at] {altitude}\" -\u003e [A60] (evidence 10.45)",
-    "[local-stt] callsign ASA22 [0,3): evidence 8.35 (name 1.00, ident 1.00), instructions 17.65 [H A60]",
-    "[local-stt] === DecodeTranscript END: \"ASA22 H A60\" (time=9.3758ms) ==="
-  ],
   "report": "2026-11-29/042401.888-546"
 }

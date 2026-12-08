@@ -1369,13 +1369,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"WestJet 10 22 expect ILS runway two four right approach.\"",
-    "[local-stt] tokens: [westjet 10 22 expect ils runway two four right approach]",
-    "[local-stt]   [3,10) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI4R] (evidence 19.15)",
-    "[local-stt] callsign WJA1022 [0,3): evidence 11.00 (name 1.00, ident 1.00), instructions 17.15 [EI4R]",
-    "[local-stt] === DecodeTranscript END: \"WJA1022 EI4R\" (time=4.5581ms) ==="
-  ],
   "report": "2026-11-20/164508.482-181"
 }

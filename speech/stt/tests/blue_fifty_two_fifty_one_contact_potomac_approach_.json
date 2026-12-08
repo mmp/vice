@@ -454,13 +454,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"blue fifty two fifty one contact potomac approach one two four point seven\"",
-    "[local-stt] tokens: [blue fifty two fifty one contact potomac approach one two four point seven]",
-    "[local-stt]   [5,13) \"contact {facility_frequency}\" -\u003e [FC] (evidence 12.65)",
-    "[local-stt] callsign JIA5251 [0,5): evidence 10.59 (name 0.90, ident 1.00), instructions 10.65 [FC]",
-    "[local-stt] === DecodeTranscript END: \"JIA5251 FC\" (time=7.8008ms) ==="
-  ],
   "report": "2026-12-06/014054.862-2505"
 }

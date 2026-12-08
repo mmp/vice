@@ -321,17 +321,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united three six three six turn one zero degrees to the left\"",
-    "[local-stt] tokens: [united three six three six turn one zero degrees to the left]",
-    "[local-stt]   [5,12) \"[turn] {degrees} degrees|degree [to] [the] left\" -\u003e [T10L] (evidence 15.60)",
-    "[local-stt] callsign UAL366 [0,5): evidence 11.86 (name 1.00, ident 0.80), instructions 13.60 [T10L]",
-    "[local-stt]   [5,12) \"[turn] {degrees} degrees|degree [to] [the] left\" -\u003e [T10L] (evidence 15.60)",
-    "[local-stt] callsign UAL366 [0,4): evidence 9.27 (name 1.00, ident 0.75), instructions 13.60 [T10L]",
-    "[local-stt]   [5,12) \"[turn] {degrees} degrees|degree [to] [the] left\" -\u003e [T10L] (evidence 15.60)",
-    "[local-stt] callsign UAL366 [0,3): evidence 7.74 (name 1.00, ident 0.75), instructions 13.60 [T10L]",
-    "[local-stt] === DecodeTranscript END: \"UAL366 T10L\" (time=25.7962ms) ==="
-  ],
   "report": "2026-12-04/092526.986-501"
 }

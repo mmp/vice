@@ -2065,15 +2065,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Air Mosca Four Twenty One Miami departure radar contact climb and maintain one six thousand\"",
-    "[local-stt] tokens: [air mosca four twenty one miami departure radar contact climb and maintain one six thousand]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [7,9) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [9,15) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [SAYAGAIN/ALTITUDE] (evidence 16.95)",
-    "[local-stt] callsign ASA441 [0,5): evidence 5.85 (name 0.68, ident 0.75), instructions 25.70 [SAYAGAIN/ALTITUDE]",
-    "[local-stt] === DecodeTranscript END: \"ASA441 SAYAGAIN/ALTITUDE\" (time=7.5466ms) ==="
-  ],
   "report": "2026-11-24/172535.707-4245"
 }

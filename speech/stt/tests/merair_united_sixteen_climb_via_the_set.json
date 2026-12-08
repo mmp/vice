@@ -849,12 +849,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Sixteen Clan VLF SID\"",
-    "[local-stt] tokens: [united sixteen clan vlf sid]",
-    "[local-stt] callsign UAL16 [0,2): evidence 8.80 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"UAL16 AGAIN\" (time=7.731ms) ==="
-  ],
   "report": "2026-11-29/045121.355-728"
 }

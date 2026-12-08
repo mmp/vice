@@ -875,14 +875,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"execjet seven twenty six contact kalmark tower resume normal speed\"",
-    "[local-stt] tokens: [execjet seven twenty six contact kalmark tower resume normal speed]",
-    "[local-stt]   [4,7) \"contact {any_word} tower [{frequency}]\" -\u003e [TO] (evidence 6.75)",
-    "[local-stt]   [7,10) \"resume normal speed\" -\u003e [S] (evidence 9.85)",
-    "[local-stt] callsign EJA726 [0,4): evidence 14.70 (name 1.00, ident 1.00), instructions 12.60 [TO S]",
-    "[local-stt] === DecodeTranscript END: \"EJA726 TO S\" (time=19.068ms) ==="
-  ],
   "report": "2026-12-05/151946.699-1936"
 }

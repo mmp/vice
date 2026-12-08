@@ -153,14 +153,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"staircase six six five vectors for i less rate two eight order pro treaty speed two two and zero\"",
-    "[local-stt] tokens: [staircase six six five vectors for i less rate two eight order pro treaty speed two two and zero]",
-    "[local-stt]   [4,11) \"vector|vectors [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI8R] (evidence 12.03)",
-    "[local-stt]   [14,19) \"speed [to] {speed_steps}\" -\u003e [S210] (evidence 8.10)",
-    "[local-stt] callsign AAL655 [1,4): evidence 4.74 (name 0.00, ident 0.75), instructions 16.13 [EI8R S210]",
-    "[local-stt] === DecodeTranscript END: \"AAL655 EI8R S210\" (time=18.4103ms) ==="
-  ],
   "report": "2026-11-24/235849.217-6"
 }

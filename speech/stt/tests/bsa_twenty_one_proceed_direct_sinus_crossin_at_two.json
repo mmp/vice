@@ -2159,15 +2159,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Radar Twenty One proceed direct Sinus cross Sinus at two thousand six hundred cleared INAV Two Four right approach\"",
-    "[local-stt] tokens: [radar twenty one proceed direct sinus cross sinus at two thousand six hundred cleared inav two four right approach]",
-    "[local-stt]   [3,6) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DCINUS] (evidence 10.85)",
-    "[local-stt]   [6,13) \"cross {fix} {crossing}\" -\u003e [CCINUS/A26] (evidence 18.85)",
-    "[local-stt]   [13,19) \"cleared [for] [the] {approach} [approach]\" -\u003e [CR4R] (evidence 12.94)",
-    "[local-stt] callsign RAIDR21 [0,3): evidence 6.36 (name 0.83, ident 1.00), instructions 36.64 [DCINUS CCINUS/A26 CR4R]",
-    "[local-stt] === DecodeTranscript END: \"RAIDR21 DCINUS CCINUS/A26 CR4R\" (time=24.2639ms) ==="
-  ],
   "report": "2026-11-29/041134.768-476"
 }

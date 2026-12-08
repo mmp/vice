@@ -309,14 +309,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Six 87 descend via the Seever Four Rival DFW altimeter three zero zero niner\"",
-    "[local-stt] tokens: [delta six 87 descend via the seever four rival dfw altimeter three zero zero niner]",
-    "[local-stt]   [3,9) \"descend|descending via [the] {star} [arrival] [{except}]\" -\u003e [DVS] (evidence 12.92)",
-    "[local-stt]   [10,15) \"[{facility_word}] altimeter {altimeter}\" -\u003e [] (evidence 15.50)",
-    "[local-stt] callsign DAL687 [0,3): evidence 9.85 (name 1.00, ident 1.00), instructions 25.42 [DVS]",
-    "[local-stt] === DecodeTranscript END: \"DAL687 DVS\" (time=11.8925ms) ==="
-  ],
   "report": "2026-11-20/050356.290-40"
 }

@@ -107,13 +107,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta four zero seven at butler contact tower\"",
-    "[local-stt] tokens: [delta four zero seven at butler contact tower]",
-    "[local-stt]   [4,8) \"at {contact_fix} contact [{any_word}] tower [{frequency}]\" -\u003e [ABTTLR/TO] (evidence 11.60)",
-    "[local-stt] callsign DAL407 [0,4): evidence 10.55 (name 1.00, ident 1.00), instructions 9.60 [ABTTLR/TO]",
-    "[local-stt] === DecodeTranscript END: \"DAL407 ABTTLR/TO\" (time=3.1041ms) ==="
-  ],
   "report": "2026-12-04/041613.044-29"
 }

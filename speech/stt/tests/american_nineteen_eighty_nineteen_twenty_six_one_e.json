@@ -1076,20 +1076,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american nineteen eighty nineteen twenty six one eighty or greater until saca\"",
-    "[local-stt] tokens: [american nineteen eighty nineteen twenty six one eighty or greater until saca]",
-    "[local-stt] callsign AAL1926 [0,7): evidence 8.72 (name 0.61, ident 0.62), instructions 0.00 []",
-    "[local-stt]   [5,12) \"{speed} [knots] or greater|better [{until}]\" -\u003e [S180+/USEIKA] (evidence 14.95)",
-    "[local-stt] callsign AAL1926 [0,3): evidence 8.59 (name 1.00, ident 0.60), instructions 12.95 [S180+/USEIKA]",
-    "[local-stt]   [5,12) \"{speed} [knots] or greater|better [{until}]\" -\u003e [S180+/USEIKA] (evidence 14.95)",
-    "[local-stt] callsign AAL1926 [0,2): evidence 7.57 (name 1.00, ident 0.60), instructions 12.95 [S180+/USEIKA]",
-    "[local-stt]   [6,12) \"{speed} [knots] or greater|better [{until}]\" -\u003e [S180+/USEIKA] (evidence 13.09)",
-    "[local-stt] callsign AAL1926 [0,6): evidence 7.29 (name 0.61, ident 0.60), instructions 11.09 [S180+/USEIKA]",
-    "[local-stt]   [5,12) \"{speed} [knots] or greater|better [{until}]\" -\u003e [S180+/USEIKA] (evidence 14.95)",
-    "[local-stt] callsign AAL1926 [0,5): evidence 5.35 (name 0.61, ident 0.57), instructions 12.95 [S180+/USEIKA]",
-    "[local-stt] === DecodeTranscript END: \"AAL1926 S180+/USEIKA\" (time=25.4441ms) ==="
-  ],
   "report": "2026-12-07/082137.522-4229"
 }

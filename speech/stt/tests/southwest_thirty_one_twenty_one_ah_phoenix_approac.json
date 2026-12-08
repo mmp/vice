@@ -114,14 +114,5 @@
       "TrackingController": "1Q"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest 31 21, Phoenix Approach expect visual approach two five left\"",
-    "[local-stt] tokens: [southwest 31 21 phoenix approach expect visual approach two five left]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [5,11) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA25L] (evidence 14.20)",
-    "[local-stt] callsign SWA3121 [0,3): evidence 11.25 (name 1.00, ident 1.00), instructions 14.30 [EVA25L]",
-    "[local-stt] === DecodeTranscript END: \"SWA3121 EVA25L\" (time=13.0241ms) ==="
-  ],
   "report": "2026-11-23/060631.036-2050"
 }

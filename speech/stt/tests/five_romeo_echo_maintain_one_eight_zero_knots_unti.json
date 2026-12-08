@@ -307,13 +307,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"five romeo echo maintain one eight zero not until four miles final\"",
-    "[local-stt] tokens: [five romeo echo maintain one eight zero not until four miles final]",
-    "[local-stt]   [3,11) \"maintain [speed] {speed_steps}\" -\u003e [S180] (evidence 12.27)",
-    "[local-stt] callsign N245RE [0,3): evidence 4.93 (name 0.00, ident 0.70), instructions 10.27 [S180]",
-    "[local-stt] === DecodeTranscript END: \"N245RE S180\" (time=4.889084ms) ==="
-  ],
   "report": "2026-12-01/030904.060-6086"
 }

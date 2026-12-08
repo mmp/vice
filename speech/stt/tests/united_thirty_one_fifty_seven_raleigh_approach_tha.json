@@ -240,16 +240,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United 31 57 rally approach thanks for golf expect ILS runway five left approach descend and maintain four thousand expedite descent\"",
-    "[local-stt] tokens: [united 31 57 rally approach thanks for golf expect ils runway five left approach descend and maintain four thousand expedite descent]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [8,14) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5L] (evidence 18.75)",
-    "[local-stt]   [14,19) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
-    "[local-stt]   [19,21) \"expedite descent|descend\" -\u003e [ED] (evidence 8.65)",
-    "[local-stt] callsign UAL3157 [0,3): evidence 13.10 (name 1.00, ident 1.00), instructions 38.90 [EI5L D40 ED]",
-    "[local-stt] === DecodeTranscript END: \"UAL3157 EI5L D40 ED\" (time=17.5096ms) ==="
-  ],
   "report": "2026-11-29/015911.409-242"
 }

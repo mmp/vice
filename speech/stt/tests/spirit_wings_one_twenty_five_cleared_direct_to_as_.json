@@ -1056,13 +1056,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Spirit Wings One Twenty Five cleared to act Osprey\"",
-    "[local-stt] tokens: [spirit wings one twenty five cleared to act osprey]",
-    "[local-stt]   [5,9) \"cleared [to] [at] {expected_fix}\" -\u003e [DOSPRY] (evidence 7.43)",
-    "[local-stt] callsign NKS125 [0,5): evidence 13.90 (name 1.00, ident 1.00), instructions 5.43 [DOSPRY]",
-    "[local-stt] === DecodeTranscript END: \"NKS125 DOSPRY\" (time=3.0897ms) ==="
-  ],
   "report": "2026-11-20/185705.347-297"
 }

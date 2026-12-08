@@ -94,14 +94,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"reach thirty four hundred descend maintain three thousand turn right heading one three zero\"",
-    "[local-stt] tokens: [reach thirty four hundred descend maintain three thousand turn right heading one three zero]",
-    "[local-stt]   [4,8) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D30] (evidence 13.50)",
-    "[local-stt]   [8,14) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R130] (evidence 13.55)",
-    "[local-stt] callsign RPA3400 [1,4): evidence 7.90 (name 0.00, ident 1.00), instructions 23.05 [D30 R130]",
-    "[local-stt] === DecodeTranscript END: \"RPA3400 D30 R130\" (time=8.9196ms) ==="
-  ],
   "report": "2026-12-06/052032.196-3086"
 }

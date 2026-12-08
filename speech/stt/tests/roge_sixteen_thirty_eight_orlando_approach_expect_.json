@@ -927,14 +927,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Rouge Sixteen Thirty Eight Orlando Approach expect visual approach runway three five right\"",
-    "[local-stt] tokens: [rouge sixteen thirty eight orlando approach expect visual approach runway three five right]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [6,13) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA35R] (evidence 17.45)",
-    "[local-stt] callsign ROU1638 [0,4): evidence 10.85 (name 1.00, ident 1.00), instructions 17.55 [EVA35R]",
-    "[local-stt] === DecodeTranscript END: \"ROU1638 EVA35R\" (time=5.3435ms) ==="
-  ],
   "report": "2026-11-20/185609.086-292"
 }

@@ -389,14 +389,5 @@
       "TrackingController": "50"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Fedex one eighty eight contact Will Rogers Approach\"",
-    "[local-stt] tokens: [fedex one eighty eight contact will rogers approach]",
-    "[local-stt]   [4,7) \"contact {facility_word}\" -\u003e [FC] (evidence 3.65)",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign FDX188 [0,4): evidence 8.60 (name 1.00, ident 1.00), instructions 3.75 [FC]",
-    "[local-stt] === DecodeTranscript END: \"FDX188 FC\" (time=3.095ms) ==="
-  ],
   "report": "2026-11-20/051143.519-62"
 }

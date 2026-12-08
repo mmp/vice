@@ -730,19 +730,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"spirit wings thirty nine sixty eight spe  s st speed\"",
-    "[local-stt] tokens: [spirit wings thirty nine sixty eight spe s st speed]",
-    "[local-stt] callsign NKS3968 [0,6): evidence 16.60 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] callsign NKS3968 [0,7): evidence 16.09 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"NKS3968 AGAIN\" (time=8.3416ms) ===",
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"spirit wings thirty nine sixty eight speed  st speed\"",
-    "[local-stt] tokens: [spirit wings thirty nine sixty eight speed st speed]",
-    "[local-stt] callsign NKS3968 [0,6): evidence 16.60 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"NKS3968 AGAIN\" (time=3.1378ms) ===",
-    "[local-stt] retry: first transcript \"spirit wings thirty nine sixty eight spe  s st speed\" -\u003e \"NKS3968 AGAIN\" is inconclusive; second transcript \"spirit wings thirty nine sixty eight speed  st speed\" -\u003e \"NKS3968 AGAIN\"; the first stands"
-  ],
   "report": "2026-12-06/215922.791-3754"
 }

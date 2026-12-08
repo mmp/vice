@@ -1,0 +1,117 @@
+{
+  "time": "2026-11-21T06:00:10.571686331Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "PXV4YZ6EDCTPI7RPHQBT24LGE7",
+  "transcript": "albany fifteen sixty six norger approach good evening descend and maintain seven thousand expect the ias runway three six approach",
+  "retry_transcript": "albany fifteen six two six vagar approach good evening descend and maintain seven thousand expect the ILS runway three six approach",
+  "whisper_duration_ms": 358.767,
+  "audio_duration_ms": 6472,
+  "processor": "GPU: NVIDIA GeForce RTX 5080 (15977MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AIP1566",
+  "command": "A70 EI36",
+  "stt_aircraft": {
+    "Alpine Air 14 zero seven": {
+      "Callsign": "AIP1407",
+      "LastAddressed": true,
+      "AircraftType": "B190",
+      "Fixes": {
+        "Dave": "DAYAV",
+        "FARGO": "FAR",
+        "Hector": "KFAR",
+        "Obtie": "OBTIE",
+        "Woluv": "WOLUV"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36": "I36",
+        "RNAV Runway 36": "R36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six": "36",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I36": {
+          "Dave": "DAYAV",
+          "FARGO": "FAR",
+          "Obtie": "OBTIE",
+          "Woluv": "WOLUV"
+        },
+        "R36": {
+          "Hubet": "HUBET",
+          "Ridue": "RIDUE",
+          "Tuloee": "TULOE",
+          "kobme": "KOBME"
+        }
+      },
+      "AssignedApproach": "ILS Runway 36",
+      "Route": [
+        "FAR",
+        "KFAR"
+      ],
+      "Altitude": 2800,
+      "Heading": 117,
+      "Speed": 256,
+      "AssignedHeading": 90,
+      "State": "arrival",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A",
+      "LAHSORunways": [
+        "9",
+        "27",
+        "13",
+        "31"
+      ]
+    },
+    "Alpine Air 15 66": {
+      "Callsign": "AIP1566",
+      "AircraftType": "B190",
+      "Fixes": {
+        "FARGO": "FAR",
+        "Hector": "KFAR"
+      },
+      "CandidateApproaches": {
+        "ILS Runway 36": "I36",
+        "RNAV Runway 36": "R36"
+      },
+      "CandidateVisualApproaches": {
+        "visual approach runway three six": "36",
+        "visual runway three six": "36",
+        "visual three six": "36"
+      },
+      "ApproachFixes": {
+        "I36": {
+          "Dave": "DAYAV",
+          "FARGO": "FAR",
+          "Obtie": "OBTIE",
+          "Woluv": "WOLUV"
+        },
+        "R36": {
+          "Hubet": "HUBET",
+          "Ridue": "RIDUE",
+          "Tuloee": "TULOE",
+          "kobme": "KOBME"
+        }
+      },
+      "Route": [
+        "FAR",
+        "KFAR"
+      ],
+      "Altitude": 11000,
+      "Heading": 111,
+      "Speed": 282,
+      "State": "arrival",
+      "ControllerFrequency": "1A",
+      "TrackingController": "1A",
+      "LAHSORunways": [
+        "9",
+        "27",
+        "13",
+        "31"
+      ]
+    }
+  },
+  "report": "2026-11-21/060010.571-1757"
+}

@@ -463,15 +463,5 @@
       "TrackingController": "1O"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Frontier Eight Zero Niner cleared direct jodge cross jodge at five thousand cleared ILS runway eight left approach\"",
-    "[local-stt] tokens: [frontier eight zero niner cleared direct jodge cross jodge at five thousand cleared ils runway eight left approach]",
-    "[local-stt]   [4,7) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DJAAJJ] (evidence 7.42)",
-    "[local-stt]   [7,12) \"cross {fix} {crossing}\" -\u003e [CJAAJJ/A50] (evidence 10.17)",
-    "[local-stt]   [12,18) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8L] (evidence 17.55)",
-    "[local-stt] callsign FFT809 [0,4): evidence 9.87 (name 0.90, ident 1.00), instructions 29.15 [DJAAJJ CJAAJJ/A50 CI8L]",
-    "[local-stt] === DecodeTranscript END: \"FFT809 DJAAJJ CJAAJJ/A50 CI8L\" (time=34.8635ms) ==="
-  ],
   "report": "2026-12-03/043629.171-13671"
 }

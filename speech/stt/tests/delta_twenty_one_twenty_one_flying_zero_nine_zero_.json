@@ -954,16 +954,5 @@
       "TrackingController": "1R"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"delta twenty one twenty one flighting zero nine zero joining a localizer\"",
-    "[local-stt] tokens: [delta twenty one twenty one flighting zero nine zero joining a localizer]",
-    "[local-stt]   [5,9) \"flying {heading}\" -\u003e [H090] (evidence 8.53)",
-    "[local-stt]   [11,12) \"localizer\" -\u003e [I] (evidence 5.45)",
-    "[local-stt] callsign DAL2121 [0,5): evidence 13.50 (name 1.00, ident 1.00), instructions 9.98 [H090 I]",
-    "[local-stt]   [11,12) \"localizer\" -\u003e [I] (evidence 5.45)",
-    "[local-stt] callsign DAL2121 [0,6): evidence 12.51 (name 1.00, ident 1.00), instructions 3.45 [I]",
-    "[local-stt] === DecodeTranscript END: \"DAL2121 H090 I\" (time=21.3716ms) ==="
-  ],
   "report": "2026-11-30/080007.767-3908"
 }

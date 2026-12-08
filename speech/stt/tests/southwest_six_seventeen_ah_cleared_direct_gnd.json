@@ -69,13 +69,5 @@
       "TrackingController": "1G"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest six 17 cleared direct Gandy\"",
-    "[local-stt] tokens: [southwest six 17 cleared direct gandy]",
-    "[local-stt]   [3,6) \"cleared direct [to] [at] {expected_fix}\" -\u003e [DGANDY] (evidence 10.15)",
-    "[local-stt] callsign SWA617 [0,3): evidence 12.15 (name 1.00, ident 1.00), instructions 8.15 [DGANDY]",
-    "[local-stt] === DecodeTranscript END: \"SWA617 DGANDY\" (time=3.0749ms) ==="
-  ],
   "report": "2026-11-24/002307.865-3541"
 }

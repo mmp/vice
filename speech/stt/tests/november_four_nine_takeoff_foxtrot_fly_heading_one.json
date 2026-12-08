@@ -357,13 +357,5 @@
       "TrackingController": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November Four Nine Tango Foxtrot Flight Wing One One Zero\"",
-    "[local-stt] tokens: [november four nine tango foxtrot flight wing one one zero]",
-    "[local-stt]   [5,10) \"fly {full_heading}\" -\u003e [H110] (evidence 6.83)",
-    "[local-stt] callsign N49TF [0,5): evidence 17.75 (name 1.00, ident 1.00), instructions 4.83 [H110]",
-    "[local-stt] === DecodeTranscript END: \"N49TF H110\" (time=5.2011ms) ==="
-  ],
   "report": "2026-11-23/064437.522-2215"
 }

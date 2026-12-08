@@ -934,13 +934,5 @@
       "TrackingController": "1R"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Speedbird Ninety Three Twenty Seven do you have the traffic in sight\"",
-    "[local-stt] tokens: [speedbird ninety three twenty seven do you have the traffic in sight]",
-    "[local-stt]   [5,12) \"[do] have [the] traffic [in sight]\" -\u003e [TRAFFIC] (evidence 11.00)",
-    "[local-stt] callsign BAW9327 [0,5): evidence 16.95 (name 1.00, ident 1.00), instructions 9.00 [TRAFFIC]",
-    "[local-stt] === DecodeTranscript END: \"BAW9327 TRAFFIC\" (time=8.3245ms) ==="
-  ],
   "report": "2026-11-30/044001.146-3415"
 }

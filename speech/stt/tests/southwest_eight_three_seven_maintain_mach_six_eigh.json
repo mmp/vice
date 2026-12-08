@@ -196,13 +196,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Eight Fifty Seven maintain mach six eight for space\"",
-    "[local-stt] tokens: [southwest eight fifty seven maintain mach six eight for space]",
-    "[local-stt]   [4,8) \"[maintain] {mach_value}\" -\u003e [M68] (evidence 9.95)",
-    "[local-stt] callsign SWA857 [0,4): evidence 11.90 (name 1.00, ident 1.00), instructions 7.95 [M68]",
-    "[local-stt] === DecodeTranscript END: \"SWA857 M68\" (time=7.2716ms) ==="
-  ],
   "report": "2026-11-20/221146.390-875"
 }

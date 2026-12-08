@@ -697,13 +697,5 @@
       "TrackingController": "48"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Sixty Eight Fifty Four maintain best forward speed\"",
-    "[local-stt] tokens: [united sixty eight fifty four maintain best forward speed]",
-    "[local-stt]   [5,9) \"[maintain] maximum|best forward [speed]\" -\u003e [SMAX] (evidence 13.70)",
-    "[local-stt] callsign UAL6854 [0,5): evidence 14.45 (name 1.00, ident 1.00), instructions 11.70 [SMAX]",
-    "[local-stt] === DecodeTranscript END: \"UAL6854 SMAX\" (time=4.3831ms) ==="
-  ],
   "report": "2026-11-20/172907.023-226"
 }

@@ -492,13 +492,5 @@
       "TrackingController": "C01"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american two seven zero two expect r ios runway one zero left\"",
-    "[local-stt] tokens: [american two seven zero two expect r ios runway one zero left]",
-    "[local-stt]   [5,12) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI0L] (evidence 15.06)",
-    "[local-stt] callsign AAL2702 [0,5): evidence 13.20 (name 1.00, ident 1.00), instructions 13.06 [EI0L]",
-    "[local-stt] === DecodeTranscript END: \"AAL2702 EI0L\" (time=6.7923ms) ==="
-  ],
   "report": "2026-12-05/063330.670-1783"
 }

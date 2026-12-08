@@ -2071,23 +2071,5 @@
       "TrackingController": "2B"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november one one eight charlie delta alfa two due discretion maintain vfr\"",
-    "[local-stt] tokens: [november one one eight charlie delta alfa two due discretion maintain vfr]",
-    "[local-stt]   [10,11) \"maintain [speed]\" -\u003e [SAYAGAIN/SPEED] (evidence 1.98)",
-    "[local-stt] callsign N188CD [0,6): evidence 14.23 (name 1.00, ident 0.83), instructions 0.98 [SAYAGAIN/SPEED]",
-    "[local-stt]   [10,11) \"maintain [speed]\" -\u003e [SAYAGAIN/SPEED] (evidence 1.98)",
-    "[local-stt] callsign N188CD [0,7): evidence 13.74 (name 1.00, ident 0.83), instructions 0.98 [SAYAGAIN/SPEED]",
-    "[local-stt]   [10,11) \"maintain [speed]\" -\u003e [SAYAGAIN/SPEED] (evidence 1.98)",
-    "[local-stt] callsign N188CD [0,8): evidence 13.34 (name 1.00, ident 0.71), instructions 0.98 [SAYAGAIN/SPEED]",
-    "[local-stt]   [10,11) \"maintain [speed]\" -\u003e [SAYAGAIN/SPEED] (evidence 1.98)",
-    "[local-stt] callsign N188CD [0,9): evidence 12.51 (name 1.00, ident 0.62), instructions 0.98 [SAYAGAIN/SPEED]",
-    "[local-stt]   [10,11) \"maintain [speed]\" -\u003e [SAYAGAIN/SPEED] (evidence 1.98)",
-    "[local-stt] callsign N188CD [0,5): evidence 10.55 (name 1.00, ident 0.67), instructions 0.98 [SAYAGAIN/SPEED]",
-    "[local-stt]   [10,11) \"maintain [speed]\" -\u003e [SAYAGAIN/SPEED] (evidence 1.98)",
-    "[local-stt] callsign N188CD [0,4): evidence 3.15 (name 0.79, ident 0.55), instructions 0.98 [SAYAGAIN/SPEED]",
-    "[local-stt] === DecodeTranscript END: \"N188CD SAYAGAIN/SPEED\" (time=29.6631ms) ==="
-  ],
   "report": "2026-12-02/051826.412-9691"
 }

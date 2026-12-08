@@ -10,7 +10,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
   "callsign": "UAL83",
   "command": "DMRTZY CMRTZY/A80 CI1C S210",
-  "reason": "intent was \"cross MRTZY at 8000\" but was said without \"cross\"",
   "stt_aircraft": {
     "Air Shuttle 66 51": {
       "Callsign": "ASH6651",
@@ -2966,17 +2965,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"united eighty three potomac approach direct merci merci at eight thousand cleared i l s romeo one center approach maintain two one zero knots\"",
-    "[local-stt] tokens: [united eighty three potomac approach direct merci merci at eight thousand cleared i l s romeo one center approach maintain two one zero knots]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [5,7) \"direct|proceed [direct] [to] [at] {fix_direct}\" -\u003e [DMRTZY] (evidence 5.10)",
-    "[local-stt]   [8,11) \"at {thousands}\" -\u003e [] (evidence 6.00)",
-    "[local-stt]   [11,19) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI1C] (evidence 14.70)",
-    "[local-stt]   [19,24) \"maintain [speed] {speed_steps}\" -\u003e [S210] (evidence 12.15)",
-    "[local-stt] callsign UAL83 [0,3): evidence 7.85 (name 1.00, ident 1.00), instructions 33.05 [DMRTZY CI1C S210]",
-    "[local-stt] === DecodeTranscript END: \"UAL83 DMRTZY CI1C S210\" (time=25.521ms) ==="
-  ],
   "report": "2026-12-07/014448.387-4051"
 }

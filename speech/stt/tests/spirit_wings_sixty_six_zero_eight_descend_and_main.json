@@ -584,13 +584,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"spirit wings sixty six zero eight descend and maintain one zero thousand for traffic\"",
-    "[local-stt] tokens: [spirit wings sixty six zero eight descend and maintain one zero thousand for traffic]",
-    "[local-stt]   [6,12) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D100] (evidence 17.75)",
-    "[local-stt] callsign NKS6608 [0,6): evidence 17.00 (name 1.00, ident 1.00), instructions 15.75 [D100]",
-    "[local-stt] === DecodeTranscript END: \"NKS6608 D100\" (time=12.1751ms) ==="
-  ],
   "report": "2026-12-06/215846.569-3750"
 }

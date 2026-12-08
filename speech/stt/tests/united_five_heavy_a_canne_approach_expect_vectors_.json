@@ -61,16 +61,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"you know in five heavy academy projects back back to the isle sorry two eight right approach reduce speed two two five zero then descend maintain seven thousand\"",
-    "[local-stt] tokens: [you know in five heavy academy projects back back to the isle sorry two eight right approach reduce speed two two five zero then descend maintain seven thousand]",
-    "[local-stt]   [8,17) \"vector|vectors [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI8R] (evidence 5.52)",
-    "[local-stt]   [17,23) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S250] (evidence 12.55)",
-    "[local-stt]   [23,24) \"then|than\" -\u003e [] (evidence 2.05)",
-    "[local-stt]   [24,28) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [TD70] (evidence 14.55)",
-    "[local-stt] callsign UAL5 [0,5): evidence 1.87 (name 0.67, ident 0.67), instructions 27.67 [EI8R S250 TD70]",
-    "[local-stt] === DecodeTranscript END: \"UAL5 EI8R S250 TD70\" (time=30.7553ms) ==="
-  ],
   "report": "2026-11-24/235655.920-1"
 }

@@ -220,13 +220,5 @@
       "TrackingController": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Niner tango foxtrot to sudden maintain four thousandth\"",
-    "[local-stt] tokens: [niner tango foxtrot to sudden maintain four thousandth]",
-    "[local-stt]   [5,8) \"maintain [at] {altitude}\" -\u003e [A40] (evidence 8.22)",
-    "[local-stt] callsign N49TF [0,3): evidence 8.12 (name 0.00, ident 0.70), instructions 6.22 [A40]",
-    "[local-stt] === DecodeTranscript END: \"N49TF A40\" (time=7.5776ms) ==="
-  ],
   "report": "2026-11-23/064720.201-2237"
 }

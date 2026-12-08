@@ -231,20 +231,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Eight Eighteen Thirty Two turn right heading zero three zero immediately traffic twelve o'clock in five miles it's a a three twenty at four thousand descending\"",
-    "[local-stt] tokens: [american eight eighteen thirty two turn right heading zero three zero immediately traffic twelve oclock in five miles its a a three twenty at four thousand descending]",
-    "[local-stt]   [5,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R030] (evidence 14.35)",
-    "[local-stt]   [12,27) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/5/40] (evidence 33.15)",
-    "[local-stt] callsign AAL1832 [0,5): evidence 10.74 (name 1.00, ident 0.72), instructions 43.50 [R030 TRAFFIC/12/5/40]",
-    "[local-stt]   [5,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R030] (evidence 14.35)",
-    "[local-stt]   [12,27) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/5/40] (evidence 33.15)",
-    "[local-stt] callsign AAL1832 [0,4): evidence 9.57 (name 1.00, ident 0.67), instructions 43.50 [R030 TRAFFIC/12/5/40]",
-    "[local-stt]   [5,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R030] (evidence 14.35)",
-    "[local-stt]   [12,27) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/5/40] (evidence 33.15)",
-    "[local-stt] callsign AAL1832 [0,3): evidence 4.04 (name 0.87, ident 0.60), instructions 43.50 [R030 TRAFFIC/12/5/40]",
-    "[local-stt] === DecodeTranscript END: \"AAL1832 R030 TRAFFIC/12/5/40\" (time=47.0398ms) ==="
-  ],
   "report": "2026-11-23/235400.577-3180"
 }

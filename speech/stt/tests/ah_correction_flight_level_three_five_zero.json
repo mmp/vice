@@ -10,7 +10,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0.bin",
   "callsign": "SWA9706",
   "command": "CORRECTION A350",
-  "reason": "\"flight level\" -\u003e why was this a heading command??",
   "stt_aircraft": {
     "Alaska 42": {
       "Callsign": "ASA42",
@@ -714,12 +713,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"ah correction flight level three five zero\"",
-    "[local-stt] tokens: [ah correction flight level three five zero]",
-    "[local-stt]   [0,5) \"fly {full_heading}\" -\u003e [H350] (evidence 6.23)",
-    "[local-stt] === DecodeTranscript END: \"SWA9706 CORRECTION H350\" (time=6.8213ms) ==="
-  ],
   "report": "2026-12-06/040155.274-2926"
 }

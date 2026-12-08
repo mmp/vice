@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "EDV3405",
   "command": "R310/X",
-  "reason": "the request is to expedite the turn not a descent (we don't currently have support for that)",
   "stt_aircraft": {
     "American three 94": {
       "Callsign": "AAL394",
@@ -634,14 +633,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Endeavor 34 zero five, expedite right hand turn three one zero\"",
-    "[local-stt] tokens: [endeavor 34 zero five expedite right hand turn three one zero]",
-    "[local-stt]   [4,5) \"expedite\" -\u003e [EXPEDITE] (evidence 4.85)",
-    "[local-stt]   [7,11) \"turn|turning [to] {full_heading}\" -\u003e [H310] (evidence 8.85)",
-    "[local-stt] callsign EDV3405 [0,4): evidence 13.00 (name 1.00, ident 1.00), instructions 9.70 [ED H310]",
-    "[local-stt] === DecodeTranscript END: \"EDV3405 ED H310\" (time=9.3858ms) ==="
-  ],
   "report": "2026-11-30/172532.045-4761"
 }

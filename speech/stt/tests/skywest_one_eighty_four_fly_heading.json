@@ -814,19 +814,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"SkyWest 51 eighty four five heading\"",
-    "[local-stt] tokens: [skywest 51 eighty four five heading]",
-    "[local-stt]   [5,6) \"heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.40)",
-    "[local-stt] callsign SKW5104 [0,5): evidence 10.88 (name 1.00, ident 0.67), instructions 0.40 []",
-    "[local-stt]   [5,6) \"heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.40)",
-    "[local-stt] callsign SKW5104 [0,4): evidence 10.53 (name 1.00, ident 0.80), instructions 0.40 []",
-    "[local-stt]   [5,6) \"heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.40)",
-    "[local-stt] callsign SKW5104 [0,3): evidence 8.61 (name 1.00, ident 0.75), instructions 0.40 []",
-    "[local-stt]   [5,6) \"heading\" -\u003e [SAYAGAIN/HEADING] (evidence 1.40)",
-    "[local-stt] callsign SKW5104 [0,2): evidence 6.76 (name 1.00, ident 0.60), instructions 0.40 []",
-    "[local-stt] === DecodeTranscript END: \"SKW5104 AGAIN\" (time=9.9985ms) ==="
-  ],
   "report": "2026-12-03/193210.351-15481"
 }

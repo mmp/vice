@@ -1821,13 +1821,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"west three eighty four traffic one o'clock five miles westbound three thousand four hundred a bunk seven three seven four three zero one\"",
-    "[local-stt] tokens: [west three eighty four traffic one oclock five miles westbound three thousand four hundred a bunk seven three seven four three zero one]",
-    "[local-stt]   [4,14) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/1/5/34] (evidence 29.80)",
-    "[local-stt] callsign SWA384 [0,4): evidence 7.78 (name 0.85, ident 1.00), instructions 27.80 [TRAFFIC/1/5/34]",
-    "[local-stt] === DecodeTranscript END: \"SWA384 TRAFFIC/1/5/34\" (time=19.2292ms) ==="
-  ],
   "report": "2026-11-23/212026.006-2488"
 }

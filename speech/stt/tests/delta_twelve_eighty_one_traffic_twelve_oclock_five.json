@@ -242,13 +242,5 @@
       "TrackingController": "1O"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta Twelve Eighty One traffic twelve o'clock five miles south westbound aircraft top one known out to indicate two thousand five hundred\"",
-    "[local-stt] tokens: [delta twelve eighty one traffic twelve oclock five miles south westbound aircraft top one known out to indicate two thousand five hundred]",
-    "[local-stt]   [4,22) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/5/25] (evidence 29.71)",
-    "[local-stt] callsign DAL1281 [0,4): evidence 9.45 (name 1.00, ident 1.00), instructions 27.71 [TRAFFIC/12/5/25]",
-    "[local-stt] === DecodeTranscript END: \"DAL1281 TRAFFIC/12/5/25\" (time=22.0653ms) ==="
-  ],
   "report": "2026-11-28/234913.338-8"
 }

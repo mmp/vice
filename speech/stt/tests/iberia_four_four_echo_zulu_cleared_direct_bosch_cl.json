@@ -1233,14 +1233,5 @@
       "TrackedByUser": true
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"iberia four four echo zulu cleared direct bosch cleared for the iil s runway one seven left\"",
-    "[local-stt] tokens: [iberia four four echo zulu cleared direct bosch cleared for the iil s runway one seven left]",
-    "[local-stt]   [5,8) \"cleared direct [to] [at] {fix_direct}\" -\u003e [DBOSCH] (evidence 9.75)",
-    "[local-stt]   [8,17) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI7L] (evidence 19.90)",
-    "[local-stt] callsign IBE44EZ [0,5): evidence 12.25 (name 1.00, ident 1.00), instructions 25.65 [DBOSCH CI7L]",
-    "[local-stt] === DecodeTranscript END: \"IBE44EZ DBOSCH CI7L\" (time=12.2468ms) ==="
-  ],
   "report": "2026-12-04/053850.286-178"
 }

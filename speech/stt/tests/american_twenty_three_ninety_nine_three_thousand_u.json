@@ -2738,14 +2738,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 23 99 three thousand till established cleared ILS three zero approach\"",
-    "[local-stt] tokens: [american 23 99 three thousand till established cleared ils three zero approach]",
-    "[local-stt]   [3,7) \"{thousands} [feet] until|till established|establishing [on|from|onto|of] [the] [localizer|glideslope|glide|slope|final] [approach] [course]\" -\u003e [A30] (evidence 13.50)",
-    "[local-stt]   [7,12) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI30] (evidence 15.30)",
-    "[local-stt] callsign AAL2399 [0,3): evidence 12.50 (name 1.00, ident 1.00), instructions 24.80 [A30 CI30]",
-    "[local-stt] === DecodeTranscript END: \"AAL2399 A30 CI30\" (time=6.141ms) ==="
-  ],
   "report": "2026-11-24/000342.802-3283"
 }

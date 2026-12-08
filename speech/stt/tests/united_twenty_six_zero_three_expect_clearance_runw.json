@@ -646,13 +646,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United 26 zero three expect ILS runway two two left\"",
-    "[local-stt] tokens: [united 26 zero three expect ils runway two two left]",
-    "[local-stt]   [4,10) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI2L] (evidence 16.90)",
-    "[local-stt] callsign UAL2603 [0,4): evidence 12.70 (name 1.00, ident 1.00), instructions 14.90 [EI2L]",
-    "[local-stt] === DecodeTranscript END: \"UAL2603 EI2L\" (time=4.0587ms) ==="
-  ],
   "report": "2026-12-01/134206.472-6752"
 }

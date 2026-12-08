@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "",
   "command": "",
-  "reason": "ends with \"disregard\" so nothing",
   "stt_aircraft": {
     "American 27 68": {
       "Callsign": "AAL2768",
@@ -979,14 +978,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"november six two four mike bravo turn left heading three question disregard\"",
-    "[local-stt] tokens: [november six two four mike bravo turn left heading three question disregard]",
-    "[local-stt]   [6,10) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L030] (evidence 8.88)",
-    "[local-stt]   [11,12) \"disregard\" -\u003e [] (evidence 5.85)",
-    "[local-stt] callsign N624MB [0,6): evidence 16.55 (name 1.00, ident 1.00), instructions 11.73 [L030]",
-    "[local-stt] === DecodeTranscript END: \"N624MB L030\" (time=5.2643ms) ==="
-  ],
   "report": "2026-11-20/201656.811-513"
 }

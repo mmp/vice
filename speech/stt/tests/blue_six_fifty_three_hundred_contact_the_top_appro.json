@@ -311,17 +311,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"blue six fifty three hundred contact the top approach\"",
-    "[local-stt] tokens: [blue six fifty three hundred contact the top approach]",
-    "[local-stt]   [5,9) \"contact approach|departure|center\" -\u003e [FC] (evidence 7.18)",
-    "[local-stt] callsign JIA5300 [0,5): evidence 9.84 (name 0.90, ident 0.72), instructions 5.18 [FC]",
-    "[local-stt]   [5,9) \"contact approach|departure|center\" -\u003e [FC] (evidence 7.18)",
-    "[local-stt] callsign JIA5300 [0,4): evidence 3.53 (name 0.67, ident 0.60), instructions 5.18 [FC]",
-    "[local-stt]   [5,9) \"contact approach|departure|center\" -\u003e [FC] (evidence 7.18)",
-    "[local-stt] callsign JIA5300 [0,3): evidence 2.30 (name 0.67, ident 0.60), instructions 5.18 [FC]",
-    "[local-stt] === DecodeTranscript END: \"JIA5300 FC\" (time=11.8345ms) ==="
-  ],
   "report": "2026-12-06/013657.410-2489"
 }

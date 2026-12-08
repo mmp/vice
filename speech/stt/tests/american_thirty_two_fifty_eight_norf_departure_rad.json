@@ -366,18 +366,5 @@
       "TrackingController": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 32 58 Norfolk departure radar contact turn left direct to Scottyp climb and maintain one correction flight level two three zero\"",
-    "[local-stt] tokens: [american 32 58 norfolk departure radar contact turn left direct to scottyp climb and maintain one correction flight level two three zero]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 5.00)",
-    "[local-stt]   [5,7) \"radar contact\" -\u003e [] (evidence 7.75)",
-    "[local-stt]   [8,12) \"[proceed] left [turn] direct [to] [at] {expected_fix}\" -\u003e [LDSCTYP] (evidence 11.30)",
-    "[local-stt]   [12,16) \"climb|climbing|climbed [and] maintain {altitude_fl}\" -\u003e [C10] (evidence 10.27)",
-    "[local-stt]   [16,17) \"correction\" -\u003e [] (evidence 4.90)",
-    "[local-stt]   [17,22) \"fly {full_heading}\" -\u003e [H230] (evidence 5.33)",
-    "[local-stt] callsign AAL3258 [0,3): evidence 11.60 (name 1.00, ident 1.00), instructions 35.55 [LDSCTYP]",
-    "[local-stt] === DecodeTranscript END: \"AAL3258 LDSCTYP\" (time=14.8986ms) ==="
-  ],
   "report": "2026-12-01/222120.684-7814"
 }

@@ -436,15 +436,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"JetBlue Forty Nine turn left heading three one zero descend and maintain three thousand cleared I L S three right\"",
-    "[local-stt] tokens: [jetblue forty nine turn left heading three one zero descend and maintain three thousand cleared i l s three right]",
-    "[local-stt]   [3,9) \"[turn] [to] left [turn] heading {heading}\" -\u003e [L310] (evidence 14.30)",
-    "[local-stt]   [9,14) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D30] (evidence 15.40)",
-    "[local-stt]   [14,20) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI8R] (evidence 8.79)",
-    "[local-stt] callsign JBU49 [0,3): evidence 9.20 (name 1.00, ident 1.00), instructions 32.49 [L310 D30 CI8R]",
-    "[local-stt] === DecodeTranscript END: \"JBU49 L310 D30 CI8R\" (time=20.5493ms) ==="
-  ],
   "report": "2026-11-30/172236.176-4747"
 }

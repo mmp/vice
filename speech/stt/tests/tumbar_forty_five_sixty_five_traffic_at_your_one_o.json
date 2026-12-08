@@ -371,13 +371,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Tumbar Forty Five Sixty Five traffic at your one o'clock six miles Boeing seven eight seven report in sight\"",
-    "[local-stt] tokens: [tumbar forty five sixty five traffic at your one oclock six miles boeing seven eight seven report in sight]",
-    "[local-stt]   [5,12) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/1/6/UNK] (evidence 16.75)",
-    "[local-stt] callsign GJS4565 [1,5): evidence 10.25 (name 0.00, ident 1.00), instructions 14.75 [TRAFFIC/1/6/UNK]",
-    "[local-stt] === DecodeTranscript END: \"GJS4565 TRAFFIC/1/6/UNK\" (time=16.6264ms) ==="
-  ],
   "report": "2026-12-04/150709.270-572"
 }

@@ -903,12 +903,5 @@
       "TrackingController": "1X"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest 65 94 Dimmer Broach thanks for Mike Deverlani north\"",
-    "[local-stt] tokens: [southwest 65 94 dimmer broach thanks for mike deverlani north]",
-    "[local-stt] callsign SWA6594 [0,3): evidence 13.40 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"SWA6594 AGAIN\" (time=8.5837ms) ==="
-  ],
   "report": "2026-11-30/025221.781-2940"
 }

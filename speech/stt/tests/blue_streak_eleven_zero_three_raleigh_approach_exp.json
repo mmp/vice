@@ -424,16 +424,5 @@
       "TrackingController": "1N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Blue Streak eleven zero three, Raleigh Approach, expect the ILS runway five left approach descend and maintain four thousand expedite descend\"",
-    "[local-stt] tokens: [blue streak eleven zero three raleigh approach expect the ils runway five left approach descend and maintain four thousand expedite descend]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [7,14) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5L] (evidence 19.80)",
-    "[local-stt]   [14,19) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D40] (evidence 15.40)",
-    "[local-stt]   [19,21) \"expedite descent|descend\" -\u003e [ED] (evidence 8.65)",
-    "[local-stt] callsign JIA1103 [0,5): evidence 13.75 (name 1.00, ident 1.00), instructions 39.95 [EI5L D40 ED]",
-    "[local-stt] === DecodeTranscript END: \"JIA1103 EI5L D40 ED\" (time=15.962ms) ==="
-  ],
   "report": "2026-11-29/020436.658-251"
 }

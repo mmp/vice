@@ -370,15 +370,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Three Thirty Five Twenty Nine at Wayne join the localizer runway five left\"",
-    "[local-stt] tokens: [three thirty five twenty nine at wayne join the localizer runway five left]",
-    "[local-stt]   [5,13) \"at {fix_at} intercept|join {final_course}\" -\u003e [AWAAYN/I] (evidence 19.30)",
-    "[local-stt] callsign AAL3529 [0,5): evidence 9.11 (name 0.00, ident 0.72), instructions 17.30 [AWAAYN/I]",
-    "[local-stt]   [5,13) \"at {fix_at} intercept|join {final_course}\" -\u003e [AWAAYN/I] (evidence 19.30)",
-    "[local-stt] callsign AAL3529 [0,4): evidence 7.07 (name 0.00, ident 0.67), instructions 17.30 [AWAAYN/I]",
-    "[local-stt] === DecodeTranscript END: \"AAL3529 AWAAYN/I\" (time=15.9396ms) ==="
-  ],
   "report": "2026-12-04/042612.625-67"
 }

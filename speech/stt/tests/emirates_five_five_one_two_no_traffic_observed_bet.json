@@ -533,19 +533,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November eight five five one two no traffic observed between you and the airport radar services terminated squawk VFR contact selva county tower\"",
-    "[local-stt] tokens: [november eight five five one two no traffic observed between you and the airport radar services terminated squawk vfr contact selva county tower]",
-    "[local-stt]   [14,17) \"radar services terminated\" -\u003e [RST] (evidence 13.35)",
-    "[local-stt]   [17,19) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
-    "[local-stt]   [19,23) \"contact {any_word} tower [{frequency}]\" -\u003e [TO] (evidence 5.95)",
-    "[local-stt] callsign N85112 [0,6): evidence 11.98 (name 1.00, ident 0.83), instructions 20.50 [RST TO]",
-    "[local-stt]   [14,17) \"radar services terminated\" -\u003e [RST] (evidence 13.35)",
-    "[local-stt]   [17,19) \"squawk vfr|victor\" -\u003e [] (evidence 7.20)",
-    "[local-stt]   [19,23) \"contact {any_word} tower [{frequency}]\" -\u003e [TO] (evidence 5.95)",
-    "[local-stt] callsign N85112 [0,5): evidence 9.85 (name 1.00, ident 0.67), instructions 20.50 [RST TO]",
-    "[local-stt] === DecodeTranscript END: \"N85112 RST TO\" (time=27.98ms) ==="
-  ],
   "report": "2026-12-03/200853.423-15620"
 }

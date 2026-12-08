@@ -166,13 +166,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Delta 20 92 heavy council speed restriction\"",
-    "[local-stt] tokens: [delta 20 92 heavy council speed restriction]",
-    "[local-stt]   [4,7) \"cancel speed [restrictions|restriction]\" -\u003e [S] (evidence 12.11)",
-    "[local-stt] callsign DAL2092 [0,4): evidence 11.95 (name 1.00, ident 1.00), instructions 10.11 [S]",
-    "[local-stt] === DecodeTranscript END: \"DAL2092 S\" (time=6.4337ms) ==="
-  ],
   "report": "2026-11-29/091110.500-860"
 }

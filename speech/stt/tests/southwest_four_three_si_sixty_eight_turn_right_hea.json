@@ -564,13 +564,5 @@
       "TrackingController": "1F"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest 45 68 turn right heading one correction three six zero.\"",
-    "[local-stt] tokens: [southwest 45 68 turn right heading one correction three six zero]",
-    "[local-stt]   [3,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R360] (evidence 21.25)",
-    "[local-stt] callsign SWA4368 [0,3): evidence 10.89 (name 1.00, ident 0.80), instructions 19.25 [R360]",
-    "[local-stt] === DecodeTranscript END: \"SWA4368 R360\" (time=8.9718ms) ==="
-  ],
   "report": "2026-11-23/063433.588-2165"
 }

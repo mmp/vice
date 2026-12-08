@@ -86,13 +86,5 @@
       "TrackingController": "6N"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"United Thirty Two climb via the Summer Two departure.\"",
-    "[local-stt] tokens: [united thirty two climb via the summer two departure]",
-    "[local-stt]   [3,9) \"climb|climbing via [the] {sid} [departure] [{except}]\" -\u003e [CVS] (evidence 14.70)",
-    "[local-stt] callsign UAL32 [0,3): evidence 8.20 (name 1.00, ident 1.00), instructions 12.70 [CVS]",
-    "[local-stt] === DecodeTranscript END: \"UAL32 CVS\" (time=9.062ms) ==="
-  ],
   "report": "2026-12-01/080459.436-6618"
 }

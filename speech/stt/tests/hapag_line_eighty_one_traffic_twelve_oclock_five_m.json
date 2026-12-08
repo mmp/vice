@@ -11,7 +11,6 @@
   "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
   "callsign": "EPI991",
   "command": "TRAFFIC/12/5/50",
-  "reason": "\"cessna 172, 5,000\"",
   "stt_aircraft": {
     "Delta 31 27": {
       "Callsign": "DAL3127",
@@ -1865,13 +1864,5 @@
       "AddressingForm": 1
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Epic Red Nine Ninety One traffic twelve o'clock five miles northeastbound Cessna One Seventy Two Five Thousand\"",
-    "[local-stt] tokens: [epic red nine ninety one traffic twelve oclock five miles northeastbound cessna one seventy two five thousand]",
-    "[local-stt]   [5,17) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/12/5/250] (evidence 31.82)",
-    "[local-stt] callsign EPI991 [0,5): evidence 11.55 (name 1.00, ident 1.00), instructions 29.82 [TRAFFIC/12/5/250]",
-    "[local-stt] === DecodeTranscript END: \"EPI991 TRAFFIC/12/5/250\" (time=9.3907ms) ==="
-  ],
   "report": "2026-11-30/030631.648-3021"
 }

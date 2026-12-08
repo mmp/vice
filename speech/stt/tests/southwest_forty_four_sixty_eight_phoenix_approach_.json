@@ -449,12 +449,5 @@
       "ControllerFrequency": "1W"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest Forty Four Sixty Eight Phoenix Bird Spetovisual two five left\"",
-    "[local-stt] tokens: [southwest forty four sixty eight phoenix bird spetovisual two five left]",
-    "[local-stt] callsign SWA4468 [0,5): evidence 14.80 (name 1.00, ident 1.00), instructions 0.00 []",
-    "[local-stt] === DecodeTranscript END: \"SWA4468 AGAIN\" (time=10.1422ms) ==="
-  ],
   "report": "2026-11-23/074645.911-2410"
 }

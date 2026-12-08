@@ -551,17 +551,5 @@
       "TrackingController": "1Q"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Nine Nineteen Sixty Four, Phoenix Approach expect a visual two five left\"",
-    "[local-stt] tokens: [nine nineteen sixty four phoenix approach expect a visual two five left]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [6,12) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA25L] (evidence 14.50)",
-    "[local-stt] callsign UAL1964 [0,4): evidence 8.64 (name 0.00, ident 0.72), instructions 14.60 [EVA25L]",
-    "[local-stt]   [5,6) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [6,12) \"expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]\" -\u003e [EVA25L] (evidence 14.50)",
-    "[local-stt] callsign UAL1964 [0,3): evidence 6.63 (name 0.00, ident 0.67), instructions 14.60 [EVA25L]",
-    "[local-stt] === DecodeTranscript END: \"UAL1964 EVA25L\" (time=12.4884ms) ==="
-  ],
   "report": "2026-11-23/061055.376-2053"
 }

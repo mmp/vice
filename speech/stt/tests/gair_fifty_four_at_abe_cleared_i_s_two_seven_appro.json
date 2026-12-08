@@ -853,14 +853,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Cair Fifty Four at AB cleared LS two seven approach maintain best forward speed\"",
-    "[local-stt] tokens: [cair fifty four at ab cleared ls two seven approach maintain best forward speed]",
-    "[local-stt]   [3,10) \"at {fix} cleared|clear [for] [the] {approach} [approach]\" -\u003e [AAYBEE/CI27] (evidence 15.51)",
-    "[local-stt]   [10,14) \"[maintain] maximum|best forward [speed]\" -\u003e [SMAX] (evidence 13.70)",
-    "[local-stt] callsign KAP54 [0,3): evidence 7.30 (name 1.00, ident 1.00), instructions 25.21 [AAYBEE/CI27 SMAX]",
-    "[local-stt] === DecodeTranscript END: \"KAP54 AAYBEE/CI27 SMAX\" (time=16.5297ms) ==="
-  ],
   "report": "2026-12-02/171040.643-10949"
 }

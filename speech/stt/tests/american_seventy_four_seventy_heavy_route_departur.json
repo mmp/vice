@@ -1,0 +1,73 @@
+{
+  "time": "2026-11-30T20:54:29.513452547Z",
+  "level": "INFO",
+  "msg": "STT command",
+  "session_id": "KVILL6NLTIN7G2C3EIUXVNMZX4",
+  "transcript": "american seventy four seventy heavy route departure radar contact climb maintain one two thousand leaving three thousand cleared direct dme",
+  "retry_transcript": "american seventy four seventy heavy rheinparture radar contact climb maintain one two thousand leaving three thousand cleared direct amy",
+  "whisper_duration_ms": 3908.539,
+  "audio_duration_ms": 5960,
+  "processor": "GPU: NVIDIA GeForce RTX 4070 SUPER (11997MB)",
+  "whisper_model": "ggml-rasr-parakeet-v1-q8_0",
+  "callsign": "AAL7470",
+  "command": "C120 LV30/DAIMHI",
+  "stt_aircraft": {
+    "American 74 70 heavy": {
+      "Callsign": "AAL7470",
+      "AircraftType": "B788",
+      "Fixes": {
+        "Bexgo": "BEXGO",
+        "Bousy": "BOUSY",
+        "Hurts": "HURTS",
+        "Raleigh-Durham": "KRDU",
+        "aim high": "AIMHI",
+        "gears": "GEARS"
+      },
+      "DepartureAirport": "KRDU",
+      "SID": "BEXGO5",
+      "Route": [
+        "AIMHI",
+        "BEXGO",
+        "BOUSY",
+        "GEARS",
+        "HURTS",
+        "KLGA"
+      ],
+      "RouteWaypoints": [
+        {
+          "Fix": "AIMHI",
+          "Location": "N036.16.26.393,W078.24.45.928"
+        },
+        {
+          "Fix": "BEXGO",
+          "Location": "N036.30.00.096,W078.12.07.706"
+        },
+        {
+          "Fix": "BOUSY",
+          "Location": "N036.49.04.404,W077.54.05.086"
+        },
+        {
+          "Fix": "GEARS",
+          "Location": "N037.06.07.218,W077.23.24.409"
+        },
+        {
+          "Fix": "HURTS",
+          "Location": "N037.27.41.874,W076.57.17.731"
+        },
+        {
+          "Fix": "KLGA",
+          "Location": "N040.46.38.066,W073.52.21.375"
+        }
+      ],
+      "Position": "N035.51.23.697,W078.49.21.804",
+      "HeadingLeg": true,
+      "Altitude": 1864,
+      "Heading": 234,
+      "Speed": 180,
+      "State": "departure",
+      "ControllerFrequency": "1N",
+      "TrackingController": "1N"
+    }
+  },
+  "report": "2026-11-30/205429.513-5345"
+}

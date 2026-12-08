@@ -742,14 +742,5 @@
       "TrackingController": "1Q"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American 11 55 Phoenix Approach expect official approach two five left\"",
-    "[local-stt] tokens: [american 11 55 phoenix approach expect official approach two five left]",
-    "[local-stt]   [4,5) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt]   [5,11) \"expect [vectors] [for] [to] [the] {approach} [approach] [{lahso}]\" -\u003e [EI5L] (evidence 8.68)",
-    "[local-stt] callsign AAL1155 [0,3): evidence 12.90 (name 1.00, ident 1.00), instructions 8.77 [EI5L]",
-    "[local-stt] === DecodeTranscript END: \"AAL1155 EI5L\" (time=7.286ms) ==="
-  ],
   "report": "2026-11-23/061254.292-2063"
 }

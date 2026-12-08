@@ -440,14 +440,5 @@
       "TrackingController": "1O"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Southwest eight 93 reduce speed to one seven zero maintain that Hotel Depot\"",
-    "[local-stt] tokens: [southwest eight 93 reduce speed to one seven zero maintain that hotel depot]",
-    "[local-stt]   [3,9) \"reduce|slow|increase [speed] [to] {speed_steps}\" -\u003e [S170] (evidence 14.50)",
-    "[local-stt]   [9,13) \"maintain that|it until {fix}\" -\u003e [UNTILFIX/DEPOT] (evidence 7.53)",
-    "[local-stt] callsign SWA893 [0,3): evidence 9.70 (name 1.00, ident 1.00), instructions 18.03 [S170/UDEPOT]",
-    "[local-stt] === DecodeTranscript END: \"SWA893 S170/UDEPOT\" (time=11.8522ms) ==="
-  ],
   "report": "2026-11-28/235550.121-42"
 }

@@ -142,23 +142,5 @@
       "TrackingController": "29"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"American Four Heavy Fifty Eight Oakland Senator descend and maintain flight level two four zero traffic eleven o'clock five miles northbound bound seven three seven flight level three four out\"",
-    "[local-stt] tokens: [american four heavy fifty eight oakland senator descend and maintain flight level two four zero traffic eleven oclock five miles northbound bound seven three seven flight level three four out]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 1.72)",
-    "[local-stt]   [7,15) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
-    "[local-stt]   [15,30) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/5/348] (evidence 41.48)",
-    "[local-stt] callsign AAL4358 [0,5): evidence 10.60 (name 1.00, ident 0.80), instructions 59.40 [D240 TRAFFIC/11/5/348]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 1.72)",
-    "[local-stt]   [7,15) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
-    "[local-stt]   [15,30) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/5/348] (evidence 41.48)",
-    "[local-stt] callsign AAL4358 [0,4): evidence 8.56 (name 1.00, ident 0.60), instructions 59.40 [D240 TRAFFIC/11/5/348]",
-    "[local-stt]   [6,7) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 1.72)",
-    "[local-stt]   [7,15) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D240] (evidence 21.20)",
-    "[local-stt]   [15,30) \"traffic [at|to] [your] {traffic}\" -\u003e [TRAFFIC/11/5/348] (evidence 41.48)",
-    "[local-stt] callsign AAL4358 [0,3): evidence 4.13 (name 1.00, ident 0.55), instructions 59.40 [D240 TRAFFIC/11/5/348]",
-    "[local-stt] === DecodeTranscript END: \"AAL4358 D240 TRAFFIC/11/5/348\" (time=119.9839ms) ==="
-  ],
   "report": "2026-11-21/030311.208-1681"
 }

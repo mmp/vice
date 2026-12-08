@@ -348,14 +348,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Frontier Flight Four Seventy Two turn right heading one three zero vector is the final\"",
-    "[local-stt] tokens: [frontier flight four seventy two turn right heading one three zero vector is the final]",
-    "[local-stt]   [5,11) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R130] (evidence 13.55)",
-    "[local-stt]   [11,15) \"vectors|vector [for] [the] sequence|spacing|final|traffic\" -\u003e [] (evidence 6.80)",
-    "[local-stt] callsign FFL472 [0,5): evidence 7.52 (name 0.60, ident 1.00), instructions 16.35 [R130]",
-    "[local-stt] === DecodeTranscript END: \"FFL472 R130\" (time=7.8233ms) ==="
-  ],
   "report": "2026-11-29/202632.261-1866"
 }

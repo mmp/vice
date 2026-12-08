@@ -654,13 +654,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"November two eight zero five uniform pilot's discretion descend maintain eight thousand\"",
-    "[local-stt] tokens: [november two eight zero five uniform pilots discretion descend maintain eight thousand]",
-    "[local-stt]   [8,12) \"descend|descending|descended [and] maintain {altitude_fl}\" -\u003e [D80] (evidence 12.60)",
-    "[local-stt] callsign N2805U [0,6): evidence 17.00 (name 1.00, ident 1.00), instructions 10.60 [D80]",
-    "[local-stt] === DecodeTranscript END: \"N2805U D80\" (time=5.9054ms) ==="
-  ],
   "report": "2026-11-29/162131.360-1108"
 }

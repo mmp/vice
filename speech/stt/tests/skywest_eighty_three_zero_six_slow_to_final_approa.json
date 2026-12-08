@@ -418,15 +418,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Skywest 83 zero six low to final approach speed\"",
-    "[local-stt] tokens: [skywest 83 zero six low to final approach speed]",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign SKW8306 [0,4): evidence 13.05 (name 1.00, ident 1.00), instructions 2.10 []",
-    "[local-stt]   [7,8) \"[{facility_word}] [{facility_word}] departure|approach|center\" -\u003e [] (evidence 3.10)",
-    "[local-stt] callsign SKW8306 [0,5): evidence 12.73 (name 1.00, ident 1.00), instructions 2.10 []",
-    "[local-stt] === DecodeTranscript END: \"\" (time=8.2497ms) ==="
-  ],
   "report": "2026-12-02/080528.958-9974"
 }

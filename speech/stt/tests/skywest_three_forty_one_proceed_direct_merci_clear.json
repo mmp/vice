@@ -1686,14 +1686,5 @@
       "TrackingController": "2Z"
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"Skywest Fifty Three Forty One proceed direct mercy cleared ILS runway two four right approach\"",
-    "[local-stt] tokens: [skywest fifty three forty one proceed direct mercy cleared ils runway two four right approach]",
-    "[local-stt]   [5,8) \"direct|proceed [direct] [to] [at] {expected_fix}\" -\u003e [DMERCE] (evidence 10.15)",
-    "[local-stt]   [8,15) \"cleared [for] [the] {approach} [approach]\" -\u003e [CI4R] (evidence 17.85)",
-    "[local-stt] callsign SKW5341 [0,5): evidence 14.70 (name 1.00, ident 1.00), instructions 24.00 [DMERCE CI4R]",
-    "[local-stt] === DecodeTranscript END: \"SKW5341 DMERCE CI4R\" (time=8.5691ms) ==="
-  ],
   "report": "2026-11-20/165447.118-201"
 }

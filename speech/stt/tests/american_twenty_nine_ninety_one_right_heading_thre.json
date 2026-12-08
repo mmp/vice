@@ -1221,13 +1221,5 @@
       ]
     }
   },
-  "logs": [
-    "[local-stt] === DecodeTranscript START ===",
-    "[local-stt] input transcript: \"american twenty nine ninety one right heading three six zero vectors approach\"",
-    "[local-stt] tokens: [american twenty nine ninety one right heading three six zero vectors approach]",
-    "[local-stt]   [5,10) \"[turn] [to] right [turn] heading {heading}\" -\u003e [R360] (evidence 12.15)",
-    "[local-stt] callsign AAL2991 [0,5): evidence 15.80 (name 1.00, ident 1.00), instructions 10.15 [R360]",
-    "[local-stt] === DecodeTranscript END: \"AAL2991 R360\" (time=6.7493ms) ==="
-  ],
   "report": "2026-12-07/082208.296-4233"
 }
