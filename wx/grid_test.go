@@ -294,6 +294,33 @@ func TestWindVecEdgeCases(t *testing.T) {
 	}
 }
 
+func TestWindSampleGroundSpeed(t *testing.T) {
+	testCases := []struct {
+		name        string
+		tas         float32
+		course      vmath.TrueHeading
+		east, north float32 // wind in knots, +east is a west wind
+		want        float32
+	}{
+		{"calm", 400, 90, 0, 0, 400},
+		{"tailwind", 400, 90, 50, 0, 450},
+		{"headwind", 400, 270, 50, 0, 350},
+		{"crosswind", 400, 0, 240, 0, 320}, // sqrt(400^2 - 240^2)
+		{"headwind stronger than tas", 100, 0, 0, -200, 1},
+		{"crosswind stronger than tas", 100, 0, 200, 0, 1},
+	}
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			// Wind in nm/s, stored exactly in 2-knot steps. Temperature 15°C,
+			// dewpoint 5°C and pressure 1013 mb are arbitrary.
+			wind := MakeSample([2]float32{tc.east / 3600, tc.north / 3600}, 15, 5, 1013)
+			if got := wind.GroundSpeed(tc.tas, tc.course); math.Abs(float64(got-tc.want)) > 0.5 {
+				t.Errorf("ground speed %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestMakeSampleClamping(t *testing.T) {
 	testCases := []struct {
 		name           string

@@ -164,6 +164,18 @@ func (s WindSample) Component(course float32) float32 {
 	return math.Dot(courseVec, windDir) * windSpeed
 }
 
+// GroundSpeed is True Air Speed (TAS) + winds aloft, and at least 1 knot to make math nice.
+func (s WindSample) GroundSpeed(tas float32, course math.TrueHeading) float32 {
+	windVec := math.Scale2f(s.WindVec(), 3600) // nm/s to knots
+	courseVec := math.HeadingVector(course)
+	tailwind := math.Dot(windVec, courseVec)
+	crosswind := windVec[0]*courseVec[1] - windVec[1]*courseVec[0]
+	// Crabbing into the crosswind leaves sqrt(tas^2 - crosswind^2) along the course
+	// Inner max: crosswind is stronger than tas, the aircraft can't hold its course
+	// Outer max: at least 1 knot when headwind is stronger than the aircraft
+	return max(math.Sqrt(max(tas*tas-crosswind*crosswind, 0))+tailwind, 1)
+}
+
 func (s Sample) String() string {
 	return fmt.Sprintf("Wind %03d at %d, temp %.1fC, dewpoint %.1fC (%.1f%% rel. humidity), pressure %.1f mb",
 		int(s.WindDirection()), int(s.WindSpeed()+0.5), s.Temperature().Celsius(), s.Dewpoint().Celsius(), s.RelativeHumidity(), s.Pressure())
