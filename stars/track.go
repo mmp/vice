@@ -951,6 +951,25 @@ func (sp *Scope) getLeaderLineDirection(ctx *scope.Context, trk sim.Track) math.
 		} else if ctx.UserControlsPosition(sfp.HandoffController) {
 			// Being handed off to us
 			return ps.LeaderLineDirection
+		} else if ctx.Client.State.IsExternalController(sfp.TrackingController) {
+			// STARS keeps a local owner for a track that an external facility
+			// tracks: the last local owner after a handoff out, or else the
+			// position that will receive the inbound handoff.
+			if sfp.LastLocalController != "" {
+				if ctx.UserControlsPosition(sfp.LastLocalController) {
+					return ps.LeaderLineDirection
+				}
+				// A track that another local position handed out uses the
+				// direction for tracks owned by others, not the direction
+				// set for that position.
+			} else if ctx.UserControlsPosition(sfp.InboundHandoffController) {
+				return ps.LeaderLineDirection
+			} else if dir, ok := ps.ControllerLeaderLineDirections[ctx.ResolveController(sfp.InboundHandoffController)]; ok {
+				return dir
+			}
+			if ps.OtherControllerLeaderLineDirection != nil {
+				return *ps.OtherControllerLeaderLineDirection
+			}
 		} else if dir, ok := ps.ControllerLeaderLineDirections[ctx.PrimaryTCPForTCW(sfp.OwningTCW)]; ok {
 			// Owned by another controller for whom a direction was specified
 			return dir

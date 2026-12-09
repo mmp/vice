@@ -230,3 +230,68 @@ func TestFDBLayout(t *testing.T) {
 		}
 	}
 }
+
+// A track that an external facility tracks keeps the leader direction of
+// its local owner: the user's direction if the user handed it out or will
+// receive it, the per-position direction of the position that will receive
+// it inbound, and otherwise the direction for tracks owned by others.
+func TestExternalTrackLeaderLineDirection(t *testing.T) {
+	ctx := &scope.Context{Client: &client.ControlClient{}, UserTCW: "TCW1"}
+	ctx.Client.State.UserTCW = "TCW1"
+	ctx.Client.State.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{
+		"TCW1": {PrimaryTCP: "4T"},
+		"TCW2": {PrimaryTCP: "2K"},
+	}
+	ctx.Client.State.Controllers = map[sim.ControlPosition]*av.Controller{
+		"4T":  {Position: "4T"},
+		"2K":  {Position: "2K"},
+		"N56": {Position: "56", FacilityIdentifier: "N"},
+	}
+	ctx.FacilityAdaptation = &ctx.Client.State.FacilityAdaptation
+
+	sp := &Scope{
+		TrackState: map[av.ADSBCallsign]*TrackState{"AAL1": {}},
+		prefSet:    &PreferenceSet{Current: *makeDefaultPreferences()},
+	}
+	ps := sp.currentPrefs()
+	ps.LeaderLineDirection = math.East
+	other := math.South
+	ps.OtherControllerLeaderLineDirection = &other
+	ps.ControllerLeaderLineDirections = map[av.ControlPosition]math.CardinalOrdinalDirection{"2K": math.West}
+
+	for _, c := range []struct {
+		name string
+		fp   sim.FlightPlan
+		want math.CardinalOrdinalDirection
+	}{
+		{"handoff from us to external pending",
+			sim.FlightPlan{TrackingController: "4T", OwningTCW: "TCW1", HandoffController: "N56", LastLocalController: "4T"},
+			math.East},
+		{"handed off by us to external",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", LastLocalController: "4T"},
+			math.East},
+		{"handed off to external by another position",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", LastLocalController: "2K"},
+			math.South},
+		{"inbound to us before handoff",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", InboundHandoffController: "4T"},
+			math.East},
+		{"inbound handoff to us",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", HandoffController: "4T", InboundHandoffController: "4T"},
+			math.East},
+		{"inbound to another position before handoff",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", InboundHandoffController: "2K"},
+			math.West},
+		{"owned by another local position",
+			sim.FlightPlan{TrackingController: "2K", OwningTCW: "TCW2", LastLocalController: "2K"},
+			math.West},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			fp := c.fp
+			trk := sim.Track{RadarTrack: av.RadarTrack{ADSBCallsign: "AAL1"}, FlightPlan: &fp}
+			if got := sp.getLeaderLineDirection(ctx, trk); got != c.want {
+				t.Errorf("got %v, want %v", got, c.want)
+			}
+		})
+	}
+}
