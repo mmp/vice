@@ -706,46 +706,18 @@ func (sp *Scope) drawTrack(trk sim.Track, state *TrackState, ctx *scope.Context,
 	pw := transforms.WindowFromLatLongP(pos)
 	primaryTargetBrightness := ps.Brightness.PrimarySymbols
 
+	// Window-space offset from the track location to the position symbol.
+	var symbolOffset [2]float32
+
+	mode := sp.radarMode(ctx.FacilityAdaptation.RadarSites)
+	if mode == RadarModeSingle && !isUnsupported && !trk.IsTentative {
+		site := ctx.FacilityAdaptation.RadarSites[ps.RadarSiteSelected]
+		symbolOffset = sp.drawTargetExtents(ctx, transforms, site, state.track, trid)
+	}
+
 	drawPrimarySymbol := !isUnsupported && primaryTargetBrightness > 0 && !trk.IsTentative
 	if drawPrimarySymbol {
-		switch mode := sp.radarMode(ctx.FacilityAdaptation.RadarSites); mode {
-		case RadarModeSingle:
-			site := ctx.FacilityAdaptation.RadarSites[ps.RadarSiteSelected]
-			primary, secondary, dist := site.CheckVisibility(pos, int(state.track.TrueAltitude))
-
-			// Orient the box toward the radar
-			h := float32(math.TrueToMagnetic(math.Heading2LL(site.Position.Point2LL, pos), ctx.MagneticVariation))
-			rot := math.Rotator2f(h)
-
-			// blue box: x +/-9 pixels, y +/-3 pixels
-			box := [4][2]float32{{-9, -3}, {9, -3}, {9, 3}, {-9, 3}}
-
-			// Scale box based on distance from the radar; TODO: what exactly should this be?
-			scale := ctx.DrawPixelScale * float32(math.Clamp(dist/40, .5, 1.5))
-			for i := range box {
-				box[i] = math.Scale2f(box[i], scale)
-				box[i] = math.Add2f(rot(box[i]), pw)
-				box[i] = transforms.LatLongFromWindowP(box[i])
-			}
-
-			color := primaryTargetBrightness.ScaleRGB(sp.Colors.TrackGeometry)
-			if primary {
-				// Draw a filled box
-				trid.AddQuad(box[0], box[1], box[2], box[3], color)
-			} else if secondary {
-				// If it's just a secondary return, only draw the box outline.
-				// TODO: is this 40nm, or secondary?
-				ld.AddLineLoop(color, box[:])
-			}
-
-			// green line
-			line := [2][2]float32{{-16, 3}, {16, 3}}
-			for i := range line {
-				line[i] = math.Add2f(rot(math.Scale2f(line[i], scale)), pw)
-				line[i] = transforms.LatLongFromWindowP(line[i])
-			}
-			ld.AddLine(line[0], line[1], primaryTargetBrightness.ScaleRGB(renderer.RGB{R: .1, G: .8, B: .1}))
-
+		switch mode {
 		case RadarModeMulti:
 			primary, secondary, _ := sp.radarVisibility(ctx.FacilityAdaptation.RadarSites,
 				pos, int(state.track.TrueAltitude))
@@ -793,7 +765,7 @@ func (sp *Scope) drawTrack(trk sim.Track, state *TrackState, ctx *scope.Context,
 			// that is how the outline glyphs surround the fill glyphs, but the
 			// outline's ink isn't always centered the same way.
 			if ink := font.InkBounds(positionSymbol, 0); !ink.IsEmpty() {
-				p := math.Sub2f(pw, ink.Center())
+				p := math.Sub2f(math.Add2f(pw, symbolOffset), ink.Center())
 				td.AddText(positionSymbol, p, renderer.TextStyle{Font: outlineFont, Color: renderer.RGB{}})
 
 				posColor := posBrightness.ScaleRGB(color)
@@ -805,6 +777,7 @@ func (sp *Scope) drawTrack(trk sim.Track, state *TrackState, ctx *scope.Context,
 			dy := transforms.LatLongFromWindowV([2]float32{0, 1})
 			// Returns lat-long point w.r.t. p with a window coordinates vector (x,y) added.
 			delta := func(p math.Point2LL, x, y float32) math.Point2LL {
+				x, y = x+symbolOffset[0], y+symbolOffset[1]
 				return math.Add2LL(p, math.Add2LL(math.Scale2f(dx, x), math.Scale2f(dy, y)))
 			}
 

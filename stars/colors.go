@@ -11,14 +11,15 @@ import (
 
 type MonitorColors struct {
 	// Tracks/datablocks
-	OwnedDatablock    renderer.RGB // Also handoff attention, ...
-	UnownedDatablock  renderer.RGB
-	AlertDatablock    renderer.RGB
-	CautionDatablock  renderer.RGB
-	GhostDatablock    renderer.RGB
-	SelectedDatablock renderer.RGB // Middle-button - highlight
-	TrackGeometry     renderer.RGB // Search target extent / fused-track symbol
-	TrackHistory      [5]renderer.RGB
+	OwnedDatablock     renderer.RGB // Also handoff attention, ...
+	UnownedDatablock   renderer.RGB
+	AlertDatablock     renderer.RGB
+	CautionDatablock   renderer.RGB
+	GhostDatablock     renderer.RGB
+	SelectedDatablock  renderer.RGB // Middle-button - highlight
+	TrackGeometry      renderer.RGB // Search target extent / fused-track symbol
+	BeaconTargetExtent renderer.RGB
+	TrackHistory       [5]renderer.RGB
 
 	// Lists / text
 	List            renderer.RGB
@@ -68,13 +69,14 @@ type MonitorColors struct {
 
 var monitorColorSets = map[string]MonitorColors{
 	"legacy": {
-		OwnedDatablock:    renderer.RGBFromUInt8(255, 255, 255),
-		UnownedDatablock:  renderer.RGBFromUInt8(0, 255, 0),
-		AlertDatablock:    renderer.RGBFromUInt8(255, 0, 0),
-		CautionDatablock:  renderer.RGBFromUInt8(255, 255, 0),
-		GhostDatablock:    renderer.RGBFromUInt8(255, 255, 0),
-		SelectedDatablock: renderer.RGBFromUInt8(0, 255, 255),
-		TrackGeometry:     renderer.RGBFromUInt8(30, 120, 255),
+		OwnedDatablock:     renderer.RGBFromUInt8(255, 255, 255),
+		UnownedDatablock:   renderer.RGBFromUInt8(0, 255, 0),
+		AlertDatablock:     renderer.RGBFromUInt8(255, 0, 0),
+		CautionDatablock:   renderer.RGBFromUInt8(255, 255, 0),
+		GhostDatablock:     renderer.RGBFromUInt8(255, 255, 0),
+		SelectedDatablock:  renderer.RGBFromUInt8(0, 255, 255),
+		TrackGeometry:      renderer.RGBFromUInt8(30, 120, 255),
+		BeaconTargetExtent: renderer.RGBFromUInt8(0, 255, 0),
 		TrackHistory: [5]renderer.RGB{
 			renderer.RGBFromUInt8(30, 80, 200),
 			renderer.RGBFromUInt8(70, 70, 170),
@@ -157,13 +159,14 @@ var monitorColorSets = map[string]MonitorColors{
 		DCBActiveWXButton:    renderer.RGBFromUInt8(116, 116, 162), // 70,70,100
 	},
 	"mdm3": {
-		OwnedDatablock:    renderer.RGBFromUInt8(254, 236, 237),
-		UnownedDatablock:  renderer.RGBFromUInt8(106, 218, 88),
-		AlertDatablock:    renderer.RGBFromUInt8(255, 56, 24),
-		CautionDatablock:  renderer.RGBFromUInt8(254, 255, 50),
-		GhostDatablock:    renderer.RGBFromUInt8(254, 255, 50),
-		SelectedDatablock: renderer.RGBFromUInt8(96, 196, 192),
-		TrackGeometry:     renderer.RGBFromUInt8(139, 163, 253),
+		OwnedDatablock:     renderer.RGBFromUInt8(254, 236, 237),
+		UnownedDatablock:   renderer.RGBFromUInt8(106, 218, 88),
+		AlertDatablock:     renderer.RGBFromUInt8(255, 56, 24),
+		CautionDatablock:   renderer.RGBFromUInt8(254, 255, 50),
+		GhostDatablock:     renderer.RGBFromUInt8(254, 255, 50),
+		SelectedDatablock:  renderer.RGBFromUInt8(96, 196, 192),
+		TrackGeometry:      renderer.RGBFromUInt8(139, 163, 253),
+		BeaconTargetExtent: renderer.RGBFromUInt8(106, 218, 88),
 		TrackHistory: [5]renderer.RGB{
 			renderer.RGBFromUInt8(146, 172, 255),
 			renderer.RGBFromUInt8(123, 145, 208),
@@ -246,13 +249,14 @@ var monitorColorSets = map[string]MonitorColors{
 		DCBActiveWXButton:    renderer.RGBFromUInt8(58, 99, 95),
 	},
 	"mdm4": {
-		OwnedDatablock:    renderer.RGBFromUInt8(253, 241, 237),
-		UnownedDatablock:  renderer.RGBFromUInt8(41, 202, 48),
-		AlertDatablock:    renderer.RGBFromUInt8(255, 20, 14),
-		CautionDatablock:  renderer.RGBFromUInt8(253, 255, 32),
-		GhostDatablock:    renderer.RGBFromUInt8(253, 255, 32),
-		SelectedDatablock: renderer.RGBFromUInt8(16, 183, 133),
-		TrackGeometry:     renderer.RGBFromUInt8(51, 115, 140),
+		OwnedDatablock:     renderer.RGBFromUInt8(253, 241, 237),
+		UnownedDatablock:   renderer.RGBFromUInt8(41, 202, 48),
+		AlertDatablock:     renderer.RGBFromUInt8(255, 20, 14),
+		CautionDatablock:   renderer.RGBFromUInt8(253, 255, 32),
+		GhostDatablock:     renderer.RGBFromUInt8(253, 255, 32),
+		SelectedDatablock:  renderer.RGBFromUInt8(16, 183, 133),
+		TrackGeometry:      renderer.RGBFromUInt8(51, 115, 140),
+		BeaconTargetExtent: renderer.RGBFromUInt8(41, 202, 48),
 		TrackHistory: [5]renderer.RGB{
 			renderer.RGBFromUInt8(80, 200, 236),
 			renderer.RGBFromUInt8(65, 161, 191),

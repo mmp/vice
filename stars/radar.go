@@ -9,6 +9,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/renderer"
 	"github.com/mmp/vice/scope"
 )
 
@@ -134,4 +135,79 @@ func (sp *Scope) radarVisibility(radarSites map[string]*av.RadarSite, pos math.P
 	}
 
 	return
+}
+
+// Target extent symbol dimensions for the single sensor slant range view.
+// These are the default adaptation values in the DMS Target Extent Symbols
+// window (DMS 4.12.2, Figure 4-70, Figure 4-71, Table 4-61).
+const (
+	searchRangeExtentNM       = 5. / 32
+	beaconRangeExtentNM       = 1. / 32
+	beaconRangeOffsetNM       = 3. / 32
+	beaconAzimuthExtentFactor = 2
+	positionSymbolOffsetNM    = 6. / 32
+	// The minimum azimuth extent is in feet per nm of the display range.
+	minAzimuthExtentFeetPerNM = 75
+	acpsPerScan               = 4096
+)
+
+// searchAzimuthExtentACPs gives the search target azimuth extent at 10 nm
+// steps of range from the radar; the extent at ranges in between is
+// interpolated.
+var searchAzimuthExtentACPs = [...]float32{28, 28, 19, 16, 12, 11, 9}
+
+// searchAzimuthExtentNM returns the tangential width of the search target
+// extent symbol for a target rangeNM from the radar on a scope with the
+// given display range.
+func searchAzimuthExtentNM(rangeNM, displayRangeNM float32) float32 {
+	a := searchAzimuthExtentACPs[:]
+	i := math.Clamp(int(rangeNM/10), 0, len(a)-2)
+	acps := math.Lerp(math.Clamp(rangeNM/10-float32(i), 0, 1), a[i], a[i+1])
+	width := rangeNM * acps * 2 * math.Pi / acpsPerScan
+	return max(width, minAzimuthExtentFeetPerNM*displayRangeNM*math.FeetToNauticalMiles)
+}
+
+// drawTargetExtents draws the search and beacon target extent symbols for
+// a track seen by the given radar site; the beacon extent is beyond the
+// search extent, away from the radar. It returns the window-space offset
+// from the track's location to its position symbol, which is also away
+// from the radar when an extent symbol is shown (2.11, Table 2-10 note 5).
+func (sp *Scope) drawTargetExtents(ctx *scope.Context, transforms scope.Transformations, site *av.RadarSite,
+	rt av.RadarTrack, trid *renderer.ColoredTrianglesDrawBuilder) [2]float32 {
+	ps := sp.currentPrefs()
+	primary, secondary, dist := site.CheckVisibility(rt.Location, int(rt.TrueAltitude))
+	search := primary
+	beacon := (primary || secondary) && rt.Mode != av.TransponderModeStandby
+	if !search && !beacon {
+		return [2]float32{}
+	}
+
+	h := float32(math.TrueToMagnetic(math.Heading2LL(site.Position.Point2LL, rt.Location), ctx.MagneticVariation))
+	rot := math.Rotator2f(h)
+	radial, tangent := rot([2]float32{0, 1}), rot([2]float32{1, 0})
+	pxPerNM := 1 / transforms.PixelDistanceNM(ctx.NmPerLongitude)
+	pw := transforms.WindowFromLatLongP(rt.Location)
+
+	// Rectangles are at least a pixel on a side so that they don't vanish
+	// at large display ranges.
+	addRect := func(offsetNM, rangeNM, azimuthNM float32, color renderer.RGB) {
+		c := math.Add2f(pw, math.Scale2f(radial, offsetNM*pxPerNM))
+		r := math.Scale2f(radial, max(rangeNM*pxPerNM, ctx.DrawPixelScale)/2)
+		t := math.Scale2f(tangent, max(azimuthNM*pxPerNM, ctx.DrawPixelScale)/2)
+		trid.AddQuad(transforms.LatLongFromWindowP(math.Sub2f(math.Sub2f(c, r), t)),
+			transforms.LatLongFromWindowP(math.Add2f(math.Sub2f(c, r), t)),
+			transforms.LatLongFromWindowP(math.Add2f(math.Add2f(c, r), t)),
+			transforms.LatLongFromWindowP(math.Sub2f(math.Add2f(c, r), t)), color)
+	}
+
+	azimuthNM := searchAzimuthExtentNM(dist, ps.Range)
+	if beacon && ps.Brightness.BeaconSymbols > 0 {
+		addRect(beaconRangeOffsetNM, beaconRangeExtentNM, azimuthNM*beaconAzimuthExtentFactor,
+			ps.Brightness.BeaconSymbols.ScaleRGB(sp.Colors.BeaconTargetExtent))
+	}
+	if search && ps.Brightness.PrimarySymbols > 0 {
+		addRect(0, searchRangeExtentNM, azimuthNM, ps.Brightness.PrimarySymbols.ScaleRGB(sp.Colors.TrackGeometry))
+	}
+
+	return math.Scale2f(radial, positionSymbolOffsetNM*pxPerNM)
 }
