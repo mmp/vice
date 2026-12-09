@@ -90,7 +90,7 @@ func isRegistration(callsign string) bool {
 	for n := 1; n <= 3 && n < len(callsign); n++ {
 		code := callsign[:n]
 		al, ok := db.DB.Airlines[code]
-		if !ok || !slices.ContainsFunc(al.Callsign.CallsignFormats, func(f string) bool { return fitsCallsignFormat(callsign[n:], f) }) {
+		if !ok || !al.FitsCallsignFormat(callsign[n:]) {
 			continue
 		}
 		if strings.ContainsAny(code, "0123456789") ||
@@ -111,33 +111,6 @@ func spellsCode(telephony, code string) bool {
 	for i, w := range words {
 		if c := code[i]; c < 'A' || c > 'Z' || w != SpellingAlphabet[c-'A'] {
 			return false
-		}
-	}
-	return true
-}
-
-// fitsCallsignFormat reports whether s could have come from a callsign
-// format. A # is a digit, an @ is a letter, an x starts the format's
-// weight and any other character stands for itself.
-func fitsCallsignFormat(s, format string) bool {
-	format, _, _ = strings.Cut(format, "x")
-	if len(s) != len(format) {
-		return false
-	}
-	for i := range len(format) {
-		switch c := s[i]; format[i] {
-		case '#':
-			if c < '0' || c > '9' {
-				return false
-			}
-		case '@':
-			if c < 'A' || c > 'Z' {
-				return false
-			}
-		default:
-			if c != format[i] {
-				return false
-			}
 		}
 	}
 	return true

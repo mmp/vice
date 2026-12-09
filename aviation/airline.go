@@ -484,6 +484,40 @@ type Airline struct {
 	Fleets     map[string][]FleetAircraft
 }
 
+// FitsCallsignFormat reports whether number, the part of a callsign after
+// the airline's code, could have come from one of the airline's callsign
+// formats.
+func (a Airline) FitsCallsignFormat(number string) bool {
+	return slices.ContainsFunc(a.Callsign.CallsignFormats, func(f string) bool { return fitsCallsignFormat(number, f) })
+}
+
+// fitsCallsignFormat reports whether s could have come from a callsign
+// format. A # is a digit, an @ is a letter, an x starts the format's
+// weight and any other character stands for itself.
+func fitsCallsignFormat(s, format string) bool {
+	format, _, _ = strings.Cut(format, "x")
+	if len(s) != len(format) {
+		return false
+	}
+	for i := range len(format) {
+		switch c := s[i]; format[i] {
+		case '#':
+			if c < '0' || c > '9' {
+				return false
+			}
+		case '@':
+			if c < 'A' || c > 'Z' {
+				return false
+			}
+		default:
+			if c != format[i] {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 type FleetAircraft struct {
 	ICAO  string
 	Count int

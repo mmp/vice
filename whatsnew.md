@@ -1,2 +1,7 @@
+- STARS
+  - Fixed a few alignment bugs with datablock fields
+  - Fixed rendering of target extent symbols in SINGLE radar mode
+  - Entered flight plan is kept in preview area when creation fails (e.g., DUP NEW ID)
 - ERAM
-  - Fix a few bugs in drawing QU routes (Christopher Murphy)
+  - Fixed a few bugs in drawing QU routes (Christopher Murphy)
+- Historical traffic skips flights with malformed callsigns

@@ -826,9 +826,8 @@ func MergeFlightIntervals(intervals []util.TimeInterval) []util.TimeInterval {
 // SelectFlights returns the flights at the given airports that take off or
 // touch down between start and end, in time order. This is what a sim is handed
 // when it launches: the flights it needs and nothing else, out of everything
-// its cells hold. Flights whose callsign prefix isn't in airlines (pass
-// DB.Airlines) are left out; the sim can't voice a callsign it has no telephony
-// for.
+// its cells hold. Flights without a usable callsign are left out; pass
+// DB.Airlines for airlines.
 //
 // Decoding a cell costs enough that anything asking about several windows of
 // it--the New Sim dialog previews a fresh one each time the start time
@@ -850,8 +849,7 @@ func SelectFlights(flights []Flight, departureAirports, arrivalAirports map[av.I
 		} else if !arrivalAirports[f.Airport] {
 			continue
 		}
-		base, _ := av.SplitCallsign(f.Callsign)
-		if _, ok := airlines[base]; !ok {
+		if !hasUsableCallsign(f, airlines) {
 			continue
 		}
 		if f.Day < firstDay || f.Day > lastDay {
@@ -869,4 +867,19 @@ func SelectFlights(flights []Flight, departureAirports, arrivalAirports map[av.I
 		return strings.Compare(a.Callsign, b.Callsign)
 	})
 	return window
+}
+
+// hasUsableCallsign reports whether a flight's callsign is one the sim can
+// voice: its prefix is in airlines and a flight number follows. The source
+// data has some malformed N-numbers, such as a bare N or N147X000, so an
+// N-number must also fit the registration formats and must not start with 0.
+// Airlines' formats only guide callsign generation, and real flight numbers
+// such as AAL736R often do not fit them.
+func hasUsableCallsign(f Flight, airlines map[string]av.Airline) bool {
+	base, number := av.SplitCallsign(f.Callsign)
+	al, ok := airlines[base]
+	if !ok || number == "" {
+		return false
+	}
+	return base != "N" || (number[0] != '0' && al.FitsCallsignFormat(number))
 }

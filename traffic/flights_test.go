@@ -370,12 +370,24 @@ func TestSelectFlights(t *testing.T) {
 			Day: day, Minute: 9 * 60, Departure: true},
 		{Airport: "KMSP", Callsign: "XXX5", Other: "KATL", AircraftType: "B738",
 			Day: day, Minute: 8*60 + 30, Departure: true},
+		{Airport: "KMSP", Callsign: "DAL", Other: "KATL", AircraftType: "B738",
+			Day: day, Minute: 8*60 + 35, Departure: true},
+		{Airport: "KMSP", Callsign: "N123AB", Other: "KATL", AircraftType: "C172",
+			Day: day, Minute: 8*60 + 40, Departure: true},
+		{Airport: "KMSP", Callsign: "N", Other: "KATL", AircraftType: "C172",
+			Day: day, Minute: 8*60 + 45, Departure: true},
+		{Airport: "KMSP", Callsign: "N147X000", Other: "KATL", AircraftType: "C172",
+			Day: day, Minute: 8*60 + 50, Departure: true},
+		{Airport: "KMSP", Callsign: "N0123", Other: "KATL", AircraftType: "C172",
+			Day: day, Minute: 8*60 + 55, Departure: true},
 	}
 	SortFlights(flights)
 
 	start := FlightDataDate(day).Add(8 * time.Hour)
 	msp := map[av.ICAOAirportCode]bool{"KMSP": true}
-	airlines := map[string]av.Airline{"DAL": {}}
+	n := av.Airline{}
+	n.Callsign.CallsignFormats = []string{"###@@", "####"}
+	airlines := map[string]av.Airline{"DAL": {}, "N": n}
 	callsignsIn := func(window []Flight) []string {
 		var callsigns []string
 		for _, f := range window {
@@ -385,15 +397,16 @@ func TestSelectFlights(t *testing.T) {
 	}
 
 	// KSTP is in the cell but isn't wanted, DAL3 is outside the window, XXX5
-	// isn't an airline, and the rest come back in time order.
+	// isn't an airline, DAL has no flight number, N, N147X000, and N0123
+	// aren't N-numbers, and the rest come back in time order.
 	window := SelectFlights(flights, msp, msp, airlines, start, start.Add(2*time.Hour))
-	if callsigns := callsignsIn(window); !slices.Equal(callsigns, []string{"DAL1", "DAL2"}) {
-		t.Errorf("got %v, expected [DAL1 DAL2]", callsigns)
+	if callsigns := callsignsIn(window); !slices.Equal(callsigns, []string{"DAL1", "N123AB", "DAL2"}) {
+		t.Errorf("got %v, expected [DAL1 N123AB DAL2]", callsigns)
 	}
 
 	// An airport a scenario only departs contributes no arrivals.
 	window = SelectFlights(flights, msp, nil, airlines, start, start.Add(2*time.Hour))
-	if callsigns := callsignsIn(window); !slices.Equal(callsigns, []string{"DAL1"}) {
-		t.Errorf("got %v, expected just the departure DAL1", callsigns)
+	if callsigns := callsignsIn(window); !slices.Equal(callsigns, []string{"DAL1", "N123AB"}) {
+		t.Errorf("got %v, expected just the departures DAL1 and N123AB", callsigns)
 	}
 }
