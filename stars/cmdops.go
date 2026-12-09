@@ -1042,6 +1042,7 @@ func associateFlightPlan(sp *Scope, ctx *scope.Context, callsign av.ADSBCallsign
 		spec.CoordinationTime.Set(ctx.InterpolatedSimTime)
 	}
 
+	restoreEntry := sp.saveEntry()
 	ctx.Client.AssociateFlightPlan(callsign, spec,
 		func(err error) {
 			if err == nil {
@@ -1049,6 +1050,7 @@ func associateFlightPlan(sp *Scope, ctx *scope.Context, callsign av.ADSBCallsign
 					sp.previewAreaOutput = formatFlightPlan(sp, ctx, trk.FlightPlan, trk)
 				}
 			} else {
+				restoreEntry()
 				sp.displayError(err, ctx, "")
 			}
 		})
@@ -1062,6 +1064,7 @@ func createFlightPlan(sp *Scope, ctx *scope.Context, spec sim.FlightPlanSpecifie
 		spec.CoordinationTime.Set(ctx.InterpolatedSimTime)
 	}
 
+	restoreEntry := sp.saveEntry()
 	ctx.Client.CreateFlightPlan(spec,
 		func(err error) {
 			if err == nil {
@@ -1069,6 +1072,7 @@ func createFlightPlan(sp *Scope, ctx *scope.Context, spec sim.FlightPlanSpecifie
 					sp.previewAreaOutput = formatFlightPlan(sp, ctx, fp, nil)
 				}
 			} else {
+				restoreEntry()
 				sp.displayError(err, ctx, "")
 			}
 		})

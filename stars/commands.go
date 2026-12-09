@@ -767,6 +767,17 @@ func (sp *Scope) installCommandHandlers(handlers []userCommand) {
 	sp.transientCommandHandlers = handlers
 }
 
+// saveEntry returns a function that puts the current preview area entry
+// back. A command that issues an asynchronous request calls it before the
+// request so that, if the request fails, the entry stays under the error
+// message for the user to edit or clear, as it does for a synchronous error.
+func (sp *Scope) saveEntry() func() {
+	mode, prefix, input := sp.commandMode, sp.multiFuncPrefix, sp.previewAreaInput
+	return func() {
+		sp.commandMode, sp.multiFuncPrefix, sp.previewAreaInput = mode, prefix, input
+	}
+}
+
 func (sp *Scope) displayError(err error, ctx *scope.Context, acid sim.ACID) {
 	if err != nil { // it should be, but...
 		sp.playOnce(ctx.Platform, AudioCommandError)
