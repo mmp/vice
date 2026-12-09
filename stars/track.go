@@ -346,10 +346,7 @@ func (sp *Scope) processEvents(ctx *scope.Context) {
 				inbound := !ctx.UserControlsPosition(event.FromController) && ctx.UserControlsPosition(event.ToController)
 				if outbound {
 					sp.playOnce(ctx.Platform, AudioHandoffAccepted)
-					state.OutboundHandoffAccepted = true
-					dur := time.Duration(ctx.FacilityAdaptation.Datablocks.FDB.AcceptFlashDuration) * time.Second
-					state.OutboundHandoffFlashEnd = ctx.InterpolatedSimTime.Add(dur)
-					state.DisplayFDB = true
+					retainFormerOwnerFDB(ctx, state)
 
 					if event.Type == sim.AcceptedRedirectedHandoffEvent {
 						state.RDIndicatorEnd = ctx.InterpolatedSimTime.Add(30 * time.Second)
@@ -395,9 +392,26 @@ func (sp *Scope) processEvents(ctx *scope.Context) {
 		case sim.TransferAcceptedEvent:
 			if state, ok := sp.trackStateForACID(ctx, event.ACID); ok {
 				state.IFFlashing = false
+				// The manual does not say what the former owner sees after
+				// an automatic transfer of control. The nearest rule, for a
+				// change of owner by a non-owner (5.6.17), keeps the FDB.
+				// So it is shown as an accepted handoff, but without the
+				// accept sound, because the controller did not start it.
+				if ctx.UserControlsPosition(event.FromController) && !ctx.UserControlsPosition(event.ToController) {
+					retainFormerOwnerFDB(ctx, state)
+				}
 			}
 		}
 	}
+}
+
+// retainFormerOwnerFDB has the former owner's FDB blink and then remain in
+// the owned color until the controller slews it (5.1.3).
+func retainFormerOwnerFDB(ctx *scope.Context, state *TrackState) {
+	state.OutboundHandoffAccepted = true
+	dur := time.Duration(ctx.FacilityAdaptation.Datablocks.FDB.AcceptFlashDuration) * time.Second
+	state.OutboundHandoffFlashEnd = ctx.InterpolatedSimTime.Add(dur)
+	state.DisplayFDB = true
 }
 
 func (sp *Scope) isQuicklooked(ctx *scope.Context, trk sim.Track) bool {
