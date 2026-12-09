@@ -23,23 +23,39 @@ func (s *Sim) TCWCanCommandAircraft(tcw TCW, ac *Aircraft) bool {
 		(ac != nil && s.State.TCWControlsPosition(tcw, ac.ControllerFrequency))
 }
 
-// TCWCanModifyTrack returns true if the TCW can modify the track itself (delete, reposition).
-// This is true if the TCW is privileged, owns the track, or controls the TrackingController position.
+// TCWCanModifyTrack returns true if the TCW can act on the track as its owner:
+// hand it off, recall a handoff, delete it, or reposition it. This is true if
+// the TCW is privileged, owns the track, or controls the TrackingController
+// position (consolidation-aware).
 func (s *Sim) TCWCanModifyTrack(tcw TCW, fp *FlightPlan) bool {
 	return s.PrivilegedTCWs[tcw] ||
 		fp.OwningTCW == tcw ||
-		s.State.TCWControlsPosition(tcw, fp.TrackingController) ||
+		s.State.TCWControlsPosition(tcw, fp.TrackingController)
+}
+
+// tcwHandedOutTrack returns true if the TCW controls the last local position
+// to own a track that an external facility now owns.
+func (s *Sim) tcwHandedOutTrack(tcw TCW, fp *FlightPlan) bool {
+	return s.State.IsExternalController(fp.TrackingController) &&
 		s.State.TCWControlsPosition(tcw, fp.LastLocalController)
 }
 
-// TCWCanModifyFlightPlan returns true if the TCW can access/modify flight plan fields.
-// Checks if TCW controls the owner's position (consolidation-aware). This is true if
-// the TCW is privileged, owns the track, or controls the position that owns the track.
+// TCWCanPointOut returns true if the TCW can point out the track: it owns
+// the track, or it handed the track out to the external facility that owns
+// it now (STARS 6.12.1).
+func (s *Sim) TCWCanPointOut(tcw TCW, fp *FlightPlan) bool {
+	return s.TCWCanModifyTrack(tcw, fp) || s.tcwHandedOutTrack(tcw, fp)
+}
+
+// TCWCanModifyFlightPlan returns true if the TCW can modify flight plan
+// fields such as the scratchpads and the assigned altitude: it owns the
+// track, the track is pending to it, or it handed the track out to the
+// external facility that owns it now (STARS 5.6.3).
 func (s *Sim) TCWCanModifyFlightPlan(tcw TCW, fp *FlightPlan) bool {
-	return s.PrivilegedTCWs[tcw] ||
-		fp.OwningTCW == tcw ||
-		s.State.TCWControlsPosition(tcw, fp.TrackingController) ||
-		s.State.TCWControlsPosition(tcw, fp.LastLocalController)
+	return s.TCWCanModifyTrack(tcw, fp) ||
+		s.tcwHandedOutTrack(tcw, fp) ||
+		s.State.TCWControlsPosition(tcw, fp.HandoffReceiver()) ||
+		s.State.TCWControlsPosition(tcw, s.State.PendingInboundOwner(fp))
 }
 
 func (s *Sim) dispatchAircraftCommand(tcw TCW, callsign av.ADSBCallsign, check func(tcw TCW, ac *Aircraft) error,
@@ -128,7 +144,7 @@ func (s *Sim) dispatchTrackedFlightPlanCommand(tcw TCW, acid ACID, check func(tc
 	cmd func(tcw TCW, fp *FlightPlan, ac *Aircraft)) error {
 	_, err := s.dispatchFlightPlanCommand(tcw, acid,
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) error {
-			if !s.TCWCanModifyFlightPlan(tcw, fp) {
+			if !s.TCWCanModifyTrack(tcw, fp) {
 				return av.ErrOtherControllerHasTrack
 			}
 			if check != nil {

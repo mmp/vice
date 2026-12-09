@@ -191,6 +191,12 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 			s.handoffTrack(sfp, TCP(actions.HandoffController))
 		}
 	}
+	if (actions.HumanHandoff || actions.HandoffController != "") && ac.CallOwnerAtHandoff {
+		ac.CallOwnerAtHandoff = false
+		if sfp != nil && sfp.TrackingController != "" && s.isVirtualController(ac.ControllerFrequency) {
+			s.virtualControllerTransferComms(ac, TCP(ac.ControllerFrequency), TCP(sfp.TrackingController))
+		}
+	}
 
 	if actions.ClimbAltitude != 0 {
 		ac.Nav.AssignAltitudeNow(float32(actions.ClimbAltitude), false)

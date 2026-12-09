@@ -482,6 +482,19 @@ func (ss *CommonState) IsLocalController(pos ControlPosition) bool {
 	return ok && ctrl.FacilityIdentifier == ""
 }
 
+// PendingInboundOwner returns the local position that will receive a flight
+// that an external facility tracks and that no local position has owned, as
+// long as the external facility has not started a handoff. STARS shows the
+// track to that position as its own and lets it take control early (STARS
+// 5.1.4). It returns "" for any other flight.
+func (ss *CommonState) PendingInboundOwner(fp *FlightPlan) ControlPosition {
+	if fp.HandoffController != "" || fp.LastLocalController != "" ||
+		!ss.IsExternalController(fp.TrackingController) {
+		return ""
+	}
+	return fp.InboundHandoffController
+}
+
 func (ss *CommonState) ResolveController(pos ControlPosition) ControlPosition {
 	// Check who actually controls this position via consolidation.
 	for _, cons := range ss.CurrentConsolidation {

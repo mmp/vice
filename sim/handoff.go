@@ -277,6 +277,10 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID) error {
 				// Point out where the recipient decided to take it as a handoff instead.
 				return nil
 			}
+			if s.State.TCWControlsPosition(tcw, s.State.PendingInboundOwner(fp)) {
+				// 5.1.4 Take control of interfacility track
+				return nil
+			}
 			return av.ErrNotBeingHandedOffToMe
 		},
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) speech.CommandIntent {
@@ -284,9 +288,15 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID) error {
 			// not the acceptor's primary TCP. This preserves correct ownership when accepting
 			// handoffs to consolidated secondary positions.
 			newTrackingController := fp.HandoffController
+			takingControl := false
 			if po, ok := s.findInboundPointOut(fp, tcw); ok {
 				// Point out accepted as handoff - use the point-out target
 				newTrackingController = po.ToController
+			} else if newTrackingController == "" {
+				newTrackingController = s.State.PendingInboundOwner(fp)
+				takingControl = true
+				// No handoff was offered, so the strip did not move with one.
+				s.handOffFlightStrip(fp, TCP(newTrackingController))
 			}
 
 			s.eventStream.Post(Event{
@@ -311,10 +321,17 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID) error {
 				haveTransferComms := slices.ContainsFunc(ac.Nav.Waypoints,
 					func(wp av.Waypoint) bool { return wp.HasTransferCommsAction() })
 				if !haveTransferComms && s.isVirtualController(previousTrackingController) {
-					// For a handoff from a virtual controller, transfer
-					// comms only if the pilot is on the virtual's
-					// frequency; otherwise defer until they arrive.
-					s.virtualControllerTransferComms(ac, TCP(previousTrackingController), TCP(newTrackingController))
+					handoffAhead := ac.Nav.Waypoints.HasHumanHandoff() || len(ac.Nav.Waypoints.HandoffControllers()) > 0
+					if takingControl && handoffAhead {
+						// The external facility still sends the pilot over
+						// where it would have handed off the track.
+						ac.CallOwnerAtHandoff = true
+					} else {
+						// For a handoff from a virtual controller, transfer
+						// comms only if the pilot is on the virtual's
+						// frequency; otherwise defer until they arrive.
+						s.virtualControllerTransferComms(ac, TCP(previousTrackingController), TCP(newTrackingController))
+					}
 				}
 			}
 			return nil
@@ -499,9 +516,11 @@ func (s *Sim) ForceQL(tcw TCW, acid ACID, controller TCP) error {
 }
 
 func (s *Sim) PointOut(fromTCW TCW, acid ACID, toTCP TCP) error {
-	if err := s.dispatchTrackedFlightPlanCommand(fromTCW, acid,
+	if _, err := s.dispatchFlightPlanCommand(fromTCW, acid,
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) error {
-			if octrl, ok := s.State.Controllers[toTCP]; !ok {
+			if !s.TCWCanPointOut(tcw, fp) {
+				return av.ErrOtherControllerHasTrack
+			} else if octrl, ok := s.State.Controllers[toTCP]; !ok {
 				return av.ErrNoController
 			} else if octrl.IsExternal() && (fp.PlanType == LocalNonEnroute || fp.PlanType == RemoteNonEnroute) {
 				// Can't point out a local flight plan to an external facility.
@@ -521,11 +540,12 @@ func (s *Sim) PointOut(fromTCW TCW, acid ACID, toTCP TCP) error {
 			}
 			return nil
 		},
-		func(tcw TCW, fp *FlightPlan, ac *Aircraft) {
+		func(tcw TCW, fp *FlightPlan, ac *Aircraft) speech.CommandIntent {
 			fromTCP := s.State.PrimaryPositionForTCW(fromTCW)
 			ctrl := s.State.Controllers[fromTCP]
 			octrl := s.State.Controllers[toTCP]
 			s.pointOut(fp, ctrl, octrl)
+			return nil
 		}); err != nil {
 		return err
 	}
@@ -597,15 +617,16 @@ func (s *Sim) AcknowledgePointOut(tcw TCW, acid ACID, from ControlPosition) erro
 func (s *Sim) RecallPointOut(tcw TCW, acid ACID) error {
 	fromTCW := func(po PointOut) bool { return s.State.TCWControlsPosition(tcw, po.FromController) }
 
-	if err := s.dispatchTrackedFlightPlanCommand(tcw, acid,
+	if _, err := s.dispatchFlightPlanCommand(tcw, acid,
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) error {
 			if !slices.ContainsFunc(fp.PointOuts, fromTCW) {
 				return av.ErrNotPointedOutByMe
 			}
 			return nil
 		},
-		func(tcw TCW, fp *FlightPlan, ac *Aircraft) {
+		func(tcw TCW, fp *FlightPlan, ac *Aircraft) speech.CommandIntent {
 			fp.PointOuts = slices.DeleteFunc(fp.PointOuts, fromTCW)
+			return nil
 		}); err != nil {
 		return err
 	}
@@ -660,6 +681,15 @@ type RedirectedHandoff struct {
 	OriginalOwner ControlPosition   // Controller position
 	Redirector    []ControlPosition // Redirecting controllers
 	RedirectedTo  ControlPosition
+}
+
+// HandoffReceiver returns the position that a handoff in progress goes to,
+// after any redirection, or "" if there is no handoff.
+func (fp *FlightPlan) HandoffReceiver() ControlPosition {
+	if fp.RedirectedHandoff.RedirectedTo != "" {
+		return fp.RedirectedHandoff.RedirectedTo
+	}
+	return fp.HandoffController
 }
 
 func (rd *RedirectedHandoff) GetLastRedirector() ControlPosition {

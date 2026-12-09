@@ -304,7 +304,7 @@ func (s *Sim) FlightPlanDirect(tcw TCW, acid ACID, fixes []string, issueDirect b
 	if fp == nil {
 		return "", "", ErrNoMatchingFlightPlan
 	}
-	if !s.TCWCanModifyFlightPlan(tcw, fp) {
+	if !s.TCWCanModifyTrack(tcw, fp) {
 		return "", "", av.ErrOtherControllerHasTrack
 	}
 	if ac == nil {

@@ -94,6 +94,10 @@ type Aircraft struct {
 	// ConditionalContact is a frequency change the controller told the
 	// pilot to make at a fix or an altitude, if any.
 	ConditionalContact *ConditionalContact
+	// CallOwnerAtHandoff is set when a local controller takes control of
+	// the track from an external facility before its handoff point. The
+	// pilot then calls the track's owner when the aircraft reaches that point.
+	CallOwnerAtHandoff bool
 
 	FlightPlan *FlightPlan
 

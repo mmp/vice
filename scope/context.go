@@ -154,6 +154,13 @@ func (ctx *Context) UserOwnsFlightPlan(fp *sim.FlightPlan) bool {
 	return fp != nil && fp.OwningTCW == ctx.UserTCW
 }
 
+// UserIsPendingInboundOwner returns true if the user controls the position
+// that will receive a track that an external facility tracks, before the
+// external facility starts the handoff (STARS 5.1.4).
+func (ctx *Context) UserIsPendingInboundOwner(fp *sim.FlightPlan) bool {
+	return fp != nil && ctx.UserControlsPosition(ctx.Client.State.PendingInboundOwner(fp))
+}
+
 // ResolveController returns the signed-in controller who controls the given position.
 // If the position is a primary controller, it returns it as-is. If it is
 // a consolidated secondary, it returns the primary position of the controlling TCW.

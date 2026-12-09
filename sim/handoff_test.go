@@ -236,3 +236,119 @@ func TestContactVirtualControllerEndsUploadedTrace(t *testing.T) {
 		})
 	}
 }
+
+// newInterfacilityTestSim returns a sim where TCW1 works 1A, TCW2 works 2B,
+// and N56 is a virtual controller at an external facility, along with an
+// arrival that N56 tracks and that will be handed off to 1A. If handoffAhead
+// is set, the aircraft has a /ho fix ahead on its route.
+func newInterfacilityTestSim(t *testing.T, handoffAhead bool) (*Sim, *Aircraft, *FlightPlan) {
+	s := NewTestSim(log.New(true, "error", t.TempDir()))
+	s.PrivilegedTCWs = map[TCW]bool{}
+	s.ScenarioDefaultConsolidation = PositionConsolidation{"1A": nil, "2B": nil}
+	s.ControlPositions = map[TCP]*av.Controller{"1A": {}, "2B": {}, "N56": {}}
+	s.State.Controllers = map[ControlPosition]*av.Controller{
+		"1A":  {Position: "1A"},
+		"2B":  {Position: "2B"},
+		"N56": {Position: "56", FacilityIdentifier: "N"},
+	}
+	s.State.CurrentConsolidation = map[TCW]*TCPConsolidation{
+		"TCW1": {PrimaryTCP: "1A"},
+		"TCW2": {PrimaryTCP: "2B"},
+	}
+
+	ac := MakeTestAircraft("AAL123", "13L")
+	ac.ControllerFrequency = "N56"
+	if handoffAhead {
+		wp := av.Waypoint{Fix: "FOOBR"}
+		wp.MergeActions(av.WaypointActions{HumanHandoff: true})
+		ac.Nav.Waypoints = av.WaypointArray{wp}
+	}
+	fp := &FlightPlan{
+		ACID:                     ACID(ac.ADSBCallsign),
+		TypeOfFlight:             av.FlightTypeArrival,
+		TrackingController:       "N56",
+		OwningTCW:                "N56",
+		InboundHandoffController: "1A",
+	}
+	ac.AssociateFlightPlan(fp)
+	s.Aircraft[ac.ADSBCallsign] = ac
+	return s, ac, fp
+}
+
+// The pending owner of an inbound interfacility track can amend its flight
+// plan and take control of it before the handoff (STARS 5.1.4, 5.6.3); the
+// pilot still calls at the handoff point. Other positions can do neither.
+func TestTakeControlOfInterfacilityTrack(t *testing.T) {
+	s, ac, fp := newInterfacilityTestSim(t, true)
+
+	if !s.TCWCanModifyFlightPlan("TCW1", fp) {
+		t.Errorf("pending owner cannot modify the flight plan")
+	}
+	if s.TCWCanModifyTrack("TCW1", fp) {
+		t.Errorf("pending owner can act on the track as its owner")
+	}
+	if s.TCWCanModifyFlightPlan("TCW2", fp) {
+		t.Errorf("another position can modify the flight plan")
+	}
+	if err := s.AcceptHandoff("TCW2", fp.ACID); err != av.ErrNotBeingHandedOffToMe {
+		t.Errorf("another position taking control: got %v, want %v", err, av.ErrNotBeingHandedOffToMe)
+	}
+
+	if err := s.AcceptHandoff("TCW1", fp.ACID); err != nil {
+		t.Fatalf("AcceptHandoff: %v", err)
+	}
+	if fp.TrackingController != "1A" || fp.OwningTCW != "TCW1" || fp.LastLocalController != "1A" {
+		t.Errorf("after take control: tracking %q owner %q last local %q, want 1A, TCW1, 1A",
+			fp.TrackingController, fp.OwningTCW, fp.LastLocalController)
+	}
+	if len(s.FutureFrequencyChanges) != 0 || ac.ControllerFrequency != "N56" {
+		t.Fatalf("pilot left N56 before the handoff point: %+v", s.FutureFrequencyChanges)
+	}
+
+	s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HumanHandoff: true}})
+	if fp.HandoffController != "" {
+		t.Errorf("N56 offered a handoff to %q after 1A took control", fp.HandoffController)
+	}
+	if len(s.FutureFrequencyChanges) != 1 || s.FutureFrequencyChanges[0].TCP != "1A" {
+		t.Errorf("expected one frequency change to 1A at the handoff point, got %+v", s.FutureFrequencyChanges)
+	}
+	if ac.CallOwnerAtHandoff {
+		t.Errorf("CallOwnerAtHandoff still set after the handoff point")
+	}
+}
+
+// With no handoff point ahead, the pilot calls as soon as the pending owner
+// takes control, as after an accepted handoff.
+func TestTakeControlWithoutHandoffPoint(t *testing.T) {
+	s, _, fp := newInterfacilityTestSim(t, false)
+	if err := s.AcceptHandoff("TCW1", fp.ACID); err != nil {
+		t.Fatalf("AcceptHandoff: %v", err)
+	}
+	if len(s.FutureFrequencyChanges) != 1 || s.FutureFrequencyChanges[0].TCP != "1A" {
+		t.Errorf("expected one frequency change to 1A, got %+v", s.FutureFrequencyChanges)
+	}
+}
+
+// A position that handed a track out to an external facility can still amend
+// its flight plan and point it out (STARS 5.6.3, 6.12.1) but can no longer
+// hand it off or delete it.
+func TestHandedOutTrackPermissions(t *testing.T) {
+	s, _, fp := newInterfacilityTestSim(t, false)
+	fp.LastLocalController = "1A"
+
+	if !s.TCWCanModifyFlightPlan("TCW1", fp) || !s.TCWCanPointOut("TCW1", fp) {
+		t.Errorf("previous owner cannot amend or point out the track")
+	}
+	if s.TCWCanModifyTrack("TCW1", fp) {
+		t.Errorf("previous owner can act on the track as its owner")
+	}
+	if err := s.HandoffTrack("TCW1", fp.ACID, "2B"); err != av.ErrOtherControllerHasTrack {
+		t.Errorf("previous owner handoff: got %v, want %v", err, av.ErrOtherControllerHasTrack)
+	}
+	if s.State.PendingInboundOwner(fp) != "" {
+		t.Errorf("handed-out track has pending owner %q", s.State.PendingInboundOwner(fp))
+	}
+	if s.TCWCanModifyFlightPlan("TCW2", fp) || s.TCWCanPointOut("TCW2", fp) {
+		t.Errorf("another position can amend or point out the track")
+	}
+}

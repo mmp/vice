@@ -332,6 +332,11 @@ func (sp *Scope) datablockType(ctx *scope.Context, trk sim.Track) DatablockType 
 			return FullDatablock
 		}
 
+		if ctx.UserIsPendingInboundOwner(sfp) {
+			// 5.1.4: interfacility tracks are FDBs at the pending owner
+			return FullDatablock
+		}
+
 		if state.DisplayFDB {
 			// Outbound handoff or we slewed a PDB to make it a FDB
 			return FullDatablock
@@ -476,8 +481,7 @@ func (sp *Scope) resolveHandoff(ctx *scope.Context, sfp *sim.FlightPlan,
 	state *TrackState) (handoffId, handoffTCP string) {
 	handoffId = " "
 	if sfp != nil {
-		toTCP := util.Select(sfp.RedirectedHandoff.RedirectedTo != "",
-			sfp.RedirectedHandoff.RedirectedTo, sfp.HandoffController)
+		toTCP := sfp.HandoffReceiver()
 
 		shortFID := func(ctrl *av.Controller) string {
 			return ctrl.FacilityIdentifier
@@ -878,7 +882,7 @@ func (sp *Scope) trackDatablockColorBrightness(ctx *scope.Context, trk sim.Track
 		dbBrightness = ps.Brightness.LimitedDatablocks
 		posBrightness = ps.Brightness.LimitedDatablocks
 	} else /* dt == FullDatablock */ {
-		if !ctx.UserOwnsFlightPlan(trk.FlightPlan) {
+		if !ctx.UserOwnsFlightPlan(trk.FlightPlan) && !ctx.UserIsPendingInboundOwner(trk.FlightPlan) {
 			dbBrightness = ps.Brightness.OtherTracks
 			posBrightness = ps.Brightness.OtherTracks
 		} else {
@@ -916,6 +920,10 @@ func (sp *Scope) trackDatablockColorBrightness(ctx *scope.Context, trk sim.Track
 			color = sp.Colors.CautionDatablock
 		} else if ctx.UserOwnsFlightPlan(sfp) {
 			// we own the track
+			color = sp.Colors.OwnedDatablock
+		} else if ctx.UserIsPendingInboundOwner(sfp) {
+			// 6.12.6: the pending owner of an interfacility track sees it
+			// in the Owned color
 			color = sp.Colors.OwnedDatablock
 		} else if ctx.UserControlsPosition(sfp.RedirectedHandoff.OriginalOwner) ||
 			ctx.UserControlsPosition(sfp.RedirectedHandoff.RedirectedTo) {
@@ -976,7 +984,7 @@ func (sp *Scope) datablockVisible(ctx *scope.Context, trk sim.Track) bool {
 		state := sp.TrackState[trk.ADSBCallsign]
 		sfp := trk.FlightPlan
 
-		if ctx.UserOwnsFlightPlan(sfp) {
+		if ctx.UserOwnsFlightPlan(sfp) || ctx.UserIsPendingInboundOwner(sfp) {
 			// For owned datablocks
 			return true
 		} else if ctx.UserControlsPosition(sfp.HandoffController) {

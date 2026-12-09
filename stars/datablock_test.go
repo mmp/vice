@@ -295,3 +295,58 @@ func TestExternalTrackLeaderLineDirection(t *testing.T) {
 		})
 	}
 }
+
+// An inbound interfacility track is a white FDB at its pending owner before
+// the external facility starts the handoff (STARS 5.1.4, 6.12.6), and an
+// unowned PDB elsewhere.
+func TestPendingInboundOwnerDatablock(t *testing.T) {
+	ctx := &scope.Context{Client: &client.ControlClient{}, UserTCW: "TCW1"}
+	ctx.Client.State.UserTCW = "TCW1"
+	ctx.Client.State.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{
+		"TCW1": {PrimaryTCP: "4T"},
+		"TCW2": {PrimaryTCP: "2K"},
+	}
+	ctx.Client.State.Controllers = map[sim.ControlPosition]*av.Controller{
+		"4T":  {Position: "4T"},
+		"2K":  {Position: "2K"},
+		"N56": {Position: "56", FacilityIdentifier: "N"},
+	}
+	ctx.FacilityAdaptation = &ctx.Client.State.FacilityAdaptation
+
+	sp := &Scope{
+		TrackState: map[av.ADSBCallsign]*TrackState{"AAL1": {}},
+		prefSet:    &PreferenceSet{Current: *makeDefaultPreferences()},
+	}
+	sp.Colors = monitorColorSets["legacy"]
+
+	for _, c := range []struct {
+		name      string
+		fp        sim.FlightPlan
+		wantType  DatablockType
+		wantColor renderer.RGB
+	}{
+		{"pending to us",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", InboundHandoffController: "4T"},
+			FullDatablock, sp.Colors.OwnedDatablock},
+		{"pending to another position",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", InboundHandoffController: "2K"},
+			PartialDatablock, sp.Colors.UnownedDatablock},
+		{"external handoff to another position",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", HandoffController: "2K", InboundHandoffController: "4T"},
+			PartialDatablock, sp.Colors.UnownedDatablock},
+		{"handed out by us",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", LastLocalController: "4T", InboundHandoffController: "4T"},
+			PartialDatablock, sp.Colors.UnownedDatablock},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			fp := c.fp
+			trk := sim.Track{RadarTrack: av.RadarTrack{ADSBCallsign: "AAL1"}, FlightPlan: &fp}
+			if got := sp.datablockType(ctx, trk); got != c.wantType {
+				t.Errorf("datablock type: got %v, want %v", got, c.wantType)
+			}
+			if got, _, _ := sp.trackDatablockColorBrightness(ctx, trk); got != c.wantColor {
+				t.Errorf("color: got %v, want %v", got, c.wantColor)
+			}
+		})
+	}
+}

@@ -153,7 +153,11 @@ func registerSlewCommands() {
 				return CommandStatus{}
 			}
 
-			// Take control of interfacility track
+			// 5.1.4 Take control of interfacility track (implied)
+			if trk.IsAssociated() && ctx.UserIsPendingInboundOwner(trk.FlightPlan) {
+				ctx.Client.AcceptHandoff(trk.FlightPlan.ACID, func(err error) { sp.displayError(err, ctx, "") })
+				return CommandStatus{}
+			}
 
 			// TODO: Remove frozen flight from display
 
