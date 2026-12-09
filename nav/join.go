@@ -102,13 +102,14 @@ func (nav *Nav) ResumeSTAR(star string, simTime Time, delayReduction time.Durati
 // resumeProcedure makes the join to a SID or STAR from the aircraft's
 // assigned heading. An aircraft that has no heading to fly, as one just
 // sent direct to a fix of the procedure, is on its route already: it
-// resumes the procedure if its route ahead follows it (7110.65 5-6-2e).
+// resumes the procedure if a fix of it is ahead on its route (7110.65
+// 5-6-2e). That fix may be the procedure's last.
 func (nav *Nav) resumeProcedure(join RouteJoin, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	if _, ok := nav.AssignedHeading(); ok {
 		return nav.joinFromAssignedHeading(join, simTime, delayReduction)
 	}
-	onLeg := procedureLeg(util.Select(join.Kind == JoinSID, av.Waypoint.OnSID, av.Waypoint.OnSTAR))
-	if len(joinableStretches(nav.AssignedWaypoints(), onLeg)) == 0 {
+	onProcedure := util.Select(join.Kind == JoinSID, av.Waypoint.OnSID, av.Waypoint.OnSTAR)
+	if !slices.ContainsFunc(nav.AssignedWaypoints(), onProcedure) {
 		target, args := join.phrase()
 		return speech.MakeUnableIntent("unable. "+target+" isn't in our route", args...)
 	}

@@ -580,11 +580,12 @@ func (nav *Nav) DescendViaSTAR(star string, exceptAlt *float32, transition *Runw
 }
 
 // resumeProcedureCourse puts the aircraft back on course after a via
-// clearance. One flying a heading to rejoin the procedure keeps doing so;
-// the clearance is a new altitude, so the heading no longer captures an
+// clearance. One flying a heading to rejoin the procedure keeps doing so,
+// and one about to proceed direct to a fix keeps the direct; the clearance
+// is a new altitude, so the pending heading or direct no longer captures an
 // altitude floor when it takes effect.
 func (nav *Nav) resumeProcedureCourse(simTime Time, delayReduction time.Duration) {
-	if nav.pendingJoin() == nil {
+	if nav.pendingJoin() == nil && !nav.hasDeferredRoute() {
 		nav.enqueueOnCourse(simTime, delayReduction)
 	} else if dh := nav.DeferredNavHeading; dh != nil {
 		dh.SnapshotAltitudeOnEffect = false

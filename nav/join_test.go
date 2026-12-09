@@ -280,6 +280,56 @@ func testResumeSTARAfterDirect(t *testing.T, onSTAR bool) {
 	f.Run()
 }
 
+// Sent direct to the last fix of its STAR, beyond which the route goes on
+// to the airport, the aircraft can still resume the STAR there.
+func TestResumeSTARAfterDirectToLastFix(t *testing.T) {
+	f, headingTo, _ := joinFlight(t, "QQS QQB QQC QQD", true)
+	f.AfterTicks(30, func(f *FlightTest) {
+		f.AssignHeading(int(headingTo(5, 5)), av.TurnClosest)
+		f.nav.DirectFix("QQD", av.TurnClosest, f.simTime, 0)
+		intent := f.nav.ResumeSTAR("CAMRN4", f.simTime, 0)
+		if ni, ok := intent.(speech.NavigationIntent); !ok || ni.Type != speech.NavResumeSTAR {
+			t.Errorf("got %+v, want a readback of resuming the CAMRN4", intent)
+		}
+	})
+	f.Run()
+}
+
+// A via clearance given with a direct to a fix of the procedure, before the
+// pilot has turned toward it, leaves the direct in place: the aircraft
+// proceeds to the fix rather than back to the fix it was flying to.
+func TestViaClearanceKeepsPendingDirect(t *testing.T) {
+	for _, sid := range []bool{false, true} {
+		t.Run(fmt.Sprintf("SID=%v", sid), func(t *testing.T) {
+			f, headingTo, _ := joinFlight(t, "QQS QQB QQC QQD", !sid)
+			if sid {
+				f.nav.FinalAltitude = 20000
+				for i := range f.nav.Waypoints {
+					f.nav.Waypoints[i].SetOnSID(true)
+				}
+			}
+			f.AfterTicks(1, func(f *FlightTest) { f.AssignHeading(int(headingTo(5, 5)), av.TurnClosest) })
+			f.AfterTicks(30, func(f *FlightTest) {
+				f.nav.DirectFix("QQC", av.TurnClosest, f.simTime, 0)
+				if sid {
+					assertNotUnable(t, f.nav.ClimbViaSID("", nil, f.simTime, 0))
+				} else {
+					assertNotUnable(t, f.nav.DescendViaSTAR("", nil, nil, f.simTime, 0))
+				}
+				if dh := f.nav.DeferredNavHeading; dh == nil || len(dh.Waypoints) == 0 || dh.Waypoints[0].Fix != "QQC" {
+					t.Errorf("pending %+v, want the direct to QQC", dh)
+				}
+			})
+			f.AtFix("QQC", func(f *FlightTest) {
+				if slices.Contains(f.passed, "QQB") {
+					t.Error("aircraft went back to QQB instead of direct to QQC")
+				}
+			})
+			f.Run()
+		})
+	}
+}
+
 // Told to expect to resume its STAR at a fix, the pilot is ready for the
 // direct to it; a fix the pilot doesn't know and a STAR it isn't on are
 // unable.
