@@ -86,12 +86,13 @@ func TestTransferOfControlKeepsFormerOwnerFDB(t *testing.T) {
 }
 
 type testFDBConfig struct {
-	dir        math.CardinalOrdinalDirection
-	sp2OnLine3 bool
-	sp1, sp2   string
-	alt        int
-	mismatch   bool
-	atpa       bool
+	dir         math.CardinalOrdinalDirection
+	sp2OnLine3  bool
+	sp1, sp2    string
+	alt         int
+	mismatch    bool
+	atpa        bool
+	unsupported bool
 }
 
 // buildTestFDB returns the full datablock for an owned track with the given
@@ -107,6 +108,9 @@ func buildTestFDB(c testFDBConfig) *fullDatablock {
 		RadarTrack: av.RadarTrack{ADSBCallsign: "AAL1", Mode: av.TransponderModeAltitude,
 			TransponderAltitude: 8000, Groundspeed: 180, Squawk: 0o1234},
 		FlightPlan: fp,
+	}
+	if c.unsupported {
+		fp.Location = math.Point2LL{-73, 40}
 	}
 	ctx := &scope.Context{Client: &client.ControlClient{}, UserTCW: "TCW1"}
 	ctx.Client.State.UserTCW = "TCW1"
@@ -156,7 +160,7 @@ func renderTestFDBLines(db *fullDatablock, phase int, dir math.CardinalOrdinalDi
 	return r
 }
 
-func TestFDBLine3Layout(t *testing.T) {
+func TestFDBLayout(t *testing.T) {
 	for _, c := range []struct {
 		name string
 		cfg  testFDBConfig
@@ -188,6 +192,33 @@ func TestFDBLine3Layout(t *testing.T) {
 				{"     080 18 D |", "    4.52  4321|"},
 				{"     ABC B738 |", "    4.52  4321|"},
 				{"     ABC B738 |", "    1234  4321|"},
+			},
+		},
+		{
+			name: "default, east, altitude and beacon mismatch",
+			cfg:  testFDBConfig{dir: math.East, alt: 4000, mismatch: true, atpa: true},
+			want: [3][2]string{
+				{"|080 18 D", "|4.52  A040"},
+				{"|080 B738", "|4.52  4321"},
+				{"|080 B738", "|1234  A040"},
+			},
+		},
+		{
+			name: "default, west, altitude and beacon mismatch",
+			cfg:  testFDBConfig{dir: math.West, alt: 4000, mismatch: true, atpa: true},
+			want: [3][2]string{
+				{"     080 18 D |", "    4.52  A040|"},
+				{"     080 B738 |", "    4.52  4321|"},
+				{"     080 B738 |", "    1234  A040|"},
+			},
+		},
+		{
+			name: "unsupported, east, no altitude",
+			cfg:  testFDBConfig{dir: math.East, alt: 4000, unsupported: true},
+			want: [3][2]string{
+				{"|    00 D", "|      A040"},
+				{"|    B738", "|      A040"},
+				{"|    B738", "|      A040"},
 			},
 		},
 	} {

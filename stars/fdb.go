@@ -85,6 +85,11 @@ func (sp *Scope) buildFullDatablock(ctx *scope.Context, trk sim.Track, sfp *sim.
 			formatDBText(db.field34[phase][:], fmtPad(altitude)+handoffId, color, false)
 		}
 	}
+	// Fields 3 and 4 keep their columns when they are blank, so that field 5
+	// does not move.
+	for phase := range db.field34 {
+		formatDBText(db.field34[phase][:], fmtPad("")+" ", color, false)
+	}
 	sp2 := sfp.SecondaryScratchpad
 	sp2OnLine2 := sp2 != "" && !fa.Datablocks.FDB.Scratchpad2OnLine3
 
@@ -318,13 +323,15 @@ func (sp *Scope) fillFDBField7(ctx *scope.Context, trk sim.Track, sfp *sim.Fligh
 	const sp2Line3Width = 6
 	rightAlignStart := func(text string) int { return sp2Line3Width - len([]rune(text)) }
 
+	// Field 7 text starts after field 6 and one blank column (Figure 2-20).
+
 	// Helper: write assigned altitude into a field7 phase slot.
 	writeAssignedAlt := func(field []dbChar) {
 		if !altSet {
 			return
 		}
 		altText := fmt.Sprintf("A%03d", sfp.AssignedAltitude/100)
-		startIdx := util.Select(!rightJustify, 1, 0) // N–SE leader → indent one char
+		startIdx := 1
 		if sp2OnLine3 && rightJustify {
 			startIdx = rightAlignStart(altText)
 		}
@@ -341,8 +348,7 @@ func (sp *Scope) fillFDBField7(ctx *scope.Context, trk sim.Track, sfp *sim.Fligh
 		if !beaconMismatch {
 			return
 		}
-		startIdx := util.Select(rightJustify, 1, 0)
-		formatDBText(field[startIdx:], sfp.AssignedSquawk.String(), color, true)
+		formatDBText(field[1:], sfp.AssignedSquawk.String(), color, true)
 	}
 
 	if sp2OnLine3 {
