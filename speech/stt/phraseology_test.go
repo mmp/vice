@@ -305,6 +305,14 @@ func TestBasicAltitudeCommands(t *testing.T) {
 			expected: "FFT900 DVS S250-",
 		},
 		{
+			name:       "descend via arrival except maintain speed",
+			transcript: "Frontier 900 descend via the Eagul five arrival except maintain speed two five zero",
+			aircraft: map[string]Aircraft{
+				"Frontier 900": {Callsign: "FFT900", Altitude: 25000, State: "arrival", STAR: "EAGUL5"},
+			},
+			expected: "FFT900 DVS S250",
+		},
+		{
 			name:       "alphanumeric callsign with heavy suffix and single digit altitude",
 			transcript: "Lufthansa 4WJ heavy descend and maintain niner",
 			aircraft: map[string]Aircraft{

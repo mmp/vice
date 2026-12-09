@@ -469,6 +469,7 @@ func (p *phraseology) defineProcedureRules() {
 		return altitude(c)
 	})
 	p.define("except", "except {speed_limit}", speed)
+	p.define("except", "except [maintain] speed {speed_value}", func(c captured) any { return exception{speed: " S" + c.str(0)} })
 	p.define("except", "except maintain {altitude_fl} [and] {speed_limit}", both(0, 1))
 	p.define("except", "except {speed_limit} [and] [maintain] {altitude_fl}", both(1, 0))
 
