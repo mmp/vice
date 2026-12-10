@@ -82,11 +82,11 @@ func publishedProviderTestSim(t *testing.T, start Time) *Sim {
 			Arrivals: []av.Arrival{
 				{
 					Airports:  []av.ICAOAirportCode{"KMSP"},
-					Waypoints: av.WaypointArray{{Fix: "GATSE", Location: math.Point2LL{-92.5, 44.0}}},
+					Waypoints: oneRoute(av.WaypointArray{{Fix: "GATSE", Location: math.Point2LL{-92.5, 44.0}}}),
 				},
 				{
 					Airports:  []av.ICAOAirportCode{"KMSP"},
-					Waypoints: av.WaypointArray{{Fix: "GATWE", Location: math.Point2LL{-95.5, 44.7}}},
+					Waypoints: oneRoute(av.WaypointArray{{Fix: "GATWE", Location: math.Point2LL{-95.5, 44.7}}}),
 				},
 			},
 		},
@@ -738,7 +738,7 @@ func TestMarkBackgroundInboundFlows(t *testing.T) {
 				"FLOW": {Arrivals: []av.Arrival{{
 					InitialController: test.initialController,
 					Airports:          []av.ICAOAirportCode{"KTST"},
-					Waypoints:         testWaypoints(t, test.route),
+					Waypoints:         oneRoute(testWaypoints(t, test.route)),
 				}}},
 			}
 			lc := &LaunchConfig{
@@ -765,7 +765,7 @@ func TestMarkBackgroundOverflights(t *testing.T) {
 		"NONE": {Arrivals: []av.Arrival{{
 			InitialController: humanPosition,
 			Airports:          []av.ICAOAirportCode{"KTST"},
-			Waypoints:         testWaypoints(t, "FIXA FIXB"),
+			Waypoints:         oneRoute(testWaypoints(t, "FIXA FIXB")),
 		}}},
 	}
 	lc := &LaunchConfig{
@@ -790,7 +790,7 @@ func TestMarkBackgroundInboundLeavesUnservedAirportAlone(t *testing.T) {
 		"FLOW": {Arrivals: []av.Arrival{{
 			InitialController: virtualPosition,
 			Airports:          []av.ICAOAirportCode{"KOTH"},
-			Waypoints:         testWaypoints(t, "FIXA FIXB"),
+			Waypoints:         oneRoute(testWaypoints(t, "FIXA FIXB")),
 		}}},
 	}
 	lc := &LaunchConfig{

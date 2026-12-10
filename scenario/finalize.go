@@ -829,11 +829,8 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 				if ar.InitialController != av.NoInitialController {
 					addController(sim.TCP(ar.InitialController))
 				}
-				addControllersFromWaypoints(ar.Waypoints)
-				for _, rwys := range ar.RunwayWaypoints {
-					for _, rwyWps := range rwys {
-						addControllersFromWaypoints(rwyWps)
-					}
+				for _, wps := range ar.RoutesAndRunwayTransitions() {
+					addControllersFromWaypoints(wps)
 				}
 			}
 			for _, of := range flow.Overflights {

@@ -91,7 +91,8 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 
 	if db.DB.IsARTCC(s.State.Facility) {
 		assigned, _ := ac.Nav.AssignedAltitude()
-		nasFp.setInboundERAMAltitudes(arr.Waypoints, assigned, arr.ClearedAltitude, ac.Nav.FlightState.Altitude)
+		nasFp.setInboundERAMAltitudes(arr.Route(ac.ArrivalAirport), assigned, arr.ClearedAltitude,
+			ac.Nav.FlightState.Altitude)
 		nasFp.applyERAMEntries(arr.ERAM)
 	}
 
@@ -488,39 +489,42 @@ func (hs *HoldingStack) hasRoom(top float32) bool {
 	return n < maxHeldArrivals && top-1000*float32(n) >= hs.Floor
 }
 
-// findArrivalHoldFixes finds the fix where each of the scenario's arrivals
-// can be held.
+// findArrivalHoldFixes finds the fix where center can hold each of the
+// scenario's arrivals. Center holds an arrival only if its holding fix is on
+// all of its routes.
 func (s *Sim) findArrivalHoldFixes() map[string]map[int]string {
 	fixes := make(map[string]map[int]string)
 	for name, flow := range s.State.InboundFlows {
 		for i := range flow.Arrivals {
 			arr := &flow.Arrivals[i]
-			if j := s.arrivalHoldFix(arr); j != -1 {
+			if !slices.ContainsFunc(arr.AllRoutes(), func(route av.WaypointArray) bool {
+				return s.arrivalHoldFix(arr, route) == -1
+			}) {
 				if fixes[name] == nil {
 					fixes[name] = make(map[int]string)
 				}
-				fixes[name][i] = arr.Waypoints[j].Fix
+				fixes[name][i] = arr.HoldingFix
 			}
 		}
 	}
 	return fixes
 }
 
-// arrivalHoldFix returns the index of the arrival's holding fix in its
-// waypoints, or -1 if center can't hold it because a human controller works
-// it from the start.
-func (s *Sim) arrivalHoldFix(arr *av.Arrival) int {
+// arrivalHoldFix returns the index of the arrival's holding fix in its route,
+// or -1 if center can't hold it because a human controller works it from the
+// start.
+func (s *Sim) arrivalHoldFix(arr *av.Arrival, route av.WaypointArray) int {
 	if arr.HoldingFix == "" || !s.isVirtualController(arr.InitialController) {
 		return -1
 	}
-	return slices.IndexFunc(arr.Waypoints, func(wp av.Waypoint) bool { return wp.Fix == arr.HoldingFix })
+	return slices.IndexFunc(route, func(wp av.Waypoint) bool { return wp.Fix == arr.HoldingFix })
 }
 
-// arrivalHold returns the hold that arrivals flying arr fly at its ith
+// arrivalHold returns the hold that arrivals flying the route fly at its ith
 // waypoint when the stack's top is at alt: one charted there, preferably
 // for alt, or else a standard hold on the course into the fix.
-func (s *Sim) arrivalHold(arr *av.Arrival, i int, alt float32) av.Hold {
-	fix := arr.Waypoints[i].Fix
+func (s *Sim) arrivalHold(route av.WaypointArray, i int, alt float32) av.Hold {
+	fix := route[i].Fix
 	holds := db.DB.EnrouteHolds[fix]
 	if j := slices.IndexFunc(holds, func(h av.Hold) bool {
 		return alt >= float32(h.MinimumAltitude) && (h.MaximumAltitude == 0 || alt <= float32(h.MaximumAltitude))
@@ -530,7 +534,7 @@ func (s *Sim) arrivalHold(arr *av.Arrival, i int, alt float32) av.Hold {
 		return holds[0]
 	}
 
-	course := math.Heading2LL(arr.Waypoints[i-1].Location, arr.Waypoints[i].Location)
+	course := math.Heading2LL(route[i-1].Location, route[i].Location)
 	return av.Hold{
 		Fix:           fix,
 		InboundCourse: math.TrueToMagnetic(course, s.State.MagneticVariation),
@@ -561,26 +565,27 @@ func (s *Sim) joinHoldingStack(ac *Aircraft) bool {
 		return false
 	}
 	arr := &flow.Arrivals[ac.ArrivalIndex]
-	i := s.arrivalHoldFix(arr)
+	route := arr.Route(ac.ArrivalAirport)
+	i := s.arrivalHoldFix(arr, route)
 	if i == -1 {
 		return false
 	}
-	fix := arr.Waypoints[i].Fix
+	fix := route[i].Fix
 	hs, ok := s.HoldingStacks[fix]
 	if !ok && !s.State.LaunchConfig.ArrivalHolds[fix] {
 		return false
 	}
 
 	alt := ac.Altitude()
-	if ar := arr.Waypoints[i].AltitudeRestriction(); ar != nil {
+	if ar := route[i].AltitudeRestriction(); ar != nil {
 		alt = min(alt, ar.Range[1])
 	}
 	if !ok {
-		hold := s.arrivalHold(arr, i, alt)
-		terrain := s.terrain.HighestTerrainIn(math.BoundLatLongCircle(arr.Waypoints[i].Location, holdingAreaNM))
+		hold := s.arrivalHold(route, i, alt)
+		terrain := s.terrain.HighestTerrainIn(math.BoundLatLongCircle(route[i].Location, holdingAreaNM))
 		hs = &HoldingStack{
 			Hold:     hold,
-			Location: arr.Waypoints[i].Location,
+			Location: route[i].Location,
 			Top:      alt,
 			Floor:    float32(max(hold.MinimumAltitude, terrain+1000)),
 		}

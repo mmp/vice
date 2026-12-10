@@ -494,7 +494,7 @@ func (in *inspector) drawAirportArrivals(a *app, icao av.ICAOAirportCode) {
 		imgui.TableNextColumn()
 		imgui.Text(backgroundText(arrivalIsBackground(ss, row.flow, row.arr)))
 		imgui.TableNextColumn()
-		in.routeCell(a, "main", row.arr.Waypoints.Encode())
+		in.routeCell(a, "main", row.arr.Route(icao).Encode())
 		for rwy, wps := range util.SortedMap(row.arr.RunwayWaypoints[icao]) {
 			imgui.Text(rwy + ":")
 			imgui.SameLine()

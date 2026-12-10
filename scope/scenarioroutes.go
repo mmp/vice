@@ -596,9 +596,11 @@ func (rd *RouteDrawer) drawArrivals(ctx *Context, transforms Transformations, fo
 			if !rd.arrivals[name][i] {
 				continue
 			}
-			DrawWaypoints(ctx.NmPerLongitude, ctx.MagneticVariation, arr.Waypoints, ArrivalRouteContext(arr), b.drawn,
-				transforms, b.td, style, b.ld, b.pd, b.ldr, color)
-			SkipProcedureTurnHolds(arr.Waypoints, b.drawnHolds)
+			for _, wps := range arr.AllRoutes() {
+				DrawWaypoints(ctx.NmPerLongitude, ctx.MagneticVariation, wps, ArrivalRouteContext(arr), b.drawn,
+					transforms, b.td, style, b.ld, b.pd, b.ldr, color)
+				SkipProcedureTurnHolds(wps, b.drawnHolds)
+			}
 
 			if arr.STAR != "" {
 				// The STAR's charted holds at the airports it serves, and
@@ -613,8 +615,10 @@ func (rd *RouteDrawer) drawArrivals(ctx *Context, transforms Transformations, fo
 						}
 					}
 				}
-				DrawEnrouteHolds(ctx.NmPerLongitude, ctx.MagneticVariation, transforms, arr.Waypoints, arr.STAR, color,
-					b.ld, b.td, style, b.drawn, b.drawnHolds)
+				for _, wps := range arr.AllRoutes() {
+					DrawEnrouteHolds(ctx.NmPerLongitude, ctx.MagneticVariation, transforms, wps, arr.STAR, color,
+						b.ld, b.td, style, b.drawn, b.drawnHolds)
+				}
 			}
 
 			for _, rwys := range util.SortedMap(arr.RunwayWaypoints) {

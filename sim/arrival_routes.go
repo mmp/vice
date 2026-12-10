@@ -54,9 +54,15 @@ type arrivalPlacement struct {
 // arrival on one it doesn't model would hand the controller traffic down a
 // feeder nobody is working.
 type candidateArrival struct {
-	group string
-	index int
-	arr   *av.Arrival
+	group   string
+	index   int
+	arr     *av.Arrival
+	airport av.ICAOAirportCode
+}
+
+// route returns the route that the candidate's aircraft fly to its airport.
+func (c candidateArrival) route() av.WaypointArray {
+	return c.arr.Route(c.airport)
 }
 
 // candidateArrivals gathers them in sorted flow order, so that a choice between
@@ -74,7 +80,7 @@ func (ss *CommonState) candidateArrivals(arrivalAirport av.ICAOAirportCode, incl
 		arrivals := ss.InboundFlows[group].Arrivals
 		for i := range arrivals {
 			if slices.Contains(arrivals[i].Airports, arrivalAirport) {
-				candidates = append(candidates, candidateArrival{group, i, &arrivals[i]})
+				candidates = append(candidates, candidateArrival{group, i, &arrivals[i], arrivalAirport})
 			}
 		}
 	}
@@ -330,7 +336,7 @@ func matchArrivalRoute(candidates []candidateArrival, aircraftType, route string
 				continue
 			}
 			for i, c := range matching {
-				fixes := arrivalWaypointFixes(c.arr)
+				fixes := arrivalWaypointFixes(c.route())
 				join := slices.IndexFunc(wps[entryIndex:],
 					func(wp av.Waypoint) bool { return fixes[wp.Fix] })
 				if join != -1 && (best == -1 || join < bestJoin) {
@@ -345,7 +351,7 @@ func matchArrivalRoute(candidates []candidateArrival, aircraftType, route string
 		// A STAR the CIFP doesn't chart has no transitions to walk, but the
 		// arrival that flies through the entry fix is the one the route joins.
 		if i := slices.IndexFunc(matching, func(c candidateArrival) bool {
-			return arrivalWaypointFixes(c.arr)[entry]
+			return arrivalWaypointFixes(c.route())[entry]
 		}); i != -1 {
 			return matching[i], nil
 		}
@@ -358,7 +364,7 @@ func matchArrivalRoute(candidates []candidateArrival, aircraftType, route string
 	best, bestIndex := -1, -1
 	fixes := enrouteFixes(route)
 	for i, c := range matching {
-		for fix := range arrivalWaypointFixes(c.arr) {
+		for fix := range arrivalWaypointFixes(c.route()) {
 			if j := slices.Index(fixes, fix); j > bestIndex {
 				best, bestIndex = i, j
 			}
@@ -411,32 +417,32 @@ func suitableArrivals(candidates []candidateArrival, aircraftType string) []cand
 		if !c.arr.Aircraft.Matches(db.Lookups{}, aircraftType) {
 			return false
 		}
-		return !ok || (arrivalWithinCeiling(c.arr, perf) && perf.CanReach(c.arr.SpeedFloor()))
+		return !ok || (arrivalWithinCeiling(c.arr, c.route(), perf) && perf.CanReach(c.arr.SpeedFloor(c.airport)))
 	})
 }
 
 // arrivalWithinCeiling reports whether the aircraft can fly the arrival's
-// altitudes: the lowest one it may spawn at has to be within its ceiling. The
-// arrival's cruise altitudes have no say--they fill in the filed altitude on
-// the flight strip and are never flown.
-func arrivalWithinCeiling(arr *av.Arrival, perf av.AircraftPerformance) bool {
+// altitudes on its route: the lowest one it may spawn at has to be within its
+// ceiling. The arrival's cruise altitudes have no say--they fill in the filed
+// altitude on the flight strip and are never flown.
+func arrivalWithinCeiling(arr *av.Arrival, route av.WaypointArray, perf av.AircraftPerformance) bool {
 	if len(arr.InitialAltitudes) > 0 {
 		return perf.WithinCeiling(slices.Min(arr.InitialAltitudes))
 	}
-	if len(arr.Waypoints) > 0 {
-		if wp := arr.Waypoints[0]; wp.HasAltitudeRestriction() && wp.AltRestriction.Range[0] > perf.Ceiling {
+	if len(route) > 0 {
+		if wp := route[0]; wp.HasAltitudeRestriction() && wp.AltRestriction.Range[0] > perf.Ceiling {
 			return false
 		}
 	}
 	return true
 }
 
-// arrivalWaypointFixes is the set of real fixes the arrival flies over.
+// arrivalWaypointFixes is the set of real fixes on an arrival's route.
 // Waypoints synthesized during deserialization are prefixed with an underscore
 // and are no part of any charted route.
-func arrivalWaypointFixes(arr *av.Arrival) map[string]bool {
+func arrivalWaypointFixes(route av.WaypointArray) map[string]bool {
 	fixes := make(map[string]bool)
-	for _, wp := range arr.Waypoints {
+	for _, wp := range route {
 		if !strings.HasPrefix(wp.Fix, "_") {
 			fixes[wp.Fix] = true
 		}
@@ -470,10 +476,11 @@ func nearestSpawnToOrigin(candidates []candidateArrival, arrivalAirport,
 
 	best, bestDistance := -1, float32(0)
 	for i, c := range candidates {
-		if len(c.arr.Waypoints) == 0 {
+		first, ok := c.arr.FirstWaypoint()
+		if !ok {
 			continue
 		}
-		spawn := c.arr.Waypoints[0].Location
+		spawn := first.Location
 		if math.HeadingDifference(math.GreatCircleHeading(ap.Location, spawn),
 			toOrigin) > publishedArrivalMaxHeadingDifference {
 			continue
@@ -503,10 +510,11 @@ func arrivalNearestArc(candidates []candidateArrival, arrivalAirport,
 
 	best, bestDistance := -1, float32(0)
 	for i, c := range candidates {
-		if len(c.arr.Waypoints) == 0 {
+		first, ok := c.arr.FirstWaypoint()
+		if !ok {
 			continue
 		}
-		spawn := c.arr.Waypoints[0].Location
+		spawn := first.Location
 		if math.HeadingDifference(math.GreatCircleHeading(ap.Location, spawn),
 			toOrigin) > publishedArrivalMaxHeadingDifference {
 			continue

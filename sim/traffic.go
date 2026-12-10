@@ -381,7 +381,7 @@ func (bc backgroundClassifier) inboundIsBackground(flow *av.InboundFlow, airport
 		}
 		judged++
 
-		if bc.isHuman(arr.InitialController) || bc.reachesHuman(arr.Waypoints, handoff) {
+		if bc.isHuman(arr.InitialController) || bc.reachesHuman(arr.Route(av.ICAOAirportCode(airport)), handoff) {
 			return false
 		}
 		for _, runwayWaypoints := range arr.RunwayWaypoints[av.ICAOAirportCode(airport)] {

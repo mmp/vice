@@ -190,11 +190,8 @@ func (sg *Group) resolveControllerRefs() {
 			if ic := flow.Arrivals[i].InitialController; ic != "" && ic != av.NoInitialController {
 				flow.Arrivals[i].InitialController = resolve(ic)
 			}
-			resolveWaypoints(flow.Arrivals[i].Waypoints)
-			for _, rwyWps := range flow.Arrivals[i].RunwayWaypoints {
-				for _, wps := range rwyWps {
-					resolveWaypoints(wps)
-				}
+			for _, wps := range flow.Arrivals[i].RoutesAndRunwayTransitions() {
+				resolveWaypoints(wps)
 			}
 			for key, actions := range flow.Arrivals[i].WaypointActions {
 				flow.Arrivals[i].WaypointActions[key] = av.ResolveActionControllers(actions, resolve)
@@ -480,11 +477,8 @@ func (sg *Group) rewriteControllers(e *util.ErrorLogger) {
 	for _, flow := range sg.InboundFlows {
 		for i := range flow.Arrivals {
 			rewriteControlPosition(&flow.Arrivals[i].InitialController)
-			rewriteWaypoints(flow.Arrivals[i].Waypoints)
-			for _, rwyWps := range flow.Arrivals[i].RunwayWaypoints {
-				for _, wps := range rwyWps {
-					rewriteWaypoints(wps)
-				}
+			for _, wps := range flow.Arrivals[i].RoutesAndRunwayTransitions() {
+				rewriteWaypoints(wps)
 			}
 		}
 		for i := range flow.Overflights {

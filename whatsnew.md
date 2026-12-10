@@ -1,3 +1,5 @@
+- Flight model
+  - Fixed bug where the wrong route could be chosen with STARs that serve multiple airports
 - STARS
   - Fixed a few alignment bugs with datablock fields
   - Fixed rendering of target extent symbols in SINGLE radar mode

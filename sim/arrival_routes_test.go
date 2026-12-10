@@ -16,6 +16,11 @@ import (
 	"github.com/mmp/vice/util"
 )
 
+// oneRoute gives an arrival the route into every airport it serves.
+func oneRoute(wps av.WaypointArray) util.OneOf[av.WaypointArray, map[av.ICAOAirportCode]av.WaypointArray] {
+	return util.OneOf[av.WaypointArray, map[av.ICAOAirportCode]av.WaypointArray]{A: &wps}
+}
+
 // testCandidates makes the arrivals into candidates the way candidateArrivals
 // would, all in one inbound flow.
 func testCandidates(arrivals []av.Arrival) []candidateArrival {
@@ -127,8 +132,8 @@ func sanEastArrivals() []av.Arrival {
 		return util.MapSlice(names, func(n string) av.Waypoint { return av.Waypoint{Fix: n} })
 	}
 	return []av.Arrival{
-		{STAR: "TOPGN2", Waypoints: fixes("MOMAR", "DSURT", "TRIXI", "TOPGN"), Airports: []av.ICAOAirportCode{"KSAN"}},
-		{STAR: "TOPGN2", Waypoints: fixes("IPL", "BLUZE", "GUUSE", "TOPGN"), Airports: []av.ICAOAirportCode{"KSAN"}},
+		{STAR: "TOPGN2", Waypoints: oneRoute(fixes("MOMAR", "DSURT", "TRIXI", "TOPGN")), Airports: []av.ICAOAirportCode{"KSAN"}},
+		{STAR: "TOPGN2", Waypoints: oneRoute(fixes("IPL", "BLUZE", "GUUSE", "TOPGN")), Airports: []av.ICAOAirportCode{"KSAN"}},
 	}
 }
 
@@ -280,9 +285,9 @@ func TestPlaceArrivalUsesTheGreatCircleGate(t *testing.T) {
 
 	arrivals := []av.Arrival{
 		{Airports: []av.ICAOAirportCode{"KTST"}, Description: "north gate",
-			Waypoints: av.WaypointArray{{Fix: "NORTH", Location: math.Point2LL{-94.0, 46.5}}}},
+			Waypoints: oneRoute(av.WaypointArray{{Fix: "NORTH", Location: math.Point2LL{-94.0, 46.5}}})},
 		{Airports: []av.ICAOAirportCode{"KTST"}, Description: "west gate",
-			Waypoints: av.WaypointArray{{Fix: "WESTG", Location: math.Point2LL{-95.0, 44.6}}}},
+			Waypoints: oneRoute(av.WaypointArray{{Fix: "WESTG", Location: math.Point2LL{-95.0, 44.6}}})},
 	}
 	s := placeArrivalTestSim("KTST", arrivals, nil)
 
@@ -318,7 +323,7 @@ func TestPlaceArrivalWithinTheTRACON(t *testing.T) {
 
 	arrivals := []av.Arrival{
 		{Airports: []av.ICAOAirportCode{"KTST"}, Description: "west gate",
-			Waypoints: av.WaypointArray{{Fix: "WESTG", Location: math.Point2LL{-95.0, 44.6}}}},
+			Waypoints: oneRoute(av.WaypointArray{{Fix: "WESTG", Location: math.Point2LL{-95.0, 44.6}}})},
 	}
 
 	for _, historical := range []bool{false, true} {
@@ -430,9 +435,9 @@ func TestMatchArrivalRouteWalksTheTransition(t *testing.T) {
 
 	arrivals := []av.Arrival{
 		{STAR: "LUCKI1", Airports: []av.ICAOAirportCode{"KTST"},
-			Waypoints: av.WaypointArray{{Fix: "MOMAR"}, {Fix: "LUCKI"}}},
+			Waypoints: oneRoute(av.WaypointArray{{Fix: "MOMAR"}, {Fix: "LUCKI"}})},
 		{STAR: "LUCKI1", Airports: []av.ICAOAirportCode{"KTST"},
-			Waypoints: av.WaypointArray{{Fix: "HEELX"}, {Fix: "LUCKI"}}},
+			Waypoints: oneRoute(av.WaypointArray{{Fix: "HEELX"}, {Fix: "LUCKI"}})},
 	}
 	candidates := testCandidates(arrivals)
 
@@ -478,10 +483,10 @@ func TestSuitableArrivals(t *testing.T) {
 		// anything, whatever the aircraft's ceiling.
 		{Description: "high filed cruise", CruiseAltitudes: []int{39000}},
 		{Description: "at 250", SpeedRestriction: av.MakeAtSpeedRestriction(250)},
-		{Description: "fix at 250", Waypoints: av.WaypointArray{{Fix: "TSTFX"}}},
+		{Description: "fix at 250", Waypoints: oneRoute(av.WaypointArray{{Fix: "TSTFX"}})},
 		{Description: "at or below 250", SpeedRestriction: av.MakeAtOrBelowSpeedRestriction(250)},
 	}
-	arrivals[5].Waypoints[0].SetSpeedRestriction(av.MakeAtSpeedRestriction(250))
+	(*arrivals[5].Waypoints.A)[0].SetSpeedRestriction(av.MakeAtSpeedRestriction(250))
 	candidates := testCandidates(arrivals)
 
 	indices := func(cs []candidateArrival) []int {
@@ -510,7 +515,7 @@ func TestHistoricalArrivalRouting(t *testing.T) {
 	db.InitDB()
 
 	arrivals := []av.Arrival{{STAR: "OLD1", Airports: []av.ICAOAirportCode{"KJFK"},
-		Waypoints: av.WaypointArray{{Fix: "GATE", Location: math.Point2LL{-74, 39}}}}}
+		Waypoints: oneRoute(av.WaypointArray{{Fix: "GATE", Location: math.Point2LL{-74, 39}}})}}
 	s := placeArrivalTestSim("KJFK", arrivals, nil)
 	s.State.HistoricalScenario = true
 
@@ -556,12 +561,12 @@ func TestMatchHistoricalArrivalRoute(t *testing.T) {
 	arrivals := []av.Arrival{
 		// Seen from KJFK, KORF lies to the southwest; AAAAA is nearer the
 		// great circle between them than BBBBB.
-		{STAR: "OLD1", Airports: jfk, Waypoints: av.WaypointArray{wp("AAAAA", -74.5, 39), merge}},
-		{STAR: "OLD1", Airports: jfk, Waypoints: av.WaypointArray{wp("BBBBB", -75.5, 40.3), merge}},
+		{STAR: "OLD1", Airports: jfk, Waypoints: oneRoute(av.WaypointArray{wp("AAAAA", -74.5, 39), merge})},
+		{STAR: "OLD1", Airports: jfk, Waypoints: oneRoute(av.WaypointArray{wp("BBBBB", -75.5, 40.3), merge})},
 		// These gates all face away from KORF.
-		{STAR: "NORTH1", Airports: jfk, Waypoints: av.WaypointArray{wp("NNNN1", -73.8, 43)}},
-		{STAR: "NORTH1", Airports: jfk, Waypoints: av.WaypointArray{wp("NNNN2", -73, 42.5)}},
-		{STAR: "OTHER1", Airports: jfk, Waypoints: av.WaypointArray{wp("OOOOO", -73.8, 43)}},
+		{STAR: "NORTH1", Airports: jfk, Waypoints: oneRoute(av.WaypointArray{wp("NNNN1", -73.8, 43)})},
+		{STAR: "NORTH1", Airports: jfk, Waypoints: oneRoute(av.WaypointArray{wp("NNNN2", -73, 42.5)})},
+		{STAR: "OTHER1", Airports: jfk, Waypoints: oneRoute(av.WaypointArray{wp("OOOOO", -73.8, 43)})},
 	}
 	candidates := testCandidates(arrivals)
 
@@ -607,7 +612,7 @@ func TestHistoricalArrivalRouteFallbacks(t *testing.T) {
 	arrivals := []av.Arrival{
 		{STAR: "OLD1", Airports: jfk, InitialAltitudes: []int{99999}},
 		{STAR: "OTHER1", Airports: jfk,
-			Waypoints: av.WaypointArray{{Fix: "GATE", Location: math.Point2LL{-74, 39}}}},
+			Waypoints: oneRoute(av.WaypointArray{{Fix: "GATE", Location: math.Point2LL{-74, 39}}})},
 	}
 	candidates := testCandidates(arrivals)
 
@@ -641,7 +646,7 @@ func TestHistoricalArrivalDirectionAndClass(t *testing.T) {
 	db.InitDB()
 
 	arrivals := []av.Arrival{{STAR: "OLD1", Airports: []av.ICAOAirportCode{"KJFK"},
-		Waypoints: av.WaypointArray{{Fix: "NORTH", Location: math.Point2LL{-73.8, 43}}}}}
+		Waypoints: oneRoute(av.WaypointArray{{Fix: "NORTH", Location: math.Point2LL{-73.8, 43}}})}}
 	s := placeArrivalTestSim("KJFK", arrivals, nil)
 	s.State.HistoricalScenario = true
 

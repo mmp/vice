@@ -26,10 +26,14 @@ import (
 // multiple spawn altitudes are configured, each is checked, except those
 // that come with an assigned altitude.
 func checkArrivalSpawnAltitude(arr av.Arrival, e *util.ErrorLogger) {
-	if len(arr.Waypoints) == 0 {
-		return
+	for _, route := range arr.AllRoutes() {
+		checkRouteSpawnAltitude(arr, route, e)
 	}
+}
 
+// checkRouteSpawnAltitude checks the arrival's initial altitudes against one
+// of its routes.
+func checkRouteSpawnAltitude(arr av.Arrival, route av.WaypointArray, e *util.ErrorLogger) {
 	for i, alt := range arr.InitialAltitudes {
 		if arr.AssignedAltitudeAt(i) > 0 {
 			continue
@@ -37,9 +41,9 @@ func checkArrivalSpawnAltitude(arr av.Arrival, e *util.ErrorLogger) {
 		spawnAlt := float32(alt)
 		dist := float32(0)
 
-		for i, wp := range arr.Waypoints {
+		for i, wp := range route {
 			if i > 0 {
-				dist += math.NMDistance2LL(arr.Waypoints[i-1].Location, wp.Location)
+				dist += math.NMDistance2LL(route[i-1].Location, wp.Location)
 			}
 			if wp.Flags&av.WaypointFlagHasAltRestriction == 0 {
 				continue

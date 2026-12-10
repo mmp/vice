@@ -316,10 +316,10 @@ func departureStartPosition(airport av.ICAOAirportCode, runway av.RunwayID) math
 }
 
 func (s *Sim) arrivalSpawnPosition(e *ScheduledArrival) math.Point2LL {
-	if flow, ok := s.State.InboundFlows[e.Group]; ok &&
-		e.Index >= 0 && e.Index < len(flow.Arrivals) &&
-		len(flow.Arrivals[e.Index].Waypoints) > 0 {
-		return flow.Arrivals[e.Index].Waypoints[0].Location
+	if flow, ok := s.State.InboundFlows[e.Group]; ok && e.Index >= 0 && e.Index < len(flow.Arrivals) {
+		if first, ok := flow.Arrivals[e.Index].FirstWaypoint(); ok {
+			return first.Location
+		}
 	}
 	return math.Point2LL{}
 }

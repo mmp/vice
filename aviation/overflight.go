@@ -58,7 +58,8 @@ func (of *Overflight) Finalize(db Database, nmPerLongitude float32, magneticVari
 
 	of.Waypoints = of.Waypoints.InitializeLocations(db, nmPerLongitude, magneticVariation, false, e)
 	if len(of.Waypoints) == 0 {
-		// Every waypoint named an airway; takeAirways has said why.
+		// InitializeLocations returns an empty route only if every waypoint
+		// names an airway. takeAirways logged an error for that.
 		return
 	}
 

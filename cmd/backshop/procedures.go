@@ -147,9 +147,11 @@ func (in *inspector) drawRoutes(a *app, transforms scope.Transformations, cb *re
 			if !r.arrivals[name][i] {
 				continue
 			}
-			scope.DrawWaypoints(nm, magvar, arr.Waypoints, scope.ArrivalRouteContext(arr), drawn, transforms,
-				td, arrStyle, ld, pd, ldr, arrColor)
-			scope.SkipProcedureTurnHolds(arr.Waypoints, drawnHolds)
+			for _, wps := range arr.AllRoutes() {
+				scope.DrawWaypoints(nm, magvar, wps, scope.ArrivalRouteContext(arr), drawn, transforms,
+					td, arrStyle, ld, pd, ldr, arrColor)
+				scope.SkipProcedureTurnHolds(wps, drawnHolds)
+			}
 
 			if arr.STAR != "" {
 				for airport := range arr.RunwayWaypoints {
@@ -161,7 +163,9 @@ func (in *inspector) drawRoutes(a *app, transforms scope.Transformations, cb *re
 						}
 					}
 				}
-				scope.DrawEnrouteHolds(nm, magvar, transforms, arr.Waypoints, arr.STAR, arrColor, ld, td, arrStyle, drawn, drawnHolds)
+				for _, wps := range arr.AllRoutes() {
+					scope.DrawEnrouteHolds(nm, magvar, transforms, wps, arr.STAR, arrColor, ld, td, arrStyle, drawn, drawnHolds)
+				}
 			}
 
 			for _, rwys := range util.SortedMap(arr.RunwayWaypoints) {

@@ -198,7 +198,7 @@ func MakeArrivalNav(callsign av.ADSBCallsign, arr *av.Arrival, depAirport, arrAi
 	cruiseAlt int, perf av.AircraftPerformance, delays PilotDelays, randomizeAltitudeRange bool,
 	nmPerLongitude float32, magneticVariation float32, model *wx.Model, simTime Time, r *rand.Rand,
 	lg *log.Logger) *Nav {
-	if nav := makeNav(callsign, depAirport, arrAirport, cruiseAlt, perf, delays, arr.Waypoints,
+	if nav := makeNav(callsign, depAirport, arrAirport, cruiseAlt, perf, delays, arr.Route(arrAirport),
 		randomizeAltitudeRange, nmPerLongitude, magneticVariation, r, lg); nav != nil {
 		if !arr.SpeedRestriction.IsZero() {
 			sr := arr.SpeedRestriction

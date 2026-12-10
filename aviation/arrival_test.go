@@ -45,11 +45,11 @@ func TestFollowedSTAR(t *testing.T) {
 	t.Cleanup(func() { testDB = oldDB })
 
 	arrival := func(airport ICAOAirportCode, fixes ...string) *Arrival {
-		ar := &Arrival{Airports: []ICAOAirportCode{airport}}
+		var wps WaypointArray
 		for _, f := range fixes {
-			ar.Waypoints = append(ar.Waypoints, Waypoint{Fix: f})
+			wps = append(wps, Waypoint{Fix: f})
 		}
-		return ar
+		return &Arrival{Airports: []ICAOAirportCode{airport}, Waypoints: oneRoute(wps)}
 	}
 
 	for _, tc := range []struct {
@@ -117,7 +117,7 @@ func TestFollowedSTAR(t *testing.T) {
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			if got, _, _ := tc.arr.followedSTAR(testLocator{}); got != tc.want {
+			if got, _, _ := tc.arr.followedSTAR(testLocator{}, *tc.arr.Waypoints.A); got != tc.want {
 				t.Errorf("followedSTAR = %q, want %q", got, tc.want)
 			}
 		})
@@ -147,7 +147,7 @@ func TestFollowedSTAR(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			ar := arrival("KTST", tc.fixes...)
 			ar.STAR = tc.star
-			_, run, named := ar.followedSTAR(testLocator{})
+			_, run, named := ar.followedSTAR(testLocator{}, *ar.Waypoints.A)
 			if run != tc.bestRun || named != tc.namedRun {
 				t.Errorf("runs = (%d, %d), want (%d, %d)", run, named, tc.bestRun, tc.namedRun)
 			}
@@ -226,22 +226,22 @@ func TestArrivalAirports(t *testing.T) {
 		},
 		{
 			name: "must name the airports without a STAR to go on",
-			arr:  Arrival{FlightStripDisplayRoute: "MIPP LIZZI", Waypoints: wps},
+			arr:  Arrival{FlightStripDisplayRoute: "MIPP LIZZI", Waypoints: oneRoute(wps)},
 			err:  `must name the airports the arrival serves`,
 		},
 		{
 			name: "a STAR the CIFP hasn't got is no help either",
-			arr:  Arrival{STAR: "NOPE1", Waypoints: wps},
+			arr:  Arrival{STAR: "NOPE1", Waypoints: oneRoute(wps)},
 			err:  `STAR "NOPE1" isn't charted`,
 		},
 		{
 			name: "spelling out the waypoints doesn't excuse an uncharted STAR",
-			arr:  Arrival{STAR: "MIPP4", Waypoints: wps, Airports: []ICAOAirportCode{"KOTH"}},
+			arr:  Arrival{STAR: "MIPP4", Waypoints: oneRoute(wps), Airports: []ICAOAirportCode{"KOTH"}},
 			err:  `"star" "MIPP4" isn't charted for any of the airports the arrival serves: KOTH`,
 		},
 		{
 			name: "one of the airports having the STAR is enough",
-			arr:  Arrival{STAR: "MIPP4", Waypoints: wps, Airports: []ICAOAirportCode{"KOTH", "KTST"}},
+			arr:  Arrival{STAR: "MIPP4", Waypoints: oneRoute(wps), Airports: []ICAOAirportCode{"KOTH", "KTST"}},
 			want: []ICAOAirportCode{"KOTH", "KTST"},
 		},
 	} {
@@ -316,12 +316,12 @@ func TestArrivalSTARWaypoints(t *testing.T) {
 	}{
 		{
 			name:      "waypoints starting ahead of the STAR",
-			arr:       Arrival{STAR: "MIPP4", Waypoints: WaypointArray{{Fix: "AHEAD"}, {Fix: "MIPP"}, {Fix: "LIZZI"}}},
+			arr:       Arrival{STAR: "MIPP4", Waypoints: oneRoute(WaypointArray{{Fix: "AHEAD"}, {Fix: "MIPP"}, {Fix: "LIZZI"}})},
 			unflagged: 1,
 		},
 		{
 			name: "waypoints starting on the STAR",
-			arr:  Arrival{STAR: "MIPP4", Waypoints: WaypointArray{{Fix: "MIPP"}, {Fix: "LIZZI"}, {Fix: "BEUTY"}}},
+			arr:  Arrival{STAR: "MIPP4", Waypoints: oneRoute(WaypointArray{{Fix: "MIPP"}, {Fix: "LIZZI"}, {Fix: "BEUTY"}})},
 		},
 		{
 			name: "spawning partway along the STAR's first leg",
@@ -341,7 +341,7 @@ func TestArrivalSTARWaypoints(t *testing.T) {
 				t.Fatal(e.String())
 			}
 
-			for i, wp := range arr.Waypoints {
+			for i, wp := range arr.Route("KTST") {
 				if wp.OnSTAR() != (i >= tc.unflagged) {
 					t.Errorf("%s: OnSTAR = %v, want %v", wp.Fix, wp.OnSTAR(), i >= tc.unflagged)
 				}
@@ -408,7 +408,7 @@ func TestArrivalApproachRoutes(t *testing.T) {
 	arr := Arrival{
 		Airports:       []ICAOAirportCode{"KBWI"},
 		ExpectApproach: util.OneOf[string, map[ICAOAirportCode]string]{A: &id},
-		Waypoints:      WaypointArray{{Fix: "RAVNN"}, {Fix: "CAPKO"}},
+		Waypoints:      oneRoute(WaypointArray{{Fix: "RAVNN"}, {Fix: "CAPKO"}}),
 		RunwayWaypoints: map[ICAOAirportCode]map[string]WaypointArray{
 			"KBWI": {
 				"15R": {{Fix: "CAPKO"}, {Fix: "ZARTZ"}},
@@ -487,14 +487,14 @@ func TestArrivalApproachRouteCarriesSharedFixActions(t *testing.T) {
 		t.Fatal(err)
 	}
 	arr := Arrival{
-		Waypoints: wps,
+		Waypoints: oneRoute(wps),
 		RunwayWaypoints: map[ICAOAirportCode]map[string]WaypointArray{
 			"KBWI": {"15R": {{Fix: "CAPKO"}, {Fix: "ZARTZ"}}},
 		},
 	}
 
 	route := arr.approachRoute("KBWI", &Approach{Runway: "15R"})
-	shared := len(arr.Waypoints) - 1
+	shared := len(wps) - 1
 	if route[shared].Fix != "CAPKO" {
 		t.Fatalf("expected the runway waypoints to take over at CAPKO, got %q", route[shared].Fix)
 	}
@@ -631,7 +631,7 @@ func TestChartedSTARRoute(t *testing.T) {
 			locate := func(s string) WaypointArray {
 				return route(s).InitializeLocations(loc, 45, 0, false, &e)
 			}
-			ar := Arrival{STAR: tc.star, Airports: []ICAOAirportCode{"KTST"}, Waypoints: locate(tc.waypoints)}
+			ar := Arrival{STAR: tc.star, Airports: []ICAOAirportCode{"KTST"}, Waypoints: oneRoute(locate(tc.waypoints))}
 			if tc.rwy13 != "" || tc.rwy31 != "" {
 				ar.RunwayWaypoints = map[ICAOAirportCode]map[string]WaypointArray{
 					"KTST": {"13": locate(tc.rwy13), "31": locate(tc.rwy31)},
@@ -673,16 +673,16 @@ func TestChartedSTARRoute(t *testing.T) {
 			var scratch util.ErrorLogger
 			charted := Arrival{STAR: tc.star, Airports: ar.Airports, WaypointActions: actions}
 			charted.takeSTARWaypoints(testLocator{}, spawn, &scratch)
-			charted.eachRoute(&scratch, func(wps WaypointArray) WaypointArray {
+			charted.eachRouteAndRunwayTransition(&scratch, func(wps WaypointArray) WaypointArray {
 				return wps.InitializeLocations(loc, 45, 0, false, &scratch)
 			})
 			charted.addWaypointActions(spawn, 0, &scratch)
 			if scratch.HaveErrors() {
 				t.Fatal(scratch.String())
 			}
-			if !charted.Waypoints.sameRoute(ar.Waypoints) {
+			if !charted.Route("KTST").sameRoute(ar.Route("KTST")) {
 				t.Errorf("the advice flies %q, not the route's %q",
-					charted.Waypoints.Encode(), ar.Waypoints.Encode())
+					charted.Route("KTST").Encode(), ar.Route("KTST").Encode())
 			}
 			if !sameRunwayTransitions(ar.RunwayWaypoints, charted.RunwayWaypoints, WaypointArray.sameRoute) {
 				t.Errorf("the advice's runway transitions differ from \"runway_waypoints\"")
@@ -709,7 +709,7 @@ func TestChartedSTARRoute(t *testing.T) {
 		{name: "names another STAR, false", star: "MIPP4", isSTAR: new(false)},
 	} {
 		var e util.ErrorLogger
-		ar := Arrival{STAR: tc.star, IsSTAR: tc.isSTAR, Waypoints: route("WEMAR TOOLE/ho GARDY"),
+		ar := Arrival{STAR: tc.star, IsSTAR: tc.isSTAR, Waypoints: oneRoute(route("WEMAR TOOLE/ho GARDY")),
 			Airports: []ICAOAirportCode{"KTST"}, InitialController: "1T",
 			InitialAltitudes: []int{10000}, InitialSpeed: MakeIAS(250)}
 		ar.Finalize(loc, 45, 0, map[ICAOAirportCode]*Airport{"KTST": {}},
@@ -989,7 +989,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 			}
 
 			want := util.Select(tc.want == "", baseline, tc.want)
-			if got := arr.Waypoints.Encode(); got != want {
+			if got := arr.Route("KTST").Encode(); got != want {
 				t.Errorf("route = %q, want %q", got, want)
 			}
 			for rwy, want := range map[string]string{
@@ -1018,7 +1018,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 		}
 
 		for fix, wps := range map[string]WaypointArray{
-			"APPLE": arr.Waypoints,
+			"APPLE": arr.Route("KTST"),
 			"KRANN": arr.RunwayWaypoints["KTST"]["13"],
 		} {
 			i := slices.IndexFunc(wps, func(wp Waypoint) bool { return wp.Fix == fix })
@@ -1046,12 +1046,13 @@ func TestArrivalWaypointActions(t *testing.T) {
 			t.Fatalf("unexpected errors: %s", e.String())
 		}
 
-		i := slices.IndexFunc(arr.Waypoints, func(wp Waypoint) bool { return wp.Fix == "_BEUTY-APPLE@0.25" })
+		route := arr.Route("KTST")
+		i := slices.IndexFunc(route, func(wp Waypoint) bool { return wp.Fix == "_BEUTY-APPLE@0.25" })
 		if i == -1 {
-			t.Fatalf("no offset point in %s", arr.Waypoints.Encode())
+			t.Fatalf("no offset point in %s", route.Encode())
 		}
 		want := math.Point2LL(math.Lerp2f(0.25, loc.testLocator["BEUTY"], loc.testLocator["APPLE"]))
-		if got := arr.Waypoints[i].Location; !samePosition(got, want) {
+		if got := route[i].Location; !samePosition(got, want) {
 			t.Errorf("location %s, want %s", got.DDString(), want.DDString())
 		}
 	})
@@ -1069,12 +1070,13 @@ func TestArrivalWaypointActions(t *testing.T) {
 			t.Fatalf("unexpected errors: %s", e.String())
 		}
 
-		i := slices.IndexFunc(arr.Waypoints, func(wp Waypoint) bool { return wp.Fix == "_handoff" })
+		route := arr.Route("KTST")
+		i := slices.IndexFunc(route, func(wp Waypoint) bool { return wp.Fix == "_handoff" })
 		if i == -1 {
-			t.Fatalf("no handoff point in %s", arr.Waypoints.Encode())
+			t.Fatalf("no handoff point in %s", route.Encode())
 		}
 		want := math.Point2LL(math.Lerp2f(0.5, loc.testLocator["MIPP"], loc.testLocator["LIZZI"]))
-		if got := arr.Waypoints[i].Location; !samePosition(got, want) {
+		if got := route[i].Location; !samePosition(got, want) {
 			t.Errorf("handoff at %s, want %s", got.DDString(), want.DDString())
 		}
 	})
@@ -1100,7 +1102,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 		}
 
 		want := "MIPP/larc80XYZ/ho/star LIZZI/star BEUTY/star APPLE/star PROUD/star"
-		if got := arr.Waypoints.Encode(); got != want {
+		if got := arr.Route("KTST").Encode(); got != want {
 			t.Errorf("got %q, want %q", got, want)
 		}
 	})
@@ -1124,9 +1126,9 @@ func TestArrivalWaypointActions(t *testing.T) {
 			t.Fatalf("unexpected errors: %s", e.String())
 		}
 
-		spawn := arr.Waypoints[0]
+		spawn := arr.Route("KTST")[0]
 		if spawn.Fix != "_MIPP" {
-			t.Fatalf("spawn point is %q in %s", spawn.Fix, arr.Waypoints.Encode())
+			t.Fatalf("spawn point is %q in %s", spawn.Fix, arr.Route("KTST").Encode())
 		}
 		if ar := spawn.AltitudeRestriction(); ar == nil || ar.Range[0] != 11000 {
 			t.Errorf("spawn altitude restriction %v, want 11000+", ar)
@@ -1156,7 +1158,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 
 	t.Run("not allowed with waypoints of its own", func(t *testing.T) {
 		var e util.ErrorLogger
-		arr := Arrival{STAR: "MIPP4", Waypoints: route("MIPP LIZZI BEUTY APPLE PROUD"),
+		arr := Arrival{STAR: "MIPP4", Waypoints: oneRoute(route("MIPP LIZZI BEUTY APPLE PROUD")),
 			Airports: []ICAOAirportCode{"KTST"}, WaypointActions: map[string]string{"BEUTY": "ho"},
 			InitialController: "1T", InitialAltitudes: []int{10000}, InitialSpeed: MakeIAS(250)}
 		arr.Finalize(loc, 45, 0, scenarioAirports, controlPositions,
@@ -1199,7 +1201,7 @@ func TestArrivalHoldingFix(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", tc.route, err)
 		}
-		ar := Arrival{Waypoints: wps, HoldingFix: tc.holdingFix}
+		ar := Arrival{Waypoints: oneRoute(wps), HoldingFix: tc.holdingFix}
 		var e util.ErrorLogger
 		ar.resolveHoldingFix(testLocator{}, &e)
 		if tc.err != "" {
@@ -1229,16 +1231,19 @@ func TestHistoricalArrivalValidation(t *testing.T) {
 	}{
 		{"retired explicit route", func(*Arrival) {}, ""},
 		{"normal scenario remains strict", func(a *Arrival) { a.HistoricalProcedure = false }, `isn't charted`},
-		{"still needs explicit route for retired STAR", func(a *Arrival) { a.Waypoints = nil; a.SpawnWaypoint = "FIRST" }, "Couldn't find waypoint"},
-		{"unknown waypoint", func(a *Arrival) { a.Waypoints[1].Fix = "UNKNOWN" }, "unable to locate waypoint"},
-		{"implausible leg", func(a *Arrival) { a.Waypoints[1].Fix = "FAR" }, "suspiciously far"},
+		{"still needs explicit route for retired STAR", func(a *Arrival) {
+			a.Waypoints = util.OneOf[WaypointArray, map[ICAOAirportCode]WaypointArray]{}
+			a.SpawnWaypoint = "FIRST"
+		}, `STAR "RETIRED1" not available`},
+		{"unknown waypoint", func(a *Arrival) { (*a.Waypoints.A)[1].Fix = "UNKNOWN" }, "unable to locate waypoint"},
+		{"implausible leg", func(a *Arrival) { (*a.Waypoints.A)[1].Fix = "FAR" }, "suspiciously far"},
 		{"missing speed", func(a *Arrival) { a.InitialSpeed = MakeIAS(0) }, "initial_speed"},
 		{"missing altitude", func(a *Arrival) { a.InitialAltitudes = nil }, "initial_altitude"},
 		{"unknown controller", func(a *Arrival) { a.InitialController = "NONE" }, "initial_controller"},
 		{"missing airport", func(a *Arrival) { a.Airports = nil }, "name the airports"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			a := Arrival{HistoricalProcedure: true, STAR: "RETIRED1", Waypoints: append(WaypointArray(nil), wps...), Airports: []ICAOAirportCode{"KTST"}, InitialController: "1T", InitialAltitudes: []int{10000}, InitialSpeed: MakeIAS(250)}
+			a := Arrival{HistoricalProcedure: true, STAR: "RETIRED1", Waypoints: oneRoute(append(WaypointArray(nil), wps...)), Airports: []ICAOAirportCode{"KTST"}, InitialController: "1T", InitialAltitudes: []int{10000}, InitialSpeed: MakeIAS(250)}
 			tc.edit(&a)
 			var e util.ErrorLogger
 			a.Finalize(loc, 45, 0, airports, controls, func(string) bool { return true }, &e)
@@ -1246,7 +1251,7 @@ func TestHistoricalArrivalValidation(t *testing.T) {
 				if e.HaveErrors() {
 					t.Fatal(e.String())
 				}
-				for _, wp := range a.Waypoints {
+				for _, wp := range a.Route("KTST") {
 					if !wp.OnSTAR() {
 						t.Fatal("manual STAR marker lost")
 					}
@@ -1290,7 +1295,7 @@ func TestArrivalAllAirwayRouteReportsRatherThanPanics(t *testing.T) {
 
 		ar := Arrival{
 			Airports:  []ICAOAirportCode{"KJFK"},
-			Waypoints: wps,
+			Waypoints: oneRoute(wps),
 			RunwayWaypoints: map[ICAOAirportCode]map[string]WaypointArray{
 				"KJFK": {"31L": rwps},
 			},
@@ -1302,4 +1307,9 @@ func TestArrivalAllAirwayRouteReportsRatherThanPanics(t *testing.T) {
 			t.Errorf("%q / %q: expected an error, got none", tc.waypoints, tc.runwayWaypoints)
 		}
 	}
+}
+
+// oneRoute gives an arrival the route into every airport it serves.
+func oneRoute(wps WaypointArray) util.OneOf[WaypointArray, map[ICAOAirportCode]WaypointArray] {
+	return util.OneOf[WaypointArray, map[ICAOAirportCode]WaypointArray]{A: &wps}
 }

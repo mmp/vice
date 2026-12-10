@@ -600,7 +600,7 @@ func holdTestSim(t *testing.T, route string, initial ControlPosition) *Sim {
 	s.terrain = (&db.Terrain{}).MakeGrid()
 	s.State.NmPerLongitude = 45
 	s.State.InboundFlows = map[string]*av.InboundFlow{"TEST": {Arrivals: []av.Arrival{{
-		Waypoints:         wps,
+		Waypoints:         oneRoute(wps),
 		InitialController: util.Select(initial != "", initial, "ZNY"),
 		Airports:          []av.ICAOAirportCode{"KEWR"},
 		HoldingFix:        wps[1].Fix,
@@ -1001,7 +1001,7 @@ func TestSpawnAssignedAltitudes(t *testing.T) {
 	} {
 		arr := s.State.InboundFlows["TEST"].Arrivals[0]
 		arr.InitialAltitudes, arr.AssignedAltitudes, arr.InitialSpeed = initial, tc.assigned, av.MakeIAS(250)
-		of := av.Overflight{Waypoints: arr.Waypoints, InitialAltitudes: initial, AssignedAltitudes: tc.assigned,
+		of := av.Overflight{Waypoints: arr.Route("KEWR"), InitialAltitudes: initial, AssignedAltitudes: tc.assigned,
 			InitialSpeed: av.MakeIAS(250)}
 
 		// Each cruise altitude spawns the aircraft at a different initial

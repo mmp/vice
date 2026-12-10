@@ -7,6 +7,7 @@ package aviation
 import (
 	"encoding/json"
 	"fmt"
+	"iter"
 	"maps"
 	"slices"
 	"strconv"
@@ -25,15 +26,8 @@ type InboundFlow struct {
 // has a waypoint with HumanHandoff set.
 func (f InboundFlow) HasHumanHandoff() bool {
 	for _, ar := range f.Arrivals {
-		if ar.Waypoints.HasHumanHandoff() {
+		if slices.ContainsFunc(ar.RoutesAndRunwayTransitions(), WaypointArray.HasHumanHandoff) {
 			return true
-		}
-		for _, rwys := range ar.RunwayWaypoints {
-			for _, wps := range rwys {
-				if wps.HasHumanHandoff() {
-					return true
-				}
-			}
 		}
 	}
 	for _, of := range f.Overflights {
@@ -71,11 +65,12 @@ const NoInitialController ControlPosition = "none"
 type Arrival struct {
 	// Set by scenario finalization; only relaxes current-chart comparisons for explicit routes.
 	HistoricalProcedure bool
-	Waypoints           WaypointArray                                `json:"waypoints"`
-	RunwayWaypoints     map[ICAOAirportCode]map[string]WaypointArray `json:"runway_waypoints"` // Airport -> runway -> waypoints
-	SpawnWaypoint       string                                       `json:"spawn"`            // if "waypoints" aren't specified
-	CruiseAltitudes     util.SingleOrArray[int]                      `json:"cruise_altitude"`
-	STAR                string                                       `json:"star"`
+
+	Waypoints       util.OneOf[WaypointArray, map[ICAOAirportCode]WaypointArray] `json:"waypoints"`
+	RunwayWaypoints map[ICAOAirportCode]map[string]WaypointArray                 `json:"runway_waypoints"` // Airport -> runway -> waypoints
+	SpawnWaypoint   string                                                       `json:"spawn"`            // if "waypoints" aren't specified
+	CruiseAltitudes util.SingleOrArray[int]                                      `json:"cruise_altitude"`
+	STAR            string                                                       `json:"star"`
 
 	IsSTAR *bool `json:"is_star"`
 
@@ -128,11 +123,44 @@ type Arrival struct {
 	Airlines map[ICAOAirportCode][]ArrivalAirline `json:"airlines"`
 }
 
+// Route returns the route that the aircraft into the given airport fly.
+func (ar *Arrival) Route(icao ICAOAirportCode) WaypointArray {
+	if ar.Waypoints.A != nil {
+		return *ar.Waypoints.A
+	} else if ar.Waypoints.B != nil {
+		return (*ar.Waypoints.B)[icao]
+	}
+	return nil
+}
+
+// AllRoutes returns the arrival's routes: its one route, or the route to
+// each of its airports in sorted airport order. It does not include the
+// runway transitions.
+func (ar *Arrival) AllRoutes() []WaypointArray {
+	if ar.Waypoints.A != nil {
+		return []WaypointArray{*ar.Waypoints.A}
+	} else if ar.Waypoints.B != nil {
+		return slices.Collect(util.SortedMapValues(*ar.Waypoints.B))
+	}
+	return nil
+}
+
+// FirstWaypoint returns the waypoint where the arrival's aircraft spawn. All
+// of the arrival's routes start with it.
+func (ar *Arrival) FirstWaypoint() (Waypoint, bool) {
+	for _, wps := range ar.AllRoutes() {
+		if len(wps) > 0 {
+			return wps[0], true
+		}
+	}
+	return Waypoint{}, false
+}
+
 // SpeedFloor returns the slowest indicated airspeed, in knots, that the
-// arrival's speed restriction and the speed restrictions at its waypoints all
-// allow, or 0 if none of them sets a floor.
-func (ar *Arrival) SpeedFloor() float32 {
-	return speedFloor(ar.SpeedRestriction, ar.Waypoints)
+// arrival's speed restriction and the speed restrictions on its route to icao
+// all allow, or 0 if none of them sets a floor.
+func (ar *Arrival) SpeedFloor(icao ICAOAirportCode) float32 {
+	return speedFloor(ar.SpeedRestriction, ar.Route(icao))
 }
 
 // AssignedAltitudeAt returns the altitude assigned to an arrival that spawns
@@ -183,17 +211,21 @@ func starAirports(db Database, star string, airports map[ICAOAirportCode]*Airpor
 // is no evidence; two is.
 const starRunMargin = 2
 
-// followedSTAR returns the STAR whose legs the arrival's waypoints fly the
-// most of in a row, how many that is, and how many of the STAR the arrival
-// names they fly. Two legs of the same fixes in a row matching the STAR's
-// order are enough to count as following it.
+// followedSTAR finds the STAR that a hand-written route flies, so that
+// Finalize can catch an arrival whose "star" is missing or names the wrong
+// STAR. Scenario authors often copy "star" from one arrival to the next, and
+// traffic matching uses "star" to give real-world flights to arrivals.
 //
-// The name comes back empty if the waypoints follow no STAR, or follow two of
-// them equally: this is a heuristic and the STARs into an airport share their
-// last fixes.
-func (ar *Arrival) followedSTAR(db Database) (best string, bestRun, namedRun int) {
+// It compares the route with each STAR at the arrival's airports and counts
+// the longest run of consecutive legs that the route and the STAR share. It
+// returns the STAR with the longest run, the length of that run, and the
+// longest run that the route shares with the STAR in "star". A STAR needs a
+// run of three legs, or two legs that cover half of the route, to count. The
+// result is "" if no STAR counts, or if two STARs tie: the STARs into an
+// airport often end on the same fixes.
+func (ar *Arrival) followedSTAR(db Database, route WaypointArray) (best string, bestRun, namedRun int) {
 	var fixes []string
-	for _, wp := range ar.Waypoints {
+	for _, wp := range route {
 		// Waypoints synthesized during deserialization are no part of a STAR.
 		if !strings.HasPrefix(wp.Fix, "_") {
 			fixes = append(fixes, wp.Fix)
@@ -327,12 +359,13 @@ func (ar *Arrival) joinableApproaches(ap *Airport, icao ICAOAirportCode) []*Appr
 // they're given appr: ExpectApproach splices the runway waypoints for the
 // approach's runway into the arrival's own, where the two meet.
 func (ar *Arrival) approachRoute(icao ICAOAirportCode, appr *Approach) WaypointArray {
+	route := ar.Route(icao)
 	rwywp, ok := ar.RunwayWaypoints[icao][appr.Runway]
-	if !ok || len(rwywp) == 0 || len(ar.Waypoints) == 0 {
-		return ar.Waypoints
+	if !ok || len(rwywp) == 0 || len(route) == 0 {
+		return route
 	}
-	wps := slices.Concat(ar.Waypoints[:len(ar.Waypoints)-1], rwywp)
-	wps[len(ar.Waypoints)-1] = rwywp[0].CarryOverActions(ar.Waypoints[len(ar.Waypoints)-1])
+	wps := slices.Concat(route[:len(route)-1], rwywp)
+	wps[len(route)-1] = rwywp[0].CarryOverActions(route[len(route)-1])
 	return wps
 }
 
@@ -373,12 +406,15 @@ func starRunwayWaypoints(star STAR, rwy string) (WaypointArray, bool) {
 	return nil, false
 }
 
-// takeSTARWaypoints fills in the arrival's route and the runway transitions
-// off the end of it from the FAA CIFP's record of its STAR at each of the
-// airports it serves. The waypoints come back as the CIFP has them: their
-// locations are resolved once "waypoint_actions" have been added, since an
-// action may name a fix of its own to locate.
+// takeSTARWaypoints sets the arrival's route to each of its airports, and the
+// runway transitions that follow it, from the arrival's STAR at that airport.
+// A STAR that serves several airports can have a different route at each of
+// them. Each route starts at spawnPoint. It logs an error for each airport
+// that has no such route. The waypoints have no locations yet: Finalize
+// locates them after it adds "waypoint_actions", because an action can name a
+// fix that also needs a location.
 func (ar *Arrival) takeSTARWaypoints(db Database, spawnPoint string, e *util.ErrorLogger) {
+	routes := make(map[ICAOAirportCode]WaypointArray)
 	for _, icao := range ar.Airports {
 		if !db.IsPublishedAirport(icao) {
 			e.ErrorString("airport %q not found in database", icao)
@@ -394,9 +430,12 @@ func (ar *Arrival) takeSTARWaypoints(db Database, spawnPoint string, e *util.Err
 
 		star.Check(db, e)
 
-		if len(ar.Waypoints) == 0 {
-			ar.Waypoints = starWaypointsFrom(star, spawnPoint, e)
+		wps := starWaypointsFrom(star, spawnPoint, e)
+		if len(wps) == 0 {
+			e.ErrorString("Couldn't find waypoint %s in any of the %s STAR's routes for %s", spawnPoint, ar.STAR, icao)
+			continue
 		}
+		routes[icao] = wps
 
 		for _, rwy := range db.AirportRunways(icao) {
 			wps, ok := starRunwayWaypoints(star, rwy.Id)
@@ -412,12 +451,15 @@ func (ar *Arrival) takeSTARWaypoints(db Database, spawnPoint string, e *util.Err
 			ar.RunwayWaypoints[icao][rwy.Id] = wps
 		}
 	}
+	if len(routes) > 0 {
+		ar.Waypoints = util.OneOf[WaypointArray, map[ICAOAirportCode]WaypointArray]{B: &routes}
+	}
 }
 
-// routes returns the arrival's own route along with the runway transitions
-// off the end of it, in a deterministic order.
-func (ar *Arrival) routes() []WaypointArray {
-	routes := []WaypointArray{ar.Waypoints}
+// RoutesAndRunwayTransitions returns the arrival's routes followed by its
+// runway transitions, in a deterministic order.
+func (ar *Arrival) RoutesAndRunwayTransitions() []WaypointArray {
+	routes := ar.AllRoutes()
 	for _, icao := range util.SortedMapKeys(ar.RunwayWaypoints) {
 		for _, rwy := range util.SortedMapKeys(ar.RunwayWaypoints[icao]) {
 			routes = append(routes, ar.RunwayWaypoints[icao][rwy])
@@ -449,10 +491,11 @@ func (ar *Arrival) addWaypointActions(spawnPoint string, spawnT float32, e *util
 		carries := func(wps WaypointArray) bool {
 			return wps.containsFix(fix) && (offset == 0 || wps.hasOffsetLeg(fix))
 		}
-		routes := ar.routes()
+		routes := ar.RoutesAndRunwayTransitions()
 		if !slices.ContainsFunc(routes, func(wps WaypointArray) bool { return wps.containsFix(fix) }) {
 			e.ErrorString(`"waypoint_actions" %q: %s is not in the route %s or in any of the STAR's `+
-				`runway transitions`, key, fix, ar.Waypoints.RouteString())
+				`runway transitions`, key, fix,
+				strings.Join(util.MapSlice(ar.AllRoutes(), WaypointArray.RouteString), " / "))
 			continue
 		}
 		if !slices.ContainsFunc(routes, carries) {
@@ -473,7 +516,7 @@ func (ar *Arrival) addWaypointActions(spawnPoint string, spawnT float32, e *util
 		}
 
 		reported := false
-		ar.eachRoute(e, func(wps WaypointArray) WaypointArray {
+		ar.eachRouteAndRunwayTransition(e, func(wps WaypointArray) WaypointArray {
 			if !carries(wps) {
 				return wps
 			}
@@ -492,33 +535,56 @@ func (ar *Arrival) addWaypointActions(spawnPoint string, spawnT float32, e *util
 	}
 }
 
-// resolveHoldingFix checks the arrival's "holding_fix" or, if it gives none,
-// sets it to the first fix past the spawn point. Either way, the aircraft
-// must reach the fix on its route before the route assigns a heading.
+// resolveHoldingFix checks the arrival's "holding_fix". If the arrival gives
+// none, it sets it to the first fix after the spawn point where center can
+// hold the aircraft on all of the arrival's routes. Center holds all of an
+// arrival's aircraft in one stack, so the fix must be on every route, and the
+// aircraft must reach it before the route assigns a heading.
 func (ar *Arrival) resolveHoldingFix(db Database, e *util.ErrorLogger) {
+	routes := ar.AllRoutes()
+	if len(routes) == 0 {
+		return
+	}
+
 	if ar.HoldingFix == "" {
-		for i := 1; i < len(ar.Waypoints) && !ar.Waypoints[i-1].AssignsHeading(); i++ {
-			if db.IsNavaidOrFix(ar.Waypoints[i].Fix) {
-				ar.HoldingFix = ar.Waypoints[i].Fix
+		first := routes[0]
+		for i := 1; i < len(first) && !first[i-1].AssignsHeading(); i++ {
+			fix := first[i].Fix
+			if db.IsNavaidOrFix(fix) &&
+				!slices.ContainsFunc(routes, func(wps WaypointArray) bool { return holdingFixProblem(wps, fix) != "" }) {
+				ar.HoldingFix = fix
 				return
 			}
 		}
 		return
 	}
 
-	i := slices.IndexFunc(ar.Waypoints, func(wp Waypoint) bool { return wp.Fix == ar.HoldingFix })
+	onRoutes := true
+	for wps := range ar.routesToValidate(e) {
+		if problem := holdingFixProblem(wps, ar.HoldingFix); problem != "" {
+			e.ErrorString(`"holding_fix" %q %s`, ar.HoldingFix, problem)
+			onRoutes = false
+		}
+	}
+	if onRoutes && !db.IsNavaidOrFix(ar.HoldingFix) {
+		e.ErrorString(`"holding_fix" %q isn't a published fix or navaid`, ar.HoldingFix)
+	}
+}
+
+// holdingFixProblem returns why center can't hold aircraft that fly the route
+// at fix, or "" if it can.
+func holdingFixProblem(route WaypointArray, fix string) string {
+	i := slices.IndexFunc(route, func(wp Waypoint) bool { return wp.Fix == fix })
 	switch {
 	case i == -1:
-		e.ErrorString(`"holding_fix" %q isn't on the arrival's route`, ar.HoldingFix)
+		return "isn't on the arrival's route"
 	case i == 0:
-		e.ErrorString(`"holding_fix" %q is where the arrival spawns`, ar.HoldingFix)
-	case !db.IsNavaidOrFix(ar.HoldingFix):
-		e.ErrorString(`"holding_fix" %q isn't a published fix or navaid`, ar.HoldingFix)
+		return "is where the arrival spawns"
 	default:
-		if j := slices.IndexFunc(ar.Waypoints[:i], Waypoint.AssignsHeading); j != -1 {
-			e.ErrorString(`"holding_fix" %q is after %s, where the route assigns a heading`,
-				ar.HoldingFix, ar.Waypoints[j].Fix)
+		if j := slices.IndexFunc(route[:i], Waypoint.AssignsHeading); j != -1 {
+			return fmt.Sprintf("is after %s, where the route assigns a heading", route[j].Fix)
 		}
+		return ""
 	}
 }
 
@@ -526,7 +592,7 @@ func (ar *Arrival) resolveHoldingFix(db Database, e *util.ErrorLogger) {
 // transitions says where the track goes, so that vice need not add a handoff
 // to a human of its own.
 func (ar *Arrival) handedOff() bool {
-	return slices.ContainsFunc(ar.routes(), func(wps WaypointArray) bool {
+	return slices.ContainsFunc(ar.RoutesAndRunwayTransitions(), func(wps WaypointArray) bool {
 		return wps.HasHumanHandoff() || len(wps.HandoffControllers()) > 0
 	})
 }
@@ -541,15 +607,20 @@ func (ar *Arrival) addAutomaticHandoff(spawnT float32) {
 	if ar.handedOff() {
 		return
 	}
+	ar.forEachRoute(nil, func(wps WaypointArray) WaypointArray { return addSpawnHandoff(wps, spawnT) })
+}
 
+// addSpawnHandoff adds a handoff to a human to the route, halfway from the
+// spawn point to the next fix, and returns the route.
+func addSpawnHandoff(wps WaypointArray, spawnT float32) WaypointArray {
 	handoff := WaypointActions{HumanHandoff: true}
-	next := ar.Waypoints.nextChartedFix(0)
+	next := wps.nextChartedFix(0)
 	// An arrival that joins the STAR at the end of a route, or on a DME arc--no
 	// point between whose fixes is on it--is handed off where it spawns.
-	if next == len(ar.Waypoints) || ar.Waypoints[0].Arc() != nil {
+	if next == len(wps) || wps[0].Arc() != nil {
 		// empty string -> to human
-		ar.Waypoints[0].MergeActions(handoff)
-		return
+		wps[0].MergeActions(handoff)
+		return wps
 	}
 
 	t := (1 + spawnT) / 2
@@ -558,26 +629,65 @@ func (ar *Arrival) addAutomaticHandoff(spawnT float32) {
 	// in any case: "spawn" 0.32 gives a midpoint of 0.65999997 where the key
 	// "@0.66" parses to 0.66.
 	const samePoint = 1e-5
-	if i := slices.IndexFunc(ar.Waypoints[1:next],
+	if i := slices.IndexFunc(wps[1:next],
 		func(wp Waypoint) bool { return math.Abs(wp.LegOffset()-t) < samePoint }); i != -1 {
 		// A "waypoint_actions" offset already puts a point there, which takes
 		// the handoff rather than the route carrying two waypoints in one
 		// place.
-		ar.Waypoints[1+i].MergeActions(handoff)
-		return
+		wps[1+i].MergeActions(handoff)
+		return wps
 	}
 
-	ar.Waypoints = ar.Waypoints.insertAlongLeg(0, t, Waypoint{
+	return wps.insertAlongLeg(0, t, Waypoint{
 		Fix:   "_handoff",
 		Extra: &WaypointExtra{ActionGroups: []WaypointActionGroup{{Actions: handoff}}},
 	})
 }
 
-// eachRoute replaces the arrival's own route and each of the STAR's runway
-// transitions with what f makes of it.
-func (ar *Arrival) eachRoute(e *util.ErrorLogger, f func(wps WaypointArray) WaypointArray) {
-	ar.Waypoints = f(ar.Waypoints)
+// eachRouteAndRunwayTransition replaces each of the arrival's routes and each
+// of the STAR's runway transitions with what f makes of it.
+func (ar *Arrival) eachRouteAndRunwayTransition(e *util.ErrorLogger, f func(wps WaypointArray) WaypointArray) {
+	ar.forEachRoute(e, f)
 	ar.eachRunwayTransition(e, f)
+}
+
+// forEachRoute replaces each of the arrival's routes with what f makes of it.
+// When each airport has its own route, errors that f logs to e name the
+// airport. forEachRoute stores the results in a new slice or map, not the
+// existing one, because a copy of the Arrival points to the same one.
+func (ar *Arrival) forEachRoute(e *util.ErrorLogger, f func(wps WaypointArray) WaypointArray) {
+	if ar.Waypoints.A != nil {
+		wps := f(*ar.Waypoints.A)
+		ar.Waypoints.A = &wps
+	} else if ar.Waypoints.B != nil {
+		routes := make(map[ICAOAirportCode]WaypointArray)
+		for icao, wps := range util.SortedMap(*ar.Waypoints.B) {
+			e.Push("Airport " + string(icao))
+			routes[icao] = f(wps)
+			e.Pop()
+		}
+		ar.Waypoints.B = &routes
+	}
+}
+
+// routesToValidate returns the arrival's routes for checks that log errors
+// to e. When each airport has its own route, the errors that a check logs
+// for a route name the airport.
+func (ar *Arrival) routesToValidate(e *util.ErrorLogger) iter.Seq[WaypointArray] {
+	return func(yield func(WaypointArray) bool) {
+		if ar.Waypoints.A != nil {
+			yield(*ar.Waypoints.A)
+		} else if ar.Waypoints.B != nil {
+			for icao, wps := range util.SortedMap(*ar.Waypoints.B) {
+				e.Push("Airport " + string(icao))
+				more := yield(wps)
+				e.Pop()
+				if !more {
+					return
+				}
+			}
+		}
+	}
 }
 
 // eachRunwayTransition replaces each of the STAR's runway transitions with
@@ -601,12 +711,16 @@ func (ar *Arrival) eachRunwayTransition(e *util.ErrorLogger, f func(wps Waypoint
 // and speed restrictions, and its name takes the prefix synthesized waypoints
 // have, since the aircraft no longer crosses the fix the CIFP charts.
 func (ar *Arrival) applySpawnOffset(t float32) {
-	next := ar.Waypoints.nextChartedFix(0)
-	if t == 0 || next == len(ar.Waypoints) {
+	if t == 0 {
 		return
 	}
-	ar.Waypoints[0].Location = math.Lerp2f(t, ar.Waypoints[0].Location, ar.Waypoints[next].Location)
-	ar.Waypoints[0].Fix = "_" + ar.Waypoints[0].Fix
+	ar.forEachRoute(nil, func(wps WaypointArray) WaypointArray {
+		if next := wps.nextChartedFix(0); next < len(wps) {
+			wps[0].Location = math.Lerp2f(t, wps[0].Location, wps[next].Location)
+			wps[0].Fix = "_" + wps[0].Fix
+		}
+		return wps
+	})
 }
 
 // sameRunwayTransitions reports whether the two sets of runway transitions
@@ -624,7 +738,8 @@ func sameRunwayTransitions(a, b map[ICAOAirportCode]map[string]WaypointArray,
 // "waypoint_actions" that give its own actions at the STAR's fixes.
 func (ar *Arrival) chartedSTARRoute(db Database, nmPerLongitude float32,
 	magneticVariation float32) (map[string]string, bool) {
-	if ar.STAR == "" || len(ar.Waypoints) == 0 {
+	first, ok := ar.FirstWaypoint()
+	if ar.STAR == "" || !ok {
 		return nil, false
 	}
 	// Without a handoff of its own, the arrival would pick up the one vice
@@ -635,25 +750,34 @@ func (ar *Arrival) chartedSTARRoute(db Database, nmPerLongitude float32,
 
 	var scratch util.ErrorLogger
 	charted := Arrival{STAR: ar.STAR, Airports: ar.Airports}
-	charted.takeSTARWaypoints(db, ar.Waypoints[0].Fix, &scratch)
-	if scratch.HaveErrors() || len(charted.Waypoints) == 0 {
+	charted.takeSTARWaypoints(db, first.Fix, &scratch)
+	if scratch.HaveErrors() || len(charted.AllRoutes()) == 0 {
 		return nil, false
 	}
 	locate := func(wps WaypointArray) WaypointArray {
 		return wps.InitializeLocations(db, nmPerLongitude, magneticVariation, false, &scratch)
 	}
-	charted.eachRoute(&scratch, locate)
+	charted.eachRouteAndRunwayTransition(&scratch, locate)
 	if scratch.HaveErrors() {
 		return nil, false
 	}
 
-	if !ar.Waypoints.sameCourse(charted.Waypoints) ||
+	// The route to each airport must be the same as the STAR's route to it.
+	sameRoutes := func(match func(WaypointArray, WaypointArray) bool) bool {
+		return !slices.ContainsFunc(ar.Airports, func(icao ICAOAirportCode) bool {
+			return !match(ar.Route(icao), charted.Route(icao))
+		})
+	}
+	if !sameRoutes(WaypointArray.sameCourse) ||
 		!sameRunwayTransitions(ar.RunwayWaypoints, charted.RunwayWaypoints, WaypointArray.sameCourse) {
 		return nil, false
 	}
 
 	actions := make(map[string]string)
-	ok := ar.Waypoints.addedActions(charted.Waypoints, actions)
+	ok = true
+	for _, icao := range ar.Airports {
+		ok = ok && ar.Route(icao).addedActions(charted.Route(icao), actions)
+	}
 	for _, icao := range util.SortedMapKeys(ar.RunwayWaypoints) {
 		for _, rwy := range util.SortedMapKeys(ar.RunwayWaypoints[icao]) {
 			ok = ok && ar.RunwayWaypoints[icao][rwy].addedActions(charted.RunwayWaypoints[icao][rwy], actions)
@@ -670,7 +794,7 @@ func (ar *Arrival) chartedSTARRoute(db Database, nmPerLongitude float32,
 	// No spawn point to give: addedActions derives its keys from waypoints the
 	// route flies over, so none of them carries an offset.
 	charted.addWaypointActions("", 0, &scratch)
-	if scratch.HaveErrors() || !ar.Waypoints.sameRoute(charted.Waypoints) ||
+	if scratch.HaveErrors() || !sameRoutes(WaypointArray.sameRoute) ||
 		!sameRunwayTransitions(ar.RunwayWaypoints, charted.RunwayWaypoints, WaypointArray.sameRoute) {
 		return nil, false
 	}
@@ -686,7 +810,8 @@ func (ar *Arrival) checkChartedSTARRoute(db Database, nmPerLongitude float32, ma
 		return
 	}
 
-	give := []string{fmt.Sprintf(`"spawn": %q`, ar.Waypoints[0].Fix)}
+	first, _ := ar.FirstWaypoint()
+	give := []string{fmt.Sprintf(`"spawn": %q`, first.Fix)}
 	if len(actions) > 0 {
 		encoded, _ := json.Marshal(actions)
 		give = append(give, fmt.Sprintf(`"waypoint_actions": %s`, encoded))
@@ -704,7 +829,8 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 	e *util.ErrorLogger) {
 	defer e.CheckDepth(e.CurrentDepth())
 
-	historicalManual := ar.HistoricalProcedure && len(ar.Waypoints) > 0
+	explicitRoute := len(ar.AllRoutes()) > 0
+	historicalManual := ar.HistoricalProcedure && explicitRoute
 
 	if ar.IsSTAR == nil {
 		ar.IsSTAR = new(true)
@@ -759,7 +885,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		}
 	}
 
-	if !historicalManual && ar.STAR != "" && len(ar.Waypoints) > 0 {
+	if !historicalManual && ar.STAR != "" && explicitRoute {
 		if !slices.ContainsFunc(ar.Airports, func(icao ICAOAirportCode) bool {
 			_, ok := db.AirportSTARs(icao)[ar.STAR]
 			return ok
@@ -769,7 +895,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		}
 	}
 
-	if len(ar.Waypoints) == 0 {
+	if !explicitRoute {
 		// STAR details are coming from the FAA CIFP; make sure
 		// everything is ok so we don't get into trouble when we
 		// spawn arrivals...
@@ -799,8 +925,8 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		}
 
 		ar.takeSTARWaypoints(db, spawnPoint, e)
-		if len(ar.Waypoints) == 0 {
-			e.ErrorString("Couldn't find waypoint %s in any of the STAR routes", spawnPoint)
+		if len(ar.AllRoutes()) == 0 {
+			// takeSTARWaypoints logged an error for each airport.
 			return
 		}
 
@@ -809,10 +935,13 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		ar.addWaypointActions(spawnPoint, spawnT, e)
 		ar.addAutomaticHandoff(spawnT)
 
-		ar.Waypoints = ar.Waypoints.InitializeLocations(db, nmPerLongitude, magneticVariation, false, e)
-		for i := range ar.Waypoints {
-			ar.Waypoints[i].SetOnSTAR(true)
-		}
+		ar.forEachRoute(e, func(wps WaypointArray) WaypointArray {
+			wps = wps.InitializeLocations(db, nmPerLongitude, magneticVariation, false, e)
+			for i := range wps {
+				wps[i].SetOnSTAR(true)
+			}
+			return wps
+		})
 		ar.eachRunwayTransition(e, func(wps WaypointArray) WaypointArray {
 			wps = wps.InitializeLocations(db, nmPerLongitude, magneticVariation, false, e)
 			for i := range wps {
@@ -829,7 +958,19 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 			e.ErrorString(`"waypoint_actions" applies only to a route taken from the CIFP; ` +
 				`put the actions in "waypoints"`)
 		}
-		if len(ar.Waypoints) < 2 {
+		if ar.Waypoints.B != nil {
+			for _, icao := range util.SortedMapKeys(*ar.Waypoints.B) {
+				if !slices.Contains(ar.Airports, icao) {
+					e.ErrorString(`"waypoints" gives a route into %q, which isn't one of the arrival's "airports"`, icao)
+				}
+			}
+			for _, icao := range ar.Airports {
+				if _, ok := (*ar.Waypoints.B)[icao]; !ok {
+					e.ErrorString(`"waypoints" gives no route into %q`, icao)
+				}
+			}
+		}
+		if slices.ContainsFunc(ar.AllRoutes(), func(wps WaypointArray) bool { return len(wps) < 2 }) {
 			e.ErrorString(
 				`must provide at least two "waypoints" for arrival ` +
 					`(even if "runway_waypoints" are provided)`,
@@ -841,21 +982,31 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 			return
 		}
 
-		ar.Waypoints = ar.Waypoints.InitializeLocations(db, nmPerLongitude, magneticVariation, false, e)
-		if len(ar.Waypoints) == 0 {
-			// Every waypoint named an airway; takeAirways has said why.
+		ar.forEachRoute(e, func(wps WaypointArray) WaypointArray {
+			wps = wps.InitializeLocations(db, nmPerLongitude, magneticVariation, false, e)
+
+			// Mark the waypoints that are on the STAR. An enroute arrival often
+			// starts at fixes before the STAR, so the marking starts at the
+			// first waypoint on a STAR that the arrival serves. If no waypoint
+			// is on one, mark them all: a historical scenario can name a STAR
+			// that the current CIFP no longer has.
+			start := slices.IndexFunc(wps, func(wp Waypoint) bool { return ar.onServedSTAR(db, wp.Fix) })
+			if start == -1 {
+				start = 0
+			}
+			for i := start; i < len(wps); i++ {
+				wps[i].SetOnSTAR(true)
+			}
+			return wps
+		})
+		routes := ar.AllRoutes()
+		if slices.ContainsFunc(routes, func(wps WaypointArray) bool { return len(wps) == 0 }) {
+			// InitializeLocations returns an empty route only if every
+			// waypoint names an airway. takeAirways logged an error for that.
 			return
 		}
-
-		// Enroute arrivals often start ahead of the STAR, at fixes that
-		// aren't on it. If none are, as when a historical scenario names a
-		// retired STAR, all of them are taken to be.
-		start := slices.IndexFunc(ar.Waypoints, func(wp Waypoint) bool { return ar.onServedSTAR(db, wp.Fix) })
-		if start == -1 {
-			start = 0
-		}
-		for i := start; i < len(ar.Waypoints); i++ {
-			ar.Waypoints[i].SetOnSTAR(true)
+		if slices.ContainsFunc(routes, func(wps WaypointArray) bool { return wps[0].Fix != routes[0][0].Fix }) {
+			e.ErrorString(`the routes in "waypoints" must all start at the same fix`)
 		}
 
 		for ap, rwywp := range ar.RunwayWaypoints {
@@ -876,7 +1027,8 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 
 				wp = wp.InitializeLocations(db, nmPerLongitude, magneticVariation, false, e)
 				if len(wp) == 0 {
-					// Every waypoint named an airway; takeAirways has said why.
+					// InitializeLocations returns an empty route only if every
+					// waypoint names an airway. takeAirways logged an error for that.
 					e.Pop()
 					continue
 				}
@@ -886,20 +1038,23 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 				}
 				wp.checkProcedureActions(e)
 
-				if wp[0].Fix != ar.Waypoints[len(ar.Waypoints)-1].Fix {
-					e.ErrorString(
-						`initial "runway_waypoints" fix must match ` +
-							`last "waypoints" fix`,
-					)
-				}
+				if route := ar.Route(ap); len(route) > 0 {
+					last := route[len(route)-1]
+					if wp[0].Fix != last.Fix {
+						e.ErrorString(
+							`initial "runway_waypoints" fix must match ` +
+								`last "waypoints" fix`,
+						)
+					}
 
-				// For the check, splice together the last common
-				// waypoint and the runway waypoints.  This will give
-				// us a repeated first fix, but this way we can check
-				// compliance with restrictions at that fix...
-				ewp := append([]Waypoint{ar.Waypoints[len(ar.Waypoints)-1]}, wp...)
-				approachAssigned := ar.ExpectApproach.A != nil || ar.ExpectApproach.B != nil
-				WaypointArray(ewp).CheckArrival(e, controlPositions, approachAssigned, checkScratchpad)
+					// For the check, splice together the last common
+					// waypoint and the runway waypoints.  This will give
+					// us a repeated first fix, but this way we can check
+					// compliance with restrictions at that fix...
+					ewp := append([]Waypoint{last}, wp...)
+					approachAssigned := ar.ExpectApproach.A != nil || ar.ExpectApproach.B != nil
+					WaypointArray(ewp).CheckArrival(e, controlPositions, approachAssigned, checkScratchpad)
+				}
 
 				e.Pop()
 			}
@@ -911,25 +1066,29 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		}
 	}
 
-	ar.Waypoints.checkProcedureActions(e)
+	for wps := range ar.routesToValidate(e) {
+		wps.checkProcedureActions(e)
+	}
 	ar.resolveHoldingFix(db, e)
 
 	// Which STAR the waypoints fly: one the arrival doesn't name it should,
 	// and one it does name should be the one they fly.
 	if !historicalManual && *ar.IsSTAR {
-		star, run, namedRun := ar.followedSTAR(db)
-		switch {
-		case ar.STAR == "" && star != "":
-			// An arrival that gives "star_feeds" takes traffic from several STARs
-			// and flies the stretch they share, so there is no one STAR to ask it
-			// to name.
-			if len(ar.STARFeeds) == 0 {
-				e.ErrorString(`the arrival's waypoints follow the %s STAR; give it in "star"`, star)
+		for wps := range ar.routesToValidate(e) {
+			star, run, namedRun := ar.followedSTAR(db, wps)
+			switch {
+			case ar.STAR == "" && star != "":
+				// An arrival that gives "star_feeds" takes traffic from several STARs
+				// and flies the stretch they share, so there is no one STAR to ask it
+				// to name.
+				if len(ar.STARFeeds) == 0 {
+					e.ErrorString(`the arrival's waypoints follow the %s STAR; give it in "star"`, star)
+				}
+			case ar.STAR != "" && star != "" && ProcedureBase(star) != ProcedureBase(ar.STAR) &&
+				run-namedRun >= starRunMargin:
+				e.ErrorString(`"star" is %s but the waypoints fly %d of the %s STAR's legs in a row and %d of %s's`,
+					ar.STAR, run, star, namedRun, ar.STAR)
 			}
-		case ar.STAR != "" && star != "" && ProcedureBase(star) != ProcedureBase(ar.STAR) &&
-			run-namedRun >= starRunMargin:
-			e.ErrorString(`"star" is %s but the waypoints fly %d of the %s STAR's legs in a row and %d of %s's`,
-				ar.STAR, run, star, namedRun, ar.STAR)
 		}
 	}
 	for _, star := range ar.STARFeeds {
@@ -943,15 +1102,19 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 	}
 
 	approachAssigned := ar.ExpectApproach.A != nil || ar.ExpectApproach.B != nil
-	ar.Waypoints.CheckArrival(e, controlPositions, approachAssigned, checkScratchpad)
+	for wps := range ar.routesToValidate(e) {
+		wps.CheckArrival(e, controlPositions, approachAssigned, checkScratchpad)
+	}
 
 	var airlines []routedAirline
-	for icao, als := range ar.Airlines {
+	for icao, als := range util.SortedMap(ar.Airlines) {
+		var into []routedAirline
 		for _, al := range als {
-			airlines = append(airlines, routedAirline{al.AirlineSpecifier, al.Airport, icao})
+			into = append(into, routedAirline{al.AirlineSpecifier, al.Airport, icao})
 		}
+		checkAirlineSpeeds(db, into, ar.SpeedFloor(icao), e)
+		airlines = append(airlines, into...)
 	}
-	checkAirlineSpeeds(db, airlines, ar.SpeedFloor(), e)
 	checkAirlineCeilings(db, airlines, ar.InitialAltitudes, e)
 
 	for _, arrivalAirport := range ar.Airports {
@@ -1016,10 +1179,12 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		// altitude restrictions.
 		for _, alt := range ar.InitialAltitudes {
 			a := float32(alt)
-			for _, wp := range ar.Waypoints {
-				if wp.AltitudeRestriction() != nil &&
-					wp.AltitudeRestriction().TargetAltitude(a) > a {
-					e.ErrorString(`"initial_altitude" %d is below altitude restriction at %q`, alt, wp.Fix)
+			for _, wps := range ar.AllRoutes() {
+				for _, wp := range wps {
+					if wp.AltitudeRestriction() != nil &&
+						wp.AltitudeRestriction().TargetAltitude(a) > a {
+						e.ErrorString(`"initial_altitude" %d is below altitude restriction at %q`, alt, wp.Fix)
+					}
 				}
 			}
 		}

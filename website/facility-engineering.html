@@ -5533,7 +5533,8 @@
                       user asks center to hold arrivals. It must be a fix or navaid on the arrival's route after its first
                       waypoint. The aircraft must reach it before the route assigns a heading. If it is not given,
                       center holds the aircraft at the first fix after the first waypoint. A handoff on the route before
-                      the holding fix waits until the aircraft leaves the hold.</td>
+                      the holding fix waits until the aircraft leaves the hold. For an arrival with a separate route to
+                      each airport, see <a href="#fe-arrival-airports">the rules for separate routes</a>.</td>
                   </tr>
                   <tr>
                     <td>"initial_altitude"</td>
@@ -5608,6 +5609,21 @@
                   </tr>
                 </tbody>
               </table>
+              <p id="fe-arrival-airports">An arrival can serve several airports, which "airports" lists. The
+                aircraft to each airport fly the route to that airport. The arrival can have one route for all of
+                its airports, or a separate route for each airport. Hand-written "waypoints" give separate routes as
+                an object (see <a href="#fe-arrival-manual-waypoints">below</a>). A route taken from the CIFP is
+                separate for each airport when the CIFP charts the STAR differently at each of them. These rules
+                apply when an arrival has separate routes:</p>
+              <ul>
+                <li>All of the routes start at the same fix, where the aircraft spawn.</li>
+                <li>The "holding_fix" must be on every route. If the arrival gives none, center holds the aircraft
+                  at the first fix after the spawn point that is on every route.</li>
+                <li>A handoff applies only to the routes that it is on. In hand-written "waypoints", put a "/ho" in
+                  each route. For routes taken from the CIFP, <i>vice</i> adds its automatic handoff to every route,
+                  and each entry in "waypoint_actions" applies to every route that passes its fix.</li>
+                <li>The "runway_waypoints" for an airport start at the last fix of the route to that airport.</li>
+              </ul>
               <p>There are two ways to specify a STAR's waypoints: automatically using data loaded from the
                 <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/cifp/">FAA CIFP</a> or
                 manually.  To use CIFP data, ensure that the STAR is available by running vice from the command-line
@@ -5703,8 +5719,12 @@
               <p>"waypoint_actions" may not be given together with "waypoints"; a route written out by hand carries its
                 actions in the route itself.</p>
               <p>The CIFP also says which airports each STAR serves: one that serves several of them is recorded once under
-                each, so <code>-routes</code> lists it for every one of them.  That is where an arrival that leaves out
-                "airports" takes them from, narrowed to the airports the scenario group has.</p>
+                each, so <code>-routes</code> lists it for each.</p>
+              <p>The CIFP can chart a STAR that serves several airports differently at each of them. For example,
+                the common route of the SHFTY6 ends at TIOFF for KAPF and at PONTY for KFMY. For KRSW, it ends at
+                LBELL, where the runway transitions start. <i>vice</i> then takes the route to each airport from the
+                CIFP's charting at that airport, so the arrival has <a href="#fe-arrival-airports">separate
+                routes</a>. The "spawn" fix must be on the STAR at each of the arrival's airports.</p>
               <p id="fe-arrival-manual-waypoints">Alternatively, the waypoints may be specified manually using
                 "waypoints" and "runway_waypoints". By default, if these specify the route of a charted STAR,
                 <i>vice</i> reports an error and gives a "spawn" and "waypoint_actions" to use instead.
@@ -5724,15 +5744,18 @@
                       <td>Object</td>
                       <td>(<i>Optional</i>) This specifies runway-specific waypoints for each airport, if there are any.
                         After an approach is assigned to an aircraft, the corresponding
-                        runway waypoints are added to its route. Note that the first waypoint in each entry in "runway_waypoints"
-                        must match the last waypoint in "waypoints". (See the example below.)</td>
+                        runway waypoints are added to its route. The first waypoint in each entry in "runway_waypoints"
+                        must match the last waypoint of the route to that airport in "waypoints". (See the example
+                        below.)</td>
                     </tr>
                     <tr>
                       <td>"waypoints"</td>
-                      <td>String</td>
-                      <td>The series of waypoints that aircraft should fly. New aircraft are spawned at the first waypoint. These waypoints
-                        should include a "/ho" directive at the point where the aircraft should be handed off from the virtual controller
-                        to the user.
+                      <td>String or Object</td>
+                      <td>The series of waypoints that aircraft fly. New aircraft spawn at the first waypoint. Put a
+                        "/ho" directive at the point where the virtual controller hands the aircraft off to the user.
+                        An object gives a separate route for each of the arrival's "airports": each member name is an
+                        airport, and its value is the route to that airport. Each airport must have a route. See
+                        <a href="#fe-arrival-airports">the rules for separate routes</a>.
                       </td>
                     </tr>
                   </tbody>
