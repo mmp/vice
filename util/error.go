@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"iter"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/mmp/vice/log"
@@ -16,7 +17,9 @@ import (
 // ErrorLogger is a small utility class used to log errors when validating
 // the parsed JSON scenarios. It tracks context about what is currently
 // being validated and accumulates multiple errors, making it possible to
-// log errors while still continuing validation.
+// log errors while still continuing validation. It keeps one copy of each
+// error, because a check that runs over several similar values can find the
+// same problem more than once.
 type ErrorLogger struct {
 	// Tracked via Push()/Pop() calls to remember what we're looking at if
 	// an error is found.
@@ -43,14 +46,21 @@ func (e *ErrorLogger) ErrorString(s string, args ...any) {
 	if e == nil {
 		return
 	}
-	e.errors = append(e.errors, strings.Join(e.hierarchy, " / ")+": "+fmt.Sprintf(s, args...))
+	e.add(strings.Join(e.hierarchy, " / ") + ": " + fmt.Sprintf(s, args...))
 }
 
 func (e *ErrorLogger) Error(err error) {
 	if e == nil {
 		return
 	}
-	e.errors = append(e.errors, strings.Join(e.hierarchy, " / ")+": "+err.Error())
+	e.add(strings.Join(e.hierarchy, " / ") + ": " + err.Error())
+}
+
+// add records the error unless e already has the same one.
+func (e *ErrorLogger) add(msg string) {
+	if !slices.Contains(e.errors, msg) {
+		e.errors = append(e.errors, msg)
+	}
 }
 
 func (e *ErrorLogger) HaveErrors() bool {
@@ -67,9 +77,9 @@ func (e *ErrorLogger) MergeFrom(other *ErrorLogger) {
 	prefix := strings.Join(e.hierarchy, " / ")
 	for _, msg := range other.errors {
 		if prefix == "" {
-			e.errors = append(e.errors, msg)
+			e.add(msg)
 		} else {
-			e.errors = append(e.errors, prefix+" / "+msg)
+			e.add(prefix + " / " + msg)
 		}
 	}
 }
