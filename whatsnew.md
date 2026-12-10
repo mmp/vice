@@ -1,10 +1,13 @@
+- Bug fix: skip flights with malformed callsigns with historical traffic
 - Flight model
+  - Fixed bugs with "direct (fix), descend/climb via..."
   - Fixed bug where the wrong route could be chosen with STARs that serve multiple airports
 - STARS
   - Fixed a few alignment bugs with datablock fields
   - Fixed rendering of target extent symbols in SINGLE radar mode
   - Entered flight plan is kept in preview area when creation fails (e.g., DUP NEW ID)
-  - Added taking control of interfacility tracks before their handoff
+  - Allow editing flight plans of tracks owned by another facility that will be handed off
+  - Allow editing flight plans of handoffs to external facilities after the handoff
+  - Slewing an interfacility track before handoff now takes control of it
 - ERAM
-  - Fixed a few bugs in drawing QU routes (Christopher Murphy)
-- Historical traffic skips flights with malformed callsigns
+  - Fixed multiple bugs in drawing QU routes (Christopher Murphy)
