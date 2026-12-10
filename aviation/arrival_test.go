@@ -1081,6 +1081,48 @@ func TestArrivalWaypointActions(t *testing.T) {
 		}
 	})
 
+	// KOTH's MIPP4 leaves BEUTY for SIDEY where KTST's goes on to APPLE.
+	twoAirports := func(t *testing.T) map[ICAOAirportCode]*Airport {
+		loc.testLocator["SIDEY"] = math.Point2LL{-75.5, 42.5}
+		testDB.Fixes["SIDEY"] = true
+		testDB.Airports["KOTH"] = testAirport{Id: "KOTH",
+			STARs: map[string]STAR{"MIPP4": {Common: route("MIPP LIZZI BEUTY SIDEY")}}}
+		t.Cleanup(func() { delete(testDB.Airports, "KOTH") })
+		return map[ICAOAirportCode]*Airport{"KTST": {}, "KOTH": {}}
+	}
+
+	t.Run("a handoff on one airport's route leaves the automatic one on the others", func(t *testing.T) {
+		airports := twoAirports(t)
+		var e util.ErrorLogger
+		arr := Arrival{STAR: "MIPP4", SpawnWaypoint: "MIPP", Airports: []ICAOAirportCode{"KOTH", "KTST"},
+			WaypointActions:   map[string]string{"APPLE": "ho"},
+			InitialController: "1T", InitialAltitudes: []int{10000}, InitialSpeed: MakeIAS(250)}
+		arr.Finalize(loc, 45, 0, airports, controlPositions, func(string) bool { return true }, &e)
+		if e.HaveErrors() {
+			t.Fatalf("unexpected errors: %s", e.String())
+		}
+
+		for icao, want := range map[ICAOAirportCode]string{
+			"KTST": "MIPP/star LIZZI/star BEUTY/star APPLE/ho/star PROUD/star",
+			"KOTH": "MIPP/star _handoff/ho/star LIZZI/star BEUTY/star SIDEY/star",
+		} {
+			if got := arr.Route(icao).Encode(); got != want {
+				t.Errorf("%s: route = %q, want %q", icao, got, want)
+			}
+		}
+	})
+
+	t.Run("a spawn offset on legs that differ between airports", func(t *testing.T) {
+		airports := twoAirports(t)
+		var e util.ErrorLogger
+		arr := Arrival{STAR: "MIPP4", SpawnWaypoint: "BEUTY@0.5", Airports: []ICAOAirportCode{"KOTH", "KTST"},
+			InitialController: "1T", InitialAltitudes: []int{10000}, InitialSpeed: MakeIAS(250)}
+		arr.Finalize(loc, 45, 0, airports, controlPositions, func(string) bool { return true }, &e)
+		if want := "the routes leave BEUTY on different legs (KOTH to SIDEY, KTST to APPLE)"; !strings.Contains(e.String(), want) {
+			t.Errorf("expected an error containing %q; got: %s", want, e.String())
+		}
+	})
+
 	// No point between the fixes of a DME arc is on it, so there is nowhere
 	// along the first leg to put the handoff; it is made where the arrival
 	// spawns instead.

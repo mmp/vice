@@ -588,13 +588,18 @@ func holdingFixProblem(route WaypointArray, fix string) string {
 	}
 }
 
-// handedOff reports whether the arrival's route or one of its runway
+// handedOff reports whether the route to icao or one of icao's runway
 // transitions says where the track goes, so that vice need not add a handoff
 // to a human of its own.
-func (ar *Arrival) handedOff() bool {
-	return slices.ContainsFunc(ar.RoutesAndRunwayTransitions(), func(wps WaypointArray) bool {
-		return wps.HasHumanHandoff() || len(wps.HandoffControllers()) > 0
-	})
+func (ar *Arrival) handedOff(icao ICAOAirportCode) bool {
+	routes := append([]WaypointArray{ar.Route(icao)}, slices.Collect(maps.Values(ar.RunwayWaypoints[icao]))...)
+	return slices.ContainsFunc(routes, hasHandoff)
+}
+
+// hasHandoff reports whether the route hands the track off, to a human or to
+// a virtual controller.
+func hasHandoff(wps WaypointArray) bool {
+	return wps.HasHumanHandoff() || len(wps.HandoffControllers()) > 0
 }
 
 // addAutomaticHandoff hands the aircraft to a human halfway from where it
@@ -603,11 +608,28 @@ func (ar *Arrival) handedOff() bool {
 // between virtual controllers. The halfway point is measured along the charted
 // leg like any other offset, so it accounts for the "spawn" offset that
 // applySpawnOffset applies later.
+//
+// When each airport has its own route, a handoff in "waypoint_actions" can be
+// on the route to one airport but not another. Each airport's route then gets
+// the automatic handoff unless that route or one of that airport's runway
+// transitions has a handoff. When one route serves every airport, it gets the
+// automatic handoff unless it or any of the runway transitions has a handoff.
 func (ar *Arrival) addAutomaticHandoff(spawnT float32) {
-	if ar.handedOff() {
-		return
+	if ar.Waypoints.A != nil {
+		if !slices.ContainsFunc(ar.RoutesAndRunwayTransitions(), hasHandoff) {
+			wps := addSpawnHandoff(*ar.Waypoints.A, spawnT)
+			ar.Waypoints.A = &wps
+		}
+	} else if ar.Waypoints.B != nil {
+		routes := make(map[ICAOAirportCode]WaypointArray)
+		for icao, wps := range util.SortedMap(*ar.Waypoints.B) {
+			if !ar.handedOff(icao) {
+				wps = addSpawnHandoff(wps, spawnT)
+			}
+			routes[icao] = wps
+		}
+		ar.Waypoints.B = &routes
 	}
-	ar.forEachRoute(nil, func(wps WaypointArray) WaypointArray { return addSpawnHandoff(wps, spawnT) })
 }
 
 // addSpawnHandoff adds a handoff to a human to the route, halfway from the
@@ -705,6 +727,30 @@ func (ar *Arrival) eachRunwayTransition(e *util.ErrorLogger, f func(wps Waypoint
 	}
 }
 
+// checkSpawnLeg logs an error if a "spawn" offset puts the aircraft on legs
+// that differ between the arrival's airports. The offset moves the aircraft
+// along the leg from the spawn fix to the next fix, so if the routes to the
+// airports continue to different fixes, the aircraft would spawn at a
+// different point for each airport. All of an arrival's routes must start at
+// the same point. A route that ends at the spawn fix has no leg to compare;
+// starWaypointsFrom logged an error for it.
+func (ar *Arrival) checkSpawnLeg(spawnPoint string, e *util.ErrorLogger) {
+	var legs []string
+	next := make(map[string]bool)
+	for _, icao := range ar.Airports {
+		wps := ar.Route(icao)
+		if i := wps.nextChartedFix(0); i < len(wps) {
+			legs = append(legs, string(icao)+" to "+wps[i].Fix)
+			next[wps[i].Fix] = true
+		}
+	}
+	if len(next) > 1 {
+		e.ErrorString(`"spawn" %q: the routes leave %s on different legs (%s), so the aircraft would spawn at a `+
+			`different point for each airport. Spawn the arrival at a fix before the routes divide, or give `+
+			`each airport its own arrival.`, ar.SpawnWaypoint, spawnPoint, strings.Join(legs, ", "))
+	}
+}
+
 // applySpawnOffset moves the arrival's first waypoint the given fraction of
 // the way along the leg after it, where "spawn" says the aircraft appears. The
 // waypoint is moved rather than replaced so that it keeps the fix's altitude
@@ -742,9 +788,10 @@ func (ar *Arrival) chartedSTARRoute(db Database, nmPerLongitude float32,
 	if ar.STAR == "" || !ok {
 		return nil, false
 	}
-	// Without a handoff of its own, the arrival would pick up the one vice
-	// adds partway along the first leg of a route taken from the CIFP.
-	if !ar.handedOff() {
+	// Without a handoff of its own on the route to each airport, the arrival
+	// would pick up the one vice adds partway along the first leg of a route
+	// taken from the CIFP.
+	if slices.ContainsFunc(ar.Airports, func(icao ICAOAirportCode) bool { return !ar.handedOff(icao) }) {
 		return nil, false
 	}
 
@@ -928,6 +975,9 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		if len(ar.AllRoutes()) == 0 {
 			// takeSTARWaypoints logged an error for each airport.
 			return
+		}
+		if spawnT > 0 {
+			ar.checkSpawnLeg(spawnPoint, e)
 		}
 
 		// Before the handoff, so that one given at an offset counts as the
