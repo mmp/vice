@@ -4011,8 +4011,11 @@
                 </ul>
                 <p>A TRACON scenario finds its center automatically and loads the coordination adapted
                   for its computer id, so nothing needs to be repeated in the TRACON config. If the
-                  center has no entry for that computer id, none of this runs and initial ownership
-                  falls back to the scenario's inbound flow and departure assignments as before.</p>
+                  center has no entry for that computer id, vice does not choose coordination fixes.
+                  The fix-pair steps still run when the TRACON config has a
+                  "fix_pair_configuration". A departure then uses the fix of its scenario exit as
+                  its exit fix. An arrival or overflight has no entry fix, so only rows with
+                  <code>*</code> as the entry fix match it.</p>
                 <p>When an aircraft is created, the following happens in order:</p>
                 <ol>
                   <li>A trajectory is built from the filed route and a vertical profile, capped by any
@@ -4033,7 +4036,10 @@
                   owner.</p>
                 <p>Because this decides initial ownership, it takes precedence over the inbound flow and
                   departure assignments in the scenario's
-                  <a href="#fe-config-common">configuration</a> wherever a fix pair matches.</p>
+                  <a href="#fe-config-common">configuration</a> wherever a fix pair matches. One
+                  exception applies. If a virtual controller releases a departure automatically,
+                  that controller keeps the track, and the fix-pair position becomes the position
+                  that it hands the track to.</p>
               </section><!--//section-->
               <section class="docs-section" id="fe-video-maps">
                 <h2 class="section-heading">Video Maps</h2>
