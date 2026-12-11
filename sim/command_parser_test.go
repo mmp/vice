@@ -1156,7 +1156,7 @@ func TestRunOneControlCommandExpectRunwayReplacesApproach(t *testing.T) {
 		ADSBCallsign:        callsign,
 		ControllerFrequency: "1A",
 		ArrivalAirport:      "KSJC",
-		STARRunwayWaypoints: map[string]av.WaypointArray{
+		STARRunwayWaypoints: map[av.RunwayID]av.WaypointArray{
 			"30L": {{Fix: "BRINY"}, {Fix: "LUYOS"}},
 			"12R": {{Fix: "BRINY"}, {Fix: "ZORSA"}},
 		},
@@ -1202,7 +1202,7 @@ func TestRunOneControlCommandExpectRunway(t *testing.T) {
 		ADSBCallsign:        callsign,
 		ControllerFrequency: "1A",
 		ArrivalAirport:      "KSJC",
-		STARRunwayWaypoints: map[string]av.WaypointArray{
+		STARRunwayWaypoints: map[av.RunwayID]av.WaypointArray{
 			"30L": {{Fix: "BRINY"}, {Fix: "LUYOS"}},
 			"12R": {{Fix: "BRINY"}, {Fix: "ZORSA"}},
 		},

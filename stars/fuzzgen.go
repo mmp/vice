@@ -1045,7 +1045,7 @@ func getValidRunway(r *rand.Rand, ctx *GeneratorContext) string {
 	if !ok || len(ap.Runways) == 0 {
 		return ""
 	}
-	return ap.Runways[r.Intn(len(ap.Runways))].Id
+	return string(ap.Runways[r.Intn(len(ap.Runways))].Id)
 }
 
 func getValidApproach(r *rand.Rand, ctx *GeneratorContext) string {

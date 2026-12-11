@@ -37,7 +37,7 @@ func (Lookups) Locate(s string) (math.Point2LL, bool) {
 	} else if p, err := math.ParseLatLong([]byte(s)); err == nil {
 		return p, true
 	} else if ident, rwy, found := strings.Cut(s, "-"); found && len(ident) >= 3 {
-		if r, ok := av.LookupRunway(Lookups{}, av.ICAOAirportCode(ident), rwy); ok {
+		if r, ok := av.LookupRunway(Lookups{}, av.ICAOAirportCode(ident), av.RunwayID(rwy)); ok {
 			return r.Threshold, true
 		}
 	}

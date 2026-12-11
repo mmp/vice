@@ -174,11 +174,11 @@ func (in *inspector) drawRoutes(a *app, transforms scope.Transformations, cb *re
 						td, arrStyle, ld, pd, ldr, arrColor)
 					if len(wp) > 1 {
 						pmid := math.Mid2LL(wp[0].Location, wp[1].Location)
-						td.AddTextCentered(rwy, transforms.WindowFromLatLongP(pmid), arrStyle)
+						td.AddTextCentered(string(rwy), transforms.WindowFromLatLongP(pmid), arrStyle)
 					} else if h, ok := wp[0].HeadingAction(); ok {
 						ang := math.Radians(math.MagneticToTrue(math.MagneticHeading(h.Heading), magvar))
 						pend := math.Add2f(math.LL2NM(wp[0].Location, nm), math.SinCos(ang))
-						td.AddTextCentered(rwy, transforms.WindowFromLatLongP(math.NM2LL(pend, nm)), arrStyle)
+						td.AddTextCentered(string(rwy), transforms.WindowFromLatLongP(math.NM2LL(pend, nm)), arrStyle)
 					}
 				}
 			}

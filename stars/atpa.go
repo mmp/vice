@@ -58,7 +58,7 @@ func (sp *Scope) updateInTrailDistance(ctx *scope.Context) {
 	for icao, apVolState := range ss.ATPAVolumeState {
 		ids := util.SortedMapKeys(apVolState)
 		slices.SortStableFunc(ids, func(a, b string) int {
-			isRunway := func(id string) int { return util.Select(ss.Airports[icao].ATPAVolumes[id].Runway == id, 1, 0) }
+			isRunway := func(id string) int { return util.Select(string(ss.Airports[icao].ATPAVolumes[id].Runway) == id, 1, 0) }
 			return isRunway(a) - isRunway(b)
 		})
 		for _, id := range ids {

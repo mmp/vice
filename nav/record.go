@@ -55,8 +55,8 @@ type Lookups interface {
 	Airways(name string) ([]av.Airway, bool)
 	// Holds returns the holds published at a fix.
 	Holds(fix string) ([]av.Hold, bool)
-	Runway(airport av.ICAOAirportCode, runway string) (av.Runway, bool)
-	OppositeRunway(airport av.ICAOAirportCode, runway string) (av.Runway, bool)
+	Runway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool)
+	OppositeRunway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool)
 }
 
 // LookupResult is how a recorded answer from the Lookups is encoded: what
@@ -154,11 +154,11 @@ func (databaseLookups) Holds(fix string) ([]av.Hold, bool) {
 	return h, ok
 }
 
-func (databaseLookups) Runway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
+func (databaseLookups) Runway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool) {
 	return av.LookupRunway(db.Lookups{}, airport, runway)
 }
 
-func (databaseLookups) OppositeRunway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
+func (databaseLookups) OppositeRunway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool) {
 	return av.LookupOppositeRunway(db.Lookups{}, airport, runway)
 }
 
@@ -198,14 +198,14 @@ func (r recordedLookups) Holds(fix string) ([]av.Hold, bool) {
 	return h, ok
 }
 
-func (r recordedLookups) Runway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
+func (r recordedLookups) Runway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool) {
 	rwy, ok := r.l.Runway(airport, runway)
-	r.rec.Lookup("runway", string(airport)+"/"+runway, LookupResult[av.Runway]{rwy, ok})
+	r.rec.Lookup("runway", string(airport)+"/"+string(runway), LookupResult[av.Runway]{rwy, ok})
 	return rwy, ok
 }
 
-func (r recordedLookups) OppositeRunway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
+func (r recordedLookups) OppositeRunway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool) {
 	rwy, ok := r.l.OppositeRunway(airport, runway)
-	r.rec.Lookup("opposite_runway", string(airport)+"/"+runway, LookupResult[av.Runway]{rwy, ok})
+	r.rec.Lookup("opposite_runway", string(airport)+"/"+string(runway), LookupResult[av.Runway]{rwy, ok})
 	return rwy, ok
 }

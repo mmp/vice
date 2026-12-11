@@ -377,7 +377,7 @@ func fixPairLevel(fp *FlightPlan) int {
 func (s *Sim) activeRunways() []string {
 	var rwys []string
 	add := func(airport av.ICAOAirportCode, rwy av.RunwayID) {
-		if id := string(airport) + "/" + rwy.Base(); !slices.Contains(rwys, id) {
+		if id := string(airport) + "/" + string(rwy.Base()); !slices.Contains(rwys, id) {
 			rwys = append(rwys, id)
 		}
 	}

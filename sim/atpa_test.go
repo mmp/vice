@@ -14,7 +14,7 @@ import (
 func TestATPAReducedSeparationIsPerRunway(t *testing.T) {
 	s := NewTestSim(testLogger())
 	s.State.Airports["KTST"] = &av.Airport{
-		ATPARunways: map[string]*av.ATPARunway{"35": {ReducedSeparation: true}, "17": {}},
+		ATPARunways: map[av.RunwayID]*av.ATPARunway{"35": {ReducedSeparation: true}, "17": {}},
 		ATPAVolumes: map[string]*av.ATPAVolume{
 			"35":  {Id: "35", Runway: "35"},
 			"L35": {Id: "L35", Runway: "35"},

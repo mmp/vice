@@ -537,7 +537,7 @@ func (d StaticDatabase) ScrapedRoutesBetween(from, to av.ICAOAirportCode) []av.S
 ///////////////////////////////////////////////////////////////////////////
 
 func (ap Airport) ValidRunways() string {
-	return strings.Join(util.MapSlice(ap.Runways, func(r av.Runway) string { return r.Id }), ", ")
+	return strings.Join(util.MapSlice(ap.Runways, func(r av.Runway) string { return string(r.Id) }), ", ")
 }
 
 // LongestRunwayFeet returns the full length of the airport's longest runway,
@@ -546,7 +546,7 @@ func (ap Airport) ValidRunways() string {
 func (ap Airport) LongestRunwayFeet() float32 {
 	var longest float32
 	for _, r := range ap.Runways {
-		opp := av.OppositeRunwayId(r.Id)
+		opp := r.Id.Opposite()
 		if i := slices.IndexFunc(ap.Runways, func(o av.Runway) bool { return o.Id == opp }); i != -1 {
 			longest = max(longest, math.NMDistance2LL(r.Start, ap.Runways[i].Start))
 		}

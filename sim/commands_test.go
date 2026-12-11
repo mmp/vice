@@ -86,9 +86,9 @@ func TestSTARRunwayTransition(t *testing.T) {
 	s, callsign := newCommandTestSim(t)
 	ac := s.Aircraft[callsign]
 	wps := av.WaypointArray{{Fix: "ROSLY"}}
-	ac.STARRunwayWaypoints = map[string]av.WaypointArray{"22L": wps, "22R": wps, "4R": wps}
+	ac.STARRunwayWaypoints = map[av.RunwayID]av.WaypointArray{"22L": wps, "22R": wps, "4R": wps}
 
-	pick := func(runway, landing string) string {
+	pick := func(runway av.RunwayID, landing string) av.RunwayID {
 		tr, unable := s.starRunwayTransition(ac, runway, landing)
 		if unable != nil {
 			return "unable"

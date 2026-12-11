@@ -459,7 +459,7 @@ func TestDepartureRouteAlongSID(t *testing.T) {
 				// An MSP WLSTN7-style SID whose fixes are all in its runway
 				// transitions.
 				"CCCCC3": {
-					RunwayTransitions:  map[string]WaypointArray{"9": wps("KXXX-27", "SNINE", "DWIYT", "WLSTN")},
+					RunwayTransitions:  map[RunwayID]WaypointArray{"9": wps("KXXX-27", "SNINE", "DWIYT", "WLSTN")},
 					EnrouteTransitions: map[string]WaypointArray{"GRB": wps("WLSTN", "GRB")},
 				},
 			}},
@@ -550,7 +550,7 @@ func TestChartedSIDRoute(t *testing.T) {
 	// BUTRZ4 leaves runway 9 on a charted heading; GNNRR2 has no runway
 	// transition, so a route flying it needs a tower heading of its own.
 	butrz4 := SID{
-		RunwayTransitions: map[string]WaypointArray{"9": route("KXXX-27/h011/@a820+")},
+		RunwayTransitions: map[RunwayID]WaypointArray{"9": route("KXXX-27/h011/@a820+")},
 		Common:            route("BUTRZ/a3000+"),
 		EnrouteTransitions: map[string]WaypointArray{
 			"CLTCH": route("BUTRZ/a3000+ CLTCH"), "KERRK": route("BUTRZ/a3000+ KERRK")},
@@ -712,7 +712,7 @@ func TestSIDOffsetActions(t *testing.T) {
 		return wps
 	}
 	butrz4 := SID{
-		RunwayTransitions:  map[string]WaypointArray{"9": route("KXXX-27/h011/@a820+")},
+		RunwayTransitions:  map[RunwayID]WaypointArray{"9": route("KXXX-27/h011/@a820+")},
 		Common:             route("BUTRZ/a3000+"),
 		EnrouteTransitions: map[string]WaypointArray{"CLTCH": route("BUTRZ/a3000+ CLTCH")},
 	}

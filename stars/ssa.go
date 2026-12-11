@@ -292,7 +292,7 @@ func (sp *Scope) drawSSAList(ctx *scope.Context, pw [2]float32, listStyle render
 					}
 				}
 				if rwyOn && ctx.Client.State.IsReducedSeparationEnabled(r.Airport, rwy) {
-					twoFive = append(twoFive, rwy)
+					twoFive = append(twoFive, string(rwy))
 				}
 			}
 		}

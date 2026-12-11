@@ -249,7 +249,7 @@ const maxRunwayHeadingDistance = 3
 // FlyRunwayHeading has the aircraft fly its runway's heading: that of the
 // approach it went around from or was cleared for, which it leaves, or else
 // of the runway it departed and is still near, if departed is not empty.
-func (nav *Nav) FlyRunwayHeading(airport av.ICAOAirportCode, departed string, simTime Time,
+func (nav *Nav) FlyRunwayHeading(airport av.ICAOAirportCode, departed av.RunwayID, simTime Time,
 	delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("FlyRunwayHeading", airport, departed, simTime, delayReduction)()
 	fs := &nav.FlightState

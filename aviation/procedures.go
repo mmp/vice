@@ -27,7 +27,7 @@ type STAR struct {
 	Common WaypointArray
 	// RunwayWaypoints is keyed by runway, each starting where the common
 	// route ends.
-	RunwayWaypoints map[string]WaypointArray
+	RunwayWaypoints map[RunwayID]WaypointArray
 }
 
 // ProcedureBase strips a SID or STAR's revision number: CUUDA3 and CUUDA4 are
@@ -327,7 +327,7 @@ func (s STAR) Check(db Database, e *util.ErrorLogger) {
 func MakeSTAR() *STAR {
 	return &STAR{
 		Transitions:     make(map[string]WaypointArray),
-		RunwayWaypoints: make(map[string]WaypointArray),
+		RunwayWaypoints: make(map[RunwayID]WaypointArray),
 	}
 }
 
@@ -354,7 +354,7 @@ func (s STAR) Routes(name string) []CIFPRoute {
 		routes = append(routes, CIFPRoute{Name: name, Route: s.Common.Encode(), Waypoints: s.Common})
 	}
 	for rwy, wps := range util.SortedMap(s.RunwayWaypoints) {
-		routes = append(routes, CIFPRoute{Name: name + ".RWY" + rwy, Route: wps.Encode(), Waypoints: wps})
+		routes = append(routes, CIFPRoute{Name: name + ".RWY" + string(rwy), Route: wps.Encode(), Waypoints: wps})
 	}
 	return routes
 }
@@ -374,7 +374,7 @@ type SID struct {
 	// a leg flown from the runway--a heading to an altitude, say--begins at
 	// the runway's departure end, named as the opposite runway's threshold:
 	// KJFK-13R for a departure off 31L.
-	RunwayTransitions map[string]WaypointArray
+	RunwayTransitions map[RunwayID]WaypointArray
 	// Common is the route every runway and enroute transition shares.
 	Common WaypointArray
 	// EnrouteTransitions is keyed by transition name, each with the common
@@ -385,7 +385,7 @@ type SID struct {
 // MakeSID returns an empty SID with its maps allocated.
 func MakeSID() *SID {
 	return &SID{
-		RunwayTransitions:  make(map[string]WaypointArray),
+		RunwayTransitions:  make(map[RunwayID]WaypointArray),
 		EnrouteTransitions: make(map[string]WaypointArray),
 	}
 }
@@ -397,7 +397,7 @@ func MakeSID() *SID {
 // none leading to the exit it follows the common route to its end. An empty
 // runway gives the SID from its common route on, for a departure that is
 // vectored to it.
-func (s SID) Waypoints(runway, transition, exit string) (WaypointArray, error) {
+func (s SID) Waypoints(runway RunwayID, transition, exit string) (WaypointArray, error) {
 	var wps WaypointArray
 	if runway != "" {
 		var ok bool
@@ -406,7 +406,7 @@ func (s SID) Waypoints(runway, transition, exit string) (WaypointArray, error) {
 				return nil, fmt.Errorf("no runway transitions in the CIFP")
 			}
 			return nil, fmt.Errorf("no runway transition for runway %s. Options: %s", runway,
-				strings.Join(util.SortedMapKeys(s.RunwayTransitions), ", "))
+				strings.Join(util.MapSlice(util.SortedMapKeys(s.RunwayTransitions), func(r RunwayID) string { return string(r) }), ", "))
 		}
 	}
 
@@ -466,7 +466,7 @@ func SpliceSIDTransition(base, tr WaypointArray) WaypointArray {
 func (s SID) Routes(name string) []CIFPRoute {
 	var routes []CIFPRoute
 	for rwy, wps := range util.SortedMap(s.RunwayTransitions) {
-		routes = append(routes, CIFPRoute{Name: name + ".RWY" + rwy, Route: wps.Encode(), Waypoints: wps})
+		routes = append(routes, CIFPRoute{Name: name + ".RWY" + string(rwy), Route: wps.Encode(), Waypoints: wps})
 	}
 	if len(s.Common) > 0 {
 		routes = append(routes, CIFPRoute{Name: name, Route: s.Common.Encode(), Waypoints: s.Common})

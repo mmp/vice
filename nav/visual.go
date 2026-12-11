@@ -78,7 +78,7 @@ func (nav *Nav) visualProfileAltitude(dist float32) float32 {
 // component is chosen by priority: VisualApproach if any are charted for the
 // runway, else VOR, else NDB, else RNAV, else ChartedVisual. Returns an empty slice
 // when no approaches at all are defined for the runway base.
-func selectVisualReferences(airport *av.Airport, runway string) []*av.Approach {
+func selectVisualReferences(airport *av.Airport, runway av.RunwayID) []*av.Approach {
 	runwayBase := av.RunwayID(runway).Base()
 	matches := func(match func(av.ApproachType) bool) []*av.Approach {
 		var out []*av.Approach
@@ -102,7 +102,7 @@ func selectVisualReferences(airport *av.Airport, runway string) []*av.Approach {
 
 // instrumentApproachesTo returns the instrument approaches to the runway at
 // the airport.
-func instrumentApproachesTo(airport *av.Airport, runway string) []*av.Approach {
+func instrumentApproachesTo(airport *av.Airport, runway av.RunwayID) []*av.Approach {
 	runwayBase := av.RunwayID(runway).Base()
 	var out []*av.Approach
 	for ap := range util.SortedMapValues(airport.Approaches) {
@@ -116,9 +116,9 @@ func instrumentApproachesTo(airport *av.Airport, runway string) []*av.Approach {
 // visualATPAVolumeId returns the ATPA volume a visual approach to the runway
 // flies in: the runway's own, or failing that the one of the first reference
 // approach the visual is built from.
-func visualATPAVolumeId(airport *av.Airport, runway string, references []*av.Approach) string {
-	if _, ok := airport.ATPAVolumes[runway]; ok {
-		return runway
+func visualATPAVolumeId(airport *av.Airport, runway av.RunwayID, references []*av.Approach) string {
+	if _, ok := airport.ATPAVolumes[string(runway)]; ok {
+		return string(runway)
 	}
 	for _, ref := range references {
 		if ref.ATPAVolumeId != "" {
@@ -256,7 +256,7 @@ func (nav *Nav) flyVisualRoute(wps []av.Waypoint) {
 // appended by nav.Waypoints). Returns nil when the geometry is infeasible:
 // the leader is more than 90° off the follower's heading, or already inside
 // 0.5 nm of its own threshold.
-func (nav *Nav) visualApproachRouteFollowingTraffic(runway string, trafficPosition math.Point2LL,
+func (nav *Nav) visualApproachRouteFollowingTraffic(runway av.RunwayID, trafficPosition math.Point2LL,
 	trafficRoute av.WaypointArray) []av.Waypoint {
 	if len(trafficRoute) == 0 {
 		return nil
@@ -281,7 +281,7 @@ func (nav *Nav) visualApproachRouteFollowingTraffic(runway string, trafficPositi
 	}
 
 	join := av.Waypoint{
-		Fix:      "_" + runway + "_FOLLOW_TRAFFIC",
+		Fix:      "_" + string(runway) + "_FOLLOW_TRAFFIC",
 		Location: trafficPosition,
 	}
 	join.SetOnApproach(true)
@@ -374,7 +374,7 @@ func (nav *Nav) visualRouteAt(course InterceptCourse, p math.Point2LL) []av.Wayp
 		out := math.Scale2f(math.HeadingVector(ap.FinalApproachCourse(nmPerLong, magVar)), -1)
 		thr := math.LL2NM(ap.Threshold, nmPerLong)
 		behind := math.Dot(math.Sub2f(math.LL2NM(p, nmPerLong), thr), out) + 1
-		start := av.Waypoint{Fix: "_" + ap.Runway + "_EXTENDED", Location: math.NM2LL(math.Add2f(thr, math.Scale2f(out, behind)), nmPerLong)}
+		start := av.Waypoint{Fix: "_" + string(ap.Runway) + "_EXTENDED", Location: math.NM2LL(math.Add2f(thr, math.Scale2f(out, behind)), nmPerLong)}
 		onFinal := slices.DeleteFunc(wps[idx:].Clone(), func(wp av.Waypoint) bool {
 			d := math.SignedPointLineDistance(math.LL2NM(wp.Location, nmPerLong), thr, math.Add2f(thr, out))
 			return math.Abs(d) >= av.FinalCourseLateralLeeway
@@ -382,7 +382,7 @@ func (nav *Nav) visualRouteAt(course InterceptCourse, p math.Point2LL) []av.Wayp
 		if len(onFinal) == 0 {
 			// The references have no fixes on the final, as when none of
 			// them has a FAF, so the centerline runs to the threshold alone.
-			onFinal = av.WaypointArray{{Fix: "_" + ap.Runway + "_THRESHOLD", Location: ap.Threshold}}
+			onFinal = av.WaypointArray{{Fix: "_" + string(ap.Runway) + "_THRESHOLD", Location: ap.Threshold}}
 		}
 		route = slices.Concat(av.WaypointArray{start}, onFinal)
 	}
@@ -756,7 +756,7 @@ func (nav *Nav) visualJoinBehind(routes []av.WaypointArray, from math.Point2LL, 
 		return nil
 	}
 	extended := av.WaypointArray{
-		{Fix: "_" + ap.Runway + "_EXTENDED", Location: math.NM2LL(math.Add2f(thr, math.Scale2f(out, minRemaining+1)), nmPerLong)},
+		{Fix: "_" + string(ap.Runway) + "_EXTENDED", Location: math.NM2LL(math.Add2f(thr, math.Scale2f(out, minRemaining+1)), nmPerLong)},
 		routes[i][len(routes[i])-1],
 	}
 	pt, _ := visualRoutePointAtDistance(extended, minRemaining, nmPerLong)
@@ -768,7 +768,7 @@ func (nav *Nav) visualJoinBehind(routes []av.WaypointArray, from math.Point2LL, 
 	return &pt
 }
 
-func (nav *Nav) visualApproachRouteFromReferences(runway string, followTraffic *math.Point2LL, references []*av.Approach) []av.Waypoint {
+func (nav *Nav) visualApproachRouteFromReferences(runway av.RunwayID, followTraffic *math.Point2LL, references []*av.Approach) []av.Waypoint {
 	joinPoint := nav.selectVisualApproachRoute(followTraffic, references)
 	if joinPoint == nil || len(joinPoint.route) < 2 {
 		return nil
@@ -782,7 +782,7 @@ func (nav *Nav) visualApproachRouteFromReferences(runway string, followTraffic *
 // a 3 nm final 900 feet above the runway, the visual's final approach fix,
 // and from there to the threshold. followTraffic, if given, is where the
 // traffic being followed is, which the join takes the place of.
-func (nav *Nav) visualRouteFromJoin(runway string, joinPoint visualApproachJoinPoint, followTraffic *math.Point2LL) []av.Waypoint {
+func (nav *Nav) visualRouteFromJoin(runway av.RunwayID, joinPoint visualApproachJoinPoint, followTraffic *math.Point2LL) []av.Waypoint {
 	nmPerLong := nav.FlightState.NmPerLongitude
 	rwy, _ := nav.lookup().Runway(av.ICAOAirportCode(nav.FlightState.ArrivalAirport.Fix), runway)
 	finalPoint, hasFinalPoint := visualRoutePointAtDistance(joinPoint.route, 3, nmPerLong)
@@ -792,33 +792,33 @@ func (nav *Nav) visualRouteFromJoin(runway string, joinPoint visualApproachJoinP
 	join := av.Waypoint{Location: joinPoint.location}
 	switch {
 	case followTraffic != nil:
-		join.Fix = "_" + runway + "_FOLLOW_TRAFFIC"
+		join.Fix = "_" + string(runway) + "_FOLLOW_TRAFFIC"
 		join.Location = *followTraffic
 	case joinPoint.finalTurn:
-		join.Fix = "_" + runway + "_FINAL_TURN"
+		join.Fix = "_" + string(runway) + "_FINAL_TURN"
 	case joinPoint.lateralDistance == 0 && joinPoint.segmentFraction == 0:
 		// The join is at a fix of the route: fly the fix itself rather
 		// than a bare join point at it.
 		join = referenceFixes(joinPoint.route[joinPoint.segment : joinPoint.segment+1])[0]
 	case joinPoint.lateralDistance == 0:
-		join.Fix = "_" + runway + "_INTERCEPT"
+		join.Fix = "_" + string(runway) + "_INTERCEPT"
 	default:
-		join.Fix = "_" + runway + "_PROJECTION"
+		join.Fix = "_" + string(runway) + "_PROJECTION"
 	}
 	join.SetOnApproach(true)
 	if joinPoint.finalPoint {
-		join.Fix = "_" + runway + "_3NM_FINAL"
+		join.Fix = "_" + string(runway) + "_3NM_FINAL"
 		join.SetAltitudeRestriction(av.MakeAtAltitudeRestriction(final3nmAlt))
 		join.SetFAF(true)
 	}
 	wps := []av.Waypoint{join}
 	if !joinPoint.baseTurn.IsZero() {
-		baseTurn := av.Waypoint{Fix: "_" + runway + "_BASE_TURN", Location: joinPoint.baseTurn}
+		baseTurn := av.Waypoint{Fix: "_" + string(runway) + "_BASE_TURN", Location: joinPoint.baseTurn}
 		baseTurn.SetOnApproach(true)
 		wps = []av.Waypoint{baseTurn, join}
 	}
 	if !joinPoint.downwindEntry.IsZero() {
-		entry := av.Waypoint{Fix: "_" + runway + "_DOWNWIND", Location: joinPoint.downwindEntry}
+		entry := av.Waypoint{Fix: "_" + string(runway) + "_DOWNWIND", Location: joinPoint.downwindEntry}
 		entry.SetOnApproach(true)
 		wps = slices.Concat([]av.Waypoint{entry}, wps)
 	}
@@ -832,7 +832,7 @@ func (nav *Nav) visualRouteFromJoin(runway string, joinPoint visualApproachJoinP
 		if start <= finalPoint.segment {
 			wps = append(wps, referenceFixes(joinPoint.route[start:finalPoint.segment+1])...)
 		}
-		finalWp := av.Waypoint{Fix: "_" + runway + "_3NM_FINAL", Location: finalPoint.location}
+		finalWp := av.Waypoint{Fix: "_" + string(runway) + "_3NM_FINAL", Location: finalPoint.location}
 		finalWp.SetOnApproach(true)
 		finalWp.SetAltitudeRestriction(av.MakeAtAltitudeRestriction(final3nmAlt))
 		finalWp.SetFAF(true)

@@ -118,7 +118,7 @@ type ARINC424Result struct {
 }
 
 func ParseARINC424(r io.Reader) ARINC424Result {
-	displacedThresholds := make(map[av.ICAOAirportCode]map[string]float32) // airport -> runway -> nm
+	displacedThresholds := make(map[av.ICAOAirportCode]map[av.RunwayID]float32) // airport -> runway -> nm
 	// An airport's localizers follow its approaches in the file, so approaches
 	// are matched with their localizers once it has all been read.
 	approachLocalizers := make(map[av.ICAOAirportCode]map[string]string) // airport -> approach -> localizer id
@@ -541,10 +541,7 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 					continue
 				}
 
-				rwy := string(line[13:18])
-				rwy = strings.TrimPrefix(rwy, "RW")
-				rwy = strings.TrimPrefix(rwy, "0")
-				rwy = strings.TrimSpace(rwy)
+				rwy := av.RunwayID(strings.TrimSpace(strings.TrimPrefix(strings.TrimPrefix(string(line[13:18]), "RW"), "0")))
 
 				ap := result.Airports[icao]
 				ap.Runways = append(ap.Runways, av.Runway{
@@ -557,7 +554,7 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 				result.Airports[icao] = ap
 				if d := parseInt(line[71:75]); d > 0 {
 					if displacedThresholds[icao] == nil {
-						displacedThresholds[icao] = make(map[string]float32)
+						displacedThresholds[icao] = make(map[av.RunwayID]float32)
 					}
 					displacedThresholds[icao][rwy] = float32(d) * math.FeetToNauticalMiles
 				}
@@ -600,7 +597,7 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 // roll begins: the displaced threshold distance short of the threshold along
 // the runway's surveyed alignment, or the threshold itself where there is no
 // displacement or no opposite runway to take the alignment from.
-func setRunwayStarts(airports map[av.ICAOAirportCode]Airport, displaced map[av.ICAOAirportCode]map[string]float32) {
+func setRunwayStarts(airports map[av.ICAOAirportCode]Airport, displaced map[av.ICAOAirportCode]map[av.RunwayID]float32) {
 	for icao, ap := range airports {
 		for i, rwy := range ap.Runways {
 			ap.Runways[i].Start = rwy.Threshold
@@ -608,7 +605,7 @@ func setRunwayStarts(airports map[av.ICAOAirportCode]Airport, displaced map[av.I
 			if d == 0 {
 				continue
 			}
-			opp := slices.IndexFunc(ap.Runways, func(r av.Runway) bool { return r.Id == av.OppositeRunwayId(rwy.Id) })
+			opp := slices.IndexFunc(ap.Runways, func(r av.Runway) bool { return r.Id == rwy.Id.Opposite() })
 			if opp == -1 {
 				continue
 			}

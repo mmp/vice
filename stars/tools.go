@@ -854,7 +854,7 @@ func (sp *Scope) makeSignificantPoints(ss client.SimState) {
 
 			for _, rwy := range ap.Runways {
 				// e.g. JFK22LT -> JFK RWY 22L THRESHOLD
-				tryAdd(id+rwy.Id+"T", id+" RWY "+rwy.Id+" THRESHOLD", rwy.Threshold)
+				tryAdd(id+string(rwy.Id)+"T", id+" RWY "+string(rwy.Id)+" THRESHOLD", rwy.Threshold)
 			}
 		}
 	}

@@ -450,7 +450,7 @@ func (nav *Nav) CrossDMEAt(dist float32, ar *av.AltitudeRestriction, sr *av.Spee
 	// crossing was just removed.
 	wps := clearMatchingSyntheticRestrictions(slices.Clone(nav.AssignedWaypoints()), func(wp *av.Waypoint) bool {
 		wpRunway, _, ok := av.ParseSyntheticDMEFix(wp.Fix)
-		return ok && wpRunway == runway
+		return ok && av.RunwayID(wpRunway) == runway
 	}, ar, sr)
 	if len(wps) < 3 {
 		return speech.MakeUnableIntent("unable")

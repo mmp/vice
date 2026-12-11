@@ -600,7 +600,7 @@ func TestWalkCIFPRoutes(t *testing.T) {
 				}
 				wps = withRunwayInFront(icao, rwy, r, opp, ap.Elevation,
 					magneticVariation[string(icao)], wps)
-				walk(string(icao)+" "+sidName+" RWY"+rwy, wps,
+				walk(string(icao)+" "+sidName+" RWY"+string(rwy), wps,
 					RouteDrawContext{Departure: true, FieldElevation: ap.Elevation, ClearedAltitude: 5000})
 			}
 			for tr, wps := range util.SortedMap(sid.EnrouteTransitions) {
@@ -620,7 +620,7 @@ func TestWalkCIFPRoutes(t *testing.T) {
 // ExitRoute.initialize does: the threshold, then the midpoint, from which the
 // aircraft tracks the centerline until 400' above the field and only then
 // flies the transition's legs from the departure end.
-func withRunwayInFront(icao av.ICAOAirportCode, rwy string, r, opp av.Runway, elevation int,
+func withRunwayInFront(icao av.ICAOAirportCode, rwy av.RunwayID, r, opp av.Runway, elevation int,
 	magneticVariation float32, wps av.WaypointArray) av.WaypointArray {
 	course := math.TrueToMagnetic(math.Heading2LL(r.Threshold, opp.Threshold), magneticVariation)
 	groups := []av.WaypointActionGroup{
@@ -631,14 +631,14 @@ func withRunwayInFront(icao av.ICAOAirportCode, rwy string, r, opp av.Runway, el
 				Altitude: elevation + 400, AtOrAbove: true},
 		},
 	}
-	if departureEnd := string(icao) + "-" + av.OppositeRunwayId(rwy); len(wps) > 0 && wps[0].Fix == departureEnd {
+	if departureEnd := string(icao) + "-" + string(rwy.Opposite()); len(wps) > 0 && wps[0].Fix == departureEnd {
 		groups = append(groups, wps[0].ActionGroups()...)
 		wps = wps[1:]
 	}
 
-	mid := av.Waypoint{Fix: rwy + "-mid", Location: math.Lerp2f(0.5, r.Threshold, opp.Threshold)}
+	mid := av.Waypoint{Fix: string(rwy) + "-mid", Location: math.Lerp2f(0.5, r.Threshold, opp.Threshold)}
 	mid.InitExtra().ActionGroups = groups
-	return append(av.WaypointArray{{Fix: rwy, Location: r.Threshold}, mid}, wps...)
+	return append(av.WaypointArray{{Fix: string(rwy), Location: r.Threshold}, mid}, wps...)
 }
 
 // dmeLocator locates fixes from the database, DME stations included.

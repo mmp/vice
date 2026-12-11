@@ -246,7 +246,7 @@ var (
 // airport's thresholds that the author clearly meant it.
 func duplicateRunwayThreshold(fix string, p math.Point2LL) (string, bool) {
 	if ident, rwy, found := strings.Cut(fix, "-"); found && len(ident) >= 3 {
-		if _, ok := av.LookupRunway(db.Lookups{}, av.ICAOAirportCode(ident), rwy); ok {
+		if _, ok := av.LookupRunway(db.Lookups{}, av.ICAOAirportCode(ident), av.RunwayID(rwy)); ok {
 			return fix, true
 		}
 	}
@@ -273,7 +273,7 @@ func duplicateRunwayThreshold(fix string, p math.Point2LL) (string, bool) {
 	best, bestDist := "", float32(tolerance)
 	for _, rwy := range ap.Runways {
 		if d := math.NMDistance2LL(p, rwy.Threshold); d < bestDist {
-			best, bestDist = rwy.Id, d
+			best, bestDist = string(rwy.Id), d
 		}
 	}
 	if best == "" {
@@ -285,7 +285,7 @@ func duplicateRunwayThreshold(fix string, p math.Point2LL) (string, bool) {
 	// answer; prefer the runway the fix is named for when it is also in
 	// range, since a few airports have thresholds only a few hundred feet
 	// apart.
-	if i := slices.IndexFunc(ap.Runways, func(rwy av.Runway) bool { return rwy.Id == named }); i != -1 {
+	if i := slices.IndexFunc(ap.Runways, func(rwy av.Runway) bool { return string(rwy.Id) == named }); i != -1 {
 		if math.NMDistance2LL(p, ap.Runways[i].Threshold) < tolerance {
 			best = named
 		}

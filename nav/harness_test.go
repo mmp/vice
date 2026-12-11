@@ -549,15 +549,15 @@ func (f *FlightTest) ExpectApproach(id string) {
 	f.expectApproachAt(f.makeAirport(), id, nil)
 }
 
-func (f *FlightTest) ExpectVisualApproach(runway string) speech.CommandIntent {
+func (f *FlightTest) ExpectVisualApproach(runway av.RunwayID) speech.CommandIntent {
 	f.t.Helper()
-	return f.expectApproachAt(f.makeAirport(), "_VIS"+runway, nil)
+	return f.expectApproachAt(f.makeAirport(), "_VIS"+string(runway), nil)
 }
 
 // expectApproachAt resolves the approach at the airport as the sim does
 // before telling the pilot to expect it.
 func (f *FlightTest) expectApproachAt(airport *av.Airport, id string,
-	runwayWaypoints map[string]av.WaypointArray) speech.CommandIntent {
+	runwayWaypoints map[av.RunwayID]av.WaypointArray) speech.CommandIntent {
 	f.t.Helper()
 	ea, unable := f.nav.ResolveApproach(airport, id)
 	if unable != nil {
@@ -566,9 +566,9 @@ func (f *FlightTest) expectApproachAt(airport *av.Airport, id string,
 	return f.nav.ExpectApproach(id, ea, runwayWaypoints)
 }
 
-func (f *FlightTest) ClearedVisualApproach(runway string) speech.CommandIntent {
+func (f *FlightTest) ClearedVisualApproach(runway av.RunwayID) speech.CommandIntent {
 	f.t.Helper()
-	return f.nav.ClearedApproach("_VIS"+runway, nil, f.simTime, 0, false, "")
+	return f.nav.ClearedApproach("_VIS"+string(runway), nil, f.simTime, 0, false, "")
 }
 
 // makeAirport constructs an *av.Airport from the db.Airport in db.DB,
@@ -882,7 +882,7 @@ func (g ApproachGeometry) FAFOffset(distNM, lateralNM float32) math.Point2LL {
 // setupClearedVisual returns a FlightTest positioned on a simple straight-in
 // visual approach to the given runway at KJFK, with the approach already
 // cleared. The route is intercept (10nm) → 3nm final → threshold.
-func setupClearedVisual(t *testing.T, runway string) *FlightTest {
+func setupClearedVisual(t *testing.T, runway av.RunwayID) *FlightTest {
 	t.Helper()
 	f := NewArrivalFlight(t, ArrivalConfig{
 		Waypoints:        "SAJUL DETGY",
@@ -909,14 +909,14 @@ func setupClearedVisual(t *testing.T, runway string) *FlightTest {
 	f.nav.FlightState.Position = offset(12)
 	f.nav.FlightState.Heading = math.TrueToMagnetic(rwyTrue, magVar)
 
-	intercept := av.Waypoint{Fix: "_" + runway + "_INTERCEPT", Location: offset(10)}
+	intercept := av.Waypoint{Fix: "_" + string(runway) + "_INTERCEPT", Location: offset(10)}
 	intercept.SetOnApproach(true)
 
-	final3 := av.Waypoint{Fix: "_" + runway + "_3NM_FINAL", Location: offset(3)}
+	final3 := av.Waypoint{Fix: "_" + string(runway) + "_3NM_FINAL", Location: offset(3)}
 	final3.SetOnApproach(true)
 	final3.SetAltitudeRestriction(av.MakeAtAltitudeRestriction(float32(rwy.Elevation) + 900))
 
-	threshold := av.Waypoint{Fix: "_" + runway + "_THRESHOLD", Location: rwy.Threshold}
+	threshold := av.Waypoint{Fix: "_" + string(runway) + "_THRESHOLD", Location: rwy.Threshold}
 	threshold.SetOnApproach(true)
 	threshold.MergeActions(av.WaypointActions{Land: true})
 	threshold.SetFlyOver(true)
@@ -925,13 +925,13 @@ func setupClearedVisual(t *testing.T, runway string) *FlightTest {
 	f.nav.Waypoints = []av.Waypoint{intercept, final3, threshold, f.nav.FlightState.ArrivalAirport}
 
 	f.nav.Approach.Assigned = &av.Approach{
-		Id:        "VIS" + runway,
-		FullName:  "Visual Approach Runway " + runway,
+		Id:        "VIS" + string(runway),
+		FullName:  "Visual Approach Runway " + string(runway),
 		Type:      av.VisualApproach,
 		Runway:    runway,
 		Threshold: rwy.Threshold,
 	}
-	f.nav.Approach.AssignedId = "VIS" + runway
+	f.nav.Approach.AssignedId = "VIS" + string(runway)
 	f.nav.Approach.Cleared = true
 
 	return f

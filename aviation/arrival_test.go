@@ -30,7 +30,7 @@ func TestFollowedSTAR(t *testing.T) {
 	// two fixes, as the STARs into an airport tend to; MIPP4 also has a runway
 	// transition off the end of it.
 	mipp4 := star("MIPP", "LIZZI", "BEUTY", "APPLE", "PROUD")
-	mipp4.RunwayWaypoints = map[string]WaypointArray{
+	mipp4.RunwayWaypoints = map[RunwayID]WaypointArray{
 		"13": star("PROUD", "KRANN", "CRADL", "ETHYN").Common,
 	}
 
@@ -367,11 +367,11 @@ func TestSTARWaypointsFrom(t *testing.T) {
 	suutr4 := STAR{
 		Transitions:     map[string]WaypointArray{"NURAY": route("NURAY SUUTR/a24000-26000/s280 FOOLZ SLUIC")},
 		Common:          route("SUUTR/a24000-26000 FOOLZ SLUIC"),
-		RunwayWaypoints: map[string]WaypointArray{"17B": route("SLUIC BAM")},
+		RunwayWaypoints: map[RunwayID]WaypointArray{"17B": route("SLUIC BAM")},
 	}
 	fevta1 := STAR{
 		Common:          route("FEVTA ISYOH ELKOE/a4000"),
-		RunwayWaypoints: map[string]WaypointArray{"17B": route("ELKOE/a4000/h340")},
+		RunwayWaypoints: map[RunwayID]WaypointArray{"17B": route("ELKOE/a4000/h340")},
 	}
 
 	for _, tc := range []struct {
@@ -404,12 +404,15 @@ func TestStarRunwayWaypoints(t *testing.T) {
 		}
 		return wps
 	}
-	cavlr7 := STAR{RunwayWaypoints: map[string]WaypointArray{
+	cavlr7 := STAR{RunwayWaypoints: map[RunwayID]WaypointArray{
 		"1B":  route("CAVLR UVVAA"),
 		"19B": route("CAVLR KASDY TRING"),
 		"30":  route("CAVLR KASDY COINZ"),
 	}}
-	for _, tc := range []struct{ rwy, want string }{
+	for _, tc := range []struct {
+		rwy  RunwayID
+		want string
+	}{
 		{"30", "CAVLR KASDY COINZ"},
 		{"1L", "CAVLR UVVAA"},
 		{"1C", "CAVLR UVVAA"},
@@ -440,7 +443,7 @@ func TestArrivalApproachRoutes(t *testing.T) {
 		Airports:       []ICAOAirportCode{"KBWI"},
 		ExpectApproach: util.OneOf[string, map[ICAOAirportCode]string]{A: &id},
 		Waypoints:      oneRoute(WaypointArray{{Fix: "RAVNN"}, {Fix: "CAPKO"}}),
-		RunwayWaypoints: map[ICAOAirportCode]map[string]WaypointArray{
+		RunwayWaypoints: map[ICAOAirportCode]map[RunwayID]WaypointArray{
 			"KBWI": {
 				"15R": {{Fix: "CAPKO"}, {Fix: "ZARTZ"}},
 				"33L": {{Fix: "CAPKO"}, {Fix: "KOOLZ"}},
@@ -516,7 +519,7 @@ func TestArrivalExpectedRunways(t *testing.T) {
 	t.Cleanup(func() { testDB = oldDB })
 
 	str := func(s string) *string { return &s }
-	transitions := map[ICAOAirportCode]map[string]WaypointArray{
+	transitions := map[ICAOAirportCode]map[RunwayID]WaypointArray{
 		"KSJC": {"30L": {{Fix: "SILCN"}, {Fix: "BRINY"}}, "30R": {{Fix: "SILCN"}, {Fix: "BRINY"}}},
 		"KSFO": {"28L": {{Fix: "SILCN"}, {Fix: "ARCHI"}}},
 	}
@@ -564,7 +567,7 @@ func TestArrivalActiveRunwayTransition(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ar := Arrival{RunwayWaypoints: map[ICAOAirportCode]map[string]WaypointArray{
+	ar := Arrival{RunwayWaypoints: map[ICAOAirportCode]map[RunwayID]WaypointArray{
 		"KSJC": {
 			"30L": {{Fix: "BRINY"}, {Fix: "LUYOS"}},
 			"30R": {{Fix: "BRINY"}, {Fix: "LUYOS"}},
@@ -574,13 +577,13 @@ func TestArrivalActiveRunwayTransition(t *testing.T) {
 	}}
 	for _, tc := range []struct {
 		name   string
-		active []string
+		active []RunwayID
 		want   string
 	}{
-		{name: "the same fixes, flown differently", active: []string{"30L", "35"}},
-		{name: "one transition", active: []string{"30L", "30R"}, want: "BRINY LUYOS"},
-		{name: "a runway without a transition", active: []string{"29", "30R"}, want: "BRINY LUYOS"},
-		{name: "two transitions", active: []string{"30L", "12R"}},
+		{name: "the same fixes, flown differently", active: []RunwayID{"30L", "35"}},
+		{name: "one transition", active: []RunwayID{"30L", "30R"}, want: "BRINY LUYOS"},
+		{name: "a runway without a transition", active: []RunwayID{"29", "30R"}, want: "BRINY LUYOS"},
+		{name: "two transitions", active: []RunwayID{"30L", "12R"}},
 		{name: "none active"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -606,7 +609,7 @@ func TestArrivalApproachRouteCarriesSharedFixActions(t *testing.T) {
 	}
 	arr := Arrival{
 		Waypoints: oneRoute(wps),
-		RunwayWaypoints: map[ICAOAirportCode]map[string]WaypointArray{
+		RunwayWaypoints: map[ICAOAirportCode]map[RunwayID]WaypointArray{
 			"KBWI": {"15R": {{Fix: "CAPKO"}, {Fix: "ZARTZ"}}},
 		},
 	}
@@ -655,7 +658,7 @@ func TestChartedSTARRoute(t *testing.T) {
 	// arrival flying it gives no "runway_waypoints" either.
 	mipp4 := STAR{
 		Common:          route("MIPP LIZZI BEUTY/a9000 APPLE PROUD"),
-		RunwayWaypoints: map[string]WaypointArray{"13": route("PROUD KRANN ETHYN"), "31": route("PROUD SNEDE")},
+		RunwayWaypoints: map[RunwayID]WaypointArray{"13": route("PROUD KRANN ETHYN"), "31": route("PROUD SNEDE")},
 	}
 	wemar1 := STAR{Common: route("WEMAR TOOLE GARDY")}
 	testDB.Airports = map[ICAOAirportCode]testAirport{
@@ -670,8 +673,8 @@ func TestChartedSTARRoute(t *testing.T) {
 		waypoints string
 		rwy13     string
 		rwy31     string
-		approach  string // the runway of the approach to expect
-		want      string // the error's advice; "" for no error
+		approach  RunwayID // the runway of the approach to expect
+		want      string   // the error's advice; "" for no error
 	}{
 		{
 			name:      "the STAR and a runway transition",
@@ -784,7 +787,7 @@ func TestChartedSTARRoute(t *testing.T) {
 			}
 			ar := Arrival{STAR: tc.star, Airports: []ICAOAirportCode{"KTST"}, Waypoints: oneRoute(locate(tc.waypoints))}
 			if tc.rwy13 != "" || tc.rwy31 != "" {
-				ar.RunwayWaypoints = map[ICAOAirportCode]map[string]WaypointArray{
+				ar.RunwayWaypoints = map[ICAOAirportCode]map[RunwayID]WaypointArray{
 					"KTST": {"13": locate(tc.rwy13), "31": locate(tc.rwy31)},
 				}
 			}
@@ -836,7 +839,7 @@ func TestChartedSTARRoute(t *testing.T) {
 				if tc.approach != "" {
 					t.Errorf("advice gives \"expect_runway\" with an approach to expect: %s", advice)
 				}
-				runway = after[:strings.Index(after, `"`)]
+				runway = RunwayID(after[:strings.Index(after, `"`)])
 			}
 			flown := charted.Route("KTST")
 			if runway != "" {
@@ -910,7 +913,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 
 	mipp4 := STAR{
 		Common:          route("MIPP LIZZI BEUTY APPLE PROUD"),
-		RunwayWaypoints: map[string]WaypointArray{"13": route("PROUD KRANN ETHYN"), "31": route("PROUD SNEDE")},
+		RunwayWaypoints: map[RunwayID]WaypointArray{"13": route("PROUD KRANN ETHYN"), "31": route("PROUD SNEDE")},
 	}
 	testDB.Airports = map[ICAOAirportCode]testAirport{
 		"KTST": {Id: "KTST", STARs: map[string]STAR{"MIPP4": mipp4}, Runways: []Runway{{Id: "13"}, {Id: "31"}}},
@@ -1153,7 +1156,7 @@ func TestArrivalWaypointActions(t *testing.T) {
 			if got := arr.Route("KTST").Encode(); got != want {
 				t.Errorf("route = %q, want %q", got, want)
 			}
-			for rwy, want := range map[string]string{
+			for rwy, want := range map[RunwayID]string{
 				"13": util.Select(tc.want13 == "", "PROUD/star KRANN/star ETHYN/star", tc.want13),
 				"31": util.Select(tc.want31 == "", "PROUD/star SNEDE/star", tc.want31),
 			} {
@@ -1499,7 +1502,7 @@ func TestArrivalAllAirwayRouteReportsRatherThanPanics(t *testing.T) {
 		ar := Arrival{
 			Airports:  []ICAOAirportCode{"KJFK"},
 			Waypoints: oneRoute(wps),
-			RunwayWaypoints: map[ICAOAirportCode]map[string]WaypointArray{
+			RunwayWaypoints: map[ICAOAirportCode]map[RunwayID]WaypointArray{
 				"KJFK": {"31L": rwps},
 			},
 		}

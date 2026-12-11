@@ -81,7 +81,7 @@ func (s *Sim) startGoAround(ac *Aircraft, proc *GoAroundProcedure, altitude floa
 
 	ac.Nav.GoAroundWithProcedure(altitude, wp)
 
-	holdRunways := append([]string{runway}, proc.HoldDepartures...)
+	holdRunways := append([]av.RunwayID{runway}, proc.HoldDepartures...)
 	if contact == "" {
 		contact = TCP(ac.ControllerFrequency)
 	}
@@ -95,14 +95,14 @@ func (s *Sim) startGoAround(ac *Aircraft, proc *GoAroundProcedure, altitude floa
 // "contact tower" that is the tower's, which no controller in the sim works.
 func (s *Sim) getGoAroundController(ac *Aircraft) TCP {
 	airport := ac.ArrivalAirport
-	runway := ""
+	var runway av.RunwayID
 	if ac.Nav.Approach.Assigned != nil {
 		runway = ac.Nav.Approach.Assigned.Runway
 	}
 
 	// Check go_around_assignments for specific runway
 	if runway != "" {
-		if tcp, ok := s.GoAroundAssignments[string(airport)+"/"+runway]; ok {
+		if tcp, ok := s.GoAroundAssignments[string(airport)+"/"+string(runway)]; ok {
 			return tcp
 		}
 	}
@@ -129,7 +129,7 @@ func (s *Sim) getGoAroundController(ac *Aircraft) TCP {
 
 // holdDeparturesForGoAround sets GoAroundHoldUntil on the specified runways and
 // posts a status message to the go-around controller.
-func (s *Sim) holdDeparturesForGoAround(airport av.ICAOAirportCode, holdRunways []string, goAroundTCP TCP) {
+func (s *Sim) holdDeparturesForGoAround(airport av.ICAOAirportCode, holdRunways []av.RunwayID, goAroundTCP TCP) {
 	if len(holdRunways) == 0 {
 		return
 	}
@@ -145,10 +145,10 @@ func (s *Sim) holdDeparturesForGoAround(airport av.ICAOAirportCode, holdRunways 
 	for rwy, state := range depState {
 		rwyBase := rwy.Base()
 		for _, holdRwy := range holdRunways {
-			if rwyBase == av.RunwayID(holdRwy).Base() {
+			if rwyBase == holdRwy.Base() {
 				state.GoAroundHoldUntil = holdUntil
 				s.lg.Info("holding departures on runway due to go-around",
-					slog.String("airport", string(airport)), slog.String("runway", rwyBase))
+					slog.String("airport", string(airport)), slog.String("runway", string(rwyBase)))
 			}
 		}
 	}
@@ -198,7 +198,7 @@ func (s *Sim) checkFinalApproachSpacing() {
 		// Only tower sends aircraft around; don't include ones that have already been sent around
 		// since presumably we'll have vertical separation soon if not already.
 		if ac.Nav.Approach.Assigned != nil && ac.GotContactTower && !ac.SentAroundForSpacing {
-			key := string(ac.ArrivalAirport) + "/" + ac.Nav.Approach.Assigned.Runway
+			key := string(ac.ArrivalAirport) + "/" + string(ac.Nav.Approach.Assigned.Runway)
 			aircraftByRunway[key] = append(aircraftByRunway[key], ac)
 		}
 	}
@@ -247,9 +247,9 @@ func (s *Sim) goAroundForSpacing(ac *Aircraft) {
 
 // GoAroundProcedure defines go-around parameters for a specific arrival runway.
 type GoAroundProcedure struct {
-	Heading           int      `json:"heading"` // degrees 1-360; 0 (or unset) means runway heading
-	IsRunwayHeading   bool     // true when heading was 0 (runway heading) before resolution
-	Altitude          int      `json:"altitude"`           // feet, e.g., 2000, 3000
-	HandoffController TCP      `json:"handoff_controller"` // TCP (e.g., "1D")
-	HoldDepartures    []string `json:"hold_departures"`    // runways to hold, empty = no holds
+	Heading           int           `json:"heading"` // degrees 1-360; 0 (or unset) means runway heading
+	IsRunwayHeading   bool          // true when heading was 0 (runway heading) before resolution
+	Altitude          int           `json:"altitude"`           // feet, e.g., 2000, 3000
+	HandoffController TCP           `json:"handoff_controller"` // TCP (e.g., "1D")
+	HoldDepartures    []av.RunwayID `json:"hold_departures"`    // runways to hold, empty = no holds
 }

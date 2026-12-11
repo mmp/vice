@@ -93,12 +93,12 @@ func TestIntersectingRunways(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 
 	rwys := av.IntersectingRunways(db.Lookups{}, "XTST", "9", testNmPerLongitude, 0)
-	for _, want := range []string{"36", "18"} {
+	for _, want := range []av.RunwayID{"36", "18"} {
 		if !slices.Contains(rwys, want) {
 			t.Errorf("IntersectingRunways = %v, missing %q", rwys, want)
 		}
 	}
-	for _, notWant := range []string{"9", "27", "8", "26", "1", "19"} {
+	for _, notWant := range []av.RunwayID{"9", "27", "8", "26", "1", "19"} {
 		if slices.Contains(rwys, notWant) {
 			t.Errorf("IntersectingRunways = %v, shouldn't include %q", rwys, notWant)
 		}

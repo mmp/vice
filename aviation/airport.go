@@ -47,8 +47,8 @@ type Airport struct {
 
 	// ATPARunways is keyed by runway; Finalize adds a default entry for
 	// every runway that has ATPA volumes but no entry.
-	ATPARunways map[string]*ATPARunway `json:"atpa"`
-	ATPAVolumes map[string]*ATPAVolume // generated from approaches in Finalize()
+	ATPARunways map[RunwayID]*ATPARunway `json:"atpa"`
+	ATPAVolumes map[string]*ATPAVolume   // generated from approaches in Finalize()
 
 	OmitArrivalScratchpad bool     `json:"omit_arrival_scratchpad"`
 	DepartureRunwaysAsOne []string `json:"departure_runways_as_one"`
@@ -546,7 +546,7 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 	for i, rwys := range ap.DepartureRunwaysAsOne {
 		// Remove whitespace and any runway suffixes.
 		ap.DepartureRunwaysAsOne[i] = strings.Join(util.MapSlice(strings.Split(rwys, ","),
-			func(r string) string { return RunwayID(r).Base() }), ",")
+			func(r string) string { return string(RunwayID(r).Base()) }), ",")
 
 		e.Push(fmt.Sprintf("departure_runways_as_one[%d]", i))
 		runways := strings.Split(ap.DepartureRunwaysAsOne[i], ",")
@@ -555,7 +555,7 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 		}
 		for _, rwy := range runways {
 			rwy = strings.TrimSpace(rwy)
-			if _, ok := LookupRunway(db, icao, rwy); !ok {
+			if _, ok := LookupRunway(db, icao, RunwayID(rwy)); !ok {
 				e.ErrorString("runway %q is unknown. Options: %s", rwy, db.ValidRunways(icao))
 			}
 			if seenRunways[rwy] {
@@ -660,7 +660,7 @@ func (ap Airport) HasIFROperations() bool {
 
 // ApproachesToRunway returns the approaches that land on rwy, in order of
 // their identifiers.
-func (ap *Airport) ApproachesToRunway(rwy string) []*Approach {
+func (ap *Airport) ApproachesToRunway(rwy RunwayID) []*Approach {
 	var approaches []*Approach
 	for appr := range util.SortedMapValues(ap.Approaches) {
 		if appr.Runway == rwy {

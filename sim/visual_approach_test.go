@@ -38,7 +38,7 @@ type VisualScenario struct {
 // reciprocal, then the threshold. The runway must already be registered via
 // setupTestRunway.
 func testApproachWaypoints(airport av.ICAOAirportCode, runway string, airportLoc math.Point2LL) []av.WaypointArray {
-	rwy, ok := av.LookupRunway(db.Lookups{}, airport, runway)
+	rwy, ok := av.LookupRunway(db.Lookups{}, airport, av.RunwayID(runway))
 	if !ok {
 		return []av.WaypointArray{{{Fix: "RW" + runway, Location: airportLoc}}}
 	}
@@ -72,7 +72,7 @@ func NewVisualScenario(t *testing.T, airportLoc math.Point2LL, runway string, ac
 					AssignedId: "I" + runway,
 					Assigned: &av.Approach{
 						Type:   av.ILSApproach,
-						Runway: runway,
+						Runway: av.RunwayID(runway),
 					},
 				},
 			},
@@ -99,8 +99,8 @@ func NewVisualScenario(t *testing.T, airportLoc math.Point2LL, runway string, ac
 	sim.State.Airports["KJFK"] = &av.Airport{
 		Location: airportLoc,
 		Approaches: map[string]*av.Approach{
-			"V" + runway: {Type: av.ChartedVisualApproach, Runway: runway, Waypoints: testApproachWaypoints("KJFK", runway, airportLoc)},
-			"I" + runway: {Type: av.ILSApproach, Runway: runway, Waypoints: testApproachWaypoints("KJFK", runway, airportLoc)},
+			"V" + runway: {Type: av.ChartedVisualApproach, Runway: av.RunwayID(runway), Waypoints: testApproachWaypoints("KJFK", runway, airportLoc)},
+			"I" + runway: {Type: av.ILSApproach, Runway: av.RunwayID(runway), Waypoints: testApproachWaypoints("KJFK", runway, airportLoc)},
 		},
 	}
 	sim.Aircraft[callsign] = ac
@@ -289,7 +289,7 @@ func makeVisualTestSim(airportLoc math.Point2LL, runway string) *Sim {
 	s.State.Airports["KJFK"] = &av.Airport{
 		Location: airportLoc,
 		Approaches: map[string]*av.Approach{
-			"V13L": {Type: av.ChartedVisualApproach, Runway: runway, Waypoints: testApproachWaypoints("KJFK", runway, airportLoc)},
+			"V13L": {Type: av.ChartedVisualApproach, Runway: av.RunwayID(runway), Waypoints: testApproachWaypoints("KJFK", runway, airportLoc)},
 		},
 	}
 	return s

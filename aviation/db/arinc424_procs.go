@@ -48,9 +48,9 @@ func parseSTAR(recs []ssaRecord, navaids map[string]Navaid) *av.STAR {
 		switch rt := routeTypes[t]; {
 		case strings.IndexByte(starCommonRouteTypes, rt) != -1:
 		case strings.IndexByte(starRunwayRouteTypes, rt) != -1:
-			rwy := strings.TrimPrefix(strings.TrimPrefix(t, "RW"), "0")
+			rwy := av.RunwayID(strings.TrimPrefix(strings.TrimPrefix(t, "RW"), "0"))
 			if _, ok := star.RunwayWaypoints[rwy]; ok {
-				panic(rwy + " runway already seen?")
+				panic(string(rwy) + " runway already seen?")
 			}
 			star.RunwayWaypoints[rwy] = wps
 		case len(star.Common) == 0:
@@ -92,7 +92,7 @@ func parseSID(recs []ssaRecord, icao av.ICAOAirportCode, runways []av.Runway, na
 		byTransition[key] = append(byTransition[key], rec)
 	}
 
-	bothParallels := make(map[string]av.WaypointArray)
+	bothParallels := make(map[av.RunwayID]av.WaypointArray)
 	for _, key := range keys {
 		routeType, transition := key[0], key[1:]
 		runwayTransition := strings.HasPrefix(transition, "RW")
@@ -106,7 +106,7 @@ func parseSID(recs []ssaRecord, icao av.ICAOAirportCode, runways []av.Runway, na
 			for _, rwy := range sidTransitionRunways(transition, runways) {
 				r := wps.Clone()
 				if r[0].Fix == "" {
-					r[0].Fix = string(icao) + "-" + av.OppositeRunwayId(rwy)
+					r[0].Fix = string(icao) + "-" + string(rwy.Opposite())
 				}
 				if strings.HasSuffix(transition, "B") {
 					bothParallels[rwy] = r
@@ -136,17 +136,17 @@ func parseSID(recs []ssaRecord, icao av.ICAOAirportCode, runways []av.Runway, na
 // sidTransitionRunways returns the airport's runways a SID runway transition
 // applies to: RW04L is 4L, RW04 is 4, and RW04B is each of the parallels
 // 4L, 4R, and 4C.
-func sidTransitionRunways(transition string, runways []av.Runway) []string {
+func sidTransitionRunways(transition string, runways []av.Runway) []av.RunwayID {
 	id := strings.TrimPrefix(transition, "RW")
 	id = strings.TrimPrefix(id, "0")
 
-	ids := util.MapSlice(runways, func(r av.Runway) string { return r.Id })
+	ids := util.MapSlice(runways, func(r av.Runway) av.RunwayID { return r.Id })
 	if num, both := strings.CutSuffix(id, "B"); both {
-		return util.FilterSlice(ids, func(id string) bool {
-			return id != num && strings.TrimRight(id, "LRC") == num
+		return util.FilterSlice(ids, func(id av.RunwayID) bool {
+			return string(id) != num && strings.TrimRight(string(id), "LRC") == num
 		})
 	}
-	return util.FilterSlice(ids, func(rwy string) bool { return rwy == id })
+	return util.FilterSlice(ids, func(rwy av.RunwayID) bool { return rwy == av.RunwayID(id) })
 }
 
 // parseSIDLegs converts the legs of one SID transition to waypoints. Legs
@@ -584,7 +584,7 @@ func parseApproach(recs []ssaRecord, fixes map[string]Fix, navaids map[string]Na
 			center = true
 		}
 		if ch >= '1' && ch <= '9' {
-			appr.Runway = appr.Id[i+1:] // +1 since range is over [1:]
+			appr.Runway = av.RunwayID(appr.Id[i+1:]) // +1 since range is over [1:]
 			if center {
 				appr.Runway += "C"
 			}
@@ -599,7 +599,7 @@ func parseApproach(recs []ssaRecord, fixes map[string]Fix, navaids map[string]Na
 		if appr.Id[1] >= 'W' && appr.Id[1] <= 'Z' {
 			appr.FullName += string(appr.Id[1]) + " "
 		}
-		appr.FullName += "Runway " + appr.Runway
+		appr.FullName += "Runway " + string(appr.Runway)
 	}
 
 	/*

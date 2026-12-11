@@ -388,15 +388,15 @@ func (l recordedLookups) Holds(fix string) ([]av.Hold, bool) {
 	return r.Value, r.OK
 }
 
-func (l recordedLookups) Runway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
+func (l recordedLookups) Runway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool) {
 	var r nav.LookupResult[av.Runway]
-	l.answer("runway", string(airport)+"/"+runway, &r)
+	l.answer("runway", string(airport)+"/"+string(runway), &r)
 	return r.Value, r.OK
 }
 
-func (l recordedLookups) OppositeRunway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
+func (l recordedLookups) OppositeRunway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool) {
 	var r nav.LookupResult[av.Runway]
-	l.answer("opposite_runway", string(airport)+"/"+runway, &r)
+	l.answer("opposite_runway", string(airport)+"/"+string(runway), &r)
 	return r.Value, r.OK
 }
 

@@ -382,10 +382,10 @@ func (a recordedAnswers) Holds(fix string) ([]av.Hold, bool) {
 	return recorded[[]av.Hold](a, "holds", fix)
 }
 
-func (a recordedAnswers) Runway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
-	return recorded[av.Runway](a, "runway", string(airport)+"/"+runway)
+func (a recordedAnswers) Runway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool) {
+	return recorded[av.Runway](a, "runway", string(airport)+"/"+string(runway))
 }
 
-func (a recordedAnswers) OppositeRunway(airport av.ICAOAirportCode, runway string) (av.Runway, bool) {
-	return recorded[av.Runway](a, "opposite_runway", string(airport)+"/"+runway)
+func (a recordedAnswers) OppositeRunway(airport av.ICAOAirportCode, runway av.RunwayID) (av.Runway, bool) {
+	return recorded[av.Runway](a, "opposite_runway", string(airport)+"/"+string(runway))
 }

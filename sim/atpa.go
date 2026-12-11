@@ -33,11 +33,11 @@ func initATPAVolumeState(airports map[av.ICAOAirportCode]*av.Airport) map[av.ICA
 	return result
 }
 
-func initATPARunwayState(airports map[av.ICAOAirportCode]*av.Airport) map[av.ICAOAirportCode]map[string]*ATPARunwayState {
-	result := make(map[av.ICAOAirportCode]map[string]*ATPARunwayState)
+func initATPARunwayState(airports map[av.ICAOAirportCode]*av.Airport) map[av.ICAOAirportCode]map[av.RunwayID]*ATPARunwayState {
+	result := make(map[av.ICAOAirportCode]map[av.RunwayID]*ATPARunwayState)
 	for icao, ap := range airports {
 		if len(ap.ATPARunways) > 0 {
-			result[icao] = make(map[string]*ATPARunwayState)
+			result[icao] = make(map[av.RunwayID]*ATPARunwayState)
 			for rwy := range ap.ATPARunways {
 				result[icao][rwy] = &ATPARunwayState{}
 			}
@@ -75,7 +75,7 @@ func (ss *CommonState) IsATPAVolumeDisabled(volumeId string) bool {
 
 // IsReducedSeparationEnabled reports whether 2.5nm in-trail separation is
 // authorized for the runway and has not been inhibited.
-func (ss *CommonState) IsReducedSeparationEnabled(icao av.ICAOAirportCode, rwy string) bool {
+func (ss *CommonState) IsReducedSeparationEnabled(icao av.ICAOAirportCode, rwy av.RunwayID) bool {
 	state, ok := ss.ATPARunwayState[icao][rwy]
 	return ok && ss.Airports[icao].ATPARunways[rwy].ReducedSeparation && !state.ReducedSeparationDisabled
 }
@@ -139,20 +139,21 @@ func (s *Sim) ConfigureATPA(op ATPAConfigOp, id string) (msg string, err error) 
 
 	// 8.40: Enable/disable 2.5nm reduced separation for a runway
 	if op == ATPAEnableReduced25 || op == ATPADisableReduced25 {
+		rwy := av.RunwayID(id)
 		icao, ok := util.SeqLookupFunc(slices.Values(util.SortedMapKeys(s.State.Airports)), func(icao av.ICAOAirportCode) bool {
-			r, ok := s.State.Airports[icao].ATPARunways[id]
+			r, ok := s.State.Airports[icao].ATPARunways[rwy]
 			return ok && r.ReducedSeparation
 		})
 		if !ok {
 			return "", ErrRunwayNot25nm
 		}
 		if !util.SeqContainsFunc(maps.Values(s.State.Airports[icao].ATPAVolumes), func(vol *av.ATPAVolume) bool {
-			return vol.Runway == id && !s.State.ATPAVolumeState[icao][vol.Id].Disabled
+			return vol.Runway == rwy && !s.State.ATPAVolumeState[icao][vol.Id].Disabled
 		}) {
 			return "", ErrVolumeDisabled
 		}
 
-		rwyState := s.State.ATPARunwayState[icao][id]
+		rwyState := s.State.ATPARunwayState[icao][rwy]
 		if op == ATPAEnableReduced25 {
 			if !rwyState.ReducedSeparationDisabled {
 				return "NO CHANGE", nil

@@ -88,7 +88,7 @@ type Aircraft struct {
 	ArrivalFlow           string
 	ArrivalIndex          int
 	STAR                  string
-	STARRunwayWaypoints   map[string]av.WaypointArray
+	STARRunwayWaypoints   map[av.RunwayID]av.WaypointArray
 	GotContactTower       bool
 	AskedAboutTowerSwitch bool
 	// ConditionalContact is a frequency change the controller told the
@@ -354,8 +354,8 @@ func (ac *Aircraft) refreshSeenTraffic(now Time, aircraft map[av.ADSBCallsign]*A
 // aircraft's STAR to each runway. Speech recognition takes them as fixes of
 // the approaches to the runway: "expect the ILS runway 9R, cleared direct
 // YABBA" names one of the transition to 9R.
-func (ac *Aircraft) STARRunwayFixes() map[string][]string {
-	fixes := make(map[string][]string)
+func (ac *Aircraft) STARRunwayFixes() map[av.RunwayID][]string {
+	fixes := make(map[av.RunwayID][]string)
 	for rwy, wps := range ac.STARRunwayWaypoints {
 		for _, wp := range wps {
 			if av.IsNamedFix(wp.Fix) && !slices.Contains(fixes[rwy], wp.Fix) {
@@ -686,7 +686,7 @@ func (ac *Aircraft) FlyPresentHeading(simTime Time, delayReduction time.Duration
 // FlyRunwayHeading has the aircraft fly the heading of the runway of the
 // approach it was cleared for or of the one it departed or went around from.
 func (ac *Aircraft) FlyRunwayHeading(simTime Time, delayReduction time.Duration) speech.CommandIntent {
-	var departed string
+	var departed av.RunwayID
 	if ac.IsDeparture() {
 		departed = ac.DepartureRunway.Base()
 	}
@@ -843,7 +843,7 @@ func (ac *Aircraft) ExpectApproach(id string, ap *av.Airport) speech.CommandInte
 	return intent
 }
 
-func (ac *Aircraft) ExpectRunway(rwy string) speech.CommandIntent {
+func (ac *Aircraft) ExpectRunway(rwy av.RunwayID) speech.CommandIntent {
 	previous := ac.Nav.Approach.Assigned
 	intent := ac.Nav.ExpectRunway(rwy, ac.STARRunwayWaypoints[rwy])
 	if ac.Nav.Approach.Assigned != previous {
@@ -972,7 +972,7 @@ func (ac *Aircraft) InterceptApproachAtPassedFix(fix string) speech.CommandInten
 	return ac.Nav.InterceptApproach(fix)
 }
 
-func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, activeRunways []string, cruise CruiseLimits,
+func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, activeRunways []av.RunwayID, cruise CruiseLimits,
 	delays nav.PilotDelays, nmPerLongitude float32, magneticVariation float32,
 	model *wx.Model, simTime Time, r *rand.Rand, lg *log.Logger) error {
 	ac.STAR = arr.STAR
@@ -1111,7 +1111,7 @@ func (ac *Aircraft) ContactMessage() *speech.RadioTransmission {
 	reportHeading := !ac.IsDeparture() || ac.ReportDepartureHeading
 	var runway string
 	if ac.Nav.Approach.Assigned != nil {
-		runway = ac.Nav.Approach.Assigned.Runway
+		runway = string(ac.Nav.Approach.Assigned.Runway)
 	}
 	return ac.Nav.ContactMessage(ac.STAR, runway, reportHeading, ac.IsDeparture())
 }
@@ -1162,7 +1162,7 @@ func (ac *Aircraft) OnApproach(checkAltitude bool) bool {
 
 // onShortFinal reports whether the aircraft is within 2nm of the end of its
 // assigned approach to the given runway.
-func (ac *Aircraft) onShortFinal(runway string) bool {
+func (ac *Aircraft) onShortFinal(runway av.RunwayID) bool {
 	if ac.Nav.Approach.Assigned == nil || ac.Nav.Approach.Assigned.Runway != runway {
 		return false
 	}

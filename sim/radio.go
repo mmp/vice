@@ -939,7 +939,7 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 	case PendingTransmissionRequestVisual:
 		runway := ""
 		if ac.Nav.Approach.Assigned != nil {
-			runway = ac.Nav.Approach.Assigned.Runway
+			runway = string(ac.Nav.Approach.Assigned.Runway)
 		}
 
 		// Pilot just reports field in sight and requests "the visual" —

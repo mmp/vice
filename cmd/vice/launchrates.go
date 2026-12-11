@@ -61,7 +61,7 @@ func drawPublishedDepartureUI(lc *sim.LaunchConfig, p platform.Platform) (change
 					}
 
 					imgui.TableNextColumn()
-					imgui.Text(runway.Base()) // don't include extras in the UI
+					imgui.Text(string(runway.Base())) // don't include extras in the UI
 					imgui.TableNextColumn()
 
 					imgui.PushIDStr(category)
@@ -222,7 +222,7 @@ func drawDepartureUI(lc *sim.LaunchConfig, p platform.Platform) (changed bool) {
 					}
 
 					imgui.TableNextColumn()
-					rshort := runway.Base() // don't include extras in the UI
+					rshort := string(runway.Base()) // don't include extras in the UI
 					imgui.Text(rshort)
 					imgui.TableNextColumn()
 

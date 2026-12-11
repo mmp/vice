@@ -110,7 +110,7 @@ type Approach struct {
 	Id        string          `json:"cifp_id"`
 	FullName  string          `json:"full_name"`
 	Type      ApproachType    `json:"type"`
-	Runway    string          `json:"runway"`
+	Runway    RunwayID        `json:"runway"`
 	Waypoints []WaypointArray `json:"waypoints"`
 
 	// CirclingOnly is set for CIFP approaches that have only circle-to-land
@@ -205,7 +205,7 @@ func (ap *Approach) finalizeReportingPoints(loc Locator, airport math.Point2LL, 
 // DefaultFullName is the name of an approach that neither the scenario nor
 // the CIFP names: its type and runway.
 func (ap Approach) DefaultFullName() string {
-	return ap.Type.String() + " Runway " + ap.Runway
+	return ap.Type.String() + " Runway " + string(ap.Runway)
 }
 
 // InitializeWaypoints resolves waypoint locations and adds the runway
@@ -234,7 +234,7 @@ func (ap *Approach) InitializeWaypoints(icao ICAOAirportCode, db Database, nmPer
 		// Add the final fix at the runway threshold.
 		alt := rwy.Elevation + rwy.ThresholdCrossingHeight
 		thresholdWP := Waypoint{
-			Fix:      "_" + ap.Runway + "_THRESHOLD",
+			Fix:      "_" + string(ap.Runway) + "_THRESHOLD",
 			Location: rwy.Threshold,
 			Flags:    WaypointFlagFlyOver,
 		}
@@ -293,7 +293,7 @@ func (ap *Approach) localizerTurnWaypoint(nmPerLongitude, magneticVariation floa
 	if !pastLastFix || !shortOfThreshold {
 		return Waypoint{}, false
 	}
-	return Waypoint{Fix: "_" + ap.Runway + "_LOC_TURN", Location: math.NM2LL(p, nmPerLongitude)}, true
+	return Waypoint{Fix: "_" + string(ap.Runway) + "_LOC_TURN", Location: math.NM2LL(p, nmPerLongitude)}, true
 }
 
 // FAFSegment returns the route that carries the approach's final through

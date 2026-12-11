@@ -539,7 +539,7 @@ func (s *Sim) SetLaunchConfig(tcw TCW, lc LaunchConfig, published []traffic.Flig
 	for name, rate := range util.SortedMap(lc.VFRAirportRates) {
 		r := scaleRate(rate, lc.VFRDepartureRateScale)
 		rwy := s.State.VFRRunways[name]
-		s.DepartureState[name][av.RunwayID(rwy.Id)].setVFRRate(s, r)
+		s.DepartureState[name][rwy.Id].setVFRRate(s, r)
 	}
 
 	if lc.VFRDepartureRateScale != old.VFRDepartureRateScale {
@@ -587,7 +587,7 @@ func (s *Sim) validateLaunchConfig(lc LaunchConfig) error {
 		}
 	}
 	for ap := range lc.VFRAirportRates {
-		if s.DepartureState[ap][av.RunwayID(s.State.VFRRunways[ap].Id)] == nil {
+		if s.DepartureState[ap][s.State.VFRRunways[ap].Id] == nil {
 			return ErrInvalidLaunchConfig
 		}
 	}

@@ -352,7 +352,7 @@ func TestParseARINC424RunwayStart(t *testing.T) {
 
 	runways := result.Airports["KSLC"].Runways
 	rwy := func(id string) av.Runway {
-		i := slices.IndexFunc(runways, func(r av.Runway) bool { return r.Id == id })
+		i := slices.IndexFunc(runways, func(r av.Runway) bool { return string(r.Id) == id })
 		if i == -1 {
 			t.Fatalf("no runway %s in %v", id, runways)
 		}
@@ -611,7 +611,7 @@ func TestParseARINC424SID(t *testing.T) {
 		t.Fatalf("expected KJFK DEEZZ6 SID, got %v", result.Airports["KJFK"].SIDs)
 	}
 
-	runways := map[string]string{
+	runways := map[av.RunwayID]string{
 		"4L":  "KJFK-22R/h044/@a520+ PONAE/flyover/h099",
 		"4R":  "KJFK-22L/h044/@a520+/h099",
 		"31L": "KJFK-13R/h314/@a520+/ld SKORR/a2500+/s210- CESID/a2500+/s250- YNKEE/t187",
@@ -638,7 +638,8 @@ func TestParseARINC424SID(t *testing.T) {
 	}
 
 	for _, tc := range []struct {
-		runway, transition, exit, want string
+		runway                 av.RunwayID
+		transition, exit, want string
 	}{
 		{"31L", "", "CANDR", "KJFK-13R/h314/@a520+/ld SKORR/a2500+/s210- CESID/a2500+/s250- YNKEE/t187 DEEZZ HEERO KURNL CANDR"},
 		{"31L", "", "TOWIN", "KJFK-13R/h314/@a520+/ld SKORR/a2500+/s210- CESID/a2500+/s250- YNKEE/t187 DEEZZ HEERO KURNL CANDR TOWIN"},
@@ -668,8 +669,10 @@ func TestParseARINC424SID(t *testing.T) {
 // runwayTransition is a SID runway transition and the waypoints it is
 // expected to encode to.
 type runwayTransition struct {
-	airport           av.ICAOAirportCode
-	sid, runway, want string
+	airport av.ICAOAirportCode
+	sid     string
+	runway  av.RunwayID
+	want    string
 }
 
 func checkRunwayTransitions(t *testing.T, result ARINC424Result, tests []runwayTransition) {
@@ -849,7 +852,7 @@ func TestCIFPRoutesRoundTrip(t *testing.T) {
 		ap := DB.Airports[icao]
 		for name, sid := range ap.SIDs {
 			for rwy, wps := range sid.RunwayTransitions {
-				check(string(icao)+" "+name+" runway "+rwy, wps)
+				check(string(icao)+" "+name+" runway "+string(rwy), wps)
 			}
 			check(string(icao)+" "+name, sid.Common)
 			for tr, wps := range sid.EnrouteTransitions {
@@ -862,7 +865,7 @@ func TestCIFPRoutesRoundTrip(t *testing.T) {
 			}
 			check(string(icao)+" "+name, star.Common)
 			for rwy, wps := range star.RunwayWaypoints {
-				check(string(icao)+" "+name+" runway "+rwy, wps)
+				check(string(icao)+" "+name+" runway "+string(rwy), wps)
 			}
 		}
 		for name, appr := range ap.Approaches {

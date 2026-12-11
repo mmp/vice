@@ -55,7 +55,7 @@ func (c *NewSimConfiguration) initWeatherFilter() {
 			return
 		}
 		for _, rwy := range dbap.Runways {
-			if rwy.Id == id.Base() {
+			if rwy.Id.SameRunway(id) {
 				// HeadingVector expects TrueHeading; we pass magnetic headings here,
 				// but the constant magnetic variation cancels in the vector average.
 				sumRunwayVecs = math.Add2f(sumRunwayVecs, math.HeadingVector(math.TrueHeading(rwy.Heading)))

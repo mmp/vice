@@ -46,7 +46,7 @@ func (s *Sim) ExpectApproach(tcw TCW, callsign av.ADSBCallsign, approach string)
 
 // ExpectRunway tells the pilot to expect the runway. The aircraft flies its
 // arrival's transition to the runway if the arrival has one.
-func (s *Sim) ExpectRunway(tcw TCW, callsign av.ADSBCallsign, runway string) (speech.CommandIntent, error) {
+func (s *Sim) ExpectRunway(tcw TCW, callsign av.ADSBCallsign, runway av.RunwayID) (speech.CommandIntent, error) {
 	if ac, ok := s.Aircraft[callsign]; ok && s.State.Airports[ac.ArrivalAirport] == nil {
 		return nil, av.ErrUnknownAirport
 	}
@@ -74,7 +74,7 @@ func (s *Sim) ClearedApproach(tcw TCW, callsign av.ADSBCallsign, approach string
 				rwy, _, _ := strings.Cut(id, "/LAHSO")
 				// Pilot must have the field or approach-cleared preceding
 				// traffic in sight before accepting a visual approach clearance.
-				if traffic, seen := s.recentApproachTrafficInSightForRunway(ac, rwy); traffic != nil {
+				if traffic, seen := s.recentApproachTrafficInSightForRunway(ac, av.RunwayID(rwy)); traffic != nil {
 					seen.FollowingOnVisualApproach = true
 					following = &nav.FollowTraffic{
 						Position: traffic.Position(),
@@ -129,10 +129,11 @@ func (s *Sim) resolveClearedApproach(ac *Aircraft, approach, fix string) (string
 		if assigned == nil {
 			return "", speech.MakeUnableIntent("unable. Which runway is the visual approach for?")
 		}
-		return "_VIS" + assigned.Runway + lahso, nil
+		return "_VIS" + string(assigned.Runway) + lahso, nil
 	}
 
-	runway, runwayNamed := strings.CutPrefix(id, "RWY")
+	rwy, runwayNamed := strings.CutPrefix(id, "RWY")
+	runway := av.RunwayID(rwy)
 	if id != "" && !runwayNamed {
 		return approach, nil
 	}
@@ -153,13 +154,13 @@ func (s *Sim) resolveClearedApproach(ac *Aircraft, approach, fix string) (string
 // of identifier, that the aircraft's route leads onto, through fix if it
 // is given. It is to runway, or if runway is "", to a runway in use for
 // arrivals. It returns "" if there is none.
-func (s *Sim) choosePilotsApproach(ac *Aircraft, runway, fix string) string {
+func (s *Sim) choosePilotsApproach(ac *Aircraft, runway av.RunwayID, fix string) string {
 	ap := s.State.Airports[ac.ArrivalAirport]
 	if ap == nil {
 		return ""
 	}
 	inUse := s.State.ActiveArrivalRunways(ac.ArrivalAirport)
-	toRunway := func(r string) bool {
+	toRunway := func(r av.RunwayID) bool {
 		if runway != "" {
 			return r == runway
 		}
@@ -252,7 +253,7 @@ func (s *Sim) requestedApproach(ac *Aircraft) string {
 	runways := s.State.ActiveArrivalRunways(ac.ArrivalAirport)
 	if vmc {
 		for _, rwy := range runways {
-			options = append(options, option{"Visual Approach Runway " + rwy, weight(av.VisualApproach)})
+			options = append(options, option{"Visual Approach Runway " + string(rwy), weight(av.VisualApproach)})
 		}
 	}
 	for _, id := range slices.Sorted(maps.Keys(ap.Approaches)) {
@@ -348,7 +349,7 @@ func (s *Sim) CancelApproachClearance(tcw TCW, callsign av.ADSBCallsign) (speech
 // reported in sight by ac that is landing the same runway at the same airport,
 // together with ac's sighting of it. The pilot keeps it for as long as they can
 // still see it out the window, however long ago the controller called it.
-func (s *Sim) recentApproachTrafficInSightForRunway(ac *Aircraft, runway string) (*Aircraft, *SeenAircraft) {
+func (s *Sim) recentApproachTrafficInSightForRunway(ac *Aircraft, runway av.RunwayID) (*Aircraft, *SeenAircraft) {
 	for i := len(ac.SeenTraffic) - 1; i >= 0; i-- {
 		seen := &ac.SeenTraffic[i]
 		traffic, ok := s.Aircraft[seen.Callsign]

@@ -56,7 +56,7 @@ func (lc *LaunchConfig) patternSpawnRate() float32 {
 
 // vfrRunwayId returns the id of the airport's VFR runway, or "" if it has
 // none.
-func (s *Sim) vfrRunwayId(airport av.ICAOAirportCode) string {
+func (s *Sim) vfrRunwayId(airport av.ICAOAirportCode) av.RunwayID {
 	if rwy, _, ok := s.vfrRunway(airport); ok {
 		return rwy.Id
 	}
@@ -299,7 +299,7 @@ func (s *Sim) spawnPatternAircraft() {
 		wps := generatePatternLap(rwy, opp, faaAP.Elevation, patternCeiling,
 			patternScale(db.DB.AircraftPerformance[ac.AircraftType]), s.State.MagneticVariation)
 
-		err := ac.InitializeVFRDeparture(ap, av.RunwayID(rwy.Id), wps, s.PilotDelays, false, s.State.NmPerLongitude,
+		err := ac.InitializeVFRDeparture(ap, rwy.Id, wps, s.PilotDelays, false, s.State.NmPerLongitude,
 			s.State.MagneticVariation, s.wxModel, now, s.Rand, s.lg)
 		if err != nil {
 			s.lg.Warn("failed to initialize pattern aircraft", slog.Any("error", err))
@@ -312,7 +312,7 @@ func (s *Sim) spawnPatternAircraft() {
 		// Record as a departure for sequencing
 		depac := makeDepartureAircraft(ac, now, 0 /* no wait at the gate */)
 		depac.LaunchTime = now
-		for _, depState := range s.samePavementRunways(name, av.RunwayID(rwy.Id)) {
+		for _, depState := range s.samePavementRunways(name, rwy.Id) {
 			depState.LastDeparture = &depac
 		}
 
@@ -334,7 +334,7 @@ func (s *Sim) spawnPatternAircraft() {
 // runway at the given airport.
 func (s *Sim) canLaunchPattern(airport av.ICAOAirportCode, rwy av.Runway) bool {
 	// Check recent departures on same runway
-	for _, state := range s.samePavementRunways(airport, av.RunwayID(rwy.Id)) {
+	for _, state := range s.samePavementRunways(airport, rwy.Id) {
 		if state.LastDeparture != nil && s.State.SimTime.Sub(state.LastDeparture.LaunchTime) < 90*time.Second {
 			return false
 		}
@@ -477,7 +477,7 @@ func (s *Sim) resetPatternLap(ac *Aircraft) {
 }
 
 // recordPatternTouchAndGo records a touch-and-go for departure sequencing.
-func (s *Sim) recordPatternTouchAndGo(ac *Aircraft, airport av.ICAOAirportCode, rwyId string) {
+func (s *Sim) recordPatternTouchAndGo(ac *Aircraft, airport av.ICAOAirportCode, rwyId av.RunwayID) {
 	for _, state := range s.samePavementRunways(airport, av.RunwayID(rwyId)) {
 		state.LastArrivalLandingTime = s.State.SimTime
 		state.LastArrivalFlightRules = av.FlightRulesVFR

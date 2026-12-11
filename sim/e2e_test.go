@@ -293,10 +293,10 @@ func TestE2E_STTToSim(t *testing.T) {
 
 			// CVA/EVA runway validation and visual-path setup use db.DB runway data.
 			runways := []av.Runway{
-				{Id: runway, Heading: 180, Threshold: [2]float32{0, 0}, Elevation: 13},
+				{Id: av.RunwayID(runway), Heading: 180, Threshold: [2]float32{0, 0}, Elevation: 13},
 			}
 			if lahsoRunway != "" {
-				runways = append(runways, av.Runway{Id: lahsoRunway, Heading: 260, Threshold: [2]float32{0, 0}, Elevation: 13})
+				runways = append(runways, av.Runway{Id: av.RunwayID(lahsoRunway), Heading: 260, Threshold: [2]float32{0, 0}, Elevation: 13})
 			}
 			db.DB.Airports["KJFK"] = db.Airport{
 				Id:        "KJFK",
@@ -312,8 +312,8 @@ func TestE2E_STTToSim(t *testing.T) {
 			s.State.Airports["KJFK"] = &av.Airport{
 				Location: [2]float32{0, 0},
 				Approaches: map[string]*av.Approach{
-					"I" + runway: {Type: av.ILSApproach, Runway: runway},
-					"V" + runway: {Type: av.ChartedVisualApproach, Runway: runway},
+					"I" + runway: {Type: av.ILSApproach, Runway: av.RunwayID(runway)},
+					"V" + runway: {Type: av.ChartedVisualApproach, Runway: av.RunwayID(runway)},
 				},
 			}
 
@@ -490,7 +490,7 @@ func TestATISCorrectionPreservesApproach(t *testing.T) {
 	ac.Nav.FlightState.ArrivalAirport = av.Waypoint{Fix: "KOAK"}
 	ac.Nav.Approach = nav.Approach{}
 	ac.Nav.Waypoints = av.WaypointArray{{Fix: "BOYYS"}, {Fix: "HOPTA"}, {Fix: "KOAK"}}
-	ac.STARRunwayWaypoints = map[string]av.WaypointArray{
+	ac.STARRunwayWaypoints = map[av.RunwayID]av.WaypointArray{
 		"30": {{Fix: "HOPTA"}, {Fix: "ALLXX"}, {Fix: "CRSEN"}},
 	}
 	s.State.Airports["KOAK"] = &av.Airport{Approaches: map[string]*av.Approach{

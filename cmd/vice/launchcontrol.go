@@ -241,7 +241,7 @@ func (lc *LaunchControlWindow) Draw(p platform.Platform, config *Config) {
 					}
 
 					imgui.TableNextColumn()
-					imgui.Text(slot.Runway.Base())
+					imgui.Text(string(slot.Runway.Base()))
 					imgui.TableNextColumn()
 					imgui.Text(slot.Category)
 

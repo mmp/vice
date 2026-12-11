@@ -193,8 +193,8 @@ func (t *Transcriber) BuildAircraftContext(
 			// Add active approaches for the arrival airport
 			if ap, ok := state.Airports[trk.ArrivalAirport]; ok {
 				for _, rwy := range state.ActiveArrivalRunways(trk.ArrivalAirport) {
-					for _, phrase := range visualApproachTelephonyVariants(rwy) {
-						sttAc.CandidateVisualApproaches[phrase] = rwy
+					for _, phrase := range visualApproachTelephonyVariants(string(rwy)) {
+						sttAc.CandidateVisualApproaches[phrase] = string(rwy)
 					}
 
 					for code, appr := range ap.Approaches {
@@ -221,8 +221,9 @@ func (t *Transcriber) BuildAircraftContext(
 							}
 						}
 					}
-					intersecting := av.IntersectingRunways(db.Lookups{}, trk.ArrivalAirport, av.RunwayID(rwy), state.NmPerLongitude, 0.5)
-					sttAc.LAHSORunways = append(sttAc.LAHSORunways, intersecting...)
+					for _, r := range av.IntersectingRunways(db.Lookups{}, trk.ArrivalAirport, rwy, state.NmPerLongitude, 0.5) {
+						sttAc.LAHSORunways = append(sttAc.LAHSORunways, string(r))
+					}
 				}
 			}
 		}

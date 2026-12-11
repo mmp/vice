@@ -205,7 +205,7 @@ func TestATPAVolumesCurvedFinal(t *testing.T) {
 func TestATPARunwaySettings(t *testing.T) {
 	ap, thr35, nmPerLongitude := atpaTestAirport(t, nil)
 	ap.Approaches = map[string]*Approach{"I35": atpaTestFinal(ILSApproach, thr35, 0, false)}
-	ap.ATPARunways = map[string]*ATPARunway{
+	ap.ATPARunways = map[RunwayID]*ATPARunway{
 		"35": {ReducedSeparation: true, ATPAVolumeGeometry: ATPAVolumeGeometry{Length: 20, LeftWidth: 6000, Ceiling: 3000}},
 	}
 	var e util.ErrorLogger
@@ -232,14 +232,14 @@ func TestATPARunwaySettings(t *testing.T) {
 
 	for _, tc := range []struct {
 		name string
-		key  string
+		key  RunwayID
 		err  string
 	}{
 		{"a suffix on the runway", "35 ATPA BOX", "is not a runway"},
 		{"no approaches", "17", "no approaches land"},
 		{"unknown runway", "9", "is not a runway"},
 	} {
-		ap.ATPARunways = map[string]*ATPARunway{tc.key: {}}
+		ap.ATPARunways = map[RunwayID]*ATPARunway{tc.key: {}}
 		var e util.ErrorLogger
 		ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, &e)
 		if !strings.Contains(e.String(), tc.err) {

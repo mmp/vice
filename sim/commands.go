@@ -412,7 +412,7 @@ func (s *Sim) ClimbViaSID(tcw TCW, callsign av.ADSBCallsign, exceptAlt *float32,
 // DescendViaSTAR has the aircraft descend via its STAR, except to
 // maintain exceptAlt if it is non-nil. A runway, or the direction of
 // landing, names the STAR's runway transition to fly.
-func (s *Sim) DescendViaSTAR(tcw TCW, callsign av.ADSBCallsign, exceptAlt *float32, runway, landing string,
+func (s *Sim) DescendViaSTAR(tcw TCW, callsign av.ADSBCallsign, exceptAlt *float32, runway av.RunwayID, landing string,
 	delayReduction time.Duration) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
@@ -435,7 +435,7 @@ func (s *Sim) DescendViaSTAR(tcw TCW, callsign av.ADSBCallsign, exceptAlt *float
 // fly, and the pilot only reads back what was said. For a direction, an
 // arrival runway in use comes first, and then the transitions in runway
 // order.
-func (s *Sim) starRunwayTransition(ac *Aircraft, runway, landing string) (*nav.RunwayTransition, speech.CommandIntent) {
+func (s *Sim) starRunwayTransition(ac *Aircraft, runway av.RunwayID, landing string) (*nav.RunwayTransition, speech.CommandIntent) {
 	if runway == "" && landing == "" {
 		return nil, nil
 	}
@@ -445,12 +445,12 @@ func (s *Sim) starRunwayTransition(ac *Aircraft, runway, landing string) (*nav.R
 	}
 	if landing != "" {
 		heading := map[string]math.MagneticHeading{"north": 360, "south": 180, "east": 90, "west": 270}[landing]
-		faces := func(rwy string) bool {
+		faces := func(rwy av.RunwayID) bool {
 			r, ok := av.LookupRunway(db.Lookups{}, ac.ArrivalAirport, rwy)
 			return ok && math.HeadingDifference(r.Heading, heading) <= 45
 		}
 		active := s.State.ActiveArrivalRunways(ac.ArrivalAirport)
-		inUse := func(rwy string) bool { return slices.Contains(active, rwy) }
+		inUse := func(rwy av.RunwayID) bool { return slices.Contains(active, rwy) }
 		candidates := slices.Sorted(util.FilterSeq(maps.Keys(ac.STARRunwayWaypoints), faces))
 		if len(candidates) == 0 {
 			return nil, speech.MakeUnableIntent("unable. Our arrival has no transition landing " + landing)
@@ -459,7 +459,7 @@ func (s *Sim) starRunwayTransition(ac *Aircraft, runway, landing string) (*nav.R
 	}
 	wps, ok := ac.STARRunwayWaypoints[runway]
 	if !ok {
-		return nil, speech.MakeUnableIntent("unable. Our arrival has no runway {rwy} transition", runway)
+		return nil, speech.MakeUnableIntent("unable. Our arrival has no runway {rwy} transition", string(runway))
 	}
 	t.Runway, t.Waypoints = runway, wps
 	return t, nil

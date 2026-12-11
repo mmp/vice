@@ -49,7 +49,7 @@ const ReducedSeparationDistance = 10
 // distinct final approach course to each of its runways.
 type ATPAVolume struct {
 	Id     string
-	Runway string
+	Runway RunwayID
 
 	// Path is the final approach course in the direction of flight, ending
 	// at the runway threshold. The volume extends LeftWidth and RightWidth
@@ -125,7 +125,7 @@ func (ap *Airport) finalizeATPAVolumes(icao ICAOAirportCode, db Database, nmPerL
 	e *util.ErrorLogger) {
 	elevation := db.AirportElevation(icao)
 	for rwy, r := range util.SortedMap(ap.ATPARunways) {
-		e.Push("ATPA " + rwy)
+		e.Push("ATPA " + string(rwy))
 		if dbr, ok := LookupRunway(db, icao, rwy); !ok || dbr.Id != rwy {
 			e.ErrorString("%q is not a runway; the settings are keyed by runway, one of %s", rwy, db.ValidRunways(icao))
 		} else if len(ap.ApproachesToRunway(rwy)) == 0 {
@@ -136,7 +136,7 @@ func (ap *Airport) finalizeATPAVolumes(icao ICAOAirportCode, db Database, nmPerL
 	}
 
 	if ap.ATPARunways == nil {
-		ap.ATPARunways = make(map[string]*ATPARunway)
+		ap.ATPARunways = make(map[RunwayID]*ATPARunway)
 	}
 	ap.ATPAVolumes = make(map[string]*ATPAVolume)
 	for _, rwy := range db.AirportRunways(icao) {
@@ -178,10 +178,10 @@ func (ap *Airport) finalizeATPAVolumes(icao ICAOAirportCode, db Database, nmPerL
 					continue
 				}
 
-				_, named := ap.ATPAVolumes[rwy.Id]
+				_, named := ap.ATPAVolumes[string(rwy.Id)]
 				straightIn := straight && math.HeadingDifference(hdg, appr.RunwayHeading()) <= maxLocalizerOffset
 				vol := &ATPAVolume{
-					Id:                 util.Select(straightIn && !named, rwy.Id, name),
+					Id:                 util.Select(straightIn && !named, string(rwy.Id), name),
 					Runway:             rwy.Id,
 					Path:               path,
 					Threshold:          rwy.Threshold,

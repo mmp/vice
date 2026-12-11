@@ -241,7 +241,7 @@ func (s *Sim) buildLaunchSlots() ([]DepartureLaunchSlot, []InboundLaunchSlot) {
 
 		for _, airport := range util.SortedMapKeys(lc.VFRAirportRates) {
 			slot := DepartureLaunchSlot{
-				LaunchFlight: LaunchFlight{Departure: true, Runway: av.RunwayID(s.State.VFRRunways[airport].Id)},
+				LaunchFlight: LaunchFlight{Departure: true, Runway: s.State.VFRRunways[airport].Id},
 				Airport:      airport,
 				Rules:        av.FlightRulesVFR,
 			}

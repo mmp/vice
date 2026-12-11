@@ -14,7 +14,7 @@ import (
 )
 
 type Runway struct {
-	Id      string
+	Id      RunwayID
 	Heading math.MagneticHeading
 	// Threshold is the landing threshold point: the displaced threshold
 	// where the runway has one, as the CIFP gives it.
@@ -31,9 +31,9 @@ type Runway struct {
 // (e.g., "13R.All"). Use Base() for physical runway lookups/comparisons.
 type RunwayID string
 
-func (r RunwayID) Base() string {
+func (r RunwayID) Base() RunwayID {
 	s, _, _ := strings.Cut(string(r), ".")
-	return strings.TrimSpace(s)
+	return RunwayID(strings.TrimSpace(s))
 }
 
 func (r RunwayID) SameRunway(other RunwayID) bool {
@@ -56,7 +56,7 @@ func AirportHasRunway(db Database, airport ICAOAirportCode, runway RunwayID) boo
 	}
 	base := runway.Base()
 	for _, rwy := range db.AirportRunways(airport) {
-		if RunwayID(rwy.Id).Base() == base {
+		if rwy.Id.Base() == base {
 			return true
 		}
 	}
@@ -89,11 +89,11 @@ func cleanRunway(rwy string) string {
 	return rwy[:n]
 }
 
-func LookupRunway(db Database, icao ICAOAirportCode, rwy string) (Runway, bool) {
+func LookupRunway(db Database, icao ICAOAirportCode, rwy RunwayID) (Runway, bool) {
 	if !db.IsPublishedAirport(icao) {
 		return Runway{}, false
 	} else {
-		rwy = cleanRunway(rwy)
+		rwy = RunwayID(cleanRunway(string(rwy)))
 		idx := slices.IndexFunc(db.AirportRunways(icao), func(r Runway) bool { return r.Id == rwy })
 		if idx == -1 {
 			return Runway{}, false
@@ -102,10 +102,10 @@ func LookupRunway(db Database, icao ICAOAirportCode, rwy string) (Runway, bool) 
 	}
 }
 
-// OppositeRunwayId returns the runway ID for the opposite end of the given runway.
+// Opposite returns the runway ID for the opposite end of the given runway.
 // E.g., "13L" -> "31R", "22R" -> "4L", "9" -> "27".
-func OppositeRunwayId(rwy string) string {
-	rwy = cleanRunway(rwy)
+func (r RunwayID) Opposite() RunwayID {
+	rwy := cleanRunway(string(r))
 	if rwy == "" {
 		return ""
 	}
@@ -136,17 +136,17 @@ func OppositeRunwayId(rwy string) string {
 
 	// (v+18)%36 would give 0 for runway 36, so handle 18 specially.
 	if v == 18 {
-		return "36" + ext
+		return RunwayID("36" + ext)
 	}
-	return fmt.Sprintf("%d", (v+18)%36) + ext
+	return RunwayID(fmt.Sprintf("%d", (v+18)%36) + ext)
 }
 
-func LookupOppositeRunway(db Database, icao ICAOAirportCode, rwy string) (Runway, bool) {
+func LookupOppositeRunway(db Database, icao ICAOAirportCode, rwy RunwayID) (Runway, bool) {
 	if !db.IsPublishedAirport(icao) {
 		return Runway{}, false
 	}
 
-	oppRwy := OppositeRunwayId(rwy)
+	oppRwy := rwy.Opposite()
 	if oppRwy == "" {
 		return Runway{}, false
 	}
@@ -159,7 +159,7 @@ func LookupOppositeRunway(db Database, icao ICAOAirportCode, rwy string) (Runway
 }
 
 // runwayEndpoints returns the runway's two thresholds in nm coordinates.
-func runwayEndpoints(db Database, airport ICAOAirportCode, rwy string, nmPerLongitude float32) (p1, p2 [2]float32, ok bool) {
+func runwayEndpoints(db Database, airport ICAOAirportCode, rwy RunwayID, nmPerLongitude float32) (p1, p2 [2]float32, ok bool) {
 	var runway, opp Runway
 	if runway, ok = LookupRunway(db, airport, rwy); !ok {
 		return
@@ -178,7 +178,7 @@ func runwayEndpoints(db Database, airport ICAOAirportCode, rwy string, nmPerLong
 // opposite-direction runway pairs and for parallel runways.
 func RunwayIntersectionPoint(db Database, airport ICAOAirportCode, a, b RunwayID, nmPerLongitude, maxDistNM float32) (math.Point2LL, bool) {
 	aBase, bBase := a.Base(), b.Base()
-	if aBase == bBase || aBase == OppositeRunwayId(bBase) {
+	if aBase == bBase || aBase == bBase.Opposite() {
 		return math.Point2LL{}, false
 	}
 
@@ -211,25 +211,25 @@ func RunwayIntersectionPoint(db Database, airport ICAOAirportCode, a, b RunwayID
 // Use maxDistNM=0 for strict threshold-to-threshold intersection, or a small
 // value (e.g., 0.5) to account for pavement extending past thresholds.
 // Returns both directions for each intersecting runway (e.g., both "13L" and "31R").
-func IntersectingRunways(db Database, airport ICAOAirportCode, rwy RunwayID, nmPerLongitude, maxDistNM float32) []string {
+func IntersectingRunways(db Database, airport ICAOAirportCode, rwy RunwayID, nmPerLongitude, maxDistNM float32) []RunwayID {
 	if !db.IsPublishedAirport(airport) {
 		return nil
 	}
 
-	var intersecting []string
-	seen := make(map[string]bool)
+	var intersecting []RunwayID
+	seen := make(map[RunwayID]bool)
 	for _, otherRwy := range db.AirportRunways(airport) {
-		id := RunwayID(otherRwy.Id).Base()
+		id := otherRwy.Id.Base()
 		if seen[id] {
 			continue
 		}
 
-		if _, ok := RunwayIntersectionPoint(db, airport, rwy, RunwayID(otherRwy.Id), nmPerLongitude, maxDistNM); ok {
+		if _, ok := RunwayIntersectionPoint(db, airport, rwy, otherRwy.Id, nmPerLongitude, maxDistNM); ok {
 			// Add both this runway and its opposite direction
 			seen[id] = true
 			intersecting = append(intersecting, id)
 
-			if oppId := OppositeRunwayId(id); oppId != "" && !seen[oppId] {
+			if oppId := id.Opposite(); oppId != "" && !seen[oppId] {
 				seen[oppId] = true
 				intersecting = append(intersecting, oppId)
 			}

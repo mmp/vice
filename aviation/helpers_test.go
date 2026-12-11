@@ -114,7 +114,7 @@ func (tl testLocator) AirportSTARs(icao ICAOAirportCode) map[string]STAR {
 func (tl testLocator) ValidRunways(icao ICAOAirportCode) string {
 	var ids []string
 	for _, r := range testDB.Airports[icao].Runways {
-		ids = append(ids, r.Id)
+		ids = append(ids, string(r.Id))
 	}
 	return strings.Join(ids, ", ")
 }

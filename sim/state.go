@@ -44,9 +44,9 @@ type DynamicState struct {
 	Paused  bool
 	SimRate float32
 
-	ATPAEnabled     bool                                               // True if ATPA is enabled system-wide
-	ATPAVolumeState map[av.ICAOAirportCode]map[string]*ATPAVolumeState // airport -> volumeId -> state
-	ATPARunwayState map[av.ICAOAirportCode]map[string]*ATPARunwayState // airport -> runway -> state
+	ATPAEnabled     bool                                                    // True if ATPA is enabled system-wide
+	ATPAVolumeState map[av.ICAOAirportCode]map[string]*ATPAVolumeState      // airport -> volumeId -> state
+	ATPARunwayState map[av.ICAOAirportCode]map[av.RunwayID]*ATPARunwayState // airport -> runway -> state
 
 	// Automatic handoff processing (AHOP) inhibits: site-wide (STARS 8.8,
 	// p. 8-13) and per-TCP (STARS 4.3, p. 4-30). TCPs with nothing inhibited
@@ -443,7 +443,7 @@ func (ss *CommonState) Locate(s string) (math.Point2LL, bool) {
 		return p, true
 	} else if ap, rwy, ok := strings.Cut(s, "/"); ok {
 		if ap, ok := db.DB.Airports[av.ICAOAirportCode(ap)]; ok {
-			if idx := slices.IndexFunc(ap.Runways, func(r av.Runway) bool { return r.Id == rwy }); idx != -1 {
+			if idx := slices.IndexFunc(ap.Runways, func(r av.Runway) bool { return string(r.Id) == rwy }); idx != -1 {
 				return ap.Runways[idx].Threshold, true
 			}
 		}
@@ -467,8 +467,8 @@ func (ss *CommonState) Declination(s string) (float32, bool) {
 
 // ActiveArrivalRunways returns the runways in use for arrivals at the
 // airport.
-func (ss *CommonState) ActiveArrivalRunways(airport av.ICAOAirportCode) []string {
-	var runways []string
+func (ss *CommonState) ActiveArrivalRunways(airport av.ICAOAirportCode) []av.RunwayID {
+	var runways []av.RunwayID
 	for _, ar := range ss.ArrivalRunways {
 		if rwy := ar.Runway.Base(); ar.Airport == airport && !slices.Contains(runways, rwy) {
 			runways = append(runways, rwy)
@@ -565,15 +565,15 @@ type Track struct {
 	ArrivalAirportLocation    math.Point2LL
 	OnApproach                bool
 	ClearedForApproach        bool
-	Approach                  string              // Full name of assigned approach, if any
-	Fixes                     []string            // Relevant fix names for STT
-	ReportingPoints           []av.ReportingPoint // Expected charted visual's reporting points that aren't behind the aircraft, for STT
-	RouteFixes                []string            // Ordered route waypoint fix names (no truncation)
-	STARRunwayFixes           map[string][]string // Runway -> the named fixes of the STAR's transition to it, for STT
-	ExpectedDirectFix         string              // Fix the controller said to "expect direct", if any
-	AssignedHeading           int                 // Controller-assigned heading from nav (0 if none)
-	OnHeadingLeg              bool                // Flying a heading leg of a procedure, like a SID's after the climb off the runway
-	AssignedSpeed             av.Airspeed         // Controller-assigned speed from nav (zero if none), for STT
+	Approach                  string                   // Full name of assigned approach, if any
+	Fixes                     []string                 // Relevant fix names for STT
+	ReportingPoints           []av.ReportingPoint      // Expected charted visual's reporting points that aren't behind the aircraft, for STT
+	RouteFixes                []string                 // Ordered route waypoint fix names (no truncation)
+	STARRunwayFixes           map[av.RunwayID][]string // Runway -> the named fixes of the STAR's transition to it, for STT
+	ExpectedDirectFix         string                   // Fix the controller said to "expect direct", if any
+	AssignedHeading           int                      // Controller-assigned heading from nav (0 if none)
+	OnHeadingLeg              bool                     // Flying a heading leg of a procedure, like a SID's after the climb off the runway
+	AssignedSpeed             av.Airspeed              // Controller-assigned speed from nav (zero if none), for STT
 	SID                       string
 	STAR                      string
 	ATPAVolume                *av.ATPAVolume

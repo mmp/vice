@@ -42,7 +42,7 @@ type Approach struct {
 
 	// GoAroundRunway is the runway of the approach the aircraft went around
 	// from, until it is told to expect another.
-	GoAroundRunway string
+	GoAroundRunway av.RunwayID
 
 	// Instructions that take effect at a fix.
 	AtFixClearedRoute []av.Waypoint
@@ -86,7 +86,8 @@ func (nav *Nav) getApproach(airport *av.Airport, id string) (*av.Approach, []*av
 		return nil, nil, ErrInvalidApproach
 	}
 
-	if runway, visual := strings.CutPrefix(id, "_VIS"); visual {
+	if rwyID, visual := strings.CutPrefix(id, "_VIS"); visual {
+		runway := av.RunwayID(rwyID)
 		arrICAO := av.ICAOAirportCode(nav.FlightState.ArrivalAirport.Fix)
 		rwy, ok := nav.lookup().Runway(arrICAO, runway)
 		if !ok {
@@ -110,8 +111,8 @@ func (nav *Nav) getApproach(airport *av.Airport, id string) (*av.Approach, []*av
 		}
 
 		return &av.Approach{
-			Id:                "_VIS" + runway,
-			FullName:          "Visual Approach Runway " + runway,
+			Id:                "_VIS" + string(runway),
+			FullName:          "Visual Approach Runway " + string(runway),
 			Type:              av.VisualApproach,
 			Runway:            runway,
 			Threshold:         rwy.Threshold,
@@ -170,12 +171,12 @@ func (nav *Nav) ResolveApproach(airport *av.Airport, approach string) (ExpectedA
 // ExpectApproach tells the pilot to expect the approach ResolveApproach
 // found for the name. runwayWaypoints gives the route from the arrival the
 // aircraft is flying to each runway, if the arrival has them.
-func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypoints map[string]av.WaypointArray) speech.CommandIntent {
+func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypoints map[av.RunwayID]av.WaypointArray) speech.CommandIntent {
 	defer nav.record("ExpectApproach", approach, ea, runwayWaypoints)()
 	id, lahsoRunway, _ := strings.Cut(approach, "/LAHSO")
 
 	if lahsoRunway != "" {
-		if _, ok := nav.lookup().Runway(av.ICAOAirportCode(nav.FlightState.ArrivalAirport.Fix), lahsoRunway); !ok {
+		if _, ok := nav.lookup().Runway(av.ICAOAirportCode(nav.FlightState.ArrivalAirport.Fix), av.RunwayID(lahsoRunway)); !ok {
 			return speech.MakeUnableIntent("unable, we don't know that hold-short runway")
 		}
 	}
@@ -210,13 +211,13 @@ func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypo
 // ExpectRunway tells the pilot to expect the runway; waypoints is the
 // transition to it from the arrival the aircraft is flying, if the arrival
 // has one. An approach to another runway no longer applies.
-func (nav *Nav) ExpectRunway(runway string, waypoints av.WaypointArray) speech.CommandIntent {
+func (nav *Nav) ExpectRunway(runway av.RunwayID, waypoints av.WaypointArray) speech.CommandIntent {
 	defer nav.record("ExpectRunway", runway, waypoints)()
 	if ap := nav.Approach.Assigned; ap != nil && ap.Runway != runway {
 		nav.Approach = Approach{}
 	}
 	nav.AddRunwayTransition(waypoints)
-	return speech.ExpectRunwayIntent{Runway: runway}
+	return speech.ExpectRunwayIntent{Runway: string(runway)}
 }
 
 // AddRunwayTransition puts a STAR's runway transition, waypoints, on the

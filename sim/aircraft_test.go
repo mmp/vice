@@ -253,7 +253,7 @@ func TestGetSTTFixes_AirportsOnlyWhenNear(t *testing.T) {
 // fixes only, once each.
 func TestSTARRunwayFixes(t *testing.T) {
 	ac := makeAircraftForSTTFixes(nil)
-	ac.STARRunwayWaypoints = map[string]av.WaypointArray{
+	ac.STARRunwayWaypoints = map[av.RunwayID]av.WaypointArray{
 		"9R":  {wp("YABBA", 0.4), wp("NAVVY", 0.3), {Fix: "_9R_THRESHOLD"}, wp("NAVVY", 0.3)},
 		"27L": {wp("OTHER", 0.4)},
 	}

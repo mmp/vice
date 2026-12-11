@@ -120,10 +120,10 @@ func (s *Sim) initDepartureState(now Time) {
 		ap := s.State.Airports[name]
 		if vfrRate := ap.VFRRateSum(); vfrRate > 0 {
 			rwy := s.State.VFRRunways[name]
-			state, ok := s.DepartureState[name][av.RunwayID(rwy.Id)]
+			state, ok := s.DepartureState[name][rwy.Id]
 			if !ok {
 				state = &RunwayLaunchState{PublishedDepartures: make(map[string]int)}
-				s.DepartureState[name][av.RunwayID(rwy.Id)] = state
+				s.DepartureState[name][rwy.Id] = state
 			}
 			state.VFRSpawnRate = scaleRate(vfrRate, s.State.LaunchConfig.VFRDepartureRateScale)
 			state.NextVFRSpawn = randomDelay(state.VFRSpawnRate)
@@ -236,7 +236,7 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 	nasFp.RNAV = s.State.FacilityAdaptation.Datablocks.DisplayRNAVSymbol && exitRoute.IsRNAV
 
 	ac.HoldForRelease = ap.HoldForRelease || exitRoute.HoldForRelease
-	s.assignDepartureController(ac, &nasFp, ap, exitRoute, departureAirport, string(runway))
+	s.assignDepartureController(ac, &nasFp, ap, exitRoute, departureAirport, runway)
 
 	// Adapted scratchpads are per-area, so this must follow the controller assignment above.
 	if dep.Scratchpad != "" {
@@ -324,7 +324,7 @@ func exitRoutesHaveVariedSIDs(exitRoutes map[av.ExitID]*av.ExitRoute) bool {
 //     controller -> auto-release, use that controller
 //  2. Human controller -> set contact altitude, use human controller position
 func (s *Sim) assignDepartureController(ac *Aircraft, nasFp *FlightPlan,
-	ap *av.Airport, exitRoute *av.ExitRoute, departureAirport av.ICAOAirportCode, runway string) {
+	ap *av.Airport, exitRoute *av.ExitRoute, departureAirport av.ICAOAirportCode, runway av.RunwayID) {
 
 	// Departures that start with a virtual controller are already on its
 	// frequency, so they never check in with a departure controller; -1 keeps
@@ -630,7 +630,7 @@ func (s *Sim) samePavementRunways(airport av.ICAOAirportCode, depRwy av.RunwayID
 	return func(yield func(av.RunwayID, *RunwayLaunchState) bool) {
 		// First look at departure runways as one
 		for _, group := range s.State.Airports[airport].DepartureRunwaysAsOne {
-			groupRwys := strings.Split(group, ",")
+			groupRwys := util.MapSlice(strings.Split(group, ","), func(r string) av.RunwayID { return av.RunwayID(r) })
 			if slices.Contains(groupRwys, depRwyBase) {
 				for rwy, state := range runwayState {
 					if slices.Contains(groupRwys, rwy.Base()) {
@@ -1076,14 +1076,14 @@ func (rls RunwayLaunchState) Dump(airport av.ICAOAirportCode, runway av.RunwayID
 
 // GetDepartureController returns the TCP responsible for a departure given the
 // airport, runway, and SID. Checks in order: airport/SID, airport/runway, airport only.
-func (s *Sim) GetDepartureController(airport av.ICAOAirportCode, runway, sid string) TCP {
+func (s *Sim) GetDepartureController(airport av.ICAOAirportCode, runway av.RunwayID, sid string) TCP {
 	if sid != "" {
 		if tcp, ok := s.DepartureAssignments[string(airport)+"/"+sid]; ok {
 			return tcp
 		}
 	}
 	if runway != "" {
-		if tcp, ok := s.DepartureAssignments[string(airport)+"/"+runway]; ok {
+		if tcp, ok := s.DepartureAssignments[string(airport)+"/"+string(runway)]; ok {
 			return tcp
 		}
 	}

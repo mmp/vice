@@ -538,7 +538,7 @@ func (er *ExitRoute) initialize(db Database, icao ICAOAirportCode, rwy RunwayID,
 		}
 	}
 
-	midWp := Waypoint{Fix: rwy.Base() + "-mid", Location: math.Lerp2f(0.5, r.Start, rend.Start)}
+	midWp := Waypoint{Fix: string(rwy.Base()) + "-mid", Location: math.Lerp2f(0.5, r.Start, rend.Start)}
 	// Every departure holds the runway centerline as a ground track until it
 	// is 400' above the field; only then does it turn on course.
 	track := int16(math.Round(float32(math.NormalizeHeading(course))))
@@ -591,7 +591,7 @@ func (er *ExitRoute) initialize(db Database, icao ICAOAirportCode, rwy RunwayID,
 
 	er.Waypoints = append([]Waypoint{
 		{
-			Fix:      rwy.Base(),
+			Fix:      string(rwy.Base()),
 			Location: r.Start,
 		},
 		midWp}, er.Waypoints...)

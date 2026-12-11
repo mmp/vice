@@ -329,7 +329,7 @@ func departureRows(icao av.ICAOAirportCode, ap *av.Airport, rates map[av.RunwayI
 			i = len(rows) - 1
 		}
 		row := &rows[i]
-		if rwy := dr.Runway.Base(); !slices.Contains(row.runways, rwy) {
+		if rwy := string(dr.Runway.Base()); !slices.Contains(row.runways, rwy) {
 			row.runways = append(row.runways, rwy)
 		}
 		if !slices.Contains(row.exits, string(dr.Exit)) {
@@ -630,7 +630,7 @@ func (rd *RouteDrawer) drawArrivals(ctx *Context, transforms Transformations, fo
 						// Draw the runway number in the middle of the line
 						// between the first two waypoints.
 						pmid := math.Mid2LL(wp[0].Location, wp[1].Location)
-						b.td.AddTextCentered(rwy, transforms.WindowFromLatLongP(pmid), style)
+						b.td.AddTextCentered(string(rwy), transforms.WindowFromLatLongP(pmid), style)
 					} else if h, ok := wp[0].HeadingAction(); ok {
 						// This should be the only other case... The heading arrow is drawn
 						// up to 3nm out, so put the runway 1nm along its axis.
@@ -639,7 +639,7 @@ func (rd *RouteDrawer) drawArrivals(ctx *Context, transforms Transformations, fo
 						pend := math.LL2NM(wp[0].Location, ctx.NmPerLongitude)
 						pend = math.Add2f(pend, v)
 						pell := math.NM2LL(pend, ctx.NmPerLongitude)
-						b.td.AddTextCentered(rwy, transforms.WindowFromLatLongP(pell), style)
+						b.td.AddTextCentered(string(rwy), transforms.WindowFromLatLongP(pell), style)
 					}
 				}
 			}

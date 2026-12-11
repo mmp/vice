@@ -174,7 +174,7 @@ func TestRouteAltitudeFloor(t *testing.T) {
 					},
 					// Descent restrictions off the STAR's runway transitions
 					// are no constraint on where the flight cruises.
-					RunwayWaypoints: map[string]WaypointArray{
+					RunwayWaypoints: map[RunwayID]WaypointArray{
 						"RWY19B": {atOrAbove("BUETY", 30000)},
 					},
 				},

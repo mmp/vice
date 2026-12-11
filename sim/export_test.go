@@ -81,7 +81,7 @@ func MakeTestAircraft(callsign av.ADSBCallsign, runway string) *Aircraft {
 					AssignedId: "I" + runway,
 					Assigned: &av.Approach{
 						Type:   av.ILSApproach,
-						Runway: runway,
+						Runway: av.RunwayID(runway),
 					},
 				},
 			},

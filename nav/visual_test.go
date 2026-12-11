@@ -190,7 +190,7 @@ func ksnaChartedVisual(t *testing.T) ExpectedApproach {
 func TestVisualClearanceFromAnywhereLands(t *testing.T) {
 	for _, tc := range []struct {
 		airport av.ICAOAirportCode
-		runway  string
+		runway  av.RunwayID
 		charted bool
 	}{
 		{"KSFO", "28L", false},
@@ -318,7 +318,7 @@ func TestVisualCapturedOnFinalFliesTheCenterline(t *testing.T) {
 func TestVisualCrossingFinalCloseInLinesUp(t *testing.T) {
 	for _, tc := range []struct {
 		airport av.ICAOAirportCode
-		runway  string
+		runway  av.RunwayID
 		dist    float32 // nm from the threshold, on the extended centerline
 		hdg     float32 // degrees from the landing direction
 	}{
@@ -974,7 +974,7 @@ func TestExpectApproachKeepsPendingDirect(t *testing.T) {
 		t.Fatal("expected the direct to still be pending pilot response")
 	}
 
-	rwWps := map[string]av.WaypointArray{"22L": {{Fix: "ZZTOP"}, {Fix: "ZZBOT"}}}
+	rwWps := map[av.RunwayID]av.WaypointArray{"22L": {{Fix: "ZZTOP"}, {Fix: "ZZBOT"}}}
 	f.expectApproachAt(f.makeAirport(), "_VIS22L", rwWps)
 
 	if !f.nav.hasDeferredRoute() || f.nav.DeferredNavHeading.Waypoints[0].Fix != "LEFER" {
@@ -1108,7 +1108,7 @@ func TestGetApproachSynthesizesVisualFromNDB(t *testing.T) {
 // always included, and the visual-style component is picked by priority:
 // VisualApproach > VOR > NDB > RNAV > ChartedVisual.
 func TestSelectVisualReferencesPrioritization(t *testing.T) {
-	mk := func(ty av.ApproachType, rwy string) *av.Approach {
+	mk := func(ty av.ApproachType, rwy av.RunwayID) *av.Approach {
 		return &av.Approach{Type: ty, Runway: rwy}
 	}
 	hasType := func(refs []*av.Approach, ty av.ApproachType) bool {
@@ -1244,10 +1244,10 @@ func visualApproachTo(rwy av.Runway, references ...*av.Approach) *av.Approach {
 		routes = append(routes, ref.Waypoints...)
 	}
 	return &av.Approach{
-		Id:                "_VIS" + rwy.Id,
+		Id:                "_VIS" + string(rwy.Id),
 		Type:              av.VisualApproach,
 		Runway:            rwy.Id,
-		FullName:          "Visual Approach Runway " + rwy.Id,
+		FullName:          "Visual Approach Runway " + string(rwy.Id),
 		Threshold:         rwy.Threshold,
 		OppositeThreshold: math.Offset2LL(rwy.Threshold, math.TrueHeading(rwy.Heading), 1),
 		Waypoints:         routes,
@@ -2075,12 +2075,12 @@ func TestExpectVisualDirectToOtherRunwayApproachFix(t *testing.T) {
 	for _, tc := range []struct {
 		airport  av.ICAOAirportCode
 		approach string // the approach with the fix
-		runway   string
+		runway   av.RunwayID
 		fix      string
 	}{
 		{"KLAS", "R26R", "26R", "JALID"},
 	} {
-		t.Run(string(tc.airport)+" "+tc.runway+" "+tc.fix, func(t *testing.T) {
+		t.Run(string(tc.airport)+" "+string(tc.runway)+" "+tc.fix, func(t *testing.T) {
 			apg := LookupApproachGeometry(t, tc.airport, tc.approach)
 			f := NewArrivalFlight(t, ArrivalConfig{
 				Waypoints:        apg.ThresholdOffset(25, 3).DMSString() + " " + apg.ThresholdOffset(15, 3).DMSString(),
@@ -2122,7 +2122,7 @@ func TestExpectVisualDirectToOtherRunwayApproachFix(t *testing.T) {
 					t.Errorf("route fix %d is %s, want %s", i, wps[i].Fix, wp.Fix)
 				}
 			}
-			if f.nav.Approach.AssignedId != "_VIS"+tc.runway {
+			if f.nav.Approach.AssignedId != "_VIS"+string(tc.runway) {
 				t.Errorf("expected approach %q, want the visual", f.nav.Approach.AssignedId)
 			}
 

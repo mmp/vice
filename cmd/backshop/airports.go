@@ -182,7 +182,7 @@ func (in *inspector) drawAirportConfiguration(a *app, icao av.ICAOAirportCode, a
 	row("VFR departure rate", rateText(ss.LaunchConfig.VFRAirportRates[icao]))
 	row("Arrival rate", rateText(arrivalRate(ss, icao)))
 	if rwy, ok := ss.VFRRunways[icao]; ok {
-		row("VFR runway", rwy.Id)
+		row("VFR runway", string(rwy.Id))
 	}
 	if ap.VFR.Randoms.Rate > 0 {
 		row("VFR random routes", rateText(ap.VFR.Randoms.Rate)+fleetText(ap.VFR.Randoms.Fleet))
@@ -300,7 +300,7 @@ func (in *inspector) drawAirportApproaches(a *app, icao av.ICAOAirportCode, ap *
 	r := &in.routes
 
 	type approachRow struct {
-		runway string
+		runway av.RunwayID
 		name   string
 		appr   *av.Approach
 	}
@@ -354,7 +354,7 @@ func (in *inspector) drawAirportApproaches(a *app, icao av.ICAOAirportCode, ap *
 				imgui.Text(row.name)
 				itemTooltip(row.appr.FullName)
 				imgui.TableNextColumn()
-				imgui.Text(row.runway)
+				imgui.Text(string(row.runway))
 				imgui.TableNextColumn()
 				imgui.Text(row.appr.Type.String())
 			} else {
@@ -496,9 +496,9 @@ func (in *inspector) drawAirportArrivals(a *app, icao av.ICAOAirportCode) {
 		imgui.TableNextColumn()
 		in.routeCell(a, "main", row.arr.Route(icao).Encode())
 		for rwy, wps := range util.SortedMap(row.arr.RunwayWaypoints[icao]) {
-			imgui.Text(rwy + ":")
+			imgui.Text(string(rwy) + ":")
 			imgui.SameLine()
-			in.routeCell(a, rwy, wps.Encode())
+			in.routeCell(a, string(rwy), wps.Encode())
 		}
 		imgui.PopID()
 		imgui.PopID()
@@ -738,7 +738,7 @@ func goAroundText(g *sim.GoAroundProcedure) string {
 		parts = append(parts, "handoff "+string(g.HandoffController))
 	}
 	if len(g.HoldDepartures) > 0 {
-		parts = append(parts, "hold "+strings.Join(g.HoldDepartures, "/"))
+		parts = append(parts, "hold "+strings.Join(util.MapSlice(g.HoldDepartures, func(r av.RunwayID) string { return string(r) }), "/"))
 	}
 	return strings.Join(parts, ", ")
 }

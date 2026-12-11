@@ -48,7 +48,7 @@ func TestAirportFiltersCoverTheField(t *testing.T) {
 func TestAirportPolygonFiltersCoverRunwayEnds(t *testing.T) {
 	const nmPerLongitude = 46
 	pt := func(x, y float32) math.Point2LL { return math.NM2LL([2]float32{x, y}, nmPerLongitude) }
-	rwy := func(id string, threshold, start math.Point2LL) av.Runway {
+	rwy := func(id av.RunwayID, threshold, start math.Point2LL) av.Runway {
 		return av.Runway{Id: id, Threshold: threshold, Start: start}
 	}
 

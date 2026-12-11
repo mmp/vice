@@ -123,7 +123,7 @@ func (s *Sim) landAtWaypoint(ac *Aircraft, wp av.Waypoint) bool {
 		return false
 	}
 
-	var runway string
+	var runway av.RunwayID
 	if ac.Nav.Approach.Assigned != nil {
 		runway = ac.Nav.Approach.Assigned.Runway
 	} else {
@@ -137,7 +137,7 @@ func (s *Sim) landAtWaypoint(ac *Aircraft, wp av.Waypoint) bool {
 
 // recordArrivalLanding notes the landing for the sake of scheduling
 // departures off the runway.
-func (s *Sim) recordArrivalLanding(ac *Aircraft, runway string) {
+func (s *Sim) recordArrivalLanding(ac *Aircraft, runway av.RunwayID) {
 	depState, ok := s.DepartureState[ac.ArrivalAirport]
 	if !ok {
 		return

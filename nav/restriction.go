@@ -540,7 +540,7 @@ func (nav *Nav) ClimbViaSID(sid string, exceptAlt *float32, simTime Time, delayR
 // clearance names, by its runway or by the direction of landing: "descend
 // via the EAGUL five arrival, landing south" (7110.65 4-5-7).
 type RunwayTransition struct {
-	Runway string
+	Runway av.RunwayID
 	// Landing is the direction of landing that the clearance named
 	// instead of the runway: "north", "south", "east", or "west".
 	Landing string
@@ -554,7 +554,7 @@ func (nav *Nav) DescendViaSTAR(star string, exceptAlt *float32, transition *Runw
 	defer nav.record("DescendViaSTAR", star, exceptAlt, transition, simTime, delayReduction)()
 	intent := speech.ProcedureIntent{Type: speech.ProcedureDescendViaSTAR, Name: star, ExceptAltitude: exceptAlt}
 	if transition != nil {
-		intent.Runway, intent.Landing = transition.Runway, transition.Landing
+		intent.Runway, intent.Landing = string(transition.Runway), transition.Landing
 	}
 	if exceptAlt != nil {
 		if *exceptAlt > nav.Perf.Ceiling {

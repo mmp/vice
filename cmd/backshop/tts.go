@@ -334,7 +334,7 @@ func (t *ttsTab) word(written, spoken string) spokenWord {
 
 // transitionRoutes are a procedure's transitions, in the order they are
 // named in.
-func transitionRoutes(transitions map[string]av.WaypointArray) []av.WaypointArray {
+func transitionRoutes[K cmp.Ordered](transitions map[K]av.WaypointArray) []av.WaypointArray {
 	var routes []av.WaypointArray
 	for _, wps := range util.SortedMap(transitions) {
 		routes = append(routes, wps)

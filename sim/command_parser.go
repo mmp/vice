@@ -500,7 +500,7 @@ func isContactCommand(command string) bool {
 // "except maintain" altitude in hundreds of feet, R and the runway of the
 // STAR's runway transition, or L and the direction of landing that names
 // it: N, S, E, or W.
-func parseDescendVia(args string) (alt *float32, runway, landing string, err error) {
+func parseDescendVia(args string) (alt *float32, runway av.RunwayID, landing string, err error) {
 	for arg := range strings.SplitSeq(args, "/") {
 		switch {
 		case strings.HasPrefix(arg, "A") && alt == nil:
@@ -508,7 +508,7 @@ func parseDescendVia(args string) (alt *float32, runway, landing string, err err
 				return nil, "", "", err
 			}
 		case strings.HasPrefix(arg, "R") && len(arg) > 1 && runway == "" && landing == "":
-			runway = arg[1:]
+			runway = av.RunwayID(arg[1:])
 		case len(arg) == 2 && arg[0] == 'L' && runway == "" && landing == "":
 			var ok bool
 			if landing, ok = landingDirections[arg[1]]; !ok {
@@ -996,7 +996,7 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 
 	case 'R':
 		if rwy, ok := strings.CutPrefix(command, "RWY"); ok && rwy != "" {
-			return s.ExpectRunway(tcw, callsign, rwy)
+			return s.ExpectRunway(tcw, callsign, av.RunwayID(rwy))
 		} else if command == "RON" {
 			return s.ResumeOwnNavigation(tcw, callsign)
 		} else if command == "RSID" {

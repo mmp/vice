@@ -1291,7 +1291,7 @@ func TestExpectApproachCarriesRouteActionsOntoApproach(t *testing.T) {
 
 	// A runway transition whose LEFER carries an action of its own, so it
 	// already has the Extra that the merge would otherwise write through.
-	runwayWaypoints := map[string]av.WaypointArray{
+	runwayWaypoints := map[av.RunwayID]av.WaypointArray{
 		"22L": parseRoute(t, "LEFER/a3000/s180/flyover/h200 ROSLY/a3000",
 			f.nav.FlightState.MagneticVariation),
 	}
