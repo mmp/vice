@@ -394,6 +394,37 @@ func TestSTARWaypointsFrom(t *testing.T) {
 	}
 }
 
+// TestStarRunwayWaypoints covers which runways a STAR's runway transitions
+// serve: their own, and for one charted for parallel runways, each of them.
+func TestStarRunwayWaypoints(t *testing.T) {
+	route := func(s string) WaypointArray {
+		wps, err := parseWaypoints(s)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return wps
+	}
+	cavlr7 := STAR{RunwayWaypoints: map[string]WaypointArray{
+		"1B":  route("CAVLR UVVAA"),
+		"19B": route("CAVLR KASDY TRING"),
+		"30":  route("CAVLR KASDY COINZ"),
+	}}
+	for _, tc := range []struct{ rwy, want string }{
+		{"30", "CAVLR KASDY COINZ"},
+		{"1L", "CAVLR UVVAA"},
+		{"1C", "CAVLR UVVAA"},
+		{"19R", "CAVLR KASDY TRING"},
+		// Runway 12 has no side letter, so "1B" isn't its transition.
+		{"12", ""},
+		{"4W", ""},
+	} {
+		wps, ok := starRunwayWaypoints(cavlr7, tc.rwy)
+		if got := wps.Encode(); got != tc.want || ok != (tc.want != "") {
+			t.Errorf("runway %s: got %q, %v; want %q", tc.rwy, got, ok, tc.want)
+		}
+	}
+}
+
 // TestArrivalApproachRoutes covers the pairing behind the /clearapp and
 // /intercept checks: which approaches an arrival's aircraft may be cleared for,
 // and the route each of them is flying when the clearance comes.

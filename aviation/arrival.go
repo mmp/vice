@@ -393,13 +393,14 @@ func starWaypointsFrom(star STAR, fix string, e *util.ErrorLogger) WaypointArray
 }
 
 // starRunwayWaypoints returns a copy of the STAR's transition to the runway.
-// One charted for both parallels, "16B", serves each of them.
+// One charted for parallel runways, "16B", serves each of them, but not a
+// runway with no side letter.
 func starRunwayWaypoints(star STAR, rwy string) (WaypointArray, bool) {
 	if wps, ok := star.RunwayWaypoints[rwy]; ok {
 		return wps.Clone(), true
 	}
-	if len(rwy) > 1 {
-		if wps, ok := star.RunwayWaypoints[rwy[:len(rwy)-1]+"B"]; ok {
+	if n := len(rwy); n > 1 && strings.ContainsRune("LCR", rune(rwy[n-1])) {
+		if wps, ok := star.RunwayWaypoints[rwy[:n-1]+"B"]; ok {
 			return wps.Clone(), true
 		}
 	}
