@@ -588,26 +588,114 @@ func (d *decoding) readVisualRunway(pos int) []match {
 		}
 		for lead, leadEv := range leads {
 			for _, r := range d.readRunways(lead) {
-				var found []string
-				for rwy := range runways {
-					digits := strings.TrimRight(rwy, "LRC")
-					side := sideWords[strings.ToLower(rwy[len(digits):])]
-					number := r.digits
-					if len(number) == 3 {
-						// "one zero nine": the last digit is a garbled side.
-						number = number[:2]
-					}
-					if n, _ := strconv.Atoi(number); n < 1 || n > 36 {
-						continue
-					}
-					if digits == number && (r.side == "" || r.side == side) {
-						found = append(found, rwy)
-					}
-				}
-				if len(found) == 1 {
+				if found := r.namedRunways(runways); len(found) == 1 {
 					ms = append(ms, match{end: r.end, evidence: kindEv + leadEv + r.evidence + r.sideEv, values: []any{found[0]}})
 				}
 			}
+		}
+	}
+	return ms
+}
+
+// namedRunways returns the runways of runways that the reading could name.
+func (r runwayReading) namedRunways(runways map[string]bool) []string {
+	number := r.digits
+	if len(number) == 3 {
+		// "one zero nine": the last digit is a garbled side.
+		number = number[:2]
+	}
+	if n, _ := strconv.Atoi(number); n < 1 || n > 36 {
+		return nil
+	}
+	var found []string
+	for rwy := range runways {
+		digits := strings.TrimRight(rwy, "LRC")
+		side := sideWords[strings.ToLower(rwy[len(digits):])]
+		if digits == number && (r.side == "" || r.side == side) {
+			found = append(found, rwy)
+		}
+	}
+	return found
+}
+
+// namesOtherRunwayUse reports whether "runway" at pos and the runway after
+// it, ending at end, are part of something other than a runway assignment:
+// an approach ("expect the ILS runway two two left", "visual approach to
+// runway two six", "runway three zero localizer"), traffic ("departing
+// runway three zero left", "final runway two eight left"), or the tower's
+// "runway two four right, cleared to land". The name of the facility
+// before "approach" does not count: "Atlanta approach, runway two seven
+// left".
+func (d *decoding) namesOtherRunwayUse(pos, end int) bool {
+	switch d.text(end) {
+	case "approach", "localizer", "final", "course":
+		return true
+	case "cleared", "clear":
+		// "Runway two four right, cleared to land" is the tower's.
+		if d.text(end+2) == "land" {
+			return true
+		}
+	}
+	for range 3 {
+		if pos <= d.start || !slices.Contains([]string{"approach", "to", "for", "the", "a", "on"}, d.text(pos-1)) {
+			break
+		}
+		pos--
+	}
+	for p := pos - 1; p >= max(d.start, pos-4); p-- {
+		switch d.text(p) {
+		case "expect", "cleared", "clear", "visual", "localizer", "final", "course", "downwind", "base":
+			return true
+		case "departing", "departure", "landing", "arriving":
+			return true
+		}
+	}
+	return d.followsApproachKind(pos)
+}
+
+// followsApproachKind reports whether the words before pos sound like the
+// kind of one of the aircraft's approaches, "ils" or "rnav zulu", or like
+// "visual": the runway at pos is then part of the name of an approach. A
+// word of the phraseology that is not in the kind, like "arrival", is
+// what it says.
+func (d *decoding) followsApproachKind(pos int) bool {
+	if before := d.text(pos - 1); d.phraseology.vocabulary[before] && !d.inApproachKind(before) {
+		return false
+	}
+	kinds := []vocabWord{visualWord}
+	for _, a := range d.approaches() {
+		kinds = append(kinds, a.kind)
+		kinds = append(kinds, a.short...)
+	}
+	return slices.ContainsFunc(kinds, func(k vocabWord) bool {
+		for n := 1; n <= maxSpan && pos-n >= d.start; n++ {
+			if d.spanSimilarity(pos-n, n, k) >= nameFloor {
+				return true
+			}
+		}
+		return false
+	})
+}
+
+// inApproachKind reports whether the word is one of the words of the kind
+// of one of the aircraft's approaches.
+func (d *decoding) inApproachKind(word string) bool {
+	return slices.ContainsFunc(d.approaches(), func(a approach) bool {
+		return slices.Contains(strings.Fields(a.kind.text), word)
+	})
+}
+
+// readArrivalRunway reads a runway in use for arrivals at the aircraft's
+// airport. The words must single it out, with the side, if one follows
+// the number.
+func (d *decoding) readArrivalRunway(pos int) []match {
+	var ms []match
+	for _, r := range d.readRunways(pos) {
+		if _, _, ok := d.sideAt(r.end); ok && r.side == "" {
+			continue
+		}
+		if found := r.namedRunways(d.visualRunways()); len(found) == 1 {
+			ms = append(ms, match{end: r.end, evidence: r.evidence + r.sideEv, values: []any{found[0]}})
 		}
 	}
 	return ms

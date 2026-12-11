@@ -596,3 +596,53 @@ func TestApproachKindAlone(t *testing.T) {
 		}
 	}
 }
+
+// A runway said alone assigns it; said with the words of an approach
+// instruction, it is that approach's runway.
+func TestArrivalRunway(t *testing.T) {
+	aircraft := map[string]Aircraft{
+		"Southwest 28 67": {
+			Callsign: "SWA2867",
+			State:    "arrival",
+			STAR:     "SILCN3",
+			Altitude: 12000,
+			Fixes:    map[string]string{"silicon": "SILCN"},
+			CandidateApproaches: map[string]string{
+				"ILS Runway 30L": "I0L", "RNAV Z Runway 30L": "RZ0L", "ILS Runway 30R": "I0R",
+			},
+			CandidateVisualApproaches: map[string]string{
+				"visual approach runway three zero left":  "30L",
+				"visual approach runway three zero right": "30R",
+			},
+		},
+	}
+	tests := []struct {
+		name, transcript, expected string
+	}{
+		{"runway alone", "Southwest 28 67 norcal approach roger runway three zero left", "SWA2867 RWY30L"},
+		{"runway and a descent", "Southwest 28 67 runway three zero right descend and maintain one zero thousand", "SWA2867 RWY30R D100"},
+		{"after expect", "Southwest 28 67 expect runway three zero left", "SWA2867 EI0L"},
+		{"after an approach kind", "Southwest 28 67 ILS runway three zero left", "SWA2867 EI0L"},
+		{"visual approach to the runway", "Southwest 28 67 expect the visual approach to runway three zero left", "SWA2867 EVA30L"},
+		{"the runway's localizer", "Southwest 28 67 turn left heading three two zero intercept the runway three zero left localizer",
+			"SWA2867 L320 I"},
+		{"the side must fit", "Southwest 28 67 runway three zero", "SWA2867 AGAIN"},
+		{"a runway not in use", "Southwest 28 67 runway two eight left", "SWA2867 AGAIN"},
+		{"descend via with the runway", "Southwest 28 67 descend via the silicon three arrival runway three zero left",
+			"SWA2867 DVS/R30L"},
+		{"cleared to land", "Southwest 28 67 runway three zero left cleared to land", "SWA2867 AGAIN"},
+		{"traffic's runway", "Southwest 28 67 traffic twelve o'clock five miles departing runway three zero left",
+			"SWA2867 TRAFFIC/12/5/UNK"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result, err := NewTranscriber(nil).DecodeTranscript(aircraft, tt.transcript, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if result != tt.expected {
+				t.Errorf("got %q, want %q", result, tt.expected)
+			}
+		})
+	}
+}

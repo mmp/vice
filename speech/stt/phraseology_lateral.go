@@ -327,6 +327,15 @@ func (p *phraseology) defineApproachRules() {
 	p.command("expect [the|a] [vectors] [for] [to] [the] {visual_runway} [approach] [{lahso}]", expectVisual).in(categoryApproachExpect)
 	p.command("vector|vectors [for] [to] [the] {visual_runway} [approach] [{lahso}]", expectVisual).in(categoryApproachExpect)
 
+	// The runway to expect, with no approach: "runway three zero left".
+	// Words around it about an approach or traffic make it part of that.
+	p.command("runway {arrival_runway}", func(c captured) string {
+		if c.d.namesOtherRunwayUse(c.start, c.end) {
+			return ""
+		}
+		return "RWY" + c.str(0)
+	}).in(categoryApproachExpect)
+
 	// A clearance whose verb was not "cleared" as such, for an aircraft
 	// that was told to expect no approach, is the "expect" that comes
 	// first.

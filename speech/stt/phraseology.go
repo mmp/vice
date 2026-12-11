@@ -184,6 +184,7 @@ func (p *phraseology) defineSlots() {
 	p.slot("approach", (*decoding).readApproach)
 	p.slot("named_approach", (*decoding).readNamedApproach)
 	p.slot("visual_runway", (*decoding).readVisualRunway)
+	p.slot("arrival_runway", (*decoding).readArrivalRunway)
 	p.slot("lahso_runway", (*decoding).readLAHSORunway)
 	p.slot("letter", (*decoding).readLetter)
 	p.slot("airport", (*decoding).readAirport)

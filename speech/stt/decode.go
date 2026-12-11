@@ -874,6 +874,17 @@ func compose(cmds []string, ac *Aircraft) []string {
 			cmds[j] += "/" + transition
 		}
 	}
+	// "Descend via the LENDY one arrival, runway two two left" names the
+	// runway transition, too (7110.65 4-5-7).
+	if i := slices.IndexFunc(cmds, func(cmd string) bool { return strings.HasPrefix(cmd, "RWY") }); i >= 0 {
+		j := slices.IndexFunc(cmds, func(cmd string) bool {
+			return (cmd == "DVS" || strings.HasPrefix(cmd, "DVS/")) && !strings.Contains(cmd, "/R") && !strings.Contains(cmd, "/L")
+		})
+		if j >= 0 {
+			cmds[j] += "/R" + strings.TrimPrefix(cmds[i], "RWY")
+			cmds[i] = ""
+		}
+	}
 
 	// "Radar service terminated, squawk VFR": the pilot squawks 1200 for
 	// the radar service terminated, and says so.

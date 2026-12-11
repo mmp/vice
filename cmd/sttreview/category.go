@@ -29,6 +29,7 @@ var categoryRules = []categoryRule{
 	{match: func(cmd string) bool { return cmd == "CWT" }, category: "wake"},
 	{match: func(cmd string) bool { return cmd == "AP" || strings.HasPrefix(cmd, "AP/") }, category: "advisory"},
 	{match: func(cmd string) bool { return cmd == "RP" || strings.HasPrefix(cmd, "RP/") }, category: "reporting_point"},
+	{match: func(cmd string) bool { return strings.HasPrefix(cmd, "RWY") }, category: "expect_approach"},
 	// SAC and SAYAPP would read as S-speeds.
 	{match: func(cmd string) bool { return cmd == "SAC" || cmd == "SAYAPP" }, category: ""},
 	{match: func(cmd string) bool { return strings.HasPrefix(cmd, "VFR/A") && cmd != "VFR/A" }, category: "altitude"},
