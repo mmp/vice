@@ -1059,6 +1059,33 @@ func TestCompoundCommands(t *testing.T) {
 			expected: "UAL333 L180 D60",
 		},
 		{
+			name:       "approach clearance to a runway with a speed",
+			transcript: "Delta 123 cleared approach runway two two left one seven zero knots",
+			aircraft: map[string]Aircraft{
+				"Delta 123": {Callsign: "DAL123", Altitude: 6000, State: "arrival",
+					CandidateApproaches: map[string]string{"ILS Runway 22L": "I22L"}, AssignedApproach: "I22L"},
+			},
+			expected: "DAL123 CRWY22L S170",
+		},
+		{
+			name:       "approach clearance to a runway without a side, with a speed",
+			transcript: "Delta 123 cleared approach runway two two one seven zero knots",
+			aircraft: map[string]Aircraft{
+				"Delta 123": {Callsign: "DAL123", Altitude: 6000, State: "arrival",
+					CandidateApproaches: map[string]string{"ILS Runway 22": "I22"}, AssignedApproach: "I22"},
+			},
+			expected: "DAL123 CRWY22 S170",
+		},
+		{
+			name:       "named approach clearance with a speed",
+			transcript: "Delta 123 cleared ILS runway two two left approach one seven zero knots",
+			aircraft: map[string]Aircraft{
+				"Delta 123": {Callsign: "DAL123", Altitude: 6000, State: "arrival",
+					CandidateApproaches: map[string]string{"ILS Runway 22L": "I22L"}, AssignedApproach: "I22L"},
+			},
+			expected: "DAL123 CI22L S170",
+		},
+		{
 			name:       "cleared approach with speed until 5 mile final",
 			transcript: "Turkish 10Z heavy cleared I L S runway two two left approach maintain speed 180 until 5 mile final",
 			aircraft: map[string]Aircraft{

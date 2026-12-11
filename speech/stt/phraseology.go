@@ -640,6 +640,12 @@ func (p *phraseology) defineSpeedRules() {
 		}
 		return speedCommand(c, strconv.Itoa(c.int(0))+mod+c.str(1))
 	}).in(categorySpeed)
+	// "Cleared ILS runway two two left approach, one seven zero knots."
+	// Without "until", the reading counts for less, so that "maintain"
+	// keeps the speed when the words can be read with it.
+	p.command("{speed} knots", func(c captured) string {
+		return speedCommand(c, strconv.Itoa(c.int(0)))
+	}).in(categorySpeed).scaled(incompleteScale)
 	p.command("{speed} [knots] or greater|better [{until}]", func(c captured) string {
 		steps := strconv.Itoa(c.int(0)) + "+"
 		if c.has(1) {

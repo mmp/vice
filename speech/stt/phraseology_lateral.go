@@ -19,8 +19,18 @@ func (p *phraseology) defineHeadingRules() {
 	}
 	p.orSayAgain(p.command("[turn] [to] left [turn] heading {heading}", turn("L")).in(categoryHeading), "HEADING")
 	p.orSayAgain(p.command("[turn] [to] right [turn] heading {heading}", turn("R")).in(categoryHeading), "HEADING")
-	p.command("[turn] [to] left [turn] {heading}", turn("L")).in(categoryHeading)
-	p.command("[turn] [to] right [turn] {heading}", turn("R")).in(categoryHeading)
+	// Without "heading", a number before "knots" is a speed: "runway two
+	// two left, one seven zero knots".
+	turnUnlessSpeed := func(dir string) func(c captured) string {
+		return func(c captured) string {
+			if c.d.text(c.end) == "knots" {
+				return ""
+			}
+			return turn(dir)(c)
+		}
+	}
+	p.command("[turn] [to] left [turn] {heading}", turnUnlessSpeed("L")).in(categoryHeading)
+	p.command("[turn] [to] right [turn] {heading}", turnUnlessSpeed("R")).in(categoryHeading)
 	p.orSayAgain(p.command("fly heading {heading}", turn("H")).in(categoryHeading), "HEADING")
 	p.orSayAgain(p.command("heading {heading}", turn("H")).in(categoryHeading), "HEADING")
 	p.command("flying {heading}", turn("H")).in(categoryHeading)
