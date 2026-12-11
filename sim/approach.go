@@ -15,7 +15,6 @@ import (
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/speech"
-	"github.com/mmp/vice/util"
 )
 
 // hasApproach reports whether the aircraft's arrival airport has an approach
@@ -141,13 +140,12 @@ func (s *Sim) choosePilotsApproach(ac *Aircraft, runway, fix string) string {
 	if ap == nil {
 		return ""
 	}
-	inUse := util.FilterSlice(s.State.ArrivalRunways, func(ar ArrivalRunway) bool { return ar.Airport == ac.ArrivalAirport })
+	inUse := s.State.ActiveArrivalRunways(ac.ArrivalAirport)
 	toRunway := func(r string) bool {
 		if runway != "" {
 			return r == runway
 		}
-		return len(inUse) == 0 ||
-			slices.ContainsFunc(inUse, func(ar ArrivalRunway) bool { return ar.Runway.Base() == r })
+		return len(inUse) == 0 || slices.Contains(inUse, r)
 	}
 	for _, id := range slices.Sorted(maps.Keys(ap.Approaches)) {
 		appr := ap.Approaches[id]
@@ -233,18 +231,15 @@ func (s *Sim) requestedApproach(ac *Aircraft) string {
 	}
 	var options []option
 	vmc := s.airportIsVMC(ac.ArrivalAirport)
-	runways := make(map[string]bool)
-	for _, ar := range s.State.ArrivalRunways {
-		if rwy := ar.Runway.Base(); ar.Airport == ac.ArrivalAirport && !runways[rwy] {
-			runways[rwy] = true
-			if vmc {
-				options = append(options, option{"Visual Approach Runway " + rwy, weight(av.VisualApproach)})
-			}
+	runways := s.State.ActiveArrivalRunways(ac.ArrivalAirport)
+	if vmc {
+		for _, rwy := range runways {
+			options = append(options, option{"Visual Approach Runway " + rwy, weight(av.VisualApproach)})
 		}
 	}
 	for _, id := range slices.Sorted(maps.Keys(ap.Approaches)) {
 		appr := ap.Approaches[id]
-		if runways[appr.Runway] && (vmc || appr.Type != av.ChartedVisualApproach) {
+		if slices.Contains(runways, appr.Runway) && (vmc || appr.Type != av.ChartedVisualApproach) {
 			options = append(options, option{appr.FullName, weight(appr.Type)})
 		}
 	}

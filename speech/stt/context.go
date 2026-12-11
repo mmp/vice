@@ -190,21 +190,15 @@ func (t *Transcriber) BuildAircraftContext(
 					}
 				}
 			}
-			// Track runways we've seen to avoid duplicate LAHSO runway entries
-			seenRunways := make(map[string]bool)
 			// Add active approaches for the arrival airport
-			for _, ar := range state.ArrivalRunways {
-				if ar.Airport != trk.ArrivalAirport {
-					continue
-				}
-				if ap, ok := state.Airports[ar.Airport]; ok {
-					visualRunway := ar.Runway.Base()
-					for _, phrase := range visualApproachTelephonyVariants(visualRunway) {
-						sttAc.CandidateVisualApproaches[phrase] = visualRunway
+			if ap, ok := state.Airports[trk.ArrivalAirport]; ok {
+				for _, rwy := range state.ActiveArrivalRunways(trk.ArrivalAirport) {
+					for _, phrase := range visualApproachTelephonyVariants(rwy) {
+						sttAc.CandidateVisualApproaches[phrase] = rwy
 					}
 
 					for code, appr := range ap.Approaches {
-						if appr.Runway == ar.Runway.Base() {
+						if appr.Runway == rwy {
 							sttAc.CandidateApproaches[appr.FullName] = code
 
 							// The approach's fixes, and those of the aircraft's
@@ -227,12 +221,8 @@ func (t *Transcriber) BuildAircraftContext(
 							}
 						}
 					}
-					// Build LAHSORunways for this arrival runway (avoid duplicates)
-					if !seenRunways[ar.Runway.Base()] {
-						seenRunways[ar.Runway.Base()] = true
-						intersecting := av.IntersectingRunways(db.Lookups{}, ar.Airport, ar.Runway, state.NmPerLongitude, 0.5)
-						sttAc.LAHSORunways = append(sttAc.LAHSORunways, intersecting...)
-					}
+					intersecting := av.IntersectingRunways(db.Lookups{}, trk.ArrivalAirport, av.RunwayID(rwy), state.NmPerLongitude, 0.5)
+					sttAc.LAHSORunways = append(sttAc.LAHSORunways, intersecting...)
 				}
 			}
 		}

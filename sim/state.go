@@ -465,6 +465,18 @@ func (ss *CommonState) Declination(s string) (float32, bool) {
 	return db.DB.Declination(s)
 }
 
+// ActiveArrivalRunways returns the runways in use for arrivals at the
+// airport.
+func (ss *CommonState) ActiveArrivalRunways(airport av.ICAOAirportCode) []string {
+	var runways []string
+	for _, ar := range ss.ArrivalRunways {
+		if rwy := ar.Runway.Base(); ar.Airport == airport && !slices.Contains(runways, rwy) {
+			runways = append(runways, rwy)
+		}
+	}
+	return runways
+}
+
 ///////////////////////////////////////////////////////////////////////////
 // CommonState methods for controller/consolidation management
 

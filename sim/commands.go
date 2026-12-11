@@ -449,11 +449,8 @@ func (s *Sim) starRunwayTransition(ac *Aircraft, runway, landing string) (*nav.R
 			r, ok := av.LookupRunway(db.Lookups{}, ac.ArrivalAirport, rwy)
 			return ok && math.HeadingDifference(r.Heading, heading) <= 45
 		}
-		inUse := func(rwy string) bool {
-			return slices.ContainsFunc(s.State.ArrivalRunways, func(ar ArrivalRunway) bool {
-				return ar.Airport == ac.ArrivalAirport && av.RunwayID(rwy).SameRunway(ar.Runway)
-			})
-		}
+		active := s.State.ActiveArrivalRunways(ac.ArrivalAirport)
+		inUse := func(rwy string) bool { return slices.Contains(active, rwy) }
 		candidates := slices.Sorted(util.FilterSeq(maps.Keys(ac.STARRunwayWaypoints), faces))
 		if len(candidates) == 0 {
 			return nil, speech.MakeUnableIntent("unable. Our arrival has no transition landing " + landing)

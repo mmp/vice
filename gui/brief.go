@@ -155,8 +155,7 @@ func (b *Brief) render(source string, p platform.Platform, baseFontSize int, sta
 			IsActiveAirport: func(icao string) bool {
 				return slices.ContainsFunc(state.DepartureRunways,
 					func(rwy sim.DepartureRunway) bool { return rwy.Airport == av.ICAOAirportCode(icao) }) ||
-					slices.ContainsFunc(state.ArrivalRunways,
-						func(rwy sim.ArrivalRunway) bool { return rwy.Airport == av.ICAOAirportCode(icao) })
+					len(state.ActiveArrivalRunways(av.ICAOAirportCode(icao))) > 0
 			},
 			MatchesUserTCP: func(pattern string) bool {
 				tcps := state.GetPositionsForTCW(state.UserTCW)
