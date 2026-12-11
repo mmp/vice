@@ -122,6 +122,24 @@ func (in *inspector) drawLaunchSlots(a *app) {
 		}
 	}
 
+	if imgui.CollapsingHeaderBoolPtrV("Specified VFR routes", nil, imgui.TreeNodeFlagsDefaultOpen) {
+		for _, airport := range util.SortedMapKeys(ss.LaunchConfig.VFRAirportRates) {
+			imgui.PushIDStr(string(airport))
+			for i, route := range ss.Airports[airport].VFR.Routes {
+				imgui.PushIDInt(int32(i))
+				imgui.BeginDisabledV(p.recording)
+				if imgui.SmallButton("Launch") {
+					launch(sim.LaunchFlight{Departure: true, VFRRouteAirport: airport, VFRRouteIndex: i})
+				}
+				imgui.EndDisabled()
+				imgui.SameLine()
+				imgui.Text(fmt.Sprintf("%s to %s  %s", airport, route.Destination, route.Name))
+				imgui.PopID()
+			}
+			imgui.PopID()
+		}
+	}
+
 	if imgui.CollapsingHeaderBoolPtrV("Arrivals and overflights", nil, imgui.TreeNodeFlagsDefaultOpen) {
 		if imgui.BeginTableV("inbound", 5, tableFlags, imgui.Vec2{}, 0) {
 			imgui.TableSetupColumn("Flow")

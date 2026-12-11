@@ -267,7 +267,7 @@ func (s *Sim) makeNewVFRDeparture(depart av.ICAOAirportCode, runway av.RunwayID)
 		}
 
 		var ac *Aircraft
-		ac, err = s.createUncontrolledVFRDeparture(depart, arrive, fleet, routeWps, callsigns)
+		ac, err = s.createUncontrolledVFRDeparture(depart, arrive, fleet, routeWps, callsigns, "")
 		// Only count attempts where we actually went looking for a route
 		// and the weather didn't stop it; the circuit breaker above is
 		// about routes that can't be found, not about destinations being
@@ -324,7 +324,7 @@ func (s *Sim) sampleVFRDeparture(departureAirport av.ICAOAirportCode) (*Aircraft
 			return nil, nil
 		}
 		return s.createUncontrolledVFRDeparture(departureAirport, route.Destination, route.Fleet,
-			route.Waypoints, s.currentCallsigns())
+			route.Waypoints, s.currentCallsigns(), "")
 	}
 	if randoms == nil {
 		// This shouldn't happen either...
@@ -347,7 +347,7 @@ func (s *Sim) sampleVFRDeparture(departureAirport av.ICAOAirportCode) (*Aircraft
 		}
 	}
 
-	return s.createUncontrolledVFRDeparture(departureAirport, arrive, randoms.Fleet, nil, s.currentCallsigns())
+	return s.createUncontrolledVFRDeparture(departureAirport, arrive, randoms.Fleet, nil, s.currentCallsigns(), "")
 }
 
 // vfrDestinationWeights gives the weight for sampling each airport as the
@@ -384,7 +384,7 @@ func vfrClimboutSpeed(perf av.AircraftPerformance) float32 {
 }
 
 func (s *Sim) createUncontrolledVFRDeparture(depart, arrive av.ICAOAirportCode, fleet string, routeWps []av.Waypoint,
-	callsigns []av.ADSBCallsign) (*Aircraft, error) {
+	callsigns []av.ADSBCallsign, typeOverride string) (*Aircraft, error) {
 	simTime := s.State.SimTime
 	depap, arrap := db.DB.Airports[depart], db.DB.Airports[arrive]
 	rwy, _, ok := s.vfrRunway(depart)
@@ -396,12 +396,16 @@ func (s *Sim) createUncontrolledVFRDeparture(depart, arrive av.ICAOAirportCode, 
 	// into the pattern at the far end without entering the airspace over it.
 	terminalCeiling, ok := s.vfrTerminalCeiling(arrap)
 	if !ok {
-		return nil, ErrViolatedAirspace
+		return nil, ErrVFRDestinationUnderAirspace
 	}
 
 	ac := s.sampleAircraft(av.AirlineSpecifier{ICAO: "N", Fleet: fleet}, depart, arrive, callsigns, s.lg)
 	if ac == nil {
 		return nil, fmt.Errorf("unable to sample a valid aircraft")
+	}
+
+	if typeOverride != "" {
+		ac.AircraftType = typeOverride
 	}
 
 	ac.FlightRules = av.FlightRulesVFR

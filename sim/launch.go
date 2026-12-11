@@ -24,11 +24,13 @@ import (
 // slot's runway: a published flight may fit more than one, and it launches
 // from the one whose slot was clicked.
 type LaunchFlight struct {
-	Callsign  av.ADSBCallsign
-	Departure bool
-	Runway    av.RunwayID
-	Day       uint16
-	Minute    int
+	VFRRouteAirport av.ICAOAirportCode // Set for a specific scenario route.
+	VFRRouteIndex   int
+	Callsign        av.ADSBCallsign
+	Departure       bool
+	Runway          av.RunwayID
+	Day             uint16
+	Minute          int
 
 	// AircraftTypeOverride replaces the aircraft type the slot's pending
 	// flight was sampled with. It is empty for ordinary launches; facility
@@ -335,6 +337,25 @@ func (s *Sim) LaunchAircraft(tcw TCW, flight LaunchFlight) error {
 	}()
 
 	if flight.Departure {
+		if airport := flight.VFRRouteAirport; airport != "" {
+			ap := s.State.Airports[airport]
+			i := flight.VFRRouteIndex
+			if ap == nil || i < 0 || i >= len(ap.VFR.Routes) {
+				return ErrNoMatchingFlight
+			}
+			r := ap.VFR.Routes[i]
+			for _, location := range []av.ICAOAirportCode{airport, r.Destination} {
+				if !s.airportIsVMC(location) {
+					return fmt.Errorf("%s: weather does not permit a VFR departure", location)
+				}
+			}
+			ac, err := s.createUncontrolledVFRDeparture(airport, r.Destination, r.Fleet, r.Waypoints, s.currentCallsigns(), flight.AircraftTypeOverride)
+			if err != nil {
+				return fmt.Errorf("%s route %q: %w", airport, r.Name, err)
+			}
+			s.addAircraft(*ac)
+			return nil
+		}
 		for key, ac := range s.PendingVFR {
 			if ac.ADSBCallsign == flight.Callsign {
 				delete(s.PendingVFR, key)

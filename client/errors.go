@@ -92,6 +92,7 @@ var errorStringToError = map[string]error{
 	sim.ErrUnknownAircraftType.Error():             sim.ErrUnknownAircraftType,
 	sim.ErrUnknownController.Error():               sim.ErrUnknownController,
 	sim.ErrUnknownControllerFacility.Error():       sim.ErrUnknownControllerFacility,
+	sim.ErrVFRDestinationUnderAirspace.Error():     sim.ErrVFRDestinationUnderAirspace,
 	sim.ErrVFRSimTookTooLong.Error():               sim.ErrVFRSimTookTooLong,
 	sim.ErrViolatedAirspace.Error():                sim.ErrViolatedAirspace,
 	sim.ErrVolumeDisabled.Error():                  sim.ErrVolumeDisabled,
