@@ -979,6 +979,14 @@ func generateOneAircraftCommand(r *rand.Rand, ctx *GeneratorContext) string {
 		{3, func(r *rand.Rand, ctx *GeneratorContext) string { return "DVS" }},
 		{1, func(r *rand.Rand, ctx *GeneratorContext) string { return fmt.Sprintf("DVS/A%d", r.IntRange(30, 200)) }},
 
+		// Expect runway
+		{2, func(r *rand.Rand, ctx *GeneratorContext) string {
+			if rwy := getValidRunway(r, ctx); rwy != "" {
+				return "RWY" + rwy
+			}
+			return fmt.Sprintf("RWY%d", r.IntRange(1, 36))
+		}},
+
 		// Expedite
 		{2, func(r *rand.Rand, ctx *GeneratorContext) string { return "EC" }},
 		{3, func(r *rand.Rand, ctx *GeneratorContext) string { return "ED" }},
@@ -1027,6 +1035,19 @@ func generateOneAircraftCommand(r *rand.Rand, ctx *GeneratorContext) string {
 
 // getValidApproach returns a real approach name from the target track's arrival airport.
 // Returns empty string if no valid approach can be found.
+// getValidRunway returns one of the runways of the target track's arrival
+// airport, or "" if there is none.
+func getValidRunway(r *rand.Rand, ctx *GeneratorContext) string {
+	if ctx.TargetTrack == nil || !ctx.TargetTrack.IsAssociated() {
+		return ""
+	}
+	ap, ok := db.DB.Airports[ctx.TargetTrack.ArrivalAirport]
+	if !ok || len(ap.Runways) == 0 {
+		return ""
+	}
+	return ap.Runways[r.Intn(len(ap.Runways))].Id
+}
+
 func getValidApproach(r *rand.Rand, ctx *GeneratorContext) string {
 	// Get arrival airport from target track
 	if ctx.TargetTrack == nil || !ctx.TargetTrack.IsAssociated() {

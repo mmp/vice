@@ -866,6 +866,7 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 									e.ErrorString(`no runways listed in "arrival_runways" for %s even though there are %s arrivals in "arrivals"`,
 										airport, airport)
 								}
+								s.checkExpectedRunway(&ar, airport, e)
 							}
 						}
 						if !found {
@@ -953,6 +954,16 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 // its configuration, and the facility adaptation, with each position resolved
 // to its canonical TCP, or nil if none of them gives one. Only one is used:
 // they are not merged.
+// checkExpectedRunway logs an error if the arrival's aircraft landing at the
+// airport expect a runway that is not one of the scenario's arrival runways.
+func (s *Scenario) checkExpectedRunway(ar *av.Arrival, airport av.ICAOAirportCode, e *util.ErrorLogger) {
+	rwy := ar.ExpectedRunway(airport)
+	if rwy != "" && !slices.ContainsFunc(s.ArrivalRunways,
+		func(r sim.ArrivalRunway) bool { return r.Airport == airport && r.Runway.Base() == rwy }) {
+		e.ErrorString(`"expect_runway" %q for %s isn't in the scenario's "arrival_runways"`, rwy, airport)
+	}
+}
+
 func (s *Scenario) listedPositions(sg *Group, config *sim.FacilityConfiguration, e *util.ErrorLogger) map[sim.TCP]string {
 	listed, from := s.ListedPositions, "the scenario"
 	if len(listed) == 0 {

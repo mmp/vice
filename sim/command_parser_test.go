@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -19,6 +21,7 @@ import (
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/speech"
+	"github.com/mmp/vice/util"
 )
 
 // newCommandTestSim returns a sim with one arrival, AAL123, that is on the
@@ -1135,5 +1138,102 @@ func TestInterceptNamedApproach(t *testing.T) {
 	intent, err = s.runOneControlCommand(E2ETCW(), callsign, "IWAVEY", 0)
 	if _, ok := intent.(speech.UnableIntent); err != nil || !ok {
 		t.Errorf("IWAVEY: got %T (%v), %v, want an unable intent", intent, intent, err)
+	}
+}
+
+// A runway other than the expected approach's replaces the approach, so the
+// approach can be expected again, and its runway's transition flown.
+func TestRunOneControlCommandExpectRunwayReplacesApproach(t *testing.T) {
+	lg := log.New(true, "error", t.TempDir())
+	callsign := av.ADSBCallsign("TEST123")
+	s := NewTestSim(lg)
+	s.State.CurrentConsolidation["TCW1"] = &TCPConsolidation{PrimaryTCP: "1A"}
+	s.State.Airports["KSJC"] = &av.Airport{Approaches: map[string]*av.Approach{
+		"I0L": {FullName: "ILS Runway 30L", Type: av.ILSApproach, Runway: "30L",
+			Waypoints: []av.WaypointArray{{{Fix: "LUYOS"}, {Fix: "KSJC"}}}},
+	}}
+	s.Aircraft[callsign] = &Aircraft{
+		ADSBCallsign:        callsign,
+		ControllerFrequency: "1A",
+		ArrivalAirport:      "KSJC",
+		STARRunwayWaypoints: map[string]av.WaypointArray{
+			"30L": {{Fix: "BRINY"}, {Fix: "LUYOS"}},
+			"12R": {{Fix: "BRINY"}, {Fix: "ZORSA"}},
+		},
+		Nav: nav.Nav{
+			Instructions: nav.Instructions{
+				Waypoints: []av.Waypoint{{Fix: "SILCN"}, {Fix: "BRINY"}, {Fix: "KSJC"}},
+			},
+			FlightState: nav.FlightState{Altitude: 8000, ArrivalAirport: av.Waypoint{Fix: "KSJC"}},
+		},
+	}
+
+	for _, tc := range []struct {
+		command  string
+		route    []string
+		approach string
+	}{
+		{"EI0L", []string{"SILCN", "BRINY", "LUYOS", "KSJC"}, "I0L"},
+		{"RWY12R", []string{"SILCN", "BRINY", "ZORSA", "KSJC"}, ""},
+		{"EI0L", []string{"SILCN", "BRINY", "LUYOS", "KSJC"}, "I0L"},
+		// The expected approach's runway keeps the approach.
+		{"RWY30L", []string{"SILCN", "BRINY", "LUYOS", "KSJC"}, "I0L"},
+	} {
+		if _, err := s.runOneControlCommand("TCW1", callsign, tc.command, 0); err != nil {
+			t.Fatalf("%s: runOneControlCommand() returned error: %v", tc.command, err)
+		}
+		ac := s.Aircraft[callsign]
+		route := util.MapSlice(ac.Nav.Waypoints, func(wp av.Waypoint) string { return wp.Fix })
+		if !slices.Equal(route, tc.route) || ac.Nav.Approach.AssignedId != tc.approach {
+			t.Errorf("%s: route %v, approach %q; want %v, %q", tc.command, route, ac.Nav.Approach.AssignedId,
+				tc.route, tc.approach)
+		}
+	}
+}
+
+// RWY assigns the runway: the aircraft flies its STAR's transition to it.
+func TestRunOneControlCommandExpectRunway(t *testing.T) {
+	lg := log.New(true, "error", t.TempDir())
+	callsign := av.ADSBCallsign("TEST123")
+	s := NewTestSim(lg)
+	s.State.CurrentConsolidation["TCW1"] = &TCPConsolidation{PrimaryTCP: "1A"}
+	s.State.Airports["KSJC"] = &av.Airport{}
+	s.Aircraft[callsign] = &Aircraft{
+		ADSBCallsign:        callsign,
+		ControllerFrequency: "1A",
+		ArrivalAirport:      "KSJC",
+		STARRunwayWaypoints: map[string]av.WaypointArray{
+			"30L": {{Fix: "BRINY"}, {Fix: "LUYOS"}},
+			"12R": {{Fix: "BRINY"}, {Fix: "ZORSA"}},
+		},
+		Nav: nav.Nav{
+			Instructions: nav.Instructions{
+				Waypoints: []av.Waypoint{{Fix: "SILCN"}, {Fix: "BRINY"}, {Fix: "KSJC"}},
+			},
+			FlightState: nav.FlightState{Altitude: 8000, ArrivalAirport: av.Waypoint{Fix: "KSJC"}},
+		},
+	}
+
+	for _, tc := range []struct {
+		command string
+		intent  speech.CommandIntent
+		route   []string
+	}{
+		{"RWY30L", speech.ExpectRunwayIntent{Runway: "30L"}, []string{"SILCN", "BRINY", "LUYOS", "KSJC"}},
+		// No transition: the aircraft keeps its route.
+		{"RWY30R", speech.ExpectRunwayIntent{Runway: "30R"}, []string{"SILCN", "BRINY", "LUYOS", "KSJC"}},
+		{"RWY35", speech.MakeUnableIntent("unable. We don't know that runway"), []string{"SILCN", "BRINY", "LUYOS", "KSJC"}},
+	} {
+		intent, err := s.runOneControlCommand("TCW1", callsign, tc.command, 0)
+		if err != nil {
+			t.Fatalf("%s: runOneControlCommand() returned error: %v", tc.command, err)
+		}
+		if !reflect.DeepEqual(intent, tc.intent) {
+			t.Errorf("%s: intent %#v, want %#v", tc.command, intent, tc.intent)
+		}
+		route := util.MapSlice(s.Aircraft[callsign].Nav.Waypoints, func(wp av.Waypoint) string { return wp.Fix })
+		if !slices.Equal(route, tc.route) {
+			t.Errorf("%s: route %v, want %v", tc.command, route, tc.route)
+		}
 	}
 }

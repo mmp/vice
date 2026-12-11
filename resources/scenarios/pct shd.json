@@ -2793,7 +2793,9 @@
           }
         },
         {
-          "waypoints": "PERKN/a22000-23000/s280 KHOOD/a14000-22000/ho BNTLY/a13000/s280 MEEGO/a11000+ CAVLR/a10000/s250 UVVAA/a9000/flyover/h026",
+          "spawn": "PERKN",
+          "waypoint_actions": { "KHOOD": "ho", "UVVAA": "h026" },
+          "expect_runway": "1C",
           "star": "CAVLR7",
           "secondary_scratchpad": "CAV",
           "initial_controller": "W14",
@@ -2997,7 +2999,9 @@
           }
         },
         {
-          "waypoints": "PERKN/a22000-23000/s280 KHOOD/a14000-22000/ho BNTLY/a13000/s280 MEEGO/a11000+ CAVLR/a10000/s250 KASDY/a7000 BARIN/a6000 STAYO/a4000 TRING/a4000/s210/flyover/h12",
+          "spawn": "PERKN",
+          "waypoint_actions": { "KHOOD": "ho", "TRING": "h012" },
+          "expect_runway": "19C",
           "star": "CAVLR7",
           "secondary_scratchpad": "CAV",
           "initial_controller": "W14",
@@ -3201,7 +3205,9 @@
           }
         },
         {
-          "waypoints": "PERKN/a22000-23000/s280 KHOOD/a14000-22000/ho BNTLY/a13000/s280 MEEGO/a11000+ CAVLR/a10000/s250 KASDY/a7000 COINZ/a6000/s210/flyover/h10",
+          "spawn": "PERKN",
+          "waypoint_actions": { "COINZ": "h010", "KHOOD": "ho" },
+          "expect_runway": "30",
           "star": "CAVLR7",
           "secondary_scratchpad": "CAV",
           "initial_controller": "W14",
@@ -4908,7 +4914,8 @@
     "IADFW.N TRIPS": {
       "arrivals": [
         {
-          "waypoints": "GIBBZ/a6000/ho SUNYJ SIYOB/a6000/s210/flyover/h190",
+          "spawn": "GIBBZ",
+          "waypoint_actions": { "GIBBZ": "ho", "SIYOB": "h190" },
           "star": "GIBBZ6",
           "initial_controller": "3N",
           "initial_altitude": 6000,
@@ -5156,7 +5163,8 @@
     "IADFW.N DUALS": {
       "arrivals": [
         {
-          "waypoints": "GIBBZ/a6000/ho SUNYJ SIYOB/a6000/s210/flyover/h190",
+          "spawn": "GIBBZ",
+          "waypoint_actions": { "GIBBZ": "ho", "SIYOB": "h190" },
           "star": "GIBBZ6",
           "initial_controller": "3N",
           "initial_altitude": 6000,

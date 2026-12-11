@@ -4453,7 +4453,9 @@
     "YOSEM3": {
       "arrivals": [
         {
-          "waypoints": "SNORA ZOMER/a27000+/s280/ho FRIGG/a19000- SOOIE/a11000-13000/s250 FAITH/a8000",
+          "spawn": "SNORA",
+          "waypoint_actions": { "ZOMER": "ho" },
+          "expect_runway": "28L",
           "flight_strip_route": "/. YOSEM YOSEM3",
           "star": "YOSEM3",
           "initial_controller": "C34",

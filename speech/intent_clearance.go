@@ -204,6 +204,16 @@ func (a ApproachIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	}
 }
 
+// ExpectRunwayIntent is the readback of the runway the pilot was told to
+// expect.
+type ExpectRunwayIntent struct {
+	Runway string
+}
+
+func (e ExpectRunwayIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	rt.Add("[runway {rwy}|{rwy}|we'll expect runway {rwy}|expecting runway {rwy}]", e.Runway)
+}
+
 // GoAroundIntent represents "go around" from the controller
 type GoAroundIntent struct{}
 

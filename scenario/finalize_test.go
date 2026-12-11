@@ -175,3 +175,35 @@ func TestATISAirports(t *testing.T) {
 		t.Errorf("got %v with no atis_airports anywhere, want nil", got)
 	}
 }
+
+// An arrival's expected runway must be one of the arrival runways of each
+// scenario that uses it.
+func TestCheckExpectedRunway(t *testing.T) {
+	str := func(s string) *string { return &s }
+	s := &Scenario{ArrivalRunways: []sim.ArrivalRunway{
+		{Airport: "KSJC", Runway: "30L"},
+		{Airport: "KSJC", Runway: "30R.ILS"},
+		{Airport: "KSFO", Runway: "28L"},
+	}}
+	for _, tc := range []struct {
+		name    string
+		airport av.ICAOAirportCode
+		runway  *string
+		wantErr bool
+	}{
+		{name: "none expected", airport: "KSJC"},
+		{name: "in use", airport: "KSJC", runway: str("30L")},
+		{name: "in use with a suffix", airport: "KSJC", runway: str("30R")},
+		{name: "not in use", airport: "KSJC", runway: str("12R"), wantErr: true},
+		{name: "in use at another airport", airport: "KSJC", runway: str("28L"), wantErr: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ar := &av.Arrival{ExpectRunway: util.OneOf[string, map[av.ICAOAirportCode]string]{A: tc.runway}}
+			var e util.ErrorLogger
+			s.checkExpectedRunway(ar, tc.airport, &e)
+			if e.HaveErrors() != tc.wantErr {
+				t.Errorf("errors %q; want an error: %v", e.String(), tc.wantErr)
+			}
+		})
+	}
+}

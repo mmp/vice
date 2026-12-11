@@ -5525,6 +5525,17 @@
                     </td>
                   </tr>
                   <tr>
+                    <td>"expect_runway"</td>
+                    <td>String or Object</td>
+                    <td>(<i>Optional</i>) The runway that the aircraft expects when it spawns. If specified, the aircraft
+                      flies its arrival's transition to that runway.
+                      As with "expect_approach", either provide a single runway, for example
+                      <code>"30L"</code>, or an object mapping from airports to runways.
+                      It is an error to specify both "expect_runway" and "expect_approach" for an airport, because
+                      the approach already gives the runway.
+                    </td>
+                  </tr>
+                  <tr>
                     <td>"flight_strip_route"</td>
                     <td>String</td>
                     <td>(<i>Optional</i>) The aircraft's remaining route as shown on its flight strip and in its
@@ -5736,7 +5747,9 @@
                 routes</a>. The "spawn" fix must be on the STAR at each of the arrival's airports.</p>
               <p id="fe-arrival-manual-waypoints">Alternatively, the waypoints may be specified manually using
                 "waypoints" and "runway_waypoints". By default, if these specify the route of a charted STAR,
-                <i>vice</i> reports an error and gives a "spawn" and "waypoint_actions" to use instead.
+                <i>vice</i> reports an error and gives a "spawn" and "waypoint_actions" to use instead. The same
+                happens if "waypoints" specifies the STAR and one of its runway transitions. The error then also
+                gives the "expect_runway" to use, unless "expect_approach" already gives that runway.
                 If the arrival must keep its hand-written route (e.g., because it's a TEC route or other arrival
                 flow that isn't actually a STAR), set "is_star" to false.</p>
                 <table class="table">
@@ -5752,7 +5765,7 @@
                       <td>"runway_waypoints"</td>
                       <td>Object</td>
                       <td>(<i>Optional</i>) This specifies runway-specific waypoints for each airport, if there are any.
-                        After an approach is assigned to an aircraft, the corresponding
+                        After an approach or a runway is assigned to an aircraft, the corresponding
                         runway waypoints are added to its route. The first waypoint in each entry in "runway_waypoints"
                         must match the last waypoint of the route to that airport in "waypoints". (See the example
                         below.)</td>
@@ -5771,7 +5784,8 @@
                 </table>
               <p>The "runway_waypoints" member can be used for STARs that have different routes depending on the arrival
                 airport and runway.
-                When the user instructs the aircraft to expect a particular approach then the corresponding waypoints are
+                When the aircraft spawns with "expect_runway", "expect_approach", or arrival runways that pick one
+                of these routes, or when the user assigns it an approach or a runway, the corresponding waypoints are
                 added to its route. As an example, the specification of the KPHL <a href="https://aeronav.faa.gov/d-tpp/2409/00320JIIMS.PDF">JIIMS4 arrival</a>
                 starts with the following string for "waypoints": "HEKMN N039.27.43.645,W074.56.38.400/ho JIIMS/a8000".
                 (The second point is used to set the handoff point to be between HEKMN and JIIMS.)

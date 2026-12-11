@@ -12,6 +12,7 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/speech"
@@ -40,6 +41,23 @@ func (s *Sim) ExpectApproach(tcw TCW, callsign av.ADSBCallsign, approach string)
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			return ac.ExpectApproach(approach, ap)
+		})
+}
+
+// ExpectRunway tells the pilot to expect the runway. The aircraft flies its
+// arrival's transition to the runway if the arrival has one.
+func (s *Sim) ExpectRunway(tcw TCW, callsign av.ADSBCallsign, runway string) (speech.CommandIntent, error) {
+	if ac, ok := s.Aircraft[callsign]; ok && s.State.Airports[ac.ArrivalAirport] == nil {
+		return nil, av.ErrUnknownAirport
+	}
+
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			rwy, ok := av.LookupRunway(db.Lookups{}, ac.ArrivalAirport, runway)
+			if !ok {
+				return speech.MakeUnableIntent("unable. We don't know that runway")
+			}
+			return ac.ExpectRunway(rwy.Id)
 		})
 }
 

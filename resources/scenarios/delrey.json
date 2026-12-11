@@ -3909,7 +3909,8 @@
     "OHSEA3/PCIFC3.N": {
       "arrivals": [
         {
-          "waypoints": "PCIFC/a20000+ CRAYN/a17000+ SIPPP/a14000+/ho TANDY/a13000-14000 OHSEA STYFF/a9000- JJAWS/a6000- PUZZL/a5000/s220 MINOE/a3000/s210/clearapp",
+          "spawn": "PCIFC",
+          "waypoint_actions": { "MINOE": "clearapp", "SIPPP": "ho" },
           "star": "OHSEA3",
           "is_rnav": true,
           "initial_controller": "C14",
@@ -3979,7 +3980,8 @@
           }
         },
         {
-          "waypoints": "RUKKI/a21000+ SCANN/ho BAUBB/a11000-13000 STYFF/a7000-9000 KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000/clearapp",
+          "spawn": "RUKKI",
+          "waypoint_actions": { "BREKE": "clearapp", "SCANN": "ho" },
           "star": "BAUBB3",
           "is_rnav": true,
           "initial_controller": "C14",
@@ -4075,7 +4077,8 @@
           }
         },
         {
-          "waypoints": "RUKKI/a21000+ SCANN/ho BAUBB/a11000-13000 STYFF/a7000-9000 KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000/clearapp",
+          "spawn": "RUKKI",
+          "waypoint_actions": { "BREKE": "clearapp", "SCANN": "ho" },
           "star": "BAUBB3",
           "is_rnav": true,
           "initial_controller": "C14",
@@ -4168,7 +4171,8 @@
     "RUKKI1/BAUBB3.N": {
       "arrivals": [
         {
-          "waypoints": "RUKKI/a21000+ SCANN/ho BAUBB/a11000-13000 STYFF/a7000-9000 KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000/clearapp",
+          "spawn": "RUKKI",
+          "waypoint_actions": { "BREKE": "clearapp", "SCANN": "ho" },
           "star": "BAUBB3",
           "is_rnav": true,
           "initial_controller": "C14",
@@ -4190,7 +4194,8 @@
           }
         },
         {
-          "waypoints": "RUKKI/a21000+ SCANN/ho BAUBB/a11000-13000 JJAWS/a6000- PUZZL/a5000/s220 MINOE/a3000/s210/clearapp",
+          "spawn": "RUKKI",
+          "waypoint_actions": { "MINOE": "clearapp", "SCANN": "ho" },
           "star": "RUKKI1",
           "is_rnav": true,
           "initial_controller": "C14",
@@ -4275,7 +4280,8 @@
           }
         },
         {
-          "waypoints": "RUKKI/a21000+ SCANN/ho BAUBB/a11000-13000 STYFF/a7000-9000 KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000/clearapp",
+          "spawn": "RUKKI",
+          "waypoint_actions": { "BREKE": "clearapp", "SCANN": "ho" },
           "star": "BAUBB3",
           "is_rnav": true,
           "initial_controller": "C14",
@@ -5172,7 +5178,8 @@
     "ZUUMA4.BCKGND": {
       "arrivals": [
         {
-          "waypoints": "ALMST/a18000-21000/s280 DANYY/a14000-17000/ho2U/spspI6L ZUUMA/a9000-11000/s250 DEEZY/a8000+/s220 WAKER/a6000/s210/clearapp",
+          "spawn": "ALMST",
+          "waypoint_actions": { "DANYY": "ho2U/spspI6L", "WAKER": "clearapp" },
           "star": "ZUUMA4",
           "is_rnav": true,
           "initial_controller": "C13",
@@ -5329,7 +5336,8 @@
     "ZUUMA4.BCKGND.O": {
       "arrivals": [
         {
-          "waypoints": "ALMST/a18000-21000/s280 DANYY/a14000-17000/ho2U/spspI6R ZUUMA/a9000-11000/s250 DEEZY/a8000+/s220 WAKER/a6000/s210/clearapp",
+          "spawn": "ALMST",
+          "waypoint_actions": { "DANYY": "ho2U/spspI6R", "WAKER": "clearapp" },
           "star": "ZUUMA4",
           "is_rnav": true,
           "initial_controller": "C13",

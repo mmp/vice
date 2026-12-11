@@ -843,6 +843,15 @@ func (ac *Aircraft) ExpectApproach(id string, ap *av.Airport) speech.CommandInte
 	return intent
 }
 
+func (ac *Aircraft) ExpectRunway(rwy string) speech.CommandIntent {
+	previous := ac.Nav.Approach.Assigned
+	intent := ac.Nav.ExpectRunway(rwy, ac.STARRunwayWaypoints[rwy])
+	if ac.Nav.Approach.Assigned != previous {
+		ac.SightedReportingPoint = nil
+	}
+	return intent
+}
+
 // expectApproachFedByRoute has an aircraft that was told to expect no
 // approach expect the instrument approach that a clearance names if its
 // route leads onto it, at fix if fix is given. Where an arrival connects
@@ -963,7 +972,7 @@ func (ac *Aircraft) InterceptApproachAtPassedFix(fix string) speech.CommandInten
 	return ac.Nav.InterceptApproach(fix)
 }
 
-func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, cruise CruiseLimits,
+func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, activeRunways []string, cruise CruiseLimits,
 	delays nav.PilotDelays, nmPerLongitude float32, magneticVariation float32,
 	model *wx.Model, simTime Time, r *rand.Rand, lg *log.Logger) error {
 	ac.STAR = arr.STAR
@@ -992,6 +1001,10 @@ func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, cruise Cr
 
 	if id := arr.ExpectedApproach(ac.ArrivalAirport); id != "" {
 		ac.ExpectApproach(id, ap)
+	} else if rwy := arr.ExpectedRunway(ac.ArrivalAirport); rwy != "" {
+		ac.ExpectRunway(rwy)
+	} else if wps := arr.ActiveRunwayTransition(ac.ArrivalAirport, activeRunways); wps != nil {
+		ac.Nav.AddRunwayTransition(wps)
 	}
 
 	return nil

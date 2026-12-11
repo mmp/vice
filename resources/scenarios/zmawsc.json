@@ -69,7 +69,9 @@
     "FROGZ5 - HONID": {
       "arrivals": [
         {
-          "waypoints": "HONID IPOKE BULZI SNAPY NICKI/ho BROMO SCURF PLOWS/a34000+ MATNY KLEET/a21000-28000/s280 BARBN/a15000+ JAMAS/a11000+/s280 FROGZ ARRTT/a9000-11000/s250 ASPPN/a9000- PBJAY/a8000+ SCHAR ACERE LLEGG/a4000/delete",
+          "spawn": "HONID",
+          "waypoint_actions": { "LLEGG": "delete", "NICKI": "ho" },
+          "expect_runway": "9",
           "cruise_altitude": 37000,
           "star": "FROGZ5",
           "flight_strip_route": "/. FROGZ5",

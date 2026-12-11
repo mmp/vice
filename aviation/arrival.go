@@ -112,6 +112,9 @@ type Arrival struct {
 
 	ExpectApproach util.OneOf[string, map[ICAOAirportCode]string] `json:"expect_approach"`
 
+	// ExpectRunway is the runway the arrival's aircraft are expecting.
+	ExpectRunway util.OneOf[string, map[ICAOAirportCode]string] `json:"expect_runway"`
+
 	// Airports the arrival brings traffic to, in sorted order. Required,
 	// except for an arrival that names a STAR the FAA CIFP charts for some of
 	// the scenario's airports: it takes those. Every airport in Airlines must
@@ -336,6 +339,50 @@ func (ar *Arrival) ExpectedApproach(icao ICAOAirportCode) string {
 	return id
 }
 
+// approachRunway returns the runway of the approach that the arrival's
+// aircraft landing at the airport expect, or "" if they expect none.
+func (ar *Arrival) approachRunway(airports map[ICAOAirportCode]*Airport, icao ICAOAirportCode) string {
+	id := ar.ExpectedApproach(icao)
+	if rwy, ok := strings.CutPrefix(id, "_VIS"); ok {
+		return rwy
+	}
+	if ap, ok := airports[icao]; ok {
+		if appr, ok := ap.Approaches[id]; ok {
+			return appr.Runway
+		}
+	}
+	return ""
+}
+
+// ExpectedRunway returns the runway that the arrival's aircraft landing at
+// the airport expect, or "" if they expect none.
+func (ar *Arrival) ExpectedRunway(icao ICAOAirportCode) string {
+	if ar.ExpectRunway.A != nil {
+		return *ar.ExpectRunway.A
+	} else if ar.ExpectRunway.B != nil {
+		return (*ar.ExpectRunway.B)[icao]
+	}
+	return ""
+}
+
+// ActiveRunwayTransition returns the transition to the active runways at the
+// airport, if the ones that the arrival has transitions to all share one. It
+// returns nil otherwise.
+func (ar *Arrival) ActiveRunwayTransition(icao ICAOAirportCode, activeRunways []string) WaypointArray {
+	var transition WaypointArray
+	for _, rwy := range activeRunways {
+		wps, ok := ar.RunwayWaypoints[icao][rwy]
+		if !ok {
+			continue
+		}
+		if transition != nil && !wps.sameRoute(transition) {
+			return nil
+		}
+		transition = wps
+	}
+	return transition
+}
+
 // joinableApproaches returns the approaches the arrival's aircraft into icao
 // may be cleared for: the one "expect_approach" gives them, and any that land
 // on a runway the arrival has "runway_waypoints" for, since a controller can
@@ -355,12 +402,18 @@ func (ar *Arrival) joinableApproaches(ap *Airport, icao ICAOAirportCode) []*Appr
 	return approaches
 }
 
-// approachRoute returns the route the arrival's aircraft into icao fly when
-// they're given appr: ExpectApproach splices the runway waypoints for the
-// approach's runway into the arrival's own, where the two meet.
+// approachRoute returns the route that the arrival's aircraft landing at the
+// airport fly when they expect the approach.
 func (ar *Arrival) approachRoute(icao ICAOAirportCode, appr *Approach) WaypointArray {
+	return ar.runwayRoute(icao, appr.Runway)
+}
+
+// runwayRoute returns the route that the arrival's aircraft landing at the
+// airport fly when they expect the runway: the arrival's route, with the
+// transition to the runway spliced in where the two meet.
+func (ar *Arrival) runwayRoute(icao ICAOAirportCode, rwy string) WaypointArray {
 	route := ar.Route(icao)
-	rwywp, ok := ar.RunwayWaypoints[icao][appr.Runway]
+	rwywp, ok := ar.RunwayWaypoints[icao][rwy]
 	if !ok || len(rwywp) == 0 || len(route) == 0 {
 		return route
 	}
@@ -783,48 +836,75 @@ func sameRunwayTransitions(a, b map[ICAOAirportCode]map[string]WaypointArray,
 // runway transitions are the CIFP's STAR as charted, so that naming the STAR
 // and where it joins would fly it the same way, and returns the
 // "waypoint_actions" that give its own actions at the STAR's fixes.
-func (ar *Arrival) chartedSTARRoute(db Database, nmPerLongitude float32,
-	magneticVariation float32) (map[string]string, bool) {
+//
+// If the arrival serves one airport and has no "runway_waypoints", its route
+// may also continue along one of the STAR's runway transitions, as aircraft
+// that expect that runway fly it. Then it also returns the runway.
+// approachRunway is the runway of the approach that the aircraft expect, or
+// "" if they expect none; they fly the transition to that runway.
+func (ar *Arrival) chartedSTARRoute(db Database, nmPerLongitude float32, magneticVariation float32,
+	approachRunway string) (actions map[string]string, runway string, ok bool) {
 	first, ok := ar.FirstWaypoint()
 	if ar.STAR == "" || !ok {
-		return nil, false
+		return nil, "", false
 	}
 	// Without a handoff of its own on the route to each airport, the arrival
 	// would pick up the one vice adds partway along the first leg of a route
 	// taken from the CIFP.
 	if slices.ContainsFunc(ar.Airports, func(icao ICAOAirportCode) bool { return !ar.handedOff(icao) }) {
-		return nil, false
+		return nil, "", false
 	}
 
 	var scratch util.ErrorLogger
 	charted := Arrival{STAR: ar.STAR, Airports: ar.Airports}
 	charted.takeSTARWaypoints(db, first.Fix, &scratch)
 	if scratch.HaveErrors() || len(charted.AllRoutes()) == 0 {
-		return nil, false
+		return nil, "", false
 	}
 	locate := func(wps WaypointArray) WaypointArray {
 		return wps.InitializeLocations(db, nmPerLongitude, magneticVariation, false, &scratch)
 	}
 	charted.eachRouteAndRunwayTransition(&scratch, locate)
 	if scratch.HaveErrors() {
-		return nil, false
+		return nil, "", false
 	}
 
+	if len(ar.Airports) == 1 && len(ar.RunwayWaypoints) == 0 {
+		icao := ar.Airports[0]
+		runways := util.SortedMapKeys(charted.RunwayWaypoints[icao])
+		if approachRunway != "" {
+			runways = []string{approachRunway}
+		}
+		if i := slices.IndexFunc(runways, func(rwy string) bool {
+			_, ok := charted.RunwayWaypoints[icao][rwy]
+			return ok && ar.Route(icao).sameCourse(charted.runwayRoute(icao, rwy))
+		}); i != -1 {
+			runway = runways[i]
+		}
+	}
+	// The route the charted arrival's aircraft fly into the airport.
+	flown := func(icao ICAOAirportCode) WaypointArray {
+		if runway != "" {
+			return charted.runwayRoute(icao, runway)
+		}
+		return charted.Route(icao)
+	}
 	// The route to each airport must be the same as the STAR's route to it.
+	// Its runway transitions must be too, unless the route runs on along
+	// one of them.
 	sameRoutes := func(match func(WaypointArray, WaypointArray) bool) bool {
 		return !slices.ContainsFunc(ar.Airports, func(icao ICAOAirportCode) bool {
-			return !match(ar.Route(icao), charted.Route(icao))
-		})
+			return !match(ar.Route(icao), flown(icao))
+		}) && (runway != "" || sameRunwayTransitions(ar.RunwayWaypoints, charted.RunwayWaypoints, match))
 	}
-	if !sameRoutes(WaypointArray.sameCourse) ||
-		!sameRunwayTransitions(ar.RunwayWaypoints, charted.RunwayWaypoints, WaypointArray.sameCourse) {
-		return nil, false
+	if !sameRoutes(WaypointArray.sameCourse) {
+		return nil, "", false
 	}
 
-	actions := make(map[string]string)
+	actions = make(map[string]string)
 	ok = true
 	for _, icao := range ar.Airports {
-		ok = ok && ar.Route(icao).addedActions(charted.Route(icao), actions)
+		ok = ok && ar.Route(icao).addedActions(flown(icao), actions)
 	}
 	for _, icao := range util.SortedMapKeys(ar.RunwayWaypoints) {
 		for _, rwy := range util.SortedMapKeys(ar.RunwayWaypoints[icao]) {
@@ -832,7 +912,7 @@ func (ar *Arrival) chartedSTARRoute(db Database, nmPerLongitude float32,
 		}
 	}
 	if !ok {
-		return nil, false
+		return nil, "", false
 	}
 
 	// Only redundant if the STAR with those actions is the arrival's route
@@ -842,18 +922,19 @@ func (ar *Arrival) chartedSTARRoute(db Database, nmPerLongitude float32,
 	// No spawn point to give: addedActions derives its keys from waypoints the
 	// route flies over, so none of them carries an offset.
 	charted.addWaypointActions("", 0, &scratch)
-	if scratch.HaveErrors() || !sameRoutes(WaypointArray.sameRoute) ||
-		!sameRunwayTransitions(ar.RunwayWaypoints, charted.RunwayWaypoints, WaypointArray.sameRoute) {
-		return nil, false
+	if scratch.HaveErrors() || !sameRoutes(WaypointArray.sameRoute) {
+		return nil, "", false
 	}
-	return actions, true
+	return actions, runway, true
 }
 
 // checkChartedSTARRoute reports an arrival that spells out the STAR it names
-// as the CIFP charts it; it should say where it joins the STAR instead.
+// as the CIFP charts it, perhaps with one of its runway transitions; it
+// should say where it joins the STAR instead. approachRunway is as for
+// chartedSTARRoute.
 func (ar *Arrival) checkChartedSTARRoute(db Database, nmPerLongitude float32, magneticVariation float32,
-	e *util.ErrorLogger) {
-	actions, ok := ar.chartedSTARRoute(db, nmPerLongitude, magneticVariation)
+	approachRunway string, e *util.ErrorLogger) {
+	actions, runway, ok := ar.chartedSTARRoute(db, nmPerLongitude, magneticVariation, approachRunway)
 	if !ok {
 		return
 	}
@@ -864,12 +945,19 @@ func (ar *Arrival) checkChartedSTARRoute(db Database, nmPerLongitude float32, ma
 		encoded, _ := json.Marshal(actions)
 		give = append(give, fmt.Sprintf(`"waypoint_actions": %s`, encoded))
 	}
+	if runway != "" && approachRunway == "" {
+		give = append(give, fmt.Sprintf(`"expect_runway": %q`, runway))
+	}
 	spelled := `"waypoints"`
 	if len(ar.RunwayWaypoints) > 0 {
 		spelled = `"waypoints" and "runway_waypoints"`
 	}
-	e.ErrorString(`%s fly the %s STAR as the CIFP charts it; drop them and give %s`,
-		spelled, ar.STAR, strings.Join(give, " and "))
+	procedure := ar.STAR + " STAR"
+	if runway != "" {
+		procedure += " and its runway " + runway + " transition"
+	}
+	e.ErrorString(`%s fly the %s as the CIFP charts it; drop them and give %s`,
+		spelled, procedure, strings.Join(give, " and "))
 }
 
 func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariation float32,
@@ -1113,7 +1201,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		}
 
 		if !historicalManual && *ar.IsSTAR {
-			ar.checkChartedSTARRoute(db, nmPerLongitude, magneticVariation, e)
+			ar.checkChartedSTARRoute(db, nmPerLongitude, magneticVariation, ar.approachRunway(airports, ar.Airports[0]), e)
 		}
 	}
 
@@ -1204,24 +1292,8 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 			e.ErrorString(`arrival airport %q doesn't have a %q approach for "expect_approach"`, airport, id)
 		}
 	}
-	if ar.ExpectApproach.A != nil { // Given a single string
-		if len(ar.Airports) > 1 {
-			e.ErrorString(`There are multiple arrival airports but only one approach in "expect_approach"; ` +
-				`give an approach for each of them instead`)
-		}
-		checkExpected(ar.Airports[0], *ar.ExpectApproach.A)
-	} else if ar.ExpectApproach.B != nil {
-		for airport, appr := range *ar.ExpectApproach.B {
-			if !slices.Contains(ar.Airports, airport) {
-				e.ErrorString(
-					`airport %q is listed in "expect_approach" but is not in arrival airports`,
-					airport,
-				)
-				continue
-			}
-			checkExpected(airport, appr)
-		}
-	}
+	ar.checkExpectations("expect_approach", ar.ExpectApproach, checkExpected, e)
+	ar.checkExpectedRunways(db, e)
 
 	if len(ar.InitialAltitudes) == 0 {
 		e.ErrorString(`must specify at least one "initial_altitude"`)
@@ -1269,6 +1341,42 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 	if ar.ERAM != nil {
 		ar.ERAM.CheckInbound(len(ar.AssignedAltitudes) > 0, ar.Scratchpad, ar.SecondaryScratchpad, e)
 	}
+}
+
+// checkExpectations calls check for each airport and value that an
+// "expect_approach" or "expect_runway" field, named by field, gives. A single
+// value is only allowed for an arrival into a single airport.
+func (ar *Arrival) checkExpectations(field string, v util.OneOf[string, map[ICAOAirportCode]string],
+	check func(airport ICAOAirportCode, value string), e *util.ErrorLogger) {
+	if v.A != nil {
+		if len(ar.Airports) > 1 {
+			e.ErrorString(`There are multiple arrival airports but only one value in %q; `+
+				`give one for each of them instead`, field)
+		}
+		check(ar.Airports[0], *v.A)
+	} else if v.B != nil {
+		for _, airport := range util.SortedMapKeys(*v.B) {
+			if !slices.Contains(ar.Airports, airport) {
+				e.ErrorString(`airport %q is listed in %q but is not in arrival airports`, airport, field)
+				continue
+			}
+			check(airport, (*v.B)[airport])
+		}
+	}
+}
+
+// checkExpectedRunways checks that each runway "expect_runway" gives is one
+// of the airport's runways, at an airport for which "expect_approach" gives
+// no approach.
+func (ar *Arrival) checkExpectedRunways(db Database, e *util.ErrorLogger) {
+	ar.checkExpectations("expect_runway", ar.ExpectRunway, func(airport ICAOAirportCode, rwy string) {
+		if ar.ExpectedApproach(airport) != "" {
+			e.ErrorString(`"expect_approach" already gives the runway into %q; remove "expect_runway"`, airport)
+		}
+		if r, ok := LookupRunway(db, airport, rwy); !ok || r.Id != rwy {
+			e.ErrorString(`"expect_runway": %q has no runway %q. Options: %s`, airport, rwy, db.ValidRunways(airport))
+		}
+	}, e)
 }
 
 func (ar Arrival) GetRunwayWaypoints(airport ICAOAirportCode, rwy string) WaypointArray {

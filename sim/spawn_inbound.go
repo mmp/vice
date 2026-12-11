@@ -41,7 +41,8 @@ func (s *Sim) createScheduledArrival(e ScheduledArrival) (*Aircraft, error) {
 		return nil, err
 	}
 
-	if err := ac.InitializeArrival(s.State.Airports[e.ArrivalAirport], arr, e.Cruise, s.PilotDelays,
+	if err := ac.InitializeArrival(s.State.Airports[e.ArrivalAirport], arr,
+		s.State.ActiveArrivalRunways(e.ArrivalAirport), e.Cruise, s.PilotDelays,
 		s.State.NmPerLongitude, s.State.MagneticVariation,
 		s.wxModel, s.State.SimTime, s.Rand, s.lg); err != nil {
 		return nil, err

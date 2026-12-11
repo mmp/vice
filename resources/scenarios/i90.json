@@ -11876,7 +11876,8 @@
     "LINKK1.AUTO": {
       "arrivals": [
         {
-          "waypoints": "SKALE/a21000-/s280/ho1G LINKK/a12000-15000/s250/spspI27 GILLL/a8000-10000/s240/ho1O RDFSH/a6000/s210/clearapp",
+          "spawn": "SKALE",
+          "waypoint_actions": { "GILLL": "ho1O", "LINKK": "spspI27", "RDFSH": "clearapp", "SKALE": "ho1G" },
           "star": "LINKK1",
           "initial_controller": "C43",
           "initial_altitude": 21000,
@@ -15134,7 +15135,8 @@
     "ZEEKK3.AUTO": {
       "arrivals": [
         {
-          "waypoints": "EMGEE/a24000+/s280 SCHEX/a17000-20000/ho1D ZEEKK/a12000-14000/s250/spspI6L BLUUZ/a10000-/s240 ODISS/a8000+/s210/ho1I BOZZZ/a8000/s210/clearapp",
+          "spawn": "EMGEE",
+          "waypoint_actions": { "BOZZZ": "clearapp", "ODISS": "ho1I", "SCHEX": "ho1D", "ZEEKK": "spspI6L" },
           "star": "ZEEKK3",
           "initial_controller": "C38",
           "initial_altitude": 24000,
@@ -15236,7 +15238,8 @@
       "arrivals": [
         {
           "description": "NW IAH STAR streams combined feeding to IAH final;",
-          "waypoints": "MPORT/a16000-19000/s280 DRLLR/a13000-16000/s250/spspI6R PTROL/a11000-13000 DOMNO/a8000-10000/s240/ho1A SKLER/a6000/s210/flyover/t087",
+          "spawn": "MPORT",
+          "waypoint_actions": { "DOMNO": "ho1A", "DRLLR": "spspI6R" },
           "star": "DRLLR5",
           "star_feeds": ["BAZBL2", "DRLLR5", "RIICE1", "MSCOT4", "TTORO3"],
           "initial_controller": "1N",
@@ -20920,7 +20923,8 @@
     "FINAL.13BELLR6&KIDDZ5": {
       "arrivals": [
         {
-          "waypoints": "BELLR/a11000-13000/s250 HNTRR/a9000-10000/ho1H HACKT/a7000- CRSTY/a6000/s210 SEUSS/a6000/flyover/t42",
+          "spawn": "BELLR",
+          "waypoint_actions": { "HNTRR": "ho1H" },
           "star_feeds": ["BELLR6", "KIDDZ5", "SNDAY1", "TSHRT2"],
           "star": "BELLR6",
           "initial_controller": "1X",
@@ -21035,7 +21039,8 @@
           }
         },
         {
-          "waypoints": "KIDDZ/a12000-14000/s280 SNIFY/a12000 QTRBK RVEEE/a11000 AAHZZ/a10000/ho1H GLUVR/a9000+/s240 CRSTY/a6000/s210 SEUSS/a6000/flyover/t42",
+          "spawn": "KIDDZ",
+          "waypoint_actions": { "AAHZZ": "ho1H" },
           "star": "KIDDZ5",
           "initial_controller": "1X",
           "initial_altitude": 13000,
@@ -21424,7 +21429,8 @@
     "FINAL.31PUCKS4&WAPPL7": {
       "arrivals": [
         {
-          "waypoints": " SHLLL BAYYY/a12000-15000/s250 PUCKS/a8000-11000/ho1H BLEAU/a8000+ MMOOW/a6000/s210/flyover/t274",
+          "spawn": "SHLLL",
+          "waypoint_actions": { "PUCKS": "ho1H" },
           "star_feeds": ["BAYYY5", "WAPPL7", "PUCKS4", "TKNIQ3"],
           "star": "PUCKS4",
           "initial_controller": "1G",
@@ -21994,7 +22000,8 @@
     "FINAL.31BELLR6&KIDDZ5": {
       "arrivals": [
         {
-          "waypoints": "BELLR/a11000-13000/s250/ho1H HNTRR/a9000-10000 AWSTN/a7000- VILLI/a6000/s210 RJAAY/a6000/flyover/t130",
+          "spawn": "BELLR",
+          "waypoint_actions": { "BELLR": "ho1H" },
           "star_feeds": ["BELLR6", "KIDDZ5", "SNDAY1", "TSHRT2"],
           "star": "BELLR6",
           "initial_controller": "1X",
@@ -22109,7 +22116,8 @@
           }
         },
         {
-          "waypoints": "KIDDZ/a12000-14000/s280 SNIFY/a12000 QTRBK RVEEE/a11000 AAHZZ/a10000/ho1H GLUVR/a9000+/s240 WNNDR/a6000 VILLI/a6000/s210 RJAAY/a6000/flyover/t130",
+          "spawn": "KIDDZ",
+          "waypoint_actions": { "AAHZZ": "ho1H" },
           "star": "KIDDZ5",
           "initial_controller": "1X",
           "initial_altitude": 13000,
@@ -22499,7 +22507,8 @@
       "arrivals": [
         {
           "description": "BAYYY5 STAR feeding HOU final",
-          "waypoints": "SHLLL BAYYY/a17000-20000/s280 PUCKS/a10000-14000/ho1H FRDDY/a8000-10000/s240/ho1H FIGGG/a6000-7000 SHUUG/a6000/s210 EMARR/flyover/t222",
+          "spawn": "SHLLL",
+          "waypoint_actions": { "FRDDY": "ho1H", "PUCKS": "ho1H" },
           "star_feeds": ["BAYYY5", "WAPPL7", "PUCKS4", "TKNIQ3"],
           "star": "BAYYY5",
           "initial_controller": "1G",
@@ -23187,7 +23196,8 @@
           }
         },
         {
-          "waypoints": "KIDDZ/a12000-14000/s280 SNIFY/a12000 QTRBK RVEEE/a11000 AAHZZ/a10000/ho1H GLUVR/a9000+/s240 GEEEO/a6000/s210/flyover/t92",
+          "spawn": "KIDDZ",
+          "waypoint_actions": { "AAHZZ": "ho1H" },
           "star": "KIDDZ5",
           "initial_controller": "1X",
           "initial_altitude": 13000,
@@ -23439,7 +23449,8 @@
           }
         },
         {
-          "waypoints": "KIDDZ/a12000-14000/s280 SNIFY/a12000 QTRBK RVEEE/a11000 AAHZZ/a10000/ho1H GLUVR/a9000+/s240 GEEEO/a6000/s210/flyover/clearapp",
+          "spawn": "KIDDZ",
+          "waypoint_actions": { "AAHZZ": "ho1H", "GEEEO": "clearapp" },
           "star": "KIDDZ5",
           "initial_controller": "1X",
           "initial_altitude": 13000,
@@ -23861,7 +23872,8 @@
     "FINAL.22BELLR6&KIDDZ5": {
       "arrivals": [
         {
-          "waypoints": "BELLR/a11000-13000/s250 HNTRR/a9000-10000/ho1H AWSTN/a7000- VILLI/a6000/s210 MAAHH/a6000/flyover/t110",
+          "spawn": "BELLR",
+          "waypoint_actions": { "HNTRR": "ho1H" },
           "star_feeds": ["BELLR6", "KIDDZ5", "SNDAY1", "TSHRT2"],
           "star": "BELLR6",
           "initial_controller": "1X",
@@ -23976,7 +23988,8 @@
           }
         },
         {
-          "waypoints": "KIDDZ/a12000-14000/s280 SNIFY/a12000 QTRBK RVEEE/a11000 AAHZZ/a10000/ho1H GLUVR/a9000+/s240/ho1H  WNNDR/a6000 VILLI/a6000/s210 MAAHH/a6000/flyover/t110",
+          "spawn": "KIDDZ",
+          "waypoint_actions": { "AAHZZ": "ho1H", "GLUVR": "ho1H" },
           "star": "KIDDZ5",
           "initial_controller": "1X",
           "initial_altitude": 13000,

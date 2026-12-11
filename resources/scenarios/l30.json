@@ -2154,7 +2154,9 @@
           }
         },
         {
-          "waypoints": "BYRDY JAYSN/a19000- WAPID/ho PESHY/a15000+/s250 PAIRR/a14200+ MEZKL/a10000-12000 LOOMI ZINPI/a9000+/s210 SLOTS/a8000 ROAMN/a8000/s210",
+          "spawn": "BYRDY",
+          "waypoint_actions": { "WAPID": "ho" },
+          "expect_runway": "1L",
           "cruise_altitude": 19000,
           "star": "JAYSN3",
           "scratchpad": "JSN",

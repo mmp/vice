@@ -198,35 +198,55 @@ func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypo
 		RunwayApproaches: ea.RunwayApproaches,
 	}
 
-	if waypoints := runwayWaypoints[ap.Runway]; len(waypoints) > 0 {
-		if len(nav.Waypoints) == 0 {
-			// Nothing left on our route; this shouldn't ever happen but
-			// just in case patch the runway waypoints in there and hope it
-			// works out.
-			nav.Waypoints = append(waypoints[1:].Clone(), nav.FlightState.ArrivalAirport)
-		} else if !nav.joinRunwayTransition(waypoints) && !nav.hasDeferredRoute() {
-			// Most likely they were told to expect one runway, then
-			// given a different one, but after they passed the common
-			// set of waypoints on the arrival.  We'll replace the
-			// waypoints but leave them on their current heading; then
-			// it's over to the controller to either vector them or
-			// send them direct somewhere reasonable... A pending direct
-			// is newer than these waypoints, though, so when there is
-			// one it is kept instead.
-			nav.Waypoints = append(waypoints.Clone(), nav.FlightState.ArrivalAirport)
-
-			if _, ok := nav.AssignedHeading(); !ok {
-				hdg := nav.FlightState.Heading
-				nav.Heading = Heading{Assigned: &hdg}
-				nav.DeferredNavHeading = nil
-			}
-		}
-	}
+	nav.AddRunwayTransition(runwayWaypoints[ap.Runway])
 
 	return speech.ApproachIntent{
 		Type:         speech.ApproachExpect,
 		ApproachName: ap.FullName,
 		LAHSORunway:  lahsoRunway,
+	}
+}
+
+// ExpectRunway tells the pilot to expect the runway; waypoints is the
+// transition to it from the arrival the aircraft is flying, if the arrival
+// has one. An approach to another runway no longer applies.
+func (nav *Nav) ExpectRunway(runway string, waypoints av.WaypointArray) speech.CommandIntent {
+	defer nav.record("ExpectRunway", runway, waypoints)()
+	if ap := nav.Approach.Assigned; ap != nil && ap.Runway != runway {
+		nav.Approach = Approach{}
+	}
+	nav.AddRunwayTransition(waypoints)
+	return speech.ExpectRunwayIntent{Runway: runway}
+}
+
+// AddRunwayTransition puts a STAR's runway transition, waypoints, on the
+// route, if there is one.
+func (nav *Nav) AddRunwayTransition(waypoints av.WaypointArray) {
+	defer nav.record("AddRunwayTransition", waypoints)()
+	if len(waypoints) == 0 {
+		return
+	}
+	if len(nav.Waypoints) == 0 {
+		// Nothing left on our route; this shouldn't ever happen but
+		// just in case patch the runway waypoints in there and hope it
+		// works out.
+		nav.Waypoints = append(waypoints[1:].Clone(), nav.FlightState.ArrivalAirport)
+	} else if !nav.joinRunwayTransition(waypoints) && !nav.hasDeferredRoute() {
+		// Most likely they were told to expect one runway, then
+		// given a different one, but after they passed the common
+		// set of waypoints on the arrival.  We'll replace the
+		// waypoints but leave them on their current heading; then
+		// it's over to the controller to either vector them or
+		// send them direct somewhere reasonable... A pending direct
+		// is newer than these waypoints, though, so when there is
+		// one it is kept instead.
+		nav.Waypoints = append(waypoints.Clone(), nav.FlightState.ArrivalAirport)
+
+		if _, ok := nav.AssignedHeading(); !ok {
+			hdg := nav.FlightState.Heading
+			nav.Heading = Heading{Assigned: &hdg}
+			nav.DeferredNavHeading = nil
+		}
 	}
 }
 

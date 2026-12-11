@@ -1,4 +1,5 @@
 - Bug fix: skip flights with malformed callsigns with historical traffic
+- Added the `RWY` command to assign an arrival's runway (which may set a STAR transition)
 - Flight model
   - Fixed bugs with "direct (fix), descend/climb via..."
   - Fixed bug where the wrong route could be chosen with STARs that serve multiple airports
@@ -11,3 +12,5 @@
   - Slewing an interfacility track before handoff now takes control of it
 - ERAM
   - Fixed multiple bugs in drawing QU routes (Christopher Murphy)
+- Facility engineering
+  - Added "expect_runway" for arrivals

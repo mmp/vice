@@ -995,7 +995,9 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 		return nil, ErrInvalidCommandSyntax
 
 	case 'R':
-		if command == "RON" {
+		if rwy, ok := strings.CutPrefix(command, "RWY"); ok && rwy != "" {
+			return s.ExpectRunway(tcw, callsign, rwy)
+		} else if command == "RON" {
 			return s.ResumeOwnNavigation(tcw, callsign)
 		} else if command == "RSID" {
 			return s.ResumeSID(tcw, callsign, delayReduction)

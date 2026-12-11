@@ -504,6 +504,93 @@ func TestArrivalExpectedApproach(t *testing.T) {
 	}
 }
 
+// TestArrivalExpectedRunways covers the checks of "expect_runway": the
+// runway must be one of the airport's, and "expect_approach" can't also give
+// the airport's runway.
+func TestArrivalExpectedRunways(t *testing.T) {
+	oldDB := testDB
+	testDB = testDatabase{Airports: map[ICAOAirportCode]testAirport{
+		"KSJC": {Id: "KSJC", Runways: []Runway{{Id: "30L"}, {Id: "30R"}, {Id: "12L"}, {Id: "12R"}}},
+		"KSFO": {Id: "KSFO", Runways: []Runway{{Id: "28L"}, {Id: "28R"}}},
+	}}
+	t.Cleanup(func() { testDB = oldDB })
+
+	str := func(s string) *string { return &s }
+	transitions := map[ICAOAirportCode]map[string]WaypointArray{
+		"KSJC": {"30L": {{Fix: "SILCN"}, {Fix: "BRINY"}}, "30R": {{Fix: "SILCN"}, {Fix: "BRINY"}}},
+		"KSFO": {"28L": {{Fix: "SILCN"}, {Fix: "ARCHI"}}},
+	}
+	for _, tc := range []struct {
+		name     string
+		airports []ICAOAirportCode
+		runway   util.OneOf[string, map[ICAOAirportCode]string]
+		approach util.OneOf[string, map[ICAOAirportCode]string]
+		want     string // a substring of the error, or "" for none
+	}{
+		{name: "transition", airports: []ICAOAirportCode{"KSJC"}, runway: util.OneOf[string, map[ICAOAirportCode]string]{A: str("30L")}},
+		{name: "no transition", airports: []ICAOAirportCode{"KSJC"}, runway: util.OneOf[string, map[ICAOAirportCode]string]{A: str("12L")}},
+		{name: "no such runway", airports: []ICAOAirportCode{"KSJC"},
+			runway: util.OneOf[string, map[ICAOAirportCode]string]{A: str("29")}, want: "Options: 30L, 30R, 12L, 12R"},
+		{name: "a runway written another way", airports: []ICAOAirportCode{"KSJC"},
+			runway: util.OneOf[string, map[ICAOAirportCode]string]{A: str("30L.ILS")}, want: "has no runway"},
+		{name: "by airport", airports: []ICAOAirportCode{"KSFO", "KSJC"},
+			runway: util.OneOf[string, map[ICAOAirportCode]string]{B: &map[ICAOAirportCode]string{"KSFO": "28L", "KSJC": "30R"}}},
+		{name: "one runway for two airports", airports: []ICAOAirportCode{"KSFO", "KSJC"},
+			runway: util.OneOf[string, map[ICAOAirportCode]string]{A: str("30L")}, want: "multiple arrival airports"},
+		{name: "airport not served", airports: []ICAOAirportCode{"KSJC"},
+			runway: util.OneOf[string, map[ICAOAirportCode]string]{B: &map[ICAOAirportCode]string{"KSFO": "28L"}}, want: "not in arrival airports"},
+		{name: "with an approach", airports: []ICAOAirportCode{"KSJC"},
+			runway:   util.OneOf[string, map[ICAOAirportCode]string]{A: str("30L")},
+			approach: util.OneOf[string, map[ICAOAirportCode]string]{A: str("I30L")}, want: "already gives the runway"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			arr := Arrival{Airports: tc.airports, ExpectRunway: tc.runway, ExpectApproach: tc.approach, RunwayWaypoints: transitions}
+			var e util.ErrorLogger
+			arr.checkExpectedRunways(testLocator{}, &e)
+			switch {
+			case tc.want == "" && e.HaveErrors():
+				t.Errorf("unexpected errors: %s", e.String())
+			case tc.want != "" && !strings.Contains(e.String(), tc.want):
+				t.Errorf("errors %q do not include %q", e.String(), tc.want)
+			}
+		})
+	}
+}
+
+// TestArrivalActiveRunwayTransition covers the transition that the active
+// runways determine: the one that all of them with transitions share.
+func TestArrivalActiveRunwayTransition(t *testing.T) {
+	withHeading, err := parseWaypoints("BRINY LUYOS/h185")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ar := Arrival{RunwayWaypoints: map[ICAOAirportCode]map[string]WaypointArray{
+		"KSJC": {
+			"30L": {{Fix: "BRINY"}, {Fix: "LUYOS"}},
+			"30R": {{Fix: "BRINY"}, {Fix: "LUYOS"}},
+			"12R": {{Fix: "BRINY"}, {Fix: "ZORSA"}},
+			"35":  withHeading,
+		},
+	}}
+	for _, tc := range []struct {
+		name   string
+		active []string
+		want   string
+	}{
+		{name: "the same fixes, flown differently", active: []string{"30L", "35"}},
+		{name: "one transition", active: []string{"30L", "30R"}, want: "BRINY LUYOS"},
+		{name: "a runway without a transition", active: []string{"29", "30R"}, want: "BRINY LUYOS"},
+		{name: "two transitions", active: []string{"30L", "12R"}},
+		{name: "none active"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := ar.ActiveRunwayTransition("KSJC", tc.active).Encode(); got != tc.want {
+				t.Errorf("ActiveRunwayTransition() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
 // TestArrivalApproachRouteCarriesSharedFixActions covers the fix where the
 // runway waypoints take over from the arrival's own: the runway waypoint's
 // copy of it carries none of the arrival's instructions, so the splice has to
@@ -583,8 +670,41 @@ func TestChartedSTARRoute(t *testing.T) {
 		waypoints string
 		rwy13     string
 		rwy31     string
+		approach  string // the runway of the approach to expect
 		want      string // the error's advice; "" for no error
 	}{
+		{
+			name:      "the STAR and a runway transition",
+			star:      "MIPP4",
+			waypoints: "MIPP LIZZI BEUTY/a9000/ho APPLE PROUD KRANN ETHYN",
+			want: `"waypoints" fly the MIPP4 STAR and its runway 13 transition as the CIFP charts it; ` +
+				`drop them and give "spawn": "MIPP" and "waypoint_actions": {"BEUTY":"ho"} and "expect_runway": "13"`,
+		},
+		{
+			name:      "the transition to the runway of the approach to expect",
+			star:      "MIPP4",
+			waypoints: "MIPP LIZZI BEUTY/a9000/ho APPLE PROUD SNEDE",
+			approach:  "31",
+			want: `"waypoints" fly the MIPP4 STAR and its runway 31 transition as the CIFP charts it; ` +
+				`drop them and give "spawn": "MIPP" and "waypoint_actions": {"BEUTY":"ho"}`,
+		},
+		{
+			name:      "the transition to another runway than the approach's",
+			star:      "MIPP4",
+			waypoints: "MIPP LIZZI BEUTY/a9000/ho APPLE PROUD SNEDE",
+			approach:  "13",
+		},
+		{
+			name:      "an action on the runway transition",
+			star:      "MIPP4",
+			waypoints: "MIPP LIZZI BEUTY/a9000/ho APPLE PROUD SNEDE/spspAB",
+			want:      `"waypoint_actions": {"BEUTY":"ho","SNEDE":"spspAB"} and "expect_runway": "31"`,
+		},
+		{
+			name:      "partway along a runway transition",
+			star:      "MIPP4",
+			waypoints: "MIPP LIZZI BEUTY/a9000/ho APPLE PROUD KRANN",
+		},
 		{
 			name:      "the STAR as charted, runway transitions and all",
 			star:      "MIPP4",
@@ -672,7 +792,7 @@ func TestChartedSTARRoute(t *testing.T) {
 				t.Fatal(e.String())
 			}
 
-			ar.checkChartedSTARRoute(loc, 45, 0, &e)
+			ar.checkChartedSTARRoute(loc, 45, 0, tc.approach, &e)
 			if tc.want == "" {
 				if e.HaveErrors() {
 					t.Errorf("unexpected error: %s", e.String())
@@ -711,11 +831,21 @@ func TestChartedSTARRoute(t *testing.T) {
 			if scratch.HaveErrors() {
 				t.Fatal(scratch.String())
 			}
-			if !charted.Route("KTST").sameRoute(ar.Route("KTST")) {
-				t.Errorf("the advice flies %q, not the route's %q",
-					charted.Route("KTST").Encode(), ar.Route("KTST").Encode())
+			runway := tc.approach
+			if _, after, ok := strings.Cut(advice, `"expect_runway": "`); ok {
+				if tc.approach != "" {
+					t.Errorf("advice gives \"expect_runway\" with an approach to expect: %s", advice)
+				}
+				runway = after[:strings.Index(after, `"`)]
 			}
-			if !sameRunwayTransitions(ar.RunwayWaypoints, charted.RunwayWaypoints, WaypointArray.sameRoute) {
+			flown := charted.Route("KTST")
+			if runway != "" {
+				flown = charted.runwayRoute("KTST", runway)
+			}
+			if !flown.sameRoute(ar.Route("KTST")) {
+				t.Errorf("the advice flies %q, not the route's %q", flown.Encode(), ar.Route("KTST").Encode())
+			}
+			if runway == "" && !sameRunwayTransitions(ar.RunwayWaypoints, charted.RunwayWaypoints, WaypointArray.sameRoute) {
 				t.Errorf("the advice's runway transitions differ from \"runway_waypoints\"")
 			}
 		})

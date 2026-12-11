@@ -9930,7 +9930,9 @@
     "FERN7": {
       "arrivals": [
         {
-          "waypoints": "OHIGH CANYN/ho FIM UMBER",
+          "spawn": "OHIGH",
+          "waypoint_actions": { "CANYN": "ho" },
+          "expect_runway": "16R",
           "star": "FERN7",
           "initial_controller": "C13",
           "initial_altitude": 13000,
