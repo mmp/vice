@@ -453,21 +453,16 @@ func (p *phraseology) defineApproachRules() {
 		if !c.has(i) {
 			return ""
 		}
-		for _, side := range []string{"left", "right", "center"} {
-			if c.said(side) {
-				return fmt.Sprintf("RWY%d%s", c.int(i), strings.ToUpper(side[:1]))
-			}
-		}
-		return fmt.Sprintf("RWY%d", c.int(i))
+		return "RWY" + c.str(i)
 	}
 	atFixChoice := func(c captured) string { return "A" + c.str(0) + "/C" + choice(c, 1) }
-	p.command("at {fix_at} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixChoice).
+	p.command("at {fix_at} cleared|clear approach [runway {runway_id}]", atFixChoice).
 		in(categoryApproachClearance)
-	p.command("and {sure_fix} cleared|clear approach [runway {runway_number} [left|right|center]]", atFixChoice).
+	p.command("and {sure_fix} cleared|clear approach [runway {runway_id}]", atFixChoice).
 		in(categoryApproachClearance)
 	// Without the fix, a word between "cleared" and "approach" is an
 	// approach name that was not understood.
-	p.command("cleared|clear approach [runway {runway_number} [left|right|center]]", func(c captured) string {
+	p.command("cleared|clear approach [runway {runway_id}]", func(c captured) string {
 		if c.d.text(c.start+1) != "approach" {
 			return ""
 		}
@@ -482,12 +477,12 @@ func (p *phraseology) defineApproachRules() {
 	p.command("at {fix_at} {approach} [approach]", atFix).in(categoryApproachClearance)
 
 	// Intercepting the final approach course.
-	p.define("final_course", "[the] [runway] [{runway_number} [left|right|center]] localizer", func(captured) any { return "" })
+	p.define("final_course", "[the] [runway] [{runway_id}] localizer", func(captured) any { return "" })
 	p.define("final_course", "[the] left|right|center localizer", func(captured) any { return "" })
-	p.define("final_course", "[the] localizer [runway] {runway_number} [left|right|center]", func(captured) any { return "" })
-	p.define("final_course", "[the] [runway] [{runway_number} [left|right|center]] final approach [course]",
+	p.define("final_course", "[the] localizer [runway] {runway_id}", func(captured) any { return "" })
+	p.define("final_course", "[the] [runway] [{runway_id}] final approach [course]",
 		func(captured) any { return "" })
-	p.define("final_course", "[the] [runway] [{runway_number} [left|right|center]] approach course", func(captured) any { return "" })
+	p.define("final_course", "[the] [runway] [{runway_id}] approach course", func(captured) any { return "" })
 	p.command("intercept|join|set {final_course}", func(captured) string { return "I" })
 	p.command("intercept|join [the] {named_approach} [approach]", interceptApproach)
 	p.command("localizer", func(captured) string { return "I" })

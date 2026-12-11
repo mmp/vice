@@ -508,7 +508,10 @@ func parseDescendVia(args string) (alt *float32, runway av.RunwayID, landing str
 				return nil, "", "", err
 			}
 		case strings.HasPrefix(arg, "R") && len(arg) > 1 && runway == "" && landing == "":
-			runway = av.RunwayID(arg[1:])
+			var ok bool
+			if runway, ok = av.ParseRunwayID(arg[1:]); !ok {
+				return nil, "", "", ErrInvalidCommandSyntax
+			}
 		case len(arg) == 2 && arg[0] == 'L' && runway == "" && landing == "":
 			var ok bool
 			if landing, ok = landingDirections[arg[1]]; !ok {

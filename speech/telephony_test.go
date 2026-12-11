@@ -96,6 +96,10 @@ func TestRegistrationSpelledOut(t *testing.T) {
 func TestApproachTelephony(t *testing.T) {
 	for _, tc := range []struct{ name, spoken string }{
 		{"ILS Runway 22L", "I L S runway two two left"},
+		{"Visual Runway NE", "Visual runway northeast"},
+		{"Visual Runway 4W", "Visual runway four water"},
+		{"Visual Runway 4 STOL", "Visual runway four stol"},
+		{"Visual Runway 071", "Visual runway zero seven one"},
 		{"RNAV Z Runway 13L", "r-nav zulu runway one three left"},
 		{"LDA Runway 35", "L D eigh runway three five"},
 		{"GLS Runway 28R", "G L S runway two eight right"},

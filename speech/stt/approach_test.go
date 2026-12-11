@@ -646,3 +646,34 @@ func TestArrivalRunway(t *testing.T) {
 		})
 	}
 }
+
+func TestRunwayDesignators(t *testing.T) {
+	aircraft := map[string]Aircraft{"Delta 123": {
+		Callsign: "DAL123", State: "arrival",
+		CandidateVisualApproaches: map[string]string{
+			"visual runway four": "4", "visual runway four water": "4W",
+			"visual runway northeast": "NE", "visual runway west": "W",
+			"visual runway zero seven one": "071", "visual runway seven": "7",
+			"visual runway four stol": "4S",
+		},
+		CandidateApproaches: map[string]string{"RNAV Runway 4W": "R4W", "RNAV Runway 4": "R4"},
+		LAHSORunways:        []string{"SE"},
+	}}
+	for transcript, want := range map[string]string{
+		"runway four water":     "RWY4W",
+		"runway 4W":             "RWY4W",
+		"runway west":           "RWYW",
+		"runway zero seven one": "RWY071",
+		"runway four stol":      "RWY4S",
+		"expect the visual approach runway north east":                   "EVANE",
+		"expect the rnav runway four water approach":                     "ER4W",
+		"expect visual runway four water hold short of runway northwest": "EVA4W/LAHSONW",
+		"cleared approach runway northeast":                              "CRWYNE",
+		"descend via the arrival runway four water transition":           "DVS/R4W",
+	} {
+		got, err := NewTranscriber(nil).DecodeTranscript(aircraft, "Delta 123 "+transcript, "")
+		if err != nil || got != "DAL123 "+want {
+			t.Errorf("%q: got %q, %v; want DAL123 %s", transcript, got, err, want)
+		}
+	}
+}

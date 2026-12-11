@@ -362,26 +362,9 @@ func UpdateSpokenNames(aircraft map[string]Aircraft) map[string]Aircraft {
 	return updated
 }
 
-// spokenRunway returns the spoken form of a runway: "31L" is "three one
-// left".
-func spokenRunway(rwy string) string {
-	var parts []string
-	for _, ch := range strings.ToLower(rwy) {
-		if ch >= '0' && ch <= '9' {
-			parts = append(parts, speechDigits[ch-'0'])
-		} else if side, ok := sideWords[string(ch)]; ok {
-			parts = append(parts, side)
-		}
-	}
-	return strings.Join(parts, " ")
-}
-
-// speechDigits are the digits as radiotelephony says them.
-var speechDigits = [10]string{"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "niner"}
-
 // visualApproachTelephonyVariants returns the ways a visual approach to a
 // runway is spoken.
 func visualApproachTelephonyVariants(rwy string) []string {
-	spoken := spokenRunway(rwy)
+	spoken := speech.SpokenRunway(rwy)
 	return []string{"visual runway " + spoken, "visual approach runway " + spoken, "visual " + spoken}
 }

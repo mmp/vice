@@ -204,9 +204,25 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 	// runway transition's first waypoint is named for the runway's departure
 	// end and the CIFP lists an airport's SIDs before its runways.
 	var sidRecs [][]ssaRecord
+	var unheaded []int
+	var airportVariation float32
 	sidAirport := av.ICAOAirportCode("")
-	flushSIDs := func() {
+	finishAirport := func() {
 		ap, ok := result.Airports[sidAirport]
+		if ok && len(unheaded) > 0 {
+			// Some compass-named water runways publish both thresholds but
+			// omit the bearing. Take the alignment from the surveyed ends.
+			for _, i := range unheaded {
+				r := &ap.Runways[i]
+				opp := r.Id.Opposite()
+				j := slices.IndexFunc(ap.Runways, func(end av.Runway) bool { return end.Id == opp })
+				if j >= 0 && r.Threshold != ap.Runways[j].Threshold {
+					r.Heading = math.TrueToMagnetic(math.Heading2LL(r.Threshold, ap.Runways[j].Threshold), airportVariation)
+				}
+			}
+			ap.Runways = slices.DeleteFunc(ap.Runways, func(r av.Runway) bool { return r.Heading < 0 })
+			result.Airports[sidAirport] = ap
+		}
 		if ok && len(sidRecs) > 0 {
 			ap.SIDs = make(map[string]av.SID)
 			for _, recs := range sidRecs {
@@ -219,6 +235,8 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 			result.Airports[sidAirport] = ap
 		}
 		sidRecs = nil
+		unheaded = nil
+		airportVariation = 0
 	}
 
 	for {
@@ -399,7 +417,7 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 		case 'P': // Airports
 			icao := av.ICAOAirportCode(strings.TrimSpace(string(line[6:10])))
 			if icao != sidAirport {
-				flushSIDs()
+				finishAirport()
 				sidAirport = icao
 			}
 			subsection := line[12]
@@ -407,6 +425,7 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 			case 'A': // primary airport records 4.1.7
 				location := parseLatLong(line[32:41], line[41:51])
 				elevation := parseInt(line[56:61])
+				airportVariation, _ = parseStationDeclination(line[51:56])
 
 				result.Airports[icao] = Airport{
 					Id:        icao,
@@ -536,17 +555,23 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 				if continuation != '0' && continuation != '1' {
 					continue
 				}
-				if string(line[27:31]) == "    " {
-					// No heading available. This happens for e.g. seaports.
-					continue
-				}
-
-				rwy := av.RunwayID(strings.TrimSpace(strings.TrimPrefix(strings.TrimPrefix(string(line[13:18]), "RW"), "0")))
-
+				rwy := cifpRunwayID(string(line[13:18]))
 				ap := result.Airports[icao]
+				var heading math.MagneticHeading
+				if empty(line[27:31]) {
+					if _, err := math.ParseCardinalOrdinalDirection(string(rwy)); err != nil || empty(line[32:51]) {
+						continue
+					}
+					heading = -1
+					unheaded = append(unheaded, len(ap.Runways))
+				} else if line[30] == 'T' { // ARINC 424 section 5.58: whole degrees true
+					heading = math.TrueToMagnetic(math.TrueHeading(parseInt(line[27:30])), airportVariation)
+				} else {
+					heading = math.MagneticHeading(float32(parseInt(line[27:31])) / 10)
+				}
 				ap.Runways = append(ap.Runways, av.Runway{
 					Id:                      rwy,
-					Heading:                 math.MagneticHeading(float32(parseInt(line[27:31])) / 10),
+					Heading:                 heading,
 					Threshold:               parseLatLong(line[32:41], line[41:51]),
 					ThresholdCrossingHeight: parseInt(line[75:77]),
 					Elevation:               parseInt(line[66:71]),
@@ -582,7 +607,7 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 		}
 
 	}
-	flushSIDs()
+	finishAirport()
 	setRunwayStarts(result.Airports, displacedThresholds)
 	setApproachLocalizers(result.Airports, approachLocalizers, localizers)
 
@@ -648,6 +673,16 @@ func setApproachLocalizers(airports map[av.ICAOAirportCode]Airport, approachLoca
 	}
 }
 
+// cifpRunwayID removes the field prefix and padding. Numeric assault-strip
+// suffixes need all three digits to distinguish the heading from the suffix.
+func cifpRunwayID(field string) av.RunwayID {
+	s := strings.TrimPrefix(strings.TrimSpace(field), "RW")
+	if len(s) == 3 && util.IsAllNumbers(s) {
+		return av.RunwayID(s)
+	}
+	return av.RunwayID(strings.TrimPrefix(s, "0"))
+}
+
 func tidyFAAApproachId(id string) string {
 	// Remove any hyphens
 	id = strings.ReplaceAll(id, "-", "")
@@ -667,9 +702,7 @@ func tidyFAAApproachId(id string) string {
 	rwy := id[1:]
 
 	// Trim leading 0 from runway numbers
-	if rwy[0] == '0' {
-		rwy = rwy[1:]
-	}
+	rwy = strings.TrimPrefix(rwy, "0")
 
 	return string(atype) + alpha + rwy
 }

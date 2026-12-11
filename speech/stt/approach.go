@@ -7,8 +7,10 @@ package stt
 import (
 	"cmp"
 	"slices"
-	"strconv"
 	"strings"
+
+	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/speech"
 )
 
 // This file reads approach names. An approach is spoken as its kind, the
@@ -28,8 +30,8 @@ type approach struct {
 	// letter ("rnav" for "rnav zulu"), and its first word alone ("rnav"
 	// for "rnav rnp").
 	short  []vocabWord
-	runway string // the runway number
-	side   string // "left", "right", "center", or "" for none
+	runway string // the digits or compass identifier
+	side   string // the letter suffix, if any
 }
 
 // approachWords gives the spoken form of the abbreviations in approach
@@ -38,7 +40,23 @@ var approachWords = map[string]string{
 	"loc": "localizer", "hi-tacan": "tacan",
 }
 
-var sideWords = map[string]string{"l": "left", "r": "right", "c": "center", "left": "left", "right": "right", "center": "center"}
+// runwayParts separates a spoken letter suffix from the digits. All
+// three digits of an assault strip are spoken, as is its leading zero.
+func runwayParts(id string) (base, suffix string) {
+	digits, suffix := av.RunwayID(id).Split()
+	if _, ok := av.RunwaySuffixes[suffix]; digits != "" && ok {
+		return digits, suffix
+	}
+	return id, ""
+}
+
+var suffixByWord = func() map[string]string {
+	m := make(map[string]string)
+	for letter, word := range av.RunwaySuffixes {
+		m[word] = letter
+	}
+	return m
+}()
 
 // parseApproach splits the full name of an approach ("RNAV Z Runway
 // 28R") into the parts that are spoken.
@@ -72,21 +90,15 @@ func parseApproach(fullName, id string) approach {
 		a.short = append(a.short, makeVocabWord(plain[0]))
 	}
 
-	if i+1 < len(words) {
-		rwy := words[i+1]
-		digits := strings.TrimRight(rwy, "lrc")
-		a.runway = digits
-		a.side = sideWords[rwy[len(digits):]]
-		if a.side == "" && i+2 < len(words) {
-			a.side = sideWords[words[i+2]]
-		}
+	if id, n := speech.ReadRunway(words[i+1:]); n > 0 {
+		a.runway, a.side = runwayParts(string(id))
 	}
 	return a
 }
 
 // runwayID returns the approach's runway as it is written: "22L".
 func (a approach) runwayID() string {
-	return a.runway + strings.ToUpper(a.side[:min(1, len(a.side))])
+	return a.runway + a.side
 }
 
 // visualRunways returns the runways in use for visual approaches.
@@ -152,6 +164,9 @@ const (
 
 // sideAt reads the word at pos as the side of a runway.
 func (d *decoding) sideAt(pos int) (side string, evidence float32, ok bool) {
+	if letter := suffixByWord[d.text(pos)]; letter != "" {
+		return letter, d.tokens[pos].sounds.weight(), true
+	}
 	var best vocabWord
 	var bestQuality float32
 	for _, w := range sideVocab {
@@ -162,13 +177,13 @@ func (d *decoding) sideAt(pos int) (side string, evidence float32, ok bool) {
 	if bestQuality <= similarityFloor {
 		return "", 0, false
 	}
-	return best.text, best.weight * gain(bestQuality), true
+	return suffixByWord[best.text], best.weight * gain(bestQuality), true
 }
 
 // runwayReading is a reading of words as a runway: its number and its
 // side.
 type runwayReading struct {
-	digits   string
+	base     string
 	side     string
 	end      int
 	evidence float32 // evidence for the number
@@ -179,6 +194,16 @@ type runwayReading struct {
 // number, with the side after it or before it.
 func (d *decoding) readRunways(pos int) []runwayReading {
 	var rs []runwayReading
+	// The transcript can spell a compass point as one word or two.
+	first, next := d.text(pos), d.text(pos+1)
+	for _, point := range compassPoints {
+		if first != "" && next != "" && first+next == point.spoken.text {
+			return []runwayReading{{base: point.id, end: pos + 2, evidence: point.spoken.weight}}
+		}
+		if first == point.spoken.text || strings.EqualFold(first, point.id) {
+			rs = append(rs, runwayReading{base: point.id, end: pos + 1, evidence: point.spoken.weight})
+		}
+	}
 	start := pos
 	var before string
 	var beforeEv float32
@@ -188,11 +213,14 @@ func (d *decoding) readRunways(pos int) []runwayReading {
 	}
 	for _, from := range []int{pos, start} {
 		for _, r := range d.readNumbers(from) {
-			digits := strings.TrimLeft(r.digits, "0")
+			digits := r.digits
+			if len(digits) != 3 {
+				digits = strings.TrimLeft(digits, "0")
+			}
 			if digits == "" {
 				continue
 			}
-			rr := runwayReading{digits: digits, end: r.end, evidence: r.evidence}
+			rr := runwayReading{base: digits, end: r.end, evidence: r.evidence}
 			if from != pos {
 				rr.side, rr.sideEv = before, beforeEv
 			}
@@ -228,7 +256,7 @@ func (d *decoding) vagueSideAt(pos int) (side string, ok bool) {
 	for _, w := range sideVocab {
 		q := soundSimilarity(d.tokens[pos].sounds, w.sounds)
 		if q > best {
-			side, best, second = w.text, q, best
+			side, best, second = suffixByWord[w.text], q, best
 		} else if q > second {
 			second = q
 		}
@@ -352,6 +380,8 @@ func (d *decoding) runwayQuality(a approach, heard, side string, last, expected 
 	switch {
 	case heard == a.runway:
 		return 1
+	case !isDigits(heard) || !isDigits(a.runway):
+		return 0
 	case len(heard) > len(a.runway) && isSubsequence(a.runway, heard):
 		// Digits ran into the number.
 		return wrongRunwayQuality
@@ -473,7 +503,7 @@ func (d *decoding) readApproachFrom(pos int, named bool) []match {
 					}
 
 					last := r.side != "" || len(d.atomsAt(r.end)) == 0
-					quality := d.runwayQuality(a, r.digits, r.side, last, isAssigned)
+					quality := d.runwayQuality(a, r.base, r.side, last, isAssigned)
 					evidence := kindEv + l.evidence + r.evidence*quality + r.sideEv
 					switch {
 					case span > 0 && (quality > 0 || isAssigned):
@@ -599,21 +629,17 @@ func (d *decoding) readVisualRunway(pos int) []match {
 
 // namedRunways returns the runways of runways that the reading could name.
 func (r runwayReading) namedRunways(runways map[string]bool) []string {
-	number := r.digits
-	if len(number) == 3 {
-		// "one zero nine": the last digit is a garbled side.
-		number = number[:2]
-	}
-	if n, _ := strconv.Atoi(number); n < 1 || n > 36 {
-		return nil
-	}
 	var found []string
-	for rwy := range runways {
-		digits := strings.TrimRight(rwy, "LRC")
-		side := sideWords[strings.ToLower(rwy[len(digits):])]
-		if digits == number && (r.side == "" || r.side == side) {
-			found = append(found, rwy)
+	for id := range runways {
+		base, suffix := runwayParts(id)
+		if base == r.base && (r.side == "" || r.side == suffix) {
+			found = append(found, id)
 		}
+	}
+	if len(found) == 0 && len(r.base) == 3 && isDigits(r.base) {
+		// "one zero nine": a garbled side when there is no runway 109.
+		r.base = r.base[:2]
+		return r.namedRunways(runways)
 	}
 	return found
 }
@@ -705,31 +731,17 @@ func (d *decoding) readArrivalRunway(pos int) []match {
 // crosses the landing runway; a runway named from its other end is
 // accepted as spoken.
 func (d *decoding) readLAHSORunway(pos int) []match {
+	runways := make(map[string]bool)
+	for _, id := range d.aircraft.LAHSORunways {
+		runways[id] = true
+		if opp := string(av.RunwayID(id).Opposite()); opp != "" {
+			runways[opp] = true
+		}
+	}
 	var ms []match
 	for _, r := range d.readRunways(pos) {
-		n, _ := strconv.Atoi(r.digits)
-		if n < 1 || n > 36 {
-			continue
-		}
-		letter := strings.ToUpper(r.side[:min(1, len(r.side))])
-		spoken := r.digits + letter
-		id := ""
-		for _, rwy := range d.aircraft.LAHSORunways {
-			digits := strings.TrimRight(rwy, "LRC")
-			switch {
-			case rwy == spoken:
-				id = rwy
-			case id == "" && digits == r.digits && letter == "":
-				id = rwy
-			case id == "" && digits == strconv.Itoa((n+17)%36+1):
-				id = spoken
-			}
-			if id == spoken && rwy == spoken {
-				break
-			}
-		}
-		if id != "" {
-			ms = append(ms, match{end: r.end, evidence: r.evidence + r.sideEv, values: []any{id}})
+		if found := r.namedRunways(runways); len(found) == 1 {
+			ms = append(ms, match{end: r.end, evidence: r.evidence + r.sideEv, values: []any{found[0]}})
 		}
 	}
 	return ms

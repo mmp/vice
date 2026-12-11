@@ -9,6 +9,8 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	av "github.com/mmp/vice/aviation"
 )
 
 // token is one word of the transcript, prepared for matching.
@@ -117,7 +119,7 @@ func splitField(field string) []string {
 	// A runway written as a numeral and a letter ("22L") is spoken as the
 	// number and the side.
 	if n := len(words); n >= 2 && isDigits(words[n-2]) && len(words[n-2]) <= 2 {
-		if side, ok := map[string]string{"l": "left", "r": "right", "c": "center"}[words[n-1]]; ok {
+		if side, ok := av.RunwaySuffixes[strings.ToUpper(words[n-1])]; ok {
 			words[n-1] = side
 		}
 	}

@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+
+	av "github.com/mmp/vice/aviation"
 )
 
 // phraseology is the grammar of what a controller says to an aircraft,
@@ -154,7 +156,20 @@ func (p *phraseology) defineSlots() {
 	ranged("miles", 1, 99)
 	ranged("final_miles", lowestFinalMiles, highestFinalMiles)
 	p.slot("vague_final_miles", (*decoding).readVagueFinalMiles)
-	ranged("runway_number", 1, 36)
+	p.slot("runway_id", func(d *decoding, pos int) []match {
+		var ms []match
+		for _, r := range d.readRunways(pos) {
+			// Three digits name an assault strip only at an airport that has
+			// one. Elsewhere the third digit starts the next number.
+			if len(r.base) == 3 && !d.visualRunways()[r.base+r.side] {
+				continue
+			}
+			if id, ok := av.ParseRunwayID(r.base + r.side); ok {
+				ms = append(ms, match{end: r.end, evidence: r.evidence + r.sideEv, values: []any{string(id)}})
+			}
+		}
+		return ms
+	})
 	ranged("degrees", 1, 45)
 	ranged("speed_change", 5, 50)
 	ranged("minutes", 1, 10)
@@ -520,16 +535,7 @@ func (p *phraseology) defineProcedureRules() {
 		}
 		return nil
 	})
-	p.define("star_transition", "runway {runway_number} [left|right|center] transition", func(c captured) any {
-		var rwy strings.Builder
-		rwy.WriteString("R" + strconv.Itoa(c.int(0)))
-		for _, side := range []string{"left", "right", "center"} {
-			if c.said(side) {
-				rwy.WriteString(strings.ToUpper(side[:1]))
-			}
-		}
-		return rwy.String()
-	})
+	p.define("star_transition", "runway {runway_id} transition", func(c captured) any { return "R" + c.str(0) })
 	// withTransition adapts a descend via command to a template whose
 	// second value is the runway transition, if one was said. The
 	// transition goes with DVS, ahead of an excepted speed.

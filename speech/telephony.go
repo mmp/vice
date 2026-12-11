@@ -264,30 +264,15 @@ func GetApproachTelephony(approach string) string {
 // type-related words (e.g., "I L S", "r-nav", "x-ray") and the spoken runway (e.g., "two two
 // left"; empty if the name doesn't include one).
 func approachTelephonyComponents(approach string) (types []string, runway string) {
-	var rwy []string
 	lastRunway := false
-
-	for _, word := range splitSpokenApproachWords(approach) {
+	words := splitSpokenApproachWords(approach)
+	for i := 0; i < len(words); i++ {
+		word := words[i]
 		lower := strings.ToLower(word)
-		// The runway's side may be spelled out as its own word ("Runway 4
-		// Right"); it belongs with the runway, not ahead of it.
-		if len(rwy) > 0 && (lower == "left" || lower == "right" || lower == "center") {
-			rwy = append(rwy, lower)
-			continue
-		}
 		if lastRunway {
-			// Handle runway number and suffix (e.g., "22L")
-			for _, ch := range lower {
-				switch ch {
-				case 'l':
-					rwy = append(rwy, "left")
-				case 'r':
-					rwy = append(rwy, "right")
-				case 'c':
-					rwy = append(rwy, "center")
-				case '0', '1', '2', '3', '4', '5', '6', '7', '8', '9':
-					rwy = append(rwy, sayDigit(int(ch-'0')))
-				}
+			if id, n := ReadRunway(words[i:]); n != 0 {
+				runway = SpokenRunway(string(id))
+				i += n - 1
 			}
 			lastRunway = false
 		} else {
@@ -304,7 +289,7 @@ func approachTelephonyComponents(approach string) (types []string, runway string
 		}
 	}
 
-	return types, strings.Join(rwy, " ")
+	return types, runway
 }
 
 ///////////////////////////////////////////////////////////////////////////

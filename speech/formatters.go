@@ -89,25 +89,40 @@ func splitSpokenApproachWords(name string) []string {
 	})
 }
 
+// ReadRunway reads an identifier from the words after "runway" in an
+// approach name. The suffix can be attached, separate, or spelled out.
+func ReadRunway(words []string) (av.RunwayID, int) {
+	if len(words) == 0 {
+		return "", 0
+	}
+	id, ok := av.ParseRunwayID(strings.ToUpper(words[0]))
+	if !ok {
+		return "", 0
+	}
+	digits, suffix := id.Split()
+	if digits != "" && suffix == "" && len(words) > 1 {
+		for letter, word := range av.RunwaySuffixes {
+			if strings.EqualFold(words[1], letter) || strings.EqualFold(words[1], word) {
+				return av.RunwayID(digits + letter), 2
+			}
+		}
+	}
+	return id, 1
+}
+
 func spokenApproachPart(r *rand.Rand, appr string) (string, error) {
 	var result []string
 	lastRunway := false
-	for _, word := range splitSpokenApproachWords(appr) {
+	words := splitSpokenApproachWords(appr)
+	for i := 0; i < len(words); i++ {
+		word := words[i]
 		if lastRunway {
-			for _, ch := range strings.ToLower(word) {
-				switch ch {
-				case 'l':
-					result = append(result, "left")
-				case 'r':
-					result = append(result, "right")
-				case 'c':
-					result = append(result, "center")
-				case '0', '1', '2', '3', '4', '5', '6', '7', '8', '9':
-					result = append(result, sayDigit(int(ch-'0')))
-				default:
-					return "", fmt.Errorf("%s: unexpected in runway %q", string(ch), word)
-				}
+			id, n := ReadRunway(words[i:])
+			if n == 0 {
+				return "", fmt.Errorf("unknown runway %q", word)
 			}
+			result = append(result, SpokenRunway(string(id)))
+			i += n - 1
 			lastRunway = false
 		} else {
 			if strings.ToLower(word) == "runway" {
@@ -256,20 +271,32 @@ func (RunwaySnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	var result []string
-	for _, ch := range rwy {
-		switch ch {
-		case 'L', 'l':
-			result = append(result, "left")
-		case 'R', 'r':
-			result = append(result, "right")
-		case 'C', 'c':
-			result = append(result, "center")
-		case '0', '1', '2', '3', '4', '5', '6', '7', '8', '9':
-			result = append(result, sayDigit(int(ch-'0')))
-		}
+	return SpokenRunway(rwy), nil
+}
+
+// SpokenRunway returns the radio pronunciation of a physical runway identifier.
+func SpokenRunway(rwy string) string {
+	id, ok := av.ParseRunwayID(strings.ToUpper(rwy))
+	if !ok {
+		return ""
 	}
-	return strings.Join(result, " "), nil
+	digits, suffix := id.Split()
+	if digits == "" {
+		if dir, err := math.ParseCardinalOrdinalDirection(suffix); err == nil {
+			return strings.ToLower(math.Compass(dir.Heading()))
+		}
+		return strings.ToLower(suffix)
+	}
+	var words []string
+	for _, ch := range digits {
+		words = append(words, sayDigit(int(ch-'0')))
+	}
+	if word, ok := av.RunwaySuffixes[suffix]; ok {
+		words = append(words, word)
+	} else if suffix != "" {
+		words = append(words, sayDigit(int(suffix[0]-'0')))
+	}
+	return strings.Join(words, " ")
 }
 
 ///////////////////////////////////////////////////////////////////////////

@@ -237,7 +237,7 @@ var (
 
 	// A "fixes" entry named for a runway threshold: an airport identifier
 	// followed by a runway, e.g. "_JFK_31L", "_COS35R", "IAH8L", "KFIN-11".
-	reAirportRunwayFix = regexp.MustCompile(`^_?([A-Z0-9]{3,4})[_-](\d{1,2}[LRCW]?)$|^_([A-Z]{3,4})(\d{1,2}[LRC]?)$|^([A-Z]{3})(\d{1,2}[LRC]?)$`)
+	reAirportRunwayFix = regexp.MustCompile(`^_?([A-Z0-9]{3,4})[_-]([A-Z0-9]+)$|^_([A-Z]{3,4})(\d[A-Z0-9]*)$|^([A-Z]{3})(\d[A-Z0-9]*)$`)
 )
 
 // duplicateRunwayThreshold reports the built-in runway threshold waypoint that
@@ -259,6 +259,10 @@ func duplicateRunwayThreshold(fix string, p math.Point2LL) (string, bool) {
 	if len(groups) != 2 {
 		return "", false
 	}
+	id, ok := av.ParseRunwayID(groups[1])
+	if !ok {
+		return "", false
+	}
 	// The airport part of the fix may be written with either of its ids.
 	ap, ok := db.DB.LookupICAOAirport(av.ICAOAirportCode(groups[0]))
 	if !ok {
@@ -267,13 +271,12 @@ func duplicateRunwayThreshold(fix string, p math.Point2LL) (string, bool) {
 	if !ok {
 		return "", false
 	}
-	named := strings.TrimPrefix(groups[1], "0")
 
 	const tolerance = 1000 * math.FeetToNauticalMiles
-	best, bestDist := "", float32(tolerance)
+	best, bestDist := av.RunwayID(""), float32(tolerance)
 	for _, rwy := range ap.Runways {
 		if d := math.NMDistance2LL(p, rwy.Threshold); d < bestDist {
-			best, bestDist = string(rwy.Id), d
+			best, bestDist = rwy.Id, d
 		}
 	}
 	if best == "" {
@@ -285,13 +288,13 @@ func duplicateRunwayThreshold(fix string, p math.Point2LL) (string, bool) {
 	// answer; prefer the runway the fix is named for when it is also in
 	// range, since a few airports have thresholds only a few hundred feet
 	// apart.
-	if i := slices.IndexFunc(ap.Runways, func(rwy av.Runway) bool { return string(rwy.Id) == named }); i != -1 {
+	if i := slices.IndexFunc(ap.Runways, func(rwy av.Runway) bool { return rwy.Id == id }); i != -1 {
 		if math.NMDistance2LL(p, ap.Runways[i].Threshold) < tolerance {
-			best = named
+			best = id
 		}
 	}
 
-	return string(ap.Id) + "-" + best, true
+	return string(ap.Id) + "-" + string(best), true
 }
 
 func (sg *Group) rewriteControllers(e *util.ErrorLogger) {

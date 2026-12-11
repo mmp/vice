@@ -27,17 +27,76 @@ type Runway struct {
 	Elevation               int
 }
 
-// RunwayID is a runway identifier that may include a dot-separated suffix
-// (e.g., "13R.All"). Use Base() for physical runway lookups/comparisons.
+// RunwayID names a runway end. A scenario can qualify the identifier,
+// for example "13R.All" or "13R_AUTO".
 type RunwayID string
 
+// Base returns the physical identifier without the scenario configuration.
 func (r RunwayID) Base() RunwayID {
-	s, _, _ := strings.Cut(string(r), ".")
+	s := string(r)
+	if i := strings.IndexAny(s, ".,_-"); i >= 0 {
+		s = s[:i]
+	}
 	return RunwayID(strings.TrimSpace(s))
 }
 
+// SameRunway reports whether two configurations refer to the same runway end.
 func (r RunwayID) SameRunway(other RunwayID) bool {
 	return r.Base() == other.Base()
+}
+
+// RunwaySuffixes gives the spoken name of each letter suffix: those of
+// ARINC 424 section 5.46, and the FAA's water, glider, ultralight, and
+// STOL runway designators that the CIFP also uses.
+var RunwaySuffixes = map[string]string{
+	"L": "left", "R": "right", "C": "center", "T": "true",
+	"W": "water", "G": "glider", "U": "ultralight", "S": "stol",
+}
+
+// Split returns the heading digits and the designator. A compass name has
+// no digits. A three-digit assault strip has a two-digit heading and a
+// one-digit suffix, so 011 and 11 identify different runways.
+func (r RunwayID) Split() (digits, designator string) {
+	s := string(r)
+	n := 0
+	for n < min(len(s), 2) && s[n] >= '0' && s[n] <= '9' {
+		n++
+	}
+	return s[:n], s[n:]
+}
+
+// ParseRunwayID reads one physical runway identifier in FAA or ARINC notation,
+// without the ARINC field prefix RW.
+func ParseRunwayID(s string) (RunwayID, bool) {
+	r := RunwayID(s)
+	digits, suffix := r.Split()
+	if digits == "" {
+		if _, err := math.ParseCardinalOrdinalDirection(s); err == nil {
+			return r, true
+		}
+		return "", false
+	}
+	n, _ := strconv.Atoi(digits)
+	if n < 1 || n > 36 {
+		return "", false
+	}
+	if len(digits) == 2 && len(suffix) == 1 && suffix[0] >= '0' && suffix[0] <= '9' {
+		return r, true
+	}
+	if _, ok := RunwaySuffixes[suffix]; suffix != "" && !ok {
+		return "", false
+	}
+	return RunwayID(strings.TrimPrefix(s, "0")), true
+}
+
+// ParallelTransition returns the ARINC 424 transition shared by numbered
+// parallel runways (section 5.11, note 3), or "" for other runways.
+func (r RunwayID) ParallelTransition() RunwayID {
+	digits, suffix := r.Split()
+	if digits != "" && (suffix == "L" || suffix == "R" || suffix == "C") {
+		return RunwayID(digits + "B")
+	}
+	return ""
 }
 
 // ExitID is an exit fix identifier that may include a dot-separated suffix
@@ -51,111 +110,55 @@ func (e ExitID) Base() string {
 
 // AirportHasRunway returns true if the given runway exists at the airport (from DB).
 func AirportHasRunway(db Database, airport ICAOAirportCode, runway RunwayID) bool {
-	if !db.IsPublishedAirport(airport) {
-		return false
-	}
-	base := runway.Base()
-	for _, rwy := range db.AirportRunways(airport) {
-		if rwy.Id.Base() == base {
-			return true
-		}
-	}
-	return false
+	_, ok := LookupRunway(db, airport, runway)
+	return ok
 }
 
-func cleanRunway(rwy string) string {
-	// The runway may have extra text to distinguish different
-	// configurations (e.g., "13.JFK-ILS-13" or "22L,22R"). Find the
-	// prefix that is an actual runway specifier to use in the search
-	// below. Identifiers are usually a number plus an optional L/R/C/W,
-	// but the CIFP also has the likes of "15U" (unpaved) and "NE"/"SW"
-	// (unnumbered turf strips).
-	n := 0
-	for n < len(rwy) && rwy[n] >= '0' && rwy[n] <= '9' {
-		n++
-	}
-	if n == 0 {
-		for n < len(rwy) && rwy[n] >= 'A' && rwy[n] <= 'Z' {
-			n++
-		}
-		return rwy[:n]
-	}
-	if n < len(rwy) && (rwy[n] == 'L' || rwy[n] == 'R' || rwy[n] == 'C' || rwy[n] == 'W') {
-		n++
-	}
-	if n < len(rwy) && rwy[n] == 'U' {
-		n++
-	}
-	return rwy[:n]
-}
-
+// LookupRunway finds the runway end named by a scenario or command.
 func LookupRunway(db Database, icao ICAOAirportCode, rwy RunwayID) (Runway, bool) {
 	if !db.IsPublishedAirport(icao) {
 		return Runway{}, false
-	} else {
-		rwy = RunwayID(cleanRunway(string(rwy)))
-		idx := slices.IndexFunc(db.AirportRunways(icao), func(r Runway) bool { return r.Id == rwy })
-		if idx == -1 {
-			return Runway{}, false
-		}
-		return db.AirportRunways(icao)[idx], true
 	}
+	id, ok := ParseRunwayID(string(rwy.Base()))
+	if !ok {
+		return Runway{}, false
+	}
+	runways := db.AirportRunways(icao)
+	i := slices.IndexFunc(runways, func(r Runway) bool { return r.Id == id })
+	if i < 0 {
+		return Runway{}, false
+	}
+	return runways[i], true
 }
 
-// Opposite returns the runway ID for the opposite end of the given runway.
-// E.g., "13L" -> "31R", "22R" -> "4L", "9" -> "27".
+// Opposite returns the identifier of the opposite runway end.
 func (r RunwayID) Opposite() RunwayID {
-	rwy := cleanRunway(string(r))
-	if rwy == "" {
+	r, ok := ParseRunwayID(string(r.Base()))
+	if !ok {
 		return ""
 	}
-
-	n := len(rwy)
-	num, ext := "", ""
-	switch rwy[n-1] {
-	case 'R':
-		ext = "L"
-		num = rwy[:n-1]
-	case 'L':
-		ext = "R"
-		num = rwy[:n-1]
-	case 'C':
-		ext = "C"
-		num = rwy[:n-1]
-	case 'W':
-		ext = "W"
-		num = rwy[:n-1]
-	default:
-		num = rwy
+	digits, suffix := r.Split()
+	if digits == "" {
+		dir, _ := math.ParseCardinalOrdinalDirection(suffix)
+		return RunwayID(math.ShortCompass(dir.Heading() + 180))
 	}
-
-	v, err := strconv.Atoi(num)
-	if err != nil {
-		return ""
+	n, _ := strconv.Atoi(digits)
+	n = (n+17)%36 + 1
+	switch suffix {
+	case "L":
+		suffix = "R"
+	case "R":
+		suffix = "L"
 	}
-
-	// (v+18)%36 would give 0 for runway 36, so handle 18 specially.
-	if v == 18 {
-		return RunwayID("36" + ext)
+	if len(suffix) == 1 && suffix[0] >= '0' && suffix[0] <= '9' {
+		return RunwayID(fmt.Sprintf("%02d%s", n, suffix))
 	}
-	return RunwayID(fmt.Sprintf("%d", (v+18)%36) + ext)
+	return RunwayID(strconv.Itoa(n) + suffix)
 }
 
+// LookupOppositeRunway finds the other end of a runway at the same airport.
 func LookupOppositeRunway(db Database, icao ICAOAirportCode, rwy RunwayID) (Runway, bool) {
-	if !db.IsPublishedAirport(icao) {
-		return Runway{}, false
-	}
-
-	oppRwy := rwy.Opposite()
-	if oppRwy == "" {
-		return Runway{}, false
-	}
-
-	idx := slices.IndexFunc(db.AirportRunways(icao), func(r Runway) bool { return r.Id == oppRwy })
-	if idx == -1 {
-		return Runway{}, false
-	}
-	return db.AirportRunways(icao)[idx], true
+	return LookupRunway(db, icao, rwy.Opposite())
 }
 
 // runwayEndpoints returns the runway's two thresholds in nm coordinates.
@@ -178,7 +181,7 @@ func runwayEndpoints(db Database, airport ICAOAirportCode, rwy RunwayID, nmPerLo
 // opposite-direction runway pairs and for parallel runways.
 func RunwayIntersectionPoint(db Database, airport ICAOAirportCode, a, b RunwayID, nmPerLongitude, maxDistNM float32) (math.Point2LL, bool) {
 	aBase, bBase := a.Base(), b.Base()
-	if aBase == bBase || aBase == bBase.Opposite() {
+	if aBase == bBase || aBase == b.Opposite() {
 		return math.Point2LL{}, false
 	}
 

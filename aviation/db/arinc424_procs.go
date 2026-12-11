@@ -48,7 +48,7 @@ func parseSTAR(recs []ssaRecord, navaids map[string]Navaid) *av.STAR {
 		switch rt := routeTypes[t]; {
 		case strings.IndexByte(starCommonRouteTypes, rt) != -1:
 		case strings.IndexByte(starRunwayRouteTypes, rt) != -1:
-			rwy := av.RunwayID(strings.TrimPrefix(strings.TrimPrefix(t, "RW"), "0"))
+			rwy := cifpRunwayID(t)
 			if _, ok := star.RunwayWaypoints[rwy]; ok {
 				panic(string(rwy) + " runway already seen?")
 			}
@@ -95,7 +95,11 @@ func parseSID(recs []ssaRecord, icao av.ICAOAirportCode, runways []av.Runway, na
 	bothParallels := make(map[av.RunwayID]av.WaypointArray)
 	for _, key := range keys {
 		routeType, transition := key[0], key[1:]
-		runwayTransition := strings.HasPrefix(transition, "RW")
+		// ARINC 424 section 5.11. A runway-specific common route also
+		// serves as the runway transition when it is the first SID segment.
+		common := strings.ContainsRune("25M", rune(routeType))
+		runwayTransition := strings.ContainsRune("14FT", rune(routeType)) ||
+			common && strings.HasPrefix(transition, "RW")
 		wps, ok := parseSIDLegs(byTransition[key], navaids, runwayTransition)
 		if !ok || len(wps) == 0 {
 			continue
@@ -114,7 +118,7 @@ func parseSID(recs []ssaRecord, icao av.ICAOAirportCode, runways []av.Runway, na
 					sid.RunwayTransitions[rwy] = r
 				}
 			}
-		case routeType == '2' || routeType == '5' || routeType == 'M':
+		case common:
 			sid.Common = wps
 		default:
 			sid.EnrouteTransitions[transition] = wps
@@ -137,16 +141,14 @@ func parseSID(recs []ssaRecord, icao av.ICAOAirportCode, runways []av.Runway, na
 // applies to: RW04L is 4L, RW04 is 4, and RW04B is each of the parallels
 // 4L, 4R, and 4C.
 func sidTransitionRunways(transition string, runways []av.Runway) []av.RunwayID {
-	id := strings.TrimPrefix(transition, "RW")
-	id = strings.TrimPrefix(id, "0")
-
-	ids := util.MapSlice(runways, func(r av.Runway) av.RunwayID { return r.Id })
-	if num, both := strings.CutSuffix(id, "B"); both {
-		return util.FilterSlice(ids, func(id av.RunwayID) bool {
-			return string(id) != num && strings.TrimRight(string(id), "LRC") == num
-		})
+	id := cifpRunwayID(transition)
+	var ids []av.RunwayID
+	for _, r := range runways {
+		if id != "" && (r.Id == id || r.Id.ParallelTransition() == id) {
+			ids = append(ids, r.Id)
+		}
 	}
-	return util.FilterSlice(ids, func(rwy av.RunwayID) bool { return rwy == av.RunwayID(id) })
+	return ids
 }
 
 // parseSIDLegs converts the legs of one SID transition to waypoints. Legs
@@ -577,27 +579,21 @@ func parseApproach(recs []ssaRecord, fixes map[string]Fix, navaids map[string]Na
 		return nil
 	}
 
-	// RZ22L -> 22L, IC32 -> 32C
-	center := false
-	for i, ch := range appr.Id[1:] {
-		if ch == 'C' {
-			center = true
+	// Section 5.10 puts the runway number in positions 2 and 3, its
+	// designator in position 4, and a procedure variant after that. A
+	// helicopter approach has three digits there, which can be a final
+	// approach course instead of a runway, so it has no runway.
+	id := recs[0].id
+	helicopter := len(id) >= 4 && util.IsAllNumbers(id[1:4])
+	if len(id) >= 3 && util.IsAllNumbers(id[1:3]) && !helicopter {
+		end := 3
+		if len(id) > 3 && strings.ContainsRune("LCRT", rune(id[3])) {
+			end++
 		}
-		if ch >= '1' && ch <= '9' {
-			appr.Runway = av.RunwayID(appr.Id[i+1:]) // +1 since range is over [1:]
-			if center {
-				appr.Runway += "C"
-			}
-			break
-		}
-	}
-
-	// RZ22L is "RNAV Z Runway 22L". An approach that isn't runway-specific
-	// is named once the scenario says which runway it serves.
-	if appr.Runway != "" {
+		appr.Runway = cifpRunwayID(id[1:end])
 		appr.FullName = kind + " "
-		if appr.Id[1] >= 'W' && appr.Id[1] <= 'Z' {
-			appr.FullName += string(appr.Id[1]) + " "
+		if variant := strings.TrimPrefix(id[end:], "-"); variant != "" {
+			appr.FullName += variant + " "
 		}
 		appr.FullName += "Runway " + string(appr.Runway)
 	}

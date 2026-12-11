@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 
+	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/speech/stt"
 	"github.com/mmp/vice/util"
 )
@@ -128,9 +129,7 @@ func commandCategory(cmd string) string {
 	return ""
 }
 
-// shapeNumbers matches a number in a command, with the side of a runway if
-// it is a runway number.
-var shapeNumbers = regexp.MustCompile(`[0-9]+[LRC]?`)
+var shapeNumbers = regexp.MustCompile(`[0-9]+`)
 
 // commandShape returns the form of an output command without its values:
 // the aircraft's fixes and approaches become <fix> and <appr>, an ATIS
@@ -165,6 +164,14 @@ func commandShape(cmd string, ac stt.Aircraft) string {
 	// A value follows the command's letters, so it ends each part.
 	parts := strings.Split(cmd, "/")
 	for i, p := range parts {
+		for _, prefix := range []string{"EVA", "CVA", "RWY", "CRWY", "LAHSO", "R"} {
+			if runway, ok := strings.CutPrefix(p, prefix); ok {
+				if _, ok := av.ParseRunwayID(runway); ok {
+					parts[i] = prefix + "#"
+					break
+				}
+			}
+		}
 		if j := slices.IndexFunc(names, func(n name) bool {
 			return n.id != "" && len(p) > len(n.id) && strings.HasSuffix(p, n.id)
 		}); j >= 0 {

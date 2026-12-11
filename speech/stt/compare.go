@@ -7,6 +7,8 @@ package stt
 import (
 	"strconv"
 	"strings"
+
+	av "github.com/mmp/vice/aviation"
 )
 
 // CommandsEquivalent checks if two command strings are equivalent,
@@ -88,15 +90,11 @@ func commandEquivalent(expected, actual string, ac Aircraft, hasAircraftContext 
 	// "runway two two", the sim resolves the bare number to the unique
 	// matching runway.
 	if strings.HasPrefix(expected, "CVA") && strings.HasPrefix(actual, "CVA") {
-		stripDir := func(s string) (string, byte) {
-			if n := len(s); n > 0 && (s[n-1] == 'L' || s[n-1] == 'R' || s[n-1] == 'C') {
-				return s[:n-1], s[n-1]
-			}
-			return s, 0
+		exp, act := av.RunwayID(expected[3:]), av.RunwayID(actual[3:])
+		if p := exp.ParallelTransition(); p != "" && p == act+"B" {
+			return true
 		}
-		expBase, expDir := stripDir(expected[3:])
-		actBase, actDir := stripDir(actual[3:])
-		if expBase == actBase && (expDir == 0 || actDir == 0 || expDir == actDir) {
+		if p := act.ParallelTransition(); p != "" && p == exp+"B" {
 			return true
 		}
 	}

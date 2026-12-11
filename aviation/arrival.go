@@ -453,8 +453,8 @@ func starRunwayWaypoints(star STAR, rwy RunwayID) (WaypointArray, bool) {
 	if wps, ok := star.RunwayWaypoints[rwy]; ok {
 		return wps.Clone(), true
 	}
-	if n := len(rwy); n > 1 && strings.ContainsRune("LCR", rune(rwy[n-1])) {
-		if wps, ok := star.RunwayWaypoints[rwy[:n-1]+"B"]; ok {
+	if parallel := rwy.ParallelTransition(); parallel != "" {
+		if wps, ok := star.RunwayWaypoints[parallel]; ok {
 			return wps.Clone(), true
 		}
 	}

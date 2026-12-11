@@ -1195,3 +1195,66 @@ func TestParseARINC424SpecialUseAirspace(t *testing.T) {
 		}
 	}
 }
+
+func TestCIFPRunwayIdentifiers(t *testing.T) {
+	InitDB()
+	for _, tc := range []struct {
+		airport      av.ICAOAirportCode
+		id, opposite av.RunwayID
+	}{
+		{"KAPF", "NE", "SW"}, {"13FD", "NW", "SE"},
+		{"KBDU", "8G", "26G"}, {"2M8", "18U", "36U"},
+		{"PAAQ", "16S", "34S"}, {"2VI2", "2W", "20W"},
+		{"KLRF", "071", "251"}, {"KMGE", "110", "290"},
+	} {
+		r, ok := av.LookupRunway(Lookups{}, tc.airport, tc.id)
+		if !ok || r.Id != tc.id {
+			t.Errorf("%s runway %s: got %q", tc.airport, tc.id, r.Id)
+		}
+		opp, ok := av.LookupOppositeRunway(Lookups{}, tc.airport, tc.id)
+		if !ok || opp.Id != tc.opposite || opp.Id.Opposite() != r.Id {
+			t.Errorf("%s runway %s: opposite %q, want %s", tc.airport, tc.id, opp.Id, tc.opposite)
+		}
+	}
+
+	runways := []av.Runway{{Id: "4"}, {Id: "4C"}, {Id: "4L"}, {Id: "4R"}, {Id: "4W"}, {Id: "NE"}, {Id: "041"}}
+	for transition, want := range map[string][]av.RunwayID{
+		"RW04B": {"4C", "4L", "4R"}, "RW04": {"4"}, "RW04W": {"4W"}, "NE": {"NE"}, "RW041": {"041"},
+	} {
+		if got := sidTransitionRunways(transition, runways); !slices.Equal(got, want) {
+			t.Errorf("%s selects %v, want %v", transition, got, want)
+		}
+	}
+}
+
+func TestARINCApproachRunwayAndVariant(t *testing.T) {
+	for _, tc := range []struct {
+		id     string
+		runway av.RunwayID
+		name   string
+	}{
+		{"I02C", "2C", "ILS Runway 2C"}, {"I02CZ", "2C", "ILS Z Runway 2C"},
+		{"N08T", "8T", "NDB Runway 8T"}, {"R26-W", "26", "RNAV W Runway 26"},
+		{"V08-C", "8", "VOR C Runway 8"}, {"I18L1", "18L", "ILS 1 Runway 18L"},
+		{"R027", "", ""},
+	} {
+		line := fmt.Sprintf("SUSAP KLNKK3F%-6s%c      010ESACOK3PC0E  I    IF IOCZK3      35730110        PI  J 032000290018000                 0 NS   439882110\r\n", tc.id, tc.id[0])
+		result := ParseARINC424(strings.NewReader(line))
+		ap := result.Airports["KLNK"].Approaches[tidyFAAApproachId(tc.id)]
+		if ap.Runway != tc.runway || ap.FullName != tc.name {
+			t.Errorf("%s: runway %q, name %q; want %q, %q", tc.id, ap.Runway, ap.FullName, tc.runway, tc.name)
+		}
+	}
+}
+
+func TestCIFPTrueRunwayBearing(t *testing.T) {
+	lines := []string{
+		"SUSAP 13FDK7A        0     173NWN27593919W081323764W006800078         1800018000P    MNAR    CHERRY POCKETS FISH CAMP      828532605",
+		"SUSAP 13FDK7GRW34T   017302347T N27573597W081301408               00060000050300D                                          828542108",
+	}
+	result := ParseARINC424(strings.NewReader(strings.Join(lines, "\r\n") + "\r\n"))
+	r := result.Airports["13FD"].Runways[0]
+	if r.Id != "34T" || r.Heading != 353.8 {
+		t.Errorf("got runway %q heading %v, want 34T at 353.8 magnetic", r.Id, r.Heading)
+	}
+}

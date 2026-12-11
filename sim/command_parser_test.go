@@ -318,6 +318,8 @@ func TestParseControlCommand(t *testing.T) {
 		{"AFAF/TO", plainCommand, unable},
 		// The test aircraft is not on a STAR.
 		{"DVS/R22L", plainCommand, unable},
+		{"DVS/R09W", plainCommand, unable},
+		{"DVS/RNE", plainCommand, unable},
 		{"DVS/LS", plainCommand, unable},
 		{"DVS/A100/R22L", plainCommand, unable},
 		{"AGAIN", plainCommand, none},
@@ -381,7 +383,7 @@ func TestParseControlCommandInvalid(t *testing.T) {
 		"S-0", "S+101", "S+250", "S-", "S-X", "TS+", "SPUBX",
 		"AROSLY/TO/X", "AROSLY/FCX", "A/TO",
 		"D20/PDX", "D20/PD0", "D20/PD-40", "C170/PD+80",
-		"DVS/LX", "DVS/R", "DVS/R22L/LS", "DVS/A100/A120", "DVS/X",
+		"DVS/LX", "DVS/R", "DVS/R22B", "DVS/R36Q", "DVS/R22L/LS", "DVS/A100/A120", "DVS/X",
 	} {
 		if _, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0); err != ErrInvalidCommandSyntax {
 			t.Errorf("%q: got error %v, want %v", command, err, ErrInvalidCommandSyntax)
