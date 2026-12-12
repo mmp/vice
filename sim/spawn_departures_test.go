@@ -867,7 +867,7 @@ func TestProcessHeldDeparturesCullsDuringPrespawn(t *testing.T) {
 	// HLD1 is ready to ask for its release; HLD2 won't be for another minute.
 	rwy9.Held = []DepartureAircraft{holdDeparture(s, "HLD1", now), holdDeparture(s, "HLD2", now.Add(time.Minute))}
 
-	s.prespawnUncontrolledOnly = true
+	s.prespawnVirtualOnly = true
 	s.processHeldDepartures(rwy9, now)
 
 	if len(rwy9.Held) != 1 || rwy9.Held[0].ADSBCallsign != "HLD2" {
@@ -884,7 +884,7 @@ func TestProcessHeldDeparturesCullsDuringPrespawn(t *testing.T) {
 
 	// Once the user is in charge, a departure waits for a release rather
 	// than getting one from the sim.
-	s.prespawnUncontrolledOnly = false
+	s.prespawnVirtualOnly = false
 	now = now.Add(time.Minute)
 	s.State.SimTime = now
 	s.processHeldDepartures(rwy9, now)

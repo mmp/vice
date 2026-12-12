@@ -358,7 +358,7 @@ func (s *Sim) updateState() {
 
 			// Cull any departures withn ~5NM of their first /tc point
 			culled := false
-			if s.prespawnUncontrolledOnly && ac.IsDeparture() && ac.DepartureContactAltitude == 0 {
+			if s.prespawnVirtualOnly && ac.IsDeparture() && ac.DepartureContactAltitude == 0 {
 				for _, wp := range ac.Nav.Waypoints {
 					if wp.HasTransferCommsAction() {
 						if math.NMDistance2LLFast(ac.Position(), wp.Location, ac.NmPerLongitude()) < 5 {
@@ -380,9 +380,9 @@ func (s *Sim) updateState() {
 					fp = s.STARSComputer.lookupFlightPlanBySquawk(ac.Squawk)
 				}
 				if fp != nil {
-					// During prespawn uncontrolled-only phase, cull departures that would
+					// During the virtual-only part of prespawn, cull departures that would
 					// contact a human controller rather than initiating the contact.
-					if s.prespawnUncontrolledOnly && !s.isVirtualController(fp.InboundHandoffController) {
+					if s.prespawnVirtualOnly && !s.isVirtualController(fp.InboundHandoffController) {
 						s.deleteAircraft(ac, DeletePrespawn)
 						continue
 					}

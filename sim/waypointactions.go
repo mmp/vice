@@ -158,9 +158,9 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 
 	if actions.HumanHandoff {
 		// Handoff from virtual controller to a human controller.
-		// During prespawn uncontrolled-only phase, cull aircraft that would be handed off to humans
+		// During the virtual-only part of prespawn, cull aircraft that would be handed off to humans
 		// rather than initiating the handoff.
-		if s.prespawnUncontrolledOnly {
+		if s.prespawnVirtualOnly {
 			s.deleteAircraft(ac, DeletePrespawn)
 			return true
 		}
@@ -174,8 +174,8 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 			s.handoffTrack(sfp, sfp.InboundHandoffController)
 		}
 	} else if actions.HandoffController != "" {
-		// During prespawn uncontrolled-only phase, cull if handoff target is a human controller
-		if s.prespawnUncontrolledOnly && !s.isVirtualController(TCP(actions.HandoffController)) {
+		// During the virtual-only part of prespawn, cull if handoff target is a human controller
+		if s.prespawnVirtualOnly && !s.isVirtualController(TCP(actions.HandoffController)) {
 			s.deleteAircraft(ac, DeletePrespawn)
 			return true
 		}
@@ -277,9 +277,9 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 	// that hasn't associated or a pilot who isn't on a frequency; nothing
 	// retries it.
 	if ac.IsAssociated() && actions.PointOut != "" {
-		// During prespawn uncontrolled-only phase, cull if point-out target is a human controller
+		// During the virtual-only part of prespawn, cull if point-out target is a human controller
 		// rather than initiating the point out.
-		if s.prespawnUncontrolledOnly && !s.isVirtualController(actions.PointOut) {
+		if s.prespawnVirtualOnly && !s.isVirtualController(actions.PointOut) {
 			s.deleteAircraft(ac, DeletePrespawn)
 			return true
 		}

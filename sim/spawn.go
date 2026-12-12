@@ -42,8 +42,8 @@ func (s *Sim) Prespawn() {
 	// Prime the pump before the user gets involved
 	s.prespawn = true
 	for i := range initialSimSeconds {
-		// Controlled only at the tail end.
-		s.prespawnUncontrolledOnly = i < initialSimSeconds-initialSimControlledSeconds
+		// Only virtual controllers until the tail end.
+		s.prespawnVirtualOnly = i < initialSimSeconds-initialSimControlledSeconds
 		// Pattern aircraft only need a few minutes to get established.
 		s.prespawnPatternEligible = i >= initialSimSeconds-180
 
@@ -55,7 +55,7 @@ func (s *Sim) Prespawn() {
 	for _, ac := range s.Aircraft {
 		ac.Nav.Prespawn = false
 	}
-	s.prespawnUncontrolledOnly, s.prespawn, s.prespawnPatternEligible = false, false, false
+	s.prespawnVirtualOnly, s.prespawn, s.prespawnPatternEligible = false, false, false
 
 	s.lastSimUpdateTime = time.Now()
 

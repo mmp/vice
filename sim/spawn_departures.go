@@ -484,7 +484,7 @@ func (s *Sim) processGateDepartures(depState *RunwayLaunchState, now Time) {
 }
 
 func (s *Sim) processHeldDepartures(depState *RunwayLaunchState, now Time) {
-	if s.prespawnUncontrolledOnly {
+	if s.prespawnVirtualOnly {
 		s.cullHeldDepartures(depState, now)
 		return
 	}

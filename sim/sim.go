@@ -125,9 +125,9 @@ type Sim struct {
 
 	lastControlCommandTime time.Time
 
-	prespawn                 bool
-	prespawnUncontrolledOnly bool
-	prespawnPatternEligible  bool
+	prespawn                bool
+	prespawnVirtualOnly     bool
+	prespawnPatternEligible bool
 
 	Rand *rand.Rand
 	// textRand chooses how pilots phrase what they say and which voice
