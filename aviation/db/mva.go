@@ -97,12 +97,15 @@ type MVAHorizontalProjection struct {
 	Surface MVASurface `xml:"Surface"`
 }
 
-// To update the MVA data:
-// % go run util/scrapemva.go # download the XML files
+// To update the MVA data, download the AIXM files of the FUS3 charts that
+// https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/mva_mia/mva/
+// links to (https://aeronav.faa.gov/MVA_Charts/aixm/*_MVA_FUS3.xml), then:
 // % parallel zstd -19 {} ::: *xml
-// % zip mva-fus3.zip *FUS3_*zst
-// % mv mva*zip ~/vice/resources/
-// % /bin/rm MVA_*zst MVA_*xml
+// % zip -X mva-fus3.zip *_MVA_FUS3.xml.zst
+// % mv mva-fus3.zip ~/vice/resources/
+// Keep the previous file of a TRACON whose chart the FAA no longer
+// publishes or whose link is broken: in December 2026, AVP, PIA, and SPI were
+// gone and FSI, FSM, FWA, and GRK returned 404.
 
 func parseMVAs() map[string][]MVA {
 	// The MVA files are stored in a zip file to avoid the overhead of
