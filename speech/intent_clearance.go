@@ -321,6 +321,7 @@ const (
 	ContactController ContactType = iota
 	ContactGoodbye
 	ContactRadarTerminated
+	ContactAdvisory
 )
 
 // ContactIntent represents contact/handoff commands
@@ -355,6 +356,8 @@ func (c ContactIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 		rt.Add("[goodbye|seeya]")
 	case ContactRadarTerminated:
 		rt.Add("[radar services terminated, seeya|radar services terminated, squawk VFR]")
+	case ContactAdvisory:
+		rt.Add("[change to advisory|over to advisory|going to advisory frequency][, good day|, seeya|]")
 	}
 }
 

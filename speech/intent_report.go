@@ -6,6 +6,7 @@ package speech
 
 import (
 	"strings"
+	"time"
 
 	av "github.com/mmp/vice/aviation"
 
@@ -334,4 +335,29 @@ func (i ReportingPointIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	case ReportingPointInSight:
 		rt.Add("[in sight|{rp} in sight]", rand.SampleSlice(r, i.Names))
 	}
+}
+
+// ReleaseIntent is a pilot's readback of a departure release (7110.65
+// 4-3-4) and its void time, as a time or a number of minutes.
+type ReleaseIntent struct {
+	VoidTime    time.Time // zero if the void time was given in minutes or not at all
+	VoidMinutes int
+}
+
+func (rl ReleaseIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	rt.Add("[released for departure|released]")
+	if !rl.VoidTime.IsZero() {
+		rt.Add("[void if not off by|void time|void at] {zulu}", rl.VoidTime)
+	} else if rl.VoidMinutes > 0 {
+		rt.Add("[void if not off in|void in] {num} minutes", rl.VoidMinutes)
+	}
+}
+
+// ReportIFRCancellationIntent is a pilot's acknowledgment of the
+// instruction to report the cancellation of their IFR flight plan (7110.65
+// 4-2-10).
+type ReportIFRCancellationIntent struct{}
+
+func (ReportIFRCancellationIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	rt.Add("[we'll report our cancellation|will report cancellation|wilco on the cancellation]")
 }
