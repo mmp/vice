@@ -241,8 +241,12 @@ func (ctx *Context) OutboundPointOuts(fp *sim.FlightPlan) []sim.PointOut {
 // given suffix may name, sorted. An instructor may name any of them.
 // Otherwise these are the ones whose pilots are on the user's frequency, the
 // unassociated tracks, and the departures held for release whose flight
-// plans the user owns and whose pilots are on no frequency yet.
+// plans the user owns and whose pilots are on no frequency yet. An empty
+// suffix names no aircraft.
 func (ctx *Context) CallsignsFromACIDSuffix(suffix string) []av.ADSBCallsign {
+	if suffix == "" {
+		return nil
+	}
 	state := &ctx.Client.State
 	onUserFrequency := func(callsign av.ADSBCallsign) bool {
 		ac, ok := state.OnFrequency[callsign]
