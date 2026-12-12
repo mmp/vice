@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -167,10 +168,18 @@ func parseAirports() (map[av.ICAOAirportCode]Airport, map[av.ICAOAirportCode]Air
 	return airports, customAirports
 }
 
-// parseApproachControl returns the TRACON that provides approach control at
-// each airport, from the FAA NASR ATC facility file (ATC_BASE.csv).
+// atcFacility is what the FAA NASR ATC facility file (ATC_BASE.csv) says
+// about an airport.
 // https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/
-func parseApproachControl() map[av.ICAOAirportCode]string {
+type atcFacility struct {
+	TRACON     string // empty if covered by center
+	NonTowered bool
+	TowerHours *TowerHours
+}
+
+// parseATCFacilities returns the approach control provider and the tower of
+// each airport in the FAA NASR ATC facility file.
+func parseATCFacilities() map[av.ICAOAirportCode]atcFacility {
 	// The provider type code says what kind of facility it is: A is approach
 	// control run from an airport's tower facility (MIA, PHL), T a TRACON
 	// (N90, NCT), C a center, and S one described only in words.
@@ -178,21 +187,57 @@ func parseApproachControl() map[av.ICAOAirportCode]string {
 
 	r := util.LoadResource("ATC_BASE.csv.zst")
 	defer r.Close()
-	tracons := make(map[av.ICAOAirportCode]string)
-	mungeCSV("ATC_BASE", r, []string{"FACILITY_ID", "ICAO_ID", "APCH_P_PROVIDER", "APCH_P_PROV_TYPE_CD"},
+	facilities := make(map[av.ICAOAirportCode]atcFacility)
+	mungeCSV("ATC_BASE", r, []string{"FACILITY_ID", "ICAO_ID", "APCH_P_PROVIDER", "APCH_P_PROV_TYPE_CD",
+		"FACILITY_TYPE", "TWR_HRS"},
 		func(s []string) {
-			if !terminal[strings.TrimSpace(s[3])] {
-				return
-			}
 			// Airports without an ICAO code are keyed by their FAA id, as in
 			// the airports database.
 			id := av.ICAOAirportCode(strings.TrimSpace(s[1]))
 			if id == "" {
 				id = av.ICAOAirportCode(strings.TrimSpace(s[0]))
 			}
-			tracons[id] = strings.TrimSpace(s[2])
+
+			var f atcFacility
+			if terminal[strings.TrimSpace(s[3])] {
+				f.TRACON = strings.TrimSpace(s[2])
+			}
+			// The facility types of airports are ATCT, ATCT-TRACON, and the
+			// like for towered ones and NON-ATCT for the rest; the
+			// remaining rows are TRACONs and centers.
+			switch ty := strings.TrimSpace(s[4]); {
+			case ty == "NON-ATCT":
+				f.NonTowered = true
+			case strings.HasPrefix(ty, "ATCT"):
+				f.TowerHours = parseTowerHours(s[5])
+			}
+			facilities[id] = f
 		})
-	return tracons
+	return facilities
+}
+
+var towerHoursRe = regexp.MustCompile(`^(\d{2})(\d{2}) *- *(\d{2})(\d{2})$`)
+
+// parseTowerHours parses a tower's hours as the ATC facility file gives
+// them. It understands a single daily period in local time, "0700-2200",
+// the most common form for a part-time tower. It returns nil for "24" and
+// for anything it doesn't understand, which it takes to be a tower that is
+// open whenever the sim runs.
+func parseTowerHours(hours string) *TowerHours {
+	m := towerHoursRe.FindStringSubmatch(strings.TrimSpace(hours))
+	if m == nil {
+		return nil
+	}
+	minutes := func(h, m string) int {
+		hh, _ := strconv.Atoi(h)
+		mm, _ := strconv.Atoi(m)
+		return 60*hh + mm
+	}
+	open, close := minutes(m[1], m[2]), minutes(m[3], m[4])
+	if open == close%(24*60) || open >= 24*60 || close > 24*60 {
+		return nil
+	}
+	return &TowerHours{Open: open, Close: close % (24 * 60)}
 }
 
 func parseAircraft() (map[string]string, map[string]av.AircraftPerformance) {
