@@ -109,10 +109,11 @@ type ARINC424Result struct {
 	EnrouteHolds  map[string][]av.Hold
 	TerminalHolds map[av.ICAOAirportCode]map[string][]av.Hold
 
-	// Class B, C, and D airspace, keyed by the airspace's name.
+	// Class B and C airspace, keyed by the airspace's name, and Class D
+	// airspace, keyed by its airport: several airports share a city name.
 	BravoAirspace   map[string][]av.AirspaceVolume
 	CharlieAirspace map[string][]av.AirspaceVolume
-	DeltaAirspace   map[string][]av.AirspaceVolume
+	DeltaAirspace   map[av.ICAOAirportCode][]av.AirspaceVolume
 
 	SpecialUseAirspace []SpecialUseAirspace
 }
@@ -134,12 +135,20 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 		TerminalHolds:   make(map[av.ICAOAirportCode]map[string][]av.Hold),
 		BravoAirspace:   make(map[string][]av.AirspaceVolume),
 		CharlieAirspace: make(map[string][]av.AirspaceVolume),
-		DeltaAirspace:   make(map[string][]av.AirspaceVolume),
+		DeltaAirspace:   make(map[av.ICAOAirportCode][]av.AirspaceVolume),
 	}
 	airwayWIP := make(map[string]av.AirwayFix)
 	var airspaceRecs [][]byte
 
-	br := bufio.NewReader(r)
+	// The terminal NDB records follow all of the airports' procedures, so
+	// the compass locators are read first.
+	data, err := io.ReadAll(r)
+	if err != nil {
+		panic(err)
+	}
+	locators := readCompassLocators(data)
+
+	br := bufio.NewReader(bytes.NewReader(data))
 	var lines [][]byte
 
 	getline := func() []byte {
@@ -181,7 +190,7 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 			if log {
 				fmt.Printf("%s", string(line))
 			}
-			recs = append(recs, parseSSA(line))
+			recs = append(recs, result.resolveCompassLocators(parseSSA(line), locators))
 			line = getline()
 			if line == nil {
 				break
@@ -260,10 +269,10 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 					break
 				}
 				id := strings.TrimSpace(string(line[13:17]))
-				// Two-letter NDB identifiers are not unique nationally --
-				// "AA" is both KENIE in Minnesota and CEDAR in Georgia -- so
-				// they can't go in a map keyed by identifier alone. The
-				// procedures that use them are all outside the CONUS.
+				// Two-letter NDB identifiers are not unique nationally--"AA"
+				// is both KENIE in North Dakota and CEDAR in Georgia--so they
+				// can't go in a map keyed by identifier alone. Procedures
+				// refer to them by name instead; see readCompassLocators.
 				if len(id) < 3 {
 					break
 				}
@@ -618,6 +627,27 @@ func ParseARINC424(r io.Reader) ARINC424Result {
 	return result
 }
 
+// resolveCompassLocators replaces the record's references to compass
+// locators with the locators' names. A locator is charted at the fix it is
+// named for; a locator whose name is not yet a fix or a navaid is added as a
+// navaid under its name.
+func (r *ARINC424Result) resolveCompassLocators(rec ssaRecord, locators map[compassLocatorKey]compassLocator) ssaRecord {
+	resolve := func(id, region, section string) string {
+		l, ok := lookupCompassLocator(locators, rec.icao, id, region, section)
+		if !ok {
+			return id
+		}
+		_, isFix := r.Fixes[l.name]
+		if _, isNavaid := r.Navaids[l.name]; !isFix && !isNavaid {
+			r.Navaids[l.name] = Navaid{Id: l.name, Type: "NDB", Name: l.name, Location: l.location}
+		}
+		return l.name
+	}
+	rec.fix = resolve(rec.fix, rec.fixRegion, rec.fixSection)
+	rec.recommendedNavaid = resolve(rec.recommendedNavaid, rec.navaidRegion, rec.navaidSection)
+	return rec
+}
+
 // setRunwayStarts places each runway's Start, where a full-length takeoff
 // roll begins: the displaced threshold distance short of the threshold along
 // the runway's surveyed alignment, or the threshold itself where there is no
@@ -652,7 +682,7 @@ func fafNavaid(recs []ssaRecord) string {
 	if i == -1 {
 		return ""
 	}
-	return strings.TrimSpace(string(recs[i].recommendedNavaid))
+	return recs[i].recommendedNavaid
 }
 
 // setApproachLocalizers gives each approach flown on a localizer the

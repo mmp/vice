@@ -58,19 +58,12 @@ const (
 // to the airspace it is part of. A sector's name may follow the airspace's
 // with its area, as in "NEW YORK AREA B".
 func (r *ARINC424Result) addClassAirspaceSector(recs [][]byte) {
-	var airspace map[string][]av.AirspaceVolume
-	switch recs[0][8] { // 5.213
-	case 'T':
-		airspace = r.BravoAirspace
-	case 'A':
-		airspace = r.CharlieAirspace
-	case 'Z':
-		airspace = r.DeltaAirspace
-	default:
+	first := recs[0]
+	class := first[8] // 5.213
+	if class != 'T' && class != 'A' && class != 'Z' {
 		return
 	}
-
-	first := recs[0]
+	center := av.ICAOAirportCode(strings.TrimSpace(string(first[9:14])))
 	name := strings.TrimSpace(string(first[93:123]))
 	if i := strings.LastIndex(name, " AREA "); i != -1 && !strings.Contains(name[i+len(" AREA "):], " ") {
 		name = name[:i]
@@ -79,7 +72,7 @@ func (r *ARINC424Result) addClassAirspaceSector(recs [][]byte) {
 	// Limits above ground level are relative to the airport the airspace is
 	// centered on; surface areas start at zero so that they include
 	// everything under them.
-	elevation := r.Airports[av.ICAOAirportCode(strings.TrimSpace(string(first[9:14])))].Elevation
+	elevation := r.Airports[center].Elevation
 	limit := func(s []byte, unit byte) int {
 		alt, agl := parseAirspaceLimit(s, unit)
 		if agl && alt != 0 {
@@ -90,7 +83,7 @@ func (r *ARINC424Result) addClassAirspaceSector(recs [][]byte) {
 
 	vertices := parseAirspaceBoundary(recs)
 	bounds := math.Extent2DFromP2LLs(vertices)
-	airspace[name] = append(airspace[name], av.AirspaceVolume{
+	vol := av.AirspaceVolume{
 		Id:            name[:min(len(name), 7)],
 		Description:   name,
 		Type:          av.AirspaceVolumePolygon,
@@ -98,7 +91,15 @@ func (r *ARINC424Result) addClassAirspaceSector(recs [][]byte) {
 		Ceiling:       limit(first[87:92], first[92]),
 		Vertices:      vertices,
 		PolygonBounds: &bounds,
-	})
+	}
+	switch class {
+	case 'T':
+		r.BravoAirspace[name] = append(r.BravoAirspace[name], vol)
+	case 'A':
+		r.CharlieAirspace[name] = append(r.CharlieAirspace[name], vol)
+	case 'Z':
+		r.DeltaAirspace[center] = append(r.DeltaAirspace[center], vol)
+	}
 }
 
 // addSpecialUseAirspaceSector adds a sector of a restrictive airspace record

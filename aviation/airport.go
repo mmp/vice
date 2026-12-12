@@ -138,6 +138,9 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 				if len(appr.Waypoints) > 0 {
 					e.ErrorString(`"waypoints" cannot be given with "cifp_id" approaches`)
 				}
+				if len(dbAppr.Waypoints) == 0 {
+					e.ErrorString("the CIFP has no complete route for approach %q", appr.Id)
+				}
 				if appr.FullName == "" {
 					appr.FullName = dbAppr.FullName
 				}

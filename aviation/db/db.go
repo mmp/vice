@@ -48,7 +48,7 @@ type StaticDatabase struct {
 	ScrapedRoutes       map[AirportPair][]av.ScrapedRoute
 	BravoAirspace       map[string][]av.AirspaceVolume
 	CharlieAirspace     map[string][]av.AirspaceVolume
-	DeltaAirspace       map[string][]av.AirspaceVolume
+	DeltaAirspace       map[av.ICAOAirportCode][]av.AirspaceVolume
 	SpecialUseAirspace  []SpecialUseAirspace
 	Say                 Pronunciations
 }

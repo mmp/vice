@@ -3,6 +3,7 @@
 - Flight model
   - Fixed bugs with "direct (fix), descend/climb via..."
   - Fixed bug where the wrong route could be chosen with STARs that serve multiple airports
+  - Fixed missing approach transitions at compass locators and procedure turns
 - STARS
   - Fixed a few alignment bugs with datablock fields
   - Fixed rendering of target extent symbols in SINGLE radar mode

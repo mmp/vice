@@ -38,6 +38,10 @@ func parseSTAR(recs []ssaRecord, navaids map[string]Navaid) *av.STAR {
 		routeTypes[rec.transition] = rec.routeType
 	}
 
+	// A runway transition for all runways continues the common route.
+	isRunwayTransition := func(t string) bool { return strings.IndexByte(starRunwayRouteTypes, routeTypes[t]) != -1 }
+	allRunways := func(t string) bool { return isRunwayTransition(t) && t == "ALL" }
+
 	star := av.MakeSTAR()
 	for t, wps := range transitions {
 		if strings.IndexByte(starCommonRouteTypes, routeTypes[t]) != -1 {
@@ -45,9 +49,19 @@ func parseSTAR(recs []ssaRecord, navaids map[string]Navaid) *av.STAR {
 		}
 	}
 	for t, wps := range transitions {
+		if !allRunways(t) {
+			continue
+		}
+		if len(star.Common) == 0 {
+			star.Common = wps
+		} else if sp := spliceTransition(star.Common, wps); sp != nil {
+			star.Common = sp
+		}
+	}
+	for t, wps := range transitions {
 		switch rt := routeTypes[t]; {
-		case strings.IndexByte(starCommonRouteTypes, rt) != -1:
-		case strings.IndexByte(starRunwayRouteTypes, rt) != -1:
+		case strings.IndexByte(starCommonRouteTypes, rt) != -1 || allRunways(t):
+		case isRunwayTransition(t):
 			rwy := cifpRunwayID(t)
 			if _, ok := star.RunwayWaypoints[rwy]; ok {
 				panic(string(rwy) + " runway already seen?")
@@ -201,7 +215,7 @@ func parseSIDLegs(recs []ssaRecord, navaids map[string]Navaid, runwayTransition 
 		prev := recs[i-1]
 		if (prev.pathAndTermination == "VR" || prev.pathAndTermination == "CR") &&
 			!empty(prev.theta) && parseMagneticCourse(prev.theta) == course {
-			return strings.TrimSpace(string(prev.recommendedNavaid))
+			return prev.recommendedNavaid
 		}
 		return ""
 	}
@@ -276,6 +290,11 @@ func parseSIDLegs(recs []ssaRecord, navaids map[string]Navaid, runwayTransition 
 				from()
 			case 'A': // the airport: where a vector SID's enroute transitions begin
 			default:
+				// After vectors from a fix, the route may start again at
+				// that fix; it is already the last waypoint.
+				if n := len(wps); n > 0 && wps[n-1].Fix == rec.fix {
+					break
+				}
 				wp, _, _ := rec.GetWaypoint()
 				addFix(wp)
 			}
@@ -319,7 +338,7 @@ func parseSIDLegs(recs []ssaRecord, navaids map[string]Navaid, runwayTransition 
 			noteLegSpeed(rec)
 
 		case "VD", "CD", "FD": // to a DME distance from a navaid
-			dmeFix := strings.TrimSpace(string(rec.recommendedNavaid))
+			dmeFix := rec.recommendedNavaid
 			if dmeFix == "" || empty(rec.routeDistance) || empty(rec.outboundMagneticCourse) {
 				return nil, false
 			}
@@ -350,11 +369,22 @@ func parseSIDLegs(recs []ssaRecord, navaids map[string]Navaid, runwayTransition 
 			noteLegSpeed(rec)
 
 		case "VI", "CI": // to intercept the following leg
-			if i+1 == len(recs) || empty(rec.outboundMagneticCourse) || empty(recs[i+1].outboundMagneticCourse) {
+			if i+1 == len(recs) || empty(rec.outboundMagneticCourse) {
 				return nil, false
 			}
 			next := recs[i+1]
 			hdg := heading(rec, pt == "CI")
+			if next.pathAndTermination == "IF" {
+				// No course follows to intercept: the next leg starts
+				// anew at its fix, so the heading is flown until the
+				// controller vectors the aircraft there, as with VM.
+				addGroup(from(), av.WaypointActionGroup{Actions: av.WaypointActions{Heading: hdg}})
+				noteLegSpeed(rec)
+				continue
+			}
+			if empty(next.outboundMagneticCourse) {
+				return nil, false
+			}
 			crs := parseMagneticCourse(next.outboundMagneticCourse)
 			switch next.pathAndTermination {
 			case "CF": // a course to a fix
@@ -382,7 +412,7 @@ func parseSIDLegs(recs []ssaRecord, navaids map[string]Navaid, runwayTransition 
 			noteLegSpeed(rec)
 
 		case "VR", "CR": // to a radial of a navaid
-			navaid := strings.TrimSpace(string(rec.recommendedNavaid))
+			navaid := rec.recommendedNavaid
 			if navaid == "" || empty(rec.theta) || empty(rec.outboundMagneticCourse) {
 				return nil, false
 			}
@@ -423,12 +453,17 @@ func parseSIDLegs(recs []ssaRecord, navaids map[string]Navaid, runwayTransition 
 // limit, the arc or heading that leaves the fix, and the fix's role in the
 // approach.
 func spliceTransition(tr av.WaypointArray, base av.WaypointArray) av.WaypointArray {
-	n := len(tr)
-	idx := slices.IndexFunc(base, func(wp av.Waypoint) bool { return wp.Fix == tr[n-1].Fix })
+	idx := slices.IndexFunc(base, func(wp av.Waypoint) bool { return wp.Fix == tr[len(tr)-1].Fix })
 	if idx == -1 {
 		return nil
 	}
+	return spliceTransitionAt(tr, base, idx)
+}
 
+// spliceTransitionAt joins the transition onto base at base[idx], the fix
+// where the transition ends, as spliceTransition does.
+func spliceTransitionAt(tr av.WaypointArray, base av.WaypointArray, idx int) av.WaypointArray {
+	n := len(tr)
 	tr[n-1] = tr[n-1].MergeWith(base[idx])
 	return append(tr, base[idx+1:]...)
 }
@@ -611,25 +646,102 @@ func parseApproach(recs []ssaRecord, fixes map[string]Fix, navaids map[string]Na
 
 	markTBarNoPT(transitions, recs, fixes, navaids)
 
-	if len(transitions) == 1 {
-		appr.Waypoints = []av.WaypointArray{transitions[""]}
-	} else {
-		base := transitions[""]
-
-		for t, w := range util.SortedMap(transitions) {
-			if t != "" {
-				sp := spliceTransition(w, base)
-				if sp == nil {
-					//fmt.Printf("%s [%s] [%s]: mismatching fixes for %s transition\n",
-					//recs[0].icao, WaypointArray(w).Encode(), WaypointArray(base).Encode(), t)
-				} else {
-					appr.Waypoints = append(appr.Waypoints, sp)
-				}
-			}
+	locate := func(fix string) (math.Point2LL, bool) { return fixLocation(fix, fixes, navaids) }
+	for t := range util.SortedMap(transitions) {
+		if t == "" {
+			continue
 		}
+		if wps := joinApproachTransition(t, transitions, locate); wps != nil {
+			appr.Waypoints = append(appr.Waypoints, wps)
+		}
+	}
+	// With no transitions, or none that join it, the final segment is flown
+	// alone, after vectors to it.
+	if base := transitions[""]; len(appr.Waypoints) == 0 && len(base) > 0 {
+		appr.Waypoints = []av.WaypointArray{base}
 	}
 
 	return &appr
+}
+
+// sameFixDistance is how close, in nm, two differently named fixes are for
+// an approach transition that ends at one to join the final segment at the
+// other: a navaid and the fix charted at it are surveyed apart.
+const sameFixDistance = 0.3
+
+// maxFinalCourseOffset is how far, in degrees, the bearing from the final
+// segment's first fix to a station can be from the final approach course for
+// the station to count as being on it.
+const maxFinalCourseOffset = 10
+
+// joinApproachTransition returns the named transition of an approach joined
+// onto the approach's final segment, transitions[""], or nil if it can't be
+// joined. A transition that ends where another one starts joins the final
+// segment through the other.
+func joinApproachTransition(name string, transitions map[string]av.WaypointArray,
+	locate func(string) (math.Point2LL, bool)) av.WaypointArray {
+	tr, base := transitions[name], transitions[""]
+	if len(tr) == 0 || len(base) == 0 {
+		return nil
+	}
+	if wps := joinFinalSegment(tr.Clone(), base, locate); wps != nil {
+		return wps
+	}
+	last := tr[len(tr)-1].Fix
+	for other, next := range util.SortedMap(transitions) {
+		if other == "" || other == name || len(next) == 0 || next[0].Fix != last {
+			continue
+		}
+		if wps := joinFinalSegment(next.Clone(), base, locate); wps != nil {
+			return spliceTransition(tr.Clone(), wps)
+		}
+	}
+	return nil
+}
+
+// joinFinalSegment returns the transition tr joined onto the final segment,
+// or nil if it can't be joined. Usually tr ends at one of the segment's
+// fixes. Otherwise it may end at a navaid charted at one of them under
+// another name, where the two are joined under the segment's name. Or it may
+// end with a course reversal at a station on the final approach course,
+// closer to the runway than the segment's first fix. The aircraft flies
+// outbound from the station, turns around beyond that fix, and flies the
+// segment inbound. A procedure turn in vice returns to the fix where it is
+// flown, so the turn moves to the segment's first fix.
+func joinFinalSegment(tr, base av.WaypointArray, locate func(string) (math.Point2LL, bool)) av.WaypointArray {
+	if wps := spliceTransition(tr, base); wps != nil {
+		return wps
+	}
+
+	n := len(tr)
+	p, ok := locate(tr[n-1].Fix)
+	if !ok {
+		return nil
+	}
+	if i := slices.IndexFunc(base, func(wp av.Waypoint) bool {
+		q, ok := locate(wp.Fix)
+		return ok && math.NMDistance2LL(p, q) < sameFixDistance
+	}); i != -1 {
+		wps := spliceTransitionAt(tr, base, i)
+		wps[n-1].Fix = base[i].Fix
+		return wps
+	}
+
+	pt := tr[n-1].ProcedureTurn()
+	if pt == nil || len(base) < 2 {
+		return nil
+	}
+	first, ok1 := locate(base[0].Fix)
+	second, ok2 := locate(base[1].Fix)
+	if !ok1 || !ok2 ||
+		math.HeadingDifference(math.Heading2LL(first, p), math.Heading2LL(first, second)) > maxFinalCourseOffset {
+		return nil
+	}
+	base = base.Clone()
+	base[0].InitExtra().ProcedureTurn = pt
+	base[0].SetFlyOver(true)
+	tr[n-1].Extra.ProcedureTurn = nil
+	return append(tr, base...)
 }
 
 // parseHoldingPattern extracts a holding pattern from an EP holding pattern

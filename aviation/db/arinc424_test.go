@@ -514,7 +514,7 @@ func TestParseARINC424CourseReversal(t *testing.T) {
 		approach, want string
 	}{
 		{"KDDC", "I14", "FLACK DDC/a4400+/iaf OWENJ/a4400+/t306/@d6.3/lt176/@crs146 RAVEN/a4400+/faf"},
-		{"KPMD", "S25", "PMD/a5200+/iaf/t070/@d13.5/rt175/@crs265 CIVOK/a5200+/if WUGIT/a4300+ THERO/a4000+/faf"},
+		{"KPMD", "S25", "PMD/a5200+/iaf/t070/@d13.5/rt175/@crs265/rd CIVOK/a5200+/if WUGIT/a4300+ THERO/a4000+/faf"},
 		{"PANC", "I7L", "ENA/a2000+/iaf AINKK/a2000+/if WUGSI/a1600-3300 WEBBI/a1600+/faf"},
 	} {
 		appr, ok := result.Airports[tc.airport].Approaches[tc.approach]
@@ -1126,7 +1126,7 @@ func TestParseARINC424ClassAirspace(t *testing.T) {
 		}
 	}
 
-	mfd := result.DeltaAirspace["MANSFIELD"]
+	mfd := result.DeltaAirspace["KMFD"]
 	if len(mfd) != 1 {
 		t.Fatalf("expected one Mansfield Class D volume, got %d", len(mfd))
 	}

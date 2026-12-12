@@ -5,11 +5,13 @@
 package db
 
 import (
+	"bytes"
 	"fmt"
 	"slices"
 	"strings"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/util"
 )
 
@@ -19,12 +21,16 @@ type ssaRecord struct {
 	routeType              byte
 	transition             string
 	fix                    string
+	fixRegion              string // 5.14
+	fixSection             string // 5.4 and 5.5: "DB" for an enroute NDB, "PN" for a terminal one
 	turnDirectionValid     byte
 	pathAndTermination     string
 	waypointDescription    []byte
 	continuation           byte
 	turnDirection          byte
-	recommendedNavaid      []byte
+	recommendedNavaid      string
+	navaidRegion           string
+	navaidSection          string
 	arcRadius              []byte
 	theta                  []byte
 	rho                    []byte
@@ -44,7 +50,7 @@ func (r ssaRecord) Print() {
 		r.icao, r.id, r.fix, r.transition, string(r.pathAndTermination), string(r.waypointDescription),
 		string(r.alt0), string(r.alt1), r.altDescrip, string(r.speed), r.speedLimitType,
 		r.turnDirectionValid, string(r.arcRadius), string(r.routeDistance), string(r.centerFix),
-		string(r.rho), string(r.outboundMagneticCourse), string(r.recommendedNavaid))
+		string(r.rho), string(r.outboundMagneticCourse), r.recommendedNavaid)
 }
 
 func parseSSA(line []byte) ssaRecord {
@@ -55,11 +61,15 @@ func parseSSA(line []byte) ssaRecord {
 		continuation:           line[38],
 		transition:             strings.TrimSpace(string(line[20:25])),
 		fix:                    strings.TrimSpace(string(line[29:34])),
+		fixRegion:              string(line[34:36]),
+		fixSection:             string(line[36:38]),
 		waypointDescription:    line[39:43],
 		turnDirectionValid:     line[49],
 		pathAndTermination:     string(line[47:49]), // 5.21, p188
 		turnDirection:          line[43],
-		recommendedNavaid:      line[50:54],
+		recommendedNavaid:      strings.TrimSpace(string(line[50:54])),
+		navaidRegion:           string(line[54:56]),
+		navaidSection:          string(line[78:80]),
 		arcRadius:              line[56:62],
 		theta:                  line[62:66], // 5.24: the radial of the recommended navaid
 		rho:                    line[66:70],
@@ -73,6 +83,65 @@ func parseSSA(line []byte) ssaRecord {
 		speedLimitType:         line[117], // 5.261
 		routeQualifier2:        line[119], // 5.7
 	}
+}
+
+// compassLocator is an NDB with a one- or two-letter identifier, almost
+// always a compass locator at an outer marker. Its identifier repeats across
+// the country, so vice refers to it by its name, which is the name of the
+// fix it is charted at.
+type compassLocator struct {
+	name     string
+	location math.Point2LL
+}
+
+// compassLocatorKey is how a procedure record identifies a compass locator:
+// a terminal NDB (section PN) by its airport and an enroute NDB (DB) by its
+// ICAO region.
+type compassLocatorKey struct {
+	terminal bool
+	scope    string
+	id       string
+}
+
+// readCompassLocators returns the compass locators among the CIFP's NDB
+// records. A locator whose name is not one word cannot be a fix name, so it
+// is left out.
+func readCompassLocators(data []byte) map[compassLocatorKey]compassLocator {
+	locators := make(map[compassLocatorKey]compassLocator)
+	for line := range bytes.Lines(data) {
+		if len(line) < 123 || line[0] != 'S' || string(line[4:6]) != "DB" && string(line[4:6]) != "PN" {
+			continue
+		}
+		if line[21] != '0' && line[21] != '1' {
+			continue
+		}
+		id := strings.TrimSpace(string(line[13:17]))
+		name := strings.TrimSpace(string(line[93:123]))
+		if len(id) > 2 || name == "" || !util.IsAllLetters(name) || empty(line[32:51]) {
+			continue
+		}
+		key := compassLocatorKey{terminal: line[4] == 'P', scope: string(line[19:21]), id: id}
+		if key.terminal {
+			key.scope = strings.TrimSpace(string(line[6:10]))
+		}
+		locators[key] = compassLocator{name: name, location: parseLatLong(line[32:41], line[41:51])}
+	}
+	return locators
+}
+
+// lookupCompassLocator returns the compass locator that a record of a
+// procedure at the airport refers to by identifier, region, and section, if
+// the identifier is one.
+func lookupCompassLocator(locators map[compassLocatorKey]compassLocator, icao, id, region, section string) (compassLocator, bool) {
+	if len(id) == 0 || len(id) > 2 {
+		return compassLocator{}, false
+	}
+	key := compassLocatorKey{scope: region, id: id}
+	if section == "PN" {
+		key = compassLocatorKey{terminal: true, scope: strings.TrimSpace(icao), id: id}
+	}
+	l, ok := locators[key]
+	return l, ok
 }
 
 // speedRestriction returns the record's speed limit, if it has one. 5.72, 5.261
@@ -99,7 +168,7 @@ func (r ssaRecord) speedRestriction() (av.SpeedRestriction, bool) {
 // and the fix the leg leads to gives the direction along it.
 func (r ssaRecord) courseTermination(navaids map[string]Navaid) av.WaypointActionTermination {
 	crs := parseMagneticCourse(r.outboundMagneticCourse)
-	navaid := strings.TrimSpace(string(r.recommendedNavaid))
+	navaid := r.recommendedNavaid
 	if n, ok := navaids[navaid]; ok && n.HasDeclination && !empty(r.theta) {
 		opposite := crs + 180
 		if opposite > 360 {
@@ -231,7 +300,7 @@ func (r *ssaRecord) GetWaypoint() (wp av.Waypoint, arc *av.DMEArc, ok bool) {
 	switch r.pathAndTermination {
 	case "AF": // arc to fix. w.r.t. a NAVAID
 		arc = &av.DMEArc{
-			Fix:       strings.TrimSpace(string(r.recommendedNavaid)),
+			Fix:       r.recommendedNavaid,
 			Radius:    float32(parseInt(r.rho)) / 10,
 			Direction: turnDirectionToArcDirection(r.turnDirection),
 		}
@@ -412,6 +481,9 @@ func parseTransitions(recs []ssaRecord, navaids map[string]Navaid, log func(r ss
 			}
 		} else {
 			wp, arc, ok := rec.GetWaypoint()
+			if rec.pathAndTermination == "TF" || rec.pathAndTermination == "CF" || rec.pathAndTermination == "DF" {
+				wp.SetTurn(turnDirection(rec.turnDirection))
+			}
 			if arc != nil {
 				// it goes on the previous one...
 				if n := len(transitions[rec.transition]); n == 0 {
