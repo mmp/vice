@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 	"unicode"
 
 	av "github.com/mmp/vice/aviation"
@@ -874,4 +875,37 @@ func (AltRestrictionSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, err
 		return "at or below " + sayAltitude(int(ar.Range[1]), r), nil
 	}
 	return "", nil
+}
+
+///////////////////////////////////////////////////////////////////////////
+// ZuluTimeSnippetFormatter
+
+// ZuluTimeSnippetFormatter formats a time.Time as the hours and minutes of
+// its UTC time, which controllers and pilots say digit by digit: "one four
+// three five".
+type ZuluTimeSnippetFormatter struct{}
+
+func zuluArg(arg any) (int, error) {
+	t, ok := arg.(time.Time)
+	if !ok {
+		return 0, fmt.Errorf("expected time.Time arg, got %T", arg)
+	}
+	t = t.UTC()
+	return 100*t.Hour() + t.Minute(), nil
+}
+
+func (ZuluTimeSnippetFormatter) Written(arg any) (string, error) {
+	hhmm, err := zuluArg(arg)
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("%04dZ", hhmm), nil
+}
+
+func (ZuluTimeSnippetFormatter) Spoken(r *rand.Rand, arg any) (string, error) {
+	hhmm, err := zuluArg(arg)
+	if err != nil {
+		return "", err
+	}
+	return sayDigits(hhmm, 4), nil
 }

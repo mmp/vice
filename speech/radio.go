@@ -295,6 +295,7 @@ var (
 		"mach":     &MachSnippetFormatter{},
 		"spd":      &SpeedSnippetFormatter{},
 		"star":     &STARSnippetFormatter{},
+		"zulu":     &ZuluTimeSnippetFormatter{},
 	}
 )
 
