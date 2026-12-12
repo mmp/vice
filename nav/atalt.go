@@ -191,6 +191,35 @@ func (nav *Nav) AssignLateralAtAltitude(alt float32, leaving bool, li LateralIns
 	return speech.AtAltitudeIntent{Altitude: alt, Leaving: leaving, Instruction: instruction}
 }
 
+// departureTurnHeight is how far above the field, in feet, a departure
+// climbs before it starts a turn it was given before takeoff.
+const departureTurnHeight = 400
+
+// onGroundToDepart reports whether the aircraft is a departure that has yet
+// to lift off. A heading, turn, or direct-to it is given is for after
+// takeoff.
+func (nav *Nav) onGroundToDepart() bool {
+	return nav.FlightState.InitialDepartureClimb && !nav.IsAirborne()
+}
+
+// assignLateralOnDeparture gives an aircraft that has yet to take off a
+// heading, turn, or direct-to to start once it has climbed
+// departureTurnHeight above the field: "on departure, fly heading 120".
+func (nav *Nav) assignLateralOnDeparture(li LateralInstruction) speech.CommandIntent {
+	instruction := nav.lateralReadback(li)
+	if _, unable := instruction.(speech.Refusal); unable {
+		return instruction
+	}
+	nav.LateralAtAltitude = &LateralAtAltitude{
+		Trigger: AltitudeTrigger{
+			Altitude: nav.FlightState.DepartureAirportElevation + departureTurnHeight,
+			Climbing: true,
+		},
+		Lateral: li,
+	}
+	return instruction
+}
+
 // lateralReadback returns the pilot's readback of li, or their answer if
 // they are unable to follow it.
 func (nav *Nav) lateralReadback(li LateralInstruction) speech.CommandIntent {

@@ -6,6 +6,7 @@ package nav
 
 import (
 	"testing"
+	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
@@ -316,4 +317,40 @@ func TestAssignSpeedAtAltitude(t *testing.T) {
 		mach := av.SpeedRestriction{NavigationRestriction: av.NavigationRestriction{Range: [2]float32{0.78, 0.78}}, IsMach: true}
 		AssertUnable(t, f.nav.AssignSpeedAtAltitude(15000, false, SpeedInstruction{Restriction: &mach}, f.temp()))
 	})
+}
+
+// A heading given before takeoff, "on departure, fly heading 240" or a
+// plain "fly heading 240", starts once the aircraft is 400' above the field
+// and is still flown after the runway's centerline track ends there.
+func TestLateralOnDeparture(t *testing.T) {
+	for name, assign := range map[string]func(n *Nav, simTime Time) speech.CommandIntent{
+		"on departure": func(n *Nav, simTime Time) speech.CommandIntent {
+			return n.assignLateralOnDeparture(LateralInstruction{Heading: 240, Turn: av.TurnClosest})
+		},
+		"heading": func(n *Nav, simTime Time) speech.CommandIntent {
+			return n.AssignHeading(240, av.TurnClosest, simTime, 0)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			d := makeCenterlineDeparture(t, nil)
+			assertNotUnable(t, assign(d.nav, d.simTime))
+
+			var aglAssigned float32 = -1
+			for range 200 {
+				d.nav.UpdateWithWeather("TEST001", d.wxs, nil, av.FlightRulesIFR, d.simTime, false)
+				d.simTime = d.simTime.Add(time.Second)
+				if aglAssigned < 0 && d.nav.Heading.Assigned != nil {
+					aglAssigned = d.nav.FlightState.Altitude - float32(d.elevation)
+				}
+			}
+			if aglAssigned < 400 || aglAssigned > 500 {
+				t.Errorf("took the heading at %.0f' above the field; want 400'", aglAssigned)
+			}
+			if h := d.nav.Heading.Assigned; h == nil || *h != 240 {
+				t.Errorf("assigned heading %v; want 240", h)
+			} else if math.HeadingDifference(d.nav.FlightState.Heading, 240) > 5 {
+				t.Errorf("flying %.0f; want 240", d.nav.FlightState.Heading)
+			}
+		})
+	}
 }

@@ -146,6 +146,9 @@ func (nav *Nav) AssignHeading(hdg math.MagneticHeading, turn av.TurnDirection, s
 	if unable := unableHeading(hdg); unable != nil {
 		return unable
 	}
+	if nav.onGroundToDepart() {
+		return nav.assignLateralOnDeparture(LateralInstruction{Heading: hdg, Turn: turn})
+	}
 
 	cancelHold := nav.Heading.Hold != nil
 	cancelsApproach := nav.assignHeading(hdg, turn, simTime, delayReduction)
@@ -172,6 +175,9 @@ func unableHeading(hdg math.MagneticHeading) speech.CommandIntent {
 // the direction turn, which is av.TurnLeft or av.TurnRight.
 func (nav *Nav) TurnDegrees(deg int, turn av.TurnDirection, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("TurnDegrees", deg, turn, simTime, delayReduction)()
+	if nav.onGroundToDepart() {
+		return nav.assignLateralOnDeparture(LateralInstruction{Degrees: deg, Turn: turn})
+	}
 	left := turn == av.TurnLeft
 	hdg := math.OffsetHeading(nav.FlightState.Heading, util.Select(left, -deg, deg))
 	cancelHold := nav.Heading.Hold != nil
@@ -231,6 +237,9 @@ func (nav *Nav) assignHeading(hdg math.MagneticHeading, turn av.TurnDirection, s
 
 func (nav *Nav) FlyPresentHeading(simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("FlyPresentHeading", simTime, delayReduction)()
+	if nav.onGroundToDepart() {
+		return nav.assignLateralOnDeparture(LateralInstruction{Present: true})
+	}
 	cancelHold := nav.Heading.Hold != nil
 	hdg := nav.FlightState.Heading
 	cancelsApproach := nav.assignHeading(hdg, av.TurnClosest, simTime, delayReduction)

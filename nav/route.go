@@ -262,6 +262,9 @@ func (nav *Nav) ExpectToResume(procedure string, sid bool, fix string) speech.Co
 
 func (nav *Nav) DirectFix(fix string, turn av.TurnDirection, simTime Time, delayReduction time.Duration) speech.CommandIntent {
 	defer nav.record("DirectFix", fix, turn, simTime, delayReduction)()
+	if nav.onGroundToDepart() {
+		return nav.assignLateralOnDeparture(LateralInstruction{Fix: fix, Turn: turn})
+	}
 	return nav.directFix(fix, turn, false, simTime, delayReduction)
 }
 
