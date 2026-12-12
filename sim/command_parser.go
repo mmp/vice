@@ -863,13 +863,7 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 
 	case 'F':
 		if command == "FC" {
-			// An aircraft cleared for the approach whose track hasn't been
-			// handed off is going to the tower; STT also sometimes gives FC
-			// for a garbled "contact tower".
-			if ac, ok := s.Aircraft[callsign]; ok && ac.Nav.Approach.Cleared && !s.trackHandedOff(ac) {
-				return s.ContactTower(tcw, callsign, av.Frequency(0))
-			}
-			return s.ContactTrackingController(tcw, ACID(callsign), delayReduction)
+			return s.ChangeFrequency(tcw, callsign, delayReduction)
 		} else {
 			return nil, ErrInvalidCommandSyntax
 		}

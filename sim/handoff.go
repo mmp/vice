@@ -189,6 +189,21 @@ func (s *Sim) ContactTrackingController(tcw TCW, acid ACID, delayReduction time.
 		})
 }
 
+// ChangeFrequency sends the pilot to the next frequency: that of the
+// controller tracking the aircraft, unless the controller the pilot is
+// talking to still has the track of an aircraft that is landing. Then the
+// pilot goes to the airport's frequency: the advisory frequency where no
+// tower operates, or the tower once cleared for an approach. STT also
+// sometimes gives FC for a garbled "contact tower".
+func (s *Sim) ChangeFrequency(tcw TCW, callsign av.ADSBCallsign, delayReduction time.Duration) (speech.CommandIntent, error) {
+	if ac, ok := s.Aircraft[callsign]; ok && !s.trackHandedOff(ac) {
+		if ac.Nav.Approach.Cleared {
+			return s.ContactTower(tcw, callsign, av.Frequency(0))
+		}
+	}
+	return s.ContactTrackingController(tcw, ACID(callsign), delayReduction)
+}
+
 // trackHandedOff reports whether ac's track is owned by a controller other
 // than the one ac is talking to. TCWCanModifyTrack doesn't answer this: it
 // is true of every track for a privileged TCW, including an instructor
