@@ -164,14 +164,7 @@
       }
     },
     "lists": {
-      "ssa": { "system_altimeter": "KCHS" },
-      "coordination": [
-        {
-          "name": ".    JZI",
-          "id": "J",
-          "airports": ["KJZI"]
-        }
-      ]
+      "ssa": { "system_altimeter": "KCHS" }
     }
   },
   "handoff_ids": [

@@ -1096,7 +1096,6 @@
       "tower_list": 1
     },
     "KJZI": {
-      "hold_for_release": true,
       "approaches": {
         "R27": {
           "cifp_id": "R27"

@@ -1282,11 +1282,6 @@
           "airports": ["KFNL"]
         },
         {
-          "name": "Greely",
-          "id": "D",
-          "airports": ["KGXY"]
-        },
-        {
           "name": "Junction",
           "id": "G",
           "airports": ["KGJT"]

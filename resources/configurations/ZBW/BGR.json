@@ -63,14 +63,7 @@
       }
     },
     "lists": {
-      "ssa": { "system_altimeter": "KBGR" },
-      "coordination": [
-        {
-          "name": "BHB",
-          "id": "A",
-          "airports": ["KBHB"]
-        }
-      ]
+      "ssa": { "system_altimeter": "KBGR" }
     }
   },
   "handoff_ids": [

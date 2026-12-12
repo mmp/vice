@@ -136,7 +136,6 @@
       }
     },
     "KFSO": {
-      "hold_for_release": true,
       "vfr": {
         "random_routes": {
           "fleet": "GAsinglepiston",
@@ -273,7 +272,6 @@
       }
     },
     "KPBG": {
-      "hold_for_release": true,
       "vfr": {
         "random_routes": {
           "fleet": "GAsinglepiston",

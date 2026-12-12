@@ -11728,7 +11728,6 @@
     },
     "X23": {
       "omit_arrival_scratchpad": false,
-      "hold_for_release": true,
       "approaches": {
         "RA": {
           "runway": "1",
@@ -11829,7 +11828,6 @@
     },
     "X59": {
       "omit_arrival_scratchpad": false,
-      "hold_for_release": true,
       "approaches": {
         "RA": {
           "runway": "10",
@@ -11921,7 +11919,6 @@
     },
     "KCOI": {
       "omit_arrival_scratchpad": false,
-      "hold_for_release": true,
       "approaches": {
         "R11": {
           "cifp_id": "R11"
@@ -12110,7 +12107,6 @@
           "waypoints": ["JENSN JAXIN/iaf UZUBU/if/a2000 TBEAU/a1700/faf"]
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "15": {
           "VIZTA,KIZER,KORL,KSFB,KMLB,WORMS,VALKA,KNEED,RDSOX,OSPRY": {

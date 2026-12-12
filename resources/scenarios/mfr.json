@@ -235,7 +235,6 @@
       "tower_list": 1
     },
     "3S8": {
-      "hold_for_release": true,
       "vfr": {
         "random_routes": { "fleet": "GAsinglepiston", "rate": 1 }
       },

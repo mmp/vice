@@ -5574,7 +5574,6 @@
           "waypoints": "CMSKY CYBIL PXV HITMN MGMRY LAARA SNAPY PLYER TYNEE4"
         }
       ],
-      "hold_for_release": true,
       "vfr": {
         "random_routes": {
           "rate": 3

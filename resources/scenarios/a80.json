@@ -5391,8 +5391,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KVPC": {
       "approaches": {
@@ -5760,8 +5759,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KCVC": {
       "approaches": {
@@ -6003,8 +6001,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KFFC": {
       "approaches": {
@@ -6376,8 +6373,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KHMP": {
       "approaches": {
@@ -6749,8 +6745,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KCTJ": {
       "approaches": {
@@ -7122,8 +7117,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KWDR": {
       "approaches": {
@@ -7363,8 +7357,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KAHN": {
       "approaches": {
@@ -8087,8 +8080,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KWRB": {
       "approaches": {
@@ -9980,8 +9972,7 @@
           "rate": 5
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KMLJ": {
       "approaches": {
@@ -10306,8 +10297,7 @@
           "rate": 5
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KOPN": {
       "approaches": {
@@ -10542,8 +10532,7 @@
           "rate": 5
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KACJ": {
       "approaches": {
@@ -10778,8 +10767,7 @@
           "rate": 5
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KPIM": {
       "approaches": {
@@ -11011,8 +10999,7 @@
           "rate": 5
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KLGC": {
       "approaches": {
@@ -11333,8 +11320,7 @@
           "rate": 5
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KCPP": {
       "approaches": {
@@ -11569,8 +11555,7 @@
           "rate": 5
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "6A1": {
       "approaches": {
@@ -11899,8 +11884,7 @@
           "rate": 5
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "D73": {
       "approaches": {
@@ -12137,8 +12121,7 @@
           "rate": 5
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "06A": {
       "approaches": {
@@ -12453,8 +12436,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "53A": {
       "approaches": {
@@ -12689,8 +12671,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KPXE": {
       "approaches": {
@@ -13018,8 +12999,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KMAC": {
       "approaches": {
@@ -13344,8 +13324,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KDBN": {
       "approaches": {
@@ -13673,8 +13652,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KCCO": {
       "approaches": {
@@ -14037,8 +14015,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "6A2": {
       "approaches": {
@@ -14273,8 +14250,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KEUF": {
       "approaches": {
@@ -14509,8 +14485,7 @@
           "rate": 2
         }
       },
-      "tower_list": 11,
-      "hold_for_release": true
+      "tower_list": 11
     },
     "KOZR": {
       "departure_routes": {

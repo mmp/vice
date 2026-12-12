@@ -404,8 +404,7 @@
         "random_routes": {
           "rate": 3
         }
-      },
-      "hold_for_release": true
+      }
     },
     "27K": {
       "approaches": {
@@ -475,8 +474,7 @@
         "random_routes": {
           "rate": 3
         }
-      },
-      "hold_for_release": true
+      }
     },
     "KIOB": {
       "approaches": {
@@ -531,8 +529,7 @@
         "random_routes": {
           "rate": 2
         }
-      },
-      "hold_for_release": true
+      }
     },
     "KRGA": {
       "approaches": {
@@ -590,8 +587,7 @@
         "random_routes": {
           "rate": 3
         }
-      },
-      "hold_for_release": true
+      }
     },
     "KDVK": {
       "approaches": {

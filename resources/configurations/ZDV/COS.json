@@ -109,14 +109,7 @@
       }
     },
     "lists": {
-      "ssa": { "system_altimeter": "KCOS" },
-      "coordination": [
-        {
-          "name": "Meadow Lake",
-          "id": "A",
-          "airports": ["KFLY"]
-        }
-      ]
+      "ssa": { "system_altimeter": "KCOS" }
     }
   },
   "handoff_ids": [

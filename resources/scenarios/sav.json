@@ -670,7 +670,6 @@
           "waypoints": "EZETY GSO ALD"
         }
       ],
-      "hold_for_release": true,
       "vfr": {
         "random_routes": {
           "rate": 20

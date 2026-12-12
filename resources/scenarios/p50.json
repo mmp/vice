@@ -2717,8 +2717,7 @@
           "exit": "DRK",
           "waypoints": "DRK EED JANYY5"
         }
-      ],
-      "hold_for_release": true
+      ]
     }
   },
   "inbound_flows": {

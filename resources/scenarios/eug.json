@@ -614,7 +614,6 @@
       "tower_list": 1
     },
     "KCVO": {
-      "hold_for_release": true,
       "vfr": {
         "random_routes": { "fleet": "GAsinglepiston", "rate": 1 }
       },

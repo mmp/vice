@@ -328,7 +328,6 @@
           "cifp_id": "R22"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "4": {
           "CAE,CHS,FLO,ILM,FAY,CRE": {
@@ -484,7 +483,6 @@
           "cifp_id": "R23"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "5": {
           "CAE,CHS,FLO,ILM,FAY,CRE": {
@@ -651,7 +649,6 @@
           "full_name": "RNAV (GPS)-A (Circling) Runway 36"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "18": {
           "CAE,CHS,FLO,ILM,FAY,CRE": {
@@ -803,7 +800,6 @@
           "cifp_id": "R32"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "14": {
           "CAE,CHS,FLO,ILM,FAY,CRE": {
@@ -929,7 +925,6 @@
           "cifp_id": "R24"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "6": {
           "CAE,CHS,FLO,ILM,FAY,CRE": {

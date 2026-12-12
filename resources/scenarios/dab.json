@@ -2050,8 +2050,7 @@
         "ASTOR.P": "Prop",
         "KDAB": "Inter"
       },
-      "tower_list": 4,
-      "hold_for_release": true
+      "tower_list": 4
     }
   },
   "inbound_flows": {

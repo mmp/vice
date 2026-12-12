@@ -360,7 +360,6 @@
         "DSM": "WEST",
         "DBQ": "EAST"
       },
-      "hold_for_release": true,
       "tower_list": 2
     }
   },

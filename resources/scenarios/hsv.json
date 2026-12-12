@@ -344,7 +344,6 @@
           "cifp_id": "R36"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "18": {
           "IGB,MEM,VUZ,GQO,RMG,JKSON,RQZ": {
@@ -422,7 +421,6 @@
           "cifp_id": "R20"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "2": {
           "IGB,MEM,VUZ,GQO,RMG,JKSON,RQZ": {
@@ -488,7 +486,6 @@
           "cifp_id": "R36"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "18": {
           "IGB,MEM,VUZ,GQO,RMG,JKSON,RQZ": {
@@ -554,7 +551,6 @@
           "cifp_id": "R31"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "13": {
           "IGB,MEM,VUZ,GQO,RMG,JKSON,RQZ": {
@@ -620,7 +616,6 @@
           "cifp_id": "R25"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "7": {
           "IGB,MEM,VUZ,GQO,RMG,JKSON,RQZ": {
@@ -692,7 +687,6 @@
           "cifp_id": "R36"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "18": {
           "IGB,MEM,VUZ,GQO,RMG,JKSON,RQZ": {
@@ -770,7 +764,6 @@
           "cifp_id": "R20"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "2": {
           "IGB,MEM,VUZ,GQO,RMG,JKSON,RQZ": {

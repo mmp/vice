@@ -1770,7 +1770,6 @@
           "full_name": "RNAV-A (Circling) Runway 16"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "16": {
           "PIE,LACEN,WILON,CAMJO,SRQ": {
@@ -1872,7 +1871,6 @@
           "cifp_id": "R36"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "4": {
           "CROWD,SRQ,LAL,PIE,WILON": {
@@ -2138,7 +2136,6 @@
           "cifp_id": "R5"
         }
       },
-      "hold_for_release": true,
       "departure_routes": {
         "1": {
           "LAL,OCF,WILON": {

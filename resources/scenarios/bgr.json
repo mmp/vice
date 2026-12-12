@@ -27,7 +27,6 @@
           }
         ]
       },
-      "hold_for_release": true,
       "departure_routes": {
         "22": {
           "SYR,BTV,CAM,ALB,BOS,LFV,ENE,BGR,PQI,MLT,HANAA,TOPPS,CEDAP": {

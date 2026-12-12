@@ -320,7 +320,6 @@
           "cifp_id": "R23"
         }
       },
-      "hold_for_release": true,
       "departure_controller": "1W",
       "exit_categories": {
         "CHAMS": "West",
@@ -385,7 +384,6 @@
           "cifp_id": "R27"
         }
       },
-      "hold_for_release": true,
       "departure_controller": "1E",
       "exit_categories": {
         "RAPZZ": "East",

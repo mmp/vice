@@ -1094,15 +1094,13 @@
         "12": {
           "ELY": {
             "waypoints": "",
-            "assigned_altitude": 41000,
-            "hold_for_release": true
+            "assigned_altitude": 41000
           }
         },
         "30": {
           "ELY": {
             "waypoints": "",
-            "assigned_altitude": 41000,
-            "hold_for_release": true
+            "assigned_altitude": 41000
           }
         }
       },
