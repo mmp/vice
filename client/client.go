@@ -273,6 +273,7 @@ func (c *ControlClient) Disconnect() {
 		c.lg.Errorf("Error signing off from sim: %v", err)
 	}
 	c.State.Tracks = nil
+	c.State.OnFrequency = nil
 	c.State.UnassociatedFlightPlans = nil
 	c.State.Controllers = nil
 }

@@ -119,7 +119,10 @@ type CommonState struct {
 // DerivedState collects state used on the client-side that is derived from Sim state that is not
 // shared with the client.
 type DerivedState struct {
-	Tracks                  map[av.ADSBCallsign]*Track
+	Tracks map[av.ADSBCallsign]*Track
+	// OnFrequency holds the aircraft whose pilots are on a controller's
+	// frequency, whether or not radar sees them.
+	OnFrequency             map[av.ADSBCallsign]*OnFrequencyAircraft
 	LastSTTCallsigns        map[TCW]av.ADSBCallsign
 	UnassociatedFlightPlans []*FlightPlan // Unassociated ones, including unsupported DBs
 	ReleaseDepartures       []ReleaseDeparture
@@ -199,15 +202,9 @@ func makeDerivedState(s *Sim) DerivedState {
 			continue
 		}
 
-		var approach string
-		if ac.Nav.Approach.Assigned != nil {
-			approach = ac.Nav.Approach.Assigned.FullName
-		}
-
 		rt := Track{
 			RadarTrack:                ac.GetRadarTrack(s.State.SimTime),
 			FlightPlan:                ac.FlightPlan,
-			ControllerFrequency:       ac.ControllerFrequency,
 			DepartureAirport:          ac.DepartureAirport,
 			DepartureAirportElevation: ac.DepartureAirportElevation(),
 			DepartureAirportLocation:  ac.DepartureAirportLocation(),
@@ -215,36 +212,15 @@ func makeDerivedState(s *Sim) DerivedState {
 			ArrivalAirportElevation:   ac.ArrivalAirportElevation(),
 			ArrivalAirportLocation:    ac.ArrivalAirportLocation(),
 			OnApproach:                ac.OnApproach(false), /* don't check altitude */
-			ClearedForApproach:        ac.Nav.Approach.Cleared,
-			Approach:                  approach,
-			Fixes:                     ac.GetSTTFixes(db.DB.IsARTCC(s.State.Facility)),
-			STARRunwayFixes:           ac.STARRunwayFixes(),
-			ReportingPoints:           ac.ReportingPointsAhead(),
 			RouteFixes:                ac.GetRouteFixes(),
-			ExpectedDirectFix:         ac.Nav.ExpectedDirectFix,
-			OnHeadingLeg:              ac.Nav.OnHeadingLeg(),
-			SID:                       ac.SID,
-			STAR:                      ac.STAR,
+			AssignedHeading:           ac.assignedHeading(),
 			MVAsApply:                 ac.MVAsApply(),
 			HoldForRelease:            ac.HoldForRelease,
 			MissingFlightPlan:         ac.MissingFlightPlan,
 			ATPAVolume:                ac.ATPAVolume(),
 			IsTentative:               s.State.SimTime.Sub(ac.FirstSeen) < 5*time.Second,
-			RequestedFlightFollowing:  ac.RequestedFlightFollowing,
 			VirtuallyControlled: ac.FlightPlan != nil &&
 				s.isVirtualController(ac.FlightPlan.TrackingController),
-		}
-
-		if perf, ok := db.DB.AircraftPerformance[ac.AircraftType]; ok {
-			rt.CWTCategory = perf.Category.CWT
-		}
-
-		// Assigned heading/speed from nav, for STT intent inference.
-		if ac.Nav.Heading.Assigned != nil {
-			rt.AssignedHeading = int(*ac.Nav.Heading.Assigned)
-		}
-		if sr := ac.Nav.Speed.Assigned; sr != nil {
-			rt.AssignedSpeed = sr.Speed()
 		}
 
 		for _, wp := range ac.Nav.Waypoints {
@@ -252,6 +228,13 @@ func makeDerivedState(s *Sim) DerivedState {
 		}
 
 		ds.Tracks[callsign] = &rt
+	}
+
+	ds.OnFrequency = make(map[av.ADSBCallsign]*OnFrequencyAircraft)
+	for callsign, ac := range util.SortedMap(s.Aircraft) {
+		if ac.ControllerFrequency != "" {
+			ds.OnFrequency[callsign] = s.makeOnFrequencyAircraft(ac)
+		}
 	}
 
 	// Make up fake tracks for unsupported datablocks
@@ -550,11 +533,12 @@ func (ss *CommonState) PrimaryPositionForTCW(tcw TCW) ControlPosition {
 	return ControlPosition(tcw)
 }
 
+// Track is what the radar sees of an aircraft and the flight plan
+// associated with it, with what the scopes need of where it is going.
 type Track struct {
 	av.RadarTrack
 
-	FlightPlan          *FlightPlan
-	ControllerFrequency ControlPosition
+	FlightPlan *FlightPlan
 
 	// Sort of hacky to carry these along here but it's convenient...
 	DepartureAirport          av.ICAOAirportCode
@@ -564,27 +548,45 @@ type Track struct {
 	ArrivalAirportElevation   float32
 	ArrivalAirportLocation    math.Point2LL
 	OnApproach                bool
-	ClearedForApproach        bool
-	Approach                  string                   // Full name of assigned approach, if any
-	Fixes                     []string                 // Relevant fix names for STT
-	ReportingPoints           []av.ReportingPoint      // Expected charted visual's reporting points that aren't behind the aircraft, for STT
-	RouteFixes                []string                 // Ordered route waypoint fix names (no truncation)
-	STARRunwayFixes           map[av.RunwayID][]string // Runway -> the named fixes of the STAR's transition to it, for STT
-	ExpectedDirectFix         string                   // Fix the controller said to "expect direct", if any
-	AssignedHeading           int                      // Controller-assigned heading from nav (0 if none)
-	OnHeadingLeg              bool                     // Flying a heading leg of a procedure, like a SID's after the climb off the runway
-	AssignedSpeed             av.Airspeed              // Controller-assigned speed from nav (zero if none), for STT
-	SID                       string
-	STAR                      string
+	RouteFixes                []string // Ordered route waypoint fix names (no truncation)
+	AssignedHeading           int      // Controller-assigned heading from nav (0 if none)
 	ATPAVolume                *av.ATPAVolume
 	MVAsApply                 bool
 	HoldForRelease            bool
 	MissingFlightPlan         bool
 	Route                     []math.Point2LL
-	IsTentative               bool   // first 5 seconds after first contact
-	CWTCategory               string // True CWT from aircraft performance DB, not from NAS flight plan
-	RequestedFlightFollowing  bool   // VFR aircraft that has requested flight following
-	VirtuallyControlled       bool   // tracked by a virtual controller rather than a human one
+	IsTentative               bool // first 5 seconds after first contact
+	VirtuallyControlled       bool // tracked by a virtual controller rather than a human one
+}
+
+// OnFrequencyAircraft is an aircraft whose pilot is on a controller's
+// frequency: what the controller can say to the pilot depends on it. It
+// is the aircraft itself, not what radar sees of it.
+type OnFrequencyAircraft struct {
+	ADSBCallsign        av.ADSBCallsign
+	ControllerFrequency ControlPosition
+
+	Position    math.Point2LL
+	Altitude    float32
+	Heading     math.MagneticHeading
+	Groundspeed float32
+
+	DepartureAirport         av.ICAOAirportCode
+	ArrivalAirport           av.ICAOAirportCode
+	ClearedForApproach       bool
+	Approach                 string                   // Full name of assigned approach, if any
+	Fixes                    []string                 // The fixes the controller may name to the pilot
+	ReportingPoints          []av.ReportingPoint      // Expected charted visual's reporting points that aren't behind the aircraft
+	RouteFixes               []string                 // Ordered route waypoint fix names (no truncation)
+	STARRunwayFixes          map[av.RunwayID][]string // Runway -> the named fixes of the STAR's transition to it
+	ExpectedDirectFix        string                   // Fix the controller said to "expect direct", if any
+	AssignedHeading          int                      // Controller-assigned heading from nav (0 if none)
+	OnHeadingLeg             bool                     // Flying a heading leg of a procedure, like a SID's after the climb off the runway
+	AssignedSpeed            av.Airspeed              // Controller-assigned speed from nav (zero if none)
+	SID                      string
+	STAR                     string
+	CWTCategory              string // True CWT from aircraft performance DB, not from NAS flight plan
+	RequestedFlightFollowing bool   // VFR aircraft that has requested flight following
 }
 
 func (t *Track) IsAssociated() bool {
@@ -692,4 +694,38 @@ func (s *Sim) UpdateATISGIText(_ TCW, line int, auxiliary bool, atis *string, te
 
 	s.publish()
 	return nil
+}
+
+func (s *Sim) makeOnFrequencyAircraft(ac *Aircraft) *OnFrequencyAircraft {
+	oa := &OnFrequencyAircraft{
+		ADSBCallsign:             ac.ADSBCallsign,
+		ControllerFrequency:      ac.ControllerFrequency,
+		Position:                 ac.Position(),
+		Altitude:                 ac.Altitude(),
+		Heading:                  ac.Heading(),
+		Groundspeed:              ac.GS(),
+		DepartureAirport:         ac.DepartureAirport,
+		ArrivalAirport:           ac.ArrivalAirport,
+		ClearedForApproach:       ac.Nav.Approach.Cleared,
+		Fixes:                    ac.GetSTTFixes(db.DB.IsARTCC(s.State.Facility)),
+		ReportingPoints:          ac.ReportingPointsAhead(),
+		RouteFixes:               ac.GetRouteFixes(),
+		STARRunwayFixes:          ac.STARRunwayFixes(),
+		ExpectedDirectFix:        ac.Nav.ExpectedDirectFix,
+		AssignedHeading:          ac.assignedHeading(),
+		OnHeadingLeg:             ac.Nav.OnHeadingLeg(),
+		SID:                      ac.SID,
+		STAR:                     ac.STAR,
+		RequestedFlightFollowing: ac.RequestedFlightFollowing,
+	}
+	if appr := ac.Nav.Approach.Assigned; appr != nil {
+		oa.Approach = appr.FullName
+	}
+	if sr := ac.Nav.Speed.Assigned; sr != nil {
+		oa.AssignedSpeed = sr.Speed()
+	}
+	if perf, ok := db.DB.AircraftPerformance[ac.AircraftType]; ok {
+		oa.CWTCategory = perf.Category.CWT
+	}
+	return oa
 }

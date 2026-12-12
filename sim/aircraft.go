@@ -1124,6 +1124,15 @@ func (ac *Aircraft) Check(lg *log.Logger) {
 	ac.Nav.Check(lg)
 }
 
+// assignedHeading returns the heading the controller assigned, or 0 if
+// there is none.
+func (ac *Aircraft) assignedHeading() int {
+	if h := ac.Nav.Heading.Assigned; h != nil {
+		return int(*h)
+	}
+	return 0
+}
+
 func (ac *Aircraft) Position() math.Point2LL {
 	return ac.Nav.FlightState.Position
 }

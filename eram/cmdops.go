@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
@@ -736,23 +737,25 @@ func handleTargetGen(ep *Scope, ctx *scope.Context, cmd string) (CommandStatus, 
 		cmds = cmd
 	}
 
-	matching := ctx.TracksFromACIDSuffix(suffix)
+	matching := ctx.CallsignsFromACIDSuffix(suffix)
 	if len(matching) > 1 {
 		return CommandStatus{}, ErrAmbiguousACID
 	}
 
-	var trk *sim.Track
+	var callsign av.ADSBCallsign
 	if len(matching) == 1 {
-		trk = matching[0]
-	} else if len(matching) == 0 && ep.tgtGenDefaultCallsign(ctx) != "" {
+		callsign = matching[0]
+	} else if last := ep.tgtGenDefaultCallsign(ctx); last != "" {
 		// If a valid callsign wasn't given, try the last callsign used.
-		trk, _ = ctx.GetTrackByCallsign(ep.tgtGenDefaultCallsign(ctx))
+		if ctx.HasAircraft(last) {
+			callsign = last
+		}
 		// But now we're going to run all of the given input as commands.
 		cmds = cmd
 	}
 
-	if trk != nil {
-		ep.runAircraftCommands(ctx, trk.ADSBCallsign, cmds)
+	if callsign != "" {
+		ep.runAircraftCommands(ctx, callsign, cmds)
 		return CommandStatus{}, nil
 	}
 

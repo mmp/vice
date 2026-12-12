@@ -308,8 +308,8 @@ func replayTrace(tr *navtrace.Trace, beforeCommand func(n *nav.Nav, c *navtrace.
 }
 
 // navAircraft returns what the decoder's context holds about the aircraft
-// that the fix prior uses, as sim.Track and stt.BuildAircraftContext make
-// it from the Nav.
+// that the fix prior uses, as sim.OnFrequencyAircraft and
+// stt.BuildAircraftContext make it from the Nav.
 func navAircraft(n *nav.Nav, h navtrace.Header) stt.Aircraft {
 	ac := stt.Aircraft{Callsign: h.Callsign, State: h.Flight, Position: n.FlightState.Position, HeadingLeg: n.OnHeadingLeg()}
 	if h.Flight == "arrival" && n.Approach.Cleared {

@@ -19,9 +19,9 @@ import (
 func TestBuildAircraftContextReportingPoints(t *testing.T) {
 	state := &sim.UserState{}
 	state.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{"TEST": {PrimaryTCP: "TEST"}}
-	state.Tracks = map[av.ADSBCallsign]*sim.Track{
+	state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{
 		"AAL123": {
-			RadarTrack:          av.RadarTrack{ADSBCallsign: "AAL123"},
+			ADSBCallsign:        "AAL123",
 			ControllerFrequency: "TEST",
 			ReportingPoints: []av.ReportingPoint{
 				{Id: "BRIDGE", Names: []string{"Dumbarton bridge", "bridge"}},

@@ -104,50 +104,56 @@ func (t *Transcriber) BuildAircraftContext(
 	acCtx := make(map[string]Aircraft)
 	lastAddressedCallsign := string(state.LastSTTCallsigns[userTCW])
 
-	for _, trk := range state.Tracks {
-		// Check if the aircraft is on the user's frequency
-		if !state.TCWControlsPosition(userTCW, trk.ControllerFrequency) {
+	for _, ac := range state.OnFrequency {
+		if !state.TCWControlsPosition(userTCW, ac.ControllerFrequency) {
 			continue
 		}
+		// The flight plan is that of the aircraft's track, if radar sees it
+		// and the track is associated.
+		var fp *sim.FlightPlan
+		if trk, ok := state.Tracks[ac.ADSBCallsign]; ok {
+			fp = trk.FlightPlan
+		}
+		flying := func(ty av.TypeOfFlight) bool { return fp != nil && fp.TypeOfFlight == ty }
 
 		sttAc := Aircraft{
-			Callsign:            string(trk.ADSBCallsign),
-			LastAddressed:       lastAddressedCallsign == string(trk.ADSBCallsign),
-			Altitude:            int(trk.TrueAltitude),
-			Heading:             int(trk.Heading),
-			Speed:               int(trk.Groundspeed),
-			AssignedHeading:     trk.AssignedHeading,
-			AssignedSpeed:       trk.AssignedSpeed,
-			ControllerFrequency: string(trk.ControllerFrequency),
-			Route:               trk.RouteFixes,
-			ExpectedDirectFix:   trk.ExpectedDirectFix,
-			Position:            trk.Location,
-			HeadingLeg:          trk.OnHeadingLeg,
+			Callsign:            string(ac.ADSBCallsign),
+			LastAddressed:       lastAddressedCallsign == string(ac.ADSBCallsign),
+			Altitude:            int(ac.Altitude),
+			Heading:             int(ac.Heading),
+			Speed:               int(ac.Groundspeed),
+			AssignedHeading:     ac.AssignedHeading,
+			AssignedSpeed:       ac.AssignedSpeed,
+			ControllerFrequency: string(ac.ControllerFrequency),
+			Route:               ac.RouteFixes,
+			ExpectedDirectFix:   ac.ExpectedDirectFix,
+			Position:            ac.Position,
+			HeadingLeg:          ac.OnHeadingLeg,
 		}
-		for _, fix := range trk.RouteFixes {
+		for _, fix := range ac.RouteFixes {
 			if p, ok := state.Locate(fix); ok {
 				sttAc.RouteWaypoints = append(sttAc.RouteWaypoints, Waypoint{Fix: fix, Location: p})
 			}
 		}
-		if trk.DepartureAirport != trk.ArrivalAirport {
-			sttAc.DepartureAirport = string(trk.DepartureAirport)
+		if ac.DepartureAirport != ac.ArrivalAirport {
+			sttAc.DepartureAirport = string(ac.DepartureAirport)
 		}
 
 		// Add tracking controller, aircraft type, and assigned altitude from
 		// the flight plan.
-		if trk.FlightPlan != nil {
-			sttAc.TrackingController = string(trk.FlightPlan.TrackingController)
-			sttAc.TrackedByUser = state.TCWControlsPosition(userTCW, trk.FlightPlan.TrackingController)
-			sttAc.AircraftType = trk.FlightPlan.AircraftType
-			sttAc.AssignedAltitude = trk.FlightPlan.AssignedAltitude
-			sttAc.VFR = trk.FlightPlan.Rules == av.FlightRulesVFR
+		if fp != nil {
+			sttAc.TrackingController = string(fp.TrackingController)
+			sttAc.TrackedByUser = state.TCWControlsPosition(userTCW, fp.TrackingController)
+			sttAc.AircraftType = fp.AircraftType
+			sttAc.AssignedAltitude = fp.AssignedAltitude
+			sttAc.VFR = fp.Rules == av.FlightRulesVFR
 		}
 
-		sttAc.Fixes = spokenFixes(trk.Fixes)
+		sttAc.Fixes = spokenFixes(ac.Fixes)
 
-		if len(trk.ReportingPoints) > 0 {
+		if len(ac.ReportingPoints) > 0 {
 			sttAc.ReportingPoints = make(map[string]string)
-			for _, rp := range trk.ReportingPoints {
+			for _, rp := range ac.ReportingPoints {
 				for _, name := range rp.Names {
 					sttAc.ReportingPoints[strings.ToLower(name)] = rp.Id
 				}
@@ -155,35 +161,35 @@ func (t *Transcriber) BuildAircraftContext(
 		}
 
 		// Determine state and set SID/STAR
-		if trk.IsDeparture() {
+		if flying(av.FlightTypeDeparture) {
 			sttAc.State = "departure"
-			sttAc.SID = trk.SID
-			sttAc.STAR = trk.STAR // Local departures may have a STAR
-		} else if trk.IsArrival() {
-			if trk.ClearedForApproach {
+			sttAc.SID = ac.SID
+			sttAc.STAR = ac.STAR // Local departures may have a STAR
+		} else if flying(av.FlightTypeArrival) {
+			if ac.ClearedForApproach {
 				sttAc.State = "cleared approach"
 			} else {
 				sttAc.State = "arrival"
 			}
-			sttAc.STAR = trk.STAR
-		} else if trk.IsOverflight() {
+			sttAc.STAR = ac.STAR
+		} else if flying(av.FlightTypeOverflight) {
 			sttAc.State = "overflight"
-		} else if trk.RequestedFlightFollowing {
+		} else if ac.RequestedFlightFollowing {
 			sttAc.State = "vfr flight following"
 		}
 
 		// Build candidate approaches for arrivals and local departures
 		// (departures arriving at a TRACON airport need approach commands too)
-		_, arrivingLocally := state.ArrivalAirports[trk.ArrivalAirport]
-		if trk.ArrivalAirport != "" && (trk.IsArrival() || arrivingLocally) {
+		_, arrivingLocally := state.ArrivalAirports[ac.ArrivalAirport]
+		if ac.ArrivalAirport != "" && (flying(av.FlightTypeArrival) || arrivingLocally) {
 			sttAc.CandidateApproaches = make(map[string]string)
 			sttAc.CandidateVisualApproaches = make(map[string]string)
 			sttAc.ApproachFixes = make(map[string]map[string]string)
-			if trk.Approach != "" {
-				sttAc.AssignedApproach = trk.Approach
-				if ap, ok := state.Airports[trk.ArrivalAirport]; ok {
+			if ac.Approach != "" {
+				sttAc.AssignedApproach = ac.Approach
+				if ap, ok := state.Airports[ac.ArrivalAirport]; ok {
 					for _, appr := range ap.Approaches {
-						if appr.FullName == trk.Approach {
+						if appr.FullName == ac.Approach {
 							sttAc.ApproachWaypoints = ApproachWaypoints(appr)
 							break
 						}
@@ -191,8 +197,8 @@ func (t *Transcriber) BuildAircraftContext(
 				}
 			}
 			// Add active approaches for the arrival airport
-			if ap, ok := state.Airports[trk.ArrivalAirport]; ok {
-				for _, rwy := range state.ActiveArrivalRunways(trk.ArrivalAirport) {
+			if ap, ok := state.Airports[ac.ArrivalAirport]; ok {
+				for _, rwy := range state.ActiveArrivalRunways(ac.ArrivalAirport) {
 					for _, phrase := range visualApproachTelephonyVariants(string(rwy)) {
 						sttAc.CandidateVisualApproaches[phrase] = string(rwy)
 					}
@@ -211,7 +217,7 @@ func (t *Transcriber) BuildAircraftContext(
 									}
 								}
 							}
-							for _, fix := range trk.STARRunwayFixes[appr.Runway] {
+							for _, fix := range ac.STARRunwayFixes[appr.Runway] {
 								if namedByControllers(fix) {
 									approachFixes[speech.GetFixTelephony(fix)] = fix
 								}
@@ -221,7 +227,7 @@ func (t *Transcriber) BuildAircraftContext(
 							}
 						}
 					}
-					for _, r := range av.IntersectingRunways(db.Lookups{}, trk.ArrivalAirport, rwy, state.NmPerLongitude, 0.5) {
+					for _, r := range av.IntersectingRunways(db.Lookups{}, ac.ArrivalAirport, rwy, state.NmPerLongitude, 0.5) {
 						sttAc.LAHSORunways = append(sttAc.LAHSORunways, string(r))
 					}
 				}
@@ -231,14 +237,14 @@ func (t *Transcriber) BuildAircraftContext(
 		// Key by telephony (spoken callsign). Use the true CWT category
 		// from the aircraft performance DB rather than the NAS flight plan,
 		// since the user may have changed the flight plan's aircraft type.
-		telephony := speech.GetCallsignSpoken(string(trk.ADSBCallsign), trk.CWTCategory)
+		telephony := speech.GetCallsignSpoken(string(ac.ADSBCallsign), ac.CWTCategory)
 
 		// Default addressing form is full callsign
 		sttAc.AddressingForm = sim.AddressingFormFull
 		acCtx[telephony] = sttAc
 
 		// For GA callsigns (N-prefix), also add type-based addressing variants
-		if addresses := typeAddresses(string(trk.ADSBCallsign), sttAc.AircraftType); len(addresses) > 0 {
+		if addresses := typeAddresses(string(ac.ADSBCallsign), sttAc.AircraftType); len(addresses) > 0 {
 			// Create a copy with TypeTrailing3 addressing form.
 			// Bake /T into the callsign so downstream code gets it automatically.
 			typeAc := sttAc

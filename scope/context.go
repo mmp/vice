@@ -5,7 +5,6 @@
 package scope
 
 import (
-	"maps"
 	"slices"
 	"strings"
 
@@ -238,29 +237,46 @@ func (ctx *Context) OutboundPointOuts(fp *sim.FlightPlan) []sim.PointOut {
 	})
 }
 
-// Returns all aircraft that match the given suffix. If instructor, returns
-// all matching aircraft; otherwise only ones under the current
-// controller's control are considered for matching.
-func (ctx *Context) TracksFromACIDSuffix(suffix string) []*sim.Track {
-	match := func(trk *sim.Track) bool {
+// CallsignsFromACIDSuffix returns the callsigns of the aircraft that the
+// given suffix may name, sorted. An instructor may name any of them.
+// Otherwise these are the ones whose pilots are on the user's frequency, the
+// unassociated tracks, and the departures held for release whose flight
+// plans the user owns and whose pilots are on no frequency yet.
+func (ctx *Context) CallsignsFromACIDSuffix(suffix string) []av.ADSBCallsign {
+	state := &ctx.Client.State
+	onUserFrequency := func(callsign av.ADSBCallsign) bool {
+		ac, ok := state.OnFrequency[callsign]
+		return ctx.TCWIsPrivileged(ctx.UserTCW) || ok && ctx.UserControlsPosition(ac.ControllerFrequency)
+	}
+
+	var callsigns []av.ADSBCallsign
+	for callsign, trk := range state.Tracks {
 		if trk.IsUnassociated() {
-			return strings.HasSuffix(string(trk.ADSBCallsign), suffix)
-		} else {
-			fp := trk.FlightPlan
-			if !strings.HasSuffix(string(fp.ACID), suffix) {
-				return false
+			if strings.HasSuffix(string(callsign), suffix) {
+				callsigns = append(callsigns, callsign)
 			}
-
-			if ctx.UserControlsPosition(trk.ControllerFrequency) || ctx.TCWIsPrivileged(ctx.UserTCW) {
-				return true
+		} else if strings.HasSuffix(string(trk.FlightPlan.ACID), suffix) {
+			_, onFrequency := state.OnFrequency[callsign]
+			if onUserFrequency(callsign) || ctx.UserOwnsFlightPlan(trk.FlightPlan) && !onFrequency {
+				callsigns = append(callsigns, callsign)
 			}
-
-			// Hold for release aircraft still in the list
-			if ctx.UserOwnsFlightPlan(trk.FlightPlan) && trk.ControllerFrequency == "" {
-				return true
-			}
-			return false
 		}
 	}
-	return slices.Collect(util.FilterSeq(maps.Values(ctx.Client.State.Tracks), match))
+	// Pilots whom radar doesn't see may be on the frequency, too.
+	for callsign := range state.OnFrequency {
+		if _, ok := state.Tracks[callsign]; !ok && strings.HasSuffix(string(callsign), suffix) &&
+			onUserFrequency(callsign) {
+			callsigns = append(callsigns, callsign)
+		}
+	}
+	slices.Sort(callsigns)
+	return callsigns
+}
+
+// HasAircraft reports whether there is an aircraft with the given callsign:
+// one that radar sees, or one whose pilot is on a controller's frequency.
+func (ctx *Context) HasAircraft(callsign av.ADSBCallsign) bool {
+	_, tracked := ctx.Client.State.Tracks[callsign]
+	_, onFrequency := ctx.Client.State.OnFrequency[callsign]
+	return tracked || onFrequency
 }

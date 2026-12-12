@@ -148,10 +148,12 @@ func TestBuildAircraftContextLastAddressed(t *testing.T) {
 		state.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{"TEST": {PrimaryTCP: "TEST"}}
 		state.Tracks = map[av.ADSBCallsign]*sim.Track{
 			"N123AB": {
-				RadarTrack:          av.RadarTrack{ADSBCallsign: "N123AB"},
-				ControllerFrequency: "TEST",
-				FlightPlan:          &sim.FlightPlan{AircraftType: "C172"},
+				RadarTrack: av.RadarTrack{ADSBCallsign: "N123AB"},
+				FlightPlan: &sim.FlightPlan{AircraftType: "C172"},
 			},
+		}
+		state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{
+			"N123AB": {ADSBCallsign: "N123AB", ControllerFrequency: "TEST"},
 		}
 		state.LastSTTCallsigns = map[sim.TCW]av.ADSBCallsign{"TEST": last}
 		return state

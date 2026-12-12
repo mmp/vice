@@ -166,15 +166,16 @@ func (fc *FuzzController) ExecuteRandomCommand(ctx *scope.Context) {
 	}
 
 	// Filter to tracks the user actually controls for target-gen commands.
-	// TracksFromACIDSuffix requires the user to control the ControllerFrequency position,
-	// so we must filter the same way to ensure commands will actually execute.
+	// CallsignsFromACIDSuffix requires the user to control the position whose
+	// frequency the pilot is on, so we must filter the same way to ensure
+	// commands will actually execute.
 	var controlledTracks []sim.Track
 	var seenControllers = make(map[string]bool)
 	for _, trk := range fc.sp.visibleTracks {
-		if trk.ControllerFrequency != "" {
-			seenControllers[string(trk.ControllerFrequency)] = true
+		if ac, ok := ctx.Client.State.OnFrequency[trk.ADSBCallsign]; ok {
+			seenControllers[string(ac.ControllerFrequency)] = true
 			// Only include tracks where user controls the position
-			if ctx.UserControlsPosition(trk.ControllerFrequency) || ctx.TCWIsPrivileged(ctx.UserTCW) {
+			if ctx.UserControlsPosition(ac.ControllerFrequency) || ctx.TCWIsPrivileged(ctx.UserTCW) {
 				controlledTracks = append(controlledTracks, trk)
 			}
 		}

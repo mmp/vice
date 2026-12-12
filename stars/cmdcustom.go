@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"strings"
 
+	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
@@ -172,21 +173,23 @@ func targetGenAircraftCommand(sp *Scope, ctx *scope.Context, input string) (Comm
 		return CommandStatus{Clear: ClearNone}, nil
 	}
 
-	matching := ctx.TracksFromACIDSuffix(suffix)
+	matching := ctx.CallsignsFromACIDSuffix(suffix)
 
-	var trk *sim.Track
+	var callsign av.ADSBCallsign
 	multiple := len(matching) > 1
 	if len(matching) > 0 {
-		trk = matching[0]
-	} else if sp.tgtGenDefaultCallsign(ctx) != "" {
+		callsign = matching[0]
+	} else if last := sp.tgtGenDefaultCallsign(ctx); last != "" {
 		// If a valid callsign wasn't given, try the last callsign used.
-		trk, _ = ctx.GetTrackByCallsign(sp.tgtGenDefaultCallsign(ctx))
+		if ctx.HasAircraft(last) {
+			callsign = last
+		}
 		// But now we're going to run all of the given input as commands.
 		cmds = input
 	}
 
-	if trk != nil {
-		sp.runAircraftCommands(ctx, trk.ADSBCallsign, cmds, multiple, false)
+	if callsign != "" {
+		sp.runAircraftCommands(ctx, callsign, cmds, multiple, false)
 	} else {
 		return CommandStatus{}, ErrIllegalACID
 	}

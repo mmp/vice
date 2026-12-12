@@ -123,7 +123,7 @@ import (
 // 111: added ReportSTTBenchmark
 // 112: added Arrival.HoldingFix and HeldArrival.HandoffTo; moved HeldArrival Group and Index to Aircraft
 // 114: added Track.OnHeadingLeg
-// 115: added Track.STARRunwayFixes; LaunchFlight.VFRRouteAirport and VFRRouteIndex
+// 115: added Track.STARRunwayFixes; LaunchFlight.VFRRouteAirport and VFRRouteIndex; DerivedState.OnFrequency
 const ViceSerializeVersion = 115
 
 const ViceServerAddress = "vice.pharr.org"
