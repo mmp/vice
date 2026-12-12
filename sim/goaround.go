@@ -61,8 +61,8 @@ func (s *Sim) startGoAround(ac *Aircraft, proc *GoAroundProcedure, altitude floa
 	runway := approach.Runway
 
 	ac.WentAround = true
-	ac.GotContactTower = false
-	ac.AskedAboutTowerSwitch = false
+	ac.SentToAirportFrequency = false
+	ac.AskedForAirportFrequency = false
 	ac.SpacingGoAroundDeclined = false
 	ac.GoAroundOnRunwayHeading = proc.IsRunwayHeading
 
@@ -197,7 +197,7 @@ func (s *Sim) checkFinalApproachSpacing() {
 	for ac := range util.SortedMapValues(s.Aircraft) {
 		// Only tower sends aircraft around; don't include ones that have already been sent around
 		// since presumably we'll have vertical separation soon if not already.
-		if ac.Nav.Approach.Assigned != nil && ac.GotContactTower && !ac.SentAroundForSpacing {
+		if ac.Nav.Approach.Assigned != nil && ac.SentToAirportFrequency && !ac.SentAroundForSpacing {
 			key := string(ac.ArrivalAirport) + "/" + string(ac.Nav.Approach.Assigned.Runway)
 			aircraftByRunway[key] = append(aircraftByRunway[key], ac)
 		}

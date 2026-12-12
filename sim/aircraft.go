@@ -85,19 +85,15 @@ type Aircraft struct {
 	// Arrival-related state
 	// ArrivalFlow and ArrivalIndex give the scenario arrival the aircraft
 	// flies: State.InboundFlows[ArrivalFlow].Arrivals[ArrivalIndex].
-	ArrivalFlow           string
-	ArrivalIndex          int
-	STAR                  string
-	STARRunwayWaypoints   map[av.RunwayID]av.WaypointArray
-	GotContactTower       bool
-	AskedAboutTowerSwitch bool
-	// ConditionalContact is a frequency change the controller told the
-	// pilot to make at a fix or an altitude, if any.
-	ConditionalContact *ConditionalContact
-	// CallOwnerAtHandoff is set when a local controller takes control of
-	// the track from an external facility before its handoff point. The
-	// pilot then calls the track's owner when the aircraft reaches that point.
-	CallOwnerAtHandoff bool
+	ArrivalFlow         string
+	ArrivalIndex        int
+	STAR                string
+	STARRunwayWaypoints map[av.RunwayID]av.WaypointArray
+
+	SentToAirportFrequency   bool
+	AskedForAirportFrequency bool
+	ConditionalContact       *ConditionalContact // contact instruction at an upcoming fix or altitude
+	CallOwnerAtHandoff       bool                // whether comms change initiates immediately at /ho in a route
 
 	FlightPlan *FlightPlan
 
@@ -938,13 +934,13 @@ func (ac *Aircraft) ProceedOnCourse() speech.CommandIntent {
 }
 
 func (ac *Aircraft) ContactTower(lg *log.Logger, freq av.Frequency) (speech.CommandIntent, bool) {
-	if ac.GotContactTower {
+	if ac.SentToAirportFrequency {
 		// No response; they're not on our frequency any more.
 		return nil, false
 	} else if unable := ac.towerContactRefusal(); unable != nil {
 		return unable, false
 	}
-	ac.GotContactTower = true
+	ac.SentToAirportFrequency = true
 	return speech.ContactTowerIntent{Frequency: freq}, true
 }
 

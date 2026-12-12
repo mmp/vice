@@ -129,7 +129,7 @@ const (
 	PendingTransmissionRequestVisual                                                   // Spontaneous "field in sight, requesting visual"
 	PendingTransmissionRequestVectors                                                  // Pilot requesting vectors (overshot localizer)
 	PendingTransmissionRequestAltitude                                                 // Pilot requesting altitude after being vectored off STAR
-	PendingTransmissionRequestTowerSwitch                                              // Pilot is close in on the approach without being sent to tower
+	PendingTransmissionRequestAirportFrequency                                         // Pilot is close in on the approach without being sent to the airport's frequency
 	PendingTransmissionReportingPointInSight                                           // Delayed reporting point "in sight" after "looking"
 	PendingTransmissionSpontaneousReportingPointInSight                                // Unprompted reporting point "in sight"
 	PendingTransmissionEstablished                                                     // "Established" on the approach, as the controller asked
@@ -256,10 +256,10 @@ func (s *Sim) contactApplies(pc PendingContact) bool {
 		return ac.Nav.Altitude.Assigned == nil && ac.Nav.Altitude.AfterSpeed == nil &&
 			!ac.Nav.Approach.EffectivelyCleared()
 
-	case PendingTransmissionRequestTowerSwitch:
+	case PendingTransmissionRequestAirportFrequency:
 		// Moot once the aircraft is no longer flying the approach (went
-		// around, clearance cancelled, vectored off). Being sent to tower
-		// takes it off the frequency.
+		// around, clearance cancelled, vectored off). Being sent to the
+		// airport's frequency takes it off this one.
 		return ac.Nav.Approach.Cleared
 
 	case PendingTransmissionReportingPointInSight:
@@ -923,7 +923,7 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 		rt = speech.MakeContactTransmission("[what altitude should we maintain|what altitude do you want us at]")
 		rt.Type = speech.RadioTransmissionUnexpected
 
-	case PendingTransmissionRequestTowerSwitch:
+	case PendingTransmissionRequestAirportFrequency:
 		rt = speech.MakeContactTransmission("[should we switch to tower|do you want us with tower|should we contact tower]")
 		rt.Type = speech.RadioTransmissionUnexpected
 

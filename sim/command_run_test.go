@@ -56,8 +56,8 @@ func TestRunControlCommandsStaysOnFrequency(t *testing.T) {
 			if !strings.Contains(res.ReadbackSpokenText, tc.wantReadback) {
 				t.Errorf("%s: readback %q does not contain %q", tc.commands, res.ReadbackSpokenText, tc.wantReadback)
 			}
-			if ac.GotContactTower != tc.wantTower {
-				t.Errorf("%s: contacted tower = %v, want %v", tc.commands, ac.GotContactTower, tc.wantTower)
+			if ac.SentToAirportFrequency != tc.wantTower {
+				t.Errorf("%s: contacted tower = %v, want %v", tc.commands, ac.SentToAirportFrequency, tc.wantTower)
 			}
 			if !tc.wantTower && ac.ControllerFrequency != freq {
 				t.Errorf("%s: frequency = %q, want %q", tc.commands, ac.ControllerFrequency, freq)

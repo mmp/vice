@@ -166,8 +166,8 @@ func TestFrequencyChangeAfterApproachClearance(t *testing.T) {
 			if _, err := s.runOneControlCommand(E2ETCW(), ac.ADSBCallsign, "FC", 0); err != nil {
 				t.Fatal(err)
 			}
-			if ac.GotContactTower != tc.wantTower {
-				t.Errorf("contacted tower = %v, want %v", ac.GotContactTower, tc.wantTower)
+			if ac.SentToAirportFrequency != tc.wantTower {
+				t.Errorf("contacted tower = %v, want %v", ac.SentToAirportFrequency, tc.wantTower)
 			}
 			toOwner := slices.ContainsFunc(s.FutureFrequencyChanges,
 				func(fc FutureFrequencyChange) bool { return fc.ADSBCallsign == ac.ADSBCallsign && fc.TCP == "2B" })

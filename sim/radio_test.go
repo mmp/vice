@@ -243,7 +243,7 @@ func TestContactGoesStale(t *testing.T) {
 		{"altitude after speed", PendingTransmissionRequestAltitude, nil,
 			func(s *Sim, ac *Aircraft) { ac.Nav.Altitude.AfterSpeed = &nav.AltitudeAfterSpeed{Altitude: 3000} }},
 		{"altitude request cleared", PendingTransmissionRequestAltitude, nil, clear},
-		{"tower switch no longer cleared", PendingTransmissionRequestTowerSwitch, cleared,
+		{"airport frequency no longer cleared", PendingTransmissionRequestAirportFrequency, cleared,
 			func(s *Sim, ac *Aircraft) { ac.Nav.Approach.Cleared = false }},
 		{"reporting point cleared", PendingTransmissionSpontaneousReportingPointInSight, sighted, clear},
 		{"VFR request landing", PendingTransmissionFlightFollowingReq, airborne, landing},
@@ -622,7 +622,7 @@ func TestPublishingPilotTransmissionsLeavesSimRandAlone(t *testing.T) {
 		PendingTransmissionRequestApproachClearance: func(ac *Aircraft) {
 			ac.Nav.Approach.InterceptState = nav.OnApproachCourse
 		},
-		PendingTransmissionRequestTowerSwitch:               func(ac *Aircraft) { ac.Nav.Approach.Cleared = true },
+		PendingTransmissionRequestAirportFrequency:          func(ac *Aircraft) { ac.Nav.Approach.Cleared = true },
 		PendingTransmissionReportingPointInSight:            sighted,
 		PendingTransmissionSpontaneousReportingPointInSight: sighted,
 		PendingTransmissionEstablished: func(ac *Aircraft) {

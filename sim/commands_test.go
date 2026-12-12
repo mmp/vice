@@ -139,12 +139,12 @@ func TestContactAtFix(t *testing.T) {
 	frequency := ac.ControllerFrequency
 
 	s.contactAtPassedFix(ac, "CAMRN")
-	if ac.GotContactTower || ac.ControllerFrequency != frequency {
+	if ac.SentToAirportFrequency || ac.ControllerFrequency != frequency {
 		t.Fatal("changed frequency at CAMRN")
 	}
 	s.contactAtPassedFix(ac, "ROSLY")
-	if !ac.GotContactTower || ac.ControllerFrequency != "_TOWER" || ac.ConditionalContact != nil {
-		t.Errorf("at ROSLY: contacted tower %v, frequency %s, pending %+v", ac.GotContactTower, ac.ControllerFrequency, ac.ConditionalContact)
+	if !ac.SentToAirportFrequency || ac.ControllerFrequency != "_TOWER" || ac.ConditionalContact != nil {
+		t.Errorf("at ROSLY: contacted tower %v, frequency %s, pending %+v", ac.SentToAirportFrequency, ac.ControllerFrequency, ac.ConditionalContact)
 	}
 }
 

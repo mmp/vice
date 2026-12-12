@@ -138,26 +138,27 @@ func (s *Sim) Step(elapsed time.Duration) bool {
 }
 
 // Distance from the runway threshold at which a pilot who still hasn't been
-// sent to tower asks about switching. Jets cover the last few miles faster, so
-// they ask further out.
+// sent to the airport's frequency asks about it. Jets cover the last few
+// miles faster, so they ask further out.
 const (
-	jetTowerSwitchDistance   = 5
-	otherTowerSwitchDistance = 3
+	jetAirportFrequencyDistance   = 5
+	otherAirportFrequencyDistance = 3
 )
 
-// shouldAskAboutTowerSwitch reports whether an aircraft is far enough along the
-// approach that not having been switched to tower is worth a radio call.  The
-// distance check matters for visual approaches, where the FAF marker is a
-// synthetic glideslope anchor that may sit many miles from the runway.
-func shouldAskAboutTowerSwitch(ac *Aircraft) bool {
+// shouldAskForAirportFrequency reports whether an aircraft is far enough
+// along the approach that not having been sent to the airport's frequency
+// is worth a radio call. The distance check matters for visual approaches,
+// where the FAF marker is a synthetic glideslope anchor that may sit many
+// miles from the runway.
+func shouldAskForAirportFrequency(ac *Aircraft) bool {
 	appr := ac.Nav.Approach.Assigned
 	if appr == nil || !ac.Nav.Approach.Cleared || !ac.Nav.Approach.PassedFAF {
 		return false
 	}
 
-	d := float32(otherTowerSwitchDistance)
+	d := float32(otherAirportFrequencyDistance)
 	if ac.Nav.Perf.Engine.AircraftType == "J" {
-		d = jetTowerSwitchDistance
+		d = jetAirportFrequencyDistance
 	}
 	return math.NMDistance2LL(ac.Position(), appr.Threshold) <= d
 }
@@ -290,11 +291,12 @@ func (s *Sim) updateState() {
 				}
 			}
 
-			if ac.IsAssociated() && !ac.GotContactTower && !ac.AskedAboutTowerSwitch &&
-				shouldAskAboutTowerSwitch(ac) {
-				// Close to the runway and still not sent to tower: ask about switching.
-				ac.AskedAboutTowerSwitch = true
-				s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionRequestTowerSwitch)
+			if ac.IsAssociated() && !ac.SentToAirportFrequency && !ac.AskedForAirportFrequency &&
+				shouldAskForAirportFrequency(ac) {
+				// Close to the runway and still not sent to the airport's
+				// frequency: ask about it.
+				ac.AskedForAirportFrequency = true
+				s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionRequestAirportFrequency)
 			}
 
 			if ac.FirstSeen.IsZero() && s.isRadarVisible(ac) {
