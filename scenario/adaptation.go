@@ -278,7 +278,20 @@ func finalizeAdaptation(s *sim.FacilityAdaptation, e *util.ErrorLogger, sg *Grou
 			}
 		}
 
-		if hfr {
+		// A tower controller asks for releases and enters the requests in a
+		// coordination list. At an airport that never has a tower, pilots
+		// call for their releases, so neither applies there; at one whose
+		// tower closes part of the day, they apply while it is open.
+		if db.DB.Airports[airport].NonTowered {
+			if hfr {
+				e.ErrorString(`Airport %q has no control tower, so it can't be "hold_for_release": `+
+					`its pilots call for their releases.`, airport)
+			}
+			if len(matches) != 0 {
+				e.ErrorString(`Airport %q has no control tower, so it can't be in "lists.coordination": %s.`,
+					airport, strings.Join(matches, ", "))
+			}
+		} else if hfr {
 			// An airport may appear in several coordination lists when they are
 			// split by "owner_tcp"; facility validation forbids genuinely
 			// overlapping coverage.

@@ -486,7 +486,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 				for _, ap := range cl.Airports {
 					addFromSibling(ap)
 					// Airports in coordination lists must be hold for release.
-					if a, ok := sg.Airports[ap]; ok && !a.HoldForRelease {
+					if a, ok := sg.Airports[ap]; ok && !a.HoldForRelease && !db.DB.Airports[ap].NonTowered {
 						a.HoldForRelease = true
 					}
 				}
