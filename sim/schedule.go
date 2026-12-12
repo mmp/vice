@@ -19,6 +19,7 @@ import (
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/traffic"
 	"github.com/mmp/vice/util"
+	"github.com/mmp/vice/wx"
 )
 
 const (
@@ -1338,7 +1339,60 @@ func (ss *CommonState) historicalFlights(lc *LaunchConfig, start time.Time, scal
 	if err != nil {
 		return nil, fmt.Errorf("%s historical flight data: %w", ss.Facility, err)
 	}
-	return traffic.SelectFlights(flights, departureAirports, arrivalAirports, db.DB.Airlines,
-		start.Add(-time.Duration(scale)*PrespawnDuration),
-		start.Add(time.Duration(scale)*HistoricalFlightWindow)), nil
+	from := start.Add(-time.Duration(scale) * PrespawnDuration)
+	until := start.Add(time.Duration(scale) * HistoricalFlightWindow)
+	flights = traffic.SelectFlights(flights, departureAirports, arrivalAirports, db.DB.Airlines, from, until)
+	return dropVFRFlights(flights, from, until)
+}
+
+// dropVFRFlights removes the flights that traffic.FilesIFR says were flown
+// VFR. The weather is the METAR of the flight's airport or, if it has none,
+// of the nearest airport that does.
+func dropVFRFlights(flights []traffic.Flight, from, until time.Time) ([]traffic.Flight, error) {
+	stations, err := wx.METARAirports()
+	if err != nil {
+		return nil, err
+	}
+	reports := make(map[av.ICAOAirportCode][]wx.METAR)
+	for _, f := range flights {
+		if _, ok := reports[f.Airport]; ok {
+			continue
+		}
+		station, ok := nearestMETARStation(f.Airport, stations)
+		if !ok {
+			reports[f.Airport] = nil
+			continue
+		}
+		metar, err := wx.GetMETAR([]av.ICAOAirportCode{station})
+		if err != nil {
+			return nil, err
+		}
+		reports[f.Airport] = metar[station].DecodeWindow(string(station), from, until.Sub(from))
+	}
+	return util.FilterSlice(flights, func(f traffic.Flight) bool {
+		m := reports[f.Airport]
+		return traffic.FilesIFR(f, len(m) > 0 && !wx.METARForTime(m, f.Time()).IsVMC())
+	}), nil
+}
+
+// nearestMETARStation returns the airport itself if it is one of the stations
+// and otherwise the station closest to it.
+func nearestMETARStation(airport av.ICAOAirportCode, stations []av.ICAOAirportCode) (av.ICAOAirportCode, bool) {
+	if slices.Contains(stations, airport) {
+		return airport, true
+	}
+	ap, ok := db.DB.Airports[airport]
+	if !ok {
+		return "", false
+	}
+	var nearest av.ICAOAirportCode
+	var nearestDistance float32
+	for _, station := range stations {
+		if sp, ok := db.DB.Airports[station]; ok {
+			if d := math.NMDistance2LL(ap.Location, sp.Location); nearest == "" || d < nearestDistance {
+				nearest, nearestDistance = station, d
+			}
+		}
+	}
+	return nearest, nearest != ""
 }

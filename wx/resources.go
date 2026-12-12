@@ -174,6 +174,21 @@ func GetMETAR(airports []av.ICAOAirportCode) (map[av.ICAOAirportCode]METARSOA, e
 	return m, nil
 }
 
+// METARAirports returns the airports that the bundled resources have METAR
+// reports for.
+func METARAirports() ([]av.ICAOAirportCode, error) {
+	Init()
+	<-metarCache.done
+	if metarCache.err != nil {
+		return nil, metarCache.err
+	}
+	var airports []av.ICAOAirportCode
+	for icao := range metarCache.cm.Airports() {
+		airports = append(airports, av.ICAOAirportCode(icao))
+	}
+	return airports, nil
+}
+
 var facilityIntervals struct {
 	mu sync.Mutex
 	m  map[string][]util.TimeInterval

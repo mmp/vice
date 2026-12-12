@@ -869,6 +869,32 @@ func SelectFlights(flights []Flight, departureAirports, arrivalAirports map[av.I
 	return window
 }
 
+// vfrMaxDistance is the longest flight that a piston aircraft flies VFR in
+// visual conditions.
+const vfrMaxDistance = 40 // nm
+
+// FilesIFR reports whether a flight was flown IFR, given whether the weather
+// at its airport was IMC when it flew. Airline flights and turbine aircraft
+// fly IFR. Other aircraft fly IFR in IMC and on flights of vfrMaxDistance or
+// longer.
+func FilesIFR(f Flight, imc bool) bool {
+	if prefix, _ := av.SplitCallsign(f.Callsign); len(prefix) == 3 {
+		if _, ok := db.DB.Airlines[prefix]; ok {
+			return true
+		}
+	}
+	if perf, ok := db.DB.AircraftPerformance[f.AircraftType]; ok &&
+		(perf.Engine.AircraftType == "J" || perf.Engine.AircraftType == "T") {
+		return true
+	}
+	if imc {
+		return true
+	}
+	from, fromOK := db.DB.Airports[f.Airport]
+	to, toOK := db.DB.Airports[f.Other]
+	return !fromOK || !toOK || math.NMDistance2LL(from.Location, to.Location) >= vfrMaxDistance
+}
+
 // hasUsableCallsign reports whether a flight's callsign is one the sim can
 // voice: its prefix is in airlines and a flight number follows. The source
 // data has some malformed N-numbers, such as a bare N or N147X000, so an

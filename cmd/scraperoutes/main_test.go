@@ -11,6 +11,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/traffic"
 )
 
 // The rows are verbatim from the route analyzer: two summary rows counting
@@ -255,25 +256,29 @@ func TestFilesIFR(t *testing.T) {
 
 	for _, tc := range []struct {
 		callsign, aircraftType string
+		from, to               av.ICAOAirportCode
 		want                   bool
 	}{
-		{"AAL1133", "B738", true}, // an airline, in a jet
-		{"KAP402", "C402", true},  // Cape Air, in a piston twin that goes places
-		{"KMK15", "C208", true},   // Kamaka Air, in a turboprop
-		{"N500QS", "C750", true},  // a registration, in a jet
-		{"N77RF", "BE20", true},   // a registration, in a turboprop
+		{"AAL1133", "B738", "KJFK", "KBOS", true}, // an airline, in a jet
+		{"KAP402", "C402", "KHYA", "KACK", true},  // Cape Air, in a piston twin, on a short hop
+		{"CXK118", "C172", "KHWV", "KFRG", true},  // a flight school's callsign is an operator's
+		{"KMK15", "C208", "PHNL", "PHOG", true},   // Kamaka Air, in a turboprop
+		{"N500QS", "C750", "KHWV", "KFRG", true},  // a registration, in a jet
+		{"N77RF", "BE20", "KHWV", "KFRG", true},   // a registration, in a turboprop
+		{"N9018Q", "C172", "KLOM", "KOXC", true},  // a trainer going places
 
-		{"CXK118", "C172", false},    // a flight school, under an operator's callsign
-		{"N9018Q", "C172", false},    // the same trainer, under a registration
-		{"RN512", "TEX2", false},     // a Navy squadron callsign: neither shape
-		{"WHISKEY01", "BE20", false}, // nor is a tactical one
-		{"BTZ44", "A139", false},     // an operator, in a helicopter
-		{"N911GC", "R44", false},     // and under a registration
-		{"N2246W", "SLG4", false},    // a light sport aircraft stops at the floor
-		{"N4567", "", false},         // no type at all
+		{"N9018Q", "C172", "KHWV", "KFRG", false},    // the same trainer on a short hop
+		{"RN512", "TEX2", "KNPA", "KNSE", false},     // a Navy squadron callsign: neither shape
+		{"WHISKEY01", "BE20", "KNPA", "KNSE", false}, // nor is a tactical one
+		{"BTZ44", "A139", "KJFK", "KBOS", false},     // an operator, in a helicopter
+		{"N911GC", "R44", "KJFK", "KBOS", false},     // and under a registration
+		{"N4567", "", "KJFK", "KBOS", false},         // no type at all
 	} {
-		if got := filesIFR(tc.callsign, tc.aircraftType); got != tc.want {
-			t.Errorf("%s/%s: filesIFR is %v, want %v", tc.callsign, tc.aircraftType, got, tc.want)
+		f := traffic.Flight{Callsign: tc.callsign, AircraftType: tc.aircraftType, Airport: tc.from, Other: tc.to,
+			Departure: true}
+		if got := filesIFR(f); got != tc.want {
+			t.Errorf("%s/%s %s-%s: filesIFR is %v, want %v", tc.callsign, tc.aircraftType, tc.from, tc.to,
+				got, tc.want)
 		}
 	}
 }

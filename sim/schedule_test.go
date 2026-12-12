@@ -777,3 +777,22 @@ func TestRandomWaitTinyRate(t *testing.T) {
 		t.Errorf("randomInitialWait = %s, want within [0, %s]", w, maxSpawnWait)
 	}
 }
+
+// A piston aircraft on a short hop flies VFR in visual conditions and IFR in
+// instrument ones. An airport without a METAR of its own takes the weather of
+// the nearest one that has one.
+func TestHistoricalVFRFlights(t *testing.T) {
+	db.InitDB()
+	hop := traffic.Flight{Airport: "KHWV", Other: "KFRG", Callsign: "N9018Q", AircraftType: "C172", Departure: true}
+	if traffic.FilesIFR(hop, false) || !traffic.FilesIFR(hop, true) {
+		t.Errorf("short piston hop: IFR in VMC %v, in IMC %v; want false and true",
+			traffic.FilesIFR(hop, false), traffic.FilesIFR(hop, true))
+	}
+
+	stations := []av.ICAOAirportCode{"KISP", "KJFK", "KBOS"}
+	for airport, want := range map[av.ICAOAirportCode]av.ICAOAirportCode{"KHWV": "KISP", "KJFK": "KJFK", "KBED": "KBOS"} {
+		if got, ok := nearestMETARStation(airport, stations); !ok || got != want {
+			t.Errorf("%s: station %s, want %s", airport, got, want)
+		}
+	}
+}

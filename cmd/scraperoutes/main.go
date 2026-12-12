@@ -266,7 +266,7 @@ func gatherFilings(onlyCell string) map[db.AirportPair]int {
 
 		local := make(map[db.AirportPair]int)
 		for _, f := range flights {
-			if !filesIFR(f.Callsign, f.AircraftType) {
+			if !filesIFR(f) {
 				continue
 			}
 			from, to := f.Other, f.Airport
@@ -310,29 +310,22 @@ func gatherPairs(flown map[db.AirportPair]int) []pair {
 	return pairs
 }
 
-// classAFloor is where the flight levels begin. An aircraft that cannot get
-// near it is a light one flying locally, whatever its operator: the trainers,
-// the tour flights, the club aircraft and the helicopters.
-const classAFloor = 18000
-
 // filesIFR reports whether a flight is one whose route the analyzer could know.
-// Two things have to hold, and each is there for traffic the other lets
-// through. The callsign has to be an operator's or a registration--three
-// letters and a number, or one and a number--which leaves out the two-letter
-// squadron callsigns that fly Navy primary training all day. And the aircraft
-// has to be one that goes places rather than back where it started, which is
-// what tells Cape Air's piston 402s from a flight school's 172s: both fly
-// under an operator's callsign.
-func filesIFR(callsign, aircraftType string) bool {
-	prefix, number := av.SplitCallsign(callsign)
+// The callsign has to be an operator's or a registration--three letters and a
+// number, or one and a number--which leaves out the two-letter squadron
+// callsigns that fly Navy primary training all day. Helicopters go where the
+// route structure doesn't. The rest is traffic.FilesIFR's rule; without the
+// weather, every flight is taken to have been flown in visual conditions.
+func filesIFR(f traffic.Flight) bool {
+	prefix, number := av.SplitCallsign(f.Callsign)
 	if number == "" || (len(prefix) != 1 && len(prefix) != 3) {
 		return false
 	}
-	perf, ok := db.DB.AircraftPerformance[aircraftType]
+	perf, ok := db.DB.AircraftPerformance[f.AircraftType]
 	if !ok || perf.Engine.AircraftType == "H" {
-		return false // a helicopter goes where the route structure doesn't
+		return false
 	}
-	return perf.Ceiling > classAFloor
+	return traffic.FilesIFR(f, false /* imc */)
 }
 
 // madeUpAirport reports whether an airport is one of the fictional ones the FAA
