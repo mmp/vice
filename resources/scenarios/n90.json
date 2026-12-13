@@ -7583,6 +7583,58 @@
       }
     },
     "KHWV": {
+      "approaches": {
+        "I6": {
+          "cifp_id": "I6"
+        },
+        "L6": {
+          "cifp_id": "L6"
+        },
+        "R6": {
+          "cifp_id": "R6"
+        },
+        "S6": {
+          "cifp_id": "S6"
+        },
+        "R15": {
+          "cifp_id": "R15"
+        },
+        "R33": {
+          "cifp_id": "R33"
+        },
+        "V24": {
+          "full_name": "Visual Runway 24",
+          "runway": "24",
+          "type": "Visual",
+          "waypoints": ["N040.54.57.367,W072.44.55.248/a2000 N040.52.24.355,W072.48.16.737/a1500"]
+        }
+      },
+      "departure_routes": {
+        "6": {
+          "BDR,BEADS,BIGGY,CCC,CMK,COATE,DPK,ELIOT,GAYEL,GREKI,HAAYS,HTO,LANNA,MAD,MERIT,NEION,NEWEL,PARKE,SBJ,SOARS,WHITE,ZIMMZ": {
+            "cleared_altitude": 2000,
+            "waypoints": "KHWV-24/h060"
+          }
+        },
+        "15": {
+          "BDR,BEADS,BIGGY,CCC,CMK,COATE,DPK,ELIOT,GAYEL,GREKI,HAAYS,HTO,LANNA,MAD,MERIT,NEION,NEWEL,PARKE,SBJ,SOARS,WHITE,ZIMMZ": {
+            "cleared_altitude": 2000,
+            "waypoints": "KHWV-33/h150"
+          }
+        },
+        "24": {
+          "BDR,BEADS,BIGGY,CCC,CMK,COATE,DPK,ELIOT,GAYEL,GREKI,HAAYS,HTO,LANNA,MAD,MERIT,NEION,NEWEL,PARKE,SBJ,SOARS,WHITE,ZIMMZ": {
+            "cleared_altitude": 2000,
+            "waypoints": "KHWV-6/h240"
+          }
+        },
+        "33": {
+          "BDR,BEADS,BIGGY,CCC,CMK,COATE,DPK,ELIOT,GAYEL,GREKI,HAAYS,HTO,LANNA,MAD,MERIT,NEION,NEWEL,PARKE,SBJ,SOARS,WHITE,ZIMMZ": {
+            "cleared_altitude": 2000,
+            "waypoints": "KHWV-15/h330"
+          }
+        }
+      },
       "vfr": {
         "random_routes": {
           "rate": 3
@@ -7727,7 +7779,7 @@
           "initial_altitude": 10000,
           "assigned_altitude": 8000,
           "initial_speed": 250,
-          "airports": ["KFOK", "KISP"]
+          "airports": ["KFOK", "KISP", "KHWV"]
         }
       ]
     },
@@ -7755,7 +7807,7 @@
           "assigned_altitude": 7000,
           "initial_speed": 300,
           "description": "Q439 SARDI HTO (FOK)",
-          "airports": ["KFOK"]
+          "airports": ["KFOK", "KHWV"]
         },
         {
           "waypoints": "MANTA/airwayQ439 PLUME/airwayQ439 SHERL/ho/airwayQ439 DUNEE/airwayQ439 SARDI CCC DPK",
@@ -7782,7 +7834,7 @@
           "assigned_altitude": 10000,
           "initial_speed": 250,
           "description": "ISP Area",
-          "airports": ["KFOK", "KISP"]
+          "airports": ["KFOK", "KISP", "KHWV"]
         },
         {
           "waypoints": "SEY/ho ORCHA CCC/airwayV46 PAZTA/airwayV46 DPK",
@@ -7835,7 +7887,7 @@
           "assigned_altitude": 8000,
           "initial_speed": 250,
           "description": "T303 BELTT (ISP)",
-          "airports": ["KFOK", "KISP"]
+          "airports": ["KFOK", "KISP", "KHWV"]
         },
         {
           "waypoints": "HFD/airwayV1 WEGOT/ho/airwayV1 YODEL/airwayV1 MAD/airwayV1 BELTT/airwayV1 DPK",
@@ -11202,7 +11254,7 @@
           "initial_altitude": 12000,
           "assigned_altitude": 7000,
           "initial_speed": 300,
-          "airports": ["KOXC", "KISP", "KHVN", "KBDR", "KFOK", "KGON"]
+          "airports": ["KOXC", "KISP", "KHVN", "KBDR", "KFOK", "KGON", "KHWV"]
         }
       ]
     },
@@ -18986,6 +19038,10 @@
         {
           "airport": "KJFK",
           "runway": "31R"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "15"
         }
       ],
       "airspace": {
@@ -19053,7 +19109,17 @@
           "KISP": 7,
           "KBDR": 2,
           "KOXC": 2,
-          "KGON": 1
+          "KGON": 1,
+          "KHWV": 1
+        },
+        "(ISP) HFD T216 SALEM CCC": {
+          "KHWV": 1
+        },
+        "(ISP) SEY ORCHA CCC": {
+          "KHWV": 1
+        },
+        "(ISP) T303 BELTT": {
+          "KHWV": 1
         }
       },
       "configuration": "ISP",
@@ -19083,6 +19149,11 @@
           "airport": "KBDR",
           "rate": 5,
           "runway": "11"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "15",
+          "rate": 1
         }
       ],
       "wind": {
@@ -19141,6 +19212,10 @@
         {
           "airport": "KGON",
           "runway": "5"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24"
         }
       ],
       "airspace": {
@@ -19211,7 +19286,17 @@
           "KISP": 7,
           "KBDR": 2,
           "KOXC": 2,
-          "KGON": 1
+          "KGON": 1,
+          "KHWV": 1
+        },
+        "(ISP) HFD T216 SALEM CCC": {
+          "KHWV": 1
+        },
+        "(ISP) SEY ORCHA CCC": {
+          "KHWV": 1
+        },
+        "(ISP) T303 BELTT": {
+          "KHWV": 1
         }
       },
       "configuration": "ISP",
@@ -19241,6 +19326,11 @@
           "airport": "KBDR",
           "rate": 5,
           "runway": "24"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24",
+          "rate": 1
         }
       ],
       "wind": {
@@ -19302,6 +19392,10 @@
         {
           "airport": "KHPN",
           "runway": "34"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "33"
         }
       ],
       "airspace": {
@@ -19369,7 +19463,17 @@
           "KISP": 7,
           "KBDR": 2,
           "KOXC": 2,
-          "KGON": 1
+          "KGON": 1,
+          "KHWV": 1
+        },
+        "(ISP) HFD T216 SALEM CCC": {
+          "KHWV": 1
+        },
+        "(ISP) SEY ORCHA CCC": {
+          "KHWV": 1
+        },
+        "(ISP) T303 BELTT": {
+          "KHWV": 1
         }
       },
       "configuration": "ISP",
@@ -19399,6 +19503,11 @@
           "airport": "KBDR",
           "rate": 5,
           "runway": "29"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "33",
+          "rate": 1
         }
       ],
       "wind": {
@@ -19457,6 +19566,10 @@
         {
           "airport": "KGON",
           "runway": "5"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6"
         }
       ],
       "airspace": {
@@ -19524,7 +19637,17 @@
           "KISP": 7,
           "KBDR": 2,
           "KOXC": 2,
-          "KGON": 1
+          "KGON": 1,
+          "KHWV": 1
+        },
+        "(ISP) HFD T216 SALEM CCC": {
+          "KHWV": 1
+        },
+        "(ISP) SEY ORCHA CCC": {
+          "KHWV": 1
+        },
+        "(ISP) T303 BELTT": {
+          "KHWV": 1
         }
       },
       "configuration": "ISP",
@@ -19559,6 +19682,11 @@
           "airport": "KJFK",
           "rate": 10,
           "runway": "31L.Background"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6",
+          "rate": 1
         }
       ],
       "wind": {
@@ -22293,6 +22421,14 @@
         {
           "airport": "KLGA",
           "runway": "31"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6"
         }
       ],
       "inbound_rates": {
@@ -22377,21 +22513,25 @@
         },
         "(ISP) Q439 SARDI": {
           "KISP": 1,
-          "KFOK": 1
+          "KFOK": 1,
+          "KHWV": 1
         },
         "(ISP) SEY ORCHA CCC": {
           "KISP": 0,
           "KFOK": 0,
-          "KFRG": 0
+          "KFRG": 0,
+          "KHWV": 0
         },
         "(ISP) HFD T216 SALEM CCC": {
           "KISP": 1,
-          "KFOK": 1
+          "KFOK": 1,
+          "KHWV": 1
         },
         "(ISP) T303 BELTT": {
           "KISP": 0,
           "KFOK": 0,
-          "KFRG": 0
+          "KFRG": 0,
+          "KHWV": 0
         },
         "(ISP) T224 JFK": {
           "KISP": 1,
@@ -22586,6 +22726,16 @@
           "airport": "KEWR",
           "rate": 0,
           "runway": "4L"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24",
+          "rate": 1
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6",
+          "rate": 0
         }
       ],
       "wind": {
@@ -22749,6 +22899,14 @@
         {
           "airport": "KLGA",
           "runway": "31"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6"
         }
       ],
       "inbound_rates": {
@@ -22833,16 +22991,19 @@
         },
         "(ISP) Q439 SARDI": {
           "KISP": 1,
-          "KFOK": 1
+          "KFOK": 1,
+          "KHWV": 1
         },
         "(ISP) SEY ORCHA CCC": {
           "KISP": 0,
           "KFOK": 0,
-          "KFRG": 0
+          "KFRG": 0,
+          "KHWV": 0
         },
         "(ISP) HFD T216 SALEM CCC": {
           "KISP": 1,
-          "KFOK": 1
+          "KFOK": 1,
+          "KHWV": 1
         },
         "(ISP) T224 JFK": {
           "KISP": 1,
@@ -22851,7 +23012,8 @@
         "(ISP) T303 BELTT": {
           "KISP": 0,
           "KFOK": 0,
-          "KFRG": 0
+          "KFRG": 0,
+          "KHWV": 0
         },
         "(ISPN) T320 RICED KEYED": {
           "KHVN": 1,
@@ -23052,6 +23214,16 @@
           "airport": "KEWR",
           "rate": 0,
           "runway": "4L"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24",
+          "rate": 1
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6",
+          "rate": 0
         }
       ],
       "wind": {
@@ -23215,6 +23387,14 @@
         {
           "airport": "KLGA",
           "runway": "31"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6"
         }
       ],
       "inbound_rates": {
@@ -23299,21 +23479,25 @@
         },
         "(ISP) Q439 SARDI": {
           "KISP": 1,
-          "KFOK": 1
+          "KFOK": 1,
+          "KHWV": 1
         },
         "(ISP) SEY ORCHA CCC": {
           "KISP": 0,
           "KFOK": 0,
-          "KFRG": 0
+          "KFRG": 0,
+          "KHWV": 0
         },
         "(ISP) HFD T216 SALEM CCC": {
           "KISP": 1,
-          "KFOK": 1
+          "KFOK": 1,
+          "KHWV": 1
         },
         "(ISP) T303 BELTT": {
           "KISP": 0,
           "KFOK": 0,
-          "KFRG": 0
+          "KFRG": 0,
+          "KHWV": 0
         },
         "(ISP) T224 JFK": {
           "KISP": 1,
@@ -23518,6 +23702,16 @@
           "airport": "KEWR",
           "rate": 0,
           "runway": "4L"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24",
+          "rate": 1
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6",
+          "rate": 0
         }
       ],
       "wind": {
@@ -23681,6 +23875,14 @@
         {
           "airport": "KLGA",
           "runway": "31"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6"
         }
       ],
       "inbound_rates": {
@@ -23765,21 +23967,25 @@
         },
         "(ISP) Q439 SARDI": {
           "KISP": 1,
-          "KFOK": 1
+          "KFOK": 1,
+          "KHWV": 1
         },
         "(ISP) SEY ORCHA CCC": {
           "KISP": 0,
           "KFOK": 0,
-          "KFRG": 0
+          "KFRG": 0,
+          "KHWV": 0
         },
         "(ISP) HFD T216 SALEM CCC": {
           "KISP": 1,
-          "KFOK": 1
+          "KFOK": 1,
+          "KHWV": 1
         },
         "(ISP) T303 BELTT": {
           "KISP": 0,
           "KFOK": 0,
-          "KFRG": 0
+          "KFRG": 0,
+          "KHWV": 0
         },
         "(ISP) T224 JFK": {
           "KISP": 1,
@@ -23984,6 +24190,16 @@
           "airport": "KEWR",
           "rate": 0,
           "runway": "4L"
+        },
+        {
+          "airport": "KHWV",
+          "runway": "24",
+          "rate": 1
+        },
+        {
+          "airport": "KHWV",
+          "runway": "6",
+          "rate": 0
         }
       ],
       "wind": {

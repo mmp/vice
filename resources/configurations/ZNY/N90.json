@@ -307,7 +307,8 @@
           "KJPX": "3I",
           "KOXC": "3Z",
           "KPOU": "5H",
-          "KSWF": "5H"
+          "KSWF": "5H",
+          "KHWV": "3I"
         },
         "default_consolidation": {
           "4P": ["4A", "4M", "4N", "4Q", "4U", "4W"],
@@ -1136,14 +1137,18 @@
           "Intra-TRACON Via MAD": "3O",
           "LOVES1": "3R",
           "NELIE4": "3B",
-          "SARDI1": "3H"
+          "SARDI1": "3H",
+          "(ISP) HFD T216 SALEM CCC": "3B",
+          "(ISP) SEY ORCHA CCC": "3B",
+          "(ISP) T303 BELTT": "3O"
         },
         "departure_assignments": {
           "KHVN": "3H",
           "KISP": "3H",
           "KBDR": "3Z",
           "KFOK": "3I",
-          "KOXC": "3Z"
+          "KOXC": "3Z",
+          "KHWV": "3I"
         },
         "default_consolidation": {
           "3B": ["3I"],

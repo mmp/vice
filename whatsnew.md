@@ -1,3 +1,4 @@
+- Added support for IFR to uncontrolled airports (release requests, void times, etc.)
 - Bug fix: skip flights with malformed callsigns with historical traffic
 - Added the `RWY` command to assign an arrival's runway (which may set a STAR transition)
 - Flight model

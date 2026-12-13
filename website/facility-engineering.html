@@ -3464,6 +3464,9 @@
                                           <td>Array of strings</td>
                                           <td>The airports managed by the list. Listing an airport here makes it
                                             hold for release, whether or not it sets "hold_for_release" itself.
+                                            A tower controller enters the release requests, so an airport that never
+                                            has a tower must not be listed. At an airport whose tower closes part of
+                                            the day, the list is used only while the tower is open.
                                             An airport may appear in more than one coordination list only when entries
                                             are split by assigned departure TCP using "owner_tcp" (below).</td>
                                         </tr>
@@ -4733,6 +4736,9 @@
                       If the airport is listed in "lists.coordination" in <a href="#fe-config-stars">"facility_adaptations"</a>,
                       then the release will be managed using STARS coordination lists; otherwise it will appear
                       in the <i>Launch Control</i> window.
+                      This applies while the airport's tower is open. When the airport has no operating tower,
+                      the pilots of IFR departures call the departure controller for their releases instead.
+                      It is an error to set this for an airport that never has a tower.
                     </td>
                   </tr>
                   <tr>
@@ -5155,6 +5161,9 @@
                       If the airport is listed in "lists.coordination" in <a href="#fe-config-stars">"facility_adaptations"</a>,
                       then the release will be managed using STARS coordination lists; otherwise it will appear
                       in the <i>Launch Control</i> window.
+                      This applies while the airport's tower is open. When the airport has no operating tower,
+                      the pilots of IFR departures call the departure controller for their releases instead.
+                      It is an error to set this for an airport that never has a tower.
                     </td>
                   </tr>
                   <tr>

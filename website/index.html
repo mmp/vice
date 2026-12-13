@@ -485,6 +485,33 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
             <br>
           </section>
 
+	  <section class="docs-section" id="uncontrolled-airports">
+            <h3 class="section-heading">Airports Without a Tower</h3>
+            <p>Some airports in a scenario may be untowered, or may have a tower that is closed at the time of the
+              simulation. IFR flights at these airports are handled differently than at towered airports.
+            </p>
+            <p>IFR departures call the departure controller for a release before they take off, e.g.
+              "New York departure, N123AB, short of runway 18 at Meriden, ready for release."
+              If you do not reply, the pilot calls again after a few minutes; you may also tell them to stand by,
+              in which case they will call back later. (You may later say "go ahead" if you're ready for them sooner.)
+              "Hold for release" also withdraws a release you gave, if the aircraft has not started its takeoff roll.
+              When you do release them, you may include a void time as well as initial instructions for after takeoff,
+              such as a heading and an altitude.
+              The pilot then waits for VFR traffic that is about to land or has just departed.
+              Its track tags up shortly after takeoff, and the pilot checks in as other departures do.
+            </p>
+            <p>An IFR arrival requests an approach when it first calls a controller in your facility:
+              "New York approach, N123AB, at 9,000, heading 120, request the RNAV runway 18 into Meriden."
+              After the approach clearance, tell the pilot how to report the cancellation of their IFR
+              and send them to the advisory frequency.
+              In visual conditions, some pilots cancel IFR immediately.
+              A pilot who has not canceled IFR before landing cancels after landing, by phone or through flight
+              service. The last controller who worked them will see a message such as "N123AB canceled IFR at
+              HWV" in the messages window a few minutes after the aircraft lands.
+            </p>
+            <br>
+          </section>
+
 	  <section class="docs-section" id="multi-controller">
             <h3 class="section-heading">Multiple Controllers</h3>
 
@@ -1116,7 +1143,8 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   <tr>
                     <td><code>FC</code></td>
                     <td>"Frequency change": change radio frequency to the controller the aircraft was handed off to
-                      and contact them.</td>
+                      and contact them. For an aircraft landing at an untowered airport, this issues
+                      "change to advisory frequency approved".</td>
                     <td><code>FC</code></td>
                   </tr>
                   <tr>
@@ -1247,9 +1275,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   </tr>
                   <tr>
                     <td><code>SAYAPP</code></td>
-                    <td>"Say approach request." An IFR arrival names the approach it would like. It picks one of the
-                    approaches to a runway in use for arrivals, or a visual approach if the weather allows one.
-                    Most pilots ask for an ILS or a visual approach, fewer for an RNAV approach, and few for the others.</td>
+                    <td>"Say approach request." An IFR arrival names the approach it would like to fly.</td>
                     <td><code>SAYAPP</code></td>
                   </tr>
                   <tr>
@@ -1380,8 +1406,43 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   </tr>
                   <tr>
                     <td><code>GA</code></td>
-                    <td>"Go ahead" - respond to a VFR request.</td>
+                    <td>"Go ahead". Indicates that you're ready to respond to a VFR request or to a departure at an untowered airport that you told to stand by.</td>
                     <td><code>GA</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>REL</code>[<var>void</var>]<br><code>REL@</code><var>time</var>[<code>/</code><var>void</var>]</td>
+                    <td>"Released for departure", for a departure at an
+                      <a href="#uncontrolled-airports">untowered airport</a> whose pilot calls for its release.
+                      The void time is a number of minutes ("if not off in 10 minutes") or a UTC time with
+                      <code>Z</code> ("clearance void if not off by 1435"). Leave it out for a release without a void
+                      time. With <code>@</code>, give a release time, the earliest time the aircraft may depart, in the
+                      same forms ("released for departure in 5 minutes", "released for departure at 1435"); a void
+                      time follows it after a slash. Give instructions for after takeoff as separate commands: a
+                      heading, turn, or direct-to that you give a departure on the ground starts when it is 400 feet
+                      above the field.</td>
+                    <td><code>REL</code>, <code>REL10</code>, <code>REL1435Z</code>, <code>REL@5</code>,
+                      <code>REL@1435Z/1445Z</code>, <code>REL10 H120 A30</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>STBY</code>[<var>minutes</var>]</td>
+                    <td>"Standby". A departure that waits for its release calls again after the given number of
+                      minutes, or after five minutes if you give none, unless you say "go ahead" (<code>GA</code>) or
+                      release it first.</td>
+                    <td><code>STBY</code>, <code>STBY2</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>HFR</code>[<var>minutes</var>]</td>
+                    <td>"Hold for release", with the expected departure delay in minutes if you give one. Only for a
+                      departure on the ground at an airport without an operating tower. It withdraws a release that
+                      you gave, if the takeoff roll has not started. The pilot calls for the release again after the
+                      delay, or after five minutes if you give none.</td>
+                    <td><code>HFR</code>, <code>HFR10</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>REPCIFR</code></td>
+                    <td>"Report cancellation of IFR", for an aircraft that lands at an airport without a tower.
+                      In visual conditions, some pilots cancel IFR at once.</td>
+                    <td><code>REPCIFR</code></td>
                   </tr>
                 </tbody>
               </table>
@@ -2062,6 +2123,51 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <tr><td>ATIS</td>
                   <td>
                     <i>Information (letter) is current</i> /  <i>Advise you have information (letter)</i>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <h3 id="spoken-uncontrolled">Untowered Airports</h3>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th style="width:20%">Type</th>
+                  <th>Phraseology</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Release</td>
+                  <td>
+                    <i>Released for departure</i> / <i>Released for departure at (time)</i> /
+                    <i>Released for departure in (number) minutes</i>,
+                    then optionally <i>clearance void if not off by (time)</i> /
+                    <i>if not off by (time), advise (facility) not later than (time)</i> /
+                    <i>if not off in (number) minutes, advise (facility) of intentions within (number) minutes</i>,
+                    then optionally <i>on departure</i> and a heading, an altitude, or a direct-to.
+                    Say a time as four digits: <i>one four three five</i>.
+                  </td>
+                </tr>
+                <tr><td>Standby</td>
+                  <td>
+                    <i>Standby</i> / <i>Standby for release</i> / <i>Standby (number) minutes</i>, and later
+                    <i>go ahead</i>. A reason may follow: <i>for inbound traffic</i>.
+                  </td>
+                </tr>
+                <tr><td>Hold for Release</td>
+                  <td>
+                    <i>Hold for release</i> / <i>Hold for release, expect (number) minutes departure delay</i>
+                  </td>
+                </tr>
+                <tr><td>Cancellation of IFR</td>
+                  <td>
+                    <i>Report cancellation of IFR this frequency or with flight service</i> /
+                    <i>Report your cancellation in the air or on the ground</i> /
+                    <i>Report cancellation of IFR on (frequency)</i>
+                  </td>
+                </tr>
+                <tr><td>Advisory Frequency</td>
+                  <td>
+                    <i>Change to advisory frequency approved</i> / <i>Frequency change approved</i>
                   </td>
                 </tr>
               </tbody>
