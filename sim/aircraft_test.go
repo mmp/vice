@@ -301,7 +301,7 @@ func TestCanReportFieldInSight(t *testing.T) {
 			name: "Already has field in sight",
 			ac: func() *Aircraft {
 				ac := makeVisualTestAircraft(math.Point2LL{}, 180)
-				ac.FieldInSight = true
+				ac.Sightings.FieldInSight = true
 				return ac
 			}(),
 			want: false,
@@ -310,7 +310,7 @@ func TestCanReportFieldInSight(t *testing.T) {
 			name: "Already requested visual",
 			ac: func() *Aircraft {
 				ac := makeVisualTestAircraft(math.Point2LL{}, 180)
-				ac.RequestedVisualApproach = true
+				ac.Sightings.RequestedVisualApproach = true
 				return ac
 			}(),
 			want: false,
@@ -382,7 +382,7 @@ func TestCanReportFieldInSight(t *testing.T) {
 // expect: visual approaches of either kind use the expecting-visual draw.
 func TestVolunteersSightings(t *testing.T) {
 	ac := makeVisualTestAircraft(math.Point2LL{}, 180)
-	ac.VolunteersSightingsExpectingVisual = true
+	ac.Sightings.VolunteersExpectingVisual = true
 	if ac.volunteersSightings() {
 		t.Error("volunteers sightings while expecting an ILS")
 	}

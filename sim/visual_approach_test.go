@@ -159,8 +159,8 @@ func (vs *VisualScenario) CheckDelayedFieldInSight() {
 // ReportsFieldWithin makes the pilot one who spontaneously reports the field
 // in sight once within limit track miles of landing on the expected ILS.
 func (vs *VisualScenario) ReportsFieldWithin(limit float32) {
-	vs.AC.VolunteersSightings = true
-	vs.AC.FieldReportDistance = limit
+	vs.AC.Sightings.Volunteers = true
+	vs.AC.Sightings.FieldReportDistance = limit
 	vs.AC.Nav.Approach.Assigned = vs.Sim.State.Airports["KJFK"].Approaches[vs.AC.Nav.Approach.AssignedId]
 }
 
@@ -168,7 +168,7 @@ func (vs *VisualScenario) ReportsFieldWithin(limit float32) {
 // sight check for up to five minutes, stopping once the pilot reports.
 func (vs *VisualScenario) CheckSpontaneousFieldInSight() {
 	for range 300 {
-		if vs.AC.FieldInSight {
+		if vs.AC.Sightings.FieldInSight {
 			return
 		}
 		vs.Sim.checkSpontaneousFieldInSight(vs.AC)
@@ -200,9 +200,9 @@ func (vs *VisualScenario) ClearPendingTransmissions() {
 
 func requireSeenTraffic(t *testing.T, ac *Aircraft, callsign av.ADSBCallsign) *SeenAircraft {
 	t.Helper()
-	for i := range ac.SeenTraffic {
-		if ac.SeenTraffic[i].Callsign == callsign {
-			return &ac.SeenTraffic[i]
+	for i := range ac.Sightings.Traffic {
+		if ac.Sightings.Traffic[i].Callsign == callsign {
+			return &ac.Sightings.Traffic[i]
 		}
 	}
 	t.Fatalf("missing sighting for %s", callsign)
@@ -348,7 +348,7 @@ func TestScenarioCVARestatedWhileFollowingTraffic(t *testing.T) {
 	traffic.Nav.Waypoints = av.WaypointArray{rw36, traffic.Nav.FlightState.ArrivalAirport}
 	vs.Sim.Aircraft[traffic.ADSBCallsign] = traffic
 
-	vs.AC.RecordSighting(traffic.ADSBCallsign, vs.Sim.State.SimTime)
+	vs.AC.Sightings.RecordTraffic(traffic.ADSBCallsign, vs.Sim.State.SimTime)
 
 	intent, err := vs.ClearedVisual("36")
 	if err != nil {
@@ -410,7 +410,7 @@ func TestScenarioCVAFollowTrafficUsesTrafficRoute(t *testing.T) {
 	traffic.Nav.Waypoints = av.WaypointArray{wirko, rw36, traffic.Nav.FlightState.ArrivalAirport}
 	vs.Sim.Aircraft[traffic.ADSBCallsign] = traffic
 
-	vs.AC.RecordSighting(traffic.ADSBCallsign, vs.Sim.State.SimTime)
+	vs.AC.Sightings.RecordTraffic(traffic.ADSBCallsign, vs.Sim.State.SimTime)
 
 	intent, err := vs.ClearedVisual("36")
 	if err != nil {
@@ -445,7 +445,7 @@ func TestRecentApproachTrafficInSightForRunwaySkipsNewerWrongRunway(t *testing.T
 	wrongRunway.Nav.Approach.Assigned.Runway = "22"
 	vs.Sim.Aircraft[wrongRunway.ADSBCallsign] = wrongRunway
 
-	vs.AC.SeenTraffic = []SeenAircraft{
+	vs.AC.Sightings.Traffic = []SeenAircraft{
 		{Callsign: matching.ADSBCallsign, SightedTime: vs.Sim.State.SimTime.Add(-20 * time.Second)},
 		{Callsign: wrongRunway.ADSBCallsign, SightedTime: vs.Sim.State.SimTime.Add(-5 * time.Second)},
 	}
@@ -472,7 +472,7 @@ func TestRecentApproachTrafficInSightRejectsOtherAirport(t *testing.T) {
 	traffic.Nav.Approach.Assigned.Runway = "13L"
 	vs.Sim.Aircraft[traffic.ADSBCallsign] = traffic
 
-	vs.AC.RecordSighting(traffic.ADSBCallsign, vs.Sim.State.SimTime)
+	vs.AC.Sightings.RecordTraffic(traffic.ADSBCallsign, vs.Sim.State.SimTime)
 
 	if got, _ := vs.Sim.recentApproachTrafficInSightForRunway(vs.AC, "13L"); got != nil {
 		t.Errorf("expected traffic landing another airport to be rejected, got %s", got.ADSBCallsign)
@@ -501,7 +501,7 @@ func TestScenarioCVAAcceptedLongAfterTrafficReport(t *testing.T) {
 
 	// The pilot reported the traffic three minutes ago and has been staring at it since;
 	// working the other final for that long must not cost the controller the clearance.
-	vs.AC.RecordSighting(traffic.ADSBCallsign, vs.Sim.State.SimTime.Add(-3*time.Minute))
+	vs.AC.Sightings.RecordTraffic(traffic.ADSBCallsign, vs.Sim.State.SimTime.Add(-3*time.Minute))
 	vs.AC.refreshSeenTraffic(vs.Sim.State.SimTime, vs.Sim.Aircraft)
 
 	intent, err := vs.ClearedVisual("36")
@@ -523,20 +523,20 @@ func TestMaintainingVisualSeparationPersistsUntilTrafficNoLongerVisible(t *testi
 	traffic.ADSBCallsign = "DAL456"
 	vs.Sim.Aircraft[traffic.ADSBCallsign] = traffic
 
-	vs.AC.SeenTraffic = []SeenAircraft{{
+	vs.AC.Sightings.Traffic = []SeenAircraft{{
 		Callsign:                    traffic.ADSBCallsign,
 		SightedTime:                 vs.Sim.State.SimTime.Add(-2 * time.Minute),
 		MaintainingVisualSeparation: true,
 	}}
 
 	vs.AC.refreshSeenTraffic(vs.Sim.State.SimTime, vs.Sim.Aircraft)
-	if len(vs.AC.SeenTraffic) != 1 {
+	if len(vs.AC.Sightings.Traffic) != 1 {
 		t.Fatal("maintaining visual separation should persist while the traffic remains visible")
 	}
 
 	traffic.Nav.FlightState.Position = math.Point2LL{0, 6.0 / 60}
 	vs.AC.refreshSeenTraffic(vs.Sim.State.SimTime, vs.Sim.Aircraft)
-	if len(vs.AC.SeenTraffic) != 0 {
+	if len(vs.AC.Sightings.Traffic) != 0 {
 		t.Fatal("maintaining visual separation should clear once the traffic is no longer visible")
 	}
 }
@@ -554,7 +554,7 @@ func TestScenarioCVAPastRunwayFliesPattern(t *testing.T) {
 	// North of the runway 36 threshold and heading north, past the runway:
 	// the pilot gets onto a downwind and flies the pattern back to it.
 	vs := NewVisualScenario(t, airportLoc, "36", math.Point2LL{0, 1.0 / 60}, 360)
-	vs.AC.FieldInSight = true
+	vs.AC.Sightings.FieldInSight = true
 	vs.AC.Nav.Approach.Assigned = nil
 	vs.AC.Nav.Approach.AssignedId = ""
 
@@ -568,7 +568,7 @@ func TestScenarioCVAPastRunwayFliesPattern(t *testing.T) {
 	if fixes := wpNames(vs.AC.Nav.Waypoints); len(fixes) == 0 || fixes[0] != "_36_DOWNWIND" {
 		t.Fatalf("route = %v, want it to start on a downwind", fixes)
 	}
-	if vs.AC.WentAround {
+	if vs.AC.GoAround.WentAround {
 		t.Fatal("CVA past the runway should not trigger a go-around")
 	}
 }
@@ -602,7 +602,7 @@ func TestScenarioAPThenClearedVisual(t *testing.T) {
 		vs.AdvanceTime(25 * time.Second)
 		vs.CheckDelayedFieldInSight()
 
-		if vs.AC.FieldInSight {
+		if vs.AC.Sightings.FieldInSight {
 			// Now CVA should work.
 			intent, err := vs.ClearedVisual("36")
 			if err != nil {
@@ -632,7 +632,7 @@ func TestScenarioAPWhileClearedForApproach(t *testing.T) {
 	if fi != speech.LookForFieldFound {
 		return // the pilot didn't pick it up this time; nothing more to check
 	}
-	if !vs.AC.FieldInSight {
+	if !vs.AC.Sightings.FieldInSight {
 		t.Fatal(`pilot answered "field in sight" without FieldInSight being set`)
 	}
 
@@ -657,7 +657,7 @@ func TestScenarioAPWhileClearedForApproachInIMC(t *testing.T) {
 	if fi, ok := vs.AirportAdvisory(12, 5).(speech.LookForFieldIntent); !ok || fi != speech.LookForFieldLookingIMC {
 		t.Fatalf("expected LookForFieldLookingIMC, got %#v", fi)
 	}
-	if vs.AC.FieldInSight {
+	if vs.AC.Sightings.FieldInSight {
 		t.Error("FieldInSight should not be set in IMC")
 	}
 }
@@ -699,7 +699,7 @@ func TestScenarioPromptedFieldReportSurvivesExistingClearance(t *testing.T) {
 	vs.AdvanceTime(pilotLookDurationMax + time.Second)
 	vs.CheckDelayedFieldInSight()
 
-	if !vs.AC.FieldInSight {
+	if !vs.AC.Sightings.FieldInSight {
 		t.Fatal("expected the pilot to report the field once it came into view")
 	}
 	if !vs.HasPendingTransmission(PendingTransmissionFieldInSight) {
@@ -724,7 +724,7 @@ func TestScenarioPromptedFieldReportDroppedByLaterClearance(t *testing.T) {
 	vs.AdvanceTime(pilotLookDurationMax + time.Second)
 	vs.CheckDelayedFieldInSight()
 
-	if vs.AC.FieldInSight {
+	if vs.AC.Sightings.FieldInSight {
 		t.Error("expected the now-redundant field report to be dropped")
 	}
 	if vs.HasPendingTransmission(PendingTransmissionFieldInSight) {
@@ -756,7 +756,7 @@ func TestScenarioCVAInvalidRunwayDoesNotGoAround(t *testing.T) {
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc, Elevation: 13})
 
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
-	vs.AC.FieldInSight = true
+	vs.AC.Sightings.FieldInSight = true
 
 	intent, err := vs.ClearedVisual("99")
 	if err != nil {
@@ -765,7 +765,7 @@ func TestScenarioCVAInvalidRunwayDoesNotGoAround(t *testing.T) {
 	if _, ok := intent.(speech.UnableIntent); !ok {
 		t.Fatalf("expected UnableIntent on invalid runway, got %T", intent)
 	}
-	if vs.AC.WentAround {
+	if vs.AC.GoAround.WentAround {
 		t.Fatal("invalid runway should not trigger go-around")
 	}
 }
@@ -820,7 +820,7 @@ func TestScenarioCVAWithoutEVASynthesizesAssignment(t *testing.T) {
 	setupTestRunway(t, "KJFK", av.Runway{Id: "22L", Heading: 220, Threshold: airportLoc, Elevation: 13})
 
 	vs := NewVisualScenario(t, airportLoc, "22L", math.Point2LL{0, 5.0 / 60}, 180)
-	vs.AC.FieldInSight = true
+	vs.AC.Sightings.FieldInSight = true
 	vs.AC.Nav.Approach = nav.Approach{}
 
 	res := vs.Sim.RunAircraftControlCommands(vs.tcw, vs.callsign, "CVA22L", 0, 0, "")
@@ -856,7 +856,7 @@ func TestScenarioCVACancelsPendingInitialContact(t *testing.T) {
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc, Elevation: 13})
 
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
-	vs.AC.FieldInSight = true
+	vs.AC.Sightings.FieldInSight = true
 
 	tcp := TCP(vs.AC.ControllerFrequency)
 	vs.Sim.PendingContacts[tcp] = []PendingContact{

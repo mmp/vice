@@ -126,7 +126,7 @@ func TestGoAround(t *testing.T) {
 
 	t.Run("not cleared", func(t *testing.T) {
 		s, ac := newSim(t)
-		if rb := run(t, s, ac, "GOA"); ac.WentAround || !strings.Contains(rb, "unable") {
+		if rb := run(t, s, ac, "GOA"); ac.GoAround.WentAround || !strings.Contains(rb, "unable") {
 			t.Errorf("went around without a clearance: %q", rb)
 		}
 	})
@@ -140,7 +140,7 @@ func TestGoAround(t *testing.T) {
 		if rb := run(t, s, ac, "GOA"); !strings.Contains(rb, "going around") {
 			t.Errorf("readback %q", rb)
 		}
-		if !ac.WentAround || ac.Nav.Approach.EffectivelyCleared() || ac.Nav.Heading.Assigned != nil {
+		if !ac.GoAround.WentAround || ac.Nav.Approach.EffectivelyCleared() || ac.Nav.Heading.Assigned != nil {
 			t.Errorf("the aircraft is still on the approach or its heading: %+v", ac.Nav.Instructions)
 		}
 		if alt, _, _ := ac.Nav.TargetAltitude(); alt != 2000 {
@@ -199,7 +199,7 @@ func TestGoAround(t *testing.T) {
 		ac.Nav.Approach.Cleared = true
 		run(t, s, ac, "GOA")
 		run(t, s, ac, "ROLLBACK")
-		if ac.WentAround || !ac.Nav.Approach.Cleared {
+		if ac.GoAround.WentAround || !ac.Nav.Approach.Cleared {
 			t.Error("the go-around was not undone")
 		}
 	})

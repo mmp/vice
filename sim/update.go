@@ -262,7 +262,7 @@ func (s *Sim) updateState() {
 				// aircraft earlier in the order can delete another one.
 				continue
 			}
-			if ac.HoldForRelease && !ac.Released {
+			if ac.Release.Hold && !ac.Release.Released {
 				// nvm...
 				continue
 			}
@@ -348,10 +348,10 @@ func (s *Sim) updateState() {
 			}
 
 			// Possibly go around
-			if ac.GoAroundDistance != nil {
-				if d, err := ac.DistanceToEndOfApproach(); err == nil && d < *ac.GoAroundDistance {
+			if ac.GoAround.Distance != nil {
+				if d, err := ac.DistanceToEndOfApproach(); err == nil && d < *ac.GoAround.Distance {
 					s.lg.Debug("randomly going around")
-					ac.GoAroundDistance = nil // only go around once
+					ac.GoAround.Distance = nil // only go around once
 					s.goAround(ac)
 				}
 			}

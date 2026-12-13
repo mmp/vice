@@ -131,14 +131,10 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 				NavSnapshot:            ac.Nav.TakeSnapshot(),
 				ReportedATIS:           ac.ReportedATIS,
 				ConditionalContact:     ac.ConditionalContact,
-				WentAround:             ac.WentAround,
-				Released:               ac.Released,
-				ReleaseTime:            ac.ReleaseTime,
-				EarliestDeparture:      ac.EarliestDeparture,
-				ReleaseVoidTime:        ac.ReleaseVoidTime,
+				WentAround:             ac.GoAround.WentAround,
+				Release:                ac.Release,
 				SentToAirportFrequency: ac.SentToAirportFrequency,
 				IFRCancellationTCP:     ac.IFRCancellationTCP,
-				NextReleaseCall:        ac.NextReleaseCall,
 				CancelIFRPending:       s.hasPendingContact(callsign, PendingTransmissionCancelIFR),
 				LeavingFrequency:       s.pendingFrequencyExit(callsign),
 				Transmissions:          len(ac.ControlTransmissions),
@@ -298,28 +294,30 @@ func (s *Sim) rollbackLastCommand(tcw TCW) error {
 		s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, *fc)
 	}
 	ac.ConditionalContact = last.ConditionalContact
-	ac.WentAround = last.WentAround
+	ac.GoAround.WentAround = last.WentAround
 	ac.SentToAirportFrequency = last.SentToAirportFrequency
 	ac.IFRCancellationTCP = last.IFRCancellationTCP
 	// A pilot wrongly told to stand by calls for the release when they
 	// would have; one wrongly told to report the cancellation of IFR
 	// doesn't cancel.
-	ac.NextReleaseCall = last.NextReleaseCall
+	ac.Release.NextCall = last.Release.NextCall
 	if !last.CancelIFRPending {
 		s.dropPendingContacts(ac.ADSBCallsign, PendingTransmissionCancelIFR)
 	}
 	// A departure whose release the undone transmission gave, changed, or
 	// withdrew has its release as it was before, unless it has started its
 	// takeoff roll. It waits in the held queue until its release time.
-	if ac.UncontrolledDeparture && ac.WaitingForLaunch && (ac.Released != last.Released ||
-		!ac.EarliestDeparture.Equal(last.EarliestDeparture) || !ac.ReleaseVoidTime.Equal(last.ReleaseVoidTime)) {
-		if ac.Released {
+	if ac.Release.Uncontrolled && ac.WaitingForLaunch && (ac.Release.Released != last.Release.Released ||
+		!ac.Release.EarliestDeparture.Equal(last.Release.EarliestDeparture) ||
+		!ac.Release.VoidTime.Equal(last.Release.VoidTime)) {
+		if ac.Release.Released {
 			s.withdrawRelease(ac)
 		}
-		if last.Released {
-			ac.Released = true
-			ac.ReleaseTime, ac.EarliestDeparture, ac.ReleaseVoidTime = last.ReleaseTime, last.EarliestDeparture,
-				last.ReleaseVoidTime
+		if last.Release.Released {
+			ac.Release.Released = true
+			ac.Release.Time = last.Release.Time
+			ac.Release.EarliestDeparture = last.Release.EarliestDeparture
+			ac.Release.VoidTime = last.Release.VoidTime
 		}
 	}
 	for i := last.Transmissions; i < len(ac.ControlTransmissions); i++ {

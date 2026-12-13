@@ -17,6 +17,73 @@ import (
 	"github.com/mmp/vice/util"
 )
 
+// Sightings is what a pilot reported in sight, and how the pilot reports
+// sightings.
+type Sightings struct {
+	// Traffic is the traffic the pilot reported in sight, ordered from
+	// oldest to newest.
+	Traffic []SeenAircraft
+
+	// FieldInSight is set when the pilot confirmed the airport is in sight,
+	// either in response to the AP command or in a spontaneous report.
+	FieldInSight bool
+
+	// ReportingPoint is the reporting point of an expected charted visual
+	// approach that the pilot reported in sight, if any.
+	ReportingPoint *av.ReportingPoint
+
+	// RequestedVisualApproach is set when the pilot spontaneously requested
+	// the visual approach with the field in sight. It prevents repeated
+	// requests.
+	RequestedVisualApproach bool
+
+	// The remaining fields are decided at aircraft creation.
+
+	// Volunteers is whether the pilot spontaneously reports the field in
+	// sight when eligible, or, when expecting a charted visual approach, one
+	// of its reporting points. VolunteersExpectingVisual decides it instead
+	// while the pilot expects a visual approach of either kind.
+	Volunteers                bool
+	VolunteersExpectingVisual bool
+	// WillRequestVisualApproach is whether the pilot's spontaneous report of
+	// the field in sight also requests the visual approach.
+	WillRequestVisualApproach bool
+	// FieldReportDistance is the distance within which the pilot
+	// spontaneously reports the field in sight. The distance is the
+	// estimated track miles to landing.
+	FieldReportDistance float32
+}
+
+func (sg *Sightings) clearOfferedToMaintainSeparation() {
+	for i := range sg.Traffic {
+		sg.Traffic[i].OfferedToMaintainSeparation = false
+	}
+}
+
+// RecordTraffic refreshes an existing traffic sighting or appends a new
+// one, keeping the slice ordered from oldest to newest.
+func (sg *Sightings) RecordTraffic(traffic av.ADSBCallsign, now Time) *SeenAircraft {
+	i := slices.IndexFunc(sg.Traffic, func(seen SeenAircraft) bool { return seen.Callsign == traffic })
+	if i >= 0 {
+		seen := sg.Traffic[i]
+		seen.SightedTime = now
+		sg.Traffic = append(slices.Delete(sg.Traffic, i, i+1), seen)
+	} else {
+		sg.Traffic = append(sg.Traffic, SeenAircraft{Callsign: traffic, SightedTime: now})
+	}
+	return &sg.Traffic[len(sg.Traffic)-1]
+}
+
+// RecentTraffic returns the pilot's most recent traffic sighting, or nil if
+// they aren't holding any. refreshSeenTraffic has already dropped the ones
+// that have gone stale, so anything still here is live.
+func (sg *Sightings) RecentTraffic() *SeenAircraft {
+	if n := len(sg.Traffic); n > 0 {
+		return &sg.Traffic[n-1]
+	}
+	return nil
+}
+
 // notLandingHere is the response to an airport advisory for an aircraft that
 // isn't landing in the sim's airspace; asking a departure or an overflight to
 // look for its destination is meaningless.
@@ -32,7 +99,7 @@ func (s *Sim) AirportInSightInquiry(tcw TCW, callsign av.ADSBCallsign) (speech.C
 			if !ac.IsArrival() {
 				return notLandingHere
 			}
-			if ac.FieldInSight || ac.RequestedVisualApproach {
+			if ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach {
 				s.cancelFutureFieldCheck(ac.ADSBCallsign)
 				return speech.LookForFieldFound
 			}
@@ -64,7 +131,7 @@ func (s *Sim) handleTrafficInSightInquiry(ac *Aircraft) speech.CommandIntent {
 			// below.
 			delete(s.FutureTrafficChecks, ac.ADSBCallsign)
 		} else if s.trafficIsVisible(ac, traffic) {
-			ac.RecordSighting(f.TrafficCallsign, s.State.SimTime)
+			ac.Sightings.RecordTraffic(f.TrafficCallsign, s.State.SimTime)
 			delete(s.FutureTrafficChecks, ac.ADSBCallsign)
 			return speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseTrafficSeen}
 		} else {
@@ -85,7 +152,7 @@ func (s *Sim) handleTrafficInSightInquiry(ac *Aircraft) speech.CommandIntent {
 	// "Do you still have him?" — the pilot already called something in sight and can
 	// still see it. Reporting in sight empties FutureTrafficChecks, so without this the
 	// most common bare inquiry falls through to guessing.
-	if seen := ac.RecentSighting(); seen != nil {
+	if seen := ac.Sightings.RecentTraffic(); seen != nil {
 		if traffic, ok := s.Aircraft[seen.Callsign]; ok && ac.canSeeTraffic(traffic) {
 			seen.SightedTime = s.State.SimTime
 			return speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseTrafficSeen}
@@ -117,7 +184,7 @@ func (s *Sim) handleTrafficInSightInquiry(ac *Aircraft) speech.CommandIntent {
 		return speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseWhereWasIt}
 	}
 
-	ac.RecordSighting(nearest.ADSBCallsign, s.State.SimTime)
+	ac.Sightings.RecordTraffic(nearest.ADSBCallsign, s.State.SimTime)
 	return speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseTrafficSeen}
 }
 
@@ -135,7 +202,7 @@ func (s *Sim) AirportAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles i
 			// Being cleared for an approach isn't enough: an aircraft on the
 			// ILS in the soup can't see the field, and answering otherwise
 			// would leave FieldInSight unset and a later CVA refused.
-			if ac.FieldInSight || ac.RequestedVisualApproach {
+			if ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach {
 				return speech.LookForFieldFound
 			}
 
@@ -147,7 +214,7 @@ func (s *Sim) AirportAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles i
 func (s *Sim) handleAirportAdvisory(ac *Aircraft, oclock int, miles int) speech.CommandIntent {
 	switch s.lookFor(ac, nil, oclock) {
 	case sightingFound:
-		ac.FieldInSight = true
+		ac.Sightings.FieldInSight = true
 		return speech.LookForFieldFound
 	case sightingLookingIMC:
 		return speech.LookForFieldLookingIMC
@@ -172,14 +239,14 @@ func (s *Sim) ReportingPointAdvisory(tcw TCW, callsign av.ADSBCallsign, id strin
 				return speech.MakeUnableIntent("unable, that reporting point isn't on our expected approach")
 			}
 
-			if seen := ac.SightedReportingPoint; seen != nil && seen.Id == rp.Id {
+			if seen := ac.Sightings.ReportingPoint; seen != nil && seen.Id == rp.Id {
 				s.cancelFutureFieldCheck(ac.ADSBCallsign)
 				return speech.ReportingPointIntent{Response: speech.ReportingPointInSight, Names: seen.Names}
 			}
 
 			switch s.lookFor(ac, rp, oclock) {
 			case sightingFound:
-				ac.SightedReportingPoint = rp
+				ac.Sightings.ReportingPoint = rp
 				return speech.ReportingPointIntent{Response: speech.ReportingPointInSight, Names: rp.Names}
 			case sightingLookingIMC:
 				return speech.ReportingPointIntent{Response: speech.ReportingPointLookingIMC}
@@ -209,7 +276,7 @@ func (s *Sim) TrafficAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles i
 			// A fresh traffic call supersedes any earlier unresolved advisory or volunteered
 			// separation offer.
 			s.stopLookingForTraffic(ac.ADSBCallsign)
-			ac.clearOfferedToMaintainSeparation()
+			ac.Sightings.clearOfferedToMaintainSeparation()
 
 			feet := alt.Feet
 			if alt.Relative {
@@ -239,7 +306,7 @@ func (s *Sim) TrafficHasYouInSight(tcw TCW, callsign av.ADSBCallsign) (speech.Co
 		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			s.stopLookingForTraffic(ac.ADSBCallsign)
-			ac.clearOfferedToMaintainSeparation()
+			ac.Sightings.clearOfferedToMaintainSeparation()
 
 			return speech.TrafficAdvisoryIntent{Response: speech.TrafficResponseAcknowledged}
 		})
@@ -281,7 +348,7 @@ func (s *Sim) handleTrafficAdvisory(ac *Aircraft, oclock int, miles, callAlt int
 		slog.Float64("traffic_distance_nm",
 			float64(math.NMDistance2LL(ac.Position(), traffic.Position()))))
 	if s.trafficIsVisible(ac, traffic) {
-		sighting := ac.RecordSighting(traffic.ADSBCallsign, s.State.SimTime)
+		sighting := ac.Sightings.RecordTraffic(traffic.ADSBCallsign, s.State.SimTime)
 		sighting.OfferedToMaintainSeparation = s.Rand.Float32() < 0.3
 		return logResult(speech.TrafficAdvisoryIntent{
 			Response:               speech.TrafficResponseTrafficSeen,
@@ -519,8 +586,8 @@ func (s *Sim) processFutureFieldChecks() {
 		ac, ok := s.Aircraft[callsign]
 		rp := f.ReportingPoint
 		if !ok || ac.ControllerFrequency == "" ||
-			(rp == nil && ac.FieldInSight) ||
-			(rp != nil && ac.SightedReportingPoint != nil && ac.SightedReportingPoint.Id == rp.Id) ||
+			(rp == nil && ac.Sightings.FieldInSight) ||
+			(rp != nil && ac.Sightings.ReportingPoint != nil && ac.Sightings.ReportingPoint.Id == rp.Id) ||
 			(rp != nil && f.ApproachId != ac.Nav.Approach.AssignedId) ||
 			(!f.ClearedWhenAsked && ac.Nav.Approach.EffectivelyCleared()) {
 			delete(s.FutureFieldChecks, callsign)
@@ -529,10 +596,10 @@ func (s *Sim) processFutureFieldChecks() {
 
 		if s.checkVisibility(ac, sightingLocation(ac, rp)).Visible {
 			if rp != nil {
-				ac.SightedReportingPoint = rp
+				ac.Sightings.ReportingPoint = rp
 				s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionReportingPointInSight)
 			} else {
-				ac.FieldInSight = true
+				ac.Sightings.FieldInSight = true
 				s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionFieldInSight)
 			}
 			delete(s.FutureFieldChecks, callsign)
@@ -561,7 +628,7 @@ func (s *Sim) processFutureTrafficChecks() {
 		}
 
 		if s.trafficIsVisible(ac, traffic) {
-			sighting := ac.RecordSighting(f.TrafficCallsign, s.State.SimTime)
+			sighting := ac.Sightings.RecordTraffic(f.TrafficCallsign, s.State.SimTime)
 			sighting.OfferedToMaintainSeparation = false
 			s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionTrafficInSight)
 			delete(s.FutureTrafficChecks, callsign)
@@ -587,7 +654,7 @@ func (s *Sim) checkSpontaneousFieldInSight(ac *Aircraft) {
 	// from landing; wait until the aircraft has descended into the terminal
 	// environment and is nearly ready for an approach clearance.
 	if ac.Altitude()-ac.ArrivalAirportElevation() > maxSpontaneousFieldInSightAGL ||
-		ac.trackMilesToLanding() > ac.FieldReportDistance {
+		ac.trackMilesToLanding() > ac.Sightings.FieldReportDistance {
 		return
 	}
 
@@ -596,9 +663,9 @@ func (s *Sim) checkSpontaneousFieldInSight(ac *Aircraft) {
 		return
 	}
 
-	ac.FieldInSight = true
-	if ac.WillRequestVisualApproach && ac.Nav.Approach.Assigned.Type != av.VisualApproach {
-		ac.RequestedVisualApproach = true
+	ac.Sightings.FieldInSight = true
+	if ac.Sightings.WillRequestVisualApproach && ac.Nav.Approach.Assigned.Type != av.VisualApproach {
+		ac.Sightings.RequestedVisualApproach = true
 		s.enqueuePilotTransmission(ac.ADSBCallsign, ac.ControllerFrequency, PendingTransmissionRequestVisual)
 	} else {
 		s.enqueuePilotTransmission(ac.ADSBCallsign, ac.ControllerFrequency, PendingTransmissionSpontaneousFieldInSight)
@@ -609,7 +676,7 @@ func (s *Sim) checkSpontaneousFieldInSight(ac *Aircraft) {
 // in sight (volunteersSightings) report a reporting point of the charted
 // visual approach they are expecting once one is in view ahead of them.
 func (s *Sim) checkSpontaneousReportingPoint(ac *Aircraft) {
-	if !ac.volunteersSightings() || ac.SightedReportingPoint != nil || ac.ControllerFrequency == "" {
+	if !ac.volunteersSightings() || ac.Sightings.ReportingPoint != nil || ac.ControllerFrequency == "" {
 		return
 	}
 	points := ac.expectedReportingPoints()
@@ -626,7 +693,7 @@ func (s *Sim) checkSpontaneousReportingPoint(ac *Aircraft) {
 			continue
 		}
 		if s.checkVisibility(ac, rp.Location.Point2LL).Visible {
-			ac.SightedReportingPoint = rp
+			ac.Sightings.ReportingPoint = rp
 			s.enqueuePilotTransmission(ac.ADSBCallsign, ac.ControllerFrequency, PendingTransmissionSpontaneousReportingPointInSight)
 			return
 		}

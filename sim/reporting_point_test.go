@@ -119,8 +119,8 @@ func TestReportingPointAdvisory(t *testing.T) {
 
 	switch intent := vs.ReportingPointAdvisory(12, 4); intent.Response {
 	case speech.ReportingPointInSight:
-		if vs.AC.SightedReportingPoint == nil || vs.AC.SightedReportingPoint.Name() != testBridge.Name() {
-			t.Errorf("sighted %+v, want the bridge", vs.AC.SightedReportingPoint)
+		if vs.AC.Sightings.ReportingPoint == nil || vs.AC.Sightings.ReportingPoint.Name() != testBridge.Name() {
+			t.Errorf("sighted %+v, want the bridge", vs.AC.Sightings.ReportingPoint)
 		}
 		if !slices.Equal(intent.Names, testBridge.Names) {
 			t.Errorf("reported with names %v, want %v", intent.Names, testBridge.Names)
@@ -146,8 +146,8 @@ func TestReportingPointAdvisoryWrongDirection(t *testing.T) {
 		if intent := vs.ReportingPointAdvisory(3, 4); intent.Response != speech.ReportingPointLooking {
 			t.Fatalf("got response %v, want looking", intent.Response)
 		}
-		if vs.AC.SightedReportingPoint != nil {
-			t.Fatalf("pilot reported %q in sight", vs.AC.SightedReportingPoint.Name())
+		if vs.AC.Sightings.ReportingPoint != nil {
+			t.Fatalf("pilot reported %q in sight", vs.AC.Sightings.ReportingPoint.Name())
 		}
 		if rp := vs.lookingFor(); rp != nil {
 			if rp.Name() != testBridge.Name() {
@@ -173,7 +173,7 @@ func TestReportingPointAdvisoryIMC(t *testing.T) {
 
 func TestReportingPointAdvisoryAlreadyInSight(t *testing.T) {
 	vs := newReportingPointScenario(t, testBridge)
-	vs.AC.SightedReportingPoint = testBridge
+	vs.AC.Sightings.ReportingPoint = testBridge
 	vs.SetMETAR("KJFK 1/2SM OVC002") // no second look
 
 	for _, oclock := range []int{12, 0} {
@@ -227,7 +227,7 @@ func TestNamedReportingPointCommands(t *testing.T) {
 	} {
 		t.Run(c.command+" with "+c.seen.Id+" in sight", func(t *testing.T) {
 			vs := newReportingPointScenario(t, testBridge, stadium)
-			vs.AC.SightedReportingPoint = c.seen
+			vs.AC.Sightings.ReportingPoint = c.seen
 			vs.SetMETAR("KJFK 1/2SM OVC002")
 			intent, err := vs.Sim.runOneControlCommand(vs.tcw, vs.callsign, c.command, 0)
 			if err != nil {
@@ -275,12 +275,12 @@ func TestExpectApproachResetsReportingPoint(t *testing.T) {
 			appr := *ap.Approaches["V36"]
 			appr.ReportingPoints = reportingPoints(stadium)
 			ap.Approaches["STADIUM"] = &appr
-			vs.AC.SightedReportingPoint = testBridge
+			vs.AC.Sightings.ReportingPoint = testBridge
 			if _, err := vs.Sim.ExpectApproach(vs.tcw, vs.callsign, c.approach); err != nil {
 				t.Fatal(err)
 			}
-			if (vs.AC.SightedReportingPoint == nil) != c.cleared {
-				t.Fatalf("sighted %+v, want cleared = %v", vs.AC.SightedReportingPoint, c.cleared)
+			if (vs.AC.Sightings.ReportingPoint == nil) != c.cleared {
+				t.Fatalf("sighted %+v, want cleared = %v", vs.AC.Sightings.ReportingPoint, c.cleared)
 			}
 			if !c.cleared {
 				return
@@ -290,7 +290,7 @@ func TestExpectApproachResetsReportingPoint(t *testing.T) {
 				t.Errorf("inquiry after reassignment: got %+v, want looking IMC", intent)
 			}
 			vs.SetMETAR("KJFK 10SM CLR")
-			vs.AC.VolunteersSightingsExpectingVisual = true
+			vs.AC.Sightings.VolunteersExpectingVisual = true
 			vs.Sim.checkSpontaneousReportingPoint(vs.AC)
 			if !vs.HasPendingTransmission(PendingTransmissionSpontaneousReportingPointInSight) {
 				t.Error("new approach's landmark was not spontaneously reported")
@@ -327,7 +327,7 @@ func TestLandmarkLookEndsWithItsApproach(t *testing.T) {
 	vs.AdvanceTime(time.Minute)
 	vs.CheckDelayedFieldInSight()
 
-	if vs.HasPendingTransmission(PendingTransmissionReportingPointInSight) || vs.AC.SightedReportingPoint != nil {
+	if vs.HasPendingTransmission(PendingTransmissionReportingPointInSight) || vs.AC.Sightings.ReportingPoint != nil {
 		t.Errorf("pilot reported the previous approach's bridge in sight")
 	}
 	if vs.lookingFor() != nil {
@@ -359,7 +359,7 @@ func TestDelayedReportingPointWithPreviousSighting(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			vs := newReportingPointScenario(t, c.points...)
-			vs.AC.SightedReportingPoint = c.seen
+			vs.AC.Sightings.ReportingPoint = c.seen
 			vs.Sim.FutureFieldChecks[vs.callsign] = &FutureFieldCheck{Time: vs.Sim.State.SimTime,
 				ReportingPoint: stadium, ApproachId: c.approach}
 			vs.AdvanceTime(time.Second)
@@ -367,8 +367,8 @@ func TestDelayedReportingPointWithPreviousSighting(t *testing.T) {
 			if reported := vs.HasPendingTransmission(PendingTransmissionReportingPointInSight); reported != c.report {
 				t.Fatalf("reported = %v, want %v", reported, c.report)
 			}
-			if c.report && vs.AC.SightedReportingPoint.Name() != stadium.Name() {
-				t.Errorf("sighted %q, want stadium", vs.AC.SightedReportingPoint.Name())
+			if c.report && vs.AC.Sightings.ReportingPoint.Name() != stadium.Name() {
+				t.Errorf("sighted %q, want stadium", vs.AC.Sightings.ReportingPoint.Name())
 			}
 			if vs.lookingFor() != nil {
 				t.Error("delayed check was not removed")
@@ -385,10 +385,10 @@ func TestDelayedReportingPointInSight(t *testing.T) {
 	vs.AdvanceTime(time.Second)
 	vs.CheckDelayedFieldInSight()
 
-	if vs.AC.SightedReportingPoint == nil || vs.AC.SightedReportingPoint.Name() != testBridge.Name() {
-		t.Fatalf("sighted %+v, want the bridge", vs.AC.SightedReportingPoint)
+	if vs.AC.Sightings.ReportingPoint == nil || vs.AC.Sightings.ReportingPoint.Name() != testBridge.Name() {
+		t.Fatalf("sighted %+v, want the bridge", vs.AC.Sightings.ReportingPoint)
 	}
-	if vs.AC.FieldInSight {
+	if vs.AC.Sightings.FieldInSight {
 		t.Error("finding the bridge reported the field in sight")
 	}
 	// The controller has named it, so any of its names will do.
@@ -414,7 +414,7 @@ func TestSpontaneousReportingPoint(t *testing.T) {
 		{name: "ahead", rp: testBridge, report: true},
 		{name: "off to the side", rp: withLocation(fromTestPosition(40, 5)), report: true},
 		{name: "doesn't report things", rp: testBridge,
-			setup: func(vs *VisualScenario) { vs.AC.VolunteersSightingsExpectingVisual = false }},
+			setup: func(vs *VisualScenario) { vs.AC.Sightings.VolunteersExpectingVisual = false }},
 		{name: "too close", rp: withLocation(fromTestPosition(0, 2))},
 		{name: "too far", rp: withLocation(fromTestPosition(0, 12))},
 		{name: "too far off the nose", rp: withLocation(fromTestPosition(60, 5))},
@@ -422,11 +422,11 @@ func TestSpontaneousReportingPoint(t *testing.T) {
 		{name: "cleared for the approach", rp: testBridge,
 			setup: func(vs *VisualScenario) { vs.AC.Nav.Approach.Cleared = true }},
 		{name: "already reported", rp: testBridge,
-			setup: func(vs *VisualScenario) { vs.AC.SightedReportingPoint = testBridge }},
+			setup: func(vs *VisualScenario) { vs.AC.Sightings.ReportingPoint = testBridge }},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			vs := newReportingPointScenario(t, c.rp)
-			vs.AC.VolunteersSightingsExpectingVisual = true
+			vs.AC.Sightings.VolunteersExpectingVisual = true
 			if c.setup != nil {
 				c.setup(vs)
 			}
@@ -463,7 +463,7 @@ func TestChartedVisualClearanceRequiresSighting(t *testing.T) {
 		traffic.ADSBCallsign = "AAL5207"
 		traffic.Nav.Approach = nav.Approach{Cleared: true, Assigned: &av.Approach{Type: av.ILSApproach, Runway: "36"}}
 		vs.Sim.Aircraft[traffic.ADSBCallsign] = traffic
-		vs.AC.RecordSighting(traffic.ADSBCallsign, vs.Sim.State.SimTime)
+		vs.AC.Sightings.RecordTraffic(traffic.ADSBCallsign, vs.Sim.State.SimTime)
 	}
 	otherBridge := testReportingPoint("SANMATEO", fromTestPosition(30, 6), "San Mateo bridge", "bridge")
 	bridge := []*av.ReportingPoint{testBridge}
@@ -477,11 +477,11 @@ func TestChartedVisualClearanceRequiresSighting(t *testing.T) {
 		{name: "nothing in sight", points: bridge, refusal: "unable, Dumbarton bridge not in sight"},
 		{name: "nothing in sight, no landmarks", refusal: "unable, we don't have the field in sight"},
 		{name: "landmark in sight", points: bridge,
-			setup: func(vs *VisualScenario) { vs.AC.SightedReportingPoint = testBridge }},
+			setup: func(vs *VisualScenario) { vs.AC.Sightings.ReportingPoint = testBridge }},
 		{name: "another approach's landmark in sight", points: bridge,
-			setup:   func(vs *VisualScenario) { vs.AC.SightedReportingPoint = otherBridge },
+			setup:   func(vs *VisualScenario) { vs.AC.Sightings.ReportingPoint = otherBridge },
 			refusal: "unable, Dumbarton bridge not in sight"},
-		{name: "field in sight", points: bridge, setup: func(vs *VisualScenario) { vs.AC.FieldInSight = true }},
+		{name: "field in sight", points: bridge, setup: func(vs *VisualScenario) { vs.AC.Sightings.FieldInSight = true }},
 		{name: "preceding traffic in sight", points: bridge, setup: precedingTraffic},
 		{name: "restated clearance", points: bridge, setup: func(vs *VisualScenario) { vs.AC.Nav.Approach.Cleared = true }},
 	} {

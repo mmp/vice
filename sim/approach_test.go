@@ -38,7 +38,7 @@ func TestClearanceLeftToExpectedApproach(t *testing.T) {
 		s, callsign := newCommandTestSim(t)
 		ac := s.Aircraft[callsign]
 		ac.Nav.Approach = nav.Approach{}
-		ac.FieldInSight = true
+		ac.Sightings.FieldInSight = true
 		if run(s, callsign, "CVA"); ac.Nav.Approach.Cleared {
 			t.Errorf("CVA with no runway to take was not refused")
 		}
@@ -49,7 +49,7 @@ func TestClearanceLeftToExpectedApproach(t *testing.T) {
 	for _, fieldInSight := range []bool{false, true} {
 		readback := func(expect, command string) string {
 			s, callsign := newCommandTestSim(t)
-			s.Aircraft[callsign].FieldInSight = fieldInSight
+			s.Aircraft[callsign].Sightings.FieldInSight = fieldInSight
 			if expect != "" {
 				run(s, callsign, expect)
 			}

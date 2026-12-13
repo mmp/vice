@@ -276,7 +276,7 @@ func (s *Sim) makeNewVFRDeparture(depart av.ICAOAirportCode, runway av.RunwayID)
 			depState.VFRAttempts++
 		}
 		if err == nil {
-			ac.ReleaseTime = s.State.SimTime
+			ac.Release.Time = s.State.SimTime
 			depState.VFRSuccesses++
 			return ac, nil
 		}

@@ -75,10 +75,10 @@ func (sc *STARSComputer) ReleaseDeparture(callsign av.ADSBCallsign) error {
 		return av.ErrNoAircraftForCallsign
 	}
 
-	if sc.HoldForRelease[idx].Released {
+	if sc.HoldForRelease[idx].Release.Released {
 		return ErrAircraftAlreadyReleased
 	} else {
-		sc.HoldForRelease[idx].Released = true
+		sc.HoldForRelease[idx].Release.Released = true
 		return nil
 	}
 }
@@ -134,7 +134,7 @@ func (sc *STARSComputer) Update(s *Sim) {
 		filters := s.State.FacilityAdaptation.Filters
 
 		drop := func() bool {
-			if ac.TypeOfFlight == av.FlightTypeArrival && !ac.WentAround && inVolumes(filters.ArrivalDrop) {
+			if ac.TypeOfFlight == av.FlightTypeArrival && !ac.GoAround.WentAround && inVolumes(filters.ArrivalDrop) {
 				return true
 			} else if fp := ac.FlightPlan; fp != nil {
 				if fp.LastLocalController != "" && s.State.IsExternalController(fp.TrackingController) &&

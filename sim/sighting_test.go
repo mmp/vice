@@ -261,7 +261,7 @@ func TestFutureFieldCheckRetriesWhenFieldNotVisible(t *testing.T) {
 	}
 
 	sim.processFutureFieldChecks()
-	if ac.FieldInSight {
+	if ac.Sightings.FieldInSight {
 		t.Fatal("aircraft beyond effective range should not report field in sight")
 	}
 	if len(sim.FutureFieldChecks) != 1 {
@@ -320,7 +320,7 @@ func TestAirportInSightInquiryClearsFutureFieldCheckEvenIfAlreadyInSight(t *test
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
 
-	vs.AC.FieldInSight = true
+	vs.AC.Sightings.FieldInSight = true
 	vs.Sim.FutureFieldChecks = map[av.ADSBCallsign]*FutureFieldCheck{
 		vs.callsign: {Time: vs.Sim.State.SimTime.Add(10 * time.Second)},
 	}
@@ -380,7 +380,7 @@ func TestScenarioSpontaneousFieldInSight(t *testing.T) {
 
 	vs.CheckSpontaneousFieldInSight()
 
-	if !vs.AC.FieldInSight {
+	if !vs.AC.Sightings.FieldInSight {
 		t.Error("expected FieldInSight once eligibility holds")
 	}
 	if !vs.HasPendingTransmission(PendingTransmissionSpontaneousFieldInSight) {
@@ -403,7 +403,7 @@ func TestScenarioSpontaneousFieldInSightWaitsUntilCloseToLanding(t *testing.T) {
 	}
 
 	vs.CheckSpontaneousFieldInSight()
-	if vs.AC.FieldInSight || len(vs.PendingTransmissions()) > 0 {
+	if vs.AC.Sightings.FieldInSight || len(vs.PendingTransmissions()) > 0 {
 		t.Fatal("reported the field in sight 25 track miles from landing")
 	}
 
@@ -430,7 +430,7 @@ func TestScenarioSpontaneousFieldInSightSuppressedByAtFixClearance(t *testing.T)
 
 	vs.CheckSpontaneousFieldInSight()
 
-	if vs.AC.FieldInSight {
+	if vs.AC.Sightings.FieldInSight {
 		t.Error("FieldInSight should not be set after at-fix approach clearance")
 	}
 	if vs.HasPendingTransmission(PendingTransmissionSpontaneousFieldInSight) {
@@ -444,14 +444,14 @@ func TestScenarioSpontaneousVisualRequest(t *testing.T) {
 
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
 	vs.ReportsFieldWithin(20)
-	vs.AC.WillRequestVisualApproach = true
+	vs.AC.Sightings.WillRequestVisualApproach = true
 
 	vs.CheckSpontaneousFieldInSight()
 
-	if !vs.AC.FieldInSight {
+	if !vs.AC.Sightings.FieldInSight {
 		t.Error("expected FieldInSight")
 	}
-	if !vs.AC.RequestedVisualApproach {
+	if !vs.AC.Sightings.RequestedVisualApproach {
 		t.Error("expected RequestedVisualApproach")
 	}
 	if !vs.HasPendingTransmission(PendingTransmissionRequestVisual) {
@@ -468,10 +468,10 @@ func TestScenarioVisualRequestWaitsForField(t *testing.T) {
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
 	vs.SetMETAR("KJFK 1SM FG OVC003") // IMC + obscuration
 	vs.ReportsFieldWithin(20)
-	vs.AC.WillRequestVisualApproach = true
+	vs.AC.Sightings.WillRequestVisualApproach = true
 
 	vs.CheckSpontaneousFieldInSight()
-	if vs.AC.FieldInSight || vs.AC.RequestedVisualApproach {
+	if vs.AC.Sightings.FieldInSight || vs.AC.Sightings.RequestedVisualApproach {
 		t.Fatal("should not request visual when field not visible")
 	}
 
@@ -489,9 +489,9 @@ func TestScenarioSpontaneousFieldInSightExpectingVisual(t *testing.T) {
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc, Elevation: 13})
 
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
-	vs.AC.VolunteersSightingsExpectingVisual = true
-	vs.AC.WillRequestVisualApproach = true
-	vs.AC.FieldReportDistance = 20
+	vs.AC.Sightings.VolunteersExpectingVisual = true
+	vs.AC.Sightings.WillRequestVisualApproach = true
+	vs.AC.Sightings.FieldReportDistance = 20
 	vs.AC.Nav.Approach.AssignedId = "_VIS13L"
 	vs.AC.Nav.Approach.Assigned = &av.Approach{
 		Id:        "_VIS13L",
@@ -502,7 +502,7 @@ func TestScenarioSpontaneousFieldInSightExpectingVisual(t *testing.T) {
 
 	vs.CheckSpontaneousFieldInSight()
 
-	if vs.AC.RequestedVisualApproach || vs.HasPendingTransmission(PendingTransmissionRequestVisual) {
+	if vs.AC.Sightings.RequestedVisualApproach || vs.HasPendingTransmission(PendingTransmissionRequestVisual) {
 		t.Error("requested the visual approach it already expects")
 	}
 	if !vs.HasPendingTransmission(PendingTransmissionSpontaneousFieldInSight) {
@@ -585,17 +585,17 @@ func TestTrafficAdvisoryRejectsWrongRangeOnBearing(t *testing.T) {
 func TestSeenTrafficSurvivesWhileVisible(t *testing.T) {
 	sim, ac := makeTrafficInSightSim(t)
 	traffic := addTrafficAtBearing(sim, ac, "DAL456", 180, 2, 0)
-	ac.RecordSighting(traffic.ADSBCallsign, sim.State.SimTime.Add(-3*time.Minute))
+	ac.Sightings.RecordTraffic(traffic.ADSBCallsign, sim.State.SimTime.Add(-3*time.Minute))
 
 	ac.refreshSeenTraffic(sim.State.SimTime, sim.Aircraft)
-	if len(ac.SeenTraffic) != 1 {
+	if len(ac.Sightings.Traffic) != 1 {
 		t.Fatal("expected a sighting of still-visible traffic to be retained past its age")
 	}
 
 	// Now put it behind the aircraft.
 	traffic.Nav.FlightState.Position = math.Offset2LL(ac.Position(), 0, 2)
 	ac.refreshSeenTraffic(sim.State.SimTime, sim.Aircraft)
-	if len(ac.SeenTraffic) != 0 {
+	if len(ac.Sightings.Traffic) != 0 {
 		t.Error("expected a stale sighting to drop once the traffic is behind")
 	}
 }
@@ -665,9 +665,9 @@ func TestTrafficAdvisoryRelativeAltitude(t *testing.T) {
 		t.Fatalf("TrafficAdvisory returned error: %v", err)
 	}
 	looking := vs.Sim.FutureTrafficChecks[vs.callsign]
-	seen := slices.ContainsFunc(vs.AC.SeenTraffic, func(s SeenAircraft) bool { return s.Callsign == "LOW1" })
+	seen := slices.ContainsFunc(vs.AC.Sightings.Traffic, func(s SeenAircraft) bool { return s.Callsign == "LOW1" })
 	if !seen && (looking == nil || looking.TrafficCallsign != "LOW1") {
-		t.Errorf("traffic 2,000 feet below matched neither a sighting nor a pending check: %+v %+v", vs.AC.SeenTraffic, looking)
+		t.Errorf("traffic 2,000 feet below matched neither a sighting nor a pending check: %+v %+v", vs.AC.Sightings.Traffic, looking)
 	}
 }
 
@@ -694,7 +694,7 @@ func TestTrafficNoFactorStopsLooking(t *testing.T) {
 func TestTrafficAdvisoryClearsOfferedStateButKeepsSightingHistory(t *testing.T) {
 	vs := NewVisualScenario(t, math.Point2LL{0, 0}, "13L", math.Point2LL{0, 5.0 / 60}, 180)
 
-	sighting := vs.AC.RecordSighting("DAL456", vs.Sim.State.SimTime.Add(-20*time.Second))
+	sighting := vs.AC.Sightings.RecordTraffic("DAL456", vs.Sim.State.SimTime.Add(-20*time.Second))
 	sighting.OfferedToMaintainSeparation = true
 	vs.Sim.FutureTrafficChecks = map[av.ADSBCallsign]*FutureTrafficCheck{
 		vs.callsign: {TrafficCallsign: "DAL456", Time: vs.Sim.State.SimTime.Add(10 * time.Second)},
@@ -711,8 +711,8 @@ func TestTrafficAdvisoryClearsOfferedStateButKeepsSightingHistory(t *testing.T) 
 	if ti.Response != speech.TrafficResponseLooking {
 		t.Fatalf("expected looking response, got %v", ti.Response)
 	}
-	if len(vs.AC.SeenTraffic) != 1 {
-		t.Fatalf("expected prior sighting history to be preserved, got %d entries", len(vs.AC.SeenTraffic))
+	if len(vs.AC.Sightings.Traffic) != 1 {
+		t.Fatalf("expected prior sighting history to be preserved, got %d entries", len(vs.AC.Sightings.Traffic))
 	}
 	sighting = requireSeenTraffic(t, vs.AC, "DAL456")
 	if sighting.OfferedToMaintainSeparation {
@@ -886,7 +886,7 @@ func TestTrafficInSightInquiryAmbiguousWhenSpreadApart(t *testing.T) {
 func TestTrafficInSightInquiryReaffirmationRespectsIMC(t *testing.T) {
 	sim, ac := makeTrafficInSightSim(t)
 	traffic := addTrafficAtBearing(sim, ac, "DAL456", 180, 2, 0)
-	ac.RecordSighting(traffic.ADSBCallsign, sim.State.SimTime)
+	ac.Sightings.RecordTraffic(traffic.ADSBCallsign, sim.State.SimTime)
 	sim.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1/4SM BR OVC003"}
 
 	intent := sim.handleTrafficInSightInquiry(ac)
@@ -904,7 +904,7 @@ func TestTrafficInSightInquiryReaffirmsRecentSighting(t *testing.T) {
 	addTraffic(sim, ac, "DAL456", -2, 0, 0)   // the one already reported, 2 NM ahead
 	addTraffic(sim, ac, "UAL789", -0.5, 0, 0) // nearer, but never called
 
-	ac.RecordSighting("DAL456", sim.State.SimTime.Add(-3*time.Minute))
+	ac.Sightings.RecordTraffic("DAL456", sim.State.SimTime.Add(-3*time.Minute))
 
 	intent := sim.handleTrafficInSightInquiry(ac)
 	ti, ok := intent.(speech.TrafficAdvisoryIntent)
@@ -914,7 +914,7 @@ func TestTrafficInSightInquiryReaffirmsRecentSighting(t *testing.T) {
 	if ti.Response != speech.TrafficResponseTrafficSeen {
 		t.Fatalf("expected TrafficResponseTrafficSeen, got %v", ti.Response)
 	}
-	if n := len(ac.SeenTraffic); n != 1 {
+	if n := len(ac.Sightings.Traffic); n != 1 {
 		t.Fatalf("expected the existing sighting to be reaffirmed, got %d entries", n)
 	}
 	seen := requireSeenTraffic(t, ac, "DAL456")

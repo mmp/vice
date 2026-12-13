@@ -133,7 +133,7 @@ func TestE2E_STTToSim(t *testing.T) {
 			simSetup: func(s *sim.Sim) {
 				// CVA requires field in sight or visual request
 				for _, ac := range s.Aircraft {
-					ac.FieldInSight = true
+					ac.Sightings.FieldInSight = true
 				}
 			},
 		},

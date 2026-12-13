@@ -112,11 +112,11 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 	// One draw decides both kinds of volunteering, so every pilot who volunteers when expecting an
 	// instrument approach also does when expecting a visual one.
 	r := s.Rand.Float32()
-	ac.VolunteersSightings = r < visualFieldProb
-	ac.VolunteersSightingsExpectingVisual = r < expectedVisualFieldProb
-	if ac.VolunteersSightingsExpectingVisual {
-		ac.WillRequestVisualApproach = s.Rand.Float32() < visualRequestProb
-		ac.FieldReportDistance = s.Rand.Float32Range(minFieldReportDistance, maxFieldReportDistance)
+	ac.Sightings.Volunteers = r < visualFieldProb
+	ac.Sightings.VolunteersExpectingVisual = r < expectedVisualFieldProb
+	if ac.Sightings.VolunteersExpectingVisual {
+		ac.Sightings.WillRequestVisualApproach = s.Rand.Float32() < visualRequestProb
+		ac.Sightings.FieldReportDistance = s.Rand.Float32Range(minFieldReportDistance, maxFieldReportDistance)
 	}
 
 	if err := s.ERAMComputer.AssignSquawk(ac, &nasFp, s.Rand); err != nil {

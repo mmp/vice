@@ -105,28 +105,11 @@ type Aircraft struct {
 	// frequency.
 	ControllerFrequency ControlPosition
 
-	HoldForRelease        bool
-	Released              bool // only used for hold for release
-	ReleaseTime           Time
-	UncontrolledDeparture bool // departing an airport without an operating tower; the pilot calls for the release
-	NextReleaseCall       Time // when a pilot waiting for a release next calls for it
-	EarliestDeparture     Time // a release time; zero if released to go at once
-	ReleaseVoidTime       Time // zero if the release has no void time
-	MissedVoidTime        bool
-	WaitingForLaunch      bool // for departures
-	MissingFlightPlan     bool
+	Release           Release
+	WaitingForLaunch  bool // for departures
+	MissingFlightPlan bool
 
-	GoAroundDistance *float32
-
-	// Set when tower sends aircraft around for spacing; affects the contact message.
-	SentAroundForSpacing bool
-	// Set when a spacing check rolled "no go-around"; prevents re-rolling every tick.
-	SpacingGoAroundDeclined bool
-	// Set when going around on runway heading (vs a specific assigned heading).
-	GoAroundOnRunwayHeading bool
-	// Set when the aircraft has gone around; prevents the arrival drop
-	// filter from dropping its flight plan.
-	WentAround bool
+	GoAround GoAround
 
 	// Departure related state
 	DepartureContactAltitude float32 // 0 = waiting for /tc point, -1 = already contacted departure
@@ -162,33 +145,7 @@ type Aircraft struct {
 	// Empty if the pilot did not report having ATIS.
 	ReportedATIS string
 
-	// SeenTraffic tracks traffic the pilot has reported in sight, ordered
-	// from oldest to newest.
-	SeenTraffic []SeenAircraft
-
-	// FieldInSight is set when the pilot has confirmed the airport is in sight
-	// (either via AP command response or spontaneous report).
-	FieldInSight bool
-
-	// SightedReportingPoint is the reporting point of an expected charted
-	// visual approach that the pilot has reported in sight, if any.
-	SightedReportingPoint *av.ReportingPoint
-
-	// RequestedVisualApproach is set when the pilot has spontaneously requested
-	// the visual approach (field in sight). Prevents repeated requests.
-	RequestedVisualApproach bool
-	// VolunteersSightings is decided at aircraft creation: whether this pilot spontaneously reports
-	// the field in sight when eligible, or, when expecting a charted visual approach, one of its
-	// reporting points. VolunteersSightingsExpectingVisual decides it instead while the pilot
-	// expects a visual approach of either kind.
-	VolunteersSightings                bool
-	VolunteersSightingsExpectingVisual bool
-	// WillRequestVisualApproach is decided at aircraft creation: whether this pilot's spontaneous
-	// report of the field in sight also requests the visual approach.
-	WillRequestVisualApproach bool
-	// FieldReportDistance is decided at aircraft creation: the pilot spontaneously reports the
-	// field in sight only once the estimated track miles to landing are within it.
-	FieldReportDistance float32
+	Sightings Sightings
 
 	// ReportEstablished is set when the controller asked the pilot to report
 	// established on the approach they are cleared for; the pilot reports
@@ -218,46 +175,8 @@ func (ac *Aircraft) GetRadarTrack(now Time) av.RadarTrack {
 	}
 }
 
-func (ac *Aircraft) clearOfferedToMaintainSeparation() {
-	for i := range ac.SeenTraffic {
-		ac.SeenTraffic[i].OfferedToMaintainSeparation = false
-	}
-}
-
-// RecordSighting refreshes an existing sighting or appends a new one,
-// keeping the slice ordered from oldest to newest.
-func (ac *Aircraft) RecordSighting(traffic av.ADSBCallsign, now Time) *SeenAircraft {
-	for i := range ac.SeenTraffic {
-		if ac.SeenTraffic[i].Callsign != traffic {
-			continue
-		}
-
-		seen := ac.SeenTraffic[i]
-		seen.SightedTime = now
-		ac.SeenTraffic = slices.Delete(ac.SeenTraffic, i, i+1)
-		ac.SeenTraffic = append(ac.SeenTraffic, seen)
-		return &ac.SeenTraffic[len(ac.SeenTraffic)-1]
-	}
-
-	ac.SeenTraffic = append(ac.SeenTraffic, SeenAircraft{
-		Callsign:    traffic,
-		SightedTime: now,
-	})
-	return &ac.SeenTraffic[len(ac.SeenTraffic)-1]
-}
-
-// RecentSighting returns the pilot's most recent sighting, or nil if they aren't
-// holding any. refreshSeenTraffic has already dropped the ones that have gone
-// stale, so anything still here is live.
-func (ac *Aircraft) RecentSighting() *SeenAircraft {
-	if n := len(ac.SeenTraffic); n > 0 {
-		return &ac.SeenTraffic[n-1]
-	}
-	return nil
-}
-
 // maybeSetGoAround determines if an arrival should attempt a go-around and
-// sets the GoAroundDistance if so. Go-arounds only occur for IFR aircraft
+// sets GoAround.Distance if so. Go-arounds only occur for IFR aircraft
 // that will be handed off to a human controller (checked via HumanHandoff
 // waypoint), subject to the configured GoAroundRate probability.
 func (ac *Aircraft) maybeSetGoAround(goAroundRate float32, r *rand.Rand) {
@@ -272,7 +191,7 @@ func (ac *Aircraft) maybeSetGoAround(goAroundRate float32, r *rand.Rand) {
 		return
 	}
 	d := r.Float32Range(0.1, 0.7)
-	ac.GoAroundDistance = &d
+	ac.GoAround.Distance = &d
 }
 
 // volunteersSightings reports whether the pilot spontaneously reports the
@@ -282,9 +201,9 @@ func (ac *Aircraft) maybeSetGoAround(goAroundRate float32, r *rand.Rand) {
 func (ac *Aircraft) volunteersSightings() bool {
 	if appr := ac.Nav.Approach.Assigned; appr != nil &&
 		(appr.Type == av.VisualApproach || appr.Type == av.ChartedVisualApproach) {
-		return ac.VolunteersSightingsExpectingVisual
+		return ac.Sightings.VolunteersExpectingVisual
 	}
-	return ac.VolunteersSightings
+	return ac.Sightings.Volunteers
 }
 
 // canReportFieldInSight reports whether an aircraft is eligible to
@@ -293,7 +212,8 @@ func (ac *Aircraft) volunteersSightings() bool {
 // must not have already reported the field. A pilot expecting a charted
 // visual approach reports its reporting points instead.
 func (ac *Aircraft) canReportFieldInSight() bool {
-	if ac.IsDeparture() || ac.FieldInSight || ac.RequestedVisualApproach || ac.ControllerFrequency == "" {
+	if ac.IsDeparture() || ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach ||
+		ac.ControllerFrequency == "" {
 		return false
 	}
 	if ac.Nav.Approach.AssignedId == "" || ac.Nav.Approach.EffectivelyCleared() {
@@ -340,7 +260,7 @@ func (ac *Aircraft) canSeeTraffic(traffic *Aircraft) bool {
 // sighting is good for a little longer, while one the pilot was told to follow or
 // keep visual separation from ends the moment sight is lost.
 func (ac *Aircraft) refreshSeenTraffic(now Time, aircraft map[av.ADSBCallsign]*Aircraft) {
-	ac.SeenTraffic = util.FilterSliceInPlace(ac.SeenTraffic,
+	ac.Sightings.Traffic = util.FilterSliceInPlace(ac.Sightings.Traffic,
 		func(seen SeenAircraft) bool {
 			traffic, ok := aircraft[seen.Callsign]
 			if !ok {
@@ -841,7 +761,7 @@ func (ac *Aircraft) ExpectApproach(id string, ap *av.Airport) speech.CommandInte
 	previous := ac.Nav.Approach.Assigned
 	intent := ac.Nav.ExpectApproach(id, ea, ac.STARRunwayWaypoints)
 	if ac.Nav.Approach.Assigned != previous {
-		ac.SightedReportingPoint = nil
+		ac.Sightings.ReportingPoint = nil
 	}
 	return intent
 }
@@ -850,7 +770,7 @@ func (ac *Aircraft) ExpectRunway(rwy av.RunwayID) speech.CommandIntent {
 	previous := ac.Nav.Approach.Assigned
 	intent := ac.Nav.ExpectRunway(rwy, ac.STARRunwayWaypoints[rwy])
 	if ac.Nav.Approach.Assigned != previous {
-		ac.SightedReportingPoint = nil
+		ac.Sightings.ReportingPoint = nil
 	}
 	return intent
 }

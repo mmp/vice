@@ -267,13 +267,13 @@ func (s *Sim) contactApplies(pc PendingContact) bool {
 		return ac.Nav.Approach.Cleared
 
 	case PendingTransmissionReportingPointInSight:
-		return ac.SightedReportingPoint != nil
+		return ac.Sightings.ReportingPoint != nil
 
 	case PendingTransmissionEstablished:
 		return ac.Nav.EstablishedOnApproach()
 
 	case PendingTransmissionSpontaneousReportingPointInSight:
-		return ac.SightedReportingPoint != nil && !ac.Nav.Approach.EffectivelyCleared()
+		return ac.Sightings.ReportingPoint != nil && !ac.Nav.Approach.EffectivelyCleared()
 
 	case PendingTransmissionReleaseRequest:
 		return ac.waitingForRelease()
@@ -517,10 +517,10 @@ func (s *Sim) deliverContact(pc PendingContact, pt PilotTransmission) {
 		}
 
 	case PendingTransmissionGoAround:
-		ac.SentAroundForSpacing = false
+		ac.GoAround.SentForSpacing = false
 
 	case PendingTransmissionReleaseRequest:
-		ac.NextReleaseCall = s.State.SimTime.Add(s.Rand.DurationRange(3*time.Minute, 5*time.Minute))
+		ac.Release.NextCall = s.State.SimTime.Add(s.Rand.DurationRange(3*time.Minute, 5*time.Minute))
 
 	case PendingTransmissionCancelIFR:
 		// The pilot flies the rest of the approach visually.
@@ -904,7 +904,7 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 		rt = speech.MakeContactTransmission("[we have the field in sight now|field in sight|we have the airport in sight now]")
 
 	case PendingTransmissionReportingPointInSight, PendingTransmissionSpontaneousReportingPointInSight:
-		rp := ac.SightedReportingPoint
+		rp := ac.Sightings.ReportingPoint
 		if pc.Type == PendingTransmissionReportingPointInSight {
 			// The controller named it, so any of its names will do.
 			rt = speech.MakeContactTransmission("[{rp} in sight now|{rp} in sight]", rand.SampleSlice(r, rp.Names))
@@ -928,12 +928,12 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 		} else {
 			rt.Add("[at|] {alt}", currentAlt)
 		}
-		if ac.GoAroundOnRunwayHeading {
+		if ac.GoAround.OnRunwayHeading {
 			rt.Add("[runway heading|on a runway heading]")
 		} else if ac.Nav.Heading.Assigned != nil {
 			rt.Add("heading {hdg}", int(*ac.Nav.Heading.Assigned+0.5))
 		}
-		if ac.SentAroundForSpacing {
+		if ac.GoAround.SentForSpacing {
 			rt.Add("[tower sent us around for spacing|we were sent around for spacing]")
 		}
 		rt.Type = speech.RadioTransmissionUnexpected

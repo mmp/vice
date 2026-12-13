@@ -215,7 +215,7 @@ func TestContactGoesStale(t *testing.T) {
 	clear := func(s *Sim, ac *Aircraft) { ac.Nav.Approach.Cleared = true }
 	intercepted := func(ac *Aircraft) { ac.Nav.Approach.InterceptState = nav.OnApproachCourse }
 	cleared := func(ac *Aircraft) { ac.Nav.Approach.Cleared = true }
-	sighted := func(ac *Aircraft) { ac.SightedReportingPoint = &av.ReportingPoint{Names: []string{"Bridge"}} }
+	sighted := func(ac *Aircraft) { ac.Sightings.ReportingPoint = &av.ReportingPoint{Names: []string{"Bridge"}} }
 	airborne := func(ac *Aircraft) { ac.Nav.Perf.Speed.V2 = 80; ac.Nav.FlightState.IAS = 120 }
 	landing := func(s *Sim, ac *Aircraft) { ac.Nav.FlightState.IAS = 60 }
 
@@ -616,7 +616,7 @@ func TestPilotTransmissionLifecycle(t *testing.T) {
 // random numbers and words it the same way each time.
 func TestPublishingPilotTransmissionsLeavesSimRandAlone(t *testing.T) {
 	sighted := func(ac *Aircraft) {
-		ac.SightedReportingPoint = &av.ReportingPoint{Names: []string{"Dumbarton bridge", "bridge"}}
+		ac.Sightings.ReportingPoint = &av.ReportingPoint{Names: []string{"Dumbarton bridge", "bridge"}}
 	}
 	setup := map[PendingTransmissionType]func(*Aircraft){
 		PendingTransmissionRequestApproachClearance: func(ac *Aircraft) {

@@ -80,7 +80,7 @@ func (s *Sim) ClearedApproach(tcw TCW, callsign av.ADSBCallsign, approach string
 						Position: traffic.Position(),
 						Route:    traffic.Nav.Waypoints,
 					}
-				} else if !ac.FieldInSight && !ac.RequestedVisualApproach {
+				} else if !ac.Sightings.FieldInSight && !ac.Sightings.RequestedVisualApproach {
 					return speech.MakeUnableIntent("unable, we don't have the field in sight")
 				}
 
@@ -193,10 +193,10 @@ func (s *Sim) refuseChartedVisualClearance(ac *Aircraft, approach string) speech
 		return nil
 	}
 
-	if ac.FieldInSight || ac.RequestedVisualApproach {
+	if ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach {
 		return nil
 	}
-	if seen := ac.SightedReportingPoint; seen != nil && appr.ReportingPoints[seen.Id] != nil {
+	if seen := ac.Sightings.ReportingPoint; seen != nil && appr.ReportingPoints[seen.Id] != nil {
 		return nil
 	}
 	if traffic, _ := s.recentApproachTrafficInSightForRunway(ac, appr.Runway); traffic != nil {
@@ -310,8 +310,8 @@ func (s *Sim) CancelApproachClearance(tcw TCW, callsign av.ADSBCallsign) (speech
 // together with ac's sighting of it. The pilot keeps it for as long as they can
 // still see it out the window, however long ago the controller called it.
 func (s *Sim) recentApproachTrafficInSightForRunway(ac *Aircraft, runway av.RunwayID) (*Aircraft, *SeenAircraft) {
-	for i := len(ac.SeenTraffic) - 1; i >= 0; i-- {
-		seen := &ac.SeenTraffic[i]
+	for i := len(ac.Sightings.Traffic) - 1; i >= 0; i-- {
+		seen := &ac.Sightings.Traffic[i]
 		traffic, ok := s.Aircraft[seen.Callsign]
 		if !ok || !traffic.Nav.Approach.Cleared || traffic.Nav.Approach.Assigned == nil {
 			continue

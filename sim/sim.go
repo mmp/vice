@@ -222,18 +222,13 @@ type lastSTTCommand struct {
 	ReportedATIS           string
 	ConditionalContact     *ConditionalContact
 	WentAround             bool
-	Released               bool
 	SentToAirportFrequency bool
 	IFRCancellationTCP     TCP
-	// ReleaseTime, EarliestDeparture, and ReleaseVoidTime restore a
-	// release that the transmission replaced. NextReleaseCall and
-	// CancelIFRPending undo what "standby" and "report cancellation of IFR"
-	// did to the pilot's calls.
-	ReleaseTime       Time
-	EarliestDeparture Time
-	ReleaseVoidTime   Time
-	NextReleaseCall   Time
-	CancelIFRPending  bool
+	// Release restores a release that the transmission replaced. Its
+	// NextCall and CancelIFRPending undo what "standby" and "report
+	// cancellation of IFR" did to the pilot's calls.
+	Release          Release
+	CancelIFRPending bool
 	// LeavingFrequency is the pilot's pending departure from the frequency
 	// after "radar service terminated", if any.
 	LeavingFrequency *FutureFrequencyChange

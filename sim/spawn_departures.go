@@ -237,7 +237,7 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 
 	// How the departure gets its release is decided when it leaves the
 	// gate; see decideRelease.
-	ac.HoldForRelease = ap.HoldForRelease || exitRoute.HoldForRelease
+	ac.Release.Hold = ap.HoldForRelease || exitRoute.HoldForRelease
 	s.assignDepartureController(ac, &nasFp, ap, exitRoute, departureAirport, runway)
 
 	// Adapted scratchpads are per-area, so this must follow the controller assignment above.
@@ -339,7 +339,7 @@ func (s *Sim) assignDepartureController(ac *Aircraft, nasFp *FlightPlan,
 			nasFp.InboundHandoffController = exitRoute.HandoffController
 			ac.ControllerFrequency = ctrl
 			ac.DepartureContactAltitude = -1
-			ac.HoldForRelease = false
+			ac.Release.Hold = false
 			return
 		}
 	}
@@ -472,12 +472,12 @@ func (s *Sim) processGateDepartures(depState *RunwayLaunchState, now Time) {
 
 		ac := s.Aircraft[dep.ADSBCallsign]
 		s.decideRelease(ac)
-		if ac.HoldForRelease {
+		if ac.Release.Hold {
 			depState.Gate[i].RequestReleaseTime = now.Add(s.Rand.DurationRange(60*time.Second, 120*time.Second))
-			ac.NextReleaseCall = depState.Gate[i].RequestReleaseTime
+			ac.Release.NextCall = depState.Gate[i].RequestReleaseTime
 			// With no tower to enter the request in a coordination list
 			// or to ask for the release, the pilot calls for it.
-			if !ac.UncontrolledDeparture {
+			if !ac.Release.Uncontrolled {
 				s.STARSComputer.AddHeldDeparture(ac)
 			}
 			depState.Held = append(depState.Held, depState.Gate[i])

@@ -664,8 +664,8 @@ func (s *Sim) MaintainVisualSeparation(tcw TCW, callsign av.ADSBCallsign) (speec
 	return s.dispatchAircraftCommand(tcw, callsign,
 		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if sighting := ac.RecentSighting(); sighting != nil {
-				ac.clearOfferedToMaintainSeparation()
+			if sighting := ac.Sightings.RecentTraffic(); sighting != nil {
+				ac.Sightings.clearOfferedToMaintainSeparation()
 				sighting.MaintainingVisualSeparation = true
 				return speech.VisualSeparationIntent{}
 			}
@@ -689,12 +689,12 @@ func (s *Sim) ApproveVisualSeparation(tcw TCW, callsign av.ADSBCallsign) (speech
 	return s.dispatchAircraftCommand(tcw, callsign,
 		s.checkCanCommand,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			for i := len(ac.SeenTraffic) - 1; i >= 0; i-- {
-				sighting := &ac.SeenTraffic[i]
+			for i := len(ac.Sightings.Traffic) - 1; i >= 0; i-- {
+				sighting := &ac.Sightings.Traffic[i]
 				if !sighting.OfferedToMaintainSeparation {
 					continue
 				}
-				ac.clearOfferedToMaintainSeparation()
+				ac.Sightings.clearOfferedToMaintainSeparation()
 				sighting.MaintainingVisualSeparation = true
 				break
 			}
@@ -771,10 +771,10 @@ func (s *Sim) RadarServicesTerminated(tcw TCW, callsign av.ADSBCallsign, delayRe
 func (s *Sim) GoAhead(tcw TCW, callsign av.ADSBCallsign) error {
 	_, err := s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if ac.UncontrolledDeparture && ac.waitingForRelease() {
+			if ac.Release.Uncontrolled && ac.waitingForRelease() {
 				// The pilot told to stand by makes their request again.
 				s.dropPendingContacts(callsign, PendingTransmissionReleaseRequest)
-				ac.NextReleaseCall = s.State.SimTime
+				ac.Release.NextCall = s.State.SimTime
 				s.callForRelease(ac)
 				return nil
 			}
