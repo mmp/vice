@@ -220,54 +220,12 @@ func (s *Sim) SayApproachRequest(tcw TCW, callsign av.ADSBCallsign) (speech.Comm
 			if !ac.IsArrival() {
 				return notLandingHere
 			}
-			return speech.ApproachRequestIntent{Approach: s.requestedApproach(ac)}
+			if ac.ApproachRequest != "" {
+				return speech.ApproachRequestIntent{Approach: s.approachFullName(ac.ArrivalAirport, ac.ApproachRequest)}
+			}
+			_, name := s.requestedApproach(ac)
+			return speech.ApproachRequestIntent{Approach: name}
 		})
-}
-
-// requestedApproach returns the full name of the approach a pilot asks
-// for: one to a runway in use for arrivals, or a visual approach to one if
-// the weather allows it. Pilots mostly ask for an ILS or a visual, less
-// often for an RNAV, and rarely for anything else. A pilot asked again
-// asks for the same approach. It returns "" if there is none.
-func (s *Sim) requestedApproach(ac *Aircraft) string {
-	ap := s.State.Airports[ac.ArrivalAirport]
-	if ap == nil {
-		return ""
-	}
-	weight := func(t av.ApproachType) int {
-		switch t {
-		case av.ILSApproach, av.VisualApproach, av.ChartedVisualApproach:
-			return 6
-		case av.RNAVApproach:
-			return 3
-		default:
-			return 1
-		}
-	}
-	type option struct {
-		name   string
-		weight int
-	}
-	var options []option
-	vmc := s.airportIsVMC(ac.ArrivalAirport)
-	runways := s.State.ActiveArrivalRunways(ac.ArrivalAirport)
-	if vmc {
-		for _, rwy := range runways {
-			options = append(options, option{"Visual Approach Runway " + string(rwy), weight(av.VisualApproach)})
-		}
-	}
-	for _, id := range slices.Sorted(maps.Keys(ap.Approaches)) {
-		appr := ap.Approaches[id]
-		if slices.Contains(runways, appr.Runway) && (vmc || appr.Type != av.ChartedVisualApproach) {
-			options = append(options, option{appr.FullName, weight(appr.Type)})
-		}
-	}
-	slices.SortStableFunc(options, func(a, b option) int { return strings.Compare(a.name, b.name) })
-
-	h := fnv.New64a()
-	h.Write([]byte(ac.ADSBCallsign))
-	o, _ := rand.SampleWeighted(rand.New(h.Sum64()), options, func(o option) int { return o.weight })
-	return o.name
 }
 
 // ReportEstablished asks the pilot of an aircraft cleared for an approach
@@ -341,7 +299,9 @@ func (s *Sim) InterceptNamedApproach(tcw TCW, callsign av.ADSBCallsign, approach
 func (s *Sim) CancelApproachClearance(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			return ac.CancelApproachClearance()
+			intent := ac.CancelApproachClearance()
+			s.dropVoidAirportSwitch(ac)
+			return intent
 		})
 }
 
@@ -367,4 +327,124 @@ func (s *Sim) recentApproachTrafficInSightForRunway(ac *Aircraft, runway av.Runw
 		}
 	}
 	return nil, nil
+}
+
+// requestApproachAtSpawn has an IFR arrival to an airport without an
+// operating tower that starts out on a human controller's frequency expect
+// the approach it would ask for: it never calls to ask.
+func (s *Sim) requestApproachAtSpawn(ac *Aircraft) {
+	if ac.FlightRules != av.FlightRulesIFR || !s.landingWithoutTower(ac) || ac.ControllerFrequency == "" ||
+		s.isVirtualController(ac.ControllerFrequency) || ac.Nav.Approach.Assigned != nil {
+		return
+	}
+	if ac.ApproachRequest, _ = s.requestedApproach(ac); ac.ApproachRequest != "" {
+		s.expectApproachRequest(ac)
+	}
+}
+
+// requestApproachOnContact decides the approach that an arrival checking in
+// with tcp asks for, and reports whether it asks for one. An IFR arrival to
+// an airport without an operating tower asks when it first calls a TRACON
+// controller in the facility, unless it already expects an approach.
+func (s *Sim) requestApproachOnContact(ac *Aircraft, tcp TCP, fromPos ControlPosition) bool {
+	if ac.FlightRules != av.FlightRulesIFR || ac.IsDeparture() || ac.Nav.Approach.Assigned != nil ||
+		!s.landingWithoutTower(ac) || !s.isTRACONController(ControlPosition(tcp)) || !s.isFirstFacilityContact(fromPos) {
+		return false
+	}
+	if ac.ApproachRequest == "" {
+		ac.ApproachRequest, _ = s.requestedApproach(ac)
+	}
+	return ac.ApproachRequest != ""
+}
+
+// expectApproachRequest has the pilot expect the approach they request;
+// the controller who hears the request need not say to expect it.
+func (s *Sim) expectApproachRequest(ac *Aircraft) {
+	if ap := s.State.Airports[ac.ArrivalAirport]; ap != nil {
+		ac.ExpectApproach(ac.ApproachRequest, ap)
+	}
+}
+
+// addApproachRequest adds the pilot's request for their approach to what
+// they say on first contact: "request the RNAV 20 into Meriden".
+func (s *Sim) addApproachRequest(rt *speech.RadioTransmission, ac *Aircraft) {
+	name := s.approachFullName(ac.ArrivalAirport, ac.ApproachRequest)
+	if name == "" {
+		return
+	}
+	rt.Add("[request the|looking for the|we'd like the|] {appr} [into|at] {airport}", name, ac.ArrivalAirport)
+}
+
+// approachFullName returns the full name of the approach that the scenario
+// identifies as id at the airport, or "" if it has none.
+func (s *Sim) approachFullName(icao av.ICAOAirportCode, id string) string {
+	if rwy, ok := strings.CutPrefix(id, "_VIS"); ok {
+		return "Visual Approach Runway " + rwy
+	}
+	if ap := s.State.Airports[icao]; ap != nil {
+		if appr, ok := ap.Approaches[id]; ok {
+			return appr.FullName
+		}
+	}
+	return ""
+}
+
+// requestedApproach returns the scenario id and the full name of the
+// approach a pilot asks for: one to a runway in use for arrivals, or a
+// visual approach to one if the weather allows it. If there is none, as in
+// instrument conditions with only visual approaches to the runways in use,
+// the pilot asks for an instrument approach to another runway. Pilots mostly
+// ask for an ILS or a visual, less often for an RNAV, and rarely for
+// anything else. A pilot asked again asks for the same approach. It returns
+// "" if there is none.
+func (s *Sim) requestedApproach(ac *Aircraft) (id, name string) {
+	ap := s.State.Airports[ac.ArrivalAirport]
+	if ap == nil {
+		return "", ""
+	}
+	weight := func(t av.ApproachType) int {
+		switch t {
+		case av.ILSApproach, av.VisualApproach, av.ChartedVisualApproach:
+			return 6
+		case av.RNAVApproach:
+			return 3
+		default:
+			return 1
+		}
+	}
+	type option struct {
+		id, name string
+		weight   int
+	}
+	var options []option
+	vmc := s.airportIsVMC(ac.ArrivalAirport)
+	runways := s.State.ActiveArrivalRunways(ac.ArrivalAirport)
+	if vmc {
+		for _, rwy := range runways {
+			options = append(options, option{"_VIS" + string(rwy), "Visual Approach Runway " + string(rwy),
+				weight(av.VisualApproach)})
+		}
+	}
+	for _, id := range slices.Sorted(maps.Keys(ap.Approaches)) {
+		appr := ap.Approaches[id]
+		visual := appr.Type == av.VisualApproach || appr.Type == av.ChartedVisualApproach
+		if slices.Contains(runways, appr.Runway) && (vmc || !visual) {
+			options = append(options, option{id, appr.FullName, weight(appr.Type)})
+		}
+	}
+	// With no approach to a runway in use that the weather allows, the
+	// pilot asks for an instrument approach to another runway.
+	if len(options) == 0 {
+		for _, id := range slices.Sorted(maps.Keys(ap.Approaches)) {
+			if appr := ap.Approaches[id]; appr.Type != av.VisualApproach && appr.Type != av.ChartedVisualApproach {
+				options = append(options, option{id, appr.FullName, weight(appr.Type)})
+			}
+		}
+	}
+	slices.SortStableFunc(options, func(a, b option) int { return strings.Compare(a.name, b.name) })
+
+	h := fnv.New64a()
+	h.Write([]byte(ac.ADSBCallsign))
+	o, _ := rand.SampleWeighted(rand.New(h.Sum64()), options, func(o option) int { return o.weight })
+	return o.id, o.name
 }

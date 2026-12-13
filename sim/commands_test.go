@@ -59,6 +59,34 @@ func TestDescendViaDropsAltitudeRequest(t *testing.T) {
 	}
 }
 
+// An approved change to the advisory frequency at a fix ends with the
+// approach clearance it came with, as a tower contact does; a frequency
+// change to the next controller at a fix doesn't depend on it.
+func TestAdvisoryAtFixEndsWithClearance(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.ArrivalAirport = "KMMK"
+	ac.FlightPlan.TrackingController = "125.0"
+	ac.Nav.Approach.Cleared = true
+	if res := s.RunControlCommands(E2ETCW(), callsign, "AROSLY/FC", 0, 0, "", false); res.Error != nil {
+		t.Fatal(res.Error)
+	}
+	if fc := ac.ConditionalContact; fc == nil || !fc.AirportFrequency {
+		t.Fatalf("contact at ROSLY %+v; want one to the airport's frequency", fc)
+	}
+	s.RunControlCommands(E2ETCW(), callsign, "CAC", 0, 0, "", false)
+	ac.dropVoidAirportContact()
+	if ac.ConditionalContact != nil {
+		t.Error("the change to advisory at ROSLY outlived the approach clearance")
+	}
+
+	ac.ConditionalContact = &ConditionalContact{Fix: "ROSLY", Command: "FC", TCW: E2ETCW()}
+	ac.dropVoidAirportContact()
+	if ac.ConditionalContact == nil {
+		t.Error("a frequency change to the next controller ended with the approach clearance")
+	}
+}
+
 // TestTowerContactAtFixEndsWithClearance checks that a tower contact at a fix
 // stands while the approach clearance it came with does, and ends with it.
 func TestTowerContactAtFixEndsWithClearance(t *testing.T) {
@@ -68,12 +96,12 @@ func TestTowerContactAtFixEndsWithClearance(t *testing.T) {
 	if res := s.RunControlCommands(E2ETCW(), callsign, "AROSLY/TO", 0, 0, "", false); res.Error != nil {
 		t.Fatal(res.Error)
 	}
-	ac.dropVoidTowerContact()
+	ac.dropVoidAirportContact()
 	if ac.ConditionalContact == nil {
 		t.Fatal("tower contact at ROSLY dropped while cleared")
 	}
 	s.RunControlCommands(E2ETCW(), callsign, "CAC", 0, 0, "", false)
-	ac.dropVoidTowerContact()
+	ac.dropVoidAirportContact()
 	if ac.ConditionalContact != nil {
 		t.Errorf("tower contact at %s outlived the approach clearance", ac.ConditionalContact.Fix)
 	}

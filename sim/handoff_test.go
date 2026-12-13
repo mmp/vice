@@ -12,8 +12,10 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/navtrace"
+	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 )
 
@@ -350,5 +352,239 @@ func TestHandedOutTrackPermissions(t *testing.T) {
 	}
 	if s.TCWCanModifyFlightPlan("TCW2", fp) || s.TCWCanPointOut("TCW2", fp) {
 		t.Errorf("another position can amend or point out the track")
+	}
+}
+
+func TestUncontrolledArrivalFrequencyChange(t *testing.T) {
+	db.InitDB()
+	s := NewTestSim(testLogger())
+	ac := MakeTestAircraft("N123AB", "18")
+	ac.ArrivalAirport = "KMMK"
+	ac.FlightRules = av.FlightRulesIFR
+	s.Aircraft[ac.ADSBCallsign] = ac
+
+	// There's no tower to go to, and an IFR aircraft not cleared for an
+	// approach doesn't leave the frequency.
+	for _, cmd := range []string{"TO", "FC"} {
+		intent, err := s.runOneControlCommand(E2ETCW(), "N123AB", cmd, 0)
+		if _, unable := intent.(speech.Refusal); err != nil || !unable {
+			t.Errorf("%s: %#v, %v; want unable", cmd, intent, err)
+		}
+	}
+
+	ac.Nav.Approach.Cleared = true
+	intent, err := s.runOneControlCommand(E2ETCW(), "N123AB", "FC", 0)
+	if c, ok := intent.(speech.ContactIntent); err != nil || !ok || c.Type != speech.ContactAdvisory {
+		t.Fatalf("FC: %#v, %v; want a change to advisory", intent, err)
+	}
+	if ex := s.pendingFrequencyExit("N123AB"); ex == nil {
+		t.Error("FC: the pilot isn't leaving the frequency")
+	}
+	if !ac.SentToAirportFrequency {
+		t.Error("FC: the pilot will still ask to change to advisory")
+	}
+
+	intent, err = s.runOneControlCommand(E2ETCW(), "N123AB", "REPCIFR", 0)
+	if _, ok := intent.(speech.ReportIFRCancellationIntent); err != nil || !ok {
+		t.Errorf("REPCIFR: %#v, %v", intent, err)
+	}
+}
+
+// A pilot who cancels IFR as the controller approves the change to the
+// advisory frequency reports the cancellation before leaving the
+// frequency, and is VFR from then on.
+func TestCancelIFRBeforeAdvisory(t *testing.T) {
+	db.InitDB()
+	s := NewTestSim(testLogger())
+	ac := MakeTestAircraft("N123AB", "18")
+	ac.ArrivalAirport = "KMMK"
+	ac.FlightRules = av.FlightRulesIFR
+	ac.Nav.Approach.Cleared = true
+	s.Aircraft[ac.ADSBCallsign] = ac
+	s.addPendingContact(PendingContact{ADSBCallsign: "N123AB", TCP: "125.0", ReadyTime: s.State.SimTime,
+		Type: PendingTransmissionCancelIFR})
+
+	if intent, err := s.runOneControlCommand(E2ETCW(), "N123AB", "FC", 0); err != nil {
+		t.Fatal(err)
+	} else if c, ok := intent.(speech.ContactIntent); !ok || c.Type != speech.ContactAdvisory {
+		t.Fatalf("FC: %#v; want a change to advisory", intent)
+	}
+	if s.pendingFrequencyExit("N123AB") != nil {
+		t.Error("the pilot leaves before canceling IFR")
+	}
+	pc := s.PendingContacts["125.0"][0]
+	if !s.contactApplies(pc) {
+		t.Fatal("the cancellation no longer applies")
+	}
+
+	// Had the controller cancelled the approach clearance instead, the
+	// pilot would have stayed.
+	if _, err := s.runOneControlCommand(E2ETCW(), "N123AB", "CAC", 0); err != nil {
+		t.Fatal(err)
+	} else if ac.SentToAirportFrequency || s.contactApplies(pc) {
+		t.Errorf("after CAC: sent to advisory %v, cancellation applies %v; want neither", ac.SentToAirportFrequency,
+			s.contactApplies(pc))
+	}
+	ac.Nav.Approach.Cleared = true
+	if _, err := s.runOneControlCommand(E2ETCW(), "N123AB", "FC", 0); err != nil {
+		t.Fatal(err)
+	}
+	pt, err := s.renderContact(pc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.deliverContact(pc, *pt)
+	if ac.FlightRules != av.FlightRulesVFR {
+		t.Error("still IFR after canceling")
+	}
+	if s.pendingFrequencyExit("N123AB") == nil {
+		t.Error("the pilot doesn't leave the frequency after canceling")
+	}
+}
+
+// Whether an arrival goes to the tower or to the advisory frequency depends
+// on whether the airport's tower is open when the pilot changes frequency,
+// for a change now and for one to make at a fix.
+func TestPartTimeTowerFrequencyChange(t *testing.T) {
+	db.InitDB()
+	ny, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		at    time.Time
+		tower bool
+	}{
+		{time.Date(2026, 7, 1, 12, 0, 0, 0, ny), true},
+		{time.Date(2026, 7, 1, 23, 30, 0, 0, ny), false}, // KHVN's tower closes at 2200
+	} {
+		arrival := func() (*Sim, *Aircraft) {
+			s := NewTestSim(testLogger())
+			s.State.SimTime = NewSimTime(tc.at)
+			ac := MakeTestAircraft("AAL123", "20")
+			ac.ArrivalAirport = "KHVN"
+			ac.FlightRules = av.FlightRulesIFR
+			ac.Nav.Approach.Cleared = true
+			s.Aircraft[ac.ADSBCallsign] = ac
+			return s, ac
+		}
+
+		s, _ := arrival()
+		intent, _ := s.runOneControlCommand(E2ETCW(), "AAL123", "TO", 0)
+		if _, tower := intent.(speech.ContactTowerIntent); tower != tc.tower {
+			t.Errorf("%s TO: %#v", tc.at.Format("15:04"), intent)
+		}
+
+		s, ac := arrival()
+		intent, _ = s.runOneControlCommand(E2ETCW(), "AAL123", "FC", 0)
+		c, advisory := intent.(speech.ContactIntent)
+		if _, tower := intent.(speech.ContactTowerIntent); tower != tc.tower || advisory != !tc.tower ||
+			advisory && c.Type != speech.ContactAdvisory {
+			t.Errorf("%s FC: %#v", tc.at.Format("15:04"), intent)
+		}
+
+		later := s.laterContactReadback(E2ETCW(), ac, "FC", "FAF")
+		c, advisory = later.(speech.ContactIntent)
+		if _, tower := later.(speech.ContactTowerIntent); tower != tc.tower || advisory != !tc.tower ||
+			advisory && (c.Type != speech.ContactAdvisory || c.AtFix != "FAF") {
+			t.Errorf("%s FC at the FAF: %#v", tc.at.Format("15:04"), later)
+		}
+		if later := s.laterContactReadback(E2ETCW(), ac, "TO", "FAF"); !tc.tower {
+			if _, unable := later.(speech.Refusal); !unable {
+				t.Errorf("%s TO at the FAF: %#v; want unable", tc.at.Format("15:04"), later)
+			}
+		}
+	}
+}
+
+// An IFR arrival that lands at an airport without a tower and hasn't
+// canceled cancels afterward with the controller who told the pilot to
+// report it, within 12 minutes of landing.
+func TestGroundIFRCancellation(t *testing.T) {
+	db.InitDB()
+	s := NewTestSim(testLogger())
+	s.STARSComputer = makeSTARSComputer("TEST")
+	ac := MakeTestAircraft("N123AB", "18")
+	ac.ArrivalAirport, ac.FlightRules = "KMMK", av.FlightRulesIFR
+	ac.Nav.FlightState.IAS = 120
+	s.Aircraft[ac.ADSBCallsign] = ac
+	if _, err := s.runOneControlCommand(E2ETCW(), "N123AB", "REPCIFR", 0); err != nil {
+		t.Fatal(err)
+	}
+	tcp := s.State.PrimaryPositionForTCW(E2ETCW())
+	if ac.IFRCancellationTCP != tcp {
+		t.Fatalf("REPCIFR recorded %q; want %q", ac.IFRCancellationTCP, tcp)
+	}
+
+	landed := s.State.SimTime
+	s.deleteAircraft(ac, DeleteLanded)
+	if len(s.GroundIFRCancellations) != 1 {
+		t.Fatalf("%d cancellations queued; want 1", len(s.GroundIFRCancellations))
+	}
+	c := s.GroundIFRCancellations[0]
+	if d := c.Time.Sub(landed); c.TCP != tcp || d < 30*time.Second || d > 12*time.Minute {
+		t.Errorf("cancellation to %q %s after landing; want %q within 30s to 12m", c.TCP, d, tcp)
+	}
+
+	sub := s.eventStream.Subscribe()
+	defer sub.Unsubscribe()
+	s.State.SimTime = c.Time
+	s.processGroundIFRCancellations()
+	if len(s.GroundIFRCancellations) != 0 || !slices.ContainsFunc(sub.Get(), func(e Event) bool {
+		return e.Type == StatusMessageEvent && e.ToController == tcp && e.WrittenText == "N123AB canceled IFR at MMK"
+	}) {
+		t.Error("no cancellation message once it was due")
+	}
+}
+
+// A vector that cancels the approach clearance before the pilot switches to
+// the advisory frequency keeps the pilot on the controller's frequency, as
+// CAC does.
+func TestVectorCancelsAdvisorySwitch(t *testing.T) {
+	db.InitDB()
+	s := NewTestSim(testLogger())
+	ac := MakeTestAircraft("N123AB", "18")
+	ac.ArrivalAirport = "KMMK"
+	ac.FlightRules = av.FlightRulesIFR
+	ac.Nav.Approach.Cleared = true
+	s.Aircraft[ac.ADSBCallsign] = ac
+
+	if _, err := s.runOneControlCommand(E2ETCW(), "N123AB", "FC", 0); err != nil {
+		t.Fatal(err)
+	}
+	if s.pendingFrequencyExit("N123AB") == nil {
+		t.Fatal("FC queued no frequency change")
+	}
+	if _, err := s.runOneControlCommand(E2ETCW(), "N123AB", "H240", 0); err != nil {
+		t.Fatal(err)
+	}
+	if ac.Nav.Approach.Cleared {
+		t.Fatal("the vector left the approach clearance in place")
+	}
+	s.dropVoidAirportSwitch(ac)
+	if ac.SentToAirportFrequency || s.pendingFrequencyExit("N123AB") != nil {
+		t.Errorf("sent to advisory %v, leaving %v; want the pilot to stay", ac.SentToAirportFrequency,
+			s.pendingFrequencyExit("N123AB") != nil)
+	}
+}
+
+// Without a REPCIFR, the cancellation goes to the controller who tracked the
+// aircraft, though the track was dropped short of the runway.
+func TestGroundIFRCancellationAfterTrackDrop(t *testing.T) {
+	db.InitDB()
+	s := NewTestSim(testLogger())
+	s.STARSComputer = makeSTARSComputer("TEST")
+	s.LocalCodePool = av.MakeLocalSquawkCodePool(av.LocalSquawkCodePoolSpecifier{})
+	s.ERAMComputer = &ERAMComputer{SquawkCodePool: av.MakeEnrouteSquawkCodePool(s.LocalCodePool)}
+	tcp := s.State.PrimaryPositionForTCW(E2ETCW())
+	ac := MakeTestAircraft("N123AB", "18")
+	ac.ArrivalAirport, ac.FlightRules = "KMMK", av.FlightRulesIFR
+	ac.AssociateFlightPlan(&FlightPlan{ACID: "N123AB", TrackingController: tcp})
+	s.Aircraft[ac.ADSBCallsign] = ac
+
+	s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans, ac.DisassociateFlightPlan())
+	s.deleteAircraft(ac, DeleteLanded)
+	if len(s.GroundIFRCancellations) != 1 || s.GroundIFRCancellations[0].TCP != tcp {
+		t.Errorf("cancellations %+v; want one to %q", s.GroundIFRCancellations, tcp)
 	}
 }

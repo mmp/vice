@@ -105,6 +105,7 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 	nasFp.applyAutoScratchpad(s.State.FacilityAdaptation.AutoScratchpadAssignment, s.State.ConfigurationId)
 
 	ac.maybeSetGoAround(s.State.LaunchConfig.GoAroundRate, s.Rand)
+	s.requestApproachAtSpawn(ac)
 
 	// Decide at creation whether this pilot will spontaneously report field in sight, how close
 	// to landing they have to be to do so, and whether they will also request the visual approach.

@@ -7,6 +7,7 @@ package sim
 import (
 	"cmp"
 	"log/slog"
+	"maps"
 	"slices"
 	"strings"
 	"time"
@@ -133,6 +134,7 @@ const (
 	PendingTransmissionReportingPointInSight                                           // Delayed reporting point "in sight" after "looking"
 	PendingTransmissionSpontaneousReportingPointInSight                                // Unprompted reporting point "in sight"
 	PendingTransmissionEstablished                                                     // "Established" on the approach, as the controller asked
+	PendingTransmissionCancelIFR                                                       // Arrival at an airport without a tower canceling IFR
 )
 
 // FutureFrequencyChange represents a pilot switching to a new frequency.
@@ -156,6 +158,7 @@ type PendingContact struct {
 	HasQueuedEmergency     bool                      // For departures: trigger emergency after contact
 	PrebuiltTransmission   *speech.RadioTransmission // For emergency transmissions: pre-built message
 	ATIS                   string                    // For arrivals: the ATIS letter the pilot reports, if any
+	RequestsApproach       bool                      // For arrivals: the pilot makes their ApproachRequest
 }
 
 // PilotTransmission is what a pilot who has called a controller says,
@@ -270,6 +273,10 @@ func (s *Sim) contactApplies(pc PendingContact) bool {
 
 	case PendingTransmissionSpontaneousReportingPointInSight:
 		return ac.SightedReportingPoint != nil && !ac.Nav.Approach.EffectivelyCleared()
+
+	case PendingTransmissionCancelIFR:
+		// Moot once the aircraft is no longer flying the approach.
+		return ac.Nav.Approach.Cleared && ac.FlightRules == av.FlightRulesIFR
 
 	default:
 		// A type without a rule above is never said.
@@ -497,6 +504,9 @@ func (s *Sim) deliverContact(pc PendingContact, pt PilotTransmission) {
 		if pc.ATIS != "" {
 			ac.ReportedATIS = pc.ATIS
 		}
+		if pc.RequestsApproach {
+			s.expectApproachRequest(ac)
+		}
 		if ac.EmergencyState != nil && ac.EmergencyState.CurrentStage == -1 {
 			ac.EmergencyState.CurrentStage = 0
 			s.runEmergencyStage(ac)
@@ -504,6 +514,13 @@ func (s *Sim) deliverContact(pc PendingContact, pt PilotTransmission) {
 
 	case PendingTransmissionGoAround:
 		ac.SentAroundForSpacing = false
+
+	case PendingTransmissionCancelIFR:
+		// The pilot flies the rest of the approach visually.
+		ac.FlightRules = av.FlightRulesVFR
+		if ac.SentToAirportFrequency {
+			s.leaveFrequency(ac, 0)
+		}
 	}
 
 	s.eventStream.Post(Event{
@@ -604,11 +621,12 @@ func (s *Sim) enqueueControllerContact(ac *Aircraft, tcp TCP, fromPos ControlPos
 	})
 
 	s.addPendingContact(PendingContact{
-		ADSBCallsign: ac.ADSBCallsign,
-		TCP:          tcp,
-		ReadyTime:    s.State.SimTime.Add(max(switchDelay+listenDelay-delayReduction, 0)),
-		Type:         ac.checkInTransmissionType(),
-		ATIS:         s.atisToReport(ac, tcp, fromPos),
+		ADSBCallsign:     ac.ADSBCallsign,
+		TCP:              tcp,
+		ReadyTime:        s.State.SimTime.Add(max(switchDelay+listenDelay-delayReduction, 0)),
+		Type:             ac.checkInTransmissionType(),
+		ATIS:             s.atisToReport(ac, tcp, fromPos),
+		RequestsApproach: s.requestApproachOnContact(ac, tcp, fromPos),
 	})
 }
 
@@ -858,12 +876,18 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 		if pc.ATIS != "" {
 			rt.Add("[we have information {ch}|information {ch}|we have {ch}]", pc.ATIS)
 		}
+		if pc.RequestsApproach {
+			s.addApproachRequest(rt, ac)
+		}
 
 	case PendingTransmissionPositionCheckIn:
 		rt = s.routePositionReport(ac)
 		rt.Type = speech.RadioTransmissionContact
 		if pc.ATIS != "" {
 			rt.Add("[we have information {ch}|information {ch}|we have {ch}]", pc.ATIS)
+		}
+		if pc.RequestsApproach {
+			s.addApproachRequest(rt, ac)
 		}
 
 	case PendingTransmissionTrafficInSight:
@@ -924,8 +948,15 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 		rt.Type = speech.RadioTransmissionUnexpected
 
 	case PendingTransmissionRequestAirportFrequency:
-		rt = speech.MakeContactTransmission("[should we switch to tower|do you want us with tower|should we contact tower]")
+		if s.landingWithoutTower(ac) {
+			rt = speech.MakeContactTransmission("[request change to advisory|can we change to advisory|request frequency change]")
+		} else {
+			rt = speech.MakeContactTransmission("[should we switch to tower|do you want us with tower|should we contact tower]")
+		}
 		rt.Type = speech.RadioTransmissionUnexpected
+
+	case PendingTransmissionCancelIFR:
+		rt = speech.MakeContactTransmission("[canceling IFR|cancel IFR|we'll cancel IFR]")
 
 	case PendingTransmissionEmergency:
 		t := *pc.PrebuiltTransmission
@@ -1042,4 +1073,23 @@ type PilotSpeech struct {
 	Type     speech.RadioTransmissionType
 	Text     string
 	SimTime  Time // Virtual simulation time when transmission was made
+}
+
+// hasPendingContact reports whether the aircraft's pilot has a transmission
+// of type ty waiting to be said.
+func (s *Sim) hasPendingContact(callsign av.ADSBCallsign, ty PendingTransmissionType) bool {
+	return util.SeqContainsFunc(maps.Values(s.PendingContacts), func(pcs []PendingContact) bool {
+		return slices.ContainsFunc(pcs, func(pc PendingContact) bool {
+			return pc.ADSBCallsign == callsign && pc.Type == ty
+		})
+	})
+}
+
+// leaveFrequency has the pilot leave the controller's frequency for none
+// after the usual delay less delayReduction.
+func (s *Sim) leaveFrequency(ac *Aircraft, delayReduction time.Duration) {
+	s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, FutureFrequencyChange{
+		ADSBCallsign: ac.ADSBCallsign,
+		Time:         s.State.SimTime.Add(max(s.frequencySwitchDelay()-delayReduction, 0)),
+	})
 }

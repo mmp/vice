@@ -100,6 +100,7 @@ type Sim struct {
 	PendingContacts        map[TCP][]PendingContact
 	LastContactID          uint64 // ID of the most recently queued pending contact
 	FutureFrequencyChanges []FutureFrequencyChange
+	GroundIFRCancellations []GroundIFRCancellation
 	DeferredContacts       map[av.ADSBCallsign]map[ControlPosition]TCP
 	FutureOnCourse         []FutureOnCourse
 	// DeferredOnCourse holds departures that were handed off between two
@@ -216,11 +217,16 @@ type Sim struct {
 // lastSTTCommand stores the aircraft state from before the most recent controller
 // transmission was executed, so that a following "correction" can undo it.
 type lastSTTCommand struct {
-	Callsign           av.ADSBCallsign
-	NavSnapshot        nav.Instructions
-	ReportedATIS       string
-	ConditionalContact *ConditionalContact
-	WentAround         bool
+	Callsign               av.ADSBCallsign
+	NavSnapshot            nav.Instructions
+	ReportedATIS           string
+	ConditionalContact     *ConditionalContact
+	WentAround             bool
+	SentToAirportFrequency bool
+	IFRCancellationTCP     TCP
+	// CancelIFRPending undoes what "report cancellation of IFR" did to the
+	// pilot's calls.
+	CancelIFRPending bool
 	// LeavingFrequency is the pilot's pending departure from the frequency
 	// after "radar service terminated", if any.
 	LeavingFrequency *FutureFrequencyChange

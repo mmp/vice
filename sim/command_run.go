@@ -127,13 +127,16 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 	if recordHistory {
 		if ac, ok := s.Aircraft[callsign]; ok && s.TCWCanCommandAircraft(tcw, ac) {
 			s.lastSTTCommands[tcw] = &lastSTTCommand{
-				Callsign:           callsign,
-				NavSnapshot:        ac.Nav.TakeSnapshot(),
-				ReportedATIS:       ac.ReportedATIS,
-				ConditionalContact: ac.ConditionalContact,
-				WentAround:         ac.WentAround,
-				LeavingFrequency:   s.pendingFrequencyExit(callsign),
-				Transmissions:      len(ac.ControlTransmissions),
+				Callsign:               callsign,
+				NavSnapshot:            ac.Nav.TakeSnapshot(),
+				ReportedATIS:           ac.ReportedATIS,
+				ConditionalContact:     ac.ConditionalContact,
+				WentAround:             ac.WentAround,
+				SentToAirportFrequency: ac.SentToAirportFrequency,
+				IFRCancellationTCP:     ac.IFRCancellationTCP,
+				CancelIFRPending:       s.hasPendingContact(callsign, PendingTransmissionCancelIFR),
+				LeavingFrequency:       s.pendingFrequencyExit(callsign),
+				Transmissions:          len(ac.ControlTransmissions),
 			}
 		}
 	}
@@ -291,6 +294,13 @@ func (s *Sim) rollbackLastCommand(tcw TCW) error {
 	}
 	ac.ConditionalContact = last.ConditionalContact
 	ac.WentAround = last.WentAround
+	ac.SentToAirportFrequency = last.SentToAirportFrequency
+	ac.IFRCancellationTCP = last.IFRCancellationTCP
+	// A pilot wrongly told to report the cancellation of IFR doesn't
+	// cancel.
+	if !last.CancelIFRPending {
+		s.dropPendingContacts(ac.ADSBCallsign, PendingTransmissionCancelIFR)
+	}
 	for i := last.Transmissions; i < len(ac.ControlTransmissions); i++ {
 		ac.ControlTransmissions[i].RolledBack = true
 	}

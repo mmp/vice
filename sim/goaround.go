@@ -195,9 +195,10 @@ func (s *Sim) checkFinalApproachSpacing() {
 	// each run for the same aircraft to get the same draw.
 	aircraftByRunway := make(map[string][]*Aircraft)
 	for ac := range util.SortedMapValues(s.Aircraft) {
-		// Only tower sends aircraft around; don't include ones that have already been sent around
+		// Only tower sends aircraft around, so not at an airport without one;
+		// don't include ones that have already been sent around
 		// since presumably we'll have vertical separation soon if not already.
-		if ac.Nav.Approach.Assigned != nil && ac.SentToAirportFrequency && !ac.SentAroundForSpacing {
+		if ac.Nav.Approach.Assigned != nil && ac.SentToAirportFrequency && !s.landingWithoutTower(ac) && !ac.SentAroundForSpacing {
 			key := string(ac.ArrivalAirport) + "/" + string(ac.Nav.Approach.Assigned.Runway)
 			aircraftByRunway[key] = append(aircraftByRunway[key], ac)
 		}

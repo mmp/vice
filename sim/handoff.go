@@ -10,6 +10,7 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
@@ -189,15 +190,45 @@ func (s *Sim) ContactTrackingController(tcw TCW, acid ACID, delayReduction time.
 		})
 }
 
-// ChangeFrequency sends the pilot to the next frequency: that of the
-// controller tracking the aircraft, unless the controller the pilot is
-// talking to still has the track of an aircraft that is landing. Then the
-// pilot goes to the airport's frequency: the advisory frequency where no
-// tower operates, or the tower once cleared for an approach. STT also
-// sometimes gives FC for a garbled "contact tower".
+// contactDestination is where "frequency change approved" sends the pilot.
+type contactDestination int
+
+const (
+	toTrackingController contactDestination = iota
+	toTower
+	toAdvisory
+)
+
+// frequencyChangeTo returns where FC sends the pilot: to the controller
+// tracking the aircraft, unless the controller the pilot is talking to
+// still has the track of an aircraft that is landing. Then the pilot goes
+// to the airport's frequency: the advisory frequency where no tower
+// operates, or the tower once cleared for an approach. STT also sometimes
+// gives FC for a garbled "contact tower".
+func (s *Sim) frequencyChangeTo(ac *Aircraft) contactDestination {
+	switch {
+	case s.trackHandedOff(ac):
+		return toTrackingController
+	case s.landingWithoutTower(ac):
+		return toAdvisory
+	case ac.Nav.Approach.Cleared:
+		return toTower
+	default:
+		return toTrackingController
+	}
+}
+
+// ChangeFrequency sends the pilot to the next frequency, as
+// frequencyChangeTo says.
 func (s *Sim) ChangeFrequency(tcw TCW, callsign av.ADSBCallsign, delayReduction time.Duration) (speech.CommandIntent, error) {
-	if ac, ok := s.Aircraft[callsign]; ok && !s.trackHandedOff(ac) {
-		if ac.Nav.Approach.Cleared {
+	if ac, ok := s.Aircraft[callsign]; ok {
+		switch s.frequencyChangeTo(ac) {
+		case toAdvisory:
+			return s.dispatchControlledAircraftCommand(tcw, callsign,
+				func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+					return s.changeToAdvisory(ac, delayReduction)
+				})
+		case toTower:
 			return s.ContactTower(tcw, callsign, av.Frequency(0))
 		}
 	}
@@ -770,4 +801,45 @@ func (s *Sim) processFutureOnCourse() {
 			}
 			return true
 		})
+}
+
+// towerOperating reports whether the airport's control tower is open at the
+// current sim time. An airport the FAA data doesn't list is taken to have
+// one.
+func (s *Sim) towerOperating(icao av.ICAOAirportCode) bool {
+	return db.DB.TowerOperating(icao, s.State.SimTime.Time())
+}
+
+// landingWithoutTower reports whether the aircraft is flying to an airport
+// whose tower isn't operating now, so that its pilot goes to the advisory
+// frequency at the end.
+func (s *Sim) landingWithoutTower(ac *Aircraft) bool {
+	return ac.IsAirborne() && !s.towerOperating(ac.ArrivalAirport)
+}
+
+// dropVoidAirportSwitch keeps on the frequency an IFR pilot sent to the
+// airport's frequency who has yet to leave, once the approach clearance
+// that allowed the switch has ended: by CAC, or by a vector that cancels
+// it. That includes a pilot about to report canceling IFR.
+func (s *Sim) dropVoidAirportSwitch(ac *Aircraft) {
+	if ac.SentToAirportFrequency && ac.towerContactRefusal() != nil {
+		ac.SentToAirportFrequency = false
+		s.cancelFutureFrequencyChange(ac.ADSBCallsign)
+	}
+}
+
+// changeToAdvisory approves an arrival's change to the advisory frequency
+// of an airport without an operating tower (7110.65 4-8-8). An IFR aircraft
+// needs an approach clearance first. The pilot leaves the frequency once
+// they have read back, or once they have canceled IFR if they are about to.
+func (s *Sim) changeToAdvisory(ac *Aircraft, delayReduction time.Duration) speech.CommandIntent {
+	if unable := ac.towerContactRefusal(); unable != nil {
+		return unable
+	}
+	ac.SentToAirportFrequency = true
+	s.cancelFutureFrequencyChange(ac.ADSBCallsign)
+	if !s.hasPendingContact(ac.ADSBCallsign, PendingTransmissionCancelIFR) {
+		s.leaveFrequency(ac, delayReduction)
+	}
+	return speech.ContactIntent{Type: speech.ContactAdvisory}
 }

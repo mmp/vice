@@ -409,12 +409,14 @@ func (s *Sim) updateState() {
 			s.checkSpontaneousFieldInSight(ac)
 			s.checkSpontaneousReportingPoint(ac)
 			s.checkReportEstablished(ac)
-			ac.dropVoidTowerContact()
+			ac.dropVoidAirportContact()
+			s.dropVoidAirportSwitch(ac)
 		}
 
 		s.possiblyRequestFlightFollowing()
 
 		s.processFutureFrequencyChanges()
+		s.processGroundIFRCancellations()
 		s.processVirtualControllerContacts()
 		s.cullStaleContacts()
 

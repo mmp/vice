@@ -12,6 +12,7 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/speech"
@@ -222,7 +223,8 @@ func TestSayApproachRequest(t *testing.T) {
 		counts := make(map[string]int)
 		for i := range 300 {
 			ac := MakeTestAircraft(av.ADSBCallsign(fmt.Sprintf("AAL%d", i)), "22L")
-			if r := s.requestedApproach(ac); r != s.requestedApproach(ac) {
+			_, r := s.requestedApproach(ac)
+			if _, again := s.requestedApproach(ac); r != again {
 				t.Fatalf("%s asked for %q, then for something else", ac.ADSBCallsign, r)
 			} else {
 				counts[r]++
@@ -243,5 +245,68 @@ func TestSayApproachRequest(t *testing.T) {
 	s.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC004"}
 	if counts := requests(); counts["Visual Approach Runway 22L"] > 0 {
 		t.Errorf("requests %v include a visual in IMC", counts)
+	}
+
+	// Nor a visual approach that the scenario configures.
+	ap.Approaches["VIS22L"] = &av.Approach{Type: av.VisualApproach, Runway: "22L", FullName: "Visual Runway 22L"}
+	if counts := requests(); counts["Visual Runway 22L"] > 0 {
+		t.Errorf("requests %v include a configured visual in IMC", counts)
+	}
+}
+
+// An arrival that hasn't been radar identified asks for its approach in the
+// position report it gives on first contact.
+func TestPositionCheckInRequestsApproach(t *testing.T) {
+	db.InitDB()
+	s := NewTestSim(testLogger())
+	ac := MakeTestAircraft("N123AB", "18")
+	ac.ArrivalAirport = "KMMK"
+	ac.ApproachRequest = "_VIS18"
+	s.Aircraft[ac.ADSBCallsign] = ac
+	pt, err := s.renderContact(PendingContact{ADSBCallsign: "N123AB", TCP: "125.0",
+		Type: PendingTransmissionPositionCheckIn, RequestsApproach: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(pt.Written, "Visual Approach Runway 18") {
+		t.Errorf("check-in %q; want the approach request", pt.Written)
+	}
+}
+
+// A pilot who already expects an approach, from the scenario or an earlier
+// controller, asks for no other.
+func TestApproachRequestKeepsExpectedApproach(t *testing.T) {
+	db.InitDB()
+	s := NewTestSim(testLogger())
+	s.State.Airports["KMMK"] = &av.Airport{}
+	ac := MakeTestAircraft("N123AB", "18")
+	ac.ArrivalAirport = "KMMK"
+	ac.FlightRules = av.FlightRulesIFR
+	s.Aircraft[ac.ADSBCallsign] = ac
+
+	s.requestApproachAtSpawn(ac)
+	if s.requestApproachOnContact(ac, "125.0", "") || ac.ApproachRequest != "" || ac.Nav.Approach.AssignedId != "I18" {
+		t.Errorf("request %q, expecting %q; want no request and still I18", ac.ApproachRequest, ac.Nav.Approach.AssignedId)
+	}
+}
+
+// In instrument conditions, a pilot whose runways in use have only visual
+// approaches asks for an instrument approach to another runway.
+func TestApproachRequestOffVisualOnlyRunway(t *testing.T) {
+	s, _ := newCommandTestSim(t)
+	ap := s.State.Airports["KJFK"]
+	ap.Approaches = map[string]*av.Approach{
+		"VIS22L": {Type: av.VisualApproach, Runway: "22L", FullName: "Visual Runway 22L"},
+		"I4R":    {Type: av.ILSApproach, Runway: "4R", FullName: "ILS Runway 4R"},
+	}
+	s.State.ArrivalRunways = []ArrivalRunway{{Airport: "KJFK", Runway: "22L"}}
+	ac := MakeTestAircraft("N123AB", "22L")
+
+	if id, _ := s.requestedApproach(ac); id == "I4R" {
+		t.Errorf("asked for %s in visual conditions; want an approach to 22L", id)
+	}
+	s.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC004"}
+	if id, _ := s.requestedApproach(ac); id != "I4R" {
+		t.Errorf("asked for %q in instrument conditions; want I4R", id)
 	}
 }

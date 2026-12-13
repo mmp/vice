@@ -92,8 +92,10 @@ type Aircraft struct {
 
 	SentToAirportFrequency   bool
 	AskedForAirportFrequency bool
+	IFRCancellationTCP       TCP // who asked the pilot to report the cancellation of IFR
+	ApproachRequest          string
 	ConditionalContact       *ConditionalContact // contact instruction at an upcoming fix or altitude
-	CallOwnerAtHandoff       bool                // whether comms change initiates immediately at /ho in a route
+	CallOwnerAtHandoff       bool                // taken before its /ho, so the pilot calls the owner there
 
 	FlightPlan *FlightPlan
 

@@ -5,6 +5,7 @@
 package sim
 
 import (
+	"fmt"
 	"maps"
 	"slices"
 	"strconv"
@@ -468,6 +469,9 @@ func (s *Sim) starRunwayTransition(ac *Aircraft, runway av.RunwayID, landing str
 func (s *Sim) ContactTower(tcw TCW, callsign av.ADSBCallsign, freq av.Frequency) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			if s.landingWithoutTower(ac) {
+				return noTowerRefusal(ac)
+			}
 			result, ok := ac.ContactTower(s.lg, freq)
 			if ok {
 				s.setControllerFrequency(ac, "_TOWER")
@@ -486,6 +490,9 @@ type ConditionalContact struct {
 	// Command is the contact to run: TO, TO/(frequency), or FC.
 	Command string
 	TCW     TCW
+	// AirportFrequency is set when the contact is to the airport's
+	// frequency, which the approach clearance allows.
+	AirportFrequency bool
 }
 
 // ContactAtFix has the pilot change frequency at fix, as command (TO,
@@ -500,7 +507,8 @@ func (s *Sim) ContactAtFix(tcw TCW, callsign av.ADSBCallsign, fix, command strin
 			}
 			intent := s.laterContactReadback(tcw, ac, command, routeFix)
 			if _, unable := intent.(speech.Refusal); !unable {
-				ac.ConditionalContact = &ConditionalContact{Fix: routeFix, Command: command, TCW: tcw}
+				ac.ConditionalContact = &ConditionalContact{Fix: routeFix, Command: command, TCW: tcw,
+					AirportFrequency: s.contactsAirport(ac, command)}
 			}
 			return intent
 		})
@@ -526,7 +534,8 @@ func (s *Sim) ContactAtAltitude(tcw TCW, callsign av.ADSBCallsign, altitude int,
 			if _, unable := intent.(speech.Refusal); unable {
 				return intent
 			}
-			ac.ConditionalContact = &ConditionalContact{Altitude: &t, Command: command, TCW: tcw}
+			ac.ConditionalContact = &ConditionalContact{Altitude: &t, Command: command, TCW: tcw,
+				AirportFrequency: s.contactsAirport(ac, command)}
 			return speech.AtAltitudeIntent{Altitude: float32(altitude), Leaving: leaving, Instruction: intent}
 		})
 }
@@ -536,11 +545,26 @@ func (s *Sim) ContactAtAltitude(tcw TCW, callsign av.ADSBCallsign, altitude int,
 // or the pilot's answer if they are unable to make it.
 func (s *Sim) laterContactReadback(tcw TCW, ac *Aircraft, command, fix string) speech.CommandIntent {
 	if freq, tower := strings.CutPrefix(command, "TO"); tower {
+		if s.landingWithoutTower(ac) {
+			return noTowerRefusal(ac)
+		}
 		if unable := ac.towerContactRefusal(); unable != nil {
 			return unable
 		}
 		f, _ := strconv.Atoi(strings.TrimPrefix(freq, "/"))
 		return speech.ContactTowerIntent{Frequency: av.Frequency(f), AtFix: fix}
+	}
+	dest := s.frequencyChangeTo(ac)
+	if dest != toTrackingController {
+		if unable := ac.towerContactRefusal(); unable != nil {
+			return unable
+		}
+	}
+	switch dest {
+	case toAdvisory:
+		return speech.ContactIntent{Type: speech.ContactAdvisory, AtFix: fix}
+	case toTower:
+		return speech.ContactTowerIntent{AtFix: fix}
 	}
 	fp := ac.FlightPlan
 	if fp == nil {
@@ -591,13 +615,21 @@ func (s *Sim) contactAtAltitude(ac *Aircraft) {
 	}
 }
 
-// dropVoidTowerContact cancels a tower contact at a fix once the pilot could
-// no longer make it: the approach clearance it came with has ended, and a
-// later clearance does not bring it back.
-func (ac *Aircraft) dropVoidTowerContact() {
-	if fc := ac.ConditionalContact; fc != nil && strings.HasPrefix(fc.Command, "TO") && ac.towerContactRefusal() != nil {
+// dropVoidAirportContact cancels a contact to the airport's frequency to
+// make later, at a fix or an altitude, once the pilot could no longer make
+// it: the approach clearance it came with has ended, and a later clearance
+// does not bring it back.
+func (ac *Aircraft) dropVoidAirportContact() {
+	if fc := ac.ConditionalContact; fc != nil && fc.AirportFrequency && ac.towerContactRefusal() != nil {
 		ac.ConditionalContact = nil
 	}
+}
+
+// contactsAirport reports whether command, a frequency change to make
+// later, sends the pilot to the airport's frequency: TO does, and FC does
+// when frequencyChangeTo says so.
+func (s *Sim) contactsAirport(ac *Aircraft, command string) bool {
+	return strings.HasPrefix(command, "TO") || s.frequencyChangeTo(ac) != toTrackingController
 }
 
 // ATISCommand handles the controller telling a pilot the current ATIS letter.
@@ -728,10 +760,7 @@ func (s *Sim) RadarServicesTerminated(tcw TCW, callsign av.ADSBCallsign, delayRe
 			// The pilot leaves the frequency once they have read back, as
 			// they do in a handoff.
 			s.cancelFutureFrequencyChange(ac.ADSBCallsign)
-			s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, FutureFrequencyChange{
-				ADSBCallsign: ac.ADSBCallsign,
-				Time:         s.State.SimTime.Add(max(s.frequencySwitchDelay()-delayReduction, 0)),
-			})
+			s.leaveFrequency(ac, delayReduction)
 
 			return speech.ContactIntent{
 				Type: speech.ContactRadarTerminated,
@@ -840,4 +869,115 @@ func (s *Sim) ResumeOwnNavigation(tcw TCW, callsign av.ADSBCallsign) (speech.Com
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			return ac.ResumeOwnNavigation()
 		})
+}
+
+// ReportIFRCancellation tells the pilot of an uncontrolled arrival to
+// report the cancellation of their IFR flight plan (7110.65 4-2-10). In
+// visual conditions, some pilots cleared for an approach cancel at once;
+// they fly the rest of it visually.
+func (s *Sim) ReportIFRCancellation(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			if !s.landingWithoutTower(ac) {
+				return speech.MakeUnableIntent("[we're landing at a towered airport|there's a tower at {airport}]",
+					ac.ArrivalAirport)
+			}
+			if ac.FlightRules == av.FlightRulesVFR {
+				return speech.MakeUnableIntent("[we're VFR|we already canceled IFR]")
+			}
+			ac.IFRCancellationTCP = s.State.PrimaryPositionForTCW(tcw)
+			if ac.Nav.Approach.Cleared && s.airportIsVMC(ac.ArrivalAirport) && s.Rand.Float32() < cancelIFRInAirProb {
+				// A pilot approved to change to advisory cancels first.
+				if s.pendingFrequencyExit(callsign) != nil {
+					s.cancelFutureFrequencyChange(callsign)
+				}
+				s.addPendingContact(PendingContact{
+					ADSBCallsign: callsign,
+					TCP:          TCP(ac.ControllerFrequency),
+					ReadyTime:    s.State.SimTime.Add(s.Rand.DurationRange(5*time.Second, 20*time.Second)),
+					Type:         PendingTransmissionCancelIFR,
+				})
+			}
+			return speech.ReportIFRCancellationIntent{}
+		})
+}
+
+// cancelIFRInAirProb is the probability that the pilot of an uncontrolled
+// arrival told to report the cancellation of IFR cancels at once, when the
+// weather at the airport allows it.
+const cancelIFRInAirProb = 0.4
+
+// GroundIFRCancellation is the cancellation of IFR that the pilot of an
+// arrival gives after landing at an airport without an operating tower, by
+// phone or through flight service.
+type GroundIFRCancellation struct {
+	ADSBCallsign av.ADSBCallsign
+	Airport      av.ICAOAirportCode
+	TCP          TCP
+	Time         Time
+}
+
+// queueGroundIFRCancellation has the pilot of an IFR arrival that lands at
+// an airport without an operating tower cancel IFR afterward. The
+// cancellation goes to the controller who asked for the report or, if no one
+// did, to the one who tracked the aircraft. 90% of pilots cancel 30 seconds to
+// 2 minutes after landing, 5% 2 to 4 minutes after, and the rest 4 to 12
+// minutes after.
+func (s *Sim) queueGroundIFRCancellation(ac *Aircraft) {
+	if ac.FlightRules != av.FlightRulesIFR || s.towerOperating(ac.ArrivalAirport) {
+		return
+	}
+	tcp := ac.IFRCancellationTCP
+	if tcp == "" {
+		// The track is usually dropped just short of the runway, but its
+		// flight plan is kept for a few minutes.
+		if fp := ac.FlightPlan; fp != nil {
+			tcp = fp.TrackingController
+		} else if fp := s.STARSComputer.lookupFlightPlanByACID(ACID(ac.ADSBCallsign)); fp != nil {
+			tcp = fp.TrackingController
+		}
+	}
+	if tcp == "" || s.isVirtualController(tcp) {
+		return
+	}
+
+	var delay time.Duration
+	switch p := s.Rand.Float32(); {
+	case p < 0.9:
+		delay = s.Rand.DurationRange(30*time.Second, 2*time.Minute)
+	case p < 0.95:
+		delay = s.Rand.DurationRange(2*time.Minute, 4*time.Minute)
+	default:
+		delay = s.Rand.DurationRange(4*time.Minute, 12*time.Minute)
+	}
+	s.GroundIFRCancellations = append(s.GroundIFRCancellations, GroundIFRCancellation{
+		ADSBCallsign: ac.ADSBCallsign,
+		Airport:      ac.ArrivalAirport,
+		TCP:          tcp,
+		Time:         s.State.SimTime.Add(delay),
+	})
+}
+
+// processGroundIFRCancellations tells controllers of the cancellations of
+// IFR that are due.
+func (s *Sim) processGroundIFRCancellations() {
+	now := s.State.SimTime
+	s.GroundIFRCancellations = util.FilterSliceInPlace(s.GroundIFRCancellations, func(c GroundIFRCancellation) bool {
+		if now.Before(c.Time) {
+			return true
+		}
+		s.eventStream.Post(Event{
+			Type:         StatusMessageEvent,
+			ToController: c.TCP,
+			WrittenText:  fmt.Sprintf("%s canceled IFR at %s", c.ADSBCallsign, db.AirportDisplayId(c.Airport)),
+		})
+		return false
+	})
+}
+
+// noTowerRefusal is the pilot's answer to an instruction to contact the
+// tower at an airport that has none operating.
+func noTowerRefusal(ac *Aircraft) speech.CommandIntent {
+	return speech.MakeUnableIntent("[there's no tower at {airport}|{airport} has no tower open], request change to advisory",
+		ac.ArrivalAirport)
 }

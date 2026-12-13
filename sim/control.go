@@ -213,6 +213,9 @@ func (s *Sim) deleteAircraft(ac *Aircraft, reason DeleteReason) {
 			s.lg.Errorf("%s: trace: %v", ac.ADSBCallsign, err)
 		}
 	}
+	if reason == DeleteLanded {
+		s.queueGroundIFRCancellation(ac)
+	}
 	s.clearAircraftSTTCommands(ac.ADSBCallsign)
 	delete(s.Aircraft, ac.ADSBCallsign)
 

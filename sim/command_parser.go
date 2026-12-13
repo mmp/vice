@@ -994,6 +994,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 	case 'R':
 		if rwy, ok := strings.CutPrefix(command, "RWY"); ok && rwy != "" {
 			return s.ExpectRunway(tcw, callsign, av.RunwayID(rwy))
+		} else if command == "REPCIFR" {
+			return s.ReportIFRCancellation(tcw, callsign)
 		} else if command == "RON" {
 			return s.ResumeOwnNavigation(tcw, callsign)
 		} else if command == "RSID" {
