@@ -335,6 +335,60 @@
         "STOEN": "North"
       },
       "tower_list": 1
+    },
+    "KMQS": {
+      "approaches": {
+        "I29": {
+          "cifp_id": "I29"
+        },
+        "L29": {
+          "cifp_id": "L29"
+        },
+        "R11": {
+          "cifp_id": "R11"
+        },
+        "R29": {
+          "cifp_id": "R29"
+        }
+      },
+      "departure_routes": {
+        "11": {
+          "ARD,DITCH,DQO,EMI,FJC,LRP,MAZIE,MXE,OOD,PTW,RUUTH,STOEN": {
+            "cleared_altitude": 3000,
+            "waypoints": "KMQS-29/h110"
+          }
+        },
+        "29": {
+          "ARD,DITCH,DQO,EMI,FJC,LRP,MAZIE,MXE,OOD,PTW,RUUTH,STOEN": {
+            "cleared_altitude": 3000,
+            "waypoints": "KMQS-11/h290"
+          }
+        }
+      }
+    },
+    "KLOM": {
+      "approaches": {
+        "R6": {
+          "cifp_id": "R6"
+        },
+        "R24": {
+          "cifp_id": "R24"
+        }
+      },
+      "departure_routes": {
+        "6": {
+          "ARD,DITCH,DQO,FJC,MAZIE,MXE,OOD,PTW,RUUTH,STOEN": {
+            "cleared_altitude": 3000,
+            "waypoints": "KLOM-24/h060"
+          }
+        },
+        "24": {
+          "ARD,DITCH,DQO,FJC,MAZIE,MXE,OOD,PTW,RUUTH,STOEN": {
+            "cleared_altitude": 3000,
+            "waypoints": "KLOM-6/h240"
+          }
+        }
+      }
     }
   },
   "airspace": {
@@ -4224,6 +4278,16 @@
           "initial_speed": 250,
           "spawn": "LRP",
           "star": "BOJID4"
+        },
+        {
+          "waypoints": "WILEN LRP/ho TRAGG",
+          "initial_controller": "21L",
+          "initial_altitude": 7000,
+          "assigned_altitude": 6000,
+          "initial_speed": 210,
+          "description": "KMQS/KLOM arrivals from the west",
+          "airports": ["KMQS", "KLOM"],
+          "star_feeds": ["BUNTS3"]
         }
       ]
     },
@@ -4383,6 +4447,18 @@
       ]
     },
     "V29.Low": {
+      "arrivals": [
+        {
+          "waypoints": "N038.59.30.652,W075.31.03.803 N039.05.18.397,W075.31.25.034/ho ENO DQO",
+          "initial_controller": "71A",
+          "initial_altitude": 7000,
+          "assigned_altitude": 6000,
+          "initial_speed": 210,
+          "description": "KMQS/KLOM arrivals from the south",
+          "airports": ["KMQS", "KLOM"],
+          "star_feeds": ["JIIMS4", "PAATS4"]
+        }
+      ],
       "overflights": [
         {
           "airlines": [
@@ -4480,6 +4556,32 @@
           "initial_controller": "71A"
         }
       ]
+    },
+    "SAT.BAL": {
+      "arrivals": [
+        {
+          "waypoints": "BAL DQO/ho MXE",
+          "initial_controller": "91N",
+          "initial_altitude": 7000,
+          "assigned_altitude": 6000,
+          "initial_speed": 210,
+          "description": "KMQS/KLOM arrivals from the southwest",
+          "airports": ["KMQS", "KLOM"]
+        }
+      ]
+    },
+    "SAT.ARD": {
+      "arrivals": [
+        {
+          "waypoints": "SBJ ARD/ho PTW",
+          "initial_controller": "14P",
+          "initial_altitude": 7000,
+          "assigned_altitude": 6000,
+          "initial_speed": 210,
+          "description": "KMQS/KLOM arrivals from the northeast",
+          "airports": ["KMQS", "KLOM"]
+        }
+      ]
     }
   },
   "default_scenario": "KPHL Depart 27L Land 27R/35",
@@ -4540,6 +4642,14 @@
       },
       "arrival_runways": [
         {
+          "airport": "KMQS",
+          "runway": "29"
+        },
+        {
+          "airport": "KLOM",
+          "runway": "24"
+        },
+        {
           "airport": "KPHL",
           "runway": "27R",
           "go_around": {
@@ -4574,7 +4684,9 @@
       ],
       "inbound_rates": {
         "BOJID4": {
-          "KPHL": 12
+          "KPHL": 12,
+          "KMQS": 1,
+          "KLOM": 1
         },
         "HAR5": {
           "KWRI": 5
@@ -4601,7 +4713,9 @@
           "KEWR": 5
         },
         "V29.Low": {
-          "overflights": 5
+          "overflights": 5,
+          "KMQS": 1,
+          "KLOM": 1
         },
         "V29.High": {
           "overflights": 5
@@ -4611,6 +4725,14 @@
         },
         "RDG-WRI": {
           "overflights": 5
+        },
+        "SAT.BAL": {
+          "KMQS": 1,
+          "KLOM": 1
+        },
+        "SAT.ARD": {
+          "KMQS": 1,
+          "KLOM": 1
         }
       },
       "configuration": "27L",
@@ -4620,6 +4742,16 @@
           "airport": "KPHL",
           "rate": 45,
           "runway": "27L"
+        },
+        {
+          "airport": "KMQS",
+          "rate": 1,
+          "runway": "29"
+        },
+        {
+          "airport": "KLOM",
+          "rate": 1,
+          "runway": "24"
         }
       ],
       "wind": {
@@ -4634,6 +4766,14 @@
         "1E": ["PHL_N_DEP9", "PHL_N_HIGH9", "PHL_S_DEP9", "PHL_S_HIGH9"]
       },
       "arrival_runways": [
+        {
+          "airport": "KMQS",
+          "runway": "11"
+        },
+        {
+          "airport": "KLOM",
+          "runway": "6"
+        },
         {
           "airport": "KPHL",
           "runway": "9R",
@@ -4669,7 +4809,9 @@
       ],
       "inbound_rates": {
         "BOJID4": {
-          "KPHL": 12
+          "KPHL": 12,
+          "KMQS": 1,
+          "KLOM": 1
         },
         "HAR5": {
           "KWRI": 5
@@ -4696,7 +4838,9 @@
           "KEWR": 5
         },
         "V29.Low": {
-          "overflights": 5
+          "overflights": 5,
+          "KMQS": 1,
+          "KLOM": 1
         },
         "V29.High": {
           "overflights": 5
@@ -4706,6 +4850,14 @@
         },
         "RDG-WRI": {
           "overflights": 5
+        },
+        "SAT.BAL": {
+          "KMQS": 1,
+          "KLOM": 1
+        },
+        "SAT.ARD": {
+          "KMQS": 1,
+          "KLOM": 1
         }
       },
       "configuration": "27L",
@@ -4715,6 +4867,16 @@
           "airport": "KPHL",
           "rate": 45,
           "runway": "9L"
+        },
+        {
+          "airport": "KMQS",
+          "rate": 1,
+          "runway": "11"
+        },
+        {
+          "airport": "KLOM",
+          "rate": 1,
+          "runway": "6"
         }
       ],
       "wind": {

@@ -465,6 +465,219 @@
         "PEASE": "ALL"
       },
       "tower_list": 2
+    },
+    "KCON": {
+      "approaches": {
+        "I35": {
+          "cifp_id": "I35"
+        },
+        "L35": {
+          "cifp_id": "L35"
+        },
+        "R12": {
+          "cifp_id": "R12"
+        },
+        "R17": {
+          "cifp_id": "R17"
+        },
+        "R35": {
+          "cifp_id": "R35"
+        }
+      },
+      "departure_routes": {
+        "12": {
+          "CCC,NELIE,BAF,HANNA,ENE,MANCH,PEASE,CLOWW,CAM,CON": {
+            "cleared_altitude": 3000,
+            "waypoints": "KCON-30/h120"
+          }
+        },
+        "17": {
+          "CCC,NELIE,BAF,HANNA,ENE,MANCH,PEASE,CLOWW,CAM,CON": {
+            "cleared_altitude": 3000,
+            "waypoints": "KCON-35/h170"
+          }
+        },
+        "30": {
+          "CCC,NELIE,BAF,HANNA,ENE,MANCH,PEASE,CLOWW,CAM,CON": {
+            "cleared_altitude": 3000,
+            "waypoints": "KCON-12/h300"
+          }
+        },
+        "35": {
+          "CCC,NELIE,BAF,HANNA,ENE,MANCH,PEASE,CLOWW,CAM,CON": {
+            "cleared_altitude": 3000,
+            "waypoints": "KCON-17/h350"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "N"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KPWM",
+          "exit": "PEASE",
+          "waypoints": "PEASE ENE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KBTV",
+          "exit": "CAM",
+          "waypoints": "CAM"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KHPN",
+          "exit": "CAM",
+          "waypoints": "CAM ALB VALRE1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KBGR",
+          "exit": "ENE",
+          "waypoints": "ENE T295 BGR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KORH",
+          "exit": "CLOWW",
+          "waypoints": "CLOWW SPENO"
+        }
+      ]
+    },
+    "KLCI": {
+      "approaches": {
+        "I8": {
+          "cifp_id": "I8"
+        },
+        "L8": {
+          "cifp_id": "L8"
+        },
+        "R8": {
+          "cifp_id": "R8"
+        },
+        "R26": {
+          "cifp_id": "R26"
+        }
+      },
+      "departure_routes": {
+        "8": {
+          "CCC,NELIE,BAF,HANNA,ENE,MANCH,PEASE,CLOWW,CAM,CON": {
+            "cleared_altitude": 4000,
+            "waypoints": "KLCI-26/h080"
+          }
+        },
+        "26": {
+          "CCC,NELIE,BAF,HANNA,ENE,MANCH,PEASE,CLOWW,CAM,CON": {
+            "cleared_altitude": 4000,
+            "waypoints": "KLCI-8/h260"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "N"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KHPN",
+          "exit": "CAM",
+          "waypoints": "CAM ALB VALRE1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KPHL",
+          "exit": "CCC",
+          "waypoints": "CCC MANTA Q439 BRIGS JIIMS4"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KIAD",
+          "exit": "BAF",
+          "waypoints": "BAF HYPER1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KPWM",
+          "exit": "PEASE",
+          "waypoints": "PEASE ENE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjetandturbine"
+            }
+          ],
+          "destination": "KBTV",
+          "exit": "CAM",
+          "waypoints": "CAM"
+        }
+      ]
     }
   },
   "inbound_flows": {
@@ -489,8 +702,32 @@
           "initial_altitude": 11000,
           "initial_speed": 280,
           "expect_approach": null,
-          "airports": ["KMHT", "KPSM"],
+          "airports": ["KMHT", "KPSM", "KCON", "KLCI"],
           "airlines": {
+            "KCON": [
+              {
+                "icao": "N",
+                "fleet": "fastGA",
+                "airport": "KBTV"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjetandturbine",
+                "airport": "KBTV"
+              }
+            ],
+            "KLCI": [
+              {
+                "icao": "N",
+                "fleet": "fastGA",
+                "airport": "KBTV"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjetandturbine",
+                "airport": "KBTV"
+              }
+            ],
             "KMHT": [
               {
                 "icao": "AMF",
@@ -562,8 +799,30 @@
           "initial_altitude": 7000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KMHT", "KPSM"],
+          "airports": ["KMHT", "KPSM", "KCON", "KLCI"],
           "airlines": {
+            "KCON": [
+              {
+                "icao": "N",
+                "airport": "KPWM"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjetandturbine",
+                "airport": "KPWM"
+              }
+            ],
+            "KLCI": [
+              {
+                "icao": "N",
+                "airport": "KPWM"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjetandturbine",
+                "airport": "KPWM"
+              }
+            ],
             "KMHT": [
               {
                 "icao": "AMF",
@@ -633,8 +892,30 @@
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KMHT", "KPSM"],
+          "airports": ["KMHT", "KPSM", "KCON", "KLCI"],
           "airlines": {
+            "KCON": [
+              {
+                "icao": "N",
+                "airport": "KHPN"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjetandturbine",
+                "airport": "KHPN"
+              }
+            ],
+            "KLCI": [
+              {
+                "icao": "N",
+                "airport": "KHPN"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjetandturbine",
+                "airport": "KHPN"
+              }
+            ],
             "KMHT": [
               {
                 "icao": "AMF",
@@ -793,6 +1074,14 @@
         {
           "airport": "KPSM",
           "runway": "16"
+        },
+        {
+          "airport": "KCON",
+          "runway": "17"
+        },
+        {
+          "airport": "KLCI",
+          "runway": "26"
         }
       ],
       "inbound_rates": {
@@ -801,15 +1090,21 @@
         },
         "ENE": {
           "KMHT": 5,
-          "KPSM": 5
+          "KPSM": 5,
+          "KCON": 1,
+          "KLCI": 1
         },
         "CON": {
           "KMHT": 5,
-          "KPSM": 5
+          "KPSM": 5,
+          "KCON": 1,
+          "KLCI": 1
         },
         "GDM": {
           "KMHT": 2,
-          "KPSM": 10
+          "KPSM": 10,
+          "KCON": 1,
+          "KLCI": 1
         }
       },
       "configuration": "KM1",
@@ -824,6 +1119,16 @@
           "airport": "KPSM",
           "rate": 15,
           "runway": "16"
+        },
+        {
+          "airport": "KCON",
+          "rate": 1,
+          "runway": "17"
+        },
+        {
+          "airport": "KLCI",
+          "rate": 1,
+          "runway": "26"
         }
       ],
       "wind": {
@@ -843,6 +1148,14 @@
         {
           "airport": "KPSM",
           "runway": "34"
+        },
+        {
+          "airport": "KCON",
+          "runway": "35"
+        },
+        {
+          "airport": "KLCI",
+          "runway": "8"
         }
       ],
       "inbound_rates": {
@@ -851,15 +1164,21 @@
         },
         "ENE": {
           "KMHT": 5,
-          "KPSM": 5
+          "KPSM": 5,
+          "KCON": 1,
+          "KLCI": 1
         },
         "CON": {
           "KMHT": 5,
-          "KPSM": 5
+          "KPSM": 5,
+          "KCON": 1,
+          "KLCI": 1
         },
         "GDM": {
           "KMHT": 2,
-          "KPSM": 10
+          "KPSM": 10,
+          "KCON": 1,
+          "KLCI": 1
         }
       },
       "configuration": "KMH",
@@ -874,6 +1193,16 @@
           "airport": "KPSM",
           "rate": 15,
           "runway": "34"
+        },
+        {
+          "airport": "KCON",
+          "rate": 1,
+          "runway": "35"
+        },
+        {
+          "airport": "KLCI",
+          "rate": 1,
+          "runway": "8"
         }
       ],
       "wind": {

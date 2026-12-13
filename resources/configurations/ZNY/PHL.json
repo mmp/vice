@@ -133,10 +133,14 @@
           "RDG-WRI": "1N",
           "SPUDS7": "1N",
           "V29.High": "1E",
-          "V29.Low": "1S"
+          "V29.Low": "1S",
+          "SAT.BAL": "1S",
+          "SAT.ARD": "1N"
         },
         "departure_assignments": {
-          "KPHL": "1E"
+          "KPHL": "1E",
+          "KMQS": "1N",
+          "KLOM": "1N"
         },
         "default_consolidation": {
           "1N": ["1E", "1F", "1S"]
