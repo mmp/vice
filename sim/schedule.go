@@ -1358,41 +1358,19 @@ func dropVFRFlights(flights []traffic.Flight, from, until time.Time) ([]traffic.
 		if _, ok := reports[f.Airport]; ok {
 			continue
 		}
-		station, ok := nearestMETARStation(f.Airport, stations)
+		station, ok := wx.NearestMETARStation(f.Airport, stations)
 		if !ok {
 			reports[f.Airport] = nil
 			continue
 		}
-		metar, err := wx.GetMETAR([]av.ICAOAirportCode{station})
+		windows, err := wx.GetMETARWindows([]av.ICAOAirportCode{station}, from, until.Sub(from))
 		if err != nil {
 			return nil, err
 		}
-		reports[f.Airport] = metar[station].DecodeWindow(string(station), from, until.Sub(from))
+		reports[f.Airport] = windows[station]
 	}
 	return util.FilterSlice(flights, func(f traffic.Flight) bool {
 		m := reports[f.Airport]
 		return traffic.FilesIFR(f, len(m) > 0 && !wx.METARForTime(m, f.Time()).IsVMC())
 	}), nil
-}
-
-// nearestMETARStation returns the airport itself if it is one of the stations
-// and otherwise the station closest to it.
-func nearestMETARStation(airport av.ICAOAirportCode, stations []av.ICAOAirportCode) (av.ICAOAirportCode, bool) {
-	if slices.Contains(stations, airport) {
-		return airport, true
-	}
-	ap, ok := db.DB.Airports[airport]
-	if !ok {
-		return "", false
-	}
-	var nearest av.ICAOAirportCode
-	var nearestDistance float32
-	for _, station := range stations {
-		if sp, ok := db.DB.Airports[station]; ok {
-			if d := math.NMDistance2LL(ap.Location, sp.Location); nearest == "" || d < nearestDistance {
-				nearest, nearestDistance = station, d
-			}
-		}
-	}
-	return nearest, nearest != ""
 }

@@ -365,14 +365,12 @@ func NewSim(config NewSimConfiguration, lg *log.Logger) *Sim {
 	s.VoiceAssigner = NewVoiceAssigner(s.textRand)
 
 	// Load METAR data from local resources
-	apmetar, err := wx.GetMETAR(slices.Collect(maps.Keys(config.Airports)))
+	windows, err := wx.GetMETARWindows(slices.Collect(maps.Keys(config.Airports)), config.StartTime, 24*time.Hour)
 	if err != nil {
 		lg.Errorf("%v", err)
 	} else {
-		for ap, msoa := range apmetar {
-			if metar := msoa.DecodeWindow(string(ap), config.StartTime, 24*time.Hour); len(metar) > 0 {
-				s.addMETARWindow(ap, metar)
-			}
+		for ap, metar := range windows {
+			s.addMETARWindow(ap, metar)
 		}
 	}
 
@@ -471,15 +469,11 @@ func (s *Sim) ReplayScenario(waypointCommands string, durationSpec string, lg *l
 // sim's current time from the bundled resources: what AddMETAR adds for it.
 // It returns no reports for an airport the resources have none for.
 func (s *Sim) METARWindow(icao av.ICAOAirportCode) ([]wx.METAR, error) {
-	apmetar, err := wx.GetMETAR([]av.ICAOAirportCode{icao})
+	windows, err := wx.GetMETARWindows([]av.ICAOAirportCode{icao}, s.SimTime().Time(), 24*time.Hour)
 	if err != nil {
 		return nil, err
 	}
-	msoa, ok := apmetar[icao]
-	if !ok {
-		return nil, nil
-	}
-	return msoa.DecodeWindow(string(icao), s.SimTime().Time(), 24*time.Hour), nil
+	return windows[icao], nil
 }
 
 // AddMETAR adds METAR reports for icao so that future state updates carry

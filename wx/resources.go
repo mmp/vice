@@ -9,10 +9,12 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"slices"
 	"sync"
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/util"
 
@@ -174,6 +176,24 @@ func GetMETAR(airports []av.ICAOAirportCode) (map[av.ICAOAirportCode]METARSOA, e
 	return m, nil
 }
 
+// GetMETARWindows returns, for each of the airports, the bundled METAR
+// reports that cover the d-long window that opens at start, as
+// METARSOA.DecodeWindow gives them. It leaves out the airports that have no
+// reports for the window.
+func GetMETARWindows(airports []av.ICAOAirportCode, start time.Time, d time.Duration) (map[av.ICAOAirportCode][]METAR, error) {
+	apmetar, err := GetMETAR(airports)
+	if err != nil {
+		return nil, err
+	}
+	windows := make(map[av.ICAOAirportCode][]METAR)
+	for ap, soa := range apmetar {
+		if metar := soa.DecodeWindow(string(ap), start, d); len(metar) > 0 {
+			windows[ap] = metar
+		}
+	}
+	return windows, nil
+}
+
 // METARAirports returns the airports that the bundled resources have METAR
 // reports for.
 func METARAirports() ([]av.ICAOAirportCode, error) {
@@ -187,6 +207,28 @@ func METARAirports() ([]av.ICAOAirportCode, error) {
 		airports = append(airports, av.ICAOAirportCode(icao))
 	}
 	return airports, nil
+}
+
+// NearestMETARStation returns the airport itself if it is one of the stations
+// and otherwise the station closest to it.
+func NearestMETARStation(airport av.ICAOAirportCode, stations []av.ICAOAirportCode) (av.ICAOAirportCode, bool) {
+	if slices.Contains(stations, airport) {
+		return airport, true
+	}
+	ap, ok := db.DB.Airports[airport]
+	if !ok {
+		return "", false
+	}
+	var nearest av.ICAOAirportCode
+	var nearestDistance float32
+	for _, station := range stations {
+		if sp, ok := db.DB.Airports[station]; ok {
+			if d := math.NMDistance2LL(ap.Location, sp.Location); nearest == "" || d < nearestDistance {
+				nearest, nearestDistance = station, d
+			}
+		}
+	}
+	return nearest, nearest != ""
 }
 
 var facilityIntervals struct {

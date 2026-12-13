@@ -9,6 +9,8 @@ import (
 	"testing"
 	"time"
 
+	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/util"
 )
 
@@ -65,6 +67,18 @@ func TestFacilityTimeIntervalsRequireRadar(t *testing.T) {
 		if got := facilityTimeIntervals(atmos, precip, tc.facility); !slices.EqualFunc(got, tc.want,
 			func(a, b util.TimeInterval) bool { return a[0].Equal(b[0]) && a[1].Equal(b[1]) }) {
 			t.Errorf("%s: got %v, want %v", tc.facility, got, tc.want)
+		}
+	}
+}
+
+// An airport without a METAR of its own takes the weather of the nearest one
+// that has one.
+func TestNearestMETARStation(t *testing.T) {
+	db.InitDB()
+	stations := []av.ICAOAirportCode{"KISP", "KJFK", "KBOS"}
+	for airport, want := range map[av.ICAOAirportCode]av.ICAOAirportCode{"KHWV": "KISP", "KJFK": "KJFK", "KBED": "KBOS"} {
+		if got, ok := NearestMETARStation(airport, stations); !ok || got != want {
+			t.Errorf("%s: station %s, want %s", airport, got, want)
 		}
 	}
 }
