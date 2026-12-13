@@ -7240,12 +7240,6 @@
         },
         "R29": {
           "cifp_id": "R29"
-        },
-        "V11": {
-          "full_name": "Visual Runway 11",
-          "runway": "11",
-          "type": "Visual",
-          "waypoints": ["N041.11.10.481,W073.20.21.542/a2000 N041.10.32.249,W073.13.36.174/a1800"]
         }
       },
       "departure_routes": {
@@ -7316,17 +7310,11 @@
         "R6": {
           "cifp_id": "R6"
         },
-        "V33": {
-          "full_name": "Visual Runway 33",
-          "runway": "33",
-          "type": "Visual",
-          "waypoints": ["N040.45.13.719,W072.30.32.986/a2000 N040.47.43.462,W072.34.04.857/a1500"]
+        "R15": {
+          "cifp_id": "R15"
         },
-        "V15": {
-          "full_name": "Visual Runway 15",
-          "runway": "15",
-          "type": "Visual",
-          "waypoints": ["N040.55.37.756,W072.45.26.229/a2000 N040.53.07.998,W072.41.45.734/a1500"]
+        "R33": {
+          "cifp_id": "R33"
         }
       },
       "departure_routes": {
@@ -7589,12 +7577,6 @@
         },
         "R33": {
           "cifp_id": "R33"
-        },
-        "V24": {
-          "full_name": "Visual Runway 24",
-          "runway": "24",
-          "type": "Visual",
-          "waypoints": ["N040.54.57.367,W072.44.55.248/a2000 N040.52.24.355,W072.48.16.737/a1500"]
         }
       },
       "departure_routes": {

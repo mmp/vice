@@ -1281,13 +1281,8 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 			return
 		}
 		if rwy, ok := strings.CutPrefix(id, visualApproachPrefix); ok {
-			// A visual approach is flown by reference to the airport's
-			// other approaches to the runway.
 			if _, ok := LookupRunway(db, airport, RunwayID(rwy)); !ok {
 				e.ErrorString(`arrival airport %q doesn't have a runway %q for "expect_approach" %q`, airport, rwy, id)
-			} else if len(ap.ApproachesToRunway(RunwayID(rwy))) == 0 {
-				e.ErrorString(`arrival airport %q has no approach to runway %q for the visual approach in "expect_approach"`,
-					airport, rwy)
 			}
 		} else if _, ok := ap.Approaches[id]; !ok {
 			e.ErrorString(`arrival airport %q doesn't have a %q approach for "expect_approach"`, airport, id)

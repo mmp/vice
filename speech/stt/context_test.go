@@ -139,8 +139,7 @@ func TestBuildAircraftContextExpectedApproachOffActiveRunways(t *testing.T) {
 	state := &sim.UserState{}
 	state.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{"TEST": {PrimaryTCP: "TEST"}}
 	state.Airports = map[av.ICAOAirportCode]*av.Airport{"KHWV": {Approaches: map[string]*av.Approach{
-		"I6":  {Type: av.ILSApproach, Runway: "6", FullName: "ILS Runway 6"},
-		"V24": {Type: av.VisualApproach, Runway: "24", FullName: "Visual Runway 24"},
+		"I6": {Type: av.ILSApproach, Runway: "6", FullName: "ILS Runway 6"},
 	}}}
 	state.ArrivalRunways = []sim.ArrivalRunway{{Airport: "KHWV", Runway: "24"}}
 	state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{

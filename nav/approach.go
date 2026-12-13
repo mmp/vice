@@ -93,14 +93,19 @@ func (nav *Nav) getApproach(airport *av.Airport, id string) (*av.Approach, []*av
 		if !ok {
 			return nil, nil, ErrInvalidApproach
 		}
-		opp, ok := nav.lookup().OppositeRunway(arrICAO, runway)
-		if !ok {
+		opp, hasOpposite := nav.lookup().OppositeRunway(arrICAO, runway)
+		if !hasOpposite {
 			opp.Threshold = rwy.Threshold
 		}
 
 		references := selectVisualReferences(airport, runway)
 		if len(references) == 0 {
-			return nil, nil, ErrInvalidApproach
+			// Without its other end, the runway has no centerline to fly
+			// straight in along.
+			if !hasOpposite {
+				return nil, nil, ErrInvalidApproach
+			}
+			references = []*av.Approach{straightInVisual(runway, rwy.Threshold, opp.Threshold)}
 		}
 
 		var allApproachRoutes []av.WaypointArray

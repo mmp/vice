@@ -615,9 +615,15 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 		} else {
 			activeAirports[ap] = nil
 
-			approaches := ap.ApproachesToRunway(rwy.Runway.Base())
-			if len(approaches) == 0 {
-				e.ErrorString("no approach found that reaches this runway")
+			// The runway needs no approach: without one, the visual
+			// approach is flown straight in along its extended centerline.
+			var runwayHeading math.TrueHeading
+			if r, ok := av.LookupRunway(sg, rwy.Airport, rwy.Runway.Base()); !ok {
+				e.ErrorString("unknown runway. Options: %s", sg.ValidRunways(rwy.Airport))
+			} else if opp, ok := av.LookupOppositeRunway(sg, rwy.Airport, rwy.Runway.Base()); !ok {
+				e.ErrorString("no opposite runway found")
+			} else {
+				runwayHeading = math.Heading2LL(r.Threshold, opp.Threshold)
 			}
 
 			// Validate go_around procedure if specified
@@ -627,10 +633,7 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 				// Resolve heading: 0 means runway heading, otherwise must be 1-360
 				if rwy.GoAround.Heading == 0 {
 					rwy.GoAround.IsRunwayHeading = true
-					if len(approaches) > 0 {
-						rwy.GoAround.Heading = int(math.TrueToMagnetic(approaches[0].RunwayHeading(),
-							sg.MagneticVariation) + 0.5)
-					}
+					rwy.GoAround.Heading = int(math.TrueToMagnetic(runwayHeading, sg.MagneticVariation) + 0.5)
 				} else if rwy.GoAround.Heading < 1 || rwy.GoAround.Heading > 360 {
 					e.ErrorString("heading must be between 1 and 360, got %d", rwy.GoAround.Heading)
 				}

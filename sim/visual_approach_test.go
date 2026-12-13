@@ -788,26 +788,41 @@ func TestScenarioEVAInvalidRunwayIsUnable(t *testing.T) {
 	}
 }
 
-func TestScenarioEVAInactiveRunwayIsUnable(t *testing.T) {
+// TestScenarioEVARunwayWithoutApproaches checks EVA to 31R, which no approach
+// lands on. With its other end, 13L, in the database, the pilot expects a
+// visual straight in along its extended centerline. Without it, the runway
+// has no centerline, and the pilot is unable.
+func TestScenarioEVARunwayWithoutApproaches(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
-	setupTestRunways(t, "KJFK", []av.Runway{
-		{Id: "22L", Heading: 220, Threshold: airportLoc, Elevation: 13},
-		{Id: "31R", Heading: 310, Threshold: airportLoc, Elevation: 13},
-	})
+	for _, tc := range []struct {
+		name       string
+		oppositeIn bool
+		want, not  string // words the readback has and does not have
+	}{
+		{"with both ends", true, "expect", "unable"},
+		{"without its other end", false, "unable", "expect"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			runways := []av.Runway{
+				{Id: "22L", Heading: 220, Threshold: airportLoc, Elevation: 13},
+				{Id: "31R", Heading: 310, Threshold: airportLoc, Elevation: 13},
+			}
+			if tc.oppositeIn {
+				runways = append(runways, av.Runway{Id: "13L", Heading: 130, Threshold: math.Offset2LL(airportLoc, 310, 2), Elevation: 13})
+			}
+			setupTestRunways(t, "KJFK", runways)
 
-	vs := NewVisualScenario(t, airportLoc, "22L", math.Point2LL{0, 5.0 / 60}, 180)
-	vs.Sim.State.ArrivalRunways = []ArrivalRunway{{Airport: "KJFK", Runway: "22L"}}
+			vs := NewVisualScenario(t, airportLoc, "22L", math.Point2LL{0, 5.0 / 60}, 180)
+			vs.Sim.State.ArrivalRunways = []ArrivalRunway{{Airport: "KJFK", Runway: "22L"}}
 
-	res := vs.Sim.RunAircraftControlCommands(vs.tcw, vs.callsign, "EVA31R", 0, 0, "")
-
-	if res.Error != nil {
-		t.Fatalf("expected nil error (unable is an intent, not an error), got %v", res.Error)
-	}
-	if !strings.Contains(strings.ToLower(res.ReadbackSpokenText), "unable") {
-		t.Fatalf("expected unable readback for inactive EVA runway, got %q", res.ReadbackSpokenText)
-	}
-	if strings.Contains(strings.ToLower(res.ReadbackSpokenText), "expect") {
-		t.Fatalf("inactive EVA runway should not produce expect readback, got %q", res.ReadbackSpokenText)
+			res := vs.Sim.RunAircraftControlCommands(vs.tcw, vs.callsign, "EVA31R", 0, 0, "")
+			if res.Error != nil {
+				t.Fatalf("expected nil error (unable is an intent, not an error), got %v", res.Error)
+			}
+			if readback := strings.ToLower(res.ReadbackSpokenText); !strings.Contains(readback, tc.want) || strings.Contains(readback, tc.not) {
+				t.Fatalf("readback %q, want %q and not %q", res.ReadbackSpokenText, tc.want, tc.not)
+			}
+		})
 	}
 }
 

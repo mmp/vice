@@ -1392,12 +1392,6 @@
         },
         "R5": {
           "cifp_id": "R5"
-        },
-        "V36": {
-          "full_name": "Visual Runway 36",
-          "type": "Visual",
-          "runway": "36",
-          "waypoints": ["N027.55.16.463,W082.20.58.544/a2000"]
         }
       },
       "departure_routes": {

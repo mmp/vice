@@ -1085,6 +1085,80 @@ func TestGetApproachPopulatesVisualReferencesForNamedVisual(t *testing.T) {
 	}
 }
 
+// TestVisualStraightInWithoutApproaches checks the visual approach to KHWV
+// 24, which no approach lands on, so that it is flown straight in along the
+// extended centerline. Aircraft intercept the centerline from a heading,
+// inside and beyond the straight-in course's 10 nm, and join it from a
+// downwind. Each crosses the threshold lined up with the runway.
+func TestVisualStraightInWithoutApproaches(t *testing.T) {
+	for _, ap := range db.DB.Airports["KHWV"].Approaches {
+		if ap.Runway == "24" {
+			t.Fatalf("the CIFP now has an approach to KHWV 24; test a runway that has none")
+		}
+	}
+	rwy, ok := av.LookupRunway(db.Lookups{}, "KHWV", "24")
+	if !ok {
+		t.Fatal("KHWV 24 not found")
+	}
+	opp, ok := av.LookupOppositeRunway(db.Lookups{}, "KHWV", "24")
+	if !ok {
+		t.Fatal("KHWV 6 not found")
+	}
+	magVar, err := db.DB.MagneticGrid.Lookup(rwy.Threshold)
+	if err != nil {
+		t.Fatal(err)
+	}
+	landing := float32(math.Heading2LL(rwy.Threshold, opp.Threshold))
+
+	for _, tc := range []struct {
+		name         string
+		out, lateral float32 // nm out along the final and to its right, looking in the landing direction
+		hdgOffset    float32 // degrees from the landing direction
+		alt          float32
+	}{
+		{"intercepting 6 nm out", 11, 3, -30, 3000},
+		{"intercepting 15 nm out", 20, 3, -30, 5000},
+		{"on a left downwind abeam the threshold", 0, -3, 180, 2500},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			p := math.Offset2LL(rwy.Threshold, math.TrueHeading(math.NormalizeHeading(landing+180)), tc.out)
+			p = math.Offset2LL(p, math.TrueHeading(math.NormalizeHeading(landing+90)), tc.lateral)
+			hdg := math.TrueToMagnetic(math.TrueHeading(math.NormalizeHeading(landing+tc.hdgOffset)), magVar)
+			f := NewArrivalFlight(t, ArrivalConfig{
+				Waypoints:        p.DMSString(),
+				DepartureAirport: "KBOS",
+				ArrivalAirport:   "KHWV",
+				AircraftType:     "C172",
+				InitialAltitude:  tc.alt,
+				InitialSpeed:     110,
+				AssignedAltitude: tc.alt,
+				InitialHeading:   float32(hdg),
+			})
+			if u, unable := f.ExpectVisualApproach("24").(speech.UnableIntent); unable {
+				t.Fatalf("expect refused: %v", u)
+			}
+			if u, unable := f.ClearedVisualApproach("24").(speech.UnableIntent); unable {
+				t.Fatalf("clearance refused: %v", u)
+			}
+
+			nmPerLong := f.nav.FlightState.NmPerLongitude
+			thr := math.LL2NM(rwy.Threshold, nmPerLong)
+			centerline := math.Add2f(thr, math.HeadingVector(math.TrueHeading(landing)))
+			f.StepUntil("reached the threshold", func() bool {
+				fs := &f.nav.FlightState
+				d := math.NMDistance2LL(fs.Position, rwy.Threshold)
+				if off := math.SignedPointLineDistance(math.LL2NM(fs.Position, nmPerLong), thr, centerline); d < 2 && math.Abs(off) > 0.15 {
+					t.Fatalf("%.2f nm off the centerline %.1f nm out", math.Abs(off), d)
+				}
+				return d < 0.2
+			})
+			if agl := f.nav.FlightState.Altitude - float32(rwy.Elevation); agl > 300 {
+				t.Errorf("%.0f feet above the runway at the threshold", agl)
+			}
+		})
+	}
+}
+
 func TestGetApproachSynthesizesVisualFromNDB(t *testing.T) {
 	ndb, ok := db.DB.Airports["KAWO"].Approaches["N34"]
 	if !ok {

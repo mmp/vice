@@ -77,7 +77,8 @@ func (nav *Nav) visualProfileAltitude(dist float32) float32 {
 // intercepts against a localizer route work after EVA. The "visual-style"
 // component is chosen by priority: VisualApproach if any are charted for the
 // runway, else VOR, else NDB, else RNAV, else ChartedVisual. Returns an empty slice
-// when no approaches at all are defined for the runway base.
+// when no approaches at all are defined for the runway base; the visual is
+// then flown straight in (straightInVisual).
 func selectVisualReferences(airport *av.Airport, runway av.RunwayID) []*av.Approach {
 	runwayBase := av.RunwayID(runway).Base()
 	matches := func(match func(av.ApproachType) bool) []*av.Approach {
@@ -98,6 +99,31 @@ func selectVisualReferences(airport *av.Airport, runway av.RunwayID) []*av.Appro
 		}
 	}
 	return refs
+}
+
+// straightInVisualLength is how far out, in nm, the course of a straight-in
+// visual (see straightInVisual) begins. A pattern from a downwind turns
+// final onto a reference only within its length (visualJoinBehind). A
+// longer pattern joins the way a pilot from anywhere else does
+// (selectVisualApproachRoute).
+const straightInVisualLength = 10
+
+// straightInVisual returns the reference for a visual approach to a runway
+// that no approach lands on: a course along the runway's extended
+// centerline to its threshold. Like any reference, it gives the visual
+// only its geometry. The visual's descent profile gives the altitudes.
+func straightInVisual(runway av.RunwayID, threshold, opposite math.Point2LL) *av.Approach {
+	start := math.Offset2LL(threshold, math.Heading2LL(opposite, threshold), straightInVisualLength)
+	return &av.Approach{
+		Type:              av.VisualApproach,
+		Runway:            runway,
+		Threshold:         threshold,
+		OppositeThreshold: opposite,
+		Waypoints: []av.WaypointArray{{
+			{Fix: "_" + string(runway) + "_STRAIGHT_IN", Location: start},
+			{Fix: "_" + string(runway) + "_THRESHOLD", Location: threshold},
+		}},
+	}
 }
 
 // instrumentApproachesTo returns the instrument approaches to the runway at
