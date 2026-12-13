@@ -6814,25 +6814,15 @@
       },
       "departure_routes": {
         "8": {
-          "BAYYS,BDR,BIGGY,BREZY,COATE,ELIOT,GAYEL,GREKI,HAAYS,LANNA,MERIT,NEION,NEWEL,PARKE,SAX,SHIPP,WAVEY,ZIMMZ,SBJ,ARD": {
+          "BAYYS,BDR,BIGGY,BREZY,COATE,DIXIE,ELIOT,GAYEL,GREKI,HAAYS,LANNA,MERIT,NEION,NEWEL,PARKE,SAX,SHIPP,WAVEY,WHITE,ZIMMZ,SBJ,ARD": {
             "cleared_altitude": 3000,
-            "sid": "MMU7",
-            "waypoints": "KDXR-26/h260"
-          },
-          "DIXIE,WHITE": {
-            "cleared_altitude": 3000,
-            "sid": "MMU7",
-            "waypoints": "KDXR-26/h260 ELVAE NECCK"
+            "waypoints": "KDXR-26/ld CMK"
           }
         },
         "26": {
-          "BAYYS,BDR,BIGGY,BREZY,COATE,ELIOT,GAYEL,GREKI,HAAYS,LANNA,MERIT,NEION,NEWEL,PARKE,SAX,SHIPP,WAVEY,ZIMMZ,SBJ,ARD": {
+          "BAYYS,BDR,BIGGY,BREZY,COATE,DIXIE,ELIOT,GAYEL,GREKI,HAAYS,LANNA,MERIT,NEION,NEWEL,PARKE,SAX,SHIPP,WAVEY,WHITE,ZIMMZ,SBJ,ARD": {
             "cleared_altitude": 3000,
-            "waypoints": "KDXR-8/h080"
-          },
-          "DIXIE,WHITE": {
-            "cleared_altitude": 3000,
-            "waypoints": "KDXR-8/h080 ELVAE NECCK"
+            "waypoints": "CMK"
           }
         }
       },
@@ -7201,14 +7191,12 @@
         "6": {
           "IGN,PWL,STUBY,HIDAL,HFD,LOVES,BRISS,MOONI,COL,VALRE,WHITE,SBJ,LANNA,BIGGY,COATE,HUO,HNK,WEARD": {
             "cleared_altitude": 2000,
-            "sid": "CDW7",
             "waypoints": "KPOU-24/h060"
           }
         },
         "24": {
           "IGN,PWL,STUBY,HIDAL,HFD,LOVES,BRISS,MOONI,COL,VALRE,WHITE,SBJ,LANNA,BIGGY,COATE,HUO,HNK,WEARD": {
             "cleared_altitude": 2000,
-            "sid": "SWF9",
             "waypoints": "KPOU-6/h240"
           }
         }
