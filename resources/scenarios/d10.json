@@ -7690,6 +7690,7 @@
       }
     },
     "KGVT": {
+      "tower_hours": "0730-1600 MON-FRI",
       "vfr": {
         "random_routes": {
           "rate": 1,

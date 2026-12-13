@@ -4093,6 +4093,7 @@
       }
     },
     "KNZY": {
+      "tower_hours": "1430Z++ MON-0600Z++ SAT, 1600Z++ SAT-0600Z++ SUN, 1600Z++ SUN-0600Z++ MON",
       "approaches": {
         "HV": {
           "full_name": "Hotel Visual Runway 29",

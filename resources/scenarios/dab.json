@@ -86,6 +86,7 @@
       }
     },
     "KXMR": {
+      "tower_hours": "24 MON-FRI",
       "vfr": {
         "random_routes": {
           "rate": 10

@@ -49,7 +49,8 @@ func TestAirportTRACON(t *testing.T) {
 }
 
 // The FAA's facility data says which airports have a control tower and,
-// for a part-time one, when it is open.
+// for a part-time one, when it is open. A scenario's hours take the place
+// of the FAA's.
 func TestTowerOperating(t *testing.T) {
 	InitDB()
 	ny, err := time.LoadLocation("America/New_York")
@@ -58,40 +59,34 @@ func TestTowerOperating(t *testing.T) {
 	}
 	noon := time.Date(2026, 7, 1, 12, 0, 0, 0, ny)
 	night := time.Date(2026, 7, 1, 23, 30, 0, 0, ny)
+	summerEvening := time.Date(2026, 7, 1, 20, 30, 0, 0, ny)
+	winterEvening := time.Date(2026, 12, 1, 20, 30, 0, 0, ny)
+	scenarioHours, err := av.ParseTowerHours("0800-1700")
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, tc := range []struct {
 		airport av.ICAOAirportCode
+		hours   av.TowerHours
 		at      time.Time
 		want    bool
 		comment string
 	}{
-		{"KJFK", night, true, "open around the clock"},
-		{"KMMK", noon, false, "no tower"},
-		{"KHVN", noon, true, "open 0600-2200"},
-		{"KHVN", night, false, "closed after 2200"},
-		{"KHFD", night, true, "open 0600-0000"},
-		{"KHFD", night.Add(time.Hour), false, "closed after midnight"},
-		{"KAAC", noon, true, "not in the FAA's data"},
+		{"KJFK", nil, night, true, "open around the clock"},
+		{"KMMK", nil, noon, false, "no tower"},
+		{"KHVN", nil, noon, true, "open 0600-2200"},
+		{"KHVN", nil, night, false, "closed after 2200"},
+		{"KHFD", nil, night, true, "open 0600-0000"},
+		{"KHFD", nil, night.Add(time.Hour), false, "closed after midnight"},
+		{"KBVY", nil, summerEvening, true, "open until 2100 from May 15 to Oct 31"},
+		{"KBVY", nil, winterEvening, false, "open until 2000 from Nov 1 to May 14"},
+		{"KAAC", nil, noon, true, "not in the FAA's data"},
+		{"KMMK", scenarioHours, noon, true, "the scenario's hours"},
+		{"KJFK", scenarioHours, night, false, "the scenario's hours"},
 	} {
-		if got := DB.TowerOperating(tc.airport, tc.at); got != tc.want {
-			t.Errorf("%s at %s (%s): tower operating %v, want %v", tc.airport, tc.at.Format("15:04"),
+		if got := DB.TowerOperating(tc.airport, tc.hours, tc.at); got != tc.want {
+			t.Errorf("%s at %s (%s): tower operating %v, want %v", tc.airport, tc.at.Format("Jan 2 15:04"),
 				tc.comment, got, tc.want)
-		}
-	}
-}
-
-func TestParseTowerHours(t *testing.T) {
-	for hours, want := range map[string]*TowerHours{
-		"0700-2200":                              {Open: 7 * 60, Close: 22 * 60},
-		"0645 - 2130":                            {Open: 6*60 + 45, Close: 21*60 + 30},
-		"0600-0000":                              {Open: 6 * 60, Close: 0},
-		"0600-2400":                              {Open: 6 * 60, Close: 0},
-		"24":                                     nil,
-		"1500-0700Z++":                           nil,
-		"0700-2100 MON-FRI; 0800-1700 SAT & SUN": nil,
-	} {
-		got := parseTowerHours(hours)
-		if (got == nil) != (want == nil) || got != nil && *got != *want {
-			t.Errorf("parseTowerHours(%q) = %v, want %v", hours, got, want)
 		}
 	}
 }

@@ -33,6 +33,10 @@ type Airport struct {
 	DepartureController ControlPosition `json:"departure_controller"`
 	HoldForRelease      bool            `json:"hold_for_release"`
 
+	// TowerHours, if given, is when the airport's control tower is open,
+	// in place of the FAA data's hours.
+	TowerHours TowerHours `json:"tower_hours"`
+
 	ExitCategories map[ExitID]string `json:"exit_categories"`
 
 	// runway -> (exit -> routes)

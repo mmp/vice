@@ -804,10 +804,15 @@ func (s *Sim) processFutureOnCourse() {
 }
 
 // towerOperating reports whether the airport's control tower is open at the
-// current sim time. An airport the FAA data doesn't list is taken to have
+// current sim time, by the scenario's "tower_hours" for the airport or else
+// by the FAA data. An airport the FAA data doesn't list is taken to have
 // one.
 func (s *Sim) towerOperating(icao av.ICAOAirportCode) bool {
-	return db.DB.TowerOperating(icao, s.State.SimTime.Time())
+	var hours av.TowerHours
+	if ap, ok := s.State.Airports[icao]; ok {
+		hours = ap.TowerHours
+	}
+	return db.DB.TowerOperating(icao, hours, s.State.SimTime.Time())
 }
 
 // landingWithoutTower reports whether the aircraft is flying to an airport

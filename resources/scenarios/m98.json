@@ -4576,6 +4576,7 @@
       "tower_list": 1
     },
     "KFCM": {
+      "tower_hours": "0600-2100 STANDARD TIME, 0600-2200 DALGT TIME",
       "vfr": {
         "random_routes": {
           "rate": 10

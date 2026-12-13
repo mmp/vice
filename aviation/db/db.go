@@ -67,40 +67,31 @@ type Airport struct {
 	ARTCC      string
 	TRACON     string // Empty if center is responsible for the airport or it's unlisted
 	NonTowered bool
-	TowerHours *TowerHours // nil if always open
+	TowerHours av.TowerHours // nil without a tower, or if the facility file's hours could not be parsed
+	// UnparsedTowerHours is the facility file's text for a tower's hours
+	// that av.ParseTowerHours could not read.
+	UnparsedTowerHours string
 }
 
-// TowerHours is when a part-time control tower operates each day, in
-// minutes after local midnight. Close is before Open for a tower that
-// closes after midnight.
-type TowerHours struct {
-	Open, Close int
-}
-
-// TowerOperating reports whether the airport's control tower is open at t.
-// The tower's hours are in the airport's local time.
-func (d *StaticDatabase) TowerOperating(icao av.ICAOAirportCode, t time.Time) bool {
-	ap, ok := d.Airports[icao]
-	if !ok {
-		return true
-	}
-	if ap.NonTowered {
-		return false
-	}
-	h := ap.TowerHours
-	if h == nil {
-		return true
+// TowerOperating reports whether the airport's control tower is open at t:
+// by hours, if they are given, as a scenario may, and otherwise by the
+// facility file. A tower whose hours are unknown is taken to be open.
+func (d *StaticDatabase) TowerOperating(icao av.ICAOAirportCode, hours av.TowerHours, t time.Time) bool {
+	if hours == nil {
+		ap, ok := d.Airports[icao]
+		switch {
+		case ok && ap.NonTowered:
+			return false
+		case !ok || ap.TowerHours == nil:
+			return true
+		}
+		hours = ap.TowerHours
 	}
 	loc, ok := d.AirportTimeZone(icao)
 	if !ok {
 		return true
 	}
-	lt := t.In(loc)
-	m := 60*lt.Hour() + lt.Minute()
-	if h.Open < h.Close {
-		return m >= h.Open && m < h.Close
-	}
-	return m >= h.Open || m < h.Close
+	return hours.Operating(t, loc)
 }
 
 // faaCountries are the ISO country codes of the places the FAA runs air traffic
@@ -525,6 +516,7 @@ func doInitDB() {
 			ap.TRACON = f.TRACON
 			ap.NonTowered = f.NonTowered
 			ap.TowerHours = f.TowerHours
+			ap.UnparsedTowerHours = f.UnparsedTowerHours
 			db.Airports[icao] = ap
 		}
 	}

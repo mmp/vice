@@ -2480,6 +2480,7 @@
       }
     },
     "KLFI": {
+      "tower_hours": "1100-0300Z++ MON-FRI",
       "approaches": {
         "I08": {
           "runway": "8",

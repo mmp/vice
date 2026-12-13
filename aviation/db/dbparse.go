@@ -10,7 +10,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -172,9 +171,10 @@ func parseAirports() (map[av.ICAOAirportCode]Airport, map[av.ICAOAirportCode]Air
 // about an airport.
 // https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/
 type atcFacility struct {
-	TRACON     string // empty if covered by center
-	NonTowered bool
-	TowerHours *TowerHours
+	TRACON             string // empty if covered by center
+	NonTowered         bool
+	TowerHours         av.TowerHours
+	UnparsedTowerHours string
 }
 
 // parseATCFacilities returns the approach control provider and the tower of
@@ -209,35 +209,15 @@ func parseATCFacilities() map[av.ICAOAirportCode]atcFacility {
 			case ty == "NON-ATCT":
 				f.NonTowered = true
 			case strings.HasPrefix(ty, "ATCT"):
-				f.TowerHours = parseTowerHours(s[5])
+				hours := strings.TrimSpace(s[5])
+				var err error
+				if f.TowerHours, err = av.ParseTowerHours(hours); err != nil {
+					f.UnparsedTowerHours = hours
+				}
 			}
 			facilities[id] = f
 		})
 	return facilities
-}
-
-var towerHoursRe = regexp.MustCompile(`^(\d{2})(\d{2}) *- *(\d{2})(\d{2})$`)
-
-// parseTowerHours parses a tower's hours as the ATC facility file gives
-// them. It understands a single daily period in local time, "0700-2200",
-// the most common form for a part-time tower. It returns nil for "24" and
-// for anything it doesn't understand, which it takes to be a tower that is
-// open whenever the sim runs.
-func parseTowerHours(hours string) *TowerHours {
-	m := towerHoursRe.FindStringSubmatch(strings.TrimSpace(hours))
-	if m == nil {
-		return nil
-	}
-	minutes := func(h, m string) int {
-		hh, _ := strconv.Atoi(h)
-		mm, _ := strconv.Atoi(m)
-		return 60*hh + mm
-	}
-	open, close := minutes(m[1], m[2]), minutes(m[3], m[4])
-	if open == close%(24*60) || open >= 24*60 || close > 24*60 {
-		return nil
-	}
-	return &TowerHours{Open: open, Close: close % (24 * 60)}
 }
 
 func parseAircraft() (map[string]string, map[string]av.AircraftPerformance) {

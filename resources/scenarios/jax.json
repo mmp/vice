@@ -1512,6 +1512,7 @@
       }
     },
     "KNRB": {
+      "tower_hours": "1300-0400Z MON-THU STANDARD TIME, 1200-0400Z MON-THU DALGT TIME, 1300-2300Z++ FRI",
       "approaches": {
         "TY5": {
           "runway": "5",
@@ -1914,6 +1915,7 @@
       }
     },
     "KXMR": {
+      "tower_hours": "24 MON-FRI",
       "vfr": {
         "random_routes": {
           "rate": 6
@@ -1928,6 +1930,7 @@
       }
     },
     "KCOF": {
+      "tower_hours": "1300-0500Z++ MON-FRI",
       "vfr": {
         "random_routes": {
           "rate": 6

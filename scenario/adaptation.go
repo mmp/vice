@@ -282,7 +282,7 @@ func finalizeAdaptation(s *sim.FacilityAdaptation, e *util.ErrorLogger, sg *Grou
 		// coordination list. At an airport that never has a tower, pilots
 		// call for their releases, so neither applies there; at one whose
 		// tower closes part of the day, they apply while it is open.
-		if db.DB.Airports[airport].NonTowered {
+		if db.DB.Airports[airport].NonTowered && ap.TowerHours == nil {
 			if hfr {
 				e.ErrorString(`Airport %q has no control tower, so it can't be "hold_for_release": `+
 					`its pilots call for their releases.`, airport)

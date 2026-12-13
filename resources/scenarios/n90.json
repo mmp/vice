@@ -7416,6 +7416,7 @@
       "tower_list": 8
     },
     "KJPX": {
+      "tower_hours": "0800-2000 23 MAY-13 SEP",
       "approaches": {
         "Z10": {
           "cifp_id": "RZ10"

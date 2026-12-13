@@ -298,6 +298,11 @@ func (sg *Group) Finalize(e *util.ErrorLogger, catalogs map[string]map[string]*C
 				e.ErrorString("airport is %.0f nm from the facility's center; aircraft are deleted beyond %.0f nm%s",
 					d, cull, av.SuggestFixes(sg, string(name), math.Point2LL{}))
 			}
+			if dbAp.UnparsedTowerHours != "" && ap.TowerHours == nil {
+				e.ErrorString(`vice cannot read the FAA tower hours %q. Set "tower_hours" for the airport to `+
+					`these hours, for example "0700-2100 MON-FRI, 0800-1800 SAT-SUN". The facility engineering `+
+					`guide gives the format.`, dbAp.UnparsedTowerHours)
+			}
 		}
 		ap.Finalize(name, sg, sg.NmPerLongitude, sg.MagneticVariation,
 			sg.FacilityConfig.ControlPositions, sg.FacilityConfig.FacilityAdaptation.Scratchpads, sg.Airports,

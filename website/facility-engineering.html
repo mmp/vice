@@ -4753,6 +4753,27 @@
                       airport. Default is <code>true</code>.</td>
                   </tr>
                   <tr>
+                    <td>"tower_hours"</td>
+                    <td>String</td>
+                    <td>(<i>Optional</i>) Gives the hours when the airport's control tower is open.
+                      If you set this field, vice ignores the tower hours in the FAA data.
+                      Set it when vice is unable to interpret the given FAA hours or if they are incorrect.
+                      The value is a list of periods, separated by commas. Each period has these parts:
+                      <ul>
+                        <li>The times: "0700-2200" in local time or "1300-0300Z" in UTC. Add "++" to UTC times
+                          that are one hour earlier during daylight saving time: "1300-0300Z++". "24" is the
+                          whole day. A period that closes at or before its opening time continues past midnight.</li>
+                        <li>(<i>Optional</i>) The days of the week, before or after the times: "MON-FRI",
+                          "SAT &amp; SUN", "TUE,THU".</li>
+                        <li>(<i>Optional</i>) The part of the year: "15 MAY-31 OCT" or "OCT-MAR".</li>
+                        <li>(<i>Optional</i>) "STANDARD TIME" or "DALGT TIME", for a period that applies only
+                          during standard time or only during daylight saving time.</li>
+                      </ul>
+                      "0700 MON-2300 FRI" is one period from Monday morning to Friday night.
+                      "CLSD SAT-SUN" closes the tower on those days. vice ignores holidays.
+                      Example: <code>"tower_hours": "0700-2100 MON-FRI, 0800-1800 SAT-SUN"</code></td>
+                  </tr>
+                  <tr>
                     <td>"tower_list"</td>
                     <td>Number</td>
                     <td>Gives the airport's priority for tower list assignments. 1 is the highest priority, then 2, etc.
