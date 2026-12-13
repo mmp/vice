@@ -354,3 +354,24 @@ func TestLateralOnDeparture(t *testing.T) {
 		})
 	}
 }
+
+// "Climb via SID" before takeoff drops a heading given for after takeoff,
+// so the aircraft flies its SID from the runway.
+func TestClimbViaSIDOnDeparture(t *testing.T) {
+	d := makeCenterlineDeparture(t, nil)
+	for i := range d.nav.Waypoints {
+		d.nav.Waypoints[i].SetOnSID(true)
+	}
+	assertNotUnable(t, d.nav.AssignHeading(240, av.TurnClosest, d.simTime, 0))
+	assertNotUnable(t, d.nav.ClimbViaSID("PIKES3", nil, d.simTime, 0))
+	if d.nav.LateralAtAltitude != nil {
+		t.Error("still has the heading for after takeoff")
+	}
+	for range 200 {
+		d.nav.UpdateWithWeather("TEST001", d.wxs, nil, av.FlightRulesIFR, d.simTime, false)
+		d.simTime = d.simTime.Add(time.Second)
+	}
+	if h, ok := d.nav.AssignedHeading(); ok {
+		t.Errorf("flying heading %.0f after takeoff; want the SID", h)
+	}
+}

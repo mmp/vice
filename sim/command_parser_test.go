@@ -1239,3 +1239,28 @@ func TestRunOneControlCommandExpectRunway(t *testing.T) {
 		}
 	}
 }
+
+func TestParseUncontrolledRelease(t *testing.T) {
+	none := noMinutesOrZulu
+	minutes := func(m int) MinutesOrZulu { return MinutesOrZulu{Minutes: m, Zulu: -1} }
+	zulu := func(hhmm int) MinutesOrZulu { return MinutesOrZulu{Zulu: hhmm} }
+	for spec, want := range map[string]UncontrolledRelease{
+		"":             {At: none, Void: none},
+		"10":           {At: none, Void: minutes(10)},
+		"1435Z":        {At: none, Void: zulu(1435)},
+		"@5":           {At: minutes(5), Void: none},
+		"@1435Z":       {At: zulu(1435), Void: none},
+		"@5/10":        {At: minutes(5), Void: minutes(10)},
+		"@1435Z/1445Z": {At: zulu(1435), Void: zulu(1445)},
+		"@0000Z/10":    {At: zulu(0), Void: minutes(10)},
+	} {
+		if got, err := parseUncontrolledRelease(spec); err != nil || got != want {
+			t.Errorf("REL%s = %+v, %v; want %+v", spec, got, err, want)
+		}
+	}
+	for _, spec := range []string{"2460Z", "135Z", "0", "90", "/H120", "10/H120", "X", "@", "@/10", "@5/", "10@5"} {
+		if _, err := parseUncontrolledRelease(spec); err == nil {
+			t.Errorf("REL%s: no error", spec)
+		}
+	}
+}

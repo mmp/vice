@@ -771,6 +771,13 @@ func (s *Sim) RadarServicesTerminated(tcw TCW, callsign av.ADSBCallsign, delayRe
 func (s *Sim) GoAhead(tcw TCW, callsign av.ADSBCallsign) error {
 	_, err := s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			if ac.UncontrolledDeparture && ac.waitingForRelease() {
+				// The pilot told to stand by makes their request again.
+				s.dropPendingContacts(callsign, PendingTransmissionReleaseRequest)
+				ac.NextReleaseCall = s.State.SimTime
+				s.callForRelease(ac)
+				return nil
+			}
 			if !ac.WaitingForGoAhead {
 				return nil
 			}
@@ -831,6 +838,8 @@ func sayAgainIntent(commandType string) (speech.CommandIntent, error) {
 		cmdType = speech.SayAgainFix
 	case "AIRWAY":
 		cmdType = speech.SayAgainAirway
+	case "TIME":
+		cmdType = speech.SayAgainTime
 	default:
 		return nil, ErrInvalidCommandSyntax
 	}
@@ -868,6 +877,19 @@ func (s *Sim) ResumeOwnNavigation(tcw TCW, callsign av.ADSBCallsign) (speech.Com
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			return ac.ResumeOwnNavigation()
+		})
+}
+
+// Standby tells a pilot to wait. One calling for a release waits the given
+// minutes, or five if none are given, before calling again unless the
+// controller comes back to them first.
+func (s *Sim) Standby(tcw TCW, callsign av.ADSBCallsign, minutes int) (speech.CommandIntent, error) {
+	return s.dispatchControlledAircraftCommand(tcw, callsign,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			if ac.waitingForRelease() {
+				s.deferReleaseCall(ac, minutes)
+			}
+			return nil
 		})
 }
 

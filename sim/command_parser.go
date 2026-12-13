@@ -336,6 +336,19 @@ func parseLateralInstruction(cmd string) (nav.LateralInstruction, error) {
 	return nav.LateralInstruction{}, ErrInvalidCommandSyntax
 }
 
+// parseWaitMinutes parses the optional minutes of a STBY or HFR command:
+// how long the pilot waits. It returns 0 if none are given.
+func parseWaitMinutes(arg string) (int, error) {
+	if arg == "" {
+		return 0, nil
+	}
+	minutes, err := parseNumber(arg)
+	if err != nil || minutes < 1 || minutes > 120 {
+		return 0, ErrInvalidCommandSyntax
+	}
+	return minutes, nil
+}
+
 // parseVFRAltitude parses the altitude of a VFR/A command: hundreds of feet,
 // followed by "-" for "at or below". It returns the altitude in feet.
 func parseVFRAltitude(spec string) (alt int, atOrBelow bool, err error) {
@@ -494,6 +507,45 @@ func isContactCommand(command string) bool {
 		return err == nil
 	}
 	return command == "TO" || command == "FC"
+}
+
+// parseUncontrolledRelease parses what follows REL: the void time, if
+// there is one, or @, the release time, and, after a slash, the void time.
+func parseUncontrolledRelease(spec string) (UncontrolledRelease, error) {
+	rel := UncontrolledRelease{At: noMinutesOrZulu, Void: noMinutesOrZulu}
+	var err error
+	if at, ok := strings.CutPrefix(spec, "@"); ok {
+		at, void, slash := strings.Cut(at, "/")
+		if at == "" || slash && void == "" {
+			return rel, ErrInvalidCommandSyntax
+		}
+		if rel.At, err = parseMinutesOrZulu(at); err != nil {
+			return rel, err
+		}
+		rel.Void, err = parseMinutesOrZulu(void)
+		return rel, err
+	}
+	rel.Void, err = parseMinutesOrZulu(spec)
+	return rel, err
+}
+
+// parseMinutesOrZulu parses a time in a command: a number of minutes, or a
+// UTC time, HHMM and Z. An empty string gives no time.
+func parseMinutesOrZulu(s string) (MinutesOrZulu, error) {
+	if hhmm, ok := strings.CutSuffix(s, "Z"); ok {
+		z, err := parseNumber(hhmm)
+		if err != nil || len(hhmm) != 4 || z/100 > 23 || z%100 > 59 {
+			return noMinutesOrZulu, ErrInvalidCommandSyntax
+		}
+		return MinutesOrZulu{Zulu: z}, nil
+	} else if s != "" {
+		m, err := parseNumber(s)
+		if err != nil || m < 1 || m > 60 {
+			return noMinutesOrZulu, ErrInvalidCommandSyntax
+		}
+		return MinutesOrZulu{Minutes: m, Zulu: -1}, nil
+	}
+	return noMinutesOrZulu, nil
 }
 
 // parseDescendVia parses the arguments of DVS, each at most once: A and the
@@ -891,7 +943,13 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 		}
 
 	case 'H':
-		if len(command) == 1 {
+		if arg, ok := strings.CutPrefix(command, "HFR"); ok {
+			minutes, err := parseWaitMinutes(arg)
+			if err != nil {
+				return nil, err
+			}
+			return s.HoldDepartureForRelease(tcw, callsign, minutes)
+		} else if len(command) == 1 {
 			// Present heading
 			return s.AssignHeading(&HeadingArgs{
 				TCW:            tcw,
@@ -994,6 +1052,12 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 	case 'R':
 		if rwy, ok := strings.CutPrefix(command, "RWY"); ok && rwy != "" {
 			return s.ExpectRunway(tcw, callsign, av.RunwayID(rwy))
+		} else if spec, ok := strings.CutPrefix(command, "REL"); ok {
+			rel, err := parseUncontrolledRelease(spec)
+			if err != nil {
+				return nil, err
+			}
+			return s.ReleaseForDeparture(tcw, callsign, rel)
 		} else if command == "REPCIFR" {
 			return s.ReportIFRCancellation(tcw, callsign)
 		} else if command == "RON" {
@@ -1082,6 +1146,12 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			return s.SayIndicatedSpeed(tcw, callsign)
 		} else if command == "SM" {
 			return s.SayMach(tcw, callsign)
+		} else if arg, ok := strings.CutPrefix(command, "STBY"); ok {
+			minutes, err := parseWaitMinutes(arg)
+			if err != nil {
+				return nil, err
+			}
+			return s.Standby(tcw, callsign, minutes)
 		} else if command == "SQS" {
 			return s.ChangeTransponderMode(tcw, callsign, av.TransponderModeStandby, delayReduction)
 		} else if command == "SQA" {

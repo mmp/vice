@@ -105,11 +105,16 @@ type Aircraft struct {
 	// frequency.
 	ControllerFrequency ControlPosition
 
-	HoldForRelease    bool
-	Released          bool // only used for hold for release
-	ReleaseTime       Time
-	WaitingForLaunch  bool // for departures
-	MissingFlightPlan bool
+	HoldForRelease        bool
+	Released              bool // only used for hold for release
+	ReleaseTime           Time
+	UncontrolledDeparture bool // departing an airport without an operating tower; the pilot calls for the release
+	NextReleaseCall       Time // when a pilot waiting for a release next calls for it
+	EarliestDeparture     Time // a release time; zero if released to go at once
+	ReleaseVoidTime       Time // zero if the release has no void time
+	MissedVoidTime        bool
+	WaitingForLaunch      bool // for departures
+	MissingFlightPlan     bool
 
 	GoAroundDistance *float32
 

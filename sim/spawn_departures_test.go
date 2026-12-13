@@ -845,3 +845,26 @@ func TestProcessGateDeparturesBoundsTheQueue(t *testing.T) {
 		t.Error("processGateDepartures: didn't record when the departure joined the queue")
 	}
 }
+
+// Without a tower, nobody holds departures after a go-around or spaces them
+// by where they go after takeoff.
+func TestUncontrolledAirportDepartureSpacing(t *testing.T) {
+	db.InitDB()
+	now := NewSimTime(time.Date(2026, 7, 1, 16, 0, 0, 0, time.UTC))
+	s, rwy, _ := departureQueueSim(now)
+	s.DepartureState["KMMK"] = map[av.RunwayID]*RunwayLaunchState{"18": rwy}
+
+	s.holdDeparturesForGoAround("KMMK", []av.RunwayID{"18"}, "125.0")
+	if !rwy.GoAroundHoldUntil.IsZero() {
+		t.Errorf("held departures until %s after a go-around", rwy.GoAroundHoldUntil)
+	}
+
+	s.LastExitLaunch["KMMK"] = map[av.ExitID]Time{"FOO": now.Add(-30 * time.Second)}
+	if dep := stageDeparture(s, "N123AB", "FOO", now); !s.departureSpaced(rwy, dep, "KMMK", "18") {
+		t.Error("held a departure behind one that went out the same exit 30 seconds ago")
+	}
+	s.LastExitLaunch["XTST"] = s.LastExitLaunch["KMMK"]
+	if dep := stageDeparture(s, "N456CD", "FOO", now); s.departureSpaced(rwy, dep, "XTST", "9") {
+		t.Error("a towered airport didn't space departures out the same exit")
+	}
+}

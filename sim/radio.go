@@ -134,6 +134,7 @@ const (
 	PendingTransmissionReportingPointInSight                                           // Delayed reporting point "in sight" after "looking"
 	PendingTransmissionSpontaneousReportingPointInSight                                // Unprompted reporting point "in sight"
 	PendingTransmissionEstablished                                                     // "Established" on the approach, as the controller asked
+	PendingTransmissionReleaseRequest                                                  // Departure at an airport without a tower ready for its release
 	PendingTransmissionCancelIFR                                                       // Arrival at an airport without a tower canceling IFR
 )
 
@@ -274,6 +275,9 @@ func (s *Sim) contactApplies(pc PendingContact) bool {
 	case PendingTransmissionSpontaneousReportingPointInSight:
 		return ac.SightedReportingPoint != nil && !ac.Nav.Approach.EffectivelyCleared()
 
+	case PendingTransmissionReleaseRequest:
+		return ac.waitingForRelease()
+
 	case PendingTransmissionCancelIFR:
 		// Moot once the aircraft is no longer flying the approach.
 		return ac.Nav.Approach.Cleared && ac.FlightRules == av.FlightRulesIFR
@@ -409,7 +413,7 @@ func (s *Sim) setControllerFrequency(ac *Aircraft, pos ControlPosition) {
 func (t PendingTransmissionType) isInitialCheckIn() bool {
 	return t == PendingTransmissionDeparture || t == PendingTransmissionArrival ||
 		t == PendingTransmissionPositionCheckIn || t == PendingTransmissionFlightFollowingReq ||
-		t == PendingTransmissionFlightFollowingFull
+		t == PendingTransmissionFlightFollowingFull || t == PendingTransmissionReleaseRequest
 }
 
 // nextContact returns the pending contact the controller working the given
@@ -514,6 +518,9 @@ func (s *Sim) deliverContact(pc PendingContact, pt PilotTransmission) {
 
 	case PendingTransmissionGoAround:
 		ac.SentAroundForSpacing = false
+
+	case PendingTransmissionReleaseRequest:
+		ac.NextReleaseCall = s.State.SimTime.Add(s.Rand.DurationRange(3*time.Minute, 5*time.Minute))
 
 	case PendingTransmissionCancelIFR:
 		// The pilot flies the rest of the approach visually.
@@ -954,6 +961,9 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 			rt = speech.MakeContactTransmission("[should we switch to tower|do you want us with tower|should we contact tower]")
 		}
 		rt.Type = speech.RadioTransmissionUnexpected
+
+	case PendingTransmissionReleaseRequest:
+		rt = s.releaseRequestTransmission(ac)
 
 	case PendingTransmissionCancelIFR:
 		rt = speech.MakeContactTransmission("[canceling IFR|cancel IFR|we'll cancel IFR]")

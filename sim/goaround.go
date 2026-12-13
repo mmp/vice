@@ -130,7 +130,9 @@ func (s *Sim) getGoAroundController(ac *Aircraft) TCP {
 // holdDeparturesForGoAround sets GoAroundHoldUntil on the specified runways and
 // posts a status message to the go-around controller.
 func (s *Sim) holdDeparturesForGoAround(airport av.ICAOAirportCode, holdRunways []av.RunwayID, goAroundTCP TCP) {
-	if len(holdRunways) == 0 {
+	// Without an operating tower, nobody holds the departures: the pilots
+	// sort it out on the advisory frequency.
+	if len(holdRunways) == 0 || !s.towerOperating(airport) {
 		return
 	}
 

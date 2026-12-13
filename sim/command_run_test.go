@@ -282,3 +282,41 @@ func TestScriptedCommandsLeaveRollbackHistoryAlone(t *testing.T) {
 		t.Errorf("rollback undid the scripted command: heading = %v (ok=%v), want 40", hdg, ok)
 	}
 }
+
+// Undoing "standby" or "report cancellation of IFR" undoes what they did
+// to the pilot's calls.
+func TestUncontrolledCommandsCorrected(t *testing.T) {
+	db.InitDB()
+	now := NewSimTime(time.Date(2026, 7, 1, 16, 0, 0, 0, time.UTC))
+	s, rwy, _ := departureQueueSim(now)
+	s.DepartureState["KMMK"] = map[av.RunwayID]*RunwayLaunchState{"18": rwy}
+	rwy.Held = []DepartureAircraft{holdUncontrolledDeparture(s, "N123AB", now)}
+	s.processHeldDepartures(rwy, now)
+
+	if r := s.RunControlCommands(E2ETCW(), "N123AB", "STBY", 0, 0, "", true); r.Error != nil {
+		t.Fatal(r.Error)
+	}
+	if err := s.rollbackLastCommand(E2ETCW()); err != nil {
+		t.Fatal(err)
+	}
+	s.processHeldDepartures(rwy, now)
+	if got := pendingTypes(s, "N123AB"); len(got) != 1 || got[0] != PendingTransmissionReleaseRequest {
+		t.Errorf("pending %v after undoing standby; want the release request", got)
+	}
+
+	ac := MakeTestAircraft("AAL123", "18")
+	ac.ArrivalAirport = "KMMK"
+	s.Aircraft[ac.ADSBCallsign] = ac
+	if r := s.RunControlCommands(E2ETCW(), "AAL123", "REPCIFR", 0, 0, "", true); r.Error != nil {
+		t.Fatal(r.Error)
+	}
+	// As if the pilot chose to cancel at once.
+	s.addPendingContact(PendingContact{ADSBCallsign: "AAL123", TCP: "125.0", ReadyTime: now,
+		Type: PendingTransmissionCancelIFR})
+	if err := s.rollbackLastCommand(E2ETCW()); err != nil {
+		t.Fatal(err)
+	}
+	if got := pendingTypes(s, "AAL123"); len(got) != 0 {
+		t.Errorf("pending %v after undoing the instruction to report cancellation; want none", got)
+	}
+}

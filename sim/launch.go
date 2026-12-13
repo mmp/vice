@@ -458,6 +458,8 @@ func (s *Sim) launchDeparture(ac *Aircraft, runway av.RunwayID, flight LaunchFli
 		// it out of the release lists and the rest of the machinery a held
 		// departure goes through; from here on it is an ordinary departure.
 		ac.HoldForRelease = false
+	} else if ac.FlightRules == av.FlightRulesIFR {
+		s.decideRelease(ac)
 	}
 	if ac.HoldForRelease {
 		// Clicking the launch slot stands in for the wait at the gate.

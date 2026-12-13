@@ -235,6 +235,8 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 	nasFp.AssignedAltitude = util.Select(!isTRACON, ac.CruiseAltitude, 0)
 	nasFp.RNAV = s.State.FacilityAdaptation.Datablocks.DisplayRNAVSymbol && exitRoute.IsRNAV
 
+	// How the departure gets its release is decided when it leaves the
+	// gate; see decideRelease.
 	ac.HoldForRelease = ap.HoldForRelease || exitRoute.HoldForRelease
 	s.assignDepartureController(ac, &nasFp, ap, exitRoute, departureAirport, runway)
 
@@ -446,6 +448,7 @@ func (s *Sim) updateDepartureQueues() {
 			depState.filterDeleted(s.Aircraft)
 			s.processGateDepartures(depState, now)
 			s.processHeldDepartures(depState, now)
+			s.voidMissedReleases(depState, now)
 			s.launchNextDeparture(depState, airport, depRunway, now)
 		}
 	}
@@ -468,9 +471,15 @@ func (s *Sim) processGateDepartures(depState *RunwayLaunchState, now Time) {
 		}
 
 		ac := s.Aircraft[dep.ADSBCallsign]
+		s.decideRelease(ac)
 		if ac.HoldForRelease {
 			depState.Gate[i].RequestReleaseTime = now.Add(s.Rand.DurationRange(60*time.Second, 120*time.Second))
-			s.STARSComputer.AddHeldDeparture(ac)
+			ac.NextReleaseCall = depState.Gate[i].RequestReleaseTime
+			// With no tower to enter the request in a coordination list
+			// or to ask for the release, the pilot calls for it.
+			if !ac.UncontrolledDeparture {
+				s.STARSComputer.AddHeldDeparture(ac)
+			}
 			depState.Held = append(depState.Held, depState.Gate[i])
 			depState.Gate = append(depState.Gate[:i], depState.Gate[i+1:]...)
 		} else if s.State.LaunchConfig.DepartureMode == LaunchAutomatic &&
@@ -627,24 +636,32 @@ const sameExitSeparation = 90 * time.Second
 
 // departureSpaced reports whether dep is clear of the departures that have
 // already gone: the interval behind the last one off its own runway, the
-// gate it goes out over, and the runways that cross its own.
+// gate it goes out over, and the runways that cross its own. At an airport
+// without an operating tower, the pilots keep clear of each other on the
+// runways, but nobody spaces departures by where they go after takeoff.
 func (s *Sim) departureSpaced(depState *RunwayLaunchState, dep DepartureAircraft,
 	airport av.ICAOAirportCode, runway av.RunwayID) bool {
 	now := s.State.SimTime
+	towered := s.towerOperating(airport)
 
 	// Going out a gate is a property of the airport, so this holds a
 	// departure behind an earlier one over the same exit whichever runway
 	// flew it.
-	if ac, ok := s.Aircraft[dep.ADSBCallsign]; ok && ac.Exit != "" {
+	if ac, ok := s.Aircraft[dep.ADSBCallsign]; ok && ac.Exit != "" && towered {
 		if t, ok := s.LastExitLaunch[airport][ac.Exit]; ok && now.Sub(t) < sameExitSeparation {
 			return false
 		}
 	}
 
 	// Check if enough time has passed since the last departure
-	if depState.LastDeparture != nil &&
-		now.Sub(depState.LastDeparture.LaunchTime) < s.sameRunwayLaunchInterval(*depState.LastDeparture, dep) {
-		return false
+	if prev := depState.LastDeparture; prev != nil {
+		interval := s.launchInterval(*prev, dep)
+		if towered {
+			interval = s.sameRunwayLaunchInterval(*prev, dep)
+		}
+		if now.Sub(prev.LaunchTime) < interval {
+			return false
+		}
 	}
 
 	// Check for conflicts with the last departure from each other runway,
@@ -659,7 +676,7 @@ func (s *Sim) departureSpaced(depState *RunwayLaunchState, dep DepartureAircraft
 			if s.holdForRunwayIntersection(prev, dep, pt, airport, runway, otherRwy) {
 				return false
 			}
-		} else if (depState.LastDeparture == nil || prev.ADSBCallsign != depState.LastDeparture.ADSBCallsign) &&
+		} else if towered && (depState.LastDeparture == nil || prev.ADSBCallsign != depState.LastDeparture.ADSBCallsign) &&
 			s.holdForCrossingDeparture(prev, dep) {
 			// Note that if prev is also our own runway's last departure (via
 			// "departure_runways_as_one"), the launch interval check above
