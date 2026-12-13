@@ -68,6 +68,8 @@ const (
 	categoryContact
 	categoryTraffic
 	categoryLandmark
+	categoryRelease
+	categoryVoidTime
 )
 
 // rule is one production of the phraseology at the level of whole
@@ -83,6 +85,10 @@ type rule struct {
 	// incomplete marks a rule that stands for the start of an instruction
 	// whose value was not understood.
 	incomplete bool
+	// withholds marks an incomplete rule whose missing value withholds the
+	// instruction it belongs to, so that the pilot asks for it even when
+	// another instruction follows: a release without its void time.
+	withholds bool
 	// verbless marks a rule for a value said without the verb that
 	// assigns it: "four thousand".
 	verbless bool
@@ -321,8 +327,8 @@ func (d *decoding) commands(in interpretation) (cmds []string, kinds map[ruleKin
 			// The start of an instruction with another instruction right
 			// after it is not an instruction whose value was missed: the
 			// controller went on to something else.
-			if s.rule.incomplete && i+1 < len(in.segments) && in.segments[i+1].rule.kind == kindCommand &&
-				!d.unexplained(s.end, in.segments[i+1].start) {
+			if s.rule.incomplete && !s.rule.withholds && i+1 < len(in.segments) &&
+				in.segments[i+1].rule.kind == kindCommand && !d.unexplained(s.end, in.segments[i+1].start) {
 				continue
 			}
 			// Nor is one whose first word starts the next instruction too:
@@ -886,10 +892,38 @@ func compose(cmds []string, ac *Aircraft) []string {
 		}
 	}
 
-	// "Radar service terminated, squawk VFR": the pilot squawks 1200 for
-	// the radar service terminated, and says so.
+	// "Radar service terminated, squawk VFR, frequency change approved":
+	// the pilot squawks 1200 and leaves the frequency for the radar
+	// service terminated, and says so.
 	if slices.Contains(cmds, "RST") {
-		cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == "SQ1200" })
+		cmds = slices.DeleteFunc(cmds, func(cmd string) bool { return cmd == "SQ1200" || cmd == "FC" })
+	}
+
+	// "Released for departure at one four three five, void if not off by
+	// one four four five": the release time and the void time are the
+	// release's, and a void time implies it.
+	// A time that wasn't understood leaves the release for the pilot to ask
+	// about.
+	isRelease := func(cmd string) bool {
+		return cmd == "REL" || strings.HasPrefix(cmd, releaseAtMarker) || strings.HasPrefix(cmd, voidMarker)
+	}
+	if slices.Contains(cmds, "SAYAGAIN/TIME") {
+		cmds = slices.DeleteFunc(cmds, isRelease)
+	} else if i := slices.IndexFunc(cmds, isRelease); i >= 0 {
+		marked := func(marker string) string {
+			if j := slices.IndexFunc(cmds, func(cmd string) bool { return strings.HasPrefix(cmd, marker) }); j >= 0 {
+				return strings.TrimPrefix(cmds[j], marker)
+			}
+			return ""
+		}
+		rel := "REL" + marked(voidMarker)
+		if at := marked(releaseAtMarker); at != "" {
+			rel = "REL@" + at
+			if void := marked(voidMarker); void != "" {
+				rel += "/" + void
+			}
+		}
+		cmds = slices.Insert(slices.DeleteFunc(cmds, isRelease), i, rel)
 	}
 
 	// "Follow that traffic" asks whether the pilot has it, unless a visual

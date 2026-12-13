@@ -109,12 +109,20 @@ func (t *Transcriber) BuildAircraftContext(
 			continue
 		}
 		// The flight plan is that of the aircraft's track, if radar sees it
-		// and the track is associated.
+		// and the track is associated. The controller works from it, so its
+		// type of flight and aircraft type are the ones the controller uses.
+		// A VFR pilot who has called for flight following has none yet.
 		var fp *sim.FlightPlan
 		if trk, ok := state.Tracks[ac.ADSBCallsign]; ok {
 			fp = trk.FlightPlan
 		}
-		flying := func(ty av.TypeOfFlight) bool { return fp != nil && fp.TypeOfFlight == ty }
+		typeOfFlight, aircraftType := ac.TypeOfFlight, ac.AircraftType
+		if fp != nil {
+			typeOfFlight, aircraftType = fp.TypeOfFlight, fp.AircraftType
+		} else if ac.RequestedFlightFollowing {
+			typeOfFlight = av.FlightTypeUnknown
+		}
+		flying := func(ty av.TypeOfFlight) bool { return typeOfFlight == ty }
 
 		sttAc := Aircraft{
 			Callsign:            string(ac.ADSBCallsign),
@@ -125,6 +133,7 @@ func (t *Transcriber) BuildAircraftContext(
 			AssignedHeading:     ac.AssignedHeading,
 			AssignedSpeed:       ac.AssignedSpeed,
 			ControllerFrequency: string(ac.ControllerFrequency),
+			AircraftType:        aircraftType,
 			Route:               ac.RouteFixes,
 			ExpectedDirectFix:   ac.ExpectedDirectFix,
 			Position:            ac.Position,
@@ -139,12 +148,10 @@ func (t *Transcriber) BuildAircraftContext(
 			sttAc.DepartureAirport = string(ac.DepartureAirport)
 		}
 
-		// Add tracking controller, aircraft type, and assigned altitude from
-		// the flight plan.
+		// Add tracking controller and assigned altitude from the flight plan.
 		if fp != nil {
 			sttAc.TrackingController = string(fp.TrackingController)
 			sttAc.TrackedByUser = state.TCWControlsPosition(userTCW, fp.TrackingController)
-			sttAc.AircraftType = fp.AircraftType
 			sttAc.AssignedAltitude = fp.AssignedAltitude
 			sttAc.VFR = fp.Rules == av.FlightRulesVFR
 		}
@@ -185,12 +192,37 @@ func (t *Transcriber) BuildAircraftContext(
 			sttAc.CandidateApproaches = make(map[string]string)
 			sttAc.CandidateVisualApproaches = make(map[string]string)
 			sttAc.ApproachFixes = make(map[string]map[string]string)
+			// An approach the aircraft can be given, with its fixes and those
+			// of the aircraft's STAR's transition to its runway, which leads
+			// onto it.
+			addApproach := func(code string, appr *av.Approach) {
+				sttAc.CandidateApproaches[appr.FullName] = code
+				approachFixes := make(map[string]string)
+				for _, wps := range appr.Waypoints {
+					for _, wp := range wps {
+						if av.IsNamedFix(wp.Fix) && namedByControllers(wp.Fix) {
+							approachFixes[speech.GetFixTelephony(wp.Fix)] = wp.Fix
+						}
+					}
+				}
+				for _, fix := range ac.STARRunwayFixes[appr.Runway] {
+					if namedByControllers(fix) {
+						approachFixes[speech.GetFixTelephony(fix)] = fix
+					}
+				}
+				if len(approachFixes) > 0 {
+					sttAc.ApproachFixes[code] = approachFixes
+				}
+			}
+			// The approach the aircraft expects is one it can be given even
+			// if its runway isn't in use, as one a pilot asks for may not be.
 			if ac.Approach != "" {
 				sttAc.AssignedApproach = ac.Approach
 				if ap, ok := state.Airports[ac.ArrivalAirport]; ok {
-					for _, appr := range ap.Approaches {
+					for code, appr := range ap.Approaches {
 						if appr.FullName == ac.Approach {
 							sttAc.ApproachWaypoints = ApproachWaypoints(appr)
+							addApproach(code, appr)
 							break
 						}
 					}
@@ -205,26 +237,7 @@ func (t *Transcriber) BuildAircraftContext(
 
 					for code, appr := range ap.Approaches {
 						if appr.Runway == rwy {
-							sttAc.CandidateApproaches[appr.FullName] = code
-
-							// The approach's fixes, and those of the aircraft's
-							// STAR's transition to its runway, which leads onto it.
-							approachFixes := make(map[string]string)
-							for _, wps := range appr.Waypoints {
-								for _, wp := range wps {
-									if av.IsNamedFix(wp.Fix) && namedByControllers(wp.Fix) {
-										approachFixes[speech.GetFixTelephony(wp.Fix)] = wp.Fix
-									}
-								}
-							}
-							for _, fix := range ac.STARRunwayFixes[appr.Runway] {
-								if namedByControllers(fix) {
-									approachFixes[speech.GetFixTelephony(fix)] = fix
-								}
-							}
-							if len(approachFixes) > 0 {
-								sttAc.ApproachFixes[code] = approachFixes
-							}
+							addApproach(code, appr)
 						}
 					}
 					for _, r := range av.IntersectingRunways(db.Lookups{}, ac.ArrivalAirport, rwy, state.NmPerLongitude, 0.5) {

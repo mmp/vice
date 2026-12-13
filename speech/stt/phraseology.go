@@ -31,6 +31,7 @@ var thePhraseology = sync.OnceValue(func() *phraseology {
 	p.defineRouteRules()
 	p.defineApproachRules()
 	p.defineRadioRules()
+	p.defineUncontrolledAirportRules()
 	p.defineAdvisoryRules()
 	p.defineDiscourseRules()
 	return p
@@ -92,6 +93,12 @@ func (r *rule) scaled(s float32) *rule {
 // template before its first value and asks the pilot to have that value
 // said again. what names the value: "ALTITUDE", "HEADING".
 func (p *phraseology) orSayAgain(r *rule, what string) *rule {
+	p.sayAgainRule(r, what)
+	return r
+}
+
+// sayAgainRule adds and returns the companion rule that orSayAgain adds.
+func (p *phraseology) sayAgainRule(r *rule, what string) *rule {
 	// The opening words run up to the first slot that is not optional.
 	depth, end := 0, -1
 	for i, c := range r.template {
@@ -111,8 +118,9 @@ func (p *phraseology) orSayAgain(r *rule, what string) *rule {
 	}
 	prod := p.define("instruction", strings.TrimSpace(r.template[:end]), func(captured) any { return "SAYAGAIN/" + what })
 	prod.scale = incompleteScale
-	p.rules = append(p.rules, &rule{production: prod, incomplete: true, category: r.category})
-	return r
+	companion := &rule{production: prod, incomplete: true, category: r.category}
+	p.rules = append(p.rules, companion)
+	return companion
 }
 
 // defineSlots registers the slots that read values from the transcript.
@@ -173,6 +181,16 @@ func (p *phraseology) defineSlots() {
 	ranged("degrees", 1, 45)
 	ranged("speed_change", 5, 50)
 	ranged("minutes", 1, 10)
+	ranged("void_minutes", 1, 60)
+	// A UTC time of day, four digits said one by one: "one four three
+	// five".
+	number("zulu_time", func(_ *decoding, r numberReading) (quantity, bool) {
+		v := r.value()
+		if len(r.digits) != 4 || v/100 > 23 || v%100 > 59 {
+			return quantity{}, false
+		}
+		return quantity{v, qualityExact}, true
+	})
 	ranged("digit", 1, 9)
 
 	// An altitude where three bare digits are a flight level, and one
@@ -525,6 +543,8 @@ func (p *phraseology) defineProcedureRules() {
 	p.command("climb|climbing via [the] {sid} [departure] [{except}]", climbVia).in(categoryAltitude)
 	// The recognizer writes "SID" as "six".
 	p.command("climb|climbing via [the] sid|six [{except}]", via0(climbVia)).in(categoryAltitude)
+	p.command("fly the {sid} [departure] [{except}]", climbVia).in(categoryAltitude)
+	p.command("fly the sid|six [{except}]", via0(climbVia)).in(categoryAltitude)
 	// The STAR's runway transition, by runway or by the direction of
 	// landing: "R22L", "LS".
 	p.define("star_transition", "[{airport}] landing|lands north|south|east|west [flow]", func(c captured) any {

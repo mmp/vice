@@ -41,6 +41,12 @@ var categoryRules = []categoryRule{
 	{match: func(cmd string) bool {
 		return cmd == "VISSEP" || cmd == "RST" || cmd == "TO" || strings.HasPrefix(cmd, "TO/")
 	}, category: ""},
+	// The commands for airports without a tower would read as an S-speed,
+	// a heading, and R-turns.
+	{match: func(cmd string) bool {
+		return strings.HasPrefix(cmd, "STBY") || strings.HasPrefix(cmd, "HFR") || cmd == "REPCIFR" ||
+			strings.HasPrefix(cmd, "REL")
+	}, category: ""},
 	// T-prefix: turn commands (TL, TR) → heading
 	{match: func(cmd string) bool {
 		return len(cmd) > 1 && cmd[0] == 'T' && (cmd[1] == 'L' || cmd[1] == 'R')

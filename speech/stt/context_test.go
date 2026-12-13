@@ -6,6 +6,7 @@ package stt
 
 import (
 	"maps"
+	"strings"
 	"testing"
 
 	av "github.com/mmp/vice/aviation"
@@ -87,5 +88,70 @@ func TestUpdateSpokenNames(t *testing.T) {
 	}
 	if len(got) != 2+len(addresses) {
 		t.Errorf("%d entries, want %d", len(got), 2+len(addresses))
+	}
+}
+
+// A pilot on the frequency whose track isn't associated with a flight plan,
+// such as an arrival whose track was dropped near the runway or a departure
+// on the ground calling for its release, keeps its type of flight and its
+// aircraft type. A VFR pilot calling for flight following is still one.
+func TestBuildAircraftContextWithoutFlightPlan(t *testing.T) {
+	state := &sim.UserState{}
+	state.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{"TEST": {PrimaryTCP: "TEST"}}
+	state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{
+		"AAL123": {ADSBCallsign: "AAL123", ControllerFrequency: "TEST", TypeOfFlight: av.FlightTypeArrival,
+			AircraftType: "B738", ClearedForApproach: true},
+		"N123AB": {ADSBCallsign: "N123AB", ControllerFrequency: "TEST", TypeOfFlight: av.FlightTypeDeparture,
+			AircraftType: "C172"},
+		"N456CD": {ADSBCallsign: "N456CD", ControllerFrequency: "TEST", TypeOfFlight: av.FlightTypeDeparture,
+			AircraftType: "C172", RequestedFlightFollowing: true},
+	}
+
+	tr := NewTranscriber(nil)
+	ctx := tr.BuildAircraftContext(state, "TEST")
+	states := make(map[string]string)
+	typed := make(map[string]bool)
+	for _, ac := range ctx {
+		if ac.AddressingForm == sim.AddressingFormTypeTrailing3 {
+			typed[strings.TrimSuffix(ac.Callsign, "/T")] = true
+		} else {
+			states[ac.Callsign] = ac.State
+		}
+	}
+	for callsign, want := range map[string]string{"AAL123": stateClearedApproach, "N123AB": stateDeparture,
+		"N456CD": stateVFR} {
+		if states[callsign] != want {
+			t.Errorf("%s: state %q, want %q", callsign, states[callsign], want)
+		}
+	}
+	if !typed["N123AB"] {
+		t.Error("N123AB: no type-based callsign")
+	}
+
+	if got, err := tr.DecodeTranscript(ctx, "American one twenty three go around", ""); err != nil || got != "AAL123 GOA" {
+		t.Errorf("go around: %q, %v; want AAL123 GOA", got, err)
+	}
+}
+
+// An approach the aircraft expects can be given to it even when its runway
+// isn't in use, as an approach a pilot asks for may not be.
+func TestBuildAircraftContextExpectedApproachOffActiveRunways(t *testing.T) {
+	state := &sim.UserState{}
+	state.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{"TEST": {PrimaryTCP: "TEST"}}
+	state.Airports = map[av.ICAOAirportCode]*av.Airport{"KHWV": {Approaches: map[string]*av.Approach{
+		"I6":  {Type: av.ILSApproach, Runway: "6", FullName: "ILS Runway 6"},
+		"V24": {Type: av.VisualApproach, Runway: "24", FullName: "Visual Runway 24"},
+	}}}
+	state.ArrivalRunways = []sim.ArrivalRunway{{Airport: "KHWV", Runway: "24"}}
+	state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{
+		"N123AB": {ADSBCallsign: "N123AB", ControllerFrequency: "TEST", TypeOfFlight: av.FlightTypeArrival,
+			AircraftType: "C172", ArrivalAirport: "KHWV", Approach: "ILS Runway 6"},
+	}
+
+	tr := NewTranscriber(nil)
+	ctx := tr.BuildAircraftContext(state, "TEST")
+	if got, err := tr.DecodeTranscript(ctx, "November one two three alpha bravo cleared ILS runway six approach", ""); err != nil ||
+		got != "N123AB CI6" {
+		t.Errorf("clearance: %q, %v; want N123AB CI6", got, err)
 	}
 }

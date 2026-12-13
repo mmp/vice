@@ -565,6 +565,8 @@ type Track struct {
 type OnFrequencyAircraft struct {
 	ADSBCallsign        av.ADSBCallsign
 	ControllerFrequency ControlPosition
+	TypeOfFlight        av.TypeOfFlight
+	AircraftType        string
 
 	Position    math.Point2LL
 	Altitude    float32
@@ -700,6 +702,8 @@ func (s *Sim) makeOnFrequencyAircraft(ac *Aircraft) *OnFrequencyAircraft {
 	oa := &OnFrequencyAircraft{
 		ADSBCallsign:             ac.ADSBCallsign,
 		ControllerFrequency:      ac.ControllerFrequency,
+		TypeOfFlight:             ac.TypeOfFlight,
+		AircraftType:             ac.AircraftType,
 		Position:                 ac.Position(),
 		Altitude:                 ac.Altitude(),
 		Heading:                  ac.Heading(),

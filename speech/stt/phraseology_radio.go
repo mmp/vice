@@ -72,7 +72,6 @@ func (p *phraseology) defineRadioRules() {
 	p.command("contact {facility_frequency} at {contact_fix}", atFix(1, handoff)).in(categoryContact)
 	p.command("at {contact_fix} contact approach|departure|center [{frequency}]", atFix(0, handoff)).in(categoryContact)
 	p.command("at {contact_fix} contact {facility_frequency}", atFix(0, handoff)).in(categoryContact)
-	p.remark(kindCommand, "frequency change approved")
 
 	p.command("squawk [code] {squawk}", func(c captured) string { return "SQ" + c.str(0) })
 	p.command("ident|identified", func(captured) string { return "ID" })
@@ -230,4 +229,101 @@ func (p *phraseology) defineDiscourseRules() {
 		}
 		return ""
 	}
+}
+
+// releaseAtMarker and voidMarker start the release time and the void time
+// of a release: a number of minutes, or a UTC time of day and Z. compose
+// makes them part of the release.
+const (
+	releaseAtMarker = "RELAT/"
+	voidMarker      = "VOID/"
+)
+
+// defineUncontrolledAirportRules defines the instructions to IFR aircraft
+// at airports without an operating control tower: departure releases
+// (7110.65 4-3-4), cancellation of IFR (4-2-10), and the change to the
+// advisory frequency (4-8-8).
+func (p *phraseology) defineUncontrolledAirportRules() {
+	// "Released" has to be what was said, or "release for departure", as
+	// the recognizer sometimes hears it: "stand by for release" says to
+	// wait. A release followed by "at" or "in" has a release time, which
+	// the rules below read or ask for again.
+	saidReleased := func(c captured) bool {
+		return c.said("released") || c.said("release") && c.said("departure")
+	}
+	p.command("[you're|you are] released [for] [departure]", func(c captured) string {
+		next := c.end
+		for c.d.text(next) == "for" || c.d.text(next) == "departure" {
+			next++
+		}
+		if !saidReleased(c) || c.said("at", "in") || c.d.text(next) == "at" || c.d.text(next) == "in" {
+			return ""
+		}
+		return "REL"
+	}).in(categoryRelease)
+	// A release time, the earliest the aircraft may go (7110.65 4-3-4c).
+	releaseAt := func(c captured) string {
+		if !saidReleased(c) {
+			return ""
+		}
+		return fmt.Sprintf("%s%04dZ", releaseAtMarker, c.int(0))
+	}
+	releaseIn := func(c captured) string {
+		if !saidReleased(c) {
+			return ""
+		}
+		return fmt.Sprintf("%s%d", releaseAtMarker, c.int(0))
+	}
+	// Without its time, a release is withheld until the pilot hears it.
+	timeOrSayAgain := func(r *rule, c category) {
+		p.sayAgainRule(r.in(c), "TIME").withholds = true
+	}
+	timeOrSayAgain(p.command("[you're|you are] released [for] [departure] at {zulu_time} [zulu]", releaseAt), categoryRelease)
+	timeOrSayAgain(p.command("[you're|you are] released [for] [departure] in {void_minutes} minute|minutes", releaseIn), categoryRelease)
+
+	voidAt := func(c captured) string { return fmt.Sprintf("%s%04dZ", voidMarker, c.int(0)) }
+	voidIn := func(c captured) string { return fmt.Sprintf("%s%d", voidMarker, c.int(0)) }
+	timeOrSayAgain(p.command("[clearance] void if not off by {zulu_time} [zulu]", voidAt), categoryVoidTime)
+	timeOrSayAgain(p.command("[clearance] void if not off in {void_minutes} minute|minutes", voidIn), categoryVoidTime)
+	timeOrSayAgain(p.command("void time {zulu_time} [zulu]", voidAt), categoryVoidTime)
+	timeOrSayAgain(p.command("if not off by {zulu_time} [zulu]", voidAt), categoryVoidTime)
+	timeOrSayAgain(p.command("if not off in {void_minutes} minute|minutes", voidIn), categoryVoidTime)
+	// What the pilot does if not off, and the time check that goes with a
+	// void time given as a time of day.
+	p.remark(kindInformational, "advise [{facility_word}] [approach|departure|center] [not|no] later than {zulu_time} [zulu] [of] [intentions]")
+	p.remark(kindInformational, "advise [{facility_word}] [approach|departure|center] [of] [intentions] within {void_minutes} minute|minutes")
+	p.remark(kindInformational, "time [now] {zulu_time} [zulu]")
+	// A heading or direct-to that follows is for after takeoff, as any is
+	// for an aircraft on the ground.
+	p.remark(kindInformational, "on departure")
+
+	// A standby or a hold for release may say how long the wait is: the
+	// departure delay of 7110.65 4-3-4b, or "standby two minutes". Either
+	// may say why.
+	minutes := func(cmd string) func(c captured) string {
+		return func(c captured) string { return fmt.Sprintf("%s%d", cmd, c.int(0)) }
+	}
+	p.command("standby|stand by", func(captured) string { return "STBY" })
+	p.command("standby|stand by for [your] release", func(captured) string { return "STBY" })
+	p.command("standby|stand by [for] [your] [release] [expect] {void_minutes} minute|minutes [departure] [delay]",
+		minutes("STBY"))
+	p.command("hold for release", func(captured) string { return "HFR" }).in(categoryRelease)
+	p.command("hold for release [expect] {void_minutes} minute|minutes [departure] [delay]",
+		minutes("HFR")).in(categoryRelease)
+	p.remark(kindInformational, "for [inbound|arriving|landing|departing] traffic")
+
+	cancellation := func(captured) string { return "REPCIFR" }
+	p.command("report [your] [ifr] cancellation [of] [your] [ifr] [flight plan] [in the air] [or] [on the ground] "+
+		"[on] [this frequency] [or] [with|through|via] [flight service|radio]", cancellation)
+	p.command("report [your] [ifr] cancellation [of] [your] [ifr] [flight plan] on {frequency} "+
+		"[or] [with|through|via] [flight service|radio]", cancellation)
+	p.command("report [your] [ifr] cancellation [of] [your] [ifr] [flight plan] in the air or on the ground", cancellation)
+	p.remark(kindAcknowledgment, "ifr cancellation received")
+	p.remark(kindAcknowledgment, "cancellation received")
+
+	// Approval to leave the frequency. "Radar service terminated" says the
+	// same; see compose.
+	advisory := func(captured) string { return "FC" }
+	p.command("change to advisory [frequency] approved", advisory).in(categoryContact)
+	p.command("frequency change approved", advisory).in(categoryContact)
 }

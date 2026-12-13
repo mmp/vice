@@ -1010,3 +1010,95 @@ func TestPositionIdentification(t *testing.T) {
 		})
 	}
 }
+
+func TestUncontrolledAirportCommands(t *testing.T) {
+	departure := map[string]Aircraft{
+		"November one two three alpha bravo": {Callsign: "N123AB", State: "departure", Altitude: 120,
+			Fixes: map[string]string{"Madison": "MAD"}},
+	}
+	onSID := map[string]Aircraft{
+		"November one two three alpha bravo": {Callsign: "N123AB", State: "departure", Altitude: 120, SID: "PIKES3"},
+	}
+	arrival := map[string]Aircraft{
+		"November one two three alpha bravo": {Callsign: "N123AB", State: "cleared approach", Altitude: 2500,
+			TrackedByUser: true},
+	}
+	tests := []struct {
+		name       string
+		transcript string
+		aircraft   map[string]Aircraft
+		expected   string
+	}{
+		{"release", "november one two three alpha bravo released for departure", departure, "N123AB REL"},
+		{"release void in minutes", "november one two three alpha bravo released for departure if not off in ten minutes advise new york approach of intentions within fifteen minutes",
+			departure, "N123AB REL10"},
+		{"release void at a time", "november one two three alpha bravo released for departure clearance void if not off by one four three five time now one four two five",
+			departure, "N123AB REL1435Z"},
+		{"release with departure instructions", "november one two three alpha bravo released for departure void if not off in ten minutes on departure fly heading one two zero climb and maintain three thousand",
+			departure, "N123AB REL10 H120 C30"},
+		{"release with a direct", "november one two three alpha bravo released for departure on departure direct madison",
+			departure, "N123AB REL DMAD"},
+		{"release time", "november one two three alpha bravo released for departure at one four three five time now one four three two",
+			departure, "N123AB REL@1435Z"},
+		{"release time in digits with zulu", "november one two three alpha bravo released for departure at 1 4 3 5 zulu",
+			departure, "N123AB REL@1435Z"},
+		{"release in minutes", "november one two three alpha bravo released for departure in five minutes if not off in fifteen minutes advise new york approach of intentions within twenty minutes",
+			departure, "N123AB REL@5/15"},
+		{"release time and void time", "november one two three alpha bravo released for departure at one four three five clearance void if not off by one four four five",
+			departure, "N123AB REL@1435Z/1445Z"},
+		{"release climbing via the SID", "november one two three alpha bravo released for departure climb via sid",
+			onSID, "N123AB REL CVS"},
+		{"release climbing via the named SID", "november one two three alpha bravo released for departure climb via the pikes three departure",
+			onSID, "N123AB REL CVS"},
+		{"release flying the SID", "november one two three alpha bravo released for departure fly the sid",
+			onSID, "N123AB REL CVS"},
+		{"release flying the named SID", "november one two three alpha bravo released for departure fly the pikes three departure",
+			onSID, "N123AB REL CVS"},
+		{"release heard as release", "november three six seven one mike release for departure",
+			map[string]Aircraft{"November three six seven one mike": {Callsign: "N3671M", State: "departure", Altitude: 120}},
+			"N3671M REL"},
+		{"release in minutes heard as release", "november one two three alpha bravo release for departure in five minutes",
+			departure, "N123AB REL@5"},
+		{"hold for release", "november one two three alpha bravo hold for release", departure, "N123AB HFR"},
+		{"hold for release with a delay", "november one two three alpha bravo hold for release expect ten minutes departure delay",
+			departure, "N123AB HFR10"},
+		{"corrected to hold for release", "november one two three alpha bravo released for departure in five minutes correction hold for release",
+			departure, "N123AB HFR"},
+		{"standby with minutes", "november one two three alpha bravo standby two minutes for inbound traffic",
+			departure, "N123AB STBY2"},
+		{"standby with a delay", "november one two three alpha bravo stand by for release expect five minutes departure delay",
+			departure, "N123AB STBY5"},
+		{"standby", "november one two three alpha bravo standby", departure, "N123AB STBY"},
+		{"stand by for release", "november one two three alpha bravo stand by for release", departure, "N123AB STBY"},
+		{"release time not understood", "november one two three alpha bravo released for departure at one four three",
+			departure, "N123AB SAYAGAIN/TIME"},
+		{"void time missing before a heading", "november one two three alpha bravo released for departure clearance void if not off by fly heading one two zero",
+			departure, "N123AB SAYAGAIN/TIME H120"},
+		{"corrected release", "november one two three alpha bravo released for departure in five minutes void if not off in ten minutes correction released for departure in seven minutes void if not off in fifteen minutes",
+			departure, "N123AB REL@7/15"},
+		{"void time not understood", "november one two three alpha bravo released for departure clearance void if not off by one four",
+			departure, "N123AB SAYAGAIN/TIME"},
+		{"report cancellation", "november one two three alpha bravo report cancellation of IFR this frequency or with flight service",
+			arrival, "N123AB REPCIFR"},
+		{"report cancellation in the air or on the ground", "november one two three alpha bravo report your cancellation in the air or on the ground",
+			arrival, "N123AB REPCIFR"},
+		{"change to advisory", "november one two three alpha bravo change to advisory frequency approved", arrival, "N123AB FC"},
+		{"cancellation received", "november one two three alpha bravo IFR cancellation received squawk VFR frequency change approved",
+			arrival, "N123AB SQ1200 FC"},
+		{"radar service terminated", "november one two three alpha bravo radar services terminated squawk VFR frequency change approved",
+			arrival, "N123AB RST"},
+	}
+
+	provider := NewTranscriber(nil)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result, err := provider.DecodeTranscript(tt.aircraft, tt.transcript, "")
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if result != tt.expected {
+				t.Errorf("got %q, want %q", result, tt.expected)
+			}
+		})
+	}
+}
