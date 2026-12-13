@@ -239,7 +239,7 @@ func (s *Sim) ReportEstablished(tcw TCW, callsign av.ADSBCallsign) (speech.Comma
 			if ac.Nav.EstablishedOnApproach() {
 				return ac.establishedReport()
 			}
-			ac.ReportEstablished = true
+			ac.Instructions.ReportEstablished = true
 			return speech.EstablishedIntent{}
 		})
 }
@@ -259,13 +259,13 @@ func (ac *Aircraft) establishedReport() speech.EstablishedIntent {
 // call the controller once they are. A cancelled clearance cancels the
 // request.
 func (s *Sim) checkReportEstablished(ac *Aircraft) {
-	if !ac.ReportEstablished {
+	if !ac.Instructions.ReportEstablished {
 		return
 	}
 	if !ac.Nav.Approach.EffectivelyCleared() {
-		ac.ReportEstablished = false
+		ac.Instructions.ReportEstablished = false
 	} else if ac.Nav.EstablishedOnApproach() {
-		ac.ReportEstablished = false
+		ac.Instructions.ReportEstablished = false
 		s.enqueuePilotTransmission(ac.ADSBCallsign, TCP(ac.ControllerFrequency), PendingTransmissionEstablished)
 	}
 }

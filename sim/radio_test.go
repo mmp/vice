@@ -350,7 +350,7 @@ func TestRedirectedVFRRepeatsRequest(t *testing.T) {
 			ac := MakeTestAircraft("N671", "13L")
 			ac.FlightRules = av.FlightRulesVFR
 			ac.RequestedFlightFollowing = true
-			ac.WaitingForGoAhead = tc.goAhead
+			ac.Instructions.WaitingForGoAhead = tc.goAhead
 			ac.ControllerFrequency = "2A"
 			s.Aircraft[ac.ADSBCallsign] = ac
 

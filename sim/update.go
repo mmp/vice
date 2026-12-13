@@ -262,7 +262,7 @@ func (s *Sim) updateState() {
 				// aircraft earlier in the order can delete another one.
 				continue
 			}
-			if ac.Release.Hold && !ac.Release.Released {
+			if ac.Instructions.Release.Hold && !ac.Instructions.Release.Released {
 				// nvm...
 				continue
 			}
@@ -291,11 +291,11 @@ func (s *Sim) updateState() {
 				}
 			}
 
-			if ac.IsAssociated() && !ac.SentToAirportFrequency && !ac.AskedForAirportFrequency &&
+			if ac.IsAssociated() && !ac.Instructions.SentToAirportFrequency && !ac.Instructions.AskedForAirportFrequency &&
 				shouldAskForAirportFrequency(ac) {
 				// Close to the runway and still not sent to the airport's
 				// frequency: ask about it.
-				ac.AskedForAirportFrequency = true
+				ac.Instructions.AskedForAirportFrequency = true
 				s.enqueuePilotTransmission(callsign, TCP(ac.ControllerFrequency), PendingTransmissionRequestAirportFrequency)
 			}
 
@@ -348,10 +348,10 @@ func (s *Sim) updateState() {
 			}
 
 			// Possibly go around
-			if ac.GoAround.Distance != nil {
-				if d, err := ac.DistanceToEndOfApproach(); err == nil && d < *ac.GoAround.Distance {
+			if ac.Instructions.GoAround.Distance != nil {
+				if d, err := ac.DistanceToEndOfApproach(); err == nil && d < *ac.Instructions.GoAround.Distance {
 					s.lg.Debug("randomly going around")
-					ac.GoAround.Distance = nil // only go around once
+					ac.Instructions.GoAround.Distance = nil // only go around once
 					s.goAround(ac)
 				}
 			}

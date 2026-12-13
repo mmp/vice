@@ -22,7 +22,7 @@ func holdDeparture(s *Sim, callsign av.ADSBCallsign, request Time) DepartureAirc
 	dep.RequestReleaseTime = request
 	ac := s.Aircraft[callsign]
 	ac.DepartureAirport = "XTST"
-	ac.Release.Hold = true
+	ac.Instructions.Release.Hold = true
 	s.STARSComputer.AddHeldDeparture(ac)
 	return dep
 }
@@ -63,7 +63,7 @@ func TestProcessHeldDeparturesCullsDuringPrespawn(t *testing.T) {
 	if !rwy9.Held[0].ReleaseRequested {
 		t.Error("processHeldDepartures: didn't ask for a release")
 	}
-	if s.Aircraft["HLD2"].Release.Released {
+	if s.Aircraft["HLD2"].Instructions.Release.Released {
 		t.Error("processHeldDepartures: released a departure the controller didn't")
 	}
 }
@@ -114,9 +114,9 @@ func holdUncontrolledDeparture(s *Sim, callsign av.ADSBCallsign, request Time) D
 	ac.DepartureAirport = "KMMK"
 	ac.DepartureRunway = "18"
 	ac.TypeOfFlight = av.FlightTypeDeparture
-	ac.Release.Uncontrolled = true
+	ac.Instructions.Release.Uncontrolled = true
 	ac.WaitingForLaunch = true
-	ac.Release.NextCall = request
+	ac.Instructions.Release.NextCall = request
 	ac.Nav.Perf.Speed.V2 = 120 // so that it is on the ground
 	ac.Nav.FlightState.InitialDepartureClimb = true
 	s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans,
@@ -206,8 +206,8 @@ func TestUncontrolledDepartureRelease(t *testing.T) {
 		t.Errorf("REL10 readback %#v; want a release void in 10 minutes", intent)
 	}
 	ac := s.Aircraft["N123AB"]
-	if !ac.Release.Released || !ac.Release.VoidTime.Equal(s.State.SimTime.Add(10*time.Minute)) {
-		t.Errorf("released %v, void %v", ac.Release.Released, ac.Release.VoidTime)
+	if !ac.Instructions.Release.Released || !ac.Instructions.Release.VoidTime.Equal(s.State.SimTime.Add(10*time.Minute)) {
+		t.Errorf("released %v, void %v", ac.Instructions.Release.Released, ac.Instructions.Release.VoidTime)
 	}
 	if got := pendingTypes(s, "N123AB"); len(got) != 0 {
 		t.Errorf("pending %v after the release; want none", got)
@@ -236,8 +236,8 @@ func TestUncontrolledDepartureRelease(t *testing.T) {
 	if len(rwy9.ReleasedIFR) != 0 || rwy9.Held[0].ADSBCallsign != "N123AB" {
 		t.Fatalf("holding short %v, held %v; want N123AB back in front", rwy9.ReleasedIFR, rwy9.Held)
 	}
-	if ac.Release.Released || !ac.Release.MissedVoidTime {
-		t.Errorf("released %v, missed void time %v", ac.Release.Released, ac.Release.MissedVoidTime)
+	if ac.Instructions.Release.Released || !ac.Instructions.Release.MissedVoidTime {
+		t.Errorf("released %v, missed void time %v", ac.Instructions.Release.Released, ac.Instructions.Release.MissedVoidTime)
 	}
 	s.State.SimTime = void.Add(time.Minute)
 	s.processHeldDepartures(rwy9, s.State.SimTime)
@@ -312,9 +312,9 @@ func TestUncontrolledReleaseCorrected(t *testing.T) {
 	if err := s.rollbackLastCommand(E2ETCW()); err != nil {
 		t.Fatal(err)
 	}
-	if ac := s.Aircraft["N123AB"]; ac.Release.Released || len(rwy9.Held) != 1 || len(rwy9.ReleasedIFR) != 0 {
+	if ac := s.Aircraft["N123AB"]; ac.Instructions.Release.Released || len(rwy9.Held) != 1 || len(rwy9.ReleasedIFR) != 0 {
 		t.Errorf("released %v, held %d, holding short %d; want it waiting for its release",
-			ac.Release.Released, len(rwy9.Held), len(rwy9.ReleasedIFR))
+			ac.Instructions.Release.Released, len(rwy9.Held), len(rwy9.ReleasedIFR))
 	}
 }
 
@@ -350,10 +350,10 @@ func TestDecideRelease(t *testing.T) {
 		s.ControlPositions = map[TCP]*av.Controller{"125.0": {}, "N56": {}}
 		s.STARSComputer.FlightPlans = []*FlightPlan{{ACID: "N123AB", TrackingController: tc.tracking,
 			InboundHandoffController: tc.releasing}}
-		ac := &Aircraft{ADSBCallsign: "N123AB", DepartureAirport: tc.airport, Release: Release{Hold: tc.scenarioHolds}}
+		ac := &Aircraft{ADSBCallsign: "N123AB", DepartureAirport: tc.airport, Instructions: Instructions{Release: Release{Hold: tc.scenarioHolds}}}
 		s.decideRelease(ac)
-		if ac.Release.Hold != tc.holds || ac.Release.Uncontrolled != tc.pilotCalls {
-			t.Errorf("%+v: holds for release %v, pilot calls %v", tc, ac.Release.Hold, ac.Release.Uncontrolled)
+		if ac.Instructions.Release.Hold != tc.holds || ac.Instructions.Release.Uncontrolled != tc.pilotCalls {
+			t.Errorf("%+v: holds for release %v, pilot calls %v", tc, ac.Instructions.Release.Hold, ac.Instructions.Release.Uncontrolled)
 		}
 	}
 }
@@ -381,9 +381,9 @@ func TestUncontrolledReleaseVoidBeforeTakeoff(t *testing.T) {
 		s.State.SimTime = later
 		s.processHeldDepartures(rwy, later)
 		s.voidMissedReleases(rwy, later)
-		if voided := len(rwy.ReleasedIFR) == 0; voided != tc.voids || s.Aircraft["N123AB"].Release.MissedVoidTime != tc.voids {
+		if voided := len(rwy.ReleasedIFR) == 0; voided != tc.voids || s.Aircraft["N123AB"].Instructions.Release.MissedVoidTime != tc.voids {
 			t.Errorf("at 15:59:%02d: holding short %d, missed void time %v; want voided %v", int(tc.at.Seconds()),
-				len(rwy.ReleasedIFR), s.Aircraft["N123AB"].Release.MissedVoidTime, tc.voids)
+				len(rwy.ReleasedIFR), s.Aircraft["N123AB"].Instructions.Release.MissedVoidTime, tc.voids)
 		}
 	}
 }
@@ -411,11 +411,11 @@ func TestUncontrolledReleaseAmended(t *testing.T) {
 	if r := s.RunControlCommands(E2ETCW(), "N123AB", correctionCommand+" REL@15/20", 0, 0, "", true); r.Error != nil {
 		t.Fatal(r.Error)
 	}
-	if len(rwy.ReleasedIFR) != 0 || !ac.Release.Released ||
-		!ac.Release.EarliestDeparture.Equal(s.State.SimTime.Add(15*time.Minute)) ||
-		!ac.Release.VoidTime.Equal(s.State.SimTime.Add(20*time.Minute)) {
+	if len(rwy.ReleasedIFR) != 0 || !ac.Instructions.Release.Released ||
+		!ac.Instructions.Release.EarliestDeparture.Equal(s.State.SimTime.Add(15*time.Minute)) ||
+		!ac.Instructions.Release.VoidTime.Equal(s.State.SimTime.Add(20*time.Minute)) {
 		t.Errorf("after the correction: holding short %d, released %v, earliest %s, void %s", len(rwy.ReleasedIFR),
-			ac.Release.Released, ac.Release.EarliestDeparture, ac.Release.VoidTime)
+			ac.Instructions.Release.Released, ac.Instructions.Release.EarliestDeparture, ac.Instructions.Release.VoidTime)
 	}
 
 	ac.WaitingForLaunch = false
@@ -462,9 +462,9 @@ func TestUncontrolledReleaseAmendmentUndone(t *testing.T) {
 	if err := s.rollbackLastCommand(E2ETCW()); err != nil {
 		t.Fatal(err)
 	}
-	if !ac.Release.Released || !ac.Release.EarliestDeparture.Equal(now.Add(5*time.Minute)) || !ac.Release.VoidTime.Equal(now.Add(10*time.Minute)) {
-		t.Errorf("released %v, earliest %s, void %s; want the first release", ac.Release.Released, ac.Release.EarliestDeparture,
-			ac.Release.VoidTime)
+	if !ac.Instructions.Release.Released || !ac.Instructions.Release.EarliestDeparture.Equal(now.Add(5*time.Minute)) || !ac.Instructions.Release.VoidTime.Equal(now.Add(10*time.Minute)) {
+		t.Errorf("released %v, earliest %s, void %s; want the first release", ac.Instructions.Release.Released, ac.Instructions.Release.EarliestDeparture,
+			ac.Instructions.Release.VoidTime)
 	}
 }
 
@@ -514,20 +514,20 @@ func TestHoldDepartureForRelease(t *testing.T) {
 		}
 		s.processHeldDepartures(rwy, now.Add(time.Minute))
 	}
-	if ac.Release.Released || len(rwy.Held) != 1 || !ac.Release.NextCall.Equal(now.Add(10*time.Minute)) {
-		t.Errorf("released %v, %d held, next call %s; want held, calling again in ten minutes", ac.Release.Released,
-			len(rwy.Held), ac.Release.NextCall)
+	if ac.Instructions.Release.Released || len(rwy.Held) != 1 || !ac.Instructions.Release.NextCall.Equal(now.Add(10*time.Minute)) {
+		t.Errorf("released %v, %d held, next call %s; want held, calling again in ten minutes", ac.Instructions.Release.Released,
+			len(rwy.Held), ac.Instructions.Release.NextCall)
 	}
 
 	if err := s.rollbackLastCommand(E2ETCW()); err != nil {
 		t.Fatal(err)
 	}
 	s.processHeldDepartures(rwy, now.Add(time.Minute))
-	if !ac.Release.Released || len(rwy.ReleasedIFR) != 1 {
-		t.Errorf("released %v, %d in the released queue; want the release back", ac.Release.Released, len(rwy.ReleasedIFR))
+	if !ac.Instructions.Release.Released || len(rwy.ReleasedIFR) != 1 {
+		t.Errorf("released %v, %d in the released queue; want the release back", ac.Instructions.Release.Released, len(rwy.ReleasedIFR))
 	}
 
-	ac.Release.Uncontrolled = false
+	ac.Instructions.Release.Uncontrolled = false
 	if intent, err := s.HoldDepartureForRelease(E2ETCW(), "N123AB", 0); err != nil {
 		t.Fatal(err)
 	} else if _, ok := intent.(speech.Refusal); !ok {

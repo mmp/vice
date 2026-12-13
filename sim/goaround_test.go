@@ -126,7 +126,7 @@ func TestGoAround(t *testing.T) {
 
 	t.Run("not cleared", func(t *testing.T) {
 		s, ac := newSim(t)
-		if rb := run(t, s, ac, "GOA"); ac.GoAround.WentAround || !strings.Contains(rb, "unable") {
+		if rb := run(t, s, ac, "GOA"); ac.Instructions.GoAround.WentAround || !strings.Contains(rb, "unable") {
 			t.Errorf("went around without a clearance: %q", rb)
 		}
 	})
@@ -140,7 +140,7 @@ func TestGoAround(t *testing.T) {
 		if rb := run(t, s, ac, "GOA"); !strings.Contains(rb, "going around") {
 			t.Errorf("readback %q", rb)
 		}
-		if !ac.GoAround.WentAround || ac.Nav.Approach.EffectivelyCleared() || ac.Nav.Heading.Assigned != nil {
+		if !ac.Instructions.GoAround.WentAround || ac.Nav.Approach.EffectivelyCleared() || ac.Nav.Heading.Assigned != nil {
 			t.Errorf("the aircraft is still on the approach or its heading: %+v", ac.Nav.Instructions)
 		}
 		if alt, _, _ := ac.Nav.TargetAltitude(); alt != 2000 {
@@ -199,8 +199,36 @@ func TestGoAround(t *testing.T) {
 		ac.Nav.Approach.Cleared = true
 		run(t, s, ac, "GOA")
 		run(t, s, ac, "ROLLBACK")
-		if ac.GoAround.WentAround || !ac.Nav.Approach.Cleared {
+		if ac.Instructions.GoAround.WentAround || !ac.Nav.Approach.Cleared {
 			t.Error("the go-around was not undone")
 		}
 	})
+}
+
+// Tower sends an arrival around for spacing only once its pilot is on the
+// tower frequency, not while switching to it.
+func TestSpacingGoAroundWaitsForTower(t *testing.T) {
+	s := NewTestSim(testLogger())
+	s.STARSComputer = makeSTARSComputer("TEST")
+	s.State.LaunchConfig.EnableTowerGoArounds = true
+	front, trailing := MakeTestAircraft("UAL123", "22L"), MakeTestAircraft("DAL456", "22L")
+	front.Nav.FlightState.Position = [2]float32{0, 1.0 / 60}
+	trailing.Nav.FlightState.Position = [2]float32{0, 1.5 / 60}
+	for _, ac := range []*Aircraft{front, trailing} {
+		ac.AircraftType = "A320"
+		ac.Nav.Perf = db.DB.AircraftPerformance["A320"]
+		ac.Nav.Approach.Cleared = true
+		ac.Instructions.SentToAirportFrequency = true
+		s.Aircraft[ac.ADSBCallsign] = ac
+	}
+
+	s.checkFinalApproachSpacing()
+	if trailing.Instructions.GoAround.SentForSpacing {
+		t.Error("sent around before switching to the tower")
+	}
+	front.ControllerFrequency, trailing.ControllerFrequency = towerFrequency, towerFrequency
+	s.checkFinalApproachSpacing()
+	if !trailing.Instructions.GoAround.SentForSpacing {
+		t.Error("not sent around on the tower frequency")
+	}
 }

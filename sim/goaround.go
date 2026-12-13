@@ -80,11 +80,11 @@ func (s *Sim) startGoAround(ac *Aircraft, proc *GoAroundProcedure, altitude floa
 	airport := ac.ArrivalAirport
 	runway := approach.Runway
 
-	ac.GoAround.WentAround = true
-	ac.SentToAirportFrequency = false
-	ac.AskedForAirportFrequency = false
-	ac.GoAround.SpacingDeclined = false
-	ac.GoAround.OnRunwayHeading = proc.IsRunwayHeading
+	ac.Instructions.GoAround.WentAround = true
+	ac.Instructions.SentToAirportFrequency = false
+	ac.Instructions.AskedForAirportFrequency = false
+	ac.Instructions.GoAround.SpacingDeclined = false
+	ac.Instructions.GoAround.OnRunwayHeading = proc.IsRunwayHeading
 
 	// Waypoint at the opposite threshold recording who to contact when it's reached.
 	wp := av.Waypoint{
@@ -217,11 +217,11 @@ func (s *Sim) checkFinalApproachSpacing() {
 	// each run for the same aircraft to get the same draw.
 	aircraftByRunway := make(map[string][]*Aircraft)
 	for ac := range util.SortedMapValues(s.Aircraft) {
-		// Only tower sends aircraft around, so not at an airport without one;
+		// Only tower sends aircraft around, so only ones on its frequency;
 		// don't include ones that have already been sent around
 		// since presumably we'll have vertical separation soon if not already.
-		if ac.Nav.Approach.Assigned != nil && ac.SentToAirportFrequency && !s.landingWithoutTower(ac) &&
-			!ac.GoAround.SentForSpacing {
+		if ac.Nav.Approach.Assigned != nil && ac.ControllerFrequency == towerFrequency && !s.landingWithoutTower(ac) &&
+			!ac.Instructions.GoAround.SentForSpacing {
 			key := string(ac.ArrivalAirport) + "/" + string(ac.Nav.Approach.Assigned.Runway)
 			aircraftByRunway[key] = append(aircraftByRunway[key], ac)
 		}
@@ -253,11 +253,11 @@ func (s *Sim) checkFinalApproachSpacing() {
 
 			// >20% violation: always go around
 			// >10% but <=20% violation: 50% chance (one-time roll); skip check if already declined
-			issueGoAround := majorBust || (minorBust && !trailing.GoAround.SpacingDeclined && s.Rand.Float32() < 0.5)
+			issueGoAround := majorBust || (minorBust && !trailing.Instructions.GoAround.SpacingDeclined && s.Rand.Float32() < 0.5)
 			if issueGoAround {
 				s.goAroundForSpacing(trailing)
 			} else if minorBust {
-				trailing.GoAround.SpacingDeclined = true
+				trailing.Instructions.GoAround.SpacingDeclined = true
 			}
 		}
 	}
@@ -265,7 +265,7 @@ func (s *Sim) checkFinalApproachSpacing() {
 
 // goAroundForSpacing initiates a tower-commanded go-around for spacing violations.
 func (s *Sim) goAroundForSpacing(ac *Aircraft) {
-	ac.GoAround.SentForSpacing = true
+	ac.Instructions.GoAround.SentForSpacing = true
 	s.goAround(ac)
 }
 

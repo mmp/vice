@@ -402,8 +402,8 @@ func (s *Sim) setControllerFrequency(ac *Aircraft, pos ControlPosition) {
 		ac.ControllerFrequency = pos
 		// A frequency change the previous controller wanted at a fix or an
 		// altitude, and a report they asked for, are moot.
-		ac.ConditionalContact = nil
-		ac.ReportEstablished = false
+		ac.Instructions.ConditionalContact = nil
+		ac.Instructions.ReportEstablished = false
 	}
 }
 
@@ -506,7 +506,7 @@ func (s *Sim) deliverContact(pc PendingContact, pt PilotTransmission) {
 
 	case PendingTransmissionArrival, PendingTransmissionPositionCheckIn:
 		if pc.ATIS != "" {
-			ac.ReportedATIS = pc.ATIS
+			ac.Instructions.ReportedATIS = pc.ATIS
 		}
 		if pc.RequestsApproach {
 			s.expectApproachRequest(ac)
@@ -517,15 +517,15 @@ func (s *Sim) deliverContact(pc PendingContact, pt PilotTransmission) {
 		}
 
 	case PendingTransmissionGoAround:
-		ac.GoAround.SentForSpacing = false
+		ac.Instructions.GoAround.SentForSpacing = false
 
 	case PendingTransmissionReleaseRequest:
-		ac.Release.NextCall = s.State.SimTime.Add(s.Rand.DurationRange(3*time.Minute, 5*time.Minute))
+		ac.Instructions.Release.NextCall = s.State.SimTime.Add(s.Rand.DurationRange(3*time.Minute, 5*time.Minute))
 
 	case PendingTransmissionCancelIFR:
 		// The pilot flies the rest of the approach visually.
 		ac.FlightRules = av.FlightRulesVFR
-		if ac.SentToAirportFrequency {
+		if ac.Instructions.SentToAirportFrequency {
 			s.leaveFrequency(ac, 0)
 		}
 	}
@@ -666,7 +666,7 @@ func (s *Sim) callForRadarIdentification(ac *Aircraft, fp *FlightPlan, tcp TCP) 
 func (ac *Aircraft) checkInTransmissionType() PendingTransmissionType {
 	switch {
 	case ac.RequestedFlightFollowing && !ac.IsAssociated():
-		return util.Select(ac.WaitingForGoAhead, PendingTransmissionFlightFollowingReq,
+		return util.Select(ac.Instructions.WaitingForGoAhead, PendingTransmissionFlightFollowingReq,
 			PendingTransmissionFlightFollowingFull)
 	case !ac.IsAssociated() && ac.Squawk == av.NoAssignedCodeSquawk:
 		return PendingTransmissionPositionCheckIn
@@ -928,12 +928,12 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 		} else {
 			rt.Add("[at|] {alt}", currentAlt)
 		}
-		if ac.GoAround.OnRunwayHeading {
+		if ac.Instructions.GoAround.OnRunwayHeading {
 			rt.Add("[runway heading|on a runway heading]")
 		} else if ac.Nav.Heading.Assigned != nil {
 			rt.Add("heading {hdg}", int(*ac.Nav.Heading.Assigned+0.5))
 		}
-		if ac.GoAround.SentForSpacing {
+		if ac.Instructions.GoAround.SentForSpacing {
 			rt.Add("[tower sent us around for spacing|we were sent around for spacing]")
 		}
 		rt.Type = speech.RadioTransmissionUnexpected
@@ -1064,6 +1064,20 @@ func (s *Sim) enqueueTransponderChange(callsign av.ADSBCallsign, code av.Squawk,
 		FutureChangeSquawk{ADSBCallsign: callsign, Code: code, Mode: mode, Time: s.State.SimTime.Add(wait)})
 }
 
+// pendingTransponder returns the transponder code and mode that the pilot
+// will have once they make the transponder changes they were told to make.
+func (s *Sim) pendingTransponder(ac *Aircraft) (av.Squawk, av.TransponderMode) {
+	code, mode := ac.Squawk, ac.Mode
+	var last Time
+	for _, c := range s.FutureSquawkChanges {
+		// Changes due at the same time are made in queue order.
+		if c.ADSBCallsign == ac.ADSBCallsign && !c.Time.Before(last) {
+			code, mode, last = c.Code, c.Mode, c.Time
+		}
+	}
+	return code, mode
+}
+
 func (s *Sim) processFutureSquawkChanges() {
 	s.FutureSquawkChanges = util.FilterSliceInPlace(s.FutureSquawkChanges,
 		func(fcs FutureChangeSquawk) bool {
@@ -1098,8 +1112,17 @@ func (s *Sim) hasPendingContact(callsign av.ADSBCallsign, ty PendingTransmission
 // leaveFrequency has the pilot leave the controller's frequency for none
 // after the usual delay less delayReduction.
 func (s *Sim) leaveFrequency(ac *Aircraft, delayReduction time.Duration) {
+	s.switchFrequency(ac, "", delayReduction)
+}
+
+// switchFrequency has the pilot switch to tcp's frequency after the usual
+// delay less delayReduction. A frequency change that the pilot was told to
+// make later is moot.
+func (s *Sim) switchFrequency(ac *Aircraft, tcp TCP, delayReduction time.Duration) {
+	ac.Instructions.ConditionalContact = nil
 	s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, FutureFrequencyChange{
 		ADSBCallsign: ac.ADSBCallsign,
+		TCP:          tcp,
 		Time:         s.State.SimTime.Add(max(s.frequencySwitchDelay()-delayReduction, 0)),
 	})
 }

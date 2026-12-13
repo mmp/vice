@@ -148,7 +148,7 @@ func (s *Sim) requestFlightFollowing(ac *Aircraft, tcp TCP) {
 
 	// About 90% of the time, make an abbreviated request and wait for "go ahead"
 	if s.Rand.Float32() < 0.9 {
-		ac.WaitingForGoAhead = true
+		ac.Instructions.WaitingForGoAhead = true
 		s.enqueuePilotTransmission(ac.ADSBCallsign, tcp, PendingTransmissionFlightFollowingReq)
 	} else {
 		// Full flight following request

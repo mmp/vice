@@ -5,10 +5,13 @@
 package sim
 
 import (
+	"maps"
+	"reflect"
 	"slices"
 	"strings"
 	"time"
 
+	"github.com/brunoga/deep"
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
@@ -124,21 +127,19 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 
 	// Take a snapshot before executing commands, so that a following "correction"
 	// can undo them.
+	var record *lastSTTCommand
+	var queued aircraftQueues
 	if recordHistory {
 		if ac, ok := s.Aircraft[callsign]; ok && s.TCWCanCommandAircraft(tcw, ac) {
-			s.lastSTTCommands[tcw] = &lastSTTCommand{
-				Callsign:               callsign,
-				NavSnapshot:            ac.Nav.TakeSnapshot(),
-				ReportedATIS:           ac.ReportedATIS,
-				ConditionalContact:     ac.ConditionalContact,
-				WentAround:             ac.GoAround.WentAround,
-				Release:                ac.Release,
-				SentToAirportFrequency: ac.SentToAirportFrequency,
-				IFRCancellationTCP:     ac.IFRCancellationTCP,
-				CancelIFRPending:       s.hasPendingContact(callsign, PendingTransmissionCancelIFR),
-				LeavingFrequency:       s.pendingFrequencyExit(callsign),
-				Transmissions:          len(ac.ControlTransmissions),
+			record = &lastSTTCommand{
+				Callsign:           callsign,
+				PreTransmissionNav: ac.Nav.TakeSnapshot(),
+				PreTransmission:    deep.MustCopy(ac.Instructions),
+				Transmissions:      len(ac.ControlTransmissions),
 			}
+			record.PreTransmissionSquawk, record.PreTransmissionMode = s.pendingTransponder(ac)
+			queued = s.queuedFor(callsign)
+			s.lastSTTCommands[tcw] = record
 		}
 	}
 
@@ -197,6 +198,11 @@ func (s *Sim) RunControlCommands(tcw TCW, callsign av.ADSBCallsign, commandStr s
 			Commands:   strings.Join(executed, " "),
 			Transcript: transcript,
 		})
+	}
+	if ac, ok := s.Aircraft[callsign]; ok && record != nil {
+		record.PostTransmission = deep.MustCopy(ac.Instructions)
+		after := s.queuedFor(callsign)
+		record.Added, record.Removed = after.without(queued), queued.without(after)
 	}
 
 	// Render all intents together as a single transmission, including the ones collected
@@ -283,47 +289,164 @@ func (s *Sim) rollbackLastCommand(tcw TCW) error {
 		return av.ErrOtherControllerHasTrack
 	}
 
-	ac.Nav.RestoreSnapshot(last.NavSnapshot)
-	ac.ReportedATIS = last.ReportedATIS
-	// A pilot told "radar service terminated" in the undone transmission
-	// stays on the frequency. One told earlier still leaves it.
-	s.FutureFrequencyChanges = slices.DeleteFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
-		return isFrequencyExit(fc, ac.ADSBCallsign)
-	})
-	if fc := last.LeavingFrequency; fc != nil {
-		s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, *fc)
-	}
-	ac.ConditionalContact = last.ConditionalContact
-	ac.GoAround.WentAround = last.WentAround
-	ac.SentToAirportFrequency = last.SentToAirportFrequency
-	ac.IFRCancellationTCP = last.IFRCancellationTCP
-	// A pilot wrongly told to stand by calls for the release when they
-	// would have; one wrongly told to report the cancellation of IFR
-	// doesn't cancel.
-	ac.Release.NextCall = last.Release.NextCall
-	if !last.CancelIFRPending {
-		s.dropPendingContacts(ac.ADSBCallsign, PendingTransmissionCancelIFR)
-	}
-	// A departure whose release the undone transmission gave, changed, or
-	// withdrew has its release as it was before, unless it has started its
-	// takeoff roll. It waits in the held queue until its release time.
-	if ac.Release.Uncontrolled && ac.WaitingForLaunch && (ac.Release.Released != last.Release.Released ||
-		!ac.Release.EarliestDeparture.Equal(last.Release.EarliestDeparture) ||
-		!ac.Release.VoidTime.Equal(last.Release.VoidTime)) {
-		if ac.Release.Released {
-			s.withdrawRelease(ac)
+	ac.Nav.RestoreSnapshot(last.PreTransmissionNav)
+
+	// Fields that the transmission did not change keep their current values,
+	// including any change that the sim made to them since.
+	undone := ac.Instructions
+	restoreChanged(&ac.Instructions, last.PreTransmission, last.PostTransmission)
+	// A departure whose release the transmission gave, changed, or withdrew
+	// waits in the held queue for the release it had before. One that started
+	// its takeoff roll keeps the release it took off with.
+	if !reflect.DeepEqual(last.PreTransmission.Release, last.PostTransmission.Release) {
+		if ac.WaitingForLaunch {
+			s.holdDeparture(ac)
+		} else {
+			ac.Instructions.Release = undone.Release
 		}
-		if last.Release.Released {
-			ac.Release.Released = true
-			ac.Release.Time = last.Release.Time
-			ac.Release.EarliestDeparture = last.Release.EarliestDeparture
-			ac.Release.VoidTime = last.Release.VoidTime
-		}
+	}
+
+	// Entries that the sim acted on since the transmission are gone already,
+	// so a pilot who left the frequency stays off it.
+	pending := s.queuedFor(ac.ADSBCallsign)
+	madeSquawkChange := len(subtractEntries(last.Added.SquawkChanges, pending.SquawkChanges)) > 0
+	s.removeQueued(ac.ADSBCallsign, last.Added)
+	// A pilot whose switch to the airport's frequency the transmission
+	// approved stays on the frequency. Reporting the cancellation of IFR
+	// since then queued the switch outside the transmission.
+	if !last.PreTransmission.SentToAirportFrequency && last.PostTransmission.SentToAirportFrequency {
+		s.cancelFutureFrequencyChange(ac.ADSBCallsign)
+	}
+	s.enqueue(ac.ADSBCallsign, last.Removed)
+	// A pilot who already made a transponder change that the transmission
+	// gave sets the transponder to what they had been told before it.
+	if code, mode := s.pendingTransponder(ac); madeSquawkChange &&
+		(code != last.PreTransmissionSquawk || mode != last.PreTransmissionMode) {
+		s.enqueueTransponderChange(ac.ADSBCallsign, last.PreTransmissionSquawk, last.PreTransmissionMode, 0)
 	}
 	for i := last.Transmissions; i < len(ac.ControlTransmissions); i++ {
 		ac.ControlTransmissions[i].RolledBack = true
 	}
 	return nil
+}
+
+// restoreChanged sets each field of cur that differs between before and after
+// back to its value in before.
+func restoreChanged(cur *Instructions, before, after Instructions) {
+	c, b, a := reflect.ValueOf(cur).Elem(), reflect.ValueOf(before), reflect.ValueOf(after)
+	for i := range c.NumField() {
+		if !reflect.DeepEqual(b.Field(i).Interface(), a.Field(i).Interface()) {
+			c.Field(i).Set(b.Field(i))
+		}
+	}
+}
+
+// aircraftQueues holds one aircraft's entries in the sim's queues of future
+// pilot actions. A new queue of such entries belongs here, so that deleting
+// the aircraft removes its entries and rolling back a transmission undoes
+// the ones the transmission added or removed.
+type aircraftQueues struct {
+	Contacts         []PendingContact
+	DeferredContacts map[ControlPosition]TCP
+	FrequencyChanges []FutureFrequencyChange
+	SquawkChanges    []FutureChangeSquawk
+	OnCourse         []FutureOnCourse
+	EmergencyUpdates []FutureEmergencyUpdate
+}
+
+// queuedFor returns copies of the aircraft's entries in the sim's queues.
+func (s *Sim) queuedFor(callsign av.ADSBCallsign) aircraftQueues {
+	var q aircraftQueues
+	for _, pcs := range util.SortedMap(s.PendingContacts) {
+		q.Contacts = append(q.Contacts,
+			util.FilterSlice(pcs, func(pc PendingContact) bool { return pc.ADSBCallsign == callsign })...)
+	}
+	q.DeferredContacts = s.DeferredContacts[callsign]
+	q.FrequencyChanges = util.FilterSlice(s.FutureFrequencyChanges,
+		func(fc FutureFrequencyChange) bool { return fc.ADSBCallsign == callsign })
+	q.SquawkChanges = util.FilterSlice(s.FutureSquawkChanges,
+		func(sc FutureChangeSquawk) bool { return sc.ADSBCallsign == callsign })
+	q.OnCourse = util.FilterSlice(s.FutureOnCourse,
+		func(oc FutureOnCourse) bool { return oc.ADSBCallsign == callsign })
+	q.EmergencyUpdates = util.FilterSlice(s.FutureEmergencyUpdates,
+		func(eu FutureEmergencyUpdate) bool { return eu.ADSBCallsign == callsign })
+	return deep.MustCopy(q)
+}
+
+// without returns the entries of q that are not in r.
+func (q aircraftQueues) without(r aircraftQueues) aircraftQueues {
+	deferred := maps.Clone(q.DeferredContacts)
+	maps.DeleteFunc(deferred, func(pos ControlPosition, tcp TCP) bool {
+		t, ok := r.DeferredContacts[pos]
+		return ok && t == tcp
+	})
+	return aircraftQueues{
+		Contacts:         subtractEntries(q.Contacts, r.Contacts),
+		DeferredContacts: deferred,
+		FrequencyChanges: subtractEntries(q.FrequencyChanges, r.FrequencyChanges),
+		SquawkChanges:    subtractEntries(q.SquawkChanges, r.SquawkChanges),
+		OnCourse:         subtractEntries(q.OnCourse, r.OnCourse),
+		EmergencyUpdates: subtractEntries(q.EmergencyUpdates, r.EmergencyUpdates),
+	}
+}
+
+// removeQueued removes the entries of q, which are the aircraft's, from the
+// sim's queues.
+func (s *Sim) removeQueued(callsign av.ADSBCallsign, q aircraftQueues) {
+	for tcp, pcs := range s.PendingContacts {
+		s.PendingContacts[tcp] = subtractEntries(pcs, q.Contacts)
+	}
+	if m, ok := s.DeferredContacts[callsign]; ok {
+		maps.DeleteFunc(m, func(pos ControlPosition, tcp TCP) bool {
+			t, ok := q.DeferredContacts[pos]
+			return ok && t == tcp
+		})
+		if len(m) == 0 {
+			delete(s.DeferredContacts, callsign)
+		}
+	}
+	s.FutureFrequencyChanges = subtractEntries(s.FutureFrequencyChanges, q.FrequencyChanges)
+	s.FutureSquawkChanges = subtractEntries(s.FutureSquawkChanges, q.SquawkChanges)
+	s.FutureOnCourse = subtractEntries(s.FutureOnCourse, q.OnCourse)
+	s.FutureEmergencyUpdates = subtractEntries(s.FutureEmergencyUpdates, q.EmergencyUpdates)
+}
+
+// enqueue adds the entries of q, which are the aircraft's, to the sim's
+// queues.
+func (s *Sim) enqueue(callsign av.ADSBCallsign, q aircraftQueues) {
+	for _, pc := range q.Contacts {
+		if s.PendingContacts == nil {
+			s.PendingContacts = make(map[TCP][]PendingContact)
+		}
+		s.PendingContacts[pc.TCP] = append(s.PendingContacts[pc.TCP], pc)
+	}
+	if len(q.DeferredContacts) > 0 {
+		if s.DeferredContacts == nil {
+			s.DeferredContacts = make(map[av.ADSBCallsign]map[ControlPosition]TCP)
+		}
+		if s.DeferredContacts[callsign] == nil {
+			s.DeferredContacts[callsign] = make(map[ControlPosition]TCP)
+		}
+		maps.Copy(s.DeferredContacts[callsign], q.DeferredContacts)
+	}
+	s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, q.FrequencyChanges...)
+	s.FutureSquawkChanges = append(s.FutureSquawkChanges, q.SquawkChanges...)
+	s.FutureOnCourse = append(s.FutureOnCourse, q.OnCourse...)
+	s.FutureEmergencyUpdates = append(s.FutureEmergencyUpdates, q.EmergencyUpdates...)
+}
+
+// subtractEntries returns the entries of a that are not in b. An entry that is
+// in b n times removes n equal entries of a.
+func subtractEntries[T any](a, b []T) []T {
+	b = slices.Clone(b)
+	return util.FilterSlice(a, func(e T) bool {
+		i := slices.IndexFunc(b, func(x T) bool { return reflect.DeepEqual(x, e) })
+		if i < 0 {
+			return true
+		}
+		b = slices.Delete(b, i, i+1)
+		return false
+	})
 }
 
 // lastAddressedCallsign returns the aircraft that the controller at tcw last transmitted

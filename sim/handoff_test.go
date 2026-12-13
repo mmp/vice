@@ -168,8 +168,8 @@ func TestFrequencyChangeAfterApproachClearance(t *testing.T) {
 			if _, err := s.runOneControlCommand(E2ETCW(), ac.ADSBCallsign, "FC", 0); err != nil {
 				t.Fatal(err)
 			}
-			if ac.SentToAirportFrequency != tc.wantTower {
-				t.Errorf("contacted tower = %v, want %v", ac.SentToAirportFrequency, tc.wantTower)
+			if ac.Instructions.SentToAirportFrequency != tc.wantTower {
+				t.Errorf("contacted tower = %v, want %v", ac.Instructions.SentToAirportFrequency, tc.wantTower)
 			}
 			toOwner := slices.ContainsFunc(s.FutureFrequencyChanges,
 				func(fc FutureFrequencyChange) bool { return fc.ADSBCallsign == ac.ADSBCallsign && fc.TCP == "2B" })
@@ -380,7 +380,7 @@ func TestUncontrolledArrivalFrequencyChange(t *testing.T) {
 	if ex := s.pendingFrequencyExit("N123AB"); ex == nil {
 		t.Error("FC: the pilot isn't leaving the frequency")
 	}
-	if !ac.SentToAirportFrequency {
+	if !ac.Instructions.SentToAirportFrequency {
 		t.Error("FC: the pilot will still ask to change to advisory")
 	}
 
@@ -421,8 +421,8 @@ func TestCancelIFRBeforeAdvisory(t *testing.T) {
 	// pilot would have stayed.
 	if _, err := s.runOneControlCommand(E2ETCW(), "N123AB", "CAC", 0); err != nil {
 		t.Fatal(err)
-	} else if ac.SentToAirportFrequency || s.contactApplies(pc) {
-		t.Errorf("after CAC: sent to advisory %v, cancellation applies %v; want neither", ac.SentToAirportFrequency,
+	} else if ac.Instructions.SentToAirportFrequency || s.contactApplies(pc) {
+		t.Errorf("after CAC: sent to advisory %v, cancellation applies %v; want neither", ac.Instructions.SentToAirportFrequency,
 			s.contactApplies(pc))
 	}
 	ac.Nav.Approach.Cleared = true
@@ -512,8 +512,8 @@ func TestGroundIFRCancellation(t *testing.T) {
 		t.Fatal(err)
 	}
 	tcp := s.State.PrimaryPositionForTCW(E2ETCW())
-	if ac.IFRCancellationTCP != tcp {
-		t.Fatalf("REPCIFR recorded %q; want %q", ac.IFRCancellationTCP, tcp)
+	if ac.Instructions.IFRCancellationTCP != tcp {
+		t.Fatalf("REPCIFR recorded %q; want %q", ac.Instructions.IFRCancellationTCP, tcp)
 	}
 
 	landed := s.State.SimTime
@@ -562,8 +562,8 @@ func TestVectorCancelsAdvisorySwitch(t *testing.T) {
 		t.Fatal("the vector left the approach clearance in place")
 	}
 	s.dropVoidAirportSwitch(ac)
-	if ac.SentToAirportFrequency || s.pendingFrequencyExit("N123AB") != nil {
-		t.Errorf("sent to advisory %v, leaving %v; want the pilot to stay", ac.SentToAirportFrequency,
+	if ac.Instructions.SentToAirportFrequency || s.pendingFrequencyExit("N123AB") != nil {
+		t.Errorf("sent to advisory %v, leaving %v; want the pilot to stay", ac.Instructions.SentToAirportFrequency,
 			s.pendingFrequencyExit("N123AB") != nil)
 	}
 }

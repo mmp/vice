@@ -568,7 +568,7 @@ func TestScenarioCVAPastRunwayFliesPattern(t *testing.T) {
 	if fixes := wpNames(vs.AC.Nav.Waypoints); len(fixes) == 0 || fixes[0] != "_36_DOWNWIND" {
 		t.Fatalf("route = %v, want it to start on a downwind", fixes)
 	}
-	if vs.AC.GoAround.WentAround {
+	if vs.AC.Instructions.GoAround.WentAround {
 		t.Fatal("CVA past the runway should not trigger a go-around")
 	}
 }
@@ -765,7 +765,7 @@ func TestScenarioCVAInvalidRunwayDoesNotGoAround(t *testing.T) {
 	if _, ok := intent.(speech.UnableIntent); !ok {
 		t.Fatalf("expected UnableIntent on invalid runway, got %T", intent)
 	}
-	if vs.AC.GoAround.WentAround {
+	if vs.AC.Instructions.GoAround.WentAround {
 		t.Fatal("invalid runway should not trigger go-around")
 	}
 }

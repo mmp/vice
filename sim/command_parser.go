@@ -1234,13 +1234,13 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			}
 			return s.TrafficAdvisory(tcw, callsign, oclock, miles, alt)
 		} else if command == "TO" {
-			return s.ContactTower(tcw, callsign, av.Frequency(0))
+			return s.ContactTower(tcw, callsign, av.Frequency(0), delayReduction)
 		} else if f, ok := strings.CutPrefix(command, "TO/"); ok {
 			var freq av.Frequency
 			if n, err := parseNumber(f); err == nil {
 				freq = av.Frequency(n)
 			}
-			return s.ContactTower(tcw, callsign, freq)
+			return s.ContactTower(tcw, callsign, freq, delayReduction)
 		} else if n := len(command); n > 2 {
 			if deg, err := parseNumber(command[1 : n-1]); err == nil {
 				if command[n-1] == 'L' {

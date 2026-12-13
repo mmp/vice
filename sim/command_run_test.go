@@ -56,8 +56,8 @@ func TestRunControlCommandsStaysOnFrequency(t *testing.T) {
 			if !strings.Contains(res.ReadbackSpokenText, tc.wantReadback) {
 				t.Errorf("%s: readback %q does not contain %q", tc.commands, res.ReadbackSpokenText, tc.wantReadback)
 			}
-			if ac.SentToAirportFrequency != tc.wantTower {
-				t.Errorf("%s: contacted tower = %v, want %v", tc.commands, ac.SentToAirportFrequency, tc.wantTower)
+			if ac.Instructions.SentToAirportFrequency != tc.wantTower {
+				t.Errorf("%s: contacted tower = %v, want %v", tc.commands, ac.Instructions.SentToAirportFrequency, tc.wantTower)
 			}
 			if !tc.wantTower && ac.ControllerFrequency != freq {
 				t.Errorf("%s: frequency = %q, want %q", tc.commands, ac.ControllerFrequency, freq)
@@ -306,17 +306,23 @@ func TestUncontrolledCommandsCorrected(t *testing.T) {
 
 	ac := MakeTestAircraft("AAL123", "18")
 	ac.ArrivalAirport = "KMMK"
+	ac.Nav.Approach.Cleared = true
 	s.Aircraft[ac.ADSBCallsign] = ac
-	if r := s.RunControlCommands(E2ETCW(), "AAL123", "REPCIFR", 0, 0, "", true); r.Error != nil {
-		t.Fatal(r.Error)
+	// Some pilots cancel at once; repeat until one does.
+	for range 100 {
+		if r := s.RunControlCommands(E2ETCW(), "AAL123", "REPCIFR", 0, 0, "", true); r.Error != nil {
+			t.Fatal(r.Error)
+		}
+		canceled := len(pendingTypes(s, "AAL123")) > 0
+		if err := s.rollbackLastCommand(E2ETCW()); err != nil {
+			t.Fatal(err)
+		}
+		if got := pendingTypes(s, "AAL123"); len(got) != 0 {
+			t.Fatalf("pending %v after undoing the instruction to report cancellation; want none", got)
+		}
+		if canceled {
+			return
+		}
 	}
-	// As if the pilot chose to cancel at once.
-	s.addPendingContact(PendingContact{ADSBCallsign: "AAL123", TCP: "125.0", ReadyTime: now,
-		Type: PendingTransmissionCancelIFR})
-	if err := s.rollbackLastCommand(E2ETCW()); err != nil {
-		t.Fatal(err)
-	}
-	if got := pendingTypes(s, "AAL123"); len(got) != 0 {
-		t.Errorf("pending %v after undoing the instruction to report cancellation; want none", got)
-	}
+	t.Error("no pilot canceled IFR at once")
 }

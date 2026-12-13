@@ -229,7 +229,7 @@ func (s *Sim) ChangeFrequency(tcw TCW, callsign av.ADSBCallsign, delayReduction 
 					return s.changeToAdvisory(ac, delayReduction)
 				})
 		case toTower:
-			return s.ContactTower(tcw, callsign, av.Frequency(0))
+			return s.ContactTower(tcw, callsign, av.Frequency(0), delayReduction)
 		}
 	}
 	return s.ContactTrackingController(tcw, ACID(callsign), delayReduction)
@@ -827,8 +827,8 @@ func (s *Sim) landingWithoutTower(ac *Aircraft) bool {
 // that allowed the switch has ended: by CAC, or by a vector that cancels
 // it. That includes a pilot about to report canceling IFR.
 func (s *Sim) dropVoidAirportSwitch(ac *Aircraft) {
-	if ac.SentToAirportFrequency && ac.towerContactRefusal() != nil {
-		ac.SentToAirportFrequency = false
+	if ac.Instructions.SentToAirportFrequency && ac.towerContactRefusal() != nil {
+		ac.Instructions.SentToAirportFrequency = false
 		s.cancelFutureFrequencyChange(ac.ADSBCallsign)
 	}
 }
@@ -841,7 +841,7 @@ func (s *Sim) changeToAdvisory(ac *Aircraft, delayReduction time.Duration) speec
 	if unable := ac.towerContactRefusal(); unable != nil {
 		return unable
 	}
-	ac.SentToAirportFrequency = true
+	ac.Instructions.SentToAirportFrequency = true
 	s.cancelFutureFrequencyChange(ac.ADSBCallsign)
 	if !s.hasPendingContact(ac.ADSBCallsign, PendingTransmissionCancelIFR) {
 		s.leaveFrequency(ac, delayReduction)

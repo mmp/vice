@@ -510,8 +510,8 @@ func TestATISCorrectionPreservesApproach(t *testing.T) {
 
 	run("Southwest twenty nine forty nine correction ATIS information whiskey is current",
 		"SWA2949 ATIS/W")
-	if ac.ReportedATIS != "W" || ac.Nav.Approach.AssignedId != "I30" || ac.Nav.Approach.Assigned == nil {
-		t.Fatalf("ATIS = %q, approach = %+v", ac.ReportedATIS, ac.Nav.Approach)
+	if ac.Instructions.ReportedATIS != "W" || ac.Nav.Approach.AssignedId != "I30" || ac.Nav.Approach.Assigned == nil {
+		t.Fatalf("ATIS = %q, approach = %+v", ac.Instructions.ReportedATIS, ac.Nav.Approach)
 	}
 	if !reflect.DeepEqual(ac.Nav.Waypoints, wps) {
 		t.Fatalf("ATIS correction changed route: got %v, want %v", ac.Nav.Waypoints, wps)

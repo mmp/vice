@@ -214,24 +214,24 @@ type Sim struct {
 	lastPublishTime time.Time
 }
 
-// lastSTTCommand stores the aircraft state from before the most recent controller
-// transmission was executed, so that a following "correction" can undo it.
+// lastSTTCommand records what the most recent controller transmission changed,
+// so that a following "correction" can undo it.
 type lastSTTCommand struct {
-	Callsign               av.ADSBCallsign
-	NavSnapshot            nav.Instructions
-	ReportedATIS           string
-	ConditionalContact     *ConditionalContact
-	WentAround             bool
-	SentToAirportFrequency bool
-	IFRCancellationTCP     TCP
-	// Release restores a release that the transmission replaced. Its
-	// NextCall and CancelIFRPending undo what "standby" and "report
-	// cancellation of IFR" did to the pilot's calls.
-	Release          Release
-	CancelIFRPending bool
-	// LeavingFrequency is the pilot's pending departure from the frequency
-	// after "radar service terminated", if any.
-	LeavingFrequency *FutureFrequencyChange
+	Callsign av.ADSBCallsign
+	// PreTransmissionNav is the aircraft's nav instructions before the
+	// transmission. A rollback restores all of them.
+	PreTransmissionNav nav.Instructions
+	// PreTransmission and PostTransmission are the aircraft's Instructions
+	// before and after the transmission. A rollback restores the fields that
+	// differ between them.
+	PreTransmission, PostTransmission Instructions
+	// PreTransmissionSquawk and PreTransmissionMode are the transponder code
+	// and mode that the pilot had been told to set before the transmission.
+	PreTransmissionSquawk av.Squawk
+	PreTransmissionMode   av.TransponderMode
+	// Added and Removed are the entries that the transmission added to and
+	// removed from the sim's queues of future pilot actions.
+	Added, Removed aircraftQueues
 	// Transmissions is how many of the aircraft's ControlTransmissions there
 	// were when the snapshot was taken; undoing it rolls back all that follow.
 	Transmissions int

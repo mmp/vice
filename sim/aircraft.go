@@ -90,12 +90,10 @@ type Aircraft struct {
 	STAR                string
 	STARRunwayWaypoints map[av.RunwayID]av.WaypointArray
 
-	SentToAirportFrequency   bool
-	AskedForAirportFrequency bool
-	IFRCancellationTCP       TCP // who asked the pilot to report the cancellation of IFR
-	ApproachRequest          string
-	ConditionalContact       *ConditionalContact // contact instruction at an upcoming fix or altitude
-	CallOwnerAtHandoff       bool                // taken before its /ho, so the pilot calls the owner there
+	ApproachRequest    string
+	CallOwnerAtHandoff bool // taken before its /ho, so the pilot calls the owner there
+
+	Instructions Instructions
 
 	FlightPlan *FlightPlan
 
@@ -105,11 +103,8 @@ type Aircraft struct {
 	// frequency.
 	ControllerFrequency ControlPosition
 
-	Release           Release
 	WaitingForLaunch  bool // for departures
 	MissingFlightPlan bool
-
-	GoAround GoAround
 
 	// Departure related state
 	DepartureContactAltitude float32 // 0 = waiting for /tc point, -1 = already contacted departure
@@ -119,10 +114,6 @@ type Aircraft struct {
 	FirstSeen Time
 
 	RequestedFlightFollowing bool
-	// WaitingForGoAhead is set when a VFR aircraft has made an abbreviated
-	// flight following request ("approach, N123AB, VFR request") and is
-	// waiting for the controller to say "go ahead".
-	WaitingForGoAhead bool
 
 	EmergencyState *EmergencyState
 
@@ -141,16 +132,7 @@ type Aircraft struct {
 	// Used for readbacks to match the controller's style.
 	LastAddressingForm CallsignAddressingForm
 
-	// ATIS letter the aircraft reported during initial contact (e.g., "B").
-	// Empty if the pilot did not report having ATIS.
-	ReportedATIS string
-
 	Sightings Sightings
-
-	// ReportEstablished is set when the controller asked the pilot to report
-	// established on the approach they are cleared for; the pilot reports
-	// once they are.
-	ReportEstablished bool
 
 	TouchAndGosRemaining int // >0 means pattern aircraft; decremented each lap
 
@@ -158,6 +140,33 @@ type Aircraft struct {
 	// in the pattern; it orders the queue of aircraft waiting to get in.
 	// Zero when the aircraft isn't holding.
 	HoldingSince Time
+}
+
+// Instructions is the state of an aircraft that controller transmissions
+// set. Rolling back a transmission restores each field that it changed, so
+// a new field that a transmission sets belongs here.
+type Instructions struct {
+	// ReportedATIS is the ATIS letter the pilot reported, e.g. "B". It is
+	// empty if the pilot did not report having the ATIS.
+	ReportedATIS string
+
+	SentToAirportFrequency   bool
+	AskedForAirportFrequency bool
+	IFRCancellationTCP       TCP                 // who asked the pilot to report the cancellation of IFR
+	ConditionalContact       *ConditionalContact // contact instruction at an upcoming fix or altitude
+
+	// ReportEstablished is set when the controller asked the pilot to report
+	// established on the approach they are cleared for. The pilot reports
+	// once they are.
+	ReportEstablished bool
+
+	// WaitingForGoAhead is set when a VFR aircraft made an abbreviated
+	// flight following request ("approach, N123AB, VFR request") and waits
+	// for the controller to say "go ahead".
+	WaitingForGoAhead bool
+
+	Release  Release
+	GoAround GoAround
 }
 
 func (ac *Aircraft) GetRadarTrack(now Time) av.RadarTrack {
@@ -191,7 +200,7 @@ func (ac *Aircraft) maybeSetGoAround(goAroundRate float32, r *rand.Rand) {
 		return
 	}
 	d := r.Float32Range(0.1, 0.7)
-	ac.GoAround.Distance = &d
+	ac.Instructions.GoAround.Distance = &d
 }
 
 // volunteersSightings reports whether the pilot spontaneously reports the
@@ -861,13 +870,13 @@ func (ac *Aircraft) ProceedOnCourse() speech.CommandIntent {
 }
 
 func (ac *Aircraft) ContactTower(lg *log.Logger, freq av.Frequency) (speech.CommandIntent, bool) {
-	if ac.SentToAirportFrequency {
+	if ac.Instructions.SentToAirportFrequency {
 		// No response; they're not on our frequency any more.
 		return nil, false
 	} else if unable := ac.towerContactRefusal(); unable != nil {
 		return unable, false
 	}
-	ac.SentToAirportFrequency = true
+	ac.Instructions.SentToAirportFrequency = true
 	return speech.ContactTowerIntent{Frequency: freq}, true
 }
 

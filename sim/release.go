@@ -42,7 +42,7 @@ func (s *Sim) processHeldDepartures(depState *RunwayLaunchState, now Time) {
 		}
 
 		ac := s.Aircraft[held.ADSBCallsign]
-		if ac.Release.Uncontrolled {
+		if ac.Instructions.Release.Uncontrolled {
 			// The pilots wait at the runway in turn, and the first in
 			// line calls for its release.
 			if i == 0 {
@@ -65,8 +65,8 @@ func (s *Sim) processHeldDepartures(depState *RunwayLaunchState, now Time) {
 	if len(depState.Held) > 0 && depState.Held[0].ReleaseRequested {
 		dep := depState.Held[0]
 		ac := s.Aircraft[dep.ADSBCallsign]
-		if ac.Release.Released && now.After(ac.Release.Time.Add(dep.ReleaseDelay)) &&
-			!now.Before(ac.Release.EarliestDeparture) {
+		if ac.Instructions.Release.Released && now.After(ac.Instructions.Release.Time.Add(dep.ReleaseDelay)) &&
+			!now.Before(ac.Instructions.Release.EarliestDeparture) {
 			depState.Held[0].QueuedTime = now
 			depState.ReleasedIFR = append(depState.ReleasedIFR, depState.Held[0])
 			depState.Held = depState.Held[1:]
@@ -78,7 +78,7 @@ func (s *Sim) processHeldDepartures(depState *RunwayLaunchState, now Time) {
 // asked for its release. Airports with a STARS coordination list show the
 // request there; for the others, this message is the controller's only cue.
 func (s *Sim) announceReleaseRequest(ac *Aircraft) {
-	if ac.Release.Released || s.State.FacilityAdaptation.HasCoordinationList(ac.DepartureAirport) {
+	if ac.Instructions.Release.Released || s.State.FacilityAdaptation.HasCoordinationList(ac.DepartureAirport) {
 		return
 	}
 	fp := s.STARSComputer.lookupFlightPlanByACID(ACID(ac.ADSBCallsign))
@@ -127,8 +127,8 @@ func (s *Sim) ReleaseDeparture(tcw TCW, callsign av.ADSBCallsign) error {
 	}
 
 	if err := s.STARSComputer.ReleaseDeparture(callsign); err == nil {
-		ac.Release.Released = true
-		ac.Release.Time = s.State.SimTime
+		ac.Instructions.Release.Released = true
+		ac.Instructions.Release.Time = s.State.SimTime
 		s.publish()
 		return nil
 	} else {
@@ -145,13 +145,13 @@ func (s *Sim) ReleaseDeparture(tcw TCW, callsign av.ADSBCallsign) error {
 func (s *Sim) decideRelease(ac *Aircraft) {
 	fp := s.STARSComputer.lookupFlightPlanByACID(ACID(ac.ADSBCallsign))
 	if fp == nil || s.isVirtualController(fp.TrackingController) || s.isVirtualController(fp.InboundHandoffController) {
-		ac.Release.Hold = false
-		ac.Release.Uncontrolled = false
+		ac.Instructions.Release.Hold = false
+		ac.Instructions.Release.Uncontrolled = false
 		return
 	}
-	ac.Release.Uncontrolled = !s.towerOperating(ac.DepartureAirport)
-	if ac.Release.Uncontrolled {
-		ac.Release.Hold = true
+	ac.Instructions.Release.Uncontrolled = !s.towerOperating(ac.DepartureAirport)
+	if ac.Instructions.Release.Uncontrolled {
+		ac.Instructions.Release.Hold = true
 		// The pilot reports the heading they fly, which a heading given
 		// before takeoff may have changed.
 		ac.ReportDepartureHeading = true
@@ -161,7 +161,7 @@ func (s *Sim) decideRelease(ac *Aircraft) {
 // waitingForRelease reports whether the aircraft is a departure on the
 // ground waiting for its release.
 func (ac *Aircraft) waitingForRelease() bool {
-	return ac.WaitingForLaunch && ac.Release.Hold && !ac.Release.Released
+	return ac.WaitingForLaunch && ac.Instructions.Release.Hold && !ac.Instructions.Release.Released
 }
 
 // uncontrolledReleaseDelay returns how long an uncontrolled departure takes
@@ -175,7 +175,7 @@ func (s *Sim) uncontrolledReleaseDelay() time.Duration {
 // departure controller for the release, if it is time for them to and
 // they aren't waiting to make the call already.
 func (s *Sim) callForRelease(ac *Aircraft) {
-	if s.prespawn || !ac.waitingForRelease() || s.State.SimTime.Before(ac.Release.NextCall) ||
+	if s.prespawn || !ac.waitingForRelease() || s.State.SimTime.Before(ac.Instructions.Release.NextCall) ||
 		s.hasPendingContact(ac.ADSBCallsign, PendingTransmissionReleaseRequest) {
 		return
 	}
@@ -197,7 +197,7 @@ func (s *Sim) callForRelease(ac *Aircraft) {
 // departure says when calling for the release.
 func (s *Sim) releaseRequestTransmission(ac *Aircraft) *speech.RadioTransmission {
 	rt := speech.MakeContactTransmission("")
-	if ac.Release.MissedVoidTime {
+	if ac.Instructions.Release.MissedVoidTime {
 		rt.Add("[we didn't make our void time|we weren't able to get off by the void time]")
 		rt.Add("[request a new release|request another release] [at {airport}|]", ac.DepartureAirport)
 		return rt
@@ -243,7 +243,7 @@ func (t MinutesOrZulu) from(now Time) Time {
 func (s *Sim) ReleaseForDeparture(tcw TCW, callsign av.ADSBCallsign, rel UncontrolledRelease) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if !ac.Release.Uncontrolled || !ac.WaitingForLaunch {
+			if !ac.Instructions.Release.Uncontrolled || !ac.WaitingForLaunch {
 				return speech.MakeUnableIntent("we're not waiting for a release")
 			}
 
@@ -254,15 +254,15 @@ func (s *Sim) ReleaseForDeparture(tcw TCW, callsign av.ADSBCallsign, rel Uncontr
 			}
 			// A release given again before the takeoff roll, as in a
 			// correction, replaces the first.
-			if ac.Release.Released && !s.withdrawRelease(ac) {
+			if ac.Instructions.Release.Released && !s.withdrawRelease(ac) {
 				return speech.MakeUnableIntent("we're not waiting for a release")
 			}
 
-			ac.Release.Released = true
-			ac.Release.Time = now
-			ac.Release.EarliestDeparture = at
-			ac.Release.VoidTime = void
-			ac.Release.MissedVoidTime = false
+			ac.Instructions.Release.Released = true
+			ac.Instructions.Release.Time = now
+			ac.Instructions.Release.EarliestDeparture = at
+			ac.Instructions.Release.VoidTime = void
+			ac.Instructions.Release.MissedVoidTime = false
 			s.dropPendingContacts(callsign, PendingTransmissionReleaseRequest)
 
 			intent := speech.ReleaseIntent{AtMinutes: rel.At.Minutes, VoidMinutes: rel.Void.Minutes}
@@ -284,14 +284,14 @@ func (s *Sim) ReleaseForDeparture(tcw TCW, callsign av.ADSBCallsign, rel Uncontr
 func (s *Sim) HoldDepartureForRelease(tcw TCW, callsign av.ADSBCallsign, minutes int) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if !ac.Release.Uncontrolled {
+			if !ac.Instructions.Release.Uncontrolled {
 				return speech.MakeUnableIntent("we're not waiting for a release")
 			}
 			if !ac.WaitingForLaunch {
 				return speech.MakeUnableIntent(util.Select(ac.IsAirborne(), "unable, we're airborne",
 					"unable, we're already rolling"))
 			}
-			if ac.Release.Released {
+			if ac.Instructions.Release.Released {
 				s.withdrawRelease(ac)
 			}
 			s.deferReleaseCall(ac, minutes)
@@ -303,7 +303,7 @@ func (s *Sim) HoldDepartureForRelease(tcw TCW, callsign av.ADSBCallsign, minutes
 // after the given minutes, or after five if none are given.
 func (s *Sim) deferReleaseCall(ac *Aircraft, minutes int) {
 	s.dropPendingContacts(ac.ADSBCallsign, PendingTransmissionReleaseRequest)
-	ac.Release.NextCall = s.State.SimTime.Add(time.Duration(util.Select(minutes > 0, minutes, 5)) * time.Minute)
+	ac.Instructions.Release.NextCall = s.State.SimTime.Add(time.Duration(util.Select(minutes > 0, minutes, 5)) * time.Minute)
 }
 
 // nextZuluTime returns the UTC time hhmm that is the soonest after now,
@@ -327,13 +327,13 @@ func nextZuluTime(now Time, hhmm int) Time {
 func (s *Sim) voidMissedReleases(depState *RunwayLaunchState, now Time) {
 	for _, dep := range slices.Clone(depState.ReleasedIFR) {
 		ac := s.Aircraft[dep.ADSBCallsign]
-		if !ac.Release.Uncontrolled || ac.Release.VoidTime.IsZero() ||
-			now.Add(dep.AirborneTime).Before(ac.Release.VoidTime) {
+		if !ac.Instructions.Release.Uncontrolled || ac.Instructions.Release.VoidTime.IsZero() ||
+			now.Add(dep.AirborneTime).Before(ac.Instructions.Release.VoidTime) {
 			continue
 		}
 		s.withdrawRelease(ac)
-		ac.Release.MissedVoidTime = true
-		ac.Release.NextCall = now.Add(s.Rand.DurationRange(30*time.Second, 60*time.Second))
+		ac.Instructions.Release.MissedVoidTime = true
+		ac.Instructions.Release.NextCall = now.Add(s.Rand.DurationRange(30*time.Second, 60*time.Second))
 		s.lg.Infof("%s: not off by the void time", ac.ADSBCallsign)
 	}
 }
@@ -342,6 +342,19 @@ func (s *Sim) voidMissedReleases(depState *RunwayLaunchState, now Time) {
 // roll wait for its release again, at the front of the line. It reports
 // whether the departure was still on the ground to do so.
 func (s *Sim) withdrawRelease(ac *Aircraft) bool {
+	if !s.holdDeparture(ac) {
+		return false
+	}
+	ac.Instructions.Release.Released = false
+	ac.Instructions.Release.EarliestDeparture = Time{}
+	ac.Instructions.Release.VoidTime = Time{}
+	return true
+}
+
+// holdDeparture puts a departure that hasn't started its takeoff roll at the
+// front of the held queue, taking it from the released queue if it is there.
+// It reports whether the departure was still on the ground.
+func (s *Sim) holdDeparture(ac *Aircraft) bool {
 	depState := s.DepartureState[ac.DepartureAirport][ac.DepartureRunway]
 	if depState == nil || !ac.WaitingForLaunch {
 		return false
@@ -350,11 +363,7 @@ func (s *Sim) withdrawRelease(ac *Aircraft) bool {
 	if i := slices.IndexFunc(depState.ReleasedIFR, isAc); i >= 0 {
 		depState.Held = slices.Insert(depState.Held, 0, depState.ReleasedIFR[i])
 		depState.ReleasedIFR = slices.Delete(depState.ReleasedIFR, i, i+1)
-	} else if !slices.ContainsFunc(depState.Held, isAc) {
-		return false
+		return true
 	}
-	ac.Release.Released = false
-	ac.Release.EarliestDeparture = Time{}
-	ac.Release.VoidTime = Time{}
-	return true
+	return slices.ContainsFunc(depState.Held, isAc)
 }

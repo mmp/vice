@@ -6,15 +6,21 @@ package sim
 
 import (
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
+	"reflect"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/brunoga/deep"
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/util"
 )
 
 // makeCorrectionSim builds a sim with two ordinary (unprivileged) TCWs, so
@@ -58,7 +64,7 @@ func TestCorrectionHistoryPerTCW(t *testing.T) {
 	if _, ok := s.Aircraft["UAL123"].Nav.AssignedHeading(); ok {
 		t.Error("wrong recipient retained its heading")
 	}
-	if ac := s.Aircraft["UAL123"]; ac.Nav.Altitude.Assigned != nil || ac.ReportedATIS != "" {
+	if ac := s.Aircraft["UAL123"]; ac.Nav.Altitude.Assigned != nil || ac.Instructions.ReportedATIS != "" {
 		t.Error("wrong recipient retained altitude or ATIS")
 	}
 	assertHeading(t, s, "DAL456", 90)
@@ -143,6 +149,8 @@ func TestCorrectionFrequencyTransfer(t *testing.T) {
 				if _, err := s.RadarServicesTerminated(E2ETCW(), ac.ADSBCallsign, 0); err != nil {
 					t.Fatal(err)
 				}
+			}
+			if transfer != "controller" {
 				// The pilot leaves the frequency a few seconds after the
 				// readback.
 				s.State.SimTime = s.State.SimTime.Add(10 * time.Second)
@@ -237,4 +245,236 @@ func TestCorrectionMissingContext(t *testing.T) {
 	s.ClearSTTCommands(E2ETCW())
 	runCorrectionCommand(t, s, E2ETCW(), "UAL123", "ROLLBACK")
 	assertHeading(t, s, "UAL123", 20)
+}
+
+// rollbackState is the state of an aircraft that undoing a transmission
+// restores: the aircraft less what the pilot said and saw, and its entries
+// in the sim's queues.
+type rollbackState struct {
+	Aircraft Aircraft
+	Queued   aircraftQueues
+	// Held and Released are the callsigns in the runway's queues of
+	// departures waiting for a release and released.
+	Held     []av.ADSBCallsign
+	Released []av.ADSBCallsign
+}
+
+func captureRollbackState(s *Sim, callsign av.ADSBCallsign) rollbackState {
+	ac := deep.MustCopy(*s.Aircraft[callsign])
+	ac.ControlTransmissions = nil
+	ac.LastRadioTransmission, ac.LastInstructionTime, ac.LastInstructionFrequency = Time{}, Time{}, ""
+	ac.LastAddressingForm = AddressingFormFull
+	ac.Sightings = Sightings{}
+	ac.IdentStartTime, ac.IdentEndTime = Time{}, Time{}
+	st := rollbackState{Aircraft: ac, Queued: s.queuedFor(callsign)}
+	if rwy := s.DepartureState[ac.DepartureAirport][ac.DepartureRunway]; rwy != nil {
+		callsign := func(dep DepartureAircraft) av.ADSBCallsign { return dep.ADSBCallsign }
+		st.Held, st.Released = util.MapSlice(rwy.Held, callsign), util.MapSlice(rwy.ReleasedIFR, callsign)
+	}
+	return st
+}
+
+// Rolling back a transmission right after it was given leaves the aircraft
+// and its entries in the sim's queues as they were, for every command that
+// it can take.
+func TestRollbackRestoresState(t *testing.T) {
+	db.InitDB()
+	now := NewSimTime(time.Date(2026, 7, 1, 16, 0, 0, 0, time.UTC))
+
+	arrival := func() (*Sim, av.ADSBCallsign) {
+		vs := NewVisualScenario(t, math.Point2LL{0, 0}, "22L", math.Point2LL{0.1, 0.2}, 220)
+		vs.AC.FlightRules = av.FlightRulesIFR
+		vs.Sim.STARSComputer = makeSTARSComputer("TEST")
+		vs.Sim.STARSComputer.FlightPlans = []*FlightPlan{{ACID: "AAL123", TrackingController: "125.0"}}
+		return vs.Sim, vs.AC.ADSBCallsign
+	}
+	clearedArrival := func() (*Sim, av.ADSBCallsign) {
+		s, cs := arrival()
+		s.Aircraft[cs].Nav.Approach.Cleared = true
+		return s, cs
+	}
+	uncontrolledArrival := func() (*Sim, av.ADSBCallsign) {
+		s := NewTestSim(testLogger())
+		s.STARSComputer = makeSTARSComputer("TEST")
+		ac := MakeTestAircraft("N123AB", "18")
+		ac.ArrivalAirport, ac.FlightRules = "KMMK", av.FlightRulesIFR
+		ac.Nav.Approach.Cleared = true
+		s.Aircraft[ac.ADSBCallsign] = ac
+		return s, ac.ADSBCallsign
+	}
+	heldDeparture := func() (*Sim, av.ADSBCallsign) {
+		s, rwy, _ := departureQueueSim(now)
+		s.DepartureState["KMMK"] = map[av.RunwayID]*RunwayLaunchState{"18": rwy}
+		rwy.Held = []DepartureAircraft{holdUncontrolledDeparture(s, "N123AB", now)}
+		s.processHeldDepartures(rwy, now)
+		return s, "N123AB"
+	}
+	releasedDeparture := func() (*Sim, av.ADSBCallsign) {
+		s, cs := heldDeparture()
+		if r := s.RunControlCommands(E2ETCW(), cs, "REL", 0, 0, "", false); r.Error != nil {
+			t.Fatal(r.Error)
+		}
+		rwy := s.DepartureState["KMMK"]["18"]
+		s.processHeldDepartures(rwy, now.Add(time.Minute))
+		return s, cs
+	}
+	vfrRequest := func() (*Sim, av.ADSBCallsign) {
+		s, cs := arrival()
+		ac := s.Aircraft[cs]
+		ac.FlightRules = av.FlightRulesVFR
+		ac.Instructions.WaitingForGoAhead = true
+		return s, cs
+	}
+
+	// settle has a minute pass, in which pilots make the frequency and
+	// transponder changes they were told to and the sim moves released
+	// departures to the released queue.
+	settle := func(s *Sim) {
+		s.State.SimTime = s.State.SimTime.Add(time.Minute)
+		s.processFutureFrequencyChanges()
+		s.processFutureSquawkChanges()
+		if rwy := s.DepartureState["KMMK"]["18"]; rwy != nil {
+			s.processHeldDepartures(rwy, s.State.SimTime)
+		}
+	}
+
+	for _, tc := range []struct {
+		name     string
+		setup    func() (*Sim, av.ADSBCallsign)
+		commands []string
+		gap      func(*Sim) // what the sim does before the rollback
+	}{
+		{"arrival", arrival, []string{"L020", "D40", "S210", "L200 CI22L", "EI22L", "ATIS/V", "SQ4321", "SQS",
+			"SQA", "RST", "D40 L200 CI22L REPEST"}, nil},
+		{"transponder changed before the rollback", arrival, []string{"SQ4321", "SQS", "SQA"}, settle},
+		{"cleared arrival", clearedArrival, []string{"GOA", "REPEST", "D30", "L040", "TO", "TO/118100"}, nil},
+		{"uncontrolled arrival", uncontrolledArrival, []string{"REPCIFR", "FC", "GOA", "FC REPCIFR"}, nil},
+		{"held departure", heldDeparture, []string{"REL", "REL10", "REL@5/10", "STBY", "STBY5"}, nil},
+		{"departure released before the rollback", heldDeparture, []string{"REL", "REL10"}, settle},
+		{"released departure", releasedDeparture, []string{"REL@5/10"}, nil},
+		{"VFR request", vfrRequest, []string{"GA"}, nil},
+	} {
+		for _, cmd := range tc.commands {
+			s, cs := tc.setup()
+			before := captureRollbackState(s, cs)
+			if r := s.RunAircraftControlCommands(E2ETCW(), cs, cmd, 0, 0, ""); r.Error != nil {
+				t.Errorf("%s: %s: %v", tc.name, cmd, r.Error)
+				continue
+			}
+			changed := !reflect.DeepEqual(before, captureRollbackState(s, cs))
+			if tc.gap != nil {
+				tc.gap(s)
+			}
+			s.RunAircraftControlCommands(E2ETCW(), cs, "ROLLBACK", 0, 0, "")
+			// A departure that gets its earlier release back waits in the
+			// held queue until the sim releases it again, and a pilot sets
+			// the transponder back after the usual delay.
+			settle(s)
+			after := captureRollbackState(s, cs)
+			if !changed {
+				t.Errorf("%s: %s changed nothing that a rollback restores", tc.name, cmd)
+			}
+			if diff := describeRollbackDiff(before, after); diff != "" {
+				t.Errorf("%s: %s: rollback left %s", tc.name, cmd, diff)
+			}
+		}
+	}
+}
+
+// describeRollbackDiff names the parts of a that differ from b.
+func describeRollbackDiff(a, b rollbackState) string {
+	var diffs []string
+	va, vb := reflect.ValueOf(a.Aircraft), reflect.ValueOf(b.Aircraft)
+	for i := range va.NumField() {
+		if f := va.Type().Field(i); f.IsExported() && !reflect.DeepEqual(va.Field(i).Interface(), vb.Field(i).Interface()) {
+			diffs = append(diffs, fmt.Sprintf("%s %+v, was %+v", f.Name, vb.Field(i).Interface(), va.Field(i).Interface()))
+		}
+	}
+	if !reflect.DeepEqual(a.Queued, b.Queued) {
+		diffs = append(diffs, fmt.Sprintf("queued %+v, was %+v", b.Queued, a.Queued))
+	}
+	if !reflect.DeepEqual(a.Held, b.Held) || !reflect.DeepEqual(a.Released, b.Released) {
+		diffs = append(diffs, fmt.Sprintf("held %v released %v, was %v %v", b.Held, b.Released, a.Held, a.Released))
+	}
+	return strings.Join(diffs, "; ")
+}
+
+// Retracting a transponder change leaves the pilot with the change they were
+// told to make before it, whether or not they made either change already.
+func TestRollbackKeepsEarlierSquawkChange(t *testing.T) {
+	for _, bothMade := range []bool{false, true} {
+		s := makeCorrectionSim()
+		ac := s.Aircraft["UAL123"]
+		runCorrectionCommand(t, s, E2ETCW(), "UAL123", "SQ1111")
+		runCorrectionCommand(t, s, E2ETCW(), "UAL123", "SQ2222")
+		s.FutureSquawkChanges[0].Time = s.State.SimTime
+		if bothMade {
+			s.FutureSquawkChanges[1].Time = s.State.SimTime
+		}
+		s.State.SimTime = s.State.SimTime.Add(time.Second)
+		s.processFutureSquawkChanges()
+
+		runCorrectionCommand(t, s, E2ETCW(), "UAL123", "ROLLBACK")
+		s.State.SimTime = s.State.SimTime.Add(time.Minute)
+		s.processFutureSquawkChanges()
+		if ac.Squawk != 0o1111 {
+			t.Errorf("both changes made %v: squawk %s after the rollback; want 1111", bothMade, ac.Squawk)
+		}
+	}
+}
+
+// Retracting the approval of a pilot's switch to the advisory frequency
+// keeps them on the frequency after they report the cancellation of IFR,
+// which stands.
+func TestRollbackKeepsPilotAfterIFRCancellation(t *testing.T) {
+	db.InitDB()
+	s := NewTestSim(testLogger())
+	s.STARSComputer = makeSTARSComputer("TEST")
+	ac := MakeTestAircraft("N123AB", "18")
+	ac.ArrivalAirport, ac.FlightRules = "KMMK", av.FlightRulesIFR
+	ac.Nav.Approach.Cleared = true
+	s.Aircraft[ac.ADSBCallsign] = ac
+	pc := PendingContact{ADSBCallsign: "N123AB", TCP: "125.0", ReadyTime: s.State.SimTime,
+		Type: PendingTransmissionCancelIFR}
+	s.addPendingContact(pc)
+	pc = s.PendingContacts["125.0"][0]
+
+	runCorrectionCommand(t, s, E2ETCW(), "N123AB", "FC")
+	pt, err := s.renderContact(pc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.deliverContact(pc, *pt)
+	if s.pendingFrequencyExit("N123AB") == nil {
+		t.Fatal("the pilot doesn't leave the frequency after canceling")
+	}
+
+	runCorrectionCommand(t, s, E2ETCW(), "N123AB", "ROLLBACK")
+	if s.pendingFrequencyExit("N123AB") != nil || ac.Instructions.SentToAirportFrequency {
+		t.Error("the pilot still leaves the frequency after the rollback")
+	}
+	if ac.FlightRules != av.FlightRulesVFR {
+		t.Error("the rollback undid the cancellation of IFR")
+	}
+}
+
+// A tower switch supersedes a frequency change the pilot was told to make at
+// a fix, and retracting the switch restores the one at the fix.
+func TestContactTowerSupersedesContactAtFix(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.Nav.Approach.Cleared = true
+	runCorrectionCommand(t, s, E2ETCW(), callsign, "ACAMRN/FC")
+	if ac.Instructions.ConditionalContact == nil {
+		t.Fatal("no frequency change pending at CAMRN")
+	}
+	runCorrectionCommand(t, s, E2ETCW(), callsign, "TO")
+	if ac.Instructions.ConditionalContact != nil {
+		t.Errorf("frequency change at CAMRN %+v still pending after TO", ac.Instructions.ConditionalContact)
+	}
+	runCorrectionCommand(t, s, E2ETCW(), callsign, "ROLLBACK")
+	if ac.Instructions.ConditionalContact == nil || slices.ContainsFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool { return fc.ADSBCallsign == callsign }) {
+		t.Errorf("after the rollback: pending at CAMRN %+v, switching %v; want only the change at CAMRN",
+			ac.Instructions.ConditionalContact, s.FutureFrequencyChanges)
+	}
 }

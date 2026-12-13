@@ -71,18 +71,18 @@ func TestAdvisoryAtFixEndsWithClearance(t *testing.T) {
 	if res := s.RunControlCommands(E2ETCW(), callsign, "AROSLY/FC", 0, 0, "", false); res.Error != nil {
 		t.Fatal(res.Error)
 	}
-	if fc := ac.ConditionalContact; fc == nil || !fc.AirportFrequency {
+	if fc := ac.Instructions.ConditionalContact; fc == nil || !fc.AirportFrequency {
 		t.Fatalf("contact at ROSLY %+v; want one to the airport's frequency", fc)
 	}
 	s.RunControlCommands(E2ETCW(), callsign, "CAC", 0, 0, "", false)
 	ac.dropVoidAirportContact()
-	if ac.ConditionalContact != nil {
+	if ac.Instructions.ConditionalContact != nil {
 		t.Error("the change to advisory at ROSLY outlived the approach clearance")
 	}
 
-	ac.ConditionalContact = &ConditionalContact{Fix: "ROSLY", Command: "FC", TCW: E2ETCW()}
+	ac.Instructions.ConditionalContact = &ConditionalContact{Fix: "ROSLY", Command: "FC", TCW: E2ETCW()}
 	ac.dropVoidAirportContact()
-	if ac.ConditionalContact == nil {
+	if ac.Instructions.ConditionalContact == nil {
 		t.Error("a frequency change to the next controller ended with the approach clearance")
 	}
 }
@@ -97,13 +97,13 @@ func TestTowerContactAtFixEndsWithClearance(t *testing.T) {
 		t.Fatal(res.Error)
 	}
 	ac.dropVoidAirportContact()
-	if ac.ConditionalContact == nil {
+	if ac.Instructions.ConditionalContact == nil {
 		t.Fatal("tower contact at ROSLY dropped while cleared")
 	}
 	s.RunControlCommands(E2ETCW(), callsign, "CAC", 0, 0, "", false)
 	ac.dropVoidAirportContact()
-	if ac.ConditionalContact != nil {
-		t.Errorf("tower contact at %s outlived the approach clearance", ac.ConditionalContact.Fix)
+	if ac.Instructions.ConditionalContact != nil {
+		t.Errorf("tower contact at %s outlived the approach clearance", ac.Instructions.ConditionalContact.Fix)
 	}
 }
 
@@ -167,12 +167,16 @@ func TestContactAtFix(t *testing.T) {
 	frequency := ac.ControllerFrequency
 
 	s.contactAtPassedFix(ac, "CAMRN")
-	if ac.SentToAirportFrequency || ac.ControllerFrequency != frequency {
+	if ac.Instructions.SentToAirportFrequency || ac.ControllerFrequency != frequency {
 		t.Fatal("changed frequency at CAMRN")
 	}
 	s.contactAtPassedFix(ac, "ROSLY")
-	if !ac.SentToAirportFrequency || ac.ControllerFrequency != "_TOWER" || ac.ConditionalContact != nil {
-		t.Errorf("at ROSLY: contacted tower %v, frequency %s, pending %+v", ac.SentToAirportFrequency, ac.ControllerFrequency, ac.ConditionalContact)
+	toTower := slices.ContainsFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
+		return fc.ADSBCallsign == callsign && fc.TCP == towerFrequency
+	})
+	if !ac.Instructions.SentToAirportFrequency || !toTower || ac.Instructions.ConditionalContact != nil {
+		t.Errorf("at ROSLY: contacted tower %v, switching to tower %v, pending %+v",
+			ac.Instructions.SentToAirportFrequency, toTower, ac.Instructions.ConditionalContact)
 	}
 }
 
@@ -194,11 +198,11 @@ func TestContactAtPassedFix(t *testing.T) {
 			t.Errorf("%s: got %T %+v, %v, want unable", command, intent, intent, err)
 		}
 	}
-	if ac.ConditionalContact != nil {
-		t.Errorf("pending frequency change %+v at a passed fix", ac.ConditionalContact)
+	if ac.Instructions.ConditionalContact != nil {
+		t.Errorf("pending frequency change %+v at a passed fix", ac.Instructions.ConditionalContact)
 	}
-	if _, err := s.runOneControlCommand(E2ETCW(), callsign, "AWAVEY/TO", 0); err != nil || ac.ConditionalContact == nil {
-		t.Errorf("WAVEY, still ahead: err %v, pending %+v", err, ac.ConditionalContact)
+	if _, err := s.runOneControlCommand(E2ETCW(), callsign, "AWAVEY/TO", 0); err != nil || ac.Instructions.ConditionalContact == nil {
+		t.Errorf("WAVEY, still ahead: err %v, pending %+v", err, ac.Instructions.ConditionalContact)
 	}
 }
 
@@ -226,7 +230,7 @@ func TestAtAltitudeSpeedAndContact(t *testing.T) {
 	if a := ac.Nav.Speed.AtAltitude; a == nil || a.Trigger.Altitude != 5000 || a.Speed.Restriction == nil {
 		t.Errorf("speed for 5,000 is %+v; readback %q", a, res.ReadbackSpokenText)
 	}
-	c := ac.ConditionalContact
+	c := ac.Instructions.ConditionalContact
 	if c == nil || c.Altitude == nil || c.Altitude.Altitude != 4000 || c.Altitude.Leaving || c.Command != "FC" {
 		t.Fatalf("contact on reaching 4,000 is %+v; readback %q", c, res.ReadbackSpokenText)
 	}
@@ -234,7 +238,7 @@ func TestAtAltitudeSpeedAndContact(t *testing.T) {
 	// The contact is made on reaching 4,000.
 	ac.Nav.FlightState.Altitude = 4500
 	s.contactAtAltitude(ac)
-	if ac.ConditionalContact == nil {
+	if ac.Instructions.ConditionalContact == nil {
 		t.Fatalf("contact on reaching 4,000 made at 4,500")
 	}
 	ac.Nav.FlightState.Altitude = 4000
@@ -242,7 +246,7 @@ func TestAtAltitudeSpeedAndContact(t *testing.T) {
 	changes := slices.ContainsFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
 		return fc.ADSBCallsign == callsign
 	})
-	if ac.ConditionalContact != nil || !changes {
+	if ac.Instructions.ConditionalContact != nil || !changes {
 		t.Errorf("contact on reaching 4,000 not made at 4,000")
 	}
 
@@ -252,7 +256,7 @@ func TestAtAltitudeSpeedAndContact(t *testing.T) {
 	s.RunControlCommands(E2ETCW(), callsign, "D30 RC40/FC", 0, 0, "", false)
 	s.RunControlCommands(E2ETCW(), callsign, "A45", 0, 0, "", false)
 	s.contactAtAltitude(ac)
-	if ac.ConditionalContact != nil {
+	if ac.Instructions.ConditionalContact != nil {
 		t.Errorf("contact on reaching 4,000 outlived the altitude 4,500")
 	}
 }

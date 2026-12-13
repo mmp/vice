@@ -138,7 +138,7 @@ func TestReportEstablished(t *testing.T) {
 
 	ac.Nav.Approach.Cleared = true
 	s.RunControlCommands(E2ETCW(), callsign, "REPEST", 0, 0, "", false)
-	if !ac.ReportEstablished {
+	if !ac.Instructions.ReportEstablished {
 		t.Fatal("not waiting to report established")
 	}
 	s.checkReportEstablished(ac)
@@ -153,7 +153,7 @@ func TestReportEstablished(t *testing.T) {
 	if pt == nil || !strings.Contains(strings.ToLower(pt.Written), "established") {
 		t.Fatalf("next call %+v, want the report of being established", pt)
 	}
-	if ac.ReportEstablished {
+	if ac.Instructions.ReportEstablished {
 		t.Error("still waiting to report established after the report")
 	}
 }
