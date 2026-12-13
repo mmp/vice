@@ -300,31 +300,6 @@ func (s *Sim) clearDepartureQueues() {
 	}
 }
 
-func (s *Sim) ReleaseDeparture(tcw TCW, callsign av.ADSBCallsign) error {
-	s.lastControlCommandTime = time.Now()
-
-	ac, ok := s.Aircraft[callsign]
-	if !ok {
-		return av.ErrNoAircraftForCallsign
-	}
-	fp := s.STARSComputer.lookupFlightPlanByACID(ACID(callsign))
-	if fp == nil {
-		return ErrNoMatchingFlightPlan
-	}
-	if !s.State.TCWControlsPosition(tcw, fp.InboundHandoffController) {
-		return ErrInvalidDepartureController
-	}
-
-	if err := s.STARSComputer.ReleaseDeparture(callsign); err == nil {
-		ac.Released = true
-		ac.ReleaseTime = s.State.SimTime
-		s.publish()
-		return nil
-	} else {
-		return err
-	}
-}
-
 func (s *Sim) ShouldTriggerPilotMixUp(callsign av.ADSBCallsign) bool {
 	// If pilot errors are disabled (interval == 0), never trigger mix-ups
 	if s.PilotErrorInterval == 0 {
