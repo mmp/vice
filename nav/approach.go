@@ -227,12 +227,7 @@ func (nav *Nav) AddRunwayTransition(waypoints av.WaypointArray) {
 	if len(waypoints) == 0 {
 		return
 	}
-	if len(nav.Waypoints) == 0 {
-		// Nothing left on our route; this shouldn't ever happen but
-		// just in case patch the runway waypoints in there and hope it
-		// works out.
-		nav.Waypoints = append(waypoints[1:].Clone(), nav.FlightState.ArrivalAirport)
-	} else if !nav.joinRunwayTransition(waypoints) && !nav.hasDeferredRoute() {
+	if !nav.joinRunwayTransition(waypoints) && !nav.hasDeferredRoute() {
 		// Most likely they were told to expect one runway, then
 		// given a different one, but after they passed the common
 		// set of waypoints on the arrival.  We'll replace the
