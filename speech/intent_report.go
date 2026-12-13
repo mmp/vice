@@ -224,6 +224,7 @@ const (
 	SayAgainSquawk
 	SayAgainFix
 	SayAgainAirway
+	SayAgainTime
 )
 
 // SayAgainIntent represents a pilot requesting the controller repeat part of a clearance.
@@ -254,6 +255,8 @@ func (s SayAgainIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 			"say again the fix, we don't have that one on our route|that fix isn't on our route, say again]")
 	case SayAgainAirway:
 		rt.Add("[say again on that airway|what airway was that again|sorry, you got blocked on the airway|missed the airway, say again]")
+	case SayAgainTime:
+		rt.Add("[say again on that time|what was that time again|sorry, you got blocked on the time|missed the time, say again]")
 	}
 }
 
@@ -338,18 +341,41 @@ func (i ReportingPointIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 }
 
 // ReleaseIntent is a pilot's readback of a departure release (7110.65
-// 4-3-4) and its void time, as a time or a number of minutes.
+// 4-3-4): its release time and its void time, each as a time of day or a
+// number of minutes, if given.
 type ReleaseIntent struct {
+	AtTime      time.Time // zero if the release time was given in minutes or not at all
+	AtMinutes   int
 	VoidTime    time.Time // zero if the void time was given in minutes or not at all
 	VoidMinutes int
 }
 
 func (rl ReleaseIntent) Render(rt *RadioTransmission, r *rand.Rand) {
-	rt.Add("[released for departure|released]")
+	switch {
+	case !rl.AtTime.IsZero():
+		rt.Add("[released for departure|released] at {zulu}", rl.AtTime)
+	case rl.AtMinutes > 0:
+		rt.Add("[released for departure|released] in {num} minutes", rl.AtMinutes)
+	default:
+		rt.Add("[released for departure|released]")
+	}
 	if !rl.VoidTime.IsZero() {
 		rt.Add("[void if not off by|void time|void at] {zulu}", rl.VoidTime)
 	} else if rl.VoidMinutes > 0 {
 		rt.Add("[void if not off in|void in] {num} minutes", rl.VoidMinutes)
+	}
+}
+
+// HoldForReleaseIntent is a pilot's readback of a hold for release (7110.65
+// 4-3-4b), with the expected departure delay in minutes, if given.
+type HoldForReleaseIntent struct {
+	Minutes int
+}
+
+func (h HoldForReleaseIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	rt.Add("[hold for release|holding for release]")
+	if h.Minutes > 0 {
+		rt.Add("[expect {num} minutes|{num} minute delay]", h.Minutes)
 	}
 }
 
