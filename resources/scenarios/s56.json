@@ -1,5 +1,6 @@
 {
   "tracon": "S56",
+  "name": "S56",
   "airports": {
     "KSLC": {
       "approaches": {
@@ -42,41 +43,145 @@
         }
       },
       "departure_routes": {
-        "34L": {
-          "TWF": {
-            "assigned_altitude": 9000,
-            "sid": "CGULL1",
-            "description": "CGULL1",
-            "initial_heading": 310
-          },
-          "MLF,WINEN,KROST": {
-            "assigned_altitude": 9000,
-            "sid": "ARCHZ1",
-            "description": "ARCHZ1",
-            "initial_heading": 260
-          },
-          "BAM,MVA,DEZRT": {
-            "assigned_altitude": 9000,
-            "sid": "DEZRT2",
-            "description": "DEZRT2",
-            "initial_heading": 280
-          }
-        },
         "34R": {
-          "HOLTR,OCS,PERTY,EKR,KIERA": {
-            "assigned_altitude": 9000,
-            "sid": "RUGGD3",
-            "description": "RUGGD3",
-            "initial_heading": 340
-          }
+          "PERTY,OCS,HOLTR,KIERA,EKR": [
+            {
+              "aircraft": "jet",
+              "cleared_altitude": 9000,
+              "sid": "RUGGD3",
+              "initial_heading": 340,
+              "description": "RUGGD3"
+            },
+            {
+              "cleared_altitude": 9000,
+              "sid": "SLC4",
+              "initial_heading": 340,
+              "description": "SLC4 (non-RNAV)"
+            }
+          ],
+          "TWF,DRYAD": [
+            {
+              "aircraft": "jet",
+              "cleared_altitude": 9000,
+              "sid": "CGULL1",
+              "initial_heading": 310,
+              "description": "CGULL1"
+            },
+            {
+              "cleared_altitude": 9000,
+              "sid": "SLC4",
+              "initial_heading": 310,
+              "description": "SLC4 (non-RNAV)"
+            }
+          ],
+          "BAM,MVA,PECOP": [
+            {
+              "aircraft": "jet",
+              "cleared_altitude": 9000,
+              "sid": "DEZRT2",
+              "initial_heading": 280,
+              "description": "DEZRT2"
+            },
+            {
+              "cleared_altitude": 9000,
+              "sid": "SEVYR3",
+              "initial_heading": 260,
+              "description": "SEVYR3 (non-RNAV)"
+            }
+          ],
+          "MLF,WINEN,KROST,EHK,BCE,KIMMR,EYELO": [
+            {
+              "aircraft": "jet",
+              "cleared_altitude": 9000,
+              "sid": "ARCHZ1",
+              "initial_heading": 260,
+              "description": "ARCHZ1"
+            },
+            {
+              "cleared_altitude": 9000,
+              "sid": "SEVYR3",
+              "initial_heading": 260,
+              "description": "SEVYR3 (non-RNAV)"
+            }
+          ]
+        },
+        "16L": {
+          "PERTY,OCS,HOLTR,KIERA,EKR": [
+            {
+              "aircraft": "jet",
+              "cleared_altitude": 9000,
+              "sid": "RUGGD3",
+              "description": "RUGGD3"
+            },
+            {
+              "cleared_altitude": 9000,
+              "sid": "SLC4",
+              "initial_heading": 160,
+              "description": "SLC4 (non-RNAV)"
+            }
+          ],
+          "TWF,DRYAD": [
+            {
+              "aircraft": "jet",
+              "cleared_altitude": 9000,
+              "sid": "CGULL1",
+              "description": "CGULL1"
+            },
+            {
+              "cleared_altitude": 9000,
+              "sid": "SLC4",
+              "initial_heading": 160,
+              "description": "SLC4 (non-RNAV)"
+            }
+          ],
+          "BAM,MVA,PECOP": [
+            {
+              "aircraft": "jet",
+              "cleared_altitude": 9000,
+              "sid": "DEZRT2",
+              "description": "DEZRT2"
+            },
+            {
+              "cleared_altitude": 9000,
+              "sid": "FFU9",
+              "initial_heading": 160,
+              "description": "FFU9 (non-RNAV)"
+            }
+          ],
+          "MLF,WINEN,KROST,EHK,BCE,KIMMR,EYELO": [
+            {
+              "aircraft": "jet",
+              "cleared_altitude": 9000,
+              "sid": "ZIONZ1",
+              "description": "ZIONZ1"
+            },
+            {
+              "cleared_altitude": 9000,
+              "sid": "FFU9",
+              "initial_heading": 160,
+              "description": "FFU9 (non-RNAV)"
+            }
+          ]
         }
       },
       "departures": [
         {
           "airlines": [
             {
-              "icao": "UAL",
+              "icao": "DAL",
               "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "UAL"
+            },
+            {
+              "icao": "SWA"
+            },
+            {
+              "icao": "FFT"
             }
           ],
           "destination": "KDEN",
@@ -94,53 +199,64 @@
               "icao": "SKW"
             },
             {
-              "icao": "UAL",
-              "fleet": "default"
+              "icao": "AAL"
+            },
+            {
+              "icao": "SWA"
             }
           ],
-          "destination": "KORD",
-          "exit": "OCS",
-          "waypoints": "OCS KURSE Q122 VIGGR MYRRS FYTTE7",
-          "scratchpad": "RSP"
+          "destination": "KPHX",
+          "exit": "BCE",
+          "waypoints": "BCE CORKR TENTS BRUSR1"
         },
         {
           "airlines": [
             {
               "icao": "DAL",
               "fleet": "short"
-            }
-          ],
-          "destination": "KATL",
-          "exit": "OCS",
-          "waypoints": "OCS KURSE Q122 VIGGR JACCC JACCC1",
-          "scratchpad": "RSP"
-        },
-        {
-          "airlines": [
+            },
             {
-              "icao": "DAL",
-              "fleet": "short"
+              "icao": "SKW"
+            },
+            {
+              "icao": "SWA"
             }
           ],
           "destination": "KLAS",
-          "exit": "MLF",
-          "waypoints": "MLF STEWW CHOWW4"
+          "exit": "EHK",
+          "waypoints": "EHK STEWW CHOWW4"
         },
         {
           "airlines": [
             {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
               "icao": "SKW"
+            },
+            {
+              "icao": "AAL"
+            },
+            {
+              "icao": "UAL"
             }
           ],
-          "destination": "KPSC",
-          "exit": "TWF",
-          "waypoints": "TWF J15 BOI",
-          "scratchpad": "COR"
+          "destination": "KLAX",
+          "exit": "EHK",
+          "waypoints": "EHK LAKRR Q73 HAKMN ANJLL4"
         },
         {
           "airlines": [
             {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
               "icao": "SKW"
+            },
+            {
+              "icao": "ASA"
             }
           ],
           "destination": "KSEA",
@@ -153,11 +269,123 @@
             {
               "icao": "DAL",
               "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "SWA"
             }
           ],
-          "destination": "KGEG",
+          "destination": "KSAN",
+          "exit": "EHK",
+          "waypoints": "EHK LAKRR Q73 LVELL LUCKI1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "AAL"
+            }
+          ],
+          "destination": "KDFW",
+          "exit": "KIMMR",
+          "waypoints": "KIMMR PNH MDANO VKTRY2"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "UAL"
+            },
+            {
+              "icao": "AAL"
+            }
+          ],
+          "destination": "KORD",
+          "exit": "OCS",
+          "waypoints": "OCS J94 ONL FOD MYRRS FYTTE7",
+          "scratchpad": "RSP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "UAL"
+            }
+          ],
+          "destination": "KSFO",
+          "exit": "BAM",
+          "waypoints": "BAM FMG LEGGS BDEGA4"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSGU",
+          "exit": "EHK",
+          "waypoints": "EHK PIETZ"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "AAL"
+            },
+            {
+              "icao": "SWA"
+            }
+          ],
+          "destination": "KPHX",
+          "exit": "MLF",
+          "waypoints": "MLF BCE CORKR TENTS BRUSR1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "ASA"
+            }
+          ],
+          "destination": "KPDX",
           "exit": "TWF",
-          "waypoints": "TWF J12 DNJ GEG",
+          "waypoints": "TWF ALKAL IMB JOTBA HHOOD6",
           "scratchpad": "COR"
         },
         {
@@ -165,6 +393,23 @@
             {
               "icao": "DAL",
               "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSNA",
+          "exit": "EHK",
+          "waypoints": "EHK BLD Q114 NATEE DSNEE6"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
             }
           ],
           "destination": "KBOI",
@@ -176,29 +421,1444 @@
           "airlines": [
             {
               "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSMF",
+          "exit": "BAM",
+          "waypoints": "BAM J32 LLC ANAHO SLMMR5"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "JBU"
+            }
+          ],
+          "destination": "KJFK",
+          "exit": "OCS",
+          "waypoints": "OCS KATES DBQ KG75M DAFLU J70 JHW Q476 STENT Q476 MAGIO Q476 WLKES PUCKY1",
+          "scratchpad": "RSP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "AAL"
+            },
+            {
+              "icao": "UAL"
+            }
+          ],
+          "destination": "KLAX",
+          "exit": "WINEN",
+          "waypoints": "WINEN LAKRR Q73 HAKMN ANJLL4"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "SWA"
+            }
+          ],
+          "destination": "KLAS",
+          "exit": "MLF",
+          "waypoints": "MLF STEWW CHOWW4"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "AAL"
+            }
+          ],
+          "destination": "KDFW",
+          "exit": "KIERA",
+          "waypoints": "KIERA HBU PNH MDANO VKTRY2"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KGEG",
+          "exit": "TWF",
+          "waypoints": "TWF J12 DNJ",
+          "scratchpad": "COR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KRNO",
+          "exit": "BAM",
+          "waypoints": "BAM MYBAD WINRZ1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "SWA"
+            }
+          ],
+          "destination": "KOAK",
+          "exit": "MVA",
+          "waypoints": "MVA RPARK OAKES3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KONT",
+          "exit": "EHK",
+          "waypoints": "EHK BLD Q114 NATEE JCKIE2"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "SWA"
+            }
+          ],
+          "destination": "KSJC",
+          "exit": "MVA",
+          "waypoints": "MVA GYLET STUBL RAZRR5"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KMSP",
+          "exit": "OCS",
+          "waypoints": "OCS KD75U KP81A OTIVE SSWAN TORGY4",
+          "scratchpad": "RSP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "SWA"
+            }
+          ],
+          "destination": "KSAN",
+          "exit": "WINEN",
+          "waypoints": "WINEN LAKRR Q73 LVELL LUCKI1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KATL",
+          "exit": "PERTY",
+          "waypoints": "PERTY CHE GLD HYS KK51C WEITT KK42G MEMFS HUTCC KNSAW RUSSA GLAVN2",
+          "scratchpad": "RHE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KBUR",
+          "exit": "EHK",
+          "waypoints": "EHK EEVUN Q73 GUNTR Q96 PURSE JANNY5"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KLGB",
+          "exit": "EHK",
+          "waypoints": "EHK BLD Q114 NATEE DSNEE6"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KFAT",
+          "exit": "MVA",
+          "waypoints": "MVA FRA NTELL"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSUN",
+          "exit": "DRYAD",
+          "waypoints": "DRYAD OREYE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KDTW",
+          "exit": "OCS",
+          "waypoints": "OCS KATES FOD OHHMY KG78K DUTYS J16 BAE PORZL RKCTY2",
+          "scratchpad": "RSP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KGPI",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR DBS MSO FCA"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KBIL",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR JEKUG YLSTN3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KIDA",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KJAC",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR ELLKK MOSSS"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "JBU"
+            }
+          ],
+          "destination": "KBOS",
+          "exit": "OCS",
+          "waypoints": "OCS CKW BFF KP69E KG75M PMM DKK PONCT JFUND2",
+          "scratchpad": "RSP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KBZN",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR SABAT LOSST1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "UAL"
+            }
+          ],
+          "destination": "KEWR",
+          "exit": "OCS",
+          "waypoints": "OCS CKW MBW BFF OBH KP66G BURKK PIA BVT JOEBU DORET J584 SLT FQM3",
+          "scratchpad": "RSP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KMSO",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR JIROS NEGOE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KGTF",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KPSP",
+          "exit": "EHK",
+          "waypoints": "EHK LAKRR Q73 HAKMN ZELMA RDBUL1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSBA",
+          "exit": "MVA",
+          "waypoints": "MVA NIKOL REBRG GVO"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KTUS",
+          "exit": "BCE",
+          "waypoints": "BCE CORKR PXR DINGO6"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KATL",
+          "exit": "EKR",
+          "waypoints": "EKR GCK RZC ECIGE MEMFS HUTCC KNSAW RUSSA GLAVN2"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KMCI",
+          "exit": "PERTY",
+          "waypoints": "PERTY CHE GLL MCK DPEAK JSONN4",
+          "scratchpad": "RHE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSAT",
+          "exit": "KIMMR",
+          "waypoints": "KIMMR FTI BGS SJT TRVLL DNKIN2"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KABQ",
+          "exit": "EYELO",
+          "waypoints": "EYELO ROSEI LOWBO3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KEUG",
+          "exit": "TWF",
+          "waypoints": "TWF J15 BOI DSD",
+          "scratchpad": "COR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "FDX"
+            }
+          ],
+          "destination": "KMEM",
+          "exit": "EKR",
+          "waypoints": "EKR GCK RZC BRBBQ3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KPSC",
+          "exit": "TWF",
+          "waypoints": "TWF J15 BOI",
+          "scratchpad": "COR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSNA",
+          "exit": "WINEN",
+          "waypoints": "WINEN Q73 ZAINY Q114 NATEE DSNEE6"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KAUS",
+          "exit": "KIMMR",
+          "waypoints": "KIMMR TXO SLIDE UCOKA DILLO LAIKS4"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "UAL"
+            }
+          ],
+          "destination": "KIAH",
+          "exit": "KIERA",
+          "waypoints": "KIERA HBU PNH MQP GUSHR3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "UAL"
+            }
+          ],
+          "destination": "KIAH",
+          "exit": "KIMMR",
+          "waypoints": "KIMMR PNH MQP GUSHR3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KIND",
+          "exit": "EKR",
+          "waypoints": "EKR J116 FQF J80 MCI USIRE KOLTS2"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KMCO",
+          "exit": "PERTY",
+          "waypoints": "PERTY CHE KK51A RZC STNGA MGMRY DEEDA GRNCH5",
+          "scratchpad": "RHE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
               "fleet": "long"
             }
           ],
           "destination": "PHNL",
-          "exit": "DEZRT",
-          "waypoints": "DEZRT BAM FMG PYE BEBOP R464 BITTA MAGGI3",
-          "scratchpad": "DUR"
+          "exit": "BAM",
+          "waypoints": "BAM FMG PYE BEBOP R464 BITTA MAGGI3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "long"
+            }
+          ],
+          "destination": "CYYC",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR TOVUM EBGAL7"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSDF",
+          "exit": "PERTY",
+          "waypoints": "PERTY CHE KD63U KD57A SLN BUM IMOUT MBELL5",
+          "scratchpad": "RHE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KMFR",
+          "exit": "PECOP",
+          "waypoints": "PECOP LOKEY SAMIE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "long"
+            }
+          ],
+          "destination": "CYVR",
+          "exit": "TWF",
+          "waypoints": "TWF BROPH PDT SEA PAE GRIZZ1",
+          "scratchpad": "COR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KOKC",
+          "exit": "KIERA",
+          "waypoints": "KIERA DIRDY KA39Y ROLLS CAMET3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KPHL",
+          "exit": "OCS",
+          "waypoints": "OCS KD69W CHUWY YANKI TODDO JOT JST BOJID4",
+          "scratchpad": "RSP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KRDM",
+          "exit": "TWF",
+          "waypoints": "TWF J15 BOI DSD",
+          "scratchpad": "COR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSGU",
+          "exit": "MLF",
+          "waypoints": "MLF EHK PIETZ"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KXNA",
+          "exit": "EKR",
+          "waypoints": "EKR BRK GCK BVO RZC"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KCOS",
+          "exit": "KIMMR",
+          "waypoints": "KIMMR HBU DBRY5"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KHLN",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR HIA V21 NNORA"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSTL",
+          "exit": "PERTY",
+          "waypoints": "PERTY CHE GLL MCK TOP ANX KAYLA3",
+          "scratchpad": "RHE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KBUR",
+          "exit": "WINEN",
+          "waypoints": "WINEN EEVUN Q73 GUNTR Q96 PURSE JANNY5"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "SWA"
+            }
+          ],
+          "destination": "KMDW",
+          "exit": "PERTY",
+          "waypoints": "PERTY CHE GLL HCT KP63C JALAP ENDEE8",
+          "scratchpad": "RHE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KPIH",
+          "exit": "HOLTR",
+          "waypoints": "HOLTR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KTWF",
+          "exit": "DRYAD",
+          "waypoints": "DRYAD"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KBNA",
+          "exit": "EKR",
+          "waypoints": "EKR HGO GCK ARG LOPPY CHSNE3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KEKO",
+          "exit": "PECOP",
+          "waypoints": "PECOP BQU"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KLGB",
+          "exit": "WINEN",
+          "waypoints": "WINEN BLD Q114 NATEE DSNEE6"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "UAL"
+            }
+          ],
+          "destination": "KSFO",
+          "exit": "KROST",
+          "waypoints": "KROST OAL INYOE DYAMD5"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KDAL",
+          "exit": "KIMMR",
+          "waypoints": "KIMMR PNH STNLI JFRYE5"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KIAD",
+          "exit": "OCS",
+          "waypoints": "OCS CYS OBH OVR EDENS WHETT J30 APE MGW GIBBZ6",
+          "scratchpad": "RSP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KONT",
+          "exit": "WINEN",
+          "waypoints": "WINEN Q73 ZAINY Q114 NATEE JCKIE2"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            },
+            {
+              "icao": "UAL"
+            },
+            {
+              "icao": "AAL"
+            }
+          ],
+          "destination": "KORD",
+          "exit": "PERTY",
+          "waypoints": "PERTY CYS OBH MYRRS FYTTE7",
+          "scratchpad": "RHE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KATL",
+          "exit": "OCS",
+          "waypoints": "OCS J94 BFF HCT ICT BVO MEMFS HUTCC KNSAW RUSSA GLAVN2",
+          "scratchpad": "RSP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KBNA",
+          "exit": "PERTY",
+          "waypoints": "PERTY CHE GLL MCK KP60C KK54G KK51I NMANN RYYMN4",
+          "scratchpad": "RHE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KBWI",
+          "exit": "PERTY",
+          "waypoints": "PERTY CHE GLL HCT KP63C IRK VHP RINTE APE KEMAN ANTHM5",
+          "scratchpad": "RHE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KOMA",
+          "exit": "EKR",
+          "waypoints": "EKR DVV MCK GRI HOWRY3"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KPSP",
+          "exit": "WINEN",
+          "waypoints": "WINEN LAKRR Q73 HAKMN ZELMA RDBUL1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "DAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "SKW"
+            }
+          ],
+          "destination": "KSDL",
+          "exit": "MLF",
+          "waypoints": "MLF BCE FLG DSERT2"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "AMF"
+            }
+          ],
+          "destination": "KBOI",
+          "exit": "TWF",
+          "waypoints": "TWF BOI",
+          "scratchpad": "COR"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "AMF"
+            }
+          ],
+          "destination": "KCDC",
+          "exit": "MLF",
+          "waypoints": "MLF CDC"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "AMF"
+            }
+          ],
+          "destination": "KGJT",
+          "exit": "EKR",
+          "waypoints": "EKR JNC"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            }
+          ],
+          "destination": "KSGU",
+          "exit": "BCE",
+          "waypoints": "BCE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            }
+          ],
+          "destination": "KWMC",
+          "exit": "BAM",
+          "waypoints": "BAM"
         }
       ],
       "tower_list": 1
+    },
+    "KPVU": {
+      "approaches": {
+        "I13": {
+          "cifp_id": "I13"
+        },
+        "R13": {
+          "cifp_id": "R13"
+        }
+      },
+      "hold_for_release": true,
+      "tower_list": 2,
+      "departure_routes": {
+        "13": {
+          "DAHLI,TCH": {
+            "cleared_altitude": 9000,
+            "sid": "DITTI1",
+            "description": "DITTI1"
+          },
+          "FFU": {
+            "assigned_altitude": 9000,
+            "waypoints": "KPVU-31/h270",
+            "description": "PROVO4 ODP / vectors (non-RNAV)"
+          }
+        },
+        "31": {
+          "DAHLI,TCH": {
+            "cleared_altitude": 9000,
+            "sid": "DITTI1",
+            "description": "DITTI1"
+          },
+          "FFU": {
+            "assigned_altitude": 9000,
+            "waypoints": "KPVU-13/h310",
+            "description": "PROVO4 ODP / vectors (non-RNAV)"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            },
+            {
+              "icao": "LXJ"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ],
+          "destination": "KLAS",
+          "exit": "DAHLI",
+          "waypoints": "DAHLI MLF STEWW CHOWW4"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ],
+          "destination": "KPHX",
+          "exit": "DAHLI",
+          "waypoints": "DAHLI BCE CORKR TENTS BRUSR1"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            }
+          ],
+          "destination": "KSGU",
+          "exit": "DAHLI",
+          "waypoints": "DAHLI PIETZ"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            },
+            {
+              "icao": "LXJ"
+            }
+          ],
+          "destination": "KSNA",
+          "exit": "DAHLI",
+          "waypoints": "DAHLI BERYL J107 BLD NATEE DSNEE6"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ],
+          "destination": "KBOI",
+          "exit": "TCH",
+          "waypoints": "TCH TWF BOI"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAmultipiston"
+            }
+          ],
+          "destination": "KCDC",
+          "exit": "FFU",
+          "waypoints": "FFU MLF CDC"
+        }
+      ],
+      "vfr": {
+        "random_routes": {
+          "rate": 5,
+          "fleet": "GAsinglepiston"
+        }
+      }
+    },
+    "KOGD": {
+      "approaches": {
+        "I3": {
+          "cifp_id": "I3"
+        },
+        "R3": {
+          "cifp_id": "R3"
+        }
+      },
+      "hold_for_release": true,
+      "tower_list": 3,
+      "departure_routes": {
+        "3": {
+          "TWF,MLF,OCS,BVL": {
+            "assigned_altitude": 9000,
+            "waypoints": "KOGD-21/h280",
+            "description": "Vectors hdg 280 (EMONT ODP on request)"
+          }
+        },
+        "21": {
+          "TWF,MLF,OCS,BVL": {
+            "assigned_altitude": 9000,
+            "waypoints": "KOGD-3/h210",
+            "description": "Vectors hdg 210"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ],
+          "destination": "KBOI",
+          "exit": "TWF",
+          "waypoints": "TWF BOI"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "LXJ"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ],
+          "destination": "KLAS",
+          "exit": "MLF",
+          "waypoints": "MLF STEWW CHOWW4"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "EJA"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            }
+          ],
+          "destination": "KDEN",
+          "exit": "OCS",
+          "waypoints": "OCS KAMPR LONGZ4"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAturbine"
+            }
+          ],
+          "destination": "KRNO",
+          "exit": "BVL",
+          "waypoints": "BVL"
+        }
+      ],
+      "vfr": {
+        "random_routes": {
+          "rate": 4,
+          "fleet": "GAsinglepiston"
+        }
+      }
+    },
+    "KSPK": {
+      "vfr": {
+        "random_routes": {
+          "rate": 3,
+          "fleet": "GAsinglepiston"
+        }
+      }
+    },
+    "KBMC": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAsinglepiston"
+        }
+      }
+    },
+    "KTVY": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAsinglepiston"
+        }
+      }
+    },
+    "KHCR": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAsinglepiston"
+        }
+      }
+    },
+    "KLGU": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAsinglepiston"
+        }
+      }
+    },
+    "KEVW": {
+      "vfr": {
+        "random_routes": {
+          "rate": 1,
+          "fleet": "GAsinglepiston"
+        }
+      }
     }
   },
   "inbound_flows": {
-    "CARTR2.N": {
+    "CARTR2": {
       "arrivals": [
         {
-          "waypoints": "LHO/a14000+/ho CARTR SETTT/a14000+ DYANN/a11000+ ANNTY/a11000 SURYP/a11000/h164",
           "star": "CARTR2",
+          "spawn": "LHO",
           "initial_controller": "C07",
-          "initial_altitude": 16000,
-          "initial_speed": 300,
-          "description": "CARTR2",
-          "expect_approach": null,
+          "initial_altitude": 14000,
+          "initial_speed": 280,
+          "description": "CARTR2 (all transitions)",
           "airports": ["KSLC"],
           "airlines": {
             "KSLC": [
@@ -268,20 +1928,545 @@
               }
             ]
           }
+        },
+        {
+          "star": "LHO5",
+          "spawn": "LAVAH",
+          "initial_controller": "C07",
+          "initial_altitude": 15000,
+          "initial_speed": 210,
+          "description": "LHO5 DBS/JAC transitions (non-RNAV/turboprops)",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "AMF",
+                "airport": "KRKS"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KJAC"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KCPR"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SKEES7": {
+      "arrivals": [
+        {
+          "star": "SKEES7",
+          "spawn": "BLIDA",
+          "initial_controller": "C14",
+          "initial_altitude": 13000,
+          "initial_speed": 280,
+          "description": "SKEES7 BYI transition",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "DAL",
+                "airport": "KSEA"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KPDX"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KGPI"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KBIL"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KMSO"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "CYVR"
+              }
+            ]
+          }
+        },
+        {
+          "star": "SKEES7",
+          "spawn": "SLOAP",
+          "initial_controller": "C14",
+          "initial_altitude": 14000,
+          "initial_speed": 280,
+          "description": "SKEES7 PIH transition",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KTWF"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KPIH"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KHLN"
+              },
+              {
+                "icao": "ASA",
+                "airport": "KSEA"
+              },
+              {
+                "icao": "ASA",
+                "airport": "KPDX"
+              }
+            ]
+          }
+        },
+        {
+          "star": "BEARR5",
+          "spawn": "MLD",
+          "initial_controller": "C14",
+          "initial_altitude": 15000,
+          "initial_speed": 210,
+          "description": "BEARR5 PIH transition (non-RNAV/turboprops)",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "AMF",
+                "airport": "KBOI"
+              },
+              {
+                "icao": "AMF",
+                "airport": "KPIH"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KIDA"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KJAC"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "YUTES3": {
+      "arrivals": [
+        {
+          "star": "YUTES3",
+          "spawn": "KNOLE",
+          "initial_controller": "C40",
+          "initial_altitude": 17000,
+          "initial_speed": 250,
+          "description": "YUTES3 (FLECC/BVL)",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "DAL",
+                "airport": "KSFO"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KSMF"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KBIL"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KOAK"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KSJC"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KOAK"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KSFO"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KSFO"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KSJC"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KOAK"
+              },
+              {
+                "icao": "FDX",
+                "fleet": "long",
+                "airport": "KOAK"
+              },
+              {
+                "icao": "ASA",
+                "airport": "KSEA"
+              },
+              {
+                "icao": "ASA",
+                "airport": "KPDX"
+              },
+              {
+                "icao": "VXP",
+                "airport": "KSTS"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KSFO"
+              }
+            ]
+          }
+        },
+        {
+          "star": "BVL2",
+          "spawn": "KNOLE",
+          "initial_controller": "C40",
+          "initial_altitude": 16000,
+          "initial_speed": 210,
+          "description": "BVL2 non-RNAV/turboprops",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "AMF",
+                "airport": "KEKO"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KWMC"
+              }
+            ]
+          }
         }
       ]
     },
     "JAZZZ1": {
       "arrivals": [
         {
-          "spawn": "SPANE",
-          "waypoint_actions": { "SPANE": "ho" },
           "star": "JAZZZ1",
+          "spawn": "GOSHU",
           "initial_controller": "C32",
+          "initial_altitude": 16000,
+          "initial_speed": 280,
+          "description": "JAZZZ1 HELPR transition",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "DAL",
+                "fleet": "short",
+                "airport": "KATL"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KATL"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KAUS"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KABQ"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KSAT"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KIAH"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KDEN"
+              }
+            ]
+          }
+        },
+        {
+          "star": "JAZZZ1",
+          "spawn": "THISL",
+          "initial_controller": "C32",
+          "initial_altitude": 16000,
+          "initial_speed": 280,
+          "description": "JAZZZ1 MTU/RACER transition",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KABQ"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "FFT",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KHOU"
+              },
+              {
+                "icao": "UAL",
+                "fleet": "short",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "UAL",
+                "fleet": "short",
+                "airport": "KIAH"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "QWENN7": {
+      "arrivals": [
+        {
+          "star": "QWENN7",
+          "spawn": "JAMMN",
+          "initial_controller": "C11",
           "initial_altitude": 15000,
-          "initial_speed": 300,
-          "description": "JAZZZ1",
-          "expect_approach": null,
+          "initial_speed": 250,
+          "description": "QWENN7 (all transitions)",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "DAL",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "DAL",
+                "airport": "MMSD"
+              },
+              {
+                "icao": "DAL",
+                "airport": "MMPR"
+              },
+              {
+                "icao": "DAL",
+                "airport": "MMMX"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KTUS"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KLAX"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KSAN"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KONT"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KPSP"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KLAX"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KLAX"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "PITTT3": {
+      "arrivals": [
+        {
+          "star": "PITTT3",
+          "spawn": "JAMMN",
+          "initial_controller": "C11",
+          "initial_altitude": 17000,
+          "initial_speed": 280,
+          "description": "PITTT3 BCE/MLF transitions",
+          "airports": ["KSLC"],
+          "airlines": {
+            "KSLC": [
+              {
+                "icao": "DAL",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "DAL",
+                "airport": "MMSD"
+              },
+              {
+                "icao": "DAL",
+                "airport": "MMPR"
+              },
+              {
+                "icao": "DAL",
+                "airport": "MMMX"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KTUS"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KLAX"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KSAN"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KONT"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KPSP"
+              },
+              {
+                "icao": "SKW",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KLAX"
+              },
+              {
+                "icao": "UAL",
+                "airport": "KLAX"
+              }
+            ]
+          }
+        },
+        {
+          "star": "PITTT3",
+          "spawn": "LEEHY",
+          "initial_controller": "C32",
+          "initial_altitude": 17000,
+          "initial_speed": 280,
+          "description": "PITTT3 HELPR/EKR/MTU transitions",
           "airports": ["KSLC"],
           "airlines": {
             "KSLC": [
@@ -365,262 +2550,297 @@
         }
       ]
     },
-    "QWENN7.BCE": {
+    "JAMMN5": {
       "arrivals": [
         {
-          "waypoints": "NEEBO/a14000/s250/ho QWENN/a11000/s250/h344",
-          "star": "QWENN7",
+          "star": "JAMMN5",
+          "spawn": "JAMMN",
           "initial_controller": "C11",
-          "initial_altitude": 14000,
-          "initial_speed": 300,
-          "description": "QWENN7",
-          "expect_approach": null,
-          "airports": ["KSLC"],
-          "airlines": {
-            "KSLC": [
-              {
-                "icao": "DAL",
-                "airport": "KPHX"
-              },
-              {
-                "icao": "DAL",
-                "airport": "MMSD"
-              },
-              {
-                "icao": "DAL",
-                "airport": "MMPR"
-              },
-              {
-                "icao": "DAL",
-                "airport": "MMMX"
-              },
-              {
-                "icao": "DAL",
-                "airport": "KTUS"
-              },
-              {
-                "icao": "SKW",
-                "airport": "KPHX"
-              },
-              {
-                "icao": "SKW",
-                "fleet": "long",
-                "airport": "KPHX"
-              },
-              {
-                "icao": "AAL",
-                "airport": "KPHX"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "QWENN7.MLF": {
-      "arrivals": [
-        {
-          "waypoints": "FRNZY/a14000/s250/ho QWENN/a11000/s250/h344",
-          "star": "QWENN7",
-          "initial_controller": "C11",
-          "initial_altitude": 14000,
-          "initial_speed": 300,
-          "description": "QWENN7",
-          "expect_approach": null,
-          "airports": ["KSLC"],
-          "airlines": {
-            "KSLC": [
-              {
-                "icao": "DAL",
-                "airport": "KLAX"
-              },
-              {
-                "icao": "DAL",
-                "airport": "KLAS"
-              },
-              {
-                "icao": "DAL",
-                "airport": "KSAN"
-              },
-              {
-                "icao": "DAL",
-                "airport": "KONT"
-              },
-              {
-                "icao": "DAL",
-                "airport": "KPSP"
-              },
-              {
-                "icao": "SKW",
-                "airport": "KLAS"
-              },
-              {
-                "icao": "SKW",
-                "fleet": "long",
-                "airport": "KLAS"
-              },
-              {
-                "icao": "AAL",
-                "airport": "KLAX"
-              },
-              {
-                "icao": "UAL",
-                "airport": "KLAX"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "SKEES7.N": {
-      "arrivals": [
-        {
-          "waypoints": "BEARR/ho SKEES HUUPR/a13000- DYANN/a11000+ ANNTY/a11000 SURYP/a11000/h164",
-          "star": "SKEES7",
-          "initial_controller": "C14",
           "initial_altitude": 16000,
-          "initial_speed": 300,
-          "description": "SKEES7",
-          "expect_approach": null,
+          "initial_speed": 210,
+          "description": "JAMMN5 non-RNAV/turboprops",
           "airports": ["KSLC"],
           "airlines": {
             "KSLC": [
               {
-                "icao": "DAL",
-                "airport": "KSEA"
+                "icao": "AMF",
+                "airport": "KCDC"
               },
               {
-                "icao": "DAL",
-                "airport": "KPDX"
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KSGU"
               },
               {
-                "icao": "DAL",
-                "airport": "KGPI"
-              },
-              {
-                "icao": "DAL",
-                "airport": "KBIL"
-              },
-              {
-                "icao": "DAL",
-                "airport": "KMSO"
-              },
-              {
-                "icao": "SKW",
-                "fleet": "long",
-                "airport": "CYVR"
-              },
-              {
-                "icao": "SKW",
-                "fleet": "long",
-                "airport": "KTWF"
-              },
-              {
-                "icao": "SKW",
-                "fleet": "long",
-                "airport": "KPIH"
-              },
-              {
-                "icao": "SKW",
-                "fleet": "long",
-                "airport": "KHLN"
-              },
-              {
-                "icao": "ASA",
-                "airport": "KSEA"
-              },
-              {
-                "icao": "ASA",
-                "airport": "KPDX"
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KPGA"
               }
             ]
           }
         }
       ]
     },
-    "YUTES3.N": {
+    "SPANE8": {
       "arrivals": [
         {
-          "waypoints": "BVL KNOLE/a17000/s250/ho SKWAH/a14000+ YUTES GOGGL BUSHH/a12000 SURYP/a11000/h164",
-          "star": "YUTES3",
-          "initial_controller": "C40",
-          "initial_altitude": 24000,
-          "initial_speed": 300,
-          "description": "YUTES1",
-          "expect_approach": null,
+          "star": "SPANE8",
+          "spawn": "GOSHU",
+          "initial_controller": "C32",
+          "initial_altitude": 15000,
+          "initial_speed": 210,
+          "description": "SPANE8 HELPR transition (non-RNAV/turboprops)",
           "airports": ["KSLC"],
           "airlines": {
             "KSLC": [
               {
-                "icao": "DAL",
+                "icao": "AMF",
+                "airport": "KGJT"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KVEL"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAturbine",
+                "airport": "KCNY"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "TAYTR4": {
+      "arrivals": [
+        {
+          "star": "TAYTR4",
+          "spawn": "JAMMN",
+          "initial_controller": "C11",
+          "initial_altitude": 11000,
+          "initial_speed": 210,
+          "description": "TAYTR4 JAMMN transition",
+          "airports": ["KPVU"],
+          "airlines": {
+            "KPVU": [
+              {
+                "icao": "EJA",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KSGU"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KCDC"
+              },
+              {
+                "icao": "KFS",
+                "fleet": "jet",
+                "airport": "KSAN"
+              }
+            ]
+          }
+        },
+        {
+          "star": "TAYTR4",
+          "spawn": "SPANE",
+          "initial_controller": "C32",
+          "initial_altitude": 13000,
+          "initial_speed": 210,
+          "description": "TAYTR4 SPANE transition",
+          "airports": ["KPVU"],
+          "airlines": {
+            "KPVU": [
+              {
+                "icao": "EJA",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KAPA"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KGJT"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KASE"
+              }
+            ]
+          }
+        },
+        {
+          "star": "TAYTR4",
+          "spawn": "KNOLE",
+          "initial_controller": "C40",
+          "initial_altitude": 13000,
+          "initial_speed": 210,
+          "description": "TAYTR4 KNOLE transition",
+          "airports": ["KPVU"],
+          "airlines": {
+            "KPVU": [
+              {
+                "icao": "EJA",
                 "airport": "KSFO"
               },
               {
-                "icao": "DAL",
+                "icao": "LXJ",
                 "airport": "KRNO"
               },
               {
-                "icao": "DAL",
-                "airport": "KSMF"
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KEKO"
               },
               {
-                "icao": "DAL",
-                "airport": "KBIL"
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KTRK"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "WLKRR1": {
+      "arrivals": [
+        {
+          "star": "WLKRR1",
+          "spawn": "BEARR",
+          "initial_controller": "C14",
+          "initial_altitude": 13000,
+          "initial_speed": 210,
+          "description": "WLKRR1 BEARR transition",
+          "airports": ["KOGD"],
+          "airlines": {
+            "KOGD": [
+              {
+                "icao": "EJA",
+                "airport": "KBOI"
               },
               {
-                "icao": "DAL",
-                "airport": "KOAK"
+                "icao": "LXJ",
+                "airport": "KSUN"
               },
               {
-                "icao": "DAL",
-                "airport": "KSJC"
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KIDA"
               },
               {
-                "icao": "SKW",
-                "fleet": "long",
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KBZN"
+              }
+            ]
+          }
+        },
+        {
+          "star": "WLKRR1",
+          "spawn": "CARTR",
+          "initial_controller": "C07",
+          "initial_altitude": 13000,
+          "initial_speed": 210,
+          "description": "WLKRR1 CARTR transition",
+          "airports": ["KOGD"],
+          "airlines": {
+            "KOGD": [
+              {
+                "icao": "EJA",
+                "airport": "KJAC"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KRKS"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KCPR"
+              }
+            ]
+          }
+        },
+        {
+          "star": "WLKRR1",
+          "spawn": "DRAPR",
+          "initial_controller": "C11",
+          "initial_altitude": 14000,
+          "initial_speed": 210,
+          "description": "WLKRR1 DRAPR transition",
+          "airports": ["KOGD"],
+          "airlines": {
+            "KOGD": [
+              {
+                "icao": "EJA",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KSGU"
+              },
+              {
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KCDC"
+              },
+              {
+                "icao": "KFS",
+                "fleet": "jet",
+                "airport": "KSAN"
+              }
+            ]
+          }
+        },
+        {
+          "star": "WLKRR1",
+          "spawn": "KNOLE",
+          "initial_controller": "C40",
+          "initial_altitude": 12000,
+          "initial_speed": 210,
+          "description": "WLKRR1 FLECC transition",
+          "airports": ["KOGD"],
+          "airlines": {
+            "KOGD": [
+              {
+                "icao": "EJA",
+                "airport": "KSFO"
+              },
+              {
+                "icao": "LXJ",
                 "airport": "KRNO"
               },
               {
-                "icao": "SKW",
-                "fleet": "long",
-                "airport": "KOAK"
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KEKO"
               },
               {
-                "icao": "SKW",
-                "fleet": "long",
-                "airport": "KSFO"
-              },
-              {
-                "icao": "SKW",
-                "airport": "KSFO"
-              },
-              {
-                "icao": "SWA",
-                "airport": "KSJC"
-              },
-              {
-                "icao": "SWA",
-                "airport": "KOAK"
-              },
-              {
-                "icao": "FDX",
-                "fleet": "long",
-                "airport": "KOAK"
-              },
-              {
-                "icao": "ASA",
-                "airport": "KSEA"
-              },
-              {
-                "icao": "ASA",
-                "airport": "KPDX"
-              },
-              {
-                "icao": "VXP",
-                "airport": "KSTS"
-              },
-              {
-                "icao": "UAL",
-                "airport": "KSFO"
+                "icao": "N",
+                "fleet": "GAjet",
+                "airport": "KTRK"
               }
             ]
           }
@@ -628,10 +2848,45 @@
       ]
     }
   },
+  "vfr_reporting_points": [
+    {
+      "description": "Point of the Mountain",
+      "location": "N040.27.30.000,W111.54.30.000"
+    },
+    {
+      "description": "Saltair",
+      "location": "N040.46.00.000,W112.10.30.000"
+    },
+    {
+      "description": "Antelope Island",
+      "location": "N041.00.00.000,W112.13.00.000"
+    },
+    {
+      "description": "Lagoon",
+      "location": "N040.59.10.000,W111.53.40.000"
+    },
+    {
+      "description": "Kennecott mine",
+      "location": "N040.31.20.000,W112.09.00.000"
+    },
+    {
+      "description": "Utah Lake",
+      "location": "N040.13.00.000,W111.48.00.000"
+    },
+    {
+      "description": "Parleys Summit",
+      "location": "N040.45.40.000,W111.37.20.000"
+    },
+    {
+      "description": "Bountiful",
+      "location": "N040.53.20.000,W111.52.50.000"
+    }
+  ],
   "default_scenario": "North Flow",
-  "name": "S56",
   "scenarios": {
     "North Flow": {
+      "description": "North flow: SLC lands 34L/35, departs 34R. PVU runway 13, OGD runway 3. IFR GA into PVU (TAYTR4) and OGD (WLKRR1); VFR flight following and pop-ups.",
+      "configuration": "N",
       "arrival_runways": [
         {
           "airport": "KSLC",
@@ -639,47 +2894,136 @@
         },
         {
           "airport": "KSLC",
-          "runway": "34R"
+          "runway": "35"
         },
         {
-          "airport": "KSLC",
-          "runway": "35"
+          "airport": "KPVU",
+          "runway": "13"
+        },
+        {
+          "airport": "KOGD",
+          "runway": "3"
         }
       ],
-      "inbound_rates": {
-        "JAZZZ1": {
-          "KSLC": 10
-        },
-        "QWENN7.BCE": {
-          "KSLC": 5
-        },
-        "QWENN7.MLF": {
-          "KSLC": 5
-        },
-        "YUTES3.N": {
-          "KSLC": 10
-        },
-        "CARTR2.N": {
-          "KSLC": 10
-        }
-      },
-      "configuration": "STD",
       "departure_runways": [
         {
           "airport": "KSLC",
-          "rate": 15,
-          "runway": "34L"
+          "runway": "34R",
+          "rate": 30
+        },
+        {
+          "airport": "KPVU",
+          "runway": "13",
+          "rate": 3
+        },
+        {
+          "airport": "KOGD",
+          "runway": "3",
+          "rate": 3
+        }
+      ],
+      "inbound_rates": {
+        "CARTR2": {
+          "KSLC": 8
+        },
+        "SKEES7": {
+          "KSLC": 8
+        },
+        "YUTES3": {
+          "KSLC": 8
+        },
+        "JAZZZ1": {
+          "KSLC": 8
+        },
+        "QWENN7": {
+          "KSLC": 6
+        },
+        "SPANE8": {
+          "KSLC": 2
+        },
+        "TAYTR4": {
+          "KPVU": 3
+        },
+        "WLKRR1": {
+          "KOGD": 3
+        }
+      },
+      "flight_following_request_rate": 10,
+      "wind": {
+        "direction": "310-10",
+        "speed": "12-"
+      },
+      "default_maps": ["S56 107 N Flow Base Map", "S56 141 North Final Lines"]
+    },
+    "South Flow": {
+      "description": "South flow: SLC lands 16R/17, departs 16L. PVU runway 13, OGD runway 3. IFR GA into PVU (TAYTR4) and OGD (WLKRR1); VFR flight following and pop-ups.",
+      "configuration": "S",
+      "arrival_runways": [
+        {
+          "airport": "KSLC",
+          "runway": "16R"
         },
         {
           "airport": "KSLC",
-          "rate": 15,
-          "runway": "34R"
+          "runway": "17"
+        },
+        {
+          "airport": "KPVU",
+          "runway": "13"
+        },
+        {
+          "airport": "KOGD",
+          "runway": "3"
         }
       ],
-      "wind": {
-        "direction": "310-10"
+      "departure_runways": [
+        {
+          "airport": "KSLC",
+          "runway": "16L",
+          "rate": 30
+        },
+        {
+          "airport": "KPVU",
+          "runway": "13",
+          "rate": 3
+        },
+        {
+          "airport": "KOGD",
+          "runway": "3",
+          "rate": 3
+        }
+      ],
+      "inbound_rates": {
+        "CARTR2": {
+          "KSLC": 8
+        },
+        "SKEES7": {
+          "KSLC": 8
+        },
+        "YUTES3": {
+          "KSLC": 8
+        },
+        "PITTT3": {
+          "KSLC": 12
+        },
+        "JAMMN5": {
+          "KSLC": 2
+        },
+        "SPANE8": {
+          "KSLC": 2
+        },
+        "TAYTR4": {
+          "KPVU": 3
+        },
+        "WLKRR1": {
+          "KOGD": 3
+        }
       },
-      "default_maps": ["S56 107 N Flow Base Map", "S56 141 North Final Lines"]
+      "flight_following_request_rate": 10,
+      "wind": {
+        "direction": "130-200"
+      },
+      "default_maps": ["S56 109 South Flow Base Map", "S56 142 South Final Lines"]
     }
   }
 }

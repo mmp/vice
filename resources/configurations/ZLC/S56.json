@@ -57,12 +57,16 @@
     },
     "1V": {
       "callsign": "SLC_V_APP",
-      "frequency": 127400,
+      "frequency": 120900,
       "radio_name": "Salt Lake City Approach"
     }
   },
   "facility_adaptations": {
-    "lists": { "ssa": { "system_altimeter": "KSLC" } },
+    "lists": {
+      "ssa": {
+        "system_altimeter": "KSLC"
+      }
+    },
     "filters": {
       "inhibit_ca": [
         {
@@ -81,19 +85,51 @@
       ]
     },
     "configurations": {
-      "STD": {
+      "N": {
         "inbound_assignments": {
-          "CARTR2.N": "1B",
+          "CARTR2": "1B",
+          "SKEES7": "1B",
+          "YUTES3": "1S",
+          "SPANE8": "1J",
+          "TAYTR4": "1A",
+          "WLKRR1": "1H",
           "JAZZZ1": "1J",
-          "QWENN7.BCE": "1J",
-          "QWENN7.MLF": "1J",
-          "YUTES3.N": "1S"
+          "QWENN7": "1J"
         },
         "departure_assignments": {
-          "KSLC/ARCHZ1": "1S",
+          "KSLC/RUGGD3": "1K",
+          "KSLC/SLC4": "1K",
           "KSLC/CGULL1": "1G",
           "KSLC/DEZRT2": "1G",
-          "KSLC/RUGGD3": "1K"
+          "KSLC/ARCHZ1": "1S",
+          "KSLC/SEVYR3": "1S",
+          "KPVU": "1A",
+          "KOGD": "1H"
+        },
+        "default_consolidation": {
+          "1K": ["1A", "1B", "1F", "1G", "1H", "1J", "1S", "1V"]
+        }
+      },
+      "S": {
+        "inbound_assignments": {
+          "CARTR2": "1B",
+          "SKEES7": "1B",
+          "YUTES3": "1S",
+          "SPANE8": "1J",
+          "TAYTR4": "1A",
+          "WLKRR1": "1H",
+          "PITTT3": "1J",
+          "JAMMN5": "1J"
+        },
+        "departure_assignments": {
+          "KSLC/RUGGD3": "1K",
+          "KSLC/SLC4": "1K",
+          "KSLC/CGULL1": "1G",
+          "KSLC/DEZRT2": "1G",
+          "KSLC/ZIONZ1": "1J",
+          "KSLC/FFU9": "1J",
+          "KPVU": "1A",
+          "KOGD": "1H"
         },
         "default_consolidation": {
           "1K": ["1A", "1B", "1F", "1G", "1H", "1J", "1S", "1V"]
@@ -145,6 +181,41 @@
         }
       ],
       "WAATS": [
+        {
+          "type": "route",
+          "to": "S56",
+          "from": "ZLC"
+        }
+      ],
+      "BEARR": [
+        {
+          "type": "route",
+          "to": "S56",
+          "from": "ZLC"
+        }
+      ],
+      "KNOLE": [
+        {
+          "type": "route",
+          "to": "S56",
+          "from": "ZLC"
+        }
+      ],
+      "JAMMN": [
+        {
+          "type": "route",
+          "to": "S56",
+          "from": "ZLC"
+        }
+      ],
+      "SPANE": [
+        {
+          "type": "route",
+          "to": "S56",
+          "from": "ZLC"
+        }
+      ],
+      "DRAPR": [
         {
           "type": "route",
           "to": "S56",
