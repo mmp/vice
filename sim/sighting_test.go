@@ -277,22 +277,26 @@ func TestFutureFieldCheckRetriesWhenFieldNotVisible(t *testing.T) {
 	}
 }
 
-// AP only makes sense for arrivals; asking a departure or an overflight to look
-// for its destination gets an unable.
+// AP only makes sense for an aircraft landing at one of the sim's airports;
+// asking a departure leaving the sim or an overflight to look for its
+// destination gets an unable.
 func TestAirportAdvisoryUnableForNonArrival(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 
 	for _, tc := range []struct {
-		name string
-		ft   av.TypeOfFlight
+		name    string
+		ft      av.TypeOfFlight
+		arrival av.ICAOAirportCode
 	}{
-		{"departure", av.FlightTypeDeparture},
-		{"overflight", av.FlightTypeOverflight},
+		{"departure", av.FlightTypeDeparture, "KBOS"},
+		{"overflight", av.FlightTypeOverflight, "KJFK"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
 			vs.AC.TypeOfFlight = tc.ft
+			vs.AC.DepartureAirport = "KLGA"
+			vs.AC.ArrivalAirport = tc.arrival
 
 			if _, ok := vs.AirportAdvisory(12, 5).(speech.UnableIntent); !ok {
 				t.Error("AP advisory should be unable for a non-arrival")
@@ -310,6 +314,32 @@ func TestAirportAdvisoryUnableForNonArrival(t *testing.T) {
 				t.Errorf("no FutureFieldCheck should be queued, got %d", len(vs.Sim.FutureFieldChecks))
 			}
 		})
+	}
+}
+
+// A departure bound for another of the sim's airports, as from KSAN to KSEE
+// (issue #1044), is landing here: it looks for the field when told where it
+// is rather than saying it isn't landing.
+func TestAirportAdvisoryForDepartureToSimAirport(t *testing.T) {
+	airportLoc := math.Point2LL{0, 0}
+	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
+
+	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
+	vs.AC.TypeOfFlight = av.FlightTypeDeparture
+	vs.AC.DepartureAirport = "KLGA"
+
+	if intent := vs.AirportAdvisory(12, 5); intent == nil {
+		t.Error("AP advisory gave no response")
+	} else if _, ok := intent.(speech.LookForFieldIntent); !ok {
+		t.Errorf("AP advisory gave %#v, want LookForFieldIntent", intent)
+	}
+
+	intent, err := vs.Sim.AirportInSightInquiry(vs.tcw, vs.callsign)
+	if err != nil {
+		t.Fatalf("AirportInSightInquiry error: %v", err)
+	}
+	if u, ok := intent.(speech.UnableIntent); ok {
+		t.Errorf("bare AP to a departure landing at a sim airport was unable: %q", u.Message)
 	}
 }
 

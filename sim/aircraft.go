@@ -216,12 +216,14 @@ func (ac *Aircraft) volunteersSightings() bool {
 }
 
 // canReportFieldInSight reports whether an aircraft is eligible to
-// spontaneously report the field in sight. The aircraft must be an arrival
-// on frequency, expecting an approach that hasn't been cleared yet, and
-// must not have already reported the field. A pilot expecting a charted
-// visual approach reports its reporting points instead.
+// spontaneously report the field in sight. The aircraft must be on
+// frequency, expecting an approach that hasn't been cleared yet, and must
+// not have already reported the field. Expecting an approach is what makes
+// it count as landing: an arrival, or a departure bound for another of the
+// sim's airports. A pilot expecting a charted visual approach reports its
+// reporting points instead.
 func (ac *Aircraft) canReportFieldInSight() bool {
-	if ac.IsDeparture() || ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach ||
+	if ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach ||
 		ac.ControllerFrequency == "" {
 		return false
 	}

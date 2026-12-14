@@ -210,14 +210,15 @@ func (s *Sim) refuseChartedVisualClearance(ac *Aircraft, approach string) speech
 	return speech.MakeUnableIntent("unable, we don't have the field in sight")
 }
 
-// SayApproachRequest has an IFR arrival say which approach it would like.
+// SayApproachRequest has an IFR flight landing in the sim say which approach
+// it would like.
 func (s *Sim) SayApproachRequest(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
 			if ac.FlightRules != av.FlightRulesIFR {
 				return speech.MakeUnableIntent("unable. We're VFR")
 			}
-			if !ac.IsArrival() {
+			if !s.landsInSim(ac) {
 				return notLandingHere
 			}
 			if ac.ApproachRequest != "" {

@@ -89,6 +89,14 @@ func (sg *Sightings) RecentTraffic() *SeenAircraft {
 // look for its destination is meaningless.
 var notLandingHere = speech.MakeUnableIntent("unable, we're not landing here")
 
+// landsInSim reports whether an aircraft lands at one of the sim's airports:
+// an arrival, or a departure bound for another of them, such as a flight
+// from KSAN to KSEE. Only these can be asked to look for their airport.
+func (s *Sim) landsInSim(ac *Aircraft) bool {
+	return ac.IsArrival() || ac.IsDeparture() && ac.ArrivalAirport != ac.DepartureAirport &&
+		s.State.Airports[ac.ArrivalAirport] != nil
+}
+
 // AirportInSightInquiry handles the bare "AP" command. The controller asks
 // "do you have the field in sight?" without specifying a direction; the
 // pilot's response depends on weather, ceiling, and distance to the airport —
@@ -96,7 +104,7 @@ var notLandingHere = speech.MakeUnableIntent("unable, we're not landing here")
 func (s *Sim) AirportInSightInquiry(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if !ac.IsArrival() {
+			if !s.landsInSim(ac) {
 				return notLandingHere
 			}
 			if ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach {
@@ -194,7 +202,7 @@ func (s *Sim) handleTrafficInSightInquiry(ac *Aircraft) speech.CommandIntent {
 func (s *Sim) AirportAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles int) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if !ac.IsArrival() {
+			if !s.landsInSim(ac) {
 				return notLandingHere
 			}
 
