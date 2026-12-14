@@ -1,10 +1,10 @@
+- Scenario updates: I90 (Ethan Hawes), S56 (Elliott B)
 - Added support for IFR to uncontrolled airports (release requests, void times, etc.)
 - Bug fix: skip flights with malformed callsigns with historical traffic
 - Added the `RWY` command to assign an arrival's runway (which may set a STAR transition)
 - Flight model
   - Fixed bugs with "direct (fix), descend/climb via..."
   - Fixed bug where the wrong route could be chosen with STARs that serve multiple airports
-  - Fixed missing approach transitions at compass locators and procedure turns
 - STARS
   - Fixed a few alignment bugs with datablock fields
   - Fixed rendering of target extent symbols in SINGLE radar mode
