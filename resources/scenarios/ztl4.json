@@ -17,13 +17,6 @@
         }
       }
     },
-    "KCGS": {
-      "vfr": {
-        "random_routes": {
-          "rate": 5
-        }
-      }
-    },
     "KLZU": {
       "vfr": {
         "random_routes": {
@@ -46,6 +39,11 @@
       }
     },
     "KCSG": {
+      "vfr": {
+        "random_routes": {
+          "rate": 5
+        }
+      },
       "approaches": {
         "I6": {
           "cifp_id": "I6"
