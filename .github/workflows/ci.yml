@@ -360,7 +360,7 @@ jobs:
       working-directory: ./ext
       shell: bash
       run: |
-        unzip -q SDL2-devel-2.24.0-mingw.zip
+        7z x -bso0 SDL2-devel-2.24.0-mingw.zip
         # Use posix-threaded MinGW (not win32) so std::thread works for ggml-vulkan
         curl -L -o mingw-posix.7z https://github.com/niXman/mingw-builds-binaries/releases/download/12.2.0-rt_v10-rev0/x86_64-12.2.0-release-posix-seh-rt_v10-rev0.7z
         7z x mingw-posix.7z -omingw
