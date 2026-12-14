@@ -799,8 +799,8 @@ func TestScenarioEVARunwayWithoutApproaches(t *testing.T) {
 		oppositeIn bool
 		want, not  string // words the readback has and does not have
 	}{
-		{"with both ends", true, "expect", "unable"},
-		{"without its other end", false, "unable", "expect"},
+		{"with both ends", true, "visual approach", "unable"},
+		{"without its other end", false, "unable", "visual approach"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			runways := []av.Runway{
