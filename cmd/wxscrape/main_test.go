@@ -143,3 +143,19 @@ func TestSinceFetch(t *testing.T) {
 		t.Errorf("KJFK was just fetched but reports an age of %s", age)
 	}
 }
+
+// A source added after the scraper started is measured from when it was
+// added, not reported stale for the time before it was a source at all.
+func TestSetSources(t *testing.T) {
+	start := time.Now().Add(-48 * time.Hour)
+	c := newTestCategory(26*time.Hour, map[string]time.Duration{"KJFK": time.Hour}, "KJFK")
+
+	c.setSources([]string{"KJFK", "KPTD"})
+	if src, _ := c.oldestFetch(start); src != "KJFK" {
+		t.Errorf("oldest fetch is %q, expected KJFK, fetched before KPTD was added", src)
+	}
+	var sb strings.Builder
+	if !c.writeStatus(&sb, start) {
+		t.Errorf("a just-added source makes the category stale: %s", sb.String())
+	}
+}

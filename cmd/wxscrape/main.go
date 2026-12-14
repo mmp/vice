@@ -7,9 +7,9 @@ package main
 import (
 	"bytes"
 	"context"
-	_ "embed"
 	"encoding/gob"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"image"
 	"image/png"
@@ -41,11 +41,30 @@ import (
 const bucketName = "vice-wx"
 
 func main() {
+	since := flag.String("since", "", "metarbackfill: the earliest day to backfill, as YYYY-MM-DD; "+
+		"the default is the first day of the METAR archive")
+	flag.Usage = func() {
+		fmt.Fprintf(os.Stderr, "usage: wxscrape [metar|precip|tfrs]...\n"+
+			"       wxscrape [-since YYYY-MM-DD] metarbackfill\n")
+	}
+	flag.Parse()
+	args := flag.Args()
+
+	ctx := context.Background()
+
+	if len(args) == 1 && args[0] == "metarbackfill" {
+		if err := backfillMETAR(ctx, openBucket(ctx), *since); err != nil {
+			fmt.Fprintf(os.Stderr, "%v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+
 	var metar, precip, tfrs bool
-	if len(os.Args) == 1 {
+	if len(args) == 0 {
 		metar, precip, tfrs = true, true, true
 	} else {
-		for _, a := range os.Args[1:] {
+		for _, a := range args {
 			switch strings.ToLower(a) {
 			case "metar":
 				metar = true
@@ -54,33 +73,19 @@ func main() {
 			case "tfrs":
 				tfrs = true
 			default:
-				fmt.Fprintf(os.Stderr, "usage: wxscrape [metar|precip|tfrs]...\n")
+				flag.Usage()
 				os.Exit(1)
 			}
 		}
 	}
 
-	credsJSON := os.Getenv("VICE_GCS_CREDENTIALS")
-	if credsJSON == "" {
-		fmt.Fprintf(os.Stderr, "VICE_GCS_CREDENTIALS environment variable not set\n")
-		os.Exit(1)
-	}
-
-	ctx := context.Background()
-	client, err := storage.NewClient(ctx,
-		option.WithAuthCredentialsJSON(option.ServiceAccount, []byte(credsJSON)))
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "%v\n", err)
-		os.Exit(1)
-	}
-	bucket := client.Bucket(bucketName)
+	bucket := openBucket(ctx)
 
 	h := &health{start: time.Now()}
 
 	if metar {
-		airports := metarAirports()
-		LogInfo("%d METAR airports", len(airports))
-		go fetchMETAR(ctx, bucket, airports, h.add("METAR", metarOverdue, airports))
+		// Registers its sources once it has looked them up.
+		go fetchMETAR(ctx, bucket, h.add("METAR", metarOverdue, nil))
 	}
 	if precip {
 		// Registers a source per facility and starts a goroutine for each,
@@ -98,6 +103,24 @@ func main() {
 	launchHTTPServer(h)
 
 	select {} // wait forever
+}
+
+// openBucket opens the weather bucket with the credentials in
+// VICE_GCS_CREDENTIALS, exiting if it can't.
+func openBucket(ctx context.Context) *storage.BucketHandle {
+	credsJSON := os.Getenv("VICE_GCS_CREDENTIALS")
+	if credsJSON == "" {
+		fmt.Fprintf(os.Stderr, "VICE_GCS_CREDENTIALS environment variable not set\n")
+		os.Exit(1)
+	}
+
+	client, err := storage.NewClient(ctx,
+		option.WithAuthCredentialsJSON(option.ServiceAccount, []byte(credsJSON)))
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "%v\n", err)
+		os.Exit(1)
+	}
+	return client.Bucket(bucketName)
 }
 
 func LogInfo(msg string, args ...any) {
@@ -135,64 +158,6 @@ func listExisting(ctx context.Context, bucket *storage.BucketHandle, base string
 	LogInfo("Found %d objects in %q, %s", len(m), query.Prefix, util.ByteCount(sz))
 
 	return m
-}
-
-// https://adip.faa.gov/agis/public/#/airportSearch/advanced -> control tower Yes
-// then added K/P prefixes
-// and then culled out ones with no METAR
-// ->
-//
-//go:embed metar-airports.txt
-var metarAirportsFile string
-
-const (
-	// metarRefetch is how often each airport is refetched: well inside the
-	// 36 hours of history that a fetch returns, so that consecutive fetches
-	// overlap and leave no holes.
-	metarRefetch = 20 * time.Hour
-	// The airports that come due are worked through back-to-back at one per
-	// 21 seconds, and a full pass over all of them takes about four hours,
-	// so an airport can legitimately run several hours past due before the
-	// scraper reaches it.
-	metarOverdue = 26 * time.Hour
-)
-
-// metarAirports returns the airports to fetch METARs for.
-func metarAirports() []string {
-	var airports []string
-	for ap := range strings.Lines(metarAirportsFile) {
-		airports = append(airports, strings.TrimSpace(ap))
-	}
-	return airports
-}
-
-func fetchMETAR(ctx context.Context, bucket *storage.BucketHandle, airports []string, c *category) {
-	tick := time.Tick(21 * time.Second)
-	tock := time.Tick(time.Hour)
-	for {
-		perm := rand.Perm(len(airports))
-		for _, i := range perm {
-			ap := airports[i]
-			if age, ok := c.sinceFetch(ap); !ok {
-				LogInfo("%s: fetching METAR: no previous fetch", ap)
-			} else if age < metarRefetch {
-				LogInfo("%s: skipping METAR fetch, last fetch %s ago", ap, age)
-				continue
-			} else {
-				LogInfo("%s: fetching METAR: last fetch %s ago", ap, age)
-			}
-
-			if doWithBackoff(func() Status { return fetchAirportMETAR(ctx, bucket, ap, c) }) {
-				c.markFetched(ap)
-			} else {
-				c.recordFailure("%s: unable to fetch METAR; giving up for this cycle", ap)
-			}
-
-			<-tick
-		}
-
-		<-tock
-	}
 }
 
 type Status int
@@ -256,22 +221,6 @@ func downloadToGCS(ctx context.Context, bucket *storage.BucketHandle, url, objpa
 	}
 
 	return StatusSuccess
-}
-
-func fetchAirportMETAR(ctx context.Context, bucket *storage.BucketHandle, ap string, c *category) Status {
-	const aviationWeatherCenterDataApi = `https://aviationweather.gov/api/data/metar?ids=%s&format=json&hours=%d`
-	requestUrl := fmt.Sprintf(aviationWeatherCenterDataApi, ap, 36 /* hours */)
-
-	path := filepath.Join("scrape", "metar", ap, time.Now().Format(time.RFC3339)+".txt")
-	status := downloadToGCS(ctx, bucket, requestUrl, path)
-	switch status {
-	case StatusSuccess:
-		c.recordUpload(path)
-		LogInfo("%s: downloaded METAR data", ap)
-	case StatusNoData:
-		LogError("%s: publishes no METAR", ap)
-	}
-	return status
 }
 
 const (
@@ -628,6 +577,7 @@ type category struct {
 	sources []string
 
 	mu              sync.Mutex
+	added           map[string]time.Time // when each source added after registration was added
 	uploads         int
 	recent          []uploadRecord       // most recent first
 	fetched         map[string]time.Time // last successful fetch; zero if not yet fetched
@@ -645,6 +595,28 @@ func (c *category) recordUpload(path string) {
 	if len(c.recent) > nRecentUploads {
 		c.recent = c.recent[:nRecentUploads]
 	}
+}
+
+// setSources replaces the category's sources. One that it didn't have
+// before is measured from now, so that it isn't reported stale before it has
+// had a chance to be fetched.
+func (c *category) setSources(sources []string) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
+	if c.added == nil {
+		c.added = make(map[string]time.Time)
+	}
+	old := make(map[string]bool)
+	for _, src := range c.sources {
+		old[src] = true
+	}
+	for _, src := range sources {
+		if !old[src] {
+			c.added[src] = time.Now()
+		}
+	}
+	c.sources = sources
 }
 
 // markFetched notes that source was fetched successfully, whether or not
@@ -685,9 +657,9 @@ func (c *category) recordFailure(format string, args ...any) {
 
 // oldestFetch returns the source that has gone longest without a successful
 // fetch and how long that has been, measuring a source not yet fetched from
-// start so that a freshly-started scraper is not immediately reported as
-// stale. The source is "" for a category that tracks no sources. The caller
-// must hold c.mu.
+// start, or from when it was added, so that a freshly-started scraper is not
+// immediately reported as stale. The source is "" for a category that tracks
+// no sources. The caller must hold c.mu.
 func (c *category) oldestFetch(start time.Time) (string, time.Duration) {
 	var oldest string
 	var since time.Time
@@ -695,6 +667,9 @@ func (c *category) oldestFetch(start time.Time) (string, time.Duration) {
 		t := c.fetched[src]
 		if t.IsZero() {
 			t = start
+			if a := c.added[src]; a.After(t) {
+				t = a
+			}
 		}
 		if oldest == "" || t.Before(since) {
 			oldest, since = src, t
