@@ -511,8 +511,16 @@ func doInitDB() {
 	}
 
 	// After the CIFP merge, so that airports only the CIFP knows get theirs.
-	for icao, f := range atcFacilities {
-		if ap, ok := db.Airports[icao]; ok {
+	// The facility file gives an airport without an ICAO code by its FAA
+	// identifier, while the airports database may key it by the gps code
+	// that ourairports makes from that, with the FAA identifier as its local
+	// code: 01M and K01M.
+	for icao, ap := range db.Airports {
+		f, ok := atcFacilities[icao]
+		if !ok && ap.LocalCode != "" {
+			f, ok = atcFacilities[av.ICAOAirportCode(ap.LocalCode)]
+		}
+		if ok {
 			ap.TRACON = f.TRACON
 			ap.NonTowered = f.NonTowered
 			ap.TowerHours = f.TowerHours

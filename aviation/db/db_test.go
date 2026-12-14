@@ -41,6 +41,7 @@ func TestAirportTRACON(t *testing.T) {
 		"KSAN": "SCT",
 		"KTEB": "PHL", // the Newark area moved to Philadelphia
 		"KADM": "",    // Fort Worth Center provides approach control
+		"K0A9": "TRI", // the facility data knows it by its FAA id, 0A9
 	} {
 		if got := DB.Airports[id].TRACON; got != want {
 			t.Errorf("%s: TRACON %q, want %q", id, got, want)
@@ -74,6 +75,7 @@ func TestTowerOperating(t *testing.T) {
 	}{
 		{"KJFK", nil, night, true, "open around the clock"},
 		{"KMMK", nil, noon, false, "no tower"},
+		{"K0A9", nil, noon, false, "no tower, by its FAA id 0A9 in the facility data"},
 		{"KHVN", nil, noon, true, "open 0600-2200"},
 		{"KHVN", nil, night, false, "closed after 2200"},
 		{"KHFD", nil, night, true, "open 0600-0000"},
