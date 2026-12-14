@@ -80,8 +80,7 @@ type FacilityAdaptation struct {
 
 	// WeatherStation is the METAR station standing in for the facility when no
 	// gridded weather is available for it: winds aloft are synthesized from its
-	// observations and pattern traffic consults it when its own airport has no
-	// METAR. Defaults to the SSA system altimeter.
+	// observations. Defaults to the SSA system altimeter.
 	WeatherStation av.ICAOAirportCode `json:"weather_station,omitempty"`
 
 	// Airports are fix-pair endpoints that name an airport rather than a
