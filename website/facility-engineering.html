@@ -6224,7 +6224,8 @@
                             <tr>
                               <td>"rate"</td>
                               <td>Number</td>
-                              <td>The average number of VFR departures per hour. Fractional values are accepted.</td>
+                              <td>The average number of VFR departures per hour in the <a href="#fe-vfr-conditions">best conditions for VFR flight</a>.
+                                Fractional values are accepted.</td>
                             </tr>
                           </tbody>
                         </table>
@@ -6268,7 +6269,8 @@
                             <tr>
                               <td>"rate"</td>
                               <td>Number</td>
-                              <td>The average number of departures along this route per hour. Fractional values are accepted.</td>
+                              <td>The average number of departures along this route per hour in the <a href="#fe-vfr-conditions">best conditions for VFR flight</a>.
+                                Fractional values are accepted.</td>
                             </tr>
                             <tr>
                               <td>"waypoints"</td>
@@ -6300,6 +6302,13 @@
                 some space to work with via <code>/radius</code> and altitude ranges so that it has a chance of finding a valid route.
                 Random routes are also kept clear of the terrain; routes given in "routes" are not, so their altitudes
                 must clear it themselves.
+              </p>
+              <p id="fe-vfr-conditions">The VFR rates in a scenario are the rates in the best conditions: late in the morning on a clear, calm, and mild day.
+                In other conditions, <i>vice</i> launches fewer VFR aircraft.
+                Traffic decreases early and late in the day, and it almost stops at night.
+                It also decreases with clouds, low visibility, wind, precipitation, and very cold or very hot weather.
+                Flights of 40 nm or more decrease more than shorter flights when the clouds are low.
+                They are most frequent on Saturdays.
               </p>
               <p>Two other useful tools when working on VFR: in the STARS scope, if you type <code>.VFR</code> and
                 press enter, <i>vice</i> will show all of the VFR departure airports by drawing a circle around their location
@@ -6645,7 +6654,7 @@
                   <tr>
                     <td>"flight_following_request_rate"</td>
                     <td>Number</td>
-                    <td>(<i>Optional</i>) Default rate at which VFR aircraft in a controller's flight-following airspace request flight following, in requests per hour. Applied when the scenario is loaded; the value can be adjusted at any time via the launch-config UI. If unspecified, defaults to 10.</td>
+                    <td>(<i>Optional</i>) Default rate at which VFR aircraft in a controller's flight-following airspace request flight following, in requests per hour. Applied when the scenario is loaded; the value can be adjusted at any time via the launch-config UI. If unspecified, defaults to 10. This is the rate in the best conditions for VFR flight. It decreases with the <a href="#fe-vfr-conditions">amount of VFR traffic</a>.</td>
                   </tr>
                   <tr>
                     <td>"inbound_rates"</td>

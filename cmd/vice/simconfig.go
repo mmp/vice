@@ -550,7 +550,7 @@ func (c *NewSimConfiguration) DrawConfigurationUI(p platform.Platform, config *C
 			return sum + max(rate*lc.VFRDepartureRateScale, 0)
 		})
 		headerText := fmt.Sprintf(
-			"VFR Departures (%d/hr)###vfrdepartures",
+			"VFR Departures (up to %d/hr)###vfrdepartures",
 			int(vfrRate+0.5),
 		)
 		if imgui.CollapsingHeaderBoolPtr(headerText, nil) {

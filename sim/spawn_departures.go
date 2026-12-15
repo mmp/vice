@@ -24,9 +24,10 @@ type RunwayLaunchState struct {
 	VFRSpawnRate float32
 
 	// NextVFRSpawn is when to create the runway's next VFR departure, based
-	// on its VFR rate; IFR departures come from the schedule. The actual
-	// time an aircraft is launched may be later, e.g. if we need longer for
-	// wake turbulence separation, etc.
+	// on its VFR rate; IFR departures come from the schedule. slowVFRClocks
+	// puts it off when conditions keep VFR traffic down. The actual time an
+	// aircraft is launched may be later, e.g. if we need longer for wake
+	// turbulence separation, etc.
 	NextVFRSpawn Time
 
 	// Aircraft follow the following flows:
@@ -94,17 +95,6 @@ type DepartureAircraft struct {
 // pattern spawn timers. IFR departures, arrivals, and overflights need no
 // timers: they come from the schedule.
 func (s *Sim) initDepartureState(now Time) {
-	// Randomize the next VFR spawn time; may be before or after the current
-	// time.
-	randomDelay := func(rate float32) Time {
-		if rate == 0 {
-			return now.Add(maxSpawnWait)
-		}
-		avgWait := 3600 / rate
-		delta := s.Rand.Float32Range(-avgWait/2, avgWait/2)
-		return now.Add(time.Duration(delta * float32(time.Second)))
-	}
-
 	for _, name := range util.SortedMapKeys(s.State.DepartureAirports) {
 		s.DepartureState[name] = make(map[av.RunwayID]*RunwayLaunchState)
 
@@ -116,26 +106,33 @@ func (s *Sim) initDepartureState(now Time) {
 				}
 			}
 		}
+	}
 
-		ap := s.State.Airports[name]
-		if vfrRate := ap.VFRRateSum(); vfrRate > 0 {
-			rwy := s.State.VFRRunways[name]
-			state, ok := s.DepartureState[name][rwy.Id]
-			if !ok {
-				state = &RunwayLaunchState{PublishedDepartures: make(map[string]int)}
-				s.DepartureState[name][rwy.Id] = state
-			}
-			state.VFRSpawnRate = scaleRate(vfrRate, s.State.LaunchConfig.VFRDepartureRateScale)
-			state.NextVFRSpawn = randomDelay(state.VFRSpawnRate)
+	for _, ap := range s.currentVFRTraffic().airports {
+		if ap.rate == 0 {
+			continue
+		}
+		rwy := s.State.VFRRunways[ap.icao]
+		state, ok := s.DepartureState[ap.icao][rwy.Id]
+		if !ok {
+			state = &RunwayLaunchState{PublishedDepartures: make(map[string]int)}
+			s.DepartureState[ap.icao][rwy.Id] = state
+		}
+		state.VFRSpawnRate = scaleRate(ap.rate, s.State.LaunchConfig.VFRDepartureRateScale)
+		state.NextVFRSpawn = now.Add(randomInitialWait(state.VFRSpawnRate, s.Rand))
+		if state.VFRSpawnRate > 0 {
+			// Start as if the sim had already run for half of the average
+			// wait, so that prespawn has more time to fill the airspace.
+			state.NextVFRSpawn = state.NextVFRSpawn.Add(-spawnWait(ap.departures * 3600 / state.VFRSpawnRate / 2))
+		}
 
-			// Initialize pattern state for airports with VFR activity,
-			// but not at airports that also have IFR departures or arrivals.
-			_, hasIFRDepartures := s.State.LaunchConfig.DepartureRates[name]
-			_, hasIFRArrivals := s.State.ArrivalAirports[name]
-			if !hasIFRDepartures && !hasIFRArrivals {
-				s.PatternState[name] = &PatternState{
-					NextSpawn: now.Add(randomWait(s.State.LaunchConfig.patternSpawnRate(), false, s.Rand)),
-				}
+		// Initialize pattern state for airports with VFR activity,
+		// but not at airports that also have IFR departures or arrivals.
+		_, hasIFRDepartures := s.State.LaunchConfig.DepartureRates[ap.icao]
+		_, hasIFRArrivals := s.State.ArrivalAirports[ap.icao]
+		if !hasIFRDepartures && !hasIFRArrivals {
+			s.PatternState[ap.icao] = &PatternState{
+				NextSpawn: now.Add(randomInitialWait(s.State.LaunchConfig.patternSpawnRate(), s.Rand)),
 			}
 		}
 	}

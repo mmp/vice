@@ -213,7 +213,13 @@ func (s *Sim) makeNewVFRDeparture(depart av.ICAOAirportCode, runway av.RunwayID)
 		return nil, nil
 	}
 
-	if depState.VFRSpawnRate == 0 || !s.airportIsVMC(depart) {
+	if depState.VFRSpawnRate == 0 {
+		return nil, nil
+	}
+	ap, ok := s.currentVFRTraffic().departing(depart)
+	if !ok || ap.departures == 0 {
+		// The conditions stop all VFR departures; one that is due goes when
+		// they improve.
 		return nil, nil
 	}
 
@@ -224,50 +230,21 @@ func (s *Sim) makeNewVFRDeparture(depart av.ICAOAirportCode, runway av.RunwayID)
 		return nil, nil
 	}
 
-	randoms, route := s.sampleVFRFlight(s.State.Airports[depart])
-	if randoms == nil && route == nil {
-		// Nothing with a nonzero rate to sample from.
-		return nil, nil
-	}
-
-	if route != nil && (s.orbitingArrivals(route.Destination) > 0 || !s.airportIsVMC(route.Destination)) {
-		// Arrivals are backed up at the route's destination or it's IMC
-		// there; hold off on this one and try again later.
-		return nil, errNoVFRDestination
-	}
-
-	// The candidates a destination is sampled from don't change over the
-	// attempts below: a failed one leaves no trace in the sim and a
-	// successful one returns before another sample is drawn.
-	var destinations []av.ICAOAirportCode
-	var destinationWeights map[av.ICAOAirportCode]float32
-	if randoms != nil {
-		destinations = util.SortedMapKeys(s.State.DepartureAirports)
-		destinationWeights = s.vfrDestinationWeights()
-	}
+	// The flights to sample from don't change over the attempts below: a
+	// failed one leaves no trace in the sim and a successful one returns
+	// before another sample is drawn.
+	flights := s.openVFRFlights(ap.flights)
 	callsigns := s.currentCallsigns()
 
 	var err error
 	for range 5 {
-		var arrive av.ICAOAirportCode
-		var fleet string
-		var routeWps []av.Waypoint
-		if randoms != nil {
-			// Sample destination airport: may be where we started from.
-			dest, ok := rand.SampleWeightedSeq(s.Rand, slices.Values(destinations),
-				func(ap av.ICAOAirportCode) float32 { return destinationWeights[ap] })
-			if !ok {
-				// Arrivals are backed up or it's IMC at every airport
-				// that takes VFR traffic; wait for one of them to clear.
-				return nil, errNoVFRDestination
-			}
-			arrive, fleet = dest, randoms.Fleet
-		} else {
-			arrive, fleet, routeWps = route.Destination, route.Fleet, route.Waypoints
+		flight, ok := rand.SampleWeighted(s.Rand, flights, vfrFlight.currentRate)
+		if !ok {
+			return nil, errNoVFRDestination
 		}
 
 		var ac *Aircraft
-		ac, err = s.createUncontrolledVFRDeparture(depart, arrive, fleet, routeWps, callsigns, "")
+		ac, err = s.createUncontrolledVFRDeparture(depart, flight.arrive, flight.fleet, flight.route, callsigns, "")
 		// Only count attempts where we actually went looking for a route
 		// and the weather didn't stop it; the circuit breaker above is
 		// about routes that can't be found, not about destinations being
@@ -284,93 +261,39 @@ func (s *Sim) makeNewVFRDeparture(depart av.ICAOAirportCode, runway av.RunwayID)
 	return nil, err
 }
 
-// sampleVFRFlight chooses between the airport's random VFR flights and its
-// VFR routes in proportion to their rates. It returns nil for both if none of
-// them has a nonzero rate.
-func (s *Sim) sampleVFRFlight(ap *av.Airport) (*av.VFRRandomsSpec, *av.VFRRouteSpec) {
-	var rateSum float32
-	var randoms *av.VFRRandomsSpec
-	var route *av.VFRRouteSpec
-	if ap.VFR.Randoms.Rate > 0 {
-		rateSum = ap.VFR.Randoms.Rate
-		randoms = &ap.VFR.Randoms
-	}
-	for i, r := range ap.VFR.Routes {
-		if r.Rate > 0 {
-			rateSum += r.Rate
-			if s.Rand.Float32() < r.Rate/rateSum {
-				randoms, route = nil, &ap.VFR.Routes[i]
-			}
+// openVFRFlights returns those of the flights that don't go to airports where
+// arrivals are already backed up waiting to land, so that we don't keep
+// adding to the pile.
+func (s *Sim) openVFRFlights(flights []vfrFlight) []vfrFlight {
+	backedUp := make(map[av.ICAOAirportCode]bool)
+	for _, ac := range s.Aircraft {
+		if isHoldingArrival(ac) {
+			backedUp[ac.ArrivalAirport] = true
 		}
 	}
-	return randoms, route
+	return util.FilterSlice(flights, func(f vfrFlight) bool { return !backedUp[f.arrive] })
 }
 
 // sampleVFRDeparture samples a VFR departure from the given airport for a
 // manual launch slot. Note that it may fail without an error if it's having
 // trouble finding a route.
 func (s *Sim) sampleVFRDeparture(departureAirport av.ICAOAirportCode) (*Aircraft, error) {
-	ap, ok := s.State.Airports[departureAirport]
+	ap, ok := s.currentVFRTraffic().departing(departureAirport)
 	if !ok {
 		// This shouldn't happen...
 		return nil, nil
 	}
-	if !s.airportIsVMC(departureAirport) {
-		return nil, nil
-	}
-	randoms, route := s.sampleVFRFlight(ap)
-	if route != nil {
-		if !s.airportIsVMC(route.Destination) {
-			return nil, nil
-		}
-		return s.createUncontrolledVFRDeparture(departureAirport, route.Destination, route.Fleet,
-			route.Waypoints, s.currentCallsigns(), "")
-	}
-	if randoms == nil {
-		// This shouldn't happen either...
-		return nil, nil
-	}
-
-	// Sample destination airport: may be where we started from.
-	weights := s.vfrDestinationWeights()
-	arrive, ok := rand.SampleWeightedSeq(s.Rand, slices.Values(util.SortedMapKeys(s.State.DepartureAirports)),
-		func(ap av.ICAOAirportCode) float32 { return weights[ap] })
+	flight, ok := rand.SampleWeighted(s.Rand, s.openVFRFlights(ap.flights), vfrFlight.currentRate)
 	if !ok {
 		// Arrivals are backed up at every airport that is VMC, but a
 		// controller asked for this aircraft, so send it to one anyway.
-		arrive, ok = rand.SampleWeightedSeq(s.Rand, slices.Values(util.SortedMapKeys(s.State.DepartureAirports)),
-			func(ap av.ICAOAirportCode) float32 {
-				return util.Select(s.airportIsVMC(ap), s.State.Airports[ap].VFRRateSum(), 0)
-			})
+		flight, ok = rand.SampleWeighted(s.Rand, ap.flights, vfrFlight.currentRate)
 		if !ok {
 			return nil, nil
 		}
 	}
-
-	return s.createUncontrolledVFRDeparture(departureAirport, arrive, randoms.Fleet, nil, s.currentCallsigns(), "")
-}
-
-// vfrDestinationWeights gives the weight for sampling each airport as the
-// destination of a random VFR departure. Airports that are IMC weigh nothing,
-// and neither do those where arrivals are already backed up waiting to land,
-// so that we don't keep adding to the pile. Which those are takes a pass over
-// every aircraft in the sim, so they are counted once for all the airports
-// rather than once per airport.
-func (s *Sim) vfrDestinationWeights() map[av.ICAOAirportCode]float32 {
-	orbiting := make(map[av.ICAOAirportCode]int)
-	for _, ac := range s.Aircraft {
-		if isHoldingArrival(ac) {
-			orbiting[ac.ArrivalAirport]++
-		}
-	}
-
-	weights := make(map[av.ICAOAirportCode]float32, len(s.State.DepartureAirports))
-	for ap := range s.State.DepartureAirports {
-		if orbiting[ap] == 0 && s.airportIsVMC(ap) {
-			weights[ap] = s.State.Airports[ap].VFRRateSum()
-		}
-	}
-	return weights
+	return s.createUncontrolledVFRDeparture(departureAirport, flight.arrive, flight.fleet, flight.route,
+		s.currentCallsigns(), "")
 }
 
 // vfrDownwindOffset is how far to the side of the runway a departure's

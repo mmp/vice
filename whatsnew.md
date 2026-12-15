@@ -5,6 +5,7 @@
 - Flight model
   - Fixed bugs with "direct (fix), descend/climb via..."
   - Fixed bug where the wrong route could be chosen with STARs that serve multiple airports
+  - VFR traffic rates now vary based on time of day, weather, day of week, etc.
 - STARS
   - Fixed a few alignment bugs with datablock fields
   - Fixed rendering of target extent symbols in SINGLE radar mode

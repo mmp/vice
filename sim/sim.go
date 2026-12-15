@@ -197,6 +197,8 @@ type Sim struct {
 	vfrTerminalAlts map[av.ICAOAirportCode]int
 	vfrTakeoffs     map[av.ICAOAirportCode][2]math.Point2LL
 
+	vfrTraffic *vfrTraffic // use currentVFRTraffic
+
 	// Waypoint commands: commands to execute when aircraft pass specific fixes
 	waypointCommands map[TCP]map[string]string // tcp -> fix -> commands
 

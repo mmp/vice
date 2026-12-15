@@ -414,6 +414,7 @@ func (s *Sim) updateState() {
 			s.dropVoidAirportSwitch(ac)
 		}
 
+		s.slowVFRClocks()
 		s.possiblyRequestFlightFollowing()
 
 		s.processFutureFrequencyChanges()
