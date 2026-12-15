@@ -115,6 +115,35 @@ func TestMETARFlightConditions(t *testing.T) {
 	}
 }
 
+func TestMETARSkyAndPrecipitation(t *testing.T) {
+	for _, tc := range []struct {
+		name, raw     string
+		clear, precip bool
+	}{
+		{"clear", "KJFK 061351Z 18007KT 10SM CLR 22/18 A2985", true, false},
+		{"few clouds", "KJFK 061351Z 18007KT 10SM FEW050 22/18 A2985", false, false},
+		{"light rain", "KJFK 061351Z 18007KT 5SM -RA BR OVC020 12/11 A2985", false, true},
+		{"rain and snow", "KJFK 061351Z 18007KT 5SM RASN OVC020 01/M01 A2985", false, true},
+		{"heavy thunderstorm with rain", "KJFK 061351Z 18007KT 2SM +TSRA BKN030CB 22/18 A2985", false, true},
+		{"dry thunderstorm", "KJFK 061351Z 18007KT 10SM TS BKN060CB 32/12 A2985", false, true},
+		{"showers in the vicinity", "KJFK 061351Z 18007KT 10SM VCSH SCT040 22/18 A2985", false, false},
+		{"blowing snow", "KJFK 061351Z 32027KT 5SM BLSN CLR M05/M10 A2985", true, false},
+		{"freezing fog", "KJFK 061351Z 00000KT 1/4SM FZFG VV001 M05/M05 A2985", false, false},
+		{"rain in the remarks", "KJFK 061351Z 18007KT 10SM CLR 22/18 A2985 RMK AO2 RAB05E20 OVC", true, false},
+		{"no report", "", true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			m := METAR{Raw: tc.raw}
+			if c := m.IsClear(); c != tc.clear {
+				t.Errorf("IsClear = %v, want %v", c, tc.clear)
+			}
+			if p := m.HasPrecipitation(); p != tc.precip {
+				t.Errorf("HasPrecipitation = %v, want %v", p, tc.precip)
+			}
+		})
+	}
+}
+
 // The groups are read as the AWC's data API reads them.
 func TestParseMETARGroups(t *testing.T) {
 	type want struct {

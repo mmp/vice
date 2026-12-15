@@ -6,6 +6,7 @@ package wx
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -410,6 +411,25 @@ func (m METAR) HasObscuration() bool {
 		}
 	}
 	return false
+}
+
+// precipitationGroup matches a present weather group that gives
+// precipitation or a thunderstorm at the station, and not one that gives
+// weather in its vicinity or snow that the wind has raised.
+var precipitationGroup = regexp.MustCompile(`^[+-]?(TS|(TS|SH|FZ)?(DZ|RA|SN|SG|IC|PL|GR|GS|UP)+)$`)
+
+// HasPrecipitation returns true if the METAR reports precipitation or a
+// thunderstorm at the station.
+func (m METAR) HasPrecipitation() bool {
+	return util.SeqContainsFunc(strings.FieldsSeq(m.Observation()), precipitationGroup.MatchString)
+}
+
+// IsClear returns true if the METAR reports no clouds.
+func (m METAR) IsClear() bool {
+	return !util.SeqContainsFunc(strings.FieldsSeq(m.Observation()), func(f string) bool {
+		return slices.ContainsFunc([]string{"FEW", "SCT", "BKN", "OVC", "VV"},
+			func(cover string) bool { return strings.HasPrefix(f, cover) })
+	})
 }
 
 func METARForTime(metar []METAR, t time.Time) METAR {
