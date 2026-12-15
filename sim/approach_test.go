@@ -242,7 +242,7 @@ func TestSayApproachRequest(t *testing.T) {
 		t.Errorf("requests %v, want mostly the ILS or the visual, then the RNAV", counts)
 	}
 
-	s.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC004"}
+	setStationMETAR(s, "KJFK", wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC004"})
 	if counts := requests(); counts["Visual Approach Runway 22L"] > 0 {
 		t.Errorf("requests %v include a visual in IMC", counts)
 	}
@@ -305,7 +305,7 @@ func TestApproachRequestOffVisualOnlyRunway(t *testing.T) {
 	if id, _ := s.requestedApproach(ac); id == "I4R" {
 		t.Errorf("asked for %s in visual conditions; want an approach to 22L", id)
 	}
-	s.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC004"}
+	setStationMETAR(s, "KJFK", wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC004"})
 	if id, _ := s.requestedApproach(ac); id != "I4R" {
 		t.Errorf("asked for %q in instrument conditions; want I4R", id)
 	}

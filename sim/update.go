@@ -14,7 +14,6 @@ import (
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/util"
-	"github.com/mmp/vice/wx"
 )
 
 func (s *Sim) GetStateUpdate(tcw TCW) StateUpdate {
@@ -270,8 +269,7 @@ func (s *Sim) updateState() {
 				continue
 			}
 
-			arrivalMETAR := s.State.METAR[ac.ArrivalAirport]
-			updateResult := ac.Update(s.wxModel, s.State.SimTime, &arrivalMETAR, s.bravoAirspace, nil /* s.lg*/)
+			updateResult := ac.Update(s.wxModel, s.State.SimTime, s.arrivalMETAR(ac), s.bravoAirspace, nil /* s.lg*/)
 			passedWaypoint := updateResult.PassedWaypoint
 			ac.refreshSeenTraffic(now, s.Aircraft)
 
@@ -439,25 +437,6 @@ func (s *Sim) updateState() {
 
 		s.processInterfacilityVFR(s.State.SimTime)
 
-		// Advance METAR: drop old entries when sim time passes the next one's report time
-		for ap, metar := range s.METAR {
-			for len(metar) > 1 && s.State.SimTime.Time().After(metar[1].Time) {
-				metar = metar[1:]
-			}
-			s.METAR[ap] = metar
-			if len(metar) > 0 {
-				if s.State.METAR == nil {
-					s.State.METAR = make(map[av.ICAOAirportCode]wx.METAR)
-				}
-				old := s.State.METAR[ap]
-				if old.Raw != "" && old.Raw != metar[0].Raw {
-					if cur, ok := s.State.ATISLetter[ap]; ok {
-						s.State.ATISLetter[ap] = string(rune((cur[0]-'A'+1)%26 + 'A'))
-						s.ATISChangedTime[ap] = s.State.SimTime
-					}
-				}
-				s.State.METAR[ap] = metar[0]
-			}
-		}
+		s.updateShownMETAR()
 	}
 }

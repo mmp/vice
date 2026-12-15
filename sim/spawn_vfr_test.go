@@ -43,7 +43,7 @@ func seedWeatherAirports(t *testing.T, s *Sim) {
 }
 
 func setTestMETAR(s *Sim, icao av.ICAOAirportCode, raw string) {
-	s.State.METAR[icao] = wx.METAR{ICAO: string(icao), Raw: string(icao) + " " + raw}
+	setStationMETAR(s, icao, wx.METAR{ICAO: string(icao), Raw: string(icao) + " " + raw})
 }
 
 func TestVFRCloudTop(t *testing.T) {

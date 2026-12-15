@@ -7,8 +7,6 @@ package sim
 import (
 	"fmt"
 	"iter"
-	"maps"
-	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -58,7 +56,13 @@ type Sim struct {
 	wxProvider *wx.Provider
 	// traces, if set, records every aircraft's flight; see SetTraces.
 	traces *navtrace.Session
-	METAR  map[av.ICAOAirportCode][]wx.METAR
+
+	// METAR holds the reports the sim has loaded: those of its weather
+	// stations, over the span of its historical traffic, and those of any
+	// other station an ERAM controller asked to see.
+	METAR map[av.ICAOAirportCode][]wx.METAR
+	// WeatherStations are the stations whose weather the sim uses, sorted.
+	WeatherStations []av.ICAOAirportCode
 
 	ATISChangedTime map[av.ICAOAirportCode]Time
 
@@ -364,19 +368,22 @@ func NewSim(config NewSimConfiguration, lg *log.Logger) *Sim {
 
 	s.VoiceAssigner = NewVoiceAssigner(s.textRand)
 
-	// Load METAR data from local resources
-	windows, err := wx.GetMETARWindows(slices.Collect(maps.Keys(config.Airports)), config.StartTime, 24*time.Hour)
-	if err != nil {
+	if err := s.loadMETAR(config); err != nil {
 		lg.Errorf("%v", err)
-	} else {
-		for ap, metar := range windows {
-			s.addMETARWindow(ap, metar)
+	}
+	// The sim shows its airports' reports.
+	shown := make(map[av.ICAOAirportCode]wx.METAR)
+	for ap := range config.Airports {
+		if rs := s.METAR[ap]; len(rs) > 0 {
+			m := wx.METARForTime(rs, config.StartTime)
+			shown[ap] = m
+			s.ATISChangedTime[ap] = NewSimTime(m.Time)
 		}
 	}
 
 	s.ERAMComputer = makeERAMComputer(db.DB.ARTCCForFacility(config.Facility), s.LocalCodePool)
 
-	s.State = newCommonState(config, config.StartTime.UTC(), s.wxModel, s.METAR, s.Rand, lg)
+	s.State = newCommonState(config, config.StartTime.UTC(), s.wxModel, shown, s.Rand, lg)
 	s.ScenarioDefaultConsolidation = config.ControllerConfiguration.DefaultConsolidation
 	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
 
@@ -463,45 +470,6 @@ func (s *Sim) ReplayScenario(waypointCommands string, durationSpec string, lg *l
 	fmt.Printf("  Final aircraft count: %d\n", len(s.Aircraft))
 
 	return nil
-}
-
-// METARWindow reads the day of the airport's METAR reports that starts at the
-// sim's current time from the bundled resources: what AddMETAR adds for it.
-// It returns no reports for an airport the resources have none for.
-func (s *Sim) METARWindow(icao av.ICAOAirportCode) ([]wx.METAR, error) {
-	windows, err := wx.GetMETARWindows([]av.ICAOAirportCode{icao}, s.SimTime().Time(), 24*time.Hour)
-	if err != nil {
-		return nil, err
-	}
-	return windows[icao], nil
-}
-
-// AddMETAR adds METAR reports for icao so that future state updates carry
-// it in DynamicState.METAR. Returns av.ErrUnknownAirport if the ICAO is not
-// in the aviation database; silently no-ops when there are no reports or
-// when METAR has already been loaded for the airport.
-func (s *Sim) AddMETAR(icao av.ICAOAirportCode, metar []wx.METAR) error {
-	if _, ok := db.DB.LookupICAOAirport(icao); !ok {
-		return av.ErrUnknownAirport
-	}
-
-	if _, ok := s.METAR[icao]; ok || len(metar) == 0 {
-		return nil
-	}
-
-	s.addMETARWindow(icao, metar)
-	s.State.METAR[icao] = metar[0]
-
-	s.publish()
-	return nil
-}
-
-// addMETARWindow appends a window of METAR entries for icao to s.METAR and
-// sets s.ATISChangedTime[icao] to the first entry's observation time. Caller
-// is responsible for synchronization.
-func (s *Sim) addMETARWindow(icao av.ICAOAirportCode, metar []wx.METAR) {
-	s.ATISChangedTime[icao] = NewSimTime(metar[0].Time)
-	s.METAR[icao] = append(s.METAR[icao], metar...)
 }
 
 func (s *Sim) callsignForACID(acid ACID) (av.ADSBCallsign, bool) {

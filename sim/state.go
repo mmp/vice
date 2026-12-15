@@ -256,7 +256,7 @@ func makeDerivedState(s *Sim) DerivedState {
 }
 
 func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.Model,
-	metar map[av.ICAOAirportCode][]wx.METAR, r *rand.Rand, lg *log.Logger) *CommonState {
+	metar map[av.ICAOAirportCode]wx.METAR, r *rand.Rand, lg *log.Logger) *CommonState {
 	// Roll back the start time to account for prespawn
 	startTime = startTime.Add(-initialSimSeconds * time.Second)
 
@@ -319,11 +319,9 @@ func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.M
 		HandoffIDs: config.HandoffIDs,
 	}
 
-	// Grab initial METAR for each airport and assign initial ATIS letters
+	// Show each airport's METAR and assign initial ATIS letters
 	for ap, m := range util.SortedMap(metar) {
-		if len(m) > 0 {
-			ss.METAR[ap] = m[0]
-		}
+		ss.METAR[ap] = m
 		ss.ATISLetter[ap] = string(rune('A' + r.Intn(26)))
 	}
 

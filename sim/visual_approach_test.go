@@ -95,7 +95,7 @@ func NewVisualScenario(t *testing.T, airportLoc math.Point2LL, runway string, ac
 	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
 
 	sim := NewTestSim(lg)
-	sim.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 10SM BKN050"}
+	setStationMETAR(sim, "KJFK", wx.METAR{Raw: "KJFK 10SM BKN050"})
 	sim.State.Airports["KJFK"] = &av.Airport{
 		Location: airportLoc,
 		Approaches: map[string]*av.Approach{
@@ -110,7 +110,7 @@ func NewVisualScenario(t *testing.T, airportLoc math.Point2LL, runway string, ac
 
 // SetMETAR replaces the METAR for KJFK.
 func (vs *VisualScenario) SetMETAR(raw string) {
-	vs.Sim.State.METAR["KJFK"] = wx.METAR{Raw: raw}
+	setStationMETAR(vs.Sim, "KJFK", wx.METAR{Raw: raw})
 }
 
 // SetPosition moves the aircraft.
@@ -285,7 +285,7 @@ func makeVisualTestAircraftAlt(pos math.Point2LL, heading math.MagneticHeading, 
 // location, a VMC METAR, and a charted visual approach for the given runway.
 func makeVisualTestSim(airportLoc math.Point2LL, runway string) *Sim {
 	s := NewTestSim(testLogger())
-	s.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 10SM BKN050"}
+	setStationMETAR(s, "KJFK", wx.METAR{Raw: "KJFK 10SM BKN050"})
 	s.State.Airports["KJFK"] = &av.Airport{
 		Location: airportLoc,
 		Approaches: map[string]*av.Approach{

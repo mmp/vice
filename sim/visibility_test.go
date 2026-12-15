@@ -47,7 +47,7 @@ func TestCheckVisualEligibility(t *testing.T) {
 			name: "IMC conditions",
 			sim: func() *Sim {
 				s := makeVisualTestSim(airportLoc, "13L")
-				s.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 1SM OVC003"} // 1SM vis, 300ft ceiling
+				setStationMETAR(s, "KJFK", wx.METAR{Raw: "KJFK 1SM OVC003"}) // 1SM vis, 300ft ceiling
 				return s
 			}(),
 			ac:        makeVisualTestAircraft(math.Point2LL{0, 5.0 / 60}, 180),
@@ -69,7 +69,7 @@ func TestCheckVisualEligibility(t *testing.T) {
 			name: "No METAR available — assume VMC",
 			sim: func() *Sim {
 				s := makeVisualTestSim(airportLoc, "13L")
-				delete(s.State.METAR, "KJFK")
+				clearStationMETAR(s, "KJFK")
 				return s
 			}(),
 			ac:        makeVisualTestAircraft(math.Point2LL{0, 5.0 / 60}, 180),
@@ -81,7 +81,7 @@ func TestCheckVisualEligibility(t *testing.T) {
 			name: "No METAR available — still out of range",
 			sim: func() *Sim {
 				s := makeVisualTestSim(airportLoc, "13L")
-				delete(s.State.METAR, "KJFK")
+				clearStationMETAR(s, "KJFK")
 				return s
 			}(),
 			ac:        makeVisualTestAircraft(math.Point2LL{0, 30.0 / 60}, 180),
@@ -101,7 +101,7 @@ func TestCheckVisualEligibility(t *testing.T) {
 			name: "Low visibility, aircraft beyond vis range",
 			sim: func() *Sim {
 				s := makeVisualTestSim(airportLoc, "13L")
-				s.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 5SM BKN050"} // 5SM vis
+				setStationMETAR(s, "KJFK", wx.METAR{Raw: "KJFK 5SM BKN050"}) // 5SM vis
 				return s
 			}(),
 			ac:        makeVisualTestAircraft(math.Point2LL{0, 8.0 / 60}, 180), // 8nm out > 5SM
@@ -111,7 +111,7 @@ func TestCheckVisualEligibility(t *testing.T) {
 			name: "Good visibility, aircraft within vis range",
 			sim: func() *Sim {
 				s := makeVisualTestSim(airportLoc, "13L")
-				s.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 10SM BKN050"} // 10SM vis
+				setStationMETAR(s, "KJFK", wx.METAR{Raw: "KJFK 10SM BKN050"}) // 10SM vis
 				return s
 			}(),
 			ac:        makeVisualTestAircraft(math.Point2LL{0, 8.0 / 60}, 180), // 8nm out < 10SM
@@ -121,7 +121,7 @@ func TestCheckVisualEligibility(t *testing.T) {
 			name: "3SM visibility, aircraft at 5nm — beyond vis",
 			sim: func() *Sim {
 				s := makeVisualTestSim(airportLoc, "13L")
-				s.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 3SM BKN050"} // 3SM vis, VMC ceiling
+				setStationMETAR(s, "KJFK", wx.METAR{Raw: "KJFK 3SM BKN050"}) // 3SM vis, VMC ceiling
 				return s
 			}(),
 			ac:        makeVisualTestAircraft(math.Point2LL{0, 5.0 / 60}, 180), // 5nm > 3SM
@@ -131,7 +131,7 @@ func TestCheckVisualEligibility(t *testing.T) {
 			name: "VMC surface but aircraft above ceiling",
 			sim: func() *Sim {
 				s := makeVisualTestSim(airportLoc, "13L")
-				s.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 10SM BKN030"} // 3000ft ceiling, VMC
+				setStationMETAR(s, "KJFK", wx.METAR{Raw: "KJFK 10SM BKN030"}) // 3000ft ceiling, VMC
 				return s
 			}(),
 			ac:        makeVisualTestAircraftAlt(math.Point2LL{0, 5.0 / 60}, 180, 4000), // above ceiling (elev 0 + 3000)
@@ -141,7 +141,7 @@ func TestCheckVisualEligibility(t *testing.T) {
 			name: "VMC surface, aircraft below ceiling",
 			sim: func() *Sim {
 				s := makeVisualTestSim(airportLoc, "13L")
-				s.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 10SM BKN050"} // 5000ft ceiling
+				setStationMETAR(s, "KJFK", wx.METAR{Raw: "KJFK 10SM BKN050"}) // 5000ft ceiling
 				return s
 			}(),
 			ac:        makeVisualTestAircraftAlt(math.Point2LL{0, 5.0 / 60}, 180, 3000), // below ceiling (elev 0 + 5000)
@@ -262,14 +262,14 @@ func TestAirportVisibilityFallsBackToNearestMETAR(t *testing.T) {
 	vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
 
 	vs.AC.ArrivalAirport = "KXYZ"
-	vs.Sim.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC003"}
+	setStationMETAR(vs.Sim, "KJFK", wx.METAR{ICAO: "KJFK", Raw: "KJFK 1SM OVC003"})
 
 	if elig := vs.Sim.checkAirportVisibility(vs.AC); elig.Reason != visualEligibilityIMC {
 		t.Errorf("Reason = %v, want visualEligibilityIMC", elig.Reason)
 	}
 
 	// A sim with no weather at all still reads as VMC rather than IMC.
-	clear(vs.Sim.State.METAR)
+	clearAllStationMETAR(vs.Sim)
 	if elig := vs.Sim.checkAirportVisibility(vs.AC); !elig.Visible {
 		t.Errorf("Visible = false with no METAR, want true (reason %v)", elig.Reason)
 	}

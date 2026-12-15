@@ -308,7 +308,7 @@ func TestE2E_STTToSim(t *testing.T) {
 			s.Aircraft[av.ADSBCallsign(callsign)] = ac
 
 			// Add airport with matching approaches
-			s.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 10SM BKN050"}
+			sim.SetStationMETAR(s, "KJFK", wx.METAR{Raw: "KJFK 10SM BKN050"})
 			s.State.Airports["KJFK"] = &av.Airport{
 				Location: [2]float32{0, 0},
 				Approaches: map[string]*av.Approach{

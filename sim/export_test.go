@@ -65,6 +65,7 @@ func NewTestSim(lg *log.Logger) *Sim {
 		PrivilegedTCWs:      map[TCW]bool{tcw: true},
 		FutureFieldChecks:   make(map[av.ADSBCallsign]*FutureFieldCheck),
 		FutureTrafficChecks: make(map[av.ADSBCallsign]*FutureTrafficCheck),
+		ATISChangedTime:     make(map[av.ICAOAirportCode]Time),
 	}
 }
 
@@ -109,4 +110,10 @@ func E2ETCW() TCW { return TCW("TEST") }
 // package sim and reach it directly.)
 func LastAddressedCallsign(s *Sim, tcw TCW) av.ADSBCallsign {
 	return s.lastAddressedCallsign(tcw)
+}
+
+// SetStationMETAR makes m the report in force at the station, for the e2e
+// tests, which are in package sim_test.
+func SetStationMETAR(s *Sim, icao av.ICAOAirportCode, m wx.METAR) {
+	setStationMETAR(s, icao, m)
 }

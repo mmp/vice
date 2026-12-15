@@ -19,7 +19,6 @@ import (
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/traffic"
 	"github.com/mmp/vice/util"
-	"github.com/mmp/vice/wx"
 )
 
 const (
@@ -544,7 +543,10 @@ func (s *Sim) publishedFlights(lc *LaunchConfig) []traffic.Flight {
 		// This asks for the most the sim could ever reach, since the rate
 		// scale can be raised while the sim runs and the schedule is built
 		// only once.
-		flights, err := s.State.historicalFlights(lc, s.StartTime.Time(), MaxPublishedRateScale)
+		flights, err := s.State.historicalFlights(lc, s.StartTime.Time(), MaxPublishedRateScale,
+			func(airport av.ICAOAirportCode, t time.Time) bool {
+				return metarIMC(s.WeatherStations, s.METAR, airport, t)
+			})
 		if err != nil {
 			s.lg.Errorf("%v", err)
 		}
@@ -1329,48 +1331,22 @@ func delayScheduled[T any](entries []T, flight func(*T) *ScheduledFlight, inFlow
 }
 
 // historicalFlights returns the recorded flights at lc's airports over the
-// window a sim starting at start reads through at the given rate scale.
+// window a sim starting at start reads through at the given rate scale,
+// leaving out those that traffic.FilesIFR says were flown VFR; imc reports
+// whether the weather at an airport at a time was instrument conditions.
 // start also keys the decoded-cell cache, so the traffic preview and the sim
 // the user launches from it share one decode of the data.
-func (ss *CommonState) historicalFlights(lc *LaunchConfig, start time.Time, scale int) ([]traffic.Flight, error) {
+func (ss *CommonState) historicalFlights(lc *LaunchConfig, start time.Time, scale int,
+	imc func(av.ICAOAirportCode, time.Time) bool) ([]traffic.Flight, error) {
 	departureAirports, arrivalAirports := lc.IFRAirports()
 	flights, err := traffic.ReadFlightDataCellsAround(util.GetResourcesFS(),
 		traffic.FlightDataCells(departureAirports, arrivalAirports), start)
 	if err != nil {
 		return nil, fmt.Errorf("%s historical flight data: %w", ss.Facility, err)
 	}
-	from := start.Add(-time.Duration(scale) * PrespawnDuration)
-	until := start.Add(time.Duration(scale) * HistoricalFlightWindow)
+	from, until := historicalSpan(start, scale)
 	flights = traffic.SelectFlights(flights, departureAirports, arrivalAirports, db.DB.Airlines, from, until)
-	return dropVFRFlights(flights, from, until)
-}
-
-// dropVFRFlights removes the flights that traffic.FilesIFR says were flown
-// VFR. The weather is the METAR of the flight's airport or, if it has none,
-// of the nearest airport that does.
-func dropVFRFlights(flights []traffic.Flight, from, until time.Time) ([]traffic.Flight, error) {
-	stations, err := wx.METARAirports()
-	if err != nil {
-		return nil, err
-	}
-	reports := make(map[av.ICAOAirportCode][]wx.METAR)
-	for _, f := range flights {
-		if _, ok := reports[f.Airport]; ok {
-			continue
-		}
-		station, ok := wx.NearestMETARStation(f.Airport, stations)
-		if !ok {
-			reports[f.Airport] = nil
-			continue
-		}
-		windows, err := wx.GetMETARWindows([]av.ICAOAirportCode{station}, from, until.Sub(from))
-		if err != nil {
-			return nil, err
-		}
-		reports[f.Airport] = windows[station]
-	}
 	return util.FilterSlice(flights, func(f traffic.Flight) bool {
-		m := reports[f.Airport]
-		return traffic.FilesIFR(f, len(m) > 0 && !wx.METARForTime(m, f.Time()).IsVMC())
+		return traffic.FilesIFR(f, imc(f.Airport, f.Time()))
 	}), nil
 }

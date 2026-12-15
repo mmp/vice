@@ -119,7 +119,7 @@ func TestAirportAdvisoryIMC(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 	sim := makeVisualTestSim(airportLoc, "13L")
-	sim.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 1SM OVC003"} // IMC
+	setStationMETAR(sim, "KJFK", wx.METAR{Raw: "KJFK 1SM OVC003"}) // IMC
 
 	ac := makeVisualTestAircraft(math.Point2LL{0, 5.0 / 60}, 180)
 	intent := sim.handleAirportAdvisory(ac, 6, 5)
@@ -136,7 +136,7 @@ func TestAirportAdvisoryIMC(t *testing.T) {
 // what the controller calls rather than saying they're in the clouds.
 func TestVFRInIMCKeepsLooking(t *testing.T) {
 	sim, ac := makeTrafficInSightSim(t)
-	sim.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1/2SM FG OVC002"}
+	setStationMETAR(sim, "KJFK", wx.METAR{ICAO: "KJFK", Raw: "KJFK 1/2SM FG OVC002"})
 	addTraffic(sim, ac, "DAL456", -2, 0, 0) // 2 NM ahead
 
 	trafficCall := func() speech.TrafficAdvisoryResponse {
@@ -191,7 +191,7 @@ func TestAirportAdvisoryAboveCeiling(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 	sim := makeVisualTestSim(airportLoc, "13L")
-	sim.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 10SM BKN030"} // 3000ft ceiling, VMC
+	setStationMETAR(sim, "KJFK", wx.METAR{Raw: "KJFK 10SM BKN030"}) // 3000ft ceiling, VMC
 
 	// Aircraft at 4000ft, above ceiling (elev 0 + 3000 = 3000).
 	ac := makeVisualTestAircraftAlt(math.Point2LL{0, 5.0 / 60}, 180, 4000)
@@ -209,7 +209,7 @@ func TestAirportAdvisoryLowVisibility(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 	sim := makeVisualTestSim(airportLoc, "13L")
-	sim.State.METAR["KJFK"] = wx.METAR{Raw: "KJFK 5SM BKN050"} // 5SM visibility, no obscuration phenomena
+	setStationMETAR(sim, "KJFK", wx.METAR{Raw: "KJFK 5SM BKN050"}) // 5SM visibility, no obscuration phenomena
 
 	// Aircraft at 8nm, beyond 5SM visibility → "looking" with out-of-range reason
 	// (reduced surface vis alone without an obscuration phenomenon is "too far", not "obscured").
@@ -229,7 +229,7 @@ func TestAirportAdvisoryObscuration(t *testing.T) {
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 	sim := makeVisualTestSim(airportLoc, "13L")
 	metar := wx.METAR{Raw: "KJFK 10SM HZ BKN050"}
-	sim.State.METAR["KJFK"] = metar
+	setStationMETAR(sim, "KJFK", metar)
 
 	ac := makeVisualTestAircraft(math.Point2LL{}, 180)
 	distanceNM := metar.EffectiveVisualRange(ac.Altitude(), 0) + 1
@@ -778,7 +778,7 @@ func TestTrafficInSightInquiryQueuedTrafficNotVisible(t *testing.T) {
 	// IMC at the nearest reporting station forces trafficIsVisible to return
 	// false regardless of geometry. ICAO must be set so the METAR is selected
 	// by nearestMETAR.
-	sim.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1/4SM BR OVC003"}
+	setStationMETAR(sim, "KJFK", wx.METAR{ICAO: "KJFK", Raw: "KJFK 1/4SM BR OVC003"})
 	addTraffic(sim, ac, "DAL456", -1, 0, 0)
 
 	queued := &FutureTrafficCheck{TrafficCallsign: "DAL456", Time: sim.State.SimTime.Add(15 * time.Second)}
@@ -887,7 +887,7 @@ func TestTrafficInSightInquiryReaffirmationRespectsIMC(t *testing.T) {
 	sim, ac := makeTrafficInSightSim(t)
 	traffic := addTrafficAtBearing(sim, ac, "DAL456", 180, 2, 0)
 	ac.Sightings.RecordTraffic(traffic.ADSBCallsign, sim.State.SimTime)
-	sim.State.METAR["KJFK"] = wx.METAR{ICAO: "KJFK", Raw: "KJFK 1/4SM BR OVC003"}
+	setStationMETAR(sim, "KJFK", wx.METAR{ICAO: "KJFK", Raw: "KJFK 1/4SM BR OVC003"})
 
 	intent := sim.handleTrafficInSightInquiry(ac)
 	ti, ok := intent.(speech.TrafficAdvisoryIntent)

@@ -16,7 +16,6 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
-	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/util"
 
@@ -294,6 +293,16 @@ func GetMETARHistory(airports []av.ICAOAirportCode) (map[av.ICAOAirportCode][]ME
 	return history, nil
 }
 
+// METARStationsAt returns the stations that the bundled resources have
+// reports from in the month that t falls in, sorted.
+func METARStationsAt(t time.Time) ([]av.ICAOAirportCode, error) {
+	m, err := bundledMETARMonth(t)
+	if err != nil || m == nil {
+		return nil, err
+	}
+	return util.MapSlice(m.Stations(), func(st string) av.ICAOAirportCode { return av.ICAOAirportCode(st) }), nil
+}
+
 // METARAirports returns the airports that the bundled resources have METAR
 // reports for.
 func METARAirports() ([]av.ICAOAirportCode, error) {
@@ -312,28 +321,6 @@ func METARAirports() ([]av.ICAOAirportCode, error) {
 		}
 	}
 	return util.SortedMapKeys(airports), nil
-}
-
-// NearestMETARStation returns the airport itself if it is one of the stations
-// and otherwise the station closest to it.
-func NearestMETARStation(airport av.ICAOAirportCode, stations []av.ICAOAirportCode) (av.ICAOAirportCode, bool) {
-	if slices.Contains(stations, airport) {
-		return airport, true
-	}
-	ap, ok := db.DB.Airports[airport]
-	if !ok {
-		return "", false
-	}
-	var nearest av.ICAOAirportCode
-	var nearestDistance float32
-	for _, station := range stations {
-		if sp, ok := db.DB.Airports[station]; ok {
-			if d := math.NMDistance2LL(ap.Location, sp.Location); nearest == "" || d < nearestDistance {
-				nearest, nearestDistance = station, d
-			}
-		}
-	}
-	return nearest, nearest != ""
 }
 
 var facilityIntervals struct {
