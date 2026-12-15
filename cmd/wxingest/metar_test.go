@@ -8,6 +8,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"fmt"
 	"io"
 	"slices"
 	"strings"
@@ -25,10 +26,11 @@ import (
 )
 
 // memBackend is a StorageBackend that holds its objects in memory and lists
-// and reads them as GCS does.
+// and reads them as GCS does. It logs its stores and deletes in order.
 type memBackend struct {
 	mu      sync.Mutex
 	objects map[string][]byte
+	log     []string
 }
 
 func (m *memBackend) List(path string) (map[string]int64, error) {
@@ -83,6 +85,7 @@ func (m *memBackend) Store(path string, r io.Reader) (int64, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.objects[path] = b
+	m.log = append(m.log, "store "+path)
 	return int64(len(b)), nil
 }
 
@@ -100,6 +103,7 @@ func (m *memBackend) Delete(path string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	delete(m.objects, path)
+	m.log = append(m.log, "delete "+path)
 	return nil
 }
 
@@ -242,25 +246,37 @@ func TestBatchScrapedMETAR(t *testing.T) {
 }
 
 // Months ingested before a station's re-identification was known have its
-// reports handed to the current identifier.
+// reports handed to the current identifier, also when a run that stopped
+// partway already handed over some of them.
 func TestFoldRenamedStations(t *testing.T) {
 	initZstdEncoders()
 	db.InitDB()
 	sb := &memBackend{objects: make(map[string][]byte)}
 
-	when := time.Date(2026, 8, 1, 12, 0, 0, 0, time.UTC)
-	month := wx.NewMETARMonth()
-	if err := month.SetRecords("KPBI", []wx.METARRecord{{Time: when, Raw: "KPBI 011153Z 09008KT 10SM FEW030 30/24 A3001"}}); err != nil {
-		t.Fatal(err)
-	}
-	if err := storeMETARMonth(sb, wx.METARMonthPath(when), month); err != nil {
-		t.Fatal(err)
+	// August was folded by a run that stopped before September and before
+	// it stored the manifest.
+	aug, sep := time.Date(2026, 8, 1, 12, 0, 0, 0, time.UTC), time.Date(2026, 9, 1, 12, 0, 0, 0, time.UTC)
+	for _, r := range []struct {
+		station string
+		when    time.Time
+		raw     string
+	}{
+		{"KDJT", aug, "KDJT 011153Z 09008KT 10SM FEW030 30/24 A3001"},
+		{"KPBI", sep, "KPBI 011153Z 10008KT 10SM FEW030 31/24 A3002"},
+	} {
+		month := wx.NewMETARMonth()
+		if err := month.SetRecords(r.station, []wx.METARRecord{{Time: r.when, Raw: r.raw}}); err != nil {
+			t.Fatal(err)
+		}
+		if err := storeMETARMonth(sb, wx.METARMonthPath(r.when), month); err != nil {
+			t.Fatal(err)
+		}
 	}
 	manifest := wx.NewManifest()
-	if err := manifest.SetFacilityTimestamps("KPBI", []time.Time{when}); err != nil {
+	if err := manifest.SetFacilityTimestamps("KPBI", []time.Time{aug, sep}); err != nil {
 		t.Fatal(err)
 	}
-	if err := storeManifest(sb, manifest, wx.ManifestPath("metar"), ""); err != nil {
+	if err := storeMETARManifest(sb, manifest); err != nil {
 		t.Fatal(err)
 	}
 
@@ -268,14 +284,130 @@ func TestFoldRenamedStations(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	m, err := readMETARMonth(sb, wx.METARMonthPath(when))
+	for when, raw := range map[time.Time]string{
+		aug: "KDJT 011153Z 09008KT 10SM FEW030 30/24 A3001",
+		sep: "KDJT 011153Z 10008KT 10SM FEW030 31/24 A3002",
+	} {
+		m, err := readMETARMonth(sb, wx.METARMonthPath(when))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := m.Stations(); !slices.Equal(got, []string{"KDJT"}) {
+			t.Errorf("%s: stations %v, want KDJT", when.Format("2006-01"), got)
+		}
+		if rs, _ := m.Records("KDJT"); len(rs) != 1 || rs[0].Raw != raw {
+			t.Errorf("%s: KDJT reports %q, want %q", when.Format("2006-01"), rs, raw)
+		}
+	}
+
+	m, err := readMETARManifest(sb)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := m.Stations(); !slices.Equal(got, []string{"KDJT"}) {
-		t.Errorf("stations %v, want KDJT", got)
+	if ts, ok := m.GetTimestamps("KDJT"); !ok || !slices.EqualFunc(ts, []time.Time{aug, sep}, time.Time.Equal) {
+		t.Errorf("manifest KDJT times %v, want %v and %v", ts, aug, sep)
 	}
-	if rs, _ := m.Records("KDJT"); len(rs) != 1 || rs[0].Raw != "KDJT 011153Z 09008KT 10SM FEW030 30/24 A3001" {
-		t.Errorf("KDJT reports %q", rs)
+	if _, ok := m.GetTimestamps("KPBI"); ok {
+		t.Error("manifest still has KPBI")
+	}
+}
+
+// A rebuild from the archive that stopped before it stored the manifest is
+// done again, over the months it already stored, and the manifest covers
+// everything in them.
+func TestIngestMETARRedoesRebuild(t *testing.T) {
+	initZstdEncoders()
+	db.InitDB()
+	sb := &memBackend{objects: make(map[string][]byte)}
+
+	var zb bytes.Buffer
+	zw := zip.NewWriter(&zb)
+	for i, name := range []string{"scrape/metar/KJFK/2026-08-01T12:00:00Z.txt", "scrape/metar/KJFK/2026-09-01T12:00:00Z.txt"} {
+		w, _ := zw.Create(name)
+		w.Write(awcJSON("KJFK", fmt.Sprintf("2026-0%d-01T12:00:00.000Z", 8+i),
+			fmt.Sprintf("METAR KJFK 011151Z 3601%dKT 10SM CLR 20/10 A3001", i)))
+	}
+	zw.Close()
+	sb.objects["archive/metar/2026-09-02T00:00:00Z.zip"] = zb.Bytes()
+
+	// The stopped run stored August only.
+	aug := time.Date(2026, 8, 1, 12, 0, 0, 0, time.UTC)
+	month := wx.NewMETARMonth()
+	if err := month.SetRecords("KJFK", []wx.METARRecord{{Time: aug, Raw: "METAR KJFK 011151Z 36010KT 10SM CLR 20/10 A3001"}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := storeMETARMonth(sb, wx.METARMonthPath(aug), month); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := ingestMETAR(sb); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, p := range []string{"metar/2026-08.msgpack", "metar/2026-09.msgpack"} {
+		m, err := readMETARMonth(sb, p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if rs, _ := m.Records("KJFK"); len(rs) != 1 {
+			t.Errorf("%s: %d KJFK reports, want 1", p, len(rs))
+		}
+	}
+	m, err := readMETARManifest(sb)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ts, _ := m.GetTimestamps("KJFK"); len(ts) != 2 {
+		t.Errorf("manifest has %d KJFK times, want 2", len(ts))
+	}
+}
+
+// A batch's scraped objects are deleted only after the months and the
+// manifest that hold their reports are stored.
+func TestIngestMETARStoresBeforeDeleting(t *testing.T) {
+	initZstdEncoders()
+	db.InitDB()
+	sb := &memBackend{objects: make(map[string][]byte)}
+	if err := storeMETARManifest(sb, wx.NewManifest()); err != nil {
+		t.Fatal(err)
+	}
+	sb.objects["scrape/metar/KJFK/2026-12-01T02:00:00Z.txt"] = awcJSON("KJFK",
+		"2026-12-01T01:00:00.000Z", "METAR KJFK 010051Z 36010KT 10SM CLR 20/10 A3001")
+	sb.log = nil
+
+	if err := ingestMETAR(sb); err != nil {
+		t.Fatal(err)
+	}
+
+	stores := func(p string) int { return slices.Index(sb.log, "store "+p) }
+	deleted := slices.Index(sb.log, "delete scrape/metar/KJFK/2026-12-01T02:00:00Z.txt")
+	if deleted < 0 || stores("metar/2026-12.msgpack") < 0 || stores(wx.ManifestPath("metar")) < 0 ||
+		stores("metar/2026-12.msgpack") > deleted || stores(wx.ManifestPath("metar")) > deleted {
+		t.Errorf("stores and deletes in the order %q", sb.log)
+	}
+}
+
+// With no months, -manifests-only stores no manifest, which would tell the
+// next ingest that the months were built.
+func TestRebuildMETARManifestWithoutMonths(t *testing.T) {
+	initZstdEncoders()
+	sb := &memBackend{objects: make(map[string][]byte)}
+	if err := rebuildMETARManifest(sb); err == nil {
+		t.Error("no error with no months")
+	}
+	if m, err := readMETARManifest(sb); m != nil || err != nil {
+		t.Errorf("manifest %v, error %v; want none", m, err)
+	}
+}
+
+// A correction is kept over the report it corrects, whichever arrives first.
+func TestMergeMETARPrefersCorrections(t *testing.T) {
+	when := time.Date(2026, 12, 5, 14, 0, 0, 0, time.UTC)
+	original := wx.METARRecord{Time: when, Raw: "METAR KPWK 051352Z 02007KT 9SM BKN005 OVC011 10/09 A3002 RMK AO2 SLP167 T01000094"}
+	corrected := wx.METARRecord{Time: when, Raw: "METAR KPWK 051352Z COR VRB07KT 9SM BKN005 OVC011 10/09 A3002 RMK AO2 SLP167 T01000094"}
+	for _, rs := range [][2]wx.METARRecord{{original, corrected}, {corrected, original}} {
+		if got := mergeMETAR(rs[:1], rs[1:]); len(got) != 1 || got[0].Raw != corrected.Raw {
+			t.Errorf("merged %q, want the correction", got)
+		}
 	}
 }

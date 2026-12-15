@@ -100,11 +100,8 @@ type METARGroups struct {
 func ParseMETARGroups(raw string) METARGroups {
 	var g METARGroups
 	body, remarks, _ := strings.Cut(raw, " RMK ")
-	corrected := false
 	for f := range strings.FieldsSeq(body) {
 		switch {
-		case f == "COR":
-			corrected = true
 		case g.WindSpeed == nil && parseMETARWind(f, &g):
 		case g.Temperature == nil && parseMETARTemperatures(f, &g):
 		case g.Altimeter == nil && len(f) == 5 && f[0] == 'A' && allDigits(f[1:]):
@@ -122,7 +119,7 @@ func ParseMETARGroups(raw string) METARGroups {
 			continue
 		}
 		temp := tenthsCelsius(f[1:5])
-		if corrected && g.Temperature != nil && math.Abs(temp-*g.Temperature) > 1 {
+		if IsMETARCorrection(raw) && g.Temperature != nil && math.Abs(temp-*g.Temperature) > 1 {
 			break
 		}
 		g.Temperature = &temp
@@ -200,6 +197,13 @@ func makeMETARs(icao string, rs []METARRecord, lo, hi int) []METAR {
 		metars[i] = makeMETAR(icao, rs[lo+i].Time, rs[lo+i].Raw, g)
 	}
 	return metars
+}
+
+// IsMETARCorrection reports whether the report corrects one sent before it
+// for the same observation.
+func IsMETARCorrection(raw string) bool {
+	body, _, _ := strings.Cut(raw, " RMK ")
+	return slices.Contains(strings.Fields(body), "COR")
 }
 
 // parseMETARWind reads a wind group such as 27015G25KT or VRB03KT.

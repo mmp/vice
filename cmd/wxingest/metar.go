@@ -32,12 +32,17 @@ import (
 const metarBatchBytes = 512 << 20
 
 // ingestMETAR merges the scraped METAR into the monthly METAR objects, one
-// batch of scraped objects at a time. Each batch is merged into the months
-// that its reports fall in, the months are stored, and then the batch's
-// objects are zipped into archive/metar and deleted. An object that arrives
-// while ingest runs is left for the next run. If there are no monthly objects
-// yet, they are first built from archive/metar.
-func ingestMETAR(sb StorageBackend) (err error) {
+// batch of scraped objects at a time. An object that arrives while ingest
+// runs is left for the next run.
+//
+// Nothing is deleted until what replaces it is stored, so a run that stops
+// partway loses nothing. A batch's objects are zipped into archive/metar as
+// they are read. Then the months are stored, then the manifest, and only then
+// are the objects deleted; the next run merges a batch that stopped short
+// again. If there is no manifest, the months are built from archive/metar
+// first, and the manifest is stored only once that is done, so a rebuild that
+// stops short is started over. Deleting the manifest thus rebuilds the months.
+func ingestMETAR(sb StorageBackend) error {
 	if taskCount > 1 {
 		return errors.New("METAR ingest must run as a single task")
 	}
@@ -46,32 +51,17 @@ func ingestMETAR(sb StorageBackend) (err error) {
 		return rebuildMETARManifest(sb)
 	}
 
-	months, err := listMETARMonths(sb)
+	manifest, err := readMETARManifest(sb)
 	if err != nil {
 		return err
 	}
-
-	manifest := wx.NewManifest()
-	if len(months) > 0 {
-		var raw wx.RawManifest
-		if err := sb.ReadObject(wx.ManifestPath("metar"), &raw); err != nil {
-			return fmt.Errorf("%s: %w; rebuild it with -manifests-only", wx.ManifestPath("metar"), err)
-		}
-		manifest = wx.MakeManifest(raw)
-	}
-
-	// The manifest follows the months as they are stored but is itself stored
-	// once, at the end, even after an error: each store takes an encoder from
-	// a pool of zstd encoders, which hold on to their memory once used.
-	defer func() {
-		if serr := storeManifest(sb, manifest, wx.ManifestPath("metar"), "metar-manifest.msgpack.zst"); err == nil {
-			err = serr
-		}
-	}()
-
-	if len(months) == 0 {
-		LogInfo("No monthly METAR objects; building them from archive/metar")
+	if manifest == nil {
+		LogInfo("No METAR manifest; building the monthly METAR objects from archive/metar")
+		manifest = wx.NewManifest()
 		if err := rebuildMETARFromArchive(sb, manifest); err != nil {
+			return err
+		}
+		if err := storeMETARManifest(sb, manifest); err != nil {
 			return err
 		}
 	}
@@ -96,6 +86,22 @@ func ingestMETAR(sb StorageBackend) (err error) {
 		LogInfo("Ingested METAR batch %d of %d", i+1, len(batches))
 	}
 	return nil
+}
+
+// readMETARManifest returns the METAR manifest, or nil if there is none.
+func readMETARManifest(sb StorageBackend) (*wx.Manifest, error) {
+	p := wx.ManifestPath("metar")
+	var raw wx.RawManifest
+	if err := sb.ReadObject(p, &raw); errors.Is(err, storage.ErrObjectNotExist) {
+		return nil, nil
+	} else if err != nil {
+		return nil, fmt.Errorf("%s: %w", p, err)
+	}
+	return wx.MakeManifest(raw), nil
+}
+
+func storeMETARManifest(sb StorageBackend, manifest *wx.Manifest) error {
+	return storeManifest(sb, manifest, wx.ManifestPath("metar"), "metar-manifest.msgpack.zst")
 }
 
 // listMETARMonths returns the paths of the monthly METAR objects.
@@ -146,9 +152,10 @@ func batchScrapedMETAR(scraped map[string]int64) [][]string {
 }
 
 // ingestMETARBatch reads the scraped objects, zipping them into archivePath
-// as it goes, merges their reports into the months, and deletes the objects.
-// An object that can't be decoded is archived and deleted with the rest, so
-// that it isn't read again on every run; one that can't be read is left.
+// as it goes, merges their reports into the months, stores the manifest, and
+// deletes the objects. An object that can't be decoded is archived and
+// deleted with the rest, so that it isn't read again on every run; one that
+// can't be read is left.
 func ingestMETARBatch(sb StorageBackend, manifest *wx.Manifest, paths []string, archivePath string) error {
 	type scrapedObject struct {
 		path string
@@ -219,8 +226,11 @@ func ingestMETARBatch(sb StorageBackend, manifest *wx.Manifest, paths []string, 
 	if err := mergeMETARRecords(sb, manifest, records); err != nil {
 		return err
 	}
+	if err := storeMETARManifest(sb, manifest); err != nil {
+		return err
+	}
 
-	// Only now that the reports are safely in the months.
+	// Only now that the reports are safely in the months and the manifest.
 	eg = errgroup.Group{}
 	eg.SetLimit(*nWorkers)
 	for _, p := range archived {
@@ -352,7 +362,8 @@ func (b metarByMonth) add(records map[string][]wx.METARRecord) {
 }
 
 // mergeMETARRecords merges the records into their months, stores those
-// months, and adds the records' times to the manifest.
+// months, and adds the times of the merged stations' reports in them to the
+// manifest, so that the manifest covers whatever the months hold.
 func mergeMETARRecords(sb StorageBackend, manifest *wx.Manifest, byMonth metarByMonth) error {
 	for _, p := range util.SortedMapKeys(byMonth) {
 		added := make(map[string][]time.Time)
@@ -370,13 +381,14 @@ func mergeMETARRecords(sb StorageBackend, manifest *wx.Manifest, byMonth metarBy
 				if err != nil {
 					return fmt.Errorf("%s %s: %w", p, st, err)
 				}
-				if err := month.SetRecords(st, mergeMETAR(existing, rs)); err != nil {
+				merged := mergeMETAR(existing, rs)
+				if err := month.SetRecords(st, merged); err != nil {
 					return fmt.Errorf("%s: %w", p, err)
 				}
 
 				mu.Lock()
 				defer mu.Unlock()
-				added[st] = append(added[st], util.MapSlice(rs, func(r wx.METARRecord) time.Time { return r.Time })...)
+				added[st] = metarTimes(merged)
 				return nil
 			})
 		}
@@ -396,6 +408,10 @@ func mergeMETARRecords(sb StorageBackend, manifest *wx.Manifest, byMonth metarBy
 	return nil
 }
 
+func metarTimes(rs []wx.METARRecord) []time.Time {
+	return util.MapSlice(rs, func(r wx.METARRecord) time.Time { return r.Time })
+}
+
 // addMETARTimes adds times to the station's report times in the manifest.
 func addMETARTimes(manifest *wx.Manifest, station string, times []time.Time) error {
 	if old, ok := manifest.GetTimestamps(station); ok {
@@ -406,13 +422,17 @@ func addMETARTimes(manifest *wx.Manifest, station string, times []time.Time) err
 }
 
 // mergeMETAR returns the records of a and b in time order, with one report
-// for each time. Of two with the same time, it keeps the one whose text sorts
-// first, so that the result doesn't depend on the order they arrived in.
+// for each time. Of two with the same time, it keeps a correction over the
+// report it corrects, and otherwise the one whose text sorts first, so that
+// the result doesn't depend on the order they arrived in.
 func mergeMETAR(a, b []wx.METARRecord) []wx.METARRecord {
 	recs := slices.Concat(a, b)
 	slices.SortFunc(recs, func(a, b wx.METARRecord) int {
 		if c := a.Time.Compare(b.Time); c != 0 {
 			return c
+		}
+		if ac, bc := wx.IsMETARCorrection(a.Raw), wx.IsMETARCorrection(b.Raw); ac != bc {
+			return util.Select(ac, -1, 1)
 		}
 		return strings.Compare(a.Raw, b.Raw)
 	})
@@ -456,7 +476,10 @@ func storeMETARMonth(sb StorageBackend, p string, month *wx.METARMonth) error {
 // has re-identified to the current identifier, rewriting it in the reports'
 // text so that the station reads as one continuous series across the change.
 // Ingest gives new reports the current identifier as it reads them; this
-// catches the months ingested before the change was known.
+// catches the months ingested before the change was known. A month's reports
+// move in a single store of it, and the manifest, stored last, still lists
+// the old identifier until every month is done, so a run that stops partway
+// is finished by the next one.
 func foldRenamedStations(sb StorageBackend, manifest *wx.Manifest) error {
 	for previous, current := range db.RenamedAirports {
 		times, ok := manifest.GetTimestamps(string(previous))
@@ -468,7 +491,7 @@ func foldRenamedStations(sb StorageBackend, manifest *wx.Manifest) error {
 		for _, t := range times {
 			months[wx.METARMonthPath(t)] = true
 		}
-		var records []wx.METARRecord
+		n := 0
 		for _, p := range util.SortedMapKeys(months) {
 			month, err := readMETARMonth(sb, p)
 			if err != nil {
@@ -478,33 +501,53 @@ func foldRenamedStations(sb StorageBackend, manifest *wx.Manifest) error {
 			if err != nil {
 				return fmt.Errorf("%s %s: %w", p, previous, err)
 			}
-			for _, r := range rs {
-				r.Raw = strings.ReplaceAll(r.Raw, string(previous), string(current))
-				records = append(records, r)
+			if len(rs) > 0 {
+				for i := range rs {
+					rs[i].Raw = strings.ReplaceAll(rs[i].Raw, string(previous), string(current))
+				}
+				existing, err := month.Records(string(current))
+				if err != nil {
+					return fmt.Errorf("%s %s: %w", p, current, err)
+				}
+				if err := month.SetRecords(string(current), mergeMETAR(existing, rs)); err != nil {
+					return fmt.Errorf("%s: %w", p, err)
+				}
+				month.Remove(string(previous))
+				if err := storeMETARMonth(sb, p, month); err != nil {
+					return err
+				}
+				n += len(rs)
 			}
-			month.Remove(string(previous))
-			if err := storeMETARMonth(sb, p, month); err != nil {
+
+			// Also for a month that an earlier run folded.
+			cur, err := month.Records(string(current))
+			if err != nil {
+				return fmt.Errorf("%s %s: %w", p, current, err)
+			}
+			if err := addMETARTimes(manifest, string(current), metarTimes(cur)); err != nil {
 				return err
 			}
 		}
 
 		manifest.RemoveFacility(string(previous))
-		byMonth := make(metarByMonth)
-		byMonth.add(map[string][]wx.METARRecord{string(current): records})
-		if err := mergeMETARRecords(sb, manifest, byMonth); err != nil {
+		if err := storeMETARManifest(sb, manifest); err != nil {
 			return err
 		}
-		LogInfo("%s: folded %d METAR records into %s", previous, len(records), current)
+		LogInfo("%s: folded %d METAR records into %s", previous, n, current)
 	}
 	return nil
 }
 
 // rebuildMETARManifest regenerates the METAR manifest from the monthly
-// METAR objects; used by -manifests-only.
+// METAR objects; used by -manifests-only. With no months, it stores nothing:
+// an empty manifest would tell the next ingest that the months are built.
 func rebuildMETARManifest(sb StorageBackend) error {
 	months, err := listMETARMonths(sb)
 	if err != nil {
 		return err
+	}
+	if len(months) == 0 {
+		return errors.New("no monthly METAR objects; ingest without -manifests-only builds them from archive/metar")
 	}
 
 	// A month at a time, so as not to hold every station's times at once.
@@ -519,10 +562,10 @@ func rebuildMETARManifest(sb StorageBackend) error {
 			if err != nil {
 				return fmt.Errorf("%s %s: %w", p, st, err)
 			}
-			if err := addMETARTimes(manifest, st, util.MapSlice(rs, func(r wx.METARRecord) time.Time { return r.Time })); err != nil {
+			if err := addMETARTimes(manifest, st, metarTimes(rs)); err != nil {
 				return err
 			}
 		}
 	}
-	return storeManifest(sb, manifest, wx.ManifestPath("metar"), "metar-manifest.msgpack.zst")
+	return storeMETARManifest(sb, manifest)
 }
