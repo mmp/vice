@@ -1964,7 +1964,7 @@
                     <tr>
                       <td>"max_distance"</td>
                       <td>Number</td>
-                      <td>Maximum distance in nautical miles from center before aircraft are deleted. If unspecified, the default is 125 nautical miles for STARS facilities and 400 nautical miles for ERAM facilities.</td>
+                      <td>The distance in nautical miles from the center beyond which aircraft are deleted. An aircraft that spawns farther out is deleted only after it flies inside this distance and then out again. If unspecified, the default is 200 nautical miles for STARS facilities and 400 nautical miles for ERAM facilities.</td>
                     </tr>
                     <tr>
                       <td>"range"</td>
@@ -5413,6 +5413,9 @@
                 enter the TRACON.  "inbound_flows" has two members, "arrivals" and
                 "overflights", each of which is an array of arrival and overflight
                 specifiers, respectively.
+              </p>
+              <p>Aircraft spawn at the start of their route. The spawn point must be within 300 nautical miles of
+                the facility's center for a TRACON and within 1,000 nautical miles for an ARTCC.
               </p>
               <p><i>vice</i> allows specifying multiple arrival and
                 overflight procedures together so that it can sequence

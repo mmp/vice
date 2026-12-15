@@ -395,8 +395,11 @@ func (s *Sim) updateState() {
 				}
 			}
 
-			// Cull far-away aircraft
-			if math.NMDistance2LL(ac.Position(), s.State.Center) > s.State.FacilityAdaptation.CullDistance(s.State.Facility) {
+			// Cull aircraft that leave. An aircraft that spawns beyond the cull
+			// distance is kept until it has flown inside it.
+			if math.NMDistance2LL(ac.Position(), s.State.Center) <= s.State.FacilityAdaptation.CullDistance(s.State.Facility) {
+				ac.CameWithinCullDistance = true
+			} else if ac.CameWithinCullDistance {
 				s.lg.Debug("culled far-away aircraft", slog.String("adsb_callsign", string(callsign)))
 				s.deleteAircraft(ac, DeleteCulled)
 			}

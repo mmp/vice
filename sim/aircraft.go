@@ -106,6 +106,11 @@ type Aircraft struct {
 	WaitingForLaunch  bool // for departures
 	MissingFlightPlan bool
 
+	// CameWithinCullDistance is set once the aircraft is within the
+	// facility's cull distance of the center. Only then does the sim delete
+	// it for flying beyond that distance.
+	CameWithinCullDistance bool
+
 	// Departure related state
 	DepartureContactAltitude float32 // 0 = waiting for /tc point, -1 = already contacted departure
 	ReportDepartureHeading   bool    // true if runway has multiple exit headings

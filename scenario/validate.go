@@ -31,6 +31,19 @@ func checkArrivalSpawnAltitude(arr av.Arrival, e *util.ErrorLogger) {
 	}
 }
 
+// checkSpawnDistance reports an inbound route whose aircraft spawn farther
+// from the facility's center than an ARTCC's or a TRACON's traffic plausibly
+// comes from. A misspelled fix that names one far away is the usual cause.
+func checkSpawnDistance(sg *Group, spawn av.Waypoint, e *util.ErrorLogger) {
+	limit := util.Select(db.DB.IsARTCC(sg.facility()), float32(1000), float32(300))
+	if d := math.NMDistance2LL(spawn.Location, sg.FacilityConfig.FacilityAdaptation.Center.Point2LL); d > limit {
+		// A "spawn" offset prefixes the fix's name with "_".
+		fix := strings.TrimPrefix(spawn.Fix, "_")
+		e.ErrorString("aircraft spawn at %q, %.0f nm from the facility's center; they must spawn within %.0f nm%s",
+			fix, d, limit, av.SuggestFixes(sg, fix, math.Point2LL{}))
+	}
+}
+
 // checkRouteSpawnAltitude checks the arrival's initial altitudes against one
 // of its routes.
 func checkRouteSpawnAltitude(arr av.Arrival, route av.WaypointArray, e *util.ErrorLogger) {

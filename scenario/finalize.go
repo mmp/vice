@@ -357,10 +357,16 @@ func (sg *Group) Finalize(e *util.ErrorLogger, catalogs map[string]map[string]*C
 			flow.Arrivals[i].Finalize(sg, sg.NmPerLongitude, sg.MagneticVariation,
 				sg.Airports, sg.FacilityConfig.ControlPositions, sg.FacilityConfig.FacilityAdaptation.CheckScratchpad, e)
 			checkArrivalSpawnAltitude(flow.Arrivals[i], e)
+			if wp, ok := flow.Arrivals[i].FirstWaypoint(); ok {
+				checkSpawnDistance(sg, wp, e)
+			}
 		}
 		for i := range flow.Overflights {
 			flow.Overflights[i].Finalize(sg, sg.NmPerLongitude, sg.MagneticVariation,
 				sg.Airports, sg.FacilityConfig.ControlPositions, sg.FacilityConfig.FacilityAdaptation.CheckScratchpad, e)
+			if wps := flow.Overflights[i].Waypoints; len(wps) > 0 {
+				checkSpawnDistance(sg, wps[0], e)
+			}
 		}
 
 		e.Pop()

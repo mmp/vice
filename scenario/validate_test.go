@@ -233,6 +233,43 @@ func TestCheckLocationsSuggestsNearbyFixes(t *testing.T) {
 	}
 }
 
+// TestCheckSpawnDistance checks that aircraft may spawn up to 300 nm from a
+// TRACON's center and 1,000 nm from an ARTCC's, and that an error for a spawn
+// beyond that offers the similarly-spelled fix that was likely meant.
+func TestCheckSpawnDistance(t *testing.T) {
+	center := math.Point2LL{-94.71, 39.30}
+	oldDB := db.DB
+	db.DB = &db.StaticDatabase{
+		ARTCCs: map[string]db.ARTCC{"ZKC": {}},
+		Fixes:  map[string]db.Fix{"PAOLE": {Id: "PAOLE", Location: math.Point2LL{-94.8, 38.6}}},
+	}
+	t.Cleanup(func() { db.DB = oldDB })
+
+	for _, c := range []struct {
+		sg      *Group
+		nmNorth float32
+		want    bool
+	}{
+		{&Group{TRACON: "MCI"}, 290, false},
+		{&Group{TRACON: "MCI"}, 310, true},
+		{&Group{ARTCC: "ZKC"}, 990, false},
+		{&Group{ARTCC: "ZKC"}, 1010, true},
+	} {
+		c.sg.FacilityConfig.FacilityAdaptation.Center.Point2LL = center
+		spawn := av.Waypoint{Fix: "PAOLA", Location: math.Point2LL{center[0], center[1] + c.nmNorth/60}}
+
+		var e util.ErrorLogger
+		checkSpawnDistance(c.sg, spawn, &e)
+		errs := e.String()
+		if got := errs != ""; got != c.want {
+			t.Errorf("%s at %.0f nm: got error %q, want one: %v", c.sg.facility(), c.nmNorth, errs, c.want)
+		}
+		if c.want && !strings.Contains(errs, "Did you mean: PAOLE") {
+			t.Errorf("%s at %.0f nm: expected PAOLE to be suggested, got %q", c.sg.facility(), c.nmNorth, errs)
+		}
+	}
+}
+
 // TestCheckExitVariants checks that a runway launching two categories' routes
 // to one gate is reported when the routes admit the same aircraft, since
 // published traffic would then be placed on whichever sorts first.
