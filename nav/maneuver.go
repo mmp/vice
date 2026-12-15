@@ -169,7 +169,7 @@ type LateralManeuver struct {
 	// the procedure turn this maneuver is part of; the maneuver begins as
 	// the aircraft crosses the procedure turn fix outbound.
 	ProcedureTurnAltitude float32
-	Waypoint              av.Waypoint
+	Waypoint              av.Waypoint // the one whose action groups gave the maneuver, if any
 	Actions               av.WaypointActions
 	// ResumeFix, if set, names the route fix the maneuver joins the leg to:
 	// when it completes, the route is taken up from there. Until then the
@@ -241,6 +241,15 @@ func (m *LateralManeuver) targetHeading(nav *Nav, wxs wx.Sample) math.MagneticHe
 		return nav.headingForTrack(m.Track, wxs)
 	}
 	return m.Heading
+}
+
+// turnTo returns the direction the aircraft turns to hdg, the maneuver's
+// target heading.
+func (m *LateralManeuver) turnTo(nav *Nav, hdg math.MagneticHeading) av.TurnDirection {
+	if m.Waypoint.Fix == "" {
+		return m.Turn
+	}
+	return routeTurn(nav.FlightState.Heading, hdg, m.Turn)
 }
 
 // radialSteeringPoint returns the point to steer toward to join the given
@@ -425,7 +434,7 @@ func (nav *Nav) flyManeuvers(maneuvers *[]LateralManeuver, wxs wx.Sample, simTim
 			nav.resumeRouteAt(m.ResumeFix, m.Until.InterceptCourse)
 		}
 		if len(*maneuvers) == 0 {
-			return maneuverResult{heading: heading, turn: m.Turn, completed: true}
+			return maneuverResult{heading: heading, turn: m.turnTo(nav, heading), completed: true}
 		}
 		// Recompute heading for the new maneuver
 		m = &(*maneuvers)[0]
@@ -438,7 +447,7 @@ func (nav *Nav) flyManeuvers(maneuvers *[]LateralManeuver, wxs wx.Sample, simTim
 		heading = m.targetHeading(nav, wxs)
 	}
 
-	return maneuverResult{heading: heading, turn: m.Turn}
+	return maneuverResult{heading: heading, turn: m.turnTo(nav, heading)}
 }
 
 ///////////////////////////////////////////////////////////////////////////

@@ -491,8 +491,6 @@ func (nav *Nav) targetHeading(callsign string, wxs wx.Sample, simTime Time) stee
 			pTarget = nav.Waypoints[0].Location
 			if nav.Heading.Turn != nil {
 				st.turn = *nav.Heading.Turn
-			} else if t := nav.Waypoints[0].Turn(); t != av.TurnClosest {
-				st.turn = t
 			}
 		}
 
@@ -506,6 +504,9 @@ func (nav *Nav) targetHeading(callsign string, wxs wx.Sample, simTime Time) stee
 		}
 
 		st.heading = math.TrueToMagnetic(trueHdg, fs.MagneticVariation)
+		if nav.Heading.Turn == nil && nav.Heading.Arc == nil {
+			st.turn = routeTurn(fs.Heading, st.heading, nav.Waypoints[0].Turn())
+		}
 	}
 
 	// A turn direction is for the turn onto the heading or leg. Once the

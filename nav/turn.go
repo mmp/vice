@@ -93,6 +93,22 @@ func TurnAngle(from, to math.MagneticHeading, turn av.TurnDirection) float32 {
 	}
 }
 
+// maxRouteTurn is the largest turn, in degrees, made in the direction that a
+// route gives for it.
+const maxRouteTurn = 300
+
+// routeTurn returns the direction of a turn for which the route gives one. A
+// route also gives the direction of a turn of only a few degrees. The wind
+// and the aircraft's position can then put the new heading just to the other
+// side of the nose, so that a turn in the given direction would be a circle.
+// The aircraft turns the closest way instead.
+func routeTurn(from, to math.MagneticHeading, turn av.TurnDirection) av.TurnDirection {
+	if TurnAngle(from, to, turn) > maxRouteTurn {
+		return av.TurnClosest
+	}
+	return turn
+}
+
 // isTurnRight determines if the turn from currentHdg to targetHdg should
 // be a right turn, given the specified av.TurnDirection.
 func isTurnRight(currentHdg, targetHdg float32, turn av.TurnDirection) bool {

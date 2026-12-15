@@ -999,6 +999,81 @@ func TestTurnDirectionIsForTheTurnOntoTheLeg(t *testing.T) {
 	}
 }
 
+// TestSmallRouteTurnIsNotACircle verifies that when a route gives the
+// direction of a turn of a few degrees and the new heading is just to the
+// other side of the nose, the aircraft turns the short way to it.
+func TestSmallRouteTurnIsNotACircle(t *testing.T) {
+	const course = 20 // true, from a to b
+	a := math.Offset2LL(db.DB.Airports["KJFK"].Location, math.TrueHeading(350), 40)
+	b := math.Offset2LL(a, math.TrueHeading(course), 14)
+	c := math.Offset2LL(b, math.TrueHeading(course+3), 14)
+	magneticVariation, err := db.DB.MagneticGrid.Lookup(db.DB.Airports["KJFK"].Location)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mag := int(math.Round(float32(math.TrueToMagnetic(math.TrueHeading(course), magneticVariation))))
+
+	for _, tc := range []struct {
+		name          string
+		route         string
+		initialOffset float32 // the aircraft's heading relative to the course
+		windFrom      float32 // relative to the course
+		windKts       float32
+	}{
+		{
+			name:          "FixJustRightOfTheNose",
+			route:         a.DMSString() + "/ld " + b.DMSString() + " " + c.DMSString(),
+			initialOffset: -5,
+		},
+		{
+			name:     "WindCorrectionIsToTheRight",
+			route:    a.DMSString() + "/ld " + b.DMSString() + " " + c.DMSString(),
+			windFrom: 90,
+			windKts:  40,
+		},
+		{
+			name:  "NextLegIsToTheRight",
+			route: a.DMSString() + " " + b.DMSString() + "/ld " + c.DMSString(),
+		},
+		{
+			// Tracking the course, the aircraft is already crabbed to the
+			// left of the heading that it is to turn left to.
+			name:     "HeadingAfterATrack",
+			route:    fmt.Sprintf("%s %s/t%03d/@d3.0/l%03d %s", a.DMSString(), b.DMSString(), mag, mag-3, c.DMSString()),
+			windFrom: -90,
+			windKts:  40,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := NewArrivalFlight(t, ArrivalConfig{
+				Waypoints:        tc.route,
+				DepartureAirport: "KMCO",
+				ArrivalAirport:   "KJFK",
+				AircraftType:     "A320",
+				InitialAltitude:  11000,
+				InitialSpeed:     250,
+				AssignedAltitude: 11000,
+			}).SetWind(course+tc.windFrom, tc.windKts)
+			// The aircraft starts at a, having passed it.
+			f.nav.Waypoints = f.nav.Waypoints[1:]
+			fs := &f.nav.FlightState
+			fs.Heading = math.OffsetHeading(fs.Heading, tc.initialOffset)
+
+			// Until it passes c, the aircraft stays close to the course.
+			for range 400 {
+				f.Step(1)
+				if f.nav.Waypoints[0].Location == f.nav.FlightState.ArrivalAirportLocation {
+					break
+				}
+				hdg := math.MagneticToTrue(fs.Heading, fs.MagneticVariation)
+				if d := math.HeadingDifference(hdg, course); d > 30 {
+					t.Fatalf("heading %.0f is %.0f degrees off the course %d", hdg, d, course)
+				}
+			}
+		})
+	}
+}
+
 // TestExpectDirectReducesDelay verifies that calling ExpectDirect before
 // DirectFix results in a shorter pilot delay.
 func TestExpectDirectReducesDelay(t *testing.T) {
