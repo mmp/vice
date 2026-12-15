@@ -688,6 +688,11 @@ func (c *category) writeStatus(w io.Writer, start time.Time) bool {
 	defer c.mu.Unlock()
 
 	src, age := c.oldestFetch(start)
+	if src == "" && c.overdueAfter != 0 {
+		// A category with a schedule but nothing to fetch, as METAR is
+		// before it has stations, is as late as a source never fetched.
+		age = time.Since(start)
+	}
 	ok := c.overdueAfter == 0 || age <= c.overdueAfter
 
 	state := "ok"
@@ -702,9 +707,11 @@ func (c *category) writeStatus(w io.Writer, start time.Time) bool {
 	}
 	if src != "" {
 		fmt.Fprintf(w, ", oldest fetch %s %s ago", src, age.Round(time.Second))
-		if !ok {
-			fmt.Fprintf(w, ", expected within %s", c.overdueAfter)
-		}
+	} else if c.overdueAfter != 0 {
+		fmt.Fprintf(w, ", nothing to fetch for %s", age.Round(time.Second))
+	}
+	if !ok {
+		fmt.Fprintf(w, ", expected within %s", c.overdueAfter)
 	}
 	fmt.Fprintf(w, " (%d uploads, %d failures)\n", c.uploads, c.failures)
 

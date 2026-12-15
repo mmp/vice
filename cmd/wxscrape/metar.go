@@ -5,9 +5,9 @@
 package main
 
 import (
+	"bufio"
 	"cmp"
 	"context"
-	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -103,8 +103,10 @@ func fetchMETAR(ctx context.Context, bucket *storage.BucketHandle, c *category) 
 
 // refreshMETARStations looks up the METAR stations and returns them, after
 // storing them at wx.METARStationsPath, so that a restart has them to check a
-// lookup against. It returns current instead if the lookup fails or changes
-// the number of stations by more than metarStationsChange.
+// lookup against. It returns current instead if the lookup fails, changes
+// the number of stations by more than metarStationsChange, or can't be
+// stored: then the next refresh sees the same change and tries again, and the
+// stored list stays the one being fetched.
 func refreshMETARStations(ctx context.Context, bucket *storage.BucketHandle, current []string) []string {
 	found, err := findMETARStations()
 	if err != nil {
@@ -122,13 +124,20 @@ func refreshMETARStations(ctx context.Context, bucket *storage.BucketHandle, cur
 	LogInfo("%d METAR stations; added %v, removed %v", len(found), added, removed)
 
 	if len(added) > 0 || len(removed) > 0 {
-		w := bucket.Object(wx.METARStationsPath).NewWriter(ctx)
-		_, err := io.WriteString(w, strings.Join(found, "\n")+"\n")
-		if cerr := w.Close(); err == nil {
-			err = cerr
-		}
-		if err != nil {
-			LogError("%s: %v", wx.METARStationsPath, err)
+		if !doWithBackoff(func() Status {
+			w := bucket.Object(wx.METARStationsPath).NewWriter(ctx)
+			_, err := io.WriteString(w, strings.Join(found, "\n")+"\n")
+			if cerr := w.Close(); err == nil {
+				err = cerr
+			}
+			if err != nil {
+				LogError("%s: %v", wx.METARStationsPath, err)
+				return StatusTransientFailure
+			}
+			return StatusSuccess
+		}) {
+			LogError("%s: unable to store; keeping the %d stations from before", wx.METARStationsPath, len(current))
+			return current
 		}
 	}
 	return found
@@ -261,6 +270,8 @@ func backfillMETAR(ctx context.Context, bucket *storage.BucketHandle, since stri
 		if start, err = time.Parse(time.DateOnly, since); err != nil {
 			return fmt.Errorf("-since: %w", err)
 		}
+	} else if len(first) == 0 {
+		return fmt.Errorf("%s has no reports to start from; give -since", wx.ManifestPath("metar"))
 	} else {
 		start = slices.MinFunc(slices.Collect(maps.Values(first)), time.Time.Compare).Truncate(24 * time.Hour)
 	}
@@ -398,16 +409,13 @@ func fetchIEMMETAR(stations []string, from, to time.Time) (map[string][]awcMETAR
 			from.Format(time.RFC3339), to.Format(time.RFC3339), util.Select(special, 4, 3))
 
 		var rows [][]string
-		if !doWithBackoff(func() Status { return getCSV(url, &rows) }) {
+		if !doWithBackoff(func() Status { return getIEMRows(url, &rows) }) {
 			return nil, fmt.Errorf("%s: unable to fetch METAR", url)
 		}
 		// IEM throttles each address to a request a second.
 		time.Sleep(2 * time.Second)
 
-		for _, row := range rows[1:] { // skip the header
-			if len(row) != 3 {
-				continue
-			}
+		for _, row := range rows {
 			obs, err := time.Parse("2006-01-02 15:04", row[1])
 			if err != nil {
 				LogError("%s: %v", row[1], err)
@@ -476,8 +484,12 @@ func regularSpecialMinutes(rs []iemReport) map[int]bool {
 	return regular
 }
 
-// getCSV reads the CSV that url returns into rows.
-func getCSV(url string, rows *[][]string) Status {
+// getIEMRows reads the station, time, and report text of each row that an
+// IEM request returns into rows. IEM doesn't quote the text, which may hold a
+// quote or a comma, so a row's first two commas end its first two fields. A
+// report with a byte outside printable ASCII is garbled; IEM has a few, while
+// the AWC drops them, so they are dropped here as well.
+func getIEMRows(url string, rows *[][]string) Status {
 	resp, err := httpClient.Get(url)
 	if err != nil {
 		LogError("%s: %v", url, err)
@@ -489,15 +501,33 @@ func getCSV(url string, rows *[][]string) Status {
 		LogError("%s: HTTP status code %d", url, resp.StatusCode)
 		return StatusTransientFailure
 	}
-	r := csv.NewReader(resp.Body)
-	r.FieldsPerRecord = -1
-	if *rows, err = r.ReadAll(); err != nil {
+	return readIEMRows(url, resp.Body, rows)
+}
+
+func readIEMRows(url string, r io.Reader, rows *[][]string) Status {
+	*rows = nil
+	sc := bufio.NewScanner(r)
+	if !sc.Scan() || strings.TrimSuffix(sc.Text(), "\r") != "station,valid,metar" {
+		LogError("%s: unexpected response", url)
+		return StatusTransientFailure
+	}
+	garbled := 0
+	for sc.Scan() {
+		line := strings.TrimSuffix(sc.Text(), "\r")
+		if strings.ContainsFunc(line, func(r rune) bool { return r < ' ' || r > '~' }) {
+			garbled++
+			continue
+		}
+		if row := strings.SplitN(line, ",", 3); len(row) == 3 {
+			*rows = append(*rows, row)
+		}
+	}
+	if err := sc.Err(); err != nil {
 		LogError("%s: %v", url, err)
 		return StatusTransientFailure
 	}
-	if len(*rows) == 0 || !slices.Equal((*rows)[0], []string{"station", "valid", "metar"}) {
-		LogError("%s: unexpected response", url)
-		return StatusTransientFailure
+	if garbled > 0 {
+		LogInfo("%s: dropped %d garbled reports", url, garbled)
 	}
 	return StatusSuccess
 }

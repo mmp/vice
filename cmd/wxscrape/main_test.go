@@ -87,6 +87,16 @@ func TestCategoryFreshness(t *testing.T) {
 			overdueAfter: 0,
 			wantOK:       true,
 		},
+		{
+			name:         "a schedule but nothing to fetch, inside the grace",
+			overdueAfter: 26 * time.Hour,
+			wantOK:       true,
+		},
+		{
+			name:         "a schedule but nothing to fetch, past the grace",
+			overdueAfter: time.Hour,
+			wantOK:       false,
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			c := newTestCategory(tc.overdueAfter, tc.ages, tc.order...)

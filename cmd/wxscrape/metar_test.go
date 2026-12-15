@@ -6,6 +6,8 @@ package main
 
 import (
 	"encoding/json"
+	"slices"
+	"strings"
 	"testing"
 	"time"
 )
@@ -87,5 +89,26 @@ func TestPlausibleStationChange(t *testing.T) {
 		if got := plausibleStationChange(tc.before, tc.n); got != tc.want {
 			t.Errorf("%d -> %d: got %v, expected %v", tc.before, tc.n, got, tc.want)
 		}
+	}
+}
+
+// A report holding a quote or a comma is read whole, and a garbled one, as
+// IEM has a few of, is dropped; these are from IEM's November 2026 data.
+func TestReadIEMRows(t *testing.T) {
+	body := "station,valid,metar\r\n" +
+		"NFE,2026-11-26 00:58,KNFE 260058Z AUTj5\x10\"E33KT 4SM -RA BR OVC016 14/12 A3024 RMK AO2 PK WN@/z\x02\x15\x14&(NSLP242 P0001 T01390122\r\n" +
+		"NXP,2026-11-13 17:54,KNXP 131754Z AUTO 00000KT 10SMm3 z\x02 %\x02j RJ\x13*S080 T01940044 10194 20117 56005 $\n" +
+		"NFE,2026-11-26 01:58,KNFE 260158Z AUTO 03012KT 4SM -RA BR OVC016 14/12 A3024 RMK AO2 \"QUOTED\", TEXT\n"
+	var rows [][]string
+	if st := readIEMRows("test", strings.NewReader(body), &rows); st != StatusSuccess {
+		t.Fatalf("status %v", st)
+	}
+	want := [][]string{{"NFE", "2026-11-26 01:58", `KNFE 260158Z AUTO 03012KT 4SM -RA BR OVC016 14/12 A3024 RMK AO2 "QUOTED", TEXT`}}
+	if !slices.EqualFunc(rows, want, slices.Equal) {
+		t.Errorf("rows %q, want %q", rows, want)
+	}
+
+	if st := readIEMRows("test", strings.NewReader("<html>busy</html>\n"), &rows); st != StatusTransientFailure {
+		t.Errorf("status %v for a response without the header", st)
 	}
 }
