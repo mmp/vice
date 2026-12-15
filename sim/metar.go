@@ -47,24 +47,22 @@ func historicalSpan(start time.Time, scale int) (time.Time, time.Time) {
 	return start.Add(-time.Duration(scale) * PrespawnDuration), start.Add(time.Duration(scale) * HistoricalFlightWindow)
 }
 
-// loadMETAR loads the reports of the sim's weather stations over the
-// longest span of historical traffic that its schedule may draw on, which
-// covers its first day.
-func (s *Sim) loadMETAR(config NewSimConfiguration) error {
-	stations, err := metarStations(config.Airports, config.Center, config.FacilityAdaptation.CullDistance(config.Facility),
-		config.StartTime)
+// loadWeatherStations returns the weather stations of a sim starting at
+// start, sorted, and their reports over the longest span of historical
+// traffic that its schedule may draw on, which covers its first day. The
+// stations are those of metarStations that have reports in that span.
+func loadWeatherStations(airports map[av.ICAOAirportCode]*av.Airport, center math.Point2LL, cull float32,
+	start time.Time) ([]av.ICAOAirportCode, map[av.ICAOAirportCode][]wx.METAR, error) {
+	stations, err := metarStations(airports, center, cull, start)
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
-	from, until := historicalSpan(config.StartTime, MaxPublishedRateScale)
+	from, until := historicalSpan(start, MaxPublishedRateScale)
 	reports, err := wx.GetMETARWindows(stations, from, until.Sub(from))
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
-
-	s.METAR = reports
-	s.WeatherStations = util.FilterSlice(stations, func(st av.ICAOAirportCode) bool { return len(reports[st]) > 0 })
-	return nil
+	return util.FilterSlice(stations, func(st av.ICAOAirportCode) bool { return len(reports[st]) > 0 }), reports, nil
 }
 
 // nearestMETARStation returns the one of the stations closest to p.

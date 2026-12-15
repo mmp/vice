@@ -14,7 +14,6 @@ import (
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/traffic"
 	"github.com/mmp/vice/util"
-	"github.com/mmp/vice/wx"
 )
 
 // This is what a facility engineering tool asks about a scenario. Two of the
@@ -282,12 +281,8 @@ func (ss *CommonState) PublishedTrafficReport(q TrafficQuery) (PublishedTraffic,
 	case TrafficSourceHistorical:
 		report.End = q.Start.Add(HistoricalFlightWindow)
 		// The weather that a sim starting then would use.
-		stations, err := metarStations(ss.Airports, ss.Center, ss.FacilityAdaptation.CullDistance(ss.Facility), q.Start)
-		if err != nil {
-			return PublishedTraffic{}, err
-		}
-		from, until := historicalSpan(q.Start, 1)
-		reports, err := wx.GetMETARWindows(stations, from, until.Sub(from))
+		stations, reports, err := loadWeatherStations(ss.Airports, ss.Center,
+			ss.FacilityAdaptation.CullDistance(ss.Facility), q.Start)
 		if err != nil {
 			return PublishedTraffic{}, err
 		}

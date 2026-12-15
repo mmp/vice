@@ -368,9 +368,12 @@ func NewSim(config NewSimConfiguration, lg *log.Logger) *Sim {
 
 	s.VoiceAssigner = NewVoiceAssigner(s.textRand)
 
-	if err := s.loadMETAR(config); err != nil {
+	stations, reports, err := loadWeatherStations(config.Airports, config.Center,
+		config.FacilityAdaptation.CullDistance(config.Facility), config.StartTime)
+	if err != nil {
 		lg.Errorf("%v", err)
 	}
+	s.WeatherStations, s.METAR = stations, reports
 	// The sim shows its airports' reports.
 	shown := make(map[av.ICAOAirportCode]wx.METAR)
 	for ap := range config.Airports {
