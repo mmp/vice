@@ -150,14 +150,22 @@ var metarGroupKinds = []struct {
 }
 
 // makeMETARs returns the reports rs[lo:hi], which are in time order, with the
-// values read from their text. A group that a report lacks, as when an
-// automated station's sensor is out, is taken from the nearest earlier report
-// in rs that has it or, failing that, the nearest later one: the weather is
-// taken not to have changed. A group that no report in rs has stays missing.
+// values read from their text. Of reports for the same time, which are in the
+// order they were taken, it returns only the last: that is the one in force.
+// A group that a report lacks, as when an automated station's sensor is out,
+// is taken from the nearest earlier report in rs that has it or, failing
+// that, the nearest later one: the weather is taken not to have changed. A
+// group that no report in rs has stays missing.
 func makeMETARs(icao string, rs []METARRecord, lo, hi int) []METAR {
-	gs := make([]METARGroups, hi-lo)
-	for i := range gs {
-		gs[i] = ParseMETARGroups(rs[lo+i].Raw)
+	var kept []int
+	for i := lo; i < hi; i++ {
+		if i+1 == hi || !rs[i+1].Time.Equal(rs[i].Time) {
+			kept = append(kept, i)
+		}
+	}
+	gs := make([]METARGroups, len(kept))
+	for j, i := range kept {
+		gs[j] = ParseMETARGroups(rs[i].Raw)
 	}
 
 	for _, kind := range metarGroupKinds {
@@ -193,8 +201,8 @@ func makeMETARs(icao string, rs []METARRecord, lo, hi int) []METAR {
 	}
 
 	metars := make([]METAR, len(gs))
-	for i, g := range gs {
-		metars[i] = makeMETAR(icao, rs[lo+i].Time, rs[lo+i].Raw, g)
+	for j, g := range gs {
+		metars[j] = makeMETAR(icao, rs[kept[j]].Time, rs[kept[j]].Raw, g)
 	}
 	return metars
 }

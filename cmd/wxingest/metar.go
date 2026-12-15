@@ -422,13 +422,23 @@ func addMETARTimes(manifest *wx.Manifest, station string, times []time.Time) err
 }
 
 // mergeMETAR returns the records of a and b in time order, with one report
-// for each time. Of two with the same time, it keeps a correction over the
-// report it corrects, and otherwise the one whose text sorts first, so that
-// the result doesn't depend on the order they arrived in.
+// for each observation. Reports for the same time are in the order they were
+// taken: a special taken on the hour shares its time with the routine report
+// taken just before, and comes after it. Of two reports of one observation,
+// it keeps a correction over the report it corrects, and otherwise the one
+// whose text sorts first, so that the result doesn't depend on the order
+// they arrived in.
 func mergeMETAR(a, b []wx.METARRecord) []wx.METARRecord {
-	recs := slices.Concat(a, b)
-	slices.SortFunc(recs, func(a, b wx.METARRecord) int {
+	type keyed struct {
+		wx.METARRecord
+		observed time.Time
+	}
+	recs := util.MapSlice(slices.Concat(a, b), func(r wx.METARRecord) keyed { return keyed{r, metarObserved(r)} })
+	slices.SortFunc(recs, func(a, b keyed) int {
 		if c := a.Time.Compare(b.Time); c != 0 {
+			return c
+		}
+		if c := a.observed.Compare(b.observed); c != 0 {
 			return c
 		}
 		if ac, bc := wx.IsMETARCorrection(a.Raw), wx.IsMETARCorrection(b.Raw); ac != bc {
@@ -436,7 +446,34 @@ func mergeMETAR(a, b []wx.METARRecord) []wx.METARRecord {
 		}
 		return strings.Compare(a.Raw, b.Raw)
 	})
-	return slices.CompactFunc(recs, func(a, b wx.METARRecord) bool { return a.Time.Equal(b.Time) })
+	recs = slices.CompactFunc(recs, func(a, b keyed) bool {
+		return a.Time.Equal(b.Time) && a.observed.Equal(b.observed)
+	})
+	return util.MapSlice(recs, func(r keyed) wx.METARRecord { return r.METARRecord })
+}
+
+// metarObserved returns when the report was taken, from its DDHHMMZ group:
+// the time with that day, hour, and minute closest to the report's time,
+// which may be in the month before or after it. A report without the group
+// gives the zero time, so it comes first among reports for its time.
+func metarObserved(r wx.METARRecord) time.Time {
+	body, _, _ := strings.Cut(r.Raw, " RMK ")
+	for f := range strings.FieldsSeq(body) {
+		g, err := time.Parse("021504Z", f)
+		if err != nil {
+			continue
+		}
+		var observed time.Time
+		t := r.Time.UTC()
+		for m := -1; m <= 1; m++ {
+			c := time.Date(t.Year(), t.Month()+time.Month(m), g.Day(), g.Hour(), g.Minute(), 0, 0, time.UTC)
+			if c.Day() == g.Day() && (observed.IsZero() || c.Sub(t).Abs() < observed.Sub(t).Abs()) {
+				observed = c
+			}
+		}
+		return observed
+	}
+	return time.Time{}
 }
 
 // readMETARMonth reads the monthly METAR object at p, or returns an empty

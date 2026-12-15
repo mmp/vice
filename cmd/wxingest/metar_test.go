@@ -411,3 +411,82 @@ func TestMergeMETARPrefersCorrections(t *testing.T) {
 		}
 	}
 }
+
+// Every observation is kept, in the order taken, also when several share a
+// report time; repeats of one observation are dropped. The reports are from
+// the scrape.
+func TestMergeMETARKeepsEachObservation(t *testing.T) {
+	at := func(s string) time.Time {
+		t, err := time.Parse(time.RFC3339, s)
+		if err != nil {
+			panic(err)
+		}
+		return t
+	}
+	for _, tc := range []struct {
+		name string
+		in   []wx.METARRecord
+		want []string
+	}{
+		{
+			name: "a special on the hour",
+			in: []wx.METARRecord{
+				{Time: at("2026-12-05T04:00:00Z"), Raw: "SPECI KABE 050400Z 00000KT 4SM -RA BR BKN006 OVC012 11/10 A3009"},
+				{Time: at("2026-12-05T04:00:00Z"), Raw: "METAR KABE 050351Z 00000KT 2 1/2SM +RA BR BKN006 OVC011 11/10 A3010"},
+				{Time: at("2026-12-05T04:00:00Z"), Raw: "METAR KABE 050351Z 00000KT 2 1/2SM +RA BR BKN006 OVC011 11/10 A3010"},
+			},
+			want: []string{
+				"METAR KABE 050351Z 00000KT 2 1/2SM +RA BR BKN006 OVC011 11/10 A3010",
+				"SPECI KABE 050400Z 00000KT 4SM -RA BR BKN006 OVC012 11/10 A3009",
+			},
+		},
+		{
+			name: "across the end of a month",
+			in: []wx.METARRecord{
+				{Time: at("2026-12-01T00:00:00Z"), Raw: "SPECI KABE 010000Z 00000KT 4SM -RA OVC012 11/10 A3009"},
+				{Time: at("2026-12-01T00:00:00Z"), Raw: "METAR KABE 302351Z 00000KT 2SM +RA OVC011 11/10 A3010"},
+			},
+			want: []string{
+				"METAR KABE 302351Z 00000KT 2SM +RA OVC011 11/10 A3010",
+				"SPECI KABE 010000Z 00000KT 4SM -RA OVC012 11/10 A3009",
+			},
+		},
+		{
+			name: "a correction with its own time",
+			in: []wx.METARRecord{
+				{Time: at("2026-12-02T12:00:00Z"), Raw: "METAR KADS 021149Z COR 17005KT 10SM OVC011 15/14 A3004"},
+				{Time: at("2026-12-02T12:00:00Z"), Raw: "METAR KADS 021147Z 17005KT 10SM SKC 15/14 A3004"},
+			},
+			want: []string{
+				"METAR KADS 021147Z 17005KT 10SM SKC 15/14 A3004",
+				"METAR KADS 021149Z COR 17005KT 10SM OVC011 15/14 A3004",
+			},
+		},
+		{
+			name: "two texts of one observation",
+			in: []wx.METARRecord{
+				{Time: at("2026-12-02T21:00:00Z"), Raw: "METAR KLYH 022054Z 21003KT 10SM CLR 14/03 A3022 RMK AO2 "},
+				{Time: at("2026-12-02T21:00:00Z"), Raw: "METAR KLYH 022054Z 21003KT 10SM CLR 14/03 A3022 RMK AO2"},
+			},
+			want: []string{"METAR KLYH 022054Z 21003KT 10SM CLR 14/03 A3022 RMK AO2"},
+		},
+		{
+			name: "a garbled time comes first",
+			in: []wx.METARRecord{
+				{Time: at("2026-12-02T15:00:00Z"), Raw: "SPECI KNUC 021500Z 28016G23KT 10SM FEW023 17/12 A2968"},
+				{Time: at("2026-12-02T15:00:00Z"), Raw: "METAR KNUC 021}6Z AUTO 29015KT 10SM FEW027 17/12 A2967"},
+			},
+			want: []string{
+				"METAR KNUC 021}6Z AUTO 29015KT 10SM FEW027 17/12 A2967",
+				"SPECI KNUC 021500Z 28016G23KT 10SM FEW023 17/12 A2968",
+			},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got := util.MapSlice(mergeMETAR(tc.in[:1], tc.in[1:]), func(r wx.METARRecord) string { return r.Raw })
+			if !slices.Equal(got, tc.want) {
+				t.Errorf("merged\n %q\nwant\n %q", got, tc.want)
+			}
+		})
+	}
+}

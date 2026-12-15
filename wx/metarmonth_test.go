@@ -9,6 +9,8 @@ import (
 	"slices"
 	"testing"
 	"time"
+
+	"github.com/mmp/vice/util"
 )
 
 // Reports come back exactly as they went in, including the ones whose groups
@@ -197,5 +199,32 @@ func TestMakeMETARsFillsMissingGroups(t *testing.T) {
 	never := []METARRecord{{Time: start, Raw: "KMER 011155Z 27005KT 10SM CLR"}}
 	if m := makeMETARs("KMER", never, 0, 1)[0]; m.Altimeter != 0 {
 		t.Errorf("altimeter %.1f from nowhere", m.Altimeter)
+	}
+}
+
+// Of reports for the same time, which the months keep in the order they were
+// taken, only the last is returned: it is the one in force. The month keeps
+// all of them.
+func TestMakeMETARsKeepsLastOfSameTime(t *testing.T) {
+	hour := time.Date(2026, 12, 5, 4, 0, 0, 0, time.UTC)
+	rs := []METARRecord{
+		{Time: hour.Add(-time.Hour), Raw: "METAR KABE 050251Z 00000KT 3SM RA OVC011 11/10 A3010"},
+		{Time: hour, Raw: "METAR KABE 050351Z 00000KT 2 1/2SM +RA BR BKN006 OVC011 11/10 A3010"},
+		{Time: hour, Raw: "SPECI KABE 050400Z 00000KT 4SM -RA BR BKN006 OVC012 11/10 A3009"},
+	}
+	m := NewMETARMonth()
+	if err := m.SetRecords("KABE", rs); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := m.Records("KABE"); err != nil || !slices.Equal(got, rs) {
+		t.Fatalf("month gave back %v, %v", got, err)
+	}
+
+	for _, start := range []time.Time{hour.Add(-time.Hour), hour} {
+		lo, hi := metarWindow(rs, start, 2*time.Hour)
+		got := util.MapSlice(makeMETARs("KABE", rs, lo, hi), func(m METAR) string { return m.Raw })
+		if want := rs[2].Raw; got[len(got)-1] != want || slices.Contains(got, rs[1].Raw) {
+			t.Errorf("from %s: %q, want it to end with only %q", start.Format("15:04"), got, want)
+		}
 	}
 }
