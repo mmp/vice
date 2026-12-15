@@ -48,7 +48,7 @@ func TestATPAVolumesShareStraightIn(t *testing.T) {
 		"V35": atpaTestFinal(VisualApproach, thr35, 0, false),
 	}
 	var e util.ErrorLogger
-	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, &e)
+	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, func(string) bool { return true }, &e)
 	if e.HaveErrors() {
 		t.Fatal(e.String())
 	}
@@ -94,7 +94,7 @@ func TestATPAVolumesOffsetLocalizer(t *testing.T) {
 		"R35": atpaTestFinal(RNAVApproach, thr35, 0, false),
 	}
 	var e util.ErrorLogger
-	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, &e)
+	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, func(string) bool { return true }, &e)
 	if e.HaveErrors() {
 		t.Fatal(e.String())
 	}
@@ -139,7 +139,7 @@ func TestATPAVolumesNearlyAlignedLocalizer(t *testing.T) {
 		"R35": atpaTestFinal(RNAVApproach, thr35, 2, false),
 	}
 	var e util.ErrorLogger
-	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, &e)
+	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, func(string) bool { return true }, &e)
 	if ids := util.SortedMapKeys(ap.ATPAVolumes); strings.Join(ids, " ") != "35" {
 		t.Errorf("expected one volume named 35, got %v", ids)
 	}
@@ -165,7 +165,7 @@ func TestATPAVolumesCurvedFinal(t *testing.T) {
 			}}},
 	}
 	var e util.ErrorLogger
-	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, &e)
+	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, func(string) bool { return true }, &e)
 	if e.HaveErrors() {
 		t.Fatal(e.String())
 	}
@@ -209,7 +209,7 @@ func TestATPARunwaySettings(t *testing.T) {
 		"35": {ReducedSeparation: true, ATPAVolumeGeometry: ATPAVolumeGeometry{Length: 20, LeftWidth: 6000, Ceiling: 3000}},
 	}
 	var e util.ErrorLogger
-	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, &e)
+	ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, func(string) bool { return true }, &e)
 	if e.HaveErrors() {
 		t.Fatal(e.String())
 	}
@@ -241,7 +241,7 @@ func TestATPARunwaySettings(t *testing.T) {
 	} {
 		ap.ATPARunways = map[RunwayID]*ATPARunway{tc.key: {}}
 		var e util.ErrorLogger
-		ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, &e)
+		ap.finalizeATPAVolumes("KTST", testLocator{}, nmPerLongitude, -11, func(string) bool { return true }, &e)
 		if !strings.Contains(e.String(), tc.err) {
 			t.Errorf("%s: expected an error containing %q, got %q", tc.name, tc.err, e.String())
 		}
@@ -268,6 +268,46 @@ func TestFitCourseLength(t *testing.T) {
 		}
 		if end, _ := path.PointAtDistance(path.Length); math.NMDistance2LL(math.NM2LL(end, nmPerLongitude), thr) > 0.01 {
 			t.Errorf("path ends %.2f nm from the threshold", math.NMDistance2LL(math.NM2LL(end, nmPerLongitude), thr))
+		}
+	}
+}
+
+func TestATPAScratchpadsMatches(t *testing.T) {
+	s := ATPAScratchpads{"VA", "+W"}
+	for _, tc := range []struct {
+		primary, secondary string
+		match              bool
+	}{
+		{"VA", "", true},
+		{"", "W", true},
+		{"W", "", false},
+		{"", "VA", false},
+		{"", "", false},
+		{"+W", "", false},
+	} {
+		if m := s.Matches(tc.primary, tc.secondary); m != tc.match {
+			t.Errorf("scratchpads %q and %q: got match %v, expected %v", tc.primary, tc.secondary, m, tc.match)
+		}
+	}
+}
+
+func TestATPAScratchpadsCheck(t *testing.T) {
+	checkScratchpad := func(sp string) bool { return len(sp) <= 3 && !strings.Contains(sp, ",") }
+	for _, tc := range []struct {
+		entry string
+		valid bool
+	}{
+		{"VA", true},
+		{"+5R", true},
+		{"", false},
+		{"+", false},
+		{"VA,VS", false},
+		{"+ABCD", false},
+	} {
+		var e util.ErrorLogger
+		ATPAScratchpads{tc.entry}.check("filtered_scratchpads", checkScratchpad, &e)
+		if e.HaveErrors() == tc.valid {
+			t.Errorf("entry %q: got errors %q, expected valid %v", tc.entry, e.String(), tc.valid)
 		}
 	}
 }

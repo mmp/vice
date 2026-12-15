@@ -658,7 +658,7 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 		e.Pop()
 	}
 
-	ap.finalizeATPAVolumes(icao, db, nmPerLongitude, magneticVariation, e)
+	ap.finalizeATPAVolumes(icao, db, nmPerLongitude, magneticVariation, checkScratchpad, e)
 }
 
 func (ap Airport) HasIFROperations() bool {

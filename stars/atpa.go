@@ -79,7 +79,7 @@ func (sp *Scope) updateInTrailDistance(ctx *scope.Context) {
 				}
 
 				// Excluded scratchpad -> aircraft doesn't participate in the party whatsoever.
-				if trk.FlightPlan.Scratchpad != "" && slices.Contains(rwy.ExcludedScratchpads, trk.FlightPlan.Scratchpad) {
+				if rwy.ExcludedScratchpads.Matches(trk.FlightPlan.Scratchpad, trk.FlightPlan.SecondaryScratchpad) {
 					return false
 				}
 
@@ -193,14 +193,15 @@ func (sp *Scope) checkInTrailCwtSeparation(ctx *scope.Context, icao av.ICAOAirpo
 
 	state.MinimumMIT = cwtSeparation
 	state.ATPALeadAircraftCallsign = front.ADSBCallsign
-	state.ATPAStatus = ATPAStatusMonitor // baseline
 
-	// If the aircraft's scratchpad is filtered, then it doesn't get
-	// warnings or alerts but is still here for the aircraft behind it.
-	if back.IsAssociated() && back.FlightPlan.Scratchpad != "" &&
-		slices.Contains(ss.Airports[icao].ATPARunways[vol.Runway].FilteredScratchpads, back.FlightPlan.Scratchpad) {
+	// An aircraft with a filtered scratchpad gets no cone of any kind but
+	// keeps its in-trail distance and still leads the aircraft behind it
+	// (DMS 4.26.2).
+	if ss.Airports[icao].ATPARunways[vol.Runway].FilteredScratchpads.Matches(back.FlightPlan.Scratchpad,
+		back.FlightPlan.SecondaryScratchpad) {
 		return
 	}
+	state.ATPAStatus = ATPAStatusMonitor // baseline
 
 	// front, back aircraft
 	frontModel := MakeModeledAircraft(ctx, front, sp.TrackState[front.ADSBCallsign], vol.Threshold)

@@ -4,7 +4,7 @@
     "KORD": {
       "atpa": {
         "28C": {
-          "filtered_scratchpads": ["VA,VS,RVA"],
+          "filtered_scratchpads": ["VA", "VS", "RVA"],
           "excluded_scratchpads": ["28L", "28R", "27L", "27C", "27R"],
           "reduced_separation": true,
           "ceiling": 9000,
@@ -14,7 +14,7 @@
           "right_width": 2500
         },
         "27C": {
-          "filtered_scratchpads": ["VA,VS,RVA"],
+          "filtered_scratchpads": ["VA", "VS", "RVA"],
           "excluded_scratchpads": ["28L", "28R", "27L", "28C", "27R"],
           "reduced_separation": true,
           "ceiling": 9000,
@@ -24,7 +24,7 @@
           "right_width": 2500
         },
         "27R": {
-          "filtered_scratchpads": ["VA,VS,RVA"],
+          "filtered_scratchpads": ["VA", "VS", "RVA"],
           "excluded_scratchpads": ["28L", "28R", "27L", "28C", "27C"],
           "reduced_separation": true,
           "ceiling": 9000,
@@ -34,7 +34,7 @@
           "right_width": 2500
         },
         "10R": {
-          "filtered_scratchpads": ["VA,VS,RVA"],
+          "filtered_scratchpads": ["VA", "VS", "RVA"],
           "excluded_scratchpads": ["10L", "10C", "9L", "9C", "9R"],
           "reduced_separation": true,
           "ceiling": 9000,
@@ -44,7 +44,7 @@
           "right_width": 2500
         },
         "10C": {
-          "filtered_scratchpads": ["VA,VS,RVA"],
+          "filtered_scratchpads": ["VA", "VS", "RVA"],
           "excluded_scratchpads": ["10L", "10R", "9L", "9C", "9R"],
           "reduced_separation": true,
           "ceiling": 9000,
@@ -54,7 +54,7 @@
           "right_width": 2500
         },
         "9L": {
-          "filtered_scratchpads": ["VA,VS,RVA"],
+          "filtered_scratchpads": ["VA", "VS", "RVA"],
           "excluded_scratchpads": ["10L", "10R", "10C", "9C", "9R"],
           "reduced_separation": true,
           "ceiling": 9000,
@@ -64,7 +64,7 @@
           "right_width": 2500
         },
         "9C": {
-          "filtered_scratchpads": ["VA,VS,RVA"],
+          "filtered_scratchpads": ["VA", "VS", "RVA"],
           "excluded_scratchpads": ["10L", "10R", "10C", "9L", "9R"],
           "reduced_separation": true,
           "ceiling": 9000,

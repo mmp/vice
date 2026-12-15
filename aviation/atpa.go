@@ -18,11 +18,42 @@ import (
 type ATPARunway struct {
 	// ReducedSeparation authorizes 2.5nm in-trail separation within
 	// ReducedSeparationDistance of the runway (7110.65 5-5-4.j).
-	ReducedSeparation   bool     `json:"reduced_separation"`
-	FilteredScratchpads []string `json:"filtered_scratchpads"`
-	ExcludedScratchpads []string `json:"excluded_scratchpads"`
+	ReducedSeparation bool `json:"reduced_separation"`
+	// FilteredScratchpads are the scratchpads of aircraft that get no ATPA
+	// cone. Such an aircraft still shows its in-trail distance, and the
+	// aircraft behind it still gets a cone. The DMS calls these aircraft
+	// ineligible (DMS 4.26.2).
+	FilteredScratchpads ATPAScratchpads `json:"filtered_scratchpads"`
+	// ExcludedScratchpads are the scratchpads of aircraft that ATPA ignores.
+	ExcludedScratchpads ATPAScratchpads `json:"excluded_scratchpads"`
 
 	ATPAVolumeGeometry
+}
+
+// ATPAScratchpads are scratchpad entries in a runway's ATPA adaptation. An
+// entry that starts with "+" is for scratchpad 2, as a controller enters it
+// (STARS 5.6.11). Any other entry is for scratchpad 1.
+type ATPAScratchpads []string
+
+// Matches reports whether an aircraft with the given scratchpads matches an
+// entry.
+func (s ATPAScratchpads) Matches(primary, secondary string) bool {
+	return slices.ContainsFunc(s, func(entry string) bool {
+		if sp, ok := strings.CutPrefix(entry, "+"); ok {
+			return sp == secondary
+		}
+		return entry == primary
+	})
+}
+
+// check reports each entry that is not a valid scratchpad. An empty entry
+// is an error too: it matches every aircraft that has no scratchpad.
+func (s ATPAScratchpads) check(field string, checkScratchpad func(string) bool, e *util.ErrorLogger) {
+	for _, entry := range s {
+		if sp := strings.TrimPrefix(entry, "+"); sp == "" || !checkScratchpad(sp) {
+			e.ErrorString(`%q in %q is not a valid scratchpad`, entry, field)
+		}
+	}
 }
 
 // ATPAVolumeGeometry is the extent of an ATPA approach volume around its
@@ -122,7 +153,7 @@ func (s *ATPAVolumeGeometry) finalize(elevation int, e *util.ErrorLogger) {
 // A runway's volumes take their geometry from the scenario's "atpa" entry
 // for it; a runway that has volumes but no entry gets a default one.
 func (ap *Airport) finalizeATPAVolumes(icao ICAOAirportCode, db Database, nmPerLongitude, magneticVariation float32,
-	e *util.ErrorLogger) {
+	checkScratchpad func(string) bool, e *util.ErrorLogger) {
 	elevation := db.AirportElevation(icao)
 	for rwy, r := range util.SortedMap(ap.ATPARunways) {
 		e.Push("ATPA " + string(rwy))
@@ -132,6 +163,8 @@ func (ap *Airport) finalizeATPAVolumes(icao ICAOAirportCode, db Database, nmPerL
 			e.ErrorString("no approaches land on runway %q, so it has no ATPA volume", rwy)
 		}
 		r.finalize(elevation, e)
+		r.FilteredScratchpads.check("filtered_scratchpads", checkScratchpad, e)
+		r.ExcludedScratchpads.check("excluded_scratchpads", checkScratchpad, e)
 		e.Pop()
 	}
 

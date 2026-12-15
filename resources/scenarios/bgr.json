@@ -118,13 +118,9 @@
       },
       "atpa": {
         "33": {
-          "filtered_scratchpads": [""],
-          "excluded_scratchpads": [""],
           "reduced_separation": true
         },
         "15": {
-          "filtered_scratchpads": [""],
-          "excluded_scratchpads": [""],
           "reduced_separation": true
         }
       },

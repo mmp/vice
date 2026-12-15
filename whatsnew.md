@@ -12,7 +12,9 @@
   - Allow editing flight plans of tracks owned by another facility that will be handed off
   - Allow editing flight plans of handoffs to external facilities after the handoff
   - Slewing an interfacility track before handoff now takes control of it
+  - ATPA no longer draws monitor cones for filtered aircraft
 - ERAM
   - Fixed multiple bugs in drawing QU routes (Christopher Murphy)
 - Facility engineering
   - Added "expect_runway" for arrivals
+  - ATPA scratchpads starting with "+" now match scratchpad 2

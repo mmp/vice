@@ -4411,16 +4411,18 @@
                             <tr>
                               <td>"excluded_scratchpads"</td>
                               <td>Array of strings</td>
-                              <td>Aircraft scratchpads that do not participate at all in ATPA for this runway.
-                                This should include scratchpads of aircraft arriving on parallel runways, for example.</td>
+                              <td>Scratchpads of aircraft that ATPA ignores on this runway. An entry that starts with "+"
+                                matches scratchpad 2, as a controller enters it, and any other entry matches scratchpad 1. For
+                                example, "+W" matches an aircraft with "W" in scratchpad 2. Aircraft that land on another runway
+                                need no entry, because ATPA monitors only the aircraft that expect an approach to this runway.</td>
                             </tr>
                             <tr>
                               <td>"filtered_scratchpads"</td>
                               <td>Array of strings</td>
-                              <td>Aircraft scratchpads that do not receive ATPA warnings/alerts but that do still
-                                participate in ATPA calculations for other aircraft. (Thus, this should include for example aircraft cleared
-                                for visual approaches that should not themselves receive alerts but where other non-visual aircraft must still
-                                be separated from them.)</td>
+                              <td>Scratchpads of aircraft that get no ATPA cone. Such an aircraft still shows its in-trail
+                                distance, and the aircraft behind it still gets a cone. For example, list the scratchpad that marks
+                                aircraft cleared for a visual approach. An entry that starts with "+" matches scratchpad 2, and any
+                                other entry matches scratchpad 1.</td>
                             </tr>
                             <tr>
                               <td>"floor"</td>
