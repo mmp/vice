@@ -40,6 +40,16 @@ jobs:
         go-version-file: go.mod
         cache-dependency-path: go.sum
 
+    # speech/tts includes onnxruntime_c_api.h, which sherpa-onnx's cmake
+    # configuration downloads. Staticcheck needs no compiled libraries.
+    - name: Download the ONNX Runtime headers
+      run: >
+        cmake -S sherpa-onnx -B sherpa-onnx/build_go
+        -DBUILD_SHARED_LIBS=OFF
+        -DSHERPA_ONNX_ENABLE_BINARY=OFF
+        -DSHERPA_ONNX_ENABLE_PORTAUDIO=OFF
+        -DSHERPA_ONNX_ENABLE_WEBSOCKET=OFF
+
     - uses: dominikh/staticcheck-action@v1.3.1
       with:
         version: "latest"
