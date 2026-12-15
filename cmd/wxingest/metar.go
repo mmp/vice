@@ -7,462 +7,522 @@ package main
 import (
 	"archive/zip"
 	"bytes"
-	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
+	"path"
 	"slices"
 	"strings"
 	"sync"
 	"time"
 
+	"cloud.google.com/go/storage"
+	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
+
 	"golang.org/x/sync/errgroup"
 )
 
-// METAR from a single file
-type FileMETAR struct {
-	ICAO  string
-	METAR []wx.METAR
-}
+// metarBatchBytes is about how much scraped METAR ingest reads before it
+// merges it into the months; it keeps ingest's memory from growing with the
+// backlog in scrape/metar.
+const metarBatchBytes = 512 << 20
 
-func ingestMETAR(sb StorageBackend) error {
+// ingestMETAR merges the scraped METAR into the monthly METAR objects, one
+// batch of scraped objects at a time. Each batch is merged into the months
+// that its reports fall in, the months are stored, and then the batch's
+// objects are zipped into archive/metar and deleted. An object that arrives
+// while ingest runs is left for the next run. If there are no monthly objects
+// yet, they are first built from archive/metar.
+func ingestMETAR(sb StorageBackend) (err error) {
 	if taskCount > 1 {
 		return errors.New("METAR ingest must run as a single task")
 	}
 
 	if *manifestsOnly {
-		cm, err := loadConsolidatedMETAR(sb)
-		if err != nil {
+		return rebuildMETARManifest(sb)
+	}
+
+	months, err := listMETARMonths(sb)
+	if err != nil {
+		return err
+	}
+
+	manifest := wx.NewManifest()
+	if len(months) > 0 {
+		var raw wx.RawManifest
+		if err := sb.ReadObject(wx.ManifestPath("metar"), &raw); err != nil {
+			return fmt.Errorf("%s: %w; rebuild it with -manifests-only", wx.ManifestPath("metar"), err)
+		}
+		manifest = wx.MakeManifest(raw)
+	}
+
+	// The manifest follows the months as they are stored but is itself stored
+	// once, at the end, even after an error: each store takes an encoder from
+	// a pool of zstd encoders, which hold on to their memory once used.
+	defer func() {
+		if serr := storeManifest(sb, manifest, wx.ManifestPath("metar"), "metar-manifest.msgpack.zst"); err == nil {
+			err = serr
+		}
+	}()
+
+	if len(months) == 0 {
+		LogInfo("No monthly METAR objects; building them from archive/metar")
+		if err := rebuildMETARFromArchive(sb, manifest); err != nil {
 			return err
 		}
-		return rebuildMETARManifest(sb, cm)
 	}
 
-	// Load the newly-scraped records, grouped by airport.
-	scraped, arch, err := loadScrapedMETAR(sb)
-	if err != nil {
+	if err := foldRenamedStations(sb, manifest); err != nil {
 		return err
 	}
 
-	// The consolidated METAR object is the merge base; if it can't be read
-	// (first run or disaster recovery), rebuild it from the archive.
-	cm, err := loadConsolidatedMETAR(sb)
-	rebuilding := err != nil
-	if rebuilding {
-		LogError("%s: %v; rebuilding from archive/metar", wx.METARFilename, err)
-		cm = wx.NewCompressedMETAR()
-		archived, err := loadArchivedMETAR(sb)
-		if err != nil {
+	scraped, err := sb.List("scrape/metar/")
+	if err != nil {
+		return err
+	}
+	batches := batchScrapedMETAR(scraped)
+	LogInfo("Ingesting %d scraped METAR objects in %d batches", len(scraped), len(batches))
+
+	runStart := time.Now().UTC()
+	for i, batch := range batches {
+		archivePath := fmt.Sprintf("archive/metar/%s-%03d.zip", runStart.Format(time.RFC3339), i)
+		if err := ingestMETARBatch(sb, manifest, batch, archivePath); err != nil {
 			return err
 		}
-		for ap, recs := range archived {
-			scraped[ap] = append(recs, scraped[ap]...)
-		}
+		LogInfo("Ingested METAR batch %d of %d", i+1, len(batches))
 	}
-
-	if len(scraped) == 0 && !rebuilding {
-		LogInfo("No new METAR records")
-		return archiveMETAR(arch, sb)
-	}
-
-	times, err := mergeMETAR(cm, scraped)
-	if err != nil {
-		return err
-	}
-
-	nb, err := sb.StoreObject(wx.METARFilename, cm)
-	if err != nil {
-		return err
-	}
-	LogInfo("Stored %s for %d airports' METAR", util.ByteCount(nb), cm.Len())
-
-	if err := updateMETARManifest(sb, cm, times); err != nil {
-		return err
-	}
-
-	// Archive the scraped objects and delete them only now that everything
-	// else has succeeded; an earlier failure leaves them for the next run.
-	return archiveMETAR(arch, sb)
+	return nil
 }
 
-// loadConsolidatedMETAR reads the current consolidated METAR object.
-func loadConsolidatedMETAR(sb StorageBackend) (wx.CompressedMETAR, error) {
-	r, err := sb.OpenRead(wx.METARFilename)
+// listMETARMonths returns the paths of the monthly METAR objects.
+func listMETARMonths(sb StorageBackend) ([]string, error) {
+	objects, err := sb.List("metar/")
 	if err != nil {
-		return wx.CompressedMETAR{}, err
+		return nil, err
 	}
-	defer r.Close()
-
-	return wx.LoadCompressedMETAR(r)
-}
-
-type toArchive struct {
-	path string
-	b    []byte
-}
-
-// loadScrapedMETAR reads all objects under scrape/metar and returns their
-// records grouped by airport, along with the raw bytes for archiving.
-// Objects that fail to read or decode are skipped and left in scrape/ to be
-// retried on the next run.
-func loadScrapedMETAR(sb StorageBackend) (map[string][]wx.METAR, []toArchive, error) {
-	metar := make(map[string][]wx.METAR)
-	var arch []toArchive
-	var mu sync.Mutex // protects both metar and arch
-	eg, ctx := errgroup.WithContext(context.Background())
-
-	scrapedCh := make(chan string)
-
-	for range *nWorkers {
-		eg.Go(func() error {
-			for path := range scrapedCh {
-				b, err := readWithRetry(sb, path)
-				if err != nil {
-					LogError("scrape/metar: %s: read: %v", path, err)
-					continue
-				}
-
-				fm, err := decodeMETAR(bytes.NewReader(b))
-				if err != nil {
-					LogError("scrape/metar: %s: %v", path, err)
-					continue
-				}
-
-				mu.Lock()
-				if len(fm.METAR) > 0 {
-					metar[fm.ICAO] = append(metar[fm.ICAO], fm.METAR...)
-				}
-				arch = append(arch, toArchive{path: path, b: b})
-				mu.Unlock()
+	var months []string
+	for p := range objects {
+		if name, ok := strings.CutSuffix(path.Base(p), ".msgpack"); ok {
+			if _, err := time.Parse("2006-01", name); err == nil {
+				months = append(months, p)
 			}
-			return nil
-		})
+		}
 	}
-
-	eg.Go(func() error {
-		defer close(scrapedCh)
-		return sb.ChanList(ctx, "scrape/metar/", scrapedCh)
-	})
-
-	err := eg.Wait()
-
-	LogInfo("Loaded %d scraped METAR objects covering %d airports", len(arch), len(metar))
-
-	return metar, arch, err
+	slices.Sort(months)
+	return months, nil
 }
 
-// loadArchivedMETAR reads the complete METAR history from the archive/metar
-// zip files; it is only used to rebuild the consolidated object from scratch,
-// so any error is fatal--an incomplete rebuild would permanently lose records.
-func loadArchivedMETAR(sb StorageBackend) (map[string][]wx.METAR, error) {
-	metar := make(map[string][]wx.METAR)
-	var mu sync.Mutex
-	eg, ctx := errgroup.WithContext(context.Background())
+// batchScrapedMETAR splits the scraped objects into batches of about
+// metarBatchBytes, in the order of the times in their names, so that a batch's
+// reports fall in few months.
+func batchScrapedMETAR(scraped map[string]int64) [][]string {
+	// The objects are scrape/metar/<ICAO>/<time>.txt.
+	when := func(p string) time.Time {
+		t, _ := time.Parse(time.RFC3339, strings.TrimSuffix(path.Base(p), ".txt"))
+		return t
+	}
+	paths := util.SortedMapKeys(scraped)
+	slices.SortStableFunc(paths, func(a, b string) int { return when(a).Compare(when(b)) })
 
-	archivedPathCh := make(chan string)
+	var batches [][]string
+	var batch []string
+	var size int64
+	for _, p := range paths {
+		batch = append(batch, p)
+		size += scraped[p]
+		if size >= metarBatchBytes {
+			batches = append(batches, batch)
+			batch, size = nil, 0
+		}
+	}
+	if len(batch) > 0 {
+		batches = append(batches, batch)
+	}
+	return batches
+}
 
-	for range *nWorkers {
-		eg.Go(func() error {
-			for path := range archivedPathCh {
-				b, err := readWithRetry(sb, path)
-				if err != nil {
-					return fmt.Errorf("archive/metar: %s: read: %w", path, err)
-				}
+// ingestMETARBatch reads the scraped objects, zipping them into archivePath
+// as it goes, merges their reports into the months, and deletes the objects.
+// An object that can't be decoded is archived and deleted with the rest, so
+// that it isn't read again on every run; one that can't be read is left.
+func ingestMETARBatch(sb StorageBackend, manifest *wx.Manifest, paths []string, archivePath string) error {
+	type scrapedObject struct {
+		path string
+		b    []byte
+	}
+	objectsCh := make(chan scrapedObject)
 
-				recs, err := parseMETARZip(b)
-				if err != nil {
-					return fmt.Errorf("archive/metar: %s: %w", path, err)
-				}
-
-				mu.Lock()
-				for _, fm := range recs {
-					if len(fm.METAR) > 0 { // skip ones for empty files; they don't have ICAO set in any case
-						metar[fm.ICAO] = append(metar[fm.ICAO], fm.METAR...)
-					}
-				}
-				mu.Unlock()
+	// The zip is written as the objects are read, rather than holding all of
+	// them until the end.
+	pr, pw := io.Pipe()
+	zipDone := make(chan error, 1)
+	go func() {
+		zw := zip.NewWriter(pw)
+		var err error
+		for obj := range objectsCh {
+			if err != nil {
+				continue // drain
 			}
-			return nil
-		})
-	}
-
-	eg.Go(func() error {
-		defer close(archivedPathCh)
-		return sb.ChanList(ctx, "archive/metar/", archivedPathCh)
-	})
-
-	if err := eg.Wait(); err != nil {
-		return nil, err
-	}
-
-	LogInfo("Loaded archived METAR for %d airports", len(metar))
-
-	return metar, nil
-}
-
-func decodeMETAR(r io.Reader) (FileMETAR, error) {
-	var fm FileMETAR
-	if err := json.NewDecoder(r).Decode(&fm.METAR); err != nil {
-		return FileMETAR{}, err
-	}
-	if len(fm.METAR) == 0 {
-		return FileMETAR{}, nil
-	}
-	fm.ICAO = fm.METAR[0].ICAO
-
-	return fm, nil
-}
-
-func parseMETARZip(b []byte) ([]FileMETAR, error) {
-	zr, err := zip.NewReader(bytes.NewReader(b), int64(len(b)))
-	if err != nil {
-		return nil, err
-	}
-
-	var fms []FileMETAR
-	for _, f := range zr.File {
-		// Skip entries for directories
-		if f.UncompressedSize64 == 0 {
-			continue
+			var w io.Writer
+			if w, err = zw.Create(obj.path); err == nil {
+				_, err = w.Write(obj.b)
+			}
 		}
-
-		rc, err := f.Open()
-		if err != nil {
-			return nil, err
+		if err == nil {
+			err = zw.Close()
 		}
+		pw.CloseWithError(err)
+		zipDone <- err
+	}()
+	storeDone := make(chan error, 1)
+	go func() {
+		_, err := sb.Store(archivePath, pr)
+		pr.CloseWithError(err)
+		storeDone <- err
+	}()
 
-		fm, err := decodeMETAR(rc)
-		rc.Close()
-		if err != nil {
-			return nil, err
-		}
-
-		fms = append(fms, fm)
-	}
-
-	return fms, nil
-}
-
-type metarUpdate struct {
-	blob    []byte
-	times   []time.Time
-	dropped int
-	err     error
-}
-
-// mergeMETAR merges the given new records into cm and returns the full,
-// merged observation times of each updated airport for the manifest.
-func mergeMETAR(cm wx.CompressedMETAR, scraped map[string][]wx.METAR) (map[string][]time.Time, error) {
-	LogInfo("Merging METAR for %d airports", len(scraped))
-
-	if err := foldRenamedStations(cm, scraped); err != nil {
-		return nil, err
-	}
-
-	// Concurrently decode each airport's existing records, merge in the new
-	// ones, and re-compress. cm is only read during this phase; the updates
-	// are applied serially below.
-	aps := util.SortedMapKeys(scraped)
-	updates := make([]metarUpdate, len(aps))
-	eg := errgroup.Group{}
+	records := make(metarByMonth)
+	var archived []string
+	var mu sync.Mutex // protects records and archived
+	var eg errgroup.Group
 	eg.SetLimit(*nWorkers)
-	for i, ap := range aps {
+	for _, p := range paths {
 		eg.Go(func() error {
-			updates[i] = mergeAirportMETAR(cm, ap, scraped[ap])
+			b, err := readWithRetry(sb, p)
+			if err != nil {
+				LogError("%s: read: %v", p, err)
+				return nil
+			}
+			recs, err := decodeScrapedMETAR(b)
+			if err != nil {
+				LogError("%s: %v", p, err)
+			}
+			objectsCh <- scrapedObject{path: p, b: b}
+
+			mu.Lock()
+			defer mu.Unlock()
+			archived = append(archived, p)
+			records.add(recs)
 			return nil
 		})
 	}
 	eg.Wait()
-
-	times := make(map[string][]time.Time)
-	var nFailedAirports, nDroppedRecords int
-	for i, ap := range aps {
-		u := updates[i]
-		if u.err != nil {
-			LogError("%s: %v (skipping airport)", ap, u.err)
-			nFailedAirports++
-			continue
-		}
-		cm.SetCompressedAirportMETAR(ap, u.blob)
-		times[ap] = u.times
-		nDroppedRecords += u.dropped
+	close(objectsCh)
+	if err := errors.Join(<-zipDone, <-storeDone); err != nil {
+		return fmt.Errorf("%s: %w", archivePath, err)
 	}
 
-	if nDroppedRecords > 0 {
-		LogError("dropped %d METAR records whose ICAO didn't match the file's airport", nDroppedRecords)
-	}
-	if nFailedAirports > 0 {
-		LogError("%d airports failed round-trip check and were skipped", nFailedAirports)
+	if err := mergeMETARRecords(sb, manifest, records); err != nil {
+		return err
 	}
 
-	for fictional, donor := range wx.METARSubstitutes {
-		if _, ok := times[donor]; !ok {
-			continue
-		}
-		recs, err := cm.GetAirportMETAR(donor)
-		if err != nil {
-			return nil, err
-		}
-		for i := range recs {
-			recs[i].ICAO = fictional
-			recs[i].Raw = strings.ReplaceAll(recs[i].Raw, donor, fictional)
-		}
-		if err := cm.SetAirportMETAR(fictional, recs); err != nil {
-			return nil, err
-		}
-		times[fictional] = times[donor]
+	// Only now that the reports are safely in the months.
+	eg = errgroup.Group{}
+	eg.SetLimit(*nWorkers)
+	for _, p := range archived {
+		eg.Go(func() error {
+			if err := sb.Delete(p); err != nil {
+				LogError("%s: %v", p, err)
+			}
+			return nil
+		})
 	}
-
-	return times, nil
+	eg.Wait()
+	LogInfo("Archived %d scraped METAR objects to %s", len(archived), archivePath)
+	return nil
 }
 
-// foldRenamedStations hands the records of a station whose airport the FAA has
-// re-identified to the current identifier, rewriting the ICAO on each so the
-// station reads as one continuous series across the change. They go in with the
-// scraped records so that the merge below sorts, dedups, and re-compresses them
-// along with everything else.
-func foldRenamedStations(cm wx.CompressedMETAR, scraped map[string][]wx.METAR) error {
+// rebuildMETARFromArchive builds the monthly METAR objects from the zipped
+// scraped objects in archive/metar, one zip at a time.
+func rebuildMETARFromArchive(sb StorageBackend, manifest *wx.Manifest) error {
+	zips, err := sb.List("archive/metar/")
+	if err != nil {
+		return err
+	}
+	for _, zp := range util.SortedMapKeys(zips) {
+		if !strings.HasSuffix(zp, ".zip") {
+			continue
+		}
+		b, err := readWithRetry(sb, zp)
+		if err != nil {
+			return fmt.Errorf("%s: %w", zp, err)
+		}
+		zr, err := zip.NewReader(bytes.NewReader(b), int64(len(b)))
+		if err != nil {
+			return fmt.Errorf("%s: %w", zp, err)
+		}
+
+		// A zip may hold more than a batch's worth.
+		records := make(metarByMonth)
+		var size uint64
+		for _, f := range zr.File {
+			if f.FileInfo().IsDir() {
+				continue
+			}
+			if size += f.UncompressedSize64; size >= metarBatchBytes {
+				if err := mergeMETARRecords(sb, manifest, records); err != nil {
+					return err
+				}
+				records, size = make(metarByMonth), f.UncompressedSize64
+			}
+			r, err := f.Open()
+			if err != nil {
+				return fmt.Errorf("%s: %s: %w", zp, f.Name, err)
+			}
+			eb, err := io.ReadAll(r)
+			r.Close()
+			if err != nil {
+				return fmt.Errorf("%s: %s: %w", zp, f.Name, err)
+			}
+			recs, err := decodeScrapedMETAR(eb)
+			if err != nil {
+				LogError("%s: %s: %v", zp, f.Name, err)
+			}
+			records.add(recs)
+		}
+
+		if err := mergeMETARRecords(sb, manifest, records); err != nil {
+			return err
+		}
+		LogInfo("%s: merged", zp)
+	}
+	return nil
+}
+
+// scrapedMETAR is as much of a report from the AWC's data API as ingest keeps.
+type scrapedMETAR struct {
+	ICAO       string `json:"icaoId"`
+	Raw        string `json:"rawOb"`
+	ReportTime string `json:"reportTime"`
+}
+
+// decodeScrapedMETAR returns the reports in a scraped object, keyed by
+// station. A station the FAA has re-identified is given its current
+// identifier, in its reports' text as well. The reports that it can read are
+// returned along with any error.
+func decodeScrapedMETAR(b []byte) (map[string][]wx.METARRecord, error) {
+	var scraped []scrapedMETAR
+	if err := json.Unmarshal(b, &scraped); err != nil {
+		return nil, err
+	}
+
+	var errs []error
+	records := make(map[string][]wx.METARRecord)
+	for _, s := range scraped {
+		t, err := time.Parse(time.DateTime, s.ReportTime)
+		if err != nil {
+			t, err = time.Parse("2006-01-02T15:04:05.999Z", s.ReportTime)
+		}
+		if err != nil || s.ICAO == "" {
+			errs = append(errs, fmt.Errorf("%s %q: unreadable report", s.ICAO, s.ReportTime))
+			continue
+		}
+
+		// The month format can't hold these, and they mean nothing anyway.
+		raw := strings.Map(func(r rune) rune { return util.Select(r == '\n' || r == '\r' || r == 0, ' ', r) }, s.Raw)
+		st := s.ICAO
+		if cur := string(db.CurrentAirportId(av.ICAOAirportCode(st))); cur != st {
+			raw = strings.ReplaceAll(raw, st, cur)
+			st = cur
+		}
+		records[st] = append(records[st], wx.METARRecord{Time: t.UTC(), Raw: raw})
+	}
+	return records, errors.Join(errs...)
+}
+
+// metarByMonth holds records by the path of the month they fall in, then
+// by station.
+type metarByMonth map[string]map[string][]wx.METARRecord
+
+// add adds records, given by station.
+func (b metarByMonth) add(records map[string][]wx.METARRecord) {
+	for st, rs := range records {
+		for _, r := range rs {
+			p := wx.METARMonthPath(r.Time)
+			if b[p] == nil {
+				b[p] = make(map[string][]wx.METARRecord)
+			}
+			b[p][st] = append(b[p][st], r)
+		}
+	}
+}
+
+// mergeMETARRecords merges the records into their months, stores those
+// months, and adds the records' times to the manifest.
+func mergeMETARRecords(sb StorageBackend, manifest *wx.Manifest, byMonth metarByMonth) error {
+	for _, p := range util.SortedMapKeys(byMonth) {
+		added := make(map[string][]time.Time)
+		var mu sync.Mutex // protects added
+		month, err := readMETARMonth(sb, p)
+		if err != nil {
+			return err
+		}
+
+		var eg errgroup.Group
+		eg.SetLimit(*nWorkers)
+		for st, rs := range byMonth[p] {
+			eg.Go(func() error {
+				existing, err := month.Records(st)
+				if err != nil {
+					return fmt.Errorf("%s %s: %w", p, st, err)
+				}
+				if err := month.SetRecords(st, mergeMETAR(existing, rs)); err != nil {
+					return fmt.Errorf("%s: %w", p, err)
+				}
+
+				mu.Lock()
+				defer mu.Unlock()
+				added[st] = append(added[st], util.MapSlice(rs, func(r wx.METARRecord) time.Time { return r.Time })...)
+				return nil
+			})
+		}
+		if err := eg.Wait(); err != nil {
+			return err
+		}
+
+		if err := storeMETARMonth(sb, p, month); err != nil {
+			return err
+		}
+		for st, ts := range added {
+			if err := addMETARTimes(manifest, st, ts); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// addMETARTimes adds times to the station's report times in the manifest.
+func addMETARTimes(manifest *wx.Manifest, station string, times []time.Time) error {
+	if old, ok := manifest.GetTimestamps(station); ok {
+		times = append(times, old...)
+	}
+	slices.SortFunc(times, time.Time.Compare)
+	return manifest.SetFacilityTimestamps(station, slices.CompactFunc(times, time.Time.Equal))
+}
+
+// mergeMETAR returns the records of a and b in time order, with one report
+// for each time. Of two with the same time, it keeps the one whose text sorts
+// first, so that the result doesn't depend on the order they arrived in.
+func mergeMETAR(a, b []wx.METARRecord) []wx.METARRecord {
+	recs := slices.Concat(a, b)
+	slices.SortFunc(recs, func(a, b wx.METARRecord) int {
+		if c := a.Time.Compare(b.Time); c != 0 {
+			return c
+		}
+		return strings.Compare(a.Raw, b.Raw)
+	})
+	return slices.CompactFunc(recs, func(a, b wx.METARRecord) bool { return a.Time.Equal(b.Time) })
+}
+
+// readMETARMonth reads the monthly METAR object at p, or returns an empty
+// month if there isn't one yet.
+func readMETARMonth(sb StorageBackend, p string) (*wx.METARMonth, error) {
+	// Whether it exists is asked of OpenRead, not List: GCS's List leaves out
+	// an object whose name is the whole path it is given.
+	r, err := sb.OpenRead(p)
+	if errors.Is(err, storage.ErrObjectNotExist) {
+		return wx.NewMETARMonth(), nil
+	} else if err == nil {
+		r.Close()
+	}
+	b, err := readWithRetry(sb, p)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", p, err)
+	}
+	m, err := wx.ReadMETARMonth(bytes.NewReader(b))
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", p, err)
+	}
+	return m, nil
+}
+
+func storeMETARMonth(sb StorageBackend, p string, month *wx.METARMonth) error {
+	var buf bytes.Buffer
+	if err := month.Write(&buf); err != nil {
+		return err
+	}
+	return retry(3, 10*time.Second, func() error {
+		_, err := sb.Store(p, bytes.NewReader(buf.Bytes()))
+		return err
+	})
+}
+
+// foldRenamedStations hands the records of a station whose airport the FAA
+// has re-identified to the current identifier, rewriting it in the reports'
+// text so that the station reads as one continuous series across the change.
+// Ingest gives new reports the current identifier as it reads them; this
+// catches the months ingested before the change was known.
+func foldRenamedStations(sb StorageBackend, manifest *wx.Manifest) error {
 	for previous, current := range db.RenamedAirports {
-		if !cm.HasAirport(string(previous)) {
+		times, ok := manifest.GetTimestamps(string(previous))
+		if !ok {
 			continue
 		}
 
-		recs, err := cm.GetAirportMETAR(string(previous))
-		if err != nil {
-			return fmt.Errorf("%s: decoding METAR to fold into %s: %w", previous, current, err)
+		months := make(map[string]bool)
+		for _, t := range times {
+			months[wx.METARMonthPath(t)] = true
 		}
-		for i := range recs {
-			recs[i].ICAO = string(current)
-			recs[i].Raw = strings.ReplaceAll(recs[i].Raw, string(previous), string(current))
-		}
-
-		scraped[string(current)] = append(scraped[string(current)], recs...)
-		cm.RemoveAirport(string(previous))
-		LogInfo("%s: folded %d METAR records into %s", previous, len(recs), current)
-	}
-	return nil
-}
-
-// mergeAirportMETAR merges recs into the airport's existing records in cm
-// and returns the airport's updated compressed encoding.
-func mergeAirportMETAR(cm wx.CompressedMETAR, ap string, recs []wx.METAR) metarUpdate {
-	var u metarUpdate
-
-	if cm.HasAirport(ap) {
-		existing, err := cm.GetAirportMETAR(ap)
-		if err != nil {
-			u.err = fmt.Errorf("decoding existing METAR: %w", err)
-			return u
-		}
-		recs = append(existing, recs...)
-	}
-
-	// Scraped files are tagged by their first record's ICAO, but
-	// occasionally contain stray records from other airports. Filter
-	// those out so they don't fail the round-trip check.
-	if mismatched := util.FilterSlice(recs, func(r wx.METAR) bool { return r.ICAO != ap }); len(mismatched) > 0 {
-		u.dropped = len(mismatched)
-		recs = util.FilterSlice(recs, func(r wx.METAR) bool { return r.ICAO == ap })
-	}
-
-	// Sort by date; since the time format used is 2006-01-02 15:04:05,
-	// string compare sorts them in time order.
-	slices.SortFunc(recs, func(a, b wx.METAR) int { return strings.Compare(a.ReportTime, b.ReportTime) })
-
-	// Eliminate duplicates (expected, since the scraper's fetch windows overlap).
-	recs = slices.CompactFunc(recs, func(a, b wx.METAR) bool { return a.ReportTime == b.ReportTime })
-
-	u.blob, u.err = wx.CompressAirportMETAR(ap, recs)
-	u.times = util.MapSlice(recs, func(m wx.METAR) time.Time { return m.Time.UTC() })
-	return u
-}
-
-// updateMETARManifest folds the given airports' observation times into the
-// METAR manifest. If there is no existing manifest to update, only rebuilding
-// from the full consolidated METAR gives a complete one: times alone covers
-// just the airports the scraper has gotten to since the last ingest.
-func updateMETARManifest(sb StorageBackend, cm wx.CompressedMETAR, times map[string][]time.Time) error {
-	var raw wx.RawManifest
-	if err := sb.ReadObject(wx.ManifestPath("metar"), &raw); err != nil {
-		LogInfo("%s: %v; rebuilding manifest from consolidated METAR", wx.ManifestPath("metar"), err)
-		return rebuildMETARManifest(sb, cm)
-	}
-
-	manifest := wx.MakeManifest(raw)
-	for ap, ts := range times {
-		if err := manifest.SetFacilityTimestamps(ap, ts); err != nil {
-			return err
-		}
-	}
-
-	return storeManifest(sb, manifest, wx.ManifestPath("metar"), "metar-manifest.msgpack.zst")
-}
-
-// rebuildMETARManifest regenerates the METAR manifest from the consolidated
-// METAR object; used by -manifests-only.
-func rebuildMETARManifest(sb StorageBackend, cm wx.CompressedMETAR) error {
-	times := make(map[string][]time.Time)
-	for ap := range cm.Airports() {
-		metar, err := cm.GetAirportMETAR(ap)
-		if err != nil {
-			return fmt.Errorf("%s: %w", ap, err)
-		}
-		times[ap] = util.MapSlice(metar, func(m wx.METAR) time.Time { return m.Time.UTC() })
-	}
-
-	manifest, err := wx.MakeManifestFromMap(times)
-	if err != nil {
-		return err
-	}
-
-	return storeManifest(sb, manifest, wx.ManifestPath("metar"), "metar-manifest.msgpack.zst")
-}
-
-func archiveMETAR(arch []toArchive, sb StorageBackend) error {
-	if len(arch) == 0 {
-		return nil
-	}
-
-	LogInfo("Archiving %d METAR records", len(arch))
-
-	var b bytes.Buffer
-	zw := zip.NewWriter(&b)
-
-	for _, rec := range arch {
-		if w, err := zw.Create(rec.path); err != nil {
-			return err
-		} else if _, err := io.Copy(w, bytes.NewReader(rec.b)); err != nil {
-			return err
-		}
-	}
-	if err := zw.Close(); err != nil {
-		return err
-	}
-
-	path := fmt.Sprintf("archive/metar/%s.zip", time.Now().UTC().Format(time.RFC3339))
-	n, err := sb.Store(path, &b)
-	if err != nil {
-		return err
-	}
-	LogInfo("Archived %s of scraped METAR from %d records. Deleting scraped...", util.ByteCount(n), len(arch))
-
-	eg := errgroup.Group{}
-	eg.SetLimit(*nWorkers)
-	for _, rec := range arch {
-		eg.Go(func() error {
-			if err := sb.Delete(rec.path); err != nil {
-				LogInfo("%s: %v", rec.path, err)
+		var records []wx.METARRecord
+		for _, p := range util.SortedMapKeys(months) {
+			month, err := readMETARMonth(sb, p)
+			if err != nil {
+				return err
 			}
-			return nil
-		})
+			rs, err := month.Records(string(previous))
+			if err != nil {
+				return fmt.Errorf("%s %s: %w", p, previous, err)
+			}
+			for _, r := range rs {
+				r.Raw = strings.ReplaceAll(r.Raw, string(previous), string(current))
+				records = append(records, r)
+			}
+			month.Remove(string(previous))
+			if err := storeMETARMonth(sb, p, month); err != nil {
+				return err
+			}
+		}
+
+		manifest.RemoveFacility(string(previous))
+		byMonth := make(metarByMonth)
+		byMonth.add(map[string][]wx.METARRecord{string(current): records})
+		if err := mergeMETARRecords(sb, manifest, byMonth); err != nil {
+			return err
+		}
+		LogInfo("%s: folded %d METAR records into %s", previous, len(records), current)
 	}
-	eg.Wait()
-
-	LogInfo("Deleted %d scraped METAR records", len(arch))
-
 	return nil
+}
+
+// rebuildMETARManifest regenerates the METAR manifest from the monthly
+// METAR objects; used by -manifests-only.
+func rebuildMETARManifest(sb StorageBackend) error {
+	months, err := listMETARMonths(sb)
+	if err != nil {
+		return err
+	}
+
+	// A month at a time, so as not to hold every station's times at once.
+	manifest := wx.NewManifest()
+	for _, p := range months {
+		month, err := readMETARMonth(sb, p)
+		if err != nil {
+			return err
+		}
+		for _, st := range month.Stations() {
+			rs, err := month.Records(st)
+			if err != nil {
+				return fmt.Errorf("%s %s: %w", p, st, err)
+			}
+			if err := addMETARTimes(manifest, st, util.MapSlice(rs, func(r wx.METARRecord) time.Time { return r.Time })); err != nil {
+				return err
+			}
+		}
+	}
+	return storeManifest(sb, manifest, wx.ManifestPath("metar"), "metar-manifest.msgpack.zst")
 }

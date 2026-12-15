@@ -59,15 +59,16 @@ func AtmosInterval(facility string) time.Duration {
 // "viceserver -wxfacilities" where the full resources are available and is
 // passed to both it and wxpackage as a file.
 type Facilities struct {
-	Airports []string `json:"airports"` // METAR
+	Airports []string `json:"airports"` // where scenarios have IFR traffic; METAR
 	TRACONs  []string `json:"tracons"`  // atmos
 	ARTCCs   []string `json:"artccs"`   // atmos and TFRs
 }
 
-// MakeFacilities returns the weather coverage implied by the airports and
-// TRACONs that have vice scenarios. Unlike TRACONs, the ARTCCs don't consider
-// which have scenarios: center scenarios are under active development and
-// pre-ingesting spares us historical backfills as they arrive.
+// MakeFacilities returns the weather coverage implied by the airports where
+// vice scenarios have IFR traffic and the TRACONs that have scenarios. Unlike
+// TRACONs, the ARTCCs don't consider which have scenarios: center scenarios
+// are under active development and pre-ingesting spares us historical
+// backfills as they arrive.
 func MakeFacilities(airports, tracons []string) Facilities {
 	// Not currently needed but let's save ourselves the trouble of
 	// downloading all the Alaska gribs again if an FAI scenario is added.

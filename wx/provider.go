@@ -636,19 +636,14 @@ func createFallbackAtmos(station, facility string, t time.Time) (*AtmosByPointSO
 		return nil, fmt.Errorf("%s: unknown facility", facility)
 	}
 
-	metarMap, err := GetMETAR([]av.ICAOAirportCode{av.ICAOAirportCode(station)})
+	windows, err := GetMETARWindows([]av.ICAOAirportCode{av.ICAOAirportCode(station)}, t, time.Hour)
 	if err != nil {
 		return nil, err
 	}
-	metarSOA, ok := metarMap[av.ICAOAirportCode(station)]
+	metars, ok := windows[av.ICAOAirportCode(station)]
 	if !ok {
 		return nil, fmt.Errorf("no METAR data for %s", station)
 	}
 
-	metars := metarSOA.Decode(station)
-	if len(metars) == 0 {
-		return nil, fmt.Errorf("no METAR data for %s", station)
-	}
-
-	return MakeFallbackAtmosFromMETAR(METARForTime(metars, t), fac.Center())
+	return MakeFallbackAtmosFromMETAR(metars[0], fac.Center())
 }

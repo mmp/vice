@@ -15,9 +15,7 @@ import (
 	"math/rand/v2"
 	"net/http"
 	"path/filepath"
-	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 	"unicode"
@@ -51,9 +49,6 @@ const (
 	// of stations, as a fraction, before the scraper takes the lookup for an
 	// error and keeps the stations that it has.
 	metarStationsChange = 0.1
-	// metarStationsPath is where the scraper keeps the stations that it
-	// accepted last, so that a restart has them to check a lookup against.
-	metarStationsPath = "scrape/metar-stations.txt"
 )
 
 func fetchMETAR(ctx context.Context, bucket *storage.BucketHandle, c *category) {
@@ -107,8 +102,9 @@ func fetchMETAR(ctx context.Context, bucket *storage.BucketHandle, c *category) 
 }
 
 // refreshMETARStations looks up the METAR stations and returns them, after
-// storing them for the next restart. It returns current instead if the lookup
-// fails or changes the number of stations by more than metarStationsChange.
+// storing them at wx.METARStationsPath, so that a restart has them to check a
+// lookup against. It returns current instead if the lookup fails or changes
+// the number of stations by more than metarStationsChange.
 func refreshMETARStations(ctx context.Context, bucket *storage.BucketHandle, current []string) []string {
 	found, err := findMETARStations()
 	if err != nil {
@@ -126,13 +122,13 @@ func refreshMETARStations(ctx context.Context, bucket *storage.BucketHandle, cur
 	LogInfo("%d METAR stations; added %v, removed %v", len(found), added, removed)
 
 	if len(added) > 0 || len(removed) > 0 {
-		w := bucket.Object(metarStationsPath).NewWriter(ctx)
+		w := bucket.Object(wx.METARStationsPath).NewWriter(ctx)
 		_, err := io.WriteString(w, strings.Join(found, "\n")+"\n")
 		if cerr := w.Close(); err == nil {
 			err = cerr
 		}
 		if err != nil {
-			LogError("%s: %v", metarStationsPath, err)
+			LogError("%s: %v", wx.METARStationsPath, err)
 		}
 	}
 	return found
@@ -148,16 +144,16 @@ func plausibleStationChange(before, n int) bool {
 // loadMETARStations returns the stations that the scraper accepted last,
 // sorted, or none if it has never stored any.
 func loadMETARStations(ctx context.Context, bucket *storage.BucketHandle) []string {
-	r, err := bucket.Object(metarStationsPath).NewReader(ctx)
+	r, err := bucket.Object(wx.METARStationsPath).NewReader(ctx)
 	if err != nil {
-		LogError("%s: %v", metarStationsPath, err)
+		LogError("%s: %v", wx.METARStationsPath, err)
 		return nil
 	}
 	defer r.Close()
 
 	b, err := io.ReadAll(r)
 	if err != nil {
-		LogError("%s: %v", metarStationsPath, err)
+		LogError("%s: %v", wx.METARStationsPath, err)
 		return nil
 	}
 	return slices.Sorted(strings.FieldsSeq(string(b)))
@@ -281,7 +277,7 @@ func backfillMETAR(ctx context.Context, bucket *storage.BucketHandle, since stri
 
 	stations := loadMETARStations(ctx, bucket)
 	if len(stations) == 0 {
-		return fmt.Errorf("%s: no METAR stations; run the scraper first", metarStationsPath)
+		return fmt.Errorf("%s: no METAR stations; run the scraper first", wx.METARStationsPath)
 	}
 	uploaded := listExisting(ctx, bucket, "scrape/metar/")
 
@@ -310,8 +306,17 @@ func backfillMETAR(ctx context.Context, bucket *storage.BucketHandle, since stri
 					LogInfo("%s: no METAR in the IEM archive for %s", st, month.Format("2006-01"))
 					continue
 				}
-				if err := storeJSON(ctx, bucket, backfillPath(st, next), rs); err != nil {
-					return err
+				// Storing the same object again is harmless, so a transient
+				// failure, as GCS sometimes gives, is retried.
+				path := backfillPath(st, next)
+				if !doWithBackoff(func() Status {
+					if err := storeJSON(ctx, bucket, path, rs); err != nil {
+						LogError("%v", err)
+						return StatusTransientFailure
+					}
+					return StatusSuccess
+				}) {
+					return fmt.Errorf("%s: unable to store", path)
 				}
 				LogInfo("%s: stored %d METAR for %s", st, len(rs), month.Format("2006-01"))
 			}
@@ -513,73 +518,29 @@ type awcMETAR struct {
 	RawOb      string   `json:"rawOb"`
 }
 
-var (
-	metarWindRE    = regexp.MustCompile(`^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT$`)
-	metarTempsRE   = regexp.MustCompile(`^(M?\d{2})/(M?\d{2})?$`)
-	metarAltimRE   = regexp.MustCompile(`^A(\d{4})$`)
-	metarTenthsTRE = regexp.MustCompile(`^T([01]\d{3})([01]\d{3})?$`)
-)
-
 // makeAWCMETAR makes the record for a report of the given type (METAR or
-// SPECI) whose text, without the type, is raw. It derives the fields the way
-// the AWC does, so far as 6.1 million scraped reports show; a group that is
-// missing or garbled leaves its fields out, as the AWC's null does.
+// SPECI) whose text, without the type, is raw. A group that is missing or
+// garbled leaves its fields out, as the AWC's null does.
 func makeAWCMETAR(icao, metarType, raw string, obs time.Time) awcMETAR {
+	g := wx.ParseMETARGroups(raw)
 	m := awcMETAR{
 		ICAO:       icao,
 		ObsTime:    obs.Unix(),
 		ReportTime: awcReportTime(metarType, obs).Format("2006-01-02T15:04:05.000Z"),
+		Temp:       g.Temperature,
+		Dewp:       g.Dewpoint,
+		WindSpeed:  g.WindSpeed,
+		WindGust:   g.WindGust,
+		Altim:      g.Altimeter,
 		MetarType:  metarType,
 		RawOb:      metarType + " " + raw,
 	}
-
-	body, remarks, _ := strings.Cut(raw, " RMK ")
-	fields := strings.Fields(body)
-	for _, f := range fields {
-		if w := metarWindRE.FindStringSubmatch(f); w != nil && m.WindSpeed == nil {
-			dir, speed := atoi(w[1]), atoi(w[2])
-			// The AWC calls a direction past 360, or a wind from 000 that
-			// isn't calm, variable.
-			if w[1] == "VRB" || dir > 360 || (dir == 0 && speed > 0) {
-				m.WindDir = "VRB"
-			} else {
-				m.WindDir = dir
-			}
-			m.WindSpeed = new(speed)
-			if w[3] != "" {
-				m.WindGust = new(atoi(w[3]))
-			}
-		} else if t := metarTempsRE.FindStringSubmatch(f); t != nil && m.Temp == nil {
-			m.Temp = new(float32(signedMETARInt(t[1])))
-			if t[2] != "" {
-				m.Dewp = new(float32(signedMETARInt(t[2])))
-			}
-		} else if a := metarAltimRE.FindStringSubmatch(f); a != nil && m.Altim == nil {
-			// Settings outside 25.00-32.50 inHg are typing errors.
-			if h := atoi(a[1]); h >= 2500 && h <= 3250 {
-				m.Altim = new(inHgToAWChPa(h))
-			}
+	if g.WindSpeed != nil {
+		if g.WindDir != nil {
+			m.WindDir = *g.WindDir
+		} else {
+			m.WindDir = "VRB"
 		}
-	}
-
-	// The remarks' T group gives the temperature and dewpoint in tenths. A
-	// corrected report may fix the main group and not the T group; the AWC
-	// then goes by the main group.
-	corrected := slices.Contains(fields, "COR")
-	for f := range strings.FieldsSeq(remarks) {
-		t := metarTenthsTRE.FindStringSubmatch(f)
-		if t == nil {
-			continue
-		}
-		temp := tenthsCelsius(t[1])
-		if corrected && m.Temp != nil && math.Abs(temp-*m.Temp) > 1 {
-			break
-		}
-		m.Temp = &temp
-		if t[2] != "" {
-			m.Dewp = new(tenthsCelsius(t[2]))
-		}
-		break
 	}
 	return m
 }
@@ -592,30 +553,4 @@ func awcReportTime(metarType string, obs time.Time) time.Time {
 		return obs.Truncate(time.Hour).Add(time.Hour)
 	}
 	return obs
-}
-
-// inHgToAWChPa converts an altimeter setting in hundredths of an inch of
-// mercury to hectopascals to a tenth, as the AWC does: with a factor of
-// 33.867 rather than the standard 33.864.
-func inHgToAWChPa(hundredths int) float32 {
-	return math.Floor(float32(hundredths)*3.3867+0.4) / 10
-}
-
-// signedMETARInt reads a METAR temperature such as "M05".
-func signedMETARInt(s string) int {
-	if v, ok := strings.CutPrefix(s, "M"); ok {
-		return -atoi(v)
-	}
-	return atoi(s)
-}
-
-// tenthsCelsius reads a T group temperature such as "1056", -5.6 degrees.
-func tenthsCelsius(s string) float32 {
-	v := float32(atoi(s[1:])) / 10
-	return util.Select(s[0] == '1', -v, v)
-}
-
-func atoi(s string) int {
-	v, _ := strconv.Atoi(s)
-	return v
 }

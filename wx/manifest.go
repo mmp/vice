@@ -24,8 +24,9 @@ import (
 // ManifestFilename is the standard filename for int64-based compressed manifests
 const ManifestFilename = "manifest-int64time.msgpack.zst"
 
-// METARFilename is the standard filename for the consolidated METAR file
-const METARFilename = "METAR-flate.msgpack.zst"
+// METARStationsPath is where, in the weather bucket, wxscrape keeps the
+// stations that it fetches METAR from.
+const METARStationsPath = "scrape/metar-stations.txt"
 
 // RawManifest is the underlying storage format for manifests.
 // It maps facility identifiers to compressed, delta-encoded int64 Unix timestamps.
@@ -110,6 +111,11 @@ func (m *Manifest) Save(w io.Writer) error {
 	}
 
 	return nil
+}
+
+// RemoveFacility removes the facility and its timestamps.
+func (m *Manifest) RemoveFacility(facilityID string) {
+	delete(m.data, facilityID)
 }
 
 // GetTimestamps retrieves and decompresses the timestamps for a specific facility.

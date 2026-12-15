@@ -94,6 +94,13 @@ func (d *StaticDatabase) TowerOperating(icao av.ICAOAirportCode, hours av.TowerH
 	return hours.Operating(t, loc)
 }
 
+// HasTower reports whether the FAA facility file lists a control tower at the
+// airport, whatever its hours.
+func (d *StaticDatabase) HasTower(icao av.ICAOAirportCode) bool {
+	ap, ok := d.Airports[icao]
+	return ok && (ap.TowerHours != nil || ap.UnparsedTowerHours != "")
+}
+
 // faaCountries are the ISO country codes of the places the FAA runs air traffic
 // control: the fifty states and the territories.
 var faaCountries = map[string]bool{

@@ -10,6 +10,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
+	"maps"
 	"os"
 	fpath "path/filepath"
 	"runtime"
@@ -394,6 +396,8 @@ func (trc *countingReadCloser) Read(p []byte) (n int, err error) {
 ///////////////////////////////////////////////////////////////////////////
 // LocalBackend - writes files to a local directory
 
+// LocalBackend writes to a local directory and reads what it has written
+// from there, and everything else from GCS.
 type LocalBackend struct {
 	dir         string
 	gcsForReads StorageBackend // for read operations (downloading HRRR, etc.)
@@ -413,19 +417,75 @@ func MakeLocalBackend(dir string, gcsForReads StorageBackend) (*LocalBackend, er
 }
 
 func (l *LocalBackend) List(path string) (map[string]int64, error) {
-	return l.gcsForReads.List(path)
+	m, err := l.gcsForReads.List(path)
+	if err != nil {
+		return nil, err
+	}
+	maps.Copy(m, l.listLocal(path))
+	return m, nil
+}
+
+// listLocal returns the files written under path, which may be a prefix of
+// their names, with their sizes. Like GCS's listing, it leaves out a file
+// named the path itself.
+func (l *LocalBackend) listLocal(path string) map[string]int64 {
+	m := make(map[string]int64)
+	fpath.WalkDir(l.dir, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return nil
+		}
+		rel, err := fpath.Rel(l.dir, p)
+		if err != nil {
+			return nil
+		}
+		if rel = fpath.ToSlash(rel); strings.HasPrefix(rel, path) && rel != path {
+			if info, err := d.Info(); err == nil {
+				m[rel] = info.Size()
+			}
+		}
+		return nil
+	})
+	return m
 }
 
 func (l *LocalBackend) ChanList(ctx context.Context, path string, ch chan<- string) error {
-	return l.gcsForReads.ChanList(ctx, path, ch)
+	local := l.listLocal(path)
+	for p := range local {
+		ch <- p
+	}
+
+	gcsCh := make(chan string)
+	errCh := make(chan error, 1)
+	go func() {
+		errCh <- l.gcsForReads.ChanList(ctx, path, gcsCh)
+		close(gcsCh)
+	}()
+	for p := range gcsCh {
+		if _, ok := local[p]; !ok {
+			ch <- p
+		}
+	}
+	return <-errCh
 }
 
 func (l *LocalBackend) OpenRead(path string) (io.ReadCloser, error) {
+	if f, err := os.Open(fpath.Join(l.dir, path)); err == nil {
+		return f, nil
+	}
 	return l.gcsForReads.OpenRead(path)
 }
 
 func (l *LocalBackend) ReadObject(path string, result any) error {
-	return l.gcsForReads.ReadObject(path, result)
+	b, err := os.ReadFile(fpath.Join(l.dir, path))
+	if err != nil {
+		return l.gcsForReads.ReadObject(path, result)
+	}
+	zr, err := zstd.NewReader(bytes.NewReader(b))
+	if err != nil {
+		return err
+	}
+	defer zr.Close()
+	return msgpack.NewDecoder(zr).Decode(result)
 }
 
 func (l *LocalBackend) Store(path string, r io.Reader) (int64, error) {

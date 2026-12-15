@@ -6,10 +6,12 @@ package wx
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"slices"
+	"strings"
 	"sync"
 	"time"
 
@@ -22,21 +24,21 @@ import (
 	"github.com/vmihailenco/msgpack/v5"
 )
 
-// Cached resource data, loaded asynchronously at startup via Init().
-// Each cache uses a channel that is closed when loading completes;
-// callers block on the channel if the data isn't ready yet.
-var (
-	metarCache struct {
-		done chan struct{}
-		cm   CompressedMETAR
-		err  error
-	}
-	tfrCache struct {
-		done chan struct{}
-		tfrs []av.TFR
-		err  error
-	}
-)
+// The TFRs, loaded asynchronously at startup via Init(). The channel is
+// closed when loading completes; callers block on it if the data isn't ready
+// yet.
+var tfrCache struct {
+	done chan struct{}
+	tfrs []av.TFR
+	err  error
+}
+
+// bundledMETAR holds the bundled METAR months that have been read, by path;
+// nil for a month that the resources don't have.
+var bundledMETAR struct {
+	mu     sync.Mutex
+	months map[string]*METARMonth
+}
 
 // The bundled manifests are loaded on first use. The atmos manifest lists the
 // times of both the bundled averaged profiles and the full grids in GCS, which
@@ -67,17 +69,6 @@ func Init() {
 }
 
 func initResources() {
-	metarCache.done = make(chan struct{})
-	go func() {
-		defer close(metarCache.done)
-		f, err := fs.ReadFile(util.GetResourcesFS(), "wx/"+METARFilename)
-		if err != nil {
-			metarCache.err = err
-			return
-		}
-		metarCache.cm, metarCache.err = LoadCompressedMETAR(bytes.NewReader(f))
-	}()
-
 	tfrCache.done = make(chan struct{})
 	go func() {
 		defer close(tfrCache.done)
@@ -158,55 +149,169 @@ func FullDataDays(metar, precip []time.Time) []util.TimeInterval {
 ///////////////////////////////////////////////////////////////////////////
 // Resource data access
 
-// GetMETAR returns METAR data from bundled resources for the specified airports.
-func GetMETAR(airports []av.ICAOAirportCode) (map[av.ICAOAirportCode]METARSOA, error) {
-	Init()
-	<-metarCache.done
-	if metarCache.err != nil {
-		return nil, metarCache.err
+// bundledMETARMonth returns the bundled reports from the month that t falls
+// in, or nil if there are none.
+func bundledMETARMonth(t time.Time) (*METARMonth, error) {
+	bundledMETAR.mu.Lock()
+	defer bundledMETAR.mu.Unlock()
+
+	p := METARMonthPath(t)
+	if m, ok := bundledMETAR.months[p]; ok {
+		return m, nil
 	}
 
-	m := make(map[av.ICAOAirportCode]METARSOA)
-	for _, icao := range airports {
-		if metarSOA, err := metarCache.cm.GetAirportMETARSOA(string(icao)); err == nil {
-			m[icao] = metarSOA
+	var m *METARMonth
+	b, err := fs.ReadFile(util.GetResourcesFS(), "wx/"+p)
+	if err == nil {
+		if m, err = ReadMETARMonth(bytes.NewReader(b)); err != nil {
+			return nil, fmt.Errorf("%s: %w", p, err)
 		}
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return nil, err
 	}
 
+	if bundledMETAR.months == nil {
+		bundledMETAR.months = make(map[string]*METARMonth)
+	}
+	bundledMETAR.months[p] = m
 	return m, nil
 }
 
+// bundledMETARMonths returns the first day of each month that the bundled
+// resources have reports from, in order.
+func bundledMETARMonths() ([]time.Time, error) {
+	entries, err := fs.ReadDir(util.GetResourcesFS(), "wx/metar")
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	} else if err != nil {
+		return nil, err
+	}
+	var months []time.Time
+	for _, e := range entries {
+		if name, ok := strings.CutSuffix(e.Name(), ".msgpack"); ok {
+			if t, err := time.Parse("2006-01", name); err == nil {
+				months = append(months, t)
+			}
+		}
+	}
+	slices.SortFunc(months, time.Time.Compare)
+	return months, nil
+}
+
+// bundledMETARRecords returns each airport's bundled reports from the months
+// that t0 and t1 and the ones between them fall in, in time order.
+func bundledMETARRecords(airports []av.ICAOAirportCode, t0, t1 time.Time) (map[av.ICAOAirportCode][]METARRecord, error) {
+	records := make(map[av.ICAOAirportCode][]METARRecord)
+	t0 = t0.UTC()
+	first := time.Date(t0.Year(), t0.Month(), 1, 0, 0, 0, 0, time.UTC)
+	for month := first; !month.After(t1); month = month.AddDate(0, 1, 0) {
+		m, err := bundledMETARMonth(month)
+		if err != nil {
+			return nil, err
+		}
+		if m == nil {
+			continue
+		}
+		for _, ap := range airports {
+			rs, err := m.Records(string(ap))
+			if err != nil {
+				return nil, fmt.Errorf("%s %s: %w", ap, month.Format("2006-01"), err)
+			}
+			records[ap] = append(records[ap], rs...)
+		}
+	}
+	return records, nil
+}
+
 // GetMETARWindows returns, for each of the airports, the bundled METAR
-// reports that cover the d-long window that opens at start, as
-// METARSOA.DecodeWindow gives them. It leaves out the airports that have no
-// reports for the window.
+// reports that cover the d-long window that opens at start: the last report
+// at or before start, then each later one within d of it. It leaves out the
+// airports that have no reports for the window.
 func GetMETARWindows(airports []av.ICAOAirportCode, start time.Time, d time.Duration) (map[av.ICAOAirportCode][]METAR, error) {
-	apmetar, err := GetMETAR(airports)
+	records, err := bundledMETARRecords(airports, start, start.Add(d))
 	if err != nil {
 		return nil, err
 	}
+	// The report in force at start may be from the month before.
+	earlier := util.FilterSlice(airports, func(ap av.ICAOAirportCode) bool {
+		rs := records[ap]
+		return len(rs) == 0 || rs[0].Time.After(start)
+	})
+	if len(earlier) > 0 {
+		s := start.UTC()
+		lastMonth := time.Date(s.Year(), s.Month(), 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1)
+		prev, err := bundledMETARRecords(earlier, lastMonth, lastMonth)
+		if err != nil {
+			return nil, err
+		}
+		for ap, rs := range prev {
+			records[ap] = append(rs, records[ap]...)
+		}
+	}
+
 	windows := make(map[av.ICAOAirportCode][]METAR)
-	for ap, soa := range apmetar {
-		if metar := soa.DecodeWindow(string(ap), start, d); len(metar) > 0 {
-			windows[ap] = metar
+	for ap, rs := range records {
+		if lo, hi := metarWindow(rs, start, d); hi > lo {
+			windows[ap] = makeMETARs(string(ap), rs, lo, hi)
 		}
 	}
 	return windows, nil
 }
 
+// metarWindow returns the range of the reports, which are in time order,
+// that cover the d-long window that opens at start: the last report at or
+// before start, then each later one within d of it.
+func metarWindow(rs []METARRecord, start time.Time, d time.Duration) (int, int) {
+	// The index of the first report after start.
+	i, _ := slices.BinarySearchFunc(rs, start, func(r METARRecord, t time.Time) int {
+		return util.Select(r.Time.After(t), 1, -1)
+	})
+	j := i
+	for j < len(rs) && rs[j].Time.Sub(start) < d {
+		j++
+	}
+	return max(i-1, 0), j
+}
+
+// GetMETARHistory returns all of the bundled METAR reports from each of the
+// airports, in time order. It leaves out the airports that have none.
+func GetMETARHistory(airports []av.ICAOAirportCode) (map[av.ICAOAirportCode][]METAR, error) {
+	months, err := bundledMETARMonths()
+	if err != nil || len(months) == 0 {
+		return nil, err
+	}
+	records, err := bundledMETARRecords(airports, months[0], months[len(months)-1])
+	if err != nil {
+		return nil, err
+	}
+
+	history := make(map[av.ICAOAirportCode][]METAR)
+	for ap, rs := range records {
+		if len(rs) > 0 {
+			history[ap] = makeMETARs(string(ap), rs, 0, len(rs))
+		}
+	}
+	return history, nil
+}
+
 // METARAirports returns the airports that the bundled resources have METAR
 // reports for.
 func METARAirports() ([]av.ICAOAirportCode, error) {
-	Init()
-	<-metarCache.done
-	if metarCache.err != nil {
-		return nil, metarCache.err
+	months, err := bundledMETARMonths()
+	if err != nil {
+		return nil, err
 	}
-	var airports []av.ICAOAirportCode
-	for icao := range metarCache.cm.Airports() {
-		airports = append(airports, av.ICAOAirportCode(icao))
+	airports := make(map[av.ICAOAirportCode]bool)
+	for _, month := range months {
+		m, err := bundledMETARMonth(month)
+		if err != nil {
+			return nil, err
+		}
+		for _, st := range m.Stations() {
+			airports[av.ICAOAirportCode(st)] = true
+		}
 	}
-	return airports, nil
+	return util.SortedMapKeys(airports), nil
 }
 
 // NearestMETARStation returns the airport itself if it is one of the stations

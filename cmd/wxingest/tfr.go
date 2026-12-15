@@ -50,6 +50,12 @@ func ingestTFRs(sb StorageBackend) error {
 	return archiveTFRs(arch, sb)
 }
 
+// toArchive is a scraped object to archive, and its contents.
+type toArchive struct {
+	path string
+	b    []byte
+}
+
 func loadAllTFRs(sb StorageBackend, lg *log.Logger) ([]av.TFR, []toArchive, error) {
 	var tfrs []av.TFR
 	var arch []toArchive

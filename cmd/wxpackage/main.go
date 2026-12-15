@@ -13,6 +13,7 @@ import (
 	"io"
 	"maps"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -20,6 +21,7 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
 	"golang.org/x/sync/errgroup"
@@ -27,6 +29,7 @@ import (
 	"cloud.google.com/go/storage"
 	"github.com/klauspost/compress/zstd"
 	"github.com/vmihailenco/msgpack/v5"
+	"google.golang.org/api/iterator"
 	"google.golang.org/api/option"
 )
 
@@ -111,7 +114,7 @@ func main() {
 	}
 
 	// Process METAR data
-	fmt.Printf("Processing METAR data for %d airports\n", len(fac.Airports))
+	fmt.Printf("Processing METAR data for the towered airports and %d scenario IFR airports\n", len(fac.Airports))
 	if err := processMETAR(ctx, bucket, fac.Airports, startDate, endDate, *outputDir); err != nil {
 		fmt.Printf("Failed to process METAR: %v\n", err)
 		os.Exit(1)
@@ -177,63 +180,97 @@ func (r *readerWithCancel) Close() error {
 	return err
 }
 
+// processMETAR writes a file of METAR for each month that ingest has
+// reports from, between start and end: the reports of the airports with a
+// control tower, of the given airports, and for each fictional airport, those
+// of its substitute. A month whose reports haven't changed is written with
+// the same bytes. The bundled months that it didn't write are removed.
 func processMETAR(ctx context.Context, bucket *storage.BucketHandle, airports []string, start, end time.Time, outputDir string) error {
-	// Download the full METAR file
-	r, err := gcsNewReader(ctx, bucket, wx.METARFilename)
-	if err != nil {
-		return err
-	}
-	defer r.Close()
+	db.InitDB()
+	stations := bundledMETARStations(airports)
 
-	allMETAR, err := wx.LoadCompressedMETAR(r)
-	if err != nil {
-		return err
-	}
-
-	// Filter to only active airports and optionally filter by date range
-	filteredMETAR := wx.NewCompressedMETAR()
-
-	for icao := range allMETAR.Airports() {
-		if !slices.Contains(airports, icao) {
+	var months []string
+	it := bucket.Objects(ctx, &storage.Query{Prefix: "metar/"})
+	for {
+		attrs, err := it.Next()
+		if errors.Is(err, iterator.Done) {
+			break
+		} else if err != nil {
+			return err
+		}
+		name, ok := strings.CutSuffix(path.Base(attrs.Name), ".msgpack")
+		if !ok {
 			continue
 		}
+		if t, err := time.Parse("2006-01", name); err == nil && t.Before(end) && t.AddDate(0, 1, 0).After(start) {
+			months = append(months, attrs.Name)
+		}
+	}
+	slices.Sort(months)
 
-		metar, err := allMETAR.GetAirportMETAR(icao)
+	written := make(map[string]bool)
+	for _, p := range months {
+		r, err := gcsNewReader(ctx, bucket, p)
 		if err != nil {
-			return fmt.Errorf("%s: %w", icao, err)
+			return err
+		}
+		month, err := wx.ReadMETARMonth(r)
+		r.Close()
+		if err != nil {
+			return fmt.Errorf("%s: %w", p, err)
 		}
 
-		filtered := util.FilterSlice(metar, func(m wx.METAR) bool {
-			return !m.Time.Before(start) && !m.Time.After(end)
-		})
+		bundled := bundleMETARMonth(month, stations)
+		var buf bytes.Buffer
+		if err := bundled.Write(&buf); err != nil {
+			return err
+		}
+		outPath := filepath.Join(outputDir, filepath.FromSlash(p))
+		if err := os.MkdirAll(filepath.Dir(outPath), 0755); err != nil {
+			return err
+		}
+		if err := os.WriteFile(outPath, buf.Bytes(), 0644); err != nil {
+			return err
+		}
+		written[outPath] = true
+		fmt.Printf("%s: %d stations, %s\n", p, len(bundled.Stations()), util.ByteCount(int64(buf.Len())))
+	}
 
-		if len(filtered) > 0 {
-			if err := filteredMETAR.SetAirportMETAR(icao, filtered); err != nil {
+	// The months outside the range.
+	old, _ := filepath.Glob(filepath.Join(outputDir, "metar", "*.msgpack"))
+	for _, f := range old {
+		if !written[f] {
+			if err := os.Remove(f); err != nil && !errors.Is(err, os.ErrNotExist) {
 				return err
 			}
 		}
 	}
-
-	// Write single METAR file for all airports
-	outputPath := filepath.Join(outputDir, wx.METARFilename)
-
-	f, err := os.Create(outputPath)
-	if err != nil {
-		return err
-	}
-
-	if err := filteredMETAR.Save(f); err != nil {
-		f.Close()
-		return fmt.Errorf("failed to save METAR file: %w", err)
-	}
-
-	if err := f.Close(); err != nil {
-		return err
-	}
-
-	fmt.Printf("Wrote METAR data for %d airports\n", filteredMETAR.Len())
-
 	return nil
+}
+
+// bundledMETARStations returns the stations whose METAR is bundled: those of
+// the airports with a control tower, of the given airports, and of the real
+// airports that stand in for fictional ones.
+func bundledMETARStations(airports []string) []string {
+	stations := slices.Clone(airports)
+	for icao := range db.DB.Airports {
+		if db.DB.HasTower(icao) {
+			stations = append(stations, string(icao))
+		}
+	}
+	stations = append(stations, slices.Collect(maps.Values(wx.METARSubstitutes))...)
+	slices.Sort(stations)
+	return slices.Compact(stations)
+}
+
+// bundleMETARMonth returns the month's reports from the stations, with each
+// fictional airport given those of its substitute.
+func bundleMETARMonth(month *wx.METARMonth, stations []string) *wx.METARMonth {
+	bundled := month.Subset(stations)
+	for fictional, donor := range wx.METARSubstitutes {
+		bundled.Alias(fictional, donor)
+	}
+	return bundled
 }
 
 func processTFRs(ctx context.Context, bucket *storage.BucketHandle, artccs []string, start, end time.Time, outputDir string) error {

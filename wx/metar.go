@@ -5,13 +5,7 @@
 package wx
 
 import (
-	"bytes"
-	"compress/flate"
-	"encoding/json"
 	"fmt"
-	"io"
-	"iter"
-	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -21,9 +15,6 @@ import (
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/util"
-
-	"github.com/klauspost/compress/zstd"
-	"github.com/vmihailenco/msgpack/v5"
 )
 
 const (
@@ -32,23 +23,49 @@ const (
 )
 
 // METARSubstitutes maps each fictional airport to the real one whose METAR
-// wxingest copies for it.
+// wxpackage bundles for it.
 var METARSubstitutes = map[string]string{
 	"KAAC": "KOKC", // FAA Academy: Oklahoma City
 }
 
-// This is as much of the METAR as we need at runtime.
+// METAR is a report from a weather station: its text, and the values that
+// vice reads from the text. A group the report doesn't give, or gives
+// garbled, leaves its values zero; a missing wind reads as variable at 0
+// knots.
 type METAR struct {
-	ICAO        string `json:"icaoId"`
-	Time        time.Time
-	Temperature av.Temperature `json:"temp"`
-	Dewpoint    av.Temperature `json:"dewp"`
-	Altimeter   float32        `json:"altim"`
-	WindDir     *int           `json:"-"` // nil for variable winds; emitted/consumed as "wdir" by Marshal/UnmarshalJSON
-	WindSpeed   int            `json:"wspd"`
-	WindGust    *int           `json:"wgst"`
-	Raw         string         `json:"rawOb"`
-	ReportTime  string         `json:"reportTime"`
+	ICAO        string
+	Time        time.Time // the hour a routine report is for, else when it was taken
+	Temperature av.Temperature
+	Dewpoint    av.Temperature
+	Altimeter   float32 // hectopascals
+	WindDir     *int    // nil for variable winds
+	WindSpeed   int
+	WindGust    *int // nil without gusts
+	Raw         string
+}
+
+// MakeMETAR returns the report with the given text, reading its values from
+// the text.
+func MakeMETAR(icao string, t time.Time, raw string) METAR {
+	return makeMETAR(icao, t, raw, ParseMETARGroups(raw))
+}
+
+// makeMETAR returns the report with the given text and values.
+func makeMETAR(icao string, t time.Time, raw string, g METARGroups) METAR {
+	m := METAR{ICAO: icao, Time: t, Raw: raw, WindDir: g.WindDir, WindGust: g.WindGust}
+	if g.WindSpeed != nil {
+		m.WindSpeed = *g.WindSpeed
+	}
+	if g.Temperature != nil {
+		m.Temperature = av.MakeTemperatureFromCelsius(*g.Temperature)
+	}
+	if g.Dewpoint != nil {
+		m.Dewpoint = av.MakeTemperatureFromCelsius(*g.Dewpoint)
+	}
+	if g.Altimeter != nil {
+		m.Altimeter = *g.Altimeter
+	}
+	return m
 }
 
 func (m METAR) Altimeter_inHg() float32 {
@@ -62,65 +79,194 @@ func (m METAR) Observation() string {
 	return obs
 }
 
-// MarshalJSON emits "wdir" from WindDir so JSON round-trips preserve direction.
-func (m METAR) MarshalJSON() ([]byte, error) {
-	type Alias METAR
-	aux := struct {
-		Alias
-		Wdir any `json:"wdir"`
-	}{Alias: Alias(m)}
-	if m.WindDir != nil {
-		aux.Wdir = *m.WindDir
-	}
-	return json.Marshal(aux)
+// METARGroups are the values of the groups of a METAR that vice reads, each
+// nil if the report doesn't give it or gives it garbled.
+type METARGroups struct {
+	WindDir     *int // nil for a variable wind as well as a missing one
+	WindSpeed   *int // knots
+	WindGust    *int // knots
+	Temperature *float32
+	Dewpoint    *float32 // Celsius
+	Altimeter   *float32 // hectopascals
 }
 
-// UnmarshalJSON reads "wdir" (number / "VRB" / null) and parses ReportTime.
-func (m *METAR) UnmarshalJSON(data []byte) error {
-	type Alias METAR
-	aux := &struct {
-		*Alias
-		Wdir any `json:"wdir"`
-	}{Alias: (*Alias)(m)}
-
-	if err := json.Unmarshal(data, aux); err != nil {
-		return err
+// ParseMETARGroups reads the wind, temperature, dewpoint, and altimeter
+// from a METAR's text as the AWC's data API does, as far as 6.1 million of
+// its reports show. The remarks' T group gives the temperatures to a tenth,
+// except in a corrected report whose main group disagrees with it by more
+// than a degree: the correction may have missed the T group. A wind from past
+// 360, or from 000 at some speed, is variable, and an altimeter setting
+// outside 25.00-32.50 inHg is a typing error.
+func ParseMETARGroups(raw string) METARGroups {
+	var g METARGroups
+	body, remarks, _ := strings.Cut(raw, " RMK ")
+	corrected := false
+	for f := range strings.FieldsSeq(body) {
+		switch {
+		case f == "COR":
+			corrected = true
+		case g.WindSpeed == nil && parseMETARWind(f, &g):
+		case g.Temperature == nil && parseMETARTemperatures(f, &g):
+		case g.Altimeter == nil && len(f) == 5 && f[0] == 'A' && allDigits(f[1:]):
+			if h := atoi(f[1:]); h >= 2500 && h <= 3250 {
+				// The AWC converts with 33.867 rather than the standard
+				// 33.864 hPa per inHg.
+				g.Altimeter = new(math.Floor(float32(h)*3.3867+0.4) / 10)
+			}
+		}
 	}
 
-	switch v := aux.Wdir.(type) {
-	case nil:
-		m.WindDir = nil
-	case string:
-		if v == "VRB" {
-			m.WindDir = nil
-		} else {
-			return fmt.Errorf("unexpected wind direction string %q", v)
+	for f := range strings.FieldsSeq(remarks) {
+		if len(f) != 5 && len(f) != 9 || f[0] != 'T' || !allDigits(f[1:]) || (f[1] != '0' && f[1] != '1') ||
+			(len(f) == 9 && f[5] != '0' && f[5] != '1') {
+			continue
 		}
-	case float64:
-		if v < 0 || v > 360 {
-			return fmt.Errorf("wind direction out of range: %f", v)
+		temp := tenthsCelsius(f[1:5])
+		if corrected && g.Temperature != nil && math.Abs(temp-*g.Temperature) > 1 {
+			break
 		}
-		dir := int(v)
-		m.WindDir = &dir
-	default:
-		return fmt.Errorf("unexpected wind direction type %T: %v", v, v)
+		g.Temperature = &temp
+		if len(f) == 9 {
+			g.Dewpoint = new(tenthsCelsius(f[5:9]))
+		}
+		break
 	}
-
-	var err error
-	m.Time, err = parseMETARTime(m.ReportTime)
-
-	return err
+	return g
 }
 
-func parseMETARTime(s string) (time.Time, error) {
-	t, err := time.Parse(time.DateTime, s)
-	if err != nil {
-		t, err = time.Parse("2006-01-02T15:04:05.999Z", s)
-		if err != nil {
-			return time.Time{}, err
+// metarGroupKinds are the kinds of group that a report may lack: whether it
+// has one, and how to copy one from another report.
+var metarGroupKinds = []struct {
+	has  func(METARGroups) bool
+	copy func(dst *METARGroups, src METARGroups)
+}{
+	{func(g METARGroups) bool { return g.WindSpeed != nil },
+		func(d *METARGroups, s METARGroups) {
+			d.WindDir, d.WindSpeed, d.WindGust = s.WindDir, s.WindSpeed, s.WindGust
+		}},
+	{func(g METARGroups) bool { return g.Temperature != nil },
+		func(d *METARGroups, s METARGroups) { d.Temperature = s.Temperature }},
+	{func(g METARGroups) bool { return g.Dewpoint != nil },
+		func(d *METARGroups, s METARGroups) { d.Dewpoint = s.Dewpoint }},
+	{func(g METARGroups) bool { return g.Altimeter != nil },
+		func(d *METARGroups, s METARGroups) { d.Altimeter = s.Altimeter }},
+}
+
+// makeMETARs returns the reports rs[lo:hi], which are in time order, with the
+// values read from their text. A group that a report lacks, as when an
+// automated station's sensor is out, is taken from the nearest earlier report
+// in rs that has it or, failing that, the nearest later one: the weather is
+// taken not to have changed. A group that no report in rs has stays missing.
+func makeMETARs(icao string, rs []METARRecord, lo, hi int) []METAR {
+	gs := make([]METARGroups, hi-lo)
+	for i := range gs {
+		gs[i] = ParseMETARGroups(rs[lo+i].Raw)
+	}
+
+	for _, kind := range metarGroupKinds {
+		// Find the report to fill the first ones from, if they lack it:
+		// the nearest earlier one, else the first that has it, in gs or
+		// after it.
+		var fill *METARGroups
+		if len(gs) > 0 && !kind.has(gs[0]) {
+			for i := lo - 1; i >= 0 && fill == nil; i-- {
+				if g := ParseMETARGroups(rs[i].Raw); kind.has(g) {
+					fill = &g
+				}
+			}
+			for i := 0; i < len(gs) && fill == nil; i++ {
+				if kind.has(gs[i]) {
+					fill = &gs[i]
+				}
+			}
+			for i := hi; i < len(rs) && fill == nil; i++ {
+				if g := ParseMETARGroups(rs[i].Raw); kind.has(g) {
+					fill = &g
+				}
+			}
+		}
+
+		for i := range gs {
+			if kind.has(gs[i]) {
+				fill = &gs[i]
+			} else if fill != nil {
+				kind.copy(&gs[i], *fill)
+			}
 		}
 	}
-	return t.UTC(), nil
+
+	metars := make([]METAR, len(gs))
+	for i, g := range gs {
+		metars[i] = makeMETAR(icao, rs[lo+i].Time, rs[lo+i].Raw, g)
+	}
+	return metars
+}
+
+// parseMETARWind reads a wind group such as 27015G25KT or VRB03KT.
+func parseMETARWind(f string, g *METARGroups) bool {
+	s, ok := strings.CutSuffix(f, "KT")
+	if !ok || len(s) < 5 {
+		return false
+	}
+	dir, rest := s[:3], s[3:]
+	speed, gust, gusting := strings.Cut(rest, "G")
+	if !(dir == "VRB" || allDigits(dir)) || len(speed) < 2 || len(speed) > 3 || !allDigits(speed) ||
+		(gusting && (len(gust) < 2 || len(gust) > 3 || !allDigits(gust))) {
+		return false
+	}
+
+	g.WindSpeed = new(atoi(speed))
+	if d := atoi(dir); dir != "VRB" && d <= 360 && (d != 0 || *g.WindSpeed == 0) {
+		g.WindDir = &d
+	}
+	if gusting {
+		g.WindGust = new(atoi(gust))
+	}
+	return true
+}
+
+// parseMETARTemperatures reads a temperature and dewpoint group such as
+// 25/18 or M02/, where M marks a negative value.
+func parseMETARTemperatures(f string, g *METARGroups) bool {
+	temp, dew, ok := strings.Cut(f, "/")
+	tv, tok := metarWholeCelsius(temp)
+	if !ok || !tok {
+		return false
+	}
+	dv, dok := metarWholeCelsius(dew)
+	if dew != "" && !dok {
+		return false
+	}
+	g.Temperature = &tv
+	if dok {
+		g.Dewpoint = &dv
+	}
+	return true
+}
+
+// metarWholeCelsius reads a temperature such as 05 or M05.
+func metarWholeCelsius(s string) (float32, bool) {
+	v, negative := strings.CutPrefix(s, "M")
+	if len(v) != 2 || !allDigits(v) {
+		return 0, false
+	}
+	t := float32(atoi(v))
+	return util.Select(negative, -t, t), true
+}
+
+// tenthsCelsius reads a T group temperature such as "1056", -5.6 degrees.
+func tenthsCelsius(s string) float32 {
+	v := float32(atoi(s[1:])) / 10
+	return util.Select(s[0] == '1', -v, v)
+}
+
+func allDigits(s string) bool {
+	return s != "" && !strings.ContainsFunc(s, func(r rune) bool { return r < '0' || r > '9' })
+}
+
+func atoi(s string) int {
+	v, _ := strconv.Atoi(s)
+	return v
 }
 
 // IsVMC returns true if Visual Meteorological Conditions apply: at least 3
@@ -293,467 +439,4 @@ func SampleMatchingMETAR(metar []METAR, intervals []util.TimeInterval, match fun
 		}
 	}
 	return m
-}
-
-///////////////////////////////////////////////////////////////////////////
-// METARSOA
-
-// Structure-of-arrays representation of an array of METAR objects
-// for better compressability.
-type METARSOA struct {
-	// These are all delta coded
-	ReportTime  [][]byte
-	Temperature []int16 // fixed point, one decimal digit
-	Dewpoint    []int16 // fixed point, one decimal digit
-	Altimeter   []int16 // fixed point, one decimal digit
-	WindDir     []int16
-	WindSpeed   []int16
-	WindGust    []int16
-
-	// This is not; it's not worth delta encoding the raw METAR reports
-	// since there's generally not much character alignment between
-	// successive reports.
-	Raw []string
-}
-
-func MakeMETARSOA(recs []METAR) (METARSOA, error) {
-	if len(recs) == 0 {
-		return METARSOA{}, fmt.Errorf("No METAR records provided")
-	}
-
-	soa := METARSOA{}
-	for _, m := range recs {
-		soa.ReportTime = append(soa.ReportTime, []byte(m.ReportTime))
-
-		toFixedS14_1 := func(v float32) (int16, error) {
-			vf := math.Round(v * 10)
-			if vf < -32768 || vf > 32767 {
-				return 0, fmt.Errorf("%f out of range for fixed s14.1 representation", v)
-			}
-			return int16(vf), nil
-		}
-
-		temp, err := toFixedS14_1(m.Temperature.Celsius())
-		if err != nil {
-			return METARSOA{}, err
-		}
-		soa.Temperature = append(soa.Temperature, temp)
-
-		dewp, err := toFixedS14_1(m.Dewpoint.Celsius())
-		if err != nil {
-			return METARSOA{}, err
-		}
-		soa.Dewpoint = append(soa.Dewpoint, dewp)
-
-		alt, err := toFixedS14_1(m.Altimeter)
-		if err != nil {
-			return METARSOA{}, err
-		}
-		soa.Altimeter = append(soa.Altimeter, alt)
-
-		// Convert wind direction: -1 for variable, otherwise the numeric direction
-		var dir int16
-		if m.WindDir == nil {
-			dir = -1
-		} else {
-			if *m.WindDir < 0 || *m.WindDir > 360 {
-				return METARSOA{}, fmt.Errorf("wind direction out of range: %d", *m.WindDir)
-			}
-			dir = int16(*m.WindDir)
-		}
-		soa.WindDir = append(soa.WindDir, dir)
-
-		if m.WindSpeed < 0 || m.WindSpeed > 32767 {
-			return METARSOA{}, fmt.Errorf("Unexpected wind speed %d", m.WindSpeed)
-		}
-		soa.WindSpeed = append(soa.WindSpeed, int16(m.WindSpeed))
-
-		if m.WindGust != nil {
-			if *m.WindGust < 0 || *m.WindGust > 32767 {
-				return METARSOA{}, fmt.Errorf("Unexpected wind gust %d", *m.WindGust)
-			}
-			soa.WindGust = append(soa.WindGust, int16(*m.WindGust))
-		} else {
-			soa.WindGust = append(soa.WindGust, 0)
-		}
-
-		soa.Raw = append(soa.Raw, m.Raw)
-	}
-
-	soa.ReportTime = util.DeltaEncodeBytesSlice(soa.ReportTime)
-	soa.Temperature = util.DeltaEncode(soa.Temperature)
-	soa.Dewpoint = util.DeltaEncode(soa.Dewpoint)
-	soa.Altimeter = util.DeltaEncode(soa.Altimeter)
-	soa.WindDir = util.DeltaEncode(soa.WindDir)
-	soa.WindSpeed = util.DeltaEncode(soa.WindSpeed)
-	soa.WindGust = util.DeltaEncode(soa.WindGust)
-
-	return soa, nil
-}
-
-// records yields the airport's reports in time order, undoing the delta
-// encoding as it goes rather than expanding every column up front. Ending the
-// iteration early leaves the rest of the history undecoded.
-func (soa METARSOA) records(icao string) iter.Seq[METAR] {
-	return func(yield func(METAR) bool) {
-		var reportTime []byte
-		var temp, dewp, alt, dir, speed, gust int16
-
-		for i := range soa.ReportTime {
-			reportTime = util.DeltaDecodeBytes(reportTime, soa.ReportTime[i])
-			temp += soa.Temperature[i]
-			dewp += soa.Dewpoint[i]
-			alt += soa.Altimeter[i]
-			dir += soa.WindDir[i]
-			speed += soa.WindSpeed[i]
-			gust += soa.WindGust[i]
-
-			cm := METAR{
-				ICAO:        icao,
-				ReportTime:  string(reportTime),
-				Temperature: av.MakeTemperatureFromCelsius(float32(temp) / 10),
-				Dewpoint:    av.MakeTemperatureFromCelsius(float32(dewp) / 10),
-				Altimeter:   float32(alt) / 10,
-				WindSpeed:   int(speed),
-				Raw:         soa.Raw[i],
-			}
-
-			var err error
-			cm.Time, err = parseMETARTime(cm.ReportTime)
-			if err != nil {
-				panic(err)
-			}
-
-			if dir != -1 {
-				d := int(dir)
-				cm.WindDir = &d
-			}
-
-			// Always set gust on decode, even if it was nil in the original.
-			g := int(gust)
-			cm.WindGust = &g
-
-			if !yield(cm) {
-				return
-			}
-		}
-	}
-}
-
-func (soa METARSOA) Decode(icao string) []METAR {
-	if len(soa.ReportTime) == 0 {
-		return nil
-	}
-
-	m := make([]METAR, 0, len(soa.ReportTime))
-	for cm := range soa.records(icao) {
-		m = append(m, cm)
-	}
-	return m
-}
-
-// DecodeWindow returns the reports covering the d-long window that opens at
-// start: the last report at or before start, then each later one within d of
-// it. It stops walking at the end of the window, so a caller that wants a day
-// of weather does not pay for an airport's entire history the way Decode does.
-func (soa METARSOA) DecodeWindow(icao string, start time.Time, d time.Duration) []METAR {
-	var window []METAR
-	var preceding METAR
-	havePreceding := false
-
-	for cm := range soa.records(icao) {
-		if cm.Time.Before(start) {
-			preceding, havePreceding = cm, true
-			continue
-		}
-		if cm.Time.Sub(start) >= d {
-			break
-		}
-		if len(window) == 0 && havePreceding && cm.Time.After(start) {
-			window = append(window, preceding)
-		}
-		window = append(window, cm)
-	}
-
-	if len(window) == 0 && havePreceding {
-		window = append(window, preceding)
-	}
-
-	return window
-}
-
-func (soa METARSOA) Check(icao string, orig []METAR) error {
-	check := soa.Decode(icao)
-
-	if len(orig) != len(check) {
-		return fmt.Errorf("Record count mismatch: %d - %d", len(orig), len(check))
-	}
-
-	for i := range len(orig) {
-		mo, mc := orig[i], check[i]
-
-		if mo.ICAO != mc.ICAO {
-			return fmt.Errorf("ICAO mismatch: %s - %s", mo.ICAO, mc.ICAO)
-		}
-		if mo.ReportTime != mc.ReportTime {
-			return fmt.Errorf("ReportTime mismatch: %s - %s", mo.ReportTime, mc.ReportTime)
-		}
-		if math.Abs(mo.Temperature.Celsius()-mc.Temperature.Celsius()) > 0.001 {
-			return fmt.Errorf("Temperature mismatch: %.8g - %.8g", mo.Temperature.Celsius(), mc.Temperature.Celsius())
-		}
-		if math.Abs(mo.Dewpoint.Celsius()-mc.Dewpoint.Celsius()) > 0.001 {
-			return fmt.Errorf("Dewpoint mismatch: %.8g - %.8g", mo.Dewpoint.Celsius(), mc.Dewpoint.Celsius())
-		}
-		if math.Abs(mo.Altimeter-mc.Altimeter) > 0.001 {
-			return fmt.Errorf("Altimeter mismatch: %.8g - %.8g", mo.Altimeter, mc.Altimeter)
-		}
-		// Check WindDir - both should be nil for variable winds
-		if mo.WindDir == nil {
-			if mc.WindDir != nil {
-				return fmt.Errorf("WindDir mismatch: orig nil - %d", *mc.WindDir)
-			}
-		} else if mc.WindDir == nil {
-			return fmt.Errorf("WindDir mismatch: orig %d - nil", *mo.WindDir)
-		} else if *mo.WindDir != *mc.WindDir {
-			return fmt.Errorf("WindDir mismatch: %d - %d", *mo.WindDir, *mc.WindDir)
-		}
-
-		if mo.WindGust == nil {
-			if *mc.WindGust != 0 { // check always has gust non-nil, so check 0
-				return fmt.Errorf("WindGust mismatch: orig nil - %d", *mc.WindGust)
-			}
-		} else if *mo.WindGust != *mc.WindGust {
-			return fmt.Errorf("WindGust mismatch: %d - %d", *mo.WindGust, *mc.WindGust)
-		}
-
-		if mo.Raw != mc.Raw {
-			return fmt.Errorf("Raw mismatch: %s - %s", mo.Raw, mc.Raw)
-		}
-	}
-
-	return nil
-}
-
-///////////////////////////////////////////////////////////////////////////
-// Compression
-//
-// METAR data uses a two-level compression strategy to optimize both file size
-// and runtime memory usage:
-//
-// Level 1 - Per-Airport Compression (flate):
-//   []METAR → METARSOA → msgpack → flate → compressedMETARSOA ([]byte)
-//
-//   Each airport's METAR data is independently compressed using flate after
-//   msgpack encoding. This allows individual airports to be decompressed
-//   on-demand without loading the entire dataset.
-//
-// Level 2 - Whole-File Compression (zstd):
-//   CompressedMETAR (map) → msgpack → zstd → file
-//
-//   The complete map of airport codes to compressed data is msgpack-encoded
-//   and then zstd-compressed for efficient storage and network transfer.
-//
-//   Use: LoadCompressedMETAR() / CompressedMETAR.Save()
-//
-// Canonical Usage Patterns:
-//
-//   Loading METAR files:
-//     metar, err := LoadCompressedMETAR(reader)  // from io.Reader
-//
-//   Accessing airport data:
-//     metar, err := metar.GetAirportMETAR("KJFK")      // []METAR for KJFK
-//
-//   Creating compressed data:
-//     metar.SetAirportMETAR("KJFK", metar)  // for single airport
-//
-//   Saving METAR files:
-//     err := metar.Save(writer)  // to io.Writer
-//
-// The two-level approach allows the system to:
-// - Load the entire METAR dataset efficiently (zstd at file level)
-// - Keep per-airport data compressed in memory (flate per-airport)
-// - Decompress only the airports needed for a given scenario
-
-// compressedMETARSOA represents a compressed METARSOA for a single airport.
-// The data is msgpack-encoded and flate-compressed.
-type compressedMETARSOA []byte
-
-// CompressedMETAR is a collection of compressed METAR data indexed by ICAO code.
-type CompressedMETAR struct {
-	m map[string]compressedMETARSOA
-}
-
-// NewCompressedMETAR creates a new empty CompressedMETAR collection.
-func NewCompressedMETAR() CompressedMETAR {
-	return CompressedMETAR{m: make(map[string]compressedMETARSOA)}
-}
-
-// EncodeMsgpack implements msgpack streaming encoding for CompressedMETAR.
-// We use the streaming CustomEncoder/CustomDecoder interfaces rather than
-// MarshalMsgpack/UnmarshalMsgpack because the buffered path internally
-// records every byte of the value into a recovery buffer (so it can hand
-// a complete []byte to the user's UnmarshalMsgpack) and then re-decodes
-// it. For the multi-tens-of-MB METAR map that doubled allocations at
-// startup; streaming avoids the intermediate buffer entirely. The
-// on-wire format is unchanged: a msgpack map of string -> bin.
-func (cm CompressedMETAR) EncodeMsgpack(enc *msgpack.Encoder) error {
-	if err := enc.EncodeMapLen(len(cm.m)); err != nil {
-		return err
-	}
-	for k, v := range cm.m {
-		if err := enc.EncodeString(k); err != nil {
-			return err
-		}
-		if err := enc.EncodeBytes(v); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-func (cm *CompressedMETAR) DecodeMsgpack(dec *msgpack.Decoder) error {
-	n, err := dec.DecodeMapLen()
-	if err != nil {
-		return err
-	}
-	cm.m = make(map[string]compressedMETARSOA, n)
-	for range n {
-		k, err := dec.DecodeString()
-		if err != nil {
-			return err
-		}
-		v, err := dec.DecodeBytes()
-		if err != nil {
-			return err
-		}
-		cm.m[k] = v
-	}
-	return nil
-}
-
-// LoadCompressedMETAR reads a complete compressed METAR file
-// The reader should be the zstd-compressed msgpack file.
-func LoadCompressedMETAR(r io.Reader) (CompressedMETAR, error) {
-	zr, err := zstd.NewReader(r)
-	if err != nil {
-		return CompressedMETAR{}, err
-	}
-	defer zr.Close()
-
-	var cm CompressedMETAR
-	if err := msgpack.NewDecoder(zr).Decode(&cm); err != nil {
-		return CompressedMETAR{}, err
-	}
-
-	return cm, nil
-}
-
-func (cm CompressedMETAR) Airports() iter.Seq[string] {
-	return maps.Keys(cm.m)
-}
-
-// GetAirportMETAR retrieves and decodes METAR data for a specific ICAO airport code.
-func (cm CompressedMETAR) GetAirportMETAR(icao string) ([]METAR, error) {
-	soa, err := cm.GetAirportMETARSOA(icao)
-	if err != nil {
-		return nil, err
-	}
-	return soa.Decode(icao), nil
-}
-
-func (cm CompressedMETAR) GetAirportMETARSOA(icao string) (METARSOA, error) {
-	compressed, ok := cm.m[icao]
-	if !ok {
-		return METARSOA{}, fmt.Errorf("%s not found in METAR data", icao)
-	}
-
-	fr := flate.NewReader(bytes.NewReader(compressed))
-	defer fr.Close()
-
-	var soa METARSOA
-	if err := msgpack.NewDecoder(fr).Decode(&soa); err != nil {
-		return METARSOA{}, err
-	}
-
-	return soa, nil
-}
-
-func (cm CompressedMETAR) Len() int {
-	return len(cm.m)
-}
-
-// HasAirport reports whether the collection has METAR for the given airport.
-func (cm CompressedMETAR) HasAirport(icao string) bool {
-	_, ok := cm.m[icao]
-	return ok
-}
-
-// RemoveAirport discards the collection's METAR for the given airport.
-func (cm CompressedMETAR) RemoveAirport(icao string) {
-	delete(cm.m, icao)
-}
-
-// CompressAirportMETAR converts metar to SOA form, verifies that the
-// conversion round trips, and returns the msgpack+flate encoding used for a
-// single airport's entry in a CompressedMETAR. It is a standalone function so
-// that callers can compress multiple airports concurrently and then store the
-// results via SetCompressedAirportMETAR.
-func CompressAirportMETAR(icao string, metar []METAR) ([]byte, error) {
-	soa, err := MakeMETARSOA(metar)
-	if err != nil {
-		return nil, err
-	}
-	if err := soa.Check(icao, metar); err != nil {
-		return nil, err
-	}
-
-	var buf bytes.Buffer
-	fw, err := flate.NewWriter(&buf, flate.BestCompression)
-	if err != nil {
-		return nil, err
-	}
-	if err := msgpack.NewEncoder(fw).Encode(soa); err != nil {
-		return nil, err
-	}
-	if err := fw.Close(); err != nil {
-		return nil, err
-	}
-
-	return buf.Bytes(), nil
-}
-
-// SetCompressedAirportMETAR stores an encoding previously returned by
-// CompressAirportMETAR.
-func (cm CompressedMETAR) SetCompressedAirportMETAR(icao string, b []byte) {
-	cm.m[icao] = b
-}
-
-func (cm CompressedMETAR) SetAirportMETAR(icao string, metar []METAR) error {
-	b, err := CompressAirportMETAR(icao, metar)
-	if err != nil {
-		return err
-	}
-	cm.m[icao] = b
-	return nil
-}
-
-// SaveMETAR writes a complete METAR file (METARFilename format).
-// The data should be a map of airport ICAO codes to compressed METARSOA data.
-// The writer will receive zstd-compressed msgpack data.
-func (cm CompressedMETAR) Save(w io.Writer) error {
-	zw, err := zstd.NewWriter(w, zstd.WithEncoderLevel(zstd.SpeedBestCompression))
-	if err != nil {
-		return fmt.Errorf("failed to create zstd writer: %w", err)
-	}
-	defer zw.Close()
-
-	if err := msgpack.NewEncoder(zw).Encode(cm); err != nil {
-		return fmt.Errorf("failed to encode METAR file: %w", err)
-	}
-
-	if err := zw.Close(); err != nil {
-		return fmt.Errorf("failed to close zstd writer: %w", err)
-	}
-
-	return nil
 }

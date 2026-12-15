@@ -655,9 +655,10 @@ func ListAllScenarios(lg *log.Logger) ([]string, error) {
 }
 
 // WXFacilities loads the scenarios and returns the airports and facilities
-// that vice's weather pipeline should cover. (Center scenario groups specify
-// an ARTCC rather than a TRACON; the ARTCCs to cover don't depend on which
-// have scenarios, so only their airports are of interest here.)
+// that vice's weather pipeline should cover: the airports where a scenario
+// has IFR departures or arrivals, and the scenarios' TRACONs. (Center
+// scenario groups specify an ARTCC rather than a TRACON; the ARTCCs to cover
+// don't depend on which have scenarios.)
 func WXFacilities(lg *log.Logger) (wx.Facilities, error) {
 	var e util.ErrorLogger
 	tables := Load(&e, lg)
@@ -666,14 +667,26 @@ func WXFacilities(lg *log.Logger) (wx.Facilities, error) {
 		return wx.Facilities{}, fmt.Errorf("failed to load scenarios")
 	}
 
-	var airports, tracons []string
+	var tracons []string
 	for _, groups := range tables.Groups {
 		for _, sg := range groups {
-			for name := range sg.Airports {
-				airports = append(airports, string(name))
-			}
 			if sg.TRACON != "" {
 				tracons = append(tracons, sg.TRACON)
+			}
+		}
+	}
+
+	var airports []string
+	for _, catalogs := range tables.Catalogs {
+		for _, catalog := range catalogs {
+			for _, spec := range catalog.Scenarios {
+				departures, arrivals := spec.LaunchConfig.IFRAirports()
+				for ap := range departures {
+					airports = append(airports, string(ap))
+				}
+				for ap := range arrivals {
+					airports = append(airports, string(ap))
+				}
 			}
 		}
 	}

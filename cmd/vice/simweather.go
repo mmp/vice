@@ -81,7 +81,7 @@ func (c *NewSimConfiguration) initWeatherFilter() {
 
 // fetchMETAR runs in its own goroutine. Its inputs come in by parameter so it
 // never reads c.Facility / c.ScenarioSpec from the UI thread; staleness is
-// detected via the fetchSeq snapshot. The slow wx.GetMETAR / wx.GetAtmosByTime
+// detected via the fetchSeq snapshot. The slow wx.GetMETARHistory / wx.GetAtmosByTime
 // calls happen without c.mu held so the UI thread (which also takes c.mu in the
 // dialog draw) doesn't stall for several seconds while we read from resources.
 func (c *NewSimConfiguration) fetchMETAR(seq uint64, facility string, airports []av.ICAOAirportCode, spec *scenario.Spec) {
@@ -99,14 +99,7 @@ func (c *NewSimConfiguration) fetchMETAR(seq uint64, facility string, airports [
 	}
 	c.mu.Unlock(c.lg)
 
-	metarSOA, metarErr := wx.GetMETAR(airports)
-	var metars map[av.ICAOAirportCode][]wx.METAR
-	if metarErr == nil {
-		metars = make(map[av.ICAOAirportCode][]wx.METAR)
-		for ap, soa := range metarSOA {
-			metars[ap] = soa.Decode(string(ap))
-		}
-	}
+	metars, metarErr := wx.GetMETARHistory(airports)
 	// TRACON: single altitude at 5,000' (representative of terminal area
 	// traffic). Center/ARTCC: FL240 and FL380 (lower and upper flight levels).
 	isTRACON := db.DB.IsTRACON(facility)
