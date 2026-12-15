@@ -862,7 +862,8 @@ func (fh *FlyHold) outboundLeg(nav *Nav, wxs wx.Sample, heading math.MagneticHea
 		mins = float32(util.Select(nav.FlightState.Altitude < 14000, 1.0, 1.5))
 	}
 
-	seconds := mins*60 + wxs.Component(float32(fh.Hold.InboundCourse))*mins
+	inbound := math.MagneticToTrue(fh.Hold.InboundCourse, nav.FlightState.MagneticVariation)
+	seconds := mins*60 + wxs.Component(inbound)*mins
 	return flyHeadingForTime(heading, max(15, seconds))
 }
 

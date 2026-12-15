@@ -1001,6 +1001,34 @@ func TestHoldOutboundHeadingBiasesUpwindFromInboundCorrection(t *testing.T) {
 	}
 }
 
+// TestHoldOutboundLegTimeUsesTrueWind verifies that the wind along the inbound
+// course, which is magnetic, adjusts the time flown outbound.
+func TestHoldOutboundLegTimeUsesTrueWind(t *testing.T) {
+	nav := &Nav{}
+	nav.FlightState.MagneticVariation = 15
+	nav.FlightState.Altitude = 8000
+	hold := &FlyHold{Hold: av.Hold{InboundCourse: 90, LegMinutes: 1}}
+	inbound := math.MagneticToTrue(hold.Hold.InboundCourse, nav.FlightState.MagneticVariation)
+
+	for _, tc := range []struct {
+		name    string
+		blowsTo math.TrueHeading
+		seconds float32
+	}{
+		{name: "Tailwind", blowsTo: inbound, seconds: 100},
+		{name: "Headwind", blowsTo: math.OppositeHeading(inbound), seconds: 20},
+		{name: "Crosswind", blowsTo: math.OffsetHeading(inbound, 90), seconds: 60},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			wxs := wx.MakeSample(math.Scale2f(math.HeadingVector(tc.blowsTo), 40.0/3600), 15, -5, 1013)
+			leg := hold.outboundLeg(nav, wxs, 270)
+			if math.Abs(leg.Until.Seconds-tc.seconds) > 3 {
+				t.Errorf("flies outbound for %.0f seconds, expected %.0f", leg.Until.Seconds, tc.seconds)
+			}
+		})
+	}
+}
+
 func TestHoldInboundTurnCompletesAfterHalfCircuitWithStrongWind(t *testing.T) {
 	f := NewArrivalFlight(t, ArrivalConfig{
 		Waypoints:        "PENNS SWEET/a7000 BWZ/h122",

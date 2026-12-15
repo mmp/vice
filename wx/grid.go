@@ -156,8 +156,8 @@ func (s WindSample) Deflection(v [2]float32) float32 {
 
 // Component calculates the wind component along a given course in knots.
 // Positive values indicate tailwind, negative values indicate headwind.
-func (s WindSample) Component(course float32) float32 {
-	courseVec := math.SinCos(math.Radians(course))
+func (s WindSample) Component(course math.TrueHeading) float32 {
+	courseVec := math.HeadingVector(course)
 	wvec := s.WindVec()
 	windSpeed := math.Length2f(wvec) * 3600
 	windDir := math.Normalize2f(wvec)
