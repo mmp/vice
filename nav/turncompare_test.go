@@ -318,6 +318,24 @@ func outboundSweepCases(short bool) []outboundCase {
 	return cases
 }
 
+// TestSmallTurnAcrossTheCrabStartsAtTheFix verifies that an aircraft makes a
+// turn of a few degrees at the fix whichever way the wind has it crabbed. The
+// new course can be on one side of the nose and the heading that holds it on
+// the other.
+func TestSmallTurnAcrossTheCrabStartsAtTheFix(t *testing.T) {
+	for _, turnDeg := range []float32{-4, 4} {
+		for _, windRel := range []float32{-90, 90} {
+			c := outboundCase{acType: "A320", ias: 250, alt: 10000, legNM: 16, turnDeg: turnDeg, windRel: windRel, windKts: 40}
+			t.Run(c.name(), func(t *testing.T) {
+				m := runOutboundCase(t, c)
+				if eta := m.distAtFire / m.gsAtFire * 3600; eta > 5 {
+					t.Errorf("turned %.0f seconds before the fix", eta)
+				}
+			})
+		}
+	}
+}
+
 func TestOutboundTurnSweep(t *testing.T) {
 	for _, c := range outboundSweepCases(testing.Short()) {
 		t.Run(c.name(), func(t *testing.T) {

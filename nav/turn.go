@@ -154,18 +154,6 @@ type turnPath struct {
 	wind    [2]float32 // wind velocity, nm/s
 }
 
-// resolveTurnDirection pins down which way the turn from the aircraft's
-// current heading to hdg goes. The predicates resolve this from the raw
-// course before crabbing the target into the wind: the crab angle can push
-// a target near 180 degrees away past it, which would flip a "closest"
-// turn to the wrong side.
-func (nav *Nav) resolveTurnDirection(hdg math.MagneticHeading, turn av.TurnDirection) av.TurnDirection {
-	if isTurnRight(float32(nav.FlightState.Heading), float32(hdg), turn) {
-		return av.TurnRight
-	}
-	return av.TurnLeft
-}
-
 // predictTurnPath models the turn from the aircraft's current state to the
 // given magnetic heading. The turn is flown in still air at the current TAS
 // with the wind's displacement added on afterward, which matches how
@@ -373,7 +361,7 @@ func (nav *Nav) shouldTurnForOutbound(p math.Point2LL, hdg math.MagneticHeading,
 	hdgTrue := math.MagneticToTrue(hdg, nav.FlightState.MagneticVariation)
 	p1 := math.Add2f(p0, math.SinCos(math.Radians(hdgTrue)))
 
-	tp := nav.predictTurnPath(predHdg, nav.resolveTurnDirection(hdg, turn), wxs)
+	tp := nav.predictTurnPath(predHdg, turn, wxs)
 
 	initialDist := math.SignedPointLineDistance(math.LL2NM(nav.FlightState.Position,
 		nav.FlightState.NmPerLongitude), p0, p1)
@@ -442,7 +430,7 @@ func (nav *Nav) shouldTurnToIntercept(p0 math.Point2LL, hdg math.MagneticHeading
 	// The radial is a ground course, so predict a turn to the heading that
 	// holds it as a track; otherwise in a crosswind the predicted path
 	// rolls out and immediately drifts back off the radial.
-	tp := nav.predictTurnPath(nav.headingForTrack(hdg, wxs), nav.resolveTurnDirection(hdg, turn), wxs)
+	tp := nav.predictTurnPath(nav.headingForTrack(hdg, wxs), turn, wxs)
 
 	// Since the predicted path holds the radial's course as a track after
 	// rolling out, its final distance from the radial is where the aircraft
