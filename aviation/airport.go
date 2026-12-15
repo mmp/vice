@@ -499,6 +499,9 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 		}
 	}
 	e.Push(`"vfr"`)
+	if ap.VFR.Randoms.Rate < 0 {
+		e.ErrorString(`"rate" for "random_routes" must not be negative`)
+	}
 	if ap.VFR.Randoms.Fleet != "" {
 		checkFleet(ap.VFR.Randoms.Fleet, "random_routes")
 		if ap.VFR.Randoms.Rate == 0 {
@@ -513,6 +516,8 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 		e.Push("routes " + spec.Name)
 		if spec.Rate == 0 {
 			e.ErrorString(`No "rate" specified`)
+		} else if spec.Rate < 0 {
+			e.ErrorString(`"rate" must not be negative`)
 		}
 		if spec.Fleet == "" {
 			spec.Fleet = "default"

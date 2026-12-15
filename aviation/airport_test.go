@@ -47,3 +47,29 @@ func TestTrafficRouteSTARs(t *testing.T) {
 		}
 	}
 }
+
+func TestNegativeVFRRates(t *testing.T) {
+	oldDB := testDB
+	testDB = testDatabase{Airports: map[ICAOAirportCode]testAirport{
+		"KTST": {Id: "KTST", Location: math.Point2LL{-93, 45}, Runways: []Runway{{Id: "12"}}},
+	}}
+	t.Cleanup(func() { testDB = oldDB })
+
+	for _, tc := range []struct {
+		random, route float32
+		ok            bool
+	}{
+		{5, 2, true},
+		{-5, 20, false},
+		{5, -2, false},
+	} {
+		ap := &Airport{}
+		ap.VFR.Randoms.Rate = tc.random
+		ap.VFR.Routes = []VFRRouteSpec{{Name: "shoreline", Rate: tc.route, Destination: "KTST"}}
+		var e util.ErrorLogger
+		ap.Finalize("KTST", testLocator{}, 45, 0, nil, nil, nil, func(string) bool { return true }, nil, &e)
+		if ok := !strings.Contains(e.String(), "negative"); ok != tc.ok {
+			t.Errorf("rates %.0f and %.0f: accepted %v, expected %v: %s", tc.random, tc.route, ok, tc.ok, e.String())
+		}
+	}
+}
