@@ -430,15 +430,19 @@ func EquilateralTriangleVertices(height float32) [3][2]float32 {
 // it assumes that the last vertex does not repeat the first one, and so includes
 // the edge from pts[len(pts)-1] to pts[0] in its test.
 func PointInPolygon(p [2]float32, pts [][2]float32) bool {
+	if len(pts) == 0 {
+		return false
+	}
 	inside := false
-	for i := range pts {
-		p0, p1 := pts[i], pts[(i+1)%len(pts)]
+	p0 := pts[len(pts)-1]
+	for _, p1 := range pts {
 		if (p0[1] <= p[1] && p[1] < p1[1]) || (p1[1] <= p[1] && p[1] < p0[1]) {
 			x := p0[0] + (p[1]-p0[1])*(p1[0]-p0[0])/(p1[1]-p0[1])
 			if x > p[0] {
 				inside = !inside
 			}
 		}
+		p0 = p1
 	}
 	return inside
 }
@@ -453,15 +457,20 @@ type LatLonger interface {
 func (p Point2LL) LatLong() Point2LL { return p }
 
 func PointInPolygon2LL[T LatLonger](p Point2LL, pts []T) bool {
+	if len(pts) == 0 {
+		return false
+	}
 	inside := false
-	for i := range pts {
-		p0, p1 := pts[i].LatLong(), pts[(i+1)%len(pts)].LatLong()
+	p0 := pts[len(pts)-1].LatLong()
+	for _, pt := range pts {
+		p1 := pt.LatLong()
 		if (p0[1] <= p[1] && p[1] < p1[1]) || (p1[1] <= p[1] && p[1] < p0[1]) {
 			x := p0[0] + (p[1]-p0[1])*(p1[0]-p0[0])/(p1[1]-p0[1])
 			if x > p[0] {
 				inside = !inside
 			}
 		}
+		p0 = p1
 	}
 	return inside
 }
@@ -469,10 +478,15 @@ func PointInPolygon2LL[T LatLonger](p Point2LL, pts []T) bool {
 // SegmentIntersectsPolygonEdges2LL reports whether the segment from a to b
 // crosses or touches any edge of the polygon.
 func SegmentIntersectsPolygonEdges2LL(a, b Point2LL, pts []Point2LL) bool {
-	for i := range pts {
-		if segmentsIntersect(a, b, pts[i], pts[(i+1)%len(pts)]) {
+	if len(pts) == 0 {
+		return false
+	}
+	p0 := pts[len(pts)-1]
+	for _, p1 := range pts {
+		if segmentsIntersect(a, b, p0, p1) {
 			return true
 		}
+		p0 = p1
 	}
 	return false
 }

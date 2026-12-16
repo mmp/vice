@@ -62,6 +62,11 @@ func TestPointInPolygon(t *testing.T) {
 			polygon:  []Point2LL{{0, 0}, {0, 6}, {6, 6}, {6, 0}, {3, 3}},
 			expected: false,
 		},
+		{
+			name:     "NoVertices",
+			point:    Point2LL{0, 0},
+			expected: false,
+		},
 	}
 
 	for _, tc := range testCases {
@@ -71,7 +76,27 @@ func TestPointInPolygon(t *testing.T) {
 				t.Errorf("Expected %v, got %v for point %v and polygon %v",
 					tc.expected, result, tc.point, tc.polygon)
 			}
+
+			pts := util.MapSlice(tc.polygon, func(p Point2LL) [2]float32 { return p })
+			if got := PointInPolygon(tc.point, pts); got != tc.expected {
+				t.Errorf("PointInPolygon: expected %v, got %v", tc.expected, got)
+			}
 		})
+	}
+}
+
+// BenchmarkPointInPolygon tests points against a polygon with the median
+// number of vertices of an MVA chart's.
+func BenchmarkPointInPolygon(b *testing.B) {
+	pts := make([][2]float32, 116)
+	for i := range pts {
+		angle := 2 * Pi * float32(i) / float32(len(pts))
+		pts[i] = Scale2f(SinCos(angle), 1+0.3*Sin(7*angle))
+	}
+	i := 0
+	for b.Loop() {
+		i++
+		PointInPolygon([2]float32{0.2, float32(i%100)/50 - 1}, pts)
 	}
 }
 
@@ -96,6 +121,7 @@ func TestSegmentIntersectsPolygonEdges2LL(t *testing.T) {
 		{"across the notch", Point2LL{1.2, 1.5}, Point2LL{1.8, 1.5}, ell, false},
 		{"into the notch and through", Point2LL{1.5, 1.5}, Point2LL{1.5, -1}, ell, true},
 		{"along an edge's line past it", Point2LL{0, 3}, Point2LL{0, 4}, square, false},
+		{"no vertices", Point2LL{-1, 1}, Point2LL{3, 1}, nil, false},
 	} {
 		if got := SegmentIntersectsPolygonEdges2LL(tc.a, tc.b, tc.polygon); got != tc.want {
 			t.Errorf("%s: got %v, want %v", tc.name, got, tc.want)
