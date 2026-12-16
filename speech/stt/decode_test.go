@@ -1005,3 +1005,35 @@ func BenchmarkDecodeTranscriptComplex(b *testing.B) {
 		provider.DecodeTranscript(aircraft, "JetBlue 789 reduce speed to two five zero then descend and maintain one zero thousand", "")
 	}
 }
+
+// A word split into "cross" and a fix adds a token to the transcript, and the
+// words after it are still read, through the last one.
+func TestSplitCrossing(t *testing.T) {
+	aircraft := map[string]Aircraft{
+		"American 123": {Callsign: "AAL123", Altitude: 9000, State: "arrival", Fixes: map[string]string{"Rhodes": "RHODS"}},
+	}
+	got, err := NewTranscriber(nil).DecodeTranscript(aircraft, "American 123 crossroads at five thousand", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "AAL123 CRHODS/A50"; got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
+// The similarity to a target of the grammar is the measured one, both when it
+// is first needed and when it is looked up again.
+func TestHeardTextSimilarity(t *testing.T) {
+	p := thePhraseology()
+	for _, text := range []string{"climb", "climate", "maintain", "the", "flighting"} {
+		h := p.heardText(text)
+		for target, index := range p.targets {
+			w := makeVocabWord(target)
+			w.index = index
+			want := measureSimilarity(text, w)
+			if first, again := h.similarity(w), h.similarity(w); first != want || again != want {
+				t.Errorf("%q as %q: similarity %v, then %v, want %v", text, target, first, again, want)
+			}
+		}
+	}
+}

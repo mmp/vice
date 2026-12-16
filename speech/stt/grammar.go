@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
+	"sync/atomic"
 
 	"github.com/mmp/vice/math"
 )
@@ -118,6 +120,9 @@ type vocabWord struct {
 	text   string
 	sounds pronunciation
 	weight float32
+	// index is the word's number among the targets of the grammar, or 0 if
+	// no phrase of the grammar reads it.
+	index int
 }
 
 func makeVocabWord(text string) vocabWord {
@@ -153,7 +158,7 @@ type phraseTarget struct {
 	said  vocabWord
 }
 
-func newPhrase(words []phraseWord) *phrase {
+func (g *grammar) newPhrase(words []phraseWord) *phrase {
 	p := &phrase{words: words, targets: make([][]phraseTarget, len(words))}
 	for i := range words {
 		// Enumerate the sequences that start with word i being said.
@@ -168,6 +173,7 @@ func newPhrase(words []phraseWord) *phrase {
 					}
 					joined = makeVocabWord(strings.Join(texts, " "))
 				}
+				joined.index = g.targetIndex(joined.text)
 				p.targets[i] = append(p.targets[i], phraseTarget{next: next, last: last, words: len(said), said: joined})
 			}
 			if len(said) == maxSpan || next == len(words) {
@@ -192,102 +198,100 @@ func (p *phrase) optional() bool {
 	return !slices.ContainsFunc(p.words, func(w phraseWord) bool { return !w.optional })
 }
 
-func (p *phrase) matches(d *decoding, pos int) []match {
-	return d.memoized(p, pos, func() []match {
-		// cells[w][t] is the best reading of words[:w] from
-		// tokens[pos:pos+t].
-		type cell struct {
-			evidence float32
-			anchor   float32
-			reached  bool
-			said     bool
-			last     int // the word of the phrase that was heard last, or -1
-		}
-		nw := len(p.words)
-		nt := min(len(d.tokens)-pos, maxSpan*nw+maxGap)
-		cells := make([][]cell, nw+1)
-		for w := range cells {
-			cells[w] = make([]cell, nt+1)
-		}
-		cells[0][0] = cell{reached: true, last: -1}
-		relax := func(w, t int, c cell) {
-			if cur := &cells[w][t]; !cur.reached || c.evidence > cur.evidence {
-				*cur = c
-			}
-		}
+// phraseReading is a reading of some of the words of a phrase.
+type phraseReading struct {
+	evidence float32
+	anchor   float32
+	reached  bool
+	said     bool
+	last     int // the word of the phrase that was heard last, or -1
+}
 
-		for w := range nw {
-			for t := 0; t <= nt; t++ {
-				c := cells[w][t]
-				if !c.reached {
-					continue
-				}
-				if p.words[w].optional {
-					relax(w+1, t, c)
-				}
-				// Noise between the words of a phrase, once it has started.
-				gapEnd := t
-				var gap float32
-				for skipped := 0; ; {
-					for _, target := range p.targets[w] {
-						for span := 1; span <= maxSpan && gapEnd+span <= nt; span++ {
-							// One step reads one word as several or several as
-							// one, never several as several: each word of the
-							// phrase must be heard.
-							if span > 1 && target.words > 1 {
-								break
-							}
-							q := d.spanSimilarity(pos+gapEnd, span, target.said)
-							if q <= similarityFloor {
-								continue
-							}
-							// A number word is that number, and a small word is
-							// itself: neither is a word of the phraseology that
-							// was misheard, unless the two sound the same.
-							heard := d.tokens[pos+gapEnd : pos+gapEnd+span]
-							if q < homophoneQuality && !slices.ContainsFunc(heard, func(t token) bool {
-								return !isNumberWord(t.text) && !isFunctionWord(t.text)
-							}) && confusionQuality(d.spanText(pos+gapEnd, pos+gapEnd+span), target.said.text) == 0 {
-								continue
-							}
-							// One word stands for several only if it has sound
-							// left over after the first of them.
-							if target.words > 1 && !p.hasLeftover(d, pos+gapEnd, w, target) {
-								continue
-							}
-							next := cell{evidence: c.evidence - gap + target.said.weight*support(q), anchor: c.anchor, reached: true,
-								said: true, last: target.last}
-							if next.anchor == 0 && p.required(w, target.next) {
-								next.anchor = q
-							}
-							relax(target.next, gapEnd+span, next)
-						}
-					}
-					// Noise is passed over only to reach a word that the
-					// phrase needs.
-					if !c.said || gapEnd >= nt || p.words[w].optional {
-						break
-					}
-					tok := d.tokens[pos+gapEnd]
-					if !isStopword(tok.text) && !p.saidAgain(c.last, tok.text) {
-						if skipped += d.gapWeight(pos + gapEnd); skipped > maxGap {
+func (p *phrase) matches(d *decoding, pos int) []match {
+	nw := len(p.words)
+	nt := min(len(d.tokens)-pos, maxSpan*nw+maxGap)
+	// cell(w, t) is the best reading of words[:w] from tokens[pos:pos+t].
+	d.cells = slices.Grow(d.cells[:0], (nw+1)*(nt+1))[:(nw+1)*(nt+1)]
+	clear(d.cells)
+	cell := func(w, t int) *phraseReading { return &d.cells[w*(nt+1)+t] }
+	*cell(0, 0) = phraseReading{reached: true, last: -1}
+	relax := func(w, t int, c phraseReading) {
+		if cur := cell(w, t); !cur.reached || c.evidence > cur.evidence {
+			*cur = c
+		}
+	}
+
+	for w := range nw {
+		for t := 0; t <= nt; t++ {
+			c := *cell(w, t)
+			if !c.reached {
+				continue
+			}
+			if p.words[w].optional {
+				relax(w+1, t, c)
+			}
+			// Noise between the words of a phrase, once it has started.
+			gapEnd := t
+			var gap float32
+			for skipped := 0; ; {
+				for _, target := range p.targets[w] {
+					for span := 1; span <= maxSpan && gapEnd+span <= nt; span++ {
+						// One step reads one word as several or several as
+						// one, never several as several: each word of the
+						// phrase must be heard.
+						if span > 1 && target.words > 1 {
 							break
 						}
-						gap += gapCost * tok.sounds.weight() * float32(d.gapWeight(pos+gapEnd))
+						q := d.spanSimilarity(pos+gapEnd, span, target.said)
+						if q <= similarityFloor {
+							continue
+						}
+						// A number word is that number, and a small word is
+						// itself: neither is a word of the phraseology that
+						// was misheard, unless the two sound the same.
+						heard := d.tokens[pos+gapEnd : pos+gapEnd+span]
+						if q < homophoneQuality && !slices.ContainsFunc(heard, func(t token) bool {
+							return !isNumberWord(t.text) && !isFunctionWord(t.text)
+						}) && confusionQuality(d.spanText(pos+gapEnd, pos+gapEnd+span), target.said.text) == 0 {
+							continue
+						}
+						// One word stands for several only if it has sound
+						// left over after the first of them.
+						if target.words > 1 && !p.hasLeftover(d, pos+gapEnd, w, target) {
+							continue
+						}
+						next := phraseReading{evidence: c.evidence - gap + target.said.weight*support(q), anchor: c.anchor, reached: true,
+							said: true, last: target.last}
+						if next.anchor == 0 && p.required(w, target.next) {
+							next.anchor = q
+						}
+						relax(target.next, gapEnd+span, next)
 					}
-					gapEnd++
 				}
+				// Noise is passed over only to reach a word that the
+				// phrase needs.
+				if !c.said || gapEnd >= nt || p.words[w].optional {
+					break
+				}
+				tok := d.tokens[pos+gapEnd]
+				if !isStopword(tok.text) && !p.saidAgain(c.last, tok.text) {
+					if skipped += d.gapWeight(pos + gapEnd); skipped > maxGap {
+						break
+					}
+					gap += gapCost * tok.sounds.weight() * float32(d.gapWeight(pos+gapEnd))
+				}
+				gapEnd++
 			}
 		}
+	}
 
-		var ms []match
-		for t := 0; t <= nt; t++ {
-			if c := cells[nw][t]; c.reached && (c.said || t == 0) {
-				ms = append(ms, match{end: pos + t, evidence: c.evidence, anchor: c.anchor})
-			}
+	var ms []match
+	for t := 0; t <= nt; t++ {
+		if c := *cell(nw, t); c.reached && (c.said || t == 0) {
+			ms = append(ms, match{end: pos + t, evidence: c.evidence, anchor: c.anchor})
 		}
-		return ms
-	})
+	}
+	return ms
 }
 
 // leftoverShare is the share of the sound of the later words of a run
@@ -343,9 +347,7 @@ func (s *sequence) optional() bool {
 }
 
 func (s *sequence) matches(d *decoding, pos int) []match {
-	return d.memoized(s, pos, func() []match {
-		return bestPerEnd(s.from(d, 0, pos, false))
-	})
+	return s.from(d, 0, pos, false)
 }
 
 // from returns the readings of elements[i:] at pos. started says whether
@@ -542,6 +544,11 @@ type grammar struct {
 	nonterminals map[string]*nonterminal
 	// vocabulary holds every word that appears in a template.
 	vocabulary map[string]bool
+	// targets numbers the texts that the phrases read, starting at 1.
+	targets map[string]int
+	// heard holds a *heardText for each text heard so far: transcripts
+	// repeat the same words.
+	heard sync.Map
 }
 
 func newGrammar() *grammar {
@@ -549,7 +556,28 @@ func newGrammar() *grammar {
 		slots:        make(map[string]*slot),
 		nonterminals: make(map[string]*nonterminal),
 		vocabulary:   make(map[string]bool),
+		targets:      make(map[string]int),
 	}
+}
+
+// targetIndex returns the number of a text that a phrase reads, giving it
+// the next one if it is new.
+func (g *grammar) targetIndex(text string) int {
+	i, ok := g.targets[text]
+	if !ok {
+		i = len(g.targets) + 1
+		g.targets[text] = i
+	}
+	return i
+}
+
+// heardText returns the heardText for the given words of a transcript.
+func (g *grammar) heardText(text string) *heardText {
+	h, ok := g.heard.Load(text)
+	if !ok {
+		h, _ = g.heard.LoadOrStore(text, &heardText{text: text, similarities: make([]atomic.Uint32, len(g.targets)+1)})
+	}
+	return h.(*heardText)
 }
 
 // slot registers a slot under a name.
@@ -586,7 +614,7 @@ func (g *grammar) compile(template string) (*sequence, error) {
 	var words []phraseWord
 	flush := func() {
 		if len(words) > 0 {
-			elements = append(elements, newPhrase(words))
+			elements = append(elements, g.newPhrase(words))
 			words = nil
 		}
 	}

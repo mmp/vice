@@ -11,8 +11,10 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/util"
 )
 
@@ -417,6 +419,8 @@ type decoding struct {
 	start       int       // position of the first token after the callsign
 
 	memo     map[memoKey][]match
+	cells    []phraseReading // reused by each call of phrase.matches
+	heard    []*heardText    // what heardSpan returned for each position and span
 	readings map[int][]numberReading
 	atoms    map[int][]numberAtom
 	idents   map[int][]identReading
@@ -434,19 +438,29 @@ func newDecoding(p *phraseology, tokens []token, ac *Aircraft) *decoding {
 	if ac == nil {
 		ac = &Aircraft{}
 	}
-	return &decoding{
+	d := &decoding{
 		phraseology: p,
-		tokens:      tokens,
 		aircraft:    ac,
 		memo:        make(map[memoKey][]match),
 		readings:    make(map[int][]numberReading),
 		atoms:       make(map[int][]numberAtom),
 		idents:      make(map[int][]identReading),
 	}
+	d.setTokens(tokens)
+	return d
+}
+
+// setTokens sets the tokens to interpret. It must come before any of them
+// are matched, because what they match is kept by their positions.
+func (d *decoding) setTokens(tokens []token) {
+	d.tokens = tokens
+	d.heard = make([]*heardText, len(tokens)*maxSpan)
 }
 
 // memoized returns the readings of a pattern at a position, computing
-// them once.
+// them once. Phrases and sequences are not worth memoizing: the
+// productions that hold them are, so they are seldom tried twice at the
+// same position.
 func (d *decoding) memoized(p pattern, pos int, compute func() []match) []match {
 	key := memoKey{pattern: p, pos: pos}
 	if ms, ok := d.memo[key]; ok {
@@ -507,7 +521,12 @@ func (d *decoding) spanSimilarity(pos, span int, target vocabWord) float32 {
 // sounds like the target. A word that may be an initialism is tried both
 // as a word and as the names of its letters.
 func (d *decoding) soundsLike(pos, span int, target vocabWord) float32 {
-	q := similarity(d.spanText(pos, pos+span), target)
+	var q float32
+	if target.index != 0 {
+		q = d.heardSpan(pos, span).similarity(target)
+	} else {
+		q = similarity(d.spanText(pos, pos+span), target)
+	}
 	if !slices.ContainsFunc(d.tokens[pos:pos+span], func(t token) bool { return t.initialism }) {
 		return q
 	}
@@ -522,46 +541,84 @@ func (d *decoding) soundsLike(pos, span int, target vocabWord) float32 {
 	return max(q, similarity(strings.Join(spelled, " "), target))
 }
 
-// similarityCache memoizes similarity: transcripts and phraseology repeat
-// the same words.
+// heardSpan returns the heardText for the span of at most maxSpan tokens
+// starting at pos.
+func (d *decoding) heardSpan(pos, span int) *heardText {
+	h := &d.heard[pos*maxSpan+span-1]
+	if *h == nil {
+		*h = d.phraseology.heardText(d.spanText(pos, pos+span))
+	}
+	return *h
+}
+
+// heardText is one or more words of a transcript with how closely they
+// sound like each target of the grammar. Every phrase is tried at every
+// position of a transcript, so a target's similarity is looked up by its
+// index and not by its text.
+type heardText struct {
+	text string
+	// similarities holds one more than the bits of the similarity to each
+	// target, or 0 if it has not been needed yet.
+	similarities []atomic.Uint32
+}
+
+// similarity returns how closely the heard words sound like a target of
+// the grammar, as the function similarity does.
+func (h *heardText) similarity(target vocabWord) float32 {
+	s := &h.similarities[target.index]
+	if bits := s.Load(); bits != 0 {
+		return math.BitsToFloat(bits - 1)
+	}
+	q := measureSimilarity(h.text, target)
+	s.Store(math.FloatToBits(q) + 1)
+	return q
+}
+
+// similarityCache memoizes similarity for targets that are not in the
+// grammar, such as callsigns and fixes.
 var similarityCache sync.Map // similarityKey -> float32
 
 type similarityKey struct {
 	heard, target string
 }
 
-// similarity returns how closely the heard words sound like the target,
-// from 0 to 1. Identical text scores 1. A known confusion of the
-// recognizer scores as listed; anything else scores by sound, a little
-// below 1 even when the sounds are identical, so that the word that was
-// written always outranks its homophones.
+// similarity returns how closely the heard words sound like the target;
+// see measureSimilarity.
 func similarity(heard string, target vocabWord) float32 {
-	if heard == target.text {
-		return 1
-	}
 	key := similarityKey{heard: heard, target: target.text}
 	if s, ok := similarityCache.Load(key); ok {
 		return s.(float32)
 	}
-
-	s := confusionQuality(heard, target.text)
-	if s == 0 {
-		sounds := pronouncePhrase(heard)
-		// The small words of the language resemble each other and carry
-		// no sound of their own to tell them apart: one is heard exactly
-		// or not at all.
-		if isFunctionWord(target.text) && !slices.Equal(sounds, target.sounds) {
-			similarityCache.Store(key, float32(0))
-			return 0
-		}
-		// The alignment cost is at least the difference in weight, which
-		// bounds the similarity from above.
-		if hw := sounds.weight(); min(hw, target.weight) > similarityFloor*max(hw, target.weight) {
-			s = min(soundSimilarity(sounds, target.sounds), homophoneQuality)
-		}
-	}
+	s := measureSimilarity(heard, target)
 	similarityCache.Store(key, s)
 	return s
+}
+
+// measureSimilarity returns how closely the heard words sound like the
+// target, from 0 to 1. Identical text scores 1. A known confusion of the
+// recognizer scores as listed; anything else scores by sound, a little
+// below 1 even when the sounds are identical, so that the word that was
+// written always outranks its homophones.
+func measureSimilarity(heard string, target vocabWord) float32 {
+	if heard == target.text {
+		return 1
+	}
+	if q := confusionQuality(heard, target.text); q != 0 {
+		return q
+	}
+	sounds := pronouncePhrase(heard)
+	// The small words of the language resemble each other and carry no
+	// sound of their own to tell them apart: one is heard exactly or not at
+	// all.
+	if isFunctionWord(target.text) && !slices.Equal(sounds, target.sounds) {
+		return 0
+	}
+	// The alignment cost is at least the difference in weight, which bounds
+	// the similarity from above.
+	if hw := sounds.weight(); min(hw, target.weight) > similarityFloor*max(hw, target.weight) {
+		return min(soundSimilarity(sounds, target.sounds), homophoneQuality)
+	}
+	return 0
 }
 
 // homophoneQuality is the similarity of two different words that sound

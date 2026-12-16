@@ -252,7 +252,7 @@ func (d *decoding) splitCrossings() {
 		}
 		tokens = append(tokens, token{text: cross, sounds: pronounce(cross)}, fix)
 	}
-	d.tokens = tokens
+	d.setTokens(tokens)
 }
 
 // markUrgent marks the instructions of an alert that says to act
