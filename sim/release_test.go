@@ -134,6 +134,15 @@ func pendingTypes(s *Sim, callsign av.ADSBCallsign) []PendingTransmissionType {
 	return types
 }
 
+// passTime moves the sim ahead by d, in which pilots make the frequency
+// changes that are due and the sim moves released departures on from the held
+// queue.
+func passTime(s *Sim, depState *RunwayLaunchState, d time.Duration) {
+	s.State.SimTime = s.State.SimTime.Add(d)
+	s.processFutureFrequencyChanges()
+	s.processHeldDepartures(depState, s.State.SimTime)
+}
+
 func TestUncontrolledDepartureRelease(t *testing.T) {
 	db.InitDB()
 	now := NewSimTime(time.Date(2026, 7, 1, 16, 0, 0, 0, time.UTC))
@@ -222,8 +231,7 @@ func TestUncontrolledDepartureRelease(t *testing.T) {
 	}
 
 	// The pilot goes once they have read back.
-	later := s.State.SimTime.Add(15 * time.Second)
-	s.processHeldDepartures(rwy9, later)
+	passTime(s, rwy9, releasedFrequencyStay+time.Second)
 	if len(rwy9.ReleasedIFR) != 1 || rwy9.ReleasedIFR[0].ADSBCallsign != "N123AB" {
 		t.Fatalf("holding short %v; want N123AB", rwy9.ReleasedIFR)
 	}
@@ -239,8 +247,10 @@ func TestUncontrolledDepartureRelease(t *testing.T) {
 	if ac.Instructions.Release.Released || !ac.Instructions.Release.MissedVoidTime {
 		t.Errorf("released %v, missed void time %v", ac.Instructions.Release.Released, ac.Instructions.Release.MissedVoidTime)
 	}
-	s.State.SimTime = void.Add(time.Minute)
-	s.processHeldDepartures(rwy9, s.State.SimTime)
+	passTime(s, rwy9, time.Minute)
+	if ac.ControllerFrequency != "125.0" {
+		t.Errorf("on %q calling for another release; want 125.0", ac.ControllerFrequency)
+	}
 	pt, err = s.renderContact(s.PendingContacts["125.0"][0])
 	if err != nil {
 		t.Fatal(err)
@@ -269,11 +279,11 @@ func TestUncontrolledReleaseTime(t *testing.T) {
 	if rel, ok := intent.(speech.ReleaseIntent); err != nil || !ok || rel.AtMinutes != 5 || rel.VoidMinutes != 10 {
 		t.Fatalf("REL@5/10: %#v, %v", intent, err)
 	}
-	s.processHeldDepartures(rwy, now.Add(time.Minute))
+	passTime(s, rwy, time.Minute)
 	if len(rwy.ReleasedIFR) != 0 {
 		t.Error("holding short a minute after a release for five minutes from now")
 	}
-	s.processHeldDepartures(rwy, now.Add(5*time.Minute+time.Second))
+	passTime(s, rwy, 4*time.Minute+time.Second)
 	if len(rwy.ReleasedIFR) != 1 {
 		t.Error("not holding short at the release time")
 	}
@@ -305,16 +315,96 @@ func TestUncontrolledReleaseCorrected(t *testing.T) {
 	if r := s.RunControlCommands(E2ETCW(), "N123AB", "REL", 0, 0, "", true); r.Error != nil {
 		t.Fatal(r.Error)
 	}
-	s.processHeldDepartures(rwy9, now.Add(15*time.Second))
-	if len(rwy9.ReleasedIFR) != 1 {
-		t.Fatalf("holding short %v; want N123AB", rwy9.ReleasedIFR)
-	}
+	passTime(s, rwy9, 5*time.Second)
 	if err := s.rollbackLastCommand(E2ETCW()); err != nil {
 		t.Fatal(err)
 	}
+	passTime(s, rwy9, time.Minute)
 	if ac := s.Aircraft["N123AB"]; ac.Instructions.Release.Released || len(rwy9.Held) != 1 || len(rwy9.ReleasedIFR) != 0 {
 		t.Errorf("released %v, held %d, holding short %d; want it waiting for its release",
 			ac.Instructions.Release.Released, len(rwy9.Held), len(rwy9.ReleasedIFR))
+	} else if ac.ControllerFrequency != "125.0" {
+		t.Errorf("on %q after the correction; want 125.0", ac.ControllerFrequency)
+	}
+}
+
+// The pilot of a released departure leaves the frequency, sooner if told to
+// change to advisory, and doesn't take the runway before then. The
+// controller can't reach them until they check in after takeoff.
+func TestUncontrolledReleaseLeavesFrequency(t *testing.T) {
+	db.InitDB()
+	for _, tc := range []struct {
+		commands []string
+		leavesIn time.Duration // by when the pilot has left
+	}{
+		{[]string{"REL10"}, releasedFrequencyStay + time.Second},
+		{[]string{"REL10 FC"}, 6 * time.Second},
+		{[]string{"REL10 H120 FC"}, 6 * time.Second},
+		{[]string{"REL10", "FC"}, 6 * time.Second},
+	} {
+		now := NewSimTime(time.Date(2026, 7, 1, 16, 0, 0, 0, time.UTC))
+		s, rwy, _ := departureQueueSim(now)
+		delete(s.PrivilegedTCWs, E2ETCW()) // an instructor can reach any pilot
+		s.DepartureState["KMMK"] = map[av.RunwayID]*RunwayLaunchState{"18": rwy}
+		rwy.Held = []DepartureAircraft{holdUncontrolledDeparture(s, "N123AB", now)}
+		s.processHeldDepartures(rwy, now)
+		ac := s.Aircraft["N123AB"]
+
+		for _, cmd := range tc.commands {
+			r := s.RunControlCommands(E2ETCW(), "N123AB", cmd, 0, 0, "", true)
+			if r.Error != nil {
+				t.Fatalf("%q: %v", cmd, r.Error)
+			}
+			if strings.Contains(cmd, "FC") && !strings.Contains(r.ReadbackSpokenText, "advisory") {
+				t.Errorf("%q: readback %q; want the change to advisory", cmd, r.ReadbackSpokenText)
+			}
+		}
+
+		for s.State.SimTime.Sub(now) < tc.leavesIn {
+			if ac.ControllerFrequency != "" && len(rwy.ReleasedIFR) > 0 {
+				t.Errorf("%q: cleared to take the runway while on %q", tc.commands, ac.ControllerFrequency)
+			}
+			passTime(s, rwy, time.Second)
+		}
+		if ac.ControllerFrequency != "" {
+			t.Errorf("%q: still on %q after %s", tc.commands, ac.ControllerFrequency, tc.leavesIn)
+		}
+		if r := s.RunControlCommands(E2ETCW(), "N123AB", "HFR", 0, 0, "", true); r.Error == nil {
+			t.Errorf("%q: the pilot heard the controller after leaving the frequency", tc.commands)
+		}
+		passTime(s, rwy, 10*time.Second)
+		if len(rwy.ReleasedIFR) != 1 {
+			t.Errorf("%q: not holding short after leaving the frequency", tc.commands)
+		}
+
+		s.contactDeparture(ac, s.STARSComputer.lookupFlightPlanByACID("N123AB"))
+		if ac.ControllerFrequency != "125.0" {
+			t.Errorf("%q: checked in on %q; want 125.0", tc.commands, ac.ControllerFrequency)
+		}
+	}
+}
+
+// A pilot still waiting for a release who is told to change to advisory
+// leaves, and comes back to call for the release again.
+func TestChangeToAdvisoryBeforeRelease(t *testing.T) {
+	db.InitDB()
+	now := NewSimTime(time.Date(2026, 7, 1, 16, 0, 0, 0, time.UTC))
+	s, rwy, _ := departureQueueSim(now)
+	s.DepartureState["KMMK"] = map[av.RunwayID]*RunwayLaunchState{"18": rwy}
+	rwy.Held = []DepartureAircraft{holdUncontrolledDeparture(s, "N123AB", now)}
+	s.processHeldDepartures(rwy, now)
+	ac := s.Aircraft["N123AB"]
+
+	if r := s.RunControlCommands(E2ETCW(), "N123AB", "HFR5 FC", 0, 0, "", true); r.Error != nil {
+		t.Fatal(r.Error)
+	}
+	passTime(s, rwy, 6*time.Second)
+	if ac.ControllerFrequency != "" || len(pendingTypes(s, "N123AB")) != 0 {
+		t.Errorf("on %q, pending %v; want the pilot off the frequency", ac.ControllerFrequency, pendingTypes(s, "N123AB"))
+	}
+	passTime(s, rwy, 5*time.Minute)
+	if got := pendingTypes(s, "N123AB"); ac.ControllerFrequency != "125.0" || len(got) != 1 || got[0] != PendingTransmissionReleaseRequest {
+		t.Errorf("on %q, pending %v; want another call for the release", ac.ControllerFrequency, got)
 	}
 }
 
@@ -365,7 +455,7 @@ func TestUncontrolledReleaseVoidBeforeTakeoff(t *testing.T) {
 	for _, tc := range []struct {
 		at    time.Duration // after 15:59:00
 		voids bool
-	}{{20 * time.Second, false}, {40 * time.Second, true}} {
+	}{{25 * time.Second, false}, {40 * time.Second, true}} {
 		now := NewSimTime(time.Date(2026, 7, 1, 15, 59, 0, 0, time.UTC))
 		s, rwy, _ := departureQueueSim(now)
 		s.DepartureState["KMMK"] = map[av.RunwayID]*RunwayLaunchState{"18": rwy}
@@ -377,10 +467,8 @@ func TestUncontrolledReleaseVoidBeforeTakeoff(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		later := now.Add(tc.at)
-		s.State.SimTime = later
-		s.processHeldDepartures(rwy, later)
-		s.voidMissedReleases(rwy, later)
+		passTime(s, rwy, tc.at)
+		s.voidMissedReleases(rwy, s.State.SimTime)
 		if voided := len(rwy.ReleasedIFR) == 0; voided != tc.voids || s.Aircraft["N123AB"].Instructions.Release.MissedVoidTime != tc.voids {
 			t.Errorf("at 15:59:%02d: holding short %d, missed void time %v; want voided %v", int(tc.at.Seconds()),
 				len(rwy.ReleasedIFR), s.Aircraft["N123AB"].Instructions.Release.MissedVoidTime, tc.voids)
@@ -388,8 +476,8 @@ func TestUncontrolledReleaseVoidBeforeTakeoff(t *testing.T) {
 	}
 }
 
-// A release corrected before the takeoff roll replaces the first, even once
-// the pilot is holding short; one given after the roll starts is refused.
+// A release corrected while the pilot is still on the frequency replaces the
+// first; one given after the takeoff roll starts is refused.
 func TestUncontrolledReleaseAmended(t *testing.T) {
 	db.InitDB()
 	now := NewSimTime(time.Date(2026, 7, 1, 16, 0, 0, 0, time.UTC))
@@ -402,12 +490,7 @@ func TestUncontrolledReleaseAmended(t *testing.T) {
 	if r := s.RunControlCommands(E2ETCW(), "N123AB", "REL@1/10", 0, 0, "", true); r.Error != nil {
 		t.Fatal(r.Error)
 	}
-	s.State.SimTime = now.Add(2 * time.Minute)
-	s.processHeldDepartures(rwy, s.State.SimTime)
-	if len(rwy.ReleasedIFR) != 1 {
-		t.Fatal("not holding short after the release time")
-	}
-
+	passTime(s, rwy, 5*time.Second)
 	if r := s.RunControlCommands(E2ETCW(), "N123AB", correctionCommand+" REL@15/20", 0, 0, "", true); r.Error != nil {
 		t.Fatal(r.Error)
 	}
@@ -416,6 +499,9 @@ func TestUncontrolledReleaseAmended(t *testing.T) {
 		!ac.Instructions.Release.VoidTime.Equal(s.State.SimTime.Add(20*time.Minute)) {
 		t.Errorf("after the correction: holding short %d, released %v, earliest %s, void %s", len(rwy.ReleasedIFR),
 			ac.Instructions.Release.Released, ac.Instructions.Release.EarliestDeparture, ac.Instructions.Release.VoidTime)
+	}
+	if ex := s.pendingFrequencyExit("N123AB"); ex == nil || !ex.Time.Equal(s.State.SimTime.Add(releasedFrequencyStay)) {
+		t.Errorf("leaving the frequency %+v; want %s after the corrected release", ex, releasedFrequencyStay)
 	}
 
 	ac.WaitingForLaunch = false
@@ -456,6 +542,7 @@ func TestUncontrolledReleaseAmendmentUndone(t *testing.T) {
 	if r := s.RunControlCommands(E2ETCW(), "N123AB", "REL@5/10", 0, 0, "", true); r.Error != nil {
 		t.Fatal(r.Error)
 	}
+	passTime(s, rwy, 5*time.Second)
 	if r := s.RunControlCommands(E2ETCW(), "N123AB", "REL@15/20", 0, 0, "", true); r.Error != nil {
 		t.Fatal(r.Error)
 	}
@@ -466,10 +553,13 @@ func TestUncontrolledReleaseAmendmentUndone(t *testing.T) {
 		t.Errorf("released %v, earliest %s, void %s; want the first release", ac.Instructions.Release.Released, ac.Instructions.Release.EarliestDeparture,
 			ac.Instructions.Release.VoidTime)
 	}
+	if ex := s.pendingFrequencyExit("N123AB"); ex == nil || !ex.Time.Equal(now.Add(releasedFrequencyStay)) {
+		t.Errorf("leaving the frequency %+v; want %s after the first release", ex, releasedFrequencyStay)
+	}
 }
 
 // Undoing a release given at once that replaced a timed one puts the
-// departure back in the held queue until its release time.
+// departure in the held queue until its release time.
 func TestImmediateReleaseAmendmentUndone(t *testing.T) {
 	db.InitDB()
 	now := NewSimTime(time.Date(2026, 7, 1, 16, 0, 0, 0, time.UTC))
@@ -482,22 +572,19 @@ func TestImmediateReleaseAmendmentUndone(t *testing.T) {
 		if r := s.RunControlCommands(E2ETCW(), "N123AB", cmd, 0, 0, "", true); r.Error != nil {
 			t.Fatal(r.Error)
 		}
-		s.processHeldDepartures(rwy, now.Add(time.Minute))
-	}
-	if len(rwy.ReleasedIFR) != 1 {
-		t.Fatalf("%d released; want the departure released at once", len(rwy.ReleasedIFR))
+		passTime(s, rwy, 5*time.Second)
 	}
 	if err := s.rollbackLastCommand(E2ETCW()); err != nil {
 		t.Fatal(err)
 	}
-	s.processHeldDepartures(rwy, now.Add(time.Minute))
+	passTime(s, rwy, time.Minute)
 	if len(rwy.Held) != 1 || len(rwy.ReleasedIFR) != 0 {
 		t.Errorf("%d held, %d released; want it held until its release time", len(rwy.Held), len(rwy.ReleasedIFR))
 	}
 }
 
-// Hold for release withdraws a release before the takeoff roll, and the
-// pilot calls again after the expected delay. Undoing it restores the
+// Hold for release withdraws a release while the pilot is still on the
+// frequency, and the pilot stays on it and calls again after the expected delay. Undoing it restores the
 // release. It is only for departures waiting at an airport without a tower.
 func TestHoldDepartureForRelease(t *testing.T) {
 	db.InitDB()
@@ -512,17 +599,20 @@ func TestHoldDepartureForRelease(t *testing.T) {
 		if r := s.RunControlCommands(E2ETCW(), "N123AB", cmd, 0, 0, "", true); r.Error != nil {
 			t.Fatal(r.Error)
 		}
-		s.processHeldDepartures(rwy, now.Add(time.Minute))
 	}
+	passTime(s, rwy, time.Minute)
 	if ac.Instructions.Release.Released || len(rwy.Held) != 1 || !ac.Instructions.Release.NextCall.Equal(now.Add(10*time.Minute)) {
 		t.Errorf("released %v, %d held, next call %s; want held, calling again in ten minutes", ac.Instructions.Release.Released,
 			len(rwy.Held), ac.Instructions.Release.NextCall)
+	}
+	if ac.ControllerFrequency != "125.0" {
+		t.Errorf("on %q after hold for release; want 125.0", ac.ControllerFrequency)
 	}
 
 	if err := s.rollbackLastCommand(E2ETCW()); err != nil {
 		t.Fatal(err)
 	}
-	s.processHeldDepartures(rwy, now.Add(time.Minute))
+	passTime(s, rwy, time.Second)
 	if !ac.Instructions.Release.Released || len(rwy.ReleasedIFR) != 1 {
 		t.Errorf("released %v, %d in the released queue; want the release back", ac.Instructions.Release.Released, len(rwy.ReleasedIFR))
 	}

@@ -309,15 +309,6 @@ func TestRollbackRestoresState(t *testing.T) {
 		s.processHeldDepartures(rwy, now)
 		return s, "N123AB"
 	}
-	releasedDeparture := func() (*Sim, av.ADSBCallsign) {
-		s, cs := heldDeparture()
-		if r := s.RunControlCommands(E2ETCW(), cs, "REL", 0, 0, "", false); r.Error != nil {
-			t.Fatal(r.Error)
-		}
-		rwy := s.DepartureState["KMMK"]["18"]
-		s.processHeldDepartures(rwy, now.Add(time.Minute))
-		return s, cs
-	}
 	vfrRequest := func() (*Sim, av.ADSBCallsign) {
 		s, cs := arrival()
 		ac := s.Aircraft[cs]
@@ -326,17 +317,20 @@ func TestRollbackRestoresState(t *testing.T) {
 		return s, cs
 	}
 
-	// settle has a minute pass, in which pilots make the frequency and
+	// pass has time pass, in which pilots make the frequency and
 	// transponder changes they were told to and the sim moves released
 	// departures to the released queue.
-	settle := func(s *Sim) {
-		s.State.SimTime = s.State.SimTime.Add(time.Minute)
+	pass := func(s *Sim, d time.Duration) {
+		s.State.SimTime = s.State.SimTime.Add(d)
 		s.processFutureFrequencyChanges()
 		s.processFutureSquawkChanges()
 		if rwy := s.DepartureState["KMMK"]["18"]; rwy != nil {
 			s.processHeldDepartures(rwy, s.State.SimTime)
 		}
 	}
+	settle := func(s *Sim) { pass(s, time.Minute) }
+	// A released pilot leaves the frequency soon after.
+	readBack := func(s *Sim) { pass(s, 5*time.Second) }
 
 	for _, tc := range []struct {
 		name     string
@@ -349,9 +343,8 @@ func TestRollbackRestoresState(t *testing.T) {
 		{"transponder changed before the rollback", arrival, []string{"SQ4321", "SQS", "SQA"}, settle},
 		{"cleared arrival", clearedArrival, []string{"GOA", "REPEST", "D30", "L040", "TO", "TO/118100"}, nil},
 		{"uncontrolled arrival", uncontrolledArrival, []string{"REPCIFR", "FC", "GOA", "FC REPCIFR"}, nil},
-		{"held departure", heldDeparture, []string{"REL", "REL10", "REL@5/10", "STBY", "STBY5"}, nil},
-		{"departure released before the rollback", heldDeparture, []string{"REL", "REL10"}, settle},
-		{"released departure", releasedDeparture, []string{"REL@5/10"}, nil},
+		{"held departure", heldDeparture, []string{"REL", "REL10", "REL@5/10", "STBY", "STBY5", "FC", "REL FC"}, nil},
+		{"departure released before the rollback", heldDeparture, []string{"REL", "REL10"}, readBack},
 		{"VFR request", vfrRequest, []string{"GA"}, nil},
 	} {
 		for _, cmd := range tc.commands {
@@ -366,9 +359,7 @@ func TestRollbackRestoresState(t *testing.T) {
 				tc.gap(s)
 			}
 			s.RunAircraftControlCommands(E2ETCW(), cs, "ROLLBACK", 0, 0, "")
-			// A departure that gets its earlier release back waits in the
-			// held queue until the sim releases it again, and a pilot sets
-			// the transponder back after the usual delay.
+			// A pilot sets the transponder back after the usual delay.
 			settle(s)
 			after := captureRollbackState(s, cs)
 			if !changed {

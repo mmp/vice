@@ -218,10 +218,21 @@ func (s *Sim) frequencyChangeTo(ac *Aircraft) contactDestination {
 	}
 }
 
-// ChangeFrequency sends the pilot to the next frequency, as
-// frequencyChangeTo says.
+// ChangeFrequency sends the pilot to the next frequency: the advisory
+// frequency for a departure holding short at an airport without an operating
+// tower, and otherwise as frequencyChangeTo says.
 func (s *Sim) ChangeFrequency(tcw TCW, callsign av.ADSBCallsign, delayReduction time.Duration) (speech.CommandIntent, error) {
 	if ac, ok := s.Aircraft[callsign]; ok {
+		if ac.holdingShortWithoutTower() {
+			return s.dispatchControlledAircraftCommand(tcw, callsign,
+				func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+					// The pilot comes back on their own to call for a
+					// release or to check in after takeoff.
+					s.cancelFutureFrequencyChange(callsign)
+					s.leaveFrequency(ac, delayReduction)
+					return speech.ContactIntent{Type: speech.ContactAdvisory}
+				})
+		}
 		switch s.frequencyChangeTo(ac) {
 		case toAdvisory:
 			return s.dispatchControlledAircraftCommand(tcw, callsign,

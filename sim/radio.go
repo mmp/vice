@@ -345,18 +345,14 @@ func (s *Sim) addPendingContact(pc PendingContact) {
 	s.PendingContacts[pc.TCP] = append(s.PendingContacts[pc.TCP], pc)
 }
 
-// cancelFutureFrequencyChange removes any pending frequency change for
-// the given aircraft. Called when the aircraft's frequency is being managed
-// directly (e.g., controller contact, radar services terminated) to prevent
-// a stale queued switch from overwriting the new state.
 // isFrequencyExit reports whether fc is callsign's pilot leaving the
-// frequency after "radar service terminated", for no other controller.
+// frequency for no other controller, as after "radar service terminated".
 func isFrequencyExit(fc FutureFrequencyChange, callsign av.ADSBCallsign) bool {
 	return fc.ADSBCallsign == callsign && fc.TCP == ""
 }
 
 // pendingFrequencyExit returns a copy of callsign's pending departure from
-// the frequency after "radar service terminated", or nil if there is none.
+// the frequency for no other controller, or nil if there is none.
 func (s *Sim) pendingFrequencyExit(callsign av.ADSBCallsign) *FutureFrequencyChange {
 	i := slices.IndexFunc(s.FutureFrequencyChanges, func(fc FutureFrequencyChange) bool {
 		return isFrequencyExit(fc, callsign)
@@ -368,6 +364,10 @@ func (s *Sim) pendingFrequencyExit(callsign av.ADSBCallsign) *FutureFrequencyCha
 	return &fc
 }
 
+// cancelFutureFrequencyChange removes any pending frequency change for
+// the given aircraft. Called when the aircraft's frequency is being managed
+// directly (e.g., controller contact, radar services terminated) to prevent
+// a stale queued switch from overwriting the new state.
 func (s *Sim) cancelFutureFrequencyChange(callsign av.ADSBCallsign) {
 	s.FutureFrequencyChanges = slices.DeleteFunc(s.FutureFrequencyChanges,
 		func(ffc FutureFrequencyChange) bool {
@@ -1116,13 +1116,18 @@ func (s *Sim) leaveFrequency(ac *Aircraft, delayReduction time.Duration) {
 }
 
 // switchFrequency has the pilot switch to tcp's frequency after the usual
-// delay less delayReduction. A frequency change that the pilot was told to
-// make later is moot.
+// delay less delayReduction.
 func (s *Sim) switchFrequency(ac *Aircraft, tcp TCP, delayReduction time.Duration) {
+	s.switchFrequencyAt(ac, tcp, s.State.SimTime.Add(max(s.frequencySwitchDelay()-delayReduction, 0)))
+}
+
+// switchFrequencyAt has the pilot switch to tcp's frequency at the given
+// time. A frequency change that the pilot was told to make later is moot.
+func (s *Sim) switchFrequencyAt(ac *Aircraft, tcp TCP, t Time) {
 	ac.Instructions.ConditionalContact = nil
 	s.FutureFrequencyChanges = append(s.FutureFrequencyChanges, FutureFrequencyChange{
 		ADSBCallsign: ac.ADSBCallsign,
 		TCP:          tcp,
-		Time:         s.State.SimTime.Add(max(s.frequencySwitchDelay()-delayReduction, 0)),
+		Time:         t,
 	})
 }

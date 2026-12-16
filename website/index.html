@@ -494,11 +494,17 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
               "New York departure, N123AB, short of runway 18 at Meriden, ready for release."
               If you do not reply, the pilot calls again after a few minutes; you may also tell them to stand by,
               in which case they will call back later. (You may later say "go ahead" if you're ready for them sooner.)
-              "Hold for release" also withdraws a release you gave, if the aircraft has not started its takeoff roll.
+              "Hold for release" also withdraws a release you gave, if the pilot is still on your frequency.
               When you do release them, you may include a void time as well as initial instructions for after takeoff,
               such as a heading and an altitude.
-              The pilot then waits for VFR traffic that is about to land or has just departed.
-              Its track tags up shortly after takeoff, and the pilot checks in as other departures do.
+            </p>
+            <p>About 20 seconds after the release, the pilot changes to the advisory frequency.
+              You can also say "change to advisory frequency approved", with the release or after it, and the pilot changes sooner.
+              You cannot contact the pilot until they check in after takeoff.
+              If they miss the void time, they call you for another release.
+            </p>
+            <p>After changing frequency, the pilot waits for VFR traffic that is about to land or has just departed.
+              The aircraft's track tags up shortly after takeoff, and the pilot checks in as other departures do.
             </p>
             <p>An IFR arrival requests an approach when it first calls a controller in your facility:
               "New York approach, N123AB, at 9,000, heading 120, request the RNAV runway 18 into Meriden."
@@ -1143,7 +1149,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                   <tr>
                     <td><code>FC</code></td>
                     <td>"Frequency change": change radio frequency to the controller the aircraft was handed off to
-                      and contact them. For an aircraft landing at an untowered airport, this issues
+                      and contact them. For an aircraft landing at an untowered airport, or waiting to depart from one, this issues
                       "change to advisory frequency approved".</td>
                     <td><code>FC</code></td>
                   </tr>
@@ -1434,7 +1440,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>HFR</code>[<var>minutes</var>]</td>
                     <td>"Hold for release", with the expected departure delay in minutes if you give one. Only for a
                       departure on the ground at an airport without an operating tower. It withdraws a release that
-                      you gave, if the takeoff roll has not started. The pilot calls for the release again after the
+                      you gave, if the pilot is still on your frequency. The pilot calls for the release again after the
                       delay, or after five minutes if you give none.</td>
                     <td><code>HFR</code>, <code>HFR10</code></td>
                   </tr>

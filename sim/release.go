@@ -65,8 +65,10 @@ func (s *Sim) processHeldDepartures(depState *RunwayLaunchState, now Time) {
 	if len(depState.Held) > 0 && depState.Held[0].ReleaseRequested {
 		dep := depState.Held[0]
 		ac := s.Aircraft[dep.ADSBCallsign]
+		// The pilot at an airport without an operating tower changes to the
+		// advisory frequency before taking the runway.
 		if ac.Instructions.Release.Released && now.After(ac.Instructions.Release.Time.Add(dep.ReleaseDelay)) &&
-			!now.Before(ac.Instructions.Release.EarliestDeparture) {
+			!now.Before(ac.Instructions.Release.EarliestDeparture) && s.pendingFrequencyExit(ac.ADSBCallsign) == nil {
 			depState.Held[0].QueuedTime = now
 			depState.ReleasedIFR = append(depState.ReleasedIFR, depState.Held[0])
 			depState.Held = depState.Held[1:]
@@ -164,9 +166,23 @@ func (ac *Aircraft) waitingForRelease() bool {
 	return ac.WaitingForLaunch && ac.Instructions.Release.Hold && !ac.Instructions.Release.Released
 }
 
-// uncontrolledReleaseDelay returns how long an uncontrolled departure takes
-// after its release to start its takeoff roll: the pilot is at the runway,
-// and goes once they have read the release back.
+// holdingShortWithoutTower reports whether the aircraft is an IFR departure
+// on the ground at an airport without an operating tower, released or not,
+// that hasn't started its takeoff roll.
+func (ac *Aircraft) holdingShortWithoutTower() bool {
+	return ac.WaitingForLaunch && ac.Instructions.Release.Uncontrolled
+}
+
+// releasedFrequencyStay is how long the pilot of an uncontrolled departure
+// stays on the controller's frequency after the release if the controller
+// doesn't approve the change to the advisory frequency. It leaves time for the
+// readback and for the controller to approve the change after it.
+const releasedFrequencyStay = 20 * time.Second
+
+// uncontrolledReleaseDelay returns the least time an uncontrolled departure
+// takes after its release to start its takeoff roll: the pilot is at the
+// runway, and goes once they have read the release back and left the
+// frequency.
 func (s *Sim) uncontrolledReleaseDelay() time.Duration {
 	return s.Rand.DurationRange(5*time.Second, 10*time.Second)
 }
@@ -184,6 +200,7 @@ func (s *Sim) callForRelease(ac *Aircraft) {
 		return
 	}
 	tcp := fp.InboundHandoffController
+	s.cancelFutureFrequencyChange(ac.ADSBCallsign)
 	s.setControllerFrequency(ac, ControlPosition(tcp))
 	s.addPendingContact(PendingContact{
 		ADSBCallsign: ac.ADSBCallsign,
@@ -239,11 +256,13 @@ func (t MinutesOrZulu) from(now Time) Time {
 }
 
 // ReleaseForDeparture releases an uncontrolled departure whose pilot has
-// called for its release.
+// called for its release. The pilot then changes to the advisory frequency,
+// and the controller can't reach them until they check in after takeoff or
+// call for another release.
 func (s *Sim) ReleaseForDeparture(tcw TCW, callsign av.ADSBCallsign, rel UncontrolledRelease) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if !ac.Instructions.Release.Uncontrolled || !ac.WaitingForLaunch {
+			if !ac.holdingShortWithoutTower() {
 				return speech.MakeUnableIntent("we're not waiting for a release")
 			}
 
@@ -264,6 +283,8 @@ func (s *Sim) ReleaseForDeparture(tcw TCW, callsign av.ADSBCallsign, rel Uncontr
 			ac.Instructions.Release.VoidTime = void
 			ac.Instructions.Release.MissedVoidTime = false
 			s.dropPendingContacts(callsign, PendingTransmissionReleaseRequest)
+			s.cancelFutureFrequencyChange(callsign)
+			s.switchFrequencyAt(ac, "", now.Add(releasedFrequencyStay))
 
 			intent := speech.ReleaseIntent{AtMinutes: rel.At.Minutes, VoidMinutes: rel.Void.Minutes}
 			if rel.At.Zulu >= 0 {
@@ -339,12 +360,14 @@ func (s *Sim) voidMissedReleases(depState *RunwayLaunchState, now Time) {
 }
 
 // withdrawRelease has a released departure that hasn't started its takeoff
-// roll wait for its release again, at the front of the line. It reports
-// whether the departure was still on the ground to do so.
+// roll wait for its release again, at the front of the line. A pilot who
+// hasn't left the frequency yet stays on it. It reports whether the
+// departure was still on the ground to do so.
 func (s *Sim) withdrawRelease(ac *Aircraft) bool {
 	if !s.holdDeparture(ac) {
 		return false
 	}
+	s.cancelFutureFrequencyChange(ac.ADSBCallsign)
 	ac.Instructions.Release.Released = false
 	ac.Instructions.Release.EarliestDeparture = Time{}
 	ac.Instructions.Release.VoidTime = Time{}
