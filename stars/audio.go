@@ -46,22 +46,22 @@ func (sp *Scope) initializeAudio(p platform.Platform, lg *log.Logger) {
 	if sp.audioEffects == nil {
 		sp.audioEffects = make(map[AudioType]int)
 
-		loadMP3 := func(filename string) int {
-			idx, err := p.AddMP3(util.LoadResourceBytes("audio/" + filename))
+		loadFLAC := func(filename string) int {
+			idx, err := p.AddFLAC(util.LoadResourceBytes("audio/" + filename))
 			if err != nil {
 				lg.Errorf("%s: %v", filename, err)
 			}
 			return idx
 		}
 
-		sp.audioEffects[AudioConflictAlert] = loadMP3("CA_1000ms.mp3")
-		sp.audioEffects[AudioSquawkSPC] = loadMP3("SPC_700ms.mp3")
-		sp.audioEffects[AudioMinimumSafeAltitudeWarning] = loadMP3("MSAW_1000ms.mp3")
-		sp.audioEffects[AudioModeCIntruder] = loadMP3("MCI_1000ms.mp3")
-		sp.audioEffects[AudioTest] = loadMP3("TEST_250ms.mp3")
-		sp.audioEffects[AudioInboundHandoff] = loadMP3("263124__pan14__sine-octaves-up-beep.mp3")
-		sp.audioEffects[AudioCommandError] = loadMP3("ERROR.mp3")
-		sp.audioEffects[AudioHandoffAccepted] = loadMP3("321104__nsstudios__blip2.mp3")
+		sp.audioEffects[AudioConflictAlert] = loadFLAC("CA_1000ms.flac")
+		sp.audioEffects[AudioSquawkSPC] = loadFLAC("SPC_700ms.flac")
+		sp.audioEffects[AudioMinimumSafeAltitudeWarning] = loadFLAC("MSAW_1000ms.flac")
+		sp.audioEffects[AudioModeCIntruder] = loadFLAC("MCI_1000ms.flac")
+		sp.audioEffects[AudioTest] = loadFLAC("TEST_250ms.flac")
+		sp.audioEffects[AudioInboundHandoff] = loadFLAC("263124__pan14__sine-octaves-up-beep.flac")
+		sp.audioEffects[AudioCommandError] = loadFLAC("ERROR.flac")
+		sp.audioEffects[AudioHandoffAccepted] = loadFLAC("321104__nsstudios__blip2.flac")
 	}
 }
 

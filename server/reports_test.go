@@ -6,8 +6,8 @@ package server
 
 import (
 	"bytes"
-	"encoding/binary"
 	"encoding/json"
+	"math/rand/v2"
 	"os"
 	"path/filepath"
 	"slices"
@@ -16,25 +16,12 @@ import (
 	"time"
 
 	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/speech/stt"
 )
 
-// testWAV returns a WAV file of n silent 16 kHz mono 16-bit samples.
-func testWAV(n int) []byte {
-	le := binary.LittleEndian
-	w := le.AppendUint32([]byte("RIFF"), uint32(36+2*n))
-	w = append(w, "WAVEfmt "...)
-	w = le.AppendUint32(w, 16)
-	w = le.AppendUint16(w, 1)
-	w = le.AppendUint16(w, 1)
-	w = le.AppendUint32(w, 16000)
-	w = le.AppendUint32(w, 32000)
-	w = le.AppendUint16(w, 2)
-	w = le.AppendUint16(w, 16)
-	w = append(w, "data"...)
-	w = le.AppendUint32(w, uint32(2*n))
-	return append(w, make([]byte, 2*n)...)
-}
+// testFLAC returns a FLAC file of n silent samples.
+func testFLAC(n int) []byte { return audio.EncodeFLAC(make([]int16, n), audio.InputSampleRate) }
 
 func TestSTTReportStore(t *testing.T) {
 	dir := t.TempDir()
@@ -58,7 +45,7 @@ func TestSTTReportStore(t *testing.T) {
 		ControllerRadioName: "New York Approach",
 		PTTRelease:          750 * time.Millisecond,
 		AircraftContext:     map[string]stt.Aircraft{"American 123": {Callsign: "AAL123"}},
-		WAV:                 testWAV(16000),
+		FLAC:                testFLAC(16000),
 	}
 	s.Save(args)
 
@@ -98,24 +85,37 @@ func TestSTTReportStore(t *testing.T) {
 		t.Errorf("saved report %+v does not match the report", r)
 	}
 
-	wav, err := os.ReadFile(strings.TrimSuffix(paths[0], ".json") + ".wav")
+	flac, err := os.ReadFile(strings.TrimSuffix(paths[0], ".json") + ".flac")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !bytes.Equal(wav, args.WAV) {
-		t.Errorf("saved %d bytes of audio, not the %d that were reported", len(wav), len(args.WAV))
+	if !bytes.Equal(flac, args.FLAC) {
+		t.Errorf("saved %d bytes of audio, not the %d that were reported", len(flac), len(args.FLAC))
 	}
 
-	// Audio that is not a WAV file, or that is over 60 seconds, is not saved.
-	s.Save(&STTLogArgs{WAV: bytes.Repeat([]byte("x"), 100)})
-	s.Save(&STTLogArgs{WAV: testWAV(61 * 16000)})
-	if n := len(saved()); n != 1 {
-		t.Errorf("saved %d reports after two with bad audio, expected 1", n)
+	// A report is not saved if its audio is not a FLAC file, is empty or over
+	// 60 seconds, however few bytes it takes, or has another sample rate.
+	for _, flac := range [][]byte{bytes.Repeat([]byte("x"), 100), testFLAC(0), testFLAC(60*16000 + 1),
+		audio.EncodeFLAC(make([]int16, 16000), audio.SampleRate),
+		append(testFLAC(16000), make([]byte, maxSTTReportBytes)...)} {
+		s.Save(&STTLogArgs{FLAC: flac})
+		if n := len(saved()); n != 1 {
+			t.Errorf("saved a report with %d bytes of bad audio", len(flac))
+		}
 	}
 
+	// The longest audio that the store takes fits, even if it is noise.
+	noise := make([]int16, 60*16000)
+	for i := range noise {
+		noise[i] = int16(rand.Uint32())
+	}
+	s.Save(&STTLogArgs{FLAC: audio.EncodeFLAC(noise, audio.InputSampleRate)})
+	if n := len(saved()); n != 2 {
+		t.Errorf("did not save 60 seconds of noise")
+	}
 }
 
-// A store passes the WAV and JSON files of each report it saves to finished.
+// A store passes the FLAC and JSON files of each report it saves to finished.
 func TestSTTReportStoreFinished(t *testing.T) {
 	var finished []string
 	s, err := newSTTReportStore(t.TempDir(), func(path string) { finished = append(finished, path) },
@@ -123,10 +123,10 @@ func TestSTTReportStoreFinished(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s.Save(&STTLogArgs{Callsign: "AAL123", Commands: "D50", WAV: testWAV(16000)})
-	if len(finished) != 2 || !strings.HasSuffix(finished[0], ".wav") || !strings.HasSuffix(finished[1], ".json") ||
-		strings.TrimSuffix(finished[0], ".wav") != strings.TrimSuffix(finished[1], ".json") {
-		t.Fatalf("finished %v; want the report's WAV and JSON files", finished)
+	s.Save(&STTLogArgs{Callsign: "AAL123", Commands: "D50", FLAC: testFLAC(16000)})
+	if len(finished) != 2 || !strings.HasSuffix(finished[0], ".flac") || !strings.HasSuffix(finished[1], ".json") ||
+		strings.TrimSuffix(finished[0], ".flac") != strings.TrimSuffix(finished[1], ".json") {
+		t.Fatalf("finished %v; want the report's FLAC and JSON files", finished)
 	}
 }
 

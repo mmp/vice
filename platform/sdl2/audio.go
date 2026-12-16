@@ -21,7 +21,6 @@ import (
 	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/rand"
 
-	"github.com/tosone/minimp3"
 	"github.com/veandco/go-sdl2/sdl"
 )
 
@@ -121,6 +120,18 @@ func (a *engine) Dispose() {
 }
 
 func (a *engine) AddPCM(pcm []byte, rate int) (int, error) {
+	return a.addEffect(pcm16FromBytes(pcm), rate)
+}
+
+func (a *engine) AddFLAC(flac []byte) (int, error) {
+	pcm, rate, err := audio.DecodeFLAC(flac)
+	if err != nil {
+		return -1, err
+	}
+	return a.addEffect(pcm, rate)
+}
+
+func (a *engine) addEffect(pcm []int16, rate int) (int, error) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 
@@ -129,7 +140,7 @@ func (a *engine) AddPCM(pcm []byte, rate int) (int, error) {
 			rate, audio.SampleRate)
 	}
 
-	a.effects = append(a.effects, audioEffect{pcm: pcm16FromBytes(pcm)})
+	a.effects = append(a.effects, audioEffect{pcm: pcm})
 	return len(a.effects), nil
 }
 
@@ -139,16 +150,6 @@ func pcm16FromBytes(pcm []byte) []int16 {
 		pcm16[i] = int16(pcm[2*i]) | (int16(pcm[2*i+1]) << 8)
 	}
 	return pcm16
-}
-
-func (a *engine) AddMP3(mp3 []byte) (int, error) {
-	if dec, pcm, err := minimp3.DecodeFull(mp3); err != nil {
-		return -1, err
-	} else if dec.Channels != 1 {
-		return -1, fmt.Errorf("expected 1 channel, got %d", dec.Channels)
-	} else {
-		return a.AddPCM(pcm, dec.SampleRate)
-	}
 }
 
 func (a *engine) TryEnqueueSpeechPCM(pcm []int16, finished func()) error {

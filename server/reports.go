@@ -5,7 +5,6 @@
 package server
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"log/slog"
@@ -15,6 +14,7 @@ import (
 	"time"
 
 	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/speech/stt"
 	"github.com/mmp/vice/util"
 )
@@ -23,9 +23,12 @@ import (
 // saves the voice transmissions that clients report.
 const STTReportDir = "stt"
 
-// maxSTTReportWAVBytes is the size of a 60 second WAV file at 16 kHz with
-// 16-bit samples. The store does not save longer transmissions.
-const maxSTTReportWAVBytes = 44 + 60*16000*2
+// The store does not save transmissions that are longer than 60 seconds. A
+// FLAC file takes at most a little more than the 2 bytes of each sample.
+const (
+	maxSTTReportSamples = 60 * audio.InputSampleRate
+	maxSTTReportBytes   = 2*maxSTTReportSamples + 1<<16
+)
 
 // STTReport is the JSON file that the server saves for each reported voice
 // transmission. It has the fields of an STT command log entry, so the tools
@@ -43,7 +46,7 @@ type STTReport struct {
 }
 
 // sttReportStore saves reported voice transmissions for testing and training
-// speech recognition. Each one is an STTReport JSON file and a WAV file of
+// speech recognition. Each one is an STTReport JSON file and a FLAC file of
 // its audio with the same name, in a directory for its UTC day.
 type sttReportStore struct {
 	dir      string
@@ -67,11 +70,14 @@ func newSTTReportStore(dir string, finished func(path string), lg *log.Logger) (
 
 // Save saves a report and its audio. It logs any problem.
 func (s *sttReportStore) Save(args *STTLogArgs) {
-	if len(args.WAV) > maxSTTReportWAVBytes ||
-		(len(args.WAV) > 0 && (len(args.WAV) < 44 || !bytes.Equal(args.WAV[:4], []byte("RIFF")) ||
-			!bytes.Equal(args.WAV[8:12], []byte("WAVE")))) {
-		s.lg.Warnf("STT report: ignoring %d bytes of audio that are not a WAV file of 60 seconds or less", len(args.WAV))
-		return
+	if len(args.FLAC) > 0 {
+		// Only the header: the server does not spend the time to decode it.
+		n, rate, err := audio.FLACLength(args.FLAC)
+		if err != nil || rate != audio.InputSampleRate || n == 0 || n > maxSTTReportSamples ||
+			len(args.FLAC) > maxSTTReportBytes {
+			s.lg.Warnf("STT report: ignoring %d bytes of audio that are not a FLAC file of 60 seconds or less", len(args.FLAC))
+			return
+		}
 	}
 
 	now := time.Now().UTC()
@@ -114,14 +120,14 @@ func (s *sttReportStore) Save(args *STTLogArgs) {
 	s.seq++
 	base := filepath.Join(dir, fmt.Sprintf("%s-%d", now.Format("150405.000"), s.seq))
 
-	// The WAV file goes first, so that the audio of any JSON file is complete.
+	// The FLAC file goes first, so that the audio of any JSON file is complete.
 	var paths []string
-	if len(args.WAV) > 0 {
-		if err := os.WriteFile(base+".wav", args.WAV, 0o644); err != nil {
+	if len(args.FLAC) > 0 {
+		if err := os.WriteFile(base+".flac", args.FLAC, 0o644); err != nil {
 			s.lg.Warnf("STT report: %v", err)
 			return
 		}
-		paths = append(paths, base+".wav")
+		paths = append(paths, base+".flac")
 	}
 	if err := os.WriteFile(base+".json", j, 0o644); err != nil {
 		s.lg.Warnf("STT report: %v", err)
@@ -195,7 +201,7 @@ type STTLogArgs struct {
 	ControllerRadioName string
 	AircraftContext     map[string]stt.Aircraft
 	STTDebugLogs        []string
-	WAV                 []byte // The audio, as a 16 kHz mono 16-bit WAV file
+	FLAC                []byte // The audio, as audio.EncodeFLAC makes it at audio.InputSampleRate
 }
 
 const ReportSTTLogRPC = "SimManager.ReportSTTLog"

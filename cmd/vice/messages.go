@@ -31,8 +31,8 @@ type Message struct {
 }
 
 var audioAlerts map[string]string = map[string]string{
-	"Aircraft Check In": "Aircraft_Check_In.mp3",
-	"Radio Static":      "fm-radio-static-82334_2.mp3",
+	"Aircraft Check In": "Aircraft_Check_In.flac",
+	"Radio Static":      "fm-radio-static-82334_2.flac",
 }
 
 type MessagesWindow struct {
@@ -61,7 +61,7 @@ func (mp *MessagesWindow) Activate(r renderer.Renderer, p platform.Platform, lg 
 
 	mp.alertAudioIndex = make(map[string]int)
 	for alert, path := range util.SortedMap(audioAlerts) {
-		idx, err := p.AddMP3(util.LoadResourceBytes("audio/" + path))
+		idx, err := p.AddFLAC(util.LoadResourceBytes("audio/" + path))
 		if err != nil {
 			lg.Errorf("Error adding static audio effect: %v", err)
 		}

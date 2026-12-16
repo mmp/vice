@@ -28,11 +28,11 @@ type Engine interface {
 	// the audio playing entrypoints.
 	AddPCM(pcm []byte, rate int) (int, error)
 
-	// Registers an MP3-based audio effect. As with AddPCM, assumes one
-	// channel sampled at SampleRate. The integer return value
-	// identifies the effect and can be passed to the audio playing
+	// AddFLAC registers an audio effect from a FLAC file. As with AddPCM,
+	// it must have one channel sampled at SampleRate. The integer return
+	// value identifies the effect and can be passed to the audio playing
 	// entrypoints.
-	AddMP3(mp3 []byte) (int, error)
+	AddFLAC(flac []byte) (int, error)
 
 	// TryEnqueueSpeechPCM queues pre-decoded PCM speech audio for playback.
 	// If speech is currently being played, ErrCurrentlyPlayingSpeech is

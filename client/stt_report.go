@@ -6,17 +6,17 @@ package client
 
 import (
 	"crypto/rand"
-	"encoding/binary"
 	"fmt"
 	"log/slog"
-	"math"
 	"runtime"
 	"time"
 
 	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/parakeet"
 	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/server"
+	"github.com/mmp/vice/util"
 	"github.com/shirou/gopsutil/v3/cpu"
 )
 
@@ -26,7 +26,7 @@ var sttSessionID = rand.Text()
 // reportSTT sends a report of a transmission and its audio to the remote
 // server, if the user allows reports and vice is connected to the remote
 // server.
-func (c *ControlClient) reportSTT(r *server.STTLogArgs, audio []float32) {
+func (c *ControlClient) reportSTT(r *server.STTLogArgs, samples []float32) {
 	c.mu.Lock()
 	remote := c.remoteServer
 	c.mu.Unlock()
@@ -37,30 +37,17 @@ func (c *ControlClient) reportSTT(r *server.STTLogArgs, audio []float32) {
 	r.SessionID = sttSessionID
 	r.ReporterID = c.reporterID
 	r.Revision = log.VCSRevision()
-	r.WAV = encodeWAV(audio)
+	if len(samples) > 0 {
+		r.FLAC = audio.EncodeFLAC(pcm16(samples), audio.InputSampleRate)
+	}
 	remote.Go(server.ReportSTTLogRPC, r, nil, nil)
 }
 
-// encodeWAV returns 16 kHz mono samples as a 16-bit PCM WAV file.
-func encodeWAV(audio []float32) []byte {
-	le := binary.LittleEndian
-	w := []byte("RIFF")
-	w = le.AppendUint32(w, uint32(36+2*len(audio)))
-	w = append(w, "WAVEfmt "...)
-	w = le.AppendUint32(w, 16)    // fmt chunk size
-	w = le.AppendUint16(w, 1)     // PCM
-	w = le.AppendUint16(w, 1)     // mono
-	w = le.AppendUint32(w, 16000) // sample rate
-	w = le.AppendUint32(w, 32000) // bytes per second
-	w = le.AppendUint16(w, 2)     // bytes per frame
-	w = le.AppendUint16(w, 16)    // bits per sample
-	w = append(w, "data"...)
-	w = le.AppendUint32(w, uint32(2*len(audio)))
-	for _, s := range audio {
-		v := math.Round(float64(s) * 32768)
-		w = le.AppendUint16(w, uint16(int16(max(-32768, min(32767, v)))))
-	}
-	return w
+// pcm16 converts samples between -1 and 1 to 16-bit ones.
+func pcm16(samples []float32) []int16 {
+	return util.MapSlice(samples, func(s float32) int16 {
+		return int16(max(-32768, min(32767, math.Round(s*32768))))
+	})
 }
 
 // sttBenchmarkClip is the length of the silent clip that the benchmark
