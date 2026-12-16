@@ -43,6 +43,7 @@ type inspector struct {
 	pairRoutes routesTab
 	traffic    trafficTab
 	playback   playback
+	vfr        vfrTab
 	db         databaseTab
 	cifp       cifpTab
 	brief      gui.Brief
@@ -59,19 +60,21 @@ func (in *inspector) init(config *Config) {
 	in.airports.init()
 	in.routes.init()
 	in.playback.init()
+	in.vfr.init()
 	in.db.init()
 	in.cifp.init()
 	in.overlays.init()
 	in.tts.init(config)
 }
 
-func (in *inspector) resetSim() {
+func (in *inspector) resetSim(a *app) {
 	in.airports.reset()
 	in.routes.reset()
 	in.traffic.reset()
 	in.pairRoutes.reset()
 	// The recorded flights were flown in the scenario that just went away.
 	in.playback.reset()
+	in.vfr.reset(a)
 	in.brief.Invalidate()
 	// The overlays and the drawn CIFP procedures name regions, fixes, and
 	// routes of the scenario that just went away; keeping them would draw the
@@ -107,6 +110,7 @@ func (in *inspector) draw(a *app) {
 		in.drawProceduresTab(a)
 		in.drawRoutesTab(a)
 		in.drawTrafficTab(a)
+		in.drawVFRTab(a)
 		in.drawFiltersTab(a)
 		in.drawDatabaseTab(a)
 		in.drawCIFPTab(a)

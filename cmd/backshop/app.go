@@ -214,22 +214,34 @@ func (a *app) selectedSpec() *scenario.Spec {
 	return nil
 }
 
-// startSim creates a sim for the selected scenario. Automatic traffic is
-// off to start with: an empty scope is what you want when you are checking
-// geometry, and the Launch tab turns it back on.
-func (a *app) startSim() {
-	spec := a.selectedSpec()
-	if spec == nil {
-		a.status = "no scenario selected"
-		return
+// newSimRequest returns a request for a sim of the selected scenario, or false
+// if there is none. The request has its own copy of the scenario's spec, so that
+// changes to its launch config don't change what the catalog holds.
+func (a *app) newSimRequest() (server.NewSimRequest, bool) {
+	selected := a.selectedSpec()
+	if selected == nil {
+		return server.NewSimRequest{}, false
 	}
+	spec := *selected
 
 	req := server.MakeNewSimRequest()
 	req.Facility = a.sel.facility
 	req.GroupName = a.sel.group
 	req.ScenarioName = a.sel.scenario
-	req.ScenarioSpec = spec
+	req.ScenarioSpec = &spec
 	req.StartTime = simStartTime()
+	return req, true
+}
+
+// startSim creates a sim for the selected scenario. Automatic traffic is
+// off to start with: an empty scope is what you want when you are checking
+// geometry, and the Launch tab turns it back on.
+func (a *app) startSim() {
+	req, ok := a.newSimRequest()
+	if !ok {
+		a.status = "no scenario selected"
+		return
+	}
 	req.Initials = controllerInitials
 	req.Privileged = true // so that any aircraft can be given commands
 
@@ -254,7 +266,7 @@ func (a *app) startSim() {
 
 func (a *app) setControlClient(c *client.ControlClient) {
 	a.cc = c
-	a.inspector.resetSim()
+	a.inspector.resetSim(a)
 	title := "backshop"
 	if c != nil {
 		a.scope.resetSim(c, a.sel.facility+"/"+a.sel.group+"/"+a.sel.scenario)
@@ -276,6 +288,8 @@ func (a *app) update() {
 	// Playback runs off the wall clock, so it has to be stepped every frame
 	// rather than only while the Launch tab is in front.
 	a.inspector.playback.advance()
+	a.inspector.vfr.poll()
+	a.inspector.vfr.advance()
 
 	if a.reload != nil && a.reload.Done() {
 		result, err := a.reload.Result()
@@ -291,8 +305,13 @@ func (a *app) update() {
 		default:
 			a.reloadErrors = nil
 			a.normalizeSelection()
+			// Recording the VFR traffic again shows what the edit did to it.
+			recordVFR := a.inspector.vfr.inUse()
 			a.startSim()
 			a.status = "reloaded"
+			if recordVFR {
+				a.inspector.vfr.record(a)
+			}
 		}
 	}
 }

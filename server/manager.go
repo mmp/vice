@@ -1008,6 +1008,26 @@ type ReloadScenariosResult struct {
 	Catalogs map[string]map[string]*scenario.Catalog
 }
 
+const RecordPeakVFRTrafficRPC = "SimManager.RecordPeakVFRTraffic"
+
+// RecordPeakVFRTraffic flies an hour of the VFR traffic of a scenario at its
+// peak, apart from any sim that is running. It takes several seconds of work,
+// so only a local server does it.
+func (sm *SimManager) RecordPeakVFRTraffic(req *NewSimRequest, result *sim.VFRTrafficRecording) error {
+	defer sm.lg.CatchAndReportCrash()
+
+	if !sm.local {
+		sm.lg.Warnf("%s/%s: refused to record VFR traffic for a remote client", req.Facility, req.ScenarioName)
+		return ErrInvalidSimConfiguration
+	}
+	nsc, err := sm.makeSimConfiguration(req, sm.lg)
+	if err != nil {
+		return err
+	}
+	*result = sim.RecordPeakVFRTraffic(*nsc, sm.lg)
+	return nil
+}
+
 const ReloadScenariosRPC = "SimManager.ReloadScenarios"
 
 // ReloadScenarios re-reads the scenario and facility configuration files

@@ -486,7 +486,7 @@ func (t *ColoredTrianglesDrawBuilder) AddQuad(p0, p1, p2, p3 [2]float32, rgb RGB
 // segments, nsegs, sets the tessellation rate for the circle.
 func (t *ColoredTrianglesDrawBuilder) AddCircle(p [2]float32, radius float32, nsegs int, rgb RGB) {
 	t.TrianglesDrawBuilder.AddCircle(p, radius, nsegs)
-	for range nsegs {
+	for range nsegs + 1 { // the center point too
 		t.color = append(t.color, rgb)
 	}
 }

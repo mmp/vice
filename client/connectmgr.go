@@ -575,3 +575,34 @@ func (r *ScenarioReload) Result() (server.ReloadScenariosResult, error) {
 	}
 	return r.result, nil
 }
+
+// VFRTrafficRun is an in-flight request for the server to record a scenario's
+// peak VFR traffic. The caller starts one with Server.RecordPeakVFRTraffic and
+// polls Done until it can take the Result.
+type VFRTrafficRun struct {
+	call   *rpc.Call
+	result sim.VFRTrafficRecording
+}
+
+// RecordPeakVFRTraffic starts recording the peak VFR traffic of the scenario
+// that req gives. It doesn't affect the sims that are running.
+func (s *Server) RecordPeakVFRTraffic(req server.NewSimRequest) *VFRTrafficRun {
+	r := &VFRTrafficRun{}
+	r.call = s.Go(server.RecordPeakVFRTrafficRPC, &req, &r.result, nil)
+	return r
+}
+
+// Done reports whether the recording is finished.
+func (r *VFRTrafficRun) Done() bool {
+	select {
+	case <-r.call.Done:
+		return true
+	default:
+		return false
+	}
+}
+
+// Result returns the outcome of a finished run.
+func (r *VFRTrafficRun) Result() (sim.VFRTrafficRecording, error) {
+	return r.result, TryDecodeError(r.call.Error)
+}

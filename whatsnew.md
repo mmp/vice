@@ -22,3 +22,4 @@
 - Facility engineering
   - Added "expect_runway" for arrivals
   - ATPA scratchpads starting with "+" now match scratchpad 2
+  - backshop: added a VFR tab that plays back peak traffic

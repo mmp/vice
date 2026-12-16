@@ -468,6 +468,7 @@ func (s *scopeView) draw(a *app, menuBarHeight float32) {
 	a.inspector.drawRoutes(a, s.transforms, cb)
 	a.inspector.drawCIFPProcedures(a, s.transforms, cb)
 	a.inspector.drawOverlays(a, s.transforms, cb)
+	a.inspector.vfr.draw(a, s.transforms, cb)
 	s.drawAircraft(a, cb)
 	s.drawTools(a, cb)
 	cb.ResetState()

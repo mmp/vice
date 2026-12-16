@@ -9,7 +9,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
 
@@ -205,31 +204,16 @@ type recordedFlight struct {
 }
 
 // position is where the aircraft was at the flight's own moment, or false if
-// the scrubber is off either end of it. Samples are a second apart and playback
-// is smooth, so the position between two of them is interpolated.
+// the scrubber is off either end of it.
 func (f *recordedFlight) position() (sim.FlightSample, bool) {
-	if len(f.Samples) == 0 || f.at.Before(f.Start) || f.at.After(f.End()) {
-		return sim.FlightSample{}, false
-	}
-	seconds := f.at.Sub(f.Start).Seconds()
-	i := min(int(seconds), len(f.Samples)-1)
-	s := f.Samples[i]
-	if i+1 == len(f.Samples) {
-		return s, true
-	}
-	next := f.Samples[i+1]
-	t := float32(seconds - float64(i))
-	s.Location = math.Lerp2f(t, s.Location, next.Location)
-	s.Altitude = math.Lerp(t, s.Altitude, next.Altitude)
-	s.Groundspeed = math.Lerp(t, s.Groundspeed, next.Groundspeed)
-	return s, true
+	return f.At(f.at)
 }
 
 // flown splits the recorded track at the aircraft: what it has flown and what
 // it has yet to fly, sharing the sample under it so the two draw as one line. A
 // scrubber run off either end of the flight puts the whole track on one side.
 func (f *recordedFlight) flown() (past, future []sim.FlightSample) {
-	i := math.Clamp(int(f.at.Sub(f.Start).Seconds()), 0, len(f.Samples)-1)
+	i := f.Index(f.at)
 	return f.Samples[:i+1], f.Samples[i:]
 }
 

@@ -319,6 +319,12 @@
                       recorded flights, and what the scenario would do with each flight. It is a report, not a
                       simulation: nothing here changes the running sim. It is how to find the exits and arrivals a
                       scenario is missing.</td></tr>
+                    <tr><td>VFR</td><td>Plays back an hour of the scenario's <a href="#fe-vfr">VFR traffic</a> on the
+                      map at up to 600 times its real speed. The traffic is at its peak: late on a Saturday morning with
+                      clear skies. Each aircraft has its altitude, in hundreds of feet, and a trail. The map can also show
+                      whole flights. A table compares the departures from each airport with the rate in the scenario, and
+                      red marks an airport that is well under its rate. Try a different <code>"vfr_rate_scale"</code> with
+                      the slider. When you reload edited resources, the tab records the traffic again.</td></tr>
                     <tr><td>Filters</td><td>Every adapted filter region with its shape and altitudes, plus TFRs, ATPA
                       volumes, and radar coverage. Each has a checkbox that draws its extent on the map.</td></tr>
                     <tr><td>Database</td><td>Airports, navaids, fixes, airways, aircraft types, airlines, and
@@ -6312,6 +6318,7 @@
                 It also decreases with clouds, low visibility, wind, precipitation, and very cold or very hot weather.
                 Flights of 40 nm or more decrease more than shorter flights when the clouds are low.
                 They are most frequent on Saturdays.
+                To see the traffic in the best conditions, use the VFR tab in <a href="#fe-backshop">backshop</a>.
               </p>
               <p>Two other useful tools when working on VFR: in the STARS scope, if you type <code>.VFR</code> and
                 press enter, <i>vice</i> will show all of the VFR departure airports by drawing a circle around their location

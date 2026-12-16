@@ -97,6 +97,9 @@ func runSelfTest(config *Config, lg *log.Logger) error {
 	if err := selfTestRecording(a); err != nil {
 		return err
 	}
+	if err := selfTestVFR(a); err != nil {
+		return err
+	}
 	selfTestPronunciations(a)
 
 	if a.reload = a.mgr.LocalServer.ReloadScenarios(); a.reload != nil {
@@ -228,5 +231,25 @@ func selfTestRecording(a *app) error {
 	})
 	fmt.Printf("recorded %d flights, the longest %s, in %s\n", len(p.flights),
 		clockText(flown), time.Since(start).Round(time.Millisecond))
+	return nil
+}
+
+// selfTestVFR records the scenario's peak VFR traffic, which is what the VFR tab
+// plays back.
+func selfTestVFR(a *app) error {
+	t := &a.inspector.vfr
+	start := time.Now()
+	t.record(a)
+	if err := pumpUntil(a, func() bool { return t.run == nil }); err != nil {
+		return fmt.Errorf("VFR traffic: %w", err)
+	}
+	if t.err != "" {
+		return fmt.Errorf("VFR traffic: %s", t.err)
+	}
+
+	departures := util.ReduceSlice(t.airports, 0, func(ap vfrAirportTraffic, n int) int { return n + ap.departures })
+	fmt.Printf("recorded VFR traffic: %d flights, %d departures from %d airports, at most %.0f airborne, in %s\n",
+		len(t.recording.Flights), departures, len(t.airports), slices.Max(t.airborne),
+		time.Since(start).Round(time.Millisecond))
 	return nil
 }

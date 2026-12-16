@@ -11,20 +11,22 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/traffic"
 	"github.com/mmp/vice/util"
 )
 
 // This is what a facility engineering tool asks about a scenario. Two of the
-// three answers here are reports on the real-world data vice flies--which of a
+// four answers here are reports on the real-world data vice flies--which of a
 // city pair's routes the scenario can fly, and what it would do with each
 // flight a published traffic source holds. Both hang off CommonState rather
 // than the Sim, so a tool holding the scenario state can run them against the
 // route databases and flight data on its own disk; both come from the placement
-// code the sim itself runs, so what they report is what would happen. The third
-// records a launched flight from end to end, which does take the sim: something
-// has to fly it.
+// code the sim itself runs, so what they report is what would happen. The other
+// two are recordings, which do take a sim, since something has to fly the
+// aircraft: one of a launched flight from end to end, and one of an hour of the
+// scenario's VFR traffic.
 
 ///////////////////////////////////////////////////////////////////////////
 // City pair routes
@@ -400,15 +402,15 @@ func (ss *CommonState) reportArrival(pf *PublishedFlight, routed routedPairs) {
 // returning.
 const maxRecordedFlightSeconds = 4 * 60 * 60
 
-// FlightSample is where an aircraft was at one second of a recorded flight.
+// FlightSample is where an aircraft was at one moment of a recorded flight.
 type FlightSample struct {
 	Location    math.Point2LL
 	Altitude    float32
 	Groundspeed float32
 }
 
-// FlightRecording is an aircraft's whole flight, from the second the run found
-// it flying to the second the sim deleted it. The samples are one second apart
+// FlightRecording is an aircraft's flight, from when the run found it flying
+// until the sim deleted it or the run ended. The samples are Interval apart
 // starting at Start, so playback can index straight into them.
 type FlightRecording struct {
 	Callsign     av.ADSBCallsign
@@ -421,13 +423,48 @@ type FlightRecording struct {
 	STAR             string
 	Route            string
 
-	Start   Time
-	Samples []FlightSample
+	Start    Time
+	Interval time.Duration
+	Samples  []FlightSample
 }
 
 // End is the moment the aircraft was last seen.
-func (r FlightRecording) End() Time {
-	return r.Start.Add(time.Duration(max(len(r.Samples)-1, 0)) * time.Second)
+func (r *FlightRecording) End() Time {
+	return r.Start.Add(time.Duration(max(len(r.Samples)-1, 0)) * r.Interval)
+}
+
+// Index returns the index of the last sample at or before t, or of the first
+// one if t is before the recording starts. The recording must have samples.
+func (r *FlightRecording) Index(t Time) int {
+	return math.Clamp(int(t.Sub(r.Start)/r.Interval), 0, len(r.Samples)-1)
+}
+
+// At returns where the aircraft was at t, interpolated between the samples on
+// either side of it, or false if the recording doesn't cover t.
+func (r *FlightRecording) At(t Time) (FlightSample, bool) {
+	if len(r.Samples) == 0 || t.Before(r.Start) || t.After(r.End()) {
+		return FlightSample{}, false
+	}
+	i := r.Index(t)
+	s := r.Samples[i]
+	if i+1 == len(r.Samples) {
+		return s, true
+	}
+	next := r.Samples[i+1]
+	x := float32((t.Sub(r.Start) - time.Duration(i)*r.Interval).Seconds() / r.Interval.Seconds())
+	return FlightSample{
+		Location:    math.Lerp2f(x, s.Location, next.Location),
+		Altitude:    math.Lerp(x, s.Altitude, next.Altitude),
+		Groundspeed: math.Lerp(x, s.Groundspeed, next.Groundspeed),
+	}, true
+}
+
+func (r *FlightRecording) addSample(ac *Aircraft) {
+	r.Samples = append(r.Samples, FlightSample{
+		Location:    ac.Position(),
+		Altitude:    ac.Altitude(),
+		Groundspeed: ac.GS(),
+	})
 }
 
 // FlightRecordings is what one recording run produced.
@@ -456,14 +493,10 @@ func (s *Sim) RecordFlights() FlightRecordings {
 			ac := s.Aircraft[callsign]
 			r, ok := recordings[callsign]
 			if !ok {
-				r = s.newRecording(ac)
+				r = s.newRecording(ac, time.Second)
 				recordings[callsign] = r
 			}
-			r.Samples = append(r.Samples, FlightSample{
-				Location:    ac.Position(),
-				Altitude:    ac.Altitude(),
-				Groundspeed: ac.GS(),
-			})
+			r.addSample(ac)
 		}
 
 		s.State.SimTime = s.State.SimTime.Add(time.Second)
@@ -483,7 +516,7 @@ func (s *Sim) RecordFlights() FlightRecordings {
 	return result
 }
 
-func (s *Sim) newRecording(ac *Aircraft) *FlightRecording {
+func (s *Sim) newRecording(ac *Aircraft, interval time.Duration) *FlightRecording {
 	r := &FlightRecording{
 		Callsign:         ac.ADSBCallsign,
 		AircraftType:     ac.AircraftType,
@@ -493,9 +526,117 @@ func (s *Sim) newRecording(ac *Aircraft) *FlightRecording {
 		SID:              ac.SID,
 		STAR:             ac.STAR,
 		Start:            s.State.SimTime,
+		Interval:         interval,
 	}
 	if fp := s.aircraftFlightPlan(ac); fp != nil {
 		r.Route = fp.Route
 	}
 	return r
+}
+
+///////////////////////////////////////////////////////////////////////////
+// VFR traffic recording
+
+const (
+	// vfrRecordingDuration is how much of a scenario's peak VFR traffic is
+	// recorded.
+	vfrRecordingDuration = time.Hour
+	// vfrRecordingInterval is the time between the samples of each flight:
+	// short enough that the turns of the traffic pattern keep their shape.
+	vfrRecordingInterval = 5 * time.Second
+)
+
+// VFRFlightRecording is a VFR flight from when it took off, or from when the
+// run started if it was already airborne.
+type VFRFlightRecording struct {
+	FlightRecording
+	Pattern bool // it stays in the traffic pattern of its airport
+}
+
+// VFRTrafficRecording is the VFR traffic that a scenario has from Start to End.
+type VFRTrafficRecording struct {
+	Start, End Time
+	Flights    []VFRFlightRecording
+	Runways    map[av.ICAOAirportCode]av.RunwayID // that VFR traffic used
+}
+
+// RecordPeakVFRTraffic runs the configured scenario with only its VFR traffic
+// in the best conditions for it, when the traffic is at the full rates that the
+// scenario gives, and records an hour of it. The run starts with the traffic
+// that the scenario's prespawn puts in the air. The wind is that of the day:
+// without any, every airport would use the runway that faces closest to south.
+func RecordPeakVFRTraffic(config NewSimConfiguration, lg *log.Logger) VFRTrafficRecording {
+	lc := &config.LaunchConfig
+	lc.TrafficSource = TrafficSourceScenario
+	lc.DepartureMode = LaunchAutomatic
+	lc.DepartureRateScale, lc.InboundFlowRateScale, lc.EmergencyAircraftRate = 0, 0, 0
+	lc.VFFRequestRate = 0
+
+	config.StartTime = peakVFRTime(config.StartTime, config.Airports)
+
+	s := NewSim(config, lg)
+	defer s.Destroy()
+	// Without reports, the weather holds no VFR traffic back.
+	s.WeatherStations, s.METAR = nil, nil
+	s.Activate(lg, config.WXProvider)
+	s.Prespawn()
+
+	return s.recordVFRTraffic()
+}
+
+// peakVFRTime returns 11 am on the last Saturday up to t where the airports
+// with VFR departures are. VFR traffic is at its peak from then until noon, and
+// it also is for the hour before and after that, so it doesn't matter if some
+// of the airports are in the next time zone over.
+func peakVFRTime(t time.Time, airports map[av.ICAOAirportCode]*av.Airport) time.Time {
+	zone := time.UTC
+	for icao, ap := range util.SortedMap(airports) {
+		if z, ok := db.DB.AirportTimeZone(icao); ok && ap.VFRRateSum() > 0 {
+			zone = z
+			break
+		}
+	}
+	t = t.In(zone)
+	sinceSaturday := int(t.Weekday()-time.Saturday+7) % 7
+	return time.Date(t.Year(), t.Month(), t.Day()-sinceSaturday, 11, 0, 0, 0, zone)
+}
+
+func (s *Sim) recordVFRTraffic() VFRTrafficRecording {
+	result := VFRTrafficRecording{
+		Start:   s.State.SimTime,
+		End:     s.State.SimTime.Add(vfrRecordingDuration),
+		Runways: make(map[av.ICAOAirportCode]av.RunwayID),
+	}
+	for icao, rwy := range s.State.VFRRunways {
+		result.Runways[icao] = rwy.Id
+	}
+	recordings := make(map[*Aircraft]*VFRFlightRecording)
+	var order []*VFRFlightRecording
+	for {
+		for callsign, ac := range util.SortedMap(s.Aircraft) {
+			r, ok := recordings[ac]
+			if !ok {
+				if !ac.IsAirborne() {
+					continue
+				}
+				r = &VFRFlightRecording{
+					FlightRecording: *s.newRecording(ac, vfrRecordingInterval),
+					Pattern:         s.isPatternAircraft(ac.DepartureAirport, callsign),
+				}
+				recordings[ac] = r
+				order = append(order, r)
+			}
+			r.addSample(ac)
+		}
+		if !s.State.SimTime.Before(result.End) {
+			break
+		}
+		for range vfrRecordingInterval / time.Second {
+			s.State.SimTime = s.State.SimTime.Add(time.Second)
+			s.updateState()
+		}
+	}
+
+	result.Flights = util.MapSlice(order, func(r *VFRFlightRecording) VFRFlightRecording { return *r })
+	return result
 }
