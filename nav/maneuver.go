@@ -243,13 +243,13 @@ func (m *LateralManeuver) targetHeading(nav *Nav, wxs wx.Sample) math.MagneticHe
 	return m.Heading
 }
 
-// turnTo returns the direction the aircraft turns to hdg, the maneuver's
-// target heading.
-func (m *LateralManeuver) turnTo(nav *Nav, hdg math.MagneticHeading) av.TurnDirection {
+// turnDirection returns the direction the aircraft turns to take up the
+// maneuver's track or heading.
+func (m *LateralManeuver) turnDirection(nav *Nav, wxs wx.Sample) av.TurnDirection {
 	if m.Waypoint.Fix == "" {
 		return m.Turn
 	}
-	return routeTurn(nav.FlightState.Heading, hdg, m.Turn)
+	return nav.routeTurn(util.Select(m.Track != 0, m.Track, m.Heading), m.Turn, wxs)
 }
 
 // radialSteeringPoint returns the point to steer toward to join the given
@@ -434,7 +434,7 @@ func (nav *Nav) flyManeuvers(maneuvers *[]LateralManeuver, wxs wx.Sample, simTim
 			nav.resumeRouteAt(m.ResumeFix, m.Until.InterceptCourse)
 		}
 		if len(*maneuvers) == 0 {
-			return maneuverResult{heading: heading, turn: m.turnTo(nav, heading), completed: true}
+			return maneuverResult{heading: heading, turn: m.turnDirection(nav, wxs), completed: true}
 		}
 		// Recompute heading for the new maneuver
 		m = &(*maneuvers)[0]
@@ -447,7 +447,7 @@ func (nav *Nav) flyManeuvers(maneuvers *[]LateralManeuver, wxs wx.Sample, simTim
 		heading = m.targetHeading(nav, wxs)
 	}
 
-	return maneuverResult{heading: heading, turn: m.turnTo(nav, heading)}
+	return maneuverResult{heading: heading, turn: m.turnDirection(nav, wxs)}
 }
 
 ///////////////////////////////////////////////////////////////////////////

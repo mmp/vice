@@ -541,8 +541,9 @@
                   <tr>
                     <td><code>/ld</code></td>
                     <td>Continue direct to the next fix, but turn left to do so.
-                      If that turn is more than 300 degrees, the aircraft turns right instead.
-                      The same limit applies to <code>/rd</code> and to headings and tracks that give a turn direction.</td>
+                      A left turn can be more than 180 degrees.
+                      If the new course is within 20 degrees of the aircraft's ground track, the aircraft turns the short way instead.
+                      The same applies to <code>/rd</code> and to headings and tracks that give a turn direction.</td>
                   </tr>
                   <tr>
                     <td><code>/rd</code></td>

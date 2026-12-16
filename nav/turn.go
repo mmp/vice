@@ -93,17 +93,20 @@ func TurnAngle(from, to math.MagneticHeading, turn av.TurnDirection) float32 {
 	}
 }
 
-// maxRouteTurn is the largest turn, in degrees, made in the direction that a
-// route gives for it.
-const maxRouteTurn = 300
+// minRouteTurn is the smallest change of direction, in degrees, for which an
+// aircraft turns the way that its route says to. It allows for the crab angle
+// and drift in all but strong winds.
+const minRouteTurn = 20
 
-// routeTurn returns the direction of a turn for which the route gives one. A
-// route also gives the direction of a turn of only a few degrees. The wind
-// and the aircraft's position can then put the new heading just to the other
-// side of the nose, so that a turn in the given direction would be a circle.
-// The aircraft turns the closest way instead.
-func routeTurn(from, to math.MagneticHeading, turn av.TurnDirection) av.TurnDirection {
-	if TurnAngle(from, to, turn) > maxRouteTurn {
+// routeTurn returns the direction to turn to a new ground course or heading
+// when the route gives one. A route may give the direction of a turn of only a
+// few degrees. The wind can then put the new heading just to the other side of
+// the nose, and a turn in the given direction would be a circle, so the
+// aircraft turns the closest way. Larger turns are made as the route says,
+// including ones that go the long way around.
+func (nav *Nav) routeTurn(to math.MagneticHeading, turn av.TurnDirection, wxs wx.Sample) av.TurnDirection {
+	track := math.TrueToMagnetic(math.VectorHeading(nav.groundVelocity(wxs)), nav.FlightState.MagneticVariation)
+	if math.HeadingDifference(track, to) < minRouteTurn {
 		return av.TurnClosest
 	}
 	return turn

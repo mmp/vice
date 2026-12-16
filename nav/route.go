@@ -490,7 +490,7 @@ func (nav *Nav) updateWaypoints(callsign string, wxs wx.Sample, simTime Time) Up
 	NavLog(callsign, simTime, NavLogWaypoint, "next=%s dist=%.2fnm alt=%.0f", wp.Fix, dist, nav.FlightState.Altitude)
 
 	// Are we nearly at the fix and is it time to turn for the outbound heading?
-	hdg, turn, track := nav.outboundCourse(wp)
+	hdg, turn, track := nav.outboundCourse(wp, wxs)
 	var passed bool
 	if wp.FlyOver() {
 		passed = nav.ETA(wp.Location) < 2
@@ -503,7 +503,7 @@ func (nav *Nav) updateWaypoints(callsign string, wxs wx.Sample, simTime Time) Up
 
 	nav.Heading.Turn = nil
 	NavLog(callsign, simTime, NavLogWaypoint, "passed fix=%s hdg=%.0f->%.0f alt=%.0f", wp.Fix, nav.FlightState.Heading, hdg, nav.FlightState.Altitude)
-	return nav.passWaypoint(callsign, wp, simTime)
+	return nav.passWaypoint(callsign, wp, wxs, simTime)
 }
 
 // missedUnreachableFix reports whether wp, a fix the aircraft must reach
@@ -537,7 +537,7 @@ func (nav *Nav) missedUnreachableFix(wp av.Waypoint, wxs wx.Sample) bool {
 // outboundCourse returns the heading the aircraft leaves wp on and which way
 // it turns onto it, and whether it is a ground course or a heading that
 // drifts with the wind.
-func (nav *Nav) outboundCourse(wp av.Waypoint) (hdg math.MagneticHeading, turn av.TurnDirection, track bool) {
+func (nav *Nav) outboundCourse(wp av.Waypoint, wxs wx.Sample) (hdg math.MagneticHeading, turn av.TurnDirection, track bool) {
 	fs := &nav.FlightState
 	courseTo := func(p math.Point2LL) math.MagneticHeading {
 		return math.TrueToMagnetic(math.Heading2LL(wp.Location, p), fs.MagneticVariation)
@@ -569,7 +569,7 @@ func (nav *Nav) outboundCourse(wp av.Waypoint) (hdg math.MagneticHeading, turn a
 			} else {
 				hdg = math.MagneticHeading(h.Heading)
 			}
-			turn = routeTurn(fs.Heading, hdg, h.Turn)
+			turn = nav.routeTurn(hdg, h.Turn, wxs)
 			track = h.Track
 		} else if wp.Arc() != nil {
 			// Joining a DME arc after the heading
@@ -577,7 +577,7 @@ func (nav *Nav) outboundCourse(wp av.Waypoint) (hdg math.MagneticHeading, turn a
 		} else if len(nav.Waypoints) > 1 {
 			// Otherwise, find the heading to the following fix.
 			hdg = courseTo(nav.Waypoints[1].Location)
-			turn = routeTurn(fs.Heading, hdg, nav.Waypoints[1].Turn())
+			turn = nav.routeTurn(hdg, nav.Waypoints[1].Turn(), wxs)
 		} else {
 			// No more waypoints (likely about to land), so just
 			// plan to stay on the current heading.
@@ -592,7 +592,7 @@ func (nav *Nav) outboundCourse(wp av.Waypoint) (hdg math.MagneticHeading, turn a
 // there, the restrictions it carries past the fix, the controller's
 // assignments at the fix, the heading or leg to fly next, and a procedure
 // turn or hold coming up.
-func (nav *Nav) passWaypoint(callsign string, wp av.Waypoint, simTime Time) UpdateResult {
+func (nav *Nav) passWaypoint(callsign string, wp av.Waypoint, wxs wx.Sample, simTime Time) UpdateResult {
 	clearedAtFix := nav.clearApproachAtFix(wp)
 	interceptedAtFix := nav.interceptApproachAtFix(wp)
 	if nav.Heading.Arc != nil {
@@ -608,7 +608,7 @@ func (nav *Nav) passWaypoint(callsign string, wp av.Waypoint, simTime Time) Upda
 
 	nav.endSpeedAtFix(wp)
 	nav.applyFixAssignments(wp)
-	nav.departFix(wp, clearedAtFix, interceptedAtFix)
+	nav.departFix(wp, clearedAtFix, interceptedAtFix, wxs)
 
 	if wp.NoPT() {
 		nav.Approach.NoPT = true
@@ -638,7 +638,7 @@ func (nav *Nav) passWaypoint(callsign string, wp av.Waypoint, simTime Time) Upda
 // waypoint's action groups, around its DME arc, or else along the route. A
 // clearance or intercept that took effect at the fix has already set the
 // course, so the action groups' heading is left alone then.
-func (nav *Nav) departFix(wp av.Waypoint, clearedAtFix, interceptedAtFix bool) {
+func (nav *Nav) departFix(wp av.Waypoint, clearedAtFix, interceptedAtFix bool, wxs wx.Sample) {
 	var next *av.Waypoint
 	if len(nav.Waypoints) > 1 {
 		next = &nav.Waypoints[1]
@@ -657,7 +657,7 @@ func (nav *Nav) departFix(wp av.Waypoint, clearedAtFix, interceptedAtFix bool) {
 			nav.Heading.Turn = nfa.Depart.Turn // may be nil (TurnClosest)
 		}
 	default:
-		if h := nav.actionGroupHeading(wp, next); h != nil && !clearedAtFix && !interceptedAtFix {
+		if h := nav.actionGroupHeading(wp, next, wxs); h != nil && !clearedAtFix && !interceptedAtFix {
 			nav.Heading = *h
 		} else if wp.Arc() != nil && !interceptedAtFix {
 			// Fly the DME arc
@@ -730,7 +730,7 @@ func (nav *Nav) resumeRouteAt(fix string, course math.MagneticHeading) {
 // decides which of the three it is, so that scenario validation can tell an
 // assigned heading from a maneuver sequence the same way; an assigned heading
 // is flown as a controller's would be, so the rest of nav treats it as one.
-func (nav *Nav) actionGroupHeading(wp av.Waypoint, next *av.Waypoint) *Heading {
+func (nav *Nav) actionGroupHeading(wp av.Waypoint, next *av.Waypoint, wxs wx.Sample) *Heading {
 	h, kind := av.ActionGroupHeading(wp.ActionGroups())
 	switch kind {
 	case av.ActionGroupHeadingNone:
@@ -743,7 +743,7 @@ func (nav *Nav) actionGroupHeading(wp av.Waypoint, next *av.Waypoint) *Heading {
 			return &Heading{Assigned: &hdg}
 		}
 		hdg := math.MagneticHeading(h.Heading)
-		turn := routeTurn(nav.FlightState.Heading, hdg, h.Turn)
+		turn := nav.routeTurn(hdg, h.Turn, wxs)
 		return &Heading{Assigned: &hdg, Turn: &turn}
 	}
 	return &Heading{Maneuvers: nav.makeActionGroupManeuvers(wp, next)}

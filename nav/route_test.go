@@ -1074,6 +1074,71 @@ func TestSmallRouteTurnIsNotACircle(t *testing.T) {
 	}
 }
 
+// TestLongRouteTurnIsFlownAsGiven verifies that an aircraft goes the long way
+// around when its route says to, whichever way the wind has it crabbed.
+func TestLongRouteTurnIsFlownAsGiven(t *testing.T) {
+	const course = 20 // true, from a to b
+	a := math.Offset2LL(db.DB.Airports["KJFK"].Location, math.TrueHeading(350), 40)
+	b := math.Offset2LL(a, math.TrueHeading(course), 14)
+	c := math.Offset2LL(b, math.TrueHeading(course+50), 14)
+	magneticVariation, err := db.DB.MagneticGrid.Lookup(db.DB.Airports["KJFK"].Location)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mag := int(math.Round(float32(math.TrueToMagnetic(math.TrueHeading(course), magneticVariation))))
+
+	for _, tc := range []struct {
+		name  string
+		route string
+		turn  float32
+	}{
+		{
+			name:  "LeftToAFix",
+			route: a.DMSString() + " " + b.DMSString() + "/ld " + c.DMSString(),
+			turn:  -310,
+		},
+		{
+			name:  "LeftToAHeading",
+			route: fmt.Sprintf("%s %s/t%03d/@d3.0/l%03d %s", a.DMSString(), b.DMSString(), mag, mag+38, c.DMSString()),
+			turn:  -322,
+		},
+		{
+			name:  "RightToAHeading",
+			route: fmt.Sprintf("%s %s/t%03d/@d3.0/r%03d %s", a.DMSString(), b.DMSString(), mag, mag-32, c.DMSString()),
+			turn:  328,
+		},
+	} {
+		for _, windRel := range []float32{-90, 0, 90} { // relative to the course
+			t.Run(fmt.Sprintf("%s/wind%.0f", tc.name, windRel), func(t *testing.T) {
+				f := NewArrivalFlight(t, ArrivalConfig{
+					Waypoints:        tc.route,
+					DepartureAirport: "KMCO",
+					ArrivalAirport:   "KJFK",
+					AircraftType:     "A320",
+					InitialAltitude:  5000,
+					InitialSpeed:     210,
+					AssignedAltitude: 5000,
+				}).SetWind(course+windRel, 40)
+				f.AssignSpeed(210)
+
+				var turned float32
+				for range 500 {
+					hdg := f.nav.FlightState.Heading
+					f.Step(1)
+					if f.nav.Waypoints[0].Location == f.nav.FlightState.ArrivalAirportLocation {
+						break
+					}
+					turned += math.HeadingSignedTurn(hdg, f.nav.FlightState.Heading)
+				}
+				// The crab angle changes between the two legs.
+				if math.Abs(turned-tc.turn) > 30 {
+					t.Errorf("turned %.0f degrees, expected about %.0f", turned, tc.turn)
+				}
+			})
+		}
+	}
+}
+
 // TestExpectDirectReducesDelay verifies that calling ExpectDirect before
 // DirectFix results in a shorter pilot delay.
 func TestExpectDirectReducesDelay(t *testing.T) {

@@ -496,6 +496,7 @@ func (nav *Nav) targetHeading(callsign string, wxs wx.Sample, simTime Time) stee
 
 		// No magnetic correction yet, just the raw geometric heading vector
 		trueHdg := math.Heading2LL(fs.Position, pTarget)
+		course := math.TrueToMagnetic(trueHdg, fs.MagneticVariation)
 		v := math.SinCos(math.Radians(trueHdg))
 		v = math.Scale2f(v, fs.GS)
 
@@ -505,7 +506,7 @@ func (nav *Nav) targetHeading(callsign string, wxs wx.Sample, simTime Time) stee
 
 		st.heading = math.TrueToMagnetic(trueHdg, fs.MagneticVariation)
 		if nav.Heading.Turn == nil && nav.Heading.Arc == nil {
-			st.turn = routeTurn(fs.Heading, st.heading, nav.Waypoints[0].Turn())
+			st.turn = nav.routeTurn(course, nav.Waypoints[0].Turn(), wxs)
 		}
 	}
 
