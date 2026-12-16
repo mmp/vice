@@ -12,6 +12,8 @@ import (
 // here the expected ILS is ruled out, and both visual runways fit "one
 // zero", so the pilot asks for the approach again.
 func TestVisualHeardRulesOutOtherApproaches(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"Southwest 818": {
 			Callsign:            "SWA818",
@@ -34,6 +36,8 @@ func TestVisualHeardRulesOutOtherApproaches(t *testing.T) {
 }
 
 func TestVisualApproachSTTPatterns(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name     string
 		tokens   []Token
@@ -301,6 +305,8 @@ func TestVisualApproachSTTPatterns(t *testing.T) {
 // TestApproachFixInjection tests that when an aircraft is told to expect an approach,
 // the fixes from that approach become available for subsequent commands.
 func TestApproachFixInjection(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -393,6 +399,8 @@ func TestApproachFixInjection(t *testing.T) {
 // TestAssignedApproachPreference tests that when an aircraft has an assigned approach,
 // approach clearances prefer matching that approach when the direction is ambiguous.
 func TestAssignedApproachPreference(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -473,6 +481,8 @@ func TestAssignedApproachPreference(t *testing.T) {
 // is the one picked when the controller says its name, among the other
 // approaches to its runway at the airport.
 func TestApproachTypeNames(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -580,6 +590,8 @@ func TestApproachTypeNames(t *testing.T) {
 // the expected one when other approaches share the kind, and that the
 // command then leaves the approach to the expected one.
 func TestApproachKindAlone(t *testing.T) {
+	t.Parallel()
+
 	approaches := map[string]string{"ILS Runway 24R": "I4R", "ILS Runway 25L": "I5L", "RNAV Y Runway 24R": "RY4R"}
 	expecting := Aircraft{Altitude: 6000, State: "arrival", CandidateApproaches: approaches,
 		AssignedApproach: "ILS Runway 24R", Fixes: map[string]string{"circus": "CRCUS"}}
@@ -600,6 +612,8 @@ func TestApproachKindAlone(t *testing.T) {
 // A runway said alone assigns it; said with the words of an approach
 // instruction, it is that approach's runway.
 func TestArrivalRunway(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"Southwest 28 67": {
 			Callsign: "SWA2867",
@@ -648,6 +662,8 @@ func TestArrivalRunway(t *testing.T) {
 }
 
 func TestRunwayDesignators(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{"Delta 123": {
 		Callsign: "DAL123", State: "arrival",
 		CandidateVisualApproaches: map[string]string{

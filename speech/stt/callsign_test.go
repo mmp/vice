@@ -9,6 +9,8 @@ import (
 )
 
 func TestCallsignMatchingPriority(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -459,6 +461,8 @@ func TestCallsignRequest(t *testing.T) {
 }
 
 func TestCallsignRepairs(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"JetBlue 40 95":                         {Callsign: "JBU4095", State: "arrival", Altitude: 9000},
 		"JetBlue 87 67":                         {Callsign: "JBU8767", State: "arrival", Altitude: 9000},

@@ -9,6 +9,8 @@ import (
 )
 
 func TestTrafficInSightSTTPatterns(t *testing.T) {
+	t.Parallel()
+
 	provider := NewTranscriber(nil)
 
 	tests := []struct {
@@ -90,6 +92,8 @@ func TestTrafficInSightSTTPatterns(t *testing.T) {
 }
 
 func TestTrafficAdvisorySTTPatterns(t *testing.T) {
+	t.Parallel()
+
 	provider := NewTranscriber(nil)
 
 	tests := []struct {

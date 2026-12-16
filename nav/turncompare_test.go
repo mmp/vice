@@ -649,6 +649,10 @@ func TestInterceptOvershootSweep(t *testing.T) {
 // turn to the course rolls out on it. Both sides of the course and a second
 // airport are swept: nothing about joining a localizer should be handed.
 func TestInterceptPTACSweep(t *testing.T) {
+	if testing.Short() {
+		t.Skip("flies hundreds of intercepts")
+	}
+
 	airports := []struct {
 		icao        av.ICAOAirportCode
 		appr, route string

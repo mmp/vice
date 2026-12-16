@@ -145,9 +145,9 @@ func TestTerrainResource(t *testing.T) {
 }
 
 // TestTerrainUnderMVAs checks the terrain against the MVA charts, which keep
-// about 1000' above it. A point is checked only if the polygon it is in also
-// holds every point within reach of the terrain filter, so that the terrain
-// the filter takes in is all under that polygon's MVA. The stored terrain is
+// about 1000' above it. A point fails only if the polygon it is in also holds
+// every point within reach of the terrain filter, so that the terrain the
+// filter takes in is all under that polygon's MVA. The stored terrain is
 // rounded up and may be another 100' higher so that it compresses better,
 // and a chart may leave a little less than 1000', so the terrain may be up to
 // 200' closer to the MVA than that.
@@ -158,7 +158,10 @@ func TestTerrainUnderMVAs(t *testing.T) {
 	// A cell holds the terrain within 0.5 nm of its edges; from a point in
 	// it that may be up to about 1.1 nm away.
 	const reach = 1.1
-	const step = 1. / 60 // about 1 nm
+	step, minChecked := float32(1)/60, 2000000 // about 1 nm
+	if testing.Short() {
+		step, minChecked = float32(8)/60, 30000
+	}
 	around := []math.TrueHeading{0, 45, 90, 135, 180, 225, 270, 315}
 	var checked int
 	for tracon, mvas := range util.SortedMap(DB.MVAs) {
@@ -178,20 +181,24 @@ func TestTerrainUnderMVAs(t *testing.T) {
 					continue
 				}
 				m := entries[i]
+				checked++
+				alt := g.HighestTerrain(p)
+				if alt+800 <= m.MinimumLimit {
+					continue
+				}
 				if slices.ContainsFunc(around, func(hdg math.TrueHeading) bool {
 					return !m.Inside(math.Offset2LL(p, hdg, reach))
 				}) {
 					continue
 				}
-				checked++
-				if alt := g.HighestTerrain(p); alt+800 > m.MinimumLimit && failures < 5 {
+				if failures < 5 {
 					failures++
 					t.Errorf("%s: %v: terrain %d' is within 800' of the MVA %d'", tracon, p, alt, m.MinimumLimit)
 				}
 			}
 		}
 	}
-	if checked < 100000 {
+	if checked < minChecked {
 		t.Errorf("only %d points checked", checked)
 	}
 }

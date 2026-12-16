@@ -22,6 +22,7 @@ var (
 // TestSTTFromJSONFiles runs all JSON test files from the -tests directory.
 // Each file contains a transcript, the full aircraft context, and the expected
 // command output. This allows regression testing with real-world scenarios.
+// Short mode runs a tenth of them.
 func TestSTTFromJSONFiles(t *testing.T) {
 	testsDir := *jsonTestsDir
 
@@ -44,7 +45,10 @@ func TestSTTFromJSONFiles(t *testing.T) {
 
 	provider := NewTranscriber(nil)
 
-	for _, file := range files {
+	for i, file := range files {
+		if testing.Short() && i%10 != 0 {
+			continue
+		}
 		testName := strings.TrimSuffix(filepath.Base(file), ".json")
 		t.Run(testName, func(t *testing.T) {
 			t.Parallel()

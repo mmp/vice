@@ -8,6 +8,7 @@ import (
 	"io"
 	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/mmp/vice/log"
@@ -68,19 +69,25 @@ func (b stalledBackend) getAtmosGrid(facility string, t time.Time, station strin
 }
 
 func TestProviderGivesUpOnStalledPrecipRequest(t *testing.T) {
-	backend := stalledBackend{unblock: make(chan struct{})}
-	defer close(backend.unblock)
 	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
-	provider := newProvider(lg, backend)
+	// The provider's cache runs a goroutine that never exits, which synctest
+	// does not allow.
+	provider := newProvider(lg, nil)
 
-	start := time.Now()
-	if _, _, err := provider.GetPrecip("P31", start); err == nil {
-		t.Errorf("expected an error from the resources fallback")
-	}
-	// The client gives up on the local server after 5s.
-	if d := time.Since(start); d > backendFallbackTimeout+time.Second {
-		t.Errorf("GetPrecip took %s", d)
-	}
+	synctest.Test(t, func(t *testing.T) {
+		backend := stalledBackend{unblock: make(chan struct{})}
+		defer close(backend.unblock)
+		provider.backend = backend
+
+		start := time.Now()
+		if _, _, err := provider.GetPrecip("P31", start); err == nil {
+			t.Errorf("expected an error from the resources fallback")
+		}
+		// The client gives up on the local server after 5s.
+		if d := time.Since(start); d != backendFallbackTimeout {
+			t.Errorf("GetPrecip took %s", d)
+		}
+	})
 }
 
 // testStore is an ObjectStore whose objects hold their own paths.

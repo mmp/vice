@@ -11,6 +11,8 @@ import (
 )
 
 func TestSpelledFixNames(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -249,6 +251,8 @@ func TestExtractFix(t *testing.T) {
 }
 
 func TestFixNames(t *testing.T) {
+	t.Parallel()
+
 	for _, tt := range []struct {
 		name     string
 		fixes    map[string]string
@@ -306,6 +310,8 @@ func TestFixNames(t *testing.T) {
 // TestLikelyFix checks the fix that the prior gives for words that tell
 // too little by sound.
 func TestLikelyFix(t *testing.T) {
+	t.Parallel()
+
 	// north returns the point nm nautical miles north of the aircraft.
 	at := math.Point2LL{-80, 35}
 	north := func(nm float32) math.Point2LL { return math.Point2LL{at[0], at[1] + nm/60} }

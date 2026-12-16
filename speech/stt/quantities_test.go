@@ -11,6 +11,8 @@ import (
 )
 
 func TestQuantities(t *testing.T) {
+	t.Parallel()
+
 	jet := Aircraft{Altitude: 10000, State: "arrival", AircraftType: "B738"}
 	for _, tt := range []struct{ words, expected string }{
 		// Flight levels.
@@ -47,6 +49,8 @@ func TestQuantities(t *testing.T) {
 // is given once, and that a different one said in full with its verb
 // replaces the first.
 func TestSecondAltitude(t *testing.T) {
+	t.Parallel()
+
 	departure := Aircraft{Altitude: 5000, State: "departure", AircraftType: "B738"}
 	arrival := Aircraft{Altitude: 8000, State: "arrival", AircraftType: "B738",
 		CandidateApproaches: map[string]string{"ILS Runway 26": "I26"}}
@@ -77,6 +81,8 @@ func TestSecondAltitude(t *testing.T) {
 // TestThousandsAreNotSpeeds checks that a number said before "thousand" or
 // "hundred" is never read as a speed, even where an altitude cannot be read.
 func TestThousandsAreNotSpeeds(t *testing.T) {
+	t.Parallel()
+
 	departure := Aircraft{Altitude: 5000, State: "departure", AircraftType: "B738"}
 	arrival := Aircraft{Altitude: 8000, State: "arrival", AircraftType: "B738"}
 	for _, tt := range []struct {

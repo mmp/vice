@@ -321,7 +321,7 @@ func TestSessionRecordsTraces(t *testing.T) {
 	}
 }
 
-// runSimWithHeadingCommand runs a PHL sim for a few seconds, gives one of its
+// runSimWithHeadingCommand steps a PHL sim a few seconds, gives one of its
 // airborne aircraft a heading from a human controller, destroys the sim, and
 // returns the aircraft's callsign.
 func runSimWithHeadingCommand(t *testing.T, sm *SimManager) av.ADSBCallsign {
@@ -334,10 +334,10 @@ func runSimWithHeadingCommand(t *testing.T, sm *SimManager) av.ADSBCallsign {
 	}
 	ss := sm.sessionsByName[req.NewSimName]
 
-	// Let the aircraft fly a few ticks, then give one a heading.
-	time.Sleep(2500 * time.Millisecond)
+	// Let the aircraft fly a few ticks, give one a heading, and let it fly on.
 	var callsign av.ADSBCallsign
 	ss.withSim(func() {
+		ss.sim.Step(3 * time.Second)
 		for cs, ac := range util.SortedMap(ss.sim.Aircraft) {
 			if ac.IsAirborne() {
 				callsign = cs
@@ -350,9 +350,9 @@ func runSimWithHeadingCommand(t *testing.T, sm *SimManager) av.ADSBCallsign {
 		if res := ss.sim.RunScriptedControlCommands("1N", callsign, "H270"); res.Error != nil {
 			t.Fatalf("%s: %v", callsign, res.Error)
 		}
+		ss.sim.Step(2 * time.Second)
+		ss.sim.Destroy()
 	})
-	time.Sleep(1500 * time.Millisecond)
-	ss.withSim(ss.sim.Destroy)
 	return callsign
 }
 

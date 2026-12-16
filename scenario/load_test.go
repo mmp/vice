@@ -38,6 +38,10 @@ func TestLoadResources(t *testing.T) {
 // an edited file. The overlay's file is named in lowercase to check that it
 // still replaces configurations/ZNY/ABE.json.
 func TestLoadRereadsFacilityConfigs(t *testing.T) {
+	if testing.Short() {
+		t.Skip("loads every scenario three times")
+	}
+
 	db.InitDB()
 	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
 

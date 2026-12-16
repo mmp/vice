@@ -48,6 +48,8 @@ func TestSimilarity(t *testing.T) {
 // TestMisheardPhraseology checks the readings of words of the phraseology
 // that the recognizer wrote as other words.
 func TestMisheardPhraseology(t *testing.T) {
+	t.Parallel()
+
 	approaches := map[string]string{"ILS Runway 22": "I22", "RNAV Runway 22": "R22"}
 	departure := Aircraft{Altitude: 3000, State: "departure"}
 	cruise := Aircraft{Altitude: 30000, State: "overflight"}
@@ -99,6 +101,8 @@ func TestMisheardPhraseology(t *testing.T) {
 // TestPlausibility checks the instructions that are rejected, or asked
 // about, because the aircraft cannot do them.
 func TestPlausibility(t *testing.T) {
+	t.Parallel()
+
 	approaches := map[string]string{"ILS Runway 22L": "I22L"}
 	for _, tt := range []struct {
 		name     string
@@ -185,6 +189,8 @@ func TestPlausibility(t *testing.T) {
 // altitude comes after the altitude's command, which would otherwise cancel
 // it, and that only "through" makes the altitude where the rate ends.
 func TestExpediteAltitude(t *testing.T) {
+	t.Parallel()
+
 	arrival := Aircraft{Altitude: 8000, AssignedAltitude: 4000, State: "arrival"}
 	level := Aircraft{Altitude: 6000, AssignedAltitude: 6000, State: "arrival"}
 	departure := Aircraft{Altitude: 5000, State: "departure"}
@@ -369,6 +375,8 @@ func TestCoalesceAfterFixAltitudes(t *testing.T) {
 
 // Forms that the speech recognizer writes, and instructions around them.
 func TestRecognizerForms(t *testing.T) {
+	t.Parallel()
+
 	arrival := map[string]Aircraft{
 		"Southwest 510": {
 			Callsign:            "SWA510",
@@ -454,6 +462,8 @@ func TestRecognizerForms(t *testing.T) {
 }
 
 func TestSTTErrorRecovery(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -578,6 +588,8 @@ func TestEdgeCases(t *testing.T) {
 }
 
 func TestParseCommandsBasic(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name     string
 		tokens   []Token

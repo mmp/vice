@@ -11,6 +11,8 @@ import (
 // TestDecodeCommandsForCallsign tests decoding commands when callsign is already known.
 // This is used when controller repeats a command without callsign after an AGAIN response.
 func TestDecodeCommandsForCallsign(t *testing.T) {
+	t.Parallel()
+
 	// Helper to create aircraft map with both telephony and ICAO callsign keys
 	// (matching what BuildAircraftContext does)
 	makeAircraftMap := func(telephony string, ac Aircraft) map[string]Aircraft {
@@ -97,6 +99,8 @@ func TestDecodeCommandsForCallsign(t *testing.T) {
 }
 
 func TestDecodeWithRetry(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"JetBlue 40 95": {Callsign: "JBU4095", State: "arrival", Altitude: 9000},
 	}

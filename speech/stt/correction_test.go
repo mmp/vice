@@ -13,6 +13,8 @@ import (
 )
 
 func TestCorrectionTranscripts(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"United 123": {Callsign: "UAL123", State: "arrival", Altitude: 6000, LastAddressed: true},
 		"Delta 456":  {Callsign: "DAL456", State: "arrival", Altitude: 6000},
@@ -66,6 +68,8 @@ func TestCorrectionTranscripts(t *testing.T) {
 }
 
 func TestUnaddressedCorrectionUsesAircraftContext(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"Southwest 2949": {
 			Callsign: "SWA2949", State: "arrival", LastAddressed: true,

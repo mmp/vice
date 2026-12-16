@@ -55,6 +55,8 @@ func TestTraces(t *testing.T) {
 
 	for _, path := range paths {
 		t.Run(strings.TrimSuffix(filepath.Base(path), navtrace.Ext), func(t *testing.T) {
+			t.Parallel()
+
 			tr, err := navtrace.Load(path)
 			if err != nil {
 				t.Fatal(err)

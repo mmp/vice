@@ -188,6 +188,10 @@ func ksnaChartedVisual(t *testing.T) ExpectedApproach {
 // KSNA's charted visual to 20R. The aircraft starts 300 feet above the
 // visual's profile, and at least 1,800 feet above the field.
 func TestVisualClearanceFromAnywhereLands(t *testing.T) {
+	if testing.Short() {
+		t.Skip("flies hundreds of approaches")
+	}
+
 	for _, tc := range []struct {
 		airport av.ICAOAirportCode
 		runway  av.RunwayID

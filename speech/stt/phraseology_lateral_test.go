@@ -9,6 +9,8 @@ import (
 )
 
 func TestBasicHeadingCommands(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -154,6 +156,8 @@ func TestBasicHeadingCommands(t *testing.T) {
 }
 
 func TestHeadingVsDegreesDisambiguation(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -235,6 +239,8 @@ func TestHeadingVsDegreesDisambiguation(t *testing.T) {
 }
 
 func TestNavigationCommands(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -835,6 +841,8 @@ func TestNavigationCommands(t *testing.T) {
 }
 
 func TestInterceptRadialCommands(t *testing.T) {
+	t.Parallel()
+
 	ac := func() map[string]Aircraft {
 		return map[string]Aircraft{
 			"American 870": {
@@ -949,6 +957,8 @@ func TestInterceptRadialCommands(t *testing.T) {
 // distance culling used to drop far-away exit fixes from the candidate map so
 // that e.g. "direct Susie" fuzzy-matched the nearby SSTIK instead of SUSEY.)
 func TestProceedDirectDistantFixes(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"Frontier flight forty four fifty five": {
 			Callsign: "FFT4455", Altitude: 4000, State: "departure", SID: "SSTIK1",
@@ -990,6 +1000,8 @@ func TestProceedDirectDistantFixes(t *testing.T) {
 // direct to the airport it departed. (2026-11-24/002204.939-3524: "proceed
 // direct thank you" decoded as direct Tampa and replaced AAL478's route.)
 func TestDirectNeverDepartureAirport(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"American four seventy eight": {
 			Callsign: "AAL478", Altitude: 3595, State: "departure", SID: "DORMR3",
@@ -1027,6 +1039,8 @@ func TestDirectNeverDepartureAirport(t *testing.T) {
 // transition to the approach's runway, is a direct only along that
 // approach: the transmission has to name it.
 func TestDirectToApproachFix(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"Delta 409": {
 			Callsign: "DAL409",
@@ -1065,6 +1079,8 @@ func TestDirectToApproachFix(t *testing.T) {
 }
 
 func TestJoinCommands(t *testing.T) {
+	t.Parallel()
+
 	ac := func() map[string]Aircraft {
 		return map[string]Aircraft{
 			"American 870": {
@@ -1159,6 +1175,8 @@ func TestJoinCommands(t *testing.T) {
 // TestHoldInstructions covers holding instructions (7110.65 4-6-1, 4-6-4),
 // including a hold at the clearance limit that names no fix.
 func TestHoldInstructions(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"American 870": {Callsign: "AAL870", State: "arrival", Altitude: 9000,
 			Fixes: map[string]string{"Sweet": "SWEET", "Aston": "ASTON"},
@@ -1190,6 +1208,8 @@ func TestHoldInstructions(t *testing.T) {
 // altitude after a fix in a via clearance or after "maintain ... until"
 // (7110.65 4-5-7), and a frequency change (2-1-17).
 func TestAtFixInstructions(t *testing.T) {
+	t.Parallel()
+
 	fixes := map[string]string{"Geeno": "GEENO", "Baret": "BARET", "Lakeview": "LKV", "Centr": "CENTR"}
 	arrival := map[string]Aircraft{"American 100": {Callsign: "AAL100", State: "arrival", Altitude: 17000, Fixes: fixes, STAR: "EAGUL5"}}
 	departure := map[string]Aircraft{"American 100": {Callsign: "AAL100", State: "departure", Altitude: 4000, Fixes: fixes, SID: "SKORR5"}}

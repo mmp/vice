@@ -19,6 +19,8 @@ func TestMain(m *testing.M) {
 }
 
 func TestBasicAltitudeCommands(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -421,6 +423,8 @@ func TestBasicAltitudeCommands(t *testing.T) {
 }
 
 func TestCrossFixAltitudeSpeedCombined(t *testing.T) {
+	t.Parallel()
+
 	makeAC := func(fixes map[string]string) map[string]Aircraft {
 		return map[string]Aircraft{
 			"United 452": {
@@ -522,6 +526,8 @@ func TestCrossFixAltitudeSpeedCombined(t *testing.T) {
 }
 
 func TestBasicSpeedCommands(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -815,6 +821,8 @@ func TestBasicSpeedCommands(t *testing.T) {
 }
 
 func TestCompoundSpeedCommands(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -939,6 +947,8 @@ func TestCompoundSpeedCommands(t *testing.T) {
 }
 
 func TestMachSpeedCommands(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -1028,6 +1038,8 @@ func TestMachSpeedCommands(t *testing.T) {
 }
 
 func TestCompoundCommands(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -1221,6 +1233,8 @@ func TestCompoundCommands(t *testing.T) {
 }
 
 func TestVFRCommands(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -1402,6 +1416,8 @@ func TestVFRCommands(t *testing.T) {
 // TestAtAltitude checks instructions to start on leaving or reaching an
 // altitude.
 func TestAtAltitude(t *testing.T) {
+	t.Parallel()
+
 	ac := map[string]Aircraft{
 		"American 870": {
 			Callsign: "AAL870",
@@ -1522,6 +1538,8 @@ func TestUntilEstablishedPattern(t *testing.T) {
 // TestPilotsDiscretion covers climbs and descents at the pilot's
 // discretion (AIM 4-4-10c), including one that follows a speed.
 func TestPilotsDiscretion(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{
 		"American 870": {Callsign: "AAL870", State: "arrival", Altitude: 30000},
 	}

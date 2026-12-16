@@ -10,6 +10,8 @@ import (
 )
 
 func TestATISInformation(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -66,6 +68,8 @@ func TestATISInformation(t *testing.T) {
 }
 
 func TestSayAgainCommands(t *testing.T) {
+	t.Parallel()
+
 	// Tests for SAYAGAIN commands - generated when STT recognizes command keywords
 	// but fails to extract the associated value (e.g., garbled heading/altitude)
 	tests := []struct {
@@ -174,6 +178,8 @@ func TestTransponderCommands(t *testing.T) {
 }
 
 func TestHandoffCommands(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -255,6 +261,8 @@ func TestHandoffCommands(t *testing.T) {
 }
 
 func TestDisregardHandling(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -321,6 +329,8 @@ func TestDisregardHandling(t *testing.T) {
 }
 
 func TestNegativeThatWasForFullParse(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		transcript string
@@ -450,6 +460,8 @@ func TestNegativeWithoutCallsign(t *testing.T) {
 // information that asks nothing of them, and headings flown until the pilot
 // can go direct.
 func TestInquiriesAndInformation(t *testing.T) {
+	t.Parallel()
+
 	ac := map[string]Aircraft{
 		"American 870": {
 			Callsign:            "AAL870",
@@ -541,6 +553,8 @@ func TestInquiriesAndInformation(t *testing.T) {
 }
 
 func TestAirportAdvisorySTTPatterns(t *testing.T) {
+	t.Parallel()
+
 	provider := NewTranscriber(nil)
 
 	tests := []struct {
@@ -669,6 +683,8 @@ func TestAirportAdvisorySTTPatterns(t *testing.T) {
 }
 
 func TestReportingPointSTTPatterns(t *testing.T) {
+	t.Parallel()
+
 	provider := NewTranscriber(nil)
 
 	expecting := map[string]Aircraft{
@@ -819,6 +835,8 @@ func TestReportingPointSTTPatterns(t *testing.T) {
 }
 
 func TestCautionWakeTurbulenceSTTPatterns(t *testing.T) {
+	t.Parallel()
+
 	provider := NewTranscriber(nil)
 
 	tests := []struct {
@@ -868,6 +886,8 @@ func TestCautionWakeTurbulenceSTTPatterns(t *testing.T) {
 // TestAlertImmediately covers alerts that tell the pilot to act immediately
 // (7110.65 2-1-6, 5-9-7), whose instructions are marked so.
 func TestAlertImmediately(t *testing.T) {
+	t.Parallel()
+
 	aircraft := map[string]Aircraft{"American 100": {Callsign: "AAL100", State: "arrival", Altitude: 6000}}
 	tests := []struct{ transcript, expected string }{
 		{"traffic alert American 100 turn right immediately heading two seven zero climb and maintain eight thousand",
@@ -887,6 +907,8 @@ func TestAlertImmediately(t *testing.T) {
 
 // Test position identification detection
 func TestPositionIdentification(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name             string
 		transcript       string
@@ -1012,6 +1034,8 @@ func TestPositionIdentification(t *testing.T) {
 }
 
 func TestUncontrolledAirportCommands(t *testing.T) {
+	t.Parallel()
+
 	departure := map[string]Aircraft{
 		"November one two three alpha bravo": {Callsign: "N123AB", State: "departure", Altitude: 120,
 			Fixes: map[string]string{"Madison": "MAD"}},
