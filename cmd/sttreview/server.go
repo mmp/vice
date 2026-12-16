@@ -7,6 +7,7 @@ package main
 import (
 	_ "embed"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"maps"
 	"net/http"
@@ -27,6 +28,7 @@ var page []byte
 
 // server serves the review page and records the reviewer's answers.
 type server struct {
+	reportsDir    string // where the labeled and flagged transmissions go
 	labelsDir     string
 	flaggedDir    string
 	dismissedPath string
@@ -56,10 +58,10 @@ type removal struct {
 	index int
 }
 
-func newServer(items []*item, labelsDir, flaggedDir, dismissedPath string, dismissed map[string]string,
+func newServer(items []*item, reportsDir, labelsDir, flaggedDir, dismissedPath string, dismissed map[string]string,
 	ignoredPath string, ignored map[string]string) *server {
-	return &server{items: items, labelsDir: labelsDir, flaggedDir: flaggedDir, dismissedPath: dismissedPath,
-		dismissed: dismissed, ignoredPath: ignoredPath, ignored: ignored}
+	return &server{items: items, reportsDir: reportsDir, labelsDir: labelsDir, flaggedDir: flaggedDir,
+		dismissedPath: dismissedPath, dismissed: dismissed, ignoredPath: ignoredPath, ignored: ignored}
 }
 
 func (s *server) handler() http.Handler {
@@ -279,8 +281,8 @@ func (s *server) serveAudio(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "no such transmission", http.StatusNotFound)
 		return
 	}
-	w.Header().Set("Content-Type", "audio/wav")
-	http.ServeFile(w, r, it.report.WAVPath)
+	w.Header().Set("Content-Type", "audio/"+strings.TrimPrefix(filepath.Ext(it.report.AudioPath), "."))
+	http.ServeFile(w, r, it.report.AudioPath)
 }
 
 // answer is the reviewer's verdict on a transmission.
@@ -317,7 +319,11 @@ func (s *server) save(w http.ResponseWriter, r *http.Request) {
 	}
 
 	result := saved{Passes: l.matches(it.shipped.Decoded, it.shipped.Transcript, it.aircraft)}
-	var err error
+	err := keepReport(s.reportsDir, it.report)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
 	if result.Path, err = writeReportFile(s.labelsDir, l.Report, l); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -340,6 +346,10 @@ func (s *server) flag(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.TrimSpace(a.Note) == "" {
 		http.Error(w, "say in the note what to investigate", http.StatusBadRequest)
+		return
+	}
+	if err := keepReport(s.reportsDir, it.report); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 	path, err := writeReportFile(s.flaggedDir, it.report.ID, investigation{Report: it.report.ID, Note: strings.TrimSpace(a.Note)})
@@ -409,8 +419,8 @@ func (s *server) ignore(w http.ResponseWriter, r *http.Request) {
 }
 
 // undo takes back the most recent save, flag, dismissal, or ignore: it
-// removes the label, the flag, the dismissal, or the ignored reporter and
-// puts the transmissions back in the list.
+// removes the label or the flag with the copy of the report, the dismissal,
+// or the ignored reporter, and puts the transmissions back in the list.
 func (s *server) undo(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -422,7 +432,7 @@ func (s *server) undo(w http.ResponseWriter, r *http.Request) {
 	var err error
 	switch {
 	case d.path != "":
-		err = os.Remove(d.path)
+		err = errors.Join(os.Remove(d.path), removeKeptReport(s.reportsDir, d.item.report.ID))
 	case d.reporter != "":
 		delete(s.ignored, d.reporter)
 		err = writeIDTimes(s.ignoredPath, s.ignored)

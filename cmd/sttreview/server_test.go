@@ -6,6 +6,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/binary"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -14,6 +15,9 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/platform/audio"
+	"github.com/mmp/vice/speech/stt"
 	"github.com/mmp/vice/util"
 )
 
@@ -31,8 +35,10 @@ func TestSave(t *testing.T) {
 	dir := t.TempDir()
 	labelsDir := filepath.Join(dir, "labels")
 	dismissedPath := filepath.Join(dir, "dismissed.json")
-	s := newServer([]*item{it, other}, labelsDir, filepath.Join(dir, "flagged"), dismissedPath, make(map[string]string),
-		filepath.Join(dir, "ignored.json"), make(map[string]string))
+	reportsDir := filepath.Join(dir, "reports")
+	samples := addAudio(t, r)
+	s := newServer([]*item{it, other}, reportsDir, labelsDir, filepath.Join(dir, "flagged"), dismissedPath,
+		make(map[string]string), filepath.Join(dir, "ignored.json"), make(map[string]string))
 	h := s.handler()
 	post := func(url string, a answer) *httptest.ResponseRecorder {
 		b, _ := json.Marshal(a)
@@ -61,6 +67,20 @@ func TestSave(t *testing.T) {
 		t.Errorf("saved %+v", labels)
 	}
 
+	// The report goes with the label, with its audio and with the names
+	// that its context had.
+	reports, err := loadReports(reportsDir, nil)
+	if err != nil || len(reports) != 1 {
+		t.Fatalf("%d reports went with the label: %v", len(reports), err)
+	}
+	if k := reports[0]; k.ID != r.ID || k.Transcript != r.Transcript ||
+		!slices.Equal(util.SortedMapKeys(k.STTAircraft), util.SortedMapKeys(r.recorded)) {
+		t.Errorf("the label's report is %+v", k)
+	}
+	if got, err := readSamples(reports[0].AudioPath); err != nil || !slices.Equal(got, samples) {
+		t.Errorf("the label's audio has %d samples, want the report's %d: %v", len(got), len(samples), err)
+	}
+
 	if w := post("/api/dismiss", answer{ID: other.report.ID}); w.Code != http.StatusOK {
 		t.Fatalf("dismiss: %d %s", w.Code, w.Body)
 	}
@@ -85,6 +105,9 @@ func TestSave(t *testing.T) {
 	if _, err := os.Stat(res.Path); !os.IsNotExist(err) {
 		t.Errorf("undo left the label %s", res.Path)
 	}
+	if reports, err := loadReports(reportsDir, nil); err != nil || len(reports) != 0 {
+		t.Errorf("undo left %d reports: %v", len(reports), err)
+	}
 	if b, err := os.ReadFile(dismissedPath); err != nil || bytes.Contains(b, []byte(other.report.ID)) {
 		t.Errorf("undo left the dismissal: %s, %v", b, err)
 	}
@@ -100,7 +123,13 @@ func TestFlag(t *testing.T) {
 	it := decodeItem(newDecoder(nil), r, false, nil, nil)
 	dir := t.TempDir()
 	flaggedDir := filepath.Join(dir, "flagged")
-	s := newServer([]*item{it}, filepath.Join(dir, "labels"), flaggedDir, filepath.Join(dir, "dismissed.json"),
+	reportsDir := filepath.Join(dir, "reports")
+	flac := audio.EncodeFLAC(addAudio(t, r), audio.InputSampleRate)
+	r.AudioPath = filepath.Join(t.TempDir(), "audio.flac")
+	if err := os.WriteFile(r.AudioPath, flac, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	s := newServer([]*item{it}, reportsDir, filepath.Join(dir, "labels"), flaggedDir, filepath.Join(dir, "dismissed.json"),
 		make(map[string]string), filepath.Join(dir, "ignored.json"), make(map[string]string))
 	h := s.handler()
 	post := func(url string, a answer) *httptest.ResponseRecorder {
@@ -110,6 +139,11 @@ func TestFlag(t *testing.T) {
 		return w
 	}
 
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/audio?id="+r.ID, nil))
+	if w.Header().Get("Content-Type") != "audio/flac" || !bytes.Equal(w.Body.Bytes(), flac) {
+		t.Errorf("served %d bytes of %s as the audio", w.Body.Len(), w.Header().Get("Content-Type"))
+	}
 	if w := post("/api/flag", answer{ID: r.ID}); w.Code != http.StatusBadRequest {
 		t.Errorf("flagged with no note: %d", w.Code)
 	}
@@ -119,6 +153,13 @@ func TestFlag(t *testing.T) {
 	flags, err := readReportFiles(flaggedDir, func(f investigation) string { return f.Report })
 	if err != nil || len(flags) != 1 || flags[r.ID].Note == "" || len(s.items) != 0 {
 		t.Fatalf("flags %v, %v; %d left in the list", flags, err, len(s.items))
+	}
+	reports, err := loadReports(reportsDir, nil)
+	if err != nil || len(reports) != 1 {
+		t.Fatalf("%d reports went with the flag: %v", len(reports), err)
+	}
+	if got, err := os.ReadFile(reports[0].AudioPath); err != nil || !bytes.Equal(got, flac) {
+		t.Errorf("the flag's audio is not the report's: %v", err)
 	}
 
 	if w := post("/api/undo", answer{}); w.Code != http.StatusOK || len(s.items) != 1 {
@@ -147,7 +188,7 @@ func TestIgnore(t *testing.T) {
 	add("d/5", "s4", "bob")
 	dir := t.TempDir()
 	ignoredPath := filepath.Join(dir, "ignored.json")
-	s := newServer(slices.Clone(items), filepath.Join(dir, "labels"), filepath.Join(dir, "flagged"),
+	s := newServer(slices.Clone(items), filepath.Join(dir, "reports"), filepath.Join(dir, "labels"), filepath.Join(dir, "flagged"),
 		filepath.Join(dir, "dismissed.json"), make(map[string]string), ignoredPath, make(map[string]string))
 	h := s.handler()
 	post := func(url string, a answer) *httptest.ResponseRecorder {
@@ -188,4 +229,24 @@ func TestIgnore(t *testing.T) {
 	if err := readJSON(ignoredPath, &ignored); err != nil || len(ignored) != 0 {
 		t.Errorf("undo left the ignored file %v, %v", ignored, err)
 	}
+}
+
+// addAudio gives the report a WAV file and the context that its archived
+// form has, and returns the samples of the audio.
+func addAudio(t *testing.T, r *report) []int16 {
+	samples := make([]int16, 3000)
+	for i := range samples {
+		samples[i] = int16(20000 * math.Sin(float32(i)/9))
+	}
+	samples[700], samples[701] = 32767, -32768
+	wav := make([]byte, 44)
+	for _, v := range samples {
+		wav = binary.LittleEndian.AppendUint16(wav, uint16(v))
+	}
+	r.AudioPath = filepath.Join(t.TempDir(), "audio.wav")
+	if err := os.WriteFile(r.AudioPath, wav, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	r.recorded = map[string]stt.Aircraft{"the old name": r.STTAircraft["American 123"]}
+	return samples
 }

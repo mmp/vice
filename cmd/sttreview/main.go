@@ -9,7 +9,10 @@
 // reviewing them. The page plays a transmission's audio, shows its
 // transcripts and their decodes, and saves the reviewer's answer as a
 // label: the decoder output that the audio calls for, which applies to any
-// speech recognition model (see label).
+// speech recognition model (see label). It also copies the report and its
+// audio to speech/stt/reports, because the mirror holds only recent reports.
+// The labeled and flagged transmissions come from there, never from the
+// mirror.
 //
 // A transmission is reviewed once it has a label or the reviewer dismisses
 // it. The reviewer can also ignore a reporter, for example one whose
@@ -48,11 +51,13 @@
 //
 // With -score, sttreview instead reports, for vice's transcripts and each
 // model's, how often the current decoder's output is the label's: the
-// accuracy of the whole pipeline from audio to command.
+// accuracy of the whole pipeline from audio to command. -score, -misses and
+// -select use only the labeled transmissions, so they take no mirror.
 //
 // Usage, from the root of the repository:
 //
 //	go run ./cmd/sttreview [flags] mirror-directory
+//	go run ./cmd/sttreview -score, -misses or -select [flags]
 package main
 
 import (
@@ -65,6 +70,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/mmp/vice/aviation/db"
@@ -90,6 +96,7 @@ var (
 	dismissedFlag = flag.String("dismissed", "speech/stt/review/dismissed.json", "`file` of the dismissed transmissions")
 	ignoredFlag   = flag.String("ignored", "speech/stt/review/ignored.json", "`file` of the reporter and session IDs whose transmissions are not reviewed")
 	labelsFlag    = flag.String("labels", "speech/stt/labels", "`directory` of the reviewers' labels")
+	reportsFlag   = flag.String("reports", "speech/stt/reports", "`directory` of the labeled and flagged transmissions, with their audio")
 	flaggedFlag   = flag.String("flagged", "speech/stt/flagged", "`directory` of the transmissions flagged for investigation")
 )
 
@@ -100,40 +107,142 @@ const shippedModel = "resources/models/ggml-rasr-parakeet-v1-q8_0.bin"
 
 func main() {
 	flag.Parse()
-	if flag.NArg() != 1 {
-		fmt.Fprintln(os.Stderr, "usage: sttreview [flags] mirror-directory")
+	labelsOnly := *score || *missesFlag != "" || *selectFlag
+	if labelsOnly && flag.NArg() != 0 || !labelsOnly && flag.NArg() != 1 {
+		fmt.Fprintln(os.Stderr, "usage: sttreview [flags] mirror-directory\n"+
+			"       sttreview -score, -misses or -select [flags]")
 		os.Exit(2)
 	}
-	if err := run(flag.Arg(0)); err != nil {
+
+	var err error
+	switch {
+	case labelsOnly:
+		err = useLabels()
+	case *fixPrior:
+		err = fitFixPrior([]string{filepath.Join(flag.Arg(0), "navtraces"), "nav/testtraces"},
+			"speech/stt/fixprior_weights.go")
+	default:
+		err = serveReview(flag.Arg(0))
+	}
+	if err != nil {
 		fmt.Fprintf(os.Stderr, "sttreview: %v\n", err)
 		os.Exit(1)
 	}
 }
 
-func run(mirror string) error {
-	if *fixPrior {
-		return fitFixPrior([]string{filepath.Join(mirror, "navtraces"), "nav/testtraces"}, "speech/stt/fixprior_weights.go")
+// keptReports is the labeled and flagged transmissions with their labels and
+// flags, by report ID.
+type keptReports struct {
+	reports []*report
+	labels  map[string]label
+	flags   map[string]investigation
+}
+
+// loadKept loads the labeled and flagged transmissions.
+func loadKept() (keptReports, error) {
+	var k keptReports
+	var err error
+	if k.labels, err = readReportFiles(*labelsFlag, func(l label) string { return l.Report }); err != nil {
+		return k, err
+	}
+	if k.flags, err = readReportFiles(*flaggedFlag, func(f investigation) string { return f.Report }); err != nil {
+		return k, err
+	}
+	if k.reports, err = loadReports(*reportsFlag, nil); err != nil {
+		return k, err
 	}
 
-	reports, err := loadReports(filepath.Join(mirror, "stt"))
+	ids := make(map[string]bool)
+	for _, r := range k.reports {
+		ids[r.ID] = true
+	}
+	for id := range k.labels {
+		if !ids[id] {
+			return k, fmt.Errorf("%s has no report with audio for the label %s", *reportsFlag, id)
+		}
+	}
+	return k, nil
+}
+
+// modelPaths returns the files of the models to run: the shipped model and
+// those that -models names.
+func modelPaths() []string {
+	paths := []string{shippedModel}
+	if *modelsFlag != "" {
+		paths = append(paths, strings.Split(*modelsFlag, ",")...)
+	}
+	return paths
+}
+
+// useLabels does what -score, -misses, and -select ask for. They use only
+// the labeled transmissions.
+func useLabels() error {
+	k, err := loadKept()
 	if err != nil {
 		return err
 	}
-	traced, err := fillTraceContexts(reports, filepath.Join(mirror, "navtraces"))
+	cache, err := loadTranscriptCache(*cacheFlag)
 	if err != nil {
 		return err
 	}
+	db.InitDB()
+	updateSpokenNames(k.reports)
+	stt.DisableStdoutTrace()
+	parakeet.SetLogCallback(nil)
+
+	if *selectFlag {
+		return selectTests(k.reports, k.labels, cache, *testsFlag)
+	}
+
+	labeled := util.FilterSlice(k.reports, func(r *report) bool {
+		_, ok := k.labels[r.ID]
+		return ok
+	})
+	models := util.MapSlice(modelPaths(), modelName)
+	if !*noTranscribe {
+		if err := transcribeMissing(cache, decodeAll(labeled, nil, cache, models, nil), modelPaths(), false, nil); err != nil {
+			return err
+		}
+	}
+	if *missesFlag != "" {
+		return writeMisses(labeled, k.labels, cache, *missesFlag)
+	}
+	printScores(labeled, k.labels, models, cache)
+	return nil
+}
+
+// serveReview ranks the transmissions of the mirror that are not reviewed
+// and serves the review page.
+func serveReview(mirror string) error {
+	k, err := loadKept()
+	if err != nil {
+		return err
+	}
+	reviewed := make(map[string]bool)
+	for _, r := range k.reports {
+		reviewed[r.ID] = true
+	}
+	fresh, err := loadReports(filepath.Join(mirror, "stt"), reviewed)
+	if err != nil {
+		return err
+	}
+	if len(fresh) == 0 {
+		return fmt.Errorf("%s: no transmissions with audio that are not labeled or flagged", mirror)
+	}
+	traced, err := fillTraceContexts(fresh, filepath.Join(mirror, "navtraces"))
+	if err != nil {
+		return err
+	}
+	fmt.Printf("The nav traces give the position and route of aircraft in %d of %d transmissions of the mirror\n",
+		traced, len(fresh))
+
+	reports := slices.Concat(k.reports, fresh)
 	if unknown := fillBuildTimes(reports); len(unknown) > 0 {
 		fmt.Printf("git does not know the revisions %s, so their transmissions rank as the oldest (git fetch can add them)\n",
 			strings.Join(unknown, ", "))
 	}
-	fmt.Printf("The nav traces give the position and route of aircraft in %d of %d transmissions\n", traced, len(reports))
-	// A report holds the spoken names of its time. The decoder is judged
-	// with the names that the pronunciation files give now.
 	db.InitDB()
-	for _, r := range reports {
-		r.STTAircraft = stt.UpdateSpokenNames(r.STTAircraft)
-	}
+	updateSpokenNames(reports)
 	cache, err := loadTranscriptCache(*cacheFlag)
 	if err != nil {
 		return err
@@ -146,58 +255,18 @@ func run(mirror string) error {
 	if err := readJSON(*ignoredFlag, &ignored); err != nil {
 		return err
 	}
-	labels, err := readReportFiles(*labelsFlag, func(l label) string { return l.Report })
-	if err != nil {
-		return err
-	}
-	flags, err := readReportFiles(*flaggedFlag, func(f investigation) string { return f.Report })
-	if err != nil {
-		return err
-	}
-	reviewed := make(map[string]bool)
-	for id := range labels {
-		reviewed[id] = true
-	}
-	for id := range flags {
-		reviewed[id] = true
-	}
 	for id := range dismissed {
 		reviewed[id] = true
 	}
-
-	modelPaths := []string{shippedModel}
-	if *modelsFlag != "" {
-		modelPaths = append(modelPaths, strings.Split(*modelsFlag, ",")...)
-	}
-	models := util.MapSlice(modelPaths, modelName)
+	models := util.MapSlice(modelPaths(), modelName)
 	stt.DisableStdoutTrace()
 	parakeet.SetLogCallback(nil)
-
-	if *selectFlag {
-		return selectTests(reports, labels, cache, *testsFlag)
-	}
-
-	if *score || *missesFlag != "" {
-		labeled := util.FilterSlice(reports, func(r *report) bool {
-			_, ok := labels[r.ID]
-			return ok
-		})
-		if !*noTranscribe {
-			if err := transcribeMissing(cache, decodeAll(labeled, nil, cache, models, nil), modelPaths, false, nil); err != nil {
-				return err
-			}
-		}
-		if *missesFlag != "" {
-			return writeMisses(labeled, labels, cache, *missesFlag)
-		}
-		printScores(labeled, labels, models, cache)
-		return nil
-	}
 
 	queue := util.FilterSlice(reports, func(r *report) bool { return reviewed[r.ID] || ignored[r.reporter()] == "" })
 	unreviewed := util.FilterSlice(queue, func(r *report) bool { return !reviewed[r.ID] })
 	fmt.Printf("%d transmissions: %d labeled, %d flagged, %d dismissed, %d ignored, %d not reviewed\n",
-		len(reports), len(labels), len(flags), len(dismissed), len(reports)-len(queue), len(unreviewed))
+		len(reports), len(k.labels), len(k.flags), len(queue)-len(unreviewed)-len(k.reports), len(reports)-len(queue),
+		len(unreviewed))
 	fingerprint, err := decoderFingerprint()
 	if err != nil {
 		return fmt.Errorf("run sttreview from the root of the repository: %w", err)
@@ -210,15 +279,15 @@ func run(mirror string) error {
 	decoded := decodeAll(queue, reviewed, cache, models, decodes)
 	if !*noTranscribe {
 		toReview := util.FilterSlice(decoded, func(it *item) bool { return !reviewed[it.report.ID] })
-		if err := transcribeMissing(cache, toReview, modelPaths, true, decodes); err != nil {
+		if err := transcribeMissing(cache, toReview, modelPaths(), true, decodes); err != nil {
 			return err
 		}
 	}
-	labelRules := countLabelRules(labels, reports, cache, decodes)
+	labelRules := countLabelRules(k.labels, k.reports, cache, decodes)
 	if err := decodes.save(); err != nil {
 		return err
 	}
-	items := rank(decoded, reviewed, countLabelShapes(labels, reports), labelRules)
+	items := rank(decoded, reviewed, countLabelShapes(k.labels, k.reports), labelRules)
 	flagged := len(util.FilterSlice(items, func(it *item) bool { return it.score > 0 }))
 	samples := len(util.FilterSlice(items, func(it *item) bool { return it.sample }))
 	fmt.Printf("%d to review: %d flagged, %d random\n", len(items), flagged, samples)
@@ -231,7 +300,7 @@ func run(mirror string) error {
 		return fmt.Errorf("%w (another program is serving on %s; -addr picks another address)", err, *addr)
 	}
 	fmt.Printf("Review at http://%s/\n", ln.Addr())
-	s := newServer(items, *labelsFlag, *flaggedFlag, *dismissedFlag, dismissed, *ignoredFlag, ignored)
+	s := newServer(items, *reportsFlag, *labelsFlag, *flaggedFlag, *dismissedFlag, dismissed, *ignoredFlag, ignored)
 	return http.Serve(ln, s.handler())
 }
 

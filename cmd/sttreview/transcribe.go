@@ -155,8 +155,8 @@ func transcribeMissing(cache *transcriptCache, items []*item, modelPaths []strin
 const modelCopies = 4
 
 // transcribeAll runs the model in the file at path on the transmissions and
-// adds the transcripts to the cache. A transmission that the model fails on
-// is not cached, so that the next run tries it again.
+// adds the transcripts to the cache. A transmission whose audio is damaged or
+// that the model fails on is not cached, so that the next run tries it again.
 func transcribeAll(cache *transcriptCache, reports []*report, path string) error {
 	var recs []recognizer
 	defer func() {
@@ -178,22 +178,15 @@ func transcribeAll(cache *transcriptCache, reports []*report, path string) error
 	var mu sync.Mutex // guards cache, done, and firstErr
 	done := 0
 	var firstErr error
-	fail := func(err error) {
-		mu.Lock()
-		defer mu.Unlock()
-		if firstErr == nil {
-			firstErr = err
-		}
-	}
 
 	work := make(chan *report)
 	var wg sync.WaitGroup
 	for _, rec := range recs {
 		wg.Go(func() {
 			for r := range work {
-				samples, err := readSamples(r.WAVPath)
+				samples, err := readSamples(r.AudioPath)
 				if err != nil {
-					fail(err)
+					fmt.Fprintln(os.Stderr, err)
 					continue
 				}
 				mu.Lock()

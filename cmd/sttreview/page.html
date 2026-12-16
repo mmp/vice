@@ -19,7 +19,9 @@ body { margin: 0; background: var(--bg); color: var(--fg); display: flex; height
 #list { width: 34%; min-width: 260px; overflow-y: auto; border-right: 1px solid var(--line); }
 #list header { position: sticky; top: 0; background: var(--bg); padding: 8px 12px; border-bottom: 1px solid var(--line);
                color: var(--muted); }
-.row { padding: 6px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+#rows { position: relative; }
+.row { position: absolute; left: 0; right: 0; height: 51px; overflow: hidden; padding: 6px 12px;
+       border-bottom: 1px solid var(--line); cursor: pointer; }
 .row.sel { background: var(--sel); }
 .row .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row .m { color: var(--muted); font-size: 12px; }
@@ -61,19 +63,40 @@ async function load() {
   if (items.length) select(Math.min(sel, items.length - 1)); else document.getElementById('detail').textContent = 'Nothing left to review.';
 }
 
+const rowHeight = 51; // of .row
+
+// renderList makes the rows that are in view and a few around them. A list
+// can have tens of thousands of transmissions, and a browser takes a second
+// or more to make that many rows.
 function renderList() {
   document.getElementById('count').textContent = items.length + ' to review';
+  const list = document.getElementById('list');
   const rows = document.getElementById('rows');
+  rows.style.height = items.length * rowHeight + 'px';
   rows.innerHTML = '';
-  items.forEach((it, i) => {
+  const extra = 10;
+  const first = Math.max(0, Math.floor(list.scrollTop / rowHeight) - extra);
+  const last = Math.min(items.length, Math.ceil((list.scrollTop + list.clientHeight) / rowHeight) + extra);
+  for (let i = first; i < last; i++) {
+    const it = items[i];
     const d = document.createElement('div');
     d.className = 'row' + (i === sel ? ' sel' : '');
+    d.style.top = i * rowHeight + 'px';
     d.innerHTML = '<div class="t"></div><div class="m mono"></div>';
     d.querySelector('.t').textContent = it.transcript;
     d.querySelector('.m').textContent = buildAge(it.built) + ' · ' + (it.sample ? 'random sample' : 'score ' + it.score) + ' · ' + (it.decoded || 'silence');
     d.onclick = () => select(i);
     rows.appendChild(d);
-  });
+  }
+}
+
+// scrollToRow scrolls the list as little as it takes to show the row below
+// the header, which stays at the top.
+function scrollToRow(i) {
+  const list = document.getElementById('list');
+  const header = document.getElementById('count').offsetHeight;
+  const top = i * rowHeight;
+  list.scrollTop = Math.min(top, Math.max(list.scrollTop, header + top + rowHeight - list.clientHeight));
 }
 
 // buildAge says how many days ago the commit of a report's build was made.
@@ -91,8 +114,8 @@ function pick(s) { return '<span class="pick" title="Click to use as the answer"
 
 async function select(i) {
   sel = i;
-  document.querySelectorAll('.row').forEach((r, j) => r.classList.toggle('sel', j === i));
-  document.querySelectorAll('.row')[i]?.scrollIntoView({block: 'nearest'});
+  scrollToRow(i);
+  renderList();
   const id = items[i].id;
   cur = await (await fetch('/api/item?id=' + encodeURIComponent(id))).json();
   const reporter = cur.reporterID ? 'reporter ' + cur.reporterID : cur.sessionID ? 'session ' + cur.sessionID : 'no reporter';
@@ -238,6 +261,7 @@ async function undo() {
 }
 
 
+document.getElementById('list').addEventListener('scroll', renderList);
 document.getElementById('detail').addEventListener('click', e => {
   const p = e.target.closest('.pick');
   if (!p) return;
