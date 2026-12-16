@@ -5,6 +5,7 @@
 package main
 
 import (
+	"cmp"
 	_ "embed"
 	"fmt"
 	gomath "math"
@@ -16,6 +17,7 @@ import (
 	"github.com/mmp/vice/client"
 	"github.com/mmp/vice/gui"
 	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/platform"
 	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/scope"
@@ -40,6 +42,9 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 		return
 	}
 
+	if ui.openSTTSettings {
+		imgui.SetNextWindowFocus()
+	}
 	applyPinWindowClass("Settings", config, p)
 	imgui.BeginV("Settings", &ui.showSettings, imgui.WindowFlagsAlwaysAutoResize)
 	drawPinButton("Settings", config.UnpinnedWindows, p)
@@ -118,6 +123,10 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 		}
 	}
 
+	if ui.openSTTSettings && client.IsSTTAvailable() {
+		imgui.SetNextItemOpen(true)
+	}
+	ui.openSTTSettings = false
 	if client.IsSTTAvailable() && imgui.CollapsingHeaderBoolPtr("Speech to Text", nil) {
 		// Push-to-talk key
 		if config.UserPTTKey == imgui.KeyNone {
@@ -159,25 +168,17 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 		// Microphone selection
 		imgui.Text("Microphone:")
 		imgui.SameLine()
-		micName := config.SelectedMicrophone
-		cleanMic := func(r rune) rune {
-			if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == ' ' {
-				return r
-			}
-			return -1
-		}
-		if micName == "" {
-			micName = "Default"
-		}
-		micName = strings.Map(cleanMic, micName)
+		micName := cmp.Or(displayMicName(config.SelectedMicrophone), "Default")
 		if imgui.BeginComboV("##microphone", micName, 0) {
 			if imgui.SelectableBoolV("Default", config.SelectedMicrophone == "", 0, imgui.Vec2{}) {
 				config.SelectedMicrophone = ""
+				ui.testPTTResult = ""
 			}
 			for i, mic := range uiAudioInputDevices(p) {
-				micFormatted := fmt.Sprintf("%s##mic%d", strings.Map(cleanMic, mic), i)
+				micFormatted := fmt.Sprintf("%s##mic%d", displayMicName(mic), i)
 				if imgui.SelectableBoolV(micFormatted, mic == config.SelectedMicrophone, 0, imgui.Vec2{}) {
 					config.SelectedMicrophone = mic
+					ui.testPTTResult = ""
 				}
 			}
 			imgui.EndCombo()
@@ -195,6 +196,7 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 		// Handle Test PTT press (click starts, mouse-up ends)
 		if imgui.IsItemClicked() && !ui.testPTTActive && !ui.pttRecording {
 			ui.testPTTActive = true
+			ui.testPTTResult = ""
 			ui.testPTTLevelMu.Lock()
 			ui.testPTTLevels = [6]float32{}
 			ui.testPTTLevelIdx = 0
@@ -234,7 +236,11 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 			p.SetAudioStreamCallback(nil)
 
 			if p.IsAudioRecording() {
-				p.StopAudioRecording()
+				if samples, err := p.StopAudioRecording(); err != nil {
+					lg.Warnf("Test PTT: %v", err)
+				} else {
+					ui.testPTTResult = describeMicTest(samples)
+				}
 			}
 		}
 
@@ -244,6 +250,9 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 			uiDrawAudioMeter()
 			imgui.SameLine()
 			imgui.TextColored(imgui.Vec4{1, 0, 0, 1}, "Recording...")
+			imgui.Text("Speech usually peaks in the lighter part of the meter.")
+		} else if ui.testPTTResult != "" {
+			imgui.TextUnformatted(ui.testPTTResult)
 		}
 
 		if client.IsSTTModelLoading() {
@@ -287,6 +296,32 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 	imgui.End()
 }
 
+// displayMicName returns the name of a microphone without the characters
+// that the UI font may lack.
+func displayMicName(name string) string {
+	return strings.Map(func(r rune) rune {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == ' ' {
+			return r
+		}
+		return -1
+	}, name)
+}
+
+// describeMicTest returns the result of a microphone test for the user.
+func describeMicTest(samples []int16) string {
+	if len(samples) < audio.InputSampleRate {
+		return "Hold the button and speak for at least a second to test the microphone."
+	}
+	switch audio.MeasureReception(samples) {
+	case audio.ReceivedNothing:
+		return "No signal: make sure that the microphone is connected and not muted."
+	case audio.ReceivedBackground:
+		return "Only background noise: raise the microphone's input level in the system's sound settings."
+	default:
+		return "Good: the microphone picks up your voice."
+	}
+}
+
 // uiDrawAudioMeter draws a horizontal audio level meter using the current
 // test PTT level data. During recording, levels come from the live stream
 // callback. During playback, levels are read from pre-computed data
@@ -324,6 +359,12 @@ func uiDrawAudioMeter() {
 	drawList.AddRectFilled(cursor, pMax,
 		imgui.ColorU32Vec4(imgui.Vec4{0.15, 0.15, 0.15, 1}))
 
+	// The range that speech usually peaks in
+	drawList.AddRectFilled(
+		imgui.Vec2{X: cursor.X + meterWidth*dbToNormalized(-45), Y: cursor.Y},
+		imgui.Vec2{X: cursor.X + meterWidth*dbToNormalized(-15), Y: pMax.Y},
+		imgui.ColorU32Vec4(imgui.Vec4{0.35, 0.35, 0.35, 1}))
+
 	// Current level bar (green)
 	if currentNorm > 0 {
 		drawList.AddRectFilled(cursor,
@@ -347,21 +388,19 @@ func uiDrawAudioMeter() {
 	imgui.Dummy(imgui.Vec2{X: meterWidth, Y: meterHeight})
 }
 
-// rmsToNormalized converts an RMS amplitude (0-1 range) to a normalized
-// 0-1 value using a dB scale, mapping -60dB..0dB to 0..1.
+// rmsToNormalized converts an RMS amplitude (0-1 range) to its position on
+// the audio meter.
 func rmsToNormalized(rms float32) float32 {
 	if rms < 1e-6 {
 		return 0
 	}
-	db := 20 * gomath.Log10(float64(rms))
-	normalized := float32((db + 60) / 60)
-	if normalized < 0 {
-		return 0
-	}
-	if normalized > 1 {
-		return 1
-	}
-	return normalized
+	return dbToNormalized(20 * float32(gomath.Log10(float64(rms))))
+}
+
+// dbToNormalized maps the range of levels that the audio meter shows,
+// -80dB..0dB, to 0..1.
+func dbToNormalized(db float32) float32 {
+	return math.Clamp((db+80)/80, 0, 1)
 }
 
 // resample16kTo44k resamples int16 PCM audio from 16kHz to 44.1kHz using

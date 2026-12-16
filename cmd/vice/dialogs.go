@@ -16,6 +16,7 @@ import (
 	"github.com/mmp/vice/gui"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/platform"
+	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/renderer"
 	"github.com/mmp/vice/util"
 
@@ -498,6 +499,47 @@ func (m *MessageModalClient) Draw() int {
 		WrapAll:     true,
 	}.Wrap(m.message)
 	imgui.Text("\n\n" + text + "\n\n")
+	return -1
+}
+
+// MicrophoneWarningModalClient tells the user that their microphone does not
+// pick up their voice.
+type MicrophoneWarningModalClient struct {
+	microphone string // "" for the system's default
+	reception  audio.Reception
+}
+
+func (m *MicrophoneWarningModalClient) Title() string { return "Microphone Problem" }
+func (m *MicrophoneWarningModalClient) Opening()      {}
+
+func (m *MicrophoneWarningModalClient) Buttons() []gui.DialogButton {
+	return []gui.DialogButton{
+		{Text: "Ok", Action: func() bool { return true }},
+		{Text: "Microphone Settings", Action: func() bool {
+			ui.showSettings = true
+			ui.openSTTSettings = true
+			return true
+		}},
+	}
+}
+
+func (m *MicrophoneWarningModalClient) Draw() int {
+	mic := "the system's default microphone"
+	if m.microphone != "" {
+		mic = `the microphone "` + displayMicName(m.microphone) + `"`
+	}
+	msg := "vice hears only background noise from " + mic + " while you hold the push-to-talk key. " +
+		"Make sure that it is the microphone that you speak into and that its input level " +
+		"in your system's sound settings is not too low."
+	if m.reception == audio.ReceivedNothing {
+		msg = "vice receives no sound from " + mic + " while you hold the push-to-talk key. " +
+			"Make sure that it is connected and not muted.\n\n" + micPermissionHint()
+	}
+	text, _ := util.TextWrapConfig{
+		ColumnLimit: 80,
+		WrapAll:     true,
+	}.Wrap(msg)
+	imgui.Text("\n" + text + "\n\n")
 	return -1
 }
 

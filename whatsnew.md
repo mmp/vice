@@ -2,6 +2,7 @@
 - Added support for IFR to uncontrolled airports (release requests, void times, etc.)
 - Bug fix: skip flights with malformed callsigns with historical traffic
 - Added the `RWY` command to assign an arrival's runway (which may set a STAR transition)
+- Added a warning when the microphone is not picking up speech
 - Flight model
   - Fixed bugs with "direct (fix), descend/climb via..."
   - Fixed bug where the wrong route could be chosen with STARs that serve multiple airports

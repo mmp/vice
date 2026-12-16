@@ -16,6 +16,7 @@ import (
 	"github.com/mmp/vice/gui"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/platform"
+	"github.com/mmp/vice/platform/audio"
 	"github.com/mmp/vice/renderer"
 	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
@@ -59,6 +60,7 @@ var (
 		pttPressTime              time.Time // for latency logging
 		pttReleaseTime            time.Time // when the key went up during a recording; zero while it is down
 		audioCaptureWarningLogged bool      // only log audio capture failure once
+		micMonitor                micMonitor
 
 		// Cached microphone list; SDL's docs warn against enumerating
 		// devices every frame, but we re-check periodically so that a
@@ -71,6 +73,9 @@ var (
 		testPTTLevelMu  sync.Mutex
 		testPTTLevels   [6]float32 // ring buffer of ~50ms RMS values
 		testPTTLevelIdx int
+		testPTTResult   string
+
+		openSTTSettings bool // open the speech to text section when the settings window is next drawn
 	}
 
 	//go:embed icons/generic/vice-icon-256.png
@@ -583,16 +588,7 @@ func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, co
 
 			// No audio playing - start recording
 			if err := p.StartAudioRecordingWithDevice(config.SelectedMicrophone); err != nil {
-				var hint string
-				switch runtime.GOOS {
-				case "darwin":
-					hint = "Please check System Settings -> Privacy & Security -> Microphone and ensure vice has permission."
-				case "windows":
-					hint = `Please check Settings -> Privacy & Security -> Microphone and ensure "Let desktop apps access your microphone" is enabled.`
-				default:
-					hint = "Please check your system's audio settings and ensure microphone access is permitted."
-				}
-				ShowErrorDialog(p, lg, "Unable to access microphone: %v\n\n%s", err, hint)
+				ShowErrorDialog(p, lg, "Unable to access microphone: %v\n\n%s", err, micPermissionHint())
 				ui.pttMicFailed = true
 			} else {
 				ui.pttRecording = true
@@ -641,7 +637,15 @@ func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, co
 
 			// Stop SDL audio device
 			if p.IsAudioRecording() {
-				p.StopAudioRecording()
+				if samples, err := p.StopAudioRecording(); err != nil {
+					lg.Warnf("Push-to-talk: %v", err)
+				} else if r, warn := ui.micMonitor.add(config.SelectedMicrophone, samples); warn {
+					lg.Warnf("Microphone %q: no speech in recent transmissions (reception %d)", config.SelectedMicrophone, r)
+					uiShowModalDialog(gui.NewModalDialog(&MicrophoneWarningModalClient{
+						microphone: config.SelectedMicrophone,
+						reception:  r,
+					}, p), false)
+				}
 			}
 
 			// Stop streaming and process final result (synchronous to avoid race
@@ -655,4 +659,62 @@ func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, co
 			lg.Infof("Push-to-talk: Stopped recording, processing streaming result...")
 		}
 	}
+}
+
+// micPermissionHint tells the user where the system controls access to the
+// microphone.
+func micPermissionHint() string {
+	switch runtime.GOOS {
+	case "darwin":
+		return "Please check System Settings -> Privacy & Security -> Microphone and ensure vice has permission."
+	case "windows":
+		return `Please check Settings -> Privacy & Security -> Microphone and ensure "Let desktop apps access your microphone" is enabled.`
+	default:
+		return "Please check your system's audio settings and ensure microphone access is permitted."
+	}
+}
+
+// micMonitor finds microphones that do not pick up the user's voice, from
+// consecutive transmissions without speech.
+type micMonitor struct {
+	microphone string
+	nothing    int // latest transmissions in a row with no sound at all
+	noSpeech   int // latest transmissions in a row with no sound or only background noise
+	warned     bool
+}
+
+// add records a transmission from the microphone. It returns what the
+// microphone picked up and whether to warn the user about it, which it asks
+// for once until the microphone changes or picks up speech.
+func (m *micMonitor) add(microphone string, samples []int16) (audio.Reception, bool) {
+	if microphone != m.microphone {
+		*m = micMonitor{microphone: microphone}
+	}
+
+	r := audio.MeasureReception(samples)
+	// A short press is often an accident, so it says nothing about the
+	// microphone.
+	if len(samples) < audio.InputSampleRate {
+		return r, false
+	}
+
+	switch r {
+	case audio.ReceivedSpeech:
+		*m = micMonitor{microphone: microphone}
+		return r, false
+	case audio.ReceivedNothing:
+		m.nothing++
+		m.noSpeech++
+	case audio.ReceivedBackground:
+		m.nothing = 0
+		m.noSpeech++
+	}
+
+	// Background noise alone is weaker evidence: the user may have held the
+	// key without speaking.
+	if m.warned || m.nothing < 2 && m.noSpeech < 3 {
+		return r, false
+	}
+	m.warned = true
+	return r, true
 }
