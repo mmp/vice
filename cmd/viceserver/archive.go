@@ -30,9 +30,9 @@ const archiveBucket = "vice-archive"
 
 // archive copies the files that the server finishes writing to a GCS bucket
 // and removes each file once the bucket has it. The files are the nav
-// traces, STT reports, and rotated logs in the log directory. Each kind of
-// file has a folder in the bucket, and an object's name is that folder and
-// the file's path below the directory it came from.
+// traces, STT reports, crash reports, and rotated logs in the log directory.
+// Each kind of file has a folder in the bucket, and an object's name is that
+// folder and the file's path below the directory it came from.
 type archive struct {
 	bucket       objectCreator
 	navTraceDir  string // absolute
@@ -45,6 +45,11 @@ type archive struct {
 	pending []string
 	wake    chan struct{}
 }
+
+// crashReportPatterns match the names of the crash reports in the log
+// directory: those that clients sent (see server.SimManager.ReportCrash) and
+// the server's own (see log.Logger.ReportCrash).
+var crashReportPatterns = []string{"client-crash-*.txt", "crash-*.txt"}
 
 const (
 	archiveMinRetry = time.Minute
@@ -81,6 +86,7 @@ func (a *archive) start() {
 	go func() {
 		for range time.Tick(time.Hour) {
 			a.keepRotatedLogs()
+			a.keepCrashReports()
 		}
 	}()
 }
@@ -166,6 +172,9 @@ func (a *archive) copy(path string) error {
 // objectName returns the name of the object for the file at the absolute
 // path, or false if the path is in no directory that the archive copies.
 func (a *archive) objectName(p string) (string, bool) {
+	if filepath.Dir(p) == a.logDir && isCrashReport(filepath.Base(p)) {
+		return "crashes/" + filepath.Base(p), true
+	}
 	for _, d := range []struct{ dir, folder string }{
 		{a.sttReportDir, "stt"},
 		{a.navTraceDir, "navtraces"},
@@ -178,9 +187,9 @@ func (a *archive) objectName(p string) (string, bool) {
 	return "", false
 }
 
-// sweep queues the nav traces, STT reports, and rotated logs that an
-// earlier run left behind, finished or not, and removes the empty
-// directories that it finds below the trace and report directories.
+// sweep queues the nav traces, STT reports, crash reports, and rotated logs
+// that an earlier run left behind, finished or not, and removes the empty
+// directories that it finds below the trace and STT report directories.
 func (a *archive) sweep() {
 	for _, root := range []string{a.navTraceDir, a.sttReportDir} {
 		var subdirs []string
@@ -208,6 +217,7 @@ func (a *archive) sweep() {
 	}
 
 	a.keepRotatedLogs()
+	a.keepCrashReports()
 }
 
 // keepRotatedLogs queues the logs that lumberjack has rotated and finished
@@ -224,4 +234,25 @@ func (a *archive) keepRotatedLogs() {
 			a.Keep(p)
 		}
 	}
+}
+
+// keepCrashReports queues the crash reports in the log directory.
+func (a *archive) keepCrashReports() {
+	for _, pattern := range crashReportPatterns {
+		paths, err := filepath.Glob(filepath.Join(a.logDir, pattern))
+		if err != nil {
+			a.lg.Errorf("Archive: %v", err)
+			continue
+		}
+		for _, p := range paths {
+			a.Keep(p)
+		}
+	}
+}
+
+func isCrashReport(name string) bool {
+	return slices.ContainsFunc(crashReportPatterns, func(pattern string) bool {
+		ok, _ := filepath.Match(pattern, name)
+		return ok
+	})
 }

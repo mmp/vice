@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -126,5 +127,33 @@ func TestSTTReportStoreFinished(t *testing.T) {
 	if len(finished) != 2 || !strings.HasSuffix(finished[0], ".wav") || !strings.HasSuffix(finished[1], ".json") ||
 		strings.TrimSuffix(finished[0], ".wav") != strings.TrimSuffix(finished[1], ".json") {
 		t.Fatalf("finished %v; want the report's WAV and JSON files", finished)
+	}
+}
+
+// Reports that arrive together each get a file.
+func TestSaveCrashReport(t *testing.T) {
+	dir := t.TempDir()
+	want := []string{"Crashed: one", "Crashed: two"}
+	for _, r := range want {
+		if err := saveCrashReport(dir, r); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	paths, err := filepath.Glob(filepath.Join(dir, "client-crash-*.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, p := range paths {
+		b, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got = append(got, string(b))
+	}
+	slices.Sort(got)
+	if !slices.Equal(got, want) {
+		t.Errorf("saved %q, want %q", got, want)
 	}
 }

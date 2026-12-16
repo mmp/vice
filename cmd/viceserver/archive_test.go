@@ -122,8 +122,9 @@ func TestArchiveCopy(t *testing.T) {
 	}
 }
 
-// sweep queues what an earlier run left and removes empty directories, and
-// rotated logs are queued only once lumberjack finishes compressing them.
+// sweep queues what an earlier run left, crash reports among it, and removes
+// empty directories, and rotated logs are queued only once lumberjack
+// finishes compressing them.
 func TestArchiveSweep(t *testing.T) {
 	a, b := makeTestArchive(t)
 	trace := filepath.Join(a.logDir, "navtraces", "session", "D21_AAL1.jsonl.gz")
@@ -132,8 +133,9 @@ func TestArchiveSweep(t *testing.T) {
 	emptyDir := filepath.Join(a.logDir, "navtraces", "empty")
 	rotated := filepath.Join(a.logDir, "slog-2026-11-23T07-09-59.635.gz")
 	compressing := filepath.Join(a.logDir, "slog-2026-11-24T02-00-26.674.gz")
-	for _, p := range []string{trace, upload, report, rotated, compressing, a.logFile,
-		filepath.Join(a.logDir, "client-crash-2026-11-24T04:39:47Z.txt"),
+	clientCrash := filepath.Join(a.logDir, "client-crash-2026-11-24T04-39-47-123.txt")
+	serverCrash := filepath.Join(a.logDir, "crash-2026-11-24T04:39:47Z.txt")
+	for _, p := range []string{trace, upload, report, rotated, compressing, clientCrash, serverCrash, a.logFile,
 		filepath.Join(a.logDir, "slog-2026-11-24T02-00-26.674")} {
 		writeTestFile(t, p, filepath.Base(p))
 	}
@@ -149,6 +151,8 @@ func TestArchiveSweep(t *testing.T) {
 		t.Fatalf("failed %v", failed)
 	}
 	want := []string{
+		"crashes/client-crash-2026-11-24T04-39-47-123.txt",
+		"crashes/crash-2026-11-24T04:39:47Z.txt",
 		"logs/slog-2026-11-23T07-09-59.635.gz",
 		"navtraces/session/D21_AAL1.jsonl.gz",
 		"navtraces/uploads-2026-11-24/D21_AAL2.human.jsonl.gz",
@@ -156,6 +160,9 @@ func TestArchiveSweep(t *testing.T) {
 	}
 	if got := slices.Sorted(maps.Keys(b.objects)); !slices.Equal(got, want) {
 		t.Errorf("bucket has %v, want %v", got, want)
+	}
+	if exists(clientCrash) || exists(serverCrash) {
+		t.Error("copied crash reports were not removed")
 	}
 	if !exists(compressing) || !exists(a.logFile) {
 		t.Error("removed the current log or one still being compressed")
