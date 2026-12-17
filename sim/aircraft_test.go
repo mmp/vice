@@ -289,13 +289,27 @@ func TestCanReportFieldInSight(t *testing.T) {
 			want: true,
 		},
 		{
-			name: "Departure aircraft",
+			name: "Departure not expecting an approach",
 			ac: func() *Aircraft {
 				ac := makeVisualTestAircraft(math.Point2LL{}, 180)
 				ac.TypeOfFlight = av.FlightTypeDeparture
+				ac.Nav.Approach.AssignedId = ""
+				ac.Nav.Approach.Assigned = nil
 				return ac
 			}(),
 			want: false,
+		},
+		{
+			// A departure bound for another of the sim's airports, as from
+			// KSAN to KSEE, that was told to expect an approach there.
+			name: "Departure expecting an approach",
+			ac: func() *Aircraft {
+				ac := makeVisualTestAircraft(math.Point2LL{}, 180)
+				ac.TypeOfFlight = av.FlightTypeDeparture
+				ac.DepartureAirport = "KLGA"
+				return ac
+			}(),
+			want: true,
 		},
 		{
 			name: "Already has field in sight",
