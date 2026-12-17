@@ -7,6 +7,7 @@ package sim
 import (
 	"fmt"
 	"maps"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -255,21 +256,31 @@ func TestSayApproachRequest(t *testing.T) {
 }
 
 // An arrival that hasn't been radar identified asks for its approach in the
-// position report it gives on first contact.
+// position report it gives on first contact. A visual approach to an
+// airport without a tower, KMMK, is to the airport, not a runway.
 func TestPositionCheckInRequestsApproach(t *testing.T) {
 	db.InitDB()
-	s := NewTestSim(testLogger())
-	ac := MakeTestAircraft("N123AB", "18")
-	ac.ArrivalAirport = "KMMK"
-	ac.ApproachRequest = "_VIS18"
-	s.Aircraft[ac.ADSBCallsign] = ac
-	pt, err := s.renderContact(PendingContact{ADSBCallsign: "N123AB", TCP: "125.0",
-		Type: PendingTransmissionPositionCheckIn, RequestsApproach: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(pt.Written, "Visual Approach Runway 18") {
-		t.Errorf("check-in %q; want the approach request", pt.Written)
+	for _, tt := range []struct {
+		airport  av.ICAOAirportCode
+		approach string
+		want     string
+	}{
+		{"KMMK", "_VIS18", `visual( approach)? (at|into) KMMK`},
+		{"KJFK", "_VIS22L", `Visual Approach Runway 22L (at|into) KJFK`},
+	} {
+		s := NewTestSim(testLogger())
+		ac := MakeTestAircraft("N123AB", "18")
+		ac.ArrivalAirport = tt.airport
+		ac.ApproachRequest = tt.approach
+		s.Aircraft[ac.ADSBCallsign] = ac
+		pt, err := s.renderContact(PendingContact{ADSBCallsign: "N123AB", TCP: "125.0",
+			Type: PendingTransmissionPositionCheckIn, RequestsApproach: true})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !regexp.MustCompile(tt.want).MatchString(pt.Written) {
+			t.Errorf("check-in %q; want the request %q", pt.Written, tt.want)
+		}
 	}
 }
 
@@ -309,4 +320,71 @@ func TestApproachRequestOffVisualOnlyRunway(t *testing.T) {
 	if id, _ := s.requestedApproach(ac); id != "I4R" {
 		t.Errorf("asked for %q in instrument conditions; want I4R", id)
 	}
+}
+
+// TestVisualApproachToAirport checks a visual approach for which the
+// controller names no runway. KMMK has no tower, so ATC clears the visual
+// approach to the airport (7110.65 7-4-3c4): a pilot who expects no
+// approach chooses the runway and does not say it. KJFK has a tower, and
+// there the visual approach is to the runway of the expected approach.
+func TestVisualApproachToAirport(t *testing.T) {
+	untowered := func(t *testing.T) (*Sim, *Aircraft) {
+		s, callsign := newCommandTestSim(t)
+		ac := s.Aircraft[callsign]
+		ac.ArrivalAirport = "KMMK"
+		ac.Nav.FlightState.ArrivalAirport = av.Waypoint{Fix: "KMMK"}
+		ac.Nav.Approach = nav.Approach{}
+		s.State.Airports["KMMK"] = &av.Airport{}
+		s.State.ArrivalRunways = []ArrivalRunway{{Airport: "KMMK", Runway: "18"}}
+		return s, ac
+	}
+	// The readback of a visual approach to the airport ends with the
+	// approach, before the callsign: "cleared visual approach, November..."
+	toAirport := regexp.MustCompile(`visual( approach)?,`)
+	readback := func(s *Sim, ac *Aircraft, command string) string {
+		res := s.RunControlCommands(E2ETCW(), ac.ADSBCallsign, command, 0, 0, "", false)
+		if res.Error != nil {
+			t.Fatalf("%s: %v", command, res.Error)
+		}
+		return strings.ToLower(res.ReadbackSpokenText)
+	}
+
+	t.Run("expect", func(t *testing.T) {
+		s, ac := untowered(t)
+		rb := readback(s, ac, "EVA")
+		if ac.Nav.Approach.AssignedId != "_VIS18" || !toAirport.MatchString(rb) {
+			t.Errorf("EVA: expecting %q, read back %q; want the visual to 18 with no runway said", ac.Nav.Approach.AssignedId, rb)
+		}
+	})
+	t.Run("cleared", func(t *testing.T) {
+		s, ac := untowered(t)
+		ac.Sightings.FieldInSight = true
+		rb := readback(s, ac, "CVA")
+		if !ac.Nav.Approach.Cleared || !toAirport.MatchString(rb) {
+			t.Errorf("CVA: cleared %v, read back %q; want cleared with no runway said", ac.Nav.Approach.Cleared, rb)
+		}
+	})
+	t.Run("cleared for a visual expected from the scenario", func(t *testing.T) {
+		s, ac := untowered(t)
+		ac.ExpectApproach("_VIS36", s.State.Airports["KMMK"], false)
+		ac.Sightings.FieldInSight = true
+		rb := readback(s, ac, "CVA")
+		if ac.Nav.Approach.AssignedId != "_VIS36" || !ac.Nav.Approach.Cleared || !toAirport.MatchString(rb) {
+			t.Errorf("CVA: cleared %v for %q, read back %q; want the visual to 36 with no runway said",
+				ac.Nav.Approach.Cleared, ac.Nav.Approach.AssignedId, rb)
+		}
+	})
+	t.Run("towered", func(t *testing.T) {
+		s, callsign := newCommandTestSim(t)
+		ac := s.Aircraft[callsign]
+		rb := readback(s, ac, "EVA")
+		if ac.Nav.Approach.AssignedId != "_VIS22L" || !strings.Contains(rb, "two two left") {
+			t.Errorf("EVA: expecting %q, read back %q; want the visual to 22L with the runway said", ac.Nav.Approach.AssignedId, rb)
+		}
+
+		ac.Nav.Approach = nav.Approach{}
+		if readback(s, ac, "EVA"); ac.Nav.Approach.Assigned != nil {
+			t.Errorf("EVA with no expected approach: expecting %q; want a refusal", ac.Nav.Approach.AssignedId)
+		}
+	})
 }

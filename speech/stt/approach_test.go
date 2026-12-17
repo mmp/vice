@@ -302,6 +302,45 @@ func TestVisualApproachSTTPatterns(t *testing.T) {
 	}
 }
 
+// TestVisualApproachToAirport checks the visual approach with no runway
+// said, which is the form at an airport without an operating tower
+// (7110.65 7-4-2 and 7-4-3c4). A runway said but not understood is not
+// taken for no runway.
+func TestVisualApproachToAirport(t *testing.T) {
+	t.Parallel()
+
+	aircraft := map[string]Aircraft{
+		"November 12345": {
+			Callsign: "N12345",
+			State:    "arrival",
+			Altitude: 6000,
+			Fixes:    map[string]string{"meriden": "KMMK"},
+			CandidateVisualApproaches: map[string]string{
+				"visual approach runway two zero": "20",
+			},
+		},
+	}
+	tests := []struct {
+		transcript, expected string
+	}{
+		{"November 12345 expect visual approach", "N12345 EVA"},
+		{"November 12345 expect the visual approach into meriden", "N12345 EVA"},
+		{"November 12345 turn left heading two four zero vector for visual approach to meriden", "N12345 L240 EVA"},
+		{"November 12345 vectors for the visual approach descend and maintain three thousand", "N12345 EVA D30"},
+		{"November 12345 cleared visual approach to meriden", "N12345 CVA"},
+		{"November 12345 cleared visual approach into the meriden airport", "N12345 CVA"},
+		{"November 12345 cleared visual approach", "N12345 CVA"},
+		{"November 12345 cleared visual approach maintain three thousand", "N12345 CVA A30"},
+		{"November 12345 expect visual approach runway two zero", "N12345 EVA20"},
+	}
+	provider := NewTranscriber(nil)
+	for _, tt := range tests {
+		if result, _ := provider.DecodeTranscript(aircraft, tt.transcript, ""); result != tt.expected {
+			t.Errorf("%q: got %q, want %q", tt.transcript, result, tt.expected)
+		}
+	}
+}
+
 // TestApproachFixInjection tests that when an aircraft is told to expect an approach,
 // the fixes from that approach become available for subsequent commands.
 func TestApproachFixInjection(t *testing.T) {

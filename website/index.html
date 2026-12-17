@@ -1194,6 +1194,18 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>E</code></td>
                   </tr>
                   <tr>
+                    <td><code>EVA</code>[<var>runway</var>]</td>
+                    <td>Tells the aircraft to expect a visual approach to the
+                    runway. If you leave out the runway, the aircraft expects
+                    a visual approach to the runway of the approach that it
+                    expects. At an airport without an operating tower, ATC
+                    gives a visual approach to the airport, not to a runway.
+                    There, a pilot who expects no approach chooses a runway
+                    in use for arrivals, and the pilot does not say the
+                    runway.</td>
+                    <td><code>EVA13L</code>, <code>EVA</code></td>
+                  </tr>
+                  <tr>
                     <td><code>RWY<var>rwy</var></code></td>
                     <td>Tells the aircraft which runway to expect. If its
                     STAR has a transition to the runway, this command also
@@ -1343,7 +1355,9 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>CVA</code>[<var>runway</var>]</td>
                     <td>Clears the aircraft for a visual approach to the
                     specified runway, or to the runway of the approach it
-                    was told to expect if the runway is left out. Requires the pilot to have the
+                    was told to expect if the runway is left out. At an
+                    airport without an operating tower, leave out the runway,
+                    as with <code>EVA</code>. Requires the pilot to have the
                     field in sight (via AP command or spontaneous
                     report) or preceding traffic in sight (via traffic
                     advisory). The aircraft will fly a straight-in

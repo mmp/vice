@@ -29,6 +29,11 @@ type Approach struct {
 	// non-charted visual approach. A direct to one of their fixes follows
 	// that approach to the runway.
 	RunwayApproaches []*av.Approach
+	// ToAirport is set for a non-charted visual approach to an airport
+	// without an operating tower. ATC clears it to the airport, not to a
+	// runway (7110.65 7-4-3c4), so the pilot does not say the runway that
+	// they chose.
+	ToAirport bool
 
 	// The clearance. Abandoned is set when the approach fell through, by an
 	// intercept the aircraft couldn't make or a clearance the controller
@@ -152,6 +157,8 @@ type ExpectedApproach struct {
 	// non-charted visual approach.
 	RunwayApproaches []*av.Approach
 	ATPAVolume       *av.ATPAVolume
+	// ToAirport is set by the caller; see Approach.ToAirport.
+	ToAirport bool
 }
 
 // ResolveApproach finds the approach that approach names at the airport, with
@@ -187,11 +194,14 @@ func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypo
 	}
 
 	ap := ea.Approach
+	toAirport := ea.ToAirport && strings.HasPrefix(id, "_VIS")
 	if id == nav.Approach.AssignedId && nav.Approach.Assigned != nil {
 		nav.Approach.StandbyApproach = true
+		nav.Approach.ToAirport = toAirport
 		return speech.ApproachIntent{
 			Type:         speech.ApproachExpect,
 			ApproachName: ap.FullName,
+			ToAirport:    toAirport,
 			LAHSORunway:  lahsoRunway,
 		}
 	}
@@ -202,6 +212,7 @@ func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypo
 		ATPAVolume:       ea.ATPAVolume,
 		VisualReferences: ea.References,
 		RunwayApproaches: ea.RunwayApproaches,
+		ToAirport:        toAirport,
 	}
 
 	nav.AddRunwayTransition(runwayWaypoints[ap.Runway])
@@ -209,6 +220,7 @@ func (nav *Nav) ExpectApproach(approach string, ea ExpectedApproach, runwayWaypo
 	return speech.ApproachIntent{
 		Type:         speech.ApproachExpect,
 		ApproachName: ap.FullName,
+		ToAirport:    toAirport,
 		LAHSORunway:  lahsoRunway,
 	}
 }

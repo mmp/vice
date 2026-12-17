@@ -40,7 +40,11 @@ func (s *Sim) ExpectApproach(tcw TCW, callsign av.ADSBCallsign, approach string)
 
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			return ac.ExpectApproach(approach, ap)
+			approach, unable := s.nameVisualRunway(ac, approach)
+			if unable != nil {
+				return unable
+			}
+			return ac.ExpectApproach(approach, ap, !s.towerOperating(ac.ArrivalAirport))
 		})
 }
 
@@ -87,13 +91,15 @@ func (s *Sim) ClearedApproach(tcw TCW, callsign av.ADSBCallsign, approach string
 				// Spontaneous "field in sight" / requested-visual / approach-traffic-
 				// in-sight allows bare CVA without a preceding EVA: synthesize the
 				// visual assignment so nav.ClearedApproach has the references it
-				// needs.
-				if ac.Nav.Approach.AssignedId != approach {
+				// needs. The tower may have opened or closed since the pilot was
+				// told to expect the approach.
+				toAirport := !s.towerOperating(ac.ArrivalAirport)
+				if ac.Nav.Approach.AssignedId != approach || ac.Nav.Approach.ToAirport != toAirport {
 					ap := s.State.Airports[ac.ArrivalAirport]
 					if ap == nil {
 						return speech.MakeUnableIntent("unable, we can't accept a visual approach there")
 					}
-					intent := ac.ExpectApproach(approach, ap)
+					intent := ac.ExpectApproach(approach, ap, toAirport)
 					if _, unable := intent.(speech.Refusal); unable {
 						return intent
 					}
@@ -115,7 +121,7 @@ func (s *Sim) ClearedApproach(tcw TCW, callsign av.ADSBCallsign, approach string
 // resolveClearedApproach returns the approach that a clearance is for, as
 // ClearedApproach and AtFixCleared take it, filling in what the controller
 // left out. A visual approach with no runway named (_VIS) is to the runway
-// of the expected approach. A clearance with no approach named, which may
+// that visualRunway gives. A clearance with no approach named, which may
 // name its runway (RWY and the runway), leaves the approach to the pilot
 // (7110.65 4-8-1a). The pilot flies the approach they expect if it is to
 // that runway, and otherwise refuses. A pilot who expects none takes the
@@ -124,13 +130,10 @@ func (s *Sim) ClearedApproach(tcw TCW, callsign av.ADSBCallsign, approach string
 func (s *Sim) resolveClearedApproach(ac *Aircraft, approach, fix string) (string, speech.CommandIntent) {
 	id, _, _ := strings.Cut(approach, "/LAHSO")
 	lahso := approach[len(id):]
-	assigned := ac.Nav.Approach.Assigned
 	if id == "_VIS" {
-		if assigned == nil {
-			return "", speech.MakeUnableIntent("unable. Which runway is the visual approach for?")
-		}
-		return "_VIS" + string(assigned.Runway) + lahso, nil
+		return s.nameVisualRunway(ac, approach)
 	}
+	assigned := ac.Nav.Approach.Assigned
 
 	rwy, runwayNamed := strings.CutPrefix(id, "RWY")
 	runway := av.RunwayID(rwy)
@@ -147,6 +150,37 @@ func (s *Sim) resolveClearedApproach(ac *Aircraft, approach, fix string) (string
 		return lahso, nil
 	}
 	return s.choosePilotsApproach(ac, runway, fix) + lahso, nil
+}
+
+// nameVisualRunway adds the runway that visualRunway gives to a visual
+// approach for which the controller named no runway (_VIS). It returns
+// other approaches as they are.
+func (s *Sim) nameVisualRunway(ac *Aircraft, approach string) (string, speech.CommandIntent) {
+	rest, ok := strings.CutPrefix(approach, "_VIS")
+	if !ok || (rest != "" && !strings.HasPrefix(rest, "/LAHSO")) {
+		return approach, nil
+	}
+	rwy := s.visualRunway(ac)
+	if rwy == "" {
+		return "", speech.MakeUnableIntent("unable. Which runway is the visual approach for?")
+	}
+	return "_VIS" + string(rwy) + rest, nil
+}
+
+// visualRunway returns the runway of a visual approach for which the
+// controller named no runway. It is the runway of the approach that the
+// pilot expects. At an airport without an operating tower, ATC clears a
+// visual approach to the airport only (7110.65 7-4-3c4), and a pilot who
+// expects no approach chooses a runway in use for arrivals. It returns ""
+// if there is none.
+func (s *Sim) visualRunway(ac *Aircraft) av.RunwayID {
+	if appr := ac.Nav.Approach.Assigned; appr != nil {
+		return appr.Runway
+	}
+	if runways := s.State.ActiveArrivalRunways(ac.ArrivalAirport); len(runways) > 0 && !s.towerOperating(ac.ArrivalAirport) {
+		return runways[0]
+	}
+	return ""
 }
 
 // choosePilotsApproach returns the instrument approach that a pilot who
@@ -220,11 +254,10 @@ func (s *Sim) SayApproachRequest(tcw TCW, callsign av.ADSBCallsign) (speech.Comm
 			if !s.landsHere(ac) {
 				return notLandingHere
 			}
-			if ac.ApproachRequest != "" {
-				return speech.ApproachRequestIntent{Approach: s.approachFullName(ac.ArrivalAirport, ac.ApproachRequest)}
+			if ac.ApproachRequest == "" {
+				ac.ApproachRequest, _ = s.requestedApproach(ac)
 			}
-			_, name := s.requestedApproach(ac)
-			return speech.ApproachRequestIntent{Approach: name}
+			return s.approachRequestIntent(ac)
 		})
 }
 
@@ -288,7 +321,7 @@ func (s *Sim) InterceptNamedApproach(tcw TCW, callsign av.ADSBCallsign, approach
 				return unable
 			}
 			if ac.Nav.Approach.Assigned != ea.Approach {
-				if intent := ac.ExpectApproach(approach, ap); ac.Nav.Approach.Assigned != ea.Approach {
+				if intent := ac.ExpectApproach(approach, ap, !s.towerOperating(ac.ArrivalAirport)); ac.Nav.Approach.Assigned != ea.Approach {
 					return intent
 				}
 			}
@@ -361,32 +394,39 @@ func (s *Sim) requestApproachOnContact(ac *Aircraft, tcp TCP, fromPos ControlPos
 // the controller who hears the request need not say to expect it.
 func (s *Sim) expectApproachRequest(ac *Aircraft) {
 	if ap := s.State.Airports[ac.ArrivalAirport]; ap != nil {
-		ac.ExpectApproach(ac.ApproachRequest, ap)
+		ac.ExpectApproach(ac.ApproachRequest, ap, !s.towerOperating(ac.ArrivalAirport))
 	}
 }
 
 // addApproachRequest adds the pilot's request for their approach to what
 // they say on first contact: "request the RNAV 20 into Meriden".
 func (s *Sim) addApproachRequest(rt *speech.RadioTransmission, ac *Aircraft) {
-	name := s.approachFullName(ac.ArrivalAirport, ac.ApproachRequest)
-	if name == "" {
-		return
+	req := s.approachRequestIntent(ac)
+	if req.ToAirport {
+		rt.Add("[request the|looking for the|we'd like the] "+speech.VisualApproachToAirport+" [into|at] {airport}",
+			ac.ArrivalAirport)
+	} else if req.Approach != "" {
+		rt.Add("[request the|looking for the|we'd like the|] {appr} [into|at] {airport}", req.Approach, ac.ArrivalAirport)
 	}
-	rt.Add("[request the|looking for the|we'd like the|] {appr} [into|at] {airport}", name, ac.ArrivalAirport)
 }
 
-// approachFullName returns the full name of the approach that the scenario
-// identifies as id at the airport, or "" if it has none.
-func (s *Sim) approachFullName(icao av.ICAOAirportCode, id string) string {
-	if rwy, ok := strings.CutPrefix(id, "_VIS"); ok {
-		return "Visual Approach Runway " + rwy
-	}
-	if ap := s.State.Airports[icao]; ap != nil {
-		if appr, ok := ap.Approaches[id]; ok {
-			return appr.FullName
+// approachRequestIntent returns the pilot's request for the approach that
+// they ask for (ApproachRequest), which names no approach if the airport
+// has none by its id. A visual approach to an airport without an operating
+// tower is to the airport, not a runway (7110.65 7-4-3c4).
+func (s *Sim) approachRequestIntent(ac *Aircraft) speech.ApproachRequestIntent {
+	if rwy, ok := strings.CutPrefix(ac.ApproachRequest, "_VIS"); ok {
+		return speech.ApproachRequestIntent{
+			Approach:  "Visual Approach Runway " + rwy,
+			ToAirport: !s.towerOperating(ac.ArrivalAirport),
 		}
 	}
-	return ""
+	if ap := s.State.Airports[ac.ArrivalAirport]; ap != nil {
+		if appr, ok := ap.Approaches[ac.ApproachRequest]; ok {
+			return speech.ApproachRequestIntent{Approach: appr.FullName}
+		}
+	}
+	return speech.ApproachRequestIntent{}
 }
 
 // requestedApproach returns the scenario id and the full name of the

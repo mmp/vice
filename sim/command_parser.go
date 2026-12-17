@@ -639,8 +639,8 @@ func assignedAltitude(command string) (int, error) {
 }
 
 // parseApproachClearance parses a command that clears the aircraft for an
-// approach: CVA and a runway for a visual, the runway of the expected
-// approach if it is left out; CSI and the approach, or the expected one,
+// approach: CVA and a runway for a visual, the runway that visualRunway
+// gives if it is left out; CSI and the approach, or the expected one,
 // for a straight-in; or C and the approach, the expected one if it is left
 // out. In place of the approach, RWY and a runway leaves the approach to the
 // pilot. Each may end with /LAHSO and a runway. It returns the approach as
@@ -892,7 +892,7 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			}
 			// Fall through
 		}
-		if id, ok := strings.CutPrefix(command, "EVA"); ok && len(id) > 0 { // Expect visual
+		if id, ok := strings.CutPrefix(command, "EVA"); ok { // Expect visual
 			return s.ExpectApproach(tcw, callsign, "_VIS"+id)
 		} else if fix, ok := strings.CutPrefix(command, "EXPDIR"); ok && len(fix) > 0 {
 			return s.ExpectDirect(tcw, callsign, fix)

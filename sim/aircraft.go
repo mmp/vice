@@ -760,11 +760,15 @@ func (ac *Aircraft) commandsFrom(controller string, human bool) func() {
 	return ac.trace.ClearOrigin
 }
 
-func (ac *Aircraft) ExpectApproach(id string, ap *av.Airport) speech.CommandIntent {
+// ExpectApproach tells the pilot to expect the approach. toAirport says that
+// the airport has no operating tower, so that a visual approach is to the
+// airport (nav.Approach.ToAirport).
+func (ac *Aircraft) ExpectApproach(id string, ap *av.Airport, toAirport bool) speech.CommandIntent {
 	ea, unable := ac.Nav.ResolveApproach(ap, id)
 	if unable != nil {
 		return unable
 	}
+	ea.ToAirport = toAirport
 	previous := ac.Nav.Approach.Assigned
 	intent := ac.Nav.ExpectApproach(id, ea, ac.STARRunwayWaypoints)
 	if ac.Nav.Approach.Assigned != previous {
@@ -796,7 +800,7 @@ func (ac *Aircraft) expectApproachFedByRoute(approach, fix string, ap *av.Airpor
 		return
 	}
 	if ac.Nav.RouteFeedsApproach(ea.Approach, ac.STARRunwayWaypoints[ea.Approach.Runway], fix) {
-		ac.ExpectApproach(approach, ap)
+		ac.ExpectApproach(approach, ap, false)
 	}
 }
 
@@ -929,7 +933,7 @@ func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, activeRun
 	ac.Nav = *nav
 
 	if id := arr.ExpectedApproach(ac.ArrivalAirport); id != "" {
-		ac.ExpectApproach(id, ap)
+		ac.ExpectApproach(id, ap, false)
 	} else if rwy := arr.ExpectedRunway(ac.ArrivalAirport); rwy != "" {
 		ac.ExpectRunway(rwy)
 	} else if wps := arr.ActiveRunwayTransition(ac.ArrivalAirport, activeRunways); wps != nil {

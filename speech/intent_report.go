@@ -165,10 +165,15 @@ func (a AircraftTypeIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 // the full name of the approach they would like, or "" if they have no
 // preference.
 type ApproachRequestIntent struct {
-	Approach string
+	Approach  string
+	ToAirport bool // a visual approach to the airport; see VisualApproachToAirport
 }
 
 func (a ApproachRequestIntent) Render(rt *RadioTransmission, r *rand.Rand) {
+	if a.ToAirport {
+		rt.Add("[we'd like the|requesting the|we'll take the] " + VisualApproachToAirport)
+		return
+	}
 	if a.Approach == "" {
 		rt.Add("[no preference|whatever you've got]")
 		return

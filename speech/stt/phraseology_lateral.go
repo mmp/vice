@@ -310,6 +310,36 @@ func (p *phraseology) defineRouteRules() {
 // counts when no verb says what to do with it.
 const impliedScale = 0.3
 
+// unnamedVisualRunway returns the command for a visual approach whose
+// runway was not said. The words must end the transmission or be followed
+// by another instruction: other words after them are a runway that was
+// said and not understood.
+func unnamedVisualRunway(command string) func(c captured) string {
+	return func(c captured) string {
+		d, next := c.d, c.end
+		for hesitations[d.text(next)] {
+			next++
+		}
+		if next == len(d.tokens) {
+			return command
+		}
+		// A number after the next word is part of the instruction that
+		// the word starts: "maintain three thousand".
+		if len(d.atomsAt(next)) > 0 {
+			return ""
+		}
+		for p := next; p < min(next+2, len(d.tokens)); p++ {
+			if t := d.text(p); t == "runway" || t == "rwy" {
+				return ""
+			}
+		}
+		if t := d.text(next); isFunctionWord(t) || !d.phraseology.vocabulary[t] {
+			return ""
+		}
+		return command
+	}
+}
+
 func (p *phraseology) defineApproachRules() {
 	// "Land and hold short of runway three one left" after an approach.
 	p.define("lahso", "[land] [and] hold short [of] [runway] {lahso_runway}", func(c captured) any {
@@ -376,28 +406,22 @@ func (p *phraseology) defineApproachRules() {
 	p.command("cleared [for] [the] {visual_runway} [approach] [{lahso}]", func(c captured) string {
 		return withLAHSO(c, clearance(c, "VA"+c.str(0)), 1)
 	}).in(categoryApproachClearance)
-	// A visual approach with no runway said is to the runway of the
-	// approach that the aircraft expects; the sim resolves it. It must end
-	// the transmission or be followed by another instruction: other words
-	// after it are a runway that was said and not understood.
-	p.command("cleared|clear [for] [the] visual approach", func(c captured) string {
-		d, next := c.d, c.end
-		for hesitations[d.text(next)] {
-			next++
-		}
-		if next == len(d.tokens) {
-			return "CVA"
-		}
-		for p := next; p < min(next+2, len(d.tokens)); p++ {
-			if t := d.text(p); t == "runway" || t == "rwy" || len(d.atomsAt(p)) > 0 {
-				return ""
-			}
-		}
-		if t := d.text(next); isFunctionWord(t) || !d.phraseology.vocabulary[t] {
-			return ""
-		}
+	// A visual approach with no runway said is to the airport, as at an
+	// airport without an operating tower (7110.65 7-4-3c4), or to the
+	// runway of the approach that the aircraft expects; the sim resolves
+	// it. The airport may be named.
+	p.command("cleared|clear [for] [the] visual approach", unnamedVisualRunway("CVA")).in(categoryApproachClearance)
+	p.command("cleared|clear [for] [the] visual approach to|into [the] {airport} [airport]", func(captured) string {
 		return "CVA"
 	}).in(categoryApproachClearance)
+	p.command("expect [the|a] [vectors] [for] [to] [the] visual approach", unnamedVisualRunway("EVA")).in(categoryApproachExpect)
+	p.command("vector|vectors [for] [to] [the] visual approach", unnamedVisualRunway("EVA")).in(categoryApproachExpect)
+	p.command("expect [the|a] [vectors] [for] [to] [the] visual approach to|into [the] {airport} [airport]", func(captured) string {
+		return "EVA"
+	}).in(categoryApproachExpect)
+	p.command("vector|vectors [for] [to] [the] visual approach to|into [the] {airport} [airport]", func(captured) string {
+		return "EVA"
+	}).in(categoryApproachExpect)
 	// A visual approach whose runway was not understood, or did not single
 	// one out.
 	p.command("cleared|clear [for] [the] visual [approach]", func(captured) string {

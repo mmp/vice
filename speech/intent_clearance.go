@@ -144,6 +144,11 @@ func (n NavigationIntent) renderCrossing(rt *RadioTransmission, where string, ar
 ///////////////////////////////////////////////////////////////////////////
 // Approach Intents
 
+// VisualApproachToAirport is how a pilot names a visual approach to an
+// airport without an operating tower. ATC clears it to the airport, not to
+// a runway (7110.65 7-4-3c4), so the pilot says no runway.
+const VisualApproachToAirport = "[visual approach|visual]"
+
 type ApproachIntentType int
 
 const (
@@ -159,6 +164,7 @@ const (
 type ApproachIntent struct {
 	Type         ApproachIntentType
 	ApproachName string // full name of the approach (e.g., "ILS Runway 22L")
+	ToAirport    bool   // a visual approach to the airport; see VisualApproachToAirport
 	Fix          string // for AtFixCleared
 	LAHSORunway  string // runway to hold short of (for LAHSO operations)
 	HasLocalizer bool
@@ -168,11 +174,15 @@ type ApproachIntent struct {
 func (a ApproachIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 	switch a.Type {
 	case ApproachExpect:
-		suffix := " approach"
-		if strings.Contains(strings.ToLower(a.ApproachName), "approach") {
-			suffix = ""
+		if a.ToAirport {
+			rt.Add("[we'll expect the|expecting the|we'll plan for the] " + VisualApproachToAirport)
+		} else {
+			suffix := " approach"
+			if strings.Contains(strings.ToLower(a.ApproachName), "approach") {
+				suffix = ""
+			}
+			rt.Add("[we'll expect the|expecting the|we'll plan for the] {appr}"+suffix, a.ApproachName)
 		}
-		rt.Add("[we'll expect the|expecting the|we'll plan for the] {appr}"+suffix, a.ApproachName)
 		if a.LAHSORunway != "" {
 			rt.Add("[and we'll hold short of|hold short of] runway {rwy}", a.LAHSORunway)
 		}
@@ -224,6 +234,7 @@ func (GoAroundIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 // ClearedApproachIntent represents approach clearance
 type ClearedApproachIntent struct {
 	Approach    string
+	ToAirport   bool // a visual approach to the airport; see VisualApproachToAirport
 	StraightIn  bool
 	CancelHold  bool
 	LAHSORunway string
@@ -237,15 +248,17 @@ func (c ClearedApproachIntent) Render(rt *RadioTransmission, r *rand.Rand) {
 
 	// Visual approaches include "approach" in the name (e.g. "visual approach runway 22L"),
 	// so skip the trailing [approach|] to avoid "approach approach".
-	suffix := " [approach|]"
-	if strings.Contains(strings.ToLower(c.Approach), "approach") {
-		suffix = ""
+	appr, args := "{appr} [approach|]", []any{c.Approach}
+	if c.ToAirport {
+		appr, args = VisualApproachToAirport, nil
+	} else if strings.Contains(strings.ToLower(c.Approach), "approach") {
+		appr = "{appr}"
 	}
 
 	if c.StraightIn {
-		rt.Add(prefix+"cleared straight in {appr}"+suffix, c.Approach)
+		rt.Add(prefix+"cleared straight in "+appr, args...)
 	} else {
-		rt.Add(prefix+"cleared {appr}"+suffix, c.Approach)
+		rt.Add(prefix+"cleared "+appr, args...)
 	}
 	if c.LAHSORunway != "" {
 		rt.Add("[and we'll hold short of|hold short of] runway {rwy}", c.LAHSORunway)

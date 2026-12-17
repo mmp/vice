@@ -992,17 +992,17 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 		ac.establishedReport().Render(rt, r)
 
 	case PendingTransmissionRequestVisual:
-		runway := ""
-		if ac.Nav.Approach.Assigned != nil {
-			runway = string(ac.Nav.Approach.Assigned.Runway)
-		}
-
 		// Pilot just reports field in sight and requests "the visual" —
 		// it's the controller's decision whether to clear a plain visual
-		// (CVA) or a charted visual procedure (C).
-		rt = speech.MakeContactTransmission(
-			"[field in sight|we have the airport in sight], [request visual|requesting the visual|can we get the visual] [approach |]runway {rwy}",
-			runway)
+		// (CVA) or a charted visual procedure (C). A visual approach to an
+		// airport without an operating tower is to the airport, not a
+		// runway (7110.65 7-4-3c4).
+		const request = "[field in sight|we have the airport in sight], [request visual|requesting the visual|can we get the visual]"
+		if appr := ac.Nav.Approach.Assigned; appr != nil && s.towerOperating(ac.ArrivalAirport) {
+			rt = speech.MakeContactTransmission(request+" [approach |]runway {rwy}", string(appr.Runway))
+		} else {
+			rt = speech.MakeContactTransmission(request + "[ approach|]")
+		}
 
 	}
 

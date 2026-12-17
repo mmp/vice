@@ -194,6 +194,7 @@ func (nav *Nav) ClearedVisualApproach(follow *FollowTraffic, lahsoRunway string)
 	intent := func(cancelHold bool) speech.CommandIntent {
 		return speech.ClearedApproachIntent{
 			Approach:    ap.FullName,
+			ToAirport:   nav.Approach.ToAirport,
 			CancelHold:  cancelHold,
 			LAHSORunway: lahsoRunway,
 		}
