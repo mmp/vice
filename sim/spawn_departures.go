@@ -30,6 +30,10 @@ type RunwayLaunchState struct {
 	// turbulence separation, etc.
 	NextVFRSpawn Time
 
+	// VFRRetryWait is how long the runway last waited to try again after
+	// finding no route for a VFR departure, or zero if the last one had one.
+	VFRRetryWait time.Duration
+
 	// Aircraft follow the following flows:
 	// VFR: ReleasedVFR -> launched
 	// IFR no release: Gate -> ReleasedIFR -> launched

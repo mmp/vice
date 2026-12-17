@@ -126,6 +126,37 @@ func TestVFRDeparturesAvoidIMC(t *testing.T) {
 	}
 }
 
+// Each time that no route is found for a departure, the airport waits longer
+// to try again, up to the time between its departures.
+func TestVFRDepartureWithoutRoute(t *testing.T) {
+	s := NewTestSim(testLogger())
+	s.State.DepartureAirports = map[av.ICAOAirportCode]any{}
+	// These have no runways, so there are no routes between them.
+	seedWeatherAirports(t, s)
+	s.STARSComputer = makeSTARSComputer("TEST")
+	depState := &RunwayLaunchState{VFRSpawnRate: 10, NextVFRSpawn: s.State.SimTime.Add(-time.Second)}
+	s.DepartureState["KAAA"] = map[av.RunwayID]*RunwayLaunchState{"09": depState}
+	s.State.LaunchConfig.DepartureMode = LaunchAutomatic
+
+	// At 10 an hour, departures are 5.1 to 6.9 minutes apart.
+	for i, want := range [][2]time.Duration{
+		{time.Minute, time.Minute},
+		{2 * time.Minute, 2 * time.Minute},
+		{4 * time.Minute, 4 * time.Minute},
+		{5 * time.Minute, 7 * time.Minute},
+		{5 * time.Minute, 7 * time.Minute},
+	} {
+		s.spawnVFRDepartures()
+		if n := (i + 1) * maxVFRRouteAttempts; len(s.Aircraft) != 0 || depState.VFRAttempts != n {
+			t.Errorf("got %d aircraft after %d attempts, want none after %d", len(s.Aircraft), depState.VFRAttempts, n)
+		}
+		if wait := depState.NextVFRSpawn.Sub(s.State.SimTime); wait < want[0] || wait > want[1] {
+			t.Errorf("wait %d is %s, want %s to %s", i, wait, want[0], want[1])
+		}
+		s.State.SimTime = depState.NextVFRSpawn.Add(time.Second)
+	}
+}
+
 // Flights to an airport where arrivals are holding wait until they have
 // landed, and the others take their place.
 func TestOpenVFRFlights(t *testing.T) {

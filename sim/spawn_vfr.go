@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"time"
 
 	"github.com/brunoga/deep"
 	av "github.com/mmp/vice/aviation"
@@ -190,22 +191,40 @@ func (s *Sim) spawnVFRDepartures() {
 		for runway, depState := range util.SortedMap(runways) {
 			if now.After(depState.NextVFRSpawn) {
 				ac, err := s.makeNewVFRDeparture(airport, runway)
-				launched := ac != nil && err == nil
-				if launched {
+				if ac == nil && err == nil {
+					continue // It goes as soon as it can.
+				}
+
+				wait := randomWait(depState.VFRSpawnRate, false, s.Rand)
+				if ac != nil {
 					s.addDepartureToPool(ac, runway, 0 /* no wait at the gate */)
+					depState.VFRRetryWait = 0
+				} else if !errors.Is(err, errNoVFRDestination) && !errors.Is(err, ErrVFRInClouds) {
+					// No route was found. Looking for one is slow, so wait
+					// longer each time that happens, up to the time between
+					// departures. If there was nowhere to send the aircraft
+					// or no room under the clouds, that is the wait from
+					// the start, since neither changes quickly.
+					wait = min(wait, max(minVFRRetryWait, 2*depState.VFRRetryWait))
+					depState.VFRRetryWait = wait
 				}
-				// Also skip the slot if there was nowhere to send the
-				// aircraft or no room under the clouds; otherwise we'd
-				// try again every second for as long as arrivals are
-				// backed up or the weather stays low.
-				if launched || errors.Is(err, errNoVFRDestination) || errors.Is(err, ErrVFRInClouds) {
-					depState.NextVFRSpawn = now.Add(randomWait(depState.VFRSpawnRate, false, s.Rand))
-				}
+				depState.NextVFRSpawn = now.Add(wait)
 			}
 		}
 	}
 }
 
+// maxVFRRouteAttempts is how many flights are tried for a VFR departure before
+// it is given up.
+const maxVFRRouteAttempts = 10
+
+// minVFRRetryWait is how long an airport waits to try again after the first
+// VFR departure that no route was found for.
+const minVFRRetryWait = time.Minute
+
+// makeNewVFRDeparture returns a VFR departure from the runway, or an error if
+// none of the flights tried has a valid route. It returns neither if the
+// departure should wait and go as soon as it can.
 func (s *Sim) makeNewVFRDeparture(depart av.ICAOAirportCode, runway av.RunwayID) (*Aircraft, error) {
 	depState := s.DepartureState[depart][runway]
 	if len(depState.ReleasedVFR) >= maxHoldingShortVFR || len(depState.ReleasedIFR) >= maxHoldingShort {
@@ -237,7 +256,7 @@ func (s *Sim) makeNewVFRDeparture(depart av.ICAOAirportCode, runway av.RunwayID)
 	callsigns := s.currentCallsigns()
 
 	var err error
-	for range 5 {
+	for range maxVFRRouteAttempts {
 		flight, ok := rand.SampleWeighted(s.Rand, flights, vfrFlight.currentRate)
 		if !ok {
 			return nil, errNoVFRDestination
