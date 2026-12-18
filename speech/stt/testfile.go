@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/mmp/vice/sim"
+	"github.com/mmp/vice/util"
 )
 
 // TestFile is the on-disk record for one STT transmission: the shape of
@@ -106,11 +107,13 @@ func (tf TestFile) statesAddressingForm(aircraft map[string]Aircraft) bool {
 	return false
 }
 
-// withoutTypeForm returns the decoder output with no /T suffix on its
-// callsign.
+// withoutTypeForm returns the decoder output with no /T suffix on the
+// callsign of any of its messages.
 func withoutTypeForm(output string) string {
-	callsign, commands, _ := strings.Cut(output, " ")
-	return strings.TrimSpace(strings.TrimSuffix(callsign, "/T") + " " + commands)
+	return joinMessages(util.MapSlice(SplitMessages(output), func(m string) string {
+		callsign, commands, _ := strings.Cut(m, " ")
+		return strings.TrimSpace(strings.TrimSuffix(callsign, "/T") + " " + commands)
+	}))
 }
 
 var testFilenameStrip = regexp.MustCompile(`[^a-z0-9_]`)

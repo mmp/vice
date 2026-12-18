@@ -101,11 +101,7 @@ func consistencyFlags(transcript, current string) []string {
 	tokens := stt.ReadWords(transcript)
 	var flags []string
 
-	fields := strings.Fields(current)
-	var cmds []string
-	if len(fields) > 1 {
-		cmds = fields[1:]
-	}
+	cmds := outputCommands(current)
 
 	nonFiller := 0
 	for _, t := range tokens {

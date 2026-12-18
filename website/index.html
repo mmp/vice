@@ -1434,6 +1434,13 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                     <td><code>GA</code></td>
                   </tr>
                   <tr>
+                    <td><code>UN</code></td>
+                    <td>"Unable". Refuses a VFR pilot's request for flight following. The pilot does not reply, leaves
+                      your frequency a few seconds later, and does not ask again. A correction in that time keeps them
+                      on it.</td>
+                    <td><code>UN</code></td>
+                  </tr>
+                  <tr>
                     <td><code>REL</code>[<var>void</var>]<br><code>REL@</code><var>time</var>[<code>/</code><var>void</var>]</td>
                     <td>"Released for departure", for a departure at an
                       <a href="#uncontrolled-airports">untowered airport</a> whose pilot calls for its release.
@@ -2090,6 +2097,13 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <tr><td>Go Ahead / Say Request</td>
                   <td>
                     <i>Go ahead</i> / <i>Say request</i> (after a VFR request)
+                  </td>
+                </tr>
+                <tr><td>Unable</td>
+                  <td>
+                    <i>Unable</i> (after a VFR request). You can leave out the callsign if the pilot was the last to
+                    call. A message to another aircraft can follow: <i>Unable, break, United 123, descend and maintain
+                    five thousand</i>.
                   </td>
                 </tr>
                 <tr><td>Resume Own Navigation</td>

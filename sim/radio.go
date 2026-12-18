@@ -664,7 +664,7 @@ func (s *Sim) callForRadarIdentification(ac *Aircraft, fp *FlightPlan, tcp TCP) 
 // their position again.
 func (ac *Aircraft) checkInTransmissionType() PendingTransmissionType {
 	switch {
-	case ac.RequestedFlightFollowing && !ac.IsAssociated():
+	case ac.requestsFlightFollowing():
 		return util.Select(ac.Instructions.WaitingForGoAhead, PendingTransmissionFlightFollowingReq,
 			PendingTransmissionFlightFollowingFull)
 	case !ac.IsAssociated() && ac.Squawk == av.NoAssignedCodeSquawk:

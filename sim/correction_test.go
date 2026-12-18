@@ -312,8 +312,9 @@ func TestRollbackRestoresState(t *testing.T) {
 	vfrRequest := func() (*Sim, av.ADSBCallsign) {
 		s, cs := arrival()
 		ac := s.Aircraft[cs]
-		ac.FlightRules = av.FlightRulesVFR
+		ac.FlightRules, ac.FlightPlan, ac.RequestedFlightFollowing = av.FlightRulesVFR, nil, true
 		ac.Instructions.WaitingForGoAhead = true
+		s.enqueuePilotTransmission(cs, "125.0", PendingTransmissionFlightFollowingReq)
 		return s, cs
 	}
 
@@ -345,7 +346,7 @@ func TestRollbackRestoresState(t *testing.T) {
 		{"uncontrolled arrival", uncontrolledArrival, []string{"REPCIFR", "FC", "GOA", "FC REPCIFR"}, nil},
 		{"held departure", heldDeparture, []string{"REL", "REL10", "REL@5/10", "STBY", "STBY5", "FC", "REL FC"}, nil},
 		{"departure released before the rollback", heldDeparture, []string{"REL", "REL10"}, readBack},
-		{"VFR request", vfrRequest, []string{"GA"}, nil},
+		{"VFR request", vfrRequest, []string{"GA", "UN"}, nil},
 	} {
 		for _, cmd := range tc.commands {
 			s, cs := tc.setup()

@@ -3,6 +3,7 @@
 - Bug fix: skip flights with malformed callsigns with historical traffic
 - Added the `RWY` command to assign an arrival's runway (which may set a STAR transition)
 - Added a warning when the microphone is not picking up speech
+- Added "unable" (`UN`) for VFR flight following requests
 - Fixed bugs with flights between airports within the TRACON
 - Flight model
   - Fixed bugs with "direct (fix), descend/climb via..."

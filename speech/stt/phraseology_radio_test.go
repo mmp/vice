@@ -1126,3 +1126,71 @@ func TestUncontrolledAirportCommands(t *testing.T) {
 		})
 	}
 }
+
+// TestUnable checks that "unable" refuses a VFR pilot's request for flight
+// following: with their callsign, or alone when they called last, and that
+// a message to another aircraft can follow it.
+func TestUnable(t *testing.T) {
+	t.Parallel()
+
+	vfr := func(lastHeard bool) Aircraft {
+		return Aircraft{Callsign: "N345", State: stateVFR, LastHeard: lastHeard}
+	}
+	united := Aircraft{Callsign: "UAL123", State: "arrival", Altitude: 8000}
+	tests := []struct {
+		name       string
+		transcript string
+		aircraft   map[string]Aircraft
+		expected   string
+	}{
+		{"with the callsign", "Cessna 345 unable",
+			map[string]Aircraft{"Cessna 345": vfr(false)}, "N345 UN"},
+		{"to a pilot without a request", "United 123 unable",
+			map[string]Aircraft{"United 123": united}, ""},
+		{"alone to the pilot heard last", "unable",
+			map[string]Aircraft{"Cessna 345": vfr(true), "United 123": united}, "N345 UN"},
+		{"alone when the pilot heard last has no request", "unable",
+			map[string]Aircraft{"Cessna 345": vfr(false), "United 123": {Callsign: "UAL123", State: "arrival", LastHeard: true}}, ""},
+		{"then break and another aircraft", "unable break united 123 descend and maintain five thousand",
+			map[string]Aircraft{"Cessna 345": vfr(true), "United 123": united}, "N345 UN // UAL123 D50"},
+		{"then break break and another aircraft", "unable break break united 123 descend and maintain five thousand",
+			map[string]Aircraft{"Cessna 345": vfr(true), "United 123": united}, "N345 UN // UAL123 D50"},
+		{"then another aircraft without a break", "unable united 123 descend and maintain five thousand",
+			map[string]Aircraft{"Cessna 345": vfr(true), "United 123": united}, "N345 UN // UAL123 D50"},
+		{"with the callsign, then break break and another aircraft",
+			"Cessna 345 unable break break united 123 descend and maintain five thousand",
+			map[string]Aircraft{"Cessna 345": vfr(false), "United 123": united}, "N345 UN // UAL123 D50"},
+		{"then the callsign of the pilot heard last", "unable cessna 345 remain outside the class bravo",
+			map[string]Aircraft{"Cessna 345": vfr(true), "United 123": united}, "N345 UN"},
+		{"then an alert", "unable break break united 123 traffic alert turn right immediately heading two seven zero",
+			map[string]Aircraft{"Cessna 345": vfr(true), "United 123": united}, "N345 UN // UAL123 IMMEDIATE R270"},
+	}
+
+	provider := NewTranscriber(nil)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result, err := provider.DecodeTranscript(tt.aircraft, tt.transcript, "")
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if result != tt.expected {
+				t.Errorf("DecodeTranscript(%q) = %q, want %q", tt.transcript, result, tt.expected)
+			}
+		})
+	}
+}
+
+// TestInconclusiveMessages checks that an output for more than one
+// aircraft is inconclusive if any of its messages is.
+func TestInconclusiveMessages(t *testing.T) {
+	for decoded, want := range map[string]bool{
+		"":                        true,
+		"N345 UN":                 false,
+		"N345 UN // UAL123 D50":   false,
+		"N345 UN // UAL123 AGAIN": true,
+	} {
+		if got := Inconclusive(decoded); got != want {
+			t.Errorf("Inconclusive(%q) = %v, want %v", decoded, got, want)
+		}
+	}
+}

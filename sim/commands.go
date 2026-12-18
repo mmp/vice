@@ -797,6 +797,36 @@ func (s *Sim) GoAhead(tcw TCW, callsign av.ADSBCallsign) error {
 	return err
 }
 
+// UnableAircraft is the controller's "unable" to a pilot's request
+// (7110.65 2-1-18). The only request that it refuses is a VFR pilot's
+// request for flight following. The pilot does not read it back, leaves
+// the frequency, and does not ask again.
+func (s *Sim) UnableAircraft(tcw TCW, callsign av.ADSBCallsign, delayReduction time.Duration) error {
+	check := func(tcw TCW, ac *Aircraft) error {
+		if err := s.checkCanCommand(tcw, ac); err != nil {
+			return err
+		}
+		if !ac.requestsFlightFollowing() {
+			return ErrIllegalFunction
+		}
+		return nil
+	}
+	_, err := s.dispatchAircraftCommand(tcw, callsign, check,
+		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			ac.LastInstructionTime = s.State.SimTime
+			ac.LastInstructionFrequency = ac.ControllerFrequency
+			ac.Instructions.WaitingForGoAhead = false
+			for _, ty := range []PendingTransmissionType{PendingTransmissionFlightFollowingReq,
+				PendingTransmissionFlightFollowingFull, PendingTransmissionFlightFollowingAfterGoAhead} {
+				s.dropPendingContacts(callsign, ty)
+			}
+			s.cancelFutureFrequencyChange(callsign)
+			s.leaveFrequency(ac, delayReduction)
+			return nil
+		})
+	return err
+}
+
 // SayAgain triggers a pilot saying "say again" in response to an unclear command.
 // Returns the spoken text for TTS synthesis and the callsign to use for voice selection.
 func (s *Sim) SayAgain(tcw TCW, callsign av.ADSBCallsign) (av.ADSBCallsign, string, error) {

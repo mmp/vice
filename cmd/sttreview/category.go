@@ -190,7 +190,11 @@ func commandShape(cmd string, ac stt.Aircraft) string {
 // decodeShapes returns the shapes of the commands in a decoder output (see
 // commandShape).
 func decodeShapes(decoded string, aircraft map[string]stt.Aircraft) []string {
-	cs, commands, _ := strings.Cut(decoded, " ")
-	ac, _ := contextAircraft(cs, aircraft)
-	return util.MapSlice(strings.Fields(commands), func(c string) string { return commandShape(c, ac) })
+	var shapes []string
+	for _, m := range stt.SplitMessages(decoded) {
+		cs, commands, _ := strings.Cut(m, " ")
+		ac, _ := contextAircraft(cs, aircraft)
+		shapes = append(shapes, util.MapSlice(strings.Fields(commands), func(c string) string { return commandShape(c, ac) })...)
+	}
+	return shapes
 }

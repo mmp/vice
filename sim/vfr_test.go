@@ -104,3 +104,75 @@ func BenchmarkVFRPositionReference(b *testing.B) {
 		s.vfrPositionReference(ac)
 	}
 }
+
+// TestUnableAircraft verifies that a VFR pilot told "unable" to
+// their request says nothing, gives up the request they have yet to make,
+// leaves the frequency, and does not ask again.
+func TestUnableAircraft(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		pending PendingTransmissionType
+		goAhead bool
+	}{
+		{"VFR request", PendingTransmissionFlightFollowingReq, true},
+		{"full request after go ahead", PendingTransmissionFlightFollowingAfterGoAhead, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			s := NewTestSim(testLogger())
+			s.State.FacilityAdaptation.Positions = map[ControlPosition]*PositionAdaptation{
+				"125.0": {FlightFollowingAirspace: []av.AirspaceVolume{{
+					Type: av.AirspaceVolumeCircle, Radius: 50, Ceiling: 20000}}},
+			}
+			ac := MakeTestAircraft("N671", "13L")
+			ac.FlightRules = av.FlightRulesVFR
+			ac.Nav.FlightState.ArrivalAirportLocation = nmNorth(ac.Position(), 30)
+			s.Aircraft[ac.ADSBCallsign] = ac
+			if err := s.requestRandomFlightFollowing(); err != nil {
+				t.Fatalf("expected the pilot to ask for flight following: %v", err)
+			}
+			ac.Instructions.WaitingForGoAhead = tc.goAhead
+			s.dropPendingContacts(ac.ADSBCallsign, PendingTransmissionFlightFollowingFull)
+			s.dropPendingContacts(ac.ADSBCallsign, PendingTransmissionFlightFollowingReq)
+			s.enqueuePilotTransmission(ac.ADSBCallsign, "125.0", tc.pending)
+
+			res := s.RunAircraftControlCommands(E2ETCW(), ac.ADSBCallsign, "UN", 0, 0, "unable")
+			if res.Error != nil {
+				t.Fatalf("UN: %v", res.Error)
+			}
+			if res.ReadbackSpokenText != "" {
+				t.Errorf("expected no readback, got %q", res.ReadbackSpokenText)
+			}
+			if q := s.queuedFor(ac.ADSBCallsign); len(q.Contacts) > 0 {
+				t.Errorf("expected the pilot to have nothing to say, got %+v", q.Contacts)
+			}
+
+			s.State.SimTime = s.State.SimTime.Add(time.Minute)
+			s.processFutureFrequencyChanges()
+			if ac.ControllerFrequency != "" {
+				t.Errorf("expected the pilot off the frequency, got %q", ac.ControllerFrequency)
+			}
+			if err := s.requestRandomFlightFollowing(); err != ErrNoVFRAircraftForFlightFollowing {
+				t.Errorf("expected no new request, got %v", err)
+			}
+		})
+	}
+}
+
+// TestUnableAircraftNeedsRequest verifies that "unable" is not a
+// command for a pilot who has not asked for flight following or whose
+// flight a controller took.
+func TestUnableAircraftNeedsRequest(t *testing.T) {
+	s := NewTestSim(testLogger())
+	ac := MakeTestAircraft("N671", "13L")
+	ac.FlightRules = av.FlightRulesVFR
+	s.Aircraft[ac.ADSBCallsign] = ac
+	if err := s.UnableAircraft(E2ETCW(), ac.ADSBCallsign, 0); err != ErrIllegalFunction {
+		t.Errorf("no request: got %v, want %v", err, ErrIllegalFunction)
+	}
+
+	ac.RequestedFlightFollowing = true
+	ac.AssociateFlightPlan(&FlightPlan{ACID: "N671", TrackingController: "125.0"})
+	if err := s.UnableAircraft(E2ETCW(), ac.ADSBCallsign, 0); err != ErrIllegalFunction {
+		t.Errorf("flight taken: got %v, want %v", err, ErrIllegalFunction)
+	}
+}

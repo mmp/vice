@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/util"
 )
 
 // Transcriber converts speech transcripts to aircraft control commands.
@@ -45,12 +46,34 @@ const (
 	immediateCommand = "IMMEDIATE"
 )
 
+// unableCommand refuses a VFR pilot's request for flight following.
+const unableCommand = "UN"
+
+// messageSeparator separates the messages of a decoder output for a
+// transmission to more than one aircraft: "N345 UN // UAL123 D50".
+const messageSeparator = "//"
+
+// SplitMessages returns the messages of a decoder output, each of the form
+// "CALLSIGN COMMANDS", in the order that the controller said them.
+func SplitMessages(decoded string) []string {
+	if decoded == "" {
+		return nil
+	}
+	return util.MapSlice(strings.Split(decoded, messageSeparator), strings.TrimSpace)
+}
+
+// joinMessages is the inverse of SplitMessages.
+func joinMessages(messages []string) string {
+	return strings.Join(messages, " "+messageSeparator+" ")
+}
+
 // DecodeTranscript converts a speech transcript to aircraft control commands.
 // It returns one of:
 //   - "{CALLSIGN} {CMD1} {CMD2} ..." for successful parsing
 //   - "{CALLSIGN} AGAIN" if callsign identified but commands unclear
 //   - "{CALLSIGN} CORRECTION {commands}" for a transmission that revises the previous one
 //   - "{CALLSIGN} ROLLBACK" for one that retracts it outright
+//   - "{MESSAGE} // {MESSAGE}" for one to more than one aircraft (see SplitMessages)
 //   - "" if transcript is empty, asks nothing of the pilot, or no callsign could be matched
 //
 // Commands may include SAYAGAIN/TYPE where the words that open an
@@ -92,8 +115,10 @@ func (t *Transcriber) decode(aircraft map[string]Aircraft, transcript string) (a
 // leaves it unanswered: the output is empty, or it asks for the
 // transmission or a part of it to be said again.
 func Inconclusive(decoded string) bool {
-	_, commands, _ := strings.Cut(decoded, " ")
-	return commands == "" || commands == "AGAIN" || strings.Contains(commands, "SAYAGAIN/")
+	return decoded == "" || slices.ContainsFunc(SplitMessages(decoded), func(m string) bool {
+		_, commands, _ := strings.Cut(m, " ")
+		return commands == "" || commands == "AGAIN" || strings.Contains(commands, "SAYAGAIN/")
+	})
 }
 
 // Attempt is one transcript of a transmission and the decoder's output for
@@ -265,6 +290,12 @@ func markUrgent(out string, tokens []token) string {
 	if !said("alert") || !said("immediately") {
 		return out
 	}
+	if messages := SplitMessages(out); len(messages) > 1 {
+		// Only the last message can hold the alert: the messages before it
+		// are refusals.
+		messages[len(messages)-1] = markUrgent(messages[len(messages)-1], tokens)
+		return joinMessages(messages)
+	}
 	callsign, commands, ok := strings.Cut(out, " ")
 	if !ok || commands == "AGAIN" || strings.HasPrefix(commands, rollbackCommand) {
 		return out
@@ -301,12 +332,67 @@ func lastAddressed(addressees []addressee) *addressee {
 	return nil
 }
 
+// decodeOpeningUnable decodes a transmission that opens by refusing a VFR
+// pilot's request for flight following: "Cessna 345, unable" and then
+// "break", or "unable" alone for the pilot heard last. The words after the
+// refusal are decoded as a transmission of their own, and the output has
+// the refusal and that transmission as separate messages. ok is false for
+// any other transmission.
+func decodeOpeningUnable(aircraft map[string]Aircraft, tokens []token) (a Attempt, settled, ok bool) {
+	var refusal string
+	var rest []token
+	if i := slices.IndexFunc(tokens, func(t token) bool { return !isStopword(t.text) }); i >= 0 && tokens[i].text == "unable" {
+		for _, ac := range aircraft {
+			if ac.LastHeard && ac.State == stateVFR {
+				refusal = ac.Callsign + " " + unableCommand
+			}
+		}
+		rest = tokens[i+1:]
+	} else if b := slices.IndexFunc(tokens, func(t token) bool { return t.text == "break" }); b >= 0 {
+		opening, _ := decodeTransmission(aircraft, tokens[:b])
+		if _, commands, _ := strings.Cut(opening.Decoded, " "); commands == unableCommand {
+			refusal, a.Rules = opening.Decoded, opening.Rules
+		}
+		rest = tokens[b:]
+	}
+	if refusal == "" {
+		return Attempt{}, false, false
+	}
+	if i := slices.IndexFunc(rest, func(t token) bool { return t.text != "break" && t.text != "unable" }); i >= 0 {
+		rest = rest[i:]
+	} else {
+		rest = nil
+	}
+
+	r, settled := decodeTransmission(aircraft, rest)
+	a.Rules = append(a.Rules, r.Rules...)
+	refused, _, _ := strings.Cut(refusal, " ")
+	switch cs, commands, _ := strings.Cut(r.Decoded, " "); {
+	case r.Decoded == "":
+		a.Decoded, settled = refusal, true
+	case strings.TrimSuffix(cs, "/T") == strings.TrimSuffix(refused, "/T"):
+		// "Unable, Cessna 345": the controller named the pilot after
+		// refusing them. Words after the callsign that were not
+		// understood give the reason for the refusal.
+		if commands == "AGAIN" {
+			commands = ""
+		}
+		a.Decoded, settled = strings.TrimSpace(refusal+" "+commands), true
+	default:
+		a.Decoded = joinMessages([]string{refusal, r.Decoded})
+	}
+	return a, settled, true
+}
+
 // decodeTransmission decodes the tokens of one transmission. The Attempt
 // has the output and its rules but not the transcript. The second result,
 // settled, is true when the output is silence because the words were
 // understood and ask nothing of the pilot ("Boston Center, good evening"),
 // rather than because they were not understood.
 func decodeTransmission(aircraft map[string]Aircraft, tokens []token) (a Attempt, settled bool) {
+	if a, settled, ok := decodeOpeningUnable(aircraft, tokens); ok {
+		return a, settled
+	}
 	// "Break, break" separates messages to different aircraft. Only one
 	// response is possible; decode the message the controller ended with.
 	for i := len(tokens) - 2; i >= 0; i-- {

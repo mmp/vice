@@ -5,6 +5,7 @@
 package main
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/mmp/vice/speech/stt"
@@ -30,5 +31,19 @@ func TestCommandShape(t *testing.T) {
 		if got := commandShape(cmd, ac); got != want {
 			t.Errorf("%s: got %s, want %s", cmd, got, want)
 		}
+	}
+}
+
+// TestDecodeShapesMessages checks that the commands of each message of an
+// output for more than one aircraft take their shapes with that message's
+// aircraft.
+func TestDecodeShapesMessages(t *testing.T) {
+	aircraft := map[string]stt.Aircraft{
+		"Cessna 345": {Callsign: "N345"},
+		"United 123": {Callsign: "UAL123", Fixes: map[string]string{"camrn": "CAMRN"}},
+	}
+	got := decodeShapes("N345 UN // UAL123 DCAMRN", aircraft)
+	if want := []string{"UN", "D<fix>"}; !slices.Equal(got, want) {
+		t.Errorf("got %v, want %v", got, want)
 	}
 }

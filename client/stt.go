@@ -396,10 +396,13 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 			}
 			c.postSTTEvent(finalText, decoded, timingStr)
 		} else {
-			// Parse callsign and command from decoded result
-			callsign, command, _ = strings.Cut(decoded, " ")
-			report.Callsign, report.Commands = callsign, command
-			lg.Infof("STT command: %s %s", callsign, command)
+			report.Callsign, report.Commands, _ = strings.Cut(decoded, " ")
+			lg.Infof("STT command: %s", decoded)
+
+			// The pilot of the last message is the one who may ask for it
+			// again.
+			messages := stt.SplitMessages(decoded)
+			callsign, command, _ = strings.Cut(messages[len(messages)-1], " ")
 
 			c.SetLastCommand(decoded)
 			c.postSTTEvent(finalText, decoded, timingStr)
@@ -420,19 +423,32 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 				c.mu.Unlock()
 			}
 
-			// Execute the command via RPC (TTS readback will arrive via WebSocket)
-			c.RunAircraftCommands(AircraftCommandRequest{
-				Callsign:      av.ADSBCallsign(callsign),
-				Commands:      command,
-				STTDuration:   totalDuration,
-				AudioDuration: audioDuration,
-				STTTranscript: finalText,
-			}, func(err error, remainingInput string) {
-				c.transmissions.Unhold()
-				if err != nil {
-					lg.Infof("STT command result: %v", err)
+			// Execute the commands via RPC. RunAircraftCommands synthesizes
+			// the readback that the server returns. The messages of a
+			// transmission to more than one aircraft run one after another,
+			// in the order that the controller said them, so that the last is
+			// the one that a later correction revises.
+			var runFrom func(i int)
+			runFrom = func(i int) {
+				if i == len(messages) {
+					c.transmissions.Unhold()
+					return
 				}
-			})
+				cs, commands, _ := strings.Cut(messages[i], " ")
+				c.RunAircraftCommands(AircraftCommandRequest{
+					Callsign:      av.ADSBCallsign(cs),
+					Commands:      commands,
+					STTDuration:   totalDuration,
+					AudioDuration: audioDuration,
+					STTTranscript: finalText,
+				}, func(err error, remainingInput string) {
+					if err != nil {
+						lg.Infof("STT command result: %v", err)
+					}
+					runFrom(i + 1)
+				})
+			}
+			runFrom(0)
 		}
 	}()
 }

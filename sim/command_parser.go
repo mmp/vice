@@ -1295,6 +1295,8 @@ func (s *Sim) runOneControlCommand(tcw TCW, callsign av.ADSBCallsign, command st
 			// Alone, UP is answered in RunControlCommands. With other
 			// instructions, the readback of those answers it.
 			return nil, nil
+		} else if command == "UN" {
+			return nil, s.UnableAircraft(tcw, callsign, delayReduction)
 		}
 		return nil, ErrInvalidCommandSyntax
 

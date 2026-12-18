@@ -120,7 +120,20 @@ func (p *phraseology) defineRadioRules() {
 	// VFR aircraft cruises at unless assigned another (7110.65 7-7-5).
 	p.command("resume [appropriate] vfr altitude|altitudes", func(captured) string { return "VFR/A" }).in(categoryAltitude)
 	p.command("radar services terminated", func(captured) string { return "RST" })
-	p.remark(kindAcknowledgment, "unable")
+	// "Unable" refuses a VFR pilot's request for flight following
+	// (7110.65 2-1-18). To any other pilot, it asks nothing.
+	p.command("unable", func(c captured) string {
+		if c.d.aircraft.State != stateVFR {
+			return ""
+		}
+		return unableCommand
+	})
+	p.remark(kindAcknowledgment, "unable").production.build = func(c captured) any {
+		if c.d.aircraft.State == stateVFR {
+			return nil
+		}
+		return ""
+	}
 }
 
 func (p *phraseology) defineAdvisoryRules() {

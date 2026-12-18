@@ -5,16 +5,27 @@
 package stt
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 
 	av "github.com/mmp/vice/aviation"
 )
 
-// CommandsEquivalent checks if two command strings are equivalent,
-// considering altitude-aware flexibility for A/D/C commands.
-// For example, "A40" and "D40" are equivalent if the aircraft is above 4000 ft.
+// CommandsEquivalent checks if two decoder outputs are equivalent: they
+// have the same number of messages (see SplitMessages), and each message
+// is equivalent to the one in the same place in the other, considering
+// altitude-aware flexibility for A/D/C commands. For example, "A40" and
+// "D40" are equivalent if the aircraft is above 4000 ft.
 func CommandsEquivalent(expected, actual string, aircraft map[string]Aircraft) bool {
+	return slices.EqualFunc(SplitMessages(expected), SplitMessages(actual), func(e, a string) bool {
+		return messageEquivalent(e, a, aircraft)
+	})
+}
+
+// messageEquivalent checks if two messages of decoder outputs are
+// equivalent.
+func messageEquivalent(expected, actual string, aircraft map[string]Aircraft) bool {
 	if expected == actual {
 		return true
 	}

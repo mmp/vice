@@ -311,11 +311,15 @@ func (s *server) save(w http.ResponseWriter, r *http.Request) {
 	}
 
 	l := label{Report: it.report.ID, Note: strings.TrimSpace(a.Note), Sample: it.sample}
-	l.Callsign, l.Command, _ = strings.Cut(strings.Join(strings.Fields(a.Answer), " "), " ")
-	if _, ok := contextAircraft(l.Callsign, it.report.STTAircraft); l.Callsign != "" && !ok {
-		http.Error(w, fmt.Sprintf("%s is not an aircraft in the transmission's context", l.Callsign),
-			http.StatusBadRequest)
-		return
+	answer := strings.Join(strings.Fields(a.Answer), " ")
+	l.Callsign, l.Command, _ = strings.Cut(answer, " ")
+	for _, m := range stt.SplitMessages(answer) {
+		cs, _, _ := strings.Cut(m, " ")
+		if _, ok := contextAircraft(cs, it.report.STTAircraft); !ok {
+			http.Error(w, fmt.Sprintf("%s is not an aircraft in the transmission's context", cs),
+				http.StatusBadRequest)
+			return
+		}
 	}
 
 	result := saved{Passes: l.matches(it.shipped.Decoded, it.shipped.Transcript, it.aircraft)}

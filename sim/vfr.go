@@ -489,6 +489,12 @@ func (s *Sim) requestFlightFollowing(ac *Aircraft, tcp TCP) {
 	}
 }
 
+// requestsFlightFollowing reports whether the pilot asked for flight
+// following and no controller has taken the flight yet.
+func (ac *Aircraft) requestsFlightFollowing() bool {
+	return ac.RequestedFlightFollowing && !ac.IsAssociated()
+}
+
 // vfrPositionReference is what a VFR pilot describes their position relative
 // to in a flight following request: an airport, a VOR given by its
 // identifier, or a scenario reporting point.

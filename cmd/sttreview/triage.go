@@ -383,14 +383,24 @@ func restates(first, second string) bool {
 // commandsByCategory returns the commands of a decoder output that have a
 // category, by category.
 func commandsByCategory(decoded string) map[string][]string {
-	_, commands, _ := strings.Cut(decoded, " ")
 	m := make(map[string][]string)
-	for c := range strings.FieldsSeq(commands) {
+	for _, c := range outputCommands(decoded) {
 		if category := commandCategory(c); category != "" {
 			m[category] = append(m[category], c)
 		}
 	}
 	return m
+}
+
+// outputCommands returns the commands of all the messages of a decoder
+// output.
+func outputCommands(decoded string) []string {
+	var cmds []string
+	for _, m := range stt.SplitMessages(decoded) {
+		_, commands, _ := strings.Cut(m, " ")
+		cmds = append(cmds, strings.Fields(commands)...)
+	}
+	return cmds
 }
 
 func callsign(decoded string) string {
