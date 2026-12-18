@@ -154,7 +154,8 @@ func (sc *STARSComputer) Update(s *Sim) {
 			}
 			return false
 		}()
-		if ac.IsAssociated() && drop {
+		// Suspended flight plans are not eligible for automatic deletion (STARS 2.15.2).
+		if ac.IsAssociated() && drop && !ac.FlightPlan.Suspended {
 			fp := ac.DisassociateFlightPlan()
 			fp.DeleteTime = s.State.SimTime.Add(4 * time.Minute) // hold it for a bit before deleting
 			sc.FlightPlans = append(sc.FlightPlans, fp)

@@ -465,7 +465,8 @@ func (sp *Scope) getDatablock(ctx *scope.Context, trk sim.Track, sfp *sim.Flight
 	case SuspendedDatablock:
 		db := sp.sdbArena.AllocClear()
 
-		s := strconv.Itoa(sfp.CoastSuspendIndex)
+		// 5.4.3: a pound sign stands in for a missing tab line number.
+		s := util.Select(sfp.ListIndex == sim.UnsetSTARSListIndex, "#", strconv.Itoa(sfp.ListIndex))
 		if sp.currentPrefs().DisplaySuspendedTrackAltitude ||
 			state.SuspendedShowAltitudeEndTime.After(ctx.InterpolatedSimTime) && rt.Mode == av.TransponderModeAltitude {
 			s += " " + altitude

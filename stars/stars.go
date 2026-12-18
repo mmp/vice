@@ -100,8 +100,6 @@ type Scope struct {
 	RejectedPointOuts map[sim.ACID]any
 	ForceQLACIDs      map[sim.ACID]any
 
-	CoastSuspendIndex int // Next index to assign
-
 	// Hold for release callsigns we have seen but not released. (We need
 	// to track this since auto release only applies to new ones seen after
 	// it is enabled.)
@@ -408,7 +406,6 @@ func (sp *Scope) ResetSim(client *client.ControlClient, pl platform.Platform, lg
 	sp.showListFrames = false
 	sp.activeSpinner = nil
 	sp.OverrideDisplayRequestedAltitude = nil
-	sp.CoastSuspendIndex = 0
 	sp.DisplayBeaconCode = 0
 	sp.DisplayBeaconCodeEndTime = sim.Time{}
 	sp.wxHistoryDraw = 0

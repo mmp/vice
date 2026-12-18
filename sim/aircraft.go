@@ -1195,6 +1195,7 @@ func (ac *Aircraft) IsAssociated() bool {
 
 func (ac *Aircraft) AssociateFlightPlan(fp *FlightPlan) {
 	fp.Location = math.Point2LL{} // clear location in case it was an unsupported DB
+	fp.DeleteTime = Time{}        // in case it was dropped
 	ac.FlightPlan = fp
 }
 

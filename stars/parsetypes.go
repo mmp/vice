@@ -270,7 +270,7 @@ func (h *trackSuspendedIndexParser) Parse(sp *Scope, ctx *scope.Context, input *
 
 	trk, ok := util.SeqLookupFunc(maps.Values(ctx.Client.State.Tracks),
 		func(trk *sim.Track) bool {
-			return trk.IsAssociated() && trk.FlightPlan.Suspended && trk.FlightPlan.CoastSuspendIndex == listIndex
+			return trk.IsAssociated() && trk.FlightPlan.Suspended && trk.FlightPlan.ListIndex == listIndex
 		})
 	if !ok {
 		return nil, text, false, nil

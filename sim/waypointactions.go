@@ -44,7 +44,6 @@ func (s *Sim) applyWaypointActionEvent(ac *Aircraft, event av.WaypointActionEven
 		// Reassociate flight plan if controller dropped it
 		if sfp != nil && ac.IsUnassociated() {
 			s.STARSComputer.takeFlightPlanByACID(sfp.ACID)
-			sfp.DeleteTime = Time{}
 			sfp.OwningTCW = s.tcwForPosition(sfp.TrackingController)
 			ac.AssociateFlightPlan(sfp)
 			s.eventStream.Post(Event{

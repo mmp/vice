@@ -385,6 +385,7 @@ func registerOpsCommands() {
 		func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan, pos math.Point2LL) {
 			var spec sim.FlightPlanSpecifier
 			spec.Location.Set(pos)
+			spec.Suspended.Set(false)
 			modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
 		})
 
@@ -392,6 +393,7 @@ func registerOpsCommands() {
 	registerCommand(CommandModeInitiateControl, "[UNASSOC_FP] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2|FP_ALT_A][POS]",
 		func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan, spec sim.FlightPlanSpecifier, pos math.Point2LL) {
 			spec.Location.Set(pos)
+			spec.Suspended.Set(false)
 			spec.TrackingController.Set(ctx.UserPrimaryPosition())
 			modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
 		})
@@ -435,42 +437,46 @@ func registerOpsCommands() {
 			} else {
 				var spec sim.FlightPlanSpecifier
 				spec.Suspended.Set(true)
-				spec.CoastSuspendIndex.Set(sp.CoastSuspendIndex % 100)
 				if trk.FlightPlan.Rules == av.FlightRulesIFR {
 					// Suspending the flight plan clears these
 					spec.DisableMSAW.Set(false)
 					spec.DisableCA.Set(false)
 				}
-				sp.CoastSuspendIndex++
 				modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display */)
 				return nil
 			}
 		})
 
 	// 5.4.4 Unsuspend flight plan (p. 5-77)
-	unsuspendFP := func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
-		if trk.IsUnassociated() || !trk.FlightPlan.Suspended {
+	unsuspendFlightPlan := func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan, spec sim.FlightPlanSpecifier) error {
+		if !fp.Suspended {
 			return ErrIllegalTrack
 		}
-		var spec sim.FlightPlanSpecifier
 		spec.Suspended.Set(false)
-		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+		modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
 		return nil
+	}
+	unsuspendAndUpdateFP := func(sp *Scope, ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier) error {
+		if trk.IsUnassociated() {
+			return ErrIllegalTrack
+		}
+		return unsuspendFlightPlan(sp, ctx, trk.FlightPlan, spec)
+	}
+	unsuspendFP := func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
+		return unsuspendAndUpdateFP(sp, ctx, trk, sim.FlightPlanSpecifier{})
 	}
 	registerCommand(CommandModeInitiateControl, "[TRK_ACID]|[TRK_BCN]|[TRK_INDEX_SUSPENDED]", unsuspendFP)
-
-	unsuspendAndUpdateFP := func(sp *Scope, ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier) error {
-		if trk.IsUnassociated() || !trk.FlightPlan.Suspended {
-			return ErrIllegalTrack
-		}
-		spec.Suspended.Set(false)
-		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
-		return nil
-	}
 	registerCommand(CommandModeInitiateControl, "[TRK_ACID] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2]", unsuspendAndUpdateFP)
 	registerCommand(CommandModeInitiateControl, "[TRK_BCN] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2]", unsuspendAndUpdateFP)
 	registerCommand(CommandModeInitiateControl, "[TRK_INDEX_SUSPENDED] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2]", unsuspendAndUpdateFP)
 	registerCommand(CommandModeInitiateControl, "[*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2][SLEW]", unsuspendAndUpdateFP)
+
+	// A suspended flight plan whose aircraft is gone has no track.
+	registerCommand(CommandModeInitiateControl, "[UNASSOC_FP]",
+		func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan) error {
+			return unsuspendFlightPlan(sp, ctx, fp, sim.FlightPlanSpecifier{})
+		})
+	registerCommand(CommandModeInitiateControl, "[UNASSOC_FP] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2]", unsuspendFlightPlan)
 
 	registerCommand(CommandModeInitiateControl, "[TRK_ACID][SLEW]",
 		func(sp *Scope, ctx *scope.Context, trk1 *sim.Track, trk2 *sim.Track) error {
@@ -495,7 +501,7 @@ func registerOpsCommands() {
 		})
 	registerCommand(CommandModeInitiateControl, "[TRK_ACID] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2][SLEW]",
 		func(sp *Scope, ctx *scope.Context, trk1 *sim.Track, trk2 *sim.Track, spec sim.FlightPlanSpecifier) error {
-			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.CoastSuspendIndex != trk2.FlightPlan.CoastSuspendIndex {
+			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.ACID != trk2.FlightPlan.ACID {
 				return ErrIllegalTrack
 			}
 			return unsuspendAndUpdateFP(sp, ctx, trk1, spec)
@@ -509,7 +515,7 @@ func registerOpsCommands() {
 		})
 	registerCommand(CommandModeInitiateControl, "[TRK_INDEX_SUSPENDED] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2][SLEW]",
 		func(sp *Scope, ctx *scope.Context, trk1 *sim.Track, trk2 *sim.Track, spec sim.FlightPlanSpecifier) error {
-			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.CoastSuspendIndex != trk2.FlightPlan.CoastSuspendIndex {
+			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.ACID != trk2.FlightPlan.ACID {
 				return ErrIllegalTrack
 			}
 			return unsuspendAndUpdateFP(sp, ctx, trk1, spec)

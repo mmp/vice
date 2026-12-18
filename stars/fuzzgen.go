@@ -212,7 +212,7 @@ func (g *trackMatchGenerator) Generate(r *rand.Rand, ctx *GeneratorContext) Gene
 	case "TRK_INDEX":
 		return GeneratorResult{Text: fmt.Sprintf("%d", trk.FlightPlan.ListIndex)}
 	case "TRK_INDEX_SUSPENDED":
-		return GeneratorResult{Text: fmt.Sprintf("%d", trk.FlightPlan.CoastSuspendIndex)}
+		return GeneratorResult{Text: fmt.Sprintf("%d", trk.FlightPlan.ListIndex)}
 	default: // TRK_ACID
 		return GeneratorResult{Text: string(trk.FlightPlan.ACID)}
 	}

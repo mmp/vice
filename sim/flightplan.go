@@ -161,7 +161,7 @@ type FlightPlan struct {
 	QuickFlightPlan             bool
 	HoldState                   bool
 	Suspended                   bool
-	CoastSuspendIndex           int
+	CoastSuspendTime            Time // when the flight entered the Coast/Suspend list
 
 	// FDAMLeaderLineDirections holds the leader directions that FDAM regions
 	// set at specific TCPs ("New TCP Specific Leader Direction", DMS Table
@@ -494,7 +494,9 @@ func (fp *FlightPlan) Update(spec FlightPlanSpecifier, sim *Sim) (err error) {
 		fp.RNAV = !fp.RNAV
 	}
 	if spec.Location.IsSet {
+		// An unsupported data block is an active flight plan.
 		fp.Location = spec.Location.Get()
+		fp.DeleteTime = Time{}
 	}
 	if spec.PointOutHistory.IsSet {
 		fp.PointOutHistory = util.MapSlice(spec.PointOutHistory.Get(), func(s string) ControlPosition { return ControlPosition(s) })
@@ -525,9 +527,13 @@ func (fp *FlightPlan) Update(spec FlightPlanSpecifier, sim *Sim) (err error) {
 	}
 	if spec.Suspended.IsSet {
 		fp.Suspended = spec.Suspended.Get()
-	}
-	if spec.CoastSuspendIndex.IsSet {
-		fp.CoastSuspendIndex = spec.CoastSuspendIndex.Get()
+		if fp.Suspended {
+			fp.CoastSuspendTime = sim.State.SimTime
+			if fp.ListIndex == UnsetSTARSListIndex {
+				// The Coast/Suspend list numbers its flights first (STARS 2.15).
+				fp.ListIndex = sim.STARSComputer.getListIndex()
+			}
+		}
 	}
 	if spec.InhibitACTypeDisplay.IsSet {
 		fp.InhibitACTypeDisplay = spec.InhibitACTypeDisplay.Get()
@@ -598,7 +604,6 @@ type FlightPlanSpecifier struct {
 	QuickFlightPlan             util.Optional[bool]
 	HoldState                   util.Optional[bool]
 	Suspended                   util.Optional[bool]
-	CoastSuspendIndex           util.Optional[int]
 
 	InhibitACTypeDisplay      util.Optional[bool]
 	AutoHandoffInhibited      util.Optional[bool]
@@ -646,7 +651,6 @@ func (s FlightPlanSpecifier) GetFlightPlan(localPool *av.LocalSquawkCodePool,
 		QuickFlightPlan:             s.QuickFlightPlan.GetOr(false),
 		HoldState:                   s.HoldState.GetOr(false),
 		Suspended:                   s.Suspended.GetOr(false),
-		CoastSuspendIndex:           s.CoastSuspendIndex.GetOr(0),
 
 		InhibitACTypeDisplay:      s.InhibitACTypeDisplay.GetOr(false),
 		ForceACTypeDisplayEndTime: s.ForceACTypeDisplayEndTime.GetOr(Time{}),

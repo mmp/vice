@@ -6,6 +6,7 @@ package sim
 
 import (
 	"testing"
+	"time"
 
 	av "github.com/mmp/vice/aviation"
 )
@@ -92,5 +93,120 @@ func TestArrivalDropKeepsLocalDeparture(t *testing.T) {
 
 	if !ac.IsAssociated() {
 		t.Error("local flight climbing out was dropped in the arrival drop filter")
+	}
+}
+
+// A suspended flight plan is not eligible for automatic deletion: the arrival
+// drop filter leaves it associated, and it outlives its aircraft unless the
+// controller deleted the aircraft.
+func TestSuspendedFlightPlanIsNotDeletedAutomatically(t *testing.T) {
+	s := newSuspendTestSim()
+	s.State.FacilityAdaptation.Filters.ArrivalDrop = FilterRegions{{AirspaceVolume: bigCircle()}}
+	ac, fp := newHandoffTestTrack(s, "TST400")
+	fp.ExitFix, fp.Suspended = "JFK", true
+	s.STARSComputer.Update(s)
+	if !ac.IsAssociated() || !fp.DeleteTime.IsZero() {
+		t.Error("arrival drop filter dropped a suspended flight plan")
+	}
+
+	for _, tc := range []struct {
+		suspended bool
+		reason    DeleteReason
+		kept      bool
+	}{
+		{true, DeleteLanded, true},
+		{true, DeleteAtWaypoint, true},
+		{true, DeleteByController, false},
+		{false, DeleteLanded, false},
+	} {
+		s := newSuspendTestSim()
+		ac, fp := newHandoffTestTrack(s, "TST400")
+		fp.Suspended = tc.suspended
+		s.deleteAircraft(ac, tc.reason)
+
+		kept := s.STARSComputer.lookupFlightPlanByACID("TST400")
+		if (kept != nil) != tc.kept || kept != nil && !kept.DeleteTime.IsZero() {
+			t.Errorf("suspended %v, %s: kept %+v; want kept %v with no delete time",
+				tc.suspended, tc.reason, kept, tc.kept)
+		}
+	}
+}
+
+func newSuspendTestSim() *Sim {
+	s := newHandoffTestSim()
+	s.STARSComputer = makeSTARSComputer("TEST")
+	s.LocalCodePool = av.MakeLocalSquawkCodePool(av.LocalSquawkCodePoolSpecifier{})
+	s.ERAMComputer = &ERAMComputer{SquawkCodePool: av.MakeEnrouteSquawkCodePool(s.LocalCodePool)}
+	return s
+}
+
+// A suspended flight takes a tab line number from the shared pool if it has
+// none, so its Coast/Suspend list number is unique among all lists.
+func TestSuspendAssignsTabLineNumber(t *testing.T) {
+	s := newSuspendTestSim()
+	pending, err := s.STARSComputer.CreateFlightPlan(FlightPlan{ACID: "AAL1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, fp := newHandoffTestTrack(s, "N123AB")
+
+	var spec FlightPlanSpecifier
+	spec.Suspended.Set(true)
+	fp.Update(spec, s)
+	if fp.ListIndex == UnsetSTARSListIndex || fp.ListIndex == pending.ListIndex {
+		t.Errorf("suspended flight has tab line %d; pending flight has %d", fp.ListIndex, pending.ListIndex)
+	}
+	if fp.CoastSuspendTime != s.State.SimTime {
+		t.Errorf("entered the Coast/Suspend list at %v; want %v", fp.CoastSuspendTime, s.State.SimTime)
+	}
+
+	idx := fp.ListIndex
+	spec.Suspended.Set(false)
+	fp.Update(spec, s)
+	spec.Suspended.Set(true)
+	fp.Update(spec, s)
+	if fp.ListIndex != idx {
+		t.Errorf("suspending again changed the tab line from %d to %d", idx, fp.ListIndex)
+	}
+}
+
+// Deleting all aircraft also deletes the suspended flight plans of aircraft
+// that already left.
+func TestDeleteAllAircraftDeletesSuspendedFlightPlans(t *testing.T) {
+	s := newSuspendTestSim()
+	ac, fp := newHandoffTestTrack(s, "N123AB")
+	fp.Suspended = true
+	s.deleteAircraft(ac, DeleteLanded)
+	if s.STARSComputer.lookupFlightPlanByACID("N123AB") == nil {
+		t.Fatal("suspended flight plan was not kept")
+	}
+
+	if err := s.DeleteAllAircraft(E2ETCW()); err != nil {
+		t.Fatal(err)
+	}
+	if s.STARSComputer.lookupFlightPlanByACID("N123AB") != nil {
+		t.Error("suspended flight plan survived deleting all aircraft")
+	}
+}
+
+// A dropped flight plan that becomes active again, as an unsupported data
+// block or on a track, is no longer pending deletion.
+func TestReactivatedFlightPlanIsNotDeleted(t *testing.T) {
+	s := newSuspendTestSim()
+	ac, fp := newHandoffTestTrack(s, "N123AB")
+	s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans, ac.DisassociateFlightPlan())
+
+	fp.DeleteTime = s.State.SimTime.Add(4 * time.Minute)
+	var spec FlightPlanSpecifier
+	spec.Location.Set(ac.Position())
+	fp.Update(spec, s)
+	if !fp.DeleteTime.IsZero() {
+		t.Error("unsupported data block made from a dropped flight plan is still pending deletion")
+	}
+
+	fp.DeleteTime = s.State.SimTime.Add(4 * time.Minute)
+	ac.AssociateFlightPlan(fp)
+	if !fp.DeleteTime.IsZero() {
+		t.Error("flight plan associated to a track is still pending deletion")
 	}
 }

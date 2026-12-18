@@ -245,7 +245,13 @@ func (s *Sim) deleteAircraft(ac *Aircraft, reason DeleteReason) {
 	if fp != nil {
 		delete(s.Handoffs, fp.ACID)
 		delete(s.DeferredOnCourse, fp.ACID)
-		s.deleteFlightPlan(fp)
+		if fp.Suspended && reason != DeleteByController {
+			// A suspended flight plan stays in the Coast/Suspend list until
+			// the controller terminates it (STARS 2.15.2).
+			s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans, fp)
+		} else {
+			s.deleteFlightPlan(fp)
+		}
 	}
 
 	s.lg.Info("deleted aircraft", slog.String("adsb_callsign", string(ac.ADSBCallsign)))
@@ -267,6 +273,13 @@ func (s *Sim) DeleteAllAircraft(tcw TCW) error {
 	s.clearDepartureQueues()
 	// and the arrivals and overflights waiting at their spawn points.
 	s.discardReadyInbounds(DeleteByController, func(string, *Aircraft) bool { return true })
+	// and the suspended flight plans of aircraft that already left.
+	s.STARSComputer.FlightPlans = slices.DeleteFunc(s.STARSComputer.FlightPlans, func(fp *FlightPlan) bool {
+		if fp.Suspended {
+			s.deleteFlightPlan(fp)
+		}
+		return fp.Suspended
+	})
 
 	s.publish()
 	return nil

@@ -6,7 +6,6 @@ package stars
 
 import (
 	"fmt"
-	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -422,7 +421,7 @@ func (sp *Scope) drawVFRList(ctx *scope.Context, drawExtent math.Extent2D, style
 	vfr := util.FilterSlice(ctx.Client.State.UnassociatedFlightPlans,
 		func(fp *sim.FlightPlan) bool {
 			// Only include NAS VFR flight plans.
-			return fp.Rules != av.FlightRulesIFR && fp.Location.IsZero() && fp.PlanType == sim.LocalEnroute
+			return fp.Rules != av.FlightRulesIFR && fp.Location.IsZero() && fp.PlanType == sim.LocalEnroute && !fp.Suspended
 		})
 
 	for _, fp := range vfr {
@@ -477,8 +476,8 @@ func (sp *Scope) drawTABList(ctx *scope.Context, drawExtent math.Extent2D, style
 				}
 			}
 
-			if !fp.Location.IsZero() {
-				// Unsupported DBs aren't included in the list.
+			if !fp.Location.IsZero() || fp.Suspended {
+				// Unsupported DBs and suspended flight plans aren't included in the list.
 				return false
 			}
 
@@ -647,36 +646,44 @@ func (sp *Scope) drawAlertList(ctx *scope.Context, drawExtent math.Extent2D, sty
 }
 
 func (sp *Scope) drawCoastList(ctx *scope.Context, drawExtent math.Extent2D, style renderer.TextStyle, td *renderer.TextDrawBuilder) listFrame {
-	// Get suspended tracks (coast not yet supported)
-	tracks := slices.Collect(util.FilterSeq(maps.Values(ctx.Client.State.Tracks),
-		func(t *sim.Track) bool { return t.IsAssociated() && t.FlightPlan.Suspended }))
-	// Sort by list index
-	slices.SortFunc(tracks,
-		func(a, b *sim.Track) int { return a.FlightPlan.CoastSuspendIndex - b.FlightPlan.CoastSuspendIndex })
+	// Suspended flight plans (coast not yet supported), including those
+	// whose aircraft are gone.
+	var fps []*sim.FlightPlan
+	for _, trk := range ctx.Client.State.Tracks {
+		if trk.IsAssociated() && trk.FlightPlan.Suspended {
+			fps = append(fps, trk.FlightPlan)
+		}
+	}
+	for _, fp := range ctx.Client.State.UnassociatedFlightPlans {
+		if fp.Suspended && fp.DeleteTime.IsZero() {
+			fps = append(fps, fp)
+		}
+	}
+	// 2.15.2: the most recent entry is at the bottom.
+	slices.SortFunc(fps, func(a, b *sim.FlightPlan) int { return a.CoastSuspendTime.Compare(b.CoastSuspendTime) })
 
 	ps := sp.currentPrefs()
 	return sp.drawSystemList(ctx, drawExtent, &ps.CoastList.Position, style, td, ListFormatter{
 		Title:      "COAST/SUSPEND",
 		FrameTitle: "COAST/SUSPEND (TC)",
-		Lines:      max(len(tracks), ps.CoastList.Lines), // Show all suspended tracks
-		Entries:    len(tracks),
+		Lines:      max(len(fps), ps.CoastList.Lines), // Show all suspended flight plans
+		Entries:    len(fps),
 		FormatLine: func(idx int, sb *strings.Builder) {
-			trk := tracks[idx]
-			fp := trk.FlightPlan
+			fp := fps[idx]
 			sb.WriteString(sp.formatListEntry(ctx, ctx.FacilityAdaptation.Lists.CoastSuspend.Format, fp,
 				map[string]func() string{
 					"ALT": func() string {
 						// For suspended, we always just show altitude (of one sort or another)
-						if rt := sp.radarTrack(trk.ADSBCallsign); rt.Mode == av.TransponderModeAltitude {
+						trk, ok := ctx.Client.State.GetTrackByACID(fp.ACID)
+						if !ok {
+							return "NT" // no track
+						} else if rt := sp.radarTrack(trk.ADSBCallsign); rt.Mode == av.TransponderModeAltitude {
 							return fmt.Sprintf("%03d", int(rt.TransponderAltitude+50)/100)
 						} else if fp.PilotReportedAltitude != 0 {
 							return fmt.Sprintf("%03d", fp.PilotReportedAltitude)
 						} else {
 							return "RDR"
 						}
-					},
-					"INDEX": func() string {
-						return fmt.Sprintf("%2d", fp.CoastSuspendIndex)
 					},
 				}))
 		},
