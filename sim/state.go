@@ -395,9 +395,9 @@ func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.M
 			ss.DepartureAirports[name] = nil
 
 			ap := db.DB.Airports[name]
-			windDir := model.Lookup(ap.Location, float32(ap.Elevation), startTime).WindDirection()
-			if rwy, _ := ap.SelectBestRunway(windDir, ss.MagneticVariation); rwy != nil {
-				ss.VFRRunways[name] = *rwy
+			wind := model.Lookup(ap.Location, float32(ap.Elevation), startTime).WindDirection()
+			if rwy, ok := ss.selectVFRRunway(ap, wind); ok {
+				ss.VFRRunways[name] = rwy
 			} else {
 				lg.Errorf("%s: unable to find runway for VFRs", name)
 			}

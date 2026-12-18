@@ -65,10 +65,9 @@ func (s *Sim) vfrRunwayId(airport av.ICAOAirportCode) av.RunwayID {
 
 // vfrRunway returns the runway VFR traffic uses at the given airport, along
 // with its opposite end. Like the IFR runway configuration, it doesn't change
-// during the sim: airports with VFR departures have theirs chosen from the
-// wind when the sim is created and any other airport from the wind the first
-// time it's needed there, so that pattern aircraft, VFR departures, and VFR
-// arrivals always agree on it.
+// during the sim: airports with VFR departures have theirs chosen when the sim
+// is created and any other airport the first time it's needed there, so that
+// pattern aircraft, VFR departures, and VFR arrivals always agree on it.
 func (s *Sim) vfrRunway(airport av.ICAOAirportCode) (rwy, opp av.Runway, ok bool) {
 	rwy, ok = s.State.VFRRunways[airport]
 	if !ok {
@@ -76,16 +75,59 @@ func (s *Sim) vfrRunway(airport av.ICAOAirportCode) (rwy, opp av.Runway, ok bool
 		if !found {
 			return av.Runway{}, av.Runway{}, false
 		}
-		as := s.wxModel.Lookup(faaAP.Location, float32(faaAP.Elevation), s.State.SimTime.Time())
-		r, _ := faaAP.SelectBestRunway(as.WindDirection(), s.State.MagneticVariation)
-		if r == nil {
+		wind := s.wxModel.Lookup(faaAP.Location, float32(faaAP.Elevation), s.State.SimTime.Time()).WindDirection()
+		if rwy, ok = s.State.selectVFRRunway(faaAP, wind); !ok {
 			return av.Runway{}, av.Runway{}, false
 		}
-		rwy = *r
 		s.State.VFRRunways[airport] = rwy
 	}
 	opp, ok = av.LookupOppositeRunway(db.Lookups{}, airport, rwy.Id)
 	return rwy, opp, ok
+}
+
+// selectVFRRunway returns the runway VFR traffic uses at ap. Where the
+// scenario has runways in use there, it is the shortest of them, which leaves
+// the longer ones to the IFR traffic; between two of the same length, it is
+// the one more nearly into the wind. Elsewhere it is the runway most nearly
+// into the wind.
+func (ss *CommonState) selectVFRRunway(ap db.Airport, wind math.TrueHeading) (av.Runway, bool) {
+	var active []av.Runway
+	addRunway := func(airport av.ICAOAirportCode, id av.RunwayID) {
+		id = id.Base()
+		if airport != ap.Id || slices.ContainsFunc(active, func(r av.Runway) bool { return r.Id == id }) {
+			return
+		}
+		if _, ok := ap.RunwayLength(id); !ok {
+			return
+		}
+		if i := slices.IndexFunc(ap.Runways, func(r av.Runway) bool { return r.Id == id }); i != -1 {
+			active = append(active, ap.Runways[i])
+		}
+	}
+	for _, r := range ss.DepartureRunways {
+		addRunway(r.Airport, r.Runway)
+	}
+	for _, r := range ss.ArrivalRunways {
+		addRunway(r.Airport, r.Runway)
+	}
+
+	if len(active) == 0 {
+		rwy, _ := ap.SelectBestRunway(wind, ss.MagneticVariation)
+		if rwy == nil {
+			return av.Runway{}, false
+		}
+		return *rwy, true
+	}
+
+	windHeading := math.TrueToMagnetic(wind, ss.MagneticVariation)
+	length := func(r av.Runway) float32 {
+		l, _ := ap.RunwayLength(r.Id)
+		return l
+	}
+	return slices.MinFunc(active, func(a, b av.Runway) int {
+		return cmp.Or(cmp.Compare(length(a), length(b)),
+			cmp.Compare(math.HeadingDifference(windHeading, a.Heading), math.HeadingDifference(windHeading, b.Heading)))
+	}), true
 }
 
 // patternBuilder creates waypoints offset from a runway threshold.
@@ -530,8 +572,9 @@ func (s *Sim) sequenceVFRLanding(ac *Aircraft) {
 }
 
 // enterPattern sends a VFR arrival to the runway, either straight in or via
-// a 45-degree entry to downwind depending on the angle it's coming from and
-// whether the final is clear.
+// a 45-degree entry to downwind depending on the angle it's coming from,
+// whether the final is clear, and whether the field's arrival area has room
+// for a straight-in.
 func (s *Sim) enterPattern(ac *Aircraft, airport av.ICAOAirportCode) {
 	rwy, opp, ok := s.vfrRunway(airport)
 	if !ok {
@@ -543,9 +586,11 @@ func (s *Sim) enterPattern(ac *Aircraft, airport av.ICAOAirportCode) {
 		return
 	}
 
-	ceiling, _ := s.vfrTerminalCeiling(faaAP)
+	area := s.vfrArrivalArea(faaAP)
+	ceiling := area.ceiling
 	hdgToRwy := math.Heading2LL(ac.Position(), rwy.Threshold)
-	if math.HeadingDifference(hdgToRwy, math.MagneticToTrue(rwy.Heading, s.State.MagneticVariation)) <= 60 && s.finalClear(airport) {
+	if area.straightIn && math.HeadingDifference(hdgToRwy, math.MagneticToTrue(rwy.Heading, s.State.MagneticVariation)) <= 60 &&
+		s.finalClear(airport) {
 		ac.Nav.FlyRoute(generateStraightInWaypoints(rwy, faaAP.Elevation, ceiling,
 			s.State.MagneticVariation))
 		s.lg.Info("VFR arrival straight-in",
@@ -709,19 +754,24 @@ func (s *Sim) finalClear(airport av.ICAOAirportCode) bool {
 	return true
 }
 
-// A VFR arrival holding for the pattern orbits vfrOrbitRadius nm around a
-// point vfrOrbitOffset nm right of the runway threshold, give or take
-// vfrOrbitScatter nm each way.
+// A VFR arrival holding for the pattern orbits vfrOrbitRadius nm around the
+// orbit center of the field's arrival area, give or take vfrOrbitScatter nm
+// each way. The center is vfrOrbitOffset nm right of the runway threshold
+// unless the airspace there leaves less room than elsewhere. vfrOrbitReach is
+// how far from the center the orbit can go, and vfrOrbitClearance is how far
+// it stays from the pattern, its entries, and the straight-in.
 const (
-	vfrOrbitOffset  = 3
-	vfrOrbitScatter = 0.5
-	vfrOrbitRadius  = 1
+	vfrOrbitOffset    = 3
+	vfrOrbitScatter   = 0.25
+	vfrOrbitRadius    = 0.75
+	vfrOrbitReach     = vfrOrbitRadius + vfrOrbitScatter*math.Sqrt2
+	vfrOrbitClearance = 0.3
 )
 
-// generateOrbitWaypoints returns 4 waypoints forming a ~1nm-radius left
-// circle centered ~3nm to the right of the runway (opposite the pattern
-// side) near TPA. The center and altitude are randomized slightly so
-// multiple arrivals don't stack on top of each other.
+// generateOrbitWaypoints returns 4 waypoints forming a left circle around
+// the orbit center of the airport's arrival area near TPA. The center and
+// altitude are randomized slightly so multiple arrivals don't stack on top
+// of each other.
 func (s *Sim) generateOrbitWaypoints(airport av.ICAOAirportCode) []av.Waypoint {
 	rwy, _, ok := s.vfrRunway(airport)
 	if !ok {
@@ -731,21 +781,19 @@ func (s *Sim) generateOrbitWaypoints(airport av.ICAOAirportCode) []av.Waypoint {
 	if !ok {
 		return nil
 	}
+	area := s.vfrArrivalArea(faaAP)
 
 	// Randomize altitude ±200ft around TPA, staying under any airspace over
 	// the orbit.
 	tpa := float32(faaAP.Elevation+vfrPatternAltitude) + float32(s.Rand.Intn(401)-200)
-	if ceiling, ok := s.vfrTerminalCeiling(faaAP); ok {
-		tpa = min(tpa, float32(ceiling))
+	if area.ceiling > 0 {
+		tpa = min(tpa, float32(area.ceiling))
 	}
 
 	depHdg := math.MagneticToTrue(rwy.Heading, s.State.MagneticVariation)
-	// Right of runway (opposite the left-traffic pattern side).
-	rightHdg := math.NormalizeHeading(depHdg + 90)
-
-	lateralDist := s.Rand.Float32Range(vfrOrbitOffset-vfrOrbitScatter, vfrOrbitOffset+vfrOrbitScatter)
+	lateralDist := s.Rand.Float32Range(-vfrOrbitScatter, vfrOrbitScatter)
 	alongDist := s.Rand.Float32Range(-vfrOrbitScatter, vfrOrbitScatter)
-	center := math.Offset2LL(rwy.Threshold, rightHdg, lateralDist)
+	center := math.Offset2LL(area.orbit, depHdg+90, lateralDist)
 	center = math.Offset2LL(center, depHdg, alongDist)
 
 	wps := make([]av.Waypoint, 4)

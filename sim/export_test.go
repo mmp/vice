@@ -66,6 +66,8 @@ func NewTestSim(lg *log.Logger) *Sim {
 		FutureFieldChecks:   make(map[av.ADSBCallsign]*FutureFieldCheck),
 		FutureTrafficChecks: make(map[av.ADSBCallsign]*FutureTrafficCheck),
 		ATISChangedTime:     make(map[av.ICAOAirportCode]Time),
+		vfrAirspace:         db.MakeAirspaceGrid(nil),
+		vfrArrivalAreas:     make(map[av.ICAOAirportCode]vfrArrivalArea),
 	}
 }
 

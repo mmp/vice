@@ -247,7 +247,9 @@ type vfrFlight struct {
 func (f vfrFlight) currentRate() float32 { return f.rate }
 
 // makeVFRTraffic returns the sim's VFR traffic without regard to the
-// conditions.
+// conditions. It leaves out the flights to fields that have no room for VFR
+// arrivals under their airspace; the other flights from the same airport
+// make up their share of its departures.
 func (s *Sim) makeVFRTraffic() *vfrTraffic {
 	t := &vfrTraffic{}
 	addAirport := func(icao av.ICAOAirportCode, rate float32) {
@@ -272,6 +274,9 @@ func (s *Sim) makeVFRTraffic() *vfrTraffic {
 		depart := t.airports[i].icao
 		addFlight := func(arrive int, fleet string, route []av.Waypoint, rate float32) {
 			icao := t.airports[arrive].icao
+			if _, ok := s.vfrTerminalCeiling(db.DB.Airports[icao]); !ok {
+				return
+			}
 			distance := math.NMDistance2LL(db.DB.Airports[depart].Location, db.DB.Airports[icao].Location)
 			t.airports[i].flights = append(t.airports[i].flights, vfrFlight{
 				arrive:       icao,
@@ -312,7 +317,7 @@ func (t *vfrTraffic) updateShares() {
 		ap := &t.airports[i]
 		ap.pattern = ap.time.local * ap.weather.local
 
-		var rate float32
+		var rate, bestRate float32
 		for j := range ap.flights {
 			f := &ap.flights[j]
 			arrive := t.airports[f.arriveIndex].weather
@@ -322,11 +327,12 @@ func (t *vfrTraffic) updateShares() {
 				f.rate = f.bestRate * ap.time.local * min(ap.weather.local, arrive.local)
 			}
 			rate += f.rate
+			bestRate += f.bestRate
 		}
-		if ap.rate > 0 {
-			ap.departures = rate / ap.rate
+		if bestRate > 0 {
+			ap.departures = rate / bestRate
 		}
-		best += ap.rate
+		best += bestRate
 		current += rate
 	}
 	if best > 0 {

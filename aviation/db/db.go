@@ -590,12 +590,23 @@ func (ap Airport) ValidRunways() string {
 func (ap Airport) LongestRunwayFeet() float32 {
 	var longest float32
 	for _, r := range ap.Runways {
-		opp := r.Id.Opposite()
-		if i := slices.IndexFunc(ap.Runways, func(o av.Runway) bool { return o.Id == opp }); i != -1 {
-			longest = max(longest, math.NMDistance2LL(r.Start, ap.Runways[i].Start))
+		if length, ok := ap.RunwayLength(r.Id); ok {
+			longest = max(longest, length)
 		}
 	}
 	return longest * math.NauticalMilesToFeet
+}
+
+// RunwayLength returns the full length in nm of the runway that has the given
+// end, measured between the ends of the pavement rather than between
+// thresholds. It reports false if the CIFP does not give both of its ends.
+func (ap Airport) RunwayLength(id av.RunwayID) (float32, bool) {
+	i := slices.IndexFunc(ap.Runways, func(r av.Runway) bool { return r.Id == id })
+	j := slices.IndexFunc(ap.Runways, func(r av.Runway) bool { return r.Id == id.Opposite() })
+	if i == -1 || j == -1 {
+		return 0, false
+	}
+	return math.NMDistance2LL(ap.Runways[i].Start, ap.Runways[j].Start), true
 }
 
 func PrintCIFPRoutes(airport av.ICAOAirportCode) error {

@@ -519,42 +519,55 @@ func TestDetourAroundAirspace(t *testing.T) {
 	}
 }
 
-// TestVFRTerminalCeiling checks that airspace keeps VFR arrivals from a field
-// only when it lies over where they fly.
-// XTST's runway 9 runs east from the origin, so its left-traffic pattern is
-// to the north and the orbit that arrivals hold in is centered 3nm south of
-// the threshold.
-func TestVFRTerminalCeiling(t *testing.T) {
+// TestVFRArrivalArea checks that airspace keeps VFR arrivals from a field
+// only when it lies over the pattern, that the holding orbit moves away from
+// airspace that it or the way out of it runs into, and that arrivals fly no
+// straight-in where airspace is in its way.
+// XTST's runway 9 runs east from the origin for 2nm, so its left-traffic
+// pattern is to the north and the orbit that arrivals hold in is usually
+// centered 3nm south of the threshold.
+func TestVFRArrivalArea(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 	ap := db.DB.Airports["XTST"]
+	usual := math.NM2LL([2]float32{0, -vfrOrbitOffset}, testNmPerLongitude)
 
 	for _, tc := range []struct {
-		name    string
-		vol     *av.AirspaceVolume
-		ceiling int
+		name       string
+		vol        *av.AirspaceVolume
+		ceiling    int
+		straightIn bool
+		moved      bool
 	}{
-		{"beside the pattern", testAirspaceBox(-1, 3, 3, 5, 0, 10000), maxVFRAltitude},
-		{"over the downwind", testAirspaceBox(-1, 0.5, 3, 5, 0, 10000), 0},
-		{"over the orbit", testAirspaceBox(-1, -5, 1, -4.5, 0, 10000), 0},
-		{"between orbit and pattern", testAirspaceBox(0.4, -0.8, 0.6, -0.6, 0, 10000), 0},
-		{"between orbit and pattern with room", testAirspaceBox(0.4, -0.8, 0.6, -0.6, 4000, 10000), 3500},
-		{"from scattered orbit to pattern", testAirspaceBox(1.2, -0.8, 1.3, -0.6, 0, 10000), 0},
-		{"between orbit and straight in", testAirspaceBox(-1.85, -1, -1.75, -0.8, 0, 10000), 0},
-		{"over the pattern with room", testAirspaceBox(-1, 0.5, 3, 5, 4000, 10000), 3500},
+		{"beside the pattern", testAirspaceBox(-1, 3, 3, 5, 0, 10000), maxVFRAltitude, true, false},
+		{"over the downwind", testAirspaceBox(-1, 0.5, 3, 5, 0, 10000), 0, false, false},
+		{"over the pattern with room", testAirspaceBox(-1, 0.5, 3, 5, 4000, 10000), 3500, true, false},
+		{"over the usual orbit", testAirspaceBox(-1, -3.5, 1, -2.5, 0, 10000), maxVFRAltitude, true, true},
+		{"between orbit and pattern", testAirspaceBox(0.4, -0.8, 0.6, -0.6, 0, 10000), maxVFRAltitude, true, true},
+		{"between orbit and pattern with room", testAirspaceBox(0.4, -0.8, 0.6, -0.6, 4000, 10000), 3500, true, false},
+		{"between orbit and straight in", testAirspaceBox(-1.85, -1, -1.75, -0.8, 0, 10000), maxVFRAltitude, true, true},
+		{"over the straight in", testAirspaceBox(-1.5, -0.1, -1, 0.1, 0, 10000), maxVFRAltitude, false, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			s := NewTestSim(testLogger())
 			s.State.NmPerLongitude = testNmPerLongitude
 			s.State.VFRRunways[ap.Id] = ap.Runways[0]
 			s.vfrAirspace = db.MakeAirspaceGrid([]*av.AirspaceVolume{tc.vol})
-			s.vfrTerminalAlts = make(map[av.ICAOAirportCode]int)
 
-			ceiling, ok := s.vfrTerminalCeiling(ap)
-			if ceiling != tc.ceiling {
-				t.Errorf("got ceiling %d, want %d", ceiling, tc.ceiling)
+			area := s.vfrArrivalArea(ap)
+			if area.ceiling != tc.ceiling {
+				t.Errorf("got ceiling %d, want %d", area.ceiling, tc.ceiling)
 			}
-			if ok != (tc.ceiling > 0) {
-				t.Errorf("got arrival allowed %v, want %v", ok, tc.ceiling > 0)
+			if tc.ceiling == 0 {
+				return
+			}
+			if area.straightIn != tc.straightIn {
+				t.Errorf("got straight-in %v, want %v", area.straightIn, tc.straightIn)
+			}
+			if moved := area.orbit != usual; moved != tc.moved {
+				t.Errorf("got orbit at %v, moved %v; want moved %v", math.LL2NM(area.orbit, testNmPerLongitude), moved, tc.moved)
+			}
+			if tc.ceiling == maxVFRAltitude && tc.vol.Near(area.orbit, vfrOrbitReach) {
+				t.Errorf("orbit at %v reaches the airspace", math.LL2NM(area.orbit, testNmPerLongitude))
 			}
 		})
 	}

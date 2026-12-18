@@ -194,7 +194,7 @@ type Sim struct {
 	bravoAirspace   *db.AirspaceGrid
 	vfrAirspace     *db.AirspaceGrid // Class B and C and the special use airspace VFR flights avoid
 	terrain         *db.TerrainGrid
-	vfrTerminalAlts map[av.ICAOAirportCode]int
+	vfrArrivalAreas map[av.ICAOAirportCode]vfrArrivalArea
 	vfrTakeoffs     map[av.ICAOAirportCode][2]math.Point2LL
 
 	vfrTraffic *vfrTraffic // use currentVFRTraffic

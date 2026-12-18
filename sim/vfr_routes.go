@@ -5,6 +5,7 @@
 package sim
 
 import (
+	"cmp"
 	"fmt"
 	"iter"
 	"slices"
@@ -43,82 +44,160 @@ const vfrPatternAltitude = 1000
 
 const vfrPatternMinRoom = 500
 
-// vfrTerminalCeiling returns the highest altitude a VFR arrival can use while
-// maneuvering at ap and stay clear of the airspace VFR flights avoid. It
-// reports false where there is no room above the pattern to do that:
-// entering such a field means entering the airspace, which is not something
-// we fly, so no VFR is sent there. The answer depends only on the airspace
-// and the field, so it is worked out once per airport.
-func (s *Sim) vfrTerminalCeiling(ap db.Airport) (int, bool) {
-	if alt, ok := s.vfrTerminalAlts[ap.Id]; ok {
-		return alt, alt > 0
-	}
-
-	// Arrivals maneuver at every altitude from the pattern up to the
-	// ceiling, so they stay under the airspace over where they fly rather
-	// than passing over it as a route may.
-	ceiling := util.ReduceMin(slices.Values(s.vfrArrivalAirspace(ap)), maxVFRAltitude, func(vol *av.AirspaceVolume) int {
-		return underFloor(vol.Floor)
-	})
-
-	if ceiling < ap.Elevation+vfrPatternMinRoom {
-		ceiling = 0
-	}
-	s.vfrTerminalAlts[ap.Id] = ceiling
-	return ceiling, ceiling > 0
+// vfrArrivalArea is where VFR arrivals maneuver at a field: the pattern, the
+// 45-degree entry that joins it, the straight-in if they may fly one, and the
+// orbit they hold in while the pattern is full. ceiling is the highest
+// altitude at which all of it is under the airspace that VFR flights avoid:
+// arrivals maneuver at every altitude from the pattern up to it, so they stay
+// under the airspace over where they fly rather than passing over it as a
+// route may.
+// It is zero where there is no room above the pattern for that: entering
+// such a field means entering the airspace, which is not something we fly,
+// so no VFR is sent there.
+type vfrArrivalArea struct {
+	orbit      math.Point2LL // the orbit's center before it is scattered
+	straightIn bool
+	ceiling    int
 }
 
-// vfrArrivalAirspace returns the avoided airspace over where VFR arrivals fly
-// at ap: the traffic pattern for its VFR runway, the 45-degree entry and
-// straight-in that join it, the orbits they hold in while it is full, and
-// the connections from those orbits to the entries.
-// Airspace beside the field leaves room for its traffic on the other side.
-func (s *Sim) vfrArrivalAirspace(ap db.Airport) []*av.AirspaceVolume {
+// vfrTerminalCeiling returns the ceiling of the arrival area at ap and
+// whether VFR arrivals can go there.
+func (s *Sim) vfrTerminalCeiling(ap db.Airport) (int, bool) {
+	area := s.vfrArrivalArea(ap)
+	return area.ceiling, area.ceiling > 0
+}
+
+// vfrArrivalArea returns the arrival area at ap. It depends only on the
+// airspace and the field's VFR runway, so it is worked out once per airport.
+func (s *Sim) vfrArrivalArea(ap db.Airport) vfrArrivalArea {
+	if area, ok := s.vfrArrivalAreas[ap.Id]; ok {
+		return area
+	}
+	area := s.makeVFRArrivalArea(ap)
+	s.vfrArrivalAreas[ap.Id] = area
+	return area
+}
+
+// makeVFRArrivalArea finds the arrival area at ap. The orbit goes where
+// there is the most room under the airspace, up to pattern altitude, and
+// where arrivals can fly a straight-in if there is such a place, as close as
+// possible to vfrOrbitOffset nm right of the runway threshold.
+// The candidates for it are 1.5 to 4nm from the middle of the runway, every
+// 15 degrees around it, where the scattered orbit stays clear of the
+// pattern, the entries, and the straight-in. Arrivals fly the straight-in
+// only if it and the way to it from the orbit are under the airspace too.
+func (s *Sim) makeVFRArrivalArea(ap db.Airport) vfrArrivalArea {
 	rwy, opp, ok := s.vfrRunway(ap.Id)
 	if !ok {
-		return nil
+		return vfrArrivalArea{ceiling: maxVFRAltitude}
 	}
-	magneticVariation := s.State.MagneticVariation
+	magneticVariation, nmPerLongitude := s.State.MagneticVariation, s.State.NmPerLongitude
+	depHdg := math.MagneticToTrue(rwy.Heading, magneticVariation)
+	usual := math.Offset2LL(rwy.Threshold, depHdg+90, vfrOrbitOffset)
 
-	rightHdg := math.MagneticToTrue(rwy.Heading, magneticVariation) + 90
-	orbit := math.Offset2LL(rwy.Threshold, rightHdg, vfrOrbitOffset)
-	orbitRadius := float32(vfrOrbitRadius + vfrOrbitScatter*math.Sqrt2)
-	vols := s.vfrAirspace.Near(orbit, orbitRadius)
-	include := func(more []*av.AirspaceVolume) {
-		for _, vol := range more {
-			if !slices.Contains(vols, vol) {
-				vols = append(vols, vol)
-			}
-		}
+	ceilingUnder := func(vols []*av.AirspaceVolume) int {
+		return util.ReduceMin(slices.Values(vols), maxVFRAltitude, func(vol *av.AirspaceVolume) int {
+			return underFloor(vol.Floor)
+		})
 	}
-
-	entries := [][]av.Waypoint{
-		generatePatternEntryWaypoints(rwy, opp, ap.Elevation, maxVFRAltitude, 1, magneticVariation),
-		generateStraightInWaypoints(rwy, ap.Elevation, maxVFRAltitude, magneticVariation),
-	}
-	for _, wps := range entries {
-		// An arrival can leave any point of its scattered orbit for the
-		// first entry waypoint. These segments fill a disk that shrinks
-		// from orbitRadius at the orbit center to zero at the entry.
-		// Cover each interval with a disk at its midpoint, using the
-		// interval's largest radius plus half its length so there are no
-		// gaps. The 0.25nm spacing keeps Near's radius below its 2nm limit.
-		entry := wps[0].Location
-		distance := math.NMDistance2LL(orbit, entry)
-		n := max(1, int(math.Ceil(distance/0.25)))
-		for i := range n {
-			p := math.Point2LL(math.Lerp2f((float32(i)+0.5)/float32(n), orbit, entry))
-			radius := (1-float32(i)/float32(n))*orbitRadius + distance/(2*float32(n))
-			include(s.vfrAirspace.Near(p, radius))
-		}
-	}
-	for _, wps := range append(entries,
-		generatePatternLap(rwy, opp, ap.Elevation, maxVFRAltitude, 1, magneticVariation)) {
+	ceilingAlong := func(wps []av.Waypoint) int {
+		ceiling := maxVFRAltitude
 		for i := 1; i < len(wps); i++ {
-			include(s.vfrAirspace.Crossed(wps[i-1].Location, wps[i].Location))
+			ceiling = min(ceiling, ceilingUnder(s.vfrAirspace.Crossed(wps[i-1].Location, wps[i].Location)))
+		}
+		return ceiling
+	}
+
+	lap := generatePatternLap(rwy, opp, ap.Elevation, maxVFRAltitude, 1, magneticVariation)
+	entry := generatePatternEntryWaypoints(rwy, opp, ap.Elevation, maxVFRAltitude, 1, magneticVariation)
+	straightIn := generateStraightInWaypoints(rwy, ap.Elevation, maxVFRAltitude, magneticVariation)
+	lowest := ap.Elevation + vfrPatternMinRoom
+	patternCeiling := min(ceilingAlong(lap), ceilingAlong(entry))
+	if patternCeiling < lowest {
+		return vfrArrivalArea{orbit: usual}
+	}
+	straightInCeiling := ceilingAlong(straightIn)
+
+	var flown [][2][2]float32
+	for _, wps := range [][]av.Waypoint{lap, entry, straightIn} {
+		for i := 1; i < len(wps); i++ {
+			flown = append(flown, [2][2]float32{math.LL2NM(wps[i-1].Location, nmPerLongitude),
+				math.LL2NM(wps[i].Location, nmPerLongitude)})
 		}
 	}
-	return vols
+	clearOfFlown := func(p math.Point2LL) bool {
+		pnm := math.LL2NM(p, nmPerLongitude)
+		return !slices.ContainsFunc(flown, func(seg [2][2]float32) bool {
+			return math.PointSegmentDistance(pnm, seg[0], seg[1]) < vfrOrbitReach+vfrOrbitClearance
+		})
+	}
+
+	candidates := []math.Point2LL{usual}
+	mid := math.Point2LL(math.Lerp2f(0.5, rwy.Threshold, opp.Threshold))
+	for d := float32(1.5); d <= 4; d += 0.25 {
+		for hdg := 0; hdg < 360; hdg += 15 {
+			candidates = append(candidates, math.Offset2LL(mid, depHdg+math.TrueHeading(hdg), d))
+		}
+	}
+	slices.SortStableFunc(candidates, func(a, b math.Point2LL) int {
+		return cmp.Compare(math.NMDistance2LL(a, usual), math.NMDistance2LL(b, usual))
+	})
+
+	// More room, up to pattern altitude, matters most, and then being able to
+	// fly a straight-in; the candidates are in order of distance from the
+	// usual place, so the first of the best is the closest to it.
+	fullRoom := ap.Elevation + vfrPatternAltitude
+	better := func(a, b vfrArrivalArea) bool {
+		return cmp.Or(cmp.Compare(min(a.ceiling, fullRoom), min(b.ceiling, fullRoom)),
+			cmp.Compare(util.Select(a.straightIn, 1, 0), util.Select(b.straightIn, 1, 0))) > 0
+	}
+	best := vfrArrivalArea{orbit: usual}
+	for _, c := range candidates {
+		if !clearOfFlown(c) {
+			continue
+		}
+		area := vfrArrivalArea{
+			orbit: c,
+			ceiling: min(patternCeiling, ceilingUnder(s.vfrAirspace.Near(c, vfrOrbitReach)),
+				s.vfrOrbitExitCeiling(c, entry[0].Location)),
+		}
+		if area.ceiling < lowest {
+			continue
+		}
+		if ceiling := min(straightInCeiling, s.vfrOrbitExitCeiling(c, straightIn[0].Location)); ceiling >= lowest {
+			area.straightIn = true
+			area.ceiling = min(area.ceiling, ceiling)
+		}
+		if better(area, best) {
+			best = area
+		}
+		if best.ceiling >= fullRoom && best.straightIn {
+			break
+		}
+	}
+	return best
+}
+
+// vfrOrbitExitCeiling returns the highest altitude that is under the airspace
+// VFR flights avoid everywhere between the orbit centered at orbit, including
+// its scatter, and entry: an arrival can leave any point of it for entry.
+// Those paths fill a disk that shrinks from vfrOrbitReach at the orbit center
+// to zero at the entry. Each interval of it is covered with a disk at its
+// midpoint, using the interval's largest radius plus half its length so
+// there are no gaps. The 0.25nm spacing keeps Near's radius below its 2nm
+// limit.
+func (s *Sim) vfrOrbitExitCeiling(orbit, entry math.Point2LL) int {
+	ceiling := maxVFRAltitude
+	distance := math.NMDistance2LL(orbit, entry)
+	n := max(1, int(math.Ceil(distance/0.25)))
+	for i := range n {
+		p := math.Point2LL(math.Lerp2f((float32(i)+0.5)/float32(n), orbit, entry))
+		radius := (1-float32(i)/float32(n))*vfrOrbitReach + distance/(2*float32(n))
+		for _, vol := range s.vfrAirspace.Near(p, radius) {
+			ceiling = min(ceiling, underFloor(vol.Floor))
+		}
+	}
+	return ceiling
 }
 
 // underFloor returns the altitude a VFR flight flies under airspace with the
@@ -229,15 +308,24 @@ func (s *Sim) detourAroundAirspace(wps []av.Waypoint, cruise int, depap, arrap d
 	passOver := vfrPassOver(depap, arrap, cruise)
 	// inWay returns the volumes along the leg from a to b that the flight
 	// must go around. It treats them as if they were stacked over one point;
-	// if that leaves no room to fly under them, every volume below the
-	// cruise altitude is in the way. The room is measured above the higher
-	// of the two fields: a flight held lower than that seldom gets down in
-	// time.
+	// if that leaves no room to fly under them, the flight goes around the
+	// volumes that leave no room under them on their own and under the rest.
+	// Going around higher shelves as well would take in fields that lie
+	// under a shelf between pieces of airspace that come down to the
+	// surface. Only if no one volume is that low is every volume below the
+	// cruise altitude in the way. The room is measured above the higher of
+	// the two fields: a flight held lower than that seldom gets down in time.
 	minFloor := max(depap.Elevation, arrap.Elevation) + minVFRShelfRoom
 	inWay := func(a, b math.Point2LL) []*av.AirspaceVolume {
 		vols := s.vfrAirspace.Crossed(a, b)
 		if clearAltitude(vols, cruise, passOver) >= minFloor {
 			return nil
+		}
+		low := util.FilterSlice(vols, func(v *av.AirspaceVolume) bool {
+			return clearAltitude([]*av.AirspaceVolume{v}, cruise, passOver) < minFloor
+		})
+		if len(low) > 0 {
+			return low
 		}
 		return util.FilterSlice(vols, func(v *av.AirspaceVolume) bool { return v.Floor-vfrShelfBuffer < cruise })
 	}
@@ -693,7 +781,7 @@ func vfrAvoidedSpecialUseAirspace() []*av.AirspaceVolume {
 }
 
 func (s *Sim) initializeAirspaceGrids() {
-	s.vfrTerminalAlts = make(map[av.ICAOAirportCode]int)
+	s.vfrArrivalAreas = make(map[av.ICAOAirportCode]vfrArrivalArea)
 	s.vfrTakeoffs = make(map[av.ICAOAirportCode][2]math.Point2LL)
 	volumes := func(a map[string][]av.AirspaceVolume) []*av.AirspaceVolume {
 		var vols []*av.AirspaceVolume
