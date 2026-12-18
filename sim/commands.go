@@ -777,7 +777,7 @@ func (s *Sim) RadarServicesTerminated(tcw TCW, callsign av.ADSBCallsign, delayRe
 func (s *Sim) GoAhead(tcw TCW, callsign av.ADSBCallsign) error {
 	_, err := s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if ac.Instructions.Release.Uncontrolled && ac.waitingForRelease() {
+			if ac.UncontrolledDeparture && ac.waitingForRelease() {
 				// The pilot told to stand by makes their request again.
 				s.dropPendingContacts(callsign, PendingTransmissionReleaseRequest)
 				ac.Instructions.Release.NextCall = s.State.SimTime

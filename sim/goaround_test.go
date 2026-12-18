@@ -126,7 +126,7 @@ func TestGoAround(t *testing.T) {
 
 	t.Run("not cleared", func(t *testing.T) {
 		s, ac := newSim(t)
-		if rb := run(t, s, ac, "GOA"); ac.Instructions.GoAround.WentAround || !strings.Contains(rb, "unable") {
+		if rb := run(t, s, ac, "GOA"); ac.Instructions.WentAround || !strings.Contains(rb, "unable") {
 			t.Errorf("went around without a clearance: %q", rb)
 		}
 	})
@@ -140,7 +140,7 @@ func TestGoAround(t *testing.T) {
 		if rb := run(t, s, ac, "GOA"); !strings.Contains(rb, "going around") {
 			t.Errorf("readback %q", rb)
 		}
-		if !ac.Instructions.GoAround.WentAround || ac.Nav.Approach.EffectivelyCleared() || ac.Nav.Heading.Assigned != nil {
+		if !ac.Instructions.WentAround || ac.Nav.Approach.EffectivelyCleared() || ac.Nav.Heading.Assigned != nil {
 			t.Errorf("the aircraft is still on the approach or its heading: %+v", ac.Nav.Instructions)
 		}
 		if alt, _, _ := ac.Nav.TargetAltitude(); alt != 2000 {
@@ -199,7 +199,7 @@ func TestGoAround(t *testing.T) {
 		ac.Nav.Approach.Cleared = true
 		run(t, s, ac, "GOA")
 		run(t, s, ac, "ROLLBACK")
-		if ac.Instructions.GoAround.WentAround || !ac.Nav.Approach.Cleared {
+		if ac.Instructions.WentAround || !ac.Nav.Approach.Cleared {
 			t.Error("the go-around was not undone")
 		}
 	})
@@ -223,12 +223,12 @@ func TestSpacingGoAroundWaitsForTower(t *testing.T) {
 	}
 
 	s.checkFinalApproachSpacing()
-	if trailing.Instructions.GoAround.SentForSpacing {
+	if trailing.GoAround.SentForSpacing {
 		t.Error("sent around before switching to the tower")
 	}
 	front.ControllerFrequency, trailing.ControllerFrequency = towerFrequency, towerFrequency
 	s.checkFinalApproachSpacing()
-	if !trailing.Instructions.GoAround.SentForSpacing {
+	if !trailing.GoAround.SentForSpacing {
 		t.Error("not sent around on the tower frequency")
 	}
 }

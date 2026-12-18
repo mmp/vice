@@ -216,7 +216,7 @@ func makeDerivedState(s *Sim) DerivedState {
 			RouteFixes:                ac.GetRouteFixes(),
 			AssignedHeading:           ac.assignedHeading(),
 			MVAsApply:                 ac.MVAsApply(),
-			HoldForRelease:            ac.Instructions.Release.Hold,
+			HoldForRelease:            ac.HoldForRelease,
 			MissingFlightPlan:         ac.MissingFlightPlan,
 			ATPAVolume:                ac.ATPAVolume(),
 			IsTentative:               s.State.SimTime.Sub(ac.FirstSeen) < 5*time.Second,

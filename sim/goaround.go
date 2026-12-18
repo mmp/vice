@@ -17,8 +17,9 @@ import (
 	"github.com/mmp/vice/util"
 )
 
-// GoAround is an aircraft's state for going around: whether one is
-// planned, and how the last one happened.
+// GoAround is the go-around state of an aircraft that the sim and the
+// tower decide: whether the pilot plans to go around, the tower's spacing
+// decisions, and what the pilot reports after a go-around.
 type GoAround struct {
 	// Distance is the distance from the end of the approach at which the
 	// aircraft goes around; nil if it does not plan to.
@@ -29,12 +30,10 @@ type GoAround struct {
 	// SpacingDeclined is set when a spacing check rolled "no go-around".
 	// It prevents a new roll on every tick.
 	SpacingDeclined bool
-	// OnRunwayHeading is set when the aircraft goes around on runway
-	// heading instead of an assigned heading.
+	// OnRunwayHeading is set when the pilot or the tower started a
+	// go-around on runway heading instead of an assigned heading. Only
+	// such a go-around has the pilot report it.
 	OnRunwayHeading bool
-	// WentAround is set when the aircraft went around. It prevents the
-	// arrival drop filter from dropping its flight plan.
-	WentAround bool
 }
 
 // GoAround has an aircraft that is cleared for an approach go around. It stays
@@ -69,6 +68,7 @@ func (s *Sim) goAround(ac *Aircraft) {
 	if contact == "" {
 		contact = s.getGoAroundController(ac)
 	}
+	ac.GoAround.OnRunwayHeading = proc.IsRunwayHeading
 	s.startGoAround(ac, proc, float32(proc.Altitude), contact)
 }
 
@@ -80,11 +80,10 @@ func (s *Sim) startGoAround(ac *Aircraft, proc *GoAroundProcedure, altitude floa
 	airport := ac.ArrivalAirport
 	runway := approach.Runway
 
-	ac.Instructions.GoAround.WentAround = true
+	ac.Instructions.WentAround = true
 	ac.Instructions.SentToAirportFrequency = false
-	ac.Instructions.AskedForAirportFrequency = false
-	ac.Instructions.GoAround.SpacingDeclined = false
-	ac.Instructions.GoAround.OnRunwayHeading = proc.IsRunwayHeading
+	ac.AskedForAirportFrequency = false
+	ac.GoAround.SpacingDeclined = false
 
 	// Waypoint at the opposite threshold recording who to contact when it's reached.
 	wp := av.Waypoint{
@@ -221,7 +220,7 @@ func (s *Sim) checkFinalApproachSpacing() {
 		// don't include ones that have already been sent around
 		// since presumably we'll have vertical separation soon if not already.
 		if ac.Nav.Approach.Assigned != nil && ac.ControllerFrequency == towerFrequency && !s.landingWithoutTower(ac) &&
-			!ac.Instructions.GoAround.SentForSpacing {
+			!ac.GoAround.SentForSpacing {
 			key := string(ac.ArrivalAirport) + "/" + string(ac.Nav.Approach.Assigned.Runway)
 			aircraftByRunway[key] = append(aircraftByRunway[key], ac)
 		}
@@ -253,11 +252,11 @@ func (s *Sim) checkFinalApproachSpacing() {
 
 			// >20% violation: always go around
 			// >10% but <=20% violation: 50% chance (one-time roll); skip check if already declined
-			issueGoAround := majorBust || (minorBust && !trailing.Instructions.GoAround.SpacingDeclined && s.Rand.Float32() < 0.5)
+			issueGoAround := majorBust || (minorBust && !trailing.GoAround.SpacingDeclined && s.Rand.Float32() < 0.5)
 			if issueGoAround {
 				s.goAroundForSpacing(trailing)
 			} else if minorBust {
-				trailing.Instructions.GoAround.SpacingDeclined = true
+				trailing.GoAround.SpacingDeclined = true
 			}
 		}
 	}
@@ -265,7 +264,7 @@ func (s *Sim) checkFinalApproachSpacing() {
 
 // goAroundForSpacing initiates a tower-commanded go-around for spacing violations.
 func (s *Sim) goAroundForSpacing(ac *Aircraft) {
-	ac.Instructions.GoAround.SentForSpacing = true
+	ac.GoAround.SentForSpacing = true
 	s.goAround(ac)
 }
 

@@ -22,7 +22,7 @@ func holdDeparture(s *Sim, callsign av.ADSBCallsign, request Time) DepartureAirc
 	dep.RequestReleaseTime = request
 	ac := s.Aircraft[callsign]
 	ac.DepartureAirport = "XTST"
-	ac.Instructions.Release.Hold = true
+	ac.HoldForRelease = true
 	s.STARSComputer.AddHeldDeparture(ac)
 	return dep
 }
@@ -113,7 +113,7 @@ func holdUncontrolledDeparture(s *Sim, callsign av.ADSBCallsign, request Time) D
 	ac := s.Aircraft[callsign]
 	ac.DepartureAirport = "KMMK"
 	makeTestDeparture(ac, "18")
-	ac.Instructions.Release.Uncontrolled = true
+	ac.UncontrolledDeparture = true
 	ac.WaitingForLaunch = true
 	ac.Instructions.Release.NextCall = request
 	ac.Nav.Perf.Speed.V2 = 120 // so that it is on the ground
@@ -439,10 +439,10 @@ func TestDecideRelease(t *testing.T) {
 		s.ControlPositions = map[TCP]*av.Controller{"125.0": {}, "N56": {}}
 		s.STARSComputer.FlightPlans = []*FlightPlan{{ACID: "N123AB", TrackingController: tc.tracking,
 			InboundHandoffController: tc.releasing}}
-		ac := &Aircraft{ADSBCallsign: "N123AB", DepartureAirport: tc.airport, Instructions: Instructions{Release: Release{Hold: tc.scenarioHolds}}}
+		ac := &Aircraft{ADSBCallsign: "N123AB", DepartureAirport: tc.airport, HoldForRelease: tc.scenarioHolds}
 		s.decideRelease(ac)
-		if ac.Instructions.Release.Hold != tc.holds || ac.Instructions.Release.Uncontrolled != tc.pilotCalls {
-			t.Errorf("%+v: holds for release %v, pilot calls %v", tc, ac.Instructions.Release.Hold, ac.Instructions.Release.Uncontrolled)
+		if ac.HoldForRelease != tc.holds || ac.UncontrolledDeparture != tc.pilotCalls {
+			t.Errorf("%+v: holds for release %v, pilot calls %v", tc, ac.HoldForRelease, ac.UncontrolledDeparture)
 		}
 	}
 }
@@ -616,7 +616,7 @@ func TestHoldDepartureForRelease(t *testing.T) {
 		t.Errorf("released %v, %d in the released queue; want the release back", ac.Instructions.Release.Released, len(rwy.ReleasedIFR))
 	}
 
-	ac.Instructions.Release.Uncontrolled = false
+	ac.UncontrolledDeparture = false
 	if intent, err := s.HoldDepartureForRelease(E2ETCW(), "N123AB", 0); err != nil {
 		t.Fatal(err)
 	} else if _, ok := intent.(speech.Refusal); !ok {

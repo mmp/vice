@@ -92,6 +92,13 @@ type Aircraft struct {
 	ApproachRequest    string
 	CallOwnerAtHandoff bool // taken before its /ho, so the pilot calls the owner there
 
+	// AskedForAirportFrequency is set when the pilot, close to the runway
+	// and not yet sent to the airport's frequency, asked about it. A
+	// go-around clears it.
+	AskedForAirportFrequency bool
+
+	GoAround GoAround
+
 	Instructions Instructions
 
 	FlightPlan *FlightPlan
@@ -104,6 +111,12 @@ type Aircraft struct {
 
 	WaitingForLaunch  bool // for departures
 	MissingFlightPlan bool
+
+	// HoldForRelease is set when a departure needs a release before it
+	// takes off. UncontrolledDeparture is set when it departs an airport
+	// without an operating tower, where the pilot calls for the release.
+	HoldForRelease        bool
+	UncontrolledDeparture bool
 
 	// CameWithinCullDistance is set once the aircraft is within the
 	// facility's cull distance of the center. Only then does the sim delete
@@ -148,16 +161,16 @@ type Aircraft struct {
 
 // Instructions is the state of an aircraft that controller transmissions
 // set. Rolling back a transmission restores each field that it changed, so
-// a new field that a transmission sets belongs here.
+// a new field that a transmission sets belongs here. State that only the
+// pilot or the sim sets belongs on Aircraft.
 type Instructions struct {
 	// ReportedATIS is the ATIS letter the pilot reported, e.g. "B". It is
 	// empty if the pilot did not report having the ATIS.
 	ReportedATIS string
 
-	SentToAirportFrequency   bool
-	AskedForAirportFrequency bool
-	IFRCancellationTCP       TCP                 // who asked the pilot to report the cancellation of IFR
-	ConditionalContact       *ConditionalContact // contact instruction at an upcoming fix or altitude
+	SentToAirportFrequency bool
+	IFRCancellationTCP     TCP                 // who asked the pilot to report the cancellation of IFR
+	ConditionalContact     *ConditionalContact // contact instruction at an upcoming fix or altitude
 
 	// ReportEstablished is set when the controller asked the pilot to report
 	// established on the approach they are cleared for. The pilot reports
@@ -169,8 +182,12 @@ type Instructions struct {
 	// for the controller to say "go ahead".
 	WaitingForGoAhead bool
 
-	Release  Release
-	GoAround GoAround
+	Release Release
+
+	// WentAround is set when the aircraft went around, whether or not the
+	// controller told it to. It prevents the arrival drop filter from
+	// dropping its flight plan.
+	WentAround bool
 }
 
 func (ac *Aircraft) GetRadarTrack(now Time) av.RadarTrack {
@@ -203,7 +220,7 @@ func (ac *Aircraft) maybeSetGoAround(goAroundRate float32, r *rand.Rand) {
 		return
 	}
 	d := r.Float32Range(0.1, 0.7)
-	ac.Instructions.GoAround.Distance = &d
+	ac.GoAround.Distance = &d
 }
 
 // volunteersSightings reports whether the pilot spontaneously reports the

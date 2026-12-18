@@ -457,11 +457,11 @@ func (s *Sim) launchDeparture(ac *Aircraft, runway av.RunwayID, flight LaunchFli
 		// Clearing the flag rather than releasing the aircraft is what keeps
 		// it out of the release lists and the rest of the machinery a held
 		// departure goes through; from here on it is an ordinary departure.
-		ac.Instructions.Release.Hold = false
+		ac.HoldForRelease = false
 	} else if ac.FlightRules == av.FlightRulesIFR {
 		s.decideRelease(ac)
 	}
-	if ac.Instructions.Release.Hold {
+	if ac.HoldForRelease {
 		// Clicking the launch slot stands in for the wait at the gate.
 		s.addDepartureToPool(ac, runway, 0)
 	} else {

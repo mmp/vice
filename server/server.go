@@ -127,7 +127,8 @@ import (
 // 116: STTLogArgs.WAV replaced by STTLogArgs.FLAC
 // 117: Aircraft.TypeOfFlight replaced by nav.FlightState.Progress; Track.DepartedHere; OnFrequencyAircraft.Phase and DepartedHere
 // 118: FlightPlan.CoastSuspendIndex replaced by FlightPlan.CoastSuspendTime
-const ViceSerializeVersion = 118
+// 119: Instructions.AskedForAirportFrequency, GoAround, and Release.Hold/Uncontrolled moved to Aircraft; Instructions.WentAround; nav.Requests moved out of nav.Instructions
+const ViceSerializeVersion = 119
 
 const ViceServerAddress = "vice.pharr.org"
 const ViceServerPort = 8000 - 90 + ViceRPCVersion

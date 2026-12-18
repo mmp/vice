@@ -245,7 +245,7 @@ func (sc *STARSComputer) Update(s *Sim) {
 			// the plan of a local flight still climbing out of its filter,
 			// or a VFR plan that names no destination.
 			if ac.Phase() == nav.PhaseArrival && (fp == nil || fp.ExitFix != "") &&
-				!ac.Instructions.GoAround.WentAround && inVolumes(filters.ArrivalDrop) {
+				!ac.Instructions.WentAround && inVolumes(filters.ArrivalDrop) {
 				return true
 			} else if fp := ac.FlightPlan; fp != nil {
 				if fp.LastLocalController != "" && s.State.IsExternalController(fp.TrackingController) &&

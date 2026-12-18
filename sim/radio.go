@@ -518,7 +518,7 @@ func (s *Sim) deliverContact(pc PendingContact, pt PilotTransmission) {
 		}
 
 	case PendingTransmissionGoAround:
-		ac.Instructions.GoAround.SentForSpacing = false
+		ac.GoAround.SentForSpacing = false
 
 	case PendingTransmissionReleaseRequest:
 		ac.Instructions.Release.NextCall = s.State.SimTime.Add(s.Rand.DurationRange(3*time.Minute, 5*time.Minute))
@@ -942,12 +942,12 @@ func (s *Sim) contactTransmission(pc PendingContact, ac *Aircraft, r *rand.Rand)
 		} else {
 			rt.Add("[at|] {alt}", currentAlt)
 		}
-		if ac.Instructions.GoAround.OnRunwayHeading {
+		if ac.GoAround.OnRunwayHeading {
 			rt.Add("[runway heading|on a runway heading]")
 		} else if ac.Nav.Heading.Assigned != nil {
 			rt.Add("heading {hdg}", int(*ac.Nav.Heading.Assigned+0.5))
 		}
-		if ac.Instructions.GoAround.SentForSpacing {
+		if ac.GoAround.SentForSpacing {
 			rt.Add("[tower sent us around for spacing|we were sent around for spacing]")
 		}
 		rt.Type = speech.RadioTransmissionUnexpected

@@ -303,7 +303,7 @@ func TestApproachLandingRequiresClearance(t *testing.T) {
 			if _, ok := s.Aircraft[ac.ADSBCallsign]; ok == tc.cleared {
 				t.Errorf("aircraft present = %v, want %v", ok, !tc.cleared)
 			}
-			if ac.Instructions.GoAround.WentAround {
+			if ac.Instructions.WentAround {
 				t.Error("the aircraft went around")
 			}
 		})

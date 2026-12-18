@@ -56,6 +56,10 @@ type Nav struct {
 
 	PendingWaypointActionEvents []av.WaypointActionEvent
 
+	// Requests is what the pilot has decided to ask the controller for and
+	// the sim hasn't yet taken; see TakePilotRequests.
+	Requests PilotRequests
+
 	Delays PilotDelays
 	Rand   *rand.Rand
 
@@ -74,9 +78,6 @@ type Instructions struct {
 	Speed    Speed
 	Heading  Heading
 	Approach Approach
-	// Requests is what the pilot has decided to ask the controller for and
-	// the sim hasn't yet taken; see TakePilotRequests.
-	Requests PilotRequests
 
 	FixAssignments map[string]FixAssignment
 

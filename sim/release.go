@@ -15,12 +15,10 @@ import (
 	"github.com/mmp/vice/util"
 )
 
-// Release is a departure's release: whether it holds for one, and the
-// release the controller gave.
+// Release is the release that the controller gave a departure that holds
+// for one.
 type Release struct {
-	Hold         bool
-	Uncontrolled bool // departing an airport without an operating tower; the pilot calls for the release
-	Released     bool
+	Released bool
 	// Time is when the departure was released. A VFR departure has it set
 	// when it launches.
 	Time              Time
@@ -42,7 +40,7 @@ func (s *Sim) processHeldDepartures(depState *RunwayLaunchState, now Time) {
 		}
 
 		ac := s.Aircraft[held.ADSBCallsign]
-		if ac.Instructions.Release.Uncontrolled {
+		if ac.UncontrolledDeparture {
 			// The pilots wait at the runway in turn, and the first in
 			// line calls for its release.
 			if i == 0 {
@@ -147,13 +145,13 @@ func (s *Sim) ReleaseDeparture(tcw TCW, callsign av.ADSBCallsign) error {
 func (s *Sim) decideRelease(ac *Aircraft) {
 	fp := s.STARSComputer.lookupFlightPlanByACID(ACID(ac.ADSBCallsign))
 	if fp == nil || s.isVirtualController(fp.TrackingController) || s.isVirtualController(fp.InboundHandoffController) {
-		ac.Instructions.Release.Hold = false
-		ac.Instructions.Release.Uncontrolled = false
+		ac.HoldForRelease = false
+		ac.UncontrolledDeparture = false
 		return
 	}
-	ac.Instructions.Release.Uncontrolled = !s.towerOperating(ac.DepartureAirport)
-	if ac.Instructions.Release.Uncontrolled {
-		ac.Instructions.Release.Hold = true
+	ac.UncontrolledDeparture = !s.towerOperating(ac.DepartureAirport)
+	if ac.UncontrolledDeparture {
+		ac.HoldForRelease = true
 		// The pilot reports the heading they fly, which a heading given
 		// before takeoff may have changed.
 		ac.ReportDepartureHeading = true
@@ -163,14 +161,14 @@ func (s *Sim) decideRelease(ac *Aircraft) {
 // waitingForRelease reports whether the aircraft is a departure on the
 // ground waiting for its release.
 func (ac *Aircraft) waitingForRelease() bool {
-	return ac.WaitingForLaunch && ac.Instructions.Release.Hold && !ac.Instructions.Release.Released
+	return ac.WaitingForLaunch && ac.HoldForRelease && !ac.Instructions.Release.Released
 }
 
 // holdingShortWithoutTower reports whether the aircraft is an IFR departure
 // on the ground at an airport without an operating tower, released or not,
 // that hasn't started its takeoff roll.
 func (ac *Aircraft) holdingShortWithoutTower() bool {
-	return ac.WaitingForLaunch && ac.Instructions.Release.Uncontrolled
+	return ac.WaitingForLaunch && ac.UncontrolledDeparture
 }
 
 // releasedFrequencyStay is how long the pilot of an uncontrolled departure
@@ -305,7 +303,7 @@ func (s *Sim) ReleaseForDeparture(tcw TCW, callsign av.ADSBCallsign, rel Uncontr
 func (s *Sim) HoldDepartureForRelease(tcw TCW, callsign av.ADSBCallsign, minutes int) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if !ac.Instructions.Release.Uncontrolled {
+			if !ac.UncontrolledDeparture {
 				return speech.MakeUnableIntent("we're not waiting for a release")
 			}
 			if !ac.WaitingForLaunch {
@@ -348,7 +346,7 @@ func nextZuluTime(now Time, hhmm int) Time {
 func (s *Sim) voidMissedReleases(depState *RunwayLaunchState, now Time) {
 	for _, dep := range slices.Clone(depState.ReleasedIFR) {
 		ac := s.Aircraft[dep.ADSBCallsign]
-		if !ac.Instructions.Release.Uncontrolled || ac.Instructions.Release.VoidTime.IsZero() ||
+		if !ac.UncontrolledDeparture || ac.Instructions.Release.VoidTime.IsZero() ||
 			now.Add(dep.AirborneTime).Before(ac.Instructions.Release.VoidTime) {
 			continue
 		}
