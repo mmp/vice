@@ -59,6 +59,12 @@ func New(lg *log.Logger, requestMicrophone bool) audio.Engine {
 		lg.Infof("Microphone authorization status: %s", status)
 		switch status {
 		case micAuthNotDetermined:
+			if !canRequestMicrophoneAccess() {
+				lg.Warn("The terminal app that started vice does not have microphone access yet. " +
+					"macOS asks for it when vice starts to record. If macOS does not ask, " +
+					"that terminal app cannot get microphone access, so run Vice.app instead.")
+				break
+			}
 			lg.Info("Requesting microphone permission (dialog will appear)...")
 			requestMicrophoneAccess()
 		case micAuthDenied:

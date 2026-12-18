@@ -13,6 +13,12 @@ func microphoneAuthorizationStatus() micAuthStatus {
 	return micAuthAuthorized
 }
 
+// canRequestMicrophoneAccess reports whether requestMicrophoneAccess can show
+// the permission dialog. On non-macOS platforms there is no dialog to show.
+func canRequestMicrophoneAccess() bool {
+	return true
+}
+
 // requestMicrophoneAccess triggers the microphone permission dialog.
 // On non-macOS platforms, this is a no-op since no permission is required.
 func requestMicrophoneAccess() {

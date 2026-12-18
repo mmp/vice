@@ -19,6 +19,11 @@ int getMicrophoneAuthorizationStatus() {
     return (int)status;
 }
 
+// Reports whether this executable's Info.plist explains its microphone use.
+int mainBundleDeclaresMicrophoneUsage() {
+    return [[NSBundle mainBundle] objectForInfoDictionaryKey:@"NSMicrophoneUsageDescription"] != nil;
+}
+
 // Request microphone access asynchronously. Shows the permission dialog
 // but does not wait for the result. Check status again later.
 void requestMicrophoneAccessAsync() {
@@ -29,9 +34,22 @@ void requestMicrophoneAccessAsync() {
 */
 import "C"
 
+import "os"
+
 // microphoneAuthorizationStatus returns the current microphone authorization status.
 func microphoneAuthorizationStatus() micAuthStatus {
 	return micAuthStatus(C.getMicrophoneAuthorizationStatus())
+}
+
+// canRequestMicrophoneAccess reports whether requestMicrophoneAccess can show
+// the permission dialog. macOS asks on behalf of the "responsible" app: the
+// app itself when launchd started it, but the terminal app when it was
+// started from a shell. If the responsible app's Info.plist has no
+// NSMicrophoneUsageDescription, macOS kills the process that asked. Vice
+// cannot read a terminal's Info.plist, so it asks only when it is an app
+// bundle that launchd started.
+func canRequestMicrophoneAccess() bool {
+	return os.Getppid() == 1 && C.mainBundleDeclaresMicrophoneUsage() != 0
 }
 
 // requestMicrophoneAccess triggers the microphone permission dialog.
