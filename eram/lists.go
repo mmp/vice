@@ -37,8 +37,7 @@ import (
 // controller or after a handoff.
 func deptListFlights(ctx *scope.Context) []*sim.FlightPlan {
 	return util.FilterSlice(ctx.Client.State.UnassociatedFlightPlans, func(fp *sim.FlightPlan) bool {
-		departure := fp.TypeOfFlight == av.FlightTypeDeparture || fp.LocalArrival
-		return departure && fp.Location.IsZero() && fp.DeleteTime.IsZero() &&
+		return fp.TypeOfFlight == av.FlightTypeDeparture && fp.Location.IsZero() && fp.DeleteTime.IsZero() &&
 			(ctx.UserControlsPosition(fp.TrackingController) || ctx.UserControlsPosition(fp.InboundHandoffController))
 	})
 }

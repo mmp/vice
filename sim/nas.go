@@ -9,6 +9,8 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/util"
 )
@@ -134,7 +136,15 @@ func (sc *STARSComputer) Update(s *Sim) {
 		filters := s.State.FacilityAdaptation.Filters
 
 		drop := func() bool {
-			if ac.TypeOfFlight == av.FlightTypeArrival && !ac.Instructions.GoAround.WentAround && inVolumes(filters.ArrivalDrop) {
+			fp := ac.FlightPlan
+			if fp == nil {
+				fp = sc.lookupFlightPlanBySquawk(ac.Squawk)
+			}
+			// The arrival filter drops an arriving aircraft's plan, but not
+			// the plan of a local flight still climbing out of its filter,
+			// or a VFR plan that names no destination.
+			if ac.Phase() == nav.PhaseArrival && (fp == nil || fp.ExitFix != "") &&
+				!ac.Instructions.GoAround.WentAround && inVolumes(filters.ArrivalDrop) {
 				return true
 			} else if fp := ac.FlightPlan; fp != nil {
 				if fp.LastLocalController != "" && s.State.IsExternalController(fp.TrackingController) &&
@@ -177,7 +187,7 @@ func (sc *STARSComputer) Update(s *Sim) {
 					return true
 				}
 
-				if ac.TypeOfFlight == av.FlightTypeDeparture {
+				if ac.DepartedHere() {
 					// Simulate delay in tagging up between the first time it's left the surface tracking filter.
 					if !ac.DepartureFPAcquisitionTime.IsZero() && s.State.SimTime.After(ac.DepartureFPAcquisitionTime) {
 						return true
@@ -185,7 +195,7 @@ func (sc *STARSComputer) Update(s *Sim) {
 						ac.DepartureFPAcquisitionTime = s.State.SimTime.Add(8 * time.Second)
 					}
 					return false
-				} else { // arrival or overflight
+				} else { // entered the sim in flight
 					if inVolumes(filters.AutoAcquisition) {
 						return true
 					}
@@ -220,7 +230,7 @@ func (sc *STARSComputer) Update(s *Sim) {
 						fp.LastLocalController = fp.TrackingController
 					}
 
-					ac.AssociateFlightPlan(fp)
+					s.associateFlightPlan(ac, fp)
 
 					s.eventStream.Post(Event{
 						Type: FlightPlanAssociatedEvent,
@@ -253,6 +263,46 @@ func (sc *STARSComputer) Update(s *Sim) {
 			s.processHandoffFilterRegions(ac)
 		}
 	}
+}
+
+// isLocalArrival reports whether STARS treats a flight from dep to arr as a
+// local arrival: the sim is a TRACON's, it lands IFR flights at arr, and the
+// same TRACON provides approach control at both airports.
+func (s *Sim) isLocalArrival(dep, arr av.ICAOAirportCode) bool {
+	if !db.DB.IsTRACON(s.State.Facility) || !s.State.LandsAt(arr, av.FlightRulesIFR) {
+		return false
+	}
+	_, ok := sharedTRACON(dep, arr)
+	return ok
+}
+
+// associateFlightPlan associates fp with ac's track. A departure plan whose
+// exit fix is a local arrival airport becomes an arrival plan then, as STARS
+// changes one when the flight is first acquired (DMS Table 4-4). A plan that
+// a controller entered names its departure airport only by its entry fix.
+func (s *Sim) associateFlightPlan(ac *Aircraft, fp *FlightPlan) {
+	if fp.TypeOfFlight == av.FlightTypeDeparture {
+		dep := fp.DepartureAirport
+		if dep == "" {
+			dep, _ = s.scenarioAirportForFix(fp.EntryFix)
+		}
+		if arr, ok := s.scenarioAirportForFix(fp.ExitFix); ok && s.isLocalArrival(dep, arr) {
+			fp.TypeOfFlight = av.FlightTypeArrival
+			fp.LocalArrival = true
+		}
+	}
+	ac.AssociateFlightPlan(fp)
+}
+
+// scenarioAirportForFix returns the scenario's airport that a flight plan's
+// entry or exit fix names.
+func (s *Sim) scenarioAirportForFix(fix string) (av.ICAOAirportCode, bool) {
+	for icao := range s.State.Airports {
+		if db.AirportDisplayId(icao) == fix {
+			return icao, true
+		}
+	}
+	return "", false
 }
 
 func (sc *STARSComputer) lookupFlightPlanByACID(acid ACID) *FlightPlan {

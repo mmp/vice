@@ -15,6 +15,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
@@ -597,9 +598,7 @@ func (s *Sim) processVirtualControllerContacts() {
 					return true // not ready yet; leave it in the slice
 				}
 
-				if ac, ok := s.Aircraft[pc.ADSBCallsign]; ok && ac.IsDeparture() {
-					// For departures contacting virtual controllers, enqueue climbing to
-					// cruise altitude.
+				if ac, ok := s.Aircraft[pc.ADSBCallsign]; ok && ac.goesOnCourseForVirtual() {
 					s.enqueueDepartOnCourse(ac.ADSBCallsign)
 				}
 				// In any case, we can drop it from the pending contacts slice.
@@ -670,19 +669,34 @@ func (ac *Aircraft) checkInTransmissionType() PendingTransmissionType {
 			PendingTransmissionFlightFollowingFull)
 	case !ac.IsAssociated() && ac.Squawk == av.NoAssignedCodeSquawk:
 		return PendingTransmissionPositionCheckIn
-	case ac.IsDeparture():
+	case ac.Phase() == nav.PhaseDeparture:
 		return PendingTransmissionDeparture
 	default:
 		return PendingTransmissionArrival
 	}
 }
 
+// callsAsArrival reports whether a pilot checking in with tcp, coming from
+// fromPos, makes an arrival's call: the one in which arrivals give the ATIS
+// and ask for an approach. An arrival makes it on its first call to a TRACON
+// controller in the facility. A flight that took off in the facility makes it
+// to a TRACON controller once it is past its departure, until it has the
+// ATIS.
+func (s *Sim) callsAsArrival(ac *Aircraft, tcp TCP, fromPos ControlPosition) bool {
+	if !s.isTRACONController(ControlPosition(tcp)) {
+		return false
+	}
+	if ac.DepartedHere() {
+		return ac.Phase() != nav.PhaseDeparture && s.landsHere(ac) && ac.Instructions.ReportedATIS == ""
+	}
+	return ac.Phase() == nav.PhaseArrival && s.isFirstFacilityContact(fromPos)
+}
+
 // atisToReport returns the ATIS letter an arrival checking in with tcp will
-// report, if any. Pilots only give the ATIS when they first contact a TRACON
-// controller in a facility, and not all of them do.
+// report, if any. Pilots only give the ATIS in an arrival's call, and not
+// all of them do.
 func (s *Sim) atisToReport(ac *Aircraft, tcp TCP, fromPos ControlPosition) string {
-	if ac.IsDeparture() || ac.IsOverflight() || !s.isTRACONController(ControlPosition(tcp)) ||
-		!s.isFirstFacilityContact(fromPos) {
+	if !s.callsAsArrival(ac, tcp, fromPos) {
 		return ""
 	}
 	letter := s.State.ATISLetter[ac.ArrivalAirport]
@@ -1044,7 +1058,7 @@ func contactPrefix(ac *Aircraft, ctrl *av.Controller, r *rand.Rand) *speech.Radi
 		AlwaysFullCallsign: true,
 	}
 
-	if ac.TypeOfFlight == av.FlightTypeDeparture {
+	if ac.Phase() == nav.PhaseDeparture {
 		return speech.MakeContactTransmission("{dctrl}, {callsign}"+heavySuper, ctrl, csArg)
 	}
 	return speech.MakeContactTransmission("{actrl}, {callsign}"+heavySuper, ctrl, csArg)

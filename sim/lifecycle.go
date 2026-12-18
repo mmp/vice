@@ -10,6 +10,7 @@ import (
 	"log/slog"
 	"time"
 
+	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/navtrace"
 	"github.com/mmp/vice/rand"
@@ -65,6 +66,19 @@ func (s *Sim) SetTraces(traces *navtrace.Session) {
 	}
 }
 
+// enteredAs returns the type of flight that the aircraft entered the sim as,
+// which a trace's header records; the Nav it records holds its phase.
+func (ac *Aircraft) enteredAs() av.TypeOfFlight {
+	switch {
+	case ac.DepartedHere():
+		return av.FlightTypeDeparture
+	case ac.ArrivalFlow != "":
+		return av.FlightTypeArrival
+	default:
+		return av.FlightTypeOverflight
+	}
+}
+
 // beginTrace starts recording the aircraft's flight, if the sim records traces.
 func (s *Sim) beginTrace(ac *Aircraft) {
 	if s.traces == nil {
@@ -74,7 +88,7 @@ func (s *Sim) beginTrace(ac *Aircraft) {
 		Callsign:     string(ac.ADSBCallsign),
 		AircraftType: ac.AircraftType,
 		Rules:        ac.FlightRules,
-		Flight:       ac.TypeOfFlight,
+		Flight:       ac.enteredAs(),
 		Departure:    ac.DepartureAirport,
 		Arrival:      ac.ArrivalAirport,
 		Time:         s.State.SimTime.Time(),

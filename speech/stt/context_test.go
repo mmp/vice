@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/speech"
 )
@@ -93,17 +94,17 @@ func TestUpdateSpokenNames(t *testing.T) {
 
 // A pilot on the frequency whose track isn't associated with a flight plan,
 // such as an arrival whose track was dropped near the runway or a departure
-// on the ground calling for its release, keeps its type of flight and its
+// on the ground calling for its release, keeps its phase of flight and its
 // aircraft type. A VFR pilot calling for flight following is still one.
 func TestBuildAircraftContextWithoutFlightPlan(t *testing.T) {
 	state := &sim.UserState{}
 	state.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{"TEST": {PrimaryTCP: "TEST"}}
 	state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{
-		"AAL123": {ADSBCallsign: "AAL123", ControllerFrequency: "TEST", TypeOfFlight: av.FlightTypeArrival,
+		"AAL123": {ADSBCallsign: "AAL123", ControllerFrequency: "TEST", Phase: nav.PhaseArrival,
 			AircraftType: "B738", ClearedForApproach: true},
-		"N123AB": {ADSBCallsign: "N123AB", ControllerFrequency: "TEST", TypeOfFlight: av.FlightTypeDeparture,
+		"N123AB": {ADSBCallsign: "N123AB", ControllerFrequency: "TEST", Phase: nav.PhaseDeparture,
 			AircraftType: "C172"},
-		"N456CD": {ADSBCallsign: "N456CD", ControllerFrequency: "TEST", TypeOfFlight: av.FlightTypeDeparture,
+		"N456CD": {ADSBCallsign: "N456CD", ControllerFrequency: "TEST", Phase: nav.PhaseDeparture,
 			AircraftType: "C172", RequestedFlightFollowing: true},
 	}
 
@@ -143,7 +144,7 @@ func TestBuildAircraftContextExpectedApproachOffActiveRunways(t *testing.T) {
 	}}}
 	state.ArrivalRunways = []sim.ArrivalRunway{{Airport: "KHWV", Runway: "24"}}
 	state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{
-		"N123AB": {ADSBCallsign: "N123AB", ControllerFrequency: "TEST", TypeOfFlight: av.FlightTypeArrival,
+		"N123AB": {ADSBCallsign: "N123AB", ControllerFrequency: "TEST", Phase: nav.PhaseArrival,
 			AircraftType: "C172", ArrivalAirport: "KHWV", Approach: "ILS Runway 6"},
 	}
 

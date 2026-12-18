@@ -14,6 +14,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/log"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/navtrace"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
@@ -207,16 +208,16 @@ func TestContactConsolidatedPosition(t *testing.T) {
 // may staff, as another center sector in an ARTCC scenario, isn't the end.
 func TestContactVirtualControllerEndsUploadedTrace(t *testing.T) {
 	for _, c := range []struct {
-		flight av.TypeOfFlight
-		to     TCP
-		ends   bool
+		progress nav.FlightPhase
+		to       TCP
+		ends     bool
 	}{
-		{av.FlightTypeDeparture, "N56", true},
-		{av.FlightTypeOverflight, "N56", true},
-		{av.FlightTypeArrival, "N56", false},
-		{av.FlightTypeDeparture, "126.0", false},
+		{nav.PhaseDeparture, "N56", true},
+		{nav.PhaseEnroute, "N56", true},
+		{nav.PhaseArrival, "N56", false},
+		{nav.PhaseDeparture, "126.0", false},
 	} {
-		t.Run(c.flight.String()+" to "+string(c.to), func(t *testing.T) {
+		t.Run(c.progress.String()+" to "+string(c.to), func(t *testing.T) {
 			s := makeCorrectionSim()
 			s.ScenarioDefaultConsolidation = PositionConsolidation{"125.0": {"126.0"}}
 			s.ControlPositions = map[TCP]*av.Controller{"125.0": {}, "126.0": {}, "N56": {}}
@@ -224,7 +225,11 @@ func TestContactVirtualControllerEndsUploadedTrace(t *testing.T) {
 			s.SetTraces(navtrace.NewUploadSession("TEST", "test", "", func([]byte) { uploads++ }))
 
 			ac := s.Aircraft["UAL123"]
-			ac.TypeOfFlight = c.flight
+			// Only the arrival has been told to expect an approach.
+			ac.Nav.FlightState.Progress = c.progress
+			if c.progress != nav.PhaseArrival {
+				ac.Nav.Approach = nav.Approach{}
+			}
 			runCorrectionCommand(t, s, E2ETCW(), ac.ADSBCallsign, "H270")
 			s.contactController(E2ETCW(), ac, c.to, 0)
 			if want := util.Select(c.ends, 1, 0); uploads != want {
@@ -586,5 +591,28 @@ func TestGroundIFRCancellationAfterTrackDrop(t *testing.T) {
 	s.deleteAircraft(ac, DeleteLanded)
 	if len(s.GroundIFRCancellations) != 1 || s.GroundIFRCancellations[0].TCP != tcp {
 		t.Errorf("cancellations %+v; want one to %q", s.GroundIFRCancellations, tcp)
+	}
+}
+
+// A departure handed to a virtual controller goes on course after a delay,
+// unless it has started its arrival by then.
+func TestOnCourseRecheckedWhenDue(t *testing.T) {
+	for _, progress := range []nav.FlightPhase{nav.PhaseDeparture, nav.PhaseArrival} {
+		s := newHandoffTestSim()
+		ac, _ := newHandoffTestTrack(s, "TST400")
+		makeTestDeparture(ac, "13L")
+		ac.CruiseAltitude = 9000
+		alt := float32(4000)
+		ac.Nav.Altitude.Assigned = &alt
+
+		s.enqueueDepartOnCourse(ac.ADSBCallsign)
+		ac.Nav.FlightState.Progress = progress
+		s.State.SimTime = s.State.SimTime.Add(time.Minute)
+		s.processFutureOnCourse()
+
+		want := util.Select(progress == nav.PhaseDeparture, float32(9000), 4000)
+		if got := ac.Nav.Altitude.Assigned; got == nil || *got != want || len(s.FutureOnCourse) != 0 {
+			t.Errorf("%v: assigned %v, %d queued; want %v, none queued", progress, got, len(s.FutureOnCourse), want)
+		}
 	}
 }

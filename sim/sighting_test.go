@@ -11,6 +11,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/wx"
 )
@@ -277,36 +278,41 @@ func TestFutureFieldCheckRetriesWhenFieldNotVisible(t *testing.T) {
 	}
 }
 
-// AP only makes sense for arrivals; asking a departure or an overflight to look
-// for its destination gets an unable.
-func TestAirportAdvisoryUnableForNonArrival(t *testing.T) {
+// A pilot who won't land in the sim's airspace is unable to look for their
+// destination; one who will looks for it, even before being told to expect
+// an approach.
+func TestAirportAdvisoryUnableWhenNotLandingHere(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 
 	for _, tc := range []struct {
-		name string
-		ft   av.TypeOfFlight
+		name     string
+		progress nav.FlightPhase
+		dest     av.ICAOAirportCode
+		unable   bool
 	}{
-		{"departure", av.FlightTypeDeparture},
-		{"overflight", av.FlightTypeOverflight},
+		{"departure out of the sim", nav.PhaseDeparture, "KXYZ", true},
+		{"overflight", nav.PhaseEnroute, "KXYZ", true},
+		{"local departure", nav.PhaseDeparture, "KJFK", false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			vs := NewVisualScenario(t, airportLoc, "13L", math.Point2LL{0, 5.0 / 60}, 180)
-			vs.AC.TypeOfFlight = tc.ft
+			vs.AC.Nav.FlightState.Progress, vs.AC.ArrivalAirport = tc.progress, tc.dest
+			vs.AC.Nav.Approach = nav.Approach{}
 
-			if _, ok := vs.AirportAdvisory(12, 5).(speech.UnableIntent); !ok {
-				t.Error("AP advisory should be unable for a non-arrival")
+			if _, ok := vs.AirportAdvisory(12, 5).(speech.UnableIntent); ok != tc.unable {
+				t.Errorf("AP advisory unable = %v, want %v", ok, tc.unable)
 			}
 
 			intent, err := vs.Sim.AirportInSightInquiry(vs.tcw, vs.callsign)
 			if err != nil {
 				t.Fatalf("AirportInSightInquiry error: %v", err)
 			}
-			if _, ok := intent.(speech.UnableIntent); !ok {
-				t.Error("bare AP should be unable for a non-arrival")
+			if _, ok := intent.(speech.UnableIntent); ok != tc.unable {
+				t.Errorf("bare AP unable = %v, want %v", ok, tc.unable)
 			}
 
-			if len(vs.Sim.FutureFieldChecks) != 0 {
+			if tc.unable && len(vs.Sim.FutureFieldChecks) != 0 {
 				t.Errorf("no FutureFieldCheck should be queued, got %d", len(vs.Sim.FutureFieldChecks))
 			}
 		})
@@ -964,5 +970,38 @@ func TestTrafficInSightInquiryRejectsTooFar(t *testing.T) {
 	}
 	if ti.Response != speech.TrafficResponseWhereWasIt {
 		t.Errorf("expected TrafficResponseWhereWasIt for traffic too far, got %v", ti.Response)
+	}
+}
+
+// A pilot lands in the sim if they are arriving, or if the scenario lands
+// flights like theirs at their destination: any of its airports for a VFR
+// flight, and one with approaches or arrival flows for an IFR flight.
+func TestLandsHere(t *testing.T) {
+	s := NewTestSim(testLogger())
+	s.State.Airports = map[av.ICAOAirportCode]*av.Airport{
+		"KAPP": {Approaches: map[string]*av.Approach{"I24": {}}},
+		"KARR": {},
+		"KVFR": {},
+	}
+	s.State.ArrivalAirports = map[av.ICAOAirportCode]any{"KARR": nil}
+
+	for _, tc := range []struct {
+		dest     av.ICAOAirportCode
+		rules    av.FlightRules
+		progress nav.FlightPhase
+		want     bool
+	}{
+		{"KAPP", av.FlightRulesIFR, nav.PhaseDeparture, true},
+		{"KARR", av.FlightRulesIFR, nav.PhaseDeparture, true},
+		{"KVFR", av.FlightRulesIFR, nav.PhaseDeparture, false},
+		{"KVFR", av.FlightRulesVFR, nav.PhaseDeparture, true},
+		{"KXYZ", av.FlightRulesIFR, nav.PhaseEnroute, false},
+		{"KXYZ", av.FlightRulesIFR, nav.PhaseArrival, true},
+	} {
+		ac := &Aircraft{ArrivalAirport: tc.dest, FlightRules: tc.rules}
+		ac.Nav.FlightState.Progress = tc.progress
+		if got := s.landsHere(ac); got != tc.want {
+			t.Errorf("%s %s %v: %v, want %v", tc.rules, tc.dest, tc.progress, got, tc.want)
+		}
 	}
 }

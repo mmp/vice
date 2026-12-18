@@ -63,7 +63,6 @@ func NewVisualScenario(t *testing.T, airportLoc math.Point2LL, runway string, ac
 
 	ac := &Aircraft{
 		ADSBCallsign:        callsign,
-		TypeOfFlight:        av.FlightTypeArrival,
 		ControllerFrequency: freq,
 		ArrivalAirport:      "KJFK",
 		Nav: nav.Nav{
@@ -78,6 +77,7 @@ func NewVisualScenario(t *testing.T, airportLoc math.Point2LL, runway string, ac
 			},
 			Perf: db.DB.AircraftPerformance["A320"],
 			FlightState: nav.FlightState{
+				Progress:                nav.PhaseArrival,
 				Position:                acPos,
 				Heading:                 heading,
 				Altitude:                3000,
@@ -257,7 +257,6 @@ func makeVisualTestAircraft(pos math.Point2LL, heading math.MagneticHeading) *Ai
 func makeVisualTestAircraftAlt(pos math.Point2LL, heading math.MagneticHeading, altitude float32) *Aircraft {
 	return &Aircraft{
 		ADSBCallsign:        "AAL123",
-		TypeOfFlight:        av.FlightTypeArrival,
 		ControllerFrequency: "125.0",
 		ArrivalAirport:      "KJFK",
 		Nav: nav.Nav{
@@ -271,6 +270,7 @@ func makeVisualTestAircraftAlt(pos math.Point2LL, heading math.MagneticHeading, 
 				},
 			},
 			FlightState: nav.FlightState{
+				Progress:          nav.PhaseArrival,
 				Position:          pos,
 				Heading:           heading,
 				Altitude:          altitude,

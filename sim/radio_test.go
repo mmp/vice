@@ -142,7 +142,7 @@ func TestNextContactWaitsForAssociation(t *testing.T) {
 
 	tcp := TCP("125.0")
 	ac := MakeTestAircraft("AAL123", "13L")
-	ac.TypeOfFlight = av.FlightTypeDeparture
+	makeTestDeparture(ac, "13L")
 	s.Aircraft[ac.ADSBCallsign] = ac
 
 	s.PendingContacts[tcp] = []PendingContact{
@@ -689,5 +689,97 @@ func TestAnswerRadioCheck(t *testing.T) {
 	res = s.RunControlCommands(E2ETCW(), callsign, "UP", 0, 0, "", false)
 	if got := strings.ToLower(res.ReadbackSpokenText); res.Error != nil || got != "american one 23." {
 		t.Errorf("answered %q (%v), want just the callsign", got, res.Error)
+	}
+}
+
+// A flight that took off here makes an arrival's call, with the ATIS, to a
+// TRACON controller once it is past its departure and until it has the
+// ATIS. An aircraft that entered in flight makes it on its first call in
+// the facility.
+func TestCallsAsArrival(t *testing.T) {
+	s := NewTestSim(log.New(true, "error", t.TempDir()))
+	s.State.Controllers = map[ControlPosition]*av.Controller{
+		"1A": {Position: "1A"}, "2A": {Position: "2A"}, "N56": {Position: "N56", ERAMFacility: true}}
+	s.State.Airports["KACK"] = &av.Airport{Approaches: map[string]*av.Approach{"I24": {}}}
+
+	local := MakeTestAircraft("N123AB", "24")
+	makeTestDeparture(local, "4R")
+	local.ArrivalAirport = "KACK"
+
+	for _, tc := range []struct {
+		name     string
+		progress nav.FlightPhase
+		atis     string
+		dest     av.ICAOAirportCode
+		to       TCP
+		want     bool
+	}{
+		{"climbing out", nav.PhaseDeparture, "", "KACK", "2A", false},
+		{"level at cruise", nav.PhaseEnroute, "", "KACK", "2A", true},
+		{"already has the ATIS", nav.PhaseEnroute, "C", "KACK", "2A", false},
+		{"to a center controller", nav.PhaseEnroute, "", "KACK", "N56", false},
+		{"bound out of the sim", nav.PhaseEnroute, "", "KXYZ", "2A", false},
+	} {
+		local.Nav.FlightState.Progress, local.Instructions.ReportedATIS, local.ArrivalAirport = tc.progress, tc.atis, tc.dest
+		if got := s.callsAsArrival(local, tc.to, "1A"); got != tc.want {
+			t.Errorf("local flight %s: %v, want %v", tc.name, got, tc.want)
+		}
+	}
+
+	arrival := MakeTestAircraft("AAL123", "24")
+	if !s.callsAsArrival(arrival, "2A", "ZZZ") {
+		t.Error("arrival's first call in the facility is not an arrival's call")
+	}
+	if s.callsAsArrival(arrival, "2A", "1A") {
+		t.Error("arrival's call from a controller in the facility is an arrival's call")
+	}
+}
+
+// A pilot calls a controller by the name that fits their phase of flight:
+// "departure" while climbing out and "approach" after.
+func TestContactPrefixNamesControllerByPhase(t *testing.T) {
+	s := NewTestSim(log.New(true, "error", t.TempDir()))
+	ctrl := &av.Controller{RadioName: "Boston Approach"}
+	ac := MakeTestAircraft("N123AB", "24")
+	makeTestDeparture(ac, "4R")
+
+	for _, tc := range []struct {
+		progress nav.FlightPhase
+		want     string
+	}{
+		{nav.PhaseDeparture, "Boston Departure"},
+		{nav.PhaseEnroute, "Boston Approach"},
+	} {
+		ac.Nav.FlightState.Progress = tc.progress
+		rd, err := contactPrefix(ac, ctrl, s.textRand).Render(s.textRand)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(rd.Written, tc.want) {
+			t.Errorf("%v: %q does not name %q", tc.progress, rd.Written, tc.want)
+		}
+	}
+}
+
+// A departure's emergency returns it to the airport it took off from, even if
+// it reaches its cruise altitude before the stage that asks to return. An
+// aircraft that wasn't climbing out when the emergency started doesn't ask.
+func TestEmergencyReturnAfterClimb(t *testing.T) {
+	for _, departing := range []bool{true, false} {
+		s := newHandoffTestSim()
+		ac, _ := newHandoffTestTrack(s, "TST400")
+		makeTestDeparture(ac, "13L")
+		ac.DepartureAirport, ac.ArrivalAirport = "KJFK", "KBOS"
+		ac.Nav.FlightState.Progress = nav.PhaseEnroute
+		ac.EmergencyState = &EmergencyState{
+			Emergency: &Emergency{Stages: []EmergencyStage{{RequestReturn: true}}},
+			Departing: departing,
+		}
+
+		s.runEmergencyStage(ac)
+
+		if returned := ac.ArrivalAirport == "KJFK"; returned != departing {
+			t.Errorf("departing %v: returned %v", departing, returned)
+		}
 	}
 }

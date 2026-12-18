@@ -19,7 +19,12 @@ import (
 // Instructions. They know the aircraft's performance and the weather but
 // nothing of what it has been told to do.
 type FlightState struct {
-	InitialDepartureClimb     bool
+	InitialDepartureClimb bool
+	// Progress is the furthest phase that the flight has reached; see
+	// Nav.Phase. It only moves forward, and a rollback leaves it as it is:
+	// it records what the aircraft did, not what it was told.
+	Progress FlightPhase
+
 	DepartureAirportLocation  math.Point2LL
 	DepartureAirportElevation float32
 	ArrivalAirport            av.Waypoint
@@ -41,12 +46,34 @@ type FlightState struct {
 func (fs FlightState) LogValue() slog.Value {
 	return slog.GroupValue(
 		slog.Bool("initial_departure_climb", fs.InitialDepartureClimb),
+		slog.String("progress", fs.Progress.String()),
 		slog.Any("position", fs.Position),
 		slog.Float64("heading", float64(fs.Heading)),
 		slog.Float64("altitude", float64(fs.Altitude)),
 		slog.Float64("ias", float64(fs.IAS)),
 		slog.Float64("gs", float64(fs.GS)),
 	)
+}
+
+// FlightPhase is the part of its flight that an aircraft is in, as its pilot
+// sees it. A flight that takes off and lands in the sim goes through all
+// three; one that enters in flight starts at a later one.
+type FlightPhase int
+
+const (
+	PhaseDeparture FlightPhase = iota // climbing out to its cruise altitude
+	PhaseEnroute                      // at its cruise altitude
+	PhaseArrival                      // on its way to land
+)
+
+func (p FlightPhase) String() string {
+	return [...]string{"departure", "enroute", "arrival"}[p]
+}
+
+// advanceProgress moves the flight's Progress forward to p; it never goes
+// back.
+func (fs *FlightState) advanceProgress(p FlightPhase) {
+	fs.Progress = max(fs.Progress, p)
 }
 
 // TAS returns the aircraft's true airspeed in knots.

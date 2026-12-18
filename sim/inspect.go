@@ -520,7 +520,7 @@ func (s *Sim) newRecording(ac *Aircraft, interval time.Duration) *FlightRecordin
 	r := &FlightRecording{
 		Callsign:         ac.ADSBCallsign,
 		AircraftType:     ac.AircraftType,
-		Departure:        ac.IsDeparture(),
+		Departure:        ac.DepartedHere(),
 		DepartureAirport: ac.DepartureAirport,
 		ArrivalAirport:   ac.ArrivalAirport,
 		SID:              ac.SID,

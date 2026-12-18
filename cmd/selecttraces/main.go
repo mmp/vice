@@ -51,6 +51,7 @@ import (
 	"sync"
 
 	"github.com/mmp/vice/cmd/internal/coverselect"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/navtrace"
 	"github.com/mmp/vice/util"
 )
@@ -274,6 +275,19 @@ func patchTrace(t *navtrace.Trace) {
 	if bytes.Contains(t.Header.Nav, []byte(`"ClearAltitudeOnFinal"`)) {
 		t.Header.Nav = deleteKeys(t.Header.Nav, "AssignAltitude", "ClearAltitudeOnFinal")
 	}
+	// The flight state holds the phase of flight since it replaced the
+	// aircraft's type of flight. An earlier trace starts in the phase of
+	// the type of flight that its header gives.
+	if !bytes.Contains(t.Header.Nav, []byte(`"Progress"`)) {
+		phase := nav.PhaseEnroute
+		switch t.Header.Flight {
+		case "departure":
+			phase = nav.PhaseDeparture
+		case "arrival":
+			phase = nav.PhaseArrival
+		}
+		t.Header.Nav = setFlightStateProgress(t.Header.Nav, phase)
+	}
 	for _, r := range t.Records {
 		c := r.Command
 		if c == nil {
@@ -285,6 +299,28 @@ func patchTrace(t *navtrace.Trace) {
 			c.Args = slices.Insert(c.Args, 0, json.RawMessage(`""`))
 		}
 	}
+}
+
+// setFlightStateProgress returns the JSON of a Nav with its flight state's
+// Progress set to p, or the JSON unchanged if it does not decode.
+func setFlightStateProgress(b json.RawMessage, p nav.FlightPhase) json.RawMessage {
+	var n, fs map[string]json.RawMessage
+	if json.Unmarshal(b, &n) != nil || json.Unmarshal(n["FlightState"], &fs) != nil {
+		return b
+	}
+	progress, err := json.Marshal(p)
+	if err != nil {
+		return b
+	}
+	fs["Progress"] = progress
+	if n["FlightState"], err = json.Marshal(fs); err != nil {
+		return b
+	}
+	out, err := json.Marshal(n)
+	if err != nil {
+		return b
+	}
+	return out
 }
 
 // deleteKeys returns the JSON with the given keys removed from every object

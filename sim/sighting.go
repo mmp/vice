@@ -13,6 +13,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 )
@@ -84,9 +85,16 @@ func (sg *Sightings) RecentTraffic() *SeenAircraft {
 	return nil
 }
 
+// landsHere reports whether the aircraft's pilot is going to land at their
+// destination in the sim: they are arriving, or the scenario lands flights
+// like theirs there.
+func (s *Sim) landsHere(ac *Aircraft) bool {
+	return ac.Phase() == nav.PhaseArrival || s.State.LandsAt(ac.ArrivalAirport, ac.FlightRules)
+}
+
 // notLandingHere is the response to an airport advisory for an aircraft that
-// isn't landing in the sim's airspace; asking a departure or an overflight to
-// look for its destination is meaningless.
+// can't land at its destination in the sim; asking it to look for an airport
+// beyond the sim's airspace is meaningless.
 var notLandingHere = speech.MakeUnableIntent("unable, we're not landing here")
 
 // AirportInSightInquiry handles the bare "AP" command. The controller asks
@@ -96,7 +104,7 @@ var notLandingHere = speech.MakeUnableIntent("unable, we're not landing here")
 func (s *Sim) AirportInSightInquiry(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if !ac.IsArrival() {
+			if !s.landsHere(ac) {
 				return notLandingHere
 			}
 			if ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach {
@@ -194,7 +202,7 @@ func (s *Sim) handleTrafficInSightInquiry(ac *Aircraft) speech.CommandIntent {
 func (s *Sim) AirportAdvisory(tcw TCW, callsign av.ADSBCallsign, oclock, miles int) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
-			if !ac.IsArrival() {
+			if !s.landsHere(ac) {
 				return notLandingHere
 			}
 

@@ -119,3 +119,38 @@ func TestStartAirborneBelowCruise(t *testing.T) {
 		})
 	}
 }
+
+// The phase of flight moves forward with what the aircraft does. An
+// expected approach makes it an arrival too, until a rollback takes the
+// approach away again.
+func TestFlightPhase(t *testing.T) {
+	n := &Nav{FinalAltitude: 7000}
+	check := func(what string, want FlightPhase) {
+		t.Helper()
+		if got := n.Phase(); got != want {
+			t.Errorf("%s: phase %v, want %v", what, got, want)
+		}
+	}
+
+	n.FlightState.Altitude = 3000
+	n.updateProgress(nil)
+	check("climbing", PhaseDeparture)
+
+	n.FlightState.Altitude = 6950
+	n.updateProgress(nil)
+	check("at cruise", PhaseEnroute)
+
+	n.Approach.Assigned = &av.Approach{Runway: "24"}
+	check("expecting an approach", PhaseArrival)
+	n.Approach = Approach{}
+	check("approach rolled back", PhaseEnroute)
+
+	star := av.Waypoint{Fix: "STARS"}
+	star.SetOnSTAR(true)
+	n.updateProgress(&star)
+	check("passed a STAR fix", PhaseArrival)
+
+	n.FlightState.Altitude = 3000
+	n.updateProgress(nil)
+	check("descending", PhaseArrival)
+}

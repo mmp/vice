@@ -46,6 +46,7 @@ func TestArrivalDropInsideSurfaceTrackingFilter(t *testing.T) {
 	s.State.FacilityAdaptation.Filters.SurfaceTracking = FilterRegions{{AirspaceVolume: bigCircle()}}
 	s.State.FacilityAdaptation.Filters.ArrivalDrop = FilterRegions{{AirspaceVolume: bigCircle()}}
 	ac, fp := newHandoffTestTrack(s, "TST400")
+	fp.ExitFix = "JFK"
 
 	s.STARSComputer.Update(s)
 
@@ -57,5 +58,39 @@ func TestArrivalDropInsideSurfaceTrackingFilter(t *testing.T) {
 	}
 	if s.isRadarVisible(ac) {
 		t.Error("dropped arrival inside the surface tracking filter is visible")
+	}
+}
+
+// The arrival drop filter keeps a plan without an exit fix, such as the one
+// a controller enters for a VFR aircraft on flight following.
+func TestArrivalDropKeepsPlanWithoutExitFix(t *testing.T) {
+	s := newHandoffTestSim()
+	s.STARSComputer = makeSTARSComputer("TEST")
+	s.State.FacilityAdaptation.Filters.ArrivalDrop = FilterRegions{{AirspaceVolume: bigCircle()}}
+	ac, fp := newHandoffTestTrack(s, "TST400")
+	fp.Rules = av.FlightRulesVFR
+
+	s.STARSComputer.Update(s)
+
+	if !ac.IsAssociated() {
+		t.Error("plan without an exit fix was dropped in the arrival drop filter")
+	}
+}
+
+// A local flight's plan becomes an arrival plan when it is acquired, which
+// may be inside the arrival filter of the airport it is climbing out of. The
+// filter keeps it: only an arriving aircraft's plan is dropped there.
+func TestArrivalDropKeepsLocalDeparture(t *testing.T) {
+	s := newHandoffTestSim()
+	s.STARSComputer = makeSTARSComputer("TEST")
+	s.State.FacilityAdaptation.Filters.ArrivalDrop = FilterRegions{{AirspaceVolume: bigCircle()}}
+	ac, fp := newHandoffTestTrack(s, "TST400")
+	makeTestDeparture(ac, "13L")
+	fp.ExitFix, fp.LocalArrival = "ACK", true
+
+	s.STARSComputer.Update(s)
+
+	if !ac.IsAssociated() {
+		t.Error("local flight climbing out was dropped in the arrival drop filter")
 	}
 }

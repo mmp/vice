@@ -360,7 +360,7 @@ func TestTransferCommsBeforeAssociation(t *testing.T) {
 
 	dep := TCP("125.0")
 	ac := MakeTestAircraft("AAL123", "13L")
-	ac.TypeOfFlight = av.FlightTypeDeparture
+	makeTestDeparture(ac, "13L")
 	ac.ControllerFrequency = "" // hasn't been sent to anyone yet
 	s.Aircraft[ac.ADSBCallsign] = ac
 
@@ -556,7 +556,7 @@ func TestVirtualHandoffAcceptBeforeAssociation(t *testing.T) {
 	s.State.Controllers = map[ControlPosition]*av.Controller{"2A": {}, dep: {}, next: {}}
 
 	ac := MakeTestAircraft("AAL123", "13L")
-	ac.TypeOfFlight = av.FlightTypeDeparture
+	makeTestDeparture(ac, "13L")
 	ac.ControllerFrequency = dep // released by a virtual departure controller
 	ac.DepartureContactAltitude = -1
 	s.Aircraft[ac.ADSBCallsign] = ac
@@ -602,7 +602,7 @@ func TestWaypointScratchpadBeforeAssociation(t *testing.T) {
 	s.ScenarioDefaultConsolidation = PositionConsolidation{TCP("2A"): nil}
 
 	ac := MakeTestAircraft("AAL123", "13L")
-	ac.TypeOfFlight = av.FlightTypeDeparture
+	makeTestDeparture(ac, "13L")
 	ac.ControllerFrequency = ""
 	s.Aircraft[ac.ADSBCallsign] = ac
 

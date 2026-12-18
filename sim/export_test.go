@@ -69,11 +69,18 @@ func NewTestSim(lg *log.Logger) *Sim {
 	}
 }
 
+// makeTestDeparture turns ac into a departure that took off from runway and
+// isn't expecting an approach.
+func makeTestDeparture(ac *Aircraft, runway av.RunwayID) {
+	ac.Nav.FlightState.Progress = nav.PhaseDeparture
+	ac.DepartureRunway = runway
+	ac.Nav.Approach = nav.Approach{}
+}
+
 // MakeTestAircraft creates a minimal arrival aircraft suitable for e2e tests.
 func MakeTestAircraft(callsign av.ADSBCallsign, runway string) *Aircraft {
 	return &Aircraft{
 		ADSBCallsign:        callsign,
-		TypeOfFlight:        av.FlightTypeArrival,
 		ControllerFrequency: ControlPosition("125.0"),
 		ArrivalAirport:      "KJFK",
 		Nav: nav.Nav{
@@ -88,6 +95,7 @@ func MakeTestAircraft(callsign av.ADSBCallsign, runway string) *Aircraft {
 			},
 			Rand: vrand.Make(),
 			FlightState: nav.FlightState{
+				Progress:                nav.PhaseArrival,
 				Position:                [2]float32{0, 5.0 / 60}, // 5nm north
 				Heading:                 180,
 				Altitude:                3000,

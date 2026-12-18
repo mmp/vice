@@ -181,8 +181,9 @@ type FlightPlan struct {
 	ContainedFacilities []string
 	RedirectedHandoff   RedirectedHandoff
 
-	// LocalArrival marks an internal ("fully-contained") flight whose exit fix
-	// is a local-arrival airport, i.e. its destination is within this facility.
+	// LocalArrival is set when a departure plan became an arrival plan as
+	// the flight was acquired, because its exit fix is a local arrival
+	// airport (STARS Appendix A.1).
 	LocalArrival bool
 
 	// AutoHandoffInhibited marks the track ineligible for automatic handoff
@@ -1025,7 +1026,7 @@ func (s *Sim) AssociateFlightPlan(tcw TCW, callsign av.ADSBCallsign, spec Flight
 			fp := s.STARSComputer.takeFlightPlanByACID(spec.ACID.Get())
 			fp.OwningTCW = s.tcwForPosition(fp.TrackingController)
 
-			ac.AssociateFlightPlan(fp)
+			s.associateFlightPlan(ac, fp)
 
 			// Create a flight strip if one doesn't already exist.
 			// Assign to TrackingController so the strip follows
@@ -1076,7 +1077,7 @@ func (s *Sim) ActivateFlightPlan(tcw TCW, callsign av.ADSBCallsign, acid ACID, s
 
 	s.lastControlCommandTime = time.Now()
 
-	ac.AssociateFlightPlan(fp)
+	s.associateFlightPlan(ac, fp)
 
 	s.eventStream.Post(Event{
 		Type: FlightPlanAssociatedEvent,

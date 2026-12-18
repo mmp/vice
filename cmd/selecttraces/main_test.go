@@ -64,3 +64,21 @@ func TestPatchTraceProcedureTurnAltitude(t *testing.T) {
 		t.Errorf("patched Nav is %s, want %s", got, want)
 	}
 }
+
+// TestPatchTraceProgress checks that a trace from before the flight state
+// held the phase of flight starts in the phase of its type of flight, and
+// that a trace that has one keeps it.
+func TestPatchTraceProgress(t *testing.T) {
+	for _, tc := range []struct{ flight, nav, want string }{
+		{"arrival", `{"FlightState":{"Altitude":9000}}`, `{"FlightState":{"Altitude":9000,"Progress":2}}`},
+		{"overflight", `{"FlightState":{"Altitude":9000}}`, `{"FlightState":{"Altitude":9000,"Progress":1}}`},
+		{"departure", `{"FlightState":{"Altitude":9000}}`, `{"FlightState":{"Altitude":9000,"Progress":0}}`},
+		{"arrival", `{"FlightState":{"Progress":1}}`, `{"FlightState":{"Progress":1}}`},
+	} {
+		tr := &navtrace.Trace{Header: navtrace.Header{Flight: tc.flight, Nav: json.RawMessage(tc.nav)}}
+		patchTrace(tr)
+		if got := string(tr.Header.Nav); got != tc.want {
+			t.Errorf("%s %s: patched to %s, want %s", tc.flight, tc.nav, got, tc.want)
+		}
+	}
+}

@@ -52,7 +52,7 @@ func TestGetSTTFixes_STARS_Departure(t *testing.T) {
 		wp("FAREN", 3.0),    // ~180 NM — enroute, too far away
 	}
 	ac := makeAircraftForSTTFixes(wps)
-	ac.TypeOfFlight = av.FlightTypeDeparture
+	ac.Nav.FlightState.Progress = nav.PhaseDeparture
 	ac.Exit = "EXITF"
 
 	got := ac.GetSTTFixes(false)
@@ -71,7 +71,7 @@ func TestGetSTTFixes_STARS_DepartureFarSIDAndExit(t *testing.T) {
 		wp("ENRTE", 5.0),    // ~300 NM — not included
 	}
 	ac := makeAircraftForSTTFixes(wps)
-	ac.TypeOfFlight = av.FlightTypeDeparture
+	ac.Nav.FlightState.Progress = nav.PhaseDeparture
 	ac.Exit = "EXITF"
 
 	got := ac.GetSTTFixes(false)
@@ -88,7 +88,7 @@ func TestGetSTTFixes_STARS_ArrivalFullRoute(t *testing.T) {
 		wp("FAR", 5.0),   // ~300 NM — still included
 	}
 	ac := makeAircraftForSTTFixes(wps)
-	ac.TypeOfFlight = av.FlightTypeArrival
+	ac.Nav.FlightState.Progress = nav.PhaseArrival
 
 	got := ac.GetSTTFixes(false)
 	want := []string{"KBOS", "NEAR", "MIDDL", "FAR"}
@@ -105,7 +105,7 @@ func TestGetSTTFixes_STARS_ArrivalExpectedApproach(t *testing.T) {
 	// Told to expect the approach but not yet on it: all of the approach's
 	// fixes are included, without duplicating ones shared with the route.
 	ac := makeAircraftForSTTFixes([]av.Waypoint{wp("NEAR", 0.5), wp("TRANS", 1.5)})
-	ac.TypeOfFlight = av.FlightTypeArrival
+	ac.Nav.FlightState.Progress = nav.PhaseArrival
 	ac.Nav.Approach.Assigned = appr
 
 	got := ac.GetSTTFixes(false)
@@ -119,7 +119,7 @@ func TestGetSTTFixes_STARS_ArrivalExpectedApproach(t *testing.T) {
 	onAppr := wp("FINAL", 0.9)
 	onAppr.SetOnApproach(true)
 	ac = makeAircraftForSTTFixes([]av.Waypoint{onAppr})
-	ac.TypeOfFlight = av.FlightTypeArrival
+	ac.Nav.FlightState.Progress = nav.PhaseArrival
 	ac.Nav.Approach.Assigned = appr
 
 	got = ac.GetSTTFixes(false)
@@ -137,7 +137,7 @@ func TestGetSTTFixes_STARS_Overflight120NM(t *testing.T) {
 		wp("FARTH", 3.0),
 	}
 	ac := makeAircraftForSTTFixes(wps)
-	ac.TypeOfFlight = av.FlightTypeOverflight
+	ac.Nav.FlightState.Progress = nav.PhaseEnroute
 
 	got := ac.GetSTTFixes(false)
 	want := []string{"NEAR", "MIDDL"}
@@ -152,7 +152,7 @@ func TestGetSTTFixes_STARS_OverflightFirstFixAlwaysIncluded(t *testing.T) {
 		wp("SECND", 3.0), // ~180 NM — culled
 	}
 	ac := makeAircraftForSTTFixes(wps)
-	ac.TypeOfFlight = av.FlightTypeOverflight
+	ac.Nav.FlightState.Progress = nav.PhaseEnroute
 
 	got := ac.GetSTTFixes(false)
 	want := []string{"FIRST"}
@@ -226,21 +226,21 @@ func TestGetSTTFixes_AirportsOnlyWhenNear(t *testing.T) {
 	for _, tc := range []struct {
 		name               string
 		departure, arrival av.ICAOAirportCode
-		flight             av.TypeOfFlight
+		progress           nav.FlightPhase
 		want               []string
 	}{
-		{"both near", "KJFK", "KLGA", av.FlightTypeDeparture, []string{"KLGA", "KJFK", "GOOD"}},
-		{"distant destination", "KJFK", "KMCO", av.FlightTypeDeparture, []string{"KJFK", "GOOD"}},
-		{"distant origin", "KMCO", "KLGA", av.FlightTypeArrival, []string{"KLGA", "GOOD"}},
-		{"both distant", "KMCO", "KSFO", av.FlightTypeOverflight, []string{"GOOD"}},
-		{"distant destination of an arrival", "KMCO", "KSFO", av.FlightTypeArrival, []string{"KSFO", "GOOD"}},
+		{"both near", "KJFK", "KLGA", nav.PhaseDeparture, []string{"KLGA", "KJFK", "GOOD"}},
+		{"distant destination", "KJFK", "KMCO", nav.PhaseDeparture, []string{"KJFK", "GOOD"}},
+		{"distant origin", "KMCO", "KLGA", nav.PhaseArrival, []string{"KLGA", "GOOD"}},
+		{"both distant", "KMCO", "KSFO", nav.PhaseEnroute, []string{"GOOD"}},
+		{"distant destination of an arrival", "KMCO", "KSFO", nav.PhaseArrival, []string{"KSFO", "GOOD"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			ac := makeAircraftForSTTFixes([]av.Waypoint{{Fix: "GOOD", Location: jfk.Location}})
 			ac.Nav.FlightState.Position = jfk.Location
 			ac.DepartureAirport = tc.departure
 			ac.ArrivalAirport = tc.arrival
-			ac.TypeOfFlight = tc.flight
+			ac.Nav.FlightState.Progress = tc.progress
 
 			if got := ac.GetSTTFixes(false); !equalStrings(got, tc.want) {
 				t.Errorf("got %v, want %v", got, tc.want)
@@ -289,13 +289,13 @@ func TestCanReportFieldInSight(t *testing.T) {
 			want: true,
 		},
 		{
-			name: "Departure aircraft",
+			name: "Local departure expecting an approach",
 			ac: func() *Aircraft {
 				ac := makeVisualTestAircraft(math.Point2LL{}, 180)
-				ac.TypeOfFlight = av.FlightTypeDeparture
+				ac.Nav.FlightState.Progress, ac.DepartureRunway = nav.PhaseDeparture, "31L"
 				return ac
 			}(),
-			want: false,
+			want: true,
 		},
 		{
 			name: "Already has field in sight",
@@ -390,6 +390,54 @@ func TestVolunteersSightings(t *testing.T) {
 		ac.Nav.Approach.Assigned = &av.Approach{Type: typ, Runway: "13L"}
 		if !ac.volunteersSightings() {
 			t.Errorf("doesn't volunteer sightings while expecting a %s approach", typ)
+		}
+	}
+}
+
+// A virtual controller sends a flight on course to climb to its cruise
+// altitude if it is climbing out, or took off here and has not started its
+// arrival.
+func TestGoesOnCourseForVirtual(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		progress  nav.FlightPhase
+		departed  bool
+		expecting bool
+		want      bool
+	}{
+		{"climbing out", nav.PhaseDeparture, true, false, true},
+		{"level at cruise", nav.PhaseEnroute, true, false, true},
+		{"expecting an approach", nav.PhaseEnroute, true, true, true},
+		{"past a STAR fix", nav.PhaseArrival, true, false, false},
+		{"overflight", nav.PhaseEnroute, false, false, false},
+	} {
+		ac := &Aircraft{}
+		ac.Nav.FlightState.Progress = tc.progress
+		if tc.departed {
+			ac.DepartureRunway = "4R"
+		}
+		if tc.expecting {
+			ac.Nav.Approach.Assigned = &av.Approach{Runway: "24"}
+		}
+		if got := ac.goesOnCourseForVirtual(); got != tc.want {
+			t.Errorf("%s: %v, want %v", tc.name, got, tc.want)
+		}
+	}
+}
+
+// A trace's header records the type of flight an aircraft entered the sim
+// as, whatever phase it has reached by the time the trace starts.
+func TestEnteredAs(t *testing.T) {
+	departure := &Aircraft{DepartureRunway: "4R"}
+	departure.Nav.FlightState.Progress = nav.PhaseEnroute
+	arrival := &Aircraft{ArrivalFlow: "TEST"}
+	overflight := &Aircraft{}
+	overflight.Nav.FlightState.Progress = nav.PhaseArrival
+
+	for ac, want := range map[*Aircraft]av.TypeOfFlight{departure: av.FlightTypeDeparture,
+		arrival: av.FlightTypeArrival, overflight: av.FlightTypeOverflight} {
+		if got := ac.enteredAs(); got != want {
+			t.Errorf("entered as %v, want %v", got, want)
 		}
 	}
 }

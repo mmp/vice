@@ -125,7 +125,8 @@ import (
 // 114: added Track.OnHeadingLeg
 // 115: added Track.STARRunwayFixes; LaunchFlight.VFRRouteAirport and VFRRouteIndex; DerivedState.OnFrequency
 // 116: STTLogArgs.WAV replaced by STTLogArgs.FLAC
-const ViceSerializeVersion = 116
+// 117: Aircraft.TypeOfFlight replaced by nav.FlightState.Progress; Track.DepartedHere; OnFrequencyAircraft.Phase and DepartedHere
+const ViceSerializeVersion = 117
 
 const ViceServerAddress = "vice.pharr.org"
 const ViceServerPort = 8000 - 90 + ViceRPCVersion

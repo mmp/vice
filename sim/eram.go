@@ -98,21 +98,6 @@ func (s *Sim) deriveERAMFixPair(nasFp *FlightPlan, ac *Aircraft) enroute.Result 
 		return enroute.Result{}
 	}
 	destAirport := ac.ArrivalAirport
-	// Fully-contained (internal) flight: a departure whose destination is a
-	// local facility airport never leaves the ARTS airspace, so its
-	// coordination (exit) fix is the destination airport itself, not a
-	// boundary-crossing route/zone partition. Skip route/zone selection
-	// entirely; there is no interfacility handoff.
-	if nasFp.TypeOfFlight == av.FlightTypeDeparture && s.State.Airports[destAirport] != nil {
-		exit := db.AirportDisplayId(destAirport) // KCPP -> CPP, matching how EntryFix strips it
-		nasFp.ExitFix = exit
-		nasFp.CoordinationFix = exit
-		// The exit fix is a local-arrival airport; the caller reclassifies the
-		// flight plan to an arrival after ownership is assigned. TypeOfFlight
-		// stays Departure here so the departure fix-pair owner is used.
-		nasFp.LocalArrival = true
-		return enroute.Result{Fix: exit, OK: true}
-	}
 	traj := s.makeTrajectory(ac, nasFp)
 	attrs := coordAttrsFor(nasFp, ac, destAirport)
 	res := enroute.DeriveCoordinationFix(ec.Coord, traj, attrs, nasFp.TypeOfFlight, nasFp.Route)

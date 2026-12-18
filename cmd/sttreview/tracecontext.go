@@ -311,10 +311,8 @@ func replayTrace(tr *navtrace.Trace, beforeCommand func(n *nav.Nav, c *navtrace.
 // that the fix prior uses, as sim.OnFrequencyAircraft and
 // stt.BuildAircraftContext make it from the Nav.
 func navAircraft(n *nav.Nav, h navtrace.Header) stt.Aircraft {
-	ac := stt.Aircraft{Callsign: h.Callsign, State: h.Flight, Position: n.FlightState.Position, HeadingLeg: n.OnHeadingLeg()}
-	if h.Flight == "arrival" && n.Approach.Cleared {
-		ac.State = "cleared approach"
-	}
+	ac := stt.Aircraft{Callsign: h.Callsign, State: stt.StateForPhase(n.Phase(), n.Approach.Cleared),
+		Position: n.FlightState.Position, HeadingLeg: n.OnHeadingLeg()}
 	if n.Heading.Assigned != nil {
 		ac.AssignedHeading = int(*n.Heading.Assigned)
 	}

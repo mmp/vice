@@ -120,18 +120,8 @@ func (s *Sim) addAircraft(ac Aircraft) {
 		s.TotalVFR++
 	}
 
-	if ac.IsDeparture() {
-		s.lg.Debug("launched departure", slog.String("adsb_callsign", string(ac.ADSBCallsign)),
-			slog.Any("aircraft", ac))
-	} else if ac.IsArrival() {
-		s.lg.Debug("launched arrival", slog.String("adsb_callsign", string(ac.ADSBCallsign)),
-			slog.Any("aircraft", ac))
-	} else if ac.IsOverflight() {
-		s.lg.Debug("launched overflight", slog.String("adsb_callsign", string(ac.ADSBCallsign)),
-			slog.Any("aircraft", ac))
-	} else {
-		s.lg.Errorf("%s: launched unknown type?\n", ac.ADSBCallsign)
-	}
+	s.lg.Debug("launched aircraft", slog.String("adsb_callsign", string(ac.ADSBCallsign)),
+		slog.String("phase", ac.Phase().String()), slog.Any("aircraft", ac))
 }
 
 // errCallsignInUse means another aircraft is already flying a published flight's

@@ -278,7 +278,7 @@ func (s *Sim) launchInbound(group string, ac *Aircraft) {
 		s.InboundLaunches = make(map[string]av.ADSBCallsign)
 	}
 	s.InboundLaunches[group] = ac.ADSBCallsign
-	if ac.IsArrival() {
+	if ac.ArrivalFlow != "" {
 		if s.ArrivalLaunches == nil {
 			s.ArrivalLaunches = make(map[string]ArrivalLaunch)
 		}

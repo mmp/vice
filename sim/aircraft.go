@@ -66,7 +66,6 @@ type Aircraft struct {
 	ArrivalAirport   av.ICAOAirportCode
 	CruiseAltitude   int
 
-	TypeOfFlight av.TypeOfFlight
 	// For departures, after we first see them in the departure acquisition
 	// volume, we set a time a bit in the future for the flight plan to
 	// actually acquire to simulate the delay in that.
@@ -185,7 +184,6 @@ func (ac *Aircraft) GetRadarTrack(now Time) av.RadarTrack {
 		Location:            ac.Position(),
 		Heading:             ac.Heading(),
 		Groundspeed:         ac.GS(),
-		TypeOfFlight:        ac.TypeOfFlight,
 	}
 }
 
@@ -221,13 +219,12 @@ func (ac *Aircraft) volunteersSightings() bool {
 }
 
 // canReportFieldInSight reports whether an aircraft is eligible to
-// spontaneously report the field in sight. The aircraft must be an arrival
-// on frequency, expecting an approach that hasn't been cleared yet, and
-// must not have already reported the field. A pilot expecting a charted
+// spontaneously report the field in sight. The aircraft must be on
+// frequency, expecting an approach that hasn't been cleared yet, and must
+// not have already reported the field. A pilot expecting a charted
 // visual approach reports its reporting points instead.
 func (ac *Aircraft) canReportFieldInSight() bool {
-	if ac.IsDeparture() || ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach ||
-		ac.ControllerFrequency == "" {
+	if ac.Sightings.FieldInSight || ac.Sightings.RequestedVisualApproach || ac.ControllerFrequency == "" {
 		return false
 	}
 	if ac.Nav.Approach.AssignedId == "" || ac.Nav.Approach.EffectivelyCleared() {
@@ -324,7 +321,7 @@ func (ac *Aircraft) GetSTTFixes(isERAM bool) []string {
 		if id == "" {
 			continue
 		}
-		if ap, ok := db.DB.LookupICAOAirport(id); !ok || id == ac.ArrivalAirport && ac.IsArrival() ||
+		if ap, ok := db.DB.LookupICAOAirport(id); !ok || id == ac.ArrivalAirport && ac.Phase() == nav.PhaseArrival ||
 			math.NMDistance2LL(p, ap.Location) <= 100 {
 			fixes = append(fixes, string(id))
 		}
@@ -344,7 +341,7 @@ func (ac *Aircraft) GetSTTFixes(isERAM bool) []string {
 				}
 			}
 		}
-	} else if ac.IsDeparture() {
+	} else if ac.Phase() == nav.PhaseDeparture {
 		// Include the SID's waypoints and the exit fix, regardless of how
 		// far away they are. The exit fix isn't necessarily among the SID's
 		// waypoints (e.g., when the SID ends with a vector to it), though it
@@ -363,7 +360,7 @@ func (ac *Aircraft) GetSTTFixes(isERAM bool) []string {
 				fixes = append(fixes, wp.Fix)
 			}
 		}
-	} else if ac.IsArrival() {
+	} else if ac.Phase() == nav.PhaseArrival {
 		// Include all remaining route waypoints, regardless of distance.
 		for _, wp := range ac.Nav.AssignedWaypoints() {
 			if av.IsNamedFix(wp.Fix) && !slices.Contains(fixes, wp.Fix) {
@@ -623,11 +620,7 @@ func (ac *Aircraft) FlyPresentHeading(simTime Time, delayReduction time.Duration
 // FlyRunwayHeading has the aircraft fly the heading of the runway of the
 // approach it was cleared for or of the one it departed or went around from.
 func (ac *Aircraft) FlyRunwayHeading(simTime Time, delayReduction time.Duration) speech.CommandIntent {
-	var departed av.RunwayID
-	if ac.IsDeparture() {
-		departed = ac.DepartureRunway.Base()
-	}
-	return ac.Nav.FlyRunwayHeading(ac.DepartureAirport, departed, simTime.NavTime(), delayReduction)
+	return ac.Nav.FlyRunwayHeading(ac.DepartureAirport, ac.DepartureRunway.Base(), simTime.NavTime(), delayReduction)
 }
 
 func (ac *Aircraft) ExpectDirect(fix string) speech.CommandIntent {
@@ -654,11 +647,11 @@ func (ac *Aircraft) AssignLateralAtAltitude(alt int, leaving bool, li nav.Latera
 	return ac.Nav.AssignLateralAtAltitude(float32(alt), leaving, li, simTime.NavTime(), delayReduction)
 }
 
-// isDepartureAirport reports whether fix is the airport a departure just
-// left. A departure is not sent back to it, so the fix was misheard. (One
-// that returns there is an arrival by then.)
+// isDepartureAirport reports whether fix is the airport that the aircraft
+// just took off from. A departure is not sent back to it, so the fix was
+// misheard. (One that returns there has it as its arrival airport by then.)
 func (ac *Aircraft) isDepartureAirport(fix string) bool {
-	return ac.IsDeparture() && fix == string(ac.DepartureAirport) && ac.DepartureAirport != ac.ArrivalAirport
+	return ac.DepartedHere() && fix == string(ac.DepartureAirport) && ac.DepartureAirport != ac.ArrivalAirport
 }
 
 // DirectFixWhenAble handles "fly heading hdg, when able proceed direct
@@ -926,7 +919,6 @@ func (ac *Aircraft) InitializeArrival(ap *av.Airport, arr *av.Arrival, activeRun
 	} else {
 		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, magneticVariation, r)
 	}
-	ac.TypeOfFlight = av.FlightTypeArrival
 
 	randomizeAltitudeRange := ac.FlightRules == av.FlightRulesVFR
 	nav := nav.MakeArrivalNav(ac.ADSBCallsign, arr, ac.DepartureAirport, ac.ArrivalAirport, ac.CruiseAltitude,
@@ -970,8 +962,6 @@ func (ac *Aircraft) InitializeDeparture(ap *av.Airport, departureAirport av.ICAO
 		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, magneticVariation, r)
 	}
 
-	ac.TypeOfFlight = av.FlightTypeDeparture
-
 	randomizeAltitudeRange := ac.FlightRules == av.FlightRulesVFR
 	nav := nav.MakeDepartureNav(ac.ADSBCallsign, ac.DepartureAirport, ac.ArrivalAirport, ac.CruiseAltitude,
 		perf, delays, exitRoute.AssignedAltitude, exitRoute.ClearedAltitude, wp, randomizeAltitudeRange,
@@ -995,7 +985,6 @@ func (ac *Aircraft) InitializeVFRDeparture(ap *av.Airport, runway av.RunwayID, w
 		return ErrUnknownAircraftType
 	}
 
-	ac.TypeOfFlight = av.FlightTypeDeparture
 	ac.DepartureRunway = runway
 
 	nav := nav.MakeDepartureNav(ac.ADSBCallsign, ac.DepartureAirport, ac.ArrivalAirport, ac.CruiseAltitude,
@@ -1024,8 +1013,6 @@ func (ac *Aircraft) InitializeOverflight(of *av.Overflight, delays nav.PilotDela
 		cruise := CruiseLimits{Floor: of.Waypoints.AltitudeFloor()}
 		ac.CruiseAltitude = ac.FiledCruiseAltitude(perf, cruise, magneticVariation, r)
 	}
-	ac.TypeOfFlight = av.FlightTypeOverflight
-
 	randomizeAltitudeRange := ac.FlightRules == av.FlightRulesVFR
 	nav := nav.MakeOverflightNav(ac.ADSBCallsign, of, ac.DepartureAirport, ac.ArrivalAirport, ac.CruiseAltitude,
 		perf, delays, randomizeAltitudeRange, nmPerLongitude, magneticVariation, model, simTime.NavTime(), r, lg)
@@ -1045,12 +1032,13 @@ func (ac *Aircraft) NavSummary(model *wx.Model, simTime Time, r *rand.Rand, lg *
 func (ac *Aircraft) ContactMessage() *speech.RadioTransmission {
 	// For departures, only report heading if the runway has varied exit headings.
 	// For arrivals (and others), always report heading if assigned.
-	reportHeading := !ac.IsDeparture() || ac.ReportDepartureHeading
+	departing := ac.Phase() == nav.PhaseDeparture
+	reportHeading := !departing || ac.ReportDepartureHeading
 	var runway string
 	if ac.Nav.Approach.Assigned != nil {
 		runway = string(ac.Nav.Approach.Assigned.Runway)
 	}
-	return ac.Nav.ContactMessage(ac.STAR, runway, reportHeading, ac.IsDeparture())
+	return ac.Nav.ContactMessage(ac.STAR, runway, reportHeading, departing)
 }
 
 func (ac *Aircraft) DepartOnCourse(simTime Time, lg *log.Logger) {
@@ -1168,16 +1156,24 @@ func (ac *Aircraft) CWT() string {
 	return perf.Category.CWT
 }
 
-func (ac *Aircraft) IsDeparture() bool {
-	return ac.TypeOfFlight == av.FlightTypeDeparture
+// Phase returns the aircraft's phase of flight; see nav.Nav.Phase.
+func (ac *Aircraft) Phase() nav.FlightPhase {
+	return ac.Nav.Phase()
 }
 
-func (ac *Aircraft) IsArrival() bool {
-	return ac.TypeOfFlight == av.FlightTypeArrival
+// goesOnCourseForVirtual reports whether a virtual controller who takes the
+// aircraft sends it on course, to climb to its cruise altitude: it took off
+// here and hasn't started its arrival. Being told to expect an approach
+// doesn't stop it: the route's actions, like /clearapp, are how a virtual
+// controller works its approach.
+func (ac *Aircraft) goesOnCourseForVirtual() bool {
+	return ac.DepartedHere() && ac.Nav.FlightState.Progress != nav.PhaseArrival
 }
 
-func (ac *Aircraft) IsOverflight() bool {
-	return ac.TypeOfFlight == av.FlightTypeOverflight
+// DepartedHere reports whether the aircraft took off in the sim rather than
+// entering it in flight.
+func (ac *Aircraft) DepartedHere() bool {
+	return ac.DepartureRunway != ""
 }
 
 func (ac *Aircraft) WillDoAirwork() bool {
@@ -1206,7 +1202,6 @@ func (ac *Aircraft) DisassociateFlightPlan() *FlightPlan {
 
 func (ac *Aircraft) DivertToAirport(ap av.ICAOAirportCode) {
 	ac.ArrivalAirport = ap
-	ac.TypeOfFlight = av.FlightTypeArrival
 
 	ac.Nav.DivertToAirport(ap)
 }

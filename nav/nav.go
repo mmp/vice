@@ -204,6 +204,7 @@ func MakeArrivalNav(callsign av.ADSBCallsign, arr *av.Arrival, depAirport, arrAi
 			sr := arr.SpeedRestriction
 			nav.Speed.Restriction = &sr
 		}
+		nav.FlightState.Progress = PhaseArrival
 		i := nav.startAirborne(arr.InitialAltitudes, arr.InitialSpeed, model, simTime)
 		nav.FinalAltitude = max(nav.FinalAltitude, nav.FlightState.Altitude)
 
@@ -232,6 +233,7 @@ func MakeDepartureNav(callsign av.ADSBCallsign, depAirport, arrAirport av.ICAOAi
 			nav.Altitude.Cleared = &ClearedAltitude{Altitude: float32(min(clearedAlt, cruiseAlt))}
 		}
 		nav.FlightState.InitialDepartureClimb = true
+		nav.FlightState.Progress = PhaseDeparture
 		nav.FlightState.Altitude = nav.FlightState.DepartureAirportElevation
 		return nav
 	}
@@ -248,6 +250,9 @@ func MakeOverflightNav(callsign av.ADSBCallsign, of *av.Overflight, depAirport, 
 			sr := of.SpeedRestriction
 			nav.Speed.Restriction = &sr
 		}
+		// An overflight's "flight_type" is how STARS classifies it; its
+		// pilot is en route.
+		nav.FlightState.Progress = PhaseEnroute
 		i := nav.startAirborne(of.InitialAltitudes, of.InitialSpeed, model, simTime)
 		if alt := of.AssignedAltitudeAt(i); alt > 0 {
 			nav.setAssignedAltitude(alt)
@@ -447,12 +452,36 @@ func (nav *Nav) UpdateWithWeather(callsign string, wxs wx.Sample, arrivalMETAR *
 		result = nav.updateWaypoints(callsign, wxs, simTime)
 		result.ActionEvents = append(nav.PendingWaypointActionEvents, result.ActionEvents...)
 	}
+	nav.updateProgress(result.PassedWaypoint)
 
 	if rec != nil {
 		rec.Update(UpdateRecord{Time: simTime, Weather: wxs, METAR: arrivalMETAR, Rules: rules,
 			UnderBravo: underBravo, Prespawn: nav.Prespawn, Result: result, State: nav.FlightState})
 	}
 	return result
+}
+
+// Phase returns the aircraft's phase of flight: its Progress, or arrival
+// while it has been told to expect an approach. The approach is one of the
+// Instructions, so rolling back "expect the ILS" also rolls back the phase.
+func (nav *Nav) Phase() FlightPhase {
+	if nav.Approach.Assigned != nil {
+		return PhaseArrival
+	}
+	return nav.FlightState.Progress
+}
+
+// updateProgress advances the flight's Progress after it has flown for a
+// tick: a departure that reaches its cruise altitude is en route, and one
+// that passes a fix of a STAR or an approach, or the fix where a VFR
+// aircraft is sequenced to land, is arriving.
+func (nav *Nav) updateProgress(passed *av.Waypoint) {
+	fs := &nav.FlightState
+	if passed != nil && (passed.OnSTAR() || passed.OnApproach() || passed.SequenceVFRLanding()) {
+		fs.advanceProgress(PhaseArrival)
+	} else if nav.FinalAltitude > 0 && fs.Altitude >= nav.FinalAltitude-100 {
+		fs.advanceProgress(PhaseEnroute)
+	}
 }
 
 func (nav *Nav) IsAirborne() bool {

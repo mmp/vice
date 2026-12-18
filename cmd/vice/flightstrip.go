@@ -313,7 +313,9 @@ func (fsp *FlightStripWindow) drawStripImgui(acid sim.ACID, sfp *sim.FlightPlan,
 		routeWidth = 20 * fw
 	}
 
-	switch sfp.TypeOfFlight {
+	// A local arrival's strip was printed while it was a proposed departure.
+	kind := util.Select(sfp.LocalArrival, av.FlightTypeDeparture, sfp.TypeOfFlight)
+	switch kind {
 	case av.FlightTypeDeparture:
 		proposedTime := "P" + sfp.CoordinationTime.UTC().Format("1504")
 		cells[0][1] = sfp.AssignedSquawk.String()

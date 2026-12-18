@@ -356,7 +356,7 @@ func (s *Sim) updateState() {
 
 			// Cull any departures withn ~5NM of their first /tc point
 			culled := false
-			if s.prespawnVirtualOnly && ac.IsDeparture() && ac.DepartureContactAltitude == 0 {
+			if s.prespawnVirtualOnly && ac.DepartedHere() && ac.DepartureContactAltitude == 0 {
 				for _, wp := range ac.Nav.Waypoints {
 					if wp.HasTransferCommsAction() {
 						if math.NMDistance2LLFast(ac.Position(), wp.Location, ac.NmPerLongitude()) < 5 {
@@ -372,7 +372,7 @@ func (s *Sim) updateState() {
 			}
 
 			// Possibly contact the departure controller
-			if ac.IsDeparture() && ((ac.DepartureContactAltitude > 0 && ac.Nav.FlightState.Altitude >= ac.DepartureContactAltitude) || (ac.DepartureContactAltitude == 0 && ac.EmergencyState != nil)) {
+			if ac.DepartedHere() && ((ac.DepartureContactAltitude > 0 && ac.Nav.FlightState.Altitude >= ac.DepartureContactAltitude) || (ac.DepartureContactAltitude == 0 && ac.EmergencyState != nil)) {
 				fp := ac.FlightPlan
 				if fp == nil {
 					fp = s.STARSComputer.lookupFlightPlanBySquawk(ac.Squawk)

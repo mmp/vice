@@ -217,7 +217,7 @@ func (s *Sim) SayApproachRequest(tcw TCW, callsign av.ADSBCallsign) (speech.Comm
 			if ac.FlightRules != av.FlightRulesIFR {
 				return speech.MakeUnableIntent("unable. We're VFR")
 			}
-			if !ac.IsArrival() {
+			if !s.landsHere(ac) {
 				return notLandingHere
 			}
 			if ac.ApproachRequest != "" {
@@ -344,11 +344,11 @@ func (s *Sim) requestApproachAtSpawn(ac *Aircraft) {
 
 // requestApproachOnContact decides the approach that an arrival checking in
 // with tcp asks for, and reports whether it asks for one. An IFR arrival to
-// an airport without an operating tower asks when it first calls a TRACON
-// controller in the facility, unless it already expects an approach.
+// an airport without an operating tower asks in its arrival's call (see
+// callsAsArrival), unless it already expects an approach.
 func (s *Sim) requestApproachOnContact(ac *Aircraft, tcp TCP, fromPos ControlPosition) bool {
-	if ac.FlightRules != av.FlightRulesIFR || ac.IsDeparture() || ac.Nav.Approach.Assigned != nil ||
-		!s.landingWithoutTower(ac) || !s.isTRACONController(ControlPosition(tcp)) || !s.isFirstFacilityContact(fromPos) {
+	if ac.FlightRules != av.FlightRulesIFR || ac.Nav.Approach.Assigned != nil || !s.landingWithoutTower(ac) ||
+		!s.callsAsArrival(ac, tcp, fromPos) {
 		return false
 	}
 	if ac.ApproachRequest == "" {

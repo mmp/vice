@@ -34,7 +34,7 @@ func addStripTestDeparture(t *testing.T, s *Sim, owner TCP) (*Aircraft, *FlightP
 	t.Helper()
 
 	ac := MakeTestAircraft("AAL123", "13L")
-	ac.TypeOfFlight = av.FlightTypeDeparture
+	makeTestDeparture(ac, "13L")
 	ac.DepartureAirport = "KSMF"
 	ac.ControllerFrequency = owner
 	s.Aircraft[ac.ADSBCallsign] = ac

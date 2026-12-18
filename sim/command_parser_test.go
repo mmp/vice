@@ -460,20 +460,17 @@ func TestRunwayHeading(t *testing.T) {
 	}
 	for _, tc := range []struct {
 		name   string
-		flight av.TypeOfFlight
 		runway av.RunwayID
 		nm     float32 // distance from the departure end
 		flown  bool
 	}{
-		{"departure", av.FlightTypeDeparture, "31L", 1, true},
-		{"runway variant", av.FlightTypeDeparture, "31L.All", 2.5, true},
-		{"too far", av.FlightTypeDeparture, "31L", 3.5, false},
-		{"arrival", av.FlightTypeArrival, "31L", 1, false},
-		{"unknown runway", av.FlightTypeDeparture, "", 1, false},
+		{"departure", "31L", 1, true},
+		{"runway variant", "31L.All", 2.5, true},
+		{"too far", "31L", 3.5, false},
+		{"entered the sim in flight", "", 1, false},
 	} {
 		s, callsign := newCommandTestSim(t)
 		ac := s.Aircraft[callsign]
-		ac.TypeOfFlight = tc.flight
 		ac.DepartureAirport, ac.DepartureRunway = "KJFK", tc.runway
 		ac.Nav.FlightState.MagneticVariation = 13
 		ac.Nav.FlightState.Position = math.Offset2LL(end.Start, 301, tc.nm)

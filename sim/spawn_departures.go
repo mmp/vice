@@ -256,17 +256,17 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 		nasFp.applyERAMEntries(exitRoute.ERAM)
 	}
 
-	// Pseudo-ERAM coordination then the STARS fix-pair pipeline; overrides the
-	// departure assignment above when adapted.
-	s.deriveERAMFixPair(&nasFp, ac)
-	s.applyFixPairAssignment(&nasFp, string(runway))
-	// A fully-contained (internal) flight whose exit fix is a local-arrival
-	// airport is reclassified as an arrival for display/processing. The initial
-	// owner stays the departure controller assigned above; ownership is
-	// deliberately not re-derived as an arrival.
-	if nasFp.LocalArrival {
-		nasFp.TypeOfFlight = av.FlightTypeArrival
+	// A flight to a local arrival airport never leaves the facility, so its
+	// exit fix is the airport, not a gate that coordination derives. It stays
+	// a departure until it is acquired; see associateFlightPlan. Then the
+	// STARS fix-pair pipeline, which overrides the departure assignment above
+	// when adapted.
+	if s.isLocalArrival(ac.DepartureAirport, ac.ArrivalAirport) {
+		nasFp.ExitFix = db.AirportDisplayId(ac.ArrivalAirport)
+	} else {
+		s.deriveERAMFixPair(&nasFp, ac)
 	}
+	s.applyFixPairAssignment(&nasFp, string(runway))
 	nasFp.applyAutoScratchpad(s.State.FacilityAdaptation.AutoScratchpadAssignment, s.State.ConfigurationId)
 
 	if err := s.ERAMComputer.AssignSquawk(ac, &nasFp, s.Rand); err != nil {

@@ -581,7 +581,7 @@ func (s *Sim) laterContactReadback(tcw TCW, ac *Aircraft, command, fix string) s
 	}
 	if ctrl, ok := s.State.Controllers[fp.TrackingController]; ok {
 		return speech.ContactIntent{Type: speech.ContactController, ToController: ctrl, Frequency: ctrl.Frequency,
-			IsDeparture: ac.TypeOfFlight == av.FlightTypeDeparture, AtFix: fix}
+			IsDeparture: ac.Phase() == nav.PhaseDeparture, AtFix: fix}
 	}
 	return speech.ContactIntent{Type: speech.ContactGoodbye, AtFix: fix}
 }

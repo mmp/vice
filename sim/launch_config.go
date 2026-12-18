@@ -432,7 +432,7 @@ func (lc *LaunchConfig) landsArrivals(flow string, airport av.ICAOAirportCode) b
 // automatically: its kind launches automatically and the flow still flies
 // it at a nonzero rate.
 func (lc *LaunchConfig) launchesInbound(flow string, ac *Aircraft) bool {
-	if ac.IsOverflight() {
+	if ac.ArrivalFlow == "" { // an overflight
 		return lc.OverflightMode == LaunchAutomatic &&
 			scaleRate(lc.InboundFlowRates[flow]["overflights"], lc.InboundFlowRateScale) > 0
 	}

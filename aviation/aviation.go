@@ -58,7 +58,6 @@ type RadarTrack struct {
 	Location            math.Point2LL
 	Heading             math.MagneticHeading
 	Groundspeed         float32
-	TypeOfFlight        TypeOfFlight
 }
 
 type ADSBCallsign string

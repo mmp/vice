@@ -179,9 +179,10 @@ func testInboundAircraft(callsign av.ADSBCallsign, actype string, kind av.TypeOf
 		ADSBCallsign:   callsign,
 		AircraftType:   actype,
 		FlightRules:    av.FlightRulesIFR,
-		TypeOfFlight:   kind,
+		ArrivalFlow:    util.Select(kind == av.FlightTypeArrival, "TEST", ""),
 		ArrivalAirport: "KJFK",
-		Nav:            nav.Nav{FlightState: nav.FlightState{Position: pos, IAS: 250, Altitude: 12000}},
+		Nav: nav.Nav{FlightState: nav.FlightState{Position: pos, IAS: 250, Altitude: 12000,
+			Progress: util.Select(kind == av.FlightTypeArrival, nav.PhaseArrival, nav.PhaseEnroute)}},
 	}
 }
 
@@ -365,7 +366,7 @@ func waitAtSpawn(t *testing.T, s *Sim, group string, ac *Aircraft, owner TCP) {
 		ACID:               ACID(ac.ADSBCallsign),
 		PlanType:           RemoteEnroute,
 		Rules:              av.FlightRulesIFR,
-		TypeOfFlight:       ac.TypeOfFlight,
+		TypeOfFlight:       util.Select(ac.ArrivalFlow != "", av.FlightTypeArrival, av.FlightTypeOverflight),
 		TrackingController: owner,
 	}
 	if err := s.ERAMComputer.AssignSquawk(ac, &fp, s.Rand); err != nil {
@@ -621,7 +622,7 @@ func spawnHoldTestArrival(t *testing.T, s *Sim, callsign av.ADSBCallsign, alt in
 	if n == nil {
 		t.Fatalf("%s: no nav", callsign)
 	}
-	ac := &Aircraft{ADSBCallsign: callsign, TypeOfFlight: av.FlightTypeArrival, ControllerFrequency: "ZNY",
+	ac := &Aircraft{ADSBCallsign: callsign, ControllerFrequency: "ZNY",
 		ArrivalAirport: "KEWR", ArrivalFlow: "TEST", Nav: *n}
 	s.joinHoldingStack(ac)
 	s.Aircraft[callsign] = ac

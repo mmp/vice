@@ -452,7 +452,7 @@ func (sp *Scope) updateRadarTracks(ctx *scope.Context) {
 	for _, trk := range sp.visibleTracks {
 		state := sp.TrackState[trk.ADSBCallsign]
 
-		if trk.TypeOfFlight == av.FlightTypeDeparture && trk.IsTentative && !state.trackTime.IsZero() {
+		if trk.DepartedHere && trk.IsTentative && !state.trackTime.IsZero() {
 			// Get the first track for tentative tracks but then don't
 			// update any further until it's no longer tentative.
 			continue
@@ -485,7 +485,7 @@ func (sp *Scope) updateRadarTracks(ctx *scope.Context) {
 				// No history tracks for tentative
 				continue
 			}
-			if trk.TypeOfFlight == av.FlightTypeDeparture && !trk.IsTentative && state.previousTrackTime.IsZero() {
+			if trk.DepartedHere && !trk.IsTentative && state.previousTrackTime.IsZero() {
 				// First tick after it's no longer tentative. Don't update history with the tentative track.
 				continue
 			}

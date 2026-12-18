@@ -12,6 +12,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
@@ -133,10 +134,11 @@ func (ea EmergencyApplicability) String() string {
 // Returns weight for this emergency type given the aircraft.
 // Returns 0 if not applicable.
 func (ea EmergencyApplicability) Applies(ac *Aircraft, humanController bool) bool {
-	if ac.IsDeparture() {
+	switch ac.Phase() {
+	case nav.PhaseDeparture:
 		dist := math.NMDistance2LL(ac.Position(), ac.Nav.FlightState.DepartureAirportLocation)
 		return humanController && dist <= 15 && ea&EmergencyApplicabilityDeparture != 0
-	} else if ac.IsArrival() {
+	case nav.PhaseArrival:
 		if humanController {
 			if ac.OnApproach(false /* ignore altitudes */) {
 				return ea&EmergencyApplicabilityApproach != 0
@@ -146,8 +148,9 @@ func (ea EmergencyApplicability) Applies(ac *Aircraft, humanController bool) boo
 		} else {
 			return ea&EmergencyApplicabilityExternal != 0
 		}
+	default:
+		return false
 	}
-	return false
 }
 
 type Emergency struct {
@@ -175,6 +178,10 @@ type EmergencyState struct {
 	Emergency      *Emergency
 	CurrentStage   int
 	NextUpdateTime Time
+	// Departing is set if the aircraft was climbing out when the emergency
+	// started. Its stages stop the climb and return it to the airport it
+	// took off from, even once it has reached its cruise altitude.
+	Departing bool
 }
 
 func (s *Sim) TriggerEmergency(name string) {
@@ -210,13 +217,13 @@ func (s *Sim) triggerEmergency(idx int) bool {
 		return false
 	}
 
-	ac.EmergencyState = &EmergencyState{Emergency: em}
+	ac.EmergencyState = &EmergencyState{Emergency: em, Departing: ac.Phase() == nav.PhaseDeparture}
 
 	s.lg.Info("emergency initiated", "callsign", string(ac.ADSBCallsign), "type", em.Name)
 
 	// Trigger the first stage immediately unless it's an external arrival that hasn't been handed
 	// off yet. Those trigger when controller contact happens in processEnququed.
-	if ac.IsAssociated() && (!ac.IsDeparture() || ac.DepartureContactAltitude != 0) {
+	if ac.IsAssociated() && (!ac.DepartedHere() || ac.DepartureContactAltitude != 0) {
 		s.runEmergencyStage(ac)
 	} else {
 		// Mark as dormant until handoff; -1 signals the emergency should activate
@@ -319,8 +326,9 @@ func getFuelRemaining(ac *Aircraft, rng *rand.Rand) int {
 		maxFuel = avg
 	}
 
-	if ac.IsArrival() {
-		// Arrivals should have roughly 2 hours of fuel remaining
+	if ac.ArrivalFlow != "" {
+		// Arrivals that entered the sim should have roughly 2 hours of fuel
+		// remaining
 
 		// Guesstimate percentage fuel burned per hour of flight; assume it's proportional to
 		// aircraft size.
@@ -424,7 +432,7 @@ func (s *Sim) runEmergencyStage(ac *Aircraft) {
 	}
 
 	// Handle stop_climb option
-	if ac.IsDeparture() && stage.StopClimb {
+	if es.Departing && stage.StopClimb {
 		currentAlt := int(ac.Altitude())
 		targetAlt, _, _ := ac.Nav.TargetAltitude()
 		assignedAlt := int(targetAlt)
@@ -445,7 +453,7 @@ func (s *Sim) runEmergencyStage(ac *Aircraft) {
 		}
 	}
 
-	if stage.RequestReturn && ac.IsDeparture() {
+	if stage.RequestReturn && es.Departing {
 		transmit("[request|request immediate|we'd like to] return to {airport}", ac.DepartureAirport)
 		ac.DivertToAirport(ac.DepartureAirport)
 	}
@@ -453,7 +461,7 @@ func (s *Sim) runEmergencyStage(ac *Aircraft) {
 	if stage.RequestDelayVectors {
 		transmit("[we'd like|we'd like some|we could use some|requesting] delay vectors")
 		if s.Rand.Float32() < .15 {
-			if ac.IsDeparture() {
+			if es.Departing {
 				transmit("we'll let you know when we're ready to go back in")
 			} else {
 				transmit("we'll let you know when we're ready to go in")

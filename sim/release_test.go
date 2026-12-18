@@ -112,8 +112,7 @@ func holdUncontrolledDeparture(s *Sim, callsign av.ADSBCallsign, request Time) D
 	dep := holdDeparture(s, callsign, request)
 	ac := s.Aircraft[callsign]
 	ac.DepartureAirport = "KMMK"
-	ac.DepartureRunway = "18"
-	ac.TypeOfFlight = av.FlightTypeDeparture
+	makeTestDeparture(ac, "18")
 	ac.Instructions.Release.Uncontrolled = true
 	ac.WaitingForLaunch = true
 	ac.Instructions.Release.NextCall = request
@@ -638,8 +637,8 @@ func TestManualLaunchHoldsForRelease(t *testing.T) {
 			&FlightPlan{ACID: "N123AB", TrackingController: "125.0", InboundHandoffController: "125.0"})
 		ac := MakeTestAircraft("N123AB", "18")
 		ac.Nav.Perf = db.DB.AircraftPerformance["C172"]
-		ac.AircraftType, ac.FlightRules, ac.TypeOfFlight = "C172", av.FlightRulesIFR, av.FlightTypeDeparture
-		ac.DepartureAirport, ac.DepartureRunway = "KMMK", "18"
+		ac.AircraftType, ac.FlightRules, ac.DepartureAirport = "C172", av.FlightRulesIFR, "KMMK"
+		makeTestDeparture(ac, "18")
 		s.launchDeparture(ac, "18", LaunchFlight{ImmediateTakeoff: immediate})
 		if queued := len(rwy.Gate) == 1; queued == immediate {
 			t.Errorf("immediate %v: at the gate %d; want queued %v", immediate, len(rwy.Gate), !immediate)

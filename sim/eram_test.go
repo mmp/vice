@@ -236,33 +236,67 @@ func TestFlightPlanDirectAmendsPendingRoute(t *testing.T) {
 	}
 }
 
-// TestDeriveERAMFixPairFullyContained verifies that a departure whose
-// destination is a local facility airport (an internal / fully-contained
-// flight) gets the destination airport as its exit fix instead of a
-// route/zone-based boundary partition.
-func TestDeriveERAMFixPairFullyContained(t *testing.T) {
+// TestLocalArrival checks which flights STARS turns from departures into
+// arrivals when they are acquired: those whose exit fix is an airport the
+// sim lands IFR flights at and that the departure airport's TRACON works.
+func TestLocalArrival(t *testing.T) {
+	oldDB := db.DB
+	db.DB = &db.StaticDatabase{
+		TRACONs: map[string]db.TRACON{"T75": {}},
+		Airports: map[av.ICAOAirportCode]db.Airport{
+			"KDEP": {Id: "KDEP", LocalCode: "DEP", TRACON: "T75"},
+			"KLCL": {Id: "KLCL", LocalCode: "LCL", TRACON: "T75"},
+			"KNOA": {Id: "KNOA", LocalCode: "NOA", TRACON: "T75"}, // no approaches
+			"KOTH": {Id: "KOTH", LocalCode: "OTH", TRACON: "OTH"}, // another TRACON's
+		},
+	}
+	t.Cleanup(func() { db.DB = oldDB })
+
 	s := NewTestSim(testLogger())
-	s.State.ERAMCoordination = &enroute.Coordination{Coord: &enroute.ArtsCoordEntry{}}
-	s.State.Airports = map[av.ICAOAirportCode]*av.Airport{"KVPC": {}, "KCPP": {}}
-	// Internal departure KVPC -> KCPP (both local): exit fix = destination (K
-	// stripped), route/zone skipped.
-	ac := &Aircraft{TypeOfFlight: av.FlightTypeDeparture, ArrivalAirport: "KCPP"}
-	fp := &FlightPlan{TypeOfFlight: av.FlightTypeDeparture, ExitFix: "SOONE"}
-	res := s.deriveERAMFixPair(fp, ac)
-	if !res.OK || res.Fix != "CPP" {
-		t.Errorf("fully-contained: got fix=%q ok=%v, want CPP/true", res.Fix, res.OK)
+	s.State.Facility = "T75"
+	approaches := map[string]*av.Approach{"I30": {}}
+	s.State.Airports = map[av.ICAOAirportCode]*av.Airport{
+		"KDEP": {Approaches: approaches},
+		"KLCL": {Approaches: approaches},
+		"KNOA": {},
+		"KOTH": {Approaches: approaches},
 	}
-	if fp.ExitFix != "CPP" {
-		t.Errorf("ExitFix = %q, want CPP", fp.ExitFix)
+
+	for _, tc := range []struct {
+		facility string
+		exit     string
+		local    bool
+	}{
+		{"T75", "LCL", true},
+		{"T75", "NOA", false},
+		{"T75", "OTH", false},
+		{"T75", "GATE", false},
+		{"ZMP", "LCL", false}, // a center scenario has no STARS
+	} {
+		s.State.Facility = tc.facility
+		fp := &FlightPlan{TypeOfFlight: av.FlightTypeDeparture, DepartureAirport: "KDEP", ExitFix: tc.exit}
+		s.associateFlightPlan(&Aircraft{}, fp)
+		want := util.Select(tc.local, av.FlightTypeArrival, av.FlightTypeDeparture)
+		if fp.TypeOfFlight != want || fp.LocalArrival != tc.local {
+			t.Errorf("%s, exit %s: type %v, local arrival %v; want %v, %v", tc.facility, tc.exit,
+				fp.TypeOfFlight, fp.LocalArrival, want, tc.local)
+		}
 	}
-	// LocalArrival is flagged for the caller to reclassify, but deriveERAMFixPair
-	// itself leaves TypeOfFlight as Departure so the departure fix-pair owner is
-	// used before the reclassification happens.
-	if !fp.LocalArrival {
-		t.Error("LocalArrival not set for internal flight")
+
+	// A plan that a controller entered names its departure airport only by
+	// its entry fix.
+	s.State.Facility = "T75"
+	entered := &FlightPlan{TypeOfFlight: av.FlightTypeDeparture, EntryFix: "DEP", ExitFix: "LCL"}
+	s.associateFlightPlan(&Aircraft{}, entered)
+	if entered.TypeOfFlight != av.FlightTypeArrival || !entered.LocalArrival {
+		t.Errorf("entered plan: type %v, local arrival %v; want an arrival", entered.TypeOfFlight, entered.LocalArrival)
 	}
-	if fp.TypeOfFlight != av.FlightTypeDeparture {
-		t.Errorf("deriveERAMFixPair should leave TypeOfFlight=Departure, got %v", fp.TypeOfFlight)
+
+	// An arrival plan is left as it is.
+	fp := &FlightPlan{TypeOfFlight: av.FlightTypeArrival, DepartureAirport: "KDEP", ExitFix: "LCL"}
+	s.associateFlightPlan(&Aircraft{}, fp)
+	if fp.LocalArrival {
+		t.Error("arrival plan marked as a local arrival")
 	}
 }
 
@@ -297,8 +331,7 @@ func TestDeriveERAMFixPairNormalizesFix(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			s := coordSim(tc.points, tc.fix)
 
-			ac := &Aircraft{TypeOfFlight: av.FlightTypeDeparture,
-				DepartureAirport: "KBOS", ArrivalAirport: "KORD"}
+			ac := &Aircraft{DepartureAirport: "KBOS", ArrivalAirport: "KORD"}
 			fp := &FlightPlan{TypeOfFlight: av.FlightTypeDeparture, Route: tc.fix}
 			if res := s.deriveERAMFixPair(fp, ac); !res.OK || res.Fix != tc.want {
 				t.Errorf("departure: got fix=%q ok=%v, want %q/true", res.Fix, res.OK, tc.want)
@@ -309,8 +342,7 @@ func TestDeriveERAMFixPairNormalizesFix(t *testing.T) {
 
 			// An arrival's coordination fix lands on the entry side and is
 			// normalized the same way.
-			arrAc := &Aircraft{TypeOfFlight: av.FlightTypeArrival,
-				DepartureAirport: "KORD", ArrivalAirport: "KBOS"}
+			arrAc := &Aircraft{DepartureAirport: "KORD", ArrivalAirport: "KBOS"}
 			arrFp := &FlightPlan{TypeOfFlight: av.FlightTypeArrival, Route: tc.fix}
 			s.deriveERAMFixPair(arrFp, arrAc)
 			if arrFp.EntryFix != tc.want {

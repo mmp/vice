@@ -12,6 +12,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/speech"
 )
@@ -47,6 +48,7 @@ type Aircraft struct {
 	AssignedHeading           int                          `json:",omitempty"` // Controller-assigned heading in degrees (0 if none)
 	AssignedSpeed             av.Airspeed                  `json:",omitzero"`  // Controller-assigned speed in knots or Mach (zero if none)
 	State                     string                       `json:",omitempty"` // "departure", "arrival", "cleared approach", "overflight", "vfr flight following"
+	DepartedHere              bool                         `json:",omitempty"` // The aircraft took off in the sim, so it may still be climbing out
 	VFR                       bool                         `json:",omitempty"` // The flight plan's rules are VFR
 	ControllerFrequency       string                       `json:",omitempty"` // Current controller position the aircraft is tuned to
 	TrackingController        string                       `json:",omitempty"` // Controller tracking this aircraft (from flight plan)
@@ -89,6 +91,22 @@ const (
 	stateVFR             = "vfr flight following"
 )
 
+// StateForPhase returns the State of an aircraft in the given phase of
+// flight, cleared for an approach or not, as of when the controller speaks
+// to it.
+func StateForPhase(phase nav.FlightPhase, clearedApproach bool) string {
+	switch {
+	case phase == nav.PhaseDeparture:
+		return stateDeparture
+	case phase == nav.PhaseEnroute:
+		return stateOverflight
+	case clearedApproach:
+		return stateClearedApproach
+	default:
+		return stateArrival
+	}
+}
+
 // DecodeFromState decodes a transcript using the simulation state directly.
 // It builds the aircraft context internally from the provided state.
 // Only tracks on the user's frequency (ControllerFrequency) are included in the context.
@@ -110,19 +128,16 @@ func (t *Transcriber) BuildAircraftContext(
 		}
 		// The flight plan is that of the aircraft's track, if radar sees it
 		// and the track is associated. The controller works from it, so its
-		// type of flight and aircraft type are the ones the controller uses.
-		// A VFR pilot who has called for flight following has none yet.
+		// aircraft type is the one the controller uses. A VFR pilot who has
+		// called for flight following has none yet.
 		var fp *sim.FlightPlan
 		if trk, ok := state.Tracks[ac.ADSBCallsign]; ok {
 			fp = trk.FlightPlan
 		}
-		typeOfFlight, aircraftType := ac.TypeOfFlight, ac.AircraftType
+		aircraftType := ac.AircraftType
 		if fp != nil {
-			typeOfFlight, aircraftType = fp.TypeOfFlight, fp.AircraftType
-		} else if ac.RequestedFlightFollowing {
-			typeOfFlight = av.FlightTypeUnknown
+			aircraftType = fp.AircraftType
 		}
-		flying := func(ty av.TypeOfFlight) bool { return typeOfFlight == ty }
 
 		sttAc := Aircraft{
 			Callsign:            string(ac.ADSBCallsign),
@@ -138,6 +153,11 @@ func (t *Transcriber) BuildAircraftContext(
 			ExpectedDirectFix:   ac.ExpectedDirectFix,
 			Position:            ac.Position,
 			HeadingLeg:          ac.OnHeadingLeg,
+			DepartedHere:        ac.DepartedHere,
+			// Only a flight that took off in the sim has a SID, and it
+			// keeps it while it climbs, even once it expects an approach.
+			SID:  ac.SID,
+			STAR: ac.STAR,
 		}
 		for _, fix := range ac.RouteFixes {
 			if p, ok := state.Locate(fix); ok {
@@ -167,28 +187,16 @@ func (t *Transcriber) BuildAircraftContext(
 			}
 		}
 
-		// Determine state and set SID/STAR
-		if flying(av.FlightTypeDeparture) {
-			sttAc.State = "departure"
-			sttAc.SID = ac.SID
-			sttAc.STAR = ac.STAR // Local departures may have a STAR
-		} else if flying(av.FlightTypeArrival) {
-			if ac.ClearedForApproach {
-				sttAc.State = "cleared approach"
-			} else {
-				sttAc.State = "arrival"
-			}
-			sttAc.STAR = ac.STAR
-		} else if flying(av.FlightTypeOverflight) {
-			sttAc.State = "overflight"
-		} else if ac.RequestedFlightFollowing {
-			sttAc.State = "vfr flight following"
+		if fp == nil && ac.RequestedFlightFollowing {
+			sttAc.State = stateVFR
+		} else {
+			sttAc.State = StateForPhase(ac.Phase, ac.ClearedForApproach)
 		}
 
-		// Build candidate approaches for arrivals and local departures
-		// (departures arriving at a TRACON airport need approach commands too)
-		_, arrivingLocally := state.ArrivalAirports[ac.ArrivalAirport]
-		if ac.ArrivalAirport != "" && (flying(av.FlightTypeArrival) || arrivingLocally) {
+		// Arrivals, and flights to an airport of the scenario, can be given
+		// its approaches.
+		_, landsHere := state.Airports[ac.ArrivalAirport]
+		if ac.ArrivalAirport != "" && (ac.Phase == nav.PhaseArrival || landsHere) {
 			sttAc.CandidateApproaches = make(map[string]string)
 			sttAc.CandidateVisualApproaches = make(map[string]string)
 			sttAc.ApproachFixes = make(map[string]map[string]string)

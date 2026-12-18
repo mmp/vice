@@ -12,6 +12,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/speech"
 	"github.com/mmp/vice/util"
 )
@@ -78,7 +79,7 @@ func (s *Sim) RepositionTrack(tcw TCW, acid ACID, callsign av.ADSBCallsign, p ma
 	}
 
 	if targetAC != nil { // Associating it with an active track
-		targetAC.AssociateFlightPlan(fp)
+		s.associateFlightPlan(targetAC, fp)
 		if s.State.IsLocalController(fp.TrackingController) {
 			fp.LastLocalController = fp.TrackingController
 		}
@@ -156,13 +157,15 @@ func (s *Sim) handoffTrack(fp *FlightPlan, toTCP TCP) {
 	s.Handoffs[fp.ACID] = Handoff{
 		AutoAcceptTime: s.State.SimTime.Add(s.Rand.DurationRange(4*time.Second, 14*time.Second)),
 	}
-	// If both controllers are virtual, send the departure on course (mainly so it climbs to cruise)
+	// A departure handed between two virtual controllers will likely never
+	// talk to a human, so send it on course, mainly so it climbs to cruise.
 	resolvedFrom := s.State.ResolveController(fp.TrackingController)
-	if fp.TypeOfFlight == av.FlightTypeDeparture && s.isVirtualController(resolvedFrom) && s.isVirtualController(resolvedTCP) {
+	if s.isVirtualController(resolvedFrom) && s.isVirtualController(resolvedTCP) {
 		if callsign, ok := s.callsignForACID(fp.ACID); ok {
-			// aircraft is a departure that will likely never talk to a human, send it on course (mainly so it climbs up to cruise)
-			s.enqueueDepartOnCourse(callsign)
-		} else {
+			if s.Aircraft[callsign].goesOnCourseForVirtual() {
+				s.enqueueDepartOnCourse(callsign)
+			}
+		} else if fp.TypeOfFlight == av.FlightTypeDeparture {
 			// The handoff came before the track associated (departures tag
 			// up a few seconds after leaving the surface tracking filter);
 			// send it on course when it does.
@@ -281,7 +284,7 @@ func (s *Sim) contactController(tcw TCW, ac *Aircraft, toTCP TCP, delayReduction
 			Type:         speech.ContactController,
 			ToController: octrl,
 			Frequency:    octrl.Frequency,
-			IsDeparture:  ac.TypeOfFlight == av.FlightTypeDeparture,
+			IsDeparture:  ac.Phase() == nav.PhaseDeparture,
 		}
 	} else {
 		intent = speech.ContactIntent{
@@ -298,7 +301,7 @@ func (s *Sim) contactController(tcw TCW, ac *Aircraft, toTCP TCP, delayReduction
 	// A departure or overflight is done with the human controllers once
 	// one sends it to a virtual controller; an arrival's trace runs until
 	// it lands.
-	if ac.trace != nil && ac.TypeOfFlight != av.FlightTypeArrival && s.isVirtualController(toTCP) {
+	if ac.trace != nil && ac.Phase() != nav.PhaseArrival && s.isVirtualController(toTCP) {
 		if err := ac.trace.HandOff(string(toTCP), s.State.SimTime.Time()); err != nil {
 			s.lg.Errorf("%s: trace: %v", ac.ADSBCallsign, err)
 		}
@@ -794,7 +797,8 @@ func (s *Sim) processFutureOnCourse() {
 	s.FutureOnCourse = util.FilterSliceInPlace(s.FutureOnCourse,
 		func(oc FutureOnCourse) bool {
 			if s.State.SimTime.After(oc.Time) {
-				if ac, ok := s.Aircraft[oc.ADSBCallsign]; ok {
+				// The flight may have started its arrival while it waited.
+				if ac, ok := s.Aircraft[oc.ADSBCallsign]; ok && ac.goesOnCourseForVirtual() {
 					s.lg.Info("departing on course", slog.String("adsb_callsign", string(ac.ADSBCallsign)),
 						slog.Int("final_altitude", ac.CruiseAltitude))
 					// Clear temporary altitude, unless the route's altitude

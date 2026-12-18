@@ -430,6 +430,7 @@ func (nav *Nav) GoAroundWithProcedure(altitude float32, runwayEndWP av.Waypoint)
 	nav.Requests = PilotRequests{}
 	nav.setAssignedAltitude(altitude)
 	nav.Waypoints = av.WaypointArray{runwayEndWP, nav.FlightState.ArrivalAirport}
+	nav.FlightState.advanceProgress(PhaseArrival)
 }
 
 func (nav *Nav) DivertToAirport(airport av.ICAOAirportCode) {
@@ -448,6 +449,7 @@ func (nav *Nav) DivertToAirport(airport av.ICAOAirportCode) {
 	nav.FlightState.ArrivalAirport = wp
 	nav.FlightState.ArrivalAirportLocation = location
 	nav.FlightState.ArrivalAirportElevation = elevation
+	nav.FlightState.advanceProgress(PhaseArrival)
 }
 
 // ETA returns the estimated time in seconds until the aircraft will arrive at `p`, assuming it is flying direct.

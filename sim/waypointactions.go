@@ -234,7 +234,7 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 	if actions.TransferComms {
 		if sfp == nil {
 			s.lg.Errorf("%s: no flight plan at the transfer of comms point", ac.ADSBCallsign)
-		} else if ac.IsDeparture() && ac.DepartureContactAltitude == 0 {
+		} else if ac.DepartedHere() && ac.DepartureContactAltitude == 0 {
 			// This is a departure that hasn't contacted the departure controller yet, do it here
 			s.contactDeparture(ac, sfp)
 		} else if sfp.HandoffController != "" && s.isVirtualController(sfp.TrackingController) {

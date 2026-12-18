@@ -221,7 +221,7 @@ func (ep *Scope) updateRadarTracks(ctx *scope.Context) {
 		if !updateAll {
 			continue
 		}
-		if trk.TypeOfFlight == av.FlightTypeDeparture && trk.IsTentative && !state.TrackTime.IsZero() {
+		if trk.DepartedHere && trk.IsTentative && !state.TrackTime.IsZero() {
 			// Get the first track for tentative tracks but then don't
 			// update any further until it's no longer tentative.
 			continue

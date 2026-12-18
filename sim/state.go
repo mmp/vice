@@ -15,6 +15,7 @@ import (
 	"github.com/mmp/vice/enroute"
 	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
@@ -219,6 +220,7 @@ func makeDerivedState(s *Sim) DerivedState {
 			MissingFlightPlan:         ac.MissingFlightPlan,
 			ATPAVolume:                ac.ATPAVolume(),
 			IsTentative:               s.State.SimTime.Sub(ac.FirstSeen) < 5*time.Second,
+			DepartedHere:              ac.DepartedHere(),
 			VirtuallyControlled: ac.FlightPlan != nil &&
 				s.isVirtualController(ac.FlightPlan.TrackingController),
 		}
@@ -458,6 +460,18 @@ func (ss *CommonState) ActiveArrivalRunways(airport av.ICAOAirportCode) []av.Run
 	return runways
 }
 
+// LandsAt reports whether a flight under the given rules can land at the
+// airport in this sim: it is one of the scenario's airports and, for an IFR
+// flight, it has approaches or the scenario lands arrivals there.
+func (ss *CommonState) LandsAt(airport av.ICAOAirportCode, rules av.FlightRules) bool {
+	ap, ok := ss.Airports[airport]
+	if !ok {
+		return false
+	}
+	_, landsArrivals := ss.ArrivalAirports[airport]
+	return rules != av.FlightRulesIFR || len(ap.Approaches) > 0 || landsArrivals
+}
+
 ///////////////////////////////////////////////////////////////////////////
 // CommonState methods for controller/consolidation management
 
@@ -554,6 +568,7 @@ type Track struct {
 	MissingFlightPlan         bool
 	Route                     []math.Point2LL
 	IsTentative               bool // first 5 seconds after first contact
+	DepartedHere              bool // took off in the sim rather than entering it in flight
 	VirtuallyControlled       bool // tracked by a virtual controller rather than a human one
 }
 
@@ -563,7 +578,8 @@ type Track struct {
 type OnFrequencyAircraft struct {
 	ADSBCallsign        av.ADSBCallsign
 	ControllerFrequency ControlPosition
-	TypeOfFlight        av.TypeOfFlight
+	Phase               nav.FlightPhase
+	DepartedHere        bool // took off in the sim
 	AircraftType        string
 
 	Position    math.Point2LL
@@ -700,7 +716,8 @@ func (s *Sim) makeOnFrequencyAircraft(ac *Aircraft) *OnFrequencyAircraft {
 	oa := &OnFrequencyAircraft{
 		ADSBCallsign:             ac.ADSBCallsign,
 		ControllerFrequency:      ac.ControllerFrequency,
-		TypeOfFlight:             ac.TypeOfFlight,
+		Phase:                    ac.Phase(),
+		DepartedHere:             ac.DepartedHere(),
 		AircraftType:             ac.AircraftType,
 		Position:                 ac.Position(),
 		Altitude:                 ac.Altitude(),

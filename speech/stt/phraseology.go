@@ -386,7 +386,9 @@ func (p *phraseology) defineAltitudeRules() {
 			return "ED"
 		})
 		p.command(verb+" climb", func(c captured) string {
-			if s := c.d.aircraft.State; s == stateArrival || s == stateClearedApproach {
+			// An arrival doesn't climb, unless it took off here and may still
+			// be climbing out.
+			if ac := c.d.aircraft; (ac.State == stateArrival || ac.State == stateClearedApproach) && !ac.DepartedHere {
 				return ""
 			}
 			return "EC"
@@ -534,7 +536,7 @@ func (p *phraseology) defineProcedureRules() {
 		}
 	}
 	climbVia := via("CVS", func(ac *Aircraft, alt int) bool {
-		return ac.State == stateDeparture && (alt < 0 || alt*100 >= ac.Altitude-altitudeTolerance)
+		return (ac.State == stateDeparture || ac.SID != "") && (alt < 0 || alt*100 >= ac.Altitude-altitudeTolerance)
 	})
 	descendVia := via("DVS", func(ac *Aircraft, alt int) bool {
 		return alt < 0 || alt*100 <= ac.Altitude+altitudeTolerance
