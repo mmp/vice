@@ -93,9 +93,10 @@ func (sp *Scope) buildFullDatablock(ctx *scope.Context, trk sim.Track, sfp *sim.
 	sp2 := sfp.SecondaryScratchpad
 	sp2OnLine2 := sp2 != "" && !fa.Datablocks.FDB.Scratchpad2OnLine3
 
-	// When MSAW or CA is active, altitude is forced into all clock phases,
-	// overriding the normal timesharing of scratchpad/handoff TCP.
-	alertForceAlt := db.hasAlertInField0('L', 'A') || db.hasAlertInField0('C', 'A')
+	// When MSAW or CA is active, or the track is coasting or frozen, altitude
+	// is forced into all clock phases, overriding the normal timesharing of
+	// scratchpad/handoff TCP.
+	forceAlt := db.hasAlertInField0('L', 'A') || db.hasAlertInField0('C', 'A') || coastOrFrozen(trk, sfp)
 
 	// Phase 1: altitude
 	if altitude != "" || handoffId != " " {
@@ -103,7 +104,7 @@ func (sp *Scope) buildFullDatablock(ctx *scope.Context, trk sim.Track, sfp *sim.
 	}
 
 	// Phase 2: scratchpad 1 → scratchpad 2 → altitude
-	if alertForceAlt {
+	if forceAlt {
 		writeAlt34(1)
 	} else if sp1 != "" {
 		formatDBText(db.field34[1][:], fmtPad(sp1)+handoffId, color, false)
@@ -115,7 +116,7 @@ func (sp *Scope) buildFullDatablock(ctx *scope.Context, trk sim.Track, sfp *sim.
 	}
 
 	// Phase 3: handoffTCP → scratchpad 2 → scratchpad 1 → altitude
-	if alertForceAlt {
+	if forceAlt {
 		writeAlt34(2)
 	} else if handoffTCP != "" && !fa.Datablocks.FDB.DisplayFacilityOnly {
 		formatDBText(db.field34[2][:], fmtPad(handoffTCP)+handoffId, color, false)
@@ -127,8 +128,8 @@ func (sp *Scope) buildFullDatablock(ctx *scope.Context, trk sim.Track, sfp *sim.
 		writeAlt34(2)
 	}
 
-	// Phase 4: when an alert is active, force altitude here too (normally blank).
-	if alertForceAlt {
+	// Phase 4: when altitude is forced, it goes here too (normally blank).
+	if forceAlt {
 		writeAlt34(3)
 	}
 	// Otherwise intentionally blank. In real STARS, all FDB_L2_C1 rules use explicit clock_phase
@@ -168,8 +169,9 @@ func (sp *Scope) fillFDBField5(ctx *scope.Context, trk sim.Track, sfp *sim.Fligh
 			return
 		}
 		if trk.IsUnsupportedDB() {
-			// No radar return, so show 00 for speed with CWT/flight rules.
-			idx := formatDBText(field, "00", color, false)
+			// No radar return, so show 00 for speed with CWT/flight rules,
+			// or HL for a flight in hold (5.4.5).
+			idx := formatDBText(field, util.Select(sfp.HoldState, "HL", "00"), color, false)
 			formatDBText(field[idx:], rulesCategory, color, false)
 			return
 		}

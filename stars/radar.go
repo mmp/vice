@@ -45,7 +45,8 @@ func (sp *Scope) updateVisibleTracks(ctx *scope.Context) {
 		visible := false
 		state := sp.TrackState[trk.ADSBCallsign]
 
-		if trk.IsUnsupportedDB() {
+		if trk.IsUnsupportedDB() || trk.IsCoasting() {
+			// The tracker, not a radar, places them.
 			visible = true
 		} else if sp.radarMode(ctx.FacilityAdaptation.RadarSites) == RadarModeFused {
 			// If it hasn't been culled server-side due to e.g. the surface tracking filters,

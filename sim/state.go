@@ -239,6 +239,15 @@ func makeDerivedState(s *Sim) DerivedState {
 		}
 	}
 
+	// Coasting tracks move on from their targets' last reports.
+	for _, fp := range s.STARSComputer.FlightPlans {
+		if fp.IsCoasting() {
+			rt := fp.Coast.LastReport
+			rt.Location = fp.Coast.Position(s.State.SimTime, s.State.MagneticVariation)
+			ds.Tracks[rt.ADSBCallsign] = &Track{RadarTrack: rt, FlightPlan: fp}
+		}
+	}
+
 	// Make up fake tracks for unsupported datablocks
 	for i, fp := range s.STARSComputer.FlightPlans {
 		if fp.Location.IsZero() {
@@ -615,6 +624,12 @@ func (t *Track) IsUnassociated() bool {
 
 func (t *Track) IsUnsupportedDB() bool {
 	return t.FlightPlan != nil && !t.FlightPlan.Location.IsZero()
+}
+
+// IsCoasting reports whether the tracker lost the track's target and the
+// track has yet to coast out.
+func (t *Track) IsCoasting() bool {
+	return t.FlightPlan != nil && t.FlightPlan.IsCoasting()
 }
 
 func (t *Track) IsDeparture() bool {

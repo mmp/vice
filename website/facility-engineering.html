@@ -2854,8 +2854,11 @@
                                 <td>"arrival_drop"</td>
                                 <td>Array of objects</td>
                                 <td>When an arrival enters one of the specified filters, their flight
-                                  plan disassociates from the aircraft and is deleted. A default volume of 2nm radius up to 500' AGL
-                                  around each arrival airport is generated if no filters are specified.</td>
+                                  plan disassociates from the aircraft and is deleted. A default volume up to 500' AGL
+                                  around the runways of each arrival airport with a control tower is generated if no
+                                  specified filter covers the airport. An airport has a tower if the FAA data lists one
+                                  or the scenario gives its "tower_hours". Airports without a tower get no default volume,
+                                  so that the track of an arrival there coasts after it lands.</td>
                               </tr>
                               <tr>
                                 <td>"auto_acquisition"</td>
@@ -3457,7 +3460,7 @@
                         <details class="json-fields" id="fe-stars-lists"><summary>"lists" members</summary>
                           <p>See <a href="#fe-stars-list-format">List Formatting</a> for the format specifiers available for customizing list entry formats.</p>
                           <table class="table"><thead><tr><th>Element</th><th>Type</th><th>Description</th></tr></thead><tbody>
-                              <tr><td>"coast_suspend"</td><td>Object</td><td>Its only member is <code>"format"</code> (String), the list entry format; it defaults to <code>"[INDEX] [ACID] S [BEACON] [ALT]"</code>.</td></tr>
+                              <tr><td>"coast_suspend"</td><td>Object</td><td>Its only member is <code>"format"</code> (String), the list entry format; it defaults to <code>"[INDEX] [ACID] [STATUS] [BEACON] [ALT]"</code>.</td></tr>
                               <tr><td>"coordination"</td><td>Array of objects</td><td>An array of objects, each specifying a coordination list used for releasing departures
                                   from one or more airports.</td></tr>
                               <tr><td colspan="3">

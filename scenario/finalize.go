@@ -86,8 +86,14 @@ func (sg *Group) Finalize(e *util.ErrorLogger, catalogs map[string]map[string]*C
 			return !ok || !regions.Inside(ap.Location, ap.Elevation)
 		})
 	}
+	// An arrival to an airport without a tower is not dropped: its track
+	// coasts once it lands, and its flight plan waits in the Coast/Suspend
+	// list for the pilot to cancel IFR.
+	toweredIFRAirports := util.FilterSlice(ifrAirports, func(name av.ICAOAirportCode) bool {
+		return !db.DB.Airports[name].NonTowered || sg.Airports[name].TowerHours != nil
+	})
 	arrivalDrop := makePolygonAirportFilters("DROP", "ARRIVAL DROP", 0.35, 500,
-		uncovered(fa.Filters.ArrivalDrop, ifrAirports), nmPerLongitude, e)
+		uncovered(fa.Filters.ArrivalDrop, toweredIFRAirports), nmPerLongitude, e)
 	departure := makePolygonAirportFilters("DEP", "DEPARTURE", 0.5, 500,
 		uncovered(fa.Filters.Departure, ifrAirports), nmPerLongitude, e)
 	inhibitCA := makeCircleAirportFilters("NOCA", "CONFLICT SUPPRESS", 5, 3000,

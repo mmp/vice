@@ -18,6 +18,7 @@
   - Allow editing flight plans of handoffs to external facilities after the handoff
   - Slewing an interfacility track before handoff now takes control of it
   - ATPA no longer draws monitor cones for filtered aircraft
+  - Tracks coast when their aircraft land at airports without a tower
 - ERAM
   - Fixed multiple bugs in drawing QU routes (Christopher Murphy)
 - Facility engineering

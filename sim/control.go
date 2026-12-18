@@ -207,6 +207,12 @@ func (r DeleteReason) String() string {
 	}
 }
 
+// losesTarget reports whether the aircraft left the sim on its own, so that
+// the tracker stops receiving its reports.
+func (r DeleteReason) losesTarget() bool {
+	return r == DeleteLanded || r == DeleteAtWaypoint || r == DeleteCulled
+}
+
 func (s *Sim) deleteAircraft(ac *Aircraft, reason DeleteReason) {
 	if ac.trace != nil {
 		if err := ac.trace.End(reason.String(), s.State.SimTime.Time()); err != nil {
@@ -243,13 +249,18 @@ func (s *Sim) deleteAircraft(ac *Aircraft, reason DeleteReason) {
 		fp = s.STARSComputer.takeFlightPlanByACID(ACID(ac.ADSBCallsign))
 	}
 	if fp != nil {
-		delete(s.Handoffs, fp.ACID)
 		delete(s.DeferredOnCourse, fp.ACID)
-		if fp.Suspended && reason != DeleteByController {
-			// A suspended flight plan stays in the Coast/Suspend list until
-			// the controller terminates it (STARS 2.15.2).
+		switch {
+		case ac.IsAssociated() && reason.losesTarget() && s.tracksCoast(fp):
+			// A pending automatic handoff still completes.
+			fp.Coast = &TrackCoast{Start: s.State.SimTime, LastReport: ac.GetRadarTrack(s.State.SimTime)}
 			s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans, fp)
-		} else {
+		case fp.Suspended && reason != DeleteByController:
+			// A suspended flight plan is not eligible for automatic
+			// deletion (STARS 2.15.2), whether or not it has a track.
+			s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans, fp)
+		default:
+			delete(s.Handoffs, fp.ACID)
 			s.deleteFlightPlan(fp)
 		}
 	}
@@ -273,12 +284,14 @@ func (s *Sim) DeleteAllAircraft(tcw TCW) error {
 	s.clearDepartureQueues()
 	// and the arrivals and overflights waiting at their spawn points.
 	s.discardReadyInbounds(DeleteByController, func(string, *Aircraft) bool { return true })
-	// and the suspended flight plans of aircraft that already left.
+	// and the flight plans of aircraft that already left: those of coasting
+	// tracks and suspended flights.
 	s.STARSComputer.FlightPlans = slices.DeleteFunc(s.STARSComputer.FlightPlans, func(fp *FlightPlan) bool {
-		if fp.Suspended {
+		del := fp.Coast != nil || fp.Suspended
+		if del {
 			s.deleteFlightPlan(fp)
 		}
-		return fp.Suspended
+		return del
 	})
 
 	s.publish()

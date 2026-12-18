@@ -803,9 +803,9 @@ func (fa *FacilityAdaptation) Finalize(loc av.Locator, e *util.ErrorLogger) {
 
 	e.Push(`"coast_suspend"`)
 	if fa.Lists.CoastSuspend.Format == "" {
-		fa.Lists.CoastSuspend.Format = "[INDEX] [ACID] S [BEACON] [ALT]"
+		fa.Lists.CoastSuspend.Format = "[INDEX] [ACID] [STATUS] [BEACON] [ALT]"
 	}
-	if err := validateListFormat(fa.Lists.CoastSuspend.Format, "ALT"); err != nil {
+	if err := validateListFormat(fa.Lists.CoastSuspend.Format, "ALT", "STATUS"); err != nil {
 		e.ErrorString("Invalid format string %q: %v", fa.Lists.CoastSuspend.Format, err)
 	}
 	e.Pop()

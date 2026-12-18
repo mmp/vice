@@ -957,8 +957,8 @@ func (s *Sim) queueGroundIFRCancellation(ac *Aircraft) {
 	}
 	tcp := ac.Instructions.IFRCancellationTCP
 	if tcp == "" {
-		// The track is usually dropped just short of the runway, but its
-		// flight plan is kept for a few minutes.
+		// An adapted arrival drop filter may have dropped the track short
+		// of the runway, but its flight plan is kept for a few minutes.
 		if fp := ac.FlightPlan; fp != nil {
 			tcp = fp.TrackingController
 		} else if fp := s.STARSComputer.lookupFlightPlanByACID(ACID(ac.ADSBCallsign)); fp != nil {

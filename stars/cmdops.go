@@ -522,19 +522,29 @@ func registerOpsCommands() {
 		})
 
 	// 5.4.5 Toggle hold state for flight plan
+	toggleHoldState := func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan) error {
+		if fp.Suspended || fp.HandoffController != "" {
+			return ErrIllegalTrack
+		}
+		var spec sim.FlightPlanSpecifier
+		spec.HoldState.Set(!fp.HoldState)
+		modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
+		return nil
+	}
 	registerCommand(CommandModeMultiFunc, "ZZ [TRK_ACID]|ZZ [TRK_BCN]|ZZ [TRK_INDEX]|ZZ[SLEW]",
 		func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
 			if trk.IsUnassociated() {
 				return ErrNoFlight
 			}
-			if trk.FlightPlan.Suspended || trk.FlightPlan.HandoffController != "" {
+			return toggleHoldState(sp, ctx, trk.FlightPlan)
+		})
+	// A coasted-out flight in the Coast/Suspend list
+	registerCommand(CommandModeMultiFunc, "ZZ [UNASSOC_FP]",
+		func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan) error {
+			if fp.Coast == nil || !fp.Coast.CoastedOut {
 				return ErrIllegalTrack
 			}
-
-			var spec sim.FlightPlanSpecifier
-			spec.HoldState.Set(!trk.FlightPlan.HoldState)
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
-			return nil
+			return toggleHoldState(sp, ctx, fp)
 		})
 
 	// 5.4.6 Delete single flight plan (p. 5-83)

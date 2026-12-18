@@ -10,6 +10,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/util"
@@ -70,6 +71,105 @@ func makeSTARSComputer(id string) *STARSComputer {
 	return sc
 }
 
+// TrackCoast is the coast of a track whose target the tracker lost (STARS
+// 2.15.2). For totalCoastTime the track moves on from its last report and
+// shows "CST". Then it coasts out: its flight goes to the Coast/Suspend list
+// or, if it is in hold or handoff, freezes as an unsupported data block.
+type TrackCoast struct {
+	Start      Time          // when the tracker lost the target
+	LastReport av.RadarTrack // the target's last report before then
+	CoastedOut bool
+	Frozen     bool // frozen at its coasted-out position ("ZZ")
+}
+
+// totalCoastTime is how long a track coasts before it coasts out (DMS VSP
+// TKTOTL default).
+const totalCoastTime = 30 * time.Second
+
+// coastTerminationInterval is how long a coasted-out flight stays in the
+// Coast/Suspend list before its flight plan is terminated (DMS VSP TCFQC
+// default). A suspended flight is not terminated.
+const coastTerminationInterval = 10 * time.Minute
+
+// IsCoasting reports whether the flight's track is coasting and has yet to
+// coast out. Its flight plan is active, though no aircraft holds it.
+func (fp *FlightPlan) IsCoasting() bool {
+	return fp.Coast != nil && !fp.Coast.CoastedOut
+}
+
+// ownedWithoutTrack reports whether only the flight's owner may delete or
+// activate its flight plan, though no track holds it: its track coasted, or
+// it is suspended.
+func (fp *FlightPlan) ownedWithoutTrack() bool {
+	return fp.Coast != nil || fp.Suspended
+}
+
+// listCoastedOut puts a coasted-out flight that is not suspended in the
+// Coast/Suspend list, where its flight plan is terminated after
+// coastTerminationInterval.
+func (fp *FlightPlan) listCoastedOut(now Time) {
+	fp.Location = math.Point2LL{}
+	fp.CoastSuspendTime = now
+	fp.DeleteTime = now.Add(coastTerminationInterval)
+}
+
+// Position returns where the track is at t: the last report moved along its
+// heading at its ground speed, until it coasts out.
+func (c *TrackCoast) Position(t Time, magneticVariation float32) math.Point2LL {
+	d := min(t.Sub(c.Start), totalCoastTime)
+	nm := c.LastReport.Groundspeed * float32(d.Hours())
+	return math.Offset2LL(c.LastReport.Location, math.MagneticToTrue(c.LastReport.Heading, magneticVariation), nm)
+}
+
+// CoastedOutPosition returns where the track coasted out.
+func (c *TrackCoast) CoastedOutPosition(magneticVariation float32) math.Point2LL {
+	return c.Position(c.Start.Add(totalCoastTime), magneticVariation)
+}
+
+// tracksCoast reports whether the track of the flight coasts when the
+// tracker loses its target. STARS tracks coast. The flight plan of a virtual
+// controller's flight is deleted instead, since no one would terminate it.
+func (s *Sim) tracksCoast(fp *FlightPlan) bool {
+	if db.DB.IsARTCC(s.State.Facility) {
+		return false
+	}
+	return fp.Suspended || !s.virtuallyTracked(fp)
+}
+
+// virtuallyTracked reports whether a virtual controller, or no local one,
+// tracks the flight.
+func (s *Sim) virtuallyTracked(fp *FlightPlan) bool {
+	return !s.State.IsLocalController(fp.TrackingController) || s.isVirtualController(fp.TrackingController)
+}
+
+// updateCoasts coasts out the tracks that have coasted for totalCoastTime.
+// It deletes the flight plans of coasting or coasted-out flights that a
+// virtual controller took in a handoff, as tracksCoast would have.
+func (sc *STARSComputer) updateCoasts(s *Sim) {
+	now := s.State.SimTime
+	sc.FlightPlans = util.FilterSliceInPlace(sc.FlightPlans, func(fp *FlightPlan) bool {
+		c := fp.Coast
+		if c == nil {
+			return true
+		}
+		if !fp.Suspended && s.virtuallyTracked(fp) {
+			s.deleteFlightPlan(fp)
+			return false
+		}
+		if !c.CoastedOut && now.Sub(c.Start) >= totalCoastTime {
+			c.CoastedOut = true
+			if fp.HoldState || fp.HandoffController != "" {
+				// Table A-1 TRACK FREEZE STATE
+				c.Frozen = true
+				fp.Location = c.CoastedOutPosition(s.State.MagneticVariation)
+			} else if !fp.Suspended {
+				fp.listCoastedOut(now)
+			}
+		}
+		return true
+	})
+}
+
 func (sc *STARSComputer) ReleaseDeparture(callsign av.ADSBCallsign) error {
 	idx := slices.IndexFunc(sc.HoldForRelease,
 		func(ac *Aircraft) bool { return ac.ADSBCallsign == callsign })
@@ -117,6 +217,7 @@ func (sc *STARSComputer) Update(s *Sim) {
 		}
 		return true
 	})
+	sc.updateCoasts(s)
 
 	// In order: associating a track can hand it off and send it on course,
 	// both of which draw random numbers, and adds to the flight plan list.

@@ -392,13 +392,16 @@ func getDuplicateBeaconCodes(ctx *scope.Context) map[av.Squawk]any {
 	n := len(ctx.Client.State.UnassociatedFlightPlans) + len(ctx.Client.State.Tracks)
 	count := make(map[av.Squawk]int, n)
 
-	for _, fp := range ctx.Client.State.UnassociatedFlightPlans {
-		count[fp.AssignedSquawk]++
-	}
 	for _, trk := range ctx.Client.State.Tracks {
-		// TODO: are unsupported being counted twice?
 		if trk.IsAssociated() {
 			count[trk.FlightPlan.AssignedSquawk]++
+		}
+	}
+	for _, fp := range ctx.Client.State.UnassociatedFlightPlans {
+		// The flight plans of unsupported data blocks and coasting tracks
+		// were counted with the tracks.
+		if fp.Location.IsZero() && (fp.Coast == nil || fp.Coast.CoastedOut) {
+			count[fp.AssignedSquawk]++
 		}
 	}
 
@@ -421,7 +424,8 @@ func (sp *Scope) drawVFRList(ctx *scope.Context, drawExtent math.Extent2D, style
 	vfr := util.FilterSlice(ctx.Client.State.UnassociatedFlightPlans,
 		func(fp *sim.FlightPlan) bool {
 			// Only include NAS VFR flight plans.
-			return fp.Rules != av.FlightRulesIFR && fp.Location.IsZero() && fp.PlanType == sim.LocalEnroute && !fp.Suspended
+			return fp.Rules != av.FlightRulesIFR && fp.Location.IsZero() && fp.PlanType == sim.LocalEnroute &&
+				!fp.Suspended && fp.Coast == nil
 		})
 
 	for _, fp := range vfr {
@@ -476,8 +480,8 @@ func (sp *Scope) drawTABList(ctx *scope.Context, drawExtent math.Extent2D, style
 				}
 			}
 
-			if !fp.Location.IsZero() || fp.Suspended {
-				// Unsupported DBs and suspended flight plans aren't included in the list.
+			if !fp.Location.IsZero() || fp.Suspended || fp.Coast != nil {
+				// Unsupported DBs and the flights in the Coast/Suspend list aren't included in the list.
 				return false
 			}
 
@@ -646,16 +650,20 @@ func (sp *Scope) drawAlertList(ctx *scope.Context, drawExtent math.Extent2D, sty
 }
 
 func (sp *Scope) drawCoastList(ctx *scope.Context, drawExtent math.Extent2D, style renderer.TextStyle, td *renderer.TextDrawBuilder) listFrame {
-	// Suspended flight plans (coast not yet supported), including those
-	// whose aircraft are gone.
+	// The user's suspended flights, with or without tracks, and coasted-out
+	// ones (2.15.2).
+	listed := func(fp *sim.FlightPlan) bool {
+		return ctx.UserOwnsFlightPlan(fp) &&
+			(fp.Suspended && fp.DeleteTime.IsZero() || fp.Coast != nil && fp.Coast.CoastedOut && fp.Location.IsZero())
+	}
 	var fps []*sim.FlightPlan
 	for _, trk := range ctx.Client.State.Tracks {
-		if trk.IsAssociated() && trk.FlightPlan.Suspended {
+		if trk.IsAssociated() && listed(trk.FlightPlan) {
 			fps = append(fps, trk.FlightPlan)
 		}
 	}
 	for _, fp := range ctx.Client.State.UnassociatedFlightPlans {
-		if fp.Suspended && fp.DeleteTime.IsZero() {
+		if listed(fp) && !slices.ContainsFunc(fps, func(f *sim.FlightPlan) bool { return f.ACID == fp.ACID }) {
 			fps = append(fps, fp)
 		}
 	}
@@ -666,28 +674,46 @@ func (sp *Scope) drawCoastList(ctx *scope.Context, drawExtent math.Extent2D, sty
 	return sp.drawSystemList(ctx, drawExtent, &ps.CoastList.Position, style, td, ListFormatter{
 		Title:      "COAST/SUSPEND",
 		FrameTitle: "COAST/SUSPEND (TC)",
-		Lines:      max(len(fps), ps.CoastList.Lines), // Show all suspended flight plans
+		Lines:      max(len(fps), ps.CoastList.Lines), // Show all of them
 		Entries:    len(fps),
 		FormatLine: func(idx int, sb *strings.Builder) {
 			fp := fps[idx]
 			sb.WriteString(sp.formatListEntry(ctx, ctx.FacilityAdaptation.Lists.CoastSuspend.Format, fp,
 				map[string]func() string{
-					"ALT": func() string {
-						// For suspended, we always just show altitude (of one sort or another)
-						trk, ok := ctx.Client.State.GetTrackByACID(fp.ACID)
-						if !ok {
-							return "NT" // no track
-						} else if rt := sp.radarTrack(trk.ADSBCallsign); rt.Mode == av.TransponderModeAltitude {
-							return fmt.Sprintf("%03d", int(rt.TransponderAltitude+50)/100)
-						} else if fp.PilotReportedAltitude != 0 {
-							return fmt.Sprintf("%03d", fp.PilotReportedAltitude)
-						} else {
-							return "RDR"
-						}
-					},
+					"STATUS": func() string { return util.Select(fp.Suspended, "S", "C") },
+					"ALT":    func() string { return sp.coastListAltitude(ctx, fp) },
 				}))
 		},
 	})
+}
+
+// coastListAltitude returns the altitude field of a Coast/Suspend list entry
+// (Figure 2-30).
+func (sp *Scope) coastListAltitude(ctx *scope.Context, fp *sim.FlightPlan) string {
+	pilotReported := func() string {
+		return util.Select(fp.PilotReportedAltitude != 0, fmt.Sprintf("%03d*", fp.PilotReportedAltitude/100), "")
+	}
+	if c := fp.Coast; c != nil {
+		if c.Frozen {
+			return "ZZ" // frozen before it entered the list
+		} else if fp.Suspended {
+			return "CST"
+		} else if c.LastReport.Mode == av.TransponderModeAltitude {
+			return fmt.Sprintf("%03d", int(c.LastReport.TransponderAltitude+50)/100)
+		}
+		return pilotReported()
+	}
+
+	// A suspended flight with a track always shows an altitude of one sort or another.
+	trk, ok := ctx.Client.State.GetTrackByACID(fp.ACID)
+	if !ok {
+		return ""
+	} else if rt := sp.radarTrack(trk.ADSBCallsign); rt.Mode == av.TransponderModeAltitude {
+		return fmt.Sprintf("%03d", int(rt.TransponderAltitude+50)/100)
+	} else if fp.PilotReportedAltitude != 0 {
+		return pilotReported()
+	}
+	return "RDR"
 }
 
 func (sp *Scope) drawMapsList(ctx *scope.Context, drawExtent math.Extent2D, style renderer.TextStyle, td *renderer.TextDrawBuilder) listFrame {

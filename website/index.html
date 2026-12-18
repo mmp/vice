@@ -515,6 +515,10 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
               service. The last controller who worked them will see a message such as "N123AB canceled IFR at
               HWV" in the messages window a few minutes after the aircraft lands.
             </p>
+            <p>The arrival's track stays associated until the aircraft lands. Then the track
+              <a href="#coasting-tracks">coasts</a>, and its flight plan goes to the Coast/Suspend list.
+              When the pilot cancels IFR, terminate control of the flight plan with <code>[TERM CNTL]<var>(FLT ID)</var></code>.
+            </p>
             <br>
           </section>
 
@@ -6565,10 +6569,76 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
               its datablock just shows the list index of the flight plan in the COAST/SUSPEND list. Clicking on the
               datablock displays its altitude for a few seconds; alternatively the commands above can be used to enable
               the display of altitudes for all tracks with suspended flight plans.</p>
+            <p>A suspended flight plan stays in the COAST/SUSPEND list until you terminate control of it,
+              even after its aircraft leaves the simulation. In that case its track <a href="#coasting-tracks">coasts</a>.</p>
             <p>Here is an example of the result of suspending and then unsuspending a track's flight plan:</p>
             <div class="text-center">
               <img src="suspend-unsuspend-flight-plan.gif" srcset="suspend-unsuspend-flight-plan-2x.gif 2x" width="130" height="65" class="img-fluid">
             </div><br>
+
+            <h3 id="coasting-tracks">Coasting Tracks</h3>
+
+            <p>A track <i>coasts</i> when its aircraft leaves the simulation while a controller tracks it.
+              For example, an IFR arrival to an <a href="#uncontrolled-airports">airport without a tower</a> keeps
+              its track until it lands, and then its track coasts.
+              A departure that reaches the end of its route before you hand it off also coasts.</p>
+            <p>For 30 seconds, the track moves on along its last heading at its last ground speed.
+              Its data block shows "CST" in place of the altitude, and it has no target symbol and no history trail.
+              Here is a track just before it coasts, and the same track 12 seconds later:</p>
+            <div class="text-center">
+              <img src="coast-track-before.png" srcset="coast-track-before-2x.png 2x" width="250" height="110">
+              <img src="coast-track-cst.png" srcset="coast-track-cst-2x.png 2x" width="250" height="110">
+            </div><br>
+            <p>Then the track <i>coasts out</i>. It leaves the scope, and its flight plan goes to the
+              <a href="#coast-suspend-list">Coast/Suspend list</a> with a "C" and its last altitude.
+              If you do not terminate control of it, the flight plan is deleted 10 minutes later.
+              A suspended flight plan shows "CST" in the list in place of the altitude, and it stays there until you
+              terminate control of it.</p>
+            <p>A track that coasts out while it is in hold or in a handoff <i>freezes</i> instead.
+              If a virtual controller accepts the handoff, the flight plan is deleted.
+              It stays on the scope as an unsupported data block at its coasted-out position, with "ZZ" in place of the altitude.
+              A flight in hold shows "HL" in place of the ground speed:</p>
+            <div class="text-center">
+              <img src="coast-track-frozen.png" srcset="coast-track-frozen-2x.png 2x" width="250" height="110">
+            </div><br>
+            <p>These commands work with coasted-out and frozen flights.
+              The <code><var>(FLT ID)</var></code> of a flight in the Coast/Suspend list can be its ACID,
+              its beacon code, or its number in the list as two digits. Only the owner of a flight can terminate control of it.</p>
+            <table class="table table-bordered syntax">
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Function</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>[TERM CNTL]<var>(FLT ID)</var></code></td>
+                  <td>Terminate control of a coasting, coasted-out, or frozen flight. This deletes its flight plan.</td>
+                </tr>
+                <tr>
+                  <td><code>[SLEW]</code></td>
+                  <td>Remove a frozen flight that you own from the scope. Its flight plan goes to the Coast/Suspend
+                    list, and the flight is taken out of hold.</td>
+                </tr>
+                <tr>
+                  <td><code>[MULTIFUNC]ZZ <var>(FLT ID)</var></code></td>
+                  <td>Put a coasted-out flight from the Coast/Suspend list in hold. It becomes an unsupported data
+                    block with "HL" at its coasted-out position, and with "ZZ" if it was frozen before.
+                    A flight that was frozen shows "ZZ" in the list in place of its altitude.</td>
+                </tr>
+                <tr>
+                  <td><code>[MULTIFUNC]ZZ[SLEW]</code> /<br><code>[MULTIFUNC]ZZ <var>(FLT ID)</var></code></td>
+                  <td>Take a coasted-out flight out of hold. A frozen flight stays frozen on the scope. Any other
+                    flight goes back to the Coast/Suspend list.</td>
+                </tr>
+                <tr>
+                  <td><code>[INIT CNTL]<var>(FLT ID)</var></code></td>
+                  <td>Unsuspend a suspended flight that coasted out. It stays in the Coast/Suspend list with a "C",
+                    and its flight plan is deleted 10 minutes later.</td>
+                </tr>
+              </tbody>
+            </table>
 
             <h3 id="repositioning-tracks">Repositioning Tracks and Unsupported Datablocks</h3>
 
@@ -6643,8 +6713,9 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
             
             <h3 id="held-flight-plans">Held Flight Plans</h3>
 
-<p><i>vice</i> currently has incomplete support for held flight plans. (These will be useful for IFR
-  aircraft to controlled fields in the future.) That said, the following command is available.</p>
+            <p>A flight plan in hold shows "HL" in the data block in place of the ground speed. A track in hold
+              that <a href="#coasting-tracks">coasts out</a> freezes on the scope instead of going to the
+              Coast/Suspend list.</p>
             <table class="table table-bordered syntax">
               <thead>
                 <tr>
@@ -8201,11 +8272,14 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
                 </tbody>
               </table>
               
-            <h4>Coast/Suspend List</h4>
+            <h4 id="coast-suspend-list">Coast/Suspend List</h4>
 
-            <p>The coast/suspend list lists coasting tracks (not yet implemented in <i>vice</i>) and suspended flight plans.</p>
+            <p>The Coast/Suspend list shows your <a href="#suspended-flight-plans">suspended flight plans</a>, marked "S",
+              and your <a href="#coasting-tracks">coasted-out tracks</a>, marked "C".
+              Each line gives the flight's number, its ACID, its beacon code, and its altitude.
+              The newest entry is at the bottom.</p>
             <div class="text-center">
-              <img src="vfr-list.png" srcset="vfr-list-2x.png 2x" width="199" height="43">
+              <img src="coast-suspend-list.png" srcset="coast-suspend-list-2x.png 2x" width="300" height="50">
             </div><br>
             <p>This list is always visible, but its position and length can be set:</p>
             <table class="table table-bordered syntax">

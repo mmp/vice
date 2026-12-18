@@ -161,7 +161,8 @@ type FlightPlan struct {
 	QuickFlightPlan             bool
 	HoldState                   bool
 	Suspended                   bool
-	CoastSuspendTime            Time // when the flight entered the Coast/Suspend list
+	CoastSuspendTime            Time        // when the flight entered the Coast/Suspend list
+	Coast                       *TrackCoast // set once the tracker loses the flight's target
 
 	// FDAMLeaderLineDirections holds the leader directions that FDAM regions
 	// set at specific TCPs ("New TCP Specific Leader Direction", DMS Table
@@ -494,9 +495,16 @@ func (fp *FlightPlan) Update(spec FlightPlanSpecifier, sim *Sim) (err error) {
 		fp.RNAV = !fp.RNAV
 	}
 	if spec.Location.IsSet {
-		// An unsupported data block is an active flight plan.
 		fp.Location = spec.Location.Get()
-		fp.DeleteTime = Time{}
+		if !fp.Location.IsZero() {
+			// An unsupported data block is an active flight plan, and the
+			// controller placed it, so it neither awaits deletion nor coasts.
+			fp.DeleteTime = Time{}
+			fp.Coast = nil
+		} else if fp.Coast != nil {
+			// 5.7.5: a frozen flight removed from the display
+			fp.listCoastedOut(sim.State.SimTime)
+		}
 	}
 	if spec.PointOutHistory.IsSet {
 		fp.PointOutHistory = util.MapSlice(spec.PointOutHistory.Get(), func(s string) ControlPosition { return ControlPosition(s) })
@@ -524,9 +532,25 @@ func (fp *FlightPlan) Update(spec FlightPlanSpecifier, sim *Sim) (err error) {
 	}
 	if spec.HoldState.IsSet {
 		fp.HoldState = spec.HoldState.Get()
+		if c := fp.Coast; c != nil && c.CoastedOut {
+			// 5.4.5: a coasted-out flight in hold is an unsupported data
+			// block at its coasted-out position. Out of hold, it returns to
+			// the Coast/Suspend list unless it is frozen.
+			if fp.HoldState {
+				fp.Location = c.CoastedOutPosition(sim.State.MagneticVariation)
+				fp.DeleteTime = Time{}
+			} else if !c.Frozen {
+				fp.listCoastedOut(sim.State.SimTime)
+			}
+		}
 	}
 	if spec.Suspended.IsSet {
 		fp.Suspended = spec.Suspended.Get()
+		if !fp.Suspended && fp.Coast != nil && fp.Coast.CoastedOut && fp.Location.IsZero() {
+			// 5.4.4: it stays in the Coast/Suspend list as coasted out, and
+			// now it can be terminated.
+			fp.DeleteTime = sim.State.SimTime.Add(coastTerminationInterval)
+		}
 		if fp.Suspended {
 			fp.CoastSuspendTime = sim.State.SimTime
 			if fp.ListIndex == UnsetSTARSListIndex {
@@ -1071,10 +1095,14 @@ func (s *Sim) ActivateFlightPlan(tcw TCW, callsign av.ADSBCallsign, acid ACID, s
 		return ErrTrackIsActive
 	}
 
-	fp := s.STARSComputer.takeFlightPlanByACID(acid)
-	if fp == nil {
+	if fp := s.STARSComputer.lookupFlightPlanByACID(acid); fp == nil {
 		return ErrNoMatchingFlightPlan
+	} else if fp.IsCoasting() {
+		return ErrTrackIsActive
+	} else if fp.ownedWithoutTrack() && !s.TCWCanModifyTrack(tcw, fp) {
+		return av.ErrOtherControllerHasTrack
 	}
+	fp := s.STARSComputer.takeFlightPlanByACID(acid)
 	if spec != nil {
 		fp.Update(*spec, s)
 	}
@@ -1113,8 +1141,11 @@ func (s *Sim) DeleteFlightPlan(tcw TCW, acid ACID) (err error) {
 		}
 	}
 
-	if fp := s.STARSComputer.takeFlightPlanByACID(acid); fp != nil {
-		s.deleteFlightPlan(fp)
+	if fp := s.STARSComputer.lookupFlightPlanByACID(acid); fp != nil {
+		if fp.ownedWithoutTrack() && !s.TCWCanModifyTrack(tcw, fp) {
+			return av.ErrOtherControllerHasTrack
+		}
+		s.deleteFlightPlan(s.STARSComputer.takeFlightPlanByACID(acid))
 		return nil
 	}
 

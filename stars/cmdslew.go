@@ -11,6 +11,7 @@ import (
 	"time"
 
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
@@ -159,7 +160,15 @@ func registerSlewCommands() {
 				return CommandStatus{}
 			}
 
-			// TODO: Remove frozen flight from display
+			// 5.7.5 Remove frozen flight from display (implied)
+			if trk.IsUnsupportedDB() && trk.FlightPlan.Coast != nil && trk.FlightPlan.Coast.Frozen &&
+				ctx.UserOwnsFlightPlan(trk.FlightPlan) {
+				var spec sim.FlightPlanSpecifier
+				spec.Location.Set(math.Point2LL{})
+				spec.HoldState.Set(false)
+				modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+				return CommandStatus{}
+			}
 
 			// TODO: Acknowledge Time Based Flow Management (TBFM) runway mismatch
 

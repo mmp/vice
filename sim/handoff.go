@@ -51,9 +51,9 @@ func (s *Sim) RepositionTrack(tcw TCW, acid ACID, callsign av.ADSBCallsign, p ma
 		}
 	}
 	if fp == nil {
-		// Try unsupported DBs if we didn't find it there.
+		// Try unsupported DBs and coasting tracks if we didn't find it there.
 		for i, sfp := range s.STARSComputer.FlightPlans {
-			if !sfp.Location.IsZero() && sfp.ACID == acid {
+			if (!sfp.Location.IsZero() || sfp.IsCoasting()) && sfp.ACID == acid {
 				if !s.TCWCanModifyTrack(tcw, sfp) {
 					return av.ErrOtherControllerHasTrack
 				} else if sfp.HandoffController != "" {
@@ -70,6 +70,10 @@ func (s *Sim) RepositionTrack(tcw TCW, acid ACID, callsign av.ADSBCallsign, p ma
 		return ErrNoMatchingFlightPlan
 	}
 	fp.Location = math.Point2LL{}
+	// The controller places the flight, so it no longer coasts or awaits
+	// its coast termination.
+	fp.Coast = nil
+	fp.DeleteTime = Time{}
 
 	// These are cleared when a track is repositioned.
 	if fp.Rules == av.FlightRulesIFR {

@@ -552,7 +552,16 @@ func ahopInhibitIndicator(ctx *scope.Context, sfp *sim.FlightPlan, handoffId str
 
 // formatAltitude returns the datablock altitude for the track's radar
 // sample rt, falling back to a pilot-reported altitude from the flight plan.
+// coastOrFrozen reports whether "CST" or "ZZ" stands in for the track's
+// altitude, in every clock phase.
+func coastOrFrozen(trk sim.Track, sfp *sim.FlightPlan) bool {
+	return trk.IsCoasting() || sfp != nil && sfp.Coast != nil && sfp.Coast.Frozen
+}
+
 func formatAltitude(trk sim.Track, rt av.RadarTrack, sfp *sim.FlightPlan, unreasonableModeC bool) (altitude string, pilotReported bool) {
+	if coastOrFrozen(trk, sfp) {
+		return util.Select(trk.IsCoasting(), "CST", "ZZ"), false
+	}
 	if trk.IsUnsupportedDB() {
 		if sfp != nil && sfp.PilotReportedAltitude != 0 {
 			return fmt.Sprintf("%03d", sfp.PilotReportedAltitude/100), true
@@ -781,18 +790,22 @@ func (sp *Scope) buildPartialDatablock(ctx *scope.Context, trk sim.Track, sfp *s
 		}
 	}
 
+	forceAlt := coastOrFrozen(trk, sfp)
+
 	// Phase 1: altitude
 	writeAltitude(0)
 
 	// Phase 2: scratchpad 1 if set, else altitude
-	if sp1 != "" {
+	if sp1 != "" && !forceAlt {
 		formatDBText(db.field12[1][:], fmtPad(sp1)+handoffId, color, false)
 	} else {
 		writeAltitude(1)
 	}
 
 	// Phase 3: scratchpad 2 (if adapted), else scratchpad 1, else altitude
-	if fa.Datablocks.PDB.ShowScratchpad2 && sfp.SecondaryScratchpad != "" {
+	if forceAlt {
+		writeAltitude(2)
+	} else if fa.Datablocks.PDB.ShowScratchpad2 && sfp.SecondaryScratchpad != "" {
 		formatDBText(db.field12[2][:], fmtPad(sfp.SecondaryScratchpad)+"+", color, false)
 	} else if sp1 != "" {
 		formatDBText(db.field12[2][:], fmtPad(sp1)+handoffId, color, false)

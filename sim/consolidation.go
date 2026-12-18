@@ -6,6 +6,7 @@ package sim
 
 import (
 	"fmt"
+	"iter"
 	"slices"
 
 	"github.com/brunoga/deep"
@@ -429,15 +430,15 @@ func (s *Sim) ConsolidateTCP(receivingTCW TCW, sendingTCP TCP, consType Consolid
 
 	// For full consolidation, transfer track ownership
 	if consType == ConsolidationFull && len(transferredTCPs) > 0 {
-		for _, ac := range s.Aircraft {
-			if ac.FlightPlan != nil && slices.Contains(transferredTCPs, ac.FlightPlan.TrackingController) {
-				ac.FlightPlan.OwningTCW = receivingTCW
-				if ac.FlightPlan.HandoffController != "" && s.State.TCWControlsPosition(receivingTCW, ac.FlightPlan.HandoffController) {
+		for fp := range s.activeFlightPlans() {
+			if slices.Contains(transferredTCPs, fp.TrackingController) {
+				fp.OwningTCW = receivingTCW
+				if fp.HandoffController != "" && s.State.TCWControlsPosition(receivingTCW, fp.HandoffController) {
 					// It's being flashed to us but was then consolidated; the handoff is now irrelevant...
-					ac.FlightPlan.HandoffController = ""
-					ac.FlightPlan.HandoffWasAutomatic = false
+					fp.HandoffController = ""
+					fp.HandoffWasAutomatic = false
 				}
-				s.lg.Infof("transferred track %s ownership to %s", ac.FlightPlan.ACID, receivingTCW)
+				s.lg.Infof("transferred track %s ownership to %s", fp.ACID, receivingTCW)
 			}
 		}
 	}
@@ -491,10 +492,10 @@ func (s *Sim) DeconsolidateTCP(tcw TCW, tcp TCP) error {
 	destCons.PrimaryTCP = tcp
 
 	// Transfer ownership of tracks back to the original TCW
-	for _, ac := range s.Aircraft {
-		if ac.FlightPlan != nil && ac.FlightPlan.TrackingController == TCP(tcp) {
-			ac.FlightPlan.OwningTCW = TCW(tcp)
-			s.lg.Infof("transferred track %s ownership to %s (deconsolidation)", ac.FlightPlan.ACID, tcp)
+	for fp := range s.activeFlightPlans() {
+		if fp.TrackingController == TCP(tcp) {
+			fp.OwningTCW = TCW(tcp)
+			s.lg.Infof("transferred track %s ownership to %s (deconsolidation)", fp.ACID, tcp)
 		}
 	}
 
@@ -573,6 +574,23 @@ func (s *Sim) isVirtualController(pos ControlPosition) bool {
 		return false
 	}
 	return !s.ScenarioDefaultConsolidation.IsHumanPosition(pos)
+}
+
+// activeFlightPlans returns the flight plans of active flights: those of
+// tracks, of unsupported data blocks, and of tracks that coasted.
+func (s *Sim) activeFlightPlans() iter.Seq[*FlightPlan] {
+	return func(yield func(*FlightPlan) bool) {
+		for _, ac := range s.Aircraft {
+			if ac.FlightPlan != nil && !yield(ac.FlightPlan) {
+				return
+			}
+		}
+		for _, fp := range s.STARSComputer.FlightPlans {
+			if (!fp.Location.IsZero() || fp.Coast != nil) && !yield(fp) {
+				return
+			}
+		}
+	}
 }
 
 func (s *Sim) isTRACONController(pos ControlPosition) bool {

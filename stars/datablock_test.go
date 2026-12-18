@@ -93,6 +93,8 @@ type testFDBConfig struct {
 	mismatch    bool
 	atpa        bool
 	unsupported bool
+	coasting    bool
+	hold        bool
 }
 
 // buildTestFDB returns the full datablock for an owned track with the given
@@ -112,6 +114,10 @@ func buildTestFDB(c testFDBConfig) *fullDatablock {
 	if c.unsupported {
 		fp.Location = math.Point2LL{-73, 40}
 	}
+	if c.coasting {
+		fp.Coast = &sim.TrackCoast{}
+	}
+	fp.HoldState = c.hold
 	ctx := &scope.Context{Client: &client.ControlClient{}, UserTCW: "TCW1"}
 	ctx.Client.State.UserTCW = "TCW1"
 	ctx.Client.State.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{"TCW1": {PrimaryTCP: "4T"}}
@@ -210,6 +216,24 @@ func TestFDBLayout(t *testing.T) {
 				{"     080 18 D |", "    4.52  A040|"},
 				{"     080 B738 |", "    4.52  4321|"},
 				{"     080 B738 |", "    1234  A040|"},
+			},
+		},
+		{
+			name: "coasting, east, CST in every phase",
+			cfg:  testFDBConfig{dir: math.East, sp1: "ABC", alt: 4000, coasting: true},
+			want: [3][2]string{
+				{"|CST 18 D", "|      A040"},
+				{"|CST B738", "|      A040"},
+				{"|CST B738", "|      A040"},
+			},
+		},
+		{
+			name: "unsupported in hold, east",
+			cfg:  testFDBConfig{dir: math.East, alt: 4000, unsupported: true, hold: true},
+			want: [3][2]string{
+				{"|    HL D", "|      A040"},
+				{"|    B738", "|      A040"},
+				{"|    B738", "|      A040"},
 			},
 		},
 		{
@@ -348,5 +372,78 @@ func TestPendingInboundOwnerDatablock(t *testing.T) {
 				t.Errorf("color: got %v, want %v", got, c.wantColor)
 			}
 		})
+	}
+}
+
+// "CST" replaces the altitude of a coasting track (Figure 2-29) and "ZZ" that
+// of a frozen one (2.12).
+func TestFormatAltitudeCoast(t *testing.T) {
+	rt := av.RadarTrack{Mode: av.TransponderModeAltitude, TransponderAltitude: 3000}
+	coasting := &sim.FlightPlan{Coast: &sim.TrackCoast{}}
+	frozen := &sim.FlightPlan{Coast: &sim.TrackCoast{CoastedOut: true, Frozen: true}, Location: math.Point2LL{1, 1}}
+
+	for _, c := range []struct {
+		name string
+		fp   *sim.FlightPlan
+		want string
+	}{
+		{"coasting", coasting, "CST"},
+		{"frozen", frozen, "ZZ"},
+	} {
+		trk := sim.Track{RadarTrack: rt, FlightPlan: c.fp}
+		if got, _ := formatAltitude(trk, rt, c.fp, false); got != c.want {
+			t.Errorf("%s: altitude %q; want %q", c.name, got, c.want)
+		}
+	}
+}
+
+// A flight plan that is both unassociated and on a track, as an unsupported
+// data block or a coasting track is, is not a duplicate of itself.
+func TestDuplicateBeaconCodesCountEachFlightPlanOnce(t *testing.T) {
+	ctx := &scope.Context{Client: &client.ControlClient{}}
+	fp := &sim.FlightPlan{ACID: "N123AB", AssignedSquawk: 0o1234, Location: math.Point2LL{1, 1}}
+	ctx.Client.State.UnassociatedFlightPlans = []*sim.FlightPlan{fp}
+	ctx.Client.State.Tracks = map[av.ADSBCallsign]*sim.Track{"__N123AB": {FlightPlan: fp}}
+	if dupes := getDuplicateBeaconCodes(ctx); len(dupes) != 0 {
+		t.Errorf("duplicate codes %v; want none", dupes)
+	}
+
+	other := &sim.FlightPlan{ACID: "AAL1", AssignedSquawk: 0o1234}
+	ctx.Client.State.UnassociatedFlightPlans = append(ctx.Client.State.UnassociatedFlightPlans, other)
+	if _, ok := getDuplicateBeaconCodes(ctx)[0o1234]; !ok {
+		t.Error("two flight plans with one code are not duplicates")
+	}
+
+	// Two flight plans may share an ACID; a code of the second one is
+	// still counted.
+	tracked := &sim.FlightPlan{ACID: "N1", AssignedSquawk: 0o2222}
+	sameACID := &sim.FlightPlan{ACID: "N1", AssignedSquawk: 0o3333}
+	sameCode := &sim.FlightPlan{ACID: "N2", AssignedSquawk: 0o3333}
+	ctx.Client.State.Tracks = map[av.ADSBCallsign]*sim.Track{"N1": {FlightPlan: tracked}}
+	ctx.Client.State.UnassociatedFlightPlans = []*sim.FlightPlan{sameACID, sameCode}
+	if _, ok := getDuplicateBeaconCodes(ctx)[0o3333]; !ok {
+		t.Error("a duplicate code of a flight plan that shares a tracked flight's ACID was missed")
+	}
+}
+
+// A flight that was frozen before it entered the Coast/Suspend list shows
+// "ZZ" there (Figure 2-30); a suspended one that coasted shows "CST".
+func TestCoastListAltitude(t *testing.T) {
+	ctx := &scope.Context{Client: &client.ControlClient{}}
+	sp := &Scope{}
+	for _, c := range []struct {
+		name string
+		fp   *sim.FlightPlan
+		want string
+	}{
+		{"frozen", &sim.FlightPlan{Coast: &sim.TrackCoast{CoastedOut: true, Frozen: true}}, "ZZ"},
+		{"suspended", &sim.FlightPlan{Suspended: true, Coast: &sim.TrackCoast{CoastedOut: true}}, "CST"},
+		{"coasted out", &sim.FlightPlan{Coast: &sim.TrackCoast{CoastedOut: true,
+			LastReport: av.RadarTrack{Mode: av.TransponderModeAltitude, TransponderAltitude: 5000}}}, "050"},
+		{"pilot-reported", &sim.FlightPlan{PilotReportedAltitude: 7000, Coast: &sim.TrackCoast{CoastedOut: true}}, "070*"},
+	} {
+		if got := sp.coastListAltitude(ctx, c.fp); got != c.want {
+			t.Errorf("%s: %q; want %q", c.name, got, c.want)
+		}
 	}
 }

@@ -177,6 +177,10 @@ func (s *Sim) currentCallsigns() []av.ADSBCallsign {
 	callsigns := slices.Collect(maps.Keys(s.Aircraft))
 	for _, fp := range s.STARSComputer.FlightPlans {
 		callsigns = append(callsigns, av.ADSBCallsign(fp.ACID))
+		if fp.Coast != nil {
+			// Its coasting track is published under the aircraft's callsign.
+			callsigns = append(callsigns, fp.Coast.LastReport.ADSBCallsign)
+		}
 	}
 	// The manual launch slots' pending flights hold their callsigns too:
 	// slots are looked up by callsign, so no two may share one.

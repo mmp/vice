@@ -481,8 +481,8 @@ func (sp *Scope) updateRadarTracks(ctx *scope.Context) {
 		sp.lastHistoryTrackUpdate = appliedSimTime
 		for _, trk := range sp.visibleTracks { // We only get radar tracks for visible aircraft
 			state := sp.TrackState[trk.ADSBCallsign]
-			if trk.IsTentative {
-				// No history tracks for tentative
+			if trk.IsTentative || trk.IsCoasting() {
+				// No history tracks for tentative or coasting tracks (4.14)
 				continue
 			}
 			if trk.DepartedHere && !trk.IsTentative && state.previousTrackTime.IsZero() {
@@ -710,12 +710,12 @@ func (sp *Scope) drawTrack(trk sim.Track, state *TrackState, ctx *scope.Context,
 	var symbolOffset [2]float32
 
 	mode := sp.radarMode(ctx.FacilityAdaptation.RadarSites)
-	if mode == RadarModeSingle && !isUnsupported && !trk.IsTentative {
+	if mode == RadarModeSingle && !isUnsupported && !trk.IsCoasting() && !trk.IsTentative {
 		site := ctx.FacilityAdaptation.RadarSites[ps.RadarSiteSelected]
 		symbolOffset = sp.drawTargetExtents(ctx, transforms, site, state.track, trid)
 	}
 
-	drawPrimarySymbol := !isUnsupported && primaryTargetBrightness > 0 && !trk.IsTentative
+	drawPrimarySymbol := !isUnsupported && !trk.IsCoasting() && primaryTargetBrightness > 0 && !trk.IsTentative
 	if drawPrimarySymbol {
 		switch mode {
 		case RadarModeMulti:
@@ -850,7 +850,8 @@ func (sp *Scope) drawHistoryTrails(ctx *scope.Context, transforms scope.Transfor
 		}
 
 		// Skip history updates for unsupported datablocks (fake tracks with "__" prefix)
-		if strings.HasPrefix(string(trk.ADSBCallsign), "__") {
+		// and coasting tracks (4.14).
+		if strings.HasPrefix(string(trk.ADSBCallsign), "__") || trk.IsCoasting() {
 			continue
 		}
 

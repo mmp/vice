@@ -514,7 +514,7 @@ func (s *Sim) getFlightPlanForACID(acid ACID) (*FlightPlan, *Aircraft, bool) {
 	}
 	for i, fp := range s.STARSComputer.FlightPlans {
 		if fp.ACID == acid {
-			return s.STARSComputer.FlightPlans[i], nil, !fp.Location.IsZero()
+			return s.STARSComputer.FlightPlans[i], nil, !fp.Location.IsZero() || fp.IsCoasting()
 		}
 	}
 	return nil, nil, false
