@@ -395,13 +395,11 @@ func TestDirectToApproachFixNoDescentWithoutClearance(t *testing.T) {
 	f.Run()
 }
 
-// TestCrossingAltitudeWithApproachClearanceDescendsAtOnce: "direct ROSLY,
-// cross ROSLY at 4,000, cleared ILS 22L" clears the aircraft down to 4,000,
-// as "descend and maintain 4,000" would. The descent starts while the pilot
-// is still turning direct, and the aircraft levels at 4,000 well before
-// ROSLY, rather than holding its altitude until it is on a 3 degree path to
-// ROSLY.
-func TestCrossingAltitudeWithApproachClearanceDescendsAtOnce(t *testing.T) {
+// TestCrossingAltitudeWithApproachClearanceFromLevel: a level aircraft told
+// "direct ROSLY, cross ROSLY at 4,000, cleared ILS 22L" keeps its altitude
+// until it is on a 3 degree path to ROSLY, because the crossing leaves the
+// descent to the pilot's discretion.
+func TestCrossingAltitudeWithApproachClearanceFromLevel(t *testing.T) {
 	f := NewArrivalFlight(t, ArrivalConfig{
 		Waypoints:        "HAUPT/a6000 LEFER/a4000",
 		DepartureAirport: "KMCO",
@@ -418,22 +416,65 @@ func TestCrossingAltitudeWithApproachClearanceDescendsAtOnce(t *testing.T) {
 	ar := av.MakeAtAltitudeRestriction(4000)
 	f.nav.CrossFixAt("ROSLY", &ar, nil, f.temp())
 	f.ClearedApproach("I22L")
-	if !f.nav.hasDeferredRoute() {
-		t.Fatal("expected the direct to still be pending pilot response")
-	}
 
-	f.AfterTicks(30, func(f *FlightTest) {
-		f.AssertAltitudeBelow(5700)
-	})
-	f.AfterTicks(120, func(f *FlightTest) {
-		f.AssertAltitudeNear(4000, 10)
+	f.AfterTicks(60, func(f *FlightTest) {
+		f.AssertAltitudeNear(6000, 10)
 		f.AssertLevelFlight()
+	})
+	f.BeforeFix("ROSLY", func(f *FlightTest) {
+		f.AssertAltitudeAbove(3950)
 	})
 	f.AtFix("ROSLY", func(f *FlightTest) {
 		f.AssertAltitudeNear(4000, 50)
 	})
 
 	f.Run()
+}
+
+// TestCrossingAltitudeFinishesControllerDescent: "descend and maintain
+// 5,000", then "cross ROSLY at 4,000" before the pilot starts down. The
+// aircraft finishes the descent to 5,000, levels there, and descends again
+// in time to cross ROSLY at 4,000, with or without an approach clearance.
+func TestCrossingAltitudeFinishesControllerDescent(t *testing.T) {
+	for _, cleared := range []bool{false, true} {
+		t.Run(util.Select(cleared, "cleared", "uncleared"), func(t *testing.T) {
+			f := NewArrivalFlight(t, ArrivalConfig{
+				Waypoints:        "HAUPT/a6000 LEFER/a4000",
+				DepartureAirport: "KMCO",
+				ArrivalAirport:   "KJFK",
+				AircraftType:     "A320",
+				InitialAltitude:  7000,
+				InitialSpeed:     210,
+				AssignedAltitude: 7000,
+				InitialHeading:   180,
+			})
+
+			f.ExpectApproach("I22L")
+			f.DirectFix("ROSLY")
+			f.AssignAltitude(5000)
+			ar := av.MakeAtAltitudeRestriction(4000)
+			f.nav.CrossFixAt("ROSLY", &ar, nil, f.temp())
+			if cleared {
+				f.ClearedApproach("I22L")
+			}
+
+			levelTicks := 0
+			f.BeforeFix("ROSLY", func(f *FlightTest) {
+				f.AssertAltitudeAbove(3950)
+				if fs := f.nav.FlightState; math.Abs(fs.Altitude-5000) < 10 && fs.AltitudeRate == 0 {
+					levelTicks++
+				}
+			})
+			f.AtFix("ROSLY", func(f *FlightTest) {
+				f.AssertAltitudeNear(4000, 50)
+			})
+			f.Run()
+
+			if levelTicks < 30 {
+				t.Errorf("level at 5,000 for %d s, expected at least 30", levelTicks)
+			}
+		})
+	}
 }
 
 // TestAtFixClearedApproach verifies that "at fix, cleared approach"

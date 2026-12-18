@@ -10,6 +10,7 @@ import (
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/speech"
+	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
 )
 
@@ -471,6 +472,7 @@ func (nav *Nav) updateAltitude(callsign string, targetAltitude, targetRate float
 		targetAltitude, fs.Altitude, fs.AltitudeRate, targetRate, nav.Altitude.Rate, slowingTo250)
 
 	if targetAltitude == fs.Altitude {
+		nav.DescentRate = 0
 		nav.holdAltitude()
 		return
 	}
@@ -481,6 +483,12 @@ func (nav *Nav) updateAltitude(callsign string, targetAltitude, targetRate float
 	next := fs.stepAltitude(nav.Perf, targetAltitude, targetRate, geometricDescent, deltaKts, nav.Altitude.Rate,
 		nav.descendsOnGlidepath(), wxs)
 	fs.Altitude = nav.crossAltitude(next, slowingTo250)
+	nav.DescentRate = util.Select(targetAltitude < fs.Altitude, targetRate, 0)
+}
+
+// descending reports whether the aircraft is in a descent; see DescentRate.
+func (nav *Nav) descending() bool {
+	return nav.DescentRate > 0
 }
 
 // holdAltitude is what being level at the target altitude means: the climb
@@ -637,7 +645,7 @@ func (nav *Nav) discretionTargetAltitude(alt, from, rate float32) (float32, floa
 	pathRate := fs.GS * ftPerNMOnGlideslope / 60
 	// Once started from the altitude it began at, the descent continues on
 	// the path: the rate check would otherwise stop and restart it.
-	if needed >= pathRate || (fs.AltitudeRate < -50 && fs.Altitude < from-50) {
+	if needed >= pathRate || (nav.descending() && fs.Altitude < from-50) {
 		return max(alt, pathAlt), needed, true
 	}
 	return fs.Altitude, 0, false
@@ -689,9 +697,11 @@ func (nav *Nav) routeTargetAltitude(target altitudeTarget, rate float32) (float3
 
 		altDiff := nav.FlightState.Altitude - target.altitude
 		descent := nav.Perf.Rate.Descent
-		// The AltitudeRate check fixes a case where we enter an oscillatory state of "start
-		// descent" / "no not yet" and end up descending too late to meet the restriction.
-		startDescent := geometricRate > descent/2 || nav.FlightState.AltitudeRate < -50
+		// Staying on a path once started avoids an oscillation between
+		// "start the descent" and "not yet" that ends with a descent too
+		// late to meet the restriction. A descent the controller gave is
+		// finished first.
+		startDescent := geometricRate > descent/2 || (nav.descending() && !nav.descendingToClearedAltitude())
 
 		switch {
 		case nav.descendsOnGlidepath():
@@ -705,8 +715,11 @@ func (nav *Nav) routeTargetAltitude(target altitudeTarget, rate float32) (float3
 			}
 			// On its way into the pattern, it descends at a normal
 			// VFR rate, starting in time to level off half a minute
-			// before the entry, and keeps on once it has started.
-			if altDiff/vfrDescentRate*60 >= eta-30 || nav.FlightState.AltitudeRate < -vfrDescentRate/2 {
+			// before the entry, and keeps on once it has started. A
+			// descent already under way at half that rate or more
+			// carries on into it; a slower one toward some other
+			// altitude doesn't start it early.
+			if altDiff/vfrDescentRate*60 >= eta-30 || nav.DescentRate >= vfrDescentRate/2 {
 				return alt, max(geometricRate, vfrDescentRate), true
 			}
 		case startDescent:

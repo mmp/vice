@@ -46,6 +46,15 @@ type Nav struct {
 
 	FinalAltitude float32
 
+	// DescentRate is the rate, in feet per minute, of the descent the
+	// aircraft is in: the one it was told or planned to fly at its last
+	// update, if its altitude target was still below it then, and otherwise
+	// zero. It is what the aircraft is flying toward, not its vertical speed.
+	// A descent toward a restriction ahead continues once started, rather
+	// than leveling off whenever the descent planning would wait a little
+	// longer.
+	DescentRate float32
+
 	// RouteAltitudeActions is set at creation time if the route includes
 	// /c, /d, /cvs, or /dvs altitude actions at any of its waypoints. If it
 	// does, those actions govern the aircraft's altitude and DepartOnCourse

@@ -617,6 +617,9 @@ func (nav *Nav) passWaypoint(callsign string, wp av.Waypoint, wxs wx.Sample, sim
 	}
 	if wp.AirworkMinutes() > 0 {
 		nav.Airwork = StartAirwork(wp)
+		// Airwork flies its own altitudes, so a descent the aircraft was
+		// making doesn't carry past it.
+		nav.DescentRate = 0
 	}
 
 	nav.dropWaypoint(wp)

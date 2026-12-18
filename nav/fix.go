@@ -229,8 +229,7 @@ func (nav *Nav) CrossFixAt(fix string, ar *av.AltitudeRestriction, sr *av.SpeedR
 	if ar != nil {
 		nfa.Arrive.Altitude = ar
 		intent.AltRestriction = ar
-		// Delete other altitude restrictions
-		nav.Altitude = Altitude{}
+		nav.replaceAltitudeWithCrossing(ar)
 	}
 	if sr != nil {
 		nfa.Arrive.Speed = sr
@@ -241,6 +240,43 @@ func (nav *Nav) CrossFixAt(fix string, ar *av.AltitudeRestriction, sr *av.SpeedR
 	nav.FixAssignments[fix] = nfa
 
 	return intent
+}
+
+// replaceAltitudeWithCrossing makes the crossing restriction ar the
+// aircraft's altitude instruction in place of the ones it had. A descent the
+// controller gave is finished first, if it is under way or the pilot has
+// yet to start it, but not below the lowest altitude ar allows. The aircraft
+// then plans the rest of its descent to meet ar, as at the pilot's
+// discretion. The part of a descent that is at the pilot's discretion is
+// replaced by ar.
+func (nav *Nav) replaceAltitudeWithCrossing(ar *av.AltitudeRestriction) {
+	var cleared *ClearedAltitude
+	if alt, ok := nav.controllerDescentAltitude(); ok {
+		if alt = max(alt, ar.Range[0]); alt < nav.FlightState.Altitude {
+			cleared = &ClearedAltitude{Altitude: alt}
+		}
+	}
+	nav.Altitude = Altitude{Cleared: cleared}
+}
+
+// controllerDescentAltitude returns where the descent a controller gave the
+// aircraft ends: the assigned altitude, whether or not the pilot has started
+// to follow it, or else the controller altitude it keeps as a cleared one. A
+// descent at the pilot's discretion is the controller's only down to where
+// the discretion starts. ok is false if there is no such descent below the
+// aircraft.
+func (nav *Nav) controllerDescentAltitude() (alt float32, ok bool) {
+	if a := nav.Altitude.Assigned; a != nil {
+		alt = *a
+		if d := nav.Altitude.Discretion; d != nil {
+			alt = max(alt, *d)
+		}
+	} else if c := nav.Altitude.Cleared; c != nil && !c.IsFloor {
+		alt = c.Altitude
+	} else {
+		return 0, false
+	}
+	return alt, alt < nav.FlightState.Altitude
 }
 
 // checkCrossingSpeed returns an unable intent and false if the aircraft
@@ -308,15 +344,14 @@ func clearMatchingSyntheticRestrictions(wps []av.Waypoint, match func(*av.Waypoi
 }
 
 // applyRestrictionsToSyntheticWaypoint sets the supplied altitude and speed
-// restrictions on wp (when non-nil), records them on intent, and clears the
-// corresponding nav.Altitude / nav.Speed assignments so the synthetic
-// crossing supersedes any prior controller instruction of the same type.
+// restrictions on wp (when non-nil) and records them on intent. They replace
+// the aircraft's altitude and speed instructions as CrossFixAt's do.
 func (nav *Nav) applyRestrictionsToSyntheticWaypoint(wp *av.Waypoint,
 	ar *av.AltitudeRestriction, sr *av.SpeedRestriction, temp av.Temperature, intent *speech.NavigationIntent) {
 	if ar != nil {
 		wp.SetAltitudeRestriction(*ar)
 		intent.AltRestriction = ar
-		nav.Altitude = Altitude{}
+		nav.replaceAltitudeWithCrossing(ar)
 	}
 
 	if sr != nil {

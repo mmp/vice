@@ -78,6 +78,13 @@ func (nav *Nav) carryRestrictions(wp av.Waypoint) {
 		}
 		nav.Altitude.Restriction = &arCopy
 	}
+	// A controller's descent kept when the crossing at this fix was given
+	// (replaceAltitudeWithCrossing) ends with the crossing.
+	if ar := nav.controllerAltitudeRestriction(&wp); ar != nil {
+		if c := nav.Altitude.Cleared; c != nil && !c.IsFloor && c.Altitude >= ar.Range[0] {
+			nav.Altitude.Cleared = nil
+		}
+	}
 	if sr := nav.chartedSpeedRestriction(&wp); sr != nil && !wp.OnSID() {
 		// Carry on the speed restriction unless it's a SID
 		srCopy := *sr
@@ -376,8 +383,7 @@ func (nav *Nav) approachAltitudeTarget() (approachTarget, bool) {
 	}
 
 	gradient := func(l limit) float32 { return (alt - l.altitude) / l.dist }
-	descending := nav.Approach.PassedFAF ||
-		(nav.FlightState.AltitudeRate < -50 && !nav.descendingToClearedAltitude())
+	descending := nav.Approach.PassedFAF || (nav.descending() && !nav.descendingToClearedAltitude())
 	var aim *limit
 	next, nextDist := ceilings[0], math.Infinity
 	for i, c := range ceilings {
@@ -423,7 +429,8 @@ func (nav *Nav) approachAltitudeTarget() (approachTarget, bool) {
 
 // descendingToClearedAltitude reports whether the aircraft's descent is one
 // the controller gave it, kept as its cleared altitude: that descent ends
-// there, rather than carrying on below the approach's 3 degree path.
+// there, rather than carrying on below the route's or approach's descent
+// path.
 func (nav *Nav) descendingToClearedAltitude() bool {
 	c := nav.Altitude.Cleared
 	return c != nil && !c.IsFloor && c.Altitude <= nav.FlightState.Altitude
