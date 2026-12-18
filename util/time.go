@@ -7,6 +7,7 @@ package util
 import (
 	"fmt"
 	"slices"
+	"sync"
 	"time"
 
 	// Embed the time zone database: Windows has no system copy, and time zones
@@ -23,8 +24,32 @@ func TimeZoneAt(lat, long float32) (*time.Location, bool) {
 	if zone == "" {
 		return nil, false
 	}
-	loc, err := time.LoadLocation(zone)
+	loc, err := LoadTimeZone(zone)
 	return loc, err == nil
+}
+
+// loadedTimeZones holds the time zones that LoadTimeZone has loaded, by name.
+var (
+	loadedTimeZonesMu sync.Mutex
+	loadedTimeZones   = make(map[string]*time.Location)
+)
+
+// LoadTimeZone returns the time zone with the given IANA name, as
+// time.LoadLocation does. time.LoadLocation reads and parses the zone's data
+// on every call, which is slow enough to show up where the sim asks for an
+// airport's local time every tick, so each zone is loaded only once.
+func LoadTimeZone(name string) (*time.Location, error) {
+	loadedTimeZonesMu.Lock()
+	defer loadedTimeZonesMu.Unlock()
+	if loc, ok := loadedTimeZones[name]; ok {
+		return loc, nil
+	}
+	loc, err := time.LoadLocation(name)
+	if err != nil {
+		return nil, err
+	}
+	loadedTimeZones[name] = loc
+	return loc, nil
 }
 
 // TimeInterval represents a time interval with start and end times

@@ -685,7 +685,7 @@ func (d *StaticDatabase) AirportTimeZone(id av.ICAOAirportCode) (*time.Location,
 		return nil, false
 	}
 	if zone, ok := borderAirportTimeZones[id]; ok {
-		loc, err := time.LoadLocation(zone)
+		loc, err := util.LoadTimeZone(zone)
 		return loc, err == nil
 	}
 	return util.TimeZoneAt(ap.Location.Latitude(), ap.Location.Longitude())
