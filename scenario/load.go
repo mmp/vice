@@ -624,7 +624,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 		attachTimetables(catalogs, scenarioGroups, timetableCatalog, e)
 	}
 	attachHistoricalFlightIntervals(catalogs, lg)
-	finalizeTrafficSources(catalogs, scenarioGroups, e)
+	finalizeTrafficSources(catalogs, e)
 	checkInboundAssignments(scenarioGroups, e)
 	checkDepartureAssignments(scenarioGroups, e)
 	checkATISAirports(scenarioGroups, catalogs, e)

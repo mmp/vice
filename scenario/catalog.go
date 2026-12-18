@@ -318,8 +318,7 @@ func haveFlightDataCells(scenario *Spec) bool {
 // finalizeTrafficSources settles which source each scenario starts on, once
 // every source has had its say. A scenario with nothing at all to fly is a
 // scenario file that needs fixing.
-func finalizeTrafficSources(catalogs map[string]map[string]*Catalog,
-	scenarioGroups map[string]map[string]*Group, e *util.ErrorLogger) {
+func finalizeTrafficSources(catalogs map[string]map[string]*Catalog, e *util.ErrorLogger) {
 	for facility, facilityCatalogs := range catalogs {
 		for name, catalog := range facilityCatalogs {
 			for scenarioName, scenario := range catalog.Scenarios {
@@ -333,47 +332,7 @@ func finalizeTrafficSources(catalogs map[string]map[string]*Catalog,
 				if !slices.Contains(scenario.TrafficSources, scenario.LaunchConfig.TrafficSource) {
 					scenario.LaunchConfig.TrafficSource = scenario.TrafficSources[0]
 				}
-
-				// A scenario that can only be flown from published traffic has
-				// nothing to fly at an airport none of its arrivals takes STAR
-				// traffic into. How much of an airport's traffic is placed is
-				// not something a load-time check can see--it depends on what
-				// really flew--so this only catches losing all of it.
-				if slices.Contains(scenario.TrafficSources, sim.TrafficSourceScenario) {
-					continue
-				}
-				sg, ok := scenarioGroups[facility][name]
-				if !ok {
-					continue
-				}
-				for _, airport := range airportsWithoutSTARArrivals(sg, &scenario.LaunchConfig) {
-					e.ErrorString("%s/%s/%s: no arrival into %s takes any STAR's traffic, so "+
-						`published traffic there is all dropped; give them "star_feeds"`,
-						facility, name, scenarioName, airport)
-				}
 			}
 		}
 	}
-}
-
-// airportsWithoutSTARArrivals returns the airports the scenario lands traffic
-// at that no active arrival takes STAR traffic into, in sorted order. Those
-// lose every flight that files a STAR, which is all of the airline traffic.
-func airportsWithoutSTARArrivals(sg *Group, lc *sim.LaunchConfig) []string {
-	served := make(map[string]bool)
-	for flow, airports := range lc.InboundFlowRates {
-		inboundFlow, ok := sg.InboundFlows[flow]
-		if !ok {
-			continue
-		}
-		for airport := range airports {
-			if airport == "overflights" || served[airport] {
-				continue
-			}
-			served[airport] = slices.ContainsFunc(inboundFlow.Arrivals, func(arr av.Arrival) bool {
-				return slices.Contains(arr.Airports, av.ICAOAirportCode(airport)) && len(arr.ServedSTARs()) > 0
-			})
-		}
-	}
-	return util.FilterSlice(util.SortedMapKeys(served), func(airport string) bool { return !served[airport] })
 }
