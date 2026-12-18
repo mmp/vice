@@ -38,6 +38,16 @@ const (
 	vfrShelfReach     = 1
 )
 
+// A made-up VFR route ends at most vfrSequenceRange nm from its destination,
+// give or take vfrSequenceScatter nm. There the arrival is sequenced: sent
+// into the pattern, or to orbit near the field until the pattern has room.
+// A route that ended a fixed share of its length out would do that tens of
+// miles away on a long trip.
+const (
+	vfrSequenceRange   = 8
+	vfrSequenceScatter = 2
+)
+
 // vfrDepartureClimbout is how far in nm from its departure runway a VFR
 // flight may still be climbing away from it. The terrain data next to a
 // runway can be a couple hundred feet above the field: it is rounded up, and
@@ -488,12 +498,20 @@ func (s *Sim) createUncontrolledVFRDeparture(depart, arrive av.ICAOAirportCode, 
 				ar = av.MakeRangeAltitudeRestriction(min(float32(arrap.Elevation+1500), high), high)
 			}
 
+			scatter := util.Select(i <= 1, 0.2*radius, radius)
+			if i == nsteps-2 {
+				if d := math.NMDistance2LL(pt, arrap.Location); d > vfrSequenceRange {
+					pt = math.Lerp2f(vfrSequenceRange/d, arrap.Location, pt)
+				}
+				scatter = min(scatter, vfrSequenceScatter)
+			}
+
 			wp := av.Waypoint{
 				Fix:      "_route" + strconv.Itoa(i),
 				Location: pt,
 			}
 			wp.SetAltitudeRestriction(ar)
-			wp.InitExtra().Radius = util.Select(i <= 1, 0.2*radius, radius)
+			wp.InitExtra().Radius = scatter
 			wps = append(wps, wp)
 
 			if airwork && i == nsteps/2 {
