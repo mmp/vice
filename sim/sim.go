@@ -175,9 +175,10 @@ type Sim struct {
 	PendingOverflights map[string]*ScheduledOverflight
 	PendingVFR         map[av.ICAOAirportCode]*Aircraft
 
-	// nextVFRSample throttles retries after failed VFR route sampling; it is
-	// just a retry timer, so a restored sim starting it fresh is fine.
-	nextVFRSample map[av.ICAOAirportCode]Time
+	// vfrSampleRetries throttles retries after failed VFR route sampling for
+	// the manual launch slots; it holds only retry timers, so a restored sim
+	// starting it fresh is fine.
+	vfrSampleRetries map[av.ICAOAirportCode]vfrRetry
 
 	// The launch control slots most recently built, cached per publication
 	// generation since every client's state update carries them.

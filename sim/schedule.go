@@ -1138,7 +1138,7 @@ func (s *Sim) applyScheduleConfigChanges(old *LaunchConfig, published []traffic.
 				d, s.Schedule.ScenarioGeneratedUntil)
 		}
 		s.DepartureManualSince = Time{}
-		s.PendingDepartures, s.PendingVFR, s.nextVFRSample = nil, nil, nil
+		s.PendingDepartures, s.PendingVFR, s.vfrSampleRetries = nil, nil, nil
 	}
 	if old.ArrivalMode == LaunchAutomatic && lc.ArrivalMode == LaunchManual {
 		s.ArrivalManualSince = s.State.SimTime

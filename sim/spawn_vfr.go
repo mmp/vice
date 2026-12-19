@@ -209,14 +209,8 @@ func (s *Sim) spawnVFRDepartures() {
 				if ac != nil {
 					s.addDepartureToPool(ac, runway, 0 /* no wait at the gate */)
 					depState.VFRRetryWait = 0
-				} else if !errors.Is(err, errNoVFRDestination) && !errors.Is(err, ErrVFRInClouds) {
-					// No route was found. Looking for one is slow, so wait
-					// longer each time that happens, up to the time between
-					// departures. If there was nowhere to send the aircraft
-					// or no room under the clouds, that is the wait from
-					// the start, since neither changes quickly.
-					wait = min(wait, max(minVFRRetryWait, 2*depState.VFRRetryWait))
-					depState.VFRRetryWait = wait
+				} else {
+					wait = vfrRetryWait(err, wait, &depState.VFRRetryWait)
 				}
 				depState.NextVFRSpawn = now.Add(wait)
 			}
@@ -231,6 +225,28 @@ const maxVFRRouteAttempts = 10
 // minVFRRetryWait is how long an airport waits to try again after the first
 // VFR departure that no route was found for.
 const minVFRRetryWait = time.Minute
+
+// vfrRetryWait returns how long an airport waits to try again after a VFR
+// departure failed with err, given interval, the time between its
+// departures. If no route was found, it waits longer each time, from
+// minVFRRetryWait up to interval, and records the wait in last, because
+// looking for a route is slow. If there was nothing to try, nowhere to send
+// the aircraft, or no room under the clouds, it waits interval from the
+// start, because none of these changes quickly.
+func vfrRetryWait(err error, interval time.Duration, last *time.Duration) time.Duration {
+	if err == nil || errors.Is(err, errNoVFRDestination) || errors.Is(err, ErrVFRInClouds) {
+		return interval
+	}
+	*last = min(interval, max(minVFRRetryWait, 2**last))
+	return *last
+}
+
+// vfrRetry is when an airport next tries to fill its manual VFR launch slot
+// after a try failed, and the wait vfrRetryWait last recorded for it.
+type vfrRetry struct {
+	next Time
+	wait time.Duration
+}
 
 // makeNewVFRDeparture returns a VFR departure from the runway, or an error if
 // none of the flights tried has a valid route. It returns neither if the
@@ -304,25 +320,35 @@ func (s *Sim) openVFRFlights(flights []vfrFlight) []vfrFlight {
 }
 
 // sampleVFRDeparture samples a VFR departure from the given airport for a
-// manual launch slot. Note that it may fail without an error if it's having
-// trouble finding a route.
+// manual launch slot, trying up to maxVFRRouteAttempts flights. It returns
+// neither an aircraft nor an error if no flight departs the airport in the
+// current conditions.
 func (s *Sim) sampleVFRDeparture(departureAirport av.ICAOAirportCode) (*Aircraft, error) {
 	ap, ok := s.currentVFRTraffic().departing(departureAirport)
 	if !ok {
-		// This shouldn't happen...
 		return nil, nil
 	}
-	flight, ok := rand.SampleWeighted(s.Rand, s.openVFRFlights(ap.flights), vfrFlight.currentRate)
-	if !ok {
+	flights := s.openVFRFlights(ap.flights)
+	if !slices.ContainsFunc(flights, func(f vfrFlight) bool { return f.currentRate() > 0 }) {
 		// Arrivals are backed up at every airport that is VMC, but a
 		// controller asked for this aircraft, so send it to one anyway.
-		flight, ok = rand.SampleWeighted(s.Rand, ap.flights, vfrFlight.currentRate)
+		flights = ap.flights
+	}
+	callsigns := s.currentCallsigns()
+
+	var err error
+	for range maxVFRRouteAttempts {
+		flight, ok := rand.SampleWeighted(s.Rand, flights, vfrFlight.currentRate)
 		if !ok {
 			return nil, nil
 		}
+		var ac *Aircraft
+		if ac, err = s.createUncontrolledVFRDeparture(departureAirport, flight.arrive, flight.fleet, flight.route,
+			callsigns, ""); err == nil {
+			return ac, nil
+		}
 	}
-	return s.createUncontrolledVFRDeparture(departureAirport, flight.arrive, flight.fleet, flight.route,
-		s.currentCallsigns(), "")
+	return nil, err
 }
 
 // vfrDownwindOffset is how far to the side of the runway a departure's

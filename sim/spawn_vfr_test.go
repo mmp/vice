@@ -157,6 +157,43 @@ func TestVFRDepartureWithoutRoute(t *testing.T) {
 	}
 }
 
+// A manual launch slot that no route is found for waits as an automatic
+// departure does, at the airport's own rate even with the slider at zero.
+func TestManualVFRSlotWithoutRoute(t *testing.T) {
+	s := NewTestSim(testLogger())
+	s.State.DepartureAirports = map[av.ICAOAirportCode]any{}
+	// These have no runways, so there are no routes between them.
+	seedWeatherAirports(t, s)
+	s.STARSComputer = makeSTARSComputer("TEST")
+	s.State.LaunchConfig.DepartureMode = LaunchManual
+	s.State.LaunchConfig.VFRDepartureRateScale = 0
+	s.State.LaunchConfig.VFRAirportRates = map[av.ICAOAirportCode]float32{"KAAA": 10}
+
+	// At 10 an hour, departures are 5.1 to 6.9 minutes apart.
+	for i, want := range [][2]time.Duration{
+		{time.Minute, time.Minute},
+		{2 * time.Minute, 2 * time.Minute},
+		{4 * time.Minute, 4 * time.Minute},
+		{5 * time.Minute, 7 * time.Minute},
+	} {
+		s.refillPendingLaunches()
+		if s.PendingVFR["KAAA"] != nil {
+			t.Fatalf("got a pending flight with no route")
+		}
+		next := s.vfrSampleRetries["KAAA"].next
+		if wait := next.Sub(s.State.SimTime); wait < want[0] || wait > want[1] {
+			t.Errorf("wait %d is %s, want %s to %s", i, wait, want[0], want[1])
+		}
+		// Nothing is tried again before then.
+		s.State.SimTime = next.Add(-time.Second)
+		s.refillPendingLaunches()
+		if s.vfrSampleRetries["KAAA"].next != next {
+			t.Errorf("tried again %s early", time.Second)
+		}
+		s.State.SimTime = next
+	}
+}
+
 // Flights to an airport where arrivals are holding wait until they have
 // landed, and the others take their place.
 func TestOpenVFRFlights(t *testing.T) {

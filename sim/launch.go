@@ -104,21 +104,28 @@ func (s *Sim) refillPendingLaunches() {
 		if s.PendingVFR == nil {
 			s.PendingVFR = make(map[av.ICAOAirportCode]*Aircraft)
 		}
-		// Initialized separately: PendingVFR is serialized and nextVFRSample,
-		// a retry timer, is not, so a reloaded sim arrives with only the former.
-		if s.nextVFRSample == nil {
-			s.nextVFRSample = make(map[av.ICAOAirportCode]Time)
+		// Initialized separately: PendingVFR is serialized and the retry
+		// timers are not, so a reloaded sim arrives with only the former.
+		if s.vfrSampleRetries == nil {
+			s.vfrSampleRetries = make(map[av.ICAOAirportCode]vfrRetry)
 		}
 		for _, airport := range util.SortedMapKeys(lc.VFRAirportRates) {
-			if s.PendingVFR[airport] == nil && !now.Before(s.nextVFRSample[airport]) {
-				if ac, err := s.sampleVFRDeparture(airport); err == nil && ac != nil {
-					s.PendingVFR[airport] = ac
-				} else {
-					// VFR route sampling fails routinely; try again shortly
-					// rather than every tick.
-					s.nextVFRSample[airport] = now.Add(2 * time.Second)
-				}
+			retry := s.vfrSampleRetries[airport]
+			if s.PendingVFR[airport] != nil || now.Before(retry.next) {
+				continue
 			}
+			ac, err := s.sampleVFRDeparture(airport)
+			if ac != nil {
+				s.PendingVFR[airport] = ac
+				delete(s.vfrSampleRetries, airport)
+				continue
+			}
+			// The slider does not set the rate of manual launches, so the
+			// interval comes from the airport's own rate.
+			ap, _ := s.currentVFRTraffic().departing(airport)
+			wait := vfrRetryWait(err, randomWait(ap.rate, false, s.Rand), &retry.wait)
+			retry.next = now.Add(wait)
+			s.vfrSampleRetries[airport] = retry
 		}
 	}
 
@@ -601,5 +608,5 @@ func (s *Sim) clearPendingLaunches() {
 	s.PendingArrivals = nil
 	s.PendingOverflights = nil
 	s.PendingVFR = nil
-	s.nextVFRSample = nil
+	s.vfrSampleRetries = nil
 }

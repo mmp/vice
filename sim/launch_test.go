@@ -159,7 +159,7 @@ func TestVFRRetryTimersAfterReload(t *testing.T) {
 
 	s.refillPendingLaunches()
 
-	if _, ok := s.nextVFRSample["KFRG"]; !ok {
+	if _, ok := s.vfrSampleRetries["KFRG"]; !ok {
 		t.Error("no retry time recorded after a failed VFR sample")
 	}
 }
