@@ -160,7 +160,7 @@ func (t *trafficTab) drawQueryUI(a *app, spec *scenario.Spec, sources []sim.Traf
 	if !slices.Contains(sources, t.query.Source) || (t.query.Source == sim.TrafficSourceTimetable &&
 		t.timetableLabel(spec) == "") {
 		t.query.Source = sources[0]
-		t.defaultQuery(spec)
+		t.defaultQuery(a, spec)
 	}
 
 	// Everything that selects the traffic goes on one line: what is worth the
@@ -169,7 +169,7 @@ func (t *trafficTab) drawQueryUI(a *app, spec *scenario.Spec, sources []sim.Traf
 	for _, source := range sources {
 		imgui.SameLine()
 		if imgui.RadioButtonIntPtr(source.String(), (*int32)(&t.query.Source), int32(source)) {
-			t.defaultQuery(spec)
+			t.defaultQuery(a, spec)
 		}
 	}
 
@@ -211,19 +211,19 @@ func (t *trafficTab) drawQueryUI(a *app, spec *scenario.Spec, sources []sim.Traf
 
 // defaultQuery picks a start time and timetable the selected source actually
 // has data for, so that the first fetch of a scenario returns something.
-func (t *trafficTab) defaultQuery(spec *scenario.Spec) {
+func (t *trafficTab) defaultQuery(a *app, spec *scenario.Spec) {
 	switch t.query.Source {
 	case sim.TrafficSourceTimetable:
 		if len(spec.Timetables) > 0 {
 			t.query.TimetableAirport = spec.Timetables[0].Airport
 			t.query.TimetableID = spec.Timetables[0].ID
 		}
-		t.query.Start = simStartTime()
+		t.query.Start = a.simStartTime()
 
 	case sim.TrafficSourceHistorical:
 		// The last full window the data covers: reaching back from the end of
 		// the most recent stretch leaves the whole report inside it.
-		t.query.Start = simStartTime()
+		t.query.Start = a.simStartTime()
 		if n := len(spec.HistoricalFlightIntervals); n > 0 {
 			t.query.Start = spec.HistoricalFlightIntervals[n-1].End().
 				Add(-sim.HistoricalFlightWindow).UTC().Truncate(time.Hour)

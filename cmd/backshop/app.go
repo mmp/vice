@@ -19,14 +19,28 @@ import (
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
+	"github.com/mmp/vice/wx"
 
 	"github.com/AllenDang/cimgui-go/imgui"
 )
 
-// simStartTime is when a sim backshop creates starts. Facility engineering
-// cares about geometry rather than about matching a particular day's
-// weather, so a fixed recent time keeps runs repeatable.
-func simStartTime() time.Time {
+// selfTestStartBeforeWeatherEnd is how long before the end of the facility's
+// bundled weather the self test's sim starts. The weather ends at midnight
+// UTC, so the sim starts at 18Z, which is daytime across the US, and VFR
+// traffic is flying.
+const selfTestStartBeforeWeatherEnd = 6 * time.Hour
+
+// simStartTime is when a sim that backshop creates starts. In the window it is
+// the current hour. The self test starts at a time in the facility's bundled
+// weather instead, so that the weather and traffic that it runs with do not
+// change with the day that it runs on. startSim refuses a facility with no
+// bundled weather under the self test.
+func (a *app) simStartTime() time.Time {
+	if a.selfTest {
+		if iv := wx.FacilityTimeIntervals(a.sel.facility); len(iv) > 0 {
+			return iv[len(iv)-1].End().Add(-selfTestStartBeforeWeatherEnd)
+		}
+	}
 	return time.Now().UTC().Truncate(time.Hour)
 }
 
@@ -43,6 +57,8 @@ type app struct {
 	// crashUploadDone is closed once the crash reports a prior run left
 	// behind have been sent; it is nil under -selftest, which sends none.
 	crashUploadDone <-chan struct{}
+
+	selfTest bool
 
 	mgr *client.ConnectionManager
 	cc  *client.ControlClient
@@ -81,13 +97,14 @@ type selection struct {
 }
 
 func newApp(config *Config, plat platform.Platform, render renderer.Renderer, crashUploadDone <-chan struct{},
-	lg *log.Logger) (*app, error) {
+	selfTest bool, lg *log.Logger) (*app, error) {
 	a := &app{
 		config:          config,
 		plat:            plat,
 		render:          render,
 		lg:              lg,
 		crashUploadDone: crashUploadDone,
+		selfTest:        selfTest,
 	}
 
 	// An overlay directory that has been removed is disabled rather than
@@ -229,7 +246,7 @@ func (a *app) newSimRequest() (server.NewSimRequest, bool) {
 	req.GroupName = a.sel.group
 	req.ScenarioName = a.sel.scenario
 	req.ScenarioSpec = &spec
-	req.StartTime = simStartTime()
+	req.StartTime = a.simStartTime()
 	return req, true
 }
 
@@ -240,6 +257,10 @@ func (a *app) startSim() {
 	req, ok := a.newSimRequest()
 	if !ok {
 		a.status = "no scenario selected"
+		return
+	}
+	if a.selfTest && len(wx.FacilityTimeIntervals(a.sel.facility)) == 0 {
+		a.status = fmt.Sprintf("%s has no bundled weather for the self test to start in", a.sel.facility)
 		return
 	}
 	req.Initials = controllerInitials

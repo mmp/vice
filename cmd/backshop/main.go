@@ -149,7 +149,7 @@ func run(config *Config, lg *log.Logger) error {
 		return err
 	}
 
-	app, err := newApp(config, plat, render, uploadDone, lg)
+	app, err := newApp(config, plat, render, uploadDone, false, lg)
 	if err != nil {
 		showStartupError(plat, uiFont, err, config, lg)
 		return err

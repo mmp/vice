@@ -25,7 +25,7 @@ func runSelfTest(config *Config, lg *log.Logger) error {
 		return err
 	}
 
-	a, err := newApp(config, nil, nil, nil, lg)
+	a, err := newApp(config, nil, nil, nil, true, lg)
 	if err != nil {
 		return err
 	}
@@ -135,7 +135,7 @@ func selfTestReports(a *app) error {
 
 	t := &a.inspector.traffic
 	t.query.Source = sources[0]
-	t.defaultQuery(spec)
+	t.defaultQuery(a, spec)
 	t.fetch(a)
 	if err := pumpUntil(a, func() bool { return t.run == nil }); err != nil {
 		return fmt.Errorf("%s traffic: %w", t.query.Source, err)
