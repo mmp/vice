@@ -171,7 +171,7 @@ func TestFrequencyChangeDoesNotPrintStrip(t *testing.T) {
 func TestDepartureStripPrintedAtTakeoffRoll(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, _ := departureQueueSim(now)
 	s.ScenarioDefaultConsolidation = PositionConsolidation{"125.0": nil}
 

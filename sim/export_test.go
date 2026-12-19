@@ -30,6 +30,11 @@ func testLogger() *log.Logger {
 	return &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
 }
 
+// testSimTime is when a test sim's clock starts. It is fixed rather than the
+// current time because the sim's weather, tower hours, and VFR traffic depend
+// on the time of day and the date.
+var testSimTime = NewSimTime(time.Date(2026, time.July, 14, 14, 0, 0, 0, time.UTC))
+
 // NewTestSim creates a minimal Sim suitable for command dispatch tests. Tests should
 // build their sims with it rather than with a Sim literal, so that the maps and
 // channels a Sim needs are always allocated.
@@ -49,7 +54,7 @@ func NewTestSim(lg *log.Logger) *Sim {
 		State: &CommonState{
 			DynamicState: DynamicState{
 				METAR:                map[av.ICAOAirportCode]wx.METAR{},
-				SimTime:              NewSimTime(time.Now()),
+				SimTime:              testSimTime,
 				CurrentConsolidation: map[TCW]*TCPConsolidation{tcw: {PrimaryTCP: TCP(freq)}},
 			},
 			Airports:   map[av.ICAOAirportCode]*av.Airport{},

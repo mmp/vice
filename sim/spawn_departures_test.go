@@ -151,7 +151,7 @@ func TestDepartureIntersectionHelpers(t *testing.T) {
 func TestDepartureSpacedIntersectingRunways(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	prevAc := &Aircraft{ADSBCallsign: "PRV1", AircraftType: "B738", FlightRules: av.FlightRulesIFR}
 	depAc := &Aircraft{ADSBCallsign: "DEP1", AircraftType: "B738", FlightRules: av.FlightRulesIFR}
 
@@ -229,7 +229,7 @@ func makeTestLaunchPath(x, y, dx, dy float32, n int) []math.Point2LL {
 func TestHoldForCrossingDeparture(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	prevAc := &Aircraft{ADSBCallsign: "PRV1", AircraftType: "B738", FlightRules: av.FlightRulesIFR}
 	depAc := &Aircraft{ADSBCallsign: "DEP1", AircraftType: "B738", FlightRules: av.FlightRulesIFR}
 
@@ -333,7 +333,7 @@ func TestMakeDepartureAircraftPreservesRand(t *testing.T) {
 		ArrivalAirport:   "KBOS",
 		CruiseAltitude:   3500,
 	}
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	wps := av.WaypointArray{
 		{Fix: "33L", Location: r.Threshold},
 		area,
@@ -352,7 +352,7 @@ func TestMakeDepartureAircraftPreservesRand(t *testing.T) {
 }
 
 func TestSameRunwaySameCourseHold(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, _ := departureQueueSim(now)
 
 	// PRV1 and DEP1 both fly straight out east at 0.05 nm/s (180 knots),
@@ -391,7 +391,7 @@ func TestSameRunwaySameCourseHold(t *testing.T) {
 }
 
 func TestSameRunwayDivergingCoursesExempt(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, _, _ := departureQueueSim(now)
 
 	prev := stageDeparture(s, "PRV1", "ODI", now)
@@ -410,7 +410,7 @@ func TestSameRunwayDivergingCoursesExempt(t *testing.T) {
 }
 
 func TestSameRunwayWakeAlwaysApplies(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, _, _ := departureQueueSim(now)
 
 	// A heavy leader, with both aircraft fast enough that the 3 nm delay is
@@ -443,7 +443,7 @@ func TestSameRunwayWakeAlwaysApplies(t *testing.T) {
 }
 
 func TestSameRunwayLaunchIntervalGuards(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, _, _ := departureQueueSim(now)
 
 	prev := stageDeparture(s, "PRV1", "ODI", now)
@@ -479,7 +479,7 @@ func TestSameRunwayLaunchIntervalGuards(t *testing.T) {
 }
 
 func TestSameRunwaySlowLeaderExtrapolates(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, _ := departureQueueSim(now)
 
 	// A slow leader at 0.02 nm/s ends its 120 second path 2.4 nm out, only
@@ -516,7 +516,7 @@ func TestSameRunwaySlowLeaderExtrapolates(t *testing.T) {
 }
 
 func TestSameRunwayFastFollowerHolds(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, _, _ := departureQueueSim(now)
 
 	// The leader flies at 0.03 nm/s and the follower at 0.06 nm/s, both
@@ -564,7 +564,7 @@ func makeTestTurningLaunchPath(speed, radius float32, straight, n int) []math.Po
 // Two aircraft flying the same turning departure at the same speed get
 // closer together in the turn, but the follower isn't gaining.
 func TestSameRunwayTurnIsNotOvertaking(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, _, _ := departureQueueSim(now)
 
 	prev := stageDeparture(s, "PRV1", "ODI", now)
@@ -591,7 +591,7 @@ func TestSameRunwayTurnIsNotOvertaking(t *testing.T) {
 // With departure_runways_as_one, the two may start their takeoff rolls in
 // different places; that isn't overtaking either.
 func TestSameCourseDifferentRunwayStarts(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, _, _ := departureQueueSim(now)
 
 	// PRV1 starts 1 nm farther along than DEP1, so it is 3 nm from DEP1's
@@ -616,7 +616,7 @@ func TestSameCourseDifferentRunwayStarts(t *testing.T) {
 // A leader that turns back after its initial climb doesn't lengthen the
 // wait for separation at liftoff.
 func TestSameRunwayLiftoffUsesInitialClimb(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, _, _ := departureQueueSim(now)
 
 	// 2.8 nm out when its initial climb ends, 2.333 nm from DEP1's liftoff
@@ -696,7 +696,7 @@ func stageDeparture(s *Sim, callsign av.ADSBCallsign, exit av.ExitID, queued Tim
 func TestDepartureSpacedByExit(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, rwy8 := departureQueueSim(now)
 
 	// Runway 8 launched a FOO 30 seconds ago and a BAR since, so its last
@@ -736,7 +736,7 @@ func TestDepartureSpacedByExit(t *testing.T) {
 func TestNextDepartureSpreadsGates(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, _ := departureQueueSim(now)
 
 	// A departure has just gone out over FOO, so the FOO holding short waits
@@ -761,7 +761,7 @@ func TestNextDepartureSpreadsGates(t *testing.T) {
 func TestNextDepartureHoldsForALongWait(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, _ := departureQueueSim(now)
 
 	s.LastExitLaunch["XTST"] = map[av.ExitID]Time{"FOO": now}
@@ -786,7 +786,7 @@ func TestNextDepartureHoldsForALongWait(t *testing.T) {
 func TestLaunchNextDeparture(t *testing.T) {
 	installIntersectingRunwayFixture(t)
 
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, _ := departureQueueSim(now)
 
 	s.LastExitLaunch["XTST"] = map[av.ExitID]Time{"FOO": now}
@@ -821,7 +821,7 @@ func TestLaunchNextDeparture(t *testing.T) {
 }
 
 func TestProcessGateDeparturesBoundsTheQueue(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, _ := departureQueueSim(now)
 
 	for i := range maxHoldingShort {

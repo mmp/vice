@@ -28,7 +28,7 @@ func holdDeparture(s *Sim, callsign av.ADSBCallsign, request Time) DepartureAirc
 }
 
 func TestProcessHeldDeparturesCullsDuringPrespawn(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, _ := departureQueueSim(now)
 
 	// HLD1 is ready to ask for its release; HLD2 won't be for another minute.
@@ -69,7 +69,7 @@ func TestProcessHeldDeparturesCullsDuringPrespawn(t *testing.T) {
 }
 
 func TestProcessHeldDeparturesAnnouncesReleaseRequests(t *testing.T) {
-	now := NewSimTime(time.Now())
+	now := testSimTime
 	s, rwy9, _ := departureQueueSim(now)
 	sub := s.eventStream.Subscribe()
 	defer sub.Unsubscribe()

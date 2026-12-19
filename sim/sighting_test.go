@@ -250,7 +250,7 @@ func TestFutureFieldCheckRetriesWhenFieldNotVisible(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 	sim := makeVisualTestSim(airportLoc, "13L")
-	sim.State.SimTime = NewSimTime(time.Now())
+	sim.State.SimTime = testSimTime
 
 	ac := makeVisualTestAircraft(math.Point2LL{0, 30.0 / 60}, 180) // 30nm — beyond effective range
 	sim.Aircraft = map[av.ADSBCallsign]*Aircraft{"AAL123": ac}
@@ -610,7 +610,7 @@ func TestFutureTrafficInSightFiresAtDeadline(t *testing.T) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 	sim := makeVisualTestSim(airportLoc, "13L")
-	sim.State.SimTime = NewSimTime(time.Now())
+	sim.State.SimTime = testSimTime
 	sim.PendingContacts = make(map[TCP][]PendingContact)
 
 	ac := makeVisualTestAircraft(math.Point2LL{0, 5.0 / 60}, 180)
@@ -737,7 +737,7 @@ func makeTrafficInSightSim(t *testing.T) (*Sim, *Aircraft) {
 	airportLoc := math.Point2LL{0, 0}
 	setupTestRunway(t, "KJFK", av.Runway{Id: "13L", Heading: 130, Threshold: airportLoc})
 	sim := makeVisualTestSim(airportLoc, "13L")
-	sim.State.SimTime = NewSimTime(time.Now())
+	sim.State.SimTime = testSimTime
 	sim.Rand.Seed(1)
 
 	ac := makeVisualTestAircraft(math.Point2LL{0, 5.0 / 60}, 180)
