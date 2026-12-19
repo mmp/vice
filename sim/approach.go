@@ -303,11 +303,52 @@ func (s *Sim) checkReportEstablished(ac *Aircraft) {
 	}
 }
 
+// InterceptApproach has the aircraft intercept the approach it expects. One
+// that was told to expect a runway (RWY) and no approach first expects the
+// approach that runwayInterceptApproach finds: "expect runway 28R ...
+// intercept the localizer".
 func (s *Sim) InterceptApproach(tcw TCW, callsign av.ADSBCallsign) (speech.CommandIntent, error) {
 	return s.dispatchControlledAircraftCommand(tcw, callsign,
 		func(tcw TCW, ac *Aircraft) speech.CommandIntent {
+			if rwy := ac.Nav.Approach.ExpectedRunway; ac.Nav.Approach.Assigned == nil && rwy != "" {
+				id := s.runwayInterceptApproach(ac, rwy)
+				if id == "" {
+					return speech.MakeUnableIntent("unable. We don't have an approach to runway " + string(rwy))
+				}
+				ap := s.State.Airports[ac.ArrivalAirport]
+				if intent := ac.ExpectApproach(id, ap, !s.towerOperating(ac.ArrivalAirport)); ac.Nav.Approach.Assigned == nil {
+					return intent
+				}
+			}
 			return ac.InterceptApproach()
 		})
+}
+
+// runwayInterceptApproach returns the approach that a pilot who expects
+// runway and no approach intercepts when told to intercept the localizer
+// or the approach: one flown on a localizer to the runway, an ILS before a
+// localizer and a localizer before an LDA, and otherwise the approach that
+// choosePilotsApproach finds. It returns "" if there is none.
+func (s *Sim) runwayInterceptApproach(ac *Aircraft, runway av.RunwayID) string {
+	ap := s.State.Airports[ac.ArrivalAirport]
+	if ap == nil {
+		return ""
+	}
+	preference := []av.ApproachType{av.ILSApproach, av.LocalizerApproach, av.LDAApproach}
+	best := ""
+	for _, id := range slices.Sorted(maps.Keys(ap.Approaches)) {
+		appr := ap.Approaches[id]
+		if appr.Runway != runway || !appr.Type.HasLocalizer() {
+			continue
+		}
+		if best == "" || slices.Index(preference, appr.Type) < slices.Index(preference, ap.Approaches[best].Type) {
+			best = id
+		}
+	}
+	if best != "" {
+		return best
+	}
+	return s.choosePilotsApproach(ac, runway, "")
 }
 
 // InterceptNamedApproach has the aircraft expect the approach, unless it
