@@ -162,6 +162,18 @@ func (nav *Nav) routeAltitudeTarget() (altitudeTarget, bool) {
 			alt := util.Select(ar.Range[1] != av.MaxAltitude, ar.Range[1], nav.FinalAltitude)
 			return altitudeTarget{altitude: alt, fix: wps[i].Fix}, true
 		}
+		// Every restriction is met, so they are all where the descent
+		// ends, as in the full scan below.
+		for i := range slices.Backward(wps) {
+			ar := nav.chartedAltitudeRestriction(&wps[i])
+			if ar == nil {
+				continue
+			}
+			if planned := nav.plannedAltitudeRestriction(ar); planned.Range != ar.Range {
+				alt := planned.Range[0]
+				return altitudeTarget{altitude: alt, fix: wps[i].Fix, level: alt == nav.FlightState.Altitude}, true
+			}
+		}
 		return altitudeTarget{}, false
 	}
 
@@ -169,10 +181,13 @@ func (nav *Nav) routeAltitudeTarget() (altitudeTarget, bool) {
 
 	// Find the *last* waypoint that has an altitude restriction that
 	// applies to the aircraft. Along the way, note the nearest met
-	// restriction that requires exactly the current altitude.
+	// restriction that requires exactly the current altitude. The
+	// restrictions this scan passes come after every one that the aircraft
+	// does not meet, so they are where its descent ends.
 	lastWp, levelWp := -1, -1
+	var last *av.AltitudeRestriction
 	for i := range slices.Backward(wps) {
-		r := getRestriction(i)
+		r := nav.plannedAltitudeRestriction(getRestriction(i))
 		if r == nil {
 			continue
 		}
@@ -182,7 +197,7 @@ func (nav *Nav) routeAltitudeTarget() (altitudeTarget, bool) {
 		// we should also already be meeting any restrictions that are
 		// before it, but this seems less risky.
 		if r.TargetAltitude(nav.FlightState.Altitude) != nav.FlightState.Altitude {
-			lastWp = i
+			lastWp, last = i, r
 			break
 		}
 		if _, ok := r.ExactValue(); ok {
@@ -200,7 +215,6 @@ func (nav *Nav) routeAltitudeTarget() (altitudeTarget, bool) {
 		return altitudeTarget{}, false
 	}
 
-	last := getRestriction(lastWp)
 	descending := nav.FlightState.Altitude > last.TargetAltitude(nav.FlightState.Altitude)
 
 	// The reverse walk plans a descent with some of the aircraft's descent
@@ -291,6 +305,25 @@ func (nav *Nav) routeAltitudeTarget() (altitudeTarget, bool) {
 
 	level := altRange[0] == altRange[1] && altRange[0] == nav.FlightState.Altitude
 	return altitudeTarget{altitude: alt, fix: fix, level: level}, true
+}
+
+// plannedAltitudeRestriction returns the restriction that the aircraft
+// plans for at a fix with restriction ar where its descent ends: one after
+// every restriction that it does not meet. A descend via with an except
+// altitude clears the aircraft down to that altitude, so it plans to cross
+// an "at or above" fix there at the restriction's altitude or at the except
+// altitude, whichever is higher. Otherwise it would hold its altitude to
+// the last such fix and only then descend.
+func (nav *Nav) plannedAltitudeRestriction(ar *av.AltitudeRestriction) *av.AltitudeRestriction {
+	c := nav.Altitude.Cleared
+	if ar == nil || c == nil || !c.IsFloor || ar.Range[0] == 0 || ar.Range[1] != av.MaxAltitude {
+		return ar
+	}
+	alt := max(ar.Range[0], c.Altitude)
+	if alt > nav.FlightState.Altitude {
+		return ar
+	}
+	return &av.AltitudeRestriction{NavigationRestriction: av.NavigationRestriction{Range: [2]float32{alt, alt}}}
 }
 
 // routeAltitudeRestriction returns the altitude restriction the aircraft

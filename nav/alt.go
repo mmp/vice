@@ -750,7 +750,7 @@ func (nav *Nav) routeTargetAltitude(target altitudeTarget, rate float32) (float3
 		held := min(max(ar.TargetAltitude(nav.FlightState.Altitude), target.altitude), nav.FlightState.Altitude)
 		return nav.limitAltitude(held), MaximumRate, false
 	}
-	if c != nil && c.Altitude < nav.FlightState.Altitude {
+	if controllerDescent {
 		return c.Altitude, MaximumRate, false
 	}
 	return nav.FlightState.Altitude, 0, false

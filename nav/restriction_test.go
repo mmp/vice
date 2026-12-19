@@ -233,7 +233,10 @@ func TestDescendViaSTARAtPassedFix(t *testing.T) {
 // maintain" stops the descent at the exception altitude, above the STAR's
 // lower restrictions, until a plain "descend via STAR" lifts it, that an
 // exception below the last restriction continues the descent past it, and
-// that an aircraft already below the exception climbs back to it.
+// that an aircraft already below the exception climbs back to it. The
+// exception never starts a descent before the path to the restrictions
+// calls for it: the aircraft plans to cross the last "at or above" fix at
+// its altitude, or at the exception if that is higher.
 func TestDescendViaSTARExceptMaintain(t *testing.T) {
 	newFlight := func(t *testing.T) *FlightTest {
 		return NewArrivalFlight(t, ArrivalConfig{
@@ -301,6 +304,64 @@ func TestDescendViaSTARExceptMaintain(t *testing.T) {
 		}
 		f.AtFix("DETGY", func(f *FlightTest) { f.AssertAltitudeNear(8000, 50) })
 		f.AtFix("HAUPT", func(f *FlightTest) { f.AssertAltitudeNear(8000, 50) })
+		f.Run()
+	})
+
+	t.Run("HoldsUntilTopOfDescent", func(t *testing.T) {
+		f := NewArrivalFlight(t, ArrivalConfig{
+			Waypoints:        "ACK/star SAJUL/a10000/star DETGY/a7000/star HAUPT/a6000/star",
+			DepartureAirport: "KMCO",
+			ArrivalAirport:   "KJFK",
+			AircraftType:     "A320",
+			InitialAltitude:  14000,
+			InitialSpeed:     280,
+			AssignedAltitude: 14000,
+		})
+		f.DescendViaSTARExcept(12000)
+		f.BeforeFix("SAJUL", func(f *FlightTest) {
+			if d, ok := f.nav.routeDistanceToFix("SAJUL"); ok && d > 30 {
+				f.AssertAltitudeNear(14000, 10)
+			}
+		})
+		f.AtFix("SAJUL", func(f *FlightTest) { f.AssertAltitudeNear(12000, 100) })
+		f.Run()
+	})
+
+	// The route is the T75 arrival into KSTL that spawns with "except
+	// maintain one four thousand".
+	for _, prespawn := range []bool{false, true} {
+		t.Run(util.Select(prespawn, "PrespawnPlansToAtOrAboveFix", "PlansToAtOrAboveFix"), func(t *testing.T) {
+			f := NewArrivalFlight(t, ArrivalConfig{
+				Waypoints:        "VISQA/star CGI/star DLITE/a31000-/star FATSS/star BOOSH/a14000+/star QBALL/star",
+				DepartureAirport: "KMCO",
+				ArrivalAirport:   "KSTL",
+				AircraftType:     "A320",
+				InitialAltitude:  31000,
+				InitialSpeed:     280,
+				AssignedAltitude: 31000,
+			})
+			f.nav.Prespawn = prespawn
+			f.DescendViaSTARExcept(14000)
+			f.AtFix("CGI", func(f *FlightTest) { f.AssertAltitudeAbove(20000) })
+			f.AtFix("BOOSH", func(f *FlightTest) { f.AssertAltitudeNear(14000, 100) })
+			f.AtFix("QBALL", func(f *FlightTest) { f.AssertAltitudeNear(14000, 50) })
+			f.Run()
+		})
+	}
+
+	t.Run("HoldsAtAtOrAboveFix", func(t *testing.T) {
+		f := NewArrivalFlight(t, ArrivalConfig{
+			Waypoints:        "ACK/star SAJUL/a11000+/star DETGY/star HAUPT/star",
+			DepartureAirport: "KMCO",
+			ArrivalAirport:   "KJFK",
+			AircraftType:     "A320",
+			InitialAltitude:  11000,
+			InitialSpeed:     280,
+			AssignedAltitude: 11000,
+		})
+		f.DescendViaSTARExcept(6000)
+		f.BeforeFix("SAJUL", func(f *FlightTest) { f.AssertAltitudeNear(11000, 10) })
+		f.AtFix("KJFK", func(f *FlightTest) { f.AssertAltitudeNear(6000, 100) })
 		f.Run()
 	})
 
