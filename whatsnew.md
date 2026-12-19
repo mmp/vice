@@ -1,14 +1,15 @@
 - Scenario updates: I90 (Ethan Hawes), S56 (Elliott B)
 - Added support for IFR to uncontrolled airports (release requests, void times, etc.)
-- Bug fix: skip flights with malformed callsigns with historical traffic
-- Added the `RWY` command to assign an arrival's runway (which may set a STAR transition)
 - Added a warning when the microphone is not picking up speech
-- Added "unable" (`UN`) for VFR flight following requests
-- Fixed bugs with flights between airports within the TRACON
+- Control instructions
+  - Added the `RWY` command to assign an arrival's runway (which may set a STAR transition)
+  - Added "unable" (`UN`) for VFR flight following requests
 - Flight model
+  - VFR traffic rates now vary based on time of day, weather, day of week, etc.
+  - Fixed bugs with flights between airports within the TRACON
   - Fixed bugs with "direct (fix), descend/climb via..."
   - Fixed bug where the wrong route could be chosen with STARs that serve multiple airports
-  - VFR traffic rates now vary based on time of day, weather, day of week, etc.
+  - Fixed bugs with "except maintain" given with "descend via STAR"
   - Fixed departures flying a full circle for small turns
   - Fixed aircraft passing fixes early in crosswinds
 - STARS
@@ -25,4 +26,5 @@
 - Facility engineering
   - Added "expect_runway" for arrivals
   - ATPA scratchpads starting with "+" now match scratchpad 2
+  - Removed an invalid error about missing STAR routes with historical traffic
   - backshop: added a VFR tab that plays back peak traffic
