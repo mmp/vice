@@ -86,32 +86,36 @@ func TestClearanceHoldShort(t *testing.T) {
 
 // TestClearanceWithoutExpect checks that an aircraft told to expect no
 // approach takes a clearance for one that its route leads onto, and only
-// that.
+// that. Cleared for "the approach" after RWY, it takes one to that runway.
 func TestClearanceWithoutExpect(t *testing.T) {
 	tests := []struct {
 		name     string
 		command  string
 		heading  bool
 		accepted bool
+		runway   av.RunwayID // the runway the aircraft was told to expect
 	}{
-		{"route leads onto the approach", "CI22L", false, true},
-		{"straight in", "CSII22L", false, true},
-		{"at a fix of the approach", "AROSLY/CI22L", false, true},
-		{"at a fix off the approach", "AWAVEY/CI22L", false, false},
-		{"on a heading", "CI22L", true, false},
-		{"no approach named", "C", false, true},
-		{"no approach named, on a heading", "C", true, false},
-		{"runway named", "CRWY22L", false, true},
-		{"runway with no approach the route leads onto", "CRWY4R", false, false},
-		{"at a fix with no approach named", "AROSLY/C", false, true},
-		{"at a fix with the runway named", "AROSLY/CRWY22L", false, true},
-		{"at a fix off the approach with no approach named", "AWAVEY/C", false, false},
+		{"route leads onto the approach", "CI22L", false, true, ""},
+		{"straight in", "CSII22L", false, true, ""},
+		{"at a fix of the approach", "AROSLY/CI22L", false, true, ""},
+		{"at a fix off the approach", "AWAVEY/CI22L", false, false, ""},
+		{"on a heading", "CI22L", true, false, ""},
+		{"no approach named", "C", false, true, ""},
+		{"no approach named, on a heading", "C", true, false, ""},
+		{"runway named", "CRWY22L", false, true, ""},
+		{"runway with no approach the route leads onto", "CRWY4R", false, false, ""},
+		{"at a fix with no approach named", "AROSLY/C", false, true, ""},
+		{"at a fix with the runway named", "AROSLY/CRWY22L", false, true, ""},
+		{"at a fix off the approach with no approach named", "AWAVEY/C", false, false, ""},
+		{"no approach named, its runway expected", "C", false, true, "22L"},
+		{"no approach named, another runway expected", "C", false, false, "4R"},
+		{"runway named over the expected one", "CRWY22L", false, true, "4R"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			s, callsign := newCommandTestSim(t)
 			ac := s.Aircraft[callsign]
-			ac.Nav.Approach = nav.Approach{}
+			ac.Nav.Approach = nav.Approach{ExpectedRunway: tt.runway}
 			if tt.heading {
 				hdg := math.MagneticHeading(270)
 				ac.Nav.Heading = nav.Heading{Assigned: &hdg}

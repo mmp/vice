@@ -50,8 +50,8 @@ type Approach struct {
 	GoAroundRunway av.RunwayID
 
 	// ExpectedRunway is the runway the aircraft was told to expect (RWY).
-	// Told to intercept the approach when it expects none, the pilot picks
-	// one to that runway. Expecting an approach clears it.
+	// Told to intercept or cleared for "the approach" when it expects none,
+	// the pilot picks one to that runway. Expecting an approach clears it.
 	ExpectedRunway av.RunwayID
 
 	// Instructions that take effect at a fix.

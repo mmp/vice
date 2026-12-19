@@ -125,7 +125,8 @@ func (s *Sim) ClearedApproach(tcw TCW, callsign av.ADSBCallsign, approach string
 // name its runway (RWY and the runway), leaves the approach to the pilot
 // (7110.65 4-8-1a). The pilot flies the approach they expect if it is to
 // that runway, and otherwise refuses. A pilot who expects none takes the
-// one that choosePilotsApproach finds. An expected visual approach is
+// one that choosePilotsApproach finds, to the runway they were told to
+// expect (RWY) if the clearance names none. An expected visual approach is
 // named, so that what it requires of the pilot applies.
 func (s *Sim) resolveClearedApproach(ac *Aircraft, approach, fix string) (string, speech.CommandIntent) {
 	id, _, _ := strings.Cut(approach, "/LAHSO")
@@ -148,6 +149,9 @@ func (s *Sim) resolveClearedApproach(ac *Aircraft, approach, fix string) (string
 			return ac.Nav.Approach.AssignedId + lahso, nil
 		}
 		return lahso, nil
+	}
+	if !runwayNamed {
+		runway = ac.Nav.Approach.ExpectedRunway
 	}
 	return s.choosePilotsApproach(ac, runway, fix) + lahso, nil
 }

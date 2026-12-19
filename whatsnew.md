@@ -3,7 +3,7 @@
 - Added a warning when the microphone is not picking up speech
 - Control instructions
   - Added the `RWY` command to assign an arrival's runway (which may set a STAR transition)
-  - "Intercept the localizer" (`I`) after `RWY` intercepts the runway's localizer
+  - After `RWY`, "intercept the localizer" (`I`) and "cleared approach" (`C`) take an approach to that runway
   - Added "unable" (`UN`) for VFR flight following requests
 - Flight model
   - VFR traffic rates now vary based on time of day, weather, day of week, etc.
