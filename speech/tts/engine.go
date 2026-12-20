@@ -5,7 +5,6 @@
 package tts
 
 import (
-	"errors"
 	"fmt"
 	"runtime"
 	"slices"
@@ -150,9 +149,9 @@ func (t *localTTS) load() {
 	modelDir := util.GetResourcePath(modelPath)
 
 	// Load model weights once for sharing between instances
-	shared := NewSharedWeights(modelDir+"/model.onnx", modelDir+"/voices.bin")
-	if shared == nil {
-		t.loadErr = errors.New("failed to load TTS model weights")
+	shared, err := NewSharedWeights(modelDir+"/model.onnx", modelDir+"/voices.bin")
+	if err != nil {
+		t.loadErr = err
 		t.lg.Errorf("TTS unavailable: %v", t.loadErr)
 		return
 	}
@@ -172,17 +171,18 @@ func (t *localTTS) load() {
 		}
 	}
 
-	readback := NewOfflineTts(makeConfig(false), shared)
-	contact := NewOfflineTts(makeConfig(true), shared)
-	if readback == nil || contact == nil {
-		t.loadErr = errors.New("failed to create TTS engine(s)")
+	readback, err := NewOfflineTts(makeConfig(false), shared)
+	if err != nil {
+		t.loadErr = err
 		t.lg.Errorf("TTS unavailable: %v", t.loadErr)
-		if readback != nil {
-			readback.Delete()
-		}
-		if contact != nil {
-			contact.Delete()
-		}
+		shared.Delete()
+		return
+	}
+	contact, err := NewOfflineTts(makeConfig(true), shared)
+	if err != nil {
+		t.loadErr = err
+		t.lg.Errorf("TTS unavailable: %v", t.loadErr)
+		readback.Delete()
 		shared.Delete()
 		return
 	}
@@ -238,9 +238,9 @@ func (t *localTTS) synthesize(mu *sync.Mutex, ttsEngine *OfflineTts, kind, text,
 	kokoroSpeed := min(speed, maxKokoroSpeed)
 
 	genStart := time.Now()
-	audio := ttsEngine.Generate(text, voiceID, kokoroSpeed)
-	if audio == nil || len(audio.Samples) == 0 {
-		return nil, fmt.Errorf("TTS generation failed for text: %q", text)
+	audio, err := ttsEngine.Generate(text, voiceID, kokoroSpeed)
+	if err != nil {
+		return nil, err
 	}
 	generate := time.Since(genStart)
 

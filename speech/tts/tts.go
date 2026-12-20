@@ -28,6 +28,7 @@ static const char *ortVersion(void) {
 import "C"
 
 import (
+	"errors"
 	"fmt"
 	"unsafe"
 )
@@ -51,7 +52,7 @@ type SharedWeights struct {
 }
 
 // NewSharedWeights loads model.onnx and voices.bin into memory for sharing.
-func NewSharedWeights(modelPath, voicesPath string) *SharedWeights {
+func NewSharedWeights(modelPath, voicesPath string) (*SharedWeights, error) {
 	cModel := C.CString(modelPath)
 	defer C.free(unsafe.Pointer(cModel))
 	cVoices := C.CString(voicesPath)
@@ -59,9 +60,9 @@ func NewSharedWeights(modelPath, voicesPath string) *SharedWeights {
 
 	p := C.SherpaOnnxCreateTtsSharedWeights(cModel, cVoices)
 	if p == nil {
-		return nil
+		return nil, errors.New("failed to load TTS model weights")
 	}
-	return &SharedWeights{p: p}
+	return &SharedWeights{p: p}, nil
 }
 
 // Delete frees the shared weights.
@@ -99,7 +100,7 @@ type Config struct {
 
 // NewOfflineTts creates a TTS instance. If shared is non-nil, model weights
 // are shared with other instances using the same SharedWeights.
-func NewOfflineTts(config Config, shared *SharedWeights) *OfflineTts {
+func NewOfflineTts(config Config, shared *SharedWeights) (*OfflineTts, error) {
 	c := C.struct_SherpaOnnxOfflineTtsConfig{}
 
 	cModel := C.CString(config.ModelPath)
@@ -139,25 +140,25 @@ func NewOfflineTts(config Config, shared *SharedWeights) *OfflineTts {
 	}
 
 	if impl == nil {
-		return nil
+		return nil, errors.New("failed to create TTS engine")
 	}
-	return &OfflineTts{tts: impl}
+	return &OfflineTts{tts: impl}, nil
 }
 
 // Generate synthesizes speech from text.
-func (t *OfflineTts) Generate(text string, voiceID int, speed float32) *GeneratedAudio {
+func (t *OfflineTts) Generate(text string, voiceID int, speed float32) (*GeneratedAudio, error) {
 	cText := C.CString(text)
 	defer C.free(unsafe.Pointer(cText))
 
 	audio := C.SherpaOnnxOfflineTtsGenerate(t.tts, cText, C.int(voiceID), C.float(speed))
 	if audio == nil {
-		return nil
+		return nil, fmt.Errorf("TTS generation failed for text: %q", text)
 	}
 	defer C.SherpaOnnxDestroyOfflineTtsGeneratedAudio(audio)
 
 	n := int(audio.n)
 	if n == 0 {
-		return nil
+		return nil, fmt.Errorf("TTS generated no audio for text: %q", text)
 	}
 
 	samples := make([]float32, n)
@@ -169,7 +170,7 @@ func (t *OfflineTts) Generate(text string, voiceID int, speed float32) *Generate
 	return &GeneratedAudio{
 		Samples:    samples,
 		SampleRate: int(audio.sample_rate),
-	}
+	}, nil
 }
 
 // Delete frees the TTS instance.
