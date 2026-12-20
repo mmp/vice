@@ -1147,7 +1147,7 @@ func TestInterceptNamedApproach(t *testing.T) {
 func TestInterceptApproachAfterExpectRunway(t *testing.T) {
 	s, callsign := newCommandTestSim(t)
 	ac := s.Aircraft[callsign]
-	ac.Nav.Approach.Assigned = nil
+	ac.Nav.Approach = nav.Approach{} // expects no approach yet
 	ac.ArrivalAirport = "KJFK"
 	// Another approach to the runway; the one with a localizer is flown.
 	s.State.Airports["KJFK"].Approaches["R22L"] = &av.Approach{Type: av.RNAVApproach, Runway: "22L",
