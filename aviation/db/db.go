@@ -429,30 +429,12 @@ func (d StaticDatabase) IsATCT(id string) bool {
 	return ok
 }
 
-var (
-	initDBOnce   sync.Once
-	initDBDoneCh = make(chan struct{})
-)
+var initDBOnce sync.Once
 
-// InitDB ensures the aviation database is initialized and blocks until
-// it is ready. Safe to call multiple times; only the first call does
-// work. Prefer StartInitDB if you want to kick off loading without
-// waiting.
+// InitDB loads the aviation database and returns when it is ready. Only
+// the first call loads it, and the others wait for that load to finish.
 func InitDB() {
-	StartInitDB()
-	<-initDBDoneCh
-}
-
-// StartInitDB kicks off aviation database loading on a background
-// goroutine without blocking. Subsequent callers of InitDB() will wait
-// until that load completes.
-func StartInitDB() {
-	initDBOnce.Do(func() {
-		go func() {
-			doInitDB()
-			close(initDBDoneCh)
-		}()
-	})
+	initDBOnce.Do(doInitDB)
 }
 
 func ReloadDB() {

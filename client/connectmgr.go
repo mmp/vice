@@ -21,7 +21,6 @@ import (
 )
 
 type ConnectionManager struct {
-	localServerChan         chan *Server
 	lastRemoteServerAttempt time.Time
 	remoteSimServerChan     chan *serverConnection
 
@@ -200,7 +199,7 @@ func uploadNavTraces(uploads <-chan navTraceUpload, lg *log.Logger) {
 
 func (cm *ConnectionManager) LoadLocalSim(s *sim.Sim, initials string, lg *log.Logger) (*ControlClient, error) {
 	if cm.LocalServer == nil {
-		cm.LocalServer = <-cm.localServerChan
+		return nil, errors.New("no local server to run the sim")
 	}
 
 	var result server.NewSimResult
@@ -280,11 +279,7 @@ func (cm *ConnectionManager) ConnectionStartTime() time.Time {
 }
 
 func (cm *ConnectionManager) ClientIsLocal() bool {
-	if cm.LocalServer == nil {
-		cm.LocalServer = <-cm.localServerChan
-	}
-
-	return cm.client != nil && cm.client.RPCClient() == cm.LocalServer.RPCClient
+	return cm.LocalServer != nil && cm.client != nil && cm.client.RPCClient() == cm.LocalServer.RPCClient
 }
 
 func (cm *ConnectionManager) Disconnect() {
@@ -347,10 +342,6 @@ func (cm *ConnectionManager) ConnectToSim(config server.JoinSimRequest, initials
 }
 
 func (cm *ConnectionManager) Update(p audio.Engine, lg *log.Logger) {
-	if cm.LocalServer == nil {
-		cm.LocalServer = <-cm.localServerChan
-	}
-
 	select {
 	case remoteServerConn := <-cm.remoteSimServerChan:
 		if err := remoteServerConn.Err; err != nil {
