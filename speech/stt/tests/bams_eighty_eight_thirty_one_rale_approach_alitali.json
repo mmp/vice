@@ -105,7 +105,7 @@
           "Warms": "WARMS"
         }
       },
-      "AssignedApproach": "ILS Runway 23R",
+      "AssignedApproach": "I3R",
       "DepartureAirport": "CYYZ",
       "STAR": "ALDAN4",
       "Route": [
@@ -301,7 +301,7 @@
           "Warms": "WARMS"
         }
       },
-      "AssignedApproach": "ILS Runway 23R",
+      "AssignedApproach": "I3R",
       "DepartureAirport": "EGKK",
       "STAR": "TAQLE3",
       "Route": [
@@ -512,7 +512,7 @@
           "Warms": "WARMS"
         }
       },
-      "AssignedApproach": "ILS Runway 23L",
+      "AssignedApproach": "I3L",
       "DepartureAirport": "KRSW",
       "STAR": "BLOGS3",
       "Route": [
@@ -822,7 +822,7 @@
           "Warms": "WARMS"
         }
       },
-      "AssignedApproach": "ILS Runway 23R",
+      "AssignedApproach": "I3R",
       "DepartureAirport": "KCLT",
       "STAR": "DMSTR2",
       "Route": [
@@ -1095,7 +1095,7 @@
           "Warms": "WARMS"
         }
       },
-      "AssignedApproach": "ILS Runway 23R",
+      "AssignedApproach": "I3R",
       "DepartureAirport": "KATL",
       "STAR": "DMSTR2",
       "Route": [
@@ -1209,7 +1209,7 @@
           "Warms": "WARMS"
         }
       },
-      "AssignedApproach": "ILS Runway 23R",
+      "AssignedApproach": "I3R",
       "DepartureAirport": "KBOS",
       "STAR": "TAQLE3",
       "Route": [

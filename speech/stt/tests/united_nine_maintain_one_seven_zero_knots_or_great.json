@@ -98,7 +98,7 @@
           "knight": "KNIGT"
         }
       },
-      "AssignedApproach": "ILS Runway 5R",
+      "AssignedApproach": "I5R",
       "DepartureAirport": "KMCO",
       "STAR": "GIIBS4",
       "Route": [
@@ -275,7 +275,7 @@
           "knight": "KNIGT"
         }
       },
-      "AssignedApproach": "ILS Runway 5L",
+      "AssignedApproach": "I5L",
       "DepartureAirport": "KAUS",
       "STAR": "SMUKE3",
       "Route": [
@@ -455,7 +455,7 @@
           "knight": "KNIGT"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 5L",
+      "AssignedApproach": "_VIS5L",
       "DepartureAirport": "KORD",
       "STAR": "JAKKS2",
       "Route": [

@@ -234,7 +234,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 27",
+      "AssignedApproach": "_VIS27",
       "DepartureAirport": "KPAE",
       "STAR": "COMIX2",
       "Route": [
@@ -331,7 +331,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 27",
+      "AssignedApproach": "RZ7",
       "DepartureAirport": "RJAA",
       "STAR": "COMIX2",
       "Route": [
@@ -508,7 +508,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KLAS",
       "STAR": "LUCKI1",
       "Route": [
@@ -645,7 +645,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KMDW",
       "STAR": "LUCKI1",
       "Route": [

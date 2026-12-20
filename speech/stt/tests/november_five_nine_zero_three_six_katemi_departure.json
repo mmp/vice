@@ -203,7 +203,7 @@
           "Woody": "WOODY"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KSLC",
       "Route": [
         "RUSTY",
@@ -324,7 +324,7 @@
           "Woody": "WOODY"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KTPA",
       "Route": [
         "KAAC"
@@ -409,7 +409,7 @@
           "Woody": "WOODY"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KAUS",
       "Route": [
         "KAAC"
@@ -495,7 +495,7 @@
           "Woody": "WOODY"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KTPA",
       "Route": [
         "KAAC"
@@ -618,7 +618,7 @@
           "Woody": "WOODY"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KBOI",
       "Route": [
         "KAAC"

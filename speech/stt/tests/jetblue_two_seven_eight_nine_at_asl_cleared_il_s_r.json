@@ -112,7 +112,7 @@
           "Warms": "WARMS"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 23R",
+      "AssignedApproach": "_VIS23R",
       "DepartureAirport": "KMIA",
       "STAR": "BLOGS3",
       "Route": [
@@ -706,7 +706,7 @@
           "Warms": "WARMS"
         }
       },
-      "AssignedApproach": "ILS Runway 23R",
+      "AssignedApproach": "I3R",
       "DepartureAirport": "KJFK",
       "STAR": "TAQLE3",
       "Route": [

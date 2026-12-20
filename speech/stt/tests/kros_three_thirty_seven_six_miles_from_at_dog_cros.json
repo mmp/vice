@@ -39,7 +39,7 @@
           "Seth": "SETHE"
         }
       },
-      "AssignedApproach": "RNAV Runway 29",
+      "AssignedApproach": "R29",
       "DepartureAirport": "KJFK",
       "Route": [
         "MADDG",
@@ -136,7 +136,7 @@
           "Seth": "SETHE"
         }
       },
-      "AssignedApproach": "RNAV Runway 29",
+      "AssignedApproach": "R29",
       "DepartureAirport": "KLEW",
       "Route": [
         "KBDR"

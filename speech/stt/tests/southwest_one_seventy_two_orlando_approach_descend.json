@@ -192,7 +192,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 35R",
+      "AssignedApproach": "_VIS35R",
       "DepartureAirport": "KLGA",
       "STAR": "ALYNA4",
       "Route": [
@@ -412,7 +412,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 35R",
+      "AssignedApproach": "_VIS35R",
       "DepartureAirport": "KJFK",
       "STAR": "ALYNA4",
       "Route": [

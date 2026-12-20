@@ -41,7 +41,7 @@
           "Woody": "WOODY"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 28R",
+      "AssignedApproach": "_VIS28R",
       "DepartureAirport": "KBOS",
       "Route": [
         "KAAC"
@@ -138,7 +138,7 @@
           "Woody": "WOODY"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KBOS",
       "Route": [
         "KAAC"

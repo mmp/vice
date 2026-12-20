@@ -148,7 +148,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 24R",
+      "AssignedApproach": "I4R",
       "STAR": "HLYWD1",
       "Route": [
         "DECOR",
@@ -306,7 +306,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "ANJLL4",
       "Route": [
         "CAANN",
@@ -460,7 +460,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "HLYWD1",
       "Route": [
         "GAATE",
@@ -616,7 +616,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 24R",
+      "AssignedApproach": "I4R",
       "STAR": "IRNMN2",
       "Route": [
         "KLAX"
@@ -903,7 +903,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "ANJLL4",
       "Route": [
         "HUNDA",
@@ -1056,7 +1056,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "HLYWD1",
       "Route": [
         "NEILE",
@@ -1282,7 +1282,7 @@
           "SEAL BEACH": "SLI"
         }
       },
-      "AssignedApproach": "Localizer Runway 25",
+      "AssignedApproach": "L25",
       "STAR": "IRNMN2",
       "Route": [
         "BAYST",
@@ -1351,7 +1351,7 @@
           "SEAL BEACH": "SLI"
         }
       },
-      "AssignedApproach": "Localizer Runway 25",
+      "AssignedApproach": "L25",
       "STAR": "IRNMN2",
       "Route": [
         "BAYST",

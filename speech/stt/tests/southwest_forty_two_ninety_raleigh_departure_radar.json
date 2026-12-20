@@ -96,7 +96,7 @@
           "peck it": "PECIT"
         }
       },
-      "AssignedApproach": "ILS Runway 5L",
+      "AssignedApproach": "I5L",
       "DepartureAirport": "KCLT",
       "STAR": "DMSTR2",
       "Route": [
@@ -205,7 +205,7 @@
           "peck it": "PECIT"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 5R",
+      "AssignedApproach": "Z5R",
       "DepartureAirport": "KJFK",
       "STAR": "TAQLE3",
       "Route": [
@@ -313,7 +313,7 @@
           "peck it": "PECIT"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 5L",
+      "AssignedApproach": "Z5L",
       "DepartureAirport": "CYYZ",
       "STAR": "ALDAN4",
       "Route": [

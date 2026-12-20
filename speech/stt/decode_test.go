@@ -55,7 +55,7 @@ func TestMisheardPhraseology(t *testing.T) {
 	cruise := Aircraft{Altitude: 30000, State: "overflight"}
 	arrival := Aircraft{Altitude: 6000, State: "arrival", CandidateApproaches: approaches}
 	expecting := arrival
-	expecting.AssignedApproach = "RNAV Runway 22"
+	expecting.AssignedApproach = "R22"
 	for _, tt := range []struct {
 		name     string
 		ac       Aircraft
@@ -164,16 +164,16 @@ func TestPlausibility(t *testing.T) {
 		{"speed until, corrected", Aircraft{State: "arrival", AircraftType: "B738"},
 			"speed one eight zero knots until eight miles correction seven miles", "S180/U7"},
 		// A side after the runway number is the runway's.
-		{"side that is not the expected approach's", Aircraft{State: "arrival", AssignedApproach: "ILS Runway 22R",
+		{"side that is not the expected approach's", Aircraft{State: "arrival", AssignedApproach: "I2R",
 			CandidateApproaches: map[string]string{"ILS Runway 22L": "I2L", "ILS Runway 22R": "I2R"}},
 			"cleared ils runway two two left", "CI2L"},
-		{"runway number with one digit misheard", Aircraft{State: "arrival", AssignedApproach: "ILS Runway 31R",
+		{"runway number with one digit misheard", Aircraft{State: "arrival", AssignedApproach: "I1R",
 			CandidateApproaches: map[string]string{"ILS Runway 31L": "I1L", "ILS Runway 31R": "I1R"}},
 			"cleared ils runway two one left approach", "CI1L"},
 		{"runway before the kind", Aircraft{State: "arrival",
 			CandidateApproaches: map[string]string{"ILS Runway 4R": "I4R", "RNAV Z Runway 4R": "Z4R"}},
 			"expect runway four right rnav zulu approach", "EZ4R"},
-		{"abbreviation written in capitals", Aircraft{State: "arrival", AssignedApproach: "ILS Runway 10R",
+		{"abbreviation written in capitals", Aircraft{State: "arrival", AssignedApproach: "I0R",
 			CandidateApproaches: map[string]string{"ILS Runway 10L": "I0L", "ILS Runway 10R": "I0R"}},
 			"cleared the ALS one zero right approach", "CI0R"},
 	} {

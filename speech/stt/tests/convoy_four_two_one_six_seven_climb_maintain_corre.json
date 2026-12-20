@@ -74,7 +74,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "BRUSR1",
       "Route": [
         "JURAZ",
@@ -293,7 +293,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "BRUSR1",
       "Route": [
         "KPHX"

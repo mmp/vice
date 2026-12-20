@@ -122,7 +122,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "FROGZ5",
       "Route": [
         "JAMAS",
@@ -267,7 +267,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "VIICE2",
       "Route": [
         "VIICE",
@@ -415,7 +415,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 12",
+      "AssignedApproach": "I12",
       "STAR": "BNFSH3",
       "Route": [
         "ENRGY",

@@ -58,7 +58,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "MIP4",
       "Route": [
         "PROUD",
@@ -122,7 +122,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "MIP4",
       "Route": [
         "DREMS",
@@ -189,7 +189,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "MIP4",
       "Route": [
         "HARLM",
@@ -259,7 +259,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "PROUD2",
       "Route": [
         "TYKES",
@@ -328,7 +328,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "VADDR1",
       "Route": [
         "HAARP",

@@ -49,6 +49,13 @@
 // names that the pronunciation files (resources/say*.json) give now, so
 // that a change to those files shows in the decodes.
 //
+// A context also says which approach an aircraft expects. A report from
+// vice 0.15.5 or earlier gives the approach's full name, and a later one
+// gives its ID. sttreview gives the mirror's reports the ID when it loads
+// them, so the reports that it keeps have IDs. The ID comes from the
+// aircraft's nav trace if one has its moment, and otherwise from the
+// context's own approaches (see convertApproachNames).
+//
 // With -score, sttreview instead reports, for vice's transcripts and each
 // model's, how often the current decoder's output is the label's: the
 // accuracy of the whole pipeline from audio to command. -score, -misses and
@@ -233,6 +240,7 @@ func serveReview(mirror string) error {
 	if err != nil {
 		return err
 	}
+	convertApproachNames(fresh)
 	fmt.Printf("The nav traces give the position and route of aircraft in %d of %d transmissions of the mirror\n",
 		traced, len(fresh))
 

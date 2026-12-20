@@ -55,7 +55,7 @@
           "Turks": "TERKS"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 23",
+      "AssignedApproach": "_VIS23",
       "STAR": "OUTLA1",
       "Route": [
         "JHALL",
@@ -122,7 +122,7 @@
           "Turks": "TERKS"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 23",
+      "AssignedApproach": "_VIS23",
       "STAR": "KOHLS1",
       "Route": [
         "DRONE",

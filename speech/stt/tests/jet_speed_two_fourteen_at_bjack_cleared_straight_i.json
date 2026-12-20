@@ -50,7 +50,7 @@
           "Salt": "SALLT"
         }
       },
-      "AssignedApproach": "RNAV Runway 2",
+      "AssignedApproach": "R2",
       "DepartureAirport": "KILG",
       "STAR": "SARDI1",
       "Route": [
@@ -146,7 +146,7 @@
         "visual runway three three": "33",
         "visual three three": "33"
       },
-      "AssignedApproach": "Visual Approach Runway 33",
+      "AssignedApproach": "_VIS33",
       "DepartureAirport": "CYTZ",
       "STAR": "NELIE4",
       "Route": [
@@ -205,7 +205,7 @@
           "Jatev": "JATEV"
         }
       },
-      "AssignedApproach": "RNAV Runway 33L",
+      "AssignedApproach": "R3L",
       "DepartureAirport": "KLSE",
       "STAR": "NELIE4",
       "Route": [

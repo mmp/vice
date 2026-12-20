@@ -31,9 +31,10 @@ type Aircraft struct {
 	CandidateVisualApproaches map[string]string            `json:",omitempty"` // spoken name -> runway ID for active plain visual approaches
 	ApproachFixes             map[string]map[string]string `json:",omitempty"` // approach ID -> (spoken name -> fix ID), with the STAR's transition to its runway
 	ReportingPoints           map[string]string            `json:",omitempty"` // spoken name -> identifier, for the expected charted visual's reporting points ahead
-	AssignedApproach          string                       `json:",omitempty"`
+	AssignedApproach          string                       `json:",omitempty"` // ID of the approach the aircraft expects: an approach ID as in CandidateApproaches, or "_VIS" and the runway for a plain visual approach
 	ExpectedDirectFix         string                       `json:",omitempty"` // Fix the controller said to "expect direct" (if any)
 	DepartureAirport          string                       `json:",omitempty"` // Airport the aircraft departed, unless it is also the destination; never a direct target
+	ArrivalAirport            string                       `json:",omitempty"` // Airport the aircraft flies to
 	SID                       string                       `json:",omitempty"`
 	STAR                      string                       `json:",omitempty"`
 	Route                     []string                     `json:",omitempty"` // Ordered route waypoint fix names (full route, no truncation)
@@ -43,7 +44,8 @@ type Aircraft struct {
 	HeadingLeg                bool                         `json:",omitempty"` // Flying a heading leg of a procedure, like a SID's after the climb off the runway
 	Altitude                  int                          `json:",omitempty"` // Current altitude in feet
 	Heading                   int                          `json:",omitempty"` // Current magnetic heading in degrees (0 if unknown)
-	Speed                     int                          `json:",omitempty"` // Current groundspeed in knots (0 if unknown)
+	IAS                       int                          `json:",omitempty"` // Current indicated airspeed in knots (0 if unknown)
+	Speed                     int                          `json:",omitempty"` // Ground speed in knots, in a context from before it had the indicated airspeed
 	AssignedAltitude          int                          `json:",omitempty"` // Controller-assigned altitude in feet (0 if none)
 	AssignedHeading           int                          `json:",omitempty"` // Controller-assigned heading in degrees (0 if none)
 	AssignedSpeed             av.Airspeed                  `json:",omitzero"`  // Controller-assigned speed in knots or Mach (zero if none)
@@ -55,6 +57,12 @@ type Aircraft struct {
 	TrackedByUser             bool                         `json:",omitempty"` // The user's TCW has the track, so it has not been handed off
 	AddressingForm            sim.CallsignAddressingForm   `json:",omitempty"` // How this aircraft was addressed (based on which key matched)
 	LAHSORunways              []string                     `json:",omitempty"` // Runways that intersect the approach runway (for LAHSO matching)
+	WaitingForGoAhead         bool                         `json:",omitempty"` // A VFR pilot made an abbreviated request and waits for "go ahead"
+	RequestedApproach         string                       `json:",omitempty"` // ID of the approach the pilot asks for, in the form of AssignedApproach
+	FieldInSight              bool                         `json:",omitempty"` // The pilot reported the airport in sight
+	ReportingPointInSight     string                       `json:",omitempty"` // Identifier of the expected charted visual's reporting point that the pilot reported in sight
+	RequestedVisualApproach   bool                         `json:",omitempty"` // The pilot asked for the visual approach with the airport in sight
+	TrafficInSight            []string                     `json:",omitempty"` // Callsigns of the traffic the pilot reported in sight, oldest first
 }
 
 // Waypoint is a fix of an aircraft's route or of its assigned approach.
@@ -144,7 +152,7 @@ func (t *Transcriber) BuildAircraftContext(
 			LastAddressed:       lastAddressedCallsign == string(ac.ADSBCallsign),
 			Altitude:            int(ac.Altitude),
 			Heading:             int(ac.Heading),
-			Speed:               int(ac.Groundspeed),
+			IAS:                 int(ac.IAS),
 			AssignedHeading:     ac.AssignedHeading,
 			AssignedSpeed:       ac.AssignedSpeed,
 			ControllerFrequency: string(ac.ControllerFrequency),
@@ -154,10 +162,20 @@ func (t *Transcriber) BuildAircraftContext(
 			Position:            ac.Position,
 			HeadingLeg:          ac.OnHeadingLeg,
 			DepartedHere:        ac.DepartedHere,
+			ArrivalAirport:      string(ac.ArrivalAirport),
+
+			WaitingForGoAhead:       ac.WaitingForGoAhead,
+			RequestedApproach:       ac.ApproachRequest,
+			FieldInSight:            ac.FieldInSight,
+			ReportingPointInSight:   ac.ReportingPointInSight,
+			RequestedVisualApproach: ac.RequestedVisualApproach,
 			// Only a flight that took off in the sim has a SID, and it
 			// keeps it while it climbs, even once it expects an approach.
 			SID:  ac.SID,
 			STAR: ac.STAR,
+		}
+		for _, traffic := range ac.TrafficInSight {
+			sttAc.TrafficInSight = append(sttAc.TrafficInSight, string(traffic))
 		}
 		for _, fix := range ac.RouteFixes {
 			if p, ok := state.Locate(fix); ok {
@@ -195,7 +213,7 @@ func (t *Transcriber) BuildAircraftContext(
 
 		// Arrivals, and flights to an airport of the scenario, can be given
 		// its approaches.
-		_, landsHere := state.Airports[ac.ArrivalAirport]
+		ap, landsHere := state.Airports[ac.ArrivalAirport]
 		if ac.ArrivalAirport != "" && (ac.Phase == nav.PhaseArrival || landsHere) {
 			sttAc.CandidateApproaches = make(map[string]string)
 			sttAc.CandidateVisualApproaches = make(map[string]string)
@@ -222,22 +240,15 @@ func (t *Transcriber) BuildAircraftContext(
 					sttAc.ApproachFixes[code] = approachFixes
 				}
 			}
-			// The approach the aircraft expects is one it can be given even
-			// if its runway isn't in use, as one a pilot asks for may not be.
-			if ac.Approach != "" {
-				sttAc.AssignedApproach = ac.Approach
-				if ap, ok := state.Airports[ac.ArrivalAirport]; ok {
-					for code, appr := range ap.Approaches {
-						if appr.FullName == ac.Approach {
-							sttAc.ApproachWaypoints = ApproachWaypoints(appr)
-							addApproach(code, appr)
-							break
-						}
-					}
+			sttAc.AssignedApproach = ac.ApproachId
+			if landsHere {
+				// The approach the aircraft expects is one it can be given even
+				// if its runway isn't in use, as one a pilot asks for may not be.
+				if appr, ok := ap.Approaches[ac.ApproachId]; ok {
+					sttAc.ApproachWaypoints = ApproachWaypoints(appr)
+					addApproach(ac.ApproachId, appr)
 				}
-			}
-			// Add active approaches for the arrival airport
-			if ap, ok := state.Airports[ac.ArrivalAirport]; ok {
+				// Add active approaches for the arrival airport
 				for _, rwy := range state.ActiveArrivalRunways(ac.ArrivalAirport) {
 					for _, phrase := range visualApproachTelephonyVariants(string(rwy)) {
 						sttAc.CandidateVisualApproaches[phrase] = string(rwy)

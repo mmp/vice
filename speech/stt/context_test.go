@@ -6,6 +6,7 @@ package stt
 
 import (
 	"maps"
+	"slices"
 	"strings"
 	"testing"
 
@@ -145,7 +146,7 @@ func TestBuildAircraftContextExpectedApproachOffActiveRunways(t *testing.T) {
 	state.ArrivalRunways = []sim.ArrivalRunway{{Airport: "KHWV", Runway: "24"}}
 	state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{
 		"N123AB": {ADSBCallsign: "N123AB", ControllerFrequency: "TEST", Phase: nav.PhaseArrival,
-			AircraftType: "C172", ArrivalAirport: "KHWV", Approach: "ILS Runway 6"},
+			AircraftType: "C172", ArrivalAirport: "KHWV", ApproachId: "I6"},
 	}
 
 	tr := NewTranscriber(nil)
@@ -153,5 +154,59 @@ func TestBuildAircraftContextExpectedApproachOffActiveRunways(t *testing.T) {
 	if got, err := tr.DecodeTranscript(ctx, "November one two three alpha bravo cleared ILS runway six approach", ""); err != nil ||
 		got != "N123AB CI6" {
 		t.Errorf("clearance: %q, %v; want N123AB CI6", got, err)
+	}
+}
+
+// The visual approach to a runway is not the scenario's approach with the
+// same full name.
+func TestBuildAircraftContextExpectedVisualApproach(t *testing.T) {
+	state := &sim.UserState{}
+	state.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{"TEST": {PrimaryTCP: "TEST"}}
+	state.Airports = map[av.ICAOAirportCode]*av.Airport{"KHWV": {Approaches: map[string]*av.Approach{
+		"V6": {Type: av.VisualApproach, Runway: "6", FullName: "Visual Approach Runway 6"},
+	}}}
+	state.ArrivalRunways = []sim.ArrivalRunway{{Airport: "KHWV", Runway: "24"}}
+	state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{
+		"AAL123": {ADSBCallsign: "AAL123", ControllerFrequency: "TEST", Phase: nav.PhaseArrival,
+			AircraftType: "B738", ArrivalAirport: "KHWV", ApproachId: "_VIS6"},
+	}
+
+	ctx := NewTranscriber(nil).BuildAircraftContext(state, "TEST")
+	if len(ctx) != 1 {
+		t.Fatalf("%d aircraft in the context, want 1", len(ctx))
+	}
+	for _, ac := range ctx {
+		if ac.AssignedApproach != "_VIS6" || len(ac.CandidateApproaches) != 0 || len(ac.ApproachWaypoints) != 0 {
+			t.Errorf("expects %q with candidates %v and approach waypoints %v; want _VIS6 and neither",
+				ac.AssignedApproach, ac.CandidateApproaches, ac.ApproachWaypoints)
+		}
+		if ac.ArrivalAirport != "KHWV" {
+			t.Errorf("arrival airport %q, want KHWV", ac.ArrivalAirport)
+		}
+	}
+}
+
+// The context has what the pilot asked for and reported, and the indicated
+// airspeed.
+func TestBuildAircraftContextPilotReports(t *testing.T) {
+	state := &sim.UserState{}
+	state.CurrentConsolidation = map[sim.TCW]*sim.TCPConsolidation{"TEST": {PrimaryTCP: "TEST"}}
+	state.OnFrequency = map[av.ADSBCallsign]*sim.OnFrequencyAircraft{
+		"AAL123": {ADSBCallsign: "AAL123", ControllerFrequency: "TEST", Phase: nav.PhaseArrival,
+			AircraftType: "B738", ArrivalAirport: "KHWV", IAS: 210.6, WaitingForGoAhead: true,
+			ApproachRequest: "R28L", FieldInSight: true, ReportingPointInSight: "BRIDGE",
+			RequestedVisualApproach: true, TrafficInSight: []av.ADSBCallsign{"UAL5", "DAL7"}},
+	}
+
+	ctx := NewTranscriber(nil).BuildAircraftContext(state, "TEST")
+	if len(ctx) != 1 {
+		t.Fatalf("%d aircraft in the context, want 1", len(ctx))
+	}
+	for _, ac := range ctx {
+		if ac.IAS != 210 || !ac.WaitingForGoAhead || ac.RequestedApproach != "R28L" || !ac.FieldInSight ||
+			ac.ReportingPointInSight != "BRIDGE" || !ac.RequestedVisualApproach ||
+			!slices.Equal(ac.TrafficInSight, []string{"UAL5", "DAL7"}) {
+			t.Errorf("the context lacks what the pilot reported: %+v", ac)
+		}
 	}
 }

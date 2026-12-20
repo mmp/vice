@@ -69,7 +69,7 @@
           "Reduke": "RDUKE"
         }
       },
-      "AssignedApproach": "ILS Runway 33L",
+      "AssignedApproach": "I3L",
       "DepartureAirport": "KLGA",
       "STAR": "ROBUC3",
       "Route": [
@@ -186,7 +186,7 @@
           "Reduke": "RDUKE"
         }
       },
-      "AssignedApproach": "ILS Runway 33L",
+      "AssignedApproach": "I3L",
       "DepartureAirport": "KEWB",
       "Route": [
         "COHAS",
@@ -307,7 +307,7 @@
           "Reduke": "RDUKE"
         }
       },
-      "AssignedApproach": "ILS Runway 33L",
+      "AssignedApproach": "I3L",
       "DepartureAirport": "EGLL",
       "STAR": "OOSHN5",
       "Route": [
@@ -442,7 +442,7 @@
           "Reduke": "RDUKE"
         }
       },
-      "AssignedApproach": "ILS Runway 33L",
+      "AssignedApproach": "I3L",
       "DepartureAirport": "KORD",
       "STAR": "JFUND2",
       "Route": [

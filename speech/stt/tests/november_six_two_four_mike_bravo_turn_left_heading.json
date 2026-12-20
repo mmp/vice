@@ -194,7 +194,7 @@
           "Zervo": "ZERVO"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "STAR": "BLFRG3",
       "Route": [
         "DSIDE",
@@ -329,7 +329,7 @@
           "Zervo": "ZERVO"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "STAR": "DADES2",
       "Route": [
         "KOKOH",
@@ -438,7 +438,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "RUNNE",
@@ -495,7 +495,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "RUNNE",
@@ -551,7 +551,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "DADES2",
       "Route": [
         "KPIE"
@@ -648,7 +648,7 @@
           "Zervo": "ZERVO"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "STAR": "MAATY6",
       "Route": [
         "KTPA"
@@ -704,7 +704,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "RUNNE",
@@ -804,7 +804,7 @@
           "Zervo": "ZERVO"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "STAR": "MAATY6",
       "Route": [
         "KTPA"
@@ -857,7 +857,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "DADES2",
       "Route": [
         "KPIE"
@@ -955,7 +955,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "RUNNE",

@@ -349,7 +349,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KFAT",
       "STAR": "COMIX2",
       "Route": [
@@ -513,7 +513,7 @@
           "Woxel": "WOXEL"
         }
       },
-      "AssignedApproach": "RNAV Runway 24R",
+      "AssignedApproach": "R4R",
       "Route": [
         "CINUS",
         "FOSEB",
@@ -634,7 +634,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KBZN",
       "STAR": "LUCKI1",
       "Route": [
@@ -761,7 +761,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KLAX",
       "Route": [
         "MZB",
@@ -958,7 +958,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KELP",
       "STAR": "LUCKI1",
       "Route": [
@@ -1035,7 +1035,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KPDX",
       "STAR": "COMIX2",
       "Route": [
@@ -1381,7 +1381,7 @@
           "bagel": "BAKEL"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KCNO",
       "Route": [
         "BAKEL",
@@ -1495,7 +1495,7 @@
           "bagel": "BAKEL"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KCNO",
       "Route": [
         "BAKEL",
@@ -1712,7 +1712,7 @@
           "Tomty": "TOMTY"
         }
       },
-      "AssignedApproach": "RNAV Runway 17",
+      "AssignedApproach": "R17",
       "DepartureAirport": "KDVT",
       "Route": [
         "JLI",
@@ -1832,7 +1832,7 @@
           "bagel": "BAKEL"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KCNO",
       "Route": [
         "BAKEL",
@@ -1950,7 +1950,7 @@
           "Tomty": "TOMTY"
         }
       },
-      "AssignedApproach": "RNAV Runway 17",
+      "AssignedApproach": "R17",
       "DepartureAirport": "KDVT",
       "Route": [
         "JLI",
@@ -2076,7 +2076,7 @@
           "Tomty": "TOMTY"
         }
       },
-      "AssignedApproach": "RNAV Runway 17",
+      "AssignedApproach": "R17",
       "DepartureAirport": "KDVT",
       "Route": [
         "JLI",

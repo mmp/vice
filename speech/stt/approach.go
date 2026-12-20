@@ -125,18 +125,20 @@ func (d *decoding) approaches() []approach {
 	return d.approachList
 }
 
-// assignedApproach returns the approach the aircraft was told to expect.
+// assignedApproach returns the approach the aircraft was told to expect,
+// if approaches has it. It does not have a plain visual approach, which
+// readVisualRunway reads.
 func (d *decoding) assignedApproach() (approach, bool) {
 	for _, a := range d.approaches() {
-		if strings.EqualFold(a.fullName, d.aircraft.AssignedApproach) {
+		if a.id == d.aircraft.AssignedApproach {
 			return a, true
 		}
 	}
 	return approach{}, false
 }
 
-// assignedApproachID returns the identifier of the approach the aircraft
-// was told to expect, or "".
+// assignedApproachID returns the identifier of the approach that
+// assignedApproach returns, or "".
 func (d *decoding) assignedApproachID() string {
 	a, _ := d.assignedApproach()
 	return a.id

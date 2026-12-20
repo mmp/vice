@@ -133,7 +133,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "VIICE2",
       "Route": [
         "SUITZ",
@@ -284,7 +284,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "Localizer Runway 26R",
+      "AssignedApproach": "L6R",
       "STAR": "CSTAL3",
       "Route": [
         "RHODZ",
@@ -457,7 +457,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "FROGZ5",
       "Route": [
         "KMIA"
@@ -607,7 +607,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "Localizer Runway 26R",
+      "AssignedApproach": "L6R",
       "STAR": "CSTAL3",
       "Route": [
         "BONHD",
@@ -756,7 +756,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "Localizer Runway 26R",
+      "AssignedApproach": "L6R",
       "STAR": "CSTAL3",
       "Route": [
         "TERRI",
@@ -914,7 +914,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "Localizer Runway 26R",
+      "AssignedApproach": "L6R",
       "STAR": "CSTAL3",
       "Route": [
         "CSTAL",
@@ -1068,7 +1068,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "SNDBR3",
       "Route": [
         "SHANN",
@@ -1218,7 +1218,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "FROGZ5",
       "Route": [
         "SHANN",
@@ -1436,7 +1436,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "FROGZ5",
       "Route": [
         "FROGZ",
@@ -1618,7 +1618,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "Localizer Runway 26R",
+      "AssignedApproach": "L6R",
       "STAR": "CSTAL3",
       "Route": [
         "HINKU",
@@ -1914,7 +1914,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "Localizer Runway 26R",
+      "AssignedApproach": "L6R",
       "STAR": "CSTAL3",
       "Route": [
         "RHODZ",
@@ -2065,7 +2065,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "Localizer Runway 26R",
+      "AssignedApproach": "L6R",
       "STAR": "CSTAL3",
       "Route": [
         "RHODZ",
@@ -2216,7 +2216,7 @@
           "Tubbs": "TUBBZ"
         }
       },
-      "AssignedApproach": "Localizer Runway 26R",
+      "AssignedApproach": "L6R",
       "STAR": "CSTAL3",
       "Route": [
         "RHODZ",

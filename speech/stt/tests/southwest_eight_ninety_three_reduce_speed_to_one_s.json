@@ -53,7 +53,7 @@
           "Slava": "SLVAA"
         }
       },
-      "AssignedApproach": "ILS Runway 27L",
+      "AssignedApproach": "I7L",
       "DepartureAirport": "KIND",
       "STAR": "HOBTT3",
       "Route": [
@@ -174,7 +174,7 @@
           "Slava": "SLVAA"
         }
       },
-      "AssignedApproach": "ILS Runway 27L",
+      "AssignedApproach": "I7L",
       "DepartureAirport": "KORF",
       "STAR": "HOBTT3",
       "Route": [
@@ -300,7 +300,7 @@
           "Slava": "SLVAA"
         }
       },
-      "AssignedApproach": "ILS Runway 27L",
+      "AssignedApproach": "I7L",
       "DepartureAirport": "KSBN",
       "STAR": "HOBTT3",
       "Route": [
@@ -422,7 +422,7 @@
           "Slava": "SLVAA"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 27L",
+      "AssignedApproach": "_VIS27L",
       "DepartureAirport": "KBNA",
       "STAR": "HOBTT3",
       "Route": [

@@ -178,7 +178,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "HYDRR1",
       "Route": [
         "AGGLA",
@@ -331,7 +331,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "HYDRR1",
       "Route": [
         "AGGLA",
@@ -483,7 +483,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "PINNG1",
       "Route": [
         "PUKRE",
@@ -637,7 +637,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "PINNG1",
       "Route": [
         "BRDEY",

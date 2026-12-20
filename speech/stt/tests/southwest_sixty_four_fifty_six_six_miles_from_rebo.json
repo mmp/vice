@@ -71,7 +71,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "PHNL",
       "STAR": "COMIX2",
       "Route": [
@@ -334,7 +334,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KDFW",
       "STAR": "LUCKI1",
       "Route": [
@@ -534,7 +534,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KLAX",
       "Route": [
         "MZB",
@@ -650,7 +650,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KBZN",
       "STAR": "LUCKI1",
       "Route": [
@@ -1047,7 +1047,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KSFO",
       "STAR": "COMIX2",
       "Route": [

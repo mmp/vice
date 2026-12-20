@@ -470,7 +470,7 @@ func TestInquiriesAndInformation(t *testing.T) {
 			STAR:                "CAMRN4",
 			Fixes:               map[string]string{"camrn": "CAMRN", "Sky Harbor": "KPHX", "Phoenix": "KPHX"},
 			CandidateApproaches: map[string]string{"ILS Runway 22 Left": "I2L"},
-			AssignedApproach:    "ILS Runway 22 Left",
+			AssignedApproach:    "I2L",
 		},
 		"Delta 123": {
 			Callsign: "DAL123",

@@ -73,7 +73,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "PINNG1",
       "Route": [
         "FINAP",
@@ -189,7 +189,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "HYDRR1",
       "Route": [
         "KPHX"
@@ -318,7 +318,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "PINNG1",
       "Route": [
         "KPHX"

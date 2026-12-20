@@ -94,7 +94,7 @@
           "Zervo": "ZERVO"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "STAR": "BLFRG3",
       "Route": [
         "DSIDE",
@@ -178,7 +178,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "BANGZ2",
       "Route": [
         "KIDLE",
@@ -227,7 +227,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "MURDO",
@@ -317,7 +317,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "BREKR",
@@ -372,7 +372,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "BREKR",
@@ -504,7 +504,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "BREKR",
@@ -555,7 +555,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "MURDO",
@@ -633,7 +633,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "MURDO",

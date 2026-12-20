@@ -143,7 +143,7 @@
           "Waxin": "WAXIN"
         }
       },
-      "AssignedApproach": "ILS Runway 1R",
+      "AssignedApproach": "I1R",
       "DepartureAirport": "KROC",
       "Route": [
         "YACKK",
@@ -467,7 +467,7 @@
           "Waxin": "WAXIN"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "DepartureAirport": "KCLE",
       "STAR": "GIBBZ6",
       "Route": [
@@ -736,7 +736,7 @@
           "Waxin": "WAXIN"
         }
       },
-      "AssignedApproach": "ILS Runway 1C",
+      "AssignedApproach": "I1C",
       "DepartureAirport": "KIAH",
       "STAR": "CAVLR7",
       "Route": [

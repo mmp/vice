@@ -58,7 +58,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "27R",
       "DepartureAirport": "KFLL",
       "STAR": "JIIMS4",
       "Route": [
@@ -131,7 +131,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 35",
+      "AssignedApproach": "_VIS35",
       "DepartureAirport": "KDFW",
       "STAR": "PAATS4",
       "Route": [
@@ -201,7 +201,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "27R",
       "DepartureAirport": "KCMH",
       "STAR": "BOJID4",
       "Route": [
@@ -273,7 +273,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "27R",
       "DepartureAirport": "KDTW",
       "STAR": "BOJID4",
       "Route": [
@@ -344,7 +344,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "27R",
       "DepartureAirport": "KPIT",
       "STAR": "BOJID4",
       "Route": [
@@ -544,7 +544,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 35",
+      "AssignedApproach": "_VIS35",
       "DepartureAirport": "KMHT",
       "STAR": "JIIMS4",
       "Route": [
@@ -695,7 +695,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "27R",
       "DepartureAirport": "KSDF",
       "STAR": "BOJID4",
       "Route": [

@@ -318,7 +318,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KFAT",
       "STAR": "COMIX2",
       "Route": [
@@ -546,7 +546,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KLAX",
       "Route": [
         "MZB",
@@ -716,7 +716,7 @@
           "bagel": "BAKEL"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KCNO",
       "Route": [
         "MIBBY",
@@ -824,7 +824,7 @@
           "bagel": "BAKEL"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KCNO",
       "Route": [
         "MIBBY",
@@ -1117,7 +1117,7 @@
           "Tomty": "TOMTY"
         }
       },
-      "AssignedApproach": "RNAV Runway 17",
+      "AssignedApproach": "R17",
       "DepartureAirport": "KDVT",
       "Route": [
         "ASIXY",
@@ -1322,7 +1322,7 @@
           "bagel": "BAKEL"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KCNO",
       "Route": [
         "MIBBY",
@@ -1623,7 +1623,7 @@
           "Tomty": "TOMTY"
         }
       },
-      "AssignedApproach": "RNAV Runway 17",
+      "AssignedApproach": "R17",
       "DepartureAirport": "KDVT",
       "Route": [
         "ASIXY",
@@ -1819,7 +1819,7 @@
           "Tomty": "TOMTY"
         }
       },
-      "AssignedApproach": "RNAV Runway 17",
+      "AssignedApproach": "R17",
       "DepartureAirport": "KDVT",
       "Route": [
         "ASIXY",

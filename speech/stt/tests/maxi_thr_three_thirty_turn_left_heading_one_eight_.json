@@ -44,7 +44,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KJQF",
       "STAR": "SARDI1",
       "Route": [
@@ -96,7 +96,7 @@
           "Yernu": "YERNU"
         }
       },
-      "AssignedApproach": "RNAV Runway 20",
+      "AssignedApproach": "R20",
       "DepartureAirport": "KBWI",
       "STAR": "SARDI1",
       "Route": [
@@ -370,7 +370,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KRDU",
       "STAR": "SARDI1",
       "Route": [
@@ -540,7 +540,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KFXE",
       "STAR": "SARDI1",
       "Route": [
@@ -596,7 +596,7 @@
           "Wexno": "WEXNO"
         }
       },
-      "AssignedApproach": "RNAV Runway 18",
+      "AssignedApproach": "R18",
       "DepartureAirport": "KPHL",
       "STAR": "SARDI1",
       "Route": [
@@ -667,7 +667,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KGNV",
       "STAR": "SARDI1",
       "Route": [
@@ -808,7 +808,7 @@
           "Wexno": "WEXNO"
         }
       },
-      "AssignedApproach": "RNAV Runway 18",
+      "AssignedApproach": "R18",
       "DepartureAirport": "KPHL",
       "STAR": "SARDI1",
       "Route": [
@@ -855,7 +855,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KGNV",
       "STAR": "SARDI1",
       "Route": [
@@ -906,7 +906,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KFXE",
       "STAR": "SARDI1",
       "Route": [

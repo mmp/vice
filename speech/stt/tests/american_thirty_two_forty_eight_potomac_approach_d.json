@@ -57,7 +57,7 @@
           "Nadse": "NADSE"
         }
       },
-      "AssignedApproach": "ILS Runway 1",
+      "AssignedApproach": "ILS",
       "DepartureAirport": "KBDL",
       "STAR": "CLIPR3",
       "Route": [
@@ -160,7 +160,7 @@
           "Nadse": "NADSE"
         }
       },
-      "AssignedApproach": "ILS Runway 1",
+      "AssignedApproach": "ILS",
       "DepartureAirport": "KATL",
       "STAR": "CAPSS4",
       "Route": [

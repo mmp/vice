@@ -83,6 +83,41 @@ func loadReports(dir string, skip map[string]bool) ([]*report, error) {
 	return reports, err
 }
 
+// convertApproachNames gives each aircraft of the reports' contexts the ID
+// of the approach that it expects. vice 0.15.5 and earlier report the full
+// name of the approach instead. A context that has the ID keeps it, so the
+// reports of every build can pass through here, as can an aircraft that
+// fillTraceContexts gave the ID from its trace. sttreview keeps a report
+// only after this, so the reports that it saves have IDs.
+func convertApproachNames(reports []*report) {
+	for _, r := range reports {
+		for name, ac := range r.STTAircraft {
+			ac.AssignedApproach = approachID(ac.AssignedApproach, ac.CandidateApproaches)
+			r.STTAircraft[name] = ac
+		}
+	}
+}
+
+// approachID returns the ID of the approach with the given full name, for
+// an aircraft whose context lists the candidates by full name. The plain
+// visual approach to a runway is not a candidate. Its full name is "Visual
+// Approach Runway" and the runway, and its ID is "_VIS" and the runway. A
+// scenario can give one of its own approaches that name, and the decoder
+// that looked the name up took the name for that approach, so a candidate
+// comes first. Any other name stays as it is: the context does not say
+// which approach it is. An ID is no approach's full name, so it stays too.
+// Only a trace says which approach an aircraft really expects, so
+// fillTraceContexts runs before this.
+func approachID(name string, candidates map[string]string) string {
+	if id, ok := candidates[name]; ok {
+		return id
+	}
+	if rwy, ok := strings.CutPrefix(name, "Visual Approach Runway "); ok {
+		return "_VIS" + rwy
+	}
+	return name
+}
+
 // updateSpokenNames gives the aircraft contexts of the reports the spoken
 // names that the pronunciation files give now. A report holds the names of
 // its time, but the decoder is judged with the current ones.

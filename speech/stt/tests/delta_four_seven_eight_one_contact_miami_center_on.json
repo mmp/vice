@@ -97,7 +97,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "BLFRG3",
       "Route": [
         "JSTRM",
@@ -231,7 +231,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19R",
+      "AssignedApproach": "I9R",
       "STAR": "MAATY6",
       "Route": [
         "MAATY",
@@ -307,7 +307,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19R",
+      "AssignedApproach": "I9R",
       "STAR": "RAYZZ3",
       "Route": [
         "ENTAH",
@@ -380,7 +380,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "DADES2",
       "Route": [
         "LZARD",
@@ -432,7 +432,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "STAR": "RAYZZ3",
       "Route": [
         "PASOE",
@@ -479,7 +479,7 @@
           "Retme": "RETME"
         }
       },
-      "AssignedApproach": "RNAV Runway 28",
+      "AssignedApproach": "R28",
       "STAR": "MAATY6",
       "Route": [
         "KONDE",
@@ -533,7 +533,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "STAR": "RAYZZ3",
       "Route": [
         "PASOE",
@@ -585,7 +585,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "STAR": "RAYZZ3",
       "Route": [
         "PASOE",
@@ -631,7 +631,7 @@
           "Retme": "RETME"
         }
       },
-      "AssignedApproach": "RNAV Runway 28",
+      "AssignedApproach": "R28",
       "STAR": "MAATY6",
       "Route": [
         "KONDE",

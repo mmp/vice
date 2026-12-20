@@ -161,7 +161,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KCLT",
       "STAR": "LUCKI1",
       "Route": [
@@ -280,7 +280,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KPHX",
       "STAR": "LUCKI1",
       "Route": [
@@ -417,7 +417,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KSDL",
       "STAR": "LUCKI1",
       "Route": [
@@ -682,7 +682,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KSMF",
       "STAR": "COMIX2",
       "Route": [
@@ -779,7 +779,7 @@
           "bagel": "BAKEL"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KIPL",
       "Route": [
         "BAKEL",
@@ -893,7 +893,7 @@
           "bagel": "BAKEL"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KIPL",
       "Route": [
         "BAKEL",

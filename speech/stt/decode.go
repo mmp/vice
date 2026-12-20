@@ -710,7 +710,7 @@ func approachFixesNamed(cmds []string, ac *Aircraft) map[string]bool {
 					}
 				}
 			case id == "" || visual:
-				add(ac.CandidateApproaches[ac.AssignedApproach])
+				add(ac.AssignedApproach)
 			default:
 				add(id)
 			}

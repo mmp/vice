@@ -49,9 +49,13 @@ func TestFillTraceContexts(t *testing.T) {
 	}
 	tick := tr.Records[before].Tick
 	var replayed stt.Aircraft
+	var approachName string
 	err = replayTrace(tr, nil, func(n *nav.Nav, i int) {
 		if i == before {
 			replayed = navAircraft(n, tr.Header)
+			if ap := n.Approach.Assigned; ap != nil {
+				approachName = ap.FullName
+			}
 		}
 	})
 	if err != nil || replayed.Callsign == "" {
@@ -78,6 +82,10 @@ func TestFillTraceContexts(t *testing.T) {
 	rerouted := recorded
 	rerouted.Route = append([]string{"NOFIX"}, recorded.Route...)
 	other := makeReport("d/2", rerouted)
+	// A report from vice 0.15.5 or earlier names the approach in full.
+	byName := recorded
+	byName.AssignedApproach = approachName
+	named := makeReport("d/3", byName)
 
 	dir := t.TempDir()
 	b, err := os.ReadFile(path)
@@ -87,12 +95,12 @@ func TestFillTraceContexts(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, filepath.Base(path)), b, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	n, err := fillTraceContexts([]*report{same, other}, dir)
+	n, err := fillTraceContexts([]*report{same, other, named}, dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if n != 1 {
-		t.Errorf("%d reports changed, want 1", n)
+	if n != 2 {
+		t.Errorf("%d reports changed, want 2", n)
 	}
 
 	got := same.STTAircraft["the aircraft"]
@@ -108,6 +116,10 @@ func TestFillTraceContexts(t *testing.T) {
 	}
 	if ac := other.STTAircraft["the aircraft"]; !ac.Position.IsZero() || other.traceContext != "" {
 		t.Errorf("an aircraft with another route got the position %v", ac.Position)
+	}
+	if ac := named.STTAircraft["the aircraft"]; ac.Position != tick.Position || ac.AssignedApproach != replayed.AssignedApproach {
+		t.Errorf("an aircraft whose approach is named %q got the position %v and the approach %q, want %v and %q",
+			approachName, ac.Position, ac.AssignedApproach, tick.Position, replayed.AssignedApproach)
 	}
 
 	// Without the context, the report is as it was.

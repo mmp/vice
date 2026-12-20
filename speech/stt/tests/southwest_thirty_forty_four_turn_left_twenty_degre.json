@@ -75,7 +75,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "HYDRR1",
       "Route": [
         "LEMOE",
@@ -216,7 +216,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "BRUSR1",
       "Route": [
         "JURAZ",
@@ -361,7 +361,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "HYDRR1",
       "Route": [
         "KPHX"
@@ -499,7 +499,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "EAGUL6",
       "Route": [
         "BASSL",

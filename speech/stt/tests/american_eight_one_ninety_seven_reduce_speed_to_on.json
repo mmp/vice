@@ -43,7 +43,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "EGLL",
       "STAR": "OOSHN5",
       "Route": [
@@ -138,7 +138,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "KCLT",
       "STAR": "ROBUC3",
       "Route": [
@@ -232,7 +232,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "KJFK",
       "STAR": "JFUND2",
       "Route": [
@@ -324,7 +324,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "KBGR",
       "Route": [
         "KBOS"
@@ -411,7 +411,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "KDCA",
       "STAR": "ROBUC3",
       "Route": [
@@ -508,7 +508,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "KDTW",
       "STAR": "JFUND2",
       "Route": [
@@ -634,7 +634,7 @@
           "rikah": "RIKAH"
         }
       },
-      "AssignedApproach": "RNAV Runway 29",
+      "AssignedApproach": "R29",
       "DepartureAirport": "KSAT",
       "STAR": "ZELKA2",
       "Route": [
@@ -883,7 +883,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "KJFK",
       "STAR": "ROBUC3",
       "Route": [
@@ -946,7 +946,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "KDCA",
       "STAR": "ROBUC3",
       "Route": [
@@ -1051,7 +1051,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "KPIT",
       "STAR": "JFUND2",
       "Route": [
@@ -1212,7 +1212,7 @@
           "Ripit": "RIPIT"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "DepartureAirport": "KEWR",
       "STAR": "JFUND2",
       "Route": [

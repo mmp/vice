@@ -770,7 +770,7 @@ func TestBasicSpeedCommands(t *testing.T) {
 			name:       "until the final approach fix heard as a number",
 			transcript: "Alaska 500 maintain one seven zero knots until nine",
 			aircraft: map[string]Aircraft{
-				"Alaska 500": {Callsign: "ASA500", State: "cleared approach", AssignedApproach: "ILS Runway 9",
+				"Alaska 500": {Callsign: "ASA500", State: "cleared approach", AssignedApproach: "I9",
 					Fixes:             map[string]string{"neemoy": "NIMOY", "murmur": "MURMR"},
 					ApproachWaypoints: [][]Waypoint{{{Fix: "NIMOY", FAF: true}}}},
 			},
@@ -780,7 +780,7 @@ func TestBasicSpeedCommands(t *testing.T) {
 			name:       "until a final approach fix that sounds like a distance",
 			transcript: "Alaska 500 maintain one seven zero knots until six",
 			aircraft: map[string]Aircraft{
-				"Alaska 500": {Callsign: "ASA500", State: "cleared approach", AssignedApproach: "ILS Runway 9",
+				"Alaska 500": {Callsign: "ASA500", State: "cleared approach", AssignedApproach: "I9",
 					Fixes:             map[string]string{"sicks": "SIICX"},
 					ApproachWaypoints: [][]Waypoint{{{Fix: "SIICX", FAF: true}}}},
 			},
@@ -1075,7 +1075,7 @@ func TestCompoundCommands(t *testing.T) {
 			transcript: "Delta 123 cleared approach runway two two left one seven zero knots",
 			aircraft: map[string]Aircraft{
 				"Delta 123": {Callsign: "DAL123", Altitude: 6000, State: "arrival",
-					CandidateApproaches: map[string]string{"ILS Runway 22L": "I22L"}, AssignedApproach: "I22L"},
+					CandidateApproaches: map[string]string{"ILS Runway 22L": "I22L"}},
 			},
 			expected: "DAL123 CRWY22L S170",
 		},
@@ -1084,7 +1084,7 @@ func TestCompoundCommands(t *testing.T) {
 			transcript: "Delta 123 cleared approach runway two two one seven zero knots",
 			aircraft: map[string]Aircraft{
 				"Delta 123": {Callsign: "DAL123", Altitude: 6000, State: "arrival",
-					CandidateApproaches: map[string]string{"ILS Runway 22": "I22"}, AssignedApproach: "I22"},
+					CandidateApproaches: map[string]string{"ILS Runway 22": "I22"}},
 			},
 			expected: "DAL123 CRWY22 S170",
 		},
@@ -1121,7 +1121,7 @@ func TestCompoundCommands(t *testing.T) {
 					Callsign:         "AAL717",
 					Altitude:         7000,
 					State:            "arrival",
-					AssignedApproach: "ILS Runway 28C",
+					AssignedApproach: "I8C",
 					CandidateApproaches: map[string]string{
 						"ILS Runway 28C": "I8C",
 					},
@@ -1190,7 +1190,7 @@ func TestCompoundCommands(t *testing.T) {
 					Callsign:         "UAL456",
 					Altitude:         3500,
 					State:            "arrival",
-					AssignedApproach: "ILS Runway 28L",
+					AssignedApproach: "I28L",
 					CandidateApproaches: map[string]string{
 						"ILS Runway 28L": "I28L",
 					},
@@ -1206,7 +1206,7 @@ func TestCompoundCommands(t *testing.T) {
 					Callsign:         "AAL789",
 					Altitude:         4000,
 					State:            "arrival",
-					AssignedApproach: "ILS Runway 36",
+					AssignedApproach: "I36",
 					CandidateApproaches: map[string]string{
 						"ILS Runway 36": "I36",
 					},

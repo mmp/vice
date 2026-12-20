@@ -35,7 +35,7 @@
           "Jatev": "JATEV"
         }
       },
-      "AssignedApproach": "RNAV Runway 33L",
+      "AssignedApproach": "R3L",
       "DepartureAirport": "KBOS",
       "STAR": "NELIE4",
       "Route": [
@@ -228,7 +228,7 @@
           "Seth": "SETHE"
         }
       },
-      "AssignedApproach": "RNAV Runway 29",
+      "AssignedApproach": "R29",
       "DepartureAirport": "KHPN",
       "Route": [
         "MADDG",

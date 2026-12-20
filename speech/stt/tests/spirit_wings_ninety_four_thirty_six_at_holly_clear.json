@@ -86,7 +86,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "DepartureAirport": "TTPP",
       "STAR": "OLAHS3",
       "Route": [
@@ -235,7 +235,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "DepartureAirport": "MBPV",
       "STAR": "OLAHS3",
       "Route": [
@@ -364,7 +364,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "DepartureAirport": "KJFK",
       "STAR": "CUUDA3",
       "Route": [
@@ -487,7 +487,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10R",
+      "AssignedApproach": "I0R",
       "DepartureAirport": "MMUN",
       "STAR": "BHHIA3",
       "Route": [
@@ -636,7 +636,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "DepartureAirport": "KDCA",
       "STAR": "CUUDA3",
       "Route": [
@@ -779,7 +779,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "DepartureAirport": "MUHA",
       "STAR": "TEEKY4",
       "Route": [
@@ -903,7 +903,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "DepartureAirport": "KEWR",
       "STAR": "CUUDA3",
       "Route": [

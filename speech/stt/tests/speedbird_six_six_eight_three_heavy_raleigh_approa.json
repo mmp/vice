@@ -246,7 +246,7 @@
           "peck it": "PECIT"
         }
       },
-      "AssignedApproach": "ILS Runway 5L",
+      "AssignedApproach": "I5L",
       "DepartureAirport": "KIAH",
       "STAR": "DMSTR2",
       "Route": [
@@ -352,7 +352,7 @@
           "peck it": "PECIT"
         }
       },
-      "AssignedApproach": "ILS Runway 5R",
+      "AssignedApproach": "I5R",
       "DepartureAirport": "KRSW",
       "STAR": "BLOGS3",
       "Route": [

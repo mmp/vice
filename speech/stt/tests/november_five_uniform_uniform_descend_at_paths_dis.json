@@ -67,7 +67,7 @@
           "fly qt": "FLYQT"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 5",
+      "AssignedApproach": "_VIS5",
       "DepartureAirport": "KRVS",
       "STAR": "SHFTY6",
       "Route": [
@@ -266,7 +266,7 @@
           "fly qt": "FLYQT"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 5",
+      "AssignedApproach": "_VIS5",
       "DepartureAirport": "KBUF",
       "STAR": "SHFTY6",
       "Route": [
@@ -354,7 +354,7 @@
           "fly qt": "FLYQT"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 5",
+      "AssignedApproach": "_VIS5",
       "DepartureAirport": "KBHM",
       "STAR": "SHFTY6",
       "Route": [
@@ -457,7 +457,7 @@
           "fly qt": "FLYQT"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 5",
+      "AssignedApproach": "_VIS5",
       "DepartureAirport": "KBUF",
       "STAR": "SHFTY6",
       "Route": [

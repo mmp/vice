@@ -99,7 +99,7 @@
           "krug": "KRUGG"
         }
       },
-      "AssignedApproach": "ILS Runway 12L",
+      "AssignedApproach": "I12L",
       "DepartureAirport": "LFPG",
       "STAR": "MUSCL4",
       "Route": [
@@ -220,7 +220,7 @@
           "krug": "KRUGG"
         }
       },
-      "AssignedApproach": "ILS Runway 12R",
+      "AssignedApproach": "I12R",
       "DepartureAirport": "KMKE",
       "STAR": "KKILR4",
       "Route": [
@@ -339,7 +339,7 @@
           "krug": "KRUGG"
         }
       },
-      "AssignedApproach": "ILS Runway 12L",
+      "AssignedApproach": "I12L",
       "DepartureAirport": "CYYC",
       "STAR": "BAINY4",
       "Route": [
@@ -562,7 +562,7 @@
           "krug": "KRUGG"
         }
       },
-      "AssignedApproach": "ILS Runway 12R",
+      "AssignedApproach": "I12R",
       "DepartureAirport": "KPHL",
       "STAR": "KKILR4",
       "Route": [
@@ -677,7 +677,7 @@
           "krug": "KRUGG"
         }
       },
-      "AssignedApproach": "ILS Runway 12R",
+      "AssignedApproach": "I12R",
       "DepartureAirport": "KLAX",
       "STAR": "TORGY4",
       "Route": [
@@ -796,7 +796,7 @@
           "krug": "KRUGG"
         }
       },
-      "AssignedApproach": "ILS Runway 12R",
+      "AssignedApproach": "I12R",
       "DepartureAirport": "KFLL",
       "STAR": "BLUEM5",
       "Route": [
@@ -919,7 +919,7 @@
           "krug": "KRUGG"
         }
       },
-      "AssignedApproach": "ILS Runway 12L",
+      "AssignedApproach": "I12L",
       "DepartureAirport": "LIRF",
       "STAR": "MUSCL4",
       "Route": [

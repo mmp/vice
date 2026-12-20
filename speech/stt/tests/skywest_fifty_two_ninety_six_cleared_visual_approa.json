@@ -80,7 +80,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 28C",
+      "AssignedApproach": "I8C",
       "DepartureAirport": "EGLL",
       "STAR": "WYNDE3",
       "Route": [
@@ -170,7 +170,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 27C",
+      "AssignedApproach": "I7C",
       "DepartureAirport": "KMDT",
       "STAR": "WATSN4",
       "Route": [
@@ -330,7 +330,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 27R",
+      "AssignedApproach": "_VIS27R",
       "DepartureAirport": "KCID",
       "STAR": "FYTTE7",
       "Route": [
@@ -475,7 +475,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 28C",
+      "AssignedApproach": "I8C",
       "DepartureAirport": "KIAH",
       "STAR": "BENKY6",
       "Route": [
@@ -566,7 +566,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "I7R",
       "DepartureAirport": "KAZO",
       "STAR": "WYNDE3",
       "Route": [
@@ -659,7 +659,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "I7R",
       "DepartureAirport": "KMSN",
       "STAR": "FYTTE7",
       "Route": [
@@ -740,7 +740,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 28C",
+      "AssignedApproach": "I8C",
       "DepartureAirport": "KTUL",
       "STAR": "BENKY6",
       "Route": [
@@ -831,7 +831,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 28C",
+      "AssignedApproach": "I8C",
       "DepartureAirport": "KCOU",
       "STAR": "BENKY6",
       "Route": [
@@ -917,7 +917,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 28C",
+      "AssignedApproach": "I8C",
       "DepartureAirport": "MMUN",
       "STAR": "BENKY6",
       "Route": [
@@ -1050,7 +1050,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "I7R",
       "DepartureAirport": "KLAS",
       "STAR": "FYTTE7",
       "Route": [
@@ -1139,7 +1139,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "I7R",
       "DepartureAirport": "CYVR",
       "STAR": "FYTTE7",
       "Route": [
@@ -1223,7 +1223,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "I7R",
       "DepartureAirport": "KJAC",
       "STAR": "FYTTE7",
       "Route": [
@@ -1310,7 +1310,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 28C",
+      "AssignedApproach": "I8C",
       "DepartureAirport": "EGLL",
       "STAR": "WYNDE3",
       "Route": [
@@ -1400,7 +1400,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 27C",
+      "AssignedApproach": "I7C",
       "DepartureAirport": "KMCO",
       "STAR": "WATSN4",
       "Route": [

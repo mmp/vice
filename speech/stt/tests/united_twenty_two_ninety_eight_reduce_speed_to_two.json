@@ -338,7 +338,7 @@
         "dumbarton bridges": "DumbartonBridges",
         "san mateo bridge": "SanMateoBridge"
       },
-      "AssignedApproach": "Quiet Bridge Visual Runway 28R",
+      "AssignedApproach": "QBR",
       "DepartureAirport": "KMSP",
       "STAR": "DYAMD5",
       "Route": [
@@ -579,7 +579,7 @@
           "Ziled": "ZILED"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 28L",
+      "AssignedApproach": "_VIS28L",
       "DepartureAirport": "KSNA",
       "STAR": "SERFR4",
       "Route": [
@@ -752,7 +752,7 @@
         "bridge": "SanMateoBridge",
         "san mateo bridge": "SanMateoBridge"
       },
-      "AssignedApproach": "Quiet Bridge Visual Runway 28R",
+      "AssignedApproach": "QBR",
       "DepartureAirport": "KBOS",
       "STAR": "DYAMD5",
       "Route": [
@@ -1019,7 +1019,7 @@
         "dumbarton bridges": "DumbartonBridges",
         "san mateo bridge": "SanMateoBridge"
       },
-      "AssignedApproach": "Quiet Bridge Visual Runway 28R",
+      "AssignedApproach": "QBR",
       "DepartureAirport": "KPVD",
       "STAR": "DYAMD5",
       "Route": [
@@ -1299,7 +1299,7 @@
         "dumbarton bridges": "DumbartonBridges",
         "san mateo bridge": "SanMateoBridge"
       },
-      "AssignedApproach": "Quiet Bridge Visual Runway 28R",
+      "AssignedApproach": "QBR",
       "DepartureAirport": "KPVD",
       "STAR": "DYAMD5",
       "Route": [

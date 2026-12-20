@@ -158,7 +158,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "BLH5",
       "Route": [
         "HYDRR",
@@ -241,7 +241,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Runway 25L",
+      "AssignedApproach": "V5L",
       "STAR": "PINNG1",
       "Route": [
         "BRDEY",

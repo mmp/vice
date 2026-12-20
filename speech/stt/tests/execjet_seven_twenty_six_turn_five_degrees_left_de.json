@@ -75,7 +75,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 27",
+      "AssignedApproach": "RZ7",
       "DepartureAirport": "KSEA",
       "STAR": "COMIX2",
       "Route": [
@@ -484,7 +484,7 @@
           "wagav": "WAGAV"
         }
       },
-      "AssignedApproach": "ILS Runway 24",
+      "AssignedApproach": "I4",
       "DepartureAirport": "KSLC",
       "Route": [
         "ROBNN",
@@ -1131,7 +1131,7 @@
           "wagav": "WAGAV"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 24",
+      "AssignedApproach": "RZ4",
       "DepartureAirport": "KBUR",
       "STAR": "LEGOZ4",
       "Route": [
@@ -1352,7 +1352,7 @@
           "wagav": "WAGAV"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 24",
+      "AssignedApproach": "RZ4",
       "DepartureAirport": "KBUR",
       "STAR": "LEGOZ4",
       "Route": [

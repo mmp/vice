@@ -84,7 +84,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "BLFRG3",
       "Route": [
         "GUZDA",
@@ -159,7 +159,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "DADES2",
       "Route": [
         "KOKOH",
@@ -279,7 +279,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19R",
+      "AssignedApproach": "I9R",
       "STAR": "MAATY6",
       "Route": [
         "ROOKR",
@@ -394,7 +394,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19R",
+      "AssignedApproach": "I9R",
       "STAR": "RAYZZ3",
       "Route": [
         "KTPA"
@@ -471,7 +471,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "BLFRG3",
       "Route": [
         "DSIDE",
@@ -545,7 +545,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "DADES2",
       "Route": [
         "KTPA"
@@ -597,7 +597,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "STAR": "RAYZZ3",
       "Route": [
         "PASOE",
@@ -694,7 +694,7 @@
           "Retme": "RETME"
         }
       },
-      "AssignedApproach": "RNAV Runway 28",
+      "AssignedApproach": "R28",
       "STAR": "MAATY6",
       "Route": [
         "KONDE",
@@ -748,7 +748,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "STAR": "RAYZZ3",
       "Route": [
         "PASOE",
@@ -850,7 +850,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "STAR": "RAYZZ3",
       "Route": [
         "PASOE",
@@ -896,7 +896,7 @@
           "Retme": "RETME"
         }
       },
-      "AssignedApproach": "RNAV Runway 28",
+      "AssignedApproach": "R28",
       "STAR": "MAATY6",
       "Route": [
         "KONDE",

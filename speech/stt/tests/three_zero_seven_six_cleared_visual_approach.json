@@ -47,7 +47,7 @@
           "Slava": "SLVAA"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26R",
+      "AssignedApproach": "_VIS26R",
       "DepartureAirport": "KCVG",
       "STAR": "GLAVN2",
       "Route": [
@@ -101,7 +101,7 @@
           "Slava": "SLVAA"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 27L",
+      "AssignedApproach": "_VIS27L",
       "DepartureAirport": "KSAV",
       "STAR": "HOBTT3",
       "Route": [

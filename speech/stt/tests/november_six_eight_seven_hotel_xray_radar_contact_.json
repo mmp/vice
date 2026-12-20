@@ -76,7 +76,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KPDX",
       "STAR": "COMIX2",
       "Route": [
@@ -654,7 +654,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "CYVR",
       "STAR": "COMIX2",
       "Route": [
@@ -770,7 +770,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KJFK",
       "STAR": "LUCKI1",
       "Route": [
@@ -995,7 +995,7 @@
           "Vai-Da": "VYDDA"
         }
       },
-      "AssignedApproach": "Localizer Runway 27",
+      "AssignedApproach": "L27",
       "DepartureAirport": "KAUS",
       "STAR": "LUCKI1",
       "Route": [
@@ -1077,7 +1077,7 @@
           "wagav": "WAGAV"
         }
       },
-      "AssignedApproach": "ILS Runway 24",
+      "AssignedApproach": "I4",
       "DepartureAirport": "KDEN",
       "Route": [
         "WUNUB",
@@ -1836,7 +1836,7 @@
           "wagav": "WAGAV"
         }
       },
-      "AssignedApproach": "ILS Runway 24",
+      "AssignedApproach": "I4",
       "DepartureAirport": "KPOC",
       "Route": [
         "HOMLY",
@@ -2160,7 +2160,7 @@
           "wagav": "WAGAV"
         }
       },
-      "AssignedApproach": "ILS Runway 24",
+      "AssignedApproach": "I4",
       "DepartureAirport": "KPOC",
       "Route": [
         "HOMLY",
@@ -2544,7 +2544,7 @@
           "wagav": "WAGAV"
         }
       },
-      "AssignedApproach": "ILS Runway 24",
+      "AssignedApproach": "I4",
       "DepartureAirport": "KPOC",
       "Route": [
         "HOMLY",

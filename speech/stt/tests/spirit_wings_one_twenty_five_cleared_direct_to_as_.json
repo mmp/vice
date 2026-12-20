@@ -89,7 +89,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "ILS Runway 35R",
+      "AssignedApproach": "I5R",
       "STAR": "SNFLD3",
       "Route": [
         "VOSSS",
@@ -264,7 +264,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "ILS Runway 35R",
+      "AssignedApproach": "I5R",
       "STAR": "SNFLD3",
       "Route": [
         "SUNDE",
@@ -356,7 +356,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 36L",
+      "AssignedApproach": "_VIS36L",
       "STAR": "GRNCH5",
       "Route": [
         "WHOVL",
@@ -454,7 +454,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 35R",
+      "AssignedApproach": "_VIS35R",
       "STAR": "SNFLD3",
       "Route": [
         "SNFLD",
@@ -553,7 +553,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 36L",
+      "AssignedApproach": "_VIS36L",
       "STAR": "GRNCH5",
       "Route": [
         "BUGGZ",
@@ -633,7 +633,7 @@
           "Swelter": "SWLTR"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I7",
       "Route": [
         "KORL"
       ],
@@ -705,7 +705,7 @@
           "Uduzi": "UDUZI"
         }
       },
-      "AssignedApproach": "RNAV Runway 9L",
+      "AssignedApproach": "R9L",
       "STAR": "SLOAO1",
       "Route": [
         "SLOAO",
@@ -784,7 +784,7 @@
           "Swelter": "SWLTR"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I7",
       "Route": [
         "KORL"
       ],
@@ -884,7 +884,7 @@
           "Uduzi": "UDUZI"
         }
       },
-      "AssignedApproach": "RNAV Runway 9L",
+      "AssignedApproach": "R9L",
       "STAR": "SLOAO1",
       "Route": [
         "SLOAO",
@@ -959,7 +959,7 @@
           "Uduzi": "UDUZI"
         }
       },
-      "AssignedApproach": "RNAV Runway 9L",
+      "AssignedApproach": "R9L",
       "STAR": "SLOAO1",
       "Route": [
         "SLOAO",
@@ -1038,7 +1038,7 @@
           "Swelter": "SWLTR"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I7",
       "Route": [
         "KORL"
       ],

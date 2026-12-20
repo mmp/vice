@@ -58,7 +58,7 @@
           "someone": "SMONE"
         }
       },
-      "AssignedApproach": "ILS Runway 25R",
+      "AssignedApproach": "I5R",
       "Route": [
         "MOD",
         "UHHUT",
@@ -119,7 +119,7 @@
           "someone": "SMONE"
         }
       },
-      "AssignedApproach": "ILS Runway 25R",
+      "AssignedApproach": "I5R",
       "Route": [
         "MOD",
         "UHHUT",
@@ -264,7 +264,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "STAR": "WNDSR2",
       "Route": [
         "KOAK"
@@ -413,7 +413,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "OAKES3",
       "Route": [
         "BANND",
@@ -565,7 +565,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "EMZOH4",
       "Route": [
         "MYHIP",
@@ -912,7 +912,7 @@
           "someone": "SMONE"
         }
       },
-      "AssignedApproach": "ILS Runway 25R",
+      "AssignedApproach": "I5R",
       "Route": [
         "MOD",
         "UHHUT",

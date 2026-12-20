@@ -70,7 +70,7 @@
           "Wirso": "WIRSO"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 19",
+      "AssignedApproach": "RZ9",
       "DepartureAirport": "KATL",
       "STAR": "CAPSS4",
       "Route": [
@@ -218,7 +218,7 @@
           "Wirso": "WIRSO"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 19",
+      "AssignedApproach": "RZ9",
       "DepartureAirport": "KTYS",
       "STAR": "TRUPS6",
       "Route": [
@@ -358,7 +358,7 @@
           "Wirso": "WIRSO"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 19",
+      "AssignedApproach": "RZ9",
       "DepartureAirport": "KATL",
       "STAR": "CAPSS4",
       "Route": [

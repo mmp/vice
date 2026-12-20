@@ -591,15 +591,15 @@ type OnFrequencyAircraft struct {
 	DepartedHere        bool // took off in the sim
 	AircraftType        string
 
-	Position    math.Point2LL
-	Altitude    float32
-	Heading     math.MagneticHeading
-	Groundspeed float32
+	Position math.Point2LL
+	Altitude float32
+	Heading  math.MagneticHeading
+	IAS      float32
 
 	DepartureAirport         av.ICAOAirportCode
 	ArrivalAirport           av.ICAOAirportCode
 	ClearedForApproach       bool
-	Approach                 string                   // Full name of assigned approach, if any
+	ApproachId               string                   // Id of the approach the pilot expects, if any: a key of the arrival airport's Approaches, or "_VIS" and the runway for the visual approach to a runway
 	Fixes                    []string                 // The fixes the controller may name to the pilot
 	ReportingPoints          []av.ReportingPoint      // Expected charted visual's reporting points that aren't behind the aircraft
 	RouteFixes               []string                 // Ordered route waypoint fix names (no truncation)
@@ -612,6 +612,14 @@ type OnFrequencyAircraft struct {
 	STAR                     string
 	CWTCategory              string // True CWT from aircraft performance DB, not from NAS flight plan
 	RequestedFlightFollowing bool   // VFR aircraft that has requested flight following
+	WaitingForGoAhead        bool   // VFR aircraft that made an abbreviated request and waits for "go ahead"
+
+	// What the pilot asked for or reported.
+	ApproachRequest         string            // Id of the approach the pilot asks for, once they have decided on one; in the form of ApproachId
+	FieldInSight            bool              // The pilot reported the airport in sight
+	ReportingPointInSight   string            // Id of the expected charted visual's reporting point that the pilot reported in sight, if any
+	RequestedVisualApproach bool              // The pilot asked for the visual approach with the airport in sight
+	TrafficInSight          []av.ADSBCallsign // The traffic the pilot reported in sight, oldest first
 }
 
 func (t *Track) IsAssociated() bool {
@@ -737,10 +745,11 @@ func (s *Sim) makeOnFrequencyAircraft(ac *Aircraft) *OnFrequencyAircraft {
 		Position:                 ac.Position(),
 		Altitude:                 ac.Altitude(),
 		Heading:                  ac.Heading(),
-		Groundspeed:              ac.GS(),
+		IAS:                      ac.IAS(),
 		DepartureAirport:         ac.DepartureAirport,
 		ArrivalAirport:           ac.ArrivalAirport,
 		ClearedForApproach:       ac.Nav.Approach.Cleared,
+		ApproachId:               ac.Nav.Approach.AssignedId,
 		Fixes:                    ac.GetSTTFixes(db.DB.IsARTCC(s.State.Facility)),
 		ReportingPoints:          ac.ReportingPointsAhead(),
 		RouteFixes:               ac.GetRouteFixes(),
@@ -751,9 +760,15 @@ func (s *Sim) makeOnFrequencyAircraft(ac *Aircraft) *OnFrequencyAircraft {
 		SID:                      ac.SID,
 		STAR:                     ac.STAR,
 		RequestedFlightFollowing: ac.RequestedFlightFollowing,
+		WaitingForGoAhead:        ac.Instructions.WaitingForGoAhead,
+		ApproachRequest:          ac.ApproachRequest,
+		FieldInSight:             ac.Sightings.FieldInSight,
+		RequestedVisualApproach:  ac.Sightings.RequestedVisualApproach,
+		TrafficInSight: util.MapSlice(ac.Sightings.Traffic,
+			func(seen SeenAircraft) av.ADSBCallsign { return seen.Callsign }),
 	}
-	if appr := ac.Nav.Approach.Assigned; appr != nil {
-		oa.Approach = appr.FullName
+	if rp := ac.Sightings.ReportingPoint; rp != nil {
+		oa.ReportingPointInSight = rp.Id
 	}
 	if sr := ac.Nav.Speed.Assigned; sr != nil {
 		oa.AssignedSpeed = sr.Speed()

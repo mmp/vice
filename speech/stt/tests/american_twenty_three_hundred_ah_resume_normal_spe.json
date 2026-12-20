@@ -75,7 +75,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "EAGUL6",
       "Route": [
         "BASSL",
@@ -224,7 +224,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "EAGUL6",
       "Route": [
         "KPHX"
@@ -367,7 +367,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "EAGUL6",
       "Route": [
         "BASSL",

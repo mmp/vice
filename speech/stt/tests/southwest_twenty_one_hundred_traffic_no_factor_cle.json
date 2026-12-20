@@ -38,7 +38,7 @@
           "Rolf": "ROLFF"
         }
       },
-      "AssignedApproach": "RNAV Runway 3",
+      "AssignedApproach": "R3",
       "DepartureAirport": "KRSW",
       "Route": [
         "KHXD"
@@ -223,7 +223,7 @@
           "Rolf": "ROLFF"
         }
       },
-      "AssignedApproach": "RNAV Runway 3",
+      "AssignedApproach": "R3",
       "DepartureAirport": "KRSW",
       "Route": [
         "KHXD"
@@ -319,7 +319,7 @@
           "Rolf": "ROLFF"
         }
       },
-      "AssignedApproach": "RNAV Runway 3",
+      "AssignedApproach": "R3",
       "DepartureAirport": "KRBW",
       "Route": [
         "JUDES",
@@ -447,7 +447,7 @@
           "Zutox": "ZUTOX"
         }
       },
-      "AssignedApproach": "ILS Runway 10",
+      "AssignedApproach": "I10",
       "DepartureAirport": "KINT",
       "Route": [
         "SOVIE",
@@ -544,7 +544,7 @@
           "Zutox": "ZUTOX"
         }
       },
-      "AssignedApproach": "ILS Runway 10",
+      "AssignedApproach": "I10",
       "DepartureAirport": "KTMA",
       "Route": [
         "KSAV"
@@ -651,7 +651,7 @@
           "Rolf": "ROLFF"
         }
       },
-      "AssignedApproach": "RNAV Runway 3",
+      "AssignedApproach": "R3",
       "DepartureAirport": "KRSW",
       "Route": [
         "KHXD"

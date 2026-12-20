@@ -73,7 +73,7 @@
           "Totie": "TOTIE"
         }
       },
-      "AssignedApproach": "Visual Runway 7R ",
+      "AssignedApproach": "V7R",
       "DepartureAirport": "KMCO",
       "STAR": "PINNG1",
       "Route": [
@@ -184,7 +184,7 @@
           "Totie": "TOTIE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 7R",
+      "AssignedApproach": "_VIS7R",
       "DepartureAirport": "KLAX",
       "STAR": "HYDRR1",
       "Route": [
@@ -326,7 +326,7 @@
           "Totie": "TOTIE"
         }
       },
-      "AssignedApproach": "Visual Runway 8",
+      "AssignedApproach": "V08",
       "DepartureAirport": "KORD",
       "STAR": "EAGUL6",
       "Route": [

@@ -53,7 +53,7 @@
           "Guy": "GGUYY"
         }
       },
-      "AssignedApproach": "ILS Runway 9R",
+      "AssignedApproach": "I9R",
       "DepartureAirport": "KMIA",
       "STAR": "SITTH3",
       "Route": [
@@ -167,7 +167,7 @@
           "Guy": "GGUYY"
         }
       },
-      "AssignedApproach": "ILS Runway 9R",
+      "AssignedApproach": "I9R",
       "DepartureAirport": "KOKC",
       "STAR": "GNDLF3",
       "Route": [
@@ -283,7 +283,7 @@
           "Guy": "GGUYY"
         }
       },
-      "AssignedApproach": "ILS Runway 8L",
+      "AssignedApproach": "I8L",
       "DepartureAirport": "KRDU",
       "STAR": "OZZZI2",
       "Route": [
@@ -390,7 +390,7 @@
           "Guy": "GGUYY"
         }
       },
-      "AssignedApproach": "ILS Runway 8L",
+      "AssignedApproach": "I8L",
       "DepartureAirport": "EDDF",
       "STAR": "OZZZI2",
       "Route": [

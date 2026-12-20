@@ -54,7 +54,7 @@
           "Salt": "SALLT"
         }
       },
-      "AssignedApproach": "RNAV Runway 2",
+      "AssignedApproach": "R2",
       "DepartureAirport": "KILG",
       "STAR": "SARDI1",
       "Route": [
@@ -173,7 +173,7 @@
         "visual runway three three": "33",
         "visual three three": "33"
       },
-      "AssignedApproach": "Visual Approach Runway 33",
+      "AssignedApproach": "_VIS33",
       "DepartureAirport": "LEBB",
       "STAR": "NELIE4",
       "Route": [
@@ -393,7 +393,7 @@
         "visual runway three three": "33",
         "visual three three": "33"
       },
-      "AssignedApproach": "Visual Approach Runway 33",
+      "AssignedApproach": "_VIS33",
       "DepartureAirport": "KWWD",
       "Route": [
         "BDR",
@@ -615,7 +615,7 @@
         "visual runway three three": "33",
         "visual three three": "33"
       },
-      "AssignedApproach": "Visual Approach Runway 33",
+      "AssignedApproach": "_VIS33",
       "DepartureAirport": "KWWD",
       "Route": [
         "BDR",

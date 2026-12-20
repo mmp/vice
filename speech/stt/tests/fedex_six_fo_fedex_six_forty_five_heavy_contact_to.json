@@ -281,7 +281,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "PIRAT3",
       "Route": [
         "WUVON",
@@ -431,7 +431,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "OAKES3",
       "Route": [
         "FFIST",
@@ -582,7 +582,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "WNDSR2",
       "Route": [
         "HOPTA",
@@ -732,7 +732,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "OAKES3",
       "Route": [
         "KOAK"
@@ -881,7 +881,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "EMZOH4",
       "Route": [
         "MYSHN",

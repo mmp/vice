@@ -44,7 +44,7 @@
           "Yernu": "YERNU"
         }
       },
-      "AssignedApproach": "RNAV Runway 20",
+      "AssignedApproach": "R20",
       "DepartureAirport": "KJAX",
       "STAR": "SARDI1",
       "Route": [
@@ -146,7 +146,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KBOS",
       "STAR": "NELIE4",
       "Route": [
@@ -536,7 +536,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KMYR",
       "STAR": "SARDI1",
       "Route": [
@@ -678,7 +678,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KACK",
       "Route": [
         "HTO",
@@ -811,7 +811,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KACK",
       "Route": [
         "HTO",
@@ -897,7 +897,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KACK",
       "Route": [
         "HTO",

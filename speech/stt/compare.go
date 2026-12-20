@@ -114,7 +114,7 @@ func commandEquivalent(expected, actual string, ac Aircraft, hasAircraftContext 
 	// instruction with and without the approach named: "C" and "CI4R", or
 	// "ALYNDI/C" and "ALYNDI/CI27".
 	if hasAircraftContext {
-		if id, ok := ac.CandidateApproaches[ac.AssignedApproach]; ok && id != "" {
+		if id := ac.AssignedApproach; id != "" {
 			name := func(cmd string) string {
 				if cmd == "C" {
 					return "C" + id

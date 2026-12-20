@@ -123,7 +123,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 12",
+      "AssignedApproach": "I12",
       "DepartureAirport": "EGLL",
       "STAR": "BNFSH3",
       "Route": [
@@ -330,7 +330,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 12",
+      "AssignedApproach": "I12",
       "DepartureAirport": "KJFK",
       "STAR": "BNFSH3",
       "Route": [
@@ -544,7 +544,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 12",
+      "AssignedApproach": "I12",
       "DepartureAirport": "EGLL",
       "STAR": "BNFSH3",
       "Route": [

@@ -38,6 +38,11 @@ type STTReport struct {
 	Revision            string `json:"revision"` // of the vice that transcribed and decoded the transmission
 	ReporterID          string `json:"reporter_id,omitempty"`
 	ControllerRadioName string `json:"controller_radio_name"`
+	// Facility and ScenarioName name the scenario of the sim, as
+	// sim.CommonState gives them. The approach IDs in the aircraft context
+	// are those of the scenario's airports.
+	Facility     string `json:"facility,omitempty"`
+	ScenarioName string `json:"scenario_name,omitempty"`
 	// PTTReleaseMs is STTLogArgs.PTTRelease. The audio after it was recorded
 	// after the release. What the controller was saying at the release comes
 	// a little later than this in the audio, since the microphone delivers
@@ -101,6 +106,8 @@ func (s *sttReportStore) Save(args *STTLogArgs) {
 		Revision:            args.Revision,
 		ReporterID:          args.ReporterID,
 		ControllerRadioName: args.ControllerRadioName,
+		Facility:            args.Facility,
+		ScenarioName:        args.ScenarioName,
 		PTTReleaseMs:        float64(args.PTTRelease.Microseconds()) / 1000,
 	}
 	j, err := json.MarshalIndent(report, "", "  ")
@@ -199,6 +206,8 @@ type STTLogArgs struct {
 	Processor           string
 	Model               string
 	ControllerRadioName string
+	Facility            string // sim.CommonState.Facility
+	ScenarioName        string // sim.CommonState.ScenarioName
 	AircraftContext     map[string]stt.Aircraft
 	STTDebugLogs        []string
 	FLAC                []byte // The audio, as audio.EncodeFLAC makes it at audio.InputSampleRate

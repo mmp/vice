@@ -92,7 +92,7 @@
           "STILLWATER": "STW"
         }
       },
-      "AssignedApproach": "ILS Runway 6",
+      "AssignedApproach": "I6",
       "DepartureAirport": "KCHO",
       "STAR": "JAIKE4",
       "Route": [
@@ -192,7 +192,7 @@
           "Kilma": "KILMA"
         }
       },
-      "AssignedApproach": "ILS Z Runway 4L",
+      "AssignedApproach": "I4L",
       "DepartureAirport": "KATL",
       "STAR": "PHLBO4",
       "Route": [
@@ -267,7 +267,7 @@
           "Kilma": "KILMA"
         }
       },
-      "AssignedApproach": "ILS Z Runway 4L",
+      "AssignedApproach": "I4L",
       "DepartureAirport": "KCAE",
       "STAR": "PHLBO4",
       "Route": [
@@ -398,7 +398,7 @@
           "STILLWATER": "STW"
         }
       },
-      "AssignedApproach": "ILS Runway 6",
+      "AssignedApproach": "I6",
       "DepartureAirport": "KRIC",
       "STAR": "JAIKE4",
       "Route": [

@@ -50,7 +50,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "DepartureAirport": "KABE",
       "STAR": "BANGZ2",
       "Route": [
@@ -313,7 +313,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "DepartureAirport": "KCHS",
       "STAR": "DADES2",
       "Route": [
@@ -513,7 +513,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19R",
+      "AssignedApproach": "I9R",
       "DepartureAirport": "KMSY",
       "STAR": "RAYZZ3",
       "Route": [

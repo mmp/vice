@@ -104,7 +104,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "KATL",
       "Route": [
         "KEWR"
@@ -184,7 +184,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "KRIC",
       "Route": [
         "KEWR"
@@ -266,7 +266,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 22L",
+      "AssignedApproach": "_VIS22L",
       "DepartureAirport": "KCAE",
       "Route": [
         "KEWR"
@@ -319,7 +319,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "KLAX",
       "Route": [
         "KEWR"

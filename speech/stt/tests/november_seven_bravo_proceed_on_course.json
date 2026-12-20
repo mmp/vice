@@ -48,7 +48,7 @@
           "Tyler": "TILRE"
         }
       },
-      "AssignedApproach": "RNAV Runway 17",
+      "AssignedApproach": "R17",
       "DepartureAirport": "KTOA",
       "Route": [
         "ASIXY",
@@ -157,7 +157,7 @@
           "swag": "SWWAG"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 6",
+      "AssignedApproach": "_VIS6",
       "DepartureAirport": "KSLC",
       "Route": [
         "ROBNN",
@@ -322,7 +322,7 @@
           "Tyler": "TILRE"
         }
       },
-      "AssignedApproach": "RNAV Runway 17",
+      "AssignedApproach": "R17",
       "DepartureAirport": "KTOA",
       "Route": [
         "ASIXY",
@@ -735,7 +735,7 @@
           "Tyler": "TILRE"
         }
       },
-      "AssignedApproach": "RNAV Runway 17",
+      "AssignedApproach": "R17",
       "DepartureAirport": "KTOA",
       "Route": [
         "ASIXY",

@@ -201,7 +201,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "FROGZ5",
       "Route": [
         "JAMAS",
@@ -338,7 +338,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "FROGZ5",
       "Route": [
         "LLEGG",
@@ -438,7 +438,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "STAR": "OLAHS3",
       "Route": [
         "KEVEY",
@@ -524,7 +524,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "STAR": "TEEKY4",
       "Route": [
         "BANTY",
@@ -651,7 +651,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "BNFSH3",
       "Route": [
         "ENRGY",
@@ -792,7 +792,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "VIICE2",
       "Route": [
         "CSTIO",
@@ -1008,7 +1008,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "SNDBR3",
       "Route": [
         "SNDBR",
@@ -1149,7 +1149,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 12",
+      "AssignedApproach": "I12",
       "STAR": "BNFSH3",
       "Route": [
         "FENDE",
@@ -1254,7 +1254,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "STAR": "CUUDA3",
       "Route": [
         "SERIF",

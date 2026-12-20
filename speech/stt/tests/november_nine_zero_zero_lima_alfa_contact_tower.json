@@ -137,7 +137,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "OAKES3",
       "Route": [
         "PRFCT",
@@ -291,7 +291,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "OAKES3",
       "Route": [
         "FFIST",
@@ -439,7 +439,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "EMZOH4",
       "Route": [
         "MYSHN",
@@ -751,7 +751,7 @@
           "Zelat": "ZELAT"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "Route": [
         "KMOD"
       ],
@@ -825,7 +825,7 @@
           "axing": "AXING"
         }
       },
-      "AssignedApproach": "ILS Runway 29R",
+      "AssignedApproach": "I9R",
       "Route": [
         "SIMMS",
         "KSCK"
@@ -1012,7 +1012,7 @@
           "Zelat": "ZELAT"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "Route": [
         "KMOD"
       ],
@@ -1201,7 +1201,7 @@
           "axing": "AXING"
         }
       },
-      "AssignedApproach": "ILS Runway 29R",
+      "AssignedApproach": "I9R",
       "Route": [
         "SIMMS",
         "KSCK"
@@ -1306,7 +1306,7 @@
           "Zelat": "ZELAT"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "Route": [
         "KMOD"
       ],

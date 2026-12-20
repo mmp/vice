@@ -58,7 +58,7 @@
           "form": "FORMN"
         }
       },
-      "AssignedApproach": "ILS Runway 5",
+      "AssignedApproach": "I5",
       "Route": [
         "BENEE",
         "KBUF"
@@ -121,7 +121,7 @@
           "form": "FORMN"
         }
       },
-      "AssignedApproach": "ILS Runway 5",
+      "AssignedApproach": "I5",
       "Route": [
         "PLAZZ",
         "KBUF"
@@ -246,7 +246,7 @@
           "form": "FORMN"
         }
       },
-      "AssignedApproach": "ILS Runway 5",
+      "AssignedApproach": "I5",
       "Route": [
         "BUF",
         "KBUF"

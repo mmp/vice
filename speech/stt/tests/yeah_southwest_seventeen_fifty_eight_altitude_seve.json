@@ -69,7 +69,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "PINNG1",
       "Route": [
         "HAMEK",
@@ -215,7 +215,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "EAGUL6",
       "Route": [
         "JAGAL",
@@ -368,7 +368,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "EAGUL6",
       "Route": [
         "BASSL",
@@ -527,7 +527,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "BRUSR1",
       "Route": [
         "KUCOO",
@@ -680,7 +680,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "HYDRR1",
       "Route": [
         "LEMOE",
@@ -823,7 +823,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 26",
+      "AssignedApproach": "_VIS26",
       "STAR": "BRUSR1",
       "Route": [
         "KUCOO",
@@ -975,7 +975,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "HYDRR1",
       "Route": [
         "LEMOE",

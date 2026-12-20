@@ -12,7 +12,7 @@ func TestCommandsEquivalentExpectedApproachAndTurns(t *testing.T) {
 	ac := Aircraft{
 		Callsign:            "AAL1",
 		Heading:             250,
-		AssignedApproach:    "ILS Runway 24R",
+		AssignedApproach:    "I4R",
 		CandidateApproaches: map[string]string{"ILS Runway 24R": "I4R", "ILS Runway 25L": "I5L"},
 	}
 	aircraft := map[string]Aircraft{"American 1": ac}
@@ -39,7 +39,7 @@ func TestCommandsEquivalentExpectedApproachAndTurns(t *testing.T) {
 // aircraft compare message by message, each with its own aircraft.
 func TestCommandsEquivalentMessages(t *testing.T) {
 	aircraft := map[string]Aircraft{
-		"American 1": {Callsign: "AAL1", AssignedApproach: "ILS Runway 24R",
+		"American 1": {Callsign: "AAL1", AssignedApproach: "I4R",
 			CandidateApproaches: map[string]string{"ILS Runway 24R": "I4R"}},
 		"Cessna 345": {Callsign: "N345", State: stateVFR},
 	}

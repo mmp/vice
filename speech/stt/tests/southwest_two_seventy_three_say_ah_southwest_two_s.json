@@ -140,7 +140,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 34R",
+      "AssignedApproach": "I4R",
       "DepartureAirport": "KHDN",
       "STAR": "LONGZ4",
       "Route": [
@@ -422,7 +422,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 34R",
+      "AssignedApproach": "I4R",
       "DepartureAirport": "KASE",
       "STAR": "SSKII4",
       "Route": [
@@ -717,7 +717,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 35L",
+      "AssignedApproach": "I5L",
       "DepartureAirport": "KICT",
       "STAR": "CLASH5",
       "Route": [
@@ -1043,7 +1043,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 35L",
+      "AssignedApproach": "I5L",
       "DepartureAirport": "KCMH",
       "STAR": "LAWGR4",
       "Route": [
@@ -1359,7 +1359,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 34R",
+      "AssignedApproach": "I4R",
       "DepartureAirport": "KEGE",
       "STAR": "LONGZ4",
       "Route": [
@@ -1640,7 +1640,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 35L",
+      "AssignedApproach": "I5L",
       "DepartureAirport": "KLBB",
       "STAR": "NIIXX4",
       "Route": [

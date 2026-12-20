@@ -148,7 +148,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "ANJLL4",
       "Route": [
         "KRAIN",
@@ -306,7 +306,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 24R",
+      "AssignedApproach": "I4R",
       "STAR": "HLYWD1",
       "Route": [
         "NEILE",
@@ -467,7 +467,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 24R",
+      "AssignedApproach": "I4R",
       "STAR": "IRNMN2",
       "Route": [
         "KLAX"

@@ -45,7 +45,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "CYUL",
       "STAR": "FLOSI4",
       "Route": [
@@ -99,7 +99,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "CYTZ",
       "STAR": "FLOSI4",
       "Route": [
@@ -149,7 +149,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "KATL",
       "STAR": "PHLBO4",
       "Route": [
@@ -196,7 +196,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "TXKF",
       "Route": [
         "METRO",
@@ -246,7 +246,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "KRIC",
       "STAR": "PHLBO4",
       "Route": [
@@ -296,7 +296,7 @@
           "eye-zee-ko": "IZEKO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "KMCO",
       "STAR": "PHLBO4",
       "Route": [

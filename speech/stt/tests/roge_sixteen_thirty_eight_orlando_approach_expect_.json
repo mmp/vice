@@ -91,7 +91,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 35R",
+      "AssignedApproach": "_VIS35R",
       "STAR": "SNFLD3",
       "Route": [
         "HIGGZ",
@@ -185,7 +185,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 35R",
+      "AssignedApproach": "_VIS35R",
       "STAR": "SNFLD3",
       "Route": [
         "VOSSS",
@@ -278,7 +278,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 36L",
+      "AssignedApproach": "_VIS36L",
       "STAR": "GRNCH5",
       "Route": [
         "WHOVL",
@@ -376,7 +376,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "ILS Runway 35R",
+      "AssignedApproach": "I5R",
       "STAR": "SNFLD3",
       "Route": [
         "NICCK",
@@ -476,7 +476,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 36L",
+      "AssignedApproach": "_VIS36L",
       "STAR": "GRNCH5",
       "Route": [
         "BUGGZ",
@@ -522,7 +522,7 @@
           "Swelter": "SWLTR"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I7",
       "Route": [
         "KORL"
       ],
@@ -667,7 +667,7 @@
           "Swelter": "SWLTR"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I7",
       "Route": [
         "KORL"
       ],
@@ -909,7 +909,7 @@
           "Swelter": "SWLTR"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I7",
       "Route": [
         "KORL"
       ],

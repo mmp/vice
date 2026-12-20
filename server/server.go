@@ -128,7 +128,8 @@ import (
 // 117: Aircraft.TypeOfFlight replaced by nav.FlightState.Progress; Track.DepartedHere; OnFrequencyAircraft.Phase and DepartedHere
 // 118: FlightPlan.CoastSuspendIndex replaced by FlightPlan.CoastSuspendTime
 // 119: Instructions.AskedForAirportFrequency, GoAround, and Release.Hold/Uncontrolled moved to Aircraft; Instructions.WentAround; nav.Requests moved out of nav.Instructions
-const ViceSerializeVersion = 119
+// 120: OnFrequencyAircraft.Approach, the approach's full name, replaced by ApproachId; Groundspeed replaced by IAS; added the pilot's requests and sightings; STTLogArgs.Facility and ScenarioName
+const ViceSerializeVersion = 120
 
 const ViceServerAddress = "vice.pharr.org"
 const ViceServerPort = 8000 - 90 + ViceRPCVersion

@@ -112,7 +112,7 @@
         "visual one five": "15",
         "visual runway one five": "15"
       },
-      "AssignedApproach": "Visual Approach Runway 15",
+      "AssignedApproach": "_VIS15",
       "DepartureAirport": "KBED",
       "STAR": "NELIE4",
       "Route": [
@@ -202,7 +202,7 @@
           "Zivux": "ZIVUX"
         }
       },
-      "AssignedApproach": "RNAV Runway 15R",
+      "AssignedApproach": "R5R",
       "DepartureAirport": "KVRB",
       "STAR": "SARDI1",
       "Route": [
@@ -289,7 +289,7 @@
           "Yernu": "YERNU"
         }
       },
-      "AssignedApproach": "RNAV Runway 20",
+      "AssignedApproach": "R20",
       "DepartureAirport": "KBAF",
       "Route": [
         "KHVN"
@@ -423,7 +423,7 @@
           "Yernu": "YERNU"
         }
       },
-      "AssignedApproach": "RNAV Runway 20",
+      "AssignedApproach": "R20",
       "DepartureAirport": "KBAF",
       "Route": [
         "KHVN"
@@ -467,7 +467,7 @@
           "Yernu": "YERNU"
         }
       },
-      "AssignedApproach": "RNAV Runway 20",
+      "AssignedApproach": "R20",
       "DepartureAirport": "KBAF",
       "Route": [
         "KHVN"

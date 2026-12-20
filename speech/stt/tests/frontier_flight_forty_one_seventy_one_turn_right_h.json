@@ -92,7 +92,7 @@
           "Zervo": "ZERVO"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "STAR": "MAATY6",
       "Route": [
         "KTPA"
@@ -197,7 +197,7 @@
           "Zervo": "ZERVO"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "STAR": "MAATY6",
       "Route": [
         "MAATY",
@@ -254,7 +254,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "BANGZ2",
       "Route": [
         "FIVDO",
@@ -352,7 +352,7 @@
           "Zervo": "ZERVO"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "STAR": "DADES2",
       "Route": [
         "JSTRM",
@@ -455,7 +455,7 @@
           "Zervo": "ZERVO"
         }
       },
-      "AssignedApproach": "ILS Runway 1L",
+      "AssignedApproach": "I1L",
       "STAR": "DADES2",
       "Route": [
         "LISAF",
@@ -564,7 +564,7 @@
           "flyin": "FLYEN"
         }
       },
-      "AssignedApproach": "ILS Runway 10",
+      "AssignedApproach": "I10",
       "STAR": "MAATY6",
       "Route": [
         "KLAL"
@@ -615,7 +615,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "BANGZ2",
       "Route": [
         "KPIE"
@@ -671,7 +671,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "DADES2",
       "Route": [
         "KOKOH",
@@ -722,7 +722,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "MURDO",
@@ -836,7 +836,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "BANGZ2",
       "Route": [
         "KPIE"
@@ -888,7 +888,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "BANGZ2",
       "Route": [
         "KPIE"
@@ -937,7 +937,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "MURDO",
@@ -988,7 +988,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "BANGZ2",
       "Route": [
         "KPIE"
@@ -1061,7 +1061,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "DADES2",
       "Route": [
         "KOKOH",
@@ -1145,7 +1145,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "BLFRG3",
       "Route": [
         "OXISE",
@@ -1194,7 +1194,7 @@
           "Zaldi": "ZALDI"
         }
       },
-      "AssignedApproach": "ILS Runway 32",
+      "AssignedApproach": "I32",
       "STAR": "LUBBR4",
       "Route": [
         "MURDO",
@@ -1246,7 +1246,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "BANGZ2",
       "Route": [
         "KPIE"
@@ -1300,7 +1300,7 @@
           "stones": "SONES"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "STAR": "BLFRG3",
       "Route": [
         "OXISE",

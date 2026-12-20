@@ -81,7 +81,7 @@
           "Tester": "TESTR"
         }
       },
-      "AssignedApproach": "VOR Runway 3",
+      "AssignedApproach": "O3",
       "DepartureAirport": "KBIL",
       "Route": [
         "GTF",
@@ -165,7 +165,7 @@
           "Tester": "TESTR"
         }
       },
-      "AssignedApproach": "ILS Runway 3",
+      "AssignedApproach": "I3",
       "DepartureAirport": "KBIL",
       "Route": [
         "KGTF"
@@ -292,7 +292,7 @@
           "Tester": "TESTR"
         }
       },
-      "AssignedApproach": "VOR Runway 3",
+      "AssignedApproach": "O3",
       "DepartureAirport": "KDFW",
       "Route": [
         "KYELL",
@@ -483,7 +483,7 @@
           "Tester": "TESTR"
         }
       },
-      "AssignedApproach": "RNAV Y Runway 3",
+      "AssignedApproach": "Y3",
       "DepartureAirport": "KDEN",
       "Route": [
         "FRYMN",

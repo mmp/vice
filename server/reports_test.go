@@ -43,6 +43,8 @@ func TestSTTReportStore(t *testing.T) {
 		RetryTranscript:     &retry,
 		Model:               "ggml-rasr-parakeet-v1-q8_0.bin",
 		ControllerRadioName: "New York Approach",
+		Facility:            "N90",
+		ScenarioName:        "JFK 4s",
 		PTTRelease:          750 * time.Millisecond,
 		AircraftContext:     map[string]stt.Aircraft{"American 123": {Callsign: "AAL123"}},
 		FLAC:                testFLAC(16000),
@@ -81,7 +83,7 @@ func TestSTTReportStore(t *testing.T) {
 		t.Fatal(err)
 	}
 	if r.SessionID != "session" || r.ReporterID != "reporter" || r.Revision != "0ee10edbd" || r.ControllerRadioName != "New York Approach" ||
-		r.PTTReleaseMs != 750 {
+		r.Facility != "N90" || r.ScenarioName != "JFK 4s" || r.PTTReleaseMs != 750 {
 		t.Errorf("saved report %+v does not match the report", r)
 	}
 

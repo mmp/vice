@@ -116,7 +116,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "BLFRG3",
       "Route": [
         "LISAF",
@@ -191,7 +191,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "DADES2",
       "Route": [
         "DADES",
@@ -309,7 +309,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19R",
+      "AssignedApproach": "I9R",
       "STAR": "MAATY6",
       "Route": [
         "SCLOP",
@@ -422,7 +422,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19R",
+      "AssignedApproach": "I9R",
       "STAR": "RAYZZ3",
       "Route": [
         "HIDOS",
@@ -498,7 +498,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "BLFRG3",
       "Route": [
         "DSIDE",
@@ -572,7 +572,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "STAR": "DADES2",
       "Route": [
         "BUCCS",
@@ -624,7 +624,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "STAR": "RAYZZ3",
       "Route": [
         "PASOE",
@@ -684,7 +684,7 @@
           "Wigus": "WIGUS"
         }
       },
-      "AssignedApproach": "ILS Runway 18",
+      "AssignedApproach": "I18",
       "STAR": "BANGZ2",
       "Route": [
         "BANGZ",
@@ -731,7 +731,7 @@
           "Retme": "RETME"
         }
       },
-      "AssignedApproach": "RNAV Runway 28",
+      "AssignedApproach": "R28",
       "STAR": "MAATY6",
       "Route": [
         "KONDE",
@@ -867,7 +867,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "STAR": "RAYZZ3",
       "Route": [
         "PASOE",
@@ -927,7 +927,7 @@
           "Wigus": "WIGUS"
         }
       },
-      "AssignedApproach": "ILS Runway 18",
+      "AssignedApproach": "I18",
       "STAR": "BANGZ2",
       "Route": [
         "BANGZ",
@@ -979,7 +979,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "STAR": "RAYZZ3",
       "Route": [
         "PASOE",
@@ -1025,7 +1025,7 @@
           "Retme": "RETME"
         }
       },
-      "AssignedApproach": "RNAV Runway 28",
+      "AssignedApproach": "R28",
       "STAR": "MAATY6",
       "Route": [
         "KONDE",
@@ -1126,7 +1126,7 @@
           "Wigus": "WIGUS"
         }
       },
-      "AssignedApproach": "ILS Runway 18",
+      "AssignedApproach": "I18",
       "STAR": "BANGZ2",
       "Route": [
         "BANGZ",

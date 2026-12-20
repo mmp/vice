@@ -52,7 +52,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "ILS Runway 28C",
+      "AssignedApproach": "I8C",
       "DepartureAirport": "KATL",
       "STAR": "VEECK5",
       "Route": [
@@ -180,7 +180,7 @@
           "Vogler": "VOGLR"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 28C",
+      "AssignedApproach": "_VIS28C",
       "DepartureAirport": "KIAH",
       "STAR": "BENKY6",
       "Route": [

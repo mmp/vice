@@ -80,9 +80,10 @@ type tracedAircraft struct {
 
 // fillTraceContexts gives the aircraft in the reports' contexts what the
 // nav traces below dir record of them at the moment of each transmission:
-// the position, the route and approach waypoints, and the heading leg. An
-// aircraft with a position from vice keeps its context. It returns the
-// number of reports that it changed.
+// the position, the route and approach waypoints, the heading leg, and the
+// ID of the approach that the aircraft expects, which a report from vice
+// 0.15.5 or earlier names in full. An aircraft with a position from vice
+// keeps its context. It returns the number of reports that it changed.
 func fillTraceContexts(reports []*report, dir string) (int, error) {
 	wanted := make(map[string][]contextAircraftRef)
 	for _, r := range reports {
@@ -148,6 +149,7 @@ func fillTraceContexts(reports []*report, dir string) (int, error) {
 		ac := r.STTAircraft[name]
 		ac.Position, ac.HeadingLeg = t.aircraft.Position, t.aircraft.HeadingLeg
 		ac.RouteWaypoints, ac.ApproachWaypoints = t.aircraft.RouteWaypoints, t.aircraft.ApproachWaypoints
+		ac.AssignedApproach = t.aircraft.AssignedApproach
 		r.STTAircraft[name] = ac
 	}
 	for r, aircraft := range filled {
@@ -215,8 +217,12 @@ func traceAircraft(path string, wanted map[string][]contextAircraftRef) ([]trace
 		}
 		replayed := navAircraft(n, tr.Header)
 		replayed.Position = tr.Records[i].Tick.Position
+		var approachName string
+		if ap := n.Approach.Assigned; ap != nil {
+			approachName = ap.FullName
+		}
 		for _, m := range moments[i] {
-			if sameNavigation(m.ref.report.STTAircraft[m.ref.name], replayed) {
+			if sameNavigation(m.ref.report.STTAircraft[m.ref.name], replayed, approachName) {
 				m.aircraft = replayed
 				traced = append(traced, m)
 			}
@@ -227,11 +233,13 @@ func traceAircraft(path string, wanted map[string][]contextAircraftRef) ([]trace
 
 // sameNavigation reports whether a replayed aircraft navigates as the
 // aircraft of a report's context does: with the same route ahead, assigned
-// heading, and assigned approach.
-func sameNavigation(recorded, replayed stt.Aircraft) bool {
+// heading, and assigned approach. A report from vice 0.15.5 or earlier
+// gives the approach by its full name, which approachName is for the
+// replayed aircraft, and a later one gives its ID.
+func sameNavigation(recorded, replayed stt.Aircraft, approachName string) bool {
 	route := util.MapSlice(replayed.RouteWaypoints, func(wp stt.Waypoint) string { return wp.Fix })
 	return slices.Equal(recorded.Route, route) && recorded.AssignedHeading == replayed.AssignedHeading &&
-		recorded.AssignedApproach == replayed.AssignedApproach
+		(recorded.AssignedApproach == replayed.AssignedApproach || recorded.AssignedApproach == approachName)
 }
 
 // withoutFixContext returns the report with an aircraft context that lacks
@@ -322,7 +330,7 @@ func navAircraft(n *nav.Nav, h navtrace.Header) stt.Aircraft {
 		}
 	}
 	if ap := n.Approach.Assigned; ap != nil {
-		ac.AssignedApproach = ap.FullName
+		ac.AssignedApproach = n.Approach.AssignedId
 		ac.ApproachWaypoints = stt.ApproachWaypoints(ap)
 	}
 	return ac

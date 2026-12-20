@@ -275,7 +275,7 @@
           "Midre": "MIDRE"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I07",
       "DepartureAirport": "CYYZ",
       "STAR": "OUTLA1",
       "Route": [
@@ -392,7 +392,7 @@
           "Waiks": "WAIKS"
         }
       },
-      "AssignedApproach": "ILS Runway 5",
+      "AssignedApproach": "I05",
       "DepartureAirport": "KPVD",
       "STAR": "OUTLA1",
       "Route": [
@@ -538,7 +538,7 @@
           "Midre": "MIDRE"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I07",
       "DepartureAirport": "KMHT",
       "STAR": "OUTLA1",
       "Route": [
@@ -612,7 +612,7 @@
           "Midre": "MIDRE"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I07",
       "DepartureAirport": "KBED",
       "STAR": "OUTLA1",
       "Route": [
@@ -674,7 +674,7 @@
           "Waiks": "WAIKS"
         }
       },
-      "AssignedApproach": "ILS Runway 5",
+      "AssignedApproach": "I05",
       "DepartureAirport": "KCDW",
       "STAR": "OUTLA1",
       "Route": [
@@ -751,7 +751,7 @@
           "Waiks": "WAIKS"
         }
       },
-      "AssignedApproach": "ILS Runway 5",
+      "AssignedApproach": "I05",
       "DepartureAirport": "KCDW",
       "STAR": "OUTLA1",
       "Route": [
@@ -843,7 +843,7 @@
           "Midre": "MIDRE"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I07",
       "DepartureAirport": "KMHT",
       "STAR": "OUTLA1",
       "Route": [
@@ -941,7 +941,7 @@
           "Midre": "MIDRE"
         }
       },
-      "AssignedApproach": "ILS Runway 7",
+      "AssignedApproach": "I07",
       "DepartureAirport": "KBED",
       "STAR": "OUTLA1",
       "Route": [
@@ -1023,7 +1023,7 @@
           "Waiks": "WAIKS"
         }
       },
-      "AssignedApproach": "ILS Runway 5",
+      "AssignedApproach": "I05",
       "DepartureAirport": "KCDW",
       "STAR": "OUTLA1",
       "Route": [

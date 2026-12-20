@@ -147,7 +147,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KVIS",
       "STAR": "PXN6",
       "Route": [
@@ -430,7 +430,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "DepartureAirport": "KSAN",
       "STAR": "EMZOH4",
       "Route": [
@@ -719,7 +719,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KABQ",
       "STAR": "OAKES3",
       "Route": [
@@ -1147,7 +1147,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KABQ",
       "STAR": "OAKES3",
       "Route": [
@@ -1557,7 +1557,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KABQ",
       "STAR": "OAKES3",
       "Route": [

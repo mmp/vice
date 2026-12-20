@@ -86,7 +86,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "ILS Runway 35R",
+      "AssignedApproach": "I5R",
       "DepartureAirport": "SKBO",
       "STAR": "MUNGI1",
       "Route": [
@@ -226,7 +226,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "ILS Runway 35R",
+      "AssignedApproach": "I5R",
       "DepartureAirport": "SKBO",
       "STAR": "MUNGI1",
       "Route": [
@@ -370,7 +370,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "RNAV Runway 36L",
+      "AssignedApproach": "R6L",
       "DepartureAirport": "KLAN",
       "STAR": "GRNCH5",
       "Route": [
@@ -496,7 +496,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "RNAV Runway 36L",
+      "AssignedApproach": "R6L",
       "DepartureAirport": "KONT",
       "STAR": "PRICY5",
       "Route": [
@@ -628,7 +628,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "ILS Runway 35R",
+      "AssignedApproach": "I5R",
       "DepartureAirport": "KSYR",
       "STAR": "SNFLD3",
       "Route": [
@@ -777,7 +777,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "ILS Runway 35R",
+      "AssignedApproach": "I5R",
       "DepartureAirport": "KBUF",
       "STAR": "SNFLD3",
       "Route": [
@@ -915,7 +915,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "RNAV Runway 36L",
+      "AssignedApproach": "R6L",
       "DepartureAirport": "KLAX",
       "STAR": "PRICY5",
       "Route": [
@@ -1051,7 +1051,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 36L",
+      "AssignedApproach": "_VIS36L",
       "DepartureAirport": "CYXE",
       "STAR": "GRNCH5",
       "Route": [
@@ -1149,7 +1149,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "RNAV Runway 36L",
+      "AssignedApproach": "R6L",
       "DepartureAirport": "CYYC",
       "STAR": "GRNCH5",
       "Route": [

@@ -347,6 +347,8 @@ func (c *ControlClient) StopStreamingSTT(lg *log.Logger) {
 			Processor:           parakeet.ProcessorDescription(),
 			Model:               sttModelFile,
 			ControllerRadioName: controllerRadioName,
+			Facility:            c.State.Facility,
+			ScenarioName:        c.State.ScenarioName,
 			AircraftContext:     aircraftCtx,
 		}
 		defer c.reportSTT(report, samples)

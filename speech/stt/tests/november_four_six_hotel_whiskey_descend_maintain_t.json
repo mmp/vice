@@ -28,7 +28,7 @@
         "visual one five": "15",
         "visual runway one five": "15"
       },
-      "AssignedApproach": "Visual Approach Runway 15",
+      "AssignedApproach": "_VIS15",
       "DepartureAirport": "KTEB",
       "Route": [
         "KFOK"
@@ -74,7 +74,7 @@
         "visual one five": "15",
         "visual runway one five": "15"
       },
-      "AssignedApproach": "Visual Approach Runway 15",
+      "AssignedApproach": "_VIS15",
       "DepartureAirport": "KART",
       "STAR": "NELIE4",
       "Route": [
@@ -159,7 +159,7 @@
         "visual one five": "15",
         "visual runway one five": "15"
       },
-      "AssignedApproach": "Visual Approach Runway 15",
+      "AssignedApproach": "_VIS15",
       "DepartureAirport": "KTEB",
       "Route": [
         "KFOK"
@@ -205,7 +205,7 @@
         "visual one five": "15",
         "visual runway one five": "15"
       },
-      "AssignedApproach": "Visual Approach Runway 15",
+      "AssignedApproach": "_VIS15",
       "DepartureAirport": "KTEB",
       "Route": [
         "KFOK"
@@ -251,7 +251,7 @@
         "visual one five": "15",
         "visual runway one five": "15"
       },
-      "AssignedApproach": "Visual Approach Runway 15",
+      "AssignedApproach": "_VIS15",
       "DepartureAirport": "KTEB",
       "Route": [
         "KFOK"
@@ -364,7 +364,7 @@
           "Yernu": "YERNU"
         }
       },
-      "AssignedApproach": "RNAV Runway 20",
+      "AssignedApproach": "R20",
       "DepartureAirport": "KBAF",
       "Route": [
         "GUUMP",
@@ -527,7 +527,7 @@
         "visual one five": "15",
         "visual runway one five": "15"
       },
-      "AssignedApproach": "Visual Approach Runway 15",
+      "AssignedApproach": "_VIS15",
       "DepartureAirport": "KTEB",
       "Route": [
         "KFOK"
@@ -661,7 +661,7 @@
           "Yernu": "YERNU"
         }
       },
-      "AssignedApproach": "RNAV Runway 20",
+      "AssignedApproach": "R20",
       "DepartureAirport": "KBAF",
       "Route": [
         "GUUMP",
@@ -783,7 +783,7 @@
           "Yernu": "YERNU"
         }
       },
-      "AssignedApproach": "RNAV Runway 20",
+      "AssignedApproach": "R20",
       "DepartureAirport": "KBAF",
       "Route": [
         "GUUMP",

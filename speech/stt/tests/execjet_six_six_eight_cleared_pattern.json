@@ -56,7 +56,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "27R",
       "DepartureAirport": "KTPA",
       "STAR": "PAATS4",
       "Route": [
@@ -181,7 +181,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "27R",
       "DepartureAirport": "KDFW",
       "STAR": "PAATS4",
       "Route": [
@@ -308,7 +308,7 @@
           "Wikav": "WIKAV"
         }
       },
-      "AssignedApproach": "ILS Runway 27R",
+      "AssignedApproach": "27R",
       "DepartureAirport": "KCVG",
       "STAR": "BOJID4",
       "Route": [

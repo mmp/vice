@@ -47,7 +47,7 @@
           "Wigus": "WIGUS"
         }
       },
-      "AssignedApproach": "ILS Runway 18",
+      "AssignedApproach": "I18",
       "DepartureAirport": "KCHA",
       "STAR": "RAYZZ3",
       "Route": [
@@ -323,7 +323,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "DepartureAirport": "KMIA",
       "STAR": "BLFRG3",
       "Route": [
@@ -412,7 +412,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "DepartureAirport": "KABE",
       "STAR": "BANGZ2",
       "Route": [
@@ -508,7 +508,7 @@
           "Utobe": "UTOBE"
         }
       },
-      "AssignedApproach": "RNAV Runway 22",
+      "AssignedApproach": "R22",
       "DepartureAirport": "KJAX",
       "Route": [
         "TIYOB",
@@ -631,7 +631,7 @@
           "Wigus": "WIGUS"
         }
       },
-      "AssignedApproach": "ILS Runway 18",
+      "AssignedApproach": "I18",
       "DepartureAirport": "KEYW",
       "STAR": "BLFRG3",
       "Route": [
@@ -739,7 +739,7 @@
           "ST PETERSBURG": "PIE"
         }
       },
-      "AssignedApproach": "ILS Runway 14",
+      "AssignedApproach": "I14",
       "DepartureAirport": "KMQS",
       "STAR": "LUBBR4",
       "Route": [
@@ -989,7 +989,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19L",
+      "AssignedApproach": "I9L",
       "DepartureAirport": "KPIT",
       "STAR": "DADES2",
       "Route": [
@@ -1109,7 +1109,7 @@
           "Zeshy": "ZESHY"
         }
       },
-      "AssignedApproach": "ILS Runway 19R",
+      "AssignedApproach": "I9R",
       "DepartureAirport": "KLAS",
       "STAR": "MAATY6",
       "Route": [

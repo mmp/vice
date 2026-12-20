@@ -79,7 +79,7 @@
           "Tester": "TESTR"
         }
       },
-      "AssignedApproach": "ILS Runway 3",
+      "AssignedApproach": "I3",
       "DepartureAirport": "KBIL",
       "Route": [
         "GTF",
@@ -268,7 +268,7 @@
           "Tester": "TESTR"
         }
       },
-      "AssignedApproach": "ILS Runway 3",
+      "AssignedApproach": "I3",
       "DepartureAirport": "KDEN",
       "Route": [
         "gtf",
@@ -400,7 +400,7 @@
           "Tester": "TESTR"
         }
       },
-      "AssignedApproach": "ILS Runway 3",
+      "AssignedApproach": "I3",
       "DepartureAirport": "KDEN",
       "Route": [
         "KGTF"

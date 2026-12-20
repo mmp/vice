@@ -152,7 +152,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "FROGZ5",
       "Route": [
         "ARRTT",
@@ -260,7 +260,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "STAR": "OLAHS3",
       "Route": [
         "OLAHS",
@@ -387,7 +387,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "VIICE2",
       "Route": [
         "NEKNE",
@@ -533,7 +533,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 12",
+      "AssignedApproach": "I12",
       "STAR": "BNFSH3",
       "Route": [
         "WOOSA",
@@ -644,7 +644,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "STAR": "CUUDA3",
       "Route": [
         "MACKL",

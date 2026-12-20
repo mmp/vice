@@ -120,7 +120,7 @@
           "Jatev": "JATEV"
         }
       },
-      "AssignedApproach": "RNAV Runway 33L",
+      "AssignedApproach": "R3L",
       "DepartureAirport": "KIAG",
       "Route": [
         "BDR",
@@ -194,7 +194,7 @@
           "Seth": "SETHE"
         }
       },
-      "AssignedApproach": "RNAV Runway 29",
+      "AssignedApproach": "R29",
       "DepartureAirport": "KATL",
       "Route": [
         "MAD",
@@ -297,7 +297,7 @@
           "Seth": "SETHE"
         }
       },
-      "AssignedApproach": "RNAV Runway 29",
+      "AssignedApproach": "R29",
       "DepartureAirport": "KATL",
       "Route": [
         "MAD",

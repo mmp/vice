@@ -196,7 +196,7 @@ function showSelected() {
     row('aircraft', '<span class="mono">' + esc(a.callsign) + '</span> · ' + esc(a.name) + ' · ' + esc(a.type)) +
     row('state', esc(a.state)) +
     row('altitude', a.altitude ? a.altitude + ' ft' : '') + row('heading', a.heading ? String(a.heading).padStart(3, '0') : '') +
-    row('assigned', [a.assignedAltitude ? a.assignedAltitude + ' ft' : '', a.assignedHeading ? 'heading ' + String(a.assignedHeading).padStart(3, '0') : '', esc(a.assignedApproach)].filter(Boolean).join(' · ')) +
+    row('assigned', [a.assignedAltitude ? a.assignedAltitude + ' ft' : '', a.assignedHeading ? 'heading ' + String(a.assignedHeading).padStart(3, '0') : '', a.assignedApproach ? '<span class="mono">' + esc(a.assignedApproach) + '</span>' : ''].filter(Boolean).join(' · ')) +
     row('SID / STAR', [esc(a.sid), esc(a.star)].filter(Boolean).join(' · ')) +
     row('route ahead', [fixDistances(a.route), a.headingLeg ? '<span class="dim">on a heading leg of its procedure</span>' : ''].filter(Boolean).join(' · ')) +
     row('approach fixes', (a.approachWaypoints || []).map(fixDistances).filter(Boolean).join('<br>')) +

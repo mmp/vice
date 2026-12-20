@@ -153,7 +153,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 34R",
+      "AssignedApproach": "I4R",
       "DepartureAirport": "KEUG",
       "STAR": "LONGZ4",
       "Route": [
@@ -434,7 +434,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 34R",
+      "AssignedApproach": "I4R",
       "DepartureAirport": "KMTJ",
       "STAR": "TBARR4",
       "Route": [
@@ -856,7 +856,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 35L",
+      "AssignedApproach": "I5L",
       "DepartureAirport": "KFAR",
       "STAR": "AALLE4",
       "Route": [

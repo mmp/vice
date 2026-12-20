@@ -140,7 +140,7 @@
           "turnt": "TURNT"
         }
       },
-      "AssignedApproach": "ILS Runway 20L",
+      "AssignedApproach": "I0L",
       "DepartureAirport": "KJAX",
       "STAR": "SWFFT3",
       "Route": [
@@ -265,7 +265,7 @@
           "turnt": "TURNT"
         }
       },
-      "AssignedApproach": "ILS Runway 20R",
+      "AssignedApproach": "I0R",
       "DepartureAirport": "KMDW",
       "STAR": "RYYMN4",
       "Route": [

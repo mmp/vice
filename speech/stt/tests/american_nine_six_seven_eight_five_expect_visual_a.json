@@ -76,7 +76,7 @@
           "Sikdu": "CIKDU"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 36",
+      "AssignedApproach": "_VIS36",
       "DepartureAirport": "KSYR",
       "STAR": "CHSLY9",
       "Route": [
@@ -227,7 +227,7 @@
           "Sikdu": "CIKDU"
         }
       },
-      "AssignedApproach": "ILS Runway 36",
+      "AssignedApproach": "I36",
       "DepartureAirport": "KEYW",
       "STAR": "STOCR7",
       "Route": [
@@ -363,7 +363,7 @@
           "Sikdu": "CIKDU"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 1L",
+      "AssignedApproach": "_VIS1L",
       "DepartureAirport": "KDFW",
       "STAR": "FILPZ7",
       "Route": [
@@ -497,7 +497,7 @@
           "Sikdu": "CIKDU"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 1L",
+      "AssignedApproach": "_VIS1L",
       "DepartureAirport": "KMSP",
       "STAR": "PARQR7",
       "Route": [
@@ -619,7 +619,7 @@
           "Sikdu": "CIKDU"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 36",
+      "AssignedApproach": "_VIS36",
       "DepartureAirport": "KBOS",
       "STAR": "CHSLY9",
       "Route": [
@@ -751,7 +751,7 @@
           "Sikdu": "CIKDU"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 1L",
+      "AssignedApproach": "_VIS1L",
       "DepartureAirport": "KAGS",
       "STAR": "JONZE8",
       "Route": [

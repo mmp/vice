@@ -66,7 +66,7 @@
           "Reduke": "RDUKE"
         }
       },
-      "AssignedApproach": "ILS Runway 33L",
+      "AssignedApproach": "I3L",
       "DepartureAirport": "KLGA",
       "STAR": "ROBUC3",
       "Route": [
@@ -181,7 +181,7 @@
           "Reduke": "RDUKE"
         }
       },
-      "AssignedApproach": "ILS Runway 33L",
+      "AssignedApproach": "I3L",
       "DepartureAirport": "KPHL",
       "STAR": "ROBUC3",
       "Route": [
@@ -301,7 +301,7 @@
           "Reduke": "RDUKE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 33R",
+      "AssignedApproach": "VA3R",
       "DepartureAirport": "KRKD",
       "Route": [
         "KBOS"
@@ -396,7 +396,7 @@
           "Reduke": "RDUKE"
         }
       },
-      "AssignedApproach": "ILS Runway 33L",
+      "AssignedApproach": "I3L",
       "DepartureAirport": "KBWI",
       "STAR": "ROBUC3",
       "Route": [

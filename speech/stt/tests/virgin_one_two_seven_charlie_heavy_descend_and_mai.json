@@ -97,7 +97,7 @@
           "Zalpo": "ZALPO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "RJTT",
       "STAR": "CAMRN5",
       "Route": [
@@ -204,7 +204,7 @@
           "Zalpo": "ZALPO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "KLAS",
       "STAR": "CAMRN5",
       "Route": [
@@ -311,7 +311,7 @@
           "Zalpo": "ZALPO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "KBUF",
       "STAR": "CAMRN5",
       "Route": [
@@ -418,7 +418,7 @@
           "Zalpo": "ZALPO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "OJAI",
       "STAR": "PARCH4",
       "Route": [
@@ -626,7 +626,7 @@
           "Zalpo": "ZALPO"
         }
       },
-      "AssignedApproach": "ILS Runway 22L",
+      "AssignedApproach": "I2L",
       "DepartureAirport": "EGCC",
       "STAR": "PARCH4",
       "Route": [

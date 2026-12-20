@@ -164,7 +164,7 @@
           "Ziled": "ZILED"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 28L",
+      "AssignedApproach": "_VIS28L",
       "DepartureAirport": "VIDP",
       "STAR": "PIRAT3",
       "Route": [
@@ -331,7 +331,7 @@
           "Ziled": "ZILED"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 28L",
+      "AssignedApproach": "_VIS28L",
       "DepartureAirport": "KSEA",
       "STAR": "BDEGA4",
       "Route": [

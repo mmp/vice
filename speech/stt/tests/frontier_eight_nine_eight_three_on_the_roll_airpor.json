@@ -87,7 +87,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "ILS Runway 35R",
+      "AssignedApproach": "I5R",
       "DepartureAirport": "TTPP",
       "STAR": "MUNGI1",
       "Route": [
@@ -236,7 +236,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "RNAV Runway 36L",
+      "AssignedApproach": "R6L",
       "DepartureAirport": "KDEN",
       "STAR": "PRICY5",
       "Route": [
@@ -361,7 +361,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "RNAV Runway 36L",
+      "AssignedApproach": "R6L",
       "DepartureAirport": "KGRR",
       "STAR": "GRNCH5",
       "Route": [
@@ -487,7 +487,7 @@
           "Rutney": "RUTNE"
         }
       },
-      "AssignedApproach": "ILS Runway 35R",
+      "AssignedApproach": "I5R",
       "DepartureAirport": "KILG",
       "STAR": "SNFLD3",
       "Route": [

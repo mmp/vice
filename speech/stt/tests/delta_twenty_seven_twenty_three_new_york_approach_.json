@@ -121,7 +121,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "PROUD2",
       "Route": [
         "KLGA"
@@ -189,7 +189,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "PROUD2",
       "Route": [
         "TYKES",
@@ -255,7 +255,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "MIP4",
       "Route": [
         "KLGA"
@@ -347,7 +347,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "MIP4",
       "Route": [
         "PROUD",
@@ -409,7 +409,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "VADDR1",
       "Route": [
         "KLGA"
@@ -501,7 +501,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "PROUD2",
       "Route": [
         "KLGA"
@@ -662,7 +662,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "VADDR1",
       "Route": [
         "HAARP",
@@ -724,7 +724,7 @@
           "Pargs": "PARGS"
         }
       },
-      "AssignedApproach": "ILS Runway 22",
+      "AssignedApproach": "I22",
       "STAR": "PROUD2",
       "Route": [
         "GREKO",

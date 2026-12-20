@@ -123,7 +123,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 12",
+      "AssignedApproach": "I12",
       "DepartureAirport": "EGLL",
       "STAR": "BNFSH3",
       "Route": [
@@ -260,7 +260,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "DepartureAirport": "MROC",
       "STAR": "SNDBR3",
       "Route": [
@@ -434,7 +434,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "DepartureAirport": "TJSJ",
       "STAR": "VIICE2",
       "Route": [
@@ -539,7 +539,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "DepartureAirport": "TJSJ",
       "STAR": "OLAHS3",
       "Route": [
@@ -729,7 +729,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "DepartureAirport": "EGLL",
       "STAR": "BNFSH3",
       "Route": [
@@ -829,7 +829,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "DepartureAirport": "KCLE",
       "STAR": "CUUDA3",
       "Route": [
@@ -916,7 +916,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10R",
+      "AssignedApproach": "I0R",
       "DepartureAirport": "MMUN",
       "STAR": "TEEKY4",
       "Route": [

@@ -73,7 +73,7 @@
           "spanky": "SPNKE"
         }
       },
-      "AssignedApproach": "ILS Runway 6",
+      "AssignedApproach": "I6",
       "DepartureAirport": "KPOU",
       "STAR": "SHFTY6",
       "Route": [
@@ -204,7 +204,7 @@
           "fly qt": "FLYQT"
         }
       },
-      "AssignedApproach": "RNAV Y Runway 5",
+      "AssignedApproach": "RY5",
       "DepartureAirport": "KEGV",
       "STAR": "SHFTY6",
       "Route": [
@@ -340,7 +340,7 @@
           "fly qt": "FLYQT"
         }
       },
-      "AssignedApproach": "RNAV Y Runway 5",
+      "AssignedApproach": "RY5",
       "DepartureAirport": "KOKC",
       "STAR": "SHFTY6",
       "Route": [

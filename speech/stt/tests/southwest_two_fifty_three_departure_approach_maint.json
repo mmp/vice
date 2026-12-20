@@ -145,7 +145,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 35L",
+      "AssignedApproach": "I5L",
       "DepartureAirport": "KASE",
       "STAR": "SSKII4",
       "Route": [
@@ -612,7 +612,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 34R",
+      "AssignedApproach": "I4R",
       "DepartureAirport": "KEGE",
       "STAR": "LONGZ4",
       "Route": [
@@ -897,7 +897,7 @@
           "Fronz": "FRONZ"
         }
       },
-      "AssignedApproach": "ILS Runway 35L",
+      "AssignedApproach": "I5L",
       "DepartureAirport": "KFAR",
       "STAR": "AALLE4",
       "Route": [

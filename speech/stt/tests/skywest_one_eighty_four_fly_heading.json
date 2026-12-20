@@ -85,7 +85,7 @@
           "chain": "CHAIN"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "DepartureAirport": "KLAS",
       "Altitude": 6000,
       "Heading": 10,
@@ -150,7 +150,7 @@
           "Chapel": "CHAPL"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "Route": [
         "KJKE",
         "KJKE"
@@ -222,7 +222,7 @@
           "Chapel": "CHAPL"
         }
       },
-      "AssignedApproach": "ILS Runway 27",
+      "AssignedApproach": "I27",
       "Route": [
         "KJKE",
         "KJKE"
@@ -312,7 +312,7 @@
           "Woody": "WOODY"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KCOS",
       "Route": [
         "KAAC"
@@ -397,7 +397,7 @@
           "Woody": "WOODY"
         }
       },
-      "AssignedApproach": "ILS Runway 28R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KDAL",
       "Route": [
         "RUSTY",

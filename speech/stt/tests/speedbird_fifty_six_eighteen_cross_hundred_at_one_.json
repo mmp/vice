@@ -59,7 +59,7 @@
           "Zutox": "ZUTOX"
         }
       },
-      "AssignedApproach": "ILS Runway 10",
+      "AssignedApproach": "I10",
       "DepartureAirport": "KIAD",
       "Route": [
         "KSAV"
@@ -129,7 +129,7 @@
           "Rolf": "ROLFF"
         }
       },
-      "AssignedApproach": "RNAV Runway 3",
+      "AssignedApproach": "R3",
       "DepartureAirport": "KEWR",
       "Route": [
         "ROLFF",
@@ -237,7 +237,7 @@
           "Rolf": "ROLFF"
         }
       },
-      "AssignedApproach": "RNAV Runway 3",
+      "AssignedApproach": "R3",
       "DepartureAirport": "KLGA",
       "Route": [
         "ROLFF",

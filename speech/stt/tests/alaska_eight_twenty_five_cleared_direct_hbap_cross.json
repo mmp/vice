@@ -159,7 +159,7 @@
           "Zusly": "XUSLY"
         }
       },
-      "AssignedApproach": "RNAV Y Runway 8L",
+      "AssignedApproach": "Y8L",
       "DepartureAirport": "PHLI",
       "STAR": "BOOKE8",
       "Route": [
@@ -421,7 +421,7 @@
           "Zusly": "XUSLY"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 4R",
+      "AssignedApproach": "Z4R",
       "DepartureAirport": "KLAX",
       "STAR": "MAGGI3",
       "Route": [
@@ -596,7 +596,7 @@
           "Zusly": "XUSLY"
         }
       },
-      "AssignedApproach": "ILS Runway 8L",
+      "AssignedApproach": "I8L",
       "DepartureAirport": "KSFO",
       "STAR": "MAGGI3",
       "Route": [

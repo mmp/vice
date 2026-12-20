@@ -120,7 +120,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "FROGZ5",
       "Route": [
         "ARRTT",
@@ -254,7 +254,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "FROGZ5",
       "Route": [
         "GRITT",
@@ -392,7 +392,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "VIICE2",
       "Route": [
         "VIICE",
@@ -497,7 +497,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "STAR": "OLAHS3",
       "Route": [
         "KEVEY",
@@ -587,7 +587,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "STAR": "CUUDA3",
       "Route": [
         "MACKL",
@@ -675,7 +675,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "STAR": "TEEKY4",
       "Route": [
         "HEEZE",
@@ -799,7 +799,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "BNFSH3",
       "Route": [
         "CASTT",
@@ -936,7 +936,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "VIICE2",
       "Route": [
         "BILZZ",
@@ -1175,7 +1175,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 9",
+      "AssignedApproach": "I9",
       "STAR": "SNDBR3",
       "Route": [
         "MOREA",
@@ -1312,7 +1312,7 @@
           "copra": "COPRA"
         }
       },
-      "AssignedApproach": "ILS Runway 12",
+      "AssignedApproach": "I12",
       "STAR": "BNFSH3",
       "Route": [
         "BLYMY",
@@ -1415,7 +1415,7 @@
           "gamvy": "GAMVE"
         }
       },
-      "AssignedApproach": "ILS Runway 10L",
+      "AssignedApproach": "I0L",
       "STAR": "CUUDA3",
       "Route": [
         "BEPAC",

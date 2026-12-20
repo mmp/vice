@@ -161,7 +161,7 @@
           "swag": "SWWAG"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 6",
+      "AssignedApproach": "RZ6",
       "DepartureAirport": "KCNO",
       "Route": [
         "TRRIP",
@@ -328,7 +328,7 @@
           "swag": "SWWAG"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 6",
+      "AssignedApproach": "RZ6",
       "DepartureAirport": "KCNO",
       "Route": [
         "TRRIP",
@@ -558,7 +558,7 @@
           "swag": "SWWAG"
         }
       },
-      "AssignedApproach": "RNAV Z Runway 6",
+      "AssignedApproach": "RZ6",
       "DepartureAirport": "KCNO",
       "Route": [
         "TRRIP",

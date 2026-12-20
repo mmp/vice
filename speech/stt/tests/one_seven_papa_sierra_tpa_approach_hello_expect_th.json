@@ -42,7 +42,7 @@
           "Retme": "RETME"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 28",
+      "AssignedApproach": "_VIS28",
       "Route": [
         "LAL",
         "KLAL"
@@ -210,7 +210,7 @@
           "Retme": "RETME"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 28",
+      "AssignedApproach": "_VIS28",
       "Route": [
         "LAL",
         "KLAL"
@@ -257,7 +257,7 @@
           "Retme": "RETME"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 28",
+      "AssignedApproach": "_VIS28",
       "Route": [
         "LAL",
         "KLAL"

@@ -18,7 +18,7 @@ func TestVisualHeardRulesOutOtherApproaches(t *testing.T) {
 		"Southwest 818": {
 			Callsign:            "SWA818",
 			State:               "arrival",
-			AssignedApproach:    "ILS Y Runway 10R",
+			AssignedApproach:    "I0R",
 			CandidateApproaches: map[string]string{"ILS Y Runway 10R": "I0R", "RNAV Y Runway 10L": "RY0L"},
 			CandidateVisualApproaches: map[string]string{
 				"visual approach runway one zero left":  "10L",
@@ -460,7 +460,7 @@ func TestAssignedApproachPreference(t *testing.T) {
 						"ILS Runway 10L": "I0L",
 						"ILS Runway 10R": "I0R",
 					},
-					AssignedApproach: "ILS Runway 10R", // Expecting 10 Right
+					AssignedApproach: "I0R", // Expecting 10 Right
 				},
 			},
 			expected: "JBU6095 ABUNKR/CI0R", // Should match 10R, not 10L
@@ -477,7 +477,7 @@ func TestAssignedApproachPreference(t *testing.T) {
 						"ILS Runway 28C": "I28C",
 						"ILS Runway 28R": "I28R",
 					},
-					AssignedApproach: "ILS Runway 28C", // Expected center, but pilot said left
+					AssignedApproach: "I28C", // Expected center, but pilot said left
 				},
 			},
 			expected: "DAL456 CI28L", // Should match what was actually said (left)
@@ -633,7 +633,7 @@ func TestApproachKindAlone(t *testing.T) {
 
 	approaches := map[string]string{"ILS Runway 24R": "I4R", "ILS Runway 25L": "I5L", "RNAV Y Runway 24R": "RY4R"}
 	expecting := Aircraft{Altitude: 6000, State: "arrival", CandidateApproaches: approaches,
-		AssignedApproach: "ILS Runway 24R", Fixes: map[string]string{"circus": "CRCUS"}}
+		AssignedApproach: "I4R", Fixes: map[string]string{"circus": "CRCUS"}}
 	for _, tt := range []struct{ words, expected string }{
 		{"cleared ils approach", "C"},
 		{"cleared straight in ils approach", "CSI"},

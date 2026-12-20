@@ -162,7 +162,7 @@
           "Ziled": "ZILED"
         }
       },
-      "AssignedApproach": "ILS Runway 28L",
+      "AssignedApproach": "I8L",
       "DepartureAirport": "VIDP",
       "STAR": "PIRAT3",
       "Route": [
@@ -455,7 +455,7 @@
         "dumbarton bridges": "DumbartonBridges",
         "san mateo bridge": "SanMateoBridge"
       },
-      "AssignedApproach": "Quiet Bridge Visual Runway 28R",
+      "AssignedApproach": "QBR",
       "DepartureAirport": "KMIA",
       "STAR": "DYAMD5",
       "Route": [
@@ -751,7 +751,7 @@
           "Ziled": "ZILED"
         }
       },
-      "AssignedApproach": "ILS Runway 28L",
+      "AssignedApproach": "I8L",
       "DepartureAirport": "KSAN",
       "STAR": "SERFR4",
       "Route": [
@@ -1048,7 +1048,7 @@
           "Ziled": "ZILED"
         }
       },
-      "AssignedApproach": "ILS Runway 28L",
+      "AssignedApproach": "I8L",
       "DepartureAirport": "KLAX",
       "STAR": "SERFR4",
       "Route": [
@@ -1346,7 +1346,7 @@
         "dumbarton bridges": "DumbartonBridges",
         "san mateo bridge": "SanMateoBridge"
       },
-      "AssignedApproach": "Quiet Bridge Visual Runway 28R",
+      "AssignedApproach": "QBR",
       "DepartureAirport": "KDEN",
       "STAR": "DYAMD5",
       "Route": [
@@ -1611,7 +1611,7 @@
         "dumbarton bridges": "DumbartonBridges",
         "san mateo bridge": "SanMateoBridge"
       },
-      "AssignedApproach": "Quiet Bridge Visual Runway 28R",
+      "AssignedApproach": "QBR",
       "DepartureAirport": "KCMH",
       "STAR": "DYAMD5",
       "Route": [
@@ -1884,7 +1884,7 @@
           "Ziled": "ZILED"
         }
       },
-      "AssignedApproach": "ILS Runway 28L",
+      "AssignedApproach": "I8L",
       "DepartureAirport": "KSNA",
       "STAR": "SERFR4",
       "Route": [

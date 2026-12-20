@@ -41,10 +41,10 @@ func TestCallsignMatchingPriority(t *testing.T) {
 			aircraft: map[string]Aircraft{
 				"JetBlue eight 13": {Callsign: "JBU813", State: "arrival",
 					CandidateApproaches: map[string]string{"ILS Runway 4R": "I4R"},
-					AssignedApproach:    "ILS Runway 4R"},
+					AssignedApproach:    "I4R"},
 				"JetBlue 44 86": {Callsign: "JBU4486", State: "arrival",
 					CandidateApproaches: map[string]string{"ILS Runway 4R": "I4R"},
-					AssignedApproach:    "ILS Runway 4R"},
+					AssignedApproach:    "I4R"},
 			},
 			expected: "JBU813 CI4R",
 		},

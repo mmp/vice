@@ -64,7 +64,7 @@
           "squeeze": "SQUEZ"
         }
       },
-      "AssignedApproach": "RNAV Visual Runway 30L",
+      "AssignedApproach": "V3L",
       "STAR": "HUUTY1",
       "Route": [
         "CNYON",
@@ -231,7 +231,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "PINNG1",
       "Route": [
         "BRDEY",
@@ -504,7 +504,7 @@
           "Scade": "SCADE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 25L",
+      "AssignedApproach": "_VIS25L",
       "STAR": "HYDRR1",
       "Route": [
         "AGGLA",

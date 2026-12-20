@@ -72,7 +72,7 @@
           "worek": "WOREK"
         }
       },
-      "AssignedApproach": "ILS Y Runway 2",
+      "AssignedApproach": "IY2",
       "DepartureAirport": "PHLI",
       "STAR": "CAMPS4",
       "Route": [
@@ -189,7 +189,7 @@
           "worek": "WOREK"
         }
       },
-      "AssignedApproach": "ILS Z Runway 2",
+      "AssignedApproach": "IZ2",
       "DepartureAirport": "KSAN",
       "STAR": "LNDHY1",
       "Route": [

@@ -155,7 +155,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 24R",
+      "AssignedApproach": "I4R",
       "STAR": "IRNMN2",
       "Route": [
         "JUUSE",
@@ -307,7 +307,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "ANJLL4",
       "Route": [
         "KRAIN",
@@ -611,7 +611,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "ANJLL4",
       "Route": [
         "SEAVU",
@@ -765,7 +765,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "ANJLL4",
       "Route": [
         "DYMMO",
@@ -918,7 +918,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "HLYWD1",
       "Route": [
         "KRAIN",
@@ -1068,7 +1068,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 24R",
+      "AssignedApproach": "I4R",
       "STAR": "IRNMN2",
       "Route": [
         "MERCE",
@@ -1376,7 +1376,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "OLAAA2",
       "Route": [
         "SLI",
@@ -1522,7 +1522,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "HLYWD1",
       "Route": [
         "GAATE",
@@ -1677,7 +1677,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 24R",
+      "AssignedApproach": "I4R",
       "STAR": "IRNMN2",
       "Route": [
         "GADDO",
@@ -1739,7 +1739,7 @@
           "SEAL BEACH": "SLI"
         }
       },
-      "AssignedApproach": "Localizer Runway 25",
+      "AssignedApproach": "L25",
       "STAR": "IRNMN2",
       "Route": [
         "DAHJR",
@@ -1893,7 +1893,7 @@
           "snack": "SNNAK"
         }
       },
-      "AssignedApproach": "ILS Runway 25L",
+      "AssignedApproach": "I5L",
       "STAR": "ANJLL4",
       "Route": [
         "SEAVU",
@@ -1962,7 +1962,7 @@
           "SEAL BEACH": "SLI"
         }
       },
-      "AssignedApproach": "Localizer Runway 25",
+      "AssignedApproach": "L25",
       "STAR": "IRNMN2",
       "Route": [
         "DAHJR",

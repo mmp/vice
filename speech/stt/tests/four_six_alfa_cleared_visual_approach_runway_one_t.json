@@ -141,7 +141,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "PIRAT3",
       "Route": [
         "KOAK"
@@ -286,7 +286,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "OAKES3",
       "Route": [
         "PRFCT",
@@ -585,7 +585,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "OAKES3",
       "Route": [
         "FFIST",
@@ -733,7 +733,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "WNDSR2",
       "Route": [
         "KOAK"
@@ -883,7 +883,7 @@
           "grove": "GROVE"
         }
       },
-      "AssignedApproach": "ILS Runway 30",
+      "AssignedApproach": "I30",
       "STAR": "EMZOH4",
       "Route": [
         "MYNEE",
@@ -935,7 +935,7 @@
           "rilre": "RILRE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 13",
+      "AssignedApproach": "_VIS13",
       "Route": [
         "HYP",
         "KMER"
@@ -981,7 +981,7 @@
           "rilre": "RILRE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 13",
+      "AssignedApproach": "_VIS13",
       "Route": [
         "HYP",
         "KMER"
@@ -1025,7 +1025,7 @@
           "rilre": "RILRE"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 13",
+      "AssignedApproach": "_VIS13",
       "Route": [
         "HYP",
         "KMER"

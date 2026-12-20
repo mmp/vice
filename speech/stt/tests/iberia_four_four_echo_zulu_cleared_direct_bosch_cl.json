@@ -93,7 +93,7 @@
           "Yaggo": "YAGGO"
         }
       },
-      "AssignedApproach": "ILS Runway 17L",
+      "AssignedApproach": "I7L",
       "DepartureAirport": "CYUL",
       "STAR": "GTOUT1",
       "Route": [
@@ -300,7 +300,7 @@
           "Yaggo": "YAGGO"
         }
       },
-      "AssignedApproach": "ILS Runway 18R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "CYYZ",
       "STAR": "GRNCH5",
       "Route": [
@@ -484,7 +484,7 @@
           "Yaggo": "YAGGO"
         }
       },
-      "AssignedApproach": "Visual Approach Runway 18R",
+      "AssignedApproach": "_VIS18R",
       "DepartureAirport": "KSAN",
       "STAR": "PRICY5",
       "Route": [
@@ -601,7 +601,7 @@
           "Yaggo": "YAGGO"
         }
       },
-      "AssignedApproach": "ILS Runway 18R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KSEA",
       "STAR": "GRNCH5",
       "Route": [
@@ -775,7 +775,7 @@
           "Yaggo": "YAGGO"
         }
       },
-      "AssignedApproach": "ILS Runway 17L",
+      "AssignedApproach": "I7L",
       "DepartureAirport": "LEMD",
       "STAR": "ALYNA4",
       "Route": [
@@ -1059,7 +1059,7 @@
           "Yaggo": "YAGGO"
         }
       },
-      "AssignedApproach": "ILS Runway 18R",
+      "AssignedApproach": "I8R",
       "DepartureAirport": "KPHX",
       "STAR": "PRICY5",
       "Route": [

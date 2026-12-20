@@ -144,22 +144,15 @@ func (tf TestFile) BuildAircraftMap() map[string]Aircraft {
 		if ac.AddressingForm == sim.AddressingFormTypeTrailing3 && !strings.HasSuffix(ac.Callsign, "/T") {
 			ac.Callsign += "/T"
 		}
-		if ac.AssignedApproach != "" && len(ac.ApproachFixes) > 0 {
-			for fullName, apprID := range ac.CandidateApproaches {
-				approachFixes, ok := ac.ApproachFixes[apprID]
-				if !strings.EqualFold(fullName, ac.AssignedApproach) || !ok {
-					continue
+		if approachFixes, ok := ac.ApproachFixes[ac.AssignedApproach]; ok {
+			fixes := make(map[string]string, len(ac.Fixes)+len(approachFixes))
+			maps.Copy(fixes, ac.Fixes)
+			for spoken, fix := range approachFixes {
+				if _, exists := fixes[spoken]; !exists {
+					fixes[spoken] = fix
 				}
-				fixes := make(map[string]string, len(ac.Fixes)+len(approachFixes))
-				maps.Copy(fixes, ac.Fixes)
-				for spoken, fix := range approachFixes {
-					if _, exists := fixes[spoken]; !exists {
-						fixes[spoken] = fix
-					}
-				}
-				ac.Fixes = fixes
-				break
 			}
+			ac.Fixes = fixes
 		}
 		aircraft[key] = ac
 	}
