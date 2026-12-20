@@ -88,6 +88,7 @@ func (ep *Scope) makeMaps(client *client.ControlClient, lg *log.Logger) {
 		return
 	}
 
+	ep.geomapNames = slices.Sorted(maps.Keys(vmf.ERAMMapGroups))
 	ep.setVideoMapGroup(vmf, ps.VideoMapGroup, ss.Facility)
 
 	for _, name := range ss.ControllerDefaultVideoMaps {
@@ -142,16 +143,10 @@ func combine(x, y, sep string) string {
 ///////////////////////////////////////////////////////////////////////////
 // MR - Map Request Handlers
 
-func handleMapRequestList(ep *Scope, ctx *scope.Context) (CommandStatus, error) {
-	vmf, err := ctx.Client.LoadVideoMapLibrary(ctx.Client.State.ControllerVideoMapFile)
-	if err != nil {
-		return CommandStatus{}, err
-	}
-
-	visibleNames := slices.Collect(maps.Keys(vmf.ERAMMapGroups))
+func handleMapRequestList(ep *Scope) CommandStatus {
 	return CommandStatus{
-		responseArea: []string{fmt.Sprintf("AVAILABLE GEOMAPS: %s", strings.Join(visibleNames, " "))},
-	}, nil
+		responseArea: []string{fmt.Sprintf("AVAILABLE GEOMAPS: %s", strings.Join(ep.geomapNames, " "))},
+	}
 }
 
 func handleMapRequestLoad(ep *Scope, ctx *scope.Context, groupName string) (CommandStatus, error) {

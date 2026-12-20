@@ -32,6 +32,9 @@ type Scope struct {
 
 	systemFont [11]*renderer.Font
 
+	// geomapNames are the names of the facility's geomap groups, kept so
+	// that listing them does not decode the whole video map library.
+	geomapNames   []string
 	allVideoMaps  []videomaps.ERAMMap
 	bcgNames      []string // current group's bcgMenu; index-stable, may include empty slots
 	videoMapLabel string
