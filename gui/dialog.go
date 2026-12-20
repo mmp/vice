@@ -12,7 +12,6 @@ import (
 	"github.com/mmp/vice/util"
 
 	"github.com/AllenDang/cimgui-go/imgui"
-	"github.com/ncruces/zenity"
 )
 
 // ModalDialog is a modal dialog box: while one is up, it is the only thing the
@@ -203,10 +202,8 @@ func DrawDirectoryPicker(label, id string, dir *string) (bool, error) {
 
 	imgui.SameLine()
 	if imgui.Button("Select##" + id) {
-		p, err := zenity.SelectFile(zenity.Title("Select "+label), zenity.Directory())
-		if err == zenity.ErrCanceled {
-			return false, nil
-		} else if err != nil || p == "" {
+		p, err := selectDirectory("Select " + label)
+		if err != nil || p == "" {
 			return false, err
 		}
 		*dir = p

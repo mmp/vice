@@ -5,6 +5,7 @@
 package client
 
 import (
+	"context"
 	"errors"
 	"log/slog"
 	"net"
@@ -110,7 +111,15 @@ func (cm *ConnectionManager) launchLocalServer(serverAddress string, lg *log.Log
 	rpcPort, errorLogger := server.LaunchServerAsync(config, lg)
 
 	if !errorLogger.HaveErrors() {
-		client, err := getClient(net.JoinHostPort("localhost", strconv.Itoa(rpcPort)), lg)
+		// The local server is in this process, so the connection is always
+		// TCP, even in the browser, where Go's network exists only inside
+		// the program.
+		hostname := net.JoinHostPort("localhost", strconv.Itoa(rpcPort))
+		var client *RPCClient
+		conn, err := net.Dial("tcp", hostname)
+		if err == nil {
+			client, err = makeRPCClient(conn, hostname, lg)
+		}
 		if err != nil {
 			errorLogger.Error(err)
 		} else {
@@ -439,7 +448,7 @@ func (s *Server) GetRunningSims() map[string]*server.RunningSim {
 }
 
 func getClient(hostname string, lg *log.Logger) (*RPCClient, error) {
-	conn, err := net.Dial("tcp", hostname)
+	conn, err := util.DialServer(context.Background(), hostname)
 	if err != nil {
 		return nil, err
 	}
@@ -497,7 +506,9 @@ func ReportCrashesTo(hostname string, lg *log.Logger) {
 	lg.SetCrashReportDialer(func() (*rpc.Client, error) {
 		// A crashing program is waiting on this, so don't leave it to the
 		// operating system's much longer connection timeout.
-		conn, err := net.DialTimeout("tcp", hostname, 5*time.Second)
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		conn, err := util.DialServer(ctx, hostname)
 		if err != nil {
 			return nil, err
 		}

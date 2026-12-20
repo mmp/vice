@@ -475,8 +475,7 @@ func (r *rpcBackend) connect(stale *rpc.Client) (*rpc.Client, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
 	defer cancel()
 
-	var d net.Dialer
-	conn, err := d.DialContext(ctx, "tcp", r.serverAddress)
+	conn, err := util.DialServer(ctx, r.serverAddress)
 	if err != nil {
 		r.dialErr = fmt.Errorf("unable to connect to WX server %s: %w", r.serverAddress, err)
 		r.dialTime = time.Now()
