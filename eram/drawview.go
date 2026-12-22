@@ -270,10 +270,10 @@ type Row struct {
 	OnClick func(c RowClick)
 
 	// AfterDraw is called after the row content is drawn, with the row's
-	// full extent and the baseline position where the body text starts.
+	// full extent and the baseline position where the row's text starts.
 	// Used by callers to add per-row decorations (e.g. AltimSet's altimeter
 	// underline).
-	AfterDraw func(extent math.Extent2D, bodyOrigin [2]float32, b *ViewBuilders)
+	AfterDraw func(extent math.Extent2D, textOrigin [2]float32, b *ViewBuilders)
 }
 
 ///////////////////////////////////////////////////////////////////////////

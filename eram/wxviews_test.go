@@ -89,12 +89,32 @@ func TestAltimSetStations(t *testing.T) {
 	}
 }
 
-// The ALTIM SET view gives the observation time in UTC, whatever zone the
-// METAR's time was decoded in.
-func TestAltimSetTimeIsUTC(t *testing.T) {
+// An ALTIM SET entry gives the observation time in UTC, whatever zone the
+// METAR's time was decoded in. It flags a stale time and a setting below
+// 29.92, and shows -M- for a report that is too old to use or missing
+// (4.2.1.1.2, 9.4).
+func TestAltimSetEntry(t *testing.T) {
 	obs := time.Date(2026, 10, 20, 22, 37, 0, 0, time.UTC)
-	metar := wx.METAR{Time: obs.In(time.FixedZone("EDT", -4*60*60))}
-	if ts, _, _ := altimMetarForDisplay(metar); ts != "2237" {
-		t.Errorf("got time %q; want %q", ts, "2237")
+	metar := func(hPa float32) wx.METAR {
+		return wx.METAR{Time: obs.In(time.FixedZone("EDT", -4*60*60)), Altimeter: hPa}
+	}
+	for _, tc := range []struct {
+		name  string
+		metar wx.METAR
+		ok    bool
+		age   time.Duration
+		want  altimSetEntry
+	}{
+		{"current", metar(1016), true, 10 * time.Minute, altimSetEntry{time: "2237", setting: "000"}},
+		{"below standard", metar(1009), true, 10 * time.Minute,
+			altimSetEntry{time: "2237", setting: "980", belowStandard: true}},
+		{"stale", metar(1016), true, 66 * time.Minute, altimSetEntry{time: "2237", setting: "000", staleTime: true}},
+		{"too old", metar(1009), true, 121 * time.Minute, altimSetEntry{time: "0037", setting: "-M-"}},
+		{"no altimeter", metar(0), true, 10 * time.Minute, altimSetEntry{setting: "-M-"}},
+		{"no report", wx.METAR{}, false, 0, altimSetEntry{setting: "-M-"}},
+	} {
+		if got := makeAltimSetEntry(tc.metar, tc.ok, obs.Add(tc.age)); got != tc.want {
+			t.Errorf("%s: got %+v; want %+v", tc.name, got, tc.want)
+		}
 	}
 }

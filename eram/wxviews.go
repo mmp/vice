@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
@@ -78,8 +79,13 @@ func (ep *Scope) addAltimSetStation(icao av.ICAOAirportCode) {
 	}
 }
 
-// altimSetEntryChars is the width of an ALTIM SET entry.
-const altimSetEntryChars = len("MMMM   1353 999  ")
+// The columns of an ALTIM SET entry, in characters: the station, the
+// observation time, and the altimeter setting (figure 4-8).
+const (
+	altimSetTimeCol    = len("MMMMM   ")
+	altimSetSettingCol = len("MMMMM   1353  ")
+	altimSetEntryChars = len("MMMMM   1353  999")
+)
 
 // altimSetTearOffs are the tear-offs of the ALTIM SET view's entries, by
 // ICAO code.
@@ -119,62 +125,78 @@ func (ep *Scope) removeAltimSetEntry(idx int) {
 	ep.AltimSetAirports = ep.AltimSetAirports[:n]
 }
 
-// altimRow builds one ALTIM SET row from an airport's METAR (or a missing-data
-// placeholder). The altimeter portion is underlined via AfterDraw when below
-// the standard 29.92 inHg. The tear-off bar and row color are filled in by
-// the View; this function just constructs the row text and the AfterDraw
-// underline.
+// altimRow builds one ALTIM SET row. Its text is the row's Label, which is
+// not word-wrapped, so the columns keep their spacing.
 func (ep *Scope) altimRow(ctx *scope.Context, icao av.ICAOAirportCode) Row {
+	metar, ok := ctx.Client.State.METAR[icao]
+	e := makeAltimSetEntry(metar, ok, ctx.Client.State.SimTime.Time())
+	label := fmt.Sprintf("%-5s   %4s  %3s", db.AirportDisplayId(icao), e.time, e.setting)
+	row := Row{TearOff: string(icao), Label: label}
+	if !e.staleTime && !e.belowStandard {
+		return row
+	}
+
 	ps := ep.currentPrefs()
 	font := ep.ERAMFont(ps.AltimSet.Font)
-	textWidth := func(s string) float32 { return font.LayoutBounds(s, 0).Width() }
 	color := ep.viewTextColor(ps.AltimSet.Bright)
-
-	displayID := db.AirportDisplayId(icao)
-	metar, hasMetar := ctx.Client.State.METAR[icao]
-	if !hasMetar {
-		return Row{TearOff: string(icao), Body: fmt.Sprintf("%-4s   -M-  ", displayID)}
+	cw := charWidth(font)
+	// The underline is 2px below the bottom of the digits' ink, so it
+	// follows the glyphs' descent at every font size.
+	inkBottom := font.InkBounds("0123456789", 0).P0[1]
+	underline := func(origin [2]float32, col, n int, b *ViewBuilders) {
+		x, y := origin[0]+float32(col)*cw, origin[1]+inkBottom-2
+		b.Ld.AddLine([2]float32{x, y}, [2]float32{x + float32(n)*cw, y}, color)
 	}
-	timeStr, altStr, altRaw := altimMetarForDisplay(metar)
-	prefix := fmt.Sprintf("%-4s  ", displayID)
-	timeField := fmt.Sprintf("%4s", timeStr)
-	mid := " "
-	altField := fmt.Sprintf("%3s", altStr)
-	line := prefix + timeField + mid + altField + "  "
-
-	row := Row{TearOff: string(icao), Body: line}
-	if altRaw > 0 && altRaw < 2992 && altStr != "..." {
-		offsetX := textWidth(prefix) + textWidth(timeField) + textWidth(mid)
-		fieldW := textWidth(altField)
-		// Position the underline 2px below the ink bottom of the digits so it
-		// tracks the actual glyph descent across font sizes.
-		inkBottom := font.InkBounds(altField, 0).P0[1]
-		row.AfterDraw = func(_ math.Extent2D, bodyOrigin [2]float32, b *ViewBuilders) {
-			uy := bodyOrigin[1] + inkBottom - 2
-			ux := bodyOrigin[0] + offsetX
-			b.Ld.AddLine([2]float32{ux, uy}, [2]float32{ux + fieldW, uy}, color)
+	row.AfterDraw = func(_ math.Extent2D, origin [2]float32, b *ViewBuilders) {
+		if e.staleTime {
+			underline(origin, altimSetTimeCol, len(e.time), b)
+		}
+		if e.belowStandard {
+			underline(origin, altimSetSettingCol, len(e.setting), b)
 		}
 	}
 	return row
 }
 
-// altimMetarForDisplay returns the formatted METAR data for display, extracting
-// the observation time (HHMM) and 3-digit altimeter setting from a wx.METAR object.
-func altimMetarForDisplay(metar wx.METAR) (timeStr string, altStr string, altRaw int) {
-	// Extract HHMM from the METAR observation time. Times decoded from the
-	// server are in the local time zone.
-	t := metar.Time.UTC()
-	timeStr = fmt.Sprintf("%02d%02d", t.Hour(), t.Minute())
+const (
+	// altimStaleAge is the age at which an altimeter report's time is
+	// underlined (9.4).
+	altimStaleAge = 65 * time.Minute
+	// altimTooOldAge is the default age at which an altimeter report is too
+	// old to use and its setting is shown as missing (9.4).
+	altimTooOldAge = 120 * time.Minute
+)
 
-	// Convert altimeter from inHg to 4-digit A-setting format
-	// A-setting is always 4 digits (e.g., 2992, 3012)
-	altRaw = int(math.Round(metar.Altimeter_inHg() * 100))
-	if altRaw > 0 {
-		// Last 3 digits of the 4-digit A-setting
-		altStr = fmt.Sprintf("%03d", altRaw%1000)
+// altimSetEntry is what the ALTIM SET view shows for a station: the time
+// in UTC HHMM and the last three digits of the altimeter setting, or -M-.
+type altimSetEntry struct {
+	time, setting string
+	// staleTime is set when the report is more than altimStaleAge old.
+	staleTime bool
+	// belowStandard is set when the setting is below 29.92.
+	belowStandard bool
+}
+
+// makeAltimSetEntry returns the station's entry at now, given its METAR if
+// ok. A report that is altimTooOldAge old shows -M- and the time it became
+// too old (4.2.1.1.2, 9.4); a station with no report or no altimeter in its
+// report shows -M- with no time.
+func makeAltimSetEntry(metar wx.METAR, ok bool, now time.Time) altimSetEntry {
+	hhmm := func(t time.Time) string { return t.UTC().Format("1504") }
+	altim := int(math.Round(metar.Altimeter_inHg() * 100))
+	switch {
+	case !ok || altim <= 0:
+		return altimSetEntry{setting: "-M-"}
+	case now.Sub(metar.Time) >= altimTooOldAge:
+		return altimSetEntry{time: hhmm(metar.Time.Add(altimTooOldAge)), setting: "-M-"}
+	default:
+		return altimSetEntry{
+			time:          hhmm(metar.Time),
+			setting:       fmt.Sprintf("%03d", altim%1000),
+			staleTime:     now.Sub(metar.Time) > altimStaleAge,
+			belowStandard: altim < 2992,
+		}
 	}
-
-	return
 }
 
 // altimSetMenu is the ALTIM SET view's menu (figure 4-10).

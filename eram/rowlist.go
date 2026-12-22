@@ -282,7 +282,7 @@ func (l *RowList) Draw(body math.Extent2D, b *ViewBuilders) {
 			b.Td.AddText(s, pos, style)
 		})
 		if r.AfterDraw != nil && !m.continued {
-			r.AfterDraw(rowExt, [2]float32{bodyX, baseY}, b)
+			r.AfterDraw(rowExt, [2]float32{labelX, baseY}, b)
 		}
 	})
 }
