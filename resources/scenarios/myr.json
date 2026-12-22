@@ -11,6 +11,9 @@
         },
         "R36": {
           "cifp_id": "R36"
+        },
+        "I36": {
+          "cifp_id": "I36"
         }
       },
       "departure_routes": {
@@ -1139,6 +1142,51 @@
               }
             ]
           }
+        },
+        {
+          "star": "BRDWK1",
+          "spawn": "BRDWK",
+          "star_feeds": ["BRDWK1"],
+          "initial_controller": "C71",
+          "initial_altitude": 11000,
+          "initial_speed": 250,
+          "is_rnav": true,
+          "description": "BRDWK1 published RNAV arrival; joins at BRDWK",
+          "airports": ["KGGE", "KCRE", "KMYR"],
+          "airlines": {
+            "KGGE": [
+              {
+                "icao": "EJA",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KCLT"
+              }
+            ],
+            "KCRE": [
+              {
+                "icao": "N",
+                "airport": "KCLT",
+                "fleet": "fastGA"
+              }
+            ],
+            "KMYR": [
+              {
+                "icao": "VXP",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KCLT",
+                "fleet": "short"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1331,6 +1379,51 @@
                 "icao": "N",
                 "fleet": "GAjetandturbine",
                 "airport": "KILM"
+              }
+            ]
+          }
+        },
+        {
+          "star": "TORST1",
+          "spawn": "MMAGG",
+          "star_feeds": ["TORST1"],
+          "initial_controller": "W32",
+          "initial_altitude": 11000,
+          "initial_speed": 250,
+          "is_rnav": true,
+          "description": "TORST1 published RNAV arrival; joins at MMAGG",
+          "airports": ["KGGE", "KCRE", "KMYR"],
+          "airlines": {
+            "KGGE": [
+              {
+                "icao": "EJA",
+                "airport": "KRDU"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KRDU"
+              }
+            ],
+            "KCRE": [
+              {
+                "icao": "N",
+                "airport": "KDCA",
+                "fleet": "fastGA"
+              }
+            ],
+            "KMYR": [
+              {
+                "icao": "VXP",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "DAL",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "AAL",
+                "airport": "KCLT",
+                "fleet": "short"
               }
             ]
           }

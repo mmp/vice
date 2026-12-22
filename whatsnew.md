@@ -1,4 +1,4 @@
-- Scenario updates: I90 (Ethan Hawes), S56 (Elliott B), ZJX, F11 (Jud Lopez)
+- Scenario updates: I90 (Ethan Hawes), S56 (Elliott B), ZJX, F11 (Jud Lopez), MYR (Jake)
 - Added support for IFR to uncontrolled airports (release requests, void times, etc.)
 - Added a warning when the microphone is not picking up speech
 - Control instructions
