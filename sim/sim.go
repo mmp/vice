@@ -285,7 +285,7 @@ type NewSimConfiguration struct {
 	DefaultMapGroup        string
 	Airspace               av.Airspace
 
-	PilotErrorInterval float32
+	PilotErrorInterval float32 // minutes; 0 for never
 	PilotDelays        nav.PilotDelays
 
 	WXProvider *wx.Provider
@@ -296,6 +296,20 @@ type NewSimConfiguration struct {
 	// ERAMCoordination is the resolved pseudo-ERAM adaptation for this
 	// facility's TRACON computer id, or nil if none is adapted.
 	ERAMCoordination *enroute.Coordination
+}
+
+// MinPilotErrorInterval is the shortest time in minutes between pilot
+// callsign mix-ups. Shorter intervals make pilots question nearly every
+// first call to them.
+const MinPilotErrorInterval = 2
+
+// ClampPilotErrorInterval returns the interval in minutes between pilot
+// callsign mix-ups, raised to MinPilotErrorInterval unless it is 0 (never).
+func ClampPilotErrorInterval(minutes float32) float32 {
+	if minutes <= 0 {
+		return 0
+	}
+	return max(minutes, MinPilotErrorInterval)
 }
 
 func NewSim(config NewSimConfiguration, lg *log.Logger) *Sim {
@@ -330,7 +344,7 @@ func NewSim(config NewSimConfiguration, lg *log.Logger) *Sim {
 
 		EnforceUniqueCallsignSuffix: config.EnforceUniqueCallsignSuffix,
 
-		PilotErrorInterval: time.Duration(config.PilotErrorInterval * float32(time.Minute)),
+		PilotErrorInterval: time.Duration(ClampPilotErrorInterval(config.PilotErrorInterval) * float32(time.Minute)),
 		LastPilotError:     NewSimTime(config.StartTime),
 		PilotDelays:        config.PilotDelays,
 

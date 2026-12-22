@@ -444,11 +444,12 @@ func (c *NewSimConfiguration) DrawConfigurationUI(p platform.Platform, config *C
 		imgui.Checkbox("Ensure unique callsign suffixes", &c.NewSimRequest.EnforceUniqueCallsignSuffix)
 	}
 
-	imgui.Text("Readback error interval:")
+	imgui.Text("Pilot callsign mix-ups:")
 	imgui.SameLine()
 	imgui.SetNextItemWidth(200)
 	imgui.SliderFloatV("##errorInterval", &c.PilotErrorInterval, 0, 30,
-		util.Select(c.PilotErrorInterval == 0, "never", "%.1f min"), imgui.SliderFlagsNone)
+		util.Select(c.PilotErrorInterval == 0, "never", "at most every %.0f min"), imgui.SliderFlagsNone)
+	c.PilotErrorInterval = sim.ClampPilotErrorInterval(c.PilotErrorInterval)
 
 	imgui.Text("Pilot delays:")
 	for _, ch := range []struct {
