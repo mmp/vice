@@ -293,18 +293,12 @@ func (wa WaypointArray) checkBasics(e *util.ErrorLogger, controllers map[Control
 				checkFeet("d", group.Actions.DescendAltitude)
 			}
 			if po := group.Actions.PointOut; po != "" {
-				if !util.MapContains(controllers,
-					func(_ ControlPosition, ctrl *Controller) bool {
-						return ctrl.PositionId() == po
-					}) {
+				if _, ok := controllers[po]; !ok {
 					e.ErrorString("No controller found with id %q for point out", po)
 				}
 			}
 			if hc := group.Actions.HandoffController; hc != "" {
-				if !util.MapContains(controllers,
-					func(_ ControlPosition, ctrl *Controller) bool {
-						return ctrl.PositionId() == ControlPosition(hc)
-					}) {
+				if _, ok := controllers[hc]; !ok {
 					e.ErrorString("No controller found with id %q for handoff", hc)
 				}
 			}
