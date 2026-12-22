@@ -131,26 +131,26 @@
         },
         "17R": {
           "DARBI": {
-            "cleared_altitude": 23000,
+            "cleared_altitude": 19000,
             "sid": "ZEFFR9",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q8S",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "EPOSE": "a19000-", "EPOSE@.30": "ho" }
+            "waypoint_actions": { "EPOSE": "ho/c23000", "EPOSE@.30": "ho29/cfiled" }
           },
           "MRLET.29": {
-            "cleared_altitude": 23000,
+            "cleared_altitude": 19000,
             "sid": "ZEFFR9",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q8S",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "EPOSE": "ho" }
+            "waypoint_actions": { "EPOSE": "ho/c23000", "EPOSE@.30": "ho29/cfiled" }
           },
           "MRLET.44": {
             "cleared_altitude": 23000,
@@ -174,29 +174,29 @@
         },
         "17L": {
           "DARBI": {
-            "cleared_altitude": 23000,
+            "cleared_altitude": 19000,
             "sid": "ZEFFR9",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q8S",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "EPOSE": "a19000-", "EPOSE@.30": "ho" }
+            "waypoint_actions": { "EPOSE": "ho/c23000", "EPOSE@.30": "ho29/cfiled" }
           },
           "MRLET.29": {
-            "cleared_altitude": 23000,
+            "cleared_altitude": 19000,
             "sid": "ZEFFR9",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q8S",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "EPOSE": "ho" }
+            "waypoint_actions": { "EPOSE": "ho", "EPOSE@.30": "ho29/cfiled" }
           },
           "MRLET.44": {
-            "cleared_altitude": 23000,
+            "cleared_altitude": 19000,
             "sid": "ZEFFR9",
             "departure_controller": "Q8S",
             "handoff_controller": "44",
@@ -529,58 +529,95 @@
       "departure_routes": {
         "30R": {
           "HRNER": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12L/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG HRNER"
+            "waypoint_actions": {
+              "MLPTS": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "ORRCA": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12L/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG DEEII ORRCA"
+            "waypoint_actions": {
+              "MLPTS": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "MOGEE": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12L/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG AXXXX MOGEE"
+            "waypoint_actions": {
+              "MLPTS": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "TIPRE": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12L/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG KAESS TIPRE"
+            "waypoint_actions": {
+              "MLPTS": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "SYRAH": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12L/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG HNNLE SYRAH"
+            "waypoint_actions": {
+              "MLPTS": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "BEBOP": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "departure_controller": "Q1T",
             "handoff_controller": "Q4Q",
-            "waypoints": "KSJC-12L/t306/@a462+/h306/@a562+ MLPTS/flyover/rd LOUPE/a5000/s230-/t130/@a7500+/r260/ho/@a12000+/t262/@SJC-D24.0+/ho14 BRINY/ho35"
+            "waypoints": "KSJC-12L/h306/@a562+ MLPTS/flyover/rd LOUPE/a5000/s230-/t130/c12000/@a7000+/h260/ho/c19000/@a10000+/ho35/cfiled BRINY BEBOP"
+          },
+          "CINNY": {
+            "cleared_altitude": 5000,
+            "sid": "LOUPE1",
+            "departure_controller": "Q1T",
+            "handoff_controller": "Q4Q",
+            "waypoints": "KSJC-12L/h306/@a562+ MLPTS/flyover/rd LOUPE/a5000/s230-/t130/c12000/@a7000+/h260/ho/c19000/@a10000+/ho35/cfiled BRINY CINNY"
           },
           "VLREE,JFREE,TECKY": {
             "cleared_altitude": 5000,
             "sid": "SPTNS1",
             "departure_controller": "Q1T",
             "handoff_controller": "11",
-            "waypoint_actions": { "TECKY": "ho" }
+            "waypoint_actions": { "SPTNS": "c19000", "TECKY": "ho/cfiled" }
           }
         },
         "30L": {
@@ -588,55 +625,92 @@
             "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12R/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG HRNER"
+            "waypoint_actions": {
+              "STCLR": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "ORRCA": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12R/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG DEEII ORRCA"
+            "waypoint_actions": {
+              "STCLR": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "MOGEE": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12R/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG AXXXX MOGEE"
+            "waypoint_actions": {
+              "STCLR": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "TIPRE": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12R/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG KAESS TIPRE"
+            "waypoint_actions": {
+              "STCLR": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "SYRAH": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "aircraft": "jet",
-            "departure_controller": "Q4Q",
+            "departure_controller": "Q1T",
             "handoff_controller": "29",
-            "waypoints": "KSJC-12R/t306/@a462+/h306/@a562+ MLPTS/s230-/flyover/poQ2N LOUPE/a5000/s230/t130/@a7000+/rd SJC/ho/t342/@SJC-D5.0+/tc BMRNG HNNLE SYRAH"
+            "waypoint_actions": {
+              "STCLR": "s230-",
+              "LOUPE": "t130/c15000/@a7000+/rd/hoQ4Q/c19000",
+              "SJC": "ho",
+              "SJC@0.4": "tc",
+              "BMRNG": "cfiled"
+            }
           },
           "BEBOP": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 5000,
             "sid": "LOUPE1",
             "departure_controller": "Q1T",
             "handoff_controller": "Q4Q",
-            "waypoints": "KSJC-12R/t306/@a462+/h306/@a562+ MLPTS/flyover/rd LOUPE/a5000/s230-/t130/@a7500+/r260/ho/@a12000+/t262/@SJC-D24.0+/ho14 BRINY/ho35"
+            "waypoints": "KSJC-12R/h306/@a562+ STCLR/flyover/rd LOUPE/a5000/s230-/t130/c12000/@a7000+/h260/ho/c19000/@a10000+/ho35/cfiled BRINY BEBOP"
+          },
+          "CINNY": {
+            "cleared_altitude": 5000,
+            "sid": "LOUPE1",
+            "departure_controller": "Q1T",
+            "handoff_controller": "Q4Q",
+            "waypoints": "KSJC-12R/h306/@a562+ STCLR/flyover/rd LOUPE/a5000/s230-/t130/c12000/@a7000+/h260/ho/c19000/@a10000+/ho35/cfiled BRINY CINNY"
           },
           "VLREE,JFREE,TECKY": {
             "cleared_altitude": 5000,
             "sid": "SPTNS1",
             "departure_controller": "Q1T",
             "handoff_controller": "11",
-            "waypoint_actions": { "TECKY": "ho" }
+            "waypoint_actions": { "SPTNS": "c19000", "TECKY": "ho/cfiled" }
           }
         },
         "12L.ALMDN": {
@@ -1128,6 +1202,152 @@
           "destination": "KTEB",
           "waypoints": "TIPRE Q126 INSLO DTA SNY DSM MAYZE SLT FQM3",
           "exit": "TIPRE"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "SWA"
+            },
+            {
+              "icao": "ASA"
+            },
+            {
+              "icao": "N",
+              "types": [
+                "BE4W",
+                "C25A",
+                "C25B",
+                "C25C",
+                "C25M",
+                "C500",
+                "C501",
+                "C525",
+                "C56X",
+                "C650",
+                "C68A",
+                "C700",
+                "F900",
+                "FA10",
+                "FA50",
+                "FA6X",
+                "FA7X",
+                "LJ31",
+                "LJ35",
+                "ASTR",
+                "G150",
+                "G280",
+                "GA5C",
+                "GA7C",
+                "H25A",
+                "H25B",
+                "H25C",
+                "HA4T",
+                "PRM1",
+                "WW23",
+                "WW24",
+                "PC24",
+                "C510",
+                "C550",
+                "C750",
+                "CL60",
+                "E50P",
+                "E55P",
+                "CL35",
+                "CL30",
+                "GLF4",
+                "GLF5",
+                "BE40",
+                "E545",
+                "E550",
+                "F2TH",
+                "GALX",
+                "GL5T",
+                "GLEX",
+                "HDJT",
+                "LJ40",
+                "LJ45",
+                "LJ60",
+                "LJ75"
+              ]
+            }
+          ],
+          "altitude": [34000, 43000],
+          "destination": "PHNL",
+          "waypoints": "BEBOP R464 BAART R464 BOARD R464 BITTA MAGGI3",
+          "exit": "BEBOP"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "SWA"
+            },
+            {
+              "icao": "ASA"
+            },
+            {
+              "icao": "N",
+              "types": [
+                "BE4W",
+                "C25A",
+                "C25B",
+                "C25C",
+                "C25M",
+                "C500",
+                "C501",
+                "C525",
+                "C56X",
+                "C650",
+                "C68A",
+                "C700",
+                "F900",
+                "FA10",
+                "FA50",
+                "FA6X",
+                "FA7X",
+                "LJ31",
+                "LJ35",
+                "ASTR",
+                "G150",
+                "G280",
+                "GA5C",
+                "GA7C",
+                "H25A",
+                "H25B",
+                "H25C",
+                "HA4T",
+                "PRM1",
+                "WW23",
+                "WW24",
+                "PC24",
+                "C510",
+                "C550",
+                "C750",
+                "CL60",
+                "E50P",
+                "E55P",
+                "CL35",
+                "CL30",
+                "GLF4",
+                "GLF5",
+                "BE40",
+                "E545",
+                "E550",
+                "F2TH",
+                "GALX",
+                "GL5T",
+                "GLEX",
+                "HDJT",
+                "LJ40",
+                "LJ45",
+                "LJ60",
+                "LJ75"
+              ]
+            }
+          ],
+          "altitude": [34000, 43000],
+          "destination": "PHNL",
+          "waypoints": "CINNY ALANN GITLE DIALO R576 DRAYK R576 DENNS MAGGI3",
+          "exit": "CINNY"
         }
       ],
       "traffic_routes": {
@@ -1144,7 +1364,8 @@
         "VLREE": "South",
         "JFREE": "South",
         "TECKY": "South",
-        "BEBOP": "WEST"
+        "BEBOP": "WEST",
+        "CINNY": "WEST"
       },
       "tower_list": 1
     },
@@ -1331,11 +1552,11 @@
             "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3400+/r030/@a11000+/ho"
           },
           "ORRCA.RNO": {
-            "cleared_altitude": 10000,
+            "cleared_altitude": 19000,
             "sid": "OAK7",
             "departure_controller": "Q4R",
             "handoff_controller": "29",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3400+/r030/c19000/@a11000+/ho ORRCA HOBOA/flyover/a16000+/t030/@SWR-D30+/delete"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3400+/r030/@a11000+/ho ORRCA HOBOA/flyover/a16000+/t030/@SWR-D30+/delete"
           },
           "MOGEE": {
             "cleared_altitude": 19000,
@@ -1375,7 +1596,7 @@
             "aircraft": ["jet", "nonheavy", "heavy"],
             "departure_controller": "Q4U",
             "handoff_controller": "35",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@OAK-D6.0+/l220/@OAK-D14.0+/ho"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@OAK-D6.0+/l220/@OAK-D14.0+/c19000/ho/cfiled"
           },
           "PYE,ENI": {
             "cleared_altitude": 10000,
@@ -1383,7 +1604,7 @@
             "aircraft": ["jet", "nonheavy", "heavy"],
             "departure_controller": "Q4U",
             "handoff_controller": "41",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/c10000/ph/@a3400+/r340/@OAK-D14.0+/c19000/ho"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3400+/r340/@OAK-D14.0+/c19000/ho/cfiled"
           },
           "SGD": {
             "cleared_altitude": 10000,
@@ -1412,12 +1633,18 @@
           "KTINA,SUSEY,KAYEX,NTELL": {
             "cleared_altitude": 19000,
             "sid": "CNDEL6",
-            "aircraft": ["jet"]
+            "aircraft": ["jet"],
+            "departure_controller": "Q4U",
+            "handoff_controller": "11",
+            "waypoint_actions": { "PORTE": "ho" }
           },
           "YYUNG": {
-            "cleared_altitude": 10000,
+            "cleared_altitude": 19000,
             "sid": "CNDEL6",
-            "aircraft": ["jet"]
+            "aircraft": ["jet"],
+            "departure_controller": "Q4U",
+            "handoff_controller": "14",
+            "waypoint_actions": { "PORTE": "ho" }
           },
           "RZS,FLW,GVO": {
             "cleared_altitude": 10000,
@@ -1425,7 +1652,7 @@
             "aircraft": ["jet", "nonheavy", "heavy"],
             "departure_controller": "Q4U",
             "handoff_controller": "14",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D20.0+/ho SEGUL CYPRS N035.44.51.101,W121.27.46.955/hoL25 MCKEY MQO"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D15.0+/c19000/ho/cfiled SEGUL CYPRS N035.44.51.101,W121.27.46.955/hoL25 MCKEY MQO"
           },
           "SXC": {
             "cleared_altitude": 10000,
@@ -1433,7 +1660,7 @@
             "aircraft": ["jet", "nonheavy", "heavy"],
             "departure_controller": "Q4U",
             "handoff_controller": "14",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D20.0+/ho SEGUL CYPRS N035.44.51.101,W121.27.46.955/hoL25 MCKEY DAISY BENET"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D15.0+/c19000/ho/cfiled SEGUL CYPRS N035.44.51.101,W121.27.46.955/hoL25 MCKEY DAISY BENET"
           },
           "SNS,SHOEY": {
             "cleared_altitude": 10000,
@@ -1441,7 +1668,7 @@
             "aircraft": ["prop", "turboprop", "jet", "nonheavy"],
             "departure_controller": "Q4U",
             "handoff_controller": "14",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D20.0+/ho SAPLY EUGEN"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D15.0+/c19000/ho/cfiled SAPLY EUGEN"
           }
         },
         "30.29": {
@@ -1483,7 +1710,7 @@
             "aircraft": ["jet"],
             "departure_controller": "Q4U",
             "handoff_controller": "35",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@OAK-D6.0+/l220/@OAK-D14.0+/ho"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@OAK-D6.0+/l220/@OAK-D14.0+/c19000/ho/cfiled"
           },
           "PYE,ENI": {
             "cleared_altitude": 10000,
@@ -1491,7 +1718,7 @@
             "aircraft": ["jet"],
             "departure_controller": "Q4U",
             "handoff_controller": "41",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/c10000/ph/@a3400+/r340/@OAK-D14.0+/c19000/ho"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/c10000/ph/@a3400+/r340/@OAK-D14.0+/c19000/ho/cfiled"
           },
           "SGD": {
             "cleared_altitude": 10000,
@@ -1539,7 +1766,7 @@
             "aircraft": ["jet"],
             "departure_controller": "Q4U",
             "handoff_controller": "14",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D20.0+/ho SEGUL CYPRS N035.44.51.101,W121.27.46.955/hoL25 MCKEY MQO"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D15.0+/c19000/ho/cfiled SEGUL CYPRS N035.44.51.101,W121.27.46.955/hoL25 MCKEY MQO"
           },
           "SXC": {
             "cleared_altitude": 10000,
@@ -1547,7 +1774,7 @@
             "aircraft": ["jet", "nonheavy", "heavy"],
             "departure_controller": "Q4U",
             "handoff_controller": "14",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D20.0+/ho SEGUL CYPRS N035.44.51.101,W121.27.46.955/hoL25 MCKEY DAISY BENET"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D15.0+/c19000/ho/cfiled SEGUL CYPRS N035.44.51.101,W121.27.46.955/hoL25 MCKEY DAISY BENET"
           },
           "SNS,SHOEY": {
             "cleared_altitude": 10000,
@@ -1555,7 +1782,7 @@
             "aircraft": ["prop", "turboprop", "jet", "nonheavy"],
             "departure_controller": "Q4U",
             "handoff_controller": "14",
-            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D20.0+/ho SAPLY EUGEN"
+            "waypoints": "KOAK-12/t297/@a409+/a2000-/h290/@OAK-D4.0+/ph/@a3000+/l220/@OAK-D15.0+/c19000/ho/cfiled SAPLY EUGEN"
           }
         },
         "30.N": {
@@ -2665,7 +2892,7 @@
               "interim_altitude": 10000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "GNNRR": "c19000/ho", "STINS": "c23000/ho36" }
+            "waypoint_actions": { "GNNRR": "c10000/ho", "STINS": "c23000/ho36/cfiled" }
           },
           "ORRCA,MOGEE,TIPRE,SYRAH": {
             "cleared_altitude": 3000,
@@ -2674,7 +2901,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "GRTFL,DEDHD": {
             "cleared_altitude": 3000,
@@ -2683,7 +2910,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "NTELL,KAYEX,KTINA,SUSEY": {
             "cleared_altitude": 3000,
@@ -2692,7 +2919,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho" }
+            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho/cfiled" }
           },
           "YYUNG": {
             "cleared_altitude": 3000,
@@ -2701,7 +2928,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "14",
 
-            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho" }
+            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho/cfiled" }
           }
         },
         "28L": {
@@ -2712,7 +2939,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "GNNRR": "c19000/ho" }
+            "waypoint_actions": { "GNNRR": "c19000/ho/cfiled" }
           },
           "AMAKR": {
             "cleared_altitude": 3000,
@@ -2724,7 +2951,7 @@
               "interim_altitude": 10000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "GNNRR": "c10000/ho" }
+            "waypoint_actions": { "GNNRR": "c10000/ho", "STINS": "c23000/ho36/cfiled" }
           },
           "ORRCA,MOGEE,TIPRE,SYRAH": {
             "cleared_altitude": 3000,
@@ -2733,7 +2960,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "GRTFL,DEDHD": {
             "cleared_altitude": 3000,
@@ -2741,7 +2968,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "NTELL,KAYEX,KTINA,SUSEY": {
             "cleared_altitude": 3000,
@@ -2750,7 +2977,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho" }
+            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho/cfiled" }
           },
           "YYUNG": {
             "cleared_altitude": 3000,
@@ -2759,18 +2986,18 @@
             "departure_controller": "Q4U",
             "handoff_controller": "14",
 
-            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho" }
+            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho/cfiled" }
           }
         },
         "28R.1": {
           "CINNY.28/1,ALCOA.28/1,BEBOP.28/1": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 3000,
             "sid": "GNNRR3",
             "aircraft": ["jet"],
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "GNNRR": "a3000-/ho" }
+            "waypoint_actions": { "GNNRR": "c19000/ho/cfiled" }
           },
           "AMAKR.28/1": {
             "cleared_altitude": 23000,
@@ -2782,25 +3009,25 @@
               "interim_altitude": 10000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "GNNRR": "a3000-/ho", "STINS": "a10000/ho36" }
+            "waypoint_actions": { "GNNRR": "c10000/ho", "STINS": "c23000/ho36/cfiled" }
           },
           "ORRCA.28/1,MOGEE.28/1,TIPRE.28/1,SYRAH.28/1": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 3000,
             "sid": "SNTNA2",
             "aircraft": ["heavy"],
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "KYNNG": "a3000-", "KRLOS": "a10000-/ho", "SNTNA": "tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "GRTFL.28/1,DEDHD.28/1": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 3000,
             "sid": "SNTNA2",
             "aircraft": ["heavy"],
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "KYNNG": "a3000-", "KRLOS": "ho", "SNTNA": "a10000-/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           }
         },
         "28L.1": {
@@ -2811,7 +3038,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "GNNRR": "a3000-/ho" }
+            "waypoint_actions": { "GNNRR": "c19000/ho/cfiled" }
           },
           "AMAKR.28/1": {
             "cleared_altitude": 23000,
@@ -2823,7 +3050,7 @@
               "interim_altitude": 10000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "GNNRR": "a3000-/ho", "STINS": "a10000/ho36" }
+            "waypoint_actions": { "GNNRR": "c10000/ho", "STINS": "c23000/ho36/cfiled" }
           },
           "ORRCA.28/1,MOGEE.28/1,TIPRE.28/1,SYRAH.28/1": {
             "cleared_altitude": 19000,
@@ -2832,7 +3059,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "KYNNG": "a3000-", "KRLOS": "ho", "SNTNA": "tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "GRTFL.28/1,DEDHD.28/1": {
             "cleared_altitude": 19000,
@@ -2841,7 +3068,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "KYNNG": "a3000-", "KRLOS": "ho", "SNTNA": "a10000-/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           }
         },
         "28R.SO": {
@@ -2852,7 +3079,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "GNNRR": "c19000/ho" }
+            "waypoint_actions": { "GNNRR": "c19000/ho/cfiled" }
           },
           "AMAKR.28": {
             "cleared_altitude": 3000,
@@ -2861,7 +3088,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "GNNRR": "c19000/ho", "STINS": "c23000/ho36" }
+            "waypoint_actions": { "GNNRR": "c19000/ho", "STINS": "c23000/ho36/cfiled" }
           },
           "ORRCA.28,MOGEE.28,TIPRE.28,SYRAH.28": {
             "cleared_altitude": 3000,
@@ -2869,7 +3096,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "GRTFL.28,DEDHD.28": {
             "cleared_altitude": 3000,
@@ -2877,7 +3104,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "NTELL.38,KAYEX.38,KTINA.28,SUSEY.28": {
             "cleared_altitude": 3000,
@@ -2886,7 +3113,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho" }
+            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho/cfiled" }
           },
           "YYUNG.28": {
             "cleared_altitude": 3000,
@@ -2895,7 +3122,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "14",
 
-            "waypoint_actions": { "SENZY": "c19000", "WAMMY": "ho" }
+            "waypoint_actions": { "SENZY": "c19000", "WAMMY": "ho/cfiled" }
           }
         },
         "28L.SO": {
@@ -2906,7 +3133,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "GNNRR": "c19000/ho" }
+            "waypoint_actions": { "GNNRR": "c19000/ho/cfiled" }
           },
           "AMAKR.28": {
             "cleared_altitude": 3000,
@@ -2915,7 +3142,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "GNNRR": "c19000/ho", "STINS": "c23000/ho36" }
+            "waypoint_actions": { "GNNRR": "c19000/ho", "STINS": "c23000/ho36/cfiled" }
           },
           "ORRCA.28,MOGEE.28,TIPRE.28,SYRAH.28": {
             "cleared_altitude": 3000,
@@ -2923,7 +3150,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "GRTFL.28,DEDHD.28": {
             "cleared_altitude": 3000,
@@ -2931,7 +3158,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "NTELL.38,KAYEX.38,KTINA.28,SUSEY.28": {
             "cleared_altitude": 3000,
@@ -2940,7 +3167,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho" }
+            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho/cfiled" }
           },
           "YYUNG.28": {
             "cleared_altitude": 3000,
@@ -2949,7 +3176,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "14",
 
-            "waypoint_actions": { "SENZY": "c19000", "WAMMY": "ho" }
+            "waypoint_actions": { "SENZY": "c19000", "WAMMY": "ho/cfiled" }
           }
         },
         "28R.RT": {
@@ -2960,7 +3187,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "GNNRR": "c19000/ho" }
+            "waypoint_actions": { "GNNRR": "c19000/ho/cfiled" }
           },
           "AMAKR.28": {
             "cleared_altitude": 3000,
@@ -2969,7 +3196,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "GNNRR": "c19000/ho", "STINS": "c23000/ho36" }
+            "waypoint_actions": { "GNNRR": "c19000/ho", "STINS": "c23000/ho36/cfiled" }
           },
           "GRTFL.28RT,DEDHD.28RT": {
             "cleared_altitude": 10000,
@@ -2978,25 +3205,25 @@
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "TRUKN": "c19000/ho" }
+            "waypoint_actions": { "TRUKN": "c19000/ho/cfiled" }
           },
           "ORRCA.28RT,MOGEE.28RT": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 10000,
             "sid": "TRUKN2",
             "aircraft": ["nonheavy"],
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "TRUKN": "c19000", "HYPEE": "ho" }
+            "waypoint_actions": { "TRUKN": "c19000", "HYPEE": "ho/cfiled" }
           },
           "TIPRE.28RT,SYRAH.28RT": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 10000,
             "sid": "TRUKN2",
             "aircraft": ["nonheavy"],
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "TRUKN": "c19000", "COSMC": "ho" }
+            "waypoint_actions": { "TRUKN": "c19000", "COSMC": "ho/cfiled" }
           },
           "ORRCA.28,MOGEE.28,TIPRE.28,SYRAH.28": {
             "cleared_altitude": 3000,
@@ -3005,7 +3232,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "GRTFL.28,DEDHD.28": {
             "cleared_altitude": 3000,
@@ -3014,7 +3241,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "TRUKN.28RT": {
             "cleared_altitude": 3000,
@@ -3032,7 +3259,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho" }
+            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho/cfiled" }
           },
           "YYUNG.28": {
             "cleared_altitude": 3000,
@@ -3041,7 +3268,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "14",
 
-            "waypoint_actions": { "SENZY": "c19000", "WAMMY": "ho" }
+            "waypoint_actions": { "SENZY": "c19000", "WAMMY": "ho/cfiled" }
           }
         },
         "28L.RT": {
@@ -3052,7 +3279,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "GNNRR": "c19000/ho" }
+            "waypoint_actions": { "GNNRR": "c19000/ho/cfiled" }
           },
           "AMAKR.28": {
             "cleared_altitude": 3000,
@@ -3061,7 +3288,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "GNNRR": "c19000/ho", "STINS": "c23000/ho36" }
+            "waypoint_actions": { "GNNRR": "c19000/ho", "STINS": "c23000/ho36/cfiled" }
           },
           "GRTFL.28RT,DEDHD.28RT": {
             "cleared_altitude": 10000,
@@ -3070,7 +3297,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "TRUKN": "c19000/ho" }
+            "waypoint_actions": { "TRUKN": "c19000/ho/cfiled" }
           },
           "ORRCA.28RT,MOGEE.28RT": {
             "cleared_altitude": 10000,
@@ -3079,7 +3306,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "TRUKN": "c19000", "HYPEE": "ho" }
+            "waypoint_actions": { "TRUKN": "c19000", "HYPEE": "ho/cfiled" }
           },
           "TIPRE.28RT,SYRAH.28RT": {
             "cleared_altitude": 10000,
@@ -3088,7 +3315,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "TRUKN": "c19000", "COSMC": "ho" }
+            "waypoint_actions": { "TRUKN": "c19000", "COSMC": "ho/cfiled" }
           },
           "ORRCA.28,MOGEE.28,TIPRE.28,SYRAH.28": {
             "cleared_altitude": 3000,
@@ -3097,7 +3324,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "GRTFL.28,DEDHD.28": {
             "cleared_altitude": 3000,
@@ -3106,7 +3333,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc" }
+            "waypoint_actions": { "KYNNG": "c10000", "KRLOS": "ho", "SNTNA": "c19000/tc/cfiled" }
           },
           "TRUKN.28RT": {
             "cleared_altitude": 3000,
@@ -3124,7 +3351,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho" }
+            "waypoint_actions": { "WESLA": "c19000", "PORTE": "ho/cfiled" }
           },
           "YYUNG.28": {
             "cleared_altitude": 3000,
@@ -3133,7 +3360,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "14",
 
-            "waypoint_actions": { "SENZY": "c19000", "WAMMY": "ho" }
+            "waypoint_actions": { "SENZY": "c19000", "WAMMY": "ho/cfiled" }
           }
         },
         "10R": {
@@ -3144,31 +3371,32 @@
             "handoff_controller": "35",
 
             "aircraft": ["jet", "nonheavy", "heavy"],
-            "waypoints": "KSFO-28L KSFO-28L-mid/t105/@a413+/t090/@crsSFO-R090/sid SIPLY/a2500+/r150/@a11000+/ho"
+            "waypoints": "KSFO-28L KSFO-28L-mid/t105/@a413+/t090/@crsSFO-R090/sid SIPLY/a2500+/r150/c19000/@a11000+/ho/cfiled"
           },
           "AMAKR,ENI": {
             "cleared_altitude": 15000,
             "sid": "MOLEN9.35",
             "departure_controller": "Q4U",
+            "handoff_controller": "41",
 
             "aircraft": ["jet", "nonheavy", "heavy"],
-            "waypoints": "KSFO-28L KSFO-28L-mid/t105/@a413+/t090/@crsSFO-R090/sid SIPLY/a2500+/r233/@crsPYE-R144/sid/rd STINS/sid MOLEN/sid"
+            "waypoints": "KSFO-28L KSFO-28L-mid/t105/@a413+/t090/@crsSFO-R090/sid SIPLY/c19000/a2500+/r233/ho/cfiled/@crsPYE-R144/sid/rd STINS/sid MOLEN/sid"
           },
           "GRTFL,DEDHD": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 15000,
             "sid": "CIITY3",
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "BCEEE": "ho" }
+            "waypoint_actions": { "BCEEE": "c19000/ho/cfiled" }
           },
           "ORRCA,MOGEE,TIPRE": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 15000,
             "sid": "CIITY3",
             "departure_controller": "Q4R",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "BCEEE": "ho" }
+            "waypoint_actions": { "BCEEE": "c19000/ho/cfiled" }
           },
           "ALTAM": {
             "cleared_altitude": 11000,
@@ -3184,7 +3412,7 @@
             "departure_controller": "Q4R",
             "handoff_controller": "35",
 
-            "waypoint_actions": { "LLVII": "ho" }
+            "waypoint_actions": { "SAHEY": "c19000", "LLVII": "ho/cfiled" }
           },
           "KTINA,SUSEY,KAYEX": {
             "cleared_altitude": 19000,
@@ -3192,7 +3420,7 @@
             "departure_controller": "Q4U",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "MCOVY": "ho" }
+            "waypoint_actions": { "SAHEY": "c19000", "MCOVY": "ho/cfiled" }
           },
           "NTELL": {
             "cleared_altitude": 19000,
@@ -3200,18 +3428,18 @@
             "departure_controller": "Q4R",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "HOPII": "ho" }
+            "waypoint_actions": { "SAHEY": "c19000", "HOPII": "ho/cfiled" }
           }
         },
         "10L": {
           "CINNY,ALCOA,BEBOP": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 15000,
             "sid": "MOLEN9.35",
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
             "aircraft": ["jet", "nonheavy", "heavy"],
-            "waypoints": "KSFO-28R KSFO-28R-mid/t105/@a413+/t090/@crsSFO-R090/sid SIPLY/a2500+/r150/@a11000+/ho"
+            "waypoints": "KSFO-28R KSFO-28R-mid/t105/@a413+/t090/@crsSFO-R090/sid SIPLY/c19000/a2500+/r150/@a11000+/ho/cfiled"
           },
           "AMAKR,ENI": {
             "cleared_altitude": 15000,
@@ -3220,31 +3448,31 @@
             "handoff_controller": "41",
 
             "aircraft": ["jet", "nonheavy", "heavy"],
-            "waypoints": "KSFO-28R KSFO-28R-mid/t105/@a413+/t090/@crsSFO-R090/sid SIPLY/a2500+/r233/ho/@crsPYE-R144/sid/rd STINS/sid MOLEN/sid"
+            "waypoints": "KSFO-28R KSFO-28R-mid/t105/@a413+/t090/@crsSFO-R090/sid SIPLY/c19000/a2500+/r233/ho/cfiled/@crsPYE-R144/sid/rd STINS/sid MOLEN/sid"
           },
           "GRTFL,DEDHD": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 15000,
             "sid": "CIITY3",
             "departure_controller": "Q4R",
             "handoff_controller": "41",
 
-            "waypoint_actions": { "BCEEE": "ho" }
+            "waypoint_actions": { "BCEEE": "c19000/ho/cfiled" }
           },
           "ORRCA,MOGEE,TIPRE": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 15000,
             "sid": "CIITY3",
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "BCEEE": "ho" }
+            "waypoint_actions": { "BCEEE": "c19000/ho/cfiled" }
           },
           "SYRAH": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 15000,
             "sid": "CIITY3",
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "LLVII": "ho" }
+            "waypoint_actions": { "LLVII": "c19000/ho/cfiled" }
           },
           "ALTAM": {
             "cleared_altitude": 11000,
@@ -3255,20 +3483,20 @@
             "waypoints": "KSFO-28R/h104/@a520+ ORYAN SAHEY CIITY/a5000+/ho"
           },
           "KTINA,SUSEY,KAYEX": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 15000,
             "sid": "SAHEY4",
             "departure_controller": "Q4U",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "MCOVY": "ho" }
+            "waypoint_actions": { "SAHEY": "c19000", "MCOVY": "ho/cfiled" }
           },
           "NTELL": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 15000,
             "sid": "SAHEY4",
             "departure_controller": "Q4R",
             "handoff_controller": "11",
 
-            "waypoint_actions": { "HOPII": "ho" }
+            "waypoint_actions": { "SAHEY": "c19000", "HOPII": "ho/cfiled" }
           }
         },
         "1L": {
@@ -3281,20 +3509,20 @@
             "waypoint_actions": { "PORTE": "ho" }
           },
           "YYUNG": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 3000,
             "sid": "SEGUL1",
             "departure_controller": "Q4U",
             "handoff_controller": "14",
 
-            "waypoint_actions": { "SEPDY": "a10000-", "WAMMY": "a19000-/ho" }
+            "waypoint_actions": { "SEPDY": "c10000", "WAMMY": "c19000/ho/cfiled" }
           },
           "ALCOA,BEBOP,CINNY": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 3000,
             "sid": "GAPP7.1L",
             "departure_controller": "Q4U",
             "handoff_controller": "35",
 
-            "waypoints": "KSFO-19R/t014/@a413+/tSFO-R350/@a3100+/l220/@SFO-D10.0+/a10000-/ho"
+            "waypoints": "KSFO-19R/t014/@a413+/tSFO-R350/c10000/@a3100+/l220/@SFO-D10.0+/c19000/ho/cfiled"
           }
         },
         "1R": {
@@ -3323,10 +3551,10 @@
             "waypoint_actions": { "COSMC": "ho" }
           },
           "TRUKN": {
-            "cleared_altitude": 19000,
+            "cleared_altitude": 10000,
             "sid": "TRUKN2",
             "departure_controller": "Q4R",
-            "handoff_controller": "41",
+            "handoff_controller": "T1S",
 
             "waypoint_actions": { "TRUKN": "ho" }
           },
@@ -3338,12 +3566,12 @@
             "waypoints": "KSFO-19L/t015/@a413+/h014/@a520+/sid TYDYE/a3000+/sid TRUKN/ho/@SFO-D5.0+/tc"
           },
           "ORRCA.RNO": {
-            "cleared_altitude": 10000,
+            "cleared_altitude": 19000,
             "sid": "TRUKN2",
             "departure_controller": "Q4R",
             "handoff_controller": "29",
 
-            "waypoint_actions": { "TRUKN": "c19000", "HYPEE": "ho" }
+            "waypoint_actions": { "HYPEE": "ho" }
           }
         },
         "19R": {
@@ -5133,104 +5361,100 @@
         },
         "17R": {
           "FRA": {
-            "cleared_altitude": 19000,
+            "assigned_altitude": 9000,
             "sid": "FTHIL3",
             "departure_controller": "Q5P",
             "handoff_controller": "29",
-
-            "waypoint_actions": { "KSMF-35L": "h348/@a540+/t111/@a10000+/ho" }
+            "waypoint_actions": { "KSMF-35L": "h168/@a540+/t111/c19000/@a10000+/ho/cfiled" }
           },
           "FTHIL": {
-            "cleared_altitude": 19000,
+            "assigned_altitude": 9000,
             "sid": "FTHIL3",
             "departure_controller": "Q5P",
             "handoff_controller": "29",
-
-            "waypoint_actions": { "KSMF-35L": "h348/@a540+/t111/@a10000+/ho" }
+            "waypoint_actions": { "KSMF-35L": "h168/@a540+/t111/c19000/@a10000+/ho/cfiled" }
           },
           "MACUS": {
-            "cleared_altitude": 23000,
+            "assigned_altitude": 9000,
             "sid": "SCTWN4",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q5P",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "SCTWN": "t075/@d10.0/t075/@a11000+/ho" }
+            "waypoint_actions": { "SCTWN": "t075/c19000/@a7100+/t075/ho/c23000/@a9100+/ho29/cfiled" }
           },
           "RALEY": {
-            "cleared_altitude": 23000,
+            "assigned_altitude": 9000,
             "sid": "SCTWN4",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q5P",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "SCTWN": "t075/@d10.0/t075/@a11000+/ho" }
+            "waypoint_actions": { "SCTWN": "t075/c19000/@a7100+/t075/ho/c23000/@a9100+/ho29/cfiled" }
           },
           "SHUFL": {
-            "cleared_altitude": 23000,
+            "assigned_altitude": 9000,
             "sid": "SCTWN4",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q5P",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "SCTWN": "t088/@d10.0/t088/@a11000+/ho" }
+            "waypoint_actions": { "SCTWN": "t088/c19000/@a7100+/t088/ho/c23000/@a9100+/ho29/cfiled" }
           }
         },
         "17L": {
           "FRA": {
-            "cleared_altitude": 19000,
+            "assigned_altitude": 9000,
             "sid": "FTHIL3",
             "departure_controller": "Q5P",
             "handoff_controller": "29",
-
-            "waypoint_actions": { "KSMF-35R": "h348/@a540+/t111/@a10000+/ho" }
+            "waypoint_actions": { "KSMF-35R": "h168/@a540+/t111/c19000/@a10000+/ho/cfiled" }
           },
           "FTHIL": {
-            "cleared_altitude": 19000,
+            "assigned_altitude": 9000,
             "sid": "FTHIL3",
             "departure_controller": "Q5P",
             "handoff_controller": "29",
-
-            "waypoint_actions": { "KSMF-35R": "h348/@a540+/t111/@a10000+/ho" }
+            "waypoint_actions": { "KSMF-35R": "h168/@a540+/t111/c19000/@a10000+/ho/cfiled" }
           },
           "MACUS": {
-            "cleared_altitude": 23000,
+            "assigned_altitude": 9000,
             "sid": "SCTWN4",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q5P",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "SCTWN": "t075/@d10.0/t075/@a11000+/ho" }
+            "waypoint_actions": { "SCTWN": "t075/c19000/@a7100+/t075/ho/c23000/@a9100+/ho29/cfiled" }
           },
           "RALEY": {
-            "cleared_altitude": 23000,
+            "assigned_altitude": 9000,
             "sid": "SCTWN4",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q5P",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "SCTWN": "t075/@d10.0/t075/@a11000+/ho" }
+            "waypoint_actions": { "SCTWN": "t075/c19000/@a7100+/t075/ho/c23000/@a9100+/ho29/cfiled" }
           },
           "SHUFL": {
-            "cleared_altitude": 23000,
+            "assigned_altitude": 9000,
             "sid": "SCTWN4",
-            "departure_controller": "44",
-            "handoff_controller": "29",
+            "departure_controller": "Q5P",
+            "handoff_controller": "44",
             "eram": {
               "interim_altitude": 23000,
               "interim_type": "temp"
             },
-            "waypoint_actions": { "SCTWN": "t088/@d10.0/t088/@a11000+/ho" }
+            "waypoint_actions": { "SCTWN": "t088/c19000/@a7100+/t088/ho/c23000/@a9100+/ho29/cfiled" }
           }
         }
       },
@@ -5366,6 +5590,24 @@
               "fleet": "short"
             },
             {
+              "icao": "AAL"
+            },
+            {
+              "icao": "SWA"
+            }
+          ],
+          "altitude": [31000, 35000, 37000, 41000],
+          "destination": "KORD",
+          "waypoints": "RALEY INSLO Q126 GAROT MTU J148 ONL Q122 VIGGR MYRRS FYTTE7",
+          "exit": "RALEY"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "UAL",
+              "fleet": "short"
+            },
+            {
               "icao": "FFT"
             }
           ],
@@ -5388,6 +5630,36 @@
           "destination": "KDEN",
           "waypoints": "MACUS Q124 BVL TCH KAMPR LONGZ4",
           "exit": "MACUS"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "UAL",
+              "fleet": "short"
+            },
+            {
+              "icao": "FFT"
+            }
+          ],
+          "altitude": [29000, 31000, 33000, 35000],
+          "destination": "KDEN",
+          "waypoints": "RALEY JSICA LUDOH BUMMP SSKII4",
+          "exit": "RALEY"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "SWA"
+            },
+            {
+              "icao": "N",
+              "fleet": "GAjet"
+            }
+          ],
+          "altitude": [39000, 41000],
+          "destination": "KDEN",
+          "waypoints": "RALEY JSICA LUDOH BUMMP SSKII4",
+          "exit": "RALEY"
         },
         {
           "airlines": [
@@ -6799,7 +7071,7 @@
         }
       ]
     },
-    "OAKES3.W": {
+    "OAKES3.32": {
       "arrivals": [
         {
           "waypoints": "KROST TATOO/d32000 RPARK/ho34/dvs MOLLA OAKES/a24000-32000/s280 N037.49.56.438,W120.38.24.190/hoQ3S GRUDG/a20000-23000/s260 BANND/a17000-19000 BANND/a17000-19000 TOOOL/hoQ3G FFIST/a7000-9000/s200/clearapp",
@@ -6945,15 +7217,657 @@
           }
         },
         {
-          "waypoints": "MRLET POYSN OAKES/a24000-32000/s280 N037.49.56.438,W120.38.24.190/hoQ3S GRUDG/a20000-23000/s260 BANND/a17000-19000 BANND/a17000-19000 TOOOL/hoQ3G FFIST/a7000-9000/s200/clearapp",
+          "waypoints": "N041.23.31.042,W118.32.46.140 JENSA/ho32 MRLET/d30000 POYSN/dvs OAKES/a24000-32000/s280/dvs N037.49.56.438,W120.38.24.190/hoQ3S GRUDG/a20000-23000/s260 BANND/a17000-19000 TOOOL/hoQ3G FFIST/a7000-9000/s200/land",
           "star": "OAKES3",
-          "initial_controller": "29",
+          "initial_controller": "43",
           "initial_altitude": [40000, 38000, 34000, 32000, 30000],
+          "assigned_altitude": [40000, 38000, 34000, 32000, 30000],
           "initial_speed": 280,
           "is_rnav": true,
           "aircraft": ["jet"],
+          "expect_runway": null,
+          "airports": ["KOAK"],
+          "airlines": {
+            "KOAK": [
+              {
+                "icao": "SWA",
+                "airport": "KBOI"
+              },
+              {
+                "icao": "N",
+                "types": [
+                  "BE4W",
+                  "C25A",
+                  "C25B",
+                  "C25C",
+                  "C25M",
+                  "C500",
+                  "C501",
+                  "C525",
+                  "C56X",
+                  "C650",
+                  "C68A",
+                  "C700",
+                  "F900",
+                  "FA10",
+                  "FA50",
+                  "FA6X",
+                  "FA7X",
+                  "LJ31",
+                  "LJ35",
+                  "ASTR",
+                  "G150",
+                  "G280",
+                  "GA5C",
+                  "GA7C",
+                  "H25A",
+                  "H25B",
+                  "H25C",
+                  "HA4T",
+                  "PRM1",
+                  "WW23",
+                  "WW24",
+                  "PC24",
+                  "C510",
+                  "C550",
+                  "C750",
+                  "CL60",
+                  "E50P",
+                  "E55P",
+                  "CL35",
+                  "CL30",
+                  "GLF4",
+                  "GLF5",
+                  "BE40",
+                  "E545",
+                  "E550",
+                  "F2TH",
+                  "GALX",
+                  "GL5T",
+                  "GLEX",
+                  "HDJT",
+                  "LJ40",
+                  "LJ45",
+                  "LJ60",
+                  "LJ75"
+                ],
+                "airport": "KBOI"
+              }
+            ]
+          }
+        },
+        {
+          "waypoints": "N040.54.12.021,W117.39.35.958 WADOL/ho32 MRLET/d30000 POYSN/dvs OAKES/a24000-32000/s280/dvs N037.49.56.438,W120.38.24.190/hoQ3S GRUDG/a20000-23000/s260 BANND/a17000-19000 TOOOL/hoQ3G FFIST/a7000-9000/s200/land",
+          "star": "OAKES3",
+          "initial_controller": "43",
+          "initial_altitude": [40000, 38000, 34000, 32000, 30000],
+          "assigned_altitude": [40000, 38000, 34000, 32000, 30000],
+          "initial_speed": 280,
+          "is_rnav": true,
+          "aircraft": ["jet"],
+          "expect_runway": null,
+          "airports": ["KOAK"],
+          "airlines": {
+            "KOAK": [
+              {
+                "icao": "SWA",
+                "airport": "KBIL"
+              },
+              {
+                "icao": "N",
+                "types": [
+                  "BE4W",
+                  "C25A",
+                  "C25B",
+                  "C25C",
+                  "C25M",
+                  "C500",
+                  "C501",
+                  "C525",
+                  "C56X",
+                  "C650",
+                  "C68A",
+                  "C700",
+                  "F900",
+                  "FA10",
+                  "FA50",
+                  "FA6X",
+                  "FA7X",
+                  "LJ31",
+                  "LJ35",
+                  "ASTR",
+                  "G150",
+                  "G280",
+                  "GA5C",
+                  "GA7C",
+                  "H25A",
+                  "H25B",
+                  "H25C",
+                  "HA4T",
+                  "PRM1",
+                  "WW23",
+                  "WW24",
+                  "PC24",
+                  "C510",
+                  "C550",
+                  "C750",
+                  "CL60",
+                  "E50P",
+                  "E55P",
+                  "CL35",
+                  "CL30",
+                  "GLF4",
+                  "GLF5",
+                  "BE40",
+                  "E545",
+                  "E550",
+                  "F2TH",
+                  "GALX",
+                  "GL5T",
+                  "GLEX",
+                  "HDJT",
+                  "LJ40",
+                  "LJ45",
+                  "LJ60",
+                  "LJ75"
+                ],
+                "airport": "KBIL"
+              }
+            ]
+          }
+        },
+        {
+          "waypoints": "EPOSE MRLET POYSN/dvs OAKES/a32000-/s280/dvs N037.49.56.438,W120.38.24.190/hoQ3S GRUDG/a23000-/s260 BANND/a19000- TOOOL/hoQ3G FFIST/a7000-9000/s200/land",
+          "star": "OAKES3",
+          "initial_controller": "Q8S",
+          "initial_altitude": [10000],
+          "assigned_altitude": [23000],
+          "initial_speed": 280,
+          "is_rnav": true,
+          "aircraft": ["jet"],
+          "expect_runway": null,
+          "airports": ["KOAK"],
+          "airlines": {
+            "KOAK": [
+              {
+                "icao": "ASA",
+                "fleet": "short",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "FDX",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "EJA",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "N",
+                "types": [
+                  "BE4W",
+                  "C25A",
+                  "C25B",
+                  "C25C",
+                  "C25M",
+                  "C500",
+                  "C501",
+                  "C525",
+                  "C56X",
+                  "C650",
+                  "C68A",
+                  "C700",
+                  "F900",
+                  "FA10",
+                  "FA50",
+                  "FA6X",
+                  "FA7X",
+                  "LJ31",
+                  "LJ35",
+                  "ASTR",
+                  "G150",
+                  "G280",
+                  "GA5C",
+                  "GA7C",
+                  "H25A",
+                  "H25B",
+                  "H25C",
+                  "HA4T",
+                  "PRM1",
+                  "WW23",
+                  "WW24",
+                  "PC24",
+                  "C510",
+                  "C550",
+                  "C750",
+                  "CL60",
+                  "E50P",
+                  "E55P",
+                  "CL35",
+                  "CL30",
+                  "GLF4",
+                  "GLF5",
+                  "BE40",
+                  "E545",
+                  "E550",
+                  "F2TH",
+                  "GALX",
+                  "GL5T",
+                  "GLEX",
+                  "HDJT",
+                  "LJ40",
+                  "LJ45",
+                  "LJ60",
+                  "LJ75"
+                ],
+                "airport": "KRNO"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "OAKES3.29": {
+      "arrivals": [
+        {
+          "waypoints": "KROST TATOO/d32000 RPARK/ho34/dvs MOLLA OAKES/a24000-32000/s280 N037.49.56.438,W120.38.24.190/hoQ3S GRUDG/a20000-23000/s260 BANND/a17000-19000 BANND/a17000-19000 TOOOL/hoQ3G FFIST/a7000-9000/s200/clearapp",
+          "star": "OAKES3",
+          "initial_controller": "33",
+          "initial_altitude": [40000, 38000, 34000, 32000],
+          "assigned_altitude": [40000, 38000, 34000, 32000],
+          "initial_speed": 280,
+          "is_rnav": true,
+          "aircraft": ["jet", "nonheavy", "heavy"],
           "expect_approach": "I30",
-          "airports": ["KOAK"]
+          "airports": ["KOAK"],
+          "airlines": {
+            "KOAK": [
+              {
+                "icao": "SWA",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "DAL",
+                "fleet": "short",
+                "airport": "KSLC"
+              },
+              {
+                "icao": "SKW",
+                "fleet": "long",
+                "airport": "KSLC"
+              },
+              {
+                "icao": "FDX",
+                "fleet": "long",
+                "airport": "KMEM"
+              },
+              {
+                "icao": "FDX",
+                "fleet": "long",
+                "airport": "KMEM"
+              },
+              {
+                "icao": "FDX",
+                "fleet": "b763",
+                "airport": "KMEM"
+              },
+              {
+                "icao": "FDX",
+                "fleet": "b752",
+                "airport": "KIND"
+              },
+              {
+                "icao": "FDX",
+                "fleet": "long",
+                "airport": "KIND"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KBNA"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KHOU"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KDEN"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KPHX"
+              },
+              {
+                "icao": "N",
+                "types": [
+                  "BE4W",
+                  "C25A",
+                  "C25B",
+                  "C25C",
+                  "C25M",
+                  "C500",
+                  "C501",
+                  "C525",
+                  "C56X",
+                  "C650",
+                  "C68A",
+                  "C700",
+                  "F900",
+                  "FA10",
+                  "FA50",
+                  "FA6X",
+                  "FA7X",
+                  "LJ31",
+                  "LJ35",
+                  "ASTR",
+                  "G150",
+                  "G280",
+                  "GA5C",
+                  "GA7C",
+                  "H25A",
+                  "H25B",
+                  "H25C",
+                  "HA4T",
+                  "PRM1",
+                  "WW23",
+                  "WW24",
+                  "PC24",
+                  "C510",
+                  "C550",
+                  "C750",
+                  "CL60",
+                  "E50P",
+                  "E55P",
+                  "CL35",
+                  "CL30",
+                  "GLF4",
+                  "GLF5",
+                  "BE40",
+                  "E545",
+                  "E550",
+                  "F2TH",
+                  "GALX",
+                  "GL5T",
+                  "GLEX",
+                  "HDJT",
+                  "LJ40",
+                  "LJ45",
+                  "LJ60",
+                  "LJ75"
+                ],
+                "airport": "KABQ"
+              },
+              {
+                "icao": "JSX",
+                "airport": "KLAS"
+              },
+              {
+                "icao": "JSX",
+                "airport": "KLAS"
+              }
+            ]
+          }
+        },
+        {
+          "waypoints": "N041.23.31.042,W118.32.46.140 JENSA/ho29 MRLET POYSN/dvs OAKES/a24000-32000/s280/dvs N037.49.56.438,W120.38.24.190/hoQ3S GRUDG/a20000-23000/s260 BANND/a17000-19000 TOOOL/hoQ3G FFIST/a7000-9000/s200/land",
+          "star": "OAKES3",
+          "initial_controller": "43",
+          "initial_altitude": [40000, 38000, 34000, 32000, 30000],
+          "assigned_altitude": [40000, 38000, 34000, 32000, 30000],
+          "initial_speed": 280,
+          "is_rnav": true,
+          "aircraft": ["jet"],
+          "expect_runway": null,
+          "airports": ["KOAK"],
+          "airlines": {
+            "KOAK": [
+              {
+                "icao": "SWA",
+                "airport": "KBOI"
+              },
+              {
+                "icao": "N",
+                "types": [
+                  "BE4W",
+                  "C25A",
+                  "C25B",
+                  "C25C",
+                  "C25M",
+                  "C500",
+                  "C501",
+                  "C525",
+                  "C56X",
+                  "C650",
+                  "C68A",
+                  "C700",
+                  "F900",
+                  "FA10",
+                  "FA50",
+                  "FA6X",
+                  "FA7X",
+                  "LJ31",
+                  "LJ35",
+                  "ASTR",
+                  "G150",
+                  "G280",
+                  "GA5C",
+                  "GA7C",
+                  "H25A",
+                  "H25B",
+                  "H25C",
+                  "HA4T",
+                  "PRM1",
+                  "WW23",
+                  "WW24",
+                  "PC24",
+                  "C510",
+                  "C550",
+                  "C750",
+                  "CL60",
+                  "E50P",
+                  "E55P",
+                  "CL35",
+                  "CL30",
+                  "GLF4",
+                  "GLF5",
+                  "BE40",
+                  "E545",
+                  "E550",
+                  "F2TH",
+                  "GALX",
+                  "GL5T",
+                  "GLEX",
+                  "HDJT",
+                  "LJ40",
+                  "LJ45",
+                  "LJ60",
+                  "LJ75"
+                ],
+                "airport": "KBOI"
+              }
+            ]
+          }
+        },
+        {
+          "waypoints": "N040.54.12.021,W117.39.35.958 WADOL/ho29 MRLET POYSN/dvs OAKES/a24000-32000/s280/dvs N037.49.56.438,W120.38.24.190/hoQ3S GRUDG/a20000-23000/s260 BANND/a17000-19000 TOOOL/hoQ3G FFIST/a7000-9000/s200/land",
+          "star": "OAKES3",
+          "initial_controller": "43",
+          "initial_altitude": [40000, 38000, 34000, 32000, 30000],
+          "assigned_altitude": [40000, 38000, 34000, 32000, 30000],
+          "initial_speed": 280,
+          "is_rnav": true,
+          "aircraft": ["jet"],
+          "expect_runway": null,
+          "airports": ["KOAK"],
+          "airlines": {
+            "KOAK": [
+              {
+                "icao": "SWA",
+                "airport": "KBIL"
+              },
+              {
+                "icao": "N",
+                "types": [
+                  "BE4W",
+                  "C25A",
+                  "C25B",
+                  "C25C",
+                  "C25M",
+                  "C500",
+                  "C501",
+                  "C525",
+                  "C56X",
+                  "C650",
+                  "C68A",
+                  "C700",
+                  "F900",
+                  "FA10",
+                  "FA50",
+                  "FA6X",
+                  "FA7X",
+                  "LJ31",
+                  "LJ35",
+                  "ASTR",
+                  "G150",
+                  "G280",
+                  "GA5C",
+                  "GA7C",
+                  "H25A",
+                  "H25B",
+                  "H25C",
+                  "HA4T",
+                  "PRM1",
+                  "WW23",
+                  "WW24",
+                  "PC24",
+                  "C510",
+                  "C550",
+                  "C750",
+                  "CL60",
+                  "E50P",
+                  "E55P",
+                  "CL35",
+                  "CL30",
+                  "GLF4",
+                  "GLF5",
+                  "BE40",
+                  "E545",
+                  "E550",
+                  "F2TH",
+                  "GALX",
+                  "GL5T",
+                  "GLEX",
+                  "HDJT",
+                  "LJ40",
+                  "LJ45",
+                  "LJ60",
+                  "LJ75"
+                ],
+                "airport": "KBIL"
+              }
+            ]
+          }
+        },
+        {
+          "waypoints": "EPOSE MRLET POYSN/dvs OAKES/a32000-/s280/dvs N037.49.56.438,W120.38.24.190/hoQ3S GRUDG/a23000-/s260 BANND/a19000- TOOOL/hoQ3G FFIST/a7000-9000/s200/land",
+          "star": "OAKES3",
+          "initial_controller": "Q8S",
+          "initial_altitude": [10000],
+          "assigned_altitude": [23000],
+          "initial_speed": 280,
+          "is_rnav": true,
+          "aircraft": ["jet"],
+          "expect_runway": null,
+          "airports": ["KOAK"],
+          "airlines": {
+            "KOAK": [
+              {
+                "icao": "ASA",
+                "fleet": "short",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "FDX",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "EJA",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "LXJ",
+                "airport": "KRNO"
+              },
+              {
+                "icao": "N",
+                "types": [
+                  "BE4W",
+                  "C25A",
+                  "C25B",
+                  "C25C",
+                  "C25M",
+                  "C500",
+                  "C501",
+                  "C525",
+                  "C56X",
+                  "C650",
+                  "C68A",
+                  "C700",
+                  "F900",
+                  "FA10",
+                  "FA50",
+                  "FA6X",
+                  "FA7X",
+                  "LJ31",
+                  "LJ35",
+                  "ASTR",
+                  "G150",
+                  "G280",
+                  "GA5C",
+                  "GA7C",
+                  "H25A",
+                  "H25B",
+                  "H25C",
+                  "HA4T",
+                  "PRM1",
+                  "WW23",
+                  "WW24",
+                  "PC24",
+                  "C510",
+                  "C550",
+                  "C750",
+                  "CL60",
+                  "E50P",
+                  "E55P",
+                  "CL35",
+                  "CL30",
+                  "GLF4",
+                  "GLF5",
+                  "BE40",
+                  "E545",
+                  "E550",
+                  "F2TH",
+                  "GALX",
+                  "GL5T",
+                  "GLEX",
+                  "HDJT",
+                  "LJ40",
+                  "LJ45",
+                  "LJ60",
+                  "LJ75"
+                ],
+                "airport": "KRNO"
+              }
+            ]
+          }
         }
       ]
     },
@@ -11717,6 +12631,11 @@
         {
           "airport": "KSJC",
           "rate": 7,
+          "runway": "30L"
+        },
+        {
+          "airport": "KSJC",
+          "rate": 7,
           "runway": "30R"
         },
         {
@@ -11841,7 +12760,7 @@
         "LKV.33": {
           "overflights": 5
         },
-        "OAKES3.W": {
+        "OAKES3.32": {
           "KOAK": 4
         },
         "Q7.32": {
@@ -11874,7 +12793,7 @@
       }
     },
     "ZOA Sector 29/32": {
-      "description": "ZOA Area North: Sector 29/32 Combined \nWhen traffic permits Sector 29 and 32 are combined into Sector 29. Sector 29 is a middle atitude north, north-east and east-bound departure sector that climbs and sequences flights leaving Nothern California Tracon (NCT). Sector 32 is a high/ultra-high altitude sector thats borders coincides with Sector 29 and extends from 300 to UNL. \n\n29 Flows from west to east: \n\nBay Area (SFO OAK SJC): \nSFO departures from NCT 4R and 4F climb to FL190, heavy intl and transcon flights depart via the SNTNA and route over the Golden Gate Bridge (GGB). \nSNTNA tracks are handed-off from NCT before they cross the GGB but aren't switched to your frequency until they are past the bridge because NCT 4R \nmust protect the BDEGA and BRIXX STARs. Medium aircraft depart via the TRUKN on 1R and are handed-off no sooner than ~11,000ft to protect Travis (T1S) \nSunol (Q3S) Paradise (Q5P). OAK departures utilize the OAK7 radar vector departure and climb to FL190 as well, they are handed off no sooner than \n~11/12,000ft. SJC departures going to sector 29 utilize the LOUPE which spiral climbs over the airport to FL190. \n\nSacremento Valley and Reno (SMF RNO): \nSMF northeast thru southeast-bound departures: \nAircraft on the FTHIL are climbed by Paradise to FL190 and are sent directly to Sector 29 who should quickly hand off to sector 34 to your south. \nAircraft on the SCTWN heading to SHUFL RALEY MACUS are handed to Sector 44 climbed to FL230 and are quickly handed to you. \nRNO south-bound departures:\nAircraft departing RNO heading south climb to FL190 on the ZEFFR are handed off from NCT to Sector 44 East who climbs to FL230 and promptly hands off to\nSector 29 who should climb to FL290 or lower filed and hand off to 34. \n\nSector 32 is the high altitude combined sector of their scenario. Flows from west to east, east-bound oceanic flights going to inland locations (CINNY) and south to LAX (VESPA). Aircraft going from SoCal to Washington coming from sector 13. Aircraft coming from Washington going to SoCal from Sector 31 to be routed over BURGL. Aircraft from Socal to be routed over LKV going to Washington. \n\n(WARNING P-ACP for Sacremento Valley/Reno east, southeast, and south-bound departures b/w Sector 44 East -> 29 North in this scenario are NOT implemented read VATSIM ZOA Area North and East SOP for accurate narratives) \n\n(With MANY exceptions, upon the frequency change, ZOA has control for turns up to 30 degrees and climbs within NCT airspace read ZOA-NCT LOA by visiting the VATSIM vZOA website for more) \n\n ",
+      "description": "ZOA Area North: Sector 29/32 Combined \nWhen traffic permits Sector 29 and 32 are combined into Sector 29. Sector 29 is a middle atitude north, north-east and east-bound departure sector that climbs and sequences flights leaving Nothern California Tracon (NCT). Sector 32 is a high/ultra-high altitude sector thats borders coincides with Sector 29 and extends from 300 to UNL. \n\n29 Flows from west to east: \n\nBay Area (SFO OAK SJC): \nSFO departures from NCT 4R and 4F climb to FL190, heavy intl and transcon flights depart via the SNTNA and route over the Golden Gate Bridge (GGB). \nSNTNA tracks are handed-off from NCT before they cross the GGB but aren't switched to your frequency until they are past the bridge because NCT 4R must protect the BDEGA and BRIXX STARs. Medium aircraft depart via the TRUKN on 1R and are handed-off no sooner than ~11,000ft to protect Travis (T1S) Sunol (Q3S) Paradise (Q5P). OAK departures utilize the OAK7 radar vector departure and climb to FL190 as well, they are handed off no sooner than ~11/12,000ft. SJC departures going to sector 29 utilize the LOUPE which spiral climbs over the airport to FL190. \n\nSacremento Valley and Reno (SMF RNO): \nSMF northeast thru southeast-bound departures: \nAircraft on the FTHIL are climbed by Paradise to FL190 and are sent directly to Sector 29 who should quickly hand off to sector 34 to your south. Aircraft on the SCTWN heading to SHUFL RALEY MACUS are handed to Sector 44 climbed to FL230 and are quickly handed to you. \nRNO south-bound departures: \nAircraft departing RNO heading south climb to FL190 on the ZEFFR are handed off from NCT to Sector 44 East who climbs to FL230 and promptly hands off to Sector 29 who should climb to FL290 or lower filed and hand off to 34. \n\nSector 32 is the high altitude combined sector of their scenario. Flows from west to east, east-bound oceanic flights going to inland locations (CINNY) and south to LAX (VESPA). Aircraft going from SoCal to Washington coming from sector 13. Aircraft coming from Washington going to SoCal from Sector 31 to be routed over BURGL. Aircraft assigned the OAKES3 descending via POYSN. Aircraft from Socal to be routed over LKV going to Washington. \n\n(WARNING P-ACP for Sacremento Valley/Reno east, southeast, and south-bound departures b/w Sector 44 East -> 29 North in this scenario are NOT implemented read VATSIM ZOA Area North and East SOP for accurate narratives) \n\n(With MANY exceptions, upon the frequency change, ZOA has control for turns up to 30 degrees and climbs within NCT airspace read ZOA-NCT LOA by visiting the VATSIM vZOA website for more) \n\n",
       "airspace": {
         "29": ["SECTOR 29 NORTH"],
         "32": ["SECTOR 32 NORTH"]
@@ -12012,7 +12931,7 @@
         "LKV.33": {
           "overflights": 10
         },
-        "OAKES3.W": {
+        "OAKES3.29": {
           "KOAK": 4
         },
         "Q7.29": {
