@@ -49,6 +49,11 @@ type Approach struct {
 	// from, until it is told to expect another.
 	GoAroundRunway av.RunwayID
 
+	// ExpectedRunway is the runway the aircraft was told to expect (RWY).
+	// Told to intercept or cleared for "the approach" when it expects none,
+	// the pilot picks one to that runway. Expecting an approach clears it.
+	ExpectedRunway av.RunwayID
+
 	// Instructions that take effect at a fix.
 	AtFixClearedRoute []av.Waypoint
 	AtFixInterceptFix string // fix where aircraft should intercept the localizer
@@ -233,6 +238,7 @@ func (nav *Nav) ExpectRunway(runway av.RunwayID, waypoints av.WaypointArray) spe
 	if ap := nav.Approach.Assigned; ap != nil && ap.Runway != runway {
 		nav.Approach = Approach{}
 	}
+	nav.Approach.ExpectedRunway = runway
 	nav.AddRunwayTransition(waypoints)
 	return speech.ExpectRunwayIntent{Runway: string(runway)}
 }

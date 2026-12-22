@@ -1140,6 +1140,58 @@ func TestInterceptNamedApproach(t *testing.T) {
 	}
 }
 
+// "Expect runway 22L ... intercept the localizer" (#1066): an aircraft told
+// to expect a runway and no approach intercepts the localizer to it, which
+// it then expects, rather than saying it was never told to expect an
+// approach. A runway with no approach to intercept gets an unable.
+func TestInterceptApproachAfterExpectRunway(t *testing.T) {
+	s, callsign := newCommandTestSim(t)
+	ac := s.Aircraft[callsign]
+	ac.Nav.Approach = nav.Approach{} // expects no approach yet
+	ac.ArrivalAirport = "KJFK"
+	// Another approach to the runway; the one with a localizer is flown.
+	s.State.Airports["KJFK"].Approaches["R22L"] = &av.Approach{Type: av.RNAVApproach, Runway: "22L",
+		FullName: "RNAV Runway 22L", Waypoints: []av.WaypointArray{{{Fix: "ROSLY"}}}}
+
+	run := func(command string) speech.CommandIntent {
+		t.Helper()
+		intent, err := s.runOneControlCommand(E2ETCW(), callsign, command, 0)
+		if err != nil {
+			t.Fatalf("%s: %v", command, err)
+		}
+		return intent
+	}
+
+	if _, ok := run("I").(speech.UnableIntent); !ok {
+		t.Error("I with neither a runway nor an approach: want an unable intent")
+	}
+
+	run("RWY22L")
+	if ac.Nav.Approach.ExpectedRunway != "22L" {
+		t.Fatalf("RWY22L: expected runway %q, want 22L", ac.Nav.Approach.ExpectedRunway)
+	}
+	run("L180")
+	intent := run("I")
+	if ai, ok := intent.(speech.ApproachIntent); !ok || ai.ApproachName != "ILS Runway 22L" {
+		t.Errorf("I after RWY22L: got %#v, want an approach intent for the ILS Runway 22L", intent)
+	}
+	if ac.Nav.Approach.AssignedId != "I22L" || ac.Nav.Approach.Assigned == nil {
+		t.Errorf("I after RWY22L: expected approach %q, want I22L", ac.Nav.Approach.AssignedId)
+	}
+
+	// KJFK's 31L has no approach in this sim.
+	run("RWY31L")
+	if ac.Nav.Approach.Assigned != nil {
+		t.Fatalf("RWY31L kept the approach to 22L")
+	}
+	if _, ok := run("I").(speech.UnableIntent); !ok {
+		t.Error("I after RWY31L: want an unable intent")
+	}
+	if ac.Nav.Approach.Assigned != nil {
+		t.Errorf("I after RWY31L: expects %q, want no approach", ac.Nav.Approach.AssignedId)
+	}
+}
+
 // A runway other than the expected approach's replaces the approach, so the
 // approach can be expected again, and its runway's transition flown.
 func TestRunOneControlCommandExpectRunwayReplacesApproach(t *testing.T) {
