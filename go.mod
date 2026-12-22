@@ -121,4 +121,4 @@ require (
 	gopkg.in/natefinch/npipe.v2 v2.0.0-20160621034901-c1b8fa8bdcce // indirect
 )
 
-replace github.com/AllenDang/cimgui-go => github.com/mmp/cimgui-go v0.0.0-20260603153430-77cbc0c31fec
+replace github.com/AllenDang/cimgui-go => github.com/mmp/cimgui-go v0.0.0-20261222181052-a63ffa798d9d

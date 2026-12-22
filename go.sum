@@ -153,8 +153,8 @@ github.com/lufia/plan9stats v0.0.0-20211012122336-39d0f177ccd0 h1:6E+4a0GO5zZEnZ
 github.com/lufia/plan9stats v0.0.0-20211012122336-39d0f177ccd0/go.mod h1:zJYVVT2jmtg6P3p1VtQj7WsuWi/y4VnjVBn7F8KPB3I=
 github.com/mmp/IconFontCppHeaders v0.0.0-20220907145128-86cc7607b455 h1:/AxzYVHalM40bYBEfmj+SntTcHrATJxpXSyZGsXIVz0=
 github.com/mmp/IconFontCppHeaders v0.0.0-20220907145128-86cc7607b455/go.mod h1:MkS9NR03VwHgqjtFN3J7r/aprTsePJeH8u2gk6wKBOs=
-github.com/mmp/cimgui-go v0.0.0-20260603153430-77cbc0c31fec h1:adD1E8U3A2ptQc6SZUw1nlG/hZR4cqc3KMDsTvqPpXE=
-github.com/mmp/cimgui-go v0.0.0-20260603153430-77cbc0c31fec/go.mod h1:gz4dVFwmfoyUkBgVzBhiCJj1JXXWISQa8SQ190MlouY=
+github.com/mmp/cimgui-go v0.0.0-20261222181052-a63ffa798d9d h1:DmWwQ1HJ7uuYgiH5lfMZPGcStDP1RceC/3cBR+X3MvY=
+github.com/mmp/cimgui-go v0.0.0-20261222181052-a63ffa798d9d/go.mod h1:gz4dVFwmfoyUkBgVzBhiCJj1JXXWISQa8SQ190MlouY=
 github.com/mmp/earcut v0.0.0-20260825135629-4f5709f5dc2f h1:P/hH9TTvkYLTH3ZhEgOh9gm0DM+kFR4SB5BIlfDh6XQ=
 github.com/mmp/earcut v0.0.0-20260825135629-4f5709f5dc2f/go.mod h1:q6q7tYvNOIIlYzrkBWA4ZKdeot/GsBfK5MeJhXT9SAA=
 github.com/mmp/squall v0.0.0-20261001224140-6bfa530e5b04 h1:Yj2OBjeWAfz7j4ZkG1xhILLVsy2oTIfGCrw715NvFTg=
