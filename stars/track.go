@@ -588,57 +588,7 @@ func (sp *Scope) drawTracks(ctx *scope.Context, transforms scope.Transformations
 	processTrack := func(trk sim.Track) {
 		state := sp.TrackState[trk.ADSBCallsign]
 
-		positionSymbol := ""
-
-		if trk.IsUnassociated() {
-			rt := state.track
-			// See if a position symbol override applies. Note that this may be overridden in code following shortly.
-			fa := ctx.Client.State.FacilityAdaptation
-			for _, r := range fa.UntrackedPositionSymbolOverrides.CodeRanges {
-				if rt.Squawk >= r[0] && rt.Squawk <= r[1] { // ranges are inclusive
-					positionSymbol = fa.UntrackedPositionSymbolOverrides.Symbol
-					break
-				}
-			}
-
-			switch rt.Mode {
-			case av.TransponderModeStandby:
-				ps := sp.currentPrefs()
-				positionSymbol = util.Select(ps.InhibitPositionSymOnUnassociatedPrimary,
-					" ", string(rune(140))) // diamond
-			case av.TransponderModeAltitude:
-				if sp.beaconCodeSelected(rt.Squawk) {
-					positionSymbol = string(rune(129)) // square
-				} else if positionSymbol == "" {
-					positionSymbol = "*"
-				}
-			case av.TransponderModeOn:
-				if sp.beaconCodeSelected(rt.Squawk) {
-					positionSymbol = string(rune(128)) // triangle
-				} else if positionSymbol == "" {
-					positionSymbol = "+"
-				}
-			}
-		} else {
-			positionSymbol = "?"
-			// Use the owning TCW's primary TCP to determine the position symbol.
-			tcp := ctx.PrimaryTCPForTCW(trk.FlightPlan.OwningTCW)
-			if tcp == "" && trk.FlightPlan.OwningTCW != "" {
-				// Owning TCW has no positions. Use its character id
-				positionSymbol = string(trk.FlightPlan.OwningTCW[1:])
-			} else if ctrl := ctx.Client.State.Controllers[tcp]; ctrl != nil {
-				if ctrl.Scope != "" {
-					// Explicitly specified scope_char overrides everything.
-					positionSymbol = ctrl.Scope
-				} else if ctrl.FacilityIdentifier != "" {
-					// For external facilities we use the shortest facility id
-					positionSymbol = ctrl.FacilityIdentifier
-				} else if len(ctrl.Position) > 0 {
-					positionSymbol = ctrl.Position[len(ctrl.Position)-1:]
-				}
-			}
-		}
-
+		positionSymbol := sp.trackPositionSymbol(ctx, trk, state)
 		sp.drawTrack(trk, state, ctx, transforms, positionSymbol, trackBuilder, ld, trid, td)
 	}
 
@@ -684,6 +634,59 @@ func (sp *Scope) beaconCodeSelected(code av.Squawk) bool {
 		}
 	}
 	return false
+}
+
+// trackPositionSymbol returns the symbol that is drawn at the track's
+// position.
+func (sp *Scope) trackPositionSymbol(ctx *scope.Context, trk sim.Track, state *TrackState) string {
+	if trk.IsUnassociated() {
+		rt := state.track
+		if rt.Mode == av.TransponderModeStandby {
+			return util.Select(sp.currentPrefs().InhibitPositionSymOnUnassociatedPrimary,
+				" ", string(rune(140))) // diamond
+		}
+
+		modeC := rt.Mode == av.TransponderModeAltitude
+		if sp.beaconCodeSelected(rt.Squawk) {
+			return util.Select(modeC, string(rune(129)), string(rune(128))) // square, triangle
+		}
+
+		overrides := ctx.Client.State.FacilityAdaptation.UntrackedPositionSymbolOverrides
+		inRange := func(r [2]av.Squawk) bool { return rt.Squawk >= r[0] && rt.Squawk <= r[1] }
+		if overrides.Symbol != "" && slices.ContainsFunc(overrides.CodeRanges, inRange) {
+			return overrides.Symbol
+		}
+		return util.Select(modeC, "*", "+")
+	}
+
+	if ctx.UserIsPendingInboundOwner(trk.FlightPlan) {
+		// 5.1.4: an interfacility track is shown with a "C" at its pending
+		// owner until the external facility starts the handoff.
+		return "C"
+	}
+
+	// Use the owning TCW's primary TCP to determine the position symbol.
+	tcp := ctx.PrimaryTCPForTCW(trk.FlightPlan.OwningTCW)
+	if tcp == "" && trk.FlightPlan.OwningTCW != "" {
+		// Owning TCW has no positions. Use its character id
+		return string(trk.FlightPlan.OwningTCW[1:])
+	}
+
+	ctrl := ctx.Client.State.Controllers[tcp]
+	switch {
+	case ctrl == nil:
+		return "?"
+	case ctrl.Scope != "":
+		// Explicitly specified scope_char overrides everything.
+		return ctrl.Scope
+	case ctrl.FacilityIdentifier != "":
+		// For external facilities we use the shortest facility id
+		return ctrl.FacilityIdentifier
+	case len(ctrl.Position) > 0:
+		return ctrl.Position[len(ctrl.Position)-1:]
+	default:
+		return "?"
+	}
 }
 
 func (sp *Scope) getTrackSize(ctx *scope.Context, transforms scope.Transformations) float32 {

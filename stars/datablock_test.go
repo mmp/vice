@@ -320,9 +320,9 @@ func TestExternalTrackLeaderLineDirection(t *testing.T) {
 	}
 }
 
-// An inbound interfacility track is a white FDB at its pending owner before
-// the external facility starts the handoff (STARS 5.1.4, 6.12.6), and an
-// unowned PDB elsewhere.
+// An inbound interfacility track is a white FDB with a "C" position symbol at
+// its pending owner before the external facility starts the handoff (STARS
+// 5.1.4, 6.12.6), and an unowned PDB with the facility's symbol elsewhere.
 func TestPendingInboundOwnerDatablock(t *testing.T) {
 	ctx := &scope.Context{Client: &client.ControlClient{}, UserTCW: "TCW1"}
 	ctx.Client.State.UserTCW = "TCW1"
@@ -344,23 +344,27 @@ func TestPendingInboundOwnerDatablock(t *testing.T) {
 	sp.Colors = monitorColorSets["legacy"]
 
 	for _, c := range []struct {
-		name      string
-		fp        sim.FlightPlan
-		wantType  DatablockType
-		wantColor renderer.RGB
+		name       string
+		fp         sim.FlightPlan
+		wantType   DatablockType
+		wantColor  renderer.RGB
+		wantSymbol string
 	}{
 		{"pending to us",
 			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", InboundHandoffController: "4T"},
-			FullDatablock, sp.Colors.OwnedDatablock},
+			FullDatablock, sp.Colors.OwnedDatablock, "C"},
 		{"pending to another position",
 			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", InboundHandoffController: "2K"},
-			PartialDatablock, sp.Colors.UnownedDatablock},
+			PartialDatablock, sp.Colors.UnownedDatablock, "N"},
+		{"external handoff to us",
+			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", HandoffController: "4T", InboundHandoffController: "4T"},
+			FullDatablock, sp.Colors.OwnedDatablock, "N"},
 		{"external handoff to another position",
 			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", HandoffController: "2K", InboundHandoffController: "4T"},
-			PartialDatablock, sp.Colors.UnownedDatablock},
+			PartialDatablock, sp.Colors.UnownedDatablock, "N"},
 		{"handed out by us",
 			sim.FlightPlan{TrackingController: "N56", OwningTCW: "N56", LastLocalController: "4T", InboundHandoffController: "4T"},
-			PartialDatablock, sp.Colors.UnownedDatablock},
+			PartialDatablock, sp.Colors.UnownedDatablock, "N"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			fp := c.fp
@@ -370,6 +374,9 @@ func TestPendingInboundOwnerDatablock(t *testing.T) {
 			}
 			if got, _, _ := sp.trackDatablockColorBrightness(ctx, trk); got != c.wantColor {
 				t.Errorf("color: got %v, want %v", got, c.wantColor)
+			}
+			if got := sp.trackPositionSymbol(ctx, trk, sp.TrackState[trk.ADSBCallsign]); got != c.wantSymbol {
+				t.Errorf("position symbol: got %q, want %q", got, c.wantSymbol)
 			}
 		})
 	}
