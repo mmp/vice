@@ -137,7 +137,7 @@
     },
     "66": {
       "callsign": "ZJX 66 Aiken",
-      "frequency": 127475,
+      "frequency": 127875,
       "radio_name": "Jax Center"
     },
     "67": {
@@ -301,7 +301,9 @@
           "KVPS": "11",
           "KTLH": "11"
         },
-        "default_consolidation": { "11": ["21"] }
+        "default_consolidation": {
+          "11": ["21"]
+        }
       },
       "J30": {
         "inbound_assignments": {
@@ -312,7 +314,9 @@
           "Y290 DOWRY.TEEKY4": "30",
           "Y290 DOWRY.FROGZ5": "30"
         },
-        "default_consolidation": { "30": ["31"] }
+        "default_consolidation": {
+          "30": ["31"]
+        }
       },
       "J33": {
         "inbound_assignments": {
@@ -329,7 +333,9 @@
           "OTK KGNV": "33",
           "Q118": "33"
         },
-        "default_consolidation": { "33": [] }
+        "default_consolidation": {
+          "33": []
+        }
       },
       "J50": {
         "inbound_assignments": {
@@ -347,7 +353,9 @@
           "50_SHRKS": "50",
           "50_TTHOR3": "50"
         },
-        "default_consolidation": { "50": [] }
+        "default_consolidation": {
+          "50": []
+        }
       },
       "J58": {
         "inbound_assignments": {
@@ -355,7 +363,9 @@
           "SNFLD3": "58",
           "TTHOR3": "58"
         },
-        "default_consolidation": { "58": [] }
+        "default_consolidation": {
+          "58": []
+        }
       },
       "J66": {
         "inbound_assignments": {
@@ -373,7 +383,9 @@
           "KJAX": "66",
           "KSAV": "66"
         },
-        "default_consolidation": { "66": [] }
+        "default_consolidation": {
+          "66": []
+        }
       },
       "J75": {
         "inbound_assignments": {
@@ -383,7 +395,9 @@
           "Southbound Overflights": "75",
           "TTHOR3": "75"
         },
-        "default_consolidation": { "75": [] }
+        "default_consolidation": {
+          "75": []
+        }
       },
       "J88": {
         "inbound_assignments": {
@@ -397,12 +411,445 @@
           "KPIE": "88",
           "KTPA": "88"
         },
-        "default_consolidation": { "88": [] }
+        "default_consolidation": {
+          "88": []
+        }
+      },
+      "EC": {
+        "inbound_assignments": {
+          "Q65 SB": "50",
+          "Q65 SB UH": "49",
+          "Q69 SB": "66",
+          "Q69 SB UH": "65",
+          "Q85 SB UH": "48",
+          "Q87 SB": "47",
+          "Q87 SB UH": "48",
+          "Q89 NB": "50",
+          "Q89 NB UH": "49",
+          "Q89 SB": "50",
+          "Q89 SB UH": "49",
+          "Q93 SB": "66",
+          "Q93 SB UH": "65",
+          "Q97 NB": "47",
+          "Q97 NB UH": "48",
+          "Q97 SB UH": "48",
+          "Q99 SB": "66",
+          "Q99 SB UH": "65",
+          "Q103 NB": "50",
+          "Q103 NB UH": "49",
+          "Q109 NB": "50",
+          "Q109 NB UH": "49",
+          "Q109 SB": "47",
+          "Q109 SB UH": "48",
+          "Q113 SB": "47",
+          "Q113 SB UH": "48",
+          "Q135 SB": "47",
+          "Q135 SB UH": "48",
+          "Q409 SB UH": "48",
+          "ARR KJAX OHDEA2": "50",
+          "ARR KCHS BAGGY4": "50",
+          "ARR KSAV CANTR": "66",
+          "ARR KAGS STWRT3 FLO": "47",
+          "ARR KCLT STOCR7 CHS": "47",
+          "ARR KCLT STOCR7 PITRW": "47",
+          "ARR KCLT RASLN1": "47",
+          "ARR KJAX OHDEA2 FINNE": "50",
+          "ARR KSAV JANIE": "50",
+          "ARR KSAV LOTTS": "50",
+          "FETAL NB stream UH: Q65 Q75 Q99 Q409": "49",
+          "SLOJO SB stream: Q75 Q83 LUNNI2 N STWRT3 GSO DADES2": "66",
+          "SLOJO SB stream UH: Q75 Q83 DADES2 UH": "65",
+          "TAALN NB stream: Q83 Q93": "66",
+          "TAALN NB stream UH: Q83 Q93": "65",
+          "PBCUP SB stream: Q85 GTOUT1": "47",
+          "ELLDE SB stream: Q97 LUNNI2 NE": "47",
+          "KAATT stream: JJEDI4 SKWKR SITTH3 SKWKR": "47",
+          "KAATT stream UH: JJEDI4 SKWKR UH SITTH3 SKWKR UH": "48",
+          "FETAL NB stream: Q65 Q75 Q99 Q409 MLLET6 BANKR8 PETTO Q99": "50",
+          "ESCHR SB stream: Q409 AMYLU3 LUNNI2 Q409 LGRHD": "47",
+          "ARR KMCO GRNCH5 TEUFL": "50",
+          "ARR KMCO GRNCH5 TEUFL UH": "49",
+          "ARR KMCO LEESE3": "50",
+          "WIGVO SB stream UH: Q77 JAFAR3": "49",
+          "WIGVO SB stream: Q77 GRNCH5 JAFAR3": "50",
+          "SLOJO SB stream: Q103 LUBBR4 GTOUT1": "66",
+          "SLOJO SB stream UH: Q103 LUBBR4 GTOUT1 UH": "65",
+          "ARR KCHS OSPRI7 DEFFN": "66",
+          "IRQ stream: OSPRI7 BRDWK1 BEEFE FLO BUZZY1 DMSTR2 PYRES": "66",
+          "ARR KCHS BAGGY4 DEQUE": "50",
+          "MAVRC SB stream: TLH ECP": "50",
+          "OBNEE stream: OSPRI7 BRDWK1": "66",
+          "ARR KDAB TTHOR3 KYLEG": "50"
+        },
+        "departure_assignments": {},
+        "default_consolidation": {
+          "66": ["65", "47", "50"],
+          "47": ["48"],
+          "50": ["49"]
+        }
+      },
+      "CC": {
+        "inbound_assignments": {
+          "Q109 NB": "50",
+          "Q109 NB UH": "49",
+          "SLOJO SB stream: Q75 Q83 LUNNI2 N STWRT3 GSO DADES2": "66",
+          "SLOJO SB stream UH: Q75 Q83 DADES2 UH": "65",
+          "MAVRC SB stream: TLH ECP": "50",
+          "ARR KDAB TTHOR3 KYLEG": "50",
+          "C J2 WB: SAV CHS IAH DFW": "33",
+          "C Q81 SB: BNA ATL RSW": "34",
+          "C Y185 SB: MEM DFW TJSJ": "34",
+          "C Q118 NB KPASA: MIA PTY ATL DTW": "16",
+          "C ARR KTLH J50 DFW": "11",
+          "C ARR KTLH ATL LOW": "28",
+          "C ARR KGNV OTK ATL": "33",
+          "C ARR KGNV SZW DFW": "34",
+          "C ARR KSFB SHREK2": "33",
+          "C J2 EB stream: IAH AUS SAV CHS JAX TEBOW2": "34",
+          "C Q116 NB stream: TLH PNS": "16",
+          "W ARR KVPS KPNS MGMRY": "10",
+          "W ARR KPNS PIGON": "11",
+          "W ARR KTPA MAATY6 DEFUN": "11",
+          "W Y290 WB: MIA FLL AUS DAL LAS": "30",
+          "W Y290 EB: MTY SFO DEN MIA": "30",
+          "W EB MERDN DEFUN: STL DEN LAX FLL RSW": "11",
+          "W GULF EB: DFW IAH RSW": "30",
+          "W Y280 EB stream: MCO PRICY5 TPA SRQ RAYZZ3": "30",
+          "SA: Q89 SB": "50",
+          "SA: Q89 SB UH": "49",
+          "SA: Q69 SB": "66",
+          "SA: Q69 SB UH": "65",
+          "SA: Q87 SB": "47",
+          "SA: Q87 SB UH": "48",
+          "SA: Q113 SB": "47",
+          "SA: Q113 SB UH": "48",
+          "SA: Q135 SB": "47",
+          "SA: Q135 SB UH": "48",
+          "SA: WIGVO SB stream: Q77 GRNCH5 JAFAR3": "50",
+          "SA: WIGVO SB stream UH: Q77 JAFAR3": "49",
+          "SA: PBCUP SB stream: Q85 GTOUT1": "47",
+          "SA: ELLDE SB stream: Q97 LUNNI2 NE": "47",
+          "SA: SLOJO SB stream: Q103 LUBBR4 GTOUT1": "66",
+          "SA: SLOJO SB stream UH: Q103 LUBBR4 GTOUT1 UH": "65",
+          "SA: S MIA JAX QUBEN2": "75",
+          "SA: S NB gate: MCO Q69 Q85 Q87 Q77": "68",
+          "SA: S NB gate UH: MCO Q69 Q85 Q87 Q77": "67"
+        },
+        "departure_assignments": {},
+        "default_consolidation": {
+          "34": ["32", "33", "16", "17"],
+          "16": ["86"],
+          "17": ["85"]
+        }
+      },
+      "SC": {
+        "inbound_assignments": {
+          "Q65 SB": "50",
+          "Q65 SB UH": "49",
+          "Q69 SB": "66",
+          "Q69 SB UH": "65",
+          "Q85 SB UH": "48",
+          "Q87 SB": "47",
+          "Q87 SB UH": "48",
+          "Q89 SB": "50",
+          "Q89 SB UH": "49",
+          "Q93 SB": "66",
+          "Q93 SB UH": "65",
+          "Q97 SB UH": "48",
+          "Q99 SB": "66",
+          "Q99 SB UH": "65",
+          "Q109 NB": "50",
+          "Q109 NB UH": "49",
+          "Q109 SB": "47",
+          "Q109 SB UH": "48",
+          "Q113 SB": "47",
+          "Q113 SB UH": "48",
+          "Q135 SB": "47",
+          "Q135 SB UH": "48",
+          "Q409 SB UH": "48",
+          "ARR KJAX OHDEA2": "50",
+          "ARR KCHS BAGGY4": "50",
+          "ARR KSAV CANTR": "66",
+          "ARR KAGS STWRT3 FLO": "47",
+          "ARR KCLT STOCR7 CHS": "47",
+          "ARR KCLT STOCR7 PITRW": "47",
+          "ARR KCLT RASLN1": "47",
+          "ARR KJAX OHDEA2 FINNE": "50",
+          "ARR KSAV JANIE": "50",
+          "ARR KSAV LOTTS": "50",
+          "FETAL NB stream UH: Q65 Q75 Q99 Q409": "49",
+          "SLOJO SB stream: Q75 Q83 LUNNI2 N STWRT3 GSO DADES2": "66",
+          "SLOJO SB stream UH: Q75 Q83 DADES2 UH": "65",
+          "PBCUP SB stream: Q85 GTOUT1": "47",
+          "ELLDE SB stream: Q97 LUNNI2 NE": "47",
+          "KAATT stream: JJEDI4 SKWKR SITTH3 SKWKR": "47",
+          "KAATT stream UH: JJEDI4 SKWKR UH SITTH3 SKWKR UH": "48",
+          "FETAL NB stream: Q65 Q75 Q99 Q409 MLLET6 BANKR8 PETTO Q99": "50",
+          "ESCHR SB stream: Q409 AMYLU3 LUNNI2 Q409 LGRHD": "47",
+          "ARR KMCO GRNCH5 TEUFL": "50",
+          "ARR KMCO GRNCH5 TEUFL UH": "49",
+          "ARR KMCO LEESE3": "50",
+          "WIGVO SB stream UH: Q77 JAFAR3": "49",
+          "WIGVO SB stream: Q77 GRNCH5 JAFAR3": "50",
+          "SLOJO SB stream: Q103 LUBBR4 GTOUT1": "66",
+          "SLOJO SB stream UH: Q103 LUBBR4 GTOUT1 UH": "65",
+          "ARR KCHS OSPRI7 DEFFN": "66",
+          "IRQ stream: OSPRI7 BRDWK1 BEEFE FLO BUZZY1 DMSTR2 PYRES": "66",
+          "ARR KCHS BAGGY4 DEQUE": "50",
+          "MAVRC SB stream: TLH ECP": "50",
+          "OBNEE stream: OSPRI7 BRDWK1": "66",
+          "ARR KDAB TTHOR3 KYLEG": "50",
+          "C Q81 SB: BNA ATL RSW": "34",
+          "C Y185 SB: MEM DFW TJSJ": "34",
+          "C Q118 NB KPASA: MIA PTY ATL DTW": "16",
+          "C ARR KGNV OTK ATL": "33",
+          "C ARR KGNV SZW DFW": "34",
+          "C ARR KSFB SHREK2": "33",
+          "C J2 EB stream: IAH AUS SAV CHS JAX TEBOW2": "34",
+          "C Q116 NB stream: TLH PNS": "16",
+          "W ARR KTPA MAATY6 DEFUN": "11",
+          "W EB MERDN DEFUN: STL DEN LAX FLL RSW": "11",
+          "W Y280 EB stream: MCO PRICY5 TPA SRQ RAYZZ3": "30"
+        },
+        "departure_assignments": {},
+        "default_consolidation": {
+          "68": ["58", "75", "67"],
+          "75": ["76"],
+          "58": ["57"]
+        }
+      },
+      "GC": {
+        "inbound_assignments": {
+          "Q65 SB": "50",
+          "Q65 SB UH": "49",
+          "Q85 SB UH": "48",
+          "Q89 SB": "50",
+          "Q89 SB UH": "49",
+          "Q99 SB": "66",
+          "Q99 SB UH": "65",
+          "Q109 NB": "50",
+          "Q109 NB UH": "49",
+          "Q109 SB": "47",
+          "Q109 SB UH": "48",
+          "Q135 SB": "47",
+          "Q135 SB UH": "48",
+          "Q409 SB UH": "48",
+          "ARR KJAX OHDEA2": "50",
+          "ARR KJAX OHDEA2 FINNE": "50",
+          "FETAL NB stream UH: Q65 Q75 Q99 Q409": "49",
+          "SLOJO SB stream: Q75 Q83 LUNNI2 N STWRT3 GSO DADES2": "66",
+          "SLOJO SB stream UH: Q75 Q83 DADES2 UH": "65",
+          "PBCUP SB stream: Q85 GTOUT1": "47",
+          "FETAL NB stream: Q65 Q75 Q99 Q409 MLLET6 BANKR8 PETTO Q99": "50",
+          "ESCHR SB stream: Q409 AMYLU3 LUNNI2 Q409 LGRHD": "47",
+          "ARR KMCO GRNCH5 TEUFL": "50",
+          "ARR KMCO GRNCH5 TEUFL UH": "49",
+          "ARR KMCO LEESE3": "50",
+          "WIGVO SB stream UH: Q77 JAFAR3": "49",
+          "WIGVO SB stream: Q77 GRNCH5 JAFAR3": "50",
+          "SLOJO SB stream: Q103 LUBBR4 GTOUT1": "66",
+          "SLOJO SB stream UH: Q103 LUBBR4 GTOUT1 UH": "65",
+          "C Q81 SB: BNA ATL RSW": "34",
+          "C Y185 SB: MEM DFW TJSJ": "34",
+          "C Q118 NB KPASA: MIA PTY ATL DTW": "16",
+          "C ARR KGNV OTK ATL": "33",
+          "C ARR KGNV SZW DFW": "34",
+          "C ARR KSFB SHREK2": "33",
+          "C J2 EB stream: IAH AUS SAV CHS JAX TEBOW2": "34",
+          "C Q116 NB stream: TLH PNS": "16",
+          "W ARR KTPA MAATY6 DEFUN": "11",
+          "W EB MERDN DEFUN: STL DEN LAX FLL RSW": "11",
+          "W Y280 EB stream: MCO PRICY5 TPA SRQ RAYZZ3": "30",
+          "SA: Q89 SB": "50",
+          "SA: Q89 SB UH": "49",
+          "SA: Q135 SB": "47",
+          "SA: Q135 SB UH": "48",
+          "SA: WIGVO SB stream: Q77 GRNCH5 JAFAR3": "50",
+          "SA: WIGVO SB stream UH: Q77 JAFAR3": "49",
+          "SA: PBCUP SB stream: Q85 GTOUT1": "47",
+          "SA: SLOJO SB stream: Q103 LUBBR4 GTOUT1": "66",
+          "SA: SLOJO SB stream UH: Q103 LUBBR4 GTOUT1 UH": "65",
+          "SA: S NB gate: MCO Q69 Q85 Q87 Q77": "68",
+          "SA: S NB gate UH: MCO Q69 Q85 Q87 Q77": "67",
+          "Q89 NB": "50",
+          "Q89 NB UH": "49",
+          "Q103 NB": "50",
+          "Q103 NB UH": "49"
+        },
+        "departure_assignments": {},
+        "default_consolidation": {
+          "78": ["87", "15", "14", "77", "88"]
+        }
+      },
+      "WC": {
+        "inbound_assignments": {
+          "Q65 SB": "50",
+          "Q65 SB UH": "49",
+          "Q85 SB UH": "48",
+          "Q89 SB": "50",
+          "Q89 SB UH": "49",
+          "Q99 SB": "66",
+          "Q99 SB UH": "65",
+          "Q109 NB": "50",
+          "Q109 NB UH": "49",
+          "Q109 SB": "47",
+          "Q109 SB UH": "48",
+          "Q409 SB UH": "48",
+          "ARR KJAX OHDEA2": "50",
+          "ARR KCHS BAGGY4": "50",
+          "ARR KJAX OHDEA2 FINNE": "50",
+          "ARR KSAV JANIE": "50",
+          "ARR KSAV LOTTS": "50",
+          "FETAL NB stream UH: Q65 Q75 Q99 Q409": "49",
+          "SLOJO SB stream: Q75 Q83 LUNNI2 N STWRT3 GSO DADES2": "66",
+          "SLOJO SB stream UH: Q75 Q83 DADES2 UH": "65",
+          "PBCUP SB stream: Q85 GTOUT1": "47",
+          "ELLDE SB stream: Q97 LUNNI2 NE": "47",
+          "FETAL NB stream: Q65 Q75 Q99 Q409 MLLET6 BANKR8 PETTO Q99": "50",
+          "ESCHR SB stream: Q409 AMYLU3 LUNNI2 Q409 LGRHD": "47",
+          "ARR KMCO GRNCH5 TEUFL": "50",
+          "ARR KMCO GRNCH5 TEUFL UH": "49",
+          "ARR KMCO LEESE3": "50",
+          "WIGVO SB stream UH: Q77 JAFAR3": "49",
+          "WIGVO SB stream: Q77 GRNCH5 JAFAR3": "50",
+          "SLOJO SB stream: Q103 LUBBR4 GTOUT1": "66",
+          "SLOJO SB stream UH: Q103 LUBBR4 GTOUT1 UH": "65",
+          "ARR KCHS BAGGY4 DEQUE": "50",
+          "MAVRC SB stream: TLH ECP": "50",
+          "ARR KDAB TTHOR3 KYLEG": "50",
+          "C Q81 SB: BNA ATL RSW": "34",
+          "C Y185 SB: MEM DFW TJSJ": "34",
+          "C Q118 NB KPASA: MIA PTY ATL DTW": "16",
+          "C ARR KGNV OTK ATL": "33",
+          "C ARR KGNV SZW DFW": "34",
+          "C ARR KSFB SHREK2": "33",
+          "C J2 EB stream: IAH AUS SAV CHS JAX TEBOW2": "34",
+          "C Q116 NB stream: TLH PNS": "16",
+          "W ARR KTPA MAATY6 DEFUN": "11",
+          "W EB MERDN DEFUN: STL DEN LAX FLL RSW": "11",
+          "W Y280 EB stream: MCO PRICY5 TPA SRQ RAYZZ3": "30",
+          "C J2 WB: SAV CHS IAH DFW": "33",
+          "C ARR KTLH J50 DFW": "11",
+          "C ARR KTLH ATL LOW": "28",
+          "W ARR KVPS KPNS MGMRY": "10",
+          "W ARR KPNS PIGON": "11",
+          "W Y290 WB: MIA FLL AUS DAL LAS": "30",
+          "W Y290 EB: MTY SFO DEN MIA": "30",
+          "W GULF EB: DFW IAH RSW": "30",
+          "SA: Q89 SB": "50",
+          "SA: Q89 SB UH": "49",
+          "SA: WIGVO SB stream: Q77 GRNCH5 JAFAR3": "50",
+          "SA: WIGVO SB stream UH: Q77 JAFAR3": "49",
+          "SA: PBCUP SB stream: Q85 GTOUT1": "47",
+          "SA: ELLDE SB stream: Q97 LUNNI2 NE": "47",
+          "SA: SLOJO SB stream: Q103 LUBBR4 GTOUT1": "66",
+          "SA: SLOJO SB stream UH: Q103 LUBBR4 GTOUT1 UH": "65",
+          "SA: S NB gate: MCO Q69 Q85 Q87 Q77": "68",
+          "SA: S NB gate UH: MCO Q69 Q85 Q87 Q77": "67",
+          "Q89 NB": "50",
+          "Q89 NB UH": "49",
+          "Q103 NB": "50",
+          "Q103 NB UH": "49"
+        },
+        "departure_assignments": {},
+        "default_consolidation": {
+          "30": ["31", "11"],
+          "11": ["21", "10", "12", "28", "29"]
+        }
+      },
+      "NC": {
+        "inbound_assignments": {
+          "Q69 SB": "66",
+          "Q69 SB UH": "65",
+          "Q85 SB UH": "48",
+          "Q87 SB": "47",
+          "Q87 SB UH": "48",
+          "Q89 SB": "50",
+          "Q89 SB UH": "49",
+          "Q93 SB": "66",
+          "Q93 SB UH": "65",
+          "Q97 SB UH": "48",
+          "Q99 SB": "66",
+          "Q99 SB UH": "65",
+          "Q109 NB": "50",
+          "Q109 NB UH": "49",
+          "Q109 SB": "47",
+          "Q109 SB UH": "48",
+          "Q113 SB": "47",
+          "Q113 SB UH": "48",
+          "Q135 SB": "47",
+          "Q135 SB UH": "48",
+          "Q409 SB UH": "48",
+          "ARR KJAX OHDEA2": "50",
+          "ARR KCHS BAGGY4": "50",
+          "ARR KSAV CANTR": "66",
+          "ARR KAGS STWRT3 FLO": "47",
+          "ARR KCLT STOCR7 CHS": "47",
+          "ARR KCLT STOCR7 PITRW": "47",
+          "ARR KCLT RASLN1": "47",
+          "ARR KJAX OHDEA2 FINNE": "50",
+          "ARR KSAV JANIE": "50",
+          "ARR KSAV LOTTS": "50",
+          "FETAL NB stream UH: Q65 Q75 Q99 Q409": "49",
+          "SLOJO SB stream: Q75 Q83 LUNNI2 N STWRT3 GSO DADES2": "66",
+          "SLOJO SB stream UH: Q75 Q83 DADES2 UH": "65",
+          "PBCUP SB stream: Q85 GTOUT1": "47",
+          "ELLDE SB stream: Q97 LUNNI2 NE": "47",
+          "KAATT stream: JJEDI4 SKWKR SITTH3 SKWKR": "47",
+          "KAATT stream UH: JJEDI4 SKWKR UH SITTH3 SKWKR UH": "48",
+          "FETAL NB stream: Q65 Q75 Q99 Q409 MLLET6 BANKR8 PETTO Q99": "50",
+          "ESCHR SB stream: Q409 AMYLU3 LUNNI2 Q409 LGRHD": "47",
+          "ARR KMCO GRNCH5 TEUFL": "50",
+          "ARR KMCO GRNCH5 TEUFL UH": "49",
+          "WIGVO SB stream UH: Q77 JAFAR3": "49",
+          "WIGVO SB stream: Q77 GRNCH5 JAFAR3": "50",
+          "SLOJO SB stream: Q103 LUBBR4 GTOUT1": "66",
+          "SLOJO SB stream UH: Q103 LUBBR4 GTOUT1 UH": "65",
+          "ARR KCHS OSPRI7 DEFFN": "66",
+          "IRQ stream: OSPRI7 BRDWK1 BEEFE FLO BUZZY1 DMSTR2 PYRES": "66",
+          "ARR KCHS BAGGY4 DEQUE": "50",
+          "MAVRC SB stream: TLH ECP": "50",
+          "OBNEE stream: OSPRI7 BRDWK1": "66",
+          "ARR KDAB TTHOR3 KYLEG": "50",
+          "C Q118 NB KPASA: MIA PTY ATL DTW": "16",
+          "C J2 WB: SAV CHS IAH DFW": "33",
+          "SA: Q89 SB": "50",
+          "SA: Q89 SB UH": "49",
+          "SA: Q69 SB": "66",
+          "SA: Q69 SB UH": "65",
+          "SA: Q87 SB": "47",
+          "SA: Q87 SB UH": "48",
+          "SA: Q113 SB": "47",
+          "SA: Q113 SB UH": "48",
+          "SA: Q135 SB": "47",
+          "SA: Q135 SB UH": "48",
+          "SA: WIGVO SB stream: Q77 GRNCH5 JAFAR3": "50",
+          "SA: WIGVO SB stream UH: Q77 JAFAR3": "49",
+          "SA: PBCUP SB stream: Q85 GTOUT1": "47",
+          "SA: ELLDE SB stream: Q97 LUNNI2 NE": "47",
+          "SA: SLOJO SB stream: Q103 LUBBR4 GTOUT1": "66",
+          "SA: SLOJO SB stream UH: Q103 LUBBR4 GTOUT1 UH": "65",
+          "SA: S NB gate: MCO Q69 Q85 Q87 Q77": "68",
+          "SA: S NB gate UH: MCO Q69 Q85 Q87 Q77": "67",
+          "Q89 NB": "50",
+          "Q89 NB UH": "49",
+          "Q97 NB": "47",
+          "Q97 NB UH": "48",
+          "Q103 NB": "50",
+          "Q103 NB UH": "49",
+          "TAALN NB stream: Q83 Q93": "66",
+          "TAALN NB stream UH: Q83 Q93": "65"
+        },
+        "departure_assignments": {},
+        "default_consolidation": {
+          "71": ["72", "73", "74", "54", "53", "52"],
+          "52": ["35", "51"]
+        }
       }
     },
-    "center": "N029.0.0.0,W085.20.16.982",
+    "center": "KJAX",
     "range": 600,
-    "max_distance": 375,
+    "max_distance": 500,
     "video_map_file": "videomaps/ZJX.mappack",
     "coordination_fixes": {
       "PLUMR": [
@@ -870,6 +1317,16 @@
       "field_e_format": "OneLetterAndSubset"
     },
     {
+      "id": "GPT",
+      "stars_id": "GPT",
+      "field_e_format": "FullStarsIdOnly"
+    },
+    {
+      "id": "GSO",
+      "stars_id": "GSO",
+      "field_e_format": "FullStarsIdOnly"
+    },
+    {
       "id": "GSP",
       "stars_id": "GSP",
       "field_e_format": "FullStarsIdOnly"
@@ -889,6 +1346,11 @@
     {
       "id": "MGM",
       "stars_id": "MGM",
+      "field_e_format": "FullStarsIdOnly"
+    },
+    {
+      "id": "MIA",
+      "stars_id": "MIA",
       "field_e_format": "FullStarsIdOnly"
     },
     {
@@ -932,6 +1394,16 @@
       "stars_id": "PBI",
       "single_char_stars_id": "G",
       "field_e_format": "OneLetterAndSubset"
+    },
+    {
+      "id": "RDU",
+      "stars_id": "RDU",
+      "field_e_format": "FullStarsIdOnly"
+    },
+    {
+      "id": "RSW",
+      "stars_id": "RSW",
+      "field_e_format": "FullStarsIdOnly"
     },
     {
       "id": "SAV",
