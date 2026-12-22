@@ -57,7 +57,7 @@
     },
     "1V": {
       "callsign": "MCO_V_APP",
-      "frequency": 125225,
+      "frequency": 119775,
       "radio_name": "Orlando Approach"
     },
     "1K": {
@@ -67,7 +67,7 @@
     },
     "1W": {
       "callsign": "MCO_W_DEP",
-      "frequency": 125150,
+      "frequency": 120150,
       "radio_name": "Orlando Departure"
     },
     "3W": {
@@ -159,17 +159,18 @@
           "VIZTA": "1N",
           "KNEED": "1D",
           "T492": "1D",
-          "T492_O": "1D"
+          "T492_O": "1D",
+          "YOJIX.J": "1D"
         },
         "departure_assignments": {
-          "KMCO/CITR": "1A",
-          "KMCO/CITR1": "1D",
+          "KMCO/CITR": "1D",
+          "KMCO/CITR1": "1W",
           "KMCO/ORLA6": "1E",
           "KMCO/DDANY3": "1E",
           "KMCO/FATHE4": "1E",
           "KMCO/MZULO3": "1E",
           "KMCO/FSHUN4": "1W",
-          "KMCO/JEEMY4": "1E",
+          "KMCO/JEEMY4": "1W",
           "KMCO/RDSOX1": "1W",
           "KMCO/OSPRY1": "1W",
           "KORL/NYTES2": "1V",
@@ -181,16 +182,18 @@
           "X04": "1N",
           "KCOI": "1A",
           "X59": "1A",
-          "X23": "1N"
+          "X23": "1N",
+          "X21": "1K"
         },
         "default_consolidation": {
+          "1E": ["1W", "1D", "1B"],
+          "1W": ["1R"],
+          "1D": ["1A", "1N"],
           "1A": ["1K"],
-          "1B": ["1L"],
-          "1D": ["1A", "1N", "1P", "1X"],
-          "1E": ["1B", "1D", "1R", "1W"],
-          "1M": ["1G"],
-          "1N": ["1V"],
-          "1W": ["1M"]
+          "1N": ["1P", "1V"],
+          "1V": ["1X"],
+          "1B": ["1M", "1L"],
+          "1L": ["1G"]
         }
       },
       "CO2": {
@@ -234,17 +237,18 @@
           "VIZTA": "1N",
           "KNEED": "1D",
           "T492": "1D",
-          "T492_O": "1D"
+          "T492_O": "1D",
+          "YOJIX.J": "1D"
         },
         "departure_assignments": {
-          "KMCO/CITR": "1A",
-          "KMCO/CITR1": "1D",
+          "KMCO/CITR": "1D",
+          "KMCO/CITR1": "1W",
           "KMCO/ORLA6": "1E",
           "KMCO/DDANY3": "1E",
           "KMCO/FATHE4": "1E",
           "KMCO/MZULO3": "1E",
           "KMCO/FSHUN4": "1W",
-          "KMCO/JEEMY4": "1E",
+          "KMCO/JEEMY4": "1W",
           "KMCO/RDSOX1": "1W",
           "KMCO/OSPRY1": "1W",
           "KORL/TOLLZ2": "1D",
@@ -256,16 +260,18 @@
           "X04": "1N",
           "KCOI": "1A",
           "X59": "1A",
-          "X23": "1N"
+          "X23": "1N",
+          "X21": "1K"
         },
         "default_consolidation": {
+          "1E": ["1W", "1D", "1B"],
+          "1W": ["1R"],
+          "1D": ["1A", "1N"],
           "1A": ["1K"],
-          "1B": ["1L"],
-          "1D": ["1A", "1N", "1P", "1X"],
-          "1E": ["1B", "1D", "1R", "1W"],
-          "1M": ["1G"],
-          "1N": ["1V"],
-          "1W": ["1M"]
+          "1N": ["1P", "1V"],
+          "1V": ["1X"],
+          "1B": ["1M", "1L"],
+          "1L": ["1G"]
         }
       },
       "CO3": {
@@ -309,17 +315,18 @@
           "VIZTA": "1N",
           "KNEED": "1D",
           "T492": "1D",
-          "T492_O": "1D"
+          "T492_O": "1D",
+          "YOJIX.J": "1D"
         },
         "departure_assignments": {
-          "KMCO/CITR": "1A",
-          "KMCO/CITR1": "1D",
+          "KMCO/CITR": "1D",
+          "KMCO/CITR1": "1W",
           "KMCO/ORLA6": "1E",
           "KMCO/DDANY3": "1E",
           "KMCO/FATHE4": "1E",
           "KMCO/MZULO3": "1E",
           "KMCO/FSHUN4": "1W",
-          "KMCO/JEEMY4": "1E",
+          "KMCO/JEEMY4": "1W",
           "KMCO/RDSOX1": "1W",
           "KMCO/OSPRY1": "1W",
           "KORL/NYTES2": "1V",
@@ -331,16 +338,18 @@
           "X04": "1N",
           "KCOI": "1A",
           "X59": "1A",
-          "X23": "1N"
+          "X23": "1N",
+          "X21": "1K"
         },
         "default_consolidation": {
+          "1E": ["1W", "1D", "1B"],
+          "1W": ["1R"],
+          "1D": ["1A", "1N"],
           "1A": ["1K"],
-          "1B": ["1L"],
-          "1D": ["1A", "1N", "1P", "1X"],
-          "1E": ["1B", "1D", "1R", "1W"],
-          "1M": ["1G"],
-          "1N": ["1V"],
-          "1W": ["1M"]
+          "1N": ["1P", "1V"],
+          "1V": ["1X"],
+          "1B": ["1M", "1L"],
+          "1L": ["1G"]
         }
       },
       "CO4": {
@@ -384,17 +393,18 @@
           "VIZTA": "1N",
           "KNEED": "1D",
           "T492": "1D",
-          "T492_O": "1D"
+          "T492_O": "1D",
+          "YOJIX.J": "1D"
         },
         "departure_assignments": {
-          "KMCO/CITR": "1A",
-          "KMCO/CITR1": "1D",
+          "KMCO/CITR": "1D",
+          "KMCO/CITR1": "1W",
           "KMCO/ORLA6": "1E",
           "KMCO/DDANY3": "1E",
           "KMCO/FATHE4": "1E",
           "KMCO/MZULO3": "1E",
           "KMCO/FSHUN4": "1W",
-          "KMCO/JEEMY4": "1E",
+          "KMCO/JEEMY4": "1W",
           "KMCO/RDSOX1": "1W",
           "KMCO/OSPRY1": "1W",
           "KORL/TOLLZ2": "1D",
@@ -406,16 +416,18 @@
           "X04": "1N",
           "KCOI": "1A",
           "X59": "1A",
-          "X23": "1N"
+          "X23": "1N",
+          "X21": "1K"
         },
         "default_consolidation": {
+          "1E": ["1W", "1D", "1B"],
+          "1W": ["1R"],
+          "1D": ["1A", "1N"],
           "1A": ["1K"],
-          "1B": ["1L"],
-          "1D": ["1A", "1N", "1P", "1X"],
-          "1E": ["1B", "1D", "1R", "1W"],
-          "1M": ["1G"],
-          "1N": ["1V"],
-          "1W": ["1M"]
+          "1N": ["1P", "1V"],
+          "1V": ["1X"],
+          "1B": ["1M", "1L"],
+          "1L": ["1G"]
         }
       },
       "CO5": {
@@ -459,11 +471,12 @@
           "VIZTA": "1N",
           "KNEED": "1D",
           "T492": "1D",
-          "T492_O": "1D"
+          "T492_O": "1D",
+          "YOJIX.J": "1D"
         },
         "departure_assignments": {
-          "KMCO/CITR": "1A",
-          "KMCO/CITR1": "1D",
+          "KMCO/CITR": "1D",
+          "KMCO/CITR1": "1W",
           "KMCO/ORLA6": "1E",
           "KMCO/DDANY3": "1E",
           "KMCO/FATHE4": "1E",
@@ -481,16 +494,18 @@
           "X04": "1N",
           "KCOI": "1A",
           "X59": "1A",
-          "X23": "1N"
+          "X23": "1N",
+          "X21": "1K"
         },
         "default_consolidation": {
+          "1E": ["1W", "1D", "1B"],
+          "1W": ["1R"],
+          "1D": ["1A", "1N"],
           "1A": ["1K"],
-          "1B": ["1L"],
-          "1D": ["1A", "1N", "1P", "1X"],
-          "1E": ["1B", "1D", "1R", "1W"],
-          "1M": ["1G"],
-          "1N": ["1V"],
-          "1W": ["1M"]
+          "1N": ["1P", "1V"],
+          "1V": ["1X"],
+          "1B": ["1M", "1L"],
+          "1L": ["1G"]
         }
       },
       "CO6": {
@@ -534,11 +549,12 @@
           "VIZTA": "1N",
           "KNEED": "1D",
           "T492": "1D",
-          "T492_O": "1D"
+          "T492_O": "1D",
+          "YOJIX.J": "1D"
         },
         "departure_assignments": {
-          "KMCO/CITR": "1A",
-          "KMCO/CITR1": "1D",
+          "KMCO/CITR": "1D",
+          "KMCO/CITR1": "1W",
           "KMCO/ORLA6": "1E",
           "KMCO/DDANY3": "1E",
           "KMCO/FATHE4": "1E",
@@ -556,16 +572,18 @@
           "X04": "1N",
           "KCOI": "1A",
           "X59": "1A",
-          "X23": "1N"
+          "X23": "1N",
+          "X21": "1K"
         },
         "default_consolidation": {
+          "1E": ["1W", "1D", "1B"],
+          "1W": ["1R"],
+          "1D": ["1A", "1N"],
           "1A": ["1K"],
-          "1B": ["1L"],
-          "1D": ["1A", "1N", "1P", "1X"],
-          "1E": ["1B", "1D", "1R", "1W"],
-          "1M": ["1G"],
-          "1N": ["1V"],
-          "1W": ["1M"]
+          "1N": ["1P", "1V"],
+          "1V": ["1X"],
+          "1B": ["1M", "1L"],
+          "1L": ["1G"]
         }
       },
       "CO7": {
@@ -609,11 +627,12 @@
           "VIZTA": "1N",
           "KNEED": "1D",
           "T492": "1D",
-          "T492_O": "1D"
+          "T492_O": "1D",
+          "YOJIX.J": "1D"
         },
         "departure_assignments": {
-          "KMCO/CITR": "1A",
-          "KMCO/CITR1": "1D",
+          "KMCO/CITR": "1D",
+          "KMCO/CITR1": "1W",
           "KMCO/ORLA6": "1E",
           "KMCO/DDANY3": "1E",
           "KMCO/FATHE4": "1E",
@@ -631,16 +650,18 @@
           "X04": "1N",
           "KCOI": "1A",
           "X59": "1A",
-          "X23": "1N"
+          "X23": "1N",
+          "X21": "1K"
         },
         "default_consolidation": {
+          "1E": ["1W", "1D", "1B"],
+          "1W": ["1R"],
+          "1D": ["1A", "1N"],
           "1A": ["1K"],
-          "1B": ["1L"],
-          "1D": ["1A", "1N", "1P", "1X"],
-          "1E": ["1B", "1D", "1R", "1W"],
-          "1M": ["1G"],
-          "1N": ["1V"],
-          "1W": ["1M"]
+          "1N": ["1P", "1V"],
+          "1V": ["1X"],
+          "1B": ["1M", "1L"],
+          "1L": ["1G"]
         }
       },
       "CO8": {
@@ -684,11 +705,12 @@
           "VIZTA": "1N",
           "KNEED": "1D",
           "T492": "1D",
-          "T492_O": "1D"
+          "T492_O": "1D",
+          "YOJIX.J": "1D"
         },
         "departure_assignments": {
-          "KMCO/CITR": "1A",
-          "KMCO/CITR1": "1D",
+          "KMCO/CITR": "1D",
+          "KMCO/CITR1": "1W",
           "KMCO/ORLA6": "1E",
           "KMCO/DDANY3": "1E",
           "KMCO/FATHE4": "1E",
@@ -706,16 +728,18 @@
           "X04": "1N",
           "KCOI": "1A",
           "X59": "1A",
-          "X23": "1N"
+          "X23": "1N",
+          "X21": "1K"
         },
         "default_consolidation": {
-          "1A": ["1K"],
-          "1B": ["1L"],
+          "1E": ["1W", "1D", "1B"],
+          "1W": ["1R"],
           "1D": ["1A", "1N"],
-          "1E": ["1B", "1D", "1R", "1W"],
-          "1M": ["1G"],
-          "1N": ["1V"],
-          "1W": ["1M"]
+          "1A": ["1K"],
+          "1N": ["1P", "1V"],
+          "1V": ["1X"],
+          "1B": ["1M", "1L"],
+          "1L": ["1G"]
         }
       },
       "SDS": {
@@ -749,9 +773,224 @@
         "default_consolidation": {
           "1M": ["1G"]
         }
+      },
+      "DPS": {
+        "inbound_assignments": {
+          "HIBAC.DADES2": "1R",
+          "DAB DEP": "1R",
+          "T208S": "1K",
+          "T208N": "1A",
+          "T210S": "1V",
+          "T210N": "1D",
+          "T492_O": "1D",
+          "PRICY5.SFBDS": "1D",
+          "MUNGI1.SFBDS": "1E",
+          "BITHO7.MLBDS": "1E",
+          "BITHO7.TIXDS": "1E"
+        },
+        "departure_assignments": {
+          "KMCO/CITR1": "1W",
+          "KMCO/ORLA6": "1E",
+          "KMCO/DDANY3": "1E",
+          "KMCO/FATHE4": "1E",
+          "KMCO/MZULO3": "1E",
+          "KMCO/FSHUN4": "1W",
+          "KMCO/JEEMY4": "1W",
+          "KMCO/RDSOX1": "1W",
+          "KMCO/OSPRY1": "1W"
+        },
+        "default_consolidation": {
+          "1E": ["1W"],
+          "1W": ["1R"]
+        }
+      },
+      "DPN": {
+        "inbound_assignments": {
+          "HIBAC.DADES2": "1R",
+          "DAB DEP": "1R",
+          "T208S": "1K",
+          "T208N": "1A",
+          "T210S": "1V",
+          "T210N": "1D",
+          "T492_O": "1D",
+          "PRICY5.SFBDN": "1D",
+          "MUNGI1.SFBDN": "1E",
+          "BITHO7.MLBDN": "1E",
+          "BITHO7.TIXDN": "1E"
+        },
+        "departure_assignments": {
+          "KMCO/CITR1": "1W",
+          "KMCO/ORLA6": "1E",
+          "KMCO/DDANY3": "1E",
+          "KMCO/FATHE4": "1E",
+          "KMCO/MZULO3": "1E",
+          "KMCO/FSHUN4": "1W",
+          "KMCO/JEEMY4": "1E",
+          "KMCO/RDSOX1": "1W",
+          "KMCO/OSPRY1": "1W"
+        },
+        "default_consolidation": {
+          "1E": ["1W"],
+          "1W": ["1R"]
+        }
+      },
+      "FFS": {
+        "inbound_assignments": {
+          "HIBAC.ALYNA4": "1B",
+          "BITHO7.MCO": "1B",
+          "GRNCH5.MCOS": "1L",
+          "GTOUT1": "1B",
+          "JOKRS4.MCO": "1L",
+          "DOWNN.MINEE6S": "1L",
+          "LAL.MINEE6S": "1L",
+          "MUNGI1.MCOS": "1B",
+          "PRICY5.MCOS": "1L",
+          "SHREK2": "1L",
+          "SLOAO1.MCOS": "1B",
+          "T208S": "1K",
+          "T208N": "1A",
+          "T210S": "1V",
+          "T210N": "1D",
+          "T492_O": "1D",
+          "PRICY5.SFBFS": "1L",
+          "MUNGI1.SFBFS": "1B",
+          "BITHO7.MLBFS": "1B",
+          "BITHO7.TIXFS": "1B"
+        },
+        "default_consolidation": {
+          "1B": ["1L", "1M"],
+          "1L": ["1G"]
+        }
+      },
+      "FFN": {
+        "inbound_assignments": {
+          "HIBAC.ALYNA4": "1B",
+          "BITHO7.MCO": "1B",
+          "GRNCH5.MCON": "1L",
+          "SNFLD3.MCO": "1B",
+          "JOKRS4.MCO": "1L",
+          "DOWNN.MINEE6N": "1L",
+          "LAL.MINEE6N": "1L",
+          "MUNGI1.MCON": "1B",
+          "PRICY5.MCON": "1L",
+          "SHREK2": "1L",
+          "SLOAO1.MCON": "1B",
+          "T208S": "1K",
+          "T208N": "1A",
+          "T210S": "1V",
+          "T210N": "1D",
+          "T492_O": "1D",
+          "PRICY5.SFBFN": "1L",
+          "MUNGI1.SFBFN": "1B",
+          "BITHO7.MLBFN": "1B",
+          "BITHO7.TIXFN": "1B"
+        },
+        "default_consolidation": {
+          "1B": ["1L", "1M"],
+          "1L": ["1G"]
+        }
+      },
+      "SCS": {
+        "inbound_assignments": {
+          "DOWNN.MINEE6.SATP": "1D",
+          "TTHOR3": "1V",
+          "GUANO": "1V",
+          "GTOUT": "1V",
+          "VALKA": "1A",
+          "YOJIX": "1D",
+          "T492": "1D",
+          "T492_O": "1D",
+          "VIZTA": "1N",
+          "KNEED": "1D",
+          "T208S": "1K",
+          "T208N": "1A",
+          "T210S": "1V",
+          "T210N": "1D",
+          "YOJIX.J": "1D",
+          "ALYNA4.SATS": "1V",
+          "BITHO7.TIXS": "1K",
+          "BITHO7.MLBS": "1A",
+          "JAFAR3.SATS": "1D",
+          "JOKRS4.SATS": "1D",
+          "MUNGI1.SATS": "1V",
+          "PRICY5.SATS": "1D",
+          "SHREK2.SATS": "1N",
+          "SLOAO1.SATS": "1A",
+          "MINEE6.SATS": "1D",
+          "SNFLD3.SATS": "1A"
+        },
+        "departure_assignments": {
+          "KMCO/CITR": "1D",
+          "KSFB": "1V",
+          "KISM": "1D",
+          "KMLB": "1A",
+          "KLEE": "1N",
+          "KTIX": "1K",
+          "X04": "1N",
+          "KCOI": "1A",
+          "X59": "1A",
+          "X23": "1N",
+          "X21": "1K",
+          "KORL/TOLLZ2": "1D"
+        },
+        "default_consolidation": {
+          "1D": ["1A", "1N"],
+          "1A": ["1K"],
+          "1N": ["1P", "1V"],
+          "1V": ["1X"]
+        }
+      },
+      "SCN": {
+        "inbound_assignments": {
+          "DOWNN.MINEE6.SATP": "1D",
+          "TTHOR3": "1V",
+          "GUANO": "1V",
+          "GTOUT": "1V",
+          "VALKA": "1A",
+          "YOJIX": "1D",
+          "T492": "1D",
+          "T492_O": "1D",
+          "VIZTA": "1N",
+          "KNEED": "1D",
+          "T208S": "1K",
+          "T208N": "1A",
+          "T210S": "1V",
+          "T210N": "1D",
+          "YOJIX.J": "1D",
+          "ALYNA4.SATN": "1V",
+          "BITHO7.TIXN": "1K",
+          "BITHO7.MLBN": "1A",
+          "JAFAR3.SATN": "1D",
+          "JOKRS4.SATN": "1D",
+          "MUNGI1.SATN": "1V",
+          "PRICY5.SATN": "1D",
+          "SHREK2.SATN": "1N",
+          "SLOAO1.SATN": "1A",
+          "MINEE6.SATN": "1D",
+          "SNFLD3.SATN": "1A"
+        },
+        "departure_assignments": {
+          "KMCO/CITR": "1D",
+          "KORL/NYTES2": "1V",
+          "KSFB": "1V",
+          "KISM": "1D",
+          "KMLB": "1A",
+          "KLEE": "1N",
+          "KTIX": "1K",
+          "X04": "1N",
+          "KCOI": "1A",
+          "X59": "1A",
+          "X23": "1N",
+          "X21": "1K"
+        },
+        "default_consolidation": {
+          "1D": ["1A", "1N"],
+          "1A": ["1K"],
+          "1N": ["1P", "1V"],
+          "1V": ["1X"]
+        }
       }
     },
-
     "center": "N028.25.45.781,W081.18.32.260",
     "use_legacy_font": true,
     "filters": {
@@ -904,56 +1143,174 @@
       }
     },
     "significant_points": {
-      "APOLO": { "short_name": "APO", "abbreviation": "D" },
-      "BORRD": { "short_name": "BOR", "abbreviation": "D" },
-      "CIGAR": { "short_name": "CIG", "abbreviation": "O" },
+      "APOLO": {
+        "short_name": "APO",
+        "abbreviation": "D"
+      },
+      "BORRD": {
+        "short_name": "BOR",
+        "abbreviation": "D"
+      },
+      "CIGAR": {
+        "short_name": "CIG",
+        "abbreviation": "O"
+      },
       "CRG": {},
-      "DIDDY": { "short_name": "DID", "abbreviation": "D" },
-      "DADES": { "short_name": "DAD", "abbreviation": "T" },
-      "DDANY": { "short_name": "DDA", "abbreviation": "D" },
-      "ETECK": { "short_name": "ETE", "abbreviation": "G" },
-      "FAROV": { "short_name": "FAR", "abbreviation": "G" },
-      "FSHUN": { "short_name": "FSH", "abbreviation": "F" },
-      "GUANO": { "short_name": "GUA", "abbreviation": "W" },
-      "JFRYS": { "short_name": "JFR", "abbreviation": "R" },
-      "JIPOD": { "short_name": "JIP", "abbreviation": "D" },
-      "KIZER": { "short_name": "KIZ", "abbreviation": "W" },
-      "KNEED": { "short_name": "KNE", "abbreviation": "T" },
-      "DEARY": { "short_name": "DEA", "abbreviation": "D" },
-      "LAL": { "abbreviation": "T" },
-      "GUURR": { "short_name": "GUU", "abbreviation": "T" },
-      "LENDS": { "short_name": "LEN", "abbreviation": "G" },
+      "DIDDY": {
+        "short_name": "DID",
+        "abbreviation": "D"
+      },
+      "DADES": {
+        "short_name": "DAD",
+        "abbreviation": "T"
+      },
+      "DDANY": {
+        "short_name": "DDA",
+        "abbreviation": "D"
+      },
+      "ETECK": {
+        "short_name": "ETE",
+        "abbreviation": "G"
+      },
+      "FAROV": {
+        "short_name": "FAR",
+        "abbreviation": "G"
+      },
+      "FSHUN": {
+        "short_name": "FSH",
+        "abbreviation": "F"
+      },
+      "GUANO": {
+        "short_name": "GUA",
+        "abbreviation": "W"
+      },
+      "JFRYS": {
+        "short_name": "JFR",
+        "abbreviation": "R"
+      },
+      "JIPOD": {
+        "short_name": "JIP",
+        "abbreviation": "D"
+      },
+      "KIZER": {
+        "short_name": "KIZ",
+        "abbreviation": "W"
+      },
+      "KNEED": {
+        "short_name": "KNE",
+        "abbreviation": "T"
+      },
+      "DEARY": {
+        "short_name": "DEA",
+        "abbreviation": "D"
+      },
+      "LAL": {
+        "abbreviation": "T"
+      },
+      "GUURR": {
+        "short_name": "GUU",
+        "abbreviation": "T"
+      },
+      "LENDS": {
+        "short_name": "LEN",
+        "abbreviation": "G"
+      },
       "MALET": {},
       "MLB": {},
-      "MZULO": { "short_name": "MZU", "abbreviation": "G" },
+      "MZULO": {
+        "short_name": "MZU",
+        "abbreviation": "G"
+      },
       "OCF": {},
       "OMN": {},
-      "WORMS.CITR": { "short_name": "WOR", "abbreviation": "W" },
-      "KIZER.CITR": { "short_name": "KIZ", "abbreviation": "W" },
-      "VIZTA.CITR": { "short_name": "VIZ", "abbreviation": "V" },
-      "KNEED.CITR": { "short_name": "KNE", "abbreviation": "T" },
-      "RDSOX.CITR": { "short_name": "RDS", "abbreviation": "R" },
-      "DEARY.CITR": { "short_name": "DEA", "abbreviation": "D" },
-      "DEARY.ORLA": { "short_name": "DEA", "abbreviation": "D" },
-      "KIZER.ORLA": { "short_name": "KIZ", "abbreviation": "W" },
-
-      "OSPRY": { "short_name": "OSP", "abbreviation": "O" },
-      "JEEMY": { "short_name": "JIM", "abbreviation": "J" },
-      "PAINN": { "short_name": "PAI", "abbreviation": "J" },
+      "WORMS.CITR": {
+        "short_name": "WOR",
+        "abbreviation": "W"
+      },
+      "KIZER.CITR": {
+        "short_name": "KIZ",
+        "abbreviation": "W"
+      },
+      "VIZTA.CITR": {
+        "short_name": "VIZ",
+        "abbreviation": "V"
+      },
+      "KNEED.CITR": {
+        "short_name": "KNE",
+        "abbreviation": "T"
+      },
+      "RDSOX.CITR": {
+        "short_name": "RDS",
+        "abbreviation": "R"
+      },
+      "DEARY.CITR": {
+        "short_name": "DEA",
+        "abbreviation": "D"
+      },
+      "DEARY.ORLA": {
+        "short_name": "DEA",
+        "abbreviation": "D"
+      },
+      "KIZER.ORLA": {
+        "short_name": "KIZ",
+        "abbreviation": "W"
+      },
+      "OSPRY": {
+        "short_name": "OSP",
+        "abbreviation": "O"
+      },
+      "JEEMY": {
+        "short_name": "JEE",
+        "abbreviation": "J"
+      },
+      "PAINN": {
+        "short_name": "PAI",
+        "abbreviation": "J"
+      },
       "PIE": {},
-      "PLUMR": { "short_name": "PLU", "abbreviation": "F" },
-      "RDSOX": { "short_name": "RDS", "abbreviation": "R" },
-      "REMIS": { "short_name": "REM", "abbreviation": "O" },
+      "PLUMR": {
+        "short_name": "PLU",
+        "abbreviation": "F"
+      },
+      "RDSOX": {
+        "short_name": "RDS",
+        "abbreviation": "R"
+      },
+      "REMIS": {
+        "short_name": "REM",
+        "abbreviation": "O"
+      },
       "RSW": {},
       "SZW": {},
-      "VALKA": { "short_name": "VAL", "abbreviation": "D" },
+      "VALKA": {
+        "short_name": "VAL",
+        "abbreviation": "D"
+      },
       "VARZE": {},
-      "SMYRA": { "short_name": "SMY", "abbreviation": "A" },
-      "FATHE": { "short_name": "FAT", "abbreviation": "W" },
-      "VIYAP": { "short_name": "VIY", "abbreviation": "W" },
-      "VIZTA": { "short_name": "VIZ", "abbreviation": "V" },
-      "WORMS": { "short_name": "WOR", "abbreviation": "W" },
-      "ZALEN": { "short_name": "ZAL", "abbreviation": "D" }
+      "SMYRA": {
+        "short_name": "SMY",
+        "abbreviation": "A"
+      },
+      "FATHE": {
+        "short_name": "FAT",
+        "abbreviation": "W"
+      },
+      "VIYAP": {
+        "short_name": "VIY",
+        "abbreviation": "W"
+      },
+      "VIZTA": {
+        "short_name": "VIZ",
+        "abbreviation": "V"
+      },
+      "WORMS": {
+        "short_name": "WOR",
+        "abbreviation": "W"
+      },
+      "ZALEN": {
+        "short_name": "ZAL",
+        "abbreviation": "D"
+      }
     },
     "range": 30,
     "airspace_awareness": [
@@ -1026,7 +1383,7 @@
         "receiving_controller": "C14"
       },
       {
-        "fixes": ["JFRYS", "REMIS", "CIGAR", "VIZTA", "RDSOX", "OSPRY"],
+        "fixes": ["JFRYS", "REMIS", "CIGAR", "VIZTA", "RDSOX", "OSPRY", "KNEED", "LAL"],
         "altitude_range": [0, 12000],
         "receiving_controller": "11E"
       }
@@ -1703,7 +2060,7 @@
           "",
           "MCO FINAL AIRSPACE",
           "HIGH NORTH DASHED",
-          "",
+          "MCO FINAL AIRSPACE NORTH",
           "RVMMLB001S",
           "RVMMCO153S",
           "",
@@ -1719,7 +2076,7 @@
           "RVMMCO163S",
           "",
           "HIGH SOUTH DASHED",
-          "",
+          "MCO FINAL AIRSPACE SOUTH",
           "RVMMLB002S",
           "RVMMCO154S"
         ],
@@ -1746,7 +2103,10 @@
       "display_rnav_symbol": true
     },
     "lists": {
-      "ssa": { "system_altimeter": "KMCO", "altimeters": ["KMCO", "KSFB", "KORL", "KMLB", "KLEE"] },
+      "ssa": {
+        "system_altimeter": "KMCO",
+        "altimeters": ["KMCO", "KSFB", "KORL", "KMLB", "KLEE"]
+      },
       "coordination": [
         {
           "name": ".      ORL COORD",
@@ -1773,9 +2133,9 @@
     "stars_macros": [
       {
         "input": "[F16]0[SLEW]",
-        "commands": ["[HND OFF]", "[MULTI FUNC]YGE"],
+        "commands": ["[HND OFF]", "[MULTI FUNC]YYE"],
         "output": "",
-        "description": "Handoff + Macro 0 = Handoff Accept + GE Scratch"
+        "description": "Handoff + Macro 0 = Handoff Accept + YE Scratch"
       },
       {
         "input": "[F16]1[SLEW]",
@@ -1791,9 +2151,9 @@
       },
       {
         "input": "[F16]3[SLEW]",
-        "commands": ["[HND OFF]", "[MULTI FUNC]YGL"],
+        "commands": ["[HND OFF]", "[MULTI FUNC]YYL"],
         "output": "",
-        "description": "Handoff + Macro 3 = Handoff Accept + GL Scratch"
+        "description": "Handoff + Macro 3 = Handoff Accept + YL Scratch"
       },
       {
         "input": "[F16]5[SLEW]",

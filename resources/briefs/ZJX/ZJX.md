@@ -28,7 +28,8 @@ This file works through thousands of predefined routes which contain AI specific
 9. These ZJX files are developed solely for historical traffic. Overflights are not counted.
 10. The AI controllers only know when to climb/descend/handoff/pointout. They do not separate aircraft. You are prone to getting stacks / conflicts handed to you.
 11. Automated Information Transfer (AIT) procedures are NOT simulated in vice. The AI controllers will hand the aircraft to you, which you shall handoff to the next sector and switch the comms promptly.
-12. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+12. Descend via may not work with some arrival aircraft. In that case, use a crossing restriction.
+13. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## Ultra-high sectors and neighbors
 
@@ -445,7 +446,8 @@ This file works through thousands of predefined routes which contain AI specific
 9. These ZJX files are developed solely for historical traffic. Overflights are not counted.
 10. The AI controllers only know when to climb/descend/handoff/pointout. They do not separate aircraft. You are prone to getting stacks / conflicts handed to you.
 11. Automated Information Transfer (AIT) procedures are NOT simulated in vice. The AI controllers will hand the aircraft to you, which you shall handoff to the next sector and switch the comms promptly.
-12. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+12. Descend via may not work with some arrival aircraft. In that case, use a crossing restriction.
+13. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## Ultra-high sectors and neighbors
 
@@ -895,7 +897,8 @@ This file works through thousands of predefined routes which contain AI specific
 9. These ZJX files are developed solely for historical traffic. Overflights are not counted.
 10. The AI controllers only know when to climb/descend/handoff/pointout. They do not separate aircraft. You are prone to getting stacks / conflicts handed to you.
 11. Automated Information Transfer (AIT) procedures are NOT simulated in vice. The AI controllers will hand the aircraft to you, which you shall handoff to the next sector and switch the comms promptly.
-12. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+12. Descend via may not work with some arrival aircraft. In that case, use a crossing restriction.
+13. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## Ultra-high sectors and neighbors
 
@@ -1333,7 +1336,8 @@ This file works through thousands of predefined routes which contain AI specific
 9. These ZJX files are developed solely for historical traffic. Overflights are not counted.
 10. The AI controllers only know when to climb/descend/handoff/pointout. They do not separate aircraft. You are prone to getting stacks / conflicts handed to you.
 11. Automated Information Transfer (AIT) procedures are NOT simulated in vice. The AI controllers will hand the aircraft to you, which you shall handoff to the next sector and switch the comms promptly.
-12. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+12. Descend via may not work with some arrival aircraft. In that case, use a crossing restriction.
+13. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## Ultra-high sectors and neighbors
 
@@ -1693,7 +1697,8 @@ This file works through thousands of predefined routes which contain AI specific
 9. These ZJX files are developed solely for historical traffic. Overflights are not counted.
 10. The AI controllers only know when to climb/descend/handoff/pointout. They do not separate aircraft. You are prone to getting stacks / conflicts handed to you.
 11. Automated Information Transfer (AIT) procedures are NOT simulated in vice. The AI controllers will hand the aircraft to you, which you shall handoff to the next sector and switch the comms promptly.
-12. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+12. Descend via may not work with some arrival aircraft. In that case, use a crossing restriction.
+13. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## Ultra-high sectors and neighbors
 
@@ -2232,7 +2237,8 @@ This file works through thousands of predefined routes which contain AI specific
 9. These ZJX files are developed solely for historical traffic. Overflights are not counted.
 10. The AI controllers only know when to climb/descend/handoff/pointout. They do not separate aircraft. You are prone to getting stacks / conflicts handed to you.
 11. Automated Information Transfer (AIT) procedures are NOT simulated in vice. The AI controllers will hand the aircraft to you, which you shall handoff to the next sector and switch the comms promptly.
-12. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+12. Descend via may not work with some arrival aircraft. In that case, use a crossing restriction.
+13. Best practices: Handoff ASAP, pointout when necessary, use the ERAM predicted track lines, and read the procedures!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## Ultra-high and high sectors and neighbors
 
