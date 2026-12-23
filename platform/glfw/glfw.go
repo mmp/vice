@@ -708,3 +708,33 @@ func (cb glfwClipboard) GetClipboard() (result string) {
 func (cb glfwClipboard) SetClipboard(text string) {
 	cb.window.SetClipboardString(text)
 }
+
+func (g *glfwPlatform) GetJoystickButtonState(button platform.JoystickButton) bool {
+	for jid := glfw3.Joystick1; jid <= glfw3.JoystickLast; jid++ {
+		joy := glfw3.Joystick(jid)
+		if !joy.Present() {
+			continue
+		}
+		if joy.GetGUID() != button.JoystickGUID {
+			continue
+		}
+		return joy.GetButtons()[button.Button] == glfw3.Press
+	}
+	return false
+}
+
+func (g *glfwPlatform) GetJoystickPressedButtons() []platform.JoystickButton {
+	result := make([]platform.JoystickButton, 0)
+	for jid := glfw3.Joystick1; jid <= glfw3.JoystickLast; jid++ {
+		joy := glfw3.Joystick(jid)
+		if !joy.Present() {
+			continue
+		}
+		for button, state := range joy.GetButtons() {
+			if state == glfw3.Press {
+				result = append(result, platform.JoystickButton{JoystickGUID: joy.GetGUID(), Button: button})
+			}
+		}
+	}
+	return result
+}

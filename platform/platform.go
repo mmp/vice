@@ -133,6 +133,12 @@ type Window interface {
 	// and which keys are currently down.
 	GetKeyboard() *KeyboardState
 
+	// GetJoystickButtonState returns the state of a JoystickButton
+	GetJoystickButtonState(button JoystickButton) bool
+
+	// GetJoystickPressedButton returns all pressed joystick buttons it finds
+	GetJoystickPressedButtons() []JoystickButton
+
 	// CreateCursorFromImage builds a Cursor from an in-memory RGBA image with
 	// the given hotspot. The caller retains ownership of img.
 	CreateCursorFromImage(img *image.RGBA, hotspotX, hotspotY int) (Cursor, error)
