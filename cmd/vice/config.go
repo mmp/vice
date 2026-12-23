@@ -102,6 +102,7 @@ type Config struct {
 	UnpinnedWindows map[string]struct{}
 
 	UserPTTKey         imgui.Key
+	UserPTTJoystick    platform.JoystickButton
 	SelectedMicrophone string
 
 	// WhisperGPUDisabled is set once speech recognition in whisper.cpp
