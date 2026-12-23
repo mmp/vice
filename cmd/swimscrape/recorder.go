@@ -307,11 +307,18 @@ type feedStatus struct {
 	lastMessage time.Time
 	lastSave    time.Time
 
+	flows       int // receiving now
 	saves       int
 	recent      []string // the last few files saved, most recent first
 	discarded   int
 	failures    int
 	lastFailure string
+}
+
+func (f *feedRecorder) addFlows(n int) {
+	f.statsMu.Lock()
+	defer f.statsMu.Unlock()
+	f.status.flows += n
 }
 
 // recordSave notes the result of trying to save a file.
@@ -350,8 +357,8 @@ func (f *feedRecorder) writeStatus(w io.Writer, interval time.Duration) bool {
 	if st.saves > 0 {
 		lastSave = fmt.Sprintf("last save %s ago", ago(st.lastSave))
 	}
-	fmt.Fprintf(w, "%s: %s, last message %s ago, %s (%d saves, %d failures, %d discard flags)\n",
-		f.feed.Name, state, ago(st.lastMessage), lastSave, st.saves, st.failures, st.discarded)
+	fmt.Fprintf(w, "%s: %s, last message %s ago, %s (%d flows, %d saves, %d failures, %d discard flags)\n",
+		f.feed.Name, state, ago(st.lastMessage), lastSave, st.flows, st.saves, st.failures, st.discarded)
 	for _, s := range st.recent {
 		fmt.Fprintf(w, "  %s\n", s)
 	}

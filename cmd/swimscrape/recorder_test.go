@@ -190,6 +190,47 @@ func TestHealth(t *testing.T) {
 	})
 }
 
+func TestKeepReceiving(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		feed := &feedRecorder{}
+		flows := func() int {
+			feed.statsMu.Lock()
+			defer feed.statsMu.Unlock()
+			return feed.status.flows
+		}
+		var starts, stops atomic.Int32
+		ended := make(chan struct{})
+		start := func() (*flow, error) {
+			if n := starts.Add(1); n == 1 || n == 3 {
+				return nil, errors.New("not working")
+			}
+			return &flow{ended: ended, stop: func() { stops.Add(1) }}, nil
+		}
+		check := func(wantStarts, wantStops int32, wantFlows int) {
+			t.Helper()
+			synctest.Wait()
+			if starts.Load() != wantStarts || stops.Load() != wantStops || flows() != wantFlows {
+				t.Fatalf("%d starts, %d stops, %d flows; want %d, %d, %d",
+					starts.Load(), stops.Load(), flows(), wantStarts, wantStops, wantFlows)
+			}
+		}
+
+		ctx, cancel := context.WithCancel(t.Context())
+		go keepReceiving(ctx, "test", feed, start)
+		check(1, 0, 0)
+		time.Sleep(flowRestartDelay)
+		check(2, 0, 1)
+		time.Sleep(time.Hour)
+		check(2, 0, 1)
+		ended <- struct{}{}
+		check(2, 1, 0)
+		time.Sleep(2 * flowRestartDelay)
+		check(4, 1, 1)
+		cancel()
+		check(4, 2, 0)
+	})
+}
+
 func TestStopGivesUp(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		save := func(context.Context, string, []byte) error { return errors.New("not working") }

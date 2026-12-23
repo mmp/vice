@@ -227,115 +227,130 @@ func record(ctx context.Context, feeds []feedConfig, save saveFunc, interval tim
 		return errors.Join(err, r.stop())
 	}
 
-	// Try every feed before giving up, so that one run reports every
-	// misconfigured feed.
-	var flows []*flow
-	var errs []error
+	var flows sync.WaitGroup
 	for i, fc := range feeds {
-		started, err := startFlows(fc, trustStore, r.feeds[i].add)
-		flows = append(flows, started...)
-		if err != nil {
-			errs = append(errs, fmt.Errorf("%s: %w", fc.Feed.Name, err))
-		} else {
-			log.Printf("%s: %d flows on %s", fc.Feed.Name, fc.Flows, fc.Queue)
+		log.Printf("%s: starting %d flows on %s", fc.Feed.Name, fc.Flows, fc.Queue)
+		for j := range fc.Flows {
+			name := fmt.Sprintf("%s/%d", fc.Feed.Name, j)
+			flows.Go(func() {
+				keepReceiving(ctx, name, r.feeds[i], func() (*flow, error) {
+					return startFlow(fc, name, trustStore, r.feeds[i].add)
+				})
+			})
 		}
 	}
-	if len(errs) == 0 {
-		<-ctx.Done()
-	}
-
-	log.Printf("stopping")
-	var wg sync.WaitGroup
-	for _, f := range flows {
-		wg.Go(f.stop)
-	}
-	wg.Wait()
-	return errors.Join(append(errs, r.stop())...)
+	flows.Wait()
+	return r.stop()
 }
+
+// keepReceiving keeps a flow running until ctx is done. The Solace library
+// reconnects flows that lose their connection, but not ones that the broker
+// ends, and those need a new flow.
+func keepReceiving(ctx context.Context, name string, feed *feedRecorder, start func() (*flow, error)) {
+	for {
+		if f, err := start(); err != nil {
+			log.Printf("%s: %v", name, err)
+		} else {
+			feed.addFlows(1)
+			select {
+			case <-ctx.Done():
+			case <-f.ended:
+			}
+			feed.addFlows(-1)
+			f.stop()
+		}
+
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(flowRestartDelay):
+		}
+	}
+}
+
+const (
+	flowRestartDelay = 30 * time.Second
+	// connectTimeout limits how long stopping can be held up by a flow that is starting.
+	connectTimeout = 10 * time.Second
+)
 
 // flow is one Solace session with one receiver bound to a feed's queue.
 type flow struct {
-	name     string
-	service  solace.MessagingService
-	receiver solace.PersistentMessageReceiver
+	ended <-chan struct{} // receives when the receiver ended by itself
+	stop  func()
 }
 
-// startFlows starts a feed's flows. If one fails, it returns the ones before it.
-func startFlows(fc feedConfig, trustStore string, add func(receivedMessage)) ([]*flow, error) {
-	var flows []*flow
-	for i := range fc.Flows {
-		f, err := startFlow(fc, i, trustStore, add)
-		if err != nil {
-			return flows, err
-		}
-		flows = append(flows, f)
-	}
-	return flows, nil
-}
-
-func startFlow(fc feedConfig, index int, trustStore string, add func(receivedMessage)) (*flow, error) {
-	f := &flow{name: fmt.Sprintf("%s/%d", fc.Feed.Name, index)}
-
-	var err error
-	f.service, err = messaging.NewMessagingServiceBuilder().
+func startFlow(fc feedConfig, name, trustStore string, add func(receivedMessage)) (*flow, error) {
+	service, err := messaging.NewMessagingServiceBuilder().
 		FromConfigurationProvider(config.ServicePropertyMap{
-			config.TransportLayerPropertyHost:                  fc.Host,
-			config.ServicePropertyVPNName:                      fc.VPN,
-			config.TransportLayerPropertySocketInputBufferSize: 4 << 20,
+			config.TransportLayerPropertyHost:                      fc.Host,
+			config.ServicePropertyVPNName:                          fc.VPN,
+			config.TransportLayerPropertySocketInputBufferSize:     4 << 20,
+			config.TransportLayerPropertyConnectionAttemptsTimeout: connectTimeout,
 		}).
 		WithAuthenticationStrategy(config.BasicUserNamePasswordAuthentication(fc.User, fc.Password)).
 		WithTransportSecurityStrategy(config.NewTransportSecurityStrategy().
 			WithCertificateValidation(false, true, trustStore, "")).
 		// SCDS only accepts compressed connections.
 		WithMessageCompression(1).
-		WithConnectionRetryStrategy(config.RetryStrategyParameterizedRetry(3, 5*time.Second)).
+		WithConnectionRetryStrategy(config.RetryStrategyNeverRetry()).
 		WithReconnectionRetryStrategy(config.RetryStrategyForeverRetryWithInterval(5 * time.Second)).
 		Build()
 	if err != nil {
 		return nil, err
 	}
-	f.service.AddReconnectionAttemptListener(func(e solace.ServiceEvent) {
-		log.Printf("%s: reconnecting: %s %v", f.name, e.GetMessage(), e.GetCause())
+	service.AddReconnectionAttemptListener(func(e solace.ServiceEvent) {
+		log.Printf("%s: reconnecting: %s %v", name, e.GetMessage(), e.GetCause())
 	})
-	f.service.AddReconnectionListener(func(e solace.ServiceEvent) {
-		log.Printf("%s: reconnected", f.name)
+	service.AddReconnectionListener(func(e solace.ServiceEvent) {
+		log.Printf("%s: reconnected", name)
 	})
-	f.service.AddServiceInterruptionListener(func(e solace.ServiceEvent) {
-		log.Printf("%s: connection lost: %s %v", f.name, e.GetMessage(), e.GetCause())
+	service.AddServiceInterruptionListener(func(e solace.ServiceEvent) {
+		log.Printf("%s: connection lost: %s %v", name, e.GetMessage(), e.GetCause())
 	})
-	if err := f.service.Connect(); err != nil {
+
+	// Disconnecting also frees the session, even if it never connected.
+	disconnect := func() {
+		if err := service.Disconnect(); err != nil {
+			log.Printf("%s: %v", name, err)
+		}
+	}
+	if err := service.Connect(); err != nil {
+		disconnect()
 		return nil, err
 	}
 
-	f.receiver, err = f.service.CreatePersistentMessageReceiverBuilder().
+	receiver, err := service.CreatePersistentMessageReceiverBuilder().
 		WithMessageAutoAcknowledgement().
 		Build(resource.QueueDurableNonExclusive(fc.Queue))
 	if err != nil {
-		f.service.Disconnect()
+		disconnect()
 		return nil, err
 	}
-	f.receiver.SetTerminationNotificationListener(func(e solace.TerminationEvent) {
-		log.Printf("%s: receiver terminated: %s %v", f.name, e.GetMessage(), e.GetCause())
+	ended := make(chan struct{}, 1)
+	receiver.SetTerminationNotificationListener(func(e solace.TerminationEvent) {
+		log.Printf("%s: receiver ended: %s %v", name, e.GetMessage(), e.GetCause())
+		select {
+		case ended <- struct{}{}:
+		default:
+		}
 	})
-	if err := f.receiver.Start(); err != nil {
-		f.service.Disconnect()
+	stop := func() {
+		if err := receiver.Terminate(5 * time.Second); err != nil {
+			log.Printf("%s: %v", name, err)
+		}
+		disconnect()
+	}
+	if err := receiver.Start(); err != nil {
+		disconnect()
 		return nil, err
 	}
 	// When add blocks, the messages that follow wait in the queue at the broker.
-	if err := f.receiver.ReceiveAsync(func(m message.InboundMessage) { add(copyMessage(m)) }); err != nil {
-		f.stop()
+	if err := receiver.ReceiveAsync(func(m message.InboundMessage) { add(copyMessage(m)) }); err != nil {
+		stop()
 		return nil, err
 	}
-	return f, nil
-}
-
-func (f *flow) stop() {
-	if err := f.receiver.Terminate(5 * time.Second); err != nil {
-		log.Printf("%s: %v", f.name, err)
-	}
-	if err := f.service.Disconnect(); err != nil {
-		log.Printf("%s: %v", f.name, err)
-	}
+	return &flow{ended: ended, stop: stop}, nil
 }
 
 // copyMessage copies out of m everything that we record, since m is only
