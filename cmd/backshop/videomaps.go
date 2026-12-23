@@ -65,7 +65,7 @@ func (in *inspector) drawVideoMapsTab(a *app) {
 func (v *videoMapsTab) listMappack() {
 	v.mappack, v.mappackErr = "", ""
 
-	lib, err := videomaps.LoadLibrary(strings.TrimSpace(v.mappackPath))
+	lib, err := videomaps.LoadLibrary(util.GetResourcesFS(), strings.TrimSpace(v.mappackPath))
 	if err != nil {
 		v.mappackErr = err.Error()
 		return

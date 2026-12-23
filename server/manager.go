@@ -25,7 +25,6 @@ import (
 	"github.com/mmp/vice/rand"
 	"github.com/mmp/vice/scenario"
 	"github.com/mmp/vice/sim"
-	"github.com/mmp/vice/traffic"
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
 )
@@ -95,13 +94,9 @@ func NewSimManager(config LaunchConfig, tables *scenario.Tables, lg *log.Logger)
 // Session Management - Creating and Connecting to Sims
 
 type NewSimRequest struct {
-	Facility     string
-	NewSimName   string
-	GroupName    string
-	ScenarioName string
+	sim.ScenarioSelection
 
-	ScenarioSpec *scenario.Spec
-	StartTime    time.Time
+	NewSimName string
 
 	RequirePassword bool
 	Password        string
@@ -123,37 +118,24 @@ func MakeNewSimRequest() NewSimRequest {
 	}
 }
 
+// NewSimResult is what a controller who has just signed on to a sim is sent.
+// It has none of the sim's sim.StaticState: the client builds that from its
+// own copy of the scenario and facility files.
 type NewSimResult struct {
-	SimState        *SimState
 	ControllerToken string
-}
 
-// SimState wraps sim.UserState and adds server-specific fields.
-type SimState struct {
-	sim.UserState
+	// Selection is what the sim was created from, from which the client
+	// builds the sim's static state.
+	Selection sim.ScenarioSelection
 
-	// User-related items not managed by the Sim.
-	UserTCW                             sim.TCW
-	ActiveTCWs                          []sim.TCW
-	ControllerVideoMaps                 []string
-	ControllerDefaultVideoMaps          []string
-	ControllerMonitoredBeaconCodeBlocks []av.Squawk
-	ControllerVideoMapFile              string
-	VideoMapLibraryHashes               map[string][]byte
+	SimDescription string
+	VFRRunways     map[av.ICAOAirportCode]av.Runway
 
+	UserTCW          sim.TCW
 	UserIsPrivileged bool // Whether this user has elevated privileges (can control any aircraft)
 
-	FlightStripACIDs []sim.ACID
-
-	// NextPilotTransmission is what the controller is to hear next from a
-	// pilot calling them, if any.
-	NextPilotTransmission *sim.PilotTransmission
-}
-
-// TCWIsPrivileged returns whether the given TCW has elevated privileges.
-// Note: only the current user's TCW should be passed; this is for API compatibility.
-func (ss *SimState) TCWIsPrivileged(tcw sim.TCW) bool {
-	return ss.UserIsPrivileged
+	// StateUpdate is the sim's state as the controller signs on.
+	StateUpdate SimStateUpdate
 }
 
 const NewSimRPC = "SimManager.NewSim"
@@ -171,7 +153,7 @@ func (sm *SimManager) NewSim(req *NewSimRequest, result *NewSimResult) error {
 	s.Activate(lg, sm.wxProvider)
 	s.Prespawn()
 
-	session := makeSimSession(req.NewSimName, req.GroupName, req.ScenarioName, req.Password, s, sm.lg)
+	session := makeSimSession(req.NewSimName, req.Password, s, sm.lg)
 	pos := s.ScenarioRootPosition()
 	return sm.Add(session, result, pos, req.Initials, req.Privileged)
 }
@@ -179,66 +161,28 @@ func (sm *SimManager) NewSim(req *NewSimRequest, result *NewSimResult) error {
 // makeSimConfiguration only accesses read-only SimManager members that are set at
 // construction time; no mutex necessary.
 func (sm *SimManager) makeSimConfiguration(req *NewSimRequest, lg *log.Logger) (*sim.NewSimConfiguration, error) {
-	tables := sm.scenarios.Load()
-	facility, ok := tables.Groups[req.Facility]
-	if !ok {
-		lg.Errorf("%s: unknown facility", req.Facility)
-		return nil, ErrInvalidSimConfiguration
-	}
-	sg, ok := facility[req.GroupName]
-	if !ok {
-		lg.Errorf("%s: unknown scenario group", req.GroupName)
-		return nil, ErrInvalidSimConfiguration
-	}
-
 	if err := sm.checkScenarioTrafficSource(req.Facility, req.GroupName, req.ScenarioName,
-		req.ScenarioSpec.LaunchConfig.TrafficSource); err != nil {
-		lg.Errorf("%s/%s: %s traffic: %v", req.Facility, req.ScenarioName,
-			req.ScenarioSpec.LaunchConfig.TrafficSource, err)
+		req.LaunchConfig.TrafficSource); err != nil {
+		lg.Errorf("%s/%s: %s traffic: %v", req.Facility, req.ScenarioName, req.LaunchConfig.TrafficSource, err)
 		return nil, err
 	}
 
-	if err := req.ScenarioSpec.LaunchConfig.Validate(); err != nil {
-		lg.Warn("rejected launch config", slog.Any("launch_config", req.ScenarioSpec.LaunchConfig))
+	if err := req.LaunchConfig.Validate(); err != nil {
+		lg.Warn("rejected launch config", slog.Any("launch_config", req.LaunchConfig))
 		return nil, err
 	}
 
-	nsc, err := sg.NewSimConfiguration(req.ScenarioName, req.ScenarioSpec.LaunchConfig)
+	nsc, err := sm.scenarios.Load().NewSimConfiguration(req.ScenarioSelection, lg)
 	if err != nil {
-		lg.Errorf("%s: %v", req.ScenarioName, err)
+		lg.Errorf("%v", err)
 		return nil, ErrInvalidSimConfiguration
-	}
-
-	briefMarkdown, err := tables.Briefs.LoadBrief(req.Facility)
-	if err != nil {
-		lg.Warnf("unable to load brief for %q: %v", req.Facility, err)
 	}
 
 	nsc.Description = util.Select(sm.local, " "+req.ScenarioName, "@"+req.NewSimName+": "+req.ScenarioName)
-	nsc.Brief = briefMarkdown
 	nsc.EnforceUniqueCallsignSuffix = req.EnforceUniqueCallsignSuffix
 	nsc.PilotErrorInterval = req.PilotErrorInterval
 	nsc.PilotDelays = req.PilotDelays
 	nsc.WXProvider = sm.wxProvider
-	nsc.Emergencies = tables.Emergencies
-	nsc.StartTime = req.StartTime
-
-	// Look up historical TFRs for this facility and time.
-	artcc := sg.ARTCC
-	if artcc == "" {
-		artcc = db.DB.ARTCCForFacility(req.Facility)
-	}
-	if artcc != "" {
-		var err error
-		if db.DB.IsARTCC(req.Facility) {
-			nsc.TFRs, err = wx.GetCachedTFRsForARTCC(artcc, req.StartTime)
-		} else {
-			nsc.TFRs, err = wx.GetCachedTFRsForTRACON(artcc, nsc.Center, nsc.Range, req.StartTime)
-		}
-		if err != nil {
-			lg.Warnf("unable to load TFRs for %s: %v", artcc, err)
-		}
-	}
 
 	return nsc, nil
 }
@@ -311,34 +255,15 @@ func (sm *SimManager) BuildNewSimResult(session *simSession, tcw sim.TCW, token 
 	sm.mu.Unlock(sm.lg)
 
 	s := session.sim
-	state := &SimState{
-		UserState:  *s.GetUserState(),
-		UserTCW:    tcw,
-		ActiveTCWs: activeTCWs,
+	return &NewSimResult{
+		ControllerToken:  token,
+		Selection:        s.Selection,
+		SimDescription:   s.State.SimDescription,
+		VFRRunways:       maps.Clone(s.State.VFRRunways),
+		UserTCW:          tcw,
+		UserIsPrivileged: s.TCWIsPrivileged(tcw),
+		StateUpdate:      SimStateUpdate{StateUpdate: s.GetStateUpdate(tcw), ActiveTCWs: activeTCWs},
 	}
-	state.ControllerVideoMaps, state.ControllerDefaultVideoMaps, state.ControllerMonitoredBeaconCodeBlocks =
-		s.GetControllerVideoMaps(tcw)
-	state.ControllerVideoMapFile = s.GetControllerVideoMapFile(tcw)
-	state.UserIsPrivileged = s.TCWIsPrivileged(tcw)
-	facility := s.Facility()
-
-	// Collect hashes for every video map file the client may need: the
-	// controller's primary file plus any referenced by the scenario brief.
-	hashes := make(map[string][]byte)
-	tables := sm.scenarios.Load()
-	maps.Copy(hashes, tables.Briefs.VideoMapHashes(facility))
-	if vmFile := state.ControllerVideoMapFile; vmFile != "" {
-		if _, present := hashes[vmFile]; !present {
-			if spec, ok := tables.MapSpecs[vmFile]; ok {
-				if h, err := spec.Hash(); err == nil {
-					hashes[vmFile] = h
-				}
-			}
-		}
-	}
-	state.VideoMapLibraryHashes = hashes
-
-	return &NewSimResult{SimState: state, ControllerToken: token}
 }
 
 const AddLocalRPC = "SimManager.AddLocal"
@@ -350,12 +275,23 @@ type AddLocalRequest struct {
 
 // AddLocal runs a sim that the client restored from its saved state. Only a
 // local server accepts one: the public server does not run sims that its
-// clients made.
+// clients made. A saved sim has nothing of what its configuration fixes, so
+// that is built from the scenario and facility files again. If they changed
+// since the sim was saved, it isn't restored.
 func (sm *SimManager) AddLocal(req *AddLocalRequest, result *NewSimResult) error {
 	defer sm.lg.CatchAndReportCrash()
 
 	if !sm.local {
 		return ErrNotLocalServer
+	}
+
+	config, err := sm.scenarios.Load().NewSimConfiguration(req.Sim.Selection, sm.lg)
+	if err != nil {
+		sm.lg.Errorf("%v", err)
+		return ErrInvalidSimConfiguration
+	}
+	if err := req.Sim.RestoreConfiguration(*config, sm.lg); err != nil {
+		return err
 	}
 
 	req.Sim.Activate(sm.lg, sm.wxProvider)
@@ -639,27 +575,20 @@ func (sm *SimManager) SignOn(ss *simSession, req *JoinSimRequest) (string, error
 ///////////////////////////////////////////////////////////////////////////
 // Controller Lookup and State Updates
 
-type ConnectResult struct {
-	ScenarioCatalogs map[string]map[string]*scenario.Catalog
-	RunningSims      map[string]*RunningSim
-}
-
 const ConnectRPC = "SimManager.Connect"
 
-func (sm *SimManager) Connect(version int, result *ConnectResult) error {
+// Connect checks that the client speaks this server's version of the RPC
+// protocol and returns the sims that the server is running. A client with
+// the same version has the same resources as the server, so the scenarios
+// that the server offers are the ones the client loaded itself.
+func (sm *SimManager) Connect(version int, running *map[string]*RunningSim) error {
 	defer sm.lg.CatchAndReportCrash()
 
 	if version != ViceRPCVersion {
 		return ErrRPCVersionMismatch
 	}
 
-	if err := sm.GetRunningSims(0, &result.RunningSims); err != nil {
-		return err
-	}
-
-	result.ScenarioCatalogs = sm.scenarios.Load().Catalogs
-
-	return nil
+	return sm.GetRunningSims(0, running)
 }
 
 type TCPConsolidation struct {
@@ -670,11 +599,10 @@ type TCPConsolidation struct {
 func (s TCPConsolidation) IsOccupied() bool { return len(s.Initials) > 0 }
 
 type RunningSim struct {
-	GroupName                    string
-	ScenarioName                 string
-	RequirePassword              bool
-	ScenarioDefaultConsolidation map[sim.TCP][]sim.TCP
-	CurrentConsolidation         map[sim.TCW]TCPConsolidation
+	GroupName            string
+	ScenarioName         string
+	RequirePassword      bool
+	CurrentConsolidation map[sim.TCW]TCPConsolidation
 }
 
 const GetRunningSimsRPC = "SimManager.GetRunningSims"
@@ -688,11 +616,10 @@ func (sm *SimManager) GetRunningSims(_ int, result *map[string]*RunningSim) erro
 	running := make(map[string]*RunningSim)
 	for name, ss := range sm.sessionsByName {
 		running[name] = &RunningSim{
-			GroupName:                    ss.scenarioGroup,
-			ScenarioName:                 ss.scenario,
-			RequirePassword:              ss.password != "",
-			ScenarioDefaultConsolidation: ss.defaultConsolidation,
-			CurrentConsolidation:         ss.getCurrentConsolidation(),
+			GroupName:            ss.scenarioGroup,
+			ScenarioName:         ss.scenario,
+			RequirePassword:      ss.password != "",
+			CurrentConsolidation: ss.getCurrentConsolidation(),
 		}
 	}
 
@@ -787,21 +714,6 @@ type SimStateUpdate struct {
 	SimErrorMessage string
 }
 
-// Apply applies the update to the state, including server-specific fields.
-// The caller is responsible for delivering su.Events to consumers.
-func (su *SimStateUpdate) Apply(state *SimState) {
-	// Make sure the generation index is above the current index so that if
-	// updates are returned out of order we ignore stale ones.
-	if state.GenerationIndex < su.GenerationIndex {
-		state.DynamicState = su.DynamicState
-		state.DerivedState = su.DerivedState
-		state.NextPilotTransmission = su.NextPilotTransmission
-	}
-
-	state.ActiveTCWs = su.ActiveTCWs
-	state.FlightStripACIDs = su.FlightStripACIDs
-}
-
 // StateUpdateFor returns the state update that replies to a request the
 // controller made: the sim's state as it is now, the events posted since the
 // controller's last update, and the human controllers.
@@ -858,58 +770,6 @@ func (sm *SimManager) GetAtmosGrid(args wx.GetAtmosArgs, result *wx.GetAtmosResu
 	return err
 }
 
-///////////////////////////////////////////////////////////////////////////
-// Traffic preview
-
-const GetTrafficCountsRPC = "SimManager.GetTrafficCounts"
-
-type TrafficCountsArgs struct {
-	Facility     string
-	GroupName    string
-	ScenarioName string
-	StartTime    time.Time
-	LaunchConfig sim.LaunchConfig
-}
-
-// TrafficCountsResult holds one count per minute over the window
-// sim.TrafficCounts covers, which begins sim.TrafficCountsPad before the
-// requested start time, plus the same traffic totaled by airport.
-type TrafficCountsResult struct {
-	Departures        []uint16
-	Arrivals          []uint16
-	AirportOperations map[av.ICAOAirportCode]int
-}
-
-// GetTrafficCounts reports how much published traffic a scenario would fly starting at a given
-// time.
-//
-// Like makeSimConfiguration, this touches no session state: the scenario catalogs are set at
-// construction and read-only after it, the flight data cache carries its own lock, and the launch
-// config it works from arrived with the request. So it doesn't acquire sm.mu, and several clients
-// previewing at once don't wait on each other or on the sims the server is running.
-func (sm *SimManager) GetTrafficCounts(args *TrafficCountsArgs, result *TrafficCountsResult) error {
-	defer sm.lg.CatchAndReportCrash()
-
-	if err := sm.checkScenarioTrafficSource(args.Facility, args.GroupName, args.ScenarioName,
-		args.LaunchConfig.TrafficSource); err != nil {
-		return err
-	}
-
-	var historical []traffic.Flight
-	var err error
-	if args.LaunchConfig.TrafficSource == sim.TrafficSourceHistorical {
-		historical, err = traffic.ReadFlightDataCellsAround(util.GetResourcesFS(),
-			traffic.FlightDataCells(args.LaunchConfig.IFRAirports()), args.StartTime)
-		if err != nil {
-			return err
-		}
-	}
-
-	result.Departures, result.Arrivals, result.AirportOperations, err =
-		sim.TrafficCounts(&args.LaunchConfig, args.StartTime, historical)
-	return err
-}
-
 // checkScenarioTrafficSource reports whether the named scenario exists and can be flown with the
 // given traffic source. Which sources a scenario offers is the server's to decide: it is the one
 // that knows which airline lists, timetables, and flight data are there. Don't take the client's
@@ -927,38 +787,6 @@ func (sm *SimManager) checkScenarioTrafficSource(facility, groupName, scenarioNa
 	if !slices.Contains(spec.TrafficSources, src) {
 		return ErrInvalidTrafficSource
 	}
-	return nil
-}
-
-const ReloadScenarioBriefRPC = "SimManager.ReloadScenarioBrief"
-
-type ReloadScenarioBriefArgs struct {
-	Facility string
-}
-
-type ReloadScenarioBriefResult struct {
-	Markdown string
-}
-
-// ReloadScenarioBrief returns the current on-disk contents of the brief
-// file for the given facility. It does not parse, validate, cache, or
-// propagate the result; the client is responsible for parsing the
-// markdown, validating videomap references against its local cache, and
-// rendering. Briefs are validated server-side only at startup
-// (scenario.Load).
-func (sm *SimManager) ReloadScenarioBrief(args ReloadScenarioBriefArgs, result *ReloadScenarioBriefResult) error {
-	defer sm.lg.CatchAndReportCrash()
-
-	facility := strings.ToUpper(args.Facility)
-
-	content, err := sm.scenarios.Load().Briefs.LoadBrief(facility)
-	if err != nil {
-		return fmt.Errorf("failed to load brief for %q: %w", facility, err)
-	}
-	if content == "" {
-		return fmt.Errorf("no brief loaded for facility %q", facility)
-	}
-	result.Markdown = content
 	return nil
 }
 
@@ -1007,9 +835,6 @@ type ReloadScenariosResult struct {
 	// is non-empty nothing was replaced and the scenarios in use are
 	// unchanged.
 	Errors []string
-	// Catalogs is the reloaded set, so a caller can refresh its scenario
-	// list without a second round trip.
-	Catalogs map[string]map[string]*scenario.Catalog
 }
 
 const RecordPeakVFRTrafficRPC = "SimManager.RecordPeakVFRTraffic"
@@ -1037,11 +862,19 @@ const ReloadScenariosRPC = "SimManager.ReloadScenarios"
 // ReloadScenarios re-reads the scenario and facility configuration files
 // from disk and, if they all validate, swaps them in for subsequent sims.
 // Sims that are already running keep the scenario they were created with.
+// Only a local server does it: its client reads the reloaded scenarios with
+// Scenarios, which the clients of the public server cannot do.
 func (sm *SimManager) ReloadScenarios(_ int, result *ReloadScenariosResult) error {
+	defer sm.lg.CatchAndReportCrash()
+
+	if !sm.local {
+		return ErrNotLocalServer
+	}
+
 	db.ReloadDB()
 
 	var e util.ErrorLogger
-	tables := scenario.Load(&e, sm.lg)
+	tables := scenario.Load(util.GetResourcesFS(), &e, sm.lg)
 
 	if e.HaveErrors() {
 		result.Errors = slices.Collect(e.Errors())
@@ -1050,7 +883,13 @@ func (sm *SimManager) ReloadScenarios(_ int, result *ReloadScenariosResult) erro
 
 	sm.scenarios.Store(tables)
 
-	result.Catalogs = tables.Catalogs
 	sm.lg.Infof("Reloaded scenarios")
 	return nil
+}
+
+// Scenarios returns the scenarios that the server creates sims from. The
+// client of a local server reads them through this and not over RPC, since
+// the two are in the same process. They are shared and must not be changed.
+func (sm *SimManager) Scenarios() *scenario.Tables {
+	return sm.scenarios.Load()
 }

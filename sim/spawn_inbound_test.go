@@ -606,7 +606,7 @@ func holdTestSim(t *testing.T, route string, initial ControlPosition) *Sim {
 		Airports:          []av.ICAOAirportCode{"KEWR"},
 		HoldingFix:        wps[1].Fix,
 	}}}}
-	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
+	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions, s.ScenarioDefaultConsolidation)
 	return s
 }
 
@@ -832,7 +832,7 @@ func stepHoldTestSimUntil(t *testing.T, s *Sim, what string, done func() bool) {
 func TestHoldDefersEarlierHandoff(t *testing.T) {
 	s := holdTestSim(t, "HAYED RACKI/ho PENNS SWEET", "")
 	s.State.InboundFlows["TEST"].Arrivals[0].HoldingFix = "PENNS"
-	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
+	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions, s.ScenarioDefaultConsolidation)
 	s.State.LaunchConfig.ArrivalHolds = map[string]bool{"PENNS": true}
 	dal1 := spawnHoldTestArrival(t, s, "DAL1", 12000)
 	fp := trackHoldTestArrival(dal1)
@@ -866,7 +866,7 @@ func TestHoldDefersEarlierHandoff(t *testing.T) {
 func TestHoldArrivalsInFlight(t *testing.T) {
 	s := holdTestSim(t, "HAYED RACKI PENNS SWEET", "")
 	s.State.InboundFlows["TEST"].Arrivals[0].HoldingFix = "PENNS"
-	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
+	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions, s.ScenarioDefaultConsolidation)
 	pPENNS, _ := db.DB.LookupWaypoint("PENNS")
 
 	place := func(callsign av.ADSBCallsign, nm float32) *Aircraft {
@@ -915,7 +915,7 @@ func TestHoldArrivalsInFlight(t *testing.T) {
 func TestHoldingCancelledBeforeHoldingFix(t *testing.T) {
 	s := holdTestSim(t, "HAYED RACKI/ho PENNS SWEET", "")
 	s.State.InboundFlows["TEST"].Arrivals[0].HoldingFix = "PENNS"
-	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
+	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions, s.ScenarioDefaultConsolidation)
 	pPENNS, _ := db.DB.LookupWaypoint("PENNS")
 
 	dal1 := spawnHoldTestArrival(t, s, "DAL1", 12000)

@@ -169,7 +169,7 @@ func (sp *Scope) updateCAAircraft(ctx *scope.Context) {
 		}
 
 		// No CA if they're landing on the same runway; let the ATPA monitor take it
-		va, vb := trka.ATPAVolume, trkb.ATPAVolume
+		va, vb := ctx.Client.State.ATPAVolume(trka), ctx.Client.State.ATPAVolume(trkb)
 		if va != nil && vb != nil && va.Runway == vb.Runway && trka.ArrivalAirport == trkb.ArrivalAirport {
 			return false
 		}

@@ -7,6 +7,7 @@ package client
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"log/slog"
 	"net"
 	"net/rpc"
@@ -19,6 +20,8 @@ import (
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
+
+	"github.com/brunoga/deep"
 )
 
 type ConnectionManager struct {
@@ -37,6 +40,22 @@ type ConnectionManager struct {
 	LocalServer   *Server
 	RemoteServer  *Server
 	serverAddress string
+
+	// localManager is the local server's SimManager. The client reads its
+	// scenarios from it: they are the remote server's as well, since a
+	// server with the same RPC version has the same resources.
+	localManager *server.SimManager
+	// catalogs is the client's own copy of the scenarios' catalogs: the new
+	// sim dialog changes the launch configurations in it.
+	catalogs map[string]map[string]*scenario.Catalog
+
+	// An overlay directory changes the resources of this vice and its local
+	// server, not those of the remote server. With one set, remoteScenarios
+	// holds the remote server's scenarios, loaded from the resources without
+	// the overlay the first time they are needed, and remoteCatalogs the
+	// client's copy of their catalogs.
+	remoteScenarios *scenario.Tables
+	remoteCatalogs  map[string]map[string]*scenario.Catalog
 
 	// navTraces holds the traces that the local sim finished and that
 	// Update has yet to look at; navTraceUploads holds the ones that Update
@@ -108,9 +127,12 @@ func (cm *ConnectionManager) launchLocalServer(serverAddress string, lg *log.Log
 	if !cm.localOnly {
 		config.UploadNavTrace = cm.queueNavTrace
 	}
-	rpcPort, errorLogger := server.LaunchServerAsync(config, lg)
+	localManager, rpcPort, errorLogger := server.LaunchServerAsync(config, lg)
 
 	if !errorLogger.HaveErrors() {
+		cm.localManager = localManager
+		cm.catalogs = deep.MustCopy(localManager.Scenarios().Catalogs)
+
 		// The local server is in this process, so the connection is always
 		// TCP, even in the browser, where Go's network exists only inside
 		// the program.
@@ -123,15 +145,14 @@ func (cm *ConnectionManager) launchLocalServer(serverAddress string, lg *log.Log
 		if err != nil {
 			errorLogger.Error(err)
 		} else {
-			var cr server.ConnectResult
-			if err := client.CallWithTimeout(server.ConnectRPC, server.ViceRPCVersion, &cr); err != nil {
+			var running map[string]*server.RunningSim
+			if err := client.CallWithTimeout(server.ConnectRPC, server.ViceRPCVersion, &running); err != nil {
 				errorLogger.Error(err)
 			} else {
 				cm.LocalServer = &Server{
 					RPCClient:   client,
 					name:        "Local (Single controller)",
-					catalogs:    cr.ScenarioCatalogs,
-					runningSims: cr.RunningSims,
+					runningSims: running,
 				}
 			}
 		}
@@ -214,11 +235,14 @@ func (cm *ConnectionManager) LoadLocalSim(s *sim.Sim, initials string, lg *log.L
 	var result server.NewSimResult
 	req := server.AddLocalRequest{Sim: s, Initials: initials}
 	if err := cm.LocalServer.Call(server.AddLocalRPC, &req, &result); err != nil {
-		return nil, err
+		return nil, TryDecodeError(err)
 	}
 
-	cm.client = NewControlClient(*result.SimState, result.ControllerToken, cm.ttsEnabled, cm.reportsEnabled,
-		cm.reporterID, initials, cm.LocalServer.RPCClient, lg)
+	c, err := cm.makeControlClient(&result, cm.LocalServer, initials, lg)
+	if err != nil {
+		return nil, err
+	}
+	cm.client = c
 	cm.connectionStartTime = time.Now()
 
 	// STT reports go to the remote server.
@@ -240,23 +264,28 @@ func (cm *ConnectionManager) CreateNewSim(config server.NewSimRequest, initials 
 			cm.dropRemoteServer()
 		}
 		return err
-	} else {
-		cm.handleSuccessfulConnection(result, srv, initials, lg)
-		return nil
 	}
+	return cm.handleSuccessfulConnection(result, srv, initials, lg)
 }
 
 // handleSuccessfulConnection handles the common logic for setting up a client
 // connection after a successful RPC call to create or join a sim
 func (cm *ConnectionManager) handleSuccessfulConnection(result server.NewSimResult, srv *Server,
-	initials string, lg *log.Logger) {
+	initials string, lg *log.Logger) error {
+	c, err := cm.makeControlClient(&result, srv, initials, lg)
+	if err != nil {
+		// The server signed the user on, but the client cannot show the sim.
+		if err := srv.CallWithTimeout(server.SignOffRPC, result.ControllerToken, nil); err != nil {
+			lg.Errorf("Error signing off from sim: %v", err)
+		}
+		return err
+	}
+
 	if cm.client != nil {
 		cm.client.Disconnect()
 	}
 
-	cm.client = NewControlClient(*result.SimState, result.ControllerToken, cm.ttsEnabled, cm.reportsEnabled,
-		cm.reporterID, initials, srv.RPCClient, lg)
-
+	cm.client = c
 	cm.connectionStartTime = time.Now()
 
 	// STT reports go to the remote server, whether the sim is local or runs there.
@@ -267,6 +296,75 @@ func (cm *ConnectionManager) handleSuccessfulConnection(result server.NewSimResu
 	if cm.onNewClient != nil {
 		cm.onNewClient(cm.client)
 	}
+	return nil
+}
+
+// makeControlClient returns the client for a sim on srv that the user just
+// signed on to. Most of the sim's state that is fixed once it starts is its
+// static state, which the client builds from srv's scenarios the way that
+// the server did, given what the sim was created from.
+func (cm *ConnectionManager) makeControlClient(result *server.NewSimResult, srv *Server, initials string,
+	lg *log.Logger) (*ControlClient, error) {
+	scenarios := cm.scenarios(srv, lg)
+	if scenarios == nil {
+		return nil, ErrNoScenarioForSim
+	}
+	config, err := scenarios.NewSimConfiguration(result.Selection, lg)
+	if err != nil {
+		lg.Errorf("%v", err)
+		return nil, ErrNoScenarioForSim
+	}
+	common := sim.CommonState{
+		StaticState:    sim.MakeStaticState(*config),
+		SimDescription: result.SimDescription,
+		VFRRunways:     result.VFRRunways,
+	}
+	return NewControlClient(makeSimState(common, result), scenarios.Resources, result.ControllerToken,
+		cm.ttsEnabled, cm.reportsEnabled, cm.reporterID, initials, srv.RPCClient, lg), nil
+}
+
+// scenarios returns the scenarios that srv creates sims from, as the client
+// loaded them from its own resources. They are the local server's, unless
+// there is an overlay directory and srv is the remote server.
+func (cm *ConnectionManager) scenarios(srv *Server, lg *log.Logger) *scenario.Tables {
+	if cm.localManager == nil {
+		return nil
+	}
+	if srv == cm.LocalServer || !util.HaveResourcesOverlay() {
+		return cm.localManager.Scenarios()
+	}
+
+	if cm.remoteScenarios == nil {
+		var e util.ErrorLogger
+		scenarios := scenario.Load(util.BaseResourcesFS(), &e, lg)
+		if e.HaveErrors() {
+			// The overlay also changes the aviation database, which the
+			// scenarios are checked against, so this can fail.
+			lg.Errorf("scenarios without the overlay directory: %s", e.String())
+			return cm.localManager.Scenarios()
+		}
+		cm.remoteScenarios = scenarios
+		cm.remoteCatalogs = deep.MustCopy(scenarios.Catalogs)
+	}
+	return cm.remoteScenarios
+}
+
+// Resources returns the file system that holds the resources that srv has,
+// which this vice has as well.
+func (cm *ConnectionManager) Resources(srv *Server, lg *log.Logger) fs.StatFS {
+	if scenarios := cm.scenarios(srv, lg); scenarios != nil {
+		return scenarios.Resources
+	}
+	return util.GetResourcesFS()
+}
+
+// ScenarioCatalogs returns the scenarios that sims can be created from on
+// srv, by facility and then by scenario group.
+func (cm *ConnectionManager) ScenarioCatalogs(srv *Server, lg *log.Logger) map[string]map[string]*scenario.Catalog {
+	if scenarios := cm.scenarios(srv, lg); scenarios != nil && scenarios == cm.remoteScenarios {
+		return cm.remoteCatalogs
+	}
+	return cm.catalogs
 }
 
 func (cm *ConnectionManager) Connected() bool {
@@ -344,10 +442,8 @@ func (cm *ConnectionManager) ConnectToSim(config server.JoinSimRequest, initials
 			cm.dropRemoteServer()
 		}
 		return err
-	} else {
-		cm.handleSuccessfulConnection(result, srv, initials, lg)
-		return nil
 	}
+	return cm.handleSuccessfulConnection(result, srv, initials, lg)
 }
 
 func (cm *ConnectionManager) Update(p audio.Engine, lg *log.Logger) {
@@ -422,7 +518,6 @@ type Server struct {
 	*RPCClient
 
 	name        string
-	catalogs    map[string]map[string]*scenario.Catalog
 	runningSims map[string]*server.RunningSim
 }
 
@@ -433,10 +528,6 @@ type serverConnection struct {
 
 func (s *Server) Close() error {
 	return s.RPCClient.Close()
-}
-
-func (s *Server) GetScenarioCatalogs() map[string]map[string]*scenario.Catalog {
-	return s.catalogs
 }
 
 func (s *Server) setRunningSims(rs map[string]*server.RunningSim) {
@@ -474,21 +565,18 @@ func TryConnectRemoteServer(hostname string, lg *log.Logger) chan *serverConnect
 			ch <- &serverConnection{Err: err}
 			return
 		} else {
-			var cr server.ConnectResult
-			start := time.Now()
-			if err := client.CallWithTimeout(server.ConnectRPC, server.ViceRPCVersion, &cr); err != nil {
+			var running map[string]*server.RunningSim
+			if err := client.CallWithTimeout(server.ConnectRPC, server.ViceRPCVersion, &running); err != nil {
 				// Close the dialed client; otherwise its socket stays open and
 				// the server holds the connection until an EOF that never comes.
 				client.Close()
 				ch <- &serverConnection{Err: err}
 			} else {
-				lg.Debugf("%s: server returned configuration in %s", hostname, time.Since(start))
 				ch <- &serverConnection{
 					Server: &Server{
 						RPCClient:   client,
 						name:        "Network (Multi-controller)",
-						catalogs:    cr.ScenarioCatalogs,
-						runningSims: cr.RunningSims,
+						runningSims: running,
 					},
 				}
 			}
@@ -537,12 +625,13 @@ func BroadcastMessage(hostname, msg, password string, lg *log.Logger) {
 	}
 }
 
-// ScenarioReload is an in-flight request for the server to re-read the
+// ScenarioReload is an in-flight request for the local server to re-read the
 // scenario and facility configuration files from disk. Loading them takes
 // long enough to be worth not blocking a frame on, so the caller starts one
-// with Server.ReloadScenarios and polls Done until it can take the Result.
+// with ConnectionManager.ReloadScenarios and polls Done until it can take
+// the Result.
 type ScenarioReload struct {
-	srv    *Server
+	cm     *ConnectionManager
 	call   *rpc.Call
 	result server.ReloadScenariosResult
 }
@@ -550,9 +639,9 @@ type ScenarioReload struct {
 // ReloadScenarios starts a scenario reload. Sims that are already running
 // keep the scenario they were created with; the reloaded scenarios apply to
 // sims created afterward.
-func (s *Server) ReloadScenarios() *ScenarioReload {
-	r := &ScenarioReload{srv: s}
-	r.call = s.Go(server.ReloadScenariosRPC, 0, &r.result, nil)
+func (cm *ConnectionManager) ReloadScenarios() *ScenarioReload {
+	r := &ScenarioReload{cm: cm}
+	r.call = cm.LocalServer.Go(server.ReloadScenariosRPC, 0, &r.result, nil)
 	return r
 }
 
@@ -572,8 +661,8 @@ func (r *ScenarioReload) Result() (server.ReloadScenariosResult, error) {
 	if err := r.call.Error; err != nil {
 		return r.result, TryDecodeError(err)
 	}
-	if len(r.result.Errors) == 0 && r.result.Catalogs != nil {
-		r.srv.catalogs = r.result.Catalogs
+	if len(r.result.Errors) == 0 {
+		r.cm.catalogs = deep.MustCopy(r.cm.localManager.Scenarios().Catalogs)
 	}
 	return r.result, nil
 }

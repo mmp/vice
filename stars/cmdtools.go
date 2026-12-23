@@ -1191,7 +1191,7 @@ func registerToolsCommands() {
 		if !ps.DisplayATPAWarningAlertCones {
 			return ErrIllegalFunction
 		}
-		if !trk.IsAssociated() || trk.ATPAVolume == nil {
+		if !trk.IsAssociated() || trk.ATPAVolumeId == "" {
 			return ErrIllegalTrack
 		}
 		// TODO: ILL TRK if VFR or not in an ATPA approach volume
@@ -1220,7 +1220,7 @@ func registerToolsCommands() {
 		if !ps.DisplayATPAWarningAlertCones {
 			return ErrIllegalFunction
 		}
-		if !trk.IsAssociated() || trk.ATPAVolume == nil || !ctx.UserOwnsFlightPlan(trk.FlightPlan) {
+		if !trk.IsAssociated() || trk.ATPAVolumeId == "" || !ctx.UserOwnsFlightPlan(trk.FlightPlan) {
 			return ErrIllegalTrack
 		}
 
@@ -1245,7 +1245,7 @@ func registerToolsCommands() {
 
 	// 6.21.16 Enable / inhibit in-trail distance for single track (implied)
 	setTrackDisplayInTrail := func(sp *Scope, ps *Preferences, trk *sim.Track, value bool) error {
-		if !trk.IsAssociated() || trk.ATPAVolume == nil {
+		if !trk.IsAssociated() || trk.ATPAVolumeId == "" {
 			return ErrIllegalTrack
 		}
 		state := sp.TrackState[trk.ADSBCallsign]

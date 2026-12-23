@@ -455,11 +455,8 @@ func toggleWXReportStation(ep *Scope, ctx *scope.Context, icao av.ICAOAirportCod
 	requestMETARIfMissing(ctx, icao)
 }
 
-// requestMETARIfMissing asks the server to start supplying METAR for icao
-// when the client has not yet seen any METAR for that airport. The RPC
-// is fire-and-forget: if the server rejects the airport the row keeps
-// showing "-M-", matching the behavior for known airports without
-// bundled data.
+// requestMETARIfMissing has the client show METAR for icao if it shows none
+// yet. An airport without bundled reports keeps showing "-M-".
 func requestMETARIfMissing(ctx *scope.Context, icao av.ICAOAirportCode) {
 	if _, ok := ctx.Client.State.METAR[icao]; !ok {
 		ctx.Client.AddMETARAirport(icao)

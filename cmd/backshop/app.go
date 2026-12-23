@@ -168,10 +168,10 @@ func newApp(config *Config, plat platform.Platform, render renderer.Renderer, cr
 }
 
 func (a *app) catalogs() map[string]map[string]*scenario.Catalog {
-	if a.mgr == nil || a.mgr.LocalServer == nil {
+	if a.mgr == nil {
 		return nil
 	}
-	return a.mgr.LocalServer.GetScenarioCatalogs()
+	return a.mgr.ScenarioCatalogs(a.mgr.LocalServer, a.lg)
 }
 
 // normalizeSelection fixes up a selection that names a facility, group, or
@@ -232,20 +232,19 @@ func (a *app) selectedSpec() *scenario.Spec {
 }
 
 // newSimRequest returns a request for a sim of the selected scenario, or false
-// if there is none. The request has its own copy of the scenario's spec, so that
-// changes to its launch config don't change what the catalog holds.
+// if there is none. The request has its own copy of the scenario's launch
+// config, so that changes to its settings don't change what the catalog holds.
 func (a *app) newSimRequest() (server.NewSimRequest, bool) {
 	selected := a.selectedSpec()
 	if selected == nil {
 		return server.NewSimRequest{}, false
 	}
-	spec := *selected
 
 	req := server.MakeNewSimRequest()
 	req.Facility = a.sel.facility
 	req.GroupName = a.sel.group
 	req.ScenarioName = a.sel.scenario
-	req.ScenarioSpec = &spec
+	req.LaunchConfig = selected.LaunchConfig
 	req.StartTime = a.simStartTime()
 	return req, true
 }
@@ -266,7 +265,7 @@ func (a *app) startSim() {
 	req.Initials = controllerInitials
 	req.Privileged = true // so that any aircraft can be given commands
 
-	lc := &req.ScenarioSpec.LaunchConfig
+	lc := &req.LaunchConfig
 	lc.DepartureRateScale = 0
 	lc.InboundFlowRateScale = 0
 	lc.VFRDepartureRateScale = 0
@@ -345,7 +344,7 @@ func (a *app) reloadScenarios() {
 	if a.reload != nil || a.mgr.LocalServer == nil {
 		return
 	}
-	a.reload = a.mgr.LocalServer.ReloadScenarios()
+	a.reload = a.mgr.ReloadScenarios()
 	a.status = "reloading..."
 }
 

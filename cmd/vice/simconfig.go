@@ -32,6 +32,11 @@ import (
 type NewSimConfiguration struct {
 	server.NewSimRequest
 
+	// ScenarioSpec is the selected scenario's entry in the catalogs. The
+	// dialog changes its launch configuration in place, so the user's
+	// settings for a scenario are there when they select it again.
+	ScenarioSpec *scenario.Spec
+
 	selectedFacilityCatalogs map[string]*scenario.Catalog
 
 	displayError error
@@ -79,12 +84,12 @@ type NewSimConfiguration struct {
 
 	availableWXIntervals []util.TimeInterval
 
-	// Traffic preview counts from the server, drawn under the traffic source
-	// radio buttons. trafficPreviewKey identifies the settings the counts in
-	// hand answer for and trafficPreviewPending the settings the request in
-	// flight asks about; at most one request is out at a time, so dragging the
-	// start time around coalesces to one round trip after another rather than a
-	// pile of them.
+	// Traffic preview counts, drawn under the traffic source radio buttons.
+	// trafficPreviewKey identifies the settings the counts in hand answer
+	// for and trafficPreviewPending the settings the request in flight asks
+	// about; at most one request is out at a time, so dragging the start time
+	// around coalesces to one request after another rather than a pile of
+	// them.
 	trafficPreviewKey        string
 	trafficPreviewPending    string
 	trafficPreviewDepartures []uint16
@@ -118,7 +123,7 @@ func MakeNewSimConfiguration(mgr *client.ConnectionManager, defaultFacility *str
 
 func (c *NewSimConfiguration) SetFacility(name string) {
 	var ok bool
-	catalogs := c.selectedServer.GetScenarioCatalogs()
+	catalogs := c.mgr.ScenarioCatalogs(c.selectedServer, c.lg)
 	if c.selectedFacilityCatalogs, ok = catalogs[name]; !ok {
 		if name != "" {
 			c.lg.Errorf("%s: TRACON not found!", name)
@@ -664,6 +669,7 @@ func (c *NewSimConfiguration) Start(config *Config) error {
 		}
 	} else {
 		// Create sim configuration for new sim
+		c.NewSimRequest.LaunchConfig = c.ScenarioSpec.LaunchConfig
 		c.NewSimRequest.Initials = config.ControllerInitials
 		c.NewSimRequest.PilotDelays = config.pilotDelays()
 		if err := c.mgr.CreateNewSim(c.NewSimRequest, config.ControllerInitials, c.selectedServer, c.lg); err != nil {

@@ -12,7 +12,6 @@ import (
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
-	"github.com/mmp/vice/videomaps"
 )
 
 type dispatcher struct {
@@ -132,29 +131,6 @@ func (sd *dispatcher) RequestFlightFollowing(token string, _ *struct{}) error {
 		return ErrNoSimForControllerToken
 	}
 	return c.session.apply(c.sim.RequestFlightFollowing)
-}
-
-type AddMETARAirportArgs struct {
-	ControllerToken string
-	Airport         av.ICAOAirportCode
-}
-
-const AddMETARAirportRPC = "Sim.AddMETARAirport"
-
-func (sd *dispatcher) AddMETARAirport(args *AddMETARAirportArgs, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
-
-	c := sd.sm.LookupController(args.ControllerToken)
-	if c == nil {
-		return ErrNoSimForControllerToken
-	}
-	return c.session.apply(func() error {
-		metar, err := c.sim.METARWindow(args.Airport)
-		if err != nil {
-			c.session.lg.Errorf("%s: %v", args.Airport, err)
-		}
-		return c.sim.AddMETAR(args.Airport, metar)
-	})
 }
 
 type TriggerEmergencyArgs struct {
@@ -720,23 +696,6 @@ func (sd *dispatcher) DeleteRestrictionArea(ra *RestrictionAreaArgs, update *Sim
 	return sd.runSimCommand(ra.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.DeleteRestrictionArea(ra.Index)
 	})
-}
-
-type MapLibraryArgs struct {
-	Filename string
-}
-
-const GetMapLibraryRPC = "Sim.GetMapLibrary"
-
-func (sd *dispatcher) GetMapLibrary(vm *MapLibraryArgs, vmf *videomaps.Library) error {
-	defer sd.sm.lg.CatchAndReportCrash()
-
-	if v, err := videomaps.LoadLibrary(vm.Filename); err == nil {
-		*vmf = *v
-		return nil
-	} else {
-		return err
-	}
 }
 
 const GetAircraftDisplayStateRPC = "Sim.GetAircraftDisplayState"

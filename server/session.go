@@ -37,11 +37,10 @@ type simSession struct {
 
 	// GetRunningSims lists every session for each client that connects, so
 	// it can't wait on mu: a sim that is slow to finish a request would hold
-	// up every connection. It reads these instead. The scenario's default
-	// consolidation never changes, and consolidation is a copy of the sim's
-	// current one that apply refreshes, since only requests change it.
-	defaultConsolidation sim.PositionConsolidation
-	consolidation        atomic.Pointer[map[sim.TCW]*sim.TCPConsolidation]
+	// up every connection. It reads this instead: a copy of the sim's
+	// current consolidation that apply refreshes, since only requests change
+	// it.
+	consolidation atomic.Pointer[map[sim.TCW]*sim.TCPConsolidation]
 
 	// mu is the sim's lock. It is held while the sim ticks and while a
 	// request changes or reads it, so that each request happens between two
@@ -51,26 +50,25 @@ type simSession struct {
 	lg *log.Logger
 }
 
-func makeSimSession(name, scenarioGroup, scenario, password string, s *sim.Sim, lg *log.Logger) *simSession {
+func makeSimSession(name, password string, s *sim.Sim, lg *log.Logger) *simSession {
 	if name != "" {
 		lg = lg.With(slog.String("sim_name", name))
 	}
 	ss := &simSession{
-		name:                 name,
-		scenarioGroup:        scenarioGroup,
-		scenario:             scenario,
-		sim:                  s,
-		password:             password,
-		lg:                   lg,
-		connectionsByToken:   make(map[string]*connectionState),
-		defaultConsolidation: s.DefaultConsolidation(),
+		name:               name,
+		scenarioGroup:      s.Selection.GroupName,
+		scenario:           s.Selection.ScenarioName,
+		sim:                s,
+		password:           password,
+		lg:                 lg,
+		connectionsByToken: make(map[string]*connectionState),
 	}
 	ss.saveConsolidation()
 	return ss
 }
 
 func makeLocalSimSession(s *sim.Sim, lg *log.Logger) *simSession {
-	return makeSimSession("", "", "", "", s, lg)
+	return makeSimSession("", "", s, lg)
 }
 
 // connectionState holds state for a single human's connection to a sim at a TCW.

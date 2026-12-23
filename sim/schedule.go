@@ -543,7 +543,7 @@ func (s *Sim) publishedFlights(lc *LaunchConfig) []traffic.Flight {
 		// This asks for the most the sim could ever reach, since the rate
 		// scale can be raised while the sim runs and the schedule is built
 		// only once.
-		flights, err := s.State.historicalFlights(lc, s.StartTime.Time(), MaxPublishedRateScale,
+		flights, err := s.State.historicalFlights(lc, s.Selection.StartTime, MaxPublishedRateScale,
 			func(airport av.ICAOAirportCode, t time.Time) bool {
 				return metarIMC(s.WeatherStations, s.METAR, airport, t)
 			})
@@ -552,15 +552,15 @@ func (s *Sim) publishedFlights(lc *LaunchConfig) []traffic.Flight {
 		}
 		if len(flights) == 0 {
 			s.log("Traffic source: historical, but no flights were found for %s from %s",
-				s.State.Facility, s.StartTime.Time().Format("2006-01-02 15:04Z"))
+				s.State.Facility, s.Selection.StartTime.Format("2006-01-02 15:04Z"))
 			return nil
 		}
 		s.log("Traffic source: historical, %d flights found for %s from %s",
-			len(flights), s.State.Facility, s.StartTime.Time().Format("2006-01-02 15:04Z"))
+			len(flights), s.State.Facility, s.Selection.StartTime.Format("2006-01-02 15:04Z"))
 		return flights
 
 	case TrafficSourceTimetable:
-		catalog, err := traffic.LoadAirportTimetables(lc.TimetableAirport)
+		catalog, err := traffic.LoadAirportTimetables(util.GetResourcesFS(), lc.TimetableAirport)
 		if err != nil {
 			s.log("Timetable traffic: %v", err)
 			return nil
@@ -571,7 +571,7 @@ func (s *Sim) publishedFlights(lc *LaunchConfig) []traffic.Flight {
 			return nil
 		}
 		s.log("Traffic source: timetable %q for %s", timetable.Name, timetable.Airport)
-		return timetableFlights(s.StartTime, timetable, lc)
+		return timetableFlights(NewSimTime(s.Selection.StartTime), timetable, lc)
 
 	default:
 		return nil
@@ -616,12 +616,12 @@ func (s *Sim) schedulePublishedFlights(flights []traffic.Flight, departureSpawnL
 	// Why the arrivals that can't be flown can't be, so that a scenario losing
 	// a stream says which one rather than only how many.
 	dropped := make(map[string]int)
-	earliest := s.StartTime.Add(-PrespawnDuration)
+	earliest := NewSimTime(s.Selection.StartTime).Add(-PrespawnDuration)
 	if s.State.SimTime.After(earliest) {
 		earliest = s.State.SimTime
 	}
 
-	start := s.StartTime.Time()
+	start := s.Selection.StartTime
 	departureScale := math.Clamp(s.State.LaunchConfig.PublishedDepartureRateScale, 0, MaxPublishedRateScale)
 	arrivalScale := math.Clamp(s.State.LaunchConfig.PublishedArrivalRateScale, 0, MaxPublishedRateScale)
 
@@ -1213,7 +1213,7 @@ func (s *Sim) regenerateScenarioOverflights() {
 // automatically: a manual queue legitimately holds overdue heads.
 func (s *Sim) rewritePublishedSpawnTimes() {
 	lc := &s.State.LaunchConfig
-	start := s.StartTime.Time()
+	start := s.Selection.StartTime
 	now := s.State.SimTime
 	departureScale := math.Clamp(lc.PublishedDepartureRateScale, 0, MaxPublishedRateScale)
 	arrivalScale := math.Clamp(lc.PublishedArrivalRateScale, 0, MaxPublishedRateScale)

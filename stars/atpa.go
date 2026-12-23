@@ -74,7 +74,7 @@ func (sp *Scope) updateInTrailDistance(ctx *scope.Context) {
 					return false
 				}
 
-				if trk.ATPAVolume == nil || trk.ATPAVolume.Runway != vol.Runway || trk.ArrivalAirport != icao {
+				if tv := ss.ATPAVolume(&trk); tv == nil || tv.Runway != vol.Runway || trk.ArrivalAirport != icao {
 					return false
 				}
 

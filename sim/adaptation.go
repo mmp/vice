@@ -510,38 +510,35 @@ func (fa *FacilityAdaptation) VideoMapFileForArea(area string) string {
 	return fa.VideoMapFile
 }
 
-// GetControllerVideoMaps returns copies of the video maps the controller at tcw
-// may display, the ones shown by default, and the beacon code blocks it
-// monitors: they go into an RPC reply, which is encoded after the sim is
-// released.
-func (s *Sim) GetControllerVideoMaps(tcw TCW) (videoMaps, defaultMaps []string, beaconCodes []av.Squawk) {
-	fa := &s.State.FacilityAdaptation
-
-	tcp := s.State.PrimaryPositionForTCW(tcw)
+// VideoMapsForTCW returns the video maps the controller at tcw may display,
+// the ones shown by default, and the beacon code blocks it monitors.
+func (ss *CommonState) VideoMapsForTCW(tcw TCW) (videoMaps, defaultMaps []string, beaconCodes []av.Squawk) {
+	fa := &ss.FacilityAdaptation
+	tcp := ss.PrimaryPositionForTCW(tcw)
 
 	if config, ok := fa.Positions[tcp]; ok && len(config.VideoMapNames) > 0 {
-		videoMaps, defaultMaps, beaconCodes = config.VideoMapNames, config.DefaultMaps, config.MonitoredBeaconCodeBlocks
-	} else if ac, ok := fa.Areas[s.areaForTCP(tcp)]; ok && len(ac.VideoMapNames) > 0 {
-		dm := s.State.ScenarioDefaultVideoMaps
+		return config.VideoMapNames, config.DefaultMaps, config.MonitoredBeaconCodeBlocks
+	}
+	if ac, ok := fa.Areas[ss.areaForTCP(tcp)]; ok && len(ac.VideoMapNames) > 0 {
+		dm := ss.ScenarioDefaultVideoMaps
 		if len(dm) == 0 {
 			dm = ac.DefaultMaps
 		}
-		videoMaps, defaultMaps, beaconCodes = ac.VideoMapNames, dm, ac.MonitoredBeaconCodeBlocks
-	} else {
-		defaultMaps, beaconCodes = s.State.ScenarioDefaultVideoMaps, fa.MonitoredBeaconCodeBlocks
+		return ac.VideoMapNames, dm, ac.MonitoredBeaconCodeBlocks
 	}
-	return slices.Clone(videoMaps), slices.Clone(defaultMaps), slices.Clone(beaconCodes)
+	return nil, ss.ScenarioDefaultVideoMaps, fa.MonitoredBeaconCodeBlocks
 }
 
-func (s *Sim) GetControllerVideoMapFile(tcw TCW) string {
-	fa := &s.State.FacilityAdaptation
-	tcp := s.State.PrimaryPositionForTCW(tcw)
+// VideoMapFileForTCW returns the video map library of the controller at tcw.
+func (ss *CommonState) VideoMapFileForTCW(tcw TCW) string {
+	fa := &ss.FacilityAdaptation
+	tcp := ss.PrimaryPositionForTCW(tcw)
 
 	if config, ok := fa.Positions[tcp]; ok && config.VideoMapFile != "" {
 		return config.VideoMapFile
 	}
 
-	return fa.VideoMapFileForArea(s.areaForTCP(tcp))
+	return fa.VideoMapFileForArea(ss.areaForTCP(tcp))
 }
 
 type CoordinationList struct {

@@ -6,6 +6,7 @@ package client
 
 import (
 	"fmt"
+	"io/fs"
 	"net/rpc"
 	"slices"
 	"sort"
@@ -19,6 +20,7 @@ import (
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/speech/stt"
 	"github.com/mmp/vice/util"
+	"github.com/mmp/vice/wx"
 )
 
 type ControlClient struct {
@@ -51,6 +53,10 @@ type ControlClient struct {
 	// Last callsign that replied "AGAIN" - allows controller to repeat command without callsign
 	lastAgainCallsign av.ADSBCallsign
 
+	// resources is the file system that holds the resources of the sim's
+	// server, which this vice has as well.
+	resources fs.StatFS
+
 	lg *log.Logger
 	mu sync.Mutex
 
@@ -59,6 +65,11 @@ type ControlClient struct {
 	updateCall        *pendingCall
 
 	pendingCalls []*pendingCall
+
+	// metarReports holds the reports read for each station that State.METAR
+	// shows. They cover the sim times before metarUntil.
+	metarReports map[av.ICAOAirportCode][]wx.METAR
+	metarUntil   time.Time
 
 	SessionStats SessionStats
 
@@ -195,7 +206,8 @@ func makeStateUpdateRPCCall(call *rpc.Call, update *server.SimStateUpdate, callb
 			if update.SimErrorMessage != "" {
 				err = DecodeErrorMessage(update.SimErrorMessage)
 			} else {
-				update.Apply(&c.State.SimState)
+				c.State.apply(update)
+				c.updateMETAR()
 				for _, e := range update.Events {
 					c.PostEvent(e)
 				}
@@ -225,14 +237,15 @@ func (p *pendingCall) InvokeCallback(c *ControlClient) {
 	}
 }
 
-func NewControlClient(ss server.SimState, controllerToken string, ttsEnabled, reportsEnabled func() bool,
+func NewControlClient(ss SimState, resources fs.StatFS, controllerToken string, ttsEnabled, reportsEnabled func() bool,
 	reporterID, initials string, client *RPCClient, lg *log.Logger) *ControlClient {
 	cc := &ControlClient{
 		controllerToken:   controllerToken,
 		client:            client,
+		resources:         resources,
 		lg:                lg,
 		lastUpdateApplied: time.Now(),
-		State:             SimState{ss},
+		State:             ss,
 		transmissions:     NewTransmissionManager(lg),
 		ttsEnabled:        ttsEnabled,
 		reportsEnabled:    reportsEnabled,
@@ -243,6 +256,8 @@ func NewControlClient(ss server.SimState, controllerToken string, ttsEnabled, re
 	cc.SessionStats.SignOnTime = ss.SimTime.Time()
 	cc.SessionStats.Initials = initials
 	cc.SessionStats.seenCallsigns = make(map[av.ADSBCallsign]any)
+
+	cc.showMETAR(util.SortedMapKeys(ss.Airports))
 
 	return cc
 }

@@ -5,7 +5,6 @@
 package util
 
 import (
-	"crypto/sha256"
 	"errors"
 	"fmt"
 	"hash/fnv"
@@ -195,15 +194,6 @@ func IsAllLetters(s string) bool {
 		}
 	}
 	return true
-}
-
-func Hash(r io.Reader) ([]byte, error) {
-	hash := sha256.New()
-	_, err := io.Copy(hash, r)
-	if err != nil {
-		return nil, err
-	}
-	return hash.Sum(nil), nil
 }
 
 func HashString64(s string) uint64 {

@@ -148,7 +148,7 @@ func run(lg *log.Logger) error {
 // after the sim lock has been released -- the last of which a load-only run
 // never reaches.
 func runSmoketest(config server.LaunchConfig, d time.Duration, lg *log.Logger) error {
-	rpcPort, e := server.LaunchServerAsync(config, lg)
+	sm, rpcPort, e := server.LaunchServerAsync(config, lg)
 	if e.HaveErrors() {
 		e.PrintErrors(lg)
 		return errors.New("errors loading scenarios")
@@ -165,11 +165,12 @@ func runSmoketest(config server.LaunchConfig, d time.Duration, lg *log.Logger) e
 	client := rpc.NewClientWithCodec(util.MakeMessagepackClientCodec(cc))
 	defer client.Close()
 
-	var connect server.ConnectResult
-	if err := client.Call(server.ConnectRPC, server.ViceRPCVersion, &connect); err != nil {
+	var running map[string]*server.RunningSim
+	if err := client.Call(server.ConnectRPC, server.ViceRPCVersion, &running); err != nil {
 		return fmt.Errorf("%s: %w", server.ConnectRPC, err)
 	}
-	if len(connect.ScenarioCatalogs) == 0 {
+	catalogs := sm.Scenarios().Catalogs
+	if len(catalogs) == 0 {
 		return errors.New("server offered no scenarios")
 	}
 
@@ -179,30 +180,31 @@ func runSmoketest(config server.LaunchConfig, d time.Duration, lg *log.Logger) e
 	req := server.MakeNewSimRequest()
 	req.Initials = "XX"
 	req.StartTime = time.Now().UTC()
-	for _, facility := range util.SortedMapKeys(connect.ScenarioCatalogs) {
+	for _, facility := range util.SortedMapKeys(catalogs) {
 		if wxAvail := wx.FacilityTimeIntervals(facility); len(wxAvail) > 0 {
 			req.Facility, req.StartTime = facility, wxAvail[0].Start()
 			break
 		}
 	}
 	if req.Facility == "" {
-		req.Facility = util.SortedMapKeys(connect.ScenarioCatalogs)[0]
+		req.Facility = util.SortedMapKeys(catalogs)[0]
 	}
 
 	var catalog *scenario.Catalog
-	req.GroupName, catalog = util.FirstSortedMapEntry(connect.ScenarioCatalogs[req.Facility])
+	req.GroupName, catalog = util.FirstSortedMapEntry(catalogs[req.Facility])
 	req.ScenarioName = catalog.DefaultScenario
-	req.ScenarioSpec = catalog.Scenarios[req.ScenarioName]
-	if req.ScenarioSpec == nil {
+	spec := catalog.Scenarios[req.ScenarioName]
+	if spec == nil {
 		return fmt.Errorf("%s: no spec for default scenario", req.ScenarioName)
 	}
+	req.LaunchConfig = spec.LaunchConfig
 
 	// The server rejects a traffic source it doesn't offer for this scenario.
-	if src := &req.ScenarioSpec.LaunchConfig.TrafficSource; !slices.Contains(req.ScenarioSpec.TrafficSources, *src) {
-		if len(req.ScenarioSpec.TrafficSources) == 0 {
+	if src := &req.LaunchConfig.TrafficSource; !slices.Contains(spec.TrafficSources, *src) {
+		if len(spec.TrafficSources) == 0 {
 			return fmt.Errorf("%s: scenario offers no traffic sources", req.ScenarioName)
 		}
-		*src = req.ScenarioSpec.TrafficSources[0]
+		*src = spec.TrafficSources[0]
 	}
 
 	var result server.NewSimResult

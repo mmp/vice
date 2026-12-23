@@ -24,8 +24,7 @@ import (
 )
 
 // DynamicState is the subset of CommonState that is sent to the user once a second as the Sim
-// executes. In this way, we limit network traffic to what is actually changing and only send the
-// static information in CommonState once, when the Sim starts.
+// executes. The rest of CommonState is fixed once the Sim starts.
 type DynamicState struct {
 	GenerationIndex int
 
@@ -33,7 +32,6 @@ type DynamicState struct {
 
 	SimTime Time // this is our fake time--accounting for pauses & simRate..
 
-	METAR      map[av.ICAOAirportCode]wx.METAR
 	ATISLetter map[av.ICAOAirportCode]string // airport ICAO -> single letter "A"-"Z"
 	ATIS       [10]string
 	GIText     [10]string
@@ -59,13 +57,27 @@ type DynamicState struct {
 // CommonState represents the sim state that is both used server side and client-side.
 type CommonState struct {
 	DynamicState
+	StaticState
 
+	// SimDescription is how the sim is named to its users.
+	SimDescription string
+	VFRRunways     map[av.ICAOAirportCode]av.Runway // fixed for the sim; see Sim.vfrRunway
+}
+
+// StaticState is the part of CommonState that a sim's configuration fixes.
+// The configuration comes from the scenario and facility files, which a
+// server and its clients both have, so each of them builds its own
+// StaticState with MakeStaticState and it is never sent.
+//
+// Nothing may change a StaticState's contents. Its airports, inbound flows,
+// and control positions are the ones in the scenario tables, which every sim
+// of a server shares and which a client shares with its local server.
+type StaticState struct {
 	Airports          map[av.ICAOAirportCode]*av.Airport
 	Controllers       map[ControlPosition]*av.Controller
 	DepartureAirports map[av.ICAOAirportCode]any
 	ArrivalAirports   map[av.ICAOAirportCode]any
 	Fixes             map[string]math.Point2LL
-	VFRRunways        map[av.ICAOAirportCode]av.Runway // fixed for the sim; see Sim.vfrRunway
 
 	ConfigurationId string // Short identifier for the configuration (from scenario's "configuration" field)
 
@@ -108,9 +120,8 @@ type CommonState struct {
 	MagneticVariation float32
 	NmPerLongitude    float32
 
-	ScenarioName   string
-	SimDescription string
-	ScenarioBrief  string
+	ScenarioName  string
+	ScenarioBrief string
 
 	TFRs []av.TFR
 
@@ -204,25 +215,23 @@ func makeDerivedState(s *Sim) DerivedState {
 		}
 
 		rt := Track{
-			RadarTrack:                ac.GetRadarTrack(s.State.SimTime),
-			FlightPlan:                ac.FlightPlan,
-			DepartureAirport:          ac.DepartureAirport,
-			DepartureAirportElevation: ac.DepartureAirportElevation(),
-			DepartureAirportLocation:  ac.DepartureAirportLocation(),
-			ArrivalAirport:            ac.ArrivalAirport,
-			ArrivalAirportElevation:   ac.ArrivalAirportElevation(),
-			ArrivalAirportLocation:    ac.ArrivalAirportLocation(),
-			OnApproach:                ac.OnApproach(false), /* don't check altitude */
-			RouteFixes:                ac.GetRouteFixes(),
-			AssignedHeading:           ac.assignedHeading(),
-			MVAsApply:                 ac.MVAsApply(),
-			HoldForRelease:            ac.HoldForRelease,
-			MissingFlightPlan:         ac.MissingFlightPlan,
-			ATPAVolume:                ac.ATPAVolume(),
-			IsTentative:               s.State.SimTime.Sub(ac.FirstSeen) < 5*time.Second,
-			DepartedHere:              ac.DepartedHere(),
+			RadarTrack:        ac.GetRadarTrack(s.State.SimTime),
+			FlightPlan:        ac.FlightPlan,
+			DepartureAirport:  ac.DepartureAirport,
+			ArrivalAirport:    ac.ArrivalAirport,
+			OnApproach:        ac.OnApproach(false), /* don't check altitude */
+			RouteFixes:        ac.GetRouteFixes(),
+			AssignedHeading:   ac.assignedHeading(),
+			MVAsApply:         ac.MVAsApply(),
+			HoldForRelease:    ac.HoldForRelease,
+			MissingFlightPlan: ac.MissingFlightPlan,
+			IsTentative:       s.State.SimTime.Sub(ac.FirstSeen) < 5*time.Second,
+			DepartedHere:      ac.DepartedHere(),
 			VirtuallyControlled: ac.FlightPlan != nil &&
 				s.isVirtualController(ac.FlightPlan.TrackingController),
+		}
+		if vol := ac.ATPAVolume(); vol != nil {
+			rt.ATPAVolumeId = vol.Id
 		}
 
 		for _, wp := range ac.Nav.Waypoints {
@@ -266,8 +275,10 @@ func makeDerivedState(s *Sim) DerivedState {
 	return ds
 }
 
+// newCommonState builds the state of a new sim. reporting gives, in sorted
+// order, the airports that have weather reports. Each starts with an ATIS.
 func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.Model,
-	metar map[av.ICAOAirportCode]wx.METAR, r *rand.Rand, lg *log.Logger) *CommonState {
+	reporting []av.ICAOAirportCode, r *rand.Rand, lg *log.Logger) *CommonState {
 	// Roll back the start time to account for prespawn
 	startTime = startTime.Add(-initialSimSeconds * time.Second)
 
@@ -275,7 +286,6 @@ func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.M
 		DynamicState: DynamicState{
 			CurrentConsolidation: make(map[TCW]*TCPConsolidation),
 
-			METAR:      make(map[av.ICAOAirportCode]wx.METAR),
 			ATISLetter: make(map[av.ICAOAirportCode]string),
 
 			LaunchConfig: config.LaunchConfig,
@@ -289,65 +299,14 @@ func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.M
 
 			AutoHandoffTCPInhibits: make(map[ControlPosition]AutoHandoffInhibit),
 		},
+		StaticState: MakeStaticState(config),
 
-		ScenarioBrief: config.Brief,
-
-		Airports:    config.Airports,
-		Controllers: maps.Clone(config.ControlPositions),
-		Fixes:       config.Fixes,
-		VFRRunways:  make(map[av.ICAOAirportCode]av.Runway),
-
-		ConfigurationId: config.ConfigurationId,
-		ListedPositions: maps.Clone(config.ControllerConfiguration.ListedPositions),
-		ATISAirports:    slices.Clone(config.ControllerConfiguration.ATISAirports),
-
-		DepartureRunways:   config.DepartureRunways,
-		ArrivalRunways:     config.ArrivalRunways,
-		InboundFlows:       config.InboundFlows,
-		HistoricalScenario: config.HistoricalScenario,
-		Emergencies:        config.Emergencies,
-
-		Center:                    config.Center,
-		Range:                     config.Range,
-		ScenarioCenter:            config.ScenarioCenter,
-		ScenarioRange:             config.ScenarioRange,
-		ScenarioAltitudeLimits:    config.ScenarioAltitudeLimits,
-		ScenarioAltitudeRange:     config.ScenarioAltitudeRange,
-		ScenarioDefaultVideoMaps:  config.DefaultMaps,
-		ScenarioDefaultVideoGroup: config.DefaultMapGroup,
-
-		FacilityAdaptation: deep.MustCopy(config.FacilityAdaptation),
-		ERAMCoordination:   config.ERAMCoordination,
-
-		Facility:          config.Facility,
-		MagneticVariation: config.MagneticVariation,
-		NmPerLongitude:    config.NmPerLongitude,
-		ScenarioName:      config.ScenarioName,
-		SimDescription:    config.Description,
-
-		TFRs: config.TFRs,
-
-		HandoffIDs: config.HandoffIDs,
+		SimDescription: config.Description,
+		VFRRunways:     make(map[av.ICAOAirportCode]av.Runway),
 	}
 
-	// Show each airport's METAR and assign initial ATIS letters
-	for ap, m := range util.SortedMap(metar) {
-		ss.METAR[ap] = m
+	for _, ap := range reporting {
 		ss.ATISLetter[ap] = string(rune('A' + r.Intn(26)))
-	}
-
-	if len(config.ControllerAirspace) > 0 {
-		ss.Airspace = make(map[ControlPosition]map[string][]av.ControllerAirspaceVolume)
-		for ctrl, vnames := range config.ControllerAirspace {
-			if _, ok := ss.Airspace[ctrl]; !ok {
-				ss.Airspace[ctrl] = make(map[string][]av.ControllerAirspaceVolume)
-			}
-			for _, vname := range vnames {
-				// Remap from strings provided in the scenario to the
-				// actual volumes defined in the scenario group.
-				ss.Airspace[ctrl][vname] = config.Airspace.Volumes[vname]
-			}
-		}
 	}
 
 	// Build unified restriction areas map from facility adaptation
@@ -386,14 +345,8 @@ func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.M
 		}
 	}
 
-	ss.DepartureAirports = make(map[av.ICAOAirportCode]any)
-	for name := range ss.LaunchConfig.DepartureRates {
-		ss.DepartureAirports[name] = nil
-	}
 	for name, ap := range ss.Airports {
 		if ap.VFRRateSum() > 0 {
-			ss.DepartureAirports[name] = nil
-
 			ap := db.DB.Airports[name]
 			wind := model.Lookup(ap.Location, float32(ap.Elevation), startTime).WindDirection()
 			if rwy, ok := ss.selectVFRRunway(ap, wind); ok {
@@ -404,8 +357,81 @@ func newCommonState(config NewSimConfiguration, startTime time.Time, model *wx.M
 		}
 	}
 
+	return ss
+}
+
+// MakeStaticState builds the part of a sim's state that its configuration
+// fixes. The same configuration gives the same StaticState on a server and on
+// its clients.
+func MakeStaticState(config NewSimConfiguration) StaticState {
+	ss := StaticState{
+		ScenarioBrief: config.Brief,
+
+		Airports:    config.Airports,
+		Controllers: maps.Clone(config.ControlPositions),
+		Fixes:       config.Fixes,
+
+		ConfigurationId: config.ConfigurationId,
+		ListedPositions: maps.Clone(config.ControllerConfiguration.ListedPositions),
+		ATISAirports:    slices.Clone(config.ControllerConfiguration.ATISAirports),
+
+		DepartureRunways:   config.DepartureRunways,
+		ArrivalRunways:     config.ArrivalRunways,
+		InboundFlows:       config.InboundFlows,
+		HistoricalScenario: config.HistoricalScenario,
+		Emergencies:        config.Emergencies,
+
+		Center:                    config.Center,
+		Range:                     config.Range,
+		ScenarioCenter:            config.ScenarioCenter,
+		ScenarioRange:             config.ScenarioRange,
+		ScenarioAltitudeLimits:    config.ScenarioAltitudeLimits,
+		ScenarioAltitudeRange:     config.ScenarioAltitudeRange,
+		ScenarioDefaultVideoMaps:  config.DefaultMaps,
+		ScenarioDefaultVideoGroup: config.DefaultMapGroup,
+
+		FacilityAdaptation: deep.MustCopy(config.FacilityAdaptation),
+		ERAMCoordination:   config.ERAMCoordination,
+
+		Facility:          config.Facility,
+		MagneticVariation: config.MagneticVariation,
+		NmPerLongitude:    config.NmPerLongitude,
+		ScenarioName:      config.ScenarioName,
+
+		TFRs: config.TFRs,
+
+		HandoffIDs: config.HandoffIDs,
+	}
+
+	if len(config.ControllerAirspace) > 0 {
+		ss.Airspace = make(map[ControlPosition]map[string][]av.ControllerAirspaceVolume)
+		for ctrl, vnames := range config.ControllerAirspace {
+			if _, ok := ss.Airspace[ctrl]; !ok {
+				ss.Airspace[ctrl] = make(map[string][]av.ControllerAirspaceVolume)
+			}
+			for _, vname := range vnames {
+				// Remap from strings provided in the scenario to the
+				// actual volumes defined in the scenario group.
+				ss.Airspace[ctrl][vname] = config.Airspace.Volumes[vname]
+			}
+		}
+	}
+
+	ss.ArrivalHoldFixes = findArrivalHoldFixes(config.InboundFlows, config.ControlPositions,
+		config.ControllerConfiguration.DefaultConsolidation)
+
+	ss.DepartureAirports = make(map[av.ICAOAirportCode]any)
+	for name := range config.LaunchConfig.DepartureRates {
+		ss.DepartureAirports[name] = nil
+	}
+	for name, ap := range ss.Airports {
+		if ap.VFRRateSum() > 0 {
+			ss.DepartureAirports[name] = nil
+		}
+	}
+
 	ss.ArrivalAirports = make(map[av.ICAOAirportCode]any)
-	for _, airportRates := range ss.LaunchConfig.InboundFlowRates {
+	for _, airportRates := range config.LaunchConfig.InboundFlowRates {
 		for name := range airportRates {
 			if name != "overflights" {
 				ss.ArrivalAirports[av.ICAOAirportCode(name)] = nil
@@ -561,24 +587,28 @@ type Track struct {
 
 	FlightPlan *FlightPlan
 
-	// Sort of hacky to carry these along here but it's convenient...
-	DepartureAirport          av.ICAOAirportCode
-	DepartureAirportElevation float32
-	DepartureAirportLocation  math.Point2LL
-	ArrivalAirport            av.ICAOAirportCode
-	ArrivalAirportElevation   float32
-	ArrivalAirportLocation    math.Point2LL
-	OnApproach                bool
-	RouteFixes                []string // Ordered route waypoint fix names (no truncation)
-	AssignedHeading           int      // Controller-assigned heading from nav (0 if none)
-	ATPAVolume                *av.ATPAVolume
-	MVAsApply                 bool
-	HoldForRelease            bool
-	MissingFlightPlan         bool
-	Route                     []math.Point2LL
-	IsTentative               bool // first 5 seconds after first contact
-	DepartedHere              bool // took off in the sim rather than entering it in flight
-	VirtuallyControlled       bool // tracked by a virtual controller rather than a human one
+	DepartureAirport    av.ICAOAirportCode
+	ArrivalAirport      av.ICAOAirportCode
+	OnApproach          bool
+	RouteFixes          []string // Ordered route waypoint fix names (no truncation)
+	AssignedHeading     int      // Controller-assigned heading from nav (0 if none)
+	ATPAVolumeId        string   // Id of the ATPA volume of the aircraft's approach, if it has one; see CommonState.ATPAVolume
+	MVAsApply           bool
+	HoldForRelease      bool
+	MissingFlightPlan   bool
+	Route               []math.Point2LL
+	IsTentative         bool // first 5 seconds after first contact
+	DepartedHere        bool // took off in the sim rather than entering it in flight
+	VirtuallyControlled bool // tracked by a virtual controller rather than a human one
+}
+
+// ATPAVolume returns the ATPA volume of the approach that the track's
+// aircraft flies, or nil if it has none.
+func (ss *CommonState) ATPAVolume(trk *Track) *av.ATPAVolume {
+	if ap, ok := ss.Airports[trk.ArrivalAirport]; ok && trk.ATPAVolumeId != "" {
+		return ap.ATPAVolumes[trk.ATPAVolumeId]
+	}
+	return nil
 }
 
 // OnFrequencyAircraft is an aircraft whose pilot is on a controller's
@@ -610,9 +640,8 @@ type OnFrequencyAircraft struct {
 	AssignedSpeed            av.Airspeed              // Controller-assigned speed from nav (zero if none)
 	SID                      string
 	STAR                     string
-	CWTCategory              string // True CWT from aircraft performance DB, not from NAS flight plan
-	RequestedFlightFollowing bool   // VFR aircraft that has requested flight following
-	WaitingForGoAhead        bool   // VFR aircraft that made an abbreviated request and waits for "go ahead"
+	RequestedFlightFollowing bool // VFR aircraft that has requested flight following
+	WaitingForGoAhead        bool // VFR aircraft that made an abbreviated request and waits for "go ahead"
 
 	// What the pilot asked for or reported.
 	ApproachRequest         string            // Id of the approach the pilot asks for, once they have decided on one; in the form of ApproachId
@@ -772,9 +801,6 @@ func (s *Sim) makeOnFrequencyAircraft(ac *Aircraft) *OnFrequencyAircraft {
 	}
 	if sr := ac.Nav.Speed.Assigned; sr != nil {
 		oa.AssignedSpeed = sr.Speed()
-	}
-	if perf, ok := db.DB.AircraftPerformance[ac.AircraftType]; ok {
-		oa.CWTCategory = perf.Category.CWT
 	}
 	return oa
 }

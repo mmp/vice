@@ -39,6 +39,7 @@ var (
 	ErrNoRecentCommand                 = errors.New("No recent command to roll back")
 	ErrNoVFRAircraftForFlightFollowing = errors.New("No VFR aircraft available for flight following")
 	ErrRunwayNot25nm                   = errors.New("ATPA runway not adapted for 2.5nm separation")
+	ErrScenarioFilesChanged            = errors.New("The scenario files changed after the sim was saved")
 	ErrTCPAlreadyConsolidated          = errors.New("TCP already consolidated - deconsolidate first")
 	ErrTCPNotConsolidated              = errors.New("TCP is not consolidated")
 	ErrTCWIsConsolidated               = errors.New("receiving TCW is a consolidated position")

@@ -8,6 +8,7 @@ import (
 	"cmp"
 	"errors"
 	"fmt"
+	"io/fs"
 	"slices"
 	"strings"
 	"time"
@@ -171,8 +172,9 @@ func trafficCountsSpan(start time.Time) (first, last time.Time) {
 // caller can see where the traffic goes as well as when it comes.
 //
 // historical is the facility's flights on and around the day previewed, however much of them the
-// caller has on hand; the window and the scenario's airports are selected from it here.
-func TrafficCounts(lc *LaunchConfig, start time.Time,
+// caller has on hand; the window and the scenario's airports are selected from it here. A
+// timetable is read from resources.
+func TrafficCounts(resources fs.FS, lc *LaunchConfig, start time.Time,
 	historical []traffic.Flight) (departures, arrivals []uint16, operations map[av.ICAOAirportCode]int, err error) {
 	first, last := trafficCountsSpan(start)
 	start = first.Add(TrafficCountsPad)
@@ -182,7 +184,7 @@ func TrafficCounts(lc *LaunchConfig, start time.Time,
 	var flights []traffic.Flight
 	switch lc.TrafficSource {
 	case TrafficSourceTimetable:
-		catalog, err := traffic.LoadAirportTimetables(lc.TimetableAirport)
+		catalog, err := traffic.LoadAirportTimetables(resources, lc.TimetableAirport)
 		if err != nil {
 			return nil, nil, nil, err
 		}

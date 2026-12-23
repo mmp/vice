@@ -106,8 +106,8 @@ func (t *vfrTab) record(a *app) {
 		return
 	}
 	t.clear()
-	req.ScenarioSpec.LaunchConfig.VFRDepartureRateScale = t.rateScale
-	for icao, rate := range util.SortedMap(req.ScenarioSpec.LaunchConfig.VFRAirportRates) {
+	req.LaunchConfig.VFRDepartureRateScale = t.rateScale
+	for icao, rate := range util.SortedMap(req.LaunchConfig.VFRAirportRates) {
 		if rate > 0 {
 			t.airports = append(t.airports, vfrAirportTraffic{airport: icao, rate: rate * t.rateScale})
 		}

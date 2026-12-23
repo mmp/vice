@@ -536,12 +536,6 @@ func (s *Sim) GetCurrentConsolidation() map[TCW]*TCPConsolidation {
 	return deep.MustCopy(s.State.CurrentConsolidation)
 }
 
-// DefaultConsolidation returns a copy of the scenario's default position
-// consolidation.
-func (s *Sim) DefaultConsolidation() PositionConsolidation {
-	return deep.MustCopy(s.ScenarioDefaultConsolidation)
-}
-
 // ScenarioRootPosition returns the root position from the scenario's default consolidation.
 func (s *Sim) ScenarioRootPosition() TCP {
 	if root, err := s.ScenarioDefaultConsolidation.RootPosition(); err != nil {
@@ -568,12 +562,17 @@ func (s *Sim) humanControlled(ac *Aircraft) bool {
 // Human-allocatable positions (from ControllerConfig) do NOT auto-accept,
 // regardless of whether a human is currently signed in.
 func (s *Sim) isVirtualController(pos ControlPosition) bool {
-	// A controller is virtual if it's a valid control position but NOT
-	// a human-allocatable position (i.e., not in the consolidation hierarchy).
-	if _, ok := s.ControlPositions[TCP(pos)]; !ok {
+	return isVirtualPosition(s.ControlPositions, s.ScenarioDefaultConsolidation, pos)
+}
+
+// isVirtualPosition reports whether pos is one of the control positions but
+// not one that a human can sign on to: it is not in the consolidation
+// hierarchy.
+func isVirtualPosition(positions map[TCP]*av.Controller, consolidation PositionConsolidation, pos ControlPosition) bool {
+	if _, ok := positions[TCP(pos)]; !ok {
 		return false
 	}
-	return !s.ScenarioDefaultConsolidation.IsHumanPosition(pos)
+	return !consolidation.IsHumanPosition(pos)
 }
 
 // activeFlightPlans returns the flight plans of active flights: those of
@@ -600,8 +599,8 @@ func (s *Sim) isTRACONController(pos ControlPosition) bool {
 
 // areaForTCP returns the TRACON area a control position belongs to, or "" if
 // it has none.
-func (s *Sim) areaForTCP(tcp TCP) string {
-	if ctrl, ok := s.ControlPositions[tcp]; ok {
+func (ss *CommonState) areaForTCP(tcp TCP) string {
+	if ctrl, ok := ss.Controllers[tcp]; ok {
 		return ctrl.Area
 	}
 	return ""

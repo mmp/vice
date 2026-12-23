@@ -38,25 +38,6 @@ func (s *Sim) snapshot(tcw TCW) StateUpdate {
 	return deep.MustCopy(update)
 }
 
-// GetUserState returns a deep copy of the simulation state for a client.
-// Server-only fields (like Airport.Departures) are pruned to reduce bandwidth.
-func (s *Sim) GetUserState() *UserState {
-	state := UserState{
-		CommonState:  *s.State,
-		DerivedState: makeDerivedState(s),
-	}
-
-	// Make a deep copy so that any state changes after the lock is released aren't included.
-	state = deep.MustCopy(state)
-
-	// Prune server-only fields not needed by clients.
-	for _, ap := range state.Airports {
-		ap.Departures = nil
-	}
-
-	return &state
-}
-
 ///////////////////////////////////////////////////////////////////////////
 // Simulation
 
@@ -441,6 +422,6 @@ func (s *Sim) updateState() {
 
 		s.processInterfacilityVFR(s.State.SimTime)
 
-		s.updateShownMETAR()
+		s.updateATIS()
 	}
 }

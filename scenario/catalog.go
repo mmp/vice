@@ -5,7 +5,7 @@
 package scenario
 
 import (
-	"fmt"
+	"io/fs"
 	"maps"
 	"slices"
 
@@ -20,68 +20,57 @@ import (
 	"github.com/mmp/vice/wx"
 )
 
-// BriefRegistry holds the per-facility brief metadata gathered at
-// scenario load time and consulted at sim-creation time.
+// BriefRegistry holds the facilities whose briefs passed validation at
+// scenario load time. It is consulted at sim-creation time.
 type BriefRegistry struct {
-	facilities     map[string]struct{}          // which facilities have briefs
-	videoMapHashes map[string]map[string][]byte // facility -> video map filenames -> hashes
+	resources  fs.StatFS
+	facilities map[string]struct{}
 }
 
-func newBriefRegistry() *BriefRegistry {
-	return &BriefRegistry{
-		facilities:     make(map[string]struct{}),
-		videoMapHashes: make(map[string]map[string][]byte),
-	}
+func newBriefRegistry(resources fs.StatFS) *BriefRegistry {
+	return &BriefRegistry{resources: resources, facilities: make(map[string]struct{})}
 }
 
-func (r *BriefRegistry) register(facility string, hashes map[string][]byte) {
+func (r *BriefRegistry) register(facility string) {
 	r.facilities[facility] = struct{}{}
-	if len(hashes) > 0 {
-		r.videoMapHashes[facility] = hashes
-	}
 }
 
-// VideoMapHashes gives the hashes of the video maps the facility's brief
-// refers to, so that clients can check they have the same ones.
-func (r *BriefRegistry) VideoMapHashes(facility string) map[string][]byte {
-	return r.videoMapHashes[facility]
-}
-
-// LoadBrief returns the markdown source of the given facility's
-// briefs/<ARTCC>/<facility>.md resource, or ("", nil) if no brief was
-// registered for it at startup. Reads only init-immutable maps, so needs no
-// locking.
+// LoadBrief returns the markdown source of the given facility's brief, or
+// ("", nil) if no brief was registered for it at startup. Reads only
+// init-immutable maps, so needs no locking.
 func (r *BriefRegistry) LoadBrief(facility string) (string, error) {
 	if _, ok := r.facilities[facility]; !ok {
 		return "", nil
 	}
-	path := scenarioBriefPath(facility)
-	if !util.ResourceExists(path) {
-		return "", fmt.Errorf("brief resource %q not found", path)
+	return ReadBrief(r.resources, facility)
+}
+
+// ReadBrief returns the current contents of the facility's
+// briefs/<ARTCC>/<facility>.md file in the resources. It does not parse or
+// validate them.
+func ReadBrief(resources fs.FS, facility string) (string, error) {
+	b, err := fs.ReadFile(resources, scenarioBriefPath(facility))
+	if err != nil {
+		return "", err
 	}
-	return string(util.LoadResourceBytes(path)), nil
+	return string(b), nil
 }
 
 // Tables is the result of loading and validating the scenario and
 // facility configuration files.
 type Tables struct {
+	// Resources is the file system that the tables were loaded from.
+	Resources fs.StatFS
+	// Hash is a hash of the scenario and facility configuration files in
+	// Resources. A sim that is saved under one hash isn't restored under
+	// another.
+	Hash string
+
 	Groups      map[string]map[string]*Group
 	Catalogs    map[string]map[string]*Catalog
 	MapSpecs    map[string]*videomaps.LibrarySpec
 	Briefs      *BriefRegistry
 	Emergencies []sim.Emergency
-}
-
-func makeTables(groups map[string]map[string]*Group, catalogs map[string]map[string]*Catalog,
-	mapSpecs map[string]*videomaps.LibrarySpec, briefs *BriefRegistry) *Tables {
-	return &Tables{
-		Groups:   groups,
-		Catalogs: catalogs,
-		MapSpecs: mapSpecs,
-		Briefs:   briefs,
-		// Load already validated emergencies.json; re-parse to hand the list to sim sessions.
-		Emergencies: loadEmergencies(nil),
-	}
 }
 
 // Client-side info about the available scenarios.
@@ -282,8 +271,7 @@ func attachTimetables(catalogs map[string]map[string]*Catalog, scenarioGroups ma
 // actually covers. The stretches are the same everywhere--the source goes down
 // for all of it at once--so what decides whether a scenario can be flown from
 // it is whether the cells its airports are in hold anything.
-func attachHistoricalFlightIntervals(catalogs map[string]map[string]*Catalog, lg *log.Logger) {
-	resources := util.GetResourcesFS()
+func attachHistoricalFlightIntervals(resources fs.StatFS, catalogs map[string]map[string]*Catalog, lg *log.Logger) {
 	intervals, err := traffic.FlightDataIntervals(resources)
 	if err != nil {
 		lg.Errorf("historical flight data: %v", err)
@@ -296,7 +284,7 @@ func attachHistoricalFlightIntervals(catalogs map[string]map[string]*Catalog, lg
 	for _, facilityCatalogs := range catalogs {
 		for _, catalog := range facilityCatalogs {
 			for _, scenario := range catalog.Scenarios {
-				if !haveFlightDataCells(scenario) {
+				if !haveFlightDataCells(resources, scenario) {
 					continue
 				}
 				scenario.HistoricalFlightIntervals = intervals
@@ -308,10 +296,11 @@ func attachHistoricalFlightIntervals(catalogs map[string]map[string]*Catalog, lg
 
 // haveFlightDataCells reports whether any of the cells covering a scenario's
 // airports has flight data at all.
-func haveFlightDataCells(scenario *Spec) bool {
+func haveFlightDataCells(resources fs.StatFS, scenario *Spec) bool {
 	departures, arrivals := scenario.LaunchConfig.IFRAirports()
 	return slices.ContainsFunc(traffic.FlightDataCells(departures, arrivals), func(cell string) bool {
-		return util.ResourceExists(traffic.FlightDataPath(cell))
+		_, err := resources.Stat(traffic.FlightDataPath(cell))
+		return err == nil
 	})
 }
 

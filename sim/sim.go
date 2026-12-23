@@ -22,6 +22,7 @@ import (
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
 
+	"github.com/brunoga/deep"
 	"github.com/goforj/godump"
 )
 
@@ -31,6 +32,13 @@ import (
 // log records it at the sim time it took effect.
 type Sim struct {
 	State *CommonState
+
+	// Selection is what the sim was created from. It is all that a saved
+	// sim keeps of its configuration; see RestoreConfiguration.
+	Selection ScenarioSelection
+	// ScenarioHash is the NewSimConfiguration.ScenarioHash of the
+	// configuration that the sim was created with.
+	ScenarioHash string
 
 	Aircraft map[av.ADSBCallsign]*Aircraft
 
@@ -57,9 +65,8 @@ type Sim struct {
 	// traces, if set, records every aircraft's flight; see SetTraces.
 	traces *navtrace.Session
 
-	// METAR holds the reports the sim has loaded: those of its weather
-	// stations, over the span of its historical traffic, and those of any
-	// other station an ERAM controller asked to see.
+	// METAR holds the reports of the sim's weather stations over the span of
+	// its historical traffic.
 	METAR map[av.ICAOAirportCode][]wx.METAR
 	// WeatherStations are the stations whose weather the sim uses, sorted.
 	WeatherStations []av.ICAOAirportCode
@@ -140,9 +147,6 @@ type Sim struct {
 	// text for clients nor changes to the phrasing change what the aircraft
 	// do.
 	textRand *rand.Rand
-
-	// User-selected scenario start time before Vice rewinds the clock for prespawn.
-	StartTime Time
 
 	// Schedule holds the pregenerated IFR traffic the sim flies, for every
 	// traffic source.
@@ -244,10 +248,27 @@ type lastSTTCommand struct {
 	Transmissions int
 }
 
+// ScenarioSelection names a scenario and gives what a sim of it is created
+// with. With the scenario and facility files, it determines the sim's
+// configuration: whoever has the same files builds the same configuration
+// from it. StartTime is the time the user chose, before the clock is rewound
+// for prespawn.
+type ScenarioSelection struct {
+	Facility     string
+	GroupName    string
+	ScenarioName string
+	LaunchConfig LaunchConfig
+	StartTime    time.Time
+}
+
 // NewSimConfiguration collects all of the information required to create a new Sim
 type NewSimConfiguration struct {
 	Facility     string
+	GroupName    string
 	ScenarioName string
+	// ScenarioHash is a hash of the scenario and facility configuration
+	// files that the configuration was built from.
+	ScenarioHash string
 	Description  string
 	Brief        string
 
@@ -314,16 +335,22 @@ func ClampPilotErrorInterval(minutes float32) float32 {
 
 func NewSim(config NewSimConfiguration, lg *log.Logger) *Sim {
 	s := &Sim{
+		// The sim changes its launch config as it runs, so the one it was
+		// created with is kept apart.
+		Selection: ScenarioSelection{
+			Facility:     config.Facility,
+			GroupName:    config.GroupName,
+			ScenarioName: config.ScenarioName,
+			LaunchConfig: deep.MustCopy(config.LaunchConfig),
+			StartTime:    config.StartTime.UTC(),
+		},
+		ScenarioHash: config.ScenarioHash,
+
 		Aircraft: make(map[av.ADSBCallsign]*Aircraft),
 
 		DepartureState: make(map[av.ICAOAirportCode]map[av.RunwayID]*RunwayLaunchState),
 		LastExitLaunch: make(map[av.ICAOAirportCode]map[av.ExitID]Time),
 		PatternState:   make(map[av.ICAOAirportCode]*PatternState),
-
-		ControlPositions:     config.ControlPositions,
-		InboundAssignments:   config.ControllerConfiguration.InboundAssignments,
-		DepartureAssignments: config.ControllerConfiguration.DepartureAssignments,
-		GoAroundAssignments:  config.ControllerConfiguration.GoAroundAssignments,
 
 		STARSComputer: makeSTARSComputer(config.Facility),
 
@@ -331,11 +358,8 @@ func NewSim(config NewSimConfiguration, lg *log.Logger) *Sim {
 
 		LocalCodePool: av.MakeLocalSquawkCodePool(config.FacilityAdaptation.SSRCodes),
 
-		VFRReportingPoints: config.VFRReportingPoints,
-
 		wxModel: wx.MakeModel(config.WXProvider, config.Facility, string(config.FacilityAdaptation.WeatherStation),
 			config.StartTime.UTC(), lg),
-		METAR: make(map[av.ICAOAirportCode][]wx.METAR),
 
 		ATISChangedTime: make(map[av.ICAOAirportCode]Time),
 
@@ -359,12 +383,8 @@ func NewSim(config NewSimConfiguration, lg *log.Logger) *Sim {
 
 		PrivilegedTCWs: make(map[TCW]bool),
 
-		VirtualControllers: config.VirtualControllers,
-
 		Rand:     rand.Make(),
 		textRand: rand.Make(),
-
-		StartTime: NewSimTime(config.StartTime.UTC()),
 
 		SquawkWarnedACIDs: make(map[ACID]any),
 
@@ -385,29 +405,76 @@ func NewSim(config NewSimConfiguration, lg *log.Logger) *Sim {
 
 	s.VoiceAssigner = NewVoiceAssigner(s.textRand)
 
-	stations, reports, err := loadWeatherStations(config.Airports, config.Center,
-		config.FacilityAdaptation.CullDistance(config.Facility), config.StartTime)
-	if err != nil {
-		lg.Errorf("%v", err)
-	}
-	s.WeatherStations, s.METAR = stations, reports
-	// The sim shows its airports' reports.
-	shown := make(map[av.ICAOAirportCode]wx.METAR)
-	for ap := range config.Airports {
+	s.setConfiguration(config, lg)
+
+	// The airports that have weather reports have an ATIS.
+	var reporting []av.ICAOAirportCode
+	for _, ap := range util.SortedMapKeys(config.Airports) {
 		if rs := s.METAR[ap]; len(rs) > 0 {
-			m := wx.METARForTime(rs, config.StartTime)
-			shown[ap] = m
-			s.ATISChangedTime[ap] = NewSimTime(m.Time)
+			reporting = append(reporting, ap)
+			s.ATISChangedTime[ap] = NewSimTime(wx.METARForTime(rs, config.StartTime).Time)
 		}
 	}
 
 	s.ERAMComputer = makeERAMComputer(db.DB.ARTCCForFacility(config.Facility), s.LocalCodePool)
 
-	s.State = newCommonState(config, config.StartTime.UTC(), s.wxModel, shown, s.Rand, lg)
-	s.ScenarioDefaultConsolidation = config.ControllerConfiguration.DefaultConsolidation
-	s.State.ArrivalHoldFixes = s.findArrivalHoldFixes()
+	s.State = newCommonState(config, config.StartTime.UTC(), s.wxModel, reporting, s.Rand, lg)
 
 	return s
+}
+
+// setConfiguration sets the parts of the sim outside of its State that its
+// configuration fixes: its control positions and their assignments, and the
+// reports of its weather stations.
+func (s *Sim) setConfiguration(config NewSimConfiguration, lg *log.Logger) {
+	s.ControlPositions = config.ControlPositions
+	s.VirtualControllers = config.VirtualControllers
+	s.InboundAssignments = config.ControllerConfiguration.InboundAssignments
+	s.DepartureAssignments = config.ControllerConfiguration.DepartureAssignments
+	s.GoAroundAssignments = config.ControllerConfiguration.GoAroundAssignments
+	s.ScenarioDefaultConsolidation = config.ControllerConfiguration.DefaultConsolidation
+	s.VFRReportingPoints = config.VFRReportingPoints
+
+	var err error
+	s.WeatherStations, s.METAR, err = loadWeatherStations(config.Airports, config.Center,
+		config.FacilityAdaptation.CullDistance(config.Facility), config.StartTime)
+	if err != nil {
+		lg.Errorf("%v", err)
+	}
+}
+
+// RestoreConfiguration gives a saved sim what its configuration fixes, which
+// the saved sim does not have. config is the configuration of the sim's
+// Selection, built from the scenario and facility files as they are now. If
+// the files changed since the sim was created, the rest of the sim may not
+// fit them, and it returns ErrScenarioFilesChanged.
+func (s *Sim) RestoreConfiguration(config NewSimConfiguration, lg *log.Logger) error {
+	if config.ScenarioHash != s.ScenarioHash {
+		return ErrScenarioFilesChanged
+	}
+	s.setConfiguration(config, lg)
+	s.State.StaticState = MakeStaticState(config)
+	return nil
+}
+
+// withoutConfiguration returns a copy of the sim that has nothing of what
+// RestoreConfiguration gives it.
+func (s *Sim) withoutConfiguration() *Sim {
+	state := *s.State
+	state.StaticState = StaticState{}
+
+	saved := *s
+	saved.State = &state
+	saved.ControlPositions = nil
+	saved.VirtualControllers = nil
+	saved.InboundAssignments = nil
+	saved.DepartureAssignments = nil
+	saved.GoAroundAssignments = nil
+	saved.ScenarioDefaultConsolidation = nil
+	saved.VFRReportingPoints = nil
+	saved.WeatherStations = nil
+	saved.METAR = nil
+	return &saved
 }
 
 func (s *Sim) SetWaypointCommands(tcw TCW, commands string) error {

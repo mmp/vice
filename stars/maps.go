@@ -124,6 +124,7 @@ func (sp *Scope) makeMaps(client *client.ControlClient, lg *log.Logger) {
 	vmf, err := client.LoadVideoMapLibrary(ss.ControllerVideoMapFile)
 	if err != nil {
 		lg.Errorf("%v", err)
+		vmf = &videomaps.Library{}
 	}
 
 	// First grab the video maps needed for the DCB

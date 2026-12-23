@@ -7,18 +7,84 @@ package client
 import (
 	"maps"
 	"slices"
+	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
+	"github.com/mmp/vice/wx"
 )
 
-// SimState is the client's view of simulation state.
-// It embeds server.SimState, providing access to all its fields and methods.
+// SimState is the client's view of a sim. The server sends the parts of it
+// that change as the sim runs. The client builds the sim.StaticState in it
+// from its own scenario and facility files, which are the same as the
+// server's, and reads METAR from its own weather files.
 type SimState struct {
-	server.SimState
+	sim.UserState
+
+	UserTCW    sim.TCW
+	ActiveTCWs []sim.TCW
+
+	// The video maps and beacon code blocks of the position that the user
+	// signed on at.
+	ControllerVideoMaps                 []string
+	ControllerDefaultVideoMaps          []string
+	ControllerMonitoredBeaconCodeBlocks []av.Squawk
+	ControllerVideoMapFile              string
+
+	UserIsPrivileged bool // Whether this user has elevated privileges (can control any aircraft)
+
+	FlightStripACIDs []sim.ACID
+
+	// NextPilotTransmission is what the controller is to hear next from a
+	// pilot calling them, if any.
+	NextPilotTransmission *sim.PilotTransmission
+
+	// METAR holds the weather report in force at each of the sim's airports
+	// and at the other stations that a scope asked to show.
+	METAR map[av.ICAOAirportCode]wx.METAR
+}
+
+// makeSimState returns the state of a sim that the user just signed on to,
+// given the part of it that is fixed and the server's reply.
+func makeSimState(common sim.CommonState, result *server.NewSimResult) SimState {
+	update := &result.StateUpdate
+	common.DynamicState = update.DynamicState
+	ss := SimState{
+		UserState:             sim.UserState{CommonState: common, DerivedState: update.DerivedState},
+		UserTCW:               result.UserTCW,
+		ActiveTCWs:            update.ActiveTCWs,
+		UserIsPrivileged:      result.UserIsPrivileged,
+		FlightStripACIDs:      update.FlightStripACIDs,
+		NextPilotTransmission: update.NextPilotTransmission,
+	}
+	ss.ControllerVideoMaps, ss.ControllerDefaultVideoMaps, ss.ControllerMonitoredBeaconCodeBlocks =
+		ss.VideoMapsForTCW(ss.UserTCW)
+	ss.ControllerVideoMapFile = ss.VideoMapFileForTCW(ss.UserTCW)
+	return ss
+}
+
+// apply updates the state with what the server sent. The caller is
+// responsible for delivering su.Events to consumers.
+func (ss *SimState) apply(su *server.SimStateUpdate) {
+	// Make sure the generation index is above the current index so that if
+	// updates are returned out of order we ignore stale ones.
+	if ss.GenerationIndex < su.GenerationIndex {
+		ss.DynamicState = su.DynamicState
+		ss.DerivedState = su.DerivedState
+		ss.NextPilotTransmission = su.NextPilotTransmission
+	}
+
+	ss.ActiveTCWs = su.ActiveTCWs
+	ss.FlightStripACIDs = su.FlightStripACIDs
+}
+
+// TCWIsPrivileged returns whether the given TCW has elevated privileges.
+// Note: only the current user's TCW should be passed; this is for API compatibility.
+func (ss *SimState) TCWIsPrivileged(tcw sim.TCW) bool {
+	return ss.UserIsPrivileged
 }
 
 func (ss *SimState) GetRegularReleaseDepartures() []sim.ReleaseDeparture {
@@ -230,4 +296,57 @@ func (ss *SimState) GetAllReleaseDepartures() []sim.ReleaseDeparture {
 		func(dep sim.ReleaseDeparture) bool {
 			return ss.UserControlsPosition(dep.DepartureController)
 		})
+}
+
+///////////////////////////////////////////////////////////////////////////
+// METAR
+
+// The weather reports in State.METAR come from the client's own copy of the
+// bundled METAR, which is the server's as well, so the server sends none.
+
+// metarSpan is how much sim time the reports read for a station cover.
+const metarSpan = 24 * time.Hour
+
+// AddMETARAirport shows the airport's weather reports in State.METAR, if
+// the bundled METAR has any for it.
+func (c *ControlClient) AddMETARAirport(icao av.ICAOAirportCode) {
+	c.showMETAR([]av.ICAOAirportCode{icao})
+}
+
+// showMETAR adds to State.METAR the stations that the bundled METAR has
+// reports from at the sim's current time.
+func (c *ControlClient) showMETAR(stations []av.ICAOAirportCode) {
+	t := c.State.SimTime.Time()
+	reports, err := wx.GetMETARWindows(stations, t, metarSpan)
+	if err != nil {
+		c.lg.Errorf("METAR: %v", err)
+		return
+	}
+
+	if c.metarReports == nil {
+		c.metarReports = make(map[av.ICAOAirportCode][]wx.METAR)
+		c.metarUntil = t.Add(metarSpan)
+	}
+	if c.State.METAR == nil {
+		c.State.METAR = make(map[av.ICAOAirportCode]wx.METAR)
+	}
+	for st, rs := range reports {
+		c.metarReports[st] = rs
+		c.State.METAR[st] = wx.METARForTime(rs, t)
+	}
+}
+
+// updateMETAR sets State.METAR to the reports in force at the sim's current
+// time.
+func (c *ControlClient) updateMETAR() {
+	t := c.State.SimTime.Time()
+	if len(c.metarReports) > 0 && !t.Before(c.metarUntil) {
+		// The sim reached the end of the reports that were read, so read
+		// the next span of them. A station that has none keeps its last one.
+		c.metarUntil = t.Add(metarSpan)
+		c.showMETAR(slices.Collect(maps.Keys(c.metarReports)))
+	}
+	for st, rs := range c.metarReports {
+		c.State.METAR[st] = wx.METARForTime(rs, t)
+	}
 }

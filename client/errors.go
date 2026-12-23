@@ -13,6 +13,10 @@ import (
 	"github.com/mmp/vice/sim"
 )
 
+// ErrNoScenarioForSim is returned for a sim whose scenario is not in the
+// client's own scenario files, which the client builds the sim's state from.
+var ErrNoScenarioForSim = errors.New("This sim's scenario is not in the scenario files that vice has, which differ from the server's")
+
 // Errors lose their type when they go over net/rpc, so the client maps the
 // message strings it gets back to the original error values.
 var errorStringToError = map[string]error{
@@ -79,6 +83,7 @@ var errorStringToError = map[string]error{
 	sim.ErrNoScratchpad.Error():                    sim.ErrNoScratchpad,
 	sim.ErrNoVFRAircraftForFlightFollowing.Error(): sim.ErrNoVFRAircraftForFlightFollowing,
 	sim.ErrRunwayNot25nm.Error():                   sim.ErrRunwayNot25nm,
+	sim.ErrScenarioFilesChanged.Error():            sim.ErrScenarioFilesChanged,
 	sim.ErrTCPAlreadyConsolidated.Error():          sim.ErrTCPAlreadyConsolidated,
 	sim.ErrTCPNotConsolidated.Error():              sim.ErrTCPNotConsolidated,
 	sim.ErrTCWIsConsolidated.Error():               sim.ErrTCWIsConsolidated,

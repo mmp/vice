@@ -57,8 +57,8 @@ func newVideoMapCache() *videoMapCache {
 }
 
 // loadVideoMapLibrary memoizes ControlClient.LoadVideoMapLibrary so a brief
-// only does the local-load / RPC dance once per file per session. Returns a
-// nil library (without error) if the brief block has no file or no map names.
+// only loads each file once per session. Returns a nil library (without
+// error) if the brief block has no file or no map names.
 func loadVideoMapLibrary(briefMap *brief.VideoMapBlock, cache *videoMapCache,
 	controlClient *client.ControlClient) (*videomaps.Library, error) {
 	if briefMap.File == "" || len(briefMap.Maps) == 0 {

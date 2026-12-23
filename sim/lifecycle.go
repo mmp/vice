@@ -145,9 +145,11 @@ func (s *Sim) Subscribe() *EventsSubscription {
 }
 
 // GetSerializeSimJSON returns the sim encoded as JSON, for saving in the
-// user's configuration file.
+// user's configuration file. It leaves out what the sim's configuration
+// fixes, which is most of the sim and comes from the scenario and facility
+// files: RestoreConfiguration builds it again from the sim's Selection.
 func (s *Sim) GetSerializeSimJSON() ([]byte, error) {
-	return json.Marshal(s)
+	return json.Marshal(s.withoutConfiguration())
 }
 
 func (s *Sim) LogValue() slog.Value {

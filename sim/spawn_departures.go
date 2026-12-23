@@ -249,7 +249,7 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 		// Don't set the scratchpad; it will be set automatically.
 	} else {
 		nasFp.Scratchpad = s.State.FacilityAdaptation.ScratchpadForExit(dep.Exit,
-			s.areaForTCP(nasFp.TrackingController))
+			s.State.areaForTCP(nasFp.TrackingController))
 	}
 
 	if db.DB.IsARTCC(s.State.Facility) {

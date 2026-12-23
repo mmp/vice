@@ -15,7 +15,7 @@ import (
 )
 
 // setStationMETAR makes m the report in force at the station, which becomes one
-// of the sim's weather stations and one whose report it shows.
+// of the sim's weather stations.
 func setStationMETAR(s *Sim, icao av.ICAOAirportCode, m wx.METAR) {
 	if s.METAR == nil {
 		s.METAR = make(map[av.ICAOAirportCode][]wx.METAR)
@@ -25,24 +25,18 @@ func setStationMETAR(s *Sim, icao av.ICAOAirportCode, m wx.METAR) {
 		s.WeatherStations = append(s.WeatherStations, icao)
 		slices.Sort(s.WeatherStations)
 	}
-	if s.State.METAR == nil {
-		s.State.METAR = make(map[av.ICAOAirportCode]wx.METAR)
-	}
-	s.State.METAR[icao] = m
 }
 
 // clearStationMETAR removes the station's reports.
 func clearStationMETAR(s *Sim, icao av.ICAOAirportCode) {
 	delete(s.METAR, icao)
 	s.WeatherStations = slices.DeleteFunc(s.WeatherStations, func(st av.ICAOAirportCode) bool { return st == icao })
-	delete(s.State.METAR, icao)
 }
 
 // clearAllStationMETAR removes every station's reports.
 func clearAllStationMETAR(s *Sim) {
 	clear(s.METAR)
 	s.WeatherStations = nil
-	clear(s.State.METAR)
 }
 
 // An airport's weather is its own station's, or else that of the station
@@ -70,7 +64,7 @@ func TestMETARAt(t *testing.T) {
 	db.InitDB()
 	start := time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)
 	s := NewTestSim(testLogger())
-	s.StartTime = NewSimTime(start)
+	s.Selection.StartTime = start
 	s.METAR = map[av.ICAOAirportCode][]wx.METAR{"KJFK": {
 		{ICAO: "KJFK", Time: start.Add(-2 * time.Hour), Raw: "KJFK 1SM OVC004"},
 		{ICAO: "KJFK", Time: start.Add(-time.Hour), Raw: "KJFK 10SM BKN050"},
@@ -93,24 +87,43 @@ func TestMETARAt(t *testing.T) {
 	}
 }
 
-// A station an ERAM controller asks to see is shown but plays no part in
-// the sim's weather.
-func TestAddMETARIsShownOnly(t *testing.T) {
+// An airport's ATIS letter moves on once for each new report that comes into
+// force there, and not before the sim starts.
+func TestUpdateATIS(t *testing.T) {
 	db.InitDB()
+	start := time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)
 	s := NewTestSim(testLogger())
-	setStationMETAR(s, "KJFK", wx.METAR{ICAO: "KJFK", Raw: "KJFK 10SM BKN050"})
+	s.Selection.StartTime = start
+	s.METAR = map[av.ICAOAirportCode][]wx.METAR{"KJFK": {
+		{ICAO: "KJFK", Time: start.Add(-30 * time.Minute), Raw: "KJFK 10SM BKN050"},
+		{ICAO: "KJFK", Time: start.Add(30 * time.Minute), Raw: "KJFK 2SM OVC006"},
+		{ICAO: "KJFK", Time: start.Add(90 * time.Minute), Raw: "KJFK 1SM OVC004"},
+	}}
+	s.WeatherStations = []av.ICAOAirportCode{"KJFK"}
+	s.State.ATISLetter = map[av.ICAOAirportCode]string{"KJFK": "Z"}
+	s.ATISChangedTime["KJFK"] = NewSimTime(start.Add(-30 * time.Minute))
 
-	if err := s.AddMETAR("KISP", []wx.METAR{{ICAO: "KISP", Raw: "KISP 1/4SM FG VV002"}}); err != nil {
-		t.Fatal(err)
-	}
-	if m, ok := s.State.METAR["KISP"]; !ok || m.Raw != "KISP 1/4SM FG VV002" {
-		t.Errorf("KISP shows %q", m.Raw)
-	}
-	if !slices.Equal(s.WeatherStations, []av.ICAOAirportCode{"KJFK"}) {
-		t.Errorf("weather stations %v, want only KJFK", s.WeatherStations)
-	}
-	// Brookhaven is next to Islip but takes JFK's weather.
-	if m, _ := s.airportMETAR("KHWV"); m.Raw != "KJFK 10SM BKN050" {
-		t.Errorf("KHWV weather %q, want KJFK's", m.Raw)
+	for _, tc := range []struct {
+		at      time.Duration
+		letter  string
+		changed time.Duration
+	}{
+		{-20 * time.Minute, "Z", -30 * time.Minute}, // prespawn
+		{0, "Z", -30 * time.Minute},
+		{29 * time.Minute, "Z", -30 * time.Minute},
+		{30 * time.Minute, "A", 30 * time.Minute},
+		{31 * time.Minute, "A", 30 * time.Minute},
+		{89 * time.Minute, "A", 30 * time.Minute},
+		{91 * time.Minute, "B", 91 * time.Minute},
+		{3 * time.Hour, "B", 91 * time.Minute},
+	} {
+		s.State.SimTime = NewSimTime(start.Add(tc.at))
+		s.updateATIS()
+		if got := s.State.ATISLetter["KJFK"]; got != tc.letter {
+			t.Errorf("at %s: ATIS %s, want %s", tc.at, got, tc.letter)
+		}
+		if got := s.ATISChangedTime["KJFK"].Time(); !got.Equal(start.Add(tc.changed)) {
+			t.Errorf("at %s: ATIS changed at %s, want %s", tc.at, got.Sub(start), tc.changed)
+		}
 	}
 }

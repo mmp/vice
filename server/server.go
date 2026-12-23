@@ -129,7 +129,8 @@ import (
 // 118: FlightPlan.CoastSuspendIndex replaced by FlightPlan.CoastSuspendTime
 // 119: Instructions.AskedForAirportFrequency, GoAround, and Release.Hold/Uncontrolled moved to Aircraft; Instructions.WentAround; nav.Requests moved out of nav.Instructions
 // 120: OnFrequencyAircraft.Approach, the approach's full name, replaced by ApproachId; Groundspeed replaced by IAS; added the pilot's requests and sightings; STTLogArgs.Facility and ScenarioName
-const ViceSerializeVersion = 120
+// 121: static sim state is built from the resources: not sent to clients, not saved
+const ViceSerializeVersion = 121
 
 const ViceServerAddress = "vice.pharr.org"
 const ViceServerPort = 8000 - 90 + ViceRPCVersion
@@ -173,7 +174,7 @@ func LaunchServer(config LaunchConfig, lg *log.Logger) {
 	util.MonitorCPUUsage(95, false /* don't panic if wedged */, lg)
 	util.MonitorMemoryUsage(512 /* trigger MB */, 64 /* delta MB */, lg)
 
-	_, server, e := makeServer(config, lg)
+	_, _, server, e := makeServer(config, lg)
 	if e.HaveErrors() {
 		e.PrintErrors(lg)
 		os.Exit(1)
@@ -181,18 +182,21 @@ func LaunchServer(config LaunchConfig, lg *log.Logger) {
 	server()
 }
 
-func LaunchServerAsync(config LaunchConfig, lg *log.Logger) (int, util.ErrorLogger) {
-	rpcPort, server, e := makeServer(config, lg)
+// LaunchServerAsync starts a server on its own goroutine and returns its
+// SimManager and the port it listens on. The SimManager is for a client in
+// the same process to read the server's scenarios from.
+func LaunchServerAsync(config LaunchConfig, lg *log.Logger) (*SimManager, int, util.ErrorLogger) {
+	sm, rpcPort, server, e := makeServer(config, lg)
 	if e.HaveErrors() {
-		return 0, e
+		return nil, 0, e
 	}
 
 	go server()
 
-	return rpcPort, e
+	return sm, rpcPort, e
 }
 
-func makeServer(config LaunchConfig, lg *log.Logger) (int, func(), util.ErrorLogger) {
+func makeServer(config LaunchConfig, lg *log.Logger) (*SimManager, int, func(), util.ErrorLogger) {
 	var listener net.Listener
 	var err error
 	var errorLogger util.ErrorLogger
@@ -200,25 +204,26 @@ func makeServer(config LaunchConfig, lg *log.Logger) (int, func(), util.ErrorLog
 	if config.Port == 0 {
 		if listener, err = net.Listen("tcp", ":0"); err != nil {
 			errorLogger.Error(err)
-			return 0, nil, errorLogger
+			return nil, 0, nil, errorLogger
 		}
 		rpcPort = listener.Addr().(*net.TCPAddr).Port
 	} else if listener, err = net.Listen("tcp", ":"+strconv.Itoa(config.Port)); err == nil {
 		rpcPort = config.Port
 	} else {
 		errorLogger.Error(err)
-		return 0, nil, errorLogger
+		return nil, 0, nil, errorLogger
 	}
 
-	tables := scenario.Load(&errorLogger, lg)
+	tables := scenario.Load(util.GetResourcesFS(), &errorLogger, lg)
 	if errorLogger.HaveErrors() {
-		return 0, nil, errorLogger
+		return nil, 0, nil, errorLogger
 	}
+
+	sm := NewSimManager(config, tables, lg)
 
 	serverFunc := func() {
 		server := rpc.NewServer()
 
-		sm := NewSimManager(config, tables, lg)
 		if err := server.Register(sm); err != nil {
 			lg.Errorf("unable to register SimManager: %v", err)
 			os.Exit(1)
@@ -260,5 +265,5 @@ func makeServer(config LaunchConfig, lg *log.Logger) (int, func(), util.ErrorLog
 		}
 	}
 
-	return rpcPort, serverFunc, errorLogger
+	return sm, rpcPort, serverFunc, errorLogger
 }

@@ -60,6 +60,19 @@ func GetResourcesFS() fs.StatFS {
 	return *resourcesFS
 }
 
+// BaseResourcesFS returns the resources directory without the overlay
+// directory: the resources that a vice with no overlay has, which are the
+// ones the public server reads.
+func BaseResourcesFS() fs.StatFS {
+	InitResources()
+	return *resourcesFS
+}
+
+// HaveResourcesOverlay reports whether an overlay directory is set.
+func HaveResourcesOverlay() bool {
+	return currentResourcesOverlay.Load() != nil
+}
+
 // UnreadOverlayFiles returns the files in the overlay directory that
 // haven't been read since it was set. Once the resources have been loaded,
 // these are likely misnamed or misplaced, since vice reads everything

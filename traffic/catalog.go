@@ -12,7 +12,6 @@ import (
 	"strings"
 
 	av "github.com/mmp/vice/aviation"
-	"github.com/mmp/vice/util"
 )
 
 // Timetable describes one timetable distributed in Vice's resources.
@@ -83,13 +82,13 @@ const timetableResourceRoot = "traffic/timetables"
 // LoadBuiltinTimetables reads every timetable Vice ships with. Only the server
 // wants them all, and only at startup, to record which airports have one; a sim
 // or a preview flies a single timetable and should ask for that airport's alone.
-func LoadBuiltinTimetables() (TimetableCatalog, error) {
-	return LoadTimetableCatalog(util.GetResourcesFS(), timetableResourceRoot)
+func LoadBuiltinTimetables(resources fs.FS) (TimetableCatalog, error) {
+	return LoadTimetableCatalog(resources, timetableResourceRoot)
 }
 
 // LoadAirportTimetables reads the timetables Vice ships with for one airport.
-func LoadAirportTimetables(airport av.ICAOAirportCode) (TimetableCatalog, error) {
-	return LoadTimetableCatalogForAirport(util.GetResourcesFS(), timetableResourceRoot, airport)
+func LoadAirportTimetables(resources fs.FS, airport av.ICAOAirportCode) (TimetableCatalog, error) {
+	return LoadTimetableCatalogForAirport(resources, timetableResourceRoot, airport)
 }
 
 // LoadTimetableCatalogForAirport is LoadTimetableCatalog for a single airport,

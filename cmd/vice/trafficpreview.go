@@ -6,19 +6,20 @@ package main
 
 import (
 	"fmt"
+	"io/fs"
 	"runtime"
 	"strings"
 	"time"
 
 	"github.com/brunoga/deep"
 	av "github.com/mmp/vice/aviation"
-	"github.com/mmp/vice/client"
 	"github.com/mmp/vice/gui"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/platform"
 	"github.com/mmp/vice/scenario"
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/sim"
+	"github.com/mmp/vice/traffic"
 	"github.com/mmp/vice/util"
 
 	"github.com/AllenDang/cimgui-go/imgui"
@@ -62,9 +63,9 @@ var (
 
 // drawTrafficPlot draws how much traffic the selected start time brings over
 // the following two hours: departures, arrivals, and overflights stacked, with
-// the local clock along the bottom. Only published traffic has a shape to plot,
-// and the counts behind it come from the server, which is the one with the
-// flight data and the one that will fly it.
+// the local clock along the bottom. Only published traffic has a shape to plot.
+// The counts behind it come from the flight data and timetables in the
+// resources, which are the ones the server flies.
 func (c *NewSimConfiguration) drawTrafficPlot(spec *scenario.Spec, p platform.Platform) {
 	c.updateTrafficPreview(spec)
 
@@ -267,13 +268,13 @@ func smoothTrafficCounts(counts []uint16) []float32 {
 	return rates
 }
 
-// updateTrafficPreview asks the server how much traffic the current settings
-// would fly, if what came back last time doesn't already answer for them. Only
-// one request is in flight at a time: dragging the start time around would
-// otherwise put out a request a frame, and the answers are only worth having in
-// the order they were asked for anyway. A failed answer stands only until
-// trafficPreviewRetryAt, so a passing failure doesn't leave the error up for
-// good.
+// updateTrafficPreview works out how much traffic the current settings would
+// fly, if the last answer doesn't already cover them. The work is done on
+// another goroutine, one request at a time: dragging the start time around
+// would otherwise start a request a frame, and the answers are only worth
+// having in the order they were asked for anyway. A failed answer stands
+// only until trafficPreviewRetryAt, so a passing failure doesn't leave the
+// error up for good.
 func (c *NewSimConfiguration) updateTrafficPreview(spec *scenario.Spec) {
 	if c.trafficPreviewPending != "" {
 		return
@@ -286,37 +287,38 @@ func (c *NewSimConfiguration) updateTrafficPreview(spec *scenario.Spec) {
 
 	// The launch config's maps are the dialog's, which the user goes on editing
 	// while the request is in flight; the request needs its own copy.
-	args := &server.TrafficCountsArgs{
-		Facility:     c.Facility,
-		GroupName:    c.GroupName,
-		ScenarioName: c.ScenarioName,
-		StartTime:    c.NewSimRequest.StartTime,
-		LaunchConfig: deep.MustCopy(spec.LaunchConfig),
-	}
-	if spec.LaunchConfig.TrafficSource == sim.TrafficSourceTimetable {
+	lc := deep.MustCopy(spec.LaunchConfig)
+	if lc.TrafficSource == sim.TrafficSourceTimetable {
 		// Where a timetable's day starts, worked out the same way Start() works
 		// it out, so that the preview and the sim it previews agree.
-		minutes, err := sim.TimetableStartMinute(c.NewSimRequest.StartTime, spec.LaunchConfig.TimetableAirport)
+		minutes, err := sim.TimetableStartMinute(c.NewSimRequest.StartTime, lc.TimetableAirport)
 		if err != nil {
 			c.trafficPreviewKey, c.trafficPreviewError = key, err
 			c.trafficPreviewRetryAt = time.Now().Add(trafficPreviewRetryDelay)
 			return
 		}
-		args.LaunchConfig.TimetableStartMinute = minutes
+		lc.TimetableStartMinute = minutes
 	}
 
 	c.trafficPreviewPending = key
-	go c.fetchTrafficPreview(c.selectedServer, key, args)
+	go c.fetchTrafficPreview(c.mgr.Resources(c.selectedServer, c.lg), key, lc, c.NewSimRequest.StartTime)
 }
 
 // fetchTrafficPreview runs in its own goroutine. Like fetchMETAR, its inputs
-// come in by parameter--the server among them, which the UI thread reassigns
-// when the user switches between a local and a remote sim--so that it reads
-// nothing off the UI thread while the slow call is in flight.
-func (c *NewSimConfiguration) fetchTrafficPreview(srv *client.Server, key string,
-	args *server.TrafficCountsArgs) {
-	var result server.TrafficCountsResult
-	err := srv.CallWithTimeout(server.GetTrafficCountsRPC, args, &result)
+// come in by parameter, so that it reads nothing off the UI thread while it
+// reads the flight data. resources is the file system of the selected
+// server's resources.
+func (c *NewSimConfiguration) fetchTrafficPreview(resources fs.FS, key string, lc sim.LaunchConfig, start time.Time) {
+	var historical []traffic.Flight
+	var err error
+	if lc.TrafficSource == sim.TrafficSourceHistorical {
+		historical, err = traffic.ReadFlightDataCellsAround(resources, traffic.FlightDataCells(lc.IFRAirports()), start)
+	}
+	var departures, arrivals []uint16
+	var operations map[av.ICAOAirportCode]int
+	if err == nil {
+		departures, arrivals, operations, err = sim.TrafficCounts(resources, &lc, start, historical)
+	}
 
 	c.mu.Lock(c.lg)
 	defer c.mu.Unlock(c.lg)
@@ -330,20 +332,17 @@ func (c *NewSimConfiguration) fetchTrafficPreview(srv *client.Server, key string
 
 	c.trafficPreviewKey = key
 	c.trafficPreviewPending = ""
-	c.trafficPreviewDepartures, c.trafficPreviewArrivals = result.Departures, result.Arrivals
+	c.trafficPreviewDepartures, c.trafficPreviewArrivals = departures, arrivals
 	c.trafficPreviewError = err
 	if err != nil {
 		c.trafficPreviewRetryAt = time.Now().Add(trafficPreviewRetryDelay)
-	} else if result.AirportOperations != nil {
-		c.trafficPreviewOperations = result.AirportOperations
 	} else {
-		// gob drops empty maps, and nil is reserved for "no answer yet".
-		c.trafficPreviewOperations = make(map[av.ICAOAirportCode]int)
+		c.trafficPreviewOperations = operations
 	}
 }
 
-// trafficPreviewKey gathers everything the server's answer depends on, so that
-// the preview is asked for again exactly when one of them changes. Start times
+// trafficPreviewKey gathers everything the preview depends on, so that it is
+// worked out again exactly when one of them changes. Start times
 // are keyed to the minute since that is as fine as the counts go.
 func trafficPreviewKey(req *server.NewSimRequest, spec *scenario.Spec) string {
 	lc := &spec.LaunchConfig

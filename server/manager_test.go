@@ -5,6 +5,8 @@
 package server
 
 import (
+	"bytes"
+	"encoding/json"
 	"errors"
 	"io"
 	"path/filepath"
@@ -23,6 +25,8 @@ import (
 	"github.com/mmp/vice/wx"
 
 	"log/slog"
+
+	"github.com/brunoga/deep"
 )
 
 // A request names its scenario, and nothing has vetted the name by the time it
@@ -46,8 +50,8 @@ func TestMakeSimConfigurationRejectsUnknownScenario(t *testing.T) {
 		{"ABC", "Uncatalogued", "Known"},
 		{"XYZ", "Group", "Known"},
 	} {
-		req := &NewSimRequest{Facility: tc.facility, GroupName: tc.group, ScenarioName: tc.scenario,
-			ScenarioSpec: &scenario.Spec{}}
+		req := &NewSimRequest{ScenarioSelection: sim.ScenarioSelection{Facility: tc.facility, GroupName: tc.group,
+			ScenarioName: tc.scenario}}
 		_, err := sm.makeSimConfiguration(req, lg)
 		if !errors.Is(err, ErrInvalidSimConfiguration) {
 			t.Errorf("%s/%s/%s: error is %v, want %v", tc.facility, tc.group, tc.scenario,
@@ -73,9 +77,8 @@ func TestMakeSimConfigurationRejectsUnofferedTraffic(t *testing.T) {
 		},
 	})
 
-	req := &NewSimRequest{Facility: "ABC", GroupName: "Group", ScenarioName: "Known",
-		ScenarioSpec: &scenario.Spec{}}
-	req.ScenarioSpec.LaunchConfig.TrafficSource = sim.TrafficSourceHistorical
+	req := &NewSimRequest{ScenarioSelection: sim.ScenarioSelection{Facility: "ABC", GroupName: "Group", ScenarioName: "Known"}}
+	req.LaunchConfig.TrafficSource = sim.TrafficSourceHistorical
 	if _, err := sm.makeSimConfiguration(req, lg); !errors.Is(err, ErrInvalidTrafficSource) {
 		t.Errorf("error is %v, want %v", err, ErrInvalidTrafficSource)
 	}
@@ -144,9 +147,6 @@ func TestGetRunningSimsDoesNotWaitOnSessions(t *testing.T) {
 	rs, ok := running[req.NewSimName]
 	if !ok {
 		t.Fatalf("%s not listed in %v", req.NewSimName, running)
-	}
-	if len(rs.ScenarioDefaultConsolidation) == 0 {
-		t.Errorf("no default consolidation listed")
 	}
 	cons := rs.CurrentConsolidation["1N"]
 	if !slices.Equal(cons.Initials, []string{"XX"}) ||
@@ -247,7 +247,7 @@ func makeTestSimManager(t *testing.T) (*log.Logger, *SimManager) {
 	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil)), LogDir: t.TempDir()}
 
 	var e util.ErrorLogger
-	tables := scenario.Load(&e, lg)
+	tables := scenario.Load(util.GetResourcesFS(), &e, lg)
 	if e.HaveErrors() {
 		t.Fatalf("loading scenarios: %s", e.String())
 	}
@@ -279,7 +279,7 @@ func makeTestSimRequest(t *testing.T, sm *SimManager, facility, scenarioName str
 
 		req := MakeNewSimRequest()
 		req.Facility, req.GroupName, req.ScenarioName = facility, groupName, scenarioName
-		req.ScenarioSpec = spec
+		req.LaunchConfig = spec.LaunchConfig
 		req.Initials = "XX"
 		req.Privileged = true // so every aircraft takes commands
 		intervals := wx.FacilityTimeIntervals(facility)
@@ -287,7 +287,7 @@ func makeTestSimRequest(t *testing.T, sm *SimManager, facility, scenarioName str
 			t.Fatalf("%s: no weather in the resources", facility)
 		}
 		req.StartTime = intervals[0].Start().Add(2 * time.Hour)
-		if src := &req.ScenarioSpec.LaunchConfig.TrafficSource; !slices.Contains(spec.TrafficSources, *src) {
+		if src := &req.LaunchConfig.TrafficSource; !slices.Contains(spec.TrafficSources, *src) {
 			*src = spec.TrafficSources[0]
 		}
 		return req
@@ -336,6 +336,152 @@ func TestSessionRecordsTraces(t *testing.T) {
 	}
 	if end := tr.End(); end == nil || end.Reason != "session ended" {
 		t.Errorf("end: %+v", end)
+	}
+}
+
+// simConfiguration is everything in a sim that its configuration fixes.
+type simConfiguration struct {
+	Static               sim.StaticState
+	ControlPositions     map[sim.TCP]*av.Controller
+	VirtualControllers   []sim.TCP
+	InboundAssignments   map[string]sim.TCP
+	DepartureAssignments map[string]sim.TCP
+	GoAroundAssignments  map[string]sim.TCP
+	DefaultConsolidation sim.PositionConsolidation
+	VFRReportingPoints   []av.VFRReportingPoint
+	WeatherStations      []av.ICAOAirportCode
+	METAR                map[av.ICAOAirportCode][]wx.METAR
+}
+
+// simConfigurationJSON returns the sim's configuration as JSON after one
+// round trip, so that a sim that was saved and one that wasn't compare equal.
+func simConfigurationJSON(t *testing.T, s *sim.Sim) []byte {
+	t.Helper()
+
+	b, err := json.Marshal(simConfiguration{
+		Static:               s.State.StaticState,
+		ControlPositions:     s.ControlPositions,
+		VirtualControllers:   s.VirtualControllers,
+		InboundAssignments:   s.InboundAssignments,
+		DepartureAssignments: s.DepartureAssignments,
+		GoAroundAssignments:  s.GoAroundAssignments,
+		DefaultConsolidation: s.ScenarioDefaultConsolidation,
+		VFRReportingPoints:   s.VFRReportingPoints,
+		WeatherStations:      s.WeatherStations,
+		METAR:                s.METAR,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var sc simConfiguration
+	if err := json.Unmarshal(b, &sc); err != nil {
+		t.Fatal(err)
+	}
+	if b, err = json.Marshal(sc); err != nil {
+		t.Fatal(err)
+	}
+	return b
+}
+
+// A saved sim has nothing of what its scenario's configuration fixes, which
+// is most of a sim. A local server that restores one builds all of that from
+// the scenario and facility files again, so the restored sim has what the
+// saved one had.
+func TestAddLocalRestoresConfiguration(t *testing.T) {
+	if testing.Short() {
+		t.Skip("starts a sim")
+	}
+
+	_, sm := makeTestSimManager(t)
+	sm.local = true
+
+	req := makeTestSimRequest(t, sm, "PHL", "KPHL Depart 27L Land 27R/35")
+	var result NewSimResult
+	if err := sm.NewSim(&req, &result); err != nil {
+		t.Fatal(err)
+	}
+
+	var saved, want []byte
+	ss := sm.sessionsByName[req.NewSimName]
+	ss.withSim(func() {
+		var err error
+		if saved, err = ss.sim.GetSerializeSimJSON(); err != nil {
+			t.Fatal(err)
+		}
+		want = simConfigurationJSON(t, ss.sim)
+		if len(ss.sim.State.Airports) == 0 || len(ss.sim.ControlPositions) == 0 || len(ss.sim.METAR) == 0 {
+			t.Error("saving the sim took its configuration from it")
+		}
+		ss.sim.Destroy()
+	})
+
+	var restored *sim.Sim
+	if err := json.Unmarshal(saved, &restored); err != nil {
+		t.Fatal(err)
+	}
+	if len(restored.State.Airports) != 0 || len(restored.State.InboundFlows) != 0 ||
+		len(restored.ControlPositions) != 0 || len(restored.METAR) != 0 {
+		t.Error("the saved sim has scenario configuration in it")
+	}
+	if len(saved) > len(want) {
+		t.Errorf("the saved sim is %d bytes, more than the %d of the configuration it leaves out", len(saved), len(want))
+	}
+
+	var restoredResult NewSimResult
+	if err := sm.AddLocal(&AddLocalRequest{Sim: restored, Initials: "XX"}, &restoredResult); err != nil {
+		t.Fatal(err)
+	}
+	if restoredResult.Selection.ScenarioName != req.ScenarioName {
+		t.Errorf("restored sim is of %q, want %q", restoredResult.Selection.ScenarioName, req.ScenarioName)
+	}
+	ss = sm.sessionsByName[""]
+	ss.withSim(func() {
+		if got := simConfigurationJSON(t, ss.sim); !bytes.Equal(got, want) {
+			t.Error("the restored sim's configuration differs from the saved sim's")
+		}
+		ss.sim.Step(5 * time.Second)
+		ss.sim.Destroy()
+	})
+
+	// A saved sim isn't restored if the scenario files changed since it was
+	// saved, or if its scenario is gone.
+	for _, tc := range []struct {
+		what string
+		edit func(s *sim.Sim)
+		want error
+	}{
+		{"changed scenario files", func(s *sim.Sim) { s.ScenarioHash = "another" }, sim.ErrScenarioFilesChanged},
+		{"a missing scenario", func(s *sim.Sim) { s.Selection.ScenarioName = "No such scenario" }, ErrInvalidSimConfiguration},
+	} {
+		if err := json.Unmarshal(saved, &restored); err != nil {
+			t.Fatal(err)
+		}
+		tc.edit(restored)
+		err := sm.AddLocal(&AddLocalRequest{Sim: restored, Initials: "XX"}, &restoredResult)
+		if !errors.Is(err, tc.want) {
+			t.Errorf("restoring a sim of %s: error is %v, want %v", tc.what, err, tc.want)
+		}
+	}
+}
+
+// A request's launch config can name any airport. One that the scenario
+// doesn't have traffic at would leave the sim with an airport it knows
+// nothing about.
+func TestMakeSimConfigurationRejectsForeignTraffic(t *testing.T) {
+	if testing.Short() {
+		t.Skip("loads the scenarios")
+	}
+
+	lg, sm := makeTestSimManager(t)
+	req := makeTestSimRequest(t, sm, "PHL", "KPHL Depart 27L Land 27R/35")
+	req.LaunchConfig = deep.MustCopy(req.LaunchConfig)
+	if _, err := sm.makeSimConfiguration(&req, lg); err != nil {
+		t.Fatalf("the scenario's own launch config: %v", err)
+	}
+
+	req.LaunchConfig.DepartureRates["KZZZ"] = map[av.RunwayID]map[string]float32{"9": {"": 1}}
+	if _, err := sm.makeSimConfiguration(&req, lg); !errors.Is(err, ErrInvalidSimConfiguration) {
+		t.Errorf("departures at an airport the scenario lacks: error is %v, want %v", err, ErrInvalidSimConfiguration)
 	}
 }
 

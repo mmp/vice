@@ -492,15 +492,18 @@ func (hs *HoldingStack) hasRoom(top float32) bool {
 }
 
 // findArrivalHoldFixes finds the fix where center can hold each of the
-// scenario's arrivals. Center holds an arrival only if its holding fix is on
-// all of its routes.
-func (s *Sim) findArrivalHoldFixes() map[string]map[int]string {
+// flows' arrivals. Center holds an arrival only if its holding fix is on all
+// of its routes. positions and consolidation are the scenario's control
+// positions and default consolidation, which say who is a virtual controller.
+func findArrivalHoldFixes(flows map[string]*av.InboundFlow, positions map[TCP]*av.Controller,
+	consolidation PositionConsolidation) map[string]map[int]string {
 	fixes := make(map[string]map[int]string)
-	for name, flow := range s.State.InboundFlows {
+	for name, flow := range flows {
 		for i := range flow.Arrivals {
 			arr := &flow.Arrivals[i]
+			virtual := isVirtualPosition(positions, consolidation, arr.InitialController)
 			if !slices.ContainsFunc(arr.AllRoutes(), func(route av.WaypointArray) bool {
-				return s.arrivalHoldFix(arr, route) == -1
+				return arrivalHoldFix(arr, route, virtual) == -1
 			}) {
 				if fixes[name] == nil {
 					fixes[name] = make(map[int]string)
@@ -514,9 +517,9 @@ func (s *Sim) findArrivalHoldFixes() map[string]map[int]string {
 
 // arrivalHoldFix returns the index of the arrival's holding fix in its route,
 // or -1 if center can't hold it because a human controller works it from the
-// start.
-func (s *Sim) arrivalHoldFix(arr *av.Arrival, route av.WaypointArray) int {
-	if arr.HoldingFix == "" || !s.isVirtualController(arr.InitialController) {
+// start. virtual is whether its initial controller is a virtual one.
+func arrivalHoldFix(arr *av.Arrival, route av.WaypointArray, virtual bool) int {
+	if arr.HoldingFix == "" || !virtual {
 		return -1
 	}
 	return slices.IndexFunc(route, func(wp av.Waypoint) bool { return wp.Fix == arr.HoldingFix })
@@ -568,7 +571,7 @@ func (s *Sim) joinHoldingStack(ac *Aircraft) bool {
 	}
 	arr := &flow.Arrivals[ac.ArrivalIndex]
 	route := arr.Route(ac.ArrivalAirport)
-	i := s.arrivalHoldFix(arr, route)
+	i := arrivalHoldFix(arr, route, s.isVirtualController(arr.InitialController))
 	if i == -1 {
 		return false
 	}

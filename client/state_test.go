@@ -6,9 +6,11 @@ package client
 
 import (
 	"testing"
+	"time"
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/sim"
+	"github.com/mmp/vice/wx"
 )
 
 func TestGetInitialAltitudeLimits(t *testing.T) {
@@ -100,5 +102,41 @@ func TestGetAltitudeRange(t *testing.T) {
 	}
 	if got := ss.GetAltitudeRange(); got != [2]int{11000, 60000} {
 		t.Errorf("consolidated: got %v, expected [11000 60000]", got)
+	}
+}
+
+// The METAR that the client shows is the one in force at the sim's time,
+// also after the sim runs past the span of reports that the client read
+// first.
+func TestMETARFollowsSimTime(t *testing.T) {
+	intervals := wx.FacilityTimeIntervals("PHL")
+	if len(intervals) == 0 {
+		t.Fatal("PHL: no weather in the resources")
+	}
+	start := intervals[0].Start().Add(2 * time.Hour)
+
+	c := &ControlClient{}
+	c.State.SimTime = sim.NewSimTime(start)
+	c.showMETAR([]av.ICAOAirportCode{"KPHL", "KZZZ"})
+	if _, ok := c.State.METAR["KZZZ"]; ok {
+		t.Error("METAR for a station that has no reports")
+	}
+
+	for _, d := range []time.Duration{0, 3 * time.Hour, metarSpan - time.Hour, metarSpan + time.Hour, 2*metarSpan + time.Hour} {
+		now := start.Add(d)
+		c.State.SimTime = sim.NewSimTime(now)
+		c.updateMETAR()
+
+		reports, err := wx.GetMETARWindows([]av.ICAOAirportCode{"KPHL"}, now, time.Hour)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want := wx.METARForTime(reports["KPHL"], now)
+		if want.Raw == "" {
+			t.Fatalf("after %s: no KPHL report in the resources", d)
+		}
+		if got := c.State.METAR["KPHL"]; got.Raw != want.Raw {
+			t.Errorf("after %s: METAR %q, want %q", d, got.Raw, want.Raw)
+		}
 	}
 }

@@ -26,7 +26,7 @@ func TestLoadResources(t *testing.T) {
 	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
 
 	var e util.ErrorLogger
-	Load(&e, lg)
+	Load(util.GetResourcesFS(), &e, lg)
 	if e.HaveErrors() {
 		t.Fatalf("loading the resources:\n%s", e.String())
 	}
@@ -67,13 +67,19 @@ func TestLoadRereadsFacilityConfigs(t *testing.T) {
 	}
 	t.Cleanup(func() { util.SetResourcesOverlay("") })
 
+	// The tables' hash follows the files' contents.
+	hashes := make(map[string]string)
 	tfrAreasDisabled := func(overlayDir string) bool {
 		util.SetResourcesOverlay(overlayDir)
 		var e util.ErrorLogger
-		tables := Load(&e, lg)
+		tables := Load(util.GetResourcesFS(), &e, lg)
 		if e.HaveErrors() {
 			t.Fatalf("unexpected errors: %s", e.String())
 		}
+		if h, ok := hashes[overlayDir]; ok && h != tables.Hash {
+			t.Errorf("the hash of unchanged scenario files changed")
+		}
+		hashes[overlayDir] = tables.Hash
 		for _, sg := range tables.Groups["ABE"] {
 			return sg.FacilityConfig.DisableTFRRestrictionAreas
 		}
@@ -92,5 +98,8 @@ func TestLoadRereadsFacilityConfigs(t *testing.T) {
 	}
 	if tfrAreasDisabled("") {
 		t.Error("an overlay was still used after it was removed")
+	}
+	if hashes[""] == "" || hashes[""] == hashes[overlay] {
+		t.Errorf("hash %q without the overlay and %q with it: want two different hashes", hashes[""], hashes[overlay])
 	}
 }

@@ -503,6 +503,45 @@ func (lc *LaunchConfig) Validate() error {
 	return nil
 }
 
+// Fits reports whether lc gives rates only for the departure runways, VFR
+// airports, and inbound flows that scenario, a scenario's own launch config,
+// gives them for. One that doesn't asks for traffic at an airport or on a
+// flow that the scenario doesn't have, which a buggy or hostile client can
+// send.
+func (lc *LaunchConfig) Fits(scenario *LaunchConfig) bool {
+	for ap, runways := range lc.DepartureRates {
+		if _, ok := scenario.DepartureRates[ap]; !ok {
+			return false
+		}
+		for rwy, categories := range runways {
+			if _, ok := scenario.DepartureRates[ap][rwy]; !ok {
+				return false
+			}
+			for category := range categories {
+				if _, ok := scenario.DepartureRates[ap][rwy][category]; !ok {
+					return false
+				}
+			}
+		}
+	}
+	for ap := range lc.VFRAirportRates {
+		if _, ok := scenario.VFRAirportRates[ap]; !ok {
+			return false
+		}
+	}
+	for flow, airports := range lc.InboundFlowRates {
+		if _, ok := scenario.InboundFlowRates[flow]; !ok {
+			return false
+		}
+		for ap := range airports {
+			if _, ok := scenario.InboundFlowRates[flow][ap]; !ok {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 func scaleRate(rate, scale float32) float32 {
 	return rate * scale
 }

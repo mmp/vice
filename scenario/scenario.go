@@ -9,6 +9,8 @@ import (
 
 	"github.com/brunoga/deep"
 	av "github.com/mmp/vice/aviation"
+	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/log"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/nav"
 	"github.com/mmp/vice/sim"
@@ -93,11 +95,62 @@ func (t *Tables) Lookup(facility, scenarioName string) (*Catalog, *Group, error)
 	return nil, nil, fmt.Errorf("scenario not found: %s/%s", facility, scenarioName)
 }
 
+// NewSimConfiguration builds the configuration of a sim of the selected
+// scenario: everything that the bundled resources give. The caller fills in
+// afterwards what only it knows: the description users see, the pilots'
+// settings, and the weather provider.
+func (t *Tables) NewSimConfiguration(sel sim.ScenarioSelection, lg *log.Logger) (*sim.NewSimConfiguration, error) {
+	sg, ok := t.Groups[sel.Facility][sel.GroupName]
+	if !ok {
+		return nil, fmt.Errorf("%s/%s: unknown scenario group", sel.Facility, sel.GroupName)
+	}
+	catalog, ok := t.Catalogs[sel.Facility][sel.GroupName]
+	if !ok {
+		return nil, fmt.Errorf("%s/%s: no scenarios in group", sel.Facility, sel.GroupName)
+	}
+	spec, ok := catalog.Scenarios[sel.ScenarioName]
+	if !ok {
+		return nil, fmt.Errorf("%s/%s: unknown scenario", sel.Facility, sel.ScenarioName)
+	}
+	if !sel.LaunchConfig.Fits(&spec.LaunchConfig) {
+		return nil, fmt.Errorf("%s/%s: the launch config has traffic that the scenario doesn't", sel.Facility,
+			sel.ScenarioName)
+	}
+
+	nsc, err := sg.NewSimConfiguration(sel.ScenarioName, sel.LaunchConfig)
+	if err != nil {
+		return nil, err
+	}
+	nsc.StartTime = sel.StartTime
+	nsc.Emergencies = t.Emergencies
+	nsc.ScenarioHash = t.Hash
+
+	if nsc.Brief, err = t.Briefs.LoadBrief(sel.Facility); err != nil {
+		lg.Warnf("unable to load brief for %q: %v", sel.Facility, err)
+	}
+
+	// Look up historical TFRs for this facility and time.
+	artcc := sg.ARTCC
+	if artcc == "" {
+		artcc = db.DB.ARTCCForFacility(sel.Facility)
+	}
+	if artcc != "" {
+		if db.DB.IsARTCC(sel.Facility) {
+			nsc.TFRs, err = wx.GetCachedTFRsForARTCC(artcc, sel.StartTime)
+		} else {
+			nsc.TFRs, err = wx.GetCachedTFRsForTRACON(artcc, nsc.Center, nsc.Range, sel.StartTime)
+		}
+		if err != nil {
+			lg.Warnf("unable to load TFRs for %s: %v", artcc, err)
+		}
+	}
+
+	return nsc, nil
+}
+
 // NewSimConfiguration builds the sim configuration for one of the group's
-// scenarios. lc is a parameter because which traffic a sim is flown with is
-// the caller's to decide. The caller fills in afterwards whatever only it
-// knows: the description users see, the brief, the weather provider, the
-// start time, and the emergencies to draw from.
+// scenarios from the scenario and facility files alone. lc is a parameter
+// because which traffic a sim is flown with is the caller's to decide.
 func (sg *Group) NewSimConfiguration(scenarioName string, lc sim.LaunchConfig) (*sim.NewSimConfiguration, error) {
 	sc, ok := sg.Scenarios[scenarioName]
 	if !ok {
@@ -107,6 +160,7 @@ func (sg *Group) NewSimConfiguration(scenarioName string, lc sim.LaunchConfig) (
 
 	nsc := &sim.NewSimConfiguration{
 		Facility:                   sg.facility(),
+		GroupName:                  sg.Name,
 		ScenarioName:               scenarioName,
 		LaunchConfig:               lc,
 		FacilityAdaptation:         deep.MustCopy(fa),

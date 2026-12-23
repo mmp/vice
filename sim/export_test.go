@@ -53,12 +53,11 @@ func NewTestSim(lg *log.Logger) *Sim {
 		eventStream:   NewEventStream(lg),
 		State: &CommonState{
 			DynamicState: DynamicState{
-				METAR:                map[av.ICAOAirportCode]wx.METAR{},
 				SimTime:              testSimTime,
 				CurrentConsolidation: map[TCW]*TCPConsolidation{tcw: {PrimaryTCP: TCP(freq)}},
 			},
-			Airports:   map[av.ICAOAirportCode]*av.Airport{},
-			VFRRunways: map[av.ICAOAirportCode]av.Runway{},
+			StaticState: StaticState{Airports: map[av.ICAOAirportCode]*av.Airport{}},
+			VFRRunways:  map[av.ICAOAirportCode]av.Runway{},
 		},
 		Aircraft:            map[av.ADSBCallsign]*Aircraft{},
 		DepartureState:      make(map[av.ICAOAirportCode]map[av.RunwayID]*RunwayLaunchState),

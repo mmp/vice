@@ -20,7 +20,7 @@ import (
 func TestSAAs(t *testing.T) {
 	db.InitDB()
 	loadGeomap := func(facility, group string) *Scope {
-		vmf, err := videomaps.LoadLibrary("videomaps/" + facility + ".mappack")
+		vmf, err := videomaps.LoadLibrary(util.GetResourcesFS(), "videomaps/"+facility+".mappack")
 		if err != nil {
 			t.Fatal(err)
 		}

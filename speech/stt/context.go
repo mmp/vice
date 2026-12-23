@@ -269,7 +269,8 @@ func (t *Transcriber) BuildAircraftContext(
 		// Key by telephony (spoken callsign). Use the true CWT category
 		// from the aircraft performance DB rather than the NAS flight plan,
 		// since the user may have changed the flight plan's aircraft type.
-		telephony := speech.GetCallsignSpoken(string(ac.ADSBCallsign), ac.CWTCategory)
+		telephony := speech.GetCallsignSpoken(string(ac.ADSBCallsign),
+			db.DB.AircraftPerformance[ac.AircraftType].Category.CWT)
 
 		// Default addressing form is full callsign
 		sttAc.AddressingForm = sim.AddressingFormFull

@@ -23,7 +23,7 @@ import (
 // so that airline and callsign sampling work.
 func scenarioScheduleTestSim(start Time) *Sim {
 	s := NewTestSim(testLogger())
-	s.StartTime = start
+	s.Selection.StartTime = start.Time()
 	s.STARSComputer = &STARSComputer{}
 	s.State.SimTime = NewSimTime(start.Time().Add(-PrespawnDuration))
 	s.State.LaunchConfig = LaunchConfig{

@@ -48,7 +48,7 @@ func publishedProviderTestSim(t *testing.T, start Time) *Sim {
 	t.Cleanup(func() { db.DB = oldDB })
 
 	s := NewTestSim(testLogger())
-	s.StartTime = start
+	s.Selection.StartTime = start.Time()
 	s.State.NmPerLongitude = 45
 	s.State.SimTime = NewSimTime(start.Time().Add(-PrespawnDuration))
 	s.State.LaunchConfig = LaunchConfig{
@@ -298,7 +298,7 @@ func TestTrafficCountsBinsOperationsByMinute(t *testing.T) {
 		testFlight("DAL5", "KMSP", "KBOS", true, 17, 0), // past the end
 	}
 
-	departures, arrivals, _, err := TrafficCounts(previewLaunchConfig(), previewStart, flights)
+	departures, arrivals, _, err := TrafficCounts(util.GetResourcesFS(), previewLaunchConfig(), previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -324,7 +324,7 @@ func TestTrafficCountsSkipsDisabledFlows(t *testing.T) {
 
 	noDepartures := previewLaunchConfig()
 	noDepartures.DepartureEnabled["KMSP"]["30L"][""] = false
-	departures, arrivals, _, err := TrafficCounts(noDepartures, previewStart, flights)
+	departures, arrivals, _, err := TrafficCounts(util.GetResourcesFS(), noDepartures, previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -337,7 +337,7 @@ func TestTrafficCountsSkipsDisabledFlows(t *testing.T) {
 
 	noArrivals := previewLaunchConfig()
 	noArrivals.InboundFlowEnabled["TEST"]["KMSP"] = false
-	departures, arrivals, _, err = TrafficCounts(noArrivals, previewStart, flights)
+	departures, arrivals, _, err = TrafficCounts(util.GetResourcesFS(), noArrivals, previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -361,7 +361,7 @@ func TestTrafficCountsHonorsPublishedRateScales(t *testing.T) {
 	pad := int(TrafficCountsPad / time.Minute)
 
 	all := previewLaunchConfig()
-	departures, arrivals, _, err := TrafficCounts(all, previewStart, flights)
+	departures, arrivals, _, err := TrafficCounts(util.GetResourcesFS(), all, previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -377,7 +377,7 @@ func TestTrafficCountsHonorsPublishedRateScales(t *testing.T) {
 
 	none := previewLaunchConfig()
 	none.PublishedDepartureRateScale = 0
-	departures, arrivals, _, err = TrafficCounts(none, previewStart, flights)
+	departures, arrivals, _, err = TrafficCounts(util.GetResourcesFS(), none, previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -390,7 +390,7 @@ func TestTrafficCountsHonorsPublishedRateScales(t *testing.T) {
 
 	fast := previewLaunchConfig()
 	fast.PublishedDepartureRateScale = 2
-	departures, arrivals, _, err = TrafficCounts(fast, previewStart, flights)
+	departures, arrivals, _, err = TrafficCounts(util.GetResourcesFS(), fast, previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -413,7 +413,7 @@ func TestTrafficCountsMergesRepeatedRecords(t *testing.T) {
 		testFlight("DAL1", "KMSP", "KORD", true, 14, 12),
 	}
 
-	departures, _, _, err := TrafficCounts(previewLaunchConfig(), previewStart, flights)
+	departures, _, _, err := TrafficCounts(util.GetResourcesFS(), previewLaunchConfig(), previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -427,7 +427,7 @@ func TestTrafficCountsMergesRepeatedRecords(t *testing.T) {
 func TestTrafficCountsRejectsScenarioTraffic(t *testing.T) {
 	lc := previewLaunchConfig()
 	lc.TrafficSource = TrafficSourceScenario
-	if _, _, _, err := TrafficCounts(lc, previewStart, nil); err == nil {
+	if _, _, _, err := TrafficCounts(util.GetResourcesFS(), lc, previewStart, nil); err == nil {
 		t.Error("previewing scenario traffic succeeded, want an error")
 	}
 }
@@ -444,7 +444,7 @@ func TestTrafficCountsSkipsBackgroundTraffic(t *testing.T) {
 	backgroundDepartures.DepartureBackground = map[av.ICAOAirportCode]map[av.RunwayID]map[string]bool{
 		"KMSP": {"30L": {"": true}},
 	}
-	departures, arrivals, _, err := TrafficCounts(backgroundDepartures, previewStart, flights)
+	departures, arrivals, _, err := TrafficCounts(util.GetResourcesFS(), backgroundDepartures, previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -457,7 +457,7 @@ func TestTrafficCountsSkipsBackgroundTraffic(t *testing.T) {
 
 	backgroundArrivals := previewLaunchConfig()
 	backgroundArrivals.InboundFlowBackground = map[string]map[string]bool{"TEST": {"KMSP": true}}
-	departures, arrivals, _, err = TrafficCounts(backgroundArrivals, previewStart, flights)
+	departures, arrivals, _, err = TrafficCounts(util.GetResourcesFS(), backgroundArrivals, previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -487,7 +487,7 @@ func TestTrafficCountsAirportOperations(t *testing.T) {
 		testFlight("SCX1", "KSTP", "KMDW", true, 14, 40),
 	}
 
-	departures, arrivals, operations, err := TrafficCounts(lc, previewStart, flights)
+	departures, arrivals, operations, err := TrafficCounts(util.GetResourcesFS(), lc, previewStart, flights)
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)
 	}
@@ -507,7 +507,7 @@ func TestTrafficCountsKeepsAirportsWithOneWorkedFlow(t *testing.T) {
 	lc.InboundFlowEnabled["QUIET"] = map[string]bool{"KMSP": true}
 	lc.InboundFlowBackground = map[string]map[string]bool{"QUIET": {"KMSP": true}}
 
-	_, arrivals, _, err := TrafficCounts(lc, previewStart,
+	_, arrivals, _, err := TrafficCounts(util.GetResourcesFS(), lc, previewStart,
 		[]traffic.Flight{testFlight("DAL2", "KMSP", "KDEN", false, 14, 20)})
 	if err != nil {
 		t.Fatalf("TrafficCounts: %v", err)

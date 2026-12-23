@@ -9,6 +9,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/scenario"
 	"github.com/mmp/vice/server"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/videomaps"
@@ -44,13 +45,6 @@ func (c *ControlClient) RecycleLaunchAircraft(flight sim.LaunchFlight, callback 
 		ControllerToken: c.controllerToken,
 		Flight:          flight,
 	}, &update, nil), &update, callback))
-}
-
-func (c *ControlClient) AddMETARAirport(airport av.ICAOAirportCode) {
-	c.addCall(makeRPCCall(c.client.Go(server.AddMETARAirportRPC, &server.AddMETARAirportArgs{
-		ControllerToken: c.controllerToken,
-		Airport:         airport,
-	}, nil, nil), nil))
 }
 
 func (c *ControlClient) SendGlobalMessage(message string) {
@@ -294,35 +288,22 @@ func (c *ControlClient) DeleteRestrictionArea(idx int, callback func(error)) {
 	}, &update, nil), &update, callback))
 }
 
-// LoadVideoMapLibrary returns the video map library for filename. It first
-// tries to load from local resources, verifying against the hash advertised
-// by the server in SimState.VideoMapLibraryHashes; on hash mismatch, missing
-// file, or absent hash it falls back to fetching the full library over RPC.
+// LoadVideoMapLibrary returns the video map library in the named file of the
+// resources.
 func (c *ControlClient) LoadVideoMapLibrary(filename string) (*videomaps.Library, error) {
-	if hash, ok := c.State.VideoMapLibraryHashes[filename]; ok {
-		if lib, err := videomaps.HashCheckLoadLibrary(filename, hash); err == nil {
-			return lib, nil
-		}
-	}
-	var vmf videomaps.Library
-	err := c.client.CallWithTimeout(server.GetMapLibraryRPC, &server.MapLibraryArgs{
-		Filename: filename,
-	}, &vmf)
-	return &vmf, err
+	return videomaps.LoadLibrary(c.resources, filename)
 }
 
-// ReloadScenarioBrief fetches the current on-disk markdown for this
-// client's facility from the server and updates the cached
-// State.ScenarioBrief.
+// ReloadScenarioBrief reads the brief of the sim's facility from the
+// resources again and updates State.ScenarioBrief with it. The caller is
+// responsible for parsing the markdown and validating its video map
+// references.
 func (c *ControlClient) ReloadScenarioBrief() error {
-	var result server.ReloadScenarioBriefResult
-	err := c.client.CallWithTimeout(server.ReloadScenarioBriefRPC, server.ReloadScenarioBriefArgs{
-		Facility: c.State.Facility,
-	}, &result)
+	markdown, err := scenario.ReadBrief(c.resources, c.State.Facility)
 	if err != nil {
 		return err
 	}
-	c.State.ScenarioBrief = result.Markdown
+	c.State.ScenarioBrief = markdown
 	return nil
 }
 

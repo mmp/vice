@@ -240,7 +240,7 @@ func (c *NewSimConfiguration) DrawScenarioSelectionUI(p platform.Platform, confi
 			imgui.TableNextRow()
 
 			// Build facility data structures
-			catalogsByFacility := c.selectedServer.GetScenarioCatalogs()
+			catalogsByFacility := c.mgr.ScenarioCatalogs(c.selectedServer, c.lg)
 			allFacilities := util.SortedMapKeys(catalogsByFacility)
 			facilityARTCCs := make(map[string]string, len(catalogsByFacility))
 			for facility, catalogs := range catalogsByFacility {
@@ -422,7 +422,7 @@ func (c *NewSimConfiguration) DrawScenarioSelectionUI(p platform.Platform, confi
 		if !ok || c.joinRequest.SimName == "" {
 			c.joinRequest.SimName, rs = util.FirstSortedMapEntry(runningSims)
 		}
-		controllersForGroup := controlPositionsForGroup(c.selectedServer, rs.GroupName)
+		controllersForGroup := controlPositionsForGroup(c.mgr.ScenarioCatalogs(c.selectedServer, c.lg), rs.GroupName)
 
 		imgui.Text("Available simulations:")
 		flags := imgui.TableFlagsBordersH | imgui.TableFlagsBordersOuterV | imgui.TableFlagsRowBg |
@@ -724,11 +724,11 @@ func controllerDisplayLabel(controllers map[av.ControlPosition]*av.Controller, p
 	return string(pos)
 }
 
-func controlPositionsForGroup(server *client.Server, groupName string) map[sim.TCP]*av.Controller {
-	if server == nil || groupName == "" {
+func controlPositionsForGroup(catalogs map[string]map[string]*scenario.Catalog, groupName string) map[sim.TCP]*av.Controller {
+	if groupName == "" {
 		return nil
 	}
-	for _, groups := range server.GetScenarioCatalogs() {
+	for _, groups := range catalogs {
 		if catalog, ok := groups[groupName]; ok {
 			return catalog.ControlPositions
 		}

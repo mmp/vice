@@ -15,12 +15,11 @@ import (
 	"github.com/mmp/vice/wx"
 )
 
-// The sim's METAR comes in two sets. Its weather stations are those of its
-// airports and the others within its cull distance; their reports, loaded
-// when the sim starts, are all that its weather is drawn from. The reports it
-// shows controllers, in State.METAR, are those of its airports and of any
-// station that an ERAM controller asks to see; asking adds a station to that
-// set only.
+// The sim's weather stations are those of its airports and the others within
+// its cull distance. Their reports, loaded when the sim starts, are all that
+// its weather is drawn from. The sim sends none of them to its clients: each
+// client reads the reports that it shows from its own copy of the bundled
+// METAR.
 
 // metarStations returns the stations whose weather a sim uses, sorted: those
 // of its airports and the others within cull nm of center, that the bundled
@@ -109,7 +108,7 @@ func (s *Sim) metarAt(icao av.ICAOAirportCode) (wx.METAR, bool) {
 		return wx.METAR{}, false
 	}
 	t := s.State.SimTime.Time()
-	if start := s.StartTime.Time(); t.Before(start) {
+	if start := s.Selection.StartTime; t.Before(start) {
 		t = start
 	}
 	return wx.METARForTime(rs, t), true
@@ -165,58 +164,15 @@ func (s *Sim) airportIsVMC(icao av.ICAOAirportCode) bool {
 	return metar.IsVMC()
 }
 
-// updateShownMETAR shows the report in force of each station that the sim
-// shows, and moves an airport's ATIS letter on when its report changes.
-func (s *Sim) updateShownMETAR() {
-	for ap, shown := range s.State.METAR {
-		m, ok := s.metarAt(ap)
-		if !ok {
-			continue
+// updateATIS moves an airport's ATIS letter on when a new report comes into
+// force there. ATISChangedTime holds the time of the report that the airport
+// started with or the sim time of its last change, and a later report's time
+// is after either.
+func (s *Sim) updateATIS() {
+	for ap, letter := range s.State.ATISLetter {
+		if m, ok := s.metarAt(ap); ok && m.Time.After(s.ATISChangedTime[ap].Time()) {
+			s.State.ATISLetter[ap] = string(rune((letter[0]-'A'+1)%26 + 'A'))
+			s.ATISChangedTime[ap] = s.State.SimTime
 		}
-		if shown.Raw != "" && shown.Raw != m.Raw {
-			if cur, ok := s.State.ATISLetter[ap]; ok {
-				s.State.ATISLetter[ap] = string(rune((cur[0]-'A'+1)%26 + 'A'))
-				s.ATISChangedTime[ap] = s.State.SimTime
-			}
-		}
-		s.State.METAR[ap] = m
 	}
-}
-
-// METARWindow reads the day of the airport's METAR reports that starts at the
-// sim's current time from the bundled resources: what AddMETAR adds for it.
-// It returns no reports for an airport the resources have none for.
-func (s *Sim) METARWindow(icao av.ICAOAirportCode) ([]wx.METAR, error) {
-	windows, err := wx.GetMETARWindows([]av.ICAOAirportCode{icao}, s.SimTime().Time(), 24*time.Hour)
-	if err != nil {
-		return nil, err
-	}
-	return windows[icao], nil
-}
-
-// AddMETAR shows the airport's reports, given by metar unless the sim
-// already has them, in future state updates' DynamicState.METAR. They don't
-// become part of the sim's weather. Returns av.ErrUnknownAirport if the ICAO
-// is not in the aviation database; silently no-ops when there are no reports
-// or when the airport's reports are already shown.
-func (s *Sim) AddMETAR(icao av.ICAOAirportCode, metar []wx.METAR) error {
-	if _, ok := db.DB.LookupICAOAirport(icao); !ok {
-		return av.ErrUnknownAirport
-	}
-	if _, ok := s.State.METAR[icao]; ok {
-		return nil
-	}
-	if len(s.METAR[icao]) == 0 {
-		if len(metar) == 0 {
-			return nil
-		}
-		s.METAR[icao] = metar
-	}
-
-	m, _ := s.metarAt(icao)
-	s.State.METAR[icao] = m
-	s.ATISChangedTime[icao] = NewSimTime(m.Time)
-
-	s.publish()
-	return nil
 }

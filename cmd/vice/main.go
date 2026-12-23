@@ -170,7 +170,7 @@ func runListFacilities(lg *log.Logger) error {
 	}
 
 	var e util.ErrorLogger
-	tables := scenario.Load(&e, lg)
+	tables := scenario.Load(util.GetResourcesFS(), &e, lg)
 	if e.HaveErrors() {
 		e.PrintErrors(nil)
 		return fmt.Errorf("scenario loading failed")
@@ -228,7 +228,7 @@ func runSimulation(lg *log.Logger) error {
 	tracon, scenarioName := parts[0], parts[1]
 
 	var e util.ErrorLogger
-	tables := scenario.Load(&e, lg)
+	tables := scenario.Load(util.GetResourcesFS(), &e, lg)
 	if e.HaveErrors() {
 		e.PrintErrors(lg)
 		return fmt.Errorf("scenario loading failed")
@@ -261,7 +261,6 @@ func runSimulation(lg *log.Logger) error {
 	if err := s.SignOn(sim.TCW(rootController), s.AllScenarioPositions()); err != nil {
 		return fmt.Errorf("failed to sign in root controller %s: %w", rootController, err)
 	}
-	state := s.GetUserState()
 	if instructor {
 		s.SetPrivilegedTCW(sim.TCW(rootController), true)
 	}
@@ -271,9 +270,9 @@ func runSimulation(lg *log.Logger) error {
 
 	// Check launch configuration
 	fmt.Println("Departure rates:")
-	godump.Dump(state.LaunchConfig.DepartureRates)
+	godump.Dump(s.State.LaunchConfig.DepartureRates)
 	fmt.Println("Inbound flow rates:")
-	godump.Dump(state.LaunchConfig.InboundFlowRates)
+	godump.Dump(s.State.LaunchConfig.InboundFlowRates)
 
 	startTime := time.Now()
 	s.Prespawn()
@@ -312,6 +311,21 @@ func runReplay(config *Config, configErr error, lg *log.Logger) error {
 	}
 	if s == nil {
 		return fmt.Errorf("no saved simulation found; please configure a scenario in the UI first")
+	}
+
+	// The saved sim has nothing of its scenario's configuration.
+	var e util.ErrorLogger
+	tables := scenario.Load(util.GetResourcesFS(), &e, lg)
+	if e.HaveErrors() {
+		e.PrintErrors(lg)
+		return fmt.Errorf("scenario loading failed")
+	}
+	simConfig, err := tables.NewSimConfiguration(s.Selection, lg)
+	if err != nil {
+		return err
+	}
+	if err := s.RestoreConfiguration(*simConfig, lg); err != nil {
+		return err
 	}
 
 	return s.ReplayScenario(*waypointCommands, *replayDuration, lg)
@@ -363,7 +377,10 @@ func loadSavedSim(mgr *client.ConnectionManager, config *Config,
 	}
 
 	c, err := mgr.LoadLocalSim(s, config.ControllerInitials, lg)
-	if err != nil {
+	if errors.Is(err, sim.ErrScenarioFilesChanged) {
+		lg.Infof("Not restoring the saved sim: %v", err)
+		return nil, nil
+	} else if err != nil {
 		lg.Errorf("Error loading local sim: %v", err)
 		return nil, nil
 	}
@@ -382,10 +399,9 @@ func loadSavedSim(mgr *client.ConnectionManager, config *Config,
 	return c, activeRadarScope
 }
 
-// selectRandomScenario picks a random scenario from the server's catalog
-// and returns a NewSimRequest ready for use with ConnectionManager.CreateNewSim.
-func selectRandomScenario(srv *client.Server) (server.NewSimRequest, error) {
-	catalogs := srv.GetScenarioCatalogs()
+// selectRandomScenario picks a random scenario from the catalogs and returns
+// a NewSimRequest ready for use with ConnectionManager.CreateNewSim.
+func selectRandomScenario(catalogs map[string]map[string]*scenario.Catalog) (server.NewSimRequest, error) {
 
 	type scenarioChoice struct {
 		tracon       string
@@ -419,12 +435,10 @@ func selectRandomScenario(srv *client.Server) (server.NewSimRequest, error) {
 
 	// The server rejects rates over its limits. Clamp them as the new sim
 	// dialog does, in a copy so that the catalog's defaults are left alone.
-	spec := *choice.spec
-	spec.LaunchConfig.ClampRates()
-
 	req := server.MakeNewSimRequest()
 	req.Facility, req.GroupName, req.ScenarioName = choice.tracon, choice.groupName, choice.scenarioName
-	req.ScenarioSpec = &spec
+	req.LaunchConfig = choice.spec.LaunchConfig
+	req.LaunchConfig.ClampRates()
 	return req, nil
 }
 
@@ -454,7 +468,7 @@ func setupFuzzTesting(mgr *client.ConnectionManager, config *Config,
 		srv = mgr.LocalServer
 	}
 
-	req, err := selectRandomScenario(srv)
+	req, err := selectRandomScenario(mgr.ScenarioCatalogs(srv, lg))
 	if err != nil {
 		return nil, err
 	}

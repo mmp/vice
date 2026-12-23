@@ -5,6 +5,8 @@
 package scenario
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io/fs"
@@ -188,16 +190,21 @@ func loadNeighborControllers(configs *facilityConfigCache, filesystem fs.FS, sg 
 	}
 }
 
-// Load loads all of the available scenarios from the resources (including
-// the overlay directory, if there is one) and runs the full startup
+// Load loads all of the available scenarios from the given resources, which
+// are vice's own with or without the overlay directory, and runs the full startup
 // validation pass: the pronunciation files, video map references, arrival
 // spawn altitudes, and emergencies.json. It doesn't try to do any sort of
 // meaningful error handling but it does try to continue on in the presence
 // of errors; all errors will be printed and the program will exit if there
 // are any.  We'd rather force any errors due to invalid scenario definitions
 // to be fixed...
-func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
+func Load(resources fs.StatFS, e *util.ErrorLogger, lg *log.Logger) *Tables {
 	start := time.Now()
+
+	hash, err := hashScenarioFiles(resources)
+	if err != nil {
+		e.Error(err)
+	}
 
 	db.DB.Say.CheckASCII(e)
 
@@ -205,7 +212,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 
 	// First load the scenarios.
 	scenarioGroups := make(map[string]map[string]*Group)
-	briefs := newBriefRegistry()
+	briefs := newBriefRegistry(resources)
 	catalogs := make(map[string]map[string]*Catalog)
 
 	type scenarioWalkItem struct {
@@ -213,7 +220,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 		path       string
 	}
 	var scenarioItems []scenarioWalkItem
-	err := util.WalkResources("scenarios", func(path string, d fs.DirEntry, fs fs.FS, err error) error {
+	err = fs.WalkDir(resources, "scenarios", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			lg.Errorf("error walking scenarios/: %v", err)
 			return nil
@@ -221,7 +228,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 		if d.IsDir() || filepath.Ext(path) != ".json" {
 			return nil
 		}
-		scenarioItems = append(scenarioItems, scenarioWalkItem{fs, path})
+		scenarioItems = append(scenarioItems, scenarioWalkItem{resources, path})
 		return nil
 	})
 
@@ -266,7 +273,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 
 	// Load video map specs (header-only) for validation.
 	mapSpecs := make(map[string]*videomaps.LibrarySpec)
-	err = util.WalkResources("videomaps", func(path string, d fs.DirEntry, fs fs.FS, err error) error {
+	err = fs.WalkDir(resources, "videomaps", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			lg.Errorf("error walking videomaps: %v", err)
 			return nil
@@ -277,7 +284,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 		}
 
 		if strings.HasSuffix(path, ".mappack") {
-			if mapSpecs[path], err = videomaps.LoadLibrarySpec(path); err != nil {
+			if mapSpecs[path], err = videomaps.LoadLibrarySpec(resources, path); err != nil {
 				return fmt.Errorf("%s: %w", path, err)
 			}
 		}
@@ -291,11 +298,11 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 	}
 
 	// validateBriefForFacility runs the facility-has-scenarios check and the brief validation
-	// pipeline, returning the per-videomap hashes and whether the facility is known.
-	validateBriefForFacility := func(facility string, content []byte, e *util.ErrorLogger) (map[string][]byte, bool) {
+	// pipeline, returning whether the facility is known.
+	validateBriefForFacility := func(facility string, content []byte, e *util.ErrorLogger) bool {
 		if _, ok := scenarioGroups[facility]; !ok {
 			e.ErrorString("brief exists for facility %q which has no scenarios", facility)
-			return nil, false
+			return false
 		}
 
 		e.Push(facility + ".md")
@@ -306,21 +313,16 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 			e.ErrorString("%s", msg)
 		}
 
-		videoMapHashes := make(map[string][]byte)
 		for _, filename := range parsed.VideoMapFiles() {
-			if mapSpec, ok := mapSpecs[filename]; !ok {
+			if _, ok := mapSpecs[filename]; !ok {
 				e.ErrorString("Unknown video map file %q referenced in brief", filename)
-			} else if hash, err := mapSpec.Hash(); err != nil {
-				e.ErrorString("Unable to compute hash for video map %q: %v", filename, err)
-			} else {
-				videoMapHashes[filename] = hash
 			}
 		}
-		return videoMapHashes, true
+		return true
 	}
 
 	// Load facility briefs from resources/briefs/<ARTCC>/<facility>.md.
-	err = util.WalkResources("briefs", func(path string, d fs.DirEntry, filesystem fs.FS, err error) error {
+	err = fs.WalkDir(resources, "briefs", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			lg.Errorf("error walking briefs/: %v", err)
 			return nil
@@ -344,10 +346,10 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 			return nil
 		}
 
-		if content, err := fs.ReadFile(filesystem, path); err != nil {
+		if content, err := fs.ReadFile(resources, path); err != nil {
 			e.Error(err)
-		} else if hashes, ok := validateBriefForFacility(facility, content, e); ok {
-			briefs.register(facility, hashes)
+		} else if validateBriefForFacility(facility, content, e) {
+			briefs.register(facility)
 		}
 
 		return nil
@@ -359,13 +361,12 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 	// Phase 1: Load and validate all facility configs by walking the
 	// configurations/ directory. Every .json file is loaded and validated
 	// via Finalize, regardless of whether a scenario references it.
-	resourcesFS := util.GetResourcesFS()
 	type configWalkItem struct {
 		filesystem fs.FS
 		path       string
 	}
 	var configItems []configWalkItem
-	err = util.WalkResources("configurations", func(path string, d fs.DirEntry, filesystem fs.FS, err error) error {
+	err = fs.WalkDir(resources, "configurations", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			lg.Errorf("error walking configurations/: %v", err)
 			return nil
@@ -373,7 +374,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 		if d.IsDir() || filepath.Ext(path) != ".json" {
 			return nil
 		}
-		configItems = append(configItems, configWalkItem{filesystem, path})
+		configItems = append(configItems, configWalkItem{resources, path})
 		return nil
 	})
 
@@ -443,7 +444,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 	coordinationChecked := make(map[string]bool)
 	for _, tracon := range scenarioGroups {
 		for name, sg := range tracon {
-			fc := configs.load(resourcesFS, facilityConfigPath(sg), e)
+			fc := configs.load(resources, facilityConfigPath(sg), e)
 			if fc == nil {
 				delete(tracon, name)
 				continue
@@ -495,7 +496,7 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 			// Load controllers from neighboring facilities.
 			for _, neighborFac := range fc.HandoffIDs {
 				neighbor := string(neighborFac.ID)
-				loadNeighborControllers(configs, resourcesFS, sg, neighbor, fc.HandoffIDs, e)
+				loadNeighborControllers(configs, resources, sg, neighbor, fc.HandoffIDs, e)
 			}
 		}
 	}
@@ -615,28 +616,61 @@ func Load(e *util.ErrorLogger, lg *log.Logger) *Tables {
 	}
 	lg.Infof("Missing V2 in performance database: %s", strings.Join(missing, ", "))
 
-	loadEmergencies(e)
+	emergencies := loadEmergencies(resources, e)
 
-	timetableCatalog, err := traffic.LoadBuiltinTimetables()
+	timetableCatalog, err := traffic.LoadBuiltinTimetables(resources)
 	if err != nil {
 		e.Error(err)
 	} else {
 		attachTimetables(catalogs, scenarioGroups, timetableCatalog, e)
 	}
-	attachHistoricalFlightIntervals(catalogs, lg)
+	attachHistoricalFlightIntervals(resources, catalogs, lg)
 	finalizeTrafficSources(catalogs, e)
 	checkInboundAssignments(scenarioGroups, e)
 	checkDepartureAssignments(scenarioGroups, e)
 	checkATISAirports(scenarioGroups, catalogs, e)
 
 	lg.Infof("scenario.Load total: %s", time.Since(start))
-	return makeTables(scenarioGroups, catalogs, mapSpecs, briefs)
+	return &Tables{
+		Resources:   resources,
+		Hash:        hash,
+		Groups:      scenarioGroups,
+		Catalogs:    catalogs,
+		MapSpecs:    mapSpecs,
+		Briefs:      briefs,
+		Emergencies: emergencies,
+	}
+}
+
+// hashScenarioFiles returns a hash of the names and contents of the scenario
+// and facility configuration files in the resources: the files that a sim's
+// configuration is built from.
+func hashScenarioFiles(resources fs.FS) (string, error) {
+	h := sha256.New()
+	for _, dir := range []string{"scenarios", "configurations"} {
+		err := fs.WalkDir(resources, dir, func(path string, d fs.DirEntry, err error) error {
+			if err != nil || d.IsDir() || filepath.Ext(path) != ".json" {
+				return err
+			}
+			contents, err := fs.ReadFile(resources, path)
+			if err != nil {
+				return err
+			}
+			fmt.Fprintf(h, "%s %d\n", path, len(contents))
+			h.Write(contents)
+			return nil
+		})
+		if err != nil {
+			return "", err
+		}
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
 // ListAllScenarios returns a sorted list of all available scenarios in TRACON/scenario format
 func ListAllScenarios(lg *log.Logger) ([]string, error) {
 	var e util.ErrorLogger
-	tables := Load(&e, lg)
+	tables := Load(util.GetResourcesFS(), &e, lg)
 	if e.HaveErrors() {
 		return nil, fmt.Errorf("failed to load scenarios")
 	}
@@ -661,7 +695,7 @@ func ListAllScenarios(lg *log.Logger) ([]string, error) {
 // don't depend on which have scenarios.)
 func WXFacilities(lg *log.Logger) (wx.Facilities, error) {
 	var e util.ErrorLogger
-	tables := Load(&e, lg)
+	tables := Load(util.GetResourcesFS(), &e, lg)
 	if e.HaveErrors() {
 		e.PrintErrors(lg)
 		return wx.Facilities{}, fmt.Errorf("failed to load scenarios")
@@ -696,11 +730,15 @@ func WXFacilities(lg *log.Logger) (wx.Facilities, error) {
 
 // loadEmergencies loads and validates the emergencies.json resource file.
 // Errors are reported via the ErrorLogger.
-func loadEmergencies(e *util.ErrorLogger) []sim.Emergency {
+func loadEmergencies(resources fs.FS, e *util.ErrorLogger) []sim.Emergency {
 	e.Push("File emergencies.json")
 	defer e.Pop()
 
-	r := util.LoadResource("emergencies.json")
+	r, err := resources.Open("emergencies.json")
+	if err != nil {
+		e.Error(err)
+		return nil
+	}
 	defer r.Close()
 
 	var emap map[string][]sim.Emergency // "emergencies": [ ... ]

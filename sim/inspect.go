@@ -296,7 +296,7 @@ func (ss *CommonState) PublishedTrafficReport(q TrafficQuery) (PublishedTraffic,
 		}
 
 	case TrafficSourceTimetable:
-		catalog, err := traffic.LoadAirportTimetables(q.TimetableAirport)
+		catalog, err := traffic.LoadAirportTimetables(util.GetResourcesFS(), q.TimetableAirport)
 		if err != nil {
 			return PublishedTraffic{}, err
 		}

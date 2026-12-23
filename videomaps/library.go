@@ -68,13 +68,10 @@ type wireERAMEntry struct {
 
 // ---------- LibrarySpec: metadata-only loader -----------------------------
 
-// LibrarySpec carries everything server startup needs to validate
-// scenario references without touching the geometry region. It also
-// remembers the underlying file so callers can compute Hash() lazily.
+// LibrarySpec carries everything scenario loading needs to validate
+// scenario references without touching the geometry region.
 type LibrarySpec struct {
-	header     *wireFileHeader
-	filesystem fs.FS
-	filename   string
+	header *wireFileHeader
 }
 
 // HasMap returns true if name matches a STARS map's Name, or matches
@@ -128,24 +125,10 @@ func (s *LibrarySpec) HasMapGroup(name string) bool {
 	return false
 }
 
-// Hash returns a hash of the underlying video map file.
-func (s *LibrarySpec) Hash() ([]byte, error) {
-	if s == nil {
-		return nil, errors.New("nil LibrarySpec")
-	}
-	f, err := s.filesystem.Open(s.filename)
-	if err != nil {
-		return nil, err
-	}
-	defer f.Close()
-	return util.Hash(f)
-}
-
 // LoadLibrarySpec opens a video map file and decodes only the metadata
 // header, leaving the flate-compressed geometry region untouched.
-func LoadLibrarySpec(path string) (*LibrarySpec, error) {
-	filesystem := mapLibraryFS(path)
-	f, err := filesystem.Open(path)
+func LoadLibrarySpec(resources fs.FS, path string) (*LibrarySpec, error) {
+	f, err := mapLibraryFS(resources, path).Open(path)
 	if err != nil {
 		return nil, err
 	}
@@ -156,11 +139,7 @@ func LoadLibrarySpec(path string) (*LibrarySpec, error) {
 		return nil, err
 	}
 
-	return &LibrarySpec{
-		header:     hdr,
-		filesystem: filesystem,
-		filename:   path,
-	}, nil
+	return &LibrarySpec{header: hdr}, nil
 }
 
 // readMapLibraryHeaderOnly reads just the magic + headerLen + header msgpack
@@ -191,9 +170,10 @@ func readMapLibraryHeaderOnly(f fs.File) (*wireFileHeader, error) {
 
 // ---------- LoadLibrary: full load ---------------------------------
 
-func LoadLibrary(path string) (*Library, error) {
-	filesystem := mapLibraryFS(path)
-	f, err := filesystem.Open(path)
+// LoadLibrary reads the video map file at path in the resources, or in the
+// root file system if path is absolute.
+func LoadLibrary(resources fs.FS, path string) (*Library, error) {
+	f, err := mapLibraryFS(resources, path).Open(path)
 	if err != nil {
 		return nil, err
 	}
@@ -280,24 +260,6 @@ func decodeMapLibrary(contents []byte, path string) (*Library, error) {
 	}
 
 	return lib, nil
-}
-
-// HashCheckLoadLibrary loads the file only if its hash matches.
-func HashCheckLoadLibrary(path string, wantHash []byte) (*Library, error) {
-	filesystem := mapLibraryFS(path)
-	f, err := filesystem.Open(path)
-	if err != nil {
-		return nil, err
-	}
-	gotHash, herr := util.Hash(f)
-	f.Close()
-	if herr != nil {
-		return nil, herr
-	}
-	if !bytesEqual(gotHash, wantHash) {
-		return nil, errors.New("hash mismatch")
-	}
-	return LoadLibrary(path)
 }
 
 // parseMapLibraryHeader runs the magic/length/msgpack validation against
@@ -418,11 +380,11 @@ func SaveLibrary(w io.Writer, lib *Library) error {
 
 // ---------- helpers ----------------------------------------------------
 
-func mapLibraryFS(path string) fs.FS {
+func mapLibraryFS(resources fs.FS, path string) fs.FS {
 	if filepath.IsAbs(path) {
 		return util.RootFS{}
 	}
-	return util.GetResourcesFS()
+	return resources
 }
 
 func combineLabels(a, b string) string {
@@ -437,21 +399,9 @@ func combineLabels(a, b string) string {
 	return a + " " + b
 }
 
-func bytesEqual(a, b []byte) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := range a {
-		if a[i] != b[i] {
-			return false
-		}
-	}
-	return true
-}
-
 // PrintLibrary prints a table of the maps in the given file.
 func PrintLibrary(path string, e *util.ErrorLogger) {
-	vmf, err := LoadLibrary(path)
+	vmf, err := LoadLibrary(util.GetResourcesFS(), path)
 	if err != nil {
 		e.Error(err)
 		return
