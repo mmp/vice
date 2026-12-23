@@ -45,6 +45,13 @@ const (
 	// thousands of messages a minute, even at night.
 	overdueAfter = 5 * time.Minute
 
+	// The health report calls the recorder strained when a feed's messages
+	// take longer than maxLag to arrive, averaged over a minute, or the
+	// machine uses more than maxCPU of its limit over cpuWindow.
+	maxLag    = 10 * time.Second
+	maxCPU    = 0.85
+	cpuWindow = 10 * time.Minute
+
 	// healthAddress is reachable from outside GCE, through the
 	// "wxscrape-health" firewall rule. wxscrape uses ports 8002 and 8003.
 	healthAddress = ":8004"
@@ -55,6 +62,8 @@ const (
 type recorder struct {
 	start    time.Time
 	interval time.Duration
+	cpuLimit float64 // cores, or 0
+	cpu      cpuMeter
 	feeds    []*feedRecorder
 	files    chan file
 	unsaved  chan struct{} // holds one element for each unsaved file
@@ -76,15 +85,17 @@ type file struct {
 // saveFunc saves a file under a path such as "fdps/2026-12-22T17:00:00Z.swim".
 type saveFunc func(ctx context.Context, path string, data []byte) error
 
-func startRecorder(feeds []*swim.Feed, save saveFunc, interval time.Duration) *recorder {
+func startRecorder(feeds []*swim.Feed, save saveFunc, interval time.Duration, cpuLimit float64) *recorder {
 	now := time.Now()
 	r := &recorder{
 		start:    now,
 		interval: interval,
+		cpuLimit: cpuLimit,
 		files:    make(chan file, maxUnsavedFiles),
 		unsaved:  make(chan struct{}, maxUnsavedFiles),
 		stopping: make(chan struct{}),
 	}
+	r.cpu.sample()
 	r.saveCtx, r.cancelSave = context.WithCancel(context.Background())
 	for i, feed := range feeds {
 		f := &feedRecorder{feed: feed, encoder: swim.NewEncoder(feed), start: now}
@@ -184,7 +195,8 @@ func (r *recorder) logStats() {
 			for _, f := range r.feeds {
 				f.logStats()
 			}
-			log.Printf("memory: %s, %d unsaved files", memoryUse(), len(r.unsaved))
+			r.cpu.sample()
+			log.Printf("memory: %s, %d unsaved files; CPU: %s", memoryUse(), len(r.unsaved), r.cpu.describe(r.cpuLimit))
 		case <-r.stopping:
 			return
 		}
@@ -206,6 +218,72 @@ func memoryUse() string {
 	}
 	return fmt.Sprintf("Go heap %.0f MB, Go total %.0f MB, process peak %.0f MB",
 		megabytes(m.HeapAlloc), megabytes(m.Sys-m.HeapReleased), megabytes(peak))
+}
+
+// cpuMeter measures the CPU use of the whole machine. On a GCE machine with
+// shared cores, Linux charges a process for time when the machine wasn't
+// running. The machine's total is much closer to what Google measures and
+// enforces, though about 7% lower.
+type cpuMeter struct {
+	mu      sync.Mutex
+	samples []cpuSample // over cpuWindow, oldest first
+}
+
+type cpuSample struct {
+	when time.Time
+	busy time.Duration // CPU time since boot
+}
+
+// sample adds a measurement. It does nothing on systems other than Linux.
+func (c *cpuMeter) sample() {
+	stat, err := os.ReadFile("/proc/stat")
+	if err != nil {
+		return
+	}
+	if busy, ok := parseBusyTime(string(stat)); ok {
+		c.add(cpuSample{when: time.Now(), busy: busy})
+	}
+}
+
+func (c *cpuMeter) add(s cpuSample) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.samples = append(c.samples, s)
+	// Keep one that is at least cpuWindow old, if there is one.
+	for len(c.samples) > 2 && s.when.Sub(c.samples[1].when) >= cpuWindow {
+		c.samples = c.samples[1:]
+	}
+}
+
+// parseBusyTime returns the time that all CPUs together were busy, from the
+// contents of /proc/stat.
+func parseBusyTime(stat string) (time.Duration, bool) {
+	const tick = 10 * time.Millisecond
+	line, _, _ := strings.Cut(stat, "\n")
+	var user, nice, system, idle, iowait, irq, softirq int64
+	_, err := fmt.Sscanf(line, "cpu %d %d %d %d %d %d %d", &user, &nice, &system, &idle, &iowait, &irq, &softirq)
+	return time.Duration(user+nice+system+irq+softirq) * tick, err == nil
+}
+
+// cores returns the average number of cores in use over cpuWindow.
+func (c *cpuMeter) cores() (float64, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if len(c.samples) < 2 {
+		return 0, false
+	}
+	first, last := c.samples[0], c.samples[len(c.samples)-1]
+	return (last.busy - first.busy).Seconds() / last.when.Sub(first.when).Seconds(), true
+}
+
+func (c *cpuMeter) describe(limit float64) string {
+	cores, ok := c.cores()
+	if !ok {
+		return "not measured"
+	} else if limit == 0 {
+		return fmt.Sprintf("%.2f cores", cores)
+	}
+	return fmt.Sprintf("%.0f%% of limit (%.2f of %.2f cores)", 100*cores/limit, cores, limit)
 }
 
 func megabytes[T int | int64 | uint64](n T) float64 { return float64(n) / (1 << 20) }
@@ -269,6 +347,7 @@ func (f *feedRecorder) logStats() {
 	f.statsMu.Lock()
 	st := f.stats
 	f.stats = feedStats{}
+	f.status.lag = st.lag()
 	f.statsMu.Unlock()
 
 	log.Printf("%s: %s", f.feed.Name, st)
@@ -295,10 +374,14 @@ func (s *feedStats) add(m receivedMessage) {
 	s.lagMax = max(s.lagMax, lag)
 }
 
+// lag returns the average time that messages took to arrive.
+func (s feedStats) lag() time.Duration {
+	return s.lagSum / time.Duration(max(s.messages, 1))
+}
+
 func (s feedStats) String() string {
-	lag := s.lagSum / time.Duration(max(s.messages, 1))
 	return fmt.Sprintf("%d messages/min, %.1f MB/min, %d discard flags, %d invalid, sender lag avg %s max %s",
-		s.messages, megabytes(s.bytes), s.discarded, s.invalid, lag.Round(time.Millisecond), s.lagMax.Round(time.Millisecond))
+		s.messages, megabytes(s.bytes), s.discarded, s.invalid, s.lag().Round(time.Millisecond), s.lagMax.Round(time.Millisecond))
 }
 
 // feedStatus is the part of the health report about one feed.
@@ -307,7 +390,8 @@ type feedStatus struct {
 	lastMessage time.Time
 	lastSave    time.Time
 
-	flows       int // receiving now
+	flows       int           // receiving now
+	lag         time.Duration // average over the last full minute
 	saves       int
 	recent      []string // the last few files saved, most recent first
 	discarded   int
@@ -340,49 +424,63 @@ func (f *feedRecorder) recordSave(path string, err error) {
 	f.status.recent = f.status.recent[:min(maxRecent, len(f.status.recent))]
 }
 
-// writeStatus reports the feed's activity, and returns whether its messages
-// are arriving and its files are being saved.
-func (f *feedRecorder) writeStatus(w io.Writer, interval time.Duration) bool {
+// healthState says how well a feed or the recorder is doing, from best to worst.
+type healthState int
+
+const (
+	healthOK       healthState = iota
+	healthStrained             // working, but close to not keeping up
+	healthStale                // messages aren't arriving or files aren't being saved
+)
+
+func (h healthState) String() string { return [...]string{"ok", "strained", "stale"}[h] }
+
+// writeStatus reports the feed's activity and returns its state.
+func (f *feedRecorder) writeStatus(w io.Writer, interval time.Duration) healthState {
 	f.statsMu.Lock()
 	defer f.statsMu.Unlock()
 
 	st := f.status
 	ago := func(t time.Time) time.Duration { return time.Since(t).Round(time.Second) }
-	ok := ago(st.lastMessage) <= overdueAfter && ago(st.lastSave) <= interval+overdueAfter
-	state := "ok"
-	if !ok {
-		state = "STALE"
+	state := healthOK
+	if ago(st.lastMessage) > overdueAfter || ago(st.lastSave) > interval+overdueAfter {
+		state = healthStale
+	} else if st.lag > maxLag {
+		state = healthStrained
+	}
+	text := state.String()
+	if state != healthOK {
+		text = strings.ToUpper(text)
 	}
 	lastSave := "no saves yet"
 	if st.saves > 0 {
 		lastSave = fmt.Sprintf("last save %s ago", ago(st.lastSave))
 	}
-	fmt.Fprintf(w, "%s: %s, last message %s ago, %s (%d flows, %d saves, %d failures, %d discard flags)\n",
-		f.feed.Name, state, ago(st.lastMessage), lastSave, st.flows, st.saves, st.failures, st.discarded)
+	fmt.Fprintf(w, "%s: %s, last message %s ago, lag %s, %s (%d flows, %d saves, %d failures, %d discard flags)\n",
+		f.feed.Name, text, ago(st.lastMessage), st.lag.Round(100*time.Millisecond), lastSave, st.flows, st.saves, st.failures, st.discarded)
 	for _, s := range st.recent {
 		fmt.Fprintf(w, "  %s\n", s)
 	}
 	if st.failures > 0 {
 		fmt.Fprintf(w, "  last failure %s\n", st.lastFailure)
 	}
-	return ok
+	return state
 }
 
 // ServeHTTP reports the recorder's health as plain text, in the same form as
 // wxscrape does.
 func (r *recorder) ServeHTTP(w http.ResponseWriter, _ *http.Request) {
 	var body strings.Builder
-	ok := true
+	state := healthOK
 	for _, f := range r.feeds {
-		ok = f.writeStatus(&body, r.interval) && ok
+		state = max(state, f.writeStatus(&body, r.interval))
 	}
-	status := "ok"
-	if !ok {
-		status = "stale"
+	if cores, ok := r.cpu.cores(); ok && r.cpuLimit > 0 && cores > maxCPU*r.cpuLimit {
+		state = max(state, healthStrained)
 	}
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	fmt.Fprintf(w, "status: %s\nuptime: %s\n%smemory: %s, %d unsaved files\n", status,
-		time.Since(r.start).Round(time.Second), body.String(), memoryUse(), len(r.unsaved))
+	fmt.Fprintf(w, "status: %s\nuptime: %s\nCPU: %s\n%smemory: %s, %d unsaved files\n", state,
+		time.Since(r.start).Round(time.Second), r.cpu.describe(r.cpuLimit), body.String(), memoryUse(), len(r.unsaved))
 }
 
 // serveHTTP starts the servers for the health report and for profiling. It

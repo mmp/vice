@@ -21,6 +21,8 @@ import (
 	"github.com/mmp/vice/swim"
 )
 
+var testTime = time.Date(2026, 12, 23, 14, 0, 0, 0, time.UTC)
+
 func testFeeds(t *testing.T, names ...string) []*swim.Feed {
 	var feeds []*swim.Feed
 	for _, n := range names {
@@ -54,7 +56,7 @@ func TestFileTimes(t *testing.T) {
 			got[path] = countRecords(t, data)
 			return nil
 		}
-		r := startRecorder(testFeeds(t, "FDPS", "TFDM"), save, 10*time.Minute)
+		r := startRecorder(testFeeds(t, "FDPS", "TFDM"), save, 10*time.Minute, 0)
 		// TFDM's files end at 5, 15, and 25 minutes past the hour. FDPS has no
 		// messages, so it has no files.
 		for range 14 {
@@ -108,7 +110,7 @@ func TestSaveIsRetried(t *testing.T) {
 			saved += countRecords(t, data)
 			return nil
 		}
-		r := startRecorder(testFeeds(t, "TFDM"), save, time.Minute)
+		r := startRecorder(testFeeds(t, "TFDM"), save, time.Minute, 0)
 		for range 10 {
 			r.feeds[0].add(testMessage())
 			time.Sleep(time.Minute)
@@ -154,7 +156,7 @@ func TestHealth(t *testing.T) {
 			}
 			return nil
 		}
-		r := startRecorder(testFeeds(t, "TFDM"), save, 15*time.Minute)
+		r := startRecorder(testFeeds(t, "TFDM"), save, 15*time.Minute, 0)
 		receive := func(minutes int) {
 			for range minutes {
 				r.feeds[0].add(testMessage())
@@ -188,6 +190,66 @@ func TestHealth(t *testing.T) {
 			t.Error(err)
 		}
 	})
+}
+
+func TestStrained(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		save := func(context.Context, string, []byte) error { return nil }
+		r := startRecorder(testFeeds(t, "TFDM"), save, 15*time.Minute, 0.5)
+		expect := func(status, text string) {
+			t.Helper()
+			w := httptest.NewRecorder()
+			r.ServeHTTP(w, nil)
+			if s := w.Body.String(); !strings.HasPrefix(s, "status: "+status+"\n") || !strings.Contains(s, text) {
+				t.Errorf("want status %s and %q, got\n%s", status, text, s)
+			}
+		}
+		receive := func(lag time.Duration) {
+			m := testMessage()
+			m.Sent = m.Sent.Add(-lag)
+			r.feeds[0].add(m)
+			time.Sleep(time.Minute)
+		}
+
+		time.Sleep(time.Second)
+		receive(100 * time.Millisecond)
+		expect("ok", "lag 100ms")
+		receive(20 * time.Second)
+		expect("strained", "TFDM: STRAINED")
+		receive(0)
+		expect("ok", "TFDM: ok")
+
+		// Replace the measurements, which are of the machine running the test.
+		setCores := func(cores float64) {
+			r.cpu.mu.Lock()
+			r.cpu.samples = nil
+			r.cpu.mu.Unlock()
+			for i := range 30 {
+				d := time.Duration(i) * time.Minute
+				r.cpu.add(cpuSample{when: testTime.Add(d), busy: time.Duration(cores * float64(d))})
+			}
+		}
+		setCores(0.4)
+		expect("ok", "CPU: 80% of limit (0.40 of 0.50 cores)")
+		setCores(0.48)
+		expect("strained", "CPU: 96% of limit")
+		if n := len(r.cpu.samples); n != 11 {
+			t.Errorf("%d samples, want 11", n)
+		}
+		if err := r.stop(); err != nil {
+			t.Error(err)
+		}
+	})
+}
+
+func TestParseBusyTime(t *testing.T) {
+	busy, ok := parseBusyTime("cpu  68200 100 13100 246200 3700 5 7900 34 0 0\ncpu0 1 2 3\n")
+	if want := 893050 * time.Millisecond; !ok || busy != want {
+		t.Errorf("got %s, %v; want %s", busy, ok, want)
+	}
+	if _, ok := parseBusyTime("intr 5"); ok {
+		t.Error("no error for bad input")
+	}
 }
 
 func TestKeepReceiving(t *testing.T) {
@@ -234,7 +296,7 @@ func TestKeepReceiving(t *testing.T) {
 func TestStopGivesUp(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		save := func(context.Context, string, []byte) error { return errors.New("not working") }
-		r := startRecorder(testFeeds(t, "TFDM"), save, time.Hour)
+		r := startRecorder(testFeeds(t, "TFDM"), save, time.Hour, 0)
 		r.feeds[0].add(testMessage())
 		start := time.Now()
 		if err := r.stop(); err == nil {

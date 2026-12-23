@@ -10,6 +10,9 @@
 LOG_DIR=$HOME/scrape-logs
 MAX_LOG_BYTES=50000000
 RESTART_DELAY=30 # seconds
+# An e2-small can use half a core all the time; more is for short bursts only.
+# Change this with the machine type. An e2-medium can use 1.0.
+CPU_LIMIT=0.5
 
 cd "$(dirname "$0")/../.." || exit 1
 
@@ -80,7 +83,7 @@ supervise wxscrape ./wxscrape &
 wx=$!
 # Above the limit, Go collects garbage more often rather than using more memory.
 # The limit does not cover the memory that the Solace library uses.
-supervise swimscrape env GOMEMLIMIT=900MiB ./swimscrape &
+supervise swimscrape env GOMEMLIMIT=900MiB ./swimscrape -cpulimit "$CPU_LIMIT" &
 swim=$!
 
 stopping=

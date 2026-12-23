@@ -32,7 +32,7 @@
 // up to 15 minutes of them. An interrupt or SIGTERM saves them first.
 //
 // http://host:8004/health reports whether the feeds are arriving and being
-// saved. run.sh runs swimscrape together with wxscrape on the scraper machine.
+// saved, and whether the machine can keep up with them. run.sh runs swimscrape together with wxscrape on the scraper machine.
 //
 // Usage:
 //
@@ -73,6 +73,7 @@ func main() {
 	prefix := flag.String("prefix", "scrape/swim", "`path` in the bucket to write files under")
 	interval := flag.Duration("interval", 15*time.Minute, "how much time each file covers")
 	duration := flag.Duration("duration", 0, "how long to record; 0 records until interrupted")
+	cpuLimit := flag.Float64("cpulimit", 0, "CPU `cores` that the machine can use without slowing down, for the health report; 0 for no limit")
 	caBundle := flag.String("cabundle", "", "PEM `file` of trusted root certificates (default: the system bundle)")
 	flag.Parse()
 
@@ -112,7 +113,7 @@ func main() {
 		debug.SetGCPercent(50)
 	}
 
-	if err := record(ctx, feeds, save, *interval, *caBundle); err != nil {
+	if err := record(ctx, feeds, save, *interval, *cpuLimit, *caBundle); err != nil {
 		log.Fatal(err)
 	}
 }
@@ -211,7 +212,7 @@ func makeTrustStore(bundle string) (string, error) {
 }
 
 // record records the feeds until ctx is done, and then saves what it has.
-func record(ctx context.Context, feeds []feedConfig, save saveFunc, interval time.Duration, caBundle string) error {
+func record(ctx context.Context, feeds []feedConfig, save saveFunc, interval time.Duration, cpuLimit float64, caBundle string) error {
 	trustStore, err := makeTrustStore(caBundle)
 	if err != nil {
 		return err
@@ -222,7 +223,7 @@ func record(ctx context.Context, feeds []feedConfig, save saveFunc, interval tim
 	for _, fc := range feeds {
 		recorded = append(recorded, fc.Feed)
 	}
-	r := startRecorder(recorded, save, interval)
+	r := startRecorder(recorded, save, interval, cpuLimit)
 	if err := serveHTTP(r); err != nil {
 		return errors.Join(err, r.stop())
 	}
