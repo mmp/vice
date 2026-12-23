@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"path/filepath"
 	"slices"
@@ -238,18 +239,30 @@ func TestConcurrentSignOnsAtOneTCW(t *testing.T) {
 	}
 }
 
+// loadTestScenarios loads the scenarios in the resources. The tests share them
+// because each copy takes about 1 GB, and the update loops of the sims that
+// the tests start keep it in memory after the tests end.
+var loadTestScenarios = sync.OnceValues(func() (*scenario.Tables, error) {
+	db.InitDB()
+	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
+	var e util.ErrorLogger
+	tables := scenario.Load(util.GetResourcesFS(), &e, lg)
+	if e.HaveErrors() {
+		return nil, fmt.Errorf("loading scenarios: %s", e.String())
+	}
+	return tables, nil
+})
+
 // makeTestSimManager returns a SimManager over the scenarios in the
 // resources, with no server to talk to.
 func makeTestSimManager(t *testing.T) (*log.Logger, *SimManager) {
 	t.Helper()
 
-	db.InitDB()
 	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil)), LogDir: t.TempDir()}
 
-	var e util.ErrorLogger
-	tables := scenario.Load(util.GetResourcesFS(), &e, lg)
-	if e.HaveErrors() {
-		t.Fatalf("loading scenarios: %s", e.String())
+	tables, err := loadTestScenarios()
+	if err != nil {
+		t.Fatal(err)
 	}
 
 	sm := &SimManager{
@@ -453,11 +466,13 @@ func TestAddLocalRestoresConfiguration(t *testing.T) {
 		{"changed scenario files", func(s *sim.Sim) { s.ScenarioHash = "another" }, sim.ErrScenarioFilesChanged},
 		{"a missing scenario", func(s *sim.Sim) { s.Selection.ScenarioName = "No such scenario" }, ErrInvalidSimConfiguration},
 	} {
-		if err := json.Unmarshal(saved, &restored); err != nil {
+		// Not into restored, which is a sim that is running.
+		var s *sim.Sim
+		if err := json.Unmarshal(saved, &s); err != nil {
 			t.Fatal(err)
 		}
-		tc.edit(restored)
-		err := sm.AddLocal(&AddLocalRequest{Sim: restored, Initials: "XX"}, &restoredResult)
+		tc.edit(s)
+		err := sm.AddLocal(&AddLocalRequest{Sim: s, Initials: "XX"}, &restoredResult)
 		if !errors.Is(err, tc.want) {
 			t.Errorf("restoring a sim of %s: error is %v, want %v", tc.what, err, tc.want)
 		}
