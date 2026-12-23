@@ -33,6 +33,7 @@ require (
 	golang.org/x/sys v0.47.0
 	google.golang.org/api v0.264.0
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
+	solace.dev/go/messaging v1.10.1
 )
 
 require github.com/mmp/earcut v0.0.0-20260825135629-4f5709f5dc2f
