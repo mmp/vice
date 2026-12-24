@@ -343,6 +343,178 @@
             "sid": "ZIMMR4"
           }
         },
+        "8.HB": {
+          "LUFSE": {
+            "cleared_altitude": 10000,
+            "sid": "DEN3",
+            "waypoints": "KDEN-26/h105 LUFSE V389 ADANE BRK/delete"
+          }
+        },
+        "25.HB": {
+          "TEHRU,HBU": {
+            "cleared_altitude": 23000,
+            "sid": "BAYLR6"
+          },
+          "CHUWY": {
+            "cleared_altitude": 23000,
+            "sid": "CHUWY1"
+          },
+          "WERNR,CONNR": {
+            "cleared_altitude": 23000,
+            "sid": "CONNR8"
+          },
+          "VOAXA": {
+            "cleared_altitude": 23000,
+            "sid": "COORZ7"
+          },
+          "GLL": {
+            "cleared_altitude": 10000,
+            "sid": "DEN3",
+            "waypoints": "KDEN-7/h290 GLL V89 CYS/delete"
+          },
+          "DDRTH": {
+            "cleared_altitude": 23000,
+            "sid": "DDRTH1"
+          },
+          "EEONS,WYNDM": {
+            "cleared_altitude": 10000,
+            "sid": "EEONS8",
+            "initial_heading": 25
+          },
+          "EMMYS,ZIRKL": {
+            "cleared_altitude": 10000,
+            "sid": "EMMYS8",
+            "initial_heading": 25
+          },
+          "GAETR,DUUZE": {
+            "cleared_altitude": 10000,
+            "sid": "EPKEE7",
+            "initial_heading": 105
+          },
+          "SHAYK,EXTAN": {
+            "cleared_altitude": 10000,
+            "sid": "EXTAN7",
+            "initial_heading": 105
+          },
+          "JOBBA,SAABR": {
+            "cleared_altitude": 23000,
+            "sid": "HHOTH2"
+          },
+          "JOPLN,VRONI": {
+            "cleared_altitude": 23000,
+            "sid": "SABTH2"
+          },
+          "SLEEK": {
+            "cleared_altitude": 23000,
+            "sid": "SLEEK2"
+          },
+          "DAAYE,RAITT": {
+            "cleared_altitude": 23000,
+            "sid": "SMMUR2"
+          },
+          "SUDDZ": {
+            "cleared_altitude": 23000,
+            "sid": "SUDDZ1"
+          },
+          "XXWNG": {
+            "cleared_altitude": 23000,
+            "sid": "XXWNG1"
+          },
+          "CHNGY,ZIMMR": {
+            "cleared_altitude": 23000,
+            "sid": "ZIMMR4"
+          }
+        },
+        "34L.HB": {
+          "CHNGY,ZIMMR": {
+            "cleared_altitude": 10000,
+            "sid": "ZIMMR4",
+            "initial_heading": 335
+          },
+          "VOAXA": {
+            "cleared_altitude": 10000,
+            "sid": "COORZ7",
+            "initial_heading": 335
+          }
+        },
+        "34R.HB": {
+          "CHUWY": {
+            "cleared_altitude": 23000,
+            "sid": "CHUWY1"
+          },
+          "GLL": {
+            "cleared_altitude": 10000,
+            "sid": "DEN3",
+            "waypoints": "KDEN-16L/h025 GLL V89 CYS/delete"
+          },
+          "DDRTH": {
+            "cleared_altitude": 23000,
+            "sid": "DDRTH1"
+          },
+          "JOBBA,SAABR": {
+            "cleared_altitude": 23000,
+            "sid": "HHOTH2"
+          },
+          "XXWNG": {
+            "cleared_altitude": 23000,
+            "sid": "XXWNG1"
+          },
+          "EEONS,WYNDM": {
+            "cleared_altitude": 10000,
+            "sid": "EEONS8",
+            "initial_heading": 25
+          },
+          "EMMYS,ZIRKL": {
+            "cleared_altitude": 10000,
+            "sid": "EMMYS8",
+            "initial_heading": 25
+          }
+        },
+        "17L.HB": {
+          "SHAYK,EXTAN": {
+            "cleared_altitude": 10000,
+            "sid": "EXTAN7",
+            "initial_heading": 135
+          },
+          "GAETR,DUUZE": {
+            "cleared_altitude": 10000,
+            "sid": "EPKEE7",
+            "initial_heading": 135
+          }
+        },
+        "17R.HB": {
+          "LUFSE": {
+            "cleared_altitude": 10000,
+            "sid": "DEN3",
+            "waypoints": "KDEN-35L/h135 LUFSE V389 ADANE BRK/delete"
+          },
+          "JOPLN,VRONI": {
+            "cleared_altitude": 23000,
+            "sid": "SABTH2"
+          },
+          "SLEEK": {
+            "cleared_altitude": 23000,
+            "sid": "SLEEK2"
+          },
+          "DAAYE,RAITT": {
+            "cleared_altitude": 23000,
+            "sid": "SMMUR2"
+          },
+          "SUDDZ": {
+            "cleared_altitude": 23000,
+            "sid": "SUDDZ1"
+          },
+          "TEHRU,HBU": {
+            "cleared_altitude": 10000,
+            "sid": "BAYLR6",
+            "initial_heading": 190
+          },
+          "WERNR,CONNR": {
+            "cleared_altitude": 10000,
+            "sid": "CONNR8",
+            "initial_heading": 190
+          }
+        },
         "34L": {
           "TEHRU,HBU": {
             "cleared_altitude": 23000,
@@ -13044,6 +13216,452 @@
       ],
       "wind": {
         "direction": "165-225"
+      }
+    },
+    "Honey Badger (Arrival Priority)": {
+      "arrival_runways": [
+        {
+          "airport": "KDEN",
+          "runway": "16L"
+        },
+        {
+          "airport": "KDEN",
+          "runway": "16R"
+        },
+        {
+          "airport": "KDEN",
+          "runway": "35L"
+        },
+        {
+          "airport": "KDEN",
+          "runway": "35R"
+        },
+        {
+          "airport": "KAPA",
+          "runway": "35R"
+        },
+        {
+          "airport": "KBJC",
+          "runway": "30L"
+        },
+        {
+          "airport": "KBJC",
+          "runway": "30R"
+        },
+        {
+          "airport": "KBKF",
+          "runway": "32"
+        },
+        {
+          "airport": "KCFO",
+          "runway": "35"
+        },
+        {
+          "airport": "KFNL",
+          "runway": "33"
+        },
+        {
+          "airport": "KGXY",
+          "runway": "35"
+        }
+      ],
+      "inbound_rates": {
+        "AALLE4": {
+          "KDEN": 14
+        },
+        "CLASH5": {
+          "KDEN": 14
+        },
+        "FLATI5": {
+          "KDEN": 14
+        },
+        "LAWGR4": {
+          "KDEN": 14
+        },
+        "LONGZ4": {
+          "KDEN": 14
+        },
+        "NIIXX4": {
+          "KDEN": 14
+        },
+        "SSKII4": {
+          "KDEN": 14
+        },
+        "TBARR4": {
+          "KDEN": 14
+        },
+        "RAMMS8": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "LARKS3": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "TOMSN9": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "LANDR3": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "POWDR1": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "DANDD1": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "QUAIL1": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "BRNKO4": {
+          "KAPA": 2,
+          "KBJC": 2
+        },
+        "DUNNN6": {
+          "KAPA": 2,
+          "KBJC": 2,
+          "KFNL": 2,
+          "KGXY": 1
+        },
+        "PINNR4": {
+          "KAPA": 2,
+          "KBJC": 2,
+          "KFNL": 2,
+          "KGXY": 1
+        },
+        "ZOMBZ6": {
+          "KAPA": 2
+        },
+        "COS Arrivals/Overflights": {
+          "KDEN": 5,
+          "overflights": 5
+        },
+        "CYS Arrivals/Overflights": {
+          "KDEN": 2,
+          "KAPA": 1,
+          "KBJC": 1,
+          "KBKF": 1,
+          "KCFO": 1,
+          "KFNL": 1,
+          "KGXY": 1
+        }
+      },
+      "configuration": "ALL",
+      "departure_runways": [
+        {
+          "airport": "KDEN",
+          "category": "EAST",
+          "rate": 20,
+          "runway": "8"
+        },
+        {
+          "airport": "KDEN",
+          "category": "NORTH_EAST",
+          "rate": 10,
+          "runway": "8"
+        },
+        {
+          "airport": "KDEN",
+          "category": "NORTH_WEST",
+          "rate": 10,
+          "runway": "8"
+        },
+        {
+          "airport": "KDEN",
+          "category": "SOUTH_EAST",
+          "rate": 2,
+          "runway": "8.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "SOUTH_EAST",
+          "rate": 8,
+          "runway": "25.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "SOUTH_WEST",
+          "rate": 10,
+          "runway": "25.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "WEST",
+          "rate": 20,
+          "runway": "25.HB"
+        },
+        {
+          "airport": "KAPA",
+          "rate": 8,
+          "runway": "35R"
+        },
+        {
+          "airport": "KBJC",
+          "rate": 6,
+          "runway": "30R"
+        },
+        {
+          "airport": "KBKF",
+          "rate": 2,
+          "runway": "32"
+        },
+        {
+          "airport": "KCFO",
+          "rate": 2,
+          "runway": "35"
+        },
+        {
+          "airport": "KFNL",
+          "rate": 4,
+          "runway": "33"
+        },
+        {
+          "airport": "KGXY",
+          "rate": 2,
+          "runway": "35"
+        }
+      ],
+      "wind": {
+        "speed": "10-"
+      }
+    },
+    "Honey Badger (Departure Priority)": {
+      "arrival_runways": [
+        {
+          "airport": "KDEN",
+          "runway": "7"
+        },
+        {
+          "airport": "KDEN",
+          "runway": "26"
+        },
+        {
+          "airport": "KAPA",
+          "runway": "17L"
+        },
+        {
+          "airport": "KBJC",
+          "runway": "12L"
+        },
+        {
+          "airport": "KBKF",
+          "runway": "14"
+        },
+        {
+          "airport": "KCFO",
+          "runway": "17"
+        },
+        {
+          "airport": "KFNL",
+          "runway": "15"
+        },
+        {
+          "airport": "KGXY",
+          "runway": "17"
+        }
+      ],
+      "inbound_rates": {
+        "AALLE4": {
+          "KDEN": 8
+        },
+        "CLASH5": {
+          "KDEN": 8
+        },
+        "FLATI5": {
+          "KDEN": 8
+        },
+        "LAWGR4": {
+          "KDEN": 8
+        },
+        "LONGZ4": {
+          "KDEN": 8
+        },
+        "NIIXX4": {
+          "KDEN": 8
+        },
+        "SSKII4": {
+          "KDEN": 8
+        },
+        "TBARR4": {
+          "KDEN": 8
+        },
+        "RAMMS8": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "LARKS3": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "TOMSN9": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "LANDR3": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "POWDR1": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "DANDD1": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "QUAIL1": {
+          "KAPA": 0,
+          "KBJC": 0,
+          "KFNL": 0,
+          "KGXY": 0
+        },
+        "BRNKO4": {
+          "KAPA": 2,
+          "KBJC": 2
+        },
+        "DUNNN6": {
+          "KAPA": 2,
+          "KBJC": 2,
+          "KFNL": 2,
+          "KGXY": 1
+        },
+        "PINNR4": {
+          "KAPA": 2,
+          "KBJC": 2,
+          "KFNL": 2,
+          "KGXY": 1
+        },
+        "ZOMBZ6": {
+          "KAPA": 2
+        },
+        "COS Arrivals/Overflights": {
+          "KDEN": 5,
+          "overflights": 5
+        },
+        "CYS Arrivals/Overflights": {
+          "KDEN": 2,
+          "KAPA": 1,
+          "KBJC": 1,
+          "KBKF": 1,
+          "KCFO": 1,
+          "KFNL": 1,
+          "KGXY": 1
+        }
+      },
+      "configuration": "ALL",
+      "departure_runways": [
+        {
+          "airport": "KDEN",
+          "category": "WEST",
+          "rate": 14,
+          "runway": "34L.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "WEST",
+          "rate": 14,
+          "runway": "17R.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "NORTH_EAST",
+          "rate": 14,
+          "runway": "34R.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "NORTH_WEST",
+          "rate": 14,
+          "runway": "34R.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "EAST",
+          "rate": 14,
+          "runway": "34R.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "EAST",
+          "rate": 14,
+          "runway": "17L.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "SOUTH_EAST",
+          "rate": 14,
+          "runway": "17R.HB"
+        },
+        {
+          "airport": "KDEN",
+          "category": "SOUTH_WEST",
+          "rate": 14,
+          "runway": "17R.HB"
+        },
+        {
+          "airport": "KAPA",
+          "rate": 8,
+          "runway": "17L"
+        },
+        {
+          "airport": "KBJC",
+          "rate": 6,
+          "runway": "12L"
+        },
+        {
+          "airport": "KBKF",
+          "rate": 2,
+          "runway": "14"
+        },
+        {
+          "airport": "KCFO",
+          "rate": 2,
+          "runway": "17"
+        },
+        {
+          "airport": "KFNL",
+          "rate": 4,
+          "runway": "15"
+        },
+        {
+          "airport": "KGXY",
+          "rate": 2,
+          "runway": "17"
+        }
+      ],
+      "wind": {
+        "speed": "10-"
       }
     },
     "FR Land North": {
