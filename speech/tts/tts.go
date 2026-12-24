@@ -11,7 +11,11 @@ package tts
 
 #cgo darwin LDFLAGS: ${SRCDIR}/../../sherpa-onnx/build_go/_deps/onnxruntime-src/lib/libonnxruntime.a -lstdc++ -framework Foundation -framework Accelerate
 #cgo linux LDFLAGS: ${SRCDIR}/../../sherpa-onnx/build_go/_deps/onnxruntime-src/lib/libonnxruntime.a -lstdc++ -lpthread -ldl
-#cgo windows LDFLAGS: -L${SRCDIR}/../../sherpa-onnx/build_go/lib -lsherpa-onnx-c-api -L${SRCDIR}/../../sherpa-onnx/build_go/_deps/onnxruntime-src/lib -lonnxruntime -static-libstdc++ -static-libgcc
+// This names the DLLs because older versions of Go reject a path to a .lib file.
+// A -L flag does not work either: starting with Go 1.26.11 and 1.27.4, cgo checks
+// every library in the directory, and it rejects the static libraries that MSVC
+// built with link-time optimization.
+#cgo windows LDFLAGS: ${SRCDIR}/../../windows/sherpa-onnx-c-api.dll ${SRCDIR}/../../windows/onnxruntime.dll -static-libstdc++ -static-libgcc
 
 #include <c-api.h>
 #include <onnxruntime_c_api.h>
