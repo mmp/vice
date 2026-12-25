@@ -545,9 +545,12 @@ const (
 // uiHandlePTTKey handles push-to-talk key or mouse button input for STT
 // recording.
 func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, config *Config, lg *log.Logger) {
-	pttKey := config.UserPTTKey
-	if pttKey == imgui.KeyNone {
-		return
+	pttDown := false
+	if config.UserPTTKey != imgui.KeyNone {
+		pttDown = imgui.IsKeyDown(config.UserPTTKey)
+	}
+	if config.UserPTTJoystick.JoystickGUID != "" {
+		pttDown = p.GetJoystickButtonState(config.UserPTTJoystick)
 	}
 
 	// Ensure background capture is running for preroll buffer.
@@ -564,12 +567,12 @@ func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, co
 
 	// A key that goes down again during the release tail continues the
 	// same transmission.
-	if imgui.IsKeyDown(pttKey) {
+	if pttDown {
 		ui.pttReleaseTime = time.Time{}
 	}
 
 	// Start on initial press (ignore repeats by checking our own flags)
-	if imgui.IsKeyDown(pttKey) && !ui.pttRecording && !ui.pttGarbling && !ui.pttMicFailed && !ui.testPTTActive {
+	if pttDown && !ui.pttRecording && !ui.pttGarbling && !ui.pttMicFailed && !ui.testPTTActive {
 		if p.IsPlayingSpeech() && p.RemainingSpeechDuration() > pttSpeechGraceWindow {
 			// Audio is playing - garble it instead of recording
 			p.SetSpeechGarbled(true)
@@ -614,7 +617,7 @@ func uiHandlePTTKey(p platform.Platform, controlClient *client.ControlClient, co
 	}
 
 	// Detect release
-	if !imgui.IsKeyDown(pttKey) {
+	if !pttDown {
 		ui.pttMicFailed = false
 		if ui.pttGarbling {
 			// Was garbling - stop garbling
