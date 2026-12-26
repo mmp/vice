@@ -129,13 +129,13 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 	ui.openSTTSettings = false
 	if client.IsSTTAvailable() && imgui.CollapsingHeaderBoolPtr("Speech to Text", nil) {
 		// Push-to-talk key
-		keyName := "None"
 		if config.UserPTTKey == imgui.KeyNone && config.UserPTTJoystick.JoystickGUID == "" {
 			config.UserPTTKey = imgui.KeySemicolon
 		}
+		var keyName string
 		if config.UserPTTKey != imgui.KeyNone {
-			keyName = imgui.KeyName(config.UserPTTKey)
-		} else if config.UserPTTJoystick.JoystickGUID != "" {
+			keyName = platform.GetImGuiKeyName(config.UserPTTKey)
+		} else {
 			keyName = platform.GetJoystickButtonName(config.UserPTTJoystick)
 		}
 
@@ -148,7 +148,7 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 			if kb := p.GetKeyboard(); kb != nil {
 				for key := range kb.Pressed {
 					config.UserPTTKey = key
-					config.UserPTTJoystick.JoystickGUID = ""
+					config.UserPTTJoystick = platform.JoystickButton{}
 					ui.pttCapture = false
 					break
 				}
@@ -157,7 +157,7 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 			for _, b := range []imgui.Key{imgui.KeyMouseX1, imgui.KeyMouseX2} {
 				if imgui.IsKeyPressedBool(b) {
 					config.UserPTTKey = b
-					config.UserPTTJoystick.JoystickGUID = ""
+					config.UserPTTJoystick = platform.JoystickButton{}
 					ui.pttCapture = false
 					break
 				}
@@ -176,6 +176,7 @@ func uiDrawSettingsWindow(c *client.ControlClient, config *Config, activeRadarSc
 			imgui.SameLine()
 			if imgui.Button("Clear") {
 				config.UserPTTKey = imgui.KeyNone
+				config.UserPTTJoystick = platform.JoystickButton{}
 			}
 		}
 

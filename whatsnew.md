@@ -2,6 +2,7 @@
 - Scenario updates: I90 (Ethan Hawes), S56 (Elliott B), ZJX, F11, D01 (Jud Lopez), MYR (Jake), ZOA (Crepe)
 - Added support for IFR to uncontrolled airports (release requests, void times, etc.)
 - Added a warning when the microphone is not picking up speech
+- Added support for using joystick buttons for STT (Dennis G)
 - Control instructions
   - Added the `RWY` command to assign an arrival's runway (which may set a STAR transition)
   - Added "unable" (`UN`) for VFR flight following requests
