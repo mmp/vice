@@ -1,0 +1,2743 @@
+{
+  "name": "Razorback ATCT/TRACON (FSM)",
+  "tracon": "FSM",
+  "default_scenario": "Northeast",
+  "airports": {
+    "KXNA": {
+      "approaches": {
+        "I34R": {
+          "cifp_id": "I34R"
+        },
+        "R34R": {
+          "cifp_id": "R34R"
+        },
+        "I16L": {
+          "cifp_id": "I16L"
+        },
+        "R16L": {
+          "cifp_id": "R16L"
+        }
+      },
+      "tower_list": 1,
+      "departure_routes": {
+        "34R": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KROG": {
+            "assigned_altitude": 5000,
+            "sid": "HIFIL9",
+            "waypoint_actions": {
+              "KXNA-16L": "h339"
+            }
+          }
+        },
+        "16L": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KROG": {
+            "assigned_altitude": 5000,
+            "sid": "HIFIL9",
+            "waypoint_actions": {
+              "KXNA-34R": "h180"
+            }
+          }
+        },
+        "34L": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KROG": {
+            "assigned_altitude": 5000,
+            "waypoints": "KXNA-16R/h339"
+          }
+        },
+        "16R": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KROG": {
+            "assigned_altitude": 5000,
+            "waypoints": "KXNA-34L/h159"
+          }
+        }
+      },
+      "departure_runways_as_one": ["34L,34R", "16L,16R"],
+      "traffic_routes": {
+        "departures": {
+          "KCLT": "RZC PLIED BNA TAZZA FILPZ7",
+          "KATL": "MEM HUTCC KNSAW RUSSA GLAVN2"
+        }
+      }
+    },
+    "KFSM": {
+      "approaches": {
+        "I8": {
+          "cifp_id": "I8"
+        },
+        "R8": {
+          "cifp_id": "R8"
+        },
+        "IZ26": {
+          "cifp_id": "IZ26"
+        },
+        "R26": {
+          "cifp_id": "R26"
+        }
+      },
+      "tower_list": 2,
+      "departure_routes": {
+        "8": {
+          "KOMMA,OKM,MAGGA,MUSLE,PINNE": {
+            "assigned_altitude": 5000,
+            "waypoints": "KFSM-26/h075"
+          }
+        },
+        "26": {
+          "KOMMA,OKM,MAGGA,MUSLE,PINNE": {
+            "assigned_altitude": 5000,
+            "waypoints": "KFSM-8/h255"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 3
+        },
+        "routes": [
+          {
+            "name": "KFSM-KROG_01",
+            "destination": "KROG",
+            "rate": 1,
+            "fleet": "GAsinglepiston",
+            "waypoints": "IXNEL/a5500 CHESO/a5500 BOYLE/a5500 KROG/land",
+            "description": "User-specified VFR cross-country route at 5500 ft MSL."
+          }
+        ]
+      }
+    },
+    "KFYV": {
+      "approaches": {
+        "R34": {
+          "cifp_id": "R34"
+        },
+        "R16": {
+          "cifp_id": "R16"
+        },
+        "L16": {
+          "cifp_id": "L16"
+        }
+      },
+      "tower_list": 3,
+      "departure_routes": {
+        "34": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KASG": {
+            "assigned_altitude": 5000,
+            "waypoints": "KFYV-16/h347"
+          }
+        },
+        "16": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KASG": {
+            "assigned_altitude": 5000,
+            "waypoints": "KFYV-34/h180"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 3
+        },
+        "routes": [
+          {
+            "name": "KFYV-KFSM_01",
+            "destination": "KFSM",
+            "rate": 1,
+            "fleet": "GAsinglepiston",
+            "waypoints": "BARKK/a4500 CHESO/a4500 AYUWU/a4500 KFSM/land",
+            "description": "User-specified VFR cross-country route at 4500 ft MSL."
+          }
+        ]
+      }
+    },
+    "KASG": {
+      "approaches": {
+        "R36": {
+          "cifp_id": "R36"
+        },
+        "I18": {
+          "cifp_id": "I18"
+        },
+        "R18": {
+          "cifp_id": "R18"
+        }
+      },
+      "tower_list": 4,
+      "departure_routes": {
+        "36": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KROG": {
+            "assigned_altitude": 4000,
+            "sid": "ASG5"
+          }
+        },
+        "18": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KROG": {
+            "assigned_altitude": 4000,
+            "sid": "ASG5",
+            "waypoint_actions": {
+              "KASG-36": "h120"
+            }
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 3
+        },
+        "routes": [
+          {
+            "name": "KASG-KJLN_01",
+            "destination": "KJLN",
+            "rate": 1,
+            "fleet": "GAsinglepiston",
+            "waypoints": "RZC/a3500 T411 DROOP/a3500 KJLN/land",
+            "description": "User-specified VFR cross-country route at 3500 ft MSL."
+          }
+        ]
+      }
+    },
+    "KROG": {
+      "approaches": {
+        "R2": {
+          "cifp_id": "R2"
+        },
+        "I20": {
+          "cifp_id": "I20"
+        },
+        "R20": {
+          "cifp_id": "R20"
+        }
+      },
+      "tower_list": 5,
+      "departure_routes": {
+        "2": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KXNA,KSLG": {
+            "assigned_altitude": 3000,
+            "sid": "ROG4"
+          }
+        },
+        "20": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT,KXNA,KSLG": {
+            "assigned_altitude": 3000,
+            "sid": "ROG4",
+            "waypoint_actions": {
+              "KROG-2": "h183"
+            }
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 3
+        }
+      }
+    },
+    "KVBT": {
+      "approaches": {
+        "R18": {
+          "cifp_id": "R18"
+        },
+        "R36": {
+          "cifp_id": "R36"
+        }
+      },
+      "departure_routes": {
+        "36": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT": {
+            "assigned_altitude": 3000,
+            "sid": "BENTN7"
+          }
+        },
+        "18": {
+          "OKM,TUL,FSM,BVO,SGF,RZC,PLIED,MEM,HRO,DGD,LIT,HOT": {
+            "assigned_altitude": 3000,
+            "sid": "BENTN7"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 1
+        },
+        "routes": [
+          {
+            "name": "KVBT-KFLP_01",
+            "destination": "KFLP",
+            "rate": 1,
+            "fleet": "GAsinglepiston",
+            "waypoints": "GAMPS/a7500 TEEUP/a7500 PPAMM/a7500 HUTOK/a7500 KFLP/land",
+            "description": "User-specified VFR cross-country route at 7500 ft MSL."
+          }
+        ]
+      }
+    },
+    "KSLG": {
+      "approaches": {
+        "R18": {
+          "cifp_id": "R18"
+        },
+        "R36": {
+          "cifp_id": "R36"
+        }
+      },
+      "departure_routes": {
+        "36": {
+          "OKM": {
+            "cleared_altitude": 5000,
+            "waypoints": "OKM"
+          },
+          "TUL": {
+            "cleared_altitude": 5000,
+            "waypoints": "TUL"
+          },
+          "FSM": {
+            "cleared_altitude": 5000,
+            "waypoints": "FSM"
+          },
+          "BVO": {
+            "cleared_altitude": 5000,
+            "waypoints": "BVO"
+          },
+          "SGF": {
+            "cleared_altitude": 5000,
+            "waypoints": "SGF"
+          },
+          "RZC": {
+            "cleared_altitude": 5000,
+            "waypoints": "RZC"
+          },
+          "PLIED": {
+            "cleared_altitude": 5000,
+            "waypoints": "PLIED"
+          },
+          "MEM": {
+            "cleared_altitude": 5000,
+            "waypoints": "MEM"
+          },
+          "HRO": {
+            "cleared_altitude": 5000,
+            "waypoints": "HRO"
+          },
+          "DGD": {
+            "cleared_altitude": 5000,
+            "waypoints": "DGD"
+          },
+          "LIT": {
+            "cleared_altitude": 5000,
+            "waypoints": "LIT"
+          },
+          "HOT": {
+            "cleared_altitude": 5000,
+            "waypoints": "HOT"
+          },
+          "KROG": {
+            "cleared_altitude": 5000,
+            "waypoints": "KROG"
+          }
+        },
+        "18": {
+          "OKM": {
+            "cleared_altitude": 5000,
+            "waypoints": "OKM"
+          },
+          "TUL": {
+            "cleared_altitude": 5000,
+            "waypoints": "TUL"
+          },
+          "FSM": {
+            "cleared_altitude": 5000,
+            "waypoints": "FSM"
+          },
+          "BVO": {
+            "cleared_altitude": 5000,
+            "waypoints": "BVO"
+          },
+          "SGF": {
+            "cleared_altitude": 5000,
+            "waypoints": "SGF"
+          },
+          "RZC": {
+            "cleared_altitude": 5000,
+            "waypoints": "RZC"
+          },
+          "PLIED": {
+            "cleared_altitude": 5000,
+            "waypoints": "PLIED"
+          },
+          "MEM": {
+            "cleared_altitude": 5000,
+            "waypoints": "MEM"
+          },
+          "HRO": {
+            "cleared_altitude": 5000,
+            "waypoints": "HRO"
+          },
+          "DGD": {
+            "cleared_altitude": 5000,
+            "waypoints": "DGD"
+          },
+          "LIT": {
+            "cleared_altitude": 5000,
+            "waypoints": "LIT"
+          },
+          "HOT": {
+            "cleared_altitude": 5000,
+            "waypoints": "HOT"
+          },
+          "KROG": {
+            "cleared_altitude": 5000,
+            "waypoints": "KROG"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 1
+        }
+      }
+    },
+    "KJSV": {
+      "approaches": {
+        "R36": {
+          "cifp_id": "R36"
+        }
+      },
+      "departure_routes": {
+        "36": {
+          "KOMMA": {
+            "cleared_altitude": 5000,
+            "waypoints": "KOMMA"
+          },
+          "OKM": {
+            "cleared_altitude": 5000,
+            "waypoints": "OKM"
+          },
+          "MAGGA": {
+            "cleared_altitude": 5000,
+            "waypoints": "MAGGA"
+          },
+          "MUSLE": {
+            "cleared_altitude": 5000,
+            "waypoints": "MUSLE"
+          },
+          "PINNE": {
+            "cleared_altitude": 5000,
+            "waypoints": "PINNE"
+          }
+        },
+        "18": {
+          "KOMMA": {
+            "cleared_altitude": 5000,
+            "waypoints": "KOMMA"
+          },
+          "OKM": {
+            "cleared_altitude": 5000,
+            "waypoints": "OKM"
+          },
+          "MAGGA": {
+            "cleared_altitude": 5000,
+            "waypoints": "MAGGA"
+          },
+          "MUSLE": {
+            "cleared_altitude": 5000,
+            "waypoints": "MUSLE"
+          },
+          "PINNE": {
+            "cleared_altitude": 5000,
+            "waypoints": "PINNE"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 1
+        }
+      }
+    },
+    "KRKR": {
+      "approaches": {
+        "R18": {
+          "cifp_id": "R18"
+        },
+        "R36": {
+          "cifp_id": "R36"
+        }
+      },
+      "departure_routes": {
+        "36": {
+          "KOMMA": {
+            "cleared_altitude": 5000,
+            "waypoints": "KOMMA"
+          },
+          "OKM": {
+            "cleared_altitude": 5000,
+            "waypoints": "OKM"
+          },
+          "MAGGA": {
+            "cleared_altitude": 5000,
+            "waypoints": "MAGGA"
+          },
+          "MUSLE": {
+            "cleared_altitude": 5000,
+            "waypoints": "MUSLE"
+          },
+          "PINNE": {
+            "cleared_altitude": 5000,
+            "waypoints": "PINNE"
+          }
+        },
+        "18": {
+          "KOMMA": {
+            "cleared_altitude": 5000,
+            "waypoints": "KOMMA"
+          },
+          "OKM": {
+            "cleared_altitude": 5000,
+            "waypoints": "OKM"
+          },
+          "MAGGA": {
+            "cleared_altitude": 5000,
+            "waypoints": "MAGGA"
+          },
+          "MUSLE": {
+            "cleared_altitude": 5000,
+            "waypoints": "MUSLE"
+          },
+          "PINNE": {
+            "cleared_altitude": 5000,
+            "waypoints": "PINNE"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 1
+        }
+      }
+    },
+    "7M5": {
+      "approaches": {
+        "R4": {
+          "cifp_id": "R4"
+        }
+      },
+      "departure_routes": {
+        "4": {
+          "FSM": {
+            "cleared_altitude": 3000,
+            "waypoints": "FSM"
+          }
+        },
+        "22": {
+          "FSM": {
+            "cleared_altitude": 3000,
+            "waypoints": "FSM"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 1
+        }
+      }
+    },
+    "5M5": {
+      "approaches": {
+        "R13": {
+          "cifp_id": "R13"
+        }
+      },
+      "departure_routes": {
+        "31": {
+          "OKM": {
+            "cleared_altitude": 5000,
+            "waypoints": "OKM"
+          },
+          "TUL": {
+            "cleared_altitude": 5000,
+            "waypoints": "TUL"
+          },
+          "FSM": {
+            "cleared_altitude": 5000,
+            "waypoints": "FSM"
+          },
+          "BVO": {
+            "cleared_altitude": 5000,
+            "waypoints": "BVO"
+          },
+          "SGF": {
+            "cleared_altitude": 5000,
+            "waypoints": "SGF"
+          },
+          "RZC": {
+            "cleared_altitude": 5000,
+            "waypoints": "RZC"
+          },
+          "PLIED": {
+            "cleared_altitude": 5000,
+            "waypoints": "PLIED"
+          },
+          "MEM": {
+            "cleared_altitude": 5000,
+            "waypoints": "MEM"
+          },
+          "HRO": {
+            "cleared_altitude": 5000,
+            "waypoints": "HRO"
+          },
+          "DGD": {
+            "cleared_altitude": 5000,
+            "waypoints": "DGD"
+          },
+          "LIT": {
+            "cleared_altitude": 5000,
+            "waypoints": "LIT"
+          },
+          "HOT": {
+            "cleared_altitude": 5000,
+            "waypoints": "HOT"
+          }
+        },
+        "13": {
+          "OKM": {
+            "cleared_altitude": 5000,
+            "waypoints": "OKM"
+          },
+          "TUL": {
+            "cleared_altitude": 5000,
+            "waypoints": "TUL"
+          },
+          "FSM": {
+            "cleared_altitude": 5000,
+            "waypoints": "FSM"
+          },
+          "BVO": {
+            "cleared_altitude": 5000,
+            "waypoints": "BVO"
+          },
+          "SGF": {
+            "cleared_altitude": 5000,
+            "waypoints": "SGF"
+          },
+          "RZC": {
+            "cleared_altitude": 5000,
+            "waypoints": "RZC"
+          },
+          "PLIED": {
+            "cleared_altitude": 5000,
+            "waypoints": "PLIED"
+          },
+          "MEM": {
+            "cleared_altitude": 5000,
+            "waypoints": "MEM"
+          },
+          "HRO": {
+            "cleared_altitude": 5000,
+            "waypoints": "HRO"
+          },
+          "DGD": {
+            "cleared_altitude": 5000,
+            "waypoints": "DGD"
+          },
+          "LIT": {
+            "cleared_altitude": 5000,
+            "waypoints": "LIT"
+          },
+          "HOT": {
+            "cleared_altitude": 5000,
+            "waypoints": "HOT"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 1
+        }
+      }
+    }
+  },
+  "inbound_flows": {
+    "RZC.EOS": {
+      "arrivals": [
+        {
+          "airports": ["KXNA"],
+          "description": "EOS direct arrival to KXNA",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho KXNA",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "EOS direct arrival to KXNA",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho KXNA",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "EOS direct arrival to KXNA",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho KXNA",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "EOS direct arrival to KFSM",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho KFSM",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "EOS direct arrival to KFSM",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho KFSM",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "EOS direct arrival to KFSM",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho KFSM",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "EOS direct arrival to KFYV",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho KFYV",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "EOS direct arrival to KFYV",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho KFYV",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "EOS direct arrival to KFYV",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho KFYV",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "EOS direct arrival to KASG",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho KASG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "EOS direct arrival to KASG",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho KASG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "EOS direct arrival to KASG",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho KASG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "EOS direct arrival to KROG",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho KROG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "EOS direct arrival to KROG",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho KROG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "EOS direct arrival to KROG",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho KROG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "EOS direct arrival to KVBT",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho KVBT",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "EOS direct arrival to KVBT",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho KVBT",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "EOS direct arrival to KVBT",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho KVBT",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "EOS direct arrival to KSLG",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho KSLG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "EOS direct arrival to KSLG",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho KSLG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "EOS direct arrival to KSLG",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho KSLG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "EOS direct arrival to KJSV",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho KJSV",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "EOS direct arrival to KJSV",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho KJSV",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "EOS direct arrival to KJSV",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho KJSV",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "EOS direct arrival to KRKR",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho KRKR",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "EOS direct arrival to KRKR",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho KRKR",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "EOS direct arrival to KRKR",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho KRKR",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "EOS direct arrival to 7M5",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho 7M5",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "EOS direct arrival to 7M5",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho 7M5",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "EOS direct arrival to 7M5",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho 7M5",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "EOS direct arrival to 5M5",
+          "aircraft": "prop",
+          "waypoints": "EOS/ho 5M5",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "EOS direct arrival to 5M5",
+          "aircraft": "turboprop",
+          "waypoints": "EOS/ho 5M5",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "EOS direct arrival to 5M5",
+          "aircraft": "jet",
+          "waypoints": "EOS/ho 5M5",
+          "initial_controller": "11W",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 250,
+          "is_star": false
+        }
+      ]
+    },
+    "RZC.OKM": {
+      "arrivals": [
+        {
+          "airports": ["KXNA"],
+          "description": "OKM direct arrival to KXNA",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.51.26.966,W095.20.51.347/ho RZC KXNA",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "OKM direct arrival to KXNA",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.51.26.966,W095.20.51.347/ho RZC KXNA",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "OKM direct arrival to KXNA",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.51.26.966,W095.20.51.347/ho RZC KXNA",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "OKM direct arrival to KFSM",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.36.06.802,W095.28.56.096/ho KFSM",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "OKM direct arrival to KFSM",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.36.06.802,W095.28.56.096/ho KFSM",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "OKM direct arrival to KFSM",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.36.06.802,W095.28.56.096/ho KFSM",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "OKM direct arrival to KFYV",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.47.12.800,W095.21.21.800/ho KFYV",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "OKM direct arrival to KFYV",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.47.12.800,W095.21.21.800/ho KFYV",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "OKM direct arrival to KFYV",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.47.12.800,W095.21.21.800/ho KFYV",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "OKM direct arrival to KASG",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.50.08.750,W095.21.00.984/ho KASG",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "OKM direct arrival to KASG",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.50.08.750,W095.21.00.984/ho KASG",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "OKM direct arrival to KASG",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.50.08.750,W095.21.00.984/ho KASG",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "OKM direct arrival to KROG",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.53.42.354,W095.20.34.318/ho KROG",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "OKM direct arrival to KROG",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.53.42.354,W095.20.34.318/ho KROG",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "OKM direct arrival to KROG",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.53.42.354,W095.20.34.318/ho KROG",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "OKM direct arrival to KVBT",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.54.01.435,W095.20.31.893/ho KVBT",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "OKM direct arrival to KVBT",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.54.01.435,W095.20.31.893/ho KVBT",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "OKM direct arrival to KVBT",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.54.01.435,W095.20.31.893/ho KVBT",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "OKM direct arrival to KSLG",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.52.55.540,W095.20.40.244/ho KSLG",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "OKM direct arrival to KSLG",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.52.55.540,W095.20.40.244/ho KSLG",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "OKM direct arrival to KSLG",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.52.55.540,W095.20.40.244/ho KSLG",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "OKM direct arrival to KJSV",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.36.03.913,W095.28.55.974/ho KJSV",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "OKM direct arrival to KJSV",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.36.03.913,W095.28.55.974/ho KJSV",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "OKM direct arrival to KJSV",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.36.03.913,W095.28.55.974/ho KJSV",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "OKM direct arrival to KRKR",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.28.57.276,W095.28.32.644/ho KRKR",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "OKM direct arrival to KRKR",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.28.57.276,W095.28.32.644/ho KRKR",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "OKM direct arrival to KRKR",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.28.57.276,W095.28.32.644/ho KRKR",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "OKM direct arrival to 7M5",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.39.31.329,W095.29.02.418/ho 7M5",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "OKM direct arrival to 7M5",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.39.31.329,W095.29.02.418/ho 7M5",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "OKM direct arrival to 7M5",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.39.31.329,W095.29.02.418/ho 7M5",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "OKM direct arrival to 5M5",
+          "aircraft": "prop",
+          "waypoints": "IRW OKM N035.56.05.448,W095.20.16.058/ho 5M5",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "OKM direct arrival to 5M5",
+          "aircraft": "turboprop",
+          "waypoints": "IRW OKM N035.56.05.448,W095.20.16.058/ho 5M5",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "OKM direct arrival to 5M5",
+          "aircraft": "jet",
+          "waypoints": "IRW OKM N035.56.05.448,W095.20.16.058/ho 5M5",
+          "initial_controller": "F38",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        }
+      ]
+    },
+    "RZC.GREEM": {
+      "arrivals": [
+        {
+          "airports": ["KXNA"],
+          "description": "GREEM direct arrival to KXNA",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho KXNA",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "GREEM direct arrival to KXNA",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho KXNA",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "GREEM direct arrival to KXNA",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho KXNA",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "GREEM direct arrival to KFSM",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho KFSM",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "GREEM direct arrival to KFSM",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho KFSM",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "GREEM direct arrival to KFSM",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho KFSM",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "GREEM direct arrival to KFYV",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho KFYV",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "GREEM direct arrival to KFYV",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho KFYV",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "GREEM direct arrival to KFYV",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho KFYV",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "GREEM direct arrival to KASG",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho KASG",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "GREEM direct arrival to KASG",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho KASG",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "GREEM direct arrival to KASG",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho KASG",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "GREEM direct arrival to KROG",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho KROG",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "GREEM direct arrival to KROG",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho KROG",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "GREEM direct arrival to KROG",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho KROG",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "GREEM direct arrival to KVBT",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho KVBT",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "GREEM direct arrival to KVBT",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho KVBT",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "GREEM direct arrival to KVBT",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho KVBT",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "GREEM direct arrival to KSLG",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho KSLG",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "GREEM direct arrival to KSLG",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho KSLG",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "GREEM direct arrival to KSLG",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho KSLG",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "GREEM direct arrival to KJSV",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho KJSV",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "GREEM direct arrival to KJSV",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho KJSV",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "GREEM direct arrival to KJSV",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho KJSV",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "GREEM direct arrival to KRKR",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho KRKR",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "GREEM direct arrival to KRKR",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho KRKR",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "GREEM direct arrival to KRKR",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho KRKR",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "GREEM direct arrival to 7M5",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho 7M5",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "GREEM direct arrival to 7M5",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho 7M5",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "GREEM direct arrival to 7M5",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho 7M5",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "GREEM direct arrival to 5M5",
+          "aircraft": "prop",
+          "waypoints": "HRO GREEM/ho 5M5",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "GREEM direct arrival to 5M5",
+          "aircraft": "turboprop",
+          "waypoints": "HRO GREEM/ho 5M5",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "GREEM direct arrival to 5M5",
+          "aircraft": "jet",
+          "waypoints": "HRO GREEM/ho 5M5",
+          "initial_controller": "C03",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        }
+      ]
+    },
+    "RZC.SCRAN": {
+      "arrivals": [
+        {
+          "airports": ["KXNA"],
+          "description": "SCRAN direct arrival to KXNA",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho KXNA",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "SCRAN direct arrival to KXNA",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho KXNA",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "SCRAN direct arrival to KXNA",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho KXNA",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "SCRAN direct arrival to KFSM",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho KFSM",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "SCRAN direct arrival to KFSM",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho KFSM",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "SCRAN direct arrival to KFSM",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho KFSM",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "SCRAN direct arrival to KFYV",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho KFYV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "SCRAN direct arrival to KFYV",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho KFYV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "SCRAN direct arrival to KFYV",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho KFYV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "SCRAN direct arrival to KASG",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho KASG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "SCRAN direct arrival to KASG",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho KASG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "SCRAN direct arrival to KASG",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho KASG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "SCRAN direct arrival to KROG",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho KROG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "SCRAN direct arrival to KROG",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho KROG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "SCRAN direct arrival to KROG",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho KROG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "SCRAN direct arrival to KVBT",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho KVBT",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "SCRAN direct arrival to KVBT",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho KVBT",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "SCRAN direct arrival to KVBT",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho KVBT",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "SCRAN direct arrival to KSLG",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho KSLG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "SCRAN direct arrival to KSLG",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho KSLG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "SCRAN direct arrival to KSLG",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho KSLG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "SCRAN direct arrival to KJSV",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho KJSV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "SCRAN direct arrival to KJSV",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho KJSV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "SCRAN direct arrival to KJSV",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho KJSV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "SCRAN direct arrival to KRKR",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho KRKR",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "SCRAN direct arrival to KRKR",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho KRKR",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "SCRAN direct arrival to KRKR",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho KRKR",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "SCRAN direct arrival to 7M5",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho 7M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "SCRAN direct arrival to 7M5",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho 7M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "SCRAN direct arrival to 7M5",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho 7M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "SCRAN direct arrival to 5M5",
+          "aircraft": "prop",
+          "waypoints": "ROVER DANIL SCRAN/ho 5M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "SCRAN direct arrival to 5M5",
+          "aircraft": "turboprop",
+          "waypoints": "ROVER DANIL SCRAN/ho 5M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "SCRAN direct arrival to 5M5",
+          "aircraft": "jet",
+          "waypoints": "ROVER DANIL SCRAN/ho 5M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        }
+      ]
+    },
+    "RZC.MAGGA": {
+      "arrivals": [
+        {
+          "airports": ["KXNA"],
+          "description": "MAGGA direct arrival to KXNA",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho KXNA",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "MAGGA direct arrival to KXNA",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho KXNA",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KXNA"],
+          "description": "MAGGA direct arrival to KXNA",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho KXNA",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "MAGGA direct arrival to KFSM",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho KFSM",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "MAGGA direct arrival to KFSM",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho KFSM",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFSM"],
+          "description": "MAGGA direct arrival to KFSM",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho KFSM",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "MAGGA direct arrival to KFYV",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho KFYV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "MAGGA direct arrival to KFYV",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho KFYV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KFYV"],
+          "description": "MAGGA direct arrival to KFYV",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho KFYV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "MAGGA direct arrival to KASG",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho KASG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "MAGGA direct arrival to KASG",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho KASG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KASG"],
+          "description": "MAGGA direct arrival to KASG",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho KASG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "MAGGA direct arrival to KROG",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho KROG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "MAGGA direct arrival to KROG",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho KROG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "MAGGA direct arrival to KROG",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho KROG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "MAGGA direct arrival to KVBT",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho KVBT",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "MAGGA direct arrival to KVBT",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho KVBT",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KVBT"],
+          "description": "MAGGA direct arrival to KVBT",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho KVBT",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "MAGGA direct arrival to KSLG",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho KSLG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "MAGGA direct arrival to KSLG",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho KSLG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KSLG"],
+          "description": "MAGGA direct arrival to KSLG",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho KSLG",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "MAGGA direct arrival to KJSV",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho KJSV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "MAGGA direct arrival to KJSV",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho KJSV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KJSV"],
+          "description": "MAGGA direct arrival to KJSV",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho KJSV",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "MAGGA direct arrival to KRKR",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho KRKR",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "MAGGA direct arrival to KRKR",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho KRKR",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KRKR"],
+          "description": "MAGGA direct arrival to KRKR",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho KRKR",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "MAGGA direct arrival to 7M5",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho 7M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "MAGGA direct arrival to 7M5",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho 7M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["7M5"],
+          "description": "MAGGA direct arrival to 7M5",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho 7M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "MAGGA direct arrival to 5M5",
+          "aircraft": "prop",
+          "waypoints": "DANIL MAGGA/ho 5M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "MAGGA direct arrival to 5M5",
+          "aircraft": "turboprop",
+          "waypoints": "DANIL MAGGA/ho 5M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["5M5"],
+          "description": "MAGGA direct arrival to 5M5",
+          "aircraft": "jet",
+          "waypoints": "DANIL MAGGA/ho 5M5",
+          "initial_controller": "C01",
+          "initial_altitude": [6000, 10000, 16000],
+          "initial_speed": 250,
+          "is_star": false
+        }
+      ]
+    },
+    "RZC.SUEEY": {
+      "arrivals": [
+        {
+          "airports": ["KROG"],
+          "description": "Springfield area via JENKY/SUEEY to KROG",
+          "aircraft": "prop",
+          "waypoints": "JENKY SUEEY/ho KROG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000],
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "Springfield area via JENKY/SUEEY to KROG",
+          "aircraft": "turboprop",
+          "waypoints": "JENKY SUEEY/ho KROG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000],
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KROG"],
+          "description": "Springfield area via JENKY/SUEEY to KROG",
+          "aircraft": "jet",
+          "waypoints": "JENKY SUEEY/ho KROG",
+          "initial_controller": "11W",
+          "initial_altitude": [6000],
+          "initial_speed": 250,
+          "is_star": false
+        }
+      ]
+    }
+  },
+  "scenarios": {
+    "Northeast": {
+      "description": "Work combined Razorback Approach, serving 11 airports across Northwest Arkansas and the Fort Smith area in a northeasterly runway configuration. Manage real-world IFR arrivals and departures, satellite airport operations, and VFR flight-following requests.",
+      "configuration": "ALL",
+      "range": 80,
+      "default_maps": ["FSM_MAP 1", "FSM_FYV NORTH FLOW"],
+      "wind": {
+        "direction": "020-040"
+      },
+      "arrival_runways": [
+        {
+          "airport": "KXNA",
+          "runway": "34R"
+        },
+        {
+          "airport": "KFSM",
+          "runway": "8"
+        },
+        {
+          "airport": "KFYV",
+          "runway": "34"
+        },
+        {
+          "airport": "KASG",
+          "runway": "36"
+        },
+        {
+          "airport": "KROG",
+          "runway": "2"
+        },
+        {
+          "airport": "KVBT",
+          "runway": "36"
+        },
+        {
+          "airport": "KSLG",
+          "runway": "36"
+        },
+        {
+          "airport": "KJSV",
+          "runway": "36"
+        },
+        {
+          "airport": "KRKR",
+          "runway": "36"
+        },
+        {
+          "airport": "7M5",
+          "runway": "4"
+        },
+        {
+          "airport": "5M5",
+          "runway": "31"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KXNA",
+          "runway": "34R",
+          "rate": 1
+        },
+        {
+          "airport": "KXNA",
+          "runway": "34L",
+          "rate": 1
+        },
+        {
+          "airport": "KFSM",
+          "runway": "8",
+          "rate": 1
+        },
+        {
+          "airport": "KFYV",
+          "runway": "34",
+          "rate": 1
+        },
+        {
+          "airport": "KASG",
+          "runway": "36",
+          "rate": 1
+        },
+        {
+          "airport": "KROG",
+          "runway": "2",
+          "rate": 1
+        },
+        {
+          "airport": "7M5",
+          "runway": "4",
+          "rate": 1
+        },
+        {
+          "airport": "KVBT",
+          "runway": "36",
+          "rate": 1
+        },
+        {
+          "airport": "KSLG",
+          "runway": "36",
+          "rate": 1
+        },
+        {
+          "airport": "5M5",
+          "runway": "31",
+          "rate": 1
+        },
+        {
+          "airport": "KJSV",
+          "runway": "36",
+          "rate": 1
+        },
+        {
+          "airport": "KRKR",
+          "runway": "36",
+          "rate": 1
+        }
+      ],
+      "inbound_rates": {
+        "RZC.EOS": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.OKM": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.GREEM": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.SCRAN": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.MAGGA": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.SUEEY": {
+          "KROG": 1
+        }
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 15
+    },
+    "Southwest": {
+      "description": "Work combined Razorback Approach, serving 11 airports across Northwest Arkansas and the Fort Smith area in a southwesterly runway configuration. Manage real-world IFR arrivals and departures, satellite airport operations, and VFR flight-following requests.",
+      "configuration": "ALL",
+      "range": 80,
+      "default_maps": ["FSM_MAP 1", "FSM_FYV SOUTH FLOW"],
+      "wind": {
+        "direction": "200-220"
+      },
+      "arrival_runways": [
+        {
+          "airport": "KXNA",
+          "runway": "16L"
+        },
+        {
+          "airport": "KFSM",
+          "runway": "26"
+        },
+        {
+          "airport": "KFYV",
+          "runway": "16"
+        },
+        {
+          "airport": "KASG",
+          "runway": "18"
+        },
+        {
+          "airport": "KROG",
+          "runway": "20"
+        },
+        {
+          "airport": "KVBT",
+          "runway": "18"
+        },
+        {
+          "airport": "KSLG",
+          "runway": "18"
+        },
+        {
+          "airport": "KJSV",
+          "runway": "18"
+        },
+        {
+          "airport": "KRKR",
+          "runway": "18"
+        },
+        {
+          "airport": "7M5",
+          "runway": "22"
+        },
+        {
+          "airport": "5M5",
+          "runway": "13"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KXNA",
+          "runway": "16L",
+          "rate": 1
+        },
+        {
+          "airport": "KXNA",
+          "runway": "16R",
+          "rate": 1
+        },
+        {
+          "airport": "KFSM",
+          "runway": "26",
+          "rate": 1
+        },
+        {
+          "airport": "KFYV",
+          "runway": "16",
+          "rate": 1
+        },
+        {
+          "airport": "KASG",
+          "runway": "18",
+          "rate": 1
+        },
+        {
+          "airport": "KROG",
+          "runway": "20",
+          "rate": 1
+        },
+        {
+          "airport": "7M5",
+          "runway": "22",
+          "rate": 1
+        },
+        {
+          "airport": "KVBT",
+          "runway": "18",
+          "rate": 1
+        },
+        {
+          "airport": "KSLG",
+          "runway": "18",
+          "rate": 1
+        },
+        {
+          "airport": "5M5",
+          "runway": "13",
+          "rate": 1
+        },
+        {
+          "airport": "KJSV",
+          "runway": "18",
+          "rate": 1
+        },
+        {
+          "airport": "KRKR",
+          "runway": "18",
+          "rate": 1
+        }
+      ],
+      "inbound_rates": {
+        "RZC.EOS": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.OKM": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.GREEM": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.SCRAN": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.MAGGA": {
+          "KXNA": 1,
+          "KFSM": 1,
+          "KFYV": 1,
+          "KASG": 1,
+          "KROG": 1,
+          "KVBT": 1,
+          "KSLG": 1,
+          "KJSV": 1,
+          "KRKR": 1,
+          "7M5": 1,
+          "5M5": 1
+        },
+        "RZC.SUEEY": {
+          "KROG": 1
+        }
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 15
+    }
+  }
+}

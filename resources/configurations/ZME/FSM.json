@@ -23,12 +23,32 @@
     "1T": {
       "callsign": "FSM_TWR",
       "frequency": 118300,
-      "radio_name": "Forth Smith Tower"
+      "radio_name": "Fort Smith Tower"
     },
     "1W": {
       "callsign": "FYV_W_APP",
       "frequency": 121000,
       "radio_name": "Razorback Approach"
+    },
+    "2T": {
+      "callsign": "XNA_TWR",
+      "frequency": 127100,
+      "radio_name": "Northwest Arkansas National Tower"
+    },
+    "3T": {
+      "callsign": "FYV_TWR",
+      "frequency": 128000,
+      "radio_name": "Drake Tower"
+    },
+    "4T": {
+      "callsign": "ASG_TWR",
+      "frequency": 118200,
+      "radio_name": "Springdale Tower"
+    },
+    "5T": {
+      "callsign": "ROG_TWR",
+      "frequency": 119375,
+      "radio_name": "Rogers Tower"
     }
   },
   "handoff_ids": [
@@ -50,6 +70,80 @@
     }
   ],
   "facility_adaptations": {
-    "configurations": {}
+    "configurations": {
+      "ALL": {
+        "default_consolidation": {
+          "1S": ["1A", "1B", "1E", "1W"]
+        },
+        "departure_assignments": {
+          "KXNA": "1S",
+          "KFSM": "1S",
+          "KFYV": "1S",
+          "KASG": "1S",
+          "KROG": "1S",
+          "7M5": "1S",
+          "KVBT": "1S",
+          "KSLG": "1S",
+          "5M5": "1S",
+          "KJSV": "1S",
+          "KRKR": "1S"
+        },
+        "inbound_assignments": {
+          "RZC.EOS": "1S",
+          "RZC.OKM": "1S",
+          "RZC.GREEM": "1S",
+          "RZC.SCRAN": "1S",
+          "RZC.MAGGA": "1S",
+          "RZC.SUEEY": "1S"
+        }
+      }
+    },
+    "center": "N035.20.07.000,W094.22.04.000",
+    "range": 80,
+    "max_distance": 200,
+    "video_map_file": "videomaps/ZME-stars.mappack",
+    "lists": {
+      "ssa": {
+        "system_altimeter": "KXNA"
+      }
+    },
+    "areas": {
+      "1": {
+        "default_airport": "KXNA",
+        "video_maps": [
+          "FSM_MAP 1",
+          "FSM_FYV NORTH FLOW",
+          "FSM_FYV SOUTH FLOW",
+          "FSM_MVA",
+          "FSM_FYV MVA",
+          "FSM_FYV VFR",
+          "FSM_VFR",
+          "FSM_FYV ALTERNATE APPROACH",
+          "FSM_R-2402",
+          "FSM_R-2402 BC",
+          "FSM_R-2403 JRTCC MOA",
+          "FSM_SHIRLEY MOA",
+          "ROG_ROG OPS",
+          "XNA_XNA OPS",
+          "ASG_ASG OPS",
+          "FYV OPS",
+          "KFSM_HOG MOA"
+        ]
+      }
+    },
+    "controllers": {
+      "1S": {
+        "flight_following_airspace": [
+          {
+            "id": "RZCFF",
+            "description": "Combined Razorback VFR flight-following request region",
+            "type": "polygon",
+            "floor": 0,
+            "ceiling": 15000,
+            "vertices": "N035.40.00.000,W095.00.00.000 N035.51.00.000,W094.45.00.000 N036.28.00.000,W094.42.00.000 N036.37.00.000,W094.31.00.000 N036.43.30.000,W094.18.00.000 N036.45.00.000,W094.03.00.000 N036.31.10.000,W093.35.00.000 N036.00.00.000,W093.22.00.000 N035.33.00.000,W093.47.00.000 N035.11.30.000,W093.40.00.000 N035.00.00.000,W093.46.00.000 N034.53.00.000,W093.55.30.000 N034.47.00.000,W094.09.00.000 N034.46.49.000,W094.13.37.000 N034.45.20.000,W094.49.00.000 N035.04.00.000,W095.00.00.000"
+          }
+        ]
+      }
+    }
   }
 }
