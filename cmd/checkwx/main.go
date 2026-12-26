@@ -4,8 +4,8 @@
 
 // checkwx reports the weather that the scenarios use but that resources/wx
 // lacks, as happens when scenarios are added without re-running the weather
-// pipeline. It is run from the top of the repository and reads the stations
-// that wxscrape fetches from the weather bucket, with the credentials in
+// pipeline. It is run from the top of the repository and reads the METAR
+// manifest from the weather bucket, with the credentials in
 // VICE_GCS_CREDENTIALS if it is set.
 package main
 
@@ -14,7 +14,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"io"
 	"io/fs"
 	"os"
 	"slices"
@@ -39,7 +38,7 @@ func main() {
 }
 
 func run() error {
-	scraped, err := scrapedMETARStations()
+	metar, err := readGCSManifest("metar")
 	if err != nil {
 		return err
 	}
@@ -65,8 +64,8 @@ func run() error {
 	}
 
 	// wxpackage bundles the METAR of the towered airports and of the
-	// scenarios' IFR airports, those that wxscrape fetches, whether for
-	// themselves or for a substitute.
+	// scenarios' IFR airports, those that ingest has reports for in the
+	// weather bucket, whether for themselves or for a substitute.
 	airports := slices.Clone(fac.Airports)
 	for icao := range db.DB.Airports {
 		if db.DB.HasTower(icao) {
@@ -79,7 +78,8 @@ func run() error {
 		if donor, ok := wx.METARSubstitutes[ap]; ok {
 			ap = donor
 		}
-		return slices.Contains(scraped, ap)
+		ts, ok := metar.GetTimestamps(ap)
+		return ok && len(ts) > 0
 	})
 	missingMETAR := util.FilterSlice(airports, func(ap string) bool {
 		_, ok := slices.BinarySearch(bundled, av.ICAOAirportCode(ap))
@@ -99,7 +99,7 @@ func run() error {
 	noDays := util.FilterSlice(facilities, func(f string) bool { return len(wx.FacilityTimeIntervals(f)) == 0 })
 
 	if len(missingMETAR) == 0 && len(missingAtmos) == 0 && len(missingPrecip) == 0 && len(noDays) == 0 {
-		fmt.Printf("resources/wx has METAR for all %d fetched towered and scenario IFR airports and atmospheric data and radar for all %d facilities\n",
+		fmt.Printf("resources/wx has METAR for all %d ingested towered and scenario IFR airports and atmospheric data and radar for all %d facilities\n",
 			len(airports), len(facilities))
 		return nil
 	}
@@ -120,9 +120,8 @@ func run() error {
 	return errors.New(msg)
 }
 
-// scrapedMETARStations returns the stations that wxscrape fetches METAR from,
-// from the weather bucket.
-func scrapedMETARStations() ([]string, error) {
+// readGCSManifest loads the manifest that the weather bucket has for prefix.
+func readGCSManifest(prefix string) (*wx.Manifest, error) {
 	ctx := context.Background()
 	var opts []option.ClientOption
 	if creds := os.Getenv("VICE_GCS_CREDENTIALS"); creds != "" {
@@ -134,16 +133,17 @@ func scrapedMETARStations() ([]string, error) {
 	}
 	defer client.Close()
 
-	r, err := client.Bucket("vice-wx").Object(wx.METARStationsPath).NewReader(ctx)
+	p := wx.ManifestPath(prefix)
+	r, err := client.Bucket("vice-wx").Object(p).NewReader(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("%s: %w", wx.METARStationsPath, err)
+		return nil, fmt.Errorf("%s: %w", p, err)
 	}
 	defer r.Close()
-	b, err := io.ReadAll(r)
+	m, err := wx.LoadManifest(r)
 	if err != nil {
-		return nil, fmt.Errorf("%s: %w", wx.METARStationsPath, err)
+		return nil, fmt.Errorf("%s: %w", p, err)
 	}
-	return strings.Fields(string(b)), nil
+	return m, nil
 }
 
 // readBundledManifest loads the manifest that resources/wx has for prefix.
