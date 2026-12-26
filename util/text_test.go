@@ -76,6 +76,25 @@ func TestWrapText(t *testing.T) {
 	}
 }
 
+// A line that starts with a space is preformatted and stays whole unless
+// wrapAll is set; the lines around it still wrap.
+func TestWrapTextPreformatted(t *testing.T) {
+	pre := "    This is a preformatted line that should stay intact."
+	if wrap, lines := WrapText(pre, 20, 0, false, false); wrap != pre || lines != 1 {
+		t.Errorf("preformatted line gave %q, %d lines; expected %q, 1 line", wrap, lines, pre)
+	}
+
+	input := "wrap this line please\n" + pre + "\nand wrap this one too"
+	expected := "wrap this line \nplease\n" + pre + "\nand wrap this one \ntoo"
+	if wrap, lines := WrapText(input, 20, 0, false, false); wrap != expected || lines != 5 {
+		t.Errorf("mixed lines gave %q, %d lines; expected %q, 5 lines", wrap, lines, expected)
+	}
+
+	if wrap, _ := WrapText(pre, 20, 0, true, false); wrap == pre {
+		t.Errorf("wrapAll left the preformatted line unwrapped: %q", wrap)
+	}
+}
+
 func TestWrapNoSpace(t *testing.T) {
 	// Test breaking mid-word when WrapNoSpace is true
 	input := "supercalifragilisticexpialidocious"

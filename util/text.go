@@ -49,6 +49,9 @@ func (cfg TextWrapConfig) Wrap(s string) (string, int) {
 	var currentLine []rune
 	isContinuation := false // true if current physical line is a wrapped continuation
 	preformatted := false   // true if current input line should bypass wrapping
+	// True before the first character of each input line. A preformatted
+	// line never reaches currentLine, so its emptiness can't tell us this.
+	atLineStart := true
 
 	// Helper to compute capacity for the current physical line
 	capacityForLine := func() int {
@@ -61,8 +64,9 @@ func (cfg TextWrapConfig) Wrap(s string) (string, int) {
 
 	for _, ch := range s {
 		// Detect preformatted input lines (those that begin with a space) unless WrapAll
-		if len(currentLine) == 0 && !isContinuation {
+		if atLineStart {
 			preformatted = !cfg.WrapAll && ch == ' '
+			atLineStart = false
 		}
 
 		if preformatted {
@@ -72,6 +76,7 @@ func (cfg TextWrapConfig) Wrap(s string) (string, int) {
 				lines++
 				isContinuation = false
 				preformatted = false
+				atLineStart = true
 			}
 			continue
 		}
@@ -84,6 +89,7 @@ func (cfg TextWrapConfig) Wrap(s string) (string, int) {
 			currentLine = currentLine[:0]
 			lines++
 			isContinuation = false
+			atLineStart = true
 			continue
 		}
 
