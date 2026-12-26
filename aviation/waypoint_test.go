@@ -233,3 +233,49 @@ func TestSpliceRoutes(t *testing.T) {
 		t.Errorf("unexpected spliced route %q", got)
 	}
 }
+
+func TestShareActionGroups(t *testing.T) {
+	parse := func(route string) WaypointArray {
+		wps, err := parseWaypoints(route)
+		if err != nil {
+			t.Fatalf("%s: %v", route, err)
+		}
+		return wps
+	}
+	a := parse("AAA/ho72 BBB CCC/h090/@a5000+/ho72 DDD/delete")
+	b := parse("EEE/ho72 FFF/ho73 GGG/delete")
+	encodedA, encodedB := a.Encode(), b.Encode()
+
+	shared := make(map[WaypointActionGroup][]WaypointActionGroup)
+	a.shareActionGroups(shared)
+	b.shareActionGroups(shared)
+
+	if a.Encode() != encodedA || b.Encode() != encodedB {
+		t.Errorf("sharing changed the routes: %q, %q", a.Encode(), b.Encode())
+	}
+	sameGroups := func(x, y Waypoint) bool { return &x.ActionGroups()[0] == &y.ActionGroups()[0] }
+	if !sameGroups(a[0], b[0]) || !sameGroups(a[3], b[2]) {
+		t.Error("expected waypoints with the same lone action group to share it")
+	}
+	if sameGroups(b[0], b[1]) {
+		t.Error("expected waypoints with different actions to keep their own groups")
+	}
+	if len(shared) != 3 {
+		t.Errorf("expected 3 shared groups, got %d", len(shared))
+	}
+
+	// A clone is what gets modified, and it leaves the sharers alone.
+	c := b.Clone()
+	c[0].Extra.ActionGroups[0].Actions.HandoffController = "99"
+	c[2].Extra.ActionGroups = append(c[2].Extra.ActionGroups, WaypointActionGroup{})
+	if a.Encode() != encodedA || b.Encode() != encodedB {
+		t.Errorf("modifying a clone changed the routes: %q, %q", a.Encode(), b.Encode())
+	}
+
+	// So does an append to one sharer's groups.
+	b[2].Extra.ActionGroups = append(b[2].Extra.ActionGroups,
+		WaypointActionGroup{Actions: WaypointActions{TransferComms: true}})
+	if a.Encode() != encodedA {
+		t.Errorf("appending to a waypoint's groups changed another route: %q", a.Encode())
+	}
+}

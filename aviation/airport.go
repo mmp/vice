@@ -359,6 +359,16 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 	}
 	ap.DepartureRoutes = splitDepartureRoutes
 
+	// The routes are finished, so their waypoints can share action groups.
+	sharedGroups := make(map[WaypointActionGroup][]WaypointActionGroup)
+	for _, exitRoutes := range ap.DepartureRoutes {
+		for _, routes := range exitRoutes {
+			for _, route := range routes {
+				route.Waypoints.shareActionGroups(sharedGroups)
+			}
+		}
+	}
+
 	ap.checkExits(db, e)
 
 	e.Push(`"traffic_routes"`)

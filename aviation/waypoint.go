@@ -804,6 +804,31 @@ func (wp *Waypoint) MergeActions(actions WaypointActions) error {
 	return nil
 }
 
+// shareActionGroups makes the waypoints that carry the same lone action
+// group share one copy of it. shared holds the copies handed out so far.
+// Routes repeat a few actions at a great many waypoints, and an action
+// group takes several times the memory of a waypoint. Once groups are
+// shared, a write through one waypoint's groups reaches every waypoint
+// that shares them. Call this only on finished routes, and Clone a route
+// before modifying it.
+func (wa WaypointArray) shareActionGroups(shared map[WaypointActionGroup][]WaypointActionGroup) {
+	for i := range wa {
+		groups := wa[i].ActionGroups()
+		if len(groups) != 1 {
+			continue
+		}
+		s, ok := shared[groups[0]]
+		if !ok {
+			// The shared copy is a new one, so that all of the copies made
+			// during parsing are freed and leave no half-empty heap spans.
+			// Its capacity is 1, so an append by any sharer copies it.
+			s = []WaypointActionGroup{groups[0]}
+			shared[groups[0]] = s
+		}
+		wa[i].Extra.ActionGroups = s
+	}
+}
+
 // courseFlags are the flags that say how a waypoint is flown, as opposed to
 // where it came from or what was synthesized around it.
 const courseFlags = WaypointFlagNoPT | WaypointFlagFlyOver | WaypointFlagTurnLeft |
