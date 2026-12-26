@@ -39,8 +39,7 @@ type Airport struct {
 
 	ExitCategories map[ExitID]string `json:"exit_categories"`
 
-	// runway -> (exit -> routes)
-	DepartureRoutes map[RunwayID]map[ExitID]ExitRoutes `json:"departure_routes"`
+	DepartureRoutes DepartureRoutes `json:"departure_routes"`
 
 	// TrafficRoutes gives the routes published traffic between this airport
 	// and specific other airports flies.
@@ -254,7 +253,7 @@ func (ap *Airport) Finalize(icao ICAOAirportCode, db Database, nmPerLongitude fl
 			e.ErrorString("missing opposite runway")
 		}
 
-		for exitList, routes := range rwyRoutes {
+		for exitList, routes := range joinSharedExits(rwyRoutes) {
 			e.Push("Exit " + string(exitList))
 			if len(routes) == 0 {
 				e.ErrorString("no departure routes given")

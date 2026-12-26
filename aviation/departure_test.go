@@ -34,6 +34,71 @@ func TestExitRoutesUnmarshal(t *testing.T) {
 	}
 }
 
+// TestIdenticalExitRoutes covers exits that a scenario file writes with
+// identical routes: the routes are parsed once and, like the routes of a
+// comma-joined key, finalized once.
+func TestIdenticalExitRoutes(t *testing.T) {
+	const nmPerLongitude = 60
+	at := func(x float32) math.Point2LL { return math.NM2LL([2]float32{100 + x, 100}, nmPerLongitude) }
+
+	oldDB := testDB
+	testDB = testDatabase{
+		Airways: make(map[string][]Airway),
+		Airports: map[ICAOAirportCode]testAirport{"KXXX": {Id: "KXXX", Location: at(1), Runways: []Runway{
+			{Id: "9", Heading: 90, Threshold: at(0), Start: at(0)},
+			{Id: "27", Heading: 270, Threshold: at(2), Start: at(2)},
+		}}},
+	}
+	t.Cleanup(func() { testDB = oldDB })
+
+	var ap Airport
+	if err := json.Unmarshal([]byte(`{"departure_routes": {"9": {
+		"NORTH": {"cleared_altitude": 5000, "waypoints": "AAA BBB"},
+		"SOUTH": {"cleared_altitude": 5000, "waypoints": "AAA BBB"},
+		"EAST,WEST": {"cleared_altitude": 5000, "waypoints": "AAA BBB"},
+		"OCEAN": {"cleared_altitude": 7000, "waypoints": "AAA BBB"}
+	}}}`), &ap); err != nil {
+		t.Fatal(err)
+	}
+
+	// Decoding leaves the exits as they are written.
+	routes := ap.DepartureRoutes["9"]
+	if len(routes) != 4 {
+		t.Fatalf("expected the 4 keys as written, got %d", len(routes))
+	}
+	if routes["NORTH"][0] != routes["SOUTH"][0] || routes["NORTH"][0] != routes["EAST,WEST"][0] {
+		t.Error("expected identical routes to be parsed once")
+	}
+	if routes["NORTH"][0] == routes["OCEAN"][0] {
+		t.Error("expected a different route to be parsed on its own")
+	}
+
+	loc := testLocator{"AAA": at(10), "BBB": at(20), "NORTH": at(30), "SOUTH": at(30), "EAST": at(30),
+		"WEST": at(30), "OCEAN": at(30)}
+	var e util.ErrorLogger
+	ap.Finalize("KXXX", loc, nmPerLongitude, 0, nil, nil, nil, func(string) bool { return true }, nil, &e)
+	if e.HaveErrors() {
+		t.Fatal(e.String())
+	}
+
+	routes = ap.DepartureRoutes["9"]
+	if len(routes) != 5 {
+		t.Fatalf("expected a key for each of the 5 exits, got %d", len(routes))
+	}
+	for exit, er := range routes {
+		fixes := util.MapSlice(er[0].Waypoints, func(wp Waypoint) string { return wp.Fix })
+		if got := strings.Join(fixes, " "); got != "9 9-mid AAA BBB" {
+			t.Errorf("%s: route is %q", exit, got)
+		}
+	}
+	if routes["NORTH"][0] != routes["SOUTH"][0] || routes["NORTH"][0] != routes["WEST"][0] {
+		t.Error("expected exits written with identical routes to share the finalized route")
+	}
+	if routes["NORTH"][0] == routes["OCEAN"][0] {
+		t.Error("expected the different route to stay on its own")
+	}
+}
+
 func TestExitRoutesForAircraft(t *testing.T) {
 	seedTestPerformance(t)
 

@@ -97,6 +97,62 @@ func (er ExitRoutes) Same(o ExitRoutes) bool {
 	return slices.EqualFunc(er, o, func(a, b *ExitRoute) bool { return a == b || reflect.DeepEqual(a, b) })
 }
 
+// DepartureRoutes gives an airport's departure routes: runway -> (exit ->
+// routes).
+type DepartureRoutes map[RunwayID]map[ExitID]ExitRoutes
+
+// UnmarshalJSON parses each different list of routes off a runway once and
+// gives it to every exit that is written with it. A scenario file may repeat
+// one list under many exits, and each copy would otherwise be parsed and
+// kept.
+func (dr *DepartureRoutes) UnmarshalJSON(b []byte) error {
+	var written map[RunwayID]map[ExitID]json.RawMessage
+	if err := json.Unmarshal(b, &written); err != nil {
+		return err
+	}
+
+	*dr = make(DepartureRoutes, len(written))
+	for rwy, exits := range written {
+		parsed := make(map[string]ExitRoutes)
+		routes := make(map[ExitID]ExitRoutes, len(exits))
+		// In order, so that the same error is reported every time.
+		for exit, text := range util.SortedMap(exits) {
+			er, ok := parsed[string(text)]
+			if !ok {
+				if err := json.Unmarshal(text, &er); err != nil {
+					return err
+				}
+				parsed[string(text)] = er
+			}
+			routes[exit] = er
+		}
+		(*dr)[rwy] = routes
+	}
+	return nil
+}
+
+// joinSharedExits returns a runway's routes with the exits that share one
+// list of routes under a single comma-joined key. Exits share a list when
+// the scenario file writes them with identical routes. The list must be
+// finalized only once, as the routes of a comma-joined key are.
+func joinSharedExits(routes map[ExitID]ExitRoutes) map[ExitID]ExitRoutes {
+	// The address of a list's first element identifies the list.
+	exits := make(map[**ExitRoute][]string)
+	joined := make(map[ExitID]ExitRoutes)
+	for exit, er := range routes {
+		if len(er) == 0 {
+			joined[exit] = er
+		} else {
+			exits[&er[0]] = append(exits[&er[0]], string(exit))
+		}
+	}
+	for _, sharers := range exits {
+		slices.Sort(sharers)
+		joined[ExitID(strings.Join(sharers, ","))] = routes[ExitID(sharers[0])]
+	}
+	return joined
+}
+
 // ExitRoutesForAircraft returns the route to each exit that the given aircraft
 // type flies, leaving out the exits it has no route to.
 func ExitRoutesForAircraft(db Database, routes map[ExitID]ExitRoutes, acType string) map[ExitID]*ExitRoute {
