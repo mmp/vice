@@ -2396,7 +2396,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
                 <p>Your browser may warn about the installer being from an unknown publisher and when you run the installer, Windows will put up a window informing you that it has protected your PC and prevented the installer from running. Click "More Info" and then "Run anyway" to proceed with installation.</p>
               </div><!--//callout-block-->
             </div><!--//content-->
-            <a href="https://github.com/mmp/vice/releases/download/v0.15.5/Vice-v0.15.5-installer.msi" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.5 for Windows</a>
+            <a href="https://github.com/mmp/vice/releases/download/v0.15.6/Vice-v0.15.6-installer.msi" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.6 for Windows</a>
           </section><!--//section-->
           
           <section class="docs-section" id="install-mac">
@@ -2405,7 +2405,7 @@ ZSU, ZBW, ZDC, ZDV, ZFW, ZJX, ZLA, ZLC, ZME, ZNY, and ZTL.
             <p>On a Mac, download the <i>zip</i> file below; it contains a universal binary that runs
               on both Intel and Apple CPUs. Note that MacOS Ventura or a more recent version of OSX is required.
               After opening the <i>zip</i> file, drag <i>Vice.app</i> to your <i>Applications</i> folder to install it.</p>
-            <a href="https://github.com/mmp/vice/releases/download/v0.15.5/Vice-v0.15.5-osx.zip" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.5 for Mac</a>
+            <a href="https://github.com/mmp/vice/releases/download/v0.15.6/Vice-v0.15.6-osx.zip" class="btn btn-primary"><i class="fas fa-download me-2"></i> Download Vice v0.15.6 for Mac</a>
           </section><!--//section-->
 
           <section class="docs-section" id="install-linux">
@@ -2433,6 +2433,58 @@ how it simulates aircraft or the STARS interface.
 
           <section class="docs-section" id="releases">
             <h2 class="section-heading">Release History</h2>
+
+            <h3 id="release-0.15.6" data-nav-title="0.15.6">0.15.6 (26 Dec 2026)</h3>
+            <ul>
+              <li>New scenario: FSM (Jake)</li>
+              <li>Scenario updates: I90 (Ethan Hawes), S56 (Elliott B), ZJX, F11, D01 (Jud Lopez), MYR (Jake), ZOA (Crepe)</li>
+              <li>Added support for IFR to uncontrolled airports (release requests, void times, etc.)</li>
+              <li>Added a warning when the microphone is not picking up speech</li>
+              <li>Added support for using joystick buttons for STT (Dennis G)</li>
+              <li>Control instructions
+                <ul>
+                  <li>Added the <code>RWY</code> command to assign an arrival's runway (which may set a STAR transition)</li>
+                  <li>Added &quot;unable&quot; (<code>UN</code>) for VFR flight following requests</li>
+                </ul>
+              </li>
+              <li>Flight model
+                <ul>
+                  <li>VFR traffic rates now vary based on time of day, weather, day of week, etc.</li>
+                  <li>Fixed bugs with flights between airports within the TRACON</li>
+                  <li>Fixed bugs with &quot;direct (fix), descend/climb via...&quot;</li>
+                  <li>Fixed bug where the wrong route could be chosen with STARs that serve multiple airports</li>
+                  <li>Fixed bugs with &quot;except maintain&quot; given with &quot;descend via STAR&quot;</li>
+                  <li>Fixed departures flying a full circle for small turns</li>
+                  <li>Fixed aircraft passing fixes early in crosswinds</li>
+                </ul>
+              </li>
+              <li>STARS
+                <ul>
+                  <li>Fixed a few alignment bugs with datablock fields</li>
+                  <li>Fixed rendering of target extent symbols in SINGLE radar mode</li>
+                  <li>Entered flight plan is kept in preview area when creation fails (e.g., DUP NEW ID)</li>
+                  <li>Allow editing flight plans of tracks owned by another facility that will be handed off</li>
+                  <li>Allow editing flight plans of handoffs to external facilities after the handoff</li>
+                  <li>Slewing an interfacility track before handoff now takes control of it</li>
+                  <li>ATPA no longer draws monitor cones for filtered aircraft</li>
+                  <li>Tracks coast when their aircraft land at airports without a tower</li>
+                </ul>
+              </li>
+              <li>ERAM
+                <ul>
+                  <li>Fixed multiple bugs in drawing QU routes (Christopher Murphy)</li>
+                </ul>
+              </li>
+              <li>Facility engineering
+                <ul>
+                  <li>Added &quot;expect_runway&quot; for arrivals</li>
+                  <li>ATPA scratchpads starting with &quot;+&quot; now match scratchpad 2</li>
+                  <li>Removed an invalid error about missing STAR routes with historical traffic</li>
+                  <li>backshop: added a VFR tab that plays back peak traffic</li>
+                </ul>
+              </li>
+            </ul>
+
 
             <h3 id="release-0.15.5" data-nav-title="0.15.5">0.15.5 (8 Dec 2026)</h3>
             <ul>

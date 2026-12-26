@@ -48,6 +48,40 @@
   </branding>
 
   <releases>
+    <release version="0.15.6" date="2026-12-26">
+      <url type="details">https://pharr.org/vice/#release-0.15.6</url>
+      <description>
+        <ul>
+          <li>New scenario: FSM (Jake)</li>
+          <li>Scenario updates: I90 (Ethan Hawes), S56 (Elliott B), ZJX, F11, D01 (Jud Lopez), MYR (Jake), ZOA (Crepe)</li>
+          <li>Added support for IFR to uncontrolled airports (release requests, void times, etc.)</li>
+          <li>Added a warning when the microphone is not picking up speech</li>
+          <li>Added support for using joystick buttons for STT (Dennis G)</li>
+          <li>Control instructions: Added the RWY command to assign an arrival's runway (which may set a STAR transition)</li>
+          <li>Control instructions: Added &quot;unable&quot; (UN) for VFR flight following requests</li>
+          <li>Flight model: VFR traffic rates now vary based on time of day, weather, day of week, etc.</li>
+          <li>Flight model: Fixed bugs with flights between airports within the TRACON</li>
+          <li>Flight model: Fixed bugs with &quot;direct (fix), descend/climb via...&quot;</li>
+          <li>Flight model: Fixed bug where the wrong route could be chosen with STARs that serve multiple airports</li>
+          <li>Flight model: Fixed bugs with &quot;except maintain&quot; given with &quot;descend via STAR&quot;</li>
+          <li>Flight model: Fixed departures flying a full circle for small turns</li>
+          <li>Flight model: Fixed aircraft passing fixes early in crosswinds</li>
+          <li>STARS: Fixed a few alignment bugs with datablock fields</li>
+          <li>STARS: Fixed rendering of target extent symbols in SINGLE radar mode</li>
+          <li>STARS: Entered flight plan is kept in preview area when creation fails (e.g., DUP NEW ID)</li>
+          <li>STARS: Allow editing flight plans of tracks owned by another facility that will be handed off</li>
+          <li>STARS: Allow editing flight plans of handoffs to external facilities after the handoff</li>
+          <li>STARS: Slewing an interfacility track before handoff now takes control of it</li>
+          <li>STARS: ATPA no longer draws monitor cones for filtered aircraft</li>
+          <li>STARS: Tracks coast when their aircraft land at airports without a tower</li>
+          <li>ERAM: Fixed multiple bugs in drawing QU routes (Christopher Murphy)</li>
+          <li>Facility engineering: Added &quot;expect_runway&quot; for arrivals</li>
+          <li>Facility engineering: ATPA scratchpads starting with &quot;+&quot; now match scratchpad 2</li>
+          <li>Facility engineering: Removed an invalid error about missing STAR routes with historical traffic</li>
+          <li>Facility engineering: backshop: added a VFR tab that plays back peak traffic</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.15.5" date="2026-12-08">
       <url type="details">https://pharr.org/vice/#release-0.15.5</url>
       <description>
