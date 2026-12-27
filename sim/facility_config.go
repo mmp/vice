@@ -289,6 +289,10 @@ func (fc *FacilityConfig) validateAdaptation(isARTCC bool, e *util.ErrorLogger) 
 		}
 	}
 
+	e.Push("ssr_codes")
+	fa.SSRCodes.Finalize(e)
+	e.Pop()
+
 	switch fa.Monitor {
 	// Ugly: we need to keep this in sync with colorSets in stars/stars.go
 	case "":

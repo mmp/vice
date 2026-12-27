@@ -239,3 +239,96 @@ func TestLocalSquawkCodePool(t *testing.T) {
 		t.Errorf("unexpected code %s", c)
 	}
 }
+
+func TestLocalSquawkCodePoolSpecifierFinalize(t *testing.T) {
+	basePools := func() map[string]PoolSpecifier {
+		return map[string]PoolSpecifier{
+			"ifr": {Ranges: []string{"0101-0177"}},
+			"vfr": {Ranges: []string{"0201-0277"}},
+		}
+	}
+
+	cases := []struct {
+		name string
+		spec LocalSquawkCodePoolSpecifier
+	}{
+		{
+			name: "reversed range",
+			spec: LocalSquawkCodePoolSpecifier{
+				Pools: map[string]PoolSpecifier{
+					"ifr": {Ranges: []string{"0177-0101"}},
+					"vfr": {Ranges: []string{"0201-0277"}},
+				},
+			},
+		},
+		{
+			name: "invalid octal high code",
+			spec: LocalSquawkCodePoolSpecifier{
+				Pools: map[string]PoolSpecifier{
+					"ifr": {Ranges: []string{"0101-0199"}},
+					"vfr": {Ranges: []string{"0201-0277"}},
+				},
+			},
+		},
+		{
+			name: "empty ranges",
+			spec: LocalSquawkCodePoolSpecifier{
+				Pools: map[string]PoolSpecifier{
+					"ifr": {Ranges: nil},
+					"vfr": {Ranges: []string{"0201-0277"}},
+				},
+			},
+		},
+		{
+			name: "contained overlap",
+			spec: LocalSquawkCodePoolSpecifier{
+				Pools: map[string]PoolSpecifier{
+					"ifr": {Ranges: []string{"0100-0300"}},
+					"vfr": {Ranges: []string{"0200-0210"}},
+				},
+			},
+		},
+		{
+			name: "invalid backup pool character",
+			spec: func() LocalSquawkCodePoolSpecifier {
+				p := basePools()
+				p["1"] = PoolSpecifier{Ranges: []string{"0301-0377"}, Backups: "5"}
+				return LocalSquawkCodePoolSpecifier{Pools: p}
+			}(),
+		},
+		{
+			name: "self backup pool",
+			spec: func() LocalSquawkCodePoolSpecifier {
+				p := basePools()
+				p["1"] = PoolSpecifier{Ranges: []string{"0301-0377"}, Backups: "1"}
+				return LocalSquawkCodePoolSpecifier{Pools: p}
+			}(),
+		},
+		{
+			name: "undefined backup pool",
+			spec: func() LocalSquawkCodePoolSpecifier {
+				p := basePools()
+				p["1"] = PoolSpecifier{Ranges: []string{"0301-0377"}, Backups: "2"}
+				return LocalSquawkCodePoolSpecifier{Pools: p}
+			}(),
+		},
+		{
+			name: "invalid vfr beacon code with empty pools",
+			spec: LocalSquawkCodePoolSpecifier{
+				BeaconCodeTable: BeaconCodeTableSpecifier{
+					VFRCodes: []string{"1299-1200"},
+				},
+			},
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var e util.ErrorLogger
+			tc.spec.Finalize(&e)
+			if !e.HaveErrors() {
+				t.Errorf("%s: expected validation error", tc.name)
+			}
+		})
+	}
+}

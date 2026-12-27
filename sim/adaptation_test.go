@@ -327,3 +327,22 @@ func TestSTARSMacrosForConfiguration(t *testing.T) {
 		}
 	}
 }
+
+func TestValidateAdaptationSSRCodes(t *testing.T) {
+	for _, isARTCC := range []bool{false, true} {
+		fc := &FacilityConfig{}
+		fc.FacilityAdaptation.Configurations = map[string]*FacilityConfiguration{}
+		fc.FacilityAdaptation.SSRCodes = av.LocalSquawkCodePoolSpecifier{
+			Pools: map[string]av.PoolSpecifier{
+				"ifr": {Ranges: []string{"5377-5301"}},
+				"vfr": {Ranges: []string{"0201-0277"}},
+			},
+		}
+
+		var e util.ErrorLogger
+		fc.validateAdaptation(isARTCC, &e)
+		if !strings.Contains(e.String(), "ssr_codes") {
+			t.Errorf("ARTCC %v: invalid ssr_codes not reported: %s", isARTCC, e.String())
+		}
+	}
+}

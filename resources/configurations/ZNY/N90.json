@@ -1713,11 +1713,11 @@
         },
         "2": {
           "ranges": ["0501-0577"],
-          "backup_pool_list": "234"
+          "backup_pool_list": "134"
         },
         "3": {
           "ranges": ["0601-0677"],
-          "backup_pool_list": "234"
+          "backup_pool_list": "124"
         },
         "4": {
           "ranges": ["0701-0777"],

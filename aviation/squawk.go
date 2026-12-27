@@ -252,15 +252,15 @@ type BeaconCodeTableSpecifier struct {
 func parseCodeRange(s string, e *util.ErrorLogger) [2]Squawk {
 	if low, high, ok := strings.Cut(s, "-"); ok {
 		// Code range
-		slow, err := ParseSquawk(low)
-		if err != nil {
+		slow, errLow := ParseSquawk(low)
+		if errLow != nil {
 			e.ErrorString("Invalid squawk code %q", low)
 		}
-		shigh, err := ParseSquawk(high)
-		if err != nil {
+		shigh, errHigh := ParseSquawk(high)
+		if errHigh != nil {
 			e.ErrorString("Invalid squawk code %q", high)
 		}
-		if slow > shigh {
+		if errLow == nil && errHigh == nil && slow > shigh {
 			e.ErrorString("first squawk code %q is greater than second %q", slow, shigh)
 		}
 		return [2]Squawk{slow, shigh}
@@ -289,9 +289,7 @@ func parseCodeRanges(ranges []string, e *util.ErrorLogger) [][2]Squawk {
 func (s *LocalSquawkCodePoolSpecifier) Finalize(e *util.ErrorLogger) {
 	defer e.CheckDepth(e.CurrentDepth())
 
-	if len(s.Pools) == 0 {
-		return
-	} else {
+	if len(s.Pools) > 0 {
 		if vpool, ok := s.Pools["vfr"]; !ok {
 			e.ErrorString(`must specify "vfr" squawk pool`)
 		} else if vpool.Rules != "" && vpool.Rules != "v" {
@@ -308,7 +306,7 @@ func (s *LocalSquawkCodePoolSpecifier) Finalize(e *util.ErrorLogger) {
 		// Both check individual pools for valid ranges and internal overlaps and also
 		// check for overlaps with previous ranges.
 		var allRanges [][][2]Squawk
-		for name, spec := range s.Pools {
+		for name, spec := range util.SortedMap(s.Pools) {
 			e.Push("Code pool " + name)
 			if name != "ifr" && name != "vfr" && name != "1" && name != "2" &&
 				name != "3" && name != "4" {
@@ -326,7 +324,7 @@ func (s *LocalSquawkCodePoolSpecifier) Finalize(e *util.ErrorLogger) {
 
 			// Check for overlaps within this pool
 			overlaps := func(a, b [2]Squawk) bool {
-				return (a[0] >= b[0] && a[0] <= b[1]) || (a[1] >= b[0] && a[1] <= b[1])
+				return a[0] <= a[1] && b[0] <= b[1] && a[0] <= b[1] && b[0] <= a[1]
 			}
 			for i := range poolRanges {
 				for j := range i {
@@ -356,8 +354,10 @@ func (s *LocalSquawkCodePoolSpecifier) Finalize(e *util.ErrorLogger) {
 					e.ErrorString("Can't specify ourself %q as a backup pool", string(ch))
 				} else if strings.Contains(spec.Backups[:i], string(ch)) {
 					e.ErrorString("Can't repeat the same backup pool %q", string(ch))
-				} else if ch < '1' && ch > '4' {
+				} else if ch < '1' || ch > '4' {
 					e.ErrorString(`Backup pools can only contain "1", "2", "3", or "4".`)
+				} else if _, ok := s.Pools[string(ch)]; !ok {
+					e.ErrorString("Backup pool %q is not defined", string(ch))
 				}
 			}
 
