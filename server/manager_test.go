@@ -103,6 +103,21 @@ func TestPublicServerRefusesAddLocal(t *testing.T) {
 	}
 }
 
+func TestNewSimPanicReturnsError(t *testing.T) {
+	if log.RaceEnabled {
+		t.Skip("crash recovery is disabled under -race")
+	}
+
+	sm := &SimManager{
+		lg: log.New(false, "error", t.TempDir()),
+	}
+	var result NewSimResult
+	err := sm.NewSim(&NewSimRequest{}, &result)
+	if err == nil {
+		t.Fatal("expected non-nil error after panic in NewSim")
+	}
+}
+
 // Every client that connects lists the running sims, and a session stays
 // locked for as long as its sim takes over a request; one that never finished
 // once wedged every connection to the server. The listing has to answer while

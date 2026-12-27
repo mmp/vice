@@ -140,8 +140,8 @@ type NewSimResult struct {
 
 const NewSimRPC = "SimManager.NewSim"
 
-func (sm *SimManager) NewSim(req *NewSimRequest, result *NewSimResult) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) NewSim(req *NewSimRequest, result *NewSimResult) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	lg := sm.lg.With(slog.String("sim_name", req.NewSimName))
 
@@ -199,8 +199,8 @@ type JoinSimRequest struct {
 
 const ConnectToSimRPC = "SimManager.ConnectToSim"
 
-func (sm *SimManager) ConnectToSim(req *JoinSimRequest, result *NewSimResult) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) ConnectToSim(req *JoinSimRequest, result *NewSimResult) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	sm.mu.Lock(sm.lg)
 	session, ok := sm.sessionsByName[req.SimName]
@@ -278,8 +278,8 @@ type AddLocalRequest struct {
 // clients made. A saved sim has nothing of what its configuration fixes, so
 // that is built from the scenario and facility files again. If they changed
 // since the sim was saved, it isn't restored.
-func (sm *SimManager) AddLocal(req *AddLocalRequest, result *NewSimResult) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) AddLocal(req *AddLocalRequest, result *NewSimResult) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	if !sm.local {
 		return ErrNotLocalServer
@@ -581,8 +581,8 @@ const ConnectRPC = "SimManager.Connect"
 // protocol and returns the sims that the server is running. A client with
 // the same version has the same resources as the server, so the scenarios
 // that the server offers are the ones the client loaded itself.
-func (sm *SimManager) Connect(version int, running *map[string]*RunningSim) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) Connect(version int, running *map[string]*RunningSim) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	if version != ViceRPCVersion {
 		return ErrRPCVersionMismatch
@@ -607,8 +607,8 @@ type RunningSim struct {
 
 const GetRunningSimsRPC = "SimManager.GetRunningSims"
 
-func (sm *SimManager) GetRunningSims(_ int, result *map[string]*RunningSim) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) GetRunningSims(_ int, result *map[string]*RunningSim) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	sm.mu.Lock(sm.lg)
 	defer sm.mu.Unlock(sm.lg)
@@ -737,8 +737,8 @@ func (sm *SimManager) StateUpdateFor(c *controllerContext) SimStateUpdate {
 
 const GetSerializeSimJSONRPC = "SimManager.GetSerializeSimJSON"
 
-func (sm *SimManager) GetSerializeSimJSON(token string, s *[]byte) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) GetSerializeSimJSON(token string, s *[]byte) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sm.LookupController(token)
 	if c == nil {
@@ -753,16 +753,16 @@ func (sm *SimManager) GetSerializeSimJSON(token string, s *[]byte) error {
 ///////////////////////////////////////////////////////////////////////////
 // Weather
 
-func (sm *SimManager) GetPrecip(args wx.GetPrecipArgs, result *wx.GetPrecipResult) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) GetPrecip(args wx.GetPrecipArgs, result *wx.GetPrecipResult) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	var err error
 	result.Encoded, result.NextTime, err = sm.wxProvider.GetPrecip(args.Facility, args.Time)
 	return err
 }
 
-func (sm *SimManager) GetAtmosGrid(args wx.GetAtmosArgs, result *wx.GetAtmosResult) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) GetAtmosGrid(args wx.GetAtmosArgs, result *wx.GetAtmosResult) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	var err error
 	result.AtmosByPointSOA, result.Time, result.NextTime, err =
@@ -800,8 +800,8 @@ type BroadcastMessage struct {
 
 const BroadcastRPC = "SimManager.Broadcast"
 
-func (sm *SimManager) Broadcast(m *BroadcastMessage, _ *struct{}) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) Broadcast(m *BroadcastMessage, _ *struct{}) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	pw, err := os.ReadFile("password")
 	if err != nil {
@@ -842,8 +842,8 @@ const RecordPeakVFRTrafficRPC = "SimManager.RecordPeakVFRTraffic"
 // RecordPeakVFRTraffic flies an hour of the VFR traffic of a scenario at its
 // peak, apart from any sim that is running. It takes several seconds of work,
 // so only a local server does it.
-func (sm *SimManager) RecordPeakVFRTraffic(req *NewSimRequest, result *sim.VFRTrafficRecording) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) RecordPeakVFRTraffic(req *NewSimRequest, result *sim.VFRTrafficRecording) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	if !sm.local {
 		sm.lg.Warnf("%s/%s: refused to record VFR traffic for a remote client", req.Facility, req.ScenarioName)
@@ -864,8 +864,8 @@ const ReloadScenariosRPC = "SimManager.ReloadScenarios"
 // Sims that are already running keep the scenario they were created with.
 // Only a local server does it: its client reads the reloaded scenarios with
 // Scenarios, which the clients of the public server cannot do.
-func (sm *SimManager) ReloadScenarios(_ int, result *ReloadScenariosResult) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) ReloadScenarios(_ int, result *ReloadScenariosResult) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	if !sm.local {
 		return ErrNotLocalServer

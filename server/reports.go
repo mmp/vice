@@ -154,8 +154,8 @@ func (s *sttReportStore) Save(args *STTLogArgs) {
 
 // ReportCrash receives crash reports from clients, logs them, and saves
 // them in the log directory. This RPC does not require a controller token.
-func (sm *SimManager) ReportCrash(report *log.CrashReport, _ *struct{}) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) ReportCrash(report *log.CrashReport, _ *struct{}) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	sm.lg.Warn("Received crash report from client",
 		slog.String("cpu_model", report.System.CPUModel),
@@ -217,8 +217,8 @@ const ReportSTTLogRPC = "SimManager.ReportSTTLog"
 
 // ReportSTTLog logs a client's report of a voice transmission and, if the
 // server saves reports, saves it with its audio.
-func (sm *SimManager) ReportSTTLog(args *STTLogArgs, _ *struct{}) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) ReportSTTLog(args *STTLogArgs, _ *struct{}) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	// The report has the rest: the aircraft context, the decoder's log, and
 	// the audio.
@@ -256,8 +256,8 @@ type STTBenchmarkReport struct {
 const ReportSTTBenchmarkRPC = "SimManager.ReportSTTBenchmark"
 
 // ReportSTTBenchmark logs a client's speech recognition benchmark.
-func (sm *SimManager) ReportSTTBenchmark(r *STTBenchmarkReport, _ *struct{}) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) ReportSTTBenchmark(r *STTBenchmarkReport, _ *struct{}) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	ms := func(d time.Duration) float64 { return float64(d.Microseconds()) / 1000 }
 	sm.lg.Info("STT benchmark",
@@ -290,8 +290,8 @@ const ReportNavTraceRPC = "SimManager.ReportNavTrace"
 
 // ReportNavTrace saves a nav trace that a client uploaded, if the server
 // saves uploaded traces.
-func (sm *SimManager) ReportNavTrace(u *NavTraceUpload, _ *struct{}) error {
-	defer sm.lg.CatchAndReportCrash()
+func (sm *SimManager) ReportNavTrace(u *NavTraceUpload, _ *struct{}) (retErr error) {
+	defer sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	if sm.navTraceUploads != nil {
 		sm.navTraceUploads.Save(u.Trace)

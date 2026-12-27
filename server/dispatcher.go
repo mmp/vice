@@ -39,12 +39,12 @@ func (sd *dispatcher) runSimCommand(token string, update *SimStateUpdate, f func
 
 const GetStateUpdateRPC = "Sim.GetStateUpdate"
 
-func (sd *dispatcher) GetStateUpdate(token string, update *SimStateUpdate) error {
+func (sd *dispatcher) GetStateUpdate(token string, update *SimStateUpdate) (retErr error) {
 	// Most of the methods in this file are called from the RPC dispatcher,
 	// which spawns up goroutines as needed to handle requests, so if we
 	// want to catch and report panics, all of the methods need to start
 	// like this...
-	defer sd.sm.lg.CatchAndReportCrash()
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	u, err := sd.sm.GetStateUpdate(token)
 	if err != nil {
@@ -56,8 +56,8 @@ func (sd *dispatcher) GetStateUpdate(token string, update *SimStateUpdate) error
 
 const SignOffRPC = "Sim.SignOff"
 
-func (sd *dispatcher) SignOff(token string, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) SignOff(token string, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.sm.SignOff(token)
 }
@@ -69,8 +69,8 @@ type SetSimRateArgs struct {
 
 const SetSimRateRPC = "Sim.SetSimRate"
 
-func (sd *dispatcher) SetSimRate(r *SetSimRateArgs, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) SetSimRate(r *SetSimRateArgs, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(r.ControllerToken)
 	if c == nil {
@@ -88,8 +88,8 @@ type SetLaunchConfigArgs struct {
 
 const SetLaunchConfigRPC = "Sim.SetLaunchConfig"
 
-func (sd *dispatcher) SetLaunchConfig(lc *SetLaunchConfigArgs, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) SetLaunchConfig(lc *SetLaunchConfigArgs, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(lc.ControllerToken)
 	if c == nil {
@@ -106,8 +106,8 @@ func (sd *dispatcher) SetLaunchConfig(lc *SetLaunchConfigArgs, _ *struct{}) erro
 
 const TogglePauseRPC = "Sim.TogglePause"
 
-func (sd *dispatcher) TogglePause(token string, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) TogglePause(token string, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(token)
 	if c == nil {
@@ -123,8 +123,8 @@ func (sd *dispatcher) TogglePause(token string, _ *struct{}) error {
 
 const RequestFlightFollowingRPC = "Sim.RequestFlightFollowing"
 
-func (sd *dispatcher) RequestFlightFollowing(token string, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) RequestFlightFollowing(token string, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(token)
 	if c == nil {
@@ -140,8 +140,8 @@ type TriggerEmergencyArgs struct {
 
 const TriggerEmergencyRPC = "Sim.TriggerEmergency"
 
-func (sd *dispatcher) TriggerEmergency(args *TriggerEmergencyArgs, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) TriggerEmergency(args *TriggerEmergencyArgs, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(args.ControllerToken)
 	if c == nil {
@@ -155,8 +155,8 @@ func (sd *dispatcher) TriggerEmergency(args *TriggerEmergencyArgs, _ *struct{}) 
 
 const FastForwardRPC = "Sim.FastForward"
 
-func (sd *dispatcher) FastForward(token string, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) FastForward(token string, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(token)
 	if c == nil {
@@ -179,8 +179,8 @@ type AssociateFlightPlanArgs struct {
 
 const AssociateFlightPlanRPC = "Sim.AssociateFlightPlan"
 
-func (sd *dispatcher) AssociateFlightPlan(it *AssociateFlightPlanArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) AssociateFlightPlan(it *AssociateFlightPlanArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(it.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.AssociateFlightPlan(c.tcw, it.Callsign, it.FlightPlanSpecifier)
@@ -196,8 +196,8 @@ type ActivateFlightPlanArgs struct {
 
 const ActivateFlightPlanRPC = "Sim.ActivateFlightPlan"
 
-func (sd *dispatcher) ActivateFlightPlan(af *ActivateFlightPlanArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) ActivateFlightPlan(af *ActivateFlightPlanArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(af.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.ActivateFlightPlan(c.tcw, af.TrackCallsign, af.FpACID, &af.FlightPlanSpecifier)
@@ -211,8 +211,8 @@ type CreateFlightPlanArgs struct {
 
 const CreateFlightPlanRPC = "Sim.CreateFlightPlan"
 
-func (sd *dispatcher) CreateFlightPlan(cfp *CreateFlightPlanArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) CreateFlightPlan(cfp *CreateFlightPlanArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(cfp.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.CreateFlightPlan(c.tcw, cfp.FlightPlanSpecifier)
@@ -228,8 +228,8 @@ type CreateInterfacilityVFRArgs struct {
 
 const CreateInterfacilityVFRRPC = "Sim.CreateInterfacilityVFR"
 
-func (sd *dispatcher) CreateInterfacilityVFR(args *CreateInterfacilityVFRArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) CreateInterfacilityVFR(args *CreateInterfacilityVFRArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(args.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.CreateInterfacilityVFR(c.tcw, args.ACID, args.IsIntermediate, args.RequestedAlt)
@@ -244,8 +244,8 @@ type ModifyFlightPlanArgs struct {
 
 const ModifyFlightPlanRPC = "Sim.ModifyFlightPlan"
 
-func (sd *dispatcher) ModifyFlightPlan(mfp *ModifyFlightPlanArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) ModifyFlightPlan(mfp *ModifyFlightPlanArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(mfp.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.ModifyFlightPlan(c.tcw, mfp.ACID, mfp.FlightPlanSpecifier)
@@ -262,8 +262,8 @@ type UpdateATISGITextArgs struct {
 
 const UpdateATISGITextRPC = "Sim.UpdateATISGIText"
 
-func (sd *dispatcher) UpdateATISGIText(args *UpdateATISGITextArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) UpdateATISGIText(args *UpdateATISGITextArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(args.ControllerToken)
 	if c == nil {
@@ -293,8 +293,8 @@ type DeleteFlightPlanArgs ACIDSpecifier
 
 const DeleteFlightPlanRPC = "Sim.DeleteFlightPlan"
 
-func (sd *dispatcher) DeleteFlightPlan(dt *DeleteFlightPlanArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) DeleteFlightPlan(dt *DeleteFlightPlanArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(dt.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.DeleteFlightPlan(c.tcw, dt.ACID)
@@ -310,8 +310,8 @@ type RepositionTrackArgs struct {
 
 const RepositionTrackRPC = "Sim.RepositionTrack"
 
-func (sd *dispatcher) RepositionTrack(rt *RepositionTrackArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) RepositionTrack(rt *RepositionTrackArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(rt.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.RepositionTrack(c.tcw, rt.ACID, rt.Callsign, rt.Position)
@@ -326,8 +326,8 @@ type HandoffArgs struct {
 
 const HandoffTrackRPC = "Sim.HandoffTrack"
 
-func (sd *dispatcher) HandoffTrack(h *HandoffArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) HandoffTrack(h *HandoffArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(h.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.HandoffTrack(c.tcw, h.ACID, h.ToPosition)
@@ -336,8 +336,8 @@ func (sd *dispatcher) HandoffTrack(h *HandoffArgs, update *SimStateUpdate) error
 
 const RedirectHandoffRPC = "Sim.RedirectHandoff"
 
-func (sd *dispatcher) RedirectHandoff(h *HandoffArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) RedirectHandoff(h *HandoffArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(h.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.RedirectHandoff(c.tcw, h.ACID, h.ToPosition)
@@ -346,8 +346,8 @@ func (sd *dispatcher) RedirectHandoff(h *HandoffArgs, update *SimStateUpdate) er
 
 const AcceptRedirectedHandoffRPC = "Sim.AcceptRedirectedHandoff"
 
-func (sd *dispatcher) AcceptRedirectedHandoff(po *AcceptHandoffArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) AcceptRedirectedHandoff(po *AcceptHandoffArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(po.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.AcceptRedirectedHandoff(c.tcw, po.ACID)
@@ -358,8 +358,8 @@ type AcceptHandoffArgs ACIDSpecifier
 
 const AcceptHandoffRPC = "Sim.AcceptHandoff"
 
-func (sd *dispatcher) AcceptHandoff(ah *AcceptHandoffArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) AcceptHandoff(ah *AcceptHandoffArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(ah.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.AcceptHandoff(c.tcw, ah.ACID)
@@ -370,8 +370,8 @@ type CancelHandoffArgs ACIDSpecifier
 
 const CancelHandoffRPC = "Sim.CancelHandoff"
 
-func (sd *dispatcher) CancelHandoff(ch *CancelHandoffArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) CancelHandoff(ch *CancelHandoffArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(ch.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.CancelHandoff(c.tcw, ch.ACID)
@@ -395,8 +395,8 @@ type ForceQLArgs struct {
 
 const ForceQLRPC = "Sim.ForceQL"
 
-func (sd *dispatcher) ForceQL(ql *ForceQLArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) ForceQL(ql *ForceQLArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(ql.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.ForceQL(c.tcw, ql.ACID, ql.ToPosition)
@@ -410,8 +410,8 @@ type GlobalMessageArgs struct {
 
 const GlobalMessageRPC = "Sim.GlobalMessage"
 
-func (sd *dispatcher) GlobalMessage(gm *GlobalMessageArgs, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) GlobalMessage(gm *GlobalMessageArgs, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(gm.ControllerToken)
 	if c == nil {
@@ -423,8 +423,8 @@ func (sd *dispatcher) GlobalMessage(gm *GlobalMessageArgs, _ *struct{}) error {
 
 const PointOutRPC = "Sim.PointOut"
 
-func (sd *dispatcher) PointOut(po *PointOutArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) PointOut(po *PointOutArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(po.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.PointOut(c.tcw, po.ACID, po.ToPosition)
@@ -433,8 +433,8 @@ func (sd *dispatcher) PointOut(po *PointOutArgs, update *SimStateUpdate) error {
 
 const AcknowledgePointOutRPC = "Sim.AcknowledgePointOut"
 
-func (sd *dispatcher) AcknowledgePointOut(po *PointOutArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) AcknowledgePointOut(po *PointOutArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(po.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.AcknowledgePointOut(c.tcw, po.ACID, po.FromPosition)
@@ -443,8 +443,8 @@ func (sd *dispatcher) AcknowledgePointOut(po *PointOutArgs, update *SimStateUpda
 
 const RecallPointOutRPC = "Sim.RecallPointOut"
 
-func (sd *dispatcher) RecallPointOut(po *PointOutArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) RecallPointOut(po *PointOutArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(po.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.RecallPointOut(c.tcw, po.ACID)
@@ -453,8 +453,8 @@ func (sd *dispatcher) RecallPointOut(po *PointOutArgs, update *SimStateUpdate) e
 
 const RejectPointOutRPC = "Sim.RejectPointOut"
 
-func (sd *dispatcher) RejectPointOut(po *PointOutArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) RejectPointOut(po *PointOutArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(po.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.RejectPointOut(c.tcw, po.ACID)
@@ -465,8 +465,8 @@ type HeldDepartureArgs AircraftSpecifier
 
 const ReleaseDepartureRPC = "Sim.ReleaseDeparture"
 
-func (sd *dispatcher) ReleaseDeparture(hd *HeldDepartureArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) ReleaseDeparture(hd *HeldDepartureArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(hd.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.ReleaseDeparture(c.tcw, hd.Callsign)
@@ -477,8 +477,8 @@ type DeleteAircraftArgs AircraftSpecifier
 
 const DeleteAllAircraftRPC = "Sim.DeleteAllAircraft"
 
-func (sd *dispatcher) DeleteAllAircraft(da *DeleteAircraftArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) DeleteAllAircraft(da *DeleteAircraftArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(da.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.DeleteAllAircraft(c.tcw)
@@ -493,8 +493,8 @@ type SendRouteCoordinatesArgs struct {
 
 const SendRouteCoordinatesRPC = "Sim.SendRouteCoordinates"
 
-func (sd *dispatcher) SendRouteCoordinates(rca *SendRouteCoordinatesArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) SendRouteCoordinates(rca *SendRouteCoordinatesArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(rca.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.SendRouteCoordinates(c.tcw, rca.ACID, rca.Minutes)
@@ -518,8 +518,8 @@ type FlightPlanDirectResult struct {
 
 const FlightPlanDirectRPC = "Sim.FlightPlanDirect"
 
-func (sd *dispatcher) FlightPlanDirect(da *FlightPlanDirectArgs, result *FlightPlanDirectResult) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) FlightPlanDirect(da *FlightPlanDirectArgs, result *FlightPlanDirectResult) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(da.ControllerToken, &result.SimStateUpdate, func(c *controllerContext) error {
 		callsign, readback, err := c.sim.FlightPlanDirect(c.tcw, da.ACID, da.Fixes, da.IssueDirect)
@@ -556,8 +556,8 @@ type AircraftCommandsResult struct {
 
 const RunAircraftCommandsRPC = "Sim.RunAircraftCommands"
 
-func (sd *dispatcher) RunAircraftCommands(cmds *AircraftCommandsArgs, result *AircraftCommandsResult) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) RunAircraftCommands(cmds *AircraftCommandsArgs, result *AircraftCommandsResult) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(cmds.ControllerToken)
 	if c == nil {
@@ -618,8 +618,8 @@ type SetWaypointCommandsArgs struct {
 
 const SetWaypointCommandsRPC = "Sim.SetWaypointCommands"
 
-func (sd *dispatcher) SetWaypointCommands(args *SetWaypointCommandsArgs, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) SetWaypointCommands(args *SetWaypointCommandsArgs, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(args.ControllerToken)
 	if c == nil {
@@ -635,8 +635,8 @@ type LaunchAircraftArgs struct {
 
 const LaunchAircraftRPC = "Sim.LaunchAircraft"
 
-func (sd *dispatcher) LaunchAircraft(ls *LaunchAircraftArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) LaunchAircraft(ls *LaunchAircraftArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(ls.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.LaunchAircraft(c.tcw, ls.Flight)
@@ -647,8 +647,8 @@ type RecycleLaunchAircraftArgs LaunchAircraftArgs
 
 const RecycleLaunchAircraftRPC = "Sim.RecycleLaunchAircraft"
 
-func (sd *dispatcher) RecycleLaunchAircraft(rs *RecycleLaunchAircraftArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) RecycleLaunchAircraft(rs *RecycleLaunchAircraftArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(rs.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.RecycleLaunchAircraft(c.tcw, rs.Flight)
@@ -668,8 +668,8 @@ type CreateRestrictionAreaResultArgs struct {
 
 const CreateRestrictionAreaRPC = "Sim.CreateRestrictionArea"
 
-func (sd *dispatcher) CreateRestrictionArea(ra *RestrictionAreaArgs, result *CreateRestrictionAreaResultArgs) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) CreateRestrictionArea(ra *RestrictionAreaArgs, result *CreateRestrictionAreaResultArgs) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(ra.ControllerToken, &result.StateUpdate, func(c *controllerContext) error {
 		i, err := c.sim.CreateRestrictionArea(ra.RestrictionArea)
@@ -680,8 +680,8 @@ func (sd *dispatcher) CreateRestrictionArea(ra *RestrictionAreaArgs, result *Cre
 
 const UpdateRestrictionAreaRPC = "Sim.UpdateRestrictionArea"
 
-func (sd *dispatcher) UpdateRestrictionArea(ra *RestrictionAreaArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) UpdateRestrictionArea(ra *RestrictionAreaArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(ra.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.UpdateRestrictionArea(ra.Index, ra.RestrictionArea)
@@ -690,8 +690,8 @@ func (sd *dispatcher) UpdateRestrictionArea(ra *RestrictionAreaArgs, update *Sim
 
 const DeleteRestrictionAreaRPC = "Sim.DeleteRestrictionArea"
 
-func (sd *dispatcher) DeleteRestrictionArea(ra *RestrictionAreaArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) DeleteRestrictionArea(ra *RestrictionAreaArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(ra.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.DeleteRestrictionArea(ra.Index)
@@ -700,8 +700,8 @@ func (sd *dispatcher) DeleteRestrictionArea(ra *RestrictionAreaArgs, update *Sim
 
 const GetAircraftDisplayStateRPC = "Sim.GetAircraftDisplayState"
 
-func (sd *dispatcher) GetAircraftDisplayState(as *AircraftSpecifier, state *sim.AircraftDisplayState) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) GetAircraftDisplayState(as *AircraftSpecifier, state *sim.AircraftDisplayState) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(as.ControllerToken)
 	if c == nil {
@@ -721,8 +721,8 @@ type ConsolidateTCPArgs struct {
 
 const ConsolidateTCPRPC = "Sim.ConsolidateTCP"
 
-func (sd *dispatcher) ConsolidateTCP(args *ConsolidateTCPArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) ConsolidateTCP(args *ConsolidateTCPArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(args.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.ConsolidateTCP(args.ReceivingTCW, args.SendingTCP, args.Type)
@@ -736,8 +736,8 @@ type DeconsolidateTCPArgs struct {
 
 const DeconsolidateTCPRPC = "Sim.DeconsolidateTCP"
 
-func (sd *dispatcher) DeconsolidateTCP(args *DeconsolidateTCPArgs, update *SimStateUpdate) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) DeconsolidateTCP(args *DeconsolidateTCPArgs, update *SimStateUpdate) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(args.ControllerToken, update, func(c *controllerContext) error {
 		return c.sim.DeconsolidateTCP(c.tcw, args.TCP)
@@ -757,8 +757,8 @@ type ATPAConfigResult struct {
 
 const ConfigureATPARPC = "Sim.ConfigureATPA"
 
-func (sd *dispatcher) ConfigureATPA(args *ATPAConfigArgs, result *ATPAConfigResult) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) ConfigureATPA(args *ATPAConfigArgs, result *ATPAConfigResult) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(args.ControllerToken, &result.SimStateUpdate, func(c *controllerContext) error {
 		var err error
@@ -780,8 +780,8 @@ type FDAMConfigResult struct {
 
 const ConfigureFDAMRPC = "Sim.ConfigureFDAM"
 
-func (sd *dispatcher) ConfigureFDAM(args *FDAMConfigArgs, result *FDAMConfigResult) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) ConfigureFDAM(args *FDAMConfigArgs, result *FDAMConfigResult) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(args.ControllerToken, &result.SimStateUpdate, func(c *controllerContext) error {
 		var err error
@@ -803,8 +803,8 @@ type AutoHandoffConfigResult struct {
 
 const ConfigureAutoHandoffRPC = "Sim.ConfigureAutoHandoff"
 
-func (sd *dispatcher) ConfigureAutoHandoff(args *AutoHandoffConfigArgs, result *AutoHandoffConfigResult) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) ConfigureAutoHandoff(args *AutoHandoffConfigArgs, result *AutoHandoffConfigResult) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(args.ControllerToken, &result.SimStateUpdate, func(c *controllerContext) error {
 		var err error
@@ -831,8 +831,8 @@ const TakePilotTransmissionRPC = "Sim.TakePilotTransmission"
 // with the Taken return value indicating success. If false is returned, the client should
 // not play the transmission audio; it may be from a deleted aircraft or it may no longer
 // be relevant.
-func (sd *dispatcher) TakePilotTransmission(args *TakePilotTransmissionArgs, result *TakePilotTransmissionResult) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) TakePilotTransmission(args *TakePilotTransmissionArgs, result *TakePilotTransmissionResult) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(args.ControllerToken, &result.SimStateUpdate, func(c *controllerContext) error {
 		result.Taken = c.sim.TakePilotTransmission(c.tcw, args.Transmission)
@@ -848,8 +848,8 @@ type PushFlightStripArgs struct {
 
 const PushFlightStripRPC = "Sim.PushFlightStrip"
 
-func (sd *dispatcher) PushFlightStrip(args *PushFlightStripArgs, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) PushFlightStrip(args *PushFlightStripArgs, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(args.ControllerToken)
 	if c == nil {
@@ -866,8 +866,8 @@ type AnnotateFlightStripArgs struct {
 
 const AnnotateFlightStripRPC = "Sim.AnnotateFlightStrip"
 
-func (sd *dispatcher) AnnotateFlightStrip(args *AnnotateFlightStripArgs, _ *struct{}) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) AnnotateFlightStrip(args *AnnotateFlightStripArgs, _ *struct{}) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(args.ControllerToken)
 	if c == nil {
@@ -880,8 +880,8 @@ func (sd *dispatcher) AnnotateFlightStrip(args *AnnotateFlightStripArgs, _ *stru
 
 const RecordFlightsRPC = "Sim.RecordFlights"
 
-func (sd *dispatcher) RecordFlights(token string, recordings *sim.FlightRecordings) error {
-	defer sd.sm.lg.CatchAndReportCrash()
+func (sd *dispatcher) RecordFlights(token string, recordings *sim.FlightRecordings) (retErr error) {
+	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	c := sd.sm.LookupController(token)
 	if c == nil {

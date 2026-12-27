@@ -109,15 +109,24 @@ func (l *Logger) SetAudioDriver(driver string) {
 	l.systemInfo.AudioDriver = driver
 }
 
-func (l *Logger) CatchAndReportCrash() any {
+func skipCrashRecovery() bool {
 	// Skip recovery when race detector is active - let panics propagate
 	// so race conditions are clearly visible with full stack traces.
 	if RaceEnabled {
-		return nil
+		return true
 	}
 
 	// Janky way to check if we're running under the debugger.
 	if dlv, ok := os.LookupEnv("_"); ok && strings.HasSuffix(dlv, "/dlv") {
+		return true
+	}
+
+	return false
+}
+
+// CatchAndReportCrash recovers from a panic and reports it.
+func (l *Logger) CatchAndReportCrash() any {
+	if skipCrashRecovery() {
 		return nil
 	}
 
@@ -127,6 +136,20 @@ func (l *Logger) CatchAndReportCrash() any {
 	}
 
 	return err
+}
+
+// CatchAndReportCrashWithError recovers from a panic, reports it, and stores
+// an error in *err so that an RPC handler does not return a nil error with a
+// zero-valued reply.
+func (l *Logger) CatchAndReportCrashWithError(err *error) {
+	if skipCrashRecovery() {
+		return
+	}
+
+	if r := recover(); r != nil {
+		l.ReportCrash(r)
+		*err = fmt.Errorf("internal server error: %v", r)
+	}
 }
 
 // ReportCrashRPC is the RPC method name for crash reports.

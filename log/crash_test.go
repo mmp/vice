@@ -8,6 +8,7 @@ import (
 	"errors"
 	"net"
 	"net/rpc"
+	"strings"
 	"testing"
 	"time"
 )
@@ -65,5 +66,30 @@ func TestCrashReportClientDialFailureDoesNotWait(t *testing.T) {
 	}
 	if d := time.Since(start); d > time.Minute {
 		t.Errorf("waited %s after a failed dial", d)
+	}
+}
+
+func TestCatchAndReportCrashWithError(t *testing.T) {
+	if RaceEnabled {
+		t.Skip("crash recovery is disabled under -race")
+	}
+
+	l := New(false, "error", t.TempDir())
+
+	runPanic := func() (err error) {
+		defer l.CatchAndReportCrashWithError(&err)
+		panic("boom")
+	}
+	if err := runPanic(); err == nil || !strings.Contains(err.Error(), "boom") {
+		t.Errorf("got %v, want error containing %q", err, "boom")
+	}
+
+	want := errors.New("normal error")
+	runNormal := func() (err error) {
+		defer l.CatchAndReportCrashWithError(&err)
+		return want
+	}
+	if err := runNormal(); !errors.Is(err, want) {
+		t.Errorf("got %v, want %v", err, want)
 	}
 }

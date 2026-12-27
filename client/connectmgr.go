@@ -275,8 +275,10 @@ func (cm *ConnectionManager) handleSuccessfulConnection(result server.NewSimResu
 	c, err := cm.makeControlClient(&result, srv, initials, lg)
 	if err != nil {
 		// The server signed the user on, but the client cannot show the sim.
-		if err := srv.CallWithTimeout(server.SignOffRPC, result.ControllerToken, nil); err != nil {
-			lg.Errorf("Error signing off from sim: %v", err)
+		if result.ControllerToken != "" {
+			if err := srv.CallWithTimeout(server.SignOffRPC, result.ControllerToken, nil); err != nil {
+				lg.Errorf("Error signing off from sim: %v", err)
+			}
 		}
 		return err
 	}
