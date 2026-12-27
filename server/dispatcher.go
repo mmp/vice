@@ -192,6 +192,7 @@ type ActivateFlightPlanArgs struct {
 	TrackCallsign       av.ADSBCallsign
 	FpACID              sim.ACID
 	FlightPlanSpecifier sim.FlightPlanSpecifier
+	Override            sim.CommandOverride
 }
 
 const ActivateFlightPlanRPC = "Sim.ActivateFlightPlan"
@@ -200,7 +201,7 @@ func (sd *dispatcher) ActivateFlightPlan(af *ActivateFlightPlanArgs, update *Sim
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(af.ControllerToken, update, func(c *controllerContext) error {
-		return c.sim.ActivateFlightPlan(c.tcw, af.TrackCallsign, af.FpACID, &af.FlightPlanSpecifier)
+		return c.sim.ActivateFlightPlan(c.tcw, af.TrackCallsign, af.FpACID, &af.FlightPlanSpecifier, af.Override)
 	})
 }
 
@@ -224,6 +225,7 @@ type CreateInterfacilityVFRArgs struct {
 	ACID            sim.ACID
 	IsIntermediate  bool
 	RequestedAlt    int
+	Override        sim.CommandOverride
 }
 
 const CreateInterfacilityVFRRPC = "Sim.CreateInterfacilityVFR"
@@ -232,7 +234,7 @@ func (sd *dispatcher) CreateInterfacilityVFR(args *CreateInterfacilityVFRArgs, u
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(args.ControllerToken, update, func(c *controllerContext) error {
-		return c.sim.CreateInterfacilityVFR(c.tcw, args.ACID, args.IsIntermediate, args.RequestedAlt)
+		return c.sim.CreateInterfacilityVFR(c.tcw, args.ACID, args.IsIntermediate, args.RequestedAlt, args.Override)
 	})
 }
 
@@ -240,6 +242,7 @@ type ModifyFlightPlanArgs struct {
 	ControllerToken     string
 	FlightPlanSpecifier sim.FlightPlanSpecifier
 	ACID                sim.ACID
+	Override            sim.CommandOverride
 }
 
 const ModifyFlightPlanRPC = "Sim.ModifyFlightPlan"
@@ -248,7 +251,7 @@ func (sd *dispatcher) ModifyFlightPlan(mfp *ModifyFlightPlanArgs, update *SimSta
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(mfp.ControllerToken, update, func(c *controllerContext) error {
-		return c.sim.ModifyFlightPlan(c.tcw, mfp.ACID, mfp.FlightPlanSpecifier)
+		return c.sim.ModifyFlightPlan(c.tcw, mfp.ACID, mfp.FlightPlanSpecifier, mfp.Override)
 	})
 }
 
@@ -289,7 +292,11 @@ type ACIDSpecifier struct {
 	ACID            sim.ACID
 }
 
-type DeleteFlightPlanArgs ACIDSpecifier
+type DeleteFlightPlanArgs struct {
+	ControllerToken string
+	ACID            sim.ACID
+	Override        sim.CommandOverride
+}
 
 const DeleteFlightPlanRPC = "Sim.DeleteFlightPlan"
 
@@ -297,7 +304,7 @@ func (sd *dispatcher) DeleteFlightPlan(dt *DeleteFlightPlanArgs, update *SimStat
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(dt.ControllerToken, update, func(c *controllerContext) error {
-		return c.sim.DeleteFlightPlan(c.tcw, dt.ACID)
+		return c.sim.DeleteFlightPlan(c.tcw, dt.ACID, dt.Override)
 	})
 }
 
@@ -306,6 +313,7 @@ type RepositionTrackArgs struct {
 	ACID            sim.ACID        // from
 	Callsign        av.ADSBCallsign // to
 	Position        math.Point2LL   // to
+	Override        sim.CommandOverride
 }
 
 const RepositionTrackRPC = "Sim.RepositionTrack"
@@ -314,7 +322,7 @@ func (sd *dispatcher) RepositionTrack(rt *RepositionTrackArgs, update *SimStateU
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(rt.ControllerToken, update, func(c *controllerContext) error {
-		return c.sim.RepositionTrack(c.tcw, rt.ACID, rt.Callsign, rt.Position)
+		return c.sim.RepositionTrack(c.tcw, rt.ACID, rt.Callsign, rt.Position, rt.Override)
 	})
 }
 
@@ -322,6 +330,7 @@ type HandoffArgs struct {
 	ControllerToken string
 	ACID            sim.ACID
 	ToPosition      sim.ControlPosition
+	Override        sim.CommandOverride
 }
 
 const HandoffTrackRPC = "Sim.HandoffTrack"
@@ -330,7 +339,7 @@ func (sd *dispatcher) HandoffTrack(h *HandoffArgs, update *SimStateUpdate) (retE
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(h.ControllerToken, update, func(c *controllerContext) error {
-		return c.sim.HandoffTrack(c.tcw, h.ACID, h.ToPosition)
+		return c.sim.HandoffTrack(c.tcw, h.ACID, h.ToPosition, h.Override)
 	})
 }
 
@@ -340,7 +349,7 @@ func (sd *dispatcher) RedirectHandoff(h *HandoffArgs, update *SimStateUpdate) (r
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(h.ControllerToken, update, func(c *controllerContext) error {
-		return c.sim.RedirectHandoff(c.tcw, h.ACID, h.ToPosition)
+		return c.sim.RedirectHandoff(c.tcw, h.ACID, h.ToPosition, h.Override)
 	})
 }
 
@@ -350,11 +359,15 @@ func (sd *dispatcher) AcceptRedirectedHandoff(po *AcceptHandoffArgs, update *Sim
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(po.ControllerToken, update, func(c *controllerContext) error {
-		return c.sim.AcceptRedirectedHandoff(c.tcw, po.ACID)
+		return c.sim.AcceptRedirectedHandoff(c.tcw, po.ACID, po.Override)
 	})
 }
 
-type AcceptHandoffArgs ACIDSpecifier
+type AcceptHandoffArgs struct {
+	ControllerToken string
+	ACID            sim.ACID
+	Override        sim.CommandOverride
+}
 
 const AcceptHandoffRPC = "Sim.AcceptHandoff"
 
@@ -362,7 +375,7 @@ func (sd *dispatcher) AcceptHandoff(ah *AcceptHandoffArgs, update *SimStateUpdat
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
 	return sd.runSimCommand(ah.ControllerToken, update, func(c *controllerContext) error {
-		return c.sim.AcceptHandoff(c.tcw, ah.ACID)
+		return c.sim.AcceptHandoff(c.tcw, ah.ACID, ah.Override)
 	})
 }
 

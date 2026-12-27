@@ -29,11 +29,11 @@ func registerLogonCommands() {
 			func(err error) { sp.displayError(err, ctx, "") })
 	}
 	registerCommand(CommandModeMultiFunc, "C"+STARSTriangleCharacter+"[TCP1]|C"+STARSTriangleCharacter+"[TCP2]",
-		func(sp *Scope, ctx *scope.Context, sender string) {
+		func(sp *Scope, ctx *scope.Context, _ sim.CommandOverride, sender string) {
 			consolidate(sp, ctx, ctx.UserTCW, sender, sim.ConsolidationBasic)
 		})
 	registerCommand(CommandModeMultiFunc, "C[TCW][TCP1]|C[TCW][TCP2]",
-		func(sp *Scope, ctx *scope.Context, receiver sim.TCW, sender string) {
+		func(sp *Scope, ctx *scope.Context, _ sim.CommandOverride, receiver sim.TCW, sender string) {
 			consolidate(sp, ctx, receiver, sender, sim.ConsolidationBasic)
 		})
 
@@ -44,23 +44,23 @@ func registerLogonCommands() {
 	// 3.11.3 Full consolidation of active, inactive, and future flights (p. 3-28)
 	// C[receiver][sender]+ - Full consolidation
 	registerCommand(CommandModeMultiFunc, "C"+STARSTriangleCharacter+"[TCP1]+|C"+STARSTriangleCharacter+"[TCP2]+",
-		func(sp *Scope, ctx *scope.Context, sender string) {
+		func(sp *Scope, ctx *scope.Context, _ sim.CommandOverride, sender string) {
 			consolidate(sp, ctx, ctx.UserTCW, sender, sim.ConsolidationFull)
 		})
 	registerCommand(CommandModeMultiFunc, "C[TCW][TCP1]+|C[TCW][TCP2]+",
-		func(sp *Scope, ctx *scope.Context, receiver sim.TCW, sender string) {
+		func(sp *Scope, ctx *scope.Context, _ sim.CommandOverride, receiver sim.TCW, sender string) {
 			consolidate(sp, ctx, receiver, sender, sim.ConsolidationFull)
 		})
 
 	// 3.11.4 Deconsolidate inactive and future flights (p. 3-32)
 	// C - Deconsolidate user's own TCP back to their keyboard
 	registerCommand(CommandModeMultiFunc, "C",
-		func(sp *Scope, ctx *scope.Context) {
+		func(sp *Scope, ctx *scope.Context, _ sim.CommandOverride) {
 			ctx.Client.DeconsolidateTCP(sim.TCP(ctx.UserTCW), func(err error) { sp.displayError(err, ctx, "") })
 		})
 	// C[tcp] - Deconsolidate specified TCP
 	registerCommand(CommandModeMultiFunc, "C[TCP2]",
-		func(sp *Scope, ctx *scope.Context, tcp string) {
+		func(sp *Scope, ctx *scope.Context, _ sim.CommandOverride, tcp string) {
 			ctx.Client.DeconsolidateTCP(sim.TCP(tcp), func(err error) { sp.displayError(err, ctx, "") })
 		})
 

@@ -1,0 +1,2 @@
+- STARS
+  - Added support for command logic override (`OK`)

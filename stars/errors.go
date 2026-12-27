@@ -73,6 +73,7 @@ var (
 	ErrNoFlight                   = NewError("NO FLIGHT")
 	ErrNoScratchpad               = NewError("NO SCR")
 	ErrNoTrack                    = NewError("NO TRK")
+	ErrOverrideNotAllowed         = NewError("OVERRIDE NOT ALLOWED")
 	ErrRangeLimit                 = NewError("RANGE LIMIT")
 )
 

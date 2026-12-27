@@ -138,10 +138,10 @@ func TestStripGoesAlongWithFrequencyChange(t *testing.T) {
 	_, fp := addStripTestDeparture(t, s, "2A")
 	s.giveFlightStrip(fp, "2A")
 
-	if err := s.HandoffTrack("A", fp.ACID, "2B"); err != nil {
+	if err := s.HandoffTrack("A", fp.ACID, "2B", NoCommandOverride); err != nil {
 		t.Fatalf("HandoffTrack: %v", err)
 	}
-	if err := s.AcceptHandoff("B", fp.ACID); err != nil {
+	if err := s.AcceptHandoff("B", fp.ACID, NoCommandOverride); err != nil {
 		t.Fatalf("AcceptHandoff: %v", err)
 	}
 	if fp.StripOwner != "2A" {

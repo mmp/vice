@@ -794,7 +794,7 @@ func (s *Sim) CreateFlightPlan(tcw TCW, spec FlightPlanSpecifier) error {
 // associated local VFR track (5.5.13). The new plan gets a NAS beacon code
 // and will auto-associate with the track after a delay, creating a beacon
 // mismatch until the pilot squawks the new code.
-func (s *Sim) CreateInterfacilityVFR(tcw TCW, acid ACID, isIntermediate bool, requestedAlt int) error {
+func (s *Sim) CreateInterfacilityVFR(tcw TCW, acid ACID, isIntermediate bool, requestedAlt int, override CommandOverride) error {
 	s.lastControlCommandTime = time.Now()
 
 	fp, ac, _ := s.getFlightPlanForACID(acid)
@@ -804,8 +804,8 @@ func (s *Sim) CreateInterfacilityVFR(tcw TCW, acid ACID, isIntermediate bool, re
 	if fp.PlanType != LocalNonEnroute || fp.Rules != av.FlightRulesVFR {
 		return ErrIllegalFunction
 	}
-	if fp.OwningTCW != tcw {
-		return ErrIllegalFunction
+	if override == NoCommandOverride && !s.TCWCanModifyTrack(tcw, fp) {
+		return av.ErrOtherControllerHasTrack
 	}
 	if fp.AircraftType == "" {
 		return ErrNoACType
@@ -833,7 +833,7 @@ func (s *Sim) CreateInterfacilityVFR(tcw TCW, acid ACID, isIntermediate bool, re
 	if err != nil {
 		return err
 	}
-	newFP.OwningTCW = tcw
+	newFP.OwningTCW = fp.OwningTCW
 
 	_, err = s.STARSComputer.CreateFlightPlan(newFP)
 
@@ -884,7 +884,7 @@ func (s FlightPlanSpecifier) postCheck() error {
 	return nil
 }
 
-func (s *Sim) ModifyFlightPlan(tcw TCW, acid ACID, spec FlightPlanSpecifier) error {
+func (s *Sim) ModifyFlightPlan(tcw TCW, acid ACID, spec FlightPlanSpecifier, override CommandOverride) error {
 	s.lastControlCommandTime = time.Now()
 
 	fp, ac, active := s.getFlightPlanForACID(acid)
@@ -901,7 +901,7 @@ func (s *Sim) ModifyFlightPlan(tcw TCW, acid ACID, spec FlightPlanSpecifier) err
 		return ErrTrackIsNotActive
 	}
 
-	if !s.TCWCanModifyFlightPlan(tcw, fp) {
+	if override == NoCommandOverride && !s.TCWCanModifyFlightPlan(tcw, fp) {
 		return av.ErrOtherControllerHasTrack
 	}
 
@@ -1084,7 +1084,7 @@ func (s *Sim) AssociateFlightPlan(tcw TCW, callsign av.ADSBCallsign, spec Flight
 }
 
 // Flight plan for acid must already exist; spec gives optional amendments.
-func (s *Sim) ActivateFlightPlan(tcw TCW, callsign av.ADSBCallsign, acid ACID, spec *FlightPlanSpecifier) error {
+func (s *Sim) ActivateFlightPlan(tcw TCW, callsign av.ADSBCallsign, acid ACID, spec *FlightPlanSpecifier, override CommandOverride) error {
 	// Validate the target aircraft BEFORE taking the flight plan
 	// to avoid orphaning it if the target is invalid.
 	ac, ok := s.Aircraft[callsign]
@@ -1099,7 +1099,7 @@ func (s *Sim) ActivateFlightPlan(tcw TCW, callsign av.ADSBCallsign, acid ACID, s
 		return ErrNoMatchingFlightPlan
 	} else if fp.IsCoasting() {
 		return ErrTrackIsActive
-	} else if fp.ownedWithoutTrack() && !s.TCWCanModifyTrack(tcw, fp) {
+	} else if override == NoCommandOverride && fp.ownedWithoutTrack() && !s.TCWCanModifyTrack(tcw, fp) {
 		return av.ErrOtherControllerHasTrack
 	}
 	fp := s.STARSComputer.takeFlightPlanByACID(acid)
@@ -1121,7 +1121,7 @@ func (s *Sim) ActivateFlightPlan(tcw TCW, callsign av.ADSBCallsign, acid ACID, s
 	return nil
 }
 
-func (s *Sim) DeleteFlightPlan(tcw TCW, acid ACID) (err error) {
+func (s *Sim) DeleteFlightPlan(tcw TCW, acid ACID, override CommandOverride) (err error) {
 	defer func() {
 		if err == nil {
 			s.publish()
@@ -1130,25 +1130,31 @@ func (s *Sim) DeleteFlightPlan(tcw TCW, acid ACID) (err error) {
 
 	s.lastControlCommandTime = time.Now()
 
+	ownedByOther := false
 	for _, ac := range s.Aircraft {
 		if ac.IsAssociated() && ac.FlightPlan.ACID == acid {
-			if s.TCWCanModifyTrack(tcw, ac.FlightPlan) {
-				fp := ac.DisassociateFlightPlan()
-				fp.DeleteTime = s.State.SimTime.Add(4 * time.Minute)
-				s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans, fp)
-				return nil
+			if override == NoCommandOverride && !s.TCWCanModifyTrack(tcw, ac.FlightPlan) {
+				ownedByOther = true
+				continue
 			}
+			fp := ac.DisassociateFlightPlan()
+			fp.DeleteTime = s.State.SimTime.Add(4 * time.Minute)
+			s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans, fp)
+			return nil
 		}
 	}
 
 	if fp := s.STARSComputer.lookupFlightPlanByACID(acid); fp != nil {
-		if fp.ownedWithoutTrack() && !s.TCWCanModifyTrack(tcw, fp) {
+		if override == NoCommandOverride && fp.ownedWithoutTrack() && !s.TCWCanModifyTrack(tcw, fp) {
 			return av.ErrOtherControllerHasTrack
 		}
 		s.deleteFlightPlan(s.STARSComputer.takeFlightPlanByACID(acid))
 		return nil
 	}
 
+	if ownedByOther {
+		return av.ErrOtherControllerHasTrack
+	}
 	return ErrNoMatchingFlightPlan
 }
 

@@ -43,6 +43,8 @@ import (
 //   - *Scope: The STARS scope instance
 //   - *scope.Context: The rendering/input context
 //   - *Preferences: Current STARS user preferences (via sp.currentPrefs())
+//   - sim.CommandOverride: WithCommandOverride if command logic override ("OK") was entered;
+//     declaring this parameter also opts the command into allowing override.
 //
 // 2. Typed Arguments (must match command spec types, any order):
 //   - Arguments corresponding to [TYPE] matchers in the command specifier
@@ -59,11 +61,12 @@ import (
 //   - (CommandStatus) - status with optional command output and temporary command bindings
 //   - (CommandStatus, error) - status and possible error
 type userCommand struct {
-	cmd           string    // Command specifier (e.g., "Y[TRK_ACID] [FP_SP1]")
-	handlerFunc   any       // Handler function with flexible signature (see documentation above)
-	matchers      []matcher // Sequence of matchers for this command
-	numInitial    int       // Cached count of initial args (Scope, Context, Preferences)
-	consumesClick bool      // True if the command is initiated from a mouse click
+	cmd            string    // Command specifier (e.g., "Y[TRK_ACID] [FP_SP1]")
+	handlerFunc    any       // Handler function with flexible signature (see documentation above)
+	matchers       []matcher // Sequence of matchers for this command
+	numInitial     int       // Cached count of initial args (Scope, Context, Preferences, CommandOverride)
+	consumesClick  bool      // True if the command is initiated from a mouse click
+	allowsOverride bool      // True if handlerFunc declares a sim.CommandOverride parameter
 }
 
 func makeUserCommand(c string, f any) userCommand {
@@ -79,11 +82,28 @@ func makeUserCommand(c string, f any) userCommand {
 		panic(fmt.Sprintf("error for command %q: %v", c, err))
 	}
 
+	funcType := reflect.TypeOf(uc.handlerFunc)
+	for i := range uc.numInitial {
+		if funcType.In(i) == commandOverrideType {
+			uc.allowsOverride = true
+			break
+		}
+	}
+
 	if len(uc.matchers) > 0 {
 		uc.consumesClick = uc.matchers[len(uc.matchers)-1].consumesClick()
 	}
 
 	return uc
+}
+
+func (cmd *userCommand) lastTextMatcher() matcher {
+	for _, v := range slices.Backward(cmd.matchers) {
+		if !v.consumesClick() {
+			return v
+		}
+	}
+	return nil
 }
 
 // Command registry - maps command mode to list of commands
@@ -210,23 +230,25 @@ type CommandInput struct {
 // matchCandidate represents a userCommand and the WIP state from attempting to match its
 // specification with user input.
 type matchCandidate struct {
-	cmd       *userCommand
-	matchers  []matcher                 // remaining matchers to process
-	args      []any                     // accumulated argument values
-	fpSpecs   []sim.FlightPlanSpecifier // accumulated FP specifiers (will be merged)
-	remaining string                    // unconsumed input text
-	advanced  bool                      // true if at least one matcher has succeeded
+	cmd          *userCommand
+	matchers     []matcher                 // remaining matchers to process
+	args         []any                     // accumulated argument values
+	fpSpecs      []sim.FlightPlanSpecifier // accumulated FP specifiers (will be merged)
+	remaining    string                    // unconsumed input text
+	advanced     bool                      // true if at least one matcher has succeeded
+	usedOverride bool                      // true if leading "OK" override was consumed
 }
 
 // advance returns a new matchCandidate with the first matcher consumed and state updated.
 func (c matchCandidate) advance(m matcher, r matchResult) matchCandidate {
 	next := matchCandidate{
-		cmd:       c.cmd,
-		matchers:  c.matchers[1:], // peel off first matcher
-		args:      c.args,
-		fpSpecs:   c.fpSpecs,
-		remaining: r.remaining,
-		advanced:  true,
+		cmd:          c.cmd,
+		matchers:     c.matchers[1:], // peel off first matcher
+		args:         c.args,
+		fpSpecs:      c.fpSpecs,
+		remaining:    r.remaining,
+		advanced:     true,
+		usedOverride: c.usedOverride,
 	}
 
 	// Accumulate values (handle FlightPlanSpecifiers separately - they will be merged)
@@ -271,20 +293,200 @@ func (sp *Scope) tryExecuteUserCommand(ctx *scope.Context, cmd string, clickedTr
 	return sp.dispatchCommand(ctx, cmds, input)
 }
 
+// stripLeadingOK removes a leading command logic override ("OK") from s,
+// accepting optional surrounding spaces. When allowGluedDigit is false, a
+// space (or non-alphanumeric) is required after "OK" so an ACID like "OK1234"
+// is not split before trying normal matching. A space is always required
+// before a letter so ACIDs starting with "OK" are never split (STARS 2.9.4).
+func stripLeadingOK(s string, allowGluedDigit bool) (string, bool) {
+	s = strings.TrimLeft(s, " ")
+	if !strings.HasPrefix(s, "OK") {
+		return "", false
+	}
+	rest := s[2:]
+	if rest == "" {
+		return "", true
+	}
+	if rest[0] == ' ' {
+		return strings.TrimLeft(rest, " "), true
+	}
+	if isAlpha(rest[0]) {
+		return "", false
+	}
+	if isNum(rest[0]) && !allowGluedDigit {
+		return "", false
+	}
+	return rest, true
+}
+
+// isTrailingOK reports whether remaining is a valid trailing command logic
+// override ("OK") at the end of cmd. A space before "OK" is always accepted;
+// without a space, "OK" is rejected immediately after a literal ending in a
+// letter (e.g. "ALLOK", "CEOK") so words ending in "OK" are not split.
+func isTrailingOK(cmd *userCommand, remaining string) bool {
+	if strings.TrimSpace(remaining) != "OK" {
+		return false
+	}
+	if strings.HasPrefix(remaining, " ") {
+		return true
+	}
+	if m := cmd.lastTextMatcher(); m != nil {
+		if lit := m.literalText(); len(lit) > 0 && isAlpha(lit[len(lit)-1]) {
+			return false
+		}
+	}
+	return true
+}
+
+func hasTrailingOK(text string) bool {
+	return strings.HasSuffix(strings.TrimRight(text, " "), "OK")
+}
+
+func stripTrailingSpaceOK(text string) (string, bool) {
+	trimmed := strings.TrimRight(text, " ")
+	if !strings.HasSuffix(trimmed, " OK") {
+		return "", false
+	}
+	return strings.TrimRight(trimmed[:len(trimmed)-3], " "), true
+}
+
+func makeInitialCandidates(cmds []userCommand, text string) []matchCandidate {
+	return util.MapSlice(cmds, func(cmd userCommand) matchCandidate {
+		return matchCandidate{
+			cmd:       &cmd,
+			matchers:  cmd.matchers,
+			remaining: text,
+		}
+	})
+}
+
+func makeOverrideCandidates(cmds []userCommand, text string) []matchCandidate {
+	return util.MapSlice(cmds, func(cmd userCommand) matchCandidate {
+		return matchCandidate{
+			cmd:          &cmd,
+			matchers:     cmd.matchers,
+			remaining:    text,
+			usedOverride: true,
+		}
+	})
+}
+
+func (sp *Scope) makeLeadingOverrideCandidates(cmds []userCommand, text string, fullPass bool) []matchCandidate {
+	var candidates []matchCandidate
+
+	appendCandidate := func(cmd *userCommand, matchers []matcher, remaining string, advanced bool) {
+		candidates = append(candidates, matchCandidate{
+			cmd:          cmd,
+			matchers:     matchers,
+			remaining:    remaining,
+			advanced:     advanced,
+			usedOverride: true,
+		})
+	}
+
+	// Case 1: OK at the start of the command (or right after the 1-char
+	// MultiFunc prefix letter, e.g. [MF] M OK ...).
+	if sp.commandMode == CommandModeMultiFunc {
+		if sp.multiFuncPrefix != "" && strings.HasPrefix(text, sp.multiFuncPrefix) {
+			if stripped, ok := stripLeadingOK(text[len(sp.multiFuncPrefix):], fullPass); ok {
+				rewritten := sp.multiFuncPrefix + stripped
+				for i := range cmds {
+					appendCandidate(&cmds[i], cmds[i].matchers, rewritten, false)
+				}
+			}
+		}
+	} else if stripped, ok := stripLeadingOK(text, fullPass); ok {
+		for i := range cmds {
+			appendCandidate(&cmds[i], cmds[i].matchers, stripped, false)
+		}
+	}
+
+	// Case 2: OK right after a leading literal prefix matcher (e.g.
+	// [MF] ZZ OK ..., [MF] O* OK ..., [MF] Y+ OK ..., [HND OFF] ∆ OK ...).
+	// Only run after normal matching (fullPass == true) so inputs like
+	// [MF] Y+OK[SLEW] (set SP2 to "OK") are not preempted by Y+[SLEW].
+	if fullPass {
+		for i := range cmds {
+			cmd := &cmds[i]
+			if len(cmd.matchers) <= 1 {
+				continue
+			}
+			prefix := strings.TrimRight(cmd.matchers[0].literalText(), " ")
+			if prefix == "" {
+				continue
+			}
+			// In MultiFunc mode, 1-char prefixes matching multiFuncPrefix are
+			// already covered by Case 1.
+			if sp.commandMode == CommandModeMultiFunc && prefix == sp.multiFuncPrefix {
+				continue
+			}
+			if !strings.HasPrefix(text, prefix) {
+				continue
+			}
+			if stripped, ok := stripLeadingOK(text[len(prefix):], fullPass); ok {
+				appendCandidate(cmd, cmd.matchers[1:], stripped, true)
+			}
+		}
+	}
+
+	return candidates
+}
+
 // dispatchCommand is the main command dispatch function using greedy matching.
 // It matches commands step-by-step, committing to the highest priority match at each step.
 // Returns (status, error, handled) where handled indicates if any command matched.
 func (sp *Scope) dispatchCommand(ctx *scope.Context, cmds []userCommand, input *CommandInput) (CommandStatus, error, bool) {
-	candidates := util.MapSlice(cmds, func(cmd userCommand) matchCandidate {
-		return matchCandidate{
-			cmd:       &cmd,
-			matchers:  cmd.matchers,
-			remaining: input.text,
+	// Step 1: If command logic override is permitted in this mode, check for an
+	// unambiguous leading "OK" or trailing " OK" before normal matching (so e.g.
+	// [INIT CNTL] OK 1234 and [INIT CNTL] 1234 OK unsuspend beacon 1234 rather
+	// than creating a flight plan or setting scratchpad "OK"). Any match on an
+	// override-allowed command is final (including handler errors); only
+	// ErrOverrideNotAllowed defers to normal matching so non-override commands
+	// like GI text ending in " OK" still succeed.
+	if sp.commandMode.allowsCommandOverride() {
+		if leading := sp.makeLeadingOverrideCandidates(cmds, input.text, false); len(leading) > 0 {
+			if status, err, handled := sp.runDispatch(ctx, input, leading, sim.WithCommandOverride); handled && err != ErrOverrideNotAllowed {
+				return status, err, true
+			}
 		}
-	})
+		if withoutOK, ok := stripTrailingSpaceOK(input.text); ok {
+			if status, err, handled := sp.runDispatch(ctx, input, makeOverrideCandidates(cmds, withoutOK), sim.WithCommandOverride); handled && err != ErrOverrideNotAllowed {
+				return status, err, true
+			}
+		}
+	}
 
+	// Step 2: Normal command matching without override.
+	status, err, handled := sp.runDispatch(ctx, input, makeInitialCandidates(cmds, input.text), sim.NoCommandOverride)
+	if handled && err == nil {
+		return status, nil, true
+	}
+
+	// Step 3: Full override pass (leading OK including glued digits and
+	// multi-char literal prefixes, trailing " OK", then glued trailing "OK").
+	if sp.commandMode.allowsCommandOverride() {
+		if leading := sp.makeLeadingOverrideCandidates(cmds, input.text, true); len(leading) > 0 {
+			if ovStatus, ovErr, ovHandled := sp.runDispatch(ctx, input, leading, sim.WithCommandOverride); ovHandled {
+				return ovStatus, ovErr, true
+			}
+		}
+		if withoutOK, ok := stripTrailingSpaceOK(input.text); ok {
+			if ovStatus, ovErr, ovHandled := sp.runDispatch(ctx, input, makeOverrideCandidates(cmds, withoutOK), sim.WithCommandOverride); ovHandled {
+				return ovStatus, ovErr, true
+			}
+		} else if hasTrailingOK(input.text) {
+			if ovStatus, ovErr, ovHandled := sp.runDispatch(ctx, input, makeInitialCandidates(cmds, input.text), sim.WithCommandOverride); ovHandled {
+				return ovStatus, ovErr, true
+			}
+		}
+	}
+
+	return status, err, handled
+}
+
+func (sp *Scope) runDispatch(ctx *scope.Context, input *CommandInput, candidates []matchCandidate, override sim.CommandOverride) (CommandStatus, error, bool) {
 	var firstErr error
-	if status, err, handled := sp.greedyMatchCommands(ctx, input, candidates, &firstErr); err != nil {
+	if status, err, handled := sp.greedyMatchCommands(ctx, input, candidates, override, &firstErr); err != nil {
 		return CommandStatus{}, err, true
 	} else if handled {
 		return status, nil, true
@@ -298,12 +500,28 @@ func (sp *Scope) dispatchCommand(ctx *scope.Context, cmds []userCommand, input *
 // greedyMatchCommands recursively matches commands using greedy priority-based selection.
 // Returns (status, error, handled) where handled indicates if any command matched and executed.
 func (sp *Scope) greedyMatchCommands(ctx *scope.Context, input *CommandInput, candidates []matchCandidate,
-	firstErr *error) (CommandStatus, error, bool) {
+	override sim.CommandOverride, firstErr *error) (CommandStatus, error, bool) {
 	// Try complete candidates
 	for _, c := range util.FilterSlice(candidates, func(mc matchCandidate) bool {
-		return len(mc.matchers) == 0 && mc.remaining == ""
+		if len(mc.matchers) != 0 {
+			return false
+		}
+		if override == sim.NoCommandOverride {
+			return mc.remaining == ""
+		}
+		if mc.usedOverride {
+			return mc.remaining == ""
+		}
+		return isTrailingOK(mc.cmd, mc.remaining)
 	}) {
 		if input.hasClick && !c.cmd.consumesClick {
+			continue
+		}
+
+		if override == sim.WithCommandOverride && !c.cmd.allowsOverride {
+			if *firstErr == nil {
+				*firstErr = ErrOverrideNotAllowed
+			}
 			continue
 		}
 
@@ -320,7 +538,7 @@ func (sp *Scope) greedyMatchCommands(ctx *scope.Context, input *CommandInput, ca
 
 		// Bind args and call command function
 		boundArgs := c.cmd.bindArgs(sp, args)
-		status, err := c.cmd.call(sp, ctx, boundArgs)
+		status, err := c.cmd.call(sp, ctx, override, boundArgs)
 
 		if err == nil {
 			return status, nil, true
@@ -352,7 +570,7 @@ func (sp *Scope) greedyMatchCommands(ctx *scope.Context, input *CommandInput, ca
 
 	// Try each priority group in order (lowest priority value first)
 	for _, candidates := range util.SortedMap(byPriority) {
-		if status, err, handled := sp.greedyMatchCommands(ctx, input, candidates, firstErr); err != nil {
+		if status, err, handled := sp.greedyMatchCommands(ctx, input, candidates, override, firstErr); err != nil {
 			return status, err, false
 		} else if handled {
 			return status, nil, true
@@ -387,6 +605,9 @@ type matcher interface {
 
 	// consumesClick returns whether this matcher consumes mouse clicks.
 	consumesClick() bool
+
+	// literalText returns the literal text for a literal matcher, or "" otherwise.
+	literalText() string
 
 	// Generator returns a matchGenerator that produces random valid input for this matcher.
 	// Used by the fuzz testing system.
@@ -553,9 +774,10 @@ func (lm literalMatcher) match(sp *Scope, ctx *scope.Context, input *CommandInpu
 	}, nil
 }
 
-func (literalMatcher) validate() error      { return nil }
-func (literalMatcher) goType() reflect.Type { return nil }
-func (literalMatcher) consumesClick() bool  { return false }
+func (literalMatcher) validate() error        { return nil }
+func (literalMatcher) goType() reflect.Type   { return nil }
+func (literalMatcher) consumesClick() bool    { return false }
+func (lm literalMatcher) literalText() string { return lm.text }
 func (lm literalMatcher) Generator() matchGenerator {
 	return &literalMatchGenerator{Text: lm.text}
 }
@@ -639,6 +861,8 @@ func (sm singleTypedMatcher) goType() reflect.Type {
 func (sm singleTypedMatcher) consumesClick() bool {
 	return getTypeParser(sm.typeName).ConsumesClick()
 }
+
+func (singleTypedMatcher) literalText() string { return "" }
 
 func (sm singleTypedMatcher) Generator() matchGenerator {
 	gen := typeNameToGenerator(sm.typeName)
@@ -739,6 +963,8 @@ func (am alternativeMatcher) consumesClick() bool {
 	return am.inner[0].consumesClick()
 }
 
+func (alternativeMatcher) literalText() string { return "" }
+
 func (am alternativeMatcher) Generator() matchGenerator {
 	var alts []matchGenerator
 	for _, m := range am.inner {
@@ -808,6 +1034,7 @@ func (gm greedyMatcher) validate() error {
 
 func (gm greedyMatcher) goType() reflect.Type { return gm.inner.goType() }
 func (gm greedyMatcher) consumesClick() bool  { return gm.inner.consumesClick() }
+func (greedyMatcher) literalText() string     { return "" }
 func (gm greedyMatcher) Generator() matchGenerator {
 	return &greedyMatchGenerator{Inner: gm.inner.Generator()}
 }
@@ -817,10 +1044,11 @@ func (gm greedyMatcher) Generator() matchGenerator {
 
 // Common reflect types used in function binding
 var (
-	trackType      = reflect.TypeFor[*sim.Track]()
-	trackStateType = reflect.TypeFor[*TrackState]()
-	statusType     = reflect.TypeFor[CommandStatus]()
-	errorInterface = reflect.TypeFor[error]()
+	trackType           = reflect.TypeFor[*sim.Track]()
+	trackStateType      = reflect.TypeFor[*TrackState]()
+	statusType          = reflect.TypeFor[CommandStatus]()
+	errorInterface      = reflect.TypeFor[error]()
+	commandOverrideType = reflect.TypeFor[sim.CommandOverride]()
 )
 
 // normalizeType maps *TrackState to *sim.Track for type comparison.
@@ -920,6 +1148,7 @@ var initialArgTypes = []reflect.Type{
 	reflect.TypeFor[*Scope](),
 	reflect.TypeFor[*scope.Context](),
 	reflect.TypeFor[*Preferences](),
+	commandOverrideType,
 }
 
 // countInitialArgs counts how many initial arguments a function expects.
@@ -1000,14 +1229,16 @@ var initialArgProviders = map[reflect.Type]func(sp *Scope, ctx *scope.Context) r
 
 // call invokes the command handler function with the provided arguments.
 // Handlers may return: (), error, CommandStatus, or (CommandStatus, error).
-func (cmd userCommand) call(sp *Scope, ctx *scope.Context, args []any) (CommandStatus, error) {
+func (cmd userCommand) call(sp *Scope, ctx *scope.Context, override sim.CommandOverride, args []any) (CommandStatus, error) {
 	funcValue := reflect.ValueOf(cmd.handlerFunc)
 	funcType := funcValue.Type()
 
 	var callArgs []reflect.Value
 	for i := range cmd.numInitial {
 		paramType := funcType.In(i)
-		if provider, ok := initialArgProviders[paramType]; ok {
+		if paramType == commandOverrideType {
+			callArgs = append(callArgs, reflect.ValueOf(override))
+		} else if provider, ok := initialArgProviders[paramType]; ok {
 			callArgs = append(callArgs, provider(sp, ctx))
 		}
 	}

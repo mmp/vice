@@ -15,6 +15,15 @@ import (
 	"github.com/mmp/vice/util"
 )
 
+// CommandOverride specifies whether STARS command logic override ("OK") was
+// entered to bypass track ownership checks on a command.
+type CommandOverride int
+
+const (
+	NoCommandOverride CommandOverride = iota
+	WithCommandOverride
+)
+
 // TCWCanCommandAircraft returns true if the TCW can issue ATC commands to an aircraft
 // (altitude, heading, speed, etc.). This is true if the TCW is privileged or controls
 // the position whose frequency the aircraft is tuned to.

@@ -297,11 +297,11 @@ func TestTakeControlOfInterfacilityTrack(t *testing.T) {
 	if s.TCWCanModifyFlightPlan("TCW2", fp) {
 		t.Errorf("another position can modify the flight plan")
 	}
-	if err := s.AcceptHandoff("TCW2", fp.ACID); err != av.ErrNotBeingHandedOffToMe {
+	if err := s.AcceptHandoff("TCW2", fp.ACID, NoCommandOverride); err != av.ErrNotBeingHandedOffToMe {
 		t.Errorf("another position taking control: got %v, want %v", err, av.ErrNotBeingHandedOffToMe)
 	}
 
-	if err := s.AcceptHandoff("TCW1", fp.ACID); err != nil {
+	if err := s.AcceptHandoff("TCW1", fp.ACID, NoCommandOverride); err != nil {
 		t.Fatalf("AcceptHandoff: %v", err)
 	}
 	if fp.TrackingController != "1A" || fp.OwningTCW != "TCW1" || fp.LastLocalController != "1A" {
@@ -328,7 +328,7 @@ func TestTakeControlOfInterfacilityTrack(t *testing.T) {
 // takes control, as after an accepted handoff.
 func TestTakeControlWithoutHandoffPoint(t *testing.T) {
 	s, _, fp := newInterfacilityTestSim(t, false)
-	if err := s.AcceptHandoff("TCW1", fp.ACID); err != nil {
+	if err := s.AcceptHandoff("TCW1", fp.ACID, NoCommandOverride); err != nil {
 		t.Fatalf("AcceptHandoff: %v", err)
 	}
 	if len(s.FutureFrequencyChanges) != 1 || s.FutureFrequencyChanges[0].TCP != "1A" {
@@ -349,7 +349,7 @@ func TestHandedOutTrackPermissions(t *testing.T) {
 	if s.TCWCanModifyTrack("TCW1", fp) {
 		t.Errorf("previous owner can act on the track as its owner")
 	}
-	if err := s.HandoffTrack("TCW1", fp.ACID, "2B"); err != av.ErrOtherControllerHasTrack {
+	if err := s.HandoffTrack("TCW1", fp.ACID, "2B", NoCommandOverride); err != av.ErrOtherControllerHasTrack {
 		t.Errorf("previous owner handoff: got %v, want %v", err, av.ErrOtherControllerHasTrack)
 	}
 	if s.State.PendingInboundOwner(fp) != "" {

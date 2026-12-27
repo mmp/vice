@@ -59,10 +59,10 @@ func registerSetupCommands() {
 	})
 
 	// 4.2.1 Enable Single sensor or Multi-sensor or Fused mode
-	registerCommand(CommandModeSite, "+", func(sp *Scope) {
+	registerCommand(CommandModeSite, "+", func(sp *Scope, _ sim.CommandOverride) {
 		sp.setRadarModeFused()
 	})
-	registerCommand(CommandModeSite, "[NUM]", func(ctx *scope.Context, ps *Preferences, idx int) error {
+	registerCommand(CommandModeSite, "[NUM]", func(ctx *scope.Context, ps *Preferences, _ sim.CommandOverride, idx int) error {
 		radarSites := ctx.FacilityAdaptation.RadarSites
 		idx-- // Convert to 0-based
 		if idx < 0 || idx >= len(radarSites) {
@@ -72,7 +72,7 @@ func registerSetupCommands() {
 		ps.RadarSiteSelected = util.SortedMapKeys(radarSites)[idx]
 		return nil
 	})
-	registerCommand(CommandModeSite, "[FIELD:1]", func(ctx *scope.Context, ps *Preferences, char string) error {
+	registerCommand(CommandModeSite, "[FIELD:1]", func(ctx *scope.Context, ps *Preferences, _ sim.CommandOverride, char string) error {
 		if id, _, ok := util.MapLookupFunc(ctx.FacilityAdaptation.RadarSites,
 			func(id string, site *av.RadarSite) bool { return site.Char == char }); ok {
 			ps.RadarSiteSelected = id
@@ -81,7 +81,7 @@ func registerSetupCommands() {
 
 		return ErrIllegalParam
 	})
-	registerCommand(CommandModeSite, STARSTriangleCharacter, func(sp *Scope) {
+	registerCommand(CommandModeSite, STARSTriangleCharacter, func(sp *Scope, _ sim.CommandOverride) {
 		sp.setRadarModeMulti()
 	})
 

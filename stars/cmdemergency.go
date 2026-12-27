@@ -40,7 +40,7 @@ func registerEmergencyCommands() {
 			} else { // set it to something new
 				spec.SPCOverride.Set(spc)
 			}
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* no display */)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* no display */, sim.NoCommandOverride)
 			return nil
 		})
 
@@ -62,7 +62,7 @@ func registerEmergencyCommands() {
 		var spec sim.FlightPlanSpecifier
 		spec.DisableCA.Set(!trk.FlightPlan.DisableCA)
 		spec.MCISuppressedCode.Set(av.Squawk(0)) // 7-18: this clears the MCI inhibit code
-		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display fp */)
+		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display fp */, sim.NoCommandOverride)
 		return nil
 	})
 
@@ -99,7 +99,7 @@ func registerEmergencyCommands() {
 
 		var spec sim.FlightPlanSpecifier
 		spec.DisableMSAW.Set(!trk.FlightPlan.DisableMSAW)
-		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, sim.NoCommandOverride)
 		return nil
 	})
 
@@ -125,7 +125,7 @@ func registerEmergencyCommands() {
 				spec.DisableCA.Set(false) // 7-30; can't have both
 			}
 
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display fp */)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display fp */, sim.NoCommandOverride)
 			return CommandStatus{}, nil
 		})
 	registerCommand(CommandModeCollisionAlert, "M [TRK_ACID]|M [TRK_BCN]|M[SLEW]",
@@ -149,7 +149,7 @@ func registerEmergencyCommands() {
 				spec.DisableCA.Set(false) // 7-30; can't have both
 			}
 
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display fp */)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display fp */, sim.NoCommandOverride)
 			return CommandStatus{}, nil
 		})
 

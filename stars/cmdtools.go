@@ -671,7 +671,7 @@ func registerToolsCommands() {
 		acid := trk.FlightPlan.ACID
 		if len(ctx.InboundPointOuts(trk.FlightPlan)) > 0 {
 			// 5.1.11 Accept handoff of track in intrafacility pointout
-			ctx.Client.AcceptHandoff(acid, func(err error) { sp.displayError(err, ctx, "") })
+			ctx.Client.AcceptHandoff(acid, sim.NoCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
 			return nil
 		} else {
 			return forceQLToSelf(sp, ctx, trk)
@@ -694,15 +694,15 @@ func registerToolsCommands() {
 		})
 
 	// 6.12.12 Clear pointout accept history and count for single track
-	registerCommand(CommandModeMultiFunc, "O* [TRK_ACID]|O* [TRK_BCN]|O* [TRK_INDEX]|O* [SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
-			if trk.IsUnassociated() || (!ctx.UserOwnsFlightPlan(trk.FlightPlan) && !ctx.TCWIsPrivileged(ctx.UserTCW)) {
+	registerCommand(CommandModeMultiFunc, "O* [TRK_ACID]|O* [TRK_BCN]|O* [TRK_INDEX]|O* [SLEW]|O*[SLEW]",
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
+			if trk.IsUnassociated() || (override == sim.NoCommandOverride && !ctx.UserOwnsFlightPlan(trk.FlightPlan) && !ctx.TCWIsPrivileged(ctx.UserTCW)) {
 				return ErrIllegalTrack
 			}
 
 			var spec sim.FlightPlanSpecifier
 			spec.PointOutHistory.Set(nil)
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, override)
 			return nil
 		})
 
@@ -875,15 +875,15 @@ func registerToolsCommands() {
 
 	// 6.13.18 Globally data block position for a single track
 	registerCommand(CommandModeMultiFunc, "L[NUM:2] [TRK_ACID]|L[NUM:2][SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track, direction int) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track, direction int) error {
 			if direction/10 != direction%10 { // digits don't match
 				return ErrCommandFormat
-			} else if trk.IsUnassociated() || !ctx.UserOwnsFlightPlan(trk.FlightPlan) {
+			} else if trk.IsUnassociated() || (override == sim.NoCommandOverride && !ctx.UserOwnsFlightPlan(trk.FlightPlan) && !ctx.TCWIsPrivileged(ctx.UserTCW)) {
 				return ErrIllegalTrack
 			} else if dir, ok := sp.numpadToDirection(direction / 10); ok {
 				var spec sim.FlightPlanSpecifier
 				spec.GlobalLeaderLineDirection.Set(dir)
-				modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* no display */)
+				modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* no display */, override)
 			}
 			return nil
 		})
@@ -912,7 +912,7 @@ func registerToolsCommands() {
 						spec.ForceACTypeDisplayEndTime.Set(extendTime)
 					}
 				}
-				modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
+				modifyFlightPlan(sp, ctx, fp.ACID, spec, false, sim.NoCommandOverride)
 			} else {
 				// Non-owned track - local state only
 				state := sp.TrackState[trk.ADSBCallsign]

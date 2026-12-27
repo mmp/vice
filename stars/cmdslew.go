@@ -35,13 +35,13 @@ func registerSlewCommands() {
 						// 5.1.5 Accept redirected handoff (implied)
 						// 5.1.6 Recall redirected handoff (implied)
 						// 5.1.19 Recall redirected handoff
-						ctx.Client.AcceptRedirectedHandoff(fp.ACID, func(err error) { sp.displayError(err, ctx, "") })
+						ctx.Client.AcceptRedirectedHandoff(fp.ACID, sim.NoCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
 						return CommandStatus{}
 					} else if ctx.IsHandoffToUser(trk) {
 						// 5.1.3 Accept handoff (implied)
 						// 5.1.4 Take control of interfacility track (implied)
 						// 5.1.10 Accept inbound handoff
-						ctx.Client.AcceptHandoff(fp.ACID, func(err error) { sp.displayError(err, ctx, "") })
+						ctx.Client.AcceptHandoff(fp.ACID, sim.NoCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
 						return CommandStatus{}
 					} else if ctx.UserOwnsFlightPlan(fp) {
 						// 5.1.2 Recall handoff (implied)
@@ -114,7 +114,7 @@ func registerSlewCommands() {
 					spec := sim.FlightPlanSpecifier{}
 					spec.ACID.Set(fp.ACID)
 					spec.ImplicitSquawkAssignment.Set(state.track.Squawk)
-					modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
+					modifyFlightPlan(sp, ctx, fp.ACID, spec, false, sim.NoCommandOverride)
 					return CommandStatus{}
 				}
 
@@ -156,7 +156,7 @@ func registerSlewCommands() {
 
 			// 5.1.4 Take control of interfacility track (implied)
 			if trk.IsAssociated() && ctx.UserIsPendingInboundOwner(trk.FlightPlan) {
-				ctx.Client.AcceptHandoff(trk.FlightPlan.ACID, func(err error) { sp.displayError(err, ctx, "") })
+				ctx.Client.AcceptHandoff(trk.FlightPlan.ACID, sim.NoCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
 				return CommandStatus{}
 			}
 
@@ -166,7 +166,7 @@ func registerSlewCommands() {
 				var spec sim.FlightPlanSpecifier
 				spec.Location.Set(math.Point2LL{})
 				spec.HoldState.Set(false)
-				modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+				modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, sim.NoCommandOverride)
 				return CommandStatus{}
 			}
 

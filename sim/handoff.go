@@ -17,7 +17,7 @@ import (
 	"github.com/mmp/vice/util"
 )
 
-func (s *Sim) RepositionTrack(tcw TCW, acid ACID, callsign av.ADSBCallsign, p math.Point2LL) error {
+func (s *Sim) RepositionTrack(tcw TCW, acid ACID, callsign av.ADSBCallsign, p math.Point2LL, override CommandOverride) error {
 	s.lastControlCommandTime = time.Now()
 
 	// If associating with an active track, validate the target aircraft
@@ -40,7 +40,7 @@ func (s *Sim) RepositionTrack(tcw TCW, acid ACID, callsign av.ADSBCallsign, p ma
 	// First look for the referenced flight plan in associated aircraft.
 	for _, ac := range s.Aircraft {
 		if ac.IsAssociated() && ac.FlightPlan.ACID == acid {
-			if !s.TCWCanModifyTrack(tcw, ac.FlightPlan) {
+			if override == NoCommandOverride && !s.TCWCanModifyTrack(tcw, ac.FlightPlan) {
 				return av.ErrOtherControllerHasTrack
 			} else if ac.FlightPlan.HandoffController != "" {
 				return ErrTrackIsBeingHandedOff
@@ -54,7 +54,7 @@ func (s *Sim) RepositionTrack(tcw TCW, acid ACID, callsign av.ADSBCallsign, p ma
 		// Try unsupported DBs and coasting tracks if we didn't find it there.
 		for i, sfp := range s.STARSComputer.FlightPlans {
 			if (!sfp.Location.IsZero() || sfp.IsCoasting()) && sfp.ACID == acid {
-				if !s.TCWCanModifyTrack(tcw, sfp) {
+				if override == NoCommandOverride && !s.TCWCanModifyTrack(tcw, sfp) {
 					return av.ErrOtherControllerHasTrack
 				} else if sfp.HandoffController != "" {
 					return ErrTrackIsBeingHandedOff
@@ -94,22 +94,30 @@ func (s *Sim) RepositionTrack(tcw TCW, acid ACID, callsign av.ADSBCallsign, p ma
 		})
 	} else { // Creating / moving an unsupported DB.
 		fp.Location = p
-		fp.OwningTCW = tcw
+		if fp.OwningTCW == "" {
+			fp.OwningTCW = tcw
+		}
 		s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans, fp)
 	}
 	s.publish()
 	return nil
 }
 
-func (s *Sim) HandoffTrack(tcw TCW, acid ACID, toTCP TCP) error {
-	if err := s.dispatchTrackedFlightPlanCommand(tcw, acid,
+func (s *Sim) HandoffTrack(tcw TCW, acid ACID, toTCP TCP, override CommandOverride) error {
+	if _, err := s.dispatchFlightPlanCommand(tcw, acid,
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) error {
+			if override == NoCommandOverride && !s.TCWCanModifyTrack(tcw, fp) {
+				return av.ErrOtherControllerHasTrack
+			}
 			// Resolve the target TCP - it may be consolidated to another controller
 			resolvedTCP := s.State.ResolveController(toTCP)
 			if _, ok := s.State.Controllers[resolvedTCP]; !ok {
 				return av.ErrNoController
-			} else if s.State.TCWControlsPosition(tcw, toTCP) {
-				// Can't handoff to any position we control (primary or consolidated secondary)
+			} else if resolvedTCP == s.State.ResolveController(fp.TrackingController) ||
+				toTCP == fp.TrackingController ||
+				(override == NoCommandOverride && s.State.TCWControlsPosition(tcw, toTCP)) ||
+				(override == WithCommandOverride && s.State.TCWControlsPosition(fp.OwningTCW, toTCP)) {
+				// Can't handoff to a position that already owns the track
 				return av.ErrInvalidController
 			} else if ac != nil {
 				// Disallow handoff if there's a beacon code mismatch.
@@ -128,9 +136,10 @@ func (s *Sim) HandoffTrack(tcw TCW, acid ACID, toTCP TCP) error {
 
 			return nil
 		},
-		func(tcw TCW, fp *FlightPlan, ac *Aircraft) {
+		func(tcw TCW, fp *FlightPlan, ac *Aircraft) speech.CommandIntent {
 			// Pass the original toTCP so HandoffTrackController records the actual target position
 			s.handoffTrack(fp, toTCP)
+			return nil
 		}); err != nil {
 		return err
 	}
@@ -325,7 +334,7 @@ func (s *Sim) contactController(tcw TCW, ac *Aircraft, toTCP TCP, delayReduction
 	return intent
 }
 
-func (s *Sim) AcceptHandoff(tcw TCW, acid ACID) error {
+func (s *Sim) AcceptHandoff(tcw TCW, acid ACID, override CommandOverride) error {
 	if _, err := s.dispatchFlightPlanCommand(tcw, acid,
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) error {
 			if fp.RedirectedHandoff.RedirectedTo != "" {
@@ -343,6 +352,10 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID) error {
 			}
 			if s.State.TCWControlsPosition(tcw, s.State.PendingInboundOwner(fp)) {
 				// 5.1.4 Take control of interfacility track
+				return nil
+			}
+			if override == WithCommandOverride && (fp.HandoffController != "" || s.State.PendingInboundOwner(fp) != "") {
+				// 5.1.10 Force-accept handoff to the designated receiving position
 				return nil
 			}
 			return av.ErrNotBeingHandedOffToMe
@@ -372,11 +385,19 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID) error {
 
 			previousTrackingController := fp.TrackingController
 
+			delete(s.Handoffs, fp.ACID)
 			fp.HandoffController = ""
 			fp.HandoffWasAutomatic = false
 			fp.TrackingController = newTrackingController
-			fp.LastLocalController = newTrackingController
-			fp.OwningTCW = tcw // The accepting TCW owns the track
+			if s.State.IsLocalController(newTrackingController) {
+				fp.LastLocalController = newTrackingController
+			}
+			if s.State.TCWControlsPosition(tcw, newTrackingController) {
+				fp.OwningTCW = tcw // The accepting TCW owns the track
+			} else {
+				// Force-accepted via command logic override: ownership goes to the designated receiver.
+				fp.OwningTCW = s.tcwForPosition(newTrackingController)
+			}
 
 			// Clean up if a point out was accepted as a handoff
 			fp.PointOuts = nil
@@ -430,14 +451,21 @@ func (s *Sim) CancelHandoff(tcw TCW, acid ACID) error {
 	return nil
 }
 
-func (s *Sim) RedirectHandoff(tcw TCW, acid ACID, controller TCP) error {
+func (s *Sim) RedirectHandoff(tcw TCW, acid ACID, controller TCP, override CommandOverride) error {
 	if _, err := s.dispatchFlightPlanCommand(tcw, acid,
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) error {
 			primaryTCP := s.State.PrimaryPositionForTCW(tcw)
-			if octrl, ok := s.State.Controllers[controller]; !ok {
+			if fp.HandoffController == "" {
+				return av.ErrNotBeingHandedOffToMe
+			} else if override == NoCommandOverride && !s.State.TCWControlsPosition(tcw, fp.HandoffReceiver()) {
+				return av.ErrNotBeingHandedOffToMe
+			} else if octrl, ok := s.State.Controllers[controller]; !ok {
 				return av.ErrNoController
-			} else if s.State.TCWControlsPosition(tcw, TCP(octrl.PositionId())) || TCP(octrl.PositionId()) == fp.TrackingController {
-				// Can't redirect to ourself (including consolidated positions) or the controller who initiated the handoff
+			} else if toTCP := TCP(octrl.PositionId()); toTCP == fp.TrackingController ||
+				toTCP == fp.HandoffReceiver() ||
+				(override == NoCommandOverride && s.State.TCWControlsPosition(tcw, toTCP)) ||
+				(override == WithCommandOverride && s.State.TCWControlsPosition(s.tcwForPosition(fp.HandoffReceiver()), toTCP)) {
+				// Can't redirect to the current receiver or the controller who initiated the handoff
 				return av.ErrInvalidController
 			} else if ctrl, ok := s.State.Controllers[primaryTCP]; !ok {
 				return ErrUnknownController
@@ -450,27 +478,19 @@ func (s *Sim) RedirectHandoff(tcw TCW, acid ACID, controller TCP) error {
 			return nil
 		},
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) speech.CommandIntent {
-			primaryTCP := s.State.PrimaryPositionForTCW(tcw)
 			octrl := s.State.Controllers[controller]
 			rh := &fp.RedirectedHandoff
 			rh.OriginalOwner = fp.TrackingController
-			ctrl := s.State.Controllers[primaryTCP]
-			if rh.ShouldFallbackToHandoff(primaryTCP, TCP(octrl.PositionId())) {
+			redirector := fp.HandoffReceiver()
+			if rh.ShouldFallbackToHandoff(redirector, TCP(octrl.PositionId())) {
 				fp.HandoffController = rh.Redirector[0]
 				*rh = RedirectedHandoff{}
-				return nil
-			}
-			rh.AddRedirector(ctrl)
-			rh.RedirectedTo = TCP(octrl.PositionId())
-
-			if s.isVirtualController(rh.RedirectedTo) {
-				// A virtual controller accepts the redirected handoff
-				// after a short delay, as with regular handoffs.
-				s.Handoffs[fp.ACID] = Handoff{
-					AutoAcceptTime: s.State.SimTime.Add(s.Rand.DurationRange(4*time.Second, 14*time.Second)),
-				}
+			} else {
+				rh.AddRedirector(redirector)
+				rh.RedirectedTo = TCP(octrl.PositionId())
 			}
 
+			s.updateHandoffAutoAccept(fp)
 			return nil
 		}); err != nil {
 		return err
@@ -479,12 +499,28 @@ func (s *Sim) RedirectHandoff(tcw TCW, acid ACID, controller TCP) error {
 	return nil
 }
 
-func (s *Sim) AcceptRedirectedHandoff(tcw TCW, acid ACID) error {
+func (s *Sim) updateHandoffAutoAccept(fp *FlightPlan) {
+	if s.isVirtualController(fp.HandoffReceiver()) {
+		// A virtual controller accepts the handoff after a short delay.
+		s.Handoffs[fp.ACID] = Handoff{
+			AutoAcceptTime: s.State.SimTime.Add(s.Rand.DurationRange(4*time.Second, 14*time.Second)),
+		}
+	} else {
+		delete(s.Handoffs, fp.ACID)
+	}
+}
+
+func (s *Sim) AcceptRedirectedHandoff(tcw TCW, acid ACID, override CommandOverride) error {
 	if _, err := s.dispatchFlightPlanCommand(tcw, acid,
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) error {
-			// TODO(mtrokel): need checks here that we do have an inbound
-			// redirected handoff or that we have an outbound one to
-			// recall.
+			rh := &fp.RedirectedHandoff
+			if rh.RedirectedTo == "" {
+				return av.ErrNotBeingHandedOffToMe
+			}
+			if override == NoCommandOverride && !s.State.TCWControlsPosition(tcw, rh.RedirectedTo) &&
+				!s.State.TCWControlsPosition(tcw, rh.GetLastRedirector()) {
+				return av.ErrNotBeingHandedOffToMe
+			}
 			return nil
 		},
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) speech.CommandIntent {
@@ -498,6 +534,10 @@ func (s *Sim) AcceptRedirectedHandoff(tcw TCW, acid ACID) error {
 					fp.HandoffController = rh.Redirector[len(rh.Redirector)-1]
 					*rh = RedirectedHandoff{}
 				}
+				s.updateHandoffAutoAccept(fp)
+			} else if override == WithCommandOverride {
+				// 5.1.10 Force-accept redirected handoff to designated receiver
+				s.acceptRedirectedHandoff(fp, ac, s.tcwForPosition(rh.RedirectedTo))
 			}
 
 			return nil
@@ -530,10 +570,13 @@ func (s *Sim) acceptRedirectedHandoff(fp *FlightPlan, ac *Aircraft, owningTCW TC
 	previousTrackingController := fp.TrackingController
 	offeredToController := fp.HandoffController
 
+	delete(s.Handoffs, fp.ACID)
 	fp.HandoffController = ""
 	fp.HandoffWasAutomatic = false
 	fp.TrackingController = rh.RedirectedTo
-	fp.LastLocalController = rh.RedirectedTo
+	if s.State.IsLocalController(rh.RedirectedTo) {
+		fp.LastLocalController = rh.RedirectedTo
+	}
 	fp.OwningTCW = owningTCW
 	fp.PointOuts = nil
 	*rh = RedirectedHandoff{}
@@ -776,11 +819,11 @@ func (rd *RedirectedHandoff) ShouldFallbackToHandoff(ctrl, octrl ControlPosition
 	return (len(rd.Redirector) == 1 || ((len(rd.Redirector) > 1) && rd.Redirector[1] == ctrl)) && octrl == rd.Redirector[0]
 }
 
-func (rd *RedirectedHandoff) AddRedirector(ctrl *av.Controller) {
-	if len(rd.Redirector) == 0 || rd.Redirector[len(rd.Redirector)-1] != ctrl.PositionId() {
+func (rd *RedirectedHandoff) AddRedirector(pos ControlPosition) {
+	if len(rd.Redirector) == 0 || rd.Redirector[len(rd.Redirector)-1] != pos {
 		// Don't append the same controller multiple times
 		// (the case in which the last redirector recalls and then redirects again)
-		rd.Redirector = append(rd.Redirector, ctrl.PositionId())
+		rd.Redirector = append(rd.Redirector, pos)
 	}
 }
 

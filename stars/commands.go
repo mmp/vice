@@ -171,6 +171,17 @@ func (c CommandMode) PreviewString(sp *Scope) string {
 	}
 }
 
+// allowsCommandOverride reports whether command logic override ("OK") may be
+// entered in this command mode. Implied commands (CommandModeNone) and
+// non-STARS or free-text modes do not allow override (STARS 2.9.1).
+func (c CommandMode) allowsCommandOverride() bool {
+	return c != CommandModeNone &&
+		c != CommandModeTargetGen && c != CommandModeTargetGenLock &&
+		c != CommandModeDrawRoute && c != CommandModeDrawWind &&
+		c != CommandModeMacro &&
+		c != CommandModePref && c != CommandModeSavePrefAs
+}
+
 // CommandClear specifies how command state should be cleared after execution.
 type CommandClear int
 

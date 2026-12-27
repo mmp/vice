@@ -21,7 +21,7 @@ import (
 func registerOpsCommands() {
 	// 5.1.1 Initiate handoff (implied)
 	// 5.1.5 Redirect handoff (implied)
-	handoffOrRedirectTrack := func(sp *Scope, ctx *scope.Context, tcp string, trk *sim.Track) error {
+	handoffOrRedirectTrack := func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, tcp string, trk *sim.Track) error {
 		if trk.IsUnassociated() {
 			return ErrIllegalTrack
 		}
@@ -32,12 +32,15 @@ func registerOpsCommands() {
 			return ErrIllegalPosition
 		}
 
-		// If handoff is in progress TO user, redirect it instead
-		// Pass the original targetTCP so HandoffTrackController records the actual target position
-		if ctx.UserControlsPosition(fp.HandoffController) || ctx.UserControlsPosition(fp.RedirectedHandoff.RedirectedTo) {
-			ctx.Client.RedirectHandoff(fp.ACID, sim.TCP(ctrl.PositionId()), func(err error) { sp.displayError(err, ctx, "") })
+		// If handoff is in progress TO user (or override is used on a track already in handoff),
+		// redirect it instead. Pass the original targetTCP so HandoffTrackController records
+		// the actual target position.
+		if ctx.UserControlsPosition(fp.HandoffController) ||
+			ctx.UserControlsPosition(fp.RedirectedHandoff.RedirectedTo) ||
+			(override == sim.WithCommandOverride && fp.HandoffController != "" && !ctx.UserOwnsFlightPlan(fp)) {
+			ctx.Client.RedirectHandoff(fp.ACID, sim.TCP(ctrl.PositionId()), override, func(err error) { sp.displayError(err, ctx, "") })
 		} else {
-			ctx.Client.HandoffTrack(fp.ACID, sim.TCP(ctrl.PositionId()), func(err error) { sp.displayError(err, ctx, "") })
+			ctx.Client.HandoffTrack(fp.ACID, sim.TCP(ctrl.PositionId()), override, func(err error) { sp.displayError(err, ctx, "") })
 		}
 
 		return nil
@@ -47,7 +50,7 @@ func registerOpsCommands() {
 	// 5.1.7 Enable / inhibit automatic handoff for a flight (Implied command)
 	// (p. 5-15): delta + slew toggles AHOP for a track owned by the entering
 	// position; the delta indicator shows in field 4 while it is inhibited.
-	toggleAutoHandoff := func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
+	toggleAutoHandoff := func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
 		if trk.IsUnassociated() {
 			return ErrIllegalTrack
 		}
@@ -56,7 +59,7 @@ func registerOpsCommands() {
 		// enforced server-side; see Sim.checkAutoHandoffToggle.
 		spec := sim.FlightPlanSpecifier{}
 		spec.AutoHandoffInhibited.Set(!fp.AutoHandoffInhibited)
-		modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
+		modifyFlightPlan(sp, ctx, fp.ACID, spec, false, override)
 		return nil
 	}
 	registerCommand(CommandModeNone, STARSTriangleCharacter+"[SLEW]", toggleAutoHandoff)
@@ -71,15 +74,29 @@ func registerOpsCommands() {
 	// 5.1.17 Recall handoff (p. 5-33)
 	// 5.1.19 Recall redirected handoff
 	registerCommand(CommandModeHandOff, "[TRK_ACID]|[TRK_BCN]|[SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
 			if trk.IsUnassociated() {
 				return ErrIllegalTrack
 			}
 
-			acid := trk.FlightPlan.ACID
-			if ctx.UserControlsPosition(trk.FlightPlan.HandoffController) {
+			fp := trk.FlightPlan
+			acid := fp.ACID
+			if ctx.UserControlsPosition(fp.RedirectedHandoff.RedirectedTo) ||
+				ctx.UserControlsPosition(fp.RedirectedHandoff.GetLastRedirector()) {
+				ctx.Client.AcceptRedirectedHandoff(acid, override, func(err error) { sp.displayError(err, ctx, "") })
+			} else if fp.RedirectedHandoff.RedirectedTo == "" &&
+				(ctx.UserControlsPosition(fp.HandoffController) || ctx.UserIsPendingInboundOwner(fp)) {
 				// 5.1.10 Accept inbound handoff
-				ctx.Client.AcceptHandoff(acid, func(err error) { sp.displayError(err, ctx, "") })
+				ctx.Client.AcceptHandoff(acid, override, func(err error) { sp.displayError(err, ctx, "") })
+			} else if ctx.UserOwnsFlightPlan(fp) {
+				// 5.1.17 Recall handoff
+				ctx.Client.CancelHandoff(acid, func(err error) { sp.displayError(err, ctx, "") })
+			} else if override == sim.WithCommandOverride && fp.RedirectedHandoff.RedirectedTo != "" {
+				// 5.1.10 Force-accept redirected handoff to designated receiver
+				ctx.Client.AcceptRedirectedHandoff(acid, sim.WithCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
+			} else if override == sim.WithCommandOverride && (fp.HandoffController != "" || ctx.Client.State.PendingInboundOwner(fp) != "") {
+				// 5.1.10 Force-accept handoff to designated receiver
+				ctx.Client.AcceptHandoff(acid, sim.WithCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
 			} else {
 				ctx.Client.CancelHandoff(acid, func(err error) { sp.displayError(err, ctx, "") })
 			}
@@ -107,7 +124,7 @@ func registerOpsCommands() {
 		}
 		if closest != nil {
 			// TODO: ILL TRK if AMB / TRK / OLD, or CST...
-			ctx.Client.AcceptHandoff(closest.FlightPlan.ACID, func(err error) { sp.displayError(err, ctx, "") })
+			ctx.Client.AcceptHandoff(closest.FlightPlan.ACID, sim.NoCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
 			return CommandStatus{}
 		}
 		return CommandStatus{Output: "NO FLIGHT"}
@@ -377,7 +394,7 @@ func registerOpsCommands() {
 			}
 			var spec sim.FlightPlanSpecifier
 			spec.TrackingController.Set(ctx.UserPrimaryPosition())
-			ctx.Client.ActivateFlightPlan(trk.ADSBCallsign, fp.ACID, spec,
+			ctx.Client.ActivateFlightPlan(trk.ADSBCallsign, fp.ACID, spec, sim.NoCommandOverride,
 				func(err error) { sp.displayError(err, ctx, "") })
 			return nil
 		})
@@ -386,42 +403,48 @@ func registerOpsCommands() {
 			var spec sim.FlightPlanSpecifier
 			spec.Location.Set(pos)
 			spec.Suspended.Set(false)
-			modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
+			modifyFlightPlan(sp, ctx, fp.ACID, spec, false, sim.NoCommandOverride)
 		})
 
 	// 5.4.2 Activate existing flight plan or create Unsupported data block
 	registerCommand(CommandModeInitiateControl, "[UNASSOC_FP] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2|FP_ALT_A][POS]",
-		func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan, spec sim.FlightPlanSpecifier, pos math.Point2LL) {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, fp *sim.FlightPlan, spec sim.FlightPlanSpecifier, pos math.Point2LL) {
 			spec.Location.Set(pos)
 			spec.Suspended.Set(false)
-			spec.TrackingController.Set(ctx.UserPrimaryPosition())
-			modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
+			if override == sim.NoCommandOverride || fp.TrackingController == "" {
+				spec.TrackingController.Set(ctx.UserPrimaryPosition())
+			}
+			modifyFlightPlan(sp, ctx, fp.ACID, spec, false, override)
 		})
 	registerCommand(CommandModeInitiateControl, "[UNASSOC_FP] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2|FP_ALT_A][SLEW]",
-		func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan, spec sim.FlightPlanSpecifier, trk *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, fp *sim.FlightPlan, spec sim.FlightPlanSpecifier, trk *sim.Track) error {
 			if trk.IsAssociated() {
 				return ErrIllegalTrack
 			}
-			spec.TrackingController.Set(ctx.UserPrimaryPosition())
-			ctx.Client.ActivateFlightPlan(trk.ADSBCallsign, fp.ACID, spec,
+			if override == sim.NoCommandOverride || fp.TrackingController == "" {
+				spec.TrackingController.Set(ctx.UserPrimaryPosition())
+			}
+			ctx.Client.ActivateFlightPlan(trk.ADSBCallsign, fp.ACID, spec, override,
 				func(err error) { sp.displayError(err, ctx, "") })
 			return nil
 		})
 	registerCommand(CommandModeInitiateControl, "[UNASSOC_FP][SLEW]",
-		func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan, trk *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, fp *sim.FlightPlan, trk *sim.Track) error {
 			if trk.IsAssociated() {
 				return ErrIllegalTrack
 			}
 			var spec sim.FlightPlanSpecifier
-			spec.TrackingController.Set(ctx.UserPrimaryPosition())
-			ctx.Client.ActivateFlightPlan(trk.ADSBCallsign, fp.ACID, spec,
+			if override == sim.NoCommandOverride || fp.TrackingController == "" {
+				spec.TrackingController.Set(ctx.UserPrimaryPosition())
+			}
+			ctx.Client.ActivateFlightPlan(trk.ADSBCallsign, fp.ACID, spec, override,
 				func(err error) { sp.displayError(err, ctx, "") })
 			return nil
 		})
 
 	// 5.4.3 Suspend flight plan (p. 5-75)
 	registerCommand(CommandModeTrackSuspend, "[TRK_ACID]|[TRK_BCN]|[TRK_INDEX]|[SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
 			if trk.IsUnassociated() {
 				return ErrIllegalTrack
 			} else if state := sp.TrackState[trk.ADSBCallsign]; state.MSAW || state.SPCAlert {
@@ -442,28 +465,28 @@ func registerOpsCommands() {
 					spec.DisableMSAW.Set(false)
 					spec.DisableCA.Set(false)
 				}
-				modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display */)
+				modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display */, override)
 				return nil
 			}
 		})
 
 	// 5.4.4 Unsuspend flight plan (p. 5-77)
-	unsuspendFlightPlan := func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan, spec sim.FlightPlanSpecifier) error {
+	unsuspendFlightPlan := func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, fp *sim.FlightPlan, spec sim.FlightPlanSpecifier) error {
 		if !fp.Suspended {
 			return ErrIllegalTrack
 		}
 		spec.Suspended.Set(false)
-		modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
+		modifyFlightPlan(sp, ctx, fp.ACID, spec, false, override)
 		return nil
 	}
-	unsuspendAndUpdateFP := func(sp *Scope, ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier) error {
+	unsuspendAndUpdateFP := func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track, spec sim.FlightPlanSpecifier) error {
 		if trk.IsUnassociated() {
 			return ErrIllegalTrack
 		}
-		return unsuspendFlightPlan(sp, ctx, trk.FlightPlan, spec)
+		return unsuspendFlightPlan(sp, ctx, override, trk.FlightPlan, spec)
 	}
-	unsuspendFP := func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
-		return unsuspendAndUpdateFP(sp, ctx, trk, sim.FlightPlanSpecifier{})
+	unsuspendFP := func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
+		return unsuspendAndUpdateFP(sp, ctx, override, trk, sim.FlightPlanSpecifier{})
 	}
 	registerCommand(CommandModeInitiateControl, "[TRK_ACID]|[TRK_BCN]|[TRK_INDEX_SUSPENDED]", unsuspendFP)
 	registerCommand(CommandModeInitiateControl, "[TRK_ACID] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2]", unsuspendAndUpdateFP)
@@ -473,103 +496,103 @@ func registerOpsCommands() {
 
 	// A suspended flight plan whose aircraft is gone has no track.
 	registerCommand(CommandModeInitiateControl, "[UNASSOC_FP]",
-		func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan) error {
-			return unsuspendFlightPlan(sp, ctx, fp, sim.FlightPlanSpecifier{})
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, fp *sim.FlightPlan) error {
+			return unsuspendFlightPlan(sp, ctx, override, fp, sim.FlightPlanSpecifier{})
 		})
 	registerCommand(CommandModeInitiateControl, "[UNASSOC_FP] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2]", unsuspendFlightPlan)
 
 	registerCommand(CommandModeInitiateControl, "[TRK_ACID][SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk1 *sim.Track, trk2 *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk1 *sim.Track, trk2 *sim.Track) error {
 			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.ACID != trk2.FlightPlan.ACID {
 				return ErrIllegalTrack
 			}
-			return unsuspendFP(sp, ctx, trk1)
+			return unsuspendFP(sp, ctx, override, trk1)
 		})
 	registerCommand(CommandModeInitiateControl, "[TRK_BCN][SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk1 *sim.Track, trk2 *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk1 *sim.Track, trk2 *sim.Track) error {
 			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.AssignedSquawk != trk2.FlightPlan.AssignedSquawk {
 				return ErrIllegalTrack
 			}
-			return unsuspendFP(sp, ctx, trk1)
+			return unsuspendFP(sp, ctx, override, trk1)
 		})
 	registerCommand(CommandModeInitiateControl, "[TRK_INDEX_SUSPENDED][SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk1 *sim.Track, trk2 *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk1 *sim.Track, trk2 *sim.Track) error {
 			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.ACID != trk2.FlightPlan.ACID {
 				return ErrIllegalTrack
 			}
-			return unsuspendFP(sp, ctx, trk1)
+			return unsuspendFP(sp, ctx, override, trk1)
 		})
 	registerCommand(CommandModeInitiateControl, "[TRK_ACID] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2][SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk1 *sim.Track, trk2 *sim.Track, spec sim.FlightPlanSpecifier) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk1 *sim.Track, trk2 *sim.Track, spec sim.FlightPlanSpecifier) error {
 			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.ACID != trk2.FlightPlan.ACID {
 				return ErrIllegalTrack
 			}
-			return unsuspendAndUpdateFP(sp, ctx, trk1, spec)
+			return unsuspendAndUpdateFP(sp, ctx, override, trk1, spec)
 		})
 	registerCommand(CommandModeInitiateControl, "[TRK_BCN] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2][SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk1 *sim.Track, trk2 *sim.Track, spec sim.FlightPlanSpecifier) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk1 *sim.Track, trk2 *sim.Track, spec sim.FlightPlanSpecifier) error {
 			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.ACID != trk2.FlightPlan.ACID {
 				return ErrIllegalTrack
 			}
-			return unsuspendAndUpdateFP(sp, ctx, trk1, spec)
+			return unsuspendAndUpdateFP(sp, ctx, override, trk1, spec)
 		})
 	registerCommand(CommandModeInitiateControl, "[TRK_INDEX_SUSPENDED] [*FP_SP1|FP_TRI_SP1|FP_PLUS_SP2][SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk1 *sim.Track, trk2 *sim.Track, spec sim.FlightPlanSpecifier) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk1 *sim.Track, trk2 *sim.Track, spec sim.FlightPlanSpecifier) error {
 			if trk1.IsUnassociated() || trk2.IsUnassociated() || trk1.FlightPlan.ACID != trk2.FlightPlan.ACID {
 				return ErrIllegalTrack
 			}
-			return unsuspendAndUpdateFP(sp, ctx, trk1, spec)
+			return unsuspendAndUpdateFP(sp, ctx, override, trk1, spec)
 		})
 
 	// 5.4.5 Toggle hold state for flight plan
-	toggleHoldState := func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan) error {
+	toggleHoldState := func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, fp *sim.FlightPlan) error {
 		if fp.Suspended || fp.HandoffController != "" {
 			return ErrIllegalTrack
 		}
 		var spec sim.FlightPlanSpecifier
 		spec.HoldState.Set(!fp.HoldState)
-		modifyFlightPlan(sp, ctx, fp.ACID, spec, false)
+		modifyFlightPlan(sp, ctx, fp.ACID, spec, false, override)
 		return nil
 	}
 	registerCommand(CommandModeMultiFunc, "ZZ [TRK_ACID]|ZZ [TRK_BCN]|ZZ [TRK_INDEX]|ZZ[SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
 			if trk.IsUnassociated() {
 				return ErrNoFlight
 			}
-			return toggleHoldState(sp, ctx, trk.FlightPlan)
+			return toggleHoldState(sp, ctx, override, trk.FlightPlan)
 		})
 	// A coasted-out flight in the Coast/Suspend list
 	registerCommand(CommandModeMultiFunc, "ZZ [UNASSOC_FP]",
-		func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, fp *sim.FlightPlan) error {
 			if fp.Coast == nil || !fp.Coast.CoastedOut {
 				return ErrIllegalTrack
 			}
-			return toggleHoldState(sp, ctx, fp)
+			return toggleHoldState(sp, ctx, override, fp)
 		})
 
 	// 5.4.6 Delete single flight plan (p. 5-83)
 	registerCommand(CommandModeTerminateControl, "[TRK_ACID]|[TRK_BCN]|[TRK_INDEX]|[SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
 			if !trk.IsAssociated() && !trk.IsUnsupportedDB() {
 				return ErrIllegalTrack
 			}
-			ctx.Client.DeleteFlightPlan(trk.FlightPlan.ACID, func(err error) { sp.displayError(err, ctx, "") })
+			ctx.Client.DeleteFlightPlan(trk.FlightPlan.ACID, override, func(err error) { sp.displayError(err, ctx, "") })
 			return nil
 		})
 	registerCommand(CommandModeTerminateControl, "[TRK_ACID] [TIME]|[TRK_BCN] [TIME]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track, _ string) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track, _ string) error {
 			// TODO? Use specified coordination time
 			if !trk.IsAssociated() && !trk.IsUnsupportedDB() {
 				return ErrIllegalTrack
 			}
-			ctx.Client.DeleteFlightPlan(trk.FlightPlan.ACID, func(err error) { sp.displayError(err, ctx, "") })
+			ctx.Client.DeleteFlightPlan(trk.FlightPlan.ACID, override, func(err error) { sp.displayError(err, ctx, "") })
 			return nil
 		})
-	registerCommand(CommandModeTerminateControl, "[UNASSOC_FP]", func(sp *Scope, ctx *scope.Context, fp *sim.FlightPlan) {
-		ctx.Client.DeleteFlightPlan(fp.ACID, func(err error) { sp.displayError(err, ctx, "") })
+	registerCommand(CommandModeTerminateControl, "[UNASSOC_FP]", func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, fp *sim.FlightPlan) {
+		ctx.Client.DeleteFlightPlan(fp.ACID, override, func(err error) { sp.displayError(err, ctx, "") })
 	})
 	// This runs if the above one can't find a flight plan...
-	registerCommand(CommandModeTerminateControl, "[FIELD]", func(string) error {
+	registerCommand(CommandModeTerminateControl, "[FIELD]", func(sim.CommandOverride, string) error {
 		return ErrNoFlight
 	})
 
@@ -580,7 +603,7 @@ func registerOpsCommands() {
 			if idx := slices.IndexFunc(fps, func(fp *sim.FlightPlan) bool {
 				return fp.ACID == sim.ACID(acid) && fp.Rules == av.FlightRulesVFR
 			}); idx != -1 {
-				ctx.Client.DeleteFlightPlan(fps[idx].ACID, func(err error) { sp.displayError(err, ctx, "") })
+				ctx.Client.DeleteFlightPlan(fps[idx].ACID, sim.NoCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
 				return nil
 			}
 			return ErrIllegalTrack
@@ -591,7 +614,7 @@ func registerOpsCommands() {
 			if idx := slices.IndexFunc(fps, func(fp *sim.FlightPlan) bool {
 				return fp.ListIndex == index && fp.ListIndex != sim.UnsetSTARSListIndex && fp.Rules == av.FlightRulesVFR
 			}); idx != -1 {
-				ctx.Client.DeleteFlightPlan(fps[idx].ACID, func(err error) { sp.displayError(err, ctx, "") })
+				ctx.Client.DeleteFlightPlan(fps[idx].ACID, sim.NoCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
 				return nil
 			}
 			return ErrIllegalTrack
@@ -601,7 +624,7 @@ func registerOpsCommands() {
 	registerCommand(CommandModeTerminateControl, "ALL", func(sp *Scope, ctx *scope.Context) {
 		for _, trk := range sp.visibleTracks {
 			if (trk.IsAssociated() || trk.IsUnsupportedDB()) && ctx.UserOwnsFlightPlan(trk.FlightPlan) {
-				ctx.Client.DeleteFlightPlan(trk.FlightPlan.ACID, func(err error) { sp.displayError(err, ctx, "") })
+				ctx.Client.DeleteFlightPlan(trk.FlightPlan.ACID, sim.NoCommandOverride, func(err error) { sp.displayError(err, ctx, "") })
 			}
 		}
 	})
@@ -749,12 +772,12 @@ func registerOpsCommands() {
 	})
 
 	// 5.5.13 Create interfacility VFR flight plan from active local track (p. 5-143)
-	createInterfacilityVFR := func(sp *Scope, ctx *scope.Context, trk *sim.Track, isIntermediate bool, requestedAlt int) error {
+	createInterfacilityVFR := func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track, isIntermediate bool, requestedAlt int) error {
 		if !trk.IsAssociated() {
 			return ErrIllegalTrack
 		}
 		acid := trk.FlightPlan.ACID
-		ctx.Client.CreateInterfacilityVFR(acid, isIntermediate, requestedAlt,
+		ctx.Client.CreateInterfacilityVFR(acid, isIntermediate, requestedAlt, override,
 			func(err error) {
 				if err == nil {
 					if fp := ctx.Client.State.GetFlightPlanForACID(acid); fp != nil {
@@ -766,17 +789,17 @@ func registerOpsCommands() {
 			})
 		return nil
 	}
-	registerCommand(CommandModeVFRPlan, "[SLEW]", func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
-		return createInterfacilityVFR(sp, ctx, trk, false, 0)
+	registerCommand(CommandModeVFRPlan, "[SLEW]", func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
+		return createInterfacilityVFR(sp, ctx, override, trk, false, 0)
 	})
-	registerCommand(CommandModeVFRPlan, "*[SLEW]", func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
-		return createInterfacilityVFR(sp, ctx, trk, true, 0)
+	registerCommand(CommandModeVFRPlan, "*[SLEW]", func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
+		return createInterfacilityVFR(sp, ctx, override, trk, true, 0)
 	})
-	registerCommand(CommandModeVFRPlan, "[FP_ALT_R][SLEW]", func(sp *Scope, ctx *scope.Context, altSpec sim.FlightPlanSpecifier, trk *sim.Track) error {
-		return createInterfacilityVFR(sp, ctx, trk, false, altSpec.RequestedAltitude.GetOr(0))
+	registerCommand(CommandModeVFRPlan, "[FP_ALT_R][SLEW]", func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, altSpec sim.FlightPlanSpecifier, trk *sim.Track) error {
+		return createInterfacilityVFR(sp, ctx, override, trk, false, altSpec.RequestedAltitude.GetOr(0))
 	})
-	registerCommand(CommandModeVFRPlan, "*[FP_ALT_R][SLEW]", func(sp *Scope, ctx *scope.Context, altSpec sim.FlightPlanSpecifier, trk *sim.Track) error {
-		return createInterfacilityVFR(sp, ctx, trk, true, altSpec.RequestedAltitude.GetOr(0))
+	registerCommand(CommandModeVFRPlan, "*[FP_ALT_R][SLEW]", func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, altSpec sim.FlightPlanSpecifier, trk *sim.Track) error {
+		return createInterfacilityVFR(sp, ctx, override, trk, true, altSpec.RequestedAltitude.GetOr(0))
 	})
 
 	// 5.5.14 Create quick ACID flight plan (Implied command) (p. 5-145)
@@ -802,7 +825,7 @@ func registerOpsCommands() {
 			if !trk.IsAssociated() {
 				return ErrCommandFormat
 			}
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display */)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* don't display */, sim.NoCommandOverride)
 			return nil
 		})
 
@@ -819,7 +842,7 @@ func registerOpsCommands() {
 			return ErrIllegalFunction
 		}
 
-		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, sim.NoCommandOverride)
 		return nil
 	}
 	registerCommand(CommandModeNone, "[FP_IMPLIED_SP1|FP_ALT_P|FP_PLUS_SP2|FP_PLUS_ALT_A|FP_PLUS2_ALT_R][SLEW]", modifyFPSlew)
@@ -838,7 +861,7 @@ func registerOpsCommands() {
 
 			var spec sim.FlightPlanSpecifier
 			spec.Scratchpad.Set("")
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, sim.NoCommandOverride)
 			return nil
 		})
 
@@ -851,12 +874,12 @@ func registerOpsCommands() {
 
 			var spec sim.FlightPlanSpecifier
 			spec.SecondaryScratchpad.Set("")
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, sim.NoCommandOverride)
 			return nil
 		})
 
 	// 5.6.10 Add or modify scratchpad #1 (p. 5-159), 5.6.11 scratchpad 2 (p. 5-161), 5.6.13 pilot reported altitude (p. 5-165)
-	addModSP12PilotAlt := func(sp *Scope, ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier) error {
+	addModSP12PilotAlt := func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track, spec sim.FlightPlanSpecifier) error {
 		if trk.IsUnassociated() {
 			return ErrIllegalTrack
 		}
@@ -870,7 +893,7 @@ func registerOpsCommands() {
 			return ErrIllegalFunction
 		}
 
-		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, override)
 		return nil
 	}
 	registerCommand(CommandModeMultiFunc, "Y[TRK_ACID] [FP_SP1|FP_PLUS_SP2|FP_ALT_P]", addModSP12PilotAlt)
@@ -879,7 +902,7 @@ func registerOpsCommands() {
 
 	// 5.6.12 Delete scratchpad #1 or #2 (p. 5-163)
 	registerCommand(CommandModeMultiFunc, "Y[TRK_ACID]|Y[TRK_BCN]|Y[SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
 			if trk.IsUnassociated() {
 				return ErrIllegalTrack
 			}
@@ -887,18 +910,18 @@ func registerOpsCommands() {
 			var spec sim.FlightPlanSpecifier
 			spec.PilotReportedAltitude.Set(0)
 			spec.Scratchpad.Set("")
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, override)
 			return nil
 		})
 	registerCommand(CommandModeMultiFunc, "Y+[TRK_ACID]|Y+[TRK_BCN]|Y+[SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) error {
 			if trk.IsUnassociated() {
 				return ErrIllegalTrack
 			}
 
 			var spec sim.FlightPlanSpecifier
 			spec.SecondaryScratchpad.Set("")
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, override)
 			return nil
 		})
 
@@ -916,7 +939,7 @@ func registerOpsCommands() {
 				// Clear pilot reported if inhibit toggled on and we have mode-C altitude
 				spec.PilotReportedAltitude.Set(0)
 			}
-			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* no display */)
+			modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false /* no display */, sim.NoCommandOverride)
 			return nil
 		})
 
@@ -928,11 +951,11 @@ func registerOpsCommands() {
 
 	// 5.6.17 Modify flight plan (p. 5-171)
 	const modFPEntries = "[FP_ACID|FP_BEACON|FP_TCP|FP_COORD_TIME|FP_FIX_PAIR|FP_TRI_SP1|FP_PLUS_SP2|FP_TRI_ALT_A|FP_ALT_R]"
-	modifyFP := func(sp *Scope, ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier) error {
+	modifyFP := func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track, spec sim.FlightPlanSpecifier) error {
 		if trk.IsUnassociated() {
 			return ErrIllegalTrack
 		}
-		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false)
+		modifyFlightPlan(sp, ctx, trk.FlightPlan.ACID, spec, false, override)
 		return nil
 	}
 	registerCommand(CommandModeMultiFunc, "M[TRK_ACID] "+modFPEntries, modifyFP)
@@ -981,46 +1004,46 @@ func registerOpsCommands() {
 
 	// 5.7.3 Reposition active track's (or unsupported) Full data block (p. 5-191)
 	registerCommand(CommandModeTrackReposition, "[SLEW]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track) (CommandStatus, error) {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) (CommandStatus, error) {
 			if trk.IsUnassociated() || trk.FlightPlan.HandoffController != "" {
 				return CommandStatus{}, ErrIllegalTrack
 			}
 
 			acid := trk.FlightPlan.ACID
 			return CommandStatus{
-				Clear: ClearNone,
+				Clear: ClearInput,
 				CommandHandlers: makeCommandHandlers(
-					"[SLEW]", func(sp *Scope, ctx *scope.Context, dstTrk *sim.Track) error {
+					"[SLEW]", func(sp *Scope, ctx *scope.Context, override2 sim.CommandOverride, dstTrk *sim.Track) error {
 						// Associate fp with the second track
 						if dstTrk.IsAssociated() {
 							return ErrIllegalTrack
 						}
-						ctx.Client.RepositionTrack(acid, dstTrk.ADSBCallsign, math.Point2LL{},
+						ctx.Client.RepositionTrack(acid, dstTrk.ADSBCallsign, math.Point2LL{}, max(override, override2),
 							func(err error) { sp.displayError(err, ctx, "") })
 						return nil
 					},
-					"[POS]", func(sp *Scope, ctx *scope.Context, pos math.Point2LL) {
+					"[POS]", func(sp *Scope, ctx *scope.Context, override2 sim.CommandOverride, pos math.Point2LL) {
 						// Make an unsupported datablock
-						ctx.Client.RepositionTrack(acid, "", pos,
+						ctx.Client.RepositionTrack(acid, "", pos, max(override, override2),
 							func(err error) { sp.displayError(err, ctx, "") })
 					},
 				),
 			}, nil
 		})
 	registerCommand(CommandModeTrackReposition, "[TRK_ACID][POS]|[TRK_BCN][POS]|[TRK_INDEX][POS]",
-		func(sp *Scope, ctx *scope.Context, trk *sim.Track, pos math.Point2LL) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track, pos math.Point2LL) error {
 			if trk.IsUnassociated() || trk.FlightPlan.HandoffController != "" {
 				return ErrIllegalTrack
 			}
-			ctx.Client.RepositionTrack(trk.FlightPlan.ACID, "", pos, func(err error) { sp.displayError(err, ctx, "") })
+			ctx.Client.RepositionTrack(trk.FlightPlan.ACID, "", pos, override, func(err error) { sp.displayError(err, ctx, "") })
 			return nil
 		})
 	registerCommand(CommandModeTrackReposition, "[TRK_ACID][SLEW]|[TRK_BCN][SLEW]|[TRK_INDEX][SLEW]",
-		func(sp *Scope, ctx *scope.Context, src, dst *sim.Track) error {
+		func(sp *Scope, ctx *scope.Context, override sim.CommandOverride, src, dst *sim.Track) error {
 			if src.IsUnassociated() || src.FlightPlan.HandoffController != "" || dst.IsAssociated() {
 				return ErrIllegalTrack
 			}
-			ctx.Client.RepositionTrack(src.FlightPlan.ACID, dst.ADSBCallsign, math.Point2LL{},
+			ctx.Client.RepositionTrack(src.FlightPlan.ACID, dst.ADSBCallsign, math.Point2LL{}, override,
 				func(err error) { sp.displayError(err, ctx, "") })
 			return nil
 		})
@@ -1109,7 +1132,7 @@ func configureAutoHandoff(sp *Scope, ctx *scope.Context, op sim.AutoHandoffOp, e
 	return nil
 }
 
-func modifyFlightPlan(sp *Scope, ctx *scope.Context, acid sim.ACID, spec sim.FlightPlanSpecifier, display bool) {
+func modifyFlightPlan(sp *Scope, ctx *scope.Context, acid sim.ACID, spec sim.FlightPlanSpecifier, display bool, override sim.CommandOverride) {
 	if !spec.ACID.IsSet {
 		spec.ACID.Set(acid)
 	}
@@ -1122,7 +1145,7 @@ func modifyFlightPlan(sp *Scope, ctx *scope.Context, acid sim.ACID, spec sim.Fli
 		restorePriorScratchpad(&spec.SecondaryScratchpad, fp.SecondaryScratchpad, fp.PriorSecondaryScratchpad)
 	}
 
-	ctx.Client.ModifyFlightPlan(acid, spec,
+	ctx.Client.ModifyFlightPlan(acid, spec, override,
 		func(err error) {
 			if err == nil {
 				if spec.RequestedAltitude.IsSet {

@@ -502,7 +502,7 @@ func TestTransferCommsWaitsForHandoffAccept(t *testing.T) {
 				t.Fatalf("expected the pilot with %s until the accept, got %q", tc.tracker, ac.ControllerFrequency)
 			}
 
-			if err := s.AcceptHandoff("TCW1", fp.ACID); err != nil {
+			if err := s.AcceptHandoff("TCW1", fp.ACID, NoCommandOverride); err != nil {
 				t.Fatalf("AcceptHandoff: %v", err)
 			}
 			if len(s.FutureFrequencyChanges) != 1 || s.FutureFrequencyChanges[0].TCP != "1B" {

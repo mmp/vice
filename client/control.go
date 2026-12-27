@@ -63,7 +63,7 @@ func (c *ControlClient) CreateFlightPlan(spec sim.FlightPlanSpecifier, callback 
 		}, &update, nil), &update, callback))
 }
 
-func (c *ControlClient) CreateInterfacilityVFR(acid sim.ACID, isIntermediate bool, requestedAlt int, callback func(error)) {
+func (c *ControlClient) CreateInterfacilityVFR(acid sim.ACID, isIntermediate bool, requestedAlt int, override sim.CommandOverride, callback func(error)) {
 	var update server.SimStateUpdate
 	c.addCall(
 		makeStateUpdateRPCCall(c.client.Go(server.CreateInterfacilityVFRRPC, &server.CreateInterfacilityVFRArgs{
@@ -71,16 +71,18 @@ func (c *ControlClient) CreateInterfacilityVFR(acid sim.ACID, isIntermediate boo
 			ACID:            acid,
 			IsIntermediate:  isIntermediate,
 			RequestedAlt:    requestedAlt,
+			Override:        override,
 		}, &update, nil), &update, callback))
 }
 
-func (c *ControlClient) ModifyFlightPlan(acid sim.ACID, spec sim.FlightPlanSpecifier, callback func(error)) {
+func (c *ControlClient) ModifyFlightPlan(acid sim.ACID, spec sim.FlightPlanSpecifier, override sim.CommandOverride, callback func(error)) {
 	var update server.SimStateUpdate
 	c.addCall(
 		makeStateUpdateRPCCall(c.client.Go(server.ModifyFlightPlanRPC, &server.ModifyFlightPlanArgs{
 			ControllerToken:     c.controllerToken,
 			ACID:                acid,
 			FlightPlanSpecifier: spec,
+			Override:            override,
 		}, &update, nil), &update, callback))
 }
 
@@ -112,7 +114,7 @@ func (c *ControlClient) AssociateFlightPlan(callsign av.ADSBCallsign, spec sim.F
 }
 
 func (c *ControlClient) ActivateFlightPlan(callsign av.ADSBCallsign, fpACID sim.ACID, spec sim.FlightPlanSpecifier,
-	callback func(error)) {
+	override sim.CommandOverride, callback func(error)) {
 	var update server.SimStateUpdate
 	c.addCall(
 		makeStateUpdateRPCCall(c.client.Go(server.ActivateFlightPlanRPC, &server.ActivateFlightPlanArgs{
@@ -120,6 +122,7 @@ func (c *ControlClient) ActivateFlightPlan(callsign av.ADSBCallsign, fpACID sim.
 			TrackCallsign:       callsign,
 			FpACID:              fpACID,
 			FlightPlanSpecifier: spec,
+			Override:            override,
 		}, &update, nil), &update,
 			func(err error) {
 				if callback != nil {
@@ -128,38 +131,42 @@ func (c *ControlClient) ActivateFlightPlan(callsign av.ADSBCallsign, fpACID sim.
 			}))
 }
 
-func (c *ControlClient) DeleteFlightPlan(acid sim.ACID, callback func(error)) {
+func (c *ControlClient) DeleteFlightPlan(acid sim.ACID, override sim.CommandOverride, callback func(error)) {
 	var update server.SimStateUpdate
 	c.addCall(makeStateUpdateRPCCall(c.client.Go(server.DeleteFlightPlanRPC, &server.DeleteFlightPlanArgs{
 		ControllerToken: c.controllerToken,
 		ACID:            acid,
+		Override:        override,
 	}, &update, nil), &update, callback))
 }
 
-func (c *ControlClient) RepositionTrack(acid sim.ACID, callsign av.ADSBCallsign, p math.Point2LL, callback func(error)) {
+func (c *ControlClient) RepositionTrack(acid sim.ACID, callsign av.ADSBCallsign, p math.Point2LL, override sim.CommandOverride, callback func(error)) {
 	var update server.SimStateUpdate
 	c.addCall(makeStateUpdateRPCCall(c.client.Go(server.RepositionTrackRPC, &server.RepositionTrackArgs{
 		ControllerToken: c.controllerToken,
 		ACID:            acid,
 		Callsign:        callsign,
 		Position:        p,
+		Override:        override,
 	}, &update, nil), &update, callback))
 }
 
-func (c *ControlClient) HandoffTrack(acid sim.ACID, to sim.ControlPosition, callback func(error)) {
+func (c *ControlClient) HandoffTrack(acid sim.ACID, to sim.ControlPosition, override sim.CommandOverride, callback func(error)) {
 	var update server.SimStateUpdate
 	c.addCall(makeStateUpdateRPCCall(c.client.Go(server.HandoffTrackRPC, &server.HandoffArgs{
 		ControllerToken: c.controllerToken,
 		ACID:            acid,
 		ToPosition:      to,
+		Override:        override,
 	}, &update, nil), &update, callback))
 }
 
-func (c *ControlClient) AcceptHandoff(acid sim.ACID, callback func(error)) {
+func (c *ControlClient) AcceptHandoff(acid sim.ACID, override sim.CommandOverride, callback func(error)) {
 	var update server.SimStateUpdate
 	c.addCall(makeStateUpdateRPCCall(c.client.Go(server.AcceptHandoffRPC, &server.AcceptHandoffArgs{
 		ControllerToken: c.controllerToken,
 		ACID:            acid,
+		Override:        override,
 	}, &update, nil), &update,
 		func(err error) {
 			if callback != nil {
@@ -168,20 +175,22 @@ func (c *ControlClient) AcceptHandoff(acid sim.ACID, callback func(error)) {
 		}))
 }
 
-func (c *ControlClient) RedirectHandoff(acid sim.ACID, to sim.ControlPosition, callback func(error)) {
+func (c *ControlClient) RedirectHandoff(acid sim.ACID, to sim.ControlPosition, override sim.CommandOverride, callback func(error)) {
 	var update server.SimStateUpdate
 	c.addCall(makeStateUpdateRPCCall(c.client.Go(server.RedirectHandoffRPC, &server.HandoffArgs{
 		ControllerToken: c.controllerToken,
 		ACID:            acid,
 		ToPosition:      to,
+		Override:        override,
 	}, &update, nil), &update, callback))
 }
 
-func (c *ControlClient) AcceptRedirectedHandoff(acid sim.ACID, callback func(error)) {
+func (c *ControlClient) AcceptRedirectedHandoff(acid sim.ACID, override sim.CommandOverride, callback func(error)) {
 	var update server.SimStateUpdate
 	c.addCall(makeStateUpdateRPCCall(c.client.Go(server.AcceptRedirectedHandoffRPC, &server.AcceptHandoffArgs{
 		ControllerToken: c.controllerToken,
 		ACID:            acid,
+		Override:        override,
 	}, &update, nil), &update,
 		func(err error) {
 			if callback != nil {

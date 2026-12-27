@@ -392,10 +392,10 @@ func TestTerminateCoastingFlightPlanNeedsOwner(t *testing.T) {
 	ac, _ := newHandoffTestTrack(s, "TST400")
 	s.deleteAircraft(ac, DeleteLanded)
 
-	if err := s.DeleteFlightPlan("OTHER", "TST400"); err != av.ErrOtherControllerHasTrack {
+	if err := s.DeleteFlightPlan("OTHER", "TST400", NoCommandOverride); err != av.ErrOtherControllerHasTrack {
 		t.Errorf("another TCW terminated it: %v", err)
 	}
-	if err := s.DeleteFlightPlan("TEST", "TST400"); err != nil || s.STARSComputer.lookupFlightPlanByACID("TST400") != nil {
+	if err := s.DeleteFlightPlan("TEST", "TST400", NoCommandOverride); err != nil || s.STARSComputer.lookupFlightPlanByACID("TST400") != nil {
 		t.Errorf("the owner could not terminate it: %v", err)
 	}
 }
@@ -510,12 +510,12 @@ func TestCoastingFlightPlanIsActive(t *testing.T) {
 	other, _ := newHandoffTestTrack(s, "OTH1")
 	other.DisassociateFlightPlan()
 
-	if err := s.ActivateFlightPlan("TEST", "OTH1", "TST400", nil); err != ErrTrackIsActive {
+	if err := s.ActivateFlightPlan("TEST", "OTH1", "TST400", nil, NoCommandOverride); err != ErrTrackIsActive {
 		t.Errorf("activated on another track: %v", err)
 	}
 	var spec FlightPlanSpecifier
 	spec.AssignedAltitude.Set(5000)
-	if err := s.ModifyFlightPlan("TEST", "TST400", spec); err != nil {
+	if err := s.ModifyFlightPlan("TEST", "TST400", spec, NoCommandOverride); err != nil {
 		t.Errorf("assigned altitude: %v", err)
 	}
 }
@@ -532,7 +532,7 @@ func TestRepositionEndsCoast(t *testing.T) {
 	s.STARSComputer.Update(s)
 
 	p := math.Point2LL{-73, 40}
-	if err := s.RepositionTrack("TEST", "TST400", "", p); err != nil {
+	if err := s.RepositionTrack("TEST", "TST400", "", p, NoCommandOverride); err != nil {
 		t.Fatal(err)
 	}
 	var spec FlightPlanSpecifier

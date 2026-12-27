@@ -38,7 +38,7 @@ func TestModifyFlightPlanAmendsSquawk(t *testing.T) {
 
 	var spec FlightPlanSpecifier
 	spec.SquawkAssignment.Set("3301")
-	if err := s.ModifyFlightPlan("TEST", "AAL123", spec); err != nil {
+	if err := s.ModifyFlightPlan("TEST", "AAL123", spec, NoCommandOverride); err != nil {
 		t.Fatalf("ModifyFlightPlan: %v", err)
 	}
 	if aal.AssignedSquawk != 0o3301 {
@@ -52,7 +52,7 @@ func TestModifyFlightPlanAmendsSquawk(t *testing.T) {
 	}
 
 	spec.SquawkAssignment.Set("2302")
-	if err := s.ModifyFlightPlan("TEST", "AAL123", spec); err != ErrDuplicateBeacon {
+	if err := s.ModifyFlightPlan("TEST", "AAL123", spec, NoCommandOverride); err != ErrDuplicateBeacon {
 		t.Errorf("JBU456's code: got %v, want %v", err, ErrDuplicateBeacon)
 	}
 	if aal.AssignedSquawk != 0o3301 {
@@ -76,7 +76,7 @@ func TestModifyFlightPlanDeletesSquawk(t *testing.T) {
 
 	var spec FlightPlanSpecifier
 	spec.SquawkAssignment.Set("")
-	if err := s.ModifyFlightPlan("TEST", "AAL123", spec); err != nil {
+	if err := s.ModifyFlightPlan("TEST", "AAL123", spec, NoCommandOverride); err != nil {
 		t.Fatalf("ModifyFlightPlan: %v", err)
 	}
 	if fp.AssignedSquawk != 0 {
@@ -231,7 +231,7 @@ func TestModifyFlightPlanReassignsSquawk(t *testing.T) {
 
 	var spec FlightPlanSpecifier
 	spec.ReassignSquawk.Set(true)
-	if err := s.ModifyFlightPlan("TEST", "AAL123", spec); err != nil {
+	if err := s.ModifyFlightPlan("TEST", "AAL123", spec, NoCommandOverride); err != nil {
 		t.Fatalf("ModifyFlightPlan: %v", err)
 	}
 	if fp.AssignedSquawk == 0o2301 || fp.AssignedSquawk == av.NoAssignedCodeSquawk {

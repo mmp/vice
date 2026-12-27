@@ -361,7 +361,7 @@ func handleAssignedVFRAltitude(ep *Scope, ctx *scope.Context, alt altitudeEntry,
 
 	var spec sim.FlightPlanSpecifier
 	alt.setAssigned(&spec)
-	ctx.Client.ModifyFlightPlan(trk.FlightPlan.ACID, spec, func(err error) { ep.displayError(err, ctx) })
+	ctx.Client.ModifyFlightPlan(trk.FlightPlan.ACID, spec, sim.NoCommandOverride, func(err error) { ep.displayError(err, ctx) })
 
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "ASSIGNED ALT", string(trk.ADSBCallsign) + "/" + trk.FlightPlan.CID},

@@ -4658,6 +4658,10 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
                     <td>No flight: there is no aircraft with the specified callsign.</td>
                   </tr>
 	          <tr>
+                    <td>OVERRIDE NOT ALLOWED</td>
+                    <td>Command logic override (<code>OK</code>) was entered for a command that does not permit override.</td>
+                  </tr>
+	          <tr>
                     <td>RANGE LIMIT</td>
                     <td>Invalid weather range specified.</td>
                   </tr>
@@ -4701,6 +4705,32 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
             <div class="text-center">
               <img src="airspace-awareness-info.png" srcset="airspace-awareness-info-2x.png 2x" width="522" height="334">
             </div><br>
+
+              <h3 id="stars-command-logic-override">Command Logic Override</h3>
+
+            <p>Most STARS track and flight plan commands require your position to own the track.
+              Command logic override lets you run supported commands on a track owned by another position.
+              For example, you can terminate, modify, suspend, unsuspend, reposition, or hand off a track that you do not own.
+              You can also force-accept a handoff to its designated receiver or redirect a handoff intended for another position.</p>
+
+            <p>To use command logic override, enter <code>OK</code> in one of two places in the command.
+              You can enter <code>OK</code> immediately after the function key, or immediately after multifunction prefix letters such as <code>[MULTIFUNC]M</code>, <code>[MULTIFUNC]Y</code>, or <code>[MULTIFUNC]ZZ</code>.
+              You can also enter <code>OK</code> at the end of the command, just before pressing <code>[ENTER]</code> or clicking <code>[SLEW]</code>.
+              Put a space between <code>OK</code> and an aircraft callsign.
+              Put a space before a trailing <code>OK</code> after a variable-length parameter such as a callsign, scratchpad, or aircraft type.
+              STARS always accepts spaces before and after <code>OK</code>.
+              Examples: </p>
+
+              <ul>
+                <li><code>[TERM CNTL]OK AAL123</code>, <code>[TERM CNTL]AAL123 OK</code>, or <code>[TERM CNTL]OK[SLEW]</code> terminates a flight plan owned by another position.</li>
+                <li><code>[HND OFF]OK 2B[SLEW]</code> or <code>[HND OFF]2B OK[SLEW]</code> initiates a handoff of an unowned track, or redirects an in-progress handoff, to position 2B.</li>
+                <li><code>[HND OFF]OK[SLEW]</code> force-accepts an in-progress handoff to its designated receiving position.</li>
+                <li><code>[MULTIFUNC]M OK AAL123 ∆TST</code> or <code>[MULTIFUNC]Y OK TST[SLEW]</code> modifies a flight plan or scratchpad for an unowned track.</li>
+              </ul>
+
+            <p>Command logic override is not available for implied commands entered without a function key.
+              If you enter <code>OK</code> with a command that does not permit override, STARS displays <code>OVERRIDE NOT ALLOWED</code>.</p>
+
               <h3 id="cursor-hiding-home">The Cursor Home and Hiding the Cursor</h3>
 
             <p>After a keyboard command is entered, the STARS cursor may be optionally returned to a "home"
@@ -4852,6 +4882,11 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
               and control of an aircraft is at the core of how multiple controllers work together to
               control an aircraft; it is crucial that controllers hand off both the track and control of an
               aircraft before it enters another controller's airspace.
+            </p>
+            <p>Most STARS commands that act on a track or flight plan require you to own the track.
+              If another controller owns the track, STARS rejects the command with <code>ILL TRK</code>.
+              For many commands, you can bypass this ownership restriction with
+              <a href="#stars-command-logic-override">Command Logic Override</a>.
             </p>
 
             <h3 id="untracked-aircraft">Untracked Aircraft</h3>
