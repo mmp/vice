@@ -21604,7 +21604,7 @@
         "direction": "280-340"
       }
     },
-    "KLGA HAARP + Final Land 22 Depart 13 (Left Turns)": {
+    "KLGA HAARP + Final Land 22 Depart 31 (Left Turns)": {
       "arrival_runways": [
         {
           "airport": "KLGA",
@@ -21617,7 +21617,7 @@
         }
       ],
       "inbound_rates": {
-        "Finals-EMPYR-ILS22/D13-R": {
+        "Finals-EMPYR-ILS22/D31-L": {
           "KLGA": 32
         },
         "VADDR1": {
