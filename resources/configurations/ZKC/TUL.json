@@ -1,13 +1,23 @@
 {
   "control_positions": {
-    "1A": {
-      "callsign": "TUL_A_APP",
-      "frequency": 119850,
-      "radio_name": "Tulsa Approach"
+    "1T": {
+      "callsign": "TUL_TWR",
+      "frequency": 121200,
+      "radio_name": "Tulsa Tower"
     },
-    "1B": {
-      "callsign": "TUL_B_APP",
-      "frequency": 134700,
+    "1V": {
+      "callsign": "TUL_V_TWR",
+      "frequency": 118700,
+      "radio_name": "Tulsa Tower"
+    },
+    "1J": {
+      "callsign": "RVS_TWR",
+      "frequency": 120300,
+      "radio_name": "Riverside Tower"
+    },
+    "1W": {
+      "callsign": "TUL_APP",
+      "frequency": 124000,
       "radio_name": "Tulsa Approach"
     },
     "1E": {
@@ -20,37 +30,179 @@
       "frequency": 132100,
       "radio_name": "Tulsa Approach"
     },
-    "1T": {
-      "callsign": "TUL_TWR",
-      "frequency": 121200,
-      "radio_name": "Tulsa Tower"
-    },
-    "1V": {
-      "callsign": "TUL_V_TWR",
-      "frequency": 118700,
-      "radio_name": "Tulsa Tower"
-    },
-    "1W": {
-      "callsign": "TUL_APP",
-      "frequency": 124000,
+    "1A": {
+      "callsign": "TUL_A_APP",
+      "frequency": 119850,
       "radio_name": "Tulsa Approach"
+    },
+    "1B": {
+      "callsign": "TUL_B_APP",
+      "frequency": 134700,
+      "radio_name": "Tulsa Approach"
+    }
+  },
+  "facility_adaptations": {
+    "lists": {
+      "ssa": {
+        "system_altimeter": "KTUL"
+      }
+    },
+    "configurations": {
+      "TUS": {
+        "inbound_assignments": {
+          "TUL_NW": "1W",
+          "TUL_NE": "1W",
+          "TUL_SW": "1W",
+          "TUL_SE": "1W",
+          "GA_NW": "1B",
+          "GA_NE": "1W",
+          "GA_SW": "1B"
+        },
+        "departure_assignments": {
+          "KTUL": "1W",
+          "KRVS": "1B",
+          "KOWP": "1B",
+          "KOKM": "1B",
+          "KGCM": "1W"
+        },
+        "default_consolidation": {
+          "1W": ["1E", "1F", "1A", "1B"]
+        }
+      },
+      "TUN": {
+        "inbound_assignments": {
+          "TUL_NW": "1W",
+          "TUL_NE": "1W",
+          "TUL_SW": "1W",
+          "TUL_SE": "1W",
+          "GA_NW": "1B",
+          "GA_NE": "1W",
+          "GA_SW": "1B"
+        },
+        "departure_assignments": {
+          "KTUL": "1W",
+          "KRVS": "1B",
+          "KOWP": "1B",
+          "KOKM": "1B",
+          "KGCM": "1W"
+        },
+        "default_consolidation": {
+          "1W": ["1E", "1F", "1A", "1B"]
+        }
+      }
+    },
+    "center": "KTUL",
+    "datablocks": {
+      "allow_long_scratchpad": true,
+      "scratchpad1": {
+        "display_exit_gate": true
+      }
+    },
+    "significant_points": {
+      "FRAKS": { "abbreviation": "F" },
+      "MAYJI": { "abbreviation": "M" },
+      "YARNS": { "abbreviation": "Y" },
+      "CNU": { "abbreviation": "C" },
+      "SGF": { "abbreviation": "S" },
+      "PEJAY": { "abbreviation": "P" },
+      "OKM": { "abbreviation": "O" },
+      "EOS": { "abbreviation": "E" }
+    },
+    "video_map_file": "videomaps/ZKC-TUL.mappack",
+    "airspace_awareness": [
+      {
+        "fixes": ["FRAKS", "MAYJI", "YARNS", "PEJAY"],
+        "altitude_range": [0, 999999],
+        "receiving_controller": "K62"
+      },
+      {
+        "fixes": ["CNU", "SGF", "EOS"],
+        "altitude_range": [0, 999999],
+        "receiving_controller": "K72"
+      },
+      {
+        "fixes": ["OKM"],
+        "altitude_range": [0, 999999],
+        "receiving_controller": "C38"
+      }
+    ],
+    "coordination_fixes": {},
+    "areas": {
+      "1": {
+        "video_maps": [
+          "TUL BASE MAP",
+          "TUL SOUTH FLOW",
+          "TUL NORTH FLOW",
+          "TUL EAST FLOW",
+          "TUL WEST FLOW",
+          "TUL ALL FLOWS",
+          "TUL SOUTH COMBO",
+          "TUL NORTH COMBO",
+          "TUL SOUTH FINAL BNDY",
+          "TUL NORTH FINAL BNDY",
+          "TUL EAST FINAL BNDY",
+          "TUL WEST FINAL BNDY",
+          "TUL FUS3 MVA W Text",
+          "TUL FUS3 MVA W-O Text",
+          "TUL FUS5 MVA W Text",
+          "TUL FUS5 MVA W-O Text",
+          "TUL 18-36 DOWNWIND MAP",
+          "TUL 08-26 DOWNWIND MAP",
+          "TUL CLASS-C-Alarm Areas",
+          "TUL CENTER BOUNDARIES",
+          "TUL RADAR SATELLITE BNDY",
+          "TUL GPS S FLOW",
+          "TUL GPS S Flow Waypoints",
+          "TUL GPS N FLOW",
+          "TUL GPS N Flow Waypoints",
+          "TUL GPS E FLOW",
+          "TUL GPS W FLOW",
+          "TUL GPS E-W Flow Waypoints",
+          "TUL RNAV WAYPOINTS",
+          "TUL HI-TAC Approach",
+          "TUL VFR-EMERGENCY",
+          "TUL JET ROUTES",
+          "TUL VICTOR AIRWAYS",
+          "TUL RVS-OKM APCHS",
+          "TUL RVS GPS19R",
+          "TUL RVS GPS01L",
+          "TUL RVS GPS19R Waypoints",
+          "TUL RVS GPS19R In Use",
+          "TUL RVS RW13 FAC",
+          "TUL RVS RW31 FAC",
+          "TUL OKM GPS18",
+          "TUL OKM GPS36",
+          "TUL OWP GPS APCHS",
+          "TUL OWP NDB35",
+          "TUL GCM VOR-DME-B",
+          "TUL GCM GPS18",
+          "TUL GCM GPS36",
+          "TUL BVO GPS35",
+          "TUL H68 GPS APCHS",
+          "TUL H71 GPS APCHS",
+          "TUL MKO GPS13",
+          "TUL 3F7 GPS18",
+          "TUL QAF 40 NM Ring",
+          "TUL STADIUMS",
+          "TUL ADSB-40NM",
+          "TUL ADSB-60NM",
+          "TUL ADSB Carat Keys"
+        ]
+      }
     }
   },
   "handoff_ids": [
     {
-      "id": "ZFW",
-      "prefix": "F"
+      "id": "ZKC",
+      "prefix": "K"
     },
     {
-      "id": "ZKC",
+      "id": "ZFW",
       "prefix": "C"
     },
     {
       "id": "ZME",
       "prefix": "M"
     }
-  ],
-  "facility_adaptations": {
-    "configurations": {}
-  }
+  ]
 }
