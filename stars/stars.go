@@ -180,6 +180,8 @@ type Scope struct {
 
 	lastTrackUpdate        sim.Time
 	lastHistoryTrackUpdate sim.Time
+	lastSweepAzimuth       float32
+	lastSweepTime          time.Time
 	discardTracks          bool
 
 	LastATIS   [10]string

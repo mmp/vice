@@ -432,11 +432,13 @@ func (sp *Scope) isQuicklooked(ctx *scope.Context, trk sim.Track) bool {
 }
 
 func (sp *Scope) updateRadarTracks(ctx *scope.Context) {
+	const RadarSweepTime = 4800
 	// FIXME: all aircraft radar tracks are updated at the same time.
 	fa := ctx.Client.State.FacilityAdaptation
 	appliedSimTime := ctx.Client.State.SimTime
 	interval := util.Select(sp.radarMode(fa.RadarSites) == RadarModeFused, 1*time.Second, 5*time.Second)
-	if appliedSimTime.Sub(sp.lastTrackUpdate) < interval {
+	single := sp.radarMode(fa.RadarSites) == RadarModeSingle
+	if !single && appliedSimTime.Sub(sp.lastTrackUpdate) < interval {
 		// A track that has just become visible gets its first sample
 		// immediately rather than waiting for the next radar update.
 		for _, trk := range sp.visibleTracks {
@@ -448,8 +450,35 @@ func (sp *Scope) updateRadarTracks(ctx *scope.Context) {
 		return
 	}
 	sp.lastTrackUpdate = appliedSimTime
+	var visibleTracks []sim.Track
+	if single {
+		radarLocation := sp.radarLocation(fa.RadarSites)
+		sweepStart := sp.lastSweepAzimuth
+		elapsed := appliedSimTime.Time().Sub(sp.lastSweepTime)
+		sp.lastSweepTime = appliedSimTime.Time()
+		sweepDegrees := 360.0 * (float32(elapsed.Milliseconds()) / RadarSweepTime)
+		if sweepDegrees == 0 {
+			return
+		}
+		sweepEnd := math.Mod(sweepStart+sweepDegrees, 360.0)
+		sp.lastSweepAzimuth = sweepEnd
+		passedNorth := sweepEnd < sweepStart
+		for _, trk := range sp.visibleTracks {
+			state := sp.TrackState[trk.ADSBCallsign]
+			pos := state.track.Location
+			azimuth := float32(math.Heading2LL(radarLocation, pos))
+			// If we pass through north on the sweep, the slice will be inverted, so uninvert it
+			if (passedNorth && ((azimuth >= 0 && azimuth < sweepEnd) ||
+				(azimuth >= sweepStart && azimuth < 360))) ||
+				(!passedNorth && azimuth >= sweepStart && azimuth < sweepEnd) {
+				visibleTracks = append(visibleTracks, trk)
+			}
+		}
+	} else {
+		visibleTracks = sp.visibleTracks
+	}
 
-	for _, trk := range sp.visibleTracks {
+	for _, trk := range visibleTracks {
 		state := sp.TrackState[trk.ADSBCallsign]
 
 		if trk.DepartedHere && trk.IsTentative && !state.trackTime.IsZero() {
@@ -458,6 +487,11 @@ func (sp *Scope) updateRadarTracks(ctx *scope.Context) {
 			continue
 		}
 
+		// If the aircraft has not moved at all since the last radar track update,
+		// use the previous one for calculating their trajectory
+		if state.track.Location == trk.RadarTrack.Location {
+			state.track.Location = state.previousTrack.Location
+		}
 		state.previousTrack = state.track
 		state.previousTrackTime = state.trackTime
 		state.track = trk.RadarTrack

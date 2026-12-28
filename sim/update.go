@@ -88,33 +88,33 @@ func (s *Sim) Step(elapsed time.Duration) bool {
 	elapsed += s.updateTimeSlop
 
 	// Run the sim for this many seconds
-	ns := int(elapsed.Truncate(time.Second).Seconds())
-	if ns > 10 {
+	ms := int(elapsed.Truncate(time.Millisecond).Milliseconds())
+	if ms > 10000 {
 		s.lg.Warn("unexpected hitch in update rate", slog.Duration("elapsed", elapsed),
-			slog.Int("steps", ns), slog.Duration("slop", s.updateTimeSlop))
+			slog.Int("steps", ms), slog.Duration("slop", s.updateTimeSlop))
 	}
 
 	// Cap steps to prevent runaway when sim rate is high and updates are slow.
-	const maxSteps = 10
-	ns = min(ns, maxSteps)
+	const maxSteps = 10000
+	ms = min(ms, maxSteps)
 
-	for range ns {
-		s.State.SimTime = s.State.SimTime.Add(time.Second)
+	for range ms {
+		s.State.SimTime = s.State.SimTime.Add(time.Millisecond)
 		s.updateState()
 	}
 
 	// If we were capped, discard excess time to prevent accumulation.
-	s.updateTimeSlop = elapsed - time.Duration(ns)*time.Second
+	s.updateTimeSlop = elapsed - time.Duration(ms)*time.Millisecond
 	if s.updateTimeSlop > time.Second {
 		s.updateTimeSlop = 0
 	}
 
-	if ns > 0 {
+	if ms > 0 {
 		// Don't bother with this if we didn't change any aircraft state
 		s.CheckLeaks()
 	}
 
-	return ns > 0
+	return ms > 0
 }
 
 // Distance from the runway threshold at which a pilot who still hasn't been
