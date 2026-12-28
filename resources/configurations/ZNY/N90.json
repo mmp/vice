@@ -965,7 +965,8 @@
         },
         "inbound_assignments": {
           "VADDR1": "1V",
-          "Finals-EMPYR-ILS22/D13-R": "1F"
+          "Finals-EMPYR-ILS22/D13-R": "1F",
+          "Finals-EMPYR-ILS22/D31-L": "1F"
         },
         "default_consolidation": {
           "1V": ["1F"]
