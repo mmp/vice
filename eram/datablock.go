@@ -577,7 +577,8 @@ func (ep *Scope) getDatablock(ctx *scope.Context, trk sim.Track, dbType Databloc
 			} else {
 				controller = string(trk.FlightPlan.TrackingController)
 			}
-			dbWriteText(db.fieldE[:], util.Select(ep.dbAlternate, fmt.Sprintf("O%v", controller), gsText), color, false)
+			prefix := util.Select(state.OSectorOverride, "K", "O")
+			dbWriteText(db.fieldE[:], util.Select(ep.dbAlternate, prefix+controller, gsText), color, false)
 		} else {
 			middle := " "
 			airportCode, ok := ctx.Client.State.FacilityAdaptation.AirportCodes[trk.FlightPlan.ExitFix]

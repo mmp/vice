@@ -9448,7 +9448,8 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
             <p>While a handoff is in progress, field E of the track's FDB alternates between its ground speed and
               <code>H</code> followed by the receiving sector's ID. When the receiving sector accepts the handoff,
               field E alternates between the ground speed and <code>O</code> followed by the new owner's ID for 30
-              seconds. You keep the FDB until you suppress it (see <a href="#eram-fdb-requests">Requesting Data
+              seconds. If a sector accepts the handoff with <code>/OK</code>, field E shows <code>K</code> instead of
+              <code>O</code>. You keep the FDB until you suppress it (see <a href="#eram-fdb-requests">Requesting Data
               Blocks</a>).</p>
             <div class="d-flex flex-wrap justify-content-center align-items-end gap-4 text-center mb-4">
               <figure class="mb-0">
@@ -9460,8 +9461,7 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
                 <figcaption class="small">Accepted by sector 33</figcaption>
               </figure>
             </div>
-            <p><code>QX</code> followed by a FLID or a slew drops a track you own. It is rejected if another
-              sector has control of the track.</p>
+            <p><code>QX</code> followed by a FLID or a slew drops a track.</p>
 
             <h3 id="eram-pointouts">Point Outs</h3>
             <p>Point outs in ERAM are initiated and acknowledged with the <code>QP</code> command. Point outs may be
@@ -9672,6 +9672,23 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
                 </tr>
               </tbody>
             </table>
+
+            <h3 id="eram-override">Logic Check Override</h3>
+            <p>Most ERAM track and flight plan commands require your sector to control the track. Logic check override
+              lets you run supported commands on a track that another sector controls. Use <code>/OK</code> with
+              <code>QZ</code>, <code>QS</code>, <code>QU</code>, <code>QB</code>, and handoff commands. Use
+              <code>/TT</code> with <code>QQ</code> for interim and procedure altitudes. You can use either
+              <code>/OK</code> or <code>/TT</code> with <code>QQ L</code> for local interim altitudes.</p>
+            <p>Place <code>/OK</code> or <code>/TT</code> between the command and the FLID. For example,
+              <code>QZ /OK 240 AAL123</code> assigns FL240, <code>QQ /TT 240 AAL123</code> sets an interim altitude,
+              and <code>QU /OK TEAKK AAL123</code> amends the route. To initiate a handoff for an unowned track, enter
+              <code>21 /OK AAL123</code> or <code>QZ 21 /OK AAL123</code>. To accept a handoff for another sector,
+              enter <code>/OK AAL123</code> or <code>QN /OK AAL123</code>. You cannot combine <code>/OK</code> with
+              multiple FLIDs in one command.</p>
+            <p>If you use an FDB menu on a track that you do not control, ERAM opens an override menu. The menu shows
+              <code>INELIGIBLE: NOT YOUR CONTROL</code> and places the cursor between the <code>/OK</code> (or
+              <code>/TT</code>) button and the <code>EXIT</code> button. Click <code>/OK</code> or <code>/TT</code> to
+              send the amendment, or click <code>EXIT</code> to cancel.</p>
 
             <h3 id="eram-conflict-alert">Conflict Alert</h3>
             <p>Conflict alert warns of aircraft that are predicted to lose separation. Both aircraft of an alerting
@@ -10157,17 +10174,16 @@ SBA, SNA, SCTLA, DCA, Del Rey, SAN, PCT SHD (Ketan K), TPA (Nelson T), AAC, BOS 
                 and free, coast, and frozen tracks</li>
               <li><strong>Altitudes</strong>: controller-entered reported altitudes (CERA), as in
                 <code>QQ R350</code></li>
-              <li><strong>Command entry</strong>: <code>/OK</code> logic check overrides and the <code>/TT</code>
-                override of <code>QQ</code>; one command for up to 15 aircraft, which <i>vice</i> supports only in
-                <code>LF</code> and <code>SG</code>; and several commands for one aircraft, separated by
-                semicolons</li>
+              <li><strong>Command entry</strong>: one command for up to 15 aircraft, which <i>vice</i> supports only in
+                <code>LF</code>, <code>QB</code>, and <code>SG</code>; and several commands for one aircraft, separated
+                by semicolons</li>
               <li><strong>Data blocks</strong>:
                 <ul>
                   <li>Enhanced LDBs and conflict data blocks</li>
                   <li>The lost Mode C indicator, <code>XXXX</code></li>
-                  <li>The field E contents other than ground speed, special codes, and the <code>H</code> and
-                    <code>O</code> handoff indications, such as <code>CST</code> for a coasting track and the
-                    received beacon code when it differs from the assigned one</li>
+                  <li>The field E contents other than ground speed, special codes, and the <code>H</code>,
+                    <code>O</code>, and <code>K</code> handoff indications, such as <code>CST</code> for a coasting
+                    track and the received beacon code when it differs from the assigned one</li>
                   <li>The non-RVSM, SatComm, and auto handoff inhibit indicators</li>
                   <li>LDBs for special codes, which show the code's name and blink</li>
                   <li>Range data blocks other than CRR distances</li>

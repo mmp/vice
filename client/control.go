@@ -406,7 +406,8 @@ func (c *ControlClient) SendRouteCoordinates(aircraft sim.ACID, minutes int, cal
 	}, &update, nil), &update, callback))
 }
 
-func (c *ControlClient) FlightPlanDirect(acid sim.ACID, fixes []string, issueDirect bool, callback func(err error)) {
+func (c *ControlClient) FlightPlanDirect(acid sim.ACID, fixes []string, issueDirect bool,
+	override sim.CommandOverride, callback func(err error)) {
 	// As in RunAircraftCommands, hold transmissions until the pilot's
 	// readback arrives so that no one else's call gets in ahead of it.
 	enableTTS := issueDirect && c.ttsEnabled()
@@ -421,6 +422,7 @@ func (c *ControlClient) FlightPlanDirect(acid sim.ACID, fixes []string, issueDir
 		Fixes:           fixes,
 		IssueDirect:     issueDirect,
 		EnableTTS:       enableTTS,
+		Override:        override,
 	}, &result, nil), &result.SimStateUpdate,
 		func(err error) {
 			if enableTTS {

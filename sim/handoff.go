@@ -335,6 +335,9 @@ func (s *Sim) contactController(tcw TCW, ac *Aircraft, toTCP TCP, delayReduction
 }
 
 func (s *Sim) AcceptHandoff(tcw TCW, acid ACID, override CommandOverride) error {
+	callerCtrl := s.State.Controllers[s.State.PrimaryPositionForTCW(tcw)]
+	isERAM := callerCtrl != nil && callerCtrl.ERAMFacility
+
 	if _, err := s.dispatchFlightPlanCommand(tcw, acid,
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) error {
 			if fp.RedirectedHandoff.RedirectedTo != "" {
@@ -355,7 +358,11 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID, override CommandOverride) error 
 				return nil
 			}
 			if override == WithCommandOverride && (fp.HandoffController != "" || s.State.PendingInboundOwner(fp) != "") {
-				// 5.1.10 Force-accept handoff to the designated receiving position
+				if isERAM && s.State.TCWControlsPosition(tcw, fp.TrackingController) {
+					// In ERAM, /OK accepts a handoff for the entering sector;
+					// the current owner cannot accept its own track.
+					return av.ErrNotBeingHandedOffToMe
+				}
 				return nil
 			}
 			return av.ErrNotBeingHandedOffToMe
@@ -363,12 +370,21 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID, override CommandOverride) error 
 		func(tcw TCW, fp *FlightPlan, ac *Aircraft) speech.CommandIntent {
 			// The new tracking controller should be the HandoffTrackController (the target TCP),
 			// not the acceptor's primary TCP. This preserves correct ownership when accepting
-			// handoffs to consolidated secondary positions.
+			// handoffs to consolidated secondary positions. In ERAM, a sector other than the
+			// designated receiver accepting with /OK takes the handoff itself (Table 5-4, K-dd).
 			newTrackingController := fp.HandoffController
 			takingControl := false
 			if po, ok := s.findInboundPointOut(fp, tcw); ok {
 				// Point out accepted as handoff - use the point-out target
 				newTrackingController = po.ToController
+			} else if isERAM && override == WithCommandOverride &&
+				!s.State.TCWControlsPosition(tcw, fp.HandoffController) &&
+				!s.State.TCWControlsPosition(tcw, s.State.PendingInboundOwner(fp)) {
+				newTrackingController = s.State.PrimaryPositionForTCW(tcw)
+				if fp.HandoffController == "" {
+					takingControl = true
+				}
+				s.handOffFlightStrip(fp, TCP(newTrackingController))
 			} else if newTrackingController == "" {
 				newTrackingController = s.State.PendingInboundOwner(fp)
 				takingControl = true
@@ -377,10 +393,11 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID, override CommandOverride) error 
 			}
 
 			s.eventStream.Post(Event{
-				Type:           AcceptedHandoffEvent,
-				ACID:           fp.ACID,
-				FromController: fp.TrackingController,
-				ToController:   newTrackingController,
+				Type:            AcceptedHandoffEvent,
+				ACID:            fp.ACID,
+				FromController:  fp.TrackingController,
+				ToController:    newTrackingController,
+				HandoffOverride: isERAM && override == WithCommandOverride,
 			})
 
 			previousTrackingController := fp.TrackingController

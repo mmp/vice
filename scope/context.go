@@ -153,6 +153,20 @@ func (ctx *Context) UserOwnsFlightPlan(fp *sim.FlightPlan) bool {
 	return fp != nil && fp.OwningTCW == ctx.UserTCW
 }
 
+// UserCanModifyFlightPlan reports whether the current user may amend fp
+// without an eligibility override, matching sim.Sim.TCWCanModifyFlightPlan.
+func (ctx *Context) UserCanModifyFlightPlan(fp *sim.FlightPlan) bool {
+	if fp == nil {
+		return false
+	}
+	return ctx.TCWIsPrivileged(ctx.UserTCW) ||
+		ctx.UserOwnsFlightPlan(fp) ||
+		ctx.UserControlsPosition(fp.TrackingController) ||
+		(ctx.Client.State.IsExternalController(fp.TrackingController) && ctx.UserControlsPosition(fp.LastLocalController)) ||
+		ctx.UserControlsPosition(fp.HandoffReceiver()) ||
+		ctx.UserIsPendingInboundOwner(fp)
+}
+
 // UserIsPendingInboundOwner returns true if the user controls the position
 // that will receive a track that an external facility tracks, before the
 // external facility starts the handoff (STARS 5.1.4).

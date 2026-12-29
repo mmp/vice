@@ -279,17 +279,17 @@ func flyRouteLeg(pos, legEnd math.Point2LL,
 // which must be on the route, are removed, and the others, which may be any
 // location Locate accepts, such as an FRD, are inserted ahead of it. The flight plan's
 // route then starts with an FRD for the aircraft's present position. Only a
-// controller with control of the track may amend it. If issueDirect is set and
-// the controller is talking to the aircraft, the pilot is also cleared direct
-// to the first fix; the returned callsign and spoken text are those of the
-// pilot's readback.
+// controller with control of the track may amend it unless override is set. If
+// issueDirect is set and the controller is talking to the aircraft, the pilot
+// is also cleared direct to the first fix; the returned callsign and spoken
+// text are those of the pilot's readback.
 // TODO: Migrate to ERAM computer.
-func (s *Sim) FlightPlanDirect(tcw TCW, acid ACID, fixes []string, issueDirect bool) (av.ADSBCallsign, string, error) {
+func (s *Sim) FlightPlanDirect(tcw TCW, acid ACID, fixes []string, issueDirect bool, override CommandOverride) (av.ADSBCallsign, string, error) {
 	fp, ac, _ := s.getFlightPlanForACID(acid)
 	if fp == nil {
 		return "", "", ErrNoMatchingFlightPlan
 	}
-	if !s.TCWCanModifyTrack(tcw, fp) {
+	if override == NoCommandOverride && !s.TCWCanModifyTrack(tcw, fp) {
 		return "", "", av.ErrOtherControllerHasTrack
 	}
 	if ac == nil {

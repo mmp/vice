@@ -20,8 +20,10 @@ import (
 // What the commands do to flight plans and tracks: the calls they make on
 // the client, and the ERAM errors their failures are reported as.
 
+// ERAM 6.1 lets any sector drop a track without track control, so DeleteFlightPlan
+// is always sent with command override.
 func (ep *Scope) deleteFlightPlan(ctx *scope.Context, trk sim.Track) {
-	ctx.Client.DeleteFlightPlan(trk.FlightPlan.ACID, sim.NoCommandOverride, func(err error) {
+	ctx.Client.DeleteFlightPlan(trk.FlightPlan.ACID, sim.WithCommandOverride, func(err error) {
 		if err != nil {
 			ep.displayError(err, ctx)
 			return
@@ -43,8 +45,8 @@ func (ep *Scope) runAircraftCommands(ctx *scope.Context, callsign av.ADSBCallsig
 }
 
 // Mainly used for ERAM assigned/ interm alts. May be used for actually changing routes.
-func (ep *Scope) modifyFlightPlan(ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier) {
-	if trk.FlightPlan != nil {
+func (ep *Scope) modifyFlightPlan(ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier, override sim.CommandOverride) {
+	if trk.FlightPlan != nil && (override == sim.WithCommandOverride || ctx.UserCanModifyFlightPlan(trk.FlightPlan)) {
 		if spec.Scratchpad.IsSet {
 			trk.FlightPlan.Scratchpad = spec.Scratchpad.Value
 			if spec.Scratchpad.Value == "" {
@@ -59,15 +61,22 @@ func (ep *Scope) modifyFlightPlan(ctx *scope.Context, trk *sim.Track, spec sim.F
 		}
 	}
 
-	ctx.Client.ModifyFlightPlan(trk.FlightPlan.ACID, spec, sim.NoCommandOverride,
+	ctx.Client.ModifyFlightPlan(trk.FlightPlan.ACID, spec, override,
 		func(err error) {
 			if err != nil {
 				ep.displayError(err, ctx)
 			}
 		})
-	// Send aircraft commands if an ERAM command is entered
+	// Send aircraft commands if an ERAM command is entered. When using an
+	// override on another sector's track, skip the radio call unless the pilot
+	// is on our frequency so the flight plan amendment does not surface a radio error.
 	if ep.DisableERAMtoRadio {
 		return
+	}
+	if override == sim.WithCommandOverride && !ctx.TCWIsPrivileged(ctx.UserTCW) {
+		if ac, ok := ctx.Client.State.OnFrequency[trk.ADSBCallsign]; !ok || !ctx.UserControlsPosition(ac.ControllerFrequency) {
+			return
+		}
 	}
 	// Only one of the altitudes will be set.
 	if alt := spec.AssignedAltitude.Value + spec.InterimAlt.Value + spec.LocalInterimAlt.Value; alt > 0 {
@@ -88,13 +97,13 @@ func (ep *Scope) modifyFlightPlan(ctx *scope.Context, trk *sim.Track, spec sim.F
 
 // requestDiscreteCodes gives each flight plan a new discrete beacon code
 // and lists the codes in the response area as they are assigned.
-func (ep *Scope) requestDiscreteCodes(ctx *scope.Context, fps []*sim.FlightPlan) CommandStatus {
+func (ep *Scope) requestDiscreteCodes(ctx *scope.Context, override sim.CommandOverride, fps []*sim.FlightPlan) CommandStatus {
 	var spec sim.FlightPlanSpecifier
 	spec.ReassignSquawk.Set(true)
 	var assigned []string
 	for _, fp := range fps {
 		acid, flid := fp.ACID, flightPlanFLID(fp)
-		ctx.Client.ModifyFlightPlan(acid, spec, sim.NoCommandOverride, func(err error) {
+		ctx.Client.ModifyFlightPlan(acid, spec, override, func(err error) {
 			if err != nil {
 				ep.displayError(err, ctx)
 			} else if fp := ctx.Client.State.GetFlightPlanForACID(acid); fp != nil {
@@ -109,7 +118,7 @@ func (ep *Scope) requestDiscreteCodes(ctx *scope.Context, fps []*sim.FlightPlan)
 }
 
 // modifyEquipmentSuffixes sets the equipment suffix of each flight plan.
-func (ep *Scope) modifyEquipmentSuffixes(ctx *scope.Context, suffix string, fps []*sim.FlightPlan) CommandStatus {
+func (ep *Scope) modifyEquipmentSuffixes(ctx *scope.Context, override sim.CommandOverride, suffix string, fps []*sim.FlightPlan) CommandStatus {
 	for _, fp := range fps {
 		// The flight plan takes the suffix only along with the aircraft type
 		// and count.
@@ -117,7 +126,7 @@ func (ep *Scope) modifyEquipmentSuffixes(ctx *scope.Context, suffix string, fps 
 		spec.AircraftType.Set(fp.AircraftType)
 		spec.AircraftCount.Set(fp.AircraftCount)
 		spec.EquipmentSuffix.Set(suffix)
-		ctx.Client.ModifyFlightPlan(fp.ACID, spec, sim.NoCommandOverride, func(err error) { ep.displayError(err, ctx) })
+		ctx.Client.ModifyFlightPlan(fp.ACID, spec, override, func(err error) { ep.displayError(err, ctx) })
 	}
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "QUALIFIER MOD", strings.Join(util.MapSlice(fps, flightPlanFLID), " ")},
@@ -129,8 +138,8 @@ func flightPlanFLID(fp *sim.FlightPlan) string {
 	return string(fp.ACID) + "/" + fp.CID
 }
 
-func (ep *Scope) acceptHandoff(ctx *scope.Context, acid sim.ACID) {
-	ctx.Client.AcceptHandoff(acid, sim.NoCommandOverride,
+func (ep *Scope) acceptHandoff(ctx *scope.Context, acid sim.ACID, override sim.CommandOverride) {
+	ctx.Client.AcceptHandoff(acid, override,
 		func(err error) { ep.displayError(err, ctx) })
 }
 
@@ -156,7 +165,7 @@ func (ep *Scope) tgtGenDefaultCallsign(ctx *scope.Context) av.ADSBCallsign {
 	return ep.targetGenLastCallsign
 }
 
-func (ep *Scope) flightPlanDirect(ctx *scope.Context, trk *sim.Track, fixes []string) error {
+func (ep *Scope) flightPlanDirect(ctx *scope.Context, trk *sim.Track, fixes []string, override sim.CommandOverride) error {
 	if trk.FlightPlan == nil {
 		return ErrIllegalACID
 	}
@@ -165,7 +174,7 @@ func (ep *Scope) flightPlanDirect(ctx *scope.Context, trk *sim.Track, fixes []st
 	if issueDirect {
 		ep.targetGenLastCallsign = trk.ADSBCallsign
 	}
-	ctx.Client.FlightPlanDirect(trk.FlightPlan.ACID, fixes, issueDirect,
+	ctx.Client.FlightPlanDirect(trk.FlightPlan.ACID, fixes, issueDirect, override,
 		func(err error) {
 			if err != nil {
 				ep.displayError(err, ctx)
@@ -177,7 +186,7 @@ func (ep *Scope) flightPlanDirect(ctx *scope.Context, trk *sim.Track, fixes []st
 	return nil
 }
 
-func (ep *Scope) handoffTrack(ctx *scope.Context, acid sim.ACID, controller string) error {
+func (ep *Scope) handoffTrack(ctx *scope.Context, acid sim.ACID, controller string, override sim.CommandOverride) error {
 	control, err := ep.lookupControllerForID(ctx, controller)
 	if err != nil {
 		ep.displayError(err, ctx)
@@ -187,7 +196,7 @@ func (ep *Scope) handoffTrack(ctx *scope.Context, acid sim.ACID, controller stri
 		return ErrIllegalPosition
 	}
 
-	ctx.Client.HandoffTrack(acid, control.PositionId(), sim.NoCommandOverride,
+	ctx.Client.HandoffTrack(acid, control.PositionId(), override,
 		func(err error) { ep.displayError(err, ctx) })
 
 	return nil

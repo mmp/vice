@@ -15,8 +15,8 @@ import (
 	"github.com/mmp/vice/util"
 )
 
-// CommandOverride specifies whether STARS command logic override ("OK") was
-// entered to bypass track ownership checks on a command.
+// CommandOverride specifies whether a command logic override (STARS "OK" or
+// ERAM "/OK", "/TT") was entered to bypass track ownership checks on a command.
 type CommandOverride int
 
 const (

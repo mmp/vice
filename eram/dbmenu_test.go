@@ -16,6 +16,8 @@ import (
 	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
+
+	"github.com/AllenDang/cimgui-go/imgui"
 )
 
 // The altitude menu's FP row shows the assigned altitude in the form it was
@@ -370,5 +372,199 @@ func TestPointOutPopupRow(t *testing.T) {
 	click(row, "2B")
 	if row = po.row(h.ep, h.ctx, inbound); len(row.Segments) != 1 || row.Segments[0].Text != "3C" {
 		t.Errorf("receiver: after removing 2B got %+v", segments(row))
+	}
+}
+
+// Amending an unowned track from an FDB menu prompts with the /OK (or /TT)
+// menu, places the cursor between the two buttons, and only invokes the action
+// (with WithCommandOverride) when the confirm button is clicked (8.6.1.4,
+// 11.3, 16.1.3, 16.3.2).
+func TestOKMenuOverride(t *testing.T) {
+	ep := makeRowTestScope()
+	ctx := makeTrackTestHarness().ctx
+	ctx.DrawExtent = math.Extent2D{P1: [2]float32{1600, 900}}
+	ctx.Platform = warpingPlatform{}
+	transforms := scope.GetTransformations(ctx.DrawExtent, 45, math.Point2LL{-73, 40}, 100, 0)
+
+	unowned := &sim.Track{
+		RadarTrack: av.RadarTrack{ADSBCallsign: "UAL1023"},
+		FlightPlan: &sim.FlightPlan{ACID: "UAL1023", CID: "102", TrackingController: "2B", OwningTCW: "TCW2"},
+	}
+	owned := &sim.Track{
+		RadarTrack: av.RadarTrack{ADSBCallsign: "DAL200"},
+		FlightPlan: &sim.FlightPlan{ACID: "DAL200", CID: "200", TrackingController: "1A", OwningTCW: "TCW1"},
+	}
+	ctx.Client.State.Tracks[unowned.ADSBCallsign] = unowned
+	ctx.Client.State.Tracks[owned.ADSBCallsign] = owned
+
+	// Owned track executes immediately without opening the /OK menu.
+	var gotOverride sim.CommandOverride
+	var called bool
+	closed := ep.runOrPromptOverride(ctx, owned, [2]float32{400, 400}, "DAL200 ALT 240", "/OK",
+		func(_ *sim.Track, ov sim.CommandOverride) (CommandStatus, error) {
+			called = true
+			gotOverride = ov
+			return CommandStatus{}, nil
+		})
+	if !closed || !called || gotOverride != sim.NoCommandOverride || ep.popup != nil {
+		t.Fatalf("owned track: closed=%v called=%v ov=%v popup=%T; want true/true/NoCommandOverride/nil",
+			closed, called, gotOverride, ep.popup)
+	}
+
+	// Unowned track opens the /OK menu and places the cursor between the buttons.
+	called = false
+	closed = ep.runOrPromptOverride(ctx, unowned, [2]float32{400, 400}, "UAL1023 ALT 240", "/OK",
+		func(_ *sim.Track, ov sim.CommandOverride) (CommandStatus, error) {
+			called = true
+			gotOverride = ov
+			return CommandStatus{feedbackArea: []string{"ACCEPT", "ASSIGNED ALT", "UAL1023/102"}}, nil
+		})
+	if closed || called {
+		t.Fatalf("unowned track: closed=%v called=%v, want false/false", closed, called)
+	}
+	okPopup, ok := ep.popup.(*okMenuPopup)
+	if !ok || okPopup.title != "UAL1023 ALT 240" || okPopup.confirmLabel != "/OK" {
+		t.Fatalf("popup = %#v, want okMenuPopup for UAL1023 ALT 240 /OK", ep.popup)
+	}
+
+	ctx.Mouse = &platform.MouseState{Pos: [2]float32{10, 10}}
+	var cb renderer.CommandBuffer
+	okPopup.draw(ep, ctx, transforms, &cb)
+	e := ep.popupExtent
+	// Cursor should be horizontally centered between /OK and EXIT on the button row.
+	if math.Abs(ctx.Mouse.Pos[0]-e.Center()[0]) > 2 {
+		t.Errorf("initial cursor x=%v, want near center %v", ctx.Mouse.Pos[0], e.Center()[0])
+	}
+
+	// Clicking EXIT closes the menu without invoking the action.
+	ctx.Mouse = &platform.MouseState{Pos: [2]float32{e.P1[0] - okMenuSidePad - 4, e.P0[1] + 8 + okMenuButtonH/2}}
+	ctx.Mouse.Clicked[platform.MouseButtonPrimary] = true
+	okPopup.draw(ep, ctx, transforms, &cb)
+	if called || ep.popup != nil {
+		t.Fatalf("after EXIT: called=%v popup=%v, want false/nil", called, ep.popup)
+	}
+
+	// Re-open with /TT and click /TT to invoke with WithCommandOverride.
+	ep.runOrPromptOverride(ctx, unowned, [2]float32{400, 400}, "UAL1023 ALT T240", "/TT",
+		func(_ *sim.Track, ov sim.CommandOverride) (CommandStatus, error) {
+			called = true
+			gotOverride = ov
+			return CommandStatus{feedbackArea: []string{"ACCEPT", "INTERIM ALT", "UAL1023/102"}}, nil
+		})
+	okPopup = ep.popup.(*okMenuPopup)
+	ctx.Mouse = &platform.MouseState{Pos: [2]float32{10, 10}}
+	okPopup.draw(ep, ctx, transforms, &cb)
+	e = ep.popupExtent
+	ctx.Mouse = &platform.MouseState{Pos: [2]float32{e.P0[0] + okMenuSidePad + 4, e.P0[1] + 8 + okMenuButtonH/2}}
+	ctx.Mouse.Clicked[platform.MouseButtonPrimary] = true
+	okPopup.draw(ep, ctx, transforms, &cb)
+	if !called || gotOverride != sim.WithCommandOverride || ep.popup != nil {
+		t.Errorf("after /TT click: called=%v ov=%v popup=%v; want true/WithCommandOverride/nil",
+			called, gotOverride, ep.popup)
+	}
+
+	// Escape closes okMenuPopup via keyboardPopup; other keys pass through.
+	ep.runOrPromptOverride(ctx, unowned, [2]float32{400, 400}, "UAL1023 ALT 240", "/OK",
+		func(_ *sim.Track, _ sim.CommandOverride) (CommandStatus, error) { return CommandStatus{}, nil })
+	okPopup = ep.popup.(*okMenuPopup)
+	ctx.Keyboard = &platform.KeyboardState{Pressed: map[imgui.Key]any{imgui.KeyA: nil}}
+	if okPopup.handleKeyboard(ep, ctx) || ep.popup == nil {
+		t.Errorf("non-Escape key closed or consumed input on okMenuPopup")
+	}
+	ctx.Keyboard = &platform.KeyboardState{Pressed: map[imgui.Key]any{imgui.KeyEscape: nil}}
+	if !okPopup.handleKeyboard(ep, ctx) || ep.popup != nil {
+		t.Errorf("Escape did not close okMenuPopup")
+	}
+}
+
+// Clicking an altitude value, interim T, heading value, PH, or speed value in
+// an FDB menu for an unowned track must leave the /OK (or /TT) popup open
+// after DrawERAMMenu finishes, even though opening it warps the cursor outside
+// the smaller source menu.
+func TestMenuClickOpensOKMenu(t *testing.T) {
+	transforms := scope.GetTransformations(math.Extent2D{P1: [2]float32{1600, 900}}, 45, math.Point2LL{-73, 40}, 100, 0)
+	host := math.Extent2D{P0: [2]float32{400, 400}, P1: [2]float32{460, 440}}
+
+	for _, tc := range []struct {
+		name      string
+		open      func(ep *Scope, ctx *scope.Context, trk *sim.Track)
+		clickAt   func(e math.Extent2D) [2]float32
+		wantLabel string
+	}{
+		{
+			name: "altitude value",
+			open: func(ep *Scope, ctx *scope.Context, trk *sim.Track) { ep.openAltitudeMenu(ctx, trk, host) },
+			// Rows: title (0), LOCAL TALT (1), PROCEDURE (2), grid starts at row 3;
+			// left side of grid row is the altitude value.
+			clickAt:   func(e math.Extent2D) [2]float32 { return [2]float32{e.P0[0] + 10, e.P1[1] - 3.5*dbMenuItemH} },
+			wantLabel: "/OK",
+		},
+		{
+			name: "interim T",
+			open: func(ep *Scope, ctx *scope.Context, trk *sim.Track) { ep.openAltitudeMenu(ctx, trk, host) },
+			// Right of altitude value (before scrollbar) is the T pick area.
+			clickAt: func(e math.Extent2D) [2]float32 {
+				return [2]float32{e.P1[0] - scrollBarTotalW - 10, e.P1[1] - 3.5*dbMenuItemH}
+			},
+			wantLabel: "/TT",
+		},
+		{
+			name: "heading value",
+			open: func(ep *Scope, ctx *scope.Context, trk *sim.Track) { ep.openHeadingMenu(ctx, trk, host) },
+			// Rows: title (0), LT/PH/RT (1), grid starts at row 2.
+			clickAt:   func(e math.Extent2D) [2]float32 { return [2]float32{e.P0[0] + 10, e.P1[1] - 2.5*dbMenuItemH} },
+			wantLabel: "/OK",
+		},
+		{
+			name: "heading PH",
+			open: func(ep *Scope, ctx *scope.Context, trk *sim.Track) { ep.openHeadingMenu(ctx, trk, host) },
+			// Middle cell of row 1 (LT | PH | RT).
+			clickAt:   func(e math.Extent2D) [2]float32 { return [2]float32{e.Center()[0], e.P1[1] - 1.5*dbMenuItemH} },
+			wantLabel: "/OK",
+		},
+		{
+			name: "speed value",
+			open: func(ep *Scope, ctx *scope.Context, trk *sim.Track) { ep.openSpeedMenu(ctx, trk, host) },
+			// Rows: title (0), KT/+/- (1), grid starts at row 2.
+			clickAt:   func(e math.Extent2D) [2]float32 { return [2]float32{e.P0[0] + 10, e.P1[1] - 2.5*dbMenuItemH} },
+			wantLabel: "/OK",
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ep := makeRowTestScope()
+			ctx := makeTrackTestHarness().ctx
+			ctx.DrawExtent = math.Extent2D{P1: [2]float32{1600, 900}}
+			ctx.Platform = warpingPlatform{}
+
+			trk := &sim.Track{
+				RadarTrack: av.RadarTrack{ADSBCallsign: "UAL1023", Groundspeed: 300},
+				FlightPlan: &sim.FlightPlan{
+					ACID: "UAL1023", CID: "102",
+					AssignedAltitude:   24000,
+					TrackingController: "2B", OwningTCW: "TCW2",
+				},
+			}
+			ctx.Client.State.Tracks[trk.ADSBCallsign] = trk
+			ep.TrackState = map[av.ADSBCallsign]*TrackState{trk.ADSBCallsign: {Track: trk.RadarTrack}}
+
+			// First draw establishes ep.popupExtent.
+			ctx.Mouse = &platform.MouseState{Pos: host.Center()}
+			tc.open(ep, ctx, trk)
+			var cb renderer.CommandBuffer
+			ep.popup.draw(ep, ctx, transforms, &cb)
+
+			// Click the target pick area in the menu.
+			ctx.Mouse = &platform.MouseState{Pos: tc.clickAt(ep.popupExtent)}
+			ctx.Mouse.Clicked[platform.MouseButtonPrimary] = true
+			ep.popup.draw(ep, ctx, transforms, &cb)
+
+			okPopup, ok := ep.popup.(*okMenuPopup)
+			if !ok {
+				t.Fatalf("after click: popup = %T, want *okMenuPopup", ep.popup)
+			}
+			if okPopup.confirmLabel != tc.wantLabel {
+				t.Errorf("confirmLabel = %q, want %q", okPopup.confirmLabel, tc.wantLabel)
+			}
+		})
 	}
 }

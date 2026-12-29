@@ -503,6 +503,15 @@ func TestAcceptedHandoffIndicator(t *testing.T) {
 		t.Errorf("transferring sector: accepted handoff indicator still shown after 30 seconds")
 	}
 
+	// An accept with /OK displays K-dd instead of O-dd (Table 5-4).
+	h.frame(0, sim.Event{Type: sim.AcceptedHandoffEvent, ACID: "LIFEGUARD1",
+		FromController: "1A", ToController: "2B", HandoffOverride: true})
+	h.ep.dbAlternate = true
+	fdb = h.ep.getDatablock(h.ctx, *trk, FullDatablock).(*fullDatablock)
+	if got := dbText(fdb.fieldE[:]); got != "K-2B" {
+		t.Errorf("transferring sector with /OK accept: got Field E %q, want K-2B", got)
+	}
+
 	h = makeTrackTestHarness()
 	trk.FlightPlan.TrackingController, trk.FlightPlan.OwningTCW = "1A", "TCW1"
 	h.addTrack(trk)

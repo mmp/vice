@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/platform"
 	"github.com/mmp/vice/renderer"
 	"github.com/mmp/vice/scope"
 	"github.com/mmp/vice/sim"
@@ -61,6 +62,156 @@ func dbMenuWidth(font, titleFont *renderer.Font, title string, labels ...string)
 
 // dbMenuItemH is the row height used by the datablock menus.
 const dbMenuItemH = float32(18)
+
+// okMenuPopup is the ERAM /OK (or /TT) eligibility override prompt displayed
+// when a controller amends a flight they do not control from an FDB menu
+// (8.6.1.4, 11.3, 16.1.3, 16.3.2).
+type okMenuPopup struct {
+	dbMenuBase
+	title        string
+	confirmLabel string
+	action       func(*sim.Track, sim.CommandOverride) (CommandStatus, error)
+}
+
+func (p *okMenuPopup) handleKeyboard(ep *Scope, ctx *scope.Context) bool {
+	if _, ok := ctx.Keyboard.Pressed[imgui.KeyEscape]; ok {
+		ep.popup = nil
+		return true
+	}
+	return false
+}
+
+const (
+	okMenuSidePad   = float32(10)
+	okMenuButtonGap = float32(28)
+	okMenuButtonH   = dbMenuItemH + 4
+	okMenuBodyH     = 2*dbMenuItemH + okMenuButtonH + 24
+)
+
+func okMenuLayout(font, titleFont *renderer.Font, title, confirmLabel string) (width, btnW float32) {
+	btnW = max(font.LayoutBounds(confirmLabel, 0).Width(), font.LayoutBounds("EXIT", 0).Width()) + 16
+	buttonsW := 2*okMenuSidePad + 2*btnW + okMenuButtonGap
+	textW := font.LayoutBounds("NOT YOUR CONTROL", 0).Width() + 16
+	xW := titleFont.LayoutBounds("X", 0).Width()
+	titleW := titleFont.LayoutBounds(title, 0).Width() + 2*xW + 16
+	return max(buttonsW, textW, titleW), btnW
+}
+
+// runOrPromptOverride runs fn immediately if the user can modify trk's flight
+// plan without an override, returning true so the caller closes its menu.
+// Otherwise it replaces the menu with an /OK (or /TT) prompt and returns false.
+func (ep *Scope) runOrPromptOverride(ctx *scope.Context, trk *sim.Track, origin [2]float32,
+	title, confirmLabel string, fn func(*sim.Track, sim.CommandOverride) (CommandStatus, error)) bool {
+	if ctx.UserCanModifyFlightPlan(trk.FlightPlan) {
+		status, err := fn(trk, sim.NoCommandOverride)
+		ep.applyCommandStatus(ctx, status, err)
+		return true
+	}
+	ep.openOKMenu(ctx, trk, origin, title, confirmLabel, fn)
+	return false
+}
+
+func (ep *Scope) openOKMenu(ctx *scope.Context, trk *sim.Track, origin [2]float32,
+	title, confirmLabel string, fn func(*sim.Track, sim.CommandOverride) (CommandStatus, error)) {
+	ps := ep.currentPrefs()
+	font := ep.ERAMFont(ps.FDBSize)
+	titleFont := ep.ERAMFont(2)
+	width, _ := okMenuLayout(font, titleFont, title, confirmLabel)
+	height := dbMenuItemH + okMenuBodyH
+	pl := ep.OpenPopupAt(ctx, origin, width, height, titleFont, math.Extent2D{})
+	ep.popup = &okMenuPopup{
+		dbMenuBase: dbMenuBase{
+			acid:   trk.FlightPlan.ACID,
+			origin: pl.Origin,
+		},
+		title:        title,
+		confirmLabel: confirmLabel,
+		action:       fn,
+	}
+}
+
+func (p *okMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope.Transformations, cb *renderer.CommandBuffer) {
+	trk := p.resolveTrack(ep, ctx)
+	if trk == nil {
+		return
+	}
+	ps := ep.currentPrefs()
+	font := ep.ERAMFont(ps.FDBSize)
+	titleFont := ep.ERAMFont(2)
+	width, btnW := okMenuLayout(font, titleFont, p.title, p.confirmLabel)
+
+	bButton := ps.Brightness.Button
+	bBorder := ps.Brightness.Border
+	bText := ps.Brightness.Text
+	textStyle := renderer.TextStyle{Font: font, Color: bText.ScaleRGB(colors.popup.text)}
+	dimOutline := bBorder.ScaleRGB(colors.menu.rowDimOutline)
+	hotOutline := bBorder.ScaleRGB(colors.menu.rowHoverOutline)
+
+	first := p.firstDraw()
+	rows := []MenuItem{{Custom: &MenuCustomRow{
+		Draw: func(cursor [2]float32, w float32, b *ViewBuilders, mouse *platform.MouseState) float32 {
+			body := math.Extent2D{
+				P0: [2]float32{cursor[0], cursor[1] - okMenuBodyH},
+				P1: [2]float32{cursor[0] + w, cursor[1]},
+			}
+			addQuad(b.Trid, body, bButton.ScaleRGB(colors.popup.backgroundBlack))
+
+			th := font.LayoutBounds("INELIGIBLE:", 0).Height()
+			line1Y := cursor[1] - 4 - dbMenuItemH/2 + th/2
+			line2Y := line1Y - dbMenuItemH
+			b.Td.AddText("INELIGIBLE:", [2]float32{cursor[0] + 6, line1Y}, textStyle)
+			b.Td.AddText("NOT YOUR CONTROL", [2]float32{cursor[0] + 6, line2Y}, textStyle)
+
+			btnY0 := body.P0[1] + 8
+			btnY1 := btnY0 + okMenuButtonH
+			confirmRect := math.Extent2D{
+				P0: [2]float32{cursor[0] + okMenuSidePad, btnY0},
+				P1: [2]float32{cursor[0] + okMenuSidePad + btnW, btnY1},
+			}
+			exitRect := math.Extent2D{
+				P0: [2]float32{cursor[0] + w - okMenuSidePad - btnW, btnY0},
+				P1: [2]float32{cursor[0] + w - okMenuSidePad, btnY1},
+			}
+
+			// The ERAM manual places the cursor between the two pick areas
+			// when the /OK menu opens (8.6.1.4, 11.3, 16.1.3).
+			if first {
+				ctx.SetMousePosition([2]float32{
+					(confirmRect.P1[0] + exitRect.P0[0]) / 2,
+					(btnY0 + btnY1) / 2,
+				})
+			}
+
+			drawBtn := func(r math.Extent2D, label string) bool {
+				addQuad(b.Trid, r, bButton.ScaleRGB(colors.popup.backgroundGrey))
+				b.Td.AddTextCentered(label, r.Center(), textStyle)
+				hovered := mouse != nil && r.Inside(mouse.Pos)
+				b.Ld.AddLineLoop(util.Select(hovered, hotOutline, dimOutline), r.Corners())
+				return hovered
+			}
+			confirmHover := drawBtn(confirmRect, p.confirmLabel)
+			exitHover := drawBtn(exitRect, "EXIT")
+
+			if ep.mousePrimaryClicked(mouse) || ep.mouseTertiaryClicked(mouse) {
+				if confirmHover {
+					status, err := p.action(trk, sim.WithCommandOverride)
+					ep.applyCommandStatus(ctx, status, err)
+					ep.popup = nil
+				} else if exitHover {
+					ep.popup = nil
+				}
+			}
+
+			return okMenuBodyH
+		},
+	}}}
+
+	ep.DrawERAMMenu(ctx, transforms, cb, p.origin, MenuConfig{
+		Title: p.title, TitleLeftJustified: true,
+		Width: width, Font: font, TitleFont: titleFont, ItemHeight: dbMenuItemH,
+		Rows: rows,
+	})
+}
 
 ///////////////////////////////////////////////////////////////////////////
 // Altitude Menu
@@ -177,14 +328,19 @@ func (p *altitudeMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope
 		rows = append(rows, MenuItem{
 			Label: fpLabel, BgColor: grey, Color: textC, Centered: true, PlaceCursor: first,
 			OnClick: func(_ MenuClickType) bool {
-				var spec sim.FlightPlanSpecifier
-				spec.InterimAlt.Set(0)
-				spec.InterimType.Set(sim.InterimNormal)
-				spec.LocalInterimAlt.Set(0)
-				status, err := modifyInterimAltitude(ep, ctx, trk, spec)
-				ep.applyCommandStatus(ctx, status, err)
-				ep.popup = nil
-				return true
+				confirmLabel := util.Select(fp.InterimAlt > 0, "/TT", "/OK")
+				if ep.runOrPromptOverride(ctx, trk, p.origin, fmt.Sprintf("%s DEL TALT", fp.ACID), confirmLabel,
+					func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+						var spec sim.FlightPlanSpecifier
+						spec.InterimAlt.Set(0)
+						spec.InterimType.Set(sim.InterimNormal)
+						spec.LocalInterimAlt.Set(0)
+						return modifyInterimAltitude(ep, ctx, trk, spec, override)
+					}) {
+					ep.popup = nil
+					return true
+				}
+				return false
 			},
 		})
 	}
@@ -194,10 +350,14 @@ func (p *altitudeMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope
 		rows = append(rows, MenuItem{
 			Label: label, BgColor: grey, Color: textC, Centered: true,
 			OnClick: func(_ MenuClickType) bool {
-				status, err := handleClearLocalInterimAltitude(ep, ctx, trk)
-				ep.applyCommandStatus(ctx, status, err)
-				ep.popup = nil
-				return true
+				if ep.runOrPromptOverride(ctx, trk, p.origin, fmt.Sprintf("%s DEL LTALT", fp.ACID), "/OK",
+					func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+						return handleClearLocalInterimAltitude(ep, ctx, override, trk)
+					}) {
+					ep.popup = nil
+					return true
+				}
+				return false
 			},
 		})
 	}
@@ -225,17 +385,24 @@ func (p *altitudeMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope
 	for _, alt := range altitudeMenuAlts {
 		isCurrent := alt == current
 		assignAlt := func(_ MenuClickType) bool {
-			var status CommandStatus
-			var err error
-			if p.local {
-				status, err = handleInterimAltitude(ep, ctx, InterimAltitude{Altitude: alt * 100, Type: sim.InterimLocal}, trk)
-			} else if p.procedure {
-				status, err = handleInterimAltitude(ep, ctx, InterimAltitude{Altitude: alt * 100, Type: sim.InterimProcedure}, trk)
+			local, proc := p.local, p.procedure
+			var title, confirmLabel string
+			if local {
+				title, confirmLabel = fmt.Sprintf("%s ALT L%03d", fp.ACID, alt), "/OK"
+			} else if proc {
+				title, confirmLabel = fmt.Sprintf("%s ALT P%03d", fp.ACID, alt), "/TT"
 			} else {
-				status, err = handleAssignedAltitude(ep, ctx, alt*100, trk)
+				title, confirmLabel = fmt.Sprintf("%s ALT %03d", fp.ACID, alt), "/OK"
 			}
-			ep.applyCommandStatus(ctx, status, err)
-			return true
+			return ep.runOrPromptOverride(ctx, trk, p.origin, title, confirmLabel,
+				func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+					if local {
+						return handleInterimAltitude(ep, ctx, override, InterimAltitude{Altitude: alt * 100, Type: sim.InterimLocal}, trk)
+					} else if proc {
+						return handleInterimAltitude(ep, ctx, override, InterimAltitude{Altitude: alt * 100, Type: sim.InterimProcedure}, trk)
+					}
+					return handleAssignedAltitude(ep, ctx, override, alt*100, trk)
+				})
 		}
 
 		altCell := MenuGridCell{
@@ -257,9 +424,10 @@ func (p *altitudeMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope
 				// left, so hovering the T outlines both as one pick.
 				Label: letter, Color: textC, Weight: 2, HoverSpansRow: true,
 				OnClick: func(_ MenuClickType) bool {
-					status, err := handleInterimAltitude(ep, ctx, InterimAltitude{Altitude: alt * 100}, trk)
-					ep.applyCommandStatus(ctx, status, err)
-					return true
+					return ep.runOrPromptOverride(ctx, trk, p.origin, fmt.Sprintf("%s ALT T%03d", fp.ACID, alt), "/TT",
+						func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+							return handleInterimAltitude(ep, ctx, override, InterimAltitude{Altitude: alt * 100}, trk)
+						})
 				},
 			}
 			if isCurrent {
@@ -423,9 +591,10 @@ func (p *headingMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope.
 
 	assignHeading := func(hdg string) func(MenuClickType) bool {
 		return func(_ MenuClickType) bool {
-			status, err := handleQSHeading(ep, ctx, hdg, trk)
-			ep.applyCommandStatus(ctx, status, err)
-			return true
+			return ep.runOrPromptOverride(ctx, trk, p.origin, fmt.Sprintf("%s HDG %s", fp.ACID, hdg), "/OK",
+				func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+					return handleQSHeading(ep, ctx, override, hdg, trk)
+				})
 		}
 	}
 
@@ -456,10 +625,21 @@ func (p *headingMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope.
 	rows = append(rows, MenuItem{
 		Label: "DELETE", Centered: true, BgColor: grey, Color: textC,
 		OnClick: func(_ MenuClickType) bool {
-			status, err := handleQSDeleteHeading(ep, ctx, trk)
-			ep.applyCommandStatus(ctx, status, err)
-			ep.popup = nil
-			return true
+			title := fmt.Sprintf("%s DEL HDG", fp.ACID)
+			if sp := fp.Scratchpad; sp != "" && !isQSFreeText(sp) {
+				if len(sp) != 4 {
+					sp = "H" + sp
+				}
+				title += " " + sp
+			}
+			if ep.runOrPromptOverride(ctx, trk, p.origin, title, "/OK",
+				func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+					return handleQSDeleteHeading(ep, ctx, override, trk)
+				}) {
+				ep.popup = nil
+				return true
+			}
+			return false
 		},
 	})
 
@@ -625,9 +805,10 @@ func (p *speedMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope.Tr
 			Label: label, Color: textC,
 			PlaceCursor: first && isCurrent,
 			OnClick: func(_ MenuClickType) bool {
-				status, err := handleQSSpeed(ep, ctx, store, trk)
-				ep.applyCommandStatus(ctx, status, err)
-				return true
+				return ep.runOrPromptOverride(ctx, trk, p.origin, fmt.Sprintf("%s SPD %s", fp.ACID, store), "/OK",
+					func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+						return handleQSSpeed(ep, ctx, override, store, trk)
+					})
 			},
 		}
 		if isCurrent {
@@ -643,10 +824,15 @@ func (p *speedMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope.Tr
 			Label:    "DEL " + fp.SecondaryScratchpad,
 			Centered: true, BgColor: grey, Color: textC,
 			OnClick: func(_ MenuClickType) bool {
-				status, err := handleQSDeleteSpeed(ep, ctx, trk)
-				ep.applyCommandStatus(ctx, status, err)
-				ep.popup = nil
-				return true
+				title := fmt.Sprintf("%s DEL SPD %s", fp.ACID, fp.SecondaryScratchpad)
+				if ep.runOrPromptOverride(ctx, trk, p.origin, title, "/OK",
+					func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+						return handleQSDeleteSpeed(ep, ctx, override, trk)
+					}) {
+					ep.popup = nil
+					return true
+				}
+				return false
 			},
 		})
 	}
@@ -713,11 +899,17 @@ func (p *freeTextMenuPopup) handleKeyboard(ep *Scope, ctx *scope.Context) bool {
 		case imgui.KeyEnter:
 			if p.buf != "" {
 				if trk := p.resolveTrack(ep, ctx); trk != nil {
-					status, err := handleQSFreeText(ep, ctx, p.buf, trk)
-					ep.applyCommandStatus(ctx, status, err)
+					text := p.buf
+					if ep.runOrPromptOverride(ctx, trk, p.origin, fmt.Sprintf("%s %s", trk.FlightPlan.ACID, text), "/OK",
+						func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+							return handleQSFreeText(ep, ctx, override, text, trk)
+						}) {
+						ep.popup = nil
+					}
 				}
+			} else {
+				ep.popup = nil
 			}
-			ep.popup = nil
 		case imgui.KeyEscape:
 			ep.popup = nil
 		}
@@ -741,10 +933,14 @@ func (p *freeTextMenuPopup) draw(ep *Scope, ctx *scope.Context, transforms scope
 			Label: "DELETE", Centered: true, BgColor: colors.popup.backgroundGrey, Color: colors.popup.text,
 			PlaceCursor: p.firstDraw(),
 			OnClick: func(_ MenuClickType) bool {
-				status, err := handleQSDeleteAll(ep, ctx, trk)
-				ep.applyCommandStatus(ctx, status, err)
-				ep.popup = nil
-				return true
+				if ep.runOrPromptOverride(ctx, trk, p.origin, fmt.Sprintf("%s DEL TEXT", trk.FlightPlan.ACID), "/OK",
+					func(trk *sim.Track, override sim.CommandOverride) (CommandStatus, error) {
+						return handleQSDeleteAll(ep, ctx, override, trk)
+					}) {
+					ep.popup = nil
+					return true
+				}
+				return false
 			},
 		},
 	}

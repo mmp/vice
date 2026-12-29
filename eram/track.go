@@ -48,7 +48,8 @@ type TrackState struct {
 
 	DisplayVCI bool
 
-	OSectorEndTime sim.Time
+	OSectorEndTime  sim.Time
+	OSectorOverride bool // true if handoff was accepted with /OK (K-dd vs O-dd)
 
 	hoverVCI bool // if the user is hovering over the VCI field
 
@@ -138,7 +139,7 @@ func (ep *Scope) processEvents(ctx *scope.Context) {
 		switch event.Type {
 		case sim.AcceptedHandoffEvent:
 			// The transferring sector keeps its FDB, where Field E shows the
-			// accepting sector for a while (Table 5-4, O-dd).
+			// accepting sector for a while (Table 5-4, O-dd / K-dd).
 			outbound := ctx.UserControlsPosition(event.FromController) && !ctx.UserControlsPosition(event.ToController)
 			if !outbound {
 				continue
@@ -146,6 +147,7 @@ func (ep *Scope) processEvents(ctx *scope.Context) {
 			if state, ok := ep.trackStateForACID(ctx, event.ACID); ok {
 				state.EFDB = true
 				state.OSectorEndTime = ctx.InterpolatedSimTime.Add(30 * time.Second)
+				state.OSectorOverride = event.HandoffOverride
 			}
 
 		case sim.OfferedHandoffEvent:

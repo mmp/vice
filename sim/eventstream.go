@@ -275,6 +275,7 @@ type Event struct {
 	FromController        ControlPosition
 	ToController          ControlPosition   // For radio transmissions, the controlling controller.
 	Redirectors           []ControlPosition // For AcceptedRedirectedHandoffEvent, the redirecting positions.
+	HandoffOverride       bool              // For AcceptedHandoffEvent, ERAM /OK accept override (K-dd).
 	WrittenText           string
 	RadioTransmissionType speech.RadioTransmissionType // For radio transmissions only
 	WaypointInfo          []math.Point2LL

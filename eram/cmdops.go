@@ -27,17 +27,20 @@ func registerOpsCommands() {
 	// QQ [ALT] [TRACK]: Set interim, procedure (P), or local interim (L) altitude
 	// QQ L [TRACK]: Clear local interim altitude
 	// QQ [TRACK]: Clear interim or procedure altitude
-	registerCommand("QQ [ERAM_ALT_I] [TRACK]", handleInterimAltitude)
-	registerCommand("QQ L [TRACK]", handleClearLocalInterimAltitude)
-	registerCommand("QQ [TRACK]", handleClearInterimAltitude)
+	// /TT is the interim/procedure eligibility override (Table B-1, 8.6.1.4);
+	// local interim (L) accepts either /OK (Table B-1) or /TT (8.3.1).
+	registerCommand("QQ [ERAM_ALT_I] [TRACK]|QQ [TT] [ERAM_ALT_I] [TRACK]|QQ [ERAM_ALT_I] [TT] [TRACK]", handleInterimAltitude)
+	registerCommand("QQ [OK] [ERAM_ALT_I] [TRACK]|QQ [ERAM_ALT_I] [OK] [TRACK]", handleLocalInterimAltitudeOverride)
+	registerCommand("QQ L [TRACK]|QQ [OK|TT] L [TRACK]|QQ L [OK|TT] [TRACK]", handleClearLocalInterimAltitude)
+	registerCommand("QQ [TRACK]|QQ [TT] [TRACK]", handleClearInterimAltitude)
 
 	// QZ - Assigned altitude
 	// QZ [ALT] [TRACK]: Set assigned altitude
 	// QZ [FLOOR]B[CEILING] [TRACK]: Set block altitude, (d)ddB(d)dd
-	registerCommand("QZ [ERAM_ALT_A] [TRACK]", handleAssignedAltitude)
-	registerCommand("QZ [ALT_BLOCK] [TRACK]", handleAssignedAltitudeBlock)
+	registerCommand("QZ [ERAM_ALT_A] [TRACK]|QZ [OK] [ERAM_ALT_A] [TRACK]|QZ [ERAM_ALT_A] [OK] [TRACK]", handleAssignedAltitude)
+	registerCommand("QZ [ALT_BLOCK] [TRACK]|QZ [OK] [ALT_BLOCK] [TRACK]|QZ [ALT_BLOCK] [OK] [TRACK]", handleAssignedAltitudeBlock)
 	// QZ VFR, VFR/[ALT], OTP, or OTP/[ALT] [TRACK]: Set VFR or VFR-on-top altitude
-	registerCommand("QZ [ALT_VFR] [TRACK]", handleAssignedVFRAltitude)
+	registerCommand("QZ [ALT_VFR] [TRACK]|QZ [OK] [ALT_VFR] [TRACK]|QZ [ALT_VFR] [OK] [TRACK]", handleAssignedVFRAltitude)
 
 	// QX - Drop track
 	// QX [TRACK]
@@ -121,10 +124,17 @@ func registerOpsCommands() {
 	registerCommand("QL", handleDisableAllQuicklook)
 
 	// QB - beacon code view codes, discrete code request, and qualifier
-	// modification (Table B-1)
+	// modification (Table B-1). /OK is only permitted with a single FLID (2.15.2).
 	registerCommand("QB [BCN_LIST]", handleBeaconCodeViewList)
 	registerCommand("QB [FP_LIST]", (*Scope).requestDiscreteCodes)
+	registerCommand("QB [OK] [FP]", func(ep *Scope, ctx *scope.Context, override sim.CommandOverride, fp *sim.FlightPlan) CommandStatus {
+		return ep.requestDiscreteCodes(ctx, override, []*sim.FlightPlan{fp})
+	})
 	registerCommand("QB [EQ_SUFFIX] [FP_LIST]", (*Scope).modifyEquipmentSuffixes)
+	registerCommand("QB [OK] [EQ_SUFFIX] [FP]|QB [EQ_SUFFIX] [OK] [FP]",
+		func(ep *Scope, ctx *scope.Context, override sim.CommandOverride, suffix string, fp *sim.FlightPlan) CommandStatus {
+			return ep.modifyEquipmentSuffixes(ctx, override, suffix, []*sim.FlightPlan{fp})
+		})
 
 	// QD - Altitude limits filters
 	// QD [LOW]B[HIGH]: set both the target and the LDB filter
@@ -135,21 +145,21 @@ func registerOpsCommands() {
 	registerCommand("QF [TRACK]", handleFlightPlanReadout)
 
 	// QS - HSF (Heading / Speed-Mach / Free-text) scratchpad handling
-	//   QS `<text> [TRACK]      - set free text (backtick is clear-weather symbol)
-	//   QS <heading> [TRACK]    - set heading (1-4 chars; not validated)
-	//   QS /<speedSpec> [TRACK] - set speed or mach (see HSF_SPEED parser)
-	//   QS <heading>/<speedSpec> [TRACK] - set heading and speed or mach
-	//   QS */ [TRACK]           - delete heading
-	//   QS /* [TRACK]           - delete speed/mach
-	//   QS * [TRACK]            - delete all HSF data
-	//   QS [TRACK]              - toggle display of HSF data
-	registerCommand("QS [HSF_TEXT] [TRACK]", handleQSFreeText)
-	registerCommand("QS [HSF_SPEED] [TRACK]", handleQSSpeed)
-	registerCommand("QS [HSF_HDG] [TRACK]", handleQSHeading)
-	registerCommand("QS [HSF_HDG][HSF_SPEED] [TRACK]", handleQSHeadingSpeed)
-	registerCommand("QS */ [TRACK]", handleQSDeleteHeading)
-	registerCommand("QS /* [TRACK]", handleQSDeleteSpeed)
-	registerCommand("QS * [TRACK]", handleQSDeleteAll)
+	//   QS (/OK) `<text> [TRACK]      - set free text (backtick is clear-weather symbol)
+	//   QS (/OK) <heading> [TRACK]    - set heading (1-4 chars; not validated)
+	//   QS (/OK) /<speedSpec> [TRACK] - set speed or mach (see HSF_SPEED parser)
+	//   QS (/OK) <heading>/<speedSpec> [TRACK] - set heading and speed or mach
+	//   QS (/OK) */ [TRACK]           - delete heading
+	//   QS (/OK) /* [TRACK]           - delete speed/mach
+	//   QS (/OK) * [TRACK]            - delete all HSF data
+	//   QS [TRACK]                    - toggle display of HSF data
+	registerCommand("QS [HSF_TEXT] [TRACK]|QS [OK] [HSF_TEXT] [TRACK]|QS [HSF_TEXT] [OK] [TRACK]", handleQSFreeText)
+	registerCommand("QS [HSF_SPEED] [TRACK]|QS [OK] [HSF_SPEED] [TRACK]|QS [HSF_SPEED] [OK] [TRACK]", handleQSSpeed)
+	registerCommand("QS [HSF_HDG] [TRACK]|QS [OK] [HSF_HDG] [TRACK]|QS [HSF_HDG] [OK] [TRACK]", handleQSHeading)
+	registerCommand("QS [HSF_HDG][HSF_SPEED] [TRACK]|QS [OK] [HSF_HDG][HSF_SPEED] [TRACK]|QS [HSF_HDG][HSF_SPEED] [OK] [TRACK]", handleQSHeadingSpeed)
+	registerCommand("QS */ [TRACK]|QS [OK] */ [TRACK]|QS */ [OK] [TRACK]", handleQSDeleteHeading)
+	registerCommand("QS /* [TRACK]|QS [OK] /* [TRACK]|QS /* [OK] [TRACK]", handleQSDeleteSpeed)
+	registerCommand("QS * [TRACK]|QS [OK] * [TRACK]|QS * [OK] [TRACK]", handleQSDeleteAll)
 	registerCommand("QS [TRACK]", handleQSToggleHSF)
 
 	// MR - Map request (keyboard only)
@@ -245,11 +255,13 @@ func registerOpsCommands() {
 
 	// Default commands, which are QN commands entered without the QN (2.15.1).
 	// Handoffs and data block offsets may also be entered with QN or QZ.
-	// [TRACK]: Accept handoff / recall handoff / toggle FDB
-	// [SECTOR_ID] [TRACK]: Initiate handoff
+	// (/OK) [TRACK]: Accept handoff / recall handoff / toggle FDB
+	// [SECTOR_ID] (/OK) [TRACK]: Initiate handoff
 	// [1-9] [TRACK]: Leader line direction
-	registerCommand("[TRACK]|QN [TRACK]", handleDefaultTrack)
-	registerCommand("[SECTOR_ID] [TRACK]|QN [SECTOR_ID] [TRACK]|QZ [SECTOR_ID] [TRACK]",
+	registerCommand("[TRACK]|QN [TRACK]|[OK] [TRACK]|QN [OK] [TRACK]", handleDefaultTrack)
+	registerCommand("[SECTOR_ID] [TRACK]|[OK] [SECTOR_ID] [TRACK]|[SECTOR_ID] [OK] [TRACK]|"+
+		"QN [SECTOR_ID] [TRACK]|QN [OK] [SECTOR_ID] [TRACK]|QN [SECTOR_ID] [OK] [TRACK]|"+
+		"QZ [SECTOR_ID] [TRACK]|QZ [OK] [SECTOR_ID] [TRACK]|QZ [SECTOR_ID] [OK] [TRACK]",
 		handleInitiateHandoff)
 	registerCommand("[#] [TRACK]|QN [#] [TRACK]|QZ [#] [TRACK]", handleLeaderLinePosition)
 
@@ -273,7 +285,7 @@ func registerOpsCommands() {
 // handleInterimAltitude enters an interim, procedure, or local interim
 // altitude. An interim and a procedure altitude replace each other, and
 // neither replaces a local interim altitude (8.4).
-func handleInterimAltitude(ep *Scope, ctx *scope.Context, alt InterimAltitude, trk *sim.Track) (CommandStatus, error) {
+func handleInterimAltitude(ep *Scope, ctx *scope.Context, override sim.CommandOverride, alt InterimAltitude, trk *sim.Track) (CommandStatus, error) {
 	var spec sim.FlightPlanSpecifier
 	if alt.Type == sim.InterimLocal {
 		spec.LocalInterimAlt.Set(alt.Altitude)
@@ -281,33 +293,42 @@ func handleInterimAltitude(ep *Scope, ctx *scope.Context, alt InterimAltitude, t
 		spec.InterimAlt.Set(alt.Altitude)
 		spec.InterimType.Set(alt.Type)
 	}
-	return modifyInterimAltitude(ep, ctx, trk, spec)
+	return modifyInterimAltitude(ep, ctx, trk, spec, override)
+}
+
+// handleLocalInterimAltitudeOverride accepts /OK only for local interim
+// altitudes (Table B-1); regular interim and procedure altitudes use /TT.
+func handleLocalInterimAltitudeOverride(ep *Scope, ctx *scope.Context, override sim.CommandOverride, alt InterimAltitude, trk *sim.Track) (CommandStatus, error) {
+	if alt.Type != sim.InterimLocal {
+		return CommandStatus{}, ErrCommandFormat
+	}
+	return handleInterimAltitude(ep, ctx, override, alt, trk)
 }
 
 // handleClearInterimAltitude removes the interim or procedure altitude,
 // leaving any local interim altitude.
-func handleClearInterimAltitude(ep *Scope, ctx *scope.Context, trk *sim.Track) (CommandStatus, error) {
+func handleClearInterimAltitude(ep *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) (CommandStatus, error) {
 	var spec sim.FlightPlanSpecifier
 	spec.InterimAlt.Set(0)
 	spec.InterimType.Set(sim.InterimNormal)
-	return modifyInterimAltitude(ep, ctx, trk, spec)
+	return modifyInterimAltitude(ep, ctx, trk, spec, override)
 }
 
 // handleClearLocalInterimAltitude removes the local interim altitude, so
 // that the data block again shows any interim or procedure altitude (8.4).
-func handleClearLocalInterimAltitude(ep *Scope, ctx *scope.Context, trk *sim.Track) (CommandStatus, error) {
+func handleClearLocalInterimAltitude(ep *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) (CommandStatus, error) {
 	var spec sim.FlightPlanSpecifier
 	spec.LocalInterimAlt.Set(0)
-	return modifyInterimAltitude(ep, ctx, trk, spec)
+	return modifyInterimAltitude(ep, ctx, trk, spec, override)
 }
 
 // modifyInterimAltitude makes a QQ entry's change to the flight plan.
-func modifyInterimAltitude(ep *Scope, ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier) (CommandStatus, error) {
+func modifyInterimAltitude(ep *Scope, ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier, override sim.CommandOverride) (CommandStatus, error) {
 	if trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
 
-	ep.modifyFlightPlan(ctx, trk, spec)
+	ep.modifyFlightPlan(ctx, trk, spec, override)
 
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "INTERIM ALT", string(trk.ADSBCallsign) + "/" + trk.FlightPlan.CID},
@@ -317,7 +338,7 @@ func modifyInterimAltitude(ep *Scope, ctx *scope.Context, trk *sim.Track, spec s
 ///////////////////////////////////////////////////////////////////////////
 // QZ - Assigned Altitude Handler
 
-func handleAssignedAltitude(ep *Scope, ctx *scope.Context, alt int, trk *sim.Track) (CommandStatus, error) {
+func handleAssignedAltitude(ep *Scope, ctx *scope.Context, override sim.CommandOverride, alt int, trk *sim.Track) (CommandStatus, error) {
 	if trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
@@ -325,7 +346,7 @@ func handleAssignedAltitude(ep *Scope, ctx *scope.Context, alt int, trk *sim.Tra
 	fp := sim.FlightPlanSpecifier{}
 	fp.AssignedAltitude.Set(alt)
 
-	ep.modifyFlightPlan(ctx, trk, fp)
+	ep.modifyFlightPlan(ctx, trk, fp, override)
 
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "ASSIGNED ALT", string(trk.ADSBCallsign) + "/" + trk.FlightPlan.CID},
@@ -335,7 +356,7 @@ func handleAssignedAltitude(ep *Scope, ctx *scope.Context, alt int, trk *sim.Tra
 // handleAssignedAltitudeBlock amends the flight plan's assigned altitude to a
 // block. Pilots have no block clearance to fly, so unlike a hard altitude,
 // no climb or descent is issued to the aircraft.
-func handleAssignedAltitudeBlock(ep *Scope, ctx *scope.Context, block [2]int, trk *sim.Track) (CommandStatus, error) {
+func handleAssignedAltitudeBlock(ep *Scope, ctx *scope.Context, override sim.CommandOverride, block [2]int, trk *sim.Track) (CommandStatus, error) {
 	if trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
@@ -345,7 +366,7 @@ func handleAssignedAltitudeBlock(ep *Scope, ctx *scope.Context, block [2]int, tr
 
 	fp := sim.FlightPlanSpecifier{}
 	fp.AltitudeBlock.Set([2]int{block[0] * 100, block[1] * 100})
-	ep.modifyFlightPlan(ctx, trk, fp)
+	ep.modifyFlightPlan(ctx, trk, fp, override)
 
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "ASSIGNED ALT", string(trk.ADSBCallsign) + "/" + trk.FlightPlan.CID},
@@ -354,14 +375,14 @@ func handleAssignedAltitudeBlock(ep *Scope, ctx *scope.Context, block [2]int, tr
 
 // handleAssignedVFRAltitude assigns a VFR or VFR-on-top altitude. Those
 // aren't instructions a pilot is given, so no instruction is issued.
-func handleAssignedVFRAltitude(ep *Scope, ctx *scope.Context, alt altitudeEntry, trk *sim.Track) (CommandStatus, error) {
+func handleAssignedVFRAltitude(ep *Scope, ctx *scope.Context, override sim.CommandOverride, alt altitudeEntry, trk *sim.Track) (CommandStatus, error) {
 	if trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
 
 	var spec sim.FlightPlanSpecifier
 	alt.setAssigned(&spec)
-	ctx.Client.ModifyFlightPlan(trk.FlightPlan.ACID, spec, sim.NoCommandOverride, func(err error) { ep.displayError(err, ctx) })
+	ctx.Client.ModifyFlightPlan(trk.FlightPlan.ACID, spec, override, func(err error) { ep.displayError(err, ctx) })
 
 	return CommandStatus{
 		feedbackArea: []string{"ACCEPT", "ASSIGNED ALT", string(trk.ADSBCallsign) + "/" + trk.FlightPlan.CID},
@@ -374,13 +395,6 @@ func handleAssignedVFRAltitude(ep *Scope, ctx *scope.Context, alt altitudeEntry,
 func handleDropTrack(ep *Scope, ctx *scope.Context, trk *sim.Track) (CommandStatus, error) {
 	if trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
-	}
-
-	// Manual 6.1 lets a sector drop a track without track control, but in a
-	// shared sim that would take tracks from other controllers.
-	if !ctx.UserControlsPosition(trk.FlightPlan.TrackingController) && !ctx.TCWIsPrivileged(ctx.UserTCW) {
-		return CommandStatus{}, NewError("SECTOR %s HAS CONTROL\nDROP TRACK %s",
-			sectorDisplayID(ctx, trk.FlightPlan.TrackingController), trk.ADSBCallsign)
 	}
 
 	ep.deleteFlightPlan(ctx, *trk)
@@ -433,7 +447,7 @@ func handleAmendRoute(ep *Scope, ctx *scope.Context, fixesAndTrack fixesAndTrack
 		return ErrIllegalACID
 	}
 
-	ep.flightPlanDirect(ctx, fixesAndTrack.trk, fixesAndTrack.fixes)
+	ep.flightPlanDirect(ctx, fixesAndTrack.trk, fixesAndTrack.fixes, fixesAndTrack.override)
 	return nil
 }
 
@@ -777,15 +791,27 @@ func handleTargetGenEmptyClicked(ep *Scope, trk *sim.Track) CommandStatus {
 ///////////////////////////////////////////////////////////////////////////
 // Default Command Handlers (keyboard and clicked)
 
-func handleDefaultTrack(ep *Scope, ctx *scope.Context, trk *sim.Track) (CommandStatus, error) {
+func handleDefaultTrack(ep *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) (CommandStatus, error) {
 	if trk.IsUnassociated() {
 		return CommandStatus{}, ErrIllegalACID
+	}
+
+	if override == sim.WithCommandOverride {
+		fp := trk.FlightPlan
+		if ctx.UserControlsPosition(fp.TrackingController) ||
+			(fp.HandoffController == "" && ctx.Client.State.PendingInboundOwner(fp) == "") {
+			return CommandStatus{}, ErrIllegalUserAction
+		}
+		ep.acceptHandoff(ctx, fp.ACID, sim.WithCommandOverride)
+		return CommandStatus{
+			feedbackArea: []string{"ACCEPT", "ACCEPT HANDOFF", string(trk.ADSBCallsign) + "/" + fp.CID},
+		}, nil
 	}
 
 	if ctx.IsHandoffToUser(trk) {
 		// Accept handoff
 		acid := trk.FlightPlan.ACID
-		ep.acceptHandoff(ctx, acid)
+		ep.acceptHandoff(ctx, acid, sim.NoCommandOverride)
 		return CommandStatus{
 			feedbackArea: []string{"ACCEPT", "ACCEPT HANDOFF", string(trk.ADSBCallsign) + "/" + trk.FlightPlan.CID},
 		}, nil
@@ -815,12 +841,12 @@ func handleDefaultTrack(ep *Scope, ctx *scope.Context, trk *sim.Track) (CommandS
 	}, nil
 }
 
-func handleInitiateHandoff(ep *Scope, ctx *scope.Context, sector string, trk *sim.Track) (CommandStatus, error) {
+func handleInitiateHandoff(ep *Scope, ctx *scope.Context, override sim.CommandOverride, sector string, trk *sim.Track) (CommandStatus, error) {
 	if trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
 
-	err := ep.handoffTrack(ctx, trk.FlightPlan.ACID, sector)
+	err := ep.handoffTrack(ctx, trk.FlightPlan.ACID, sector, override)
 	if err != nil {
 		return CommandStatus{}, err
 	}
@@ -981,29 +1007,29 @@ func handleQSToggleHSF(ep *Scope, trk *sim.Track) (CommandStatus, error) {
 	return CommandStatus{feedbackArea: qsFDBDataAcceptMsg(trk)}, nil
 }
 
-func handleQSDeleteHeading(ep *Scope, ctx *scope.Context, trk *sim.Track) (CommandStatus, error) {
+func handleQSDeleteHeading(ep *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) (CommandStatus, error) {
 	if trk == nil || trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
 
 	var fp sim.FlightPlanSpecifier
 	fp.Scratchpad.Set("")
-	ep.modifyFlightPlan(ctx, trk, fp)
+	ep.modifyFlightPlan(ctx, trk, fp, override)
 	return CommandStatus{feedbackArea: qsFDBDataAcceptMsg(trk)}, nil
 }
 
-func handleQSDeleteSpeed(ep *Scope, ctx *scope.Context, trk *sim.Track) (CommandStatus, error) {
+func handleQSDeleteSpeed(ep *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) (CommandStatus, error) {
 	if trk == nil || trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
 
 	var fp sim.FlightPlanSpecifier
 	fp.SecondaryScratchpad.Set("")
-	ep.modifyFlightPlan(ctx, trk, fp)
+	ep.modifyFlightPlan(ctx, trk, fp, override)
 	return CommandStatus{feedbackArea: qsFDBDataAcceptMsg(trk)}, nil
 }
 
-func handleQSDeleteAll(ep *Scope, ctx *scope.Context, trk *sim.Track) (CommandStatus, error) {
+func handleQSDeleteAll(ep *Scope, ctx *scope.Context, override sim.CommandOverride, trk *sim.Track) (CommandStatus, error) {
 	if trk == nil || trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
@@ -1011,23 +1037,23 @@ func handleQSDeleteAll(ep *Scope, ctx *scope.Context, trk *sim.Track) (CommandSt
 	var fp sim.FlightPlanSpecifier
 	fp.Scratchpad.Set("")
 	fp.SecondaryScratchpad.Set("")
-	ep.modifyFlightPlan(ctx, trk, fp)
+	ep.modifyFlightPlan(ctx, trk, fp, override)
 	return CommandStatus{feedbackArea: qsFDBDataAcceptMsg(trk)}, nil
 }
 
-func handleQSHeading(ep *Scope, ctx *scope.Context, heading string, trk *sim.Track) (CommandStatus, error) {
+func handleQSHeading(ep *Scope, ctx *scope.Context, override sim.CommandOverride, heading string, trk *sim.Track) (CommandStatus, error) {
 	if trk == nil || trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
 
 	var fp sim.FlightPlanSpecifier
 	fp.Scratchpad.Set(heading)
-	ep.modifyFlightPlan(ctx, trk, fp)
+	ep.modifyFlightPlan(ctx, trk, fp, override)
 
 	return CommandStatus{feedbackArea: qsFDBDataAcceptMsg(trk)}, nil
 }
 
-func handleQSSpeed(ep *Scope, ctx *scope.Context, speed string, trk *sim.Track) (CommandStatus, error) {
+func handleQSSpeed(ep *Scope, ctx *scope.Context, override sim.CommandOverride, speed string, trk *sim.Track) (CommandStatus, error) {
 	if trk == nil || trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
@@ -1037,14 +1063,14 @@ func handleQSSpeed(ep *Scope, ctx *scope.Context, speed string, trk *sim.Track) 
 	if isQSFreeText(trk.FlightPlan.Scratchpad) {
 		fp.Scratchpad.Set("")
 	}
-	ep.modifyFlightPlan(ctx, trk, fp)
+	ep.modifyFlightPlan(ctx, trk, fp, override)
 
 	return CommandStatus{feedbackArea: qsFDBDataAcceptMsg(trk)}, nil
 }
 
 // handleQSHeadingSpeed enters a heading and a speed together, as in
 // QS 330/81 (Appendix B).
-func handleQSHeadingSpeed(ep *Scope, ctx *scope.Context, heading, speed string, trk *sim.Track) (CommandStatus, error) {
+func handleQSHeadingSpeed(ep *Scope, ctx *scope.Context, override sim.CommandOverride, heading, speed string, trk *sim.Track) (CommandStatus, error) {
 	if trk == nil || trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
@@ -1052,12 +1078,12 @@ func handleQSHeadingSpeed(ep *Scope, ctx *scope.Context, heading, speed string, 
 	var fp sim.FlightPlanSpecifier
 	fp.Scratchpad.Set(heading)
 	fp.SecondaryScratchpad.Set(speed)
-	ep.modifyFlightPlan(ctx, trk, fp)
+	ep.modifyFlightPlan(ctx, trk, fp, override)
 
 	return CommandStatus{feedbackArea: qsFDBDataAcceptMsg(trk)}, nil
 }
 
-func handleQSFreeText(ep *Scope, ctx *scope.Context, freeText string, trk *sim.Track) (CommandStatus, error) {
+func handleQSFreeText(ep *Scope, ctx *scope.Context, override sim.CommandOverride, freeText string, trk *sim.Track) (CommandStatus, error) {
 	if trk == nil || trk.FlightPlan == nil {
 		return CommandStatus{}, ErrIllegalACID
 	}
@@ -1065,7 +1091,7 @@ func handleQSFreeText(ep *Scope, ctx *scope.Context, freeText string, trk *sim.T
 	var fp sim.FlightPlanSpecifier
 	fp.Scratchpad.Set(sim.QSFreeTextIndicator + freeText)
 	fp.SecondaryScratchpad.Set("")
-	ep.modifyFlightPlan(ctx, trk, fp)
+	ep.modifyFlightPlan(ctx, trk, fp, override)
 
 	return CommandStatus{feedbackArea: qsFDBDataAcceptMsg(trk)}, nil
 }

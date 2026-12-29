@@ -132,7 +132,7 @@ func TestCommandLogicOverrideHandoffRedirectAndForceAccept(t *testing.T) {
 			fp.TrackingController, fp.OwningTCW)
 	}
 
-	// 5.1.10: Force-accept regular handoff (3C -> 1A) by 2B transfers ownership to 1A.
+	// STARS 5.1.10: Force-accept regular handoff (3C -> 1A) by 2B transfers ownership to 1A.
 	if err := s.HandoffTrack("3C", "AAL123", "1A", NoCommandOverride); err != nil {
 		t.Fatalf("HandoffTrack 3C->1A: %v", err)
 	}
@@ -144,6 +144,95 @@ func TestCommandLogicOverrideHandoffRedirectAndForceAccept(t *testing.T) {
 	}
 	if fp.TrackingController != "1A" || fp.OwningTCW != "1A" {
 		t.Errorf("after force-accept handoff: tracking=%q owner=%q, want 1A/1A",
+			fp.TrackingController, fp.OwningTCW)
+	}
+}
+
+func TestERAMAcceptHandoffOverride(t *testing.T) {
+	s := newOverrideTestSim()
+	for _, ctrl := range s.State.Controllers {
+		ctrl.ERAMFacility = true
+	}
+	_, fp := addOverrideTestTrack(s, "AAL123", "1A", 0o1234)
+	fp.PlanType = RemoteEnroute
+
+	// 1A hands off to 2B; 3C accepts with /OK and takes control itself,
+	// posting HandoffOverride so 1A shows K-3C (ERAM Table 5-4).
+	if err := s.HandoffTrack("1A", "AAL123", "2B", NoCommandOverride); err != nil {
+		t.Fatalf("HandoffTrack 1A->2B: %v", err)
+	}
+	// Current owner 1A cannot accept its own track with /OK.
+	if err := s.AcceptHandoff("1A", "AAL123", WithCommandOverride); err != av.ErrNotBeingHandedOffToMe {
+		t.Fatalf("owner AcceptHandoff with override: got %v, want ErrNotBeingHandedOffToMe", err)
+	}
+
+	sub := s.eventStream.Subscribe()
+	if err := s.AcceptHandoff("3C", "AAL123", WithCommandOverride); err != nil {
+		t.Fatalf("ERAM AcceptHandoff with override: %v", err)
+	}
+	events := sub.Get()
+	sub.Unsubscribe()
+
+	if fp.TrackingController != "3C" || fp.OwningTCW != "3C" {
+		t.Errorf("after ERAM /OK accept: tracking=%q owner=%q, want 3C/3C",
+			fp.TrackingController, fp.OwningTCW)
+	}
+	var found bool
+	for _, e := range events {
+		if e.Type == AcceptedHandoffEvent && e.ACID == "AAL123" {
+			found = true
+			if e.FromController != "1A" || e.ToController != "3C" || !e.HandoffOverride {
+				t.Errorf("AcceptedHandoffEvent = %+v, want 1A->3C with HandoffOverride=true", e)
+			}
+		}
+	}
+	if !found {
+		t.Errorf("no AcceptedHandoffEvent posted")
+	}
+
+	// Designated receiver accepting with /OK also posts HandoffOverride.
+	if err := s.HandoffTrack("3C", "AAL123", "2B", NoCommandOverride); err != nil {
+		t.Fatalf("HandoffTrack 3C->2B: %v", err)
+	}
+	sub = s.eventStream.Subscribe()
+	if err := s.AcceptHandoff("2B", "AAL123", WithCommandOverride); err != nil {
+		t.Fatalf("ERAM receiver AcceptHandoff with override: %v", err)
+	}
+	events = sub.Get()
+	sub.Unsubscribe()
+
+	if fp.TrackingController != "2B" || fp.OwningTCW != "2B" {
+		t.Errorf("after receiver /OK accept: tracking=%q owner=%q, want 2B/2B",
+			fp.TrackingController, fp.OwningTCW)
+	}
+	found = false
+	for _, e := range events {
+		if e.Type == AcceptedHandoffEvent && e.ACID == "AAL123" {
+			found = true
+			if !e.HandoffOverride {
+				t.Errorf("receiver /OK accept: HandoffOverride=false, want true")
+			}
+		}
+	}
+	if !found {
+		t.Errorf("no AcceptedHandoffEvent posted for receiver /OK accept")
+	}
+
+	// Pending inbound owner (consolidated secondary TCP) accepting with /OK
+	// keeps the designated inbound position rather than falling back to the
+	// TCW's primary position.
+	s.State.Controllers["2C"] = &av.Controller{Position: "2C", ERAMFacility: true}
+	s.State.CurrentConsolidation["2B"].SecondaryTCPs = []SecondaryTCP{{TCP: "2C"}}
+	fp.TrackingController = "C12"
+	fp.OwningTCW = "C12"
+	fp.HandoffController = ""
+	fp.LastLocalController = ""
+	fp.InboundHandoffController = "2C"
+	if err := s.AcceptHandoff("2B", "AAL123", WithCommandOverride); err != nil {
+		t.Fatalf("pending inbound /OK accept: %v", err)
+	}
+	if fp.TrackingController != "2C" || fp.OwningTCW != "2B" {
+		t.Errorf("after pending inbound /OK accept: tracking=%q owner=%q, want 2C/2B",
 			fp.TrackingController, fp.OwningTCW)
 	}
 }

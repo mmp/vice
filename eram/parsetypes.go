@@ -40,6 +40,9 @@ type typeParser interface {
 
 // typeParsers is a slice of typeParsers ordered by priority (earlier = higher priority).
 var typeParsers = []typeParser{
+	&overrideParser{id: "OK", token: "/OK"},
+	&overrideParser{id: "TT", token: "/TT"},
+
 	&numberParser{id: "#", digits: 1},
 	&numberParser{id: "##", digits: 2},
 
@@ -82,6 +85,7 @@ var typeParsers = []typeParser{
 
 	// QB flight plans come after the beacon codes, so that QB with codes is
 	// the CODE view entry (4.2.4.2).
+	&flightPlanParser{},
 	&flightPlanListParser{},
 	&equipmentSuffixParser{},
 
@@ -140,6 +144,26 @@ var fpSpecType = reflect.TypeFor[sim.FlightPlanSpecifier]()
 
 ///////////////////////////////////////////////////////////////////////////
 // Parser implementations
+
+// overrideParser matches an ERAM logic check / eligibility override token
+// ("/OK" or "/TT").
+type overrideParser struct {
+	id    string
+	token string
+}
+
+func (h *overrideParser) Identifier() string { return h.id }
+
+func (h *overrideParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
+	field, remaining := util.CutAtSpace(text)
+	if field != h.token {
+		return nil, text, false, nil
+	}
+	return sim.WithCommandOverride, remaining, true, nil
+}
+
+func (h *overrideParser) GoType() reflect.Type { return commandOverrideType }
+func (h *overrideParser) AcceptsClick() bool   { return false }
 
 // trackParser matches a track reference, either typed (CID/ACID/beacon/index)
 // or clicked. A clicked track is a 'w' (locationSymbol) whose stored callsign
@@ -218,6 +242,29 @@ func (h *trackListParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInp
 func (h *trackListParser) GoType() reflect.Type { return reflect.TypeFor[[]*sim.Track]() }
 func (h *trackListParser) AcceptsClick() bool   { return true }
 
+// flightPlanParser matches a single flight plan, associated or not, by CID,
+// ACID, or clicked track. Used by QB /OK forms because ERAM 2.15.2 does not
+// permit /OK with multiple FLIDs.
+type flightPlanParser struct{}
+
+func (h *flightPlanParser) Identifier() string { return "FP" }
+
+func (h *flightPlanParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
+	if field, remaining := util.CutAtSpace(text); field != "" {
+		if fp := flightPlanFromFLID(ctx, field); fp != nil {
+			return fp, remaining, true, nil
+		}
+	}
+	trimmed := strings.TrimLeft(text, " ")
+	if trk := parseTrack(ctx, input, trimmed); trk != nil && trk.FlightPlan != nil {
+		return trk.FlightPlan, strings.TrimPrefix(trimmed, locationSymbol), true, nil
+	}
+	return nil, text, false, nil
+}
+
+func (h *flightPlanParser) GoType() reflect.Type { return reflect.TypeFor[*sim.FlightPlan]() }
+func (h *flightPlanParser) AcceptsClick() bool   { return true }
+
 // flightPlanListParser matches 1..maxTrackList flight plans, associated or
 // not, separated by '/' and/or whitespace. Each is either a clicked track
 // or a typed CID or ACID; Table B-1 gives no QB examples with other FLIDs.
@@ -226,6 +273,10 @@ type flightPlanListParser struct{}
 func (h *flightPlanListParser) Identifier() string { return "FP_LIST" }
 
 func (h *flightPlanListParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
+	// Leave /OK and single-letter equipment suffixes for the other QB forms.
+	if field, rest := util.CutAtSpace(text); field == "/OK" || (len(field) == 1 && isAlpha(field[0]) && rest != "") {
+		return nil, text, false, nil
+	}
 	return parseFLIDList(ctx, input, text,
 		func(trk *sim.Track) (*sim.FlightPlan, bool) { return trk.FlightPlan, trk.FlightPlan != nil },
 		func(id string) (*sim.FlightPlan, bool) {
@@ -577,8 +628,9 @@ type fixesAndTrackParser struct{}
 func (h *fixesAndTrackParser) Identifier() string { return "FIXES_AND_TRACK" }
 
 type fixesAndTrack struct {
-	fixes []string
-	trk   *sim.Track
+	fixes    []string
+	trk      *sim.Track
+	override sim.CommandOverride
 }
 
 func (h *fixesAndTrackParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
@@ -590,6 +642,16 @@ func (h *fixesAndTrackParser) Parse(ep *Scope, ctx *scope.Context, input *Comman
 	var fixesAndTrack fixesAndTrack
 	for i := range len(f) - 1 {
 		fix := f[i]
+		if fix == "/OK" {
+			if fixesAndTrack.override == sim.WithCommandOverride {
+				return nil, text, false, nil
+			}
+			fixesAndTrack.override = sim.WithCommandOverride
+			continue
+		}
+		if strings.HasPrefix(fix, "/") {
+			return nil, text, false, nil
+		}
 
 		// Rudimentary validation only here; the server checks the fixes. A
 		// number is QU's count of minutes, not a fix, and anything that
@@ -603,6 +665,9 @@ func (h *fixesAndTrackParser) Parse(ep *Scope, ctx *scope.Context, input *Comman
 			}
 		}
 		fixesAndTrack.fixes = append(fixesAndTrack.fixes, fix)
+	}
+	if len(fixesAndTrack.fixes) == 0 {
+		return nil, text, false, nil
 	}
 
 	last := f[len(f)-1]
@@ -958,7 +1023,7 @@ func (h *hsfSpeedParser) Identifier() string { return "HSF_SPEED" }
 
 func (h *hsfSpeedParser) Parse(ep *Scope, ctx *scope.Context, input *CommandInput, text string) (any, string, bool, error) {
 	field, remaining := util.CutAtSpace(text)
-	if field == "" || field[0] != '/' {
+	if field == "" || field[0] != '/' || field == "/OK" {
 		return nil, text, false, nil
 	}
 

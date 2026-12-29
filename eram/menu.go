@@ -512,6 +512,13 @@ func (ep *Scope) DrawERAMMenu(ctx *scope.Context, transforms scope.Transformatio
 	width := cfg.Width
 
 	mouse := ctx.Mouse
+	// Save the cursor position at entry so a click handler that opens a
+	// replacement popup and warps the cursor does not trip click-outside
+	// dismissal on the old menu.
+	var mousePos [2]float32
+	if mouse != nil {
+		mousePos = mouse.Pos
+	}
 	ps := ep.currentPrefs()
 	bButton := ps.Brightness.Button
 	bBorder := ps.Brightness.Border
@@ -767,7 +774,7 @@ func (ep *Scope) DrawERAMMenu(ctx *scope.Context, transforms scope.Transformatio
 
 	// Click-outside dismissal
 	if ep.mousePrimaryClicked(mouse) || ep.mouseTertiaryClicked(mouse) {
-		if mouse != nil && !result.Extent.Inside(mouse.Pos) {
+		if mouse != nil && !result.Extent.Inside(mousePos) {
 			ep.popup = nil
 			result.Dismissed = true
 		}

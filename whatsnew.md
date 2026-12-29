@@ -1,2 +1,4 @@
 - STARS
   - Added support for command logic override (`OK`)
+- ERAM
+  - Added support for logic check override (`/OK`, `/TT`)

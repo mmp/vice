@@ -725,10 +725,11 @@ func (gm greedyMatcher) acceptsClick() bool   { return gm.inner.acceptsClick() }
 
 // Common reflect types used in function binding
 var (
-	trackType      = reflect.TypeFor[*sim.Track]()
-	trackStateType = reflect.TypeFor[*TrackState]()
-	statusType     = reflect.TypeFor[CommandStatus]()
-	errorInterface = reflect.TypeFor[error]()
+	trackType           = reflect.TypeFor[*sim.Track]()
+	trackStateType      = reflect.TypeFor[*TrackState]()
+	commandOverrideType = reflect.TypeFor[sim.CommandOverride]()
+	statusType          = reflect.TypeFor[CommandStatus]()
+	errorInterface      = reflect.TypeFor[error]()
 )
 
 // normalizeType maps *TrackState to *sim.Track for type comparison.
@@ -765,14 +766,10 @@ func validateFunctionSignature(cmd userCommand) (int, error) {
 }
 
 // validateParamTypes checks that function parameters match expected types.
-// Allows *TrackState in place of *sim.Track via normalizeType.
+// Allows *TrackState in place of *sim.Track via normalizeType, and allows a
+// handler to take sim.CommandOverride even for command alternatives without
+// an override matcher (bindArgs supplies sim.NoCommandOverride).
 func validateParamTypes(funcType reflect.Type, expectedTypes []reflect.Type, numInitial int) error {
-	expectedParamCount := numInitial + len(expectedTypes)
-	if funcType.NumIn() != expectedParamCount {
-		return fmt.Errorf("function has %d params, expected %d (%d initial + %d typed)",
-			funcType.NumIn(), expectedParamCount, numInitial, len(expectedTypes))
-	}
-
 	// Build count of expected types
 	expectedCount := make(map[reflect.Type]int)
 	for _, t := range expectedTypes {
@@ -783,6 +780,17 @@ func validateParamTypes(funcType reflect.Type, expectedTypes []reflect.Type, num
 	actualCount := make(map[reflect.Type]int)
 	for i := numInitial; i < funcType.NumIn(); i++ {
 		actualCount[normalizeType(funcType.In(i))]++
+	}
+
+	expectedParamCount := numInitial + len(expectedTypes)
+	if actualCount[commandOverrideType] == 1 && expectedCount[commandOverrideType] == 0 {
+		expectedCount[commandOverrideType] = 1
+		expectedParamCount++
+	}
+
+	if funcType.NumIn() != expectedParamCount {
+		return fmt.Errorf("function has %d params, expected %d (%d initial + %d typed)",
+			funcType.NumIn(), expectedParamCount, numInitial, expectedParamCount-numInitial)
 	}
 
 	// Compare counts
@@ -886,6 +894,9 @@ func (cmd userCommand) bindArgs(ep *Scope, extractedArgs []any) []any {
 				orderedArgs = append(orderedArgs, ep.TrackState[trk.ADSBCallsign])
 			}
 			typeUsage[trackType]++
+		} else if paramType == commandOverrideType && len(argsByType[commandOverrideType]) == 0 {
+			orderedArgs = append(orderedArgs, sim.NoCommandOverride)
+			typeUsage[commandOverrideType]++
 		} else {
 			idx := typeUsage[paramType]
 			if idx < len(argsByType[paramType]) {

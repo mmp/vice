@@ -135,7 +135,7 @@ func TestFlightPlanDirect(t *testing.T) {
 		frd := presentPositionFRD(t, ac)
 		sub := s.eventStream.Subscribe()
 
-		callsign, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA", "THREE"}, issueDirect)
+		callsign, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA", "THREE"}, issueDirect, NoCommandOverride)
 		events := sub.Get()
 		sub.Unsubscribe()
 		if err != nil {
@@ -171,16 +171,31 @@ func TestFlightPlanDirectNeedsTrackControl(t *testing.T) {
 	delete(s.PrivilegedTCWs, E2ETCW())
 	ac.FlightPlan.TrackingController, ac.FlightPlan.OwningTCW = "126.0", "OTHER"
 
-	if _, _, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"THREE"}, true); err != av.ErrOtherControllerHasTrack {
+	if _, _, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"THREE"}, true, NoCommandOverride); err != av.ErrOtherControllerHasTrack {
 		t.Errorf("amending another controller's track: got %v, want ErrOtherControllerHasTrack", err)
 	}
 	if got := routeFixes(ac); !slices.Equal(got, []string{"ONE", "TWO", "THREE", "FOUR", "KJFK"}) {
 		t.Errorf("refused amendment changed the route to %v", got)
 	}
 
+	// With command override (/OK), a controller without track control can amend
+	// the route; the pilot is on another frequency so no radio call is made.
+	ac.ControllerFrequency = "126.0"
+	if _, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA", "FOUR"}, true, WithCommandOverride); err != nil {
+		t.Fatalf("amending another controller's track with override: %v", err)
+	} else if readback != "" {
+		t.Errorf("override amendment on another frequency read back %q", readback)
+	}
+	if got := routeFixes(ac); !slices.Equal(got, []string{"ALPHA", "FOUR", "KJFK"}) {
+		t.Errorf("override route is %v, want [ALPHA FOUR KJFK]", got)
+	}
+
+	// Restore route and verify own-track amendment without override.
+	s, ac = makeFlightPlanDirectSim()
+	delete(s.PrivilegedTCWs, E2ETCW())
 	ac.FlightPlan.TrackingController, ac.FlightPlan.OwningTCW = "125.0", E2ETCW()
 	ac.ControllerFrequency = "126.0"
-	_, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"THREE"}, true)
+	_, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"THREE"}, true, NoCommandOverride)
 	if err != nil {
 		t.Fatalf("amending own track: %v", err)
 	}
@@ -199,7 +214,7 @@ func TestFlightPlanDirectToLocation(t *testing.T) {
 	s, ac := makeFlightPlanDirectSim()
 	frd := presentPositionFRD(t, ac)
 
-	if _, _, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA090030", "FOUR"}, false); err != nil {
+	if _, _, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA090030", "FOUR"}, false, NoCommandOverride); err != nil {
 		t.Fatal(err)
 	}
 	if wp := ac.Nav.Waypoints[0]; wp.Fix != "ALPHA090030" {
@@ -223,7 +238,7 @@ func TestFlightPlanDirectAmendsPendingRoute(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA", "THREE"}, issueDirect)
+		_, readback, err := s.FlightPlanDirect(E2ETCW(), "AAL123", []string{"ALPHA", "THREE"}, issueDirect, NoCommandOverride)
 		if err != nil {
 			t.Fatalf("issueDirect %v: %v", issueDirect, err)
 		}
