@@ -13,7 +13,8 @@
 // that a human controller commanded to a function that uploads it; the server
 // saves uploaded traces in an UploadStore. A trace's file is named by facility,
 // the UTC time its recording began, and callsign, so that traces from any
-// number of sessions can be kept together.
+// number of sessions can be kept together. A trace is not compressed until it
+// ends: see compressor.
 package navtrace
 
 import (
@@ -44,10 +45,12 @@ import (
 const FormatVersion = 1
 
 // Ext is the extension of a trace file, and HumanExt that of one of an
-// aircraft a human controller gave at least one command.
+// aircraft a human controller gave at least one command. unfinishedExt is
+// that of the uncompressed file that holds a trace until it ends.
 const (
-	Ext      = ".jsonl.gz"
-	HumanExt = ".human" + Ext
+	Ext           = ".jsonl.gz"
+	HumanExt      = ".human" + Ext
+	unfinishedExt = ".jsonl"
 )
 
 // Record is one line of a trace; exactly one of its fields is set.
@@ -175,6 +178,7 @@ type Session struct {
 	finished                     func(path string)  // may be nil
 	upload                       func(trace []byte) // set instead of dir
 	facility, scenario, revision string
+	gz                           compressor
 
 	mu   sync.Mutex
 	open map[*Writer]struct{}
@@ -284,7 +288,7 @@ func createTraceFile(dir, facility, callsign string, begun time.Time, ext string
 			name = fmt.Sprintf("%s-%d", base, n)
 		}
 		path := filepath.Join(dir, name+ext)
-		f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+		f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE|os.O_EXCL, 0o644)
 		if errors.Is(err, fs.ErrExist) {
 			continue
 		}
@@ -303,15 +307,16 @@ func (s *Session) forget(w *Writer) {
 const ticksPerFlush = 30
 
 // Writer records one aircraft's flight; it is the nav.Recorder its Nav
-// reports to. Its file or buffer is created when the Nav first reports and
-// finished by End. Write errors don't disturb the sim: the first one stops
-// the Writer writing anything more and is returned by End.
+// reports to. Its file or buffer is created when the Nav first reports. It
+// holds the trace's uncompressed lines until End compresses them. Write
+// errors don't disturb the sim: the first one stops the Writer writing
+// anything more and is returned by End.
 type Writer struct {
 	s      *Session
 	header Header
-	path   string
-	f      *os.File      // when the session writes files
-	buf    *bytes.Buffer // when the session uploads
+	path   string        // of the finished trace
+	f      *os.File      // the uncompressed lines, when the session writes files
+	buf    *bytes.Buffer // the uncompressed lines, when the session uploads
 	enc    *encoder      // nil before Start and after End
 	ended  bool
 	err    error
@@ -340,7 +345,7 @@ func (w *Writer) Start(n *nav.Nav) {
 		w.buf = &bytes.Buffer{}
 		w.enc = newEncoder(w.buf)
 	} else {
-		if w.f, w.path, err = createTraceFile(w.s.dir, w.s.facility, w.header.Callsign, w.header.Recorded, Ext); err != nil {
+		if w.f, _, err = createTraceFile(w.s.dir, w.s.facility, w.header.Callsign, w.header.Recorded, unfinishedExt); err != nil {
 			w.err = err
 			return
 		}
@@ -348,6 +353,9 @@ func (w *Writer) Start(n *nav.Nav) {
 	}
 	w.write(Record{Header: &w.header})
 	w.flush()
+	// The header is written; only its other fields are read again, to name
+	// the finished trace.
+	w.header.Nav = nil
 }
 
 // SetOrigin names who is giving the commands recorded from now until
@@ -457,8 +465,8 @@ func (w *Writer) HandOff(to string, t time.Time) error {
 }
 
 // End finishes the trace, recording why the aircraft left the sim at time
-// t, and returns the first error the Writer met. A Writer whose Nav never
-// reported writes nothing, and nothing is recorded after End.
+// t, compresses it, and returns the first error the Writer met. A Writer
+// whose Nav never reported writes nothing, and nothing is recorded after End.
 func (w *Writer) End(reason string, t time.Time) error {
 	w.s.forget(w)
 	w.ended = true
@@ -471,34 +479,32 @@ func (w *Writer) End(reason string, t time.Time) error {
 		end.Controllers = append(end.Controllers, *c)
 	}
 	w.write(Record{End: end})
-
-	if err := w.enc.close(); w.err == nil {
-		w.err = err
-	}
+	w.flush()
 	w.enc = nil
 
 	if w.buf != nil {
-		if w.err == nil && end.human() {
-			w.s.upload(w.buf.Bytes())
-		}
+		lines := w.buf
 		w.buf = nil
+		if w.err != nil || !end.human() {
+			return w.err
+		}
+		var trace bytes.Buffer
+		if w.err = w.s.gz.compress(&trace, lines); w.err == nil {
+			w.s.upload(trace.Bytes())
+		}
 		return w.err
 	}
 
-	if err := w.f.Close(); w.err == nil {
-		w.err = err
+	unfinished := w.f.Name()
+	if w.err == nil {
+		ext := util.Select(end.human(), HumanExt, Ext)
+		w.path, w.err = w.s.gz.compressFile(w.f, w.s.dir, &w.header, ext)
 	}
+	w.f.Close()
 	w.f = nil
+	os.Remove(unfinished)
 	if w.err != nil {
-		os.Remove(w.path)
 		return w.err
-	}
-	if end.human() {
-		human := strings.TrimSuffix(w.path, Ext) + HumanExt
-		if err := os.Rename(w.path, human); err != nil {
-			return err
-		}
-		w.path = human
 	}
 	if w.s.finished != nil {
 		w.s.finished(w.path)
@@ -506,8 +512,8 @@ func (w *Writer) End(reason string, t time.Time) error {
 	return nil
 }
 
-// Path returns where the trace was written, once Start has been called, or
-// "" if the session uploads traces.
+// Path returns where the finished trace is, once End has returned without
+// an error, or "" if the session uploads traces.
 func (w *Writer) Path() string { return w.path }
 
 func (e *End) human() bool {
@@ -529,7 +535,7 @@ func (w *Writer) write(r Record) {
 }
 
 func (w *Writer) flush() {
-	if w.err != nil || w.f == nil {
+	if w.err != nil || w.enc == nil {
 		return
 	}
 	w.ticks = 0
@@ -538,36 +544,67 @@ func (w *Writer) flush() {
 	}
 }
 
-// encoder writes records as gzipped JSON lines.
+// encoder writes records as JSON lines.
 type encoder struct {
 	bw  *bufio.Writer
-	gz  *gzip.Writer
 	enc *json.Encoder
 }
 
 func newEncoder(w io.Writer) *encoder {
 	bw := bufio.NewWriter(w)
-	gz := gzip.NewWriter(bw)
-	return &encoder{bw: bw, gz: gz, enc: json.NewEncoder(gz)}
+	return &encoder{bw: bw, enc: json.NewEncoder(bw)}
 }
 
 func (e *encoder) encode(r Record) error { return e.enc.Encode(r) }
 
 // flush writes everything encoded so far through to the underlying writer.
-func (e *encoder) flush() error {
-	if err := e.gz.Flush(); err != nil {
-		return err
-	}
-	return e.bw.Flush()
+func (e *encoder) flush() error { return e.bw.Flush() }
+
+// compressor gzips whole traces, one at a time. A gzip.Writer holds about
+// 1 MB once it is used. That is too much to hold for each aircraft in
+// flight, so a trace is compressed when it ends, and one compressor serves
+// every trace of a Session.
+type compressor struct {
+	mu sync.Mutex
+	gz *gzip.Writer
 }
 
-// close finishes the gzip stream and flushes; the underlying writer is left
-// to the caller.
-func (e *encoder) close() error {
-	if err := e.gz.Close(); err != nil {
+// compress writes the gzipped form of src to dst.
+func (c *compressor) compress(dst io.Writer, src io.Reader) error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
+	if c.gz == nil {
+		c.gz = gzip.NewWriter(dst)
+	} else {
+		c.gz.Reset(dst)
+	}
+	if _, err := io.Copy(c.gz, src); err != nil {
 		return err
 	}
-	return e.bw.Flush()
+	return c.gz.Close()
+}
+
+// compressFile writes the gzipped form of f, which holds an uncompressed
+// trace with the header h, to a new file in dir with the extension ext. It
+// returns the new file's path.
+func (c *compressor) compressFile(f *os.File, dir string, h *Header, ext string) (string, error) {
+	if _, err := f.Seek(0, io.SeekStart); err != nil {
+		return "", err
+	}
+	out, path, err := createTraceFile(dir, h.Facility, h.Callsign, h.Recorded, ext)
+	if err != nil {
+		return "", err
+	}
+	err = c.compress(out, f)
+	if e := out.Close(); err == nil {
+		err = e
+	}
+	if err != nil {
+		os.Remove(path)
+		return "", err
+	}
+	return path, nil
 }
 
 func (w *Writer) fail(err error) {

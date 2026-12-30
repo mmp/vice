@@ -120,6 +120,13 @@ func run(lg *log.Logger) error {
 		ServerAddress: *serverAddress,
 		IsLocal:       false,
 	}
+	// An earlier run that exited with aircraft in its sims left their traces
+	// uncompressed.
+	navTraceDir := filepath.Join(lg.LogDir, "navtraces")
+	if err := navtrace.CompressUnfinished(navTraceDir); err != nil {
+		lg.Errorf("Unfinished nav traces: %v", err)
+	}
+
 	// A server with archive credentials copies the files it finishes writing
 	// to the archive bucket.
 	if creds := os.Getenv("VICE_ARCHIVE_CREDENTIALS"); creds != "" {
@@ -132,7 +139,7 @@ func run(lg *log.Logger) error {
 	} else {
 		lg.Warnf("VICE_ARCHIVE_CREDENTIALS is not set: nav traces, STT reports, crash reports, and logs will not be archived")
 	}
-	config.NavTraceUploads = navtrace.NewUploadStore(filepath.Join(lg.LogDir, "navtraces"), config.Archive, lg)
+	config.NavTraceUploads = navtrace.NewUploadStore(navTraceDir, config.Archive, lg)
 
 	if *smoketest > 0 {
 		return runSmoketest(config, *smoketest, lg)

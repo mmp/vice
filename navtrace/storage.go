@@ -12,8 +12,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/mmp/vice/log"
@@ -27,8 +29,9 @@ type Trace struct {
 }
 
 // Load reads the trace at path. A trace whose Writer never finished it, as
-// when the process recording it exited, ends partway through a record; Load
-// returns the records before it.
+// when the process recording it exited, can end partway through a record;
+// Load returns the records before it. CompressUnfinished makes such a trace
+// one that Load reads.
 func Load(path string) (*Trace, error) {
 	f, err := os.Open(path)
 	if err != nil {
@@ -127,14 +130,18 @@ func (t *Trace) Save(path string) error {
 	if err != nil {
 		return err
 	}
-	enc := newEncoder(f)
+	gz := gzip.NewWriter(f)
+	enc := newEncoder(gz)
 	err = enc.encode(Record{Header: &t.Header})
 	for _, r := range t.Records {
 		if err == nil {
 			err = enc.encode(r)
 		}
 	}
-	if e := enc.close(); err == nil {
+	if e := enc.flush(); err == nil {
+		err = e
+	}
+	if e := gz.Close(); err == nil {
 		err = e
 	}
 	if e := f.Close(); err == nil {
@@ -147,6 +154,45 @@ func (t *Trace) Save(path string) error {
 		os.Remove(f.Name())
 	}
 	return err
+}
+
+// CompressUnfinished compresses the traces below root that a process was
+// still writing when it exited, and removes their uncompressed files. It
+// takes every uncompressed trace to be one of those, so it must not be called
+// while a Session writes below root.
+func CompressUnfinished(root string) error {
+	var c compressor
+	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(path, unfinishedExt) {
+			return err
+		}
+		if err := c.compressUnfinished(path); err != nil {
+			return fmt.Errorf("%s: %w", path, err)
+		}
+		return nil
+	})
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	return err
+}
+
+func (c *compressor) compressUnfinished(path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	// A file that the process didn't write a whole header to holds nothing
+	// to keep.
+	var first Record
+	if json.NewDecoder(f).Decode(&first) == nil && first.Header != nil {
+		_, err = c.compressFile(f, filepath.Dir(path), first.Header, Ext)
+	}
+	f.Close()
+	if err != nil {
+		return err
+	}
+	return os.Remove(path)
 }
 
 // End returns the trace's end record, or nil if the trace was never finished.

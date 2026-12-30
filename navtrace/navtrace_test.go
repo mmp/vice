@@ -10,6 +10,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -317,5 +318,105 @@ func TestSessionFinished(t *testing.T) {
 		if _, err := Load(p); err != nil {
 			t.Error(err)
 		}
+	}
+}
+
+// A trace that a process was still writing when it exited is uncompressed
+// and can end partway through a record. CompressUnfinished makes it a trace
+// that Load reads up to the cut, and leaves finished traces alone.
+func TestCompressUnfinished(t *testing.T) {
+	root := t.TempDir()
+	dir := filepath.Join(root, "session")
+	s, err := NewSession(dir, "PHL", "test", "", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Date(2026, 10, 6, 2, 30, 0, 0, time.UTC)
+	begin := func(callsign string) *Writer {
+		w := s.Begin(Aircraft{Callsign: callsign, Rules: av.FlightRulesIFR, Flight: av.FlightTypeArrival, Time: now})
+		w.Start(&nav.Nav{})
+		w.Update(nav.UpdateRecord{Time: nav.NewTime(now.Add(time.Second))})
+		w.SetOrigin("1N", true)
+		w.Command("ExpediteDescent")
+		w.ClearOrigin()
+		return w
+	}
+
+	finished := begin("AAL1")
+	if err := finished.End("landed", now.Add(time.Minute)); err != nil {
+		t.Fatal(err)
+	}
+	begin("AAL2")
+
+	unfinished, _ := filepath.Glob(filepath.Join(dir, "*_AAL2"+unfinishedExt))
+	if len(unfinished) != 1 {
+		t.Fatalf("the trace of an aircraft in flight is in %v, want one uncompressed file", unfinished)
+	}
+	f, err := os.OpenFile(unfinished[0], os.O_WRONLY|os.O_APPEND, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.WriteString(`{"tick":{"Time":"2026-10-06T02:3`); err != nil {
+		t.Fatal(err)
+	}
+	f.Close()
+	headerless := filepath.Join(dir, "PHL_2026-10-06T02-30-00Z_AAL3"+unfinishedExt)
+	if err := os.WriteFile(headerless, []byte(`{"header":{"Vers`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := CompressUnfinished(root); err != nil {
+		t.Fatal(err)
+	}
+
+	paths, _ := filepath.Glob(filepath.Join(dir, "*"))
+	slices.Sort(paths)
+	if len(paths) != 2 || paths[0] != finished.Path() || !strings.HasSuffix(paths[1], "_AAL2"+Ext) {
+		t.Fatalf("files: %v, want %s and a compressed trace of AAL2", paths, finished.Path())
+	}
+	tr, err := Load(paths[1])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tr.Header.Callsign != "AAL2" || len(tr.Records) != 2 || tr.Records[0].Tick == nil ||
+		tr.Records[1].Command == nil || tr.End() != nil || !tr.HumanControlled() {
+		t.Errorf("unfinished trace reads back as %+v", tr)
+	}
+
+	if err := CompressUnfinished(filepath.Join(root, "missing")); err != nil {
+		t.Errorf("a root that doesn't exist: %v", err)
+	}
+}
+
+// Every aircraft in a sim has an open Writer, so one must not hold a
+// compressor, which takes about 1 MB.
+func TestOpenWriterMemory(t *testing.T) {
+	s, err := NewSession(t.TempDir(), "PHL", "test", "", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	heap := func() int64 {
+		runtime.GC()
+		runtime.GC()
+		var m runtime.MemStats
+		runtime.ReadMemStats(&m)
+		return int64(m.HeapAlloc)
+	}
+
+	now := time.Date(2026, 10, 6, 2, 30, 0, 0, time.UTC)
+	writers := make([]*Writer, 64)
+	before := heap()
+	for i := range writers {
+		writers[i] = s.Begin(Aircraft{Callsign: "AAL1", Rules: av.FlightRulesIFR, Flight: av.FlightTypeArrival, Time: now})
+		writers[i].Start(&nav.Nav{})
+		writers[i].Update(nav.UpdateRecord{Time: nav.NewTime(now.Add(time.Second))})
+	}
+	if per := (heap() - before) / int64(len(writers)); per > 64<<10 {
+		t.Errorf("an open Writer holds %d KB", per>>10)
+	}
+	runtime.KeepAlive(writers)
+
+	if err := s.Close(now.Add(time.Minute)); err != nil {
+		t.Fatal(err)
 	}
 }
