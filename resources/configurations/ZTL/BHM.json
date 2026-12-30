@@ -33,7 +33,20 @@
     }
   },
   "facility_adaptations": {
-    "lists": { "ssa": { "system_altimeter": "KBHM" } },
+    "lists": {
+      "ssa": {
+        "system_altimeter": "KBHM"
+      },
+      "coordination": [
+        {
+          "id": "TCL",
+          "name": "TUSCALOOSA",
+          "airports": [
+            "KTCL"
+          ]
+        }
+      ]
+    },
     "configurations": {
       "STD": {
         "inbound_assignments": {
@@ -50,13 +63,79 @@
           "NULLS24": "1N",
           "NULLS6": "1N",
           "SHIMS": "1N",
-          "WANDS": "1S"
+          "WANDS": "1S",
+          "SAT-EKY": "1S",
+          "SAT-EET": "1S",
+          "SAT-PLR": "1E",
+          "SAT-ASN": "1E",
+          "SAT-ANB": "1E",
+          "SAT-JFX": "1W",
+          "SAT-TCL": "1W",
+          "SAT-GAD": "1E",
+          "SAT-BFZ": "1E",
+          "SAT-SCD": "1E",
+          "SAT-20A": "1E",
+          "DIODE24-GA": "1N",
+          "DIODE6-GA": "1N",
+          "WANDS-GA": "1S",
+          "SHIMS-I24": "1N",
+          "NESTS24-I24": "1N",
+          "LYMPH24-I24": "1N",
+          "HERKO24-I24": "1S",
+          "WANDS-I24": "1S",
+          "KIOSK24-I24": "1S",
+          "DIODE24-I24": "1N",
+          "NULLS24-I24": "1N",
+          "SHIMS-I6": "1N",
+          "NESTS6-I6": "1N",
+          "LYMPH6-I6": "1N",
+          "HERKO6-I6": "1S",
+          "WANDS-I6": "1S",
+          "KIOSK6-I6": "1S",
+          "DIODE6-I6": "1N",
+          "NULLS6-I6": "1N"
         },
         "departure_assignments": {
-          "KBHM": "1S"
+          "KBHM": "1S",
+          "KEKY": "1S",
+          "KEET": "1S",
+          "KPLR": "1E",
+          "KASN": "1E",
+          "KANB": "1E",
+          "KJFX": "1W",
+          "KTCL": "1W",
+          "KGAD": "1E",
+          "KBFZ": "1E",
+          "KSCD": "1E",
+          "20A": "1E"
         },
         "default_consolidation": {
-          "1S": ["1F", "1N"]
+          "1S": [
+            "1F",
+            "1N",
+            "1W",
+            "1E"
+          ]
+        },
+        "go_around_assignments": {
+          "KEKY": "1S",
+          "KEET": "1S",
+          "KPLR": "1E",
+          "KASN": "1E",
+          "KANB": "1E",
+          "KJFX": "1W",
+          "KTCL": "1W",
+          "KGAD": "1E",
+          "KBFZ": "1E",
+          "KSCD": "1E",
+          "20A": "1E"
+        },
+        "listed_positions": {
+          "1S": "Birmingham South / primary",
+          "1N": "Birmingham North",
+          "1F": "Birmingham Final",
+          "1W": "Western satellite airports",
+          "1E": "Eastern satellite airports"
         }
       }
     },
@@ -69,7 +148,12 @@
           "type": "polygon",
           "floor": 0,
           "ceiling": 3500,
-          "vertices": ["33.532504,-86.897208", "33.677967,-86.641151", "33.611529,-86.584176", "33.462847,-86.839472"]
+          "vertices": [
+            "33.532504,-86.897208",
+            "33.677967,-86.641151",
+            "33.611529,-86.584176",
+            "33.462847,-86.839472"
+          ]
         },
         {
           "id": "B NOCA2",
@@ -77,7 +161,12 @@
           "type": "polygon",
           "floor": 0,
           "ceiling": 3500,
-          "vertices": ["33.672883,-86.695616", "33.453065,-86.695274", "33.453311,-86.79461", "33.672271,-86.794879"]
+          "vertices": [
+            "33.672883,-86.695616",
+            "33.453065,-86.695274",
+            "33.453311,-86.79461",
+            "33.672271,-86.794879"
+          ]
         }
       ]
     },
@@ -134,7 +223,7 @@
       "RHETT": {},
       "VUZ": {}
     },
-    "video_map_file": "videomaps/ZTL-stars.mappack",
+    "video_map_file": "videomaps/BHM-2613.mappack",
     "coordination_fixes": {
       "EXIST": [
         {
@@ -198,31 +287,154 @@
         "video_maps": [
           "BHM MAIN",
           "BHM CLASS C",
-          "BHM EMERGENCY",
-          "BHM RNAV RUNWAY 06/24 APPROACH",
-          "BHM/TCL ANNEX",
           "BHM MINIMUM VECTORING ALTITUDE",
+          "BHM CIFP 2613 FINAL APPROACHES",
+          "TCL CIFP 2613 FINAL APPROACHES",
+          "EKY CIFP 2613 FINAL APPROACHES",
+          "EKY VOR RUNWAY 05 LEGACY",
+          "EET CIFP 2613 FINAL APPROACHES",
+          "GAD CIFP 2613 FINAL APPROACHES",
+          "ANB CIFP 2613 FINAL APPROACHES",
+          "ASN CIFP 2613 FINAL APPROACHES",
+          "JFX CIFP 2613 FINAL APPROACHES",
+          "PLR CIFP 2613 FINAL APPROACHES",
+          "BHM CIFP 2613 AIRPORT RUNWAYS",
+          "BHM CIFP 2613 REGIONAL FIXES",
+          "BHM CIFP 2613 REGIONAL NAVAIDS",
+          "BHM CIFP 2613 LOW AIRWAYS",
+          "BHM CIFP 2613 CLASS C BOUNDARIES",
+          "BHM EMERGENCY",
+          "BHM/TCL ANNEX",
           "BHM IFR MILITARY TRAINING ROUTES",
           "BHM EMERGENCY OBSTRUCTION VIDEO MAP",
           "BHM INTERSECTIONS",
           "BHM STADIUMS",
-          "BHM RNAV RUNWAY 18/36 APPROACHES",
           "BHM VORS WITHIN 250NM",
           "BHM ARRIVAL FIXES",
           "BHM DEPARTURE FIX LABELS",
           "BHM ARRIVAL FIX LABELS",
-          "BHM RNAV (RNP) Z RWY 24 APPROACH",
           "RWY 24/36 FINAL BOUNDARY",
-          "BHM RNAV (RNP) Z RWY 6 APPROACH",
           "RWY 24/18 FINAL BOUNDARY",
           "BHM INTERSECTIONS WITH NAMES",
-          "BHM SAT BOUNDARY"
+          "BHM SAT BOUNDARY",
+          "BFZ CIFP 2613 FINAL APPROACHES",
+          "SCD CIFP 2613 FINAL APPROACHES",
+          "20A CIFP 2613 FINAL APPROACHES",
+          "CMD CIFP 2613 FINAL APPROACHES",
+          "02A CIFP 2613 FINAL APPROACHES",
+          "4A6 CIFP 2613 FINAL APPROACHES"
         ]
       }
     },
     "datablocks": {
       "allow_long_scratchpad": true
-    }
+    },
+    "controllers": {
+      "1W": {
+        "flight_following_airspace": [
+          {
+            "type": "polygon",
+            "floor": 1000,
+            "ceiling": 10000,
+            "vertices": [
+              "34.016012,-87.547114",
+              "34.097807,-87.266613",
+              "34.097961,-87.150000",
+              "33.012605,-87.150000",
+              "33.013559,-87.395023",
+              "32.697185,-87.845609",
+              "33.040660,-87.981231",
+              "33.285407,-87.668884",
+              "33.443478,-87.614184"
+            ],
+            "id": "BHMFFW",
+            "description": "Birmingham West simulated VFR flight following"
+          }
+        ]
+      },
+      "1E": {
+        "flight_following_airspace": [
+          {
+            "type": "polygon",
+            "floor": 1000,
+            "ceiling": 10000,
+            "vertices": [
+              "34.237912,-86.450000",
+              "34.384801,-86.173579",
+              "34.101131,-85.848552",
+              "33.895384,-85.692687",
+              "33.859623,-85.814149",
+              "33.496608,-85.706441",
+              "33.265383,-85.997041",
+              "33.070260,-86.176833",
+              "33.036722,-86.450000"
+            ],
+            "id": "BHMFEE",
+            "description": "Birmingham East simulated VFR flight following"
+          }
+        ]
+      },
+      "1N": {
+        "flight_following_airspace": [
+          {
+            "type": "polygon",
+            "floor": 1000,
+            "ceiling": 10000,
+            "vertices": [
+              "34.097961,-87.150000",
+              "34.098540,-86.712274",
+              "34.237912,-86.450000",
+              "33.560000,-86.450000",
+              "33.560000,-87.150000"
+            ],
+            "id": "BHMFFN",
+            "description": "Birmingham North simulated VFR flight following"
+          }
+        ]
+      },
+      "1S": {
+        "flight_following_airspace": [
+          {
+            "type": "polygon",
+            "floor": 1000,
+            "ceiling": 10000,
+            "vertices": [
+              "33.560000,-86.450000",
+              "33.036722,-86.450000",
+              "32.969850,-86.994668",
+              "33.012473,-87.116141",
+              "33.012605,-87.150000",
+              "33.560000,-87.150000"
+            ],
+            "id": "BHMFFS",
+            "description": "Birmingham South simulated VFR flight following"
+          }
+        ]
+      }
+    },
+    "airspace_awareness": [
+      {
+        "fixes": [
+          "CHEHA",
+          "DAYVS",
+          "GQO",
+          "GUMMP",
+          "IGB",
+          "JOEYE",
+          "KELCC",
+          "LGC",
+          "MEI",
+          "MGM",
+          "MRICA",
+          "RHETT"
+        ],
+        "altitude_range": [
+          0,
+          0
+        ],
+        "receiving_controller": "C12"
+      }
+    ]
   },
   "handoff_ids": [
     {

@@ -36,12 +36,40 @@
           "DAYVS,JOEYE,KELCC,RHETT,MRICA,CHEHA,GUMMP": {
             "cleared_altitude": 4000,
             "sid": "BHM8"
+          },
+          "20A,KANB,KASN,KBFZ,KEET,KEKY,KGAD,KJFX,KPLR,KSCD,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KBHM-6/h238"
           }
         },
         "6": {
           "DAYVS,JOEYE,KELCC,RHETT,MRICA,CHEHA,GUMMP": {
             "cleared_altitude": 4000,
             "sid": "BHM8"
+          },
+          "20A,KANB,KASN,KBFZ,KEET,KEKY,KGAD,KJFX,KPLR,KSCD,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KBHM-24/h058"
+          }
+        },
+        "18": {
+          "DAYVS,JOEYE,KELCC,RHETT,MRICA,CHEHA,GUMMP": {
+            "cleared_altitude": 4000,
+            "sid": "BHM8"
+          },
+          "20A,KANB,KASN,KBFZ,KEET,KEKY,KGAD,KJFX,KPLR,KSCD,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KBHM-36/h183"
+          }
+        },
+        "36": {
+          "DAYVS,JOEYE,KELCC,RHETT,MRICA,CHEHA,GUMMP": {
+            "cleared_altitude": 4000,
+            "sid": "BHM8"
+          },
+          "20A,KANB,KASN,KBFZ,KEET,KEKY,KGAD,KJFX,KPLR,KSCD,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KBHM-18/h003"
           }
         }
       },
@@ -215,6 +243,160 @@
           "destination": "KDEN",
           "exit": "JOEYE",
           "waypoints": "JOEYE IGB LIT TUL GCK KIISS CLASH5"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "20A",
+          "exit": "20A",
+          "waypoints": "20A",
+          "altitude": 4000,
+          "scratchpad": "20A"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KANB",
+          "exit": "KANB",
+          "waypoints": "KANB",
+          "altitude": 4000,
+          "scratchpad": "ANB"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KASN",
+          "exit": "KASN",
+          "waypoints": "KASN",
+          "altitude": 4000,
+          "scratchpad": "ASN"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBFZ",
+          "exit": "KBFZ",
+          "waypoints": "KBFZ",
+          "altitude": 4000,
+          "scratchpad": "BFZ"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KEET",
+          "exit": "KEET",
+          "waypoints": "KEET",
+          "altitude": 4000,
+          "scratchpad": "EET"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KEKY",
+          "exit": "KEKY",
+          "waypoints": "KEKY",
+          "altitude": 4000,
+          "scratchpad": "EKY"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KGAD",
+          "exit": "KGAD",
+          "waypoints": "KGAD",
+          "altitude": 4000,
+          "scratchpad": "GAD"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KJFX",
+          "exit": "KJFX",
+          "waypoints": "KJFX",
+          "altitude": 4000,
+          "scratchpad": "JFX"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KPLR",
+          "exit": "KPLR",
+          "waypoints": "KPLR",
+          "altitude": 4000,
+          "scratchpad": "PLR"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KSCD",
+          "exit": "KSCD",
+          "waypoints": "KSCD",
+          "altitude": 4000,
+          "scratchpad": "SCD"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KTCL",
+          "exit": "KTCL",
+          "waypoints": "KTCL",
+          "altitude": 4000,
+          "scratchpad": "TCL"
         }
       ],
       "exit_categories": {
@@ -224,9 +406,1786 @@
         "MRICA": "ALL",
         "CHEHA": "ALL",
         "GUMMP": "ALL",
-        "DAYVS": "ALL"
+        "DAYVS": "ALL",
+        "20A": "LOCAL",
+        "KANB": "LOCAL",
+        "KASN": "LOCAL",
+        "KBFZ": "LOCAL",
+        "KEET": "LOCAL",
+        "KEKY": "LOCAL",
+        "KGAD": "LOCAL",
+        "KJFX": "LOCAL",
+        "KPLR": "LOCAL",
+        "KSCD": "LOCAL",
+        "KTCL": "LOCAL"
       },
-      "tower_list": 1
+      "tower_list": 1,
+      "departure_runways_as_one": [
+        "6,18,24,36"
+      ],
+      "traffic_routes": {
+        "arrivals": {
+          "KTYS": "GQO VUZ"
+        }
+      }
+    },
+    "KEKY": {
+      "vfr": {
+        "random_routes": {
+          "rate": 5,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G5": {
+          "cifp_id": "R5"
+        },
+        "G23": {
+          "cifp_id": "R23"
+        },
+        "I5": {
+          "cifp_id": "I5"
+        },
+        "V5": {
+          "full_name": "VOR Runway 5 (Legacy)",
+          "type": "VOR",
+          "runway": "5",
+          "waypoints": [
+            "OKW/a2500+/iaf _EKYBESSR/a2500/if _EKYDABRO/a2300/faf"
+          ]
+        }
+      },
+      "exit_categories": {
+        "JOEYE": "ALL",
+        "DAYVS": "ALL",
+        "KBHM": "LOCAL",
+        "KEET": "LOCAL",
+        "KJFX": "LOCAL",
+        "KPLR": "LOCAL",
+        "KTCL": "LOCAL"
+      },
+      "departure_routes": {
+        "5": {
+          "JOEYE,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KEKY-23/h053"
+          },
+          "KBHM,KEET,KJFX,KPLR,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KEKY-23/h053"
+          }
+        },
+        "23": {
+          "JOEYE,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KEKY-5/h233"
+          },
+          "KBHM,KEET,KJFX,KPLR,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KEKY-5/h233"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KTUP",
+          "exit": "JOEYE",
+          "waypoints": "JOEYE IGB",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KMEI",
+          "exit": "DAYVS",
+          "waypoints": "DAYVS MEI",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KEET",
+          "exit": "KEET",
+          "waypoints": "KEET",
+          "altitude": 5000,
+          "scratchpad": "EET"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KJFX",
+          "exit": "KJFX",
+          "waypoints": "KJFX",
+          "altitude": 5000,
+          "scratchpad": "JFX"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KPLR",
+          "exit": "KPLR",
+          "waypoints": "KPLR",
+          "altitude": 5000,
+          "scratchpad": "PLR"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KTCL",
+          "exit": "KTCL",
+          "waypoints": "KTCL",
+          "altitude": 5000,
+          "scratchpad": "TCL"
+        }
+      ]
+    },
+    "KEET": {
+      "vfr": {
+        "random_routes": {
+          "rate": 5,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G16": {
+          "cifp_id": "R16"
+        },
+        "G34": {
+          "cifp_id": "R34"
+        }
+      },
+      "exit_categories": {
+        "DAYVS": "ALL",
+        "GUMMP": "ALL",
+        "KBFZ": "LOCAL",
+        "KBHM": "LOCAL",
+        "KEKY": "LOCAL",
+        "KSCD": "LOCAL"
+      },
+      "departure_routes": {
+        "16": {
+          "DAYVS,GUMMP": {
+            "cleared_altitude": 4000,
+            "waypoints": "KEET-34/h160"
+          },
+          "KBFZ,KBHM,KEKY,KSCD": {
+            "cleared_altitude": 4000,
+            "waypoints": "KEET-34/h160"
+          }
+        },
+        "34": {
+          "DAYVS,GUMMP": {
+            "cleared_altitude": 4000,
+            "waypoints": "KEET-16/h340"
+          },
+          "KBFZ,KBHM,KEKY,KSCD": {
+            "cleared_altitude": 4000,
+            "waypoints": "KEET-16/h340"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KMGM",
+          "exit": "DAYVS",
+          "waypoints": "DAYVS MGM",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KATL",
+          "exit": "GUMMP",
+          "waypoints": "GUMMP DRSDN",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBFZ",
+          "exit": "KBFZ",
+          "waypoints": "KBFZ",
+          "altitude": 5000,
+          "scratchpad": "BFZ"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KEKY",
+          "exit": "KEKY",
+          "waypoints": "KEKY",
+          "altitude": 5000,
+          "scratchpad": "EKY"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KSCD",
+          "exit": "KSCD",
+          "waypoints": "KSCD",
+          "altitude": 5000,
+          "scratchpad": "SCD"
+        }
+      ]
+    },
+    "KPLR": {
+      "vfr": {
+        "random_routes": {
+          "rate": 3,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G3": {
+          "cifp_id": "R3"
+        },
+        "G21": {
+          "cifp_id": "R21"
+        }
+      },
+      "exit_categories": {
+        "GUMMP": "ALL",
+        "MRICA": "ALL",
+        "KASN": "LOCAL",
+        "KBHM": "LOCAL",
+        "KEKY": "LOCAL",
+        "KGAD": "LOCAL"
+      },
+      "departure_routes": {
+        "3": {
+          "GUMMP,MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "KPLR-21/h026"
+          },
+          "KASN,KBHM,KEKY,KGAD": {
+            "cleared_altitude": 4000,
+            "waypoints": "KPLR-21/h026"
+          }
+        },
+        "21": {
+          "GUMMP,MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "KPLR-3/h206"
+          },
+          "KASN,KBHM,KEKY,KGAD": {
+            "cleared_altitude": 4000,
+            "waypoints": "KPLR-3/h206"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KATL",
+          "exit": "GUMMP",
+          "waypoints": "GUMMP DRSDN",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KCHA",
+          "exit": "MRICA",
+          "waypoints": "MRICA GAD",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KASN",
+          "exit": "KASN",
+          "waypoints": "KASN",
+          "altitude": 5000,
+          "scratchpad": "ASN"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KEKY",
+          "exit": "KEKY",
+          "waypoints": "KEKY",
+          "altitude": 5000,
+          "scratchpad": "EKY"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KGAD",
+          "exit": "KGAD",
+          "waypoints": "KGAD",
+          "altitude": 5000,
+          "scratchpad": "GAD"
+        }
+      ],
+      "traffic_routes": {
+        "arrivals": {
+          "KFYM": "GAD"
+        }
+      }
+    },
+    "KASN": {
+      "vfr": {
+        "random_routes": {
+          "rate": 3,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G4": {
+          "cifp_id": "R4"
+        },
+        "G22": {
+          "cifp_id": "R22"
+        },
+        "IY4": {
+          "cifp_id": "IY4"
+        },
+        "IZ4": {
+          "cifp_id": "IZ4"
+        }
+      },
+      "exit_categories": {
+        "GUMMP": "ALL",
+        "MRICA": "ALL",
+        "KANB": "LOCAL",
+        "KBHM": "LOCAL",
+        "KPLR": "LOCAL",
+        "KSCD": "LOCAL"
+      },
+      "departure_routes": {
+        "4": {
+          "GUMMP,MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "KASN-22/h038"
+          },
+          "KANB,KBHM,KPLR,KSCD": {
+            "cleared_altitude": 4000,
+            "waypoints": "KASN-22/h038"
+          }
+        },
+        "22": {
+          "GUMMP,MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "KASN-4/h218"
+          },
+          "KANB,KBHM,KPLR,KSCD": {
+            "cleared_altitude": 4000,
+            "waypoints": "KASN-4/h218"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KATL",
+          "exit": "GUMMP",
+          "waypoints": "GUMMP DRSDN",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KCHA",
+          "exit": "MRICA",
+          "waypoints": "MRICA GAD",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KANB",
+          "exit": "KANB",
+          "waypoints": "KANB",
+          "altitude": 5000,
+          "scratchpad": "ANB"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KPLR",
+          "exit": "KPLR",
+          "waypoints": "KPLR",
+          "altitude": 5000,
+          "scratchpad": "PLR"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KSCD",
+          "exit": "KSCD",
+          "waypoints": "KSCD",
+          "altitude": 5000,
+          "scratchpad": "SCD"
+        }
+      ]
+    },
+    "KANB": {
+      "vfr": {
+        "random_routes": {
+          "rate": 4,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G5": {
+          "cifp_id": "R5"
+        },
+        "G23": {
+          "cifp_id": "R23"
+        },
+        "IY5": {
+          "cifp_id": "IY5"
+        },
+        "IZ5": {
+          "cifp_id": "IZ5"
+        }
+      },
+      "exit_categories": {
+        "GUMMP": "ALL",
+        "MRICA": "ALL",
+        "KASN": "LOCAL",
+        "KBHM": "LOCAL",
+        "KGAD": "LOCAL",
+        "KTCL": "LOCAL",
+        "GQO": "ALL",
+        "LGC": "ALL"
+      },
+      "departure_routes": {
+        "5": {
+          "GUMMP,MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "KANB-23/h052"
+          },
+          "KASN,KBHM,KGAD,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KANB-23/h052"
+          },
+          "GQO,LGC": {
+            "cleared_altitude": 4000,
+            "waypoints": "KANB-23/h052"
+          }
+        },
+        "23": {
+          "GUMMP,MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "KANB-5/h232"
+          },
+          "KASN,KBHM,KGAD,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KANB-5/h232"
+          },
+          "GQO,LGC": {
+            "cleared_altitude": 4000,
+            "waypoints": "KANB-5/h232"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            },
+            {
+              "icao": "n",
+              "fleet": "GAturbine"
+            }
+          ],
+          "destination": "KATL",
+          "exit": "GUMMP",
+          "waypoints": "GUMMP DRSDN",
+          "altitude": [
+            8000,
+            10000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            },
+            {
+              "icao": "n",
+              "fleet": "GAturbine"
+            }
+          ],
+          "destination": "KCHA",
+          "exit": "MRICA",
+          "waypoints": "MRICA GAD",
+          "altitude": [
+            8000,
+            10000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KASN",
+          "exit": "KASN",
+          "waypoints": "KASN",
+          "altitude": 5000,
+          "scratchpad": "ASN"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KGAD",
+          "exit": "KGAD",
+          "waypoints": "KGAD",
+          "altitude": 5000,
+          "scratchpad": "GAD"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KTCL",
+          "exit": "KTCL",
+          "waypoints": "KTCL",
+          "altitude": 5000,
+          "scratchpad": "TCL"
+        },
+        {
+          "description": "Additional GA city pair for historical matching and scenario traffic",
+          "airlines": [
+            {
+              "icao": "n",
+              "types": [
+                "FA20"
+              ]
+            }
+          ],
+          "destination": "KPTK",
+          "exit": "GQO",
+          "waypoints": "GQO"
+        },
+        {
+          "description": "Additional GA city pair for historical matching and scenario traffic",
+          "airlines": [
+            {
+              "icao": "n",
+              "types": [
+                "E55P"
+              ]
+            }
+          ],
+          "destination": "KDJT",
+          "exit": "LGC",
+          "waypoints": "LGC"
+        }
+      ],
+      "traffic_routes": {
+        "departures": {
+          "KPTK": "GQO",
+          "KDJT": "LGC"
+        }
+      }
+    },
+    "KJFX": {
+      "vfr": {
+        "random_routes": {
+          "rate": 3,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G9": {
+          "cifp_id": "R9"
+        },
+        "G27": {
+          "cifp_id": "R27"
+        },
+        "I27": {
+          "cifp_id": "I27"
+        }
+      },
+      "exit_categories": {
+        "JOEYE": "ALL",
+        "DAYVS": "ALL",
+        "KBHM": "LOCAL",
+        "KEKY": "LOCAL",
+        "KGAD": "LOCAL",
+        "KTCL": "LOCAL"
+      },
+      "departure_routes": {
+        "9": {
+          "JOEYE,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KJFX-27/h093"
+          },
+          "KBHM,KEKY,KGAD,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KJFX-27/h093"
+          }
+        },
+        "27": {
+          "JOEYE,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KJFX-9/h273"
+          },
+          "KBHM,KEKY,KGAD,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KJFX-9/h273"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KTUP",
+          "exit": "JOEYE",
+          "waypoints": "JOEYE IGB",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KMEI",
+          "exit": "DAYVS",
+          "waypoints": "DAYVS MEI",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KEKY",
+          "exit": "KEKY",
+          "waypoints": "KEKY",
+          "altitude": 5000,
+          "scratchpad": "EKY"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KGAD",
+          "exit": "KGAD",
+          "waypoints": "KGAD",
+          "altitude": 5000,
+          "scratchpad": "GAD"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KTCL",
+          "exit": "KTCL",
+          "waypoints": "KTCL",
+          "altitude": 5000,
+          "scratchpad": "TCL"
+        }
+      ]
+    },
+    "KTCL": {
+      "vfr": {
+        "random_routes": {
+          "rate": 5,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G4": {
+          "cifp_id": "R4"
+        },
+        "G22": {
+          "cifp_id": "R22"
+        },
+        "G12": {
+          "cifp_id": "R12"
+        },
+        "G30": {
+          "cifp_id": "R30"
+        },
+        "I4": {
+          "cifp_id": "I4"
+        }
+      },
+      "tower_list": 2,
+      "hold_for_release": true,
+      "exit_categories": {
+        "JOEYE": "ALL",
+        "DAYVS": "ALL",
+        "KANB": "LOCAL",
+        "KBHM": "LOCAL",
+        "KEKY": "LOCAL",
+        "KGAD": "LOCAL",
+        "KJFX": "LOCAL",
+        "IGB": "ALL",
+        "MEI": "ALL",
+        "MGM": "ALL"
+      },
+      "departure_routes": {
+        "4": {
+          "JOEYE,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-22/h044"
+          },
+          "KANB,KBHM,KEKY,KGAD,KJFX": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-22/h044"
+          },
+          "IGB,MEI,MGM": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-22/h044"
+          }
+        },
+        "22": {
+          "JOEYE,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-4/h224"
+          },
+          "KANB,KBHM,KEKY,KGAD,KJFX": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-4/h224"
+          },
+          "IGB,MEI,MGM": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-4/h224"
+          }
+        },
+        "12": {
+          "JOEYE,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-30/h120"
+          },
+          "KANB,KBHM,KEKY,KGAD,KJFX": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-30/h120"
+          },
+          "IGB,MEI,MGM": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-30/h120"
+          }
+        },
+        "30": {
+          "JOEYE,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-12/h300"
+          },
+          "KANB,KBHM,KEKY,KGAD,KJFX": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-12/h300"
+          },
+          "IGB,MEI,MGM": {
+            "cleared_altitude": 4000,
+            "waypoints": "KTCL-12/h300"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KTUP",
+          "exit": "JOEYE",
+          "waypoints": "JOEYE IGB",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KMEI",
+          "exit": "DAYVS",
+          "waypoints": "DAYVS MEI",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KANB",
+          "exit": "KANB",
+          "waypoints": "KANB",
+          "altitude": 5000,
+          "scratchpad": "ANB"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KEKY",
+          "exit": "KEKY",
+          "waypoints": "KEKY",
+          "altitude": 5000,
+          "scratchpad": "EKY"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KGAD",
+          "exit": "KGAD",
+          "waypoints": "KGAD",
+          "altitude": 5000,
+          "scratchpad": "GAD"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KJFX",
+          "exit": "KJFX",
+          "waypoints": "KJFX",
+          "altitude": 5000,
+          "scratchpad": "JFX"
+        },
+        {
+          "description": "Additional GA city pair for historical matching and scenario traffic",
+          "airlines": [
+            {
+              "icao": "n",
+              "types": [
+                "E55P"
+              ]
+            }
+          ],
+          "destination": "KTMB",
+          "exit": "MGM",
+          "waypoints": "MGM"
+        },
+        {
+          "description": "Additional GA city pair for historical matching and scenario traffic",
+          "airlines": [
+            {
+              "icao": "n",
+              "types": [
+                "S22T"
+              ]
+            }
+          ],
+          "destination": "KSHV",
+          "exit": "MEI",
+          "waypoints": "MEI"
+        },
+        {
+          "description": "Additional GA city pair for historical matching and scenario traffic",
+          "airlines": [
+            {
+              "icao": "n",
+              "types": [
+                "GLF4"
+              ]
+            }
+          ],
+          "destination": "KAPA",
+          "exit": "IGB",
+          "waypoints": "IGB"
+        },
+        {
+          "description": "Additional GA city pair for historical matching and scenario traffic",
+          "airlines": [
+            {
+              "icao": "n",
+              "types": [
+                "C182"
+              ]
+            }
+          ],
+          "destination": "KECP",
+          "exit": "MGM",
+          "waypoints": "MGM"
+        }
+      ],
+      "traffic_routes": {
+        "departures": {
+          "KTMB": "MGM",
+          "KSHV": "MEI",
+          "KAPA": "IGB",
+          "KECP": "MGM"
+        },
+        "arrivals": {
+          "KPHF": "GAD VUZ",
+          "KCLT": "GAD VUZ"
+        }
+      }
+    },
+    "KGAD": {
+      "vfr": {
+        "random_routes": {
+          "rate": 4,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G6": {
+          "cifp_id": "R6"
+        },
+        "G24": {
+          "cifp_id": "R24"
+        },
+        "I24": {
+          "cifp_id": "I24"
+        }
+      },
+      "exit_categories": {
+        "MRICA": "ALL",
+        "GUMMP": "ALL",
+        "20A": "LOCAL",
+        "KANB": "LOCAL",
+        "KBFZ": "LOCAL",
+        "KBHM": "LOCAL",
+        "KJFX": "LOCAL",
+        "KPLR": "LOCAL",
+        "KTCL": "LOCAL"
+      },
+      "departure_routes": {
+        "6": {
+          "MRICA,GUMMP": {
+            "cleared_altitude": 4000,
+            "waypoints": "KGAD-24/h064"
+          },
+          "20A,KANB,KBFZ,KBHM,KJFX,KPLR,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KGAD-24/h064"
+          }
+        },
+        "24": {
+          "MRICA,GUMMP": {
+            "cleared_altitude": 4000,
+            "waypoints": "KGAD-6/h244"
+          },
+          "20A,KANB,KBFZ,KBHM,KJFX,KPLR,KTCL": {
+            "cleared_altitude": 4000,
+            "waypoints": "KGAD-6/h244"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            },
+            {
+              "icao": "n",
+              "fleet": "GAturbine"
+            }
+          ],
+          "destination": "KCHA",
+          "exit": "MRICA",
+          "waypoints": "MRICA GAD",
+          "altitude": [
+            8000,
+            10000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            },
+            {
+              "icao": "n",
+              "fleet": "GAturbine"
+            }
+          ],
+          "destination": "KATL",
+          "exit": "GUMMP",
+          "waypoints": "GUMMP DRSDN",
+          "altitude": [
+            8000,
+            10000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "20A",
+          "exit": "20A",
+          "waypoints": "20A",
+          "altitude": 5000,
+          "scratchpad": "20A"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KANB",
+          "exit": "KANB",
+          "waypoints": "KANB",
+          "altitude": 5000,
+          "scratchpad": "ANB"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBFZ",
+          "exit": "KBFZ",
+          "waypoints": "KBFZ",
+          "altitude": 5000,
+          "scratchpad": "BFZ"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KJFX",
+          "exit": "KJFX",
+          "waypoints": "KJFX",
+          "altitude": 5000,
+          "scratchpad": "JFX"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KPLR",
+          "exit": "KPLR",
+          "waypoints": "KPLR",
+          "altitude": 5000,
+          "scratchpad": "PLR"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KTCL",
+          "exit": "KTCL",
+          "waypoints": "KTCL",
+          "altitude": 5000,
+          "scratchpad": "TCL"
+        }
+      ],
+      "traffic_routes": {
+        "arrivals": {
+          "KRDU": "GAD"
+        }
+      }
+    },
+    "KBFZ": {
+      "vfr": {
+        "random_routes": {
+          "rate": 3,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G5": {
+          "cifp_id": "R5"
+        },
+        "G23": {
+          "cifp_id": "R23"
+        }
+      },
+      "exit_categories": {
+        "MRICA": "ALL",
+        "20A": "LOCAL",
+        "KBHM": "LOCAL",
+        "KEET": "LOCAL",
+        "KGAD": "LOCAL"
+      },
+      "departure_routes": {
+        "5": {
+          "MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "KBFZ-23/h050"
+          },
+          "20A,KBHM,KEET,KGAD": {
+            "cleared_altitude": 4000,
+            "waypoints": "KBFZ-23/h050"
+          }
+        },
+        "23": {
+          "MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "KBFZ-5/h230"
+          },
+          "20A,KBHM,KEET,KGAD": {
+            "cleared_altitude": 4000,
+            "waypoints": "KBFZ-5/h230"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KCHA",
+          "exit": "MRICA",
+          "waypoints": "MRICA GAD",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBNA",
+          "exit": "MRICA",
+          "waypoints": "MRICA GAD",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "20A",
+          "exit": "20A",
+          "waypoints": "20A",
+          "altitude": 5000,
+          "scratchpad": "20A"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KEET",
+          "exit": "KEET",
+          "waypoints": "KEET",
+          "altitude": 5000,
+          "scratchpad": "EET"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "lightGA"
+            }
+          ],
+          "destination": "KGAD",
+          "exit": "KGAD",
+          "waypoints": "KGAD",
+          "altitude": 5000,
+          "scratchpad": "GAD"
+        }
+      ]
+    },
+    "KSCD": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "lightGA"
+        }
+      },
+      "approaches": {
+        "G9": {
+          "cifp_id": "R9"
+        },
+        "G27": {
+          "cifp_id": "R27"
+        }
+      },
+      "exit_categories": {
+        "GUMMP": "ALL",
+        "DAYVS": "ALL",
+        "KASN": "LOCAL",
+        "KBHM": "LOCAL",
+        "KEET": "LOCAL"
+      },
+      "departure_routes": {
+        "9": {
+          "GUMMP,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KSCD-27/h094"
+          },
+          "KASN,KBHM,KEET": {
+            "cleared_altitude": 4000,
+            "waypoints": "KSCD-27/h094"
+          }
+        },
+        "27": {
+          "GUMMP,DAYVS": {
+            "cleared_altitude": 4000,
+            "waypoints": "KSCD-9/h274"
+          },
+          "KASN,KBHM,KEET": {
+            "cleared_altitude": 4000,
+            "waypoints": "KSCD-9/h274"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KATL",
+          "exit": "GUMMP",
+          "waypoints": "GUMMP DRSDN",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KMGM",
+          "exit": "DAYVS",
+          "waypoints": "DAYVS MGM",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KASN",
+          "exit": "KASN",
+          "waypoints": "KASN",
+          "altitude": 5000,
+          "scratchpad": "ASN"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KEET",
+          "exit": "KEET",
+          "waypoints": "KEET",
+          "altitude": 5000,
+          "scratchpad": "EET"
+        }
+      ]
+    },
+    "20A": {
+      "vfr": {
+        "random_routes": {
+          "rate": 1.5,
+          "fleet": "GAsinglepiston"
+        }
+      },
+      "approaches": {
+        "G6": {
+          "cifp_id": "R6"
+        },
+        "G24": {
+          "cifp_id": "R24"
+        }
+      },
+      "exit_categories": {
+        "MRICA": "ALL",
+        "KBFZ": "LOCAL",
+        "KBHM": "LOCAL",
+        "KGAD": "LOCAL"
+      },
+      "departure_routes": {
+        "6": {
+          "MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "20A-24/h058"
+          },
+          "KBFZ,KBHM,KGAD": {
+            "cleared_altitude": 4000,
+            "waypoints": "20A-24/h058"
+          }
+        },
+        "24": {
+          "MRICA": {
+            "cleared_altitude": 4000,
+            "waypoints": "20A-6/h238"
+          },
+          "KBFZ,KBHM,KGAD": {
+            "cleared_altitude": 4000,
+            "waypoints": "20A-6/h238"
+          }
+        }
+      },
+      "departures": [
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KCHA",
+          "exit": "MRICA",
+          "waypoints": "MRICA GAD",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KBNA",
+          "exit": "MRICA",
+          "waypoints": "MRICA GAD",
+          "altitude": [
+            6000,
+            8000
+          ]
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KBFZ",
+          "exit": "KBFZ",
+          "waypoints": "KBFZ",
+          "altitude": 5000,
+          "scratchpad": "BFZ"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KBHM",
+          "exit": "KBHM",
+          "waypoints": "KBHM",
+          "altitude": 4000,
+          "scratchpad": "BHM"
+        },
+        {
+          "description": "Local IFR - within Birmingham TRACON",
+          "airlines": [
+            {
+              "icao": "n",
+              "fleet": "GAsinglepiston"
+            }
+          ],
+          "destination": "KGAD",
+          "exit": "KGAD",
+          "waypoints": "KGAD",
+          "altitude": 5000,
+          "scratchpad": "GAD"
+        }
+      ]
+    },
+    "KCMD": {
+      "vfr": {
+        "random_routes": {
+          "rate": 3,
+          "fleet": "lightGA"
+        }
+      }
+    },
+    "02A": {
+      "vfr": {
+        "random_routes": {
+          "rate": 1.5,
+          "fleet": "GAsinglepiston"
+        }
+      }
+    },
+    "4A6": {
+      "vfr": {
+        "random_routes": {
+          "rate": 1,
+          "fleet": "GAsinglepiston"
+        }
+      }
     }
   },
   "airspace": {
@@ -254,7 +2213,9 @@
     "volumes": {
       "BHMAPP": [
         {
-          "boundaries": ["BHMAPP0100"],
+          "boundaries": [
+            "BHMAPP0100"
+          ],
           "lower": 0,
           "upper": 10000
         }
@@ -267,25 +2228,24 @@
         {
           "waypoints": "CIVMA/ho DIODE/s250/h211",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. DIODE",
+          "flight_strip_route": "DIODE",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
                 "icao": "JIA",
                 "airport": "KORD"
-              },
-              {
-                "icao": "EJA",
-                "airport": "KMDW"
               }
             ]
-          }
+          },
+          "scratchpad": "DIOD"
         }
       ]
     },
@@ -294,25 +2254,24 @@
         {
           "waypoints": "CIVMA/ho DIODE/s250/h211",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. DIODE",
+          "flight_strip_route": "DIODE",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
                 "icao": "JIA",
                 "airport": "KORD"
-              },
-              {
-                "icao": "EJA",
-                "airport": "KMDW"
               }
             ]
-          }
+          },
+          "scratchpad": "DIOD"
         }
       ]
     },
@@ -321,13 +2280,15 @@
         {
           "waypoints": "IXUSE/ho HERKO/s250/h13",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. HERKO",
+          "flight_strip_route": "HERKO",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -339,7 +2300,8 @@
                 "airport": "KMGM"
               }
             ]
-          }
+          },
+          "scratchpad": "HERK"
         }
       ]
     },
@@ -348,13 +2310,15 @@
         {
           "waypoints": "IXUSE/ho HERKO/s250/h13",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. HERKO",
+          "flight_strip_route": "HERKO",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -366,7 +2330,8 @@
                 "airport": "KMGM"
               }
             ]
-          }
+          },
+          "scratchpad": "HERK"
         }
       ]
     },
@@ -375,13 +2340,15 @@
         {
           "waypoints": "KOCEY/ho KIOSK/s250/h272",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. KIOSK",
+          "flight_strip_route": "KIOSK",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -400,7 +2367,8 @@
                 "airport": "KJFK"
               }
             ]
-          }
+          },
+          "scratchpad": "KIOS"
         }
       ]
     },
@@ -409,13 +2377,15 @@
         {
           "waypoints": "KOCEY/ho KIOSK/h272",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. KIOSK",
+          "flight_strip_route": "KIOSK",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -439,7 +2409,8 @@
                 "airport": "KJFK"
               }
             ]
-          }
+          },
+          "scratchpad": "KIOS"
         }
       ]
     },
@@ -448,13 +2419,15 @@
         {
           "waypoints": "LBY MEI BOYDD/ho LYMPH/s250/h71",
           "cruise_altitude": 34000,
-          "flight_strip_route": "/. LYMPH",
+          "flight_strip_route": "LYMPH",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -468,7 +2441,8 @@
                 "airport": "KORD"
               }
             ]
-          }
+          },
+          "scratchpad": "LYMP"
         }
       ]
     },
@@ -477,13 +2451,15 @@
         {
           "waypoints": "LBY MEI BOYDD/ho LYMPH/s250/h71",
           "cruise_altitude": 34000,
-          "flight_strip_route": "/. LYMPH",
+          "flight_strip_route": "LYMPH",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -497,7 +2473,8 @@
                 "airport": "KORD"
               }
             ]
-          }
+          },
+          "scratchpad": "LYMP"
         }
       ]
     },
@@ -506,13 +2483,15 @@
         {
           "waypoints": "BESOM/ho NESTS/s250/h99",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. NESTS",
+          "flight_strip_route": "NESTS",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -524,7 +2503,8 @@
                 "airport": "KDAL"
               }
             ]
-          }
+          },
+          "scratchpad": "NEST"
         }
       ]
     },
@@ -533,13 +2513,15 @@
         {
           "waypoints": "BESOM/ho NESTS/s250/h99",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. NESTS",
+          "flight_strip_route": "NESTS",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -551,7 +2533,8 @@
                 "airport": "KDAL"
               }
             ]
-          }
+          },
+          "scratchpad": "NEST"
         }
       ]
     },
@@ -560,13 +2543,15 @@
         {
           "waypoints": "QECKE/ho NULLS/s250/h166",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. NULLS",
+          "flight_strip_route": "NULLS",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -584,7 +2569,8 @@
                 "airport": "KMEM"
               }
             ]
-          }
+          },
+          "scratchpad": "NULL"
         }
       ]
     },
@@ -593,13 +2579,15 @@
         {
           "waypoints": "QECKE/ho NULLS/s250/h166",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. NULLS",
+          "flight_strip_route": "NULLS",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -617,7 +2605,8 @@
                 "airport": "KMEM"
               }
             ]
-          }
+          },
+          "scratchpad": "NULL"
         }
       ]
     },
@@ -626,13 +2615,15 @@
         {
           "waypoints": "EXIST/ho SHIMS/h122",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. EXIST SHIMS",
+          "flight_strip_route": "EXIST SHIMS",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
@@ -648,7 +2639,8 @@
                 "airport": "KMCI"
               }
             ]
-          }
+          },
+          "scratchpad": "SHIM"
         }
       ]
     },
@@ -657,134 +2649,5547 @@
         {
           "waypoints": "FAYEZ/ho WANDS/h326",
           "cruise_altitude": 36000,
-          "flight_strip_route": "/. WANDS",
+          "flight_strip_route": "WANDS",
           "initial_controller": "C43",
           "initial_altitude": 11000,
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": ["KBHM"],
+          "airports": [
+            "KBHM"
+          ],
           "airlines": {
             "KBHM": [
               {
                 "icao": "JIA",
                 "airport": "KTLH"
+              }
+            ]
+          },
+          "scratchpad": "WAND"
+        }
+      ]
+    },
+    "SAT-EKY": {
+      "arrivals": [
+        {
+          "description": "Bessemer synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATEKYIN _SATEKYHO/ho _SATEKYVX/h033",
+          "flight_strip_route": "/. _SATEKYHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "KEKY"
+          ],
+          "airlines": {
+            "KEKY": [
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KTUP"
               },
               {
-                "icao": "EJA",
-                "airport": "KBTR"
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KMEI"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KJAN"
               }
             ]
           }
         }
       ]
+    },
+    "SAT-EET": {
+      "arrivals": [
+        {
+          "description": "Shelby County synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATEETIN _SATEETHO/ho _SATEETVX/h067",
+          "flight_strip_route": "/. _SATEETHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "KEET"
+          ],
+          "airlines": {
+            "KEET": [
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KMGM"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KPNS"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KDHN"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SAT-PLR": {
+      "arrivals": [
+        {
+          "description": "St Clair County synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATPLRIN _SATPLRHO/ho _SATPLRVX/h274",
+          "flight_strip_route": "/. _SATPLRHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "KPLR"
+          ],
+          "airlines": {
+            "KPLR": [
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KATL"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KRMG"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KAHN"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Simulated KFYM to KPLR historical GA feeder",
+          "aircraft": "prop",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_HISTPLRIN _HISTPLRHO/ho _HISTPLRVX/h173",
+          "flight_strip_route": "/. _HISTPLRHO",
+          "initial_controller": "C43",
+          "initial_altitude": 7000,
+          "assigned_altitude": 6000,
+          "cruise_altitude": 7000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "KPLR"
+          ],
+          "airlines": {
+            "KPLR": [
+              {
+                "icao": "n",
+                "types": [
+                  "SR22"
+                ],
+                "airport": "KFYM"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SAT-ASN": {
+      "arrivals": [
+        {
+          "description": "Talladega synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATASNIN _SATASNHO/ho _SATASNVX/h212",
+          "flight_strip_route": "/. _SATASNHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "KASN"
+          ],
+          "airlines": {
+            "KASN": [
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KATL"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KRMG"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KAHN"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SAT-ANB": {
+      "arrivals": [
+        {
+          "description": "Anniston synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATANBIN _SATANBHO/ho _SATANBVX/h181",
+          "flight_strip_route": "/. _SATANBHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 160,
+          "expect_approach": null,
+          "airports": [
+            "KANB"
+          ],
+          "airlines": {
+            "KANB": [
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KATL"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAturbine",
+                "airport": "KATL"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KRMG"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAturbine",
+                "airport": "KRMG"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KAHN"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAturbine",
+                "airport": "KAHN"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SAT-JFX": {
+      "arrivals": [
+        {
+          "description": "Walker County synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATJFXIN _SATJFXHO/ho _SATJFXVX/h039",
+          "flight_strip_route": "/. _SATJFXHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "KJFX"
+          ],
+          "airlines": {
+            "KJFX": [
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KTUP"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KMEI"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KJAN"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SAT-TCL": {
+      "arrivals": [
+        {
+          "description": "Tuscaloosa synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATTCLIN _SATTCLHO/ho _SATTCLVX/h037",
+          "flight_strip_route": "/. _SATTCLHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "KTCL"
+          ],
+          "airlines": {
+            "KTCL": [
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KTUP"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KMEI"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KJAN"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Tuscaloosa northeast historical business jet vector arrival",
+          "aircraft": "jet",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_HISTTCLNEIN _HISTTCLNEHO/ho _HISTTCLNEVX/h238",
+          "flight_strip_route": "/. _HISTTCLNEHO",
+          "initial_controller": "C43",
+          "initial_altitude": 10000,
+          "assigned_altitude": 8000,
+          "cruise_altitude": 10000,
+          "initial_speed": 220,
+          "expect_approach": null,
+          "airports": [
+            "KTCL"
+          ],
+          "airlines": {
+            "KTCL": [
+              {
+                "icao": "n",
+                "types": [
+                  "GLF4"
+                ],
+                "airport": "KPHF"
+              },
+              {
+                "icao": "n",
+                "types": [
+                  "C68A"
+                ],
+                "airport": "KCLT"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SAT-GAD": {
+      "arrivals": [
+        {
+          "description": "Northeast Alabama Regional synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATGADIN _SATGADHO/ho _SATGADVX/h177",
+          "flight_strip_route": "/. _SATGADHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 160,
+          "expect_approach": null,
+          "airports": [
+            "KGAD"
+          ],
+          "airlines": {
+            "KGAD": [
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KCHA"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAturbine",
+                "airport": "KCHA"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KRMG"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAturbine",
+                "airport": "KRMG"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KATL"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAturbine",
+                "airport": "KATL"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Simulated KRDU to KGAD historical GA feeder",
+          "aircraft": "jet",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_HISTGADIN _HISTGADHO/ho _HISTGADVX/h256",
+          "flight_strip_route": "/. _HISTGADHO",
+          "initial_controller": "C43",
+          "initial_altitude": 9000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 9000,
+          "initial_speed": 180,
+          "expect_approach": null,
+          "airports": [
+            "KGAD"
+          ],
+          "airlines": {
+            "KGAD": [
+              {
+                "icao": "n",
+                "types": [
+                  "C510"
+                ],
+                "airport": "KRDU"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SAT-BFZ": {
+      "arrivals": [
+        {
+          "description": "Albertville synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATBFZIN _SATBFZHO/ho _SATBFZVX/h305",
+          "flight_strip_route": "/. _SATBFZHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "KBFZ"
+          ],
+          "airlines": {
+            "KBFZ": [
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KCHA"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KBNA"
+              },
+              {
+                "icao": "n",
+                "fleet": "lightGA",
+                "airport": "KRMG"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SAT-SCD": {
+      "arrivals": [
+        {
+          "description": "Sylacauga synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SATSCDIN _SATSCDHO/ho _SATSCDVX/h229",
+          "flight_strip_route": "/. _SATSCDHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "KSCD"
+          ],
+          "airlines": {
+            "KSCD": [
+              {
+                "icao": "n",
+                "fleet": "GAsinglepiston",
+                "airport": "KMGM"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAsinglepiston",
+                "airport": "KATL"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAsinglepiston",
+                "airport": "KAUO"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SAT-20A": {
+      "arrivals": [
+        {
+          "description": "Robbins Field synthetic IFR vector arrival",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_SAT20AIN _SAT20AHO/ho _SAT20AVX/h220",
+          "flight_strip_route": "/. _SAT20AHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 7000,
+          "cruise_altitude": 8000,
+          "initial_speed": 140,
+          "expect_approach": null,
+          "airports": [
+            "20A"
+          ],
+          "airlines": {
+            "20A": [
+              {
+                "icao": "n",
+                "fleet": "GAsinglepiston",
+                "airport": "KCHA"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAsinglepiston",
+                "airport": "KBNA"
+              },
+              {
+                "icao": "n",
+                "fleet": "GAsinglepiston",
+                "airport": "KRMG"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "DIODE24-GA": {
+      "arrivals": [
+        {
+          "waypoints": "CIVMA/ho DIODE/s250/h211",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "DIODE",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "EJA",
+                "airport": "KMDW"
+              }
+            ]
+          },
+          "scratchpad": "DIOD"
+        },
+        {
+          "description": "Simulated KTYS to KBHM historical GA feeder",
+          "aircraft": "prop",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_HISTBHMIN _HISTBHMHO/ho _HISTBHMVX/h229",
+          "flight_strip_route": "/. _HISTBHMHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 6000,
+          "cruise_altitude": 8000,
+          "initial_speed": 145,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "n",
+                "types": [
+                  "SR22"
+                ],
+                "airport": "KTYS"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "DIODE6-GA": {
+      "arrivals": [
+        {
+          "waypoints": "CIVMA/ho DIODE/s250/h211",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "DIODE",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "EJA",
+                "airport": "KMDW"
+              }
+            ]
+          },
+          "scratchpad": "DIOD"
+        },
+        {
+          "description": "Simulated KTYS to KBHM historical GA feeder",
+          "aircraft": "prop",
+          "is_star": false,
+          "is_rnav": true,
+          "waypoints": "_HISTBHMIN _HISTBHMHO/ho _HISTBHMVX/h229",
+          "flight_strip_route": "/. _HISTBHMHO",
+          "initial_controller": "C43",
+          "initial_altitude": 8000,
+          "assigned_altitude": 6000,
+          "cruise_altitude": 8000,
+          "initial_speed": 145,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "n",
+                "types": [
+                  "SR22"
+                ],
+                "airport": "KTYS"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "WANDS-GA": {
+      "arrivals": [
+        {
+          "waypoints": "FAYEZ/ho WANDS/h326",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "WANDS",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 290,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "EJA",
+                "airport": "KBTR"
+              }
+            ]
+          },
+          "scratchpad": "WAND"
+        }
+      ]
+    },
+    "SHIMS-I24": {
+      "arrivals": [
+        {
+          "waypoints": "EXIST/ho SHIMS/h122",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "EXIST SHIMS",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 290,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "JIA",
+                "airport": "KMEM"
+              },
+              {
+                "icao": "RPA",
+                "airport": "KMEM"
+              },
+              {
+                "icao": "ENY",
+                "airport": "KMCI"
+              }
+            ]
+          },
+          "scratchpad": "SHIM"
+        }
+      ]
+    },
+    "NESTS24-I24": {
+      "arrivals": [
+        {
+          "waypoints": "BESOM/ho NESTS/s250/h99",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "NESTS",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "ENY",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KDAL"
+              }
+            ]
+          },
+          "scratchpad": "NEST"
+        }
+      ]
+    },
+    "LYMPH24-I24": {
+      "arrivals": [
+        {
+          "waypoints": "LBY MEI BOYDD/ho LYMPH/s250/h71",
+          "cruise_altitude": 34000,
+          "flight_strip_route": "LYMPH",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 290,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KORD"
+              }
+            ]
+          },
+          "scratchpad": "LYMP"
+        }
+      ]
+    },
+    "HERKO24-I24": {
+      "arrivals": [
+        {
+          "waypoints": "IXUSE/ho HERKO/s250/h13",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "HERKO",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "AWE",
+                "airport": "KMXF"
+              },
+              {
+                "icao": "RPA",
+                "airport": "KMGM"
+              }
+            ]
+          },
+          "scratchpad": "HERK"
+        }
+      ]
+    },
+    "WANDS-I24": {
+      "arrivals": [
+        {
+          "waypoints": "FAYEZ/ho WANDS/h326",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "WANDS",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 290,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "JIA",
+                "airport": "KTLH"
+              }
+            ]
+          },
+          "scratchpad": "WAND"
+        }
+      ]
+    },
+    "KIOSK24-I24": {
+      "arrivals": [
+        {
+          "waypoints": "KOCEY/ho KIOSK/s250/h272",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "KIOSK",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "DAL",
+                "fleet": "short",
+                "airport": "KATL"
+              },
+              {
+                "icao": "DAL",
+                "fleet": "short",
+                "airport": "KJFK"
+              }
+            ]
+          },
+          "scratchpad": "KIOS"
+        }
+      ]
+    },
+    "DIODE24-I24": {
+      "arrivals": [
+        {
+          "waypoints": "CIVMA/ho DIODE/s250/h211",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "DIODE",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "JIA",
+                "airport": "KORD"
+              }
+            ]
+          },
+          "scratchpad": "DIOD"
+        }
+      ]
+    },
+    "NULLS24-I24": {
+      "arrivals": [
+        {
+          "waypoints": "QECKE/ho NULLS/s250/h166",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "NULLS",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "SWA",
+                "fleet": "short",
+                "airport": "KMDW"
+              },
+              {
+                "icao": "JIA",
+                "airport": "KORD"
+              },
+              {
+                "icao": "FDX",
+                "fleet": "short",
+                "airport": "KMEM"
+              }
+            ]
+          },
+          "scratchpad": "NULL"
+        }
+      ]
+    },
+    "SHIMS-I6": {
+      "arrivals": [
+        {
+          "waypoints": "EXIST/ho SHIMS/h122",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "EXIST SHIMS",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 290,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "JIA",
+                "airport": "KMEM"
+              },
+              {
+                "icao": "RPA",
+                "airport": "KMEM"
+              },
+              {
+                "icao": "ENY",
+                "airport": "KMCI"
+              }
+            ]
+          },
+          "scratchpad": "SHIM"
+        }
+      ]
+    },
+    "NESTS6-I6": {
+      "arrivals": [
+        {
+          "waypoints": "BESOM/ho NESTS/s250/h99",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "NESTS",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "ENY",
+                "airport": "KDFW"
+              },
+              {
+                "icao": "SWA",
+                "airport": "KDAL"
+              }
+            ]
+          },
+          "scratchpad": "NEST"
+        }
+      ]
+    },
+    "LYMPH6-I6": {
+      "arrivals": [
+        {
+          "waypoints": "LBY MEI BOYDD/ho LYMPH/s250/h71",
+          "cruise_altitude": 34000,
+          "flight_strip_route": "LYMPH",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 290,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KORD"
+              }
+            ]
+          },
+          "scratchpad": "LYMP"
+        }
+      ]
+    },
+    "HERKO6-I6": {
+      "arrivals": [
+        {
+          "waypoints": "IXUSE/ho HERKO/s250/h13",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "HERKO",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "AWE",
+                "airport": "KMXF"
+              },
+              {
+                "icao": "RPA",
+                "airport": "KMGM"
+              }
+            ]
+          },
+          "scratchpad": "HERK"
+        }
+      ]
+    },
+    "WANDS-I6": {
+      "arrivals": [
+        {
+          "waypoints": "FAYEZ/ho WANDS/h326",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "WANDS",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 290,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "JIA",
+                "airport": "KTLH"
+              }
+            ]
+          },
+          "scratchpad": "WAND"
+        }
+      ]
+    },
+    "KIOSK6-I6": {
+      "arrivals": [
+        {
+          "waypoints": "KOCEY/ho KIOSK/h272",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "KIOSK",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 290,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "AAL",
+                "fleet": "short",
+                "airport": "KCLT"
+              },
+              {
+                "icao": "DAL",
+                "fleet": "short",
+                "airport": "KATL"
+              },
+              {
+                "icao": "DAL",
+                "fleet": "short",
+                "airport": "KGSO"
+              },
+              {
+                "icao": "DAL",
+                "fleet": "short",
+                "airport": "KJFK"
+              }
+            ]
+          },
+          "scratchpad": "KIOS"
+        }
+      ]
+    },
+    "DIODE6-I6": {
+      "arrivals": [
+        {
+          "waypoints": "CIVMA/ho DIODE/s250/h211",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "DIODE",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "JIA",
+                "airport": "KORD"
+              }
+            ]
+          },
+          "scratchpad": "DIOD"
+        }
+      ]
+    },
+    "NULLS6-I6": {
+      "arrivals": [
+        {
+          "waypoints": "QECKE/ho NULLS/s250/h166",
+          "cruise_altitude": 36000,
+          "flight_strip_route": "NULLS",
+          "initial_controller": "C43",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "expect_approach": null,
+          "airports": [
+            "KBHM"
+          ],
+          "airlines": {
+            "KBHM": [
+              {
+                "icao": "SWA",
+                "fleet": "short",
+                "airport": "KMDW"
+              },
+              {
+                "icao": "JIA",
+                "airport": "KORD"
+              },
+              {
+                "icao": "FDX",
+                "fleet": "short",
+                "airport": "KMEM"
+              }
+            ]
+          },
+          "scratchpad": "NULL"
+        }
+      ]
     }
   },
-  "default_scenario": "KBHM Runway 24",
+  "default_scenario": "KBHM Runways 24 and 18",
   "magnetic_adjustment": -1,
   "name": "KBHM",
   "scenarios": {
     "KBHM Runway 24": {
       "airspace": {
-        "1S": ["BHMAPP"],
-        "1N": ["BHMAPP"],
-        "1F": ["BHMAPP"]
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
       },
       "arrival_runways": [
         {
           "airport": "KBHM",
           "runway": "24"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "23"
+        },
+        {
+          "airport": "KEET",
+          "runway": "16"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "21"
+        },
+        {
+          "airport": "KASN",
+          "runway": "22"
+        },
+        {
+          "airport": "KANB",
+          "runway": "23"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "27"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "22"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "24"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "23"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "27"
+        },
+        {
+          "airport": "20A",
+          "runway": "24"
         }
       ],
       "inbound_rates": {
-        "SHIMS": {
-          "KBHM": 5
+        "SHIMS-I24": {
+          "KBHM": 5.0
         },
-        "NESTS24": {
-          "KBHM": 6
+        "NESTS24-I24": {
+          "KBHM": 6.0
         },
-        "LYMPH24": {
-          "KBHM": 7
+        "LYMPH24-I24": {
+          "KBHM": 7.0
         },
-        "HERKO24": {
-          "KBHM": 4
+        "HERKO24-I24": {
+          "KBHM": 4.0
         },
-        "WANDS": {
-          "KBHM": 4
+        "WANDS-I24": {
+          "KBHM": 2.0
         },
-        "KIOSK24": {
-          "KBHM": 9
+        "WANDS-GA": {
+          "KBHM": 2.0
         },
-        "DIODE24": {
-          "KBHM": 10
+        "KIOSK24-I24": {
+          "KBHM": 9.0
         },
-        "NULLS24": {
-          "KBHM": 6
+        "DIODE24-I24": {
+          "KBHM": 5.0
+        },
+        "DIODE24-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS24-I24": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
         }
       },
       "configuration": "STD",
-      "default_maps": ["BHM MAIN"],
+      "default_maps": [
+        "BHM MAIN"
+      ],
       "departure_runways": [
         {
           "airport": "KBHM",
           "rate": 20,
-          "runway": "24"
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "16",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "16",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "21",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "21",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "24",
+          "category": "LOCAL",
+          "rate": 3
         }
       ],
       "wind": {
         "direction": "210-270"
-      }
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM single-runway operation. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
     },
     "KBHM Runway 6": {
       "airspace": {
-        "1S": ["BHMAPP"],
-        "1N": ["BHMAPP"],
-        "1F": ["BHMAPP"]
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
       },
       "arrival_runways": [
         {
           "airport": "KBHM",
           "runway": "6"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "5"
+        },
+        {
+          "airport": "KEET",
+          "runway": "34"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "3"
+        },
+        {
+          "airport": "KASN",
+          "runway": "4"
+        },
+        {
+          "airport": "KANB",
+          "runway": "5"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "9"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "4"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "6"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "5"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "9"
+        },
+        {
+          "airport": "20A",
+          "runway": "6"
         }
       ],
       "inbound_rates": {
-        "SHIMS": {
-          "KBHM": 5
+        "SHIMS-I6": {
+          "KBHM": 5.0
         },
-        "NESTS6": {
-          "KBHM": 6
+        "NESTS6-I6": {
+          "KBHM": 6.0
         },
-        "LYMPH6": {
-          "KBHM": 7
+        "LYMPH6-I6": {
+          "KBHM": 7.0
         },
-        "HERKO6": {
-          "KBHM": 4
+        "HERKO6-I6": {
+          "KBHM": 4.0
         },
-        "WANDS": {
-          "KBHM": 4
+        "WANDS-I6": {
+          "KBHM": 2.0
         },
-        "KIOSK6": {
-          "KBHM": 9
+        "WANDS-GA": {
+          "KBHM": 2.0
         },
-        "DIODE6": {
-          "KBHM": 10
+        "KIOSK6-I6": {
+          "KBHM": 9.0
         },
-        "NULLS6": {
-          "KBHM": 6
+        "DIODE6-I6": {
+          "KBHM": 5.0
+        },
+        "DIODE6-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS6-I6": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
         }
       },
       "configuration": "STD",
-      "default_maps": ["BHM MAIN"],
+      "default_maps": [
+        "BHM MAIN"
+      ],
       "departure_runways": [
         {
           "airport": "KBHM",
           "rate": 20,
-          "runway": "6"
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "34",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "34",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "3",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "3",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "6",
+          "category": "LOCAL",
+          "rate": 3
         }
       ],
       "wind": {
         "direction": "30-90"
-      }
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM single-runway operation. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runway 18": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "18"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "23"
+        },
+        {
+          "airport": "KEET",
+          "runway": "16"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "21"
+        },
+        {
+          "airport": "KASN",
+          "runway": "22"
+        },
+        {
+          "airport": "KANB",
+          "runway": "23"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "9"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "22"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "24"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "23"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "9"
+        },
+        {
+          "airport": "20A",
+          "runway": "24"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS": {
+          "KBHM": 0
+        },
+        "NESTS24": {
+          "KBHM": 0
+        },
+        "LYMPH24": {
+          "KBHM": 0
+        },
+        "HERKO24": {
+          "KBHM": 0
+        },
+        "WANDS": {
+          "KBHM": 0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK24": {
+          "KBHM": 0
+        },
+        "DIODE24": {
+          "KBHM": 0
+        },
+        "DIODE24-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS24": {
+          "KBHM": 0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "18",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "16",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "16",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "21",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "21",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18",
+          "category": "LOCAL",
+          "rate": 3
+        }
+      ],
+      "wind": {
+        "direction": "150-210"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runway 18. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only. 18/36-only setup: automatic commercial arrivals and departures are disabled; zero-rate manual slots are retained."
+    },
+    "KBHM Runway 36": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "36"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "5"
+        },
+        {
+          "airport": "KEET",
+          "runway": "34"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "3"
+        },
+        {
+          "airport": "KASN",
+          "runway": "4"
+        },
+        {
+          "airport": "KANB",
+          "runway": "5"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "27"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "4"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "6"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "5"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "27"
+        },
+        {
+          "airport": "20A",
+          "runway": "6"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS": {
+          "KBHM": 0
+        },
+        "NESTS6": {
+          "KBHM": 0
+        },
+        "LYMPH6": {
+          "KBHM": 0
+        },
+        "HERKO6": {
+          "KBHM": 0
+        },
+        "WANDS": {
+          "KBHM": 0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK6": {
+          "KBHM": 0
+        },
+        "DIODE6": {
+          "KBHM": 0
+        },
+        "DIODE6-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS6": {
+          "KBHM": 0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "36",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "34",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "34",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "3",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "3",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36",
+          "category": "LOCAL",
+          "rate": 3
+        }
+      ],
+      "wind": {
+        "direction": "330-30"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runway 36. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only. 18/36-only setup: automatic commercial arrivals and departures are disabled; zero-rate manual slots are retained."
+    },
+    "KBHM Runways 6 and 36": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "6"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "5"
+        },
+        {
+          "airport": "KEET",
+          "runway": "34"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "3"
+        },
+        {
+          "airport": "KASN",
+          "runway": "4"
+        },
+        {
+          "airport": "KANB",
+          "runway": "5"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "9"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "4"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "6"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "5"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "9"
+        },
+        {
+          "airport": "20A",
+          "runway": "6"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I6": {
+          "KBHM": 5.0
+        },
+        "NESTS6-I6": {
+          "KBHM": 6.0
+        },
+        "LYMPH6-I6": {
+          "KBHM": 7.0
+        },
+        "HERKO6-I6": {
+          "KBHM": 4.0
+        },
+        "WANDS-I6": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK6-I6": {
+          "KBHM": 9.0
+        },
+        "DIODE6-I6": {
+          "KBHM": 5.0
+        },
+        "DIODE6-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS6-I6": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "36",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "34",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "34",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "3",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "3",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "6",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "10-51",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 6 and 36. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runways 6 and 18": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "6"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "5"
+        },
+        {
+          "airport": "KEET",
+          "runway": "16"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "21"
+        },
+        {
+          "airport": "KASN",
+          "runway": "22"
+        },
+        {
+          "airport": "KANB",
+          "runway": "5"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "9"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "12"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "6"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "5"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "9"
+        },
+        {
+          "airport": "20A",
+          "runway": "6"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I6": {
+          "KBHM": 5.0
+        },
+        "NESTS6-I6": {
+          "KBHM": 6.0
+        },
+        "LYMPH6-I6": {
+          "KBHM": 7.0
+        },
+        "HERKO6-I6": {
+          "KBHM": 4.0
+        },
+        "WANDS-I6": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK6-I6": {
+          "KBHM": 9.0
+        },
+        "DIODE6-I6": {
+          "KBHM": 5.0
+        },
+        "DIODE6-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS6-I6": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "18",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "16",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "16",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "21",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "21",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "12",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "12",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "6",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "121-148",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 6 and 18. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runways 24 and 18": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "24"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "23"
+        },
+        {
+          "airport": "KEET",
+          "runway": "16"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "21"
+        },
+        {
+          "airport": "KASN",
+          "runway": "22"
+        },
+        {
+          "airport": "KANB",
+          "runway": "23"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "27"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "22"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "24"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "23"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "27"
+        },
+        {
+          "airport": "20A",
+          "runway": "24"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I24": {
+          "KBHM": 5.0
+        },
+        "NESTS24-I24": {
+          "KBHM": 6.0
+        },
+        "LYMPH24-I24": {
+          "KBHM": 7.0
+        },
+        "HERKO24-I24": {
+          "KBHM": 4.0
+        },
+        "WANDS-I24": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK24-I24": {
+          "KBHM": 9.0
+        },
+        "DIODE24-I24": {
+          "KBHM": 5.0
+        },
+        "DIODE24-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS24-I24": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "18",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "16",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "16",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "21",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "21",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "24",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "190-231",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 24 and 18. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runways 24 and 36": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "24"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "23"
+        },
+        {
+          "airport": "KEET",
+          "runway": "34"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "3"
+        },
+        {
+          "airport": "KASN",
+          "runway": "4"
+        },
+        {
+          "airport": "KANB",
+          "runway": "23"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "27"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "30"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "24"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "23"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "27"
+        },
+        {
+          "airport": "20A",
+          "runway": "24"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I24": {
+          "KBHM": 5.0
+        },
+        "NESTS24-I24": {
+          "KBHM": 6.0
+        },
+        "LYMPH24-I24": {
+          "KBHM": 7.0
+        },
+        "HERKO24-I24": {
+          "KBHM": 4.0
+        },
+        "WANDS-I24": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK24-I24": {
+          "KBHM": 9.0
+        },
+        "DIODE24-I24": {
+          "KBHM": 5.0
+        },
+        "DIODE24-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS24-I24": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "36",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "34",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "34",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "3",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "3",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "30",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "30",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "24",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "301-328",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 24 and 36. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runways 6 and 36 (wind 328-010)": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "6"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "5"
+        },
+        {
+          "airport": "KEET",
+          "runway": "34"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "3"
+        },
+        {
+          "airport": "KASN",
+          "runway": "4"
+        },
+        {
+          "airport": "KANB",
+          "runway": "5"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "27"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "30"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "6"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "5"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "27"
+        },
+        {
+          "airport": "20A",
+          "runway": "6"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I6": {
+          "KBHM": 5.0
+        },
+        "NESTS6-I6": {
+          "KBHM": 6.0
+        },
+        "LYMPH6-I6": {
+          "KBHM": 7.0
+        },
+        "HERKO6-I6": {
+          "KBHM": 4.0
+        },
+        "WANDS-I6": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK6-I6": {
+          "KBHM": 9.0
+        },
+        "DIODE6-I6": {
+          "KBHM": 5.0
+        },
+        "DIODE6-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS6-I6": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "36",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "34",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "34",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "3",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "3",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "30",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "30",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "6",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "328-10",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 6 and 36. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runways 6 and 36 (wind 051-093)": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "6"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "5"
+        },
+        {
+          "airport": "KEET",
+          "runway": "16"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "3"
+        },
+        {
+          "airport": "KASN",
+          "runway": "4"
+        },
+        {
+          "airport": "KANB",
+          "runway": "5"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "9"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "4"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "6"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "5"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "9"
+        },
+        {
+          "airport": "20A",
+          "runway": "6"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I6": {
+          "KBHM": 5.0
+        },
+        "NESTS6-I6": {
+          "KBHM": 6.0
+        },
+        "LYMPH6-I6": {
+          "KBHM": 7.0
+        },
+        "HERKO6-I6": {
+          "KBHM": 4.0
+        },
+        "WANDS-I6": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK6-I6": {
+          "KBHM": 9.0
+        },
+        "DIODE6-I6": {
+          "KBHM": 5.0
+        },
+        "DIODE6-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS6-I6": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "36",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "16",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "16",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "3",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "3",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "6",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "51-93",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 6 and 36. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runways 6 and 18 (wind 093-121)": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "6"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "5"
+        },
+        {
+          "airport": "KEET",
+          "runway": "16"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "3"
+        },
+        {
+          "airport": "KASN",
+          "runway": "4"
+        },
+        {
+          "airport": "KANB",
+          "runway": "5"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "9"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "12"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "6"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "5"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "9"
+        },
+        {
+          "airport": "20A",
+          "runway": "6"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I6": {
+          "KBHM": 5.0
+        },
+        "NESTS6-I6": {
+          "KBHM": 6.0
+        },
+        "LYMPH6-I6": {
+          "KBHM": 7.0
+        },
+        "HERKO6-I6": {
+          "KBHM": 4.0
+        },
+        "WANDS-I6": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK6-I6": {
+          "KBHM": 9.0
+        },
+        "DIODE6-I6": {
+          "KBHM": 5.0
+        },
+        "DIODE6-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS6-I6": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "18",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "16",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "16",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "3",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "3",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "4",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "4",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "12",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "12",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "5",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "5",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "6",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "6",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "6",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "93-121",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 6 and 18. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runways 24 and 18 (wind 148-190)": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "24"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "23"
+        },
+        {
+          "airport": "KEET",
+          "runway": "16"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "21"
+        },
+        {
+          "airport": "KASN",
+          "runway": "22"
+        },
+        {
+          "airport": "KANB",
+          "runway": "23"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "9"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "12"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "24"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "23"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "9"
+        },
+        {
+          "airport": "20A",
+          "runway": "24"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I24": {
+          "KBHM": 5.0
+        },
+        "NESTS24-I24": {
+          "KBHM": 6.0
+        },
+        "LYMPH24-I24": {
+          "KBHM": 7.0
+        },
+        "HERKO24-I24": {
+          "KBHM": 4.0
+        },
+        "WANDS-I24": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK24-I24": {
+          "KBHM": 9.0
+        },
+        "DIODE24-I24": {
+          "KBHM": 5.0
+        },
+        "DIODE24-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS24-I24": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "18",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "16",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "16",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "21",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "21",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "12",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "12",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "9",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "9",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "24",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "148-190",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 24 and 18. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runways 24 and 18 (wind 231-273)": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "24"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "23"
+        },
+        {
+          "airport": "KEET",
+          "runway": "34"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "21"
+        },
+        {
+          "airport": "KASN",
+          "runway": "22"
+        },
+        {
+          "airport": "KANB",
+          "runway": "23"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "27"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "22"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "24"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "23"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "27"
+        },
+        {
+          "airport": "20A",
+          "runway": "24"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I24": {
+          "KBHM": 5.0
+        },
+        "NESTS24-I24": {
+          "KBHM": 6.0
+        },
+        "LYMPH24-I24": {
+          "KBHM": 7.0
+        },
+        "HERKO24-I24": {
+          "KBHM": 4.0
+        },
+        "WANDS-I24": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK24-I24": {
+          "KBHM": 9.0
+        },
+        "DIODE24-I24": {
+          "KBHM": 5.0
+        },
+        "DIODE24-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS24-I24": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "18",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "34",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "34",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "21",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "21",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "24",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "18",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "231-273",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 24 and 18. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
+    },
+    "KBHM Runways 24 and 36 (wind 273-301)": {
+      "airspace": {
+        "1S": [
+          "BHMAPP"
+        ],
+        "1N": [
+          "BHMAPP"
+        ],
+        "1F": [
+          "BHMAPP"
+        ],
+        "1W": [
+          "BHMAPP"
+        ],
+        "1E": [
+          "BHMAPP"
+        ]
+      },
+      "arrival_runways": [
+        {
+          "airport": "KBHM",
+          "runway": "24"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36"
+        },
+        {
+          "airport": "KEKY",
+          "runway": "23"
+        },
+        {
+          "airport": "KEET",
+          "runway": "34"
+        },
+        {
+          "airport": "KPLR",
+          "runway": "21"
+        },
+        {
+          "airport": "KASN",
+          "runway": "22"
+        },
+        {
+          "airport": "KANB",
+          "runway": "23"
+        },
+        {
+          "airport": "KJFX",
+          "runway": "27"
+        },
+        {
+          "airport": "KTCL",
+          "runway": "30"
+        },
+        {
+          "airport": "KGAD",
+          "runway": "24"
+        },
+        {
+          "airport": "KBFZ",
+          "runway": "23"
+        },
+        {
+          "airport": "KSCD",
+          "runway": "27"
+        },
+        {
+          "airport": "20A",
+          "runway": "24"
+        }
+      ],
+      "inbound_rates": {
+        "SHIMS-I24": {
+          "KBHM": 5.0
+        },
+        "NESTS24-I24": {
+          "KBHM": 6.0
+        },
+        "LYMPH24-I24": {
+          "KBHM": 7.0
+        },
+        "HERKO24-I24": {
+          "KBHM": 4.0
+        },
+        "WANDS-I24": {
+          "KBHM": 2.0
+        },
+        "WANDS-GA": {
+          "KBHM": 2.0
+        },
+        "KIOSK24-I24": {
+          "KBHM": 9.0
+        },
+        "DIODE24-I24": {
+          "KBHM": 5.0
+        },
+        "DIODE24-GA": {
+          "KBHM": 5.0
+        },
+        "NULLS24-I24": {
+          "KBHM": 6.0
+        },
+        "SAT-EKY": {
+          "KEKY": 2.0
+        },
+        "SAT-EET": {
+          "KEET": 1.5
+        },
+        "SAT-PLR": {
+          "KPLR": 1.0
+        },
+        "SAT-ASN": {
+          "KASN": 1.0
+        },
+        "SAT-ANB": {
+          "KANB": 1.5
+        },
+        "SAT-JFX": {
+          "KJFX": 1.0
+        },
+        "SAT-TCL": {
+          "KTCL": 2.0
+        },
+        "SAT-GAD": {
+          "KGAD": 1.5
+        },
+        "SAT-BFZ": {
+          "KBFZ": 0.75
+        },
+        "SAT-SCD": {
+          "KSCD": 0.5
+        },
+        "SAT-20A": {
+          "20A": 0.5
+        }
+      },
+      "configuration": "STD",
+      "default_maps": [
+        "BHM MAIN"
+      ],
+      "departure_runways": [
+        {
+          "airport": "KBHM",
+          "rate": 20,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBHM",
+          "rate": 0,
+          "runway": "36",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 2.0,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEKY",
+          "rate": 1.0,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 1.5,
+          "runway": "34",
+          "category": "ALL"
+        },
+        {
+          "airport": "KEET",
+          "rate": 0.75,
+          "runway": "34",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 1.0,
+          "runway": "21",
+          "category": "ALL"
+        },
+        {
+          "airport": "KPLR",
+          "rate": 0.5,
+          "runway": "21",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 1.0,
+          "runway": "22",
+          "category": "ALL"
+        },
+        {
+          "airport": "KASN",
+          "rate": 0.5,
+          "runway": "22",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 1.5,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KANB",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 1.0,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KJFX",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 2.0,
+          "runway": "30",
+          "category": "ALL"
+        },
+        {
+          "airport": "KTCL",
+          "rate": 1.0,
+          "runway": "30",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 1.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "KGAD",
+          "rate": 0.75,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.75,
+          "runway": "23",
+          "category": "ALL"
+        },
+        {
+          "airport": "KBFZ",
+          "rate": 0.5,
+          "runway": "23",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.5,
+          "runway": "27",
+          "category": "ALL"
+        },
+        {
+          "airport": "KSCD",
+          "rate": 0.25,
+          "runway": "27",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.5,
+          "runway": "24",
+          "category": "ALL"
+        },
+        {
+          "airport": "20A",
+          "rate": 0.25,
+          "runway": "24",
+          "category": "LOCAL"
+        },
+        {
+          "airport": "KBHM",
+          "runway": "24",
+          "category": "LOCAL",
+          "rate": 2
+        },
+        {
+          "airport": "KBHM",
+          "runway": "36",
+          "category": "LOCAL",
+          "rate": 1
+        }
+      ],
+      "wind": {
+        "direction": "273-301",
+        "speed": "12-"
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 10,
+      "description": "KBHM arrivals and departures on runways 24 and 36. Intersecting runways; sequence traffic accordingly. VFR traffic at surrounding general aviation airports. Satellite IFR arrivals/departures, local inter-airport IFR flights and VFR traffic throughout Birmingham TRACON. Satellite runway ends selected for the middle of this scenario wind range. Commercial airline/cargo arrivals expect the active 6/24 end and automatic commercial departures are limited to 6/24; GA can use either active runway. Airliners on 18/36 are player-directed only."
     }
+  },
+  "vfr_reporting_points": [
+    {
+      "description": "Bessemer airport",
+      "location": "KEKY"
+    },
+    {
+      "description": "Shelby County airport",
+      "location": "KEET"
+    },
+    {
+      "description": "St. Clair County airport",
+      "location": "KPLR"
+    },
+    {
+      "description": "Talladega airport",
+      "location": "KASN"
+    },
+    {
+      "description": "Anniston airport",
+      "location": "KANB"
+    },
+    {
+      "description": "Walker County airport",
+      "location": "KJFX"
+    },
+    {
+      "description": "Tuscaloosa airport",
+      "location": "KTCL"
+    },
+    {
+      "description": "Gadsden airport",
+      "location": "KGAD"
+    },
+    {
+      "description": "Albertville airport",
+      "location": "KBFZ"
+    },
+    {
+      "description": "Sylacauga airport",
+      "location": "KSCD"
+    },
+    {
+      "description": "Robbins Field airport",
+      "location": "20A"
+    }
+  ],
+  "fixes": {
+    "_SATEKYIN": "32.843455,-87.250269",
+    "_SATEKYHO": "33.045553,-87.110715",
+    "_SATEKYVX": "33.175473,-87.021003",
+    "_SATEETIN": "32.927722,-87.390779",
+    "_SATEETHO": "33.030686,-87.140609",
+    "_SATEETVX": "33.096877,-86.979785",
+    "_SATPLRIN": "33.551288,-85.489096",
+    "_SATPLRHO": "33.554068,-85.769081",
+    "_SATPLRVX": "33.555855,-85.949072",
+    "_SATASNIN": "34.164579,-85.648061",
+    "_SATASNHO": "33.961382,-85.785718",
+    "_SATASNVX": "33.830756,-85.874213",
+    "_SATANBIN": "34.321112,-85.886856",
+    "_SATANBHO": "34.087903,-85.877711",
+    "_SATANBVX": "33.937983,-85.871832",
+    "_SATJFXIN": "33.415718,-87.737292",
+    "_SATJFXHO": "33.604827,-87.572614",
+    "_SATJFXVX": "33.726398,-87.466749",
+    "_SATTCLIN": "32.697965,-88.038958",
+    "_SATTCLHO": "32.890525,-87.881438",
+    "_SATTCLVX": "33.014314,-87.780175",
+    "_SATGADIN": "34.550066,-86.170080",
+    "_SATGADHO": "34.318202,-86.138564",
+    "_SATGADVX": "34.169146,-86.118303",
+    "_SATBFZIN": "33.863809,-85.545384",
+    "_SATBFZHO": "33.987043,-85.785028",
+    "_SATBFZVX": "34.066264,-85.939084",
+    "_SATSCDIN": "33.751457,-85.576432",
+    "_SATSCDHO": "33.539120,-85.843526",
+    "_SATSCDVX": "33.435820,-85.973464",
+    "_SAT20AIN": "34.455457,-85.936297",
+    "_SAT20AHO": "34.269744,-86.106633",
+    "_SAT20AVX": "34.150358,-86.216136",
+    "_HISTGADIN": "34.128079,-85.487469",
+    "_HISTGADHO": "34.032974,-85.851678",
+    "_HISTGADVX": "33.995432,-85.995444",
+    "_HISTBHMIN": "34.396937,-85.729784",
+    "_HISTBHMHO": "33.971645,-86.251783",
+    "_HISTBHMVX": "33.866778,-86.380495",
+    "_HISTPLRIN": "34.543886,-86.455762",
+    "_HISTPLRHO": "34.133448,-86.369634",
+    "_HISTPLRVX": "33.985690,-86.338628",
+    "_HISTTCLNEIN": "34.334323,-85.710157",
+    "_HISTTCLNEHO": "34.162250,-86.003912",
+    "_HISTTCLNEVX": "33.516977,-87.105493",
+    "_EKYBESSR": "33.26196944,-87.14583889",
+    "_EKYDABRO": "33.28733333,-87.02736944"
   }
 }
