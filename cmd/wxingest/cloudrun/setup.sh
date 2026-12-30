@@ -11,7 +11,8 @@ PROJECT=${PROJECT:-vice-464116} # not necessarily the gcloud default project
 REGION=${REGION:-us-west1}
 SA=ingest-wx@$PROJECT.iam.gserviceaccount.com
 
-gcloud services enable run.googleapis.com artifactregistry.googleapis.com --project=$PROJECT
+gcloud services enable run.googleapis.com artifactregistry.googleapis.com \
+    cloudbuild.googleapis.com --project=$PROJECT
 
 gcloud artifacts repositories create vice --repository-format=docker \
     --location=$REGION --project=$PROJECT

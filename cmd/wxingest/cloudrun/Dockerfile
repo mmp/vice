@@ -1,6 +1,5 @@
-# Image for running wxingest as a Cloud Run job. Build from the repository
-# root (see run.sh):
-#   docker buildx build --platform linux/amd64 -f cmd/wxingest/cloudrun/Dockerfile .
+# Image for running wxingest as a Cloud Run job. Built from the repository
+# root via Cloud Build (see run.sh and cloudbuild.yaml).
 FROM --platform=$BUILDPLATFORM golang:1.26 AS build
 ARG TARGETOS TARGETARCH
 WORKDIR /src

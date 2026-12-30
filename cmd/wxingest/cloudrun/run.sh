@@ -39,7 +39,10 @@ cd "$(git rev-parse --show-toplevel)"
 FACILITIES=cmd/wxingest/cloudrun/facilities.json
 go run ./cmd/viceserver -wxfacilities=$FACILITIES
 
-docker buildx build --platform linux/amd64 -f cmd/wxingest/cloudrun/Dockerfile -t $IMAGE --push .
+gcloud builds submit --project=$PROJECT --region=$REGION \
+    --config=cmd/wxingest/cloudrun/cloudbuild.yaml \
+    --ignore-file=cmd/wxingest/cloudrun/Dockerfile.dockerignore \
+    --substitutions=_IMAGE=$IMAGE .
 
 # 4Gi covers METAR's rebuild-from-archive fallback; precip tasks need less.
 gcloud run jobs deploy wxingest-precip --image=$IMAGE --region=$REGION --project=$PROJECT \

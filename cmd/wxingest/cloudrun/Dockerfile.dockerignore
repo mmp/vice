@@ -1,16 +1,37 @@
-# Keep the build context and image small: wxingest only needs the Go sources
-# and the aviation data that av.InitDB reads from resources/. It takes the
-# facilities to ingest from facilities.json rather than the scenarios, and
+# Keep the Cloud Build upload and image small: wxingest only needs the Go
+# sources and the aviation data that av.InitDB reads from resources/. It takes
+# the facilities to ingest from facilities.json rather than the scenarios, and
 # needs none of the models, videomaps, traffic, or bundled weather that the
-# vice client uses.
-.git
-whisper.cpp
-sherpa-onnx
-resources/models
-resources/scenarios
-resources/traffic
-resources/videomaps
-resources/wx
-vice
+# vice client uses. Leading slashes anchor rules to the repository root in both
+# gcloud --ignore-file and Docker builds.
+/.git
+/cdocs
+/whisper.cpp
+/sherpa-onnx
+/website
+/speech
+/nav/testtraces
+/osx
+/ext
+/vice-logs
+/resources/models
+/resources/scenarios
+/resources/traffic
+/resources/videomaps
+/resources/wx
+/vice
+/backshop
+/viceserver
+/importflights
+/dat2vice
+/crc2vice
+/wxingest
+/wxpackage
+/wxscrape
+/scraperoutes
+/bundleresources
+/sttreview
+/sttsim
+/stttest
 *.prof
 *.pprof
