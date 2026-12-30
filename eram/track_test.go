@@ -352,6 +352,62 @@ func TestHSFRedisplay(t *testing.T) {
 		sim.Event{Type: sim.OfferedHandoffEvent, ACID: "AAL1", FromController: "2B", ToController: "1A"})
 }
 
+func TestRoutePreviewStaysOnRequestingScope(t *testing.T) {
+	requester := makeTrackTestHarness()
+	requester.ctx.Client.State.CurrentConsolidation["TCW1"].SecondaryTCPs = []sim.SecondaryTCP{{TCP: "1B"}}
+	other := makeTrackTestHarness()
+	other.ctx.UserTCW = "2B"
+	other.ctx.Client.State.UserTCW = "2B"
+
+	track := &sim.Track{
+		RadarTrack: av.RadarTrack{ADSBCallsign: "TST1", Mode: av.TransponderModeAltitude},
+		FlightPlan: &sim.FlightPlan{ACID: "TST1"},
+	}
+	requester.addTrack(track)
+	other.addTrack(track)
+
+	fullRoute := []math.Point2LL{{1, 2}, {3, 4}}
+	preview := sim.Event{
+		Type:         sim.FixCoordinatesEvent,
+		ACID:         "TST1",
+		ToController: "1A",
+		WaypointInfo: fullRoute,
+	}
+	requester.frame(0, preview)
+	other.frame(0, preview)
+	if got := requester.ep.aircraftFixCoordinates[preview.ACID]; !slices.Equal(got.coords, fullRoute) || got.truncated {
+		t.Errorf("requesting scope got %+v, want the full route %v", got, fullRoute)
+	}
+	if _, ok := other.ep.aircraftFixCoordinates[preview.ACID]; ok {
+		t.Error("unrelated scope drew the route")
+	}
+
+	shortRoute := []math.Point2LL{{1, 2}}
+	preview.ToController = "2B"
+	preview.WaypointInfo = shortRoute
+	preview.RouteTruncated = true
+	requester.frame(time.Second, preview)
+	other.frame(time.Second, preview)
+	if got := requester.ep.aircraftFixCoordinates[preview.ACID]; !slices.Equal(got.coords, fullRoute) || got.truncated {
+		t.Errorf("other scope's request replaced the full route with %+v", got)
+	}
+	if got := other.ep.aircraftFixCoordinates[preview.ACID]; !slices.Equal(got.coords, shortRoute) || !got.truncated {
+		t.Errorf("second requester got %+v, want the truncated route %v", got, shortRoute)
+	}
+
+	amendment := sim.Event{
+		Type:  sim.FlightPlanDirectEvent,
+		ACID:  preview.ACID,
+		Route: av.WaypointArray{{Location: math.Point2LL{5, 6}}},
+	}
+	for _, scope := range []*trackTestHarness{requester, other} {
+		scope.frame(2*time.Second, amendment)
+		if got := scope.ep.aircraftFixCoordinates[preview.ACID]; !slices.Equal(got.coords, []math.Point2LL{{5, 6}}) || got.truncated {
+			t.Errorf("scope %s got %+v for the broadcast amended route", scope.ctx.UserTCW, got)
+		}
+	}
+}
+
 // Target symbols follow Table 2-3: a beacon target without a flight plan is
 // an MCI correlated track at or above the conflict alert floor and otherwise
 // a slash, or a V for 1200; paired or not, an identing one shows the ident
