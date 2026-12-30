@@ -1,5 +1,5 @@
 - New scenarios: BZN (Peyton), MOB (Jake)
-- Scenario updates: ZFW (Seth), LEX (Thomas H), BHM (Lrrr)
+- Scenario updates: ZFW (Seth), LEX (Thomas H), BHM (Lrrr), LGA (Dennis G)
 - STARS
   - Added support for command logic override (`OK`)
 - ERAM
