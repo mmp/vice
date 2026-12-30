@@ -15,9 +15,115 @@
     {
       "id": "ZLC",
       "prefix": "C"
+    },
+    {
+      "id": "HLN",
+      "prefix": "2"
     }
   ],
   "facility_adaptations": {
-    "configurations": {}
+    "lists": {
+      "ssa": {
+        "system_altimeter": "KBZN"
+      }
+    },
+    "center": "KBZN",
+    "range": 60,
+    "scratchpads": {
+      "GTF": "GTF",
+      "DBS": "DBS",
+      "BIL": "BIL",
+      "CREKK": "CRK",
+      "BOY": "BOY",
+      "TOOLS": "TLS",
+      "HIA": "HIA"
+    },
+    "significant_points": {
+      "GTF": {},
+      "DBS": {},
+      "BIL": {},
+      "CREKK": {},
+      "BOY": {},
+      "TOOLS": {},
+      "HIA": {}
+    },
+    "video_map_file": "videomaps/ZLC-BZN.mappack",
+    "configurations": {
+      "12": {
+        "inbound_assignments": {
+          "GTF.BZN": "1B",
+          "SABAT.LOSST1": "1B",
+          "CREKK.POWDA2": "1B",
+          "LVM.BZN": "1B",
+          "TOCUD.LOSST1": "1B",
+          "BGMAN.BGMAN1": "1B",
+          "EATZZ.EATZZ1": "1B"
+        },
+        "departure_assignments": {
+          "KBZN": "1B"
+        },
+        "default_consolidation": {
+          "1B": []
+        }
+      },
+      "30": {
+        "inbound_assignments": {
+          "GTF.BZN": "1B",
+          "SABAT.LOSST1": "1B",
+          "BIL.SUBKY1": "1B",
+          "LVM.BZN": "1B",
+          "TOCUD.LOSST1": "1B",
+          "BGMAN.BGMAN1": "1B",
+          "EATZZ.EATZZ1": "1B"
+        },
+        "departure_assignments": {
+          "KBZN": "1B"
+        },
+        "default_consolidation": {
+          "1B": []
+        }
+      }
+    },
+    "areas": {
+      "1": {
+        "video_maps": [
+          "BZN - BZN APCH AIRSPACE",
+          "BZN_400S - BZNODO12",
+          "BZN_401S - BZNODO30",
+          "BZN_403S - BZNODO ALL",
+          "BZN_405S - BZN MVA 5NM",
+          "BZN_502S - BZN Final Approach Courses",
+          "BZN_503S - EOVM",
+          "BZN_504S - VFR Landmarks",
+          "BZN_505S - BZN MVA 3NM",
+          "BZN_506S - BZN RNAV-A",
+          "BZN_507S - BZN RNAV-Z 12",
+          "BZN_508S - BZN RNAV-Z 30",
+          "BZN_510S - BZN RNAV DEPT PROCEDURES",
+          "BZN_514S - BZN RNAV-Y 12",
+          "BZN_515S - Class D",
+          "BZN_516S - BZN Airways",
+          "BZN_518S - BZN DVA30",
+          "BZN_519S - BZN DVA 12",
+          "BZN_522S - LVM RNAV RWY 22",
+          "BZN_524S - EKS RNAV RWY 34",
+          "BZN_525S - BIG TIMBER RNAV RWY 6 & 24",
+          "BZN_526S - WEST YELLOWSTONE RNAV RWY 19",
+          "BZN_527S - BZN PRAC",
+          "BZN_528S - MULTI_M",
+          "BZN_529S - FREQ",
+          "BZN_530S - RNAV-Y 30",
+          "BZN_531S - RNAV STARS 12",
+          "BZN_532S - RNAV STARS 30",
+          "BZN_533S - MEADO",
+          "BZN_534S - 12 SIDS",
+          "BZN_540S - ILS Z RWY 12",
+          "BZN_541S - ILS Y RWY 12",
+          "STARS-BZN_BNDRY__Bozeman Airspace",
+          "STARS-BZN_FL__Bozeman Final",
+          "STARS-BZN_SID__Bozeman SID"
+        ]
+      }
+    }
   }
 }

@@ -1,3 +1,4 @@
+- New scenario: BZN (Peyton)
 - STARS
   - Added support for command logic override (`OK`)
 - ERAM

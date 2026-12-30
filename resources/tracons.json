@@ -202,6 +202,13 @@
     "Longitude": -78.7322,
     "Radius": 75
   },
+  "BZN": {
+    "Name": "Bozeman (virtual) TRACON",
+    "ARTCC": "ZLC",
+    "Latitude": 45.7767992,
+    "Longitude": -111.1503339,
+    "Radius": 75
+  },
   "C90": {
     "Name": "Chicago TRACON",
     "ARTCC": "ZAU",
