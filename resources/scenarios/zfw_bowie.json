@@ -1,0 +1,351 @@
+{
+  "artcc": "ZFW",
+  "area": "Bowie",
+  "name": "Bowie",
+  "airports": {
+    "KDFW": {
+      "approaches": {
+        "I7L": {
+          "cifp_id": "I17L"
+        },
+        "I7C": {
+          "cifp_id": "IC17"
+        },
+        "I8R": {
+          "cifp_id": "I18R"
+        }
+      }
+    }
+  },
+  "default_scenario": "ZFW 75 - Bowie-Low",
+  "scenarios": {
+    "ZFW 75 - Bowie-Low": {
+      "configuration": "C75",
+      "default_map_group": "ZFW",
+      "arrival_runways": [
+        {
+          "airport": "KDFW",
+          "runway": "18R"
+        }
+      ],
+      "inbound_rates": {
+        "VKTRY2.IBAKE": {
+          "KDFW": 4
+        },
+        "VKTRY2.KLAWW": {
+          "KDFW": 3
+        },
+        "VKTRY2.HOFFF": {
+          "KDFW": 5
+        },
+        "VKTRY2.MDANO": {
+          "KDFW": 4
+        },
+        "VKTRY2.TURKI": {
+          "KDFW": 5
+        },
+        "VKTRY2.HNKER": {
+          "KDFW": 2
+        }
+      }
+    }
+  },
+  "inbound_flows": {
+    "VKTRY2.IBAKE": {
+      "arrivals": [
+        {
+          "airlines": {
+            "KDFW": [
+              {
+                "airport": "KPDX",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KSEA",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KFAT",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KBOI",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KCOS",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KAMA",
+                "icao": "ENY"
+              },
+              {
+                "airport": "KASE",
+                "icao": "SKW"
+              }
+            ]
+          },
+          "initial_altitude": [28000, 30000, 32000, 34000],
+          "cleared_altitude": 24000,
+          "initial_controller": "48",
+          "initial_speed": "M78",
+          "star": "VKTRY2",
+          "spawn": "IBAKE",
+          "waypoint_actions": { "IBAKE@.5": "ho" },
+          "eram": {
+            "interim_altitude": 24000
+          }
+        }
+      ]
+    },
+    "VKTRY2.KLAWW": {
+      "arrivals": [
+        {
+          "airlines": {
+            "KDFW": [
+              {
+                "airport": "KPDX",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KSEA",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KFAT",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KBOI",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KCOS",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KAMA",
+                "icao": "ENY"
+              },
+              {
+                "airport": "KASE",
+                "icao": "SKW"
+              }
+            ]
+          },
+          "initial_altitude": [28000, 30000, 32000, 34000],
+          "cleared_altitude": 24000,
+          "initial_controller": "48",
+          "initial_speed": "M78",
+          "star": "VKTRY2",
+          "spawn": "KLAWW",
+          "waypoint_actions": { "JERBL@.5": "ho" },
+          "eram": {
+            "interim_altitude": 24000
+          }
+        }
+      ]
+    },
+    "VKTRY2.HOFFF": {
+      "arrivals": [
+        {
+          "airlines": {
+            "KDFW": [
+              {
+                "airport": "KBIL",
+                "icao": "ENY"
+              },
+              {
+                "airport": "KSEA",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KFAT",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KBOI",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KCOS",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KAMA",
+                "icao": "ENY"
+              },
+              {
+                "airport": "KASE",
+                "icao": "SKW"
+              }
+            ]
+          },
+          "initial_altitude": [27000, 29000, 31000, 33000],
+          "cleared_altitude": 24000,
+          "initial_controller": "47",
+          "initial_speed": "M78",
+          "star": "VKTRY2",
+          "spawn": "HOFFF",
+          "waypoint_actions": { "BBENN": "ho" },
+          "eram": {
+            "interim_altitude": 24000
+          }
+        }
+      ]
+    },
+    "VKTRY2.MDANO": {
+      "arrivals": [
+        {
+          "airlines": {
+            "KDFW": [
+              {
+                "airport": "KPDX",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KDEN",
+                "icao": "UAL"
+              },
+              {
+                "airport": "KSFO",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KSEA",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KBOI",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KCOS",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KAMA",
+                "icao": "ENY"
+              },
+              {
+                "airport": "KASE",
+                "icao": "SKW"
+              },
+              {
+                "airport": "KSLC",
+                "icao": "AAL"
+              }
+            ]
+          },
+          "initial_altitude": [27000, 29000, 31000, 33000],
+          "cleared_altitude": 24000,
+          "initial_controller": "47",
+          "initial_speed": "M78",
+          "star": "VKTRY2",
+          "spawn": "MDANO",
+          "waypoint_actions": { "MDANO": "ho" },
+          "eram": {
+            "interim_altitude": 24000
+          }
+        }
+      ]
+    },
+    "VKTRY2.TURKI": {
+      "arrivals": [
+        {
+          "airlines": {
+            "KDFW": [
+              {
+                "airport": "KLAX",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KSEA",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KFAT",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KBOI",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KCOS",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KAMA",
+                "icao": "ENY"
+              },
+              {
+                "airport": "KASE",
+                "icao": "SKW"
+              }
+            ]
+          },
+          "initial_altitude": [27000, 29000, 31000, 33000],
+          "cleared_altitude": 24000,
+          "initial_controller": "47",
+          "initial_speed": "M78",
+          "star": "VKTRY2",
+          "spawn": "TURKI",
+          "waypoint_actions": { "KWANA": "ho" },
+          "eram": {
+            "interim_altitude": 24000
+          }
+        }
+      ]
+    },
+    "VKTRY2.HNKER": {
+      "arrivals": [
+        {
+          "airlines": {
+            "KDFW": [
+              {
+                "airport": "KPDX",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KSEA",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KFAT",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KBOI",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KCOS",
+                "icao": "AAL"
+              },
+              {
+                "airport": "KAMA",
+                "icao": "ENY"
+              },
+              {
+                "airport": "KASE",
+                "icao": "SKW"
+              }
+            ]
+          },
+          "initial_altitude": [27000, 29000, 31000, 33000],
+          "cleared_altitude": 24000,
+          "initial_controller": "47",
+          "initial_speed": "M78",
+          "star": "VKTRY2",
+          "spawn": "HNKER",
+          "waypoint_actions": { "KWANA": "ho" },
+          "eram": {
+            "interim_altitude": 24000
+          }
+        }
+      ]
+    }
+  }
+}

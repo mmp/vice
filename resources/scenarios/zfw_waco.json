@@ -15,7 +15,7 @@
           "cifp_id": "I18R"
         }
       },
-      "departure_controller": "01",
+      "departure_controller": "D1L",
       "departure_routes": {
         "17R": {
           "ARDIA": {
@@ -261,7 +261,7 @@
       ]
     },
     "KDAL": {
-      "departure_controller": "01",
+      "departure_controller": "D1L",
       "departure_routes": {
         "13R": {
           "NELYN": {
@@ -520,7 +520,7 @@
             }
           ],
           "initial_altitude": [14000, 16000],
-          "initial_controller": "01",
+          "initial_controller": "D1E",
           "initial_speed": 100,
           "waypoints": "WETUR NELYN/ho ACT GRK"
         }
@@ -538,7 +538,7 @@
             }
           ],
           "initial_altitude": [15000, 17000],
-          "initial_controller": "01",
+          "initial_controller": "D1E",
           "initial_speed": 200,
           "waypoints": "MIXTO ARDIA/ho ELLVR CLL"
         }
@@ -556,7 +556,7 @@
             }
           ],
           "initial_altitude": [19000, 21000, 23000],
-          "initial_controller": "01",
+          "initial_controller": "J1N",
           "initial_speed": 250,
           "waypoints": "MAF KIILO/ho CQY GGG"
         }
@@ -574,7 +574,7 @@
             }
           ],
           "initial_altitude": [16000, 18000, 20000, 22000],
-          "initial_controller": "01",
+          "initial_controller": "D1E",
           "initial_speed": 200,
           "waypoints": "TYR CQY/ho KIILO MAF"
         }
@@ -807,11 +807,10 @@
             {
               "departure_airport": "KAUS",
               "arrival_airport": "CYYZ",
-              "icao": "POE",
-              "fleet": "long"
+              "icao": "POE"
             }
           ],
-          "initial_altitude": [29000, 31000, 33000],
+          "initial_altitude": [27000, 29000, 31000, 33000],
           "initial_controller": "65",
           "initial_speed": 300,
           "waypoints": "KLNGR/ho KF12C HELKU VOVRY MCI ROKKK"

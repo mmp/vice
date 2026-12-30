@@ -15,7 +15,7 @@
           "cifp_id": "I18R"
         }
       },
-      "departure_controller": "02",
+      "departure_controller": "D1L",
       "departure_routes": {
         "17R": {
           "FORCK": {
@@ -214,7 +214,7 @@
       ]
     },
     "KDAL": {
-      "departure_controller": "02",
+      "departure_controller": "D1L",
       "departure_routes": {
         "13L": {
           "FORCK": {
@@ -417,7 +417,7 @@
             }
           ],
           "initial_altitude": [7000, 9000, 11000],
-          "initial_controller": "01",
+          "initial_controller": "D1E",
           "initial_speed": 150,
           "waypoints": "SALVE KUSSO/ho ZERLU SWDIA ZACHH BSKAT"
         }
@@ -435,7 +435,7 @@
             }
           ],
           "initial_altitude": [13000, 15000],
-          "initial_controller": "02",
+          "initial_controller": "D1L",
           "initial_speed": 250,
           "waypoints": "TTT TEVCU/ho CLARE ROCKK GGG"
         }
@@ -453,7 +453,7 @@
             }
           ],
           "initial_altitude": [7000, 9000, 11000],
-          "initial_controller": "01",
+          "initial_controller": "D1E",
           "initial_speed": 100,
           "waypoints": "SALVE KUSSO/ho TRRCH JAYXX TRYTN LOOSE"
         }
@@ -600,15 +600,15 @@
   "vfr_reporting_points": [
     {
       "description": "WRIGHT PATTMAN LAKE",
-      "location": "33.172833,-94.129833"
+      "location": "N33.15.40.800,W094.14.14.400"
     },
     {
       "description": "WOOD COUNTY AIRPORT",
-      "location": "KJDD"
+      "location": "N32.44.51.600,W95.29.37.800"
     },
     {
       "description": "MOUNT PLEASANT",
-      "location": "33.098500,-94.965333"
+      "location": "N33.06.09.600,W094.58.09.600"
     }
   ]
 }

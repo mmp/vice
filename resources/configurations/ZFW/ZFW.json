@@ -145,6 +145,11 @@
       "frequency": 127150,
       "radio_name": "Fort Worth Center"
     },
+    "63": {
+      "callsign": "ZFW 63 ABI-L",
+      "frequency": 127450,
+      "radio_name": "Fort Worth Center"
+    },
     "64": {
       "callsign": "ZFW 64 LBB-L",
       "frequency": 126450,
@@ -209,16 +214,6 @@
       "callsign": "ZFW 99 ZFW TMU",
       "frequency": 118000,
       "radio_name": "Fort Worth Center"
-    },
-    "01": {
-      "callsign": "D10_Q_DEP",
-      "frequency": 125125,
-      "radio_name": "LONE STAR Departure"
-    },
-    "02": {
-      "callsign": "D10_L_DEP",
-      "frequency": 118550,
-      "radio_name": "LONE STAR Departure"
     }
   },
   "facility_adaptations": {
@@ -583,6 +578,86 @@
           "SBI-PNH": "46",
           "NOSEW-GUSHR": "46",
           "INK-MCB": "46"
+        }
+      },
+      "C75": {
+        "default_consolidation": {
+          "75": []
+        },
+        "inbound_assignments": {
+          "VKTRY2.IBAKE": "75",
+          "VKTRY2.KLAWW": "75",
+          "VKTRY2.HOFFF": "75",
+          "VKTRY2.MDANO": "75",
+          "VKTRY2.TURKI": "75",
+          "VKTRY2.HNKER": "75"
+        }
+      },
+      "C51": {
+        "default_consolidation": {
+          "51": [
+            "27",
+            "28",
+            "29",
+            "30",
+            "32",
+            "34",
+            "35",
+            "37",
+            "38",
+            "40",
+            "42",
+            "46",
+            "47",
+            "48",
+            "49",
+            "50",
+            "53",
+            "61",
+            "62",
+            "63",
+            "64",
+            "65",
+            "75",
+            "82",
+            "83",
+            "86",
+            "89",
+            "90",
+            "93",
+            "94",
+            "96"
+          ]
+        },
+        "inbound_assignments": {
+          "GEEKY.BOOVE7": "82",
+          "GUTZZ.BOOVE7": "65",
+          "PNUTS.BEREE3": "86",
+          "YUYUN.BEREE3": "28",
+          "FEWWW.SEEVR4": "42",
+          "RRNET.SEEVR4": "42",
+          "TURKI.JFRYE5": "93",
+          "MAJKK.REDDN4": "89",
+          "CAMAL.HIBIL3": "42",
+          "BGTOE.BACHR4": "82",
+          "SEA-MSY": "50",
+          "MSY-DEN": "28",
+          "DEN-AUS": "93",
+          "IAH-ORD": "46",
+          "BNA-PHX": "50",
+          "ORD-SAT": "50",
+          "PHX-MCO": "93",
+          "VKTRY2(LBB)": "64",
+          "MDANO.VKTRY2(1)": "47",
+          "MDANO.VKTRY2(2)": "47",
+          "CRIED.BEREE3": "89",
+          "BOOVE7(MAF)": "40",
+          "UTS-GKY": "96",
+          "MLC-OSA": "38"
+        },
+        "departure_assignments": {
+          "KRPH": "32",
+          "KOSA": "83"
         }
       }
     },
