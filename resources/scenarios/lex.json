@@ -1938,6 +1938,56 @@
     "DARKS_HO": "DARKS@170/2",
     "DARKS_S1": "DARKS@350/4"
   },
+  "vfr_reporting_points": [
+    {
+      "description": "Georgetown",
+      "location": "38.2098,-84.5588"
+    },
+    {
+      "description": "Versailles",
+      "location": "38.0526,-84.7299"
+    },
+    {
+      "description": "Frankfort",
+      "location": "38.2009,-84.8733"
+    },
+    {
+      "description": "Nicholasville",
+      "location": "37.8806,-84.5730"
+    },
+    {
+      "description": "Winchester",
+      "location": "37.9901,-84.1797"
+    },
+    {
+      "description": "Richmond",
+      "location": "37.7479,-84.2947"
+    },
+    {
+      "description": "Paris",
+      "location": "38.2098,-84.2530"
+    },
+    {
+      "description": "Danville",
+      "location": "37.6456,-84.7722"
+    },
+    {
+      "description": "Cynthiana",
+      "location": "38.3904,-84.2941"
+    },
+    {
+      "description": "Harrodsburg",
+      "location": "37.7623,-84.8433"
+    },
+    {
+      "description": "Lawrenceburg",
+      "location": "38.0373,-84.8966"
+    },
+    {
+      "description": "Mount Sterling",
+      "location": "38.0565,-83.9433"
+    }
+  ],
   "scenarios": {
     "LEX Rwy 4 - Easy (Consolidated)": {
       "description": "Consolidated: all LEX positions (W, F) combined at E. Weekday daytime on VATSIM. Steady trickle of airliners (a few every 10 minutes), the occasional pop-up, a handful of satellite IFRs and VFR flight following. Enough to keep you working and practise every task without getting buried. VMC.",

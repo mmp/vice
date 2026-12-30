@@ -1,5 +1,5 @@
 - New scenario: BZN (Peyton)
-- Scenario updates: ZFW (Seth)
+- Scenario updates: ZFW (Seth), LEX (Thomas H)
 - STARS
   - Added support for command logic override (`OK`)
 - ERAM
