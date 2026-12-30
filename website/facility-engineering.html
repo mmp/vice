@@ -1804,7 +1804,10 @@
                                 <td>"inbound_assignments"</td>
                                 <td>Map of strings to strings</td>
                                 <td>Maps inbound flow names to the TCP
-                                  that handles them. This determines where handoffs of inbound aircraft go.</td>
+                                  that handles them. This determines where handoffs of inbound aircraft go.
+                                  If a flow is assigned to a human position, the route of each of its arrivals
+                                  must include a handoff, such as <code>/ho</code>. Do not assign a flow that
+                                  virtual controllers handle for its entire route.</td>
                               </tr>
                               <tr>
                                 <td>"listed_positions"</td>

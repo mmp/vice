@@ -4043,7 +4043,7 @@
     "TRUPS6.LN": {
       "arrivals": [
         {
-          "waypoints": "USAAY/a17000-21000/s280 WEEDU/a16000-19000 SUPRT/a14000-17000/s280 OOURR/a13000-/s250 TRUPS/a11000/s250 LETZZ/a8000 RLLLL/a6000/s250 VCTRY/a4000/s210 N038.39.18.709,W077.06.28.339 N038.39.33.719,W077.02.15.021/a3000 KATRN/a2500 BADDN/a1600 KDCA-1/a200/delete",
+          "waypoints": "USAAY/a17000-21000/s280 WEEDU/a16000-19000/ho SUPRT/a14000-17000/s280 OOURR/a13000-/s250 TRUPS/a11000/s250 LETZZ/a8000 RLLLL/a6000/s250 VCTRY/a4000/s210 N038.39.18.709,W077.06.28.339 N038.39.33.719,W077.02.15.021/a3000 KATRN/a2500 BADDN/a1600 KDCA-1/a200/delete",
           "star": "TRUPS6",
           "initial_controller": "W05",
           "initial_altitude": 18000,
@@ -4114,7 +4114,7 @@
     "TRUPS6.LS": {
       "arrivals": [
         {
-          "waypoints": "USAAY/a17000-21000/s280 WEEDU/a16000-19000 SUPRT/a14000-17000/s280 OOURR/a13000-/s250 TRUPS/a11000/s250 FRDMM/a8000/s240 STAND TGTHR DARIC/a3000/clearapp",
+          "waypoints": "USAAY/a17000-21000/s280 WEEDU/a16000-19000/ho SUPRT/a14000-17000/s280 OOURR/a13000-/s250 TRUPS/a11000/s250 FRDMM/a8000/s240 STAND TGTHR DARIC/a3000/clearapp",
           "star": "TRUPS6",
           "initial_controller": "W05",
           "initial_altitude": 18000,

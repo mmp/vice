@@ -478,6 +478,8 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 				}
 			}
 		}
+		checkAssignedArrivalsHandOff(sg, s, e)
+
 		// departure_assignments validation is done below, after activeAirportSIDs/Runways maps are built
 
 		// Validate go_around_assignments

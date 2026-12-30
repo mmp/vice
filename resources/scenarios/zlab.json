@@ -7457,7 +7457,7 @@
           }
         },
         {
-          "waypoints": "N034.46.54.395,W115.31.00.424 HEC BASAL KOPLE PMD JANNY EIFEL/d6000 LYNXX VNY/delete",
+          "waypoints": "N034.46.54.395,W115.31.00.424/ho HEC BASAL KOPLE PMD JANNY EIFEL/d6000 LYNXX VNY/delete",
           "star": "LYNXX8",
           "flight_strip_route": "/. LYNXX8",
           "initial_controller": "06",

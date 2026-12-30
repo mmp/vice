@@ -1685,7 +1685,7 @@
     "CHO WEST ARR S": {
       "arrivals": [
         {
-          "waypoints": "N038.13.04.327,W079.40.32.675/d11000 CLBRT",
+          "waypoints": "N038.13.04.327,W079.40.32.675/d11000 N038.14.50.719,W079.28.00.245/ho CLBRT",
           "flight_strip_route": "FLM J24 MOL",
           "initial_controller": "W29",
           "initial_altitude": 21000,

@@ -3413,7 +3413,7 @@
     "COYOT5": {
       "arrivals": [
         {
-          "waypoints": "MAIER WEBAD COYOT BRUSR/a11000 MAHEM PXR",
+          "waypoints": "MAIER WEBAD/ho COYOT BRUSR/a11000 MAHEM PXR",
           "star": "COYOT5",
           "initial_controller": "C43",
           "initial_altitude": [11000, 13000, 15000],

@@ -9187,7 +9187,7 @@
     "CHASR2": {
       "arrivals": [
         {
-          "waypoints": "IPL/a24000-26000 BLUZE/a17000-19000 GUUSE/a10000-12000 TOPGN/a7300+ CHASR/a6400/h250",
+          "waypoints": "IPL/a24000-26000 BLUZE/a17000-19000/ho GUUSE/a10000-12000 TOPGN/a7300+ CHASR/a6400/h250",
           "cruise_altitude": 32000,
           "star": "CHASR2",
           "initial_controller": "C09",

@@ -302,7 +302,7 @@
           "assigned_altitude": 32000,
           "initial_controller": "H46",
           "initial_speed": 300,
-          "waypoints": "IRW KLUBB LIT XESSS J14 VUZ/delete"
+          "waypoints": "IRW KLUBB/ho LIT XESSS J14 VUZ/delete"
         }
       ]
     },

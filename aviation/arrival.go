@@ -643,10 +643,10 @@ func holdingFixProblem(route WaypointArray, fix string) string {
 	}
 }
 
-// handedOff reports whether the route to icao or one of icao's runway
+// HandedOff reports whether the route to icao or one of icao's runway
 // transitions says where the track goes, so that vice need not add a handoff
 // to a human of its own.
-func (ar *Arrival) handedOff(icao ICAOAirportCode) bool {
+func (ar *Arrival) HandedOff(icao ICAOAirportCode) bool {
 	routes := append([]WaypointArray{ar.Route(icao)}, slices.Collect(maps.Values(ar.RunwayWaypoints[icao]))...)
 	return slices.ContainsFunc(routes, hasHandoff)
 }
@@ -678,7 +678,7 @@ func (ar *Arrival) addAutomaticHandoff(spawnT float32) {
 	} else if ar.Waypoints.B != nil {
 		routes := make(map[ICAOAirportCode]WaypointArray)
 		for icao, wps := range util.SortedMap(*ar.Waypoints.B) {
-			if !ar.handedOff(icao) {
+			if !ar.HandedOff(icao) {
 				wps = addSpawnHandoff(wps, spawnT)
 			}
 			routes[icao] = wps
@@ -852,7 +852,7 @@ func (ar *Arrival) chartedSTARRoute(db Database, nmPerLongitude float32, magneti
 	// Without a handoff of its own on the route to each airport, the arrival
 	// would pick up the one vice adds partway along the first leg of a route
 	// taken from the CIFP.
-	if slices.ContainsFunc(ar.Airports, func(icao ICAOAirportCode) bool { return !ar.handedOff(icao) }) {
+	if slices.ContainsFunc(ar.Airports, func(icao ICAOAirportCode) bool { return !ar.HandedOff(icao) }) {
 		return nil, "", false
 	}
 

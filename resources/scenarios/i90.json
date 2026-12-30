@@ -8125,7 +8125,7 @@
     "BAZBL2": {
       "arrivals": [
         {
-          "waypoints": "GOZDA HOMRN GOHAN BAZBL/a9000",
+          "waypoints": "GOZDA HOMRN GOHAN/ho BAZBL/a9000",
           "star": "BAZBL2",
           "initial_controller": "C87",
           "initial_altitude": 14000,
@@ -8159,7 +8159,7 @@
           }
         },
         {
-          "waypoints": "BEANE GOHAN BAZBL/a9000",
+          "waypoints": "BEANE GOHAN/ho BAZBL/a9000",
           "star": "BAZBL2",
           "initial_controller": "C87",
           "initial_altitude": 17000,
@@ -8184,7 +8184,7 @@
           }
         },
         {
-          "waypoints": "STYCK HOMRN GOHAN BAZBL/a9000",
+          "waypoints": "STYCK HOMRN GOHAN/ho BAZBL/a9000",
           "star": "BAZBL2",
           "initial_controller": "C87",
           "initial_altitude": 14000,
@@ -13236,7 +13236,7 @@
     "RIICE1.WEST": {
       "arrivals": [
         {
-          "waypoints": "LOA BAZBL BAATS RIICE/a9000",
+          "waypoints": "LOA BAZBL/ho BAATS RIICE/a9000",
           "star": "RIICE1",
           "initial_controller": "C83",
           "initial_altitude": 12000,
@@ -13269,7 +13269,7 @@
           }
         },
         {
-          "waypoints": "TORNN HOOTZ BILEE HOMRN BAZBL BAATS RIICE/a9000",
+          "waypoints": "TORNN HOOTZ BILEE HOMRN BAZBL/ho BAATS RIICE/a9000",
           "star": "RIICE1",
           "initial_controller": "C83",
           "initial_altitude": 13000,
@@ -13302,7 +13302,7 @@
           }
         },
         {
-          "waypoints": "ILEXY CLL BAZBL BAATS RIICE/a9000",
+          "waypoints": "ILEXY CLL BAZBL/ho BAATS RIICE/a9000",
           "star": "RIICE1",
           "initial_controller": "C83",
           "initial_altitude": 11000,

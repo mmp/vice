@@ -124,6 +124,76 @@ func TestCheckDepartureAssignments(t *testing.T) {
 	}
 }
 
+// TestCheckAssignedArrivalsHandOff checks that an arrival is reported when
+// its flow is assigned to a human position but its route has no handoff, and
+// that arrivals and overflights that need none are left alone.
+func TestCheckAssignedArrivalsHandOff(t *testing.T) {
+	route := func(handoff av.WaypointActions) av.WaypointArray {
+		fix := av.Waypoint{Fix: "BBBBB"}
+		fix.MergeActions(handoff)
+		return av.WaypointArray{{Fix: "AAAAA"}, fix}
+	}
+	arrival := func(initial av.ControlPosition, handoff av.WaypointActions) av.Arrival {
+		wps := route(handoff)
+		return av.Arrival{
+			Waypoints:         util.OneOf[av.WaypointArray, map[av.ICAOAirportCode]av.WaypointArray]{A: &wps},
+			InitialController: initial,
+			Airports:          []av.ICAOAirportCode{"KXYZ"},
+		}
+	}
+	none := av.WaypointActions{}
+	arrivals := func(ar ...av.Arrival) *av.InboundFlow { return &av.InboundFlow{Arrivals: ar} }
+
+	onTransition := arrival("C10", none)
+	onTransition.RunwayWaypoints = map[av.ICAOAirportCode]map[av.RunwayID]av.WaypointArray{
+		"KXYZ": {"9": route(av.WaypointActions{HumanHandoff: true})},
+	}
+	unlaunched := arrival("C10", none)
+	unlaunched.Airports = []av.ICAOAirportCode{"KABC"}
+
+	sg := &Group{InboundFlows: map[string]*av.InboundFlow{
+		"MISSING":    arrivals(arrival("C10", none)),
+		"MIXED":      arrivals(arrival("C10", av.WaypointActions{HumanHandoff: true}), arrival("C10", none)),
+		"HANDOFF":    arrivals(arrival("C10", av.WaypointActions{HumanHandoff: true})),
+		"NAMED":      arrivals(arrival("C10", av.WaypointActions{HandoffController: "1T"})),
+		"TRANSITION": arrivals(onTransition),
+		"HUMAN":      arrivals(arrival("1D", none)),
+		"VIRTUAL":    arrivals(arrival("C10", none)),
+		"UNASSIGNED": arrivals(arrival("C10", none)),
+		"UNUSED":     arrivals(arrival("C10", none)),
+		"UNLAUNCHED": arrivals(unlaunched),
+		"OVERFLIGHT": {Overflights: []av.Overflight{{Waypoints: route(none), InitialController: "C10"}}},
+	}}
+	s := &Scenario{
+		ControllerConfiguration: sim.ControllerConfiguration{
+			DefaultConsolidation: sim.PositionConsolidation{"1D": nil},
+			InboundAssignments:   map[string]sim.TCP{"VIRTUAL": "1T"},
+		},
+		InboundFlowDefaultRates: map[string]map[string]float32{},
+	}
+	for name := range sg.InboundFlows {
+		if name != "VIRTUAL" && name != "UNASSIGNED" {
+			s.ControllerConfiguration.InboundAssignments[name] = "1D"
+		}
+		if name != "UNUSED" {
+			s.InboundFlowDefaultRates[name] = map[string]float32{"KXYZ": 1, "overflights": 1}
+		}
+	}
+
+	var e util.ErrorLogger
+	checkAssignedArrivalsHandOff(sg, s, &e)
+	var got []string
+	for line := range strings.SplitSeq(strings.TrimSpace(e.String()), "\n") {
+		if _, flow, ok := strings.Cut(line, "inbound flow "); ok {
+			flow, _, _ = strings.Cut(flow, " is assigned")
+			got = append(got, flow)
+		}
+	}
+	if want := []string{`"MISSING"`, `"MIXED"`}; !slices.Equal(got, want) {
+		t.Errorf("got %v, want %v\n%s", got, want, e.String())
+	}
+}
+
 // TestCheckATISAirports checks that an "atis_airports" list may name any
 // airport that some scenario using it flies, across the facility's groups,
 // and that an airport no such scenario flies, or one listed twice, is

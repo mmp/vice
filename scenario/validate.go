@@ -281,6 +281,36 @@ func checkInboundAssignments(scenarioGroups map[string]map[string]*Group, e *uti
 	}
 }
 
+// checkAssignedArrivalsHandOff reports the arrivals of a flow that
+// "inbound_assignments" gives to a human position but whose route never hands
+// them off. That position's scope shows them as its own from the start, yet
+// the handoff never comes. A flow that virtual controllers work all the way
+// needs no assignment, so it isn't reported. Overflights are exempt: a flow
+// may mix ones that only pass through with ones that the human works.
+func checkAssignedArrivalsHandOff(sg *Group, s *Scenario, e *util.ErrorLogger) {
+	isHuman := s.ControllerConfiguration.DefaultConsolidation.IsHumanPosition
+	for name, rates := range util.SortedMap(s.InboundFlowDefaultRates) {
+		flow, ok := sg.InboundFlows[name]
+		tcp := s.ControllerConfiguration.InboundAssignments[name]
+		if !ok || !isHuman(tcp) {
+			continue
+		}
+		for _, ar := range flow.Arrivals {
+			if isHuman(ar.InitialController) {
+				continue
+			}
+			for _, icao := range ar.Airports {
+				if _, ok := rates[string(icao)]; !ok || ar.HandedOff(icao) {
+					continue
+				}
+				e.ErrorString(`inbound flow %q is assigned to %q in "inbound_assignments" but the %s arrival `+
+					`with route %q is never handed off. Add a "/ho" to the route or, if virtual controllers `+
+					`work the flow all the way, remove its assignment`, name, tcp, icao, ar.Route(icao).RouteString())
+			}
+		}
+	}
+}
+
 // checkDepartureAssignments reports a "departure_assignments" entry in a
 // facility config that no departure or go-around in any of the facility's
 // scenario groups can look up. Departures are looked up by their airport and
