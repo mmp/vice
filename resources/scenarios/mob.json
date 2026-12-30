@@ -1,0 +1,3718 @@
+{
+  "tracon": "MOB",
+  "name": "Mobile ATCT/TRACON (MOB)",
+  "default_scenario": "Northwest",
+  "airports": {
+    "KMOB": {
+      "approaches": {
+        "I15": {
+          "cifp_id": "I15"
+        },
+        "I33": {
+          "cifp_id": "I33"
+        },
+        "L15": {
+          "cifp_id": "L15"
+        },
+        "L33": {
+          "cifp_id": "L33"
+        },
+        "R15": {
+          "cifp_id": "R15"
+        },
+        "R18": {
+          "cifp_id": "R18"
+        },
+        "R33": {
+          "cifp_id": "R33"
+        },
+        "R36": {
+          "cifp_id": "R36"
+        }
+      },
+      "tower_list": 1,
+      "departure_routes": {
+        "15": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 3000,
+            "waypoints": "KMOB-33/h147"
+          }
+        },
+        "33": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 3000,
+            "waypoints": "KMOB-15/h327"
+          }
+        },
+        "18": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 3000,
+            "waypoints": "KMOB-36/h183"
+          }
+        },
+        "36": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 3000,
+            "waypoints": "KMOB-18/h003"
+          }
+        }
+      }
+    },
+    "KBFM": {
+      "approaches": {
+        "I32": {
+          "cifp_id": "I32"
+        },
+        "L32": {
+          "cifp_id": "L32"
+        },
+        "R14": {
+          "cifp_id": "R14"
+        },
+        "R18": {
+          "cifp_id": "R18"
+        },
+        "R32": {
+          "cifp_id": "R32"
+        },
+        "R36": {
+          "cifp_id": "R36"
+        },
+        "S18": {
+          "cifp_id": "S18"
+        }
+      },
+      "tower_list": 2,
+      "departure_routes": {
+        "14": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN,MUURY": {
+            "assigned_altitude": 3000,
+            "waypoints": "KBFM-32/h140"
+          }
+        },
+        "32": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN,MUURY": {
+            "assigned_altitude": 3000,
+            "waypoints": "KBFM-14/h320"
+          }
+        },
+        "18": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN,MUURY": {
+            "assigned_altitude": 3000,
+            "waypoints": "KBFM-36/h181"
+          }
+        },
+        "36": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN,MUURY": {
+            "assigned_altitude": 3000,
+            "waypoints": "KBFM-18/h001"
+          }
+        }
+      },
+      "traffic_routes": {
+        "departures": {
+          "KSRQ": "MUURY J2 CEW",
+          "KFXE": "MUURY J2 CEW",
+          "KGIF": "MUURY J2 CEW",
+          "KTPA": "MUURY J2 CEW"
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 5,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "KPQL": {
+      "approaches": {
+        "I17": {
+          "cifp_id": "I17"
+        },
+        "L17": {
+          "cifp_id": "L17"
+        },
+        "R17": {
+          "cifp_id": "R17"
+        },
+        "R35": {
+          "cifp_id": "R35"
+        }
+      },
+      "tower_list": 3,
+      "departure_routes": {
+        "17": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 3000,
+            "waypoints": "KPQL-35/h168"
+          }
+        },
+        "35": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 3000,
+            "waypoints": "KPQL-17/h348"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 5,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "KCQF": {
+      "approaches": {
+        "R1": {
+          "cifp_id": "R1"
+        },
+        "R19": {
+          "cifp_id": "R19"
+        }
+      },
+      "departure_routes": {
+        "1": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 2000,
+            "waypoints": "KCQF-19/h010"
+          }
+        },
+        "19": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 2000,
+            "waypoints": "KCQF-1/h190"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 9,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "1R8": {
+      "approaches": {
+        "R26": {
+          "cifp_id": "R26"
+        },
+        "R8": {
+          "cifp_id": "R8"
+        }
+      },
+      "departure_routes": {
+        "8": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 2000,
+            "waypoints": "1R8-26/h086"
+          }
+        },
+        "26": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 2000,
+            "waypoints": "1R8-8/h266"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 8,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "2R5": {
+      "approaches": {
+        "R6": {
+          "cifp_id": "R6"
+        }
+      },
+      "departure_routes": {
+        "6": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 2000,
+            "waypoints": "2R5-24/h059"
+          }
+        },
+        "24": {
+          "HAZEY,NEELI,ERNON,TENSA,BRATT,LOXLY,OBOES,BUGLE,VICKI,ROMMY,RONNS,DAFIN,SJI,CATLN": {
+            "assigned_altitude": 2000,
+            "waypoints": "2R5-6/h239"
+          }
+        }
+      },
+      "vfr": {
+        "random_routes": {
+          "rate": 8,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "KJKA": {
+      "vfr": {
+        "random_routes": {
+          "rate": 3,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "KGPT": {
+      "vfr": {
+        "random_routes": {
+          "rate": 3,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "KHSA": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "M24": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "5R4": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "0R1": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "12J": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "2R4": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAprop"
+        }
+      }
+    },
+    "5R1": {
+      "vfr": {
+        "random_routes": {
+          "rate": 2,
+          "fleet": "GAprop"
+        }
+      }
+    }
+  },
+  "inbound_flows": {
+    "HAZEY": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "HAZEY direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "HAZEY/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "HAZEY direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "HAZEY/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "HAZEY direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "HAZEY/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "HAZEY direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "HAZEY/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "HAZEY direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "HAZEY/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "HAZEY direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "HAZEY/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "HAZEY direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "HAZEY/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "HAZEY direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "HAZEY/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "HAZEY direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "HAZEY/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "HAZEY direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "HAZEY/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "HAZEY direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "HAZEY/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "HAZEY direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "HAZEY/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "HAZEY direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "HAZEY/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "HAZEY direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "HAZEY/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "HAZEY direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "HAZEY/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "HAZEY direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "HAZEY/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "HAZEY direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "HAZEY/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "HAZEY direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "HAZEY/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "NEELI": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "NEELI direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "NEELI/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "NEELI direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "NEELI/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "NEELI direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "NEELI/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "NEELI direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "NEELI/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "NEELI direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "NEELI/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "NEELI direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "NEELI/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "NEELI direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "NEELI/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "NEELI direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "NEELI/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "NEELI direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "NEELI/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "NEELI direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "NEELI/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "NEELI direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "NEELI/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "NEELI direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "NEELI/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "NEELI direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "NEELI/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "NEELI direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "NEELI/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "NEELI direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "NEELI/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "NEELI direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "NEELI/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "NEELI direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "NEELI/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "NEELI direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "NEELI/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "ERNON": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "ERNON direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "ERNON/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "ERNON direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ERNON/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "ERNON direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "ERNON/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "ERNON direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "ERNON/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "ERNON direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ERNON/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "ERNON direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "ERNON/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "ERNON direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "ERNON/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "ERNON direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ERNON/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "ERNON direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "ERNON/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "ERNON direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "ERNON/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "ERNON direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ERNON/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "ERNON direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "ERNON/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "ERNON direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "ERNON/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "ERNON direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ERNON/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "ERNON direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "ERNON/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "ERNON direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "ERNON/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "ERNON direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ERNON/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "ERNON direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "ERNON/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "TENSA": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "TENSA direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "TENSA/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "TENSA direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "TENSA/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "TENSA direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "TENSA/ho KMOB",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "TENSA direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "TENSA/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "TENSA direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "TENSA/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "TENSA direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "TENSA/ho KBFM",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "TENSA direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "TENSA/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "TENSA direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "TENSA/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "TENSA direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "TENSA/ho KPQL",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "TENSA direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "TENSA/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "TENSA direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "TENSA/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "TENSA direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "TENSA/ho KCQF",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "TENSA direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "TENSA/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "TENSA direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "TENSA/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "TENSA direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "TENSA/ho 1R8",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "TENSA direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "TENSA/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "TENSA direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "TENSA/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "TENSA direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "TENSA/ho 2R5",
+          "initial_controller": "C25",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "BRATT": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "BRATT direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "BRATT/ho KMOB",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "BRATT direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BRATT/ho KMOB",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "BRATT direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "BRATT/ho KMOB",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "BRATT direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "BRATT/ho KBFM",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "BRATT direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BRATT/ho KBFM",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "BRATT direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "BRATT/ho KBFM",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "BRATT direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "BRATT/ho KPQL",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "BRATT direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BRATT/ho KPQL",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "BRATT direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "BRATT/ho KPQL",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "BRATT direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "BRATT/ho KCQF",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "BRATT direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BRATT/ho KCQF",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "BRATT direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "BRATT/ho KCQF",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "BRATT direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "BRATT/ho 1R8",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "BRATT direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BRATT/ho 1R8",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "BRATT direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "BRATT/ho 1R8",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "BRATT direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "BRATT/ho 2R5",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "BRATT direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BRATT/ho 2R5",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "BRATT direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "BRATT/ho 2R5",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "LOXLY": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "LOXLY direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "LOXLY/ho KMOB",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "LOXLY direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "LOXLY/ho KMOB",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "LOXLY direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "LOXLY/ho KMOB",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "LOXLY direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "LOXLY/ho KBFM",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "LOXLY direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "LOXLY/ho KBFM",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "LOXLY direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "LOXLY/ho KBFM",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "LOXLY direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "LOXLY/ho KPQL",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "LOXLY direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "LOXLY/ho KPQL",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "LOXLY direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "LOXLY/ho KPQL",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "LOXLY direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "LOXLY/ho KCQF",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "LOXLY direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "LOXLY/ho KCQF",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "LOXLY direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "LOXLY/ho KCQF",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "LOXLY direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "LOXLY/ho 1R8",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "LOXLY direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "LOXLY/ho 1R8",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "LOXLY direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "LOXLY/ho 1R8",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "LOXLY direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "LOXLY/ho 2R5",
+          "initial_controller": "J10",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "LOXLY direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "LOXLY/ho 2R5",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "LOXLY direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "LOXLY/ho 2R5",
+          "initial_controller": "21W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "OBOES": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "OBOES direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "OBOES/ho KMOB",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "OBOES direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "OBOES/ho KMOB",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "OBOES direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "OBOES/ho KMOB",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "OBOES direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "OBOES/ho KBFM",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "OBOES direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "OBOES/ho KBFM",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "OBOES direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "OBOES/ho KBFM",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "OBOES direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "OBOES/ho KPQL",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "OBOES direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "OBOES/ho KPQL",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "OBOES direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "OBOES/ho KPQL",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "OBOES direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "OBOES/ho KCQF",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "OBOES direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "OBOES/ho KCQF",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "OBOES direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "OBOES/ho KCQF",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "OBOES direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "OBOES/ho 1R8",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "OBOES direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "OBOES/ho 1R8",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "OBOES direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "OBOES/ho 1R8",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "OBOES direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "OBOES/ho 2R5",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "OBOES direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "OBOES/ho 2R5",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "OBOES direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "OBOES/ho 2R5",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "BUGLE": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "BUGLE direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "BUGLE/ho KMOB",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "BUGLE direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BUGLE/ho KMOB",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "BUGLE direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "BUGLE/ho KMOB",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "BUGLE direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "BUGLE/ho KBFM",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "BUGLE direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BUGLE/ho KBFM",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "BUGLE direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "BUGLE/ho KBFM",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "BUGLE direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "BUGLE/ho KPQL",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "BUGLE direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BUGLE/ho KPQL",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "BUGLE direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "BUGLE/ho KPQL",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "BUGLE direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "BUGLE/ho KCQF",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "BUGLE direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BUGLE/ho KCQF",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "BUGLE direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "BUGLE/ho KCQF",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "BUGLE direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "BUGLE/ho 1R8",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "BUGLE direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BUGLE/ho 1R8",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "BUGLE direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "BUGLE/ho 1R8",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "BUGLE direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "BUGLE/ho 2R5",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "BUGLE direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "BUGLE/ho 2R5",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "BUGLE direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "BUGLE/ho 2R5",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "VICKI": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "VICKI direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "VICKI/ho KMOB",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "VICKI direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "VICKI/ho KMOB",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "VICKI direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "VICKI/ho KMOB",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "VICKI direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "VICKI/ho KBFM",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "VICKI direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "VICKI/ho KBFM",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "VICKI direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "VICKI/ho KBFM",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "VICKI direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "VICKI/ho KPQL",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "VICKI direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "VICKI/ho KPQL",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "VICKI direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "VICKI/ho KPQL",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "VICKI direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "VICKI/ho KCQF",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "VICKI direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "VICKI/ho KCQF",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "VICKI direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "VICKI/ho KCQF",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "VICKI direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "VICKI/ho 1R8",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "VICKI direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "VICKI/ho 1R8",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "VICKI direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "VICKI/ho 1R8",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "VICKI direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "VICKI/ho 2R5",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "VICKI direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "VICKI/ho 2R5",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "VICKI direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "VICKI/ho 2R5",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "ROMMY": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "ROMMY direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "ROMMY/ho KMOB",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "ROMMY direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ROMMY/ho KMOB",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "ROMMY direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "ROMMY/ho KMOB",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "ROMMY direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "ROMMY/ho KBFM",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "ROMMY direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ROMMY/ho KBFM",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "ROMMY direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "ROMMY/ho KBFM",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "ROMMY direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "ROMMY/ho KPQL",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "ROMMY direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ROMMY/ho KPQL",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "ROMMY direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "ROMMY/ho KPQL",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "ROMMY direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "ROMMY/ho KCQF",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "ROMMY direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ROMMY/ho KCQF",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "ROMMY direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "ROMMY/ho KCQF",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "ROMMY direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "ROMMY/ho 1R8",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "ROMMY direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ROMMY/ho 1R8",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "ROMMY direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "ROMMY/ho 1R8",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "ROMMY direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "ROMMY/ho 2R5",
+          "initial_controller": "C27",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "ROMMY direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "ROMMY/ho 2R5",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "ROMMY direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "ROMMY/ho 2R5",
+          "initial_controller": "11W",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "RONNS": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "RONNS direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "RONNS/ho KMOB",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "RONNS direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "RONNS/ho KMOB",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "RONNS direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "RONNS/ho KMOB",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "RONNS direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "RONNS/ho KBFM",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "RONNS direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "RONNS/ho KBFM",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "RONNS direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "RONNS/ho KBFM",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "RONNS direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "RONNS/ho KPQL",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "RONNS direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "RONNS/ho KPQL",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "RONNS direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "RONNS/ho KPQL",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "RONNS direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "RONNS/ho KCQF",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "RONNS direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "RONNS/ho KCQF",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "RONNS direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "RONNS/ho KCQF",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "RONNS direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "RONNS/ho 1R8",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "RONNS direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "RONNS/ho 1R8",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "RONNS direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "RONNS/ho 1R8",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "RONNS direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "RONNS/ho 2R5",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "RONNS direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "RONNS/ho 2R5",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "RONNS direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "RONNS/ho 2R5",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "DAFIN": {
+      "arrivals": [
+        {
+          "airports": ["KMOB"],
+          "description": "DAFIN direct arrival to KMOB (jet)",
+          "aircraft": "jet",
+          "waypoints": "DAFIN/ho KMOB",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "DAFIN direct arrival to KMOB (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "DAFIN/ho KMOB",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KMOB"],
+          "description": "DAFIN direct arrival to KMOB (prop)",
+          "aircraft": "prop",
+          "waypoints": "DAFIN/ho KMOB",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "DAFIN direct arrival to KBFM (jet)",
+          "aircraft": "jet",
+          "waypoints": "DAFIN/ho KBFM",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "DAFIN direct arrival to KBFM (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "DAFIN/ho KBFM",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KBFM"],
+          "description": "DAFIN direct arrival to KBFM (prop)",
+          "aircraft": "prop",
+          "waypoints": "DAFIN/ho KBFM",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "DAFIN direct arrival to KPQL (jet)",
+          "aircraft": "jet",
+          "waypoints": "DAFIN/ho KPQL",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "DAFIN direct arrival to KPQL (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "DAFIN/ho KPQL",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KPQL"],
+          "description": "DAFIN direct arrival to KPQL (prop)",
+          "aircraft": "prop",
+          "waypoints": "DAFIN/ho KPQL",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "DAFIN direct arrival to KCQF (jet)",
+          "aircraft": "jet",
+          "waypoints": "DAFIN/ho KCQF",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "DAFIN direct arrival to KCQF (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "DAFIN/ho KCQF",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["KCQF"],
+          "description": "DAFIN direct arrival to KCQF (prop)",
+          "aircraft": "prop",
+          "waypoints": "DAFIN/ho KCQF",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "DAFIN direct arrival to 1R8 (jet)",
+          "aircraft": "jet",
+          "waypoints": "DAFIN/ho 1R8",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "DAFIN direct arrival to 1R8 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "DAFIN/ho 1R8",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["1R8"],
+          "description": "DAFIN direct arrival to 1R8 (prop)",
+          "aircraft": "prop",
+          "waypoints": "DAFIN/ho 1R8",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "DAFIN direct arrival to 2R5 (jet)",
+          "aircraft": "jet",
+          "waypoints": "DAFIN/ho 2R5",
+          "initial_controller": "C24",
+          "initial_altitude": 11000,
+          "assigned_altitude": 11000,
+          "initial_speed": 250,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "DAFIN direct arrival to 2R5 (turboprop)",
+          "aircraft": "turboprop",
+          "waypoints": "DAFIN/ho 2R5",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 180,
+          "is_star": false
+        },
+        {
+          "airports": ["2R5"],
+          "description": "DAFIN direct arrival to 2R5 (prop)",
+          "aircraft": "prop",
+          "waypoints": "DAFIN/ho 2R5",
+          "initial_controller": "C30",
+          "initial_altitude": 9000,
+          "assigned_altitude": 9000,
+          "initial_speed": 110,
+          "is_star": false
+        }
+      ]
+    },
+    "OF.V20": {
+      "overflights": [
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KGPT",
+              "arrival_airport": "KMGM"
+            }
+          ],
+          "waypoints": "GPT V20 SJI/ho V20 TENSA V20 MVC",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 110,
+          "description": "V20 KGPT to KMGM EB (Piston)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KGPT",
+              "arrival_airport": "KMGM"
+            }
+          ],
+          "waypoints": "GPT V20 SJI/ho V20 TENSA V20 MVC",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 180,
+          "description": "V20 KGPT to KMGM EB (Turboprop)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KMGM",
+              "arrival_airport": "KGPT"
+            }
+          ],
+          "waypoints": "MVC V20 TENSA/ho V20 SJI V20 GPT",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 110,
+          "description": "V20 KMGM to KGPT WB (Piston)",
+          "initial_controller": "C25"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KMGM",
+              "arrival_airport": "KGPT"
+            }
+          ],
+          "waypoints": "MVC V20 TENSA/ho V20 SJI V20 GPT",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 180,
+          "description": "V20 KMGM to KGPT WB (Turboprop)",
+          "initial_controller": "C25"
+        }
+      ]
+    },
+    "OF.V198": {
+      "overflights": [
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KNEW",
+              "arrival_airport": "KCEW"
+            }
+          ],
+          "waypoints": "ELSIE V198 ROMMY/ho V198 BFM V198 BRATT V198 CEW",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 110,
+          "description": "V198 KNEW to KCEW EB (Piston)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KNEW",
+              "arrival_airport": "KCEW"
+            }
+          ],
+          "waypoints": "ELSIE V198 ROMMY/ho V198 BFM V198 BRATT V198 CEW",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 180,
+          "description": "V198 KNEW to KCEW EB (Turboprop)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KCEW",
+              "arrival_airport": "KNEW"
+            }
+          ],
+          "waypoints": "CEW V198 BRATT/ho V198 BFM V198 ROMMY V198 ELSIE",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 110,
+          "description": "V198 KCEW to KNEW WB (Piston)",
+          "initial_controller": "21W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KCEW",
+              "arrival_airport": "KNEW"
+            }
+          ],
+          "waypoints": "CEW V198 BRATT/ho V198 BFM V198 ROMMY V198 ELSIE",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 180,
+          "description": "V198 KCEW to KNEW WB (Turboprop)",
+          "initial_controller": "21W"
+        }
+      ]
+    },
+    "OF.V552": {
+      "overflights": [
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KHDC",
+              "arrival_airport": "KMVC"
+            }
+          ],
+          "waypoints": "PCU V552 OBOES/ho V552 SJI V552 YORUP V552 MVC",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 110,
+          "description": "V552 KHDC to KMVC EB (Piston)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KHDC",
+              "arrival_airport": "KMVC"
+            }
+          ],
+          "waypoints": "PCU V552 OBOES/ho V552 SJI V552 YORUP V552 MVC",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 180,
+          "description": "V552 KHDC to KMVC EB (Turboprop)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KMVC",
+              "arrival_airport": "KHDC"
+            }
+          ],
+          "waypoints": "MVC V552 YORUP/ho V552 SJI V552 OBOES V552 PCU",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 110,
+          "description": "V552 KMVC to KHDC WB (Piston)",
+          "initial_controller": "C25"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KMVC",
+              "arrival_airport": "KHDC"
+            }
+          ],
+          "waypoints": "MVC V552 YORUP/ho V552 SJI V552 OBOES V552 PCU",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 180,
+          "description": "V552 KMVC to KHDC WB (Turboprop)",
+          "initial_controller": "C25"
+        }
+      ]
+    },
+    "OF.V240.V241": {
+      "overflights": [
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KNEW",
+              "arrival_airport": "KDTS"
+            }
+          ],
+          "waypoints": "ELSIE V240 ROMMY/ho V240 SJI V241 BRATT V241 CEW",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 110,
+          "description": "V240/V241 KNEW to KDTS EB (Piston)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KNEW",
+              "arrival_airport": "KDTS"
+            }
+          ],
+          "waypoints": "ELSIE V240 ROMMY/ho V240 SJI V241 BRATT V241 CEW",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 180,
+          "description": "V240/V241 KNEW to KDTS EB (Turboprop)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KDTS",
+              "arrival_airport": "KNEW"
+            }
+          ],
+          "waypoints": "CEW V241 BRATT/ho V241 SJI V240 ROMMY V240 ELSIE",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 110,
+          "description": "V240/V241 KDTS to KNEW WB (Piston)",
+          "initial_controller": "21W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KDTS",
+              "arrival_airport": "KNEW"
+            }
+          ],
+          "waypoints": "CEW V241 BRATT/ho V241 SJI V240 ROMMY V240 ELSIE",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 180,
+          "description": "V240/V241 KDTS to KNEW WB (Turboprop)",
+          "initial_controller": "21W"
+        }
+      ]
+    },
+    "OF.V209.V241": {
+      "overflights": [
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "4R3",
+              "arrival_airport": "KCEW"
+            }
+          ],
+          "waypoints": "YARBO V209 HAZEY/ho V209 SJI V241 BRATT V241 CEW",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 110,
+          "description": "V209/V241 4R3 to KCEW EB (Piston)",
+          "initial_controller": "C25"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "4R3",
+              "arrival_airport": "KCEW"
+            }
+          ],
+          "waypoints": "YARBO V209 HAZEY/ho V209 SJI V241 BRATT V241 CEW",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 180,
+          "description": "V209/V241 4R3 to KCEW EB (Turboprop)",
+          "initial_controller": "C25"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KCEW",
+              "arrival_airport": "4R3"
+            }
+          ],
+          "waypoints": "CEW V241 BRATT/ho V241 SJI V209 HAZEY V209 YARBO",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 110,
+          "description": "V209/V241 KCEW to 4R3 WB (Piston)",
+          "initial_controller": "21W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KCEW",
+              "arrival_airport": "4R3"
+            }
+          ],
+          "waypoints": "CEW V241 BRATT/ho V241 SJI V209 HAZEY V209 YARBO",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 180,
+          "description": "V209/V241 KCEW to 4R3 WB (Turboprop)",
+          "initial_controller": "21W"
+        }
+      ]
+    },
+    "OF.V198.V454": {
+      "overflights": [
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KNEW",
+              "arrival_airport": "KMVC"
+            }
+          ],
+          "waypoints": "ELSIE V198 ROMMY/ho V198 BFM V454 YORUP V454 MVC",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 110,
+          "description": "V198/V454 KNEW to KMVC EB (Piston)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KNEW",
+              "arrival_airport": "KMVC"
+            }
+          ],
+          "waypoints": "ELSIE V198 ROMMY/ho V198 BFM V454 YORUP V454 MVC",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 180,
+          "description": "V198/V454 KNEW to KMVC EB (Turboprop)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KMVC",
+              "arrival_airport": "KNEW"
+            }
+          ],
+          "waypoints": "MVC V454 YORUP/ho V454 BFM V198 ROMMY V198 ELSIE",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 110,
+          "description": "V198/V454 KMVC to KNEW WB (Piston)",
+          "initial_controller": "C25"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KMVC",
+              "arrival_airport": "KNEW"
+            }
+          ],
+          "waypoints": "MVC V454 YORUP/ho V454 BFM V198 ROMMY V198 ELSIE",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 180,
+          "description": "V198/V454 KMVC to KNEW WB (Turboprop)",
+          "initial_controller": "C25"
+        }
+      ]
+    },
+    "OF.V198.V425.V20": {
+      "overflights": [
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KNEW",
+              "arrival_airport": "KMGM"
+            }
+          ],
+          "waypoints": "ELSIE V198 ROMMY/ho V198 BFM V425 AXSIS V20 TENSA V20 MVC",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 110,
+          "description": "V198/V425/V20 KNEW to KMGM EB (Piston)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KNEW",
+              "arrival_airport": "KMGM"
+            }
+          ],
+          "waypoints": "ELSIE V198 ROMMY/ho V198 BFM V425 AXSIS V20 TENSA V20 MVC",
+          "initial_altitude": [5000, 7000, 9000],
+          "assigned_altitude": [5000, 7000, 9000],
+          "initial_speed": 180,
+          "description": "V198/V425/V20 KNEW to KMGM EB (Turboprop)",
+          "initial_controller": "11W"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GApiston",
+              "departure_airport": "KMGM",
+              "arrival_airport": "KNEW"
+            }
+          ],
+          "waypoints": "MVC V20 TENSA/ho V20 AXSIS V425 BFM V198 ROMMY V198 ELSIE",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 110,
+          "description": "V198/V425/V20 KMGM to KNEW WB (Piston)",
+          "initial_controller": "C25"
+        },
+        {
+          "airlines": [
+            {
+              "icao": "N",
+              "fleet": "GAturbine",
+              "departure_airport": "KMGM",
+              "arrival_airport": "KNEW"
+            }
+          ],
+          "waypoints": "MVC V20 TENSA/ho V20 AXSIS V425 BFM V198 ROMMY V198 ELSIE",
+          "initial_altitude": [4000, 6000, 8000],
+          "assigned_altitude": [4000, 6000, 8000],
+          "initial_speed": 180,
+          "description": "V198/V425/V20 KMGM to KNEW WB (Turboprop)",
+          "initial_controller": "C25"
+        }
+      ]
+    }
+  },
+  "scenarios": {
+    "Northwest": {
+      "configuration": "ALL",
+      "description": "Combined Mobile Approach, northwest flow: KMOB 33, KBFM 32, KPQL 35, KCQF 1, 1R8 26, 2R5 24.",
+      "range": 70,
+      "default_maps": [
+        "MOB 33",
+        "BFM FINAL APPROACHES NORTH",
+        "CLASS DELTAS",
+        "MOB AIRSPACE LABELS",
+        "SATELLITE AIRPORTS"
+      ],
+      "arrival_runways": [
+        {
+          "airport": "KMOB",
+          "runway": "33"
+        },
+        {
+          "airport": "KBFM",
+          "runway": "32"
+        },
+        {
+          "airport": "KPQL",
+          "runway": "35"
+        },
+        {
+          "airport": "KCQF",
+          "runway": "1"
+        },
+        {
+          "airport": "1R8",
+          "runway": "26"
+        },
+        {
+          "airport": "2R5",
+          "runway": "24"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KMOB",
+          "runway": "33",
+          "rate": 1
+        },
+        {
+          "airport": "KBFM",
+          "runway": "32",
+          "rate": 1
+        },
+        {
+          "airport": "KPQL",
+          "runway": "35",
+          "rate": 1
+        },
+        {
+          "airport": "KCQF",
+          "runway": "1",
+          "rate": 1
+        },
+        {
+          "airport": "1R8",
+          "runway": "26",
+          "rate": 1
+        },
+        {
+          "airport": "2R5",
+          "runway": "24",
+          "rate": 1
+        }
+      ],
+      "inbound_rates": {
+        "HAZEY": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "NEELI": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "ERNON": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "TENSA": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "BRATT": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "LOXLY": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "OBOES": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "BUGLE": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "VICKI": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "ROMMY": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "RONNS": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "DAFIN": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "OF.V20": {
+          "overflights": 1
+        },
+        "OF.V198": {
+          "overflights": 1
+        },
+        "OF.V552": {
+          "overflights": 1
+        },
+        "OF.V240.V241": {
+          "overflights": 1
+        },
+        "OF.V209.V241": {
+          "overflights": 1
+        },
+        "OF.V198.V454": {
+          "overflights": 1
+        },
+        "OF.V198.V425.V20": {
+          "overflights": 1
+        }
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 25,
+      "airspace": {
+        "1E": ["MOB_COMBINED"]
+      }
+    },
+    "Southeast": {
+      "configuration": "ALL",
+      "description": "Combined Mobile Approach, southeast flow: KMOB 15, KBFM 14, KPQL 17, KCQF 19, 1R8 8, 2R5 6.",
+      "range": 70,
+      "default_maps": [
+        "MOB 15",
+        "BFM FINAL APPROACHES SOUTH",
+        "CLASS DELTAS",
+        "MOB AIRSPACE LABELS",
+        "SATELLITE AIRPORTS"
+      ],
+      "arrival_runways": [
+        {
+          "airport": "KMOB",
+          "runway": "15"
+        },
+        {
+          "airport": "KBFM",
+          "runway": "14"
+        },
+        {
+          "airport": "KPQL",
+          "runway": "17"
+        },
+        {
+          "airport": "KCQF",
+          "runway": "19"
+        },
+        {
+          "airport": "1R8",
+          "runway": "8"
+        },
+        {
+          "airport": "2R5",
+          "runway": "6"
+        }
+      ],
+      "departure_runways": [
+        {
+          "airport": "KMOB",
+          "runway": "15",
+          "rate": 1
+        },
+        {
+          "airport": "KBFM",
+          "runway": "14",
+          "rate": 1
+        },
+        {
+          "airport": "KPQL",
+          "runway": "17",
+          "rate": 1
+        },
+        {
+          "airport": "KCQF",
+          "runway": "19",
+          "rate": 1
+        },
+        {
+          "airport": "1R8",
+          "runway": "8",
+          "rate": 1
+        },
+        {
+          "airport": "2R5",
+          "runway": "6",
+          "rate": 1
+        }
+      ],
+      "inbound_rates": {
+        "HAZEY": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "NEELI": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "ERNON": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "TENSA": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "BRATT": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "LOXLY": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "OBOES": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "BUGLE": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "VICKI": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "ROMMY": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "RONNS": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "DAFIN": {
+          "KMOB": 1,
+          "KBFM": 1,
+          "KPQL": 1,
+          "KCQF": 1,
+          "1R8": 1,
+          "2R5": 1
+        },
+        "OF.V20": {
+          "overflights": 1
+        },
+        "OF.V198": {
+          "overflights": 1
+        },
+        "OF.V552": {
+          "overflights": 1
+        },
+        "OF.V240.V241": {
+          "overflights": 1
+        },
+        "OF.V209.V241": {
+          "overflights": 1
+        },
+        "OF.V198.V454": {
+          "overflights": 1
+        },
+        "OF.V198.V425.V20": {
+          "overflights": 1
+        }
+      },
+      "vfr_rate_scale": 1,
+      "flight_following_request_rate": 25,
+      "airspace": {
+        "1E": ["MOB_COMBINED"]
+      }
+    }
+  },
+  "airspace": {
+    "boundaries": {
+      "MOB BORDER": [
+        "N031.00.30.000,W088.52.00.007",
+        "N031.04.30.003,W088.44.30.007",
+        "N031.06.02.171,W088.40.31.796",
+        "N031.10.07.702,W088.29.52.227",
+        "N031.14.30.000,W088.18.30.004",
+        "N031.15.30.000,W088.11.59.989",
+        "N031.03.00.004,W087.35.20.004",
+        "N031.00.54.252,W087.36.55.338",
+        "N030.57.30.655,W087.39.29.504",
+        "N030.55.06.583,W087.40.01.556",
+        "N030.51.19.715,W087.40.51.956",
+        "N030.47.29.998,W087.41.29.996",
+        "N030.45.15.793,W087.42.03.587",
+        "N030.40.51.771,W087.43.07.555",
+        "N030.24.41.369,W087.46.18.937",
+        "N030.14.58.002,W087.47.51.991",
+        "N030.13.42.746,W087.48.06.575",
+        "N030.10.49.999,W087.48.40.001",
+        "N030.10.50.006,W087.50.46.344",
+        "N030.10.49.999,W087.51.19.990",
+        "N030.10.57.202,W087.54.34.091",
+        "N030.10.59.997,W087.55.50.006",
+        "N030.10.54.998,W087.58.19.997",
+        "N030.10.40.002,W087.59.55.001",
+        "N030.09.15.997,W088.01.30.005",
+        "N030.12.00.003,W088.09.49.993",
+        "N030.08.55.000,W088.25.30.011",
+        "N030.09.56.001,W088.30.00.000",
+        "N030.10.10.009,W088.31.30.445",
+        "N030.10.44.499,W088.31.50.660",
+        "N030.11.06.341,W088.32.03.843",
+        "N030.13.18.019,W088.33.22.560",
+        "N030.13.40.191,W088.33.35.744",
+        "N030.14.02.356,W088.33.48.928",
+        "N030.14.24.521,W088.34.02.111",
+        "N030.16.36.178,W088.35.20.911",
+        "N030.16.58.343,W088.35.34.479",
+        "N030.17.20.179,W088.35.47.690",
+        "N030.17.42.337,W088.36.00.901",
+        "N030.19.54.310,W088.37.19.783",
+        "N030.20.16.468,W088.37.33.378",
+        "N030.20.38.633,W088.37.46.589",
+        "N030.21.00.455,W088.37.59.800",
+        "N030.23.30.624,W088.39.29.916",
+        "N030.24.23.379,W088.39.21.896",
+        "N030.26.50.506,W088.38.58.797",
+        "N030.27.14.917,W088.38.54.869",
+        "N030.27.39.327,W088.38.51.326",
+        "N030.28.04.067,W088.38.47.426",
+        "N030.30.31.187,W088.38.24.300",
+        "N030.30.55.598,W088.38.20.757",
+        "N030.31.20.008,W088.38.16.829",
+        "N030.31.44.418,W088.38.12.902",
+        "N030.34.11.868,W088.37.50.132",
+        "N030.34.36.279,W088.37.46.205",
+        "N030.35.00.689,W088.37.42.277",
+        "N030.35.25.099,W088.37.38.350",
+        "N030.36.45.258,W088.37.26.155",
+        "N030.37.35.267,W088.38.18.972",
+        "N030.37.53.813,W088.38.38.335",
+        "N030.38.12.030,W088.38.57.341",
+        "N030.38.30.576,W088.39.16.348",
+        "N030.40.20.501,W088.41.11.567",
+        "N030.40.38.711,W088.41.30.573",
+        "N030.41.08.223,W088.42.00.868",
+        "N030.43.33.263,W088.43.14.943",
+        "N030.43.55.730,W088.43.26.726",
+        "N030.44.18.533,W088.43.38.481",
+        "N030.44.41.007,W088.43.50.237",
+        "N030.46.56.826,W088.44.59.698",
+        "N030.47.19.300,W088.45.11.481",
+        "N030.47.41.767,W088.45.23.264",
+        "N030.48.04.241,W088.45.35.046",
+        "N030.50.20.039,W088.46.44.590",
+        "N030.50.42.835,W088.46.56.373",
+        "N030.51.05.302,W088.47.08.183",
+        "N030.51.27.769,W088.47.19.966",
+        "N030.53.43.553,W088.48.29.592",
+        "N030.54.06.021,W088.48.41.402",
+        "N030.54.28.481,W088.48.53.212",
+        "N030.54.51.277,W088.49.04.611",
+        "N030.57.07.041,W088.50.14.703",
+        "N030.57.29.508,W088.50.26.541",
+        "N030.57.51.968,W088.50.38.351",
+        "N030.58.14.428,W088.50.49.777",
+        "N031.00.30.000,W088.52.00.007"
+      ]
+    },
+    "volumes": {
+      "MOB_COMBINED": [
+        {
+          "lower": 0,
+          "upper": 10000,
+          "boundaries": ["MOB BORDER"],
+          "label": "SFC-100"
+        }
+      ]
+    }
+  }
+}
