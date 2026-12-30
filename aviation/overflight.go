@@ -30,6 +30,8 @@ type Overflight struct {
 	TypeOfFlightString  string                      `json:"flight_type"`
 	TypeOfFlight        TypeOfFlight                // set via TypeOfFlightString
 
+	FlightStripDisplayRoute string `json:"flight_strip_route"`
+
 	// ERAM gives the data block entries the flight arrives with; ERAM
 	// facilities only.
 	ERAM *ERAMEntries `json:"eram"`
@@ -67,6 +69,7 @@ func (of *Overflight) Finalize(db Database, nmPerLongitude float32, magneticVari
 	of.Waypoints[len(of.Waypoints)-1].SetFlyOver(true)
 
 	of.Waypoints.CheckOverflight(e, controlPositions, checkScratchpad)
+	checkFlightStripRoute(of.FlightStripDisplayRoute, e)
 
 	if len(of.Airlines) == 0 {
 		e.ErrorString(`must specify at least one airline in "airlines"`)

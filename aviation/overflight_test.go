@@ -34,3 +34,18 @@ func TestOverflightAllAirwayRouteReportsRatherThanPanics(t *testing.T) {
 		}
 	}
 }
+
+func TestCheckFlightStripRoute(t *testing.T) {
+	for route, wantError := range map[string]bool{
+		"":                    false,
+		"FIXAA FIXBB STARR1":  false,
+		"/. FIXAA STARR1":     false,
+		"FIXAA/a100 FIXBB/ho": true,
+	} {
+		var e util.ErrorLogger
+		checkFlightStripRoute(route, &e)
+		if e.HaveErrors() != wantError {
+			t.Errorf("%q: errors %q, want error = %v", route, e.String(), wantError)
+		}
+	}
+}

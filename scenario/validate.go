@@ -145,10 +145,10 @@ func checkFlowNameRevisions(name string, airports map[av.ICAOAirportCode]*av.Air
 // checkRouteRevisions reports the SID and STAR names that a scenario writes
 // out itself and that carry a revision the FAA CIFP doesn't chart: the "sid"
 // of a departure route, a SID or a destination's STAR named in a departure's
-// "waypoints", and a STAR in an arrival's "flight_strip_route". As with flow
-// names, these are labels that the controller sees on flight strips, while
-// what is flown comes from the waypoints or matches procedures by their base
-// names, so nothing else notices them going stale.
+// "waypoints", and a STAR in an arrival's or overflight's "flight_strip_route".
+// As with flow names, these are labels that the controller sees on flight
+// strips, while what is flown comes from the waypoints or matches procedures by
+// their base names, so nothing else notices them going stale.
 func checkRouteRevisions(sg *Group, e *util.ErrorLogger) {
 	// A token is checked only if it is a whole procedure name; NRS
 	// waypoints such as KD66Y start like one.
@@ -190,6 +190,12 @@ func checkRouteRevisions(sg *Group, e *util.ErrorLogger) {
 		for _, ar := range flow.Arrivals {
 			for token := range strings.FieldsSeq(ar.FlightStripDisplayRoute) {
 				check(token, "STAR", chartedSTARs(slices.Values(ar.Airports)), `"flight_strip_route"`)
+			}
+		}
+		for _, of := range flow.Overflights {
+			destinations := util.MapSlice(of.Airlines, func(al av.OverflightAirline) av.ICAOAirportCode { return al.ArrivalAirport })
+			for token := range strings.FieldsSeq(of.FlightStripDisplayRoute) {
+				check(token, "STAR", chartedSTARs(slices.Values(destinations)), `"flight_strip_route"`)
 			}
 		}
 		e.Pop()

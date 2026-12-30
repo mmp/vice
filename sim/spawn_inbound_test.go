@@ -1029,3 +1029,41 @@ func TestSpawnAssignedAltitudes(t *testing.T) {
 		}
 	}
 }
+
+// An overflight's flight plan shows its waypoints unless the scenario gives a
+// route to show in their place, which leaves the waypoints flown alone.
+func TestOverflightDisplayedRoute(t *testing.T) {
+	db.InitDB()
+
+	for displayRoute, want := range map[string]string{
+		"":                 "FIXA FIXB",
+		"FIXA FIXB STARR1": "FIXA FIXB STARR1",
+	} {
+		s := NewTestSim(testLogger())
+		s.LocalCodePool = av.MakeLocalSquawkCodePool(av.LocalSquawkCodePoolSpecifier{})
+		s.ERAMComputer = makeERAMComputer("ZNY", s.LocalCodePool)
+		s.STARSComputer = makeSTARSComputer("N90")
+
+		ac := MakeTestAircraft("AAL123", "13L")
+		of := &av.Overflight{
+			Waypoints:               testWaypoints(t, "FIXA FIXB"),
+			FlightStripDisplayRoute: displayRoute,
+			InitialController:       "125.0", // a human's, so STARS holds the flight plan
+			TypeOfFlight:            av.FlightTypeOverflight,
+		}
+		if err := s.finalizeOverflight(ac, of, "OVER"); err != nil {
+			t.Fatalf("%q: %v", displayRoute, err)
+		}
+
+		fp := s.STARSComputer.takeFlightPlanByACID(ACID(ac.ADSBCallsign))
+		if fp == nil {
+			t.Fatalf("%q: overflight has no flight plan", displayRoute)
+		}
+		if fp.Route != want {
+			t.Errorf("%q: flight plan shows route %q, want %q", displayRoute, fp.Route, want)
+		}
+		if fp.TypeOfFlight != av.FlightTypeOverflight {
+			t.Errorf("%q: classified as %v, want an overflight", displayRoute, fp.TypeOfFlight)
+		}
+	}
+}

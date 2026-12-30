@@ -961,6 +961,17 @@ func (ar *Arrival) checkChartedSTARRoute(db Database, nmPerLongitude float32, ma
 		spelled, procedure, strings.Join(give, " and "))
 }
 
+// checkFlightStripRoute reports words of a "flight_strip_route" that have the
+// slash of a waypoint directive, which would be shown rather than followed.
+func checkFlightStripRoute(route string, e *util.ErrorLogger) {
+	r := strings.TrimPrefix(strings.TrimPrefix(route, "/."), "./")
+	for word := range strings.FieldsSeq(r) {
+		if strings.Contains(word, "/") {
+			e.ErrorString(`"flight_strip_route" word %q contains a slash; did you mean "waypoints"?`, word)
+		}
+	}
+}
+
 func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariation float32,
 	airports map[ICAOAirportCode]*Airport, controlPositions map[ControlPosition]*Controller, checkScratchpad func(string) bool,
 	e *util.ErrorLogger) {
@@ -973,14 +984,7 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		ar.IsSTAR = new(true)
 	}
 
-	if ar.FlightStripDisplayRoute != "" {
-		r := strings.TrimPrefix(strings.TrimPrefix(ar.FlightStripDisplayRoute, "/."), "./")
-		for word := range strings.FieldsSeq(r) {
-			if strings.Contains(word, "/") {
-				e.ErrorString(`"flight_strip_route" word %q contains a slash; did you mean "waypoints"?`, word)
-			}
-		}
-	}
+	checkFlightStripRoute(ar.FlightStripDisplayRoute, e)
 
 	switch {
 	case ar.FlightStripDisplayRoute != "":

@@ -47,13 +47,18 @@ func TestCheckRouteRevisions(t *testing.T) {
 				{Airports: []av.ICAOAirportCode{"KXYZ"}, FlightStripDisplayRoute: "ABC DSCND2"},
 				{Airports: []av.ICAOAirportCode{"KXYZ"}, FlightStripDisplayRoute: "ABC DSCND3"},
 			}},
+			"OVER": {Overflights: []av.Overflight{
+				{Airlines: []av.OverflightAirline{{ArrivalAirport: "KABC"}}, FlightStripDisplayRoute: "ABC ARRVE2"},
+				{Airlines: []av.OverflightAirline{{ArrivalAirport: "KABC"}}, FlightStripDisplayRoute: "ABC ARRVE4"},
+			}},
 		},
 	}
 
 	var e util.ErrorLogger
 	checkRouteRevisions(sg, &e)
 	errs := strings.Split(strings.TrimSpace(e.String()), "\n")
-	want := []string{"CLIMB4 isn't a SID", "CLIMB4 isn't a SID", "ARRVE3 isn't a STAR", "DSCND2 isn't a STAR"}
+	want := []string{"CLIMB4 isn't a SID", "CLIMB4 isn't a SID", "ARRVE3 isn't a STAR", "DSCND2 isn't a STAR",
+		"ARRVE2 isn't a STAR"}
 	if len(errs) != len(want) {
 		t.Fatalf("got %d errors, want %d:\n%s", len(errs), len(want), e.String())
 	}
