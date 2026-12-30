@@ -25718,6 +25718,9 @@
         }
       },
       "configuration": "EWP",
+      "default_consolidation": {
+        "4P": ["4M"]
+      },
       "default_maps": ["EWR ARR/DEP"],
       "departure_runways": [
         {
