@@ -34,12 +34,16 @@ type memBackend struct {
 }
 
 func (m *memBackend) List(path string) (map[string]int64, error) {
+	return m.ListFrom(path, "")
+}
+
+func (m *memBackend) ListFrom(path, startOffset string) (map[string]int64, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	l := make(map[string]int64)
 	for p, b := range m.objects {
 		// GCSBackend.List leaves out an object named the path itself.
-		if strings.HasPrefix(p, path) && p != path {
+		if strings.HasPrefix(p, path) && p != path && p >= startOffset {
 			l[p] = int64(len(b))
 		}
 	}
@@ -97,7 +101,15 @@ func (m *memBackend) StoreObject(path string, object any) (int64, error) {
 	return m.Store(path, bytes.NewReader(b))
 }
 
-func (m *memBackend) Copy(dst, src string) error { return nil }
+func (m *memBackend) Copy(dst, src string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if b, ok := m.objects[src]; ok {
+		m.objects[dst] = slices.Clone(b)
+	}
+	m.log = append(m.log, "copy "+src+" -> "+dst)
+	return nil
+}
 
 func (m *memBackend) Delete(path string) error {
 	m.mu.Lock()
@@ -153,7 +165,7 @@ func TestIngestMETAR(t *testing.T) {
 	sb.objects["scrape/metar/KDJT/2026-08-02T00:00:00Z.txt"] = awcJSON("KDJT",
 		"2026-08-01T13:00:00.000Z", "METAR KDJT 011253Z 09009KT 10SM FEW030 31/24 A3001")
 
-	if err := ingestMETAR(sb); err != nil {
+	if err := ingestMETAR(sb, time.Time{}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -280,7 +292,7 @@ func TestFoldRenamedStations(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if err := ingestMETAR(sb); err != nil {
+	if err := ingestMETAR(sb, time.Time{}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -340,7 +352,7 @@ func TestIngestMETARRedoesRebuild(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if err := ingestMETAR(sb); err != nil {
+	if err := ingestMETAR(sb, time.Time{}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -375,7 +387,7 @@ func TestIngestMETARStoresBeforeDeleting(t *testing.T) {
 		"2026-12-01T01:00:00.000Z", "METAR KJFK 010051Z 36010KT 10SM CLR 20/10 A3001")
 	sb.log = nil
 
-	if err := ingestMETAR(sb); err != nil {
+	if err := ingestMETAR(sb, time.Time{}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -392,11 +404,85 @@ func TestIngestMETARStoresBeforeDeleting(t *testing.T) {
 func TestRebuildMETARManifestWithoutMonths(t *testing.T) {
 	initZstdEncoders()
 	sb := &memBackend{objects: make(map[string][]byte)}
-	if err := rebuildMETARManifest(sb); err == nil {
+	if err := rebuildMETARManifest(sb, time.Time{}); err == nil {
 		t.Error("no error with no months")
 	}
 	if m, err := readMETARManifest(sb); m != nil || err != nil {
 		t.Errorf("manifest %v, error %v; want none", m, err)
+	}
+}
+
+func TestIngestMETARCutoff(t *testing.T) {
+	initZstdEncoders()
+	db.InitDB()
+	sb := &memBackend{objects: make(map[string][]byte)}
+
+	// Populate an old month, a boundary month, and a recent month, plus a
+	// manifest spanning all of them.
+	oldTime := time.Date(2025, 8, 10, 12, 0, 0, 0, time.UTC)
+	boundaryBefore := time.Date(2025, 12, 10, 12, 0, 0, 0, time.UTC)
+	boundaryAt := time.Date(2025, 12, 30, 0, 0, 0, 0, time.UTC)
+	recentTime := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
+	cutoff := time.Date(2025, 12, 30, 0, 0, 0, 0, time.UTC)
+
+	storeMonth := func(records []wx.METARRecord) {
+		m := wx.NewMETARMonth()
+		if err := m.SetRecords("KJFK", records); err != nil {
+			t.Fatal(err)
+		}
+		if err := storeMETARMonth(sb, wx.METARMonthPath(records[0].Time), m); err != nil {
+			t.Fatal(err)
+		}
+	}
+	storeMonth([]wx.METARRecord{{Time: oldTime, Raw: "METAR KJFK 101151Z 36010KT 10SM CLR 20/10 A3001"}})
+	storeMonth([]wx.METARRecord{
+		{Time: boundaryBefore, Raw: "METAR KJFK 101151Z 36010KT 10SM CLR 10/05 A3001"},
+		{Time: boundaryAt, Raw: "METAR KJFK 292351Z 36010KT 10SM CLR 05/00 A3001"},
+	})
+	storeMonth([]wx.METARRecord{{Time: recentTime, Raw: "METAR KJFK 011151Z 36010KT 10SM CLR 22/12 A3001"}})
+
+	manifest, err := wx.MakeManifestFromMap(map[string][]time.Time{
+		"KJFK": {oldTime, boundaryBefore, boundaryAt, recentTime},
+		"KOLD": {oldTime},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := storeMETARManifest(sb, manifest); err != nil {
+		t.Fatal(err)
+	}
+
+	// Run ingestMETAR with no scraped files: it should prune the manifest
+	// without deleting the pre-cutoff monthly file from storage.
+	if err := ingestMETAR(sb, cutoff); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, ok := sb.objects["metar/2025-08.msgpack"]; !ok {
+		t.Error("old monthly METAR file should remain in storage")
+	}
+
+	got, err := readMETARManifest(sb)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := got.GetTimestamps("KOLD"); ok {
+		t.Error("KOLD should have been pruned from METAR manifest")
+	}
+	if ts, ok := got.GetTimestamps("KJFK"); !ok || !slices.EqualFunc(ts, []time.Time{boundaryAt, recentTime}, time.Time.Equal) {
+		t.Errorf("KJFK manifest times = %v, want [%v %v]", ts, boundaryAt, recentTime)
+	}
+
+	// rebuildMETARManifest with cutoff should produce the same pruned manifest.
+	if err := rebuildMETARManifest(sb, cutoff); err != nil {
+		t.Fatal(err)
+	}
+	rebuilt, err := readMETARManifest(sb)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ts, ok := rebuilt.GetTimestamps("KJFK"); !ok || !slices.EqualFunc(ts, []time.Time{boundaryAt, recentTime}, time.Time.Equal) {
+		t.Errorf("rebuilt KJFK manifest times = %v, want [%v %v]", ts, boundaryAt, recentTime)
 	}
 }
 

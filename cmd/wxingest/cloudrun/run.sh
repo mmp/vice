@@ -20,10 +20,13 @@ REGION=${REGION:-us-west1} # must match the vice-wx bucket's location
 IMAGE=$REGION-docker.pkg.dev/$PROJECT/vice/wxingest:latest
 SA=ingest-wx@$PROJECT.iam.gserviceaccount.com
 PRECIP_TASKS=${PRECIP_TASKS:-20}
-ATMOS_TASKS=${ATMOS_TASKS:-16} # consider more for deep backfills
+ATMOS_TASKS=${ATMOS_TASKS:-64} # 4 vCPU each; requires regional Cloud Run CPU quota
 # A no-op unless grids are missing their average; raise it well above this to
 # backfill a large gap, since each missing average costs a grid download.
 AVG_TASKS=${AVG_TASKS:-8}
+# One year before this run started (UTC date), shared across every ingest
+# stage and packaging so they agree even if the run crosses midnight.
+SINCE=${SINCE:-$(date -u -v-1y +%Y-%m-%d 2>/dev/null || date -u -d '1 year ago' +%Y-%m-%d)}
 
 cd "$(git rev-parse --show-toplevel)"
 
@@ -49,27 +52,27 @@ gcloud run jobs deploy wxingest-atmos --image=$IMAGE --region=$REGION --project=
     --set-env-vars=GOMEMLIMIT=6GiB
 
 gcloud run jobs execute wxingest-precip --region=$REGION --project=$PROJECT --wait \
-    --tasks=1 --args=metar,tfr
+    --tasks=1 --args=-since=$SINCE,metar,tfr
 
 gcloud run jobs execute wxingest-precip --region=$REGION --project=$PROJECT --wait \
-    --tasks=$PRECIP_TASKS --args=-nworkers=64,precip
+    --tasks=$PRECIP_TASKS --args=-since=$SINCE,-nworkers=64,precip
 
 gcloud run jobs execute wxingest-precip --region=$REGION --project=$PROJECT --wait \
-    --tasks=1 --args=-manifests-only,precip
+    --tasks=1 --args=-since=$SINCE,-manifests-only,precip
 
 gcloud run jobs execute wxingest-atmos --region=$REGION --project=$PROJECT --wait \
-    --tasks=$ATMOS_TASKS --args=atmos
+    --tasks=$ATMOS_TASKS --args=-since=$SINCE,atmos
 
 gcloud run jobs execute wxingest-atmos --region=$REGION --project=$PROJECT --wait \
-    --tasks=$AVG_TASKS --args=atmosavg
+    --tasks=$AVG_TASKS --args=-since=$SINCE,atmosavg
 
 # Gather each facility's hourly averages into one object. Reading the hourly
 # objects individually is fine in-region and hopeless from outside it: there
 # are a few hundred thousand of them and each costs a round trip.
 gcloud run jobs execute wxingest-atmos --region=$REGION --project=$PROJECT --wait \
-    --tasks=1 --args=-nworkers=64,atmosseries
+    --tasks=1 --args=-since=$SINCE,-nworkers=64,atmosseries
 
 # Packaging runs locally: one object per facility, ~40MB in total, rather
 # than the ~700GiB of grids they were distilled from, plus the METAR, the
 # TFRs, and the precip manifest. It writes straight into the checkout.
-go run ./cmd/wxpackage -output=resources/wx -facilities=$FACILITIES
+go run ./cmd/wxpackage -since=$SINCE -output=resources/wx -facilities=$FACILITIES

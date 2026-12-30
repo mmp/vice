@@ -28,9 +28,9 @@ import (
 	"golang.org/x/sync/errgroup"
 )
 
-func ingestPrecip(sb StorageBackend) error {
+func ingestPrecip(sb StorageBackend, cutoff time.Time) error {
 	if *manifestsOnly {
-		return generatePrecipManifest(sb)
+		return generatePrecipManifest(sb, cutoff)
 	}
 
 	eg, ctx := errgroup.WithContext(context.Background())
@@ -88,7 +88,7 @@ func ingestPrecip(sb StorageBackend) error {
 		return nil
 	}
 
-	return generatePrecipManifest(sb)
+	return generatePrecipManifest(sb, cutoff)
 }
 
 func processPrecip(sb StorageBackend, path string) (int64, error) {
@@ -161,15 +161,16 @@ func processPrecip(sb StorageBackend, path string) (int64, error) {
 	return n, sb.Delete(path)
 }
 
-// generatePrecipManifest rebuilds the precip manifest from a full listing of
-// the precip objects. The manifest is what makes the data reachable--it
-// bounds the hours atmos ingests and the client looks up radar images through
-// it--so an incremental update that missed a facility or a month would
-// silently strand objects that are sitting in the bucket. A full listing is a
-// few cents of Class A operations, which is cheap enough to not have to
-// reason about what changed. Listing per facility rather than under precip/
-// alone both fans out and keeps any one path map small.
-func generatePrecipManifest(sb StorageBackend) error {
+// generatePrecipManifest rebuilds the precip manifest from a listing of the
+// precip objects at or after cutoff. The manifest is what makes the data
+// reachable--it bounds the hours atmos ingests and the client looks up radar
+// images through it--so an incremental update that missed a facility or a
+// month would silently strand objects that are sitting in the bucket. A full
+// listing is a few cents of Class A operations, which is cheap enough to not
+// have to reason about what changed. Listing per facility rather than under
+// precip/ alone both fans out and lets GCS skip pre-cutoff objects via
+// StartOffset.
+func generatePrecipManifest(sb StorageBackend, cutoff time.Time) error {
 	LogInfo("Generating precip manifest")
 
 	facilities := slices.Concat(slices.Sorted(maps.Keys(db.DB.TRACONs)), slices.Sorted(maps.Keys(db.DB.ARTCCs)))
@@ -182,7 +183,7 @@ func generatePrecipManifest(sb StorageBackend) error {
 	for _, facilityID := range facilities {
 		eg.Go(func() error {
 			prefix := "precip/" + facilityID + "/"
-			paths, err := sb.List(prefix)
+			paths, err := listFrom(sb, prefix, cutoff)
 			if err != nil {
 				return fmt.Errorf("failed to list %s: %w", prefix, err)
 			}
@@ -194,7 +195,11 @@ func generatePrecipManifest(sb StorageBackend) error {
 					LogError("%s: %v", path, err)
 					continue
 				}
-				times = append(times, time.Unix(ts, 0).UTC())
+				tm := time.Unix(ts, 0).UTC()
+				if !cutoff.IsZero() && tm.Before(cutoff) {
+					continue
+				}
+				times = append(times, tm)
 			}
 
 			if len(times) == 0 {

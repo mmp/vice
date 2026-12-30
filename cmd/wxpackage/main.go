@@ -34,7 +34,8 @@ import (
 )
 
 var (
-	dateRange      = flag.String("dates", "", "Date range to package (format: 2025-08-01/2025-09-01). If not specified, all available data is used.")
+	dateRange      = flag.String("dates", "", "Date range to package (format: 2025-08-01/2025-09-01). Mutually exclusive with -since.")
+	since          = flag.String("since", "", "Earliest UTC date to package (format: 2006-01-02); defaults to one year before the run started")
 	outputDir      = flag.String("output", "resources/wx", "Output directory for packaged weather data")
 	facilitiesFile = flag.String("facilities", "facilities.json", "`file` with the airport and facility list written by \"viceserver -wxfacilities\"")
 )
@@ -42,33 +43,42 @@ var (
 // gcsReadTimeout is the per-operation timeout for individual GCS reads.
 const gcsReadTimeout = 2 * time.Minute
 
+func packageDateRange(now time.Time, dateRangeFlag, sinceFlag string) (time.Time, time.Time, error) {
+	if dateRangeFlag != "" && sinceFlag != "" {
+		return time.Time{}, time.Time{}, errors.New("-dates and -since cannot both be specified")
+	}
+	if dateRangeFlag != "" {
+		dates := strings.Split(dateRangeFlag, "/")
+		if len(dates) != 2 {
+			return time.Time{}, time.Time{}, fmt.Errorf("invalid -dates format %q (expected 2025-08-01/2025-09-01)", dateRangeFlag)
+		}
+		startDate, err := time.Parse(time.DateOnly, dates[0])
+		if err != nil {
+			return time.Time{}, time.Time{}, fmt.Errorf("invalid start date: %w", err)
+		}
+		endDate, err := time.Parse(time.DateOnly, dates[1])
+		if err != nil {
+			return time.Time{}, time.Time{}, fmt.Errorf("invalid end date: %w", err)
+		}
+		return startDate.UTC(), endDate.UTC(), nil
+	}
+	if sinceFlag != "" {
+		startDate, err := time.Parse(time.DateOnly, sinceFlag)
+		if err != nil {
+			return time.Time{}, time.Time{}, fmt.Errorf("invalid -since date: %w", err)
+		}
+		return startDate.UTC(), now.UTC(), nil
+	}
+	return now.UTC().AddDate(-1, 0, 0).Truncate(24 * time.Hour), now.UTC(), nil
+}
+
 func main() {
 	flag.Parse()
 
-	var startDate, endDate time.Time
-	var err error
-
-	if *dateRange != "" {
-		// Parse specified date range
-		dates := strings.Split(*dateRange, "/")
-		if len(dates) != 2 {
-			fmt.Fprintf(os.Stderr, "Invalid date range format. Expected: 2025-08-01/2025-09-01")
-			os.Exit(1)
-		}
-
-		startDate, err = time.Parse("2006-01-02", dates[0])
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "Invalid start date: %v", err)
-			os.Exit(1)
-		}
-		startDate = startDate.UTC()
-
-		endDate, err = time.Parse("2006-01-02", dates[1])
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "Invalid end date: %v", err)
-			os.Exit(1)
-		}
-		endDate = endDate.UTC()
+	startDate, endDate, err := packageDateRange(time.Now(), *dateRange, *since)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "%v\n", err)
+		os.Exit(1)
 	}
 
 	fac, err := wx.ReadFacilities(*facilitiesFile)
@@ -97,14 +107,7 @@ func main() {
 
 	bucket := client.Bucket("vice-wx")
 
-	// If no date range specified, use default wide range
-	if *dateRange == "" {
-		startDate = time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
-		endDate = time.Date(3000, 1, 1, 0, 0, 0, 0, time.UTC)
-		fmt.Printf("No date range specified, using default range: %s to %s\n", startDate.Format("2006-01-02"), endDate.Format("2006-01-02"))
-	}
-
-	fmt.Printf("Processing weather data from %s to %s\n", startDate.Format("2006-01-02"), endDate.Format("2006-01-02"))
+	fmt.Printf("Processing weather data from %s to %s\n", startDate.Format(time.DateOnly), endDate.Format(time.DateOnly))
 
 	// Create output directories
 	atmosDir := filepath.Join(*outputDir, "atmos")
@@ -134,9 +137,9 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("Copying precipitation manifest\n")
-	if err := processPrecipManifest(ctx, bucket, *outputDir); err != nil {
-		fmt.Printf("Failed to copy precipitation manifest: %v\n", err)
+	fmt.Printf("Packaging precipitation manifest\n")
+	if err := processPrecipManifest(ctx, bucket, startDate, endDate, *outputDir); err != nil {
+		fmt.Printf("Failed to package precipitation manifest: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -435,24 +438,26 @@ func writePackagedAtmosManifest(packaged map[string][]time.Time, outputDir strin
 	return nil
 }
 
-// processPrecipManifest copies the precipitation manifest as is. The GCS
-// weather backend finds radar images through it, and the start-time picker
-// requires radar coverage. It isn't filtered by the facility list: that list
-// leaves out facilities whose atmospheric data is excluded, like HNL, but
-// whose scenarios still show radar. Nor is it filtered by date, since the
-// bundled METAR and atmospheric data already bound the selectable times.
-func processPrecipManifest(ctx context.Context, bucket *storage.BucketHandle, outputDir string) error {
+// processPrecipManifest packages the precipitation manifest restricted to
+// [startDate, endDate]. The GCS weather backend finds radar images through
+// it, and the start-time picker requires radar coverage. It isn't filtered by
+// the facility list: that list leaves out facilities whose atmospheric data
+// is excluded, like HNL, but whose scenarios still show radar.
+func processPrecipManifest(ctx context.Context, bucket *storage.BucketHandle, startDate, endDate time.Time, outputDir string) error {
 	r, err := gcsNewReader(ctx, bucket, wx.ManifestPath("precip"))
 	if err != nil {
 		return err
 	}
 	defer r.Close()
 
-	b, err := io.ReadAll(r)
+	manifest, err := wx.LoadManifest(r)
 	if err != nil {
 		return err
 	}
-	manifest, err := wx.LoadManifest(bytes.NewReader(b))
+
+	filtered, _, err := manifest.Filter(func(t time.Time) bool {
+		return !t.Before(startDate) && !t.After(endDate)
+	})
 	if err != nil {
 		return err
 	}
@@ -461,11 +466,19 @@ func processPrecipManifest(ctx context.Context, bucket *storage.BucketHandle, ou
 	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
 		return err
 	}
-	if err := os.WriteFile(path, b, 0644); err != nil {
+	f, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	if err := filtered.Save(f); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
 		return err
 	}
 
-	fmt.Printf("Wrote precipitation manifest for %d facilities: %s\n", manifest.Count(), path)
+	fmt.Printf("Wrote precipitation manifest for %d facilities: %s\n", filtered.Count(), path)
 	return nil
 }
 

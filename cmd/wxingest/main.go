@@ -34,6 +34,7 @@ var profile = flag.Bool("profile", false, "Profile CPU/heap usage")
 var hrrrQuick = flag.Bool("hrrrquick", false, "Fast-path HRRR run, no upload")
 var localOutput = flag.String("local-output", "", "Write output to local directory instead of GCS (for testing)")
 var singleTime = flag.String("single-time", "", "Process only a single timestamp (format: 2006-01-02T15:04:05Z)")
+var since = flag.String("since", "", "Earliest UTC date of weather data to ingest (format: 2006-01-02); defaults to one year before the run started")
 var manifestsOnly = flag.Bool("manifests-only", false, "Regenerate manifests without processing scraped data")
 var facilitiesFile = flag.String("facilities", "facilities.json", "`file` with the facility list written by \"viceserver -wxfacilities\"; used by atmos ingest")
 
@@ -129,6 +130,12 @@ func run() error {
 
 	db.InitDB()
 
+	cutoff, err := ingestCutoff(time.Now(), *since)
+	if err != nil {
+		return err
+	}
+	LogInfo("Ingesting weather data since %s", cutoff.Format(time.DateOnly))
+
 	setupSignalHandler()
 
 	if *profile {
@@ -172,25 +179,25 @@ func run() error {
 
 	var eg errgroup.Group
 	if len(flag.Args()) == 0 {
-		eg.Go(func() error { return ingestMETAR(sb) })
-		eg.Go(func() error { return ingestPrecip(sb) })
-		eg.Go(func() error { return ingestHRRR(sb) })
-		eg.Go(func() error { return ingestTFRs(sb) })
+		eg.Go(func() error { return ingestMETAR(sb, cutoff) })
+		eg.Go(func() error { return ingestPrecip(sb, cutoff) })
+		eg.Go(func() error { return ingestHRRR(sb, cutoff) })
+		eg.Go(func() error { return ingestTFRs(sb, cutoff) })
 	} else {
 		for _, a := range flag.Args() {
 			switch strings.ToLower(a) {
 			case "metar":
-				eg.Go(func() error { return ingestMETAR(sb) })
+				eg.Go(func() error { return ingestMETAR(sb, cutoff) })
 			case "precip":
-				eg.Go(func() error { return ingestPrecip(sb) })
+				eg.Go(func() error { return ingestPrecip(sb, cutoff) })
 			case "atmos":
-				eg.Go(func() error { return ingestHRRR(sb) })
+				eg.Go(func() error { return ingestHRRR(sb, cutoff) })
 			case "atmosavg":
-				eg.Go(func() error { return backfillAtmosAvg(sb) })
+				eg.Go(func() error { return backfillAtmosAvg(sb, cutoff) })
 			case "atmosseries":
-				eg.Go(func() error { return rollupAtmosSeries(sb) })
+				eg.Go(func() error { return rollupAtmosSeries(sb, cutoff) })
 			case "tfr", "tfrs":
-				eg.Go(func() error { return ingestTFRs(sb) })
+				eg.Go(func() error { return ingestTFRs(sb, cutoff) })
 			default:
 				usage()
 			}
@@ -212,6 +219,29 @@ func run() error {
 	}
 
 	return ingestErr
+}
+
+// ingestCutoff returns the earliest UTC timestamp to ingest: the parsed
+// -since date if given, or midnight UTC one year before now.
+func ingestCutoff(now time.Time, sinceFlag string) (time.Time, error) {
+	if sinceFlag == "" {
+		return now.UTC().AddDate(-1, 0, 0).Truncate(24 * time.Hour), nil
+	}
+	t, err := time.Parse(time.DateOnly, sinceFlag)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("-since %q: %w", sinceFlag, err)
+	}
+	return t.UTC(), nil
+}
+
+// listFrom lists objects under prefix whose names are at or after since
+// formatted as RFC3339 UTC. When since is zero, all objects under prefix are
+// listed.
+func listFrom(sb StorageBackend, prefix string, since time.Time) (map[string]int64, error) {
+	if since.IsZero() {
+		return sb.List(prefix)
+	}
+	return sb.ListFrom(prefix, prefix+since.UTC().Format(time.RFC3339))
 }
 
 func LogInfo(msg string, args ...any) {

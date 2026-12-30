@@ -42,31 +42,37 @@ const metarBatchBytes = 512 << 20
 // again. If there is no manifest, the months are built from archive/metar
 // first, and the manifest is stored only once that is done, so a rebuild that
 // stops short is started over. Deleting the manifest thus rebuilds the months.
-func ingestMETAR(sb StorageBackend) error {
+func ingestMETAR(sb StorageBackend, cutoff time.Time) error {
 	if taskCount > 1 {
 		return errors.New("METAR ingest must run as a single task")
 	}
 
 	if *manifestsOnly {
-		return rebuildMETARManifest(sb)
+		return rebuildMETARManifest(sb, cutoff)
 	}
 
 	manifest, err := readMETARManifest(sb)
 	if err != nil {
 		return err
 	}
+	var pruned bool
 	if manifest == nil {
 		LogInfo("No METAR manifest; building the monthly METAR objects from archive/metar")
 		manifest = wx.NewManifest()
-		if err := rebuildMETARFromArchive(sb, manifest); err != nil {
+		if err := rebuildMETARFromArchive(sb, manifest, cutoff); err != nil {
 			return err
 		}
 		if err := storeMETARManifest(sb, manifest); err != nil {
 			return err
 		}
+	} else if !cutoff.IsZero() {
+		manifest, pruned, err = manifest.Filter(func(t time.Time) bool { return !t.Before(cutoff) })
+		if err != nil {
+			return err
+		}
 	}
 
-	if err := foldRenamedStations(sb, manifest); err != nil {
+	if err := foldRenamedStations(sb, manifest, cutoff); err != nil {
 		return err
 	}
 
@@ -80,10 +86,15 @@ func ingestMETAR(sb StorageBackend) error {
 	runStart := time.Now().UTC()
 	for i, batch := range batches {
 		archivePath := fmt.Sprintf("archive/metar/%s-%03d.zip", runStart.Format(time.RFC3339), i)
-		if err := ingestMETARBatch(sb, manifest, batch, archivePath); err != nil {
+		if err := ingestMETARBatch(sb, manifest, batch, archivePath, cutoff); err != nil {
 			return err
 		}
 		LogInfo("Ingested METAR batch %d of %d", i+1, len(batches))
+	}
+	if len(batches) == 0 && pruned {
+		if err := storeMETARManifest(sb, manifest); err != nil {
+			return err
+		}
 	}
 	return nil
 }
@@ -156,7 +167,7 @@ func batchScrapedMETAR(scraped map[string]int64) [][]string {
 // deletes the objects. An object that can't be decoded is archived and
 // deleted with the rest, so that it isn't read again on every run; one that
 // can't be read is left.
-func ingestMETARBatch(sb StorageBackend, manifest *wx.Manifest, paths []string, archivePath string) error {
+func ingestMETARBatch(sb StorageBackend, manifest *wx.Manifest, paths []string, archivePath string, cutoff time.Time) error {
 	type scrapedObject struct {
 		path string
 		b    []byte
@@ -223,7 +234,7 @@ func ingestMETARBatch(sb StorageBackend, manifest *wx.Manifest, paths []string, 
 		return fmt.Errorf("%s: %w", archivePath, err)
 	}
 
-	if err := mergeMETARRecords(sb, manifest, records); err != nil {
+	if err := mergeMETARRecords(sb, manifest, records, cutoff, false); err != nil {
 		return err
 	}
 	if err := storeMETARManifest(sb, manifest); err != nil {
@@ -248,14 +259,27 @@ func ingestMETARBatch(sb StorageBackend, manifest *wx.Manifest, paths []string, 
 
 // rebuildMETARFromArchive builds the monthly METAR objects from the zipped
 // scraped objects in archive/metar, one zip at a time.
-func rebuildMETARFromArchive(sb StorageBackend, manifest *wx.Manifest) error {
+func rebuildMETARFromArchive(sb StorageBackend, manifest *wx.Manifest, cutoff time.Time) error {
 	zips, err := sb.List("archive/metar/")
 	if err != nil {
 		return err
 	}
+	var archiveCutoff time.Time
+	if !cutoff.IsZero() {
+		// Keep a day of margin before the start of cutoff's month so a zip
+		// archived just before month end whose routine reports round to 0000Z
+		// of the new month is never skipped.
+		c := cutoff.UTC()
+		archiveCutoff = time.Date(c.Year(), c.Month(), 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1)
+	}
 	for _, zp := range util.SortedMapKeys(zips) {
 		if !strings.HasSuffix(zp, ".zip") {
 			continue
+		}
+		if !archiveCutoff.IsZero() {
+			if t, ok := parseMETARArchiveZipTime(zp); ok && t.Before(archiveCutoff) {
+				continue
+			}
 		}
 		b, err := readWithRetry(sb, zp)
 		if err != nil {
@@ -274,7 +298,7 @@ func rebuildMETARFromArchive(sb StorageBackend, manifest *wx.Manifest) error {
 				continue
 			}
 			if size += f.UncompressedSize64; size >= metarBatchBytes {
-				if err := mergeMETARRecords(sb, manifest, records); err != nil {
+				if err := mergeMETARRecords(sb, manifest, records, cutoff, true); err != nil {
 					return err
 				}
 				records, size = make(metarByMonth), f.UncompressedSize64
@@ -295,12 +319,51 @@ func rebuildMETARFromArchive(sb StorageBackend, manifest *wx.Manifest) error {
 			records.add(recs)
 		}
 
-		if err := mergeMETARRecords(sb, manifest, records); err != nil {
+		if err := mergeMETARRecords(sb, manifest, records, cutoff, true); err != nil {
 			return err
 		}
 		LogInfo("%s: merged", zp)
 	}
 	return nil
+}
+
+// parseMETARArchiveZipTime parses the timestamp from an archive/metar zip path
+// such as "archive/metar/2026-08-02T00:00:00Z-000.zip" or "...Z.zip".
+func parseMETARArchiveZipTime(zp string) (time.Time, bool) {
+	base := strings.TrimSuffix(path.Base(zp), ".zip")
+	if t, err := time.Parse(time.RFC3339, base); err == nil {
+		return t.UTC(), true
+	}
+	if len(base) > 4 && base[len(base)-4] == '-' {
+		if t, err := time.Parse(time.RFC3339, base[:len(base)-4]); err == nil {
+			return t.UTC(), true
+		}
+	}
+	return time.Time{}, false
+}
+
+// monthOverlapsCutoff reports whether the monthly METAR file at p contains
+// any time at or after cutoff.
+func monthOverlapsCutoff(p string, cutoff time.Time) bool {
+	if cutoff.IsZero() {
+		return true
+	}
+	name, ok := strings.CutSuffix(path.Base(p), ".msgpack")
+	if !ok {
+		return true
+	}
+	t, err := time.Parse("2006-01", name)
+	if err != nil {
+		return true
+	}
+	return t.AddDate(0, 1, 0).After(cutoff)
+}
+
+func filterTimesSince(times []time.Time, cutoff time.Time) []time.Time {
+	if cutoff.IsZero() {
+		return times
+	}
+	return util.FilterSlice(times, func(t time.Time) bool { return !t.Before(cutoff) })
 }
 
 // scrapedMETAR is as much of a report from the AWC's data API as ingest keeps.
@@ -362,10 +425,16 @@ func (b metarByMonth) add(records map[string][]wx.METARRecord) {
 }
 
 // mergeMETARRecords merges the records into their months, stores those
-// months, and adds the times of the merged stations' reports in them to the
-// manifest, so that the manifest covers whatever the months hold.
-func mergeMETARRecords(sb StorageBackend, manifest *wx.Manifest, byMonth metarByMonth) error {
+// months, and adds the times of the merged stations' reports in them since
+// cutoff to the manifest. When skipOldMonths is true (used when rebuilding
+// from archive/metar), months that end at or before cutoff are skipped; live
+// scraped batches still store their months before deleting the scraped
+// objects so a later run with an earlier -since does not miss them.
+func mergeMETARRecords(sb StorageBackend, manifest *wx.Manifest, byMonth metarByMonth, cutoff time.Time, skipOldMonths bool) error {
 	for _, p := range util.SortedMapKeys(byMonth) {
+		if skipOldMonths && !monthOverlapsCutoff(p, cutoff) {
+			continue
+		}
 		added := make(map[string][]time.Time)
 		var mu sync.Mutex // protects added
 		month, err := readMETARMonth(sb, p)
@@ -386,9 +455,11 @@ func mergeMETARRecords(sb StorageBackend, manifest *wx.Manifest, byMonth metarBy
 					return fmt.Errorf("%s: %w", p, err)
 				}
 
-				mu.Lock()
-				defer mu.Unlock()
-				added[st] = metarTimes(merged)
+				if ts := filterTimesSince(metarTimes(merged), cutoff); len(ts) > 0 {
+					mu.Lock()
+					added[st] = ts
+					mu.Unlock()
+				}
 				return nil
 			})
 		}
@@ -517,7 +588,7 @@ func storeMETARMonth(sb StorageBackend, p string, month *wx.METARMonth) error {
 // move in a single store of it, and the manifest, stored last, still lists
 // the old identifier until every month is done, so a run that stops partway
 // is finished by the next one.
-func foldRenamedStations(sb StorageBackend, manifest *wx.Manifest) error {
+func foldRenamedStations(sb StorageBackend, manifest *wx.Manifest, cutoff time.Time) error {
 	for previous, current := range db.RenamedAirports {
 		times, ok := manifest.GetTimestamps(string(previous))
 		if !ok {
@@ -561,8 +632,10 @@ func foldRenamedStations(sb StorageBackend, manifest *wx.Manifest) error {
 			if err != nil {
 				return fmt.Errorf("%s %s: %w", p, current, err)
 			}
-			if err := addMETARTimes(manifest, string(current), metarTimes(cur)); err != nil {
-				return err
+			if ts := filterTimesSince(metarTimes(cur), cutoff); len(ts) > 0 {
+				if err := addMETARTimes(manifest, string(current), ts); err != nil {
+					return err
+				}
 			}
 		}
 
@@ -578,7 +651,7 @@ func foldRenamedStations(sb StorageBackend, manifest *wx.Manifest) error {
 // rebuildMETARManifest regenerates the METAR manifest from the monthly
 // METAR objects; used by -manifests-only. With no months, it stores nothing:
 // an empty manifest would tell the next ingest that the months are built.
-func rebuildMETARManifest(sb StorageBackend) error {
+func rebuildMETARManifest(sb StorageBackend, cutoff time.Time) error {
 	months, err := listMETARMonths(sb)
 	if err != nil {
 		return err
@@ -590,6 +663,9 @@ func rebuildMETARManifest(sb StorageBackend) error {
 	// A month at a time, so as not to hold every station's times at once.
 	manifest := wx.NewManifest()
 	for _, p := range months {
+		if !monthOverlapsCutoff(p, cutoff) {
+			continue
+		}
 		month, err := readMETARMonth(sb, p)
 		if err != nil {
 			return err
@@ -599,8 +675,10 @@ func rebuildMETARManifest(sb StorageBackend) error {
 			if err != nil {
 				return fmt.Errorf("%s %s: %w", p, st, err)
 			}
-			if err := addMETARTimes(manifest, st, metarTimes(rs)); err != nil {
-				return err
+			if ts := filterTimesSince(metarTimes(rs), cutoff); len(ts) > 0 {
+				if err := addMETARTimes(manifest, st, ts); err != nil {
+					return err
+				}
 			}
 		}
 	}

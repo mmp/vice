@@ -15,6 +15,7 @@ import (
 	"os"
 	"slices"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"syscall"
 	"time"
@@ -87,14 +88,20 @@ func getAvailableMETARTimes(sb StorageBackend) ([]time.Time, error) {
 	return times, nil
 }
 
-// atmosIngestIntervals returns the days to ingest atmospheric data for each
-// facility: those with complete METAR and complete radar for the facility.
-// Sims can only start on days with both, so a facility gets nothing for the
-// days before its radar begins.
-func atmosIngestIntervals(metarTimes []time.Time, precip *wx.Manifest, facilities []string) map[string][]util.TimeInterval {
+// atmosIngestIntervals returns the days at or after cutoff to ingest
+// atmospheric data for each facility: those with complete METAR and complete
+// radar for the facility. Sims can only start on days with both, so a
+// facility gets nothing for the days before its radar begins.
+func atmosIngestIntervals(metarTimes []time.Time, precip *wx.Manifest, facilities []string, cutoff time.Time) map[string][]util.TimeInterval {
+	if !cutoff.IsZero() {
+		metarTimes = util.FilterSlice(metarTimes, func(t time.Time) bool { return !t.Before(cutoff) })
+	}
 	intervals := make(map[string][]util.TimeInterval)
 	for _, facility := range facilities {
 		if precipTimes, ok := precip.GetTimestamps(facility); ok {
+			if !cutoff.IsZero() {
+				precipTimes = util.FilterSlice(precipTimes, func(t time.Time) bool { return !t.Before(cutoff) })
+			}
 			if iv := wx.FullDataDays(metarTimes, precipTimes); len(iv) > 0 {
 				intervals[facility] = iv
 			}
@@ -117,7 +124,7 @@ func facilitiesMissingAtmos(t time.Time, intervals map[string][]util.TimeInterva
 }
 
 // NOAA high-resolution rapid refresh: https://rapidrefresh.noaa.gov/hrrr/
-func ingestHRRR(sb StorageBackend) error {
+func ingestHRRR(sb StorageBackend, cutoff time.Time) error {
 	if *manifestsOnly {
 		// The atmos data's manifest is the one wxpackage writes.
 		return nil
@@ -158,7 +165,7 @@ func ingestHRRR(sb StorageBackend) error {
 		return fmt.Errorf("failed to read precip manifest: %w", err)
 	}
 
-	intervals := atmosIngestIntervals(metarTimes, wx.MakeManifest(rawPrecip), slices.Concat(fac.TRACONs, fac.ARTCCs))
+	intervals := atmosIngestIntervals(metarTimes, wx.MakeManifest(rawPrecip), slices.Concat(fac.TRACONs, fac.ARTCCs), cutoff)
 	if len(intervals) == 0 {
 		return errors.New("no facility has complete days of METAR and precip data")
 	}
@@ -184,7 +191,10 @@ func ingestHRRR(sb StorageBackend) error {
 	defer tfr.RemoveAll()
 	registerCleanup(tfr.RemoveAll)
 
-	existing := listIngestedAtmos(sb)
+	existing, err := listIngestedAtmos(sb, intervals)
+	if err != nil {
+		return err
+	}
 
 	type timeWithMissing struct {
 		t       time.Time
@@ -291,7 +301,7 @@ func ingestHRRR(sb StorageBackend) error {
 // nothing downstream wants them one at a time: fetching a few hundred
 // thousand ~850 byte objects from outside GCP costs about 120ms of latency
 // each, while in here it is a short in-region pass.
-func rollupAtmosSeries(sb StorageBackend) error {
+func rollupAtmosSeries(sb StorageBackend, cutoff time.Time) error {
 	facilities := slices.Concat(slices.Sorted(maps.Keys(db.DB.TRACONs)), slices.Sorted(maps.Keys(db.DB.ARTCCs)))
 
 	var eg errgroup.Group
@@ -301,40 +311,50 @@ func rollupAtmosSeries(sb StorageBackend) error {
 		if !shardOwns(facilityID) {
 			continue
 		}
-		eg.Go(func() error { return storeAtmosSeries(facilityID, sb) })
+		eg.Go(func() error { return storeAtmosSeries(facilityID, sb, cutoff) })
 	}
 	return eg.Wait()
 }
 
-func storeAtmosSeries(facilityID string, sb StorageBackend) error {
+func storeAtmosSeries(facilityID string, sb StorageBackend, cutoff time.Time) error {
 	prefix := "atmos-avg/" + facilityID + "/"
-	objects, err := sb.List(prefix)
+	objects, err := listFrom(sb, prefix, cutoff)
 	if err != nil {
 		return fmt.Errorf("listing %s: %w", prefix, err)
 	}
-	if len(objects) == 0 {
+
+	type avgObj struct {
+		path string
+		t    time.Time
+	}
+	var kept []avgObj
+	for _, path := range slices.Sorted(maps.Keys(objects)) {
+		_, ts, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(path, "atmos-avg/"))
+		if err != nil {
+			return fmt.Errorf("%s: %w", path, err)
+		}
+		tm := time.Unix(ts, 0).UTC()
+		if !cutoff.IsZero() && tm.Before(cutoff) {
+			continue
+		}
+		kept = append(kept, avgObj{path: path, t: tm})
+	}
+	if len(kept) == 0 {
 		return nil
 	}
 
-	paths := slices.Sorted(maps.Keys(objects))
-	times := make([]time.Time, len(paths))
-	stacks := make([]*wx.AtmosSampleStack, len(paths))
+	stacks := make([]*wx.AtmosSampleStack, len(kept))
 
 	var eg errgroup.Group
 	eg.SetLimit(*nWorkers)
-	for i, path := range paths {
+	for i, obj := range kept {
 		eg.Go(func() error {
-			_, ts, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(path, "atmos-avg/"))
-			if err != nil {
-				return fmt.Errorf("%s: %w", path, err)
-			}
-
 			var stack wx.AtmosSampleStack
-			if err := sb.ReadObject(path, &stack); err != nil {
-				return fmt.Errorf("%s: %w", path, err)
+			if err := sb.ReadObject(obj.path, &stack); err != nil {
+				return fmt.Errorf("%s: %w", obj.path, err)
 			}
 
-			times[i], stacks[i] = time.Unix(ts, 0).UTC(), &stack
+			stacks[i] = &stack
 			return nil
 		})
 	}
@@ -342,9 +362,9 @@ func storeAtmosSeries(facilityID string, sb StorageBackend) error {
 		return err
 	}
 
-	at := wx.AtmosByTime{SampleStacks: make(map[time.Time]*wx.AtmosSampleStack, len(paths))}
-	for i, t := range times {
-		at.SampleStacks[t] = stacks[i]
+	at := wx.AtmosByTime{SampleStacks: make(map[time.Time]*wx.AtmosSampleStack, len(kept))}
+	for i, obj := range kept {
+		at.SampleStacks[obj.t] = stacks[i]
 	}
 
 	soa, err := at.ToSOA()
@@ -361,38 +381,68 @@ func storeAtmosSeries(facilityID string, sb StorageBackend) error {
 	return nil
 }
 
-// backfillAtmosAvg writes the averaged profile for any grid that is missing
-// one. Ingest writes both together, so in steady state this finds nothing;
-// it exists to repair partial uploads and to populate the averages for the
-// grids that predate them.
-func backfillAtmosAvg(sb StorageBackend) error {
-	grids, err := sb.List("atmos/")
-	if err != nil {
-		return fmt.Errorf("listing atmos/: %w", err)
-	}
-	avgs, err := sb.List("atmos-avg/")
-	if err != nil {
-		return fmt.Errorf("listing atmos-avg/: %w", err)
-	}
+// backfillAtmosAvg writes the averaged profile for any grid at or after cutoff
+// that is missing one. Ingest writes both together, so in steady state this
+// finds nothing; it exists to repair partial uploads and to populate the
+// averages for the grids that predate them.
+func backfillAtmosAvg(sb StorageBackend, cutoff time.Time) error {
+	facilities := slices.Concat(slices.Sorted(maps.Keys(db.DB.TRACONs)), slices.Sorted(maps.Keys(db.DB.ARTCCs)))
 
-	var total int
+	var total atomic.Int64
 	var missing []string
-	for path := range grids {
-		if strings.Contains(path, "manifest") {
-			continue
-		}
-		total++
-		if _, ok := avgs["atmos-avg/"+strings.TrimPrefix(path, "atmos/")]; ok {
-			continue
-		}
-		// Grids are partitioned across Cloud Run job tasks.
-		if shardOwns(path) {
-			missing = append(missing, path)
-		}
+	var mu sync.Mutex
+
+	var listEG errgroup.Group
+	listEG.SetLimit(16)
+	for _, facilityID := range facilities {
+		listEG.Go(func() error {
+			grids, err := listFrom(sb, "atmos/"+facilityID+"/", cutoff)
+			if err != nil {
+				return fmt.Errorf("listing atmos/%s/: %w", facilityID, err)
+			}
+			if len(grids) == 0 {
+				return nil
+			}
+			avgs, err := listFrom(sb, "atmos-avg/"+facilityID+"/", cutoff)
+			if err != nil {
+				return fmt.Errorf("listing atmos-avg/%s/: %w", facilityID, err)
+			}
+
+			var facMissing []string
+			var facTotal int64
+			for path := range grids {
+				_, ts, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(path, "atmos/"))
+				if err != nil {
+					LogError("%s: %v", path, err)
+					continue
+				}
+				if !cutoff.IsZero() && time.Unix(ts, 0).UTC().Before(cutoff) {
+					continue
+				}
+				facTotal++
+				if _, ok := avgs["atmos-avg/"+strings.TrimPrefix(path, "atmos/")]; ok {
+					continue
+				}
+				// Grids are partitioned across Cloud Run job tasks.
+				if shardOwns(path) {
+					facMissing = append(facMissing, path)
+				}
+			}
+			total.Add(facTotal)
+			if len(facMissing) > 0 {
+				mu.Lock()
+				missing = append(missing, facMissing...)
+				mu.Unlock()
+			}
+			return nil
+		})
+	}
+	if err := listEG.Wait(); err != nil {
+		return err
 	}
 	slices.Sort(missing)
 
-	LogInfo("%d of %d atmos grids need averaging", len(missing), total)
+	LogInfo("%d of %d atmos grids need averaging", len(missing), total.Load())
 	if len(missing) == 0 {
 		return nil
 	}
@@ -436,41 +486,59 @@ func storeAtmosAvgForGrid(path string, sb StorageBackend) error {
 	return err
 }
 
-func listIngestedAtmos(sb StorageBackend) map[time.Time][]string {
-	ingested := make(map[time.Time][]string) // which TRACONs have the data for the time
-
+func listIngestedAtmos(sb StorageBackend, intervals map[string][]util.TimeInterval) (map[time.Time][]string, error) {
 	if *hrrrQuick {
 		// start at the beginning
-		return nil
+		return nil, nil
 	}
 
-	// List all objects under atmos/ in one call
-	atmosPaths, err := sb.List("atmos/")
-	if err != nil {
-		LogError("Failed to list atmos/ directory: %v", err)
-		return ingested
+	ingested := make(map[time.Time][]string)
+	var mu sync.Mutex
+	var totalObjects atomic.Int64
+
+	var eg errgroup.Group
+	eg.SetLimit(16)
+	for facility, ivs := range intervals {
+		since := ivs[0].Start()
+		eg.Go(func() error {
+			prefix := "atmos/" + facility + "/"
+			atmosPaths, err := listFrom(sb, prefix, since)
+			if err != nil {
+				return fmt.Errorf("listing %s: %w", prefix, err)
+			}
+
+			var times []time.Time
+			for path := range atmosPaths {
+				_, timestamp, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(path, "atmos/"))
+				if err != nil {
+					LogError("%s: %v", path, err)
+					continue
+				}
+				tm := time.Unix(timestamp, 0).UTC()
+				if tm.Before(since) {
+					continue
+				}
+				times = append(times, tm)
+			}
+
+			totalObjects.Add(int64(len(times)))
+			if len(times) > 0 {
+				mu.Lock()
+				for _, tm := range times {
+					ingested[tm] = append(ingested[tm], facility)
+				}
+				mu.Unlock()
+			}
+			return nil
+		})
+	}
+	if err := eg.Wait(); err != nil {
+		return nil, err
 	}
 
-	// Parse all paths in a single pass
-	for path := range atmosPaths {
-		if strings.Contains(path, "manifest") {
-			continue
-		}
+	LogInfo("Found %d ingested atmos objects for %d times", totalObjects.Load(), len(ingested))
 
-		// Parse paths like atmos/BOI/2025-07-27T18:00:00Z.msgpack.zst
-		tracon, timestamp, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(path, "atmos/"))
-		if err != nil {
-			LogError("%s: %v", path, err)
-			continue
-		}
-
-		tm := time.Unix(timestamp, 0).UTC()
-		ingested[tm] = append(ingested[tm], tracon)
-	}
-
-	LogInfo("Found %d ingested atmos TRACON objects for %d times", len(atmosPaths), len(ingested))
-
-	return ingested
+	return ingested, nil
 }
 
 func checkDiskSpace(path string, requiredGB int64) error {

@@ -118,6 +118,30 @@ func (m *Manifest) RemoveFacility(facilityID string) {
 	delete(m.data, facilityID)
 }
 
+// Filter returns a new manifest containing only timestamps for which keep
+// returns true, along with whether any timestamps were dropped. Facilities
+// with no remaining timestamps are omitted.
+func (m *Manifest) Filter(keep func(time.Time) bool) (*Manifest, bool, error) {
+	filtered := NewManifest()
+	changed := false
+	for _, facility := range m.Facilities() {
+		times, ok := m.GetTimestamps(facility)
+		if !ok {
+			continue
+		}
+		kept := util.FilterSlice(times, keep)
+		if len(kept) != len(times) {
+			changed = true
+		}
+		if len(kept) > 0 {
+			if err := filtered.SetFacilityTimestamps(facility, kept); err != nil {
+				return nil, false, err
+			}
+		}
+	}
+	return filtered, changed, nil
+}
+
 // GetTimestamps retrieves and decompresses the timestamps for a specific facility.
 // Returns nil, false if the facility is not in the manifest.
 func (m *Manifest) GetTimestamps(identifier string) ([]time.Time, bool) {

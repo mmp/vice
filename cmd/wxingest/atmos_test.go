@@ -12,6 +12,9 @@ import (
 	"time"
 
 	"github.com/mmp/squall"
+	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/math"
+	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
 )
 
@@ -36,7 +39,7 @@ func TestAtmosIngestFollowsEachFacilitysRadar(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	intervals := atmosIngestIntervals(metar, precip, []string{"LTS", "P31", "ZJX"})
+	intervals := atmosIngestIntervals(metar, precip, []string{"LTS", "P31", "ZJX"}, time.Time{})
 	if _, ok := intervals["LTS"]; ok {
 		t.Errorf("LTS has no radar but got intervals %v", intervals["LTS"])
 	}
@@ -176,5 +179,101 @@ func TestFillLevels(t *testing.T) {
 	// has to fill them in.
 	if _, err := fillLevels(records(every25(500, 1000)...), []string{"TMP"}); err == nil {
 		t.Error("truncated: expected an error")
+	}
+}
+
+func TestAtmosCutoff(t *testing.T) {
+	initZstdEncoders()
+	db.InitDB()
+
+	day := func(d int) time.Time { return time.Date(2026, time.January, d, 0, 0, 0, 0, time.UTC) }
+	every := func(start, end time.Time, step time.Duration) []time.Time {
+		var times []time.Time
+		for tm := start; !tm.After(end); tm = tm.Add(step) {
+			times = append(times, tm)
+		}
+		return times
+	}
+
+	metar := every(day(1), day(6), time.Hour)
+	precip, err := wx.MakeManifestFromMap(map[string][]time.Time{
+		"P31": every(day(1), day(6), 5*time.Minute),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	cutoff := day(4)
+	intervals := atmosIngestIntervals(metar, precip, []string{"P31"}, cutoff)
+	wantIvs := []util.TimeInterval{{day(4), day(6)}}
+	if got := intervals["P31"]; !slices.EqualFunc(got, wantIvs, func(a, b util.TimeInterval) bool {
+		return a[0].Equal(b[0]) && a[1].Equal(b[1])
+	}) {
+		t.Fatalf("intervals = %v, want %v", got, wantIvs)
+	}
+
+	sb := &memBackend{objects: make(map[string][]byte)}
+	// Store grids before and after cutoff in storage; only post-cutoff grids
+	// should be seen by listIngestedAtmos, backfillAtmosAvg, and storeAtmosSeries.
+	makeGrid := func() wx.AtmosByPointSOA {
+		ap := wx.MakeAtmosByPoint()
+		ap.SampleStacks[math.Point2LL{-82.5, 28.0}] = &wx.AtmosSampleStack{}
+		soa, err := ap.ToSOA()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return soa
+	}
+	oldTime, newTime := day(2), day(4)
+	oldGridPath := wx.BuildObjectPath("atmos", "P31", oldTime)
+	newGridPath := wx.BuildObjectPath("atmos", "P31", newTime)
+	if _, err := sb.StoreObject(oldGridPath, makeGrid()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sb.StoreObject(newGridPath, makeGrid()); err != nil {
+		t.Fatal(err)
+	}
+
+	existing, err := listIngestedAtmos(sb, intervals)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := existing[oldTime]; ok {
+		t.Errorf("listIngestedAtmos returned pre-cutoff time %v", oldTime)
+	}
+	if !slices.Equal(existing[newTime], []string{"P31"}) {
+		t.Errorf("listIngestedAtmos[%v] = %v, want [P31]", newTime, existing[newTime])
+	}
+
+	if err := backfillAtmosAvg(sb, cutoff); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := sb.objects[wx.BuildObjectPath("atmos-avg", "P31", oldTime)]; ok {
+		t.Error("backfillAtmosAvg averaged a pre-cutoff grid")
+	}
+	if _, ok := sb.objects[wx.BuildObjectPath("atmos-avg", "P31", newTime)]; !ok {
+		t.Error("backfillAtmosAvg did not average the post-cutoff grid")
+	}
+	if _, ok := sb.objects[oldGridPath]; !ok {
+		t.Error("old atmos grid should remain in storage")
+	}
+
+	// Put a pre-cutoff average in storage too; storeAtmosSeries should skip it.
+	if _, err := sb.StoreObject(wx.BuildObjectPath("atmos-avg", "P31", oldTime), &wx.AtmosSampleStack{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := storeAtmosSeries("P31", sb, cutoff); err != nil {
+		t.Fatal(err)
+	}
+	var seriesSOA wx.AtmosByTimeSOA
+	if err := sb.ReadObject(wx.AtmosSeriesPath("P31"), &seriesSOA); err != nil {
+		t.Fatal(err)
+	}
+	series := seriesSOA.ToAOS()
+	if _, ok := series.SampleStacks[oldTime]; ok {
+		t.Error("atmos series included pre-cutoff average")
+	}
+	if _, ok := series.SampleStacks[newTime]; !ok {
+		t.Error("atmos series missing post-cutoff average")
 	}
 }

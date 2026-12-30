@@ -34,6 +34,7 @@ import (
 // also match "atmos-avg/...".
 type StorageBackend interface {
 	List(path string) (map[string]int64, error)
+	ListFrom(path, startOffset string) (map[string]int64, error)
 	ChanList(ctx context.Context, path string, ch chan<- string) error
 	OpenRead(path string) (io.ReadCloser, error)
 	ReadObject(path string, result any) error
@@ -89,6 +90,10 @@ type DryRunBackend struct {
 
 func (d DryRunBackend) List(path string) (map[string]int64, error) {
 	return d.g.List(path)
+}
+
+func (d DryRunBackend) ListFrom(path, startOffset string) (map[string]int64, error) {
+	return d.g.ListFrom(path, startOffset)
 }
 
 func (d DryRunBackend) ChanList(ctx context.Context, path string, ch chan<- string) error {
@@ -156,9 +161,14 @@ func MakeGCSBackend(bucketName string) (StorageBackend, error) {
 }
 
 func (g *GCSBackend) List(path string) (map[string]int64, error) {
+	return g.ListFrom(path, "")
+}
+
+func (g *GCSBackend) ListFrom(path, startOffset string) (map[string]int64, error) {
 	query := storage.Query{
-		Projection: storage.ProjectionNoACL,
-		Prefix:     path,
+		Projection:  storage.ProjectionNoACL,
+		Prefix:      path,
+		StartOffset: startOffset,
 	}
 
 	it := g.bucket.Objects(g.ctx, &query)
@@ -302,6 +312,10 @@ func (t *TrackingBackend) List(path string) (map[string]int64, error) {
 	return t.sb.List(path)
 }
 
+func (t *TrackingBackend) ListFrom(path, startOffset string) (map[string]int64, error) {
+	return t.sb.ListFrom(path, startOffset)
+}
+
 func (t *TrackingBackend) ChanList(ctx context.Context, path string, ch chan<- string) error {
 	return t.sb.ChanList(ctx, path, ch)
 }
@@ -417,18 +431,22 @@ func MakeLocalBackend(dir string, gcsForReads StorageBackend) (*LocalBackend, er
 }
 
 func (l *LocalBackend) List(path string) (map[string]int64, error) {
-	m, err := l.gcsForReads.List(path)
+	return l.ListFrom(path, "")
+}
+
+func (l *LocalBackend) ListFrom(path, startOffset string) (map[string]int64, error) {
+	m, err := l.gcsForReads.ListFrom(path, startOffset)
 	if err != nil {
 		return nil, err
 	}
-	maps.Copy(m, l.listLocal(path))
+	maps.Copy(m, l.listLocal(path, startOffset))
 	return m, nil
 }
 
 // listLocal returns the files written under path, which may be a prefix of
-// their names, with their sizes. Like GCS's listing, it leaves out a file
-// named the path itself.
-func (l *LocalBackend) listLocal(path string) map[string]int64 {
+// their names, with their sizes, starting at startOffset. Like GCS's listing,
+// it leaves out a file named the path itself.
+func (l *LocalBackend) listLocal(path, startOffset string) map[string]int64 {
 	m := make(map[string]int64)
 	fpath.WalkDir(l.dir, func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
@@ -438,7 +456,7 @@ func (l *LocalBackend) listLocal(path string) map[string]int64 {
 		if err != nil {
 			return nil
 		}
-		if rel = fpath.ToSlash(rel); strings.HasPrefix(rel, path) && rel != path {
+		if rel = fpath.ToSlash(rel); strings.HasPrefix(rel, path) && rel != path && rel >= startOffset {
 			if info, err := d.Info(); err == nil {
 				m[rel] = info.Size()
 			}
@@ -449,7 +467,7 @@ func (l *LocalBackend) listLocal(path string) map[string]int64 {
 }
 
 func (l *LocalBackend) ChanList(ctx context.Context, path string, ch chan<- string) error {
-	local := l.listLocal(path)
+	local := l.listLocal(path, "")
 	for p := range local {
 		ch <- p
 	}

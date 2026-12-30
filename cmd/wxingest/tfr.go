@@ -25,7 +25,7 @@ import (
 	"golang.org/x/sync/errgroup"
 )
 
-func ingestTFRs(sb StorageBackend) error {
+func ingestTFRs(sb StorageBackend, cutoff time.Time) error {
 	if *manifestsOnly {
 		return nil // TFRs have no manifest
 	}
@@ -41,7 +41,13 @@ func ingestTFRs(sb StorageBackend) error {
 		return err
 	}
 
-	// Store all TFRs as a compressed blob.
+	if !cutoff.IsZero() {
+		tfrs = util.FilterSlice(tfrs, func(tfr av.TFR) bool {
+			return tfr.Expire.After(cutoff)
+		})
+	}
+
+	// Store active/recent TFRs as a compressed blob.
 	if err := storeTFRs(sb, tfrs); err != nil {
 		return err
 	}
