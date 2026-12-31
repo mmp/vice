@@ -35,6 +35,19 @@ func (sp *Scope) radarMode(radarSites map[string]*av.RadarSite) int {
 	}
 }
 
+func (sp *Scope) radarLocation(radarSites map[string]*av.RadarSite) math.Point2LL {
+	if len(radarSites) == 0 {
+		return math.Point2LL{0, 0}
+	}
+
+	ps := sp.currentPrefs()
+	if site, ok := radarSites[ps.RadarSiteSelected]; ps.RadarSiteSelected != "" && ok {
+		return site.Position.LatLong()
+	}
+
+	return math.Point2LL{0, 0}
+}
+
 func (sp *Scope) updateVisibleTracks(ctx *scope.Context) {
 	sp.visibleTracks = sp.visibleTracks[:0]
 
@@ -124,8 +137,10 @@ func (sp *Scope) radarVisibility(radarSites map[string]*av.RadarSite, pos math.P
 	distance = 1e30
 	single := sp.radarMode(radarSites) == RadarModeSingle
 	for id, site := range radarSites {
-		if single && prefs.RadarSiteSelected != id {
-			continue
+		if single {
+			if prefs.RadarSiteSelected != id {
+				continue
+			}
 		}
 
 		if p, s, dist := site.CheckVisibility(pos, alt); p || s {
