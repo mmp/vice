@@ -7,6 +7,7 @@ package audio
 import (
 	"bytes"
 	"encoding/binary"
+	"fmt"
 	"math/rand/v2"
 	"os"
 	"os/exec"
@@ -317,7 +318,7 @@ func TestFLACTool(t *testing.T) {
 	if _, err := exec.LookPath("flac"); err != nil {
 		t.Skip("no flac tool")
 	}
-	flac := func(in []byte, args ...string) []byte {
+	flac := func(t *testing.T, in []byte, args ...string) []byte {
 		t.Helper()
 		cmd := exec.Command("flac", slices.Concat([]string{"--silent", "--stdout", "--force-raw-format",
 			"--endian=little", "--sign=signed"}, args, []string{"-"})...)
@@ -336,16 +337,20 @@ func TestFLACTool(t *testing.T) {
 		{"-5", "--lax", "-b", "32768"}, {"-8", "-r", "8", "-q", "5"}}
 	for _, n := range []int{1, 20, 1000, 2*flacBlockSize + 77} {
 		for name, samples := range flacSignals(n) {
-			raw := rawSamples(samples)
-			if got := flac(EncodeFLAC(samples, InputSampleRate), "--decode"); !bytes.Equal(got, raw) {
-				t.Errorf("%d samples of %s: the flac tool reads %d bytes that are not the samples", n, name, len(got))
-			}
-			for _, s := range settings {
-				b := flac(raw, append([]string{"--channels=1", "--bps=16", "--sample-rate=" + strconv.Itoa(InputSampleRate)}, s...)...)
-				if got, rate, err := DecodeFLAC(b); err != nil || rate != InputSampleRate || !slices.Equal(got, samples) {
-					t.Errorf("%d samples of %s from flac %v: got %d at %d Hz: %v", n, name, s, len(got), rate, err)
+			t.Run(fmt.Sprintf("%d samples of %s", n, name), func(t *testing.T) {
+				t.Parallel()
+
+				raw := rawSamples(samples)
+				if got := flac(t, EncodeFLAC(samples, InputSampleRate), "--decode"); !bytes.Equal(got, raw) {
+					t.Errorf("%d samples of %s: the flac tool reads %d bytes that are not the samples", n, name, len(got))
 				}
-			}
+				for _, s := range settings {
+					b := flac(t, raw, append([]string{"--channels=1", "--bps=16", "--sample-rate=" + strconv.Itoa(InputSampleRate)}, s...)...)
+					if got, rate, err := DecodeFLAC(b); err != nil || rate != InputSampleRate || !slices.Equal(got, samples) {
+						t.Errorf("%d samples of %s from flac %v: got %d at %d Hz: %v", n, name, s, len(got), rate, err)
+					}
+				}
+			})
 		}
 	}
 }

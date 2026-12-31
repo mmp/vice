@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"path/filepath"
 	"slices"
 	"sync"
@@ -126,6 +127,7 @@ func TestGetRunningSimsDoesNotWaitOnSessions(t *testing.T) {
 	if testing.Short() {
 		t.Skip("starts a sim")
 	}
+	t.Parallel()
 
 	_, sm := makeTestSimManager(t)
 	req := makeTestSimRequest(t, sm, "PHL", "KPHL Depart 27L Land 27R/35")
@@ -182,6 +184,7 @@ func TestStuckSessionDoesNotWedgeServer(t *testing.T) {
 	if testing.Short() {
 		t.Skip("starts a sim")
 	}
+	t.Parallel()
 
 	_, sm := makeTestSimManager(t)
 	req := makeTestSimRequest(t, sm, "PHL", "KPHL Depart 27L Land 27R/35")
@@ -223,6 +226,7 @@ func TestConcurrentSignOnsAtOneTCW(t *testing.T) {
 	if testing.Short() {
 		t.Skip("starts a sim")
 	}
+	t.Parallel()
 
 	_, sm := makeTestSimManager(t)
 	req := makeTestSimRequest(t, sm, "PHL", "KPHL Depart 27L Land 27R/35")
@@ -254,21 +258,35 @@ func TestConcurrentSignOnsAtOneTCW(t *testing.T) {
 	}
 }
 
-// loadTestScenarios loads the scenarios in the resources. The tests share them
-// because each copy takes about 1 GB, and the update loops of the sims that
-// the tests start keep it in memory after the tests end.
+// oneFacilityFS is the resources with only one facility's scenario file in
+// them, since loading all of them takes seconds. It has no briefs, because a
+// brief for a facility without scenarios is an error.
+type oneFacilityFS struct {
+	fs.StatFS
+	scenarioFile string
+}
+
+func (o oneFacilityFS) ReadDir(name string) ([]fs.DirEntry, error) {
+	entries, err := fs.ReadDir(o.StatFS, name)
+	return slices.DeleteFunc(entries, func(e fs.DirEntry) bool {
+		return name == "briefs" || (name == "scenarios" && e.Name() != o.scenarioFile)
+	}), err
+}
+
+// loadTestScenarios loads the PHL scenarios in the resources, which the tests
+// share.
 var loadTestScenarios = sync.OnceValues(func() (*scenario.Tables, error) {
 	db.InitDB()
 	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
 	var e util.ErrorLogger
-	tables := scenario.Load(util.GetResourcesFS(), &e, lg)
+	tables := scenario.Load(oneFacilityFS{util.GetResourcesFS(), "phl.json"}, &e, lg)
 	if e.HaveErrors() {
 		return nil, fmt.Errorf("loading scenarios: %s", e.String())
 	}
 	return tables, nil
 })
 
-// makeTestSimManager returns a SimManager over the scenarios in the
+// makeTestSimManager returns a SimManager over the PHL scenarios in the
 // resources, with no server to talk to.
 func makeTestSimManager(t *testing.T) (*log.Logger, *SimManager) {
 	t.Helper()
@@ -331,6 +349,7 @@ func TestSessionRecordsTraces(t *testing.T) {
 	if testing.Short() {
 		t.Skip("starts a sim")
 	}
+	t.Parallel()
 
 	lg, sm := makeTestSimManager(t)
 	callsign := runSimWithHeadingCommand(t, sm)
@@ -419,6 +438,7 @@ func TestAddLocalRestoresConfiguration(t *testing.T) {
 	if testing.Short() {
 		t.Skip("starts a sim")
 	}
+	t.Parallel()
 
 	_, sm := makeTestSimManager(t)
 	sm.local = true
@@ -556,6 +576,7 @@ func TestLocalSessionUploadsTraces(t *testing.T) {
 	if testing.Short() {
 		t.Skip("starts a sim")
 	}
+	t.Parallel()
 
 	lg, sm := makeTestSimManager(t)
 	var mu sync.Mutex

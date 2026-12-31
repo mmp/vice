@@ -6,6 +6,7 @@ package db
 
 import (
 	"slices"
+	"sync/atomic"
 	"testing"
 
 	"github.com/mmp/vice/math"
@@ -153,52 +154,58 @@ func TestTerrainResource(t *testing.T) {
 // 200' closer to the MVA than that.
 func TestTerrainUnderMVAs(t *testing.T) {
 	InitDB()
-	g := DB.Terrain.MakeGrid()
 
 	// A cell holds the terrain within 0.5 nm of its edges; from a point in
 	// it that may be up to about 1.1 nm away.
 	const reach = 1.1
-	step, minChecked := float32(1)/60, 2000000 // about 1 nm
+	step, minChecked := float32(1)/60, int64(2000000) // about 1 nm
 	if testing.Short() {
 		step, minChecked = float32(8)/60, 30000
 	}
 	around := []math.TrueHeading{0, 45, 90, 135, 180, 225, 270, 315}
-	var checked int
-	for tracon, mvas := range util.SortedMap(DB.MVAs) {
-		mg := MakeMVAGrid(mvas)
-		bounds := mvas[0].Bounds
-		for _, m := range mvas {
-			bounds = bounds.Union(m.Bounds)
+	var checked atomic.Int64
+	t.Cleanup(func() { // after all of the subtests
+		if n := checked.Load(); n < minChecked {
+			t.Errorf("only %d points checked", n)
 		}
-		failures := 0
-		for lat := bounds.P0[1]; lat < bounds.P1[1]; lat += step {
-			nmPerLongitude := math.NMPerLongitudeAt(math.Point2LL{0, lat})
-			for lon := bounds.P0[0]; lon < bounds.P1[0]; lon += step * 60 / nmPerLongitude {
-				p := math.Point2LL{lon, lat}
-				entries := mg.getEntries(p)
-				i := slices.IndexFunc(entries, func(m MVA) bool { return m.Inside(p) })
-				if i == -1 {
-					continue
-				}
-				m := entries[i]
-				checked++
-				alt := g.HighestTerrain(p)
-				if alt+800 <= m.MinimumLimit {
-					continue
-				}
-				if slices.ContainsFunc(around, func(hdg math.TrueHeading) bool {
-					return !m.Inside(math.Offset2LL(p, hdg, reach))
-				}) {
-					continue
-				}
-				if failures < 5 {
-					failures++
-					t.Errorf("%s: %v: terrain %d' is within 800' of the MVA %d'", tracon, p, alt, m.MinimumLimit)
+	})
+	for tracon, mvas := range util.SortedMap(DB.MVAs) {
+		t.Run(tracon, func(t *testing.T) {
+			t.Parallel()
+
+			g := DB.Terrain.MakeGrid()
+			mg := MakeMVAGrid(mvas)
+			bounds := mvas[0].Bounds
+			for _, m := range mvas {
+				bounds = bounds.Union(m.Bounds)
+			}
+			failures := 0
+			for lat := bounds.P0[1]; lat < bounds.P1[1]; lat += step {
+				nmPerLongitude := math.NMPerLongitudeAt(math.Point2LL{0, lat})
+				for lon := bounds.P0[0]; lon < bounds.P1[0]; lon += step * 60 / nmPerLongitude {
+					p := math.Point2LL{lon, lat}
+					entries := mg.getEntries(p)
+					i := slices.IndexFunc(entries, func(m MVA) bool { return m.Inside(p) })
+					if i == -1 {
+						continue
+					}
+					m := entries[i]
+					checked.Add(1)
+					alt := g.HighestTerrain(p)
+					if alt+800 <= m.MinimumLimit {
+						continue
+					}
+					if slices.ContainsFunc(around, func(hdg math.TrueHeading) bool {
+						return !m.Inside(math.Offset2LL(p, hdg, reach))
+					}) {
+						continue
+					}
+					if failures < 5 {
+						failures++
+						t.Errorf("%s: %v: terrain %d' is within 800' of the MVA %d'", tracon, p, alt, m.MinimumLimit)
+					}
 				}
 			}
-		}
-	}
-	if checked < minChecked {
-		t.Errorf("only %d points checked", checked)
+		})
 	}
 }

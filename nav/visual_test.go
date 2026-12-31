@@ -214,64 +214,68 @@ func TestVisualClearanceFromAnywhereLands(t *testing.T) {
 		elev := float32(rwy.Elevation)
 
 		for _, dist := range []float32{3.5, 7, 14} {
-			for bearing := float32(0); bearing < 360; bearing += 45 {
-				for hdg := float32(0); hdg < 360; hdg += 45 {
-					name := fmt.Sprintf("%s %s (charted %v) %.1f nm out at %.0f degrees, heading %.0f off the runway",
-						tc.airport, tc.runway, tc.charted, dist, bearing, hdg)
-					p := math.Offset2LL(rwy.Threshold, math.TrueHeading(math.NormalizeHeading(landing+180+bearing)), dist)
-					alt := elev + max(1500, 900+(dist-3)*ftPerNMOnGlideslope) + 300
-					f := NewArrivalFlight(t, ArrivalConfig{
-						Waypoints:        p.DMSString(),
-						DepartureAirport: "KMCO",
-						ArrivalAirport:   tc.airport,
-						AircraftType:     "A320",
-						InitialAltitude:  alt,
-						InitialSpeed:     190,
-						AssignedAltitude: alt,
-						InitialHeading:   float32(math.TrueToMagnetic(math.TrueHeading(math.NormalizeHeading(landing+hdg)), magVar)),
-					})
-					var intent speech.CommandIntent
-					if tc.charted {
-						f.nav.ExpectApproach("VR", ksnaChartedVisual(t), nil)
-						intent = f.nav.ClearedApproach("VR", nil, f.simTime, 0, false, "")
-					} else {
-						f.ExpectVisualApproach(tc.runway)
-						intent = f.ClearedVisualApproach(tc.runway)
-					}
-					if u, unable := intent.(speech.UnableIntent); unable {
-						t.Errorf("%s: refused: %v", name, u)
-						continue
-					}
+			t.Run(fmt.Sprintf("%s %s charted %v %.1f nm", tc.airport, tc.runway, tc.charted, dist), func(t *testing.T) {
+				t.Parallel()
 
-					var turned, maxTurned float32 // the present unbroken turn, and the largest
-					landed := false
-					for range 1200 {
-						hdg := f.nav.FlightState.Heading
-						f.Step(1)
-						fs := &f.nav.FlightState
-						if dh := math.HeadingSignedTurn(hdg, fs.Heading); math.Abs(dh) >= 1 && math.Sign(dh) != -math.Sign(turned) {
-							turned += dh
+				for bearing := float32(0); bearing < 360; bearing += 45 {
+					for hdg := float32(0); hdg < 360; hdg += 45 {
+						name := fmt.Sprintf("%s %s (charted %v) %.1f nm out at %.0f degrees, heading %.0f off the runway",
+							tc.airport, tc.runway, tc.charted, dist, bearing, hdg)
+						p := math.Offset2LL(rwy.Threshold, math.TrueHeading(math.NormalizeHeading(landing+180+bearing)), dist)
+						alt := elev + max(1500, 900+(dist-3)*ftPerNMOnGlideslope) + 300
+						f := NewArrivalFlight(t, ArrivalConfig{
+							Waypoints:        p.DMSString(),
+							DepartureAirport: "KMCO",
+							ArrivalAirport:   tc.airport,
+							AircraftType:     "A320",
+							InitialAltitude:  alt,
+							InitialSpeed:     190,
+							AssignedAltitude: alt,
+							InitialHeading:   float32(math.TrueToMagnetic(math.TrueHeading(math.NormalizeHeading(landing+hdg)), magVar)),
+						})
+						var intent speech.CommandIntent
+						if tc.charted {
+							f.nav.ExpectApproach("VR", ksnaChartedVisual(t), nil)
+							intent = f.nav.ClearedApproach("VR", nil, f.simTime, 0, false, "")
 						} else {
-							turned = 0
+							f.ExpectVisualApproach(tc.runway)
+							intent = f.ClearedVisualApproach(tc.runway)
 						}
-						maxTurned = max(maxTurned, math.Abs(turned))
-						if !f.nav.Approach.Cleared {
-							t.Errorf("%s: clearance dropped after %d s", name, f.tick)
-							break
+						if u, unable := intent.(speech.UnableIntent); unable {
+							t.Errorf("%s: refused: %v", name, u)
+							continue
 						}
-						if math.NMDistance2LL(fs.Position, rwy.Threshold) < 0.2 && fs.Altitude-elev < 600 {
-							landed = true
-							break
+
+						var turned, maxTurned float32 // the present unbroken turn, and the largest
+						landed := false
+						for range 1200 {
+							hdg := f.nav.FlightState.Heading
+							f.Step(1)
+							fs := &f.nav.FlightState
+							if dh := math.HeadingSignedTurn(hdg, fs.Heading); math.Abs(dh) >= 1 && math.Sign(dh) != -math.Sign(turned) {
+								turned += dh
+							} else {
+								turned = 0
+							}
+							maxTurned = max(maxTurned, math.Abs(turned))
+							if !f.nav.Approach.Cleared {
+								t.Errorf("%s: clearance dropped after %d s", name, f.tick)
+								break
+							}
+							if math.NMDistance2LL(fs.Position, rwy.Threshold) < 0.2 && fs.Altitude-elev < 600 {
+								landed = true
+								break
+							}
 						}
-					}
-					if maxTurned > 330 {
-						t.Errorf("%s: circled, turning %.0f degrees without a break", name, maxTurned)
-					}
-					if !landed && f.nav.Approach.Cleared {
-						t.Errorf("%s: didn't land in 20 minutes", name)
+						if maxTurned > 330 {
+							t.Errorf("%s: circled, turning %.0f degrees without a break", name, maxTurned)
+						}
+						if !landed && f.nav.Approach.Cleared {
+							t.Errorf("%s: didn't land in 20 minutes", name)
+						}
 					}
 				}
-			}
+			})
 		}
 	}
 }

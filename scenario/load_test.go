@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/mmp/vice/aviation/db"
@@ -32,16 +33,27 @@ func TestLoadResources(t *testing.T) {
 	}
 }
 
+// oneFacilityFS is the resources with only one facility's scenario file in
+// them, since loading all of them takes seconds. It has no briefs, because a
+// brief for a facility without scenarios is an error.
+type oneFacilityFS struct {
+	fs.StatFS
+	scenarioFile string
+}
+
+func (o oneFacilityFS) ReadDir(name string) ([]fs.DirEntry, error) {
+	entries, err := fs.ReadDir(o.StatFS, name)
+	return slices.DeleteFunc(entries, func(e fs.DirEntry) bool {
+		return name == "briefs" || (name == "scenarios" && e.Name() != o.scenarioFile)
+	}), err
+}
+
 // TestLoadRereadsFacilityConfigs checks that every Load reads the facility
 // configurations afresh, so that a reload picks up a file that was added to
 // or removed from the overlay directory since the last one just as it does
 // an edited file. The overlay's file is named in lowercase to check that it
 // still replaces configurations/ZNY/ABE.json.
 func TestLoadRereadsFacilityConfigs(t *testing.T) {
-	if testing.Short() {
-		t.Skip("loads every scenario three times")
-	}
-
 	db.InitDB()
 	lg := &log.Logger{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
 
@@ -72,7 +84,7 @@ func TestLoadRereadsFacilityConfigs(t *testing.T) {
 	tfrAreasDisabled := func(overlayDir string) bool {
 		util.SetResourcesOverlay(overlayDir)
 		var e util.ErrorLogger
-		tables := Load(util.GetResourcesFS(), &e, lg)
+		tables := Load(oneFacilityFS{util.GetResourcesFS(), "abe.json"}, &e, lg)
 		if e.HaveErrors() {
 			t.Fatalf("unexpected errors: %s", e.String())
 		}
