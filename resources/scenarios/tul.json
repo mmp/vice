@@ -1,0 +1,710 @@
+{
+  "tracon": "TUL",
+  "name": "KTUL",
+  "default_scenario": "KTUL South",
+  "airports": {
+    "KTUL": {
+      "approaches": {
+        "I8L": { "cifp_id": "I18L" },
+        "I8R": { "cifp_id": "I18R" },
+        "I6R": { "cifp_id": "I36R" },
+        "R8L": { "cifp_id": "R18L" },
+        "R8R": { "cifp_id": "R18R" },
+        "R6L": { "cifp_id": "R36L" },
+        "R6R": { "cifp_id": "R36R" }
+      },
+      "departure_routes": {
+        "18L": {
+          "FRAKS,MAYJI,YARNS,PEJAY": { "cleared_altitude": 4000 },
+          "CNU,SGF,EOS": { "cleared_altitude": 4000 },
+          "OKM": { "cleared_altitude": 4000 },
+          "KRVS": { "cleared_altitude": 3000 }
+        },
+        "18R": {
+          "FRAKS,MAYJI,YARNS,PEJAY": { "cleared_altitude": 4000 },
+          "CNU,SGF,EOS": { "cleared_altitude": 4000 },
+          "OKM": { "cleared_altitude": 4000 },
+          "KRVS": { "cleared_altitude": 3000 }
+        },
+        "36L": {
+          "FRAKS,MAYJI,YARNS,PEJAY": { "cleared_altitude": 4000 },
+          "CNU,SGF,EOS": { "cleared_altitude": 4000 },
+          "OKM": { "cleared_altitude": 4000 },
+          "KRVS": { "cleared_altitude": 3000 }
+        },
+        "36R": {
+          "FRAKS,MAYJI,YARNS,PEJAY": { "cleared_altitude": 4000 },
+          "CNU,SGF,EOS": { "cleared_altitude": 4000 },
+          "OKM": { "cleared_altitude": 4000 },
+          "KRVS": { "cleared_altitude": 3000 }
+        }
+      },
+      "departures": [
+        {
+          "exit": "OKM",
+          "destination": "KDFW",
+          "altitude": 24000,
+          "waypoints": "OKM RBUKL VKTRY2",
+          "airlines": [
+            { "icao": "AAL", "fleet": "short" },
+            { "icao": "ENY", "fleet": "default" },
+            { "icao": "ENY", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "OKM",
+          "destination": "KDAL",
+          "altitude": 24000,
+          "waypoints": "OKM RBUKL VKTRY2",
+          "airlines": [
+            { "icao": "SWA", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "OKM",
+          "destination": "KIAH",
+          "altitude": 35000,
+          "waypoints": "OKM CVE ELLVR",
+          "airlines": [
+            { "icao": "ASH", "fleet": "default" },
+            { "icao": "SKW", "fleet": "default" },
+            { "icao": "UAL", "fleet": "short" }
+          ]
+        },
+        {
+          "exit": "FRAKS",
+          "destination": "KDEN",
+          "altitude": 36000,
+          "waypoints": "FRAKS ICT GCK HALEN NIIXX4",
+          "airlines": [
+            { "icao": "SWA", "fleet": "default" },
+            { "icao": "SKW", "fleet": "default" },
+            { "icao": "UAL", "fleet": "short" }
+          ]
+        },
+        {
+          "exit": "FRAKS",
+          "destination": "KSLC",
+          "altitude": 36000,
+          "waypoints": "FRAKS ICT GCK",
+          "airlines": [
+            { "icao": "SKW", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "FRAKS",
+          "destination": "KSEA",
+          "altitude": 36000,
+          "waypoints": "FRAKS ICT GCK",
+          "airlines": [
+            { "icao": "QXE", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "MAYJI",
+          "destination": "KLAS",
+          "altitude": 38000,
+          "waypoints": "MAYJI PNH GUP HAHAA RKSTR4",
+          "airlines": [
+            { "icao": "SWA", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "MAYJI",
+          "destination": "KLAX",
+          "altitude": 38000,
+          "waypoints": "MAYJI PNH GUP",
+          "airlines": [
+            { "icao": "SKW", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "YARNS",
+          "destination": "KPHX",
+          "altitude": 36000,
+          "waypoints": "YARNS PNH ZUN EAGUL6",
+          "airlines": [
+            { "icao": "SWA", "fleet": "default" },
+            { "icao": "ENY", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "CNU",
+          "destination": "KORD",
+          "altitude": 35000,
+          "waypoints": "CNU WELTS TRTLL6",
+          "airlines": [
+            { "icao": "ENY", "fleet": "default" },
+            { "icao": "RPA", "fleet": "default" },
+            { "icao": "GJS", "fleet": "default" },
+            { "icao": "SKW", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "CNU",
+          "destination": "KMDW",
+          "altitude": 37000,
+          "waypoints": "CNU MAGOO ENDEE8",
+          "airlines": [
+            { "icao": "SWA", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "SGF",
+          "destination": "KLGA",
+          "altitude": 35000,
+          "waypoints": "SGF STL",
+          "airlines": [
+            { "icao": "RPA", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "SGF",
+          "destination": "KTEB",
+          "altitude": 41000,
+          "waypoints": "SGF STL",
+          "airlines": [
+            { "icao": "EJA", "fleet": "default" },
+            { "icao": "PWA", "fleet": "default" },
+            { "icao": "N", "fleet": "fastGA" }
+          ]
+        },
+        {
+          "exit": "EOS",
+          "destination": "KATL",
+          "altitude": 35000,
+          "waypoints": "EOS MEMFS HUTCC GLAVN2",
+          "airlines": [
+            { "icao": "DAL", "fleet": "short" },
+            { "icao": "EDV", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "EOS",
+          "destination": "KMIA",
+          "altitude": 35000,
+          "waypoints": "EOS LIT",
+          "airlines": [
+            { "icao": "ENY", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "EOS",
+          "destination": "KMEM",
+          "altitude": 29000,
+          "waypoints": "EOS LIT HOBRK4",
+          "airlines": [
+            { "icao": "FDX", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "PEJAY",
+          "destination": "KBNA",
+          "altitude": 37000,
+          "waypoints": "PEJAY SGF LOPPY CHSNE3",
+          "airlines": [
+            { "icao": "SWA", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "PEJAY",
+          "destination": "KCLT",
+          "altitude": 35000,
+          "waypoints": "PEJAY SGF ARG BNA FILPZ7",
+          "airlines": [
+            { "icao": "AAL", "fleet": "short" }
+          ]
+        },
+        {
+          "exit": "KRVS",
+          "destination": "KRVS",
+          "altitude": 3000,
+          "waypoints": "KRVS",
+          "airlines": [
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "N", "fleet": "default" }
+          ]
+        }
+      ],
+      "exit_categories": {
+        "FRAKS": "West",
+        "MAYJI": "West",
+        "YARNS": "West",
+        "PEJAY": "East",
+        "CNU": "East",
+        "SGF": "East",
+        "EOS": "East",
+        "OKM": "West",
+        "KRVS": "West"
+      },
+      "tower_list": 1
+    },
+    "KRVS": {
+      "approaches": {
+        "I1L": { "cifp_id": "I1L" },
+        "R1L": { "cifp_id": "R1L" },
+        "R9R": { "cifp_id": "R19R" }
+      },
+      "departure_routes": {
+        "19R": {
+          "OKM,FRAKS,SGF,CNU,EOS,KOWP,KTUL": { "cleared_altitude": 3000 }
+        },
+        "19L": {
+          "OKM,FRAKS,SGF,CNU,EOS,KOWP,KTUL": { "cleared_altitude": 3000 }
+        },
+        "01L": {
+          "OKM,FRAKS,SGF,CNU,EOS,KOWP,KTUL": { "cleared_altitude": 3000 }
+        },
+        "01R": {
+          "OKM,FRAKS,SGF,CNU,EOS,KOWP,KTUL": { "cleared_altitude": 3000 }
+        }
+      },
+      "departures": [
+        {
+          "exit": "OKM",
+          "destination": "KADS",
+          "altitude": 14000,
+          "waypoints": "OKM",
+          "airlines": [
+            { "icao": "EJA", "fleet": "default" },
+            { "icao": "EJA", "fleet": "default" },
+            { "icao": "PWA", "fleet": "default" },
+            { "icao": "CYO", "fleet": "default" },
+            { "icao": "XSR", "fleet": "default" },
+            { "icao": "AMF", "fleet": "default" },
+            { "icao": "N", "fleet": "fastGA" }
+          ]
+        },
+        {
+          "exit": "OKM",
+          "destination": "KSDL",
+          "altitude": 38000,
+          "waypoints": "OKM PNH",
+          "airlines": [
+            { "icao": "EJA", "fleet": "default" },
+            { "icao": "PWA", "fleet": "default" },
+            { "icao": "CYO", "fleet": "default" },
+            { "icao": "N", "fleet": "fastGA" }
+          ]
+        },
+        {
+          "exit": "FRAKS",
+          "destination": "KSWO",
+          "altitude": 6000,
+          "waypoints": "FRAKS",
+          "airlines": [
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "XSR", "fleet": "default" },
+            { "icao": "N", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "FRAKS",
+          "destination": "KICT",
+          "altitude": 8000,
+          "waypoints": "FRAKS",
+          "airlines": [
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "CNS", "fleet": "default" },
+            { "icao": "AMF", "fleet": "default" },
+            { "icao": "N", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "CNU",
+          "destination": "KMKC",
+          "altitude": 15000,
+          "waypoints": "CNU",
+          "airlines": [
+            { "icao": "EJA", "fleet": "default" },
+            { "icao": "XSR", "fleet": "default" },
+            { "icao": "CNS", "fleet": "default" },
+            { "icao": "N", "fleet": "fastGA" }
+          ]
+        },
+        {
+          "exit": "SGF",
+          "destination": "KSGF",
+          "altitude": 7000,
+          "waypoints": "SGF",
+          "airlines": [
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "CNS", "fleet": "default" },
+            { "icao": "N", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "EOS",
+          "destination": "KXNA",
+          "altitude": 7000,
+          "waypoints": "EOS",
+          "airlines": [
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "PWA", "fleet": "default" },
+            { "icao": "N", "fleet": "default" },
+            { "icao": "N", "fleet": "fastGA" }
+          ]
+        },
+        {
+          "exit": "KOWP",
+          "destination": "KOWP",
+          "altitude": 3000,
+          "waypoints": "KOWP",
+          "airlines": [
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "N", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "KTUL",
+          "destination": "KTUL",
+          "altitude": 3000,
+          "waypoints": "KTUL",
+          "airlines": [
+            { "icao": "SCU", "fleet": "default" }
+          ]
+        }
+      ],
+      "tower_list": 2
+    },
+    "KOWP": {
+      "approaches": {
+        "R17": { "cifp_id": "R17" },
+        "R35": { "cifp_id": "R35" }
+      },
+      "departure_routes": {
+        "17": { "OKM,FRAKS,KRVS": { "cleared_altitude": 3000 } },
+        "35": { "OKM,FRAKS,KRVS": { "cleared_altitude": 3000 } }
+      },
+      "departures": [
+        {
+          "exit": "FRAKS",
+          "destination": "KOKC",
+          "altitude": 6000,
+          "waypoints": "FRAKS",
+          "airlines": [
+            { "icao": "N", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "OKM",
+          "destination": "KADS",
+          "altitude": 8000,
+          "waypoints": "OKM",
+          "airlines": [
+            { "icao": "N", "fleet": "default" }
+          ]
+        },
+        {
+          "exit": "KRVS",
+          "destination": "KRVS",
+          "altitude": 3000,
+          "waypoints": "KRVS",
+          "airlines": [
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "SCU", "fleet": "default" },
+            { "icao": "N", "fleet": "default" }
+          ]
+        }
+      ]
+    },
+    "KOKM": {
+      "approaches": {
+        "R18": { "cifp_id": "R18" },
+        "R36": { "cifp_id": "R36" }
+      },
+      "departure_routes": {
+        "18": { "OKM,SGF": { "cleared_altitude": 3000 } },
+        "36": { "OKM,SGF": { "cleared_altitude": 3000 } }
+      },
+      "departures": [
+        {
+          "exit": "OKM",
+          "destination": "KDFW",
+          "altitude": 8000,
+          "waypoints": "OKM",
+          "airlines": [
+            { "icao": "N", "fleet": "default" }
+          ]
+        }
+      ]
+    },
+    "KGCM": {
+      "approaches": {
+        "R18": { "cifp_id": "R18" },
+        "R36": { "cifp_id": "R36" }
+      },
+      "departure_routes": {
+        "18": { "SGF,CNU": { "cleared_altitude": 3000 } },
+        "36": { "SGF,CNU": { "cleared_altitude": 3000 } }
+      },
+      "departures": [
+        {
+          "exit": "CNU",
+          "destination": "KMCI",
+          "altitude": 8000,
+          "waypoints": "CNU",
+          "airlines": [
+            { "icao": "N", "fleet": "default" }
+          ]
+        }
+      ]
+    }
+  },
+  "inbound_flows": {
+    "TUL_NW": {
+      "arrivals": [
+        {
+          "airports": ["KTUL", "KRVS"],
+          "waypoints": "KPNC/ho KBVO/a10000/s250 KTUL",
+          "initial_controller": "K62",
+          "initial_altitude": 12000,
+          "initial_speed": 250,
+          "airlines": {
+            "KTUL": [
+              { "icao": "SWA", "airport": "KDEN" },
+              { "icao": "SKW", "airport": "KDEN" },
+              { "icao": "SKW", "airport": "KSLC" },
+              { "icao": "SKW", "airport": "KLAX" },
+              { "icao": "SWA", "airport": "KLAS" },
+              { "icao": "SWA", "airport": "KPHX" },
+              { "icao": "ENY", "airport": "KPHX" }
+            ],
+            "KRVS": [
+              { "icao": "EJA", "airport": "KBJC" },
+              { "icao": "PWA", "airport": "KAPA" },
+              { "icao": "CYO", "airport": "KSDL" },
+              { "icao": "N", "fleet": "fastGA", "airport": "KAPA" }
+            ]
+          }
+        }
+      ]
+    },
+    "TUL_NE": {
+      "arrivals": [
+        {
+          "airports": ["KTUL", "KRVS"],
+          "waypoints": "KCNU/ho KGCM/a8000/s250 KTUL",
+          "initial_controller": "K72",
+          "initial_altitude": 12000,
+          "initial_speed": 250,
+          "airlines": {
+            "KTUL": [
+              { "icao": "ENY", "airport": "KORD" },
+              { "icao": "RPA", "airport": "KORD" },
+              { "icao": "GJS", "airport": "KORD" },
+              { "icao": "SKW", "airport": "KORD" },
+              { "icao": "SWA", "airport": "KMDW" },
+              { "icao": "RPA", "airport": "KLGA" }
+            ],
+            "KRVS": [
+              { "icao": "EJA", "airport": "KMKC" },
+              { "icao": "XSR", "airport": "KMKC" },
+              { "icao": "PWA", "airport": "KPWK" },
+              { "icao": "N", "fleet": "fastGA", "airport": "KSUS" }
+            ]
+          }
+        }
+      ]
+    },
+    "TUL_SW": {
+      "arrivals": [
+        {
+          "airports": ["KTUL", "KRVS"],
+          "waypoints": "KADH/ho KOKM/a7000/s250 KTUL",
+          "initial_controller": "C38",
+          "initial_altitude": 11000,
+          "initial_speed": 250,
+          "airlines": {
+            "KTUL": [
+              { "icao": "AAL", "fleet": "short", "airport": "KDFW" },
+              { "icao": "ENY", "airport": "KDFW" },
+              { "icao": "SWA", "airport": "KDAL" },
+              { "icao": "UAL", "fleet": "short", "airport": "KIAH" },
+              { "icao": "SKW", "airport": "KIAH" },
+              { "icao": "EJA", "airport": "KIAH" }
+            ],
+            "KRVS": [
+              { "icao": "EJA", "airport": "KDAL" },
+              { "icao": "CYO", "airport": "KADS" },
+              { "icao": "XSR", "airport": "KAFW" },
+              { "icao": "N", "fleet": "fastGA", "airport": "KADS" }
+            ]
+          }
+        }
+      ]
+    },
+    "TUL_SE": {
+      "arrivals": [
+        {
+          "airports": ["KTUL", "KRVS"],
+          "waypoints": "KFSM/ho KMKO/a7000/s250 KTUL",
+          "initial_controller": "C38",
+          "initial_altitude": 11000,
+          "initial_speed": 250,
+          "airlines": {
+            "KTUL": [
+              { "icao": "DAL", "fleet": "short", "airport": "KATL" },
+              { "icao": "EDV", "airport": "KATL" },
+              { "icao": "SWA", "airport": "KBNA" },
+              { "icao": "AAL", "fleet": "short", "airport": "KCLT" },
+              { "icao": "ENY", "airport": "KMIA" },
+              { "icao": "FDX", "airport": "KMEM" }
+            ],
+            "KRVS": [
+              { "icao": "EJA", "airport": "KGVL" },
+              { "icao": "PWA", "airport": "KBNA" },
+              { "icao": "N", "fleet": "fastGA", "airport": "KXNA" }
+            ]
+          }
+        }
+      ]
+    },
+    "GA_NW": {
+      "arrivals": [
+        {
+          "airports": ["KRVS", "KOWP"],
+          "waypoints": "KPNC/ho KBVO/a6000 KRVS",
+          "initial_controller": "K62",
+          "initial_altitude": 6000,
+          "initial_speed": 100,
+          "airlines": {
+            "KRVS": [
+              { "icao": "SCU", "fleet": "default", "airport": "KSWO" },
+              { "icao": "SCU", "fleet": "default", "airport": "KPNC" },
+              { "icao": "N", "fleet": "default", "airport": "KICT" }
+            ],
+            "KOWP": [
+              { "icao": "SCU", "fleet": "default", "airport": "KSWO" },
+              { "icao": "N", "fleet": "default", "airport": "KSWO" }
+            ]
+          }
+        }
+      ]
+    },
+    "GA_NE": {
+      "arrivals": [
+        {
+          "airports": ["KRVS", "KGCM"],
+          "waypoints": "KCNU/ho KGCM KRVS",
+          "initial_controller": "K72",
+          "initial_altitude": 6000,
+          "initial_speed": 100,
+          "airlines": {
+            "KRVS": [
+              { "icao": "SCU", "fleet": "default", "airport": "KJLN" },
+              { "icao": "N", "fleet": "default", "airport": "KSGF" }
+            ],
+            "KGCM": [
+              { "icao": "SCU", "fleet": "default", "airport": "KJLN" },
+              { "icao": "N", "fleet": "default", "airport": "KJLN" }
+            ]
+          }
+        }
+      ]
+    },
+    "GA_SW": {
+      "arrivals": [
+        {
+          "airports": ["KRVS", "KOKM"],
+          "waypoints": "KADH/ho KOKM/a6000 KRVS",
+          "initial_controller": "C38",
+          "initial_altitude": 6000,
+          "initial_speed": 100,
+          "airlines": {
+            "KRVS": [
+              { "icao": "SCU", "fleet": "default", "airport": "KPWA" },
+              { "icao": "N", "fleet": "default", "airport": "KPWA" }
+            ],
+            "KOKM": [
+              { "icao": "SCU", "fleet": "default", "airport": "KOKC" },
+              { "icao": "N", "fleet": "default", "airport": "KOKC" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "scenarios": {
+    "KTUL South": {
+      "configuration": "TUS",
+      "default_maps": [
+        "TUL BASE MAP",
+        "TUL SOUTH FLOW",
+        "TUL SOUTH FINAL BNDY",
+        "TUL FUS3 MVA W Text",
+        "TUL RADAR SATELLITE BNDY",
+        "TUL RVS GPS19R"
+      ],
+      "arrival_runways": [
+        { "airport": "KTUL", "runway": "18L" },
+        { "airport": "KTUL", "runway": "18R" },
+        { "airport": "KRVS", "runway": "19R" },
+        { "airport": "KOWP", "runway": "17" },
+        { "airport": "KOKM", "runway": "18" },
+        { "airport": "KGCM", "runway": "18" }
+      ],
+      "departure_runways": [
+        { "airport": "KTUL", "runway": "18R", "rate": 8, "category": "West" },
+        { "airport": "KTUL", "runway": "18L", "rate": 8, "category": "East" },
+        { "airport": "KRVS", "runway": "19R", "rate": 7 },
+        { "airport": "KOWP", "runway": "17", "rate": 2 },
+        { "airport": "KOKM", "runway": "18", "rate": 1 },
+        { "airport": "KGCM", "runway": "18", "rate": 2 }
+      ],
+      "inbound_rates": {
+        "TUL_NW": { "KTUL": 5, "KRVS": 2 },
+        "TUL_NE": { "KTUL": 5, "KRVS": 1 },
+        "TUL_SW": { "KTUL": 6, "KRVS": 2 },
+        "TUL_SE": { "KTUL": 5, "KRVS": 1 },
+        "GA_NW": { "KRVS": 2, "KOWP": 1 },
+        "GA_NE": { "KRVS": 1, "KGCM": 1 },
+        "GA_SW": { "KRVS": 1, "KOKM": 1 }
+      },
+      "wind": {
+        "direction": "150-210"
+      }
+    },
+    "KTUL North": {
+      "configuration": "TUN",
+      "default_maps": [
+        "TUL BASE MAP",
+        "TUL NORTH FLOW",
+        "TUL NORTH FINAL BNDY",
+        "TUL FUS3 MVA W Text",
+        "TUL RADAR SATELLITE BNDY",
+        "TUL RVS GPS01L"
+      ],
+      "arrival_runways": [
+        { "airport": "KTUL", "runway": "36L" },
+        { "airport": "KTUL", "runway": "36R" },
+        { "airport": "KRVS", "runway": "01L" },
+        { "airport": "KOWP", "runway": "35" },
+        { "airport": "KOKM", "runway": "36" },
+        { "airport": "KGCM", "runway": "36" }
+      ],
+      "departure_runways": [
+        { "airport": "KTUL", "runway": "36L", "rate": 8, "category": "West" },
+        { "airport": "KTUL", "runway": "36R", "rate": 8, "category": "East" },
+        { "airport": "KRVS", "runway": "01L", "rate": 7 },
+        { "airport": "KOWP", "runway": "35", "rate": 2 },
+        { "airport": "KOKM", "runway": "36", "rate": 1 },
+        { "airport": "KGCM", "runway": "36", "rate": 2 }
+      ],
+      "inbound_rates": {
+        "TUL_NW": { "KTUL": 5, "KRVS": 2 },
+        "TUL_NE": { "KTUL": 5, "KRVS": 1 },
+        "TUL_SW": { "KTUL": 6, "KRVS": 2 },
+        "TUL_SE": { "KTUL": 5, "KRVS": 1 },
+        "GA_NW": { "KRVS": 2, "KOWP": 1 },
+        "GA_NE": { "KRVS": 1, "KGCM": 1 },
+        "GA_SW": { "KRVS": 1, "KOKM": 1 }
+      },
+      "wind": {
+        "direction": "330-30"
+      }
+    }
+  }
+}
