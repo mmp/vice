@@ -595,17 +595,19 @@ func (c *ControlClient) DeconsolidateTCP(tcp sim.TCP, callback func(error)) {
 }
 
 func (c *ControlClient) PushFlightStrip(acid sim.ACID, toTCP sim.TCP) {
-	c.addCall(makeRPCCall(c.client.Go(server.PushFlightStripRPC, &server.PushFlightStripArgs{
+	var update server.SimStateUpdate
+	c.addCall(makeStateUpdateRPCCall(c.client.Go(server.PushFlightStripRPC, &server.PushFlightStripArgs{
 		ControllerToken: c.controllerToken,
 		ACID:            acid,
 		ToTCP:           toTCP,
-	}, nil, nil), nil))
+	}, &update, nil), &update, nil))
 }
 
-func (c *ControlClient) AnnotateFlightStrip(acid sim.ACID, annotations [9]string) {
-	c.addCall(makeRPCCall(c.client.Go(server.AnnotateFlightStripRPC, &server.AnnotateFlightStripArgs{
+func (c *ControlClient) AnnotateFlightStrip(acid sim.ACID, annotations [9]string, callback func(error)) {
+	var update server.SimStateUpdate
+	c.addCall(makeStateUpdateRPCCall(c.client.Go(server.AnnotateFlightStripRPC, &server.AnnotateFlightStripArgs{
 		ControllerToken: c.controllerToken,
 		ACID:            acid,
 		Annotations:     annotations,
-	}, nil, nil), nil))
+	}, &update, nil), &update, callback))
 }

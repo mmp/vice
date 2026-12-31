@@ -46,21 +46,6 @@ func (ep *Scope) runAircraftCommands(ctx *scope.Context, callsign av.ADSBCallsig
 
 // Mainly used for ERAM assigned/ interm alts. May be used for actually changing routes.
 func (ep *Scope) modifyFlightPlan(ctx *scope.Context, trk *sim.Track, spec sim.FlightPlanSpecifier, override sim.CommandOverride) {
-	if trk.FlightPlan != nil && (override == sim.WithCommandOverride || ctx.UserCanModifyFlightPlan(trk.FlightPlan)) {
-		if spec.Scratchpad.IsSet {
-			trk.FlightPlan.Scratchpad = spec.Scratchpad.Value
-			if spec.Scratchpad.Value == "" {
-				trk.FlightPlan.PriorScratchpad = ""
-			}
-		}
-		if spec.SecondaryScratchpad.IsSet {
-			trk.FlightPlan.SecondaryScratchpad = spec.SecondaryScratchpad.Value
-			if spec.SecondaryScratchpad.Value == "" {
-				trk.FlightPlan.PriorSecondaryScratchpad = ""
-			}
-		}
-	}
-
 	ctx.Client.ModifyFlightPlan(trk.FlightPlan.ACID, spec, override,
 		func(err error) {
 			if err != nil {

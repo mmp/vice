@@ -131,7 +131,8 @@ import (
 // 120: OnFrequencyAircraft.Approach, the approach's full name, replaced by ApproachId; Groundspeed replaced by IAS; added the pilot's requests and sightings; STTLogArgs.Facility and ScenarioName
 // 121: static sim state is built from the resources: not sent to clients, not saved
 // 122: added Override to flight plan and handoff RPC argument structs
-const ViceSerializeVersion = 122
+// 123: flight strip RPCs return a state update
+const ViceSerializeVersion = 123
 
 const ViceServerAddress = "vice.pharr.org"
 const ViceServerPort = 8000 - 90 + ViceRPCVersion

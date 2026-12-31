@@ -42,6 +42,11 @@ type FlightStripWindow struct {
 	editingAnnotations   [9]string
 	editingNeedsFocus    bool
 	tabConsumedThisFrame bool
+
+	// Annotations sent to the server that it has yet to reply to. An RPC
+	// carries all nine cells of a strip, so an edit that began from the
+	// flight plan's annotations before the reply would undo the last one.
+	sentAnnotations map[sim.ACID][9]string
 }
 
 func NewFlightStripWindow() *FlightStripWindow {
@@ -63,6 +68,7 @@ func (fsp *FlightStripWindow) ResetSim(client *client.ControlClient, pl platform
 	fsp.ACIDDisplayOrder = nil
 	fsp.editingACID = ""
 	fsp.draggingACID = ""
+	fsp.sentAnnotations = make(map[sim.ACID][9]string)
 }
 
 // reconcileOrder syncs localOrder with the server's strip ACID list:
@@ -90,14 +96,28 @@ func (fsp *FlightStripWindow) reconcileOrder(stripACIDs []sim.ACID) {
 	}
 }
 
-// commitAnnotations sends the current annotation edits to the server and
-// also writes them to the local flight plan for immediate display, avoiding
-// a flicker while waiting for the server's next state update.
-func (fsp *FlightStripWindow) commitAnnotations(c *client.ControlClient) {
-	if sfp := c.State.GetFlightPlanForACID(fsp.editingACID); sfp != nil {
-		sfp.StripAnnotations = fsp.editingAnnotations
+// commitAnnotations sends the current annotation edits to the server.
+func (fsp *FlightStripWindow) commitAnnotations(c *client.ControlClient, lg *log.Logger) {
+	acid, annotations := fsp.editingACID, fsp.editingAnnotations
+	fsp.sentAnnotations[acid] = annotations
+	c.AnnotateFlightStrip(acid, annotations, func(err error) {
+		if err != nil {
+			lg.Warnf("%s: unable to annotate flight strip: %v", acid, err)
+		}
+		// Leave the annotations of a later commit until its own reply.
+		if fsp.sentAnnotations[acid] == annotations {
+			delete(fsp.sentAnnotations, acid)
+		}
+	})
+}
+
+// annotations returns the strip's annotations, including any that the server
+// has yet to reply to.
+func (fsp *FlightStripWindow) annotations(sfp *sim.FlightPlan) [9]string {
+	if a, ok := fsp.sentAnnotations[sfp.ACID]; ok {
+		return a
 	}
-	c.AnnotateFlightStrip(fsp.editingACID, fsp.editingAnnotations)
+	return sfp.StripAnnotations
 }
 
 var _ scope.UIDrawer = (*FlightStripWindow)(nil)
@@ -184,7 +204,7 @@ func (fsp *FlightStripWindow) DrawWindow(show *bool, c *client.ControlClient,
 
 	// Commit annotations if the window lost focus while editing.
 	if fsp.editingACID != "" && !imgui.IsWindowFocused() {
-		fsp.commitAnnotations(c)
+		fsp.commitAnnotations(c, lg)
 		fsp.editingACID = ""
 	}
 
@@ -225,7 +245,7 @@ func (fsp *FlightStripWindow) DrawWindow(show *bool, c *client.ControlClient,
 		}
 
 		imgui.PushIDInt(int32(i))
-		tableMin, tableMax := fsp.drawStripImgui(acid, sfp, c, fw)
+		tableMin, tableMax := fsp.drawStripImgui(acid, sfp, c, fw, lg)
 		imgui.PopID()
 
 		if tableMin.X != tableMax.X { // table was rendered
@@ -281,7 +301,7 @@ func (fsp *FlightStripWindow) DrawWindow(show *bool, c *client.ControlClient,
 // and 3 rows. It returns the table's screen-space bounding rect for
 // drag-reorder hit testing (zero if the table was not rendered).
 func (fsp *FlightStripWindow) drawStripImgui(acid sim.ACID, sfp *sim.FlightPlan,
-	c *client.ControlClient, fw float32) (tableMin, tableMax imgui.Vec2) {
+	c *client.ControlClient, fw float32, lg *log.Logger) (tableMin, tableMax imgui.Vec2) {
 
 	tableFlags := imgui.TableFlagsBorders | imgui.TableFlagsSizingFixedFit |
 		imgui.TableFlagsRowBg | imgui.TableFlagsNoHostExtendX
@@ -356,7 +376,7 @@ func (fsp *FlightStripWindow) drawStripImgui(acid sim.ACID, sfp *sim.FlightPlan,
 	}
 
 	// Draw 3 rows.
-	annots := util.Select(fsp.editingACID == acid, fsp.editingAnnotations, sfp.StripAnnotations)
+	annots := util.Select(fsp.editingACID == acid, fsp.editingAnnotations, fsp.annotations(sfp))
 	for row := range 3 {
 		imgui.TableNextRow()
 
@@ -395,7 +415,7 @@ func (fsp *FlightStripWindow) drawStripImgui(acid sim.ACID, sfp *sim.FlightPlan,
 
 				if imgui.InputTextWithHint("##ann", "", &fsp.editingAnnotations[ai], flags, charLimit) {
 					// Enter pressed: commit annotations.
-					fsp.commitAnnotations(c)
+					fsp.commitAnnotations(c, lg)
 					fsp.editingACID = ""
 				} else if tabPressed {
 					// Tab cycles to the next annotation cell without committing.
@@ -410,7 +430,7 @@ func (fsp *FlightStripWindow) drawStripImgui(acid sim.ACID, sfp *sim.FlightPlan,
 					fsp.editingNeedsFocus = true
 				} else if imgui.IsItemDeactivatedAfterEdit() {
 					// Lost focus for another reason: commit annotations.
-					fsp.commitAnnotations(c)
+					fsp.commitAnnotations(c, lg)
 					fsp.editingACID = ""
 				}
 
@@ -426,13 +446,11 @@ func (fsp *FlightStripWindow) drawStripImgui(acid sim.ACID, sfp *sim.FlightPlan,
 				if imgui.SelectableBool(label) && fsp.draggingACID == "" {
 					// Commit any previous editing session for a different strip.
 					if fsp.editingACID != "" && fsp.editingACID != acid {
-						fsp.commitAnnotations(c)
+						fsp.commitAnnotations(c, lg)
 					}
 					fsp.editingACID = acid
 					fsp.editingAnnotation = ai
-					if editFP := c.State.GetFlightPlanForACID(acid); editFP != nil {
-						fsp.editingAnnotations = editFP.StripAnnotations
-					}
+					fsp.editingAnnotations = fsp.annotations(sfp)
 					fsp.editingNeedsFocus = true
 				}
 				// Allow drag initiation from annotation cells too.

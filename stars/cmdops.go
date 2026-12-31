@@ -201,7 +201,6 @@ func registerOpsCommands() {
 	}
 	doRelease := func(sp *Scope, ctx *scope.Context, dep *sim.ReleaseDeparture) error {
 		if !dep.Released {
-			dep.Released = true // hack for instant update pending the next server update
 			ctx.Client.ReleaseDeparture(dep.ADSBCallsign,
 				func(err error) { sp.displayError(err, ctx, "") })
 		} else if ts := sp.TrackState[dep.ADSBCallsign]; ts != nil {

@@ -862,14 +862,12 @@ type PushFlightStripArgs struct {
 
 const PushFlightStripRPC = "Sim.PushFlightStrip"
 
-func (sd *dispatcher) PushFlightStrip(args *PushFlightStripArgs, _ *struct{}) (retErr error) {
+func (sd *dispatcher) PushFlightStrip(args *PushFlightStripArgs, update *SimStateUpdate) (retErr error) {
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
-	c := sd.sm.LookupController(args.ControllerToken)
-	if c == nil {
-		return ErrNoSimForControllerToken
-	}
-	return c.session.apply(func() error { return c.sim.PushFlightStrip(c.tcw, args.ACID, args.ToTCP) })
+	return sd.runSimCommand(args.ControllerToken, update, func(c *controllerContext) error {
+		return c.sim.PushFlightStrip(c.tcw, args.ACID, args.ToTCP)
+	})
 }
 
 type AnnotateFlightStripArgs struct {
@@ -880,16 +878,12 @@ type AnnotateFlightStripArgs struct {
 
 const AnnotateFlightStripRPC = "Sim.AnnotateFlightStrip"
 
-func (sd *dispatcher) AnnotateFlightStrip(args *AnnotateFlightStripArgs, _ *struct{}) (retErr error) {
+func (sd *dispatcher) AnnotateFlightStrip(args *AnnotateFlightStripArgs, update *SimStateUpdate) (retErr error) {
 	defer sd.sm.lg.CatchAndReportCrashWithError(&retErr)
 
-	c := sd.sm.LookupController(args.ControllerToken)
-	if c == nil {
-		return ErrNoSimForControllerToken
-	}
-	var err error
-	c.session.withSim(func() { err = c.sim.AnnotateFlightStrip(c.tcw, args.ACID, args.Annotations) })
-	return err
+	return sd.runSimCommand(args.ControllerToken, update, func(c *controllerContext) error {
+		return c.sim.AnnotateFlightStrip(c.tcw, args.ACID, args.Annotations)
+	})
 }
 
 const RecordFlightsRPC = "Sim.RecordFlights"
