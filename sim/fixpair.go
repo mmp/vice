@@ -524,7 +524,7 @@ type FixPairQuery struct {
 	ACType           string
 	AssignedLevel    int     // operational level in hundreds of feet (ARTS coordination)
 	FixPairLevel     int     // filed/assigned level in hundreds of feet (fix-pair reassignment)
-	InitAlt          float32 // cruise/spawn altitude for trajectory profile (feet)
+	CruiseAlt        float32 // filed cruise altitude for trajectory profile (feet)
 	FieldElev        float32 // airport elevation for trajectory profile (feet)
 	ActiveRunways    []string
 	DepartureRunway  string
@@ -550,7 +550,7 @@ func ResolveFixPair(fa *FacilityAdaptation, ec *enroute.Coordination, activePlan
 			DestAirport:   string(q.DestAirport),
 			AssignedLevel: q.AssignedLevel,
 		}
-		traj := enroute.MakeTrajectory(q.Waypoints, q.FlightType, q.ACType, q.InitAlt, q.FieldElev)
+		traj := enroute.MakeTrajectory(q.Waypoints, q.FlightType, q.ACType, q.CruiseAlt, q.FieldElev)
 		if len(ec.Restrictions) > 0 {
 			traj.ApplyRestrictions(ec.Restrictions, q.Route, q.DestAirport, attrs)
 		}

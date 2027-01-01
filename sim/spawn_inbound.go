@@ -567,8 +567,10 @@ func arrivalStartsVirtual(arr *av.Arrival, positions map[TCP]*av.Controller,
 		for _, acType := range acTypes {
 			for _, lvl := range levels {
 				fpLvl := lvl.AssignedLevel
+				cruiseAlt := lvl.InitAlt
 				if len(arr.CruiseAltitudes) > 0 && arr.CruiseAltitudes[0] > 0 {
 					fpLvl = arr.CruiseAltitudes[0] / 100
+					cruiseAlt = float32(arr.CruiseAltitudes[0])
 				}
 				_, tcp, ok := ResolveFixPair(fa, ec, activePlan, FixPairQuery{
 					FlightType:    av.FlightTypeArrival,
@@ -580,7 +582,7 @@ func arrivalStartsVirtual(arr *av.Arrival, positions map[TCP]*av.Controller,
 					ACType:        acType,
 					AssignedLevel: lvl.AssignedLevel,
 					FixPairLevel:  fpLvl,
-					InitAlt:       lvl.InitAlt,
+					CruiseAlt:     cruiseAlt,
 					FieldElev:     fieldElev,
 					ActiveRunways: activeRunways,
 				})

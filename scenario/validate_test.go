@@ -578,4 +578,217 @@ func TestValidateSTARSFixPairCoverage(t *testing.T) {
 	if e.HaveErrors() {
 		t.Errorf("expected prop-only arrival to pass against prop-only rule, got:\n%s", e.String())
 	}
+
+	// Nil fpCfg must ignore inactive airports/overflights in a shared flow.
+	sg, s = makeSG(nil, nil)
+	explicitWP := av.Waypoint{Fix: "FIXA", Location: math.Point2LL{-73.8, 40.6}}
+	explicitWP.MergeActions(av.WaypointActions{HandoffController: "1A"})
+	explicitWps := av.WaypointArray{explicitWP}
+	sg.InboundFlows["ARR_FLOW"] = &av.InboundFlow{
+		Arrivals: []av.Arrival{
+			{
+				InitialController: "C10",
+				Airports:          []av.ICAOAirportCode{"KJFK"},
+				Waypoints:         util.OneOf[av.WaypointArray, map[av.ICAOAirportCode]av.WaypointArray]{A: &explicitWps},
+			},
+			{
+				InitialController: "C10",
+				Airports:          []av.ICAOAirportCode{"KLGA"},
+				Waypoints:         util.OneOf[av.WaypointArray, map[av.ICAOAirportCode]av.WaypointArray]{A: &arrWps},
+			},
+		},
+		Overflights: []av.Overflight{{
+			InitialController: "C10",
+			Waypoints:         arrWps,
+		}},
+	}
+	s.DepartureRunways = nil
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if e.HaveErrors() {
+		t.Errorf("expected inactive /ho routes to be ignored when fpCfg is nil, got:\n%s", e.String())
+	}
+
+	// Overflight dest_airport from airlines is passed to coordination.
+	destCoord := &enroute.Coordination{
+		Coord: &enroute.ArtsCoordEntry{
+			RouteBased: []enroute.RouteRule{{
+				Type: "waypoints",
+				ID:   "FIXA",
+				Fixes: []enroute.CoordFix{
+					{Fix: "DST", DestAirport: []string{"KTEB"}},
+				},
+			}},
+		},
+	}
+	destFP := &sim.FixPairConfiguration{
+		Assignments: sim.FixPairAssignments{
+			Arrival: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"DST", "*"}, TCP: map[string]sim.TCP{"PLN": "1A"}},
+			},
+		},
+	}
+	sg, s = makeSG(destFP, destCoord)
+	sg.InboundFlows["ARR_FLOW"] = &av.InboundFlow{
+		Overflights: []av.Overflight{{
+			InitialController: "C10",
+			TypeOfFlight:      av.FlightTypeArrival,
+			Waypoints:         arrWps,
+			Airlines:          []av.OverflightAirline{{ArrivalAirport: "KTEB"}},
+		}},
+	}
+	s.InboundFlowDefaultRates = map[string]map[string]float32{"ARR_FLOW": {"overflights": 10}}
+	s.DepartureRunways = nil
+	s.ArrivalRunways = nil
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if e.HaveErrors() {
+		t.Errorf("expected overflight with dest_airport KTEB to match coordination rule, got:\n%s", e.String())
+	}
+
+	// Departure with multiple configured altitudes checks every altitude.
+	altCoord := &enroute.Coordination{
+		Coord: &enroute.ArtsCoordEntry{
+			RouteBased: []enroute.RouteRule{{
+				Type: "waypoints",
+				ID:   "MERIT",
+				Fixes: []enroute.CoordFix{
+					{Fix: "LOW", Altitude: [2]int{0, 220}},
+					{Fix: "HIG", Altitude: [2]int{230, 600}},
+				},
+			}},
+		},
+	}
+	lowOnlyFP := &sim.FixPairConfiguration{
+		Assignments: sim.FixPairAssignments{
+			Departure: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"JFK", "LOW"}, TCP: map[string]sim.TCP{"PLN": "1D"}},
+			},
+		},
+	}
+	sg, s = makeSG(lowOnlyFP, altCoord)
+	s.InboundFlowDefaultRates = nil
+	s.ArrivalRunways = nil
+	sg.Airports["KJFK"].DepartureRoutes["13R"] = map[av.ExitID]av.ExitRoutes{
+		"MERIT": {{Waypoints: av.WaypointArray{{Fix: "MERIT", Location: math.Point2LL{-73.5, 41.0}}}}},
+	}
+	sg.Airports["KJFK"].Departures = []av.Departure{{
+		Exit:        "MERIT",
+		Destination: "KBOS",
+		Altitudes:   []int{18000, 30000},
+	}}
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if !strings.Contains(e.String(), "fix pair [JFK, HIG]") {
+		t.Errorf("expected missing FL300 departure altitude coverage error, got:\n%s", e.String())
+	}
+
+	// Departure route selection order: a jet-only first route shields an
+	// unrestricted fallback route from being validated for jets.
+	sg, s = makeSG(propOnlyFP, &enroute.Coordination{
+		Coord: &enroute.ArtsCoordEntry{
+			RouteBased: []enroute.RouteRule{{
+				Type: "waypoints",
+				ID:   "BETTE",
+				Fixes: []enroute.CoordFix{
+					{Fix: "PRO", Engine: []string{"prop"}},
+				},
+			}},
+		},
+	})
+	sg.FacilityConfig.FacilityAdaptation.FixPairConfiguration = &sim.FixPairConfiguration{
+		Assignments: sim.FixPairAssignments{
+			Departure: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"JFK", "MER"}, TCP: map[string]sim.TCP{"PLN": "1D"}},
+				{FixPair: [2]string{"JFK", "PRO"}, TCP: map[string]sim.TCP{"PLN": "1D"}},
+			},
+		},
+	}
+	s.InboundFlowDefaultRates = nil
+	s.ArrivalRunways = nil
+	sg.Airports["KJFK"].DepartureRoutes["13R"] = map[av.ExitID]av.ExitRoutes{
+		"MERIT": {
+			{
+				Aircraft:  av.AircraftClassHeavyJet | av.AircraftClassNonheavyJet | av.AircraftClassTurboprop,
+				Waypoints: av.WaypointArray{{Fix: "MERIT", Location: math.Point2LL{-73.5, 41.0}}},
+			},
+			{
+				// Unrestricted fallback: only props reach this route via ForAircraft.
+				Waypoints: av.WaypointArray{{Fix: "BETTE", Location: math.Point2LL{-73.2, 40.5}}},
+			},
+		},
+	}
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if e.HaveErrors() {
+		t.Errorf("expected ForAircraft route order to skip jets on fallback route, got:\n%s", e.String())
+	}
+
+	// Local arrival airport with approaches (even without an active arrival
+	// runway) skips coordination and uses destination airport as ExitFix.
+	sg, s = makeSG(&sim.FixPairConfiguration{
+		Assignments: sim.FixPairAssignments{
+			Departure: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"JFK", "LGA"}, TCP: map[string]sim.TCP{"PLN": "1D"}},
+			},
+		},
+	}, &enroute.Coordination{
+		Coord: &enroute.ArtsCoordEntry{
+			RouteBased: []enroute.RouteRule{{
+				Type:  "waypoints",
+				ID:    "MERIT",
+				Fixes: []enroute.CoordFix{{Fix: "BAD"}},
+			}},
+		},
+	})
+	sg.Airports["KLGA"] = &av.Airport{
+		Approaches: map[string]*av.Approach{"I22": {}},
+	}
+	sg.Airports["KJFK"].DepartureRoutes["13R"] = map[av.ExitID]av.ExitRoutes{
+		"MERIT": {{Waypoints: av.WaypointArray{{Fix: "MERIT", Location: math.Point2LL{-73.5, 41.0}}}}},
+	}
+	sg.Airports["KJFK"].Departures = []av.Departure{{
+		Exit:        "MERIT",
+		Destination: "KLGA",
+	}}
+	s.InboundFlowDefaultRates = nil
+	s.ArrivalRunways = nil
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if e.HaveErrors() {
+		t.Errorf("expected local arrival airport with approaches to match [JFK, LGA], got:\n%s", e.String())
+	}
+
+	// Arrival filed CruiseAltitudes overrides spawn altitude and checks all
+	// configured cruise altitudes.
+	cruiseFP := &sim.FixPairConfiguration{
+		Reassignments: []sim.FixPairReassignment{
+			{
+				FpFixPair:      [2]string{"*", "JFK"},
+				DerivedFixPair: [2]string{"CRZ", "JFK"},
+				AltBands:       sim.LevelBand{HasRange: true, Range: [2]int{280, 350}},
+			},
+		},
+		Assignments: sim.FixPairAssignments{
+			Arrival: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"CRZ", "JFK"}, TCP: map[string]sim.TCP{"PLN": "1A"}},
+			},
+		},
+	}
+	sg, s = makeSG(cruiseFP, nil)
+	sg.InboundFlows["ARR_FLOW"].Arrivals[0].InitialAltitudes = util.SingleOrArray[int]{10000}
+	sg.InboundFlows["ARR_FLOW"].Arrivals[0].CruiseAltitudes = util.SingleOrArray[int]{30000}
+	s.DepartureRunways = nil
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if e.HaveErrors() {
+		t.Errorf("expected arrival with CruiseAltitudes 30000 to match FL280-350 rule, got:\n%s", e.String())
+	}
+
+	sg.InboundFlows["ARR_FLOW"].Arrivals[0].CruiseAltitudes = util.SingleOrArray[int]{30000, 18000}
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if !strings.Contains(e.String(), `inbound flow "ARR_FLOW"`) {
+		t.Errorf("expected second CruiseAltitude 18000 to fail FL280-350-only rule, got:\n%s", e.String())
+	}
 }

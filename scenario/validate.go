@@ -337,8 +337,37 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 	}
 
 	if fpCfg == nil {
-		for name := range util.SortedMap(s.InboundFlowDefaultRates) {
-			if flow, ok := sg.InboundFlows[name]; ok && flow.HasHumanHandoff() {
+		for name, rates := range util.SortedMap(s.InboundFlowDefaultRates) {
+			flow, ok := sg.InboundFlows[name]
+			if !ok {
+				continue
+			}
+			needsFixPair := false
+			for i := range flow.Arrivals {
+				ar := &flow.Arrivals[i]
+				for _, icao := range ar.Airports {
+					if _, ok := rates[string(icao)]; !ok {
+						continue
+					}
+					if ar.InitialController == "" || ar.Route(icao).HasHumanHandoff() {
+						needsFixPair = true
+					}
+					for _, rwWps := range ar.RunwayWaypoints[icao] {
+						if rwWps.HasHumanHandoff() {
+							needsFixPair = true
+						}
+					}
+				}
+			}
+			if _, ok := rates["overflights"]; ok {
+				for i := range flow.Overflights {
+					of := &flow.Overflights[i]
+					if of.InitialController == "" || of.Waypoints.HasHumanHandoff() {
+						needsFixPair = true
+					}
+				}
+			}
+			if needsFixPair {
 				e.ErrorString(`inbound flow %q needs a controller assignment but facility has no "fix_pair_configuration"`, name)
 			}
 		}
@@ -463,47 +492,60 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 					airlineAC = append(airlineAC, al.Aircraft(db.Lookups{})...)
 				}
 				levels := sim.InboundAssignedLevels(baseWps, ar.AssignedAltitudes, ar.InitialAltitudes)
+				var cruiseAlts []int
+				for _, ca := range ar.CruiseAltitudes {
+					if ca > 0 && !slices.Contains(cruiseAlts, ca) {
+						cruiseAlts = append(cruiseAlts, ca)
+					}
+				}
+				if len(cruiseAlts) == 0 {
+					cruiseAlts = []int{0}
+				}
 				reported := false
 				for _, acType := range sampleACTypes(ar.Aircraft, airlineAC) {
 					for _, lvl := range levels {
-						fpLvl := lvl.AssignedLevel
-						if len(ar.CruiseAltitudes) > 0 && ar.CruiseAltitudes[0] > 0 {
-							fpLvl = ar.CruiseAltitudes[0] / 100
-						}
-						pair, tcp, matched := sim.ResolveFixPair(fa, sg.ERAMCoordination, plan, sim.FixPairQuery{
-							FlightType:    av.FlightTypeArrival,
-							Waypoints:     wps,
-							Route:         routeStr,
-							ExitFix:       db.AirportDisplayId(icao),
-							DestAirport:   icao,
-							IsRNAV:        ar.IsRNAV,
-							ACType:        acType,
-							AssignedLevel: lvl.AssignedLevel,
-							FixPairLevel:  fpLvl,
-							InitAlt:       lvl.InitAlt,
-							FieldElev:     fieldElev,
-							ActiveRunways: activeRunways,
-						})
-						if !matched {
-							if !reported {
-								e.ErrorString(`inbound flow %q (%s arrival): fix pair [%s, %s] has no assignment in "fix_pair_configuration" for plan %q`,
-									name, icao, pair.Entry, pair.Exit, plan)
-								reported = true
+						for _, ca := range cruiseAlts {
+							fpLvl := lvl.AssignedLevel
+							cruiseAlt := lvl.InitAlt
+							if ca > 0 {
+								fpLvl = ca / 100
+								cruiseAlt = float32(ca)
 							}
-							continue
-						}
-						if _, exists := controlPositions[tcp]; !exists {
-							if !reported {
-								e.ErrorString(`inbound flow %q (%s arrival): fix pair [%s, %s] assigns to %q which is not in "control_positions"`,
-									name, icao, pair.Entry, pair.Exit, tcp)
-								reported = true
+							pair, tcp, matched := sim.ResolveFixPair(fa, sg.ERAMCoordination, plan, sim.FixPairQuery{
+								FlightType:    av.FlightTypeArrival,
+								Waypoints:     wps,
+								Route:         routeStr,
+								ExitFix:       db.AirportDisplayId(icao),
+								DestAirport:   icao,
+								IsRNAV:        ar.IsRNAV,
+								ACType:        acType,
+								AssignedLevel: lvl.AssignedLevel,
+								FixPairLevel:  fpLvl,
+								CruiseAlt:     cruiseAlt,
+								FieldElev:     fieldElev,
+								ActiveRunways: activeRunways,
+							})
+							if !matched {
+								if !reported {
+									e.ErrorString(`inbound flow %q (%s arrival): fix pair [%s, %s] has no assignment in "fix_pair_configuration" for plan %q`,
+										name, icao, pair.Entry, pair.Exit, plan)
+									reported = true
+								}
+								continue
 							}
-							continue
-						}
-						if isHuman(tcp) {
-							humanArrivalAirports[icao] = true
-						} else {
-							addVirtualController(tcp)
+							if _, exists := controlPositions[tcp]; !exists {
+								if !reported {
+									e.ErrorString(`inbound flow %q (%s arrival): fix pair [%s, %s] assigns to %q which is not in "control_positions"`,
+										name, icao, pair.Entry, pair.Exit, tcp)
+									reported = true
+								}
+								continue
+							}
+							if isHuman(tcp) {
+								humanArrivalAirports[icao] = true
+							} else {
+								addVirtualController(tcp)
+							}
 						}
 					}
 				}
@@ -517,44 +559,63 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 					continue
 				}
 				routeStr := util.Select(of.FlightStripDisplayRoute != "", of.FlightStripDisplayRoute, of.Waypoints.RouteString())
-				var airlineAC []av.FleetAircraft
+				byDest := make(map[av.ICAOAirportCode][]av.FleetAircraft)
 				for _, al := range of.Airlines {
-					airlineAC = append(airlineAC, al.Aircraft(db.Lookups{})...)
+					byDest[al.ArrivalAirport] = append(byDest[al.ArrivalAirport], al.Aircraft(db.Lookups{})...)
+				}
+				if len(byDest) == 0 {
+					byDest[""] = nil
 				}
 				levels := sim.InboundAssignedLevels(of.Waypoints, of.AssignedAltitudes, of.InitialAltitudes)
+				var cruiseAlts []int
+				for _, ca := range of.CruiseAltitudes {
+					if ca > 0 && !slices.Contains(cruiseAlts, ca) {
+						cruiseAlts = append(cruiseAlts, ca)
+					}
+				}
+				if len(cruiseAlts) == 0 {
+					cruiseAlts = []int{0}
+				}
 				reported := false
-				for _, acType := range sampleACTypes(0, airlineAC) {
-					for _, lvl := range levels {
-						fpLvl := lvl.AssignedLevel
-						if len(of.CruiseAltitudes) > 0 && of.CruiseAltitudes[0] > 0 {
-							fpLvl = of.CruiseAltitudes[0] / 100
-						}
-						pair, tcp, matched := sim.ResolveFixPair(fa, sg.ERAMCoordination, plan, sim.FixPairQuery{
-							FlightType:    of.TypeOfFlight,
-							Waypoints:     of.Waypoints,
-							Route:         routeStr,
-							IsRNAV:        of.IsRNAV,
-							ACType:        acType,
-							AssignedLevel: lvl.AssignedLevel,
-							FixPairLevel:  fpLvl,
-							InitAlt:       lvl.InitAlt,
-							FieldElev:     lvl.InitAlt,
-							ActiveRunways: activeRunways,
-						})
-						if !matched {
-							if !reported {
-								e.ErrorString(`inbound flow %q (overflight %d): fix pair [%s, %s] has no assignment in "fix_pair_configuration" for plan %q`,
-									name, i, pair.Entry, pair.Exit, plan)
-								reported = true
+				for _, dest := range util.SortedMapKeys(byDest) {
+					for _, acType := range sampleACTypes(0, byDest[dest]) {
+						for _, lvl := range levels {
+							for _, ca := range cruiseAlts {
+								fpLvl := lvl.AssignedLevel
+								cruiseAlt := lvl.InitAlt
+								if ca > 0 {
+									fpLvl = ca / 100
+									cruiseAlt = float32(ca)
+								}
+								pair, tcp, matched := sim.ResolveFixPair(fa, sg.ERAMCoordination, plan, sim.FixPairQuery{
+									FlightType:    of.TypeOfFlight,
+									Waypoints:     of.Waypoints,
+									Route:         routeStr,
+									DestAirport:   dest,
+									IsRNAV:        of.IsRNAV,
+									ACType:        acType,
+									AssignedLevel: lvl.AssignedLevel,
+									FixPairLevel:  fpLvl,
+									CruiseAlt:     cruiseAlt,
+									FieldElev:     cruiseAlt,
+									ActiveRunways: activeRunways,
+								})
+								if !matched {
+									if !reported {
+										e.ErrorString(`inbound flow %q (overflight %d): fix pair [%s, %s] has no assignment in "fix_pair_configuration" for plan %q`,
+											name, i, pair.Entry, pair.Exit, plan)
+										reported = true
+									}
+								} else if _, exists := controlPositions[tcp]; !exists {
+									if !reported {
+										e.ErrorString(`inbound flow %q (overflight %d): fix pair [%s, %s] assigns to %q which is not in "control_positions"`,
+											name, i, pair.Entry, pair.Exit, tcp)
+										reported = true
+									}
+								} else {
+									addVirtualController(tcp)
+								}
 							}
-						} else if _, exists := controlPositions[tcp]; !exists {
-							if !reported {
-								e.ErrorString(`inbound flow %q (overflight %d): fix pair [%s, %s] assigns to %q which is not in "control_positions"`,
-									name, i, pair.Entry, pair.Exit, tcp)
-								reported = true
-							}
-						} else {
-							addVirtualController(tcp)
 						}
 					}
 				}
@@ -566,6 +627,13 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 	arrivalAirports := make(map[av.ICAOAirportCode]bool)
 	for _, ar := range s.ArrivalRunways {
 		arrivalAirports[ar.Airport] = true
+	}
+	isLocalArrivalAirport := func(icao av.ICAOAirportCode) bool {
+		if arrivalAirports[icao] {
+			return true
+		}
+		ap, ok := sg.Airports[icao]
+		return ok && len(ap.Approaches) > 0
 	}
 	sharedTRACON := func(a, b av.ICAOAirportCode) bool {
 		apA, ok1 := db.DB.Airports[a]
@@ -587,7 +655,8 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 			if dr.Category != "" && ap.ExitCategory(exitID) != dr.Category {
 				continue
 			}
-			for _, route := range ap.DepartureRoutes[dr.Runway][exitID] {
+			exitRoutes := ap.DepartureRoutes[dr.Runway][exitID]
+			for _, route := range exitRoutes {
 				if (apVirtual || isVirtual(route.DepartureController)) && !route.Waypoints.HasHumanHandoff() {
 					continue
 				}
@@ -604,12 +673,8 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 						continue
 					}
 					var localDest av.ICAOAirportCode
-					if arrivalAirports[dep.Destination] && sharedTRACON(dr.Airport, dep.Destination) {
+					if isLocalArrivalAirport(dep.Destination) && sharedTRACON(dr.Airport, dep.Destination) {
 						localDest = dep.Destination
-					}
-					firstAlt := 0
-					if len(dep.Altitudes) > 0 {
-						firstAlt = dep.Altitudes[0]
 					}
 					var airlineClasses av.AircraftClass
 					for _, al := range dep.Airlines {
@@ -617,7 +682,7 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 							airlineClasses |= av.AircraftClassOf(db.Lookups{}, ac.ICAO)
 						}
 					}
-					key := fmt.Sprintf("%s|%s|%s|%d|%d", localDest, dep.Destination, dep.WaypointsString, firstAlt, airlineClasses)
+					key := fmt.Sprintf("%s|%s|%s|%v|%d", localDest, dep.Destination, dep.WaypointsString, dep.Altitudes, airlineClasses)
 					if !seenCase[key] {
 						seenCase[key] = true
 						cases = append(cases, depCase{dep: dep, localDest: localDest})
@@ -633,12 +698,13 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 					routeStr := ""
 					var dest av.ICAOAirportCode
 					var airlineAC []av.FleetAircraft
-					lvl := 250
+					defaultLvl := 250
 					if route.AssignedAltitude > 0 {
-						lvl = route.AssignedAltitude / 100
+						defaultLvl = route.AssignedAltitude / 100
 					} else if route.ClearedAltitude > 0 {
-						lvl = route.ClearedAltitude / 100
+						defaultLvl = route.ClearedAltitude / 100
 					}
+					var depLvls []int
 					if dc.dep != nil {
 						wps = av.SpliceRoutes(route.Waypoints, dc.dep.Waypoints)
 						wps = util.FilterSliceInPlace(wps, func(wp av.Waypoint) bool { return !wp.Location.IsZero() })
@@ -647,14 +713,19 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 						if destAp, ok := db.DB.Airports[dest]; ok {
 							wps = append(wps, av.Waypoint{Fix: string(dest), Location: destAp.Location})
 						}
-						if len(dc.dep.Altitudes) > 0 && dc.dep.Altitudes[0] > 0 {
-							lvl = dc.dep.Altitudes[0] / 100
+						for _, alt := range dc.dep.Altitudes {
+							if lvl := alt / 100; lvl > 0 && !slices.Contains(depLvls, lvl) {
+								depLvls = append(depLvls, lvl)
+							}
 						}
 						for _, al := range dc.dep.Airlines {
 							airlineAC = append(airlineAC, al.Aircraft(db.Lookups{})...)
 						}
 					} else {
 						wps = util.FilterSlice(route.Waypoints, func(wp av.Waypoint) bool { return !wp.Location.IsZero() })
+					}
+					if len(depLvls) == 0 {
+						depLvls = []int{defaultLvl}
 					}
 					if route.SID != "" {
 						if routeStr != "" {
@@ -669,37 +740,42 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 					}
 
 					for _, acType := range sampleACTypes(route.Aircraft, airlineAC) {
-						pair, tcp, matched := sim.ResolveFixPair(fa, sg.ERAMCoordination, plan, sim.FixPairQuery{
-							FlightType:       av.FlightTypeDeparture,
-							Waypoints:        wps,
-							Route:            routeStr,
-							EntryFix:         db.AirportDisplayId(dr.Airport),
-							ExitFix:          exitFix,
-							DestAirport:      dest,
-							IsRNAV:           route.IsRNAV,
-							ACType:           acType,
-							AssignedLevel:    lvl,
-							FixPairLevel:     lvl,
-							InitAlt:          float32(lvl * 100),
-							FieldElev:        depElev,
-							ActiveRunways:    activeRunways,
-							DepartureRunway:  string(dr.Runway),
-							SkipCoordination: dc.localDest != "",
-						})
-						if !matched {
-							if !reported {
-								e.ErrorString(`departure %s/%s exit %s: fix pair [%s, %s] has no assignment in "fix_pair_configuration" for plan %q`,
-									dr.Airport, dr.Runway, exitID, pair.Entry, pair.Exit, plan)
-								reported = true
+						if acType != "" && exitRoutes.ForAircraft(db.Lookups{}, acType) != route {
+							continue
+						}
+						for _, lvl := range depLvls {
+							pair, tcp, matched := sim.ResolveFixPair(fa, sg.ERAMCoordination, plan, sim.FixPairQuery{
+								FlightType:       av.FlightTypeDeparture,
+								Waypoints:        wps,
+								Route:            routeStr,
+								EntryFix:         db.AirportDisplayId(dr.Airport),
+								ExitFix:          exitFix,
+								DestAirport:      dest,
+								IsRNAV:           route.IsRNAV,
+								ACType:           acType,
+								AssignedLevel:    lvl,
+								FixPairLevel:     lvl,
+								CruiseAlt:        float32(lvl * 100),
+								FieldElev:        depElev,
+								ActiveRunways:    activeRunways,
+								DepartureRunway:  string(dr.Runway),
+								SkipCoordination: dc.localDest != "",
+							})
+							if !matched {
+								if !reported {
+									e.ErrorString(`departure %s/%s exit %s: fix pair [%s, %s] has no assignment in "fix_pair_configuration" for plan %q`,
+										dr.Airport, dr.Runway, exitID, pair.Entry, pair.Exit, plan)
+									reported = true
+								}
+							} else if _, exists := controlPositions[tcp]; !exists {
+								if !reported {
+									e.ErrorString(`departure %s/%s exit %s: fix pair [%s, %s] assigns to %q which is not in "control_positions"`,
+										dr.Airport, dr.Runway, exitID, pair.Entry, pair.Exit, tcp)
+									reported = true
+								}
+							} else {
+								addVirtualController(tcp)
 							}
-						} else if _, exists := controlPositions[tcp]; !exists {
-							if !reported {
-								e.ErrorString(`departure %s/%s exit %s: fix pair [%s, %s] assigns to %q which is not in "control_positions"`,
-									dr.Airport, dr.Runway, exitID, pair.Entry, pair.Exit, tcp)
-								reported = true
-							}
-						} else {
-							addVirtualController(tcp)
 						}
 					}
 				}
