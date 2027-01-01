@@ -1803,7 +1803,9 @@
                                   use the <code>[AIRPORT, *]</code> departure row in
                                   <a href="#fe-config-stars">"fix_pair_configuration"</a> (falling back to the
                                   controller tracking the arrival), and ERAM facilities use
-                                  "departure_assignments".</td>
+                                  "departure_assignments". When a STARS airport splits departures across
+                                  multiple TCPs in the active plan without a wildcard <code>[AIRPORT, *]</code>
+                                  row, you must specify a go-around assignment.</td>
                               </tr>
                               <tr>
                                 <td>"inbound_assignments"</td>

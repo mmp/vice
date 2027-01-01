@@ -317,6 +317,423 @@ func checkAssignedArrivalsHandOff(sg *Group, s *Scenario, e *util.ErrorLogger) {
 	}
 }
 
+// validateSTARSFixPairCoverage checks that every active inbound flow with a
+// generic /ho, every active non-virtual departure, and every arrival runway
+// with split departure ownership resolves to a valid TCP for the scenario's
+// active configuration plan. When a flow restricts its aircraft classes, each
+// admitted class is checked so mismatched class-specific rules are caught.
+func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
+	fa := &sg.FacilityConfig.FacilityAdaptation
+	fpCfg := fa.FixPairConfiguration
+	plan := s.ConfigurationString
+	controlPositions := sg.FacilityConfig.ControlPositions
+	isHuman := s.ControllerConfiguration.DefaultConsolidation.IsHumanPosition
+	isVirtual := func(pos av.ControlPosition) bool {
+		if pos == "" {
+			return false
+		}
+		_, ok := controlPositions[sim.TCP(pos)]
+		return ok && !isHuman(sim.TCP(pos))
+	}
+
+	if fpCfg == nil {
+		for name := range util.SortedMap(s.InboundFlowDefaultRates) {
+			if flow, ok := sg.InboundFlows[name]; ok && flow.HasHumanHandoff() {
+				e.ErrorString(`inbound flow %q needs a controller assignment but facility has no "fix_pair_configuration"`, name)
+			}
+		}
+		for _, dr := range s.DepartureRunways {
+			ap := sg.Airports[dr.Airport]
+			if ap == nil || isVirtual(ap.DepartureController) {
+				continue
+			}
+			for fix, routes := range ap.DepartureRoutes[dr.Runway] {
+				if dr.Category != "" && ap.ExitCategory(fix) != dr.Category {
+					continue
+				}
+				for _, route := range routes {
+					if !isVirtual(route.DepartureController) {
+						e.ErrorString(`departure %s/%s needs a controller assignment but facility has no "fix_pair_configuration"`,
+							dr.Airport, dr.Runway)
+						return
+					}
+				}
+			}
+		}
+		return
+	}
+
+	// Pick one representative aircraft type per AircraftClass from the perf DB
+	// for flows without explicit scenario airlines.
+	classSamples := make(map[av.AircraftClass]string)
+	for _, icao := range util.SortedMapKeys(db.DB.AircraftPerformance) {
+		cls := av.AircraftClassOf(db.Lookups{}, icao)
+		if cls != 0 && classSamples[cls] == "" {
+			classSamples[cls] = icao
+		}
+	}
+	sampleACTypes := func(admitted av.AircraftClass, airlineAC []av.FleetAircraft) []string {
+		var types []string
+		seenClass := make(map[av.AircraftClass]bool)
+		for _, ac := range airlineAC {
+			if !admitted.Matches(db.Lookups{}, ac.ICAO) {
+				continue
+			}
+			cls := av.AircraftClassOf(db.Lookups{}, ac.ICAO)
+			if !seenClass[cls] {
+				seenClass[cls] = true
+				types = append(types, ac.ICAO)
+			}
+		}
+		if len(types) > 0 {
+			return types
+		}
+		for _, cls := range []av.AircraftClass{
+			av.AircraftClassNonheavyJet,
+			av.AircraftClassHeavyJet,
+			av.AircraftClassTurboprop,
+			av.AircraftClassProp,
+		} {
+			if admitted == 0 || admitted&cls != 0 {
+				if icao := classSamples[cls]; icao != "" {
+					types = append(types, icao)
+				}
+			}
+		}
+		if len(types) == 0 {
+			return []string{""}
+		}
+		return types
+	}
+
+	activeRunways := sim.ActiveRunwayIDs(s.DepartureRunways, s.ArrivalRunways)
+	humanArrivalAirports := make(map[av.ICAOAirportCode]bool)
+
+	// 1. Validate active inbound flows (arrivals and overflights).
+	for name, rates := range util.SortedMap(s.InboundFlowDefaultRates) {
+		flow, ok := sg.InboundFlows[name]
+		if !ok {
+			continue
+		}
+		for i := range flow.Arrivals {
+			ar := &flow.Arrivals[i]
+			routeStr := sim.ArrivalRouteString(ar)
+			for _, icao := range ar.Airports {
+				if _, ok := rates[string(icao)]; !ok {
+					continue
+				}
+				baseWps := ar.Route(icao)
+				hasGenericHO := baseWps.HasHumanHandoff()
+				hasNamedHumanHO := slices.ContainsFunc(baseWps.HandoffControllers(), func(p av.ControlPosition) bool {
+					return isHuman(sim.TCP(p))
+				})
+				for _, rwWps := range ar.RunwayWaypoints[icao] {
+					if rwWps.HasHumanHandoff() {
+						hasGenericHO = true
+					}
+					if slices.ContainsFunc(rwWps.HandoffControllers(), func(p av.ControlPosition) bool {
+						return isHuman(sim.TCP(p))
+					}) {
+						hasNamedHumanHO = true
+					}
+				}
+				if isHuman(sim.TCP(ar.InitialController)) || hasNamedHumanHO {
+					humanArrivalAirports[icao] = true
+				}
+				if !hasGenericHO {
+					continue
+				}
+
+				wps := append(baseWps.Clone(), av.Waypoint{})
+				var fieldElev float32
+				if ap, ok := db.DB.Airports[icao]; ok {
+					wps[len(wps)-1] = av.Waypoint{Fix: string(icao), Location: ap.Location}
+					fieldElev = float32(ap.Elevation)
+				} else {
+					wps = wps[:len(wps)-1]
+				}
+				var airlineAC []av.FleetAircraft
+				for _, al := range ar.Airlines[icao] {
+					airlineAC = append(airlineAC, al.Aircraft(db.Lookups{})...)
+				}
+				levels := sim.InboundAssignedLevels(baseWps, ar.AssignedAltitudes, ar.InitialAltitudes)
+				reported := false
+				for _, acType := range sampleACTypes(ar.Aircraft, airlineAC) {
+					for _, lvl := range levels {
+						fpLvl := lvl.AssignedLevel
+						if len(ar.CruiseAltitudes) > 0 && ar.CruiseAltitudes[0] > 0 {
+							fpLvl = ar.CruiseAltitudes[0] / 100
+						}
+						pair, tcp, matched := sim.ResolveFixPair(fa, sg.ERAMCoordination, plan, sim.FixPairQuery{
+							FlightType:    av.FlightTypeArrival,
+							Waypoints:     wps,
+							Route:         routeStr,
+							ExitFix:       db.AirportDisplayId(icao),
+							DestAirport:   icao,
+							IsRNAV:        ar.IsRNAV,
+							ACType:        acType,
+							AssignedLevel: lvl.AssignedLevel,
+							FixPairLevel:  fpLvl,
+							InitAlt:       lvl.InitAlt,
+							FieldElev:     fieldElev,
+							ActiveRunways: activeRunways,
+						})
+						if !matched {
+							if !reported {
+								e.ErrorString(`inbound flow %q (%s arrival): fix pair [%s, %s] has no assignment in "fix_pair_configuration" for plan %q`,
+									name, icao, pair.Entry, pair.Exit, plan)
+								reported = true
+							}
+							continue
+						}
+						if _, exists := controlPositions[tcp]; !exists {
+							if !reported {
+								e.ErrorString(`inbound flow %q (%s arrival): fix pair [%s, %s] assigns to %q which is not in "control_positions"`,
+									name, icao, pair.Entry, pair.Exit, tcp)
+								reported = true
+							}
+							continue
+						}
+						if isHuman(tcp) {
+							humanArrivalAirports[icao] = true
+						}
+					}
+				}
+			}
+		}
+
+		if _, ok := rates["overflights"]; ok {
+			for i := range flow.Overflights {
+				of := &flow.Overflights[i]
+				if !of.Waypoints.HasHumanHandoff() {
+					continue
+				}
+				routeStr := util.Select(of.FlightStripDisplayRoute != "", of.FlightStripDisplayRoute, of.Waypoints.RouteString())
+				var airlineAC []av.FleetAircraft
+				for _, al := range of.Airlines {
+					airlineAC = append(airlineAC, al.Aircraft(db.Lookups{})...)
+				}
+				levels := sim.InboundAssignedLevels(of.Waypoints, of.AssignedAltitudes, of.InitialAltitudes)
+				reported := false
+				for _, acType := range sampleACTypes(0, airlineAC) {
+					for _, lvl := range levels {
+						fpLvl := lvl.AssignedLevel
+						if len(of.CruiseAltitudes) > 0 && of.CruiseAltitudes[0] > 0 {
+							fpLvl = of.CruiseAltitudes[0] / 100
+						}
+						pair, tcp, matched := sim.ResolveFixPair(fa, sg.ERAMCoordination, plan, sim.FixPairQuery{
+							FlightType:    of.TypeOfFlight,
+							Waypoints:     of.Waypoints,
+							Route:         routeStr,
+							IsRNAV:        of.IsRNAV,
+							ACType:        acType,
+							AssignedLevel: lvl.AssignedLevel,
+							FixPairLevel:  fpLvl,
+							InitAlt:       lvl.InitAlt,
+							FieldElev:     lvl.InitAlt,
+							ActiveRunways: activeRunways,
+						})
+						if !matched {
+							if !reported {
+								e.ErrorString(`inbound flow %q (overflight %d): fix pair [%s, %s] has no assignment in "fix_pair_configuration" for plan %q`,
+									name, i, pair.Entry, pair.Exit, plan)
+								reported = true
+							}
+						} else if _, exists := controlPositions[tcp]; !exists {
+							if !reported {
+								e.ErrorString(`inbound flow %q (overflight %d): fix pair [%s, %s] assigns to %q which is not in "control_positions"`,
+									name, i, pair.Entry, pair.Exit, tcp)
+								reported = true
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// 2. Validate active non-virtual departures.
+	arrivalAirports := make(map[av.ICAOAirportCode]bool)
+	for _, ar := range s.ArrivalRunways {
+		arrivalAirports[ar.Airport] = true
+	}
+	sharedTRACON := func(a, b av.ICAOAirportCode) bool {
+		apA, ok1 := db.DB.Airports[a]
+		apB, ok2 := db.DB.Airports[b]
+		return ok1 && ok2 && apA.TRACON != "" && apA.TRACON == apB.TRACON
+	}
+
+	for _, dr := range s.DepartureRunways {
+		ap := sg.Airports[dr.Airport]
+		if ap == nil || isVirtual(ap.DepartureController) {
+			continue
+		}
+		var depElev float32
+		if depAp, ok := db.DB.Airports[dr.Airport]; ok {
+			depElev = float32(depAp.Elevation)
+		}
+		for _, exitID := range util.SortedMapKeys(ap.DepartureRoutes[dr.Runway]) {
+			if dr.Category != "" && ap.ExitCategory(exitID) != dr.Category {
+				continue
+			}
+			for _, route := range ap.DepartureRoutes[dr.Runway][exitID] {
+				if isVirtual(route.DepartureController) {
+					continue
+				}
+
+				type depCase struct {
+					dep       *av.Departure
+					localDest av.ICAOAirportCode
+				}
+				var cases []depCase
+				seenCase := make(map[string]bool)
+				for i := range ap.Departures {
+					dep := &ap.Departures[i]
+					if dep.Exit != exitID {
+						continue
+					}
+					var localDest av.ICAOAirportCode
+					if arrivalAirports[dep.Destination] && sharedTRACON(dr.Airport, dep.Destination) {
+						localDest = dep.Destination
+					}
+					firstAlt := 0
+					if len(dep.Altitudes) > 0 {
+						firstAlt = dep.Altitudes[0]
+					}
+					var airlineClasses av.AircraftClass
+					for _, al := range dep.Airlines {
+						for _, ac := range al.Aircraft(db.Lookups{}) {
+							airlineClasses |= av.AircraftClassOf(db.Lookups{}, ac.ICAO)
+						}
+					}
+					key := fmt.Sprintf("%s|%s|%s|%d|%d", localDest, dep.Destination, dep.WaypointsString, firstAlt, airlineClasses)
+					if !seenCase[key] {
+						seenCase[key] = true
+						cases = append(cases, depCase{dep: dep, localDest: localDest})
+					}
+				}
+				if len(cases) == 0 {
+					cases = []depCase{{}}
+				}
+
+				reported := false
+				for _, dc := range cases {
+					var wps []av.Waypoint
+					routeStr := ""
+					var dest av.ICAOAirportCode
+					var airlineAC []av.FleetAircraft
+					lvl := 250
+					if route.AssignedAltitude > 0 {
+						lvl = route.AssignedAltitude / 100
+					} else if route.ClearedAltitude > 0 {
+						lvl = route.ClearedAltitude / 100
+					}
+					if dc.dep != nil {
+						wps = av.SpliceRoutes(route.Waypoints, dc.dep.Waypoints)
+						wps = util.FilterSliceInPlace(wps, func(wp av.Waypoint) bool { return !wp.Location.IsZero() })
+						routeStr = dc.dep.WaypointsString
+						dest = dc.dep.Destination
+						if destAp, ok := db.DB.Airports[dest]; ok {
+							wps = append(wps, av.Waypoint{Fix: string(dest), Location: destAp.Location})
+						}
+						if len(dc.dep.Altitudes) > 0 && dc.dep.Altitudes[0] > 0 {
+							lvl = dc.dep.Altitudes[0] / 100
+						}
+						for _, al := range dc.dep.Airlines {
+							airlineAC = append(airlineAC, al.Aircraft(db.Lookups{})...)
+						}
+					} else {
+						wps = util.FilterSlice(route.Waypoints, func(wp av.Waypoint) bool { return !wp.Location.IsZero() })
+					}
+					if route.SID != "" {
+						if routeStr != "" {
+							routeStr = route.SID + " " + routeStr
+						} else {
+							routeStr = route.SID
+						}
+					}
+					exitFix := fa.FixPairFixID(exitID.Base())
+					if dc.localDest != "" {
+						exitFix = db.AirportDisplayId(dc.localDest)
+					}
+
+					for _, acType := range sampleACTypes(route.Aircraft, airlineAC) {
+						pair, tcp, matched := sim.ResolveFixPair(fa, sg.ERAMCoordination, plan, sim.FixPairQuery{
+							FlightType:       av.FlightTypeDeparture,
+							Waypoints:        wps,
+							Route:            routeStr,
+							EntryFix:         db.AirportDisplayId(dr.Airport),
+							ExitFix:          exitFix,
+							DestAirport:      dest,
+							IsRNAV:           route.IsRNAV,
+							ACType:           acType,
+							AssignedLevel:    lvl,
+							FixPairLevel:     lvl,
+							InitAlt:          float32(lvl * 100),
+							FieldElev:        depElev,
+							ActiveRunways:    activeRunways,
+							DepartureRunway:  string(dr.Runway),
+							SkipCoordination: dc.localDest != "",
+						})
+						if !matched {
+							if !reported {
+								e.ErrorString(`departure %s/%s exit %s: fix pair [%s, %s] has no assignment in "fix_pair_configuration" for plan %q`,
+									dr.Airport, dr.Runway, exitID, pair.Entry, pair.Exit, plan)
+								reported = true
+							}
+						} else if _, exists := controlPositions[tcp]; !exists {
+							if !reported {
+								e.ErrorString(`departure %s/%s exit %s: fix pair [%s, %s] assigns to %q which is not in "control_positions"`,
+									dr.Airport, dr.Runway, exitID, pair.Entry, pair.Exit, tcp)
+								reported = true
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// 3. Validate go-around controller resolution for arrival runways with
+	// human-worked arrivals: when departures from the airport split across
+	// multiple TCPs in this plan with no [XYZ, *] catch-all, require an
+	// explicit go-around assignment.
+	for _, ar := range s.ArrivalRunways {
+		if !humanArrivalAirports[ar.Airport] {
+			continue
+		}
+		if ar.GoAround != nil && ar.GoAround.HandoffController != "" {
+			continue
+		}
+		ga := s.ControllerConfiguration.GoAroundAssignments
+		if _, ok := ga[string(ar.Airport)+"/"+string(ar.Runway)]; ok {
+			continue
+		}
+		if _, ok := ga[string(ar.Airport)+"/"+string(ar.Runway.Base())]; ok {
+			continue
+		}
+		if _, ok := ga[string(ar.Airport)]; ok {
+			continue
+		}
+		if tcp, ok := fpCfg.GoAroundTCP(ar.Airport, plan); ok {
+			if _, exists := controlPositions[tcp]; exists {
+				continue
+			}
+		}
+		var depTCPs []string
+		for _, tcp := range fpCfg.DepartureTCPsForAirport(ar.Airport, plan) {
+			if _, exists := controlPositions[tcp]; exists {
+				depTCPs = append(depTCPs, string(tcp))
+			}
+		}
+		if len(depTCPs) > 1 {
+			slices.Sort(depTCPs)
+			e.ErrorString(`arrival runway %s/%s: airport %s has multiple departure controllers (%s) in plan %q and no [%s, *] fix pair or "go_around_assignments" entry`,
+				ar.Airport, ar.Runway, ar.Airport, strings.Join(depTCPs, ", "), plan, db.AirportDisplayId(ar.Airport))
+		}
+	}
+}
+
 // checkDepartureAssignments reports a "departure_assignments" entry in a
 // facility config that no departure or go-around in any of the facility's
 // scenario groups can look up. Departures are looked up by their airport and

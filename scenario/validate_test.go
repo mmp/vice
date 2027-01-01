@@ -11,6 +11,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/enroute"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/sim"
 	"github.com/mmp/vice/util"
@@ -407,5 +408,150 @@ func TestCheckExitVariants(t *testing.T) {
 	checkExitVariants(ap, "22R", map[string]bool{"": true}, &e)
 	if e.HaveErrors() {
 		t.Errorf("unexpected errors with every exit launched as one flow: %q", e.String())
+	}
+}
+
+func TestValidateSTARSFixPairCoverage(t *testing.T) {
+	db.InitDB()
+
+	hoWP := av.Waypoint{Fix: "FIXA", Location: math.Point2LL{-73.8, 40.6}}
+	hoWP.MergeActions(av.WaypointActions{HumanHandoff: true})
+	arrWps := av.WaypointArray{hoWP}
+
+	makeSG := func(fpCfg *sim.FixPairConfiguration, coord *enroute.Coordination) (*Group, *Scenario) {
+		sg := &Group{
+			FacilityConfig: sim.FacilityConfig{
+				ControlPositions: map[sim.TCP]*av.Controller{
+					"1A": {Position: "1A"},
+					"1D": {Position: "1D"},
+					"1E": {Position: "1E"},
+				},
+				FacilityAdaptation: sim.FacilityAdaptation{
+					SignificantPoints: map[string]sim.SignificantPoint{
+						"MERIT": {},
+						"BETTE": {},
+					},
+					FixPairConfiguration: fpCfg,
+				},
+			},
+			ERAMCoordination: coord,
+			Airports: map[av.ICAOAirportCode]*av.Airport{
+				"KJFK": {
+					DepartureRoutes: map[av.RunwayID]map[av.ExitID]av.ExitRoutes{
+						"13R": {
+							"MERIT": {{Waypoints: av.WaypointArray{{Fix: "MERIT", Location: math.Point2LL{-73.5, 41.0}}}}},
+							"BETTE": {{Waypoints: av.WaypointArray{{Fix: "BETTE", Location: math.Point2LL{-73.2, 40.5}}}}},
+						},
+					},
+				},
+			},
+			InboundFlows: map[string]*av.InboundFlow{
+				"ARR_FLOW": {
+					Arrivals: []av.Arrival{{
+						InitialController: "C10",
+						Airports:          []av.ICAOAirportCode{"KJFK"},
+						Waypoints:         util.OneOf[av.WaypointArray, map[av.ICAOAirportCode]av.WaypointArray]{A: &arrWps},
+					}},
+				},
+			},
+		}
+		s := &Scenario{
+			ConfigurationString: "PLN",
+			ControllerConfiguration: sim.ControllerConfiguration{
+				DefaultConsolidation: sim.PositionConsolidation{"1A": {"1D", "1E"}},
+			},
+			InboundFlowDefaultRates: map[string]map[string]float32{
+				"ARR_FLOW": {"KJFK": 10},
+			},
+			DepartureRunways: []sim.DepartureRunway{
+				{Airport: "KJFK", Runway: "13R"},
+			},
+			ArrivalRunways: []sim.ArrivalRunway{
+				{Airport: "KJFK", Runway: "13L"},
+			},
+		}
+		return sg, s
+	}
+
+	// Missing arrival row, missing departure row (BETTE), and split departure controllers
+	// (JFK/MER -> 1D, JFK/BET -> 1E) without [JFK, *] or go_around_assignments.
+	sg, s := makeSG(&sim.FixPairConfiguration{
+		Assignments: sim.FixPairAssignments{
+			Departure: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"JFK", "MER"}, TCP: map[string]sim.TCP{"PLN": "1D"}},
+			},
+		},
+	}, nil)
+	var e util.ErrorLogger
+	validateSTARSFixPairCoverage(sg, s, &e)
+	errStr := e.String()
+	if !strings.Contains(errStr, `inbound flow "ARR_FLOW"`) {
+		t.Errorf("expected missing arrival fix-pair error, got:\n%s", errStr)
+	}
+	if !strings.Contains(errStr, `departure KJFK/13R exit BETTE`) {
+		t.Errorf("expected missing departure fix-pair error, got:\n%s", errStr)
+	}
+
+	// Complete arrival and split departure coverage with wildcard entry rows
+	// still flags ambiguous go-around when [JFK, *] and go_around_assignments are absent.
+	sg, s = makeSG(&sim.FixPairConfiguration{
+		Assignments: sim.FixPairAssignments{
+			Arrival: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"*", "JFK"}, TCP: map[string]sim.TCP{"PLN": "1A"}},
+			},
+			Departure: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"*", "MER"}, TCP: map[string]sim.TCP{"PLN": "1D"}},
+				{FixPair: [2]string{"*", "BET"}, TCP: map[string]sim.TCP{"PLN": "1E"}},
+			},
+		},
+	}, nil)
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if !strings.Contains(e.String(), "multiple departure controllers (1D, 1E)") {
+		t.Errorf("expected ambiguous go-around error for split wildcard departures, got:\n%s", e.String())
+	}
+
+	// Adding go_around_assignments resolves the ambiguity.
+	s.ControllerConfiguration.GoAroundAssignments = map[string]sim.TCP{"KJFK": "1D"}
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if e.HaveErrors() {
+		t.Errorf("unexpected errors with go_around_assignments set:\n%s", e.String())
+	}
+
+	// Aircraft-class-restricted arrival: a prop-only coordination rule must fail
+	// for a jet-only arrival and pass for a prop-only arrival.
+	propOnlyCoord := &enroute.Coordination{
+		Coord: &enroute.ArtsCoordEntry{
+			RouteBased: []enroute.RouteRule{{
+				Type:  "waypoints",
+				ID:    "FIXA",
+				Fixes: []enroute.CoordFix{{Fix: "PRO", Engine: []string{"prop"}}},
+			}},
+		},
+	}
+	propOnlyFP := &sim.FixPairConfiguration{
+		Assignments: sim.FixPairAssignments{
+			Arrival: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"PRO", "JFK"}, TCP: map[string]sim.TCP{"PLN": "1A"}},
+			},
+			Departure: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"JFK", "*"}, TCP: map[string]sim.TCP{"PLN": "1D"}},
+			},
+		},
+	}
+	sg, s = makeSG(propOnlyFP, propOnlyCoord)
+	sg.InboundFlows["ARR_FLOW"].Arrivals[0].Aircraft = av.AircraftClassHeavyJet | av.AircraftClassNonheavyJet
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if !strings.Contains(e.String(), `inbound flow "ARR_FLOW"`) {
+		t.Errorf("expected jet-only arrival to fail against prop-only rule, got:\n%s", e.String())
+	}
+
+	sg.InboundFlows["ARR_FLOW"].Arrivals[0].Aircraft = av.AircraftClassProp
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if e.HaveErrors() {
+		t.Errorf("expected prop-only arrival to pass against prop-only rule, got:\n%s", e.String())
 	}
 }

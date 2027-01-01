@@ -824,6 +824,8 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 					s.ConfigurationString)
 			}
 		}
+	} else if _, ok := sg.FacilityConfig.FacilityAdaptation.Configurations[s.ConfigurationString]; ok {
+		validateSTARSFixPairCoverage(sg, s, e)
 	}
 
 	// Do any active airports have CRDA?

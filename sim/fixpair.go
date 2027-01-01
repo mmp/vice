@@ -13,6 +13,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/enroute"
 	"github.com/mmp/vice/util"
 )
 
@@ -390,24 +391,190 @@ func (c *FixPairConfiguration) GoAroundTCP(airport av.ICAOAirportCode, activePla
 	return "", false
 }
 
-// activeRunways returns the scenario's active runways as "AIRPORT/RUNWAY"; an
-// adapted "active_runway" reassignment criterion is matched against these.
-// Scenario runway ids may carry a suffix ("13.EWR"), and several of them can
-// name the same runway, so they are reduced to their base and deduplicated.
-func (s *Sim) activeRunways() []string {
+// DepartureTCPsForAirport returns the distinct TCPs assigned to departures
+// from airport in activePlan across matching departure rows, including
+// wildcard entry rows and entry fixes derived by departure reassignments.
+func (c *FixPairConfiguration) DepartureTCPsForAirport(airport av.ICAOAirportCode, activePlan string) []TCP {
+	if c == nil {
+		return nil
+	}
+	disp := db.AirportDisplayId(airport)
+	entries := []string{disp}
+	for _, r := range c.Reassignments {
+		if matchFlightType(r.TypeOfFlight, av.FlightTypeDeparture) && wildcardMatch(r.FpFixPair[0], disp) {
+			if d := r.DerivedFixPair[0]; d != "" && d != "*" && !slices.Contains(entries, d) {
+				entries = append(entries, d)
+			}
+		}
+	}
+	var tcps []TCP
+	for i := range c.Assignments.Departure {
+		row := &c.Assignments.Departure[i]
+		if !slices.ContainsFunc(entries, func(e string) bool { return wildcardMatch(row.FixPair[0], e) }) {
+			continue
+		}
+		tcp, ok := row.TCP[activePlan]
+		if !ok {
+			tcp, ok = row.TCP["*"]
+		}
+		if ok && !slices.Contains(tcps, tcp) {
+			tcps = append(tcps, tcp)
+		}
+	}
+	return tcps
+}
+
+// ActiveRunwayIDs returns the scenario's active runways as deduplicated
+// "AIRPORT/RUNWAY" strings (base runway IDs) for matching adapted
+// "active_runway" reassignment criteria.
+func ActiveRunwayIDs(depRunways []DepartureRunway, arrRunways []ArrivalRunway) []string {
 	var rwys []string
 	add := func(airport av.ICAOAirportCode, rwy av.RunwayID) {
 		if id := string(airport) + "/" + string(rwy.Base()); !slices.Contains(rwys, id) {
 			rwys = append(rwys, id)
 		}
 	}
-	for _, r := range s.State.DepartureRunways {
+	for _, r := range depRunways {
 		add(r.Airport, r.Runway)
 	}
-	for _, r := range s.State.ArrivalRunways {
+	for _, r := range arrRunways {
 		add(r.Airport, r.Runway)
 	}
 	return rwys
+}
+
+// activeRunways returns the scenario's active runways as "AIRPORT/RUNWAY".
+func (s *Sim) activeRunways() []string {
+	return ActiveRunwayIDs(s.State.DepartureRunways, s.State.ArrivalRunways)
+}
+
+// ArrivalRouteString returns the route string an arrival files in scenario mode.
+func ArrivalRouteString(arr *av.Arrival) string {
+	switch {
+	case arr.FlightStripDisplayRoute != "":
+		return arr.FlightStripDisplayRoute
+	case arr.STAR != "":
+		return "/. " + arr.STAR
+	default:
+		return ""
+	}
+}
+
+// InboundLevel pairs a spawn altitude (feet) with the operational assigned
+// level (hundreds of feet) used by ARTS coordination.
+type InboundLevel struct {
+	InitAlt       float32
+	AssignedLevel int
+}
+
+// InboundAssignedLevels returns the distinct (initAlt, assignedLevel) pairs an
+// arrival or overflight can spawn with, mirroring assignedLevelForCoord.
+func InboundAssignedLevels(wps av.WaypointArray, assignedAlts util.SingleOrArray[float32], initialAlts util.SingleOrArray[int]) []InboundLevel {
+	var out []InboundLevel
+	add := func(initAlt float32, assigned int) {
+		lvl := InboundLevel{InitAlt: initAlt, AssignedLevel: assigned}
+		if !slices.Contains(out, lvl) {
+			out = append(out, lvl)
+		}
+	}
+	if len(initialAlts) == 0 {
+		var initAlt float32 = 11000
+		if len(assignedAlts) > 0 && assignedAlts[0] > 0 {
+			add(initAlt, int(assignedAlts[0])/100)
+		} else if alt, ok := findLowestWaypointAltitude(wps, initAlt); ok {
+			add(initAlt, alt/100)
+		} else {
+			add(initAlt, int(initAlt)/100)
+		}
+		return out
+	}
+	for i, alt := range initialAlts {
+		initAlt := float32(alt)
+		if len(assignedAlts) > 0 {
+			var assigned float32
+			if len(assignedAlts) == 1 {
+				assigned = assignedAlts[0]
+			} else if i < len(assignedAlts) {
+				assigned = assignedAlts[i]
+			}
+			if assigned > 0 {
+				add(initAlt, int(assigned)/100)
+				continue
+			}
+		}
+		if low, ok := findLowestWaypointAltitude(wps, initAlt); ok {
+			add(initAlt, low/100)
+			continue
+		}
+		add(initAlt, int(initAlt)/100)
+	}
+	return out
+}
+
+// FixPairQuery holds the route and flight attributes for checking whether a
+// flow resolves to a fix-pair assignment in the active plan.
+type FixPairQuery struct {
+	FlightType       av.TypeOfFlight
+	Waypoints        []av.Waypoint
+	Route            string
+	EntryFix         string
+	ExitFix          string
+	DestAirport      av.ICAOAirportCode
+	IsRNAV           bool
+	ACType           string
+	AssignedLevel    int     // operational level in hundreds of feet (ARTS coordination)
+	FixPairLevel     int     // filed/assigned level in hundreds of feet (fix-pair reassignment)
+	InitAlt          float32 // cruise/spawn altitude for trajectory profile (feet)
+	FieldElev        float32 // airport elevation for trajectory profile (feet)
+	ActiveRunways    []string
+	DepartureRunway  string
+	SkipCoordination bool // true for intra-TRACON local departures
+}
+
+// ResolveFixPair runs the pseudo-ERAM coordination and STARS fix-pair
+// assignment pipeline for q and returns the derived pair, owning TCP, and
+// whether a row matched for activePlan.
+func ResolveFixPair(fa *FacilityAdaptation, ec *enroute.Coordination, activePlan string, q FixPairQuery) (FixPair, TCP, bool) {
+	if fa == nil || fa.FixPairConfiguration == nil {
+		return FixPair{}, "", false
+	}
+	entryFix, exitFix := q.EntryFix, q.ExitFix
+	rnav := fa.Datablocks.DisplayRNAVSymbol && q.IsRNAV
+	nav := util.Select(rnav, "rnav", "conventional")
+
+	if !q.SkipCoordination && ec != nil && ec.Coord != nil {
+		attrs := enroute.Attrs{
+			Engine:        engineClass(q.ACType),
+			Nav:           nav,
+			ACType:        q.ACType,
+			DestAirport:   string(q.DestAirport),
+			AssignedLevel: q.AssignedLevel,
+		}
+		traj := enroute.MakeTrajectory(q.Waypoints, q.FlightType, q.ACType, q.InitAlt, q.FieldElev)
+		if len(ec.Restrictions) > 0 {
+			traj.ApplyRestrictions(ec.Restrictions, q.Route, q.DestAirport, attrs)
+		}
+		if res := enroute.DeriveCoordinationFix(ec.Coord, traj, attrs, q.FlightType, q.Route); res.OK {
+			fix := fa.FixPairFixID(res.Fix)
+			if q.FlightType == av.FlightTypeDeparture {
+				exitFix = fix
+			} else {
+				entryFix = fix
+			}
+		}
+	}
+
+	pair := fa.FixPairConfiguration.Reassign(FixPairInput{
+		Entry:           entryFix,
+		Exit:            exitFix,
+		FlightType:      q.FlightType,
+		Level:           q.FixPairLevel,
+		ACType:          q.ACType,
+		ActiveRunways:   q.ActiveRunways,
+		DepartureRunway: q.DepartureRunway,
+	}, fa.TCPAssignmentClasses)
+	tcp, ok := fa.FixPairConfiguration.AssignTCP(pair, q.FlightType, activePlan)
+	return pair, tcp, ok
 }
 
 // applyFixPairAssignment runs the STARS fix-pair reassignment + assignment
