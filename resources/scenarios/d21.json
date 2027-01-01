@@ -1207,7 +1207,7 @@
     "BONZZ2_FINALS": {
       "arrivals": [
         {
-          "waypoints": "KLYNK/a12000-15000 TMBIT/a10000-11000/s250/ho",
+          "waypoints": "KLYNK/a12000-15000 TMBIT/a10000-11000/s250/ho1A",
           "runway_waypoints": {
             "KDTW": {
               "21L": "TMBIT/a10000-11000/s250 FFORK/a9000+ TBRRD/a8000/s210/h36",
@@ -1284,7 +1284,7 @@
       "arrivals": [
         {
           "spawn": "CLDON",
-          "waypoint_actions": { "CLDON": "ho" },
+          "waypoint_actions": { "CLDON": "ho1A" },
           "star": "CRAKN2",
           "initial_controller": "1F",
           "initial_altitude": 10000,
@@ -1314,7 +1314,7 @@
     "CRAKN2_FINALW": {
       "arrivals": [
         {
-          "waypoints": "CRAKN/a12000+ CLDON/a9000-10000 N041.58.46.185,W083.03.55.739/a6000/ho/h12",
+          "waypoints": "CRAKN/a12000+ CLDON/a9000-10000 N041.58.46.185,W083.03.55.739/a6000/ho1A/h12",
           "star": "CRAKN2",
           "initial_controller": "1F",
           "initial_altitude": 12000,
@@ -1383,9 +1383,8 @@
       "arrivals": [
         {
           "spawn": "HHUNT",
-          "waypoint_actions": { "CUUGR": "ho" },
+          "waypoint_actions": { "CUUGR": "ho1A" },
           "star": "CUUGR2",
-          "initial_controller": "1F",
           "initial_altitude": 12000,
           "initial_speed": 260,
           "scratchpad": "I3R",
@@ -1443,9 +1442,8 @@
       "arrivals": [
         {
           "spawn": "WNGNT",
-          "waypoint_actions": { "GMOTR": "ho" },
+          "waypoint_actions": { "GMOTR": "ho1A" },
           "star": "FERRL2",
-          "initial_controller": "1F",
           "initial_altitude": 11000,
           "initial_speed": 260,
           "scratchpad": "I1L",
@@ -1471,9 +1469,8 @@
     "FERRL2_FINALW": {
       "arrivals": [
         {
-          "waypoints": "WNGNT/a11000-14000/s280 FERRL/a8000-10000 GMOTR/a7000/ho/h210",
+          "waypoints": "WNGNT/a11000-14000/s280 FERRL/a8000-10000 GMOTR/a7000/ho1A/h210",
           "star": "FERRL2",
-          "initial_controller": "1F",
           "initial_altitude": 11000,
           "initial_speed": 260,
           "scratchpad": "I7R",
@@ -1623,7 +1620,7 @@
       "arrivals": [
         {
           "spawn": "HYPED",
-          "waypoint_actions": { "MERFI": "ho" },
+          "waypoint_actions": { "MERFI": "ho1A" },
           "star_feeds": ["GRAYT2", "RKCTY2"],
           "star": "GRAYT2",
           "initial_controller": "1F",
@@ -1665,8 +1662,8 @@
           "waypoints": "HYPED/a12000-15000/s250 MERFI/a12000/s210",
           "runway_waypoints": {
             "KDTW": {
-              "27L": "MERFI/a12000 TMTOM/a8000/s190/ho TUUBR/a8000/h96",
-              "27R": "MERFI/a12000 TMTOM/a8000/s190/ho TUUBR/a8000/h96"
+              "27L": "MERFI/a12000 TMTOM/a8000/s190/ho1A TUUBR/a8000/h96",
+              "27R": "MERFI/a12000 TMTOM/a8000/s190/ho1A TUUBR/a8000/h96"
             }
           },
           "star": "GRAYT2",
@@ -1750,7 +1747,7 @@
       "arrivals": [
         {
           "spawn": "PRWLR",
-          "waypoint_actions": { "HEMIE": "ho" },
+          "waypoint_actions": { "HEMIE": "ho1A" },
           "star": "HANBL3",
           "initial_controller": "1F",
           "initial_altitude": 12000,
@@ -1787,8 +1784,8 @@
           "waypoints": "PRWLR/a12000-15000 HEMIE/a10000-11000/s250",
           "runway_waypoints": {
             "KDTW": {
-              "27L": "HEMIE/a10000-11000/s250 WUDSN/a8000/s210/ho BRDDY/a8000/h96",
-              "27R": "HEMIE/a10000-11000/s250 WUDSN/a8000/s210/ho BRDDY/a8000/h96"
+              "27L": "HEMIE/a10000-11000/s250 WUDSN/a8000/s210/ho1A BRDDY/a8000/h96",
+              "27R": "HEMIE/a10000-11000/s250 WUDSN/a8000/s210/ho1A BRDDY/a8000/h96"
             }
           },
           "star": "HANBL3",
@@ -1940,7 +1937,7 @@
       "arrivals": [
         {
           "spawn": "BEERR",
-          "waypoint_actions": { "HTROD": "ho" },
+          "waypoint_actions": { "HTROD": "ho1A" },
           "star": "HTROD2",
           "initial_controller": "1F",
           "initial_altitude": 12000,
@@ -2018,7 +2015,7 @@
       "arrivals": [
         {
           "spawn": "STLEY",
-          "waypoint_actions": { "ZUBBY": "ho" },
+          "waypoint_actions": { "ZUBBY": "ho1A" },
           "star": "KKISS2",
           "initial_controller": "1F",
           "initial_altitude": 10000,
@@ -2057,7 +2054,7 @@
     "KKISS2_FINALW": {
       "arrivals": [
         {
-          "waypoints": "STLEY/a10000-11000/s250 ZUBBY TMTOM/a8000/s210/ho N042.17.12.728,W083.13.50.895 N042.17.18.729,W083.10.08.285/h96",
+          "waypoints": "STLEY/a10000-11000/s250 ZUBBY TMTOM/a8000/s210/ho1A N042.17.12.728,W083.13.50.895 N042.17.18.729,W083.10.08.285/h96",
           "star": "KKISS2",
           "initial_controller": "1F",
           "initial_altitude": 10000,
@@ -2136,7 +2133,7 @@
       "arrivals": [
         {
           "spawn": "KLYNK",
-          "waypoint_actions": { "KLYNK": "ho" },
+          "waypoint_actions": { "KLYNK": "ho1A" },
           "star": "KLYNK3",
           "initial_controller": "1F",
           "initial_altitude": 9000,
@@ -2176,7 +2173,7 @@
     "KLYNK3_FINALW": {
       "arrivals": [
         {
-          "waypoints": "BONZZ/a12000 KLYNK/a9000-10000 N042.00.25.021,W082.58.38.399/a6000/ho/h12",
+          "waypoints": "BONZZ/a12000 KLYNK/a9000-10000 N042.00.25.021,W082.58.38.399/a6000/ho1A/h12",
           "star": "KLYNK3",
           "initial_controller": "1F",
           "initial_altitude": 12000,
@@ -2254,7 +2251,7 @@
       "arrivals": [
         {
           "spawn": "STAAT",
-          "waypoint_actions": { "STAAT": "ho" },
+          "waypoint_actions": { "STAAT": "ho1A" },
           "star": "LAYKS2",
           "initial_controller": "1F",
           "initial_altitude": 9000,
@@ -2326,7 +2323,7 @@
       "arrivals": [
         {
           "spawn": "FAAVA",
-          "waypoint_actions": { "FAAVA": "ho" },
+          "waypoint_actions": { "FAAVA": "ho1A" },
           "star": "LECTR3",
           "initial_controller": "1F",
           "initial_altitude": 6000,
@@ -2493,7 +2490,7 @@
       "arrivals": [
         {
           "spawn": "DREME",
-          "waypoint_actions": { "DREME": "ho" },
+          "waypoint_actions": { "DREME": "ho1A" },
           "star": "RKCTY2",
           "initial_controller": "1F",
           "initial_altitude": 8000,
@@ -2603,9 +2600,8 @@
     "TPGUN2_FINALS": {
       "arrivals": [
         {
-          "waypoints": "TPGUN/a11000-14000/s280 HLIWD/a8000-10000 CHZTR/a7000/ho GOHST/a7000/s210 RYEDR/a7000/s210/h306",
+          "waypoints": "TPGUN/a11000-14000/s280 HLIWD/a8000-10000 CHZTR/a7000/ho1A GOHST/a7000/s210 RYEDR/a7000/s210/h306",
           "star": "TPGUN2",
-          "initial_controller": "1F",
           "initial_altitude": 13000,
           "initial_speed": 260,
           "scratchpad": "I1L",
@@ -2631,9 +2627,8 @@
     "TPGUN2_FINALW": {
       "arrivals": [
         {
-          "waypoints": "TPGUN/a11000-14000/s280 HLIWD/a8000-10000 CHZTR/a7000/ho/h226",
+          "waypoints": "TPGUN/a11000-14000/s280 HLIWD/a8000-10000 CHZTR/a7000/ho1A/h226",
           "star": "TPGUN2",
-          "initial_controller": "1F",
           "initial_altitude": 13000,
           "initial_speed": 260,
           "scratchpad": "I7R",
@@ -2708,7 +2703,7 @@
       "arrivals": [
         {
           "spawn": "HYSMN",
-          "waypoint_actions": { "UUOFM": "ho" },
+          "waypoint_actions": { "UUOFM": "ho1A" },
           "star": "VCTRZ2",
           "initial_controller": "1F",
           "initial_altitude": 12000,
@@ -2748,7 +2743,7 @@
     "VCTRZ2_FINALW": {
       "arrivals": [
         {
-          "waypoints": "HYSMN/a12000-15000 UUOFM/a12000/s250 N042.07.49.253,W083.21.23.944/ho WUDSN/a8000/s210 BRDDY/h96",
+          "waypoints": "HYSMN/a12000-15000 UUOFM/a12000/s250 N042.07.49.253,W083.21.23.944/ho1A WUDSN/a8000/s210 BRDDY/h96",
           "star": "VCTRZ2",
           "initial_controller": "1F",
           "initial_altitude": 12000,
@@ -2823,9 +2818,8 @@
       "arrivals": [
         {
           "spawn": "BOUTU",
-          "waypoint_actions": { "ROOAD": "ho" },
+          "waypoint_actions": { "ROOAD": "ho1A" },
           "star": "WNGNT2",
-          "initial_controller": "1F",
           "initial_altitude": 12000,
           "initial_speed": 250,
           "scratchpad": "I3R",

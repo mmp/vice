@@ -14,23 +14,19 @@
         "20L": {
           "CHADM": {
             "cleared_altitude": 15000,
-            "waypoints": "FIDLL ARRUU OZCAR/ho CHADM",
-            "handoff_controller": "41"
+            "waypoints": "FIDLL ARRUU OZCAR/ho41 CHADM"
           },
           "GDOGG": {
             "cleared_altitude": 15000,
-            "waypoints": "BUBYY MEMMY JAEXX KNNGG/ho GDOGG",
-            "handoff_controller": "41"
+            "waypoints": "BUBYY MEMMY JAEXX KNNGG/ho41 GDOGG"
           },
           "KRSTA": {
             "cleared_altitude": 15000,
-            "waypoints": "BUBYY MEMMY JAEXX CERAH/ho KRSTA",
-            "handoff_controller": "41"
+            "waypoints": "BUBYY MEMMY JAEXX CERAH/ho41 KRSTA"
           },
           "TAZMO": {
             "cleared_altitude": 15000,
-            "waypoints": "FIDLL ARRUU SAAMY/ho TAZMO",
-            "handoff_controller": "60"
+            "waypoints": "FIDLL ARRUU SAAMY/ho60 TAZMO"
           }
         }
       },

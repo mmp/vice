@@ -4857,7 +4857,7 @@
     "SJC OCEANIC.SFOW": {
       "arrivals": [
         {
-          "waypoints": "N036.44.16.288,W123.42.04.438 N036.55.53.027,W123.19.57.537/ho2B TPCAT/a10000/d7000 N037.09.29.036,W122.31.36.267/ho HEPAP",
+          "waypoints": "N036.44.16.288,W123.42.04.438 N036.55.53.027,W123.19.57.537/ho2B TPCAT/a10000/d7000 N037.09.29.036,W122.31.36.267/ho1K HEPAP",
           "flight_strip_route": "CINNY TPCAT HEPAP",
           "initial_controller": "C35",
           "initial_altitude": 24000,
@@ -4902,7 +4902,7 @@
     "SJC OCEANIC.SFOE": {
       "arrivals": [
         {
-          "waypoints": "N036.44.16.288,W123.42.04.438 N036.55.53.027,W123.19.57.537/ho2B TPCAT/a8000/d7000 N037.09.29.036,W122.31.36.267/ho HEPAP",
+          "waypoints": "N036.44.16.288,W123.42.04.438 N036.55.53.027,W123.19.57.537/ho2B TPCAT/a8000/d7000 N037.09.29.036,W122.31.36.267/ho1L HEPAP",
           "flight_strip_route": "CINNY TPCAT HEPAP",
           "initial_controller": "C35",
           "initial_altitude": 22000,
@@ -6091,9 +6091,8 @@
     "EAST SJC CX ARR (T J).W": {
       "arrivals": [
         {
-          "waypoints": "N037.59.37.780,W120.50.37.829/d12000 N037.42.17.402,W121.06.20.484/d8000 N037.29.08.048,W121.18.13.359/ho N037.25.29.681,W121.21.31.168/d7000/tc BORED KLIDE",
+          "waypoints": "N037.59.37.780,W120.50.37.829/d12000 N037.42.17.402,W121.06.20.484/d8000 N037.29.08.048,W121.18.13.359/ho1L N037.25.29.681,W121.21.31.168/d7000/tc BORED KLIDE",
           "flight_strip_route": "MOD BORED KLIDE",
-          "initial_controller": "3S",
           "initial_altitude": 16000,
           "initial_speed": 280,
           "expect_approach": null,
@@ -6154,9 +6153,8 @@
           }
         },
         {
-          "waypoints": "N037.32.20.693,W120.21.19.797/d12000 N037.26.12.692,W120.50.42.883/d8000 N037.22.03.976,W121.10.53.851/ho N037.20.37.733,W121.17.45.124/d7000/tc BORED KLIDE",
+          "waypoints": "N037.32.20.693,W120.21.19.797/d12000 N037.26.12.692,W120.50.42.883/d8000 N037.22.03.976,W121.10.53.851/ho1L N037.20.37.733,W121.17.45.124/d7000/tc BORED KLIDE",
           "flight_strip_route": "MOD BORED KLIDE",
-          "initial_controller": "3S",
           "initial_altitude": 15000,
           "initial_speed": 280,
           "expect_approach": null,
@@ -6221,9 +6219,8 @@
     "EAST SJC CX ARR (T J).E": {
       "arrivals": [
         {
-          "waypoints": "N037.59.37.780,W120.50.37.829/d12000 N037.42.17.402,W121.06.20.484/d8000 N037.29.08.048,W121.18.13.359/ho N037.25.29.681,W121.21.31.168/d9000/tc BORED KLIDE",
+          "waypoints": "N037.59.37.780,W120.50.37.829/d12000 N037.42.17.402,W121.06.20.484/d8000 N037.29.08.048,W121.18.13.359/ho1L N037.25.29.681,W121.21.31.168/d9000/tc BORED KLIDE",
           "flight_strip_route": "MOD BORED KLIDE",
-          "initial_controller": "3S",
           "initial_altitude": 16000,
           "initial_speed": 280,
           "expect_approach": null,
@@ -6284,9 +6281,8 @@
           }
         },
         {
-          "waypoints": "N037.32.20.693,W120.21.19.797/d12000 N037.26.12.692,W120.50.42.883/d8000 N037.22.03.976,W121.10.53.851/ho N037.20.37.733,W121.17.45.124/d9000/tc BORED KLIDE",
+          "waypoints": "N037.32.20.693,W120.21.19.797/d12000 N037.26.12.692,W120.50.42.883/d8000 N037.22.03.976,W121.10.53.851/ho1L N037.20.37.733,W121.17.45.124/d9000/tc BORED KLIDE",
           "flight_strip_route": "MOD BORED KLIDE",
-          "initial_controller": "3S",
           "initial_altitude": 15000,
           "initial_speed": 280,
           "expect_approach": null,
@@ -6351,9 +6347,8 @@
     "EAST SJC CX ARR (PROP)": {
       "arrivals": [
         {
-          "waypoints": "N037.46.39.371,W120.35.20.910/d10000 N037.33.00.793,W121.09.33.870/d8000 N037.27.52.489,W121.22.31.098/d6000/ho BUSHY",
+          "waypoints": "N037.46.39.371,W120.35.20.910/d10000 N037.33.00.793,W121.09.33.870/d8000 N037.27.52.489,W121.22.31.098/d6000/ho1T BUSHY",
           "flight_strip_route": "MOD BUSHY",
-          "initial_controller": "3S",
           "initial_altitude": 14000,
           "initial_speed": 200,
           "expect_approach": null,

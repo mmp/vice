@@ -233,6 +233,7 @@ func (s *Sim) deleteAircraft(ac *Aircraft, reason DeleteReason) {
 	}
 	s.clearAircraftSTTCommands(ac.ADSBCallsign)
 	delete(s.Aircraft, ac.ADSBCallsign)
+	delete(s.DeferredContacts, ac.ADSBCallsign)
 
 	s.removeQueued(ac.ADSBCallsign, s.queuedFor(ac.ADSBCallsign))
 	s.cancelFutureFieldCheck(ac.ADSBCallsign)

@@ -419,21 +419,17 @@ func (s *Sim) AcceptHandoff(tcw TCW, acid ACID, override CommandOverride) error 
 			// Clean up if a point out was accepted as a handoff
 			fp.PointOuts = nil
 
-			if ac != nil {
-				haveTransferComms := slices.ContainsFunc(ac.Nav.Waypoints,
-					func(wp av.Waypoint) bool { return wp.HasTransferCommsAction() })
-				if !haveTransferComms && s.isVirtualController(previousTrackingController) {
-					handoffAhead := ac.Nav.Waypoints.HasHumanHandoff() || len(ac.Nav.Waypoints.HandoffControllers()) > 0
-					if takingControl && handoffAhead {
-						// The external facility still sends the pilot over
-						// where it would have handed off the track.
-						ac.CallOwnerAtHandoff = true
-					} else {
-						// For a handoff from a virtual controller, transfer
-						// comms only if the pilot is on the virtual's
-						// frequency; otherwise defer until they arrive.
-						s.virtualControllerTransferComms(ac, TCP(previousTrackingController), TCP(newTrackingController))
-					}
+			if ac != nil && s.isVirtualController(previousTrackingController) {
+				handoffAhead := ac.Nav.Waypoints.HasHumanHandoff() || len(ac.Nav.Waypoints.HandoffControllers()) > 0
+				if takingControl && handoffAhead && !hasTransferCommsAhead(ac) {
+					// The external facility still sends the pilot over
+					// where it would have handed off the track.
+					ac.CallOwnerAtHandoff = true
+				} else {
+					// For a handoff from a virtual controller, transfer
+					// comms if the pilot is on the virtual's frequency
+					// and no /tc is ahead; otherwise defer.
+					s.virtualControllerTransferComms(ac, TCP(previousTrackingController), TCP(newTrackingController))
 				}
 			}
 			return nil
@@ -598,12 +594,8 @@ func (s *Sim) acceptRedirectedHandoff(fp *FlightPlan, ac *Aircraft, owningTCW TC
 	fp.PointOuts = nil
 	*rh = RedirectedHandoff{}
 
-	if ac != nil {
-		haveTransferComms := slices.ContainsFunc(ac.Nav.Waypoints,
-			func(wp av.Waypoint) bool { return wp.HasTransferCommsAction() })
-		if !haveTransferComms && s.isVirtualController(previousTrackingController) && offeredToController != "" {
-			s.virtualControllerTransferComms(ac, previousTrackingController, offeredToController)
-		}
+	if ac != nil && s.isVirtualController(previousTrackingController) && offeredToController != "" {
+		s.virtualControllerTransferComms(ac, previousTrackingController, offeredToController)
 	}
 }
 

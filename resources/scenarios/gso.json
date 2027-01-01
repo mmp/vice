@@ -450,7 +450,6 @@
         {
           "waypoints": "RENZI GANTS/s250/h20",
           "flight_strip_route": "/. GANTS",
-          "initial_controller": "1S",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": null,

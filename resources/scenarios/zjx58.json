@@ -13,30 +13,26 @@
       "departure_routes": {
         "35L": {
           "VIYAP": {
-            "handoff_controller": "75",
             "cleared_altitude": 35000,
             "sid": "FATHE4",
-            "waypoint_actions": { "BIGSE": "ho" }
+            "waypoint_actions": { "BIGSE": "ho75" }
           },
           "PAINN": {
-            "handoff_controller": "75",
             "cleared_altitude": 35000,
             "sid": "JEEMY4",
-            "waypoint_actions": { "BIGSE": "ho" }
+            "waypoint_actions": { "BIGSE": "ho75" }
           }
         },
         "36R": {
           "VIYAP": {
-            "handoff_controller": "75",
             "cleared_altitude": 35000,
             "sid": "FATHE4",
-            "waypoint_actions": { "TRYNA": "ho" }
+            "waypoint_actions": { "TRYNA": "ho75" }
           },
           "PAINN": {
-            "handoff_controller": "75",
             "cleared_altitude": 35000,
             "sid": "JEEMY4",
-            "waypoint_actions": { "CHUKG": "ho" }
+            "waypoint_actions": { "CHUKG": "ho75" }
           }
         }
       },
@@ -280,10 +276,9 @@
       "departure_routes": {
         "9L": {
           "WORMS": {
-            "handoff_controller": "75",
             "cleared_altitude": 11000,
             "sid": "SFB1",
-            "waypoints": "N028.51.47.606,W081.18.12.453/ho"
+            "waypoints": "N028.51.47.606,W081.18.12.453/ho75"
           }
         }
       },
@@ -367,10 +362,9 @@
       "departure_routes": {
         "7L": {
           "CRG": {
-            "handoff_controller": "75",
             "cleared_altitude": 33000,
             "sid": "FATHE4",
-            "waypoints": "N029.10.51.523,W080.58.59.163/ho ROYES"
+            "waypoints": "N029.10.51.523,W080.58.59.163/ho75 ROYES"
           }
         }
       },
@@ -428,10 +422,9 @@
       "departure_routes": {
         "8": {
           "OMN": {
-            "handoff_controller": "58",
             "cleared_altitude": 15000,
             "sid": "EXBOX2",
-            "waypoints": "N030.24.39.315,W081.27.45.774/ho SAWGY EXBOX/a12000+"
+            "waypoints": "N030.24.39.315,W081.27.45.774/ho58 SAWGY EXBOX/a12000+"
           }
         }
       },

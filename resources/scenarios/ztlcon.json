@@ -175,18 +175,15 @@
         "18": {
           "BOBZY": {
             "cleared_altitude": 16000,
-            "waypoints": "LACHN YNGUN BOBZY/ho",
-            "handoff_controller": "43"
+            "waypoints": "LACHN YNGUN BOBZY/ho43"
           },
           "ESTRR": {
             "cleared_altitude": 16000,
-            "waypoints": "GINNN ESTRR/ho",
-            "handoff_controller": "43"
+            "waypoints": "GINNN ESTRR/ho43"
           },
           "JOJJO": {
             "cleared_altitude": 16000,
-            "waypoints": "WAYDS LONEE JOJJO/ho",
-            "handoff_controller": "43"
+            "waypoints": "WAYDS LONEE JOJJO/ho43"
           }
         }
       },
@@ -353,80 +350,65 @@
         "26L": {
           "GAIRY": {
             "cleared_altitude": 14000,
-            "waypoints": "LIDAS ERWIN GAIRY/ho",
-            "handoff_controller": "16"
+            "waypoints": "LIDAS ERWIN GAIRY/ho16"
           },
           "JACCC": {
             "cleared_altitude": 14000,
-            "waypoints": "LIDAS ERWIN JACCC/ho",
-            "handoff_controller": "16"
+            "waypoints": "LIDAS ERWIN JACCC/ho16"
           },
           "PHIIL": {
             "cleared_altitude": 14000,
-            "waypoints": "LIDAS ERWIN PHIIL/ho",
-            "handoff_controller": "16"
+            "waypoints": "LIDAS ERWIN PHIIL/ho16"
           },
           "PLMMR": {
             "cleared_altitude": 14000,
-            "waypoints": "LIDAS ERWIN PLMMR/ho",
-            "handoff_controller": "16"
+            "waypoints": "LIDAS ERWIN PLMMR/ho16"
           },
           "PADGT": {
             "cleared_altitude": 14000,
-            "waypoints": "MPASS ZELAN PADGT/ho",
-            "handoff_controller": "38"
+            "waypoints": "MPASS ZELAN PADGT/ho38"
           },
           "PENCL": {
             "cleared_altitude": 14000,
-            "waypoints": "MPASS ZELAN WURLD PENCL/ho",
-            "handoff_controller": "38"
+            "waypoints": "MPASS ZELAN WURLD PENCL/ho38"
           },
           "SMKEY": {
             "cleared_altitude": 14000,
-            "waypoints": "MPASS ZELAN SMKEY/ho",
-            "handoff_controller": "38"
+            "waypoints": "MPASS ZELAN SMKEY/ho38"
           },
           "VARNM": {
             "cleared_altitude": 14000,
-            "waypoints": "MPASS ZELAN WURLD VARNM/ho",
-            "handoff_controller": "38"
+            "waypoints": "MPASS ZELAN WURLD VARNM/ho38"
           }
         },
         "27R": {
           "BANNG": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW RIGGZ RIVTT BANNG/ho",
-            "handoff_controller": "21"
+            "waypoints": "SLAWW RIGGZ RIVTT BANNG/ho21"
           },
           "HAALO": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW RIGGZ RIVTT HAALO/ho",
-            "handoff_controller": "21"
+            "waypoints": "SLAWW RIGGZ RIVTT HAALO/ho21"
           },
           "SMLTZ": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW RIGGZ RIVTT SMLTZ/ho",
-            "handoff_controller": "21"
+            "waypoints": "SLAWW RIGGZ RIVTT SMLTZ/ho21"
           },
           "VRSTY": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW RIGGZ RIVTT VRSTY/ho",
-            "handoff_controller": "21"
+            "waypoints": "SLAWW RIGGZ RIVTT VRSTY/ho21"
           },
           "CUTTN": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW WESEK CUTTN/ho",
-            "handoff_controller": "04"
+            "waypoints": "SLAWW WESEK CUTTN/ho04"
           },
           "KAJIN": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW WESEK KAJIN/ho",
-            "handoff_controller": "04"
+            "waypoints": "SLAWW WESEK KAJIN/ho04"
           },
           "NASSA": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW WESEK NASSA/ho",
-            "handoff_controller": "04"
+            "waypoints": "SLAWW WESEK NASSA/ho04"
           }
         }
       },

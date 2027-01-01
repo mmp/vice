@@ -4377,7 +4377,7 @@
     "IADFE.N TRIPS": {
       "arrivals": [
         {
-          "waypoints": "HUSEL/a4000/ho YACKK/a4000/s210/flyover/h191",
+          "waypoints": "HUSEL/a4000/ho3X YACKK/a4000/s210/flyover/h191",
           "star_feeds": ["HYPER1", "PRTZL2", "WAYNZ2"],
           "initial_controller": "3M",
           "initial_altitude": 4000,
@@ -4646,7 +4646,7 @@
     "IADFE.N DUALS": {
       "arrivals": [
         {
-          "waypoints": "HUSEL/a4000/ho YACKK/a4000/s210/flyover/h191",
+          "waypoints": "HUSEL/a4000/ho3X YACKK/a4000/s210/flyover/h191",
           "star_feeds": ["HYPER1", "PRTZL2", "WAYNZ2"],
           "initial_controller": "3M",
           "initial_altitude": 4000,
@@ -4915,9 +4915,8 @@
       "arrivals": [
         {
           "spawn": "GIBBZ",
-          "waypoint_actions": { "GIBBZ": "ho", "SIYOB": "h190" },
+          "waypoint_actions": { "GIBBZ": "ho3U", "SIYOB": "h190" },
           "star": "GIBBZ6",
-          "initial_controller": "3N",
           "initial_altitude": 6000,
           "initial_speed": 250,
           "expect_approach": "I1L",
@@ -5164,9 +5163,8 @@
       "arrivals": [
         {
           "spawn": "GIBBZ",
-          "waypoint_actions": { "GIBBZ": "ho", "SIYOB": "h190" },
+          "waypoint_actions": { "GIBBZ": "ho3U", "SIYOB": "h190" },
           "star": "GIBBZ6",
-          "initial_controller": "3N",
           "initial_altitude": 6000,
           "initial_speed": 250,
           "expect_approach": "I1C",
@@ -5412,9 +5410,8 @@
     "IADFC.N TRIPS": {
       "arrivals": [
         {
-          "waypoints": "MEEGO/a11000+ CAVLR/a10000/s250 UVVAA/flyover/a9000 N038.19.53.527,W077.27.02.708/a8000 N038.22.07.601,W077.27.14.298/ho MRTZY/a8000+ MOKRR/a7000+",
+          "waypoints": "MEEGO/a11000+ CAVLR/a10000/s250 UVVAA/flyover/a9000 N038.19.53.527,W077.27.02.708/a8000 N038.22.07.601,W077.27.14.298/ho3S MRTZY/a8000+ MOKRR/a7000+",
           "star": "CAVLR7",
-          "initial_controller": "3B",
           "initial_altitude": 11000,
           "initial_speed": 280,
           "expect_approach": "I1C",
@@ -5597,9 +5594,8 @@
     "IADFC.N DUALS": {
       "arrivals": [
         {
-          "waypoints": "MEEGO/a11000+ CAVLR/a10000/s250 UVVAA/flyover/a9000 N038.19.53.527,W077.27.02.708/a8000 N038.22.07.601,W077.27.14.298/ho MRTZY/a8000+ MOKRR/a7000+",
+          "waypoints": "MEEGO/a11000+ CAVLR/a10000/s250 UVVAA/flyover/a9000 N038.19.53.527,W077.27.02.708/a8000 N038.22.07.601,W077.27.14.298/ho3S MRTZY/a8000+ MOKRR/a7000+",
           "star": "CAVLR7",
-          "initial_controller": "3B",
           "initial_altitude": 11000,
           "initial_speed": 280,
           "expect_approach": "I1C",
@@ -5782,7 +5778,7 @@
     "IADFE.S TRIPS": {
       "arrivals": [
         {
-          "waypoints": "STAYO/a4000 N038.49.04.995,W077.21.17.819/ho TRING/a4000/s210/h12",
+          "waypoints": "STAYO/a4000 N038.49.04.995,W077.21.17.819/ho3X TRING/a4000/s210/h12",
           "star": "CAVLR7",
           "initial_controller": "3M",
           "initial_altitude": 4000,
@@ -5967,7 +5963,7 @@
     "IADFE.S DUALS": {
       "arrivals": [
         {
-          "waypoints": "STAYO/a4000 N038.49.04.995,W077.21.17.819/ho TRING/a4000/s210/h12",
+          "waypoints": "STAYO/a4000 N038.49.04.995,W077.21.17.819/ho3X TRING/a4000/s210/h12",
           "star": "CAVLR7",
           "initial_controller": "3M",
           "initial_altitude": 4000,
@@ -6152,9 +6148,8 @@
     "IADFW.S TRIPS": {
       "arrivals": [
         {
-          "waypoints": "GIBBZ/a6000/ho SUNYJ TATAA/a6000/s210/h9",
+          "waypoints": "GIBBZ/a6000/ho3U SUNYJ TATAA/a6000/s210/h9",
           "star": "GIBBZ6",
-          "initial_controller": "3N",
           "initial_altitude": 6000,
           "initial_speed": 250,
           "expect_approach": "I9R",
@@ -6400,9 +6395,8 @@
     "IADFW.S DUALS": {
       "arrivals": [
         {
-          "waypoints": "GIBBZ/a6000/ho SUNYJ TATAA/a6000/s210/h9",
+          "waypoints": "GIBBZ/a6000/ho3U SUNYJ TATAA/a6000/s210/h9",
           "star": "GIBBZ6",
-          "initial_controller": "3N",
           "initial_altitude": 6000,
           "initial_speed": 250,
           "expect_approach": "I9C",
@@ -6648,7 +6642,7 @@
     "IADFC.S TRIPS": {
       "arrivals": [
         {
-          "waypoints": "DAFIX/a12000 N039.48.13.606,W077.40.07.022 N039.39.49.114,W077.34.48.665/ho NOOXX CRLET",
+          "waypoints": "DAFIX/a12000 N039.48.13.606,W077.40.07.022 N039.39.49.114,W077.34.48.665/ho3S NOOXX CRLET",
           "star": "WAYNZ2",
           "initial_controller": "3M",
           "initial_altitude": 12000,
@@ -6734,7 +6728,7 @@
           }
         },
         {
-          "waypoints": "LIRCH N039.47.11.767,W077.00.30.184 N039.35.12.986,W077.13.51.417/ho CRLET/a8000+ COWRR/a7000+",
+          "waypoints": "LIRCH N039.47.11.767,W077.00.30.184 N039.35.12.986,W077.13.51.417/ho3S CRLET/a8000+ COWRR/a7000+",
           "star": "HYPER1",
           "initial_controller": "3M",
           "initial_altitude": 14000,
@@ -6935,7 +6929,7 @@
     "IADFC.S DUALS": {
       "arrivals": [
         {
-          "waypoints": "DAFIX/a12000 N039.48.13.606,W077.40.07.022 N039.39.49.114,W077.34.48.665/ho NOOXX CRLET",
+          "waypoints": "DAFIX/a12000 N039.48.13.606,W077.40.07.022 N039.39.49.114,W077.34.48.665/ho3S NOOXX CRLET",
           "star": "WAYNZ2",
           "initial_controller": "3M",
           "initial_altitude": 12000,
@@ -7021,7 +7015,7 @@
           }
         },
         {
-          "waypoints": "LIRCH N039.47.11.767,W077.00.30.184 N039.35.12.986,W077.13.51.417/ho CRLET/a8000+ COWRR/a7000+",
+          "waypoints": "LIRCH N039.47.11.767,W077.00.30.184 N039.35.12.986,W077.13.51.417/ho3S CRLET/a8000+ COWRR/a7000+",
           "star": "HYPER1",
           "initial_controller": "3M",
           "initial_altitude": 14000,

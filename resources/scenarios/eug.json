@@ -705,9 +705,8 @@
           "CVO": {
             "assigned_altitude": 5000,
             "sid": "SALEM 4",
-            "handoff_controller": "1E",
             "departure_controller": "S06",
-            "waypoints": "KSLE-13/ho CVO"
+            "waypoints": "KSLE-13/ho1E CVO"
           }
         }
       },

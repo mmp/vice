@@ -142,47 +142,35 @@
         "19": {
           "JERES": {
             "cleared_altitude": 17000,
-            "handoff_controller": "1H",
-            "departure_controller": "1Y",
             "sid": "HORTO4",
-            "waypoints": "CAPVC GAITE LBOLT RLLLL N039.02.18.949,W077.24.57.793/ho HORTO/a5000+ JERES"
+            "waypoints": "CAPVC GAITE LBOLT RLLLL N039.02.18.949,W077.24.57.793/ho1H HORTO/a5000+ JERES"
           },
           "BUFFR": {
             "cleared_altitude": 17000,
-            "handoff_controller": "1H",
-            "departure_controller": "1Y",
             "sid": "HORTO4",
-            "waypoints": "CAPVC GAITE LBOLT RLLLL N039.02.18.949,W077.24.57.793/ho HORTO/a5000+ BUFFR"
+            "waypoints": "CAPVC GAITE LBOLT RLLLL N039.02.18.949,W077.24.57.793/ho1H HORTO/a5000+ BUFFR"
           },
           "DQO": {
             "cleared_altitude": 11000,
-            "handoff_controller": "1G",
-            "departure_controller": "1K",
             "sid": "DOCTR5",
-            "waypoint_actions": { "GDYUP": "ho" }
+            "waypoint_actions": { "GDYUP": "ho1G" }
           }
         },
         "1": {
           "JERES": {
             "cleared_altitude": 17000,
-            "handoff_controller": "1H",
-            "departure_controller": "1Y",
             "sid": "HORTO4",
-            "waypoints": "N038.52.22.282,W077.02.24.250 REVGE/a1500+/s220- BEBLE RGIII MELOE N039.02.48.186,W077.22.48.319/ho HORTO/a5000+ JERES"
+            "waypoints": "N038.52.22.282,W077.02.24.250 REVGE/a1500+/s220- BEBLE RGIII MELOE N039.02.48.186,W077.22.48.319/ho1H HORTO/a5000+ JERES"
           },
           "BUFFR": {
             "cleared_altitude": 17000,
-            "handoff_controller": "1H",
-            "departure_controller": "1Y",
             "sid": "HORTO4",
-            "waypoints": "N038.52.22.282,W077.02.24.250 REVGE/a1500+/s220- BEBLE RGIII MELOE N039.02.48.186,W077.22.48.319/ho HORTO/a5000+ BUFFR"
+            "waypoints": "N038.52.22.282,W077.02.24.250 REVGE/a1500+/s220- BEBLE RGIII MELOE N039.02.48.186,W077.22.48.319/ho1H HORTO/a5000+ BUFFR"
           },
           "DQO": {
             "cleared_altitude": 11000,
-            "handoff_controller": "1G",
-            "departure_controller": "1K",
             "sid": "DOCTR5",
-            "waypoint_actions": { "DOGUE": "ho" }
+            "waypoint_actions": { "DOGUE": "ho1G" }
           }
         }
       },
@@ -1613,8 +1601,8 @@
       "arrivals": [
         {
           "spawn": "CAPKO",
+          "waypoint_actions": { "CAPKO@0.5": "ho1S" },
           "star": "RAVNN9",
-          "initial_controller": "1D",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": "I5R",
@@ -1735,8 +1723,8 @@
         },
         {
           "spawn": "CAPKO",
+          "waypoint_actions": { "CAPKO@0.5": "ho1S" },
           "star": "RAVNN9",
-          "initial_controller": "1D",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -1779,8 +1767,8 @@
       "arrivals": [
         {
           "spawn": "CAPKO",
+          "waypoint_actions": { "CAPKO@0.5": "ho1S" },
           "star": "RAVNN9",
-          "initial_controller": "1D",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": "I28",
@@ -1901,8 +1889,8 @@
         },
         {
           "spawn": "CAPKO",
+          "waypoint_actions": { "CAPKO@0.5": "ho1S" },
           "star": "RAVNN9",
-          "initial_controller": "1D",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -1945,8 +1933,8 @@
       "arrivals": [
         {
           "spawn": "CAPKO",
+          "waypoint_actions": { "CAPKO@0.5": "ho1S" },
           "star": "RAVNN9",
-          "initial_controller": "1D",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": "I10",
@@ -2067,8 +2055,8 @@
         },
         {
           "spawn": "CAPKO",
+          "waypoint_actions": { "CAPKO@0.5": "ho1S" },
           "star": "RAVNN9",
-          "initial_controller": "1D",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -2111,8 +2099,8 @@
       "arrivals": [
         {
           "spawn": "CAPKO",
+          "waypoint_actions": { "CAPKO@0.5": "ho1S" },
           "star": "RAVNN9",
-          "initial_controller": "1D",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": "I3L",
@@ -2233,8 +2221,8 @@
         },
         {
           "spawn": "CAPKO",
+          "waypoint_actions": { "CAPKO@0.5": "ho1S" },
           "star": "RAVNN9",
-          "initial_controller": "1D",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": null,

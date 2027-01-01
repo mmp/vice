@@ -14,6 +14,7 @@ import (
 
 	av "github.com/mmp/vice/aviation"
 	"github.com/mmp/vice/aviation/db"
+	"github.com/mmp/vice/enroute"
 	"github.com/mmp/vice/math"
 	"github.com/mmp/vice/util"
 )
@@ -80,7 +81,7 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 	nasFp.EntryFix = ""
 	nasFp.ExitFix = db.AirportDisplayId(ac.ArrivalAirport)
 	unidentified := arr.InitialController == av.NoInitialController
-	if !unidentified {
+	if !unidentified && arr.InitialController != "" {
 		nasFp.TrackingController = arr.InitialController
 		nasFp.OwningTCW = s.tcwForPosition(arr.InitialController)
 		ac.ControllerFrequency = arr.InitialController
@@ -102,6 +103,11 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 	// overriding the inbound-flow default above.
 	s.deriveERAMFixPair(&nasFp, ac)
 	s.applyFixPairAssignment(&nasFp, "")
+	if !unidentified && arr.InitialController == "" && nasFp.InboundHandoffController != "" {
+		nasFp.TrackingController = nasFp.InboundHandoffController
+		nasFp.OwningTCW = s.tcwForPosition(nasFp.TrackingController)
+		ac.ControllerFrequency = nasFp.TrackingController
+	}
 	nasFp.applyAutoScratchpad(s.State.FacilityAdaptation.AutoScratchpadAssignment, s.State.ConfigurationId)
 
 	ac.maybeSetGoAround(s.State.LaunchConfig.GoAroundRate, s.Rand)
@@ -333,9 +339,11 @@ func (s *Sim) finalizeOverflight(ac *Aircraft, of *av.Overflight, group string) 
 	nasFp.Route = util.Select(of.FlightStripDisplayRoute != "", of.FlightStripDisplayRoute, of.Waypoints.RouteString())
 	nasFp.EntryFix = "" // TODO
 	nasFp.ExitFix = ""  // TODO
-	nasFp.TrackingController = of.InitialController
-	nasFp.OwningTCW = s.tcwForPosition(of.InitialController)
-	ac.ControllerFrequency = of.InitialController
+	if of.InitialController != "" {
+		nasFp.TrackingController = of.InitialController
+		nasFp.OwningTCW = s.tcwForPosition(of.InitialController)
+		ac.ControllerFrequency = of.InitialController
+	}
 	nasFp.InboundHandoffController = s.InboundAssignments[group]
 	nasFp.Scratchpad = of.Scratchpad
 	nasFp.SecondaryScratchpad = of.SecondaryScratchpad
@@ -351,6 +359,11 @@ func (s *Sim) finalizeOverflight(ac *Aircraft, of *av.Overflight, group string) 
 	// inbound-flow default above when adapted.
 	s.deriveERAMFixPair(&nasFp, ac)
 	s.applyFixPairAssignment(&nasFp, "")
+	if of.InitialController == "" && nasFp.InboundHandoffController != "" {
+		nasFp.TrackingController = nasFp.InboundHandoffController
+		nasFp.OwningTCW = s.tcwForPosition(nasFp.TrackingController)
+		ac.ControllerFrequency = nasFp.TrackingController
+	}
 	nasFp.applyAutoScratchpad(s.State.FacilityAdaptation.AutoScratchpadAssignment, s.State.ConfigurationId)
 
 	if err := s.ERAMComputer.AssignSquawk(ac, &nasFp, s.Rand); err != nil {
@@ -495,14 +508,17 @@ func (hs *HoldingStack) hasRoom(top float32) bool {
 // findArrivalHoldFixes finds the fix where center can hold each of the
 // flows' arrivals. Center holds an arrival only if its holding fix is on all
 // of its routes. positions and consolidation are the scenario's control
-// positions and default consolidation, which say who is a virtual controller.
+// positions and default consolidation, which say who is a virtual controller;
+// fa, ec, activePlan, and activeRunways resolve the initial controller when
+// an arrival omits initial_controller and relies on fix pairs.
 func findArrivalHoldFixes(flows map[string]*av.InboundFlow, positions map[TCP]*av.Controller,
-	consolidation PositionConsolidation) map[string]map[int]string {
+	consolidation PositionConsolidation, fa *FacilityAdaptation, ec *enroute.Coordination,
+	activePlan string, activeRunways []string) map[string]map[int]string {
 	fixes := make(map[string]map[int]string)
 	for name, flow := range flows {
 		for i := range flow.Arrivals {
 			arr := &flow.Arrivals[i]
-			virtual := isVirtualPosition(positions, consolidation, arr.InitialController)
+			virtual := arrivalStartsVirtual(arr, positions, consolidation, fa, ec, activePlan, activeRunways)
 			if !slices.ContainsFunc(arr.AllRoutes(), func(route av.WaypointArray) bool {
 				return arrivalHoldFix(arr, route, virtual) == -1
 			}) {
@@ -514,6 +530,67 @@ func findArrivalHoldFixes(flows map[string]*av.InboundFlow, positions map[TCP]*a
 		}
 	}
 	return fixes
+}
+
+func arrivalStartsVirtual(arr *av.Arrival, positions map[TCP]*av.Controller,
+	consolidation PositionConsolidation, fa *FacilityAdaptation, ec *enroute.Coordination,
+	activePlan string, activeRunways []string) bool {
+	if arr.InitialController != "" {
+		return isVirtualPosition(positions, consolidation, arr.InitialController)
+	}
+	if fa == nil || fa.FixPairConfiguration == nil {
+		return false
+	}
+	routeStr := ArrivalRouteString(arr)
+	for _, icao := range arr.Airports {
+		baseWps := arr.Route(icao)
+		wps := append(baseWps.Clone(), av.Waypoint{})
+		var fieldElev float32
+		if ap, ok := db.DB.Airports[icao]; ok {
+			wps[len(wps)-1] = av.Waypoint{Fix: string(icao), Location: ap.Location}
+			fieldElev = float32(ap.Elevation)
+		} else {
+			wps = wps[:len(wps)-1]
+		}
+		var acTypes []string
+		for _, al := range arr.Airlines[icao] {
+			for _, ac := range al.Aircraft(db.Lookups{}) {
+				if arr.Aircraft.Matches(db.Lookups{}, ac.ICAO) && !slices.Contains(acTypes, ac.ICAO) {
+					acTypes = append(acTypes, ac.ICAO)
+				}
+			}
+		}
+		if len(acTypes) == 0 {
+			acTypes = []string{""}
+		}
+		levels := InboundAssignedLevels(baseWps, arr.AssignedAltitudes, arr.InitialAltitudes)
+		for _, acType := range acTypes {
+			for _, lvl := range levels {
+				fpLvl := lvl.AssignedLevel
+				if len(arr.CruiseAltitudes) > 0 && arr.CruiseAltitudes[0] > 0 {
+					fpLvl = arr.CruiseAltitudes[0] / 100
+				}
+				_, tcp, ok := ResolveFixPair(fa, ec, activePlan, FixPairQuery{
+					FlightType:    av.FlightTypeArrival,
+					Waypoints:     wps,
+					Route:         routeStr,
+					ExitFix:       db.AirportDisplayId(icao),
+					DestAirport:   icao,
+					IsRNAV:        arr.IsRNAV,
+					ACType:        acType,
+					AssignedLevel: lvl.AssignedLevel,
+					FixPairLevel:  fpLvl,
+					InitAlt:       lvl.InitAlt,
+					FieldElev:     fieldElev,
+					ActiveRunways: activeRunways,
+				})
+				if ok && isVirtualPosition(positions, consolidation, tcp) {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
 
 // arrivalHoldFix returns the index of the arrival's holding fix in its route,
@@ -572,7 +649,11 @@ func (s *Sim) joinHoldingStack(ac *Aircraft) bool {
 	}
 	arr := &flow.Arrivals[ac.ArrivalIndex]
 	route := arr.Route(ac.ArrivalAirport)
-	i := arrivalHoldFix(arr, route, s.isVirtualController(arr.InitialController))
+	initCtrl := arr.InitialController
+	if initCtrl == "" {
+		initCtrl = ac.ControllerFrequency
+	}
+	i := arrivalHoldFix(arr, route, s.isVirtualController(initCtrl))
 	if i == -1 {
 		return false
 	}

@@ -1016,9 +1016,7 @@
           {
             "fix_pair": ["FRE", "BOS"],
             "tcp": {
-              "44X": "1I",
-              "78X": "1F",
-              "CNE,CNW,CSE,CSW": "1M"
+              "*": "1M"
             }
           },
           {
@@ -1030,16 +1028,13 @@
           {
             "fix_pair": ["LWR", "BOS"],
             "tcp": {
-              "22X,27F": "1F",
-              "44X": "1I",
-              "CNE,CNW,CSE,CSW": "1R"
+              "*": "1R"
             }
           },
           {
             "fix_pair": ["ROB", "BOS"],
             "tcp": {
-              "CNE,CNW,CSE,CSW": "1M",
-              "*": "1F"
+              "*": "1M"
             }
           },
           {
@@ -1057,8 +1052,7 @@
           {
             "fix_pair": ["WOO", "BOS"],
             "tcp": {
-              "44X": "1I",
-              "CNE,CNW,CSE,CSW": "1U"
+              "*": "1U"
             }
           },
           {
@@ -1090,9 +1084,7 @@
           {
             "fix_pair": ["*", "BOS"],
             "tcp": {
-              "78X": "1I",
-              "CNE,CNW,CSE,CSW": "1R",
-              "*": "1F"
+              "*": "1R"
             }
           },
           {

@@ -571,6 +571,211 @@ func TestApplyFixPairAssignment(t *testing.T) {
 	}
 }
 
+func TestAssignDepartureControllerFixPairVirtualVsHuman(t *testing.T) {
+	makeSim := func(consolidation PositionConsolidation) *Sim {
+		lg := log.New(true, "error", t.TempDir())
+		s := NewTestSim(lg)
+		s.State.ConfigurationId = "STD"
+		s.ScenarioDefaultConsolidation = consolidation
+		s.ControlPositions = map[TCP]*av.Controller{
+			"1L": {}, "2J": {}, "3N": {},
+		}
+		s.State.Controllers = map[ControlPosition]*av.Controller{
+			"1L": {}, "2J": {}, "3N": {},
+		}
+		s.State.FacilityAdaptation.FixPairConfiguration = &FixPairConfiguration{
+			Plans: map[string]string{"STD": "Standard"},
+			Assignments: FixPairAssignments{
+				Departure: []FixPairAssignmentRow{
+					{FixPair: [2]string{"LGA", "*"}, TCP: map[string]TCP{"*": "1L"}},
+				},
+			},
+		}
+		return s
+	}
+
+	t.Run("omitted departure_controller resolves to virtual TCP", func(t *testing.T) {
+		s := makeSim(PositionConsolidation{"2J": nil}) // 1L is virtual
+		ac := MakeTestAircraft("AAL1", "13")
+		ac.CruiseAltitude = 25000
+		ac.HoldForRelease = true
+		fp := FlightPlan{TypeOfFlight: av.FlightTypeDeparture, EntryFix: "LGA", ExitFix: "MER"}
+
+		s.assignDepartureController(ac, &fp, &av.Airport{HoldForRelease: true}, &av.ExitRoute{}, "KLGA", "13")
+
+		if fp.TrackingController != "1L" || ac.ControllerFrequency != "1L" {
+			t.Errorf("tracking=%q freq=%q, want both 1L", fp.TrackingController, ac.ControllerFrequency)
+		}
+		if ac.DepartureContactAltitude != -1 {
+			t.Errorf("DepartureContactAltitude = %v, want -1 for virtual departure", ac.DepartureContactAltitude)
+		}
+		if ac.HoldForRelease {
+			t.Errorf("HoldForRelease = true, want false for virtual departure")
+		}
+	})
+
+	t.Run("omitted departure_controller resolves to human TCP", func(t *testing.T) {
+		s := makeSim(PositionConsolidation{"1L": nil}) // 1L is human
+		ac := MakeTestAircraft("AAL2", "13")
+		ac.CruiseAltitude = 25000
+		ac.HoldForRelease = true
+		fp := FlightPlan{TypeOfFlight: av.FlightTypeDeparture, EntryFix: "LGA", ExitFix: "MER"}
+
+		s.assignDepartureController(ac, &fp, &av.Airport{HoldForRelease: true}, &av.ExitRoute{}, "KLGA", "13")
+
+		if fp.TrackingController != "1L" || fp.InboundHandoffController != "1L" {
+			t.Errorf("tracking=%q inbound=%q, want both 1L", fp.TrackingController, fp.InboundHandoffController)
+		}
+		if ac.DepartureContactAltitude <= 0 {
+			t.Errorf("DepartureContactAltitude = %v, want > 0 for human departure", ac.DepartureContactAltitude)
+		}
+		if !ac.HoldForRelease {
+			t.Errorf("HoldForRelease = false, want true for human departure")
+		}
+	})
+
+	t.Run("explicit virtual departure_controller overrides fix pair", func(t *testing.T) {
+		s := makeSim(PositionConsolidation{"1L": nil}) // 1L is human, 3N is virtual
+		ac := MakeTestAircraft("AAL3", "13")
+		ac.CruiseAltitude = 25000
+		ac.HoldForRelease = true
+		fp := FlightPlan{TypeOfFlight: av.FlightTypeDeparture, EntryFix: "LGA", ExitFix: "MER"}
+
+		s.assignDepartureController(ac, &fp, &av.Airport{}, &av.ExitRoute{DepartureController: "3N"}, "KLGA", "13")
+
+		if fp.TrackingController != "3N" || ac.ControllerFrequency != "3N" {
+			t.Errorf("tracking=%q freq=%q, want both 3N", fp.TrackingController, ac.ControllerFrequency)
+		}
+		if fp.InboundHandoffController != "1L" {
+			t.Errorf("InboundHandoffController = %q, want 1L from fix pair", fp.InboundHandoffController)
+		}
+		if ac.DepartureContactAltitude != -1 {
+			t.Errorf("DepartureContactAltitude = %v, want -1", ac.DepartureContactAltitude)
+		}
+	})
+
+	t.Run("ERAM virtual departure records first human handoff target", func(t *testing.T) {
+		lg := log.New(true, "error", t.TempDir())
+		s := NewTestSim(lg)
+		s.ScenarioDefaultConsolidation = PositionConsolidation{"46": nil}
+		s.ControlPositions = map[TCP]*av.Controller{"96": {}, "72": {}, "46": {}, "48": {}}
+		s.State.Controllers = map[ControlPosition]*av.Controller{"96": {}, "72": {}, "46": {}, "48": {}}
+
+		ac := MakeTestAircraft("AAL4", "17R")
+		ac.CruiseAltitude = 35000
+		fp := FlightPlan{TypeOfFlight: av.FlightTypeDeparture, EntryFix: "DFW", ExitFix: "BLECO"}
+		route := &av.ExitRoute{
+			DepartureController: "96",
+			Waypoints:           testWaypoints(t, "FIXA/ho72 FIXB/ho46 FIXC/ho48"),
+		}
+		s.assignDepartureController(ac, &fp, &av.Airport{}, route, "KDFW", "17R")
+
+		if fp.TrackingController != "96" {
+			t.Errorf("TrackingController = %q, want 96", fp.TrackingController)
+		}
+		if fp.InboundHandoffController != "46" {
+			t.Errorf("InboundHandoffController = %q, want 46", fp.InboundHandoffController)
+		}
+	})
+
+	t.Run("STARS virtual departure with named human handoff records human inbound", func(t *testing.T) {
+		s := makeSim(PositionConsolidation{"3N": nil}) // 1L is virtual (matches fix pair), 3N is human
+		ac := MakeTestAircraft("AAL5", "13")
+		ac.CruiseAltitude = 25000
+		fp := FlightPlan{TypeOfFlight: av.FlightTypeDeparture, EntryFix: "LGA", ExitFix: "MER"}
+		route := &av.ExitRoute{
+			Waypoints: testWaypoints(t, "FIXA/ho3N"),
+		}
+		s.assignDepartureController(ac, &fp, &av.Airport{}, route, "KLGA", "13")
+
+		if fp.TrackingController != "1L" || ac.ControllerFrequency != "1L" {
+			t.Errorf("tracking=%q freq=%q, want both 1L", fp.TrackingController, ac.ControllerFrequency)
+		}
+		if fp.InboundHandoffController != "3N" {
+			t.Errorf("InboundHandoffController = %q, want 3N", fp.InboundHandoffController)
+		}
+	})
+}
+
+func TestFinalizeInboundOptionalInitialController(t *testing.T) {
+	makeSim := func(consolidation PositionConsolidation) *Sim {
+		lg := log.New(true, "error", t.TempDir())
+		s := NewTestSim(lg)
+		s.STARSComputer = makeSTARSComputer("TEST")
+		s.ERAMComputer = makeERAMComputer("ZNY", s.LocalCodePool)
+		s.State.ConfigurationId = "JFF"
+		s.ScenarioDefaultConsolidation = consolidation
+		s.ControlPositions = map[TCP]*av.Controller{"2A": {}, "2G": {}}
+		s.State.Controllers = map[ControlPosition]*av.Controller{"2A": {}, "2G": {}}
+		s.State.CurrentConsolidation = map[TCW]*TCPConsolidation{
+			"TCW_2A": {PrimaryTCP: "2A"},
+		}
+		if consolidation.IsHumanPosition("2G") {
+			s.State.CurrentConsolidation["TCW_2G"] = &TCPConsolidation{PrimaryTCP: "2G"}
+		}
+		s.State.FacilityAdaptation.FixPairConfiguration = &FixPairConfiguration{
+			Plans: map[string]string{"JFF": "JFK Finals"},
+			Assignments: FixPairAssignments{
+				Arrival: []FixPairAssignmentRow{
+					{FixPair: [2]string{"*", "JFK"}, TCP: map[string]TCP{"*": "2G"}},
+				},
+				Overflight: []FixPairAssignmentRow{
+					{FixPair: [2]string{"*", "*"}, TCP: map[string]TCP{"*": "2G"}},
+				},
+			},
+		}
+		return s
+	}
+
+	t.Run("arrival with omitted initial_controller resolves virtual TCP from fix pair", func(t *testing.T) {
+		s := makeSim(PositionConsolidation{"2A": nil}) // 2G is virtual
+		ac := MakeTestAircraft("AAL10", "22L")
+		ac.ArrivalAirport = "KJFK"
+		arr := &av.Arrival{Airports: []av.ICAOAirportCode{"KJFK"}}
+		if err := s.finalizeArrival(ac, arr, "", "FLOW"); err != nil {
+			t.Fatalf("finalizeArrival: %v", err)
+		}
+		if !ac.IsAssociated() {
+			t.Fatal("expected arrival owned by virtual 2G to associate at spawn")
+		}
+		if ac.FlightPlan.TrackingController != "2G" || ac.ControllerFrequency != "2G" {
+			t.Errorf("tracking=%q freq=%q, want both 2G", ac.FlightPlan.TrackingController, ac.ControllerFrequency)
+		}
+	})
+
+	t.Run("arrival with omitted initial_controller resolves human TCP from fix pair", func(t *testing.T) {
+		s := makeSim(PositionConsolidation{"2A": nil, "2G": nil}) // 2G is human
+		ac := MakeTestAircraft("AAL11", "22L")
+		ac.ArrivalAirport = "KJFK"
+		arr := &av.Arrival{Airports: []av.ICAOAirportCode{"KJFK"}}
+		if err := s.finalizeArrival(ac, arr, "", "FLOW"); err != nil {
+			t.Fatalf("finalizeArrival: %v", err)
+		}
+		if ac.ControllerFrequency != "2G" {
+			t.Errorf("freq = %q, want 2G", ac.ControllerFrequency)
+		}
+		fp := s.STARSComputer.lookupFlightPlanByACID(ACID(ac.ADSBCallsign))
+		if fp == nil || fp.TrackingController != "2G" {
+			t.Errorf("unassociated fp = %+v, want TrackingController=2G", fp)
+		}
+	})
+
+	t.Run("overflight with omitted initial_controller resolves TCP from fix pair", func(t *testing.T) {
+		s := makeSim(PositionConsolidation{"2A": nil}) // 2G is virtual
+		ac := MakeTestAircraft("AAL12", "22L")
+		of := &av.Overflight{TypeOfFlight: av.FlightTypeOverflight}
+		if err := s.finalizeOverflight(ac, of, "FLOW"); err != nil {
+			t.Fatalf("finalizeOverflight: %v", err)
+		}
+		if !ac.IsAssociated() {
+			t.Fatal("expected overflight owned by virtual 2G to associate at spawn")
+		}
+		if ac.FlightPlan.TrackingController != "2G" || ac.ControllerFrequency != "2G" {
+			t.Errorf("tracking=%q freq=%q, want both 2G", ac.FlightPlan.TrackingController, ac.ControllerFrequency)
+		}
+	})
+}
+
 func TestFacilityConfigRejectsSTARSAssignments(t *testing.T) {
 	makeFC := func(tcp TCP) *FacilityConfig {
 		return &FacilityConfig{

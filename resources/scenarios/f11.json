@@ -5961,15 +5961,13 @@
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 1500,
             "departure_controller": "1V",
-            "waypoints": "KORL-25/h070/@d4.0/h100/@d3.8/h100/c3000/@d2.5/h100/c4000/ho",
-            "handoff_controller": "1E"
+            "waypoints": "KORL-25/h070/@d4.0/h100/@d3.8/h100/c3000/@d2.5/h100/c4000/ho1E"
           },
           "VIZTA,RDSOX,OSPRY,FSHUN": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 1500,
             "departure_controller": "1D",
-            "waypoints": "KORL-25/h070/@a700+/l290/@d8.3/h290/c5000/@a3000+/h290/ho",
-            "handoff_controller": "1W"
+            "waypoints": "KORL-25/h070/@a700+/l290/@d8.3/h290/c5000/@a3000+/h290/ho1W"
           }
         },
         "25.SAT": {
@@ -5977,15 +5975,13 @@
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 1500,
             "departure_controller": "1V",
-            "waypoints": "KORL-7/h250/@d3.0/r350/c2000/@d7.5/h090/@d16.0/h090/c5000/@a3500+/h090/ho",
-            "handoff_controller": "1E"
+            "waypoints": "KORL-7/h250/@d3.0/r350/c2000/@d7.5/h090/@d16.0/h090/c5000/@a3500+/h090/ho1E"
           },
           "VIZTA,RDSOX,OSPRY,FSHUN": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 1500,
             "departure_controller": "1D",
-            "waypoints": "KORL-7 BELZR TOLLZ/c5000/h290/@a3000+/h290/ho",
-            "handoff_controller": "1W"
+            "waypoints": "KORL-7 BELZR TOLLZ/c5000/h290/@a3000+/h290/ho1W"
           }
         }
       },
@@ -7698,15 +7694,13 @@
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
             "departure_controller": "1V",
-            "waypoints": "KSFB-27R/h080/@d3.0/h155/c5000/@a3500+/h155/ho",
-            "handoff_controller": "1E"
+            "waypoints": "KSFB-27R/h080/@d3.0/h155/c5000/@a3500+/h155/ho1E"
           },
           "VIZTA,RDSOX,OSPRY,FSHUN,GUURR": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
             "departure_controller": "1V",
-            "waypoints": "KSFB-27R/h080/@d2.0/l340/c8000/@a5000+/h340/ho",
-            "handoff_controller": "1E"
+            "waypoints": "KSFB-27R/h080/@d2.0/l340/c8000/@a5000+/h340/ho1E"
           },
           "WORMS": {
             "aircraft": ["jet", "turboprop"],
@@ -7719,21 +7713,16 @@
           "DDANY": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1V",
-            "waypoints": "KSFB-27R/h080/@d3.0/h120/c5000/@a3500+/h120/ho",
-            "handoff_controller": "1E"
+            "waypoints": "KSFB-27R/h080/@d3.0/h120/c5000/@a3500+/h120/ho1E"
           },
           "VIZTA,RDSOX,OSPRY,FSHUN,GUURR": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1V",
-            "waypoints": "KSFB-27R/h080/@d2.0/l320/c5000/@a3500+/h320/ho",
-            "handoff_controller": "1E"
+            "waypoints": "KSFB-27R/h080/@d2.0/l320/c5000/@a3500+/h320/ho1E"
           },
           "WORMS": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1V",
             "waypoints": "KSFB-27R/h080/@a1200+/c11000 WORMS/ho31N"
           }
         },
@@ -7741,21 +7730,16 @@
           "DDANY": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1V",
-            "waypoints": "KSFB-9L/h280/@d3.0/r010/c5000/@d4.5/h095/@d12.0/h155/@a3500+/h155/ho",
-            "handoff_controller": "1E"
+            "waypoints": "KSFB-9L/h280/@d3.0/r010/c5000/@d4.5/h095/@d12.0/h155/@a3500+/h155/ho1E"
           },
           "VIZTA,RDSOX,OSPRY,FSHUN,GUURR": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1V",
-            "waypoints": "KSFB-9L/h280/@a1200+/h300/c5000/@a3500+/h300/ho",
-            "handoff_controller": "1W"
+            "waypoints": "KSFB-9L/h280/@a1200+/h300/c5000/@a3500+/h300/ho1W"
           },
           "WORMS": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1V",
             "waypoints": "KSFB-9L/h280/@d3.0/c11000 WORMS/ho31N"
           }
         }
@@ -9456,25 +9440,19 @@
           "WORMS,DDANY": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1D",
-            "waypoints": "KISM-33/h150/@d5.0/h120/c5000/@a3000+/h120/ho",
-            "handoff_controller": "1E"
+            "waypoints": "KISM-33/h150/@d5.0/h120/c5000/@a3000+/h120/ho1E"
           },
           "VIZTA,RDSOX,FSHUN": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1D",
-            "waypoints": "KISM-33/h150/@a1000+/h200/c5000/@a3000+/h200/ho",
-            "handoff_controller": "1W"
+            "waypoints": "KISM-33/h150/@a1000+/h200/c5000/@a3000+/h200/ho1W"
           }
         },
         "33.SAT": {
           "WORMS,DDANY,VIZTA,RDSOX,FSHUN": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1D",
-            "waypoints": "KISM-15/h330/@a1000+/h300/c4000/@d5.0/h300/c5000/ho",
-            "handoff_controller": "1W"
+            "waypoints": "KISM-15/h330/@a1000+/h300/c4000/@d5.0/h300/c5000/ho1W"
           }
         }
       },
@@ -9974,18 +9952,14 @@
           "WORMS,DDANY,VIZTA,RDSOX,OSPRY,FSHUN,DADES": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1N",
-            "waypoints": "KLEE-31/h130/@a1000+/h150/c3000/@d4.0/h150/c5000/ho",
-            "handoff_controller": "1W"
+            "waypoints": "KLEE-31/h130/@a1000+/h150/c3000/@d4.0/h150/c5000/ho1W"
           }
         },
         "31.SAT": {
           "WORMS,DDANY,VIZTA,RDSOX,OSPRY,FSHUN,DADES": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1N",
-            "waypoints": "KLEE-13/h310/@a1000+/r150/c3000/@d5.0/h150/c5000/ho",
-            "handoff_controller": "1W"
+            "waypoints": "KLEE-13/h310/@a1000+/r150/c3000/@d5.0/h150/c5000/ho1W"
           }
         }
       },
@@ -10919,18 +10893,14 @@
           "WORMS,VIZTA,FSHUN,VALKA,DEARY": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1K",
-            "waypoints": "KTIX-36/h180/@a1200+/c5000 N028.26.02.400,W080.57.07.200/ho PRESK/ph",
-            "handoff_controller": "1E"
+            "waypoints": "KTIX-36/h180/@a1200+/c5000 N028.26.02.400,W080.57.07.200/ho1E PRESK/ph"
           }
         },
         "36.SAT": {
           "WORMS,VIZTA,FSHUN,VALKA,DEARY": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1K",
-            "waypoints": "KTIX-18/h360/@a1200+/c5000 N028.26.02.400,W080.57.07.200/ho PRESK/ph",
-            "handoff_controller": "1E"
+            "waypoints": "KTIX-18/h360/@a1200+/c5000 N028.26.02.400,W080.57.07.200/ho1E PRESK/ph"
           }
         }
       },
@@ -11693,18 +11663,14 @@
           "WORMS,RDSOX,VALKA,APOLO": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1A",
-            "waypoints": "KMLB-27L/h090/@a1200+/c5000 N028.12.18.000,W080.51.36.000/ho PRESK/ph",
-            "handoff_controller": "1E"
+            "waypoints": "KMLB-27L/h090/@a1200+/c5000 N028.12.18.000,W080.51.36.000/ho1E PRESK/ph"
           }
         },
         "27L.SAT": {
           "WORMS,RDSOX,VALKA,APOLO": {
             "aircraft": ["jet", "turboprop"],
             "cleared_altitude": 2000,
-            "departure_controller": "1A",
-            "waypoints": "KMLB-9R/h270/@a1200+/c5000 N028.12.18.000,W080.51.36.000/ho PRESK/ph",
-            "handoff_controller": "1E"
+            "waypoints": "KMLB-9R/h270/@a1200+/c5000 N028.12.18.000,W080.51.36.000/ho1E PRESK/ph"
           }
         }
       },
@@ -16242,7 +16208,6 @@
         {
           "star": "GRNCH5",
           "initial_altitude": 11000,
-          "initial_controller": "1L",
           "is_rnav": true,
           "initial_speed": 250,
           "expect_approach": "I8R",
@@ -16520,7 +16485,6 @@
         {
           "star": "GRNCH5",
           "initial_altitude": 11000,
-          "initial_controller": "1L",
           "is_rnav": true,
           "initial_speed": 250,
           "expect_approach": "I8R",
@@ -16794,7 +16758,6 @@
         {
           "star": "GRNCH5",
           "initial_altitude": 11000,
-          "initial_controller": "1L",
           "is_rnav": true,
           "initial_speed": 250,
           "expect_approach": "I7R",
@@ -17072,7 +17035,6 @@
         {
           "star": "GRNCH5",
           "initial_altitude": 11000,
-          "initial_controller": "1L",
           "is_rnav": true,
           "initial_speed": 250,
           "expect_approach": "RY6L",
@@ -17713,7 +17675,6 @@
           "initial_altitude": 10000,
           "is_rnav": true,
           "initial_speed": 250,
-          "initial_controller": "1B",
           "expect_approach": "I7L",
           "scratchpad": "IE",
           "waypoints": "BGBBY GTOUT/a9000-11000/ho1M TUGLE BANYA/a7000/s210",
@@ -18075,7 +18036,6 @@
           "initial_altitude": 10000,
           "is_rnav": true,
           "initial_speed": 250,
-          "initial_controller": "1B",
           "expect_approach": "I7L",
           "scratchpad": "IE",
           "waypoints": "BGBBY GTOUT/a9000-11000/ho1M TUGLE BANYA/a7000/s210",
@@ -18433,7 +18393,6 @@
           "initial_altitude": 10000,
           "is_rnav": true,
           "initial_speed": 250,
-          "initial_controller": "1B",
           "expect_approach": "I7R",
           "scratchpad": "IZ",
           "waypoints": "BGBBY GTOUT/a9000-11000/ho1M TUGLE/h250/d8000/s210",
@@ -18795,7 +18754,6 @@
           "initial_altitude": 10000,
           "is_rnav": true,
           "initial_speed": 250,
-          "initial_controller": "1B",
           "expect_approach": "I5R",
           "scratchpad": "IE",
           "waypoints": "HIGGZ/a10000/s250 VOSSS/a8000+/s230/ho1M SUNDE/a6000+ CUBAL/a5000/s210/h186",
@@ -22050,7 +22008,6 @@
         {
           "star": "MINEE6",
           "initial_altitude": 10000,
-          "initial_controller": "1L",
           "initial_speed": 280,
           "waypoints": "DOWNN MOANS/h010/d6000/ho1D",
           "airports": ["KCOI", "KISM", "KLEE", "KORL", "KSFB", "KTIX"],
@@ -22778,7 +22735,6 @@
         {
           "star": "MUNGI1",
           "initial_altitude": 11000,
-          "initial_controller": "1B",
           "initial_speed": 250,
           "is_rnav": true,
           "expect_approach": "I7L",
@@ -22881,7 +22837,6 @@
         {
           "star": "MUNGI1",
           "initial_altitude": 8000,
-          "initial_controller": "1B",
           "initial_speed": 250,
           "is_rnav": true,
           "expect_approach": "I5R",
@@ -22984,7 +22939,6 @@
         {
           "star": "MUNGI1",
           "initial_altitude": 8000,
-          "initial_controller": "1B",
           "initial_speed": 250,
           "is_rnav": true,
           "expect_approach": "I5L",
@@ -23083,7 +23037,6 @@
         {
           "star": "MUNGI1",
           "initial_altitude": 8000,
-          "initial_controller": "1B",
           "initial_speed": 250,
           "is_rnav": true,
           "expect_approach": "I5R",
@@ -24255,7 +24208,6 @@
         {
           "star": "PRICY5",
           "initial_altitude": 11000,
-          "initial_controller": "1L",
           "initial_speed": 280,
           "expect_approach": "I8R",
           "is_rnav": true,
@@ -24436,7 +24388,6 @@
         {
           "star": "PRICY5",
           "initial_altitude": 11000,
-          "initial_controller": "1L",
           "initial_speed": 250,
           "expect_approach": "RY6L",
           "is_rnav": true,
@@ -24617,7 +24568,6 @@
         {
           "star": "PRICY5",
           "initial_altitude": 11000,
-          "initial_controller": "1L",
           "initial_speed": 250,
           "expect_approach": "I5L",
           "is_rnav": true,
@@ -24794,7 +24744,6 @@
         {
           "star": "PRICY5",
           "initial_altitude": 11000,
-          "initial_controller": "1L",
           "initial_speed": 250,
           "expect_approach": "RY6L",
           "is_rnav": true,
@@ -25422,7 +25371,6 @@
         {
           "star": "PRICY5",
           "initial_altitude": 19000,
-          "initial_controller": "1L",
           "initial_speed": 280,
           "waypoints": "BULKS/a19000/s280 PRICY/a13000-16000/s250/d6000 BOCCE/h010/ho1D",
           "airports": ["KISM", "KLEE", "KMLB", "KORL", "KSFB"],
@@ -33104,11 +33052,10 @@
         {
           "star": "MUNGI1",
           "initial_altitude": 19000,
-          "initial_controller": "1B",
           "initial_speed": 280,
           "is_rnav": true,
           "aircraft": ["jet", "turboprop"],
-          "waypoints": "CHEFS/a19000-21000/s280 MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000/ho N028.03.59.241,W081.08.51.930 N028.02.24.000,W081.21.00.000/d5000/s230 N028.00.36.000,W081.36.00.000/d4000 N028.01.48.000,W081.53.24.000/d4000 KNEED/d4000 RDSOX/d4000/ho1N INPIN/d4000/s210 N028.45.00.000,W081.38.24.000/d4000 N028.55.48.000,W081.27.00.000/d4000 N028.55.48.000,W081.04.48.000/d3000 VOFOS/d2000 UXFIM/d1600/s180 UTIMY/d100/s150 KSFB-27R/delete",
+          "waypoints": "CHEFS/a19000-21000/s280 MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000/ho1E N028.03.59.241,W081.08.51.930 N028.02.24.000,W081.21.00.000/d5000/s230 N028.00.36.000,W081.36.00.000/d4000 N028.01.48.000,W081.53.24.000/d4000 KNEED/d4000 RDSOX/d4000/ho1N INPIN/d4000/s210 N028.45.00.000,W081.38.24.000/d4000 N028.55.48.000,W081.27.00.000/d4000 N028.55.48.000,W081.04.48.000/d3000 VOFOS/d2000 UXFIM/d1600/s180 UTIMY/d100/s150 KSFB-27R/delete",
           "airports": ["KSFB"],
           "airlines": {
             "KSFB": [
@@ -33249,11 +33196,10 @@
         {
           "star": "MUNGI1",
           "initial_altitude": 19000,
-          "initial_controller": "1B",
           "initial_speed": 280,
           "is_rnav": true,
           "aircraft": ["jet", "turboprop"],
-          "waypoints": "CHEFS/a19000-21000/s280 MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000/ho N028.03.59.241,W081.08.51.930 N028.02.24.000,W081.21.00.000/d5000/s230 N028.00.36.000,W081.36.00.000/d4000 N028.01.48.000,W081.53.24.000/d4000 KNEED/d4000 RDSOX/d4000/ho1N N028.33.36.000,W081.48.00.000/d4000/s210 N028.38.24.000,W081.37.12.000/d3000 IPNEC/d2000 UGMAH/d1600/s180 OLNAF/d100/s150 KSFB-9L/delete",
+          "waypoints": "CHEFS/a19000-21000/s280 MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000/ho1E N028.03.59.241,W081.08.51.930 N028.02.24.000,W081.21.00.000/d5000/s230 N028.00.36.000,W081.36.00.000/d4000 N028.01.48.000,W081.53.24.000/d4000 KNEED/d4000 RDSOX/d4000/ho1N N028.33.36.000,W081.48.00.000/d4000/s210 N028.38.24.000,W081.37.12.000/d3000 IPNEC/d2000 UGMAH/d1600/s180 OLNAF/d100/s150 KSFB-9L/delete",
           "airports": ["KSFB"],
           "airlines": {
             "KSFB": [
@@ -33536,11 +33482,10 @@
         {
           "star": "BITHO7",
           "initial_altitude": 17000,
-          "initial_controller": "1B",
           "initial_speed": 250,
           "is_rnav": true,
           "aircraft": ["jet", "turboprop"],
-          "waypoints": "OMN LAMMA/a15000/d10000 JESUP COZMO/ho BITHO N028.32.59.317,W081.01.51.895/d6000/s230/ho1A N028.27.36.000,W081.00.07.200/d6000 N028.21.36.000,W080.58.01.200/d4000 N028.13.12.000,W080.45.00.000/d3000/s210 IGMIF/d2000/s180 ZUVOM/d1500 JENOV/d100/s150 KMLB-27L/delete",
+          "waypoints": "OMN LAMMA/a15000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/s230/ho1A N028.27.36.000,W081.00.07.200/d6000 N028.21.36.000,W080.58.01.200/d4000 N028.13.12.000,W080.45.00.000/d3000/s210 IGMIF/d2000/s180 ZUVOM/d1500 JENOV/d100/s150 KMLB-27L/delete",
           "airports": ["KMLB"],
           "airlines": {
             "KMLB": [
@@ -33607,11 +33552,10 @@
         {
           "star": "BITHO7",
           "initial_altitude": 17000,
-          "initial_controller": "1B",
           "initial_speed": 250,
           "is_rnav": true,
           "aircraft": ["jet", "turboprop"],
-          "waypoints": "OMN LAMMA/a15000/d10000 JESUP COZMO/ho BITHO N028.32.59.317,W081.01.51.895/d6000/s230/ho1A N028.27.36.000,W081.00.07.200/d6000 N028.21.36.000,W080.58.01.200/d6000 N028.13.12.000,W080.55.04.800/d6000 DEARY/d4000/s210 N028.01.12.000,W080.57.00.000/d3000 SUROY/d2000 FIBOP/d100/s150 KMLB-9R/delete",
+          "waypoints": "OMN LAMMA/a15000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/s230/ho1A N028.27.36.000,W081.00.07.200/d6000 N028.21.36.000,W080.58.01.200/d6000 N028.13.12.000,W080.55.04.800/d6000 DEARY/d4000/s210 N028.01.12.000,W080.57.00.000/d3000 SUROY/d2000 FIBOP/d100/s150 KMLB-9R/delete",
           "airports": ["KMLB"],
           "airlines": {
             "KMLB": [
@@ -33732,11 +33676,10 @@
         {
           "star": "BITHO7",
           "initial_altitude": 13000,
-          "initial_controller": "1B",
           "initial_speed": 250,
           "is_rnav": true,
           "aircraft": ["jet", "turboprop"],
-          "waypoints": "OMN LAMMA/a12000/d10000 JESUP COZMO/ho BITHO N028.32.59.317,W081.01.51.895/d6000/s230/ho1K N028.27.36.000,W081.00.07.200/d6000 N028.21.36.000,W080.58.01.200/d6000 N028.16.48.000,W080.55.48.000/d6000 LOUSA/d4000/s210 N028.33.00.000,W080.52.48.000/d3000 MALET/d2000 CUTON/d1600/s180 POPHY/d100/s150 KTIX-18/delete",
+          "waypoints": "OMN LAMMA/a12000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/s230/ho1K N028.27.36.000,W081.00.07.200/d6000 N028.21.36.000,W080.58.01.200/d6000 N028.16.48.000,W080.55.48.000/d6000 LOUSA/d4000/s210 N028.33.00.000,W080.52.48.000/d3000 MALET/d2000 CUTON/d1600/s180 POPHY/d100/s150 KTIX-18/delete",
           "airports": ["KTIX"],
           "airlines": {
             "KTIX": [
@@ -33840,11 +33783,10 @@
         {
           "star": "BITHO7",
           "initial_altitude": 13000,
-          "initial_controller": "1B",
           "initial_speed": 250,
           "is_rnav": true,
           "aircraft": ["jet", "turboprop"],
-          "waypoints": "OMN LAMMA/a12000/d10000 JESUP COZMO/ho BITHO N028.32.59.317,W081.01.51.895/d6000/s230/ho1K N028.27.36.000,W081.00.07.200/d6000 N028.21.36.000,W080.58.01.200/d6000 N028.16.48.000,W080.55.48.000/d6000 N028.10.48.000,W080.54.00.000/d4000/s210 N028.10.48.000,W080.48.00.000/d3000 AWINY/d2000/s180 LILAZ/d100/s150 KTIX-36/delete",
+          "waypoints": "OMN LAMMA/a12000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/s230/ho1K N028.27.36.000,W081.00.07.200/d6000 N028.21.36.000,W080.58.01.200/d6000 N028.16.48.000,W080.55.48.000/d6000 N028.10.48.000,W080.54.00.000/d4000/s210 N028.10.48.000,W080.48.00.000/d3000 AWINY/d2000/s180 LILAZ/d100/s150 KTIX-36/delete",
           "airports": ["KTIX"],
           "airlines": {
             "KTIX": [
@@ -33897,7 +33839,7 @@
           "initial_controller": "Z67",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "BULKS/a19000-20000/s280/ho1L PRICY/a13000/s250 OTKEE/a11000/h360/d9000/@d3.0/h360/po1W/@d4.0/h360/ho/d6000",
+          "waypoints": "BULKS/a19000-20000/s280/ho1L PRICY/a13000/s250 OTKEE/a11000/h360/d9000/@d3.0/h360/po1W/@d4.0/h360/ho1D/d6000",
           "airports": ["KISM", "KLEE", "KMLB", "KORL", "KSFB", "X04", "X23", "X59", "KCOI"],
           "airlines": {
             "KISM": [
@@ -34470,7 +34412,7 @@
           "initial_controller": "Z67",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "BULKS/a19000-20000/s280/ho1L PRICY/a13000/s250/d6000/po1W OTKEE/h360/ho",
+          "waypoints": "BULKS/a19000-20000/s280/ho1L PRICY/a13000/s250/d6000/po1W OTKEE/h360/ho1D",
           "airports": ["KISM", "KLEE", "KMLB", "KORL", "KSFB", "X04", "X23", "X59", "KCOI"],
           "airlines": {
             "KISM": [
@@ -35043,7 +34985,7 @@
           "initial_controller": "Z67",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "FAZES/ho1L MOANS/a13000/s250/d9000 JOKRS/d9000 N028.02.14.678,W081.41.39.444/po1W N028.02.29.750,W081.38.11.967/d6000/ho",
+          "waypoints": "FAZES/ho1L MOANS/a13000/s250/d9000 JOKRS/d9000 N028.02.14.678,W081.41.39.444/po1W N028.02.29.750,W081.38.11.967/d6000/ho1D",
           "airports": ["KISM", "KLEE", "KORL", "KSFB", "X04", "X23"],
           "airlines": {
             "KISM": [
@@ -35534,7 +35476,7 @@
           "initial_controller": "Z67",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "FAZES/ho1L MOANS/a13000/s250/d9000 JOKRS/d9000 N028.02.38.944,W081.37.28.709/ho",
+          "waypoints": "FAZES/ho1L MOANS/a13000/s250/d9000 JOKRS/d9000 N028.02.38.944,W081.37.28.709/ho1D",
           "airports": ["KMLB", "X59", "KCOI"],
           "airlines": {
             "KMLB": [
@@ -35715,7 +35657,7 @@
           "initial_controller": "Z67",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "FAZES/ho1L MOANS/a13000/s250/d9000 JOKRS/d6000/po1W N028.17.39.514,W081.45.56.991/ho/h360",
+          "waypoints": "FAZES/ho1L MOANS/a13000/s250/d9000 JOKRS/d6000/po1W N028.17.39.514,W081.45.56.991/ho1D/h360",
           "airports": ["KISM", "KLEE", "KMLB", "KORL", "KSFB", "X04", "X23", "X59", "KCOI"],
           "airlines": {
             "KISM": [
@@ -36376,7 +36318,7 @@
           "initial_controller": "Z23",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "DOWNN/ho1L N027.45.00.000,W081.45.00.000/s250/d9000 MOANS/po1W/d9000 N028.13.05.467,W081.47.56.962/ho/d6000",
+          "waypoints": "DOWNN/ho1L N027.45.00.000,W081.45.00.000/s250/d9000 MOANS/po1W/d9000 N028.13.05.467,W081.47.56.962/ho1D/d6000",
           "airports": ["KCOI", "KISM", "KLEE", "KORL", "KSFB", "KTIX", "X04", "X23", "X21", "X59"],
           "airlines": {
             "KCOI": [
@@ -37131,7 +37073,7 @@
           "initial_controller": "Z23",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "DOWNN/ho1L N027.45.00.000,W081.45.00.000/s250/d6000 MOANS N028.06.36.000,W081.50.24.000/po1W N028.09.52.066,W081.44.42.586/ho",
+          "waypoints": "DOWNN/ho1L N027.45.00.000,W081.45.00.000/s250/d6000 MOANS N028.06.36.000,W081.50.24.000/po1W N028.09.52.066,W081.44.42.586/ho1D",
           "airports": ["KCOI", "KISM", "KLEE", "KORL", "KSFB", "KTIX", "X04", "X23", "X21", "X59"],
           "airlines": {
             "KCOI": [
@@ -37886,7 +37828,7 @@
           "initial_controller": "Z46",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "CHEFS/a19000-21000/s280/ho1B MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000 N028.01.44.507,W081.06.11.145/po1E N028.03.59.241,W081.08.51.930/h270/d6000/ho",
+          "waypoints": "CHEFS/a19000-21000/s280/ho1B MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000 N028.01.44.507,W081.06.11.145/po1E N028.03.59.241,W081.08.51.930/h270/d6000/ho1V",
           "airports": ["KISM", "KLEE", "X04", "X23"],
           "airlines": {
             "KISM": [
@@ -38209,7 +38151,7 @@
           "initial_controller": "Z46",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "CHEFS/a19000-21000/s280/ho1B MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000/po1E N028.06.44.722,W081.04.15.130/h020/d6000/ho",
+          "waypoints": "CHEFS/a19000-21000/s280/ho1B MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000/po1E N028.06.44.722,W081.04.15.130/h020/d6000/ho1V",
           "airports": ["KORL", "KSFB"],
           "airlines": {
             "KORL": [
@@ -38482,7 +38424,7 @@
           "initial_controller": "Z46",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "CHEFS/a19000-21000/s280/ho1B MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000/ho1E N028.03.59.241,W081.08.51.930/h270/d6000/ho",
+          "waypoints": "CHEFS/a19000-21000/s280/ho1B MOOTS/a15000+/d11000 MUNGI/d9000/s250 N027.59.24.000,W081.03.36.000/ho1E N028.03.59.241,W081.08.51.930/h270/d6000/ho1V",
           "airports": ["KISM", "KLEE", "KORL", "KSFB", "X04", "X23"],
           "airlines": {
             "KISM": [
@@ -39067,7 +39009,7 @@
           "initial_controller": "Z23",
           "initial_speed": 250,
           "is_rnav": true,
-          "waypoints": "TRV MATLK/ho1E SLOAO/a6000 N028.01.19.190,W081.08.54.896/h270/d6000/ho",
+          "waypoints": "TRV MATLK/ho1E SLOAO/a6000 N028.01.19.190,W081.08.54.896/h270/d6000/ho1A",
           "airports": ["KISM", "KLEE", "X04", "X23"],
           "airlines": {
             "KISM": [
@@ -39206,7 +39148,7 @@
           "initial_controller": "Z23",
           "initial_speed": 250,
           "is_rnav": true,
-          "waypoints": "TRV MATLK/ho1E SLOAO/a6000 N028.06.44.722,W081.04.15.130/h020/d6000/ho",
+          "waypoints": "TRV MATLK/ho1E SLOAO/a6000 N028.06.44.722,W081.04.15.130/h020/d6000/ho1A",
           "airports": ["KORL", "KSFB"],
           "airlines": {
             "KORL": [
@@ -39285,7 +39227,7 @@
           "initial_controller": "Z23",
           "initial_speed": 250,
           "is_rnav": true,
-          "waypoints": "TRV MATLK/ho1E SLOAO/a6000 N028.01.12.000,W081.06.00.000 DORMS/h005/@d3.7/h023/ho",
+          "waypoints": "TRV MATLK/ho1E SLOAO/a6000 N028.01.12.000,W081.06.00.000 DORMS/h005/@d3.7/h023/ho1A",
           "airports": ["KCOI", "KTIX", "X21"],
           "airlines": {
             "KCOI": [
@@ -39396,7 +39338,7 @@
           "initial_controller": "Z23",
           "initial_speed": 250,
           "is_rnav": true,
-          "waypoints": "TRV MATLK/ho1B SLOAO/a6000 N028.01.19.190,W081.08.54.896/d6000/ho/h270",
+          "waypoints": "TRV MATLK/ho1B SLOAO/a6000 N028.01.19.190,W081.08.54.896/d6000/ho1A/h270",
           "airports": ["KISM", "KLEE", "KORL", "KSFB", "X04", "X23"],
           "airlines": {
             "KISM": [
@@ -39603,7 +39545,7 @@
           "initial_controller": "Z23",
           "initial_speed": 250,
           "is_rnav": true,
-          "waypoints": "TRV MATLK/ho1B SLOAO/a6000 N028.01.12.000,W081.06.00.000/po1E DORMS/h005/@d3.7/h023/ho",
+          "waypoints": "TRV MATLK/ho1B SLOAO/a6000 N028.01.12.000,W081.06.00.000/po1E DORMS/h005/@d3.7/h023/ho1A",
           "airports": ["KCOI", "KTIX", "X21"],
           "airlines": {
             "KCOI": [
@@ -40008,7 +39950,7 @@
               }
             ]
           },
-          "waypoints": "WANDD/d5000/ho1L N029.02.42.000,W081.59.24.000/ho SHREK STNKY/h115"
+          "waypoints": "WANDD/d5000/ho1L N029.02.42.000,W081.59.24.000/ho1N SHREK STNKY/h115"
         }
       ]
     },
@@ -40314,7 +40256,7 @@
               }
             ]
           },
-          "waypoints": "WANDD/d5000/ho1L N029.02.42.000,W081.59.24.000/ho SHREK STNKY/h115"
+          "waypoints": "WANDD/d5000/ho1L N029.02.42.000,W081.59.24.000/ho1N SHREK STNKY/h115"
         }
       ]
     },
@@ -40326,7 +40268,7 @@
           "initial_controller": "C15",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "BRKWL/ho1L JAFAR/d11000 RINGG FLIPY/s250/d9000/ho1W N028.42.00.000,W081.49.48.000/ho/h180",
+          "waypoints": "BRKWL/ho1L JAFAR/d11000 RINGG FLIPY/s250/d9000/ho1W N028.42.00.000,W081.49.48.000/ho1D/h180",
           "airports": ["KISM", "KORL", "X04", "X23"],
           "airlines": {
             "KISM": [
@@ -40609,7 +40551,7 @@
           "initial_controller": "C15",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "BRKWL/ho1L JAFAR/d11000 RINGG FLIPY/s250/d9000/ho1W N028.42.00.000,W081.49.48.000/ho/h180",
+          "waypoints": "BRKWL/ho1L JAFAR/d11000 RINGG FLIPY/s250/d9000/ho1W N028.42.00.000,W081.49.48.000/ho1D/h180",
           "airports": ["KISM", "KORL", "X04", "X23"],
           "airlines": {
             "KISM": [
@@ -40892,7 +40834,7 @@
           "initial_controller": "C58",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "FORYU/a13000+/ho1B SNFLD/a10000+/d9000 JRRYY SECOY/a9000/s250 N028.46.48.000,W081.00.00.000/ho1E N028.37.12.000,W080.59.24.000/d6000/s230 N028.33.38.785,W080.59.10.588/ho/h180",
+          "waypoints": "FORYU/a13000+/ho1B SNFLD/a10000+/d9000 JRRYY SECOY/a9000/s250 N028.46.48.000,W081.00.00.000/ho1E N028.37.12.000,W080.59.24.000/d6000/s230 N028.33.38.785,W080.59.10.588/ho1A/h180",
           "airports": ["KISM"],
           "airlines": {
             "KISM": [
@@ -40990,7 +40932,7 @@
           "initial_controller": "C58",
           "initial_speed": 280,
           "is_rnav": true,
-          "waypoints": "FORYU/a13000+/ho1B SNFLD/a10000+/d9000 JRRYY SECOY/a9000/s250 N028.46.48.000,W081.00.00.000/ho1E N028.37.12.000,W080.59.24.000/d6000/s230 N028.33.38.785,W080.59.10.588/ho/h180",
+          "waypoints": "FORYU/a13000+/ho1B SNFLD/a10000+/d9000 JRRYY SECOY/a9000/s250 N028.46.48.000,W081.00.00.000/ho1E N028.37.12.000,W080.59.24.000/d6000/s230 N028.33.38.785,W080.59.10.588/ho1A/h180",
           "airports": ["KISM"],
           "airlines": {
             "KISM": [
@@ -41088,7 +41030,7 @@
           "initial_controller": "Z02",
           "initial_speed": 310,
           "is_rnav": true,
-          "waypoints": "BEAUX/ho1R SURFR/a14000/s250/d6000/h250/ho",
+          "waypoints": "BEAUX/ho1R SURFR/a14000/s250/d6000/h250/ho1V",
           "airports": ["KISM", "KLEE", "KORL", "KSFB", "X04", "X23"],
           "airlines": {
             "KISM": [
@@ -41295,7 +41237,7 @@
           "initial_controller": "Z02",
           "initial_speed": 310,
           "is_rnav": true,
-          "waypoints": "BEAUX/ho1R SURFR/a14000/s250/d6000/h250/ho",
+          "waypoints": "BEAUX/ho1R SURFR/a14000/s250/d6000/h250/ho1V",
           "airports": ["KISM", "KLEE", "KORL", "KSFB", "X04", "X23"],
           "airlines": {
             "KISM": [
@@ -41502,7 +41444,7 @@
           "initial_controller": "C58",
           "initial_speed": 250,
           "is_rnav": true,
-          "waypoints": "OMN/ho1B LAMMA/a15000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/ho/h170",
+          "waypoints": "OMN/ho1B LAMMA/a15000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/ho1A/h170",
           "airports": ["KCOI", "KMLB", "X59"],
           "airlines": {
             "KCOI": [
@@ -41632,7 +41574,7 @@
           "initial_controller": "C58",
           "initial_speed": 250,
           "is_rnav": true,
-          "waypoints": "OMN/ho1B LAMMA/a15000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/ho/h170",
+          "waypoints": "OMN/ho1B LAMMA/a15000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/ho1A/h170",
           "airports": ["KCOI", "KMLB", "X59"],
           "airlines": {
             "KCOI": [
@@ -41762,7 +41704,7 @@
           "initial_controller": "C58",
           "initial_speed": 250,
           "is_rnav": true,
-          "waypoints": "OMN/ho1B LAMMA/a12000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/ho/h170",
+          "waypoints": "OMN/ho1B LAMMA/a12000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/ho1K/h170",
           "airports": ["KTIX", "X21"],
           "airlines": {
             "KTIX": [
@@ -41837,7 +41779,7 @@
           "initial_controller": "C58",
           "initial_speed": 250,
           "is_rnav": true,
-          "waypoints": "OMN/ho1B LAMMA/a12000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/ho/h170",
+          "waypoints": "OMN/ho1B LAMMA/a12000/d10000 JESUP COZMO/ho1E BITHO N028.32.59.317,W081.01.51.895/d6000/ho1K/h170",
           "airports": ["KTIX", "X21"],
           "airlines": {
             "KTIX": [

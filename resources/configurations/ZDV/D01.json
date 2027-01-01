@@ -1342,18 +1342,13 @@
           {
             "fix_pair": ["ALE", "DEN"],
             "tcp": {
-              "ALL": "1G",
-              "FRE,FRW": "1W",
-              "FRN": "1E",
-              "FRS": "1O"
+              "*": "1G"
             }
           },
           {
             "fix_pair": ["CLA", "DEN"],
             "tcp": {
-              "ALL": "1X",
-              "FRE,FRW": "1W",
-              "FRN,FRS": "1E"
+              "*": "1X"
             }
           },
           {
@@ -1408,48 +1403,37 @@
           {
             "fix_pair": ["FLA", "DEN"],
             "tcp": {
-              "ALL": "1H",
-              "FRE,FRN,FRW": "1W",
-              "FRS": "1T"
+              "*": "1H"
             }
           },
           {
             "fix_pair": ["LAW", "DEN"],
             "tcp": {
-              "ALL": "1G",
-              "FRN,FRS": "1E",
-              "FRW": "1W"
+              "*": "1G"
             }
           },
           {
             "fix_pair": ["LON", "DEN"],
             "tcp": {
-              "ALL": "1H",
-              "FRE,FRN,FRS": "1W"
+              "*": "1H"
             }
           },
           {
             "fix_pair": ["NIX", "DEN"],
             "tcp": {
-              "ALL": "1X",
-              "FRN": "1O",
-              "FRS": "1E",
-              "FRW": "1W"
+              "*": "1X"
             }
           },
           {
             "fix_pair": ["SKI", "DEN"],
             "tcp": {
-              "ALL": "1I",
-              "FRE,FRN,FRS,FRW": "1W"
+              "*": "1I"
             }
           },
           {
             "fix_pair": ["TBA", "DEN"],
             "tcp": {
-              "ALL": "1I",
-              "FRE,FRS": "1W",
-              "FRN": "1T"
+              "*": "1I"
             }
           },
           {

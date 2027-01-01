@@ -71,23 +71,19 @@
         "27R": {
           "BANNG": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW RIGGZ RIVTT BANNG/ho",
-            "handoff_controller": "21"
+            "waypoints": "SLAWW RIGGZ RIVTT BANNG/ho21"
           },
           "HAALO": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW RIGGZ RIVTT HAALO/ho",
-            "handoff_controller": "21"
+            "waypoints": "SLAWW RIGGZ RIVTT HAALO/ho21"
           },
           "SMLTZ": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW RIGGZ RIVTT SMLTZ/ho",
-            "handoff_controller": "21"
+            "waypoints": "SLAWW RIGGZ RIVTT SMLTZ/ho21"
           },
           "VRSTY": {
             "cleared_altitude": 14000,
-            "waypoints": "SLAWW RIGGZ RIVTT VRSTY/ho",
-            "handoff_controller": "21"
+            "waypoints": "SLAWW RIGGZ RIVTT VRSTY/ho21"
           }
         }
       },

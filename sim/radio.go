@@ -393,7 +393,9 @@ func (s *Sim) processFutureFrequencyChanges() {
 			return true
 		})
 	for _, ac := range switched {
-		s.processDeferredContact(ac)
+		if !hasTransferCommsAhead(ac) {
+			s.processDeferredContact(ac)
+		}
 	}
 }
 
@@ -725,12 +727,20 @@ func (s *Sim) isFirstFacilityContact(fromPos ControlPosition) bool {
 	return s.State.IsExternalController(fromPos)
 }
 
+// hasTransferCommsAhead reports whether ac has a /tc waypoint remaining on its
+// route, which holds virtual-controller comms transfers until it is reached.
+func hasTransferCommsAhead(ac *Aircraft) bool {
+	return slices.ContainsFunc(ac.Nav.Waypoints,
+		func(wp av.Waypoint) bool { return wp.HasTransferCommsAction() })
+}
+
 // virtualControllerTransferComms handles the comms transfer when a handoff
 // from a virtual controller is accepted. If the pilot is currently on the
-// virtual's frequency, the transfer happens immediately; otherwise it is
-// deferred until the pilot arrives on the virtual's frequency.
+// virtual's frequency and no /tc point holds comms back, the transfer happens
+// immediately; otherwise it is deferred until the pilot arrives on the
+// virtual's frequency (or reaches /tc).
 func (s *Sim) virtualControllerTransferComms(ac *Aircraft, virtualTCP TCP, targetTCP TCP) {
-	if ac.ControllerFrequency == ControlPosition(virtualTCP) {
+	if ac.ControllerFrequency == ControlPosition(virtualTCP) && !hasTransferCommsAhead(ac) {
 		// Pilot is on the virtual's frequency right now.
 		if s.isVirtualController(targetTCP) {
 			// Virtual-to-virtual: instant frequency change, then check
@@ -742,9 +752,10 @@ func (s *Sim) virtualControllerTransferComms(ac *Aircraft, virtualTCP TCP, targe
 			s.enqueueControllerContact(ac, targetTCP, ControlPosition(virtualTCP), 0)
 		}
 	} else {
-		// Pilot hasn't reached the virtual's frequency yet. Store a
-		// deferred contact so that when the pilot does arrive, we send
-		// them onward to targetTCP.
+		// Pilot hasn't reached the virtual's frequency yet, or a /tc ahead
+		// holds comms until that waypoint. Store a deferred contact so that
+		// when the pilot arrives (or reaches /tc), we send them onward to
+		// targetTCP.
 		if s.DeferredContacts == nil {
 			s.DeferredContacts = make(map[av.ADSBCallsign]map[ControlPosition]TCP)
 		}
@@ -757,18 +768,19 @@ func (s *Sim) virtualControllerTransferComms(ac *Aircraft, virtualTCP TCP, targe
 
 // processDeferredContact checks whether the aircraft's current frequency
 // matches a deferred contact entry. If so, it triggers the transfer (instant
-// for virtual targets, enqueued for human targets) and removes the entry.
-func (s *Sim) processDeferredContact(ac *Aircraft) {
+// for virtual targets, enqueued for human targets), removes the entry, and
+// returns true.
+func (s *Sim) processDeferredContact(ac *Aircraft) bool {
 	if s.DeferredContacts == nil {
-		return
+		return false
 	}
 	m, ok := s.DeferredContacts[ac.ADSBCallsign]
 	if !ok {
-		return
+		return false
 	}
 	targetTCP, ok := m[ac.ControllerFrequency]
 	if !ok {
-		return
+		return false
 	}
 	delete(m, ac.ControllerFrequency)
 	if len(m) == 0 {
@@ -791,6 +803,7 @@ func (s *Sim) processDeferredContact(ac *Aircraft) {
 		// Virtual-to-human: realistic delay.
 		s.enqueueControllerContact(ac, targetTCP, ac.ControllerFrequency, 0)
 	}
+	return true
 }
 
 // enqueueDepartureContact adds a departure to the pending contacts queue.

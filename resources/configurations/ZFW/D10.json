@@ -782,30 +782,25 @@
             "fix_pair": ["BAC", "DAL"],
             "tcp": {
               "D10,DSA": "1D",
-              "DAW,EA1": "1S",
               "ME1": "1M"
             }
           },
           {
             "fix_pair": ["BER", "DFW"],
             "tcp": {
-              "D10,DSA": "1A",
-              "DF1,DF4,DF6": "1J"
+              "*": "1A"
             }
           },
           {
             "fix_pair": ["BOO", "DFW"],
             "tcp": {
-              "D10,DSA": "1Y",
-              "DF1,DF4,DF6": "1G"
+              "*": "1Y"
             }
           },
           {
             "fix_pair": ["BRD", "DFW"],
             "tcp": {
-              "10X,DNA": "1E",
-              "DF2": "1G",
-              "DF3,DF5,DFW": "1J"
+              "*": "1E"
             }
           },
           {
@@ -819,7 +814,6 @@
             "fix_pair": ["DRY", "DAL"],
             "tcp": {
               "10X,DNA": "1D",
-              "DA2,EAS": "1S",
               "ME4,MEA": "1M"
             }
           },
@@ -851,49 +845,42 @@
           {
             "fix_pair": ["JOV", "DFW"],
             "tcp": {
-              "10X,DNA": "1W",
-              "DF2,DF3,DF5,DFW": "1H"
+              "*": "1W"
             }
           },
           {
             "fix_pair": ["SEE", "DFW"],
             "tcp": {
-              "D10,DSA": "1E",
-              "DF1,DF4,DF6": "1H"
+              "*": "1E"
             }
           },
           {
             "fix_pair": ["SOK", "DFW"],
             "tcp": {
-              "10X,DNA": "1Y",
-              "DF2,DF3,DF5,DFW": "1H"
+              "*": "1Y"
             }
           },
           {
             "fix_pair": ["VKT", "DFW"],
             "tcp": {
-              "D10,DSA": "1W",
-              "DF1,DF4,DF6": "1G"
+              "*": "1W"
             }
           },
           {
             "fix_pair": ["WHI", "DFW"],
             "tcp": {
-              "10X,DNA": "1A",
-              "DF2,DF3,DF5,DFW": "1G"
+              "*": "1A"
             }
           },
           {
             "fix_pair": ["SWP", "*"],
             "tcp": {
-              "ME1,ME4,MEA": "1M",
-              "*": "1S"
+              "*": "1M"
             }
           },
           {
             "fix_pair": ["SAN", "*"],
             "tcp": {
-              "ME1,ME2,ME3,ME4,MEA": "1D",
               "*": "1N"
             }
           },
@@ -909,14 +896,12 @@
             "fix_pair": ["HER", "*"],
             "tcp": {
               "10X,DNA": "1B",
-              "DA2": "1N",
               "DAL,EAS,ME2,MEA": "1D"
             }
           },
           {
             "fix_pair": ["REE", "*"],
             "tcp": {
-              "ME1,ME2,ME3,ME4,MEA": "1M",
               "*": "1S"
             }
           },

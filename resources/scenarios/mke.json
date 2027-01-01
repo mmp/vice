@@ -1541,7 +1541,7 @@
           "initial_speed": 250,
           "star": "GOPAC3",
           "expect_approach": "I9R",
-          "waypoints": "N042.45.56.593,W088.02.19.279/ho N042.48.42.926,W088.02.08.979 N042.53.28.900,W088.01.47.226/h7"
+          "waypoints": "N042.45.56.593,W088.02.19.279/ho1F N042.48.42.926,W088.02.08.979 N042.53.28.900,W088.01.47.226/h7"
         }
       ]
     },
@@ -1578,7 +1578,7 @@
           "initial_speed": 250,
           "flight_strip_route": "BAE",
           "expect_approach": "I9R",
-          "waypoints": "N043.08.00.363,W088.22.38.157 BAE/h070/ho"
+          "waypoints": "N043.08.00.363,W088.22.38.157 BAE/h070/ho1F"
         }
       ]
     },
@@ -1611,11 +1611,10 @@
             ]
           },
           "initial_altitude": 7000,
-          "initial_controller": "1E",
           "initial_speed": 250,
           "flight_strip_route": "LYSTR SUDDS",
           "expect_approach": "I9R",
-          "waypoints": "N043.09.17.267,W087.14.42.366 SUDDS/h280/ho"
+          "waypoints": "N043.09.17.267,W087.14.42.366 SUDDS/h280/ho1F"
         }
       ]
     },
@@ -1679,7 +1678,7 @@
           "initial_speed": 250,
           "flight_strip_route": "BAE",
           "expect_approach": "I1L",
-          "waypoints": "BAE N043.04.28.931,W088.12.18.006/ho N043.01.13.210,W088.03.40.495"
+          "waypoints": "BAE N043.04.28.931,W088.12.18.006/ho1F N043.01.13.210,W088.03.40.495"
         }
       ]
     },
@@ -1717,7 +1716,7 @@
           "initial_speed": 250,
           "flight_strip_route": "GOPAC3",
           "expect_approach": "I1L",
-          "waypoints": "N042.48.05.325,W088.29.49.096 N042.46.55.617,W088.24.22.280/h110/ho"
+          "waypoints": "N042.48.05.325,W088.29.49.096 N042.46.55.617,W088.24.22.280/h110/ho1F"
         }
       ]
     },

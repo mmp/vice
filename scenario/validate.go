@@ -406,6 +406,12 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 		return types
 	}
 
+	addVirtualController := func(tcp sim.TCP) {
+		if tcp != "" && !isHuman(tcp) && !slices.Contains(s.VirtualControllers, tcp) {
+			s.VirtualControllers = append(s.VirtualControllers, tcp)
+		}
+	}
+
 	activeRunways := sim.ActiveRunwayIDs(s.DepartureRunways, s.ArrivalRunways)
 	humanArrivalAirports := make(map[av.ICAOAirportCode]bool)
 
@@ -440,7 +446,7 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 				if isHuman(sim.TCP(ar.InitialController)) || hasNamedHumanHO {
 					humanArrivalAirports[icao] = true
 				}
-				if !hasGenericHO {
+				if !hasGenericHO && ar.InitialController != "" {
 					continue
 				}
 
@@ -496,6 +502,8 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 						}
 						if isHuman(tcp) {
 							humanArrivalAirports[icao] = true
+						} else {
+							addVirtualController(tcp)
 						}
 					}
 				}
@@ -505,7 +513,7 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 		if _, ok := rates["overflights"]; ok {
 			for i := range flow.Overflights {
 				of := &flow.Overflights[i]
-				if !of.Waypoints.HasHumanHandoff() {
+				if !of.Waypoints.HasHumanHandoff() && of.InitialController != "" {
 					continue
 				}
 				routeStr := util.Select(of.FlightStripDisplayRoute != "", of.FlightStripDisplayRoute, of.Waypoints.RouteString())
@@ -545,6 +553,8 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 									name, i, pair.Entry, pair.Exit, tcp)
 								reported = true
 							}
+						} else {
+							addVirtualController(tcp)
 						}
 					}
 				}
@@ -565,9 +575,10 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 
 	for _, dr := range s.DepartureRunways {
 		ap := sg.Airports[dr.Airport]
-		if ap == nil || isVirtual(ap.DepartureController) {
+		if ap == nil {
 			continue
 		}
+		apVirtual := isVirtual(ap.DepartureController)
 		var depElev float32
 		if depAp, ok := db.DB.Airports[dr.Airport]; ok {
 			depElev = float32(depAp.Elevation)
@@ -577,7 +588,7 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 				continue
 			}
 			for _, route := range ap.DepartureRoutes[dr.Runway][exitID] {
-				if isVirtual(route.DepartureController) {
+				if (apVirtual || isVirtual(route.DepartureController)) && !route.Waypoints.HasHumanHandoff() {
 					continue
 				}
 
@@ -687,6 +698,8 @@ func validateSTARSFixPairCoverage(sg *Group, s *Scenario, e *util.ErrorLogger) {
 									dr.Airport, dr.Runway, exitID, pair.Entry, pair.Exit, tcp)
 								reported = true
 							}
+						} else {
+							addVirtualController(tcp)
 						}
 					}
 				}

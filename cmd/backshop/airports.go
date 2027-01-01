@@ -673,7 +673,6 @@ func exitTooltip(ss *client.SimState, icao av.ICAOAirportCode, ap *av.Airport, d
 	}
 	add("Climbout", dr.Route.ClimboutActions)
 	add("Departure controller", string(dr.Route.DepartureController))
-	add("Handoff controller", string(dr.Route.HandoffController))
 	if dr.Route.IsRNAV {
 		add("RNAV", "yes")
 	}

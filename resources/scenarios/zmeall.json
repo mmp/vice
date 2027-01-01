@@ -15,50 +15,42 @@
           "AZONE": {
             "cleared_altitude": 16000,
             "sid": "AZONE7",
-            "waypoint_actions": { "SWIND": "ho" },
-            "handoff_controller": "12"
+            "waypoint_actions": { "SWIND": "ho12" }
           },
           "BBKNG": {
             "cleared_altitude": 16000,
             "sid": "BBKNG7",
-            "waypoint_actions": { "STJUD": "ho" },
-            "handoff_controller": "12"
+            "waypoint_actions": { "STJUD": "ho12" }
           },
           "CHLDR": {
             "cleared_altitude": 16000,
             "sid": "CHLDR5",
-            "waypoint_actions": { "PEPOC": "ho" },
-            "handoff_controller": "41"
+            "waypoint_actions": { "PEPOC": "ho41" }
           },
           "CRSON": {
             "cleared_altitude": 16000,
             "sid": "CRSON7",
-            "waypoint_actions": { "LYZZI": "ho" },
-            "handoff_controller": "07"
+            "waypoint_actions": { "LYZZI": "ho07" }
           },
           "DUCKZ": {
             "cleared_altitude": 16000,
             "sid": "DUCKZ5",
-            "waypoint_actions": { "WSTIN": "ho" },
-            "handoff_controller": "15"
+            "waypoint_actions": { "WSTIN": "ho15" }
           },
           "GOETZ": {
             "cleared_altitude": 16000,
             "sid": "GOETZ7",
-            "waypoint_actions": { "DOUUG": "ho" },
-            "handoff_controller": "15"
+            "waypoint_actions": { "DOUUG": "ho15" }
           },
           "JTEEE": {
             "cleared_altitude": 16000,
             "sid": "JTEEE5",
-            "waypoint_actions": { "HSTON": "ho" },
-            "handoff_controller": "15"
+            "waypoint_actions": { "HSTON": "ho15" }
           },
           "PIEPE": {
             "cleared_altitude": 16000,
             "sid": "PIEPE6",
-            "waypoint_actions": { "BEBIE": "ho" },
-            "handoff_controller": "66"
+            "waypoint_actions": { "BEBIE": "ho66" }
           }
         }
       },
@@ -214,23 +206,19 @@
         "20L": {
           "CHADM": {
             "cleared_altitude": 15000,
-            "waypoints": "FIDLL ARRUU OZCAR/ho CHADM",
-            "handoff_controller": "41"
+            "waypoints": "FIDLL ARRUU OZCAR/ho41 CHADM"
           },
           "GDOGG": {
             "cleared_altitude": 15000,
-            "waypoints": "BUBYY MEMMY JAEXX KNNGG/ho GDOGG",
-            "handoff_controller": "41"
+            "waypoints": "BUBYY MEMMY JAEXX KNNGG/ho41 GDOGG"
           },
           "KRSTA": {
             "cleared_altitude": 15000,
-            "waypoints": "BUBYY MEMMY JAEXX CERAH/ho KRSTA",
-            "handoff_controller": "41"
+            "waypoints": "BUBYY MEMMY JAEXX CERAH/ho41 KRSTA"
           },
           "TAZMO": {
             "cleared_altitude": 15000,
-            "waypoints": "FIDLL ARRUU SAAMY/ho TAZMO",
-            "handoff_controller": "60"
+            "waypoints": "FIDLL ARRUU SAAMY/ho60 TAZMO"
           }
         }
       },

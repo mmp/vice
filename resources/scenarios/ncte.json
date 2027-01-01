@@ -1754,9 +1754,8 @@
     "BMBER1.OAKES": {
       "arrivals": [
         {
-          "waypoints": "FOOLZ/a20000-21000 GLDDD/a19000-/ho BMBER/a15000-/s260 JOSBA/a10000-11000 RAAAF/a6000/s230 N038.09.13.450,W121.47.26.502 N038.19.41.483,W121.41.44.635/radius1/a4000 N038.22.47.948,W121.45.40.814/radius0.25/a3000 COTES/a2000/delete",
+          "waypoints": "FOOLZ/a20000-21000 GLDDD/a19000-/ho5P BMBER/a15000-/s260 JOSBA/a10000-11000 RAAAF/a6000/s230 N038.09.13.450,W121.47.26.502 N038.19.41.483,W121.41.44.635/radius1/a4000 N038.22.47.948,W121.45.40.814/radius0.25/a3000 COTES/a2000/delete",
           "star": "BMBER1",
-          "initial_controller": "3S",
           "initial_altitude": 20500,
           "initial_speed": 280,
           "expect_approach": null,
@@ -1799,9 +1798,8 @@
           }
         },
         {
-          "waypoints": "OAKES/a22000+/s280 SHIZM/a20000+/ho ZOKMM/a17000- BMBER/a15000-/s260 JOSBA/a10000-11000 RAAAF/a6000/s230 N038.09.13.450,W121.47.26.502 N038.19.41.483,W121.41.44.635/radius1/a4000 N038.22.47.948,W121.45.40.814/radius0.25/a3000 COTES/a2000/delete",
+          "waypoints": "OAKES/a22000+/s280 SHIZM/a20000+/ho5P ZOKMM/a17000- BMBER/a15000-/s260 JOSBA/a10000-11000 RAAAF/a6000/s230 N038.09.13.450,W121.47.26.502 N038.19.41.483,W121.41.44.635/radius1/a4000 N038.22.47.948,W121.45.40.814/radius0.25/a3000 COTES/a2000/delete",
           "star": "BMBER1",
-          "initial_controller": "3S",
           "initial_altitude": 22000,
           "initial_speed": 280,
           "expect_approach": null,
@@ -2190,7 +2188,7 @@
     "SMF OCEANIC.S": {
       "arrivals": [
         {
-          "waypoints": "PYE/d11000 N038.12.52.586,W122.35.16.873/ho11S N038.23.07.724,W122.14.00.783/h030/d5000/@d14.0/h030/ho",
+          "waypoints": "PYE/d11000 N038.12.52.586,W122.35.16.873/ho11S N038.23.07.724,W122.14.00.783/h030/d5000/@d14.0/h030/ho5E",
           "flight_strip_route": "PYE KSMF",
           "initial_controller": "C41",
           "initial_altitude": 17000,
@@ -2276,9 +2274,8 @@
     "SAT.SOUTH": {
       "arrivals": [
         {
-          "waypoints": "TURLO N037.47.28.081,W120.42.51.707/ho LIN",
+          "waypoints": "TURLO N037.47.28.081,W120.42.51.707/ho5P LIN",
           "flight_strip_route": "TURLO LIN",
-          "initial_controller": "3S",
           "initial_altitude": 12000,
           "initial_speed": 280,
           "expect_approach": null,
@@ -2309,7 +2306,7 @@
           }
         },
         {
-          "waypoints": "N037.25.39.060,W120.26.01.926 N037.37.29.203,W120.36.25.427/ho3S N037.53.07.188,W120.50.16.790/ho LIN",
+          "waypoints": "N037.25.39.060,W120.26.01.926 N037.37.29.203,W120.36.25.427/ho3S N037.53.07.188,W120.50.16.790/ho5P LIN",
           "cruise_altitude": 28000,
           "flight_strip_route": "TURLO LIN",
           "initial_controller": "C34",
@@ -2626,7 +2623,7 @@
       "arrivals": [
         {
           "spawn": "SUUTR",
-          "waypoint_actions": { "FOOLZ": "ho3S", "GLDDD": "ho" },
+          "waypoint_actions": { "FOOLZ": "ho3S", "GLDDD": "ho5P" },
           "cruise_altitude": 32000,
           "star": "SUUTR4",
           "flight_strip_route": "/. NURAY SUUTR4",
@@ -2696,9 +2693,8 @@
           }
         },
         {
-          "waypoints": "FOOLZ/a20000-21000 GLDDD/a19000-/ho BMBER/a15000-/s260 JOSBA/a10000-11000 RAAAF/a6000/s230 N038.09.13.450,W121.47.26.502 N038.19.41.483,W121.41.44.635/radius1/a4000 N038.22.47.948,W121.45.40.814/radius0.25/a3000 COTES/a2000/delete",
+          "waypoints": "FOOLZ/a20000-21000 GLDDD/a19000-/ho5P BMBER/a15000-/s260 JOSBA/a10000-11000 RAAAF/a6000/s230 N038.09.13.450,W121.47.26.502 N038.19.41.483,W121.41.44.635/radius1/a4000 N038.22.47.948,W121.45.40.814/radius0.25/a3000 COTES/a2000/delete",
           "star": "BMBER1",
-          "initial_controller": "3S",
           "initial_altitude": 20500,
           "initial_speed": 280,
           "expect_approach": null,
@@ -2746,7 +2742,7 @@
       "arrivals": [
         {
           "spawn": "SUUTR",
-          "waypoint_actions": { "FOOLZ": "ho3S", "GLDDD": "ho" },
+          "waypoint_actions": { "FOOLZ": "ho3S", "GLDDD": "ho5P" },
           "cruise_altitude": 32000,
           "star": "SUUTR4",
           "flight_strip_route": "/. NURAY SUUTR4",
@@ -2816,9 +2812,8 @@
           }
         },
         {
-          "waypoints": "FOOLZ/a20000-21000 GLDDD/a19000-/ho BMBER/a15000-/s260 JOSBA/a10000-11000 RAAAF/a6000/s230 N038.09.13.450,W121.47.26.502 N038.19.41.483,W121.41.44.635/radius1/a4000 N038.22.47.948,W121.45.40.814/radius0.25/a3000 COTES/a2000/delete",
+          "waypoints": "FOOLZ/a20000-21000 GLDDD/a19000-/ho5P BMBER/a15000-/s260 JOSBA/a10000-11000 RAAAF/a6000/s230 N038.09.13.450,W121.47.26.502 N038.19.41.483,W121.41.44.635/radius1/a4000 N038.22.47.948,W121.45.40.814/radius0.25/a3000 COTES/a2000/delete",
           "star": "BMBER1",
-          "initial_controller": "3S",
           "initial_altitude": 20500,
           "initial_speed": 280,
           "expect_approach": null,

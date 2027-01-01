@@ -4355,7 +4355,7 @@
     "CEGRM8.NFINAL": {
       "arrivals": [
         {
-          "waypoints": "FRING/a8000-10000/s210/ho BAMGE BBURG BRCAT/a6000/s210 EXAMS/s210/a4500+ BEPEE/a4000+/s210 ROPRR/a2500+ JIMUR/a1440+",
+          "waypoints": "FRING/a8000-10000/s210/ho1F BAMGE BBURG BRCAT/a6000/s210 EXAMS/s210/a4500+ BEPEE/a4000+/s210 ROPRR/a2500+ JIMUR/a1440+",
           "flight_strip_route": "/. ARIVR.CEGRM8",
           "star": "CEGRM8",
           "initial_controller": "1N",
@@ -4474,7 +4474,7 @@
     "CEGRM8.SFINAL": {
       "arrivals": [
         {
-          "waypoints": "BYRAN/a8000/ho SERBE/a4700+ KLEPR/a4000+ WUTVU/a2500+ FIMAN/a1560+",
+          "waypoints": "BYRAN/a8000/ho1F SERBE/a4700+ KLEPR/a4000+ WUTVU/a2500+ FIMAN/a1560+",
           "flight_strip_route": "/. ARIVR.CEGRM8",
           "star_feeds": ["CEGRM8"],
           "initial_controller": "1N",
@@ -4644,7 +4644,7 @@
     "GAVNN8.NFINAL": {
       "arrivals": [
         {
-          "waypoints": "DAWGY/a8000/ho SWINK/a3600+ CIMRU/s210/a3000+ JITEV/a2500+ TABBO/a1360+",
+          "waypoints": "DAWGY/a8000/ho1F SWINK/a3600+ CIMRU/s210/a3000+ JITEV/a2500+ TABBO/a1360+",
           "flight_strip_route": "/. ICKEY.GAVNN8",
           "star_feeds": ["GAVNN8"],
           "initial_controller": "1S",
@@ -4683,7 +4683,7 @@
     "GAVNN8.SFINAL": {
       "arrivals": [
         {
-          "waypoints": "KEYTO/a8000+/s210/ho AAJAY IGOCO NXHAL/s210/a6000 DOSKE/a4500+ KLEPR/a4000+ WUTVU/a2500+ FIMAN/a1560+",
+          "waypoints": "KEYTO/a8000+/s210/ho1F AAJAY IGOCO NXHAL/s210/a6000 DOSKE/a4500+ KLEPR/a4000+ WUTVU/a2500+ FIMAN/a1560+",
           "flight_strip_route": "/. ICKEY.GAVNN8",
           "star": "GAVNN8",
           "initial_controller": "1S",
@@ -4965,7 +4965,7 @@
     "JAKIE7.NFINAL": {
       "arrivals": [
         {
-          "waypoints": "OPAVE/a8000-12000/ho SPOOD/a8000 KURGE/a3600+ CIMRU/a3000+ JITEV/a2500+ TABBO/a1360+",
+          "waypoints": "OPAVE/a8000-12000/ho1F SPOOD/a8000 KURGE/a3600+ CIMRU/a3000+ JITEV/a2500+ TABBO/a1360+",
           "flight_strip_route": "/. HRMBE.JAKIE7",
           "star_feeds": ["JAKIE7"],
           "initial_controller": "1S",
@@ -5163,7 +5163,7 @@
     "JAKIE7.SFINAL": {
       "arrivals": [
         {
-          "waypoints": "OPAVE/a8000-12000/ho FIDEK/a8000+/s210 UBEDE LEWIN/a6000/s210 GOSEC/a4500+/s210 OPHUS/a4000+/s210 KRTHY/a2500+/s210",
+          "waypoints": "OPAVE/a8000-12000/ho1F FIDEK/a8000+/s210 UBEDE LEWIN/a6000/s210 GOSEC/a4500+/s210 OPHUS/a4000+/s210 KRTHY/a2500+/s210",
           "flight_strip_route": "/. HRMBE.JAKIE7",
           "star": "JAKIE7",
           "initial_controller": "1S",
@@ -5554,7 +5554,7 @@
     "SARGO5.NFINAL": {
       "arrivals": [
         {
-          "waypoints": "FECTA/a8000/ho CHEKO/a4600+ BEPEE/a4000+ ROPRR/a2500+ JIMUR/a1440+",
+          "waypoints": "FECTA/a8000/ho1F CHEKO/a4600+ BEPEE/a4000+ ROPRR/a2500+ JIMUR/a1440+",
           "flight_strip_route": "/. FREZE.SARGO5",
           "star_feeds": ["SARGO5"],
           "initial_controller": "1S",
@@ -5746,7 +5746,7 @@
     "SARGO5.SFINAL": {
       "arrivals": [
         {
-          "waypoints": "AZONS/a8000+/s210/ho FIDEK UBEDE LEWIN/a6000/s210 GOSEC/s210/a4500+ OPHUS/a4000+ KRTHY/a2500+",
+          "waypoints": "AZONS/a8000+/s210/ho1F FIDEK UBEDE LEWIN/a6000/s210 GOSEC/s210/a4500+ OPHUS/a4000+ KRTHY/a2500+",
           "flight_strip_route": "/. FREZE.SARGO5",
           "star": "SARGO5",
           "initial_controller": "1S",
@@ -6045,7 +6045,7 @@
     "TIGRR4.NFINAL": {
       "arrivals": [
         {
-          "waypoints": "ETROY/a9000-11000/ho BACAS/a8000-10000/s210 JANEG RUPPP/a6000/s210 GRAPT/s210/a4500+ CIMRU/a3000+/s210 JITEV/a2500+ TABBO/a1360+",
+          "waypoints": "ETROY/a9000-11000/ho1F BACAS/a8000-10000/s210 JANEG RUPPP/a6000/s210 GRAPT/s210/a4500+ CIMRU/a3000+/s210 JITEV/a2500+ TABBO/a1360+",
           "flight_strip_route": "/. JARSO.TIGRR4",
           "star": "TIGRR4",
           "initial_controller": "1N",
@@ -6151,7 +6151,7 @@
     "TIGRR4.SFINAL": {
       "arrivals": [
         {
-          "waypoints": "CRSLY/a8000/ho WIMEV/a4700+ KLEPR/a4000+ WUTVU/a2500+ FIMAN/a1560+",
+          "waypoints": "CRSLY/a8000/ho1F WIMEV/a4700+ KLEPR/a4000+ WUTVU/a2500+ FIMAN/a1560+",
           "flight_strip_route": "/. JARSO.TIGRR4",
           "star_feeds": ["TIGRR4"],
           "initial_controller": "1N",

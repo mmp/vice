@@ -11,76 +11,64 @@
           "BEAVY": {
             "cleared_altitude": 16000,
             "sid": "BEAVY9",
-            "handoff_controller": "30",
-            "waypoint_actions": { "UGANG": "ho" }
+            "waypoint_actions": { "UGANG": "ho30" }
           },
           "ICONS": {
             "cleared_altitude": 16000,
             "sid": "ICONS8",
-            "handoff_controller": "30",
-            "waypoint_actions": { "GILFN": "ho" }
+            "waypoint_actions": { "GILFN": "ho30" }
           },
           "KWEEN": {
             "cleared_altitude": 16000,
             "sid": "KWEEN8",
-            "handoff_controller": "30",
-            "waypoint_actions": { "HMMPY": "ho" }
+            "waypoint_actions": { "HMMPY": "ho30" }
           },
           "LILLS": {
             "cleared_altitude": 13000,
             "sid": "LILLS6",
-            "waypoints": "N035.08.40.504,W080.54.03.850/ho LAMDE",
-            "handoff_controller": "30"
+            "waypoints": "N035.08.40.504,W080.54.03.850/ho30 LAMDE"
           },
           "BARMY": {
             "cleared_altitude": 16000,
             "sid": "BATTA1",
-            "handoff_controller": "30",
-            "waypoint_actions": { "MESHY": "ho" }
+            "waypoint_actions": { "MESHY": "ho30" }
           },
           "KILNS": {
             "cleared_altitude": 16000,
             "sid": "DURST1",
-            "handoff_controller": "30",
-            "waypoint_actions": { "MUNBE": "ho" }
+            "waypoint_actions": { "MUNBE": "ho30" }
           }
         },
         "1R": {
           "BEAVY": {
             "cleared_altitude": 16000,
             "sid": "BEAVY9",
-            "handoff_controller": "30",
-            "waypoint_actions": { "UGANG": "ho" }
+            "waypoint_actions": { "UGANG": "ho30" }
           },
           "ICONS": {
             "cleared_altitude": 16000,
             "sid": "ICONS8",
-            "handoff_controller": "30",
-            "waypoint_actions": { "GILFN": "ho" }
+            "waypoint_actions": { "GILFN": "ho30" }
           },
           "KWEEN": {
             "cleared_altitude": 16000,
             "sid": "KWEEN8",
-            "handoff_controller": "30",
-            "waypoint_actions": { "HMMPY": "ho" }
+            "waypoint_actions": { "HMMPY": "ho30" }
           },
           "LILLS": {
             "cleared_altitude": 13000,
             "sid": "LILLS6",
-            "waypoints": "N035.16.16.300,W080.55.00.265/ho LAMDE",
-            "handoff_controller": "30"
+            "waypoints": "N035.16.16.300,W080.55.00.265/ho30 LAMDE"
           },
           "BARMY": {
             "cleared_altitude": 16000,
             "sid": "BATTA1",
-            "handoff_controller": "30",
-            "waypoint_actions": { "MESHY": "ho" }
+            "waypoint_actions": { "MESHY": "ho30" }
           },
           "KILNS": {
             "cleared_altitude": 16000,
             "sid": "DURST1",
-            "handoff_controller": "30",
-            "waypoint_actions": { "MUNBE": "ho" }
+            "waypoint_actions": { "MUNBE": "ho30" }
           }
         }
       },

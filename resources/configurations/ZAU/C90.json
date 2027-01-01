@@ -291,26 +291,20 @@
           {
             "fix_pair": ["FYT", "ORD"],
             "tcp": {
-              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1Y",
-              "KO9,KOC,KOF": "1F",
-              "KOG": "1W"
+              "*": "1Y"
             }
           },
           {
             "fix_pair": ["FYW", "ORD"],
             "tcp": {
-              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1Y",
-              "KO9,KOF": "1F",
-              "KOC,KOG": "1W"
+              "*": "1Y"
             }
           },
           {
             "fix_pair": ["WYW", "ORD"],
             "tcp": {
               "16X,22L,31R,4RX,4XX,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE": "1J",
-              "22X,KO1,KO2,KOB,KOR": "1Z",
-              "KO9,KOF": "1F",
-              "KOC,KOG": "1W"
+              "22X,KO1,KO2,KOB,KOR": "1Z"
             }
           },
           {
@@ -318,7 +312,6 @@
             "tcp": {
               "16X,22L,31R,4RX,4XX,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE": "1J",
               "22X,KO1,KO2,KOB,KOR": "1Z",
-              "KO9,KOC,KOF": "1F",
               "KOG": "1W"
             }
           },
@@ -326,8 +319,7 @@
             "fix_pair": ["BEN", "ORD"],
             "tcp": {
               "22L,31R,4RX,KO6,KOA,KOD,KOE": "1X",
-              "4XX,KO4,KO5,KOB": "1Z",
-              "KOC,KOG": "1W"
+              "4XX,KO4,KO5,KOB": "1Z"
             }
           },
           {
@@ -432,8 +424,7 @@
           {
             "fix_pair": ["VEE", "ORD"],
             "tcp": {
-              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1E",
-              "KOC,KOG": "1W"
+              "*": "1E"
             }
           },
           {

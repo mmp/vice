@@ -19,40 +19,34 @@
           "CUBIM": {
             "cleared_altitude": 16000,
             "sid": "JOJJO8",
-            "handoff_controller": "44",
-            "waypoint_actions": { "WAYDS": "ho" }
+            "waypoint_actions": { "WAYDS": "ho44" }
           },
           "DOOGE": {
             "cleared_altitude": 16000,
             "sid": "JOJJO8",
-            "handoff_controller": "44",
-            "waypoint_actions": { "WAYDS": "ho" }
+            "waypoint_actions": { "WAYDS": "ho44" }
           },
           "NOONN": {
             "cleared_altitude": 16000,
             "sid": "JOJJO8",
-            "handoff_controller": "44",
-            "waypoint_actions": { "WAYDS": "ho" }
+            "waypoint_actions": { "WAYDS": "ho44" }
           }
         },
         "1R": {
           "CUBIM": {
             "cleared_altitude": 16000,
             "sid": "JOJJO8",
-            "handoff_controller": "44",
-            "waypoint_actions": { "WAYDS": "ho" }
+            "waypoint_actions": { "WAYDS": "ho44" }
           },
           "DOOGE": {
             "cleared_altitude": 16000,
             "sid": "JOJJO8",
-            "handoff_controller": "44",
-            "waypoint_actions": { "WAYDS": "ho" }
+            "waypoint_actions": { "WAYDS": "ho44" }
           },
           "NOONN": {
             "cleared_altitude": 16000,
             "sid": "JOJJO8",
-            "handoff_controller": "44",
-            "waypoint_actions": { "WAYDS": "ho" }
+            "waypoint_actions": { "WAYDS": "ho44" }
           }
         }
       },
@@ -109,8 +103,7 @@
             "assigned_altitude": 17000,
             "sid": "BWALL2",
             "is_rnav": true,
-            "waypoints": "HALJO ALYSA/ho BWALL",
-            "handoff_controller": "44"
+            "waypoints": "HALJO ALYSA/ho44 BWALL"
           }
         }
       },

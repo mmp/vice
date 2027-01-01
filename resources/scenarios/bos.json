@@ -53683,7 +53683,6 @@
         {
           "star": "JFUND2",
           "initial_altitude": 17000,
-          "initial_controller": "1R",
           "initial_speed": 310,
           "waypoints": "DUBLE/a17000 BASEZ JFUND",
           "expect_approach": "I4R",
@@ -56432,7 +56431,7 @@
           "initial_controller": "1D",
           "initial_speed": 230,
           "flight_strip_route": "FOSTY WOONS KBOS",
-          "waypoints": "FOSTY/ho1U WOONS/a5000/ho N042.02.52.444,W071.23.06.502/a4000"
+          "waypoints": "FOSTY/ho1U WOONS/a5000/ho1I N042.02.52.444,W071.23.06.502/a4000"
         }
       ]
     },
@@ -56451,10 +56450,9 @@
           "initial_altitude": 4000,
           "expect_approach": "VA4L",
           "scratchpad": "4L",
-          "initial_controller": "1M",
           "initial_speed": 200,
           "flight_strip_route": "FREDO KBOS",
-          "waypoints": "N041.48.06.836,W070.29.27.260 FREDO/d3000 N041.58.10.260,W070.45.08.871/h310/ho"
+          "waypoints": "N041.48.06.836,W070.29.27.260 FREDO/d3000 N041.58.10.260,W070.45.08.871/h310/ho1I"
         }
       ]
     },
@@ -56477,10 +56475,9 @@
           "initial_altitude": 5000,
           "expect_approach": "VA4L",
           "scratchpad": "4L",
-          "initial_controller": "1R",
           "initial_speed": 210,
           "flight_strip_route": "MANCH LWRNC KBOS",
-          "waypoints": "N042.56.08.778,W070.55.40.228 LWRNC N042.30.54.313,W071.02.38.779/t225/ho"
+          "waypoints": "N042.56.08.778,W070.55.40.228 LWRNC N042.30.54.313,W071.02.38.779/t225/ho1I"
         }
       ]
     },
@@ -56489,7 +56486,6 @@
         {
           "star": "JFUND2",
           "initial_altitude": 11000,
-          "initial_controller": "1R",
           "initial_speed": 270,
           "waypoints": "AUTUM/a11000-12000/s270/ho1F WINTA/a8000-10000/s250 HRRIS ISLAY/a6000/s220 LWLND/s210 N042.56.27.387,W070.50.23.904/h035",
           "expect_approach": "I2L",
@@ -59070,7 +59066,6 @@
       "arrivals": [
         {
           "initial_altitude": 12000,
-          "initial_controller": "1R",
           "initial_speed": 290,
           "star": "OOSHN5",
           "waypoints": "OOSHN/a9000-14000/s250/ho1F GRGIO/a9000- BRGIT/a7000 ADDDA/a6000/s220 LEEZI/s210 N042.52.20.496,W070.39.08.684/h035",
@@ -59223,10 +59218,9 @@
             ]
           },
           "initial_altitude": 4000,
-          "initial_controller": "1R",
           "initial_speed": 210,
           "flight_strip_route": "PSM LWRNC KBOS",
-          "waypoints": "N042.55.48.193,W071.16.10.779/ho LWRNC/h130",
+          "waypoints": "N042.55.48.193,W071.16.10.779/ho1F LWRNC/h130",
           "expect_approach": "I2L"
         }
       ]
@@ -59235,7 +59229,6 @@
       "arrivals": [
         {
           "initial_altitude": 8000,
-          "initial_controller": "1M",
           "initial_speed": 250,
           "star": "ROBUC3",
           "speed_restriction": 260,
@@ -59372,7 +59365,6 @@
         {
           "star": "JFUND2",
           "initial_altitude": 11000,
-          "initial_controller": "1R",
           "initial_speed": 270,
           "waypoints": "AUTUM/a11000-12000/s270/ho1F WINTA/a8000-10000/s250 HRRIS SPYSD/a7000/s220 REVER SEHAG/a6000/s210/h093",
           "expect_approach": "I27",
@@ -60138,7 +60130,6 @@
       "arrivals": [
         {
           "initial_altitude": 12000,
-          "initial_controller": "1R",
           "initial_speed": 290,
           "star": "OOSHN5",
           "waypoints": "EURRO/a10000+ OOSHN/a9000-14000/s250/ho1F PUDJJ AYBEE/a6000/s210/h272",
@@ -60269,7 +60260,6 @@
       "arrivals": [
         {
           "initial_altitude": 12000,
-          "initial_controller": "1R",
           "initial_speed": 290,
           "star": "OOSHN5",
           "waypoints": "EURRO/a10000+ OOSHN/a9000-14000/h290/d6000/s250/ho1F",
@@ -60386,7 +60376,6 @@
       "arrivals": [
         {
           "initial_altitude": 8000,
-          "initial_controller": "1M",
           "initial_speed": 250,
           "star": "ROBUC3",
           "speed_restriction": 250,
@@ -60524,7 +60513,6 @@
         {
           "star": "JFUND2",
           "initial_altitude": 11000,
-          "initial_controller": "1R",
           "initial_speed": 270,
           "scratchpad": "22L",
           "waypoints": "AUTUM/a11000-12000/s270/ho1F WINTA/a8000-10000/s250 HRRIS ISLAY/a6000/s220 LWLND/s210 N042.56.27.387,W070.50.23.904/h035",
@@ -62395,7 +62383,6 @@
           },
           "scratchpad": "22L",
           "initial_altitude": 5000,
-          "initial_controller": "1R",
           "initial_speed": 190,
           "flight_strip_route": "PSM LWRNC KBOS",
           "waypoints": "N042.54.37.413,W071.16.15.750 N042.52.58.454,W071.13.53.175/ho1I/h150/d4000",
@@ -62417,10 +62404,9 @@
           },
           "initial_altitude": 5000,
           "expect_approach": "I27",
-          "initial_controller": "1M",
           "initial_speed": 190,
           "flight_strip_route": "FREDO KBOS",
-          "waypoints": "N041.48.06.836,W070.29.27.260 FREDO/d4000/h10/ho"
+          "waypoints": "N041.48.06.836,W070.29.27.260 FREDO/d4000/h10/ho1F"
         }
       ]
     },
@@ -62430,7 +62416,6 @@
           "star": "JFUND2",
           "scratchpad": "F/L",
           "initial_altitude": 13000,
-          "initial_controller": "1R",
           "initial_speed": 270,
           "waypoints": "JFUND/ho1F AUTUM/a11000-12000/s270 WINTA/a8000-10000/s250 HRRIS SPYSD/a7000/s220 REVER SEHAG/a6000/s210/h093",
           "expect_approach": "I27",
@@ -63211,7 +63196,6 @@
       "arrivals": [
         {
           "initial_altitude": 8000,
-          "initial_controller": "1M",
           "initial_speed": 250,
           "star": "ROBUC3",
           "speed_restriction": 260,
@@ -63323,7 +63307,6 @@
         {
           "star": "JFUND2",
           "initial_altitude": 11000,
-          "initial_controller": "1R",
           "initial_speed": 270,
           "waypoints": "AUTUM/a11000-12000/s270/ho1F WINTA/a8000-10000/s250/d6000 N042.28.13.460,W071.15.12.304/ho1F/s210/h90",
           "expect_approach": "Y2L",
@@ -65904,7 +65887,6 @@
       "arrivals": [
         {
           "initial_altitude": 12000,
-          "initial_controller": "1R",
           "initial_speed": 290,
           "star": "OOSHN5",
           "waypoints": "OOSHN/a9000-14000/s250 N042.35.39.820,W070.15.03.350/d6000/s210/ho1F EGGRL",
@@ -66116,7 +66098,6 @@
             ]
           },
           "initial_altitude": 4000,
-          "initial_controller": "1R",
           "initial_speed": 210,
           "flight_strip_route": "PSM LWRNC KBOS",
           "waypoints": "N042.51.37.526,W071.19.35.976 N042.47.53.432,W071.13.13.762/h140/ho1F",
@@ -66129,7 +66110,6 @@
         {
           "star": "JFUND2",
           "initial_altitude": 11000,
-          "initial_controller": "1R",
           "initial_speed": 270,
           "waypoints": "AUTUM/a11000-12000/s270/ho1F WINTA/a8000-10000/s250 HRRIS ISLAY/a6000/s220 LWLND/s210 N042.56.27.387,W070.50.23.904/h035",
           "secondary_scratchpad": "I",
@@ -68711,7 +68691,6 @@
       "arrivals": [
         {
           "initial_altitude": 12000,
-          "initial_controller": "1R",
           "initial_speed": 290,
           "star": "OOSHN5",
           "secondary_scratchpad": "I",
@@ -68867,7 +68846,6 @@
           },
           "secondary_scratchpad": "I",
           "initial_altitude": 4000,
-          "initial_controller": "1R",
           "initial_speed": 210,
           "flight_strip_route": "PSM LWRNC KBOS",
           "waypoints": "N042.51.37.526,W071.19.35.976 N042.47.53.432,W071.13.13.762/h140/ho1F",
@@ -68879,7 +68857,6 @@
       "arrivals": [
         {
           "initial_altitude": 12000,
-          "initial_controller": "1R",
           "initial_speed": 250,
           "star": "OOSHN5",
           "waypoints": "OOSHN/a9000-14000/s250/ho1F PUDJJ AYBEE/a6000/s210/h272",
@@ -69011,7 +68988,6 @@
         {
           "star": "JFUND2",
           "initial_altitude": 8000,
-          "initial_controller": "1R",
           "initial_speed": 250,
           "waypoints": "WINTA HRRIS/ho1F SPYSD/a7000/s220 REVER SEHAG/a6000/s210/h093",
           "expect_approach": "I27",
@@ -71636,7 +71612,6 @@
             ]
           },
           "initial_altitude": 7000,
-          "initial_controller": "1R",
           "initial_speed": 210,
           "flight_strip_route": "GDM T608 REVER",
           "star_feeds": ["JFUND2"],
@@ -71649,7 +71624,6 @@
         {
           "initial_altitude": 8000,
           "assigned_altitude": 5000,
-          "initial_controller": "1M",
           "initial_speed": 250,
           "star": "ROBUC3",
           "speed_restriction": 260,
@@ -71783,7 +71757,6 @@
             ]
           },
           "initial_altitude": 4000,
-          "initial_controller": "1R",
           "initial_speed": 210,
           "flight_strip_route": "PSM LWRNC KBOS",
           "waypoints": "LWRNC N042.42.19.448,W071.02.33.973/h150/ho1F",
@@ -71806,7 +71779,6 @@
           },
           "initial_altitude": 4000,
           "expect_approach": "I27",
-          "initial_controller": "1R",
           "initial_speed": 170,
           "flight_strip_route": "FREDO KBOS",
           "waypoints": "N042.04.20.224,W070.38.35.039 N042.07.49.541,W070.38.48.991/h010/ho1F"
@@ -71817,7 +71789,6 @@
       "arrivals": [
         {
           "initial_altitude": 12000,
-          "initial_controller": "1R",
           "initial_speed": 250,
           "star": "OOSHN5",
           "waypoints": "OOSHN/ho1F/d5000 N042.38.02.574,W070.34.36.251 N042.34.02.729,W070.59.10.122/s210 N042.28.06.016,W070.59.27.892/h150",
@@ -71895,7 +71866,6 @@
       "arrivals": [
         {
           "initial_altitude": 11000,
-          "initial_controller": "1M",
           "initial_speed": 290,
           "star": "ROBUC3",
           "speed_restriction": 260,
@@ -72006,7 +71976,6 @@
       "arrivals": [
         {
           "initial_altitude": 12000,
-          "initial_controller": "1R",
           "initial_speed": 290,
           "star": "OOSHN5",
           "waypoints": "OOSHN/a9000-14000/s250/ho1F TTERI/a9000+/s250 WAATR PLGRM BECHH/a5000/s220 SCITU/a5000/s210/h150",
@@ -72134,7 +72103,6 @@
         {
           "star": "JFUND2",
           "initial_altitude": 11000,
-          "initial_controller": "1R",
           "initial_speed": 270,
           "waypoints": "AUTUM/a11000-12000/s270 WINTA/a8000-10000/s250 HRRIS/ho1F SPYSD/a7000/s210 BRODI/a6000 BECHH/a5000/s220 SCITU/a5000/s210/h150",
           "expect_approach": "I3L",
@@ -74725,7 +74693,6 @@
             ]
           },
           "initial_altitude": 4000,
-          "initial_controller": "1R",
           "initial_speed": 170,
           "flight_strip_route": "PSM LWRNC KBOS",
           "waypoints": "LWRNC N042.42.19.448,W071.02.33.973/d3000/h165/ho1F",
@@ -74792,7 +74759,6 @@
             ]
           },
           "initial_altitude": 4000,
-          "initial_controller": "1R",
           "initial_speed": 170,
           "flight_strip_route": "PSM LWRNC KBOS",
           "waypoints": "LWRNC N042.40.43.757,W071.02.45.261/d3000/h165/ho1I",
@@ -74817,7 +74783,6 @@
           "initial_altitude": 4000,
           "expect_approach": "VA3R",
           "scratchpad": "33R",
-          "initial_controller": "1R",
           "initial_speed": 170,
           "flight_strip_route": "FREDO KBOS",
           "waypoints": "N041.49.02.234,W070.34.29.631 N041.50.25.360,W070.34.35.180/h010/d3000/ho1I"

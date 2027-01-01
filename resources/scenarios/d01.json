@@ -8622,13 +8622,12 @@
           "cruise_altitude": 35000,
           "expect_approach": "I4R",
           "initial_altitude": 15000,
-          "initial_controller": "1H",
           "initial_speed": 250,
           "flight_strip_route": "FLATI5",
           "scratchpad": "34R",
           "secondary_scratchpad": "ILS",
           "star": "FLATI5",
-          "waypoints": "YESSS BAACK/a13000+ BABAA/a12000/s250/ho HIMOM/a11000/s210/h173"
+          "waypoints": "YESSS BAACK/a13000+ BABAA/a12000/s250/ho1W HIMOM/a11000/s210/h173"
         },
         {
           "airports": ["KDEN"],
@@ -8674,13 +8673,12 @@
           "cruise_altitude": 35000,
           "expect_approach": "I4R",
           "initial_altitude": 15000,
-          "initial_controller": "1H",
           "initial_speed": 250,
           "flight_strip_route": "LONGZ4",
           "scratchpad": "34R",
           "secondary_scratchpad": "ILS",
           "star": "LONGZ4",
-          "waypoints": "HLMUT ARCHY/a13000+ BABAA/a12000-14000/s250/ho HIMOM/a11000/s210/h173"
+          "waypoints": "HLMUT ARCHY/a13000+ BABAA/a12000-14000/s250/ho1W HIMOM/a11000/s210/h173"
         }
       ]
     },
@@ -8744,13 +8742,12 @@
           "cruise_altitude": 36000,
           "expect_approach": "I5R",
           "initial_altitude": 16000,
-          "initial_controller": "1G",
           "initial_speed": 250,
           "flight_strip_route": "AALLE4",
           "scratchpad": "35R",
           "secondary_scratchpad": "ILS",
           "star": "AALLE4",
-          "waypoints": "DEELO/a15000-17000 FULLA/a13000-15000/s250 FFFAT/ho DOGGG/a11000/s210/h173"
+          "waypoints": "DEELO/a15000-17000 FULLA/a13000-15000/s250 FFFAT/ho1E DOGGG/a11000/s210/h173"
         },
         {
           "airports": ["KDEN"],
@@ -8848,13 +8845,12 @@
           "cruise_altitude": 36000,
           "expect_approach": "I5R",
           "initial_altitude": 16000,
-          "initial_controller": "1G",
           "initial_speed": 250,
           "flight_strip_route": "LAWGR4",
           "scratchpad": "35R",
           "secondary_scratchpad": "ILS",
           "star": "LAWGR4",
-          "waypoints": "BURRP/a15000-17000 YUPEE/a13000-15000/s250 FFFAT/ho DOGGG/a11000/s210/h173"
+          "waypoints": "BURRP/a15000-17000 YUPEE/a13000-15000/s250 FFFAT/ho1E DOGGG/a11000/s210/h173"
         }
       ]
     },
@@ -8948,13 +8944,12 @@
           "cruise_altitude": 36000,
           "expect_approach": "I5R",
           "initial_altitude": 20600,
-          "initial_controller": "1X",
           "initial_speed": 280,
           "flight_strip_route": "CLASH5",
           "scratchpad": "35R",
           "secondary_scratchpad": "ILS",
           "star": "CLASH5",
-          "waypoints": "CLASH/a19000-22000/s280 EVRLY/a15000-20000/s250/ho RECRD/a13000+ TWNSN/a12000-13000/s210 PNBAL/a11000 ROCCS/a10000+ PURRL/a9000/s210/h298"
+          "waypoints": "CLASH/a19000-22000/s280 EVRLY/a15000-20000/s250/ho1E RECRD/a13000+ TWNSN/a12000-13000/s210 PNBAL/a11000 ROCCS/a10000+ PURRL/a9000/s210/h298"
         }
       ]
     },
@@ -9022,13 +9017,12 @@
           "cruise_altitude": 36000,
           "expect_approach": "I5L",
           "initial_altitude": 20000,
-          "initial_controller": "1X",
           "initial_speed": 280,
           "flight_strip_route": "NIIXX4",
           "scratchpad": "35L",
           "secondary_scratchpad": "ILS",
           "star": "NIIXX4",
-          "waypoints": "NIIXX/a19000-22000/s280 HAGGR/a15000-20000/s250/ho BSTON/a13000-14000/s230 BOSSS/a12000/s210/h273"
+          "waypoints": "NIIXX/a19000-22000/s280 HAGGR/a15000-20000/s250/ho1O BSTON/a13000-14000/s230 BOSSS/a12000/s210/h273"
         }
       ]
     },
@@ -9102,13 +9096,12 @@
           "cruise_altitude": 35000,
           "expect_approach": "I4R",
           "initial_altitude": 21000,
-          "initial_controller": "1I",
           "initial_speed": 280,
           "flight_strip_route": "SSKII4",
           "scratchpad": "34R",
           "secondary_scratchpad": "ILS",
           "star": "SSKII4",
-          "waypoints": "SSKII/a19000-22000/s270 BGDEE/a17000-21000/s250/ho CRAGG/a13000/s210 NARLE/a12000+ TELLR/a11000/s210/h075"
+          "waypoints": "SSKII/a19000-22000/s270 BGDEE/a17000-21000/s250/ho1W CRAGG/a13000/s210 NARLE/a12000+ TELLR/a11000/s210/h075"
         }
       ]
     },
@@ -9182,13 +9175,12 @@
           "cruise_altitude": 35000,
           "expect_approach": "I5L",
           "initial_altitude": 21000,
-          "initial_controller": "1I",
           "initial_speed": 280,
           "flight_strip_route": "TBARR4",
           "scratchpad": "35L",
           "secondary_scratchpad": "ILS",
           "star": "TBARR4",
-          "waypoints": "TBARR/a20000-22000 MNARK/a17000-21000/s250/ho BDIVN/a15000- KUSHH/a14000/s210 LDORA/a13000/s210/h064"
+          "waypoints": "TBARR/a20000-22000 MNARK/a17000-21000/s250/ho1T BDIVN/a15000- KUSHH/a14000/s210 LDORA/a13000/s210/h064"
         }
       ]
     },
@@ -9261,13 +9253,12 @@
           "cruise_altitude": 35000,
           "expect_approach": "RY6R",
           "initial_altitude": 16000,
-          "initial_controller": "1I",
           "initial_speed": 250,
           "flight_strip_route": "SSKII4",
           "scratchpad": "16R",
           "secondary_scratchpad": "RNY",
           "star": "SSKII4",
-          "waypoints": "TLRID/a15000-17000 EPPIC/a13000-15000/s240/ho RDDVL CLFFF/a11000/s210/h353"
+          "waypoints": "TLRID/a15000-17000 EPPIC/a13000-15000/s240/ho1W RDDVL CLFFF/a11000/s210/h353"
         },
         {
           "airports": ["KDEN"],
@@ -9337,13 +9328,12 @@
           "cruise_altitude": 35000,
           "expect_approach": "RY6R",
           "initial_altitude": 16000,
-          "initial_controller": "1I",
           "initial_speed": 250,
           "flight_strip_route": "TBARR4",
           "scratchpad": "16R",
           "secondary_scratchpad": "RNY",
           "star": "SSKII4",
-          "waypoints": "EOLUS/a15000-17000 EPPIC/a13000-15000/s240/ho RDDVL CLFFF/a11000/s210/h353"
+          "waypoints": "EOLUS/a15000-17000 EPPIC/a13000-15000/s240/ho1W RDDVL CLFFF/a11000/s210/h353"
         }
       ]
     },
@@ -9437,13 +9427,12 @@
           "cruise_altitude": 36000,
           "expect_approach": "I7R",
           "initial_altitude": 16000,
-          "initial_controller": "1X",
           "initial_speed": 250,
           "flight_strip_route": "CLASH5",
           "scratchpad": "17R",
           "secondary_scratchpad": "ILS",
           "star": "CLASH5",
-          "waypoints": "JURKY/a15000-17000 JAAAM/a13000-15000/s250 HUDPI/ho QWIKE/a11000/s210/h353"
+          "waypoints": "JURKY/a15000-17000 JAAAM/a13000-15000/s250 HUDPI/ho1E QWIKE/a11000/s210/h353"
         },
         {
           "airports": ["KDEN"],
@@ -9507,13 +9496,12 @@
           "cruise_altitude": 36000,
           "expect_approach": "I7R",
           "initial_altitude": 16000,
-          "initial_controller": "1X",
           "initial_speed": 250,
           "flight_strip_route": "NIIXX4",
           "scratchpad": "17R",
           "secondary_scratchpad": "ILS",
           "star": "NIIXX4",
-          "waypoints": "JPAGE/a15000-17000 JAAAM/a13000-15000/s250 HUDPI/ho QWIKE/a11000/s210/h353"
+          "waypoints": "JPAGE/a15000-17000 JAAAM/a13000-15000/s250 HUDPI/ho1E QWIKE/a11000/s210/h353"
         }
       ]
     },
@@ -9577,13 +9565,12 @@
           "cruise_altitude": 36000,
           "expect_approach": "I6L",
           "initial_altitude": 20000,
-          "initial_controller": "1G",
           "initial_speed": 280,
           "flight_strip_route": "AALLE4",
           "scratchpad": "16L",
           "secondary_scratchpad": "ILS",
           "star": "AALLE4",
-          "waypoints": "AALLE/a19000-22000 HEDDD/a16000-21000/s250/ho HIGUN/a14000/s210 KIPPR/a12000/s210/h265"
+          "waypoints": "AALLE/a19000-22000 HEDDD/a16000-21000/s250/ho1O HIGUN/a14000/s210 KIPPR/a12000/s210/h265"
         }
       ]
     },
@@ -9685,14 +9672,13 @@
           "cruise_altitude": 36000,
           "expect_approach": "I7R",
           "initial_altitude": 20000,
-          "initial_controller": "1G",
           "initial_speed": 280,
           "flight_strip_route": "LAWGR4",
           "scratchpad": "17R",
           "secondary_scratchpad": "ILS",
           "star": "LAWGR4",
           "speed_restriction": 250,
-          "waypoints": "LAWGR/a19000-22000 PPINT/a15000-19000/s250/ho TAPME/a12000+/s230 GRRUB/a11000/s210/h265"
+          "waypoints": "LAWGR/a19000-22000 PPINT/a15000-19000/s250/ho1E TAPME/a12000+/s230 GRRUB/a11000/s210/h265"
         }
       ]
     },
@@ -9764,14 +9750,13 @@
           "cruise_altitude": 35000,
           "expect_approach": "I6L",
           "initial_altitude": 22000,
-          "initial_controller": "1H",
           "initial_speed": 270,
           "flight_strip_route": "FLATI5",
           "scratchpad": "16L",
           "secondary_scratchpad": "ILS",
           "star": "FLATI5",
           "speed_restriction": 250,
-          "waypoints": "FLATI/a19000-22000/s270 ELLDO/a16000-21000/s250/ho BSAFE/a15000- BDUNN/a14000-15000/s210 TSHNR/a13000/s210/h099"
+          "waypoints": "FLATI/a19000-22000/s270 ELLDO/a16000-21000/s250/ho1T BSAFE/a15000- BDUNN/a14000-15000/s210 TSHNR/a13000/s210/h099"
         }
       ]
     },
@@ -9826,14 +9811,13 @@
           "cruise_altitude": 35000,
           "expect_approach": "RY6R",
           "initial_altitude": 20000,
-          "initial_controller": "1H",
           "initial_speed": 270,
           "flight_strip_route": "LONGZ4",
           "scratchpad": "16R",
           "secondary_scratchpad": "RNY",
           "star": "LONGZ4",
           "speed_restriction": 270,
-          "waypoints": "LONGZ/a19000-22000/s270 FLNEL/a16000-21000/s250/ho BEOND/a13000/s210 SWAYN/a12000+ KAILE/a11000/s210/h092"
+          "waypoints": "LONGZ/a19000-22000/s270 FLNEL/a16000-21000/s250/ho1W BEOND/a13000/s210 SWAYN/a12000+ KAILE/a11000/s210/h092"
         }
       ]
     },
@@ -9905,7 +9889,6 @@
           "cruise_altitude": 35000,
           "expect_approach": "I26",
           "initial_altitude": 21000,
-          "initial_controller": "1H",
           "initial_speed": 270,
           "flight_strip_route": "FLATI5",
           "scratchpad": "26",
@@ -9913,7 +9896,7 @@
           "star": "FLATI5",
           "star_feeds": ["FLATI5", "LONGZ4", "RAMMS8", "TOMSN9"],
           "speed_restriction": 250,
-          "waypoints": "FLATI/a19000-22000/s270 ELLDO/a16000-19000/s250 TOTTT/a15000-17000 YESSS SKEWD/a13000-15000/s250 LEKEE/a12000+ XCUTV CAPTJ/a11000/s210/h083/ho"
+          "waypoints": "FLATI/a19000-22000/s270 ELLDO/a16000-19000/s250 TOTTT/a15000-17000 YESSS SKEWD/a13000-15000/s250 LEKEE/a12000+ XCUTV CAPTJ/a11000/s210/h083/ho1W"
         }
       ]
     },
@@ -9987,7 +9970,6 @@
           "cruise_altitude": 35000,
           "expect_approach": "I26",
           "initial_altitude": 21000,
-          "initial_controller": "1I",
           "initial_speed": 263,
           "flight_strip_route": "SSKII4",
           "scratchpad": "26",
@@ -9995,7 +9977,7 @@
           "star": "SSKII4",
           "star_feeds": ["LARKS3", "POWDR1", "SSKII4", "TBARR4"],
           "speed_restriction": 250,
-          "waypoints": "SSKII/a19000-22000/s270 BGDEE/a17000-19000/s250 TLRID/a15000-17000 ZATUT/a13000-15000/s240 LOOOP JIBAT/a11000/s210/h082/ho"
+          "waypoints": "SSKII/a19000-22000/s270 BGDEE/a17000-19000/s250 TLRID/a15000-17000 ZATUT/a13000-15000/s240 LOOOP JIBAT/a11000/s210/h082/ho1W"
         }
       ]
     },
@@ -10059,7 +10041,6 @@
           "cruise_altitude": 36000,
           "expect_approach": "I26",
           "initial_altitude": 19000,
-          "initial_controller": "1G",
           "initial_speed": 250,
           "flight_strip_route": "AALLE4",
           "scratchpad": "26",
@@ -10067,7 +10048,7 @@
           "star": "AALLE4",
           "star_feeds": ["AALLE4", "LANDR3"],
           "speed_restriction": 250,
-          "waypoints": "AALLE/a19000 HEDDD/a16000-19000/s250 CRUNK/a14000/h222/ho"
+          "waypoints": "AALLE/a19000 HEDDD/a16000-19000/s250 CRUNK/a14000/h222/ho1W"
         }
       ]
     },
@@ -10161,7 +10142,6 @@
           "cruise_altitude": 36000,
           "expect_approach": "I26",
           "initial_altitude": 19000,
-          "initial_controller": "1X",
           "initial_speed": 263,
           "flight_strip_route": "CLASH5",
           "scratchpad": "26",
@@ -10169,7 +10149,7 @@
           "star": "CLASH5",
           "star_feeds": ["CLASH5", "DANDD1"],
           "speed_restriction": 250,
-          "waypoints": "CLASH/a19000-22000/s280 EVRLY/a15000-19000/s250 ERVNN/a14000 FIDLS/a13000/s210/h351/ho"
+          "waypoints": "CLASH/a19000-22000/s280 EVRLY/a15000-19000/s250 ERVNN/a14000 FIDLS/a13000/s210/h351/ho1W"
         }
       ]
     },
@@ -10271,14 +10251,13 @@
           "cruise_altitude": 35000,
           "expect_approach": "I26",
           "initial_altitude": 21000,
-          "initial_controller": "1G",
           "initial_speed": 263,
           "flight_strip_route": "LAWGR4",
           "scratchpad": "26",
           "secondary_scratchpad": "ILS",
           "star": "LAWGR4",
           "speed_restriction": 250,
-          "waypoints": "LAWGR/a19000-22000/s280 PPINT/a15000-19000/s250 JIBBA/a13000/ho RODEY/a13000/s210/h172"
+          "waypoints": "LAWGR/a19000-22000/s280 PPINT/a15000-19000/s250 JIBBA/a13000/ho1W RODEY/a13000/s210/h172"
         }
       ]
     },
@@ -10346,7 +10325,6 @@
           "cruise_altitude": 35000,
           "expect_approach": "I26",
           "initial_altitude": 21000,
-          "initial_controller": "1X",
           "initial_speed": 280,
           "flight_strip_route": "NIIXX4",
           "scratchpad": "26",
@@ -10354,7 +10332,7 @@
           "star": "NIIXX4",
           "star_feeds": ["NIIXX4", "QUAIL1"],
           "speed_restriction": 250,
-          "waypoints": "NIIXX/a19000-22000/s280 HAGGR/a15000-19000/s250 GEILS/a14000/h317/ho"
+          "waypoints": "NIIXX/a19000-22000/s280 HAGGR/a15000-19000/s250 GEILS/a14000/h317/ho1W"
         }
       ]
     },
@@ -10448,7 +10426,6 @@
           "cruise_altitude": 36000,
           "expect_approach": "I7",
           "initial_altitude": 19000,
-          "initial_controller": "1X",
           "initial_speed": 263,
           "flight_strip_route": "CLASH5",
           "scratchpad": "R07",
@@ -10456,7 +10433,7 @@
           "star": "CLASH5",
           "star_feeds": ["CLASH5", "DANDD1", "NIIXX4", "QUAIL1"],
           "speed_restriction": 250,
-          "waypoints": "CLASH/a19000-22000/s280 EVRLY/a15000-19000/s250 JURKY/a15000-17000 ROOTZ/a13000-15000/s250 RPIDS BBOOK/a11000/s210/h263/ho"
+          "waypoints": "CLASH/a19000-22000/s280 EVRLY/a15000-19000/s250 JURKY/a15000-17000 ROOTZ/a13000-15000/s250 RPIDS BBOOK/a11000/s210/h263/ho1W"
         }
       ]
     },
@@ -10520,7 +10497,6 @@
           "cruise_altitude": 36000,
           "expect_approach": "I7",
           "initial_altitude": 19000,
-          "initial_controller": "1G",
           "initial_speed": 250,
           "flight_strip_route": "AALLE4",
           "scratchpad": "I07",
@@ -10528,7 +10504,7 @@
           "star": "AALLE4",
           "star_feeds": ["AALLE4", "LANDR3", "LAWGR4"],
           "speed_restriction": 250,
-          "waypoints": "AALLE/a19000 HEDDD/a16000-19000/s250 DEELO/a15000-17000 JEPHF/a13000-15000/s250 HAZLT HAITR/a11000/s210/h263/ho"
+          "waypoints": "AALLE/a19000 HEDDD/a16000-19000/s250 DEELO/a15000-17000 JEPHF/a13000-15000/s250 HAZLT HAITR/a11000/s210/h263/ho1W"
         }
       ]
     },
@@ -10600,7 +10576,6 @@
           "cruise_altitude": 35000,
           "expect_approach": "I7",
           "initial_altitude": 19000,
-          "initial_controller": "1H",
           "initial_speed": 250,
           "flight_strip_route": "FLATI5",
           "scratchpad": "I07",
@@ -10608,7 +10583,7 @@
           "star": "FLATI5",
           "star_feeds": ["FLATI5", "RAMMS8"],
           "speed_restriction": 250,
-          "waypoints": "ELLDO/a16000-19000/s250 MLVVA/a14000/h132/ho"
+          "waypoints": "ELLDO/a16000-19000/s250 MLVVA/a14000/h132/ho1W"
         }
       ]
     },
@@ -10663,7 +10638,6 @@
           "cruise_altitude": 35000,
           "expect_approach": "I7",
           "initial_altitude": 18000,
-          "initial_controller": "1H",
           "initial_speed": 250,
           "flight_strip_route": "LONGZ4",
           "scratchpad": "I07",
@@ -10671,7 +10645,7 @@
           "star": "LONGZ4",
           "star_feeds": ["LONGZ4", "TOMSN9"],
           "speed_restriction": 250,
-          "waypoints": "FLNEL/a16000-19000/s250 GILPN/a14000 BASHE/a13000/s210/h170/ho"
+          "waypoints": "FLNEL/a16000-19000/s250 GILPN/a14000 BASHE/a13000/s210/h170/ho1W"
         }
       ]
     },
@@ -10745,14 +10719,13 @@
           "cruise_altitude": 35000,
           "expect_approach": "I7",
           "initial_altitude": 19000,
-          "initial_controller": "1I",
           "initial_speed": 250,
           "flight_strip_route": "SSKII4",
           "scratchpad": "I07",
           "secondary_scratchpad": "ILS",
           "star": "SSKII4",
           "star_feeds": ["POWDR1", "SSKII4"],
-          "waypoints": "BGDEE/a17000-19000/s250 POWPW/a14000 BRNNO/a13000/s210/h352/ho"
+          "waypoints": "BGDEE/a17000-19000/s250 POWPW/a14000 BRNNO/a13000/s210/h352/ho1W"
         }
       ]
     },
@@ -10826,14 +10799,13 @@
           "cruise_altitude": 35000,
           "expect_approach": "I7",
           "initial_altitude": 19000,
-          "initial_controller": "1I",
           "initial_speed": 250,
           "flight_strip_route": "TBARR4",
           "scratchpad": "I07",
           "secondary_scratchpad": "ILS",
           "star": "TBARR4",
           "star_feeds": ["LARKS3", "TBARR4"],
-          "waypoints": "MNARK/a17000-19000/s250 SUMTT/a14000/h033/ho"
+          "waypoints": "MNARK/a17000-19000/s250 SUMTT/a14000/h033/ho1W"
         }
       ]
     },

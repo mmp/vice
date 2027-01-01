@@ -33,8 +33,7 @@
           "HYLND": {
             "cleared_altitude": 5000,
             "sid": "HYLND7",
-            "handoff_controller": "36",
-            "waypoint_actions": { "HEARR": "ho" }
+            "waypoint_actions": { "HEARR": "ho36" }
           }
         }
       },
@@ -114,8 +113,7 @@
           "HYLND": {
             "cleared_altitude": 5000,
             "sid": "HNSCM5",
-            "waypoints": "HYLND/ho",
-            "handoff_controller": "36"
+            "waypoints": "HYLND/ho36"
           }
         }
       },

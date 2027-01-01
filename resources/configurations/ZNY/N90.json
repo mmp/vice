@@ -943,7 +943,6 @@
           {
             "fix_pair": ["CAM", "JFK"],
             "tcp": {
-              "JF4,JFF": "2A",
               "*": "2G"
             }
           },
@@ -956,7 +955,6 @@
           {
             "fix_pair": ["CCC", "JFK"],
             "tcp": {
-              "JF4,JFF": "2A",
               "*": "2K"
             }
           },
@@ -1001,7 +999,6 @@
           {
             "fix_pair": ["NAN", "LGA"],
             "tcp": {
-              "1VF,LGF": "1F",
               "*": "1D"
             }
           },
@@ -1014,28 +1011,24 @@
           {
             "fix_pair": ["RBV", "LGA"],
             "tcp": {
-              "1VF,LGF": "1F",
               "*": "1D"
             }
           },
           {
             "fix_pair": ["SHA", "EWR"],
             "tcp": {
-              "EPS,EWP": "4P",
               "*": "4A"
             }
           },
           {
             "fix_pair": ["*", "EWR"],
             "tcp": {
-              "EWA,EWF,EWN": "4A",
               "*": "4P"
             }
           },
           {
             "fix_pair": ["VAL", "*"],
             "tcp": {
-              "1DF,LGF": "1F",
               "HRP": "1X",
               "*": "1V"
             }
@@ -1043,21 +1036,18 @@
           {
             "fix_pair": ["LEN", "*"],
             "tcp": {
-              "JF4,JFF": "2A",
               "*": "2E"
             }
           },
           {
             "fix_pair": ["CAS", "*"],
             "tcp": {
-              "1DF,LGF": "1F",
-              "LGA,N90": "1V"
+              "*": "1V"
             }
           },
           {
             "fix_pair": ["MAZ", "*"],
             "tcp": {
-              "ENA,EWA,EWF,EWN,EWU": "4U",
               "*": "4H"
             }
           },

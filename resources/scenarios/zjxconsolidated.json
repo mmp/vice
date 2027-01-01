@@ -18,34 +18,29 @@
           "OSPRY": {
             "cleared_altitude": 20000,
             "sid": "OSPRY1",
-            "handoff_controller": "15",
-            "waypoint_actions": { "BLOSM": "ho" }
+            "waypoint_actions": { "BLOSM": "ho15" }
           },
           "FATHE": {
             "cleared_altitude": 20000,
             "sid": "FATHE4",
-            "handoff_controller": "15",
-            "waypoint_actions": { "FATHE": "ho" }
+            "waypoint_actions": { "FATHE": "ho15" }
           },
           "JEEMY": {
             "cleared_altitude": 20000,
             "sid": "JEEMY4",
-            "handoff_controller": "15",
-            "waypoint_actions": { "JEEMY": "ho" }
+            "waypoint_actions": { "JEEMY": "ho15" }
           }
         },
         "35L": {
           "FATHE": {
             "cleared_altitude": 20000,
             "sid": "FATHE4",
-            "handoff_controller": "15",
-            "waypoint_actions": { "FATHE": "ho" }
+            "waypoint_actions": { "FATHE": "ho15" }
           },
           "JEEMY": {
             "cleared_altitude": 20000,
             "sid": "JEEMY4",
-            "handoff_controller": "15",
-            "waypoint_actions": { "JEEMY": "ho" }
+            "waypoint_actions": { "JEEMY": "ho15" }
           }
         }
       },
@@ -136,16 +131,14 @@
           "ROYES": {
             "cleared_altitude": 17000,
             "sid": "ROYES7",
-            "handoff_controller": "15",
-            "waypoint_actions": { "ROYES": "ho" }
+            "waypoint_actions": { "ROYES": "ho15" }
           }
         },
         "7L": {
           "ROYES": {
             "cleared_altitude": 17000,
             "sid": "ROYES7",
-            "handoff_controller": "15",
-            "waypoint_actions": { "ROYES": "ho" }
+            "waypoint_actions": { "ROYES": "ho15" }
           }
         }
       },
@@ -219,28 +212,24 @@
           "BRSTL": {
             "cleared_altitude": 15000,
             "sid": "BRSTL1",
-            "waypoints": "TEREE/a3000+ BRSTL/ho",
-            "handoff_controller": "15"
+            "waypoints": "TEREE/a3000+ BRSTL/ho15"
           },
           "CROSB": {
             "cleared_altitude": 15000,
             "sid": "CROSB2",
-            "handoff_controller": "15",
-            "waypoint_actions": { "CROSB": "ho" }
+            "waypoint_actions": { "CROSB": "ho15" }
           },
           "JETIN": {
             "cleared_altitude": 15000,
             "sid": "JETIN2",
-            "handoff_controller": "15",
-            "waypoint_actions": { "JETIN": "ho" }
+            "waypoint_actions": { "JETIN": "ho15" }
           }
         },
         "14": {
           "EXBOX": {
             "cleared_altitude": 15000,
             "sid": "EXBOX2",
-            "handoff_controller": "15",
-            "waypoint_actions": { "EXBOX": "ho" }
+            "waypoint_actions": { "EXBOX": "ho15" }
           }
         }
       },

@@ -95,8 +95,7 @@
           {
             "fix_pair": ["CAN", "ALB"],
             "tcp": {
-              "EA1,NOR,SOU,WES": "1F",
-              "EAS": "1E"
+              "*": "1E"
             }
           },
           {
@@ -108,8 +107,7 @@
           {
             "fix_pair": ["SYR", "ALB"],
             "tcp": {
-              "EA1,NOR,SOU,WES": "1F",
-              "EAS": "1W"
+              "*": "1W"
             }
           }
         ],

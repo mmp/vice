@@ -11,28 +11,24 @@
           "KRITR": {
             "cleared_altitude": 16000,
             "sid": "KRITR9",
-            "waypoints": "N035.15.09.214,W081.16.06.577/ho JDEAN",
-            "handoff_controller": "47"
+            "waypoints": "N035.15.09.214,W081.16.06.577/ho47 JDEAN"
           },
           "CLAWD": {
             "cleared_altitude": 16000,
             "sid": "WEAZL8",
-            "waypoints": "N035.15.09.214,W081.16.06.577/ho WHFRD WEAZL",
-            "handoff_controller": "47"
+            "waypoints": "N035.15.09.214,W081.16.06.577/ho47 WHFRD WEAZL"
           }
         },
         "1R": {
           "KRITR": {
             "cleared_altitude": 16000,
             "sid": "KRITR9",
-            "waypoints": "N035.22.41.000,W080.59.25.200/ho JDEAN",
-            "handoff_controller": "47"
+            "waypoints": "N035.22.41.000,W080.59.25.200/ho47 JDEAN"
           },
           "CLAWD": {
             "cleared_altitude": 16000,
             "sid": "WEAZL8",
-            "waypoints": "N035.22.41.000,W080.59.25.200/ho WHFRD WEAZL",
-            "handoff_controller": "47"
+            "waypoints": "N035.22.41.000,W080.59.25.200/ho47 WHFRD WEAZL"
           }
         }
       },

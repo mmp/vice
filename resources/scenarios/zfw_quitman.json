@@ -21,26 +21,22 @@
           "FORCK": {
             "cleared_altitude": 17000,
             "sid": "FORCK3",
-            "handoff_controller": "83",
-            "waypoint_actions": { "PAXTN@.5": "ho" }
+            "waypoint_actions": { "PAXTN@.5": "ho83" }
           },
           "MRSSH": {
             "cleared_altitude": 17000,
             "sid": "MRSSH3",
-            "handoff_controller": "83",
-            "waypoint_actions": { "JOLEN@.7": "ho" }
+            "waypoint_actions": { "JOLEN@.7": "ho83" }
           },
           "ZACHH": {
             "cleared_altitude": 17000,
             "sid": "ZACHH4",
-            "handoff_controller": "83",
-            "waypoint_actions": { "CORTS@.5": "ho" }
+            "waypoint_actions": { "CORTS@.5": "ho83" }
           },
           "TRYTN": {
             "cleared_altitude": 17000,
             "sid": "TRYTN4",
-            "handoff_controller": "83",
-            "waypoint_actions": { "CORTS@.5": "ho" }
+            "waypoint_actions": { "CORTS@.5": "ho83" }
           }
         }
       },
@@ -220,26 +216,22 @@
           "FORCK": {
             "cleared_altitude": 17000,
             "sid": "LNDRE5",
-            "handoff_controller": "83",
-            "waypoint_actions": { "LNDRE@.5": "ho" }
+            "waypoint_actions": { "LNDRE@.5": "ho83" }
           },
           "MRSSH": {
             "cleared_altitude": 17000,
             "sid": "LNDRE5",
-            "handoff_controller": "83",
-            "waypoint_actions": { "LNDRE@.3": "ho" }
+            "waypoint_actions": { "LNDRE@.3": "ho83" }
           },
           "ZACHH": {
             "cleared_altitude": 17000,
             "sid": "LNDRE5",
-            "handoff_controller": "83",
-            "waypoint_actions": { "LNDRE@.6": "ho" }
+            "waypoint_actions": { "LNDRE@.6": "ho83" }
           },
           "TRYTN": {
             "cleared_altitude": 17000,
             "sid": "LNDRE5",
-            "handoff_controller": "83",
-            "waypoint_actions": { "LNDRE@.5": "ho" }
+            "waypoint_actions": { "LNDRE@.5": "ho83" }
           }
         }
       },

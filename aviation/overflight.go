@@ -121,10 +121,10 @@ func (of *Overflight) Finalize(db Database, nmPerLongitude float32, magneticVari
 	checkAirlineSpeeds(db, airlines, speedFloor(of.SpeedRestriction, of.Waypoints), e)
 	checkAirlineCeilings(db, airlines, of.InitialAltitudes, e)
 
-	if of.InitialController == "" {
-		e.ErrorString(`Must specify "initial_controller".`)
-	} else if _, ok := controlPositions[of.InitialController]; !ok {
-		e.ErrorString(`controller %q not found for "initial_controller"`, of.InitialController)
+	if of.InitialController != "" {
+		if _, ok := controlPositions[of.InitialController]; !ok {
+			e.ErrorString(`controller %q not found for "initial_controller"`, of.InitialController)
+		}
 	}
 
 	if !checkScratchpad(of.Scratchpad) {

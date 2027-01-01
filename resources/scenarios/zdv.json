@@ -111,52 +111,44 @@
           "JOPLN,VRONI": {
             "cleared_altitude": 23000,
             "sid": "SABTH2",
-            "handoff_controller": "29",
-            "waypoint_actions": { "FIGTR": "ho" }
+            "waypoint_actions": { "FIGTR": "ho29" }
           },
           "SLEEK": {
             "cleared_altitude": 23000,
             "sid": "SLEEK2",
-            "handoff_controller": "29",
-            "waypoint_actions": { "FIGTR": "ho" }
+            "waypoint_actions": { "FIGTR": "ho29" }
           },
           "DAAYE,RAITT": {
             "cleared_altitude": 23000,
             "sid": "SMMUR2",
-            "handoff_controller": "29",
-            "waypoint_actions": { "FIGTR": "ho" }
+            "waypoint_actions": { "FIGTR": "ho29" }
           },
           "SUDDZ": {
             "cleared_altitude": 23000,
             "sid": "SUDDZ1",
-            "handoff_controller": "29",
-            "waypoint_actions": { "FIGTR": "ho" }
+            "waypoint_actions": { "FIGTR": "ho29" }
           }
         },
         "25": {
           "JOPLN,VRONI": {
             "cleared_altitude": 23000,
             "sid": "SABTH2",
-            "handoff_controller": "29",
-            "waypoint_actions": { "CIROS": "ho" }
+            "waypoint_actions": { "CIROS": "ho29" }
           },
           "SLEEK": {
             "cleared_altitude": 23000,
             "sid": "SLEEK2",
-            "handoff_controller": "29",
-            "waypoint_actions": { "CIROS": "ho" }
+            "waypoint_actions": { "CIROS": "ho29" }
           },
           "DAAYE,RAITT": {
             "cleared_altitude": 23000,
             "sid": "SMMUR2",
-            "handoff_controller": "29",
-            "waypoint_actions": { "CIROS": "ho" }
+            "waypoint_actions": { "CIROS": "ho29" }
           },
           "SUDDZ": {
             "cleared_altitude": 23000,
             "sid": "SUDDZ1",
-            "handoff_controller": "29",
-            "waypoint_actions": { "CIROS": "ho" }
+            "waypoint_actions": { "CIROS": "ho29" }
           }
         }
       },
@@ -529,20 +521,17 @@
           "JEWLS": {
             "cleared_altitude": 16000,
             "sid": "COS6",
-            "waypoints": "KCOS-17L/ho JEWLS",
-            "handoff_controller": "29"
+            "waypoints": "KCOS-17L/ho29 JEWLS"
           },
           "BRESH": {
             "cleared_altitude": 16000,
             "sid": "COS6",
-            "waypoints": "KCOS-17L/ho BRESH",
-            "handoff_controller": "29"
+            "waypoints": "KCOS-17L/ho29 BRESH"
           },
           "PUB": {
             "cleared_altitude": 16000,
             "sid": "COS6",
-            "waypoints": "KCOS-17L/ho DRAKE PUB",
-            "handoff_controller": "29"
+            "waypoints": "KCOS-17L/ho29 DRAKE PUB"
           }
         }
       },

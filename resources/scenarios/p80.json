@@ -1818,9 +1818,8 @@
           "UBG.J": {
             "assigned_altitude": 6000,
             "sid": "SALEM 4",
-            "handoff_controller": "1D",
             "departure_controller": "S06",
-            "waypoints": "BREAF/ho UBG"
+            "waypoints": "BREAF/ho1D UBG"
           }
         }
       },
@@ -2985,7 +2984,7 @@
     "HHOOD Final 10": {
       "arrivals": [
         {
-          "waypoints": "JKNOX MYTOE/ho1N/a17000+/s280 BAYYR/a13000+/s270 HHOOD/a9000-15000/s250 N045.35.27.090,W122.10.33.691/ho SSDEE/a9000-11000 THEID/a8000-10000/s240 EMZEY/a7000-8000/s230 CIZZL/s210/flyover/t281",
+          "waypoints": "JKNOX MYTOE/ho1N/a17000+/s280 BAYYR/a13000+/s270 HHOOD/a9000-15000/s250 N045.35.27.090,W122.10.33.691/ho1F SSDEE/a9000-11000 THEID/a8000-10000/s240 EMZEY/a7000-8000/s230 CIZZL/s210/flyover/t281",
           "cruise_altitude": 34000,
           "flight_strip_route": "/. HHOOD",
           "star": "HHOOD6",
@@ -3063,7 +3062,7 @@
           }
         },
         {
-          "waypoints": "JOTBA SODDA/ho1N/a17000+/s280 RABBI/a13000+/s270 HHOOD/a9000-15000/s250 N045.35.27.090,W122.10.33.691/ho SSDEE/a9000-11000 THEID/a8000-10000/s240 EMZEY/a7000-8000/s230 CIZZL/s210/flyover/t281",
+          "waypoints": "JOTBA SODDA/ho1N/a17000+/s280 RABBI/a13000+/s270 HHOOD/a9000-15000/s250 N045.35.27.090,W122.10.33.691/ho1F SSDEE/a9000-11000 THEID/a8000-10000/s240 EMZEY/a7000-8000/s230 CIZZL/s210/flyover/t281",
           "cruise_altitude": 34000,
           "flight_strip_route": "/. HHOOD",
           "star": "HHOOD6",
@@ -3101,7 +3100,7 @@
           }
         },
         {
-          "waypoints": "JORAD LUUND/ho1N/a17000+/s280 YENTL/a13000+/s270 HHOOD/a9000-15000/s250 N045.35.27.090,W122.10.33.691/ho SSDEE/a9000-11000 THEID/a8000-10000/s240 EMZEY/a7000-8000/s230 CIZZL/s210/flyover/t281",
+          "waypoints": "JORAD LUUND/ho1N/a17000+/s280 YENTL/a13000+/s270 HHOOD/a9000-15000/s250 N045.35.27.090,W122.10.33.691/ho1F SSDEE/a9000-11000 THEID/a8000-10000/s240 EMZEY/a7000-8000/s230 CIZZL/s210/flyover/t281",
           "cruise_altitude": 34000,
           "star": "HHOOD6",
           "initial_controller": "S34",
@@ -3262,7 +3261,7 @@
     "HHOOD Final 28": {
       "arrivals": [
         {
-          "waypoints": "JKNOX MYTOE/ho1N/a17000+/s280 BAYYR/a13000+/s270 HHOOD/a9000-15000/s250/ho BEEVS/a7100+/s230 SHAFR/a6700/s210",
+          "waypoints": "JKNOX MYTOE/ho1N/a17000+/s280 BAYYR/a13000+/s270 HHOOD/a9000-15000/s250/ho1F BEEVS/a7100+/s230 SHAFR/a6700/s210",
           "cruise_altitude": 34000,
           "flight_strip_route": "/. HHOOD",
           "star": "HHOOD6",
@@ -3338,7 +3337,7 @@
           }
         },
         {
-          "waypoints": "JOTBA SODDA/ho1N/a17000+/s280 RABBI/a13000+/s270 HHOOD/a9000-15000/s250/ho BEEVS/a7100+/s230 SHAFR/a6700/s210",
+          "waypoints": "JOTBA SODDA/ho1N/a17000+/s280 RABBI/a13000+/s270 HHOOD/a9000-15000/s250/ho1F BEEVS/a7100+/s230 SHAFR/a6700/s210",
           "cruise_altitude": 34000,
           "flight_strip_route": "/. HHOOD",
           "star": "HHOOD6",
@@ -3374,7 +3373,7 @@
           }
         },
         {
-          "waypoints": "JORAD LUUND/ho1N/a17000+/s280 YENTL/a13000+/s270 HHOOD/a9000-15000/s250/ho BEEVS/a7100+/s230 SHAFR/a6700/s210",
+          "waypoints": "JORAD LUUND/ho1N/a17000+/s280 YENTL/a13000+/s270 HHOOD/a9000-15000/s250/ho1F BEEVS/a7100+/s230 SHAFR/a6700/s210",
           "cruise_altitude": 34000,
           "star": "HHOOD6",
           "initial_controller": "S34",
@@ -3463,7 +3462,7 @@
     "North Final 10": {
       "arrivals": [
         {
-          "waypoints": "BUWZO HELNS/ho1N KRATR/a10000-13000/ho/h210",
+          "waypoints": "BUWZO HELNS/ho1N KRATR/a10000-13000/ho1F/h210",
           "cruise_altitude": 21000,
           "scratchpad": "R.I",
           "flight_strip_route": "/. BTG",
@@ -3486,7 +3485,7 @@
           }
         },
         {
-          "waypoints": "BUWZO HELNS/ho1N KRATR/a10000-13000/ho/h210",
+          "waypoints": "BUWZO HELNS/ho1N KRATR/a10000-13000/ho1F/h210",
           "cruise_altitude": 21000,
           "scratchpad": "L.I",
           "flight_strip_route": "/. BTG",
@@ -3509,7 +3508,7 @@
           }
         },
         {
-          "waypoints": "BUWZO HELNS/ho1N KRATR/a10000-13000/s260- HYKER/a7000-9000/ho VEEGN/a5000/s210 DOUHH NNUTT/flyover/t278",
+          "waypoints": "BUWZO HELNS/ho1N KRATR/a10000-13000/s260- HYKER/a7000-9000/ho1F VEEGN/a5000/s210 DOUHH NNUTT/flyover/t278",
           "cruise_altitude": 34000,
           "expect_approach": "I0L",
           "secondary_scratchpad": "RKR",
@@ -3569,6 +3568,7 @@
           "star": "HELNS6",
           "initial_speed": 300,
           "spawn": "BUWZO@.2",
+          "waypoint_actions": { "BUWZO@0.6": "ho1F" },
           "airports": ["KPDX"],
           "airlines": {
             "KPDX": [
@@ -3595,6 +3595,7 @@
           "initial_speed": 300,
           "star": "KRATR3",
           "spawn": "BUWZO@.2",
+          "waypoint_actions": { "BUWZO@0.6": "ho1F" },
           "airports": ["KPDX"],
           "airlines": {
             "KPDX": [
@@ -3944,9 +3945,8 @@
     "South Final 10": {
       "arrivals": [
         {
-          "waypoints": "VANTZ FLOWR/a7000-9000/ho FFULL/a7000-9000 SSAIL/a6000-8000 HAZEE/a5000/s210 BBREW PUBBB/flyover/t281",
+          "waypoints": "VANTZ FLOWR/a7000-9000/ho1F FFULL/a7000-9000 SSAIL/a6000-8000 HAZEE/a5000/s210 BBREW PUBBB/flyover/t281",
           "star": "TMBRS4",
-          "initial_controller": "1D",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "scratchpad": "R.I",
@@ -4020,9 +4020,8 @@
     "South Final 28": {
       "arrivals": [
         {
-          "waypoints": "VANTZ FLOWR/a7000-9000/s250/ho WIDMR/a5000-6000/s230 WHEAT KOLCH/a5000/s210/flyover/t103",
+          "waypoints": "VANTZ FLOWR/a7000-9000/s250/ho1F WIDMR/a5000-6000/s230 WHEAT KOLCH/a5000/s210/flyover/t103",
           "star": "TMBRS4",
-          "initial_controller": "1D",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "speed_restriction": 210,

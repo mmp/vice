@@ -450,14 +450,12 @@
           {
             "fix_pair": ["BON", "DTW"],
             "tcp": {
-              "NOR,SO1,WE1": "1A",
               "*": "1H"
             }
           },
           {
             "fix_pair": ["CRA", "DTW"],
             "tcp": {
-              "NOR,SO1,WE1": "1A",
               "*": "1H"
             }
           },
@@ -470,35 +468,30 @@
           {
             "fix_pair": ["GRA", "DTW"],
             "tcp": {
-              "NOR,SO1,WE1": "1A",
               "*": "1R"
             }
           },
           {
             "fix_pair": ["HAN", "DTW"],
             "tcp": {
-              "NOR,SO1,WE1": "1A",
               "*": "1V"
             }
           },
           {
             "fix_pair": ["HAY", "DTW"],
             "tcp": {
-              "SO1,WE1": "1A",
               "*": "1V"
             }
           },
           {
             "fix_pair": ["RKC", "DTW"],
             "tcp": {
-              "NOR,SO1,WE1": "1A",
               "*": "1R"
             }
           },
           {
             "fix_pair": ["*", "DTW"],
             "tcp": {
-              "NOR,SO1,WE1": "1A",
               "*": "1F"
             }
           },

@@ -519,6 +519,30 @@ func TestValidateSTARSFixPairCoverage(t *testing.T) {
 		t.Errorf("unexpected errors with go_around_assignments set:\n%s", e.String())
 	}
 
+	// A virtual departure with a bare /ho still requires a matching fix pair.
+	sg, s = makeSG(&sim.FixPairConfiguration{
+		Assignments: sim.FixPairAssignments{
+			Arrival: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"*", "JFK"}, TCP: map[string]sim.TCP{"PLN": "1A"}},
+			},
+			Departure: []sim.FixPairAssignmentRow{
+				{FixPair: [2]string{"JFK", "MER"}, TCP: map[string]sim.TCP{"PLN": "1D"}},
+			},
+		},
+	}, nil)
+	sg.FacilityConfig.ControlPositions["9V"] = &av.Controller{Position: "9V"}
+	betteWP := av.Waypoint{Fix: "BETTE", Location: math.Point2LL{-73.2, 40.5}}
+	betteWP.MergeActions(av.WaypointActions{HumanHandoff: true})
+	sg.Airports["KJFK"].DepartureRoutes["13R"]["BETTE"] = av.ExitRoutes{{
+		DepartureController: "9V",
+		Waypoints:           av.WaypointArray{betteWP},
+	}}
+	e = util.ErrorLogger{}
+	validateSTARSFixPairCoverage(sg, s, &e)
+	if !strings.Contains(e.String(), `departure KJFK/13R exit BETTE`) {
+		t.Errorf("expected missing fix-pair error for virtual departure with bare /ho, got:\n%s", e.String())
+	}
+
 	// Aircraft-class-restricted arrival: a prop-only coordination rule must fail
 	// for a jet-only arrival and pass for a prop-only arrival.
 	propOnlyCoord := &enroute.Coordination{

@@ -418,7 +418,9 @@ func MakeStaticState(config NewSimConfiguration) StaticState {
 	}
 
 	ss.ArrivalHoldFixes = findArrivalHoldFixes(config.InboundFlows, config.ControlPositions,
-		config.ControllerConfiguration.DefaultConsolidation)
+		config.ControllerConfiguration.DefaultConsolidation, &config.FacilityAdaptation,
+		config.ERAMCoordination, config.ConfigurationId,
+		ActiveRunwayIDs(config.DepartureRunways, config.ArrivalRunways))
 
 	ss.DepartureAirports = make(map[av.ICAOAirportCode]any)
 	for name := range config.LaunchConfig.DepartureRates {

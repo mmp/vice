@@ -531,11 +531,11 @@ func (wa WaypointArray) CheckArrival(e *util.ErrorLogger, ctrl map[ControlPositi
 			if group.Actions.InterceptApproach && !approachAssigned {
 				e.ErrorString("/intercept specified but no approach has been assigned")
 			}
-			if group.Actions.HumanHandoff {
+			if group.Actions.HumanHandoff || group.Actions.HandoffController != "" {
 				haveHO = true
 			}
 			if group.Actions.TransferComms && !haveHO {
-				e.ErrorString("Must have /ho to handoff to a human controller before /tc")
+				e.ErrorString("Must have /ho before /tc")
 			}
 		}
 		e.Pop()

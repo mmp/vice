@@ -15,32 +15,27 @@
           "REMIS,CIGAR": {
             "cleared_altitude": 16000,
             "sid": "OSPRY1",
-            "handoff_controller": "14",
-            "waypoint_actions": { "BLOSM": "ho" }
+            "waypoint_actions": { "BLOSM": "ho14" }
           },
           "OSPRY": {
             "cleared_altitude": 16000,
             "sid": "OSPRY1",
-            "handoff_controller": "14",
-            "waypoint_actions": { "BLOSM": "ho" }
+            "waypoint_actions": { "BLOSM": "ho14" }
           },
           "RDSOX,JFRYS": {
             "cleared_altitude": 16000,
             "sid": "RDSOX1",
-            "handoff_controller": "14",
-            "waypoint_actions": { "BLOSM": "ho" }
+            "waypoint_actions": { "BLOSM": "ho14" }
           },
           "JEEMY": {
             "cleared_altitude": 16000,
             "sid": "JEEMY4",
-            "handoff_controller": "57",
-            "waypoint_actions": { "CHUKG": "ho" }
+            "waypoint_actions": { "CHUKG": "ho57" }
           },
           "PAINN": {
             "cleared_altitude": 16000,
             "sid": "JEEMY4",
-            "handoff_controller": "57",
-            "waypoint_actions": { "CHUKG": "ho" }
+            "waypoint_actions": { "CHUKG": "ho57" }
           }
         }
       },
@@ -498,8 +493,7 @@
         "4": {
           "ROGAN": {
             "cleared_altitude": 22000,
-            "waypoints": "ROGAN/ho",
-            "handoff_controller": "14"
+            "waypoints": "ROGAN/ho14"
           }
         }
       },
@@ -575,8 +569,7 @@
         "10": {
           "NITTS": {
             "cleared_altitude": 12000,
-            "waypoints": "N028.03.02.455,W081.57.54.124/ho NITTS",
-            "handoff_controller": "14"
+            "waypoints": "N028.03.02.455,W081.57.54.124/ho14 NITTS"
           }
         }
       },
@@ -719,20 +712,17 @@
           "BAYPO": {
             "cleared_altitude": 12000,
             "sid": "BAYPO2",
-            "waypoints": "FOXAR/a1600- PPOLE/ho N028.09.28.192,W082.43.30.845 BAYPO",
-            "handoff_controller": "14"
+            "waypoints": "FOXAR/a1600- PPOLE/ho14 N028.09.28.192,W082.43.30.845 BAYPO"
           },
           "WILON": {
             "cleared_altitude": 12000,
             "sid": "BAYPO2",
-            "waypoints": "FOXAR/a1600- PPOLE/ho N028.09.28.192,W082.43.30.845 BAYPO ECAKE",
-            "handoff_controller": "14"
+            "waypoints": "FOXAR/a1600- PPOLE/ho14 N028.09.28.192,W082.43.30.845 BAYPO ECAKE"
           },
           "CAMJO": {
             "cleared_altitude": 12000,
             "sid": "BAYPO2",
-            "waypoints": "FOXAR/a1600- PPOLE/ho N028.09.28.192,W082.43.30.845 BAYPO ECAKE WILON SPRNG",
-            "handoff_controller": "14"
+            "waypoints": "FOXAR/a1600- PPOLE/ho14 N028.09.28.192,W082.43.30.845 BAYPO ECAKE WILON SPRNG"
           }
         }
       },
@@ -916,20 +906,17 @@
           "TIDES": {
             "cleared_altitude": 20000,
             "sid": "TIDES1",
-            "handoff_controller": "14",
-            "waypoint_actions": { "AQUAE": "hoR08", "PHINS": "hoR07", "TIDES": "ho" }
+            "waypoint_actions": { "AQUAE": "hoR08", "PHINS": "hoR07", "TIDES": "ho14" }
           },
           "MOMIE,WILON": {
             "cleared_altitude": 20000,
             "sid": "TIDES1",
-            "handoff_controller": "14",
-            "waypoint_actions": { "AQUAE": "hoR08", "HYRON": "ho", "PHINS": "hoR07" }
+            "waypoint_actions": { "AQUAE": "hoR08", "HYRON": "ho14", "PHINS": "hoR07" }
           },
           "CAMJO": {
             "cleared_altitude": 20000,
             "sid": "TIDES1",
-            "handoff_controller": "14",
-            "waypoint_actions": { "AQUAE": "hoR08", "HYRON": "ho", "PHINS": "hoR07", "TIDES": "hoR08" }
+            "waypoint_actions": { "AQUAE": "hoR08", "HYRON": "ho14", "PHINS": "hoR07", "TIDES": "hoR08" }
           },
           "FROOT,CIGAR": {
             "cleared_altitude": 5000,
@@ -1346,13 +1333,11 @@
         "9R": {
           "RDSOX": {
             "cleared_altitude": 16000,
-            "waypoints": "KMLB-27L/ho RDSOX",
-            "handoff_controller": "14"
+            "waypoints": "KMLB-27L/ho14 RDSOX"
           },
           "OSPRY": {
             "cleared_altitude": 16000,
-            "waypoints": "KMLB-27L/ho OSPRY",
-            "handoff_controller": "14"
+            "waypoints": "KMLB-27L/ho14 OSPRY"
           }
         }
       },
@@ -1477,8 +1462,7 @@
         "29": {
           "LAL": {
             "cleared_altitude": 10000,
-            "waypoints": "KGNV-11/ho LAL",
-            "handoff_controller": "15"
+            "waypoints": "KGNV-11/ho15 LAL"
           }
         }
       },
@@ -1516,20 +1500,17 @@
           "BAYPO": {
             "cleared_altitude": 12000,
             "sid": "BAYPO2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "FINKI": "ho" }
+            "waypoint_actions": { "FINKI": "ho14" }
           },
           "WILON": {
             "cleared_altitude": 12000,
             "sid": "BAYPO2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "FINKI": "ho" }
+            "waypoint_actions": { "FINKI": "ho14" }
           },
           "CAMJO": {
             "cleared_altitude": 12000,
             "sid": "BAYPO2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "FINKI": "ho" }
+            "waypoint_actions": { "FINKI": "ho14" }
           }
         }
       },
@@ -1769,8 +1750,7 @@
           "RDSOX,OSPRY": {
             "cleared_altitude": 16000,
             "sid": "SFB1",
-            "waypoints": "N028.48.56.679,W081.09.06.624/a5000/hoO1W N028.48.56.679,W081.09.06.624/ho",
-            "handoff_controller": "14"
+            "waypoints": "N028.48.56.679,W081.09.06.624/a5000/hoO1W N028.48.56.679,W081.09.06.624/ho14"
           }
         }
       },

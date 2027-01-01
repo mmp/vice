@@ -14492,8 +14492,7 @@
         "6": {
           "CLIOS": {
             "cleared_altitude": 5000,
-            "handoff_controller": "1Z",
-            "waypoints": "CLIOS/ho"
+            "waypoints": "CLIOS/ho1Z"
           }
         }
       },
@@ -14621,8 +14620,7 @@
         "35": {
           "PGAAA": {
             "cleared_altitude": 3000,
-            "handoff_controller": "1W",
-            "waypoints": "N033.24.31.536,W082.42.35.529/ho PGAAA"
+            "waypoints": "N033.24.31.536,W082.42.35.529/ho1W PGAAA"
           }
         }
       },
@@ -15395,9 +15393,8 @@
     "CHPPR1_EFINALT": {
       "arrivals": [
         {
-          "waypoints": "MRCHH/ho BSHOP/a9000 NAVVY/a8000 RYENN/a7000 AAKAY/a6000/h95",
+          "waypoints": "MRCHH/ho1O BSHOP/a9000 NAVVY/a8000 RYENN/a7000 AAKAY/a6000/h95",
           "star": "CHPPR1",
-          "initial_controller": "1D",
           "initial_altitude": 10000,
           "assigned_altitude": 9000,
           "initial_speed": 210,
@@ -15663,9 +15660,8 @@
     "GLAVN2_EFINALD": {
       "arrivals": [
         {
-          "waypoints": "STHRN/ho/dvs YABBA/a9000 NAVVY/a8000 ANDIY/a7000 DFINS/a6000/h95",
+          "waypoints": "STHRN/ho1O/dvs YABBA/a9000 NAVVY/a8000 ANDIY/a7000 DFINS/a6000/h95",
           "star": "GLAVN2",
-          "initial_controller": "1D",
           "initial_altitude": 10000,
           "cleared_altitude": 8000,
           "initial_speed": 210,
@@ -15891,7 +15887,7 @@
       "arrivals": [
         {
           "spawn": "SHULR",
-          "waypoint_actions": { "SHULR": "ho" },
+          "waypoint_actions": { "SHULR": "ho1O" },
           "star": "GNDLF3",
           "initial_controller": "1H",
           "secondary_scratchpad": "9R",
@@ -15960,7 +15956,7 @@
       "arrivals": [
         {
           "spawn": "SHULR",
-          "waypoint_actions": { "SHULR": "ho" },
+          "waypoint_actions": { "SHULR": "ho1O" },
           "star": "GNDLF3",
           "initial_controller": "1H",
           "secondary_scratchpad": "R10",
@@ -16156,7 +16152,7 @@
       "arrivals": [
         {
           "spawn": "SHURT",
-          "waypoint_actions": { "SHURT": "ho" },
+          "waypoint_actions": { "SHURT": "ho1O" },
           "star_feeds": ["CHPPR1", "HOBTT3", "SITTH3"],
           "cruise_altitude": 34000,
           "star": "HOBTT3",
@@ -16279,7 +16275,7 @@
       "arrivals": [
         {
           "spawn": "SHURT",
-          "waypoint_actions": { "SHURT": "ho" },
+          "waypoint_actions": { "SHURT": "ho1O" },
           "star_feeds": ["CHPPR1", "HOBTT3", "SITTH3"],
           "cruise_altitude": 34000,
           "star": "HOBTT3",
@@ -16530,10 +16526,9 @@
       "arrivals": [
         {
           "spawn": "GRHAM",
-          "waypoint_actions": { "GRHAM": "ho" },
+          "waypoint_actions": { "GRHAM": "ho1O" },
           "cruise_altitude": 35000,
           "star": "JJEDI4",
-          "initial_controller": "1H",
           "initial_altitude": 7500,
           "assigned_altitude": 5000,
           "initial_speed": 250,
@@ -16663,10 +16658,9 @@
       "arrivals": [
         {
           "spawn": "GRHAM",
-          "waypoint_actions": { "GRHAM": "ho" },
+          "waypoint_actions": { "GRHAM": "ho1O" },
           "cruise_altitude": 35000,
           "star": "JJEDI4",
-          "initial_controller": "1H",
           "initial_altitude": 7500,
           "assigned_altitude": 5000,
           "initial_speed": 250,
@@ -16796,11 +16790,10 @@
       "arrivals": [
         {
           "spawn": "KLOWD",
-          "waypoint_actions": { "KLOWD": "ho" },
+          "waypoint_actions": { "KLOWD": "ho1O" },
           "cruise_altitude": 35000,
           "star_feeds": ["CHPPR1", "GLAVN2"],
           "star": "GLAVN2",
-          "initial_controller": "1D",
           "initial_altitude": 8500,
           "assigned_altitude": 7000,
           "initial_speed": 210,
@@ -16973,10 +16966,9 @@
       "arrivals": [
         {
           "spawn": "GAASS",
-          "waypoint_actions": { "KLOWD": "ho" },
+          "waypoint_actions": { "KLOWD": "ho1O" },
           "star_feeds": ["ONDRE1", "OZZZI2"],
           "star": "OZZZI2",
-          "initial_controller": "1L",
           "initial_altitude": 8500,
           "initial_speed": 210,
           "speed_restriction": 210,
@@ -17319,10 +17311,9 @@
     "ONDRE1_FINALWT": {
       "arrivals": [
         {
-          "waypoints": "SMELY VOLTS/ho/h175",
+          "waypoints": "SMELY VOLTS/ho1O/h175",
           "cruise_altitude": 34000,
           "star": "ONDRE1",
-          "initial_controller": "1L",
           "initial_altitude": 8000,
           "assigned_altitude": 6000,
           "initial_speed": 250,
@@ -18083,10 +18074,9 @@
     "OZZZI2_FINALWT": {
       "arrivals": [
         {
-          "waypoints": "CALLA/ho POSEY SLVAA ROMMM/h275",
+          "waypoints": "CALLA/ho1O POSEY SLVAA ROMMM/h275",
           "cruise_altitude": 34000,
           "star": "OZZZI2",
-          "initial_controller": "1L",
           "initial_altitude": 10000,
           "assigned_altitude": 9000,
           "initial_speed": 250,
@@ -18447,10 +18437,9 @@
       "arrivals": [
         {
           "spawn": "FRYES",
-          "waypoint_actions": { "SHURT": "ho" },
+          "waypoint_actions": { "SHURT": "ho1O" },
           "star_feeds": ["HOBTT3", "JJEDI4", "SITTH3"],
           "star": "SITTH3",
-          "initial_controller": "1H",
           "initial_altitude": 12000,
           "initial_speed": 210,
           "speed_restriction": 210,
@@ -18580,10 +18569,9 @@
       "arrivals": [
         {
           "spawn": "FRYES",
-          "waypoint_actions": { "SHURT": "ho" },
+          "waypoint_actions": { "SHURT": "ho1O" },
           "star_feeds": ["HOBTT3", "JJEDI4", "SITTH3"],
           "star": "SITTH3",
-          "initial_controller": "1H",
           "initial_altitude": 12000,
           "initial_speed": 210,
           "speed_restriction": 210,

@@ -22,102 +22,88 @@
           "RZS.E": {
             "cleared_altitude": 3000,
             "sid": "VTU8",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "VTU": "ho" }
+            "waypoint_actions": { "VTU": "ho14" }
           },
           "SCTRR.E,STOKD.E,MCKEY.E,DINTY.E,IKAYE.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           }
         },
         "7R": {
           "RZS.E": {
             "cleared_altitude": 3000,
             "sid": "VTU8",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "VTU": "ho" }
+            "waypoint_actions": { "VTU": "ho14" }
           },
           "SCTRR.E,STOKD.E,MCKEY.E,DINTY.E,IKAYE.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           }
         },
         "6R": {
           "FICKY.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           },
           "RZS.E": {
             "cleared_altitude": 3000,
             "sid": "VTU8",
-            "handoff_controller": "14",
-            "waypoint_actions": { "VTU": "ho" }
+            "waypoint_actions": { "VTU": "ho14" }
           },
           "SCTRR.E,STOKD.E,MCKEY.E,DINTY.E,IKAYE.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           }
         },
         "25R": {
           "SCTRR": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "STOKD": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "MCKEY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "DINTY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "FICKY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "RZS,KWANG": {
             "cleared_altitude": 10000,
             "sid": "MUELR4",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "LAS": {
@@ -191,50 +177,43 @@
           "SCTRR": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "STOKD": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "MCKEY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "DINTY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "FICKY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "RZS,KWANG": {
             "cleared_altitude": 10000,
             "sid": "MUELR4",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" },
+            "waypoint_actions": { "MKGEE": "ho14" },
             "is_rnav": true
           },
           "CLEEE": {
@@ -296,50 +275,43 @@
           "SCTRR": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" },
+            "waypoint_actions": { "NAANC": "ho14" },
             "is_rnav": true
           },
           "STOKD": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" },
+            "waypoint_actions": { "NAANC": "ho14" },
             "is_rnav": true
           },
           "MCKEY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" },
+            "waypoint_actions": { "NAANC": "ho14" },
             "is_rnav": true
           },
           "DINTY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" },
+            "waypoint_actions": { "NAANC": "ho14" },
             "is_rnav": true
           },
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" },
+            "waypoint_actions": { "NAANC": "ho14" },
             "is_rnav": true
           },
           "FICKY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" },
+            "waypoint_actions": { "NAANC": "ho14" },
             "is_rnav": true
           },
           "RZS,KWANG": {
             "cleared_altitude": 10000,
             "sid": "MUELR4",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" },
+            "waypoint_actions": { "NAANC": "ho14" },
             "is_rnav": true
           },
           "CLEEE": {
@@ -1603,8 +1575,7 @@
           "BEALE,MISEN": {
             "cleared_altitude": 5000,
             "sid": "FINZZ3",
-            "waypoints": "N033.38.51.175,W117.53.09.825 STREL/a5000- DOLLF/a8000- FINZZ/a10000+/ho21 CAHIL/a15000+/ho ZOOMM/a16000+ SEBBY PLAYY ARCUS YELAH",
-            "handoff_controller": "18"
+            "waypoints": "N033.38.51.175,W117.53.09.825 STREL/a5000- DOLLF/a8000- FINZZ/a10000+/ho21 CAHIL/a15000+/ho18 ZOOMM/a16000+ SEBBY PLAYY ARCUS YELAH"
           },
           "AVRRY.S": {
             "sid": "STAYY4",
@@ -1656,8 +1627,7 @@
           "BEALE.N,MISEN.N": {
             "assigned_altitude": 5000,
             "sid": "HOBOW3",
-            "handoff_controller": "18",
-            "waypoint_actions": { "JUMPP": "ho", "TRAYN": "ho21" }
+            "waypoint_actions": { "JUMPP": "ho18", "TRAYN": "ho21" }
           },
           "CNERY": {
             "assigned_altitude": 5000,
@@ -2995,68 +2965,62 @@
             "sid": "SLAPP2",
             "aircraft": ["jet"],
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd RAYVE/a7000+/c19000/ho SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY BLAZN LAS"
+            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd RAYVE/a7000+/c19000/ho17 SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY BLAZN LAS"
           },
           "MISEN": {
             "cleared_altitude": 4000,
             "sid": "SLAPP2",
             "aircraft": ["jet"],
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd RAYVE/a7000+/c19000/ho SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY MISEN"
+            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd RAYVE/a7000+/c19000/ho17 SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY MISEN"
           },
           "HEC": {
             "cleared_altitude": 4000,
             "sid": "SLAPP2",
             "aircraft": ["jet"],
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd RAYVE/a7000+/c19000/ho SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP HEC"
+            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd RAYVE/a7000+/c19000/ho17 SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP HEC"
           },
           "BLH": {
             "cleared_altitude": 4000,
             "sid": "SLAPP2",
             "aircraft": ["jet"],
             "is_rnav": true,
-            "handoff_controller": "17",
-            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd RAYVE/a7000+/c19000/ho SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- AERRO DECAS BLH"
+            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd RAYVE/a7000+/c19000/ho17 SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- AERRO DECAS BLH"
           },
           "DAG.T": {
             "cleared_altitude": 4000,
             "sid": "VVERA2",
             "aircraft": ["turboprop"],
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd CCHUM/a6800+ KIMMO/a7000+/c19000/ho SLAPP JARZO VVERA SSETH DAG"
+            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd CCHUM/a6800+ KIMMO/a7000+/c19000/ho17 SLAPP JARZO VVERA SSETH DAG"
           },
           "HEC.T": {
             "cleared_altitude": 4000,
             "sid": "VVERA2",
             "aircraft": ["turboprop"],
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd CCHUM/a6800+ KIMMO/a7000+/c19000/ho SLAPP JARZO VVERA SSETH HEC"
+            "waypoints": "KBUR-33/c13000/ho04/h210/@a4000+/rd CCHUM/a6800+ KIMMO/a7000+/c19000/ho17 SLAPP JARZO VVERA SSETH HEC"
           },
           "FIM": {
             "cleared_altitude": 4000,
@@ -3071,22 +3035,20 @@
           "PMD": {
             "cleared_altitude": 4000,
             "sid": "VNY4",
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KBUR-33/c13000/ho04/h213/@a3300+/rd LANGE/c19000/ho SLAPP BOGET PMD"
+            "waypoints": "KBUR-33/c13000/ho04/h213/@a3300+/rd LANGE/c19000/ho17 SLAPP BOGET PMD"
           },
           "DAG": {
             "cleared_altitude": 4000,
             "sid": "VNY4",
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KBUR-33/c13000/ho04/h213/@a3300+/rd LANGE/c19000/ho SLAPP BOGET PMD ETHER DAG"
+            "waypoints": "KBUR-33/c13000/ho04/h213/@a3300+/rd LANGE/c19000/ho17 SLAPP BOGET PMD ETHER DAG"
           }
         },
         "33": {
@@ -3831,67 +3793,61 @@
             "cleared_altitude": 4000,
             "sid": "HARYS5",
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/ho04/a3000+/flyover/h109/c15000/@a4000+/ld HARYS/c19000/ho SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY BLAZN LAS"
+            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/ho04/a3000+/flyover/h109/c15000/@a4000+/ld HARYS/c19000/ho17 SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY BLAZN LAS"
           },
           "MISEN": {
             "cleared_altitude": 4000,
             "sid": "HARYS5",
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/ho04/a3000+/flyover/h109/c15000/@a4000+/ld HARYS/c19000/ho SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY MISEN"
+            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/ho04/a3000+/flyover/h109/c15000/@a4000+/ld HARYS/c19000/ho17 SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY MISEN"
           },
           "HEC": {
             "cleared_altitude": 4000,
             "sid": "HARYS5",
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/ho04/a3000+/flyover/h109/c15000/@a4000+/ld HARYS/c19000/ho SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP HEC"
+            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/ho04/a3000+/flyover/h109/c15000/@a4000+/ld HARYS/c19000/ho17 SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP HEC"
           },
           "BLH": {
             "cleared_altitude": 4000,
             "sid": "HARYS5",
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/ho04/a3000+/flyover/h109/c15000/@a4000+/ld HARYS/c19000/ho SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- AERRO DECAS BLH"
+            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/ho04/a3000+/flyover/h109/c15000/@a4000+/ld HARYS/c19000/ho17 SLAPP/a13000+ YAAPY/a15000+ JETHK/a19000- AERRO DECAS BLH"
           },
           "HEC.R": {
             "cleared_altitude": 4000,
             "sid": "RSCO4",
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/a3000+/flyover/h109/c13000/@a4000+/ld CCHUM/a6800+/c15000/ho04 KIMMO/a7100+/c19000/ho SLAPP JARZO VVERA SSETH HEC"
+            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/a3000+/flyover/h109/c13000/@a4000+/ld CCHUM/a6800+/c15000/ho04 KIMMO/a7100+/c19000/ho17 SLAPP JARZO VVERA SSETH HEC"
           },
           "DAG.R": {
             "cleared_altitude": 4000,
             "sid": "RSCO4",
             "is_rnav": true,
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/a3000+/flyover/h109/c13000/@a4000+/ld CCHUM/a6800+/c15000/ho04 KIMMO/a7100+/c19000/ho SLAPP/c19000/ho17 JARZO VVERA SSETH DAG"
+            "waypoints": "KVNY-34L/a1750-/h164/@crs109 DSSRT/a3000+/flyover/h109/c13000/@a4000+/ld CCHUM/a6800+/c15000/ho04 KIMMO/a7100+/c19000/ho17 SLAPP/c19000/ho17 JARZO VVERA SSETH DAG"
           },
           "CSTRO": {
             "cleared_altitude": 4000,
@@ -3918,22 +3874,20 @@
           "PMD.N": {
             "cleared_altitude": 4000,
             "sid": "NUAL2",
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KVNY-34L/a1750-/h163/@VNY-D2.2+/c13000/h113/@a4000+/ld LANGE/ho04/c19000/ho SLAPP BOGET PMD"
+            "waypoints": "KVNY-34L/a1750-/h163/@VNY-D2.2+/c13000/h113/@a4000+/ld LANGE/ho04/c19000/ho17 SLAPP BOGET PMD"
           },
           "DAG.N": {
             "cleared_altitude": 4000,
             "sid": "NUAL2",
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KVNY-34L/a1750-/h163/@VNY-D2.2+/c13000/h113/@a4000+/ld LANGE/ho04/c19000/ho SLAPP BOGET PMD ETHER DAG"
+            "waypoints": "KVNY-34L/a1750-/h163/@VNY-D2.2+/c13000/h113/@a4000+/ld LANGE/ho04/c19000/ho17 SLAPP BOGET PMD ETHER DAG"
           }
         },
         "34L": {
@@ -4931,60 +4885,55 @@
             "sid": "CTRUS4",
             "is_rnav": true,
             "departure_controller": "T6N",
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "N033.59.50.084,W118.28.21.892/c7000 N033.59.58.228,W118.33.03.554/hoT1V N034.04.05.379,W118.35.40.795/c15000/ho04 SEAEM/c19000/ho SLAPP YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP HEC"
+            "waypoints": "N033.59.50.084,W118.28.21.892/c7000 N033.59.58.228,W118.33.03.554/hoT1V N034.04.05.379,W118.35.40.795/c15000/ho04 SEAEM/c19000/ho17 SLAPP YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP HEC"
           },
           "MISEN": {
             "cleared_altitude": 3000,
             "sid": "CTRUS4",
             "is_rnav": true,
             "departure_controller": "T6N",
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "N033.59.50.084,W118.28.21.892/c7000 N033.59.58.228,W118.33.03.554/hoT1V N034.04.05.379,W118.35.40.795/c15000/ho04 SEAEM/c19000/ho SLAPP YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY MISEN"
+            "waypoints": "N033.59.50.084,W118.28.21.892/c7000 N033.59.58.228,W118.33.03.554/hoT1V N034.04.05.379,W118.35.40.795/c15000/ho04 SEAEM/c19000/ho17 SLAPP YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY MISEN"
           },
           "LAS": {
             "cleared_altitude": 3000,
             "sid": "CTRUS4",
             "is_rnav": true,
             "departure_controller": "T6N",
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "N033.59.50.084,W118.28.21.892/c7000 N033.59.58.228,W118.33.03.554/hoT1V N034.04.05.379,W118.35.40.795/c15000/ho04 SEAEM/c19000/ho SLAPP YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY BLAZN LAS"
+            "waypoints": "N033.59.50.084,W118.28.21.892/c7000 N033.59.58.228,W118.33.03.554/hoT1V N034.04.05.379,W118.35.40.795/c15000/ho04 SEAEM/c19000/ho17 SLAPP YAAPY/a15000+ JETHK/a19000- BBITE/a20000+ ANTLP NNAVY BLAZN LAS"
           },
           "HEC.T": {
             "cleared_altitude": 3000,
             "sid": "SMO3",
             "is_rnav": true,
             "departure_controller": "T6N",
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KSMO-3/h213/c7000/@crs260 WRASH/h340/hoT1V/@a5000+/rd SEAEM/c15000/ho04 CHOII/a7100+/c19000/ho SLAPP/a9000+ JARZO/a10300+/s250- VVERA SSETH HEC"
+            "waypoints": "KSMO-3/h213/c7000/@crs260 WRASH/h340/hoT1V/@a5000+/rd SEAEM/c15000/ho04 CHOII/a7100+/c19000/ho17 SLAPP/a9000+ JARZO/a10300+/s250- VVERA SSETH HEC"
           },
           "DAG.T": {
             "cleared_altitude": 3000,
             "sid": "SMO3",
             "is_rnav": true,
             "departure_controller": "T6N",
-            "handoff_controller": "17",
             "eram": {
               "interim_altitude": 19000,
               "interim_type": "temp"
             },
-            "waypoints": "KSMO-3/h213/c7000/@crs260 WRASH/h340/hoT1V/@a5000+/rd SEAEM/c15000/ho04 CHOII/a7100+/c19000/ho SLAPP/a9000+ JARZO/a10300+/s250- VVERA SSETH DAG"
+            "waypoints": "KSMO-3/h213/c7000/@crs260 WRASH/h340/hoT1V/@a5000+/rd SEAEM/c15000/ho04 CHOII/a7100+/c19000/ho17 SLAPP/a9000+ JARZO/a10300+/s250- VVERA SSETH DAG"
           },
           "SMO": {
             "cleared_altitude": 3000,

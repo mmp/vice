@@ -3748,7 +3748,7 @@
     "LEGOZ4": {
       "arrivals": [
         {
-          "waypoints": "BRIKS/a13000- AVOLS/a11000/s250 N033.20.03.744,W118.07.07.835/ho PACIF/a5000/flyover/h110",
+          "waypoints": "BRIKS/a13000- AVOLS/a11000/s250 N033.20.03.744,W118.07.07.835/ho5D PACIF/a5000/flyover/h110",
           "star": "LEGOZ4",
           "is_rnav": true,
           "initial_controller": "4Y",
@@ -3815,7 +3815,7 @@
           }
         },
         {
-          "waypoints": "BRIKS/a13000- AVOLS/a11000/s250 N033.20.03.744,W118.07.07.835/ho PACIF/a5000/flyover/h110",
+          "waypoints": "BRIKS/a13000- AVOLS/a11000/s250 N033.20.03.744,W118.07.07.835/ho5D PACIF/a5000/flyover/h110",
           "star": "LEGOZ4",
           "is_rnav": true,
           "initial_controller": "4Y",
@@ -6419,10 +6419,9 @@
         },
         {
           "spawn": "FLSHH",
-          "waypoint_actions": { "LNTRN": "ho" },
+          "waypoint_actions": { "LNTRN": "ho5E" },
           "star": "COMIX2",
           "is_rnav": true,
-          "initial_controller": "5N",
           "initial_altitude": 12000,
           "initial_speed": 270,
           "secondary_scratchpad": "Y",
@@ -6586,10 +6585,9 @@
         },
         {
           "spawn": "FLSHH",
-          "waypoint_actions": { "LNTRN": "ho" },
+          "waypoint_actions": { "LNTRN": "ho5E" },
           "star": "COMIX2",
           "is_rnav": true,
-          "initial_controller": "5N",
           "initial_altitude": 12000,
           "initial_speed": 270,
           "secondary_scratchpad": "L",

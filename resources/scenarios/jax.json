@@ -3290,7 +3290,7 @@
     "ORLNOV": {
       "arrivals": [
         {
-          "waypoints": "VIZTA/a12000 CUSAB OCF GNV/ho CRG",
+          "waypoints": "VIZTA/a12000 CUSAB OCF GNV/ho1W CRG",
           "flight_strip_route": "KORL VIZTA CUSAB V159 OCF GNV",
           "initial_controller": "1V",
           "initial_altitude": 12000,

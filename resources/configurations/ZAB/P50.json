@@ -1128,29 +1128,25 @@
           {
             "fix_pair": ["RBR", "PHX"],
             "tcp": {
-              "CF1,CF2": "1A",
-              "PH1,PHX": "1V"
+              "*": "1A"
             }
           },
           {
             "fix_pair": ["REA", "PHX"],
             "tcp": {
-              "CF1,CF2": "1A",
-              "PH1,PHX": "1V"
+              "*": "1A"
             }
           },
           {
             "fix_pair": ["RHY", "PHX"],
             "tcp": {
-              "CF1,CF2": "1Q",
-              "PH1,PHX": "1F"
+              "*": "1Q"
             }
           },
           {
             "fix_pair": ["RPI", "PHX"],
             "tcp": {
-              "CF1,CF2": "1Q",
-              "PH1,PHX": "1F"
+              "*": "1Q"
             }
           },
           {

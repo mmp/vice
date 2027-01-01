@@ -22,108 +22,92 @@
           "RZS.E": {
             "cleared_altitude": 3000,
             "sid": "VTU8",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "VTU": "ho" }
+            "waypoint_actions": { "VTU": "ho14" }
           },
           "SCTRR.E,STOKD.E,MCKEY.E,DINTY.E,IKAYE.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           }
         },
         "7R": {
           "RZS.E": {
             "cleared_altitude": 3000,
             "sid": "VTU8",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "VTU": "ho" }
+            "waypoint_actions": { "VTU": "ho14" }
           },
           "SCTRR.E,STOKD.E,MCKEY.E,DINTY.E,IKAYE.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           }
         },
         "6R": {
           "FICKY.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           },
           "RZS.E": {
             "cleared_altitude": 3000,
             "sid": "VTU8",
-            "handoff_controller": "14",
-            "waypoint_actions": { "VTU": "ho" }
+            "waypoint_actions": { "VTU": "ho14" }
           },
           "SCTRR.E,STOKD.E,MCKEY.E,DINTY.E,IKAYE.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           }
         },
         "25R": {
           "SCTRR": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "STOKD": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "MCKEY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "DINTY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "FICKY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "RZS,KWANG": {
             "cleared_altitude": 10000,
             "sid": "MUELR4",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "LAS": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "DOCKR/a3000- N033.53.11.871,W118.35.05.310/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY BLAZN",
-            "handoff_controller": "18"
+            "waypoints": "DOCKR/a3000- N033.53.11.871,W118.35.05.310/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho18 KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY BLAZN"
           },
           "MISEN": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "DOCKR/a3000- N033.53.11.871,W118.35.05.310/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY",
-            "handoff_controller": "18"
+            "waypoints": "DOCKR/a3000- N033.53.11.871,W118.35.05.310/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho18 KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY"
           },
           "CNERY": {
             "cleared_altitude": 17000,
@@ -143,8 +127,7 @@
           "BEALE": {
             "cleared_altitude": 17000,
             "sid": "OSHNN1",
-            "handoff_controller": "18",
-            "waypoint_actions": { "CAHIL": "ho", "PEVEE": "cvs/ho21" }
+            "waypoint_actions": { "CAHIL": "ho18", "PEVEE": "cvs/ho21" }
           },
           "TCATE": {
             "cleared_altitude": 20000,
@@ -161,56 +144,47 @@
           "LAS": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "HIIPR/a3000- N033.53.11.871,W118.35.05.310/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY BLAZN",
-            "handoff_controller": "18"
+            "waypoints": "HIIPR/a3000- N033.53.11.871,W118.35.05.310/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho18 KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY BLAZN"
           },
           "MISEN": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "HIIPR/a3000- N033.53.11.871,W118.35.05.310/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY",
-            "handoff_controller": "18"
+            "waypoints": "HIIPR/a3000- N033.53.11.871,W118.35.05.310/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho18 KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY"
           },
           "SCTRR": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "STOKD": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "MCKEY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "DINTY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "FICKY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "RZS,KWANG": {
             "cleared_altitude": 10000,
             "sid": "MUELR4",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "ho" }
+            "waypoint_actions": { "MKGEE": "ho14" }
           },
           "CNERY": {
             "cleared_altitude": 17000,
@@ -230,8 +204,7 @@
           "BEALE": {
             "cleared_altitude": 17000,
             "sid": "OSHNN1",
-            "handoff_controller": "18",
-            "waypoint_actions": { "CAHIL": "ho", "PEVEE": "cvs/ho21" }
+            "waypoint_actions": { "CAHIL": "ho18", "PEVEE": "cvs/ho21" }
           },
           "OTAYY": {
             "cleared_altitude": 20000,
@@ -248,50 +221,42 @@
           "LAS,MISEN": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "DLREY/a3000- N033.55.47.918,W118.35.15.664/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY",
-            "handoff_controller": "18"
+            "waypoints": "DLREY/a3000- N033.55.47.918,W118.35.15.664/a5000+ N033.50.26.101,W118.34.25.237 N033.50.03.579,W118.32.03.046/ho18 KLIPR/a10000+ KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY"
           },
           "SCTRR": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" }
+            "waypoint_actions": { "NAANC": "ho14" }
           },
           "STOKD": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" }
+            "waypoint_actions": { "NAANC": "ho14" }
           },
           "MCKEY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" }
+            "waypoint_actions": { "NAANC": "ho14" }
           },
           "DINTY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" }
+            "waypoint_actions": { "NAANC": "ho14" }
           },
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" }
+            "waypoint_actions": { "NAANC": "ho14" }
           },
           "FICKY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" }
+            "waypoint_actions": { "NAANC": "ho14" }
           },
           "RZS,KWANG": {
             "cleared_altitude": 10000,
             "sid": "MUELR4",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "ho" }
+            "waypoint_actions": { "NAANC": "ho14" }
           },
           "CNERY": {
             "cleared_altitude": 17000,
@@ -311,8 +276,7 @@
           "BEALE": {
             "cleared_altitude": 17000,
             "sid": "OSHNN1",
-            "handoff_controller": "18",
-            "waypoint_actions": { "CAHIL": "ho", "PEVEE": "cvs/ho21" }
+            "waypoint_actions": { "CAHIL": "ho18", "PEVEE": "cvs/ho21" }
           },
           "OTAYY": {
             "cleared_altitude": 20000,
@@ -2796,8 +2760,7 @@
           "BEALE.N,MISEN.N": {
             "cleared_altitude": 5000,
             "sid": "HOBOW3",
-            "handoff_controller": "18",
-            "waypoint_actions": { "JUMPP": "ho", "TRAYN": "ho21" }
+            "waypoint_actions": { "JUMPP": "ho18", "TRAYN": "ho21" }
           },
           "CNERY": {
             "cleared_altitude": 5000,

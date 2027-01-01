@@ -1934,10 +1934,9 @@
       "arrivals": [
         {
           "spawn": "KLLAY",
-          "waypoint_actions": { "JIIMM": "ho" },
+          "waypoint_actions": { "JIIMM": "ho2F" },
           "cruise_altitude": 33000,
           "star": "BRWNZ4",
-          "initial_controller": "2A",
           "initial_altitude": 7000,
           "initial_speed": 250,
           "speed_restriction": 210,
@@ -1991,10 +1990,9 @@
       "arrivals": [
         {
           "spawn": "QUUBE",
-          "waypoint_actions": { "QUUBE": "ho" },
+          "waypoint_actions": { "QUUBE": "ho2F" },
           "cruise_altitude": 33000,
           "star": "BRWNZ4",
-          "initial_controller": "2A",
           "initial_altitude": 7000,
           "initial_speed": 250,
           "speed_restriction": 210,
@@ -2373,10 +2371,9 @@
     "ROKNN4_FINALN": {
       "arrivals": [
         {
-          "waypoints": "DEVOH/a8000-14000/ho KINCS/a7000-9000 KWENE/a6000+/s210 DAYZD/a4000 BETLL/a2900",
+          "waypoints": "DEVOH/a8000-14000/ho2F KINCS/a7000-9000 KWENE/a6000+/s210 DAYZD/a4000 BETLL/a2900",
           "cruise_altitude": 33000,
           "star": "ROKNN4",
-          "initial_controller": "2A",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "speed_restriction": 210,
@@ -2442,10 +2439,9 @@
     "ROKNN4_FINALS": {
       "arrivals": [
         {
-          "waypoints": "SEPLN/a8000-10000/ho DAHOO/a7000/s210/h58",
+          "waypoints": "SEPLN/a8000-10000/ho2F DAHOO/a7000/s210/h58",
           "cruise_altitude": 33000,
           "star": "ROKNN4",
-          "initial_controller": "2A",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "speed_restriction": 210,
@@ -2796,10 +2792,9 @@
       "arrivals": [
         {
           "spawn": "LVISS",
-          "waypoint_actions": { "NIXXS": "ho" },
+          "waypoint_actions": { "NIXXS": "ho2F" },
           "cruise_altitude": 33000,
           "star": "ROLLN2",
-          "initial_controller": "2A",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "speed_restriction": 210,
@@ -2878,10 +2873,9 @@
     "ROLLN2_FINALS": {
       "arrivals": [
         {
-          "waypoints": "MEEAT/ho CLAPT/a7000/s210/h56",
+          "waypoints": "MEEAT/ho2F CLAPT/a7000/s210/h56",
           "cruise_altitude": 33000,
           "star": "ROLLN2",
-          "initial_controller": "2A",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "speed_restriction": 210,
@@ -3194,10 +3188,9 @@
       "arrivals": [
         {
           "spawn": "CLVTO",
-          "waypoint_actions": { "CLVTO": "ho" },
+          "waypoint_actions": { "CLVTO": "ho2F" },
           "cruise_altitude": 350000,
           "star": "TRYBE4",
-          "initial_controller": "2A",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "speed_restriction": 210,
@@ -3259,10 +3252,9 @@
     "TRYBE4_FINALS": {
       "arrivals": [
         {
-          "waypoints": "NAGGY/a8000/ho BUDRW/a6000/s250 WIINR/a5000 ANJEY/a4000 SHERK/a3000 GROZA/a2000",
+          "waypoints": "NAGGY/a8000/ho2F BUDRW/a6000/s250 WIINR/a5000 ANJEY/a4000 SHERK/a3000 GROZA/a2000",
           "cruise_altitude": 350000,
           "star": "TRYBE4",
-          "initial_controller": "2A",
           "initial_altitude": 8000,
           "initial_speed": 250,
           "speed_restriction": 210,

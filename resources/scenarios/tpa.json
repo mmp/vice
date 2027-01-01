@@ -3578,8 +3578,7 @@
           "initial_speed": 280,
           "speed_restriction": 250,
           "star": "MAATY6",
-          "initial_controller": "1W",
-          "waypoints": "N028.39.12.145,W083.09.01.653 AAHOY MAATY/a8000-11000/s250 ROOKR N028.16.33.843,W082.47.31.034/ho SCLOP/a5000/s230/h097"
+          "waypoints": "N028.39.12.145,W083.09.01.653 AAHOY MAATY/a8000-11000/s250 ROOKR N028.16.33.843,W082.47.31.034/ho1F SCLOP/a5000/s230/h097"
         }
       ]
     },
@@ -3633,8 +3632,7 @@
           "initial_speed": 250,
           "speed_restriction": 250,
           "star": "DADES2",
-          "initial_controller": "1E",
-          "waypoints": "OLENE/a13000 MARVI KOKOH DADES/ho LZARD JKBAL/a6000/s230/h277"
+          "waypoints": "OLENE/a13000 MARVI KOKOH DADES/ho1F LZARD JKBAL/a6000/s230/h277"
         }
       ]
     },
@@ -3668,8 +3666,7 @@
           "initial_speed": 250,
           "speed_restriction": 240,
           "star": "BLFRG3",
-          "initial_controller": "1G",
-          "waypoints": "DSIDE JSTRM N027.50.20.107,W082.25.06.802/ho GUZDA/a5000/s230 LISAF/a4000/s210/h005"
+          "waypoints": "DSIDE JSTRM N027.50.20.107,W082.25.06.802/ho1F GUZDA/a5000/s230 LISAF/a4000/s210/h005"
         }
       ]
     },
@@ -3699,8 +3696,7 @@
           "initial_speed": 250,
           "speed_restriction": 235,
           "star": "RAYZZ3",
-          "initial_controller": "1W",
-          "waypoints": "RAYZZ/a10000 HIDOS/ho ENTAH/a6000 VENNU/a5000/s210/h006"
+          "waypoints": "RAYZZ/a10000 HIDOS/ho1F ENTAH/a6000 VENNU/a5000/s210/h006"
         }
       ]
     },
@@ -3762,8 +3758,7 @@
           "initial_speed": 280,
           "speed_restriction": 250,
           "star": "MAATY6",
-          "initial_controller": "1W",
-          "waypoints": "N028.10.49.333,W082.48.34.205 BLOUT/ho CBASS TOOTH/a5000/s210 BUGGO FELOM/a5000/s210/h187"
+          "waypoints": "N028.10.49.333,W082.48.34.205 BLOUT/ho1F CBASS TOOTH/a5000/s210 BUGGO FELOM/a5000/s210/h187"
         }
       ]
     },
@@ -3817,8 +3812,7 @@
           "initial_speed": 250,
           "speed_restriction": 250,
           "star": "DADES2",
-          "initial_controller": "1E",
-          "waypoints": "LZARD LISAF N028.05.30.509,W082.24.48.812/ho GUZDA BORST/a5000/s210 JSTRM/a5000/s210/h186"
+          "waypoints": "LZARD LISAF N028.05.30.509,W082.24.48.812/ho1F GUZDA BORST/a5000/s210 JSTRM/a5000/s210/h186"
         }
       ]
     },
@@ -3852,8 +3846,7 @@
           "initial_speed": 290,
           "speed_restriction": 250,
           "star": "BLFRG3",
-          "initial_controller": "1G",
-          "waypoints": "DSIDE N027.33.30.642,W082.16.37.970/ho N027.39.18.407,W082.22.58.152/a6000 JSTRM CRUUZ/a4000+/h276"
+          "waypoints": "DSIDE N027.33.30.642,W082.16.37.970/ho1F N027.39.18.407,W082.22.58.152/a6000 JSTRM CRUUZ/a4000+/h276"
         }
       ]
     },
@@ -3883,8 +3876,7 @@
           "initial_speed": 280,
           "speed_restriction": 250,
           "star": "RAYZZ3",
-          "initial_controller": "1W",
-          "waypoints": "RAYZZ/a10000 HIDOS/ho CBASS TOOTH/a5000/s210 BUGGO FELOM/a5000/s210/h187"
+          "waypoints": "RAYZZ/a10000 HIDOS/ho1F CBASS TOOTH/a5000/s210 BUGGO FELOM/a5000/s210/h187"
         }
       ]
     },

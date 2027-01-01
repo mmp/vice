@@ -701,32 +701,27 @@
           "COLIN.J": {
             "cleared_altitude": 9000,
             "description": "jets/turboprops",
-            "waypoints": "N036.26.33.127,W095.56.21.234/h030/ho",
-            "handoff_controller": "1D"
+            "waypoints": "N036.26.33.127,W095.56.21.234/h030/ho1D"
           },
           "MAYES.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "N036.25.55.554,W095.55.14.932/h100/ho",
-            "handoff_controller": "1D"
+            "waypoints": "N036.25.55.554,W095.55.14.932/h100/ho1D"
           },
           "SHAWN.J": {
             "cleared_altitude": 9000,
             "description": "jets/turboprops",
-            "waypoints": "N036.25.55.554,W095.55.14.932/h235/ho",
-            "handoff_controller": "1K"
+            "waypoints": "N036.25.55.554,W095.55.14.932/h235/ho1K"
           },
           "NOBLE.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "N036.25.55.554,W095.55.14.932/h110/ho",
-            "handoff_controller": "1D"
+            "waypoints": "N036.25.55.554,W095.55.14.932/h110/ho1D"
           },
           "COLIN.P,MAYES.P,NOBLE.P,SHAWN.P": {
             "cleared_altitude": 4000,
             "description": "props",
-            "waypoints": "N036.25.55.554,W095.55.14.932/h130/ho",
-            "handoff_controller": "1D"
+            "waypoints": "N036.25.55.554,W095.55.14.932/h130/ho1D"
           }
         }
       },
@@ -4446,8 +4441,7 @@
           "initial_altitude": 11000,
           "cleared_altitude": 6000,
           "initial_speed": 250,
-          "initial_controller": "1N",
-          "waypoints": "N036.36.09.483,W095.03.52.086/ho REELI/a11000+ N036.32.33.259,W095.06.55.118/h190",
+          "waypoints": "N036.36.09.483,W095.03.52.086/ho1F REELI/a11000+ N036.32.33.259,W095.06.55.118/h190",
           "expect_approach": {
             "KAAC": "I8R"
           },
@@ -6336,7 +6330,6 @@
           "flight_strip_route": "DIRECT",
           "initial_altitude": 8000,
           "initial_speed": 210,
-          "initial_controller": "1N",
           "waypoints": "N036.15.35.156,W095.38.22.349 N036.15.21.382,W095.36.23.477/h100",
           "expect_approach": {
             "KAAC": "I8R"
@@ -6357,7 +6350,6 @@
           "initial_altitude": 8000,
           "initial_speed": 210,
           "speed_restriction": 210,
-          "initial_controller": "1N",
           "waypoints": "N036.04.58.553,W095.40.47.561 N036.04.41.936,W095.38.52.095/h100",
           "expect_approach": {
             "KAAC": "I8R"
@@ -6378,7 +6370,6 @@
           "initial_altitude": 5000,
           "initial_speed": 210,
           "speed_restriction": 210,
-          "initial_controller": "1N",
           "waypoints": "N035.50.34.327,W095.43.06.840 N035.50.31.979,W095.42.12.128/h090",
           "expect_approach": {
             "KJKE": "I27"
@@ -6399,7 +6390,6 @@
           "initial_altitude": 4000,
           "initial_speed": 210,
           "speed_restriction": 210,
-          "initial_controller": "1N",
           "waypoints": "N036.30.25.062,W095.19.53.746 N036.30.05.438,W095.19.24.605/h120",
           "expect_approach": {
             "4Y3": "I30"
@@ -6420,7 +6410,6 @@
           "initial_altitude": 4000,
           "initial_speed": 210,
           "speed_restriction": 210,
-          "initial_controller": "1N",
           "waypoints": "N036.18.52.992,W095.54.10.936 N036.19.19.675,W095.54.51.311/h310",
           "expect_approach": {
             "KBRT": "I13"
@@ -6441,7 +6430,6 @@
           "initial_altitude": 4000,
           "initial_speed": 210,
           "speed_restriction": 210,
-          "initial_controller": "1N",
           "waypoints": "N036.26.23.253,W095.46.02.402 N036.26.44.017,W095.46.24.402/h310",
           "expect_approach": {
             "KBRT": "I13"

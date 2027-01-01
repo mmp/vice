@@ -253,11 +253,13 @@ func TrafficCounts(resources fs.FS, lc *LaunchConfig, start time.Time,
 // workload, whereas wrongly calling it background hides traffic the user will
 // actually have to work.
 func MarkBackgroundTraffic(airports map[av.ICAOAirportCode]*av.Airport, flows map[string]*av.InboundFlow,
-	cc *ControllerConfiguration, controlPositions map[TCP]*av.Controller, usesFixPairs bool, lc *LaunchConfig) {
+	cc *ControllerConfiguration, controlPositions map[TCP]*av.Controller,
+	fpCfg *FixPairConfiguration, activePlan string, lc *LaunchConfig) {
 	bc := backgroundClassifier{
 		cc:               cc,
 		controlPositions: controlPositions,
-		usesFixPairs:     usesFixPairs,
+		fpCfg:            fpCfg,
+		activePlan:       activePlan,
 	}
 
 	for airport, runwayRates := range lc.DepartureRates {
@@ -267,7 +269,7 @@ func MarkBackgroundTraffic(airports map[av.ICAOAirportCode]*av.Airport, flows ma
 		}
 		for runway, categoryRates := range runwayRates {
 			for category := range categoryRates {
-				if bc.departureIsBackground(ap, runway, category) {
+				if bc.departureIsBackground(airport, ap, runway, category) {
 					markDepartureBackground(lc, airport, runway, category)
 				}
 			}
@@ -315,7 +317,8 @@ func markInboundBackground(lc *LaunchConfig, flow, airport string) {
 type backgroundClassifier struct {
 	cc               *ControllerConfiguration
 	controlPositions map[TCP]*av.Controller
-	usesFixPairs     bool
+	fpCfg            *FixPairConfiguration
+	activePlan       string
 }
 
 // isHuman and isVirtual are not each other's negation: a position the facility
@@ -339,7 +342,7 @@ func (bc backgroundClassifier) reachesHuman(wps av.WaypointArray, atHandoff av.C
 			if bc.isHuman(atHandoff) {
 				return true
 			}
-		} else if bc.usesFixPairs {
+		} else if bc.fpCfg != nil {
 			// For STARS facilities, generic /ho resolves via fix pairs at
 			// spawn time; err towards treating it as human-worked.
 			return true
@@ -352,7 +355,14 @@ func (bc backgroundClassifier) reachesHuman(wps av.WaypointArray, atHandoff av.C
 // stays with virtual controllers the whole way. The category selects the exits
 // the same way spawnDepartures does; a flow with no route to judge is left
 // alone.
-func (bc backgroundClassifier) departureIsBackground(ap *av.Airport, runway av.RunwayID, category string) bool {
+func (bc backgroundClassifier) departureIsBackground(airport av.ICAOAirportCode, ap *av.Airport,
+	runway av.RunwayID, category string) bool {
+	fixPairVirtual := false
+	if bc.fpCfg != nil {
+		tcps := bc.fpCfg.DepartureTCPsForAirport(airport, bc.activePlan)
+		fixPairVirtual = len(tcps) > 0 && !slices.ContainsFunc(tcps, func(t TCP) bool { return !bc.isVirtual(t) })
+	}
+
 	judged := 0
 	for exit, routes := range ap.DepartureRoutes[runway] {
 		if category != "" && category != ap.ExitCategory(exit) {
@@ -362,11 +372,14 @@ func (bc backgroundClassifier) departureIsBackground(ap *av.Airport, runway av.R
 		for _, route := range routes {
 			judged++
 
-			// Mirrors assignDepartureController: the departure is a human's from the
-			// start unless the airport or the route gives it to a virtual controller.
+			// Mirrors assignDepartureController: the departure starts virtual
+			// if the airport or route gives a virtual controller, or if STARS
+			// fix pairs assign every departure from this airport to a virtual
+			// position.
 			virtualStart := (ap.DepartureController != "" && bc.isVirtual(ap.DepartureController)) ||
-				(route.DepartureController != "" && bc.isVirtual(route.DepartureController))
-			if !virtualStart || bc.reachesHuman(route.Waypoints, route.HandoffController) {
+				(route.DepartureController != "" && bc.isVirtual(route.DepartureController)) ||
+				(ap.DepartureController == "" && route.DepartureController == "" && fixPairVirtual)
+			if !virtualStart || bc.reachesHuman(route.Waypoints, "") {
 				return false
 			}
 		}
@@ -383,7 +396,8 @@ func (bc backgroundClassifier) inboundIsBackground(flow *av.InboundFlow, airport
 	if airport == "overflights" {
 		for i := range flow.Overflights {
 			of := &flow.Overflights[i]
-			if bc.isHuman(of.InitialController) || bc.reachesHuman(of.Waypoints, handoff) {
+			if (of.InitialController == "" && bc.fpCfg != nil) || bc.isHuman(of.InitialController) ||
+				bc.reachesHuman(of.Waypoints, handoff) {
 				return false
 			}
 		}
@@ -399,7 +413,8 @@ func (bc backgroundClassifier) inboundIsBackground(flow *av.InboundFlow, airport
 		}
 		judged++
 
-		if bc.isHuman(arr.InitialController) || bc.reachesHuman(arr.Route(ap), handoff) {
+		if (arr.InitialController == "" && bc.fpCfg != nil) || bc.isHuman(arr.InitialController) ||
+			bc.reachesHuman(arr.Route(ap), handoff) {
 			return false
 		}
 		for _, runwayWaypoints := range arr.RunwayWaypoints[ap] {

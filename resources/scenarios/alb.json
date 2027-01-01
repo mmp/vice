@@ -428,9 +428,8 @@
     "CANAN_FINAL_NORTH": {
       "arrivals": [
         {
-          "waypoints": "BOWAN CANAN/a4000 N42.29.46.3,W73.30.42.1/ho CIRRU",
+          "waypoints": "BOWAN CANAN/a4000 N42.29.46.3,W73.30.42.1/ho1F CIRRU",
           "flight_strip_route": "./ BOWAN CANAN CIRRU",
-          "initial_controller": "1E",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -527,9 +526,8 @@
     "SYR_NORTH_FINALS": {
       "arrivals": [
         {
-          "waypoints": "SYR CASIL SHAHE/ho/h190/a4000",
+          "waypoints": "SYR CASIL SHAHE/ho1F/h190/a4000",
           "flight_strip_route": "./ SYR CASIL SHAHE",
-          "initial_controller": "1W",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -584,9 +582,8 @@
     "CANAN_FINAL_SOUTH": {
       "arrivals": [
         {
-          "waypoints": "BOWAN CANAN/a4000 CIRRU/ho/h010",
+          "waypoints": "BOWAN CANAN/a4000 CIRRU/ho1F/h010",
           "flight_strip_route": "./ BOWAN CANAN CIRRU",
-          "initial_controller": "1E",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -683,9 +680,8 @@
     "SYR_FINAL_SOUTH": {
       "arrivals": [
         {
-          "waypoints": "SYR CASIL SHAHE/ho/h010/a4000",
+          "waypoints": "SYR CASIL SHAHE/ho1F/h010/a4000",
           "flight_strip_route": "./ SYR CASIL SHAHE",
-          "initial_controller": "1W",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -740,9 +736,8 @@
     "CANAN_FINAL_EAST": {
       "arrivals": [
         {
-          "waypoints": "BOWAN CANAN/a4000 CIRRU/ho/h280",
+          "waypoints": "BOWAN CANAN/a4000 CIRRU/ho1F/h280",
           "flight_strip_route": "./ BOWAN CANAN CIRRU",
-          "initial_controller": "1E",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -839,9 +834,8 @@
     "SYR_FINAL_EAST": {
       "arrivals": [
         {
-          "waypoints": "SYR CASIL/ho/a4000",
+          "waypoints": "SYR CASIL/ho1F/a4000",
           "flight_strip_route": "./ SYR CASIL",
-          "initial_controller": "1W",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -896,9 +890,8 @@
     "CANAN_FINAL_WEST": {
       "arrivals": [
         {
-          "waypoints": "BOWAN CANAN/a4000 CIRRU GROUP/ho/h100",
+          "waypoints": "BOWAN CANAN/a4000 CIRRU GROUP/ho1F/h100",
           "flight_strip_route": "./ BOWAN CANAN CIRRU GROUP",
-          "initial_controller": "1E",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -995,9 +988,8 @@
     "SYR_FINAL_WEST": {
       "arrivals": [
         {
-          "waypoints": "SYR CASIL OTOLE/ho/h100/a4000",
+          "waypoints": "SYR CASIL OTOLE/ho1F/h100/a4000",
           "flight_strip_route": "./ SYR CASIL OTOLE",
-          "initial_controller": "1W",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,

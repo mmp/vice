@@ -205,7 +205,6 @@
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "departure_controller": "6N",
             "waypoint_actions": { "MKGEE": "hoC14" }
           },
           "FICKY": {
@@ -228,19 +227,16 @@
           "LAS": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "DOCKR/a3000-/h236/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY BLAZN",
-            "departure_controller": "6S"
+            "waypoints": "DOCKR/a3000-/h236/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY BLAZN"
           },
           "MISEN": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "DOCKR/a3000-/h236/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY",
-            "departure_controller": "6S"
+            "waypoints": "DOCKR/a3000-/h236/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY"
           },
           "CLEEE,CNERY": {
             "cleared_altitude": 17000,
             "sid": "DOTSS2",
-            "departure_controller": "6S",
             "waypoint_actions": { "PEVEE": "hoC21" }
           },
           "CSTRO,COREZ": {
@@ -252,13 +248,11 @@
           "BEALE": {
             "cleared_altitude": 17000,
             "sid": "OSHNN1",
-            "departure_controller": "6S",
             "waypoint_actions": { "CAHIL": "hoC18", "PEVEE": "hoC21" }
           },
           "OTAYY,TCATE": {
             "cleared_altitude": 20000,
             "sid": "PNDAH2",
-            "departure_controller": "6S",
             "waypoint_actions": { "PEVEE": "hoC21" }
           }
         },
@@ -266,14 +260,12 @@
           "LAS": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "HIIPR/a3000-/h236/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY BLAZN",
-            "departure_controller": "6S"
+            "waypoints": "HIIPR/a3000-/h236/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY BLAZN"
           },
           "MISEN": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "HIIPR/a3000-/h236/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY",
-            "departure_controller": "6S"
+            "waypoints": "HIIPR/a3000-/h236/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY"
           },
           "SCTRR": {
             "cleared_altitude": 23000,
@@ -302,7 +294,6 @@
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "departure_controller": "6N",
             "waypoint_actions": { "MKGEE": "hoC14" }
           },
           "FICKY": {
@@ -320,7 +311,6 @@
           "CLEEE,CNERY": {
             "cleared_altitude": 17000,
             "sid": "DOTSS2",
-            "departure_controller": "6S",
             "waypoint_actions": { "PEVEE": "hoC21" }
           },
           "CSTRO,COREZ": {
@@ -332,13 +322,11 @@
           "BEALE": {
             "cleared_altitude": 17000,
             "sid": "OSHNN1",
-            "departure_controller": "6S",
             "waypoint_actions": { "CAHIL": "hoC18", "PEVEE": "hoC21" }
           },
           "OTAYY,TCATE": {
             "cleared_altitude": 20000,
             "sid": "PNDAH2",
-            "departure_controller": "6S",
             "waypoint_actions": { "PEVEE": "hoC21" }
           }
         },
@@ -346,8 +334,7 @@
           "LAS,MISEN": {
             "cleared_altitude": 15000,
             "sid": "ORCKA5",
-            "waypoints": "DLREY/a3000-/h251/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY",
-            "departure_controller": "6S"
+            "waypoints": "DLREY/a3000-/h251/@a5000+/ld KLIPR/a10000+/hoC18 KEGGS/a13000-19000 COOPP/a15000+ ORCKA NNAVY"
           },
           "SCTRR": {
             "cleared_altitude": 23000,
@@ -376,7 +363,6 @@
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "departure_controller": "6N",
             "waypoint_actions": { "NAANC": "hoC14" }
           },
           "FICKY": {
@@ -394,7 +380,6 @@
           "CLEEE,CNERY": {
             "cleared_altitude": 17000,
             "sid": "DOTSS2",
-            "departure_controller": "6S",
             "waypoint_actions": { "PEVEE": "hoC21" }
           },
           "CSTRO,COREZ": {
@@ -406,14 +391,12 @@
           "BEALE": {
             "cleared_altitude": 17000,
             "sid": "OSHNN1",
-            "departure_controller": "6S",
             "waypoint_actions": { "CAHIL": "hoC18", "PEVEE": "hoC21" }
           },
           "OTAYY,TCATE": {
             "cleared_altitude": 20000,
             "sid": "PNDAH2",
-            "waypoints": "HIIPR/a3000- ADORE/a5000- SHAEF PEVEE/hoC21 TANNN/a15000+ NNICE PNDAH/a20000+",
-            "departure_controller": "6S"
+            "waypoints": "HIIPR/a3000- ADORE/a5000- SHAEF PEVEE/hoC21 TANNN/a15000+ NNICE PNDAH/a20000+"
           }
         }
       },
@@ -1385,10 +1368,9 @@
       "arrivals": [
         {
           "spawn": "BOYEL",
-          "waypoint_actions": { "CRCUS": "ho/clearapp" },
+          "waypoint_actions": { "CRCUS": "ho2D/clearapp" },
           "flight_strip_route": "ANJLL4",
           "star": "ANJLL4",
-          "initial_controller": "2F",
           "initial_altitude": 16000,
           "initial_speed": 280,
           "scratchpad": "I5L",
@@ -1556,10 +1538,9 @@
         },
         {
           "spawn": "NEILE",
-          "waypoint_actions": { "SEAVU": "ho/clearapp" },
+          "waypoint_actions": { "SEAVU": "ho2D/clearapp" },
           "flight_strip_route": "HLYWD1",
           "star": "HLYWD1",
-          "initial_controller": "2F",
           "initial_altitude": 16000,
           "initial_speed": 280,
           "scratchpad": "I5L",
@@ -1847,11 +1828,10 @@
     "BIGBR3_FINAL": {
       "arrivals": [
         {
-          "waypoints": "BIGBR/a13000-14000 DRYSS/a10000-12000 TOMYS/a9000+ CLIFY/a7000/s220/ho HNCHE SASSI/a7000/s210/h251",
+          "waypoints": "BIGBR/a13000-14000 DRYSS/a10000-12000 TOMYS/a9000+ CLIFY/a7000/s220/ho2D HNCHE SASSI/a7000/s210/h251",
           "star_feeds": ["ANJLL4", "BIGBR3", "MDNYT2"],
           "star": "BIGBR3",
           "is_rnav": true,
-          "initial_controller": "2F",
           "initial_altitude": 13000,
           "initial_speed": 280,
           "scratchpad": "I6L",
@@ -2138,11 +2118,10 @@
     "BRUEN2_FINAL": {
       "arrivals": [
         {
-          "waypoints": "SHRTZ/a13000-14000 LADDD/a10000-12000 JOELZ/a8000-9000 NORML/a6000+/s220/ho WNDFL/a6000/s210 NIKEY/h251",
+          "waypoints": "SHRTZ/a13000-14000 LADDD/a10000-12000 JOELZ/a8000-9000 NORML/a6000+/s220/ho2D WNDFL/a6000/s210 NIKEY/h251",
           "star_feeds": ["BASET5", "BRUEN2", "DIRBY2", "GOATZ2", "HLYWD1", "OLAAA2", "SEAVU2", "SNSTT2"],
           "star": "BRUEN2",
           "is_rnav": true,
-          "initial_controller": "2F",
           "initial_altitude": 13000,
           "initial_speed": 280,
           "scratchpad": "I7R",
@@ -2251,7 +2230,7 @@
     "EMMLN3": {
       "arrivals": [
         {
-          "waypoints": "EMMLN N034.20.14.854,W117.16.35.031/ho CAPTZ/a10000 RRIZE/a8100 PDZ/a6000 RNDAL/a6000/h250",
+          "waypoints": "EMMLN N034.20.14.854,W117.16.35.031/ho2F CAPTZ/a10000 RRIZE/a8100 PDZ/a6000 RNDAL/a6000/h250",
           "star": "EMMLN3",
           "initial_controller": "3N",
           "initial_altitude": 10000,
@@ -2276,7 +2255,7 @@
     "GOATZ2/OLAAA2": {
       "arrivals": [
         {
-          "waypoints": "SHHOW/a12000 ZAPPP/a9000+ BUFIE/a8000-/s210/ho SLI/a7000/s210 TRNDO/a5000/s210",
+          "waypoints": "SHHOW/a12000 ZAPPP/a9000+ BUFIE/a8000-/s210/ho2D SLI/a7000/s210 TRNDO/a5000/s210",
           "star": "GOATZ2",
           "is_rnav": true,
           "initial_controller": "4Y",
@@ -2371,10 +2350,9 @@
         },
         {
           "spawn": "PESOZ",
-          "waypoint_actions": { "MADOW": "ho" },
+          "waypoint_actions": { "MADOW": "ho2D" },
           "star": "OLAAA2",
           "is_rnav": true,
-          "initial_controller": "4Y",
           "initial_altitude": 10000,
           "initial_speed": 210,
           "scratchpad": "I5L",
@@ -2504,7 +2482,7 @@
     "GOATZ2/OLAAA2_FINAL": {
       "arrivals": [
         {
-          "waypoints": "SHHOW/a12000 ZAPPP/a9000 BUFIE/a8000-/s210/ho SLI/a7000/s210 TRNDO/a5000/s210",
+          "waypoints": "SHHOW/a12000 ZAPPP/a9000 BUFIE/a8000-/s210/ho2D SLI/a7000/s210 TRNDO/a5000/s210",
           "star": "GOATZ2",
           "is_rnav": true,
           "initial_controller": "4Y",
@@ -2599,10 +2577,9 @@
         },
         {
           "spawn": "PESOZ",
-          "waypoint_actions": { "MADOW": "ho" },
+          "waypoint_actions": { "MADOW": "ho2D" },
           "star": "OLAAA2",
           "is_rnav": true,
-          "initial_controller": "4Y",
           "initial_altitude": 10000,
           "initial_speed": 210,
           "scratchpad": "I5L",
@@ -2972,10 +2949,9 @@
       "arrivals": [
         {
           "spawn": "BAYST",
-          "waypoint_actions": { "JUUSE": "ho" },
+          "waypoint_actions": { "JUUSE": "ho2U" },
           "star": "IRNMN2",
           "is_rnav": true,
-          "initial_controller": "2Z",
           "initial_altitude": 9000,
           "initial_speed": 240,
           "scratchpad": "I4R",
@@ -3236,10 +3212,9 @@
         },
         {
           "spawn": "BAYST",
-          "waypoint_actions": { "JUUSE": "ho" },
+          "waypoint_actions": { "JUUSE": "ho2U" },
           "star": "IRNMN2",
           "is_rnav": true,
-          "initial_controller": "2Z",
           "initial_altitude": 9000,
           "initial_speed": 240,
           "scratchpad": "R25",
@@ -3880,7 +3855,7 @@
     "MDNYT2_FINAL": {
       "arrivals": [
         {
-          "waypoints": "DOWNE DOYRS/a10000+ N034.00.05.149,W118.23.43.471/ho CLIFY/a8000-10000/s230 HNCHE SASSI/a7000/s210 SHIPM/h251",
+          "waypoints": "DOWNE DOYRS/a10000+ N034.00.05.149,W118.23.43.471/ho2U CLIFY/a8000-10000/s230 HNCHE SASSI/a7000/s210 SHIPM/h251",
           "star_feeds": [
             "BASET5",
             "BIGBR3",
@@ -3899,7 +3874,6 @@
           ],
           "star": "MDNYT2",
           "is_rnav": true,
-          "initial_controller": "2F",
           "initial_altitude": 13000,
           "initial_speed": 280,
           "scratchpad": "I6R",

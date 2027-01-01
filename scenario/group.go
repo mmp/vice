@@ -165,9 +165,6 @@ func (sg *Group) resolveControllerRefs() {
 		for _, exitRoutes := range ap.DepartureRoutes {
 			for _, routes := range exitRoutes {
 				for _, route := range routes {
-					if route.HandoffController != "" {
-						route.HandoffController = resolve(route.HandoffController)
-					}
 					if route.DepartureController != "" {
 						route.DepartureController = resolve(route.DepartureController)
 					}
@@ -412,7 +409,6 @@ func (sg *Group) rewriteControllers(e *util.ErrorLogger) {
 		for _, exitroutes := range ap.DepartureRoutes {
 			for _, routes := range exitroutes {
 				for _, route := range routes {
-					rewriteControlPosition(&route.HandoffController)
 					rewriteWaypoints(route.Waypoints)
 				}
 			}

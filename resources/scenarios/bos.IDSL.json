@@ -34888,7 +34888,6 @@
     },
     "KBED": {
       "hold_for_release": false,
-      "departure_controller": "1B",
       "vfr": {
         "random_routes": {
           "rate": 8

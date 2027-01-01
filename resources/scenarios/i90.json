@@ -16006,7 +16006,6 @@
           "waypoints": "GESNR/a13000-16000/s280 KENNN/a10000-11000/s250/ho1A KNGWD/a8000-10000/s240 ZOEEE/a7000/s240 CASST/a6000/s210/flyover/t267",
           "star_feeds": ["SKNRD5", "DOOBI3", "GESNR2", "ZEEKK3"],
           "star": "GESNR2",
-          "initial_controller": "1D",
           "initial_altitude": 14000,
           "initial_speed": 280,
           "expect_approach": "I8L",
@@ -16515,9 +16514,9 @@
       "arrivals": [
         {
           "spawn": "DOOBI@0.0",
+          "waypoint_actions": { "DOOBI@0.5": "ho1I" },
           "star": "DOOBI3",
           "star_feeds": ["DOOBI3", "HUDZY5", "SKNRD5"],
-          "initial_controller": "1D",
           "initial_altitude": 15000,
           "initial_speed": 250,
           "expect_approach": "I6L",
@@ -17174,9 +17173,9 @@
       "arrivals": [
         {
           "spawn": "MPORT@0.0",
+          "waypoint_actions": { "MPORT@0.5": "ho1I" },
           "star": "GUSHR3",
           "star_feeds": ["GUSHR3", "BAZBL2", "DRLLR5", "RIICE1"],
-          "initial_controller": "1N",
           "initial_altitude": 9000,
           "initial_speed": 250,
           "expect_approach": "I8L",
@@ -17535,9 +17534,9 @@
       "arrivals": [
         {
           "spawn": "GMANN@0.0",
+          "waypoint_actions": { "GMANN@0.5": "ho1O" },
           "star": "HTOWN3",
           "star_feeds": ["DUUUK4", "HTOWN3", "TEJAS5"],
-          "initial_controller": "1X",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "expect_approach": "I8R",
@@ -17730,9 +17729,9 @@
       "arrivals": [
         {
           "spawn": "LINKK@0.0",
+          "waypoint_actions": { "LINKK@0.5": "ho1O" },
           "star_feeds": ["GILCO5", "LINKK1", "NNCEE2", "SOULL1"],
           "star": "LINKK1",
-          "initial_controller": "1G",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "expect_approach": "I27",
@@ -18052,9 +18051,9 @@
       "arrivals": [
         {
           "spawn": "LINKK@0.0",
+          "waypoint_actions": { "LINKK@0.5": "ho1O" },
           "star_feeds": ["GILCO5", "LINKK1", "NNCEE2", "SOULL1"],
           "star": "LINKK1",
-          "initial_controller": "1G",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "expect_approach": "I6L",
@@ -18735,9 +18734,9 @@
       "arrivals": [
         {
           "spawn": "KONZZ@0.5",
+          "waypoint_actions": { "KONZZ@0.75": "ho1O" },
           "star": "NNCEE2",
           "star_feeds": ["GILCO5", "LINKK1", "NNCEE2", "SOULL1"],
-          "initial_controller": "1G",
           "initial_altitude": 12000,
           "initial_speed": 250,
           "expect_approach": "I9",
@@ -19057,9 +19056,9 @@
       "arrivals": [
         {
           "spawn": "KONZZ@0.5",
+          "waypoint_actions": { "KONZZ@0.75": "ho1O" },
           "star": "NNCEE2",
           "star_feeds": ["GILCO5", "LINKK1", "NNCEE2", "SOULL1"],
-          "initial_controller": "1G",
           "initial_altitude": 12000,
           "initial_speed": 250,
           "expect_approach": "I8R",
@@ -19379,9 +19378,9 @@
       "arrivals": [
         {
           "spawn": "CITTE@0.9",
+          "waypoint_actions": { "CITTE@0.95": "ho1O" },
           "star": "TEJAS5",
           "star_feeds": ["DUUUK4", "HTOWN3", "TEJAS5"],
-          "initial_controller": "1X",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "expect_approach": "I27",
@@ -19574,9 +19573,9 @@
       "arrivals": [
         {
           "spawn": "CITTE@0.9",
+          "waypoint_actions": { "CITTE@0.95": "ho1O" },
           "star": "TEJAS5",
           "star_feeds": ["DUUUK4", "HTOWN3", "TEJAS5"],
-          "initial_controller": "1X",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "expect_approach": "I6L",
@@ -19769,9 +19768,9 @@
       "arrivals": [
         {
           "spawn": "SUUNR@0.0",
+          "waypoint_actions": { "SUUNR@0.5": "ho1I" },
           "star": "TTORO3",
           "star_feeds": ["MSCOT4", "TTORO3"],
-          "initial_controller": "1N",
           "initial_altitude": 10000,
           "initial_speed": 250,
           "expect_approach": "I8R",
@@ -20130,9 +20129,9 @@
       "arrivals": [
         {
           "spawn": "ZEEKK@0.0",
+          "waypoint_actions": { "ZEEKK@0.5": "ho1A" },
           "star": "ZEEKK3",
           "star_feeds": ["GESNR2", "OHIIO4", "ZEEKK3"],
-          "initial_controller": "1D",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "expect_approach": "I6R",
@@ -20393,7 +20392,6 @@
           "waypoints": "SHLLL BAYYY/a17000-20000/s280 BAYYY PUCKS/a10000-14000/ho1H FRDDY/a8000-10000/s240 FIGGG/a6000-7000 IVEEE/a6000/s210 VILLI ALLLY/flyover/t311",
           "star_feeds": ["BAYYY5", "WAPPL7", "PUCKS4", "TKNIQ3"],
           "star": "BAYYY5",
-          "initial_controller": "1G",
           "initial_altitude": 21000,
           "initial_speed": 280,
           "expect_approach": "I3R",
@@ -20967,7 +20965,6 @@
           "waypoint_actions": { "HNTRR": "ho1H" },
           "star_feeds": ["BELLR6", "KIDDZ5", "SNDAY1", "TSHRT2"],
           "star": "BELLR6",
-          "initial_controller": "1X",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": "I3R",
@@ -21082,7 +21079,6 @@
           "spawn": "KIDDZ",
           "waypoint_actions": { "AAHZZ": "ho1H" },
           "star": "KIDDZ5",
-          "initial_controller": "1X",
           "initial_altitude": 13000,
           "initial_speed": 280,
           "expect_approach": "I3R",
@@ -21473,7 +21469,6 @@
           "waypoint_actions": { "PUCKS": "ho1H" },
           "star_feeds": ["BAYYY5", "WAPPL7", "PUCKS4", "TKNIQ3"],
           "star": "PUCKS4",
-          "initial_controller": "1G",
           "initial_altitude": 16000,
           "initial_speed": 280,
           "expect_approach": "I1L",
@@ -22044,7 +22039,6 @@
           "waypoint_actions": { "BELLR": "ho1H" },
           "star_feeds": ["BELLR6", "KIDDZ5", "SNDAY1", "TSHRT2"],
           "star": "BELLR6",
-          "initial_controller": "1X",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": "I1L",
@@ -22159,7 +22153,6 @@
           "spawn": "KIDDZ",
           "waypoint_actions": { "AAHZZ": "ho1H" },
           "star": "KIDDZ5",
-          "initial_controller": "1X",
           "initial_altitude": 13000,
           "initial_speed": 280,
           "expect_approach": "I1L",
@@ -22551,7 +22544,6 @@
           "waypoint_actions": { "FRDDY": "ho1H", "PUCKS": "ho1H" },
           "star_feeds": ["BAYYY5", "WAPPL7", "PUCKS4", "TKNIQ3"],
           "star": "BAYYY5",
-          "initial_controller": "1G",
           "initial_altitude": 21000,
           "initial_speed": 280,
           "expect_approach": "I4",
@@ -23124,7 +23116,6 @@
           "waypoints": "BELLR/ho1H HNTRR/a9000-10000 GEEEO/a6000/s210/flyover/t92",
           "star_feeds": ["BELLR6", "KIDDZ5", "SNDAY1", "TSHRT2"],
           "star": "BELLR6",
-          "initial_controller": "1X",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": "I4",
@@ -23239,7 +23230,6 @@
           "spawn": "KIDDZ",
           "waypoint_actions": { "AAHZZ": "ho1H" },
           "star": "KIDDZ5",
-          "initial_controller": "1X",
           "initial_altitude": 13000,
           "initial_speed": 280,
           "expect_approach": "I4",
@@ -23630,7 +23620,6 @@
           "waypoints": "BAYYY PUCKS/a8000-11000/ho1H SQRLL/a8000+ KEMAH/a6000 WWILD/a6000/s210 JCNTO/a4000/flyover/t310",
           "star_feeds": ["BAYYY5", "WAPPL7", "PUCKS4", "TKNIQ3"],
           "star": "PUCKS4",
-          "initial_controller": "1G",
           "initial_altitude": 14000,
           "initial_speed": 280,
           "expect_approach": "G22",
@@ -23916,7 +23905,6 @@
           "waypoint_actions": { "HNTRR": "ho1H" },
           "star_feeds": ["BELLR6", "KIDDZ5", "SNDAY1", "TSHRT2"],
           "star": "BELLR6",
-          "initial_controller": "1X",
           "initial_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": "G22",
@@ -24031,7 +24019,6 @@
           "spawn": "KIDDZ",
           "waypoint_actions": { "AAHZZ": "ho1H", "GLUVR": "ho1H" },
           "star": "KIDDZ5",
-          "initial_controller": "1X",
           "initial_altitude": 13000,
           "initial_speed": 280,
           "expect_approach": "G22",

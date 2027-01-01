@@ -657,3 +657,264 @@ func TestWaypointClimbActionUnderHumanControl(t *testing.T) {
 		t.Errorf("route changed the altitude of an aircraft a human is working: %.0f", assigned())
 	}
 }
+
+// TestTransferCommsChainedHandoffs verifies that /tc respects chained handoffs
+// (including named /hoPOS whose target differs from InboundHandoffController)
+// and always sends the pilot to the first human controller in the chain so each
+// owning controller speaks to the pilot in turn.
+func TestTransferCommsChainedHandoffs(t *testing.T) {
+	newSim := func() *Sim {
+		lg := log.New(true, "error", t.TempDir())
+		s := NewTestSim(lg)
+		s.STARSComputer = makeSTARSComputer("TEST")
+		s.ScenarioDefaultConsolidation = PositionConsolidation{"2A": nil, "2B": nil}
+		s.ControlPositions = map[TCP]*av.Controller{
+			"C56": {}, "2K": {}, "2G": {}, "2A": {}, "2B": {},
+		}
+		s.State.Controllers = map[ControlPosition]*av.Controller{
+			"C56": {}, "2K": {}, "2G": {}, "2A": {}, "2B": {},
+		}
+		s.State.CurrentConsolidation = map[TCW]*TCPConsolidation{
+			"TCW_2A": {PrimaryTCP: "2A"},
+			"TCW_2B": {PrimaryTCP: "2B"},
+		}
+		return s
+	}
+
+	tcWaypoint := func() av.Waypoint {
+		var wp av.Waypoint
+		wp.Fix = "TCPT"
+		wp.MergeActions(av.WaypointActions{TransferComms: true})
+		return wp
+	}
+
+	t.Run("virtual A to human B to human C before /tc contacts B", func(t *testing.T) {
+		s := newSim()
+		ac := MakeTestAircraft("AAL123", "13L")
+		ac.ControllerFrequency = "2K"
+		ac.Nav.Waypoints = av.WaypointArray{tcWaypoint()}
+		fp := &FlightPlan{
+			ACID:                     ACID(ac.ADSBCallsign),
+			TypeOfFlight:             av.FlightTypeArrival,
+			TrackingController:       "2K",
+			InboundHandoffController: "2G", // fix pair differs from /ho2A
+		}
+		ac.AssociateFlightPlan(fp)
+		s.Aircraft[ac.ADSBCallsign] = ac
+
+		// 2K (virtual) hands off to 2A (human) via /ho2A.
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HandoffController: "2A"}})
+		if err := s.AcceptHandoff("TCW_2A", fp.ACID, NoCommandOverride); err != nil {
+			t.Fatalf("2A AcceptHandoff: %v", err)
+		}
+		if len(s.FutureFrequencyChanges) != 0 {
+			t.Fatalf("comms transferred before /tc: %+v", s.FutureFrequencyChanges)
+		}
+
+		// 2A immediately hands off to 2B (human) and 2B accepts before /tc.
+		if err := s.HandoffTrack("TCW_2A", fp.ACID, "2B", NoCommandOverride); err != nil {
+			t.Fatalf("2A HandoffTrack to 2B: %v", err)
+		}
+		if err := s.AcceptHandoff("TCW_2B", fp.ACID, NoCommandOverride); err != nil {
+			t.Fatalf("2B AcceptHandoff: %v", err)
+		}
+
+		// Crossing /tc pops the waypoint and triggers the deferred transfer to 2A.
+		ac.Nav.Waypoints = nil
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{TransferComms: true}})
+		if len(s.FutureFrequencyChanges) != 1 || s.FutureFrequencyChanges[0].TCP != "2A" {
+			t.Errorf("expected contact to 2A (controller B), got %+v", s.FutureFrequencyChanges)
+		}
+	})
+
+	t.Run("virtual A to virtual V to human B to human C before /tc contacts B", func(t *testing.T) {
+		s := newSim()
+		ac := MakeTestAircraft("AAL456", "13L")
+		ac.ControllerFrequency = "C56"
+		ac.Nav.Waypoints = av.WaypointArray{tcWaypoint()}
+		fp := &FlightPlan{
+			ACID:                     ACID(ac.ADSBCallsign),
+			TypeOfFlight:             av.FlightTypeArrival,
+			TrackingController:       "C56",
+			InboundHandoffController: "2G",
+		}
+		ac.AssociateFlightPlan(fp)
+		s.Aircraft[ac.ADSBCallsign] = ac
+
+		// C56 -> 2K (virtual) auto-accepts while /tc is ahead.
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HandoffController: "2K"}})
+		s.State.SimTime = s.State.SimTime.Add(time.Minute)
+		s.lastSimUpdate = s.State.SimTime
+		s.updateState()
+		if fp.TrackingController != "2K" {
+			t.Fatalf("expected 2K to auto-accept, got %q", fp.TrackingController)
+		}
+		if ac.ControllerFrequency != "C56" {
+			t.Fatalf("expected pilot still on C56 before /tc, got %q", ac.ControllerFrequency)
+		}
+
+		// 2K -> 2A (human) accepted, then 2A -> 2B (human) accepted before /tc.
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HandoffController: "2A"}})
+		if err := s.AcceptHandoff("TCW_2A", fp.ACID, NoCommandOverride); err != nil {
+			t.Fatalf("2A AcceptHandoff: %v", err)
+		}
+		if err := s.HandoffTrack("TCW_2A", fp.ACID, "2B", NoCommandOverride); err != nil {
+			t.Fatalf("2A HandoffTrack to 2B: %v", err)
+		}
+		if err := s.AcceptHandoff("TCW_2B", fp.ACID, NoCommandOverride); err != nil {
+			t.Fatalf("2B AcceptHandoff: %v", err)
+		}
+
+		// At /tc, pilot walks C56 -> 2K -> 2A and stops at 2A.
+		ac.Nav.Waypoints = nil
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{TransferComms: true}})
+		if len(s.FutureFrequencyChanges) != 1 || s.FutureFrequencyChanges[0].TCP != "2A" {
+			t.Errorf("expected contact to 2A (controller B), got %+v", s.FutureFrequencyChanges)
+		}
+	})
+
+	t.Run("virtual A to virtual V accepted before /tc, human B accepts after /tc", func(t *testing.T) {
+		s := newSim()
+		ac := MakeTestAircraft("AAL789", "13L")
+		ac.ControllerFrequency = "C56"
+		ac.Nav.Waypoints = av.WaypointArray{tcWaypoint()}
+		fp := &FlightPlan{
+			ACID:                     ACID(ac.ADSBCallsign),
+			TypeOfFlight:             av.FlightTypeArrival,
+			TrackingController:       "C56",
+			InboundHandoffController: "2G",
+		}
+		ac.AssociateFlightPlan(fp)
+		s.Aircraft[ac.ADSBCallsign] = ac
+
+		// C56 -> 2K auto-accepts before /tc.
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HandoffController: "2K"}})
+		s.State.SimTime = s.State.SimTime.Add(time.Minute)
+		s.lastSimUpdate = s.State.SimTime
+		s.updateState()
+
+		// 2K offers /ho2A, not yet accepted when /tc is crossed.
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HandoffController: "2A"}})
+		ac.Nav.Waypoints = nil
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{TransferComms: true}})
+
+		if ac.ControllerFrequency != "2K" {
+			t.Fatalf("expected pilot advanced to 2K at /tc, got %q", ac.ControllerFrequency)
+		}
+		if len(s.FutureFrequencyChanges) != 0 {
+			t.Fatalf("comms transferred before 2A accepted: %+v", s.FutureFrequencyChanges)
+		}
+
+		// Now 2A accepts; comms immediately transfer from 2K to 2A.
+		if err := s.AcceptHandoff("TCW_2A", fp.ACID, NoCommandOverride); err != nil {
+			t.Fatalf("2A AcceptHandoff: %v", err)
+		}
+		if len(s.FutureFrequencyChanges) != 1 || s.FutureFrequencyChanges[0].TCP != "2A" {
+			t.Errorf("expected contact to 2A after accept, got %+v", s.FutureFrequencyChanges)
+		}
+	})
+}
+
+// TestBareHandoffVirtualTargetAndSelfHandoff verifies that a bare /ho hands off
+// to a virtual InboundHandoffController without culling during prespawnVirtualOnly,
+// still culls when targeting a human, and skips self-handoffs.
+func TestBareHandoffVirtualTargetAndSelfHandoff(t *testing.T) {
+	newSim := func(prespawnVirtualOnly bool) *Sim {
+		lg := log.New(true, "error", t.TempDir())
+		s := NewTestSim(lg)
+		s.STARSComputer = makeSTARSComputer("TEST")
+		s.ERAMComputer = makeERAMComputer("ZNY", s.LocalCodePool)
+		s.prespawnVirtualOnly = prespawnVirtualOnly
+		s.ScenarioDefaultConsolidation = PositionConsolidation{"2A": nil}
+		s.ControlPositions = map[TCP]*av.Controller{"C56": {}, "2G": {}, "2A": {}}
+		s.State.Controllers = map[ControlPosition]*av.Controller{"C56": {}, "2G": {}, "2A": {}}
+		return s
+	}
+
+	t.Run("prespawnVirtualOnly keeps bare /ho to virtual fix-pair controller", func(t *testing.T) {
+		s := newSim(true)
+		ac := MakeTestAircraft("AAL1", "13L")
+		ac.ControllerFrequency = "C56"
+		fp := &FlightPlan{
+			ACID:                     ACID(ac.ADSBCallsign),
+			TrackingController:       "C56",
+			InboundHandoffController: "2G",
+		}
+		ac.AssociateFlightPlan(fp)
+		s.Aircraft[ac.ADSBCallsign] = ac
+
+		deleted := s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HumanHandoff: true}})
+		if deleted {
+			t.Fatal("aircraft was culled during prespawnVirtualOnly despite virtual /ho target 2G")
+		}
+		if fp.HandoffController != "2G" {
+			t.Errorf("HandoffController = %q, want 2G", fp.HandoffController)
+		}
+	})
+
+	t.Run("prespawnVirtualOnly culls bare /ho to human fix-pair controller", func(t *testing.T) {
+		s := newSim(true)
+		ac := MakeTestAircraft("AAL2", "13L")
+		ac.ControllerFrequency = "C56"
+		fp := &FlightPlan{
+			ACID:                     ACID(ac.ADSBCallsign),
+			TrackingController:       "C56",
+			InboundHandoffController: "2A",
+		}
+		ac.AssociateFlightPlan(fp)
+		s.Aircraft[ac.ADSBCallsign] = ac
+
+		deleted := s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HumanHandoff: true}})
+		if !deleted {
+			t.Fatal("expected aircraft to be culled during prespawnVirtualOnly for human /ho target 2A")
+		}
+	})
+
+	t.Run("bare /ho skips self-handoff when tracker already owns target", func(t *testing.T) {
+		s := newSim(false)
+		ac := MakeTestAircraft("AAL3", "13L")
+		ac.ControllerFrequency = "2G"
+		fp := &FlightPlan{
+			ACID:                     ACID(ac.ADSBCallsign),
+			TrackingController:       "2G",
+			InboundHandoffController: "2G",
+		}
+		ac.AssociateFlightPlan(fp)
+		s.Aircraft[ac.ADSBCallsign] = ac
+
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HumanHandoff: true}})
+		if fp.HandoffController != "" {
+			t.Errorf("expected no self-handoff, got HandoffController = %q", fp.HandoffController)
+		}
+	})
+
+	t.Run("deleting an aircraft clears its deferred contacts", func(t *testing.T) {
+		s := newSim(false)
+		ac := MakeTestAircraft("AAL4", "13L")
+		ac.ControllerFrequency = "C56"
+		var tcWP av.Waypoint
+		tcWP.Fix = "TCPT"
+		tcWP.MergeActions(av.WaypointActions{TransferComms: true})
+		ac.Nav.Waypoints = av.WaypointArray{tcWP}
+		fp := &FlightPlan{
+			ACID:               ACID(ac.ADSBCallsign),
+			TrackingController: "C56",
+		}
+		ac.AssociateFlightPlan(fp)
+		s.Aircraft[ac.ADSBCallsign] = ac
+
+		// C56 -> 2G auto-accepts while /tc is ahead, creating a DeferredContacts entry.
+		s.applyWaypointActionEvent(ac, av.WaypointActionEvent{Actions: av.WaypointActions{HandoffController: "2G"}})
+		s.State.SimTime = s.State.SimTime.Add(time.Minute)
+		s.lastSimUpdate = s.State.SimTime
+		s.updateState()
+		if len(s.DeferredContacts[ac.ADSBCallsign]) == 0 {
+			t.Fatal("expected DeferredContacts entry while /tc is ahead")
+		}
+
+		s.deleteAircraft(ac, DeletePrespawn)
+		if _, ok := s.DeferredContacts[ac.ADSBCallsign]; ok {
+			t.Errorf("DeferredContacts entry survived deleteAircraft: %+v", s.DeferredContacts[ac.ADSBCallsign])
+		}
+	})
+}

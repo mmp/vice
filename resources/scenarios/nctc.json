@@ -557,91 +557,78 @@
           "CINNY": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "ALCOA": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "BEBOP": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "AMAKR": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC41" }
           },
           "GRTFL": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC41" }
           },
           "DEDHD": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC41" }
           },
           "ORRCA": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "MOGEE": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "TIPRE": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "SYRAH": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "NTELL": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q UTOOB N037.16.58.721,W121.43.15.657/hoC11 NTELL"
           },
           "KAYEX": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.08.46.506,W121.56.59.329/hoC11 KAYEX"
           },
           "KTINA": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.07.29.615,W122.02.28.864/hoC11 KTINA"
           },
@@ -653,7 +640,6 @@
           "YYUNG": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "FFOIL": "hoC14", "PORTE": "hoC14" }
           }
@@ -662,105 +648,90 @@
           "CINNY": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "ALCOA": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "BEBOP": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "AMAKR": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC41" }
           },
           "GRTFL": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC41" }
           },
           "DEDHD": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC41" }
           },
           "ORRCA": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "MOGEE": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "TIPRE": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "SYRAH": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "NTELL": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q UTOOB N037.16.58.721,W121.43.15.657/hoC11 NTELL"
           },
           "KAYEX": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.08.46.506,W121.56.59.329/hoC11 KAYEX"
           },
           "KTINA": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.07.29.615,W122.02.28.864/hoC11 KTINA"
           },
           "SUSEY": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.05.50.134,W121.57.00.181/hoC11 SUSEY"
           },
           "YYUNG": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "FFOIL": "hoC14", "PORTE": "hoC14" }
           }
@@ -769,105 +740,90 @@
           "CINNY.28": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "ALCOA.28": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "BEBOP.28": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "AMAKR.28": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC41" }
           },
           "GRTFL.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC41" }
           },
           "DEDHD.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC41" }
           },
           "ORRCA.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "MOGEE.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "TIPRE.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "SYRAH.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "NTELL.28": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q UTOOB N037.16.58.721,W121.43.15.657/hoC11 NTELL"
           },
           "KAYEX.28": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.08.46.506,W121.56.59.329/hoC11 KAYEX"
           },
           "KTINA.28": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.07.29.615,W122.02.28.864/hoC11 KTINA"
           },
           "SUSEY.28": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.05.50.134,W121.57.00.181/hoC11 SUSEY"
           },
           "YYUNG.28": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "FFOIL": "hoC14", "PORTE": "hoC14" }
           }
@@ -876,70 +832,60 @@
           "CINNY.28": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "ALCOA.28": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "BEBOP.28": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC35" }
           },
           "AMAKR.28": {
             "cleared_altitude": 19000,
             "sid": "GNNRR3",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "GNNRR": "hoC41" }
           },
           "GRTFL.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC41" }
           },
           "DEDHD.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC41" }
           },
           "ORRCA.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "MOGEE.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "TIPRE.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
           "SYRAH.28": {
             "cleared_altitude": 19000,
             "sid": "SNTNA2",
-            "departure_controller": "4R",
             "is_rnav": true,
             "waypoint_actions": { "SNTNA": "hoC29" }
           },
@@ -953,28 +899,24 @@
           "KAYEX.28": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.08.46.506,W121.56.59.329/hoC11 KAYEX"
           },
           "KTINA.28": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.07.29.615,W122.02.28.864/hoC11 KTINA"
           },
           "SUSEY.28": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoints": "WESLA/a2000+/s230/flyover PORTE/ho4Q N037.05.50.134,W121.57.00.181/hoC11 SUSEY"
           },
           "YYUNG.28": {
             "cleared_altitude": 19000,
             "sid": "WESLA5",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "FFOIL": "hoC14", "PORTE": "ho4Q" }
           }
@@ -1038,28 +980,24 @@
           "NTELL": {
             "cleared_altitude": 19000,
             "sid": "SAHEY4",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "HOPII": "hoC11" }
           },
           "KAYEX": {
             "cleared_altitude": 19000,
             "sid": "SAHEY4",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "MCOVY": "hoC11" }
           },
           "KTINA": {
             "cleared_altitude": 19000,
             "sid": "SAHEY4",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "MCOVY": "hoC11" }
           },
           "SUSEY": {
             "cleared_altitude": 19000,
             "sid": "SAHEY4",
-            "departure_controller": "4U",
             "is_rnav": true,
             "waypoint_actions": { "MCOVY": "hoC11" }
           }
@@ -2938,7 +2876,6 @@
         "28R": {
           "ORANG,MOD,LIN,SAC": {
             "cleared_altitude": 6000,
-            "departure_controller": "3Y",
             "waypoints": "KMOD-10L/h360"
           },
           "SUNOL,BUSHY": {
@@ -2955,7 +2892,6 @@
         "10L": {
           "ORANG,MOD,LIN,SAC": {
             "cleared_altitude": 6000,
-            "departure_controller": "3Y",
             "waypoints": "KMOD-28R/h360"
           },
           "SUNOL,BUSHY": {
@@ -4327,7 +4263,7 @@
     "EMZOH4.W": {
       "arrivals": [
         {
-          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M N036.56.47.203,W121.03.02.675/ho SKIZM/a15000-19000 MYRIB/a9000-10000/s240 MYHIP MYNEE/a7000/s200 MYSHN/a6200+",
+          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M N036.56.47.203,W121.03.02.675/ho3S SKIZM/a15000-19000 MYRIB/a9000-10000/s240 MYHIP MYNEE/a7000/s200 MYSHN/a6200+",
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 28000,
@@ -4409,7 +4345,7 @@
     "EMZOH4.OAKE": {
       "arrivals": [
         {
-          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M N036.56.47.203,W121.03.02.675/ho SKIZM/a15000-19000 EMAAA/a11000-14000 WNDML/a9000/s240 FOOTO/a7000-8000 KEENR/a7000 LOHGN/a6000/s200 WHYEE/a5000+ HIRMO/a4000/s210/h261",
+          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M N036.56.47.203,W121.03.02.675/ho3S SKIZM/a15000-19000 EMAAA/a11000-14000 WNDML/a9000/s240 FOOTO/a7000-8000 KEENR/a7000 LOHGN/a6000/s200 WHYEE/a5000+ HIRMO/a4000/s210/h261",
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 31000,
@@ -4491,7 +4427,7 @@
     "EMZOH4.E": {
       "arrivals": [
         {
-          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M N036.56.47.203,W121.03.02.675/ho SKIZM/a15000-19000 EMAAA/a11000-14000 WNDML/a9000/s240 FOOTO/a7000-8000 KEENR/a7000 LOHGN/a6000/s200 WHYEE/a5000+ HIRMO/a4000/s210/h261",
+          "waypoints": "EMZOH/a28000+/s280 MYJAW/a22000+/s280/ho1M N036.56.47.203,W121.03.02.675/ho3S SKIZM/a15000-19000 EMAAA/a11000-14000 WNDML/a9000/s240 FOOTO/a7000-8000 KEENR/a7000 LOHGN/a6000/s200 WHYEE/a5000+ HIRMO/a4000/s210/h261",
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 31000,
@@ -4638,7 +4574,6 @@
         {
           "waypoints": "N037.36.20.072,W120.02.27.518/d16000 N037.34.49.997,W120.09.34.694/ho BORED KLIDE/delete",
           "flight_strip_route": "MOD BORED KLIDE",
-          "initial_controller": "3S",
           "initial_altitude": 20000,
           "initial_speed": 280,
           "expect_approach": null,
@@ -5124,9 +5059,8 @@
     "PIRAT3": {
       "arrivals": [
         {
-          "waypoints": "PIRAT/a10000/d9000 N037.21.39.902,W122.39.45.104/d6000 N037.31.52.994,W122.20.04.678/ho N037.34.17.162,W122.15.26.477/h045",
+          "waypoints": "PIRAT/a10000/d9000 N037.21.39.902,W122.39.45.104/d6000 N037.31.52.994,W122.20.04.678/ho3M N037.34.17.162,W122.15.26.477/h045",
           "star": "PIRAT3",
-          "initial_controller": "2B",
           "initial_altitude": 10000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -5196,10 +5130,9 @@
     "PIRAT3.OAKE": {
       "arrivals": [
         {
-          "waypoints": "PIRAT/a10000/d8000/ho4U N037.42.49.015,W122.36.15.732/h20/d4000/ho",
+          "waypoints": "PIRAT/a10000/d8000/ho4U N037.42.49.015,W122.36.15.732/h20/d4000/ho3M",
           "flight_strip_route": "PIRAT SAU",
           "star": "PIRAT3",
-          "initial_controller": "2B",
           "initial_altitude": 10000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -5269,9 +5202,8 @@
     "PIRAT3.E": {
       "arrivals": [
         {
-          "waypoints": "PIRAT/a10000/d5000/@a5000-/ho SAU",
+          "waypoints": "PIRAT/a10000/d5000/@a5000-/ho3G SAU",
           "star": "PIRAT3",
-          "initial_controller": "2B",
           "initial_altitude": 10000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -5341,9 +5273,8 @@
     "PXN6": {
       "arrivals": [
         {
-          "waypoints": "PXN/d16000 N036.47.35.635,W120.52.05.610/d8000 N036.56.50.389,W121.02.42.982/ho KARNN BORED/a8000 BUSHY SUNOL",
+          "waypoints": "PXN/d16000 N036.47.35.635,W120.52.05.610/d8000 N036.56.50.389,W121.02.42.982/ho3S KARNN BORED/a8000 BUSHY SUNOL",
           "star": "PXN6",
-          "initial_controller": "1M",
           "initial_altitude": 18000,
           "initial_speed": 250,
           "expect_approach": null,
@@ -5847,7 +5778,7 @@
       "arrivals": [
         {
           "spawn": "WNDSR",
-          "waypoint_actions": { "WEBRR": "ho4R", "BOYYS": "ho" },
+          "waypoint_actions": { "WEBRR": "ho4R", "BOYYS": "ho3G" },
           "star": "WNDSR2",
           "initial_controller": "C41",
           "initial_altitude": 19000,

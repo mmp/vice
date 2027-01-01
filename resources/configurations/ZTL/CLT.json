@@ -386,29 +386,25 @@
           {
             "fix_pair": ["BAN", "CLT"],
             "tcp": {
-              "KC1": "1F",
-              "KCN,KCS": "1D"
+              "*": "1D"
             }
           },
           {
             "fix_pair": ["FIL", "CLT"],
             "tcp": {
-              "KC2": "1F",
-              "KCN,KCS": "1U"
+              "*": "1U"
             }
           },
           {
             "fix_pair": ["JON", "CLT"],
             "tcp": {
-              "KC1,KC2": "1F",
-              "KCN,KCS": "1D"
+              "*": "1D"
             }
           },
           {
             "fix_pair": ["PAR", "CLT"],
             "tcp": {
-              "KC1,KC2": "1F",
-              "KCN,KCS": "1U"
+              "*": "1U"
             }
           },
           {

@@ -2907,10 +2907,9 @@
     "BRUSR1_FE": {
       "arrivals": [
         {
-          "waypoints": "ENSEA/a8000/s230 FBALL/a7000/s210/ho PGSKN/a6000/s210 TLMAN JAMIL/a4000+/h108",
+          "waypoints": "ENSEA/a8000/s230 FBALL/a7000/s210/ho1V PGSKN/a6000/s210 TLMAN JAMIL/a4000+/h108",
           "cruise_altitude": 34000,
           "star": "BRUSR1",
-          "initial_controller": "1A",
           "initial_altitude": 8000,
           "initial_speed": 270,
           "aircraft": "jet",
@@ -2996,10 +2995,9 @@
       "arrivals": [
         {
           "spawn": "ANNTI",
-          "waypoint_actions": { "BRIEZ": "ho" },
+          "waypoint_actions": { "BRIEZ": "ho1V" },
           "cruise_altitude": 34000,
           "star": "BRUSR1",
-          "initial_controller": "1A",
           "initial_altitude": 12000,
           "initial_speed": 250,
           "aircraft": "jet",
@@ -3841,9 +3839,8 @@
     "EAGUL6_FE": {
       "arrivals": [
         {
-          "waypoints": "BOHTX/a13000-14000 GEENO/a11000-12000/s230 QUENY/a10000/s210 N033.34.59.459,W111.57.53.904/ho HINEY/a7000/s210 OBASE/a7000/s210/h258",
+          "waypoints": "BOHTX/a13000-14000 GEENO/a11000-12000/s230 QUENY/a10000/s210 N033.34.59.459,W111.57.53.904/ho1V HINEY/a7000/s210 OBASE/a7000/s210/h258",
           "star": "EAGUL6",
-          "initial_controller": "1A",
           "initial_altitude": 14000,
           "initial_speed": 250,
           "aircraft": "jet",
@@ -3920,7 +3917,7 @@
     "EAGUL6_FW": {
       "arrivals": [
         {
-          "waypoints": "VNNOM/a9400+ ESDEE/a8100-10000/s210/ho BASSL/a6000+ DERVL/a4500-5500/s210",
+          "waypoints": "VNNOM/a9400+ ESDEE/a8100-10000/s210/ho1V BASSL/a6000+ DERVL/a4500-5500/s210",
           "runway_waypoints": {
             "KPHX": {
               "25L": "DERVL/a4500-5500/s210 GIPSE/a4000+",
@@ -3929,7 +3926,6 @@
             }
           },
           "star": "EAGUL6",
-          "initial_controller": "1A",
           "initial_altitude": 10000,
           "initial_speed": 250,
           "aircraft": "jet",
@@ -4557,7 +4553,7 @@
     "HYDRR1_FE": {
       "arrivals": [
         {
-          "waypoints": "PUNNT/a10000-12000/s230 TEICH/a8000-9000/s210/ho TESLE/a7000 FALGO/a6000/s210 CAGOR/a5000+",
+          "waypoints": "PUNNT/a10000-12000/s230 TEICH/a8000-9000/s210/ho1F TESLE/a7000 FALGO/a6000/s210 CAGOR/a5000+",
           "runway_waypoints": {
             "KPHX": {
               "8": "CAGOR/a5000+ JAMIL/a4000+",
@@ -4566,7 +4562,6 @@
             }
           },
           "star": "HYDRR1",
-          "initial_controller": "1Q",
           "initial_altitude": 11000,
           "initial_speed": 265,
           "aircraft": "jet",
@@ -4629,9 +4624,8 @@
       "arrivals": [
         {
           "spawn": "AGGLA",
-          "waypoint_actions": { "CHAVO": "ho" },
+          "waypoint_actions": { "CHAVO": "ho1F" },
           "star": "HYDRR1",
-          "initial_controller": "1Q",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "aircraft": "jet",
@@ -5032,9 +5026,8 @@
       "arrivals": [
         {
           "spawn": "WIGWM",
-          "waypoint_actions": { "RVANN": "ho" },
+          "waypoint_actions": { "RVANN": "ho1F" },
           "star": "PINNG1",
-          "initial_controller": "1Q",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "aircraft": "jet",
@@ -5108,7 +5101,7 @@
     "PINNG1_FW": {
       "arrivals": [
         {
-          "waypoints": "BRDEY/a13000+/s250 PAAAR/a10000-12000/s230 N033.11.01.486,W111.37.17.283/ho PUKRE/a8000-9000/s210/ho FINAP/a5000-6000",
+          "waypoints": "BRDEY/a13000+/s250 PAAAR/a10000-12000/s230 N033.11.01.486,W111.37.17.283/ho1F PUKRE/a8000-9000/s210/ho1F FINAP/a5000-6000",
           "runway_waypoints": {
             "KPHX": {
               "25L": "FINAP/a5000-6000 GIPSE/a4000+",
@@ -5117,7 +5110,6 @@
             }
           },
           "star": "PINNG1",
-          "initial_controller": "1Q",
           "initial_altitude": 13000,
           "initial_speed": 250,
           "aircraft": "jet",

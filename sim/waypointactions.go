@@ -155,39 +155,35 @@ func (s *Sim) recordArrivalLanding(ac *Aircraft, runway av.RunwayID) {
 func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix string, actions av.WaypointActions) bool {
 	defer ac.commandsFrom(string(ac.ControllerFrequency), false)()
 
+	var handoffTarget TCP
 	if actions.HumanHandoff {
-		// Handoff from virtual controller to a human controller.
-		// During the virtual-only part of prespawn, cull aircraft that would be handed off to humans
-		// rather than initiating the handoff.
-		if s.prespawnVirtualOnly {
-			s.deleteAircraft(ac, DeletePrespawn)
-			return true
-		}
 		if sfp == nil {
 			s.lg.Errorf("%s: no flight plan for the /ho at %s", ac.ADSBCallsign, fix)
-		} else if sfp.TrackingController == "" {
-			s.callForRadarIdentification(ac, sfp, sfp.InboundHandoffController)
-		} else if s.isVirtualController(sfp.TrackingController) &&
-			!s.deferHandoff(ac, fix, sfp.InboundHandoffController) {
-			// A human may already have the track from an earlier named handoff.
-			s.handoffTrack(sfp, sfp.InboundHandoffController)
+		} else {
+			handoffTarget = sfp.InboundHandoffController
 		}
 	} else if actions.HandoffController != "" {
-		// During the virtual-only part of prespawn, cull if handoff target is a human controller
-		if s.prespawnVirtualOnly && !s.isVirtualController(TCP(actions.HandoffController)) {
+		if sfp == nil {
+			s.lg.Errorf("%s: no flight plan for the /ho%s at %s", ac.ADSBCallsign,
+				actions.HandoffController, fix)
+		} else {
+			handoffTarget = TCP(actions.HandoffController)
+		}
+	}
+	if handoffTarget != "" && sfp != nil {
+		// During the virtual-only part of prespawn, cull if handoff target is a human controller.
+		if s.prespawnVirtualOnly && !s.isVirtualController(handoffTarget) {
 			s.deleteAircraft(ac, DeletePrespawn)
 			return true
 		}
 		// Only initiate the handoff if a virtual controller has the track; if
 		// a human owns it, it's their call when to hand it off.
-		if sfp == nil {
-			s.lg.Errorf("%s: no flight plan for the /ho%s at %s", ac.ADSBCallsign,
-				actions.HandoffController, fix)
-		} else if sfp.TrackingController == "" {
-			s.callForRadarIdentification(ac, sfp, TCP(actions.HandoffController))
+		if sfp.TrackingController == "" {
+			s.callForRadarIdentification(ac, sfp, handoffTarget)
 		} else if s.isVirtualController(sfp.TrackingController) &&
-			!s.deferHandoff(ac, fix, TCP(actions.HandoffController)) {
-			s.handoffTrack(sfp, TCP(actions.HandoffController))
+			s.State.ResolveController(sfp.TrackingController) != s.State.ResolveController(handoffTarget) &&
+			!s.deferHandoff(ac, fix, handoffTarget) {
+			s.handoffTrack(sfp, handoffTarget)
 		}
 	}
 	if (actions.HumanHandoff || actions.HandoffController != "") && ac.CallOwnerAtHandoff {
@@ -236,6 +232,9 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 		} else if ac.DepartedHere() && ac.DepartureContactAltitude == 0 {
 			// This is a departure that hasn't contacted the departure controller yet, do it here
 			s.contactDeparture(ac, sfp)
+		} else if s.processDeferredContact(ac) {
+			// Deferred transfers from virtual controllers walked the pilot to
+			// the next controller that accepted the track.
 		} else if sfp.HandoffController != "" && s.isVirtualController(sfp.TrackingController) {
 			// The handoff hasn't been accepted, so the virtual controller
 			// keeps the aircraft until it is; accepting it transfers
@@ -244,16 +243,8 @@ func (s *Sim) applyVirtualControllerActions(ac *Aircraft, sfp *FlightPlan, fix s
 			// with the first of them, so the pilot joins the one that
 			// has the track now.
 			s.setControllerFrequency(ac, ControlPosition(sfp.TrackingController))
-		} else {
-			// We didn't enqueue this before since we knew an
-			// explicit comms handoff was coming so go ahead and
-			// send them to the controller's frequency. Note that
-			// we use InboundHandoffController and not
-			// ac.TrackingController, since the human controller
-			// may have already flashed the track to a virtual
-			// controller.
-			ctrl := s.State.ResolveController(sfp.InboundHandoffController)
-			s.enqueueControllerContact(ac, TCP(ctrl), ac.ControllerFrequency, 0)
+		} else if !s.isVirtualController(sfp.TrackingController) && sfp.TrackingController != "" {
+			s.enqueueControllerContact(ac, sfp.TrackingController, ac.ControllerFrequency, 0)
 		}
 	}
 

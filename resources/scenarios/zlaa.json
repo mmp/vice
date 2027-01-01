@@ -16,102 +16,88 @@
           "RZS.E": {
             "cleared_altitude": 3000,
             "sid": "VTU8",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "VTU": "ho" }
+            "waypoint_actions": { "VTU": "ho14" }
           },
           "SCTRR.E,STOKD.E,MCKEY.E,DINTY.E,IKAYE.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           }
         },
         "7R": {
           "RZS.E": {
             "cleared_altitude": 3000,
             "sid": "VTU8",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "VTU": "ho" }
+            "waypoint_actions": { "VTU": "ho14" }
           },
           "SCTRR.E,STOKD.E,MCKEY.E,DINTY.E,IKAYE.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
             "initial_heading": 90,
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           }
         },
         "6R": {
           "FICKY.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           },
           "RZS.E": {
             "cleared_altitude": 3000,
             "sid": "VTU8",
-            "handoff_controller": "14",
-            "waypoint_actions": { "VTU": "ho" }
+            "waypoint_actions": { "VTU": "ho14" }
           },
           "SCTRR.E,STOKD.E,MCKEY.E,DINTY.E,IKAYE.E": {
             "cleared_altitude": 3000,
             "sid": "TRTON3",
-            "handoff_controller": "14",
-            "waypoint_actions": { "TRTON": "ho" }
+            "waypoint_actions": { "TRTON": "ho14" }
           }
         },
         "25R": {
           "SCTRR": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "STOKD": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "MCKEY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "DINTY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "FICKY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "RZS,KWANG": {
             "cleared_altitude": 10000,
             "sid": "MUELR4",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "LAS": {
@@ -185,50 +171,43 @@
           "SCTRR": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "STOKD": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "MCKEY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "DINTY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "FICKY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "RZS,KWANG": {
             "cleared_altitude": 10000,
             "sid": "MUELR4",
-            "handoff_controller": "14",
-            "waypoint_actions": { "MKGEE": "cvs/ho" },
+            "waypoint_actions": { "MKGEE": "cvs/ho14" },
             "is_rnav": true
           },
           "CLEEE": {
@@ -290,50 +269,43 @@
           "SCTRR": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "cvs/ho" },
+            "waypoint_actions": { "NAANC": "cvs/ho14" },
             "is_rnav": true
           },
           "STOKD": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "cvs/ho" },
+            "waypoint_actions": { "NAANC": "cvs/ho14" },
             "is_rnav": true
           },
           "MCKEY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "cvs/ho" },
+            "waypoint_actions": { "NAANC": "cvs/ho14" },
             "is_rnav": true
           },
           "DINTY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "cvs/ho" },
+            "waypoint_actions": { "NAANC": "cvs/ho14" },
             "is_rnav": true
           },
           "RIZIN": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "cvs/ho" },
+            "waypoint_actions": { "NAANC": "cvs/ho14" },
             "is_rnav": true
           },
           "FICKY": {
             "cleared_altitude": 23000,
             "sid": "SUMMR2",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "cvs/ho" },
+            "waypoint_actions": { "NAANC": "cvs/ho14" },
             "is_rnav": true
           },
           "RZS,KWANG": {
             "cleared_altitude": 10000,
             "sid": "MUELR4",
-            "handoff_controller": "14",
-            "waypoint_actions": { "NAANC": "cvs/ho" },
+            "waypoint_actions": { "NAANC": "cvs/ho14" },
             "is_rnav": true
           },
           "CLEEE": {
@@ -1617,8 +1589,7 @@
         "30": {
           "VTU": {
             "assigned_altitude": 13000,
-            "waypoints": "N033.50.25.057,W118.10.40.173/a1500+ N033.51.12.134,W118.15.29.690 N033.50.21.377,W118.22.58.921/ho/ph",
-            "handoff_controller": "14"
+            "waypoints": "N033.50.25.057,W118.10.40.173/a1500+ N033.51.12.134,W118.15.29.690 N033.50.21.377,W118.22.58.921/ho14/ph"
           }
         }
       },

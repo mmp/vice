@@ -742,7 +742,6 @@
           {
             "fix_pair": ["DOO", "IAH"],
             "tcp": {
-              "IAH": "1I",
               "*": "1D"
             }
           },
@@ -756,14 +755,12 @@
           {
             "fix_pair": ["GUH", "IAH"],
             "tcp": {
-              "IAH": "1I",
               "*": "1N"
             }
           },
           {
             "fix_pair": ["HTO", "IAH"],
             "tcp": {
-              "IAH": "1O",
               "*": "1X"
             }
           },
@@ -776,7 +773,6 @@
           {
             "fix_pair": ["LLL", "IAH"],
             "tcp": {
-              "IAH": "1O",
               "*": "1G"
             }
           },
@@ -796,14 +792,12 @@
           {
             "fix_pair": ["TEJ", "IAH"],
             "tcp": {
-              "IAH": "1O",
               "*": "1X"
             }
           },
           {
             "fix_pair": ["TTO", "IAH"],
             "tcp": {
-              "IAH": "1I",
               "*": "1N"
             }
           },
@@ -816,7 +810,6 @@
           {
             "fix_pair": ["*", "IAH"],
             "tcp": {
-              "IAH": "1A",
               "*": "1D"
             }
           },

@@ -53,23 +53,19 @@
         "26L": {
           "GAIRY": {
             "cleared_altitude": 14000,
-            "waypoints": "LIDAS ERWIN GAIRY/ho",
-            "handoff_controller": "16"
+            "waypoints": "LIDAS ERWIN GAIRY/ho16"
           },
           "JACCC": {
             "cleared_altitude": 14000,
-            "waypoints": "LIDAS ERWIN JACCC/ho",
-            "handoff_controller": "16"
+            "waypoints": "LIDAS ERWIN JACCC/ho16"
           },
           "PHIIL": {
             "cleared_altitude": 14000,
-            "waypoints": "LIDAS ERWIN PHIIL/ho",
-            "handoff_controller": "16"
+            "waypoints": "LIDAS ERWIN PHIIL/ho16"
           },
           "PLMMR": {
             "cleared_altitude": 14000,
-            "waypoints": "LIDAS ERWIN PLMMR/ho",
-            "handoff_controller": "16"
+            "waypoints": "LIDAS ERWIN PLMMR/ho16"
           }
         }
       },

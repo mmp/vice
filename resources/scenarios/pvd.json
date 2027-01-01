@@ -946,7 +946,6 @@
             ]
           },
           "initial_altitude": 2100,
-          "initial_controller": "1A",
           "initial_speed": 180,
           "flight_strip_route": "PVD",
           "expect_approach": "I23",

@@ -63,13 +63,11 @@
             {
               "aircraft": ["jet"],
               "cleared_altitude": 5000,
-              "departure_controller": "1W",
               "waypoints": "KILM-24/h060"
             },
             {
               "aircraft": ["prop", "turboprop"],
               "cleared_altitude": 2000,
-              "departure_controller": "1W",
               "waypoints": "KILM-24/h060"
             }
           ]
@@ -79,13 +77,11 @@
             {
               "aircraft": ["jet"],
               "cleared_altitude": 5000,
-              "departure_controller": "1E",
               "waypoints": "KILM-35/h170"
             },
             {
               "aircraft": ["prop", "turboprop"],
               "cleared_altitude": 2000,
-              "departure_controller": "1E",
               "waypoints": "KILM-35/h170"
             }
           ],
@@ -109,13 +105,11 @@
             {
               "aircraft": ["jet"],
               "cleared_altitude": 5000,
-              "departure_controller": "1E",
               "waypoints": "KILM-6/h240"
             },
             {
               "aircraft": ["prop", "turboprop"],
               "cleared_altitude": 2000,
-              "departure_controller": "1E",
               "waypoints": "KILM-6/h240"
             }
           ],
@@ -153,13 +147,11 @@
             {
               "aircraft": ["jet"],
               "cleared_altitude": 5000,
-              "departure_controller": "1W",
               "waypoints": "KILM-17/h350"
             },
             {
               "aircraft": ["prop", "turboprop"],
               "cleared_altitude": 2000,
-              "departure_controller": "1W",
               "waypoints": "KILM-17/h350"
             }
           ]
@@ -270,7 +262,6 @@
         "23": {
           "EYOBI,ILM,ISO,JAYDB,RREGG,WALLO,WYLMS": {
             "cleared_altitude": 3000,
-            "departure_controller": "1E",
             "waypoints": "KOAJ-5/h230"
           }
         }
@@ -330,7 +321,6 @@
         "5": {
           "CHAMS,WALLO,WYLMS": {
             "cleared_altitude": 3000,
-            "departure_controller": "1W",
             "waypoints": "KSUT-23/h050"
           }
         },
@@ -400,7 +390,6 @@
         "27": {
           "RAPZZ,ZORDO": {
             "cleared_altitude": 3000,
-            "departure_controller": "1E",
             "waypoints": "KACZ-9/h270"
           }
         }

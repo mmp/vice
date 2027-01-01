@@ -7919,7 +7919,7 @@
           "star_feeds": ["BENKY6", "TRTLL6"],
           "scratchpad": "28C",
           "spawn": "BENKY",
-          "waypoint_actions": { "AHSTN": "ho", "NEWRK@.5": "d7000" }
+          "waypoint_actions": { "AHSTN": "ho1W", "NEWRK@.5": "d7000" }
         }
       ]
     },
@@ -8931,7 +8931,7 @@
           "initial_speed": 280,
           "star_feeds": ["WYNDE3"],
           "scratchpad": "28C",
-          "waypoints": "PAITN WYNDE/ho FIYER/h170/s250/@d2.0/d6000/h170/tc"
+          "waypoints": "PAITN WYNDE/ho1W FIYER/h170/s250/@d2.0/d6000/h170/tc"
         }
       ]
     },
@@ -9142,7 +9142,7 @@
           "star": "WYNDE3",
           "scratchpad": "28C",
           "spawn": "PAITN",
-          "waypoint_actions": { "PAITN@.3": "d9000", "WYNDE@.5": "ho/h180/d6000" }
+          "waypoint_actions": { "PAITN@.3": "d9000", "WYNDE@.5": "ho1W/h180/d6000" }
         },
         {
           "aircraft": "nonheavy",
@@ -9349,7 +9349,7 @@
           "star": "WYNDE3",
           "scratchpad": "27R",
           "spawn": "PAITN",
-          "waypoint_actions": { "FIYER": "a9000/s250/ho", "FIYER@.6": "h180/d6000/tc" }
+          "waypoint_actions": { "FIYER": "a9000/s250/ho1F", "FIYER@.6": "h180/d6000/tc" }
         }
       ]
     },
@@ -9559,7 +9559,7 @@
           "initial_speed": 280,
           "star_feeds": ["WYNDE3"],
           "scratchpad": "27R",
-          "waypoints": "PAITN WYNDE FIYER/a9000/ho ERNNY/h180/s250/d6000/tc"
+          "waypoints": "PAITN WYNDE FIYER/a9000/ho1F ERNNY/h180/s250/d6000/tc"
         }
       ]
     },
@@ -10368,13 +10368,12 @@
           },
           "expect_approach": "I7R",
           "initial_altitude": 11000,
-          "initial_controller": "1Y",
           "initial_speed": 280,
           "star": "FYTTE7",
           "star_feeds": ["MADII7", "FYTTE7"],
           "scratchpad": "27R",
           "spawn": "FYTTE",
-          "waypoint_actions": { "MADII@.5": "d7000/ho" }
+          "waypoint_actions": { "MADII@.5": "d7000/ho1F" }
         },
         {
           "aircraft": "heavy",
@@ -10435,13 +10434,12 @@
           },
           "expect_approach": "I8C",
           "initial_altitude": 11000,
-          "initial_controller": "1Y",
           "initial_speed": 280,
           "star": "FYTTE7",
           "star_feeds": ["MADII7", "FYTTE7"],
           "scratchpad": "28C",
           "spawn": "FYTTE",
-          "waypoint_actions": { "MOTRR": "ho1X", "MADII@.5": "ho", "SOOLU": "d8000/tc" }
+          "waypoint_actions": { "MOTRR": "ho1X", "MADII@.5": "ho1W", "SOOLU": "d8000/tc" }
         }
       ]
     },
@@ -10506,13 +10504,12 @@
           },
           "expect_approach": "I8C",
           "initial_altitude": 11000,
-          "initial_controller": "1Y",
           "initial_speed": 280,
           "star": "FYTTE7",
           "star_feeds": ["MADII7", "FYTTE7"],
           "scratchpad": "28C",
           "spawn": "FYTTE",
-          "waypoint_actions": { "MOTRR": "ho1X", "MADII": "ho/s250/d8000", "SOOLU": "tc" }
+          "waypoint_actions": { "MOTRR": "ho1X", "MADII": "ho1W/s250/d8000", "SOOLU": "tc" }
         }
       ]
     },
@@ -10577,13 +10574,12 @@
           },
           "expect_approach": "I7R",
           "initial_altitude": 11000,
-          "initial_controller": "1Y",
           "initial_speed": 280,
           "star": "FYTTE7",
           "star_feeds": ["MADII7", "FYTTE7"],
           "scratchpad": "27R",
           "spawn": "FYTTE",
-          "waypoint_actions": { "MADII": "ho/s250", "MADII@.5": "d7000/tc" }
+          "waypoint_actions": { "MADII": "ho1F/s250", "MADII@.5": "d7000/tc" }
         }
       ]
     },
@@ -10649,13 +10645,12 @@
           "cruise_altitude": 36000,
           "expect_approach": "I9L",
           "initial_altitude": 11000,
-          "initial_controller": "1Y",
           "initial_speed": 250,
           "speed_restriction": 220,
           "star": "FYTTE7",
           "star_feeds": ["ERNNY8", "ESSPO5", "FYTTE7", "JVL1", "MADII7", "VEECK5", "WYNDE3"],
           "scratchpad": "09L",
-          "waypoints": "FYTTE/a11000/ho MOTRR COGSS MADII/h200"
+          "waypoints": "FYTTE/a11000/ho1F MOTRR COGSS MADII/h200"
         }
       ]
     },
@@ -11898,12 +11893,11 @@
           "cruise_altitude": 35000,
           "expect_approach": "I8C",
           "initial_altitude": 19000,
-          "initial_controller": "1E",
           "initial_speed": 250,
           "star": "VEECK5",
           "spawn": "VEECK",
           "scratchpad": "28C",
-          "waypoint_actions": { "BOONE": "a11000/ho", "BOONE@.5": "d8000/tc", "KAYTO": "h020" }
+          "waypoint_actions": { "BOONE": "a11000/ho1W", "BOONE@.5": "d8000/tc", "KAYTO": "h020" }
         }
       ]
     },
@@ -14564,7 +14558,7 @@
             }
           },
           "speed_restriction": null,
-          "waypoints": "RHIVR/a20000 PAITN WYNDE FIYER/a11000/ho ERNNY PAPPI TUBEZ"
+          "waypoints": "RHIVR/a20000 PAITN WYNDE FIYER/a11000/ho1F ERNNY PAPPI TUBEZ"
         }
       ]
     },

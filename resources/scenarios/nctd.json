@@ -259,7 +259,6 @@
           "cifp_id": "RZ30R"
         }
       },
-      "departure_controller": "1T",
       "departure_routes": {
         "30R": {
           "HRNER": {
@@ -5221,7 +5220,7 @@
         },
         {
           "spawn": "EMZOH",
-          "waypoint_actions": { "MYJAW": "ho1M", "SKIZM": "ho1T", "MYRIB": "ho" },
+          "waypoint_actions": { "MYJAW": "ho1M", "SKIZM": "ho1T", "MYRIB": "ho4D" },
           "star": "EMZOH4",
           "initial_controller": "C11",
           "initial_altitude": 28000,
@@ -5419,7 +5418,7 @@
           }
         },
         {
-          "waypoints": "OAKES/a24000-32000/s280 N037.49.56.438,W120.38.24.190/ho3S GRUDG/a20000-23000/s260 BANND/a17000-19000 BANND/a17000-19000 TOOOL/ho FFIST/a7000-9000/s200 NORCL/a7000/h237",
+          "waypoints": "OAKES/a24000-32000/s280 N037.49.56.438,W120.38.24.190/ho3S GRUDG/a20000-23000/s260 BANND/a17000-19000 BANND/a17000-19000 TOOOL/ho4D FFIST/a7000-9000/s200 NORCL/a7000/h237",
           "star": "OAKES3",
           "initial_controller": "C34",
           "initial_altitude": 27000,

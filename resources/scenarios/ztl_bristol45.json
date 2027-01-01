@@ -15,8 +15,7 @@
         "23": {
           "PUPDG": {
             "cleared_altitude": 10000,
-            "waypoints": "N036.18.00.564,W082.34.15.100/ho PUPDG",
-            "handoff_controller": "45"
+            "waypoints": "N036.18.00.564,W082.34.15.100/ho45 PUPDG"
           }
         }
       },

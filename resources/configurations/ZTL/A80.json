@@ -1226,43 +1226,37 @@
           {
             "fix_pair": ["GND", "ATL"],
             "tcp": {
-              "KA1,KA2": "1O",
-              "KAT": "1Y"
+              "*": "1Y"
             }
           },
           {
             "fix_pair": ["HOB", "ATL"],
             "tcp": {
-              "80X,A80,KA3": "1Y",
-              "KA4,KA5": "1O"
+              "*": "1Y"
             }
           },
           {
             "fix_pair": ["JJE", "ATL"],
             "tcp": {
-              "80X,A80,KA3": "1H",
-              "KA4,KA5": "1O"
+              "*": "1H"
             }
           },
           {
             "fix_pair": ["OND", "ATL"],
             "tcp": {
-              "80X,A80,KA3,KAT": "1L",
-              "KA4,KA5": "1O"
+              "*": "1L"
             }
           },
           {
             "fix_pair": ["OZZ", "ATL"],
             "tcp": {
-              "80X,A80,KA3,KAT": "1L",
-              "KA1,KA2,KA4,KA5": "1O"
+              "*": "1L"
             }
           },
           {
             "fix_pair": ["SIT", "ATL"],
             "tcp": {
-              "KA1,KA2": "1O",
-              "KAT": "1H"
+              "*": "1H"
             }
           },
           {
@@ -1328,8 +1322,7 @@
           {
             "fix_pair": ["*", "ATL"],
             "tcp": {
-              "80X,A80,KA3,KAT": "1D",
-              "KA1,KA2,KA4,KA5": "1O"
+              "*": "1D"
             }
           },
           {

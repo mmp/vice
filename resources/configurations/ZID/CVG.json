@@ -326,31 +326,27 @@
             "fix_pair": ["JAK", "CVG"],
             "tcp": {
               "CVG,CVS,SAR": "1S",
-              "NAR": "1N",
-              "NF,SF": "1F"
+              "NAR": "1N"
             }
           },
           {
             "fix_pair": ["OGI", "CVG"],
             "tcp": {
               "CVG,CVS,SAR": "1S",
-              "NAR": "1N",
-              "NF,SF": "1F"
+              "NAR": "1N"
             }
           },
           {
             "fix_pair": ["SAR", "CVG"],
             "tcp": {
               "CVG,CVS,SAR": "1S",
-              "NAR": "1N",
-              "NF,SF": "1F"
+              "NAR": "1N"
             }
           },
           {
             "fix_pair": ["*", "CVG"],
             "tcp": {
               "CVG,CVS,NAR": "1N",
-              "NF,SF": "1F",
               "SAR": "1S"
             }
           }

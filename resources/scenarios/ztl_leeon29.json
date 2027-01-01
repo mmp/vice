@@ -30,40 +30,34 @@
           "CARWN": {
             "cleared_altitude": 12000,
             "sid": "TRI9",
-            "waypoints": "GSO/ho BOLTT CARWN/c27000 LEAVI/delete",
-            "handoff_controller": "29"
+            "waypoints": "GSO/ho29 BOLTT CARWN/c27000 LEAVI/delete"
           },
           "BAWDS": {
             "cleared_altitude": 12000,
             "sid": "TRSHA1",
-            "waypoints": "GSO/ho WHAYN TRSHA BAWDS/c27000 VXV/delete",
-            "handoff_controller": "29"
+            "waypoints": "GSO/ho29 WHAYN TRSHA BAWDS/c27000 VXV/delete"
           },
           "SBV": {
             "cleared_altitude": 12000,
             "sid": "QUAK8",
-            "waypoints": "GSO/ho JEANY SBV/c27000/delete",
-            "handoff_controller": "29"
+            "waypoints": "GSO/ho29 JEANY SBV/c27000/delete"
           }
         },
         "5R": {
           "CARWN": {
             "cleared_altitude": 12000,
             "sid": "TRI9",
-            "waypoints": "GSO/ho BOLTT CARWN/c27000 LEAVI/delete",
-            "handoff_controller": "29"
+            "waypoints": "GSO/ho29 BOLTT CARWN/c27000 LEAVI/delete"
           },
           "BAWDS": {
             "cleared_altitude": 12000,
             "sid": "TRSHA1",
-            "waypoints": "GSO/ho WHAYN TRSHA BAWDS/c27000 VXV/delete",
-            "handoff_controller": "29"
+            "waypoints": "GSO/ho29 WHAYN TRSHA BAWDS/c27000 VXV/delete"
           },
           "SBV": {
             "cleared_altitude": 12000,
             "sid": "QUAK8",
-            "waypoints": "GSO/ho JEANY SBV/c27000/delete",
-            "handoff_controller": "29"
+            "waypoints": "GSO/ho29 JEANY SBV/c27000/delete"
           }
         }
       },

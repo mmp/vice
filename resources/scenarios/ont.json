@@ -1971,7 +1971,7 @@
       "arrivals": [
         {
           "spawn": "HITOP",
-          "waypoint_actions": { "GEBEE": "ho" },
+          "waypoint_actions": { "GEBEE": "ho3S" },
           "star": "SIZLR4",
           "is_rnav": true,
           "initial_controller": "3V",
@@ -2099,7 +2099,7 @@
     "KARLB3": {
       "arrivals": [
         {
-          "waypoints": "OLLLY/a9000+ KARLB/a8000- N033.41.27.648,W117.51.36.771/ho POXKU/a7000/s220 PDZ/a7000/h49",
+          "waypoints": "OLLLY/a9000+ KARLB/a8000- N033.41.27.648,W117.51.36.771/ho3I POXKU/a7000/s220 PDZ/a7000/h49",
           "star": "KARLB3",
           "is_rnav": true,
           "initial_controller": "4A",

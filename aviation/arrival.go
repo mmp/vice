@@ -1325,10 +1325,10 @@ func (ar *Arrival) Finalize(db Database, nmPerLongitude float32, magneticVariati
 		checkSpeedRange(e, ar.SpeedRestriction)
 	}
 
-	if ar.InitialController == "" {
-		e.ErrorString(`"initial_controller" missing`)
-	} else if _, ok := controlPositions[ar.InitialController]; !ok && ar.InitialController != NoInitialController {
-		e.ErrorString(`controller %q not found for "initial_controller"`, ar.InitialController)
+	if ar.InitialController != "" && ar.InitialController != NoInitialController {
+		if _, ok := controlPositions[ar.InitialController]; !ok {
+			e.ErrorString(`controller %q not found for "initial_controller"`, ar.InitialController)
+		}
 	}
 
 	if !checkScratchpad(ar.Scratchpad) {

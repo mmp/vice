@@ -161,152 +161,123 @@
           "BETTE,HAPIE,SHIPP,WAVEY": {
             "cleared_altitude": 8000,
             "sid": "NTHNS6",
-            "handoff_controller": "2J",
-            "waypoints": "KIWIE/s220/a2500+ NTHNS/s220/a3000+/ho CNRSE/s230/a5000+ ASALT/h224",
-            "departure_controller": "1L"
+            "waypoints": "KIWIE/s220/a2500+ NTHNS/s220/a3000+/ho2J CNRSE/s230/a5000+ ASALT/h224"
           },
           "DIXIE,WHITE.Props": {
             "cleared_altitude": 7000,
             "sid": "NTHNS6",
-            "waypoints": "KIWIE/s220/a2500+ NTHNS/s220/a3000+ CNRSE/s230/a5000+/ho5S ASALT",
-            "departure_controller": "1L"
+            "waypoints": "KIWIE/s220/a2500+ NTHNS/s220/a3000+ CNRSE/s230/a5000+/ho5S ASALT"
           },
           "WHITE.Jets": {
             "cleared_altitude": 17000,
             "sid": "NTHNS6",
-            "waypoints": "KIWIE/s220/a2500+ NTHNS/s220/a3000+ CNRSE/s230/a5000+/ho5S ASALT/a5000-10000",
-            "departure_controller": "1L"
+            "waypoints": "KIWIE/s220/a2500+ NTHNS/s220/a3000+ CNRSE/s230/a5000+/ho5S ASALT/a5000-10000"
           },
           "COATE,GAYEL": {
             "cleared_altitude": 17000,
             "sid": "GLDMN8",
-            "waypoints": "KIWIE/s220/a2500+ VOBOZ/s220/a4500+ GLDMN/ho5T N040.52.02.328,W074.08.45.833",
-            "departure_controller": "1L"
+            "waypoints": "KIWIE/s220/a2500+ VOBOZ/s220/a4500+ GLDMN/ho5T N040.52.02.328,W074.08.45.833"
           },
           "PARKE,BIGGY,NEWEL": {
             "cleared_altitude": 17000,
             "sid": "GLDMN8",
-            "waypoints": "KIWIE/s220/a2500+ VOBOZ/s220/a4500+ GLDMN/ho5W N040.52.02.328,W074.08.45.833",
-            "departure_controller": "1L"
+            "waypoints": "KIWIE/s220/a2500+ VOBOZ/s220/a4500+ GLDMN/ho5W N040.52.02.328,W074.08.45.833"
           },
           "MERIT,GREKI": {
             "cleared_altitude": 21000,
             "sid": "TNNIS6",
-            "waypoints": "JUTES/s220/a3000+/ho5E TNNIS/a5000+",
-            "departure_controller": "1L"
+            "waypoints": "JUTES/s220/a3000+/ho5E TNNIS/a5000+"
           }
         },
         "13.JFKConey": {
           "BETTE,HAPIE,SHIPP,WAVEY": {
             "cleared_altitude": 8000,
             "sid": "LGA7",
-            "handoff_controller": "2J",
-            "waypoints": "N040.45.12.043,W073.50.27.447 N040.51.57.274,W073.43.29.609 N040.53.08.287,W073.50.06.546 N040.50.18.136,W073.53.33.500/ho JFK",
-            "departure_controller": "1L"
+            "waypoints": "N040.45.12.043,W073.50.27.447 N040.51.57.274,W073.43.29.609 N040.53.08.287,W073.50.06.546 N040.50.18.136,W073.53.33.500/ho2J JFK"
           },
           "DIXIE,WHITE.Props": {
             "cleared_altitude": 6000,
             "sid": "LGA7",
-            "handoff_controller": "2J",
-            "waypoints": "N040.45.12.043,W073.50.27.447 N040.51.57.274,W073.43.29.609 N040.53.08.287,W073.50.06.546 N040.50.18.136,W073.53.33.500/ho JFK",
-            "departure_controller": "1L"
+            "waypoints": "N040.45.12.043,W073.50.27.447 N040.51.57.274,W073.43.29.609 N040.53.08.287,W073.50.06.546 N040.50.18.136,W073.53.33.500/ho2J JFK"
           },
           "WHITE.Jets": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "waypoints": "N040.45.02.362,W073.48.28.465 N040.50.13.961,W073.42.35.090 N040.56.18.968,W073.49.04.692 N040.55.57.572,W073.57.31.739/ho5S N040.41.35.819,W074.04.58.663",
-            "departure_controller": "1L"
+            "waypoints": "N040.45.02.362,W073.48.28.465 N040.50.13.961,W073.42.35.090 N040.56.18.968,W073.49.04.692 N040.55.57.572,W073.57.31.739/ho5S N040.41.35.819,W074.04.58.663"
           },
           "COATE,GAYEL": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.44.30.117,W073.47.11.533 N040.48.58.389,W073.42.47.147 N040.54.50.171,W073.55.40.475/ho5T/a15000-",
-            "departure_controller": "1L"
+            "waypoints": "N040.44.30.117,W073.47.11.533 N040.48.58.389,W073.42.47.147 N040.54.50.171,W073.55.40.475/ho5T/a15000-"
           },
           "PARKE,BIGGY,NEWEL": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.44.30.117,W073.47.11.533 N040.48.58.389,W073.42.47.147 N040.54.50.171,W073.55.40.475/ho5W/a15000-",
-            "departure_controller": "1L"
+            "waypoints": "N040.44.30.117,W073.47.11.533 N040.48.58.389,W073.42.47.147 N040.54.50.171,W073.55.40.475/ho5W/a15000-"
           },
           "MERIT,GREKI": {
             "cleared_altitude": 21000,
             "sid": "LGA7",
-            "waypoints": "N040.44.30.117,W073.47.11.533 N040.58.36.284,W073.34.44.298/ho5E/a10000-",
-            "departure_controller": "1L"
+            "waypoints": "N040.44.30.117,W073.47.11.533 N040.58.36.284,W073.34.44.298/ho5E/a10000-"
           }
         },
         "4.JFK": {
           "BETTE,HAPIE,SHIPP,WAVEY,DIXIE,WHITE.Props": {
             "cleared_altitude": 8000,
             "sid": "LGA7",
-            "handoff_controller": "2J",
-            "waypoints": "N040.51.10.513,W073.48.41.484 N040.54.23.090,W073.52.06.571 N040.49.33.655,W073.53.25.673/ho JFK",
-            "departure_controller": "1L"
+            "waypoints": "N040.51.10.513,W073.48.41.484 N040.54.23.090,W073.52.06.571 N040.49.33.655,W073.53.25.673/ho2J JFK"
           },
           "PARKE,BIGGY,NEWEL": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "waypoints": "N040.55.31.521,W073.55.18.750/a15000-/ho5W",
-            "departure_controller": "1L"
+            "waypoints": "N040.55.31.521,W073.55.18.750/a15000-/ho5W"
           },
           "WHITE.Jets": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "waypoints": "N040.55.31.521,W073.55.18.750/a15000-/ho5S",
-            "departure_controller": "1L"
+            "waypoints": "N040.55.31.521,W073.55.18.750/a15000-/ho5S"
           },
           "COATE,GAYEL": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "waypoints": "N040.52.02.506,W073.48.34.151 N040.56.29.035,W073.57.57.557/a15000-/ho5T",
-            "departure_controller": "1L"
+            "waypoints": "N040.52.02.506,W073.48.34.151 N040.56.29.035,W073.57.57.557/a15000-/ho5T"
           },
           "MERIT,GREKI": {
             "cleared_altitude": 10000,
             "sid": "LGA7",
-            "waypoints": "N040.51.34.944,W073.48.20.994 N040.56.35.695,W073.39.28.927/a10000-/ho5E",
-            "departure_controller": "1L"
+            "waypoints": "N040.51.34.944,W073.48.20.994 N040.56.35.695,W073.39.28.927/a10000-/ho5E"
           }
         },
         "31.JFK": {
           "BETTE,HAPIE,SHIPP,WAVEY": {
             "cleared_altitude": 8000,
             "sid": "LGA7",
-            "handoff_controller": "2J",
-            "waypoints": "N040.53.57.492,W073.52.46.973 N040.53.24.711,W073.48.34.947/ho JFK",
-            "departure_controller": "1L"
+            "waypoints": "N040.53.57.492,W073.52.46.973 N040.53.24.711,W073.48.34.947/ho2J JFK"
           },
           "DIXIE,WHITE.Props": {
             "cleared_altitude": 6000,
             "sid": "LGA7",
-            "handoff_controller": "2J",
-            "waypoints": "N040.53.57.492,W073.52.46.973 N040.53.24.711,W073.48.34.947/ho JFK",
-            "departure_controller": "1L"
+            "waypoints": "N040.53.57.492,W073.52.46.973 N040.53.24.711,W073.48.34.947/ho2J JFK"
           },
           "PARKE,BIGGY,NEWEL": {
             "sid": "LGA7",
             "cleared_altitude": 15000,
-            "waypoints": "N040.52.49.761,W073.59.43.355 N040.51.20.786,W074.07.48.704/ho5W",
-            "departure_controller": "1L"
+            "waypoints": "N040.52.49.761,W073.59.43.355 N040.51.20.786,W074.07.48.704/ho5W"
           },
           "WHITE.Jets": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "waypoints": "N040.52.49.761,W073.59.43.355 N040.51.42.854,W074.03.41.099/ho5S N040.42.16.990,W074.04.51.220/a12000-",
-            "departure_controller": "1L"
+            "waypoints": "N040.52.49.761,W073.59.43.355 N040.51.42.854,W074.03.41.099/ho5S N040.42.16.990,W074.04.51.220/a12000-"
           },
           "COATE,GAYEL": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "waypoints": "N040.50.39.422,W073.55.31.137 N040.55.21.290,W073.59.34.539/a15000-/ho5T",
-            "departure_controller": "1L"
+            "waypoints": "N040.50.39.422,W073.55.31.137 N040.55.21.290,W073.59.34.539/a15000-/ho5T"
           },
           "MERIT,GREKI": {
             "cleared_altitude": 10000,
             "sid": "LGA7",
-            "waypoints": "N040.50.39.422,W073.55.31.137 N040.56.00.910,W073.45.22.247/a10000-/ho5E",
-            "departure_controller": "1L"
+            "waypoints": "N040.50.39.422,W073.55.31.137 N040.56.00.910,W073.45.22.247/a10000-/ho5E"
           }
         },
         "13": {
@@ -319,376 +290,291 @@
           "WHITE": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5S N040.49.17.739,W073.46.46.759 N040.49.17.656,W073.56.20.108 N040.48.59.227,W073.56.35.681/hoC68 N040.50.45.259,W073.55.04.412 N040.39.54.580,W074.05.01.492/a12000-",
-            "departure_controller": "1L"
+            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5S N040.49.17.739,W073.46.46.759 N040.49.17.656,W073.56.20.108 N040.48.59.227,W073.56.35.681/hoC68 N040.50.45.259,W073.55.04.412 N040.39.54.580,W074.05.01.492/a12000-"
           },
           "NEWEL,ELIOT,ZIMMZ": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5W N040.48.25.403,W073.46.52.417 N040.51.26.196,W073.57.58.079/hoC55",
-            "departure_controller": "1L"
+            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5W N040.48.25.403,W073.46.52.417 N040.51.26.196,W073.57.58.079/hoC55"
           },
           "PARKE,LANNA,BIGGY": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5W N040.48.25.403,W073.46.52.417 N040.51.26.196,W073.57.58.079/hoC39",
-            "departure_controller": "1L"
+            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5W N040.48.25.403,W073.46.52.417 N040.51.26.196,W073.57.58.079/hoC39"
           },
           "COATE,HAAYS,NEION,GAYEL": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5T N040.48.25.403,W073.46.52.417 N040.51.26.196,W073.57.58.079/hoC56",
-            "departure_controller": "1L"
+            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5T N040.48.25.403,W073.46.52.417 N040.51.26.196,W073.57.58.079/hoC56"
           },
           "GREKI,MERIT": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5T N040.48.25.403,W073.46.52.417/hoB19",
-            "departure_controller": "1L"
+            "waypoints": "N040.44.04.395,W073.50.59.774/s210/ho5T N040.48.25.403,W073.46.52.417/hoB19"
           }
         },
         "31.EWR": {
           "NEWEL,ELIOT,ZIMMZ": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.48.40.880,W073.54.15.194/a5000/ho5W N040.54.53.756,W074.00.25.872/a9000+ N040.53.28.680,W074.16.01.083/a11000+/hoC55",
-            "departure_controller": "1L"
+            "waypoints": "N040.48.40.880,W073.54.15.194/a5000/ho5W N040.54.53.756,W074.00.25.872/a9000+ N040.53.28.680,W074.16.01.083/a11000+/hoC55"
           },
           "PARKE,LANNA,BIGGY,SBJ": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.48.40.880,W073.54.15.194/a5000/ho5W N040.54.53.756,W074.00.25.872/a9000+ N040.48.07.756,W074.14.50.167/a11000+/hoC39",
-            "departure_controller": "1L"
+            "waypoints": "N040.48.40.880,W073.54.15.194/a5000/ho5W N040.54.53.756,W074.00.25.872/a9000+ N040.48.07.756,W074.14.50.167/a11000+/hoC39"
           },
           "WHITE,DIXIE": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "N040.48.41.759,W073.54.10.057/a5000/ho5S N040.53.21.580,W073.58.02.144 N040.40.32.510,W074.07.44.337/a12000 N040.28.46.625,W074.10.12.625/hoC68/a12000",
-            "departure_controller": "1L"
+            "waypoints": "N040.48.41.759,W073.54.10.057/a5000/ho5S N040.53.21.580,W073.58.02.144 N040.40.32.510,W074.07.44.337/a12000 N040.28.46.625,W074.10.12.625/hoC68/a12000"
           },
           "COATE,NEION,HAAYS,GAYEL,SAX,NYACK,DPK,SHIPP,WAVEY": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "waypoints": "N040.48.58.348,W073.53.20.921/a5000/ho5T N040.56.32.578,W073.58.06.648/a9000+/hoC56 N041.01.29.401,W074.09.33.266/a11000+",
-            "departure_controller": "1L"
+            "waypoints": "N040.48.58.348,W073.53.20.921/a5000/ho5T N040.56.32.578,W073.58.06.648/a9000+/hoC56 N041.01.29.401,W074.09.33.266/a11000+"
           },
           "GREKI,MERIT,BAYYS,CMK,BDR": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "waypoints": "N040.48.58.348,W073.53.20.921/a4000+/ho5E N040.50.22.792,W073.53.51.546/a4000+/hoB19",
-            "departure_controller": "1L"
+            "waypoints": "N040.48.58.348,W073.53.20.921/a4000+/ho5E N040.50.22.792,W073.53.51.546/a4000+/hoB19"
           }
         },
         "4.EWR": {
           "NEWEL,ELIOT,ZIMMZ,PARKE,LANNA,BIGGY,SBJ,WHITE": {
             "cleared_altitude": 5000,
             "sid": "LGA7",
-            "waypoints": "KLGA-22/h360",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-22/h360"
           },
           "COATE,NEION,HAAYS,GAYEL,SAX,NYACK,GREKI,MERIT,BAYYS,CMK,BDR,DPK,SHIPP,WAVEY,DIXIE": {
             "cleared_altitude": 5000,
             "sid": "LGA7",
-            "waypoints": "KLGA-22/h40",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-22/h40"
           }
         },
         "4.LIB": {
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 10000,
             "sid": "LGA7",
-            "handoff_controller": "5E",
-            "waypoints": "KLGA-22/ho _LGA7_4a _LGA7_PLMa/radius1 N040.57.33.936,W073.35.22.146/radius3/tc/h060",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-22/ho5E _LGA7_4a _LGA7_PLMa/radius1 N040.57.33.936,W073.35.22.146/radius3/tc/h060"
           },
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "handoff_controller": "5W",
-            "waypoints": "KLGA-22/ho _LGA7_4a _LGA7_BRXa/radius1 _LGA7_BRXb/radius2/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-22/ho5W _LGA7_4a _LGA7_BRXa/radius1 _LGA7_BRXb/radius2/ph/tc"
           },
           "COATE,GAYEL,NEION,COATE.P,GAYEL.P": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-22/ho _LGA7_4a _LGA7_PLMa/radius1.5 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-22/ho5T _LGA7_4a _LGA7_PLMa/radius1.5 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc"
           },
           "HAAYS": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-22/ho _LGA7_4a _LGA7_PLMa/radius1.5 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-22/ho5T _LGA7_4a _LGA7_PLMa/radius1.5 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc"
           },
           "WHITE": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "handoff_controller": "5S",
-            "waypoints": "KLGA-22/ho _LGA7_4a _LGA7_BRXa N040.54.27.182,W074.00.55.947/radius1.5/h210/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-22/ho5S _LGA7_4a _LGA7_BRXa N040.54.27.182,W074.00.55.947/radius1.5/h210/tc"
           }
         },
         "31.LIB": {
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 10000,
             "sid": "LGA7",
-            "handoff_controller": "5E",
-            "waypoints": "KLGA-13/ho _LGA7_31c/radius1 N040.57.33.936,W073.35.22.146/radius3/tc/h060",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-13/ho5E _LGA7_31c/radius1 N040.57.33.936,W073.35.22.146/radius3/tc/h060"
           },
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "handoff_controller": "5W",
-            "waypoints": "KLGA-13/ho _LGA7_31a/radius1 N040.53.12.887,W074.06.18.259/radius2/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-13/ho5W _LGA7_31a/radius1 N040.53.12.887,W074.06.18.259/radius2/ph/tc"
           },
           "COATE,GAYEL,NEION,COATE.P,GAYEL.P": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "handoff_controller": "5E",
-            "waypoints": "KLGA-13/ho _LGA7_31b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-13/ho5E _LGA7_31b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc"
           },
           "HAAYS": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-13/ho _LGA7_31b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-13/ho5T _LGA7_31b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc"
           },
           "WHITE": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "handoff_controller": "5S",
-            "waypoints": "KLGA-13/ho _LGA7_31a/radius1.5/h210/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-13/ho5S _LGA7_31a/radius1.5/h210/tc"
           }
         },
         "13.Background.JFKConey.LGABelmont": {
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 10000,
             "sid": "LGA7",
-            "waypoints": "KLGA-31/ho5E _LGA7_WTSa _LGA7_WTSb/radius1 N040.56.34.912,W073.36.31.113/radius3/tc/ph",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5E _LGA7_WTSa _LGA7_WTSb/radius1 N040.56.34.912,W073.36.31.113/radius3/tc/ph"
           },
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "waypoints": "KLGA-31/ho5W _LGA7_WTSa _LGA7_WTSb/radius1 _LGA7_WTSc/radius1.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5W _LGA7_WTSa _LGA7_WTSb/radius1 _LGA7_WTSc/radius1.5/ph/tc"
           },
           "COATE,GAYEL,NEION": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc"
           },
           "COATE.P,GAYEL.P": {
             "cleared_altitude": 14000,
             "sid": "LGA7",
-            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc"
           },
           "HAAYS": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc"
           },
           "WHITE": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "waypoints": "KLGA-31/ho5S _LGA7_WTSa _LGA7_WTSb _LGA7_WTSc/h220/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5S _LGA7_WTSa _LGA7_WTSb _LGA7_WTSc/h220/tc"
           }
         },
         "13.Coney": {
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 10000,
             "sid": "LGA7",
-            "handoff_controller": "5E",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 N040.56.34.912,W073.36.31.113/radius3/tc/ph",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5E _LGA7_WTSa _LGA7_WTSb/radius1 N040.56.34.912,W073.36.31.113/radius3/tc/ph"
           },
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "handoff_controller": "5W",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 _LGA7_WTSc/radius1.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5W _LGA7_WTSa _LGA7_WTSb/radius1 _LGA7_WTSc/radius1.5/ph/tc"
           },
           "COATE,GAYEL,NEION": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc"
           },
           "COATE.P,GAYEL.P": {
             "cleared_altitude": 14000,
             "sid": "LGA7",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc"
           },
           "HAAYS": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc"
           },
           "WHITE": {
             "cleared_altitude": 10000,
             "sid": "NTHNS6",
-            "handoff_controller": "5S",
-            "waypoints": "KLGA-31/ho KIWIE NTHNS CNRSE ASALT/h224/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5S KIWIE NTHNS CNRSE ASALT/h224/tc"
           }
         },
         "13.No Coney": {
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 10000,
             "sid": "LGA7",
-            "handoff_controller": "5E",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 N040.56.34.912,W073.36.31.113/radius3/tc/ph",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5E _LGA7_WTSa _LGA7_WTSb/radius1 N040.56.34.912,W073.36.31.113/radius3/tc/ph"
           },
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "handoff_controller": "5W",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 _LGA7_WTSc/radius1.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5W _LGA7_WTSa _LGA7_WTSb/radius1 _LGA7_WTSc/radius1.5/ph/tc"
           },
           "COATE,GAYEL,NEION": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc"
           },
           "COATE.P,GAYEL.P": {
             "cleared_altitude": 14000,
             "sid": "LGA7",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc"
           },
           "HAAYS": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5T _LGA7_WTSa _LGA7_WTSb/radius1 N040.58.55.935,W074.00.00.329/radius3/ph/tc"
           },
           "WHITE": {
             "cleared_altitude": 12000,
             "sid": "LGA7",
-            "handoff_controller": "5S",
-            "waypoints": "KLGA-31/ho _LGA7_WTSa _LGA7_WTSb _LGA7_WTSc/h220/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-31/ho5S _LGA7_WTSa _LGA7_WTSb _LGA7_WTSc/h220/tc"
           }
         },
         "13.AutoWest": {
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "_LGA7_WTSa/ho5W _LGA7_WTSb _LGA7_WTSc N040.51.19.179,W074.09.33.294/radius3/a11000-15000",
-            "departure_controller": "1L"
+            "waypoints": "_LGA7_WTSa/ho5W _LGA7_WTSb _LGA7_WTSc N040.51.19.179,W074.09.33.294/radius3/a11000-15000"
           }
         },
         "22.Coney": {
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 10000,
             "sid": "JUTES4",
-            "handoff_controller": "5E",
-            "waypoints": "KLGA-4/ho _LGA_22a JUTES TNNIS/radius1 N040.57.33.936,W073.35.22.146/radius3/tc/h060",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5E _LGA_22a JUTES TNNIS/radius1 N040.57.33.936,W073.35.22.146/radius3/tc/h060"
           },
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 15000,
             "sid": "JUTES4",
-            "handoff_controller": "5W",
-            "waypoints": "KLGA-4/ho _LGA_22a JUTES _LGA7_22b/radius1 _LGA7_22c/radius1.5/h270/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5W _LGA_22a JUTES _LGA7_22b/radius1 _LGA7_22c/radius1.5/h270/tc"
           },
           "COATE,GAYEL,NEION,COATE.P,GAYEL.P": {
             "cleared_altitude": 15000,
             "sid": "JUTES4",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-4/ho _LGA_22a JUTES _LGA7_22b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5T _LGA_22a JUTES _LGA7_22b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc"
           },
           "HAAYS": {
             "cleared_altitude": 12000,
             "sid": "JUTES4",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-4/ho _LGA_22a JUTES _LGA7_22b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5T _LGA_22a JUTES _LGA7_22b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc"
           },
           "WHITE": {
             "cleared_altitude": 10000,
             "sid": "HOPEA3",
-            "handoff_controller": "5S",
-            "waypoints": "KLGA-4/ho _LGA_22a HOPEA CRI ASALT/h224/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5S _LGA_22a HOPEA CRI ASALT/h224/tc"
           }
         },
         "22.No Coney": {
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 10000,
             "sid": "JUTES4",
-            "handoff_controller": "5E",
-            "waypoints": "KLGA-4/ho _LGA_22a JUTES TNNIS/radius1 N040.57.33.936,W073.35.22.146/radius3/tc/h060",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5E _LGA_22a JUTES TNNIS/radius1 N040.57.33.936,W073.35.22.146/radius3/tc/h060"
           },
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 15000,
             "sid": "JUTES4",
-            "handoff_controller": "5W",
-            "waypoints": "KLGA-4/ho _LGA_22a JUTES _LGA7_22b/radius1 _LGA7_22c/radius1.5/h270/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5W _LGA_22a JUTES _LGA7_22b/radius1 _LGA7_22c/radius1.5/h270/tc"
           },
           "COATE,GAYEL,NEION,COATE.P,GAYEL.P": {
             "cleared_altitude": 15000,
             "sid": "JUTES4",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-4/ho _LGA_22a JUTES _LGA7_22b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5T _LGA_22a JUTES _LGA7_22b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc"
           },
           "HAAYS": {
             "cleared_altitude": 12000,
             "sid": "JUTES4",
-            "handoff_controller": "5T",
-            "waypoints": "KLGA-4/ho _LGA_22a JUTES _LGA7_22b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5T _LGA_22a JUTES _LGA7_22b/radius1 N040.58.55.935,W074.00.00.329/radius2.5/ph/tc"
           },
           "WHITE": {
             "cleared_altitude": 12000,
             "sid": "JUTES4",
-            "handoff_controller": "5S",
-            "waypoints": "KLGA-4/ho _LGA_22a JUTES _LGA7_22b _LGA7_22c _LGA7_22d/h220/tc",
-            "departure_controller": "1L"
+            "waypoints": "KLGA-4/ho5S _LGA_22a JUTES _LGA7_22b _LGA7_22c _LGA7_22d/h220/tc"
           }
         },
         "31.AutoWest": {
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 15000,
             "sid": "LGA7",
-            "waypoints": "_LGA7_31a/ho5W N040.51.19.179,W074.09.33.294/radius3/a11000-15000",
-            "departure_controller": "1L"
+            "waypoints": "_LGA7_31a/ho5W N040.51.19.179,W074.09.33.294/radius3/a11000-15000"
           }
         },
         "4.AutoWest": {
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
             "cleared_altitude": 17000,
             "sid": "LGA7",
-            "waypoints": "_LGA7_4a/ho5W _LGA7_BRXa/radius1 _LGA7_BRXb/radius2 N040.51.19.179,W074.09.33.294/radius3/a11000-15000",
-            "departure_controller": "1L"
+            "waypoints": "_LGA7_4a/ho5W _LGA7_BRXa/radius1 _LGA7_BRXb/radius2 N040.51.19.179,W074.09.33.294/radius3/a11000-15000"
           }
         }
       },
@@ -1256,49 +1142,41 @@
         },
         "22R.Background": {
           "ELIOT,NEWEL,ZIMMZ": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra N040.36.39.710,W074.10.37.124/a2500/ho5W N040.41.28.842,W074.26.01.734/a10000/hoC39"
           },
           "COATE,GAYEL,HAAYS,NEION": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra N040.36.39.710,W074.10.37.124/a2500/ho5T N040.51.50.929,W074.24.37.386/a10000/hoC35"
           },
           "BAYYS,BDR,GREKI,MERIT": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra N040.36.39.710,W074.10.37.124/a2500/ho1L N040.40.45.886,W074.13.17.882/a6000 N040.46.11.122,W074.09.33.513/a6000/ho5E LGA/a10000/hoB19"
           },
           "DIXIE,WHITE": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra/ho5S ELVAE/a6000 N040.23.14.741,W074.11.53.836/a6000-/hoC68"
           },
           "SBJ": {
-            "departure_controller": "4N",
             "cleared_altitude": 8000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra/ho4P N040.36.39.710,W074.10.37.124/a2500"
           },
           "BREZY": {
-            "departure_controller": "4N",
             "cleared_altitude": 6000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra N040.36.39.710,W074.10.37.124/a2500/ho1V N040.40.45.886,W074.13.17.882/a6000"
           },
           "BIGGY,LANNA": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra N040.36.39.710,W074.10.37.124/a2500/ho5W SBJ/a11000+/hoC55"
           },
           "PARKE": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra N040.36.39.710,W074.10.37.124/a2500/ho5W SBJ/a11000+/hoC39"
@@ -1318,43 +1196,36 @@
         },
         "4L.Background": {
           "SBJ,ARD": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho4P N040.44.12.772,W074.06.38.886/a3000+"
           },
           "COATE,GAYEL,HAAYS,NEION": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho5T N040.44.12.772,W074.06.38.886/a3000+ N040.46.40.744,W074.12.31.190/a8000-/hoC35"
           },
           "DIXIE,WHITE": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho5S N040.44.12.772,W074.06.38.886/a3000+ N040.44.41.900,W074.15.20.050/a8000-/hoC68"
           },
           "BAYYS,BDR,GREKI,MERIT,SHIPP,WAVEY": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho1L N040.44.12.772,W074.06.38.886/a3000+ N040.47.44.465,W074.03.17.204/a5000-/ho5E LGA/a10000/hoB19"
           },
           "BREZY": {
-            "departure_controller": "4N",
             "cleared_altitude": 6000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho1V N040.44.12.772,W074.06.38.886/a3000+"
           },
           "BIGGY,LANNA": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho5W N040.44.12.772,W074.06.38.886/a3000+/ho5W N040.44.41.900,W074.15.20.050/a8000-/hoC55"
           },
           "ELIOT,NEWEL,PARKE,SAX,ZIMMZ": {
-            "departure_controller": "4N",
             "cleared_altitude": 35000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho5W N040.44.12.772,W074.06.38.886/a3000+/ho5W N040.44.41.900,W074.15.20.050/a8000-/hoC39"
@@ -1363,31 +1234,25 @@
         "22R.LGA": {
           "SHIPP,WAVEY,MERIT,BAYYS,GREKI,BDR": {
             "cleared_altitude": 6000,
-            "handoff_controller": "1L",
             "sid": "EWR5",
-            "waypoints": "N040.37.34.200,W074.10.48.000 N040.39.29.400,W074.15.37.800/ho N040.50.39.600,W074.08.24.000/h040",
-            "departure_controller": "4N"
+            "waypoints": "N040.37.34.200,W074.10.48.000 N040.39.29.400,W074.15.37.800/ho1L N040.50.39.600,W074.08.24.000/h040"
           },
           "BIGGY,LANNA,PARKE": {
-            "departure_controller": "4N",
             "cleared_altitude": 17000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra N040.36.39.710,W074.10.37.124/a2500/ho5W SBJ/a11000+/hoC39"
           },
           "ELIOT,NEWEL,ZIMMZ": {
-            "departure_controller": "4N",
             "cleared_altitude": 17000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra N040.36.39.710,W074.10.37.124/a2500/ho5W N040.41.28.842,W074.26.01.734/a10000/hoC39"
           },
           "COATE,GAYEL,HAAYS,NEION": {
-            "departure_controller": "4N",
             "cleared_altitude": 17000,
             "sid": "EWR5",
             "waypoints": "_EWR4_22Ra N040.36.39.710,W074.10.37.124/a2500/ho5T N040.51.50.929,W074.24.37.386/a10000/hoC56"
           },
           "DIXIE,WHITE": {
-            "departure_controller": "4N",
             "sid": "EWR5",
             "cleared_altitude": 6000,
             "waypoints": "_EWR4_22Ra/ho5S ELVAE NECCK/c17000/hoC68"
@@ -1396,31 +1261,25 @@
         "4L.LGA": {
           "SHIPP,WAVEY,MERIT,BAYYS,GREKI,BDR": {
             "cleared_altitude": 5000,
-            "handoff_controller": "1L",
             "sid": "EWR5",
-            "waypoints": "N040.44.02.400,W074.06.25.800/ho N040.49.00.600,W074.03.19.200",
-            "departure_controller": "4N"
+            "waypoints": "N040.44.02.400,W074.06.25.800/ho1L N040.49.00.600,W074.03.19.200"
           },
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,SAX,ZIMMZ": {
-            "departure_controller": "4N",
             "cleared_altitude": 17000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho5W N040.44.12.772,W074.06.38.886/a3000+/ho5W N040.46.08.554,W074.15.42.874/a8000-"
           },
           "SBJ,ARD": {
-            "departure_controller": "4N",
             "cleared_altitude": 7000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho4P N040.44.12.772,W074.06.38.886/a3000+"
           },
           "COATE,GAYEL,HAAYS,NEION": {
-            "departure_controller": "4N",
             "cleared_altitude": 17000,
             "sid": "EWR5",
             "waypoints": "_EWR4_4La/ho5T N040.44.12.772,W074.06.38.886/a3000+ N040.46.40.744,W074.12.31.190/a8000-"
           },
           "DIXIE,WHITE": {
-            "departure_controller": "4N",
             "sid": "EWR5",
             "cleared_altitude": 6000,
             "waypoints": "KEWR-22R/ho5S N040.44.56.415,W074.05.59.472 N040.45.47.955,W074.18.50.383 ELVAE NECCK/c17000/hoC68"
@@ -1430,60 +1289,44 @@
           "BIGGY,LANNA,PARKE": {
             "cleared_altitude": 11000,
             "sid": "EWR5",
-            "handoff_controller": "5W",
-            "waypoints": "KEWR-4L/ho _EWR4_22Ra _EWR4_22Rb/radius1 N040.35.28.395,W074.19.33.806/radius1/tc/ph",
-            "departure_controller": "4N"
+            "waypoints": "KEWR-4L/ho5W _EWR4_22Ra _EWR4_22Rb/radius1 N040.35.28.395,W074.19.33.806/radius1/tc/ph"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 10000,
             "sid": "EWR5",
-            "handoff_controller": "5T",
-            "waypoints": "KEWR-4L/ho _EWR4_22Ra/flyover/radius0.5 N040.42.48.617,W074.17.05.518/radius1.25/tc/ph",
-            "departure_controller": "4N"
+            "waypoints": "KEWR-4L/ho5T _EWR4_22Ra/flyover/radius0.5 N040.42.48.617,W074.17.05.518/radius1.25/tc/ph"
           },
           "DIXIE,WHITE": {
             "cleared_altitude": 6000,
             "sid": "EWR5",
-            "handoff_controller": "5S",
-            "waypoints": "KEWR-4L/ho _EWR4_22Ra/radius1/tc ELVAE",
-            "departure_controller": "4N"
+            "waypoints": "KEWR-4L/ho5S _EWR4_22Ra/radius1/tc ELVAE"
           },
           "ELIOT,NEWEL,ZIMMZ": {
             "cleared_altitude": 10000,
             "sid": "EWR5",
-            "handoff_controller": "5W",
-            "waypoints": "KEWR-4L/ho _EWR4_22Ra/radius1 N040.40.45.858,W074.19.47.869/radius1/tc/ph",
-            "departure_controller": "4N"
+            "waypoints": "KEWR-4L/ho5W _EWR4_22Ra/radius1 N040.40.45.858,W074.19.47.869/radius1/tc/ph"
           }
         },
         "4L.LIB": {
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
-            "handoff_controller": "5W",
             "cleared_altitude": 10000,
             "sid": "EWR5",
-            "waypoints": "KEWR-22R/ho _EWR4_4La/radius2 _EWR4_4Lb/radius1.5 N040.46.13.045,W074.21.32.376/radius1.5/tc/ph",
-            "departure_controller": "4N"
+            "waypoints": "KEWR-22R/ho5W _EWR4_4La/radius2 _EWR4_4Lb/radius1.5 N040.46.13.045,W074.21.32.376/radius1.5/tc/ph"
           },
           "COATE,GAYEL,HAAYS,NEION": {
-            "handoff_controller": "5T",
             "cleared_altitude": 10000,
             "sid": "EWR5",
-            "waypoints": "KEWR-22R/ho _EWR4_4La/radius1 N040.46.51.607,W074.11.31.479/radius1.5 N040.47.28.411,W074.15.18.594/radius1.5 N040.50.10.528,W074.18.13.908/radius1/ph/tc",
-            "departure_controller": "4N"
+            "waypoints": "KEWR-22R/ho5T _EWR4_4La/radius1 N040.46.51.607,W074.11.31.479/radius1.5 N040.47.28.411,W074.15.18.594/radius1.5 N040.50.10.528,W074.18.13.908/radius1/ph/tc"
           },
           "COATE.P": {
-            "handoff_controller": "5T",
             "cleared_altitude": 9000,
             "sid": "EWR5",
-            "waypoints": "KEWR-22R/ho _EWR4_4La/radius1 N040.46.51.607,W074.11.31.479/radius1.5 N040.47.28.411,W074.15.18.594/radius1.5 N040.50.10.528,W074.18.13.908/radius1/ph/tc",
-            "departure_controller": "4N"
+            "waypoints": "KEWR-22R/ho5T _EWR4_4La/radius1 N040.46.51.607,W074.11.31.479/radius1.5 N040.47.28.411,W074.15.18.594/radius1.5 N040.50.10.528,W074.18.13.908/radius1/ph/tc"
           },
           "DIXIE,WHITE": {
-            "handoff_controller": "5S",
             "cleared_altitude": 6000,
             "sid": "EWR5",
-            "waypoints": "KEWR-22R/ho _EWR4_4La/radius0.5 _EWR4_4Lc/radius1/tc ELVAE",
-            "departure_controller": "4N"
+            "waypoints": "KEWR-22R/ho5S _EWR4_4La/radius0.5 _EWR4_4Lc/radius1/tc ELVAE"
           }
         }
       },
@@ -4374,109 +4217,83 @@
           "ARD": {
             "cleared_altitude": 11000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-31L/ho _JFK5_13Rc/shift2/h250/tc",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-31L/ho5S _JFK5_13Rc/shift2/h250/tc"
           },
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 11000,
             "sid": "JFK5",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-31L/ho _JFK5_13Ra/radius2 N040.46.14.707,W073.29.52.199/radius2/tc/ph",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-31L/ho5E _JFK5_13Ra/radius2 N040.46.14.707,W073.29.52.199/radius2/tc/ph"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 17000,
             "sid": "JFK5",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-31L/ho _JFK5_13Ra/radius1 N040.43.58.476,W073.28.56.032/radius1.5 N040.48.31.816,W073.29.25.283/radius1.5/ph/tc",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-31L/ho5E _JFK5_13Ra/radius1 N040.43.58.476,W073.28.56.032/radius1.5 N040.48.31.816,W073.29.25.283/radius1.5/ph/tc"
           },
           "DEEZZ": {
             "cleared_altitude": 17000,
             "sid": "DEEZZ6",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-31L/ho _JFK5_13Ra/radius1 N040.43.58.476,W073.28.56.032/radius1.5 N040.48.31.816,W073.29.25.283/radius1.5/ph/tc",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-31L/ho5E _JFK5_13Ra/radius1 N040.43.58.476,W073.28.56.032/radius1.5 N040.48.31.816,W073.29.25.283/radius1.5/ph/tc"
           },
           "DIXIE,WHITE": {
             "cleared_altitude": 7000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-31L/ho _JFK5_13Rc/radius1.5 _JFK5_13Rd/h222/radius1/tc",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-31L/ho5S _JFK5_13Rc/radius1.5 _JFK5_13Rd/h222/radius1/tc"
           },
           "RBV": {
             "cleared_altitude": 11000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-31L/ho _JFK5_13Rc/shift2 RBV/tc",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-31L/ho5S _JFK5_13Rc/shift2 RBV/tc"
           }
         },
         "22R.LIB": {
           "ARD,DIXIE,RBV,WHITE": {
             "cleared_altitude": 7000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-4L/ho/h222",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-4L/ho5S/h222"
           },
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 11000,
             "sid": "JFK5",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-4L/ho _JFK5_22Ra/radius1 N040.46.14.707,W073.29.52.199/radius2/tc/ph",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-4L/ho5E _JFK5_22Ra/radius1 N040.46.14.707,W073.29.52.199/radius2/tc/ph"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 17000,
             "sid": "JFK5",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-4L/ho _JFK5_22Ra/radius1 _JFK5_22Rb/radius1 _JFK5_22Rc/radius2/tc/h010",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-4L/ho5E _JFK5_22Ra/radius1 _JFK5_22Rb/radius1 _JFK5_22Rc/radius2/tc/h010"
           },
           "DEEZZ": {
             "cleared_altitude": 17000,
             "sid": "DEEZZ6",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-4L/ho _JFK5_22Ra/radius1 _JFK5_22Rb/radius1 _JFK5_22Rc/radius2/tc/h010",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-4L/ho5E _JFK5_22Ra/radius1 _JFK5_22Rb/radius1 _JFK5_22Rc/radius2/tc/h010"
           }
         },
         "22R.Background": {
           "ARD,DIXIE,RBV,WHITE": {
-            "departure_controller": "2J",
             "cleared_altitude": 11000,
             "sid": "JFK5",
             "waypoints": "KJFK-4L/ho5S/@a2500+"
           },
           "SHIPP,WAVEY": {
-            "departure_controller": "2J",
             "cleared_altitude": 12000,
             "sid": "JFK5",
             "waypoints": "KJFK-4L/hoC56/@a2000+/l110"
           },
           "BAYYS,GREKI,MERIT,BDR": {
-            "departure_controller": "2J",
             "cleared_altitude": 11000,
             "sid": "JFK5",
             "waypoints": "KJFK-4L/ho5E/@a2500+ N040.46.52.280,W073.26.51.199/radius2 N040.55.55.622,W073.23.42.949/radius2"
           },
           "COATE,GAYEL,HAAYS,NEION": {
-            "departure_controller": "2J",
             "cleared_altitude": 17000,
             "sid": "JFK5",
             "waypoints": "KJFK-4L/ho5E/@a2500+ N040.46.52.280,W073.26.51.199/radius2 N040.55.55.622,W073.23.42.949/radius2"
           },
           "BETTE,HAPIE": {
-            "departure_controller": "2J",
             "cleared_altitude": 11000,
             "sid": "JFK5",
             "waypoints": "KJFK-4L/hoB17/@a3000+/l110"
           },
           "DEEZZ": {
-            "departure_controller": "2J",
             "cleared_altitude": 17000,
             "sid": "DEEZZ6",
             "waypoints": "KJFK-4L/ho5E/@a2500+  N040.46.52.280,W073.26.51.199/radius2 N040.55.55.622,W073.23.42.949/radius2"
@@ -4486,57 +4303,43 @@
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 17000,
             "sid": "JFK5",
-            "handoff_controller": "5T",
-            "waypoints": "KJFK-4L/ho5E _JFK5_22Ra/radius1 _JFK5_22Rb/radius1/ho _JFK5_22Rc/radius2 N040.59.53.669,W073.32.56.879/radius2 N041.01.26.434,W073.40.26.000/radius2/tc/ph",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-4L/ho5E _JFK5_22Ra/radius1 _JFK5_22Rb/radius1/ho5T _JFK5_22Rc/radius2 N040.59.53.669,W073.32.56.879/radius2 N041.01.26.434,W073.40.26.000/radius2/tc/ph"
           },
           "DEEZZ": {
             "cleared_altitude": 17000,
             "sid": "DEEZZ6",
-            "handoff_controller": "5T",
-            "waypoints": "KJFK-4L/ho5E _JFK5_22Ra/radius1 _JFK5_22Rb/radius1/ho _JFK5_22Rc/radius2 N040.59.53.669,W073.32.56.879/radius2 N041.01.26.434,W073.40.26.000/radius2/tc/ph",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-4L/ho5E _JFK5_22Ra/radius1 _JFK5_22Rb/radius1/ho5T _JFK5_22Rc/radius2 N040.59.53.669,W073.32.56.879/radius2 N041.01.26.434,W073.40.26.000/radius2/tc/ph"
           }
         },
         "31L.LIB": {
           "ARD,RBV": {
             "cleared_altitude": 11000,
             "sid": "SKORR6.RNGRR",
-            "handoff_controller": "5S",
-            "departure_controller": "2J",
             "waypoint_actions": {
-              "KJFK-13R": "ho",
+              "KJFK-13R": "ho5S",
               "RNGRR": "h223/tc"
             }
           },
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 11000,
             "sid": "SKORR6.YNKEE",
-            "handoff_controller": "5E",
-            "waypoints": "_JFK_13R/ho SKORR CESID/radius1/a2500+ N040.39.02.230,W073.39.31.343/radius2 N040.44.47.571,W073.32.55.946/radius2/tc/ph",
-            "departure_controller": "2J"
+            "waypoints": "_JFK_13R/ho5E SKORR CESID/radius1/a2500+ N040.39.02.230,W073.39.31.343/radius2 N040.44.47.571,W073.32.55.946/radius2/tc/ph"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 17000,
             "sid": "SKORR6.YNKEE",
-            "handoff_controller": "5E",
-            "waypoints": "_JFK_13R/ho SKORR CESID/radius1/a2500+ N040.41.41.065,W073.32.39.631/radius2 N040.47.36.101,W073.33.12.837/radius2/tc/ph",
-            "departure_controller": "2J"
+            "waypoints": "_JFK_13R/ho5E SKORR CESID/radius1/a2500+ N040.41.41.065,W073.32.39.631/radius2 N040.47.36.101,W073.33.12.837/radius2/tc/ph"
           },
           "DEEZZ": {
             "cleared_altitude": 17000,
             "sid": "DEEZZ6",
-            "handoff_controller": "5E",
-            "waypoints": "_JFK_13R/ho SKORR CESID/radius1/a2500+ N040.41.41.065,W073.32.39.631/radius2 N040.47.36.101,W073.33.12.837/radius2/tc/ph",
-            "departure_controller": "2J"
+            "waypoints": "_JFK_13R/ho5E SKORR CESID/radius1/a2500+ N040.41.41.065,W073.32.39.631/radius2 N040.47.36.101,W073.33.12.837/radius2/tc/ph"
           },
           "DIXIE,WHITE": {
             "cleared_altitude": 7000,
             "sid": "SKORR6.RNGRR",
-            "handoff_controller": "5S",
-            "departure_controller": "2J",
             "waypoint_actions": {
-              "KJFK-13R": "ho",
+              "KJFK-13R": "ho5S",
               "RNGRR": "h223/tc"
             }
           }
@@ -4545,105 +4348,78 @@
           "ARD": {
             "cleared_altitude": 11000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-22R/ho _JFK5_4La/h250",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5S _JFK5_4La/h250"
           },
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 11000,
             "sid": "JFK5",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-22R/ho _JFK5_4La/h050",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5E _JFK5_4La/h050"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 17000,
             "sid": "JFK5",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-22R/ho _JFK5_4La _JFK5_4Lb/h010",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5E _JFK5_4La _JFK5_4Lb/h010"
           },
           "DEEZZ": {
             "cleared_altitude": 17000,
             "sid": "DEEZZ6",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-22R/ho _JFK5_4La _JFK5_4Lb/h010",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5E _JFK5_4La _JFK5_4Lb/h010"
           },
           "DIXIE,WHITE": {
             "cleared_altitude": 7000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-22R/ho _JFK5_4La _JFK5_4Lc/h222",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5S _JFK5_4La _JFK5_4Lc/h222"
           },
           "RBV": {
             "cleared_altitude": 11000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-22R/ho _JFK5_4La RBV",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5S _JFK5_4La RBV"
           }
         },
         "4L.No Coney": {
           "ARD": {
             "cleared_altitude": 9000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-22R/ho _JFK5_4La/h250",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5S _JFK5_4La/h250"
           },
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 11000,
             "sid": "JFK5",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-22R/ho _JFK5_4La/radius1 N040.44.28.867,W073.33.26.982/radius1.5/tc/ph",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5E _JFK5_4La/radius1 N040.44.28.867,W073.33.26.982/radius1.5/tc/ph"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 17000,
             "sid": "JFK5",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-22R/ho _JFK5_4La _JFK5_4Lb/h010",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5E _JFK5_4La _JFK5_4Lb/h010"
           },
           "DEEZZ": {
             "cleared_altitude": 17000,
             "sid": "DEEZZ6",
-            "handoff_controller": "5E",
-            "waypoints": "KJFK-22R/ho _JFK5_4La _JFK5_4Lb/h010",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5E _JFK5_4La _JFK5_4Lb/h010"
           },
           "DIXIE,WHITE": {
             "cleared_altitude": 7000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-22R/ho _JFK5_4La _JFK5_4Lc/h222",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5S _JFK5_4La _JFK5_4Lc/h222"
           },
           "RBV": {
             "cleared_altitude": 9000,
             "sid": "JFK5",
-            "handoff_controller": "5S",
-            "waypoints": "KJFK-22R/ho _JFK5_4La RBV",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5S _JFK5_4La RBV"
           }
         },
         "4L.Background": {
           "ARD,RBV": {
             "cleared_altitude": 9000,
             "sid": "JFK5",
-            "waypoints": "KJFK-22R/ho5S/h099/@a3000+",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5S/h099/@a3000+"
           },
           "SHIPP,WAVEY": {
-            "departure_controller": "2J",
             "cleared_altitude": 12000,
             "sid": "JFK5",
             "waypoints": "KJFK-22R/hoC56/h099/@a3000+"
           },
           "BETTE,HAPIE": {
-            "departure_controller": "2J",
             "cleared_altitude": 11000,
             "sid": "JFK5",
             "waypoints": "KJFK-22R/hoB17/h155/@a3000+"
@@ -4651,61 +4427,51 @@
           "BAYYS,GREKI,MERIT": {
             "cleared_altitude": 11000,
             "sid": "JFK5",
-            "waypoints": "KJFK-22R/ho5E/h099/@a3000+ N040.51.06.009,W073.21.43.088/tc/h040",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5E/h099/@a3000+ N040.51.06.009,W073.21.43.088/tc/h040"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 17000,
             "sid": "JFK5",
-            "waypoints": "KJFK-22R/ho5E/h099/@a3000+ N040.49.21.282,W073.27.56.486/tc/h360",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5E/h099/@a3000+ N040.49.21.282,W073.27.56.486/tc/h360"
           },
           "DEEZZ": {
             "cleared_altitude": 17000,
             "sid": "DEEZZ6",
-            "waypoints": "KJFK-22R/ho5E/h099/@a3000+ N040.49.21.282,W073.27.56.486/tc/h360",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5E/h099/@a3000+ N040.49.21.282,W073.27.56.486/tc/h360"
           },
           "DIXIE,WHITE": {
             "cleared_altitude": 7000,
             "sid": "JFK5",
-            "waypoints": "KJFK-22R/ho5S/h099/@a3000+",
-            "departure_controller": "2J"
+            "waypoints": "KJFK-22R/ho5S/h099/@a3000+"
           }
         },
         "13R.Background": {
           "ARD,DIXIE,RBV,WHITE": {
-            "departure_controller": "2J",
             "cleared_altitude": 9000,
             "sid": "JFK5",
             "waypoints": "KJFK-31L/ho5S/h185/@a3000+"
           },
           "SHIPP,WAVEY": {
-            "departure_controller": "2J",
             "cleared_altitude": 12000,
             "sid": "JFK5",
             "waypoints": "KJFK-31L/hoC56/h170/@a3000+"
           },
           "COATE,GAYEL,HAAYS,NEION": {
-            "departure_controller": "2J",
             "cleared_altitude": 17000,
             "sid": "JFK5",
             "waypoints": "KJFK-31L/ho5E/h110/@a3000+ N040.46.52.280,W073.26.51.199/radius2 N040.55.55.622,W073.23.42.949/radius2"
           },
           "BAYYS,BDR,GREKI,MERIT": {
-            "departure_controller": "2J",
             "cleared_altitude": 11000,
             "sid": "JFK5",
             "waypoints": "KJFK-31L/ho5E/h110/@a3000+ N040.46.52.280,W073.26.51.199/radius2 N040.55.55.622,W073.23.42.949/radius2"
           },
           "BETTE,HAPIE": {
-            "departure_controller": "2J",
             "cleared_altitude": 11000,
             "sid": "JFK5",
             "waypoints": "KJFK-31L/hoB17/h155/@a3000+"
           },
           "DEEZZ": {
-            "departure_controller": "2J",
             "cleared_altitude": 17000,
             "sid": "DEEZZ6",
             "waypoints": "KJFK-31L/ho5E/@a2000+ N040.46.52.280,W073.26.51.199/radius2 N040.55.55.622,W073.23.42.949/radius2"
@@ -4715,32 +4481,27 @@
           "BAYYS,GREKI,MERIT": {
             "waypoints": "KJFK-13R/h314/@a500+ SKORR/a2500+/s210- CESID/a2500+/s250- N040.31.39.934,W073.38.45.668/a11000/ho5E N040.53.02.958,W073.20.29.617/tc",
             "cleared_altitude": 11000,
-            "sid": "JFK5",
-            "departure_controller": "2J"
+            "sid": "JFK5"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "waypoints": "KJFK-13R/h314/@a500+ SKORR/a2500+/s210- CESID/a2500+/s250- N040.31.39.934,W073.38.45.668/a11000/ho5E N040.42.13.502,W073.29.27.288 N040.49.23.822,W073.28.30.049/h010/tc",
             "cleared_altitude": 17000,
-            "sid": "JFK5",
-            "departure_controller": "2J"
+            "sid": "JFK5"
           },
           "DEEZZ": {
             "waypoints": "KJFK-13R/h314/@a500+ SKORR/a2500+/s210- CESID/a2500+/s250- N040.31.39.934,W073.38.45.668/a11000/ho5E N040.42.13.502,W073.29.27.288 N040.49.23.822,W073.28.30.049/h010/tc",
             "cleared_altitude": 17000,
-            "sid": "DEEZZ6",
-            "departure_controller": "2J"
+            "sid": "DEEZZ6"
           },
           "DIXIE,WHITE": {
             "waypoints": "KJFK-13R/h314/@a500+ SKORR/ho5S/a2500+/s210- METSS/a2500+/s250-/tc RNGRR",
             "cleared_altitude": 7000,
-            "sid": "JFK5",
-            "departure_controller": "2J"
+            "sid": "JFK5"
           },
           "RBV": {
             "waypoints": "KJFK-13R/h314/@a500+ SKORR/ho5S/a2500+/s210- METSS/a2500+/s250-/tc RNGRR",
             "cleared_altitude": 11000,
-            "sid": "JFK5",
-            "departure_controller": "2J"
+            "sid": "JFK5"
           }
         }
       },
@@ -5045,45 +4806,37 @@
         "16.LIB": {
           "GREKI,MERIT,BAYYS": {
             "cleared_altitude": 10000,
-            "handoff_controller": "5E",
-            "waypoints": "KHPN-34/ho N041.01.11.974,W073.40.46.792/radius1 N041.02.31.268,W073.47.46.964/radius2 N041.12.31.931,W073.55.33.251/radius2 N041.16.19.417,W073.40.36.465/radius2.5/tc/ph"
+            "waypoints": "KHPN-34/ho5E N041.01.11.974,W073.40.46.792/radius1 N041.02.31.268,W073.47.46.964/radius2 N041.12.31.931,W073.55.33.251/radius2 N041.16.19.417,W073.40.36.465/radius2.5/tc/ph"
           },
           "SAX": {
             "cleared_altitude": 8000,
-            "handoff_controller": "5T",
-            "waypoints": "KHPN-34/ho N041.01.11.974,W073.40.46.792/radius1 N041.02.31.268,W073.47.46.964/radius2 N041.12.31.931,W073.55.33.251/radius2/tc"
+            "waypoints": "KHPN-34/ho5T N041.01.11.974,W073.40.46.792/radius1 N041.02.31.268,W073.47.46.964/radius2 N041.12.31.931,W073.55.33.251/radius2/tc"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 10000,
-            "handoff_controller": "5T",
-            "waypoints": "KHPN-34/ho N041.01.11.974,W073.40.46.792/radius1 N041.02.31.268,W073.47.46.964/radius2 N041.12.50.787,W074.01.48.050/ph/tc"
+            "waypoints": "KHPN-34/ho5T N041.01.11.974,W073.40.46.792/radius1 N041.02.31.268,W073.47.46.964/radius2 N041.12.50.787,W074.01.48.050/ph/tc"
           },
           "COATE.P,GAYEL.P,HAAYS.P,NEION.P": {
             "cleared_altitude": 9000,
-            "handoff_controller": "5T",
-            "waypoints": "KHPN-34/ho N041.01.11.974,W073.40.46.792/radius1 N041.02.31.268,W073.47.46.964/radius2 N041.12.50.787,W074.01.48.050/ph/tc"
+            "waypoints": "KHPN-34/ho5T N041.01.11.974,W073.40.46.792/radius1 N041.02.31.268,W073.47.46.964/radius2 N041.12.50.787,W074.01.48.050/ph/tc"
           }
         },
         "34.LIB": {
           "GREKI,MERIT,BAYYS": {
             "cleared_altitude": 10000,
-            "handoff_controller": "5E",
-            "waypoints": "KHPN-16/ho N041.06.42.374,W073.44.15.944 N041.11.10.989,W073.53.47.563/radius2 N041.16.19.417,W073.40.36.465/radius2.5/ph/tc"
+            "waypoints": "KHPN-16/ho5E N041.06.42.374,W073.44.15.944 N041.11.10.989,W073.53.47.563/radius2 N041.16.19.417,W073.40.36.465/radius2.5/ph/tc"
           },
           "SAX": {
             "cleared_altitude": 8000,
-            "handoff_controller": "5T",
-            "waypoints": "KHPN-16/ho N041.06.42.374,W073.44.15.944 N041.11.10.989,W073.53.47.563/radius2 N041.16.19.417,W073.40.36.465/radius2/tc"
+            "waypoints": "KHPN-16/ho5T N041.06.42.374,W073.44.15.944 N041.11.10.989,W073.53.47.563/radius2 N041.16.19.417,W073.40.36.465/radius2/tc"
           },
           "COATE,GAYEL,HAAYS,NEION": {
             "cleared_altitude": 10000,
-            "handoff_controller": "5T",
-            "waypoints": "KHPN-16/ho N041.06.42.374,W073.44.15.944 N041.10.46.572,W073.56.05.332/radius2/ph/tc"
+            "waypoints": "KHPN-16/ho5T N041.06.42.374,W073.44.15.944 N041.10.46.572,W073.56.05.332/radius2/ph/tc"
           },
           "COATE.P,GAYEL.P,HAAYS.P,NEION.P": {
             "cleared_altitude": 9000,
-            "handoff_controller": "5T",
-            "waypoints": "KHPN-16/ho N041.06.42.374,W073.44.15.944 N041.10.46.572,W073.56.05.332/radius2/ph/tc"
+            "waypoints": "KHPN-16/ho5T N041.06.42.374,W073.44.15.944 N041.10.46.572,W073.56.05.332/radius2/ph/tc"
           }
         }
       },
@@ -5093,7 +4846,6 @@
           "rate": 3
         }
       },
-      "departure_controller": "1Y",
       "exit_categories": {
         "BAYYS": "East",
         "BDR": "East",
@@ -5202,43 +4954,36 @@
         },
         "1.Background": {
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,SAX,ZIMMZ": {
-            "departure_controller": "4N",
             "cleared_altitude": 17000,
             "sid": "TEB4",
             "waypoints": "_TEB4_1a N040.52.48.511,W074.02.30.073/a2000/ho5W N040.51.27.034,W074.15.53.503/a8000-/hoC55"
           },
           "DIXIE,WHITE": {
-            "departure_controller": "4N",
             "cleared_altitude": 17000,
             "sid": "TEB4",
             "waypoints": "_TEB4_1a N040.52.48.511,W074.02.30.073/a2000/ho5S N040.46.09.351,W074.13.11.317/a8000-/hoC68"
           },
           "BAYYS,BDR,GREKI,MERIT,SHIPP,WAVEY,CMK,FRG,HPN": {
-            "departure_controller": "4N",
             "cleared_altitude": 12000,
             "sid": "TEB4",
             "waypoints": "_TEB4_1a N040.52.48.511,W074.02.30.073/a2000/ho1V BREZY"
           },
           "BREZY": {
-            "departure_controller": "4N",
             "cleared_altitude": 6000,
             "sid": "TEB4",
             "waypoints": "_TEB4_1a N040.52.48.511,W074.02.30.073/a2000/ho1V BREZY"
           },
           "SBJ,BOPLY": {
-            "departure_controller": "4N",
             "cleared_altitude": 7000,
             "sid": "TEB4",
             "waypoints": "_TEB4_1a N040.52.48.511,W074.02.30.073/a2000/ho4P"
           },
           "ARD": {
-            "departure_controller": "4N",
             "cleared_altitude": 4000,
             "sid": "TEB4",
             "waypoints": "_TEB4_1a N040.52.48.511,W074.02.30.073/a2000/ho4P"
           },
           "COATE,GAYEL,HAAYS,NEION": {
-            "departure_controller": "4N",
             "cleared_altitude": 17000,
             "sid": "TEB4",
             "waypoints": "_TEB4_1a N040.52.48.511,W074.02.30.073/a2000/ho5T N040.54.38.169,W074.15.37.985/a8000-/hoC56"
@@ -5246,37 +4991,31 @@
         },
         "24.Background": {
           "BIGGY,ELIOT,LANNA,NEWEL,PARKE,ZIMMZ": {
-            "departure_controller": "4N",
             "cleared_altitude": 34000,
             "sid": "WENTZ1",
             "waypoints": "DAVIM WENTZ/a1500 N040.48.49.421,W074.11.52.573/a2000/ho5W RUUDY/a8000+ N040.49.15.322,W074.22.47.358/a10000/hoC55"
           },
           "COATE,GAYEL,HAAYS,NEION": {
-            "departure_controller": "4N",
             "cleared_altitude": 34000,
             "sid": "WENTZ1",
             "waypoints": "DAVIM WENTZ/a1500 N040.48.49.421,W074.11.52.573/a2000/ho5T RUUDY/a8000- N040.49.08.455,W074.22.48.869/a10000/hoC56"
           },
           "DIXIE,WHITE": {
-            "departure_controller": "4N",
             "cleared_altitude": 34000,
             "sid": "WENTZ1",
             "waypoints": "DAVIM WENTZ/a1500 N040.48.49.421,W074.11.52.573/a2000/ho5S N040.41.54.921,W074.16.00.507/a6000/hoC68"
           },
           "BREZY,CMK,FRG,HPN": {
-            "departure_controller": "4N",
             "cleared_altitude": 6000,
             "sid": "WENTZ1",
             "waypoints": "DAVIM WENTZ/a1500 N040.48.49.421,W074.11.52.573/a2000/ho1V N040.50.03.936,W074.17.53.638/a6000"
           },
           "SBJ,BOPLY": {
-            "departure_controller": "4N",
             "cleared_altitude": 8000,
             "sid": "WENTZ1",
             "waypoints": "DAVIM WENTZ/a1500/ho4P N040.48.49.421,W074.11.52.573/a2000 N040.41.06.513,W074.23.03.343/a7000 SBJ N040.33.48.584,W075.15.14.035/delete"
           },
           "ARD": {
-            "departure_controller": "4N",
             "cleared_altitude": 4000,
             "sid": "WENTZ1",
             "waypoints": "DAVIM WENTZ/a1500/ho4P N040.48.49.421,W074.11.52.573/a2000 N040.41.06.513,W074.23.03.343/a4000 SBJ ARD/delete"
@@ -6082,9 +5821,7 @@
           "COATE,HAAYS": {
             "cleared_altitude": 9000,
             "sid": "MMU7",
-            "handoff_controller": "5T",
-            "waypoints": "N040.46.02.718,W074.26.13.736/ho N040.43.16.000,W074.22.54.664/radius0.5 N040.47.07.015,W074.22.09.400/radius0.5 N040.50.18.603,W074.24.41.726/radius1/tc/ph",
-            "departure_controller": "4N"
+            "waypoints": "N040.46.02.718,W074.26.13.736/ho5T N040.43.16.000,W074.22.54.664/radius0.5 N040.47.07.015,W074.22.09.400/radius0.5 N040.50.18.603,W074.24.41.726/radius1/tc/ph"
           }
         }
       },
@@ -7345,16 +7082,14 @@
         "6.LIB": {
           "MERIT,BDR,GREKI,SOARS": {
             "cleared_altitude": 10000,
-            "handoff_controller": "5E",
-            "waypoints": "N040.52.40.258,W072.34.40.645/radius1/ho N040.59.24.006,W072.38.32.649/radius1 N041.04.03.319,W072.47.23.536/radius2.5/ph/tc",
+            "waypoints": "N040.52.40.258,W072.34.40.645/radius1/ho5E N040.59.24.006,W072.38.32.649/radius1 N041.04.03.319,W072.47.23.536/radius2.5/ph/tc",
             "departure_controller": "3N"
           }
         },
         "24.LIB": {
           "MERIT,BDR,GREKI,SOARS": {
             "cleared_altitude": 10000,
-            "handoff_controller": "5E",
-            "waypoints": "N040.48.31.473,W072.40.53.164/radius1/ho N040.54.48.290,W072.49.14.251/radius2 N041.01.03.610,W072.54.47.329/radius3/ph/tc",
+            "waypoints": "N040.48.31.473,W072.40.53.164/radius1/ho5E N040.54.48.290,W072.49.14.251/radius2 N041.01.03.610,W072.54.47.329/radius3/ph/tc",
             "departure_controller": "3N"
           }
         }
@@ -11231,11 +10966,10 @@
     "CAMRN/PUCKY1.Finals22": {
       "arrivals": [
         {
-          "waypoints": "N040.12.34.307,W073.43.07.417 N040.16.13.896,W073.40.17.843/ho/h40",
+          "waypoints": "N040.12.34.307,W073.43.07.417 N040.16.13.896,W073.40.17.843/ho2A/h40",
           "cruise_altitude": 39000,
           "star": "CAMRN5",
           "star_feeds": ["CAMRN5", "PUCKY1"],
-          "initial_controller": "2G",
           "initial_altitude": 8000,
           "assigned_altitude": 4000,
           "initial_speed": 250,
@@ -11249,7 +10983,7 @@
     "CAMRN/PUCKY1.Finals31": {
       "arrivals": [
         {
-          "waypoints": "KARRS/ho2K CAMRN/a12000/s250/ho N040.15.12.510,W073.41.24.640/tc/h040",
+          "waypoints": "KARRS/ho2K CAMRN/a12000/s250/ho2A N040.15.12.510,W073.41.24.640/tc/h040",
           "cruise_altitude": 39000,
           "star": "CAMRN5",
           "star_feeds": ["CAMRN5", "PUCKY1"],
@@ -11267,9 +11001,9 @@
       "arrivals": [
         {
           "spawn": "PANZE@0.5",
+          "waypoint_actions": { "PANZE@0.75": "ho2A" },
           "cruise_altitude": 39000,
           "star": "CAMRN5",
-          "initial_controller": "2G",
           "initial_altitude": 12000,
           "assigned_altitude": 3000,
           "initial_speed": 300,
@@ -11326,7 +11060,7 @@
     "PUCKY1.Finals13": {
       "arrivals": [
         {
-          "waypoints": "VADDR N040.42.02.048,W073.41.55.759/ho N040.30.44.604,W073.38.21.855/a8000/h180/tc",
+          "waypoints": "VADDR N040.42.02.048,W073.41.55.759/ho2A N040.30.44.604,W073.38.21.855/a8000/h180/tc",
           "cruise_altitude": 37000,
           "star_feeds": ["PUCKY1"],
           "initial_controller": "2J",
@@ -11355,7 +11089,7 @@
     "PARCH4.Finals22": {
       "arrivals": [
         {
-          "waypoints": "PARCH/ho2K CCC/a12000/s250 ROBER/a5000/ho N040.41.02.942,W073.13.49.495/radius1/tc/r010",
+          "waypoints": "PARCH/ho2K CCC/a12000/s250 ROBER/a5000/ho2A N040.41.02.942,W073.13.49.495/radius1/tc/r010",
           "star_feeds": ["PARCH4", "PAWLN1"],
           "flight_strip_route": "/. PARCH4",
           "initial_controller": "B46",
@@ -11372,7 +11106,7 @@
     "PARCH4.Finals31": {
       "arrivals": [
         {
-          "waypoints": "PARCH/ho2K CCC/s250/ho ROBER/h250/a5000/tc",
+          "waypoints": "PARCH/ho2K CCC/s250/ho2A ROBER/h250/a5000/tc",
           "star_feeds": ["PARCH4", "PAWLN1"],
           "flight_strip_route": "/. PARCH4",
           "initial_controller": "B46",
@@ -11389,9 +11123,8 @@
     "PARCH4.Finals13": {
       "arrivals": [
         {
-          "waypoints": "CCC/s250 ROBER/a5000/ho N040.35.19.235,W073.09.06.789/a3000/tc/ph",
+          "waypoints": "CCC/s250 ROBER/a5000/ho2A N040.35.19.235,W073.09.06.789/a3000/tc/ph",
           "flight_strip_route": "/. PARCH4",
-          "initial_controller": "2K",
           "initial_altitude": 12000,
           "assigned_altitude": 5000,
           "initial_speed": 250,
@@ -11405,9 +11138,8 @@
     "PARCH4.Finals4": {
       "arrivals": [
         {
-          "waypoints": "CCC/a12000/s250 N040.44.28.702,W072.58.44.606/a5000+ ROBER N040.36.11.118,W073.07.18.656/a4000/ho/ph",
+          "waypoints": "CCC/a12000/s250 N040.44.28.702,W072.58.44.606/a5000+ ROBER N040.36.11.118,W073.07.18.656/a4000/ho2A/ph",
           "flight_strip_route": "/. PARCH4",
-          "initial_controller": "2K",
           "initial_altitude": 12000,
           "assigned_altitude": 3000,
           "initial_speed": 250,
@@ -11422,9 +11154,9 @@
       "arrivals": [
         {
           "spawn": "PANZE@0.5",
+          "waypoint_actions": { "PANZE@0.75": "ho2A" },
           "cruise_altitude": 39000,
           "star": "CAMRN5",
-          "initial_controller": "2G",
           "initial_altitude": 12000,
           "assigned_altitude": 3000,
           "initial_speed": 300,
@@ -11438,7 +11170,7 @@
     "PUCKY1.Finals4": {
       "arrivals": [
         {
-          "waypoints": "VADDR N040.42.02.048,W073.41.55.759/ho N040.30.44.604,W073.38.21.855/a8000/h180/tc",
+          "waypoints": "VADDR N040.42.02.048,W073.41.55.759/ho2A N040.30.44.604,W073.38.21.855/a8000/h180/tc",
           "cruise_altitude": 37000,
           "star": "PUCKY1",
           "initial_controller": "2J",
@@ -11586,11 +11318,10 @@
     "Finals-EMPYR-ILS13": {
       "arrivals": [
         {
-          "waypoints": "N040.36.10.568,W074.06.33.502/a7000 N040.38.38.870,W074.04.39.052/ho N040.43.11.194,W074.01.06.714/a4000/h45",
+          "waypoints": "N040.36.10.568,W074.06.33.502/a7000 N040.38.38.870,W074.04.39.052/ho1F N040.43.11.194,W074.01.06.714/a4000/h45",
           "star_feeds": ["APPLE3", "MIP4", "PROUD2"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. PROUD2",
-          "initial_controller": "1D",
           "initial_altitude": 7000,
           "initial_speed": 250,
           "scratchpad": "I13",
@@ -11618,11 +11349,10 @@
     "Finals-EMPYR-ILS22/D13-R": {
       "arrivals": [
         {
-          "waypoints": "N040.38.38.705,W074.02.39.521/ho N040.44.57.994,W074.00.39.138/h040/tc",
+          "waypoints": "N040.38.38.705,W074.02.39.521/ho1F N040.44.57.994,W074.00.39.138/h040/tc",
           "star_feeds": ["APPLE3", "MIP4", "PROUD2"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. PROUD2",
-          "initial_controller": "1D",
           "initial_altitude": 4000,
           "initial_speed": 250,
           "scratchpad": "I22",
@@ -11634,11 +11364,10 @@
     "Finals-EMPYR-ILS22/D31-L": {
       "arrivals": [
         {
-          "waypoints": "PROUD/a7000 N040.43.49.975,W073.54.57.052/a4000/ho/h70",
+          "waypoints": "PROUD/a7000 N040.43.49.975,W073.54.57.052/a4000/ho1F/h70",
           "star_feeds": ["APPLE3", "MIP4", "PROUD2"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. PROUD2",
-          "initial_controller": "1D",
           "initial_altitude": 7000,
           "initial_speed": 250,
           "scratchpad": "I22",
@@ -11650,11 +11379,10 @@
     "Finals-EMPYR-ILS4": {
       "arrivals": [
         {
-          "waypoints": "TYKES MINKS/a7000/ho APPLE PROUD",
+          "waypoints": "TYKES MINKS/a7000/ho1F APPLE PROUD",
           "star_feeds": ["APPLE3", "MIP4", "PROUD2"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. PROUD2",
-          "initial_controller": "1D",
           "initial_altitude": 7000,
           "initial_speed": 250,
           "scratchpad": "I4",
@@ -11666,11 +11394,10 @@
     "Finals-EMPYR-LOC31": {
       "arrivals": [
         {
-          "waypoints": "PROUD/a7000 N040.43.49.975,W073.54.57.052/a4000/ho/h70",
+          "waypoints": "PROUD/a7000 N040.43.49.975,W073.54.57.052/a4000/ho1F/h70",
           "star_feeds": ["APPLE3", "MIP4", "PROUD2"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. PROUD2",
-          "initial_controller": "1D",
           "initial_altitude": 7000,
           "initial_speed": 250,
           "scratchpad": "L31",
@@ -11682,11 +11409,10 @@
     "Finals-EMPYR-RX31": {
       "arrivals": [
         {
-          "waypoints": "MINKS JERZY/a7000/ho RENUE PACHU",
+          "waypoints": "MINKS JERZY/a7000/ho1F RENUE PACHU",
           "star_feeds": ["APPLE3", "MIP4", "PROUD2"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. PROUD2",
-          "initial_controller": "1D",
           "initial_altitude": 7000,
           "initial_speed": 250,
           "scratchpad": "R31",
@@ -11698,11 +11424,10 @@
     "Finals-HAARP-ILS13": {
       "arrivals": [
         {
-          "waypoints": "HAARP CRALY N040.58.01.059,W073.43.42.436/ho/h270",
+          "waypoints": "HAARP CRALY N040.58.01.059,W073.43.42.436/ho1F/h270",
           "star_feeds": ["NOBBI1", "VADDR1"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. VADDR1",
-          "initial_controller": "1V",
           "initial_altitude": 6000,
           "assigned_altitude": 4000,
           "initial_speed": 250,
@@ -11715,11 +11440,10 @@
     "Finals-HAARP-ILS22": {
       "arrivals": [
         {
-          "waypoints": "HAARP CRALY/ho YOMAN",
+          "waypoints": "HAARP CRALY/ho1F YOMAN",
           "star_feeds": ["NOBBI1", "VADDR1"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. VADDR1",
-          "initial_controller": "1V",
           "initial_altitude": 6000,
           "assigned_altitude": 4000,
           "initial_speed": 250,
@@ -11732,11 +11456,10 @@
     "Finals-HAARP-L4/D13": {
       "arrivals": [
         {
-          "waypoints": "HAARP CRALY N040.53.40.243,W073.47.00.684 N040.52.51.807,W073.51.05.652/ho/h260",
+          "waypoints": "HAARP CRALY N040.53.40.243,W073.47.00.684 N040.52.51.807,W073.51.05.652/ho1F/h260",
           "star_feeds": ["NOBBI1", "VADDR1"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. VADDR1",
-          "initial_controller": "1V",
           "initial_altitude": 6000,
           "assigned_altitude": 4000,
           "initial_speed": 250,
@@ -11749,11 +11472,10 @@
     "Finals-HAARP-L4/D31": {
       "arrivals": [
         {
-          "waypoints": "HAARP CRALY N040.54.29.187,W073.46.15.668/ho LGA",
+          "waypoints": "HAARP CRALY N040.54.29.187,W073.46.15.668/ho1F LGA",
           "star_feeds": ["NOBBI1", "VADDR1"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. VADDR1",
-          "initial_controller": "1V",
           "initial_altitude": 6000,
           "assigned_altitude": 4000,
           "initial_speed": 250,
@@ -11766,11 +11488,10 @@
     "Finals-HAARP-LOC31": {
       "arrivals": [
         {
-          "waypoints": "HAARP N041.00.54.643,W073.33.29.509/ho/h180",
+          "waypoints": "HAARP N041.00.54.643,W073.33.29.509/ho1F/h180",
           "star_feeds": ["NOBBI1", "VADDR1"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. VADDR1",
-          "initial_controller": "1V",
           "initial_altitude": 6000,
           "assigned_altitude": 4000,
           "initial_speed": 250,
@@ -11783,11 +11504,10 @@
     "Finals-HAARP-RX31": {
       "arrivals": [
         {
-          "waypoints": "GGREG N040.45.26.106,W073.45.50.454/ho/h270",
+          "waypoints": "GGREG N040.45.26.106,W073.45.50.454/ho1F/h270",
           "star_feeds": ["NOBBI1", "VADDR1"],
           "cruise_altitude": 34000,
           "flight_strip_route": "/. VADDR1",
-          "initial_controller": "1V",
           "initial_altitude": 6000,
           "assigned_altitude": 4000,
           "initial_speed": 250,
@@ -12142,9 +11862,8 @@
     "JAIKE4 MUGZY SW": {
       "arrivals": [
         {
-          "waypoints": "JAIKE ILENE/a13000 WACKI/a11000/s250 MAZIE REGLE/a7000/ho GNNZO/a4000 SBJ/h040",
+          "waypoints": "JAIKE ILENE/a13000 WACKI/a11000/s250 MAZIE REGLE/a7000/ho4U GNNZO/a4000 SBJ/h040",
           "star": "JAIKE4",
-          "initial_controller": "4H",
           "initial_altitude": 13000,
           "initial_speed": 300,
           "expect_approach": {
@@ -12301,9 +12020,8 @@
     "JAIKE4 MUGZY SW R24": {
       "arrivals": [
         {
-          "waypoints": "JAIKE ILENE/a13000 WACKI/a11000/s250 MAZIE REGLE/a7000/ho GNNZO/a4000 SBJ/h040",
+          "waypoints": "JAIKE ILENE/a13000 WACKI/a11000/s250 MAZIE REGLE/a7000/ho4U GNNZO/a4000 SBJ/h040",
           "star": "JAIKE4",
-          "initial_controller": "4H",
           "initial_altitude": 13000,
           "initial_speed": 300,
           "expect_approach": {
@@ -12460,9 +12178,8 @@
     "JAIKE4 MUGZY NE": {
       "arrivals": [
         {
-          "waypoints": "JAIKE ILENE/a13000 WACKI/a11000/s250 MAZIE REGLE/a7000/ho GNNZO/a3000 SBJ/h040",
+          "waypoints": "JAIKE ILENE/a13000 WACKI/a11000/s250 MAZIE REGLE/a7000/ho4U GNNZO/a3000 SBJ/h040",
           "star": "JAIKE4",
-          "initial_controller": "4H",
           "initial_altitude": 13000,
           "initial_speed": 300,
           "expect_approach": {
@@ -12619,9 +12336,8 @@
     "JAIKE4 MUGZY NE R1": {
       "arrivals": [
         {
-          "waypoints": "JAIKE ILENE/a13000 WACKI/a11000/s250 MAZIE REGLE/a7000/ho GNNZO/a3000 SBJ/h040",
+          "waypoints": "JAIKE ILENE/a13000 WACKI/a11000/s250 MAZIE REGLE/a7000/ho4U GNNZO/a3000 SBJ/h040",
           "star": "JAIKE4",
-          "initial_controller": "4H",
           "initial_altitude": 13000,
           "initial_speed": 300,
           "expect_approach": {
@@ -13760,7 +13476,7 @@
     "MAZIE MUGZY SW": {
       "arrivals": [
         {
-          "waypoints": "MAZIE/a4000/ho N040.28.19.324,W074.53.52.727/a4000 N040.30.37.257,W074.50.37.747/a3000 SBJ/h040",
+          "waypoints": "MAZIE/a4000/ho4U N040.28.19.324,W074.53.52.727/a4000 N040.30.37.257,W074.50.37.747/a3000 SBJ/h040",
           "star": "MAZIE3",
           "initial_controller": "4P",
           "initial_altitude": 4000,
@@ -13832,7 +13548,7 @@
     "MAZIE MUGZY SW R24": {
       "arrivals": [
         {
-          "waypoints": "MAZIE/a4000/ho N040.28.19.324,W074.53.52.727/a4000 N040.30.37.257,W074.50.37.747/a3000 SBJ/h040",
+          "waypoints": "MAZIE/a4000/ho4U N040.28.19.324,W074.53.52.727/a4000 N040.30.37.257,W074.50.37.747/a3000 SBJ/h040",
           "star": "MAZIE3",
           "initial_controller": "4P",
           "initial_altitude": 4000,
@@ -13904,7 +13620,7 @@
     "MAZIE MUGZY NE": {
       "arrivals": [
         {
-          "waypoints": "MAZIE/a4000/ho N040.28.19.324,W074.53.52.727/a4000 N040.30.37.257,W074.50.37.747/a3000 SBJ/h040",
+          "waypoints": "MAZIE/a4000/ho4U N040.28.19.324,W074.53.52.727/a4000 N040.30.37.257,W074.50.37.747/a3000 SBJ/h040",
           "star": "MAZIE3",
           "initial_controller": "4P",
           "initial_altitude": 4000,
@@ -13976,7 +13692,7 @@
     "MAZIE MUGZY NE R1": {
       "arrivals": [
         {
-          "waypoints": "MAZIE/a4000/ho N040.28.19.324,W074.53.52.727/a4000 N040.30.37.257,W074.50.37.747/a3000 SBJ/h040",
+          "waypoints": "MAZIE/a4000/ho4U N040.28.19.324,W074.53.52.727/a4000 N040.30.37.257,W074.50.37.747/a3000 SBJ/h040",
           "star": "MAZIE3",
           "initial_controller": "4P",
           "initial_altitude": 4000,
@@ -14048,9 +13764,8 @@
     "North": {
       "arrivals": [
         {
-          "waypoints": "SHAFF/ho SAX PHLBO/h190/tc",
+          "waypoints": "SHAFF/ho4P SAX PHLBO/h190/tc",
           "star": "FLOSI4",
-          "initial_controller": "4A",
           "initial_altitude": 6000,
           "assigned_altitude": 6000,
           "initial_speed": 250,
@@ -14764,9 +14479,8 @@
     "South": {
       "arrivals": [
         {
-          "waypoints": "DYLIN/ho MERSR METRO MARRT N040.42.18.322,W074.36.01.697/h040/tc",
+          "waypoints": "DYLIN/ho4A MERSR METRO MARRT N040.42.18.322,W074.36.01.697/h040/tc",
           "star_feeds": ["PHLBO4", "FQM3"],
-          "initial_controller": "4P",
           "initial_altitude": 6000,
           "initial_speed": 250,
           "expect_approach": "I2L",
@@ -16711,9 +16425,8 @@
     "South29": {
       "arrivals": [
         {
-          "waypoints": "DYLIN/ho MERSR METRO MARRT N040.42.18.322,W074.36.01.697/h040/tc",
+          "waypoints": "DYLIN/ho4A MERSR METRO MARRT N040.42.18.322,W074.36.01.697/h040/tc",
           "star": "PHLBO4",
-          "initial_controller": "4P",
           "initial_altitude": 6000,
           "assigned_altitude": 6000,
           "initial_speed": 250,
@@ -18886,9 +18599,8 @@
     "South.prop": {
       "arrivals": [
         {
-          "waypoints": "DYLIN/ho MERSR METRO MARRT N040.42.18.322,W074.36.01.697/h040/tc",
+          "waypoints": "DYLIN/ho4A MERSR METRO MARRT N040.42.18.322,W074.36.01.697/h040/tc",
           "star": "PHLBO4",
-          "initial_controller": "4P",
           "initial_altitude": 5000,
           "initial_speed": 250,
           "expect_approach": "I2L",
@@ -21651,7 +21363,7 @@
           "KLGA": 22
         }
       },
-      "configuration": "LGF",
+      "configuration": "1VF",
       "default_maps": ["LGA-HPN ARR/DEP"],
       "range": 23,
       "wind": {

@@ -21,112 +21,94 @@
           "FORCK": {
             "cleared_altitude": 17000,
             "sid": "FORCK3",
-            "handoff_controller": "83",
-            "waypoint_actions": { "PAXTN@.5": "ho" }
+            "waypoint_actions": { "PAXTN@.5": "ho83" }
           },
           "ZALEA": {
             "cleared_altitude": 17000,
             "sid": "MRSSH3",
-            "handoff_controller": "83",
-            "waypoint_actions": { "JOLEN@.7": "ho" }
+            "waypoint_actions": { "JOLEN@.7": "ho83" }
           },
           "MRSSH": {
             "cleared_altitude": 17000,
             "sid": "MRSSH3",
-            "handoff_controller": "83",
-            "waypoint_actions": { "JOLEN@.7": "ho" }
+            "waypoint_actions": { "JOLEN@.7": "ho83" }
           },
           "BSKAT": {
             "cleared_altitude": 17000,
             "sid": "ZACHH4",
-            "handoff_controller": "83",
-            "waypoint_actions": { "CORTS@.5": "ho" }
+            "waypoint_actions": { "CORTS@.5": "ho83" }
           },
           "TRYTN": {
             "cleared_altitude": 17000,
             "sid": "TRYTN4",
-            "handoff_controller": "83",
-            "waypoint_actions": { "CORTS@.5": "ho" }
+            "waypoint_actions": { "CORTS@.5": "ho83" }
           },
           "LOOSE": {
             "cleared_altitude": 17000,
             "sid": "TRYTN4",
-            "handoff_controller": "83",
-            "waypoint_actions": { "CORTS@.5": "ho" }
+            "waypoint_actions": { "CORTS@.5": "ho83" }
           },
           "ARDIA": {
             "cleared_altitude": 17000,
             "sid": "ARDIA7",
-            "handoff_controller": "96",
-            "waypoint_actions": { "NEAPS@.5": "ho" }
+            "waypoint_actions": { "NEAPS@.5": "ho96" }
           },
           "ELLVR": {
             "cleared_altitude": 17000,
             "sid": "ARDIA7",
-            "handoff_controller": "96",
-            "waypoint_actions": { "NEAPS@.5": "ho" }
+            "waypoint_actions": { "NEAPS@.5": "ho96" }
           },
           "TORNN": {
             "cleared_altitude": 17000,
             "sid": "DARTZ9",
-            "handoff_controller": "96",
-            "waypoint_actions": { "OUTTR@.5": "ho" }
+            "waypoint_actions": { "OUTTR@.5": "ho96" }
           },
           "MLC": {
             "cleared_altitude": 17000,
             "sid": "AKUNA9",
-            "handoff_controller": "53",
-            "waypoint_actions": { "CMORE@.5": "ho" }
+            "waypoint_actions": { "CMORE@.5": "ho53" }
           },
           "EAKER": {
             "cleared_altitude": 17000,
             "sid": "GRABE8",
-            "handoff_controller": "53",
-            "waypoint_actions": { "CMORE@.5": "ho" }
+            "waypoint_actions": { "CMORE@.5": "ho53" }
           },
           "TUL": {
             "cleared_altitude": 17000,
             "sid": "BLECO8",
-            "handoff_controller": "53",
-            "waypoint_actions": { "CMORE@.5": "ho" }
+            "waypoint_actions": { "CMORE@.5": "ho53" }
           }
         },
         "18L": {
           "NELYN": {
             "cleared_altitude": 17000,
             "sid": "NELYN6",
-            "handoff_controller": "96",
-            "waypoint_actions": { "NELYN": "ho" }
+            "waypoint_actions": { "NELYN": "ho96" }
           },
           "JASPA": {
             "cleared_altitude": 17000,
             "sid": "JASPA7",
-            "handoff_controller": "96",
-            "waypoint_actions": { "JASPA": "ho" }
+            "waypoint_actions": { "JASPA": "ho96" }
           },
           "CIKAN": {
             "cleared_altitude": 17000,
             "sid": "WSTEX2",
-            "handoff_controller": "32",
-            "waypoint_actions": { "GIGEM@.5": "ho" }
+            "waypoint_actions": { "GIGEM@.5": "ho32" }
           },
           "HULZE": {
             "cleared_altitude": 17000,
             "sid": "HRPER4",
-            "handoff_controller": "32",
-            "waypoint_actions": { "FIRMN@.5": "ho" }
+            "waypoint_actions": { "FIRMN@.5": "ho32" }
           },
           "HUDAD": {
             "cleared_altitude": 17000,
             "sid": "HUDAD3",
-            "handoff_controller": "32",
-            "waypoint_actions": { "FIRMN@.5": "ho" }
+            "waypoint_actions": { "FIRMN@.5": "ho32" }
           },
           "ADM": {
             "cleared_altitude": 17000,
             "sid": "LOWGN8",
-            "handoff_controller": "53",
-            "waypoint_actions": { "BEMMR@.5": "ho" }
+            "waypoint_actions": { "BEMMR@.5": "ho53" }
           }
         }
       },
@@ -438,28 +420,24 @@
           "WINDU": {
             "cleared_altitude": 17000,
             "sid": "CURLO6",
-            "handoff_controller": "96",
-            "waypoint_actions": { "CURLO@.75": "ho" }
+            "waypoint_actions": { "CURLO@.75": "ho96" }
           },
           "LOOSE": {
             "cleared_altitude": 17000,
             "sid": "LNDRE5",
-            "handoff_controller": "83",
-            "waypoint_actions": { "LNDRE@.5": "ho" }
+            "waypoint_actions": { "LNDRE@.5": "ho83" }
           },
           "MLC": {
             "cleared_altitude": 17000,
             "sid": "SWTSR7",
-            "handoff_controller": "53",
-            "waypoint_actions": { "SWTSR@.75": "ho" }
+            "waypoint_actions": { "SWTSR@.75": "ho53" }
           }
         },
         "13R": {
           "CIKAN": {
             "cleared_altitude": 17000,
             "sid": "KKITY5",
-            "handoff_controller": "32",
-            "waypoint_actions": { "CURLO@.75": "ho" }
+            "waypoint_actions": { "CURLO@.75": "ho32" }
           }
         }
       },
@@ -552,29 +530,25 @@
           "HOLLE": {
             "cleared_altitude": 15000,
             "sid": "RDHWK3",
-            "handoff_controller": "38",
-            "waypoint_actions": { "OHYOU": "ho" },
+            "waypoint_actions": { "OHYOU": "ho38" },
             "climbout_actions": "h176/@d3.0"
           },
           "GTYER": {
             "cleared_altitude": 15000,
             "sid": "TRUPR3",
-            "handoff_controller": "38",
-            "waypoint_actions": { "MOOON": "ho" },
+            "waypoint_actions": { "MOOON": "ho38" },
             "climbout_actions": "h176/@d3.0"
           },
           "PHARA": {
             "cleared_altitude": 15000,
             "sid": "FUNNL3",
-            "handoff_controller": "38",
-            "waypoint_actions": { "VOWED": "ho" },
+            "waypoint_actions": { "VOWED": "ho38" },
             "climbout_actions": "h176/@d3.0"
           },
           "WICKS": {
             "cleared_altitude": 15000,
             "sid": "KRMSN4",
-            "handoff_controller": "38",
-            "waypoint_actions": { "SWTZR": "ho" },
+            "waypoint_actions": { "SWTZR": "ho38" },
             "climbout_actions": "h176/@d3.0"
           }
         },
@@ -582,22 +556,19 @@
           "YOUSE": {
             "cleared_altitude": 15000,
             "sid": "OLGUY3",
-            "handoff_controller": "35",
-            "waypoint_actions": { "BEEDI": "ho" },
+            "waypoint_actions": { "BEEDI": "ho35" },
             "climbout_actions": "h201/@d5.0"
           },
           "ZEEWE": {
             "cleared_altitude": 15000,
             "sid": "STPHN3",
-            "handoff_controller": "35",
-            "waypoint_actions": { "SQRRL": "ho" },
+            "waypoint_actions": { "SQRRL": "ho35" },
             "climbout_actions": "h201/@d5.0"
           },
           "OLFRD": {
             "cleared_altitude": 15000,
             "sid": "MUDDE3",
-            "handoff_controller": "53",
-            "waypoint_actions": { "GLOPS": "ho" },
+            "waypoint_actions": { "GLOPS": "ho53" },
             "climbout_actions": "h176/@d5.0"
           }
         }
@@ -705,8 +676,7 @@
         "16R": {
           "ARGET": {
             "cleared_altitude": 13000,
-            "handoff_controller": "40",
-            "waypoints": "ARGET/ho"
+            "waypoints": "ARGET/ho40"
           }
         }
       },
@@ -742,13 +712,11 @@
         "17L": {
           "WSTEX": {
             "cleared_altitude": 12000,
-            "handoff_controller": "63",
-            "waypoints": "WSTEX/ho"
+            "waypoints": "WSTEX/ho63"
           },
           "SHEPP": {
             "cleared_altitude": 12000,
-            "handoff_controller": "63",
-            "waypoints": "SHEPP/ho"
+            "waypoints": "SHEPP/ho63"
           }
         }
       },
@@ -777,8 +745,7 @@
         "17R": {
           "CIRKI": {
             "cleared_altitude": 17000,
-            "handoff_controller": "64",
-            "waypoints": "CIRKI/ho"
+            "waypoints": "CIRKI/ho64"
           }
         }
       },
@@ -810,8 +777,7 @@
         "22": {
           "ZUDPA": {
             "cleared_altitude": 12000,
-            "handoff_controller": "30",
-            "waypoints": "ZUDPA/ho"
+            "waypoints": "ZUDPA/ho30"
           }
         }
       },

@@ -606,7 +606,8 @@ func holdTestSim(t *testing.T, route string, initial ControlPosition) *Sim {
 		Airports:          []av.ICAOAirportCode{"KEWR"},
 		HoldingFix:        wps[1].Fix,
 	}}}}
-	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions, s.ScenarioDefaultConsolidation)
+	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions,
+		s.ScenarioDefaultConsolidation, nil, nil, "", nil)
 	return s
 }
 
@@ -649,6 +650,49 @@ func TestArrivalHoldFix(t *testing.T) {
 		if fix := s.State.ArrivalHoldFixes["TEST"][0]; fix != want {
 			t.Errorf("starting with %q: held at %q, expected %q", initial, fix, want)
 		}
+	}
+
+	// Omitted initial_controller resolved via fix pairs preserves holding when
+	// the fix pair assigns to a virtual controller and skips it when human.
+	for _, tc := range []struct {
+		name  string
+		tcp   TCP
+		want  string
+		holds bool
+	}{
+		{name: "virtual fix-pair controller", tcp: "ZNY", want: "RACKI", holds: true},
+		{name: "human fix-pair controller", tcp: "N90", want: "", holds: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			s := holdTestSim(t, "HAYED RACKI PENNS", "")
+			s.State.InboundFlows["TEST"].Arrivals[0].InitialController = ""
+			s.State.ConfigurationId = "PLN"
+			s.State.FacilityAdaptation.FixPairConfiguration = &FixPairConfiguration{
+				Plans: map[string]string{"PLN": "Plan"},
+				Assignments: FixPairAssignments{
+					Arrival: []FixPairAssignmentRow{
+						{FixPair: [2]string{"*", "EWR"}, TCP: map[string]TCP{"*": tc.tcp}},
+					},
+				},
+			}
+			s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions,
+				s.ScenarioDefaultConsolidation, &s.State.FacilityAdaptation, nil, "PLN", nil)
+			if fix := s.State.ArrivalHoldFixes["TEST"][0]; fix != tc.want {
+				t.Errorf("ArrivalHoldFixes = %q, want %q", fix, tc.want)
+			}
+
+			s.State.LaunchConfig.ArrivalHolds = map[string]bool{"RACKI": true}
+			arr := s.State.InboundFlows["TEST"].Arrivals[0]
+			arr.InitialAltitudes = []int{12000}
+			n := nav.MakeArrivalNav("DAL1", &arr, "KATL", "KEWR", 35000, db.DB.AircraftPerformance["B738"],
+				nav.BriefPilotDelays, false, s.State.NmPerLongitude, s.State.MagneticVariation, s.wxModel,
+				s.State.SimTime.NavTime(), s.Rand, s.lg)
+			ac := &Aircraft{ADSBCallsign: "DAL1", ControllerFrequency: ControlPosition(tc.tcp),
+				ArrivalAirport: "KEWR", ArrivalFlow: "TEST", Nav: *n}
+			if got := s.joinHoldingStack(ac); got != tc.holds {
+				t.Errorf("joinHoldingStack = %v, want %v", got, tc.holds)
+			}
+		})
 	}
 }
 
@@ -832,7 +876,8 @@ func stepHoldTestSimUntil(t *testing.T, s *Sim, what string, done func() bool) {
 func TestHoldDefersEarlierHandoff(t *testing.T) {
 	s := holdTestSim(t, "HAYED RACKI/ho PENNS SWEET", "")
 	s.State.InboundFlows["TEST"].Arrivals[0].HoldingFix = "PENNS"
-	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions, s.ScenarioDefaultConsolidation)
+	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions,
+		s.ScenarioDefaultConsolidation, nil, nil, "", nil)
 	s.State.LaunchConfig.ArrivalHolds = map[string]bool{"PENNS": true}
 	dal1 := spawnHoldTestArrival(t, s, "DAL1", 12000)
 	fp := trackHoldTestArrival(dal1)
@@ -866,7 +911,8 @@ func TestHoldDefersEarlierHandoff(t *testing.T) {
 func TestHoldArrivalsInFlight(t *testing.T) {
 	s := holdTestSim(t, "HAYED RACKI PENNS SWEET", "")
 	s.State.InboundFlows["TEST"].Arrivals[0].HoldingFix = "PENNS"
-	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions, s.ScenarioDefaultConsolidation)
+	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions,
+		s.ScenarioDefaultConsolidation, nil, nil, "", nil)
 	pPENNS, _ := db.DB.LookupWaypoint("PENNS")
 
 	place := func(callsign av.ADSBCallsign, nm float32) *Aircraft {
@@ -915,7 +961,8 @@ func TestHoldArrivalsInFlight(t *testing.T) {
 func TestHoldingCancelledBeforeHoldingFix(t *testing.T) {
 	s := holdTestSim(t, "HAYED RACKI/ho PENNS SWEET", "")
 	s.State.InboundFlows["TEST"].Arrivals[0].HoldingFix = "PENNS"
-	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions, s.ScenarioDefaultConsolidation)
+	s.State.ArrivalHoldFixes = findArrivalHoldFixes(s.State.InboundFlows, s.ControlPositions,
+		s.ScenarioDefaultConsolidation, nil, nil, "", nil)
 	pPENNS, _ := db.DB.LookupWaypoint("PENNS")
 
 	dal1 := spawnHoldTestArrival(t, s, "DAL1", 12000)

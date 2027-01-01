@@ -2105,15 +2105,12 @@
           {
             "fix_pair": ["CAP", "DCA"],
             "tcp": {
-              "DCA": "1V",
-              "MVN,MVS,PCT": "1J"
+              "*": "1J"
             }
           },
           {
             "fix_pair": ["CFB", "IAD"],
             "tcp": {
-              "13X,SHD": "3X",
-              "SH2,SH3": "3S",
               "*": "3B"
             }
           },
@@ -2138,22 +2135,18 @@
           {
             "fix_pair": ["DLE", "DCA"],
             "tcp": {
-              "CHP,PCT": "1P",
-              "DCA": "1V",
-              "MVN,MVS": "1E"
+              "*": "1P"
             }
           },
           {
             "fix_pair": ["FRD", "DCA"],
             "tcp": {
-              "DCA": "1V",
-              "LRY,MVN,MVS,PCT": "1L"
+              "*": "1L"
             }
           },
           {
             "fix_pair": ["GBZ", "IAD"],
             "tcp": {
-              "13X,SH2,SH3,SHD": "3U",
               "*": "3N"
             }
           },
@@ -2190,8 +2183,7 @@
           {
             "fix_pair": ["TRP", "DCA"],
             "tcp": {
-              "DCA": "1V",
-              "LRY,MVN,MVS,PCT": "1L"
+              "*": "1L"
             }
           },
           {
@@ -2215,23 +2207,18 @@
           {
             "fix_pair": ["*", "DCA"],
             "tcp": {
-              "CHP,PCT": "1B",
-              "DCA": "1V",
-              "MVN,MVS": "1E"
+              "*": "1B"
             }
           },
           {
             "fix_pair": ["RVN", "*"],
             "tcp": {
-              "CHP": "1S",
-              "MVN,MVS,PCT": "1D"
+              "*": "1D"
             }
           },
           {
             "fix_pair": ["*", "IAD"],
             "tcp": {
-              "13X,SHD": "3S",
-              "SH2,SH3": "3X",
               "*": "3V"
             }
           },

@@ -1064,19 +1064,16 @@
             "cleared_altitude": 3000,
             "sid": "TOPMM5",
             "is_rnav": true,
-            "departure_controller": "4B",
             "aircraft": ["jet"],
             "waypoint_actions": { "KLGB-30": "h121/ho4R/@a560+", "PLTAA": "ho6L/c6000" }
           },
           "VTU": {
             "assigned_altitude": 3000,
-            "departure_controller": "4B",
             "aircraft": ["turboprop", "jet"],
             "waypoints": "KLGB-30/h301 VTU"
           },
           "SXC": {
             "assigned_altitude": 3000,
-            "departure_controller": "4B",
             "aircraft": ["turboprop", "jet"],
             "waypoints": "KLGB-30/h301 SXC GOATZ MALIT ROSIN FICKY"
           },
@@ -1375,7 +1372,7 @@
     "DSNEE6": {
       "arrivals": [
         {
-          "waypoints": "LUQAS/a11000- N033.52.18.354,W117.22.14.893/ho DSNEE/a8000/s220 JWARD/a8000/s190/h270",
+          "waypoints": "LUQAS/a11000- N033.52.18.354,W117.22.14.893/ho4A DSNEE/a8000/s220 JWARD/a8000/s190/h270",
           "cruise_altitude": 36000,
           "star": "DSNEE6",
           "is_rnav": true,
@@ -1452,7 +1449,7 @@
           }
         },
         {
-          "waypoints": "TOETO/a10000- N033.49.48.967,W117.20.17.175/ho DSNEE/a8000/s220 JWARD/a8000/s190/h270",
+          "waypoints": "TOETO/a10000- N033.49.48.967,W117.20.17.175/ho4A DSNEE/a8000/s220 JWARD/a8000/s190/h270",
           "cruise_altitude": 36000,
           "star": "DSNEE6",
           "is_rnav": true,
@@ -1510,7 +1507,7 @@
           }
         },
         {
-          "waypoints": "LUQAS/a11000- DSNEE/a8000/s220/ho MCKYE/a7200+ MOUSS/a6600+ GOOFY/a4000",
+          "waypoints": "LUQAS/a11000- DSNEE/a8000/s220/ho4A MCKYE/a7200+ MOUSS/a6600+ GOOFY/a4000",
           "runway_waypoints": {
             "KLGB": {
               "26R": "GOOFY/a4000 MIDDS/a4000/h236",
@@ -1570,7 +1567,7 @@
           }
         },
         {
-          "waypoints": "TOETO/a10000- DSNEE/a8000/s220/ho MCKYE/a7200+ MOUSS/a6500+ GOOFY/a4000",
+          "waypoints": "TOETO/a10000- DSNEE/a8000/s220/ho4A MCKYE/a7200+ MOUSS/a6500+ GOOFY/a4000",
           "runway_waypoints": {
             "KLGB": {
               "26R": "GOOFY/a4000 MIDDS/a4000/h236",
@@ -1629,7 +1626,7 @@
     "DSNEE6/KAYOH8.FIN": {
       "arrivals": [
         {
-          "waypoints": "LUQAS/a11000-/ho4S N033.52.18.354,W117.22.14.893/ho DSNEE/a8000/s220 JWARD/a8000/s190/h270/d6300/tc",
+          "waypoints": "LUQAS/a11000-/ho4S N033.52.18.354,W117.22.14.893/ho4T DSNEE/a8000/s220 JWARD/a8000/s190/h270/d6300/tc",
           "description": "VISUAL",
           "star": "DSNEE6",
           "is_rnav": true,
@@ -1706,7 +1703,7 @@
           }
         },
         {
-          "waypoints": "TOETO/a10000-/ho4S N033.49.48.967,W117.20.17.175/ho DSNEE/a8000/s220 JWARD/a8000/s190/h270/d6300/tc",
+          "waypoints": "TOETO/a10000-/ho4S N033.49.48.967,W117.20.17.175/ho4T DSNEE/a8000/s220 JWARD/a8000/s190/h270/d6300/tc",
           "description": "VISUAL",
           "star": "DSNEE6",
           "is_rnav": true,
@@ -1764,7 +1761,7 @@
           }
         },
         {
-          "waypoints": "LUQAS/a11000-/ho4S N033.52.18.354,W117.22.14.893/ho DSNEE/a8000/s220 JWARD/a8000/s190/clearapp",
+          "waypoints": "LUQAS/a11000-/ho4S N033.52.18.354,W117.22.14.893/ho4T DSNEE/a8000/s220 JWARD/a8000/s190/clearapp",
           "description": "GZ",
           "star": "DSNEE6",
           "is_rnav": true,
@@ -1841,7 +1838,7 @@
           }
         },
         {
-          "waypoints": "TOETO/a10000-/ho4S N033.49.48.967,W117.20.17.175/ho DSNEE/a8000/s220 JWARD/a8000/s190/clearapp",
+          "waypoints": "TOETO/a10000-/ho4S N033.49.48.967,W117.20.17.175/ho4T DSNEE/a8000/s220 JWARD/a8000/s190/clearapp",
           "description": "GZ",
           "star": "DSNEE6",
           "is_rnav": true,
@@ -2000,7 +1997,7 @@
           }
         },
         {
-          "waypoints": "N033.51.59.416,W117.06.26.169 N033.48.13.276,W117.23.16.801/ho FRETS/a8000/s190/d6300/h260/tc",
+          "waypoints": "N033.51.59.416,W117.06.26.169 N033.48.13.276,W117.23.16.801/ho4T FRETS/a8000/s190/d6300/h260/tc",
           "description": "VISUAL",
           "star": "KAYOH8",
           "initial_controller": "3V",
@@ -2081,7 +2078,7 @@
       "arrivals": [
         {
           "spawn": "GOATZ",
-          "waypoint_actions": { "DIRBY": "ho", "GOATZ": "ho6K", "TRNDO": "clearapp" },
+          "waypoint_actions": { "DIRBY": "ho4Y", "GOATZ": "ho6K", "TRNDO": "clearapp" },
           "star": "GOATZ2",
           "is_rnav": true,
           "initial_controller": "C28",
@@ -2224,7 +2221,7 @@
     "LEGOZ4": {
       "overflights": [
         {
-          "waypoints": "LEGOZ/a15000 BRIKS/a13000-/ho AVOLS/a11000/s250 PACIF/a5000/h110",
+          "waypoints": "LEGOZ/a15000 BRIKS/a13000-/ho4Y AVOLS/a11000/s250 PACIF/a5000/h110",
           "flight_type": "arrival",
           "scratchpad": "CRQ",
           "secondary_scratchpad": "LEG",
@@ -2435,7 +2432,7 @@
     "V363 ENRT.FIN": {
       "overflights": [
         {
-          "waypoints": "OCN/ho4S V23 DANAH ELB/d5000/ho V363 POM",
+          "waypoints": "OCN/ho4S V23 DANAH ELB/d5000/ho4T V363 POM",
           "description": "POC",
           "flight_type": "arrival",
           "scratchpad": "POC",
@@ -2470,7 +2467,7 @@
           ]
         },
         {
-          "waypoints": "OCN/ho4S V23 DANAH ELB/d5000/ho V363 POM",
+          "waypoints": "OCN/ho4S V23 DANAH ELB/d5000/ho4T V363 POM",
           "description": "EMT",
           "flight_type": "arrival",
           "scratchpad": "EMT",
@@ -2505,7 +2502,7 @@
           ]
         },
         {
-          "waypoints": "OCN/ho4S V23 DANAH ELB/d5000/ho V363 POM",
+          "waypoints": "OCN/ho4S V23 DANAH ELB/d5000/ho4T V363 POM",
           "description": "CCB",
           "flight_type": "arrival",
           "scratchpad": "CCB",
@@ -2540,8 +2537,7 @@
           ]
         },
         {
-          "waypoints": "OCN V23 DANAH ELB/d5000/ho V363 POXKU V8 PDZ/delete",
-          "initial_controller": "4S",
+          "waypoints": "OCN V23 DANAH ELB/d5000/ho4T V363 POXKU V8 PDZ/delete",
           "flight_type": "arrival",
           "initial_altitude": 6000,
           "initial_speed": 140,
@@ -2574,8 +2570,7 @@
           ]
         },
         {
-          "waypoints": "OCN V23 DANAH ELB/d5000/ho V363 POXKU V8 PDZ/delete",
-          "initial_controller": "4S",
+          "waypoints": "OCN V23 DANAH ELB/d5000/ho4T V363 POXKU V8 PDZ/delete",
           "flight_type": "arrival",
           "initial_altitude": 6000,
           "initial_speed": 140,
@@ -2632,8 +2627,7 @@
           ]
         },
         {
-          "waypoints": "OCN V23 DANAH ELB/d5000/ho V363 POXKU V8 PDZ/delete",
-          "initial_controller": "4S",
+          "waypoints": "OCN V23 DANAH ELB/d5000/ho4T V363 POXKU V8 PDZ/delete",
           "flight_type": "arrival",
           "initial_altitude": 6000,
           "initial_speed": 140,
@@ -2694,7 +2688,7 @@
     "OHSEA3/RUKKI1.FINAL": {
       "arrivals": [
         {
-          "waypoints": "KAYNN/a7000- LAXBB/a5000/s200/ho KLEVR/a5000/s200/h16",
+          "waypoints": "KAYNN/a7000- LAXBB/a5000/s200/ho4T KLEVR/a5000/s200/h16",
           "description": "VISUAL",
           "star": "OHSEA3",
           "is_rnav": true,
@@ -2793,7 +2787,7 @@
           }
         },
         {
-          "waypoints": "KAYNN/a7000- LAXBB/a5000/s200/ho KLEVR/a5000/s200/h16",
+          "waypoints": "KAYNN/a7000- LAXBB/a5000/s200/ho4T KLEVR/a5000/s200/h16",
           "description": "VISUAL",
           "star": "RUKKI1",
           "is_rnav": true,
@@ -2892,7 +2886,7 @@
           }
         },
         {
-          "waypoints": "KAYNN/a7000- LAXBB/a5000/s200/ho KLEVR/a5000/s200/clearapp",
+          "waypoints": "KAYNN/a7000- LAXBB/a5000/s200/ho4T KLEVR/a5000/s200/clearapp",
           "description": "GZ",
           "star": "OHSEA3",
           "is_rnav": true,
@@ -2992,7 +2986,7 @@
           }
         },
         {
-          "waypoints": "KAYNN/a7000- LAXBB/a5000/s200/ho KLEVR/a5000/s200/clearapp",
+          "waypoints": "KAYNN/a7000- LAXBB/a5000/s200/ho4T KLEVR/a5000/s200/clearapp",
           "description": "GZ",
           "star": "RUKKI1",
           "is_rnav": true,
@@ -3993,7 +3987,7 @@
       "arrivals": [
         {
           "spawn": "ROOBY",
-          "waypoint_actions": { "SLPPR": "ho" },
+          "waypoint_actions": { "SLPPR": "ho4S" },
           "cruise_altitude": 36000,
           "star": "ROOBY3",
           "is_rnav": true,
@@ -4111,7 +4105,7 @@
         },
         {
           "spawn": "ROOBY",
-          "waypoint_actions": { "SLPPR": "ho" },
+          "waypoint_actions": { "SLPPR": "ho4S" },
           "cruise_altitude": 36000,
           "star": "ROOBY3",
           "is_rnav": true,
@@ -5737,7 +5731,7 @@
     "BAUBB3/RUKKI1/PCIFC3/OHSEA3.SW": {
       "arrivals": [
         {
-          "waypoints": "TANDY/a13000-14000 OHSEA N033.33.23.109,W118.32.48.530/ho STYFF/a7000-9000 KAYNN/a5000-7000",
+          "waypoints": "TANDY/a13000-14000 OHSEA N033.33.23.109,W118.32.48.530/ho4R STYFF/a7000-9000 KAYNN/a5000-7000",
           "runway_waypoints": {
             "KLGB": {
               "12": "KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000",
@@ -5776,7 +5770,7 @@
           }
         },
         {
-          "waypoints": "SCANN BAUBB/a11000-13000 N033.32.19.114,W118.34.06.066/ho STYFF/a7000-9000 KAYNN/a5000-7000",
+          "waypoints": "SCANN BAUBB/a11000-13000 N033.32.19.114,W118.34.06.066/ho4R STYFF/a7000-9000 KAYNN/a5000-7000",
           "runway_waypoints": {
             "KLGB": {
               "12": "KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000",
@@ -5807,7 +5801,7 @@
           }
         },
         {
-          "waypoints": "TANDY/a13000-14000 OHSEA STYFF/a9000-/ho KAYNN/a7000- LAXBB/a5000/s200 KLEVR/a5000/s200/h16",
+          "waypoints": "TANDY/a13000-14000 OHSEA STYFF/a9000-/ho4R KAYNN/a7000- LAXBB/a5000/s200 KLEVR/a5000/s200/h16",
           "cruise_altitude": 35000,
           "star": "OHSEA3",
           "is_rnav": true,
@@ -5879,7 +5873,7 @@
           }
         },
         {
-          "waypoints": "SCANN BAUBB/a11000-13000 STYFF/a9000-/ho KAYNN/a7000- LAXBB/a5000/s200 KLEVR/a5000/s200/h16",
+          "waypoints": "SCANN BAUBB/a11000-13000 STYFF/a9000-/ho4R KAYNN/a7000- LAXBB/a5000/s200 KLEVR/a5000/s200/h16",
           "cruise_altitude": 35000,
           "star": "RUKKI1",
           "is_rnav": true,
@@ -5930,7 +5924,7 @@
     "BAUBB3/RUKKI1/PCIFC3/OHSEA3.SE": {
       "arrivals": [
         {
-          "waypoints": "TANDY/a13000-14000 OHSEA N033.33.23.109,W118.32.48.530/ho STYFF/a7000-9000 KAYNN/a5000-7000",
+          "waypoints": "TANDY/a13000-14000 OHSEA N033.33.23.109,W118.32.48.530/ho4R STYFF/a7000-9000 KAYNN/a5000-7000",
           "runway_waypoints": {
             "KLGB": {
               "12": "KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000",
@@ -5969,7 +5963,7 @@
           }
         },
         {
-          "waypoints": "SCANN BAUBB/a11000-13000 N033.32.19.114,W118.34.06.066/ho STYFF/a7000-9000 KAYNN/a5000-7000",
+          "waypoints": "SCANN BAUBB/a11000-13000 N033.32.19.114,W118.34.06.066/ho4R STYFF/a7000-9000 KAYNN/a5000-7000",
           "runway_waypoints": {
             "KLGB": {
               "12": "KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000",
@@ -6000,7 +5994,7 @@
           }
         },
         {
-          "waypoints": "TANDY/a13000-14000 OHSEA STYFF/a9000-/ho KAYNN/a7000- LAXBB/a5000/s200 KLEVR/a5000/s200/h16",
+          "waypoints": "TANDY/a13000-14000 OHSEA STYFF/a9000-/ho4R KAYNN/a7000- LAXBB/a5000/s200 KLEVR/a5000/s200/h16",
           "cruise_altitude": 35000,
           "star": "OHSEA3",
           "is_rnav": true,
@@ -6072,7 +6066,7 @@
           }
         },
         {
-          "waypoints": "SCANN BAUBB/a11000-13000 STYFF/a9000-/ho KAYNN/a7000- LAXBB/a5000/s200 KLEVR/a5000/s200/h16",
+          "waypoints": "SCANN BAUBB/a11000-13000 STYFF/a9000-/ho4R KAYNN/a7000- LAXBB/a5000/s200 KLEVR/a5000/s200/h16",
           "cruise_altitude": 35000,
           "star": "RUKKI1",
           "is_rnav": true,
@@ -6123,7 +6117,7 @@
     "BAUBB3/RUKKI1/PCIFC3/OHSEA3.NW": {
       "arrivals": [
         {
-          "waypoints": "TANDY/a13000-14000 OHSEA N033.33.23.109,W118.32.48.530/ho STYFF/a7000-9000 KAYNN/a5000-7000",
+          "waypoints": "TANDY/a13000-14000 OHSEA N033.33.23.109,W118.32.48.530/ho4R STYFF/a7000-9000 KAYNN/a5000-7000",
           "runway_waypoints": {
             "KLGB": {
               "12": "KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000",
@@ -6162,7 +6156,7 @@
           }
         },
         {
-          "waypoints": "SCANN BAUBB/a11000-13000 N033.32.19.114,W118.34.06.066/ho STYFF/a7000-9000 KAYNN/a5000-7000",
+          "waypoints": "SCANN BAUBB/a11000-13000 N033.32.19.114,W118.34.06.066/ho4R STYFF/a7000-9000 KAYNN/a5000-7000",
           "runway_waypoints": {
             "KLGB": {
               "12": "KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000",
@@ -6316,7 +6310,7 @@
     "BAUBB3/RUKKI1/PCIFC3/OHSEA3.NE": {
       "arrivals": [
         {
-          "waypoints": "TANDY/a13000-14000 OHSEA N033.33.23.109,W118.32.48.530/ho STYFF/a7000-9000 KAYNN/a5000-7000",
+          "waypoints": "TANDY/a13000-14000 OHSEA N033.33.23.109,W118.32.48.530/ho4R STYFF/a7000-9000 KAYNN/a5000-7000",
           "runway_waypoints": {
             "KLGB": {
               "12": "KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000",
@@ -6355,7 +6349,7 @@
           }
         },
         {
-          "waypoints": "SCANN BAUBB/a11000-13000 N033.32.19.114,W118.34.06.066/ho STYFF/a7000-9000 KAYNN/a5000-7000",
+          "waypoints": "SCANN BAUBB/a11000-13000 N033.32.19.114,W118.34.06.066/ho4R STYFF/a7000-9000 KAYNN/a5000-7000",
           "runway_waypoints": {
             "KLGB": {
               "12": "KAYNN/a5000-7000 PADDR/a5000-6000/s200 QGATE BREKE/a3000",
@@ -6386,7 +6380,7 @@
           }
         },
         {
-          "waypoints": "TANDY/a13000-14000 OHSEA STYFF/a9000- N033.27.03.284,W118.20.01.629/ho JJAWS/a6000 PUZZL/a5000/s220 MINOE/a3000/s210",
+          "waypoints": "TANDY/a13000-14000 OHSEA STYFF/a9000- N033.27.03.284,W118.20.01.629/ho4R JJAWS/a6000 PUZZL/a5000/s220 MINOE/a3000/s210",
           "cruise_altitude": 35000,
           "star": "OHSEA3",
           "is_rnav": true,
@@ -6458,7 +6452,7 @@
           }
         },
         {
-          "waypoints": "SCANN BAUBB/a11000-13000 N033.26.16.153,W118.21.27.350/ho JJAWS/a6000 PUZZL/a5000/s220 MINOE/a3000/s210",
+          "waypoints": "SCANN BAUBB/a11000-13000 N033.26.16.153,W118.21.27.350/ho4R JJAWS/a6000 PUZZL/a5000/s220 MINOE/a3000/s210",
           "cruise_altitude": 35000,
           "star": "RUKKI1",
           "is_rnav": true,
@@ -7547,7 +7541,7 @@
     "V459 ARR.FIN": {
       "arrivals": [
         {
-          "waypoints": "DARTS N033.59.04.340,W118.10.15.591/po2D/d7000 N033.57.10.879,W118.09.11.623/ho4R N033.50.14.936,W118.10.51.406/d6000 N033.43.13.295,W118.12.31.135/d5000 N033.40.24.188,W118.05.52.221/d4000/ho/h040",
+          "waypoints": "DARTS N033.59.04.340,W118.10.15.591/po2D/d7000 N033.57.10.879,W118.09.11.623/ho4R N033.50.14.936,W118.10.51.406/d6000 N033.43.13.295,W118.12.31.135/d5000 N033.40.24.188,W118.05.52.221/d4000/ho4T/h040",
           "flight_strip_route": "TWINE V518 KIMMO V459 SLI",
           "initial_controller": "6L",
           "initial_altitude": 9000,

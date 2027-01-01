@@ -132,34 +132,29 @@
       "departure_routes": {
         "1C": {
           "FLASK": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "CLTCH3",
-            "waypoints": "CLTCH/ho KERRK FLASK"
+            "waypoints": "CLTCH/ho32 KERRK FLASK"
           },
           "MAULS": {
-            "handoff_controller": "32",
             "cleared_altitude": 33000,
             "sid": "CLTCH3",
-            "waypoints": "CLTCH KERRK/ho MAULS"
+            "waypoints": "CLTCH KERRK/ho32 MAULS"
           },
           "GLANC": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "SCRAM6",
-            "waypoints": "SCRAM/ho DANOO WALCE GLANC"
+            "waypoints": "SCRAM/ho32 DANOO WALCE GLANC"
           },
           "RRSIN": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "JDUBB4",
-            "waypoints": "JDUBB/ho TYPNZ SCORN RRSIN"
+            "waypoints": "JDUBB/ho32 TYPNZ SCORN RRSIN"
           },
           "MELTN": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "JDUBB4",
-            "waypoints": "JDUBB/ho CASLY MELTN"
+            "waypoints": "JDUBB/ho32 CASLY MELTN"
           }
         }
       },
@@ -276,34 +271,29 @@
       "departure_routes": {
         "1": {
           "FLASK": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "CLTCH3",
-            "waypoints": "CLTCH/ho KERRK FLASK"
+            "waypoints": "CLTCH/ho32 KERRK FLASK"
           },
           "MAULS": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "CLTCH3",
-            "waypoints": "CLTCH KERRK/ho MAULS"
+            "waypoints": "CLTCH KERRK/ho32 MAULS"
           },
           "GLANC": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "SCRAM6",
-            "waypoints": "POOCH SCRAM/ho DANOO WALCE GLANC"
+            "waypoints": "POOCH SCRAM/ho32 DANOO WALCE GLANC"
           },
           "RRSIN": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "JDUBB4",
-            "waypoints": "HAFNR JDUBB/ho TYPNZ SCORN RRSIN"
+            "waypoints": "HAFNR JDUBB/ho32 TYPNZ SCORN RRSIN"
           },
           "MELTN": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "JDUBB4",
-            "waypoints": "HAFNR JDUBB/ho CASLY MELTN"
+            "waypoints": "HAFNR JDUBB/ho32 CASLY MELTN"
           }
         }
       },
@@ -420,34 +410,29 @@
       "departure_routes": {
         "33L": {
           "FLASK": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "TERPZ8",
-            "waypoints": "HIRCK BUTRZ/ho CLTCH KERRK FLASK"
+            "waypoints": "HIRCK BUTRZ/ho32 CLTCH KERRK FLASK"
           },
           "MAULS": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "TERPZ8",
-            "waypoints": "HIRCK BUTRZ/ho CLTCH KERRK MAULS"
+            "waypoints": "HIRCK BUTRZ/ho32 CLTCH KERRK MAULS"
           },
           "GLANC": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "TERPZ8",
-            "waypoints": "HIRCK POOCH SCRAM/ho DANOO WALCE GLANC"
+            "waypoints": "HIRCK POOCH SCRAM/ho32 DANOO WALCE GLANC"
           },
           "RRSIN": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "CONLE5",
-            "waypoints": "CONLE FIXET JDUBB/ho TYPNZ SCORN RRSIN"
+            "waypoints": "CONLE FIXET JDUBB/ho32 TYPNZ SCORN RRSIN"
           },
           "MELTN": {
-            "handoff_controller": "32",
             "cleared_altitude": 21000,
             "sid": "CONLE5",
-            "waypoints": "CONLE FIXET JDUBB/ho CASLY MELTN"
+            "waypoints": "CONLE FIXET JDUBB/ho32 CASLY MELTN"
           }
         }
       },

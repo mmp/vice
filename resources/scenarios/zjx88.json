@@ -20,19 +20,16 @@
           "LACEN": {
             "cleared_altitude": 12000,
             "sid": "ENDED2",
-            "waypoints": "FOXAR/a1600- PPOLE N028.06.04.801,W082.41.14.121/ho ENDED LACEN",
-            "handoff_controller": "88"
+            "waypoints": "FOXAR/a1600- PPOLE N028.06.04.801,W082.41.14.121/ho88 ENDED LACEN"
           },
           "CAMJO": {
             "cleared_altitude": 12000,
             "sid": "LLRGO1",
-            "waypoints": "INLTT/a1600+ N028.08.08.438,W082.42.30.311/ho LLRGO BAYPO ECAKE WILON SPRNG CAMJO",
-            "handoff_controller": "88"
+            "waypoints": "INLTT/a1600+ N028.08.08.438,W082.42.30.311/ho88 LLRGO BAYPO ECAKE WILON SPRNG CAMJO"
           },
           "OCF": {
             "cleared_altitude": 12000,
-            "waypoints": "N028.08.06.371,W082.36.09.470/ho OCF",
-            "handoff_controller": "88"
+            "waypoints": "N028.08.06.371,W082.36.09.470/ho88 OCF"
           }
         }
       },
@@ -276,56 +273,48 @@
           "LACEN": {
             "cleared_altitude": 12000,
             "sid": "ENDED2",
-            "handoff_controller": "88",
-            "waypoint_actions": { "ENDED": "ho" }
+            "waypoint_actions": { "ENDED": "ho88" }
           },
           "ENDED": {
             "cleared_altitude": 12000,
             "sid": "ENDED2",
-            "handoff_controller": "88",
-            "waypoint_actions": { "ENDED": "ho" }
+            "waypoint_actions": { "ENDED": "ho88" }
           }
         },
         "1R": {
           "LACEN": {
             "cleared_altitude": 12000,
             "sid": "ENDED2",
-            "handoff_controller": "88",
-            "waypoint_actions": { "ENDED": "ho" }
+            "waypoint_actions": { "ENDED": "ho88" }
           },
           "ENDED": {
             "cleared_altitude": 12000,
             "sid": "ENDED2",
-            "handoff_controller": "88",
-            "waypoint_actions": { "ENDED": "ho" }
+            "waypoint_actions": { "ENDED": "ho88" }
           }
         },
         "19L": {
           "LACEN": {
             "cleared_altitude": 12000,
             "sid": "ENDED2",
-            "handoff_controller": "88",
-            "waypoint_actions": { "ENDED": "ho" }
+            "waypoint_actions": { "ENDED": "ho88" }
           },
           "ENDED": {
             "cleared_altitude": 12000,
             "sid": "ENDED2",
-            "handoff_controller": "88",
-            "waypoint_actions": { "ENDED": "ho" }
+            "waypoint_actions": { "ENDED": "ho88" }
           }
         },
         "19R": {
           "LACEN": {
             "cleared_altitude": 12000,
             "sid": "ENDED2",
-            "handoff_controller": "88",
-            "waypoint_actions": { "ENDED": "ho" }
+            "waypoint_actions": { "ENDED": "ho88" }
           },
           "ENDED": {
             "cleared_altitude": 12000,
             "sid": "ENDED2",
-            "handoff_controller": "88",
-            "waypoint_actions": { "ENDED": "ho" }
+            "waypoint_actions": { "ENDED": "ho88" }
           }
         }
       },
@@ -525,28 +514,24 @@
           "CAMJO": {
             "cleared_altitude": 12000,
             "sid": "TIDES1",
-            "handoff_controller": "88",
-            "waypoint_actions": { "HYRON": "ho", "PHINS": "hoR07" }
+            "waypoint_actions": { "HYRON": "ho88", "PHINS": "hoR07" }
           },
           "MOMIE": {
             "cleared_altitude": 12000,
             "sid": "TIDES1",
-            "handoff_controller": "88",
-            "waypoint_actions": { "HYRON": "ho", "PHINS": "hoR07" }
+            "waypoint_actions": { "HYRON": "ho88", "PHINS": "hoR07" }
           }
         },
         "32": {
           "CAMJO": {
             "cleared_altitude": 12000,
             "sid": "TIDES1",
-            "handoff_controller": "88",
-            "waypoint_actions": { "HYRON": "ho", "PHINS": "hoR07" }
+            "waypoint_actions": { "HYRON": "ho88", "PHINS": "hoR07" }
           },
           "MOMIE": {
             "cleared_altitude": 12000,
             "sid": "TIDES1",
-            "handoff_controller": "88",
-            "waypoint_actions": { "HYRON": "ho", "PHINS": "hoR07" }
+            "waypoint_actions": { "HYRON": "ho88", "PHINS": "hoR07" }
           }
         }
       },
@@ -1016,15 +1001,13 @@
         "10": {
           "NITTS": {
             "cleared_altitude": 12000,
-            "waypoints": "N028.12.48.033,W082.05.26.239/ho14 NITTS/ho",
-            "handoff_controller": "88"
+            "waypoints": "N028.12.48.033,W082.05.26.239/ho14 NITTS/ho88"
           }
         },
         "28": {
           "NITTS": {
             "cleared_altitude": 12000,
-            "waypoints": "N028.12.48.033,W082.05.26.239/ho14 NITTS/ho",
-            "handoff_controller": "88"
+            "waypoints": "N028.12.48.033,W082.05.26.239/ho14 NITTS/ho88"
           }
         }
       },

@@ -21,8 +21,7 @@
           "PVD,THUMB": {
             "cleared_altitude": 4000,
             "sid": "BDL6",
-            "waypoints": "KBDL-24/a4000/h095",
-            "departure_controller": "1B"
+            "waypoints": "KBDL-24/a4000/h095"
           },
           "CTR,VEERS,MOBBS": {
             "cleared_altitude": 4000,
@@ -52,8 +51,7 @@
           "PVD,THUMB": {
             "cleared_altitude": 4000,
             "sid": "BDL6",
-            "waypoints": "KBDL-6/a4000/h240",
-            "departure_controller": "1B"
+            "waypoints": "KBDL-6/a4000/h240"
           },
           "CTR,VEERS,MOBBS": {
             "cleared_altitude": 4000,
@@ -66,8 +64,7 @@
           "PVD,THUMB": {
             "cleared_altitude": 4000,
             "sid": "BDL6",
-            "waypoints": "KBDL-15/a4000/h100",
-            "departure_controller": "1B"
+            "waypoints": "KBDL-15/a4000/h100"
           },
           "CTR,VEERS,MOBBS": {
             "cleared_altitude": 4000,
@@ -80,8 +77,7 @@
           "PVD,THUMB": {
             "cleared_altitude": 4000,
             "sid": "BDL6",
-            "waypoints": "KBDL-15/a4000/h220",
-            "departure_controller": "1B"
+            "waypoints": "KBDL-15/a4000/h220"
           },
           "CTR,VEERS,MOBBS": {
             "cleared_altitude": 4000,

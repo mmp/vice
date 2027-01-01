@@ -9800,7 +9800,7 @@
       "arrivals": [
         {
           "spawn": "DAG",
-          "waypoint_actions": { "APLES": "ho", "SLI": "h210" },
+          "waypoint_actions": { "APLES": "ho3N", "SLI": "h210" },
           "star": "EMMLN3",
           "initial_controller": "1J",
           "initial_altitude": 15000,
@@ -9832,7 +9832,7 @@
         },
         {
           "spawn": "HEC",
-          "waypoint_actions": { "APLES": "ho", "SLI": "h210" },
+          "waypoint_actions": { "APLES": "ho3N", "SLI": "h210" },
           "star": "EMMLN3",
           "initial_controller": "1J",
           "initial_altitude": 15000,
@@ -10389,7 +10389,7 @@
     "JANNY5/GUERA2": {
       "arrivals": [
         {
-          "waypoints": "CHKNZ KOPLE/a14000 PMD/a13000-/s250 N034.35.38.845,W118.13.52.791/ho JANNY/a8000 PUCCK/a8000 ELMRR/a7000+ WABBT/a6000/h201",
+          "waypoints": "CHKNZ KOPLE/a14000 PMD/a13000-/s250 N034.35.38.845,W118.13.52.791/ho1M JANNY/a8000 PUCCK/a8000 ELMRR/a7000+ WABBT/a6000/h201",
           "cruise_altitude": 30000,
           "star": "JANNY5",
           "initial_controller": "1J",
@@ -10446,7 +10446,7 @@
           }
         },
         {
-          "waypoints": "CHKNZ KOPLE/a14000 PMD/a13000- N034.35.38.845,W118.13.52.791/ho JANNY/a8000 ALYSN/a7100+ GUERA SESPE/a5300 DOOBY/a5000/h200",
+          "waypoints": "CHKNZ KOPLE/a14000 PMD/a13000- N034.35.38.845,W118.13.52.791/ho1M JANNY/a8000 ALYSN/a7100+ GUERA SESPE/a5300 DOOBY/a5000/h200",
           "cruise_altitude": 35000,
           "star": "GUERA2",
           "initial_controller": "1J",

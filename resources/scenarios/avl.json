@@ -462,7 +462,6 @@
         {
           "waypoints": "BLAYQ/ho PUPDG/a11000/s250/h135",
           "flight_strip_route": "/. PUPDG",
-          "initial_controller": "1W",
           "initial_altitude": 11000,
           "initial_speed": 290,
           "speed_restriction": 250,

@@ -21,70 +21,59 @@
           "ARDIA": {
             "cleared_altitude": 23000,
             "sid": "ARDIA7",
-            "handoff_controller": "46",
-            "waypoint_actions": { "ARDIA": "ho" }
+            "waypoint_actions": { "ARDIA": "ho46" }
           },
           "DARTZ": {
             "cleared_altitude": 23000,
             "sid": "DARTZ9",
-            "handoff_controller": "46",
-            "waypoint_actions": { "DARTZ": "ho" }
+            "waypoint_actions": { "DARTZ": "ho46" }
           },
           "ELLVR": {
             "cleared_altitude": 23000,
             "sid": "ARDIA7",
-            "handoff_controller": "46",
-            "waypoint_actions": { "ARDIA@.5": "ho" }
+            "waypoint_actions": { "ARDIA@.5": "ho46" }
           },
           "CLL": {
             "cleared_altitude": 23000,
             "sid": "ARDIA7",
-            "handoff_controller": "46",
-            "waypoint_actions": { "ARDIA@.5": "ho" }
+            "waypoint_actions": { "ARDIA@.5": "ho46" }
           },
           "TORNN": {
             "cleared_altitude": 23000,
             "sid": "DARTZ9",
-            "handoff_controller": "46",
-            "waypoint_actions": { "DARTZ@.5": "ho" }
+            "waypoint_actions": { "DARTZ@.5": "ho46" }
           },
           "TNV": {
             "cleared_altitude": 23000,
             "sid": "DARTZ9",
-            "handoff_controller": "46",
-            "waypoint_actions": { "DARTZ@.5": "ho" }
+            "waypoint_actions": { "DARTZ@.5": "ho46" }
           }
         },
         "18L": {
           "NELYN": {
             "cleared_altitude": 23000,
             "sid": "NELYN6",
-            "handoff_controller": "46",
-            "waypoint_actions": { "NELYN": "ho" }
+            "waypoint_actions": { "NELYN": "ho46" }
           },
           "JASPA": {
             "cleared_altitude": 23000,
             "sid": "JASPA7",
-            "handoff_controller": "46",
-            "waypoint_actions": { "JASPA": "ho" }
+            "waypoint_actions": { "JASPA": "ho46" }
           },
           "SAT": {
             "cleared_altitude": 23000,
             "sid": "NELYN6",
-            "handoff_controller": "46",
-            "waypoint_actions": { "NELYN@.5": "ho" }
+            "waypoint_actions": { "NELYN@.5": "ho46" }
           },
           "HOARY": {
             "cleared_altitude": 23000,
             "sid": "NELYN6",
-            "handoff_controller": "46",
-            "waypoint_actions": { "NELYN@.5": "ho" }
+            "waypoint_actions": { "NELYN@.5": "ho46" }
           },
           "WINDU": {
             "cleared_altitude": 23000,
             "sid": "JASPA7",
-            "handoff_controller": "46",
-            "waypoint_actions": { "JASPA@.5": "ho" }
+            "waypoint_actions": { "JASPA@.5": "ho46" }
           }
         }
       },
@@ -222,38 +211,32 @@
           "NELYN": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "handoff_controller": "46",
-            "waypoint_actions": { "NELYN": "ho" }
+            "waypoint_actions": { "NELYN": "ho46" }
           },
           "JASPA": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "handoff_controller": "46",
-            "waypoint_actions": { "JASPA": "ho" }
+            "waypoint_actions": { "JASPA": "ho46" }
           },
           "ARDIA": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "handoff_controller": "46",
-            "waypoint_actions": { "ARDIA": "ho" }
+            "waypoint_actions": { "ARDIA": "ho46" }
           },
           "DARTZ": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "handoff_controller": "46",
-            "waypoint_actions": { "DARTZ": "ho" }
+            "waypoint_actions": { "DARTZ": "ho46" }
           },
           "WINDU": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "handoff_controller": "46",
-            "waypoint_actions": { "JASPA@.5": "ho" }
+            "waypoint_actions": { "JASPA@.5": "ho46" }
           },
           "ELLVR": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "handoff_controller": "46",
-            "waypoint_actions": { "ARDIA@.5": "ho" }
+            "waypoint_actions": { "ARDIA@.5": "ho46" }
           }
         }
       },

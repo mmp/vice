@@ -32,27 +32,24 @@
         "6R": {
           "MISEN,BEALE": {
             "cleared_altitude": 13000,
-            "handoff_controller": "1J",
             "sid": "GARDY4",
             "is_rnav": true,
-            "waypoints": "KLAX-24L/h071/@crs056 KOFAX/ho TRAAP/a8000 JIIVE/a10000+ CLUTZ/a13000+ GARDY/a16000+ ARCUS"
+            "waypoints": "KLAX-24L/h071/@crs056 KOFAX/ho1J TRAAP/a8000 JIIVE/a10000+ CLUTZ/a13000+ GARDY/a16000+ ARCUS"
           },
           "CSTRO": {
             "cleared_altitude": 13000,
-            "handoff_controller": "1J",
             "sid": "WNNDY3",
             "is_rnav": true,
             "waypoint_actions": {
-              "KOFAX": "ho"
+              "KOFAX": "ho1J"
             }
           },
           "COREZ": {
             "cleared_altitude": 13000,
-            "handoff_controller": "1J",
             "sid": "WNNDY3",
             "is_rnav": true,
             "waypoint_actions": {
-              "KOFAX": "ho"
+              "KOFAX": "ho1J"
             }
           }
         },
@@ -485,59 +482,51 @@
         "26R": {
           "GMN": {
             "cleared_altitude": 9000,
-            "handoff_controller": "1J",
             "sid": "POM1",
-            "waypoints": "N034.03.25.224,W117.45.04.943/ho POM/a7000- BUCCK/a14000+ TOOBD GMN"
+            "waypoints": "N034.03.25.224,W117.45.04.943/ho1J POM/a7000- BUCCK/a14000+ TOOBD GMN"
           },
           "COREZ": {
             "cleared_altitude": 9000,
-            "handoff_controller": "1J",
             "sid": "SNSHN5",
             "is_rnav": true,
-            "waypoints": "N034.03.27.971,W117.39.23.626/a1460+ DINNK/ho POM/a8000- SNSHN NLAND/a14000+ SHORS MDWAY COREZ"
+            "waypoints": "N034.03.27.971,W117.39.23.626/a1460+ DINNK/ho1J POM/a8000- SNSHN NLAND/a14000+ SHORS MDWAY COREZ"
           },
           "EHF": {
             "cleared_altitude": 9000,
-            "handoff_controller": "1J",
             "sid": "SNSHN5",
             "is_rnav": true,
-            "waypoints": "N034.03.27.971,W117.39.23.626/a1460+ DINNK/ho POM/a8000- SNSHN NLAND/a14000+ TUNAY EHF"
+            "waypoints": "N034.03.27.971,W117.39.23.626/a1460+ DINNK/ho1J POM/a8000- SNSHN NLAND/a14000+ TUNAY EHF"
           },
           "LAS,MISEN": {
             "cleared_altitude": 9000,
-            "handoff_controller": "1J",
             "sid": "SNSHN5",
             "is_rnav": true,
-            "waypoints": "N034.03.27.971,W117.39.23.626/a1460+ DINNK/ho POM/a8000- SNSHN BROOQ/a12000+ LIVVI/a14000+ XBBOX/a17000+ NNAVY"
+            "waypoints": "N034.03.27.971,W117.39.23.626/a1460+ DINNK/ho1J POM/a8000- SNSHN BROOQ/a12000+ LIVVI/a14000+ XBBOX/a17000+ NNAVY"
           }
         },
         "8R": {
           "COREZ": {
             "cleared_altitude": 10000,
-            "handoff_controller": "1J",
             "sid": "SNSHN5",
             "is_rnav": true,
-            "waypoints": "N034.03.17.479,W117.32.19.141/a1460+/s210 LEESI/a5000+/ho POM/a8000- SNSHN NLAND/a14000+ SHORS MDWAY COREZ"
+            "waypoints": "N034.03.17.479,W117.32.19.141/a1460+/s210 LEESI/a5000+/ho1J POM/a8000- SNSHN NLAND/a14000+ SHORS MDWAY COREZ"
           },
           "GMN": {
             "cleared_altitude": 10000,
-            "handoff_controller": "1J",
             "sid": "POM1",
-            "waypoints": "N034.03.16.600,W117.33.16.325 N034.02.33.135,W117.33.15.281 N034.02.37.379,W117.43.49.797/ho POM/a7000- BUCCK/a14000+ TOOBD GMN"
+            "waypoints": "N034.03.16.600,W117.33.16.325 N034.02.33.135,W117.33.15.281 N034.02.37.379,W117.43.49.797/ho1J POM/a7000- BUCCK/a14000+ TOOBD GMN"
           },
           "EHF": {
             "cleared_altitude": 10000,
-            "handoff_controller": "1J",
             "sid": "SNSHN5",
             "is_rnav": true,
-            "waypoints": "N034.03.17.479,W117.32.19.141/a1460+/s210 LEESI/a5000+/ho POM/a8000- SNSHN NLAND/a14000+ TUNAY EHF"
+            "waypoints": "N034.03.17.479,W117.32.19.141/a1460+/s210 LEESI/a5000+/ho1J POM/a8000- SNSHN NLAND/a14000+ TUNAY EHF"
           },
           "LAS,MISEN": {
             "cleared_altitude": 10000,
-            "handoff_controller": "1J",
             "sid": "SNSHN5",
             "is_rnav": true,
-            "waypoints": "N034.03.17.479,W117.32.19.141/a1460+/s210 LEESI/a5000+/ho POM/a8000- SNSHN BROOQ/a12000+ LIVVI/a14000+ XBBOX/a17000+ NNAVY"
+            "waypoints": "N034.03.17.479,W117.32.19.141/a1460+/s210 LEESI/a5000+/ho1J POM/a8000- SNSHN BROOQ/a12000+ LIVVI/a14000+ XBBOX/a17000+ NNAVY"
           }
         }
       },

@@ -293,6 +293,31 @@ func TestCheckClearedToFiledAltitude(t *testing.T) {
 	}
 }
 
+func TestCheckArrivalTransferCommsHandoff(t *testing.T) {
+	ctrls := map[ControlPosition]*Controller{"2A": {}}
+	for _, tc := range []struct {
+		name  string
+		route string
+		err   bool
+	}{
+		{name: "bare /ho before /tc", route: "HUNNN/ho ZARTZ/tc"},
+		{name: "named /hoPOS before /tc", route: "HUNNN/ho2A ZARTZ/tc"},
+		{name: "no handoff before /tc", route: "HUNNN ZARTZ/tc", err: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			wps, err := parseWaypoints(tc.route)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var e util.ErrorLogger
+			wps.CheckArrival(&e, ctrls, false, func(string) bool { return true })
+			if e.HaveErrors() != tc.err {
+				t.Errorf("got errors %v, want %v: %s", e.HaveErrors(), tc.err, e.String())
+			}
+		})
+	}
+}
+
 func TestCheckApproachBelowSeaLevelThreshold(t *testing.T) {
 	// KTRM's runway 30 threshold is 130' below sea level, so with a 45'
 	// threshold crossing height the approach's final fix sits at -85'.

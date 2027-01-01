@@ -26,8 +26,6 @@ type ExitRoute struct {
 	InitialHeading   int               `json:"initial_heading"`  // tower-assigned
 	ClimboutActions  string            `json:"climbout_actions"` // generalizes InitialHeading
 	WaypointActions  map[string]string `json:"waypoint_actions"`
-	// optional, control position to handoff to at a /ho
-	HandoffController ControlPosition `json:"handoff_controller"`
 	// optional, the initial tracking controller for the departure.
 	DepartureController ControlPosition `json:"departure_controller"`
 
@@ -671,16 +669,6 @@ func (er *ExitRoute) initialize(db Database, icao ICAOAirportCode, rwy RunwayID,
 		}
 	}
 	er.Waypoints.checkProcedureActions(e)
-
-	if er.Waypoints.HasHumanHandoff() {
-		if er.HandoffController == "" {
-			e.ErrorString(`no "handoff_controller" specified even though route has "/ho"`)
-		} else if _, ok := controlPositions[er.HandoffController]; !ok {
-			e.ErrorString("control position %q unknown in scenario", er.HandoffController)
-		}
-	} else if er.HandoffController != "" {
-		e.ErrorString(`"handoff_controller" specified but won't be used since route has no "/ho"`)
-	}
 
 	if er.AssignedAltitude == 0 && er.ClearedAltitude == 0 {
 		e.ErrorString(`must specify either "assigned_altitude" or "cleared_altitude"`)

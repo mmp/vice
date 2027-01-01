@@ -236,22 +236,19 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 	nasFp.AssignedAltitude = util.Select(!isTRACON, ac.CruiseAltitude, 0)
 	nasFp.RNAV = s.State.FacilityAdaptation.Datablocks.DisplayRNAVSymbol && exitRoute.IsRNAV
 
-	// How the departure gets its release is decided when it leaves the
-	// gate; see decideRelease.
-	ac.HoldForRelease = ap.HoldForRelease || exitRoute.HoldForRelease
-	s.assignDepartureController(ac, &nasFp, ap, exitRoute, departureAirport, runway)
-
 	// A flight to a local arrival airport never leaves the facility, so its
 	// exit fix is the airport, not a gate that coordination derives. It stays
-	// a departure until it is acquired; see associateFlightPlan. Then the
-	// STARS fix-pair pipeline, which overrides the departure assignment above
-	// when adapted.
+	// a departure until it is acquired; see associateFlightPlan.
 	if s.isLocalArrival(ac.DepartureAirport, ac.ArrivalAirport) {
 		nasFp.ExitFix = db.AirportDisplayId(ac.ArrivalAirport)
 	} else {
 		s.deriveERAMFixPair(&nasFp, ac)
 	}
-	s.applyFixPairAssignment(&nasFp, string(runway))
+
+	// How the departure gets its release is decided when it leaves the
+	// gate; see decideRelease.
+	ac.HoldForRelease = ap.HoldForRelease || exitRoute.HoldForRelease
+	s.assignDepartureController(ac, &nasFp, ap, exitRoute, departureAirport, runway)
 
 	// Adapted scratchpads are per-area, so this must follow the controller
 	// assignment (including fix-pair assignment) above.
@@ -325,46 +322,72 @@ func exitRoutesHaveVariedSIDs(exitRoutes map[av.ExitID]*av.ExitRoute) bool {
 }
 
 // assignDepartureController sets up controller assignments for a departure.
-// It handles two cases:
-//  1. The airport or, failing that, the exit route has a virtual departure
-//     controller -> auto-release, use that controller
-//  2. Human controller -> set contact altitude, use human controller position
+// An explicit virtual departure_controller on the airport or exit route takes
+// precedence; otherwise, for STARS facilities, the fix-pair table determines
+// the owning TCP and whether the departure starts virtual or human.
 func (s *Sim) assignDepartureController(ac *Aircraft, nasFp *FlightPlan,
 	ap *av.Airport, exitRoute *av.ExitRoute, departureAirport av.ICAOAirportCode, runway av.RunwayID) {
-
 	// Departures that start with a virtual controller are already on its
 	// frequency, so they never check in with a departure controller; -1 keeps
 	// them from being mistaken for ones waiting on a /tc point. There's no
 	// human to release them, so they're released automatically.
+	setVirtual := func(ctrl ControlPosition) {
+		nasFp.TrackingController = ctrl
+		nasFp.OwningTCW = s.tcwForPosition(ctrl)
+		ac.ControllerFrequency = ctrl
+		ac.DepartureContactAltitude = -1
+		ac.HoldForRelease = false
+	}
+
+	// When a virtual departure has no bare /ho and its fix-pair assignment did
+	// not pick a human position (or there is no fix-pair table, as in ERAM),
+	// record the first human handoff target along the route so departure lists
+	// and pending-inbound ownership know which human will receive the flight.
+	setVirtualInbound := func() {
+		if !exitRoute.Waypoints.HasHumanHandoff() &&
+			!s.ScenarioDefaultConsolidation.IsHumanPosition(nasFp.InboundHandoffController) {
+			for _, hc := range exitRoute.Waypoints.HandoffControllers() {
+				if s.ScenarioDefaultConsolidation.IsHumanPosition(hc) {
+					nasFp.InboundHandoffController = hc
+					break
+				}
+			}
+		}
+	}
+
 	for _, ctrl := range []ControlPosition{ap.DepartureController, exitRoute.DepartureController} {
 		if ctrl != "" && s.isVirtualController(ctrl) {
-			nasFp.TrackingController = ctrl
-			nasFp.OwningTCW = s.tcwForPosition(ctrl)
-			nasFp.InboundHandoffController = exitRoute.HandoffController
-			ac.ControllerFrequency = ctrl
-			ac.DepartureContactAltitude = -1
-			ac.HoldForRelease = false
+			setVirtual(ctrl)
+			s.applyFixPairAssignment(nasFp, string(runway))
+			setVirtualInbound()
 			return
 		}
 	}
 
-	// Human controller will be first
-	pos := s.ScenarioRootPosition()
-	if tcp := s.GetDepartureController(departureAirport, runway, exitRoute.SID); tcp != "" {
-		pos = tcp
+	if s.applyFixPairAssignment(nasFp, string(runway)) {
+		if s.isVirtualController(nasFp.TrackingController) {
+			setVirtual(nasFp.TrackingController)
+			setVirtualInbound()
+			return
+		}
+	} else {
+		pos := s.ScenarioRootPosition()
+		if tcp := s.GetDepartureController(departureAirport, runway, exitRoute.SID); tcp != "" {
+			pos = tcp
+		}
+		nasFp.TrackingController = pos
+		nasFp.OwningTCW = s.tcwForPosition(pos)
+		nasFp.InboundHandoffController = pos
 	}
 
-	// Set altitude at which aircraft will contact departure control
+	// Human controller will be first: set altitude at which aircraft will
+	// contact departure control.
 	if exitRoute.WaitToContactDeparture {
 		ac.DepartureContactAltitude = 0
 	} else {
 		ac.DepartureContactAltitude = ac.Nav.FlightState.DepartureAirportElevation + 500 + float32(s.Rand.Intn(500))
 		ac.DepartureContactAltitude = min(ac.DepartureContactAltitude, float32(ac.CruiseAltitude))
 	}
-
-	nasFp.TrackingController = pos
-	nasFp.OwningTCW = s.tcwForPosition(pos)
-	nasFp.InboundHandoffController = pos
 }
 
 func (s *Sim) addDepartureToPool(ac *Aircraft, runway av.RunwayID, gateDelay time.Duration) {

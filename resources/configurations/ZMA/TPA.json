@@ -350,8 +350,7 @@
           {
             "fix_pair": ["GBR", "TPA"],
             "tcp": {
-              "FIN": "1F",
-              "NOP,SOP": "1G"
+              "*": "1G"
             }
           },
           {
@@ -375,8 +374,7 @@
           {
             "fix_pair": ["LAR", "TPA"],
             "tcp": {
-              "FIN": "1F",
-              "NOP,SOP": "1E"
+              "*": "1E"
             }
           },
           {
@@ -388,8 +386,7 @@
           {
             "fix_pair": ["*", "TPA"],
             "tcp": {
-              "FIN": "1F",
-              "NOP,SOP": "1W"
+              "*": "1W"
             }
           },
           {

@@ -1833,22 +1833,18 @@
           {
             "fix_pair": ["LAM", "TIX"],
             "tcp": {
-              "DPN,DPS": "1E",
-              "SCN,SCS": "1K",
               "*": "1B"
             }
           },
           {
             "fix_pair": ["LAM", "X21"],
             "tcp": {
-              "SCN,SCS": "1K",
               "*": "1B"
             }
           },
           {
             "fix_pair": ["SNR", "ISM"],
             "tcp": {
-              "SCN,SCS": "1A",
               "*": "1B"
             }
           },
@@ -1927,30 +1923,24 @@
           {
             "fix_pair": ["LAM", "*"],
             "tcp": {
-              "DPN,DPS": "1E",
-              "SCN,SCS": "1A",
               "*": "1B"
             }
           },
           {
             "fix_pair": ["JAR", "*"],
             "tcp": {
-              "SCN,SCS": "1D",
               "*": "1L"
             }
           },
           {
             "fix_pair": ["SHR", "*"],
             "tcp": {
-              "SCN,SCS": "1N",
               "*": "1L"
             }
           },
           {
             "fix_pair": ["RIR", "*"],
             "tcp": {
-              "DPN,DPS": "1E",
-              "SCN,SCS": "1V",
               "*": "1B"
             }
           },
@@ -1958,35 +1948,30 @@
             "fix_pair": ["GRD", "*"],
             "tcp": {
               "FFN,FFS": "1B",
-              "SCN,SCS": "1V",
               "*": "1R"
             }
           },
           {
             "fix_pair": ["PRR", "*"],
             "tcp": {
-              "DPN,DPS,SCN,SCS": "1D",
               "*": "1L"
             }
           },
           {
             "fix_pair": ["JOR", "*"],
             "tcp": {
-              "SCN,SCS": "1D",
               "*": "1L"
             }
           },
           {
             "fix_pair": ["MI2", "*"],
             "tcp": {
-              "SCN,SCS": "1D",
               "*": "1L"
             }
           },
           {
             "fix_pair": ["BAI", "*"],
             "tcp": {
-              "SCN,SCS": "1A",
               "*": "1B"
             }
           },

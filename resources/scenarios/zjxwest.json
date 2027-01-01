@@ -15,67 +15,55 @@
         "17": {
           "CEW": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI INBRD/ho CEW",
-            "handoff_controller": "11"
+            "waypoints": "PENSI INBRD/ho11 CEW"
           },
           "YORUP": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI V198 CDUBB/ho V198 LOXLY YORUP",
-            "handoff_controller": "11"
+            "waypoints": "PENSI V198 CDUBB/ho11 V198 LOXLY YORUP"
           },
           "LOXLY": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI V198 CDUBB/ho V198 LOXLY",
-            "handoff_controller": "11"
+            "waypoints": "PENSI V198 CDUBB/ho11 V198 LOXLY"
           },
           "MGM": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI/ho MGM",
-            "handoff_controller": "11"
+            "waypoints": "PENSI/ho11 MGM"
           }
         },
         "26": {
           "CEW": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI INBRD/ho CEW",
-            "handoff_controller": "11"
+            "waypoints": "PENSI INBRD/ho11 CEW"
           },
           "YORUP": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI V198 CDUBB/ho V198 LOXLY YORUP",
-            "handoff_controller": "11"
+            "waypoints": "PENSI V198 CDUBB/ho11 V198 LOXLY YORUP"
           },
           "LOXLY": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI V198 CDUBB/ho V198 LOXLY",
-            "handoff_controller": "11"
+            "waypoints": "PENSI V198 CDUBB/ho11 V198 LOXLY"
           },
           "MGM": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI/ho MGM",
-            "handoff_controller": "11"
+            "waypoints": "PENSI/ho11 MGM"
           }
         },
         "35": {
           "CEW": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI INBRD/ho CEW",
-            "handoff_controller": "11"
+            "waypoints": "PENSI INBRD/ho11 CEW"
           },
           "YORUP": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI V198 CDUBB/ho V198 LOXLY YORUP",
-            "handoff_controller": "11"
+            "waypoints": "PENSI V198 CDUBB/ho11 V198 LOXLY YORUP"
           },
           "LOXLY": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI V198 CDUBB/ho V198 LOXLY",
-            "handoff_controller": "11"
+            "waypoints": "PENSI V198 CDUBB/ho11 V198 LOXLY"
           },
           "MGM": {
             "cleared_altitude": 23000,
-            "waypoints": "PENSI/ho MGM",
-            "handoff_controller": "11"
+            "waypoints": "PENSI/ho11 MGM"
           }
         }
       },
@@ -211,35 +199,29 @@
         "16": {
           "DEFUN": {
             "cleared_altitude": 23000,
-            "waypoints": "DEFUN/ho CEW",
-            "handoff_controller": "11"
+            "waypoints": "DEFUN/ho11 CEW"
           },
           "RRS": {
             "cleared_altitude": 23000,
-            "waypoints": "RRS/ho GOLLM",
-            "handoff_controller": "11"
+            "waypoints": "RRS/ho11 GOLLM"
           },
           "MGMRY": {
             "cleared_altitude": 23000,
-            "waypoints": "MGMRY/ho RKMRT",
-            "handoff_controller": "11"
+            "waypoints": "MGMRY/ho11 RKMRT"
           }
         },
         "34": {
           "DEFUN": {
             "cleared_altitude": 23000,
-            "waypoints": "DEFUN/ho CEW",
-            "handoff_controller": "11"
+            "waypoints": "DEFUN/ho11 CEW"
           },
           "RRS": {
             "cleared_altitude": 23000,
-            "waypoints": "RRS/ho GOLLM",
-            "handoff_controller": "11"
+            "waypoints": "RRS/ho11 GOLLM"
           },
           "MGMRY": {
             "cleared_altitude": 23000,
-            "waypoints": "MGMRY/ho RKMRT",
-            "handoff_controller": "11"
+            "waypoints": "MGMRY/ho11 RKMRT"
           }
         }
       },
@@ -322,45 +304,37 @@
         "12": {
           "CEW": {
             "cleared_altitude": 23000,
-            "waypoints": "CEW/ho",
-            "handoff_controller": "11"
+            "waypoints": "CEW/ho11"
           },
           "MGMRY": {
             "cleared_altitude": 23000,
-            "waypoints": "MGMRY/ho",
-            "handoff_controller": "11"
+            "waypoints": "MGMRY/ho11"
           },
           "CORKY": {
             "cleared_altitude": 23000,
-            "waypoints": "CORKY/ho",
-            "handoff_controller": "11"
+            "waypoints": "CORKY/ho11"
           },
           "MGM": {
             "cleared_altitude": 23000,
-            "waypoints": "MGM/ho",
-            "handoff_controller": "11"
+            "waypoints": "MGM/ho11"
           }
         },
         "30": {
           "CEW": {
             "cleared_altitude": 23000,
-            "waypoints": "CEW/ho",
-            "handoff_controller": "11"
+            "waypoints": "CEW/ho11"
           },
           "MGMRY": {
             "cleared_altitude": 23000,
-            "waypoints": "MGMRY/ho",
-            "handoff_controller": "11"
+            "waypoints": "MGMRY/ho11"
           },
           "CORKY": {
             "cleared_altitude": 23000,
-            "waypoints": "CORKY/ho",
-            "handoff_controller": "11"
+            "waypoints": "CORKY/ho11"
           },
           "MGM": {
             "cleared_altitude": 23000,
-            "waypoints": "MGM/ho",
-            "handoff_controller": "11"
+            "waypoints": "MGM/ho11"
           }
         }
       },
@@ -471,22 +445,19 @@
         "18": {
           "DEFUN": {
             "cleared_altitude": 10000,
-            "waypoints": "DEFUN/ho",
-            "handoff_controller": "11"
+            "waypoints": "DEFUN/ho11"
           }
         },
         "27": {
           "DEFUN": {
             "cleared_altitude": 10000,
-            "waypoints": "DEFUN/ho",
-            "handoff_controller": "11"
+            "waypoints": "DEFUN/ho11"
           }
         },
         "36": {
           "DEFUN": {
             "cleared_altitude": 10000,
-            "waypoints": "DEFUN/ho",
-            "handoff_controller": "11"
+            "waypoints": "DEFUN/ho11"
           }
         }
       },

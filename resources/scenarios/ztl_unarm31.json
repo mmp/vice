@@ -30,28 +30,24 @@
           "ESTRR": {
             "cleared_altitude": 16000,
             "sid": "ESTRR8",
-            "handoff_controller": "31",
-            "waypoint_actions": { "GINNN": "ho" }
+            "waypoint_actions": { "GINNN": "ho31" }
           },
           "BOBZY": {
             "cleared_altitude": 16000,
             "sid": "BOBZY8",
-            "handoff_controller": "31",
-            "waypoint_actions": { "LACHN": "ho" }
+            "waypoint_actions": { "LACHN": "ho31" }
           }
         },
         "1L": {
           "ESTRR": {
             "cleared_altitude": 16000,
             "sid": "ESTRR8",
-            "handoff_controller": "31",
-            "waypoint_actions": { "GINNN": "ho" }
+            "waypoint_actions": { "GINNN": "ho31" }
           },
           "BOBZY": {
             "cleared_altitude": 16000,
             "sid": "BOBZY8",
-            "handoff_controller": "31",
-            "waypoint_actions": { "LACHN": "ho" }
+            "waypoint_actions": { "LACHN": "ho31" }
           }
         }
       },
@@ -138,15 +134,13 @@
             "assigned_altitude": 10000,
             "sid": "BIMMR3",
             "is_rnav": true,
-            "waypoints": "ZNTRM ZZCAR/s250/ho",
-            "handoff_controller": "31"
+            "waypoints": "ZNTRM ZZCAR/s250/ho31"
           },
           "JLENA": {
             "assigned_altitude": 10000,
             "sid": "BWALL2",
             "is_rnav": true,
-            "waypoints": "HALJO ALYSA/ho",
-            "handoff_controller": "31"
+            "waypoints": "HALJO ALYSA/ho31"
           }
         }
       },

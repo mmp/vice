@@ -131,16 +131,14 @@
       "departure_routes": {
         "27L": {
           "MXE": {
-            "handoff_controller": "25",
             "cleared_altitude": 10000,
             "sid": "PHL4",
-            "waypoints": "KPHL-9R/ho MXE"
+            "waypoints": "KPHL-9R/ho25 MXE"
           },
           "STOEN": {
-            "handoff_controller": "25",
             "cleared_altitude": 10000,
             "sid": "PHL4",
-            "waypoints": "KPHL-9R/ho STOEN"
+            "waypoints": "KPHL-9R/ho25 STOEN"
           }
         }
       },

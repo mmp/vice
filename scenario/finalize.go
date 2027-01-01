@@ -313,6 +313,18 @@ func (sg *Group) Finalize(e *util.ErrorLogger, catalogs map[string]map[string]*C
 		ap.Finalize(name, sg, sg.NmPerLongitude, sg.MagneticVariation,
 			sg.FacilityConfig.ControlPositions, sg.FacilityConfig.FacilityAdaptation.Scratchpads, sg.Airports,
 			sg.FacilityConfig.FacilityAdaptation.CheckScratchpad, historicalSTARs[name], e)
+		if sg.FacilityConfig.FacilityAdaptation.FixPairConfiguration == nil {
+			for rwy, exitRoutes := range ap.DepartureRoutes {
+				for exit, routes := range exitRoutes {
+					for _, route := range routes {
+						if route.Waypoints.HasHumanHandoff() {
+							e.ErrorString(`departure route %s/%s has bare "/ho" but facility has no "fix_pair_configuration"; use "/hoPOS"`,
+								rwy, exit)
+						}
+					}
+				}
+			}
+		}
 		e.Pop()
 	}
 
@@ -362,6 +374,9 @@ func (sg *Group) Finalize(e *util.ErrorLogger, catalogs map[string]map[string]*C
 			flow.Arrivals[i].HistoricalProcedure = sg.HistoricalScenario
 			flow.Arrivals[i].Finalize(sg, sg.NmPerLongitude, sg.MagneticVariation,
 				sg.Airports, sg.FacilityConfig.ControlPositions, sg.FacilityConfig.FacilityAdaptation.CheckScratchpad, e)
+			if sg.FacilityConfig.FacilityAdaptation.FixPairConfiguration == nil && flow.Arrivals[i].InitialController == "" {
+				e.ErrorString(`"initial_controller" missing`)
+			}
 			checkArrivalSpawnAltitude(flow.Arrivals[i], e)
 			if wp, ok := flow.Arrivals[i].FirstWaypoint(); ok {
 				checkSpawnDistance(sg, wp, e)
@@ -370,6 +385,9 @@ func (sg *Group) Finalize(e *util.ErrorLogger, catalogs map[string]map[string]*C
 		for i := range flow.Overflights {
 			flow.Overflights[i].Finalize(sg, sg.NmPerLongitude, sg.MagneticVariation,
 				sg.Airports, sg.FacilityConfig.ControlPositions, sg.FacilityConfig.FacilityAdaptation.CheckScratchpad, e)
+			if sg.FacilityConfig.FacilityAdaptation.FixPairConfiguration == nil && flow.Overflights[i].InitialController == "" {
+				e.ErrorString(`Must specify "initial_controller".`)
+			}
 			if wps := flow.Overflights[i].Waypoints; len(wps) > 0 {
 				checkSpawnDistance(sg, wps[0], e)
 			}

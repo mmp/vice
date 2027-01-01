@@ -21,13 +21,11 @@
         "18": {
           "ESTRR": {
             "cleared_altitude": 11000,
-            "waypoints": "GINNN/ho ESTRR",
-            "handoff_controller": "30"
+            "waypoints": "GINNN/ho30 ESTRR"
           },
           "BOBZY": {
             "cleared_altitude": 11000,
-            "waypoints": "LACHN/ho YNGUN BOBZY",
-            "handoff_controller": "30"
+            "waypoints": "LACHN/ho30 YNGUN BOBZY"
           }
         }
       },

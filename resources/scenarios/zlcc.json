@@ -49,75 +49,67 @@
             "assigned_altitude": 23000,
             "sid": "CGULL1",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h280/@a4631+",
             "waypoint_actions": {
-              "CORVR": "ho"
+              "CORVR": "ho44"
             }
           },
           "KROST,MLF,WINEN": {
             "assigned_altitude": 23000,
             "sid": "ARCHZ1",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h260/@a8700+",
             "waypoint_actions": {
-              "SCANT": "ho"
+              "SCANT": "ho44"
             }
           },
           "BAM,MVA": {
             "assigned_altitude": 15000,
             "sid": "DEZRT2",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h280/@a7200+",
             "waypoint_actions": {
-              "DURCH": "ho"
+              "DURCH": "ho44"
             }
           },
           "EKR": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.EKR",
             "waypoint_actions": {
-              "UPJAR": "ho"
+              "UPJAR": "ho44"
             }
           },
           "HOLTR": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.HOLTR",
             "waypoint_actions": {
-              "KLOUD": "ho"
+              "KLOUD": "ho44"
             }
           },
           "KIERA": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.KIERA",
             "waypoint_actions": {
-              "LOFOG": "ho"
+              "LOFOG": "ho44"
             }
           },
           "OCS": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.OCS",
             "waypoint_actions": {
-              "SPINE": "ho"
+              "SPINE": "ho44"
             }
           },
           "PERTY": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.PERTY",
             "waypoint_actions": {
-              "HERTS": "ho"
+              "HERTS": "ho44"
             }
           }
         },
@@ -126,75 +118,67 @@
             "assigned_altitude": 23000,
             "sid": "CGULL1",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h280/@a4631+",
             "waypoint_actions": {
-              "CORVR": "ho"
+              "CORVR": "ho44"
             }
           },
           "KROST,MLF,WINEN": {
             "assigned_altitude": 23000,
             "sid": "ARCHZ1",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h260/@a8700+",
             "waypoint_actions": {
-              "SCANT": "ho"
+              "SCANT": "ho44"
             }
           },
           "BAM,MVA": {
             "assigned_altitude": 15000,
             "sid": "DEZRT2",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h280/@a7200+",
             "waypoint_actions": {
-              "DURCH": "ho"
+              "DURCH": "ho44"
             }
           },
           "EKR": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.EKR",
             "waypoint_actions": {
-              "UPJAR": "ho"
+              "UPJAR": "ho44"
             }
           },
           "HOLTR": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.HOLTR",
             "waypoint_actions": {
-              "KLOUD": "ho"
+              "KLOUD": "ho44"
             }
           },
           "KIERA": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.KIERA",
             "waypoint_actions": {
-              "LOFOG": "ho"
+              "LOFOG": "ho44"
             }
           },
           "OCS": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.OCS",
             "waypoint_actions": {
-              "SPINE": "ho"
+              "SPINE": "ho44"
             }
           },
           "PERTY": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.PERTY",
             "waypoint_actions": {
-              "HERTS": "ho"
+              "HERTS": "ho44"
             }
           }
         },
@@ -203,75 +187,67 @@
             "assigned_altitude": 23000,
             "sid": "CGULL1",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h280/@a4631+",
             "waypoint_actions": {
-              "CORVR": "ho"
+              "CORVR": "ho44"
             }
           },
           "BCE,EHK,EYELO,KIMMR,KROST": {
             "assigned_altitude": 23000,
             "sid": "ZIONZ1",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h160/@a4631+",
             "waypoint_actions": {
-              "HOPTO": "ho"
+              "HOPTO": "ho44"
             }
           },
           "BAM,MVA": {
             "assigned_altitude": 15000,
             "sid": "DEZRT2",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h280/@a7200+",
             "waypoint_actions": {
-              "DURCH": "ho"
+              "DURCH": "ho44"
             }
           },
           "EKR": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.EKR",
             "waypoint_actions": {
-              "UPJAR": "ho"
+              "UPJAR": "ho44"
             }
           },
           "HOLTR": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.HOLTR",
             "waypoint_actions": {
-              "KLOUD": "ho"
+              "KLOUD": "ho44"
             }
           },
           "KIERA": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.KIERA",
             "waypoint_actions": {
-              "LOFOG": "ho"
+              "LOFOG": "ho44"
             }
           },
           "OCS": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.OCS",
             "waypoint_actions": {
-              "SPINE": "ho"
+              "SPINE": "ho44"
             }
           },
           "PERTY": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.PERTY",
             "waypoint_actions": {
-              "HERTS": "ho"
+              "HERTS": "ho44"
             }
           }
         },
@@ -280,75 +256,67 @@
             "assigned_altitude": 23000,
             "sid": "CGULL1",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h280/@a4631+",
             "waypoint_actions": {
-              "CORVR": "ho"
+              "CORVR": "ho44"
             }
           },
           "BCE,EHK,EYELO,KIMMR,KROST": {
             "assigned_altitude": 23000,
             "sid": "ZIONZ1",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h160/@a4631+",
             "waypoint_actions": {
-              "HOPTO": "ho"
+              "HOPTO": "ho44"
             }
           },
           "BAM,MVA": {
             "assigned_altitude": 15000,
             "sid": "DEZRT2",
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "climbout_actions": "h280/@a7200+",
             "waypoint_actions": {
-              "DURCH": "ho"
+              "DURCH": "ho44"
             }
           },
           "EKR": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.EKR",
             "waypoint_actions": {
-              "UPJAR": "ho"
+              "UPJAR": "ho44"
             }
           },
           "HOLTR": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.HOLTR",
             "waypoint_actions": {
-              "KLOUD": "ho"
+              "KLOUD": "ho44"
             }
           },
           "KIERA": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.KIERA",
             "waypoint_actions": {
-              "LOFOG": "ho"
+              "LOFOG": "ho44"
             }
           },
           "OCS": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.OCS",
             "waypoint_actions": {
-              "SPINE": "ho"
+              "SPINE": "ho44"
             }
           },
           "PERTY": {
             "assigned_altitude": 23000,
             "departure_controller": "Q1K",
-            "handoff_controller": "44",
             "sid": "RUGGD3.PERTY",
             "waypoint_actions": {
-              "HERTS": "ho"
+              "HERTS": "ho44"
             }
           }
         }

@@ -3106,40 +3106,32 @@
         "20R": {
           "MISEN,BEALE": {
             "cleared_altitude": 8000,
-            "departure_controller": "4Y",
-            "handoff_controller": "6X",
             "sid": "FINZZ3",
             "is_rnav": true,
-            "waypoints": "KSNA-2L/h196/@crs175 STREL/a5000-/ho DOLLF/a8000- FINZZ/a10000+ CAHIL/a15000+ ZOOMM/a16000+ SEBBY PLAYY ARCUS"
+            "waypoints": "KSNA-2L/h196/@crs175 STREL/a5000-/ho6X DOLLF/a8000- FINZZ/a10000+ CAHIL/a15000+ ZOOMM/a16000+ SEBBY PLAYY ARCUS"
           },
           "IKAYE": {
             "cleared_altitude": 14000,
-            "departure_controller": "4Y",
-            "handoff_controller": "6X",
             "sid": "HHERO3",
             "is_rnav": true,
             "waypoint_actions": {
-              "STREL": "ho"
+              "STREL": "ho6X"
             }
           },
           "OROSZ": {
             "cleared_altitude": 14000,
-            "departure_controller": "4Y",
-            "handoff_controller": "6X",
             "sid": "HHERO3",
             "is_rnav": true,
             "waypoint_actions": {
-              "STREL": "ho"
+              "STREL": "ho6X"
             }
           },
           "EHF": {
             "cleared_altitude": 14000,
-            "departure_controller": "4Y",
-            "handoff_controller": "6X",
             "sid": "HHERO3",
             "is_rnav": true,
             "waypoint_actions": {
-              "STREL": "ho"
+              "STREL": "ho6X"
             }
           }
         },
@@ -3147,10 +3139,9 @@
           "BEALE.N,MISEN.N": {
             "cleared_altitude": 12000,
             "departure_controller": "4A",
-            "handoff_controller": "6X",
             "sid": "HOBOW3",
             "is_rnav": true,
-            "waypoint_actions": { "KLNCH": "ho" }
+            "waypoint_actions": { "KLNCH": "ho6X" }
           },
           "HHERO": {
             "cleared_altitude": 20000,
@@ -4307,7 +4298,7 @@
     "OCEAN3": {
       "arrivals": [
         {
-          "waypoints": "N033.11.40.502,W117.02.07.853 N033.12.14.175,W117.06.59.375/ho4Y VISTA CYNDE OCN/a12000 N033.15.10.052,W117.27.56.843/d7000 N033.21.02.974,W117.51.08.756/ho BIGJO SHILY DOYLE EXERT MERMA",
+          "waypoints": "N033.11.40.502,W117.02.07.853 N033.12.14.175,W117.06.59.375/ho4Y VISTA CYNDE OCN/a12000 N033.15.10.052,W117.27.56.843/d7000 N033.21.02.974,W117.51.08.756/ho6K BIGJO SHILY DOYLE EXERT MERMA",
           "star": "OCEAN3",
           "initial_controller": "C12",
           "initial_altitude": 18000,

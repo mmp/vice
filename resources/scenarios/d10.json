@@ -1652,61 +1652,51 @@
           "NELYN,ACT,HOARY,SAT": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a6000-8000 CHMPZ/a8000+ NELYN/a17000-23000 ACT"
           },
           "JASPA,WINDU": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a6000-8000 MOLES/a8000 JASPA/a17000-23000 WINDU"
           },
           "ARDIA,ELLVR,CLL": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a6000-8000 BGTEX/a8000 ARDIA/a17000-23000 ELLVR"
           },
           "DARTZ,BRDEN,TORNN,BILEE,TNV": {
             "cleared_altitude": 23000,
             "sid": "CURLO6",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a6000-8000 FIKTI/a8000 DARTZ/a17000-23000 BRDEN"
           },
           "WSTEX": {
             "cleared_altitude": 23000,
             "sid": "KKITY5",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a8000 KKITY/a17000-23000 RBBIT LYNDE"
           },
           "DOSXX,CIKAN": {
             "cleared_altitude": 23000,
             "sid": "KKITY5",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a8000 KKITY/a17000-23000 RBBIT LYNDE WSTEX"
           },
           "ALIAN": {
             "cleared_altitude": 23000,
             "sid": "KKITY5",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a8000 KKITY/a17000-23000 RBBIT FUMED"
           },
           "BRHMA": {
             "cleared_altitude": 23000,
             "sid": "KKITY5",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a8000 KKITY/a17000-23000 ROOOO RUFFS KATZZ"
           },
           "HULZE": {
             "cleared_altitude": 23000,
             "sid": "KKITY5",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a8000 KKITY/a17000-23000 TYGGR DBLSS HRPER"
           },
           "HUDAD": {
             "cleared_altitude": 23000,
             "sid": "KKITY5",
-            "departure_controller": "1L",
             "waypoints": "32.8353,-96.8450/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 CURLO/a8000 KKITY/a17000-23000 PGLET MUTEE"
           }
         },
@@ -1714,79 +1704,66 @@
           "BSKAT": {
             "cleared_altitude": 23000,
             "sid": "LNDRE5",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 ZERLU/a17000-23000 SWDIA ZACHH"
           },
           "LOOSE": {
             "cleared_altitude": 23000,
             "sid": "LNDRE5",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 TRRCH/a17000-23000 JAYXX TRYTN"
           },
           "FORCK": {
             "cleared_altitude": 23000,
             "sid": "LNDRE5",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 HANUH/a17000-23000 LYING"
           },
           "MRSSH": {
             "cleared_altitude": 23000,
             "sid": "LNDRE5",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 THHOR/a17000-23000 JJANE"
           },
           "ZALEA,BDDAY": {
             "cleared_altitude": 23000,
             "sid": "LNDRE5",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 THHOR/a17000-23000 JJANE MRSSH"
           },
           "ADM": {
             "cleared_altitude": 23000,
             "sid": "SWTSR7",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 SWTSR/a9000-17000 LOWGN/a17000-23000 ADM/h360"
           },
           "ROLLS": {
             "cleared_altitude": 23000,
             "sid": "SWTSR7",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 SWTSR/a9000-17000 LOWGN/a17000-23000 ADM MRMAC"
           },
           "BLECO": {
             "cleared_altitude": 23000,
             "sid": "SWTSR7",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 SWTSR/a9000-17000 BLECO/a17000-23000/h360"
           },
           "ZEMMA,TUL,IRW": {
             "cleared_altitude": 23000,
             "sid": "SWTSR7",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 SWTSR/a9000-17000 BLECO/a17000-23000 ZEMMA"
           },
           "GRABE": {
             "cleared_altitude": 23000,
             "sid": "SWTSR7",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 SWTSR/a9000-17000 GRABE/a17000-23000/h360"
           },
           "EAKER,OKM": {
             "cleared_altitude": 23000,
             "sid": "SWTSR7",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 SWTSR/a9000-17000 GRABE/a17000-23000 EAKER"
           },
           "AKUNA": {
             "cleared_altitude": 23000,
             "sid": "SWTSR7",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 SWTSR/a9000-17000 AKUNA/a17000-23000/h360"
           },
           "TIKYS,MLC": {
             "cleared_altitude": 23000,
             "sid": "SWTSR7",
-            "departure_controller": "1L",
             "waypoints": "32.8436,-96.8409/a100- DRSET/a4000-6000 HAYZZ/a6000-8000 SHRAM/a7000-8000 LNDRE/a7000-11000 SWTSR/a9000-17000 AKUNA/a17000-23000 TIKYS"
           }
         },
@@ -1794,61 +1771,51 @@
           "BSKAT": {
             "cleared_altitude": 25000,
             "sid": "EMMTT4",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 EMMTT/a6000+ ZERLU/a17000+ SWDIA ZACHH"
           },
           "LOOSE": {
             "cleared_altitude": 25000,
             "sid": "EMMTT4",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 EMMTT/a6000+ TRRCH/a17000+ JAYXX TRYTN"
           },
           "FORCK": {
             "cleared_altitude": 25000,
             "sid": "EMMTT4",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 EMMTT/a6000+ HANUH/a17000+ LYING FORCK"
           },
           "MRSSH": {
             "cleared_altitude": 25000,
             "sid": "EMMTT4",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 EMMTT/a6000+ THHOR/a17000+ JJANE"
           },
           "ZALEA,BDDAY": {
             "cleared_altitude": 25000,
             "sid": "EMMTT4",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 EMMTT/a6000+ THHOR/a17000+ JJANE MRSSH"
           },
           "ADM": {
             "cleared_altitude": 23000,
             "sid": "ESNYE7",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 JYMME/a5000 BAETZ/a6000 ESNYE/a6000+ LANEE LOWGN/a17000+ ADM"
           },
           "ROLLS": {
             "cleared_altitude": 23000,
             "sid": "ESNYE7",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 JYMME/a5000 BAETZ/a6000 ESNYE/a6000+ LANEE LOWGN/a17000+ ADM MRMAC "
           },
           "BLECO,ZEMMA,TUL,IRW": {
             "cleared_altitude": 23000,
             "sid": "ESNYE7",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 JYMME/a5000 BAETZ/a6000 ESNYE/a6000+ LANEE BLECO/a17000+ ZEMMA"
           },
           "GRABE,EAKER,OKM": {
             "cleared_altitude": 23000,
             "sid": "ESNYE7",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 JYMME/a5000 BAETZ/a6000 ESNYE/a6000+ GRABE/a17000+ EAKER"
           },
           "AKUNA,TIKYS,MLC": {
             "cleared_altitude": 23000,
             "sid": "ESNYE7",
-            "departure_controller": "1L",
             "waypoints": "32.8565,-96.8560/a100- BARYY/a3000+/s230 WIGIS/a4000+/s240 JYMME/a5000 BAETZ/a6000 ESNYE/a6000+ AKUNA/a17000+ TIKYS"
           }
         },
@@ -1862,91 +1829,76 @@
           "JASPA,WINDU": {
             "cleared_altitude": 25000,
             "sid": "RAMBL6",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ JASPA/a17000+ WINDU"
           },
           "ARDIA": {
             "cleared_altitude": 25000,
             "sid": "RAMBL6",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ ARDIA/a17000+ ELLVR CLL"
           },
           "DARTZ,BRDEN,TORNN": {
             "cleared_altitude": 25000,
             "sid": "RAMBL6",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ DARTZ/a17000+ BRDEN"
           },
           "HOARY": {
             "cleared_altitude": 25000,
             "sid": "RAMBL6",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ NELYN/a17000+ ACT PRIZE"
           },
           "SAT": {
             "cleared_altitude": 25000,
             "sid": "RAMBL6",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ NELYN/a17000+ ACT PRIZE HOARY"
           },
           "ELLVR": {
             "cleared_altitude": 25000,
             "sid": "RAMBL6",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ ARDIA/a17000+ ELLVR"
           },
           "CLL": {
             "cleared_altitude": 25000,
             "sid": "RAMBL6",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ ARDIA/a17000 ELLVR"
           },
           "BILEE": {
             "cleared_altitude": 25000,
             "sid": "RAMBL6",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ DARTZ/a17000+ BRDEN TORNN"
           },
           "TNV": {
             "cleared_altitude": 25000,
             "sid": "RAMBL6",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ DARTZ/a17000+ BRDEN TORNN BILEE"
           },
           "WSTEX": {
             "cleared_altitude": 23000,
             "sid": "SNSET4",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ SNSET RBBIT/a17000+ LYNDE"
           },
           "DOSXX,CIKAN": {
             "cleared_altitude": 23000,
             "sid": "SNSET4",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ SNSET RBBIT/a17000+ LYNDE WSTEX"
           },
           "ALIAN": {
             "cleared_altitude": 23000,
             "sid": "SNSET4",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ SNSET RBBIT/a17000+ FUMED"
           },
           "BRHMA": {
             "cleared_altitude": 23000,
             "sid": "SNSET4",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ SNSET ROOOO/a17000+ RUFFS KATZZ"
           },
           "HULZE": {
             "cleared_altitude": 23000,
             "sid": "SNSET4",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ SNSET TYGGR/a17000+ DBLSS HRPER"
           },
           "HUDAD": {
             "cleared_altitude": 23000,
             "sid": "SNSET4",
-            "departure_controller": "1L",
             "waypoints": "32.8495,-96.8613/a100- NNOLN/a4000-7000/s230 ARILE/a5000+/s240 XPRES/a9000- RAMBL/a10000+ SNSET PGLET/a17000+ MUTEE"
           }
         }
@@ -7920,7 +7872,7 @@
       "arrivals": [
         {
           "spawn": "KNEAD",
-          "waypoint_actions": { "KNEAD": "ho1S", "REDDN": "tc", "RVLEY": "ho" },
+          "waypoint_actions": { "KNEAD": "ho1S", "REDDN": "tc", "RVLEY": "ho1S" },
           "star": "BACHR4",
           "initial_controller": "C62",
           "initial_altitude": 11000,
@@ -7954,7 +7906,7 @@
       "arrivals": [
         {
           "spawn": "ANGST",
-          "waypoint_actions": { "ANGST": "ho" },
+          "waypoint_actions": { "ANGST": "ho1S" },
           "star": "BACHR4",
           "initial_controller": "1M",
           "initial_altitude": 27000,
@@ -8115,7 +8067,7 @@
       "arrivals": [
         {
           "spawn": "BEREE",
-          "waypoint_actions": { "BEREE": "ho", "DIETZ": "tc" },
+          "waypoint_actions": { "BEREE": "ho1J", "DIETZ": "tc" },
           "star": "BEREE3",
           "initial_controller": "1E",
           "initial_altitude": 21000,
@@ -8179,7 +8131,7 @@
       "arrivals": [
         {
           "spawn": "BEREE",
-          "waypoint_actions": { "BEREE": "ho", "DIETZ": "tc" },
+          "waypoint_actions": { "BEREE": "ho1J", "DIETZ": "tc" },
           "star": "BEREE3",
           "initial_controller": "1E",
           "initial_altitude": 21000,
@@ -8341,7 +8293,7 @@
       "arrivals": [
         {
           "spawn": "BOOVE",
-          "waypoint_actions": { "BOOVE": "ho", "DELMO": "tc" },
+          "waypoint_actions": { "BOOVE": "ho1G", "DELMO": "tc" },
           "star": "BOOVE7",
           "initial_controller": "1W",
           "initial_altitude": 19000,
@@ -8492,10 +8444,9 @@
       "arrivals": [
         {
           "spawn": "BRDJE",
-          "waypoint_actions": { "BRDJE": "ho", "STONZ": "tc" },
+          "waypoint_actions": { "BRDJE": "ho1J", "STONZ": "tc" },
           "star_feeds": ["BRDJE5", "CAINE2", "DAWGZ2", "FINGR1", "SEEVR4"],
           "star": "BRDJE5",
-          "initial_controller": "1E",
           "initial_altitude": 18000,
           "initial_speed": 280,
           "expect_approach": "I5C",
@@ -8684,10 +8635,9 @@
     "BRDJE5.NORTHWEST_FINALS_31R": {
       "arrivals": [
         {
-          "waypoints": "BRDJE/a17000-19000/s280/ho COVIE/a17000- LEMYN/a13000-15000/s270 PITHY/a12000-13000/s240 STONZ/a12000/h125/s210/tc N032.45.02.925,W096.39.25.466/a7000/h125",
+          "waypoints": "BRDJE/a17000-19000/s280/ho1G COVIE/a17000- LEMYN/a13000-15000/s270 PITHY/a12000-13000/s240 STONZ/a12000/h125/s210/tc N032.45.02.925,W096.39.25.466/a7000/h125",
           "star_feeds": ["BRDJE5", "CAINE2", "DAWGZ2", "FINGR1", "SEEVR4"],
           "star": "BRDJE5",
-          "initial_controller": "1E",
           "initial_altitude": 18000,
           "initial_speed": 280,
           "expect_approach": "I1R",
@@ -8877,10 +8827,9 @@
       "arrivals": [
         {
           "spawn": "BRDJE",
-          "waypoint_actions": { "BRDJE": "ho", "STONZ": "tc" },
+          "waypoint_actions": { "BRDJE": "ho1J", "STONZ": "tc" },
           "star_feeds": ["BRDJE5", "CAINE2", "DAWGZ2", "FINGR1", "SEEVR4"],
           "star": "BRDJE5",
-          "initial_controller": "1E",
           "initial_altitude": 18000,
           "initial_speed": 280,
           "expect_approach": "I5R",
@@ -9203,7 +9152,7 @@
       "arrivals": [
         {
           "spawn": "PUNKY",
-          "waypoint_actions": { "KNEAD": "ho", "PUNKY": "ho1M", "SCOPS": "tc" },
+          "waypoint_actions": { "KNEAD": "ho1S", "PUNKY": "ho1M", "SCOPS": "tc" },
           "star": "DRYYE2",
           "initial_controller": "C62",
           "initial_altitude": 17000,
@@ -9674,7 +9623,7 @@
     "HERBZ2.DS_NF": {
       "arrivals": [
         {
-          "waypoints": "JTROE/a16000+/ho1N MASTY/a16000+ GREGS/a10000-11100/s250 GUUCH/a6000-8000 HERBZ/a6000/s240 CROEW/a5000/s240/ho HIBIL/a4000 HUDIL/h190/tc",
+          "waypoints": "JTROE/a16000+/ho1N MASTY/a16000+ GREGS/a10000-11100/s250 GUUCH/a6000-8000 HERBZ/a6000/s240 CROEW/a5000/s240/ho1N HIBIL/a4000 HUDIL/h190/tc",
           "star": "HERBZ2",
           "initial_controller": "C75",
           "initial_altitude": 17000,
@@ -9720,7 +9669,7 @@
           }
         },
         {
-          "waypoints": "JTROE/a16000+/ho1N MASTY/a16000+ GREGS/a10000-11100/s250 GUUCH/a6000-8000 HERBZ/a6000/s240 CROEW/a5000/s240/ho HIBIL/a3000 HUDIL/h175/tc",
+          "waypoints": "JTROE/a16000+/ho1N MASTY/a16000+ GREGS/a10000-11100/s250 GUUCH/a6000-8000 HERBZ/a6000/s240 CROEW/a5000/s240/ho1N HIBIL/a3000 HUDIL/h175/tc",
           "star": "HERBZ2",
           "initial_controller": "C75",
           "initial_altitude": 17000,
@@ -10111,10 +10060,9 @@
       "arrivals": [
         {
           "spawn": "VKTRY",
-          "waypoint_actions": { "SILER": "tc", "VKTRY": "ho" },
+          "waypoint_actions": { "SILER": "tc", "VKTRY": "ho1H" },
           "star_feeds": ["GIBBI2", "JOVEM6", "SHAAM2", "VKTRY2"],
           "star": "JOVEM6",
-          "initial_controller": "1W",
           "initial_altitude": 17000,
           "initial_speed": 280,
           "expect_approach": "I6L",
@@ -10169,10 +10117,9 @@
     "JOVEM6.NORTHWEST_FINALS_31L": {
       "arrivals": [
         {
-          "waypoints": "VKTRY/a15000-18000/s280/ho JOVEM/a13000-15000/s270 MSSLE/a12000/s240 SILER/a12000/s210 KBOOM/a9000/s210/h135/tc",
+          "waypoints": "VKTRY/a15000-18000/s280/ho1H JOVEM/a13000-15000/s270 MSSLE/a12000/s240 SILER/a12000/s210 KBOOM/a9000/s210/h135/tc",
           "star_feeds": ["GIBBI2", "JOVEM6", "SHAAM2", "VKTRY2"],
           "star": "JOVEM6",
-          "initial_controller": "1W",
           "initial_altitude": 17000,
           "initial_speed": 280,
           "expect_approach": "R1L",
@@ -10744,7 +10691,6 @@
           "spawn": "HAPNS",
           "waypoint_actions": { "ORVLL": "ho" },
           "star": "REDDN4",
-          "initial_controller": "1S",
           "initial_altitude": 26000,
           "initial_speed": 290,
           "expect_approach": null,
@@ -10875,7 +10821,7 @@
     "REEKO3_MN_NF": {
       "arrivals": [
         {
-          "waypoints": "GEEMC/ho1M PURRS/a6000 DODJE REEKO SWVAY SCOPS/a6000/ho UCCOL",
+          "waypoints": "GEEMC/ho1M PURRS/a6000 DODJE REEKO SWVAY SCOPS/a6000/ho1M UCCOL",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 7000,
@@ -10898,7 +10844,7 @@
           }
         },
         {
-          "waypoints": "GEEMC/ho1M PURRS/a8000 DODJE REEKO/ho SWVAY SCOPS STURN/a6000 IMIDE/tc WOBOS",
+          "waypoints": "GEEMC/ho1M PURRS/a8000 DODJE REEKO/ho1M SWVAY SCOPS STURN/a6000 IMIDE/tc WOBOS",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 8000,
@@ -10921,7 +10867,7 @@
     "REEKO3_MS_NF": {
       "arrivals": [
         {
-          "waypoints": "GEEMC/ho1S PURRS/a8000 DODJE REEKO/ho SWVAY/a6000/h265/ho",
+          "waypoints": "GEEMC/ho1S PURRS/a8000 DODJE REEKO/ho1M SWVAY/a6000/h265/ho1M",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 8000,
@@ -10966,7 +10912,7 @@
           }
         },
         {
-          "waypoints": "GEEMC/ho1S PURRS/a8000 DODJE REEKO/ho SWVAY/a6000/h265/ho",
+          "waypoints": "GEEMC/ho1S PURRS/a8000 DODJE REEKO/ho1M SWVAY/a6000/h265/ho1M",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 8000,
@@ -10988,7 +10934,7 @@
     "REEKO3_MN_SF": {
       "arrivals": [
         {
-          "waypoints": "GEEMC/ho1M PURRS/a6000 DODJE REEKO SWVAY SCOPS/a6000/ho UCCOL",
+          "waypoints": "GEEMC/ho1M PURRS/a6000 DODJE REEKO SWVAY SCOPS/a6000/ho1M UCCOL",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 12000,
@@ -11028,7 +10974,7 @@
           }
         },
         {
-          "waypoints": "GEEMC/ho1M PURRS/a8000 DODJE REEKO/ho SWVAY SCOPS/a6000 N032.27.44.401,W097.10.41.052 N032.38.55.295,W097.16.45.413 N032.48.38.339,W097.16.46.045/h360/tc",
+          "waypoints": "GEEMC/ho1M PURRS/a8000 DODJE REEKO/ho1M SWVAY SCOPS/a6000 N032.27.44.401,W097.10.41.052 N032.38.55.295,W097.16.45.413 N032.48.38.339,W097.16.46.045/h360/tc",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 12000,
@@ -11050,7 +10996,7 @@
     "REEKO3_MS_SF": {
       "arrivals": [
         {
-          "waypoints": "GEEMC/ho1S PURRS/a6000 DODJE REEKO/ho SWVAY SCOPS/h265",
+          "waypoints": "GEEMC/ho1S PURRS/a6000 DODJE REEKO/ho1M SWVAY SCOPS/h265",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 12000,
@@ -11072,7 +11018,7 @@
           }
         },
         {
-          "waypoints": "GEEMC/ho1S PURRS/a6000 DODJE REEKO/ho SWVAY SCOPS/h265",
+          "waypoints": "GEEMC/ho1S PURRS/a6000 DODJE REEKO/ho1M SWVAY SCOPS/h265",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 12000,
@@ -11107,7 +11053,7 @@
           }
         },
         {
-          "waypoints": "GEEMC/ho1S PURRS/a6000 DODJE REEKO/ho SWVAY SCOPS/h265",
+          "waypoints": "GEEMC/ho1S PURRS/a6000 DODJE REEKO/ho1M SWVAY SCOPS/h265",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 12000,
@@ -11125,7 +11071,7 @@
           }
         },
         {
-          "waypoints": "GEEMC/ho1S PURRS/a6000 DODJE REEKO/ho SWVAY SCOPS/h265",
+          "waypoints": "GEEMC/ho1S PURRS/a6000 DODJE REEKO/ho1M SWVAY SCOPS/h265",
           "star": "REEKO3",
           "initial_controller": "C29",
           "initial_altitude": 12000,
@@ -11565,9 +11511,8 @@
       "arrivals": [
         {
           "spawn": "SEEVR",
-          "waypoint_actions": { "SEEVR": "ho" },
+          "waypoint_actions": { "SEEVR": "ho1H" },
           "star": "SEEVR4",
-          "initial_controller": "1E",
           "initial_altitude": 14000,
           "initial_speed": 290,
           "expect_approach": "I7L",
@@ -11743,9 +11688,8 @@
       "arrivals": [
         {
           "spawn": "SEEVR",
-          "waypoint_actions": { "SEEVR": "ho" },
+          "waypoint_actions": { "SEEVR": "ho1H" },
           "star": "SEEVR4",
-          "initial_controller": "1E",
           "initial_altitude": 14000,
           "initial_speed": 290,
           "expect_approach": "I7C",
@@ -12025,7 +11969,7 @@
     "SWVAY4_DN_NF_PROP": {
       "arrivals": [
         {
-          "waypoints": "DRYYE/ho1S SCOPS FIKTI TACKE/h030/ho",
+          "waypoints": "DRYYE/ho1S SCOPS FIKTI TACKE/h030/ho1S",
           "star": "SWVAY4",
           "initial_controller": "C62",
           "initial_altitude": 3000,
@@ -12043,7 +11987,7 @@
           }
         },
         {
-          "waypoints": "DRYYE/ho1S SCOPS FIKTI TACKE/h030/ho",
+          "waypoints": "DRYYE/ho1S SCOPS FIKTI TACKE/h030/ho1S",
           "star": "SWVAY4",
           "initial_controller": "C62",
           "initial_altitude": 3000,
@@ -12065,7 +12009,7 @@
     "SWVAY4_DS_NF_PROP": {
       "arrivals": [
         {
-          "waypoints": "PUNKY/ho1M KNEAD DRYYE/ho SCOPS/a3000 SWVAY/h084",
+          "waypoints": "PUNKY/ho1M KNEAD DRYYE/ho1S SCOPS/a3000 SWVAY/h084",
           "star": "SWVAY4",
           "initial_controller": "C62",
           "initial_altitude": 5000,
@@ -12083,7 +12027,7 @@
           }
         },
         {
-          "waypoints": "FRSTI/ho1M KNEAD DRYYE/ho SCOPS/a3000 SWVAY/h084",
+          "waypoints": "FRSTI/ho1M KNEAD DRYYE/ho1S SCOPS/a3000 SWVAY/h084",
           "star": "SWVAY4",
           "initial_controller": "C62",
           "initial_altitude": 5000,
@@ -12123,9 +12067,8 @@
     "SWVAY4_DS_SF_PROP": {
       "arrivals": [
         {
-          "waypoints": "PUNKY KNEAD/ho DRYYE SCOPS/a3000 SWVAY/h084",
+          "waypoints": "PUNKY KNEAD/ho1S DRYYE SCOPS/a3000 SWVAY/h084",
           "star": "SWVAY4",
-          "initial_controller": "1M",
           "initial_altitude": 5000,
           "initial_speed": 180,
           "expect_approach": "I16",
@@ -12141,9 +12084,8 @@
           }
         },
         {
-          "waypoints": "FRSTI KNEAD/ho DRYYE/ho SCOPS/a3000 SWVAY/h084",
+          "waypoints": "FRSTI KNEAD/ho1S DRYYE/ho1S SCOPS/a3000 SWVAY/h084",
           "star": "SWVAY4",
-          "initial_controller": "1M",
           "initial_altitude": 5000,
           "initial_speed": 150,
           "expect_approach": "I18",
@@ -12159,9 +12101,8 @@
           }
         },
         {
-          "waypoints": "FRSTI KNEAD/ho DRYYE/ho SCOPS/a3000 SWVAY/h084",
+          "waypoints": "FRSTI KNEAD/ho1S DRYYE/ho1S SCOPS/a3000 SWVAY/h084",
           "star": "SWVAY4",
-          "initial_controller": "1M",
           "initial_altitude": 5000,
           "initial_speed": 150,
           "expect_approach": "RZ13",
@@ -12181,7 +12122,7 @@
     "SWVAY4_DN_SF_PROP": {
       "arrivals": [
         {
-          "waypoints": "SCOPS/ho1S FIKTI/a3000/ho TACKE/h010",
+          "waypoints": "SCOPS/ho1S FIKTI/a3000/ho1S TACKE/h010",
           "star": "SWVAY4",
           "initial_controller": "C62",
           "initial_altitude": 3000,
@@ -12199,7 +12140,7 @@
           }
         },
         {
-          "waypoints": "SCOPS/ho1S FIKTI/ho TACKE/h020",
+          "waypoints": "SCOPS/ho1S FIKTI/ho1S TACKE/h020",
           "star": "SWVAY4",
           "initial_controller": "C62",
           "initial_altitude": 3000,
@@ -12437,7 +12378,7 @@
     "SOCKK4.NORTHFINALS_36L": {
       "arrivals": [
         {
-          "waypoints": "BOOVE/a9000-11000/s250/ho ISABL/a7000-9000/s250 SOCKK/a5000/s230/h77",
+          "waypoints": "BOOVE/a9000-11000/s250/ho1H ISABL/a7000-9000/s250 SOCKK/a5000/s230/h77",
           "star_feeds": ["BOOVE7", "PAWLZ3", "SHMPP3", "SOCKK4", "TILLA3", "ZROBA1"],
           "star": "SOCKK4",
           "initial_controller": "1W",
@@ -12496,7 +12437,7 @@
     "SOCKK4.NORTHWEST_FINALS_31L": {
       "arrivals": [
         {
-          "waypoints": "BOOVE/a9000-11000/s250/ho ESIKE/a5000/s210/h075",
+          "waypoints": "BOOVE/a9000-11000/s250/ho1H ESIKE/a5000/s210/h075",
           "star_feeds": ["BOOVE7", "PAWLZ3", "SHMPP3", "SOCKK4", "TILLA3", "ZROBA1"],
           "star": "SOCKK4",
           "initial_controller": "1W",
@@ -12631,7 +12572,7 @@
     "TRUUK3_M_NORTH_NF": {
       "arrivals": [
         {
-          "waypoints": "PRIZZ/ho1N CAINE SASIE/a10000/ho GRABE/a6000 BLECO TRUUK/h190",
+          "waypoints": "PRIZZ/ho1N CAINE SASIE/a10000/ho1D GRABE/a6000 BLECO TRUUK/h190",
           "star": "TRUUK3",
           "initial_controller": "C37",
           "initial_altitude": 10000,
@@ -12670,7 +12611,7 @@
           }
         },
         {
-          "waypoints": "PRIZZ/ho1N CAINE SASIE/a10000/ho GRABE/a4000 BLECO TRUUK/h190",
+          "waypoints": "PRIZZ/ho1N CAINE SASIE/a10000/ho1D GRABE/a4000 BLECO TRUUK/h190",
           "star": "TRUUK3",
           "initial_controller": "C37",
           "initial_altitude": 10000,
@@ -12692,7 +12633,7 @@
     "TRUUK3_M_NORTH_SF": {
       "arrivals": [
         {
-          "waypoints": "PRIZZ/ho1N CAINE SASIE/a11000/ho GRABE/a4000 BLECO TRUUK/h190",
+          "waypoints": "PRIZZ/ho1N CAINE SASIE/a11000/ho1D GRABE/a4000 BLECO TRUUK/h190",
           "star": "TRUUK3",
           "initial_controller": "C37",
           "initial_altitude": 11000,
@@ -12719,7 +12660,7 @@
           }
         },
         {
-          "waypoints": "PRIZZ/ho1N CAINE SASIE/a11000/ho GRABE/a4000 BLECO TRUUK/h190",
+          "waypoints": "PRIZZ/ho1N CAINE SASIE/a11000/ho1D GRABE/a4000 BLECO TRUUK/h190",
           "star": "TRUUK3",
           "initial_controller": "C37",
           "initial_altitude": 11000,
@@ -12741,7 +12682,7 @@
           }
         },
         {
-          "waypoints": "PRIZZ/ho1N CAINE SASIE/a11000/ho GRABE/a3000 BLECO TRUUK/h190",
+          "waypoints": "PRIZZ/ho1N CAINE SASIE/a11000/ho1D GRABE/a3000 BLECO TRUUK/h190",
           "star": "TRUUK3",
           "initial_controller": "C37",
           "initial_altitude": 11000,
@@ -12781,7 +12722,7 @@
           }
         },
         {
-          "waypoints": "PRIZZ/ho1D CAINE SASIE/a10000 GRABE/a6000 BLECO TRUUK N033.16.49.190,W097.20.42.471 N033.04.57.550,W097.27.37.781/s210/h185/ho N032.55.14.382,W097.29.12.127 ",
+          "waypoints": "PRIZZ/ho1D CAINE SASIE/a10000 GRABE/a6000 BLECO TRUUK N033.16.49.190,W097.20.42.471 N033.04.57.550,W097.27.37.781/s210/h185/ho1D N032.55.14.382,W097.29.12.127 ",
           "star": "TRUUK3",
           "initial_controller": "C37",
           "initial_altitude": 10000,
@@ -13044,9 +12985,8 @@
     "VKTRY2.SOUTHFINALS_18R": {
       "arrivals": [
         {
-          "waypoints": "JEYAR/a13000-16000/s270/ho VKTRY/a10000-11000/s250 VKTRY/a10000-11000/s250 ZMMAN/a7000-9000/s250 PHAUP/a5000/s230/h90",
+          "waypoints": "JEYAR/a13000-16000/s270/ho1G VKTRY/a10000-11000/s250 VKTRY/a10000-11000/s250 ZMMAN/a7000-9000/s250 PHAUP/a5000/s230/h90",
           "star": "VKTRY2",
-          "initial_controller": "1W",
           "initial_altitude": 13000,
           "initial_speed": 290,
           "expect_approach": "I8R",
@@ -13439,7 +13379,7 @@
       "arrivals": [
         {
           "spawn": "HOWDY",
-          "waypoint_actions": { "HOWDY": "ho" },
+          "waypoint_actions": { "HOWDY": "ho1G" },
           "star_feeds": ["BEREE3", "CABBY2", "FORNY3", "WHINY4", "YEAGR4"],
           "star": "WHINY4",
           "initial_controller": "1E",
@@ -13503,7 +13443,7 @@
     "WHINY4.NORTHWEST_FINALS_31R": {
       "arrivals": [
         {
-          "waypoints": "HOWDY/a11000-12000/s250/ho TULOY/a5000",
+          "waypoints": "HOWDY/a11000-12000/s250/ho1G TULOY/a5000",
           "star_feeds": ["BEREE3", "CABBY2", "FORNY3", "WHINY4", "YEAGR4"],
           "star": "WHINY4",
           "initial_controller": "1E",
@@ -13568,7 +13508,7 @@
       "arrivals": [
         {
           "spawn": "HOWDY",
-          "waypoint_actions": { "HOWDY": "ho" },
+          "waypoint_actions": { "HOWDY": "ho1G" },
           "star_feeds": ["BEREE3", "CABBY2", "FORNY3", "WHINY4", "YEAGR4"],
           "star": "WHINY4",
           "initial_controller": "1E",
@@ -13700,7 +13640,6 @@
         {
           "waypoints": "GIFFA WEIRS CQY/ho YEAGR/s230 EESAT/h315/tc",
           "star": "YEAGR4",
-          "initial_controller": "1S",
           "initial_altitude": 8000,
           "initial_speed": 250,
           "expect_approach": "R36",

@@ -6,7 +6,6 @@ package sim
 
 import (
 	"log/slog"
-	"slices"
 	"time"
 
 	"github.com/brunoga/deep"
@@ -199,12 +198,8 @@ func (s *Sim) updateState() {
 			fp.HandoffWasAutomatic = false
 			fp.PointOuts = nil
 
-			if ac != nil {
-				haveTransferComms := slices.ContainsFunc(ac.Nav.Waypoints,
-					func(wp av.Waypoint) bool { return wp.HasTransferCommsAction() })
-				if !haveTransferComms && s.isVirtualController(previousTrackingController) {
-					s.virtualControllerTransferComms(ac, TCP(previousTrackingController), TCP(newTrackingController))
-				}
+			if ac != nil && s.isVirtualController(previousTrackingController) {
+				s.virtualControllerTransferComms(ac, TCP(previousTrackingController), TCP(newTrackingController))
 			}
 		}
 	}

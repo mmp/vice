@@ -795,32 +795,27 @@
           "COLIN.J": {
             "cleared_altitude": 9000,
             "description": "jets/turboprops",
-            "waypoints": "N036.26.33.127,W095.56.21.234/h030/ho",
-            "handoff_controller": "1D"
+            "waypoints": "N036.26.33.127,W095.56.21.234/h030/ho1D"
           },
           "MAYES.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "N036.25.55.554,W095.55.14.932/h100/ho",
-            "handoff_controller": "1D"
+            "waypoints": "N036.25.55.554,W095.55.14.932/h100/ho1D"
           },
           "SHAWN.J": {
             "cleared_altitude": 9000,
             "description": "jets/turboprops",
-            "waypoints": "N036.25.55.554,W095.55.14.932/h235/ho",
-            "handoff_controller": "1K"
+            "waypoints": "N036.25.55.554,W095.55.14.932/h235/ho1K"
           },
           "NOBLE.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "N036.25.55.554,W095.55.14.932/h110/ho",
-            "handoff_controller": "1D"
+            "waypoints": "N036.25.55.554,W095.55.14.932/h110/ho1D"
           },
           "COLIN.P,MAYES.P,NOBLE.P,SHAWN.P": {
             "cleared_altitude": 4000,
             "description": "props",
-            "waypoints": "N036.25.55.554,W095.55.14.932/h130/ho",
-            "handoff_controller": "1D"
+            "waypoints": "N036.25.55.554,W095.55.14.932/h130/ho1D"
           }
         }
       },
@@ -1130,22 +1125,19 @@
           "COLIN.J,MAYES.J": {
             "cleared_altitude": 8000,
             "description": "jets/turboprops",
-            "waypoints": "09_MM N035.55.34.625,W095.43.00.715/h350/ho",
-            "handoff_controller": "1D"
+            "waypoints": "09_MM N035.55.34.625,W095.43.00.715/h350/ho1D"
           },
           "NOBLE.J,SHAWN.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "09_MM N035.55.34.625,W095.43.00.715/h270/ho",
-            "handoff_controller": "1K"
+            "waypoints": "09_MM N035.55.34.625,W095.43.00.715/h270/ho1K"
           }
         },
         "22": {
           "NOBLE.J,SHAWN.J": {
             "cleared_altitude": 9000,
             "description": "jets/turboprops",
-            "waypoints": "N035.53.42.125,W095.37.33.762/h220/ho",
-            "handoff_controller": "1K"
+            "waypoints": "N035.53.42.125,W095.37.33.762/h220/ho1K"
           }
         }
       },
@@ -2434,32 +2426,27 @@
           "waypoints": ["OLSIN/iaf/a3000+ CHAIN/if/a3000 HAMMR/faf/a2100"]
         }
       },
-      "departure_controller": "1B",
       "departure_routes": {
         "30": {
           "COLIN.J,MAYES.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "12_MM/a5000 N036.24.14.809,W095.22.33.433/h300/ho",
-            "handoff_controller": "1D"
+            "waypoints": "12_MM/a5000 N036.24.14.809,W095.22.33.433/h300/ho1D"
           },
           "NOBLE.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "12_MM/a5000 N036.24.14.809,W095.22.33.433/h300/ho N036.01.46.539,W095.43.42.189/a9000",
-            "handoff_controller": "1D"
+            "waypoints": "12_MM/a5000 N036.24.14.809,W095.22.33.433/h300/ho1D N036.01.46.539,W095.43.42.189/a9000"
           },
           "SHAWN.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "12_MM/a5000 N036.24.14.809,W095.22.33.433/h300/ho N036.22.34.064,W095.57.05.372/a10000",
-            "handoff_controller": "1D"
+            "waypoints": "12_MM/a5000 N036.24.14.809,W095.22.33.433/h300/ho1D N036.22.34.064,W095.57.05.372/a10000"
           },
           "COLIN.P,MAYES.P,NOBLE.P,SHAWN.P": {
             "cleared_altitude": 4000,
             "description": "props",
-            "waypoints": "12_MM/h300/ho",
-            "handoff_controller": "1D"
+            "waypoints": "12_MM/h300/ho1D"
           }
         }
       },
@@ -2754,7 +2741,6 @@
       "tower_list": 3
     },
     "4V4": {
-      "departure_controller": "1J",
       "departure_routes": {
         "34": {
           "COLIN.J,MAYES.J,NOBLE.J,SHAWN.J": {
@@ -2772,26 +2758,22 @@
           "COLIN.J,MAYES.J": {
             "cleared_altitude": 8000,
             "description": "jets/turboprops",
-            "waypoints": "N035.58.04.162,W095.22.48.209 N035.58.04.355,W095.30.26.724 N036.02.00.547,W095.37.28.159/ho/h010/a8000",
-            "handoff_controller": "1D"
+            "waypoints": "N035.58.04.162,W095.22.48.209 N035.58.04.355,W095.30.26.724 N036.02.00.547,W095.37.28.159/ho1D/h010/a8000"
           },
           "NOBLE.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "N035.58.04.162,W095.22.48.209/ho/h210",
-            "handoff_controller": "1D"
+            "waypoints": "N035.58.04.162,W095.22.48.209/ho1D/h210"
           },
           "SHAWN.J": {
             "cleared_altitude": 5000,
             "description": "jets/turboprops",
-            "waypoints": "N035.58.04.162,W095.22.48.209/ho/h270",
-            "handoff_controller": "1D"
+            "waypoints": "N035.58.04.162,W095.22.48.209/ho1D/h270"
           },
           "COLIN.P,MAYES.P,NOBLE.P,SHAWN.P": {
             "cleared_altitude": 4000,
             "description": "props",
-            "waypoints": "N035.58.04.162,W095.22.48.209/h160/ho",
-            "handoff_controller": "1D"
+            "waypoints": "N035.58.04.162,W095.22.48.209/h160/ho1D"
           }
         }
       },
