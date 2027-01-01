@@ -266,6 +266,96 @@
             "default_fix": "SUNSS"
           },
           {
+            "type": "sid",
+            "id": "BNYRD6",
+            "default_fix": "BNYRD"
+          },
+          {
+            "type": "sid",
+            "id": "BROAK1",
+            "default_fix": "BROAK"
+          },
+          {
+            "type": "sid",
+            "id": "ECLPS1",
+            "default_fix": "ECLPS"
+          },
+          {
+            "type": "sid",
+            "id": "FORPE1",
+            "default_fix": "FORPE"
+          },
+          {
+            "type": "sid",
+            "id": "FTHLS6",
+            "default_fix": "BROAK"
+          },
+          {
+            "type": "sid",
+            "id": "FYRBD1",
+            "default_fix": "FYRBD"
+          },
+          {
+            "type": "sid",
+            "id": "IZZZO8",
+            "default_fix": "KEENS"
+          },
+          {
+            "type": "sid",
+            "id": "JUDTH7",
+            "default_fix": "FYRBD"
+          },
+          {
+            "type": "sid",
+            "id": "KATMN6",
+            "default_fix": "ECLPS"
+          },
+          {
+            "type": "sid",
+            "id": "KEENS3",
+            "default_fix": "KEENS"
+          },
+          {
+            "type": "sid",
+            "id": "LALUZ6",
+            "default_fix": "FORPE"
+          },
+          {
+            "type": "sid",
+            "id": "MAYSA7",
+            "default_fix": "ZEPER"
+          },
+          {
+            "type": "sid",
+            "id": "MRBIL1",
+            "default_fix": "MRBIL"
+          },
+          {
+            "type": "sid",
+            "id": "QUAKY1",
+            "default_fix": "QUAKY"
+          },
+          {
+            "type": "sid",
+            "id": "SNOBL1",
+            "default_fix": "MRBIL"
+          },
+          {
+            "type": "sid",
+            "id": "STRRM1",
+            "default_fix": "BNYRD"
+          },
+          {
+            "type": "sid",
+            "id": "YOTES6",
+            "default_fix": "MRBIL"
+          },
+          {
+            "type": "sid",
+            "id": "ZEPER2",
+            "default_fix": "ZEPER"
+          },
+          {
             "type": "waypoints",
             "id": "AGGLA CHAVO LEMOE",
             "default_fix": "HYDRR"

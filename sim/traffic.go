@@ -336,9 +336,10 @@ func (bc backgroundClassifier) isVirtual(pos av.ControlPosition) bool {
 func (bc backgroundClassifier) reachesHuman(wps av.WaypointArray, atHandoff av.ControlPosition) bool {
 	if wps.HasHumanHandoff() {
 		if atHandoff != "" {
-			return bc.isHuman(atHandoff)
-		}
-		if bc.usesFixPairs {
+			if bc.isHuman(atHandoff) {
+				return true
+			}
+		} else if bc.usesFixPairs {
 			// For STARS facilities, generic /ho resolves via fix pairs at
 			// spawn time; err towards treating it as human-worked.
 			return true

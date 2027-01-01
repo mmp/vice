@@ -586,6 +586,13 @@ func TestMarkBackgroundDepartures(t *testing.T) {
 			want:              true,
 		},
 		{
+			name:              "generic virtual handoff followed by a named human handoff",
+			airportController: virtualPosition,
+			handoffController: virtualPosition,
+			route:             "FIXA/ho FIXB/ho" + humanPosition,
+			want:              false,
+		},
+		{
 			name:              "a route naming the human position outright",
 			airportController: virtualPosition,
 			route:             "FIXA FIXB/ho" + humanPosition,

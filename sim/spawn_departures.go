@@ -241,10 +241,6 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 	ac.HoldForRelease = ap.HoldForRelease || exitRoute.HoldForRelease
 	s.assignDepartureController(ac, &nasFp, ap, exitRoute, departureAirport, runway)
 
-	if db.DB.IsARTCC(s.State.Facility) {
-		nasFp.applyERAMEntries(exitRoute.ERAM)
-	}
-
 	// A flight to a local arrival airport never leaves the facility, so its
 	// exit fix is the airport, not a gate that coordination derives. It stays
 	// a departure until it is acquired; see associateFlightPlan. Then the
@@ -269,6 +265,12 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 			s.State.areaForTCP(nasFp.TrackingController))
 	}
 	nasFp.applyAutoScratchpad(s.State.FacilityAdaptation.AutoScratchpadAssignment, s.State.ConfigurationId)
+
+	// Explicit ERAM heading / free-text entries take precedence over
+	// departure and adapted scratchpads.
+	if db.DB.IsARTCC(s.State.Facility) {
+		nasFp.applyERAMEntries(exitRoute.ERAM)
+	}
 
 	if err := s.ERAMComputer.AssignSquawk(ac, &nasFp, s.Rand); err != nil {
 		return err

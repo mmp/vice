@@ -1319,7 +1319,37 @@
             }
           },
           {
+            "fix_pair": ["PHX", "BNY"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["PHX", "BRK"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["PHX", "ECL"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["PHX", "FYR"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
             "fix_pair": ["PHX", "HRR"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["PHX", "KEE"],
             "tcp": {
               "*": "1S"
             }
