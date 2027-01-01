@@ -152,303 +152,275 @@
         "route_based": [
           {
             "type": "star",
+            "id": "DEVYN2",
+            "default_fix": "DEVYN"
+          },
+          {
+            "type": "waypoints",
+            "id": "FRZBY HAUSH DROGA TUNNL LUSRN KYCKR DEVYN",
+            "default_fix": "DEVYN"
+          },
+          {
+            "type": "waypoints",
+            "id": "KBLI KLSHN CVV",
+            "default_fix": "CVV"
+          },
+          {
+            "type": "waypoints",
+            "id": "KBVS-11 CVV",
+            "default_fix": "CVV"
+          },
+          {
+            "type": "star",
             "id": "MARNR8",
-            "fixes": [],
             "default_fix": "MARNR"
           },
           {
             "type": "star",
             "id": "GLASR3",
-            "fixes": [],
             "default_fix": "GLASR"
           },
           {
             "type": "star",
             "id": "CHINS5",
-            "fixes": [],
             "default_fix": "HUMPP"
           },
           {
             "type": "star",
             "id": "HAWKZ8",
-            "fixes": [],
             "default_fix": "LIINE"
           },
           {
             "type": "star",
             "id": "SKYKO1",
-            "fixes": [],
             "default_fix": "HUVUS"
           },
           {
             "type": "star",
             "id": "OLM2",
-            "fixes": [],
             "default_fix": "LACEE"
           },
           {
             "type": "star",
             "id": "JAWBN7",
-            "fixes": [],
             "default_fix": "DIGGN"
           },
           {
             "type": "sid",
             "id": "BANGR9",
-            "fixes": [],
             "default_fix": "BANGR"
           },
           {
             "type": "sid",
             "id": "HAROB6",
-            "fixes": [],
             "default_fix": "HAROB"
           },
           {
             "type": "sid",
             "id": "ELMAA5",
-            "fixes": [],
             "default_fix": "ELMAA"
           },
           {
             "type": "sid",
             "id": "OZWLD2",
-            "fixes": [],
             "default_fix": "OZWLD"
           },
           {
             "type": "sid",
             "id": "JEFPO1",
-            "fixes": [],
             "default_fix": "JEFPO"
           },
           {
             "type": "sid",
             "id": "ISBRG1",
-            "fixes": [],
             "default_fix": "ISBRG"
           },
           {
             "type": "string",
             "id": "NORMY MODDA CASHS",
-            "fixes": [],
             "default_fix": "CASHS"
           },
           {
             "type": "string",
             "id": "NORMY MODDA STEVS",
-            "fixes": [],
             "default_fix": "STEVS"
           },
           {
             "type": "string",
             "id": "ZADON ZELAK ZIRAN",
-            "fixes": [],
             "default_fix": "ZELAK"
           },
           {
             "type": "string",
             "id": "ALPSE",
-            "fixes": [],
             "default_fix": "ALPSE"
           },
           {
             "type": "string",
             "id": "SUMMA",
-            "fixes": [],
             "default_fix": "SUMMA"
           },
           {
             "type": "string",
             "id": "JAWBN",
-            "fixes": [],
             "default_fix": "DIGGN"
           },
           {
             "type": "string",
             "id": "MARNR",
-            "fixes": [],
             "default_fix": "MARNR"
           },
           {
             "type": "string",
             "id": "BUHNR",
-            "fixes": [],
             "default_fix": "MARNR"
           },
           {
             "type": "string",
             "id": "ROESH",
-            "fixes": [],
             "default_fix": "MARNR"
           },
           {
             "type": "string",
             "id": "JIGEB",
-            "fixes": [],
             "default_fix": "MARNR"
           },
           {
             "type": "string",
             "id": "GLASR",
-            "fixes": [],
             "default_fix": "GLASR"
           },
           {
             "type": "string",
             "id": "WOODI",
-            "fixes": [],
             "default_fix": "GLASR"
           },
           {
             "type": "string",
             "id": "RADDY",
-            "fixes": [],
             "default_fix": "HUMPP"
           },
           {
             "type": "string",
             "id": "CHINS",
-            "fixes": [],
             "default_fix": "HUMPP"
           },
           {
             "type": "string",
             "id": "HAWKZ",
-            "fixes": [],
             "default_fix": "LIINE"
           },
           {
             "type": "string",
             "id": "KRIEG",
-            "fixes": [],
             "default_fix": "LIINE"
           },
           {
             "type": "string",
             "id": "PTERA",
-            "fixes": [],
             "default_fix": "LIINE"
           },
           {
             "type": "string",
             "id": "SKYKO",
-            "fixes": [],
             "default_fix": "HUVUS"
           },
           {
             "type": "string",
             "id": "HUVUS",
-            "fixes": [],
             "default_fix": "HUVUS"
           },
           {
             "type": "string",
             "id": "LACEE",
-            "fixes": [],
             "default_fix": "LACEE"
           },
           {
             "type": "string",
             "id": "ARVAD",
-            "fixes": [],
             "default_fix": "LACEE"
           },
           {
             "type": "string",
             "id": "TONNO",
-            "fixes": [],
             "default_fix": "TONNO"
           },
           {
             "type": "airway",
             "id": "J12",
             "direction": "both",
-            "fixes": [],
             "default_fix": "NORMY"
           },
           {
             "type": "airway",
             "id": "J70",
             "direction": "both",
-            "fixes": [],
             "default_fix": "NORMY"
           },
           {
             "type": "airway",
             "id": "J90",
             "direction": "both",
-            "fixes": [],
             "default_fix": "NORMY"
           },
           {
             "type": "airway",
             "id": "V2",
             "direction": "both",
-            "fixes": [],
             "default_fix": "BANDR"
           },
           {
             "type": "airway",
             "id": "V298",
             "direction": "both",
-            "fixes": [],
             "default_fix": "BANDR"
           },
           {
             "type": "airway",
             "id": "J5",
             "direction": "both",
-            "fixes": [],
             "default_fix": "SUMMA"
           },
           {
             "type": "airway",
             "id": "J1",
             "direction": "both",
-            "fixes": [],
             "default_fix": "ALDER"
           },
           {
             "type": "airway",
             "id": "V495",
             "direction": "both",
-            "fixes": [],
             "default_fix": "ALDER"
           },
           {
             "type": "airway",
             "id": "J523",
             "direction": "both",
-            "fixes": [],
             "default_fix": "ARRIE"
           },
           {
             "type": "airway",
             "id": "V23",
             "direction": "both",
-            "fixes": [],
             "default_fix": "PAE"
           },
           {
             "type": "airway",
             "id": "V204",
             "direction": "both",
-            "fixes": [],
             "default_fix": "LACEE"
           },
           {
             "type": "airway",
             "id": "V187",
             "direction": "both",
-            "fixes": [],
             "default_fix": "OZEYO"
           },
           {
             "type": "airway",
             "id": "V165",
             "direction": "both",
-            "fixes": [],
             "default_fix": "CETRA"
           }
         ],
@@ -459,39 +431,32 @@
             "arrival": [
               {
                 "bearings": "020,055",
-                "fixes": [],
                 "default_fix": "HUVUS"
               },
               {
                 "bearings": "055,090",
-                "fixes": [],
                 "default_fix": "GLASR"
               },
               {
                 "bearings": "090,165",
-                "fixes": [],
                 "default_fix": "HUMPP"
               },
               {
                 "bearings": "165,211",
-                "fixes": [],
                 "default_fix": "LIINE"
               },
               {
                 "bearings": "211,250",
-                "fixes": [],
                 "default_fix": "LACEE"
               },
               {
                 "bearings": "250,020",
-                "fixes": [],
                 "default_fix": "MARNR"
               }
             ],
             "departure": [
               {
                 "bearings": "009,042",
-                "fixes": [],
                 "default_fix": "ALPSE"
               },
               {
@@ -551,29 +516,24 @@
               },
               {
                 "bearings": "324,010",
-                "fixes": [],
                 "default_fix": "PAE"
               }
             ],
             "overflight": [
               {
                 "bearings": "020,090",
-                "fixes": [],
                 "default_fix": "GLASR"
               },
               {
                 "bearings": "090,165",
-                "fixes": [],
                 "default_fix": "HUMPP"
               },
               {
                 "bearings": "165,250",
-                "fixes": [],
                 "default_fix": "LACEE"
               },
               {
                 "bearings": "250,020",
-                "fixes": [],
                 "default_fix": "MARNR"
               }
             ]
@@ -691,6 +651,135 @@
             "type": "waypoints",
             "id": "OTH",
             "default_fix": "OT1"
+          }
+        ]
+      },
+      "PPP": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "HELNS6",
+            "default_fix": "HELNS"
+          },
+          {
+            "type": "star",
+            "id": "HHOOD6",
+            "default_fix": "HHOOD"
+          },
+          {
+            "type": "star",
+            "id": "KRATR3",
+            "default_fix": "KRATR"
+          },
+          {
+            "type": "star",
+            "id": "OCITY3",
+            "default_fix": "OCITY"
+          },
+          {
+            "type": "star",
+            "id": "TMBRS4",
+            "default_fix": "TMBRS"
+          },
+          {
+            "type": "waypoints",
+            "id": "BUWZO HELNS KRATR HYKER",
+            "default_fix": "KRATR"
+          },
+          {
+            "type": "waypoints",
+            "id": "BUWZO HELNS KRATR",
+            "default_fix": "HELNS"
+          },
+          {
+            "type": "waypoints",
+            "id": "CITYY TMBRS VANTZ",
+            "default_fix": "TMBRS"
+          },
+          {
+            "type": "waypoints",
+            "id": "HELNS KRATR BTG",
+            "default_fix": "HELNS"
+          },
+          {
+            "type": "waypoints",
+            "id": "HELNS KRATR HYKER",
+            "default_fix": "KRATR"
+          },
+          {
+            "type": "waypoints",
+            "id": "HEMLO ONP LARSN",
+            "default_fix": "HEMLO"
+          },
+          {
+            "type": "waypoints",
+            "id": "JKNOX MYTOE BAYYR",
+            "default_fix": "HHOOD"
+          },
+          {
+            "type": "waypoints",
+            "id": "JORAD LUUND YENTL",
+            "default_fix": "HHOOD"
+          },
+          {
+            "type": "waypoints",
+            "id": "JOTBA SODDA RABBI",
+            "default_fix": "HHOOD"
+          },
+          {
+            "type": "waypoints",
+            "id": "MOXEE PORTL VANTZ",
+            "default_fix": "OCITY"
+          },
+          {
+            "type": "waypoints",
+            "id": "PORTL VANTZ FLOWR",
+            "default_fix": "TMBRS"
+          },
+          {
+            "type": "waypoints",
+            "id": "SODDA RABBI HHOOD",
+            "default_fix": "HHOOD"
+          },
+          {
+            "type": "waypoints",
+            "id": "VANTZ FLOWR FFULL",
+            "default_fix": "TMBRS"
+          },
+          {
+            "type": "waypoints",
+            "id": "VANTZ FLOWR WIDMR",
+            "default_fix": "TMBRS"
+          },
+          {
+            "type": "waypoints",
+            "id": "VECCU LTJ CARBY",
+            "default_fix": "VECCU"
+          },
+          {
+            "type": "waypoints",
+            "id": "WINLO LOATH PITER",
+            "default_fix": "LOATH"
+          },
+          {
+            "type": "waypoints",
+            "id": "ADLOW UBG",
+            "default_fix": "UBG"
+          },
+          {
+            "type": "waypoints",
+            "id": "CRAAF UBG",
+            "default_fix": "UBG"
+          },
+          {
+            "type": "waypoints",
+            "id": "KEIKO BTG",
+            "default_fix": "KEIKO"
+          },
+          {
+            "type": "waypoints",
+            "id": "VANTZ FLOWR",
+            "default_fix": "TMBRS"
           }
         ]
       }

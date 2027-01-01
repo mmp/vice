@@ -201,14 +201,60 @@
       }
     ],
     "airports": {
-      "ORD": {},
+      "02C": {},
+      "05C": {},
+      "06C": {},
+      "1C5": {},
+      "3HO": {},
+      "61C": {},
+      "ARR": {},
+      "BEH": {},
+      "BUU": {},
+      "C89": {},
+      "C97": {},
+      "DKB": {},
+      "DPA": {},
+      "DTG": {},
+      "EFT": {},
+      "EKM": {},
+      "ENW": {},
+      "ETB": {},
+      "FEP": {},
+      "GYY": {},
+      "IGQ": {},
+      "IKK": {},
+      "JOT": {},
+      "JVL": {},
+      "LOT": {},
       "MDW": {},
+      "MGC": {},
+      "MWC": {},
+      "ORD": {},
+      "OXI": {},
+      "PNT": {},
+      "PPO": {},
       "PWK": {},
-      "DPA": {}
+      "RAC": {},
+      "RFD": {},
+      "RPJ": {},
+      "RWN": {},
+      "RYV": {},
+      "RZL": {},
+      "SBM": {},
+      "UES": {},
+      "UGN": {},
+      "UNU": {},
+      "VYS": {}
     },
     "fix_pair_configuration": {
       "plans": {
+        "13L": "13L",
+        "16X": "ORD East",
+        "22L": "ORD West",
         "22X": "ORD 22",
+        "31R": "ORD West",
+        "4RX": "ORD 4",
+        "4XX": "ORD 4",
         "KO1": "ORD 22",
         "KO2": "ORD 22",
         "KO3": "ORD 4",
@@ -217,16 +263,16 @@
         "KO6": "ORD East",
         "KO7": "ORD East",
         "KO8": "ORD East",
+        "KO9": "KO9",
         "KOA": "ORD West",
+        "KOB": "KOB",
         "KOC": "ORD West",
         "KOD": "ORD West",
         "KOE": "ORD West",
+        "KOF": "KOF",
+        "KOG": "KOG",
         "KOR": "ORD 22",
-        "4XX": "ORD 4",
-        "4RX": "ORD 4",
-        "16X": "ORD East",
-        "22L": "ORD West",
-        "31R": "ORD West"
+        "SAT": "SAT"
       },
       "fix_pair_reassignment": [
         {
@@ -245,25 +291,155 @@
           {
             "fix_pair": ["FYT", "ORD"],
             "tcp": {
-              "KOC": "1F"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1Y",
+              "KO9,KOC,KOF": "1F",
+              "KOG": "1W"
             }
           },
           {
             "fix_pair": ["FYW", "ORD"],
             "tcp": {
-              "KOC": "1W"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1Y",
+              "KO9,KOF": "1F",
+              "KOC,KOG": "1W"
             }
           },
           {
             "fix_pair": ["WYW", "ORD"],
             "tcp": {
-              "KOC": "1W"
+              "16X,22L,31R,4RX,4XX,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE": "1J",
+              "22X,KO1,KO2,KOB,KOR": "1Z",
+              "KO9,KOF": "1F",
+              "KOC,KOG": "1W"
             }
           },
           {
             "fix_pair": ["WYN", "ORD"],
             "tcp": {
-              "KOC": "1F"
+              "16X,22L,31R,4RX,4XX,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE": "1J",
+              "22X,KO1,KO2,KOB,KOR": "1Z",
+              "KO9,KOC,KOF": "1F",
+              "KOG": "1W"
+            }
+          },
+          {
+            "fix_pair": ["BEN", "ORD"],
+            "tcp": {
+              "22L,31R,4RX,KO6,KOA,KOD,KOE": "1X",
+              "4XX,KO4,KO5,KOB": "1Z",
+              "KOC,KOG": "1W"
+            }
+          },
+          {
+            "fix_pair": ["BEQ", "ORD"],
+            "tcp": {
+              "22L,31R,4RX,KO6,KOA,KOD,KOE": "1X",
+              "4XX,KO4,KO5": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["BES", "ORD"],
+            "tcp": {
+              "*": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["CGT", "GYY"],
+            "tcp": {
+              "*": "1U"
+            }
+          },
+          {
+            "fix_pair": ["ERE", "ORD"],
+            "tcp": {
+              "16X,4RX,KO6,KO7": "1J",
+              "4XX,KO3,KO8": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["ESS", "ORD"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["FIS", "MDW"],
+            "tcp": {
+              "*": "1U"
+            }
+          },
+          {
+            "fix_pair": ["JIB", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["KSB", "ORD"],
+            "tcp": {
+              "*": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["MAD", "ORD"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["MOT", "LOT"],
+            "tcp": {
+              "*": "1P"
+            }
+          },
+          {
+            "fix_pair": ["NDE", "MDW"],
+            "tcp": {
+              "*": "1P"
+            }
+          },
+          {
+            "fix_pair": ["OBK", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["PAN", "*"],
+            "tcp": {
+              "*": "1U"
+            }
+          },
+          {
+            "fix_pair": ["PLA", "*"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["SHA", "ORD"],
+            "tcp": {
+              "*": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["TRT", "ORD"],
+            "tcp": {
+              "16X,22L,22X,31R,4RX,KO1,KO2,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1X",
+              "KO3": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["VEE", "ORD"],
+            "tcp": {
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1E",
+              "KOC,KOG": "1W"
+            }
+          },
+          {
+            "fix_pair": ["WAT", "ORD"],
+            "tcp": {
+              "*": "1Z"
             }
           }
         ],
@@ -271,91 +447,141 @@
           {
             "fix_pair": ["ORD", "ACI"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1M"
             }
           },
           {
             "fix_pair": ["ORD", "BAC"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1M"
             }
           },
           {
             "fix_pair": ["ORD", "CMS"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1M"
             }
           },
           {
             "fix_pair": ["ORD", "DEN"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1M"
             }
           },
           {
             "fix_pair": ["ORD", "EAR"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1M"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1M"
             }
           },
           {
             "fix_pair": ["ORD", "EBA"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1B"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1B"
             }
           },
           {
             "fix_pair": ["ORD", "DUF"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1B"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1B"
             }
           },
           {
             "fix_pair": ["ORD", "MOB"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1B"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1B"
             }
           },
           {
             "fix_pair": ["ORD", "PMP"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1D"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1D"
             }
           },
           {
             "fix_pair": ["ORD", "RAY"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1D"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1D"
             }
           },
           {
             "fix_pair": ["ORD", "MYK"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1G"
             }
           },
           {
             "fix_pair": ["ORD", "NOO"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1G"
             }
           },
           {
             "fix_pair": ["ORD", "OLI"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1G"
             }
           },
           {
             "fix_pair": ["ORD", "SIM"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1G"
             }
           },
           {
             "fix_pair": ["ORD", "PEK"],
             "tcp": {
-              "22X,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR,4XX,4RX,16X,22L,31R": "1G"
+              "16X,22L,22X,31R,4RX,4XX,KO1,KO2,KO3,KO4,KO5,KO6,KO7,KO8,KOA,KOD,KOE,KOR": "1G"
+            }
+          },
+          {
+            "fix_pair": ["ARR", "*"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["DKB", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["DPA", "*"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["GYY", "*"],
+            "tcp": {
+              "*": "1U"
+            }
+          },
+          {
+            "fix_pair": ["LOT", "*"],
+            "tcp": {
+              "*": "1P"
+            }
+          },
+          {
+            "fix_pair": ["MDW", "*"],
+            "tcp": {
+              "13L": "1U",
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ORD", "*"],
+            "tcp": {
+              "*": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["PWK", "*"],
+            "tcp": {
+              "KO4,KO5": "1A",
+              "*": "1D"
             }
           }
         ],
@@ -1186,35 +1412,74 @@
     },
     "significant_points": {
       "ACITO": {},
+      "AKMIE": {},
       "ARLYN": {},
       "BACEN": {},
       "BEKKI": {},
+      "BENKY": {},
+      "BEQ": {
+        "location": "41.03333,-89.97250"
+      },
+      "BES": {
+        "location": "40.73701,-89.37464"
+      },
+      "BRTMN": {},
+      "CGT": {},
       "CMSKY": {},
       "CYBIL": {},
       "DENNT": {},
+      "DONVE": {},
       "DUFEE": {},
       "EARND": {},
       "EBAKE": {},
       "ELANR": {},
+      "EMEGE": {},
       "EMMLY": {},
+      "ENDEE": {
+        "short_name": "NDE"
+      },
       "ERECO": {},
-      "LEWKE": {},
-      "MNOSO": {},
-      "MOBLE": {},
-      "MYKIE": {},
-      "NOONY": {},
-      "OLINN": {},
-      "PEKUE": {},
-      "PMPKN": {},
-      "RAYNR": {},
-      "SCOTO": {},
-      "SIMMN": {},
-      "WYNDE": {},
+      "ESSPO": {},
+      "FISSK": {},
       "FYTTE": {},
       "FYW": {
         "description": "FYTTE Arrivals for 28C/10C",
         "location": "FYTTE"
       },
+      "IANNA": {},
+      "JIBOR": {},
+      "JORDY": {},
+      "KSBN": {},
+      "LEWKE": {},
+      "MADII": {},
+      "MNOSO": {},
+      "MOBLE": {},
+      "MOTIF": {},
+      "MYKIE": {},
+      "NEATO": {},
+      "NITWT": {},
+      "NOONY": {},
+      "OBK": {},
+      "OGALE": {},
+      "OLINN": {},
+      "OREOS": {},
+      "PANGG": {},
+      "PEKUE": {},
+      "PETTY": {},
+      "PLANO": {},
+      "PMPKN": {},
+      "RAYNR": {},
+      "RBS": {},
+      "ROEZZ": {},
+      "ROTTN": {},
+      "SCOTO": {},
+      "SHAIN": {},
+      "SIMMN": {},
+      "SMIDD": {},
+      "TRTLL": {},
+      "VEECK": {},
+      "WATSN": {},
+      "WYNDE": {},
       "WYW": {
         "description": "WYNDE Arrivals for 28C/10C",
         "location": "WYNDE"

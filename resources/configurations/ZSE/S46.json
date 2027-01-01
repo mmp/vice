@@ -346,10 +346,10 @@
       ]
     },
     "airports": {
-      "SEA": {},
       "BFI": {},
       "PAE": {},
-      "RNT": {}
+      "RNT": {},
+      "SEA": {}
     },
     "automatic_scratchpad_assignment": [
       {
@@ -395,192 +395,289 @@
     ],
     "fix_pair_configuration": {
       "plans": {
+        "1": "SEAS",
         "2": "SEAN",
-        "1": "SEAS"
+        "3": "SEAN"
       },
       "fix_pair_assignments": {
-        "arrival": [],
+        "arrival": [
+          {
+            "fix_pair": ["CVV", "SEA"],
+            "tcp": {
+              "1": "1D",
+              "2": "1Y",
+              "3": "1W"
+            }
+          },
+          {
+            "fix_pair": ["DEV", "PAE"],
+            "tcp": {
+              "1": "1E",
+              "2": "1P"
+            }
+          },
+          {
+            "fix_pair": ["DIG", "BFI"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["GLA", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["HUM", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["HUV", "SEA"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["LAC", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["LII", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["MAR", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
         "departure": [
           {
             "fix_pair": ["SEA", "ARR"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "PAN"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "ERA"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "FEP"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "HIS"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "YYJ"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "HQM"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "CVO"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "GEG"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "MLP"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "MWH"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "MOD"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "CAS"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "NOR"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "ZEL"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "BAN"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "PAE"],
             "tcp": {
-              "2": "1A",
-              "1": "1Y"
+              "1,3": "1Y",
+              "2": "1A"
             }
           },
           {
             "fix_pair": ["SEA", "ALP"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "EPH"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "YDC"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "YVR"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "TOU"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "AST"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "BTG"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "UBG"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "YKM"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "EUG"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "ELN"],
             "tcp": {
-              "2,1": "1A"
+              "1,2": "1A",
+              "3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "BUW"],
             "tcp": {
-              "2,1": "1Y"
+              "1,2,3": "1Y"
             }
           },
           {
             "fix_pair": ["SEA", "SUM"],
             "tcp": {
-              "1": "1Y",
+              "1,3": "1Y",
               "2": "1A"
+            }
+          },
+          {
+            "fix_pair": ["SEA", "*"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BFI", "*"],
+            "tcp": {
+              "1": "1A",
+              "2,3": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["RNT", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["PAE", "*"],
+            "tcp": {
+              "*": "1P"
             }
           }
         ],
@@ -588,92 +685,94 @@
       }
     },
     "significant_points": {
+      "ALDER": {},
       "ALPSE": {
         "abbreviation": "J"
       },
       "ARRIE": {
         "abbreviation": "Y"
       },
-      "MARNR": {},
-      "JAWBN": {},
-      "RADDY": {},
-      "TONNO": {
-        "abbreviation": "L"
-      },
-      "KRIEG": {},
-      "JAKSN": {},
-      "SKYKO": {},
       "AST": {},
+      "BANDR": {
+        "abbreviation": "M"
+      },
       "BANGR": {
         "short_name": "BGR"
       },
       "BKE": {},
       "BTG": {},
-      "CVO": {},
-      "PANGL": {},
-      "PERLL": {
-        "abbreviation": "Y"
-      },
       "BUWZO": {
         "abbreviation": "Q"
       },
+      "CASHS": {},
+      "CETRA": {
+        "abbreviation": "U"
+      },
+      "CVO": {},
+      "CVV": {},
+      "DEVYN": {},
+      "DIGGN": {},
       "ELMAA": {
         "abbreviation": "Z"
       },
       "ELN": {},
       "EPH": {},
+      "ERAVE": {},
       "EUG": {},
       "FEPOT": {},
       "GEG": {},
       "GLASR": {},
-      "HUMPP": {},
-      "LIINE": {},
-      "HUVUS": {},
-      "LACEE": {},
-      "ALDER": {},
-      "DIGGN": {},
       "HAROB": {},
-      "HQM": {},
       "HISKU": {},
+      "HQM": {},
+      "HUMPP": {},
+      "HUVUS": {},
       "ISBRG": {},
+      "JAKSN": {},
+      "JAWBN": {},
       "JEFPO": {},
+      "KRIEG": {},
+      "LACEE": {},
+      "LIINE": {},
       "LKV": {},
       "LTJ": {},
-      "MLP": {},
-      "MWH": {},
-      "ERAVE": {},
-      "ZELAK": {},
-      "MODDA": {},
-      "STEVS": {},
-      "CASHS": {},
-      "OLM": {},
-      "OZWLD": {},
-      "PAE": {},
-      "PDT": {},
+      "MARNR": {},
       "MCKEN": {
         "abbreviation": "F"
       },
+      "MLP": {},
+      "MODDA": {},
+      "MWH": {},
       "NORMY": {
         "abbreviation": "T"
       },
-      "SUMMA": {
-        "abbreviation": "A"
-      },
-      "TOU": {},
-      "BANDR": {
-        "abbreviation": "M"
-      },
-      "UBG": {},
-      "YKM": {},
-      "YDC": {},
-      "YVR": {},
-      "YYJ": {},
+      "OLM": {},
       "OZEYO": {
         "abbreviation": "I"
       },
-      "CETRA": {
-        "abbreviation": "U"
-      }
+      "OZWLD": {},
+      "PAE": {},
+      "PANGL": {},
+      "PDT": {},
+      "PERLL": {
+        "abbreviation": "Y"
+      },
+      "RADDY": {},
+      "SKYKO": {},
+      "STEVS": {},
+      "SUMMA": {
+        "abbreviation": "A"
+      },
+      "TONNO": {
+        "abbreviation": "L"
+      },
+      "TOU": {},
+      "UBG": {},
+      "YDC": {},
+      "YKM": {},
+      "YVR": {},
+      "YYJ": {},
+      "ZELAK": {}
     },
     "video_map_file": "videomaps/ZSE-S46.mappack",
     "areas": {

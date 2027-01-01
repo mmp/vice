@@ -126,8 +126,18 @@
     },
     "center": "KPDX",
     "airports": {
+      "AST": {},
+      "DLS": {},
+      "EUG": {},
+      "HIO": {},
+      "KLS": {},
+      "ONP": {},
       "PDX": {},
-      "HIO": {}
+      "SLE": {},
+      "TMK": {},
+      "TTD": {},
+      "UAO": {},
+      "YKM": {}
     },
     "automatic_scratchpad_assignment": [
       {
@@ -140,32 +150,130 @@
       }
     ],
     "significant_points": {
-      "LAVAA": {},
-      "COUGA": {
-        "short_name": "COU"
-      },
-      "SUNED": {},
-      "WHAMY": {
-        "short_name": "WMY"
-      },
-      "PDT": {},
-      "YKM": {},
-      "OLM": {},
-      "SEA": {},
-      "AST": {},
-      "LTJ": {},
+      "ALDER": {},
       "ARRIE": {
         "short_name": "ARR"
       },
-      "BTG": {}
+      "AST": {},
+      "BTG": {},
+      "CANBY": {},
+      "CHISM": {},
+      "COUGA": {
+        "short_name": "COU"
+      },
+      "CUKIS": {},
+      "DSD": {},
+      "EASON": {},
+      "FAMUK": {},
+      "GEG": {},
+      "HARPR": {},
+      "HELNS": {},
+      "HEMLO": {},
+      "HHOOD": {},
+      "HISKU": {},
+      "HOGUM": {},
+      "HRMNS": {},
+      "HYJOE": {},
+      "IMB": {},
+      "JJETT": {},
+      "JUDAH": {},
+      "KEIKO": {},
+      "KOATA": {},
+      "KRATR": {},
+      "LAVAA": {},
+      "LKV": {},
+      "LMT": {},
+      "LOATH": {},
+      "LTJ": {},
+      "MRTEN": {},
+      "OCITY": {},
+      "OED": {},
+      "OLM": {},
+      "OTH": {},
+      "PDT": {},
+      "PUHTS": {},
+      "SCAPO": {},
+      "SEA": {},
+      "SUNED": {},
+      "SYNKR": {},
+      "TIMEE": {},
+      "TMBRS": {},
+      "TOU": {},
+      "UBG": {},
+      "VECCU": {},
+      "WHAMY": {
+        "short_name": "WMY"
+      },
+      "YKM": {}
     },
     "fix_pair_configuration": {
       "plans": {
+        "1": "RWY10",
         "2": "RWY28",
-        "1": "RWY10"
+        "F10": "F10",
+        "F28": "F28"
       },
       "fix_pair_assignments": {
-        "arrival": [],
+        "arrival": [
+          {
+            "fix_pair": ["HHO", "PDX"],
+            "tcp": {
+              "1,2": "1N",
+              "F10,F28": "1F"
+            }
+          },
+          {
+            "fix_pair": ["KEI", "PDX"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["KRA", "PDX"],
+            "tcp": {
+              "1,2": "1N",
+              "F10,F28": "1F"
+            }
+          },
+          {
+            "fix_pair": ["LOA", "PDX"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["TMB", "PDX"],
+            "tcp": {
+              "1,2": "1D",
+              "F10,F28": "1F"
+            }
+          },
+          {
+            "fix_pair": ["VEC", "PDX"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["HEL", "*"],
+            "tcp": {
+              "1,2": "1N",
+              "F10,F28": "1F"
+            }
+          },
+          {
+            "fix_pair": ["*", "HIO"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["*", "PDX"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
+        ],
         "departure": [
           {
             "fix_pair": ["PDX", "BTG"],
@@ -232,9 +340,29 @@
             "tcp": {
               "2,1": "1N"
             }
+          },
+          {
+            "fix_pair": ["HIO", "*"],
+            "tcp": {
+              "*": "1V"
+            }
+          },
+          {
+            "fix_pair": ["PDX", "*"],
+            "tcp": {
+              "1": "1N",
+              "2": "1D"
+            }
           }
         ],
-        "overflight": []
+        "overflight": [
+          {
+            "fix_pair": ["LOA", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ]
       }
     },
     "filters": {

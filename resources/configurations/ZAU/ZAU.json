@@ -133,110 +133,292 @@
           {
             "type": "star",
             "id": "MADII7",
-            "fixes": [],
             "default_fix": "FYTTE"
           },
           {
             "type": "star",
             "id": "FYTTE7",
-            "fixes": [],
             "default_fix": "FYTTE"
           },
           {
             "type": "star",
             "id": "WYNDE3",
-            "fixes": [],
             "default_fix": "WYNDE"
           },
           {
             "type": "string",
             "id": "ACITO",
-            "fixes": [],
             "default_fix": "ACITO"
           },
           {
             "type": "string",
             "id": "BACEN",
-            "fixes": [],
             "default_fix": "BACEN"
           },
           {
             "type": "string",
             "id": "CMSKY",
-            "fixes": [],
             "default_fix": "CMSKY"
           },
           {
             "type": "string",
             "id": "DENNT",
-            "fixes": [],
             "default_fix": "DENNT"
           },
           {
             "type": "string",
             "id": "EARND",
-            "fixes": [],
             "default_fix": "EARND"
           },
           {
             "type": "string",
             "id": "MOBLE",
-            "fixes": [],
             "default_fix": "MOBLE"
           },
           {
             "type": "string",
             "id": "PEKUE",
-            "fixes": [],
             "default_fix": "PEKUE"
           },
           {
             "type": "string",
             "id": "DUFEE",
-            "fixes": [],
             "default_fix": "DUFEE"
           },
           {
             "type": "string",
             "id": "EBAKE",
-            "fixes": [],
             "default_fix": "EBAKE"
           },
           {
             "type": "string",
             "id": "PMPKN",
-            "fixes": [],
             "default_fix": "PMPKN"
           },
           {
             "type": "string",
             "id": "RAYNR",
-            "fixes": [],
             "default_fix": "RAYNR"
           },
           {
             "type": "string",
             "id": "MYKIE",
-            "fixes": [],
             "default_fix": "MYKIE"
           },
           {
             "type": "string",
             "id": "NOONY",
-            "fixes": [],
             "default_fix": "NOONY"
           },
           {
             "type": "string",
             "id": "OLINN",
-            "fixes": [],
             "default_fix": "OLINN"
           },
           {
             "type": "string",
             "id": "SIMMN",
-            "fixes": [],
             "default_fix": "SIMMN"
+          },
+          {
+            "type": "star",
+            "id": "BENKY6",
+            "default_fix": "BENKY"
+          },
+          {
+            "type": "star",
+            "id": "ENDEE8",
+            "default_fix": "ENDEE"
+          },
+          {
+            "type": "star",
+            "id": "ERNNY8",
+            "default_fix": "ERECO"
+          },
+          {
+            "type": "star",
+            "id": "ESSPO5",
+            "default_fix": "ESSPO"
+          },
+          {
+            "type": "star",
+            "id": "FISSK7",
+            "default_fix": "FISSK"
+          },
+          {
+            "type": "star",
+            "id": "JVL1",
+            "default_fix": "FYTTE"
+          },
+          {
+            "type": "star",
+            "id": "LUCIT3",
+            "default_fix": "CGT"
+          },
+          {
+            "type": "star",
+            "id": "PANGG7",
+            "default_fix": "PANGG"
+          },
+          {
+            "type": "star",
+            "id": "SHAIN2",
+            "default_fix": "SHAIN"
+          },
+          {
+            "type": "star",
+            "id": "TRTLL6",
+            "default_fix": "TRTLL"
+          },
+          {
+            "type": "star",
+            "id": "VEECK5",
+            "default_fix": "VEECK"
+          },
+          {
+            "type": "star",
+            "id": "WATSN4",
+            "default_fix": "WATSN"
+          },
+          {
+            "type": "waypoints",
+            "id": "BAGEL PANGG MEGGZ",
+            "default_fix": "PANGG"
+          },
+          {
+            "type": "waypoints",
+            "id": "BENKY NEWRK AHSTN",
+            "default_fix": "BENKY"
+          },
+          {
+            "type": "waypoints",
+            "id": "BHAWK STNLE CUUPP",
+            "default_fix": "FYTTE"
+          },
+          {
+            "type": "waypoints",
+            "id": "CHDRR LYNNI PHRLY",
+            "default_fix": "ERECO"
+          },
+          {
+            "type": "waypoints",
+            "id": "CHDRR ZANDI HOPSS",
+            "default_fix": "MADII"
+          },
+          {
+            "type": "waypoints",
+            "id": "DAIFE WATSN HAUPO",
+            "default_fix": "WATSN"
+          },
+          {
+            "type": "waypoints",
+            "id": "EDENS HERWK UJEAN",
+            "default_fix": "CGT"
+          },
+          {
+            "type": "waypoints",
+            "id": "FYTTE MOTRR COGSS",
+            "default_fix": "FYTTE"
+          },
+          {
+            "type": "waypoints",
+            "id": "GOTNE FISSK VEECK",
+            "default_fix": "FISSK"
+          },
+          {
+            "type": "waypoints",
+            "id": "JIBOR BRIBE MYTCH",
+            "default_fix": "JIBOR"
+          },
+          {
+            "type": "waypoints",
+            "id": "JILLZ ENDEE STKNY",
+            "default_fix": "ENDEE"
+          },
+          {
+            "type": "waypoints",
+            "id": "MACES KKOPA HLMIT",
+            "default_fix": "CGT"
+          },
+          {
+            "type": "waypoints",
+            "id": "MAROC KELTS FNBAR",
+            "default_fix": "BES"
+          },
+          {
+            "type": "waypoints",
+            "id": "MAROC TRICH TRTLL",
+            "default_fix": "TRTLL"
+          },
+          {
+            "type": "waypoints",
+            "id": "MKITA ESSPO LAACY",
+            "default_fix": "ESSPO"
+          },
+          {
+            "type": "waypoints",
+            "id": "PAITN WYNDE FIYER",
+            "default_fix": "WYNDE"
+          },
+          {
+            "type": "waypoints",
+            "id": "PETAH JORJO MONKZ",
+            "default_fix": "BENKY"
+          },
+          {
+            "type": "waypoints",
+            "id": "PHEEB POOGY NANEE",
+            "default_fix": "ENDEE"
+          },
+          {
+            "type": "waypoints",
+            "id": "RHIVR PAITN WYNDE",
+            "default_fix": "WYNDE"
+          },
+          {
+            "type": "waypoints",
+            "id": "RYELY BFORD BYLAW",
+            "default_fix": "BEQ"
+          },
+          {
+            "type": "waypoints",
+            "id": "SOHOW HAAYQ WUNTZ",
+            "default_fix": "CGT"
+          },
+          {
+            "type": "waypoints",
+            "id": "VEECK BOONE HANNI",
+            "default_fix": "VEECK"
+          },
+          {
+            "type": "waypoints",
+            "id": "FIYER OBK",
+            "default_fix": "OBK"
+          },
+          {
+            "type": "waypoints",
+            "id": "KSBN PRADY",
+            "default_fix": "KSBN"
+          },
+          {
+            "type": "waypoints",
+            "id": "MOTIF JOT",
+            "default_fix": "MOTIF"
+          },
+          {
+            "type": "waypoints",
+            "id": "PLANO DPA",
+            "default_fix": "PLANO"
+          },
+          {
+            "type": "waypoints",
+            "id": "PLANO",
+            "default_fix": "PLANO"
+          },
+          {
+            "type": "waypoints",
+            "id": "MAROC KELTS FNBAR",
+            "default_fix": "SHAIN"
           }
         ]
       },
