@@ -20,15 +20,8 @@
     "lists": { "ssa": { "system_altimeter": "KTYS" } },
     "configurations": {
       "TYS": {
-        "departure_assignments": {
-          "KTYS/23L": "1E",
-          "KTYS/5L": "1W",
-          "KTYS/5R": "1E"
-        },
-        "inbound_assignments": {
-          "VXV": "1W",
-          "BOBBD": "1E",
-          "TALLA": "1E"
+        "go_around_assignments": {
+          "KTYS/5L": "1W"
         },
         "default_consolidation": {
           "1W": ["1E"]

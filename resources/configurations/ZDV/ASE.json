@@ -15,14 +15,6 @@
     "lists": { "ssa": { "system_altimeter": "KASE" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "HAREI": "1A",
-          "LAWSN": "1A",
-          "LOYYD": "1A"
-        },
-        "departure_assignments": {
-          "KASE": "1A"
-        },
         "default_consolidation": {
           "1A": []
         }

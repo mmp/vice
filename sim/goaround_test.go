@@ -22,6 +22,8 @@ func TestGetGoAroundController(t *testing.T) {
 		name       string
 		goArounds  map[string]TCP
 		departures map[string]TCP
+		fixPairs   *FixPairConfiguration
+		configId   string
 		fp         *FlightPlan // associated with the aircraft
 		stars      *FlightPlan // in the STARS computer, unassociated
 		want       TCP
@@ -59,6 +61,47 @@ func TestGetGoAroundController(t *testing.T) {
 			want:       "1B",
 		},
 		{
+			name:     "fix-pair wildcard departure rule",
+			configId: "STD",
+			fixPairs: &FixPairConfiguration{
+				Assignments: FixPairAssignments{
+					Departure: []FixPairAssignmentRow{
+						{FixPair: [2]string{"IND", "DAW"}, TCP: map[string]TCP{"STD": "1W"}},
+						{FixPair: [2]string{"IND", "*"}, TCP: map[string]TCP{"STD": "1E"}},
+					},
+				},
+			},
+			fp:   &FlightPlan{ACID: "DAL49", TrackingController: "1B"},
+			want: "1E",
+		},
+		{
+			name:      "go-around assignment overrides fix-pair wildcard",
+			goArounds: map[string]TCP{"KIND": "1N"},
+			configId:  "STD",
+			fixPairs: &FixPairConfiguration{
+				Assignments: FixPairAssignments{
+					Departure: []FixPairAssignmentRow{
+						{FixPair: [2]string{"IND", "*"}, TCP: map[string]TCP{"STD": "1E"}},
+					},
+				},
+			},
+			fp:   &FlightPlan{ACID: "DAL49", TrackingController: "1B"},
+			want: "1N",
+		},
+		{
+			name:     "fix-pair specific-only rows fall back to tracking controller",
+			configId: "STD",
+			fixPairs: &FixPairConfiguration{
+				Assignments: FixPairAssignments{
+					Departure: []FixPairAssignmentRow{
+						{FixPair: [2]string{"IND", "DAW"}, TCP: map[string]TCP{"STD": "1W"}},
+					},
+				},
+			},
+			fp:   &FlightPlan{ACID: "DAL49", TrackingController: "1B"},
+			want: "1B",
+		},
+		{
 			name:       "unassociated flight plan's tracking controller",
 			departures: sidDepartures,
 			stars:      &FlightPlan{ACID: "DAL49", TrackingController: "1B"},
@@ -76,7 +119,22 @@ func TestGetGoAroundController(t *testing.T) {
 			s := &Sim{
 				GoAroundAssignments:  tc.goArounds,
 				DepartureAssignments: tc.departures,
-				STARSComputer:        makeSTARSComputer("IND"),
+				ControlPositions: map[TCP]*av.Controller{
+					"1B": {Position: "1B"},
+					"1D": {Position: "1D"},
+					"1E": {Position: "1E"},
+					"1G": {Position: "1G"},
+					"1W": {Position: "1W"},
+				},
+				STARSComputer: makeSTARSComputer("IND"),
+				State: &CommonState{
+					StaticState: StaticState{
+						ConfigurationId: tc.configId,
+						FacilityAdaptation: FacilityAdaptation{
+							FixPairConfiguration: tc.fixPairs,
+						},
+					},
+				},
 			}
 			if tc.stars != nil {
 				s.STARSComputer.FlightPlans = append(s.STARSComputer.FlightPlans, tc.stars)

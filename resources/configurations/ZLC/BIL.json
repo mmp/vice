@@ -39,15 +39,6 @@
     },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "BGHRN3": "1N",
-          "CRAZI4": "1N",
-          "KUSTR3": "1N",
-          "YLSTN3": "1N"
-        },
-        "departure_assignments": {
-          "KBIL": "1N"
-        },
         "default_consolidation": {
           "1N": []
         }

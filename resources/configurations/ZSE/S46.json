@@ -116,22 +116,6 @@
     ],
     "configurations": {
       "1": {
-        "inbound_assignments": {
-          "CHINS.S": "1E",
-          "CVV": "1D",
-          "GLASR.S": "1E",
-          "HAWKZ/OLM.S": "1W",
-          "MARNR/JAWBN.S": "1W",
-          "SKYKO": "1E",
-          "Props NW": "1W",
-          "DEVYN": "1E"
-        },
-        "departure_assignments": {
-          "KBFI": "1A",
-          "KRNT": "1A",
-          "KSEA": "1Y",
-          "KPAE": "1P"
-        },
         "go_around_assignments": {
           "KSEA": "1Y"
         },
@@ -155,22 +139,6 @@
         }
       },
       "2": {
-        "inbound_assignments": {
-          "CHINS.N": "1E",
-          "CVV": "1Y",
-          "GLASR.N": "1E",
-          "HAWKZ/OLM.N": "1W",
-          "MARNR/JAWBN.N": "1W",
-          "SKYKO": "1E",
-          "Props NW": "1W",
-          "DEVYN": "1P"
-        },
-        "departure_assignments": {
-          "KBFI": "1Y",
-          "KRNT": "1A",
-          "KSEA": "1Y",
-          "KPAE": "1P"
-        },
         "go_around_assignments": {
           "KSEA": "1Y"
         },
@@ -182,18 +150,6 @@
         }
       },
       "3": {
-        "inbound_assignments": {
-          "CHINS.N": "1E",
-          "CVV": "1W",
-          "GLASR.N": "1E",
-          "HAWKZ/OLM.N": "1W",
-          "MARNR/JAWBN.N": "1W",
-          "SKYKO": "1E"
-        },
-        "departure_assignments": {
-          "KSEA": "1Y",
-          "KBFI": "1Y"
-        },
         "go_around_assignments": {
           "KSEA": "1Y"
         },

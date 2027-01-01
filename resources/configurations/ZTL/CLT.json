@@ -65,39 +65,16 @@
     "lists": { "ssa": { "system_altimeter": "KCLT" } },
     "configurations": {
       "18": {
-        "inbound_assignments": {
-          "CHSLY9_18LFINAL": "1A",
-          "STOCR7_18LFINAL": "1A"
-        },
         "default_consolidation": {
           "1A": []
         }
       },
       "36": {
-        "inbound_assignments": {
-          "CHSLY9_NORTHEAST_36RFINAL": "1A",
-          "STOCR7_NORTHEAST_36RFINAL": "1A"
-        },
-        "departure_assignments": {
-          "KCLT": "1A"
-        },
         "default_consolidation": {
           "1A": []
         }
       },
       "KCS": {
-        "inbound_assignments": {
-          "BANKR8.South": "1D",
-          "CHSLY9.South": "1H",
-          "FILPZ7.South": "1U",
-          "JONZE8.South": "1D",
-          "PARQR7.South": "1U",
-          "MLLET6.South": "1H",
-          "STOCR7.South": "1H"
-        },
-        "departure_assignments": {
-          "KCLT": "1W"
-        },
         "default_consolidation": {
           "1A": ["1M"],
           "1E": ["1S"],
@@ -110,18 +87,6 @@
         }
       },
       "KCN": {
-        "inbound_assignments": {
-          "BANKR8.North": "1D",
-          "CHSLY9.North": "1H",
-          "FILPZ7.North": "1U",
-          "JONZE8.North": "1D",
-          "PARQR7.North": "1U",
-          "MLLET6.North": "1H",
-          "STOCR7.North": "1H"
-        },
-        "departure_assignments": {
-          "KCLT": "1W"
-        },
         "default_consolidation": {
           "1A": ["1M"],
           "1E": ["1S"],
@@ -134,28 +99,11 @@
         }
       },
       "KC1": {
-        "inbound_assignments": {
-          "BANKR8_NORTHWEST_1LFINAL": "1F",
-          "CHSLY9_NORTHEAST_36RFINAL": "1F",
-          "JONZE8_NORTHWEST_1LFINAL": "1F",
-          "NORTHWEST_1LFINAL": "1F",
-          "STOCR7_NORTHEAST_36RFINAL": "1F"
-        },
-        "departure_assignments": {
-          "KCLT": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "KC2": {
-        "inbound_assignments": {
-          "CHSLY9_18LFINAL": "1F",
-          "FILPZ7_19RFINAL": "1F",
-          "PARQR7_19RFINAL": "1F",
-          "SOUTHWEST_19RFINAL": "1F",
-          "STOCR7_18LFINAL": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }

@@ -36,17 +36,6 @@
     "lists": { "ssa": { "system_altimeter": "KGSO" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "BLOCC2": "1S",
-          "GANTS": "1S",
-          "HENBY1": "1H",
-          "TRAKS4N": "1W",
-          "TRAKS4S": "1W"
-        },
-        "departure_assignments": {
-          "KGSO": "1H",
-          "KINT": "1W"
-        },
         "default_consolidation": {
           "1S": ["1H"],
           "1W": ["1S"]

@@ -45,14 +45,6 @@
     "lists": { "ssa": { "system_altimeter": "KSDF" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "DLAMP8": "4A",
-          "LEDDL1": "4A",
-          "MBELL5": "4I"
-        },
-        "departure_assignments": {
-          "KSDF": "4B"
-        },
         "default_consolidation": {
           "4B": ["4D"],
           "4I": ["4A", "4B", "4W"],

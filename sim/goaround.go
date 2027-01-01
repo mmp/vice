@@ -107,11 +107,12 @@ func (s *Sim) startGoAround(ac *Aircraft, proc *GoAroundProcedure, altitude floa
 	s.holdDeparturesForGoAround(airport, holdRunways, contact)
 }
 
-// getGoAroundController returns the TCP that should handle a go-around for
-// the given aircraft: the go_around_assignments for its airport and runway or
-// for its airport, else the departure_assignments for them, else the
-// controller tracking it. Its frequency is the last resort, since after
-// "contact tower" that is the tower's, which no controller in the sim works.
+// getGoAroundController returns the TCP that handles a go-around for the given
+// aircraft: the go_around_assignments for its airport and runway or for its
+// airport, else the [XYZ, *] fix-pair departure rule (STARS) or
+// departure_assignments (ERAM), else the controller tracking it. Its frequency
+// is the last resort, since after "contact tower" that is the tower's, which
+// no controller in the sim works.
 func (s *Sim) getGoAroundController(ac *Aircraft) TCP {
 	airport := ac.ArrivalAirport
 	var runway av.RunwayID
@@ -124,6 +125,11 @@ func (s *Sim) getGoAroundController(ac *Aircraft) TCP {
 		if tcp, ok := s.GoAroundAssignments[string(airport)+"/"+string(runway)]; ok {
 			return tcp
 		}
+		if base := runway.Base(); base != runway {
+			if tcp, ok := s.GoAroundAssignments[string(airport)+"/"+string(base)]; ok {
+				return tcp
+			}
+		}
 	}
 
 	// Check go_around_assignments for airport
@@ -131,7 +137,13 @@ func (s *Sim) getGoAroundController(ac *Aircraft) TCP {
 		return tcp
 	}
 
-	if tcp := s.GetDepartureController(airport, runway, ""); tcp != "" {
+	if cfg := s.State.FacilityAdaptation.FixPairConfiguration; cfg != nil {
+		if tcp, ok := cfg.GoAroundTCP(airport, s.State.ConfigurationId); ok {
+			if _, ok := s.ControlPositions[tcp]; ok {
+				return tcp
+			}
+		}
+	} else if tcp := s.GetDepartureController(airport, runway, ""); tcp != "" {
 		return tcp
 	}
 

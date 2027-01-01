@@ -59,30 +59,6 @@
   "facility_adaptations": {
     "configurations": {
       "1XX": {
-        "inbound_assignments": {
-          "BOEGY2": "1L",
-          "CHOWW4": "1L",
-          "COKTL4": "1G",
-          "GAMES2": "1G",
-          "JAYSN3.19": "1T",
-          "NTNDO1": "1Y",
-          "RKSTR4": "1L",
-          "RNDRZ4": "1G",
-          "WYLND1": "1L"
-        },
-        "departure_assignments": {
-          "KHND": "1Y",
-          "KLAS/GIDGT4": "1M",
-          "KLAS/JOHKR5": "1D",
-          "KLAS/LOHLA3": "1M",
-          "KLAS/NIITZ4": "1D",
-          "KLAS/RADYR2": "1D",
-          "KLAS/RASLR3": "1D",
-          "KLAS/RATPK3": "1M",
-          "KLAS/HOOVR8": "1D",
-          "KLAS/MCCRN8": "1D",
-          "KVGT": "1M"
-        },
         "default_consolidation": {
           "1F": ["1D"],
           "1D": ["1M", "1Y", "1G"],
@@ -92,31 +68,6 @@
         }
       },
       "2XX": {
-        "inbound_assignments": {
-          "BOEGY2": "1M",
-          "CHOWW4": "1L",
-          "COKTL4": "1G",
-          "GAMES2": "1G",
-          "JAYSN3.1": "1G",
-          "NTNDO1": "1Y",
-          "RKSTR4": "1L",
-          "RNDRZ4": "1G",
-          "WYLND1": "1M"
-        },
-        "departure_assignments": {
-          "KHND": "1Y",
-          "KLAS/FRNCK1": "1M",
-          "KLAS/GIDGT4": "1M",
-          "KLAS/JOHKR5": "1D",
-          "KLAS/LOHLA3": "1D",
-          "KLAS/NIITZ4": "1M",
-          "KLAS/RADYR2": "1D",
-          "KLAS/RASLR3": "1M",
-          "KLAS/RATPK3": "1M",
-          "KLAS/HOOVR8": "1M",
-          "KLAS/MCCRN8": "1D",
-          "KVGT": "1M"
-        },
         "default_consolidation": {
           "1F": ["1D"],
           "1D": ["1M", "1Y", "1G"],
@@ -124,30 +75,6 @@
         }
       },
       "3XX": {
-        "inbound_assignments": {
-          "BOEGY2": "1L",
-          "CHOWW4": "1K",
-          "COKTL4": "1G",
-          "GAMES2": "1G",
-          "JAYSN3.1": "1G",
-          "NTNDO1": "1Y",
-          "RKSTR4": "1L",
-          "RNDRZ4": "1G",
-          "WYLND1": "1L"
-        },
-        "departure_assignments": {
-          "KHND": "1Y",
-          "KLAS/RADYR2": "1D",
-          "KLAS/JOHKR5": "1D",
-          "KLAS/MCCRN8": "1D",
-          "KLAS/LOHLA3": "1D",
-          "KLAS/RATPK3": "1M",
-          "KLAS/GIDGT4": "1M",
-          "KLAS/NIITZ4": "1M",
-          "KLAS/RASLR3": "1M",
-          "KLAS/HOOVR8": "1M",
-          "KVGT": "1D"
-        },
         "default_consolidation": {
           "1F": ["1D"],
           "1D": ["1M", "1Y", "1G"],
@@ -157,30 +84,6 @@
         }
       },
       "4XX": {
-        "inbound_assignments": {
-          "BOEGY2": "1L",
-          "CHOWW4": "1L",
-          "COKTL4": "1G",
-          "GAMES2": "1G",
-          "JAYSN3.19": "1T",
-          "NTNDO1": "1Y",
-          "RKSTR4": "1L",
-          "RNDRZ4": "1G",
-          "WYLND1": "1L"
-        },
-        "departure_assignments": {
-          "KHND": "1Y",
-          "KLAS/RATPK3": "1D",
-          "KLAS/RADYR2": "1D",
-          "KLAS/JOHKR5": "1D",
-          "KLAS/LOHLA3": "1D",
-          "KLAS/MCCRN8": "1D",
-          "KLAS/GIDGT4": "1M",
-          "KLAS/NIITZ4": "1M",
-          "KLAS/RASLR3": "1M",
-          "KLAS/HOOVR8": "1M",
-          "KVGT": "1D"
-        },
         "default_consolidation": {
           "1F": ["1D"],
           "1D": ["1M", "1Y", "1G"],

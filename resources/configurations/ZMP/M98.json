@@ -94,33 +94,8 @@
   "facility_adaptations": {
     "configurations": {
       "117": {
-        "inbound_assignments": {
-          "BAINY4.12s": "1I",
-          "BLUEM5_NITZR4.12s": "1H",
-          "KKILR4.12s": "1I",
-          "MUSCL4.12s": "1I",
-          "TORGY4.12s": "1H",
-          "GEP1.12s": "1I",
-          "LSE.12s": "1G",
-          "RPD": "1G",
-          "ENCEE3_RIXIE_FCM_RWF_ANE": "1E",
-          "TWOLF4": "1E",
-          "AGUDE6": "1G",
-          "GEP1.SAT": "1K",
-          "FGT_SIMMN_GEP.E": "1E",
-          "FGT_SIMMN_GEP.G": "1G",
-          "MKT": "1E",
-          "GEP.E": "1E",
-          "GEP.K": "1K"
-        },
-        "departure_assignments": {
-          "KMSP/12L": "1D",
-          "KMSP/12R_17": "1L",
-          "KMSP/17_12s": "1R",
-          "KFCM": "1E",
-          "KSTP": "1G",
-          "KMIC": "1K",
-          "KANE": "1K"
+        "go_around_assignments": {
+          "KMSP/12L": "1D"
         },
         "scratchpad_leader_line_directions": {
           "ZL1": "NE",
@@ -160,33 +135,6 @@
         }
       },
       "135": {
-        "inbound_assignments": {
-          "BAINY4.35": "1I",
-          "BLUEM5_NITZR4.35": "1N",
-          "KKILR4.35": "1H",
-          "MUSCL4.35": "1H",
-          "TORGY4.35": "1I",
-          "GEP1.35": "1I",
-          "LSE.30s": "1G",
-          "RPD": "1G",
-          "ENCEE3_RIXIE_FCM_RWF_ANE": "1E",
-          "TWOLF4": "1E",
-          "AGUDE6": "1G",
-          "GEP1.SAT": "1K",
-          "FGT_SIMMN_GEP.E": "1E",
-          "FGT_SIMMN_GEP.G": "1G",
-          "MKT": "1E",
-          "GEP.E": "1E",
-          "GEP.K": "1K"
-        },
-        "departure_assignments": {
-          "KMSP/12R": "1R",
-          "KMSP/12L": "1D",
-          "KFCM": "1E",
-          "KSTP": "1G",
-          "KMIC": "1K",
-          "KANE": "1K"
-        },
         "scratchpad_leader_line_directions": {
           "ZL1": "NE",
           "YL1": "NE",
@@ -225,33 +173,8 @@
         }
       },
       "317": {
-        "inbound_assignments": {
-          "BAINY4.30s": "1I",
-          "BLUEM5_NITZR4.KIO": "1H",
-          "KKILR4.30s": "1I",
-          "MUSCL4.30s": "1I",
-          "TORGY4.30s": "1H",
-          "GEP1.30s": "1I",
-          "LSE.30s": "1G",
-          "RPD": "1G",
-          "ENCEE3_RIXIE_FCM_RWF_ANE": "1E",
-          "TWOLF4": "1E",
-          "AGUDE6": "1G",
-          "GEP1.SAT": "1K",
-          "FGT_SIMMN_GEP.E": "1E",
-          "FGT_SIMMN_GEP.G": "1G",
-          "MKT": "1E",
-          "GEP.E": "1E",
-          "GEP.K": "1K"
-        },
-        "departure_assignments": {
-          "KMSP/30L_17": "1R",
-          "KMSP/30R": "1D",
-          "KMSP/17_30s": "1R",
-          "KFCM": "1E",
-          "KSTP": "1G",
-          "KMIC": "1K",
-          "KANE": "1K"
+        "go_around_assignments": {
+          "KMSP/30R": "1D"
         },
         "scratchpad_leader_line_directions": {
           "ZL1": "NE",
@@ -291,32 +214,9 @@
         }
       },
       "335": {
-        "inbound_assignments": {
-          "BAINY4.30s": "1I",
-          "BLUEM5_NITZR4.35": "1J",
-          "KKILR4.30s": "1I",
-          "MUSCL4.30s": "1I",
-          "TORGY4.35": "1H",
-          "GEP1.30s": "1I",
-          "LSE.30s": "1G",
-          "RPD": "1G",
-          "ENCEE3_RIXIE_FCM_RWF_ANE": "1E",
-          "TWOLF4": "1E",
-          "AGUDE6": "1G",
-          "GEP1.SAT": "1K",
-          "FGT_SIMMN_GEP.E": "1E",
-          "FGT_SIMMN_GEP.G": "1G",
-          "MKT": "1E",
-          "GEP.E": "1E",
-          "GEP.K": "1K"
-        },
-        "departure_assignments": {
+        "go_around_assignments": {
           "KMSP/30L": "1R",
-          "KMSP/30R": "1D",
-          "KFCM": "1E",
-          "KSTP": "1G",
-          "KMIC": "1K",
-          "KANE": "1K"
+          "KMSP/30R": "1D"
         },
         "scratchpad_leader_line_directions": {
           "ZL1": "NE",
@@ -356,38 +256,9 @@
         }
       },
       "12S": {
-        "inbound_assignments": {
-          "BAINY4.12s": "1I",
-          "BLUEM5_NITZR4.12s": "1H",
-          "KKILR4.12s": "1I",
-          "MUSCL4.12s": "1I",
-          "TORGY4.12s": "1H",
-          "GEP1.12s": "1I",
-          "LSE.12s": "1G",
-          "RPD": "1G",
-          "ENCEE3_RIXIE_FCM_RWF_ANE": "1E",
-          "TWOLF4": "1E",
-          "AGUDE6": "1G",
-          "GEP1.SAT": "1K",
-          "FGT_SIMMN_GEP.E": "1E",
-          "FGT_SIMMN_GEP.G": "1G",
-          "MKT": "1E",
-          "GEP.E": "1E",
-          "GEP.K": "1K",
-          "DELZY1.12s": "1H",
-          "KASPR3": "1H",
-          "EAU8": "1H",
-          "GEP5": "1H",
-          "SKETR3": "1H",
-          "WILDD1.12s": "1H"
-        },
-        "departure_assignments": {
+        "go_around_assignments": {
           "KMSP/12L": "1D",
-          "KMSP/12R": "1R",
-          "KFCM": "1E",
-          "KSTP": "1G",
-          "KMIC": "1K",
-          "KANE": "1K"
+          "KMSP/12R": "1R"
         },
         "scratchpad_leader_line_directions": {
           "ZL1": "NE",
@@ -427,39 +298,9 @@
         }
       },
       "30S": {
-        "inbound_assignments": {
-          "BAINY4.30s": "1I",
-          "BLUEM5_NITZR4.30s": "1H",
-          "KKILR4.30s": "1I",
-          "MUSCL4.30s": "1I",
-          "TORGY4.30s": "1H",
-          "GEP1.30s": "1I",
-          "LSE.30s": "1G",
-          "RPD": "1G",
-          "ENCEE3_RIXIE_FCM_RWF_ANE": "1E",
-          "TWOLF4": "1E",
-          "AGUDE6": "1G",
-          "GEP1.SAT": "1K",
-          "FGT_SIMMN_GEP.E": "1E",
-          "FGT_SIMMN_GEP.G": "1G",
-          "MKT": "1E",
-          "GEP.E": "1E",
-          "GEP.K": "1K",
-          "KASPR3": "1H",
-          "EAU8": "1H",
-          "GEP5": "1H",
-          "SAUGR1.30s": "1H",
-          "SKETR3": "1H",
-          "SNOPY1.30s": "1H",
-          "WILDD1.30s": "1H"
-        },
-        "departure_assignments": {
+        "go_around_assignments": {
           "KMSP/30L": "1R",
-          "KMSP/30R": "1D",
-          "KFCM": "1E",
-          "KSTP": "1G",
-          "KMIC": "1K",
-          "KANE": "1K"
+          "KMSP/30R": "1D"
         },
         "scratchpad_leader_line_directions": {
           "ZL1": "NE",

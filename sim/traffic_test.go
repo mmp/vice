@@ -633,7 +633,7 @@ func TestMarkBackgroundDepartures(t *testing.T) {
 			lc := &LaunchConfig{
 				DepartureRates: map[av.ICAOAirportCode]map[av.RunwayID]map[string]float32{"KTST": {"30L": {"": 10}}},
 			}
-			MarkBackgroundTraffic(airports, nil, testControllerConfiguration(nil), testControlPositions(), lc)
+			MarkBackgroundTraffic(airports, nil, testControllerConfiguration(nil), testControlPositions(), false, lc)
 
 			if got := lc.DepartureIsBackground("KTST", "30L", ""); got != test.want {
 				t.Errorf("background = %v, want %v", got, test.want)
@@ -662,7 +662,7 @@ func TestMarkBackgroundDeparturesByCategory(t *testing.T) {
 			"KTST": {"30L": {"North": 10, "South": 10}},
 		},
 	}
-	MarkBackgroundTraffic(airports, nil, testControllerConfiguration(nil), testControlPositions(), lc)
+	MarkBackgroundTraffic(airports, nil, testControllerConfiguration(nil), testControlPositions(), false, lc)
 
 	if lc.DepartureIsBackground("KTST", "30L", "North") {
 		t.Error("the North category is handed to a human; it is not background")
@@ -679,7 +679,7 @@ func TestMarkBackgroundDeparturesLeavesUnjudgedAlone(t *testing.T) {
 	lc := &LaunchConfig{
 		DepartureRates: map[av.ICAOAirportCode]map[av.RunwayID]map[string]float32{"KTST": {"30L": {"": 10}}},
 	}
-	MarkBackgroundTraffic(airports, nil, testControllerConfiguration(nil), testControlPositions(), lc)
+	MarkBackgroundTraffic(airports, nil, testControllerConfiguration(nil), testControlPositions(), false, lc)
 
 	if lc.DepartureIsBackground("KTST", "30L", "") {
 		t.Error("a runway with no departure routes was called background")
@@ -745,7 +745,7 @@ func TestMarkBackgroundInboundFlows(t *testing.T) {
 				InboundFlowRates: map[string]map[string]float32{"FLOW": {"KTST": 10}},
 			}
 			cc := testControllerConfiguration(map[string]TCP{"FLOW": test.assignment})
-			MarkBackgroundTraffic(nil, flows, cc, testControlPositions(), lc)
+			MarkBackgroundTraffic(nil, flows, cc, testControlPositions(), false, lc)
 
 			if got := lc.InboundFlowIsBackground("FLOW", "KTST"); got != test.want {
 				t.Errorf("background = %v, want %v", got, test.want)
@@ -774,7 +774,7 @@ func TestMarkBackgroundOverflights(t *testing.T) {
 			"NONE": {"overflights": 5},
 		},
 	}
-	MarkBackgroundTraffic(nil, flows, testControllerConfiguration(nil), testControlPositions(), lc)
+	MarkBackgroundTraffic(nil, flows, testControllerConfiguration(nil), testControlPositions(), false, lc)
 
 	if !lc.InboundFlowIsBackground("OVER", "overflights") {
 		t.Error("overflights that stay with a virtual controller are background")
@@ -796,10 +796,39 @@ func TestMarkBackgroundInboundLeavesUnservedAirportAlone(t *testing.T) {
 	lc := &LaunchConfig{
 		InboundFlowRates: map[string]map[string]float32{"FLOW": {"KTST": 10}},
 	}
-	MarkBackgroundTraffic(nil, flows, testControllerConfiguration(nil), testControlPositions(), lc)
+	MarkBackgroundTraffic(nil, flows, testControllerConfiguration(nil), testControlPositions(), false, lc)
 
 	if lc.InboundFlowIsBackground("FLOW", "KTST") {
 		t.Error("a flow with no arrival serving KTST was called background there")
+	}
+}
+
+func TestMarkBackgroundInboundFixPairs(t *testing.T) {
+	flows := map[string]*av.InboundFlow{
+		"GENERIC_HO": {Arrivals: []av.Arrival{{
+			InitialController: virtualPosition,
+			Airports:          []av.ICAOAirportCode{"KJFK"},
+			Waypoints:         oneRoute(testWaypoints(t, "FIXA FIXB/ho")),
+		}}},
+		"VIRTUAL_ONLY": {Arrivals: []av.Arrival{{
+			InitialController: virtualPosition,
+			Airports:          []av.ICAOAirportCode{"KJFK"},
+			Waypoints:         oneRoute(testWaypoints(t, "FIXA FIXB/ho"+virtualPosition)),
+		}}},
+	}
+
+	lc := &LaunchConfig{
+		InboundFlowRates: map[string]map[string]float32{
+			"GENERIC_HO":   {"KJFK": 10},
+			"VIRTUAL_ONLY": {"KJFK": 10},
+		},
+	}
+	MarkBackgroundTraffic(nil, flows, testControllerConfiguration(nil), testControlPositions(), true, lc)
+	if lc.InboundFlowIsBackground("GENERIC_HO", "KJFK") {
+		t.Error("fix-pair arrival with generic /ho was called background")
+	}
+	if !lc.InboundFlowIsBackground("VIRTUAL_ONLY", "KJFK") {
+		t.Error("fix-pair arrival handed only to a virtual controller was not called background")
 	}
 }
 

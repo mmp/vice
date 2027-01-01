@@ -133,30 +133,16 @@
     "video_map_file": "videomaps/ZOA-stars.mappack",
     "configurations": {
       "CF1": {
-        "inbound_assignments": {
-          "ALTTA9": "1F",
-          "NTELL ARRS N": "1H",
-          "NORTH ARRS N": "1H",
-          "EAST ARRS N": "1F"
-        },
-        "departure_assignments": {
-          "KFAT/BULL3": "1F",
-          "KFAT/YOSE3": "1H"
+        "go_around_assignments": {
+          "KFAT": "1F"
         },
         "default_consolidation": {
           "1F": ["1H", "1S"]
         }
       },
       "CF2": {
-        "inbound_assignments": {
-          "ALTTA9": "1F",
-          "NTELL ARRS S": "1H",
-          "NORTH ARRS S": "1H",
-          "EAST ARRS S": "1H"
-        },
-        "departure_assignments": {
-          "KFAT/BULL3": "1F",
-          "KFAT/YOSE3": "1H"
+        "go_around_assignments": {
+          "KFAT": "1F"
         },
         "default_consolidation": {
           "1F": ["1H", "1S"]

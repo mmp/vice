@@ -43,29 +43,11 @@
     "lists": { "ssa": { "system_altimeter": "KSBN" } },
     "configurations": {
       "SBN": {
-        "inbound_assignments": {
-          "EAST": "1S",
-          "SOUTH": "1S",
-          "WEST": "1N",
-          "WEST.ord": "1N"
-        },
-        "departure_assignments": {
-          "KSBN": "1N"
-        },
         "default_consolidation": {
           "1N": ["1S"]
         }
       },
       "SB1": {
-        "inbound_assignments": {
-          "EAST": "1S",
-          "SOUTH": "1S",
-          "WEST": "1N",
-          "WEST.ord": "1N"
-        },
-        "departure_assignments": {
-          "KSBN": "1S"
-        },
         "default_consolidation": {
           "1N": ["1S"]
         }

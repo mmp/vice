@@ -95,29 +95,6 @@
     "lists": { "ssa": { "system_altimeter": "KJAX" } },
     "configurations": {
       "KJA": {
-        "inbound_assignments": {
-          "ALLMA": "1R",
-          "ESENT": "1N",
-          "LUNNI2_E": "1N",
-          "MARQO3": "1R",
-          "OHDEA2": "1R",
-          "OMN": "1E",
-          "ORLNOV": "1W",
-          "QUBEN2": "1E",
-          "TEBOW2": "1W",
-          "V159_S": "1N",
-          "V51": "1E"
-        },
-        "departure_assignments": {
-          "KCRG": "1S",
-          "KFHB": "1N",
-          "KHEG": "1W",
-          "KJAX/8": "1N",
-          "KNIP": "1S",
-          "KNRB": "1S",
-          "KSGJ": "1S",
-          "KVQQ": "1W"
-        },
         "default_consolidation": {
           "1R": ["1W"],
           "1G": ["1A"],
@@ -128,37 +105,6 @@
         }
       },
       "KJ2": {
-        "inbound_assignments": {
-          "ALLMA": "1R",
-          "ESENT": "1N",
-          "LUNNI2_E": "1N",
-          "MARQO3": "1R",
-          "OHDEA2": "1R",
-          "OMN": "1E",
-          "ORL": "1D",
-          "QUBEN2": "1E",
-          "SHREK2": "1D",
-          "TEBOW2": "1W",
-          "V159": "1D",
-          "V159_S": "1N",
-          "V441 North": "1D",
-          "V441 South": "1A",
-          "V51": "1E",
-          "V537 East": "1A",
-          "V537 West": "1A"
-        },
-        "departure_assignments": {
-          "KCRG": "1S",
-          "KFHB": "1N",
-          "KHEG": "1W",
-          "KJAX/8": "1N",
-          "KNIP": "1S",
-          "KNRB": "1S",
-          "KSGJ": "1S",
-          "KVQQ": "1W",
-          "KGNV": "1G",
-          "KOCF": "1V"
-        },
         "default_consolidation": {
           "1R": ["1W"],
           "1G": ["1A"],
@@ -169,33 +115,6 @@
         }
       },
       "KJ3": {
-        "inbound_assignments": {
-          "ALLMA": "1R",
-          "ESENT": "1N",
-          "LUNNI2_W": "1N",
-          "MARQO3": "1R",
-          "OHDEA2": "1R",
-          "OMN": "1E",
-          "ORLNOV": "1W",
-          "QUBEN2": "1E",
-          "TEBOW2": "1W",
-          "V159_S": "1R",
-          "V51": "1E"
-        },
-        "departure_assignments": {
-          "KCRG": "1S",
-          "KFHB": "1N",
-          "KHEG": "1W",
-          "KJAX/BRSTL1": "1N",
-          "KJAX/CROSB2": "1N",
-          "KJAX/EXBOX2": "1S",
-          "KJAX/JETIN2": "1N",
-          "KJAX/SAWGY3": "1S",
-          "KNIP": "1W",
-          "KNRB": "1S",
-          "KSGJ": "1S",
-          "KVQQ": "1W"
-        },
         "default_consolidation": {
           "1R": ["1W"],
           "1G": ["1A"],
@@ -206,41 +125,6 @@
         }
       },
       "KJ5": {
-        "inbound_assignments": {
-          "ALLMA": "1R",
-          "ESENT": "1N",
-          "LUNNI2_W": "1N",
-          "MARQO3": "1R",
-          "OHDEA2": "1R",
-          "OMN": "1E",
-          "ORL": "1D",
-          "QUBEN2": "1E",
-          "SHREK2": "1D",
-          "TEBOW2": "1W",
-          "V159": "1D",
-          "V159_S": "1R",
-          "V441 North": "1D",
-          "V441 South": "1A",
-          "V51": "1E",
-          "V537 East": "1A",
-          "V537 West": "1A"
-        },
-        "departure_assignments": {
-          "KCRG": "1S",
-          "KFHB": "1N",
-          "KHEG": "1W",
-          "KJAX/BRSTL1": "1N",
-          "KJAX/CROSB2": "1N",
-          "KJAX/EXBOX2": "1S",
-          "KJAX/JETIN2": "1N",
-          "KJAX/SAWGY3": "1S",
-          "KNIP": "1W",
-          "KNRB": "1S",
-          "KSGJ": "1S",
-          "KVQQ": "1W",
-          "KOCF": "1V",
-          "KGNV": "1G"
-        },
         "default_consolidation": {
           "1R": ["1W"],
           "1G": ["1A"],

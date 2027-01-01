@@ -50,14 +50,6 @@
     "lists": { "ssa": { "system_altimeter": "KPNS" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "CEW": "1E",
-          "LOXLY": "1W",
-          "SJI": "1W"
-        },
-        "departure_assignments": {
-          "KPNS": "1E"
-        },
         "default_consolidation": {
           "1E": ["1A", "1F", "1K", "1P", "1S", "1W", "1Z"]
         }

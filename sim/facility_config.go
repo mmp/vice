@@ -18,6 +18,11 @@ import (
 	"github.com/mmp/vice/util"
 )
 
+// AllowLegacySTARSAssignments relaxes the ERAM-only check on
+// inbound_assignments and departure_assignments so cmd/gofixpairs can load and
+// convert legacy TRACON configurations.
+var AllowLegacySTARSAssignments bool
+
 // FacilityConfig represents an external facility configuration file that
 // contains control positions, the facility adaptation, and handoff IDs for a
 // facility (TRACON or ARTCC).
@@ -237,6 +242,15 @@ func (fc *FacilityConfig) validateAdaptation(isARTCC bool, e *util.ErrorLogger) 
 
 		if len(configId) > 3 {
 			e.ErrorString("configuration id %q must be at most 3 characters", configId)
+		}
+
+		if !isARTCC && !AllowLegacySTARSAssignments {
+			if len(config.InboundAssignments) > 0 {
+				e.ErrorString(`"inbound_assignments" is ERAM-only; use "fix_pair_configuration" for STARS facilities`)
+			}
+			if len(config.DepartureAssignments) > 0 {
+				e.ErrorString(`"departure_assignments" is ERAM-only; use "fix_pair_configuration" for STARS facilities`)
+			}
 		}
 
 		for flow, tcp := range config.InboundAssignments {

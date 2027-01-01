@@ -56,33 +56,6 @@
     },
     "configurations": {
       "CVG": {
-        "departure_assignments": {
-          "KCVG/JBNCH6": "1W",
-          "KCVG/SILKS6": "1W",
-          "KCVG/CHCLL6": "1W",
-          "KCVG/LOVEY8": "1W",
-          "KCVG/HAGOL5": "1B",
-          "KCVG/BNGLE5": "1B",
-          "KCVG/ROCKT4": "1B",
-          "KCVG/GIPLE7": "1B",
-          "KCVG/KENLN6": "1B",
-          "KLUK": "1L"
-        },
-        "inbound_assignments": {
-          "ARBAS RID MEEKR": "1N",
-          "CEGRM8": "1N",
-          "FLM": "1L",
-          "GAVNN8": "1S",
-          "HEDEE1": "1N",
-          "JAKIE7": "1S",
-          "JIMUR": "1N",
-          "JIMUR DLAMP": "1N",
-          "LODLL HICKS FIITZ": "1S",
-          "MXQ": "1N",
-          "SARGO5": "1S",
-          "SARGO ROYYZ": "1S",
-          "TIGRR4": "1N"
-        },
         "default_consolidation": {
           "1F": ["1V"],
           "1N": ["1F", "1S"],
@@ -90,74 +63,26 @@
         }
       },
       "WDR": {
-        "departure_assignments": {
-          "KCVG": "1W",
-          "KLUK": "1W"
-        },
         "default_consolidation": {
           "1W": ["1B", "1L"]
         }
       },
       "NAR": {
-        "inbound_assignments": {
-          "ARBAS RID MEEKR": "1N",
-          "CEGRM8": "1N",
-          "FLM": "1N",
-          "GAVNN8": "1N",
-          "HEDEE1": "1N",
-          "JAKIE7": "1N",
-          "JIMUR": "1N",
-          "JIMUR DLAMP": "1N",
-          "LODLL HICKS FIITZ": "1N",
-          "MXQ": "1N",
-          "SARGO5": "1N",
-          "SARGO ROYYZ": "1N",
-          "TIGRR4": "1N"
-        },
         "default_consolidation": {
           "1N": ["1S"]
         }
       },
       "SAR": {
-        "inbound_assignments": {
-          "ARBAS RID MEEKR": "1S",
-          "CEGRM8": "1S",
-          "FLM": "1S",
-          "GAVNN8": "1S",
-          "HEDEE1": "1S",
-          "JAKIE7": "1S",
-          "JIMUR": "1S",
-          "JIMUR DLAMP": "1S",
-          "LODLL HICKS FIITZ": "1S",
-          "MXQ": "1S",
-          "SARGO5": "1S",
-          "SARGO ROYYZ": "1S",
-          "TIGRR4": "1S"
-        },
         "default_consolidation": {
           "1S": ["1N"]
         }
       },
       "NF": {
-        "inbound_assignments": {
-          "CEGRM8.NFINAL": "1F",
-          "GAVNN8.NFINAL": "1F",
-          "JAKIE7.NFINAL": "1F",
-          "SARGO5.NFINAL": "1F",
-          "TIGRR4.NFINAL": "1F"
-        },
         "default_consolidation": {
           "1F": ["1V"]
         }
       },
       "SF": {
-        "inbound_assignments": {
-          "CEGRM8.SFINAL": "1F",
-          "GAVNN8.SFINAL": "1F",
-          "JAKIE7.SFINAL": "1F",
-          "SARGO5.SFINAL": "1F",
-          "TIGRR4.SFINAL": "1F"
-        },
         "default_consolidation": {
           "1F": ["1V"]
         }
@@ -167,33 +92,6 @@
           "1F": ["1V"],
           "1S": ["1F", "1N"],
           "1W": ["1B", "1L", "1S"]
-        },
-        "inbound_assignments": {
-          "ARBAS RID MEEKR": "1N",
-          "CEGRM8": "1N",
-          "FLM": "1L",
-          "GAVNN8": "1S",
-          "HEDEE1": "1N",
-          "JAKIE7": "1S",
-          "JIMUR": "1N",
-          "JIMUR DLAMP": "1N",
-          "LODLL HICKS FIITZ": "1S",
-          "MXQ": "1N",
-          "SARGO5": "1S",
-          "SARGO ROYYZ": "1S",
-          "TIGRR4": "1N"
-        },
-        "departure_assignments": {
-          "KCVG/JBNCH6": "1W",
-          "KCVG/SILKS6": "1W",
-          "KCVG/CHCLL6": "1W",
-          "KCVG/LOVEY8": "1W",
-          "KCVG/HAGOL5": "1B",
-          "KCVG/BNGLE5": "1B",
-          "KCVG/ROCKT4": "1B",
-          "KCVG/GIPLE7": "1B",
-          "KCVG/KENLN6": "1B",
-          "KLUK": "1L"
         }
       }
     },

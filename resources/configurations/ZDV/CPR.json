@@ -16,17 +16,6 @@
     "lists": { "ssa": { "system_altimeter": "KCPR" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "DEN": "1A",
-          "JAC": "1A",
-          "MEM": "1A",
-          "NE-GA": "1A",
-          "SE-GA": "1A",
-          "SLC": "1A"
-        },
-        "departure_assignments": {
-          "KCPR": "1A"
-        },
         "default_consolidation": {
           "1A": []
         }

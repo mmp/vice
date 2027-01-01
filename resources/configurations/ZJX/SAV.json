@@ -30,34 +30,12 @@
     "lists": { "ssa": { "system_altimeter": "KSAV" } },
     "configurations": {
       "10X": {
-        "inbound_assignments": {
-          "LOTTS": "1W",
-          "PLZZZ": "1N",
-          "SOOOP": "1N",
-          "VIYAP": "1S"
-        },
-        "departure_assignments": {
-          "KHXD": "1N",
-          "KSAV": "1N",
-          "KTBR": "1W"
-        },
         "default_consolidation": {
           "1N": ["1W"],
           "1W": ["1S"]
         }
       },
       "28X": {
-        "inbound_assignments": {
-          "LOTTS": "1W",
-          "PLZZZ": "1N",
-          "SOOOP": "1N",
-          "VIYAP": "1S"
-        },
-        "departure_assignments": {
-          "KHXD": "1N",
-          "KSAV": "1W",
-          "KTBR": "1W"
-        },
         "default_consolidation": {
           "1N": ["1W"],
           "1W": ["1S"]

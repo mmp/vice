@@ -29,27 +29,6 @@
     },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "CAE.fast": "1W",
-          "CAE.slow": "1W",
-          "CHS.fast": "1W",
-          "CHS.slow": "1W",
-          "FAY": "1E",
-          "FLO.fast": "1W",
-          "FLO.slow": "1W",
-          "ILM.fast": "1E",
-          "ILM.slow": "1E",
-          "UNJAM": "1W"
-        },
-        "departure_assignments": {
-          "KCRE": "1E",
-          "KMYR": "1E",
-          "KGGE": "1W",
-          "KHYW": "1W",
-          "KPHH": "1W",
-          "KCKI": "1W",
-          "KCPC": "1E"
-        },
         "default_consolidation": {
           "1E": ["1W"]
         }

@@ -1783,28 +1783,35 @@
                               <tr>
                                 <td>"departure_assignments"</td>
                                 <td>Map of strings to strings</td>
-                                <td>Maps from strings denoting departures
-                                  to the TCP responsible for them. Each string can be an airport name
+                                <td><i>(ERAM only)</i> Maps from strings denoting departures
+                                  to the sector responsible for them. STARS facilities use
+                                  <a href="#fe-config-stars">"fix_pair_configuration"</a> instead.
+                                  Each string can be an airport name
                                   ("KJFK"), a slash-separated airport name and runway
                                   ("KJFK/22R"), or a slash-separated airport name and
-                                  SID ("KJFK/SKORR5"). It is not allowed to specify runway and SID departure selections
-                                  at an airport, however the airport name alone may be given as a catch-all
-                                  for any unspecified runways/SIDs if that method is used.</td>
+                                  SID ("KJFK/SKORR5"). You cannot specify both runway and SID departure selections
+                                  at an airport, but the airport name alone can be given as a catch-all
+                                  for any unspecified runways or SIDs.</td>
                               </tr>
                               <tr>
                                 <td>"go_around_assignments"</td>
                                 <td>Map of strings to strings</td>
                                 <td>(<i>Optional</i>) Maps airports or airport/runway
-                                  combinations to the TCP that should handle go-arounds. Keys can be
-                                  airport name ("KJFK") or airport/runway ("KJFK/22L") for per-runway
-                                  specification. If not specified for an airport/runway, the departure
-                                  controller for that airport is used.</td>
+                                  combinations to the TCP that handles go-arounds. Keys can be
+                                  an airport name ("KJFK") or airport/runway ("KJFK/22L") for per-runway
+                                  specification. If not specified for an airport or runway, STARS facilities
+                                  use the <code>[AIRPORT, *]</code> departure row in
+                                  <a href="#fe-config-stars">"fix_pair_configuration"</a> (falling back to the
+                                  controller tracking the arrival), and ERAM facilities use
+                                  "departure_assignments".</td>
                               </tr>
                               <tr>
                                 <td>"inbound_assignments"</td>
                                 <td>Map of strings to strings</td>
-                                <td>Maps inbound flow names to the TCP
-                                  that handles them. This determines where handoffs of inbound aircraft go.
+                                <td><i>(ERAM only)</i> Maps inbound flow names to the sector
+                                  that handles them. STARS facilities use
+                                  <a href="#fe-config-stars">"fix_pair_configuration"</a> instead.
+                                  This determines where handoffs of inbound aircraft go.
                                   If a flow is assigned to a human position, the route of each of its arrivals
                                   must include a handoff, such as <code>/ho</code>. Do not assign a flow that
                                   virtual controllers handle for its entire route.</td>
@@ -4052,12 +4059,11 @@
                   than being given a boundary fix it takes its destination airport as its exit fix, and
                   is reclassified as an arrival while keeping the departure position as its initial
                   owner.</p>
-                <p>Because this decides initial ownership, it takes precedence over the inbound flow and
-                  departure assignments in the scenario's
-                  <a href="#fe-config-common">configuration</a> wherever a fix pair matches. One
-                  exception applies. If a virtual controller releases a departure automatically,
-                  that controller keeps the track, and the fix-pair position becomes the position
-                  that it hands the track to.</p>
+                <p>For STARS facilities, fix pairs decide initial ownership for every arrival,
+                  overflight, and departure. One exception applies. If a virtual controller releases
+                  a departure automatically via "departure_controller", that controller keeps the
+                  track, and any explicit "handoff_controller" on the exit route becomes the
+                  position that it hands the track to.</p>
               </section><!--//section-->
               <section class="docs-section" id="fe-video-maps">
                 <h2 class="section-heading">Video Maps</h2>

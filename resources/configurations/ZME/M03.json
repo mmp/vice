@@ -68,24 +68,6 @@
           "1E": ["1W", "1F", "1A"],
           "1A": ["1V"],
           "1F": ["1M", "1N"]
-        },
-        "departure_assignments": {
-          "KMEM": "1A",
-          "KOLV": "1N"
-        },
-        "inbound_assignments": {
-          "BLUZZ5-N": "1E",
-          "BRBBQ3-N": "1W",
-          "CONDR4": "1W",
-          "DAWGG2-N": "1W",
-          "HOBRK4-N": "1W",
-          "HYTHR3": "1E",
-          "UJM6-N": "1W",
-          "MONAA4": "1E",
-          "VANZE3-N": "1E",
-          "WLDER1-N": "1E",
-          "OLV SW": "1W",
-          "CHOOK": "1E"
         }
       },
       "N09": {
@@ -93,24 +75,6 @@
           "1E": ["1W", "1F", "1A"],
           "1A": ["1V"],
           "1F": ["1M", "1N"]
-        },
-        "departure_assignments": {
-          "KMEM": "1A",
-          "KOLV": "1N"
-        },
-        "inbound_assignments": {
-          "BLUZZ5-N": "1E",
-          "BRBBQ3-N": "1W",
-          "CONDR4": "1W",
-          "DAWGG2-N": "1W",
-          "HOBRK4-N": "1W",
-          "HYTHR3": "1E",
-          "UJM6-N": "1W",
-          "MONAA4": "1E",
-          "VANZE3-N": "1E",
-          "WLDER1-N": "1E",
-          "OLV SW": "1W",
-          "CHOOK": "1E"
         }
       },
       "S27": {
@@ -118,24 +82,6 @@
           "1E": ["1W", "1F", "1A"],
           "1A": ["1V"],
           "1F": ["1M", "1N"]
-        },
-        "departure_assignments": {
-          "KMEM": "1A",
-          "KOLV": "1N"
-        },
-        "inbound_assignments": {
-          "BLUZZ5-S": "1E",
-          "BRBBQ3-S": "1W",
-          "CONDR4": "1W",
-          "DAWGG2-S": "1W",
-          "HOBRK4-S": "1W",
-          "HYTHR3": "1E",
-          "UJM6-S": "1W",
-          "MONAA4": "1E",
-          "VANZE3-S": "1E",
-          "WLDER1-S": "1E",
-          "OLV SW": "1W",
-          "CHOOK": "1E"
         }
       }
     },

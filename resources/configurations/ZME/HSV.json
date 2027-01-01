@@ -54,38 +54,6 @@
     },
     "configurations": {
       "NTH": {
-        "inbound_assignments": {
-          "KHSV_WEST": "1W",
-          "KHSV_EAST": "1E",
-          "KDCU_WEST": "1W",
-          "KDCU_EAST": "1E",
-          "KCMD_WEST": "1W",
-          "KCMD_EAST": "1E",
-          "5M0_WEST": "1W",
-          "5M0_EAST": "1E",
-          "9A4_WEST": "1W",
-          "9A4_EAST": "1E",
-          "8A1_WEST": "1W",
-          "8A1_EAST": "1E",
-          "KMDQ_WEST": "1W",
-          "KMDQ_EAST": "1E",
-          "KFYM_WEST": "1W",
-          "KFYM_EAST": "1E"
-        },
-        "departure_assignments": {
-          "KHSV/36L": "1W",
-          "KHSV/36R": "1E",
-          "KHSV/18L": "1E",
-          "KHSV/18R": "1W",
-          "KHUA": "1E",
-          "KDCU": "1W",
-          "KCMD": "1W",
-          "5M0": "1W",
-          "9A4": "1W",
-          "8A1": "1E",
-          "KMDQ": "1E",
-          "KFYM": "1E"
-        },
         "go_around_assignments": {
           "KHSV/36L": "1W",
           "KHSV/36R": "1E",
@@ -105,38 +73,6 @@
         }
       },
       "STH": {
-        "inbound_assignments": {
-          "KHSV_WEST": "1W",
-          "KHSV_EAST": "1E",
-          "KDCU_WEST": "1W",
-          "KDCU_EAST": "1E",
-          "KCMD_WEST": "1W",
-          "KCMD_EAST": "1E",
-          "5M0_WEST": "1W",
-          "5M0_EAST": "1E",
-          "9A4_WEST": "1W",
-          "9A4_EAST": "1E",
-          "8A1_WEST": "1W",
-          "8A1_EAST": "1E",
-          "KMDQ_WEST": "1W",
-          "KMDQ_EAST": "1E",
-          "KFYM_WEST": "1W",
-          "KFYM_EAST": "1E"
-        },
-        "departure_assignments": {
-          "KHSV/36L": "1W",
-          "KHSV/36R": "1E",
-          "KHSV/18L": "1E",
-          "KHSV/18R": "1W",
-          "KHUA": "1E",
-          "KDCU": "1W",
-          "KCMD": "1W",
-          "5M0": "1W",
-          "9A4": "1W",
-          "8A1": "1E",
-          "KMDQ": "1E",
-          "KFYM": "1E"
-        },
         "go_around_assignments": {
           "KHSV/36L": "1W",
           "KHSV/36R": "1E",

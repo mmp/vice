@@ -21,19 +21,6 @@
     "lists": { "ssa": { "system_altimeter": "KLBB" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "BRHMA": "1E",
-          "OWUPO": "1E",
-          "SJT": "1E",
-          "GTH": "1E",
-          "FLATT": "1E",
-          "ABI": "1E"
-        },
-
-        "departure_assignments": {
-          "KLBB": "1E"
-        },
-
         "default_consolidation": {
           "1E": []
         }

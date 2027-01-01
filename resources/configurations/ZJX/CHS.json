@@ -24,15 +24,6 @@
   "facility_adaptations": {
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "AMYLU3": "1E",
-          "BAGGY4": "1W",
-          "OSPRI7": "1W"
-        },
-        "departure_assignments": {
-          "KCHS": "1W",
-          "KJZI": "1W"
-        },
         "default_consolidation": {
           "1W": ["1E"]
         }

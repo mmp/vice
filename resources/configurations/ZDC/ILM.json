@@ -31,15 +31,11 @@
     },
     "configurations": {
       "NE": {
-        "inbound_assignments": {},
-        "departure_assignments": {},
         "default_consolidation": {
           "1W": ["1E"]
         }
       },
       "SW": {
-        "inbound_assignments": {},
-        "departure_assignments": {},
         "default_consolidation": {
           "1E": ["1W"]
         }

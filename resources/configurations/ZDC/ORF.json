@@ -69,37 +69,6 @@
     },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "KOHLS1.NUTZE": "1S",
-          "KOHLS1.RREGG": "1S",
-          "OUTLA1.MAULS": "1W",
-          "OUTLA1.TBONN": "1E",
-          "OUTLA1.COLIN": "1E",
-          "OUTLA1.TRPOD": "1E",
-          "WAIKS": "1W",
-          "RIC Inbound_01": "1E",
-          "RIC Inbound_02": "1E",
-          "RIC Inbound_03": "1E",
-          "KRIC.WAIKS": "1W",
-          "KRIC.HURTS": "1W",
-          "FAGED.CORET.STEIN": "1E",
-          "KECG.NORTH": "1E",
-          "KECG.SOUTH": "1S"
-        },
-        "departure_assignments": {
-          "KORF": "1G",
-          "KPHF": "1G",
-          "KECG": "1G",
-          "KNGU": "1G",
-          "KLFI": "1G",
-          "KFAF": "1W",
-          "KPVG": "1G",
-          "KJGG": "1W",
-          "KCPK": "1G",
-          "KSFQ": "1G",
-          "KFKN": "1G",
-          "KAKQ": "1W"
-        },
         "default_consolidation": {
           "1W": ["1E", "1S"],
           "1E": ["1P", "1G"],

@@ -19,16 +19,6 @@
   "facility_adaptations": {
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "BOS": "1B",
-          "ALB": "1B",
-          "ENE": "1B",
-          "HUL": "1B"
-        },
-        "departure_assignments": {
-          "KBGR": "1B",
-          "KBHB": "1B"
-        },
         "default_consolidation": {
           "1B": ["1S"]
         }

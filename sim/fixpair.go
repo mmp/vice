@@ -370,6 +370,26 @@ func fixPairLevel(fp *FlightPlan) int {
 	return fp.RequestedAltitude / 100
 }
 
+// GoAroundTCP returns the owning TCP from a departure assignment row matching
+// [airportDisplayId, "*"] for activePlan.
+func (c *FixPairConfiguration) GoAroundTCP(airport av.ICAOAirportCode, activePlan string) (TCP, bool) {
+	if c == nil {
+		return "", false
+	}
+	disp := db.AirportDisplayId(airport)
+	for i := range c.Assignments.Departure {
+		row := &c.Assignments.Departure[i]
+		if row.FixPair[0] == disp && row.FixPair[1] == "*" {
+			tcp, ok := row.TCP[activePlan]
+			if !ok {
+				tcp, ok = row.TCP["*"]
+			}
+			return tcp, ok
+		}
+	}
+	return "", false
+}
+
 // activeRunways returns the scenario's active runways as "AIRPORT/RUNWAY"; an
 // adapted "active_runway" reassignment criterion is matched against these.
 // Scenario runway ids may carry a suffix ("13.EWR"), and several of them can

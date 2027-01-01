@@ -57,35 +57,11 @@
     "video_map_file": "videomaps/ZLC-BZN.mappack",
     "configurations": {
       "12": {
-        "inbound_assignments": {
-          "GTF.BZN": "1B",
-          "SABAT.LOSST1": "1B",
-          "CREKK.POWDA2": "1B",
-          "LVM.BZN": "1B",
-          "TOCUD.LOSST1": "1B",
-          "BGMAN.BGMAN1": "1B",
-          "EATZZ.EATZZ1": "1B"
-        },
-        "departure_assignments": {
-          "KBZN": "1B"
-        },
         "default_consolidation": {
           "1B": []
         }
       },
       "30": {
-        "inbound_assignments": {
-          "GTF.BZN": "1B",
-          "SABAT.LOSST1": "1B",
-          "BIL.SUBKY1": "1B",
-          "LVM.BZN": "1B",
-          "TOCUD.LOSST1": "1B",
-          "BGMAN.BGMAN1": "1B",
-          "EATZZ.EATZZ1": "1B"
-        },
-        "departure_assignments": {
-          "KBZN": "1B"
-        },
         "default_consolidation": {
           "1B": []
         }

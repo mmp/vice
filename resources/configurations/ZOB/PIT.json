@@ -35,19 +35,6 @@
     "lists": { "ssa": { "system_altimeter": "KPIT" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "DEMME5": "1D",
-          "FEWGA7": "1D",
-          "HAYNZ7": "1B",
-          "HOMEE": "1B",
-          "JESEY5": "1B",
-          "NESTO": "1D",
-          "WISKE": "1D"
-        },
-        "departure_assignments": {
-          "KAGC": "1S",
-          "KPIT": "1S"
-        },
         "default_consolidation": {
           "1D": ["1B", "1S"],
           "1S": ["1N"]

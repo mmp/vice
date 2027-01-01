@@ -20,16 +20,6 @@
     "lists": { "ssa": { "system_altimeter": "KABE" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "EWR": "1D",
-          "MDT/RDG": "1D",
-          "PHL": "1D",
-          "ZNY Northwest": "1D",
-          "ZNY Southwest": "1D"
-        },
-        "departure_assignments": {
-          "KABE": "1D"
-        },
         "default_consolidation": {
           "1A": ["1D"]
         }

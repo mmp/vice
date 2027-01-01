@@ -256,60 +256,6 @@
   "facility_adaptations": {
     "configurations": {
       "N90": {
-        "inbound_assignments": {
-          "COATE": "4S",
-          "FLOSI4": "4A",
-          "FQM3": "4W",
-          "JAIKE4": "4H",
-          "LVZ5": "4S",
-          "MAZIE": "4H",
-          "PHLBO4": "4P",
-          "DENNA1": "3R",
-          "LOVES1": "3R",
-          "NELIE4": "3B",
-          "CAMRN5": "2G",
-          "OWENZ": "2G",
-          "PUCKY1": "2E",
-          "VADDR1": "1V",
-          "PROUD2": "1D",
-          "MIP4": "1D",
-          "VALRE1": "1V",
-          "BOUNO5": "1X",
-          "NOBBI1": "1V",
-          "(ISP) HFD T216 SALEM CCC": "3B",
-          "(ISP) Q439 SARDI": "3H",
-          "(ISP) SEY ORCHA CCC": "3B",
-          "(ISP) T224 JFK": "5S",
-          "(ISP) T303 BELTT": "3O",
-          "(ISPN) DVANY T303 HFD": "3Z",
-          "(ISPN) SEY V34 CREAM": "3B",
-          "(ISPN) T320 RICED KEYED": "3B",
-          "(JFK) ZIGGI": "2G",
-          "TRESA2": "5H",
-          "PARCH4": "2K",
-          "PAWLN1": "2K",
-          "SARDI1": "3H"
-        },
-        "departure_assignments": {
-          "KCDW": "4N",
-          "KEWR": "4N",
-          "KHPN": "1Y",
-          "KMMU": "4N",
-          "KTEB": "4N",
-          "KFRG": "2K",
-          "KHVN": "3H",
-          "KISP": "3H",
-          "KJFK": "2J",
-          "KLGA": "1L",
-          "KBDR": "3Z",
-          "KDXR": "1Y",
-          "KFOK": "3I",
-          "KJPX": "3I",
-          "KOXC": "3Z",
-          "KPOU": "5H",
-          "KSWF": "5H",
-          "KHWV": "3I"
-        },
         "default_consolidation": {
           "4P": ["4A", "4M", "4N", "4Q", "4U", "4W"],
           "4U": ["4H", "4S"],
@@ -342,28 +288,6 @@
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
         },
-        "inbound_assignments": {
-          "COATE": "4S",
-          "FLOSI4": "4A",
-          "FQM3": "4W",
-          "JAIKE4": "4H",
-          "LVZ5": "4S",
-          "MAZIE": "4H",
-          "PHL": "4P",
-          "PHLBO4": "4P",
-          "WRI": "4P",
-          "WRISATS": "4H",
-          "South.prop": "4A",
-          "CMK.EWR": "4A",
-          "CMKSATS": "4U"
-        },
-        "departure_assignments": {
-          "KCDW": "4N",
-          "KEWR": "4N",
-          "KMMU": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
-        },
         "default_consolidation": {
           "4P": ["4A", "4M", "4N", "4U", "4W"],
           "4U": ["4H", "4S"]
@@ -392,37 +316,6 @@
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
         },
-        "inbound_assignments": {
-          "COATE": "4S",
-          "FLOSI4": "4A",
-          "FQM3": "4W",
-          "JAIKE4": "4H",
-          "LVZ5": "4S",
-          "MAZIE": "4H",
-          "PHL": "4P",
-          "PHLBO4": "4P",
-          "WRI": "4P",
-          "WRISATS": "4H",
-          "South.prop": "4A",
-          "CMK.EWR": "4A",
-          "CMKSATS": "4U",
-          "JAIKE4 MUGZY NE": "4U",
-          "MAZIE MUGZY NE": "4U",
-          "South 22 background": "4P",
-          "TEB 22 background": "4P",
-          "MIP4 LGA background 22/13": "1D",
-          "MIP4 LGA background 22/31": "1D",
-          "MIP4 LGA background 4": "1D",
-          "HAARP LGA background 4/13": "1V",
-          "HAARP LGA background 4/31": "1V"
-        },
-        "departure_assignments": {
-          "KCDW": "4N",
-          "KEWR": "4N",
-          "KMMU": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
-        },
         "default_consolidation": {
           "4N": []
         }
@@ -449,37 +342,6 @@
           "21Y": "PHL Approach (Yardley)",
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
-        },
-        "inbound_assignments": {
-          "COATE": "4S",
-          "FLOSI4": "4A",
-          "FQM3": "4W",
-          "JAIKE4": "4H",
-          "LVZ5": "4S",
-          "MAZIE": "4H",
-          "PHL": "4P",
-          "PHLBO4": "4P",
-          "WRI": "4P",
-          "WRISATS": "4H",
-          "South.prop": "4A",
-          "CMK.EWR": "4A",
-          "CMKSATS": "4U",
-          "JAIKE4 MUGZY NE": "4U",
-          "MAZIE MUGZY NE": "4U",
-          "South 22 background": "4P",
-          "TEB 22 background": "4P",
-          "MIP4 LGA background 22/13": "1D",
-          "MIP4 LGA background 22/31": "1D",
-          "MIP4 LGA background 4": "1D",
-          "HAARP LGA background 4/13": "1V",
-          "HAARP LGA background 4/31": "1V"
-        },
-        "departure_assignments": {
-          "KCDW": "4N",
-          "KEWR": "4N",
-          "KMMU": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
         },
         "default_consolidation": {
           "4P": ["4H", "4N", "4W"]
@@ -508,37 +370,6 @@
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
         },
-        "inbound_assignments": {
-          "COATE": "4S",
-          "FLOSI4": "4A",
-          "FQM3": "4W",
-          "JAIKE4": "4H",
-          "LVZ5": "4S",
-          "MAZIE": "4H",
-          "PHL": "4P",
-          "PHLBO4": "4P",
-          "WRI": "4P",
-          "WRISATS": "4H",
-          "South.prop": "4A",
-          "CMK.EWR": "4A",
-          "CMKSATS": "4U",
-          "JAIKE4 MUGZY NE": "4U",
-          "MAZIE MUGZY NE": "4U",
-          "South 22 background": "4P",
-          "TEB 22 background": "4P",
-          "MIP4 LGA background 22/13": "1D",
-          "MIP4 LGA background 22/31": "1D",
-          "MIP4 LGA background 4": "1D",
-          "HAARP LGA background 4/13": "1V",
-          "HAARP LGA background 4/31": "1V"
-        },
-        "departure_assignments": {
-          "KCDW": "4N",
-          "KEWR": "4N",
-          "KMMU": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
-        },
         "default_consolidation": {
           "4A": ["4W", "4S", "4N", "4U"]
         }
@@ -565,27 +396,6 @@
           "21Y": "PHL Approach (Yardley)",
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
-        },
-        "inbound_assignments": {
-          "COATE": "4S",
-          "LVZ5": "4S",
-          "JAIKE4 MUGZY NE": "4U",
-          "JAIKE4 MUGZY SW": "4U",
-          "MAZIE MUGZY NE": "4U",
-          "MAZIE MUGZY SW": "4U",
-          "JAIKE4 MUGZY NE R1": "4U",
-          "JAIKE4 MUGZY SW R24": "4U",
-          "MAZIE MUGZY NE R1": "4U",
-          "MAZIE MUGZY SW R24": "4U",
-          "South 22 background": "4P",
-          "MIP4 LGA background 22/13": "1D",
-          "MIP4 LGA background 22/31": "1D",
-          "MIP4 LGA background 4": "1D"
-        },
-        "departure_assignments": {
-          "KEWR": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
         },
         "default_consolidation": {
           "4U": ["4S"]
@@ -614,28 +424,6 @@
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
         },
-        "inbound_assignments": {
-          "FQM3": "4W",
-          "JAIKE4": "4H",
-          "MAZIE": "4H",
-          "PHL": "4P",
-          "PHLBO4": "4P",
-          "WRI": "4P",
-          "WRISATS": "4H",
-          "South.prop": "4A",
-          "CMK.EWR": "4A",
-          "CMKSATS": "4U",
-          "PHL Prop": "4P",
-          "MIP4 LGA background 22/13": "1D",
-          "MIP4 LGA background 22/31": "1D",
-          "MIP4 LGA background 4": "1D",
-          "North": "4P"
-        },
-        "departure_assignments": {
-          "KEWR": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
-        },
         "default_consolidation": {
           "4P": ["4H", "4M"]
         }
@@ -662,26 +450,6 @@
           "21Y": "PHL Approach (Yardley)",
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
-        },
-        "inbound_assignments": {
-          "FQM3": "4W",
-          "JAIKE4": "4H",
-          "MAZIE": "4H",
-          "PHL": "4P",
-          "PHLBO4": "4P",
-          "WRI": "4P",
-          "WRISATS": "4H",
-          "CMK.EWR": "4A",
-          "PHL Prop": "4P",
-          "MIP4 LGA background 22/13": "1D",
-          "MIP4 LGA background 22/31": "1D",
-          "MIP4 LGA background 4": "1D",
-          "North": "4P"
-        },
-        "departure_assignments": {
-          "KEWR": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
         },
         "default_consolidation": {
           "4P": ["4H", "4M", "4W"]
@@ -710,29 +478,6 @@
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
         },
-        "inbound_assignments": {
-          "COATE": "4S",
-          "FLOSI4": "4A",
-          "FQM3": "4W",
-          "LVZ5": "4S",
-          "JAIKE4 MUGZY SW": "4U",
-          "MAZIE MUGZY SW": "4U",
-          "JAIKE4 MUGZY SW R24": "4U",
-          "MAZIE MUGZY SW R24": "4U",
-          "TEB 22 background": "4P",
-          "MIP4 LGA background 22/13": "1D",
-          "MIP4 LGA background 22/31": "1D",
-          "South": "4A",
-          "South29": "4A",
-          "South.prop": "4A",
-          "CMK.EWR": "4A",
-          "COATE TEB SW": "4P"
-        },
-        "departure_assignments": {
-          "KEWR": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
-        },
         "default_consolidation": {
           "4A": []
         }
@@ -759,29 +504,6 @@
           "21Y": "PHL Approach (Yardley)",
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
-        },
-        "inbound_assignments": {
-          "COATE": "4S",
-          "FLOSI4": "4A",
-          "FQM3": "4W",
-          "LVZ5": "4S",
-          "JAIKE4 MUGZY SW": "4U",
-          "MAZIE MUGZY SW": "4U",
-          "JAIKE4 MUGZY SW R24": "4U",
-          "MAZIE MUGZY SW R24": "4U",
-          "TEB 22 background": "4P",
-          "MIP4 LGA background 22/13": "1D",
-          "MIP4 LGA background 22/31": "1D",
-          "South": "4A",
-          "South29": "4A",
-          "South.prop": "4A",
-          "CMK.EWR": "4A",
-          "COATE TEB SW": "4P"
-        },
-        "departure_assignments": {
-          "KEWR": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
         },
         "default_consolidation": {
           "4A": ["4W"]
@@ -810,30 +532,6 @@
           "41D": "Allentown Approach",
           "51Y": "McGuire Approach"
         },
-        "inbound_assignments": {
-          "COATE": "4S",
-          "FLOSI4": "4A",
-          "FQM3": "4W",
-          "LVZ5": "4S",
-          "JAIKE4 MUGZY SW": "4U",
-          "MAZIE MUGZY SW": "4U",
-          "JAIKE4 MUGZY SW R24": "4U",
-          "MAZIE MUGZY SW R24": "4U",
-          "TEB 22 background": "4P",
-          "MIP4 LGA background 22/13": "1D",
-          "MIP4 LGA background 22/31": "1D",
-          "South": "4A",
-          "South29": "4A",
-          "South.prop": "4A",
-          "CMK.EWR": "4A",
-          "CMKSATS": "4U",
-          "COATE TEB SW": "4P"
-        },
-        "departure_assignments": {
-          "KEWR": "4N",
-          "KTEB": "4N",
-          "KLGA": "1L"
-        },
         "default_consolidation": {
           "4A": ["4U", "4S"]
         }
@@ -861,19 +559,6 @@
           "5S": "Liberty South",
           "5H": "Liberty Catskill"
         },
-        "inbound_assignments": {
-          "VADDR1": "1V",
-          "PROUD2": "1D",
-          "MIP4": "1D",
-          "VALRE1": "1V",
-          "BOUNO5": "1X",
-          "EEGOR1": "1X",
-          "NOBBI1": "1V"
-        },
-        "departure_assignments": {
-          "KLGA": "1L",
-          "KHPN": "1Y"
-        },
         "default_consolidation": {
           "1V": ["1D", "1F", "1L", "1X"],
           "1X": ["1Y"]
@@ -891,21 +576,6 @@
           "1Y": "LGA NYACK",
           "1D": "LGA EMPYR"
         },
-        "inbound_assignments": {
-          "Finals-EMPYR-ILS13": "1F",
-          "Finals-HAARP-ILS13": "1F",
-          "Finals-EMPYR-ILS22/D31-L": "1F",
-          "Finals-EMPYR-ILS22/D13-R": "1F",
-          "Finals-HAARP-ILS22": "1F",
-          "Finals-EMPYR-ILS4": "1F",
-          "Finals-HAARP-L4/D13": "1F",
-          "Finals-HAARP-L4/D31": "1F",
-          "Finals-EMPYR-LOC31": "1F",
-          "Finals-HAARP-LOC31": "1F",
-          "Finals-EMPYR-RX31": "1F",
-          "VADDR1": "1F",
-          "Finals-HAARP-RX31": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
@@ -921,10 +591,6 @@
           "1X": "LGA NOBBI",
           "1Y": "LGA NYACK",
           "1D": "LGA EMPYR"
-        },
-        "inbound_assignments": {
-          "MIP4": "1D",
-          "PROUD2": "1D"
         },
         "default_consolidation": {
           "1D": []
@@ -942,11 +608,6 @@
           "1Y": "LGA NYACK",
           "1D": "LGA EMPYR"
         },
-        "inbound_assignments": {
-          "Finals-HAARP-L4/D13": "1F",
-          "PROUD2": "1D",
-          "MIP4": "1D"
-        },
         "default_consolidation": {
           "1D": ["1F"]
         }
@@ -963,11 +624,6 @@
           "1Y": "LGA NYACK",
           "1D": "LGA EMPYR"
         },
-        "inbound_assignments": {
-          "VADDR1": "1V",
-          "Finals-EMPYR-ILS22/D13-R": "1F",
-          "Finals-EMPYR-ILS22/D31-L": "1F"
-        },
         "default_consolidation": {
           "1V": ["1F"]
         }
@@ -980,15 +636,6 @@
           "2G": "JFK CAMRN",
           "2K": "JFK ROBER",
           "2E": "JFK LENDY"
-        },
-        "inbound_assignments": {
-          "CAMRN/PUCKY1.Finals22": "2A",
-          "CAMRN/PUCKY1.Finals31": "2A",
-          "CAMRN5.Finals13": "2A",
-          "PARCH4.Finals13": "2A",
-          "PARCH4.Finals22": "2A",
-          "PARCH4.Finals31": "2A",
-          "PUCKY1.Finals13": "2A"
         },
         "default_consolidation": {
           "2A": []
@@ -1011,11 +658,6 @@
           "C66": "NY Center - MANTA (SHIPP, WAVEY deps)",
           "B32": "Boston Center - Clipper (HAPIE, BETTE deps)"
         },
-        "inbound_assignments": {},
-        "departure_assignments": {
-          "KJFK": "2J",
-          "KISP": "3H"
-        },
         "default_consolidation": {
           "2J": []
         }
@@ -1028,11 +670,6 @@
           "2G": "JFK CAMRN",
           "2K": "JFK ROBER",
           "2E": "JFK LENDY"
-        },
-        "inbound_assignments": {
-          "PUCKY1.Finals4": "2A",
-          "PARCH4.Finals4": "2A",
-          "CAMRN5.Finals4": "2A"
         },
         "default_consolidation": {
           "2A": []
@@ -1059,20 +696,6 @@
           "C66": "NY Center - MANTA (SHIPP, WAVEY deps)",
           "B32": "Boston Center - Clipper (HAPIE, BETTE deps)"
         },
-        "inbound_assignments": {
-          "CAMRN5": "2G",
-          "Intra-TRACON (JFK/FRG East)": "2K",
-          "Intra-TRACON (JFK/FRG West)": "2G",
-          "OWENZ": "2G",
-          "PARCH4": "2K",
-          "PUCKY1": "2E",
-          "SARDI1": "2K",
-          "PAWLN1": "2K"
-        },
-        "departure_assignments": {
-          "KFRG": "2K",
-          "KJFK": "2J"
-        },
         "default_consolidation": {
           "2G": ["2A", "2J", "2K"],
           "2K": ["2E", "2M"]
@@ -1092,10 +715,6 @@
           "B19": "Boston Center (Danbury)",
           "C34": "New York Center (Elmira)",
           "C56": "New York Center (Kennedy)"
-        },
-        "inbound_assignments": {
-          "WRI DIXIE": "5S",
-          "MIP4 LGA background 4": "1D"
         },
         "default_consolidation": {
           "5E": ["5T", "5W"],
@@ -1125,32 +744,6 @@
           "1Y": "LGA NYACK",
           "B17": "Boston Center (Nantucket)"
         },
-        "inbound_assignments": {
-          "BOUNO5.ISP": "3O",
-          "DENNA1": "3R",
-          "Intra-TRACON Via BDR": "3O",
-          "Intra-TRACON Via CCC": "3B",
-          "Intra-TRACON Via CREAM": "3B",
-          "Intra-TRACON Via DENNA": "3Z",
-          "Intra-TRACON Via HFD": "3O",
-          "Intra-TRACON Via HTO": "3B",
-          "Intra-TRACON Via LOVES": "3R",
-          "Intra-TRACON Via MAD": "3O",
-          "LOVES1": "3R",
-          "NELIE4": "3B",
-          "SARDI1": "3H",
-          "(ISP) HFD T216 SALEM CCC": "3B",
-          "(ISP) SEY ORCHA CCC": "3B",
-          "(ISP) T303 BELTT": "3O"
-        },
-        "departure_assignments": {
-          "KHVN": "3H",
-          "KISP": "3H",
-          "KBDR": "3Z",
-          "KFOK": "3I",
-          "KOXC": "3Z",
-          "KHWV": "3I"
-        },
         "default_consolidation": {
           "3B": ["3I"],
           "3H": ["3B", "3N", "3Z"],
@@ -1158,14 +751,6 @@
         }
       },
       "HRP": {
-        "inbound_assignments": {
-          "BOUNO5": "1X",
-          "EEGOR1": "1X",
-          "VALRE1": "1X"
-        },
-        "departure_assignments": {
-          "KHPN": "1Y"
-        },
         "default_consolidation": {
           "1V": ["1X", "1Y"]
         }
@@ -1194,20 +779,6 @@
         "default_consolidation": {
           "2G": ["2E", "2J", "2K"],
           "2K": ["2A", "2M"]
-        },
-        "inbound_assignments": {
-          "CAMRN5": "2G",
-          "Intra-TRACON (JFK/FRG East)": "2K",
-          "Intra-TRACON (JFK/FRG West)": "2G",
-          "OWENZ": "2G",
-          "PARCH4": "2K",
-          "SARDI1": "2K",
-          "PAWLN1": "2K",
-          "PUCKY1": "2E"
-        },
-        "departure_assignments": {
-          "KFRG": "2K",
-          "KJFK": "2J"
         }
       },
       "J31": {
@@ -1234,22 +805,6 @@
         "default_consolidation": {
           "2G": ["2A", "2E", "2J", "2K"],
           "2K": ["2M"]
-        },
-        "inbound_assignments": {
-          "CAMRN5": "2G",
-          "Intra-TRACON (JFK/FRG East)": "2K",
-          "Intra-TRACON (JFK/FRG West)": "2G",
-          "OWENZ": "2G",
-          "PARCH4": "2K",
-          "PUCKY1": "2E",
-          "SARDI1": "2K",
-          "PAWLN1": "2K"
-        },
-        "departure_assignments": {
-          "KFRG": "2K",
-          "KHVN": "3H",
-          "KISP": "3H",
-          "KJFK": "2J"
         }
       },
       "J04": {
@@ -1276,20 +831,6 @@
         "default_consolidation": {
           "2G": ["2A", "2K"],
           "2K": ["2E", "2J", "2M"]
-        },
-        "inbound_assignments": {
-          "CAMRN5": "2G",
-          "Intra-TRACON (JFK/FRG East)": "2K",
-          "Intra-TRACON (JFK/FRG West)": "2G",
-          "OWENZ": "2G",
-          "PARCH4": "2K",
-          "PUCKY1": "2E",
-          "SARDI1": "2K",
-          "PAWLN1": "2K"
-        },
-        "departure_assignments": {
-          "KFRG": "2K",
-          "KJFK": "2J"
         }
       },
       "LBE": {
@@ -1328,10 +869,6 @@
         },
         "default_consolidation": {
           "5S": []
-        },
-        "inbound_assignments": {
-          "WRI DIXIE": "5S",
-          "MIP4 LGA background 4": "1D"
         }
       },
       "LBW": {

@@ -74,36 +74,6 @@
   "facility_adaptations": {
     "configurations": {
       "CF1": {
-        "inbound_assignments": {
-          "ARLIN4 (NORTH SAT)": "1B",
-          "BRUSR1.W": "1A",
-          "COYOT5": "1A",
-          "DSERT2": "1B",
-          "EAGUL6.W": "1A",
-          "HUUTY1/PTA ARR.EAST": "1W",
-          "SAT ARR.EAST": "1W",
-          "V16 BXK ARR": "1Q",
-          "HYDRR1.W/BLH5/ARLIN4 (SOUTH SAT)": "1Q",
-          "SUNSS8": "1Q",
-          "PINNG1.W": "1Q",
-          "PTA ARR.NORTH": "1B",
-          "PTA ARR.NORTHWEST": "1B"
-        },
-        "departure_assignments": {
-          "KIWA": "1W",
-          "KPHX/BROAK1": "1S",
-          "KPHX/ECLPS1": "1S",
-          "KPHX/FORPE1": "1N",
-          "KPHX/FYRBD1": "1S",
-          "KPHX/KEENS3": "1S",
-          "KPHX/MRBIL1": "1N",
-          "KPHX/QUAKY1": "1N",
-          "KPHX/STRRM1": "1S",
-          "KPHX/ZEPER2": "1N",
-          "KSDL": "1B",
-          "KDVT": "1B",
-          "KFFZ": "1V"
-        },
         "default_consolidation": {
           "1A": ["1F", "1N", "1Q"],
           "1B": ["1P"],
@@ -113,36 +83,6 @@
         }
       },
       "CF2": {
-        "inbound_assignments": {
-          "ARLIN4 (NORTH SAT)": "1B",
-          "BRUSR1.E": "1A",
-          "COYOT5": "1A",
-          "DSERT2": "1B",
-          "EAGUL6.E": "1A",
-          "HUUTY1/PTA ARR.EAST": "1W",
-          "SAT ARR.EAST": "1W",
-          "V16 BXK ARR": "1Q",
-          "HYDRR1.E/BLH5/ARLIN4 (SOUTH SAT)": "1Q",
-          "SUNSS8": "1Q",
-          "PINNG1.E": "1Q",
-          "PTA ARR.NORTH": "1B",
-          "PTA ARR.NORTHWEST": "1B"
-        },
-        "departure_assignments": {
-          "KIWA": "1W",
-          "KPHX/BROAK1": "1S",
-          "KPHX/ECLPS1": "1S",
-          "KPHX/FORPE1": "1N",
-          "KPHX/FYRBD1": "1S",
-          "KPHX/KEENS3": "1S",
-          "KPHX/MRBIL1": "1N",
-          "KPHX/QUAKY1": "1N",
-          "KPHX/STRRM1": "1S",
-          "KPHX/ZEPER2": "1N",
-          "KSDL": "1B",
-          "KDVT": "1B",
-          "KFFZ": "1S"
-        },
         "default_consolidation": {
           "1A": ["1F", "1N", "1Q"],
           "1B": ["1P"],
@@ -152,39 +92,17 @@
         }
       },
       "P50": {
-        "inbound_assignments": {
-          "NAA EAST ARR": "1K",
-          "NAA SOUTH ARR": "1K",
-          "NAA WEST ARR": "1J"
-        },
-        "departure_assignments": {
-          "KFLG": "1K",
-          "KPRC": "1J",
-          "KSEZ": "1K"
-        },
         "default_consolidation": {
           "1J": ["1K"],
           "1K": ["1R"]
         }
       },
       "PHX": {
-        "inbound_assignments": {
-          "BRUSR1_FE": "1V",
-          "EAGUL6_FE": "1V",
-          "HYDRR1_FE": "1F",
-          "PINNG1_FE": "1F"
-        },
         "default_consolidation": {
           "1F": ["1V"]
         }
       },
       "PH1": {
-        "inbound_assignments": {
-          "BRUSR1_FW": "1V",
-          "EAGUL6_FW": "1V",
-          "HYDRR1_FW": "1F",
-          "PINNG1_FW": "1F"
-        },
         "default_consolidation": {
           "1F": ["1V"]
         }

@@ -194,79 +194,8 @@
   "facility_adaptations": {
     "configurations": {
       "80X": {
-        "inbound_assignments": {
-          "AHN Inbounds": "1E",
-          "AHN Overflights": "3E",
-          "BOKRT3": "1X",
-          "BUKHD3": "1F",
-          "CHPPR1": "1D",
-          "CSG Inbounds": "1R",
-          "CSG Overflights": "1R",
-          "DEHAN3": "1P",
-          "GLAVN2": "1D",
-          "HOBTT3": "1Y",
-          "JJEDI4": "1H",
-          "MCN Inbounds": "1W",
-          "MCN Overflights": "1W",
-          "ONDRE1": "1L",
-          "OZZZI2": "1L",
-          "SWTEE2": "1F",
-          "WRGNZ3": "1G"
-        },
-        "departure_assignments": {
-          "06A": "1Z",
-          "53A": "1M",
-          "6A1": "1M",
-          "6A2": "1G",
-          "D73": "1P",
-          "KACJ": "1M",
-          "KAHN": "1E",
-          "KATL": "1H",
-          "KATL/BANNG3": "1I",
-          "KATL/CUTTN2": "1N",
-          "KATL/GAIRY2": "1S",
-          "KATL/HAALO3": "1I",
-          "KATL/JACCC2": "1S",
-          "KATL/KAJIN2": "1S",
-          "KATL/NASSA2": "1N",
-          "KATL/PADGT2": "1N",
-          "KATL/PENCL2": "1N",
-          "KATL/PHIIL3": "1S",
-          "KATL/PLMMR3": "1N",
-          "KATL/POUNC2": "1I",
-          "KATL/SMKEY2": "1N",
-          "KATL/SMLTZ3": "1I",
-          "KATL/VARNM2": "1N",
-          "KATL/VRSTY3": "1I",
-          "KAUO": "1Z",
-          "KCCO": "1X",
-          "KCPP": "1E",
-          "KCSG": "1Z",
-          "KCTJ": "1F",
-          "KCVC": "1G",
-          "KDBN": "1M",
-          "KEUF": "1Z",
-          "KFFC": "1X",
-          "KFTY": "1F",
-          "KGVL": "1E",
-          "KHMP": "1G",
-          "KJCA": "1E",
-          "KLGC": "1Z",
-          "KLSF": "1Z",
-          "KLZU": "1P",
-          "KMAC": "1M",
-          "KMCN": "1M",
-          "KMGE": "1F",
-          "KMLJ": "1M",
-          "KOPN": "1M",
-          "KPDK": "1P",
-          "KPIM": "1Z",
-          "KPUJ": "1F",
-          "KPXE": "1M",
-          "KRYY": "1F",
-          "KVPC": "1F",
-          "KWDR": "1E",
-          "KWRB": "1M"
+        "go_around_assignments": {
+          "KATL": "1H"
         },
         "default_consolidation": {
           "1N": ["1S", "1H", "1P"],
@@ -282,79 +211,8 @@
         }
       },
       "A80": {
-        "inbound_assignments": {
-          "AHN Inbounds": "1E",
-          "AHN Overflights": "3E",
-          "BOKRT3": "1X",
-          "BUKHD3": "1F",
-          "CHPPR1": "1D",
-          "CSG Inbounds": "1R",
-          "CSG Overflights": "1R",
-          "DEHAN3": "1P",
-          "GLAVN2": "1D",
-          "HOBTT3": "1Y",
-          "JJEDI4": "1H",
-          "MCN Inbounds": "1W",
-          "MCN Overflights": "1W",
-          "ONDRE1": "1L",
-          "OZZZI2": "1L",
-          "SWTEE2": "1F",
-          "WRGNZ3": "1G"
-        },
-        "departure_assignments": {
-          "06A": "1Z",
-          "53A": "1M",
-          "6A1": "1M",
-          "6A2": "1G",
-          "D73": "1P",
-          "KACJ": "1M",
-          "KAHN": "1E",
-          "KATL": "1H",
-          "KATL/BANNG3": "1S",
-          "KATL/CUTTN2": "1N",
-          "KATL/GAIRY2": "1I",
-          "KATL/HAALO3": "1S",
-          "KATL/JACCC2": "1I",
-          "KATL/KAJIN2": "1I",
-          "KATL/NASSA2": "1N",
-          "KATL/PADGT2": "1N",
-          "KATL/PENCL2": "1N",
-          "KATL/PHIIL3": "1I",
-          "KATL/PLMMR3": "1N",
-          "KATL/POUNC2": "1S",
-          "KATL/SMKEY2": "1N",
-          "KATL/SMLTZ3": "1S",
-          "KATL/VARNM2": "1N",
-          "KATL/VRSTY3": "1S",
-          "KAUO": "1Z",
-          "KCCO": "1X",
-          "KCPP": "1E",
-          "KCSG": "1Z",
-          "KCTJ": "1F",
-          "KCVC": "1G",
-          "KDBN": "1M",
-          "KEUF": "1Z",
-          "KFFC": "1X",
-          "KFTY": "1F",
-          "KGVL": "1E",
-          "KHMP": "1G",
-          "KJCA": "1E",
-          "KLGC": "1Z",
-          "KLSF": "1Z",
-          "KLZU": "1P",
-          "KMAC": "1M",
-          "KMCN": "1M",
-          "KMGE": "1F",
-          "KMLJ": "1M",
-          "KOPN": "1M",
-          "KPDK": "1P",
-          "KPIM": "1Z",
-          "KPUJ": "1F",
-          "KPXE": "1M",
-          "KRYY": "1F",
-          "KVPC": "1F",
-          "KWDR": "1E",
-          "KWRB": "1M"
+        "go_around_assignments": {
+          "KATL": "1H"
         },
         "default_consolidation": {
           "1N": ["1S", "1H", "1P"],
@@ -370,33 +228,6 @@
         }
       },
       "KAT": {
-        "inbound_assignments": {
-          "BOKRT3": "1X",
-          "BUKHD3": "1F",
-          "CHPPR1 EAST": "1D",
-          "DEHAN3": "1P",
-          "GLAVN2 EAST": "1D",
-          "GNDLF3": "1Y",
-          "ONDRE1 EAST": "1L",
-          "OZZZI2 EAST": "1L",
-          "SITTH3": "1H",
-          "SWTEE2": "1F",
-          "WRGNZ3": "1G"
-        },
-        "departure_assignments": {
-          "KATL": "1N",
-          "KCTJ": "1F",
-          "KCVC": "1G",
-          "KFFC": "1X",
-          "KFTY": "1F",
-          "KHMP": "1G",
-          "KLZU": "1P",
-          "KMGE": "1F",
-          "KPDK": "1P",
-          "KPUJ": "1F",
-          "KRYY": "1F",
-          "KVPC": "1F"
-        },
         "default_consolidation": {
           "1N": ["1S", "1H", "1P"],
           "1S": ["1I"],
@@ -411,56 +242,16 @@
         }
       },
       "KA1": {
-        "inbound_assignments": {
-          "GLAVN2_EFINALD": "1O",
-          "GNDLF3_EFINALD": "1O",
-          "NE_FINALTRIPS": "1O",
-          "SITTH3_EFINALD": "1O"
-        },
         "default_consolidation": {
           "1O": []
         }
       },
       "KA2": {
-        "inbound_assignments": {
-          "CHPPR1_EFINALT": "1O",
-          "GLAVN2_EFINALD": "1O",
-          "GNDLF3_EFINALT": "1O",
-          "NE_FINALTRIPS": "1O",
-          "SITTH3_EFINALT": "1O"
-        },
         "default_consolidation": {
           "1O": []
         }
       },
       "KA3": {
-        "inbound_assignments": {
-          "BOKRT3": "1X",
-          "BUKHD3": "1F",
-          "CHPPR1": "1D",
-          "DEHAN3": "1P",
-          "GLAVN2": "1D",
-          "HOBTT3": "1Y",
-          "JJEDI4": "1H",
-          "ONDRE1": "1L",
-          "OZZZI2": "1L",
-          "SWTEE2": "1F",
-          "WRGNZ3": "1G"
-        },
-        "departure_assignments": {
-          "KATL": "1N",
-          "KCTJ": "1F",
-          "KCVC": "1G",
-          "KFFC": "1X",
-          "KFTY": "1F",
-          "KHMP": "1G",
-          "KLZU": "1P",
-          "KMGE": "1F",
-          "KPDK": "1P",
-          "KPUJ": "1F",
-          "KRYY": "1F",
-          "KVPC": "1F"
-        },
         "default_consolidation": {
           "1N": ["1S", "1H", "1P"],
           "1S": ["1I"],
@@ -475,25 +266,11 @@
         }
       },
       "KA4": {
-        "inbound_assignments": {
-          "HOBTT3_AFINALD": "1O",
-          "JJEDI4_FINALD": "1O",
-          "NW_FINALTRIPS": "1O",
-          "ONDRE1_FINALWT": "1O",
-          "OZZZI2_FINALWT": "1O"
-        },
         "default_consolidation": {
           "1O": []
         }
       },
       "KA5": {
-        "inbound_assignments": {
-          "HOBTT3_AFINALT": "1O",
-          "JJEDI4_FINALT": "1O",
-          "NW_FINALTRIPS": "1O",
-          "ONDRE1_FINALWT": "1O",
-          "OZZZI2_FINALWT": "1O"
-        },
         "default_consolidation": {
           "1O": []
         }

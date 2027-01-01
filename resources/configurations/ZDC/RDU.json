@@ -45,15 +45,6 @@
     "lists": { "ssa": { "system_altimeter": "KRDU" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "ALDAN4": "1W",
-          "BLOGS3": "1E",
-          "DMSTR2": "1W",
-          "TAQLE3": "1E"
-        },
-        "departure_assignments": {
-          "KRDU": "1N"
-        },
         "default_consolidation": {
           "1E": ["1U", "1W"],
           "1N": ["1S"],

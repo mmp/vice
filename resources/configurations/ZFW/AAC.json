@@ -70,119 +70,48 @@
     "lists": { "ssa": { "system_altimeter": "KAAC" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "OVERFLIGHTS": "1D"
-        },
-        "departure_assignments": {
-          "KAAC": "1D"
-        },
         "default_consolidation": {
           "1D": []
         }
       },
       "6XX": {
-        "inbound_assignments": {
-          "ATOKA_FINAL_6NM": "1F",
-          "MAYES": "1F",
-          "REELI_FINAL": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "CTO": {
-        "inbound_assignments": {
-          "BARTS_FINAL": "1F",
-          "MAYES": "1F",
-          "REELI_FINAL": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "CWT": {
-        "inbound_assignments": {
-          "ATOKA_FINAL": "1F",
-          "BARTS_CWT_A": "1F",
-          "BARTS_CWT_B": "1F",
-          "BARTS_CWT_C": "1F",
-          "BARTS_CWT_D": "1F",
-          "BARTS_CWT_E_F_G": "1F",
-          "BARTS_CWT_H_I": "1F",
-          "BARTS_FINAL": "1F",
-          "MAYES_CWT_A": "1F",
-          "MAYES_CWT_B": "1F",
-          "MAYES_CWT_C": "1F",
-          "MAYES_CWT_D": "1F",
-          "MAYES_CWT_E_F_G": "1F",
-          "MAYES_CWT_H_I": "1F",
-          "REELI_FINAL": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "3XX": {
-        "inbound_assignments": {
-          "ATOKA_FINAL": "1F",
-          "BARTS_FINAL": "1F",
-          "REELI_FINAL": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "4XX": {
-        "inbound_assignments": {
-          "ATOKA_FINAL": "1F",
-          "BARTS_FINAL": "1F",
-          "INTERNAL_FINAL": "1F",
-          "REELI_FINAL": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "NOR": {
-        "inbound_assignments": {
-          "BARTS_STAGGER": "1F",
-          "REELI_FINAL": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "SCA": {
-        "inbound_assignments": {
-          "SCAN": "1N"
-        },
         "default_consolidation": {
           "1N": []
         }
       },
       "WES": {
-        "inbound_assignments": {
-          "ATOKA": "1S",
-          "ATOKA_LO": "1J",
-          "BARTS": "1N",
-          "BARTS_LO": "1B",
-          "INTERNAL_FINAL": "1B",
-          "KILLR": "1S",
-          "KILLR_LO": "1J",
-          "MAYES": "1F",
-          "REELI": "1N",
-          "SGF.6": "1N",
-          "SGF.8": "1N"
-        },
-        "departure_assignments": {
-          "4V4": "1J",
-          "4Y3": "1B",
-          "KAAC": "1N",
-          "KAAC/28R.NE.J": "1D",
-          "KAAC/28R.NE.P": "1B",
-          "KAAC/28R.SW.J": "1D",
-          "KAAC/28R.SW.P": "1J",
-          "KJKE": "1J"
+        "go_around_assignments": {
+          "KAAC": "1N"
         },
         "default_consolidation": {
           "1N": ["1B", "1D", "1F", "1S"],

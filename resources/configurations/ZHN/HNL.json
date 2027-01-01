@@ -40,25 +40,6 @@
     "lists": { "ssa": { "system_altimeter": "PHNL" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "BOOKE8.E": "1H",
-          "BOOKE8.W": "1H",
-          "INOYI1": "1H",
-          "JULLE5": "1H",
-          "KAENA5": "1H",
-          "KLANI4": "1H",
-          "MAGGI3.E": "1H",
-          "MAGGI3.W": "1H",
-          "OPACA4.E": "1H",
-          "OPACA4.W": "1H",
-          "SAKKI5": "1H",
-          "SYMIN1": "1H",
-          "V12 ARR": "1H",
-          "V15 ARR": "1H"
-        },
-        "departure_assignments": {
-          "PHNL": "1L"
-        },
         "default_consolidation": {
           "1H": ["1L"],
           "1L": ["1V"]

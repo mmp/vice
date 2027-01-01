@@ -26,33 +26,11 @@
     "lists": { "ssa": { "system_altimeter": "KCID" } },
     "configurations": {
       "27X": {
-        "inbound_assignments": {
-          "EAST CID ARR": "1D",
-          "NORTH CID ARR": "1D",
-          "SOUTHEAST CID ARR": "1A",
-          "WEST CID ARR": "1A",
-          "WEST IOW ARR": "1A"
-        },
-        "departure_assignments": {
-          "KCID": "1D",
-          "KIOW": "1A"
-        },
         "default_consolidation": {
           "1A": ["1D"]
         }
       },
       "9XX": {
-        "inbound_assignments": {
-          "EAST CID ARR": "1D",
-          "NORTH CID ARR": "1D",
-          "SOUTHEAST CID ARR": "1A",
-          "WEST CID ARR": "1A",
-          "WEST IOW ARR": "1A"
-        },
-        "departure_assignments": {
-          "KCID": "1A",
-          "KIOW": "1A"
-        },
         "default_consolidation": {
           "1A": ["1D"]
         }

@@ -57,35 +57,6 @@
     },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "LEX.WEST": "1W",
-          "LEX.EAST": "1E",
-          "LEX.SATS.4.FFT": "1W",
-          "LEX.SATS.4.GTW": "1W",
-          "LEX.SATS.4.IOB": "1W",
-          "LEX.SATS.4.RGA": "1W",
-          "LEX.SATS.4.DVK": "1W",
-          "LEX.SATS.4.CYN": "1W",
-          "LEX.SATS.22.FFT": "1W",
-          "LEX.SATS.22.GTW": "1W",
-          "LEX.SATS.22.IOB": "1W",
-          "LEX.SATS.22.RGA": "1W",
-          "LEX.SATS.22.DVK": "1W",
-          "LEX.SATS.22.CYN": "1W",
-          "VS.WEST": "1W",
-          "VS.EAST": "1E",
-          "VS.POPUP.POPW": "1E",
-          "VS.POPUP.POPN": "1E",
-          "VS.POPUP.POPSE": "1E",
-          "VS.POPUP.POPE": "1E"
-        },
-        "departure_assignments": {
-          "KLEX": "1E",
-          "KFFT": "1W",
-          "27K": "1W",
-          "KIOB": "1E",
-          "KRGA": "1E"
-        },
         "default_consolidation": {
           "1E": ["1W", "1F"]
         }

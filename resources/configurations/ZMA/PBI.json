@@ -72,21 +72,6 @@
   "facility_adaptations": {
     "configurations": {
       "PBI": {
-        "inbound_assignments": {
-          "BR21V.PBI": "1I",
-          "BR64V.MRLIN": "1F",
-          "T208/LIFRR2.E": "1P",
-          "T208/LIFRR2.W": "1P",
-          "CLMNT3": "1I",
-          "CPTAN4": "1I",
-          "JESTR2": "1I",
-          "MAHHI4": "1F",
-          "VUUDU3": "1P"
-        },
-        "departure_assignments": {
-          "KDJT": "1B",
-          "KBCT": "1F"
-        },
         "default_consolidation": {
           "1B": ["1I", "1P"],
           "1P": ["1F"],
@@ -94,20 +79,6 @@
         }
       },
       "VRB": {
-        "inbound_assignments": {
-          "VRB ARR.N": "1N",
-          "SUA ARR.N": "1H",
-          "SUA ARR.W.E": "1S",
-          "SUA ARR.W.W": "1S",
-          "SUA ARR.E": "1S",
-          "VRB ARR.E": "1N",
-          "FVAP ARR.S.E": "1S",
-          "FVAP ARR.S.W": "1S"
-        },
-        "departure_assignments": {
-          "KSUA": "1S",
-          "KVRB": "1N"
-        },
         "default_consolidation": {
           "1N": ["1H", "1S"]
         }

@@ -55,39 +55,11 @@
     "lists": { "ssa": { "system_altimeter": "KBDL" } },
     "configurations": {
       "CNW": {
-        "inbound_assignments": {
-          "DPK3": "1H",
-          "STELA1.Ga": "1W",
-          "STELA1.Jets": "1W",
-          "EEGOR": "1B",
-          "KEYNN": "1W"
-        },
-        "departure_assignments": {
-          "KBAF": "1Z",
-          "KBDL": "1B",
-          "KCEF": "1Z",
-          "KHFD": "1H",
-          "KORH": "1W"
-        },
         "default_consolidation": {
           "1B": ["1W", "1F", "1H", "1Z"]
         }
       },
       "STD": {
-        "inbound_assignments": {
-          "DPK3": "1B",
-          "STELA1.Ga": "1Z",
-          "STELA1.Jets": "1Z",
-          "EEGOR": "1B",
-          "KEYNN": "1W"
-        },
-        "departure_assignments": {
-          "KBAF": "1Z",
-          "KBDL": "1B",
-          "KCEF": "1Z",
-          "KHFD": "1H",
-          "KORH": "1W"
-        },
         "default_consolidation": {
           "1B": ["1W", "1F", "1H", "1Z"]
         }

@@ -36,21 +36,6 @@
     "lists": { "ssa": { "system_altimeter": "KBUF" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "AIRCO GA": "1E",
-          "BENEE": "1E",
-          "BUF VOR": "1E",
-          "DKK VOR (South/East)": "1E",
-          "DKK VOR (West)": "1W",
-          "EHMAN": "1E",
-          "JHW GA": "1E",
-          "JHW VOR": "1E",
-          "WOZEE": "1W"
-        },
-        "departure_assignments": {
-          "KBUF": "1W",
-          "KIAG": "1W"
-        },
         "default_consolidation": {
           "1E": ["1W"],
           "1W": ["1F"]

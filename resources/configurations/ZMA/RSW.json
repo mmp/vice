@@ -46,14 +46,6 @@
       "RSW": {
         "default_consolidation": {
           "1W": ["1E", "1F", "1G", "1L", "1S"]
-        },
-        "departure_assignments": {
-          "KRSW": "1W"
-        },
-        "inbound_assignments": {
-          "TYNEE4": "1W",
-          "SHFTY6": "1W",
-          "PUMPP2": "1W"
         }
       }
     },

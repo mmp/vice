@@ -20,13 +20,6 @@
     "lists": { "ssa": { "system_altimeter": "KPWM" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "East": "1S",
-          "West": "1S"
-        },
-        "departure_assignments": {
-          "KPWM": "1S"
-        },
         "default_consolidation": {
           "1S": []
         }

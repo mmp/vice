@@ -35,58 +35,12 @@
     "lists": { "ssa": { "system_altimeter": "KOKC" } },
     "configurations": {
       "KOK": {
-        "inbound_assignments": {
-          "CAMET3": "1W",
-          "GHOST3": "1S",
-          "MURAH3": "1E",
-          "TSDEL3": "1D",
-          "YUCKS3": "1S",
-          "RIFFL3": "1D",
-          "ENDOKC38": "1W",
-          "DFW-SWO": "1D"
-        },
-        "departure_assignments": {
-          "KOKC/SSYKO3": "1E",
-          "KOKC/WENDY3": "1E",
-          "KOKC/TRUPR3": "1E",
-          "KOKC/FUNNL3": "1E",
-          "KOKC/RDHWK3": "1E",
-          "KOKC/TEBRD3": "1E",
-          "KOKC/KRMSN4": "1E",
-          "KOKC/STPHN3": "1W",
-          "KOKC/OLGUY3": "1W",
-          "KOKC/THRPE3": "1W",
-          "KOKC/MUDDE3": "1W"
-        },
         "default_consolidation": {
           "1E": ["1D"],
           "1W": ["1E", "1F", "1S"]
         }
       },
       "KO1": {
-        "inbound_assignments": {
-          "CAMET3": "1W",
-          "GHOST3": "1S",
-          "MURAH3": "1E",
-          "TSDEL3": "1D",
-          "YUCKS3": "1S",
-          "RIFFL3": "1D",
-          "ENDOKC38": "1W",
-          "DFW-SWO": "1D"
-        },
-        "departure_assignments": {
-          "KOKC/SSYKO3": "1S",
-          "KOKC/WENDY3": "1S",
-          "KOKC/TRUPR3": "1D",
-          "KOKC/FUNNL3": "1D",
-          "KOKC/RDHWK3": "1D",
-          "KOKC/TEBRD3": "1D",
-          "KOKC/KRMSN4": "1D",
-          "KOKC/STPHN3": "1S",
-          "KOKC/OLGUY3": "1S",
-          "KOKC/THRPE3": "1S",
-          "KOKC/MUDDE3": "1S"
-        },
         "default_consolidation": {
           "1E": ["1D"],
           "1W": ["1E", "1F", "1S"]

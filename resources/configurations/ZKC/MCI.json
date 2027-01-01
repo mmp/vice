@@ -70,19 +70,6 @@
     "lists": { "ssa": { "system_altimeter": "KMCI" } },
     "configurations": {
       "KMC": {
-        "inbound_assignments": {
-          "JSONN4": "1B",
-          "MHOMS3": "1A",
-          "RUDDH3": "1A",
-          "WUTNG3": "1B"
-        },
-        "departure_assignments": {
-          "KIXD": "1S",
-          "KMCI": "1W",
-          "KMKC": "1S",
-          "KOJC": "1S",
-          "KSTJ": "1N"
-        },
         "default_consolidation": {
           "1A": ["1B", "1F"],
           "1E": ["1A", "1N", "1S", "1W"],
@@ -90,19 +77,6 @@
         }
       },
       "KM1": {
-        "inbound_assignments": {
-          "JSONN4": "1B",
-          "MHOMS3": "1A",
-          "RUDDH3": "1A",
-          "WUTNG3": "1B"
-        },
-        "departure_assignments": {
-          "KIXD": "1S",
-          "KMCI": "1E",
-          "KMKC": "1S",
-          "KOJC": "1S",
-          "KSTJ": "1N"
-        },
         "default_consolidation": {
           "1A": ["1B", "1F"],
           "1E": ["1A", "1N", "1S", "1W"],

@@ -50,56 +50,16 @@
     "lists": { "ssa": { "system_altimeter": "KOMA" } },
     "configurations": {
       "LNK": {
-        "inbound_assignments": {
-          "LNK.KAIZ": "1L",
-          "LNK.KDEN": "1L",
-          "LNK.KIAH": "1L",
-          "LNK.KJLN": "1L",
-          "LNK.KORD": "1L",
-          "LNK.KSDL": "1L"
-        },
-        "departure_assignments": {
-          "KLNK": "1L"
-        },
         "default_consolidation": {
           "1L": ["1F"]
         }
       },
       "OFF": {
-        "inbound_assignments": {
-          "OFF.DSM": "1O",
-          "OFF.FOD": "1O",
-          "OFF.GRI": "1O",
-          "OFF.HSI": "1O",
-          "OFF.LMN": "1O",
-          "OFF.OBH": "1O",
-          "OFF.OFK": "1O",
-          "OFF.ONL": "1O",
-          "OFF.PWE": "1O",
-          "OFF.SUX": "1O",
-          "OFF.TKO": "1O"
-        },
-        "departure_assignments": {
-          "KOFF": "1O"
-        },
         "default_consolidation": {
           "1O": []
         }
       },
       "OMA": {
-        "inbound_assignments": {
-          "AANDY2": "1W",
-          "HOWRY3.GRI": "1W",
-          "HOWRY3.ONL": "1W",
-          "LANTK2.DABOY": "1X",
-          "LANTK2.DSM": "1X",
-          "MARWI4.LMN": "1X",
-          "MARWI4.STJ": "1X",
-          "TIMMO1": "1W"
-        },
-        "departure_assignments": {
-          "KOMA": "1X"
-        },
         "default_consolidation": {
           "1L": ["1F"],
           "1W": ["1L", "1O", "1X"],
@@ -107,19 +67,6 @@
         }
       },
       "OM1": {
-        "inbound_assignments": {
-          "AANDY2": "1W",
-          "HOWRY3.GRI": "1W",
-          "HOWRY3.ONL": "1W",
-          "LANTK2.DABOY": "1X",
-          "LANTK2.DSM": "1X",
-          "MARWI4.LMN": "1X",
-          "MARWI4.STJ": "1X",
-          "TIMMO1": "1W"
-        },
-        "departure_assignments": {
-          "KOMA": "1W"
-        },
         "default_consolidation": {
           "1L": ["1F"],
           "1W": ["1L", "1O", "1X"],
@@ -127,38 +74,6 @@
         }
       },
       "90X": {
-        "inbound_assignments": {
-          "AANDY2": "1W",
-          "HOWRY3.GRI": "1W",
-          "HOWRY3.ONL": "1W",
-          "LANTK2.DABOY": "1X",
-          "LANTK2.DSM": "1X",
-          "LNK.KAIZ": "1L",
-          "LNK.KDEN": "1L",
-          "LNK.KIAH": "1L",
-          "LNK.KJLN": "1L",
-          "LNK.KORD": "1X",
-          "LNK.KSDL": "1L",
-          "MARWI4.LMN": "1X",
-          "MARWI4.STJ": "1X",
-          "OFF.DSM": "1X",
-          "OFF.FOD": "1X",
-          "OFF.GRI": "1W",
-          "OFF.HSI": "1W",
-          "OFF.LMN": "1X",
-          "OFF.OBH": "1W",
-          "OFF.OFK": "1W",
-          "OFF.ONL": "1W",
-          "OFF.PWE": "1W",
-          "OFF.SUX": "1X",
-          "OFF.TKO": "1W",
-          "TIMMO1": "1W"
-        },
-        "departure_assignments": {
-          "KLNK": "1L",
-          "KOFF": "1O",
-          "KOMA": "1X"
-        },
         "default_consolidation": {
           "1L": ["1F"],
           "1W": ["1L", "1O", "1X"],
@@ -166,38 +81,6 @@
         }
       },
       "R90": {
-        "inbound_assignments": {
-          "AANDY2": "1W",
-          "HOWRY3.GRI": "1W",
-          "HOWRY3.ONL": "1W",
-          "LANTK2.DABOY": "1X",
-          "LANTK2.DSM": "1X",
-          "LNK.KAIZ": "1L",
-          "LNK.KDEN": "1L",
-          "LNK.KIAH": "1L",
-          "LNK.KJLN": "1L",
-          "LNK.KORD": "1X",
-          "LNK.KSDL": "1L",
-          "MARWI4.LMN": "1X",
-          "MARWI4.STJ": "1X",
-          "OFF.DSM": "1X",
-          "OFF.FOD": "1X",
-          "OFF.GRI": "1W",
-          "OFF.HSI": "1W",
-          "OFF.LMN": "1X",
-          "OFF.OBH": "1W",
-          "OFF.OFK": "1W",
-          "OFF.ONL": "1W",
-          "OFF.PWE": "1W",
-          "OFF.SUX": "1X",
-          "OFF.TKO": "1W",
-          "TIMMO1": "1W"
-        },
-        "departure_assignments": {
-          "KLNK": "1L",
-          "KOFF": "1O",
-          "KOMA": "1W"
-        },
         "default_consolidation": {
           "1L": ["1F"],
           "1W": ["1L", "1O", "1X"],

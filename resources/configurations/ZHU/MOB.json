@@ -49,35 +49,6 @@
       "ALL": {
         "default_consolidation": {
           "1E": ["1W"]
-        },
-        "inbound_assignments": {
-          "HAZEY": "1W",
-          "NEELI": "1W",
-          "ERNON": "1E",
-          "TENSA": "1E",
-          "BRATT": "1E",
-          "LOXLY": "1E",
-          "OBOES": "1W",
-          "BUGLE": "1W",
-          "VICKI": "1W",
-          "ROMMY": "1W",
-          "RONNS": "1E",
-          "DAFIN": "1W",
-          "OF.V20": "1E",
-          "OF.V198": "1E",
-          "OF.V552": "1E",
-          "OF.V240.V241": "1E",
-          "OF.V209.V241": "1E",
-          "OF.V198.V454": "1E",
-          "OF.V198.V425.V20": "1E"
-        },
-        "departure_assignments": {
-          "KMOB": "1E",
-          "KBFM": "1E",
-          "KPQL": "1W",
-          "KCQF": "1E",
-          "1R8": "1E",
-          "2R5": "1W"
         }
       }
     },

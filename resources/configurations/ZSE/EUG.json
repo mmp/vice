@@ -156,45 +156,13 @@
     },
     "configurations": {
       "RM": {
-        "inbound_assignments": {
-          "N": "1M",
-          "E": "1M",
-          "S": "1M",
-          "LOW": "1M"
-        },
-        "departure_assignments": {
-          "KMFR": "1M",
-          "3S8": "1M"
-        },
         "default_consolidation": {
           "1M": []
         }
       },
       "RE": {
-        "inbound_assignments": {
-          "RBG": "1E",
-          "LKV": "1E",
-          "DSD.T": "1E",
-          "DSD.J": "1E",
-          "MOURN.N": "1E",
-          "MOURN.S": "1E",
-          "CEC": "1E",
-          "OTH": "1E",
-          "UBG": "1E",
-          "FEPOT": "1E",
-          "LMT.S": "1E",
-          "LMT.N": "1E",
-          "BTG.J": "1E",
-          "BTG.T": "1E",
-          "BTG.P": "1E",
-          "DRAIN.S": "1E",
-          "DRAIN.N": "1E",
-          "BOI": "1E"
-        },
-        "departure_assignments": {
-          "KEUG": "1E",
-          "KSLE": "1E",
-          "KCVO": "1E"
+        "go_around_assignments": {
+          "KSLE": "1E"
         },
         "default_consolidation": {
           "1E": []

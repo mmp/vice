@@ -10,6 +10,7 @@ import (
 	"log/slog"
 	"maps"
 	"slices"
+	"strings"
 	"testing"
 
 	av "github.com/mmp/vice/aviation"
@@ -567,5 +568,53 @@ func TestApplyFixPairAssignment(t *testing.T) {
 	}
 	if fp.InboundHandoffController != "9Z" {
 		t.Errorf("no-op case clobbered InboundHandoffController: %q", fp.InboundHandoffController)
+	}
+}
+
+func TestFacilityConfigRejectsSTARSAssignments(t *testing.T) {
+	makeFC := func(tcp TCP) *FacilityConfig {
+		return &FacilityConfig{
+			ControlPositions: map[TCP]*av.Controller{
+				tcp: {Position: string(tcp), Frequency: 120000, RadioName: "Test"},
+			},
+			FacilityAdaptation: FacilityAdaptation{
+				Configurations: map[string]*FacilityConfiguration{
+					"A": {
+						DefaultConsolidation: PositionConsolidation{tcp: nil},
+						InboundAssignments:   map[string]TCP{"ARR1": tcp},
+						DepartureAssignments: map[string]TCP{"KJFK": tcp},
+					},
+				},
+			},
+		}
+	}
+
+	// STARS facility rejects inbound_assignments and departure_assignments.
+	var e util.ErrorLogger
+	makeFC("1A").validateAdaptation(false, &e)
+	if !e.HaveErrors() {
+		t.Fatalf("expected errors for STARS config with inbound/departure assignments")
+	}
+	errStr := e.String()
+	for _, want := range []string{"inbound_assignments", "departure_assignments"} {
+		if !strings.Contains(errStr, want) {
+			t.Errorf("expected error mentioning %q, got:\n%s", want, errStr)
+		}
+	}
+
+	// ERAM/ARTCC facility still allows them.
+	var eramErr util.ErrorLogger
+	makeFC("01").validateAdaptation(true, &eramErr)
+	if eramErr.HaveErrors() {
+		t.Errorf("unexpected errors for ARTCC config:\n%s", eramErr.String())
+	}
+
+	// AllowLegacySTARSAssignments lets cmd/gofixpairs load legacy TRACON configs.
+	AllowLegacySTARSAssignments = true
+	t.Cleanup(func() { AllowLegacySTARSAssignments = false })
+	var legacyErr util.ErrorLogger
+	makeFC("1A").validateAdaptation(false, &legacyErr)
+	if legacyErr.HaveErrors() {
+		t.Errorf("unexpected errors when AllowLegacySTARSAssignments=true:\n%s", legacyErr.String())
 	}
 }

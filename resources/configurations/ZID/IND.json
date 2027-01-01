@@ -132,31 +132,6 @@
     ],
     "configurations": {
       "I05": {
-        "inbound_assignments": {
-          "GIIBS4": "1D",
-          "JAKKS2": "1B",
-          "KOLTS2": "1B",
-          "RACYR6": "1B",
-          "SMUKE3": "1B",
-          "SNKPT2": "1D",
-          "GIIBS4.5.FINAL": "1D",
-          "GIIBS4.5.AUTO": "1D",
-          "JAKKS2.5.FINAL": "1B",
-          "JAKKS2.5.AUTO": "1B",
-          "KOLTS2.5.FINAL": "1B",
-          "KOLTS2.5.AUTO": "1B",
-          "SMUKE3.5.FINAL": "1B",
-          "SMUKE3.5.AUTO": "1B",
-          "SNKPT2.5.FINAL": "1D",
-          "SNKPT2.5.AUTO": "1D"
-        },
-        "departure_assignments": {
-          "KIND/DAWNN1": "1E",
-          "KIND/OOM5": "1E",
-          "KIND/MAREO1": "1E",
-          "KIND/MEARZ7": "1W",
-          "KIND/ROCKY1": "1W"
-        },
         "default_consolidation": {
           "1B": ["1D"],
           "1E": ["1B", "1F", "1S", "1W"],
@@ -165,31 +140,6 @@
         }
       },
       "I23": {
-        "inbound_assignments": {
-          "GIIBS4": "1D",
-          "JAKKS2": "1B",
-          "KOLTS2": "1B",
-          "RACYR6": "1B",
-          "SMUKE3": "1B",
-          "SNKPT2": "1D",
-          "GIIBS4.23.FINAL": "1D",
-          "GIIBS4.23.AUTO": "1D",
-          "JAKKS2.23.FINAL": "1B",
-          "JAKKS2.23.AUTO": "1B",
-          "KOLTS2.23.FINAL": "1B",
-          "KOLTS2.23.AUTO": "1B",
-          "SMUKE3.23.FINAL": "1B",
-          "SMUKE3.23.AUTO": "1B",
-          "SNKPT2.23.FINAL": "1D",
-          "SNKPT2.23.AUTO": "1D"
-        },
-        "departure_assignments": {
-          "KIND/DAWNN1": "1E",
-          "KIND/OOM5": "1E",
-          "KIND/MAREO1": "1E",
-          "KIND/MEARZ7": "1W",
-          "KIND/ROCKY1": "1W"
-        },
         "default_consolidation": {
           "1B": ["1D"],
           "1E": ["1B", "1F", "1S", "1W"],
@@ -198,25 +148,6 @@
         }
       },
       "I14": {
-        "inbound_assignments": {
-          "GIIBS4": "1D",
-          "JAKKS2": "1B",
-          "KOLTS2": "1B",
-          "SMUKE3": "1B",
-          "SNKPT2": "1D",
-          "GIIBS4.14.FINAL": "1D",
-          "JAKKS2.14.FINAL": "1B",
-          "KOLTS2.14.FINAL": "1B",
-          "SMUKE3.14.FINAL": "1B",
-          "SNKPT2.14.FINAL": "1D"
-        },
-        "departure_assignments": {
-          "KIND/DAWNN1": "1W",
-          "KIND/OOM5": "1W",
-          "KIND/MAREO1": "1E",
-          "KIND/MEARZ7": "1E",
-          "KIND/ROCKY1": "1W"
-        },
         "default_consolidation": {
           "1B": ["1D"],
           "1E": ["1B", "1F", "1S", "1W"],
@@ -225,25 +156,6 @@
         }
       },
       "I32": {
-        "inbound_assignments": {
-          "GIIBS4": "1D",
-          "JAKKS2": "1B",
-          "KOLTS2": "1B",
-          "SMUKE3": "1B",
-          "SNKPT2": "1D",
-          "GIIBS4.32.FINAL": "1D",
-          "JAKKS2.32.FINAL": "1B",
-          "KOLTS2.32.FINAL": "1B",
-          "SMUKE3.32.FINAL": "1B",
-          "SNKPT2.32.FINAL": "1D"
-        },
-        "departure_assignments": {
-          "KIND/DAWNN1": "1W",
-          "KIND/OOM5": "1W",
-          "KIND/MAREO1": "1E",
-          "KIND/MEARZ7": "1E",
-          "KIND/ROCKY1": "1W"
-        },
         "default_consolidation": {
           "1B": ["1D"],
           "1E": ["1B", "1F", "1S", "1W"],
@@ -252,130 +164,26 @@
         }
       },
       "INF": {
-        "inbound_assignments": {
-          "GIIBS4": "1D",
-          "JAKKS2": "1B",
-          "KOLTS2": "1B",
-          "SMUKE3": "1B",
-          "SNKPT2": "1D"
-        },
-        "departure_assignments": {
-          "KIND/DAWNN1": "1W",
-          "KIND/OOM5": "1W",
-          "KIND/MAREO1": "1E",
-          "KIND/MEARZ7": "1E",
-          "KIND/ROCKY1": "1W"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "D05": {
-        "inbound_assignments": {
-          "GIIBS4": "1D",
-          "JAKKS2": "1B",
-          "KOLTS2": "1B",
-          "RACYR6": "1B",
-          "SMUKE3": "1B",
-          "SNKPT2": "1D",
-          "GIIBS4.5.FINAL": "1D",
-          "GIIBS4.5.AUTO": "1D",
-          "JAKKS2.5.FINAL": "1B",
-          "JAKKS2.5.AUTO": "1B",
-          "KOLTS2.5.FINAL": "1B",
-          "KOLTS2.5.AUTO": "1B",
-          "SMUKE3.5.FINAL": "1B",
-          "SMUKE3.5.AUTO": "1B",
-          "SNKPT2.5.FINAL": "1D",
-          "SNKPT2.5.AUTO": "1D"
-        },
-        "departure_assignments": {
-          "KIND/DAWNN1": "1E",
-          "KIND/OOM5": "1E",
-          "KIND/MAREO1": "1E",
-          "KIND/MEARZ7": "1W",
-          "KIND/ROCKY1": "1W"
-        },
         "default_consolidation": {
           "1E": ["1W"]
         }
       },
       "D23": {
-        "inbound_assignments": {
-          "GIIBS4": "1D",
-          "JAKKS2": "1B",
-          "KOLTS2": "1B",
-          "RACYR6": "1B",
-          "SMUKE3": "1B",
-          "SNKPT2": "1D",
-          "GIIBS4.23.FINAL": "1D",
-          "GIIBS4.23.AUTO": "1D",
-          "JAKKS2.23.FINAL": "1B",
-          "JAKKS2.23.AUTO": "1B",
-          "KOLTS2.23.FINAL": "1B",
-          "KOLTS2.23.AUTO": "1B",
-          "SMUKE3.23.FINAL": "1B",
-          "SMUKE3.23.AUTO": "1B",
-          "SNKPT2.23.FINAL": "1D",
-          "SNKPT2.23.AUTO": "1D"
-        },
-        "departure_assignments": {
-          "KIND/DAWNN1": "1E",
-          "KIND/OOM5": "1E",
-          "KIND/MAREO1": "1E",
-          "KIND/MEARZ7": "1W",
-          "KIND/ROCKY1": "1W"
-        },
         "default_consolidation": {
           "1E": ["1W"]
         }
       },
       "D14": {
-        "inbound_assignments": {
-          "GIIBS4": "1D",
-          "JAKKS2": "1B",
-          "KOLTS2": "1B",
-          "RACYR6": "1B",
-          "SMUKE3": "1B",
-          "SNKPT2": "1D",
-          "GIIBS4.14.AUTO": "1D",
-          "JAKKS2.14.AUTO": "1B",
-          "KOLTS2.14.AUTO": "1B",
-          "SMUKE3.14.AUTO": "1B",
-          "SNKPT2.14.AUTO": "1D"
-        },
-        "departure_assignments": {
-          "KIND/DAWNN1": "1W",
-          "KIND/OOM5": "1W",
-          "KIND/MAREO1": "1E",
-          "KIND/MEARZ7": "1E",
-          "KIND/ROCKY1": "1W"
-        },
         "default_consolidation": {
           "1E": ["1W"]
         }
       },
       "D32": {
-        "inbound_assignments": {
-          "GIIBS4": "1D",
-          "JAKKS2": "1B",
-          "KOLTS2": "1B",
-          "RACYR6": "1B",
-          "SMUKE3": "1B",
-          "SNKPT2": "1D",
-          "GIIBS4.32.AUTO": "1D",
-          "JAKKS2.32.AUTO": "1B",
-          "KOLTS2.32.AUTO": "1B",
-          "SMUKE3.32.AUTO": "1B",
-          "SNKPT2.32.AUTO": "1D"
-        },
-        "departure_assignments": {
-          "KIND/DAWNN1": "1W",
-          "KIND/OOM5": "1W",
-          "KIND/MAREO1": "1E",
-          "KIND/MEARZ7": "1E",
-          "KIND/ROCKY1": "1W"
-        },
         "default_consolidation": {
           "1E": ["1W"]
         }

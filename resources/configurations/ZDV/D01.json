@@ -145,68 +145,11 @@
   "facility_adaptations": {
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "BZN": "6A",
-          "DEN": "6A",
-          "OMA": "6A",
-          "SEA": "6A"
-        },
-        "departure_assignments": {
-          "KCYS": "6A"
-        },
         "default_consolidation": {
           "6A": []
         }
       },
       "ALL": {
-        "inbound_assignments": {
-          "AALLE4": "1G",
-          "BRNKO4": "1N",
-          "CLASH5": "1X",
-          "COS Arrivals/Overflights": "1S",
-          "CYS Arrivals/Overflights": "1N",
-          "DANDD1": "1X",
-          "DUNNN6": "1S",
-          "FLATI5": "1H",
-          "LANDR3": "1G",
-          "LARKS3": "1I",
-          "LAWGR4": "1G",
-          "LONGZ4": "1H",
-          "NIIXX4": "1X",
-          "PINNR4": "1N",
-          "POWDR1": "1I",
-          "QUAIL1": "1X",
-          "RAMMS8": "1H",
-          "SSKII4": "1I",
-          "TBARR4": "1I",
-          "TOMSN9": "1H",
-          "ZOMBZ6": "1S"
-        },
-        "departure_assignments": {
-          "KAPA": "1A",
-          "KBJC": "1J",
-          "KBKF": "1S",
-          "KCFO": "1R",
-          "KDEN/ZIMMR4": "1L",
-          "KDEN/CONNR8": "1L",
-          "KDEN/COORZ7": "1L",
-          "KDEN/BAYLR6": "1L",
-          "KDEN/CHUWY1": "1N",
-          "KDEN/DDRTH1": "1N",
-          "KDEN/HHOTH2": "1N",
-          "KDEN/XXWNG1": "1N",
-          "KDEN/EXTAN7": "1R",
-          "KDEN/EMMYS8": "1R",
-          "KDEN/EEONS8": "1R",
-          "KDEN/EPKEE7": "1R",
-          "KDEN/SABTH2": "1S",
-          "KDEN/SUDDZ1": "1S",
-          "KDEN/SMMUR2": "1S",
-          "KDEN/SLEEK2": "1S",
-          "KDEN/DEN3": "1S",
-          "KFNL": "1D",
-          "KGXY": "1D"
-        },
         "default_consolidation": {
           "1E": ["1T"],
           "1I": ["1H", "1L", "1W", "1X"],
@@ -219,125 +162,38 @@
         }
       },
       "FRE": {
-        "inbound_assignments": {
-          "Final-FLATI-LE": "1W",
-          "Final-LONGZ-LE": "1W",
-          "Final-NE-Gates-LE": "1W",
-          "Final-SE-Gates-LE": "1W",
-          "Final-SSKII-LE": "1W",
-          "Final-TBARR-LE": "1W"
-        },
         "default_consolidation": {
           "1W": []
         }
       },
       "FRN": {
-        "inbound_assignments": {
-          "Final-CLASH-LN": "1E",
-          "Final-NE-Gates-LN": "1E",
-          "Final-NIIXX-LN": "1O",
-          "Final-NW-Gates-LN": "1W",
-          "Final-SSKII-LN": "1W",
-          "Final-TBARR-LN": "1T"
-        },
         "default_consolidation": {
           "1E": ["1O"],
           "1W": ["1E", "1T"]
         }
       },
       "FRS": {
-        "inbound_assignments": {
-          "Final-AALLE-LS": "1O",
-          "Final-FLATI-LS": "1T",
-          "Final-LAWGR-LS": "1E",
-          "Final-LONGZ-LS": "1W",
-          "Final-SE-Gates-LS": "1E",
-          "Final-SW-Gates-LS": "1W"
-        },
         "default_consolidation": {
           "1E": ["1O"],
           "1W": ["1E", "1T"]
         }
       },
       "FRW": {
-        "inbound_assignments": {
-          "Final-AALLE-LW": "1W",
-          "Final-CLASH-LW": "1W",
-          "Final-LAWGR-LW": "1W",
-          "Final-NIIXX-LW": "1W",
-          "Final-NW-Gates-LW": "1W",
-          "Final-SW-Gates-LW": "1W"
-        },
         "default_consolidation": {
           "1W": []
         }
       },
       "SRN": {
-        "inbound_assignments": {
-          "BRNKO4": "1J",
-          "CYS Arrivals/Overflights": "1J",
-          "DANDD1": "1J",
-          "DUNNN6": "1J",
-          "LANDR3": "1J",
-          "LARKS3": "1J",
-          "PINNR4": "1J",
-          "POWDR1": "1J",
-          "QUAIL1": "1J",
-          "RAMMS8": "1J",
-          "TOMSN9": "1J",
-          "ZOMBZ6": "1J"
-        },
-        "departure_assignments": {
-          "KAPA": "1J",
-          "KBJC": "1J",
-          "KBKF": "1J",
-          "KCFO": "1J",
-          "KFNL": "1J",
-          "KGXY": "1J"
-        },
         "default_consolidation": {
           "1J": []
         }
       },
       "SRS": {
-        "inbound_assignments": {
-          "BRNKO4": "1J",
-          "CYS Arrivals/Overflights": "1J",
-          "DANDD1": "1J",
-          "DUNNN6": "1J",
-          "LANDR3": "1J",
-          "LARKS3": "1J",
-          "PINNR4": "1J",
-          "POWDR1": "1J",
-          "QUAIL1": "1J",
-          "RAMMS8": "1J",
-          "TOMSN9": "1J",
-          "ZOMBZ6": "1J"
-        },
-        "departure_assignments": {
-          "KAPA": "1J",
-          "KBJC": "1J",
-          "KBKF": "1J",
-          "KCFO": "1J",
-          "KFNL": "1J",
-          "KGXY": "1J"
-        },
         "default_consolidation": {
           "1J": []
         }
       },
       "GJT": {
-        "inbound_assignments": {
-          "NORTH": "5J",
-          "NORTHEAST": "5J",
-          "NORTHWEST": "5J",
-          "SOUTHEAST": "5J",
-          "SOUTHWEST": "5J",
-          "WEST": "5J"
-        },
-        "departure_assignments": {
-          "KGJT": "5J"
-        },
         "default_consolidation": {
           "5J": []
         }

@@ -241,17 +241,6 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 	ac.HoldForRelease = ap.HoldForRelease || exitRoute.HoldForRelease
 	s.assignDepartureController(ac, &nasFp, ap, exitRoute, departureAirport, runway)
 
-	// Adapted scratchpads are per-area, so this must follow the controller assignment above.
-	if dep.Scratchpad != "" {
-		nasFp.Scratchpad = dep.Scratchpad
-	} else if sp1 := s.State.FacilityAdaptation.Datablocks.Scratchpad1; sp1.DisplayExitFix ||
-		sp1.DisplayExitFix1 || sp1.DisplayExitGate || sp1.DisplayAltExitGate {
-		// Don't set the scratchpad; it will be set automatically.
-	} else {
-		nasFp.Scratchpad = s.State.FacilityAdaptation.ScratchpadForExit(dep.Exit,
-			s.State.areaForTCP(nasFp.TrackingController))
-	}
-
 	if db.DB.IsARTCC(s.State.Facility) {
 		nasFp.applyERAMEntries(exitRoute.ERAM)
 	}
@@ -267,6 +256,18 @@ func (s *Sim) initializeIFRDeparture(ac *Aircraft, ap *av.Airport, departureAirp
 		s.deriveERAMFixPair(&nasFp, ac)
 	}
 	s.applyFixPairAssignment(&nasFp, string(runway))
+
+	// Adapted scratchpads are per-area, so this must follow the controller
+	// assignment (including fix-pair assignment) above.
+	if dep.Scratchpad != "" {
+		nasFp.Scratchpad = dep.Scratchpad
+	} else if sp1 := s.State.FacilityAdaptation.Datablocks.Scratchpad1; sp1.DisplayExitFix ||
+		sp1.DisplayExitFix1 || sp1.DisplayExitGate || sp1.DisplayAltExitGate {
+		// Don't set the scratchpad; it will be set automatically.
+	} else {
+		nasFp.Scratchpad = s.State.FacilityAdaptation.ScratchpadForExit(dep.Exit,
+			s.State.areaForTCP(nasFp.TrackingController))
+	}
 	nasFp.applyAutoScratchpad(s.State.FacilityAdaptation.AutoScratchpadAssignment, s.State.ConfigurationId)
 
 	if err := s.ERAMComputer.AssignSquawk(ac, &nasFp, s.Rand); err != nil {

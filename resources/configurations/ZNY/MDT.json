@@ -44,16 +44,6 @@
   "facility_adaptations": {
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "East": "1L",
-          "North/NE": "1R",
-          "West/South": "1H"
-        },
-        "departure_assignments": {
-          "KCXY": "1H",
-          "KLNS": "1L",
-          "KMDT": "1H"
-        },
         "default_consolidation": {
           "1H": ["1L", "1R"]
         }

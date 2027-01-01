@@ -280,28 +280,6 @@
   "facility_adaptations": {
     "configurations": {
       "B1": {
-        "inbound_assignments": {
-          "FERN7/SBAQ3": "1M",
-          "LADYJ4": "1M",
-          "ROKKR3/IVINS2/BONJO3": "1M",
-          "SANQ16R/SANQ14R": "1W",
-          "SBAQ2": "1W",
-          "THRNE4": "1X",
-          "WEESL1": "1F",
-          "JANNY5/GUERA2/BOGET2/LYNXX8": "1F"
-        },
-        "departure_assignments": {
-          "KVNY/CANOG3": "1W",
-          "KVNY/WLKKR5": "1W",
-          "KVNY/HARYS5": "1V",
-          "KVNY/ADAMM3": "1V",
-          "KVNY/RSCO4": "1V",
-          "KVNY/NUAL2": "1V",
-          "KBUR": "1V",
-          "KBUR/ELMOO9": "1X",
-          "KWHP": "1F",
-          "KSMO": "6N"
-        },
         "default_consolidation": {
           "1M": ["1F", "1V"],
           "1V": ["1W", "1X"],
@@ -309,26 +287,8 @@
         }
       },
       "B3": {
-        "inbound_assignments": {
-          "FERN7/SBAQ3": "1M",
-          "LADYJ4": "1M",
-          "ROKKR3/IVINS2/BONJO3": "1M",
-          "SANQ16R/SANQ14R.34": "1W",
-          "SBAQ2": "1W",
-          "THRNE4": "1X",
-          "WEESL1": "1F",
-          "JANNY5/GUERA2/BOGET2/LYNXX8": "1F"
-        },
-        "departure_assignments": {
-          "KBUR": "1F",
-          "KWHP": "1F",
-          "KVNY/HAYEZ9": "1F",
-          "KVNY/VVERA2": "1F",
-          "KVNY/CANOG3": "1W",
-          "KVNY/ADAMM3": "1W",
-          "KVNY/RSCO4": "1W",
-          "KVNY/NUAL2": "1W",
-          "KSMO": "6N"
+        "go_around_assignments": {
+          "KVNY": "1W"
         },
         "default_consolidation": {
           "1M": ["1F", "1V"],
@@ -337,25 +297,8 @@
         }
       },
       "B6": {
-        "inbound_assignments": {
-          "FERN7/SBAQ3": "1M",
-          "ROKKR3/IVINS2/BONJO3": "1M",
-          "SANQ18R": "1X",
-          "SBAQ2": "1W",
-          "THRNE4": "1J",
-          "WEESL1": "1F",
-          "JANNY5/GUERA2/BOGET2/LYNXX8": "1F"
-        },
-        "departure_assignments": {
-          "KBUR": "1F",
-          "KWHP": "1F",
-          "KVNY/HAYEZ9": "1F",
-          "KVNY/VVERA2": "1F",
-          "KVNY/CANOG3": "1W",
-          "KVNY/ADAMM3": "1W",
-          "KVNY/RSCO4": "1W",
-          "KVNY/NUAL2": "1W",
-          "KSMO": "1X"
+        "go_around_assignments": {
+          "KVNY": "1W"
         },
         "default_consolidation": {
           "1M": ["1F", "1V"],
@@ -364,27 +307,6 @@
         }
       },
       "B8": {
-        "inbound_assignments": {
-          "FERN7/SBAQ3": "1M",
-          "ROKKR3/IVINS2/BONJO3": "1M",
-          "SANQ18R": "1X",
-          "SBAQ2": "1W",
-          "THRNE4": "1J",
-          "WEESL1": "1F",
-          "JANNY5/GUERA2/BOGET2/LYNXX8": "1F"
-        },
-        "departure_assignments": {
-          "KVNY/CANOG3": "1W",
-          "KVNY/WLKKR5": "1W",
-          "KVNY/HARYS5": "1V",
-          "KVNY/ADAMM3": "1V",
-          "KVNY/RSCO4": "1V",
-          "KVNY/NUAL2": "1V",
-          "KBUR": "1V",
-          "KBUR/ELMOO9": "1X",
-          "KWHP": "1F",
-          "KSMO": "1X"
-        },
         "default_consolidation": {
           "1M": ["1F", "1V"],
           "1V": ["1W", "1X"],
@@ -392,152 +314,35 @@
         }
       },
       "6W3": {
-        "inbound_assignments": {
-          "KARLB3/GOATZ2": "6K",
-          "LEGOZ4": "6K",
-          "OHSEA3/PCIFC3.N": "6K",
-          "RUKKI1/BAUBB3.N": "6K",
-          "CWARD2/SANQ4R": "6L",
-          "V23 NORTH": "6L"
-        },
-        "departure_assignments": {
-          "KHHR": "6L",
-          "KLAX/DOTSS2": "6S",
-          "KLAX/GMN7": "6N",
-          "KLAX/LADYJ4": "6N",
-          "KLAX/LAXX1": "6S",
-          "KLAX/MOOOS2": "6N",
-          "KLAX/MUELR4": "6N",
-          "KLAX/ORCKA5": "6S",
-          "KLAX/OSHNN1": "6S",
-          "KLAX/PNDAH2": "6S",
-          "KLAX/SUMMR2": "6N",
-          "KLGB/FRITR3": "4R",
-          "KLGB/ZOOMM3": "4R",
-          "KLGB/TOPMM5": "6L",
-          "KLGB/RV VTU": "6L",
-          "KSNA": "4Y",
-          "KSMO": "6N",
-          "KTOA": "6L"
-        },
         "default_consolidation": {
           "6S": ["6L", "6N", "6X"],
           "6X": ["6K"]
         }
       },
       "6W1": {
-        "inbound_assignments": {
-          "KARLB3/GOATZ2": "6K",
-          "LEGOZ4": "6K",
-          "OHSEA3/PCIFC3": "6K",
-          "RUKKI1/BAUBB3": "6K",
-          "CWARD2/SANQ4R": "6L",
-          "V23 NORTH": "6L"
-        },
-        "departure_assignments": {
-          "KHHR": "6L",
-          "KLAX/DOTSS2": "6S",
-          "KLAX/GMN7": "6N",
-          "KLAX/LADYJ4": "6N",
-          "KLAX/LAXX1": "6S",
-          "KLAX/MOOOS2": "6N",
-          "KLAX/MUELR4": "6N",
-          "KLAX/ORCKA5": "6S",
-          "KLAX/OSHNN1": "6S",
-          "KLAX/PNDAH2": "6S",
-          "KLAX/SUMMR2": "6N",
-          "KLGB/FRITR3": "4R",
-          "KLGB/ZOOMM3": "4R",
-          "KLGB/TOPMM5": "6L",
-          "KLGB/RV VTU": "6L",
-          "KSNA": "4Y",
-          "KSMO": "6N",
-          "KTOA": "6L"
-        },
         "default_consolidation": {
           "6S": ["6L", "6N", "6X"],
           "6X": ["6K"]
         }
       },
       "6E3": {
-        "inbound_assignments": {
-          "KARLB3/GOATZ2": "6K",
-          "LEGOZ4": "6K",
-          "OHSEA3/PCIFC3.N": "6K",
-          "OCEAN3": "6K",
-          "RUKKI1/BAUBB3.N": "6K",
-          "CWARD2/SANQ4R.E": "6S",
-          "V23 NORTH.E": "6S"
-        },
-        "departure_assignments": {
-          "KHHR": "6S",
-          "KLAX/GARDY4": "6N",
-          "KLAX/WNNDY3": "6N",
-          "KLAX/GMN7": "6N",
-          "KLAX/LAXX1": "6S",
-          "KLAX/TRTON3": "6S",
-          "KLAX/VTU8": "6S",
-          "KLGB": "4B",
-          "KSNA": "4A"
-        },
         "default_consolidation": {
           "6S": ["6N", "6X"],
           "6X": ["6K"]
         }
       },
       "6E1": {
-        "inbound_assignments": {
-          "KARLB3/GOATZ2": "6K",
-          "LEGOZ4": "6K",
-          "OHSEA3/PCIFC3.12": "6K",
-          "OCEAN3": "6K",
-          "RUKKI1/BAUBB3.12": "6K",
-          "CWARD2/SANQ4R.E": "6S",
-          "V23 NORTH.E": "6S"
-        },
-        "departure_assignments": {
-          "KHHR": "6S",
-          "KLAX/GARDY4": "6N",
-          "KLAX/WNNDY3": "6N",
-          "KLAX/GMN7": "6N",
-          "KLAX/LAXX1": "6S",
-          "KLAX/TRTON3": "6S",
-          "KLAX/VTU8": "6S",
-          "KLGB": "4B",
-          "KSNA": "4A"
-        },
         "default_consolidation": {
           "6S": ["6N", "6X"],
           "6X": ["6K"]
         }
       },
       "DLM": {
-        "departure_assignments": {
-          "KLAX": "6S"
-        },
         "default_consolidation": {
           "6S": ["6X"]
         }
       },
       "EMP": {
-        "inbound_assignments": {
-          "JCKIE2.E/ZIGGY8.HEC": "3N",
-          "KARLB3": "3I",
-          "RDBUL1": "3S",
-          "ROOBY3.DRTHI": "3V",
-          "ROOBY3.LRSON": "3V",
-          "SBD OCEANIC": "3I",
-          "SCBBY2.DEWWW.E": "3V",
-          "SCBBY2/THRNE4.SNSTT.E": "3V",
-          "SIZLR4": "3V",
-          "THRNE4": "3V",
-          "ZIGGY8.PMD": "3N"
-        },
-        "departure_assignments": {
-          "KONT": "3I",
-          "KPSP": "3D",
-          "KSBD": "3N"
-        },
         "default_consolidation": {
           "3N": ["3V"],
           "3P": ["3I", "3N"],
@@ -546,65 +351,17 @@
         }
       },
       "EM1": {
-        "inbound_assignments": {
-          "DSNEE6.DRTHI": "3V",
-          "DSNEE6.LRSON": "3V",
-          "JCKIE2.E/ZIGGY8.HEC": "3N",
-          "KARLB3": "3I",
-          "RDBUL1": "3S",
-          "SBD OCEANIC": "3I",
-          "SCBBY2.DEWWW.E": "3V",
-          "SCBBY2/THRNE4.SNSTT.E": "3V",
-          "SIZLR4": "3V",
-          "THRNE4": "3V",
-          "ZIGGY8.PMD": "3N"
-        },
-        "departure_assignments": {
-          "KONT": "3I",
-          "KPSP": "3D",
-          "KSBD": "3N"
-        },
         "default_consolidation": {
           "3N": ["3I", "3P", "3S", "3V"],
           "3S": ["3D"]
         }
       },
       "EM2": {
-        "inbound_assignments": {
-          "JCKIE2/ZIGGY8.HEC": "3N",
-          "KARLB3": "3I",
-          "SBD OCEANIC": "3I",
-          "SCBBY2.DEWWW": "3V",
-          "SCBBY2/THRNE4.SNSTT": "3V",
-          "ZIGGY8.PMD": "3N"
-        },
-        "departure_assignments": {
-          "KONT": "3I",
-          "KSBD": "3N"
-        },
         "default_consolidation": {
           "3N": ["3I", "3P", "3V"]
         }
       },
       "EM3": {
-        "inbound_assignments": {
-          "JCKIE2/ZIGGY8.HEC": "3N",
-          "KARLB3": "3I",
-          "RDBUL1": "3S",
-          "ROOBY3.DRTHI": "3V",
-          "ROOBY3.LRSON": "3V",
-          "SBD OCEANIC": "3I",
-          "SCBBY2.DEWWW": "3V",
-          "SCBBY2/THRNE4.SNSTT": "3V",
-          "SIZLR4": "3V",
-          "THRNE4": "3V",
-          "ZIGGY8.PMD": "3N"
-        },
-        "departure_assignments": {
-          "KONT": "3P",
-          "KPSP": "3D",
-          "KSBD": "3N"
-        },
         "default_consolidation": {
           "3N": ["3I", "3S", "3V"],
           "3P": ["3N"],
@@ -612,24 +369,6 @@
         }
       },
       "EM4": {
-        "inbound_assignments": {
-          "DSNEE6.DRTHI": "3V",
-          "DSNEE6.LRSON": "3V",
-          "JCKIE2/ZIGGY8.HEC": "3N",
-          "KARLB3": "3I",
-          "RDBUL1": "3S",
-          "SBD OCEANIC": "3I",
-          "SCBBY2.DEWWW": "3V",
-          "SCBBY2/THRNE4.SNSTT": "3V",
-          "SIZLR4": "3V",
-          "THRNE4": "3V",
-          "ZIGGY8.PMD": "3N"
-        },
-        "departure_assignments": {
-          "KONT": "3I",
-          "KPSP": "3D",
-          "KSBD": "3N"
-        },
         "default_consolidation": {
           "3N": ["3V"],
           "3P": ["3I", "3N"],
@@ -638,52 +377,11 @@
         }
       },
       "13R": {
-        "inbound_assignments": {
-          "RDBUL1": "3S",
-          "SIZLR4.SPRINGS": "3S"
-        },
-        "departure_assignments": {
-          "KPSP": "3D"
-        },
         "default_consolidation": {
           "3S": ["3D"]
         }
       },
       "S1": {
-        "inbound_assignments": {
-          "COMIX2": "5N",
-          "CHASR2.IPL": "5E",
-          "LAXX1/V23 NORTH ARR(W)": "5N",
-          "LEGOZ4": "5D",
-          "LUCKI1.HEELX": "5E",
-          "LUCKI1.MOMAR": "5E",
-          "EAST CRQ ARR": "5M",
-          "EAST SAT ARR": "5M",
-          "NORTH CRQ ARR": "5D",
-          "NORTH SAT ARR": "5M",
-          "V317 SAN ARR": "5E",
-          "SOUTHEAST MYF ARR": "5E",
-          "W291 NZY ARR": "5Z",
-          "W291 NKX ARR": "5M",
-          "FIN_W NORTH SECTOR FEED": "5E"
-        },
-        "departure_assignments": {
-          "KCRQ": "5D",
-          "KMYF": "5W",
-          "KNZY": "5Z",
-          "KSAN": "5W",
-          "KSAN/CWARD2": "5W",
-          "KSAN/PADRZ2": "5W",
-          "KSAN/ZZOOO4": "5Z",
-          "KSAN/BRDR7": "5Z",
-          "KSEE": "5M",
-          "KSEE/PADRZ2": "5M",
-          "KSEE/CWARD2": "5M",
-          "KSEE/MZB2": "5E",
-          "KNKX/LAKEE3": "5M",
-          "KNKX/REDIN4": "5W",
-          "KNKX/SWOLF9": "5W"
-        },
         "default_consolidation": {
           "5W": ["5E", "5Z"],
           "5E": ["5M"],
@@ -691,159 +389,30 @@
         }
       },
       "S1E": {
-        "inbound_assignments": {
-          "CHASR2.IPL": "5E",
-          "LUCKI1.HEELX": "5E",
-          "LUCKI1.MOMAR": "5E",
-          "V317 SAN ARR": "5E",
-          "SOUTHEAST MYF ARR": "5E",
-          "EAST SAT ARR": "5E",
-          "FIN_W NORTH SECTOR FEED": "5E",
-          "FIN_W MIRAMAR SECTOR FEED": "5E"
-        },
-        "departure_assignments": {
-          "KSAN": "5W",
-          "KSEE": "5M",
-          "KSEE/PADRZ2": "5M",
-          "KSEE/CWARD2": "5M",
-          "KSEE/MZB2": "5E"
-        },
         "default_consolidation": {
           "5E": []
         }
       },
       "S1D": {
-        "inbound_assignments": {
-          "LEGOZ4": "5D",
-          "EAST CRQ ARR": "5D",
-          "NORTH SAT ARR": "5D"
-        },
-        "departure_assignments": {
-          "KSAN": "5W",
-          "KMYF": "5W",
-          "KSEE": "5M",
-          "KCRQ": "5D"
-        },
         "default_consolidation": {
           "5D": []
         }
       },
       "S2": {
-        "inbound_assignments": {
-          "LEGOZ4": "5D",
-          "EAST CRQ ARR": "5M",
-          "EAST SAT ARR": "5M",
-          "NORTH CRQ ARR": "5D",
-          "NORTH SAT ARR": "5M",
-          "WEST SAN ARR (E OR 9/27)": "5W",
-          "WEST SAT ARR (E OR 9/27))": "5M",
-          "SOUTHEAST MYF ARR": "5E",
-          "PLYYA2": "5W",
-          "TOPGN2/CHASR2.IPL": "5E",
-          "TOPGN2.MOMAR": "5E",
-          "W291 NZY ARR": "5Z",
-          "W291 NKX ARR": "5M"
-        },
-        "departure_assignments": {
-          "KNZY": "5Z",
-          "KMYF": "5N",
-          "KSAN": "5E",
+        "go_around_assignments": {
           "KNKX": "5M",
-          "KSEE": "5M",
-          "KSEE/PADRZ2": "5M",
-          "KSEE/CWARD2": "5M",
-          "KSEE/MZB2": "5E"
+          "KNZY": "5Z"
         },
         "default_consolidation": {
           "5W": ["5D", "5E", "5M", "5N", "5Z"]
         }
       },
       "S3": {
-        "inbound_assignments": {
-          "LEGOZ4": "5D",
-          "EAST CRQ ARR": "5M",
-          "EAST SAT ARR": "5M",
-          "NORTH CRQ ARR": "5D",
-          "NORTH SAT ARR": "5M",
-          "WEST SAN ARR (E OR 9/27)": "5W",
-          "WEST SAT ARR (E OR 9/27))": "5M",
-          "SOUTHEAST MYF ARR": "5E",
-          "PLYYA2": "5W",
-          "TOPGN2/CHASR2.IPL.O": "5E",
-          "TOPGN2.MOMAR.O": "5E",
-          "W291 NZY ARR": "5Z",
-          "W291 NKX ARR": "5M"
-        },
-        "departure_assignments": {
-          "KMYF": "5N",
-          "KSAN": "5N",
-          "KSAN/ECHHO2": "5N",
-          "KSAN/MMOTO2": "5N",
-          "KSAN/BRDR7": "5W",
-          "KSAN/ZZOOO4": "5W",
-          "KNKX": "5W",
-          "KNZY": "5Z",
-          "KSEE": "5M",
-          "KCRQ": "5D"
-        },
         "default_consolidation": {
           "5W": ["5D", "5E", "5M", "5N", "5Z"]
         }
       },
       "81X": {
-        "inbound_assignments": {
-          "ANJLL4": "2F",
-          "BOGET2": "1V",
-          "CHASR2": "5E",
-          "COMIX2": "5N",
-          "DSNEE6.DRTHI": "3N",
-          "DSNEE6.LRSON": "3N",
-          "EAST SAN SAT ARR": "5D",
-          "EDWP4": "1M",
-          "EMMLN3": "3N",
-          "FERN7": "1M",
-          "HLYWD1": "2F",
-          "IRNMN2": "2Z",
-          "JANNY5/GUERA2": "1M",
-          "JCKIE2": "3N",
-          "KARLB3/GOATZ2": "6X",
-          "LEGOZ4": "6X",
-          "LUCKI1.HEELX": "5E",
-          "LUCKI1.MOMAR": "5E",
-          "OHSEA3/PCIFC3": "6X",
-          "OLAAA2": "4Y",
-          "RDBUL1": "3S",
-          "ROKKR3/IVINS2/BONJO3": "1M",
-          "RUKKI1/BAUBB3": "6X",
-          "RYDRR2": "2Z",
-          "SBAP2": "1W",
-          "SCBBY2.DEWWW": "3N",
-          "SETER5": "3N",
-          "SIZLR4": "3N",
-          "THRNE4": "3N",
-          "WEESL1": "1M",
-          "ZIGGY8.HEC": "3N",
-          "ZIGGY8.LANDO": "3N"
-        },
-        "departure_assignments": {
-          "KBUR": "1V",
-          "KCRQ": "5D",
-          "KLAX": "6S",
-          "KLGB": "4Y",
-          "KMYF": "5W",
-          "KNZY": "5W",
-          "KONT": "3P",
-          "KPSP": "3S",
-          "KRNM": "5D",
-          "KSAN": "5W",
-          "KSBD": "3N",
-          "KSDM": "5W",
-          "KSEE": "5E",
-          "KSMO": "6N",
-          "KSNA": "4Y",
-          "KVNY": "1M",
-          "KWHP": "1M"
-        },
         "default_consolidation": {
           "1M": ["1V"],
           "1V": ["1W"],
@@ -860,32 +429,7 @@
         }
       },
       "SCT": {
-        "inbound_assignments": {
-          "CHASR2": "5E",
-          "JANNY5/GUERA2": "1M",
-          "JCKIE2": "3N",
-          "KARLB3/GOATZ2": "6X",
-          "MDNYT2.ANJLL": "2F",
-          "MDNYT2.HLYWD": "2F",
-          "MDNYT2.SNSTT": "2F",
-          "SCBBY2.DEWWW": "3N",
-          "SETER5": "3N",
-          "ZIGGY8.HEC": "3N",
-          "ZIGGY8.LANDO": "3N",
-          "ZUUMA4": "2U"
-        },
-        "departure_assignments": {
-          "KBUR": "1M",
-          "KCRQ": "5E",
-          "KLAX": "6S",
-          "KMYF": "5E",
-          "KNZY": "5E",
-          "KONT": "3P",
-          "KSAN": "5E",
-          "KSBD": "3N",
-          "KSDM": "5E",
-          "KSEE": "5E",
-          "KSMO": "1M",
+        "go_around_assignments": {
           "KVNY": "1M"
         },
         "default_consolidation": {
@@ -895,11 +439,6 @@
         }
       },
       "L2E": {
-        "inbound_assignments": {
-          "BIGBR3_FINAL": "2D",
-          "BRUEN2_FINAL": "2D",
-          "ZUUMA4_FINAL": "2U"
-        },
         "default_consolidation": {
           "2D": ["2U"]
         },
@@ -935,12 +474,6 @@
         }
       },
       "2E": {
-        "inbound_assignments": {
-          "BIGBR3": "2F",
-          "BRUEN2": "2F",
-          "EMMLN3": "2F",
-          "ZUUMA4": "2Z"
-        },
         "default_consolidation": {
           "2D": ["2F"],
           "2F": ["2Z"],
@@ -978,10 +511,6 @@
         }
       },
       "MID": {
-        "inbound_assignments": {
-          "MDNYT2_FINAL": "2U",
-          "ZUUMA4_FINAL": "2U"
-        },
         "default_consolidation": {
           "2U": []
         },
@@ -1017,13 +546,6 @@
         }
       },
       "M6R": {
-        "inbound_assignments": {
-          "EMMLN3": "2F",
-          "MDNYT2.ANJLL": "2F",
-          "MDNYT2.HLYWD": "2F",
-          "MDNYT2.SNSTT": "2F",
-          "ZUUMA4": "2U"
-        },
         "default_consolidation": {
           "2F": ["2U"]
         },
@@ -1059,24 +581,6 @@
         }
       },
       "L2W": {
-        "inbound_assignments": {
-          "ANJLL4/HLYWD1.FINAL": "2D",
-          "GOATZ2/OLAAA2_FINAL": "2D",
-          "IRNMN2/RYDRR2_FINAL": "2U"
-        },
-        "departure_assignments": {
-          "KLAX/DOTSS2": "6S",
-          "KLAX/GMN7": "6N",
-          "KLAX/LADYJ4": "6N",
-          "KLAX/LAXX1": "6S",
-          "KLAX/VTU8": "6N",
-          "KLAX/MOOOS2": "6N",
-          "KLAX/MUELR4": "6N",
-          "KLAX/ORCKA5": "6S",
-          "KLAX/OSHNN1": "6S",
-          "KLAX/PNDAH2": "6S",
-          "KLAX/SUMMR2": "6N"
-        },
         "default_consolidation": {
           "2D": ["2U"]
         },
@@ -1112,26 +616,6 @@
         }
       },
       "2W": {
-        "inbound_assignments": {
-          "ANJLL4": "2F",
-          "GOATZ2/OLAAA2": "2D",
-          "HLYWD1": "2F",
-          "IRNMN2": "2Z",
-          "RYDRR2": "2Z"
-        },
-        "departure_assignments": {
-          "KLAX/DOTSS2": "6S",
-          "KLAX/GMN7": "6N",
-          "KLAX/LADYJ4": "6N",
-          "KLAX/LAXX1": "6S",
-          "KLAX/VTU8": "6N",
-          "KLAX/MOOOS2": "6N",
-          "KLAX/MUELR4": "6N",
-          "KLAX/ORCKA5": "6S",
-          "KLAX/OSHNN1": "6S",
-          "KLAX/PNDAH2": "6S",
-          "KLAX/SUMMR2": "6N"
-        },
         "default_consolidation": {
           "2D": ["2F"],
           "2F": ["2Z"],
@@ -1169,27 +653,6 @@
         }
       },
       "SWW": {
-        "inbound_assignments": {
-          "BAUBB3/RUKKI1/PCIFC3/OHSEA3.SW": "4R",
-          "V459 ARR": "4R",
-          "DSNEE6": "4A",
-          "GOATZ2/KALRB3": "4Y",
-          "LAXX1.MZB": "4Y",
-          "LEGOZ4": "4Y",
-          "LGB OCEANIC ARR": "4B",
-          "OLAAA2": "4Y",
-          "V23 NORTH": "4S",
-          "CWARD2/SANQ4R": "4Y",
-          "V208 ARR": "4R",
-          "KAYOH8": "4A",
-          "V363 ENRT": "4S",
-          "V363/V388/V394 ARR": "4T"
-        },
-        "departure_assignments": {
-          "KLGB": "4R",
-          "KSNA": "4Y",
-          "KSNA/ANAHM2": "4B"
-        },
         "default_consolidation": {
           "4R": ["4B", "4T"],
           "4S": ["4A"],
@@ -1197,26 +660,6 @@
         }
       },
       "NWW": {
-        "inbound_assignments": {
-          "BAUBB3/RUKKI1/PCIFC3/OHSEA3.NW": "4R",
-          "V459 ARR": "4R",
-          "GOATZ2/KALRB3": "4Y",
-          "LAXX1.MZB": "4Y",
-          "LEGOZ4": "4Y",
-          "LGB OCEANIC ARR": "4B",
-          "OLAAA2": "4Y",
-          "ROOBY3": "4S",
-          "V23 NORTH": "4S",
-          "V208 ARR.N": "4R",
-          "CWARD2/SANQ4R": "4Y",
-          "KAYOH8": "4A",
-          "V363 ENRT": "4S",
-          "V363/V388/V394 ARR": "4A"
-        },
-        "departure_assignments": {
-          "KLGB": "4R",
-          "KSNA": "4A"
-        },
         "default_consolidation": {
           "4R": ["4B", "4T"],
           "4S": ["4A"],
@@ -1224,27 +667,6 @@
         }
       },
       "NEW": {
-        "inbound_assignments": {
-          "BAUBB3/RUKKI1/PCIFC3/OHSEA3.NE": "4R",
-          "V459 ARR": "4R",
-          "GOATZ2/KALRB3": "4Y",
-          "LAXX1.MZB": "4Y",
-          "LEGOZ4": "4Y",
-          "LGB OCEANIC ARR": "4B",
-          "OLAAA2": "4Y",
-          "ROOBY3": "4S",
-          "V23 NORTH": "4S",
-          "V208 ARR.N": "4R",
-          "CWARD2/SANQ4R": "4Y",
-          "KAYOH8": "4A",
-          "V363 ENRT": "4S",
-          "V363/V388/V394 ARR": "4A"
-        },
-        "departure_assignments": {
-          "KLGB": "4B",
-          "KSNA": "4A",
-          "KSNA/ANAHM2": "4B"
-        },
         "default_consolidation": {
           "4R": ["4B", "4T"],
           "4S": ["4A"],
@@ -1252,27 +674,6 @@
         }
       },
       "SEW": {
-        "inbound_assignments": {
-          "BAUBB3/RUKKI1/PCIFC3/OHSEA3.SE": "4R",
-          "V459 ARR": "4R",
-          "GOATZ2/KALRB3": "4Y",
-          "LAXX1.MZB": "4Y",
-          "LEGOZ4": "4Y",
-          "LGB OCEANIC ARR": "4B",
-          "OLAAA2": "4Y",
-          "DSNEE6": "4A",
-          "V23 NORTH": "4S",
-          "CWARD2/SANQ4R": "4Y",
-          "V208 ARR": "4R",
-          "KAYOH8": "4A",
-          "V363 ENRT": "4S",
-          "V363/V388/V394 ARR": "4T"
-        },
-        "departure_assignments": {
-          "KLGB": "4B",
-          "KSNA": "4Y",
-          "KSNA/ANAHM2": "4B"
-        },
         "default_consolidation": {
           "4R": ["4B", "4T"],
           "4S": ["4A"],
@@ -1280,24 +681,6 @@
         }
       },
       "SWE": {
-        "inbound_assignments": {
-          "BAUBB3/RUKKI1/PCIFC3/OHSEA3.SW": "4R",
-          "DSNEE6": "4A",
-          "GOATZ2/KALRB3": "4Y",
-          "LEGOZ4": "4Y",
-          "LGB OCEANIC ARR": "4B",
-          "OCEAN3": "4Y",
-          "V208 ARR": "4R",
-          "V23 NORTH.E": "4S",
-          "V363 ENRT": "4S",
-          "CWARD2/SANQ4R.E": "4S",
-          "V363/V388/V394 ARR": "4T"
-        },
-        "departure_assignments": {
-          "KLGB": "4R",
-          "KSNA": "4Y",
-          "KSNA/ANAHM2": "4B"
-        },
         "default_consolidation": {
           "4R": ["4B", "4T"],
           "4S": ["4A"],
@@ -1305,23 +688,6 @@
         }
       },
       "NWE": {
-        "inbound_assignments": {
-          "BAUBB3/RUKKI1/PCIFC3/OHSEA3.NW": "4R",
-          "GOATZ2/KALRB3": "4Y",
-          "LEGOZ4": "4Y",
-          "LGB OCEANIC ARR": "4B",
-          "OCEAN3": "4Y",
-          "ROOBY3": "4S",
-          "V23 NORTH.E": "4S",
-          "V363 ENRT": "4S",
-          "V208 ARR.N": "4R",
-          "CWARD2/SANQ4R.E": "4Y",
-          "V363/V388/V394 ARR": "4A"
-        },
-        "departure_assignments": {
-          "KLGB": "4R",
-          "KSNA": "4A"
-        },
         "default_consolidation": {
           "4R": ["4B", "4T"],
           "4S": ["4A"],
@@ -1329,23 +695,6 @@
         }
       },
       "NEE": {
-        "inbound_assignments": {
-          "BAUBB3/RUKKI1/PCIFC3/OHSEA3.NE": "4R",
-          "GOATZ2/KALRB3": "4Y",
-          "LEGOZ4": "4Y",
-          "LGB OCEANIC ARR": "4B",
-          "OCEAN3": "4Y",
-          "ROOBY3": "4S",
-          "V23 NORTH.E": "4S",
-          "V208 ARR.N": "4R",
-          "V363 ENRT": "4S",
-          "CWARD2/SANQ4R.E": "4Y",
-          "V363/V388/V394 ARR": "4A"
-        },
-        "departure_assignments": {
-          "KLGB": "4R",
-          "KSNA": "4A"
-        },
         "default_consolidation": {
           "4R": ["4B", "4T"],
           "4S": ["4A"],
@@ -1353,24 +702,6 @@
         }
       },
       "SEE": {
-        "inbound_assignments": {
-          "BAUBB3/RUKKI1/PCIFC3/OHSEA3.SE": "4R",
-          "DSNEE6": "4A",
-          "GOATZ2/KALRB3": "4Y",
-          "LEGOZ4": "4Y",
-          "LGB OCEANIC ARR": "4B",
-          "OCEAN3": "4Y",
-          "V208 ARR": "4R",
-          "V23 NORTH.E": "4S",
-          "V363 ENRT": "4S",
-          "CWARD2/SANQ4R.E": "4S",
-          "V363/V388/V394 ARR": "4T"
-        },
-        "departure_assignments": {
-          "KLGB": "4B",
-          "KSNA": "4Y",
-          "KSNA/ANAHM2": "4B"
-        },
         "default_consolidation": {
           "4R": ["4B", "4T"],
           "4S": ["4A"],
@@ -1378,71 +709,11 @@
         }
       },
       "FIN": {
-        "inbound_assignments": {
-          "DSNEE6/KAYOH8.FIN": "4T",
-          "OHSEA3/RUKKI1.FINAL": "4T",
-          "V363/V388/V394 ARR.FIN": "4T",
-          "V459 ARR.FIN": "4T",
-          "V363 ENRT.FIN": "4T"
-        },
         "default_consolidation": {
           "4T": []
         }
       },
       "SC2": {
-        "inbound_assignments": {
-          "BIGBR3": "2F",
-          "BOGET2": "1V",
-          "BRUEN2": "2F",
-          "CHASR2": "5E",
-          "COMIX2": "5N",
-          "EAST SAN SAT ARR": "5D",
-          "EDWP4": "1M",
-          "EMMLN3": "3N",
-          "FERN7": "1M",
-          "JANNY5/GUERA2": "1M",
-          "JCKIE2": "3N",
-          "KARLB3/GOATZ2": "6X",
-          "LEGOZ4": "6X",
-          "LUCKI1.HEELX": "5E",
-          "LUCKI1.MOMAR": "5E",
-          "OHSEA3/PCIFC3": "6X",
-          "OLAAA2": "4Y",
-          "RDBUL1": "3S",
-          "ROKKR3/IVINS2/BONJO3": "1M",
-          "ROOBY3.DRTHI": "3N",
-          "ROOBY3.LRSON": "3N",
-          "RUKKI1/BAUBB3": "6X",
-          "SBAP2": "1W",
-          "SCBBY2.DEWWW": "3N",
-          "SETER5": "3N",
-          "SIZLR4": "3N",
-          "THRNE4": "3N",
-          "WEESL1": "1M",
-          "ZIGGY8.HEC": "3N",
-          "ZIGGY8.LANDO": "3N",
-          "ZUUMA4": "2Z"
-        },
-        "departure_assignments": {
-          "KBUR": "1V",
-          "KCRQ": "5D",
-          "KHHR": "6S",
-          "KLAX": "6S",
-          "KLGB": "4Y",
-          "KMYF": "5W",
-          "KNZY": "5W",
-          "KONT": "3P",
-          "KPSP": "3S",
-          "KRNM": "5D",
-          "KSAN": "5W",
-          "KSBD": "3N",
-          "KSDM": "5W",
-          "KSEE": "5E",
-          "KSMO": "1V",
-          "KSNA": "4Y",
-          "KVNY": "1M",
-          "KWHP": "1M"
-        },
         "default_consolidation": {
           "1M": ["1V"],
           "1V": ["1W"],
@@ -3979,7 +3250,7 @@
           {
             "fix_pair": ["VNY", "*"],
             "tcp": {
-              "81X": "1M",
+              "81X,SC2": "1M",
               "B1,B8": "1V"
             }
           },

@@ -253,8 +253,12 @@ func TrafficCounts(resources fs.FS, lc *LaunchConfig, start time.Time,
 // workload, whereas wrongly calling it background hides traffic the user will
 // actually have to work.
 func MarkBackgroundTraffic(airports map[av.ICAOAirportCode]*av.Airport, flows map[string]*av.InboundFlow,
-	cc *ControllerConfiguration, controlPositions map[TCP]*av.Controller, lc *LaunchConfig) {
-	bc := backgroundClassifier{cc: cc, controlPositions: controlPositions}
+	cc *ControllerConfiguration, controlPositions map[TCP]*av.Controller, usesFixPairs bool, lc *LaunchConfig) {
+	bc := backgroundClassifier{
+		cc:               cc,
+		controlPositions: controlPositions,
+		usesFixPairs:     usesFixPairs,
+	}
 
 	for airport, runwayRates := range lc.DepartureRates {
 		ap, ok := airports[airport]
@@ -311,6 +315,7 @@ func markInboundBackground(lc *LaunchConfig, flow, airport string) {
 type backgroundClassifier struct {
 	cc               *ControllerConfiguration
 	controlPositions map[TCP]*av.Controller
+	usesFixPairs     bool
 }
 
 // isHuman and isVirtual are not each other's negation: a position the facility
@@ -329,8 +334,15 @@ func (bc backgroundClassifier) isVirtual(pos av.ControlPosition) bool {
 }
 
 func (bc backgroundClassifier) reachesHuman(wps av.WaypointArray, atHandoff av.ControlPosition) bool {
-	if wps.HasHumanHandoff() && bc.isHuman(atHandoff) {
-		return true
+	if wps.HasHumanHandoff() {
+		if atHandoff != "" {
+			return bc.isHuman(atHandoff)
+		}
+		if bc.usesFixPairs {
+			// For STARS facilities, generic /ho resolves via fix pairs at
+			// spawn time; err towards treating it as human-worked.
+			return true
+		}
 	}
 	return slices.ContainsFunc(wps.HandoffControllers(), bc.isHuman)
 }
@@ -368,7 +380,8 @@ func (bc backgroundClassifier) inboundIsBackground(flow *av.InboundFlow, airport
 	handoff := av.ControlPosition(assignment)
 
 	if airport == "overflights" {
-		for _, of := range flow.Overflights {
+		for i := range flow.Overflights {
+			of := &flow.Overflights[i]
 			if bc.isHuman(of.InitialController) || bc.reachesHuman(of.Waypoints, handoff) {
 				return false
 			}
@@ -376,17 +389,19 @@ func (bc backgroundClassifier) inboundIsBackground(flow *av.InboundFlow, airport
 		return len(flow.Overflights) > 0
 	}
 
+	ap := av.ICAOAirportCode(airport)
 	judged := 0
-	for _, arr := range flow.Arrivals {
-		if !slices.Contains(arr.Airports, av.ICAOAirportCode(airport)) {
+	for i := range flow.Arrivals {
+		arr := &flow.Arrivals[i]
+		if !slices.Contains(arr.Airports, ap) {
 			continue
 		}
 		judged++
 
-		if bc.isHuman(arr.InitialController) || bc.reachesHuman(arr.Route(av.ICAOAirportCode(airport)), handoff) {
+		if bc.isHuman(arr.InitialController) || bc.reachesHuman(arr.Route(ap), handoff) {
 			return false
 		}
-		for _, runwayWaypoints := range arr.RunwayWaypoints[av.ICAOAirportCode(airport)] {
+		for _, runwayWaypoints := range arr.RunwayWaypoints[ap] {
 			if bc.reachesHuman(runwayWaypoints, handoff) {
 				return false
 			}

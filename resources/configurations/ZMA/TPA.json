@@ -116,57 +116,11 @@
     },
     "configurations": {
       "FIN": {
-        "inbound_assignments": {
-          "BLFRG3.NO.Finals": "1F",
-          "DADES2.NO.Finals": "1F",
-          "MAATY6.NO.Finals": "1F",
-          "RAYZZ3.NO.Finals": "1F",
-          "BLFRG3.SO.Finals": "1F",
-          "DADES2.SO.Finals": "1F",
-          "MAATY6.SO.Finals": "1F",
-          "RAYZZ3.SO.Finals": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "NOP": {
-        "inbound_assignments": {
-          "BANGZ2": "1W",
-          "BLFRG3": "1G",
-          "DADES2": "1E",
-          "LUBBR4": "1E",
-          "MAATY6": "1W",
-          "RAYZZ3": "1W",
-          "BKV_LAL": "1E",
-          "BOW_LAL": "1E",
-          "PCM_LAL": "1E",
-          "VDF_CROWD": "1E",
-          "VNC_DIRECT": "1S",
-          "VNC_RAYZZ_CONV": "1W",
-          "BLFRG3.MCF.N": "1M",
-          "BLFRG3.MCF.S": "1L",
-          "BLFRG3.CLW": "1P",
-          "BLFRG3.SPG": "1P",
-          "TPF_CROWD": "1L",
-          "ZPH_LAL": "1R"
-        },
-        "departure_assignments": {
-          "KPIE": "1P",
-          "KSRQ": "1S",
-          "KTPA": "1D",
-          "KBKV": "1R",
-          "KBOW": "1R",
-          "KPCM": "1R",
-          "KVDF": "1R",
-          "KVNC": "1S",
-          "KCLW": "1P",
-          "KTPF": "1L",
-          "KSPG": "1M",
-          "KZPH": "1R",
-          "KMCF/5": "1L",
-          "KMCF/23": "1M"
-        },
         "default_consolidation": {
           "1D": ["1G"],
           "1E": ["1D", "1F", "1P", "1W", "1R", "1L"],
@@ -188,42 +142,6 @@
         }
       },
       "SOP": {
-        "inbound_assignments": {
-          "BANGZ2": "1W",
-          "BLFRG3": "1G",
-          "DADES2": "1E",
-          "LUBBR4": "1E",
-          "MAATY6": "1W",
-          "RAYZZ3": "1W",
-          "BKV_LAL": "1E",
-          "BOW_LAL": "1E",
-          "PCM_LAL": "1E",
-          "VDF_CROWD": "1E",
-          "VNC_DIRECT": "1S",
-          "VNC_RAYZZ_CONV": "1W",
-          "BLFRG3.MCF.N": "1M",
-          "BLFRG3.MCF.S": "1L",
-          "BLFRG3.CLW": "1P",
-          "BLFRG3.SPG": "1P",
-          "TPF_CROWD": "1L",
-          "ZPH_LAL": "1R"
-        },
-        "departure_assignments": {
-          "KPIE": "1P",
-          "KSRQ": "1S",
-          "KTPA": "1G",
-          "KBKV": "1R",
-          "KBOW": "1R",
-          "KPCM": "1R",
-          "KVDF": "1R",
-          "KVNC": "1S",
-          "KCLW": "1P",
-          "KTPF": "1L",
-          "KSPG": "1M",
-          "KZPH": "1R",
-          "KMCF/5": "1L",
-          "KMCF/23": "1M"
-        },
         "default_consolidation": {
           "1D": ["1G"],
           "1E": ["1D", "1F", "1P", "1W", "1R", "1L"],

@@ -74,27 +74,6 @@
       "ALL": {
         "default_consolidation": {
           "1S": ["1A", "1B", "1E", "1W"]
-        },
-        "departure_assignments": {
-          "KXNA": "1S",
-          "KFSM": "1S",
-          "KFYV": "1S",
-          "KASG": "1S",
-          "KROG": "1S",
-          "7M5": "1S",
-          "KVBT": "1S",
-          "KSLG": "1S",
-          "5M5": "1S",
-          "KJSV": "1S",
-          "KRKR": "1S"
-        },
-        "inbound_assignments": {
-          "RZC.EOS": "1S",
-          "RZC.OKM": "1S",
-          "RZC.GREEM": "1S",
-          "RZC.SCRAN": "1S",
-          "RZC.MAGGA": "1S",
-          "RZC.SUEEY": "1S"
         }
       }
     },

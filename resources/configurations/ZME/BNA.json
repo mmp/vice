@@ -40,28 +40,6 @@
     "lists": { "ssa": { "system_altimeter": "KBNA" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "CHSNE.S": "1W",
-          "CHSNE.N": "1W",
-          "PASLY.N": "1E",
-          "PASLY.S": "1E",
-          "RYYMN.N": "1W",
-          "RYYMN.S": "1W",
-          "SWFFT.S": "1E",
-          "SWFFT.N": "1E"
-        },
-        "departure_assignments": {
-          "KBNA": "1X",
-          "KBNA/CHADM5": "1Y",
-          "KBNA/DANLS5": "1X",
-          "KBNA/DRURY5": "1X",
-          "KBNA/FLAME5": "1Y",
-          "KBNA/GDOGG4": "1X",
-          "KBNA/KRSTA4": "1Y",
-          "KBNA/PARDN5": "1X",
-          "KBNA/TAZMO5": "1Y",
-          "KBNA/TIPPN5": "1Y"
-        },
         "default_consolidation": {
           "1E": ["1F"],
           "1W": ["1B", "1E"],

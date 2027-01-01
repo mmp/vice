@@ -20,17 +20,6 @@
     "lists": { "ssa": { "system_altimeter": "KAVL" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "BARRD": "1W",
-          "JAKIB": "1E",
-          "LEAVI": "1E",
-          "OBURY": "1E",
-          "PUPDG": "1W",
-          "TUSRE": "1E"
-        },
-        "departure_assignments": {
-          "KAVL": "1W"
-        },
         "default_consolidation": {
           "1W": ["1E"]
         }

@@ -20,13 +20,7 @@
     "lists": { "ssa": { "system_altimeter": "PHOG" } },
     "configurations": {
       "CF1": {
-        "inbound_assignments": {
-          "CAMPS4.LNY.N": "1S",
-          "LNDHY1": "1N",
-          "V1.CAMPS4.N": "1S",
-          "V2.CAMPS4.N": "1S"
-        },
-        "departure_assignments": {
+        "go_around_assignments": {
           "PHOG": "1N"
         },
         "default_consolidation": {
@@ -34,13 +28,7 @@
         }
       },
       "CF2": {
-        "inbound_assignments": {
-          "CAMPS4.LNY.S": "1S",
-          "OCEANIC SOUTH FLOW": "1N",
-          "V1.CAMPS4.S": "1S",
-          "V2.CAMPS4.S": "1S"
-        },
-        "departure_assignments": {
+        "go_around_assignments": {
           "PHOG": "1S"
         },
         "default_consolidation": {

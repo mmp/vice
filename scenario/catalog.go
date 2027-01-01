@@ -146,7 +146,7 @@ func initializeSimConfigurations(sg *Group, catalogs map[string]map[string]*Cata
 		lc := sim.MakeLaunchConfig(scenario.DepartureRunways, *scenario.VFRRateScale, *scenario.VFFRequestRate,
 			vfrAirports, scenario.InboundFlowDefaultRates, haveVFRReportingRegions)
 		sim.MarkBackgroundTraffic(sg.Airports, sg.InboundFlows, &scenario.ControllerConfiguration,
-			sg.FacilityConfig.ControlPositions, &lc)
+			sg.FacilityConfig.ControlPositions, sg.FacilityConfig.FacilityAdaptation.FixPairConfiguration != nil, &lc)
 
 		spec := &Spec{
 			ControllerConfiguration: &scenario.ControllerConfiguration,

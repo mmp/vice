@@ -59,36 +59,12 @@
   "facility_adaptations": {
     "configurations": {
       "13R": {
-        "inbound_assignments": {
-          "CRVZA2": "1S",
-          "DNKIN2": "1W",
-          "POPPO2": "1W",
-          "QERVO3": "1N"
-        },
-        "departure_assignments": {
-          "KBAZ": "1Q",
-          "KSAT": "1N",
-          "KSKF": "1K",
-          "KSSF": "1S"
-        },
         "default_consolidation": {
           "1N": ["1Q", "1S", "1W"],
           "1S": ["1K", "1R"]
         }
       },
       "31L": {
-        "inbound_assignments": {
-          "CRVZA2": "1S",
-          "DNKIN2": "1S",
-          "POPPO2": "1W",
-          "QERVO3": "1N"
-        },
-        "departure_assignments": {
-          "KBAZ": "1N",
-          "KSAT": "1N",
-          "KSKF": "1S",
-          "KSSF": "1S"
-        },
         "default_consolidation": {
           "1N": ["1S", "1W"],
           "1S": ["1K", "1L", "1R"]

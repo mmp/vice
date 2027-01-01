@@ -49,36 +49,6 @@
   "facility_adaptations": {
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "ALBHIGH": "1R",
-          "ALBLOW": "1R",
-          "ARTLOW": "1S",
-          "BTV": "1R",
-          "BUF": "1S",
-          "CAMHIGH": "1R",
-          "CAMLOW": "1R",
-          "CFBHIGH": "1S",
-          "CFBLOW": "1S",
-          "CODDI": "1R",
-          "CON": "1R",
-          "CTR": "1R",
-          "DKK": "1S",
-          "DNYLOW": "1S",
-          "ELZ": "1S",
-          "GALWA": "1R",
-          "GEELOW": "1S",
-          "HNK": "1R",
-          "MARIA": "1R",
-          "PSB": "1R",
-          "ROC": "1S",
-          "SLKHIGH": "1R",
-          "SLKLOW": "1R",
-          "ULWLOW": "1S"
-        },
-        "departure_assignments": {
-          "KRME": "1R",
-          "KSYR": "1S"
-        },
         "default_consolidation": {
           "1S": ["1R"]
         }

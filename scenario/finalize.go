@@ -461,26 +461,27 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 
 		s.ControllerConfiguration.Validate(sg.FacilityConfig.ControlPositions, e)
 
-		// Validate inbound flow assignments.
-		// A flow only needs an inbound_assignment if it has a generic /ho
-		// handoff (which doesn't specify a sector). Flows with no /ho at
-		// all, or only specific handoffs like /ho1F, are exempt.
-		flowNeedsHumanAssignment := func(flow *av.InboundFlow) bool {
-			return flow.HasHumanHandoff()
-		}
+		useLegacyAssignments := sg.ARTCC != "" ||
+			(sim.AllowLegacySTARSAssignments && sg.FacilityConfig.FacilityAdaptation.FixPairConfiguration == nil)
 
-		// Check that every flow with generic /ho handoffs has an assignment.
-		// Note: It is NOT an error if the configuration has excess assignments that the scenario doesn't use.
-		for flowName := range s.InboundFlowDefaultRates {
-			if flow, ok := sg.InboundFlows[flowName]; ok && flowNeedsHumanAssignment(flow) {
-				if _, ok := s.ControllerConfiguration.InboundAssignments[flowName]; !ok {
-					e.ErrorString(`inbound flow %q needs human controller but has no assignment in "inbound_assignments"`, flowName)
+		// Validate inbound flow assignments for ERAM facilities (and legacy
+		// STARS configs loaded by cmd/gofixpairs). STARS facilities otherwise
+		// use fix_pair_configuration.
+		if useLegacyAssignments {
+			// A flow only needs an inbound_assignment if it has a generic /ho
+			// handoff (which doesn't specify a sector). Flows with no /ho at
+			// all, or only specific handoffs like /ho1F, are exempt.
+			for flowName := range s.InboundFlowDefaultRates {
+				if flow, ok := sg.InboundFlows[flowName]; ok && flow.HasHumanHandoff() {
+					if _, ok := s.ControllerConfiguration.InboundAssignments[flowName]; !ok {
+						e.ErrorString(`inbound flow %q needs human controller but has no assignment in "inbound_assignments"`, flowName)
+					}
 				}
 			}
+			checkAssignedArrivalsHandOff(sg, s, e)
 		}
-		checkAssignedArrivalsHandOff(sg, s, e)
 
-		// departure_assignments validation is done below, after activeAirportSIDs/Runways maps are built
+		// departure_assignments validation is done below, after active runways are processed.
 
 		// Validate go_around_assignments
 		for spec, tcp := range s.ControllerConfiguration.GoAroundAssignments {
@@ -738,87 +739,90 @@ func (s *Scenario) Finalize(sg *Group, e *util.ErrorLogger, mapSpec *videomaps.L
 		e.Pop()
 	}
 
-	// Validate departure_assignments - now that we have the activeAirportSIDs and activeAirportRunways maps
-	// Note: Unlike arrivals/overflights, departures are handed to humans by default.
-	// They only stay with virtual controllers if departure_controller is explicitly set.
-	// activeAirportSIDs already filters out airports with departure_controller set.
-	// Note: It is NOT an error if the configuration has excess assignments that the scenario doesn't use.
-	// Track per-airport: assigned SIDs, assigned runways, and whether there's a fallback
-	// Only track assignments that are relevant to THIS scenario's active airports/SIDs/runways
-	assignedSIDs := make(map[av.ICAOAirportCode]map[string]any)    // airport -> set of SIDs
-	assignedRunways := make(map[av.ICAOAirportCode]map[string]any) // airport -> set of runways
-	hasAirportFallback := make(map[av.ICAOAirportCode]bool)        // airport -> has plain airport assignment
+	// Validate departure_assignments for ERAM facilities (and legacy STARS
+	// configs loaded by cmd/gofixpairs).
+	if sg.ARTCC != "" || (sim.AllowLegacySTARSAssignments && sg.FacilityConfig.FacilityAdaptation.FixPairConfiguration == nil) {
+		// Note: Unlike arrivals/overflights, departures are handed to humans by default.
+		// They only stay with virtual controllers if departure_controller is explicitly set.
+		// activeAirportSIDs already filters out airports with departure_controller set.
+		// Note: It is NOT an error if the configuration has excess assignments that the scenario doesn't use.
+		// Track per-airport: assigned SIDs, assigned runways, and whether there's a fallback
+		// Only track assignments that are relevant to THIS scenario's active airports/SIDs/runways
+		assignedSIDs := make(map[av.ICAOAirportCode]map[string]any)    // airport -> set of SIDs
+		assignedRunways := make(map[av.ICAOAirportCode]map[string]any) // airport -> set of runways
+		hasAirportFallback := make(map[av.ICAOAirportCode]bool)        // airport -> has plain airport assignment
 
-	for spec := range s.ControllerConfiguration.DepartureAssignments {
-		apname, sidRunway, haveSIDRunway := strings.Cut(spec, "/")
-		ap := av.ICAOAirportCode(apname)
+		for spec := range s.ControllerConfiguration.DepartureAssignments {
+			apname, sidRunway, haveSIDRunway := strings.Cut(spec, "/")
+			ap := av.ICAOAirportCode(apname)
 
-		// Only process assignments for airports that are active in this scenario
-		// and need human controller assignments (i.e., are in activeAirportSIDs)
-		sids, isActiveHumanAirport := activeAirportSIDs[ap]
-		if !isActiveHumanAirport {
-			// Skip - either not an active departure airport, or has virtual controller
-			continue
+			// Only process assignments for airports that are active in this scenario
+			// and need human controller assignments (i.e., are in activeAirportSIDs)
+			sids, isActiveHumanAirport := activeAirportSIDs[ap]
+			if !isActiveHumanAirport {
+				// Skip - either not an active departure airport, or has virtual controller
+				continue
+			}
+
+			if haveSIDRunway {
+				// Track assigned SIDs and runways per airport (only if active in this scenario)
+				_, okSID := sids[sidRunway]
+				_, okRunway := activeAirportRunways[ap][sidRunway]
+
+				if okSID {
+					if assignedSIDs[ap] == nil {
+						assignedSIDs[ap] = make(map[string]any)
+					}
+					assignedSIDs[ap][sidRunway] = nil
+				}
+				if okRunway {
+					if assignedRunways[ap] == nil {
+						assignedRunways[ap] = make(map[string]any)
+					}
+					assignedRunways[ap][sidRunway] = nil
+				}
+				// Note: If neither okSID nor okRunway, this assignment is for a SID/runway
+				// not active in this scenario, which is fine (excess assignments are OK)
+
+				// Check for mixing SIDs and runways for this airport
+				if len(assignedSIDs[ap]) > 0 && len(assignedRunways[ap]) > 0 {
+					e.ErrorString("departure_assignments: cannot mix runways and SIDs as specifiers for airport %q in %q",
+						ap, s.ConfigurationString)
+				}
+			} else {
+				// Plain airport assignment (fallback)
+				hasAirportFallback[ap] = true
+			}
 		}
 
-		if haveSIDRunway {
-			// Track assigned SIDs and runways per airport (only if active in this scenario)
-			_, okSID := sids[sidRunway]
-			_, okRunway := activeAirportRunways[ap][sidRunway]
+		// Check that every active departure airport has complete coverage
+		for ap, activeSIDs := range activeAirportSIDs {
+			if hasAirportFallback[ap] {
+				// Airport has a fallback, so incomplete SID/runway coverage is OK
+				continue
+			}
 
-			if okSID {
-				if assignedSIDs[ap] == nil {
-					assignedSIDs[ap] = make(map[string]any)
+			if assigned, ok := assignedSIDs[ap]; ok {
+				// Using SID-based assignments - check all active SIDs are covered
+				for sid := range activeSIDs {
+					if _, ok := assigned[sid]; !ok {
+						e.ErrorString("departure_assignments: airport %q uses SID-based assignments but SID %q has no assignment in %q",
+							ap, sid, s.ConfigurationString)
+					}
 				}
-				assignedSIDs[ap][sidRunway] = nil
-			}
-			if okRunway {
-				if assignedRunways[ap] == nil {
-					assignedRunways[ap] = make(map[string]any)
+			} else if assigned, ok := assignedRunways[ap]; ok {
+				// Using runway-based assignments - check all active runways are covered
+				for rwy := range activeAirportRunways[ap] {
+					if _, ok := assigned[rwy]; !ok {
+						e.ErrorString("departure_assignments: airport %q uses runway-based assignments but runway %q has no assignment in %q",
+							ap, rwy, s.ConfigurationString)
+					}
 				}
-				assignedRunways[ap][sidRunway] = nil
+			} else {
+				// No assignments at all for this airport
+				e.ErrorString(`departure airport %q has no assignment in "departure_assignments" in %q`, ap,
+					s.ConfigurationString)
 			}
-			// Note: If neither okSID nor okRunway, this assignment is for a SID/runway
-			// not active in this scenario, which is fine (excess assignments are OK)
-
-			// Check for mixing SIDs and runways for this airport
-			if len(assignedSIDs[ap]) > 0 && len(assignedRunways[ap]) > 0 {
-				e.ErrorString("departure_assignments: cannot mix runways and SIDs as specifiers for airport %q in %q",
-					ap, s.ConfigurationString)
-			}
-		} else {
-			// Plain airport assignment (fallback)
-			hasAirportFallback[ap] = true
-		}
-	}
-
-	// Check that every active departure airport has complete coverage
-	for ap, activeSIDs := range activeAirportSIDs {
-		if hasAirportFallback[ap] {
-			// Airport has a fallback, so incomplete SID/runway coverage is OK
-			continue
-		}
-
-		if assigned, ok := assignedSIDs[ap]; ok {
-			// Using SID-based assignments - check all active SIDs are covered
-			for sid := range activeSIDs {
-				if _, ok := assigned[sid]; !ok {
-					e.ErrorString("departure_assignments: airport %q uses SID-based assignments but SID %q has no assignment in %q",
-						ap, sid, s.ConfigurationString)
-				}
-			}
-		} else if assigned, ok := assignedRunways[ap]; ok {
-			// Using runway-based assignments - check all active runways are covered
-			for rwy := range activeAirportRunways[ap] {
-				if _, ok := assigned[rwy]; !ok {
-					e.ErrorString("departure_assignments: airport %q uses runway-based assignments but runway %q has no assignment in %q",
-						ap, rwy, s.ConfigurationString)
-				}
-			}
-		} else {
-			// No assignments at all for this airport
-			e.ErrorString(`departure airport %q has no assignment in "departure_assignments" in %q`, ap,
-				s.ConfigurationString)
 		}
 	}
 

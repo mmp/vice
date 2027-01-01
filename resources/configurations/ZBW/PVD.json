@@ -39,83 +39,31 @@
   "facility_adaptations": {
     "configurations": {
       "05X": {
-        "inbound_assignments": {
-          "GON": "1A",
-          "JORDN": "1A",
-          "WIPOR": "1A"
-        },
-        "departure_assignments": {
-          "KPVD": "1A"
-        },
         "default_consolidation": {
           "1A": []
         }
       },
       "23X": {
-        "inbound_assignments": {
-          "GON": "1D",
-          "JORDN": "1D",
-          "JUMPR": "1D",
-          "PEAKE": "1D",
-          "WIPOR": "1D"
-        },
-        "departure_assignments": {
-          "KEWB": "1A",
-          "KOQU": "1A",
-          "KPVD": "1A"
-        },
         "default_consolidation": {
           "1D": ["1A"]
         }
       },
       "21X": {
-        "inbound_assignments": {
-          "PQ_OQU_2316_COMBINED": "1D",
-          "PQ_PVD_2316_COMBINED": "1D"
-        },
-        "departure_assignments": {
-          "KOQU": "1D",
-          "KPVD": "1D"
-        },
         "default_consolidation": {
           "1D": []
         }
       },
       "PVD": {
-        "inbound_assignments": {
-          "PQ_OQU_2316": "1D",
-          "PQ_PVD_2316": "1A"
-        },
-        "departure_assignments": {
-          "KOQU": "1D",
-          "KPVD": "1D"
-        },
         "default_consolidation": {
           "1D": ["1A"]
         }
       },
       "51X": {
-        "inbound_assignments": {
-          "PQ_OQU_0516": "1D",
-          "PQ_PVD_0516": "1D"
-        },
-        "departure_assignments": {
-          "KOQU": "1A",
-          "KPVD": "1D"
-        },
         "default_consolidation": {
           "1A": ["1D"]
         }
       },
       "53X": {
-        "inbound_assignments": {
-          "PQ_OQU_0534": "1A",
-          "PQ_PVD_0534": "1A"
-        },
-        "departure_assignments": {
-          "KOQU": "1A",
-          "KPVD": "1D"
-        },
         "default_consolidation": {
           "1A": ["1D"]
         }

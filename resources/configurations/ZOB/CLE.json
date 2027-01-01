@@ -75,66 +75,26 @@
     "lists": { "ssa": { "system_altimeter": "KCLE" } },
     "configurations": {
       "KCL": {
-        "inbound_assignments": {
-          "BRWNZ4_FEEDERN": "2A",
-          "ROKNN4_FEEDERN": "2A",
-          "ROLLN2_FEEDERN": "2A",
-          "TRYBE4_FEEDERN": "2A"
-        },
         "default_consolidation": {
           "2A": []
         }
       },
       "KC1": {
-        "inbound_assignments": {
-          "BRWNZ4_FEEDERS": "2A",
-          "ROKNN4_FEEDERS": "2A",
-          "ROLLN2_FEEDERS": "2A",
-          "TRYBE4_FEEDERS": "2A"
-        },
         "default_consolidation": {
           "2A": []
         }
       },
       "KC2": {
-        "inbound_assignments": {
-          "BRWNZ4_FINALN": "2F",
-          "ROKNN4_FINALN": "2F",
-          "ROLLN2_FINALN": "2F",
-          "TRYBE4_FINALN": "2F"
-        },
         "default_consolidation": {
           "2F": []
         }
       },
       "KC3": {
-        "inbound_assignments": {
-          "BRWNZ4_FINALS": "2F",
-          "ROKNN4_FINALS": "2F",
-          "ROLLN2_FINALS": "2F",
-          "TRYBE4_FINALS": "2F"
-        },
         "default_consolidation": {
           "2F": []
         }
       },
       "KC4": {
-        "inbound_assignments": {
-          "BRWNZ4": "2A",
-          "GOSIC-FIVUM": "2W",
-          "HUUVR1": "2S",
-          "ROKNN4": "2A",
-          "ROLLN2": "2A",
-          "TRYBE4": "2A",
-          "ZZIPS1": "2E"
-        },
-        "departure_assignments": {
-          "KBKL": "2N",
-          "KCAK": "2E",
-          "KCGF": "2N",
-          "KCLE": "2R",
-          "KMFD": "2W"
-        },
         "default_consolidation": {
           "2E": ["2S", "2W"],
           "2A": ["2D", "2F"],
@@ -143,22 +103,6 @@
         }
       },
       "KC5": {
-        "inbound_assignments": {
-          "BRWNZ4": "2A",
-          "GOSIC-FIVUM": "2W",
-          "HUUVR1": "2S",
-          "ROKNN4": "2A",
-          "ROLLN2": "2A",
-          "TRYBE4": "2A",
-          "ZZIPS1": "2E"
-        },
-        "departure_assignments": {
-          "KBKL": "2N",
-          "KCAK": "2E",
-          "KCGF": "2N",
-          "KCLE": "2D",
-          "KMFD": "2W"
-        },
         "default_consolidation": {
           "2E": ["2S", "2W"],
           "2A": ["2D", "2F"],

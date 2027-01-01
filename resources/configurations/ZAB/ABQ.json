@@ -25,16 +25,6 @@
     "lists": { "ssa": { "system_altimeter": "KABQ" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "BRRTO1": "1S",
-          "COLTR4": "1S",
-          "LOWBO3": "1N",
-          "LZZRD4": "1S",
-          "SNDIA4": "1N"
-        },
-        "departure_assignments": {
-          "KABQ": "1N"
-        },
         "default_consolidation": {
           "1N": ["1S"],
           "1S": ["1F"]

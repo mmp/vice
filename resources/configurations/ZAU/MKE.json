@@ -69,68 +69,24 @@
   "facility_adaptations": {
     "configurations": {
       "19R": {
-        "inbound_assignments": {
-          "19R_Final_East": "1F",
-          "19R_Final_SouthEast": "1F",
-          "19R_Final_SouthWest": "1F",
-          "19R_Final_West": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "1LX": {
-        "inbound_assignments": {
-          "1L_Final_East": "1F",
-          "1L_Final_NorthEast": "1F",
-          "1L_Final_NorthWest": "1F",
-          "1L_Final_South": "1F",
-          "1L_Final_West": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "MIL": {
-        "inbound_assignments": {
-          "BAE": "1W",
-          "BRAVE": "1E",
-          "ERNNY8": "1M",
-          "GOPAC3": "1W",
-          "RAYNR": "1F",
-          "SUDDS": "1E"
-        },
-        "departure_assignments": {
-          "KENW": "1M",
-          "KMKE": "1M",
-          "KMWC": "1M",
-          "KOSH": "1L",
-          "KUES": "1M"
-        },
         "default_consolidation": {
           "1E": ["1F", "1H", "1L", "1M", "1W"],
           "1M": ["1B"]
         }
       },
       "MI1": {
-        "inbound_assignments": {
-          "BAE": "1W",
-          "BRAVE": "1E",
-          "GOPAC3": "1W",
-          "MADII7": "1M",
-          "RAYNR": "1F",
-          "SUDDS": "1E"
-        },
-        "departure_assignments": {
-          "KENW": "1B",
-          "KMKE": "1B",
-          "KMKE/MKE9EAST": "1M",
-          "KMKE/ACCRA5": "1M",
-          "KMKE/UECKR6": "1M",
-          "KMKE/MKE9": "1B",
-          "KMWC": "1B",
-          "KOSH": "1L",
-          "KUES": "1B"
+        "go_around_assignments": {
+          "KMKE": "1B"
         },
         "default_consolidation": {
           "1E": ["1F", "1H", "1L", "1M", "1W"],
@@ -138,24 +94,6 @@
         }
       },
       "MI2": {
-        "inbound_assignments": {
-          "BAE": "1W",
-          "BRAVE": "1E",
-          "GOPAC3": "1W",
-          "MADII7": "1M",
-          "RAYNR": "1F",
-          "SUDDS": "1E"
-        },
-        "departure_assignments": {
-          "KENW": "1M",
-          "KMKE/MKE9EAST": "1M",
-          "KMKE/ACCRA5": "1M",
-          "KMKE/UECKR6": "1M",
-          "KMKE/MKE9": "1B",
-          "KMWC": "1M",
-          "KOSH": "1L",
-          "KUES": "1M"
-        },
         "default_consolidation": {
           "1E": ["1F", "1H", "1L", "1M", "1W"],
           "1M": ["1B"]

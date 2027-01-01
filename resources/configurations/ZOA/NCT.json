@@ -244,32 +244,6 @@
   "facility_adaptations": {
     "configurations": {
       "C1A": {
-        "inbound_assignments": {
-          "BRIXX4": "1K",
-          "EMZOH4.W": "1M",
-          "PYE3": "1K",
-          "RAZRR5.W": "1Q",
-          "RISTI1.ORRCA": "1L",
-          "RISTI1.TIPRE": "1L",
-          "SJC OCEANIC.SFOW": "1K",
-          "SOUTH NUQ ARR": "1M",
-          "EAST NUQ ARR": "1Q",
-          "EAST SJC CX ARR (T J).W": "1L",
-          "EAST SJC CX ARR (PROP)": "1T",
-          "SOUTH OAK/SJC/MRY CX ARR.W": "1Q",
-          "PXN6": "1M",
-          "SAT.EAST": "1M",
-          "SAT.SOUTH.W": "1M",
-          "SILCN6.N": "1M"
-        },
-        "departure_assignments": {
-          "KMRY": "1S",
-          "KPAO": "1T",
-          "KSJC": "1T",
-          "KRHV": "1T",
-          "KSNS": "1M",
-          "KNUQ": "1T"
-        },
         "default_consolidation": {
           "1M": ["1T", "1Q", "1S"],
           "1T": ["1L"],
@@ -278,32 +252,6 @@
         }
       },
       "C2A": {
-        "inbound_assignments": {
-          "BRINY2/PYE3.SFOE": "1L",
-          "EMZOH4.E": "1M",
-          "FRLON2": "1L",
-          "PYE3": "1L",
-          "RAZRR5.E": "1Q",
-          "RISTI1.ORRCA": "1T",
-          "RISTI1.TIPRE": "1T",
-          "SJC OCEANIC.SFOE": "1L",
-          "SOUTH NUQ ARR": "1M",
-          "EAST NUQ ARR": "1Q",
-          "EAST SJC CX ARR (T J).E": "1L",
-          "EAST SJC CX ARR (PROP)": "1T",
-          "SOUTH OAK/SJC/MRY CX ARR.E": "1Q",
-          "PXN6": "1M",
-          "SAT.EAST": "1Q",
-          "SAT.SOUTH.E": "1S",
-          "SILCN6.S": "1M"
-        },
-        "departure_assignments": {
-          "KMRY": "1S",
-          "KPAO": "1L",
-          "KSJC": "1T",
-          "KRHV": "1T",
-          "KSNS": "1M"
-        },
         "default_consolidation": {
           "1M": ["1T", "1Q", "1S"],
           "1T": ["1L"],
@@ -312,31 +260,6 @@
         }
       },
       "C3A": {
-        "inbound_assignments": {
-          "BRIXX4": "1K",
-          "EMZOH4.E": "1M",
-          "PYE3": "1K",
-          "RAZRR5.E": "1Q",
-          "RISTI1.ORRCA": "1T",
-          "RISTI1.TIPRE": "1T",
-          "SJC OCEANIC.SFOW": "1K",
-          "SOUTH NUQ ARR": "1M",
-          "EAST NUQ ARR": "1Q",
-          "EAST SJC CX ARR (T J).E": "1L",
-          "EAST SJC CX ARR (PROP)": "1T",
-          "SOUTH OAK/SJC/MRY CX ARR.E": "1Q",
-          "PXN6": "1M",
-          "SAT.EAST": "1Q",
-          "SAT.SOUTH.E": "1S",
-          "SILCN6.S": "1M"
-        },
-        "departure_assignments": {
-          "KMRY": "1S",
-          "KPAO": "1L",
-          "KSJC": "1T",
-          "KRHV": "1T",
-          "KSNS": "1S"
-        },
         "default_consolidation": {
           "1M": ["1T", "1Q", "1S"],
           "1T": ["1L"],
@@ -345,31 +268,6 @@
         }
       },
       "C4A": {
-        "inbound_assignments": {
-          "BRIXX4": "1L",
-          "EMZOH4.W": "1M",
-          "PYE3": "1L",
-          "RAZRR5.E": "1Q",
-          "RISTI1.ORRCA": "1T",
-          "RISTI1.TIPRE": "1T",
-          "SJC OCEANIC.SFOW": "1K",
-          "SOUTH NUQ ARR": "1M",
-          "EAST NUQ ARR": "1Q",
-          "EAST SJC CX ARR (T J).E": "1L",
-          "EAST SJC CX ARR (PROP)": "1T",
-          "SOUTH OAK/SJC/MRY CX ARR.E": "1Q",
-          "PXN6": "1M",
-          "SAT.EAST": "1Q",
-          "SAT.SOUTH.E": "1S",
-          "SILCN6.S": "1M"
-        },
-        "departure_assignments": {
-          "KMRY": "1S",
-          "KPAO": "1L",
-          "KSJC": "1T",
-          "KRHV": "1T",
-          "KSNS": "1M"
-        },
         "default_consolidation": {
           "1M": ["1T", "1Q", "1S"],
           "1T": ["1L"],
@@ -378,20 +276,6 @@
         }
       },
       "C1B": {
-        "inbound_assignments": {
-          "BDEGA4": "2B",
-          "BRIXX4": "2B",
-          "DYAMD5": "2Z",
-          "PIRAT3": "2B",
-          "PYE3": "2B",
-          "SERFR4": "2G",
-          "SJC OCEANIC.SFOW": "2B",
-          "VNYRD1.YOSEM/RUSME": "2Z",
-          "YOSEM3": "2Z"
-        },
-        "departure_assignments": {
-          "KSQL": "2W"
-        },
         "default_consolidation": {
           "2B": ["2G", "2W", "2N"],
           "2W": ["2F"],
@@ -399,17 +283,6 @@
         }
       },
       "C2B": {
-        "inbound_assignments": {
-          "ALWYS3": "2Z",
-          "PIRAT ARR.E": "2B",
-          "SJC OCEANIC.SFOE": "2B",
-          "REBAS1.YOSEM/RUSME": "2Z",
-          "STLER4": "2B",
-          "WWAVS2": "2G"
-        },
-        "departure_assignments": {
-          "KSQL": "2W"
-        },
         "default_consolidation": {
           "2B": ["2G", "2W", "2N"],
           "2W": ["2F"],
@@ -417,20 +290,6 @@
         }
       },
       "C3B": {
-        "inbound_assignments": {
-          "BDEGA4": "2B",
-          "BRIXX4": "2B",
-          "DYAMD5": "2Z",
-          "PIRAT3": "2B",
-          "PYE3": "2B",
-          "SERFR4": "2G",
-          "SJC OCEANIC.SFOW": "2B",
-          "VNYRD1.YOSEM/RUSME": "2Z",
-          "YOSEM3": "2Z"
-        },
-        "departure_assignments": {
-          "KSQL": "2W"
-        },
         "default_consolidation": {
           "2B": ["2G", "2W", "2N"],
           "2W": ["2F"],
@@ -438,18 +297,6 @@
         }
       },
       "C4B": {
-        "inbound_assignments": {
-          "ALWYS3": "2Z",
-          "PIRAT ARR.E": "2B",
-          "PYE3.SFOE": "2B",
-          "REBAS1.YOSEM/RUSME": "2Z",
-          "SJC OCEANIC.SFOE": "2B",
-          "STLER4": "2B",
-          "WWAVS2": "2G"
-        },
-        "departure_assignments": {
-          "KSQL": "2W"
-        },
         "default_consolidation": {
           "2B": ["2G", "2W", "2N"],
           "2W": ["2F"],
@@ -457,26 +304,6 @@
         }
       },
       "C1C": {
-        "inbound_assignments": {
-          "EMZOH4.W": "3S",
-          "OAKES3.W": "3S",
-          "BMBER1.OAKES": "3S",
-          "SUUTR4/BMBER1": "3S",
-          "EAST SJC CX ARR (T J)": "3S",
-          "EAST SJC CX ARR (PROP)": "3S",
-          "SOUTH OAK/SCK/MOD CX ARR": "3K",
-          "PIRAT3": "3M",
-          "PXN6": "3S",
-          "WNDSR2": "3G",
-          "SAT.EAST": "3Y",
-          "SAT.SOUTH": "3S"
-        },
-        "departure_assignments": {
-          "KHWD": "3M",
-          "KLVK": "3G",
-          "KSCK": "3Y",
-          "KMER": "3K"
-        },
         "default_consolidation": {
           "3Y": ["3S", "3K", "3J"],
           "3S": ["3G"],
@@ -484,26 +311,6 @@
         }
       },
       "C2C": {
-        "inbound_assignments": {
-          "EMZOH4.OAKE": "3S",
-          "OAKES3.E": "3S",
-          "BMBER1.OAKES": "3S",
-          "SUUTR4/BMBER1": "3S",
-          "EAST SJC CX ARR (T J)": "3S",
-          "EAST SJC CX ARR (PROP)": "3S",
-          "SOUTH OAK/SCK/MOD CX ARR": "3K",
-          "PXN6": "3S",
-          "PIRAT3.OAKE": "3M",
-          "AANET1": "3M",
-          "SAT.EAST": "3Y",
-          "SAT.SOUTH": "3S"
-        },
-        "departure_assignments": {
-          "KHWD": "3G",
-          "KLVK": "3G",
-          "KSCK": "3Y",
-          "KMER": "3K"
-        },
         "default_consolidation": {
           "3Y": ["3S", "3K", "3J"],
           "3S": ["3G"],
@@ -511,25 +318,6 @@
         }
       },
       "C3C": {
-        "inbound_assignments": {
-          "EMZOH4.E": "3S",
-          "OAKES3.E": "3S",
-          "BMBER1.OAKES": "3S",
-          "SUUTR4/BMBER1": "3S",
-          "EAST SJC CX ARR (T J)": "3S",
-          "EAST SJC CX ARR (PROP)": "3S",
-          "SOUTH OAK/SCK/MOD CX ARR": "3K",
-          "PXN6": "3S",
-          "PIRAT3.E": "3G",
-          "AANET1": "3G",
-          "SAT.EAST": "3Y",
-          "SAT.SOUTH": "3S"
-        },
-        "departure_assignments": {
-          "KLVK": "3J",
-          "KSCK": "3Y",
-          "KMER": "3K"
-        },
         "default_consolidation": {
           "3Y": ["3S", "3K", "3J"],
           "3S": ["3G"],
@@ -537,113 +325,30 @@
         }
       },
       "C1D": {
-        "inbound_assignments": {
-          "VNYRD1.RGOOD": "4Q",
-          "VNYRD1.YOSEM/RUSME": "4Q",
-          "WNDSR2": "4R",
-          "PYE3": "4U"
-        },
-        "departure_assignments": {
-          "KOAK/CNDEL6": "4U",
-          "KOAK/OAK7": "4R",
-          "KOAK/NIMI6": "4D",
-          "KOAK/NUEVO9": "4U",
-          "KOAK/SLNT4": "4R",
-          "KOAK/COAST9": "4U",
-          "KSFO/SSTIK5": "4U",
-          "KSFO/TRUKN2": "4R",
-          "KSFO/SNTNA2": "4R",
-          "KSFO/GNNRR3": "4U",
-          "KSFO/SEGUL1": "4U",
-          "KSFO/GAPP7": "4U"
-        },
         "default_consolidation": {
           "4U": ["4Q", "4R"],
           "4R": ["4D", "4F"]
         }
       },
       "C2D": {
-        "inbound_assignments": {
-          "REBAS1.RGOOD": "4R",
-          "REBAS1.YOSEM/RUSME": "4R",
-          "PYE3.SFOE": "4U",
-          "EMZOH4.E": "4D",
-          "OAKES3.E": "4D"
-        },
-        "departure_assignments": {
-          "KOAK/KATFH4": "4U",
-          "KOAK/OAK7": "4R",
-          "KOAK/OAK7.O": "4U",
-          "KSFO/MOLEN9": "4U",
-          "KSFO/CIITY3": "4R",
-          "KSFO/SAHEY4": "4U"
-        },
         "default_consolidation": {
           "4R": ["4D", "4F"],
           "4U": ["4R"]
         }
       },
       "CRT": {
-        "inbound_assignments": {
-          "VNYRD1.RGOOD": "4Q",
-          "VNYRD1.YOSEM/RUSME": "4Q",
-          "WNDSR2": "4R",
-          "PYE3": "4U"
-        },
-        "departure_assignments": {
-          "KOAK/CNDEL6": "4U",
-          "KOAK/OAK7": "4R",
-          "KOAK/NIMI6": "4D",
-          "KOAK/NUEVO9": "4U",
-          "KOAK/SLNT4": "4R",
-          "KOAK/COAST9": "4U",
-          "KSFO/WESLA5": "4U",
-          "KSFO/TRUKN2": "4R",
-          "KSFO/SNTNA2": "4R",
-          "KSFO/GNNRR3": "4U",
-          "KSFO/SEGUL1": "4U"
-        },
         "default_consolidation": {
           "4R": ["4D", "4F"],
           "4U": ["4Q", "4R"]
         }
       },
       "CSO": {
-        "inbound_assignments": {
-          "VNYRD1.RGOOD": "4Q",
-          "VNYRD1.YOSEM/RUSME": "4Q",
-          "PYE3": "4U",
-          "EMZOH4.E": "4D"
-        },
-        "departure_assignments": {
-          "KOAK/OAK7": "4R",
-          "KSFO/WESLA5": "4U",
-          "KSFO/SNTNA2": "4R",
-          "KSFO/GNNRR3": "4U",
-          "KSFO/SEGUL1": "4U"
-        },
         "default_consolidation": {
           "4R": ["4D", "4F"],
           "4U": ["4Q", "4R"]
         }
       },
       "C1E": {
-        "inbound_assignments": {
-          "AMRVR2": "5X",
-          "FEVTA1": "5D",
-          "SAT.SOUTH": "5P",
-          "SLMMR5.S": "5B",
-          "SMF OCEANIC.S": "5E",
-          "BMBER1.OAKES": "5P",
-          "SUUTR4/BMBER1.S": "5P",
-          "TUDOR2": "5B"
-        },
-        "departure_assignments": {
-          "KMHR": "5X",
-          "KSAC": "5X",
-          "KSMF": "5X",
-          "KBAB": "5E"
-        },
         "default_consolidation": {
           "5P": ["5E", "5X"],
           "5E": ["5B"],
@@ -651,22 +356,6 @@
         }
       },
       "C3E": {
-        "inbound_assignments": {
-          "AMRVR2": "5X",
-          "FEVTA1": "5D",
-          "SAT.SOUTH": "5P",
-          "SLMMR5.N": "5B",
-          "SMF OCEANIC.N": "5D",
-          "BMBER1.OAKES": "5P",
-          "SUUTR4/BMBER1.N": "5P",
-          "TUDOR2": "5B"
-        },
-        "departure_assignments": {
-          "KMHR": "5X",
-          "KSAC": "5X",
-          "KSMF": "5E",
-          "KBAB": "5E"
-        },
         "default_consolidation": {
           "5P": ["5E", "5X"],
           "5E": ["5B"],
@@ -674,33 +363,11 @@
         }
       },
       "C1R": {
-        "inbound_assignments": {
-          "ANAHO2": "8N",
-          "KLUBS1": "8N",
-          "ORRCA1": "8S",
-          "DNGLE1": "8S",
-          "RYANN2": "8S",
-          "SCOLA1": "8S",
-          "WINRZ1": "8N"
-        },
-        "departure_assignments": {
-          "KRNO": "8S"
-        },
         "default_consolidation": {
           "8S": ["8N"]
         }
       },
       "C4R": {
-        "inbound_assignments": {
-          "ANAHO2": "8N",
-          "EELZA4": "8N",
-          "RYANN2": "8S",
-          "TARVR2": "8S",
-          "WADOL4": "8N"
-        },
-        "departure_assignments": {
-          "KRNO": "8N"
-        },
         "default_consolidation": {
           "8S": ["8N"]
         }

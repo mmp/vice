@@ -50,21 +50,6 @@
           "KPDX/28L": "1D",
           "KPDX/10R": "1D"
         },
-        "inbound_assignments": {
-          "HHOOD East Flow": "1N",
-          "Hawaii": "1D",
-          "North": "1N",
-          "South Jets": "1D",
-          "TOU": "1N",
-          "V112.W": "1N",
-          "North Props": "1N",
-          "South Props": "1D"
-        },
-        "departure_assignments": {
-          "KHIO": "1V",
-          "KPDX": "1N",
-          "KSLE": "1D"
-        },
         "default_consolidation": {
           "1D": ["1N", "1V"],
           "1N": ["1F"]
@@ -74,11 +59,6 @@
         "go_around_assignments": {
           "KPDX": "1F"
         },
-        "inbound_assignments": {
-          "HHOOD Final 10": "1F",
-          "North Final 10": "1F",
-          "South Final 10": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
@@ -86,11 +66,6 @@
       "F28": {
         "go_around_assignments": {
           "KPDX": "1F"
-        },
-        "inbound_assignments": {
-          "HHOOD Final 28": "1F",
-          "North Final 28": "1F",
-          "South Final 28": "1F"
         },
         "default_consolidation": {
           "1F": []
@@ -102,21 +77,6 @@
           "KPDX/10L": "1N",
           "KPDX/28L": "1D",
           "KPDX/10R": "1D"
-        },
-        "inbound_assignments": {
-          "HHOOD West Flow": "1N",
-          "Hawaii": "1D",
-          "North": "1N",
-          "South Jets": "1D",
-          "TOU": "1N",
-          "V112.W": "1N",
-          "North Props": "1N",
-          "South Props": "1D"
-        },
-        "departure_assignments": {
-          "KHIO": "1V",
-          "KPDX": "1D",
-          "KSLE": "1D"
         },
         "default_consolidation": {
           "1D": ["1N", "1V"],

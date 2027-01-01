@@ -20,17 +20,6 @@
     "lists": { "ssa": { "system_altimeter": "KBOI" } },
     "configurations": {
       "STD": {
-        "inbound_assignments": {
-          "KOURT4": "1G",
-          "KYAAN4": "1G",
-          "SADYL4": "1G",
-          "SPUUD4": "1G",
-          "BEWTE4": "1G",
-          "BEWTE4.COLLR": "1G"
-        },
-        "departure_assignments": {
-          "KBOI": "1G"
-        },
         "default_consolidation": {
           "1G": ["1F"]
         }

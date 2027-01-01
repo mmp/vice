@@ -15,29 +15,11 @@
     "weather_station": "KLTS",
     "configurations": {
       "18X": {
-        "inbound_assignments": {
-          "Spaceport Arrival": "1A",
-          "Tinker Arrival": "1A",
-          "Robbins Arrival": "1A",
-          "AR197 Arrival": "1A"
-        },
-        "departure_assignments": {
-          "KLTS": "1A"
-        },
         "default_consolidation": {
           "1A": []
         }
       },
       "36X": {
-        "inbound_assignments": {
-          "Spaceport Arrival": "1A",
-          "Tinker Arrival": "1A",
-          "Robbins Arrival": "1A",
-          "AR197 Arrival": "1A"
-        },
-        "departure_assignments": {
-          "KLTS": "1A"
-        },
         "default_consolidation": {
           "1A": []
         }

@@ -30,51 +30,26 @@
     "lists": { "ssa": { "system_altimeter": "KALB" } },
     "configurations": {
       "EAS": {
-        "inbound_assignments": {
-          "CANAN": "1E",
-          "HANAA": "1E",
-          "SYR": "1W"
-        },
-        "departure_assignments": {
-          "KALB": "1W",
-          "KSCH": "1W"
-        },
         "default_consolidation": {
           "1E": ["1F", "1W"]
         }
       },
       "EA1": {
-        "inbound_assignments": {
-          "CANAN_FINAL_EAST": "1F",
-          "SYR_FINAL_EAST": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "NOR": {
-        "inbound_assignments": {
-          "CANAN_FINAL_NORTH": "1F",
-          "SYR_NORTH_FINALS": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "SOU": {
-        "inbound_assignments": {
-          "CANAN_FINAL_SOUTH": "1F",
-          "SYR_FINAL_SOUTH": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
       },
       "WES": {
-        "inbound_assignments": {
-          "CANAN_FINAL_WEST": "1F",
-          "SYR_FINAL_WEST": "1F"
-        },
         "default_consolidation": {
           "1F": []
         }
