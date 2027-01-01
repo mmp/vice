@@ -401,7 +401,29 @@ func TestAssignedLevelForCoord(t *testing.T) {
 		t.Errorf("arrival with restriction, no AssignedAltitude = %d, want 80 (nav/route derived)", got)
 	}
 
-	// No AssignedAltitude and no restrictions falls back to fixPairLevel (cruise).
+	// Nav assigned altitude takes precedence over lower waypoint restrictions.
+	navAssigned := float32(16000)
+	acAssigned := &Aircraft{Nav: nav.Nav{
+		Instructions: nav.Instructions{
+			Altitude:  nav.Altitude{Assigned: &navAssigned},
+			Waypoints: av.WaypointArray{wp},
+		},
+		FlightState: nav.FlightState{Altitude: 16000},
+	}}
+	if got := assignedLevelForCoord(noAssignedFp, acAssigned); got != 160 {
+		t.Errorf("nav assigned altitude = %d, want 160", got)
+	}
+
+	// Airborne arrival with no assigned altitude and no waypoint restrictions
+	// uses its spawn altitude instead of filed cruise.
+	acAirborne := &Aircraft{Nav: nav.Nav{
+		FlightState: nav.FlightState{Altitude: 3000},
+	}}
+	if got := assignedLevelForCoord(noAssignedFp, acAirborne); got != 30 {
+		t.Errorf("airborne spawn altitude = %d, want 30", got)
+	}
+
+	// No AssignedAltitude, no restrictions, and zero altitude falls back to fixPairLevel (cruise).
 	noDataFp := &FlightPlan{TypeOfFlight: av.FlightTypeOverflight, RequestedAltitude: 24000}
 	if got := assignedLevelForCoord(noDataFp, &Aircraft{}); got != 240 {
 		t.Errorf("overflight no data = %d, want 240 (fixPairLevel fallback)", got)

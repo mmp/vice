@@ -43,11 +43,10 @@ func coordAttrsFor(nasFp *FlightPlan, ac *Aircraft, destAirport av.ICAOAirportCo
 // coordination compares against a fix's altitude range for the default
 // "Assigned" altitude_kind: the flight's operational level. For departures
 // climbing to their filed altitude, that's fixPairLevel's requested-altitude
-// case. For arrivals/overflights it's FlightPlan.AssignedAltitude when
-// already known (set for ERAM-facility spawns), else the altitude implied by
-// the aircraft's route/waypoint restrictions — the actual nav/route assigned
-// altitude, still meaningful for a TRACON-facility spawn even though STARS
-// hasn't set AssignedAltitude there — else fixPairLevel's cruise fallback.
+// case. For arrivals/overflights it follows the same precedence as
+// setInboundERAMAltitudes: FlightPlan.AssignedAltitude when already known, else
+// the nav's assigned altitude, else the lowest waypoint altitude restriction,
+// else the aircraft's spawn altitude, else fixPairLevel's cruise fallback.
 func assignedLevelForCoord(nasFp *FlightPlan, ac *Aircraft) int {
 	if nasFp.TypeOfFlight == av.FlightTypeDeparture {
 		return fixPairLevel(nasFp)
@@ -55,8 +54,14 @@ func assignedLevelForCoord(nasFp *FlightPlan, ac *Aircraft) int {
 	if nasFp.AssignedAltitude != 0 {
 		return nasFp.AssignedAltitude / 100
 	}
+	if alt, ok := ac.Nav.AssignedAltitude(); ok && alt > 0 {
+		return int(alt) / 100
+	}
 	if alt, ok := findLowestWaypointAltitude(ac.Nav.Waypoints, ac.Nav.FlightState.Altitude); ok {
 		return alt / 100
+	}
+	if ac.Nav.FlightState.Altitude > 0 {
+		return int(ac.Nav.FlightState.Altitude) / 100
 	}
 	return fixPairLevel(nasFp)
 }

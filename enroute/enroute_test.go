@@ -387,4 +387,22 @@ func TestWaypointsRule(t *testing.T) {
 	if got := NamedFixes(traj.Waypoints); len(got) != 2 || got[0] != "PLANO" || got[1] != "DPA" {
 		t.Errorf("NamedFixes = %v, want [PLANO DPA]", got)
 	}
+
+	// Overflight routes that end with their destination airport must still
+	// match rules naming that airport when DestAirport is populated.
+	ofTraj := &Trajectory{
+		FlightType: av.FlightTypeOverflight,
+		Waypoints: []av.Waypoint{
+			{Fix: "KSAT"},
+			{Fix: "CWK"},
+			{Fix: "KCLL"},
+			{Fix: "KCLL"},
+		},
+	}
+	ofEntry := &ArtsCoordEntry{RouteBased: []RouteRule{
+		{Type: "waypoints", ID: "KSAT CWK KCLL", DefaultFix: "KSAT"},
+	}}
+	if res := DeriveCoordinationFix(ofEntry, ofTraj, Attrs{DestAirport: "KCLL"}, av.FlightTypeOverflight, ""); !res.OK || res.Fix != "KSAT" {
+		t.Errorf("overflight destination waypoints rule: got (%q, ok=%v), want KSAT", res.Fix, res.OK)
+	}
 }

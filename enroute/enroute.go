@@ -342,8 +342,10 @@ type Result struct {
 // DeriveCoordinationFix applies route_based then zone_based coordination.
 func DeriveCoordinationFix(entry *ArtsCoordEntry, traj *Trajectory,
 	attrs Attrs, ft av.TypeOfFlight, routeStr string) Result {
-	// route_based first.
-	flownSeq := strings.Join(FlownFixes(traj.Waypoints, attrs.DestAirport), " ")
+	// route_based first. Using NamedFixes preserves any trailing destination
+	// airport that an overflight route includes explicitly while still
+	// prefix-matching shorter rules that omit it.
+	flownSeq := strings.Join(NamedFixes(traj.Waypoints), " ")
 	for _, rule := range entry.RouteBased {
 		if !routeRuleMatches(rule, traj.Waypoints, routeStr, flownSeq) {
 			continue
